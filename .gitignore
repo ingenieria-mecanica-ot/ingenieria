@@ -1,0 +1,32 @@
+# Obsidian (la bóveda puede ser este repo; se versionan las notas, no el estado de la app)
+.obsidian/workspace*
+.obsidian/cache
+.trash/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Binarios pesados: van a Drive, no al repo
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.step
+*.STEP
+*.stp
+*.r3d
