@@ -1,0 +1,615 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{E2A400}    % acento (títulos, reglas)
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{\VAR{titulo}}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{\VAR{subtitulo}}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{\VAR{titulo_corto}} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{\VAR{rev}}
+\newcommand{\FechaRev}{\VAR{fecha}}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Caso A & \VAR{caso_A}\\
+Caso B & \VAR{caso_B}\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+\VAR{verif_1} & \VAR{uso_1} & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & \VAR{norma_base}\\
+Complementarias & \VAR{normas_compl}\\
+Cargas & \VAR{origen_cargas}\\
+Geometría & \VAR{origen_geometria}\\
+Cálculo & \VAR{scripts}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+\VAR{lista_supuestos}.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+\VAR{objeto}
+
+\textbf{Fuera del alcance:} \VAR{fuera_alcance}
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & \VAR{fecha} & Primera emisión.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+CIRSOC 301-2018 & Verificación de barras y uniones de acero & En el proyecto\\
+AISC 360-22 & Referencia de CIRSOC 301 (cap.\ J: uniones) & En el proyecto\\
+ISO 5049-1:1994 & Método A; §6.1 (soldaduras), §7 y tablas 18–24 (fatiga) & En el proyecto\\
+IRAM-IAS U 500-503:2012 & Acero de chapas y perfiles (tabla 1) & En el proyecto\\
+\VAR{norma_x} & \VAR{uso_norma} & \VAR{estado_norma}\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item \VAR{interpretacion} — Estado: \conf.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Acero de la estructura (F-24) & \(f_y=235\MPa\), \(f_u=370\MPa\) & IRAM-IAS U 500-503 tabla 1\\
+Luz de cálculo & \(L=\VAR{L}\m\) & Modelo RISA\\
+Carga de diseño & \(P=\VAR{P}\kN\) & \VAR{origen}\\
+Coeficiente supuesto & \(\mu=0{,}14\)\supu{S1} & Estimado, a confirmar\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Cargas}
+% =====================================================================
+\subsection{Combinaciones y factores}
+\VAR{criterio_combinaciones}
+
+\subsection{Cargas que se usan en el dimensionado}
+\begin{table}[H]\centering\footnotesize
+\caption{Solicitaciones por elemento (kN). Valores mayorados salvo indicación.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Elemento & Servicio & Caso I & Caso II & Caso III\\\midrule
+%% BEGIN:TABLA_CARGAS
+\VAR{elem_carga} & \VAR{q_serv} & \VAR{q_I} & \VAR{q_II} & \VAR{q_III}\\
+%% END:TABLA_CARGAS
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Caso A — \VAR{caso_A}}
+% =====================================================================
+
+\subsection{Geometría: hoy y propuesta}
+% Esquema 2D estilo verificación de uniones: piezas rotuladas, cotas
+% desde bordes de chapa o caras vecinas, zona libre rayada.
+% Pieza existente en acero, pieza nueva en naranja (nueva).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.06cm,y=0.06cm,font=\scriptsize]
+% ---- HOY
+\begin{scope}
+\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
+\fill[acero!60,draw=black] (-10,0) rectangle (10,30);
+\fill[soldadura] (10,0)--(17,0)--(10,7)--cycle;
+\fill[libre] (20,0) rectangle (50,25);
+\draw[dim] (-50,-16)--(50,-16) node[midway,below]{100};
+\draw[dim] (10,36)--(50,36) node[midway,above]{40 libre};
+\node[align=center] at (0,-30) {\textbf{HOY}: pieza existente};
+\end{scope}
+% ---- PROPUESTA
+\begin{scope}[xshift=7.5cm]
+\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
+\fill[nueva,draw=black] (-10,0) rectangle (25,20);
+\fill[soldadura] (25,0)--(32,0)--(25,7)--cycle;
+\draw[dim] (-10,26)--(25,26) node[midway,above]{35};
+\draw[dim] (32,-16)--(50,-16) node[midway,below]{18};
+\node[align=center] at (0,-30) {\textbf{PROPUESTA}: pieza nueva};
+\end{scope}
+\end{tikzpicture}
+\caption{Corte transversal, esquema (cotas en mm desde el borde de la chapa y entre caras vecinas). En naranja, la pieza nueva; rayado, la zona libre.}
+\end{figure}
+
+\subsection{Esquema y diagrama de cuerpo libre}
+% Viga simplemente apoyada con carga puntual (calc.py puede escribir \def\La, \def\aa).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+  \def\La{6}\def\aa{2.4}
+  \draw[pieza] (0,0) -- (\La,0);
+  \pic at (0,-0.07) {apoyofijo};
+  \pic at (\La,-0.07) {apoyomovil};
+  \draw[carga] (\aa,1.4) -- (\aa,0.12) node[pos=0,above]{\small \(P\)};
+  \draw[reac] (0,-1.6) -- (0,-0.55) node[pos=0,below]{\small \(R_A\)};
+  \draw[reac] (\La,-1.6) -- (\La,-0.55) node[pos=0,below]{\small \(R_B\)};
+  \draw[dim] (0,0.9) -- (\aa,0.9) node[midway,above]{\small \(a\)};
+  \draw[dim] (0,-2.3) -- (\La,-2.3) node[midway,below]{\small \(L\)};
+  \node[font=\scriptsize,acero,above right] at (\La-1.6,0.1) {perfil};
+\end{tikzpicture}
+\caption{Esquema estático y DCL (cotas en m).}
+\end{figure}
+
+\subsection{Diagrama de momento}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=4.6cm,xlabel={\(x\) [m]},ylabel={\(M\) [kN\,m]},grid=both,grid style={gray!25},
+  tick label style={font=\small},label style={font=\small},y dir=reverse,ymin=0,
+  xmin=0,xmax=6,enlarge y limits={upper,value=0.15}]
+%% BEGIN:PLOT_MOMENTO
+\addplot[thick,union,fill=union!15] coordinates {(0,0) (2.4,43.2) (6,0)} \closedcycle;
+\node[font=\scriptsize,anchor=north west] at (axis cs:2.4,43.2) {\(M_{max}=43{,}2\)};
+%% END:PLOT_MOMENTO
+\end{axis}
+\end{tikzpicture}
+\caption{Diagrama de momento flector (positivo hacia abajo, lado traccionado).}
+\end{figure}
+
+\subsection{Verificación}
+\textbf{Método (\VAR{norma_seccion}).} Fórmula general, origen de cada coeficiente (norma y cláusula), valores sustituidos con unidades, resultado y estado.
+\begin{gather*}
+M_{max}=\frac{P\,a\,(L-a)}{L}=\frac{\VAR{P}\cdot\VAR{a}\cdot(\VAR{L}-\VAR{a})}{\VAR{L}}=\resultado{\VAR{Mmax}\kNm}\\
+\sigma=\frac{M_{max}}{S}=\frac{\VAR{Mmax}\cdot10^6}{\VAR{S}}=\VAR{sigma}\MPa\ \le\ \phi f_y=\VAR{phify}\MPa\quad(\VAR{uso}\,\%)\quad\text{\cumple}
+\end{gather*}
+% Caso que no verifica:            ... \quad\text{\nocumple}
+% Aprovechamiento > 90 %:  \usowarn{93};  > 100 %:  \usobad{105}
+
+\subsection{Comparación de alternativas}
+\begin{table}[H]\centering\small
+\caption{Alternativas analizadas: aprovechamiento máximo de todas las combinaciones.}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Alternativa & kg/m & Solicitación máx & Uso & \\\midrule
+%% BEGIN:TABLA_ALTERNATIVAS
+$150\times150\times8$ & 34{,}4 & 187 MPa & 85\,\% & \\
+$200\times200\times8$ & 46{,}9 & 103 MPa & 47\,\% & \textbf{adoptado}\\
+$250\times250\times8$ & 59{,}5 & 70 MPa & 32\,\% & \\
+%% END:TABLA_ALTERNATIVAS
+\bottomrule
+\end{tabular}
+\end{table}
+Se adopta \VAR{adoptado} porque \VAR{criterio_adopcion}.
+
+\clearpage
+% =====================================================================
+\section{Caso B — \VAR{caso_B}}
+% =====================================================================
+% Repetir la estructura del Caso A (geometría, DCL, verificación, alternativas).
+\VAR{desarrollo_caso_B}
+
+%% OPC:FATIGA
+% =====================================================================
+\section{Fatiga}   % OPCIONAL
+% =====================================================================
+\subsection{Clasificación del detalle}
+Detalle \VAR{detalle} de \VAR{norma_fatiga}, cita textual breve de la tabla y condición geométrica que cumple.
+
+\subsection{Método}
+Para cada punto: $\sigma_{max}$ (con signo) y $\kappa=\sigma_{min}/\sigma_{max}$; $\sigma_D(\kappa,\ \mathrm{K},\ \text{clase})$ de las tablas de la norma, leídas en el PDF.
+\[
+U=\frac{|\sigma_{max}|}{\sigma_D(\kappa,\ \mathrm{K},\ \text{clase})}\le1
+\]
+
+\subsection{Puntos verificados sobre la curva de la norma}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6.5cm,xlabel={\(\kappa=\sigma_{min}/\sigma_{max}\)},ylabel={\(\sigma\) [MPa]},
+  grid=both,grid style={gray!25},xmin=-1,xmax=1,ymin=0,
+  tick label style={font=\small},label style={font=\small},legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west}]
+%% BEGIN:PLOT_FATIGA
+\addplot[thick,acero] coordinates {(-1,60) (-0.5,72) (0,90) (0.5,130) (1,200)};
+\addlegendentry{\(\sigma_D\), K\#, clase \# (ejemplo)}
+\addplot[only marks,mark=*,mark size=2pt,nueva] coordinates {(0.22,85) (0.9,102)};
+\addlegendentry{puntos verificados}
+%% END:PLOT_FATIGA
+\end{axis}
+\end{tikzpicture}
+\caption{Curva de resistencia a la fatiga de la norma con los puntos verificados marcados (valores de ejemplo).}
+\end{figure}
+
+%% /OPC:FATIGA
+%% OPC:FEA
+% =====================================================================
+\section{Simulación por elementos finitos}   % OPCIONAL
+% =====================================================================
+Primero se completó la verificación analítica por norma; la simulación la complementa y se valida contra ella.
+\begin{table}[H]\centering\small
+\caption{Datos del modelo.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.2cm}X@{}}\toprule
+Ítem & Descripción\\\midrule
+%% BEGIN:TABLA_FEA
+Software y versión & \VAR{fea_software}\\
+Geometría y simplificaciones & \VAR{fea_geometria}\\
+Materiales & \VAR{fea_materiales}\\
+Tipo y orden de elemento & \VAR{fea_elemento}\\
+Malla (tamaño, refinamientos, calidad) & \VAR{fea_malla}\\
+Condiciones de borde & \VAR{fea_cb}\\
+Cargas & \VAR{fea_cargas}\\
+Contactos y uniones & \VAR{fea_contactos}\\
+Criterio de evaluación & \VAR{fea_criterio}\\
+Singularidades & \VAR{fea_singularidades}\\
+%% END:TABLA_FEA
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Convergencia de malla}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,xmode=log,xlabel={Nodos},ylabel={\(\sigma\) [MPa]},
+  grid=both,grid style={gray!25},tick label style={font=\small},label style={font=\small},
+  legend style={font=\scriptsize,at={(0.98,0.02)},anchor=south east}]
+%% BEGIN:PLOT_CONVERGENCIA
+\addplot[thick,mark=*,acero] coordinates {(5000,150) (15000,168) (45000,176) (120000,179)};
+\addlegendentry{nodal promediada (ejemplo)}
+\addplot[thick,mark=square*,nueva] coordinates {(5000,128) (15000,160) (45000,173) (120000,178)};
+\addlegendentry{elemental (ejemplo)}
+%% END:PLOT_CONVERGENCIA
+\end{axis}
+\end{tikzpicture}
+\caption{Convergencia de la tensión en el punto de control. Criterio: diferencia entre dos mallas sucesivas $\le\VAR{tol_conv}\,\%$ y elemental y nodal coincidentes.}
+\end{figure}
+
+\subsection{Resultados y validación contra el analítico}
+\begin{figure}[H]\centering
+\imagen{fig/fea_vm.png}{0.85}
+\caption{Tensión de von Mises de la combinación que gobierna.}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Comparación FEA–analítico.}
+\begin{tabular}{@{}lccc@{}}\toprule
+Punto & Analítico [MPa] & FEA [MPa] & Diferencia\\\midrule
+%% BEGIN:TABLA_VALIDACION
+\VAR{punto} & \VAR{s_analitico} & \VAR{s_fea} & \VAR{dif}\\
+%% END:TABLA_VALIDACION
+\bottomrule\end{tabular}\end{table}
+
+%% /OPC:FEA
+%% OPC:COSTOS
+% =====================================================================
+\section{Costos de materiales}   % OPCIONAL
+% =====================================================================
+\begin{table}[H]\centering\small
+\caption{Costo de materiales, millones de ARS al \VAR{fecha_precios}. Rango: supuestos de precio en su valor bajo y alto.}
+% Si la tabla es más ancha que la hoja: \resizebox{\linewidth}{!}{...}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Partida & Opción 1 & Opción 2 & Opción 3\\\midrule
+%% BEGIN:TABLA_COSTOS
+\VAR{partida} & \VAR{c1} & \VAR{c2} & \VAR{c3}\\\midrule
+\textbf{Total} & \textbf{\VAR{t1}} & \textbf{\VAR{t2}} & \textbf{\VAR{t3}}\\
+%% END:TABLA_COSTOS
+\bottomrule\end{tabular}\end{table}
+
+%% /OPC:COSTOS
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+\VAR{elemento} & \VAR{resultado} & \cumple\\
+\VAR{elemento} & \VAR{resultado} & \nocumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} \VAR{recomendacion}
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & \VAR{dato} & \VAR{valor} & \VAR{fuente} & \VAR{impacto} & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos de entrada cotejados con su fuente (STEP, norma, catálogo) & \conf\\
+Cláusulas leídas y aplicadas como las escribe la norma & \conf\\
+Unidades y dimensiones controladas & \conf\\
+Aritmética recalculada por código (\texttt{calc.py}) & \conf\\
+Orden de magnitud y sentido físico controlados & \conf\\
+Revisión independiente (entregables críticos) & \conf\\
+Registro de supuestos actualizado & \conf\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Cerrar los supuestos del registro (sección~\ref{sec:sup}).
+\item \VAR{pendiente}
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+%% OPC:DESCARTES
+\section{Alternativas descartadas}\label{sec:descartes}   % OPCIONAL
+% =====================================================================
+\begin{table}[H]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}X@{}}\toprule
+Opción & Motivo\\\midrule
+%% BEGIN:TABLA_DESCARTES
+\VAR{opcion_descartada} & \VAR{motivo}\\
+%% END:TABLA_DESCARTES
+\bottomrule\end{tabularx}\end{table}
+
+%% /OPC:DESCARTES
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{calc.py}: datos, cálculo y llenado de esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+%% OPC:REFERENCIAS
+% --- Referencias (OPCIONAL: fuentes secundarias, papers, catálogos)
+\begin{thebibliography}{9}
+%% BEGIN:REFERENCIAS
+\bibitem{ref1} \VAR{referencia}
+%% END:REFERENCIAS
+\end{thebibliography}
+
+%% /OPC:REFERENCIAS
+\end{document}

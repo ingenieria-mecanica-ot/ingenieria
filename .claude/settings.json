@@ -1,0 +1,41 @@
+{
+  "extraKnownMarketplaces": {
+    "ingenieria-mecanica-ot": {
+      "source": {
+        "source": "github",
+        "repo": "ingenieria-mecanica-ot/ingenieria"
+      }
+    },
+    "context-mode": {
+      "source": {
+        "source": "github",
+        "repo": "mksglu/context-mode"
+      }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ingenieria@ingenieria-mecanica-ot": true,
+    "context-mode@context-mode": true,
+    "caveman@caveman": true,
+    "i-have-adhd@i-have-adhd": true,
+    "ponytail@ponytail": true
+  }
+}

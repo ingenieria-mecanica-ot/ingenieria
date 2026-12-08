@@ -1,0 +1,25 @@
+{
+  "name": "ingenieria-mecanica-ot",
+  "description": "Plugins de la oficina técnica de ingeniería mecánica",
+  "owner": {
+    "name": "Oficina técnica — ingenieria-mecanica-ot"
+  },
+  "plugins": [
+    {
+      "name": "ingenieria",
+      "source": "./plugin",
+      "description": "Normas de trabajo, skills y cierre de sesión con handoff para proyectos de ingeniería"
+    },
+    {
+      "name": "ingenieria-kit",
+      "source": "./kit",
+      "description": "Paquete de plugins de terceros que se usan siempre: context-mode, caveman, i-have-adhd y ponytail"
+    }
+  ],
+  "allowCrossMarketplaceDependenciesOn": [
+    "context-mode",
+    "caveman",
+    "i-have-adhd",
+    "ponytail"
+  ]
+}
