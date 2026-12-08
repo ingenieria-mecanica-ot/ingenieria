@@ -40,7 +40,7 @@ Fuentes de este estado: docs del proyecto clásico `claude/estado-memorias-union
 | Configuración del puente | Solo testeras sobre riel, sin apoyos intermedios | — | 2026-10-30 |
 | Testera del puente | Comercial de 80 t | — | 2026-11-12 |
 | Riel de la vía del puente | A75 (DIN 536) | — | 2026-11-26 |
-| Uniones abulonadas a la testera | Base roscada F-36, chapas F-24 (D-038); M20×60 10.9 en todo el puente; agujeros sin rosca en la testera (D-033) | — | 2026-12-07 |
+| Uniones abulonadas a la testera | Pieza roscada F-36, resto F-24 (D-038; confirmar con Fede qué piezas roscadas abarca: bases de la testera y chapa interior del empalme E1); M20×60 10.9 en todo el puente; agujeros sin rosca en la testera (D-033) | — | 2026-12-07 |
 | Material | Pieza roscada F-36; todo lo demás F-24 | — | 2026-12-07 |
 
 ## Dónde están los archivos
