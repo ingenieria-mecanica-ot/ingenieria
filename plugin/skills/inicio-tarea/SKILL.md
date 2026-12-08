@@ -1,6 +1,6 @@
 ---
 name: inicio-tarea
-description: Arranque de una tarea técnica compleja (cálculo, memoria, verificación de una unión, rediseño, FEA, plano, macro de SolidWorks, migración). Usar antes de empezar a trabajar, para leer el estado del proyecto y cerrar todas las dudas con Fede en una sola tanda de preguntas.
+description: Arranque de una tarea técnica compleja (cálculo, memoria, verificación de una unión, rediseño, FEA, plano, macro de SolidWorks, migración). Usar antes de empezar a trabajar, para leer el estado del proyecto y cerrar todas las dudas con el responsable en una sola tanda de preguntas.
 ---
 
 # Inicio de tarea
@@ -11,7 +11,7 @@ Objetivo: arrancar con las dudas cerradas y sin repetir lo que ya se decidió.
 Si el repo `ingenieria` está disponible (clon o conector), leer en este orden:
 1. `proyectos/<proyecto>/CLAUDE.md`: contexto, normas y restricciones del proyecto.
 2. `proyectos/<proyecto>/ESTADO.md`: qué está cerrado, en curso y bloqueado.
-3. `proyectos/<proyecto>/DECISIONES.md`: decisiones vigentes (D-NNN). No proponer nada que una decisión vigente ya descartó, salvo que Fede lo pida.
+3. `proyectos/<proyecto>/DECISIONES.md`: decisiones vigentes (D-NNN). No proponer nada que una decisión vigente ya descartó, salvo que el responsable lo pida.
 4. El handoff más reciente de `proyectos/<proyecto>/handoffs/` sobre este tema.
 5. `proyectos/<proyecto>/supuestos.csv`: supuestos abiertos que afectan la tarea.
 

@@ -15,7 +15,7 @@ Repo de trabajo de la organización `ingenieria-mecanica-ot`. Es genérico: sirv
 | `.claude-plugin/marketplace.json` | Convierte este repo en el marketplace del plugin |
 | `plantillas/` | Memoria de cálculo (`plantilla_memoria.tex` + `calc.py`), `shigley-tikz.sty`, estilo de artefactos, handoff, estado y decisiones |
 | `macros/` | Banco de macros de SolidWorks |
-| `herramientas/` | Piloto de infraestructura y utilidades |
+| `herramientas/` | Piloto, instalación del entorno, setup de la cuenta, cómo crear los proyectos con hilos (`proyectos-claude.md`), preferencias de la cuenta y scripts |
 | `proyectos/<proyecto>/` | Estado, decisiones, handoffs, supuestos, memorias y fuente de artefactos de cada proyecto |
 
 ## Fuera del repo

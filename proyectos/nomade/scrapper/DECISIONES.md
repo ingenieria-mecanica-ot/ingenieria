@@ -1,0 +1,34 @@
+# Nómade · Scrapper — Decisiones vigentes
+
+Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual completo: `memoria-inicial/`.
+
+| ID | Fecha | Tema | Decisión |
+|---|---|---|---|
+| D-01 | oct | Traslación | Accionamientos eléctricos con reductor; garras antivuelco en las dos traslaciones |
+| D-02 | 30 oct | Puente | Solo testeras sobre riel, sin apoyos intermedios |
+| D-03 | 12 nov | Testera | Comercial de 80 t, tal como viene; garganta de 100 mm |
+| D-04 | 12 nov | Perfiles | HEB 120; 80×80×6,35; 50×50×4,75; cordón 120×120×6,35 |
+| D-05 | 13 nov | Bridas | Placas abulonadas ⅝″; cartelas y verticales ½″ |
+| D-06 | 16–17 nov | Unión central | Llaves en horquilla sin bridas, sin granallar; 8 M20 en el larguero; chapas pasantes soldadas dentro del tubo |
+| D-07 | 18 nov | Bridas a la testera | Doble placa con base roscada soldada a la testera, filete de 10 mm |
+| D-08 | 20 nov | Cargas | Modelo RISA con el redler integrado; desde el 7 dic, solo Drive › Datos RISA (V19) |
+| D-09 | 23 nov | Empalme del riel | Bulones desde afuera, chapa interior roscada de 1¼″; se cambian chapa y bulones en cada rearmado |
+| D-10 | 23 nov | Operación | Desarme mensual |
+| D-11 | 25 nov | Soldadura | Calidad especial (K3) en todo; solo inspección visual |
+| D-12 | 25 nov | Piso | Tosca admisible 2 kg/cm²; sin lastre; sin más corridas del modelo integrado |
+| D-13 | 26 nov | Vía del puente | Riel A75; sin excavar; durmiente a medida |
+| D-14 | 26 nov | Unión central | Rieles HEB a tope; no se rosca nada más |
+| D-15 | 26 nov | Riel del carro | Macizo □2¼″ sobre el HEB 120 |
+| D-16 | 26 nov | Carro–redler | El carro se adapta a la unión del fabricante |
+| D-17 | 25 nov–2 dic | Contrapeso | Hormigón regulable, canasto soldado al carro |
+| D-18 | 27 nov | Cinta–puente | Postes 80×80, saliente 50×50, misma unión en todos los apoyos |
+| D-19 | 1 dic | Roscas | Nunca se acepta el barrido; factor grande; área nominal |
+| D-20 | 1 dic | Rueda–riel | Solo ISO 5049-1 + FEM 2.131/2.132; Shigley de control |
+| D-21 | 1 dic | Bulones | M20×60 10.9 en todo el puente; agujeros sin rosca en la testera |
+| D-22 | 1–2 dic | Topes | Fin de vía apretado al A75; riel del carro con cuadrado ⅝″ |
+| D-23 | 4 dic | Cinta–puente | Retención con M20 sin pretensar en agujero ovalado; 2 apoyos fijos pretensados; fatiga clase B |
+| D-24 | 7 dic | Cinta–puente | Se mantienen las cubrejuntas |
+| D-25 | 7 dic | Riel del carro | Tiene que ir sujeto, no simplemente apoyado |
+| D-26 | 7 dic | Material | Toda pieza roscada F-36; todo lo demás F-24 |
+| D-27 | 7 dic | Uniones | Orden: ISO 5049-1, después CIRSOC/AISC, Shigley de control; una memoria por unión |
+| D-28 | 8 dic | Vía | No se hace ensayo de placa en la tosca |

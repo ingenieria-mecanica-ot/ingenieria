@@ -1,0 +1,63 @@
+# NÓMADE · SUBPROYECTO SCRAPPER
+
+Responsable: Federico Allegri. Contexto de la planta: `../CLAUDE.md`. En el CAD es el proyecto 10 (10.03 Scrapper, 10.04 Carro Redler).
+
+## Objeto
+Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tiene cinco sistemas: puente de redler, carro de redler, redler, arcos reticulados con cintas y trippers, y norias. Va bajo una carpa inflable de 40 × 30 m. Objetivo de planta: 2500 t y 450 t/h de recuperación.
+
+## Alcance
+- Puente recuperador: reticulado de 20,5 m de luz y 1,85 m de alto, en dos mitades con unión central desmontable. Testeras comerciales de 80 t sobre riel A75. La base de la vía sigue en definición: durmiente corto de hormigón recomendado; la memoria de la vía Rev. 5 descarta la integración con la colectora (decisión de Fede pendiente). Riel del carro: HEB con macizo 2¼″ sujeto.
+- Carro del redler: testeras con bloques Demag DRS 200, contrapeso de hormigón en canasto soldado, garra antivuelco y uniones con el redler (J1/J2).
+- Uniones: bridas a la testera, unión central, nudos soldados, unión cinta–puente y uniones carro–redler. Fatiga según ISO 5049-1 con calidad de soldadura K3.
+- Fuera del alcance: la cinta móvil y el redler (los diseñan y calculan terceros) y el control de los accionamientos.
+
+## Normas del proyecto (además de las normas comunes)
+| Norma | Uso |
+|---|---|
+| ISO 5049-1:1994 | Rige: cargas, combinaciones, soldaduras y fatiga |
+| CIRSOC 301-2018 / AISC 360-22 | Barras y uniones de acero (LRFD), lado a lado con la ISO |
+| CIRSOC 304 | Uniones soldadas |
+| IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles y chapas, F-36 en la pieza roscada |
+| FEM 2.131/2.132 | Rueda–riel y mecanismos de traslación (con Shigley solo como control) |
+| Kulak (2.ª ed.), CIDECT 3 y 8 | Manuales de uniones abulonadas y de tubos |
+
+## Criterios de diseño propios
+- Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
+- Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
+- Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
+- Soldaduras: calidad K3 en todo; solo inspección visual.
+- Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
+
+## Fuentes de datos
+- Cargas de las uniones: solo los datos de RISA que Fede dejó en su Google Drive (carpeta "Datos RISA"). No se usan otros archivos subidos.
+- No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
+- CAD: SolidWorks; en la PC de FEA, la carpeta de trabajo es `D:\LAURUS\NEXA`.
+
+## Restricciones permanentes
+- No se pueden hacer ensayos de materiales ni de soldaduras, salvo inspección visual: todo se justifica por norma.
+- El taller no hace detalles finos. No fresa, no curva perfiles y no agujerea macizos. Solo tiene CNC de tubos; las ranuras del larguero se hacen a mano.
+- No se excava en la planta.
+- La testera es lo más caro del sistema y no se puede reemplazar: hay que proteger sus roscas.
+
+## Artefactos (carpeta "Nómade (arena)" en la página Artifacts de claude.ai)
+| Artefacto | Link |
+|---|---|
+| Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV |
+| Unión central del puente (base de la plantilla de estilo) | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 |
+| Vías de rodadura | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 |
+| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 |
+| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
+| Vía del puente: apoyo con el espacio real | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ |
+| Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb |
+| Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm |
+| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
+| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
+
+- El "cuaderno de diseño" del puente se actualiza con cada idea o recomendación acordada, en el mismo estilo (3D interactivos con controles).
+- Sigue pendiente pasar los artefactos viejos a la plantilla de estilo única.
+- "Mapas de presión bajo placas de pie" es de otra persona y no está en la carpeta. Link: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
+
+## Registro del subproyecto
+- Estado: `ESTADO.md` (handoff maestro). `DECISIONES.md` (vigentes). `DESCARTES.md`. `supuestos.csv`. `handoffs/`.
+- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones extraídas a `DECISIONES.md` (D-001 a D-038, a revisar por Fede).
+- Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.

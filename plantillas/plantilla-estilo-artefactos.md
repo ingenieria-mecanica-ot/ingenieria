@@ -1,9 +1,9 @@
-# Plantilla de estilo única para artefactos web — Laurus / Fede
+# Plantilla de estilo única para artefactos web — Laurus / el responsable
 
-Adoptada el 24 nov 2026, a pedido de Fede. **Base: el artefacto "Unión central del puente"** — https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4.
+Adoptada el 24 nov 2026, a pedido del responsable. **Base: el artefacto "Unión central del puente"** — https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4.
 Todos los artefactos web existentes y futuros usan este estilo; no se cambia salvo pedido explícito. La migración de los artefactos existentes se hace en otro chat.
 
-## 1. Principios (lo que pidió Fede)
+## 1. Principios (lo que pidió el responsable)
 - **Esquemas 3D interactivos** en toda recomendación de diseño.
 - **Cálculos con fórmulas tipo LaTeX** (MathJax), nunca fórmulas escritas como texto o monoespaciado.
 - **Limpio, ordenado y claro, no "manchado"**: poca información por pantalla, jerarquía evidente, nada de bloques de texto largos ni muchas etiquetas de colores juntas. Si algo se vuelve ilegible, se resume o se pliega.
