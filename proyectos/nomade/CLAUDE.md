@@ -4,7 +4,7 @@
 Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tiene cinco sistemas: puente de redler, carro de redler, redler, arcos reticulados con cintas y trippers, y norias. Va bajo una carpa inflable de 40 × 30 m. Objetivo de planta: 2500 t y 450 t/h de recuperación.
 
 ## Alcance de Fede
-- Puente recuperador: reticulado de 20,5 m de luz y 1,85 m de alto, en dos mitades con unión central desmontable. Testeras comerciales de 80 t sobre riel A75. La base de la vía sigue en definición: durmientes a medida o integración con la colectora. Riel del carro: HEB con macizo 2¼″ sujeto.
+- Puente recuperador: reticulado de 20,5 m de luz y 1,85 m de alto, en dos mitades con unión central desmontable. Testeras comerciales de 80 t sobre riel A75. La base de la vía sigue en definición: durmiente corto de hormigón recomendado; la memoria de la vía Rev. 5 descarta la integración con la colectora (decisión de Fede pendiente). Riel del carro: HEB con macizo 2¼″ sujeto.
 - Carro del redler: testeras con bloques Demag DRS 200, contrapeso de hormigón en canasto soldado, garra antivuelco y uniones con el redler (J1/J2).
 - Uniones: bridas a la testera, unión central, nudos soldados, unión cinta–puente y uniones carro–redler. Fatiga según ISO 5049-1 con calidad de soldadura K3.
 - Anclajes de la carpa inflable sobre tosca (Vaca Muerta).

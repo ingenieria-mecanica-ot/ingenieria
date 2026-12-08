@@ -1,21 +1,21 @@
 id,dato,valor_adoptado,justificacion_fuente,impacto,estado,fecha_alta,fecha_cierre,entregables
-S-001,Cargas de rueda y tiro,"100 / 153,8 kN por rueda (contrapeso 45 kN); tiro 10,6 kN","Memoria vía del puente Rev. 5, S1/S4",Todo; el tiro gobierna el levantamiento,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-002,h (holgura puente–colectora),≈100 mm,"Memoria vía del puente Rev. 5, S3",Franja hacia afuera,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-003,Precio del durmiente a medida,"proporcional al volumen del monoblock (×0,7–1,3)","Memoria vía del puente Rev. 5, S10","Costo D1, D2",a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-004,Kits W14 por durmiente,1 por durmiente (bajo: ½),"Memoria vía del puente Rev. 5, S11",9–10 M ARS,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-005,Flete,proporcional al peso,"Memoria vía del puente Rev. 5, S12",<5 %,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-006,Levantamiento admisible de la vía,"2 mm desde el asiento; rueda a ≥1,0 m del extremo","Memoria vía del puente Rev. 5, S14","Crítico: a 0,75 m no verifica ninguna opción",a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-007,Re del riel A75 grado 880,440 MPa,"Memoria vía del puente Rev. 5, S15",Riel,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-008,Densidad del hormigón,2400 kg/m³,"Memoria vía del puente Rev. 5, S16",Levantamiento,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-009,Módulo de balasto de la tosca,"44,8 MN/m³ (×0,5–2)","Memoria vía del puente Rev. 5, S17","Presión, riel, levantamiento",a verificar (ensayo de placa),2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-010,Largo de riel,"24 m por lado, compartido por los dos puentes","Memoria vía del puente Rev. 5, S18","Plano, recorrido",a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-011,Pila,centrada entre rieles,"Memoria vía del puente Rev. 5, S21",Franja hacia adentro,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-012,Puente estacionado,"testera a 0,50 m del extremo; 0,50 m entre puentes","Memoria vía del puente Rev. 5, S22","Recorrido 8,25 m",a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-013,Precio chapa 1¼″–2″,ARS/kg de la de 1″ (alto +20 %),"Memoria vía del puente Rev. 5, S23",Costo C1–C3,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-014,Colectora a lo largo,centrada en la vía,"Memoria vía del puente Rev. 5, S24",Plano,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-015,Largo de la pila,"STEP 27,66 m; real menor","Memoria vía del puente Rev. 5, S25",Plano,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-016,Fijación riel–chapa,"par de grampas c/0,6 m al precio del kit W14 (×0,5–1,5)","Memoria vía del puente Rev. 5, S26","5,2 M ARS",a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-017,Corte recto a medida,50.000 $/m (20.000–100.000),"Memoria vía del puente Rev. 5, S27",1–2 M ARS,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-018,Empalme soldado con END,200.000 $/m (100.000–400.000),"Memoria vía del puente Rev. 5, S28",≤2 M ARS,a definir,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-019,Stock chapa 1½″–2″,disponible en 1500×6000,"Memoria vía del puente Rev. 5, S29","C1, C3",a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
-S-020,IVA,misma base en todas las cotizaciones,"Memoria vía del puente Rev. 5, S30",Comparativa,a verificar,2026-12-02,,claude/memoria-via-puente-costos-rev5.tex
+S-001,Cargas de rueda y tiro,"100 / 153,8 kN por rueda (contrapeso 45 kN); tiro 10,6 kN","Memoria vía del puente Rev. 5, S1/S4",Todo; el tiro gobierna el levantamiento,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-002,h (holgura puente–colectora),≈100 mm,"Memoria vía del puente Rev. 5, S3",Franja hacia afuera,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-003,Precio del durmiente a medida,"proporcional al volumen del monoblock (×0,7–1,3)","Memoria vía del puente Rev. 5, S10","Costo D1, D2",a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-004,Kits W14 por durmiente,1 por durmiente (bajo: ½),"Memoria vía del puente Rev. 5, S11",9–10 M ARS,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-005,Flete,proporcional al peso,"Memoria vía del puente Rev. 5, S12",<5 %,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-006,Levantamiento admisible de la vía,"2 mm desde el asiento; rueda a ≥1,0 m del extremo","Memoria vía del puente Rev. 5, S14","Crítico: a 0,75 m no verifica ninguna opción",a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-007,Re del riel A75 grado 880,440 MPa,"Memoria vía del puente Rev. 5, S15",Riel,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-008,Densidad del hormigón,2400 kg/m³,"Memoria vía del puente Rev. 5, S16",Levantamiento,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-009,Módulo de balasto de la tosca,"44,8 MN/m³ (×0,5–2)","Memoria vía del puente Rev. 5, S17 — la memoria pide ensayo de placa, pero el proyecto no admite ensayos en obra: consultar con Fede","Presión, riel, levantamiento",a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-010,Largo de riel,"24 m por lado, compartido por los dos puentes","Memoria vía del puente Rev. 5, S18 — CONTRADICE el registro del 2 dic (recorridos de riel separados, uno por puente): consultar con Fede","Plano, recorrido",a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-011,Pila,centrada entre rieles,"Memoria vía del puente Rev. 5, S21",Franja hacia adentro,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-012,Puente estacionado,"testera a 0,50 m del extremo; 0,50 m entre puentes","Memoria vía del puente Rev. 5, S22","Recorrido 8,25 m",a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-013,Precio chapa 1¼″–2″,ARS/kg de la de 1″ (alto +20 %),"Memoria vía del puente Rev. 5, S23",Costo C1–C3,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-014,Colectora a lo largo,centrada en la vía,"Memoria vía del puente Rev. 5, S24",Plano,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-015,Largo de la pila,"STEP 27,66 m; real menor","Memoria vía del puente Rev. 5, S25",Plano,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-016,Fijación riel–chapa,"par de grampas c/0,6 m al precio del kit W14 (×0,5–1,5)","Memoria vía del puente Rev. 5, S26","5,2 M ARS",a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-017,Corte recto a medida,50.000 $/m (20.000–100.000),"Memoria vía del puente Rev. 5, S27",1–2 M ARS,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-018,Empalme soldado con END,200.000 $/m (100.000–400.000),"Memoria vía del puente Rev. 5, S28",≤2 M ARS,a definir,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-019,Stock chapa 1½″–2″,disponible en 1500×6000,"Memoria vía del puente Rev. 5, S29","C1, C3",a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
+S-020,IVA,misma base en todas las cotizaciones,"Memoria vía del puente Rev. 5, S30",Comparativa,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex

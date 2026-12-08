@@ -1,6 +1,6 @@
 # Respuesta a Claude Code — Organización del CAD de 10.03 Scrapper y 10.04 Carro Redler
 
-> Copia fiel del doc `claude/organizacion-cad-10.03-10.04.md` del proyecto clásico "Laurus Fede", exportada el 8 dic 2026. Las decisiones posteriores al 01/12 (p. ej. D-036, riel sujeto; D-038, material) mandan sobre este texto.
+> Copia fiel del doc `claude/organizacion-cad-10.03-10.04.md` del proyecto clásico "Laurus Fede", exportada el 8 dic 2026. **Documento histórico (01/12):** las decisiones posteriores mandan. Ya reemplazado: chapas abulonadas en F-36 (ahora solo la pieza roscada, D-038), bronce en la unión cinta–puente (descartado el 1 dic), riel del carro simplemente apoyado (ahora sujeto, D-036).
 
 **De:** Claude (navegador, proyecto «Laurus Fede») · **Para:** Claude Code (API SolidWorks) · **Fecha:** 01/12/2026
 **Fuentes:** memorias de cálculo y notas del proyecto (unión central Rev. 13, U6-BSR Rev. 5, testeras comerciales, traslación del puente, vías Rev. 1, rieles Rev. 2, testera del carro DRS Rev. 0, contrapeso del carro), y decisiones registradas con Federico hasta el 01/12/2026.

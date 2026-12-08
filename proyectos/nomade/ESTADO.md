@@ -8,8 +8,8 @@ Fuentes de este estado: docs del proyecto clásico `claude/estado-memorias-union
 | Parte | Estado |
 |---|---|
 | Puente | Cerrado: 20,5 m de luz, 1,85 m de alto, dos mitades de ≈ 3,3 t abulonadas en el centro |
-| Testeras del puente | Compradas: comerciales de 80 t, 4 ruedas Ø300, 4 × 7,5 HP, caja 1:30 |
-| Vía del puente | Riel A75 definido. Base: durmiente corto de hormigón 1080×260×260 c/350 (D1) recomendado; espera cotización del durmiente a medida |
+| Testeras del puente | Definidas (compra decidida, resumen del 3 dic): comerciales de 80 t, 4 ruedas Ø300, 4 × 7,5 HP, caja 1:30 |
+| Vía del puente | Riel A75 definido. Base: durmiente corto de hormigón 1080 mm c/350 (opción D1 de la memoria de la vía Rev. 5) recomendado; espera cotización del durmiente a medida |
 | Riel del carro | Macizo 2¼″ sobre HEB 120; tiene que ir sujeto (sin agujeros en el ala ni en el macizo); retención en estudio |
 | Carro del redler | En diseño de detalle: testeras armadas con Demag DRS 200, contrapeso de hormigón en canasto soldado, garra antivuelco |
 | Uniones | Memorias emitidas con cargas viejas: hay que recalcular con RISA V19 |
@@ -23,9 +23,10 @@ Fuentes de este estado: docs del proyecto clásico `claude/estado-memorias-union
 | Revisión independiente | EI/HI, llaves, BPJ y bridas, cuando estén con V19 | estado-memorias-uniones |
 | Unión cinta–puente | Memoria LaTeX por norma (opción R2, fatiga clase B) y después IDEA StatiCa | registro-uniones |
 | Uniones carro–redler (J1/J2) | Responder la propuesta R01 del fabricante; regulación de altura mecánica | registro-uniones |
-| Vía del puente | Cotización del durmiente a medida (D1 o D2); confirmar rueda a ≥ 1,0 m del extremo del riel (S14) | memoria-via-puente-costos-rev5 |
+| Vía del puente | Cotización del durmiente a medida (D1 o D2); confirmar rueda a ≥ 1,0 m del extremo del riel (S-006) | memoria-via-puente-costos-rev5 |
 | Carro y contrapeso | Detalle final y verificación tal como se construye; peso actualizado del redler | resumen-ejecutivo |
-| Topes de fin de carrera y secuencia de montaje/desmontaje mensual | Sin empezar | resumen-ejecutivo |
+| Topes y secuencia de montaje | Topes definidos: tope apretado al A75 en la vía y macizo ⅝″ en el riel del carro (candidatas a decisión), memoria de topes Rev. 0. Falta la secuencia de montaje/desmontaje mensual | registro, memorias/INDICE |
+| Verificación global de puente y carro | Verificaba con las cargas anteriores (resumen del 3 dic); hay que recalcularla con V19, con el riel sujeto (D-036) y el peso actualizado del redler | estado-memorias-uniones, resumen-ejecutivo |
 
 ## Bloqueado
 | Tema | Qué lo bloquea | Quién lo destraba |
@@ -39,9 +40,8 @@ Fuentes de este estado: docs del proyecto clásico `claude/estado-memorias-union
 | Configuración del puente | Solo testeras sobre riel, sin apoyos intermedios | — | 2026-10-30 |
 | Testera del puente | Comercial de 80 t | — | 2026-11-12 |
 | Riel de la vía del puente | A75 (DIN 536) | — | 2026-11-26 |
-| Uniones abulonadas a la testera | Chapas F-36, M20×60 10.9 en todo el puente, agujeros sin rosca en la testera | — | 2026-12-01 |
+| Uniones abulonadas a la testera | Base roscada F-36, chapas F-24 (D-038); M20×60 10.9 en todo el puente; agujeros sin rosca en la testera (D-033) | — | 2026-12-07 |
 | Material | Pieza roscada F-36; todo lo demás F-24 | — | 2026-12-07 |
-| Verificación global puente y carro | Verifica ISO 5049-1 + CIRSOC, 7 posiciones del redler, máximo ≈ 2/3 de capacidad; fatiga 10 años | Memorias del proyecto clásico | 2026-12-03 |
 
 ## Dónde están los archivos
 - Memorias (.tex): índice en `memorias/INDICE.md`. El texto está en el proyecto clásico "Laurus Fede"; el paquete completo (tex + figuras + scripts) en la PC de FEA, `D:\LAURUS\NEXA`.
