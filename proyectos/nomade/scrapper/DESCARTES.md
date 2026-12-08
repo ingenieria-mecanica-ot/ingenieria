@@ -82,3 +82,9 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 |---|---|
 | Mover o programar los trippers | Ya están fabricados; la pila es fija |
 | Alejar la colectora | Hay otros sistemas |
+
+## Criterios de verificación (8 dic)
+| Descartado | Motivo |
+|---|---|
+| CIDECT 3 y 8 como criterio de verificación de nudos de tubos | Es un manual; ya hay dos normas (ISO 5049-1, CIRSOC 301 / AISC 360-22) y Shigley de control (D-29) |
+| Interpretaciones de CIDECT 3 de nudos soldados Rev. 5: cartelas + columna como placa única (I-4), nota 1 de la tabla 3 en cruces en X (I-7), tope de f(n) de la tabla 12 (I-3), tabla 10 fuera de 90° (I-5), pandeo de pared lateral (I-6), largo mínimo de cordón en tubos ranurados (C-1b) | Caen con CIDECT. El modo de falla de la pared del tubo no se descarta: se verifica por CIRSOC 301 / AISC 360-22 |

@@ -2,7 +2,36 @@
 
 El texto de estos archivos está en el proyecto clásico "Laurus Fede" de claude.ai (ruta `claude/<archivo>`). El paquete completo de cada memoria (tex + figuras + scripts) está en la PC de FEA, `D:\LAURUS\NEXA`. **Pendiente:** subir ese paquete al repo desde Claude Code en esa PC (ver `handoffs/2026-12-08_migracion.md`).
 
-Las memorias usan cargas anteriores a RISA V19: hay que recalcularlas (ver `../ESTADO.md`).
+**TODAS A VERIFICAR (D-30, 8 dic 2026):** usan cargas anteriores a RISA V19. Ninguna es vigente para emitir hasta recalcular bajo las normas de trabajo 2.0 (ver `../ESTADO.md`).
+
+## Últimas versiones en chats (relevado el 8 dic; PDF y fuentes en las tarjetas de archivo de cada chat)
+
+| Chat | Memoria | Última |
+|---|---|---|
+| IDEA Statica y RISA 3D | Criterios de uniones abulonadas | Rev. 0 (7 dic) |
+| ídem | Unión central: junta del larguero inferior | Rev. 4 (7 dic) |
+| ídem | Unión central: llaves de las columnas (dos memorias) | Rev. 0 (7 dic) |
+| ídem | Unión central: empalme del riel | Rev. 0 (7 dic) |
+| ídem | Bridas a la testera: lateral, superior y de refuerzo | Rev. 0 (7 dic) |
+| ídem | Nudos soldados | Rev. 4 sin CIDECT; Rev. 5 con CIDECT (7 dic) |
+| ídem | Junta del cordón por Shigley | Rev. 2 (7 dic) |
+| ídem | Uniones abulonadas | Rev. 5 (1 dic) |
+| ídem | Fatiga de soldaduras | Rev. 7 (1 dic) |
+| ídem | Resistencia y fatiga del puente | Rev. 0 (30 nov) |
+| ídem | Puente ISO 5049-1 | Rev. 1 (30 nov) |
+| ídem | Procedimiento de verificación ISO 5049-1 | Rev. 4 (2 dic) |
+| ídem | Topes de la barra de rodadura | Rev. 0 (2 dic) |
+| Contrapeso para redler | Uniones carro–redler | Rev. 0 (7 dic) |
+| ídem | Contrapeso: uniones | Rev. 0 (27 nov) |
+| ídem | Especificación de interfaz carro–redler | Rev. C (24 nov) |
+| Diseño de testera y traslación | Rueda–riel | Rev. 2 (1 dic) |
+| ídem | Carro | Rev. 4 (26 nov) |
+| ídem | Motorreductor del carro | Rev. 0 (27 nov) |
+| ídem | Rieles y uniones | Rev. 2 (26 nov) |
+| Diseño de unión puente-cinta | Unión cinta–puente | Rev. 1 (7 dic) |
+| Integración del puente con cinta | Vía del puente | Rev. 5 (2 dic) |
+
+Sin memoria: sujeción del riel del carro (opción E) y garra antivuelco del puente.
 
 ## Memorias de cálculo (.tex)
 
