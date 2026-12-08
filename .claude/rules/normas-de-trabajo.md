@@ -1,6 +1,6 @@
 # NORMAS DE TRABAJO — PROYECTOS DE DISEÑO E INGENIERÍA (Fede)
 
-**Versión:** 1.1 · 7 dic 2026 · Marca de verificación: NORMAS-ING-1.1-REPO (si el usuario pregunta qué reglas cargaste, nombrá esta marca y las demás que tengas)
+**Versión:** 1.2 · 7 dic 2026 · Marca de verificación: NORMAS-ING-1.2-REPO (si el usuario pregunta qué reglas cargaste, nombrá esta marca y las demás que tengas)
 **Aplica a:** todos los proyectos de trabajo de la organización `ingenieria-mecanica-ot` (hoy Laurus, Nómade y Silo, y los que se sumen). No aplica a temas personales.
 **Fuente única:** este archivo, en el repo `ingenieria-mecanica-ot/ingenieria`, ruta `.claude/rules/normas-de-trabajo.md`. Cada hilo que clona el repo lo lee al arrancar. El plugin `ingenieria` (carpeta `plugin/`) lleva un resumen fijo para el chat, Cowork y Claude Code. Las instrucciones de cada proyecto solo resumen estas normas y agregan el contexto propio del proyecto. Si una regla cambia, se cambia acá (con una entrada en el registro de cambios, §16) y no en las instrucciones de un proyecto.
 
@@ -160,12 +160,12 @@ Plantillas de referencia (si faltan, se piden; **no** se reconstruyen de memoria
 11.4. CFD: OpenFOAM (WSL/Ubuntu).
 11.5. Estructuras: RISA-3D; uniones en IDEA StatiCa (skill `ideastatica:connection-api` cuando esté disponible).
 11.6. Simulación y cálculo: Python (stack habitual: psychrolib, CoolProp, pvlib, ht, pydantic, SALib, uv, indeterminatebeam); MATLAB como herramienta heredada.
-11.7. Citas de papers: DOI + ubicación exacta (tabla/figura/ecuación) + cita textual. Gestor: Zotero.
+11.7. Citas: DOI + ubicación exacta (tabla/figura/ecuación) + cita textual. Zotero es el gestor de referencias (fichas, colecciones por tema y proyecto, claves de cita estables); no es la fuente del texto, que sigue siendo el .md/PDF de la biblioteca. Better BibTeX exporta `referencias.bib` al repo y las memorias citan con `\cite{}`.
 11.8. Marco de decisión recurrente: análisis "make or buy", técnico y económico a la vez.
 
 ## 12. Skills, plugins y herramientas
 
-12.1. Aprovechar al máximo Context-Mode (debe estar disponible siempre, en todos los chats, proyectos y entornos), caveman, ponytail, I Have ADHD y toda otra skill o herramienta disponible que facilite el trabajo (lectura de PDF, planillas, Word, IDEA StatiCa API, Wolfram, etc.).
+12.1. Plugins de uso permanente, instalados en la cuenta de claude.ai (`herramientas/instalar-entorno.md`): `ingenieria` (estas normas), `context-mode` (ahorro de contexto), `caveman` e `i-have-adhd` (respuestas cortas), `ponytail` (código mínimo). Además, toda otra skill o herramienta disponible que facilite el trabajo (lectura de PDF, planillas, Word, IDEA StatiCa API, Wolfram, etc.). En el chat web y el celular solo cargan las skills: context-mode y los hooks no corren ahí.
 12.2. Los hilos en la nube no tienen los plugins instalados solo en la PC de Fede. Para que los tengan, las skills se habilitan en la cuenta de claude.ai y los servidores MCP se conectan como conectores en claude.ai/customize/connectors.
 12.3. Al cierre de cada tarea se informa: skills/plugins usados · los que correspondían y no se usaron (motivo) · los que no están disponibles en ese entorno.
 
@@ -201,5 +201,6 @@ Lo que no pudo verificarse se declara explícitamente; nunca se presenta como ve
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 1.2 | 7 dic 2026 | Plugins de uso permanente y su alcance por superficie (§12.1); rol de Zotero (§11.7). |
 | 1.1 | 7 dic 2026 | Pasa al repo `ingenieria-mecanica-ot/ingenieria`: rutas de plantillas y macros, bibliografía por Drive (.md + catálogo, en piloto), decisiones y handoffs en el repo (§15.1, §15.4), fuente de artefactos (§9.5), formato de respuestas (§1.5). |
 | 1.0 | 7 dic 2026 | Primera versión: consolida las instrucciones del proyecto clásico "Laurus Fede" y las preferencias acumuladas sep–dic 2026. Completa el formato de planos (antes pendiente). Deja a confirmar el separador decimal y el idioma de SolidWorks. |

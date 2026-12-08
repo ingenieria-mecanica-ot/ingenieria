@@ -1,0 +1,33 @@
+# Instalar el entorno: mismas reglas y plugins en todos lados
+
+Se hace **una sola vez**. Después, todo lugar donde se use la cuenta carga lo mismo.
+
+## Qué se instala
+| Plugin | Marketplace | Qué hace | Dónde funciona |
+|---|---|---|---|
+| `ingenieria` | `ingenieria-mecanica-ot/ingenieria` | Normas, inicio de tarea, handoff | Skills: en todos lados. Hook de reglas: Claude Code y Cowork |
+| `context-mode` | `mksglu/context-mode` | Saca las salidas grandes del contexto (ahorro de tokens) | Claude Code y Cowork. **No en el chat web ni en el celular**: el chat no corre hooks ni servidores MCP locales |
+| `caveman` | `JuliusBrussee/caveman` | Respuestas cortas | Siempre activo donde corren hooks; en el chat, como skill |
+| `i-have-adhd` | `ayghri/i-have-adhd` | Respuesta primero, pasos numerados | Se activa con `/i-have-adhd`; siempre activo solo con su hook opcional |
+| `ponytail` | `DietrichGebert/ponytail` | Código y scripts mínimos | Claude Code (necesita `node`) |
+
+## Paso 1 — Cuenta de claude.ai (cubre chat, celular, Cowork, Claude Code e hilos)
+1. claude.ai → Customize → Plugins → Add → **Add marketplace**, cinco veces:
+   `ingenieria-mecanica-ot/ingenieria` · `mksglu/context-mode` · `JuliusBrussee/caveman` · `ayghri/i-have-adhd` · `DietrichGebert/ponytail`
+2. Activar: `ingenieria`, `context-mode`, `caveman`, `i-have-adhd`, `ponytail`. **No** activar `ingenieria-kit` acá: en claude.ai las dependencias no se instalan solas.
+3. Lo activado en la cuenta llega a Claude Code en cada PC como `<plugin>@synced` al iniciar sesión, y a los hilos y sesiones en la nube.
+
+## Paso 2 — Cada PC (solo si algo no aparece después del paso 1)
+```
+claude plugin list
+claude plugin install ingenieria-kit --marketplace ingenieria-mecanica-ot/ingenieria
+```
+- Si un plugin aparece dos veces (copia local vieja + `@synced`), dejar una sola: `claude plugin uninstall <plugin>@<marketplace>` para la local.
+- `context-mode`: verificar con `/context-mode:ctx-doctor`. Requiere Node.js 18 o más.
+- Repo privado: si falla el clon, `gh auth login` o `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+
+## Paso 3 — Repo `ingenieria`
+`.claude/settings.json` ya declara los cinco marketplaces y los plugins activos. Quien abra el repo en Claude Code los tiene declarados; si falta alguno, Claude Code avisa que está activado y no instalado.
+
+## Límite que no se puede saltear
+El chat de claude.ai (web, escritorio, celular) solo carga **skills**: no corre hooks ni MCP locales. Ahí no hay context-mode ni activación automática por hook. Lo que llega al chat: la skill `normas-de-trabajo` (con la regla de respuestas cortas) y tus preferencias de cuenta.

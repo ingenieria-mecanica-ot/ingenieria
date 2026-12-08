@@ -5,7 +5,7 @@
 **Marcas de verificación** (cada fuente de reglas tiene la suya):
 | Marca | Viene de | Llega a |
 |---|---|---|
-| `NORMAS-ING-1.1-REPO` | `.claude/rules/normas-de-trabajo.md` del repo | Hilos y Claude Code abiertos sobre este repo |
+| `NORMAS-ING-1.2-REPO` | `.claude/rules/normas-de-trabajo.md` del repo | Hilos y Claude Code abiertos sobre este repo |
 | `NORMAS-ING-0.1.0-HOOK` | Hook de inicio de sesión del plugin | Claude Code y Cowork (en hilos: a verificar) |
 | `NORMAS-ING-0.1.0-SKILL` | Skill `normas-de-trabajo` del plugin | Chat, Cowork, Claude Code, hilos (cuando la tarea es técnica) |
 
@@ -44,7 +44,7 @@ Completar la columna Resultado y decidir:
 ## Resultados ya obtenidos (7 dic 2026, sesión en la nube de Claude Code)
 | # | Resultado |
 |---|---|
-| REPO | Cargó. La sesión en la nube leyó `CLAUDE.md` y `.claude/rules/normas-de-trabajo.md` al registrar el repo (marca `NORMAS-ING-1.1-REPO`). |
+| REPO | Cargó. La sesión en la nube leyó `CLAUDE.md` y `.claude/rules/normas-de-trabajo.md` al registrar el repo (marca `NORMAS-ING-1.1-REPO`, versión de ese momento). |
 | Validador | `claude plugin validate` pasó, con un solo aviso: falta el ícono del plugin. |
 | F2 (parcial) | El conector de Drive **encuentra** las normas en .md por búsqueda de texto completo dentro de la carpeta `Normas` (8 documentos: AISC 360-22, CIRSOC 301 y 304, FEM 2.131/2.132, ISO 5049-1, tres IRAM-IAS). El fragmento que devuelve es el comienzo del archivo, no el lugar donde aparece la búsqueda. Los .md grandes (AISC 360-22: 5,7 MB; CIRSOC 304: 2,8 MB) superan lo que el conector entrega de una vez. |
 | Escritura en Drive | El conector no puede crear ni cambiar archivos en carpetas que no creó (`canAddChildren: false`). El catálogo lo tiene que generar el proceso de la biblioteca en la PC. |

@@ -1,0 +1,23 @@
+{
+  "name": "ingenieria-kit",
+  "version": "0.1.0",
+  "description": "Instala de una vez los plugins de terceros que usa la oficina técnica: ahorro de contexto (context-mode), respuestas cortas (caveman, i-have-adhd) y código mínimo (ponytail).",
+  "dependencies": [
+    {
+      "name": "context-mode",
+      "marketplace": "context-mode"
+    },
+    {
+      "name": "caveman",
+      "marketplace": "caveman"
+    },
+    {
+      "name": "i-have-adhd",
+      "marketplace": "i-have-adhd"
+    },
+    {
+      "name": "ponytail",
+      "marketplace": "ponytail"
+    }
+  ]
+}
