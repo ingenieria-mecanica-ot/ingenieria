@@ -1,6 +1,6 @@
 # Proyectos con hilos en claude.ai: cómo crearlos
 
-Tres proyectos de trabajo: **Laurus (invernadero)**, **Nómade (arena)** y **Silo (agro)**. Las normas viven en el repo y en el plugin `ingenieria`; las instrucciones del proyecto solo apuntan a ellas y agregan el contexto propio. Si una regla cambia, se cambia en `.claude/rules/normas-de-trabajo.md`, no acá.
+Tres proyectos de trabajo: **Laurus (invernadero)**, **Nómade (arena)** y **Arien (silos)**. Las normas viven en el repo y en el plugin `ingenieria`; las instrucciones del proyecto solo apuntan a ellas y agregan el contexto propio. Si una regla cambia, se cambia en `.claude/rules/normas-de-trabajo.md`, no acá.
 
 ## Pasos (por proyecto)
 1. claude.ai → Code → **Nuevo proyecto**. Nombre: el de la tabla.
@@ -13,7 +13,7 @@ Tres proyectos de trabajo: **Laurus (invernadero)**, **Nómade (arena)** y **Sil
 |---|---|---|---|
 | Laurus | Laurus (invernadero) | `proyectos/laurus/` | Laurus (invernadero) |
 | Nómade | Nómade (arena) | `proyectos/nomade/` | Nómade (arena) |
-| Silo | Silo (agro) | `proyectos/silo/` | Silo (agro) |
+| Arien | Arien (silos) | `proyectos/arien/` | Arien (silos) |
 
 ## Bloque común (va al principio de los tres)
 ```
@@ -21,7 +21,7 @@ Proyecto de trabajo de la oficina técnica (organización ingenieria-mecanica-ot
 
 Al empezar cualquier tarea: leé proyectos/<proyecto>/CLAUDE.md, ESTADO.md, DECISIONES.md y el último handoff; después la skill inicio-tarea (todas las preguntas juntas y numeradas). Al cerrar: skill handoff (handoff, ESTADO, DECISIONES, supuestos.csv, commit en la rama del hilo y PR).
 
-Skills de trabajo del plugin: memoria-calculo, verificacion-uniones-acero, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
+Skills de trabajo del plugin: memoria-calculo, verificacion-uniones, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
 
 Bibliografía: Drive "02 - Bibliografía Técnica" (CATALOGO.md + .md por capítulo). Nunca citar algo que no se leyó en la sesión.
 
@@ -47,13 +47,13 @@ Historial sep–dic 2026: proyectos/nomade/memoria-inicial/. Decisiones: DECISIO
 Artefactos: carpeta "Nómade (arena)" de la página Artifacts.
 ```
 
-## Silo (agro)
+## Arien (silos)
 ```
 [bloque común]
 
-Proyecto: Silo. Carpeta del repo: proyectos/silo/. Todavía sin definir: arrancar con la skill inicio-tarea y completar proyectos/silo/CLAUDE.md con lo que Fede defina.
-Artefactos: carpeta "Silo (agro)" de la página Artifacts.
+Proyecto: Arien. Carpeta del repo: proyectos/arien/. Todavía sin definir: arrancar con la skill inicio-tarea y completar proyectos/arien/CLAUDE.md con lo que el responsable defina.
+Artefactos: carpeta "Arien (silos)" de la página Artifacts.
 ```
 
-## Proyecto clásico "Laurus Fede"
+## Proyecto clásico "Laurus el responsable"
 Queda como **archivo de solo lectura**: no se borra. Tiene el texto de las memorias, las notas y la bibliografía adjunta. Cuando todo esté en el repo (paquete de `D:\LAURUS\NEXA` incluido), se puede archivar.

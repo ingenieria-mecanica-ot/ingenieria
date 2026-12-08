@@ -10,7 +10,7 @@
 |---|---|---|
 | <tema> | hecho / en curso / bloqueado | <qué falta o qué lo bloquea> |
 
-## Decisiones de Fede
+## Decisiones del responsable
 | ID | Decisión | Motivo | Reemplaza |
 |---|---|---|---|
 | D-NNN | | | |
@@ -33,7 +33,7 @@
 ## Pendientes y próximos pasos
 1.
 
-## Preguntas abiertas para Fede
+## Preguntas abiertas para el responsable
 1.
 
 ## Primer mensaje sugerido para retomar

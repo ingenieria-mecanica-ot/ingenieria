@@ -1,6 +1,6 @@
 ---
 name: solidworks-macros-tablas
-description: Escribir o corregir macros VBA de SolidWorks, archivos de ecuaciones y tablas de diseño (Excel) para SolidWorks. Usar cuando Fede pide una macro, cambiar una macro del banco, exportar piezas o STEP, cargar propiedades, o armar una tabla de diseño o un archivo de ecuaciones.
+description: Escribir o corregir macros VBA de SolidWorks, archivos de ecuaciones y tablas de diseño (Excel) para SolidWorks. Usar cuando el responsable pide una macro, cambiar una macro del banco, exportar piezas o STEP, cargar propiedades, o armar una tabla de diseño o un archivo de ecuaciones.
 ---
 
 # SolidWorks: macros, ecuaciones y tablas de diseño
@@ -9,7 +9,7 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §9.4 y §11.1–11.2, y el banco `
 
 ## Macros VBA
 1. Leer el banco antes de escribir: ¿ya existe una macro que lo haga? Reusar.
-2. Numeración: la del banco de Fede. La n.º 16 exporta gussets/bridas a STEP; cada macro nueva toma el número libre siguiente del banco.
+2. Numeración: la del banco del responsable. La n.º 16 exporta gussets/bridas a STEP; cada macro nueva toma el número libre siguiente del banco.
 3. **Firma de cada llamada de la API:** antes de usar un método que el banco no usó, buscarlo en la documentación (Context7 tiene la API de SolidWorks: `/websites/help_solidworks_english_api`). No adivinar métodos ni argumentos.
 4. Confirmar el idioma de la instalación en esa PC (nombres de planos, sufijos `@Ecuaciones`/`@Equations`): es un dato a confirmar en las normas.
 5. Macros que modifican: no guardan solas salvo pedido; dejan log `log_<macro>.txt` con `[OK] / [REVISAR] / [ERROR]`; tienen modo `SOLO_PRUEBA_N`.
@@ -27,4 +27,4 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §9.4 y §11.1–11.2, y el banco `
 - Propiedad de sección: se llama "Description".
 
 ## Separador decimal
-Fede trabaja en dos PC (una con coma, otra con punto). Toda planilla que se pegue en otro programa (IDEA StatiCa, SolidWorks) permite elegir el separador.
+Hay PC con coma y PC con punto como separador. Toda planilla que se pegue en otro programa (IDEA StatiCa, SolidWorks) permite elegir el separador.

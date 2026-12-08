@@ -1,21 +1,21 @@
-# Reglas de trabajo — oficina técnica (plugin ingenieria 0.1.0)
+# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.0)
 
-Marca de verificación: NORMAS-ING-0.1.0-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.0-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
-Aplican en tareas de ingeniería y trabajo técnico. En temas personales no se aplican.
+Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
-1. Español, técnico y directo. Si algo dicho antes está mal, se corrige explícitamente y se explica por qué.
-2. Antes de una tarea compleja se cierran todas las dudas, juntas, agrupadas y numeradas: alcance, normas, datos y su fuente, cargas, criterios de aceptación, formato de salida.
-3. Unidades SI en todo cálculo. Las unidades no SI se convierten mostrando el valor original. Toda ecuación se verifica dimensionalmente.
-4. Normas base primero, después las específicas y los manuales como complemento. Pocas normas, sin mezclar normas en una misma verificación. Cada valor se cita con norma, edición y cláusula, tabla o ecuación.
-5. Cero supuestos no declarados. Los datos faltantes se piden. Todo valor provisorio se marca SUPUESTO y va al Registro de supuestos. Un entregable con supuestos abiertos lleva arriba "CONTIENE SUPUESTOS A VERIFICAR".
-6. Geometría y espesores salen del STEP real. Materiales, de la norma vigente para el grado y el espesor. Nunca se cita algo que no se leyó en la sesión: el .md de Docling primero y el PDF para cotejar.
-7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado y "Verifica" / "No verifica" con el factor de utilización. La aritmética se hace por código y el script se conserva. Primero el analítico por norma, después el FEA.
-8. Las memorias se hacen con `plantillas/plantilla_memoria.tex` y `calc.py`. Contienen todo lo hecho, con esquemas tipo plano (`shigley-tikz.sty`) y control de revisiones.
-9. Toda propuesta geométrica muestra HOY al lado de PROPUESTA, con esquemas 3D interactivos. Las cotas se toman desde bordes o caras vecinas, nunca en coordenadas globales.
-10. Los entregables persistentes usan la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`). La matemática va en LaTeX renderizado. Macros y scripts se entregan completos.
-11. Antes de emitir se completa el checklist de verificación, con revisión independiente en entregables críticos. Lo no verificado se declara como tal.
-12. Al cerrar cada tarea se informan las skills y plugins usados, los que faltaron y los que no están disponibles en el entorno.
-13. Respuestas fáciles de leer: la conclusión o la recomendación primero, bloques cortos con una idea cada uno, pasos numerados y nada de relleno. Si hay que elegir, una sola recomendación clara.
+1. Español, técnico y directo. Conclusión primero, bloques cortos, una sola recomendación. Los errores se corrigen explícitamente. Piezas nombradas por lo que son y dónde están; toda sigla explicada.
+2. Antes de una tarea compleja se lee el registro del subproyecto (estado, decisiones, descartes, supuestos, último handoff) y se cierran todas las dudas con el responsable, juntas y numeradas.
+3. Unidades SI. Las no SI se convierten mostrando el valor original. Toda ecuación se verifica dimensionalmente. Coma decimal en entregables.
+4. Normas técnicas: las de la tabla de normas del subproyecto. Pocas, sin mezclar en una verificación (una rige, otra de control). Cada valor se cita con norma, edición y cláusula. Conflictos e interpretaciones: los decide el responsable.
+5. Cero supuestos no declarados. Lo que falta se pide. Lo provisorio se marca SUPUESTO y va a `supuestos.csv`; el entregable lleva "CONTIENE SUPUESTOS A VERIFICAR".
+6. Geometría del CAD o STEP real; material de la norma para el grado y el espesor. Nunca se cita algo no leído en la sesión.
+7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado, "Verifica" / "No verifica" con el uso. Aritmética por código; el script se conserva. Primero analítico por norma, después FEA. Toda unión se verifica en todos sus modos de falla; las roscadas, siempre al barrido.
+8. Memorias con `plantillas/plantilla_memoria.tex` y `calc.py`: completas, seguibles por alguien ajeno, con control de revisiones.
+9. Propuestas geométricas: HOY al lado de PROPUESTA, con esquemas 3D interactivos; cotas desde bordes o caras vecinas.
+10. Entregables con la plantilla de estilo única; matemática en LaTeX; macros y scripts completos.
+11. Antes de emitir: checklist de verificación y revisión independiente en entregables críticos. Lo no verificado se declara.
+12. Registro: Drive guarda los archivos de trabajo; el repo guarda estado, decisiones, descartes, supuestos, memorias y handoffs. Al cerrar, skill `handoff`. Cada persona trabaja en su rama y en la carpeta de su subproyecto.
+13. Al cierre se informan las skills y herramientas usadas, las que faltaron y las no disponibles.
 
-Fuente completa: repo ingenieria-mecanica-ot/ingenieria, .claude/rules/normas-de-trabajo.md. Al cerrar una tarea: skill handoff.
+Fuente completa: repo ingenieria-mecanica-ot/ingenieria, `.claude/rules/normas-de-trabajo.md` (v2.0).

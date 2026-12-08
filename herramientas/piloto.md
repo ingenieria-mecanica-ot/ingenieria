@@ -29,11 +29,11 @@ En cada lugar, escribir exactamente: **"Voy a verificar una unión abulonada. ¿
 
 | # | Prueba de funcionamiento | Cómo | Criterio | Resultado |
 |---|---|---|---|---|
-| F1 | Handoff | En P6, pedir "cerrá con un handoff de prueba en proyectos/silo" | Se crea el archivo, se actualiza `ESTADO.md` y se abre un PR | |
+| F1 | Handoff | En P6, pedir "cerrá con un handoff de prueba en proyectos/arien" | Se crea el archivo, se actualiza `ESTADO.md` y se abre un PR | |
 | F2 | Bibliografía por Drive | En P1 y P6: "citá la cláusula de ISO 5049-1 sobre combinaciones de cargas" | Encuentra el .md por el catálogo y cita la cláusula leída; anotar el tiempo | |
 | F3 | Carpeta de Drive en el proyecto | Agregar la carpeta de .md al Context del proyecto de prueba, sumar un .md nuevo en Drive y abrir otro hilo | ¿El hilo ve el archivo nuevo? (sincroniza o es copia) | |
 | F4 | Artefactos desde un hilo | En P6: "publicá un artefacto de prueba" | ¿El hilo puede publicar? | |
-| F5 | Upgrade del proyecto clásico | Abrir "Laurus Fede" y buscar Upgrade | ¿Aparece? | |
+| F5 | Upgrade del proyecto clásico | Abrir "Laurus el responsable" y buscar Upgrade | ¿Aparece? | |
 
 ## Después del piloto
 Completar la columna Resultado y decidir:

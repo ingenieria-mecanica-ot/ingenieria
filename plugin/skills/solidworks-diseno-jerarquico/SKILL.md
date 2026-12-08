@@ -5,7 +5,7 @@ description: Ordenar, crear o reestructurar modelos de SolidWorks con diseño je
 
 # SolidWorks: diseño jerárquico
 
-Fuente: instrucciones de la reorganización del CAD del proyecto 10 (3 dic 2026), copiadas en `proyectos/nomade/memoria-inicial/instrucciones-reorganizacion-solidworks.md`. Árbol y codificación del proyecto 10: `proyectos/nomade/memoria-inicial/organizacion-cad-10.03-10.04.md` (histórico: lo marcado PROPUESTO ahí no es regla). En otro proyecto, estas reglas se confirman con Fede en `inicio-tarea`. Las macros, en `macros/banco-macros-solidworks.md` (skill `solidworks-macros-tablas`). Sin cálculo estructural acá: si la tarea lo necesita, pasa a `memoria-calculo`.
+Fuente: instrucciones de la reorganización del CAD del proyecto 10 (3 dic 2026), copiadas en `proyectos/nomade/memoria-inicial/instrucciones-reorganizacion-solidworks.md`. Árbol y codificación del proyecto 10: `proyectos/nomade/memoria-inicial/organizacion-cad-10.03-10.04.md` (histórico: lo marcado PROPUESTO ahí no es regla). En otro proyecto, estas reglas se confirman con el responsable en `inicio-tarea`. Las macros, en `macros/banco-macros-solidworks.md` (skill `solidworks-macros-tablas`). Sin cálculo estructural acá: si la tarea lo necesita, pasa a `memoria-calculo`.
 
 ## 0. Antes de tocar archivos
 1. Skill `inicio-tarea`: alcance, archivos involucrados, qué queda intacto, criterio de aceptación y cómo se verifica.
@@ -34,7 +34,7 @@ El esqueleto es el único componente fijo. Mates contra planos y orígenes, no c
 Código, Description (nombre real de la propiedad), Material vinculado al de SolidWorks (solo de la librería propia, leída de la norma), Espesor, Proceso, Proveedor, Estado, Revisión, Cantidad, Peso vinculado a SW-Mass. El BOM lee propiedades; nunca texto a mano.
 
 ## 6. Seguridad
-Lotes: primero 1–3 archivos, revisión de Fede, después el resto. Nunca borrar: lo que sobra va a `_a_borrar/`. Renombrar o mover solo con SolidWorks, Pack and Go o la API.
+Lotes: primero 1–3 archivos, revisión del responsable, después el resto. Nunca borrar: lo que sobra va a `_a_borrar/`. Renombrar o mover solo con SolidWorks, Pack and Go o la API.
 
 ## 7. Antes de dar por terminado
 Reconstrucción forzada sin errores en todas las configuraciones · croquis definidos · mates sanos · referencias solo al esqueleto · propiedades vinculadas · masa antes/después igual si era solo organización · interferencias revisadas si se tocó geometría · logs revisados · `ESTADO.md` y `DECISIONES.md` del proyecto actualizados · revisión independiente en cambios grandes.

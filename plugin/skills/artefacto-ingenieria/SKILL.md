@@ -1,6 +1,6 @@
 ---
 name: artefacto-ingenieria
-description: Crear o actualizar un artefacto (página HTML publicada) de un proyecto de ingeniería con la plantilla de estilo única de la oficina, incluidos esquemas 3D interactivos y comparaciones HOY / PROPUESTA. Usar para cuadernos de diseño, comparación de opciones, visores 3D de uniones o cualquier entregable visual que Fede vaya a volver a abrir o compartir.
+description: Crear o actualizar un artefacto (página HTML publicada) de un proyecto de ingeniería con la plantilla de estilo única de la oficina, incluidos esquemas 3D interactivos y comparaciones HOY / PROPUESTA. Usar para cuadernos de diseño, comparación de opciones, visores 3D de uniones o cualquier entregable visual que el responsable vaya a volver a abrir o compartir.
 ---
 
 # Artefacto de ingeniería
@@ -22,6 +22,6 @@ Leer `plantilla-estilo-artefactos.md` antes de escribir. Ficha técnica de talle
 
 ## 4. Publicar y registrar
 1. Guardar la fuente en `proyectos/<proyecto>/artefactos/<nombre>/index.html`.
-2. Publicar (o republicar en el mismo slug) y moverlo a la carpeta del proyecto en la página Artifacts ("Laurus (invernadero)", "Nómade (arena)", "Silo (agro)", "Común").
+2. Publicar (o republicar en el mismo slug) y moverlo a la carpeta del proyecto en la página Artifacts ("Laurus (invernadero)", "Nómade (arena)", "Arien (silos)", "Común").
 3. Actualizar `artefactos/INDICE.md`: link, versión publicada y commit.
 4. Si el hilo no puede publicar, entregar el HTML autocontenido y dejarlo anotado en el handoff.

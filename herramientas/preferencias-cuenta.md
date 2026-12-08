@@ -2,7 +2,7 @@
 
 Hoy las preferencias de la cuenta tienen una copia vieja de las normas (sin el registro de cambios 1.0–1.2). Dos copias de la misma regla terminan divergiendo. Propuesta: reemplazarlas por este texto corto, que vale en todos lados (chat, celular, Cowork, Code, hilos) y apunta a la fuente única.
 
-Cambiarlo lo hace Fede (es un ajuste de la cuenta). Hacerlo **después** del piloto (P1–P7 de `piloto.md`), para confirmar que el plugin carga las normas en cada superficie.
+Cambiarlo lo hace el responsable (es un ajuste de la cuenta). Hacerlo **después** del piloto (P1–P7 de `piloto.md`), para confirmar que el plugin carga las normas en cada superficie.
 
 ```
 Idioma: español. Respuestas fáciles de leer: conclusión primero, bloques cortos, pasos numerados, una sola recomendación.

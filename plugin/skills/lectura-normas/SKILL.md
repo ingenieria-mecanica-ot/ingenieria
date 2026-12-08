@@ -26,8 +26,8 @@ Norma + edición + cláusula/tabla/ecuación/figura, más una cita textual breve
 ## Uso de las normas
 - Solo las indispensables, más las que aportan datos (IRAM, aceros). Antes que sumar normas, a lo sumo un manual.
 - No mezclar normas en una verificación: una rige y otra va como control, rotulada.
-- Interpretaciones: se discuten con Fede antes de aplicarlas y quedan en `DECISIONES.md`.
+- Interpretaciones: se discuten con el responsable antes de aplicarlas y quedan en `DECISIONES.md`.
 - Extrapolaciones declaradas. "No encontrado" es un veredicto válido.
 
 ## Si el documento no está en el catálogo
-Decirlo, pedir el PDF y anotarlo como pendiente. Un documento nuevo entra en dos versiones: PDF y .md de Docling, y se agrega al catálogo (lo hace el proceso local de Fede).
+Decirlo, pedir el PDF y anotarlo como pendiente. Un documento nuevo entra en dos versiones: PDF y .md de Docling, y se agrega al catálogo (lo hace el proceso local del responsable).

@@ -7,7 +7,7 @@ description: Comparar alternativas de diseño o de compra (make or buy, opciones
 
 Fuente: `.claude/rules/normas-de-trabajo.md` §1.5, §4, §6 y §11.8 (make or buy, técnico y económico a la vez).
 
-## 1. Fijar el marco con Fede (skill `inicio-tarea`)
+## 1. Fijar el marco con el responsable (skill `inicio-tarea`)
 - Qué se decide y qué queda fijo (decisiones vigentes D-NNN que no se tocan).
 - Criterio de aceptación técnico (p. ej. todo aprovechamiento ≤ 70 %) y restricciones duras del proyecto (espacio, taller, no excavar, sin ensayos).
 - Qué costos entran (p. ej. solo materiales) y con qué fecha y moneda.
@@ -19,7 +19,7 @@ Todas las razonables, cada una con un ID corto (D1, C1…). Las que violan una r
 Primero lo técnico, por norma y con cálculo por código (skill `memoria-calculo` si se emite). Una opción que no verifica no pasa a la comparación económica. Barrer el parámetro incierto (p. ej. 0,5k–2k) en lugar de elegir un valor.
 
 ## 4. Costos
-- Precios con fuente y fecha (cotización, web, dato de Fede). Los estimados son SUPUESTOS con rango bajo/alto.
+- Precios con fuente y fecha (cotización, web, dato del responsable). Los estimados son SUPUESTOS con rango bajo/alto.
 - Rango total: todos los supuestos en su valor bajo y alto a la vez.
 - Calcular cuánto tendría que cambiar un precio para que gane otra opción (empate).
 

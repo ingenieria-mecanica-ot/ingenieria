@@ -56,7 +56,7 @@ Revisar con `claude plugin list` y `claude mcp list`. En la PC principal hay ras
 
 ## Limpieza ejecutada — 7 dic 2026
 
-Quitados de la cuenta (pedido de Fede: borrar lo que no sirve para el trabajo):
+Quitados de la cuenta (pedido del responsable: borrar lo que no sirve para el trabajo):
 Apollo.io, Brand Voice (×2), caveman (akramsystems, duplicado), Claude for Financial Advisors, Claude for Manufacturing, code-modernization, code-simplifier, Customer Support, Data, Design (×2), Engineering (×2), Enterprise Search (×2), equity-research, feature-dev, Finance (×2), frontend-design, investment-banking, Legal, market-researcher, Marketing, Notion (plugin), Operations, private-equity, Product Management, Productivity, project-artifact, receipts, Sales, session-report.
 
 Conectores conservados (se destildaron en cada diálogo de "Quitar"): Google Drive, Notion, OpenAlex, Wolfram, Context7, Claude Academy, GitHub.

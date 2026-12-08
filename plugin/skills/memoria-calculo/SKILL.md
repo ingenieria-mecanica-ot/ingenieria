@@ -1,6 +1,6 @@
 ---
 name: memoria-calculo
-description: Armar, revisar o actualizar una memoria de cálculo técnica en LaTeX con la plantilla de la oficina (calc.py + plantilla_memoria.tex). Usar cuando Fede pide una memoria, una verificación por norma para emitir, una nueva revisión (Rev. N) de una memoria existente o cuando un cálculo tiene que quedar documentado para alguien ajeno al proyecto.
+description: Armar, revisar o actualizar una memoria de cálculo técnica en LaTeX con la plantilla de la oficina (calc.py + plantilla_memoria.tex). Usar cuando el responsable pide una memoria, una verificación por norma para emitir, una nueva revisión (Rev. N) de una memoria existente o cuando un cálculo tiene que quedar documentado para alguien ajeno al proyecto.
 ---
 
 # Memoria de cálculo
