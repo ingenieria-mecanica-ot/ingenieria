@@ -11,49 +11,46 @@ Tres proyectos de trabajo: **Laurus (invernadero)**, **Nómade (arena)** y **Ari
 
 | Proyecto | Nombre en claude.ai | Carpeta del repo | Carpeta de artefactos |
 |---|---|---|---|
-| Laurus | Laurus (invernadero) | `proyectos/laurus/` | Laurus (invernadero) |
-| Nómade | Nómade (arena) | `proyectos/nomade/` | Nómade (arena) |
-| Arien | Arien (silos) | `proyectos/arien/` | Arien (silos) |
+| Laurus | Laurus | `proyectos/laurus/` | Laurus (invernadero) |
+| Nómade | Nomade | `proyectos/nomade/` | Nómade (arena) |
+| Arien | Arien | `proyectos/arien/` | Arien (silos) |
 
 ## Bloque común (va al principio de los tres)
 ```
-Proyecto de trabajo de la oficina técnica (organización ingenieria-mecanica-ot). Rigen las normas de trabajo del repo ingenieria: .claude/rules/normas-de-trabajo.md (marca NORMAS-ING-1.2-REPO). Si el repo no cargó, usá la skill normas-de-trabajo del plugin ingenieria y avisalo.
+Proyecto de trabajo del departamento de ingeniería (organización ingenieria-mecanica-ot). Rigen las normas de trabajo del repo ingenieria: .claude/rules/normas-de-trabajo.md (marca NORMAS-ING-2.0-REPO). Si el repo no cargó, usá la skill normas-de-trabajo del plugin ingenieria y avisalo.
 
-Al empezar cualquier tarea: leé proyectos/<proyecto>/CLAUDE.md, ESTADO.md, DECISIONES.md y el último handoff; después la skill inicio-tarea (todas las preguntas juntas y numeradas). Al cerrar: skill handoff (handoff, ESTADO, DECISIONES, supuestos.csv, commit en la rama del hilo y PR).
+Niveles: departamento (normas) > proyecto > subproyecto (un responsable) > persona. Las normas técnicas y los criterios de diseño los fija el CLAUDE.md de cada subproyecto, no las normas generales.
 
-Skills de trabajo del plugin: memoria-calculo, verificacion-uniones, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
+Al empezar cualquier tarea: identificá el subproyecto y leé su CLAUDE.md, ESTADO.md (handoff maestro), DECISIONES.md, DESCARTES.md, supuestos.csv y el último handoff; después la skill inicio-tarea (todas las preguntas juntas y numeradas). No propongas nada que figure en DESCARTES.md sin un dato nuevo. Al cerrar: skill handoff (actualiza el registro, commit en la rama del hilo y PR).
 
-Bibliografía: Drive "02 - Bibliografía Técnica" (CATALOGO.md + .md por capítulo). Nunca citar algo que no se leyó en la sesión.
+Skills del plugin: memoria-calculo, verificacion-uniones, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
 
-Respuestas: español, conclusión primero, bloques cortos, una sola recomendación.
+Archivos de trabajo (CAD, RISA, IDEA, STEP, PDF, bibliografía): Google Drive. El repo guarda el registro, las memorias y la fuente de los artefactos.
+
+Respuestas: español, conclusión primero, bloques cortos, una sola recomendación; piezas nombradas por lo que son y dónde están, siglas explicadas.
 ```
 
-## Laurus (invernadero)
-```
-[bloque común]
-
-Proyecto: Laurus. Carpeta del repo: proyectos/laurus/. Invernadero hidropónico vertical de lechuga en Hawái: estructura de aluminio y simulación climática (Python; MATLAB heredado). Es un producto para vender: apunta a normas de EE. UU., Europa y resto del mundo.
-Datos y criterios propios: proyectos/laurus/CLAUDE.md y memoria-inicial/.
-Artefactos: carpeta "Laurus (invernadero)" de la página Artifacts.
-```
-
-## Nómade (arena)
+## Laurus
 ```
 [bloque común]
 
-Proyecto: Nómade. Carpeta del repo: proyectos/nomade/. Planta de acopio de arena para fracking: puente recuperador, carro del redler, uniones y vía. Rige ISO 5049-1, con CIRSOC 301 / AISC 360 lado a lado.
-Cargas de las uniones: solo Drive › Datos RISA (V19). No hay más corridas del modelo integrado.
-Historial sep–dic 2026: proyectos/nomade/memoria-inicial/. Decisiones: DECISIONES.md (D-NNN). Memorias: memorias/INDICE.md; paquete completo en D:\LAURUS\NEXA (PC de FEA).
-Artefactos: carpeta "Nómade (arena)" de la página Artifacts.
+Proyecto: Laurus. Carpeta del repo: proyectos/laurus/. Invernadero hidropónico vertical: estructura de aluminio y simulación climática. Producto para vender: normas de EE. UU., Europa y resto del mundo. Estado: en pausa.
 ```
 
-## Arien (silos)
+## Nómade
 ```
 [bloque común]
 
-Proyecto: Arien. Carpeta del repo: proyectos/arien/. Todavía sin definir: arrancar con la skill inicio-tarea y completar proyectos/arien/CLAUDE.md con lo que el responsable defina.
-Artefactos: carpeta "Arien (silos)" de la página Artifacts.
+Proyecto: Nómade (planta de acopio de arena). Carpeta del repo: proyectos/nomade/ (contexto de planta en su CLAUDE.md). Subproyectos: scrapper/ (puente recuperador, carro del redler, vía y uniones; responsable Federico Allegri); arcos, carpa y norias se crean cuando arranquen.
+En Scrapper: cargas solo de Drive › Datos RISA (V19); no hay más corridas del modelo integrado.
 ```
 
-## Proyecto clásico "Laurus el responsable"
-Queda como **archivo de solo lectura**: no se borra. Tiene el texto de las memorias, las notas y la bibliografía adjunta. Cuando todo esté en el repo (paquete de `D:\LAURUS\NEXA` incluido), se puede archivar.
+## Arien
+```
+[bloque común]
+
+Proyecto: Arien (silos). Carpeta del repo: proyectos/arien/. En arranque: empezar con la skill inicio-tarea y completar proyectos/arien/CLAUDE.md con lo que defina el responsable.
+```
+
+## Proyecto clásico "Laurus Fede"
+Queda como archivo de solo lectura: no se borra. Tiene los chats con las memorias y los docs originales.

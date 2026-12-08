@@ -53,7 +53,7 @@
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
 - **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).
-- **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel; largo de vía (ver §12).
+- **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel.
 
 ## 8. Riel del carro (sobre el puente)
 
@@ -92,9 +92,10 @@
 
 Chat principal de memorias: "IDEA Statica y RISA 3D". Links de todos los chats: `handoffs/2026-12-08_base/D-chats.md`.
 
-## 12. Contradicciones a resolver con el responsable
+## 12. Aclarado el 8 dic con el responsable
 
-1. **Largo de vía:** 24 m continuos (dicho el 8 dic) o 4 tramos de 12 m (chat del 3 dic).
-2. **Marcos del carro:** a ±640 mm o a ±730 mm.
-3. **Superficies de las uniones:** la memoria global del 25 nov verifica bulones con caras granalladas; la decisión es no granallar. Las memorias de uniones posteriores usan rozamiento sin granallar y verifican.
-4. **Sujeción del riel del carro:** el bulón de la grapa propuesta es M12 y rompe la regla de un solo bulón.
+1. **Largo de vía:** 24 m por lado; el riel A75 se compra en barras de 12 m (4 barras por sistema). No hay contradicción.
+2. **Marcos del carro (±640 o ±730 mm):** sin definir; se puede modificar. Se fija con el diseño de detalle del carro.
+3. **Sujeción del riel del carro:** sigue abierta. Para la sujeción se acepta un bulón más chico que M20 (excepción a la regla de un solo bulón: un M20 solo para sujetar no tiene sentido).
+4. **Superficies de las uniones:** no se granalla. La memoria global del 25 nov verificaba bulones con caras granalladas; las memorias de uniones posteriores usan rozamiento sin granallar y verifican. Al recalcular con V19, la memoria global se rehace sin granallado.
+5. **Ensayo de placa en la tosca:** no se hace.
