@@ -2,7 +2,20 @@
 
 El texto de estos archivos está en el proyecto clásico "Laurus Fede" de claude.ai (ruta `claude/<archivo>`). El paquete completo de cada memoria (tex + figuras + scripts) está en la PC de FEA, `D:\LAURUS\NEXA`. **Pendiente:** subir ese paquete al repo desde Claude Code en esa PC (ver `handoffs/2026-12-08_migracion.md`).
 
-Las memorias usan cargas anteriores a RISA V19: hay que recalcularlas (ver `../ESTADO.md`).
+## Recalculadas con RISA V19 (8 dic 2026) — vigentes
+
+Paquete completo (tex, PDF, scripts) en cada carpeta. Cargas: `_cargas-v19/` (lectura de las 14 corridas de Drive `03 - Datos RISA`).
+
+| Carpeta | Tema | Rev. | Resultado que gobierna |
+|---|---|---|---|
+| `puente-iso5049/rev-1/` | Puente completo, ISO 5049-1 §5.3 + estabilidad CIRSOC 301 | 1 | 87 % (HEB, estabilidad) |
+| `fatiga-barras/rev-8/` | Fatiga de barras, clase C K3 | 8 | 0,93 (HEB M431) |
+| `union-cinta-puente/rev-2/` | Apoyos de la cinta | 2 | estática 79 %, fatiga 0,95 |
+| `via-puente/rev-6/` | Vía D1/D2 | 6 | D1: riel 74 %, tosca 71 % |
+| `rueda-riel-puente/rev-3/` | Rueda Ø300 / A75, FEM 2.131 | 3 | **desgaste 112 % con T8: no verifica** |
+| `topes-barra-rodadura/rev-1/` | Topes de la barra de rodadura | 1 | sin cambio (K4 1,114) |
+
+No recalculadas (fuentes fuera del repo): unión central, bridas, nudos soldados, nudos IDEA, carro, carro–redler. Las de abajo siguen con cargas anteriores a V19.
 
 ## Memorias de cálculo (.tex)
 

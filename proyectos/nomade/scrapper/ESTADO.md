@@ -6,7 +6,7 @@
 ## 0. Lo que hay que saber antes de tocar nada
 
 1. **Qué es.** Puente reticulado de 20,5 m de luz y 1,85 m de alto que se traslada sobre dos rieles de piso y lleva la cinta de arena. Arriba rueda el carro del redler (recuperador de cangilones, de un tercero) con su contrapeso. Son dos equipos iguales; primero se arma uno. Se desarma y se muda cada mes.
-2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de Drive › Datos RISA (7 posiciones del carro × contrapeso 27,5 y 40 kN). **Todas las memorias emitidas usan cargas anteriores** (7 posiciones, contrapeso 45 kN): verifican con esas cargas y falta recalcularlas. Bloqueo: cada archivo pesa ~75 MB.
+2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de Drive › Datos RISA (7 posiciones del carro × contrapeso 27,5 y 40 kN). **Recalculadas con V19 el 8 dic** (envolvente de los dos contrapesos): puente global, fatiga de barras, cinta–puente, vía, rueda–riel y topes (`memorias/INDICE.md`). **Siguen con cargas viejas:** unión central, bridas, nudos soldados, nudos IDEA, carro y carro–redler.
 3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
 4. **Las últimas memorias están solo en los chats** del proyecto clásico (PDF entregados ahí). Lista en §11. Hay que rescatarlas.
 5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; un solo bulón en todo el puente (M20×60 10.9); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
@@ -15,18 +15,21 @@
 
 - **Definido:** cordón inferior 120×120×6,35; riel del carro HEB 120; diagonales, transversales y pórticos extremos 80×80×6,35; montantes y cruces 50×50×4,75; cruces en X en las cuatro caras; F-24. Dos mitades de ≈ 3,3 t. Sin contraflecha (las chapas de la unión central ya estaban hechas).
 - **Verifica** (memoria puente ISO 5049-1 Rev. 0, 25 nov): barras 67 %, pandeo 66 %, soldaduras 79 %. La punta del redler baja 20,7 mm en servicio (luz libre 30 mm). En el caso excepcional las ruedas de un riel se levantan: garras de ≥ 10,6 kN por rueda.
-- **Falta:** recalcular con V19; nudos montante–riel, extremo superior con refuerzo y punta en voladizo; el cruce de diagonales está soldado en el CAD y no tiene nudo en RISA.
+- **V19 (memoria puente ISO 5049 Rev. 1, 8 dic):** §5.3 69 % (HEB M428); estabilidad CIRSOC 301 87 % (HEB); tiro de vuelco 9,5 kN por apoyo.
+- **Falta:** nudos montante–riel, extremo superior con refuerzo y punta en voladizo; el cruce de diagonales está soldado en el CAD y no tiene nudo en RISA.
 
 ## 2. Fatiga
 
 - **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación: 10 años, 13 locaciones por año, 4 pozos, 168 etapas.
 - **Verifica:** con K3, máximo 76–80 % (memoria fatiga Rev. 2 en docs; Rev. 7 citada en chats). Con filete común no verifican 19 extremos.
-- **Falta:** aprobar 3 interpretaciones (tensión en el pie del cordón, ancho de reparto en cartelas, clase de ciclos B o C); fatiga local en extremos de ranuras y esquinas de tubo; recalcular con V19.
+- **V19 (fatiga barras Rev. 8, 8 dic), clase C K3:** HEB 0,93 (M431), salientes 0,85, cordón 0,83. Con K4: 41 puntos > 1. Alternativa clase B/C (Rev. 7, sin aprobar): 0,74.
+- **Falta:** decidir el criterio de clase (C registrado o B/C); aprobar 3 interpretaciones (tensión en el pie del cordón, ancho de reparto en cartelas, clase de ciclos B o C); fatiga local en extremos de ranuras y esquinas de tubo; recalcular con V19.
 
 ## 3. Testera y traslación del puente
 
 - **Definido:** testera comercial de 80 t, 4 ruedas Ø300 de SAE 1045 con garganta de 100 mm, 4 motores de 7,5 HP con caja 1:30, variador y encoder (de otra empresa). Velocidad máxima 25 m/min.
 - **Verifica:** rueda, eje de 100 mm y arranque con caja 1:30 (memorias del 10–12 nov; rueda–riel Rev. 2 en chats).
+- **V19 (rueda–riel Rev. 3, 8 dic): desgaste 112 % con T8, no verifica** (rueda N392, contrapeso 40 kN); carga máxima 93 %. Hace falta $c_2 \ge 0,90$: calcular la clase T del puente y leer FEM T.4-2.4.1.5.
 - **Falta:** datos del proveedor (entre ejes real, freno, variador); planos de agujeros para el fabricante; garra antivuelco del puente contra el A75, sin diseñar.
 
 ## 4. Unión central entre mitades (desarmable)
@@ -53,6 +56,7 @@
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
 - **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).
+- **V19 (vía Rev. 6, 8 dic):** D1 tosca 71 % (caso I sin ν, criterio 70 %), riel 74 %; D2 tosca 63 %, riel 71 %. D1 queda en el límite: elegir D1/D2.
 - **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel.
 
 ## 8. Riel del carro (sobre el puente)
@@ -70,25 +74,25 @@
 ## 10. Uniones con terceros
 
 - **Carro–redler:** la propuesta del fabricante (un M20 por unión) no verifica (desliza, hasta 217 %). Propuesta propia: 4 M20 10.9 y placa de 1″, verifica (72 %) y regula la altura en forma mecánica (memoria Rev. 0, 7 dic). Falta cerrar con el fabricante y el análisis de su cartela.
-- **Cinta–puente:** 22 apoyos; poste 80×80; 20 deslizantes con M20 sin pretensar en agujero ovalado y 2 fijos pretensados; se mantienen las cubrejuntas. Verifica (máximo 95 % en fatiga de la chapa vertical; memoria Rev. 1, 7 dic). Falta revisión independiente y el modelo en IDEA.
+- **Cinta–puente:** 22 apoyos; poste 80×80; 20 deslizantes con M20 sin pretensar en agujero ovalado y 2 fijos pretensados; se mantienen las cubrejuntas. V19 (memoria Rev. 2, 8 dic): estática 79 %, fatiga 0,95 (poste fijo, F1). Falta el modelo en IDEA.
 
 ## 11. Memorias vigentes y dónde están
 
 | Tema | Memoria vigente | Dónde |
 |---|---|---|
-| Puente global | Puente ISO 5049-1 Rev. 0 | Docs del proyecto clásico |
-| Fatiga | Rev. 7 (soldaduras Rev. 4) | Solo chats |
+| Puente global | Puente ISO 5049-1 Rev. 1 (V19) | Repo `memorias/puente-iso5049/rev-1` |
+| Fatiga | Barras Rev. 8 (V19); soldaduras Rev. 4 | Repo `memorias/fatiga-barras/rev-8`; soldaduras solo chats |
 | Uniones abulonadas | Rev. 5 final + criterios Rev. 0 | Solo chats |
 | Unión central | Larguero Rev. 4; columnas Rev. 0; empalme del riel Rev. 0 | Solo chats |
 | Nudos soldados | Rev. 5 | Solo chats |
 | Nudos en IDEA | Verificación de nudos Rev. 3 | Docs |
-| Vía del puente | Rev. 5 | Docs |
-| Rueda–riel | Rev. 2 | Solo chats |
-| Topes del riel del carro | Rev. 0 | Docs |
+| Vía del puente | Rev. 6 (V19) | Repo `memorias/via-puente/rev-6` |
+| Rueda–riel | Rev. 3 (V19) | Repo `memorias/rueda-riel-puente/rev-3` |
+| Topes del riel del carro | Rev. 1 (V19) | Repo `memorias/topes-barra-rodadura/rev-1` |
 | Carro | Rev. 4 | Docs |
 | Contrapeso | Rev. 0 | Solo chats |
 | Carro–redler | Rev. 0 | Docs |
-| Cinta–puente | Rev. 1 | Solo chats |
+| Cinta–puente | Rev. 2 (V19) | Repo `memorias/union-cinta-puente/rev-2` |
 
 Chat principal de memorias: "IDEA Statica y RISA 3D". Links de todos los chats: `handoffs/2026-12-08_base/D-chats.md`.
 
