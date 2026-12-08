@@ -32,3 +32,5 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-26 | 7 dic | Material | Toda pieza roscada F-36; todo lo demás F-24 |
 | D-27 | 7 dic | Uniones | Orden: ISO 5049-1, después CIRSOC/AISC, Shigley de control; una memoria por unión |
 | D-28 | 8 dic | Vía | No se hace ensayo de placa en la tosca |
+| D-29 | 8 dic | Uniones | CIDECT 3 y 8 salen como criterio. La pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) |
+| D-30 | 8 dic | Todo | Todo lo calculado queda "a verificar" hasta recalcular con RISA V19 bajo las normas de trabajo 2.0 |
