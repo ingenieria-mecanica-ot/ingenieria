@@ -1,0 +1,84 @@
+# Nómade · Scrapper — Lo que se descartó y por qué
+
+No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de cada fila: `handoffs/2026-12-08_base/` (A, B, C, D).
+
+## Configuración y traslación
+| Descartado | Motivo |
+|---|---|
+| Apoyos intermedios (orugas de miniexcavadora, ruedas sobre tosca) | El puente se resolvió solo con testeras sobre riel: más simple y más fácil de mudar (30 oct) |
+| Accionamientos hidráulicos | Todo eléctrico con reductor |
+| Testera de diseño propio | Se compra comercial (precios y plazos) |
+| Testera comercial de 40 t | Eje de 80 mm (106 %) y rodamiento no verifican en el peor caso |
+| Testera de 60 t | Reemplazada por la de 80 t |
+| Bloques Demag DRS 200 en el puente | 108 % con la punta del redler apoyada; quedan solo para el carro |
+| Dos ruedas motrices en el puente | La adherencia no alcanza para arrancar |
+| Reductor sinfín-corona o engranajes abiertos | Bajo rendimiento y desgaste con la arena |
+| Contraflecha por corrimiento de agujeros | Las chapas de la unión central ya estaban hechas |
+
+## Puente y fatiga
+| Descartado | Motivo |
+|---|---|
+| Riel HEB 140 | El HEB 120 alcanza y ahorra ≈ 300 kg |
+| Subir perfiles para resolver fatiga | Un perfil más rígido atrae más esfuerzo; con soldadura de calidad especial no hace falta |
+| Filete común en todo | 19 extremos no verifican a fatiga (hasta 139 %) |
+| Gusset continuo o por diagonal sacado del tubo 120×120 | No sale del perfil |
+| Cargas de la envolvente de carga móvil | Máximos que no ocurren juntos: todo salía sobredimensionado |
+| Tres posiciones del carro | No cubren la posición que gobierna en varias barras |
+
+## Unión central
+| Descartado | Motivo |
+|---|---|
+| Bridas en la unión central y placas de testa en el riel | Obstruyen el paso del redler y de la garra antivuelco |
+| 6 M20 en una columna | Desliza (124–151 %) |
+| 8 M20 con chapas soldadas solo por fuera del tubo | Cordones cortos: 206–338 % |
+| Tapa de extremo y placas laterales en el larguero | No convencieron (16–18 nov) |
+| M24 | Un solo diámetro y una sola herramienta |
+| Granallar las caras | Placa comercial sin tratamiento |
+| Solo 2 bulones en el empalme del riel | Sin redundancia |
+| Acero sin certificado en las placas | La norma exige propiedades garantizadas |
+
+## Bridas a la testera
+| Descartado | Motivo |
+|---|---|
+| Cajón con nervios (3 de ½″, 3 de 1″, 5 de ½″) | Nervios al 148 % o sin lugar; la base roscada es más simple |
+| Espárragos e insertos | No hay acceso por detrás de la testera |
+| Chapa roscada F-24 con bulón 10.9 | Rosca al 107–122 % |
+| Todo en bulón 8.8 | Reemplazado por 10.9 con base F-36 |
+| Lubricante en la rosca | Sube el pretensado a ≈ 225 kN |
+| Rosca de paso fino, tapones de soldadura | Empeoran o no ayudan |
+
+## Vía del puente
+| Descartado | Motivo |
+|---|---|
+| Barras macizas o palanquilla | No se consiguen laminadas; el taller no las puede enderezar ni mecanizar |
+| Riel A55, riel ferroviario, barra F-24 | La rueda no verifica o el riel se deforma |
+| Hormigón en sitio, excavar, lastre | Prohibido o imposible en la planta |
+| Durmientes de fábrica enteros o cortados | Chocan con la colectora o no verifican la tosca |
+| Chapa continua bajo el riel | Solo verifica con anclajes y cuesta ≈ 74 % más |
+| Vía integrada a la colectora | No mejora la presión ni evita anclajes |
+
+## Riel del carro y carro
+| Descartado | Motivo |
+|---|---|
+| Riel A55 o A45 sobre el puente | Peso (+1,35 t por puente) y A45 no verifica (117 %) |
+| Macizo 60×60 | Reemplazado por □2¼″, verificado con la rueda Demag |
+| Riel simplemente apoyado | No se acepta: tiene que ir sujeto (7 dic) |
+| Bulón vertical por el ala del HEB, pasante por la pista, taco soldado, cuñas, tornillos de presión | No entran, cortan la pista, peor caso de fatiga o solo fricción |
+| Topes de planchuela de ¼″ o tacos transversales | No verifican (135–148 %) |
+| Contrapeso de acero en piezas | Costo |
+| Canasto del contrapeso colgado y desmontable | 10 mm de luz y riesgo en cada desarme |
+| Pedirle cambios al fabricante del redler (26 nov) | Ya estaba fabricando; el carro se adapta |
+
+## Uniones con terceros
+| Descartado | Motivo |
+|---|---|
+| Carro–redler con un solo M20 (propuesta del fabricante) | Desliza: hasta 217 % |
+| Cinta–puente con grapa | Montaje y cantidad de piezas |
+| Cinta–puente con bronce o PTFE | No viable; mantenimiento |
+| Cinta–puente sin retención, poste 50×50, sin cubrejuntas | No verificable sin correr RISA o no verifica |
+
+## Planta
+| Descartado | Motivo |
+|---|---|
+| Mover o programar los trippers | Ya están fabricados; la pila es fija |
+| Alejar la colectora | Hay otros sistemas |

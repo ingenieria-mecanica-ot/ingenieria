@@ -58,6 +58,6 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - "Mapas de presión bajo placas de pie" es de otra persona y no está en la carpeta. Link: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
 
 ## Registro del subproyecto
-- Estado: `ESTADO.md`. Decisiones: `DECISIONES.md`. Supuestos: `supuestos.csv`. Cierres de sesión: `handoffs/`.
+- Estado: `ESTADO.md` (handoff maestro). `DECISIONES.md` (vigentes). `DESCARTES.md`. `supuestos.csv`. `handoffs/`.
 - Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones extraídas a `DECISIONES.md` (D-001 a D-038, a revisar por Fede).
 - Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.
