@@ -11,10 +11,11 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §3 y §13.
 Nunca se cita algo que no se haya leído en esta sesión. Antes de aplicar una cláusula, se abre y se lee el texto. Si una norma necesaria no está, se pide: no se reconstruye de memoria.
 
 ## Dónde buscar
-1. **Catálogo:** `CATALOGO.md` en la raíz de `02 - Bibliografía Técnica` (Drive). Dice qué documento hay, su edición y dónde está su .md partido por capítulo (`<doc>_md/NN - <título>.md`).
-2. **Texto:** el .md del capítulo, con el conector de Google Drive. Los .md se parten en archivos de menos de ~150 kB para que el conector los lea enteros.
+Estado: el acceso por Drive con catálogo está **en piloto** (normas §0). Si el catálogo todavía no existe, buscar el documento por nombre en la carpeta y decir que el catálogo falta.
+1. **Catálogo:** `CATALOGO.md` en la raíz de `02 - Bibliografía Técnica` (Drive): qué documento hay, su edición y dónde está su .md.
+2. **Texto:** el .md (Docling), con el conector de Google Drive. El conector no lee entero un .md muy grande: si se corta, buscar dentro o pedir la parte.
 3. **Verificación:** si una tabla o ecuación del .md aparece rota, cotejar con la página del PDF original.
-4. Respaldo: repo `ingenieria-mecanica-ot/biblioteca`, solo si el Drive no responde (no se agrega por defecto a un proyecto).
+4. Respaldo versionado: repo `ingenieria-mecanica-ot/biblioteca`, solo a demanda (no se agrega por defecto a un proyecto).
 5. Claude Code local: `G:\Mi unidad\02 - Bibliografía Técnica`.
 
 La bibliografía personal (`FedeAllegri79/biblioteca-personal`) no se mezcla con la de trabajo.

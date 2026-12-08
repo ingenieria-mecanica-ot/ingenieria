@@ -5,7 +5,7 @@ description: Ordenar, crear o reestructurar modelos de SolidWorks con diseño je
 
 # SolidWorks: diseño jerárquico
 
-Base: instrucciones de la reorganización del CAD (proyecto 10, 3 dic 2026). Árbol y codificación del proyecto 10 (Nómade): `proyectos/nomade/memoria-inicial/organizacion-cad-10.03-10.04.md`. Las macros, en `macros/banco-macros-solidworks.md` (skill `solidworks-macros-tablas`). Sin cálculo estructural acá: si la tarea lo necesita, pasa a `memoria-calculo`.
+Fuente: instrucciones de la reorganización del CAD del proyecto 10 (3 dic 2026), copiadas en `proyectos/nomade/memoria-inicial/instrucciones-reorganizacion-solidworks.md`. Árbol y codificación del proyecto 10: `proyectos/nomade/memoria-inicial/organizacion-cad-10.03-10.04.md` (histórico: lo marcado PROPUESTO ahí no es regla). En otro proyecto, estas reglas se confirman con Fede en `inicio-tarea`. Las macros, en `macros/banco-macros-solidworks.md` (skill `solidworks-macros-tablas`). Sin cálculo estructural acá: si la tarea lo necesita, pasa a `memoria-calculo`.
 
 ## 0. Antes de tocar archivos
 1. Skill `inicio-tarea`: alcance, archivos involucrados, qué queda intacto, criterio de aceptación y cómo se verifica.
@@ -14,7 +14,7 @@ Base: instrucciones de la reorganización del CAD (proyecto 10, 3 dic 2026). Ár
 4. Piezas cortadas o grabadas no cambian de código ni de geometría sin autorización explícita.
 
 ## 1. Estructura
-- Producto → conjunto (bulto de obra) → subconjunto o módulo soldado → pieza. Codificación del proyecto (en Nómade, `organizacion-cad-10.03-10.04.md`) (`.01 Perfiles`, `.02 Gussets/Chapas`, `.03 Bridas/Sillas`, `.08 Módulos`).
+- Producto → conjunto (bulto de obra) → subconjunto o módulo soldado → pieza. Codificación del proyecto (en Nómade: `.01 Perfiles`, `.02 Gussets/Chapas`, `.03 Bridas`, `.04–.07` libres, `.08 Módulos`).
 - Cada conjunto tiene un **esqueleto** (`<código> - Esqueleto.SLDPRT`: planos, ejes, puntos, croquis de layout), insertado primero y fijo en el origen.
 - Los parámetros maestros (luces, trochas, alturas, nudos) viven solo en el esqueleto o en el archivo de ecuaciones (.txt UTF-8 con BOM y CRLF; sin líneas `D@Sketch` en los maestros).
 - Referencias externas solo hacia el esqueleto. Pieza ↔ pieza, solo con excepción registrada en `DECISIONES.md`.

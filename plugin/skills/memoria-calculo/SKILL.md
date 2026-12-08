@@ -16,7 +16,7 @@ Fuente de las reglas: `.claude/rules/normas-de-trabajo.md` §4, §5, §6, §7, �
 Cargar en `calc.py` cada dato con su fuente en un comentario:
 - Geometría y espesores: medidos del STEP real (archivo y fecha). Nunca supuestos.
 - Material: norma vigente, grado y espesor correctos (p. ej. IRAM-IAS U 500-503 tabla 1). Leer la tabla en la sesión.
-- Cargas: solo de la fuente que fija el `CLAUDE.md` del proyecto (en Nómade, Drive › Datos RISA, V19).
+- Cargas: solo de la fuente que fija el `CLAUDE.md` del proyecto.
 - Lo que falte: SUPUESTO con ID S-NNN en `supuestos.csv` y en `SUPUESTOS` de `calc.py`, así sale en la portada con "CONTIENE SUPUESTOS A VERIFICAR".
 
 ## 2. Cálculo
@@ -36,5 +36,5 @@ Debe poder seguirla alguien ajeno al proyecto: de dónde sale cada valor, aunque
 Checklist completo de las normas. En entregables críticos, revisión independiente: un hilo, agente o subagente que no participó revisa datos de entrada contra la fuente, cláusulas contra el texto y aritmética contra el script. Lo que no se pudo verificar se declara en la memoria.
 
 ## 5. Cierre
-- Guardar `calc.py`, `.tex`, figuras y PDF en `proyectos/<proyecto>/memorias/<tema>/RevN/`.
+- Guardar `calc.py`, `.tex`, figuras y PDF en `proyectos/<proyecto>/memorias/<tema>/rev-N/`.
 - Actualizar `memorias/INDICE.md` y cerrar con la skill `handoff`.
