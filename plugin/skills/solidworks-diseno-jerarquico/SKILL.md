@@ -14,7 +14,7 @@ Fuente: instrucciones de la reorganización del CAD del proyecto 10 (3 dic 2026)
 4. Piezas cortadas o grabadas no cambian de código ni de geometría sin autorización explícita.
 
 ## 1. Estructura
-- Producto → conjunto (bulto de obra) → subconjunto o módulo soldado → pieza. Codificación del proyecto (en Nómade: `.01 Perfiles`, `.02 Gussets/Chapas`, `.03 Bridas`, `.04–.07` libres, `.08 Módulos`).
+- Producto → conjunto (bulto de obra) → subconjunto o módulo soldado → pieza. Codificación del proyecto (en Nómade: `.01 Perfiles`, `.02 Gussets/Chapas`, `.03 Bridas/Sillas`, `.04–.07` libres, `.08 Módulos`).
 - Cada conjunto tiene un **esqueleto** (`<código> - Esqueleto.SLDPRT`: planos, ejes, puntos, croquis de layout), insertado primero y fijo en el origen.
 - Los parámetros maestros (luces, trochas, alturas, nudos) viven solo en el esqueleto o en el archivo de ecuaciones (.txt UTF-8 con BOM y CRLF; sin líneas `D@Sketch` en los maestros).
 - Referencias externas solo hacia el esqueleto. Pieza ↔ pieza, solo con excepción registrada en `DECISIONES.md`.
