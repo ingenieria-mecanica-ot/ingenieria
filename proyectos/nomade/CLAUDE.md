@@ -51,4 +51,5 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 
 ## Registro del proyecto
 - Estado: `ESTADO.md`. Decisiones: `DECISIONES.md`. Supuestos: `supuestos.csv`. Cierres de sesión: `handoffs/`.
-- El historial de decisiones sep–dic 2026 todavía está en la memoria del proyecto clásico "Laurus Fede"; se exporta a `DECISIONES.md` en la fase de exportación.
+- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones extraídas a `DECISIONES.md` (D-001 a D-038, a revisar por Fede).
+- Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.
