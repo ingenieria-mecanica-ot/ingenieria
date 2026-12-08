@@ -95,7 +95,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 
 ## 9. Entregables y formato
 
-9.1. Entregables persistentes (artefactos o HTML) con la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`). No se cambia el estilo salvo pedido explícito. **Identidad de marca de la empresa: pendiente de incorporar (logo y paleta).**
+9.1. Entregables persistentes (artefactos o HTML) con la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`). No se cambia el estilo salvo pedido explícito. Identidad de marca: logo y paleta en `plantillas/marca/` (Laurus, desde el 8 dic 2026); el logo va en la portada de las memorias y en el encabezado de los artefactos.
 9.2. Toda matemática en LaTeX renderizado.
 9.3. Entregables limpios y legibles, sin páginas sobrecargadas.
 9.4. Macros y scripts se entregan siempre completos, nunca el fragmento modificado.
