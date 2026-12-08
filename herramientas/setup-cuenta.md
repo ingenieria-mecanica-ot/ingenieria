@@ -53,3 +53,15 @@ Pasos en `herramientas/instalar-entorno.md`.
 
 ## 5. En cada PC (Claude Code local)
 Revisar con `claude plugin list` y `claude mcp list`. En la PC principal hay rastros de `claude-mem` (`~/.claude-mem`), Serena (`~/.serena`), Codex y Copilot. Lo instalado solo en la PC no llega a la nube ni a otra PC: lo que tenga que estar en todos lados se activa en la cuenta.
+
+## Limpieza ejecutada — 7 dic 2026
+
+Quitados de la cuenta (pedido de Fede: borrar lo que no sirve para el trabajo):
+Apollo.io, Brand Voice (×2), caveman (akramsystems, duplicado), Claude for Financial Advisors, Claude for Manufacturing, code-modernization, code-simplifier, Customer Support, Data, Design (×2), Engineering (×2), Enterprise Search (×2), equity-research, feature-dev, Finance (×2), frontend-design, investment-banking, Legal, market-researcher, Marketing, Notion (plugin), Operations, private-equity, Product Management, Productivity, project-artifact, receipts, Sales, session-report.
+
+Conectores conservados (se destildaron en cada diálogo de "Quitar"): Google Drive, Notion, OpenAlex, Wolfram, Context7, Claude Academy, GitHub.
+
+Agregados: context-mode, i-have-adhd, ponytail (aviso de claude.ai: ejecutan código local sin pedir permiso en sesiones de la PC).
+
+Quedan: caveman (completo), context-mode, i-have-adhd, ponytail, IDEA StatiCa, PDF Viewer, commit-commands, code-review, claude-md-management.
+Falta: `ingenieria` (después del merge del PR, agregar el marketplace `ingenieria-mecanica-ot/ingenieria`).
