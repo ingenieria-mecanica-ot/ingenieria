@@ -73,6 +73,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
 6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
+6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
 
 ## 7. Memorias técnicas
 
@@ -130,6 +131,11 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 
 La lista se actualiza cuando se suma una herramienta. El stack específico de cada proyecto va en su `CLAUDE.md`.
 
+12.1. **Context Mode: obligatorio, siempre y en todo entorno.** Toda lectura, búsqueda o salida grande (reportes de RISA, `.tex`, STEP, logs, listados de archivos, páginas web, respuestas de conectores) se procesa con Context Mode (`ctx_execute`, `ctx_batch`, `ctx_index` + `ctx_search`): al contexto entra solo la respuesta, nunca el dato crudo.
+12.2. Al iniciar cada sesión o hilo se comprueba con `ctx_doctor` y se informa el resultado. Las herramientas pueden aparecer como `mcp__plugin_context-mode_…__ctx_*` (sesión en la PC) o `mcp__remote-devices__plugin_context-mode_…__ctx_*` (sesión en la nube enlazada a la PC); si están diferidas, se cargan antes de empezar.
+12.3. Si Context Mode no está disponible, se avisa al responsable **antes** de seguir. Mientras tanto, todo dato grande se procesa por script que imprime solo el resultado; nunca se vuelca un archivo entero al contexto.
+12.4. Al cierre se informa el ahorro (`ctx_stats`) junto con las skills usadas (§15).
+
 ## 13. Bibliografía
 
 13.1. Nunca se cita algo que no se haya leído en la sesión: antes de aplicar una cláusula se abre y se lee el texto.
@@ -167,5 +173,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |
+| 2.0 (agregado) | 9 dic 2026 | §6.8: esfuerzos solo del modelo estructural del proyecto; sin modelos paralelos propios. |
 | 2.0 | 8 dic 2026 | Reglas de departamento, no de una persona ni de un proyecto: salen las listas de normas técnicas y los criterios de diseño (pasan a cada subproyecto); se agregan los niveles proyecto, subproyecto y persona; `DESCARTES.md` y handoff maestro; MATLAB en el software. |
 | 1.0–1.2 | 7 dic 2026 | Primera consolidación (instrucciones del proyecto clásico y preferencias sep–dic 2026); repo, plugin, decisiones y handoffs. |
