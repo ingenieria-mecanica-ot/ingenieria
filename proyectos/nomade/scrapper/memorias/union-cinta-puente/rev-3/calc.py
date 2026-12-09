@@ -14,7 +14,7 @@ Genera:  checks.json (para el artefacto) y bloques LaTeX que usa build_memoria.p
 
 Normas leídas en la sesión (04/12/2026):
   ISO 5049-1:1994  §5.3 + t.6 (σa), §5.4 + t.7/t.8 (pandeo), §6.1 + t.9/t.10 (soldaduras),
-                   §6.2 + t.11 (bulones), §6.3 + t.12–14 (HSFG), §7 + t.18 (casos), t.20 y t.23 (fatiga clase B)
+                   §6.2 + t.11 (bulones), §6.3 + t.12–14 (HSFG), §7 + t.18 (casos), t.20 y t.24 (fatiga clase C; Rev. 2: t.23, clase B)
   IRAM-IAS U 500-503:2012 t.1 (F-24: Re 235 MPa, e ≤ 16)
   CIDECT 3 (ed. española) t.3 (unión T, β = 1) y t.12 (uniones de placa a RHS)
 Método: cargas ×ν (envolvente RISA 30/11) contra el límite R_p = 235 MPa, que equivale a σa = R_p/ν de §5.3.
@@ -126,7 +126,7 @@ add("S6", "TS 80×80×6,35", "Cara del TS bajo la cartela (fuerza longitudinal e
     [rf"k_p=1-0{{,}}3\frac{{f}}{{F_y}}-0{{,}}3\left(\frac{{f}}{{F_y}}\right)^2=1-0{{,}}3\cdot\frac{{{fm(f_ts,1)}}}{{235}}-0{{,}}3\left(\frac{{{fm(f_ts,1)}}}{{235}}\right)^2={fm(kp,3)}",
      rf"R_n=\frac{{F_y t^2}}{{1-t_1/B}}\left[\frac{{2N}}{{B}}+4\sqrt{{1-t_1/B}}\right]k_p\,10^{{-1}}=\frac{{235\cdot0{{,}}635^2}}{{{fm(1-t1c/Bc,4)}}}\left[\frac{{2\cdot10}}{{8}}+4\cdot{fm(m.sqrt(1-t1c/Bc),3)}\right]{fm(kp,3)}\cdot0{{,}}1={fm(Rn6,1)}\ \text{{kN}}",
      rf"F_c={fm(Fc/1e3,1)}\ \text{{kN}}\ (\times\nu)\le\phi R_n=0{{,}}95\cdot{fm(Rn6,1)}={fm(phi6*Rn6,1)}\ \text{{kN}}"],
-    Fc/1e3/(phi6*Rn6), "N = 100 mm de cartela sobre el TS; t₁ = 6,35 (cartela). f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.")
+    Fc/1e3/(phi6*Rn6), "N = 100 mm de cartela sobre el TS; espesor de la cartela 6,35 (cartela). f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.")
 # S7: frente comprimido del poste = fuerza transversal en todo el ancho (b1 = B): §8.1 (b)(2), fluencia local (8.1.3) y pandeo localizado (8.1.4) de las paredes laterales
 Rc = 2*tp/10                       # radio exterior de esquina r = 2t (S18-1, STEP)
 Nb = tp/10                         # longitud de apoyo a lo largo del TS: pared del poste (sin contar el filete: cota)
@@ -135,7 +135,7 @@ Rn73 = 2*(5*Rc + Nb)*fy*tc/10
 Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)
 Cf = Mt/(bp-tp) + Fv_f/2
 U7 = max(Cf/1e3/(0.95*Rn73), Cf/1e3/(0.70*Rn74))
-add("S7", "TS 80×80×6,35", "Paredes laterales del TS bajo el frente comprimido del poste (b₁ = B)", "CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4",
+add("S7", "TS 80×80×6,35", "Paredes laterales del TS bajo el frente comprimido del poste (ancho cargado = B)", "CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4",
     [rf"R_{{n,\mathrm{{fluencia}}}}=2(5R+N)F_y t\,10^{{-1}}=2(5\cdot{fm(Rc,2)}+{fm(Nb,3)})\cdot235\cdot0{{,}}635\cdot0{{,}}1={fm(Rn73,1)}\ \text{{kN}}",
      rf"R_{{n,\mathrm{{pandeo}}}}=0{{,}}16\,t^2\left[1+3\frac{{N}}{{h}}\right]\sqrt{{E F_y}}=0{{,}}16\cdot0{{,}}635^2\left[1+3\frac{{{fm(Nb,3)}}}{{{fm(hc,2)}}}\right]\sqrt{{210000\cdot235}}={fm(Rn74,1)}\ \text{{kN}}",
      rf"C=\frac{{M_t}}{{73{{,}}65}}+\frac{{N}}{{2}}={fm(Cf/1e3,1)}\ \text{{kN}}\ (\times\nu)\qquad U=\max\left(\frac{{C}}{{0{{,}}95R_{{n,f}}}};\frac{{C}}{{0{{,}}70R_{{n,p}}}}\right)"],
@@ -247,25 +247,25 @@ for id_, nm, Hs, hc in (("F1", "fijo", Hs_f, h_cj), ("F2", "deslizante", Hs_d, h
     smax = sH+st; smin = -sH; k = smin/smax; sd = sDk("K3", k)
     add(id_, "Fatiga", f"Poste {nm}: pie del filete del fin de la cubrejunta", "ISO 5049-1 §7, t.18 (345, K3), t.20",
         [rf"\sigma_H=\frac{{H_s(e_H-{fm(hc,0)})}}{{S}}=\frac{{{fm(Hs,0)}\cdot{fm(eH-hc,0)}}}{{{fm(S_p,0)}}}={fm(sH,1)}\qquad \sigma_t=\frac{{F_{{t,s}}(e_F-{fm(hc,0)})\cdot25}}{{I}}={fm(st,1)}",
-         rf"\sigma_{{max}}={fm(smax,1)}\quad \sigma_{{min}}=-\sigma_H={fm(smin,1)}\quad \kappa={fm(k,2)}\quad \sigma_D=\frac{{5}}{{3}}\frac{{{fm(sD['K3'],0)}}}{{1-\frac23\kappa}}={fm(sd,1)}\ \text{{MPa}}"],
-        smax/sd, "El rozamiento se invierte en cada barrida (alternado); el transversal de cada línea va en un solo sentido.", "fatiga")
+         rf"\sigma_{{max}}={fm(smax,1)}\quad \sigma_{{min}}=-\sigma_H={fm(smin,1)}\quad \kappa={fm(k,2)}\quad \sigma_D(\kappa)\ \text{{(t.20, clase C, K3)}}={fm(sd,1)}\ \text{{MPa}}"],
+        smax/sd, "Sin rozamiento: H es la fuerza longitudinal de RISA (caso I / 1,5). Se toma H alternado (cota: el puente va y vuelve); el transversal de cada línea va en un solo sentido.", "fatiga")
 F = Hs_f*eH/bp; tws = F/(a5*144)
-add("F3", "Fatiga", "Garganta de las cubrejuntas (fijo), corte alternado", "ISO 5049-1 §7, t.23 (soldaduras)",
+add("F3", "Fatiga", "Garganta de las cubrejuntas (fijo), corte alternado", "ISO 5049-1 §7, t.24 (soldaduras, clase C)",
     [rf"\tau_w=\frac{{H_s\,e_H}}{{80\cdot a_5\cdot144}}={fm(tws,1)}\ \text{{MPa}}\quad(\kappa=-1)\qquad \tau_D={fm(tDw_m1,0)}\ \text{{MPa}}"],
     tws/tDw_m1, "", "fatiga")
 st90 = Fts*(eF-90)/S_p
 add("F4", "Fatiga", "Poste: pie de la punta de la cartela (cara frontal)", "ISO 5049-1 §7, t.18 (342, K3), t.20",
-    [rf"\sigma=\frac{{F_{{t,s}}(e_F-90)}}{{S}}=\frac{{{fm(Fts,0)}\cdot{fm(eF-90,1)}}}{{{fm(S_p,0)}}}={fm(st90,1)}\ \text{{MPa}}\qquad \sigma_D(\kappa=-1)={fm(sD['K3'],0)}"],
+    [rf"\sigma=\frac{{F_{{t,s}}(e_F-90)}}{{S}}=\frac{{{fm(Fts,0)}\cdot{fm(eF-90,1)}}}{{{fm(S_p,0)}}}={fm(st90,1)}\ \text{{MPa}}\qquad \sigma_D(\kappa=-1)={fm(sD['K3'],1)}"],
     st90/sD["K3"], "Se toma κ = −1 como cota (en realidad el transversal no se invierte).", "fatiga")
 k0K4, k0K3 = sDk("K4", 0), sDk("K3", 0)
 for id_, nm, b in (("F5", "repartido", 214),):
     T4 = Fts*47.5/b/lev/a4
     add(id_, "Fatiga", f"Filete 4 chapa vertical–asiento, contacto {nm}", "ISO 5049-1 §7, t.18 (452, K4), t.20",
-        [rf"\sigma_w={fm(T4,1)}\ \text{{MPa}}\quad(0\to\max,\ \kappa=0)\qquad \sigma_D=\tfrac53\cdot{fm(sD['K4'],0)}={fm(k0K4,1)}"],
+        [rf"\sigma_w={fm(T4,1)}\ \text{{MPa}}\quad(0\to\max,\ \kappa=0)\qquad \sigma_D=\sigma_D(0)\ \text{{(K4)}}={fm(k0K4,1)}"],
         T4/k0K4, "", "fatiga")
 sv_s = sv_r*srv
 add("F6h", "Fatiga", "Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)", "ISO 5049-1 §7, t.18 (452, K4), t.20",
-    [rf"\sigma={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\tfrac53\cdot{fm(sD['K4'],0)}={fm(k0K4,1)}"],
+    [rf"\sigma={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\sigma_D(0)\ \text{{(K4)}}={fm(k0K4,1)}"],
     sv_s/k0K4, "Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.", "fatiga")
 # Rev. 3 (decisión de Fede, 9 dic): chapa vertical de 5/8″ SOLO en los 2 fijos; ½″ en los 20 deslizantes (excepción a D-18).
 t58 = 15.875
@@ -276,13 +276,22 @@ for id_, nm, Ftx, tcv, tx in (("F6", "fijo, 5/8″", _C['fijo']['Ft_D']*1e3, t58
         sv/k0K4, "F_t de RISA V19 del tipo de apoyo (×ν, caso D = caso I en V19), /1,5 para fatiga.", "fatiga")
 # F10 asiento: pie del filete de la chapa vertical (equilibrio de la esquina: el momento de la base de la chapa pasa al asiento)
 add("F10", "Fatiga", "Asiento: pie de los filetes de la chapa vertical (metal base)", "ISO 5049-1 §7, t.18 (331, K3), t.20",
-    [rf"m=\frac{{F_t\cdot47{{,}}5}}{{214}}\ \Rightarrow\ \sigma=\frac{{6m}}{{t^2}}\cdot\frac{{1}}{{1{{,}}5}}={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\tfrac53\cdot{fm(sD['K3'],0)}={fm(k0K3,1)}"],
+    [rf"m=\frac{{F_t\cdot47{{,}}5}}{{214}}\ \Rightarrow\ \sigma=\frac{{6m}}{{t^2}}\cdot\frac{{1}}{{1{{,}}5}}={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\sigma_D(0)\ \text{{(K3)}}={fm(k0K3,1)}"],
     sv_s/k0K3, "En la esquina de la L el momento de la base de la chapa vertical pasa entero al asiento.", "fatiga")
 tDp_m1 = 65.0                                  # t.24, metal base, Fe 360, clase C, κ = -1: lectura ≈ 67 en la sesión (pág. 39), −3 % (cota)
 taus = tau*srv
-add("F9", "Fatiga", "TS bajo el poste fijo: corte por torsión alternada (metal base)", "ISO 5049-1 §7, t.23 (metal base)",
+add("F9", "Fatiga", "TS bajo el poste fijo: corte por torsión alternada (metal base)", "ISO 5049-1 §7, t.24 (metal base, clase C)",
     [rf"\tau_s=\frac{{\tau}}{{1{{,}}5}}={fm(taus,1)}\ \text{{MPa}}\quad(\kappa=-1)\qquad \tau_D={fm(tDp_m1,0)}\ \text{{MPa}}"],
-    taus/tDp_m1, "Solo la torsión del rozamiento. La interacción con la tensión global del TS en los pies de filete (cubrejuntas y cartelas sobre el TS) queda pendiente: faltan las tensiones de RISA.", "fatiga")
+    taus/tDp_m1, "Torsión de H (RISA, sin rozamiento). La tensión normal global del TS va en F11.", "fatiga")
+# F11 TS bajo el poste fijo: tensión normal global (RISA V19, bloque 9, caso I / 1,5) en los pies de filete de cartelas y cubrejuntas sobre el TS
+_g = _TS['M306|I']                                   # barra M42 (bajo M306 y M308)
+gmax, gmin = _g['smax']*srv, _g['smin']*srv
+g_hi, g_lo = (gmin, gmax) if abs(gmin) >= abs(gmax) else (gmax, gmin)
+kg = g_lo/g_hi
+sdg = float(_np.interp(kg, _CV['kappa'], _CV['C_c_K3' if g_hi < 0 else 'C_t_K3']))
+add("F11", "Fatiga", "TS bajo el poste fijo: tensión normal global en los pies de filete (metal base)", "ISO 5049-1 §7, t.18 (345, K3), t.20/21",
+    [rf"\sigma_{{max}}={fm(g_hi,1)}\quad \sigma_{{min}}={fm(g_lo,1)}\ \text{{MPa}}\quad \kappa={fm(kg,2)}\qquad \sigma_D={fm(sdg,1)}\ \text{{MPa}}"],
+    abs(g_hi)/sdg, "Extremos de toda la barra M42 en el caso I (bloque 9 de RISA, /1,5): cota sin reconstruir el punto del pie del poste. La flexión local de la pared bajo la cartela va al modelo de IDEA.", "fatiga")
 add("F7", "Fatiga", "Bulón fijo pretensado", "ISO 5049-1 §7.3", [r"\text{HSFG según §6.3: no requiere verificación a fatiga}"], 0.0, "", "fatiga")
 add("F8", "Fatiga", "Bulón deslizante", "ISO 5049-1 §6.2.2 · I18-1",
     [r"\text{Sin levantamiento en servicio: no recibe carga cíclica (interpretación I18-1 aprobada)}"], 0.0,
