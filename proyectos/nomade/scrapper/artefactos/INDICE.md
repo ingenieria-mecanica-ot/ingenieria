@@ -13,6 +13,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Los
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | 5 dic 2026 |
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | 18 nov 2026 |
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | 9 nov 2026 |
+| Riel HEB del carro: fatiga y propuesta (fuente: artefactos/riel-heb-fatiga/) | https://claude.ai/artifact/Muo24fbBMAZzDvsXUWP51L | 9 dic 2026 (v1796835276-2e27) |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | 8 nov 2026 |
 
 Fuera de la carpeta:
