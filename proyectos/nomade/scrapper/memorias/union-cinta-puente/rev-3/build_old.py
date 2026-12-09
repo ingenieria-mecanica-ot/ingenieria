@@ -94,6 +94,9 @@ def check_block(c):
     if c["nota"]:
         import re as _re
         n = c["nota"].replace("ν_T", "NUT").replace("ν_B", "NUB")
+        n = _re.sub(r"([A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\.py)", lambda mm: "\\texttt{" + mm.group(1).replace("_", "\\_") + "}", n)
+        _G = {"σ": "\\sigma", "τ": "\\tau", "κ": "\\kappa", "ν": "\\nu"}
+        n = _re.sub(r"([στκν])_([A-Za-z0-9]+)", lambda mm: f"${_G[mm.group(1)]}_{{{mm.group(2)}}}$", n)
         n = _re.sub(r"\b([A-Za-z])_([A-Za-z0-9]+)", lambda mm: f"${mm.group(1)}_{{{mm.group(2)}}}$", n)
         n = n.replace("NUT", "$\\nu_T$").replace("NUB", "$\\nu_B$")
         n = n.replace("×ν", "×$\\nu$").replace("ν_B", "$\\nu_B$")
@@ -167,26 +170,30 @@ def cost(x0, hc, titulo, col):
     return "\n".join(L)
 ESQ2 = "\\begin{tikzpicture}[font=\\scriptsize,scale=0.85]\n" + cost(0, 60, "HOY", "pz") + "\n" + cost(9.5, 90, "PROPUESTA", "pn") + "\n\\end{tikzpicture}"
 
-# ---------------------------------------------------------------- gráfico de fatiga (t.20, clase B, Fe 360) con puntos
+# ---------------------------------------------------------------- gráfico de fatiga (t.21, clase C, Fe 360) con puntos
 _CV = json.load(open(HERE/"curvas_iso5049_t20_t21.json"))
+_PR = json.load(open(HERE/"postes_risa.json"))
+UK4 = {g: max(x["U_K4"] for k, x in _PR.items() if k[-1] in "123" and (k.split("|")[0] in ("M306", "M308")) == (g == "fijo")) for g in ("fijo", "desl")}
 def curve(key):
-    return " ".join(f"({k:.2f},{v:.1f})" for k, v in zip(_CV["kappa"], _CV[key]) if k <= 0.05)
+    return " ".join(f"({k:.2f},{v:.1f})" for k, v in zip(_CV["kappa"], _CV[key]))
+import re
+def _num(pat, txt):
+    m_ = re.search(pat, txt)
+    return float(m_.group(1).replace("{,}", ".")) if m_ else None
 marks = []
-for cid, case in (("F1", "K3"), ("F2", "K3"), ("F4", "K3"), ("F5", "K4"), ("F6h", "K4"), ("F6", "K4"), ("F6b", "K4")):
-    c = C[cid]
-    import re
-    if cid in ("F1", "F1h", "F2"):
-        k = float(re.search(r"\\kappa=(-?[0-9{},]+)", c["eqs"][1]).group(1).replace("{,}", "."))
-        smax = float(re.search(r"\\sigma_\{max\}=([0-9{},]+)", c["eqs"][1]).group(1).replace("{,}", "."))
-    elif cid == "F4":
-        k = -1.0; smax = float(re.search(r"=([0-9{},]+)\\ \\text\{MPa\}", c["eqs"][0]).group(1).replace("{,}", "."))
-    else:
-        k = 0.0; smax = float(re.search(r"=([0-9{},]+)\\ \\text\{MPa", c["eqs"][0]).group(1).replace("{,}", "."))
-    marks.append((cid, k, smax))
-PLOT = [r"\begin{tikzpicture}\begin{axis}[width=12cm,height=7cm,xmin=-1,xmax=0.05,ymin=0,ymax=130,grid=both,grid style={gray!20},",
-        r"xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$\sigma$ [MPa]},legend pos=north west,legend style={font=\scriptsize},tick label style={font=\small}]",
-        rf"\addplot[thick,union] coordinates {{{curve('C_t_K3')}}}; \addlegendentry{{K3, clase C}}",
-        rf"\addplot[thick,rueda] coordinates {{{curve('C_t_K4')}}}; \addlegendentry{{K4, clase C}}"]
+for cid in ("F1", "F2", "F5", "F6h", "F6", "F6b", "F10", "F11", "F12", "F12b"):
+    e = C[cid]["eqs"][0]
+    k = _num(r"\\kappa=(-?[0-9{},]+)", e)
+    smax = _num(r"\\sigma_\{max\}=(-?[0-9{},]+)", e)
+    if smax is None:
+        k = k or 0.0; smax = _num(r"=([0-9{},]+)\\ \\text\{MPa", e)
+    marks.append((cid, k, abs(smax)))
+PLOT = [r"\begin{tikzpicture}\begin{axis}[width=13cm,height=7.5cm,xmin=-1,xmax=1,ymin=0,ymax=170,grid=both,grid style={gray!20},",
+        r"xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$|\sigma_{max}|$ [MPa]},legend pos=north west,legend style={font=\scriptsize},tick label style={font=\small}]",
+        rf"\addplot[thick,union] coordinates {{{curve('C_t_K3')}}}; \addlegendentry{{K3, tracción}}",
+        rf"\addplot[thick,rueda] coordinates {{{curve('C_t_K4')}}}; \addlegendentry{{K4, tracción}}",
+        rf"\addplot[thick,dashed,union] coordinates {{{curve('C_c_K3')}}}; \addlegendentry{{K3, compresión}}",
+        rf"\addplot[thick,dashed,rueda] coordinates {{{curve('C_c_K4')}}}; \addlegendentry{{K4, compresión}}"]
 for cid, k, s in marks:
     col = "bad" if cid == "F6h" else "black"
     PLOT.append(rf"\addplot[only marks,mark=*,mark size=2pt,{col}] coordinates {{({k:.3f},{s:.1f})}}; \node[font=\scriptsize,anchor=south west,{col}] at (axis cs:{k:.3f},{s:.1f}) {{{cid}}};")
@@ -283,19 +290,16 @@ Servicio (fatiga) & ×$\nu$/1,5\ejemplo & S19-1\\
 \section{Verificación a fatiga}
 \textbf{Clase C} (ISO 5049-1 §7.2.1, leída: más de $6\cdot10^5$ ciclos). La cláusula asigna la clase por la cantidad de ciclos que ve cada barra \emph{y cada unión}. Esta unión ve la barrida del carro y los movimientos del puente, igual que las barras (fatiga de barras Rev.~9: $\approx7{,}3\cdot10^5$); clase confirmada por F.~Allegri el 09/12/2026. Fuerzas de caso I sin mayorar (§7.1): las combinaciones de RISA traen $\nu=1{,}5$ en el caso I; la carga de fatiga es caso I / 1,5. \textbf{Sin rozamiento} cinta–puente: RISA no lo modela y, por decisión del responsable (09/12), no se suma a mano; queda pendiente en el apoyo fijo.
 
-\textbf{Curvas.} Tablas 20 y 21 (Fe 360, clase C), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=""" + fm(_CV["C_t_K3"][0],1) + r"""\MPa$ (K3) y $""" + fm(_CV["C_t_K4"][0],1) + r"""\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) el uso escala por $\sigma_{D,K3}/\sigma_{D,K4}$: F1 = """ + fm(_U["F1"]*_CV["C_t_K3"][0]/_CV["C_t_K4"][0],2) + r""" y F2 = """ + fm(_U["F2"]*_CV["C_t_K3"][0]/_CV["C_t_K4"][0],2) + r""". La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} Con ½″ (HOY) el pie de sus filetes da """ + fm(_U["F6h"],2) + r""" y no verifica en clase C. PROPUESTA aprobada por F.~Allegri (09/12): 5/8″ solo en los 2 apoyos fijos; los 20 deslizantes siguen con ½″. La cara de contacto con la cinta queda donde está: la chapa crece 3,2~mm hacia el lado del HEB.
+\textbf{Curvas.} Tabla 21 (Fe 360, clase C; la tabla 20 es la clase B), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=""" + fm(_CV["C_t_K3"][0],1) + r"""\MPa$ (K3) y $""" + fm(_CV["C_t_K4"][0],1) + r"""\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) con las mismas tensiones de RISA el uso pasa a F1 = """ + fm(UK4["fijo"],2) + r""" y F2 = """ + fm(UK4["desl"],2) + r""" (postes\_risa.py, K4). La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} Con ½″ (HOY) el pie de sus filetes da """ + fm(_U["F6h"],2) + r""" y no verifica en clase C. PROPUESTA aprobada por F.~Allegri (09/12): 5/8″ solo en los 2 apoyos fijos; los 20 deslizantes siguen con ½″. La cara de contacto con la cinta queda donde está: la chapa crece 3,2~mm hacia el lado del HEB.\par\textbf{Cubrejuntas.} Con las tensiones de RISA en las estaciones 1 a 3 del poste (F1, F2) el pie del fin de la cubrejunta verifica con la cubrejunta actual (50×120, 60 sobre el poste): la PROPUESTA de la Rev.~2 (50×150) ya no hace falta y la pieza queda como está en producción.\par\textbf{Filete asiento–poste (F12).} El caso constructivo de la tabla 18 para este filete no se leyó en la sesión: se adopta K4, el más severo de los filetes (SUPUESTO S-U01, a confirmar).
 
 \begin{figure}[H]\centering
 """ + PLOT + r"""
-\caption{Tablas 20/21 (clase C, Fe 360, tracción) con los puntos verificados. F6h: chapa vertical de ½″ en el fijo (HOY), no verifica.}
+\caption{Tabla 21 (clase C, Fe 360): $\sigma_D$ en tracción (llena) y compresión (trazos), con los puntos verificados en valor absoluto. F6h: chapa vertical de ½″ en el fijo (HOY), no verifica.}
 \end{figure}
 
 """ + "\n".join(check_block(c) for c in fat) + r"""
 
-\begin{figure}[H]\centering
-""" + ESQ2 + r"""
-\caption{Cubrejunta P5, vista lateral del poste: HOY 50×120 (60 sobre el poste) y PROPUESTA 50×150 (90 sobre el poste). La parte sobre el TS no cambia. Cotas desde la cara superior del TS.}
-\end{figure}
+
 
 \section{Resumen de resultados}
 {\footnotesize

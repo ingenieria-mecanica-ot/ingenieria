@@ -19,7 +19,7 @@ La chapa de 5/8″ conserva la cara de contacto con el alma de la cinta: crece 3
 |---|---|---|---|
 | Poste | Tubo 80×80×6,35, 165,3 de alto sobre el TS | F-24 | Tubo 80×80 |
 | Cartelas (2) | 100 × 90 × 6,35 | F-24 | Tubo 120×120 |
-| Cubrejuntas (2) | 50 × 150 × 6,35 (90 sobre el poste, 60 sobre el TS) | F-24 | Tubo 120×120 |
+| Cubrejuntas (2) | 50 × 120 × 6,35 (60 sobre el poste, 60 sobre el TS): la de producción, no cambia | F-24 | Tubo 120×120 |
 | Asiento | 90 × 214 × ½″ | F-24 | Chapa láser |
 | Chapa vertical | 90 × 214 × ½″ (deslizante) / × 5/8″ (fijo); 2 ovalados 22 × 50 (deslizante) o 2 Ø22 (fijo) | F-24 | Chapa láser |
 | Arandela-placa (deslizante) | 8 mm (S19-4, a verificar) | F-24 | Chapa 8 |
@@ -36,10 +36,10 @@ Calidad K3 en todo (CLAUDE.md del subproyecto); solo inspección visual. Los mar
 | W2 | Cartela – TS | Filete doble | 5 | 100 | 342 (K3) | **Calidad especial** en la punta |
 | W3 | Cartela – poste | Filete doble | 5 | 90 | 342 (K3) | **Calidad especial** en la punta |
 | W4 | Cubrejunta – TS | Filete: borde 50 + 2 laterales de 47 | 5 | 144 | 345 (K3) | **Calidad especial** en el fin de la cubrejunta |
-| W5 | Cubrejunta – poste | Filete, 2 laterales | 5 | 90 | 345 (K3) | **Calidad especial** en el fin de la cubrejunta |
-| W6 | Asiento – poste | Filete, contorno (partes planas) | 5 | contorno | — | |
+| W5 | Cubrejunta – poste | Filete, 2 laterales | 5 | 60 | 345 (K3) | **Calidad especial** en el fin de la cubrejunta |
+| W6 | Asiento – poste | Filete, contorno (partes planas) | 5 | contorno | K4 (SUPUESTO S-U01) | En el fijo es el filete más exigido de la unión (estático 0,88, fatiga 0,69): **calidad especial** y sin cortes en las esquinas |
 | W7 | Chapa vertical – asiento, lado HEB | Filete | 8 | 214 | 452 (K4) | |
-| W8 | Chapa vertical – asiento, lado cinta | Filete | 4 | 214 | 452 (K4) | Queda traccionado por el empuje |
+| W8 | Chapa vertical – asiento, lado cinta | Filete | 4 | 214 | 452 (K4) | Queda traccionado por el empuje. **Pendiente:** tamaño mínimo de filete de CIRSOC 304 sobre asiento ½″; si pide 5, va 5 (el cálculo con 4 queda del lado seguro) |
 
 ## 4. Notas de plano
 

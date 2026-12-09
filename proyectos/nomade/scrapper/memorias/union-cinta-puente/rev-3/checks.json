@@ -6,11 +6,11 @@
    "titulo": "Poste fijo: flexión biaxial en la base",
    "ref": "ISO 5049-1 §5.3, t.6",
    "eqs": [
-    "M_t=F_t\\,e_F=9{,}7\\cdot225{,}5=2{,}19\\ \\text{kN·m}\\qquad M_H=H\\,e_H=4{,}6\\cdot225{,}0=1{,}03\\ \\text{kN·m}",
-    "\\sigma=\\frac{N}{A}+\\frac{M_t}{S}+\\frac{M_H}{S}=\\frac{15\\,087}{1\\,769}+\\frac{2\\,188\\,910}{38\\,750}+\\frac{1\\,032\\,975}{38\\,750}=91{,}7\\ \\text{MPa}\\le235"
+    "N=2{,}67\\ \\text{kN}\\quad M_y=0{,}377\\quad M_z=-1{,}870\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})",
+    "\\sigma=\\frac{|N|}{A}+\\frac{|M_y|+|M_z|}{S}=\\frac{2\\,666}{1\\,769}+\\frac{2\\,247\\,000}{38\\,750}=59{,}5\\ \\text{MPa}\\le235"
    ],
-   "U": 0.39,
-   "nota": "Esquina del poste, las dos flexiones suman. S con radios r = 2t (numérico).",
+   "U": 0.253,
+   "nota": "Esfuerzos de barra de RISA V19 (M306, est. 1, LC 8, corrida IZQUIERDA-CENTRO 27.5). Esquina del poste: las dos flexiones suman (cota). S con radios r = 2t (numérico).",
    "tipo": "estática"
   },
   {
@@ -19,11 +19,11 @@
    "titulo": "Poste deslizante: flexión biaxial en la base",
    "ref": "ISO 5049-1 §5.3, t.6",
    "eqs": [
-    "M_t=F_t\\,e_F=9{,}7\\cdot225{,}5=2{,}19\\ \\text{kN·m}\\qquad M_H=H\\,e_H=0{,}0\\cdot225{,}0=0{,}00\\ \\text{kN·m}",
-    "\\sigma=\\frac{N}{A}+\\frac{M_t}{S}+\\frac{M_H}{S}=\\frac{9\\,876}{1\\,769}+\\frac{2\\,188\\,910}{38\\,750}+\\frac{0}{38\\,750}=62{,}1\\ \\text{MPa}\\le235"
+    "N=4{,}61\\ \\text{kN}\\quad M_y=0{,}148\\quad M_z=0{,}000\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})",
+    "\\sigma=\\frac{|N|}{A}+\\frac{|M_y|+|M_z|}{S}=\\frac{4\\,605}{1\\,769}+\\frac{148\\,000}{38\\,750}=6{,}4\\ \\text{MPa}\\le235"
    ],
-   "U": 0.264,
-   "nota": "Esquina del poste, las dos flexiones suman. S con radios r = 2t (numérico).",
+   "U": 0.027,
+   "nota": "Esfuerzos de barra de RISA V19 (M647, est. 1, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 40). Esquina del poste: las dos flexiones suman (cota). S con radios r = 2t (numérico).",
    "tipo": "estática"
   },
   {
@@ -33,12 +33,13 @@
    "ref": "ISO 5049-1 §6.1, t.10",
    "eqs": [
     "I_w=2\\,a_6\\,\\ell_f\\,40^2+2\\,(2a_5)\\frac{140^3-40^3}{3}=13{,}37\\cdot10^6\\ \\text{mm}^4\\qquad A_w=1\\,877\\ \\text{mm}^2",
-    "\\sigma_w=\\frac{N}{A_w}+\\frac{M_t\\cdot140}{I_w}=\\frac{15\\,087}{1\\,877}+\\frac{2\\,188\\,910\\cdot140}{13\\,372\\,896}=31{,}0\\qquad \\tau_w=\\frac{F_t}{4\\,a_5\\cdot100}=6{,}9\\ \\text{MPa}",
-    "\\text{frentes: }\\sigma_w=\\frac{N}{A_w}+\\frac{M_t\\cdot40}{I_w}=14{,}6\\qquad \\tau_H=\\frac{H_{fijo}}{2a_6\\ell_f}=\\frac{4\\,591}{2\\cdot4{,}24\\cdot54{,}6}=9{,}9",
-    "\\sigma_{wcp}=\\max\\left(\\sqrt{\\sigma_w^2+2\\tau_w^2};\\sqrt{\\sigma_{w,f}^2+2\\tau_H^2}\\right)=32{,}4\\ \\text{MPa}\\le168{,}9"
+    "N=4{,}91\\ \\text{kN}\\quad M_y=0{,}104\\ \\text{kN·m}\\quad V_z=0{,}48\\quad V_y=4{,}96\\ \\text{kN}\\ (\\times\\nu,\\ \\text{RISA})",
+    "\\sigma_w=\\frac{N}{A_w}+\\frac{M_y\\cdot140}{I_w}=3{,}7\\qquad \\tau_w=\\frac{V_z}{4\\,a_5\\cdot100}=0{,}3\\ \\text{MPa}",
+    "\\text{frentes: }\\sigma_w=\\frac{N}{A_w}+\\frac{M_y\\cdot40}{I_w}=2{,}9\\qquad \\tau_H=\\frac{V_y}{2a_6\\ell_f}=10{,}7",
+    "\\sigma_{wcp}=\\max\\left(\\sqrt{\\sigma_w^2+2\\tau_w^2};\\sqrt{\\sigma_{w,f}^2+2\\tau_H^2}\\right)=15{,}4\\ \\text{MPa}\\le168{,}9"
    ],
-   "U": 0.192,
-   "nota": "Frentes: parte plana 54,6, filete 6 (a = 4,24). Cartelas: 100 sobre el TS, filete 5 doble. Todo en tracción del lado conservador.",
+   "U": 0.091,
+   "nota": "Esfuerzos de RISA (M306, est. 1, LC 54, corrida IZQUIERDA-CENTRO 40). Frentes: parte plana 54,6, filete 6 (a = 4,24). Cartelas: 100 sobre el TS, filete 5 doble. Todo en tracción del lado conservador. El momento longitudinal M_z va por las cubrejuntas (S4).",
    "tipo": "estática"
   },
   {
@@ -47,11 +48,11 @@
    "titulo": "Cubrejuntas, fijo: filete al TS y chapa",
    "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
    "eqs": [
-    "F=\\frac{H\\,e_H}{80}=\\frac{4\\,591\\cdot225{,}0}{80}=12{,}9\\ \\text{kN}",
-    "\\tau_w=\\frac{F}{a_5\\cdot144}=\\frac{12\\,912}{3{,}54\\cdot144}=25{,}4\\le168{,}9\\qquad \\sigma_{chapa}=\\frac{F}{50\\cdot6{,}35}=40{,}7\\le235"
+    "F=\\frac{|M_z|}{80}=\\frac{1{,}917\\cdot10^6}{80}=24{,}0\\ \\text{kN}\\ (\\times\\nu,\\ \\text{RISA})",
+    "\\tau_w=\\frac{F}{a_5\\cdot144}=\\frac{23\\,962}{3{,}54\\cdot144}=47{,}1\\le168{,}9\\qquad \\sigma_{chapa}=\\frac{F}{50\\cdot6{,}35}=75{,}5\\le235"
    ],
-   "U": 0.173,
-   "nota": "Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
+   "U": 0.321,
+   "nota": "M_z de RISA (M308, est. 2, LC 9, corrida IZQUIERDA 40). Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
    "tipo": "estática"
   },
   {
@@ -60,23 +61,23 @@
    "titulo": "Cubrejuntas, deslizante: filete al TS y chapa",
    "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
    "eqs": [
-    "F=\\frac{H\\,e_H}{80}=\\frac{0\\cdot225{,}0}{80}=0{,}0\\ \\text{kN}",
+    "F=\\frac{|M_z|}{80}=\\frac{0{,}000\\cdot10^6}{80}=0{,}0\\ \\text{kN}\\ (\\times\\nu,\\ \\text{RISA})",
     "\\tau_w=\\frac{F}{a_5\\cdot144}=\\frac{0}{3{,}54\\cdot144}=0{,}0\\le168{,}9\\qquad \\sigma_{chapa}=\\frac{F}{50\\cdot6{,}35}=0{,}0\\le235"
    ],
    "U": 0.0,
-   "nota": "Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
+   "nota": "M_z de RISA (M296, est. 1, LC 8, corrida CENTRADO 27.5). Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
    "tipo": "estática"
   },
   {
    "id": "S5",
    "grupo": "TS 80×80×6,35",
-   "titulo": "Torsión del TS bajo el poste fijo (Bredt)",
+   "titulo": "Torsión del TS bajo el poste fijo (Bredt, RISA)",
    "ref": "ISO 5049-1 §5.3",
    "eqs": [
-    "T=H\\,(e_H+40)=4{,}6\\cdot0{,}265=1{,}22\\ \\text{kN·m}\\qquad \\tau=\\frac{T}{2A_m t}=\\frac{1\\,216\\,615}{2\\cdot73{,}65^2\\cdot6{,}35}=17{,}7\\le135{,}7"
+    "\\tau=\\frac{T}{2A_m t}=26{,}0\\ \\text{MPa}\\ (\\times\\nu)\\le135{,}7"
    ],
-   "U": 0.13,
-   "nota": "",
+   "U": 0.191,
+   "nota": "T: máximo de la barra M42 (bajo M306 y M308) en los casos I–III, bloque 9 de RISA V19 (ts_global.py). A_m = 73,65².",
    "tipo": "estática"
   },
   {
@@ -87,10 +88,10 @@
    "eqs": [
     "k_p=1-0{,}3\\frac{f}{F_y}-0{,}3\\left(\\frac{f}{F_y}\\right)^2=1-0{,}3\\cdot\\frac{30{,}6}{235}-0{,}3\\left(\\frac{30{,}6}{235}\\right)^2=0{,}956",
     "R_n=\\frac{F_y t^2}{1-t_1/B}\\left[\\frac{2N}{B}+4\\sqrt{1-t_1/B}\\right]k_p\\,10^{-1}=\\frac{235\\cdot0{,}635^2}{0{,}9206}\\left[\\frac{2\\cdot10}{8}+4\\cdot0{,}959\\right]0{,}956\\cdot0{,}1=62{,}4\\ \\text{kN}",
-    "F_c=16{,}1\\ \\text{kN}\\ (\\times\\nu)\\le\\phi R_n=0{,}95\\cdot62{,}4=59{,}2\\ \\text{kN}"
+    "F_c=\\left(\\frac{N}{A_w}+\\frac{M_y\\cdot90}{I_w}\\right)2a_5\\cdot100=3{,}0\\ \\text{kN}\\ (\\times\\nu,\\ \\text{RISA})\\le\\phi R_n=0{,}95\\cdot62{,}4=59{,}2\\ \\text{kN}"
    ],
-   "U": 0.272,
-   "nota": "N = 100 mm de cartela sobre el TS; espesor de la cartela 6,35 (cartela). f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.",
+   "U": 0.05,
+   "nota": "F_c con N y M_y de RISA (M308, est. 1, LC 17, corrida IZQUIERDA 40). N = 100 mm de cartela sobre el TS; espesor de la cartela 6,35. f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.",
    "tipo": "estática"
   },
   {
@@ -101,10 +102,10 @@
    "eqs": [
     "R_{n,\\mathrm{fluencia}}=2(5R+N)F_y t\\,10^{-1}=2(5\\cdot1{,}27+0{,}635)\\cdot235\\cdot0{,}635\\cdot0{,}1=208{,}5\\ \\text{kN}",
     "R_{n,\\mathrm{pandeo}}=0{,}16\\,t^2\\left[1+3\\frac{N}{h}\\right]\\sqrt{E F_y}=0{,}16\\cdot0{,}635^2\\left[1+3\\frac{0{,}635}{5{,}46}\\right]\\sqrt{210000\\cdot235}=611{,}4\\ \\text{kN}",
-    "C=\\frac{M_t}{73{,}65}+\\frac{N}{2}=37{,}3\\ \\text{kN}\\ (\\times\\nu)\\qquad U=\\max\\left(\\frac{C}{0{,}95R_{n,f}};\\frac{C}{0{,}70R_{n,p}}\\right)"
+    "C=\\frac{|M_y|}{73{,}65}+\\frac{|N|}{2}=6{,}5\\ \\text{kN}\\ (\\times\\nu)\\qquad U=\\max\\left(\\frac{C}{0{,}95R_{n,f}};\\frac{C}{0{,}70R_{n,p}}\\right)"
    ],
-   "U": 0.188,
-   "nota": "Todo el momento por los frentes (sin ayuda de las cartelas): cota. R = 2t y h = 80 − 4t (STEP, S18-1). N = espesor de la pared del poste, sin el filete: cota.",
+   "U": 0.033,
+   "nota": "M_y y N de RISA (M306, est. 1, LC 8, corrida IZQUIERDA-CENTRO 27.5). Todo el momento por los frentes (sin ayuda de las cartelas): cota. R = 2t y h = 80 − 4t (STEP, S18-1). N = espesor de la pared del poste, sin el filete: cota.",
    "tipo": "estática"
   },
   {
@@ -114,9 +115,9 @@
    "ref": "ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8",
    "eqs": [
     "b=\\frac{100\\cdot90}{\\sqrt{100^2+80^2}}=70{,}3\\qquad \\sigma_{vki}=k\\frac{\\pi^2E}{12(1-\\nu^2)}\\left(\\frac{t}{b}\\right)^2=0{,}425\\cdot\\frac{\\pi^2\\cdot210\\,000}{10{,}92}\\left(\\frac{6{,}35}{70{,}3}\\right)^2=659\\ \\text{MPa}",
-    "\\sigma_{vk}=235\\ \\text{(t.8)}\\qquad \\sigma=\\frac{F_c}{t\\,b}=\\frac{16\\,097}{6{,}35\\cdot70{,}3}=36{,}1\\le\\sigma_{vk}\\frac{\\nu}{\\nu_B}=235"
+    "\\sigma_{vk}=235\\ \\text{(t.8)}\\qquad \\sigma=\\frac{F_c}{t\\,b}=\\frac{2\\,953}{6{,}35\\cdot70{,}3}=6{,}6\\le\\sigma_{vk}\\frac{\\nu}{\\nu_B}=235"
    ],
-   "U": 0.153,
+   "U": 0.028,
    "nota": "k = 0,425: placa con un borde libre (Timoshenko y Gere), origen declarado según §5.4.1. ν_B = 1,5 (t.7, ala, caso I) = ν.",
    "tipo": "estática"
   },
@@ -126,9 +127,9 @@
    "titulo": "Filete cartela–poste (5 doble, 90)",
    "ref": "ISO 5049-1 §6.1, t.10",
    "eqs": [
-    "\\tau_w=\\frac{F_c}{2a_5\\cdot90}=\\frac{16\\,097}{7{,}07\\cdot90}=25{,}3\\le168{,}9"
+    "\\tau_w=\\frac{F_c}{2a_5\\cdot90}=\\frac{2\\,953}{7{,}07\\cdot90}=4{,}6\\le168{,}9"
    ],
-   "U": 0.15,
+   "U": 0.027,
    "nota": "",
    "tipo": "estática"
   },
@@ -147,27 +148,59 @@
   {
    "id": "S9b",
    "grupo": "Asiento ½″",
-   "titulo": "L asiento + chapa vertical: torsión de cada ala fuera del poste",
+   "titulo": "L asiento + chapa vertical (fijo): torsión de cada ala fuera del poste",
    "ref": "ISO 5049-1 §5.3",
    "eqs": [
-    "m=\\frac{F_t\\,(47{,}5+12{,}7)}{214}=2\\,731\\ \\tfrac{\\text{N·mm}}{\\text{mm}}\\qquad T=m\\cdot67=183{,}0\\ \\text{kN·mm}",
-    "\\tau=\\frac{T\\,t}{J}=\\frac{182\\,953\\cdot12{,}7}{(90+90)\\cdot12{,}7^3/3}=18{,}9\\le135{,}7"
+    "M=2{,}722\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})\\qquad m=\\frac{M}{214}=12\\,720\\ \\tfrac{\\text{N·mm}}{\\text{mm}}\\qquad T=m\\cdot67=852{,}2\\ \\text{kN·mm}",
+    "\\tau=\\frac{T\\,t}{J}=\\frac{852\\,215\\cdot12{,}7}{(90+90)\\cdot12{,}7^3/3}=88{,}1\\le135{,}7"
    ],
-   "U": 0.139,
-   "nota": "Sección abierta en L (Saint-Venant); la flexión en planta la toma el asiento de canto (90).",
+   "U": 0.649,
+   "nota": "Momento del poste en el nivel del asiento (M308, est. 5, LC 10, corrida IZQUIERDA-CENTRO 27.5), repartido en los 214 de chapa. Sección abierta en L (Saint-Venant).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S9c",
+   "grupo": "Asiento ½″",
+   "titulo": "L asiento + chapa vertical (deslizante): torsión de cada ala fuera del poste",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "M=0{,}148\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})\\qquad m=\\frac{M}{214}=692\\ \\tfrac{\\text{N·mm}}{\\text{mm}}\\qquad T=m\\cdot67=46{,}3\\ \\text{kN·mm}",
+    "\\tau=\\frac{T\\,t}{J}=\\frac{46\\,336\\cdot12{,}7}{(90+90)\\cdot12{,}7^3/3}=4{,}8\\le135{,}7"
+   ],
+   "U": 0.035,
+   "nota": "Momento del poste en el nivel del asiento (M292, est. 5, LC 55, corrida IZQUIERDA-CENTRO 40), repartido en los 214 de chapa. Sección abierta en L (Saint-Venant).",
    "tipo": "estática"
   },
   {
    "id": "S10",
    "grupo": "Soldaduras",
-   "titulo": "Filete asiento–poste (5, contorno)",
+   "titulo": "Filete asiento–poste (5, contorno), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
    "eqs": [
-    "M=F_t\\,(47{,}5+12{,}7)=0{,}584\\ \\text{kN·m}\\qquad \\sigma_w=\\frac{1}{a_5}\\left(\\frac{M\\cdot40}{I_\\ell}+\\frac{N}{L_\\ell}\\right)=52{,}3\\ \\text{MPa (compresión)}",
-    "\\tau_w=\\frac{F_t}{a_5 L_\\ell}=12{,}6\\qquad \\sigma_{wcp}=\\sqrt{\\sigma_w^2+2\\tau_w^2}=55{,}2\\le192{,}9"
+    "N=4{,}81\\ \\text{kN}\\quad V=4{,}40\\ \\text{kN}\\quad T=0{,}123\\quad M_y=0{,}039\\quad M_z=-2{,}722\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})",
+    "I_\\ell=2\\,\\ell_f\\,40^2+2\\,\\frac{\\ell_f^3}{12}=201\\,849\\ \\text{mm}^3\\qquad L_\\ell=4\\,\\ell_f=218{,}4\\ \\text{mm}",
+    "\\sigma_w=\\frac{1}{a_5}\\left(\\mp\\frac{N}{L_\\ell}+\\frac{(|M_y|+|M_z|)\\,40}{I_\\ell}\\right)=148{,}5\\ \\text{(tracción)};\\ 161{,}0\\ \\text{(compresión)}",
+    "\\tau_w=\\frac{1}{a_5}\\left(\\frac{V}{L_\\ell}+\\frac{T\\,r}{2I_\\ell}\\right)=9{,}9\\ \\text{MPa}",
+    "U=\\max\\left(\\frac{\\sqrt{\\sigma_{w,t}^2+2\\tau_w^2}}{168{,}9};\\frac{\\sqrt{\\sigma_{w,c}^2+2\\tau_w^2}}{192{,}9}\\right)=0{,}88"
    ],
-   "U": 0.286,
-   "nota": "Solo las partes planas (4 × 54,6). El lado comprimido apoya además por contacto: cota.",
+   "U": 0.883,
+   "nota": "Esfuerzos de RISA en el nivel del asiento (M308, est. 5, LC 10, corrida IZQUIERDA-CENTRO 27.5); la est. 5 queda sobre el asiento real: cota. Solo las partes planas (4 × 54,6); r = 48{,}4. Las dos flexiones suman en la esquina: cota.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S10b",
+   "grupo": "Soldaduras",
+   "titulo": "Filete asiento–poste (5, contorno), deslizante",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eqs": [
+    "N=1{,}08\\ \\text{kN}\\quad V=0{,}92\\ \\text{kN}\\quad T=-0{,}237\\quad M_y=0{,}053\\quad M_z=0{,}000\\ \\text{kN·m}\\ (\\times\\nu,\\ \\text{RISA})",
+    "I_\\ell=2\\,\\ell_f\\,40^2+2\\,\\frac{\\ell_f^3}{12}=201\\,849\\ \\text{mm}^3\\qquad L_\\ell=4\\,\\ell_f=218{,}4\\ \\text{mm}",
+    "\\sigma_w=\\frac{1}{a_5}\\left(\\mp\\frac{N}{L_\\ell}+\\frac{(|M_y|+|M_z|)\\,40}{I_\\ell}\\right)=1{,}6\\ \\text{(tracción)};\\ 4{,}4\\ \\text{(compresión)}",
+    "\\tau_w=\\frac{1}{a_5}\\left(\\frac{V}{L_\\ell}+\\frac{T\\,r}{2I_\\ell}\\right)=9{,}2\\ \\text{MPa}",
+    "U=\\max\\left(\\frac{\\sqrt{\\sigma_{w,t}^2+2\\tau_w^2}}{168{,}9};\\frac{\\sqrt{\\sigma_{w,c}^2+2\\tau_w^2}}{192{,}9}\\right)=0{,}08"
+   ],
+   "U": 0.078,
+   "nota": "Esfuerzos de RISA en el nivel del asiento (M273, est. 5, LC 22, corrida DERECHA-CENTRO 27.5); la est. 5 queda sobre el asiento real: cota. Solo las partes planas (4 × 54,6); r = 48{,}4. Las dos flexiones suman en la esquina: cota.",
    "tipo": "estática"
   },
   {
@@ -246,40 +279,25 @@
   {
    "id": "F1",
    "grupo": "Fatiga",
-   "titulo": "Poste fijo: pie del filete del fin de la cubrejunta",
-   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
+   "titulo": "Poste fijo: pies de filete de cartelas y cubrejuntas (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (342 y 345, K3), t.21",
    "eqs": [
-    "\\sigma_H=\\frac{H_s(e_H-90)}{S}=\\frac{1\\,891\\cdot135}{38\\,750}=6{,}6\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-90)\\cdot25}{I}=14{,}1",
-    "\\sigma_{max}=20{,}7\\quad \\sigma_{min}=-\\sigma_H=-6{,}6\\quad \\kappa=-0{,}32\\quad \\sigma_D(\\kappa)\\ \\text{(t.20, clase C, K3)}=60{,}6\\ \\text{MPa}"
+    "\\sigma_{max}=-36{,}1\\quad \\sigma_{min}=-30{,}8\\ \\text{MPa}\\quad \\kappa=0{,}85\\qquad \\sigma_D(\\kappa)\\ \\text{(clase C, K3)}=159{,}5\\ \\text{MPa}"
    ],
-   "U": 0.342,
-   "nota": "Sin rozamiento: H es la fuerza longitudinal de RISA (caso I / 1,5). Se toma H alternado (cota: el puente va y vuelve); el transversal de cada línea va en un solo sentido.",
+   "U": 0.226,
+   "nota": "Tensiones de esquina de RISA (bloque 12), barra M306, est. 1, contrapeso 27.5 kN: 7 posiciones × LC 8–17, /1,5 (postes_risa.py). Los pies de filete (cubrejunta 50×120: 60 sobre la cara del TS; cartela: 90; es decir 100 a 130 del eje) quedan entre las est. 2 y 3: se toma la peor de las est. 1–3.",
    "tipo": "fatiga"
   },
   {
    "id": "F2",
    "grupo": "Fatiga",
-   "titulo": "Poste deslizante: pie del filete del fin de la cubrejunta",
-   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
+   "titulo": "Poste deslizante: pies de filete de cartelas y cubrejuntas (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (342 y 345, K3), t.21",
    "eqs": [
-    "\\sigma_H=\\frac{H_s(e_H-90)}{S}=\\frac{0\\cdot135}{38\\,750}=0{,}0\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-90)\\cdot25}{I}=14{,}1",
-    "\\sigma_{max}=14{,}1\\quad \\sigma_{min}=-\\sigma_H=-0{,}0\\quad \\kappa=-0{,}00\\quad \\sigma_D(\\kappa)\\ \\text{(t.20, clase C, K3)}=78{,}2\\ \\text{MPa}"
+    "\\sigma_{max}=-3{,}9\\quad \\sigma_{min}=1{,}9\\ \\text{MPa}\\quad \\kappa=-0{,}50\\qquad \\sigma_D(\\kappa)\\ \\text{(clase C, K3)}=62{,}6\\ \\text{MPa}"
    ],
-   "U": 0.181,
-   "nota": "Sin rozamiento: H es la fuerza longitudinal de RISA (caso I / 1,5). Se toma H alternado (cota: el puente va y vuelve); el transversal de cada línea va en un solo sentido.",
-   "tipo": "fatiga"
-  },
-  {
-   "id": "F1h",
-   "grupo": "Fatiga",
-   "titulo": "Poste fijo, cubrejunta HOY (60): pie del filete del fin de la cubrejunta",
-   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
-   "eqs": [
-    "\\sigma_H=\\frac{H_s(e_H-60)}{S}=\\frac{1\\,891\\cdot165}{38\\,750}=8{,}1\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-60)\\cdot25}{I}=17{,}3",
-    "\\sigma_{max}=25{,}3\\quad \\sigma_{min}=-\\sigma_H=-8{,}1\\quad \\kappa=-0{,}32\\quad \\sigma_D(\\kappa)\\ \\text{(t.20, clase C, K3)}=60{,}5\\ \\text{MPa}"
-   ],
-   "U": 0.418,
-   "nota": "Sin rozamiento: H es la fuerza longitudinal de RISA (caso I / 1,5). Se toma H alternado (cota: el puente va y vuelve); el transversal de cada línea va en un solo sentido.",
+   "U": 0.062,
+   "nota": "Tensiones de esquina de RISA (bloque 12), barra M647, est. 1, contrapeso 27.5 kN: 7 posiciones × LC 8–17, /1,5 (postes_risa.py). Los pies de filete (cubrejunta 50×120: 60 sobre la cara del TS; cartela: 90; es decir 100 a 130 del eje) quedan entre las est. 2 y 3: se toma la peor de las est. 1–3.",
    "tipo": "fatiga"
   },
   {
@@ -288,29 +306,17 @@
    "titulo": "Garganta de las cubrejuntas (fijo), corte alternado",
    "ref": "ISO 5049-1 §7, t.24 (soldaduras, clase C)",
    "eqs": [
-    "\\tau_w=\\frac{H_s\\,e_H}{80\\cdot a_5\\cdot144}=10{,}4\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=56\\ \\text{MPa}"
+    "\\tau_w=\\frac{|M_z|}{80\\cdot a_5\\cdot144}\\cdot\\frac{1}{1{,}5}=31{,}4\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=56\\ \\text{MPa}"
    ],
-   "U": 0.187,
-   "nota": "",
-   "tipo": "fatiga"
-  },
-  {
-   "id": "F4",
-   "grupo": "Fatiga",
-   "titulo": "Poste: pie de la punta de la cartela (cara frontal)",
-   "ref": "ISO 5049-1 §7, t.18 (342, K3), t.20",
-   "eqs": [
-    "\\sigma=\\frac{F_{t,s}(e_F-90)}{S}=\\frac{6\\,471\\cdot135{,}5}{38\\,750}=22{,}6\\ \\text{MPa}\\qquad \\sigma_D(\\kappa=-1)=40{,}7"
-   ],
-   "U": 0.556,
-   "nota": "Se toma κ = −1 como cota (en realidad el transversal no se invierte).",
+   "U": 0.56,
+   "nota": "M_z de RISA (M308, est. 2, LC 9, corrida IZQUIERDA 40). κ = −1 como cota.",
    "tipo": "fatiga"
   },
   {
    "id": "F5",
    "grupo": "Fatiga",
    "titulo": "Filete 4 chapa vertical–asiento, contacto repartido",
-   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
    "eqs": [
     "\\sigma_w=30{,}4\\ \\text{MPa}\\quad(0\\to\\max,\\ \\kappa=0)\\qquad \\sigma_D=\\sigma_D(0)\\ \\text{(K4)}=45{,}3"
    ],
@@ -322,7 +328,7 @@
    "id": "F6h",
    "grupo": "Fatiga",
    "titulo": "Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)",
-   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
    "eqs": [
     "\\sigma=53{,}4\\ \\text{MPa (repartido)}\\quad\\kappa=0\\qquad \\sigma_D=\\sigma_D(0)\\ \\text{(K4)}=45{,}3"
    ],
@@ -334,7 +340,7 @@
    "id": "F6",
    "grupo": "Fatiga",
    "titulo": "Chapa vertical (fijo, 5/8″): pie de los filetes (metal base)",
-   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
    "eqs": [
     "\\sigma=\\frac{F_t\\cdot47{,}5}{214\\cdot15{,}875^2/6}\\cdot\\frac{1}{1{,}5}=\\frac{9\\,707\\cdot47{,}5}{8\\,989}\\cdot\\frac{1}{1{,}5}=34{,}2\\ \\text{MPa}\\quad\\kappa=0\\qquad \\sigma_D=45{,}3"
    ],
@@ -346,7 +352,7 @@
    "id": "F6b",
    "grupo": "Fatiga",
    "titulo": "Chapa vertical (deslizante, ½″): pie de los filetes (metal base)",
-   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
    "eqs": [
     "\\sigma=\\frac{F_t\\cdot47{,}5}{214\\cdot12{,}7^2/6}\\cdot\\frac{1}{1{,}5}=\\frac{4\\,219\\cdot47{,}5}{5\\,753}\\cdot\\frac{1}{1{,}5}=23{,}2\\ \\text{MPa}\\quad\\kappa=0\\qquad \\sigma_D=45{,}3"
    ],
@@ -358,7 +364,7 @@
    "id": "F10",
    "grupo": "Fatiga",
    "titulo": "Asiento: pie de los filetes de la chapa vertical (metal base)",
-   "ref": "ISO 5049-1 §7, t.18 (331, K3), t.20",
+   "ref": "ISO 5049-1 §7, t.18 (331, K3), t.21",
    "eqs": [
     "m=\\frac{F_t\\cdot47{,}5}{214}\\ \\Rightarrow\\ \\sigma=\\frac{6m}{t^2}\\cdot\\frac{1}{1{,}5}=53{,}4\\ \\text{MPa (repartido)}\\quad\\kappa=0\\qquad \\sigma_D=\\sigma_D(0)\\ \\text{(K3)}=78{,}2"
    ],
@@ -372,22 +378,46 @@
    "titulo": "TS bajo el poste fijo: corte por torsión alternada (metal base)",
    "ref": "ISO 5049-1 §7, t.24 (metal base, clase C)",
    "eqs": [
-    "\\tau_s=\\frac{\\tau}{1{,}5}=11{,}8\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=65\\ \\text{MPa}"
+    "\\tau_s=\\frac{\\tau_I}{1{,}5}=17{,}3\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=65\\ \\text{MPa}"
    ],
-   "U": 0.181,
-   "nota": "Torsión de H (RISA, sin rozamiento). La tensión normal global del TS va en F11.",
+   "U": 0.266,
+   "nota": "τ_I: torsión de RISA en la barra M42, caso I (bloque 9, ts_global.py), sin rozamiento. La tensión normal global del TS va en F11.",
    "tipo": "fatiga"
   },
   {
    "id": "F11",
    "grupo": "Fatiga",
    "titulo": "TS bajo el poste fijo: tensión normal global en los pies de filete (metal base)",
-   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20/21",
+   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.21",
    "eqs": [
     "\\sigma_{max}=-20{,}4\\quad \\sigma_{min}=17{,}9\\ \\text{MPa}\\quad \\kappa=-0{,}88\\qquad \\sigma_D=51{,}2\\ \\text{MPa}"
    ],
    "U": 0.398,
    "nota": "Extremos de toda la barra M42 en el caso I (bloque 9 de RISA, /1,5): cota sin reconstruir el punto del pie del poste. La flexión local de la pared bajo la cartela va al modelo de IDEA.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F12",
+   "grupo": "Fatiga",
+   "titulo": "Filete asiento–poste (fijo)",
+   "ref": "ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21",
+   "eqs": [
+    "\\sigma_{max}=-107{,}3\\quad \\sigma_{min}=-95{,}0\\ \\text{MPa}\\quad \\kappa=0{,}88\\qquad \\sigma_D(\\kappa)\\ \\text{(clase C, K4)}=156{,}5\\ \\text{MPa}"
+   ],
+   "U": 0.686,
+   "nota": "σ_w de la esquina más cargada con N, M_y y M_z de RISA (M308, est. 5, contrapeso 27.5 kN; 7 posiciones × LC 8–17, /1,5). Caso K4 asignado como SUPUESTO S-U01.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F12b",
+   "grupo": "Fatiga",
+   "titulo": "Filete asiento–poste (deslizante)",
+   "ref": "ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21",
+   "eqs": [
+    "\\sigma_{max}=-6{,}3\\quad \\sigma_{min}=0{,}1\\ \\text{MPa}\\quad \\kappa=-0{,}02\\qquad \\sigma_D(\\kappa)\\ \\text{(clase C, K4)}=53{,}4\\ \\text{MPa}"
+   ],
+   "U": 0.118,
+   "nota": "σ_w de la esquina más cargada con N, M_y y M_z de RISA (M647, est. 5, contrapeso 27.5 kN; 7 posiciones × LC 8–17, /1,5). Caso K4 asignado como SUPUESTO S-U01.",
    "tipo": "fatiga"
   },
   {
@@ -411,11 +441,11 @@
     "\\text{Sin levantamiento en servicio: no recibe carga cíclica (interpretación I18-1 aprobada)}"
    ],
    "U": 0.0,
-   "nota": "W12 (t.18) exige bulones ≤ 20 % del admisible: uso del bulón 0,19 con la cota de 5,7 kN.",
+   "nota": "Levantamiento máximo de los deslizantes en V19: 5{,}90 kN (LC 8–93, ×ν). El criterio W12 de la t.18 queda a releer (pendiente).",
    "tipo": "fatiga"
   }
  ],
- "Fc": 16097.298108545498,
+ "Fc": 2952.7060528990255,
  "S_p": 38750.0,
  "I_p": 1550000.0,
  "w_lim": 168.91,

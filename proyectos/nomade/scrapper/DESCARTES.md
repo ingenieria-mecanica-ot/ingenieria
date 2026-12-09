@@ -76,6 +76,10 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Cinta–puente con grapa | Montaje y cantidad de piezas |
 | Cinta–puente con bronce o PTFE | No viable; mantenimiento |
 | Cinta–puente sin retención, poste 50×50, sin cubrejuntas | No verificable sin correr RISA o no verifica |
+| Cinta–puente: misma unión en los 22 apoyos (D-18 original, chapa vertical ½″ en todos) | En clase C la chapa ½″ del fijo no verifica a fatiga (1,18); 5/8″ en los fijos (D-62, 9 dic) |
+| Cinta–puente: rozamiento μ·N acumulado en el apoyo fijo (memoria Rev. 2, μ 0,30) | Modelo propio; se usa RISA tal cual y el rozamiento queda pendiente (D-61, 9 dic) |
+| Cinta–puente: cubrejunta 50×150 (Rev. 1) | Con los esfuerzos de RISA de cada poste la cubrejunta actual 50×120 verifica (memoria Rev. 3, F1 0,23) |
+| Cinta–puente: brazos de ménsula propios para poste, asiento y soldaduras (Rev. 0–2) | Normas §6.8 y D-46: se usan los esfuerzos de barra del poste que reporta RISA (bloque 8) |
 
 ## Planta
 | Descartado | Motivo |

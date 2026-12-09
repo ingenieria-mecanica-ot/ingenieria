@@ -32,3 +32,10 @@ S-030,Material del cuadrado ⅝″ de los topes,acero laminado soldable,"Topes R
 S-031,Altura de pestaña de la rueda DRS,15 mm,"Topes Rev. 1, S2",Gálibo,a verificar,2026-12-08,,memorias/topes-barra-rodadura/rev-1
 S-032,Memorias no recalculadas con V19,"Carro, contrapeso, carro–redler, rueda–riel y garra del carro, nudos en IDEA: con cargas anteriores","Decisión D-30; estado-recalculo-v19 (8 dic)",Veredictos de esos sistemas,a verificar,2026-12-08,,memorias/INDICE.md
 S-033,Estructura de los reportes RISA V19,"Bloques y columnas según datos-risa/V19/README.md; el reporte no exporta las liberaciones de extremo","Inferido del archivo, sin confirmar contra RISA",Todas las cargas leídas de los reportes,a verificar,2026-12-09,,Todo recálculo V19
+S-U01,Casos constructivos ISO 5049-1 t.18 de la unión cinta–puente,342/345/331 K3; 452 K4; filete asiento–poste K4,t.18 leída el 04/12 (Rev. 2); K4 del asiento–poste por ser el más severo; releer,F1–F12,a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U02,Corte clase C ISO 5049-1 t.24,56 MPa soldadura / 65 MPa metal base (κ = −1),Lectura de la pág. 39 (≈58/67) menos 3 %,"F3, F9",a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U03,"Sección del poste 80×80×6,35","r_ext = 2t, r_int = t (A 1769, I 1,550e6, numérico)",STEP (antes S18-1),"S1, S7, F1",a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U04,Carga del asiento de la cinta,Uniforme en los 180 mm de calce,Antes S18-2,S9,a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U05,Acero de los tubos 80×80 y 120×120,fy ≥ 235 MPa,IRAM-IAS U 500-2592 (antes S19-2),Todas,a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U06,Acero de la UPN 140 de la cinta,fy ≥ 235 MPa,Proveedor de la cinta (antes S19-5),S16,a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
+S-U07,Chapa vertical 5/8″ del apoyo fijo,"Crece 3,2 mm hacia el HEB; la cara de contacto no se mueve",Propuesta aprobada 09/12; medir en el CAD con el largo del bulón,"F6, S11",a verificar,2026-12-09,,memorias/union-cinta-puente/rev-3
