@@ -319,15 +319,39 @@
    "tipo": "fatiga"
   },
   {
-   "id": "F6",
+   "id": "F6h",
    "grupo": "Fatiga",
-   "titulo": "Chapa vertical: pie de los filetes (metal base)",
+   "titulo": "Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
    "eqs": [
     "\\sigma=53{,}4\\ \\text{MPa (repartido)}\\quad\\kappa=0\\qquad \\sigma_D=\\tfrac53\\cdot23=45{,}3"
    ],
    "U": 1.18,
    "nota": "Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F6",
+   "grupo": "Fatiga",
+   "titulo": "Chapa vertical (fijo, 5/8″): pie de los filetes (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "eqs": [
+    "\\sigma=\\frac{F_t\\cdot47{,}5}{214\\cdot15{,}875^2/6}\\cdot\\frac{1}{1{,}5}=\\frac{9\\,707\\cdot47{,}5}{8\\,989}\\cdot\\frac{1}{1{,}5}=34{,}2\\ \\text{MPa}\\quad\\kappa=0\\qquad \\sigma_D=45{,}3"
+   ],
+   "U": 0.755,
+   "nota": "F_t de RISA V19 del tipo de apoyo (×ν, caso D = caso I en V19), /1,5 para fatiga.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F6b",
+   "grupo": "Fatiga",
+   "titulo": "Chapa vertical (deslizante, ½″): pie de los filetes (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "eqs": [
+    "\\sigma=\\frac{F_t\\cdot47{,}5}{214\\cdot12{,}7^2/6}\\cdot\\frac{1}{1{,}5}=\\frac{4\\,219\\cdot47{,}5}{5\\,753}\\cdot\\frac{1}{1{,}5}=23{,}2\\ \\text{MPa}\\quad\\kappa=0\\qquad \\sigma_D=45{,}3"
+   ],
+   "U": 0.513,
+   "nota": "F_t de RISA V19 del tipo de apoyo (×ν, caso D = caso I en V19), /1,5 para fatiga.",
    "tipo": "fatiga"
   },
   {

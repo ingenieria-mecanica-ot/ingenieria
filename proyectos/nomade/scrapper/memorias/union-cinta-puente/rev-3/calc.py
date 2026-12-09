@@ -264,9 +264,16 @@ for id_, nm, b in (("F5", "repartido", 214),):
         [rf"\sigma_w={fm(T4,1)}\ \text{{MPa}}\quad(0\to\max,\ \kappa=0)\qquad \sigma_D=\tfrac53\cdot{fm(sD['K4'],0)}={fm(k0K4,1)}"],
         T4/k0K4, "", "fatiga")
 sv_s = sv_r*srv
-add("F6", "Fatiga", "Chapa vertical: pie de los filetes (metal base)", "ISO 5049-1 §7, t.18 (452, K4), t.20",
+add("F6h", "Fatiga", "Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)", "ISO 5049-1 §7, t.18 (452, K4), t.20",
     [rf"\sigma={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\tfrac53\cdot{fm(sD['K4'],0)}={fm(k0K4,1)}"],
     sv_s/k0K4, "Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.", "fatiga")
+# Rev. 3 (decisión de Fede, 9 dic): chapa vertical de 5/8″ SOLO en los 2 fijos; ½″ en los 20 deslizantes (excepción a D-18).
+t58 = 15.875
+for id_, nm, Ftx, tcv, tx in (("F6", "fijo, 5/8″", _C['fijo']['Ft_D']*1e3, t58, "15{,}875"), ("F6b", "deslizante, ½″", _C['desl']['Ft_D']*1e3, t12, "12{,}7")):
+    sv = Ftx*47.5/(214*tcv**2/6)*srv
+    add(id_, "Fatiga", f"Chapa vertical ({nm}): pie de los filetes (metal base)", "ISO 5049-1 §7, t.18 (452, K4), t.20",
+        [rf"\sigma=\frac{{F_t\cdot47{{,}}5}}{{214\cdot{tx}^2/6}}\cdot\frac{{1}}{{1{{,}}5}}=\frac{{{fm(Ftx,0)}\cdot47{{,}}5}}{{{fm(214*tcv**2/6,0)}}}\cdot\frac{{1}}{{1{{,}}5}}={fm(sv,1)}\ \text{{MPa}}\quad\kappa=0\qquad \sigma_D={fm(k0K4,1)}"],
+        sv/k0K4, "F_t de RISA V19 del tipo de apoyo (×ν, caso D = caso I en V19), /1,5 para fatiga.", "fatiga")
 # F10 asiento: pie del filete de la chapa vertical (equilibrio de la esquina: el momento de la base de la chapa pasa al asiento)
 add("F10", "Fatiga", "Asiento: pie de los filetes de la chapa vertical (metal base)", "ISO 5049-1 §7, t.18 (331, K3), t.20",
     [rf"m=\frac{{F_t\cdot47{{,}}5}}{{214}}\ \Rightarrow\ \sigma=\frac{{6m}}{{t^2}}\cdot\frac{{1}}{{1{{,}}5}}={fm(sv_s,1)}\ \text{{MPa (repartido)}}\quad\kappa=0\qquad \sigma_D=\tfrac53\cdot{fm(sD['K3'],0)}={fm(k0K3,1)}"],
