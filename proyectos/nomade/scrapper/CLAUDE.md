@@ -29,9 +29,9 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
 
 ## Fuentes de datos
-- Cargas: solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31). No se usan otros archivos subidos. Estructura del reporte: ver su `README.md` (supuesto S-022).
+- Cargas: solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31). No se usan otros archivos subidos. Estructura del reporte: ver su `README.md` (supuesto S-033).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
-- CAD: SolidWorks; en la PC de FEA, la carpeta de trabajo es `D:\LAURUS\NEXA`.
+- CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
 
 ## Restricciones permanentes
 - No se pueden hacer ensayos de materiales ni de soldaduras, salvo inspección visual: todo se justifica por norma.

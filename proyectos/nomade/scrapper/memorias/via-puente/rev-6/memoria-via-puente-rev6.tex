@@ -1,0 +1,436 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{E2A400}    % acento (títulos, reglas)
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Vía del puente: verificación con las cargas V19}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Opción D1: durmiente corto de hormigón 1080×260×260 c/350, riel A75 de 24 m}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Vía del puente (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{6}
+\newcommand{\FechaRev}{8 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Tosca & presión bajo el durmiente, caso I sin $\nu$ y servicio\\
+Riel & flexión del A75, ruedas $\times\nu$\\
+Levantamiento & tiro de vuelco, rueda a $\ge1{,}0$ m del extremo\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Tosca, caso I sin $\nu$ (criterio 70\,\%) & 71\,\% & \textcolor{bad}{\textbf{> 70\,\%}}\\
+Riel A75 (criterio 70\,\%) & 74\,\% & \textcolor{bad}{\textbf{> 70\,\%}}\\
+Levantamiento (1,4 mm) & 0{,}47 mm & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & FEM 2.131/2.132 · ISO 5049-1:1994 (cargas)\\
+Complementarias & IRAM-IAS U 500-503:2012; DIN 536-1 (fuente secundaria)\\
+Cargas & RISA V19 integrado: reacciones de los 4 apoyos, 14 corridas\\
+Geometría & STEP del 01/12 (franja disponible, memoria Rev. 5)\\
+Cálculo & \texttt{via\_fe.py}, \texttt{via\_v19.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S14 levantamiento admisible; S15 $R_e$ del A75 grado 880; S16 hormigón; S17 módulo de balasto.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar la vía del puente con la opción recomendada en la Rev.~5 (D1: durmiente corto de hormigón 1080×260×260 cada 350 mm, sin anclajes) con las cargas de rueda de RISA V19: presión en la tosca, tensión del riel A75 y levantamiento bajo el tiro de vuelco. El espacio disponible, las alternativas y los costos no dependen de las cargas y quedan como en la Rev.~5.
+
+\textbf{Fuera del alcance:} costos y comparación de alternativas (Rev.~5); flexión del durmiente (la certifica el proveedor); fijación W14.
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+1–4 & 2 de diciembre de 2026 & Modelo, espacio real de los STEP, alternativas, chapas y costos.\\
+5 & 2 de diciembre de 2026 & Cinco contendientes; D1 recomendado (tosca 67,0\,\%, riel 67\,\%, levantamiento 0,62 mm).\\
+6 & 8 de diciembre de 2026 & Cargas RISA V19 (14 corridas): par de ruedas de la testera (entre ejes 3,0 m) en lugar de una rueda sola; presión con el peso del durmiente incluido. Modelo reconstruido y validado contra la Rev.~5. Plantilla del departamento.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+FEM 2.131/2.132 & Cargas de rueda y vía (criterio de la Rev.~5) & En el proyecto\\
+ISO 5049-1:1994 & Casos de carga y $\nu$ de las reacciones de RISA; §9 vuelco & En el proyecto\\
+DIN 536-1 & A75: $I_x=531\,\mathrm{cm^4}$, $W_x=88{,}41\,\mathrm{cm^3}$, 56,2 kg/m, $R_e\ge440\MPa$ & Fuente secundaria (S15)\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item Levantamiento admisible: 70\,\% de 2 mm (tolerancia de vía FEM 6-2.3), medido desde la vía asentada, rueda a $\ge1{,}0$ m del extremo del riel. — Estado: \conf{} (S14 de la Rev.~5).
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Tosca: presión admisible & $196{,}2\kPa$ (2 kg/cm²); criterio 70\,\% & Decisión del 25/11\\
+Módulo de balasto & $k=44{,}8$ MN/m³, envolvente $0{,}5k$–$2k$\supu{S17} & Rev.~5 (FEA R4)\\
+Durmiente & 1\,080×260×260 c/350; peso 1{,}72 kN\supu{S16} & Rev.~5, D1\\
+Riel A75 & $I=531\,\mathrm{cm^4}$, $W=88{,}41\,\mathrm{cm^3}$, $R_e=440\MPa$\supu{S15} & DIN 536-1\\
+Ruedas de servicio (par) & 84{,}3 + 95{,}5; 75{,}3 + 99{,}0 kN & RISA V19, LC 94/95\\
+Ruedas $\times\nu$ (par) & 130{,}3 + 139{,}5; 109{,}0 + 152{,}4 kN & RISA V19, LC 11/17\\
+Tiro de vuelco & $U=9{,}49\kN$ & RISA V19, LC 69–93\\
+Entre ejes de la testera & 3,0 m & Apoyos de RISA en $z=+1900$ y $-1100$\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Cargas}
+% =====================================================================
+Las reacciones de RISA V19 son por rueda: dos apoyos por riel, separados 3,0 m (las dos ruedas de la testera). Se toman, en cada riel, los pares simultáneos de la misma corrida y combinación: el de mayor suma y el que contiene la rueda más cargada.
+\begin{table}[H]\centering\small\caption{Pares de ruedas usados [kN].}
+\begin{tabular}{@{}llrrl@{}}\toprule
+Uso & Criterio & Rueda 1 & Rueda 2 & Corrida / LC\\\midrule
+Tosca (servicio) & mayor suma & 84{,}3 & 95{,}5 & IZQ / 40 / 94\\
+Tosca (servicio) & rueda máxima & 75{,}3 & 99{,}0 & IZQ / 40 / 95\\
+Riel ($\times\nu$) & mayor suma & 130{,}3 & 139{,}5 & IZQ / 40 / 11\\
+Riel ($\times\nu$) & rueda máxima & 109{,}0 & 152{,}4 & IZQ / 40 / 17\\
+\bottomrule\end{tabular}\end{table}
+Respecto de la Rev.~5: la rueda de servicio pasa de 100 a 99,0 kN; la mayorada, de 153,8 a 152,4 kN; el tiro, de 10,6 a 9{,}5 kN. La Rev.~5 cargaba una rueda sola; acá se carga el par de la testera.
+
+% =====================================================================
+\section{Modelo}
+% =====================================================================
+El riel es una viga de Euler–Bernoulli de 24 m (elementos de 25 mm) sobre los durmientes, que son cuerpos rígidos apoyados en la tosca con un resorte que solo trabaja a compresión, $K=k\,B\,L$. El peso del riel y de los durmientes actúa siempre; si un durmiente se despega, cuelga del riel. Se resuelve por conjunto activo hasta que ningún resorte quede traccionado. La presión en la tosca es la fuerza del durmiente sobre su área de apoyo, por el factor de reparto transversal de la Rev.~5 (1,008 para D1):
+\[
+q=\frac{R_{dur}}{B\,L}\cdot1{,}008\ \le\ 0{,}70\cdot196{,}2\kPa,\qquad \sigma_{riel}=\frac{M_{max}}{W}\ \le\ 0{,}70\,R_e
+\]
+El par de ruedas se corre cada 50 mm entre 1,0 m del extremo y el otro extremo, para $0{,}5k$, $k$ y $2k$.
+
+\textbf{Validación contra la Rev.~5.} Con una rueda sola de 100 kN el modelo da $q=129{,}6\kPa$ sin el peso del durmiente (Rev.~5: 130,5\,kPa) y levantamiento 0{,}62 mm con 10,6 kN (Rev.~5: 0,62). Con el peso del durmiente, que la tosca también soporta, la misma rueda da $135{,}7\kPa$: en esta revisión se incluye (del lado seguro).
+
+% =====================================================================
+\section{Verificación}
+% =====================================================================
+\begin{gather*}
+q_I=\frac{38{,}74\cdot10^3}{0{,}2808}\cdot1{,}008=139{,}1\kPa\ \Rightarrow\ \resultado{71\,\%}\quad(\text{caso I sin }\nu;\ \text{criterio }70\,\%)\\
+\sigma_{riel}=\frac{28{,}79\kNm}{88{,}41\cdot10^{3}\,\mathrm{mm^3}}=325{,}7\MPa\ \Rightarrow\ \frac{325{,}7}{440}=\resultado{74\,\%}\quad(\text{criterio }70\,\%)\\
+\delta_{lev}=\resultado{0{,}47\mm}\ \le\ 1{,}4\mm\quad\text{\cumple}
+\end{gather*}
+El momento del riel se toma de las fuerzas de extremo de cada elemento ($k_e\,d$), que capturan el pico bajo la rueda (revisión independiente). La tosca se verifica con el caso I sin $\nu$ (pares de LC 8–17 divididos por 1,5), que envuelve a las combinaciones de servicio (69\,\%).
+\begin{table}[H]\centering\small\caption{D1 (Rev.~5 y V19) y D2 con V19.}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Verificación & D1 Rev.~5 & D1 V19 & D2 V19 & Nota\\\midrule
+Tosca, servicio & 67,0\,\% & 69\,\% & 62\,\% & con el peso del durmiente\\
+Tosca, caso I sin $\nu$ & — & 71\,\% & 63\,\% & rige\\
+Riel A75 & 67\,\% & 74\,\% & 71\,\% & par de ruedas, $0{,}5k$\\
+Levantamiento & 0,62 mm & 0{,}47 mm & 0{,}45 mm & tiro menor\\\bottomrule
+\end{tabular}\end{table}
+Con el criterio del proyecto (todo $\le70\,\%$), D1 no cumple ni en la tosca ni en el riel; las dos verifican la resistencia. D2 cumple en la tosca y queda 0,7 puntos por encima en el riel, con la cota baja del módulo de balasto.
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+Tosca (D1) & 139{,}1 kPa: 71\,\% de 196,2 kPa (criterio 70\,\%) & \textcolor{bad}{\textbf{> 70\,\%}}\\
+Riel A75 (D1) & 325{,}7 MPa: 74\,\% de $R_e$ (criterio 70\,\%) & \textcolor{bad}{\textbf{> 70\,\%}}\\
+Levantamiento (D1) & 0{,}47 mm de 1,4 mm & \cumple\\
+D2 (c/300) & tosca 63\,\%, riel 71\,\% & \textcolor{bad}{\textbf{> 70\,\%}}\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Con V19, D1 no cumple el criterio del proyecto (todo $\le70\,\%$): tosca 71\,\% con el caso I sin $\nu$ y riel A75 74\,\% (con $0{,}5k$). Las dos verifican la resistencia. D2 (1080×260×220 c/300) da tosca 63\,\% y riel 71\,\%: cumple en la tosca y queda a 0,7 puntos en el riel. Decidir: aceptar D1 o D2 con el riel apenas sobre 70\,\% (cota con $0{,}5k$), o acortar la separación a 250–280 mm.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S14 & Levantamiento admisible & 2 mm desde el asiento; rueda a $\ge1{,}0$ m del extremo & FEM 6-2.3 (Rev. 5) & Crítico & a verificar\\
+S15 & $R_e$ del A75 grado 880 & 440 MPa & DIN 536-1, fuentes secundarias & Riel & a verificar\\
+S16 & Hormigón & 2400 kg/m³ & Valor usual & Peso y levantamiento & a verificar\\
+S17 & Módulo de balasto & 44,8 MN/m³ ($\times0{,}5$–2) & FEA R4 (Rev. 5); no hay ensayo de placa (decisión 08/12) & Tosca, riel, levantamiento & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados con su fuente & Hecho (RISA V19; Rev.~5)\\
+Cláusulas leídas & No en esta sesión: valores de la Rev.~5 (FEM, DIN 536-1)\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho (validación contra la Rev.~5)\\
+Revisión independiente & Agente que no participó (08/12); observaciones corregidas en esta revisión\\
+Registro de supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Decidir: D1 o D2 con el riel apenas sobre 70\,\% (cota $0{,}5k$), o separación menor.
+\item Cotización del durmiente a medida (Rev.~5).
+\item Confirmar que la rueda queda a $\ge1{,}0$ m del extremo del riel (topes de fin de vía).
+\item Revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{via\_fe.py}: modelo de la vía (reconstruido, validado contra la Rev.~5).
+\item \texttt{via\_v19.py}: cargas V19 y barridos.
+\item \texttt{calc.py}: esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}

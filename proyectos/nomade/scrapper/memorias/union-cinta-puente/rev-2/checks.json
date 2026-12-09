@@ -1,0 +1,386 @@
+{
+ "checks": [
+  {
+   "id": "S1",
+   "grupo": "Poste 80×80×6,35",
+   "titulo": "Poste fijo: flexión biaxial en la base",
+   "ref": "ISO 5049-1 §5.3, t.6",
+   "eqs": [
+    "M_t=F_t\\,e_F=9{,}7\\cdot225{,}5=2{,}19\\ \\text{kN·m}\\qquad M_H=H\\,e_H=20{,}9\\cdot225{,}0=4{,}70\\ \\text{kN·m}",
+    "\\sigma=\\frac{N}{A}+\\frac{M_t}{S}+\\frac{M_H}{S}=\\frac{15\\,087}{1\\,769}+\\frac{2\\,188\\,910}{38\\,750}+\\frac{4\\,697\\,768}{38\\,750}=186{,}2\\ \\text{MPa}\\le235"
+   ],
+   "U": 0.793,
+   "nota": "Esquina del poste, las dos flexiones suman. S con radios r = 2t (numérico).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S2",
+   "grupo": "Poste 80×80×6,35",
+   "titulo": "Poste deslizante: flexión biaxial en la base",
+   "ref": "ISO 5049-1 §5.3, t.6",
+   "eqs": [
+    "M_t=F_t\\,e_F=9{,}7\\cdot225{,}5=2{,}19\\ \\text{kN·m}\\qquad M_H=H\\,e_H=4{,}1\\cdot225{,}0=0{,}92\\ \\text{kN·m}",
+    "\\sigma=\\frac{N}{A}+\\frac{M_t}{S}+\\frac{M_H}{S}=\\frac{9\\,876}{1\\,769}+\\frac{2\\,188\\,910}{38\\,750}+\\frac{920\\,341}{38\\,750}=85{,}8\\ \\text{MPa}\\le235"
+   ],
+   "U": 0.365,
+   "nota": "Esquina del poste, las dos flexiones suman. S con radios r = 2t (numérico).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S3",
+   "grupo": "Soldaduras",
+   "titulo": "Grupo de filetes poste–TS (frentes + cartelas), fijo",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eqs": [
+    "I_w=2\\,a_6\\,\\ell_f\\,40^2+2\\,(2a_5)\\frac{140^3-40^3}{3}=13{,}37\\cdot10^6\\ \\text{mm}^4\\qquad A_w=1\\,877\\ \\text{mm}^2",
+    "\\sigma_w=\\frac{N}{A_w}+\\frac{M_t\\cdot140}{I_w}=\\frac{15\\,087}{1\\,877}+\\frac{2\\,188\\,910\\cdot140}{13\\,372\\,896}=31{,}0\\qquad \\tau_w=\\frac{F_t}{4\\,a_5\\cdot100}=6{,}9\\ \\text{MPa}",
+    "\\text{frentes: }\\sigma_w=\\frac{N}{A_w}+\\frac{M_t\\cdot40}{I_w}=14{,}6\\qquad \\tau_H=\\frac{H_{fijo}}{2a_6\\ell_f}=\\frac{20\\,879}{2\\cdot4{,}24\\cdot54{,}6}=45{,}1",
+    "\\sigma_{wcp}=\\max\\left(\\sqrt{\\sigma_w^2+2\\tau_w^2};\\sqrt{\\sigma_{w,f}^2+2\\tau_H^2}\\right)=65{,}4\\ \\text{MPa}\\le168{,}9"
+   ],
+   "U": 0.387,
+   "nota": "Frentes: parte plana 54,6, filete 6 (a = 4,24). Cartelas: 100 sobre el TS, filete 5 doble. Todo en tracción del lado conservador.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S4",
+   "grupo": "Soldaduras",
+   "titulo": "Cubrejuntas, fijo: filete al TS y chapa",
+   "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
+   "eqs": [
+    "F=\\frac{H\\,e_H}{80}=\\frac{20\\,879\\cdot225{,}0}{80}=58{,}7\\ \\text{kN}",
+    "\\tau_w=\\frac{F}{a_5\\cdot144}=\\frac{58\\,722}{3{,}54\\cdot144}=115{,}4\\le168{,}9\\qquad \\sigma_{chapa}=\\frac{F}{50\\cdot6{,}35}=185{,}0\\le235"
+   ],
+   "U": 0.787,
+   "nota": "Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S4b",
+   "grupo": "Soldaduras",
+   "titulo": "Cubrejuntas, deslizante: filete al TS y chapa",
+   "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
+   "eqs": [
+    "F=\\frac{H\\,e_H}{80}=\\frac{4\\,090\\cdot225{,}0}{80}=11{,}5\\ \\text{kN}",
+    "\\tau_w=\\frac{F}{a_5\\cdot144}=\\frac{11\\,504}{3{,}54\\cdot144}=22{,}6\\le168{,}9\\qquad \\sigma_{chapa}=\\frac{F}{50\\cdot6{,}35}=36{,}2\\le235"
+   ],
+   "U": 0.154,
+   "nota": "Borde de 50 + 2 laterales de 47 = 144 mm de filete 5. Gobierna el mayor de los dos usos.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S5",
+   "grupo": "TS 80×80×6,35",
+   "titulo": "Torsión del TS bajo el poste fijo (Bredt)",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "T=H\\,(e_H+40)=20{,}9\\cdot0{,}265=5{,}53\\ \\text{kN·m}\\qquad \\tau=\\frac{T}{2A_m t}=\\frac{5\\,532\\,926}{2\\cdot73{,}65^2\\cdot6{,}35}=80{,}3\\le135{,}7"
+   ],
+   "U": 0.592,
+   "nota": "",
+   "tipo": "estática"
+  },
+  {
+   "id": "S6",
+   "grupo": "TS 80×80×6,35",
+   "titulo": "Cara del TS bajo la cartela (placa longitudinal)",
+   "ref": "CIDECT 3, tabla 12",
+   "eqs": [
+    "\\beta=\\frac{t_1}{b_0}=\\frac{6{,}35}{80}=0{,}079\\qquad \\eta=\\frac{h_1}{b_0}=\\frac{100}{80}=1{,}25\\qquad n=\\frac{\\sigma_0}{f_{y0}}=\\frac{-33{,}0}{235}=-0{,}140\\qquad f(n)=1{,}3(1+n)=1{,}117",
+    "N_1^*=\\frac{f_{y0}t_0^2}{1-\\beta}\\left[2\\eta+4(1-\\beta)^{0{,}5}\\right]f(n)=\\frac{235\\cdot6{,}35^2}{0{,}921}\\left[2{,}50+4\\cdot0{,}959\\right]\\cdot1{,}117=72{,}9\\ \\text{kN}",
+    "F_c=16{,}1\\ \\text{kN}\\le N_1^*"
+   ],
+   "U": 0.221,
+   "nota": "σ₀: máxima compresión (axil + flexión, ×ν) de todas las transversales 80×80 del puente en RISA V19 (barra M42, IZC / 27,5): cota del TS bajo cualquier poste. f(n) < 1, se usa tal como está en la tabla.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S7",
+   "grupo": "TS 80×80×6,35",
+   "titulo": "Pared lateral del TS bajo el frente comprimido (β = 1)",
+   "ref": "CIDECT 3, tabla 12 (placa transversal)",
+   "eqs": [
+    "N_1^*=f_{y0}t_0\\,(2t_1+10t_0)=235\\cdot6{,}35\\,(12{,}7+63{,}5)=113{,}7\\ \\text{kN}",
+    "C=\\frac{M_t}{73{,}65}+\\frac{N}{2}=\\frac{2\\,188\\,910}{73{,}65}+\\frac{15\\,087}{2}=37{,}3\\ \\text{kN}\\le N_1^*"
+   ],
+   "U": 0.328,
+   "nota": "Todo el momento por los frentes (sin ayuda de las cartelas): cota.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S8",
+   "grupo": "Cartelas 6,35 (tubo 120×120)",
+   "titulo": "Pandeo de la cartela (borde libre)",
+   "ref": "ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8",
+   "eqs": [
+    "b=\\frac{100\\cdot90}{\\sqrt{100^2+80^2}}=70{,}3\\qquad \\sigma_{vki}=k\\frac{\\pi^2E}{12(1-\\nu^2)}\\left(\\frac{t}{b}\\right)^2=0{,}425\\cdot\\frac{\\pi^2\\cdot210\\,000}{10{,}92}\\left(\\frac{6{,}35}{70{,}3}\\right)^2=659\\ \\text{MPa}",
+    "\\sigma_{vk}=235\\ \\text{(t.8)}\\qquad \\sigma=\\frac{F_c}{t\\,b}=\\frac{16\\,097}{6{,}35\\cdot70{,}3}=36{,}1\\le\\sigma_{vk}\\frac{\\nu}{\\nu_B}=235"
+   ],
+   "U": 0.153,
+   "nota": "k = 0,425: placa con un borde libre (Timoshenko y Gere), origen declarado según §5.4.1. ν_B = 1,5 (t.7, ala, caso I) = ν.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S8b",
+   "grupo": "Soldaduras",
+   "titulo": "Filete cartela–poste (5 doble, 90)",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eqs": [
+    "\\tau_w=\\frac{F_c}{2a_5\\cdot90}=\\frac{16\\,097}{7{,}07\\cdot90}=25{,}3\\le168{,}9"
+   ],
+   "U": 0.15,
+   "nota": "",
+   "tipo": "estática"
+  },
+  {
+   "id": "S9",
+   "grupo": "Asiento ½″",
+   "titulo": "Asiento: voladizo fuera del poste",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "\\sigma=\\frac{q\\,\\ell^2/2}{b\\,t^2/6}=\\frac{83{,}8\\cdot50^2/2}{90\\cdot12{,}7^2/6}=43{,}3\\le235"
+   ],
+   "U": 0.184,
+   "nota": "S18-2: carga del ala uniforme en los 180 de calce; ℓ = 50 cargado fuera de la cara del poste. Peso del fijo (15,1 kN, V19).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S9b",
+   "grupo": "Asiento ½″",
+   "titulo": "L asiento + chapa vertical: torsión de cada ala fuera del poste",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "m=\\frac{F_t\\,(47{,}5+12{,}7)}{214}=2\\,731\\ \\tfrac{\\text{N·mm}}{\\text{mm}}\\qquad T=m\\cdot67=183{,}0\\ \\text{kN·mm}",
+    "\\tau=\\frac{T\\,t}{J}=\\frac{182\\,953\\cdot12{,}7}{(90+90)\\cdot12{,}7^3/3}=18{,}9\\le135{,}7"
+   ],
+   "U": 0.139,
+   "nota": "Sección abierta en L (Saint-Venant); la flexión en planta la toma el asiento de canto (90).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S10",
+   "grupo": "Soldaduras",
+   "titulo": "Filete asiento–poste (5, contorno)",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eqs": [
+    "M=F_t\\,(47{,}5+12{,}7)=0{,}584\\ \\text{kN·m}\\qquad \\sigma_w=\\frac{1}{a_5}\\left(\\frac{M\\cdot40}{I_\\ell}+\\frac{N}{L_\\ell}\\right)=52{,}3\\ \\text{MPa (compresión)}",
+    "\\tau_w=\\frac{F_t}{a_5 L_\\ell}=12{,}6\\qquad \\sigma_{wcp}=\\sqrt{\\sigma_w^2+2\\tau_w^2}=55{,}2\\le192{,}9"
+   ],
+   "U": 0.286,
+   "nota": "Solo las partes planas (4 × 54,6). El lado comprimido apoya además por contacto: cota.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S11",
+   "grupo": "Chapa vertical ½″",
+   "titulo": "Chapa vertical: flexión",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "\\sigma=\\frac{F_t\\cdot47{,}5}{214\\cdot12{,}7^2/6}=\\frac{9\\,707\\cdot47{,}5}{5\\,753}=80{,}2\\le235"
+   ],
+   "U": 0.341,
+   "nota": "Contacto alma–chapa repartido en los 214 × 85 (chapa y alma planas; criterio de Fede, 07/12).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S12",
+   "grupo": "Soldaduras",
+   "titulo": "Filetes chapa vertical–asiento, contacto repartido",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eqs": [
+    "m=\\frac{F_t\\cdot47{,}5}{214}=2\\,155\\qquad \\sigma_{w,4}=\\frac{m}{z\\,a_4}=\\frac{2\\,155}{16{,}7\\cdot2{,}83}=45{,}6\\qquad \\tau_w=5{,}3",
+    "\\sigma_{wcp}=\\sqrt{\\sigma_w^2+2\\tau_w^2}=46{,}2\\le168{,}9"
+   ],
+   "U": 0.274,
+   "nota": "z = brazo entre gargantas (12,7 + 4/3 + 8/3). El empuje va hacia el HEB: el filete 4 (lado cinta) queda traccionado.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S13",
+   "grupo": "Bulones",
+   "titulo": "Bulón deslizante M20 10.9: corte y aplastamiento en el alma",
+   "ref": "ISO 5049-1 §6.2.2, t.11",
+   "eqs": [
+    "\\tau=\\frac{F_{up}}{A_s}=\\frac{5\\,904}{245}=24{,}1\\le119{,}7\\qquad \\sigma_L=\\frac{F_{up}}{d\\,t_w}=\\frac{5\\,904}{20\\cdot7}=42{,}2\\le239{,}4"
+   ],
+   "U": 0.201,
+   "nota": "F_up: levantamiento máximo de los deslizantes en V19 (LC 8–93). Límites de la fila 5.6 (10.9 no está en la tabla): cota inferior.",
+   "tipo": "estática"
+  },
+  {
+   "id": "S14",
+   "grupo": "Bulones",
+   "titulo": "Arandela-placa 8 mm sobre el ovalado",
+   "ref": "ISO 5049-1 §5.3 · AISC 360-22 J3.2 (espesor ≥ 5/16″)",
+   "eqs": [
+    "\\sigma=\\frac{F_{up}\\cdot22/4}{80\\cdot8^2/6}=38{,}1\\le235"
+   ],
+   "U": 0.162,
+   "nota": "AISC J3.2 leída en fuente secundaria (S19-4).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S15",
+   "grupo": "Bulones",
+   "titulo": "Bulón fijo M20 10.9 pretensado: deslizamiento",
+   "ref": "ISO 5049-1 §6.3, t.12–t.14",
+   "eqs": [
+    "T_a=\\frac{F\\,\\mu\\,n}{\\nu_T}=\\frac{155\\cdot0{,}3\\cdot1}{1{,}4}=33{,}2\\ \\text{kN}\\qquad U=\\frac{H_{fijo}}{T_a}=\\frac{20{,}9}{33{,}2}"
+   ],
+   "U": 0.629,
+   "nota": "H ×ν contra T_a de caso I (que ya tiene ν_T = 1,4): doble seguridad, cota. μ 0,3 exige quitar pintura y óxido de las caras en contacto (t.12).",
+   "tipo": "estática"
+  },
+  {
+   "id": "S16",
+   "grupo": "Cinta (existente)",
+   "titulo": "Alma UPN 140: flexión local por el contacto, repartido",
+   "ref": "ISO 5049-1 §5.3",
+   "eqs": [
+    "p=\\frac{F_t}{214\\cdot85}=0{,}534\\ \\text{MPa}\\qquad M_{max}=862\\ \\tfrac{\\text{N·mm}}{\\text{mm}}\\qquad \\sigma=\\frac{6M}{t_w^2}=\\frac{6\\cdot862}{7^2}=105{,}5\\le235"
+   ],
+   "U": 0.449,
+   "nota": "Faja del alma simplemente apoyada entre planos medios de las alas (luz 129, STEP), carga entre 5 y 90 desde la cara inferior. Material de la cinta: S19-5.",
+   "tipo": "estática"
+  },
+  {
+   "id": "F1",
+   "grupo": "Fatiga",
+   "titulo": "Poste fijo: pie del filete del fin de la cubrejunta",
+   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
+   "eqs": [
+    "\\sigma_H=\\frac{H_s(e_H-90)}{S}=\\frac{13\\,919\\cdot135}{38\\,750}=48{,}5\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-90)\\cdot25}{I}=14{,}1",
+    "\\sigma_{max}=62{,}6\\quad \\sigma_{min}=-\\sigma_H=-48{,}5\\quad \\kappa=-0{,}77\\quad \\sigma_D=\\frac{5}{3}\\frac{60}{1-\\frac23\\kappa}=66{,}0\\ \\text{MPa}"
+   ],
+   "U": 0.95,
+   "nota": "El rozamiento se invierte en cada barrida (alternado); el transversal de cada línea va en un solo sentido.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F2",
+   "grupo": "Fatiga",
+   "titulo": "Poste deslizante: pie del filete del fin de la cubrejunta",
+   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
+   "eqs": [
+    "\\sigma_H=\\frac{H_s(e_H-90)}{S}=\\frac{2\\,727\\cdot135}{38\\,750}=9{,}5\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-90)\\cdot25}{I}=14{,}1",
+    "\\sigma_{max}=23{,}6\\quad \\sigma_{min}=-\\sigma_H=-9{,}5\\quad \\kappa=-0{,}40\\quad \\sigma_D=\\frac{5}{3}\\frac{60}{1-\\frac23\\kappa}=78{,}9\\ \\text{MPa}"
+   ],
+   "U": 0.3,
+   "nota": "El rozamiento se invierte en cada barrida (alternado); el transversal de cada línea va en un solo sentido.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F1h",
+   "grupo": "Fatiga",
+   "titulo": "Poste fijo, cubrejunta HOY (60): pie del filete del fin de la cubrejunta",
+   "ref": "ISO 5049-1 §7, t.18 (345, K3), t.20",
+   "eqs": [
+    "\\sigma_H=\\frac{H_s(e_H-60)}{S}=\\frac{13\\,919\\cdot165}{38\\,750}=59{,}3\\qquad \\sigma_t=\\frac{F_{t,s}(e_F-60)\\cdot25}{I}=17{,}3",
+    "\\sigma_{max}=76{,}5\\quad \\sigma_{min}=-\\sigma_H=-59{,}3\\quad \\kappa=-0{,}77\\quad \\sigma_D=\\frac{5}{3}\\frac{60}{1-\\frac23\\kappa}=66{,}0\\ \\text{MPa}"
+   ],
+   "U": 1.161,
+   "nota": "El rozamiento se invierte en cada barrida (alternado); el transversal de cada línea va en un solo sentido.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F3",
+   "grupo": "Fatiga",
+   "titulo": "Garganta de las cubrejuntas (fijo), corte alternado",
+   "ref": "ISO 5049-1 §7, t.23 (soldaduras)",
+   "eqs": [
+    "\\tau_w=\\frac{H_s\\,e_H}{80\\cdot a_5\\cdot144}=76{,}9\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=84\\ \\text{MPa}"
+   ],
+   "U": 0.916,
+   "nota": "",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F4",
+   "grupo": "Fatiga",
+   "titulo": "Poste: pie de la punta de la cartela (cara frontal)",
+   "ref": "ISO 5049-1 §7, t.18 (342, K3), t.20",
+   "eqs": [
+    "\\sigma=\\frac{F_{t,s}(e_F-90)}{S}=\\frac{6\\,471\\cdot135{,}5}{38\\,750}=22{,}6\\ \\text{MPa}\\qquad \\sigma_D(\\kappa=-1)=60"
+   ],
+   "U": 0.377,
+   "nota": "Se toma κ = −1 como cota (en realidad el transversal no se invierte).",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F5",
+   "grupo": "Fatiga",
+   "titulo": "Filete 4 chapa vertical–asiento, contacto repartido",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "eqs": [
+    "\\sigma_w=30{,}4\\ \\text{MPa}\\quad(0\\to\\max,\\ \\kappa=0)\\qquad \\sigma_D=\\tfrac53\\cdot38=63{,}3"
+   ],
+   "U": 0.48,
+   "nota": "",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F6",
+   "grupo": "Fatiga",
+   "titulo": "Chapa vertical: pie de los filetes (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (452, K4), t.20",
+   "eqs": [
+    "\\sigma=53{,}4\\ \\text{MPa (repartido)}\\quad\\kappa=0\\qquad \\sigma_D=\\tfrac53\\cdot38=63{,}3"
+   ],
+   "U": 0.844,
+   "nota": "Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F10",
+   "grupo": "Fatiga",
+   "titulo": "Asiento: pie de los filetes de la chapa vertical (metal base)",
+   "ref": "ISO 5049-1 §7, t.18 (331, K3), t.20",
+   "eqs": [
+    "m=\\frac{F_t\\cdot47{,}5}{214}\\ \\Rightarrow\\ \\sigma=\\frac{6m}{t^2}\\cdot\\frac{1}{1{,}5}=53{,}4\\ \\text{MPa (repartido)}\\quad\\kappa=0\\qquad \\sigma_D=\\tfrac53\\cdot60=100{,}0"
+   ],
+   "U": 0.534,
+   "nota": "En la esquina de la L el momento de la base de la chapa vertical pasa entero al asiento.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F9",
+   "grupo": "Fatiga",
+   "titulo": "TS bajo el poste fijo: corte por torsión alternada (metal base)",
+   "ref": "ISO 5049-1 §7, t.23 (metal base)",
+   "eqs": [
+    "\\tau_s=\\frac{\\tau}{1{,}5}=53{,}5\\ \\text{MPa}\\quad(\\kappa=-1)\\qquad \\tau_D=82\\ \\text{MPa}"
+   ],
+   "U": 0.653,
+   "nota": "Solo la torsión del rozamiento. La interacción con la tensión global del TS en los pies de filete (cubrejuntas y cartelas sobre el TS) queda pendiente: faltan las tensiones de RISA.",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F7",
+   "grupo": "Fatiga",
+   "titulo": "Bulón fijo pretensado",
+   "ref": "ISO 5049-1 §7.3",
+   "eqs": [
+    "\\text{HSFG según §6.3: no requiere verificación a fatiga}"
+   ],
+   "U": 0.0,
+   "nota": "",
+   "tipo": "fatiga"
+  },
+  {
+   "id": "F8",
+   "grupo": "Fatiga",
+   "titulo": "Bulón deslizante",
+   "ref": "ISO 5049-1 §6.2.2 · I18-1",
+   "eqs": [
+    "\\text{Sin levantamiento en servicio: no recibe carga cíclica (interpretación I18-1 aprobada)}"
+   ],
+   "U": 0.0,
+   "nota": "W12 (t.18) exige bulones ≤ 20 % del admisible: uso del bulón 0,19 con la cota de 5,7 kN.",
+   "tipo": "fatiga"
+  }
+ ],
+ "Fc": 16097.298108545498,
+ "S_p": 38750.0,
+ "I_p": 1550000.0,
+ "w_lim": 168.91,
+ "b_tau": 119.7
+}
