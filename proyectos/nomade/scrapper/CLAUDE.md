@@ -24,7 +24,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Criterios de diseño propios
 - Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
 - **Factores, desglosados en cada verificación (D-65, D-66; todo el puente y todos los hilos).** Cada norma con sus propios factores, sin mezclarlos:
-  1. Carga: RISA V19 ya trae ν de la ISO (1,5 / 1,33 / 1,2 en casos I / II / III). No hay factores LRFD de carga (1,2D/1,6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
+  1. Carga: RISA (V19_V2) ya trae ν de la ISO (1,5 / 1,33 / 1,2 en casos I / II / III). No hay factores LRFD de carga (1,2D/1,6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
   2. Análisis: RISA corre con el Método de Análisis Directo de la AISC (rigidez 0,8·EA y 0,8·τb·EI, "Yes (Iterative)"). No es un factor numérico; se declara (S-U08) y no se re-corre.
   3. ISO 5049-1 (rige): esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν (contaría ν dos veces).
   4. CIRSOC / AISC (control, lado a lado): esfuerzo ×ν contra φ·Rn, con φ de esa norma; se informa también el uso sin φ. IDEA StatiCa (AISC 360-22 LRFD) se traduce igual.
@@ -35,7 +35,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
 
 ## Fuentes de datos
-- Cargas: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
+- Cargas (D-67, 9 dic): **corridas RISA V19_V2, contrapeso 35 kN** (Drive `10.03-Scrapper\RISA\Reportes\V19_V2`): sin diagonales en los postes de la cinta, postes y perfiles del carro corregidos. Son las finales para todas las verificaciones. Antes: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
 - Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
 - CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
