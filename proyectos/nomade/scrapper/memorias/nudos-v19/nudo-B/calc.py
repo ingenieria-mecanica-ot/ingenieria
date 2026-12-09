@@ -86,7 +86,7 @@ u6_cir = R['W_G8_cir']['u'] * 4.5 / 6; u5_cir = R['W_G8_cir']['u'] * 4.5 / 5
 
 # ------------------------------------------------------------ fatiga (Rev. 7, V19)
 FAT = [  # detalle, caso ISO tabla 18, U_C (todo clase C), U adoptado Rev. 7 (barrida B / entrada C)
-    ('Riel HEB en el extremo de G8', '442 K4', 1.13, 0.85),
+    ('Riel HEB en el extremo de G8 (recalculado, ver texto)', '442 K4', 0.79, 0.85),
     ('Riel HEB en el extremo de R-ALA L500', '441 K4', 0.99, 0.76),
     ('Cartela G8 en el extremo de la Pratt', '442 K4', 0.95, 0.63),
     ('Pratt 80×80 ranurada sobre G8', '443 K4', 0.85, 0.57),
@@ -142,7 +142,7 @@ Esta memoria verifica a resistencia el \textbf{{nudo superior tipo (B)}} del pue
 
 Se verifican el metal base de cada pieza que recibe fuerza (alma y ala del riel, pared de la transversal, cartelas, rigidizador y chapa de cierre) y los cordones que no cubren las memorias anteriores (cartela G8 contra el ala y rigidizador R-AL). Los cordones de extremo de cada barra ya están verificados con V19 en la memoria de nudos soldados Rev.~6 (sección~\ref{{sec:rev6}}).
 
-\textbf{{Fuera del alcance:}} el saliente 50×50 del apoyo de la cinta, que no está en el STEP (hilo de la unión cinta–puente); la rueda del carro y el riel de 2¼″ (hilo de traslación); la fatiga, que se toma de la memoria de fatiga Rev.~7 sin recalcular (sección~\ref{{sec:fat}}).
+\textbf{{Fuera del alcance:}} el saliente 50×50 del apoyo de la cinta, que no está en el STEP (hilo de la unión cinta–puente); la rueda del carro y el riel de 2¼″ (hilo de traslación); la fatiga completa, que se toma de la memoria de fatiga Rev.~7 salvo el riel en el extremo de G8, recalculado (sección~\ref{{sec:fat}}).
 
 \begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}llX@{{}}}}\toprule Rev. & Fecha & Cambios\\\midrule
 0 & 9 de diciembre de 2026 & Primera emisión. Reemplaza, para este nudo, la sección de pared y cartelas (CIDECT~3) de la memoria de nudos soldados Rev.~6 y el modelo IDEA ``Nudo~2'' de la Rev.~3 (cargas anteriores).\\\bottomrule\end{{tabularx}}\end{{table}}
@@ -233,6 +233,14 @@ Fuerzas de extremo de las barras de RISA V19 que llegan a cada nudo B, 14 corrid
 \item \textbf{{CIRSOC 301 / 302}}: la combinación tal cual, como carga mayorada, contra $\phi R_n$.
 \item \textbf{{ISO 5049-1}}: la combinación dividida por $\nu$ (carga del caso), contra el admisible del caso.
 \end{{itemize}}
+\subsection{{Cadena de factores (se aplica $\nu$ una sola vez)}}
+Leído en las combinaciones de la corrida CENTRADO\_40: las auxiliares AUX-L1 a L7 suman los casos básicos con factor 1; las combinaciones de diseño aplican $\nu$ una vez, por ejemplo I-1a (LC~8) $=1{{,}}5\,(L_1+L_4+6+7+L_7)$, II-1a1 (LC~18) con 1,33 y III-2a (LC~54) con 1,2. LC~94 a 96 son de servicio, con factor 1.
+\begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}lXX@{{}}}}\toprule Norma & Carga que se usa & Resistencia\\\midrule
+ISO 5049-1 & combinación $\div\nu$ (carga del caso, sin factor) & admisible del caso: $\sigma_a=160/180/200\MPa$ (tabla 6, ya incluye la seguridad $\approx R_{{p0,2}}/\nu$); filetes, tabla 10\\
+CIRSOC 301 / 302 & combinación tal cual ($\nu$ hace de factor de carga, I-1 aprobada el 07/12) & $\phi R_n$\\
+Shigley & no se usa en esta memoria (no leído en la sesión) & --\\\bottomrule\end{{tabularx}}\end{{table}}
+Ninguna verificación divide ni multiplica dos veces por $\nu$. La diferencia entre ISO y CIRSOC en un mismo cordón viene de dos cosas: CIRSOC suma $\phi$ al factor de carga $\nu$ (por eso es más exigente, criterios Rev.~0), y las dos normas combinan $\sigma$ y $\tau$ distinto (ISO: $\sqrt{{\bar\sigma^2+2\tau^2}}$ con $\sigma$ escalada por la tabla 10; CIRSOC: suma vectorial contra $0{{,}}6\cdot0{{,}}6F_{{EXX}}$).
+
 \subsection{{Fuerza de cada barra sobre el nudo}}
 La acción de una barra sobre el nudo es $+\mathbf E_J$ en su extremo J y $-\mathbf E_I$ en el I, pasada a ejes globales con los ejes locales de RISA (compresión positiva). Control: en los 16 nudos, las 14 corridas y LC 8, 30 y 60, la suma de fuerzas da cero salvo donde está la rueda del carro: ahí falta la carga de la rueda (hasta ${fm(jr['P'])}\kN$ en {st(jr)}), que se toma como carga sobre el ala superior. Las barras redondas de 40 (M508 a M511) son los vínculos de rueda del modelo y se cuentan como rueda.
 
@@ -313,19 +321,21 @@ Verificados con V19 por ISO 5049-1 y CIRSOC 301 (máximo de las dos) en el nudo 
 \section{{Fatiga}}\label{{sec:fat}}
 Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP, todos los detalles del nudo B). Se revisó que cada detalle de esa tabla corresponde a una pieza del nudo B en el STEP vigente. Dos criterios de clase:
 \begin{{itemize}}[leftmargin=1.3em,itemsep=1pt]
-\item \textbf{{Adoptado en la Rev.~7:}} la barrida del carro ($5{{,}}2\times10^5$ ciclos) en clase B y la entrada a la pila ($1{{,}}3\times10^7$) en clase C.
-\item \textbf{{Todo en clase C}}: es lo que recomienda el hilo de fatiga de barras; no está decidido.
+\item \textbf{{Todo en clase C (caso de diseño):}} el hilo de fatiga de barras concluyó, con ISO 5049-1 §7.2 leída, que en el puente rige la clase C para cualquier altura de frente hasta 8 m. Esta memoria lo toma como caso de diseño.
+\item \textbf{{Rev.~7 (solo referencia):}} barrida del carro en clase B y entrada a la pila en clase C. Esa división no tiene respaldo en la norma.
 \end{{itemize}}
-\begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}Xlrr@{{}}}}\toprule Detalle del nudo B & ISO tabla 18 & Todo en clase C & Adoptado Rev.~7\\\midrule
+\begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}Xlrr@{{}}}}\toprule Detalle del nudo B & ISO tabla 18 & Clase C (diseño) & Rev.~7 B/C (ref.)\\\midrule
 {fat_rows}
-\bottomrule\end{{tabularx}}\caption{{Fatiga del nudo B (Rev.~7). Con todo en clase C, el riel en el extremo de G8 no verifica (113\,\%).}}\end{{table}}
-\textbf{{Lectura.}} Si se adopta la clase C para todo, el riel en el extremo de G8 pasa a 113\,\% y la L500 queda en 99\,\%. La G8 ya está cortada y no se puede modificar (Rev.~7, §6). Esta memoria no lo resuelve: depende de la decisión de clase del hilo de fatiga de barras.
+\bottomrule\end{{tabularx}}\caption{{Fatiga del nudo B. Primera fila: recálculo propio (\texttt{{fatiga\_G8.py}}); las demás, de la Rev.~7 sin recalcular.}}\end{{table}}
+\textbf{{Recálculo del riel en el extremo de G8.}} La Rev.~7 no tiene scripts y su valor (113\,\% en clase C, $\sigma=-78{{,}}3\MPa$, $\kappa=0{{,}}23$) no se pudo reproducir. Se recalculó con el script de fatiga del extremo de G8: sección del riel a $0{{,}}211\m$ del nudo (media columna más G8, STEP), $M=M_z\mp V_yx$ desde la fuerza de extremo de RISA, caso~I (LC~8 a 17) dividido una vez por $\nu_I=1{{,}}5$; ciclo por barra, extremo, nudo y contrapeso entre las 7 posiciones del carro; $\kappa=\sigma_{{min}}/\sigma_{{max}}$. Pie de G8 en el centro del ala: $\sigma_{{max}}=-65{{,}}8\MPa$, $\kappa=0{{,}}37$ (M429, extremo I, N41, contrapeso 40). Clase C, K4, compresión (curvas de la Rev.~7, tabla 21, interpoladas): $\sigma_D\approx83\MPa$, \resultado{{79\,\%}} \cumple. En las puntas del ala, con la flexión lateral: $-68{{,}}6\MPa$, $\kappa=0{{,}}36$, $\sigma_D=82{{,}}2\MPa$: 83\,\%, como cota (el pie de G8 está en el centro del ala).
+
+\textbf{{Lectura.}} Con el recálculo, ningún detalle del nudo B supera el 100\,\% en clase C; la L500 queda en 99\,\% con el valor de la Rev.~7 sin recalcular. Las otras filas de la tabla se rehacen con script en la Rev.~1 de esta memoria, porque la Rev.~7 no tiene scripts.
 
 \section{{Resumen de resultados}}
 \begin{{table}}[H]\centering\scriptsize\begin{{tabularx}}{{\linewidth}}{{@{{}}>{{\raggedright\arraybackslash}}X>{{\raggedright\arraybackslash}}p{{3.1cm}}p{{3.3cm}}rl@{{}}}}\toprule Verificación & Norma & Estado más exigente & Uso & \\\midrule
 {tabla_res}
 \bottomrule\end{{tabularx}}\caption{{Máximo de cada verificación en los 16 nudos B, 14 corridas y LC 8–68. Posición: CEN centrado, DER derecha, DEC derecha–centro, IZQ, IZC, RCI rueda der.–centro izq., RCD rueda izq.–centro der.; 27,5 o 40 = contrapeso.}}\end{{table}}
-\textbf{{Recomendación.}} Confirmar el filete de las cartelas G8 contra el ala del riel. Si es de 5~mm o más, el nudo B verifica entero a resistencia. Si es de 4,5~mm, verifica por ISO 5049-1 (97\,\%, la que rige) pero no por CIRSOC (107\,\%): conviene recargar el cordón a 6~mm en los 32 lados de G8 sobre el riel. La fatiga queda atada a la decisión de clase.
+\textbf{{Recomendación.}} Confirmar el filete de las cartelas G8 contra el ala del riel. Si es de 5~mm o más, el nudo B verifica entero a resistencia. Si es de 4,5~mm, verifica por ISO 5049-1 (97\,\%, la que rige) pero no por CIRSOC (107\,\%): conviene recargar el cordón a 6~mm en los 32 lados de G8 sobre el riel. En fatiga, el riel en el extremo de G8 recalculado da 79\,\% en clase C; el resto de los detalles se recalcula con script.
 
 \section{{Registro de supuestos}}\label{{sec:sup}}
 \begin{{table}}[H]\centering\scriptsize\begin{{tabularx}}{{\linewidth}}{{@{{}}l>{{\raggedright\arraybackslash}}p{{2.6cm}}>{{\raggedright\arraybackslash}}p{{2.2cm}}X>{{\raggedright\arraybackslash}}p{{2.6cm}}l@{{}}}}\toprule ID & Dato & Valor & Fuente o justificación & Impacto & Estado\\\midrule
@@ -344,7 +354,7 @@ Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP
 \section{{Pendientes}}
 \begin{{itemize}}[leftmargin=1.3em,itemsep=1pt]
 \item Filete real de G8 contra el ala del riel (S-B1).
-\item Decisión de clase de fatiga (hilo de fatiga de barras).
+\item Fatiga de todos los detalles por script, en clase C (la Rev.~7 no tiene scripts).
 \item Interpretaciones I-B1 a I-B5.
 \item Control con IDEA StatiCa del nudo B con cargas V19 (Excel de cargas de este hilo).
 \end{{itemize}}
@@ -353,6 +363,7 @@ Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP
 \begin{{itemize}}[leftmargin=1.3em,itemsep=1pt]
 \item \texttt{{cargas\_nudo.py}}: acción de cada barra sobre el nudo y control de equilibrio.
 \item \texttt{{verif\_B.py}}: todas las verificaciones en los 16 nudos, 14 corridas y LC 8–68; escribe \texttt{{resultados.json}}.
+\item \texttt{{fatiga\_G8.py}}: ciclo de fatiga del riel en el extremo de G8.
 \item \texttt{{calc.py}}: arma esta memoria.
 \item Datos: \texttt{{../inventario/}} (STEP y modelo RISA) y \texttt{{datos-risa/V19/}}.
 \end{{itemize}}
@@ -384,7 +395,7 @@ for d, k in port:
     else:
         u = max(R[x]['u'] for x, _, _ in V if x not in [p[1] for p in port])
         rows.append(f"{d} & {pct(u)} & {est(u)}\\\\")
-rows.append("Fatiga, criterio adoptado en la Rev.~7 / todo en clase C & 85\\,\\% / \\usobad{113} & \\conf\\\\")
+rows.append("Fatiga clase C: riel en el extremo de G8 (recalculado) & 79\\,\\% & \\cumple\\\\")
 blk('RESUMEN_PORTADA', "\n".join(rows))
 blk('LISTA_SUPUESTOS', lista_sup)
 assert '\\VAR{' not in pre.split('\\begin{document}')[1], 'quedan campos sin llenar'

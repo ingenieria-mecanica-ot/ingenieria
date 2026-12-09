@@ -1,0 +1,449 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Nudo inferior tipo (A) sobre el cordón}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper · cargas RISA V19 · resistencia}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Nudo inferior A (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{9 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{/home/user/ingenieria/plantillas/marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{/home/user/ingenieria/plantillas/marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Nudos & 16 (líneas $\pm750$, a $\pm2113$, $\pm4163$, $\pm6213$, $\pm8263\mm$)\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Pared del cordón bajo G8, solo axil & \usowarn{95} & \cumple\\
+Ídem, con el momento de la excentricidad & \usobad{134} & \nocumple\\
+Cordón G8–cara, ISO 5049-1 (rige) & \usowarn{96} & \cumple\\
+Cordón G8–cara, CIRSOC 301 & \usobad{101} & \nocumple\\
+Resto de las verificaciones & \usowarn{90} & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994\\
+Complementarias & CIRSOC 301-2018, CIRSOC 302-2005\\
+Cargas & RISA V19, 14 corridas, LC 8--68\\
+Geometría & STEP 10.03 Scrapper (7 dic 2026)\\
+Cálculo & \texttt{verif\_A.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S-B1 filete de la cartela G8 contra la cara del cordón; S-B2 resistencia a tracción de las chapas F-24; S-B3 solapes de los tubos ranurados; S-12 electrodo E70.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Esta memoria verifica a resistencia el \textbf{nudo inferior tipo (A)} del puente recuperador con las cargas V19. Es el nudo donde la columna 50×50, las dos diagonales Pratt 80×80 (por las cartelas G8), la transversal inferior 80×80 (TI), las cruces de piso 50×50 (por G5) y la cruz vertical (por G3, sobre la TI) llegan al cordón inferior (larguero) 120×120×6,35, que es continuo. Hay 16 nudos A: líneas $\pm750$, a $\pm2113$, $\pm4163$, $\pm6213$ y $\pm8263\mm$ del centro (inventario de nudos, tipo A).
+
+Se verifica la pared de los tubos que reciben fuerza (cara superior y lateral del cordón, cara superior de la TI), las cartelas y el cordón G8–cara. Los cordones de extremo de cada barra ya están verificados con V19 en la memoria de nudos soldados Rev.~6 (sección~\ref{sec:rev6}). \textbf{Fuera del alcance:} la fatiga (sección~\ref{sec:fat}).
+
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule Rev. & Fecha & Cambios\\\midrule
+0 & 9 de diciembre de 2026 & Primera emisión. Reemplaza, para este nudo, la sección de pared y cartelas (CIDECT~3) de la memoria de nudos soldados Rev.~6, que aplicaba $\nu$ dos veces (sección~\ref{sec:nu}).\\\bottomrule\end{tabularx}\end{table}
+
+\section{Normas y documentos de referencia}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Documento & Uso en esta memoria & Leído\\\midrule
+ISO 5049-1:1994 & Rige. §6.1 y tablas 6 y 10: cordones & sí\\
+CIRSOC 301-2018 & Lado a lado (LRFD): J.2.4 y tabla J.2.5 (filetes); J.4.1 a J.4.4 (chapas); E.3 (pandeo) & sí\\
+CIRSOC 302-2005 & Pared de tubos (decisión del responsable, 9 dic 2026): 8.2.2 (chapa longitudinal sobre tubo rectangular); exp. 9.4.23 y tablas 9.4.6, 9.4.7 y 9.4.12 (barra de alma sobre cordón rectangular) & sí\\
+Nudos soldados Rev.~6 & Cordones de extremo de barra con V19 (cita) & sí\\\bottomrule\end{tabularx}\end{table}
+CIDECT 3 ya no se usa (D-29). Shigley cap.~9 no se leyó en esta sesión: no se aplica acá.
+
+\subsection*{Interpretaciones}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{I-A1.} La expresión 9.4.23 del CIRSOC 302 da la resistencia de diseño $P_{dn}$ (como en I-B1), afectada por $C_{mp}=0{,}9$ de la tabla 9.4.12 porque el nudo tiene barras en dos planos (T–T a $90^\circ$). Estado: \conf.
+\item \textbf{I-A2.} Cota superior para la pared bajo G8: la carga lineal pico del método de línea ($|F_\perp|/L+6|M|/L^2$) aplicada en todo el largo de G8 contra 8.2.2. Es muy conservadora (no deja redistribuir) y se informa solo como cota. Estado: \conf.
+\item \textbf{I-A3.} Estimación adoptada para la pared bajo G8 con momento: G8 se divide en dos mitades de $L/2$; el momento se toma como un par de fuerzas con brazo $L/2$; la mitad más cargada recibe $|F_\perp|/2+|M|/(L/2)$ y se verifica con 8.2.2 para $N=L/2$. CIRSOC 302 no trae resistencia a momento para chapas longitudinales: esta interpretación la decide el responsable. Estado: \conf.
+\item \textbf{I-A4.} Los momentos de la columna y de la TI en el nudo son chicos (columna $\le0{,}10$, TI $\le0{,}35\kNm$, en todos los estados); no se verifican con una tabla de momentos de CIRSOC 302 (no leída). Orden de magnitud: $0{,}35\kNm/0{,}08\m=4{,}4\kN$ equivalentes, menos del 5\,\% de $P_{dn}$ de la TI. Estado: \conf.
+\item \textbf{I-B2.} Compresión de las cartelas por Whitmore: $K=1{,}2$ y largo libre sobre el eje del tubo (77 mm en G8; el solape en G5 y G3). Del lado seguro. Estado: \conf.
+\item \textbf{I-B3.} Toda la fuerza de la Pratt pasa por el cordón G8–cara; no se cuenta el cordón vertical de G8 contra la columna. Del lado seguro. Estado: \conf.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Dato & Valor & Fuente\\\midrule
+Cordón (larguero) & 120×120×6,35, $A_0=2\,887\mm^2$ (esquinas vivas) & STEP 10.03 (7 dic)\\
+Columna; Pratt; TI; cruces & 50×50×4,8; 80×80×6,35; 80×80×6,35; 50×50×4,8 & STEP\\
+Cartelas & ¼″ ($6{,}35\mm$); G8 $186{,}3\times144{,}5$ (cara superior, centrada, contra la columna); G5 $90\times150$ (cara lateral); G3 $90\times98$ (sobre la TI, 55 de apoyo) & STEP\\
+Eje de la Pratt & $43{,}6^\circ$ con el cordón; corta la cara superior a $63\mm$ del nudo & STEP\\
+Acero (F-24) & $F_y=235\MPa$, $F_u=370\MPa$\supu{S-B2}, $E=200\,000\MPa$ & IRAM-IAS U 500-503\\
+Electrodo & E70, $F_{EXX}=480\MPa$\supu{S-12} & Rev.~6\\
+Filete G8–cara & $h=4{,}5\mm$, $a=3{,}18\mm$\supu{S-B1} & a confirmar\\\bottomrule\end{tabularx}\end{table}
+
+\section{Geometría del nudo}
+Medida en el STEP (figura~\ref{fig:geo}). Es el nudo B dado vuelta: la Pratt va ranurada sobre la cartela G8, que está parada sobre la cara superior del cordón, en su eje, pegada a la columna. Las dos G8 y la columna ocupan $186+50+186=422\mm$ de la cara. El eje de la Pratt corta la cara a $63\mm$ del nudo; el centro del cordón G8–cara está a $118\mm$: la excentricidad es $e=55\mm$. La TI llega de punta a la cara lateral; G5 sale de la cara lateral a media altura; G3 está sobre la TI.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.016cm,y=0.017cm,font=\scriptsize]
+\fill[acero!25] (-420,-60) rectangle (420,60); \draw[acero,thick] (-420,-60) -- (420,-60) (-420,60) -- (420,60);
+\draw[acero] (-420,-53.65) -- (420,-53.65) (-420,53.65) -- (420,53.65); \node at (330,0) {cordón 120×120×6,35};
+\fill[acero!30] (-25,60) rectangle (25,400); \draw[acero,thick] (-25,60) -- (-25,400) (25,60) -- (25,400);
+\node[rotate=90] at (0,330) {columna 50×50};
+\filldraw[fill=nueva!25,draw=nueva,thick] (25,60) rectangle (211.3,204.5);
+\filldraw[fill=nueva!25,draw=nueva,thick] (-25,60) rectangle (-211.3,204.5);
+\node[nueva] at (150,110) {G8}; \node[nueva] at (-150,110) {G8};
+\draw[dash dot,thin] (0,0) -- (-500,476); \draw[dash dot,thin] (0,0) -- (500,476);
+\foreach \s in {1,-1} {
+  \draw[acero,thick] ({\s*(118.7+27.6)},{113-29.0}) -- ++({\s*0.724*330},{0.690*330});
+  \draw[acero,thick] ({\s*(118.7-27.6)},{113+29.0}) -- ++({\s*0.724*330},{0.690*330});
+  \draw[acero,thick] ({\s*(118.7+27.6)},{113-29.0}) -- ({\s*(118.7-27.6)},{113+29.0});
+}
+\node[acero] at (-400,300) {Pratt 80×80}; \node[acero] at (400,300) {Pratt 80×80};
+\fill (63,60) circle (5); \fill (-63,60) circle (5);
+\draw[dim] (25,235) -- (211.3,235) node[midway,above] {186};
+\draw[dim] (-25,235) -- (25,235) node[midway,above] {50};
+\draw[dim] (240,60) -- (240,204.5) node[midway,right] {144};
+\draw[thin,densely dotted] (0,-60) -- (0,-95) (63,60) -- (63,-95); \draw[dim] (0,-85) -- (63,-85) node[midway,below] {63};
+\draw[thin,densely dotted] (118.2,204.5) -- (118.2,290) (63,60) -- (63,290); \draw[dim] (63,280) -- (118.2,280) node[midway,above] {$e=55$};
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}[x=0.03cm,y=0.03cm,font=\scriptsize]
+\fill[acero!25] (-60,-60) rectangle (60,60); \fill[white] (-53.65,-53.65) rectangle (53.65,53.65);
+\draw[acero,thick] (-60,-60) rectangle (60,60) (-53.65,-53.65) rectangle (53.65,53.65);
+\node at (0,0) {cordón};
+\fill[acero!30] (-25,60) rectangle (25,150); \draw[acero,thick] (-25,60) -- (-25,150) (25,60) -- (25,150); \node[rotate=90] at (0,110) {columna};
+\draw[acero,thick] (60,-40) rectangle (190,40); \draw[acero] (60,-33.65) -- (190,-33.65) (60,33.65) -- (190,33.65); \node at (150,0) {TI 80×80};
+\filldraw[fill=nueva!25,draw=nueva] (65,40) rectangle (155,138); \node[nueva] at (110,95) {G3};
+\draw[nueva,very thick] (60,-3.2) -- (150,-3.2); \node[nueva,anchor=north] at (105,-45) {G5 (detrás de la TI)};
+\draw[dim] (-60,-72) -- (60,-72) node[midway,below] {120};
+\draw[dim] (200,-40) -- (200,40) node[midway,right] {80};
+\draw[dim] (60,150) -- (155,150) node[midway,above] {90 (G3)};
+\end{tikzpicture}
+\caption{Nudo A. Arriba: alzado en el plano vertical del cordón (escala 1:59 aprox.), con el eje de las Pratt, el punto donde corta la cara superior y la excentricidad $e$ al centro del cordón G8–cara. Abajo: corte por el eje de la TI (1:33 aprox., esquemático en la posición de G5 y G3). Geometría del STEP 10.03 del 7 dic 2026.}\label{fig:geo}
+\end{figure}
+
+\section{Cargas}
+\subsection{Origen y cadena de factores (se aplica $\nu$ una sola vez)}\label{sec:nu}
+Fuerzas de extremo de las barras de RISA V19 que llegan a cada nudo A, 14 corridas (7 posiciones del carro × contrapeso 27,5 y 40~kN), combinaciones LC~8 a 68: caso~I ($\nu=1{,}5$), II (1,33) y III (1,2). Leído en las combinaciones de la corrida CENTRADO\_40: las auxiliares AUX-L1 a L7 llevan factor 1 y las de diseño aplican $\nu$ una vez (I-1a, LC~8 $=1{,}5\,(L_1+L_4+6+7+L_7)$).
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Norma & Carga que se usa & Resistencia\\\midrule
+ISO 5049-1 & combinación $\div\nu$ & admisible del caso (tablas 6 y 10)\\
+CIRSOC 301 / 302 & combinación tal cual (I-1, aprobada el 07/12) & $\phi R_n$ o $P_{dn}$\\\bottomrule\end{tabularx}\end{table}
+
+\textbf{Error de la Rev.~6.} La sección de pared de tubos (CIDECT) de la memoria de nudos soldados Rev.~6 dice que ``se comparan con los esfuerzos de RISA multiplicados por $\nu$'' (su §6, interpretaciones) y lo aplica en los ejemplos. Como las combinaciones ya traen $\nu$, ahí quedó aplicado dos veces. Con las barras y estados de sus propios ejemplos:
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}\toprule Ejemplo de la Rev.~6 & Fuerza Rev.~6 (kN) & Con $\nu$ una vez (kN) & $U$ Rev.~6 & $U$ corregido\\\midrule
+Cartela G8 sobre la cara superior & $94{,}2$ & $62{,}8$ & 150\,\% & \usowarn{100}\\
+Transversal TI sobre la cara lateral (ejemplo 1) & $69{,}2$ & $46{,}1$ & 79\,\% & 53\,\%\\
+\bottomrule\end{tabularx}\caption{El uso corregido es el de la Rev.~6 dividido por 1,5 (caso I), con la misma resistencia CIDECT. Solo para mostrar el efecto: esta memoria usa CIRSOC 302.}\end{table}
+La fuerza de esta memoria en el mismo estado (N18, M455, IZC27, LC~11) es $62{,}9\kN$, igual a $94{,}2/1{,}5$. Las demás memorias de uniones V19 (juntas, llaves, empalme, bridas, IDEA y fatiga) se revisaron: usan la combinación tal cual o dividida por $\nu$, sin repetir.
+
+\subsection{Fuerza de cada barra sobre el nudo}
+Acción de una barra sobre el nudo: $+\mathbf E_J$ en su extremo J y $-\mathbf E_I$ en el I, en ejes globales (compresión positiva). La componente que carga una cara es la normal a esa cara: vertical para G8 y la columna, transversal al puente para la TI y G5. El cordón está casi siempre traccionado en el nudo A: la compresión máxima, con axil y flexión, es de $5{,}9\MPa$ (IZQ27, LC~49, N15), así que $k_p$ y $Q_f$ valen 1 en todos los estados que gobiernan.
+
+\section{Verificaciones}
+\subsection{Pared del cordón bajo la cartela G8 (gobierna)}\label{sec:g8}
+Chapa longitudinal sobre la cara superior del tubo 120×120×6,35, CIRSOC 302 8.2.2 ($\phi=0{,}95$, $k_p=1$):
+\begin{gather*}
+\phi R_n=0{,}95\,\frac{F_yt^2}{1-t_1/B}\left[\frac{2N}{B}+4\sqrt{1-t_1/B}\right]k_p(10)^{-1}\\
+N=186{,}3\mm:\ \phi R_n=66{,}5\kN;\qquad N=93{,}2\mm:\ 51{,}8\kN;\qquad N=422{,}7\mm:\ 104{,}0\kN
+\end{gather*}
+\textbf{(a) Solo axil.} $P_u=62{,}9\kN$ (\text{IZC27,5, LC~11, N18}, Pratt M455) $\Rightarrow\resultado{\usowarn{95}}$. Esta es la lectura literal de 8.2.2, que supone la carga repartida en todo el largo de la chapa.
+
+\textbf{(b) Con el momento de la excentricidad (I-A3).} La componente vertical de la Pratt entra a $55\mm$ del centro de G8 y, junto con la componente a lo largo del cordón aplicada sobre la cara, deja un momento sobre el centro del cordón G8–cara de $|M|=3{,}60\kNm$ (\text{DER40, LC~8, N15}). Con el par sobre dos mitades:
+\begin{gather*}
+P_{1/2}=\frac{|F_\perp|}{2}+\frac{|M|}{L/2}=\frac{61{,}2}{2}+\frac{3{,}60}{0{,}0932}=69{,}2\kN\ \text{contra}\ 51{,}8\kN\ \Rightarrow\ \resultado{\usobad{134}}\ \nocumple
+\end{gather*}
+\textbf{(c) Cota superior (I-A2).} Carga lineal pico en todo el largo: $177{,}1\kN$ contra $66{,}5\kN$: \usobad{266}.
+
+\textbf{(d) Las dos G8 y la columna como una placa de 422~mm.} Las componentes verticales de las dos Pratt tienen signos opuestos y casi se anulan: fuerza neta $13{,}5\kN$, 13\,\%. Pero forman un par sobre la cara que 8.2.2 no cubre.
+
+\textbf{Lectura.} Con la carga bien factorizada, la pared bajo G8 \textbf{verifica a carga axial (95\,\%)}, y \textbf{no verifica cuando se cuenta el momento de la excentricidad} (134\,\% con el par sobre dos mitades). El momento es real: sale de que la Pratt corta la cara a 63~mm del nudo y la G8 tiene su centro a 118~mm. CIRSOC 302 no trae resistencia a momento para chapas longitudinales, así que la decisión necesita un análisis de la cara: \textbf{IDEA StatiCa (CBFEM) en N15 y N18} con las cargas V19, que corre el responsable. Si no verifica, el refuerzo natural es prolongar G8 hacia los dos lados con una chapa de refuerzo sobre la cara superior (queda como alternativa, sin calcular).
+
+\subsection{Cordón de la cartela G8 contra la cara del cordón}
+Igual que en el nudo B (dos filetes de $186{,}3\mm$, método de línea, momento sobre el centro del cordón con la fuerza y el punto reales). Estado más exigente CIRSOC: \text{IZC27,5, LC~11, N18}, Pratt M455: $\sigma=-165{,}6$, $\tau=56{,}9\MPa$, $\sqrt{\sigma^2+\tau^2}/\phi F_{nw}$ con $\phi F_{nw}=172{,}8\MPa$: \resultado{\usobad{101}}. ISO 5049-1 (rige): \usowarn{96} (\text{DER40, LC~8, N15}). Hace falta $h\ge4{,}56\mm$ para CIRSOC; con 5~mm da \usowarn{91}. Metal base de G8: \usowarn{90}.
+
+\subsection{Cartela G8: Whitmore y bloque de corte}
+Mismo ancho y criterio que el nudo B: $b_W=166{,}0\mm$, $\lambda_c=0{,}550$, $F_{cr}=207{,}1\MPa$.
+\begin{gather*}
+\phi R_n^{tracc}=223{,}0\kN\Rightarrow40\,\%;\quad \phi_cP_n=185{,}5\kN\Rightarrow49\,\%;\quad \phi R_{bs}=237{,}2\kN\Rightarrow38\,\%
+\end{gather*}
+
+\subsection{Columna y transversal TI sobre el cordón (CIRSOC 302, exp. 9.4.23)}
+Validez (tabla 9.4.6): columna $\beta=50/120=0{,}417\ge0{,}25$, TI $\beta=0{,}667$; $B/t=18{,}9\le35$; $B_b/t_b=10{,}4$ y $12{,}6\le1{,}25\sqrt{E/F_y}=36{,}5$; $\theta=90^\circ$; $F_y=235\le355$; $F_y/F_u=0{,}64\le0{,}8$. Válido.
+\begin{gather*}
+P_{dn}=\frac{F_{yo}t^2(10)^{-1}}{(1-\beta)\sin\theta}\left[\frac{2H_b/B}{\sin\theta}+4(1-\beta)^{0,5}\right]Q_f,\quad Q_f=1\ (\text{cordón traccionado})\\
+\text{columna: }C_{mp}P_{dn}=0{,}9\cdot63{,}2=56{,}8\kN;\ P_u=24{,}0\kN\ (\text{DER27,5, LC~30, N15})\Rightarrow\resultado{42\,\%}\\
+\text{TI: }C_{mp}P_{dn}=0{,}9\cdot103{,}6=93{,}2\kN;\ P_u=46{,}1\kN\ (\text{RCD40, LC~10, N379})\Rightarrow\resultado{49\,\%}
+\end{gather*}
+Momentos de las dos barras en el nudo: ver I-A4.
+
+\subsection{Cartelas G5 (cruces de piso) y G3 (cruz vertical)}
+\begin{gather*}
+\text{G5 sobre la cara lateral del cordón (}N=150\text{): }\phi R_n=60{,}8\kN;\\ P_u=29{,}2\kN\ (\text{CEN40, LC~10, N11})\Rightarrow\resultado{48\,\%}\\
+\text{G3 sobre la cara superior de la TI (}B=80,\ N=55\text{): }\phi R_n=51{,}0\kN\,k_p;\\ P_u=12{,}5\kN\ (\text{IZC40, LC~54, N16})\Rightarrow\resultado{25\,\%}
+\end{gather*}
+Whitmore de G5 y G3 con la cruz: 33\,\% y 14\,\%.
+
+\subsection{Cordones de extremo de barra (memoria de nudos soldados Rev.~6)}\label{sec:rev6}
+Esa parte de la Rev.~6 (cordones, no pared) usa la combinación $\div\nu$ para ISO y tal cual para CIRSOC: está bien. En el nudo inferior: Pratt 49\,\%, cruces 52\,\%, columnas 50×50 26\,\%, transversal 23\,\%. Todos \cumple.
+
+\section{Fatiga}\label{sec:fat}
+No se informa en esta revisión. La memoria de fatiga Rev.~7 no tiene scripts y su valor del detalle G8 del nudo B no se pudo reproducir; la fatiga de todos los detalles de los nudos se rehace con script, en clase C (caso de diseño), y entra en la Rev.~1 de esta memoria.
+
+\section{Resumen de resultados}
+\begin{table}[H]\centering\scriptsize\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}p{3.3cm}rl@{}}\toprule Verificación & Norma & Estado más exigente & Uso & \\\midrule
+Cara superior del cordón bajo G8, solo axil & CIRSOC 302 8.2.2 & \text{IZC27,5, LC~11, N18} & \usowarn{95} & \cumple\\
+Ídem, con el momento de la excentricidad (par sobre dos mitades, I-A3) & CIRSOC 302 8.2.2 & \text{DER40, LC~8, N15} & \usobad{134} & \nocumple\\
+Ídem, carga lineal pico en todo el largo (cota superior, I-A2) & CIRSOC 302 8.2.2 & \text{DER40, LC~8, N15} & \usobad{266} & \nocumple\\
+Cara superior bajo G8 + columna + G8 (fuerza neta) & CIRSOC 302 8.2.2 & \text{IZC40, LC~54, N16} & 13\,\% & \cumple\\
+Cordón cartela G8–cara del cordón (filete $h=4{,}5$\supu{S-B1}) & ISO 5049-1 §6.1, tabla 10 & \text{DER40, LC~8, N15} & \usowarn{96} & \cumple\\
+Ídem, LRFD & CIRSOC 301 J.2.4 & \text{IZC27,5, LC~11, N18} & \usobad{101} & \nocumple\\
+Cartela G8, sección contra la cara & CIRSOC 301 J.4.1, J.4.2 & \text{IZC27,5, LC~11, N18} & \usowarn{90} & \cumple\\
+Cartela G8, Whitmore a compresión & CIRSOC 301 J.4.4, E.3 & \text{IZC27,5, LC~11, N18} & 49\,\% & \cumple\\
+Cartela G8, Whitmore a tracción & CIRSOC 301 J.4.1 & \text{DER40, LC~8, N15} & 40\,\% & \cumple\\
+Cartela G8, bloque de corte & CIRSOC 301 J.4.3 & \text{DER40, LC~8, N15} & 38\,\% & \cumple\\
+Columna 50×50 sobre la cara superior (nudo T) & CIRSOC 302 exp. 9.4.23 & \text{DER27,5, LC~30, N15} & 42\,\% & \cumple\\
+Transversal TI 80×80 sobre la cara lateral (nudo T) & CIRSOC 302 exp. 9.4.23 & \text{RCD40, LC~10, N379} & 49\,\% & \cumple\\
+Cara lateral del cordón bajo G5 (cruces de piso) & CIRSOC 302 8.2.2 & \text{CEN40, LC~10, N11} & 48\,\% & \cumple\\
+Cartela G5, Whitmore & CIRSOC 301 J.4.1, J.4.4 & \text{CEN40, LC~10, N11} & 33\,\% & \cumple\\
+Cara superior de la TI bajo G3 (cruz vertical) & CIRSOC 302 8.2.2 & \text{IZC40, LC~54, N16} & 25\,\% & \cumple\\
+Cartela G3, Whitmore & CIRSOC 301 J.4.1, J.4.4 & \text{IZC40, LC~54, N16} & 14\,\% & \cumple\\
+\bottomrule\end{tabularx}\caption{Máximo de cada verificación en los 16 nudos A, 14 corridas y LC 8–68. Posición: CEN centrado, DER derecha, DEC derecha–centro, IZQ, IZC, RCI rueda der.–centro izq., RCD rueda izq.–centro der.; 27,5 o 40 = contrapeso.}\end{table}
+\textbf{Recomendación.} Correr IDEA StatiCa en N15 y N18 para la pared del cordón bajo G8 con las cargas V19: verifica a carga axial (95\,\%) pero no con el momento de la excentricidad (134\,\%, I-A3). Confirmar además el filete de G8 (S-B1): con 5~mm el cordón verifica por las dos normas. El resto del nudo A verifica con amplio margen (50\,\% o menos).
+
+\section{Registro de supuestos}\label{sec:sup}
+\begin{table}[H]\centering\scriptsize\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}X>{\raggedright\arraybackslash}p{2.6cm}l@{}}\toprule ID & Dato & Valor & Fuente o justificación & Impacto & Estado\\\midrule
+S-B1 & Filete de la cartela G8 contra la cara del cordón & $h=4{,}5\mm$ & No está en el STEP ni en el plano. Mismo supuesto que el nudo B & Con 4,5 mm el cordón G8 da 101\,\% por CIRSOC; con 5 mm, 91\,\% & a verificar\\
+S-B2 & Resistencia a tracción de las chapas F-24 & $F_u=370\MPa$ & Valor de la plantilla del departamento; la tabla de IRAM-IAS U 500-503 no se leyó en esta sesión & Solo el bloque de corte de G8 & a verificar\\
+S-B3 & Solapes de los tubos ranurados & Pratt 80; cruz de piso 54; cruz vertical 58 mm & Nudos soldados Rev.~6 (STEP del 01/12); el STEP vigente es el del 7 dic & Whitmore de G8, G5 y G3 & a verificar\\
+S-12 & Electrodo E70 & $F_{EXX}=480\MPa$ & Nudos soldados Rev.~6 & Todos los cordones & a verificar\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Verificación antes de emitir}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Datos cotejados con el STEP del 7 dic y con el modelo RISA V19.
+\item Cláusulas leídas en esta sesión: ISO 5049-1 §6.1, tablas 6 y 10; CIRSOC 301 J.2.4, J.4.1 a J.4.4, E.3; CIRSOC 302 8.2.2, exp. 9.4.23, tablas 9.4.6, 9.4.7 y 9.4.12.
+\item Aritmética por código (\texttt{verif\_A.py}, \texttt{calc.py}).
+\item Orden de magnitud: la componente vertical de la Pratt (unos 60~kN) contra 66~kN de la cara para la carga repartida; con 55~mm de excentricidad la mitad cargada recibe unos 70~kN contra 52~kN.
+\item Revisión independiente: \conf.
+\end{itemize}
+
+\section{Pendientes}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item IDEA StatiCa en N15 y N18 (pared bajo G8); Excel de cargas de este hilo.
+\item Filete real de G8 (S-B1). Interpretaciones I-A1 a I-A4.
+\item Fatiga de los detalles del nudo A, por script, en clase C.
+\end{itemize}
+
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \texttt{cargas\_nudo.py}: acción de cada barra sobre el nudo y control de equilibrio.
+\item \texttt{verif\_A.py}: verificaciones en los 16 nudos, 14 corridas y LC 8–68; escribe \texttt{resultados.json}.
+\item \texttt{calc.py}: arma esta memoria.
+\end{itemize}
+\end{document}
