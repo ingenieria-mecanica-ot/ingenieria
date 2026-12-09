@@ -72,3 +72,13 @@ Pasan a `DECISIONES.md` en el handoff del hilo.
 4. **Criterios de fatiga:** se aprueban (a) borde láser como corte térmico, (b) tensión en el pie del cordón y (c) ancho de Whitmore con 30° en las cartelas.
 5. **IDEA StatiCa:** corre en la PC del responsable. Él arma el nudo a mano (se puede automatizar si conviene) y este hilo genera el Excel de cargas desde RISA V19.
 6. **Garganta de la soldadura base roscada–testera:** la que pida la verificación (este hilo la dimensiona).
+
+## 7. Hallazgo normativo (9 dic 2026): la pared de los tubos no tiene fórmulas en CIRSOC 301-2018 ni en AISC 360-22
+
+Leído en la sesión (Drive, Bibliografía Técnica):
+
+- **CIRSOC 301-2018, cap. K** (pág. K-181, PDF 235): "Este Capítulo no se ha desarrollado dado que parte de su contenido se puede consultar en el Reglamento CIRSOC 302-05 Reglamento Argentino de Elementos Estructurales de Tubos de Acero para Edificios."
+- **AISC 360-22, cap. K** (16.1-157 a 16.1-164, PDF 225–232): K2.3, para tubos rectangulares con fuerzas concentradas, remite a los estados límite del capítulo J. K3.3 nombra la tabla K3.2, pero esa tabla no está en la especificación. La nota de usuario de la pág. 16.1-164 dice que la resistencia de las uniones entre tubos rectangulares sale del capítulo J y del *Steel Construction Manual*, parte 9, que no está en la biblioteca. Solo los tubos redondos tienen tablas (K2.1 y K3.1).
+- **CIRSOC 302-2005** (está en Drive, .md y PDF) sí cubre lo que hace falta: cap. 8, fuerzas concentradas sobre tubos (cartelas sobre la cara del cordón); 9.4.3, nudos entre tubos rectangulares (T, Y, X, K); 9.4.4, barras de alma sobre un cordón doble Te (el riel HEB); 9.5, bridas.
+
+Consecuencia: D-29 ("pared de los tubos por CIRSOC 301 / AISC 360-22, capítulo de uniones de tubos") no se puede aplicar tal como está escrita. Propuesta al responsable: sumar CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas, para la pared de los tubos, que es a donde remite CIRSOC 301-2018, con IDEA StatiCa como control.
