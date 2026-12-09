@@ -12,8 +12,8 @@
   --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --view:#e9ebe7;
   --f-disp:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191d;--paper:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#f0c33c;--steel:#7fb0de;--steel-soft:#1f3347;--weld:#ef7a4f;--weld-soft:#3a261c;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--view:#252c33;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15191d;--paper:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#f0c33c;--steel:#7fb0de;--steel-soft:#1f3347;--weld:#ef7a4f;--weld-soft:#3a261c;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--view:#252c33;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191d;--paper:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#80c342;--steel:#7fb0de;--steel-soft:#1f3347;--weld:#ef7a4f;--weld-soft:#3a261c;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--view:#252c33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15191d;--paper:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#80c342;--steel:#7fb0de;--steel-soft:#1f3347;--weld:#ef7a4f;--weld-soft:#3a261c;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--view:#252c33;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
 .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px}
 nav{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start;display:flex;flex-direction:column;gap:2px}
@@ -75,12 +75,14 @@ svg text{fill:var(--muted);font:11px var(--f-mono)}
 @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;flex-wrap:wrap}nav .k{width:100%}.grid{grid-template-columns:minmax(0,1fr)}.view{height:320px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0}
-header .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-header .logo{height:58px;width:auto;flex:none;background:#fff;border-radius:6px;padding:4px 8px}
 section h2{display:flex;align-items:center;gap:10px}
 section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--accent);border-radius:1px}
-.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--paper));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
-.averif b{font-family:var(--f-disp);letter-spacing:.04em}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
 </style>
 
 <div class="wrap">
@@ -117,10 +119,11 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 
 <main>
 <header>
+  <div class="marca"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg=="><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
   <p class="averif" role="note"><b>A VERIFICAR (D-30)</b> · Resultados anteriores a las corridas RISA V19. Todo lo calculado acá queda a verificar hasta recalcularlo con V19 bajo las normas de trabajo 2.0.</p>
-  <div class="brand"><p class="tag">Recuperadora de arena · puente móvil con redler</p><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg=="></div>
+  <p class="tag">Recuperadora de arena · puente móvil con redler</p>
   <h1>Puente recuperador · cuaderno de diseño</h1>
-  <p>Ideas de diseño, uniones y recomendaciones del puente, cada una con su vista 3D y los parámetros para probar variantes. Criterio: ISO 5049-1, método A (cargas × ν), pandeo y uniones por CIRSOC 301-2018.</p>
+  <p>Ideas de diseño, uniones y recomendaciones del puente, cada una con su vista 3D y los parámetros para probar variantes. Criterio: ISO 5049-1, método A (cargas \(\times\,\nu\)), pandeo y uniones por CIRSOC 301-2018.</p>
   <div class="meta"><span>Luz entre ruedas <b>20 500 mm</b></span><span>Reticulados <b>Z = ±750</b></span><span>Altura <b>1850 + 70 (riel)</b></span><span>Módulo <b>2050 / 1025</b></span><span>Acero <b>F-24 · Rp 220 MPa</b></span></div>
 </header>
 
@@ -144,7 +147,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
     </div>
   </div>
   <ul class="notes">
-    <li>Espesor: e = 2 · (c0 / 10 250) · 1850. Con 5 mm → 13,9 mm; con 6 mm → 16,6 mm.</li>
+    <li>Espesor: \(e = 2\cdot\dfrac{c_0}{10\,250}\cdot 1850\). Con 5 mm → 13,9 mm; con 6 mm → 16,6 mm.</li>
     <li>El calce va en el cordón comprimido: transmite por contacto. Abajo (tracción) las bridas apoyan y tiran los bulones.</li>
     <li>Calce = chapa entera del tamaño de la brida, con sus agujeros. Ajustar el espesor con la corrida nueva (envolvente con 18 posiciones del carro).</li>
   </ul>
@@ -193,7 +196,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <section id="gusset">
   <p class="tag">Unión · Whitmore · Thornton</p>
   <h2>Gusset de la cruz vertical</h2>
-  <p class="decision"><b>Criterio:</b> sección de Whitmore a 30° desde el inicio de los cordones; compresión con K = 0,65 y L promedio (DG29). Preferir diagonal concéntrica: solapada genera momento fuera del plano.</p>
+  <p class="decision"><b>Criterio:</b> sección de Whitmore a 30° desde el inicio de los cordones; compresión con \(K = 0{,}65\) y \(L\) promedio (DG29). Preferir diagonal concéntrica: solapada genera momento fuera del plano.</p>
   <div class="grid">
     <div><div class="view" id="v4"></div>
       <div class="views"><button data-v="v4" data-p="iso">Isométrica</button><button data-v="v4" data-p="side">Frente</button></div></div>
@@ -226,14 +229,14 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <section id="vuelco">
   <p class="tag">Estabilidad · ISO §9.1</p>
   <h2>Vuelco del carro y contrapeso</h2>
-  <p class="decision"><b>Regla:</b> contrapeso y pesos ×1,0; cargas variables (excavación, arena, inercias) × ν_k. Ninguna línea de ruedas con reacción negativa. La punta apoyada vuelca hacia atrás: la toman las garras.</p>
+  <p class="decision"><b>Regla:</b> contrapeso y pesos ×1,0; cargas variables (excavación, arena, inercias) \(\times\,\nu_k\). Ninguna línea de ruedas con reacción negativa. La punta apoyada vuelca hacia atrás: la toman las garras.</p>
   <div class="grid">
     <div><div class="view" id="v6"></div>
       <div class="views"><button data-v="v6" data-p="iso">Isométrica</button><button data-v="v6" data-p="side">Corte</button></div></div>
     <div class="ctl">
       <div class="row"><label for="k_w">Contrapeso (z = −1200)</label><output id="k_wo"></output><input type="range" id="k_w" min="0" max="50" step="1" value="38"></div>
       <div class="row"><label for="k_f">Excavación (30 HP: normal 7,3 · anormal 14,8)</label><output id="k_fo"></output><input type="range" id="k_f" min="0" max="20" step="0.1" value="14.8"></div>
-      <div class="row"><label for="k_n">ν_k sobre lo variable</label><output id="k_no"></output><input type="range" id="k_n" min="1" max="1.5" step="0.05" value="1.3"></div>
+      <div class="row"><label for="k_n">\(\nu_k\) sobre lo variable</label><output id="k_no"></output><input type="range" id="k_n" min="1" max="1.5" step="0.05" value="1.3"></div>
       <div class="seg" role="group" aria-label="Punta" id="k_seg"><button data-t="0" aria-pressed="true">Operando</button><button data-t="1" aria-pressed="false">Punta apoyada 45 kN</button></div>
       <div class="out"><div class="kv"><span>Línea −Z (2 ruedas)</span><b id="k_rm"></b></div><div class="kv"><span>Línea +Z (2 ruedas)</span><b id="k_rp"></b></div><div class="kv"><span>Contrapeso mínimo</span><b id="k_req"></b></div><div class="kv"><span>Estado</span><b id="k_st"></b></div></div>
       <p style="font-size:12.5px;color:var(--muted);margin:0">Estimación rígida con cargas verticales (la planilla con RISA dio 33,9 kN). El valor final sale de "Vuelco carro".</p>
@@ -296,13 +299,13 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
         <div class="row"><label for="j_n">Bulones por brida</label><output id="j_no"></output><input type="range" id="j_n" min="4" max="12" step="2" value="8"></div>
         <div class="seg" role="group" aria-label="Diámetro" id="j_dseg"><button data-d="16" aria-pressed="false">M16</button><button data-d="20" aria-pressed="true">M20</button><button data-d="24" aria-pressed="false">M24</button></div>
         <div class="row"><label for="j_lg">Largo de apriete (2 bridas + calce)</label><output id="j_lgo"></output><input type="range" id="j_lg" min="30" max="90" step="2" value="56"></div>
-        <div class="out"><div class="kv"><span>Tracción por bulón</span><b id="j_nb"></b></div><div class="kv"><span>Admisible ISO §6.3.2 (×ν)</span><b id="j_na"></b></div></div>
-        <p style="font-size:12.5px;color:var(--muted);margin:0">10.9 pretensado a 0,7 Rp. N_a = 0,1 · Rp · As / φ (φ de la Tabla 15 según apriete/diámetro), ya multiplicado por ν. El texto escaneado de §6.3.2 está incompleto: confirmar contra la Tabla 16 antes de dimensionar. No incluye efecto palanca.</p>
+        <div class="out"><div class="kv"><span>Tracción por bulón</span><b id="j_nb"></b></div><div class="kv"><span>Admisible ISO §6.3.2 (\(\times\,\nu\))</span><b id="j_na"></b></div></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">10.9 pretensado a \(0{,}7\,R_p\). \(N_a = 0{,}1\,R_p\,A_s/\varphi\) (\(\varphi\) de la Tabla 15 según apriete/diámetro), ya multiplicado por \(\nu\). El texto escaneado de §6.3.2 está incompleto: confirmar contra la Tabla 16 antes de dimensionar. No incluye efecto palanca.</p>
       </div>
       <div class="tw"><table><tbody id="j_tab"></tbody></table></div>
     </div>
   </div>
-  <ul class="notes"><li>ISO §6.2.2: bulones no ajustados solo en uniones secundarias poco cargadas y nunca con fatiga. En el puente: bulones ajustados (agujero escariado) o de alta resistencia pretensados (§6.3, no requieren verificación a fatiga).</li><li>Soldaduras: filete mínimo según CIRSOC J.2.4, admisible ISO Tabla 10 × ν = 169 MPa. Detalles de tubos soldados con filete: caso K4 de fatiga (ISO Tabla 18): ubicarlos lejos de los puntos de mayor variación de tensión.</li></ul>
+  <ul class="notes"><li>ISO §6.2.2: bulones no ajustados solo en uniones secundarias poco cargadas y nunca con fatiga. En el puente: bulones ajustados (agujero escariado) o de alta resistencia pretensados (§6.3, no requieren verificación a fatiga).</li><li>Soldaduras: filete mínimo según CIRSOC J.2.4, admisible ISO Tabla 10 \(\times\,\nu = 169\ \mathrm{MPa}\). Detalles de tubos soldados con filete: caso K4 de fatiga (ISO Tabla 18): ubicarlos lejos de los puntos de mayor variación de tensión.</li></ul>
 </section>
 
 <section id="tipologias">
@@ -319,7 +322,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
       <div class="row"><label for="t_n">Cantidad de paneles (n)</label><output id="t_no"></output><input type="range" id="t_n" min="6" max="24" step="2" value="20"></div>
       <div class="row"><label for="t_x">Posición de la rueda (x / L)</label><output id="t_xo"></output><input type="range" id="t_x" min="0.05" max="0.95" step="0.01" value="0.5"></div>
       <div class="row"><label for="t_p">Carga de rueda P</label><output id="t_po"></output><input type="range" id="t_p" min="10" max="120" step="5" value="50"></div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0">L = 20 500 mm. Secciones de referencia iguales para todas: cordones 120×120×4,75, alma 80×80×4,75, E = 200 GPa. Sirve para comparar tipologías, no para dimensionar.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">\(L = 20\,500\ \mathrm{mm}\). Secciones de referencia iguales para todas: cordones 120×120×4,75, alma 80×80×4,75, \(E = 200\ \mathrm{GPa}\). Sirve para comparar tipologías, no para dimensionar.</p>
     </div>
     <div class="ctl">
       <div class="out">
@@ -334,7 +337,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
     </div>
   </div>
   <h3 style="font:600 20px/1.2 var(--f-disp);margin:22px 0 6px">Carga descentrada: flexión + torsión</h3>
-  <p class="lead">Una carga a distancia e del eje se descompone en flexión simétrica (P/2 a cada reticulado) más un par de torsión T = P·e. Cómo se reparte ese par depende de si la sección está cerrada (techo y base arriostrados) o abierta.</p>
+  <p class="lead">Una carga a distancia \(e\) del eje se descompone en flexión simétrica (\(P/2\) a cada reticulado) más un par de torsión \(T = P\,e\). Cómo se reparte ese par depende de si la sección está cerrada (techo y base arriostrados) o abierta.</p>
   <div class="grid">
     <div><svg id="e_svg" viewBox="0 0 420 200" role="img" aria-label="Sección transversal con carga excéntrica y reparto entre reticulados" style="width:100%;height:auto;background:var(--view);border:1px solid var(--line);border-radius:8px"></svg></div>
     <div class="ctl">
@@ -344,12 +347,12 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
         <div class="kv"><span>Abierta (sin techo): reticulado cargado</span><b id="e_op"></b></div>
         <div class="kv"><span>Cerrada (cajón): reticulado cargado</span><b id="e_cl"></b></div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0">b = 1500 mm entre reticulados. Abierta: la torsión la toma la flexión diferencial de los reticulados, P/2 + P·e/b. Cerrada: flujo de corte de Bredt q = T / 2A con A = b·h; cada reticulado toma q·h = P·e/2b y el resto lo toman los planos horizontales.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0">\(b = 1500\ \mathrm{mm}\) entre reticulados. Abierta: la torsión la toma la flexión diferencial de los reticulados, \(P/2 + P\,e/b\). Cerrada: flujo de corte de Bredt \(q = T/2A\) con \(A = b\,h\); cada reticulado toma \(q\,h = P\,e/2b\) y el resto lo toman los planos horizontales.</p>
     </div>
   </div>
   <ul class="notes">
-    <li>Puente actual: L/h = 20,5 / 1,85 ≈ 11, del lado favorable del rango habitual L/10 a L/15. La altura quedó fija en 1850.</li>
-    <li>Con la flecha gobernando, la utilización por tensión baja (0,3 a 0,5) es normal. Entre 80 y 90 % de la flecha de un reticulado viene de los cordones: I ≈ A_cs·A_ci / (A_cs + A_ci) · h². El acero rinde más en cordones que en diagonales.</li>
+    <li>Puente actual: \(L/h = 20{,}5/1{,}85 \approx 11\), del lado favorable del rango habitual \(L/10\) a \(L/15\). La altura quedó fija en 1850.</li>
+    <li>Con la flecha gobernando, la utilización por tensión baja (0,3 a 0,5) es normal. Entre 80 y 90 % de la flecha de un reticulado viene de los cordones: \(I \approx \dfrac{A_{cs}\,A_{ci}}{A_{cs}+A_{ci}}\,h^2\). El acero rinde más en cordones que en diagonales.</li>
     <li>Las cargas horizontales (empuje del redler al excavar, oblicuidad) no van a los reticulados: las toma el arriostramiento del plano donde se aplican.</li>
     <li>Prueba rápida en RISA para saber qué domina la flecha: corré una vez con áreas de cordones × 10 y otra con áreas de alma × 10. Lo que más baja la flecha es lo que conviene reforzar.</li>
   </ul>
@@ -436,12 +439,12 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
     <thead><tr><th>Para qué</th><th>Combinación</th><th>Cómo leerlo</th></tr></thead>
     <tbody>
       <tr><td>Bajada de la punta del redler</td><td>Corrida A, servicio: S1 y S4 (envolvente)</td><td>Y mínimo del nodo de la punta</td></tr>
-      <tr><td>Flecha de rieles δ+ y δ− (giro)</td><td>La misma LC y el mismo paso que dieron la punta mínima</td><td>No usar la envolvente: δ+ y δ− del mismo instante</td></tr>
+      <tr><td>Flecha de rieles \(\delta^+\) y \(\delta^-\) (giro)</td><td>La misma LC y el mismo paso que dieron la punta mínima</td><td>No usar la envolvente: \(\delta^+\) y \(\delta^-\) del mismo instante</td></tr>
       <tr><td>Code check (UC)</td><td>Corrida C, diseño: I, II, III</td><td>Envolvente</td></tr>
       <tr><td>Reacciones para el proveedor</td><td>Servicio (S1 / S4), cargas sin mayorar</td><td>R máx. por rueda con el carro en su aproximación mínima</td></tr>
       <tr><td>Vuelco y contrapeso</td><td>VU (contrapeso sin factor)</td><td>Solo reacciones y estabilidad</td></tr>
     </tbody></table></div>
-  <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">I, II y III ya tienen las cargas × ν (1,5 / 1,33 / 1,2): no sirven para deformaciones (por eso la punta daba 41 mm en vez de 28).</p>
+  <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">I, II y III ya tienen las cargas \(\times\,\nu\) (1,5 / 1,33 / 1,2): no sirven para deformaciones (por eso la punta daba 41 mm en vez de 28).</p>
   <h3 style="font:600 20px/1.2 var(--f-disp);margin:22px 0 6px">Pasos de la carga móvil</h3>
   <div class="grid">
     <div class="ctl">
@@ -457,7 +460,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
   <ul class="notes">
     <li>No borrar y repegar todas las tablas de nudos y barras en RISA: se pierden restricciones y cargas. Pegar solo los cambios (nudos y barras nuevas, reasignaciones). No volver a correr "Delete Multi" de nudos sueltos después de agregar elementos.</li>
     <li>Barras tipo "Physical" (vigas de la cinta, riel del redler): toman los nudos intermedios sin partir la barra.</li>
-    <li>Modelo en dos copias con la misma matriz: A física (factor 1, reacciones, flechas, fatiga) y B resistencia (γ del grupo 1,5 / 1,33 / 1,2 a toda la LC, P-Delta, chequeo CIRSOC). El patrón de contactos de los apoyos de solo compresión no cambia porque γ escala todo igual.</li>
+    <li>Modelo en dos copias con la misma matriz: A física (factor 1, reacciones, flechas, fatiga) y B resistencia (\(\gamma\) del grupo 1,5 / 1,33 / 1,2 a toda la LC, P-Delta, chequeo CIRSOC). El patrón de contactos de los apoyos de solo compresión no cambia porque \(\gamma\) escala todo igual.</li>
     <li>Sin cargas climáticas: equipo dentro de la carpa (dejarlo justificado en la base de diseño; revisar corrientes de aire con portones abiertos).</li>
   </ul>
 </section>
@@ -498,7 +501,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <span id="wh_st" style="margin-left:auto;font-weight:500"></span></div>
 
 </div>
-  <ul class="notes"><li>La rueda del carro se mueve: el alma tiene que tomarla sola entre rigidizadores. Orden de magnitud HEB 140 (k ≈ 24 mm, N = 0): J.10.2 Rn ≈ 197 kN; J.10.3 φRn ≈ 132 kN.</li><li>Una chapa transversal suelta no cambia la rigidez torsional (It del HEB 140 ≈ 20 cm⁴). Placa interior continua: It ≈ 770 cm⁴ por Bredt (×38), +≈ 270 kg en los dos rieles con chapa de 6.</li><li>Rigidizadores soldados al ala superior bajo la rueda: detalle típico de fisuras por fatiga en vigas carrileras (ISO 5049-1 §7).</li><li>Ala exterior siempre libre para el rodillo. Sobre el parante, rigidizador exterior recortado antes de la zona del rodillo.</li><li>Cajón cerrado: soldaduras continuas y estancas; el interior no se puede pintar ni inspeccionar.</li><li>Pendiente: verificar alma (J.10), flexión del ala bajo el rodillo y torsión entre nudos con la carga de rueda y la reacción de garra en VU.</li></ul>
+  <ul class="notes"><li>La rueda del carro se mueve: el alma tiene que tomarla sola entre rigidizadores. Orden de magnitud HEB 140 (\(k \approx 24\ \mathrm{mm},\ N = 0\)): J.10.2 \(R_n \approx 197\ \mathrm{kN}\); J.10.3 \(\varphi R_n \approx 132\ \mathrm{kN}\).</li><li>Una chapa transversal suelta no cambia la rigidez torsional (\(I_t\) del HEB 140 \(\approx 20\ \mathrm{cm^4}\)). Placa interior continua: \(I_t \approx 770\ \mathrm{cm^4}\) por Bredt (×38), +≈ 270 kg en los dos rieles con chapa de 6.</li><li>Rigidizadores soldados al ala superior bajo la rueda: detalle típico de fisuras por fatiga en vigas carrileras (ISO 5049-1 §7).</li><li>Ala exterior siempre libre para el rodillo. Sobre el parante, rigidizador exterior recortado antes de la zona del rodillo.</li><li>Cajón cerrado: soldaduras continuas y estancas; el interior no se puede pintar ni inspeccionar.</li><li>Pendiente: verificar alma (J.10), flexión del ala bajo el rodillo y torsión entre nudos con la carga de rueda y la reacción de garra en VU.</li></ul>
 </section>
 <section id="diag-portico">
   <p class="tag">Constructivo · pórtico transversal</p>
@@ -550,7 +553,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
   <p class="decision"><b>Decisión:</b> opción B. La placa de cierre se extiende ±450 mm formando un tramo cajón con diafragmas en los extremos; una chapa horizontal a la altura del eje del transversal atraviesa la placa, se suelda al alma y sale como cartela a cada lado. Ejes concurrentes (CIRSOC 301 J.1.8).</p>
   <div class="w3">
 
-<div class="w3row"><span>Opción</span><button id="wb_o3">A · Chapa en el plano del ala (e ≈ 56 mm)</button><button id="wb_o5" class="w3on">B · Tramo cajón + cartela pasante (e = 0)</button></div>
+<div class="w3row"><span>Opción</span><button id="wb_o3">A · Chapa en el plano del ala (\(e \approx 56\ \mathrm{mm}\))</button><button id="wb_o5" class="w3on">B · Tramo cajón + cartela pasante (\(e = 0\))</button></div>
 <div class="w3row"><span>Vista</span><button id="wb_v-nodo" class="w3on">Nudo</button><button id="wb_v-fr">Frente (excentricidad)</button><button id="wb_v-in">Dentro del cajón</button><button id="wb_v-iso">Paño completo</button></div>
 <div class="w3row"><button id="wb_t-x">HEB transparente</button><button id="wb_t-e">Separar piezas</button><button id="wb_t-l" class="w3on">Etiquetas</button></div>
 <div id="wb_wrap" style="position:relative;height:500px;border-radius:12px;background:var(--surface-1);overflow:hidden;touch-action:none;cursor:grab"></div>
@@ -562,7 +565,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <div id="wb_st" style="font-size:13px;color:var(--text-secondary);margin-top:4px"></div>
 
 </div>
-  <ul class="notes"><li>CIRSOC 301 J.1.8: el eje de la barra pasa por el centroide de la unión, o la excentricidad se calcula. Opción A: par F·e con e ≈ 56 mm (F = 30 kN → ≈ 1,7 kNm), con offset rígido en RISA.</li><li>La cartela tiene que ser pasante: soldada solo a la cara de la placa extendida, la empujaría fuera de su plano.</li><li>Orden de soldadura (hay ≈ 63 mm entre alma y placa): 1) mitades inferiores de rigidizadores; 2) chapa pasante; 3) mitades superiores y diafragmas; 4) placa ranurada desde afuera (alas, diafragmas, ranura); 5) transversal y diagonales.</li><li>El tramo cajón suma rigidez a torsión justo donde la garra tuerce el HEB.</li><li>Hacer coincidir la cota de la chapa pasante con la del nudo en RISA (eje del HEB o del transversal: ≈ 8 mm de diferencia).</li><li>Pendiente: espesores de chapa pasante y placa extendida, y filetes, con el axil de las diagonales del techo. Después, la cruz del piso (cordón inferior de tubo).</li></ul>
+  <ul class="notes"><li>CIRSOC 301 J.1.8: el eje de la barra pasa por el centroide de la unión, o la excentricidad se calcula. Opción A: par \(F\,e\) con \(e \approx 56\ \mathrm{mm}\) (\(F = 30\ \mathrm{kN} \rightarrow\ \approx 1{,}7\ \mathrm{kN\,m}\)), con offset rígido en RISA.</li><li>La cartela tiene que ser pasante: soldada solo a la cara de la placa extendida, la empujaría fuera de su plano.</li><li>Orden de soldadura (hay ≈ 63 mm entre alma y placa): 1) mitades inferiores de rigidizadores; 2) chapa pasante; 3) mitades superiores y diafragmas; 4) placa ranurada desde afuera (alas, diafragmas, ranura); 5) transversal y diagonales.</li><li>El tramo cajón suma rigidez a torsión justo donde la garra tuerce el HEB.</li><li>Hacer coincidir la cota de la chapa pasante con la del nudo en RISA (eje del HEB o del transversal: ≈ 8 mm de diferencia).</li><li>Pendiente: espesores de chapa pasante y placa extendida, y filetes, con el axil de las diagonales del techo. Después, la cruz del piso (cordón inferior de tubo).</li></ul>
 </section>
 <section id="placas-centro">
   <p class="tag">Rigidez · prueba en RISA del 06/11</p>
@@ -579,8 +582,8 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;margin-top:10px">
 <div class="w3kv"><span>Peso agregado</span><b id="wp_o-kg"></b></div>
 <div class="w3kv"><span>Peso total del puente</span><b id="wp_o-tot"></b></div>
-<div class="w3kv"><span>τ_cr lateral (panel <span id="wp_o-pl"></span>)</span><b id="wp_o-tl"></b></div>
-<div class="w3kv"><span>τ_cr techo / base (panel <span id="wp_o-pt"></span>)</span><b id="wp_o-tt"></b></div>
+<div class="w3kv"><span>\(\tau_{cr}\) lateral (panel <span id="wp_o-pl"></span>)</span><b id="wp_o-tl"></b></div>
+<div class="w3kv"><span>\(\tau_{cr}\) techo / base (panel <span id="wp_o-pt"></span>)</span><b id="wp_o-tt"></b></div>
 </div>
 <div class="w3row w3leg">
 <span><span class="w3sw" style="background:#B4B2A9"></span>Reticulado</span>
@@ -591,8 +594,8 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 </div>
   <ul class="notes">
    <li>La chapa cierra la sección en cajón: rinde sobre todo contra la torsión que genera el redler en voladizo, que es lo que baja la punta.</li>
-   <li>Abolladura por corte (AISC 360-22 G2.1, k_v = 5 + 5/(a/h)², bordes simplemente apoyados, del lado seguro): con 3,2 mm, τ_cr ≈ 11,5 MPa en los laterales (1025 × 1850) y ≈ 13 MPa en techo y base (1025 × 1500). RISA modela la chapa plana y entera: si en servicio τ = (σ1 − σ2)/2 supera τ_cr, la chapa abolla y la rigidez real es menor que la del modelo.</li>
-   <li>Si no alcanza: 4,75 mm (τ_cr ∝ t², unos 25–28 MPa) o una planchuela a mitad de panel (≈ 20–25 MPa con 3,2 mm, +≈ 40 kg).</li>
+   <li>Abolladura por corte (AISC 360-22 G2.1, \(k_v = 5 + \dfrac{5}{(a/h)^2}\), bordes simplemente apoyados, del lado seguro): con 3,2 mm, \(\tau_{cr} \approx 11{,}5\ \mathrm{MPa}\) en los laterales (1025 × 1850) y ≈ 13 MPa en techo y base (1025 × 1500). RISA modela la chapa plana y entera: si en servicio \(\tau = (\sigma_1 - \sigma_2)/2\) supera \(\tau_{cr}\), la chapa abolla y la rigidez real es menor que la del modelo.</li>
+   <li>Si no alcanza: 4,75 mm (\(\tau_{cr} \propto t^2\), unos 25–28 MPa) o una planchuela a mitad de panel (≈ 20–25 MPa con 3,2 mm, +≈ 40 kg).</li>
    <li>Base chapada: junta arena y agua; agujeros de drenaje en las esquinas bajas. Cajón cerrado: soldaduras continuas o sellado.</li>
    <li>Soldadura continua de la chapa a los tubos (el flujo de corte es continuo); chapa fina → secuencia alternada y puntos cortos para no ondularla.</li>
    <li>Con 8,7 mm de bajada, revisar si la contraflecha con calce sigue haciendo falta: simplificaría la fabricación.</li>
@@ -616,7 +619,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 </div>
   <ul class="notes">
    <li>A: cada triángulo apoya en sus 3 lados, así que abolla como triángulo (bastante más resistente que el rectángulo libre de 1025 × 1850). Va en el mismo plano que las chapas del modelo de RISA, sin excentricidad, y los triángulos se repiten: corte láser en serie.</li>
-   <li>B (forro sobre la cara): menos piezas, pero queda ≈ 60 mm fuera del plano y no toca las diagonales si los tubos tienen distinto ancho; abollaría como rectángulo (τ_cr ≈ 11,5 MPa con 3,2 mm).</li>
+   <li>B (forro sobre la cara): menos piezas, pero queda ≈ 60 mm fuera del plano y no toca las diagonales si los tubos tienen distinto ancho; abollaría como rectángulo (\(\tau_{cr} \approx 11{,}5\ \mathrm{MPa}\) con 3,2 mm).</li>
    <li>Despunte de ≈ 40 mm en cada esquina: la chapa no choca con las soldaduras del nudo ni con las cartelas, y tolera el ajuste de montaje.</li>
    <li>Holgura de 2–3 mm contra la pared de los tubos y filete de 3 mm (mínimo para espesores ≤ 6 mm, CIRSOC 301 / AISC J2.4) continuo de los dos lados: transmite el corte y sella contra la arena.</li>
    <li>Triángulos de la base: agujeros de drenaje en el vértice más bajo.</li>
@@ -640,11 +643,11 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
   <div class="tw" style="margin-top:14px"><table>
     <thead><tr><th>Nudo</th><th>Medido en el STEP</th><th>Qué implica</th><th>Ref.</th></tr></thead>
     <tbody>
-      <tr><td>1 · Inferior del reticulado</td><td>Diagonales 80×80 con g = 10 mm; montante 50×50 cortado en V sobre ellas, punta de 10 mm en el cordón</td><td>Talones de las diagonales tapados: no se sueldan. g ≥ t1 + t2 cumple justo</td><td class="ref">AISC K3.2A · 302 9.4</td></tr>
+      <tr><td>1 · Inferior del reticulado</td><td>Diagonales 80×80 con \(g = 10\ \mathrm{mm}\); montante 50×50 cortado en V sobre ellas, punta de 10 mm en el cordón</td><td>Talones de las diagonales tapados: no se sueldan. \(g \ge t_1 + t_2\) cumple justo</td><td class="ref">AISC K3.2A · 302 9.4</td></tr>
       <tr><td>2 · Superior del reticulado</td><td>g = 31 mm; montante en V; paredes de la diagonal a 36–40 mm del alma del HEB</td><td>Soldable; verificar el ala a flexión</td><td class="ref">302 9.4.4</td></tr>
-      <tr><td>3 · Techo</td><td>Placa de cierre PL6 × 400 y cartela pasante PL6; X techo–transversal g ≈ 12 mm con ejes al nudo; X vertical solapa 44 mm en la cartela</td><td>Concepto bien; la X vertical necesita ≈ 100 mm de ranura; chapas PL8</td><td class="ref">Proc. gusset 2–4</td></tr>
-      <tr><td>4 · Base</td><td>X base tocan el transversal (g = 0); cartela PL4 a 2,6 mm de las diagonales del reticulado; X vertical solapa 44 mm</td><td>No se puede soldar; PL4 &lt; pared 4,75 de lo que llega</td><td class="ref">K3 · J.2</td></tr>
-      <tr><td>5 · Cruces de X</td><td>Directas tubo a tubo; en el reticulado mitades 80×80 sobre continua 80×80 (β = 1)</td><td>Soldadura de bisel acampanado en las esquinas; el cuaderno pedía chapa pasante</td><td class="ref">K3 · nudo X</td></tr>
+      <tr><td>3 · Techo</td><td>Placa de cierre PL6 × 400 y cartela pasante PL6; X techo–transversal \(g \approx 12\ \mathrm{mm}\) con ejes al nudo; X vertical solapa 44 mm en la cartela</td><td>Concepto bien; la X vertical necesita ≈ 100 mm de ranura; chapas PL8</td><td class="ref">Proc. gusset 2–4</td></tr>
+      <tr><td>4 · Base</td><td>X base tocan el transversal (\(g = 0\)); cartela PL4 a 2,6 mm de las diagonales del reticulado; X vertical solapa 44 mm</td><td>No se puede soldar; PL4 &lt; pared 4,75 de lo que llega</td><td class="ref">K3 · J.2</td></tr>
+      <tr><td>5 · Cruces de X</td><td>Directas tubo a tubo; en el reticulado mitades 80×80 sobre continua 80×80 (\(\beta = 1\))</td><td>Soldadura de bisel acampanado en las esquinas; el cuaderno pedía chapa pasante</td><td class="ref">K3 · nudo X</td></tr>
       <tr><td>6 · Parante al HEB</td><td>Directo bajo el ala, sin chapa de cabeza</td><td>Soldable; el método prevé chapa PL10</td><td class="ref">J.10</td></tr>
       <tr><td>7 · Empalme</td><td>Sin bridas; cordones terminan 50 mm después del eje del montante (25 mm libres desde su cara)</td><td>Elegir A, B o C</td><td class="ref">ISO §6.3</td></tr>
       <tr><td>8 · Testera</td><td>Apoyo no modelado</td><td>Elegir A, B o C con el detalle del proveedor</td><td class="ref">ISO §6.3</td></tr>
@@ -672,10 +675,10 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 </div>
   <ul class="notes">
     <li>Regla de fabricación: lo que sale del taller, soldado; lo que se une en obra (empalme, testera, arriostramientos para escuadrar), abulonado con 10.9 pretensados (ISO 5049-1 §6.3). Nunca bulones comunes en uniones con fatiga (§6.2.2).</li>
-    <li>g ≥ t1 + t2 es el mínimo de la norma (AISC K3), no el de taller: dejar ≥ 15 mm libres entre huellas para que entre la torcha y se pueda inspeccionar.</li>
+    <li>\(g \ge t_1 + t_2\) es el mínimo de la norma (AISC K3), no el de taller: dejar ≥ 15 mm libres entre huellas para que entre la torcha y se pueda inspeccionar.</li>
     <li>Chapas ≥ espesor de pared de lo que llega: con tubos de 4,75 mm, PL8 en cartelas y placas de cierre.</li>
-    <li>Barras ranuradas: ranura ≈ 100 mm (L ≥ 4w, U = 1 − x̄/L) y extremos sellados.</li>
-    <li>Ejes al nudo o excentricidad en el modelo (CIRSOC 301 J.1.2). En nudos KT con gap, AISC acepta −0,55 ≤ e/H ≤ 0,25; el momento va al cordón.</li>
+    <li>Barras ranuradas: ranura ≈ 100 mm (\(L \ge 4w,\ U = 1 - \bar{x}/L\)) y extremos sellados.</li>
+    <li>Ejes al nudo o excentricidad en el modelo (CIRSOC 301 J.1.2). En nudos KT con gap, AISC acepta \(-0{,}55 \le e/H \le 0{,}25\); el momento va al cordón.</li>
     <li>Un mismo detalle para todos los nudos iguales: el STEP ya repite por patrón, mantenerlo al cambiar.</li>
   </ul>
 </section>
@@ -700,8 +703,8 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 
 </div>
   <ul class="notes">
-   <li>U = |σ_max| / σ_D: la tensión del ciclo (caso I, sin ν) contra la admisible a fatiga de la ISO para ese detalle, esa clase y ese κ. U > 1 no cumple.</li>
-   <li>σ_D clase C, Fe 360, κ = −1 (tablas 19–21 leídas): K4 25,5 · K3 42,5 · K2 61,4 · W1 101 N/mm². Pasar de K4 a K2 multiplica lo admisible por ≈ 2,4.</li>
+   <li>\(U = |\sigma_{max}|/\sigma_D\): la tensión del ciclo (caso I, sin \(\nu\)) contra la admisible a fatiga de la ISO para ese detalle, esa clase y ese \(\kappa\). \(U > 1\) no cumple.</li>
+   <li>\(\sigma_D\) clase C, Fe 360, \(\kappa = -1\) (tablas 19–21 leídas): K4 25,5 · K3 42,5 · K2 61,4 · W1 101 N/mm². Pasar de K4 a K2 multiplica lo admisible por ≈ 2,4.</li>
    <li>B no cambia la geometría: es la misma unión con filete continuo alrededor del tubo, sin arranques ni cráteres en las esquinas, y bordes del cordón sin entallas, amolados si hace falta (ISO tabla 9, filete de calidad especial: "notchless weld edges; grind if necessary"). Se pide en el plano y en el procedimiento de soldadura; la inspección visual del 100 % es práctica recomendada, no exigencia de la ISO.</li>
    <li>C: la cartela pasa por una ranura en dos caras del tubo; los cordones van paralelos al esfuerzo y sus extremos (zona de 10 e desde la punta del tubo) se hacen con doble bisel de penetración completa. La cartela termina en chaflán dentro del tubo y en radio contra el cordón, a tope en V de calidad especial.</li>
    <li>D: la lengüeta del tubo se une al nudo con cubrejuntas dobles y bulones 10.9 pretensados (§6.3: no requieren verificación a fatiga; chapas agujereadas = W1). Manda igual la soldadura del tubo (K2).</li>
@@ -720,8 +723,8 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <div id="wfm_wrap" style="position:relative;height:480px;border-radius:12px;background:var(--surface-1);overflow:hidden;touch-action:none;cursor:grab"></div>
 <div class="w3row w3leg">
 <span><span class="w3sw" style="background:#E24B4A"></span>U &gt; 1 (no cumple)</span>
-<span><span class="w3sw" style="background:#EF9F27"></span>0,9 &lt; U ≤ 1</span>
-<span><span class="w3sw" style="background:#1D9E75"></span>U ≤ 0,9</span>
+<span><span class="w3sw" style="background:#EF9F27"></span>\(0{,}9 \lt U \le 1\)</span>
+<span><span class="w3sw" style="background:#1D9E75"></span>\(U \le 0{,}9\)</span>
 <span><span class="w3sw" style="background:#D85A30"></span>Cartela / chapas</span>
 <span><span class="w3sw" style="background:#7F77DD"></span>Bulones 10.9 pretensados</span></div>
 <div id="wfm_st" style="font-size:13px;color:var(--text-secondary)"></div>
@@ -743,10 +746,10 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
       <tr><td>M693</td><td>Montante 50×50 (extremo superior)</td><td>x = +5125</td><td class="n">1,00</td><td class="n">0,59</td><td class="n">0,59</td></tr>
     </tbody></table></div>
   <ul class="notes">
-   <li>U = |σ_max| / σ_D. Tensiones de la corrida F (solo LC del caso I, envolvente de las cargas móviles) divididas por ν_I = 1,5; σ_D de las tablas 19–21 (Fe 360) leídas.</li>
+   <li>\(U = |\sigma_{max}|/\sigma_D\). Tensiones de la corrida F (solo LC del caso I, envolvente de las cargas móviles) divididas por \(\nu_I = 1{,}5\); \(\sigma_D\) de las tablas 19–21 (Fe 360) leídas.</li>
    <li>En clase B (redler a capacidad plena, ≈ 5,9 t por U) solo fallan M680 (1,04) y M665 (1,02), y la misma solución las resuelve.</li>
-   <li>Unión cinta–puente: hoy son dobles ángulos con uniones soldadas tratadas como K4. Abulonada de fricción (§6.3) las chapas agujereadas son W1 (σ_D ≈ 100–160): queda con mucho margen y además se desarma para montar la cinta. M680 ya tenía que reforzarse por resistencia.</li>
-   <li>Montantes y Pratt: el punto crítico es la soldadura del extremo superior contra el cordón/HEB. Con filete de calidad especial (K3: bordes sin entallas, amolados si hace falta) cumplen con U ≤ 0,69, sin cambiar la geometría.</li>
+   <li>Unión cinta–puente: hoy son dobles ángulos con uniones soldadas tratadas como K4. Abulonada de fricción (§6.3) las chapas agujereadas son W1 (\(\sigma_D \approx 100\text{–}160\)): queda con mucho margen y además se desarma para montar la cinta. M680 ya tenía que reforzarse por resistencia.</li>
+   <li>Montantes y Pratt: el punto crítico es la soldadura del extremo superior contra el cordón/HEB. Con filete de calidad especial (K3: bordes sin entallas, amolados si hace falta) cumplen con \(U \le 0{,}69\), sin cambiar la geometría.</li>
    <li>Falta la corrida F del redler (carro) para cerrar la fatiga del conjunto.</li>
   </ul>
 </section>
@@ -762,9 +765,9 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <div id="wfu_wrap" style="position:relative;height:500px;border-radius:12px;background:var(--surface-1);overflow:hidden;touch-action:none;cursor:grab"></div>
 <div class="w3row w3leg">
 <span><span class="w3sw" style="background:#E24B4A"></span>Cambiar: U &gt; 1</span>
-<span><span class="w3sw" style="background:#EF9F27"></span>Recomendado: 0,9 &lt; U ≤ 1</span>
+<span><span class="w3sw" style="background:#EF9F27"></span>Recomendado: \(0{,}9 \lt U \le 1\)</span>
 <span><span class="w3sw" style="background:#378ADD"></span>Mismo perfil por uniformidad</span>
-<span><span class="w3sw" style="background:#1D9E75"></span>Con el perfil nuevo (U ≤ 0,8)</span></div>
+<span><span class="w3sw" style="background:#1D9E75"></span>Con el perfil nuevo (\(U \le 0{,}8\))</span></div>
 <div id="wfu_st" style="font-size:13px;color:var(--text-secondary)"></div>
 
 </div>
@@ -785,7 +788,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
 <section id="union-central">
   <p class="tag">Verificación · unión central · FEM 18/11</p>
   <h2>Unión central: junta del cordón inferior (llave pasante)</h2>
-  <p class="decision"><b>Hallazgo:</b> el FEM del 18/11 daba 338 % en la soldadura lengüeta–tubo y 206–227 % en la horquilla porque el modelo sólo había pegado las testas de las chapas (114 y 88 mm). En el CAD las chapas atraviesan el tubo por ranuras; los cordones de los bordes de ranura (4 × ≈ 280 mm por chapa) no se detectaron: la ranura deja 2,05 mm de luz por lado, justo arriba del criterio de 2 mm. <b>Recomendado:</b> ranura de t + 3 mm como máximo (1,5 mm por lado) o, con la ranura actual, filete de 7 mm en los bordes (cateto + luz, AWS D1.1). Regla de F. Allegri: todo lo que esté en contacto o a ≤ 2 mm se suelda (arriba, abajo y a la columna); se rehace primero la verificación analítica completa por norma y después se decide el FEA.</p>
+  <p class="decision"><b>Hallazgo:</b> el FEM del 18/11 daba 338 % en la soldadura lengüeta–tubo y 206–227 % en la horquilla porque el modelo sólo había pegado las testas de las chapas (114 y 88 mm). En el CAD las chapas atraviesan el tubo por ranuras; los cordones de los bordes de ranura (4 × ≈ 280 mm por chapa) no se detectaron: la ranura deja 2,05 mm de luz por lado, justo arriba del criterio de 2 mm. <b>Recomendado:</b> ranura de \(t + 3\ \mathrm{mm}\) como máximo (1,5 mm por lado) o, con la ranura actual, filete de 7 mm en los bordes (cateto + luz, AWS D1.1). Regla de F. Allegri: todo lo que esté en contacto o a ≤ 2 mm se suelda (arriba, abajo y a la columna); se rehace primero la verificación analítica completa por norma y después se decide el FEA.</p>
   <div class="w3">
 <div class="w3row"><span>Cordones</span><button id="wuc_o-a">Modelo del 18/11 (sólo testas)</button><button id="wuc_o-b" class="w3on">Real: bordes de ranura</button></div>
 <div class="w3row"><span>Luz de ranura por lado</span><input type="range" id="wuc_g" min="0" max="3" step="0.25" value="2.05" style="flex:1;min-width:120px"><span id="wuc_g-o" style="min-width:70px"></span><span>Cateto</span><button class="wl" data-w="5">5 mm</button><button class="wl w3on" data-w="auto">5 + luz</button></div>
@@ -820,7 +823,7 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
     <tbody>
       <tr><td class="n">03/11</td><td>Velocidades</td><td>Carro y puente a 20 m/min: sin topes (combinaciones III-7 eliminadas)</td><td class="ref">ISO §3.3.7</td></tr>
       <tr><td class="n">03/11</td><td>Punta apoyada</td><td>Se deja 45 kN literal como margen; la toman las garras</td><td class="ref">ISO §3.3.2</td></tr>
-      <tr><td class="n">04/11</td><td>Motor del redler</td><td>30 HP (22,37 kW), η = 0,955 del catálogo KL45</td><td class="ref">ISO §3.1.4.1</td></tr>
+      <tr><td class="n">04/11</td><td>Motor del redler</td><td>30 HP (22,37 kW), \(\eta = 0{,}955\) del catálogo KL45</td><td class="ref">ISO §3.1.4.1</td></tr>
       <tr><td class="n">03/11</td><td>Traslación</td><td>7,5 HP por motor en puente y carro; choque contra la pila 30 kN (adherencia)</td><td class="ref">ISO §3.3.4 / §3.3.5</td></tr>
       <tr><td class="n">03/11</td><td>Cinta</td><td>400 t/h con limitador</td><td class="ref">ISO §3.1.2.1.2 b</td></tr>
       <tr><td class="n">04/11</td><td>Valores fijos</td><td>R carro 50 kN recomendado; R rueda de riel puente 90 kN</td><td class="ref">ISO §3.2.6</td></tr>
@@ -829,19 +832,19 @@ section h2::before{content:"";flex:none;width:6px;height:22px;background:var(--a
       <tr><td class="n">05/11</td><td>Contraflecha</td><td>Mitades rectas + calce en la brida superior central</td><td class="ref">—</td></tr>
       <tr><td class="n">30/10</td><td>Apoyos</td><td>El puente apoya solo en 4 ruedas de riel; testera como barra rígida; Z restringido solo en motrices</td><td class="ref">—</td></tr>
       <tr><td class="n">30/10</td><td>Cargas climáticas</td><td>No se consideran: operación dentro de la carpa (justificar en la base de diseño)</td><td class="ref">—</td></tr>
-      <tr><td class="n">02/11</td><td>Altura</td><td>Reticulado de 1850 mm, máximo posible (L/h ≈ 11)</td><td class="ref">—</td></tr>
+      <tr><td class="n">02/11</td><td>Altura</td><td>Reticulado de 1850 mm, máximo posible (\(L/h \approx 11\))</td><td class="ref">—</td></tr>
       <tr><td class="n">03/11</td><td>Testeras</td><td>Testera comercial 3000 mm, ruedas Ø300, eje Ø80, 7,5 HP 1:10 con variador; 2 ruedas por riel. Puente corrido sobre la testera para equilibrar ruedas</td><td class="ref">—</td></tr>
-      <tr><td class="n">05/11</td><td>Deformaciones</td><td>Flechas y punta del redler con servicio S1/S4; δ+ y δ− de la misma LC y paso</td><td class="ref">ISO §5</td></tr>
+      <tr><td class="n">05/11</td><td>Deformaciones</td><td>Flechas y punta del redler con servicio S1/S4; \(\delta^+\) y \(\delta^-\) de la misma LC y paso</td><td class="ref">ISO §5</td></tr>
       <tr><td class="n">05/11</td><td>Nudo del riel</td><td>Placa de cierre en el ala interior + 2 rigidizadores alineados con el transversal (celda). Garra una por riel, por el ala exterior</td><td class="ref">J.10</td></tr>
       <tr><td class="n">05/11</td><td>HEB riel</td><td>Sin rigidizadores a lo largo; solo celdas en nudos. Si la torsión no cierra: HEB 160 o cajón continuo</td><td class="ref">ISO §7</td></tr>
       <tr><td class="n">05/11</td><td>Arriostramientos</td><td>Diagonal del pórtico con cartela pasante; techo con tramo cajón y cartela horizontal pasante, ejes concurrentes</td><td class="ref">J.1.8</td></tr>
       <tr><td class="n">06/11</td><td>Rigidez</td><td>Prueba: chapa 3,2 mm en laterales, base y techo de los módulos centrales → punta 8,7 mm, +721 kg. Falta verificar abolladura por corte</td><td class="ref">G2.1</td></tr>
-      <tr><td class="n">06/11</td><td>Nudos (STEP 10.03.01)</td><td>Revisión del medio puente. Recomendadas: KT con gap y e = 0,25·H en nudos del reticulado, cartela pasante PL8 arriba y abajo con ranura de 100 mm, chapa pasante en la X del reticulado, chapa de cabeza en parantes. Borrar el macizo 90×90 del transversal en z = 0</td><td class="ref">K3 · J.1.2</td></tr>
+      <tr><td class="n">06/11</td><td>Nudos (STEP 10.03.01)</td><td>Revisión del medio puente. Recomendadas: KT con gap y \(e = 0{,}25\,H\) en nudos del reticulado, cartela pasante PL8 arriba y abajo con ranura de 100 mm, chapa pasante en la X del reticulado, chapa de cabeza en parantes. Borrar el macizo 90×90 del transversal en z = 0</td><td class="ref">K3 · J.1.2</td></tr>
       <tr><td class="n">pend.</td><td>Empalme y testera</td><td>Elegir detalle (bridas, marco de testa o cartelas; chapa base, orejas o pasador)</td><td class="ref">ISO §6.3</td></tr>
       <tr><td class="n">pend.</td><td>Ruedas de testera</td><td>Confirmar con el proveedor admisible por rueda ≥ 108 kN servicio (media FEM 89 kN) y garras para 72 kN</td><td class="ref">—</td></tr>
       <tr><td class="n">pend.</td><td>Unión cinta–puente</td><td>Reforzar M680; definir bulones (pretensados o guía)</td><td class="ref">ISO §6.2.2</td></tr>
       <tr><td class="n">pend.</td><td>Traslación puente</td><td>Patina al arrancar con 1 motriz por testero: 4 motrices o rampa más larga</td><td class="ref">ISO §10</td></tr>
-      <tr><td class="n">08/11</td><td>Fatiga</td><td>Hojas de fatiga en las planillas 1 y 2 (curvas σ_D leídas de las tablas 19–21). Uniones de tubos: mínimo filete calidad especial (K3); tubo ranurado con cartela (K2) donde no cierre</td><td class="ref">ISO §7</td></tr>
+      <tr><td class="n">08/11</td><td>Fatiga</td><td>Hojas de fatiga en las planillas 1 y 2 (curvas \(\sigma_D\) leídas de las tablas 19–21). Uniones de tubos: mínimo filete calidad especial (K3); tubo ranurado con cartela (K2) donde no cierre</td><td class="ref">ISO §7</td></tr>
       <tr><td class="n">08/11</td><td>Fatiga</td><td>Corrida F del puente: peor caso (clase C, 5 pads) 11 barras con U &gt; 1. Solución: K3 en todas las uniones de tubos y unión cinta–puente abulonada 10.9 pretensada (U máx 0,77)</td><td class="ref">ISO §7</td></tr>
       <tr><td class="n">06/11</td><td>Sintonía</td><td>Integrado con peso propio doble (gravedad Y en BLC 1 y 26) e inercias del redler (BLC 15, 17, 18, 20) aplicadas a todo el modelo: solo quedan Y en la 26 y Z en la 30 y 32. Criterio de sintonía por cotas</td><td class="ref">ISO §4</td></tr>
       <tr><td class="n">06/11</td><td>Testera</td><td>Cargas móviles: se mantiene la envolvente por rueda. La testera se compra con el integrado: 60 t</td><td class="ref">—</td></tr>
@@ -943,7 +946,7 @@ function upN(){
   const P=Math.max(Pc,Pt),tau=P*1000/(4*.707*3*Lw);
   const xb=(B*B+2*B*B)/(4*2*B),U=Math.min(.9,1-xb/Lw),An=A-2*t*12,sn=Pt*1000/(U*An);
   const bw=B+2*Lw*Math.tan(Math.PI/6),sp=P*1000/(bw*10);
-  const rows=[["Pandeo contradiagonal (CIRSOC E.3)",Pc/phiPn,`φPn ${fmt(phiPn,0)} kN`],["Soldadura 4 × "+Lw+" mm (ISO §6.1)",tau/169,`τ ${fmt(tau,0)} MPa`],["Sección neta ranurada (§5.3)",sn/220,`U ${fmt(U,2)}`],["Chapa en Whitmore (§5.3)",sp/220,`b_w ${fmt(bw,0)} mm`]];
+  const rows=[["Pandeo contradiagonal (CIRSOC E.3)",Pc/phiPn,`\\(\\varphi P_n\\) ${fmt(phiPn,0)} kN`],["Soldadura 4 × "+Lw+" mm (ISO §6.1)",tau/169,`\\(\\tau\\) ${fmt(tau,0)} MPa`],["Sección neta ranurada (§5.3)",sn/220,`\\(U\\) ${fmt(U,2)}`],["Chapa en Whitmore (§5.3)",sp/220,`b_w ${fmt(bw,0)} mm`]];
   $('n_tab').innerHTML=rows.map(r=>`<tr><td>${r[0]}<br><span class="ref">${r[2]}</span></td><td class="n">${pill(r[1]<=1,fmt(r[1],2))}</td></tr>`).join('');
   if(v3){v3.clear();const g=v3.root,mb=mat('--steel'),mw=mat('--muted'),mp=mat('--weld'),s=1/1000,a=Math.atan(1950/2050);
     const u=ang=>V(Math.cos(ang),Math.sin(ang),0);
@@ -962,7 +965,7 @@ function upG(){
   const b=80,bw=b+2*Lw*Math.tan(Math.PI/6),Aw=bw*t,sN=P*1000/Aw,e=lap?(b/2+t/2):0,sM=lap?6*P*1000*e/(bw*t*t):0,s=sN+sM;
   const klr=.65*L/(t/Math.sqrt(12)),lc=klr/Math.PI*Math.sqrt(220/200000),Fcr=klr<=25?220:(lc<=1.5?Math.pow(.658,lc*lc)*220:.877/lc/lc*220),phi=klr<=25?.85*220*Aw/1000:.85*Fcr*Aw/1000;
   const tau=P*1000/(2*.707*5*Lw);
-  const rows=[["Ancho de Whitmore",fmt(bw,0)+" mm",null],["Tensión en Whitmore"+(lap?" + flexión":""),fmt(s,0)+" MPa",s/220],["KL/r (K 0,65)",fmt(klr,1)+(klr<=25?" ≤ 25":" > 25 → Cap. E"),null],["Compresión (J.4.4)","φPn "+fmt(phi,0)+" kN",P/phi],["Soldadura 2 × filete 5 mm",fmt(tau,0)+" MPa",tau/169]];
+  const rows=[["Ancho de Whitmore",fmt(bw,0)+" mm",null],["Tensión en Whitmore"+(lap?" + flexión":""),fmt(s,0)+" MPa",s/220],["\\(KL/r\\) (\\(K\\) 0,65)",fmt(klr,1)+(klr<=25?" ≤ 25":" > 25 → Cap. E"),null],["Compresión (J.4.4)","\\(\\varphi P_n\\) "+fmt(phi,0)+" kN",P/phi],["Soldadura 2 × filete 5 mm",fmt(tau,0)+" MPa",tau/169]];
   $('g_tab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]==null?'':pill(r[2]<=1,fmt(r[2],2))}</td></tr>`).join('');
   if(v4){v4.clear();const g=v4.root,mb=mat('--steel'),mw=mat('--muted'),mp=mat('--weld'),s2=1/1000,a=-Math.PI/4;
     boxAt(g,0,0,0,.6,.12,.12,mb);boxAt(g,.3,-.25,0,.1,.6,.1,mb);
@@ -1050,7 +1053,7 @@ const JC=[
  {t:"Chapa pasante en tubo ranurado",d:"Una chapa soldada al cordón entra en una ranura del tubo de la diagonal; cuatro filetes longitudinales. Los ejes se cortan en un punto, sin excentricidad.",
   r:[["Usar en","Diagonales del reticulado, cruces y nudo de la X"],["Verificar","Whitmore, sección neta con U (AISC D3.1 caso 5), bloque de corte J.4.3"],["Ventajas","Concéntrica (J.1.2 y J.1.7 sin momento extra), tolera ±3 mm de largo"],["Cuidar","Sellar el fin de la ranura; ancho de ranura = chapa + 2 mm"]]},
  {t:"Tubo a tubo soldado directo",d:"El montante o parante se corta recto y se suelda sobre la cara del cordón, sin chapas. La más barata, pero la cara del cordón trabaja a flexión.",
-  r:[["Usar en","Parantes y montantes poco cargados, travesaños"],["Verificar","Plastificación de la cara del cordón (β = b/B ≤ 0,85); CIRSOC 302 / AISC"],["Ventajas","Sin chapas, corte recto, muy repetible en taller"],["Cuidar","No para la contradiagonal de la X (≈70 kN contra 76 kN): ahí, chapa pasante"]]},
+  r:[["Usar en","Parantes y montantes poco cargados, travesaños"],["Verificar","Plastificación de la cara del cordón (\\(\\beta = b/B \\le 0{,}85\\)); CIRSOC 302 / AISC"],["Ventajas","Sin chapas, corte recto, muy repetible en taller"],["Cuidar","No para la contradiagonal de la X (≈70 kN contra 76 kN): ahí, chapa pasante"]]},
  {t:"Macizo de rodadura sobre el HEB",d:"Barra cuadrada sobre el ala superior del HEB140 para las ruedas del carro. Dos variantes: soldada continua o con grapas abulonadas reemplazables.",
   r:[["Soldado","Más rígido y simple; filete continuo a ambos lados; detalle de fatiga a revisar"],["Con grapas","Reemplazable por desgaste, sin soldar sobre el ala comprimida"],["Cuidar","La cara superior del HEB queda libre: nada de la unión cinta–puente puede apoyarse ahí"],["Norma","ISO §7: carga de rueda móvil = ciclos clase B/C"]]},
  {t:"Unión puente–testero",d:"El extremo del puente apoya en el testero comercial con chapa de cabeza abulonada y una llave de corte que toma la carga horizontal (esviaje, frenado, choque).",
@@ -1896,9 +1899,9 @@ const NODES=[
  views:{iso:{th:1.0,ph:1.25,d:1500,tx:0,ty:170,tz:0},front:{th:1.5708,ph:1.5708,d:1450,tx:0,ty:190,tz:0},top:{th:1.5708,ph:.15,d:1700,tx:0,ty:0,tz:0},det:{th:1.25,ph:1.15,d:650,tx:0,ty:70,tz:0}},
  opts:[
  {k:'A',name:'A · Actual (STEP)',tag:'actual',desc:'KT con gap: las diagonales llegan al cordón con 10 mm entre puntas y el montante, cortado en V, apoya sobre las dos diagonales con 10 mm de punta sobre el cordón. Ejes concurrentes en el eje del cordón (e = 0).',
-  rows:[['Medido','g = 10 mm entre diagonales; punta del montante 10 mm sobre el cordón'],['Soldadura','Los talones de las diagonales quedan tapados por el montante: no se pueden soldar ni inspeccionar. El montante se suelda sobre las paredes de las diagonales.'],['Norma','AISC 360-22 Tabla K3.2A: g ≥ t1 + t2 = 9,5 mm cumple en el límite, pero el detalle no es ejecutable. KT: CIRSOC 302 9.4 / AISC K3.'],['Veredicto','Cambiar']]},
+  rows:[['Medido','g = 10 mm entre diagonales; punta del montante 10 mm sobre el cordón'],['Soldadura','Los talones de las diagonales quedan tapados por el montante: no se pueden soldar ni inspeccionar. El montante se suelda sobre las paredes de las diagonales.'],['Norma','AISC 360-22 Tabla K3.2A: \\(g \\ge t_1 + t_2 = 9{,}5\\ \\mathrm{mm}\\) cumple en el límite, pero el detalle no es ejecutable. KT: CIRSOC 302 9.4 / AISC K3.'],['Veredicto','Cambiar']]},
  {k:'B',name:'B · KT con gap, e = +30 mm',tag:'recom',desc:'Se baja el punto de trabajo 30 mm por debajo del eje del cordón (0,25·H, el límite de AISC). Las diagonales se separan y el montante entra recto con su propia huella: quedan dos gaps de ≈ 12 mm.',
-  rows:[['Geometría','Huella de diagonal 116 mm; montante 50; g ≈ 12 mm a cada lado. Con diagonales 70×70: g ≈ 19 mm.'],['Soldadura','Todas las soldaduras accesibles; filetes perimetrales completos. 12 mm es justo para la torcha: preferir 70×70 si el cálculo lo permite.'],['Norma','AISC K3.2A: −0,55 ≤ e/H ≤ 0,25. El momento M = ΣF·e va al cordón (J.1.2): en RISA, offset rígido o verificar a mano.'],['Taller','Sin chapas extra; cortes rectos/inglete. La más barata.']]},
+  rows:[['Geometría','Huella de diagonal 116 mm; montante 50; g ≈ 12 mm a cada lado. Con diagonales 70×70: g ≈ 19 mm.'],['Soldadura','Todas las soldaduras accesibles; filetes perimetrales completos. 12 mm es justo para la torcha: preferir 70×70 si el cálculo lo permite.'],['Norma','AISC K3.2A: \\(-0{,}55 \\le e/H \\le 0{,}25\\). El momento \\(M = \\Sigma F\\,e\\) va al cordón (J.1.2): en RISA, offset rígido o verificar a mano.'],['Taller','Sin chapas extra; cortes rectos/inglete. La más barata.']]},
  {k:'C',name:'C · Cartela en el plano del reticulado',tag:'alt',desc:'Chapa PL10 soldada sobre el cordón en el plano del reticulado; diagonales y montante ranurados y soldados a la chapa. Ejes concurrentes en el eje del cordón, sin gaps que respetar.',
   rows:[['Soldadura','Acceso total; 4 filetes por barra a lo largo de la ranura; cartela con 2 filetes longitudinales al cordón.'],['Norma','Barras ranuradas: AISC D3 Tabla D3.1 (U), Whitmore y bloque de corte (J.4). Chapa longitudinal sobre cara del tubo: AISC K1 / CIRSOC 302 9.4.5.'],['A favor','Tolera ±3 mm de largo de barras; la misma lógica que el nudo de la X del cuaderno.'],['En contra','Más piezas, ranuras y soldadura; sellar los extremos de las ranuras.']]}]},
 {id:'n2',name:'2 · Superior del reticulado',sub:'HEB 140 · diagonales 80×80 · montante 50×50 bajo el ala',col:0x1D9E75,
@@ -1914,7 +1917,7 @@ const NODES=[
  views:{iso:{th:.8,ph:1.15,d:1550,tx:200,ty:-120,tz:60},front:{th:0,ph:1.5708,d:1450,tx:250,ty:-150,tz:0},top:{th:0,ph:.12,d:1900,tx:250,ty:0,tz:0},det:{th:.55,ph:1.35,d:800,tx:120,ty:-90,tz:0}},
  opts:[
  {k:'A',name:'A · Actual (STEP)',tag:'actual',desc:'Placa de cierre PL6 × 400 al ras de las puntas del ala interior, cartela pasante PL6 que entra en el transversal (ranurado) y baja hasta el montante. X de techo soldadas directo a la placa con ejes al nudo; X vertical ranurada en la cartela.',
-  rows:[['Medido','X techo–transversal: g ≈ 12 mm (ejes concurrentes ✓). Solape de la X vertical en la cartela ≈ 44 mm. Transversal a 8 mm de cada ala.'],['Problema','44 mm de solape = 4 cordones cortos: no llega a L ≥ 4w con filete útil ni a los ≈ 100 mm del procedimiento. PL6 en placa y cartela ≈ pared de las barras (4,75): justo.'],['Norma','Procedimiento gusset (pasos 2–4): L ≥ 4w, U = 1 − x̄/L (D3.1), Whitmore.'],['Veredicto','Bueno de concepto; agrandar cartela']]},
+  rows:[['Medido','X techo–transversal: g ≈ 12 mm (ejes concurrentes ✓). Solape de la X vertical en la cartela ≈ 44 mm. Transversal a 8 mm de cada ala.'],['Problema','44 mm de solape = 4 cordones cortos: no llega a \\(L \\ge 4w\\) con filete útil ni a los ≈ 100 mm del procedimiento. PL6 en placa y cartela ≈ pared de las barras (4,75): justo.'],['Norma','Procedimiento gusset (pasos 2–4): \\(L \\ge 4w,\\ U = 1 - \\bar{x}/L\\) (D3.1), Whitmore.'],['Veredicto','Bueno de concepto; agrandar cartela']]},
  {k:'B',name:'B · Soldada mejorada',tag:'recom',desc:'Igual concepto, con placa y cartela PL8 y la cartela agrandada hacia abajo y adentro para que la X vertical tome 100 mm de soldadura. La cartela sigue soldada al montante (130 mm) y pasa a 12 mm de las diagonales del reticulado.',
   rows:[['Cambios','Placa PL8; cartela PL8 con 100 mm de ranura; resto igual.'],['Soldadura','Soldar la cartela antes que las diagonales del reticulado (quedan a 12 mm). Placa al final, desde afuera.'],['Norma','Placa y cartela ≥ espesor de pared (cuaderno: celda). Pasos 1–8 del procedimiento gusset.'],['Peso','+≈ 1 kg por nudo']]},
  {k:'C',name:'C · X vertical abulonada',tag:'alt',desc:'Cartela de taller como B; la X vertical llega con una chapa coplanar soldada y se une en obra con dos cubrejuntas y 4 bulones 10.9 pretensados a doble corte. Para montar o escuadrar los pórticos después.',
@@ -1923,7 +1926,7 @@ const NODES=[
  views:{iso:{th:.8,ph:1.0,d:1550,tx:200,ty:90,tz:60},front:{th:0,ph:1.5708,d:1450,tx:250,ty:150,tz:0},top:{th:0,ph:.12,d:1900,tx:220,ty:0,tz:0},det:{th:.55,ph:1.1,d:800,tx:90,ty:60,tz:0}},
  opts:[
  {k:'A',name:'A · Actual (STEP)',tag:'actual',desc:'X de base soldadas a la cara interior del cordón, pegadas al transversal. Cartela PL4 de la X vertical apoyada sobre el cordón, el transversal y el montante, metida entre las diagonales del reticulado.',
-  rows:[['Medido','X base–transversal: g = 0 (se tocan). Cartela PL4 a 2,6 mm de las diagonales del reticulado. Solape de la X vertical ≈ 44 mm.'],['Problema','Sin lugar para soldar la cartela ni los talones de las X; PL4 < pared 4,75 de las barras que llegan.'],['Norma','Gap mínimo AISC K3 (g ≥ t1 + t2); chapa ≥ pared; L ≥ 4w.'],['Veredicto','Cambiar']]},
+  rows:[['Medido','X base–transversal: g = 0 (se tocan). Cartela PL4 a 2,6 mm de las diagonales del reticulado. Solape de la X vertical ≈ 44 mm.'],['Problema','Sin lugar para soldar la cartela ni los talones de las X; PL4 < pared 4,75 de las barras que llegan.'],['Norma','Gap mínimo AISC K3 (\\(g \\ge t_1 + t_2\\)); chapa ≥ pared; \\(L \\ge 4w\\).'],['Veredicto','Cambiar']]},
  {k:'B',name:'B · Cartela pasante + X corridas',tag:'recom',desc:'La cartela del pórtico pasa a ser pasante como arriba: PL8, soldada a la cara interior del cordón y metida en el transversal ranurado, fuera de la zona de las diagonales. Las X de base corren su punto de trabajo 16 mm a lo largo del cordón: g ≈ 15 mm.',
   rows:[['Geometría','Cartela desde la cara del cordón (x ≥ 60): libre de las diagonales; X vertical con 100 mm de ranura.'],['Soldadura','Todo accesible.'],['Norma','Chapa transversal sobre cara de tubo: AISC K1 (plastificación de la cara del cordón). Excentricidad de las X: J.1.2 (chica).'],['Coherencia','Mismo detalle arriba y abajo: menos planos y menos errores de taller.']]},
  {k:'C',name:'C · Chapa horizontal de nudo',tag:'alt',desc:'Como B, más una chapa horizontal PL10 a la altura del eje del cordón que atraviesa el transversal; las X de base llegan ranuradas y concéntricas. Equivale al tramo cajón del techo.',
@@ -1934,7 +1937,7 @@ const NODES=[
  views:{iso:{th:1.15,ph:1.25,d:1600,tx:0,ty:60,tz:0},front:{th:1.5708,ph:1.5708,d:1450,tx:0,ty:60,tz:0},top:{th:1.5708,ph:.15,d:1500,tx:0,ty:0,tz:0},det:{th:1.3,ph:1.2,d:650,tx:0,ty:40,tz:0}},
  opts:[
  {k:'A',name:'A · Actual: directa',tag:'actual',desc:'Una diagonal continua y la otra en dos mitades cortadas contra ella; el parante, cortado en V, apoya sobre la continua y una mitad. Igual en techo, base y pórtico (sin parante).',
-  rows:[['Medido','Reticulado: mitades 80×80 sobre continua 80×80 (β = 1); parante con punta a 55 mm del eje.'],['Soldadura','Con anchos iguales (β = 1) las paredes caen sobre las esquinas redondeadas: soldadura de bisel acampanado (flare), difícil de lograr con garganta.'],['Norma','AISC K3 (cruces = X-connection); CIRSOC 302 9.4. El cuaderno ya había elegido chapa pasante para la X del reticulado.'],['Veredicto','Cambiar en el reticulado; aceptable en 40×40 y 50×50']]},
+  rows:[['Medido','Reticulado: mitades 80×80 sobre continua 80×80 (\\(\\beta = 1\\)); parante con punta a 55 mm del eje.'],['Soldadura','Con anchos iguales (\\(\\beta = 1\\)) las paredes caen sobre las esquinas redondeadas: soldadura de bisel acampanado (flare), difícil de lograr con garganta.'],['Norma','AISC K3 (cruces = X-connection); CIRSOC 302 9.4. El cuaderno ya había elegido chapa pasante para la X del reticulado.'],['Veredicto','Cambiar en el reticulado; aceptable en 40×40 y 50×50']]},
  {k:'B',name:'B · Chapa pasante',tag:'recom',desc:'La continua se ranura y una chapa PL10 la atraviesa; las mitades y el parante llegan ranurados a la chapa. Es el detalle del cuaderno (nudo de cruce de la X).',
   rows:[['A favor','Concéntrica; filetes largos y accesibles; tolerancia de largo.'],['Norma','D3.1 caso 5 (U), Whitmore, bloque de corte; sección neta de la continua ranurada (ISO §5.3).'],['Taller','Chapas iguales cortadas con láser.'],['Ver','Cuaderno: «Nudo de cruce de la X» (ratios).']]},
  {k:'C',name:'C · Mitades abulonadas (arriostramientos)',tag:'alt',desc:'Para X livianas (50×50 o 40×40): continua con chapa pasante de taller; las mitades llegan con lengüeta soldada y se abulonan en obra. No usar en el reticulado.',
@@ -2057,7 +2060,7 @@ function buildN5(o){
  if(o==='A'){prism(G.base,V(0,0,0),du,X,b,b,0,650,[[n1.clone().multiplyScalar(b/2),n1]],M.st);prism(G.base,V(0,0,0),dl,X,b,b,0,650,[[n1.clone().multiplyScalar(-b/2),n1.clone().negate()]],M.st);
   wedgeX(G.base,[[0,55.2],[25,78.9],[-25,78.9]],50,M.st);prism(G.base,V(0,78.9,0),Y,X,50,50,0,470,null,M.st);
   [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{box(G.bad,sx*36,sx*41,30,60,sz*2,sz*40,M.bad);});
-  L('β = 1: soldadura en las esquinas (flare)',40,-s43*600,c43*600);L('Parante cortado en V',25,550,0);}
+  L('\\(\\beta = 1\\): soldadura en las esquinas (flare)',40,-s43*600,c43*600);L('Parante cortado en V',25,550,0);}
  const hx=[];for(let i=0;i<6;i++){const a=i*Math.PI/3;hx.push([Math.cos(a)*(o==='C'?200:240),Math.sin(a)*(o==='C'?200:240)]);}
  if(o==='B'){plate(G.shop,hx,V(0,0,0),Z,Y,10,M.pl);prism(G.base,V(0,0,0),du,X,b,b,62,650,null,M.st);prism(G.base,V(0,0,0),dl,X,b,b,62,650,null,M.st);
   prism(G.base,V(0,110,0),Y,X,50,50,0,440,null,M.st);L('Chapa pasante PL10',0,-210,0);L('Mitades y parante ranurados',25,550,0);}
@@ -2208,10 +2211,10 @@ diag(G.D,230);cartela(G.D,null,130);lengueta(G.D,145,380);soldTubo(G.D,230,380);
  [[108,-22],[108,22],[172,-22],[172,22]].forEach(([s,t])=>{const b=add(new THREE.CylinderGeometry(8,8,44,16),M.bo,g);b.rotation.x=Math.PI/2;b.position.set(s,t,0);
   const h=add(new THREE.CylinderGeometry(13,13,8,6),M.bo,g);h.rotation.x=Math.PI/2;h.position.set(s,t,17);const n=add(new THREE.CylinderGeometry(13,13,8,6),M.bo,g);n.rotation.x=Math.PI/2;n.position.set(s,t,-17);});})();
 let ver='A',xr=false,showL=true;
-const INFO={A:'<b>K4</b> · tabla 18: "tube bars assembled by fillet weld". σ_D clase C (Fe 360, κ = −1): <b>25,5 N/mm²</b> tracción / 26 compresión. Es la unión de hoy.',
- B:'<b>K3</b> · tabla 18: "tube bars assembled by fillet welds (special quality)". Misma geometría: filete continuo alrededor del tubo, sin cráteres ni arranques en las esquinas, bordes sin entallas, amolados si hace falta (tabla 9). σ_D clase C (κ = −1): <b>42,5</b> → <b>×1,7</b>.',
- C:'<b>K2</b> en el tubo · tabla 18 (K2): "continuous element on which parts ending in chamfers or fillets are welded parallel to the stress direction; seam ends in the area 10 e by double bevel continuous weld (special quality)". La cartela, a tope en V calidad especial contra el cordón (K0/K1, n.º 013/113). σ_D clase C (κ = −1): <b>61,4</b> → <b>×2,4</b>.',
- D:'Igual que C en el tubo (<b>K2</b>), pero la unión al nudo es abulonada de fricción (10.9 pretensados, §6.3: no requieren verificación a fatiga). Las chapas agujereadas son <b>W1</b> n.º 12 (σ_D clase C κ = −1: 101). Manda la soldadura del tubo (K2) y suma montaje en obra y reemplazo.'};
+const INFO={A:'<b>K4</b> · tabla 18: "tube bars assembled by fillet weld". \\(\\sigma_D\\) clase C (Fe 360, \\(\\kappa = -1\\)): <b>25,5 N/mm²</b> tracción / 26 compresión. Es la unión de hoy.',
+ B:'<b>K3</b> · tabla 18: "tube bars assembled by fillet welds (special quality)". Misma geometría: filete continuo alrededor del tubo, sin cráteres ni arranques en las esquinas, bordes sin entallas, amolados si hace falta (tabla 9). \\(\\sigma_D\\) clase C (\\(\\kappa = -1\\)): <b>42,5</b> → <b>×1,7</b>.',
+ C:'<b>K2</b> en el tubo · tabla 18 (K2): "continuous element on which parts ending in chamfers or fillets are welded parallel to the stress direction; seam ends in the area 10 e by double bevel continuous weld (special quality)". La cartela, a tope en V calidad especial contra el cordón (K0/K1, n.º 013/113). \\(\\sigma_D\\) clase C (\\(\\kappa = -1\\)): <b>61,4</b> → <b>×2,4</b>.',
+ D:'Igual que C en el tubo (<b>K2</b>), pero la unión al nudo es abulonada de fricción (10.9 pretensados, §6.3: no requieren verificación a fatiga). Las chapas agujereadas son <b>W1</b> n.º 12 (\\(\\sigma_D\\) clase C, \\(\\kappa = -1\\): 101). Manda la soldadura del tubo (K2) y suma montaje en obra y reemplazo.'};
 const LB=[{t:'Filete común alrededor del tubo',p:[50,62,40],c:()=>ver==='A'},{t:'Filete calidad especial, pie amolado',p:[50,62,40],c:()=>ver==='B'},
  {t:'Cordón 100×100',p:[-420,60,60],c:()=>true},{t:'Diagonal 50×50',p:[560,600,30],c:()=>true},
  {t:'Cartela pasante (ranura en el tubo)',p:[60,170,20],c:()=>ver==='C'},{t:'Zona 10e: doble bisel, penetración completa',p:[...L(225,32),20],c:()=>ver==='C'||ver==='D'},
@@ -2279,7 +2282,7 @@ GD.visible=false;
 let mode='4',showL=true,view='iso';
 const INFO={'4':'Peor caso (clase C, 5 pads, sin acotar la arena por U), uniones como hoy (K4): 11 barras con U > 1. Peor: M665 (U = 1,49).',
  '3':'Mismas barras con filete de calidad especial en los extremos (K3): todas cumplen; la peor queda M680 con U = 0,90.',
- 'w':'K3 en los tubos y la unión cinta–puente (dobles ángulos) abulonada con 10.9 pretensados: chapas W1, U ≤ 0,77 en toda la unión cinta–puente; montantes y Pratt con K3 ≤ 0,69.'};
+ 'w':'K3 en los tubos y la unión cinta–puente (dobles ángulos) abulonada con 10.9 pretensados: chapas W1, \\(U \\le 0{,}77\\) en toda la unión cinta–puente; montantes y Pratt con K3 \\(\\le 0{,}69\\).'};
 const col=u=>u>1?M.r:(u>0.9?M.o:M.g);
 const LB=[];DATA.h.forEach(h=>{const el=document.createElement('div');el.className='w3lbl';wrap.appendChild(el);LB.push({h,el});});
 const LBD=[{t:'Doble ángulo 2½" (montante cinta–puente)',p:[40,420,60]},{t:'2 bulones M16 10.9 pretensados por extremo',p:[-8,150,40]},{t:'Cartela soldada al cordón, con radio',p:[80,40,10]},{t:'Cordón superior',p:[-330,-20,60]},{t:'Larguero de la cinta (abulonado igual)',p:[0,600,70]}];
@@ -2333,7 +2336,7 @@ DATA.h.forEach(h=>{const a=new THREE.Vector3(...h.a),b=new THREE.Vector3(...h.b)
 let filt='all',st='h',showL=true;
 const inF=h=>filt==='all'||(filt==='pr'?h.g.startsWith('Pratt'):h.g===GRP[filt]);
 const INFO={h:'Hoy, con uniones soldadas comunes (K4) y el peor caso (clase C, 5 pads): 11 barras con U &gt; 1 (rojo) y 5 entre 0,9 y 1 (naranja). Las cargas móviles son la envolvente por rueda, así que esto ya está del lado seguro.',
- n:'Con el perfil nuevo y la MISMA soldadura común (K4): todas quedan con U ≤ 0,78 (estimado: la tensión baja con el área en montantes y Pratt, que trabajan a axial, y con el módulo resistente en la unión cinta–puente, que trabaja a flexión). Confirmar con una corrida nueva de RISA.'};
+ n:'Con el perfil nuevo y la MISMA soldadura común (K4): todas quedan con \\(U \\le 0{,}78\\) (estimado: la tensión baja con el área en montantes y Pratt, que trabajan a axial, y con el módulo resistente en la unión cinta–puente, que trabaja a flexión). Confirmar con una corrida nueva de RISA.'};
 function apply(){DATA.h.forEach(h=>{h.mesh.visible=inF(h);h.mesh.material=st==='n'?M.n:M[h.cat];});$$('st').innerHTML=INFO[st];}
 apply();
 const V={iso:{th:.5,ph:1.05,d:21000,ty:1100,tx:0},lat:{th:0,ph:1.5708,d:21000,ty:1200,tx:0},pl:{th:0,ph:.02,d:24000,ty:1000,tx:0}};
@@ -2436,4 +2439,12 @@ const T=new THREE.Vector3();
 new IntersectionObserver(es=>{__on=es[0].isIntersecting;if(__on&&!R)mkR();if(!__on)killR();},{rootMargin:'200px'}).observe(wrap);})();
 
 </script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
 </body></html>

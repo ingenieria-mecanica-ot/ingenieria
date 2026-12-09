@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caminos de carga en uniones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plantilla única Laurus/Fede — estilo "Unión central del puente": ficha técnica de taller,
+   amarillo de memoria como acento, naranja = piezas de la unión, IBM Plex. */
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --hl:#d9a400; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --bolt:#2b5fa8; --weld:#c48a00;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; --bolt:#6f9be0; --weld:#e3b13c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; --bolt:#6f9be0; --weld:#e3b13c; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px;flex:none}
+h3{font-size:17px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:76ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+td.n{text-align:right;white-space:nowrap}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.warnbar{background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid var(--warn);border-radius:6px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}
+.warnbar b{color:var(--warn)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell.alt{border-left-color:var(--accent)}.dcell.pend{border-left-color:var(--warn)}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:32px}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:96px}
+#info h4{margin:0 0 4px;font-family:var(--font-display);font-size:15px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95;transform:translate(-50%,-50%)}
+.lb.f{border-color:var(--bad);color:var(--bad)}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul,.box ol{margin:0;padding-left:18px}
+.small{font-size:13px;color:var(--muted)}
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eqb .lbl .ref{text-transform:none;letter-spacing:0;font-weight:500}
+.eqb mjx-container{margin:.35em 0!important}
+.eqb p{font-size:14px;margin:4px 0}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+.dcl{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.dcl svg{width:100%;height:auto;display:block}
+.dcl svg text{font-family:var(--font-body);font-size:12px;fill:var(--ink)}
+.dcl svg .m{fill:var(--muted);font-size:11px}
+.dcl svg .fr{fill:var(--bad);font-weight:600}
+.dcl svg .st{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dcl svg .pc{fill:color-mix(in srgb,var(--piece) 22%,var(--panel));stroke:var(--piece);stroke-width:1.4}
+.dcl svg .ex{fill:color-mix(in srgb,var(--muted) 18%,var(--panel));stroke:var(--muted);stroke-width:1.2}
+.dcl svg .wd{fill:var(--weld);stroke:none}
+.dcl svg .bt{fill:var(--bolt)}
+.dcl svg .ar{stroke:var(--bad);stroke-width:2;fill:none;marker-end:url(#ah)}
+.dcl svg .ar2{stroke:var(--bolt);stroke-width:2;fill:none;marker-end:url(#ahb)}
+.dcl svg .dim{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;fill:none}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;counter-reset:c}
+.chain div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--piece);border-radius:6px;padding:8px 10px;font-size:13.5px;counter-increment:c}
+.chain div::before{content:counter(c);font-family:var(--font-display);font-weight:700;color:var(--piece);margin-right:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="marca"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg=="><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
+<p class="averif" role="note"><b>A VERIFICAR (D-30)</b> · Resultados anteriores a las corridas RISA V19. Todo lo calculado acá queda a verificar hasta recalcularlo con V19 bajo las normas de trabajo 2.0.</p>
+<h1>Caminos de carga en uniones: cómo seguir la fuerza del perfil al nudo</h1>
+<div class="sub">Apunte didáctico · tubo ranurado en cartela, brida abulonada, tubo soldado directo · ISO 5049-1:1994 + AISC 360-22 · estática y fatiga · 05/12/2026</div>
+</header>
+
+<div class="warnbar"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Los tres ejemplos usan datos ilustrativos (S1–S16, al final). Las fórmulas de la cara del cordón (S9, S16) vienen de AISC 360-10 por fuente secundaria. La lectura de Ta con tracción (S12) y el bloque de corte con admisibles (S6) son interpretaciones a discutir.</div>
+
+<div class="decision">
+<div class="dcell"><b>Regla de oro</b><span>Cortar la unión en piezas y en cada corte poner la fuerza que pasa. Cada pieza tiene que quedar en equilibrio.</span></div>
+<div class="dcell alt"><b>Qué se verifica</b><span>Cada pieza con su estado límite, y cada conector entre dos piezas (soldadura o bulón) con su fuerza.</span></div>
+<div class="dcell pend"><b>Fatiga</b><span>Usa la misma cadena, pero se mira la tensión nominal en cada detalle y su caso K de la tabla 18.</span></div>
+</div>
+
+<h2>1. El método en cinco cortes</h2>
+<p>Una unión es una cadena. La fuerza entra por el perfil y sale por el nudo. En el medio pasa por <b>conectores</b> (soldaduras, bulones) y por <b>piezas de paso</b> (cartelas, placas). La verificación no es una sola cuenta: es una cuenta por eslabón, siempre con la misma fuerza que viaja.</p>
+<div class="chain">
+<div><b>Perfil.</b> Sale de RISA: N, V, M en el extremo. Se verifica la sección donde la fuerza empieza a salir (sección neta, retraso de cortante).</div>
+<div><b>Conector 1.</b> La soldadura o los bulones que sacan la fuerza del perfil. Se reparte la fuerza entre cordones o bulones.</div>
+<div><b>Pieza de paso.</b> Cartela o placa. Recibe la fuerza del conector 1 y la lleva al conector 2. Se verifica su sección (Whitmore, bloque de corte, pandeo, flexión).</div>
+<div><b>Conector 2.</b> La soldadura de la cartela o placa al cordón. Aquí aparece casi siempre la excentricidad: V, P y M.</div>
+<div><b>Nudo.</b> La pared del cordón recibe la fuerza local (plastificación de la cara, punzonado). El cordón entero cierra el equilibrio con los demás miembros.</div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="box"><h3 style="margin-top:0">DCL: diagrama de cuerpo libre</h3><p>Se aísla <b>una</b> pieza y se dibujan todas las fuerzas que le hacen las demás. En cada corte la fuerza sobre una pieza es igual y contraria a la fuerza sobre la otra (acción y reacción). Si la suma de fuerzas y momentos de la pieza no da cero, falta una fuerza: casi siempre un momento por excentricidad.</p></div>
+<div class="box"><h3 style="margin-top:0">DCE: diagrama de esfuerzos</h3><p>Dentro de la pieza aislada se recorre la fuerza y se ve cómo cambia N, V, M (o la tensión) sección a sección. El DCE muestra <b>dónde</b> es máxima la solicitación, que es donde se hace la verificación y donde se elige el detalle de fatiga.</p></div>
+</div>
+
+<h2>2. Visor 3D: recorrer la fuerza paso a paso</h2>
+<div class="viewer">
+<div class="row"><span class="lbl">Unión</span><button data-ex="E1" class="on">E1 · Tubo ranurado en cartela</button><button data-ex="E2">E2 · Brida abulonada</button><button data-ex="E3">E3 · Tubo soldado directo</button></div>
+<div class="row"><span class="lbl">Paso del camino</span><span id="steps" class="row"></span></div>
+<div class="row"><span class="lbl">Vista</span><button id="bExp">Separar piezas (DCL)</button><button data-view="iso">Isométrica</button><button data-view="front">Frente (plano del reticulado)</button><button data-view="top">Planta</button></div>
+<div id="v"></div>
+<div id="info"></div>
+<div class="legend"><span><i class="sw" style="background:#9aa3ab"></i>Cordón (existente)</span><span><i class="sw" style="background:#7d8f9e"></i>Diagonal</span><span><i class="sw" style="background:var(--piece)"></i>Pieza de la unión</span><span><i class="sw" style="background:var(--weld)"></i>Soldadura</span><span><i class="sw" style="background:var(--bolt)"></i>Bulonería</span><span><i class="sw" style="background:var(--bad)"></i>Fuerzas</span></div>
+<p class="small">Geometría esquemática (no hay STEP de estos ejemplos). Diagonal SHS 80×80×6,35 a 45° sobre cordón SHS 120×120×6,35, \(N = 68{,}4\ \mathrm{kN}\) de tracción. Con «Separar piezas» cada pieza se aleja de las otras y quedan a la vista las fuerzas de cada corte: eso es el DCL en 3D.</p>
+</div>
+
+<h2>3. Datos comunes</h2>
+<div class="tbl"><table>
+<tr><th>Dato</th><th>Valor</th><th>Fuente</th></tr>
+<tr><td>Acero</td><td>Fe 360, caso I: \(\sigma_{a} = 160\ \mathrm{MPa}\), \(\tau_{a} = 93\ \mathrm{MPa}\)</td><td>ISO 5049-1 tabla 6 · S1</td></tr>
+<tr><td>Soldadura de filete (caso I)</td><td>\(\sigma_{w,all}\) = 113 (tracción), 130 (compresión), \(\tau_{w,all} = 113\ \mathrm{MPa}\)</td><td>ISO 5049-1 tabla 10</td></tr>
+<tr><td>Diagonal</td><td>SHS 80×80×6,35, \(A = 1\) 870,7 mm², \(W = 42\) 595 mm³</td><td>S3</td></tr>
+<tr><td>Cordón</td><td>SHS 120×120×6,35, \(A = 2\) 886,7 mm²</td><td>S3</td></tr>
+<tr><td>Esfuerzo</td><td>\(N = 68{,}4\ \mathrm{kN}\) (tracción), \(\theta = 45^\circ\)</td><td>S2, S4</td></tr>
+<tr><td>Fatiga</td><td>\(N = 0 \rightarrow 50\ \mathrm{kN}\) \((\kappa = 0)\), grupo C: \(\sigma_D(K4) = 44{,}8\), \(\sigma_D(K3) = 76{,}4\), \(\tau_D = 96{,}6\ \mathrm{MPa}\)</td><td>ISO 5049-1 tablas 20, 21, 24 · S10</td></tr>
+</table></div>
+<div class="eqb"><div class="lbl">Tensión de comparación en soldaduras <span class="ref">ISO 5049-1 §6.1</span></div>
+\[\sigma_{wcp}=\sqrt{\bar\sigma_x^{2}+\bar\sigma_y^{2}-\bar\sigma_x\bar\sigma_y+2\tau^{2}}\le\sigma_a,\qquad \bar\sigma=\frac{\sigma_a}{\sigma_{w,all}}\,\sigma\]
+<p>Las tensiones normales se escalan con la relación entre admisibles; el corte entra tal cual con factor 2. En corte puro queda \(\tau\le\sigma_a/\sqrt2=113\) MPa, que es el valor de la tabla 10. Convención del proyecto: la garganta \(a\) se abate sobre el plano de la unión y se trabaja con el grupo de líneas de soldadura.</p></div>
+<div class="eqb"><div class="lbl">Estados límite que la ISO no define <span class="ref">convención del proyecto</span></div>
+<p>Se toma la forma de AISC 360-22 (sección neta D3, bloque de corte J4, HSS capítulo K) con la resistencia nominal y \(F_y\to\sigma_a\), sin \(\Omega\). Así todo queda en el mismo nivel de seguridad que la ISO.</p></div>
+
+<!-- ======================= E1 ======================= -->
+<h2>4. E1 · Tubo ranurado soldado a cartela</h2>
+<p>El tubo tiene dos ranuras opuestas por donde pasa la cartela. Cuatro filetes longitudinales (dos por ranura) pasan la fuerza del tubo a la cartela. La cartela va soldada a la cara superior del cordón.</p>
+<div class="dcl"><svg viewBox="0 0 900 380" role="img" aria-label="DCL de las piezas de la unión E1">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--bad)"/></marker>
+<marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--bolt)"/></marker></defs>
+<!-- pieza 1: tubo -->
+<text x="20" y="22" font-weight="600">① Diagonal</text>
+<g transform="translate(30,60)"><rect class="ex" x="0" y="20" width="170" height="40"/><rect class="wd" x="0" y="16" width="60" height="4"/><rect class="wd" x="0" y="60" width="60" height="4"/>
+<path class="ar" d="M175,40 h55"/><text class="fr" x="182" y="32">N = 68,4 kN</text>
+<path class="ar" d="M30,8 h-30"/><path class="ar" d="M30,72 h-30"/><text class="fr" x="0" y="96">4 × N/4 = 17,1 kN</text>
+<text class="m" x="0" y="118">sección crítica: fondo de ranura</text><text class="m" x="0" y="133">A_e = U·A_n</text></g>
+<!-- pieza 2: cordones -->
+<text x="300" y="22" font-weight="600">② Cordones (×4)</text>
+<g transform="translate(310,70)"><rect class="wd" x="0" y="20" width="120" height="10"/>
+<path class="ar" d="M0,12 h50"/><path class="ar" d="M120,38 h-50"/><text class="fr" x="0" y="62">τ∥ = N/(4aL)</text><text class="m" x="0" y="80">corte paralelo al cordón</text></g>
+<!-- pieza 3: cartela -->
+<text x="520" y="22" font-weight="600">③ Cartela</text>
+<g transform="translate(520,30)"><path class="pc" d="M40,200 L300,200 L170,40 L110,10 L60,70 Z"/>
+<path class="ar" d="M118,58 l-40,-40"/><text class="fr" x="20" y="16">N (de los cordones)</text>
+<path class="dim" d="M80,20 L200,190"/>
+<path class="ar" d="M230,214 h-70"/><text class="fr" x="232" y="228">V = 48,4 kN</text>
+<path class="ar" d="M170,250 v-46"/><text class="fr" x="178" y="262">P = 48,4 kN</text>
+<path class="ar" d="M120,268 a26,26 0 1,1 46,-10"/><text class="fr" x="60" y="292">M = P·e = 2,90 kN·m</text>
+<text class="m" x="190" y="120">línea de acción</text></g>
+<!-- nudo -->
+<text x="20" y="250" font-weight="600">④ Cordón en el nudo</text>
+<g transform="translate(30,285)"><rect class="ex" x="0" y="20" width="420" height="40"/>
+<path class="ar" d="M210,-12 v30"/><text class="fr" x="218" y="0">P</text>
+<path class="ar" d="M250,12 h-50"/><text class="fr" x="252" y="16">V</text>
+<path class="ar" d="M0,40 h-1"/><path class="ar" d="M420,40 h40"/><text class="fr" x="370" y="80">N_der = N_izq + V</text>
+<text class="m" x="0" y="80">DCE: salto de N igual a V en el nudo</text></g>
+</svg></div>
+
+<h3>E1.1 Tubo: sección neta con retraso de cortante</h3>
+<p>La fuerza sale del tubo sólo por las dos paredes ranuradas. Las paredes laterales tienen que pasar su parte por corte hasta los cordones, y lo hacen en la longitud L: si L es corto, esas paredes no llegan a trabajar. Eso es el retraso de cortante.</p>
+<div class="eqb"><div class="lbl">Sección neta efectiva <span class="ref">AISC 360-22 D3, tabla D3.1 caso 5 (\(\bar{x}\) geométrico)</span></div>
+\[A_n=A-2\,t\,(t_g+2)=1\,870{,}7-2\cdot6{,}35\cdot8{,}35=1\,764{,}7\ \text{mm}^2\]
+\[\bar x=\frac{3\,(B-t)}{8}=27{,}6\ \text{mm},\qquad U=1-\frac{\bar x}{L}=1-\frac{ 27{,}6 }{100}=0{,}72\]
+\[\sigma=\frac{N}{U A_n}=\frac{68\,400}{ 1\,277{,}3 }=\boxed{ 53{,}6\ \text{MPa} }\le\sigma_a=160\quad \text{uso } 33\,\%\]
+<p>\(\bar x\) es la distancia del baricentro de media sección (en U) al plano de la cartela. El texto de la tabla D3.1 está ilegible en la copia, así que se calcula de la geometría. <span class="pill p-ok">Verifica</span></p></div>
+
+<h3>E1.2 Cordones longitudinales</h3>
+<div class="eqb"><div class="lbl">Corte en la garganta <span class="ref">ISO 5049-1 §6.1, tabla 10</span></div>
+\[a=\frac{w}{\sqrt2}=\frac{5}{\sqrt2}=3{,}54\ \text{mm},\qquad \tau_\parallel=\frac{N}{4\,a\,L}=\frac{68\,400}{4\cdot3{,}54\cdot100}=48{,}4\ \text{MPa}\]
+\[\sigma_{wcp}=\sqrt{2\,\tau_\parallel^2}=\boxed{ 68{,}4\ \text{MPa} }\le160\quad\text{uso } 43\,\%\]
+<p>El metal base del tubo junto al cordón también pasa la fuerza por corte: \(\tau=N/(4\,t\,L)=26{,}9\) MPa \(\le\tau_a=93\) (uso 29 %). <span class="pill p-ok">Verifica</span></p></div>
+
+<h3>E1.3 Cartela</h3>
+<div class="eqb"><div class="lbl">Ancho de Whitmore <span class="ref">dispersión a 30° desde el inicio de los cordones</span></div>
+\[b_w=B+2L\tan30^\circ=80+2\cdot100\cdot0{,}577=195{,}5\ \text{mm},\qquad \sigma=\frac{N}{b_w\,t_g}=\boxed{ 55{,}1\ \text{MPa} }\quad\text{uso } 34\,\%\]
+<p>Si la diagonal se comprime: \(KL/r=0{,}65\cdot60/(t_g/\sqrt{12})=21{,}3\le25\), no hay pandeo (AISC J4.4, ec. J4-6) y vale la misma tensión. <span class="pill p-ok">Verifica</span></p></div>
+<div class="eqb"><div class="lbl">Bloque de corte <span class="ref">forma de AISC J4-5 · S6 (a discutir)</span></div>
+\[R=\tau_a A_{gv}+\sigma_a A_{nt}=93\cdot1\,270+160\cdot508=\boxed{ 199{,}4\ \text{kN} }\ge68{,}4\quad\text{uso } 34\,\%\]
+<p>Corte por las dos líneas de soldadura (\(A_{gv}=2Lt_g\)) y tracción en el ancho del tubo (\(A_{nt}=Bt_g\)).</p></div>
+
+<h3>E1.4 Soldadura cartela–cordón: aparece la excentricidad</h3>
+<p>Al cortar la cartela por su base aparecen tres esfuerzos: \(V=N\cos\theta\) a lo largo del cordón, \(P=N\sin\theta\) normal a la cara y un momento \(M=P\,e\). Aquí \(e\) es la distancia del centro de la soldadura al punto donde la línea de acción corta la cara del cordón. Con la cartela centrada sobre el punto de trabajo, \(e=(B_c/2)/\tan\theta=60\) mm.</p>
+<div class="eqb"><div class="lbl">Grupo de dos filetes de 260 mm <span class="ref">ISO 5049-1 §6.1</span></div>
+\[\sigma_\perp=\frac{P}{2aL_g}+\frac{6M}{2aL_g^2}=26{,}3+36{,}4=62{,}7\ \text{MPa},\qquad \tau_\parallel=\frac{V}{2aL_g}=26{,}3\ \text{MPa}\]
+\[\sigma_{wcp}=\sqrt{\left(\tfrac{160}{113}\,62{,}7\right)^2+2\cdot26{,}3^2}=\boxed{ 96{,}3\ \text{MPa} }\le160\quad\text{uso } 60\,\%\]
+<p>Sin excentricidad (cartela centrada en el cruce de la línea de acción con la cara) la misma soldadura da 52,6 MPa, uso 33 %. <b>La excentricidad casi duplica la tensión</b>: por eso se dibuja siempre el DCL de la cartela. <span class="pill p-ok">Verifica</span></p></div>
+
+<h3>E1.5 Cara del cordón y equilibrio del nudo</h3>
+<div class="eqb"><div class="lbl">Placa longitudinal sobre tubo rectangular <span class="ref">AISC 360-10 tabla K1.2 vía fuente secundaria · S9</span></div>
+\[R_n=\frac{\sigma_a\,t^2}{1-t_p/B}\left[\frac{2\,l_b}{B}+4\sqrt{1-t_p/B}\right]Q_f=\frac{160\cdot6{,}35^2}{1-0{,}05}\left[\frac{2\cdot260}{120}+4\sqrt{1-0{,}05}\right]=\boxed{ 56\ \text{kN} }\]
+<p>\(P=48{,}4\) kN \(\le R_n\): uso 86 %, con \(Q_f=1\) (cordón traccionado). Es el eslabón más débil de E1. Falta sumar el efecto de \(M\) sobre la cara. <span class="pill p-warn">Verifica, cotejar fórmula</span></p></div>
+<p>El DCE del cordón cierra el nudo. \(V\) produce un salto de esfuerzo axil de 48,4 kN entre los dos lados. \(P\) produce un salto de corte de 48,4 kN. \(V\) aplicado en la cara, a 60 mm del eje, agrega un momento de 2,90 kN·m al cordón. RISA ya tiene estos esfuerzos si el nudo está modelado en el punto de trabajo.</p>
+
+<h3>E1.6 Fatiga</h3>
+<div class="tbl"><table><tr><th>Detalle</th><th>Caso tabla 18</th><th>\(\sigma\) o \(\tau\) [MPa]</th><th>Admisible [MPa]</th><th>Uso</th></tr><tr><td>Cartela en el extremo del tubo</td><td>441 (K4)</td><td class="n">40,3</td><td class="n">44,8</td><td><span class="pill p-ok">90 %</span></td></tr><tr><td>Ídem con chaflán y filete de calidad especial</td><td>341/342 (K3)</td><td class="n">40,3</td><td class="n">76,4</td><td><span class="pill p-ok">53 %</span></td></tr><tr><td>Tubo en el fondo de la ranura</td><td>445 (K4)</td><td class="n">39,1</td><td class="n">44,8</td><td><span class="pill p-ok">87 %</span></td></tr><tr><td>Cordones longitudinales (corte)</td><td>tabla 24</td><td class="n">35,4</td><td class="n">96,6</td><td><span class="pill p-ok">37 %</span></td></tr><tr><td>Cordón en el extremo de la cartela</td><td>442 (K4)</td><td class="n">52</td><td class="n">44,8</td><td><span class="pill p-bad">116 %</span></td></tr><tr><td>Ídem, extremo achaflanado, calidad especial</td><td>342 (K3)</td><td class="n">52</td><td class="n">76,4</td><td><span class="pill p-ok">68 %</span></td></tr></table></div>
+<p class="small">Tensión nominal en la sección del detalle, ciclo 0 → máx \((\kappa = 0)\). Con la carga del ejemplo, el cordón en el extremo de la cartela no verifica en K4. Se resuelve con extremos achaflanados y filete de calidad especial (K3), igual que en las cartelas GUSS3/GUSS4 del proyecto.</p>
+
+<!-- ======================= E2 ======================= -->
+<h2>5. E2 · Brida abulonada</h2>
+<p>El tubo termina en una placa soldada en todo su perímetro. Cuatro bulones M20 10.9 pretensados la unen a la contrabrida. Del otro lado de la contrabrida el camino es el de E3 (un tramo de tubo soldado al cordón) o el de E1 (una cartela).</p>
+<div class="dcl"><svg viewBox="0 0 900 300" role="img" aria-label="DCL de la brida abulonada">
+<text x="20" y="22" font-weight="600">① Tubo</text>
+<g transform="translate(20,50)"><rect class="ex" x="40" y="40" width="160" height="60"/><path class="ar" d="M205,70 h55"/><text class="fr" x="210" y="60">N, M</text>
+<path class="ar" d="M38,48 h-30"/><path class="ar" d="M38,92 h-30"/><text class="fr" x="0" y="130">σ = N/A_w ± M/W_w</text></g>
+<text x="330" y="22" font-weight="600">② Placa + soldadura</text>
+<g transform="translate(340,40)"><rect class="pc" x="60" y="10" width="16" height="200"/><rect class="ex" x="76" y="80" width="60" height="60"/><rect class="wd" x="76" y="74" width="8" height="6"/><rect class="wd" x="76" y="140" width="8" height="6"/>
+<path class="ar2" d="M60,40 h-45"/><path class="ar2" d="M60,180 h-45"/><text class="fr" x="0" y="30" style="fill:var(--bolt)">T_i</text>
+<path class="ar" d="M140,110 h55"/><text class="fr" x="150" y="100">N</text>
+<path class="dim" d="M68,40 h40"/><text class="m" x="86" y="34">b′ = 24</text>
+<text class="m" x="0" y="240">flexión de la placa: M = T_i·b′</text></g>
+<text x="620" y="22" font-weight="600">③ Bulón</text>
+<g transform="translate(640,40)"><rect class="bt" x="60" y="40" width="20" height="150"/><rect class="bt" x="45" y="30" width="50" height="14"/><rect class="bt" x="45" y="186" width="50" height="14"/>
+<path class="ar2" d="M70,30 v-26"/><path class="ar2" d="M70,200 v26"/><text class="fr" style="fill:var(--bolt)" x="85" y="18">F + ΔT</text>
+<path class="ar" d="M20,110 h36"/><text class="fr" x="0" y="100">V_i</text>
+<text class="m" x="100" y="120">rozamiento en</text><text class="m" x="100" y="134">la junta: T_a</text></g>
+</svg></div>
+
+<h3>E2.1 Soldadura tubo–placa</h3>
+<div class="eqb"><div class="lbl">Grupo perimetral, garganta abatida <span class="ref">ISO 5049-1 §6.1 · AISC J2.4: \(k_{\mathrm{ds}} = 1\) en filetes al extremo de HSS rectangular traccionado</span></div>
+\[A_w=a\cdot4B=1\,358\ \text{mm}^2,\qquad I_w=a\left(\frac{2B^3}{12}+2B\left(\frac B2\right)^2\right)=1\,448\,155\ \text{mm}^4\]
+\[\sigma_\perp=\frac{N}{A_w}+\frac{M\,B/2}{I_w}=50{,}4+22{,}1=72{,}5\ \text{MPa},\qquad\tau=\frac{V}{2aB}=7{,}40\ \text{MPa}\]
+\[\sigma_{wcp}=\sqrt{ 102{,}6^2+2\cdot7{,}40^2}=\boxed{ 103{,}2\ \text{MPa} }\le160\quad\text{uso } 64\,\%\]
+<p>AISC no deja usar el aumento por dirección de la carga en estos filetes: la pared del tubo es flexible y la placa carga más en las esquinas. La ISO no hace esa distinción. <span class="pill p-ok">Verifica</span></p></div>
+
+<h3>E2.2 Reparto en los bulones y HSFG</h3>
+<div class="eqb"><div class="lbl">Placa rígida, junta sin despegue <span class="ref">equilibrio</span></div>
+\[T_i=\frac{N}{n}+\frac{M\,y_i}{\sum y^2}=\frac{68{,}4}{4}+\frac{0{,}8\cdot70}{ 19\,600\cdot10^{-3}}=\boxed{ 20{,}0\ \text{kN} },\qquad V_i=\frac V n=1{,}25\ \text{kN}\]
+<p>El reparto lineal vale mientras la junta no despega, cosa que el pretensado asegura.</p></div>
+<div class="eqb"><div class="lbl">Tracción admisible adicional <span class="ref">ISO 5049-1 §6.3.2, tabla 15</span></div>
+\[F=0{,}7R_{p0{,}2}A_s=0{,}7\cdot900\cdot245=154{,}3\ \text{kN},\qquad l_k/d=32/20\Rightarrow\phi=0{,}40\]
+\[N_a=\frac{0{,}12\,R_{p0{,}2}A_s}{\nu_a\,\phi}=\frac{0{,}12\cdot900\cdot245}{1{,}5\cdot0{,}40}=\boxed{ 44{,}5\ \text{kN} }\ge T_i\quad\text{uso } 45\,\%\]
+<p>Coincide con la tabla 16 (M20, \(l_{k}\) 28–34 mm, caso I: 44,2–45,4 kN). <span class="pill p-ok">Verifica</span></p></div>
+<div class="eqb"><div class="lbl">Deslizamiento con tracción <span class="ref">ISO 5049-1 §6.3.1, §6.3.2, tablas 12–14 · S12, S13</span></div>
+\[T_a=\frac{(F-N_a)\,\mu\,n}{\nu_T}=\frac{(154{,}3-44{,}5)\cdot0{,}30\cdot1}{1{,}4}=\boxed{ 23{,}5\ \text{kN} }\ge V_i\quad\text{uso } 5\,\%\]
+<p>Sin tracción, \(T_a=33{,}1\) kN (tabla 14: 33,2 kN). <span class="pill p-ok">Verifica</span></p></div>
+<div class="eqb"><div class="lbl">Flexión de la placa <span class="ref">voladizo simple · S14</span></div>
+\[\sigma=\frac{6\,T_i\,b'}{w\,t_p^2}=\frac{6\cdot20{,}0\cdot10^3\cdot24}{ 100\cdot16^2}=\boxed{ 112{,}3\ \text{MPa} }\quad\text{uso } 70\,\%\]
+<p>Este modelo no incluye el efecto palanca, que en placas finas aumenta la fuerza en el bulón. Queda pendiente aplicar el modelo de T-stub. <span class="pill p-warn">Verifica sin palanca</span></p></div>
+<h3>E2.3 Fatiga</h3>
+<div class="tbl"><table><tr><th>Detalle</th><th>Caso tabla 18</th><th>\(\sigma\) [MPa]</th><th>Admisible [MPa]</th><th>Uso</th></tr><tr><td>Tubo en el pie del filete a la placa</td><td>433 (K4)</td><td class="n">40,5</td><td class="n">44,8</td><td><span class="pill p-ok">90 %</span></td></tr><tr><td>Bulones HSFG pretensados</td><td>—</td><td class="n">—</td><td class="n">—</td><td><span class="pill p-warn">no se verifica</span></td></tr></table></div>
+<p class="small">Los bulones HSFG pretensados no se verifican a fatiga en la ISO: la variación de carga la toma casi toda la junta comprimida. Los bulones sin ajuste (no calibrados) no se admiten en uniones a fatiga (§6.2).</p>
+
+<!-- ======================= E3 ======================= -->
+<h2>6. E3 · Tubo soldado directo al cordón</h2>
+<p>No hay pieza de paso: la diagonal se suelda con un filete perimetral a la cara del cordón. Todo el camino pasa por dos eslabones, la soldadura y la pared del cordón. La pared es flexible en el centro y rígida junto a las paredes laterales, así que la soldadura no trabaja pareja.</p>
+<div class="dcl"><svg viewBox="0 0 900 300" role="img" aria-label="DCL de la unión soldada directa">
+<text x="20" y="22" font-weight="600">① Diagonal + soldadura</text>
+<g transform="translate(40,40)"><path class="ex" d="M60,190 L120,190 L260,50 L200,50 Z"/><rect class="wd" x="56" y="190" width="68" height="6"/>
+<path class="ar" d="M235,45 l40,-40"/><text class="fr" x="250" y="40">N</text>
+<path class="ar" d="M70,210 v24"/><path class="ar" d="M110,210 v24"/><text class="fr" x="130" y="232">σ⊥ sobre l_e</text></g>
+<text x="420" y="22" font-weight="600">② Cara del cordón (líneas de rotura)</text>
+<g transform="translate(430,80)"><rect class="ex" x="0" y="0" width="400" height="160"/><rect class="pc" x="140" y="40" width="113" height="80"/>
+<path class="dim" d="M0,0 L140,40 M400,0 L253,40 M0,160 L140,120 M400,160 L253,120 M140,40 L140,120 M253,40 L253,120"/>
+<path class="ar" d="M196,-30 v60"/><text class="fr" x="204" y="-14">N sinθ</text>
+<text class="m" x="0" y="185">mecanismo de líneas de rotura de la pared superior (planta)</text></g>
+</svg></div>
+<h3>E3.1 Soldadura con longitud efectiva</h3>
+<div class="eqb"><div class="lbl">Longitud efectiva <span class="ref">AISC 360-22 K1-1, K5-5</span></div>
+\[B_e=\frac{10}{B/t}\,\frac{F_y t}{F_{yb} t_b}\,B_b=\frac{10}{18{,}9}\cdot80=42{,}3\ \text{mm},\qquad l_e=\frac{2H_b}{\sin\theta}+2B_e=310{,}9\ \text{mm}\quad(\text{perímetro } 386{,}3)\]
+\[\sigma_\perp=\frac{N}{a\,l_e}=\frac{68\,400}{ 4{,}24\cdot310{,}9 }=51{,}8\ \text{MPa},\qquad \sigma_{wcp}=\tfrac{160}{113}\cdot51{,}8=\boxed{ 73{,}4\ \text{MPa} }\quad\text{uso } 46\,\%\]
+<p>Los lados paralelos al cordón (sobre las paredes laterales) trabajan enteros. De los transversales sólo trabaja \(B_e\), la parte cercana a las esquinas. Con el perímetro completo daría 41,7 MPa: menos conservador. <span class="pill p-ok">Verifica</span></p></div>
+<h3>E3.2 Pared del cordón y de la diagonal</h3>
+<div class="eqb"><div class="lbl">Plastificación de la cara, conexión \(T / Y\) <span class="ref">AISC 360-10 vía fuente secundaria · S16</span></div>
+\[\beta=\frac{B_b}{B}=0{,}67,\quad\eta=\frac{H_b}{B\sin\theta}=0{,}94,\qquad P_n=\frac{\sigma_a t^2}{\sin\theta}\left[\frac{2\eta}{1-\beta}+\frac{4}{\sqrt{1-\beta}}\right]Q_f=\boxed{ 114{,}8\ \text{kN} }\quad\text{uso } 60\,\%\]
+\[\text{Punzonado: } P_n=\frac{\tau_a\,t\,B\,(2\eta+2\beta_{eop})}{\sin\theta}=259{,}7\ \text{kN}\ (\text{uso } 26\,\%),\qquad\text{ancho efectivo de la diagonal: } \sigma_a t_b(2H_b+2B_e-4t_b)=222{,}8\ \text{kN}\ (\text{uso } 31\,\%)\]
+<p>Con \(\beta=0{,}67\) manda la flexión de la cara. Si el cordón estuviera comprimido, \(Q_f<1\) (AISC 360-22 K1-4) reduce la resistencia. <span class="pill p-warn">Verifica, cotejar fórmula</span></p></div>
+<h3>E3.3 Fatiga</h3>
+<div class="tbl"><table><tr><th>Detalle</th><th>Caso tabla 18</th><th>\(\sigma\) [MPa]</th><th>Admisible [MPa]</th><th>Uso</th></tr><tr><td>Diagonal en el pie del filete (tensión nominal)</td><td>433 (K4)</td><td class="n">26,7</td><td class="n">44,8</td><td><span class="pill p-ok">60 %</span></td></tr><tr><td>Garganta, longitud efectiva</td><td>433 (K4)</td><td class="n">37,9</td><td class="n">44,8</td><td><span class="pill p-ok">85 %</span></td></tr><tr><td>Cordón junto a la diagonal</td><td>447 (K4)</td><td class="n">52</td><td class="n">44,8</td><td><span class="pill p-bad">116 %</span></td></tr></table></div>
+<p class="small">En nudos de tubos soldados directos la tensión real en el pie del filete puede ser varias veces la nominal por la flexión de la pared. El método de tensión geométrica (hot spot) de CIDECT DG8 es más preciso: queda como alternativa, sin aplicar aquí.</p>
+
+<h2>7. Comparación de los tres caminos</h2>
+<div class="tbl"><table>
+<tr><th>Eslabón</th><th>E1 ranurado + cartela</th><th>E2 brida</th><th>E3 directo</th></tr>
+<tr><td>Salida del perfil</td><td class="n">33 %</td><td class="n">—</td><td class="n">31 %</td></tr>
+<tr><td>Conector 1</td><td class="n">43 %</td><td class="n">64 %</td><td class="n">46 %</td></tr>
+<tr><td>Pieza de paso</td><td class="n">34 %</td><td class="n">70 %</td><td class="n">—</td></tr>
+<tr><td>Conector 2</td><td class="n">60 %</td><td class="n">45 %</td><td class="n">—</td></tr>
+<tr><td>Cara del cordón</td><td class="n">86 %</td><td class="n">según E1 o E3</td><td class="n">60 %</td></tr>
+</table></div>
+<p>En los tres casos el eslabón que manda es la <b>pared del cordón</b>, no la soldadura. Ese eslabón es el que más se olvida cuando sólo se mira la soldadura.</p>
+
+<details class="hist"><summary>Registro de supuestos y pendientes</summary>
+<div class="tbl"><table><tr><th>ID</th><th>Dato</th><th>Valor adoptado</th><th>Justificación / fuente</th><th>Estado</th></tr><tr><td>S1</td><td>Acero de tubos y chapas</td><td>Fe 360 (F-24), caso de carga I</td><td>Ejemplo didáctico; en cada unión real se toma el acero y el caso de la memoria</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S2</td><td>Esfuerzo de la diagonal</td><td>\(N = 68{,}4\ \mathrm{kN}\) tracción, caso I</td><td>Valor del orden de la diagonal E2 de la memoria de nudos Rev.3; usado sólo como ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S3</td><td>Área de los tubos</td><td>\(A = 4\) t (B - t), sin radios de esquina</td><td>Simplificación declarada; en una memoria real se usa el área de catálogo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S4</td><td>Ángulo diagonal-cordón</td><td>\(\theta = 45^\circ\)</td><td>Ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S5</td><td>E1: ranura, cordones y cartela</td><td>cartela 6,35; ranura 8,35; 4 filetes w5 \((a = 3{,}54)\) de \(L = 100\); cartela de 260 sobre el cordón</td><td>Ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S6</td><td>Bloque de corte con admisibles</td><td>\(R = \tau_a\,A_{gv} + \sigma_a\,A_{nt}\)</td><td>Interpretación de AISC J4-5 con la convención del proyecto (\(0{,}6\,F_u \rightarrow \tau_a\), \(U_{bs}\,F_u \rightarrow \sigma_a\)). A discutir antes de usarla en una memoria</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S7</td><td>E1: largo libre de la cartela</td><td>Lc = 60 mm, \(K = 0{,}65\)</td><td>Ejemplo; en una unión real se mide del CAD</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S8</td><td>E1: posición de la cartela</td><td>Centro de la soldadura sobre el punto de trabajo \((e = 60\ \mathrm{mm})\)</td><td>Caso desfavorable a propósito, para mostrar el efecto de la excentricidad</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S9</td><td>Fórmula de la cara del cordón (placa longitudinal)</td><td>Rn = Fy t²/(1-tp/B)·[2 lb/B + 4√(1-tp/B)]·Qf</td><td>AISC 360-10 (tabla K1.2) vía fuente secundaria; 360-22 remite al capítulo J. Cotejar con CIDECT DG3 (escaneado, no legible en la sesión)</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S10</td><td>Ciclo de fatiga</td><td>N máx = 50 kN, N mín = 0 \((\kappa = 0)\), grupo C; cordón N máx 150 kN, \(\kappa = 0\)</td><td>Ejemplo; en una unión real sale del espectro y del conteo de ciclos de la memoria de fatiga</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S11</td><td>E2: brida</td><td>placas 200×200×16, 4 M20 10.9 a ±70 mm, filete perimetral w6 \((a = 4{,}24)\); \(M = 0{,}8\ \mathrm{kN\cdot m}\), \(V = 5\ \mathrm{kN}\) junto con N</td><td>Ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S12</td><td>Lectura de Ta con tracción (ISO 6.3.2)</td><td>\(T_a = (F - N_a)\,\mu\,n/\nu_T\) con \(N_a\) = tracción admisible</td><td>Lectura conservadora del texto; si Na es la tracción actuante el margen crece. A discutir</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S13</td><td>Superficies de contacto</td><td>cepilladas, \(\mu = 0{,}30\) (tabla 12)</td><td>Ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S14</td><td>Placa de la brida</td><td>voladizo b′ = 24 mm, ancho tributario 100 mm, sin efecto palanca</td><td>Modelo simplificado; el efecto palanca (modelo T-stub, guía de Kulak) queda pendiente de leer y aplicar</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S15</td><td>E3: soldadura</td><td>filete perimetral w6 \((a = 4{,}24)\)</td><td>Ejemplo</td><td><span class="pill p-warn">a verificar</span></td></tr><tr><td>S16</td><td>Fórmula \(T / Y\) rectangular</td><td>\(P_n \sin\theta = F_y\,t^2\left[\dfrac{2\eta}{1-\beta} + \dfrac{4}{\sqrt{1-\beta}}\right] Q_f\)</td><td>AISC 360-10 vía fuente secundaria (Steel Tube Institute); 360-22 la saca de la especificación. Cotejar con CIDECT DG3</td><td><span class="pill p-warn">a verificar</span></td></tr></table></div></details>
+<p class="small"><b>Fuentes leídas en la sesión:</b> ISO 5049-1:1994 §5.3 (tabla 6), §6.1 (tablas 9–10), §6.2, §6.3 (tablas 12–16), tablas 18, 20, 21, 24. AISC 360-22 D3, J2.4, J3.8–J3.10, J4.1–J4.5, K1.2–K1.3, K2.3, K3, K5 y Comentario K2. Fuente secundaria (no la norma original): AISC 360-10 tabla K1.2 / K2.2 vía Steel Tube Institute y Cao et al. Script de cálculo: calc.py.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const R = {"E1": {"s_bruto": 36.6, "An": 1764.7, "xbar": 27.6, "U": 0.724, "Ae": 1277.3, "s_neta": 53.6, "u_neta": 0.33, "a": 3.54, "tau_w": 48.4, "wcp_w": 68.4, "u_w": 0.43, "tau_p": 26.9, "u_p": 0.29, "bw": 195.5, "s_wh": 55.1, "u_wh": 0.34, "Agv": 1270.0, "Ant": 508.0, "Rbs": 199.4, "u_bs": 0.34, "Lc": 60.0, "klr": 21.3, "pand": "no", "V": 48.4, "P": 48.4, "e": 60.0, "M": 2.9, "s_perp_N": 26.3, "s_perp_M": 36.4, "s_perp": 62.7, "tau_par": 26.3, "sbar": 88.8, "wcp_g": 96.3, "u_g": 0.6, "wcp_g0": 52.6, "u_g0": 0.33, "beta_p": 0.053, "Rcara": 56.0, "u_cara": 0.86, "dNc": 48.4, "Vc": 48.4, "Mc": 2.9, "fat": [{"det": "Cartela en el extremo del tubo", "item": "441 (K4)", "s": 40.3, "D": 44.8, "u": 0.9}, {"det": "Ídem con chaflán y filete de calidad especial", "item": "341/342 (K3)", "s": 40.3, "D": 76.4, "u": 0.53}, {"det": "Tubo en el fondo de la ranura", "item": "445 (K4)", "s": 39.1, "D": 44.8, "u": 0.87}, {"det": "Cordones longitudinales (corte)", "item": "tabla 24", "s": 35.4, "D": 96.6, "u": 0.37}, {"det": "Cordón en el extremo de la cartela", "item": "442 (K4)", "s": 52.0, "D": 44.8, "u": 1.16}, {"det": "Ídem, extremo achaflanado, calidad especial", "item": "342 (K3)", "s": 52.0, "D": 76.4, "u": 0.68}]}, "E2": {"a": 4.24, "Aw": 1358.0, "Iw": 1448155.0, "s_N": 50.4, "s_M": 22.1, "s_max": 72.5, "tau": 7.4, "sbar": 102.6, "wcp": 103.2, "u_w": 0.64, "Ti": 19.96, "Vi": 1.25, "Sy2": 19600.0, "F": 154.3, "lk": 32.0, "phi": 0.396, "Na": 44.5, "u_N": 0.45, "Ta0": 33.1, "Ta": 23.5, "u_T": 0.05, "bprime": 24.0, "wtrib": 100.0, "Mp": 0.479, "sp": 112.3, "u_p": 0.7, "fat": [{"det": "Tubo en el pie del filete a la placa", "item": "433 (K4)", "s": 40.5, "D": 44.8, "u": 0.9}, {"det": "Bulones HSFG pretensados", "item": "—", "s": "—", "D": "—", "u": "no se verifica"}], "s_tubo_fat": 40.5}, "E3": {"a": 4.24, "beta": 0.667, "eta": 0.943, "gam": 9.45, "Be": 42.3, "le": 310.9, "Lfull": 386.3, "s_full": 41.7, "s_le": 51.8, "sbar": 73.4, "wcp": 73.4, "u_w": 0.46, "Pn": 114.8, "u_cara": 0.6, "Bep": 42.3, "Ppun": 259.7, "u_pun": 0.26, "Pb": 222.8, "u_b": 0.31, "fat": [{"det": "Diagonal en el pie del filete (tensión nominal)", "item": "433 (K4)", "s": 26.7, "D": 44.8, "u": 0.6}, {"det": "Garganta, longitud efectiva", "item": "433 (K4)", "s": 37.9, "D": 44.8, "u": 0.85}, {"det": "Cordón junto a la diagonal", "item": "447 (K4)", "s": 52.0, "D": 44.8, "u": 1.16}]}};
+const box = document.getElementById('v'), info = document.getElementById('info');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let renderer, scene, camera, controls, root, labels = [], exploded = false, cur = 'E1', step = 0;
+const S = 0.01;
+const f = x => String(x).replace('.', ',');                        // mm -> unidades de escena
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const c45 = Math.SQRT1_2;
+const d = V3(-c45, c45, 0), nrm = V3(c45, c45, 0), ez = V3(0, 0, 1), ex = V3(1, 0, 0), ey = V3(0, 1, 0);
+const F0 = V3(-60, 60, 0);             // cruce de la línea de acción con la cara del cordón
+const P = (s, n, z) => F0.clone().addScaledVector(d, s).addScaledVector(nrm, n).addScaledVector(ez, z);
+
+function mat(col, op) { return new THREE.MeshStandardMaterial({color: col, roughness: .65, metalness: .1, transparent: op < 1, opacity: op}); }
+// placa = polígono 2D (en ejes u,v) extruido t a lo largo de w = u x v, centrada en el espesor
+function plate(pts, o, u, v, t, col, op = 1) {
+  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+  const g = new THREE.ExtrudeGeometry(sh, {depth: t, bevelEnabled: false});
+  g.translate(0, 0, -t / 2);
+  const w = u.clone().cross(v).normalize();
+  const m = new THREE.Matrix4().makeBasis(u, v, w); m.setPosition(o);
+  g.applyMatrix4(m); g.scale(S, S, S);
+  const me = new THREE.Mesh(g, mat(col, op));
+  me.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color: 0x333a40, transparent: true, opacity: .35})));
+  return me;
+}
+// barra de sección cuadrada entre dos puntos (soldaduras, ejes)
+function bar(a, b, s, col) {
+  const len = a.distanceTo(b), g = new THREE.BoxGeometry(s * S, len * S, s * S);
+  const m = new THREE.Mesh(g, mat(col, 1));
+  m.position.copy(a.clone().add(b).multiplyScalar(.5 * S));
+  m.quaternion.setFromUnitVectors(ey, b.clone().sub(a).normalize());
+  return m;
+}
+function cyl(a, b, r, col) {
+  const len = a.distanceTo(b), g = new THREE.CylinderGeometry(r * S, r * S, len * S, 20);
+  const m = new THREE.Mesh(g, mat(col, 1));
+  m.position.copy(a.clone().add(b).multiplyScalar(.5 * S));
+  m.quaternion.setFromUnitVectors(ey, b.clone().sub(a).normalize());
+  return m;
+}
+// tubo cuadrado a lo largo de d, paredes como placas; sMin(n) da el inicio de cada pared
+function tube(s0, s1, Bh, t, col, opt = {}) {
+  const g = new THREE.Group(), h = Bh / 2, miter = opt.miter, slot = opt.slot || 0, hs = opt.hs || 0;
+  // paredes normales a n (n = +h y -h): polígono en (s, z)
+  for (const sg of [1, -1]) {
+    const nOff = sg * (h - t / 2), a0 = miter ? -sg * h : s0;
+    if (slot) {
+      for (const zs of [1, -1]) {
+        const za = zs * hs / 2, zb = zs * h;
+        g.add(plate([[a0, za], [s0 + slot, za], [s0 + slot, zb], [a0, zb]], P(0, nOff, 0), d, ez, t, col));
+      }
+      g.add(plate([[s0 + slot, -h], [s1, -h], [s1, h], [s0 + slot, h]], P(0, nOff, 0), d, ez, t, col));
+    } else g.add(plate([[a0, -h], [s1, -h], [s1, h], [a0, h]], P(0, nOff, 0), d, ez, t, col));
+  }
+  // paredes normales a z: polígono en (s, n)
+  for (const sg of [1, -1]) {
+    const pts = miter ? [[h, -h], [s1, -h], [s1, h], [-h, h]] : [[s0, -h], [s1, -h], [s1, h], [s0, h]];
+    g.add(plate(pts, P(0, 0, sg * (h - t / 2)), d, nrm, t, col));
+  }
+  return g;
+}
+function chord(col) {
+  const g = new THREE.Group(), L = 420, h = 60, t = 6.35;
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, h - t / 2, 0), ex, ez.clone().negate(), t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, -h + t / 2, 0), ex, ez.clone().negate(), t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, 0, h - t / 2), ex, ey, t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, 0, -h + t / 2), ex, ey, t, col));
+  return g;
+}
+// flecha de fuerza: origen (mm), dirección, largo (mm)
+function arrow(o, dir, len, txt, col) {
+  const c = new THREE.Color(col || css('--bad'));
+  const a = new THREE.ArrowHelper(dir.clone().normalize(), o.clone().multiplyScalar(S), len * S, c, 22 * S, 12 * S);
+  a.line.material.linewidth = 2;
+  a.userData.lbl = txt; a.userData.o = o.clone().multiplyScalar(S); a.userData.tip = o.clone().addScaledVector(dir.clone().normalize(), len);
+  return a;
+}
+
+const COL = {chord: 0x9aa3ab, diag: 0x7d8f9e};
+// cada ejemplo: piezas (grupo, nombre, vector de separación) y pasos (piezas resaltadas, flechas, texto)
+const EX = {
+ E1() {
+  const pc = css('--piece'), wd = css('--weld');
+  const ch = chord(COL.chord), tb = tube(100, 520, 80, 6.35, COL.diag, {slot: 110, hs: 8.35});
+  const gus = plate([[-130, 60], [130, 60], [-159, 244], [-244, 159]].map(p => [p[0], p[1]]), V3(0, 0, 0), ex, ey, 6.35, pc);
+  const gW = new THREE.Group();
+  for (const zs of [1, -1]) gW.add(bar(V3(-130, 62, zs * 5.7), V3(130, 62, zs * 5.7), 5, wd));
+  const tW = new THREE.Group();
+  for (const ns of [1, -1]) for (const zs of [1, -1]) tW.add(bar(P(100, ns * 41, zs * 5.8), P(200, ns * 41, zs * 5.8), 5, wd));
+  const parts = [[ch, 'cordón', V3(0, -160, 0)], [gW, 'sold. cartela', V3(0, -60, 0)], [gus, 'cartela', V3(0, 0, 0)], [tW, 'cordones', d.clone().multiplyScalar(120)], [tb, 'diagonal', d.clone().multiplyScalar(240)]];
+  const N = 68.4, a = (o, v, l, t) => arrow(o, v, l, t);
+  const nD = d.clone(), nDm = d.clone().negate();
+  const tip = P(520, 0, 0);
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N = 68,4 kN')], h: `<h4>La fuerza que entra</h4>\\(N = 68{,}4\\ \\mathrm{kN}\\) de tracción en el extremo de la diagonal (de RISA). Hay que seguirla hasta que salga por el cordón. Los pasos muestran cada pieza con las fuerzas que recibe.`},
+   {t: '1 Diagonal', on: ['diagonal'], ar: () => [a(tip, nD, 140, 'N'), ...[1, -1].map(s => a(P(150, s * 48, 0), nDm, 90, 'N/2'))], h: `<h4>① Diagonal: sale por dos paredes</h4>Cortada en los cordones, la diagonal recibe N en un extremo y la reacción de los 4 cordones (\\(N / 4\\) cada uno) en el otro. La fuerza de las paredes laterales tiene que llegar por corte a las paredes ranuradas: retraso de cortante. U = ${f(R.E1.U)}, \\(\\sigma\\) = ${f(R.E1.s_neta)} MPa, uso ${Math.round(R.E1.u_neta*100)} %.`},
+   {t: '2 Cordones', on: ['cordones'], ar: () => [1, -1].flatMap(s => [a(P(110, s * 41, 0), nD, 70, ''), a(P(190, s * 52, 0), nDm, 70, '')]).concat([]), h: `<h4>② Cordones longitudinales</h4>Cada filete recibe \\(N / 4\\) del tubo de un lado y la misma fuerza contraria de la cartela del otro: corte paralelo a su eje, \\(\\tau_\\parallel = N/(4aL)\\) = ${f(R.E1.tau_w)} MPa. \\(\\sigma_{wcp} = \\sqrt{2}\\,\\tau\\) = ${f(R.E1.wcp_w)} MPa, uso ${Math.round(R.E1.u_w*100)} %.`},
+   {t: '3 Cartela', on: ['cartela'], ar: () => [a(P(150, 0, 0), nD, 130, 'N'), a(V3(0, 40, 0), V3(1, 0, 0), 110, 'V = ' + f(R.E1.V) + ' kN'), a(V3(0, 200, 0), V3(0, -1, 0), 120, 'P = ' + f(R.E1.P) + ' kN')], h: `<h4>③ Cartela</h4>Recibe N de los cordones (a 45°). En su base la equilibran V = ${f(R.E1.V)} kN (a lo largo del cordón), P = ${f(R.E1.P)} kN (normal) y \\(M = P \\cdot e\\) = ${f(R.E1.M)} kN·m, porque la línea de acción corta la cara a e = ${f(R.E1.e)} mm del centro de la soldadura. Whitmore: bw = ${f(R.E1.bw)} mm, \\(\\sigma\\) = ${f(R.E1.s_wh)} MPa.`},
+   {t: '4 Sold. cartela', on: ['sold. cartela'], ar: () => [-120, -60, 0, 60, 120].map(x => { const s = R.E1.s_perp_N + R.E1.s_perp_M * x / 130; return a(V3(x, 70 + s * 1.4, 0), V3(0, -1, 0), Math.max(8, s * 1.4), x === -120 ? f(R.E1.s_perp) + ' MPa' : ''); }), h: `<h4>④ Soldadura cartela–cordón</h4>P reparte uniforme (${f(R.E1.s_perp_N)} MPa) y M agrega una variación lineal (±${f(R.E1.s_perp_M)} MPa): el máximo, ${f(R.E1.s_perp)} MPa, queda en el extremo del lado de la diagonal. Con \\(\\tau_\\parallel\\) = ${f(R.E1.tau_par)} MPa: \\(\\sigma_{wcp}\\) = ${f(R.E1.wcp_g)} MPa, uso ${Math.round(R.E1.u_g*100)} %.`},
+   {t: '5 Nudo', on: ['cordón'], ar: () => [a(V3(0, 180, 0), V3(0, -1, 0), 110, 'P'), a(V3(-80, 70, 70), V3(1, 0, 0), 100, 'V'), a(V3(420, 0, 0), V3(1, 0, 0), 120, 'N der = N izq + V')], h: `<h4>⑤ Cara del cordón y nudo</h4>P flexiona la pared superior (líneas de rotura): Rn = ${f(R.E1.Rcara)} kN, uso ${Math.round(R.E1.u_cara*100)} %. Es el eslabón más débil. V cambia el axil del cordón en ${f(R.E1.dNc)} kN de un lado al otro del nudo.`},
+  ];
+  return {parts, steps};
+ },
+ E2() {
+  const pc = css('--piece'), wd = css('--weld'), bc = css('--bolt');
+  const ch = chord(COL.chord), stub = tube(0, 170, 80, 6.35, COL.diag, {miter: true}), tb = tube(202, 560, 80, 6.35, COL.diag);
+  const sq = [[-100, -100], [100, -100], [100, 100], [-100, 100]];
+  const p1 = plate(sq, P(178, 0, 0), nrm, ez, 16, pc), p2 = plate(sq, P(194, 0, 0), nrm, ez, 16, pc);
+  const bolts = new THREE.Group();
+  for (const i of [1, -1]) for (const j of [1, -1]) { bolts.add(cyl(P(160, i * 70, j * 70), P(214, i * 70, j * 70), 10, bc)); bolts.add(cyl(P(160, i * 70, j * 70), P(169, i * 70, j * 70), 16, bc)); bolts.add(cyl(P(203, i * 70, j * 70), P(214, i * 70, j * 70), 16, bc)); }
+  const w = new THREE.Group();
+  for (const [n1, z1, n2, z2] of [[43, -43, 43, 43], [-43, -43, -43, 43], [-43, 43, 43, 43], [-43, -43, 43, -43]]) w.add(bar(P(205, n1, z1), P(205, n2, z2), 6, wd));
+  const parts = [[ch, 'cordón', V3(0, -120, 0)], [stub, 'tramo', V3(0, -40, 0)], [p1, 'contrabrida', d.clone().multiplyScalar(20)], [bolts, 'bulones', d.clone().multiplyScalar(110).add(V3(0, 0, 0))], [p2, 'brida', d.clone().multiplyScalar(200)], [w, 'soldadura', d.clone().multiplyScalar(240)], [tb, 'diagonal', d.clone().multiplyScalar(300)]];
+  const a = (o, v, l, t, c) => arrow(o, v, l, t, c);
+  const tip = P(560, 0, 0), nD = d.clone(), nDm = d.clone().negate();
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N + M')], h: `<h4>La fuerza que entra</h4>\\(N = 68{,}4\\ \\mathrm{kN}\\) con \\(M = 0{,}8\\ \\mathrm{kN\\cdot m}\\) y \\(V = 5\\ \\mathrm{kN}\\) en el extremo de la diagonal. Camino: tubo → soldadura → brida → bulones → contrabrida → tramo → cordón.`},
+   {t: '1 Sold. tubo-placa', on: ['soldadura'], ar: () => [-40, 0, 40].map(n => { const s = R.E2.s_N + R.E2.s_M * n / 40; return a(P(205, n, 0), nDm, s * 1.3, n === 40 ? f(R.E2.s_max) + ' MPa' : ''); }), h: `<h4>① Soldadura perimetral</h4>\\(\\sigma_\\perp = N/A_w \\pm M\\,(B/2)/I_w\\) = ${f(R.E2.s_N)} ± ${f(R.E2.s_M)} MPa. Máximo ${f(R.E2.s_max)} MPa del lado traccionado por M. \\(\\sigma_{wcp}\\) = ${f(R.E2.wcp)} MPa, uso ${Math.round(R.E2.u_w*100)} %.`},
+   {t: '2 Brida', on: ['brida'], ar: () => [70, -70].map(n => a(P(250, n, 70), nDm, 60, n > 0 ? 'Ti = ' + f(R.E2.Ti) + ' kN' : '', css('--bolt'))), h: `<h4>② Brida (placa)</h4>La placa recibe la fuerza de la soldadura junto al tubo y la pasa a los bulones, que están ${f(R.E2.bprime)} mm más afuera: flexión de la placa, M = Ti·b′. \\(\\sigma\\) = ${f(R.E2.sp)} MPa sin efecto palanca.`},
+   {t: '3 Bulones', on: ['bulones'], ar: () => [1, -1].flatMap(i => [1, -1].map(j => a(P(214, i * 70, j * 70), nD, 50 + 4 * i, '', css('--bolt')))), h: `<h4>③ Bulones HSFG</h4>Cada bulón recibe \\(T_i = N/4 + M\\,y/\\Sigma y^2\\) = ${f(R.E2.Ti)} kN (el pretensado F = ${f(R.E2.F)} kN evita el despegue). Admisible Na = ${f(R.E2.Na)} kN. El corte \\(V / 4\\) = ${f(R.E2.Vi)} kN pasa por rozamiento: Ta = ${f(R.E2.Ta)} kN.`},
+   {t: '4 Contrabrida y nudo', on: ['contrabrida', 'tramo', 'cordón'], ar: () => [a(V3(-40, 220, 0), V3(0, -1, 0), 120, 'P'), a(V3(-80, 70, 70), V3(1, 0, 0), 100, 'V')], h: `<h4>④ Contrabrida, tramo y nudo</h4>Del otro lado de los bulones el camino se repite al revés: contrabrida → soldadura → tramo de tubo → cordón. El tramo soldado al cordón se verifica como E3.`},
+  ];
+  return {parts, steps};
+ },
+ E3() {
+  const wd = css('--weld'), pc = css('--piece');
+  const ch = chord(COL.chord), tb = tube(0, 520, 80, 6.35, COL.diag, {miter: true});
+  const w = new THREE.Group(), h = 40;
+  const c = [P(h, -h, -h), P(h, -h, h), P(-h, h, h), P(-h, h, -h)].map(p => { p.y = 62; return p; });
+  for (let i = 0; i < 4; i++) w.add(bar(c[i], c[(i + 1) % 4], 6, wd));
+  // líneas de rotura sobre la cara del cordón
+  const yl = new THREE.Group(), q = [V3(-100, 61, -60), V3(-100, 61, 60), V3(-20, 61, 60), V3(-20, 61, -60)];
+  const fp = [V3(-116.6, 61.5, -40), V3(-116.6, 61.5, 40), V3(-3.4, 61.5, 40), V3(-3.4, 61.5, -40)];
+  const lm = new THREE.LineBasicMaterial({color: css('--piece')});
+  const segs = [];
+  for (let i = 0; i < 4; i++) segs.push(fp[i], fp[(i + 1) % 4]);
+  segs.push(fp[0], V3(-200, 61.5, -60), fp[1], V3(-200, 61.5, 60), fp[2], V3(80, 61.5, 60), fp[3], V3(80, 61.5, -60), V3(-200, 61.5, -60), V3(80, 61.5, -60), V3(-200, 61.5, 60), V3(80, 61.5, 60));
+  yl.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs.map(v => v.clone().multiplyScalar(S))), lm));
+  const parts = [[ch, 'cordón', V3(0, -120, 0)], [yl, 'líneas de rotura', V3(0, -120, 0)], [w, 'soldadura', V3(0, 0, 0)], [tb, 'diagonal', d.clone().multiplyScalar(150)]];
+  const a = (o, v, l, t) => arrow(o, v, l, t);
+  const tip = P(520, 0, 0), nD = d.clone();
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N = 68,4 kN')], h: `<h4>La fuerza que entra</h4>Sin pieza de paso: diagonal → soldadura perimetral → pared del cordón → cordón.`},
+   {t: '1 Soldadura', on: ['soldadura'], ar: () => [[-40, -40], [-40, 40], [0, -40], [0, 40]].map(([x, z]) => a(V3(x - 60, 75 + 40, z), V3(0, -1, 0), 40, '')), h: `<h4>① Soldadura con longitud efectiva</h4>La pared del cordón es blanda en el centro: los lados transversales sólo trabajan en Be = ${f(R.E3.Be)} mm junto a las esquinas. le = ${f(R.E3.le)} mm de ${f(R.E3.Lfull)}. \\(\\sigma_\\perp\\) = ${f(R.E3.s_le)} MPa, \\(\\sigma_{wcp}\\) = ${f(R.E3.wcp)} MPa, uso ${Math.round(R.E3.u_w*100)} %.`},
+   {t: '2 Cara del cordón', on: ['cordón', 'líneas de rotura'], ar: () => [a(V3(-60, 230, 0), V3(0, -1, 0), 150, 'N sinθ')], h: `<h4>② Pared del cordón</h4>La componente normal hunde la cara superior y forma un mecanismo de líneas de rotura (naranja). Pn = ${f(R.E3.Pn)} kN, uso ${Math.round(R.E3.u_cara*100)} %: manda. Punzonado ${f(R.E3.Ppun)} kN, ancho efectivo de la diagonal ${f(R.E3.Pb)} kN.`},
+   {t: '3 Nudo', on: ['cordón'], ar: () => [a(V3(420, 0, 0), V3(1, 0, 0), 120, 'N der = N izq + V'), a(V3(-140, 70, 70), V3(1, 0, 0), 100, 'V = N cosθ')], h: `<h4>③ Nudo</h4>Igual que en E1: la componente a lo largo del cordón cambia su axil. RISA ya lo tiene si el nudo está en el punto de trabajo.`},
+  ];
+  return {parts, steps};
+ },
+};
+
+let model;
+function build() {
+  if (root) scene.remove(root);
+  root = new THREE.Group(); scene.add(root);
+  model = EX[cur]();
+  for (const [g, name, off] of model.parts) { g.userData = {name, off}; root.add(g); }
+  document.getElementById('steps').innerHTML = model.steps.map((s, i) => `<button data-st="${i}"${i === step ? ' class="on"' : ''}>${s.t}</button>`).join('');
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { step = +b.dataset.st; apply(); });
+  apply();
+}
+let arrows;
+function apply() {
+  document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', +b.dataset.st === step));
+  const st = model.steps[step];
+  for (const g of root.children) {
+    if (!g.userData.name) continue;
+    const on = !st.on.length || st.on.includes(g.userData.name);
+    g.traverse(o => { if (o.material && o.isMesh) { o.material.transparent = true; o.material.opacity = on ? 1 : .18; o.material.depthWrite = on; } });
+    g.position.copy(exploded ? g.userData.off.clone().multiplyScalar(S) : V3(0, 0, 0));
+  }
+  if (arrows) root.remove(arrows);
+  arrows = new THREE.Group(); root.add(arrows);
+  const focus = st.on.length ? model.parts.find(p => p[1] === st.on[0]) : null;
+  for (const a of st.ar()) { if (exploded && focus) a.position.add(focus[2].clone().multiplyScalar(S)); arrows.add(a); }
+  info.innerHTML = st.h;
+  labels.forEach(l => l.remove()); labels = [];
+  for (const a of arrows.children) if (a.userData.lbl) { const e = document.createElement('div'); e.className = 'lb f'; e.textContent = a.userData.lbl; e._p = a.userData.tip.clone().multiplyScalar(S).add(a.position).sub(a.userData.o); box.appendChild(e); labels.push(e); }
+}
+function view(k) {
+  const t = {iso: [3.2, 3.0, 5.2], front: [0, 1.2, 7.5], top: [0, 8, 0.01]}[k];
+  camera.position.set(...t); controls.target.set(-0.6, 1.0, 0); controls.update();
+}
+function init() {
+  renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  box.appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, .85));
+  const dl = new THREE.DirectionalLight(0xffffff, .6); dl.position.set(4, 8, 6); scene.add(dl);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  const rs = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(rs); ro.observe(box); rs();
+  view('iso'); build();
+  const v = new THREE.Vector3();
+  (function loop() {
+    requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera);
+    const w = box.clientWidth, h = box.clientHeight;
+    for (const e of labels) { v.copy(e._p).project(camera); e.style.left = ((v.x + 1) / 2 * w) + 'px'; e.style.top = ((1 - v.y) / 2 * h) + 'px'; e.style.display = v.z < 1 ? '' : 'none'; }
+  })();
+}
+document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { cur = b.dataset.ex; step = 0; document.querySelectorAll('[data-ex]').forEach(x => x.classList.toggle('on', x === b)); build(); });
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view(b.dataset.view));
+document.getElementById('bExp').onclick = e => { exploded = !exploded; e.target.classList.toggle('on', exploded); apply(); };
+if (window.THREE && THREE.OrbitControls) init(); else box.textContent = 'No se pudo cargar three.js.';
+}
+</script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+</body>
+</html>
