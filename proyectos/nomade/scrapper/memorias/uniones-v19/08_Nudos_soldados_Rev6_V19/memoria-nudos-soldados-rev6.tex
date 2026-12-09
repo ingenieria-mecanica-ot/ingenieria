@@ -1,0 +1,282 @@
+% =====================================================================
+%  MEMORIA — Junta del cordón según Shigley
+%  Formato: plantilla estándar del proyecto (memoria de testeras Rev. 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{acero}{HTML}{5B6670}
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{ok}{HTML}{2C7A4B}
+\definecolor{bad}{HTML}{B0372B}
+\definecolor{warn}{HTML}{9A6200}
+\definecolor{grua}{HTML}{E2A400}
+\definecolor{nueva}{HTML}{D85A30}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\Titulo}{Nudos soldados del puente}
+\newcommand{\Subtitulo}{Cordones de extremo de barra: ISO 5049-1, CIRSOC 301-18 y Shigley cap. 9}
+\newcommand{\TituloCorto}{Nudos soldados}
+\newcommand{\Rev}{6}
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Memoria de cálculo — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok}}
+
+\usepackage{graphicx}\graphicspath{{fig/}}
+\newcommand{\Nm}{\,\mathrm{N\cdot m}}
+\newcommand{\U}[1]{\textbf{#1\,\%}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{0.8cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]{\Huge\bfseries Memoria de cálculo}\\[6pt]{\LARGE \Titulo}\\[4pt]{\large \Subtitulo}\\[8pt]{\color{grua}\rule{\linewidth}{3pt}}\\[0.6cm]
+\begin{tabular}{@{}lrl@{}}\toprule Verificación (406 extremos soldados, 346,724 estados) & Uso máx. & Estado\\\midrule
+ISO 5049-1, tabla 10 (cargas del caso) & 68\,\% & \cumple\\
+CIRSOC 301-18, J.2.4 y tabla J.2.5 (LRFD) & 67\,\% & \cumple\\
+Shigley cap. 9, tabla 9-4 (control) & 66\,\% & \cumple\\
+CIDECT 3, pared y cartelas (I-4, I-7) & 150\,\% & \nocumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\begin{tabular}{rl}Criterios & \emph{Criterios de verificación de uniones}, Rev.\,0\\ Cargas & RISA V19, 14 corridas (7 pos. × CP 27,5/40), LC 8–68\\
+Elaboró & \Autor\\ Revisión & \Rev{} — 8 de diciembre de 2026\\\end{tabular}
+\vfill\begin{minipage}{0.94\linewidth}\small\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}). \textbf{Rev.\,4:} se agrega la verificación de los cordones de todos los extremos de barra por ISO 5049-1, CIRSOC 301 y Shigley cap.~9, con las cargas del modelo integrado. La verificación de los nudos en IDEA StatiCa (Rev.\,3) se mantiene. \textbf{Rev.\,5:} se agrega la pared de los tubos y las cartelas por CIDECT 3 (sección~\ref{sec:cidect}), con la geometría real del STEP y revisión independiente. \textbf{No verifican:} cara del cordón bajo las cartelas G8 (150\,\%; I-4, requiere CBFEM o refuerzo) y corte de pared lateral en cruces 50×50 y cruce Pratt (hasta 114\,\%; I-7). \textbf{Rev.\,6:} todo recalculado con RISA V19 (14 corridas: 7 posiciones × contrapeso 27,5 y 40 kN).\end{minipage}
+\end{titlepage}\tableofcontents\newpage
+\section{Objeto y alcance}
+Se verifican los cordones de filete de todos los extremos de barra soldados del puente (barras \texttt{1\_} del modelo; se excluyen el riel HEB, la testera comprada y la cinta). Un extremo es soldado cuando la barra termina en ese nudo: si otra barra de la misma sección sigue alineada, el tubo es continuo y no hay cordón. Resultan 406 extremos, en los nudos inferiores (cordón), superiores (riel) y en los cruces intermedios.
+
+Esto completa la verificación de la Rev.\,3, que hizo cada tipo de nudo en IDEA StatiCa (AISC 360-22, cartelas y cordones modelados, uso máximo de soldadura 80,5\,\% en BSR). Acá se revisan \emph{todos} los extremos con todos los estados, por las tres fuentes del documento de criterios.
+
+\section{Modelo del cordón (Shigley §9-3)}
+Criterio de Fede (01/12/2026): todo se suelda en todo el perímetro, filete $h=4{,}5\mm$ en tubos 50×50×4,75 y $h=6\mm$ en 80×80 y 120×120. El cordón se trata como una línea alrededor del tubo (Shigley, figura 9-13 y tablas 9-1 y 9-2, caso rectángulo con $b=d$):
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{f_cordon.pdf}\caption{Grupo de soldadura del extremo de un tubo $b\times b$ (Shigley fig.~9-13). El filete se dibuja en negro (IRAM 4509, sección delgada ennegrecida).}\end{figure}
+\begin{gather*}
+A=0{,}707\,h\cdot4b,\qquad I_u=\frac{d^2(3b+d)}{6}=\frac{2b^3}{3},\qquad J_u=\frac{(b+d)^3}{6}=\frac{(2b)^3}{6},\\ I=0{,}707h\,I_u,\quad J=0{,}707h\,J_u\ \ (\text{ec. 9-6})\\
+\sigma=\frac{|N|}{A}+\frac{(|M_y|+|M_z|)\,b/2}{I},\qquad \tau=\frac{\sqrt{V_y^2+V_z^2}}{A}+\frac{|T|\,b/\sqrt2}{J}\ \ (\text{ec. 9-4 y 9-5}),\qquad \tau_r=\sqrt{\sigma^2+\tau^2}
+\end{gather*}
+Todas las tensiones se toman en la garganta y se suman sus máximos aunque no coincidan en el mismo punto: es conservador.
+
+\section{Criterios de aceptación}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXll@{}}\toprule Fuente & Admisible / resistencia & Cargas & Cláusula\\\midrule
+ISO 5049-1 & $\tau_w=113$ / 127 / 141 MPa (Fe 360, casos I / II / III, todos los tipos de soldadura) & combinación $\div\nu$ & tabla 10\\
+CIRSOC 301-18 & $\phi F_{nw}=0{,}60\cdot0{,}6\cdot480=172{,}8\MPa$ (E70, $F_{EXX}=480$) & combinación & J.2.4, tabla J.2.5\\
+Shigley & $\tau_{perm}=0{,}30\,S_{ut}=0{,}30\cdot482=144{,}6\MPa$ (E70xx) & combinación $\div\nu$ & tablas 9-3 y 9-4\\\bottomrule\end{tabularx}\end{table}
+
+\section{Ejemplo desarrollado: el cordón más cargado}
+Barra M609 (extremo I, nudo N43), Saliente C50, $b=50\mm$, $h=4{,}5\mm$; IZC27, LC\,8 (caso I, $\nu=1{,}50$). Esfuerzos de RISA en el extremo: $N=14{,}98\kN$, $V_y=0{,}09$, $V_z=3{,}06\kN$, $T=0{,}219$, $M_y=-0{,}957$, $M_z=-0{,}005\kN\cdot\m$.
+\begin{gather*}
+A=0{,}707\cdot4{,}5\cdot4\cdot50=636\mm^2,\quad I=0{,}707\cdot4{,}5\cdot\frac{2\cdot50^3}{3}=265{,}1\cdot10^3\mm^4,\quad J=530{,}2\cdot10^3\mm^4\\
+\sigma=23{,}6+90{,}7=114{,}3\MPa,\qquad \tau=4{,}8+14{,}6=19{,}4\MPa,\qquad \tau_r=\resultado{115{,}9\MPa}\\
+\text{ISO: }\frac{\tau_r/\nu}{\tau_w}=\frac{77{,}3}{113}=\resultado{68\,\%};\\
+\text{CIRSOC: }\frac{\tau_r}{172{,}8}=\resultado{67\,\%};\quad
+\text{Shigley: }\frac{\tau_r/\nu}{144{,}6}=\resultado{53\,\%}
+\end{gather*}
+Es el saliente 50×50 que lleva la cinta hacia el nudo del riel: trabaja sobre todo a flexión.
+
+\section{Resultados por familia}
+\begin{table}[H]\centering\footnotesize\begin{tabular}{@{}llrrrr@{}}\toprule Zona & Barra & Extremos & ISO & CIRSOC & Shigley\\\midrule
+nudo inferior (cordón) & Columas C80 & 10 & 49\,\% & 48\,\% & 48\,\%\\
+nudo inferior (cordón) & Columna C50 & 16 & 26\,\% & 25\,\% & 23\,\%\\
+nudo inferior (cordón) & Cruces C50 & 56 & 52\,\% & 51\,\% & 43\,\%\\
+nudo inferior (cordón) & Cruces Verticales C80 & 8 & 31\,\% & 31\,\% & 26\,\%\\
+nudo inferior (cordón) & Larguero C120 & 4 & 35\,\% & 34\,\% & 30\,\%\\
+nudo inferior (cordón) & Pratt C80 & 40 & 49\,\% & 48\,\% & 47\,\%\\
+nudo inferior (cordón) & Refuerzo Puente C80 & 2 & 47\,\% & 46\,\% & 39\,\%\\
+nudo inferior (cordón) & Saliente C50 & 4 & 20\,\% & 19\,\% & 19\,\%\\
+nudo inferior (cordón) & Transversal Puente C80 & 18 & 23\,\% & 23\,\% & 19\,\%\\
+nudo intermedio / cruces & Cruces Verticales C80 & 1 & 8\,\% & 8\,\% & 8\,\%\\
+nudo intermedio / cruces & Montante C50 & 20 & 55\,\% & 54\,\% & 52\,\%\\
+nudo intermedio / cruces & Transversal Puente C80 & 1 & 10\,\% & 9\,\% & 9\,\%\\
+nudo superior (riel) & Columas C80 & 10 & 46\,\% & 45\,\% & 44\,\%\\
+nudo superior (riel) & Columna C50 & 16 & 25\,\% & 25\,\% & 22\,\%\\
+nudo superior (riel) & Cruces C50 & 56 & 52\,\% & 51\,\% & 44\,\%\\
+nudo superior (riel) & Cruces Verticales C80 & 7 & 23\,\% & 22\,\% & 19\,\%\\
+nudo superior (riel) & Montante C50 & 20 & 58\,\% & 57\,\% & 56\,\%\\
+nudo superior (riel) & Pratt C80 & 40 & 47\,\% & 46\,\% & 45\,\%\\
+nudo superior (riel) & Refuerzo Puente C80 & 2 & 44\,\% & 43\,\% & 37\,\%\\
+nudo superior (riel) & Saliente C50 & 48 & 68\,\% & 67\,\% & 66\,\%\\
+nudo superior (riel) & Transversal Puente C80 & 27 & 34\,\% & 33\,\% & 30\,\%\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\footnotesize\caption{Los 15 extremos más cargados (máximo de todas las posiciones y combinaciones).}\begin{tabular}{@{}lllcrrrr@{}}\toprule Barra & Nudo & Sección & Pos. / LC & $\tau_r$ [MPa] & ISO & CIRSOC & Shigley\\\midrule
+M609 (I) & N43 & Saliente C50 & IZC27 / 8 & 115{,}9 & 68\,\% & 67\,\% & 53\,\%\\
+M610 (J) & N362 & Saliente C50 & IZC40 / 55 & 114{,}4 & 68\,\% & 66\,\% & 66\,\%\\
+M450 (J) & N44 & Montante C50 & CEN27 / 11 & 97{,}8 & 58\,\% & 57\,\% & 45\,\%\\
+M449 (J) & N381 & Montante C50 & CEN40 / 55 & 97{,}1 & 57\,\% & 56\,\% & 56\,\%\\
+M446 (J) & N45 & Montante C50 & CEN27 / 8 & 96{,}8 & 57\,\% & 56\,\% & 45\,\%\\
+M448 (J) & N355 & Montante C50 & CEN40 / 55 & 96{,}3 & 57\,\% & 56\,\% & 55\,\%\\
+M344 (J) & N25 & Cruces C50 & RCD40 / 10 & 88{,}7 & 52\,\% & 51\,\% & 41\,\%\\
+M289 (I) & N11 & Cruces C50 & CEN40 / 10 & 88{,}1 & 52\,\% & 51\,\% & 41\,\%\\
+M319 (I) & N41 & Cruces C50 & RCI40 / 11 & 87{,}9 & 52\,\% & 51\,\% & 41\,\%\\
+M336 (J) & N13 & Cruces C50 & CEN40 / 11 & 87{,}7 & 52\,\% & 51\,\% & 40\,\%\\
+M357 (J) & N375 & Cruces C50 & CEN40 / 10 & 86{,}0 & 51\,\% & 50\,\% & 40\,\%\\
+M331 (J) & N369 & Cruces C50 & CEN40 / 8 & 85{,}5 & 50\,\% & 49\,\% & 39\,\%\\
+M291 (I) & N523 & Cruces C50 & CEN40 / 9 & 85{,}3 & 50\,\% & 49\,\% & 39\,\%\\
+M322 (I) & N353 & Cruces C50 & CEN40 / 11 & 83{,}6 & 49\,\% & 48\,\% & 39\,\%\\
+M330 (J) & N372 & Cruces C50 & RCD40 / 8 & 83{,}2 & 49\,\% & 48\,\% & 38\,\%\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Lectura.} Todos los cordones verifican por las tres fuentes. Los más cargados son los de los salientes 50×50 de la cinta y los de las transversales superiores, con flexión dominante. ISO 5049-1 y CIRSOC dan resultados casi iguales: el admisible del caso I ($113\MPa$ con cargas $\div1{,}5$) equivale a $170\MPa$ con cargas mayoradas, frente a $172{,}8\MPa$ del CIRSOC.
+
+\section{Pared de los tubos y cartelas en los nudos (CIDECT 3)}\label{sec:cidect}
+\subsection{Base normativa y lectura}
+CIRSOC 301-18 no desarrolla las uniones de tubos (el cap.~K remite al CIRSOC 302) y AISC 360-22 remite las uniones de tubos rectangulares al Manual AISC, parte~9. Se aplica CIDECT, \emph{Guía de diseño 3: nudos de perfiles tubulares rectangulares bajo cargas predominantemente estáticas} (ed. española 1996), leída en esta revisión: §2.2, §3.1 a 3.3 y tablas 2, 2a, 3 y 3a; §5.2 (tubos a cartelas, ec.~5.9 a 5.12); §6.1.2, tabla~10 y ec.~6.9 (momentos); cap.~7 y tabla~11 (multiplano); §8.4 y tabla~12 (placas a RHS).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Las resistencias de CIDECT son de diseño (estado límite) y ya incluyen el coeficiente de la unión. Se comparan con los esfuerzos de RISA multiplicados por $\nu$ (1,5 / 1,33 / 1,2 según el caso), el mismo criterio LRFD de las demás memorias.
+\item $f_{kn}$ (pared lateral en compresión): CIRSOC 301-18, E.3 con $KL/r=3{,}46(h_0/t_0-2)(1/\sin\theta)^{0,5}$ (tabla 3), afectado por $\phi_c=0{,}85$ (E.1).
+\item $n$ con la compresión máxima del cordón, axial más flexión biaxial ($n=N_0/A_0f_{y0}+M_0/S_0f_{y0}$, tabla 10).
+\item Momentos en la barra: CIDECT 3 §2.2 dice que los momentos secundarios pueden despreciarse dentro del campo de validez. Igual se suman, con la interacción lineal de la ec.~6.9 extendida a $M_{op}$ y tomando el momento resultante contra $\min(M^*_{ip},M^*_{op})$. Es conservador (I-5).
+\item Nudos inferiores con barras en dos planos: coeficiente 0,9 de la tabla 11 (también sobre la tabla 12, lo que es conservador).
+\item La tabla 10 se aplica también fuera de su campo de validez ($\theta_1=90^\circ$): montante a 46°, cruces en X a 72–76° y cruce Pratt a 87°. Se acepta porque los momentos solo suman 1–12\,\% al uso y el §2.2 permite despreciar los momentos secundarios. Queda declarado (I-5).
+\item Áreas y módulos de los tubos con esquinas vivas: sobrestiman levemente las propiedades reales con radios.
+\end{itemize}
+\subsection{Geometría real de los nudos (STEP)}
+El STEP muestra que el nudo inferior no es tubo–tubo directo en todas las barras (vistas A, B y C):
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Tubo–tubo directo:} la columna 50×50 sobre la cara superior del cordón ($\beta=0{,}42$) y la transversal TI 80×80 sobre la cara lateral interior ($\beta=0{,}67$).
+\item \textbf{Cartela G8} (6,4 mm, longitudinal, centrada en la cara superior): recibe cada diagonal Pratt ranurada.
+\item \textbf{Cartela G5} (6,4 mm, horizontal, a la altura del eje del cordón, 140 mm sobre la cara lateral): recibe las cruces de piso, ranuradas con 54 mm de solape.
+\item \textbf{Cartela G3} (6,4 mm, plano transversal, sobre la cara superior de la TI, 47 mm de apoyo): recibe la cruce vertical, ranurada con 58 mm de solape.
+\item Los tubos 50×50 tienen 4,8 mm de espesor en el STEP (las memorias anteriores usaban 4,75). Acá se usa 4,8.
+\end{itemize}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{f_nudoinf_A.pdf}\caption{Nudo inferior tipo, elevación (contornos del STEP).}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{f_nudoinf_B.pdf}\\[4pt]\includegraphics[width=0.62\linewidth]{f_nudoinf_C.pdf}\caption{Nudo inferior tipo: plano transversal y planta (contornos del STEP).}\end{figure}
+\textbf{Diferencia STEP–RISA en los cruces Pratt.} En el pie de cada montante, las diagonales Pratt se cruzan: en el STEP la BC llega a tope a los dos lados de la BL continua (vista~D). En RISA, en cambio, la BL (por ejemplo M252) pasa por el nudo del montante sin conectarse. En la realidad el esfuerzo de la BC atraviesa las paredes de la BL, como unión en X con $\beta=1$, y así se verifica acá. Pero el modelo global no representa el cruce: afecta la longitud de pandeo de las diagonales y el reparto de esfuerzos (M-1).
+\begin{figure}[H]\centering\includegraphics[width=0.55\linewidth]{f_nudo_mont.pdf}\hfill\includegraphics[width=0.42\linewidth]{f_nudo_xcb.pdf}\caption{Cruce de diagonales Pratt con el montante (izq.) y cruce de piso en X (der.), contornos del STEP.}\end{figure}
+\subsection{Resultados}
+\begin{table}[H]\centering\scriptsize\begin{tabularx}{\linewidth}{@{}Xrllllr@{}l}\toprule Familia & Uniones & CIDECT 3 & Nudo/barra & Pos./LC & $U$ & \\\midrule
+C120 · cartela G8 (Tabla 12 long.) & 36 & tabla 12 & N18/M455 & IZC27/11 & 150\,\% & \nocumple\\
+C50 · C50 (X) & 56 & tabla 3 y 10 & N175/M289 & CEN40/10 & 114\,\% & \nocumple\\
+Pratt BC a tope sobre BL (X, $\beta$ = 1) & 40 & tabla 3 y 10 & N48/M390 & DER27/8 & 112\,\% & \nocumple\\
+C120 · Puente C80 (T/Y) & 18 & tabla 3 y 10 & N379/M8 & RCD40/10 & 79\,\% & \cumple\\
+C120 · cartela G5 (Tabla 12 long.) & 36 & tabla 12 & N11/M289 & CEN40/10 & 78\,\% & \cumple\\
+C120 · C50 (T/Y) & 16 & tabla 3 y 10 & N15/M6 & DER27/8 & 64\,\% & \cumple\\
+Pratt 80 ranurado sobre G8 (\S{}5.2) & 36 & \S{}5.2, ec. 5.11–5.12 & N18/M455 & IZC27/11 & 61\,\% & \cumple\\
+C80 · C50 (T/Y) & 20 & tabla 3 y 10 & N9/M450 & CEN27/11 & 59\,\% & \cumple\\
+Verticales C80 · Verticales C80 (X) & 6 & tabla 3 y 10 & N206/M210 & IZQ40/13 & 54\,\% & \cumple\\
+Cruce 50 ranurada sobre G5 (\S{}5.2) & 36 & \S{}5.2, ec. 5.11–5.12 & N11/M289 & CEN40/10 & 51\,\% & \cumple\\
+C120 · C80 (T/Y) & 6 & tabla 3 y 10 & N523/M630 & CEN40/10 & 44\,\% & \cumple\\
+TI 80 · cartela G3 (Tabla 12 long.) & 20 & tabla 12 & N379/M236 & DEC27/13 & 33\,\% & \cumple\\
+Cruce 50 ranurada sobre G3 (\S{}5.2) & 20 & \S{}5.2, ec. 5.11–5.12 & N379/M236 & DEC27/13 & 14\,\% & \cumple\\
+Puente C80 · Verticales C80 (T/Y) & 2 & tabla 3 y 10 & N527/M636 & RCD27/11 & 10\,\% & \cumple\\
+\bottomrule\end{tabularx}\caption{Pared del tubo y cartelas: máximo de cada familia sobre todas las posiciones y combinaciones (LC 8–68).}\end{table}
+\subsection{Ejemplo 1: transversal TI 80×80×6,35 sobre la cara lateral del cordón 120×120×6,35 (unión en T)}
+Nudo N379, barra M8; RCD40, LC\,10 (caso I, $\nu=1{,}50$). Geometría del STEP: $b_0=h_0=120\mm$, $t_0=6{,}35\mm$, $b_1=h_1=80\mm$, $t_1=6{,}35\mm$, $\theta_1=90^\circ$. Acero F-24, $f_{y}=235\MPa$ (IRAM-IAS U500-503, tabla 1).
+\begin{gather*}
+\beta=\frac{b_1}{b_0}=0{,}667,\quad \eta=\frac{h_1}{b_0}=0{,}667,\quad \frac{b_0}{t_0}=18{,}9\le35,\quad \frac{b_1}{t_1}=12{,}6\le1{,}25\sqrt{E/f_{y1}}=36{,}5\\ \text{(tabla 3a: válido)}\\
+n=\frac{N_0}{A_0f_{y0}}+\frac{M_0}{S_0f_{y0}}=0{,}000\ \Rightarrow\ f(n)=1{,}0\quad\text{(tablas 3 y 10)}\\
+N_1^*=\frac{f_{y0}t_0^2}{(1-\beta)\sin\theta_1}\left[\frac{2\eta}{\sin\theta_1}+4(1-\beta)^{0,5}\right]f(n)=\frac{235\cdot6{,}35^2}{0{,}333}\left[1{,}333+4\cdot0{,}577\right]1{,}000=\resultado{103{,}6\kN}\\
+M_{ip}^*=4{,}33\kN\cdot\m\ (\text{ec. 6.2}),\qquad M_{op}^*=4{,}83\kN\cdot\m\ (\text{ec. 6.12})\\
+\text{multiplano (tabla 11): }k_m=0{,}9;\qquad N_1=\nu N=69{,}15\kN,\quad M_1=\nu\sqrt{M_y^2+M_z^2}=0{,}195\kN\cdot\m\\
+U=\frac{|N_1|}{k_mN_1^*}+\frac{M_1}{k_m\min(M^*_{ip},M^*_{op})}=0{,}742+0{,}050=\resultado{79\,\%}\ \cumple
+\end{gather*}
+\subsection{Ejemplo 2: cartela G8 sobre la cara superior del cordón (placa longitudinal)}
+La diagonal Pratt no toca el cordón: va ranurada (ranura 8,4 mm, solape 80,6 mm) sobre la cartela G8 de 6,4 mm, que está soldada al centro de la cara superior del cordón (186 mm de largo) y al costado de la columna (vista~A). La cara del cordón recibe la componente de la diagonal normal al cordón. CIDECT 3, tabla 12, placa longitudinal:
+\begin{gather*}
+\beta=\frac{t_1}{b_0}=\frac{6{,}4}{120}=0{,}053,\qquad \eta=\frac{h_1}{b_0}=\frac{186}{120}=1{,}550,\qquad f(n)=1{,}000\ (n=0{,}000)\\
+N_1^*=\frac{f_{y0}t_0^2}{1-\beta}\left[2\eta+4(1-\beta)^{0,5}\right]f(n)=\frac{235\cdot6{,}35^2}{0{,}947}\left[3{,}100+3{,}892\right]1{,}000=70{,}0\kN\\
+\text{N18, M455, IZC27/LC\,11:}\\ N_\perp=\nu|N|\sin\theta=1{,}50\cdot91{,}2\cdot\sin43{,}6^\circ=94{,}2\kN,\quad U=\frac{N_\perp}{0{,}9\,N_1^*}=\resultado{150\,\%}\ \nocumple
+\end{gather*}
+Con este modelo, que toma cada cartela sola y con toda la componente de su diagonal, no verifica en 6 nudos (N14, N15, N16, N18, N20, N22).
+
+Se analizó si las dos cartelas G8 y la columna, que forman sobre la cara una placa continua de $186+50+186=422\mm$ (vista~A), pueden tomarse como una sola placa. Las componentes normales de las dos diagonales tienen signos opuestos y casi se anulan como fuerza neta ($|N_{\perp,\text{neta}}|\le32{,}7\kN$). Pero forman un par sobre la cara: con los brazos del STEP ($\pm118\mm$ desde el eje de la columna), el momento llega a $M=21{,}8\kN\cdot\m$ (N18, IZC/LC\,11).
+
+CIDECT 3 (1996) no da resistencia a momento para placas longitudinales (la tabla 12 es solo axial), así que ese par no se puede verificar con esta guía. Tampoco corresponde cancelarlo por la regla de las uniones KT del §3.3: esa regla es para la fórmula de unión en K con espaciamiento, no para el mecanismo de la tabla 12.
+
+\textbf{Conclusión: la cara del cordón bajo las cartelas G8 no queda verificada por CIDECT 3 en N15, N16, N18, N20 y N22.} El análisis CBFEM de IDEA del nudo~1 (Rev.\,3, 0,4\,\% de deformación plástica) es de otro nudo y con las cargas anteriores. Hace falta correr CBFEM (IDEA, o un modelo sólido propio) en N15 y N18 con estas cargas V19, o reforzar: por ejemplo, prolongar la G8 hasta las paredes laterales con una placa de refuerzo en la cara superior. Decisión de Fede (I-4).
+\subsection{Ejemplo 3: diagonal 80×80 ranurada sobre la cartela G8 (CIDECT 3 §5.2)}
+\begin{gather*}
+A_g=1871\mm^2,\quad A_n=A_g-2\cdot8{,}4\cdot6{,}35=1764\mm^2\\ L=80{,}6\mm,\ b_1\le L<1{,}5b_1\Rightarrow\text{coef. de efecto retardado}=0{,}75\\
+T_r=0{,}85\,\phi\,A'_{ne}f_u=0{,}85\cdot0{,}9\cdot0{,}75\cdot1764\cdot340=344{,}1\kN\quad(\text{ec. 5.11})\\
+N^*_{W}=\phi f_{yp}t_p\,(w+2L\tan30^\circ)=0{,}9\cdot235\cdot6{,}4\,(73{,}65+2\cdot80{,}6\cdot0{,}577)=225{,}7\kN\\ (\text{ec. 5.12, una cartela})\\
+U=\frac{\nu|N|}{\min(T_r,N^*_W)}=\resultado{61\,\%}\ \cumple\ (N18/M455, IZC27/LC\,11)
+\end{gather*}
+En compresión, la cartela trabaja con la longitud libre entre el extremo de la diagonal y el cordón (unos 25 mm, vista~A); su pandeo no gobierna. Ancho de Whitmore $w+2L\tan30^\circ=167\mm$: entra en el contorno de la G8 en la dirección perpendicular a la diagonal (cartela de $186\times144{,}5$ con chaflanes, vista~A). Se aplicó el coeficiente de efecto retardado sobre $A_n$ (CIDECT lo aplica sobre $A_g$ para uniones soldadas), lo que es conservador. El coeficiente 0,75 exige $L\ge b$: hoy $L=80{,}6$ contra $b=80$ en las diagonales y $54{,}2$ contra $50\mm$ en las cruces. \textbf{El plano tiene que fijar ese largo mínimo de cordón efectivo, descontando cráteres} (C-1b).
+\subsection{Uniones en X con $\beta=1$ (cruces 50×50, cruces verticales 80×80 y cruce Pratt)}
+Con $\beta=1>0{,}85$ gobiernan la pared lateral del cordón (con $f_k=0{,}8\sin\theta\,f_{kn}$ en compresión), interpolada linealmente desde la fluencia de la cara en $\beta=0{,}85$, y el ancho efectivo $N^*=f_{y1}t_1(2h_1-4t_1+2b_e)$ (tabla~3). El punzonado no aplica porque $\beta>1-1/\gamma$. La nota~1 de la tabla~3 pide, en uniones en X con $\theta<90^\circ$, verificar a corte las paredes laterales del cordón. Se aplica al pie de la letra con $N^*=f_{y0}A_v/(\sqrt3\sin\theta)$ y $A_v=2h_0t_0$ (definición de la tabla 3 para el cortante del cordón). Ese modo gobierna. Máximos: cruces 50×50 114\,\%, cruces verticales 80×80 54\,\%, cruce Pratt ($\theta=87^\circ$) 112\,\%.
+
+Las cruces 50×50 (N175) y el cruce Pratt \textbf{no verifican} con esta lectura literal. Otras normas (EN 1993-1-8, no leída en esta sesión) exigen este chequeo solo cuando $\cos\theta>h_1/h_0$, que acá nunca se cumple. Adoptar ese criterio es una interpretación que tenés que decidir vos (I-7). Resultado con cargas V19.
+\subsection{Nudos sobre el riel HEB}
+Las barras que llegan al riel HEB120 se conectan por cartelas al ala (G8, G4, G5 y los refuerzos R-AL/ALA). Son uniones de chapa a perfil abierto, fuera del alcance de CIDECT 3. Las cubren los modelos CBFEM de IDEA (Rev.\,3: UP\_S, extremo superior, BLT + BS).
+\section{Pendientes}\label{sec:pend}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item Decisiones I-3, I-4, I-5, I-6, I-7 y C-1b; diferencia de modelo M-1.
+\item Revisión independiente hecha (agente separado): los tres ejemplos coinciden. De ella salen las correcciones de esta revisión: par en G8, corte de nota 1, $f_k$ en X para la ec.~6.14 y $n$ de la TI en la G3.
+\end{itemize}
+\section{Registro de supuestos}\label{sec:sup}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule ID & Dato & Estado\\\midrule
+S-11 & Cordón en todo el perímetro del tubo, $h$ según criterio del 01/12/2026 (los cordones contra cartelas con recorte de 45° tienen menos largo efectivo) & a verificar con el plano\\
+S-12 & Electrodo E70 ($F_{EXX}=480$, $S_{ut}=482\MPa$) & a confirmar en la EPS\\
+S-13 & Metal base: pared del tubo y cartelas por CIDECT 3 (sección~\ref{sec:cidect}) y CBFEM de IDEA (Rev.\,3) & cerrado\\
+I-3 & Tabla 12, placa longitudinal: $f(n)=1{,}3(1+n)$ se acota a 1,0 (sin el tope, para $n=0$ daría 1,3) & a decidir\\
+I-4 & Cartela G8: no verifica como placa aislada; la placa combinada deja un par de hasta 20 kN·m que CIDECT 3 no cubre. CBFEM con cargas V19 o refuerzo & a decidir\\
+I-7 & Nota 1 de la tabla 3 (corte de pared lateral en X, $\theta<90^\circ$) aplicada al pie de la letra; con el criterio $\cos\theta>h_1/h_0$ no aplicaría & a decidir\\
+C-1b & Largo mínimo de cordón en tubos ranurados ($L\ge b$ efectivo) a fijar en el plano & a definir\\
+I-5 & Momentos en barras sumados con la ec.~6.9 extendida, conservador & a decidir\\
+I-6 & $f_{kn}=\phi_c F_{cr}$ (CIRSOC 301 E.1/E.3) en la pared lateral & a decidir\\
+M-1 & Cruce de diagonales Pratt: soldado en el STEP, sin conectar en RISA & a corregir en RISA\\
+S-14 & Espesor del tubo 50×50: 4,8 mm (STEP) contra 4,75 mm de las memorias anteriores & a confirmar con la compra\\\bottomrule\end{tabularx}\end{table}
+\end{document}

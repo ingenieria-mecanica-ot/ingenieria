@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}\DeclareUnicodeCharacter{2009}{\,}\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\usepackage[a4paper,margin=2.2cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs,tabularx,array}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}\usepgfplotslibrary{groupplots}\usepackage{caption}\usepackage{float}\usepackage{enumitem}\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}\usepackage{titlesec}\usepackage{graphicx}\usepackage{needspace}
+\definecolor{acero}{HTML}{5B6670}\definecolor{rueda}{HTML}{3D7FC4}\definecolor{motor}{HTML}{D9772B}\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}\definecolor{ok}{HTML}{2C7A4B}\definecolor{bad}{HTML}{B0372B}\definecolor{warn}{HTML}{9A6200}\definecolor{grua}{HTML}{E2A400}
+\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Memoria de cálculo — Verificación de nudos — Rev. 3}\rhead{\small F. Allegri}\cfoot{\small \thepage}
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\kN}{\,\mathrm{kN}}\newcommand{\mm}{\,\mathrm{mm}}\newcommand{\m}{\,\mathrm{m}}\newcommand{\MPa}{\,\mathrm{MPa}}\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+ resorte/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=3pt},thick,union}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{2.2cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]{\Huge\bfseries Memoria de cálculo}\\[6pt]
+{\LARGE Verificación de nudos}\\[4pt]{\large Puente de la cinta de arena — resistencia, pandeo y fatiga}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.4cm]
+\begin{tabular}{rl}
+Resistencia & IDEA StatiCa Connection (CBFEM), AISC 360-22 LRFD\\
+Fatiga & ISO 5049-1:1994, cláusula 7, método de tensiones nominales\\
+Cargas & RISA, modelo integrado, 7 posiciones del redler\\
+Nudos & 10 verificados; 3 pendientes\\
+Elaboró & Federico Allegri\\
+Revisión & 3 — 25 de noviembre de 2026\\
+\end{tabular}\vfill
+\begin{minipage}{0.88\linewidth}\small
+\textbf{Resultado de esta revisión.} Los 10 nudos verifican a resistencia: deformación plástica máxima 0,4\,\% (límite 5\,\%), soldaduras hasta 80,5\,\%, bulones pretensados hasta 79,5\,\% y factor de pandeo $\ge 46$ en los 7 nudos con chapas. A fatiga, con el ciclo de cada nudo físico, todo verifica con soldadura K4 salvo las cartelas de las diagonales Pratt del nudo 2 ($U=1{,}08$), que requieren K3 ($U=0{,}63$).
+
+\textbf{Cambio de la Rev.\,2:} la fatiga de nudos se calcula con el ciclo de cada nudo físico. La Rev.\,1 tomaba una envolvente entre los 16 nudos de cada tipo, que combinaba el máximo de un nudo con el mínimo de otro y no representaba un ciclo real.
+\end{minipage}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Objeto y alcance}
+Verificar los nudos del puente de la cinta de arena con las cargas del modelo integrado de RISA:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Resistencia y pandeo} con IDEA StatiCa Connection (método CBFEM), según AISC 360-22 LRFD.
+\item \textbf{Fatiga} según ISO 5049-1, cláusula 7, con el mismo criterio de la \emph{Memoria de fatiga del puente y del carro, Rev.\,1} (clase C, calidad de soldadura K4 por defecto y K3 donde haga falta).
+\end{itemize}
+\begin{table}[H]\centering\small\caption{Nudos de esta revisión.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Nudo & Descripción\\\midrule
+Nudo 1 & Nudo inferior tipo (16 nudos): cordón 120×120 continuo, columna, diagonales Pratt, transversal, diagonales de piso y vertical, con cartelas.\\
+Nudo 2 & Nudo superior tipo con la rueda del redler (16 nudos): riel HEB 120 continuo, columna, diagonales Pratt, transversal, diagonal vertical y diagonales horizontales.\\
+Extremo superior & Nudo superior del extremo del puente, sobre el riel HEB.\\
+UP\_S / UP\_I & Unión central del puente, superior (riel HEB) e inferior (cordón con lengüeta y llaves). Bulonada.\\
+BLT + BS, BSR & Uniones del puente con la testera (RHS 400×300), bulonadas.\\
+Cruces & Cruce Pratt–montante, cruces horizontales 50×50 y cruces verticales 80×80: tubos soldados directamente.\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Pendientes} (modelos de IDEA sin terminar): montante–HEB, extremo superior con refuerzo y punta en voladizo.
+
+\section{Criterios}
+\subsection{Resistencia (IDEA StatiCa, AISC 360-22 LRFD)}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Chapas: deformación plástica equivalente $\varepsilon_{pl}\le5\,\%$.
+\item Soldaduras: AISC 360-22 J2-4, electrodo E70xx, $\phi=0{,}75$.
+\item Bulones: M20 A490M pretensados, de deslizamiento crítico (AISC 360-22 J3.8).
+\item Pandeo: análisis lineal de estabilidad. Con factor crítico $\alpha_{cr}\ge15$ el pandeo local de las chapas no es relevante.
+\item Análisis con ``cargas en equilibrio''. En los nudos con rueda, la carga de la rueda entra por un puntal ficticio vertical (RU, R, RA, RB) soldado al ala superior del riel; ese puntal y su soldadura \textbf{no forman parte de la verificación}.
+\end{itemize}
+
+\subsection{Cargas}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Modelo integrado de RISA con el redler en 7 posiciones: IZQ, IZC, RCI, CEN, RCD, DEC y DER.
+\item Combinaciones de resistencia LC\,8 a 96, con fuerzas simultáneas de cada nudo (no envolventes).
+\item En cada nudo tipo se toman todos los nudos del modelo que comparten geometría (por ejemplo, 16 nudos para el nudo 1). De ellos se eligen los casos críticos: máximo y mínimo axial de cada barra y máximos momentos.
+\item Las cargas se transforman a la orientación del nudo de IDEA y se controla que cierren en equilibrio (\S\ref{sec:equil}).
+\end{itemize}
+
+\subsection{Fatiga (ISO 5049-1)}\label{sec:critfat}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Clase C. Cargas del caso I \textbf{sin mayorar}: la ISO 5049-1 es un método de tensiones admisibles; la seguridad está en el admisible ($\sigma_a=R_{p0,2}/1{,}5$, §5.3, y $\sigma_D\le160\MPa$ para Fe 360), y la fatiga se verifica con las fuerzas del caso I (§7.1). Las combinaciones de RISA llevan $\nu_I=1{,}5$ en todas las cargas, por eso se dividen por 1,5.
+\item \textbf{Ciclo de tensión de cada nudo físico:} $\sigma_{max}$ y $\sigma_{min}$ entre las 7 posiciones del redler y las 10 combinaciones del caso I (LC\,8 a 17) de ese nudo. Se informa el nudo más desfavorable del tipo. Como control se calculó también el ciclo que genera solo el paso del redler, combinación por combinación: da como mucho 5\,\% menos.
+\item \textbf{Tensión nominal}, como pide la norma:
+ \begin{itemize}[itemsep=0pt]
+ \item Soldadura longitudinal del tubo ranurado sobre la cartela: $\tau=N/\sum a\,L$ (las 4 líneas de filete). Curva de corte en soldaduras, tabla 24.
+ \item Cartela en el extremo del tubo: $\sigma=N/(b_w\,t)$, con el ancho de Whitmore $b_w=b+2L\tan30^\circ$, limitado al ancho de la chapa. Por analogía con el caso 441 (K4, piezas soldadas paralelas al esfuerzo que terminan en ángulo recto); con extremos achaflanados y calidad especial, K3.
+ \item Soldadura de extremo de un tubo sobre otro tubo o chapa: $\sigma_\perp=N/\sum a\,L$. Caso K4 o K3.
+ \end{itemize}
+\item Las barras (cuerpo y extremo del tubo) y el riel y el cordón en los nudos ya están verificados en la memoria de fatiga de barras.
+\item Bulones pretensados: no requieren verificación a fatiga (§7.3).
+\end{itemize}
+Las tensiones del análisis de fatiga de IDEA (\emph{Weld sections}) se usaron como control en el nudo 1 (\S\ref{sec:larguero}).
+
+\section{Resumen de resultados de resistencia}
+\begin{table}[H]\centering\small\caption{Resultados de IDEA StatiCa. Soldaduras sin el puntal ficticio de la rueda. $\alpha_{cr}$: factor crítico de pandeo.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Nudo & Casos & $\varepsilon_{pl}$ [\%] & Soldad. [\%] & Bulones [\%] & $\alpha_{cr}$ & Deseq. [kN]\\\midrule
+Nudo 1 — inferior (tipo N14) & 16 & 0,3 & 58,7 & — & 58,8 & —\\
+Nudo 2 — superior con rueda (tipo N39) & 26 & 0,4 & 75,5\textsuperscript{(d)} & — & 51,6 & 12,3\\
+Extremo superior & 12 & 0,0 & 67,7 & — & 81,0 & 13,8\\
+Unión central superior (UP\_S) & 20 & 0,2 & 75,2 & 79,5 & 47,8 & 10,9\\
+Unión central inferior (UP\_I) & 17 & 0,1 & 77,9 & 44,1 & 89,4 & —\\
+Testera: BLT + BS & 16 & 0,4 & 76,2 & 73,0 & 67,9 & 0,9\\
+Testera: BSR & 5 & 0,4 & 80,5 & 30,5 & 46,1 & —\\
+Cruce Pratt–montante & 9 & 0,0 & 66,3 & — & no calculado & 0,6\\
+Cruces horizontales 50×50 & 6 & 0,0 & 57,6 & — & no calculado & 0,1\\
+Cruces verticales 80×80 & 5 & 0,0 & 28,6 & — & no calculado & 1,1\\
+\bottomrule\end{tabular}\end{table}
+Nudo 2: corrida corregida, ver \S\ref{sec:n2}.
+
+\section{Detalle por nudo}
+\subsection{Nudo 1 — inferior}
+Cordón SHS 120×120×6,3; columna, diagonales de piso y vertical SHS 50×50×5,0; diagonales Pratt y transversal SHS 80×80×6,3. Cartelas GUSS1 a GUSS5 de 6,4 mm. Soldadura más cargada: GUSS1–DIzq (garganta 6 mm, 74 mm), 58,7\,\%. $\alpha_{cr}=58{,}8$.
+
+\subsection{Nudo 2 — superior con rueda}\label{sec:n2}
+Riel HEB 120; columna, diagonal vertical y diagonales horizontales SHS 50×50×5,0; diagonales Pratt (a 43,6°) y transversal SHS 80×80×6,3. Chapa SP1 de 6,4 mm entre alas, rigidizador STIFF1 y cartelas GUSS1 a GUSS5 de 6,4 mm, en F-24.
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Deformación plástica máxima 0,4\,\% (GUSS3 y GUSS4). Soldadura real más cargada: ala inferior del riel con SP1, 75,5\,\%. El puntal ficticio RU llega a 75,8\,\% (no se considera).
+\item Soldadura de la columna con el ala inferior del riel: garganta 4,0 mm, sin error de detalle, 52,7\,\%.
+\item Pandeo: $\alpha_{cr}=51{,}6$.
+\item Las diagonales horizontales DT1 y DT2 tienen los nombres cruzados respecto del modelo de RISA; el Excel de cargas lo corrige.
+\end{itemize}
+
+\subsection{Extremo superior}
+Riel HEB 120; columna, diagonal Pratt, transversal y diagonal vertical SHS 80×80×6,3; diagonal horizontal SHS 50×50×5,0. Soldadura real más cargada: columna con el ala inferior del riel, 67,7\,\%. El puntal ficticio R llega a 81,8\,\%. $\alpha_{cr}=81{,}0$.
+
+\subsection{Unión central superior (UP\_S) e inferior (UP\_I)}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{UP\_S:} soldadura más cargada SP1–CB, 75,2\,\%; bulones pretensados 79,5\,\%; $\alpha_{cr}=47{,}8$. El puntal ficticio RA llega a 80,1\,\%.
+\item \textbf{UP\_I:} soldadura más cargada SP1–CB, 77,9\,\%; bulones pretensados 44,1\,\%; $\alpha_{cr}=89{,}4$.
+\item La rigidez de la unión y el deslizamiento de los bulones del riel se tratan en la \emph{Memoria de rigidez de la unión central, Rev.\,1}.
+\end{itemize}
+
+\subsection{Uniones con la testera (BLT + BS y BSR)}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{BLT + BS:} soldadura más cargada SP2–larguero, 76,2\,\%; bulones pretensados 73,0\,\%; $\alpha_{cr}=67{,}9$.
+\item \textbf{BSR:} soldadura más cargada PG–R, 80,5\,\%; bulones pretensados 30,5\,\%; $\alpha_{cr}=46{,}1$.
+\end{itemize}
+
+\subsection{Cruces}
+Tubos soldados directamente, sin chapas: el pandeo de chapa no aplica. Soldaduras en todo el perímetro (en el cruce Pratt–montante, la versión soldada solo en las caras planas no verificaba).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Cruce Pratt–montante: 66,3\,\%.
+\item Cruces horizontales 50×50: 57,6\,\%.
+\item Cruces verticales 80×80: 28,6\,\%.
+\end{itemize}
+
+\subsection{Equilibrio de las cargas}\label{sec:equil}
+Las fuerzas desbalanceadas que informa IDEA son menores que 1,1 kN en los cruces y en BLT + BS. En el nudo 2, el extremo superior y UP\_S llegan a 10–14 kN, con momentos de hasta 4,7 kN\,m. En RISA esos nudos cierran exactos (se verificó caso por caso, con el puntal de rueda), así que la diferencia viene de la geometría de IDEA. Corregir el ángulo de las diagonales Pratt del nudo 2 (46,4° a 43,6°) no cambió el desequilibrio, así que la diferencia está en otro detalle de la geometría o de los ejes locales. Representa menos del 10\,\% de las fuerzas principales y la absorbe la barra de apoyo; no cambia las conclusiones, pero conviene revisar los ángulos de las barras horizontales en esos modelos.
+
+\section{Fatiga de los nudos}
+\subsection{Resultados}
+\begin{table}[H]\centering\scriptsize\caption{Detalles con $U\ge0{,}45$ (K4). Ciclo del nudo físico más desfavorable del tipo. Tensiones nominales en MPa, sin mayorar. Última columna: envolvente entre nudos de la Rev.\,1, solo como referencia.}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llllrrrrrr@{}}\toprule
+Nudo & Barra & Detalle & Nudo RISA & $\sigma_{dom}$ & $\sigma_{otro}$ & $\kappa$ & $U$ (K4) & $U$ (K3) & Rev.\,1\\\midrule
+Nudo 2 & DD & Cartela GUSS3, extremo del tubo & N38 & 42,1 & -9,6 & -0,23 & \textcolor{bad}{1,08} & 0,63 & 2,24\\
+Nudo 2 & DI & Cartela GUSS4, extremo del tubo & N42 & 42,8 & -8,5 & -0,20 & \textcolor{bad}{1,07} & 0,63 & 2,51\\
+Cruce Pratt–montante & Montante & Soldadura de extremo sobre P & N9 & -41,0 & 3,6 & -0,09 & \textcolor{warn}{0,94} & 0,55 & 0,95\\
+Nudo 1 & DIzq & Cartela GUSS1, extremo del tubo & N22 & 38,5 & -1,6 & -0,04 & 0,86 & 0,50 & 2,04\\
+Nudo 1 & DDer & Cartela GUSS2, extremo del tubo & N11 & 33,5 & -6,8 & -0,20 & 0,84 & 0,49 & 1,97\\
+Unión central inf. & LA & Cartela SP2, extremo del tubo & N529 & 58,4 & 25,0 & 0,43 & 0,75 & 0,51 & 0,75\\
+Unión central inf. & DPB & Cartela GUSS2, extremo del tubo & N529 & 28,8 & -4,9 & -0,17 & 0,71 & 0,41 & 0,71\\
+Unión central inf. & DPA & Cartela GUSS1, extremo del tubo & N529 & 27,9 & -5,6 & -0,20 & 0,70 & 0,41 & 0,70\\
+Unión central sup. & DPB & Cartela GUSS2, extremo del tubo & N531 & -18,8 & 14,3 & -0,76 & 0,64 & 0,38 & 0,64\\
+Unión central sup. & DPA & Cartela GUSS1, extremo del tubo & N531 & -17,7 & 15,2 & -0,86 & 0,64 & 0,38 & 0,64\\
+Cruce Pratt–montante & P1 & Soldadura de extremo sobre P & N48 & -39,3 & -12,2 & 0,31 & 0,60 & 0,39 & 1,04\\
+Cruce Pratt–montante & P2 & Soldadura de extremo sobre P & N48 & -39,0 & -12,0 & 0,31 & 0,60 & 0,39 & 1,03\\
+BLT + BS & D & Cartela GUSS1, extremo del tubo & N17 & -39,1 & -12,2 & 0,31 & 0,59 & 0,39 & 0,59\\
+Unión central sup. & DBA & Cartela GUSS3, extremo del tubo & N530 & -34,8 & -10,2 & 0,29 & 0,54 & 0,35 & 0,55\\
+Nudo 2 & DT1 & Cartela GUSS1, extremo del tubo & N380 & -26,9 & -2,8 & 0,10 & 0,52 & 0,32 & 0,88\\
+Cruces horizontales & D1 & Soldadura de extremo sobre C & N175x & 38,1 & 14,9 & 0,39 & 0,52 & 0,35 & 1,29\\
+Cruces horizontales & D2 & Soldadura de extremo sobre C & N175x & 38,1 & 14,9 & 0,39 & 0,52 & 0,35 & 1,29\\
+Nudo 2 & DT2 & Cartela GUSS2, extremo del tubo & N41 & -31,8 & -9,4 & 0,30 & 0,50 & 0,32 & 0,95\\
+Unión central sup. & DBB & Cartela GUSS4, extremo del tubo & N530 & -32,6 & -10,3 & 0,32 & 0,49 & 0,32 & 0,53\\
+Unión central inf. & DBA & Cartela GUSS3, extremo del tubo & N528 & 35,0 & 13,7 & 0,39 & 0,47 & 0,32 & 0,48\\
+BSR & R & Cartela PG, extremo del tubo & N3 & -34,1 & -12,8 & 0,38 & 0,47 & 0,32 & 0,57\\
+\bottomrule\end{tabular}}\end{table}
+En las soldaduras a corte la curva de la tabla 24 no depende de la calidad K. La lista completa, con los dos criterios, está en el Excel anexo.
+
+\subsection{Lectura y recomendaciones}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Cartelas de las diagonales Pratt del nudo 2} (GUSS3 y GUSS4, 6,4 mm): $U=1{,}07$–$1{,}08$ con K4. En cada nudo la diagonal trabaja casi siempre del mismo signo ($\kappa\approx-0{,}2$): no alterna, como suponía la envolvente de la Rev.\,1. \textbf{Recomendación:} soldadura K3 con extremos de cartela achaflanados ($U=0{,}63$). No hace falta aumentar el espesor.
+\item \textbf{Nudo 1, cartelas de las diagonales Pratt:} $U=0{,}86$ con K4. Verifican.
+\item \textbf{Cruce Pratt–montante:} soldadura del montante, $U=0{,}94$ con K4. Verifica, con poco margen.
+\item \textbf{Cruces horizontales} y el resto de las cartelas y soldaduras: $U\le0{,}75$ con K4.
+\item Las soldaduras a corte de las diagonales en las cartelas verifican holgadas.
+\end{enumerate}
+
+\subsection{Cara del cordón en el nudo 1}\label{sec:larguero}
+El análisis de fatiga de IDEA del nudo 1 (caso LE17) da, en la pared del cordón junto a la soldadura de la columna y de la transversal, tensiones de 69 y 82 MPa: casi el doble de la tensión nominal del cordón (39 MPa en ese caso). Es la flexión local de la pared del tubo de 120 mm por las barras soldadas encima. El cordón está siempre traccionado ($\kappa=0{,}43$ en el nudo más desfavorable, N13).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Con la tensión nominal del cordón (criterio de la norma, caso 447): $U=0{,}70$ con K4.
+\item Con las tensiones locales de IDEA llevadas al ciclo de N13: $U=1{,}23$–$1{,}46$ con K4 y $0{,}84$–$1{,}00$ con K3.
+\item \textbf{Recomendación:} K3 en las soldaduras de la columna y de la transversal sobre el cordón. Así queda cubierta también la lectura local.
+\end{itemize}
+
+\section{Pendientes}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item Nudos montante–HEB, extremo superior con refuerzo y punta en voladizo.
+\item Nudo 2: especificar K3 en las cartelas GUSS3 y GUSS4.
+\item Revisar la geometría de los modelos con desequilibrios de 10–14 kN.
+\item Tubos 50×50: en IDEA figuran con 5,0 mm; el espesor real es 4,75 mm.
+\end{enumerate}
+\end{document}

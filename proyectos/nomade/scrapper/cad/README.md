@@ -6,7 +6,7 @@
 
 - Comprimido con `xz` (19,8 MB → 2,6 MB). SHA-256 del `.STEP` sin comprimir: `185f7c64d11bf364031155ad1ea8c7236c5afafe4bd869a34eaaf4d661fbccbc`.
 - Es la geometría de referencia para medir (normas §4.5). Excepción a normas §14.1, igual que los datos de RISA (D-31).
-- Si el responsable exporta un STEP más nuevo, se reemplaza y se anota la fecha acá.
+- El 9 dic el responsable mandó dos veces el archivo: los dos son idénticos (mismo SHA-256) y los dos están exportados el 7 dic. Si exporta uno más nuevo, se reemplaza y se anota la fecha acá.
 
 ```python
 import lzma, shutil

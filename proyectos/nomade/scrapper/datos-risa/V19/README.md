@@ -42,7 +42,16 @@ En Windows se abren con 7-Zip.
 - **Axil:** en RISA-3D la compresión es positiva y la tracción negativa; la tensión axil sigue el mismo signo (ayuda oficial de RISA-3D, «Members – Results»). Control físico: el larguero inferior en el centro de la luz tiene que dar tracción.
 - **Análisis:** con P-Delta y sin barras solo-tracción (D-32). No se superponen combinaciones.
 - **Combinaciones resueltas:** 8 a 96. 8–17 caso I (ν = 1,5), 18–53 caso II (1,33), 54–68 caso III (1,2), 69–93 vuelco, 94–96 servicio sin mayorar (S1, S3, S4).
-- **Liberaciones de extremo:** el reporte no las exporta. Los apoyos de la cinta son 2 fijos (barras M306 y M308) y 20 deslizantes.
+- **Liberaciones de extremo:** el reporte no las exporta; están en el modelo, `modelo/Scrapper_V19_Integrado_IZQUIERDA-CENTRO.r3d.xz` (bajado del Drive el 9 dic; archivo del 30 nov; es texto). Leídas del bloque `MEMBERS_MAIN_DATA`, campo 13. De 649 barras, 44 tienen liberaciones, todas en el extremo J:
+
+| Barras | Qué son | Código | Liberado en J (lectura de los bits, A CONFIRMAR) |
+|---|---|---|---|
+| M267, M270, M273, M276, M282 a M304 (pares), M646 a M649 (20) | Postes 80×80 de los apoyos deslizantes de la cinta | 2176 | Una traslación (y local) y un giro (z local) |
+| M611 a M618, M621 a M628, M650 a M653 (20) | Salientes 50×50 de esos apoyos | 1280 | Una traslación (z local) y un giro (y local) |
+| M508, M509 | Vínculos de rueda del carro (barra redonda de 40) | 3584 | Los tres giros |
+| M510, M511 | Vínculos de rueda del carro (barra redonda de 40) | 3712 | Una traslación (y local) y los tres giros |
+
+  Los postes de los 2 apoyos fijos de la cinta (M306 y M308) no tienen liberaciones. El resto de las barras tiene los dos extremos rígidos. Qué bit corresponde a qué grado de libertad es una lectura propia del formato: confirmar en RISA (planilla Members, solapa Advanced).
 - **Posiciones:** IZQUIERDA, IZQUIERDA-CENTRO, RUEDA DER – CENTRO IZQUIERDO, CENTRADO, RUEDA IZQ – CENTRO DERECHO, DERECHA-CENTRO, DERECHA (D-33).
 - **Numeración:** la cantidad de nudos cambia entre corridas (531 o 533): los nudos se cruzan por coordenadas, no por número.
 - Lectores ya escritos: `../../memorias/_cargas-v19/` (`v19_parse.py`, `v19_sec.py`). RISA deja vacíos la combinación y la barra en las secciones 2 a 5 de cada barra: se completan con la fila anterior.

@@ -1,0 +1,329 @@
+% =====================================================================
+%  MEMORIA — Junta del cordón según Shigley
+%  Formato: plantilla estándar del proyecto (memoria de testeras Rev. 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{acero}{HTML}{5B6670}
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{ok}{HTML}{2C7A4B}
+\definecolor{bad}{HTML}{B0372B}
+\definecolor{warn}{HTML}{9A6200}
+\definecolor{grua}{HTML}{E2A400}
+\definecolor{nueva}{HTML}{D85A30}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\Titulo}{Unión central — junta del cordón inferior EI/HI}
+\newcommand{\Subtitulo}{Lengüeta ½″ + horquilla 2 × ¼″, 8 bulones ISO 7412 M20 10.9 — ISO 5049-1, CIRSOC 301-18, AISC 360-22 y Shigley}
+\newcommand{\TituloCorto}{Junta del cordón EI/HI}
+\newcommand{\Rev}{5}
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Memoria de cálculo — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok}}
+
+\usepackage{graphicx}\graphicspath{{fig/}}
+\newcommand{\Nm}{\,\mathrm{N\cdot m}}
+\newcommand{\U}[1]{\textbf{#1\,\%}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries Memoria de cálculo}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.5cm]
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule
+Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento, bulón y plano más cargado & §6.3.1, tablas 12–13 & 42\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional del bulón & §6.3.2, tabla 15 & 2\,\% & \cumple\\
+ISO 5049-1 & Chapas, sección neta (EI y HI) & §5.3 & 80\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 34\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón (rosca incluida) & J.3.6 & 21\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 1\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento / desgarro & J.3.10 & 51\,\% & \cumple\\
+CIRSOC 301 & Tracción en la chapa (fluencia y rotura) & J.4.1 & 69\,\% & \cumple\\
+CIRSOC 301 & Bloque de corte & J.4.3 & 59\,\% & \cumple\\
+AISC 360-22 & Deslizamiento con $k_{sc}$ & J3.9, J3.10 & 34\,\% & \cumple\\
+AISC 360-22 & Corte del bulón & J3.7 & 19\,\% & \cumple\\
+AISC 360-22 & Aplastamiento / desgarro & J3.11 & 51\,\% & \cumple\\
+FEM (reparto) & ISO 5049-1: deslizamiento, fuerzas del modelo sólido & §6.3.1 & 58\,\% & \cumple\\
+FEM (reparto) & CIRSOC 301: deslizamiento con $k_{sc}$ & J.3.8 & 44\,\% & \cumple\\
+FEM (reparto) & CIRSOC 301: aplastamiento ($L_c$ mín.) & J.3.10 & 69\,\% & \cumple\\
+CIRSOC 301 & Separación mínima $s\ge3d=60$ (filas 56, columnas 55) & J.3.3 & — & \nocumple\\
+AISC 360-22 & Separación mínima $s\ge2\tfrac23d=53{,}3$; libre $\ge d$ (33) & J3.4 & — & \cumple\\
+Shigley & Fluencia del bulón $n_p$ / separación $n_0$ & 8-28, 8-30 & 1{,}33 / 144 & \cumple\\
+Shigley & Deslizamiento ($\mu=0{,}30$) / fatiga $n_f$ & 8-25, 8-38 & 3{,}17 / 144 & \cumple\\
+\bottomrule\end{tabularx}\\[0.4cm]
+\normalsize
+\begin{tabular}{rl}
+Criterios & \emph{Criterios de verificación de uniones abulonadas}, Rev.\,0 (07/12/2026)\\
+Geometría & STEP 10.03 del 07/12/2026 (medida con OpenCascade/gmsh)\\
+Bulonería & ISO 7412 M20×60 10.9 + ISO 7414 + 2 × ISO 7416\\
+Cargas & RISA V19, 14 corridas (7 pos. × CP 27,5/40), M639 / M637, 1708 estados (LC 8–68)\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — 8 de diciembre de 2026\\
+\end{tabular}
+\vfill
+\begin{minipage}{0.94\linewidth}\small
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}).
+\textbf{Rev.\,5:} cargas del modelo RISA V19 (Drive › 03 - Datos RISA: 7 posiciones × contrapeso 27,5 y 40 kN); antes, Batch de 7 posiciones con contrapeso de 45 kN. \textbf{Rev.\,4:} se agrega el control con el reparto del modelo sólido (bulón más cargado: deslizamiento ISO 58\,\%). \textbf{Rev.\,3:} (1) geometría medida en el STEP: agujeros Ø22, columnas a 55 mm, juego de 0,95 mm por lado, esquinas R12,7, bulón ISO 7412 (antes DIN 6914 y separación supuesta de 60 mm); (2) verificación en el orden ISO 5049-1 → CIRSOC 301 → AISC 360 → Shigley, con los criterios del documento de criterios Rev.\,0; (3) $\mu=0{,}30$ (superficie clase A); (4) figuras con normas de dibujo IRAM. \textbf{Hallazgo:} la separación entre bulones (55 y 56 mm) es menor que $3d=60$ mm que exige CIRSOC 301 J.3.3; cumple AISC 360-22 J3.4.
+\end{minipage}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Objeto}
+Verificar los 8 bulones M20 10.9 y las chapas de la junta del cordón inferior de la unión central (lengüeta EI ½″ entre las dos chapas HI ¼″ de la horquilla), en los dos reticulados ($x=\pm750$). Los factores y su origen están en el documento de criterios Rev.\,0; acá se aplican.
+
+\section{Geometría (STEP)}
+\begin{figure}[H]\centering\includegraphics[width=0.86\linewidth]{f_elev.pdf}
+\caption{Junta del cordón vista desde las tuercas ($-x$), escala 1:4. EI detrás (líneas ocultas), HI delante; se omiten diagonales y cartelas. Cotas en mm.}\label{fig:elev}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{f_corte.pdf}
+\caption{Corte A–A por la fila 2 ($y=-947$), escala 1:2. Bulón, tuerca y arandelas no se cortan (IRAM 4507). Juego EI–HI 0,95 mm por lado.}\label{fig:corte}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{f_detB.pdf}
+\caption{Detalle B, escala 1:1: paquete apretado, planos de corte y conos de presión (Shigley fig.~8-15). El agarre 33,4 supone el juego cerrado por el apriete (§\ref{sec:gap}).}\label{fig:det}\end{figure}
+
+\begin{table}[H]\centering\small\caption{Datos de entrada medidos en el STEP.}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}Xp{3.8cm}@{}}\toprule
+Dato & Valor & Fuente\\\midrule
+Lengüeta EI / horquilla HI & 12,7 mm / 2 × 6,35 mm, F-24 & STEP; criterios §3\\
+Ancho de las chapas & 230 mm & STEP\\
+Agujeros & Ø22 normales (8 por chapa) & STEP (ajuste de circunferencias)\\
+Filas / columnas & $v=\pm28,\pm84$ (paso 56) / $u=\pm27{,}5$ (paso 55) & STEP\\
+Centroide del grupo & $y=-975$ (eje del cordón), $z=-11{,}5$ (11,5 mm hacia la mitad E) & STEP\\
+Distancias al borde & filas al canto 31; columna a extremo de EI 35, de HI 32 & STEP\\
+Juego EI–HI & 0,95 mm por lado & STEP\\
+Agarre (juego cerrado) & $l=6{,}35+12{,}7+6{,}35+2\cdot4=33{,}4\mm$ & STEP\\
+Bulón & $L=60$, $k=12{,}5$, cara de apoyo Ø34, $b=31$ (rosca) & STEP; $b$: fuente secundaria\\
+Tuerca / arandela & $m=18$ / $h=4$, Ø21/40 & STEP\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Cargas}
+Se cortan las barras del cordón que cruzan el plano de la junta (M639 en $x=+750$, M637 en $x=-750$) y se toma la acción de la mitad B sobre la A, trasladada al centroide del grupo (documento de criterios, sección 4.3): $\vec r=(11{,}5;0;0)\mm$. Son 1708 estados: 7 posiciones × 2 reticulados × 61 combinaciones (LC 8–68).
+
+El estado que gobierna casi todas las verificaciones es \textbf{CEN, $x=+750$, LC\,8} (caso I, $\nu=1{,}5$). Cargas del caso ($\div\nu$) en el centroide:
+\begin{gather*}
+F_u=211{,}7\kN,\quad F_v=10{,}48\kN,\quad F_n=1{,}48\kN,\\
+M_u=-0{,}032,\quad M_v=-0{,}052,\quad M_n=0{,}487\kN\cdot\m .
+\end{gather*}
+El cordón está siempre traccionado; la junta trabaja casi sólo con $F_u$. Las componentes fuera del plano son chicas.
+
+\begin{figure}[H]\centering\includegraphics[width=0.66\linewidth]{f_grupo.pdf}
+\caption{Corte primario $F'$ y secundario $F''$ (ampliado ×10) por bulón, estado CEN $+750$ LC\,8, cargas del caso. Escala 1:2 (estilo Shigley fig.~8-29).}\end{figure}
+
+\section{Verificación según ISO 5049-1 (rige)}
+\subsection{Deslizamiento (§6.3.1)}
+Precarga $F=0{,}7\cdot900\cdot245=154{,}3\kN$; un plano de rozamiento por cara ($n=1$), dos planos por bulón.
+\begin{equation*}
+T_a=\frac{(F-N)\,\mu\,n}{\nu_T}=\frac{(154{,}3-0{,}50)\cdot0{,}30\cdot1}{1{,}4}=\resultado{32{,}97\kN}\quad(\text{caso I})
+\end{equation*}
+Bulón más cargado, por plano: $T=13{,}80\kN$ (RCI40, $+750$, LC\,11).
+\begin{equation*} U=\frac{T}{T_a}=\frac{13{,}80}{32{,}97}=\resultado{42\,\%}\quad\cumple\end{equation*}
+
+\subsection{Tracción adicional del bulón (§6.3.2)}
+$l_g/d=33{,}4/20=1{,}67\Rightarrow\Phi=0{,}393$ (tabla 15, interpolado).
+\begin{gather*}
+N_a=\frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\Phi}=\frac{0{,}12\cdot900\cdot245}{1{,}5\cdot0{,}393}=44{,}9\kN\ (\text{caso I});\\
+U=\frac{N}{N_a}=\frac{1{,}36}{56{,}1}=\resultado{2\,\%}\ (\text{caso III})\quad\cumple
+\end{gather*}
+
+\subsection{Chapas: sección neta en la primera columna (§5.3)}
+La sección por la columna de bulones más cercana a la junta lleva toda la carga. Lengüeta ($t=12{,}7$):
+\begin{equation*}
+A_n=(230-4\cdot22)\cdot12{,}7=1803\mm^2,\qquad W_n=\frac{I_n}{115}=73{,}5\cdot10^3\mm^3
+\end{equation*}
+\begin{equation*}
+I_n=\frac{12{,}7\cdot230^3}{12}-\sum\left(\frac{12{,}7\cdot22^3}{12}+12{,}7\cdot22\,v_i^2\right)=8{,}45\cdot10^6\mm^4
+\end{equation*}
+\begin{equation*}
+\sigma=\frac{F_u}{A_n}+\frac{M_n}{W_n}=\frac{211655}{1803}+\frac{487133}{73484}=124{,}0\MPa,\qquad
+\tau=1{,}5\frac{F_v}{A_n}=8{,}71\MPa
+\end{equation*}
+\begin{equation*}
+\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}=124{,}9\MPa\ \le\ \sigma_a=\frac{235}{1{,}5}=156{,}7\MPa\quad\Rightarrow\quad U=\resultado{80\,\%}\quad\cumple
+\end{equation*}
+Cada HI ($t=6{,}35$) lleva la mitad con la mitad del espesor: misma tensión.
+
+\section{Verificación según CIRSOC 301-2018 (LRFD)}
+Combinaciones de RISA como cargas mayoradas (interpretación I-1).
+\subsection{Reglas geométricas}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Separación mínima (J.3.3):} $s\ge3d=60\mm$. Filas a 56 mm y columnas a 55 mm: \nocumple. Es una regla geométrica; las resistencias de aplastamiento y bloque de corte (que ya tienen en cuenta la separación real) verifican con margen. AISC 360-22 J3.4 admite $2\tfrac23d=53{,}3\mm$ con distancia libre $\ge d$ (33 mm): cumple. \textbf{Las chapas ya están cortadas: queda a decisión (pendiente P-1).}
+\item \textbf{Distancia mínima al borde (J.3.4):} 31, 32 y 35 mm $\ge26\mm$ (bordes cortados térmicamente, interpretación I-2) \cumple. Si se tomaran como cizallados (34 mm): 31 y 32 no cumplirían.
+\item \textbf{Distancia máxima (J.3.5):} 35 mm $\le12\cdot6{,}35=76\mm$ \cumple.
+\end{itemize}
+
+\subsection{Deslizamiento (J.3.8 y J.3.9)}
+\begin{equation*}
+\phi R_{str}=\phi\,\mu\,D_u\,h_f\,T_b\,N_s=1{,}0\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot178\cdot2=120{,}7\kN,\qquad k_{sc}=1-\frac{T_u}{D_u\,T_b}
+\end{equation*}
+Bulón más cargado: $V_u=41{,}4\kN$, $T_u\approx0{,}76\kN$ (RCI40, $+750$, LC\,11):
+$U=\resultado{34\,\%}$ \cumple.
+
+\subsection{Corte, tracción y combinada del bulón (J.3.6, J.3.7)}
+La salida de rosca puede llegar al plano de corte más cercano a la tuerca (interpretación I-3): se toma rosca incluida, $F_{nv}=414\MPa$.
+\begin{equation*}
+\phi R_n=0{,}75\cdot414\cdot314{,}2\cdot2=195{,}1\kN\quad\Rightarrow\quad U=\frac{41{,}4}{195{,}1}=\resultado{21\,\%}\quad\cumple
+\end{equation*}
+Tracción con $F'_{nt}=1012-2{,}5f_v\le778\MPa$: $U=\resultado{1\,\%}$ \cumple (la tracción es casi nula).
+
+\subsection{Aplastamiento y desgarro (J.3.10)}
+Para cada bulón y estado se busca, en la dirección de su fuerza, la distancia libre $L_c$ al borde ($-d_h/2$) o al agujero siguiente ($-d_h$), en EI (fuerza $\vec F_i$) y en cada HI (fuerza $-\vec F_i/2$). Caso crítico, bulón de la columna del extremo de HI ($L_c=32-11=21\mm$, $F_u=340\MPa$):
+\begin{gather*}
+R_n=\min(1{,}2\cdot21\cdot6{,}35\cdot340;\ 2{,}4\cdot20\cdot6{,}35\cdot340)=54{,}4\kN,\quad \phi R_n=40{,}8\kN;\\
+U=\frac{V_u/2}{\phi R_n}=\resultado{51\,\%}\quad\cumple
+\end{gather*}
+En EI ($L_c=35-11=24$): $\phi R_n=0{,}75\cdot124{,}4=93{,}3\kN$ por bulón.
+
+\subsection{Chapas: tracción y bloque de corte (J.4.1, J.4.3)}
+Tracción máxima del cordón $N_u=319{,}1\kN$ (RCD40, LC\,8).
+\begin{equation*}
+\text{EI: }\ \phi R_n=\min(0{,}9\cdot235\cdot2921;\ 0{,}75\cdot340\cdot1803)=459{,}9\kN\ \Rightarrow\ U=\resultado{69\,\%}\quad\cumple
+\end{equation*}
+($A_e=A_n=1803\mm^2\le0{,}85A_g$). Las dos HI suman la misma área.
+Bloque de corte hacia el extremo de la chapa (dos líneas de corte por las filas extremas, tracción entre ellas, $U_{bs}=1$):
+\begin{equation*}
+\phi R_n=0{,}75\left[0{,}6F_uA_{nv}+F_uA_{nt}\right]\le0{,}75\left[0{,}6F_yA_{gv}+F_uA_{nt}\right]
+\end{equation*}
+\begin{equation*}
+\text{EI}\ 551{,}8\kN,\ \ 2\,\text{HI}\ 540{,}2\kN\ \Rightarrow\ U=\resultado{59\,\%}\quad\cumple
+\end{equation*}
+
+\section{Verificación según AISC 360-22 (referencia)}
+Mismos estados y método; cambian $T_b=179\kN$ ($\phi R_n=121{,}4\kN$ al deslizamiento) y $F_{nv}=470\MPa$ ($\phi R_n=221{,}5\kN$ al corte). Deslizamiento 34\,\%, corte 19\,\%, aplastamiento 51\,\%: \cumple. La separación de 55 y 56 mm cumple J3.4 ($\ge53{,}3$).
+
+\section{Control con Shigley}
+\begin{gather*}
+k_b=\frac{A_dA_tE}{A_dl_t+A_tl_d}=\frac{314{,}2\cdot245\cdot207\,000}{314{,}2\cdot4{,}4+245\cdot29}=\resultado{1{,}88\ \mathrm{GN/m}},\\
+k_m=\resultado{6{,}70\ \mathrm{GN/m}}\ (\text{ec. 8-20, }D=34,\ \alpha=30^\circ)
+\end{gather*}
+\begin{equation*}
+C=\frac{k_b}{k_b+k_m}=\resultado{0{,}219},\qquad F_i=0{,}75\,A_tS_p=0{,}75\cdot245\cdot830=\resultado{152{,}5\kN}
+\end{equation*}
+Factores (cargas del caso): fluencia $n_p=1{,}33$, separación $n_0=144$, deslizamiento $n=3{,}17$ con $\mu=0{,}30$ y pérdida $(1-C)P$, fatiga (Goodman) $n_f=144$ (rango de $P$ casi nulo). \cumple. Shigley y la ISO coinciden: la junta trabaja a rozamiento con margen; lo que más se acerca al límite es la chapa a tracción.
+
+\subsection{Cierre del juego de 0,95 mm}\label{sec:gap}
+Al apretar, cada HI se flexa hacia la lengüeta. Como voladizo desde el extremo del cordón LI-H ($z=79$) hasta el centroide ($L=90{,}5\mm$, $I=230\cdot6{,}35^3/12=4908\mm^4$):
+\begin{equation*}
+F=\frac{3EI\delta}{L^3}=\frac{3\cdot207\,000\cdot4908\cdot0{,}95}{90{,}5^3}=3{,}9\kN\ \text{por chapa}\ \Rightarrow\ \text{pérdida de apriete}\ 0{,}64\,\%
+\end{equation*}
+Despreciable: el juego se cierra con el apriete y el agarre efectivo es 33,4 mm.
+
+\section{Control con el reparto del modelo sólido (Rev.\,4)}
+El reparto lineal del grupo rígido supone chapas rígidas. El modelo sólido de la unión central (memoria de la llave ES/HS, sección de reparto) da la fuerza de cada interfaz con la flexibilidad real de las chapas y con la parte del corte que toman las otras llaves. Por ese camino, EI/HI toma toda la tracción del cordón y el 19\,\% de su corte vertical, pero los bulones de la columna más cercana a la junta reciben más que el promedio: corte máximo por plano $28{,}6\kN$ (combinación) frente a $20{,}7\kN$ con el grupo rígido.
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item ISO 5049-1, deslizamiento: $U=\resultado{58\,\%}$ (RCD40, +750, LC\,8, caso I). \cumple
+\item CIRSOC 301, deslizamiento con $k_{sc}$: $U=\resultado{44\,\%}$; aplastamiento con el $L_c$ más chico ($21\mm$, $2\times6{,}35$): $U=\resultado{69\,\%}$. \cumple
+\end{itemize}
+Los valores que se adoptan son los mayores de los dos métodos (tabla resumen).
+
+\section{Resumen}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule
+Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento, bulón y plano más cargado & §6.3.1, tablas 12–13 & 42\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional del bulón & §6.3.2, tabla 15 & 2\,\% & \cumple\\
+ISO 5049-1 & Chapas, sección neta (EI y HI) & §5.3 & 80\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 34\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón (rosca incluida) & J.3.6 & 21\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 1\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento / desgarro & J.3.10 & 51\,\% & \cumple\\
+CIRSOC 301 & Tracción en la chapa (fluencia y rotura) & J.4.1 & 69\,\% & \cumple\\
+CIRSOC 301 & Bloque de corte & J.4.3 & 59\,\% & \cumple\\
+AISC 360-22 & Deslizamiento con $k_{sc}$ & J3.9, J3.10 & 34\,\% & \cumple\\
+AISC 360-22 & Corte del bulón & J3.7 & 19\,\% & \cumple\\
+AISC 360-22 & Aplastamiento / desgarro & J3.11 & 51\,\% & \cumple\\
+FEM (reparto) & ISO 5049-1: deslizamiento, fuerzas del modelo sólido & §6.3.1 & 58\,\% & \cumple\\
+FEM (reparto) & CIRSOC 301: deslizamiento con $k_{sc}$ & J.3.8 & 44\,\% & \cumple\\
+FEM (reparto) & CIRSOC 301: aplastamiento ($L_c$ mín.) & J.3.10 & 69\,\% & \cumple\\
+CIRSOC 301 & Separación mínima $s\ge3d=60$ (filas 56, columnas 55) & J.3.3 & — & \nocumple\\
+AISC 360-22 & Separación mínima $s\ge2\tfrac23d=53{,}3$; libre $\ge d$ (33) & J3.4 & — & \cumple\\
+Shigley & Fluencia del bulón $n_p$ / separación $n_0$ & 8-28, 8-30 & 1{,}33 / 144 & \cumple\\
+Shigley & Deslizamiento ($\mu=0{,}30$) / fatiga $n_f$ & 8-25, 8-38 & 3{,}17 / 144 & \cumple\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{Lectura.} Por ISO 5049-1, que rige, la junta verifica: deslizamiento 58\,\% (con el reparto del modelo sólido) y chapa 80\,\%. Por CIRSOC 301 verifican todas las resistencias (la mayor, tracción de la chapa, 69\,\%), pero la separación entre bulones (55–56 mm) no llega a los 60 mm de J.3.3. Las chapas ya están fabricadas: se propone aceptar el desvío con AISC 360-22 J3.4 y los resultados de J.3.10 y J.4.3, que ya consideran la separación real (pendiente P-1, decisión de Fede).
+
+\section{Registro de supuestos y pendientes}\label{sec:sup}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}\toprule
+ID & Dato & Estado & Impacto\\\midrule
+P-1 & Separación 55/56 mm $<3d$ (CIRSOC J.3.3) & a decidir & aceptar con AISC J3.4 o rehacer chapas\\
+S-3 & Reparto de cargas de la unión central (FEM) & en curso & EI/HI toma hoy toda la fuerza del cordón; se controla al tener el reparto\\
+S-4 & Largo de rosca $b=31$ (fuente secundaria) & a verificar & define si el plano de corte cae en rosca (se tomó del lado seguro)\\
+I-2 & Bordes láser = cortados térmicamente & a verificar & con 34 mm, 31 y 32 no cumplirían J.3.4\\
+C-1 & Apriete en obra $\ge178\kN$ (CIRSOC) & a definir & método de apriete (llave calibrada o DTI)\\\bottomrule
+\end{tabularx}\end{table}
+\end{document}
