@@ -82,3 +82,5 @@ Leído en la sesión (Drive, Bibliografía Técnica):
 - **CIRSOC 302-2005** (está en Drive, .md y PDF) sí cubre lo que hace falta: cap. 8, fuerzas concentradas sobre tubos (cartelas sobre la cara del cordón); 9.4.3, nudos entre tubos rectangulares (T, Y, X, K); 9.4.4, barras de alma sobre un cordón doble Te (el riel HEB); 9.5, bridas.
 
 Consecuencia: D-29 ("pared de los tubos por CIRSOC 301 / AISC 360-22, capítulo de uniones de tubos") no se puede aplicar tal como está escrita. Propuesta al responsable: sumar CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas, para la pared de los tubos, que es a donde remite CIRSOC 301-2018, con IDEA StatiCa como control.
+
+**Decidido (Fede, 9 dic 2026, 16:09):** se suma CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas para la pared de los tubos, con IDEA de control. Corrige D-29; entra a `CLAUDE.md` y `DECISIONES.md` en el handoff.
