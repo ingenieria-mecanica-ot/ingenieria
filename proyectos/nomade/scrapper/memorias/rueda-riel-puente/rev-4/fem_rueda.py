@@ -8,7 +8,7 @@ R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rea
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2
 CASO = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
 b = 75 - 4 / 3 * 8          # A75 convexo: b = l - 4r/3 (FEM 4-2.4.1.2); l = 75, r = 8 (DIN 536-1, de la Rev. 2: SUPUESTO S4)
-pL = 5.0                     # T.4-2.4.1.3: σR > 500 MPa (rueda SAE 1045, Rm 570 MPa SUPUESTO S2)
+pL = 5.0                     # T.4-2.4.1.3: σR > 500 MPa (rueda SAE 1045, Rm 570 MPa SUPUESTO S5)
 C2 = {'T0-T2': 1.25, 'T3-T5': 1.12, 'T6': 1.0, 'T7': 0.9, 'T8-T9': 0.8}   # T.4-2.4.1.5
 T_LIM = [('T0', 0, 200), ('T1', 200, 400), ('T2', 400, 800), ('T3', 800, 1600), ('T4', 1600, 3200), ('T5', 3200, 6300),
          ('T6', 6300, 12500), ('T7', 12500, 25000), ('T8', 25000, 50000), ('T9', 50000, math.inf)]   # T.2-1.3.2 [h]

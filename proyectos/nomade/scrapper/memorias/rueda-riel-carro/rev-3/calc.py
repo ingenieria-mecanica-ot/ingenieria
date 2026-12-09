@@ -26,12 +26,14 @@ b = L_BARRA - 2 * R_CANTO     # FEM 4-2.4.1.2, cabeza plana: b = l − 2r
 RM_RUEDA, RM_BARRA = 700, 570 # GGG 70 (catálogo Demag; EN-GJS-700-2: Rm mín. 700 MPa, SUPUESTO S3); SAE 1045 laminado, SUPUESTO S4 (sin certificado)
 def pL(rm): return 8 if rm > 1000 else 7.2 if rm > 800 else 6.5 if rm > 700 else 5.6 if rm > 600 else 5.0 if rm > 500 else None   # T.4-2.4.1.3
 PL = pL(min(RM_RUEDA, RM_BARRA))  # interpretación I-2: el menor de rueda y barra (la nota de T.4-2.4.1.3 protege al riel del desgaste)
-V = 25.0                      # m/min, máxima del carro (motorreductor 25 m/min)
+V = 25.0                      # m/min, máxima de puente y redler (registro 12/11); el motorreductor del carro está a definir: SUPUESTO S5
+RAMPA = 4.0                   # s por arranque, igual que el puente (registro, variador)
 n_rpm, C1 = c1(V, D)
 # horas del carro (SUPUESTO S1): por barrida va y vuelve a lo largo del puente; recorrido medido en RISA V19 entre IZQUIERDA y DERECHA
 xs = [d[p]['coord']['N475'][0] for p in d]; RECORRIDO = (max(xs) - min(xs)) / 1000
 N_B = 5.2e5                   # S-026
-T_C = N_B * 2 * RECORRIDO / V / 60
+T_C = N_B * 2 * (RECORRIDO / V * 60 + RAMPA) / 3600
+V_T6 = RECORRIDO * 60 / (12500 * 3600 / (2 * N_B) - RAMPA)   # velocidad mínima para quedar en T6
 MU = 0.25                     # FEM 2-2.2.5: "structural parts with sliding friction" (interpretación I-3, pestaña contra el costado de la barra)
 assert abs(RECORRIDO - 16.076) < 0.01 and abs(b - 51.15) < 0.01 and C1 == 0.97 and PL == 5.0
 
@@ -42,19 +44,24 @@ for cp in ('27.5', '40'):
         r = dict(m=m, cp=float(cp))
         for k, lcs in CASO.items():
             N = [d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d if p.endswith('_' + cp) for lc in lcs]
-            r[k] = (min(N), max(N), (min(N) + 2 * max(N)) / 3)
+            r[k] = (max(0, min(N)), max(N), (max(0, min(N)) + 2 * max(N)) / 3)   # I-4: rueda despegada -> Pmin = 0 (FEM no prevé carga negativa)
         # pestaña: fuerza transversal (corte local z del vínculo vertical) y empuje hacia arriba μ·H − N con la rueda apoyada (N ≥ 0)
         up = [(MU * abs(e[2]) / NU(lc) - e[0] / NU(lc), abs(e[2]) / NU(lc)) for p in d if p.endswith('_' + cp) for lc in range(8, 69)
               for e in [d[p]['E'][m][str(lc)]['I']] if e[0] >= 0]
         r['Hmax'] = max(h for _, h in up); r['up'] = max(u for u, _ in up)
-        r['lift_I_II'] = min(d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d if p.endswith('_' + cp) for lc in range(8, 54))
+        lmin = lambda lcs: min(d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d if p.endswith('_' + cp) for lc in lcs)
+        r['lift_I_II'] = lmin(range(8, 54)); r['lift_I'] = lmin(range(8, 18)); r['lift_III'] = lmin(range(54, 69))
+        r['upmu'] = {mu: max(u + (mu - MU) * h for u, h in up) for mu in (0.3, 0.5)}   # sensibilidad a μ: μ'H − N = (μH − N) + (μ' − μ)H
         filas.append(r)
 def usos(r, T):
     return r['II'][2] * 1e3 / (b * D) / (1.38 * PL), r['I'][2] * 1e3 / (b * D) / (PL * C1 * c2(T))
 for r in filas: r['u1'], r['u2'] = usos(r, T_C)
 g = max(filas, key=lambda r: r['u2']); g1 = max(filas, key=lambda r: r['u1'])
 up = max(filas, key=lambda r: r['up']); lift = min(filas, key=lambda r: r['lift_I_II'])
-print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in g.items() if k in ('m', 'cp', 'u1', 'u2')}, 'T', round(T_C), clase(T_C), 'up', round(up['up'], 2), up['m'], up['cp'], 'lift', round(lift['lift_I_II'], 2), lift['m'], lift['cp'])
+liftI = min(filas, key=lambda r: r['lift_I']); l3 = {cp: min(r['lift_III'] for r in filas if r['cp'] == cp) for cp in (27.5, 40.0)}
+U_T7 = g['I'][2] * 1e3 / (b * D) / (PL * C1 * 0.9); U_T7_56 = g['I'][2] * 1e3 / (b * D) / (5.6 * C1 * 0.9)
+W_TOT = {cp: [f(sum(d[p]['E'][m]['8']['I'][0] for m in RUEDA) / 1.5 for p in d if p.endswith('_' + cp)) for f in (min, max)] for cp in ('27.5', '40')}   # LC 8 (caso I) / ν
+print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in g.items() if k in ('m', 'cp', 'u1', 'u2')}, 'T', round(T_C), clase(T_C), 'up', round(up['up'], 2), up['m'], up['cp'], 'lift', round(lift['lift_I_II'], 2), lift['m'], lift['cp'], 'liftI', round(liftI['lift_I'],2), 'III', l3, 'T7', round(U_T7,3), round(U_T7_56,3), 'vT6', round(V_T6,2), 'W', W_TOT, 'upmu', up['upmu'])
 
 # ---------------- gráfico uso (2) vs horas
 fig, ax = plt.subplots(figsize=(6.4, 2.9))
@@ -78,8 +85,9 @@ P = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Carro d
          objeto=('Verificar el contacto entre la rueda Demag DRS 200 del carro del redler y la barra de rodadura □2¼″ SAE 1045 por FEM 2.131/2.132 §4-2.4, con las fuerzas de RISA V19. '
                  'Se rehace desde cero: la Rev.~2 (1 dic) quedó en un chat. Se agrega la fuerza vertical que la pestaña puede hacer hacia arriba sobre la barra, que es el dato de carga de la sujeción vertical del riel.'),
          fuera_alcance='bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco del carro, topes laterales (memoria propia), HEB 120 bajo la rueda.',
-         recomendacion=(f"La rueda verifica: desgaste {pct(g['u2'])} con {clase(T_C)} y $p_L$ de la barra; carga máxima {pct(g1['u1'])}. "
-                        f"Con contrapeso de 27,5\\,kN las ruedas del lado $z=-750$ se descargan del todo en operación normal (casos I y II): {fm(lift['lift_I_II'],1)}\\,kN de tiro en la rueda {RUEDA[lift['m']][0]}. "
+         recomendacion=(f"La rueda verifica solo si el carro anda a {fm(V_T6,1)}\\,m/min o más: desgaste {pct(g['u2'])} con {clase(T_C)} a 25\\,m/min; carga máxima {pct(g1['u1'])}. "
+                        f"Más lento pasa a T7 y el desgaste da {fm(U_T7*100,1)}\\,\\%: no verifica con $p_L$ de la barra (I-2); con $p_L$ de la rueda daría {pct(U_T7_56)}. Antes de emitir: velocidad real del carro (S5) y decisión sobre I-2. "
+                        f"Con contrapeso de 27,5\\,kN las ruedas del lado $z=-750$ se despegan en operación: {fm(liftI['lift_I'],1)}\\,kN en el caso I y {fm(lift['lift_I_II'],1)}\\,kN en el caso II (rueda {RUEDA[lift['m']][0]}). En el caso III las ruedas A y D tiran {fm(l3[27.5],1)} y {fm(l3[40.0],1)}\\,kN (contrapeso 27,5 y 40). "
                         f"La pestaña puede empujar la barra hacia arriba hasta {fm(up['up'],2)}\\,kN en una rueda (contrapeso {fm(up['cp'],1)}\\,kN); con 40\\,kN, nunca."))
 B = {}
 B['CASOS'] = [fila('(1) Carga máxima', '$P_{mean,II}/(b\\,D)\\le1{,}38\\,p_L$'), fila('(2) Desgaste', '$P_{mean,I}/(b\\,D)\\le p_L\\,C_1\\,C_2$'), fila('(3) Empuje de la pestaña', '$\\mu H-N$ con la rueda apoyada')]
@@ -92,27 +100,29 @@ B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 (clases T); §2-2
                      fila('Catálogo Demag 20872244', 'DRS 200: Ø200, rueda de fundición nodular GGG 70, $b_1=65$ (fuente de fabricante)', 'Leído el 9/12 (texto; las figuras no)')]
 B['INTERPRETACIONES'] = ['\\item Cargas de FEM sin mayorar: cada combinación de RISA dividida por su $\\nu$. — Estado: criterio del proyecto, \\conf.',
                          '\\item I-2: $p_L$ con el menor $R_m$ entre rueda y barra. T.4-2.4.1.3 habla del material de la rueda, pero su nota limita $p_L$ para no desgastar el riel; la barra 1045 (570\\,MPa) es más blanda que la rueda GGG 70. Con la rueda sola, $p_L=5{,}6$. — Estado: \\conf.',
-                         '\\item I-3: el roce de la pestaña contra el costado de la barra se toma con $\\mu=0{,}25$ (FEM 2-2.2.5, ``partes estructurales con roce deslizante''). — Estado: \\conf.']
+                         '\\item I-3: el roce de la pestaña contra el costado de la barra se toma con $\\mu=0{,}25$ (FEM 2-2.2.5, ``partes estructurales con roce deslizante''). — Estado: \\conf.',
+                         '\\item I-4: rueda despegada, $P_{min}=0$ en $P_{mean}$. — Estado: \\conf.',
+                         '\\item I-5: los casos I y II de FEM se toman iguales a los casos estructurales I y II de RISA. FEM tiene casos propios para mecanismos (§2-5): el caso II de mecanismo incluye cargas especiales (caso III estructural). En el carro (2) no cambia. — Estado: \\conf.']
 B['TABLA_DATOS'] = [fila('Rueda', f'Ø{D:.0f}, GGG 70, $R_m\\ge700\\MPa$\\supu{{S3}}', 'Catálogo Demag; EN 1563'),
                     fila('Barra', f'□{fm(L_BARRA,2)}, SAE 1045, $R_m=570\\MPa$\\supu{{S4}}', 'STEP 10.03; sin certificado'),
                     fila('Ancho útil', f'$b=l-2r={fm(L_BARRA,2)}-2\\cdot{fm(R_CANTO,0)}={fm(b,2)}\\mm$\\supu{{S2}}', 'FEM 4-2.4.1.2 (plana)'),
                     fila('$p_L$', f'{fm(PL,1)}\\,MPa (I-2)', 'T.4-2.4.1.3'),
-                    fila('Velocidad', f'{fm(V,0)}\\,m/min $\\Rightarrow n={fm(n_rpm,1)}$\\,rpm, $C_1={fm(C1,2)}$', 'T.4-2.4.1.4.a (fila 40\\,rpm)'),
+                    fila('Velocidad', f'{fm(V,0)}\\,m/min $\\Rightarrow n={fm(n_rpm,1)}$\\,rpm, $C_1={fm(C1,2)}$\\supu{{S5}}', 'T.4-2.4.1.4.a (fila 40\\,rpm)'),
                     fila('Recorrido del carro', f'{fm(RECORRIDO,2)}\\,m', 'RISA V19: IZQUIERDA a DERECHA'),
-                    fila('Horas', f'$T=2N_b\\,s/v={fm(T_C,0)}$\\,h ({clase(T_C)}), $C_2={fm(c2(T_C),2)}$\\supu{{S1}}', 'S-026; T.2-1.3.2; T.4-2.4.1.5')]
+                    fila('Horas', f'$T=2N_b(s/v+t_r)={fm(T_C,0)}$\\,h ({clase(T_C)}), $C_2={fm(c2(T_C),2)}$\\supu{{S1}}', 'S-026; T.2-1.3.2; T.4-2.4.1.5')]
 tab = [fila(RUEDA[r['m']], fm(r['cp'], 1), fm(r['I'][0], 1), fm(r['I'][1], 1), fm(r['I'][2], 1), fm(r['II'][2], 1), pct(r['u1']), pct(r['u2']), fm(r['Hmax'], 1), fm(r['up'], 2)) for r in filas]
 body = r"""
 % =====================================================================
 \section{Clase de utilización del carro}
 % =====================================================================
 FEM §2-1.3.2: horas en movimiento en la vida. Por cada barrida el carro recorre el puente de punta a punta y vuelve (movimiento en U; responsable, 9/12). El recorrido sale de las posiciones extremas del carro en RISA V19: """ + fm(RECORRIDO, 2) + r"""\,m.
-\[ T=\frac{2\,N_b\,s}{v}=\frac{2\cdot5{,}2\times10^5\cdot""" + fm(RECORRIDO, 2) + r"""\m}{""" + fm(V, 0) + r"""\,\text{m/min}\cdot60}=\resultado{""" + fm(T_C, 0) + r"""\,\text{h}}\ \Rightarrow\ """ + clase(T_C) + r"""\quad(C_2=""" + fm(c2(T_C), 2) + r""") \]
-Con la velocidad máxima: si el carro anda más lento, las horas suben. La Rev.~2 había calculado 1550\,h (T3) con otra operación. $N_b$ es el S-026 (frente de pila de 1\,m, sin respaldo).
+\[ T=\frac{2\,N_b\,(s/v+t_r)}{3600}=\frac{2\cdot5{,}2\times10^5\cdot(""" + fm(RECORRIDO, 2) + r"""\cdot60/""" + fm(V, 0) + r"""+""" + fm(RAMPA, 0) + r""")\,\text{s}}{3600\,\text{s/h}}=\resultado{""" + fm(T_C, 0) + r"""\,\text{h}}\ \Rightarrow\ """ + clase(T_C) + r"""\quad(C_2=""" + fm(c2(T_C), 2) + r""") \]
+con $t_r=""" + fm(RAMPA, 0) + r"""$\,s de rampa por arranque, como el puente. La velocidad del carro no está definida: el registro da 25\,m/min para puente y redler, y el motorreductor del carro está a definir (S5). Si el carro anda más lento las horas suben: por debajo de $v=""" + fm(V_T6, 1) + r"""$\,m/min la clase pasa a T7 ($C_2=0{,}9$). El recorrido sale de las posiciones de carga de RISA, no de los topes reales (parte de S1). La Rev.~2 había calculado 1550\,h (T3) con otra operación. $N_b$ es el S-026 (frente de pila de 1\,m, sin respaldo).
 
 % =====================================================================
 \section{Verificación de la rueda}
 % =====================================================================
-Mismas ecuaciones que la rueda del puente (FEM §4-2.4.1); $P_{min}$ y $P_{max}$ de la misma rueda en las 7 posiciones con el mismo contrapeso. Cuando una rueda se descarga ($N<0$, la toma la garra), $P_{min}$ negativo baja $P_{mean}$: se deja así, como lo escribe 4-2.4.1.1.
+Mismas ecuaciones que la rueda del puente (FEM §4-2.4.1); $P_{min}$ y $P_{max}$ de la misma rueda en las 7 posiciones con el mismo contrapeso. Cuando una rueda se despega ($N<0$, la toma la garra) se toma $P_{min}=0$: FEM no prevé cargas negativas y un $P_{min}$ negativo bajaría $P_{mean}$ (interpretación I-4, del lado seguro).
 \begin{gather*}
 (1)\quad\frac{""" + fm(g1['II'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot200}=""" + fm(g1['II'][2] * 1e3 / (b * D), 3) + r"""\MPa\le1{,}38\cdot""" + fm(PL, 1) + r"""=""" + fm(1.38 * PL, 2) + r"""\MPa\quad(\resultado{""" + pct(g1['u1']) + r"""})\quad""" + estado(g1['u1']) + r"""\\
 (2)\quad\frac{""" + fm(g['I'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot200}=""" + fm(g['I'][2] * 1e3 / (b * D), 3) + r"""\MPa\le""" + fm(PL, 1) + r"""\cdot""" + fm(C1, 2) + r"""\cdot""" + fm(c2(T_C), 2) + r"""=""" + fm(PL * C1 * c2(T_C), 3) + r"""\MPa\quad(\resultado{""" + pct(g['u2']) + r"""})\quad""" + estado(g['u2']) + r"""
@@ -130,21 +140,25 @@ Rueda & CP & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2
 % =====================================================================
 Dato para la sujeción vertical del riel (pregunta del responsable, 9/12). Hay dos caminos:
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
-\item \textbf{La rueda se despega.} Cuando el vínculo de rueda queda traccionado ($N<0$), el tiro lo toma la garra antivuelco, que engancha bajo el ala del HEB~120 y no toca la barra. La barra no recibe ese tiro. Con contrapeso de 27,5\,kN pasa en operación normal: la rueda """ + RUEDA[lift['m']] + r""" llega a """ + fm(lift['lift_I_II'], 1) + r"""\,kN en los casos I y II. Con 40\,kN solo pasa en el caso III.
-\item \textbf{La pestaña roza contra el costado de la barra.} Al girar, la pestaña desliza en vertical contra la barra y el roce puede tirarla hacia arriba con hasta $\mu H$. Mientras la rueda apoya, la misma rueda la aprieta hacia abajo con $N$. El empuje neto es $\mu H-N$. Máximo: """ + fm(up['up'], 2) + r"""\,kN (rueda """ + RUEDA[up['m']] + r""", contrapeso """ + fm(up['cp'], 1) + r"""\,kN). Con 40\,kN es negativo en todas las ruedas: la barra nunca se levanta.
+\item \textbf{La rueda se despega.} Cuando el vínculo de rueda queda traccionado ($N<0$), el tiro lo toma la garra antivuelco, que engancha bajo el ala del HEB~120 y no toca la barra. La barra no recibe ese tiro. Con contrapeso de 27,5\,kN pasa en operación normal: la rueda """ + RUEDA[lift['m']] + r""" llega a """ + fm(lift['lift_I_II'], 1) + r"""\,kN en el caso II (excavación anormal con el redler vacío) y """ + fm(liftI['lift_I'], 1) + r"""\,kN en el caso I. Con los dos contrapesos pasa en el caso III (LC 55, punta del redler apoyada): las ruedas A y D tiran """ + fm(l3[27.5], 1) + r""" (27,5) y """ + fm(l3[40.0], 1) + r"""\,kN (40), sin $\nu$; ese tiro va a la garra y al ala del HEB~120. El modelo supone el vínculo rígido a tracción (D-32), o sea una garra sin juego en la posición de la rueda; con juego, la carga se reparte distinto entre las otras ruedas y eso no está evaluado.
+\item \textbf{La pestaña roza contra el costado de la barra.} Si la pestaña toca la barra justo bajo el eje, desliza a lo largo y no empuja hacia arriba. Si el contacto queda detrás del eje, el punto de la pestaña sube al girar y el roce puede tirar la barra hacia arriba; $\mu H$ es la cota superior. Mientras la rueda apoya, la misma rueda la aprieta hacia abajo con $N$. El empuje neto es $\mu H-N$. Máximo: """ + fm(up['up'], 2) + r"""\,kN (rueda """ + RUEDA[up['m']] + r""", contrapeso """ + fm(up['cp'], 1) + r"""\,kN). Con 40\,kN es negativo en todas las ruedas: la barra nunca se levanta. $\mu=0{,}25$ es el valor de FEM 2-2.2.5 a falta de dato del proveedor (I-3); con $\mu=0{,}3$ el empuje da """ + fm(up['upmu'][0.3], 2) + r"""\,kN y con 0,5, """ + fm(up['upmu'][0.5], 2) + r"""\,kN.
 \end{enumerate}
 """
 B['TABLA_RESUMEN'] = [fila('(1) Carga máxima', pct(g1['u1']), estado(g1['u1'])), fila(f'(2) Desgaste, {clase(T_C)}', f"{pct(g['u2'])} (rueda {RUEDA[g['m']][0]}, CP {fm(g['cp'],1)} kN)", estado(g['u2'])),
                       fila('(3) Empuje de la pestaña sobre la barra', f"{fm(up['up'],2)} kN con CP 27,5; negativo con CP 40", '—'),
-                      fila('Rueda descargada en casos I–II', f"{fm(lift['lift_I_II'],1)} kN con CP 27,5", 'A revisar en Carro y Antivuelco')]
+                      fila('Rueda despegada', f"caso I {fm(liftI['lift_I'],1)}, caso II {fm(lift['lift_I_II'],1)} kN (CP 27,5); caso III {fm(l3[40.0],1)} kN (CP 40)", 'Carro y Antivuelco'),
+                      fila('Velocidad mínima del carro para T6', f"{fm(V_T6,1)} m/min; en T7: {fm(U_T7*100,1)}\\,\\%", estado(U_T7))]
 B['PENDIENTES'] = ['\\item Contrapeso mínimo de operación: con 27,5\\,kN el carro trabaja colgado de la garra en operación normal (hilos Carro y Antivuelco).',
-                   '\\item Horas del carro (S1): cantidad de barridas (S-026) y velocidad real del carro.', '\\item Radio de canto de la barra (S2), certificado del 1045 (S4) y de la rueda (S3).',
-                   '\\item Interpretaciones I-2 e I-3.', '\\item Revisión independiente y revisión del responsable.']
+                   '\\item Velocidad real del carro (S5): define si queda en T6 o pasa a T7. Horas (S1): barridas (S-026) y recorrido entre topes.', '\\item Radio de canto de la barra (S2), certificado del 1045 (S4) y de la rueda (S3).',
+                   '\\item Interpretaciones I-2, I-3 e I-4, y correspondencia de casos FEM–RISA (I-5).', '\\item Revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{cargas\\_carro\\_v19.py}: esfuerzos de los vínculos de rueda M508–M511 (bloque de extremos de barra).', '\\item \\texttt{calc.py}: horas, verificación, empuje de la pestaña, gráfico y memoria. Usa las tablas de FEM de \\texttt{rueda-riel-puente/rev-4/fem\\_rueda.py}.']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19, STEP y catálogo Demag'), fila('Cláusulas', 'FEM leída en la sesión'), fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'),
-                  fila('Orden de magnitud', 'Hecho: 4 ruedas con ≈ 45\\,kN ≈ peso de carro, redler y contrapeso'), fila('Revisión independiente', '\\conf'), fila('Supuestos', 'Hecho')]
-SUP = [dict(id='S1', dato='Horas del carro', valor=f'{fm(T_C,0)} h ({clase(T_C)})', fuente='S-026 (5,2e5 barridas); recorrido RISA; 25 m/min', impacto='$C_2$', estado='a verificar'),
+                  fila('Orden de magnitud', f"Hecho: suma de las 4 ruedas en LC 8/ν = {fm(W_TOT['27.5'][0],0)} kN (CP 27,5) y {fm(W_TOT['40'][0],0)} kN (CP 40); la diferencia es el contrapeso. Ruedas A y D ≈ 45 kN; B y C de −3 a 16 kN"), fila('Revisión independiente', 'Hecha el 9/12 (agente revisor); observaciones incorporadas'), fila('Supuestos', 'Hecho')]
+SUP = [dict(id='S1', dato='Horas del carro', valor=f'{fm(T_C,0)} h ({clase(T_C)})', fuente='S-026 (5,2e5 barridas); recorrido de las posiciones RISA (no topes); 25 m/min (S5); rampa 4 s', impacto='$C_2$', estado='a verificar'),
        dict(id='S2', dato='Radio de canto de la barra', valor='3 mm', fuente='Registro (el STEP no lo modela)', impacto='$b$', estado='a verificar'),
        dict(id='S3', dato='$R_m$ de la rueda', valor='700 MPa (GGG 70)', fuente='Catálogo Demag; EN-GJS-700-2', impacto='$p_L$ si no rige I-2', estado='a verificar'),
-       dict(id='S4', dato='$R_m$ de la barra', valor='570 MPa (SAE 1045)', fuente='Sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar')]
+       dict(id='S4', dato='$R_m$ de la barra', valor='570 MPa (SAE 1045)', fuente='Sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar'),
+       dict(id='S5', dato='Velocidad del carro', valor='25 m/min', fuente='Registro 12/11 (puente y redler); motorreductor del carro a definir', impacto='Clase T: T7 por debajo de '+fm(V_T6,1)+' m/min', estado='a definir'),
+       dict(id='S-024', dato='Espesor de los 80×80 del carro en RISA', valor='del modelo', fuente='supuestos.csv', impacto='Peso del carro', estado='a verificar'),
+       dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Lectura de las cargas', estado='a verificar')]
 build(str(HERE), 'memoria-rueda-riel-carro-rev3', P, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)

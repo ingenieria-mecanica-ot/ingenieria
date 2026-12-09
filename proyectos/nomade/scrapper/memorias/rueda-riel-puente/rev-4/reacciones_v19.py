@@ -19,4 +19,4 @@ for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):
                 R.setdefault(r[2], {}).setdefault(int(r[1]), float(r[4]))   # Fy; solo la primera aparición (bloque 7)
     out[pos] = dict(coord={a: coord[a] for a in apoyos}, R=R)
     print(pos, apoyos, {a: coord[a] for a in apoyos}, {a: round(max(R[a].values()), 1) for a in apoyos})
-json.dump(out, open('reacciones_v19.json', 'w'), indent=0)
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reacciones_v19.json'), 'w'), indent=0)

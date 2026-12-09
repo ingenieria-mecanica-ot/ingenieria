@@ -240,7 +240,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S1 horas de traslación en la vida; S4 riel A75; S5 $R_m$ de la rueda.
+S1 horas de traslación en la vida; S4 riel A75; S5 $R_m$ de la rueda; S-023 entre ejes de la testera; S-033 estructura del reporte RISA.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -291,6 +291,8 @@ DIN 536-1 & A75: $l=75\mm$, $r=8\mm$ & \textbf{No leída}: valores de la Rev.~2 
 \item ISO 5049-1 da las cargas; el contacto rueda–riel se verifica por FEM 2.131/2.132 §4-2.4, con Shigley solo de control (D-20). — Estado: aprobada (01/12).
 \item Las cargas de FEM son sin mayorar: se divide cada combinación de RISA por su $\nu$ (1,5; 1,33). — Estado: criterio de las Rev.~2 y 3, \conf.
 \item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \conf.
+\item I-2: $p_L$ con el material de la rueda; en el carro se toma el menor entre rueda y riel. El $R_m$ del riel A75 no está leído (DIN 536-1): si fuera menor que 570\,MPa no cambia $p_L$ mientras supere 500\,MPa. — Estado: \conf.
+\item I-5: los casos I y II de FEM se toman iguales a los casos estructurales I y II de RISA. FEM tiene casos propios para mecanismos (§2-5). Sensibilidad en la verificación. — Estado: \conf.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -399,6 +401,8 @@ T9 & 50\,000–… & 0{,}80 & \usobad{136} & \usobad{110}\\
 
 \textbf{Control de orden de magnitud.} Presión de Hertz de la nota 2 de FEM 4-2.4.2: $\sigma_{cg}=\sqrt{0{,}35\,E\,P/(b\,D)}=\sqrt{0{,}35\cdot210\,000\cdot5{,}37}=628\MPa$ con la carga media; razonable para SAE 1045 sobre riel de grúa.
 
+\textbf{Sensibilidad a la correspondencia de casos (I-5).} FEM §2-5 define casos propios para los mecanismos: el caso II de mecanismo incluye las cargas especiales (caso III estructural, LC 54--68), y el caso I incluye las reacciones transversales por el movimiento del aparato y el roce. Con LC 54--68 sumadas al caso II, (1) da \usowarn{90}. Con LC 42--53 sumadas al caso I (combinaciones de caso II que, según la revisión independiente, llevan esviaje y resistencia a la traslación; no cotejado), (2) da \usowarn{98}. Las dos siguen verificando.
+
 \textbf{Qué cambió respecto de la Rev.~3.} (a) La ecuación (1) usaba $P_{max}$ de los casos I a III; FEM pide $P_{mean,II}$. (b) $C_1$: 0,999 por 1,02 o 0,99 según el diámetro. (c) $D$: 300 por 250. (d) $C_2$ sale de la clase calculada y no de T8 adoptada. Con Ø300 y la clase S1 el desgaste daría 78\,\%.
 
 % =====================================================================
@@ -431,6 +435,8 @@ S2 & Diámetro de la banda & Ø250 (pestañas Ø300) & STEP 10.03; confirmado po
 S3 & Velocidad para $C_1$ & 25 m/min & Máxima del variador; el responsable deja elegir (9/12): lado seguro & $C_1$ & cerrado\\
 S4 & Riel A75 & $l=75$, $r=8$ mm & DIN 536-1 según Rev. 2, no leída & $b$ & a verificar\\
 S5 & $R_m$ de la rueda & 570 MPa (SAE 1045) & Rev. 2, sin certificado & $p_L$ (umbral 500 MPa) & a verificar\\
+S-023 & Entre ejes de la testera & 3000 mm en RISA (real ≈ 2300) & supuestos.csv & Reparto de carga entre ruedas & a verificar\\
+S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las reacciones & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -447,7 +453,7 @@ Cláusulas & FEM leída en la sesión; DIN 536-1 no\\
 Unidades & Hecho\\
 Aritmética por código & Hecho\\
 Orden de magnitud & Hecho (Hertz, nota 2)\\
-Revisión independiente & \conf\\
+Revisión independiente & Hecha el 9/12 (agente revisor); observaciones incorporadas\\
 Supuestos & Hecho\\
 %% END:CHECKLIST
 \bottomrule\end{tabularx}\end{table}
@@ -461,7 +467,8 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \item Horas de traslación (S1): carrera real de cada movimiento del puente y cantidad de barridas (S-026: frente de pila de 1\,m sin respaldo).
 \item $R_m$ certificado de la rueda (S5): proveedor SLS.
 \item Entre ejes real de la testera ≈ 2300\,mm contra 3000\,mm en RISA (S-023): cambia el reparto entre ruedas.
-\item DIN 536-1 (A75) sin leer en la sesión (S4).
+\item DIN 536-1 (A75) sin leer en la sesión (S4): $l$, $r$ y $R_m$ del riel.
+\item Interpretaciones I-2 e I-5.
 \item Revisión independiente y revisión del responsable.
 %% END:PENDIENTES
 \end{enumerate}

@@ -23,4 +23,4 @@ for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):
                     E.setdefault(m, {}).setdefault(str(lc), {}).setdefault(r[3], list(map(float, r[4:10])))
     out[pos] = dict(mem=mem, E=E, coord={k: coord.get(k) for v in mem.values() for k in v if isinstance(k, str) and k.startswith('N')})
     print(pos, {b: mem.get(b, '?')[:3] for b in BAR})
-json.dump(out, open('cargas_carro_v19.json', 'w'))
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cargas_carro_v19.json'), 'w'))

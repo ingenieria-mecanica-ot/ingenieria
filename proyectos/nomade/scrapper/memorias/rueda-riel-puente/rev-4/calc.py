@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / '_cargas-v19'))
 import memlib
 memlib.PLANT = REPO / 'plantillas'
 from memlib import fm, pct, estado, fila, build
-from fem_rueda import b, pL, c1, c2, clase, cargas, verificar, T_LIM
+from fem_rueda import b, pL, c1, c2, clase, cargas, verificar, T_LIM, R as RX, NU
 
 # ---------------- datos
 D_BANDA, D_PEST = 250.0, 300.0       # STEP 10.03 (7 dic), pieza «TS80 - Rueda»: banda Ø250 × 100 mm, pestañas Ø300 (SUPUESTO S2)
@@ -35,6 +35,12 @@ def t_max(D):
     return max(ok) if ok else 0
 TM = {D: t_max(D) for D in (D_BANDA, D_PEST)}
 c2_req = gov2['I'][2] * 1e3 / (b * D_BANDA) / (pL * g['C1'])
+# sensibilidad I-5: casos de mecanismo FEM §2-5 en vez de los casos estructurales de RISA
+def pmean(n, cp, lcs):
+    v = [RX[p]['R'][n][str(lc)] / NU(lc) for p in RX if p.endswith('_' + cp) for lc in lcs]
+    return (max(0, min(v)) + 2 * max(v)) / 3
+S_U1 = max(pmean(n, cp, list(range(18, 54)) + list(range(54, 69))) for n in ('N1', 'N2', 'N392', 'N393') for cp in ('27.5', '40')) * 1e3 / (b * D_BANDA) / (1.38 * pL)
+S_U2 = max(pmean(n, cp, list(range(8, 18)) + list(range(42, 54))) for n in ('N1', 'N2', 'N392', 'N393') for cp in ('27.5', '40')) * 1e3 / (b * D_BANDA) / (pL * g['C1'] * g['C2'])
 assert 80 < gov2['I'][2] < 95 and abs(b - 64.33) < 0.01
 
 # ---------------- gráfico: uso (2) contra horas de traslación, con los puntos verificados
@@ -83,7 +89,9 @@ B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 y tabla T.2-1.3.2
                      fila('DIN 536-1', 'A75: $l=75\\mm$, $r=8\\mm$', '\\textbf{No leída}: valores de la Rev.~2 (S4)')]
 B['INTERPRETACIONES'] = ['\\item ISO 5049-1 da las cargas; el contacto rueda–riel se verifica por FEM 2.131/2.132 §4-2.4, con Shigley solo de control (D-20). — Estado: aprobada (01/12).',
                          '\\item Las cargas de FEM son sin mayorar: se divide cada combinación de RISA por su $\\nu$ (1,5; 1,33). — Estado: criterio de las Rev.~2 y 3, \\conf.',
-                         '\\item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \\conf.']
+                         '\\item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \\conf.',
+                         '\\item I-2: $p_L$ con el material de la rueda; en el carro se toma el menor entre rueda y riel. El $R_m$ del riel A75 no está leído (DIN 536-1): si fuera menor que 570\\,MPa no cambia $p_L$ mientras supere 500\\,MPa. — Estado: \\conf.',
+                         '\\item I-5: los casos I y II de FEM se toman iguales a los casos estructurales I y II de RISA. FEM tiene casos propios para mecanismos (§2-5). Sensibilidad en la verificación. — Estado: \\conf.']
 n_b, _ = c1(V_MAX, D_BANDA)
 B['TABLA_DATOS'] = [fila('Rueda: banda / pestañas', f'Ø{D_BANDA:.0f} × 100 / Ø{D_PEST:.0f}\\,mm\\supu{{S2}}', 'STEP 10.03, «TS80 - Rueda» (medido 9/12)'),
                     fila('Material de la rueda', 'SAE 1045, $R_m=570\\MPa$\\supu{S5}', 'Rev.~2; sin certificado'),
@@ -167,6 +175,8 @@ Clase & $T$ [h] & $C_2$ & Ø250 & Ø300\\\midrule
 
 \textbf{Control de orden de magnitud.} Presión de Hertz de la nota 2 de FEM 4-2.4.2: $\sigma_{cg}=\sqrt{0{,}35\,E\,P/(b\,D)}=\sqrt{0{,}35\cdot210\,000\cdot""" + fm(gov2['I'][2] * 1e3 / (b * D_BANDA), 2) + r"""}=""" + fm((0.35 * 210000 * gov2['I'][2] * 1e3 / (b * D_BANDA)) ** .5, 0) + r"""\MPa$ con la carga media; razonable para SAE 1045 sobre riel de grúa.
 
+\textbf{Sensibilidad a la correspondencia de casos (I-5).} FEM §2-5 define casos propios para los mecanismos: el caso II de mecanismo incluye las cargas especiales (caso III estructural, LC 54--68), y el caso I incluye las reacciones transversales por el movimiento del aparato y el roce. Con LC 54--68 sumadas al caso II, (1) da """ + pct(S_U1) + r""". Con LC 42--53 sumadas al caso I (combinaciones de caso II que, según la revisión independiente, llevan esviaje y resistencia a la traslación; no cotejado), (2) da """ + pct(S_U2) + r""". Las dos siguen verificando.
+
 \textbf{Qué cambió respecto de la Rev.~3.} (a) La ecuación (1) usaba $P_{max}$ de los casos I a III; FEM pide $P_{mean,II}$. (b) $C_1$: 0,999 por 1,02 o 0,99 según el diámetro. (c) $D$: 300 por 250. (d) $C_2$ sale de la clase calculada y no de T8 adoptada. Con Ø300 y la clase S1 el desgaste daría """ + pct(nI['u2']) + r""".
 """
 B['TABLA_RESUMEN'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), estado(g['u1'])),
@@ -175,16 +185,18 @@ B['TABLA_RESUMEN'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), 
 B['PENDIENTES'] = ['\\item Horas de traslación (S1): carrera real de cada movimiento del puente y cantidad de barridas (S-026: frente de pila de 1\\,m sin respaldo).',
                    '\\item $R_m$ certificado de la rueda (S5): proveedor SLS.',
                    '\\item Entre ejes real de la testera ≈ 2300\\,mm contra 3000\\,mm en RISA (S-023): cambia el reparto entre ruedas.',
-                   '\\item DIN 536-1 (A75) sin leer en la sesión (S4).', '\\item Revisión independiente y revisión del responsable.']
+                   '\\item DIN 536-1 (A75) sin leer en la sesión (S4): $l$, $r$ y $R_m$ del riel.', '\\item Interpretaciones I-2 e I-5.', '\\item Revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_v19.py}: reacción vertical de cada rueda en las 14 corridas V19 (bloque de reacciones).',
                 '\\item \\texttt{fem\\_rueda.py}: tablas de FEM y ecuaciones (1) y (2), con autocontrol (\\texttt{assert}).', '\\item \\texttt{calc.py}: horas, gráfico y memoria.']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19 y STEP sí; riel A75 solo contra la Rev.~2'), fila('Cláusulas', 'FEM leída en la sesión; DIN 536-1 no'),
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho (Hertz, nota 2)'),
-                  fila('Revisión independiente', '\\conf'), fila('Supuestos', 'Hecho')]
+                  fila('Revisión independiente', 'Hecha el 9/12 (agente revisor); observaciones incorporadas'), fila('Supuestos', 'Hecho')]
 SUP = [dict(id='S1', dato='Horas de traslación en la vida', valor=f'{fm(T_EST,0)} h ({g["clase"]}); T5 hasta carrera {fm(A_MAX,2)} m', fuente='Ida y vuelta por barrida (responsable, 9/12); S-026 (5,2e5 barridas, carrera = frente 1 m); 8 m/min; rampa 4 s', impacto='Desgaste: define si verifica', estado='a definir'),
        dict(id='S2', dato='Diámetro de la banda', valor='Ø250 (pestañas Ø300)', fuente='STEP 10.03; confirmado por el responsable (9/12)', impacto='Desgaste y carga máxima', estado='cerrado'),
        dict(id='S3', dato='Velocidad para $C_1$', valor='25 m/min', fuente='Máxima del variador; el responsable deja elegir (9/12): lado seguro', impacto='$C_1$', estado='cerrado'),
        dict(id='S4', dato='Riel A75', valor='$l=75$, $r=8$ mm', fuente='DIN 536-1 según Rev. 2, no leída', impacto='$b$', estado='a verificar'),
-       dict(id='S5', dato='$R_m$ de la rueda', valor='570 MPa (SAE 1045)', fuente='Rev. 2, sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar')]
+       dict(id='S5', dato='$R_m$ de la rueda', valor='570 MPa (SAE 1045)', fuente='Rev. 2, sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar'),
+       dict(id='S-023', dato='Entre ejes de la testera', valor='3000 mm en RISA (real ≈ 2300)', fuente='supuestos.csv', impacto='Reparto de carga entre ruedas', estado='a verificar'),
+       dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Lectura de las reacciones', estado='a verificar')]
 build(str(HERE), 'memoria-rueda-riel-puente-rev4', P, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)
 print(f"T_est={T_EST:.0f} h {g['clase']}  T_alt={T_ALT:.0f} h  u1={g['u1']:.3f} u2={g['u2']:.3f} gov={gov2['n']} cp={gov2['cp']}  Tmax={TM}  c2_req={c2_req:.3f}")
