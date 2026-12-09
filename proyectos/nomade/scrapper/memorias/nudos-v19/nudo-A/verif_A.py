@@ -5,6 +5,9 @@ CIRSOC con la combinación tal cual contra phi*Rn; ISO 5049-1 con la combinació
 (criterios de uniones Rev. 0, I-1). Salida: resultados.json.
 """
 import json, math, pickle, numpy as np
+import sys; sys.path.insert(0, '..')
+from weldL import tens, reparto
+SY = 1
 from cargas_nudo import nodes, mem, runs, members_at, action
 
 E, Fy, Fu, FEXX = 200000.0, 235.0, 370.0, 480.0
@@ -19,7 +22,7 @@ G8 = dict(L=186.33, H=144.47); COL = dict(b=50.0, t=4.8)
 PR = dict(b=80.0, t=6.35, Lov=80.0)
 G5 = dict(N=150.0, Lov=54.0, bw=111.0)          # G5 sobre la cara lateral del cordón; cruz de piso (Rev. 7)
 G3 = dict(N=55.0, Lov=58.0, bw=99.0)            # G3 sobre la cara superior de la TI; cruz vertical (Rev. 7)
-h_w = 4.5; a_w = 0.707 * h_w
+h_w = 6.0; a_w = 0.707 * h_w                 # filete de 6 mm de cateto (Fede, 9 dic: "a priori era 6 mm")
 x_G8 = COL['b'] / 2 + G8['L'] / 2; y_cara = 60.0
 Lfree_G8, K_G8 = 77.0, 1.2
 CASE = {lc: ('I' if lc <= 17 else ('II' if lc <= 53 else 'III')) for lc in range(8, 69)}
@@ -99,25 +102,18 @@ for pos, f in runs().items():
                 F, M = action(E_, lc, m, e); Fv = F @ Yv; Fv_sum += Fv
                 cap = p822(CH['B'], CH['t'], G8['L'], kp)
                 upd('G8_cara', abs(Fv) / cap, dict(tag, barra=m, P=abs(Fv), cap=cap, kp=kp, f=fch))
-                # cordón G8-cara (método de línea), C a +60 mm del eje
-                OC = np.array([s * x_G8, y_cara, 0.0]); MC = M + np.cross(-OC, F) / 1000
-                # I-A2: pared con la carga lineal pico (axil + momento en el plano de G8) en todo el largo
-                Peq = abs(Fv) + 6 * abs(MC @ Z) * 1e3 / G8['L']
-                upd('G8_cara_M', Peq / cap, dict(tag, barra=m, P=abs(Fv), Peq=Peq, MCz=MC @ Z, cap=cap, kp=kp))
-                # I-A3: par de fuerzas sobre dos mitades de G8 (brazo L/2), cada mitad con 8.2.2 y N = L/2
-                Ph = abs(Fv) / 2 + abs(MC @ Z) * 1e3 / (G8['L'] / 2)
-                caph = p822(CH['B'], CH['t'], G8['L'] / 2, kp)
-                upd('G8_cara_par', Ph / caph, dict(tag, barra=m, P=abs(Fv), Ph=Ph, MCz=MC @ Z, cap=caph, kp=kp))
-                L = G8['L']; A = 2 * a_w * L; S = 2 * a_w * L**2 / 6; J = 2 * a_w * L**3 / 12
-                sig0 = Fv * 1000 / A                     # + tracción (la diagonal tira la chapa hacia arriba)
-                dsig = abs(MC @ Z) * 1e6 / S + abs(MC @ X) * 1e6 / (t_pl * a_w * L)
-                tau = math.hypot(abs(F @ X) * 1000 / A + abs(MC @ Yv) * 1e6 * (L / 2) / J, abs(F @ Z) * 1000 / A)
-                for sg in (sig0 + dsig, sig0 - dsig):
+                # I-B6: grupo en L (cara + columna), método elástico
+                pts, _ = tens(F, M, s, SY, a_w)
+                for sg, ta in pts:
                     sw = SW_T[cs] if sg >= 0 else SW_C[cs]
-                    upd('W_G8_iso', math.sqrt((SA[cs] / sw * sg / nu)**2 + 2 * (tau / nu)**2) / SA[cs], dict(tag, barra=m, sig=sg, tau=tau))
-                    upd('W_G8_cir', math.hypot(sg, tau) / phi_w, dict(tag, barra=m, sig=sg, tau=tau))
-                    sp, tp = sg * 2 * a_w / t_pl, tau * 2 * a_w / t_pl
-                    upd('G8_metal', math.hypot(sp / (0.9 * Fy), tp / phi_shear_pl), dict(tag, barra=m, sig=sp, tau=tp))
+                    upd('W_G8L_iso', math.sqrt((SA[cs] / sw * sg / nu)**2 + 2 * (ta / nu)**2) / SA[cs], dict(tag, barra=m, sig=sg, tau=ta))
+                    upd('W_G8L_cir', math.hypot(sg, ta) / phi_w, dict(tag, barra=m, sig=sg, tau=ta))
+                    upd('G8L_metal', math.hypot(sg * 2 * a_w / t_pl / (0.9 * Fy), ta * 2 * a_w / t_pl / phi_shear_pl), dict(tag, barra=m))
+                # pared del cordón y de la columna con el reparto del grupo en L (I-B6)
+                Pf, Ph_, Pcol = reparto(F, M, s, SY, a_w)
+                upd('G8L_cara', abs(Pf) / cap, dict(tag, barra=m, P=abs(Pf), cap=cap))
+                upd('G8L_cara_mitad', Ph_ / p822(CH['B'], CH['t'], G8['L'] / 2, kp), dict(tag, barra=m, P=Ph_))
+                upd('G8L_col', abs(Pcol) / p822(COL['b'], COL['t'], G8['H'], 1.0), dict(tag, barra=m, P=abs(Pcol)))
                 Na = np.linalg.norm(F); comp_ax = Fv < 0      # la diagonal comprimida empuja el nudo hacia abajo
                 upd('G8_whit_C' if comp_ax else 'G8_whit_T', Na / (phiC_W if comp_ax else phiT_W), dict(tag, barra=m, N=Na))
                 if not comp_ax: upd('G8_bloque', Na / phi_BS, dict(tag, barra=m, N=Na))
@@ -146,7 +142,7 @@ for pos, f in runs().items():
 
 json.dump(dict(results=R, const=dict(phiT_W=phiT_W, phiC_W=phiC_W, phi_BS=phi_BS, bW=bW,
           p822_G8=p822(CH['B'], CH['t'], G8['L'], 1.0), p822_G8h=p822(CH['B'], CH['t'], G8['L'] / 2, 1.0), p822_conj=p822(CH['B'], CH['t'], 422.66, 1.0),
-          p822_G5=p822(CH['B'], CH['t'], G5['N'], 1.0), p822_G3=p822(TI['B'], TI['t'], G3['N'], 1.0),
+          p822_G5=p822(CH['B'], CH['t'], G5['N'], 1.0), p822_G3=p822(TI['B'], TI['t'], G3['N'], 1.0), p822_col=p822(COL['b'], COL['t'], G8['H'], 1.0),
           p9423_col=p9423(50, 50, 120, 6.35, 0)[0], p9423_TI=p9423(80, 80, 120, 6.35, 0)[0], a_w=a_w, nodos=An)),
           open('resultados.json', 'w'), indent=1, default=float)
 for k, v in sorted(R.items(), key=lambda kv: -kv[1]['u']):

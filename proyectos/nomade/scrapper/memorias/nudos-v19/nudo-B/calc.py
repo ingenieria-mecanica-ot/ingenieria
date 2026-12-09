@@ -45,9 +45,10 @@ SWT = dict(I=113, II=127, III=141); SWC = dict(I=130, II=145, III=163)
 
 # ------------------------------------------------------------ verificaciones (orden de la memoria)
 V = [  # clave, descripción, norma
-    ('W_G8_iso', 'Cordón cartela G8–ala del riel (filete $h=4{,}5$\\supu{S-B1})', 'ISO 5049-1 §6.1, tabla 10'),
-    ('W_G8_cir', 'Ídem, LRFD', 'CIRSOC 301 J.2.4'),
-    ('G8_metal', 'Cartela G8, sección contra el ala', 'CIRSOC 301 J.4.1, J.4.2'),
+    ('W_G8L_iso', 'Cordón de G8 en L (cara del ala + columna), filete $h=6$\\supu{S-B1}', 'ISO 5049-1 §6.1, tabla 10'),
+    ('W_G8L_cir', 'Ídem, LRFD', 'CIRSOC 301 J.2.4'),
+    ('G8L_metal', 'Cartela G8, metal base en los cordones', 'CIRSOC 301 J.4.1, J.4.2'),
+    ('G8L_col', 'Pared de la columna 50×50 bajo G8', 'CIRSOC 302 8.2.2'),
     ('G8_whit_C', 'Cartela G8, Whitmore a compresión', 'CIRSOC 301 J.4.4, E.3'),
     ('G8_whit_T', 'Cartela G8, Whitmore a tracción', 'CIRSOC 301 J.4.1'),
     ('G8_bloque', 'Cartela G8, bloque de corte', 'CIRSOC 301 J.4.3'),
@@ -73,16 +74,8 @@ V = [  # clave, descripción, norma
 umax = max(R[k]['u'] for k, _, _ in V)
 nofail = [k for k, _, _ in V if R[k]['u'] > 1]
 
-# ------------------------------------------------------------ ejemplo: cordón G8
-w = R['W_G8_cir']; cs = w['caso']; nu = NU[cs]
-a_w = K['a_w']; L8 = 186.33; A8 = 2 * a_w * L8; S8 = 2 * a_w * L8**2 / 6
-sig_n = -w['Fv'] * 1000 / A8; sig_m = abs(w['Mw']) * 1e6 / S8; sig_u = abs(w['Mu']) * 1e6 / (6.35 * a_w * L8)
-tau_u = abs(w['Fu']) * 1000 / A8
-sigma = w['sig']; tau = w['tau']
-sb = SA[cs] / (SWT[cs] if sigma >= 0 else SWC[cs]) * sigma / nu
-wcp = math.sqrt(sb**2 + 2 * (tau / nu)**2)
-h_req = 4.5 * R['W_G8_cir']['u']
-u6_cir = R['W_G8_cir']['u'] * 4.5 / 6; u5_cir = R['W_G8_cir']['u'] * 4.5 / 5
+import sys; sys.path.insert(0, '..')
+from texG8 import seccion
 
 # ------------------------------------------------------------ fatiga (Rev. 7, V19)
 FAT = [  # detalle, caso ISO tabla 18, U_C (todo clase C), U adoptado Rev. 7 (barrida B / entrada C)
@@ -103,9 +96,9 @@ FAT = [  # detalle, caso ISO tabla 18, U_C (todo clase C), U adoptado Rev. 7 (ba
 
 # ------------------------------------------------------------ supuestos e interpretaciones
 SUP = [
-    ('S-B1', 'Filete de la cartela G8 contra el ala del riel y del rigidizador R-AL', '$h=4{,}5\\mm$',
-     'No está en el STEP ni en el plano; la Rev.~7 lo deja ``a confirmar\'\'. Se toma el menor del criterio del 01/12/2026',
-     'Con 4,5 mm el cordón G8 no verifica por CIRSOC (107\\,\\%); con 5 mm sí', 'a verificar'),
+    ('S-B1', 'Filetes de la cartela G8 (contra el ala y la columna) y del rigidizador R-AL', 'G8: $h=6\\mm$ de cateto; R-AL: $h=4{,}5\\mm$',
+     'G8: el responsable (9 dic) dice que a priori era de 6 mm; no está en el STEP ni en el plano. R-AL: menor del criterio del 01/12/2026',
+     'Con 4,5 mm en G8 el uso sería 46\\,\\%: no gobierna', 'a verificar'),
     ('S-B2', 'Resistencia a tracción de las chapas F-24', '$F_u=370\\MPa$',
      'Valor de la plantilla del departamento (\\texttt{calc.py}); la tabla de IRAM-IAS U 500-503 no se leyó en esta sesión',
      'Solo el bloque de corte de G8 (36\\,\\%)', 'a verificar'),
@@ -116,7 +109,7 @@ SUP = [
 INT = [
     ('I-B1', 'Las expresiones de la tabla 9.4.14 del CIRSOC 302 dan directamente la resistencia de diseño $P_{dn}=\\phi P_{nn}$ (el encabezado de la tabla lo dice así y las fórmulas no traen otro $\\phi$).'),
     ('I-B2', 'Compresión de las cartelas por Whitmore: $K=1{,}2$ y largo libre medido sobre el eje del tubo (77 mm en G8; el solape en G5 y G4). Es del lado seguro; la norma no fija $K$ ni el largo para una cartela.'),
-    ('I-B3', 'Toda la fuerza de la Pratt pasa por el cordón G8–ala; no se cuenta el cordón vertical de G8 contra la columna. Es del lado seguro.'),
+    ('I-B6', 'Cartela G8 soldada en dos bordes (ala y columna): el reparto entre los dos cordones se toma con el método elástico de grupo de soldaduras (chapa rígida). La parte que pasa a la columna se verifica en la pared de la columna.'),
     ('I-B4', 'Rueda del carro sobre el ala superior con largo de apoyo $N=0$ (no se reparte a través del riel de 2¼″). Es del lado seguro.'),
     ('I-B5', 'La tabla 9.4.14 solo da resistencia axil para cordón doble Te: los momentos de la columna 50×50 se verifican en su cordón (Rev.~6), no en el ala.'),
 ]
@@ -145,7 +138,8 @@ Se verifican el metal base de cada pieza que recibe fuerza (alma y ala del riel,
 \textbf{{Fuera del alcance:}} el saliente 50×50 del apoyo de la cinta, que no está en el STEP (hilo de la unión cinta–puente); la rueda del carro y el riel de 2¼″ (hilo de traslación); la fatiga completa, que se toma de la memoria de fatiga Rev.~7 salvo el riel en el extremo de G8, recalculado (sección~\ref{{sec:fat}}).
 
 \begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}llX@{{}}}}\toprule Rev. & Fecha & Cambios\\\midrule
-0 & 9 de diciembre de 2026 & Primera emisión. Reemplaza, para este nudo, la sección de pared y cartelas (CIDECT~3) de la memoria de nudos soldados Rev.~6 y el modelo IDEA ``Nudo~2'' de la Rev.~3 (cargas anteriores).\\\bottomrule\end{{tabularx}}\end{{table}}
+0 & 9 de diciembre de 2026 & Primera emisión. Reemplaza, para este nudo, la sección de pared y cartelas (CIDECT~3) de la memoria de nudos soldados Rev.~6 y el modelo IDEA ``Nudo~2'' de la Rev.~3 (cargas anteriores).\\
+1 & 9 de diciembre de 2026 & Cartela G8 como grupo de soldadura en L (ala y columna, I-B6): se corrige el momento que aparecía al tomar solo el cordón contra el ala (107\,\% pasa a {pct(R['W_G8L_cir']['u'])}). Filete G8 de 6~mm de cateto (responsable). Pared de la columna bajo G8. Cadena de factores y fatiga en clase C con el riel en el extremo de G8 recalculado.\\\bottomrule\end{{tabularx}}\end{{table}}
 
 \section{{Normas y documentos de referencia}}
 \begin{{table}}[H]\centering\small\begin{{tabularx}}{{\linewidth}}{{@{{}}lXl@{{}}}}\toprule Documento & Uso en esta memoria & Leído\\\midrule
@@ -170,7 +164,7 @@ Eje de la Pratt & $43{{,}}6^\circ$ con el riel; corta el plano inferior del ala 
 Solapes y Whitmore & Pratt sobre G8: 80; cruz de techo sobre G5: 64 (111); cruz vertical sobre G4: 33 (88) mm\supu{{S-B3}} & Rev.~7\\
 Acero de riel y chapas (F-24) & $F_y=235\MPa$, $F_u=370\MPa$\supu{{S-B2}}, $E=200\,000\MPa$ & IRAM-IAS U 500-503\\
 Electrodo & E70, $F_{{EXX}}=480\MPa$\supu{{S-12}} & Rev.~6\\
-Filetes G8–ala y R-AL & $h=4{{,}}5\mm$, $a=0{{,}}707h={fm(a_w,2)}\mm$\supu{{S-B1}} & a confirmar\\\bottomrule\end{{tabularx}}\end{{table}}
+Filetes & G8: $h=6\mm$ de cateto, $a=4{{,}}24\mm$; R-AL: $h=4{{,}}5\mm$, $a={fm(K['a_w'],2)}\mm$\supu{{S-B1}} & G8: el responsable\\\bottomrule\end{{tabularx}}\end{{table}}
 
 \section{{Geometría del nudo}}
 Medida en el STEP (vistas de la figura~\ref{{fig:geo}}; cotas en mm desde bordes de pieza). La Pratt no toca el riel: va ranurada sobre la cartela G8, que cuelga del ala inferior \emph{{en el plano del alma}}, pegada a la columna. Las dos G8 y la columna forman bajo el ala una placa de $186+50+186=422\mm$. La transversal TS llega entre las alas, contra la chapa de cierre R-ALA L500 (de punta a punta de ala); detrás de su eje, el rigidizador R-AL une la chapa con el alma. G5 (horizontal, a media altura de la TS) recibe las cruces de techo; G4 (vertical, bajo la TS y el ala) recibe la cruz vertical.
@@ -203,8 +197,6 @@ Medida en el STEP (vistas de la figura~\ref{{fig:geo}}; cotas en mm desde bordes
 \draw[dim] (-25,-235) -- (25,-235) node[midway,below] {{50}};
 \draw[dim] (240,-60) -- (240,-204.5) node[midway,right] {{144}};
 \draw[dim] (0,-20) -- (63,-20) node[midway,above] {{63}};
-\draw[dim] (63,-140) -- (118.2,-140) node[midway,below] {{$e=55$}};
-\draw[thin,densely dotted] (118.2,-60) -- (118.2,-150);
 \node[align=left] at (330,-170) {{punto donde el eje\\ de la Pratt corta el ala}};
 \draw[->,thin] (285,-150) -- (70,-66);
 \end{{tikzpicture}}\\[6pt]
@@ -223,7 +215,7 @@ Medida en el STEP (vistas de la figura~\ref{{fig:geo}}; cotas en mm desde bordes
 \draw[dim] (190,-40) -- (190,40) node[pos=0.8,right] {{80}};
 \draw[dim] (66.35,-150) -- (116,-150) node[midway,below] {{56}};
 \end{{tikzpicture}}
-\caption{{Nudo B. Arriba: alzado en el plano del alma del riel (escala 1:59 aprox.), con el eje de las Pratt y la excentricidad $e$ entre el punto donde la fuerza llega al ala y el centro del cordón G8–ala. Abajo: corte transversal por el eje de la transversal TS (1:33 aprox.). Geometría del STEP 10.03 del 7 dic 2026.}}\label{{fig:geo}}
+\caption{{Nudo B. Arriba: alzado en el plano del alma del riel (escala 1:59 aprox.), con los ejes de las Pratt, que convergen en el nudo (eje del riel). Abajo: corte transversal por el eje de la transversal TS (1:33 aprox.). Geometría del STEP 10.03 del 7 dic 2026.}}\label{{fig:geo}}
 \end{{figure}}
 
 \section{{Cargas}}
@@ -246,35 +238,19 @@ La acción de una barra sobre el nudo es $+\mathbf E_J$ en su extremo J y $-\mat
 
 \subsection{{Camino de cada fuerza}}
 \begin{{itemize}}[leftmargin=1.3em,itemsep=1pt]
-\item Pratt: por la cartela G8 al ala inferior y al alma del riel. La fuerza llega al cordón G8–ala con la excentricidad $e=55\mm$ de la figura~\ref{{fig:geo}} (el momento se calcula con la fuerza y el punto reales en cada estado, no con $e$ fijo).
+\item Pratt: por la cartela G8, soldada al ala inferior y a la columna (grupo en L), al alma del riel y a la columna. Los ejes convergen en el nudo.
 \item Columna: directo al ala inferior, centrada con el alma.
 \item Transversal TS: a la chapa R-ALA L500 y, por el rigidizador R-AL, al alma.
 \item Cruces de techo: por G5 a la cara lateral de la TS. Cruz vertical: por G4 a la cara inferior de la TS y al ala.
 \end{{itemize}}
 
 \section{{Verificaciones}}
-\subsection{{Cordón de la cartela G8 contra el ala del riel (gobierna)}}\label{{sec:g8}}
-Dos filetes de $L={fm(L8,1)}\mm$, uno a cada lado de la chapa. Método de línea: área $A=2aL={fm(A8,0)}\mm^2$, módulo en el plano $S=2aL^2/6={fm(S8/1e3,1)}\cdot10^3\mm^3$. El momento sobre el centro del cordón es $\mathbf M_C=\mathbf M_O+(\mathbf O-\mathbf C)\times\mathbf F$, con O el nudo de RISA (eje del riel) y C el centro del cordón (${fm(K['x_G8'],0)}\mm$ a lo largo y $60\mm$ abajo).
-
-Estado más exigente: {st(w)}, Pratt {w['barra']}, caso {cs} ($\nu={fm(nu,2)}$). Fuerzas sobre la cartela: $F_\parallel={fm(w['Fu'])}\kN$ (a lo largo del riel), $F_\perp={fm(w['Fv'])}\kN$ (empuja hacia el ala), $M_C={fm(w['Mw'],2)}\kNm$.
-\begin{{gather*}}
-\sigma=-\frac{{F_\perp}}{{A}}-\frac{{|M_C|}}{{S}}-\frac{{|M_u|}}{{t\,a\,L}}={fm(sig_n)}-{fm(sig_m)}-{fm(sig_u)}={fm(sigma)}\MPa\ \text{{(compresión)}},\qquad
-\tau={fm(tau)}\MPa\\
-\textbf{{ISO 5049-1, §6.1:}}\quad \bar\sigma=\frac{{\sigma_a}}{{\sigma_{{w,adm}}}}\,\frac{{\sigma}}{{\nu}}=\frac{{{SA[cs]}}}{{{SWC[cs]}}}\cdot\frac{{{fm(sigma)}}}{{{fm(nu,2)}}}={fm(sb)}\MPa\\
-\sigma_{{wcp}}=\sqrt{{\bar\sigma^2+2(\tau/\nu)^2}}={fm(wcp)}\MPa\le\sigma_a={SA[cs]}\MPa\Rightarrow\resultado{{{fm(R['W_G8_iso']['u']*100,0)}\,\%}}\ \cumple\\
-\textbf{{CIRSOC 301, J.2.4:}}\quad f=\sqrt{{\sigma^2+\tau^2}}={fm(math.hypot(sigma,tau))}\MPa\\ \phi F_{{nw}}=0{{,}}60\cdot0{{,}}6\cdot480={fm(K['phi_w'])}\MPa\ \Rightarrow\ \resultado{{{fm(R['W_G8_cir']['u']*100,0)}\,\%}}\ \nocumple
-\end{{gather*}}
-($\sigma_{{w,adm}}$: tabla 10, filete, compresión transversal, Fe 360 caso {cs}; $\sigma_a$: tabla 6.) El momento de la excentricidad duplica la tensión normal.
-
-\textbf{{Lectura.}} Con el filete supuesto de 4,5~mm verifica por ISO 5049-1 (la norma que rige) y no por CIRSOC (107\,\%). El cordón necesario por CIRSOC es $h\ge{fm(h_req,2)}\mm$: con $h=5\mm$ el uso baja a {pct(u5_cir)} y con $h=6\mm$ a {pct(u6_cir)}. Además el cálculo es del lado seguro: no cuenta el cordón vertical de G8 contra la columna (I-B3). \textbf{{Hace falta saber el filete real de G8 contra el ala}} (S-B1).
-
-\textbf{{Metal base de G8 contra el ala.}} La misma fuerza por unidad de largo, sobre la chapa de 6,35: $\sigma={fm(R['G8_metal']['sig'])}$, $\tau={fm(R['G8_metal']['tau'])}\MPa$; $\sqrt{{(\sigma/0{{,}}9F_y)^2+(\tau/0{{,}}9\cdot0{{,}}6F_y)^2}}=\resultado{{{fm(R['G8_metal']['u']*100,0)}\,\%}}$ \cumple. No depende del filete.
-
+{seccion(R, fm, pct, st, 'el ala inferior del riel')}
 \subsection{{Cartela G8: Whitmore y bloque de corte}}
 Ancho de Whitmore desde las líneas de soldadura del tubo ranurado ($w=80-6{{,}}35=73{{,}}65\mm$), con $30^\circ$ (criterio aprobado el 9 dic): $b_W=w+2L\tan30^\circ=73{{,}}65+2\cdot80\cdot0{{,}}577={fm(K['bW'])}\mm$.
 \begin{{gather*}}
 \text{{Tracción (J.4.1):}}\ \phi R_n=0{{,}}9F_yb_Wt={fm(K['phiT_W'])}\kN;\quad N={fm(tw['N'])}\kN\ ({st(tw)})\Rightarrow\resultado{{{pct(tw['u'])}}}\\
-\text{{Compresión (J.4.4 y E.3):}}\ \lambda_c=\frac{{KL}}{{r\pi}}\sqrt{{F_y/E}}=\frac{{1{{,}}2\cdot77}}{{1{{,}}833\,\pi}}\sqrt{{235/200\,000}}={fm(K['lam'],3)},\ \\ F_{{cr}}=0{{,}}658^{{\lambda_c^2}}F_y={fm(K['Fcr'])}\MPa, \phi_cP_n=0{{,}}85F_{{cr}}b_Wt={fm(K['phiC_W'])}\kN;\quad N={fm(g['N'])}\kN\ ({st(g)})\Rightarrow\resultado{{{pct(g['u'])}}}\\
+\text{{Compresión (J.4.4 y E.3):}}\ \lambda_c=\frac{{KL}}{{r\pi}}\sqrt{{F_y/E}}=\frac{{1{{,}}2\cdot77}}{{1{{,}}833\,\pi}}\sqrt{{235/200\,000}}={fm(K['lam'],3)},\ \\ F_{{cr}}=0{{,}}658^{{\lambda_c^2}}F_y={fm(K['Fcr'])}\MPa,\\ \phi_cP_n=0{{,}}85F_{{cr}}b_Wt={fm(K['phiC_W'])}\kN;\quad N={fm(g['N'])}\kN\ ({st(g)})\Rightarrow\resultado{{{pct(g['u'])}}}\\
 \text{{Bloque de corte (J.4.3):}}\ A_{{gv}}=2\cdot80\cdot6{{,}}35,\ A_{{nt}}=73{{,}}65\cdot6{{,}}35\\ \phi R_n=0{{,}}75\min(0{{,}}6F_uA_{{nv}},0{{,}}6F_yA_{{gv}})+F_uA_{{nt}}={fm(K['phi_BS'])}\kN\Rightarrow\resultado{{{pct(bs['u'])}}}
 \end{{gather*}}
 
@@ -335,7 +311,7 @@ Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP
 \begin{{table}}[H]\centering\scriptsize\begin{{tabularx}}{{\linewidth}}{{@{{}}>{{\raggedright\arraybackslash}}X>{{\raggedright\arraybackslash}}p{{3.1cm}}p{{3.3cm}}rl@{{}}}}\toprule Verificación & Norma & Estado más exigente & Uso & \\\midrule
 {tabla_res}
 \bottomrule\end{{tabularx}}\caption{{Máximo de cada verificación en los 16 nudos B, 14 corridas y LC 8–68. Posición: CEN centrado, DER derecha, DEC derecha–centro, IZQ, IZC, RCI rueda der.–centro izq., RCD rueda izq.–centro der.; 27,5 o 40 = contrapeso.}}\end{{table}}
-\textbf{{Recomendación.}} Confirmar el filete de las cartelas G8 contra el ala del riel. Si es de 5~mm o más, el nudo B verifica entero a resistencia. Si es de 4,5~mm, verifica por ISO 5049-1 (97\,\%, la que rige) pero no por CIRSOC (107\,\%): conviene recargar el cordón a 6~mm en los 32 lados de G8 sobre el riel. En fatiga, el riel en el extremo de G8 recalculado da 79\,\% en clase C; el resto de los detalles se recalcula con script.
+\textbf{{Recomendación.}} El nudo B verifica entero a resistencia con el filete de G8 de 6~mm de cateto (cordón de G8 {pct(R['W_G8L_cir']['u'])} por CIRSOC). Queda confirmar ese filete en el plano (S-B1). En fatiga, el riel en el extremo de G8 recalculado da 79\,\% en clase C; el resto de los detalles se recalcula con script.
 
 \section{{Registro de supuestos}}\label{{sec:sup}}
 \begin{{table}}[H]\centering\scriptsize\begin{{tabularx}}{{\linewidth}}{{@{{}}l>{{\raggedright\arraybackslash}}p{{2.6cm}}>{{\raggedright\arraybackslash}}p{{2.2cm}}X>{{\raggedright\arraybackslash}}p{{2.6cm}}l@{{}}}}\toprule ID & Dato & Valor & Fuente o justificación & Impacto & Estado\\\midrule
@@ -347,15 +323,15 @@ Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP
 \item Datos cotejados con el STEP del 7 dic (riel, chapas, tubos, ángulo y eje de la Pratt) y con el modelo RISA V19.
 \item Cláusulas leídas en esta sesión: ISO 5049-1 §6.1 y tablas 6 y 10; CIRSOC 301 J.2.4, tabla J.2.5, J.4.1 a J.4.4, J.10.1 a J.10.3, J.10.5, E.3; CIRSOC 302 8.2.2, 9.4.4, tablas 9.4.13 y 9.4.14 (cotejadas con la imagen de la página).
 \item Aritmética por código (\texttt{{verif\_B.py}}, \texttt{{calc.py}}); equilibrio de fuerzas de cada nudo controlado.
-\item Orden de magnitud: el cordón G8 lleva una Pratt de unos 100~kN con 55~mm de excentricidad, coherente con un uso cercano a 1 para 4,5~mm de filete.
+\item Orden de magnitud: una Pratt de unos 100~kN repartida en $2806\mm^2$ de garganta (grupo en L, $h=6$) da unos 36~MPa medios, contra 173~MPa de resistencia: uso del orden de 30\,\%, como sale.
 \item Revisión independiente: \conf.
 \end{{itemize}}
 
 \section{{Pendientes}}
 \begin{{itemize}}[leftmargin=1.3em,itemsep=1pt]
-\item Filete real de G8 contra el ala del riel (S-B1).
+\item Confirmar en el plano el filete de G8 de 6~mm de cateto (S-B1).
 \item Fatiga de todos los detalles por script, en clase C (la Rev.~7 no tiene scripts).
-\item Interpretaciones I-B1 a I-B5.
+\item Interpretaciones I-B1, I-B2, I-B4 a I-B6.
 \item Control con IDEA StatiCa del nudo B con cargas V19 (Excel de cargas de este hilo).
 \end{{itemize}}
 
@@ -376,7 +352,7 @@ pre = tex.split('\\tableofcontents')[0]
 pre = pre.replace('marca/laurus-logo-sin-bajada.pdf', str(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf'))
 VARS = dict(titulo='Nudo superior tipo (B) bajo el riel HEB',
             subtitulo='Puente recuperador Scrapper · cargas RISA V19 · resistencia y fatiga',
-            titulo_corto='Nudo superior B (V19)', rev='0', fecha='9 de diciembre de 2026',
+            titulo_corto='Nudo superior B (V19)', rev='1', fecha='9 de diciembre de 2026',
             norma_base='ISO 5049-1:1994', normas_compl='CIRSOC 301-2018, CIRSOC 302-2005',
             origen_cargas='RISA V19, 14 corridas, LC 8--68', origen_geometria='STEP 10.03 Scrapper (7 dic 2026)',
             scripts='\\texttt{verif\\_B.py}, \\texttt{calc.py}')
@@ -386,8 +362,8 @@ def blk(k, rows):
     pre = re.sub(rf"(%% BEGIN:{k}\n).*?(%% END:{k})", lambda m: m.group(1) + rows + "\n" + m.group(2), pre, flags=re.S)
 blk('FLAG_SUPUESTOS', '\\supuestostrue')
 blk('CASOS', 'Nudos & 16 (líneas $\\pm750$, a $\\pm2113$, $\\pm4163$, $\\pm6213$, $\\pm8263\\mm$)\\\\')
-port = [('Cordón G8–ala, ISO 5049-1 (rige)', 'W_G8_iso'), ('Cordón G8–ala, CIRSOC 301', 'W_G8_cir'),
-        ('Cartela G8 contra el ala (metal base)', 'G8_metal'), ('Pared de la transversal bajo G5', 'G5_822'),
+port = [('Cordón G8 en L, ISO 5049-1 (rige)', 'W_G8L_iso'), ('Cordón G8 en L, CIRSOC 301', 'W_G8L_cir'),
+        ('Pared de la transversal bajo G5', 'G5_822'), ('Cartela G8, Whitmore a compresión', 'G8_whit_C'),
         ('Alma del riel bajo la rueda', 'J102_rueda'), ('Resto de las verificaciones', None)]
 rows = []
 for d, k in port:
