@@ -1,20 +1,27 @@
 # Marca Laurus
 
-Logo: `laurus-logo-color.jpg` (versión color sobre blanco, 425 × 326 px, recibido el 8 dic 2026). Para imprimir en grande hace falta el vectorial (SVG o PDF): pendiente.
+Recibido del responsable el 8 dic 2026. No hay manual de marca disponible.
 
-## Paleta (medida sobre el logo, no es el manual de marca)
-
-| Nombre | HEX | Uso propuesto |
+| Archivo | Qué es | Uso |
 |---|---|---|
+| `laurus-logo-sin-bajada.svg` | Vectorial, sin la bajada "We deliver future" (Adobe Illustrator) | Artefactos (embebido en el HTML) |
+| `laurus-logo-sin-bajada.pdf` | El mismo, convertido con `rsvg-convert` | Portada de las memorias LaTeX |
+| `laurus-logo-color.png` / `.jpg` | Con bajada, 425 × 326 px | Solo pantalla; chico para imprimir |
+
+El calco de SolidWorks (`.p2d`) no se guarda acá: contiene la misma imagen y una ruta local de la PC.
+
+## Paleta (valores del SVG oficial)
+
+| Nombre | HEX | Uso |
+|---|---|---|
+| Verde oscuro | `#0A6836` | Acento: reglas, franjas y marcadores de título |
+| Verde medio | `#509642` | Detalle |
 | Verde claro | `#80C342` | Detalle |
-| Verde medio | `#519643` | Detalle |
-| Verde oscuro | `#0A6836` | Reglas y títulos de portada |
-| Negro | `#000000` | Texto |
+| Negro | `#000000` | Texto del logo |
 
-Los valores salen de la mediana de píxeles del JPG: pueden diferir en algún punto de los oficiales. Si hay manual de marca, mandan sus valores.
+## Reglas de uso
 
-## Uso
-
-- Memorias: el logo va en la portada (`plantilla_memoria.tex` lo incluye si existe `marca/laurus-logo-color.jpg` junto al .tex o en `plantillas/marca/`).
-- Artefactos: logo en el encabezado. El acento amarillo `#d9a400` de la plantilla de estilo no cambia hasta que lo decida quien administra el departamento.
+- Memorias: logo en la portada; el color `grua` de la plantilla es el verde oscuro.
+- Artefactos: logo en el encabezado; `--accent` es el verde oscuro.
+- Los colores de significado no cambian: verifica `#2C7A4B`, supuesto `#9A6200`, no verifica `#B0372B`, pieza nueva `#D85A30`.
 - Otras marcas (Nómade, Arien): se agregan acá cuando tengan logo propio.

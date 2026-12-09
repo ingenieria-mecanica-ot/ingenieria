@@ -11,7 +11,7 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §8 y §9; estilo en `plantillas/pl
 Leer `proyectos/<proyecto>/artefactos/INDICE.md`. Si ya hay un artefacto para lo mismo, **se actualiza en el mismo link** (no se crea otro). Su fuente está en `proyectos/<proyecto>/artefactos/<nombre>/index.html`.
 
 ## 2. Estilo (no se cambia salvo pedido explícito)
-Leer `plantilla-estilo-artefactos.md` antes de escribir. Ficha técnica de taller, neutros acero, IBM Plex, acento #d9a400, piezas nuevas #d85a30. Limpio y legible, sin páginas "manchadas". Toda matemática en LaTeX renderizado (MathJax), nunca en texto plano.
+Leer `plantilla-estilo-artefactos.md` antes de escribir. Ficha técnica de taller, neutros acero, IBM Plex, acento verde de marca #0a6836 (logo y paleta en `plantillas/marca/`), piezas nuevas #d85a30. Limpio y legible, sin páginas "manchadas". Toda matemática en LaTeX renderizado (MathJax), nunca en texto plano.
 
 ## 3. Contenido
 - Recomendaciones y cambios de diseño: **esquemas 3D interactivos (rotables)**, no esquemas en líneas.
