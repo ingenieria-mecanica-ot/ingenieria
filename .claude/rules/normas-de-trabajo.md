@@ -73,6 +73,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
 6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
+6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
 
 ## 7. Memorias técnicas
 
@@ -173,5 +174,6 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |
+| 2.0 (agregado) | 9 dic 2026 | §6.8: esfuerzos solo del modelo estructural del proyecto; sin modelos paralelos propios. |
 | 2.0 | 8 dic 2026 | Reglas de departamento, no de una persona ni de un proyecto: salen las listas de normas técnicas y los criterios de diseño (pasan a cada subproyecto); se agregan los niveles proyecto, subproyecto y persona; `DESCARTES.md` y handoff maestro; MATLAB en el software. |
 | 1.0–1.2 | 7 dic 2026 | Primera consolidación (instrucciones del proyecto clásico y preferencias sep–dic 2026); repo, plugin, decisiones y handoffs. |
