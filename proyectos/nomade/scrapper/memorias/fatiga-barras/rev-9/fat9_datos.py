@@ -38,9 +38,13 @@ def fuerzas(k, m, lc):
         if not C[k].interior(m):
             st = np.linspace(0, C[k].L[m], 5); b = np.array([C[k].at(m, lc, x, np.zeros(3), 1, []) for x in st]); R = SEC[k][IX[m], lc - 8].astype(float)
             w = np.array([np.sum(st * (b - R)[:, i]) / np.sum(st * st) for i in range(3)]); err = np.abs(np.array([C[k].at(m, lc, x, w, 1, []) for x in st]) - R).max()
-        FIT[key] = (w, ld, err)
-    return FIT[key]
-res = []; errmax = 0
+        st = np.linspace(0, C[k].L[m], 5); R = SEC[k][IX[m], lc - 8].astype(float)
+        c0_, c1_ = (np.array([C[k].at(m, lc, x, w, sd, ld) for x in st]) for sd in (-1, 1))
+        b = np.where(np.abs(c0_ - R) <= np.abs(c1_ - R), c0_, c1_)
+        errMPa = float(np.abs(esq(b, prop(m)) - esq(R, prop(m))).max() * 1.5)   # sin ν, en las 4 esquinas
+        FIT[key] = (w, ld, err, errMPa)
+    return FIT[key][:3]
+res = []; errmax = 0; ERRG = {}
 for m in PUENTE:
     p = prop(m); pts = puntos(m)
     xs = sorted(pts)
@@ -49,7 +53,7 @@ for m in PUENTE:
         S = np.zeros((len(POS), 10, len(xs), 6))
         for i, k in enumerate(POS):
             for lc in range(8, 18):
-                w, ld, err = fuerzas(k, m, lc); errmax = max(errmax, err)
+                w, ld, err = fuerzas(k, m, lc); errmax = max(errmax, err); g_ = MEM[m]['set']; ERRG[g_] = max(ERRG.get(g_, 0), FIT[(k, m, lc)][3])
                 S[i, lc - 8] = [C[k].at(m, lc, x, w, side, ld) for x in xs]
         sig = esq(S, p)                                # [pos, lc, x, 4]
         for c in (27.5, 40.0):
@@ -78,8 +82,8 @@ for r in res:
         dd = D.setdefault(tipo, dict(U=0, best=None))
         if U > dd['U']: dd['U'] = U; dd['best'] = r
 out = dict(errmax=float(errmax), grupos={s: dict(U=g['U'], K4=g['K4'], n=len(g['ends']), nK4=len(g['ends4']), best=g['best']) for s, g in G.items()},
-           heb=D, n_puntos=len(res))
+           heb=D, n_puntos=len(res), n_distintos=len({(r[0], r[2]) for r in res}), err_MPa=ERRG)
 json.dump(out, open(rutas.AQUI / 'fat9_datos.json', 'w'), indent=1, default=float)
-print('error máximo de la reconstrucción contra las estaciones [kN; kN·m]:', round(errmax, 2))
+print('error máximo de la reconstrucción contra las estaciones [kN; kN·m]:', round(errmax, 2)); print('error en tensión por grupo [MPa]:', {NOMBRE[g]: round(v, 2) for g, v in ERRG.items()})
 for s, g in sorted(out['grupos'].items(), key=lambda kv: -kv[1]['U']): print(f"{NOMBRE[s]:34s} U={g['U']:.3f} K4={g['K4']:.2f} n={g['n']} nK4={g['nK4']} {g['best'][0]} x={g['best'][2]} {g['best'][3]}")
 for t, dd in D.items(): print('HEB', t, round(dd['U'], 3), dd['best'][:9])

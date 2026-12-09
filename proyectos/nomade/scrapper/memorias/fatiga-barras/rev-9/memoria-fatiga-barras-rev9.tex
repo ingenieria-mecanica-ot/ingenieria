@@ -222,9 +222,10 @@ Rozamiento & sin él (modelo RISA) y con él (I-3, a confirmar)\\
 \begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
-Barras del puente, modelo RISA, clase C & \usowarn{99} & \cumple\\
+Riel HEB con la rueda como carga móvil & estimado 1,2–1,4 & No demostrado\\
+Barras del puente en las 7 posiciones de RISA, clase C & \usowarn{99} & \cumple\\
 Riel HEB bajo la rueda del carro, K3 & \usowarn{98} & \cumple\\
-Apoyo fijo de la cinta con rozamiento (I-3) & 2{,}29 & \nocumple\\
+Apoyo fijo de la cinta con rozamiento (control) & 2{,}31 & Rige la memoria cinta--puente\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -243,7 +244,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-025 curvas $\sigma_D$ leídas en forma digital; S-034 topes del riel del carro no modelados en el STEP; S-035 rozamiento de los apoyos deslizantes.
+S-026 programa de vaciado; S-025 curvas $\sigma_D$ leídas en forma digital; S-034 topes del riel del carro no modelados en el STEP; S-035 rozamiento de los apoyos deslizantes.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -255,7 +256,7 @@ S-025 curvas $\sigma_D$ leídas en forma digital; S-034 topes del riel del carro
 % =====================================================================
 \section{Objeto, alcance y revisiones}
 % =====================================================================
-Verificar a fatiga, según la ISO 5049-1:1994 cláusula 7, las barras del puente (grupos 1\_ del modelo): extremos soldados, nudos intermedios de las barras físicas y los detalles soldados a mitad de barra sobre el riel HEB 120, con las cargas de las 14 corridas RISA V19. Revisa la Rev.~8: agrega los puntos que el reporte de RISA no informa, los detalles del riel medidos en el STEP y el rozamiento de los apoyos de la cinta.
+Verificar a fatiga, según la ISO 5049-1:1994 cláusula 7, las barras del puente (grupos 1\_ del modelo): extremos soldados, nudos intermedios de las barras físicas y los detalles soldados a mitad de barra sobre el riel HEB 120, con las cargas de las 14 corridas RISA V19. Revisa la Rev.~8: agrega los puntos entre estaciones de RISA, los detalles del riel medidos en el STEP y el rozamiento de los apoyos de la cinta.
 
 \textbf{Fuera del alcance:} barras del carro del redler (hilo del carro); nudos, cartelas G1–G9 y uniones (hilo de nudos); topes de la barra de rodadura como pieza (memoria de topes); corte a fatiga (tablas 22–24).
 
@@ -290,11 +291,12 @@ IRAM-IAS U 500-503:2012 & F-24 equivalente al Fe 360 & En el proyecto\\
 \textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:INTERPRETACIONES
-\item \textbf{I-1, clase C en todo:} la clase se asigna a cada elemento por su cantidad total de ciclos (§7.2.1) y la tensión máxima se supone en casi todos ellos (§7.2.3). La norma no trae regla para separar familias de ciclos: no se usa el criterio B/C de la Rev.~7. — Estado: \conf.
+\item \textbf{I-1, clase C en todo:} la clase se asigna a cada elemento por su cantidad total de ciclos (§7.2.1) y la tensión máxima se supone en casi todos ellos (§7.2.3). La norma no trae regla para separar familias de ciclos: no se usa el criterio B/C de la Rev.~7. Contradice D-23 (unión cinta--puente en clase B, 4/12): aplicado a los postes de esa unión, C queda del lado seguro; la regla única la decide el responsable (interpretación n.º 3). — Estado: \conf.
 \item \textbf{I-2:} el contrapeso es fijo durante la operación: el ciclo se arma por contrapeso (27,5 o 40~kN) y rige el peor (igual que la Rev.~8). — Estado: \conf.
 \item \textbf{I-3, rozamiento:} los 20 apoyos deslizantes transmiten $\mu\,(|F_v|+|F_t|)$, $\mu=0{,}30$, que se acumula en el apoyo fijo de su línea y se invierte en cada barrida (criterio de la memoria unión cinta--puente Rev.~2). — Estado: \conf.
 \item \textbf{I-4, topes del riel del carro:} cuadrado de $\tfrac58$" (15,9~mm) sobre el ala de 11~mm: caso 344 ($e_1\le1{,}5\,e_2$), K3 (interpretación pendiente n.º 10 del registro). — Estado: \conf.
-\item \textbf{I-5:} chapas de cierre R-ALA fabricadas con extremo recto: caso 441 (K4), igual que la Rev.~7 de soldaduras. — Estado: \conf.
+\item \textbf{I-5:} chapas de cierre R-ALA fabricadas con extremo recto: caso 441 (K4), igual que la Rev.~7 de soldaduras. Se aplica K4 en las cuatro esquinas, aunque la chapa está solo del lado interior (lado seguro). — Estado: \conf.
+\item \textbf{I-6, rueda como carga móvil:} la envolvente sobre la posición de la rueda exige superponer su efecto local sobre las corridas, y D-32 no permite superponer. Sin eso el riel HEB no queda demostrado. — Estado: \conf.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -330,7 +332,7 @@ Curvas $\sigma_D$ & tablas 20 y 21, Fe 360 (tabla~\ref{tab:curvas}) & Lectura di
 \item §7.2.1: clase por cantidad de ciclos que ve cada elemento: A de $2\times10^4$ a $2\times10^5$; B de $2\times10^5$ a $6\times10^5$; C más de $6\times10^5$.
 \item §7.2.2: $\kappa=\sigma_{min}/\sigma_{max}$, con $\sigma_{max}$ la de mayor valor absoluto, con su signo.
 \item §7.2.3: ``se supone que la tensión máxima $\sigma_{max}$ se alcanza casi siempre en los ciclos en los que se basa la vida del aparato''.
-\item §7.3: $|\sigma_{max}|\le\sigma_D(\kappa)$ de la tabla 21 (clase C) para el caso constructivo de la tabla 18. Los bulones de alta resistencia pretensados no se verifican.
+\item Condición: $|\sigma_{max}|\le\sigma_D(\kappa)$ de la tabla 21 (clase C) para el caso constructivo de la tabla 18 (definición de $\sigma_D$, §7.2). §7.3 enumera las tablas y excluye los bulones de alta resistencia pretensados.
 \end{enumerate}
 
 \subsection{Clase de ciclos (I-1)}\label{sec:clase}
@@ -342,17 +344,17 @@ Con los datos del programa de vaciado (tabla de datos) y una altura de frente $h
 N_{ent}=\frac{130\cdot48\,723\ \mathrm{t}}{0{,}725\cdot0{,}45\cdot1{,}5\cdot h}\ ,\qquad N=N_{ent}\left(1+\tfrac{1}{25}\right)\\
 h=1\,\mathrm{m}:\ N_{ent}=1{,}29\times10^{7},\ N=1{,}35\times10^{7}\qquad N>6\times10^5\iff h<\resultado{22{,}4\ \mathrm{m}}
 \end{gather*}
-Con clase C el resultado no depende del frente de 1~m de las revisiones anteriores: cualquier frente menor que 22{,}4~m da más de $6\times10^5$ ciclos. La pila no llega a esa altura (carpa de 40 × 30~m).
+Con clase C el resultado no depende del frente de 1~m de las revisiones anteriores: cualquier frente menor que 22{,}4~m da más de $6\times10^5$ ciclos. Los datos del programa (130 locaciones, 48\,723~t por locación, carril, avance y 25 carriles) son el supuesto S-026, a verificar; el margen sobre el frente de 1~m es de unas 22 veces.
 
 \subsection{Esfuerzos en todos los puntos de cada barra}\label{sec:recon}
 RISA informa 5 estaciones por barra física. En el riel HEB, el cordón, las diagonales y las transversales hay nudos intermedios entre estaciones (rueda del carro, montantes, cruces): ahí cambia la pendiente del momento y el máximo no siempre cae en una estación. Los esfuerzos se reconstruyen por equilibrio en cualquier abscisa $x$:
 \[
 \mathbf S(x)=\mathbf E_I-\sum_{x_k<x}\mathbf q_k-\mathbf w\,x,\qquad \mathbf M(x)=\mathbf M_I-x\,\mathbf e_x\times\mathbf F_I-\sum_{x_k<x}\left[\mathbf m_k+(x_k-x)\,\mathbf e_x\times\mathbf q_k\right]+\tfrac{x}{2}\,\mathbf e_x\times\mathbf w\,x
 \]
-con $\mathbf E_I$ las fuerzas de extremo de RISA, $\mathbf q_k,\mathbf m_k$ las que le transmiten las barras conectadas en el nudo $k$ (de sus fuerzas de extremo, en ejes locales) y $\mathbf w$ la carga repartida (peso propio), ajustada con las estaciones. \textbf{Control:} contra las 5 estaciones de RISA en las 14 corridas y las 10 combinaciones, el error máximo es 1{,}27~(kN o kN·m). En los nudos se evalúan los dos lados.
+con $\mathbf E_I$ las fuerzas de extremo de RISA, $\mathbf q_k,\mathbf m_k$ las que le transmiten las barras conectadas en el nudo $k$ (de sus fuerzas de extremo, en ejes locales) y $\mathbf w$ la carga repartida (peso propio), ajustada con las estaciones. \textbf{Control:} contra las 5 estaciones de RISA en las 14 corridas y las 10 combinaciones, el error máximo es 0{,}52~(kN o kN·m); en tensión, 3{,}1~MPa en el riel HEB y 3{,}9~MPa como máximo (diagonales Pratt). En el nudo que cae en una estación RISA mezcla los lados por componente: se elige el lado componente por componente. En los nudos se evalúan los dos lados.
 
 \subsection{Tensión y ciclo}
-En cada punto, en las cuatro esquinas: $\sigma=\frac{1}{1{,}5}\left(-\frac{N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\right)$ (tracción $+$; $N$ de RISA, compresión $+$). Para cada contrapeso, con las 7 posiciones y las 10 combinaciones del caso I (70 valores): $\sigma_{max}$, $\kappa$ y $U=|\sigma_{max}|/\sigma_{D,C}(\kappa)$. Puntos verificados: 40\,304.
+En cada punto, en las cuatro esquinas: $\sigma=\frac{1}{1{,}5}\left(-\frac{N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\right)$ (tracción $+$; $N$ de RISA, compresión $+$). Para cada contrapeso, con las 7 posiciones y las 10 combinaciones del caso I (70 valores): $\sigma_{max}$, $\kappa$ y $U=|\sigma_{max}|/\sigma_{D,C}(\kappa)$. Puntos distintos verificados: 2\,519 (40\,304 combinaciones de punto, lado del nudo, contrapeso y esquina).
 
 \subsection{Casos constructivos (tabla 18)}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
@@ -364,7 +366,7 @@ En cada punto, en las cuatro esquinas: $\sigma=\frac{1}{1{,}5}\left(-\frac{N}{A}
 \end{itemize}
 
 \subsection{Curvas admisibles}
-Lectura digital de las tablas 20 y 21 de la Rev.~8 (sin cambios; S-025). En la zona que gobierna (compresión, $\kappa\approx0{,}2$) coincide con la Rev.~7 de soldaduras: $\sigma_D=109{,}0\MPa$ en las dos.
+Lectura digital de las tablas 20 y 21 de la Rev.~8 (sin cambios; S-025). En la zona que gobierna (compresión, $\kappa\approx0{,}2$) difiere de la Rev.~7 de soldaduras en menos de 1~MPa ($\kappa=0{,}219$: 108,9 contra 108,5~MPa). En tracción K3 con $\kappa$ de 0,6 a 0,75 las dos lecturas difieren hasta 7~MPa (no gobierna). Los valores de la tabla 21 no se pudieron cotejar con el texto: el .md solo trae el gráfico.
 \begin{table}[H]\centering\scriptsize\caption{$\sigma_D$ [MPa], clase C, Fe 360. Entre puntos se interpola linealmente; en $\kappa=1$, 160\,MPa.}\label{tab:curvas}
 \begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Curva & $-1$ & $-0{,}75$ & $-0{,}5$ & $-0{,}25$ & 0 & 0,25 & 0,5 & 0,75 & 0,9\\\midrule
@@ -420,8 +422,8 @@ Topes del riel del carro & cuadrado $\tfrac58$" × 200 & 84 & \textbf{no modelad
 % =====================================================================
 Barra M431, a 1\,600~mm del extremo I (nudo de la rueda de la posición RUEDA IZQ -- CENTRO DERECHO, a 450~mm del nudo de 2,11~m), contrapeso 40{,}0\,kN. Esa sección no es estación de RISA: la Rev.~8 tomaba la estación vecina, a 62,5~mm, con $-102{,}1\MPa$.
 \begin{gather*}
-\sigma_{max}=-107{,}0\MPa\ (\text{compresión}),\qquad \kappa=0{,}219,\qquad \sigma_{D,C}(\kappa;\ \mathrm{K3})=108{,}9\MPa\\
-U=\frac{|\sigma_{max}|}{\sigma_D}=\frac{|-107{,}0|}{108{,}9}=\resultado{\usowarn{98}}\quad\text{\cumple}
+\sigma_{max}=-107{,}1\MPa\ (\text{compresión}),\qquad \kappa=0{,}219,\qquad \sigma_{D,C}(\kappa;\ \mathrm{K3})=108{,}9\MPa\\
+U=\frac{|\sigma_{max}|}{\sigma_D}=\frac{|-107{,}1|}{108{,}9}=\resultado{\usowarn{98}}\quad\text{\cumple}
 \end{gather*}
 La rueda apoya sobre la barra de rodadura de 2¼", que reparte la carga sobre el riel: tomarla puntual en el nudo es del lado seguro.
 
@@ -451,9 +453,9 @@ Cruces verticales 80×80 & 30 & M210 0 & 40{,}0 & -28{,}8 & 0{,}43 & 22\,\% & 0{
 Punto & Caso & Barra y $x$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$\\\midrule
 %% BEGIN:TABLA_HEB
 extremo de chapa de cierre R-ALA & 441 (K4) & M641 50 & -81{,}4 & 0{,}36 & \usowarn{99}\\
-bajo la rueda del carro (nudo de la rueda) & 347 / 344 (K3) & M431 1\,600 & -107{,}0 & 0{,}22 & \usowarn{98}\\
-envolvente de los topes (cada 25 mm) & 344 (K3) & M431 1\,575 & -104{,}3 & 0{,}23 & \usowarn{95}\\
-extremo de barra física & 347 (K3) & M431 2\,050 & -89{,}6 & 0{,}24 & 81\,\%\\
+bajo la rueda del carro (nudo de la rueda) & 347 / 344 (K3) & M431 1\,600 & -107{,}1 & 0{,}22 & \usowarn{98}\\
+envolvente de los topes (cada 25 mm) & 344 (K3) & M431 1\,575 & -104{,}4 & 0{,}23 & \usowarn{95}\\
+extremo de barra física & 347 (K3) & M431 2\,050 & -89{,}4 & 0{,}24 & 81\,\%\\
 nudo con montante o cruce & 347 (K3) & M439 1\,025 & -80{,}5 & 0{,}37 & 65\,\%\\
 rigidizador R-AL fuera de nudo & 333 (K3) & M443 1\,850 & -65{,}9 & 0{,}34 & 54\,\%\\
 %% END:TABLA_HEB
@@ -468,14 +470,17 @@ rigidizador R-AL fuera de nudo & 333 (K3) & M443 1\,850 & -65{,}9 & 0{,}34 & 54\
 \addplot[thick,union] coordinates {(-1,40.7) (-0.75,46.5) (-0.5,53.7) (-0.25,63.1) (0,78.2) (0.25,93.1) (0.5,118.1) (0.75,160.0) (0.9,160.0) (1.0,160.0)}; \addlegendentry{K3 tracción}
 \addplot[only marks,mark=square*,mark size=1.8pt,nueva] coordinates {(0.545,35.9) (0.097,22.1) (0.429,28.8) (0.410,41.5) (0.885,49.4) (-0.207,53.9) (0.358,81.4)}; \addlegendentry{grupos, compresión}
 \addplot[only marks,mark=*,mark size=1.8pt,union] coordinates {(0.380,32.1) (0.448,48.8) (-0.153,33.4) (0.385,88.2) (-0.409,48.3)}; \addlegendentry{grupos, tracción}
-\addplot[only marks,mark=triangle*,mark size=2.6pt,bad] coordinates {(0.219,107.0)}; \addlegendentry{riel bajo la rueda}
+\addplot[only marks,mark=triangle*,mark size=2.6pt,bad] coordinates {(0.219,107.1)}; \addlegendentry{riel bajo la rueda}
 %% END:PLOT_B
 \end{axis}\end{tikzpicture}
 \caption{Curvas de la clase C (tabla 21) con el punto que gobierna cada grupo. El riel en el extremo de la R-ALA se compara con la curva K4.}\end{figure}
 
-\textbf{Lectura.} El riel HEB queda al límite en dos puntos: el extremo de la chapa de cierre R-ALA L300 junto a la junta (\usowarn{99}, K4, la chapa ya está fabricada con extremo recto) y bajo la rueda del carro (\usowarn{98}, K3). La diferencia con la Rev.~8 (0{,}93) es la sección bajo la rueda, que RISA no informa. Con un error de lectura de la curva de $-2\MPa$ (S-025) el extremo de la R-ALA pasaría 1: el resultado depende de esa lectura.
+\textbf{Lectura.} El riel HEB queda al límite en dos puntos: el extremo de la chapa de cierre R-ALA L300 junto a la junta (\usowarn{99}, K4, la chapa ya está fabricada con extremo recto) y bajo la rueda del carro (\usowarn{98}, K3). La diferencia con la Rev.~8 (0{,}93) es la sección bajo la rueda, que las 5 estaciones de RISA no muestran. El bloque de máximos de RISA (máximo y mínimo por barra con su abscisa) sí la trae: $M_z=-11{,}476$~kN·m en $x=1601{,}6$ (M431, LC~10), contra $-11{,}24$ reconstruido; con ese valor $U=0{,}995$. Con un error de lectura de la curva de $-2\MPa$ (S-025) el extremo de la R-ALA pasaría 1: el resultado depende de esa lectura.
 
 % =====================================================================
+\section{Riel HEB: la rueda como carga móvil (I-6) --- no demostrado}\label{sec:movil}
+La rueda del carro recorre el riel en cada barrida (de $-10\,313$ a $+8\,263$~mm, aprox.). Las 14 corridas la tienen solo en 7 posiciones, y ninguna la pone sobre un extremo de chapa de cierre R-ALA. Con la rueda a unos 450~mm de un nudo, la flexión local del riel es $\sigma_{M_z}\approx50$ a $53\MPa$ en las 7 posiciones. En los extremos de R-ALA (K4) el axil solo ya da unos $-49\MPa$. Con la rueda encima, la revisión independiente estima $\sigma\approx-88$ a $-98\MPa$, $\kappa\approx0{,}24$ y $\sigma_{D,K4}\approx71\MPa$, es decir \textbf{U del orden de 1,2 a 1,4}. Esto no se pudo resolver con las corridas existentes: la envolvente pide superponer el efecto local de la rueda (línea de influencia) sobre las corridas, y D-32 no permite superponer. \textbf{Estado: no demostrado; bloquea la emisión.}
+
 \section{Apoyo fijo de la cinta: rozamiento de los deslizantes (I-3)}\label{sec:roz}
 % =====================================================================
 En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudinal y el giro (confirmado en los resultados: $V_y=M_z=0$ en los postes): RISA no transmite rozamiento. La memoria de la unión cinta--puente Rev.~2 sí lo toma, acumulado en el apoyo fijo de cada línea y alternado en cada barrida. Con ese mismo criterio, el apoyo fijo (poste M306/M308 y saliente M609/M610) recibe en su nudo superior una fuerza longitudinal de hasta $\pm13{,}6$~kN (caso I sin $\nu$), que se reparte entre poste y saliente con un pórtico local empotrado en la base.
@@ -498,17 +503,21 @@ En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudin
 \begin{tabular}{@{}llrrrrr@{}}\toprule
 Línea & Barra, extremo & $H$ & $U$ sin $H$ & $\sigma_{max}$ con $H$ & $\kappa$ & $U$ con $H$\\\midrule
 %% BEGIN:TABLA_ROZ
-M306 & M306, extremo I & 13{,}6 & 25\,\% & 128{,}4 & -0{,}44 & \usobad{2{,}29}\\
-M306 & M306, extremo J & 13{,}6 & 26\,\% & -43{,}6 & 0{,}79 & 27\,\%\\
-M306 & M609, extremo I & 13{,}6 & 46\,\% & 87{,}0 & 0{,}09 & \usobad{1{,}04}\\
-M306 & M609, extremo J & 13{,}6 & 15\,\% & -23{,}6 & 0{,}50 & 17\,\%\\
-M308 & M308, extremo I & 10{,}5 & 23\,\% & 102{,}7 & -0{,}42 & \usobad{1{,}81}\\
-M308 & M308, extremo J & 10{,}5 & 31\,\% & -51{,}4 & 0{,}81 & 32\,\%\\
-M308 & M610, extremo I & 10{,}5 & 80\,\% & 44{,}8 & -0{,}49 & 83\,\%\\
-M308 & M610, extremo J & 10{,}5 & 85\,\% & 77{,}1 & -0{,}61 & \usobad{1{,}53}\\
+M306 & M306, extremo I & 13{,}6 & 25\,\% & 129{,}4 & -0{,}44 & \usobad{231}\\
+M306 & M306, extremo J & 13{,}6 & 26\,\% & -42{,}8 & 0{,}82 & 27\,\%\\
+M306 & M609, extremo I & 13{,}6 & 46\,\% & 87{,}5 & 0{,}08 & \usobad{105}\\
+M306 & M609, extremo J & 13{,}6 & 15\,\% & -23{,}7 & 0{,}48 & 17\,\%\\
+M308 & M308, extremo I & 10{,}5 & 23\,\% & 103{,}5 & -0{,}42 & \usobad{183}\\
+M308 & M308, extremo J & 10{,}5 & 31\,\% & -50{,}6 & 0{,}84 & 32\,\%\\
+M308 & M610, extremo I & 10{,}5 & 80\,\% & 45{,}0 & -0{,}49 & 83\,\%\\
+M308 & M610, extremo J & 10{,}5 & 85\,\% & 77{,}5 & -0{,}62 & \usobad{154}\\
 %% END:TABLA_ROZ
 \bottomrule\end{tabular}\end{table}
-\textbf{Lectura.} Si se adopta I-3, la base del poste fijo (2{,}29) y el saliente no verifican: el apoyo fijo necesita una pieza que tome la fuerza longitudinal en su plano (rediseño con HOY y PROPUESTA, pendiente de la decisión). El transversal bajo el poste recibe además esa flexión como torsión: el corte a fatiga (tablas 22–24) queda pendiente.
+\textbf{Lectura.} Si se adopta I-3, la base del poste fijo (2{,}31) y el saliente no verifican: el apoyo fijo necesita una pieza que tome la fuerza longitudinal en su plano (rediseño con HOY y PROPUESTA, pendiente de la decisión). El transversal bajo el poste recibe además esa flexión como torsión: el corte a fatiga (tablas 22–24) queda pendiente.
+
+\textbf{Límites de este control.} El pórtico local toma la base del poste empotrada, pero está a mitad del transversal 80×80 y puede girar por torsión: si gira libre, el saliente toma casi toda la fuerza. No incluye la cubrejunta. El rozamiento propio de cada deslizante da $U\le0{,}45$ (revisión independiente).
+
+\textbf{Dónde rige.} La fatiga del apoyo fijo con rozamiento (base del poste, cubrejuntas y saliente) rige en la memoria de la unión cinta--puente, con la cubrejunta de 90~mm y el detalle 345. Esa memoria confirmó con los desplazamientos de V19 que los 20 deslizantes se mueven en el mismo sentido en cada barrida, así que la acumulación en el fijo es real. Los valores de esta tabla son solo un control: curva genérica K3, clase C, sin cubrejunta.
 
 % =====================================================================
 \section{Unificación con la fatiga Rev.~3 de la otra sesión}
@@ -523,16 +532,17 @@ La Rev.~3 (proyecto clásico, 8/12) daba 0,89 en el riel HEB y la Rev.~8, 0,93. 
 \toprule
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
-Barras del puente, clase C (modelo RISA) & máximo \usowarn{99}: riel HEB en el extremo de R-ALA (K4) & \cumple\\
+Riel HEB con la rueda como carga móvil (I-6) & estimado 1,2–1,4 & No demostrado\\
+Barras del puente, clase C, 7 posiciones de RISA & máximo \usowarn{99}: riel HEB en el extremo de R-ALA (K4) & \cumple\\
 Riel HEB bajo la rueda del carro & \usowarn{98} & \cumple\\
 Riel HEB, envolvente de topes (344, K3) & \usowarn{95} & \cumple\\
-Apoyo fijo con rozamiento (si se adopta I-3) & 2{,}29 & \nocumple\\
+Apoyo fijo con rozamiento (control; rige la memoria cinta--puente) & 2{,}31 & \nocumple\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Clase C con calidad especial (K3) en todo. Las barras del puente verifican con el modelo RISA: máximo \usowarn{99} en el riel HEB (extremo de la chapa de cierre R-ALA, detalle 441, K4) y \usowarn{98} bajo la rueda del carro. \textbf{Con el rozamiento de los apoyos deslizantes de la cinta acumulado en el apoyo fijo (criterio de la unión cinta--puente Rev.~2) el apoyo fijo no verifica: 2{,}29 en la base del poste}: hay que decidir el criterio y, si se adopta, rediseñar el apoyo fijo.
+\textbf{Recomendación.} Clase C con calidad especial (K3) en todo. \textbf{El riel HEB no queda demostrado}: la rueda del carro recorre todo el riel y RISA solo la tiene en 7 posiciones. Con esas posiciones el máximo es \usowarn{99} (extremo de la chapa de cierre R-ALA, detalle 441, K4) y \usowarn{98} bajo la rueda; con la rueda sobre un extremo de R-ALA la estimación de la revisión independiente da 1,2 a 1,4. Hace falta la envolvente de la carga móvil (I-6, decisión del responsable por D-32). El resto de las barras verifica: salientes 85~\%, cordón 83~\%. El apoyo fijo de la cinta con rozamiento se verifica en la memoria de la unión cinta--puente.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -541,6 +551,7 @@ Apoyo fijo con rozamiento (si se adopta I-3) & 2{,}29 & \nocumple\\
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
 ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
 %% BEGIN:TABLA_SUPUESTOS
+S-026 & Programa de vaciado & 130 locaciones, carril 0,725~m, avance 0,45~m, 1,5~t/m³, 25 carriles & Rev.~7 §3.3; registro & Clase C para frente < 22~m & a verificar\\
 S-025 & Curvas $\sigma_D$ leídas en forma digital & ±2 MPa & ISO 5049-1 tablas 20 y 21 & Todas las U; R-ALA al límite & a verificar\\
 S-034 & Topes del riel del carro no modelados en el STEP & envolvente a lo largo de todo el riel, cada 25 mm & STEP 7/12; registro (pares cada 500 mm) & Riel HEB & a verificar\\
 S-035 & Rozamiento de los apoyos deslizantes & $\mu=0{,}30$, acumulado en el fijo, alternado en cada barrida & Memoria unión cinta--puente Rev.~2 & Apoyo fijo: no verifica & a definir\\
@@ -559,8 +570,8 @@ Datos de entrada cotejados con su fuente & Hecho (RISA V19 con SHA-256, STEP del
 Cláusulas leídas y aplicadas & Hecho (§7, tabla 18, leídos el 9/12)\\
 Unidades controladas & Hecho\\
 Aritmética por código & Hecho\\
-Orden de magnitud & Hecho (Rev.~8 reproducida: 0,93)\\
-Revisión independiente & Ver registro del subproyecto\\
+Orden de magnitud & Parcial: tensión bajo la rueda contra el bloque de máximos de RISA (108,1 contra 107,0~MPa)\\
+Revisión independiente & Hecha (9/12): no se puede emitir hasta resolver I-6\\
 Registro de supuestos & Hecho\\
 %% END:CHECKLIST
 \bottomrule\end{tabularx}\end{table}
@@ -571,10 +582,13 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
+\item \textbf{Bloquea la emisión:} envolvente de la rueda como carga móvil en el riel HEB (I-6); si el extremo de R-ALA no verifica, rediseñar ese detalle (HOY y PROPUESTA).
 \item Decidir I-1 (clase C), I-3 (rozamiento) e I-4 (topes 344).
+\item Extremo de R-ALA L300 junto a la junta: cae dentro del empalme abulonado de la unión central (bulones M20 en el alma a 15–175~mm del extremo del riel); RISA modela el riel continuo. Se verifica con la unión central (hilo de nudos).
+\item Punta del riel: en el STEP el HEB mide 10\,900~mm (voladizo 531~mm) y en RISA 10\,713~mm (400~mm); el extremo de la R-ALA L100 cae fuera del riel de RISA.
 \item Si se adopta I-3: rediseño del apoyo fijo de la cinta (HOY y PROPUESTA) y corte a fatiga del transversal bajo el poste.
 \item Cortes a fatiga (tablas 22–24) por $V$ y $T$: no se verificaron.
-\item Causa de la diferencia con la Rev.~3: hace falta su archivo.
+\item Causa de la diferencia con la Rev.~3: hace falta su archivo. Las variantes probadas (0,79, 0,94 y 0,96) no tienen script en el repo.
 \item Revisión del responsable.
 %% END:PENDIENTES
 \end{enumerate}

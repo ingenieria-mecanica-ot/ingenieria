@@ -43,8 +43,8 @@ class Corrida:
         """w por mínimos cuadrados (fuerzas) y error máximo contra las 5 estaciones."""
         ld=s.loads(m,lc); st=np.linspace(0,s.L[m],5)
         def best(x,w,R):
-            c=[s.at(m,lc,x,w,sd,ld) for sd in (-1,1)]
-            return min(c,key=lambda v: np.abs(v-R).max())
+            c0,c1=(s.at(m,lc,x,w,sd,ld) for sd in (-1,1))
+            return np.where(np.abs(c0-R)<=np.abs(c1-R),c0,c1)   # RISA mezcla lados por componente en la misma estación
         w=np.zeros(3)
         for _ in range(2):
             b=np.array([best(x,np.zeros(3),R) if _==0 else best(x,w,R) for x,R in zip(st,Sst)])

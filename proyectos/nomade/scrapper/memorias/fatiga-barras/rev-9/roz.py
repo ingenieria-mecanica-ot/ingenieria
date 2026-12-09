@@ -19,7 +19,7 @@ def H(k, lc, fx):            # [kN], con ν (caso I)
     z = NOD[MEM[fx]['J']][2]
     return sum(MU * (abs(Fap(k, p, lc)[1]) + abs(Fap(k, p, lc)[2])) for p in posts if p not in FIX and abs(NOD[MEM[p]['J']][2] - z) < 1)
 def kel(m):                  # rigidez local 12×12 (N, mm) y transformación
-    p = prop(m); R, L = c0.R[m], c0.L[m]; A = p['A']; I = p['Sy'] * p['b'] / 2; J = 2 * (p['b'] - p['t']) ** 3 * p['t']
+    p = prop(m); R, L = c0.R[m], c0.L[m]; A = p['A']; I = p['Sy'] * p['b'] / 2; J = (p['b'] - p['t']) ** 3 * p['t']  # Bredt, tubo cuadrado de pared delgada
     k = np.zeros((12, 12))
     for i, j, v in [(0, 0, E * A / L), (6, 6, E * A / L), (0, 6, -E * A / L), (3, 3, G * J / L), (9, 9, G * J / L), (3, 9, -G * J / L)]:
         k[i, j] += v; k[j, i] += v if i != j else 0
