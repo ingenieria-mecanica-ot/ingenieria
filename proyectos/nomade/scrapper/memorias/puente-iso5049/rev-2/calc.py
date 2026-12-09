@@ -51,7 +51,7 @@ B['RESUMEN_PORTADA'] = [fila('Barras, tensión combinada (§5.3)', pct(Umax), es
                         fila(f'Vuelco (§9): tiro máximo por rueda, {fm(tiro_max, 1)} kN', 'garras', '\\conf')]
 B['REVISIONES'] = [fila('0', '25 de noviembre de 2026', 'Primera emisión (cargas RISA anteriores).'),
                    fila('1', '8 de diciembre de 2026', 'Cargas RISA V19 (14 corridas). Plantilla del departamento. Esfuerzos en las 5 estaciones de RISA.'),
-                   fila('2', P['fecha'], 'Tabla de factores (ν, ISO, CIRSOC LRFD, Shigley). Esfuerzos en todo punto de cada barra física (nudos intermedios) y rueda del carro como carga móvil en el riel HEB (D-38). '
+                   fila('2', P['fecha'], 'Tabla de factores (ν, ISO, CIRSOC LRFD, Shigley). Esfuerzos en todo punto de cada barra física (nudos intermedios) y rueda del carro como carga móvil en el riel HEB (D-44). '
                         'Factor de seguridad de Shigley como control. Datos en el repo (antes, rutas locales).')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§4 y tabla 4 casos de carga; §5.3 y tabla 6 tensiones admisibles ($\\nu$ = 1,5 / 1,33 / 1,2); §5.4 estabilidad (remite a la norma nacional); §8; §9 y tabla 31', 'En el proyecto'),
                      fila('CIRSOC 301-2018', 'Cap.~E: $\\phi_c=0{,}85$ (E.1); cap.~H interacción. Adopta el AISC 360, que RISA usa en su code check', 'En el proyecto'),
@@ -59,7 +59,7 @@ B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§4 y tabla 4 casos de carga; §5.
                      fila('Shigley (10.ª ed.)', 'Factor de seguridad $n=S_y/\\sigma$ (control, cap.~1 y 5)', 'Manual, control')]
 B['INTERPRETACIONES'] = ['\\item Las combinaciones de RISA llevan las cargas $\\times\\nu$ del caso. ISO §5.3 pide $\\sigma(\\text{cargas})\\le R_{p0,2}/\\nu$; con análisis lineal es lo mismo que $\\sigma(\\text{cargas}\\times\\nu)\\le R_{p0,2}$. Con P-Delta, dividir por $\\nu$ después de resolver sobrestima levemente el efecto de segundo orden: lado seguro. — Estado: aplicada desde la Rev.~0.',
                          '\\item CIRSOC 301 / AISC 360 (LRFD) con las combinaciones de RISA tomadas como cargas mayoradas contra $\\phi R_n$: $\\nu$ hace de factor de carga. Aprobada por el responsable el 07/12 (criterios de uniones Rev.~0). — Estado: aprobada.',
-                         '\\item Rueda del carro como carga móvil en el riel HEB: superposición de la flexión local sobre las corridas (D-38, 09/12). — Estado: aprobada.']
+                         '\\item Rueda del carro como carga móvil en el riel HEB: superposición de la flexión local sobre las corridas (D-44, 09/12). — Estado: aprobada.']
 B['TABLA_DATOS'] = [fila('Acero F-24 (tubos, HEB)', '$R_{p0,2}=235\\MPa$', 'IRAM-IAS U 500-503 tabla 1 ($e\\le16$)'),
                     fila('HEB 120', '$A=3400\\mmc$, $W_{fuerte}=144$, $W_{débil}=52{,}9\\,\\mathrm{cm^3}$', 'Catálogo de perfiles'),
                     fila('Tubos', 'radio exterior $2t$, interior $t$; $A_v=A/2$, $W_t=2(b-t)^2t$', 'Criterio del proyecto (Rev.~1)'),
@@ -93,7 +93,7 @@ LC & Caso ISO & $\nu$ & Uso\\\midrule
 69–93 & Vuelco (§9) & $\nu_k$ & Reacciones mínimas (tabla 31)\\
 94–96 & Servicio & 1 & Carga de rueda de servicio (memoria de la vía)\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Dónde se toman los esfuerzos.} RISA exporta solo 5 estaciones por barra física; los nudos intermedios (rueda del carro, montantes, cruces) quedan entre estaciones. Se reconstruyen por equilibrio en todos ellos y en los extremos (\texttt{recon.py}, fatiga de barras Rev.~9). En el riel HEB se agrega la rueda del carro como carga móvil (D-38): la flexión local, el corte local y la lateral se superponen para cada posición de las ruedas en el recorrido (\texttt{movil.py}); el corte del riel sale de la pendiente del momento total.
+\textbf{Dónde se toman los esfuerzos.} RISA exporta solo 5 estaciones por barra física; los nudos intermedios (rueda del carro, montantes, cruces) quedan entre estaciones. Se reconstruyen por equilibrio en todos ellos y en los extremos (\texttt{recon.py}, fatiga de barras Rev.~9). En el riel HEB se agrega la rueda del carro como carga móvil (D-44): la flexión local, el corte local y la lateral se superponen para cada posición de las ruedas en el recorrido (\texttt{movil.py}); el corte del riel sale de la pendiente del momento total.
 
 % =====================================================================
 \section{Barras: tensión combinada (§5.3)}

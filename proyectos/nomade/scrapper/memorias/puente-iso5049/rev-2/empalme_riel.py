@@ -1,6 +1,6 @@
 """Empalme del riel HEB 120 en la unión central (x = 0): envolvente de V, M y N con la rueda del carro como carga móvil.
 
-Mismo modelo que resist_datos.py (D-38): S = S_RISA − S_loc(ruedas en su lugar) + S_loc(ruedas corridas Δ), con la rueda
+Mismo modelo que resist_datos.py (D-44): S = S_RISA − S_loc(ruedas en su lugar) + S_loc(ruedas corridas Δ), con la rueda
 corrida sólo hasta mitad de camino a la posición RISA vecina (estado global y rueda coherentes). Riel continuo entre las
 columnas de x = ±63, como en RISA V19 (el empalme real lo verifica el hilo de Nudos, unión U4).
 M = Mz global en x = 0 [kN·m]; V = dM/dX entre x = −10 y x = +10 [kN]; N = axil, compresión + [kN]. Valores con ν

@@ -12,7 +12,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 |---|---|---|---|---|---|
 | Puente | Puente ISO 5049-1 | Rev. 2 (9 dic) | V19 | `puente-iso5049/rev-2/` | Resistencia con la rueda móvil: 0,88 en el riel HEB fuera del empalme; factores explícitos (ν una vez); empalme del riel a nudos (`empalme_riel.json`). A verificar |
 | Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Reemplazada por la Rev. 2 |
-| Puente | Fatiga de barras | Rev. 9 (9 dic) | V19 | `fatiga-barras/rev-9/` | Riel HEB con la rueda móvil (D-38) no verifica: R-ALA 1,80, topes 1,17; propuesta de tres medidas 0,89 / 0,68 (decisión pendiente). Resto de las barras ≤ 0,85. Fijo de la cinta en el centro. A verificar |
+| Puente | Fatiga de barras | Rev. 9 (9 dic) | V19 | `fatiga-barras/rev-9/` | Riel HEB con la rueda móvil (D-44) no verifica: R-ALA 1,80, topes 1,17; propuesta de tres medidas 0,89 / 0,68 (decisión pendiente). Resto de las barras ≤ 0,85. Fijo de la cinta en el centro. A verificar |
 | Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Reemplazada por la Rev. 9 (no veía el pico bajo la rueda) |
 | Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: reemplazada por la Rev. 9 (causa de la diferencia sin determinar: falta el archivo) |
 | Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |

@@ -6,7 +6,7 @@ Factores (ver la tabla de factores de la memoria):
     Un solo factor (ν). No se vuelve a dividir R_p0,2 por ν.
   - Shigley (control): n = R_p0,2 / σcp(cargas sin ν) = ν / U. Verifica si n ≥ ν del caso.
 Esfuerzos en todo punto de cada barra física (recon.py de la fatiga Rev. 9): extremos, nudos intermedios y, en el riel
-HEB, la rueda del carro como carga móvil (D-38: superposición de la flexión local, movil.py).
+HEB, la rueda del carro como carga móvil (D-44: superposición de la flexión local, movil.py).
 Barras sin carga móvil: σ = |N|/A + |My|/Sy + |Mz|/Sz (suma de valores absolutos, del lado seguro, igual que la Rev. 1).
 Riel HEB con la rueda móvil: σ en las 4 esquinas con su signo, N, My y Mz de la misma posición de la rueda; la rueda se
 corre sólo hasta mitad de camino a la posición RISA vecina (estado global y rueda coherentes, igual que movil.py).

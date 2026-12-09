@@ -143,7 +143,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </g>
 </svg>
 </div><div><h1>Riel HEB 120 del carro del redler: fatiga y propuesta</h1>
-<div class="sub">Puente recuperador · ISO 5049-1:1994 §7, clase C, caso I ÷ 1,5 · rueda móvil (D-38) · 9 dic 2026</div></div></header>
+<div class="sub">Puente recuperador · ISO 5049-1:1994 §7, clase C, caso I ÷ 1,5 · rueda móvil (D-44) · 9 dic 2026</div></div></header>
 <div class="sup"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> rigidez de los montantes intermedios igual a la de los montantes C50 de hoy (k = 10⁵ N/mm); curvas W0, W1 y K3 leídas del gráfico de la tabla 21 (S-025); casos 341 y W0 sin calidad especial con ensayos (solo inspección visual); geometría de los topes esquemática (no está en el STEP).</div>
 <div class="decision">
 <div class="dcell"><b>Recomendada</b><span>Las tres medidas juntas: topes sin soldar, extremos de R-ALA chaflanados y amolados, montantes intermedios</span></div>
@@ -191,7 +191,7 @@ $$U=\frac{108{,}7}{160}=\boxed{0{,}68}$$
 <tr><td>Montantes bajo el riel</td><td>Uno cada 2 050 mm, a mitad de la diagonal Pratt: tramos de 1 025 mm</td><td>Uno más a mitad de cada tramo: tramos de 512 mm (20 montantes por riel)</td></tr>
 </tbody></table></div>
 <details class="hist"><summary>Cómo se calculó</summary>
-<p class="small">Esfuerzos de las 14 corridas RISA V19 (combinaciones 8–17, caso I, con ν = 1,5, divididas una vez por 1,5). La rueda del carro se trata como carga móvil (D-38): S = S_RISA − S_local(ruedas en su lugar) + S_local(ruedas corridas Δ), con la flexión local del riel como viga continua sobre columnas rígidas y montantes elásticos. La rueda se corre solo hasta mitad de camino a la posición RISA vecina, así σmín, σmáx y κ salen de estados reales. Validado contra RISA: pico predicho ≥ RISA, hasta 13 % más alto. Scripts: memorias/fatiga-barras/rev-9/movil.py (MOVIL_MONT2=1 para los montantes intermedios).</p></details>
+<p class="small">Esfuerzos de las 14 corridas RISA V19 (combinaciones 8–17, caso I, con ν = 1,5, divididas una vez por 1,5). La rueda del carro se trata como carga móvil (D-44): S = S_RISA − S_local(ruedas en su lugar) + S_local(ruedas corridas Δ), con la flexión local del riel como viga continua sobre columnas rígidas y montantes elásticos. La rueda se corre solo hasta mitad de camino a la posición RISA vecina, así σmín, σmáx y κ salen de estados reales. Validado contra RISA: pico predicho ≥ RISA, hasta 13 % más alto. Scripts: memorias/fatiga-barras/rev-9/movil.py (MOVIL_MONT2=1 para los montantes intermedios).</p></details>
 <p class="small">Fuentes: ISO 5049-1:1994 tablas 18 y 21 (leídas el 9 dic 2026); RISA V19 (datos-risa/V19, 30 nov 2026); memoria de fatiga de barras Rev. 9. Geometría del riel y de las R-ALA del STEP 10.03 (7 dic 2026); topes, grampa y montante nuevo esquemáticos.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

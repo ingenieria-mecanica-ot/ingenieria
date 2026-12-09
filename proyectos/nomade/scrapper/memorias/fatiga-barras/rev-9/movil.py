@@ -1,4 +1,4 @@
-"""Riel HEB 120: envolvente de la rueda del carro como carga móvil (interpretación 16; decisión D-38 del 9/12/2026).
+"""Riel HEB 120: envolvente de la rueda del carro como carga móvil (interpretación 16; decisión D-44 del 9/12/2026).
 
 Estado con las ruedas corridas Δ a lo largo del riel, para cada corrida y cada LC del caso I:
     S(X; Δ) = S_RISA(X) − S_loc(X; ruedas en su lugar) + S_loc(X; ruedas corridas Δ)
@@ -144,8 +144,10 @@ import os
 VENTANA = os.environ.get('MOVIL_VENTANA', '1') == '1'
 MONT2 = os.environ.get('MOVIL_MONT2') == '1'          # alternativa: montantes intermedios a mitad de cada tramo columna–montante
 MID = sorted({(a + b) / 2 for a in COL for b in MON if abs(a - b) < 1100})
+if os.environ.get('MOVIL_MID'): MID = [float(v) for v in os.environ['MOVIL_MID'].split(',')]   # montantes solo en esos X
+SAL_MID = os.environ.get('MOVIL_SAL')
 MZN = viga(E * IZ, COL, MON + MID, KMON)[0] if MONT2 else MZ   # SUPUESTO: mismo k que los montantes C50 actuales
-SAL = 'movil_mont2.json' if MONT2 else 'movil.json'
+SAL = os.environ.get('MOVIL_SAL') or ('movil_mont2.json' if MONT2 else 'movil.json')
 XS = {}
 for k in POS:
     for zr, rr in ruedas(k, 8).items():

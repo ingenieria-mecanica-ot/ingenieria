@@ -56,7 +56,7 @@ P = dict(
             'nudos intermedios de las barras físicas y los detalles soldados a mitad de barra sobre el riel HEB 120, con las cargas de las 14 corridas RISA V19. '
             'Revisa la Rev.~8: agrega los puntos entre estaciones de RISA, los detalles del riel medidos en el STEP y el rozamiento de los apoyos de la cinta.'),
     fuera_alcance='barras del carro del redler (hilo del carro); nudos, cartelas G1–G9 y uniones (hilo de nudos); topes de la barra de rodadura como pieza (memoria de topes); corte a fatiga (tablas 22–24).',
-    recomendacion=(f"Clase C con calidad especial (K3) en todo. \\textbf{{El riel HEB 120 del carro no verifica con la rueda como carga móvil}} (D-38): "
+    recomendacion=(f"Clase C con calidad especial (K3) en todo. \\textbf{{El riel HEB 120 del carro no verifica con la rueda como carga móvil}} (D-44): "
                    f"extremos de las chapas de cierre R-ALA (441, K4) hasta {fm(UMR, 2)} y topes laterales soldados sobre el ala superior (344, K3) hasta {fm(UMT, 2)}, en el riel cargado. "
                    f"Causa: flexión local del riel entre montantes (tramos de 1\\,025~mm) bajo la rueda, sumada al axil del cordón. "
                    f"\\textbf{{Propuesta}} (sección~\\ref{{sec:alt}}): topes engrapados sin soldar (W0), extremos de R-ALA chaflanados y amolados (341, K3) y montantes intermedios; con las tres, R-ALA {fm(ALT[4][1][0], 2)} y topes {fm(ALT[4][1][1], 2)}. "
@@ -64,7 +64,7 @@ P = dict(
 )
 B = {}
 B['CASOS'] = [fila('Clase', 'C en todo (I-1, a confirmar)'), fila('Calidad', 'K3 (especial) en todo; R-ALA fabricada sin chaflán: 441, K4'),
-              fila('Rozamiento', 'carga adicional, caso II (§3.2.5): acá solo control (I-3)'), fila('Rueda del carro', 'carga móvil: superposición de la flexión local (D-38)')]
+              fila('Rozamiento', 'carga adicional, caso II (§3.2.5): acá solo control (I-3)'), fila('Rueda del carro', 'carga móvil: superposición de la flexión local (D-44)')]
 B['RESUMEN_PORTADA'] = [fila('Riel HEB, rueda móvil: extremo de R-ALA (K4)', fm(UMR, 2), estado(UMR)),
                         fila('Riel HEB, rueda móvil: topes en el ala superior (K3)', fm(UMT, 2), estado(UMT)),
                         fila('Barras del puente en las 7 posiciones de RISA, clase C', pct(U9), estado(U9)),
@@ -83,7 +83,7 @@ B['INTERPRETACIONES'] = [
     '\\item \\textbf{I-3, rozamiento:} decidido por el responsable el 9/12 con la letra de la ISO 5049-1: el rozamiento es carga adicional (§3.2.5~a, $\\mu=0{,}25$ para piezas con rozamiento de deslizamiento) y entra solo en el caso II; la fatiga se verifica con el caso I (§7.1). Acá va solo como control rotulado: los 20 deslizantes transmiten $\\mu\\,(|F_v|+|F_t|)$, acumulado en el apoyo fijo de su línea y alternado. — Estado: decidido (control).',
     '\\item \\textbf{I-4, topes del riel del carro:} cuadrado de $\\tfrac58$" (15,9~mm) sobre el ala de 11~mm: caso 344 ($e_1\\le1{,}5\\,e_2$), K3 (interpretación pendiente n.º 10 del registro). — Estado: \\conf.',
     '\\item \\textbf{I-5:} chapas de cierre R-ALA fabricadas con extremo recto: caso 441 (K4), igual que la Rev.~7 de soldaduras. Se aplica K4 en las cuatro esquinas, aunque la chapa está solo del lado interior (lado seguro). — Estado: \\conf.',
-    '\\item \\textbf{I-6, rueda como carga móvil:} la envolvente sobre la posición de la rueda se arma superponiendo su flexión local sobre las corridas (excepción a D-32). — Estado: decidido por el responsable (D-38, 9/12).']
+    '\\item \\textbf{I-6, rueda como carga móvil:} la envolvente sobre la posición de la rueda se arma superponiendo su flexión local sobre las corridas (excepción a D-32). — Estado: decidido por el responsable (D-44, 9/12).']
 B['TABLA_DATOS'] = [fila('Acero', 'F-24 = Fe 360', 'IRAM-IAS U 500-503; ISO tabla 5'),
                     fila('Vida', '10 años × 13 locaciones = 130', 'Comitente (01/12)'),
                     fila('Arena por locación', f"{fm(t_loc, 0)} t", 'Programa de vaciado (Rev.~7 §op)'),
@@ -256,8 +256,8 @@ Punto & Caso & Barra y $x$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$\\\midrule
 \textbf{Lectura.} El riel HEB queda al límite en dos puntos: el extremo de la chapa de cierre R-ALA L300 junto a la junta (\VAR{Urala}, K4, la chapa ya está fabricada con extremo recto) y bajo la rueda del carro (\VAR{Urueda}, K3). La diferencia con la Rev.~8 (\VAR{U8}) es la sección bajo la rueda, que las 5 estaciones de RISA no muestran. El bloque de máximos de RISA (máximo y mínimo por barra con su abscisa) sí la trae: $M_z=-11{,}476$~kN·m en $x=1601{,}6$ (M431, LC~10), contra $-11{,}24$ reconstruido; con ese valor $U=0{,}995$. Con un error de lectura de la curva de $-2\MPa$ (S-025) el extremo de la R-ALA pasaría 1: el resultado depende de esa lectura.
 
 % =====================================================================
-\section{Riel HEB: la rueda como carga móvil (I-6, D-38)}\label{sec:movil}
-La rueda del carro recorre el riel en cada barrida (\VAR{recorrido}). Las 14 corridas la tienen solo en 7 posiciones, y ninguna la pone sobre un extremo de chapa de cierre R-ALA ni sobre los tramos junto a la junta central, donde el axil del riel es máximo. Por decisión del responsable (D-38) la envolvente se arma superponiendo la flexión local de la rueda:
+\section{Riel HEB: la rueda como carga móvil (I-6, D-44)}\label{sec:movil}
+La rueda del carro recorre el riel en cada barrida (\VAR{recorrido}). Las 14 corridas la tienen solo en 7 posiciones, y ninguna la pone sobre un extremo de chapa de cierre R-ALA ni sobre los tramos junto a la junta central, donde el axil del riel es máximo. Por decisión del responsable (D-44) la envolvente se arma superponiendo la flexión local de la rueda:
 \[
 \mathbf S(X;\Delta)=\mathbf S_{RISA}(X)-\mathbf S_{loc}\big(X;\ X_r\big)+\mathbf S_{loc}\big(X;\ X_r+\Delta\big)
 \]
@@ -295,8 +295,8 @@ Detalle & Caso & Riel $z$, $X$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$ & Estado\\
 \subsection{Alternativas para el riel (decisión del responsable del 9/12: topes sin soldar y montantes)}\label{sec:alt}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item \textbf{Topes sin cordón sobre el ala} (engrapados por debajo del ala, sin agujeros): el ala es metal base sin perforar, tabla~18 W01, caso W0. Con $\kappa\ge-0{,}3$, en tracción y en compresión, la curva W0 de la tabla~21 (clase C) está en el tope del Fe~360, $\sigma_D=160\MPa$ (lectura gráfica: llega a 160 cerca de $\kappa=-0{,}4$; S-025). Los puntos con $\kappa<-0{,}3$ se comparan con K3, del lado seguro. Abulonados (W12, caso W1) dan lo mismo en esa zona, pero el taller no agujerea macizos.
-\item \textbf{Montantes intermedios} a mitad de cada tramo columna--montante (20 por riel): el modelo local suma apoyos elásticos con el mismo $k$ (SUPUESTO S-036). La flexión que ya trae RISA se saca con el modelo de hoy y se vuelve a poner con el nuevo.
-\item \textbf{Extremo de la R-ALA chaflanado y con el fin de cordón amolado}: pasa del caso 441 (K4, partes que terminan en ángulo recto) al 341 (K3, ``these parts finish by chamfers; the ends of the seams are ground''), tabla~18. Calidad especial con solo inspección visual: S-037.
+\item \textbf{Montantes intermedios} a mitad de cada tramo columna--montante (20 por riel): el modelo local suma apoyos elásticos con el mismo $k$ (SUPUESTO S-042). La flexión que ya trae RISA se saca con el modelo de hoy y se vuelve a poner con el nuevo.
+\item \textbf{Extremo de la R-ALA chaflanado y con el fin de cordón amolado}: pasa del caso 441 (K4, partes que terminan en ángulo recto) al 341 (K3, ``these parts finish by chamfers; the ends of the seams are ground''), tabla~18. Calidad especial con solo inspección visual: S-043.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Riel HEB con la rueda móvil, riel cargado, clase C: uso máximo por alternativa.}\label{tab:alt}
 \begin{tabular}{@{}lrrr@{}}\toprule
@@ -364,7 +364,7 @@ B['SCRIPTS'] = ['\\item \\texttt{prep\\_v19.py}: caché de las 14 corridas (esta
                 '\\item \\texttt{calc.py}: esta memoria. Curvas: \\texttt{curvas\\_iso5049\\_t20\\_t21.json} (de la Rev.~8).']
 B['CHECKLIST'] = [fila('Datos de entrada cotejados con su fuente', 'Hecho (RISA V19 con SHA-256, STEP del 7/12)'), fila('Cláusulas leídas y aplicadas', 'Hecho (§7, tabla 18, leídos el 9/12)'),
                   fila('Unidades controladas', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Parcial: tensión bajo la rueda contra el bloque de máximos de RISA (108,1 contra 107,0~MPa)'),
-                  fila('Revisión independiente', 'Hecha (9/12) sobre la versión sin carga móvil; la envolvente móvil (D-38) queda sin revisión independiente'), fila('Registro de supuestos', 'Hecho')]
+                  fila('Revisión independiente', 'Hecha (9/12) sobre la versión sin carga móvil; la envolvente móvil (D-44) queda sin revisión independiente'), fila('Registro de supuestos', 'Hecho')]
 SUP = [dict(id='S-026', dato='Programa de vaciado', valor='130 locaciones, carril 0,725~m, avance 0,45~m, 1,5~t/m³, 25 carriles', fuente='Rev.~7 §3.3; registro', impacto='Clase C para frente < 22~m', estado='a verificar'),
        dict(id='S-025', dato='Curvas $\\sigma_D$ leídas en forma digital', valor='±2 MPa', fuente='ISO 5049-1 tablas 20 y 21', impacto='Todas las U; R-ALA al límite', estado='a verificar'),
        dict(id='S-034', dato='Topes del riel del carro no modelados en el STEP', valor='envolvente a lo largo de todo el riel, cada 25 mm', fuente='STEP 7/12; registro (pares cada 500 mm)', impacto='Riel HEB', estado='a verificar'),
