@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{\VAR{titulo}}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{\VAR{subtitulo}}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{\VAR{titulo_corto}} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{\VAR{rev}}
+\newcommand{\FechaRev}{\VAR{fecha}}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\usepackage{shigley-tikz}
+\renewcommand{\Titulo}{Fatiga de barras del puente}
+\renewcommand{\Subtitulo}{Puente recuperador de arena · Nómade · subproyecto Scrapper}
+\renewcommand{\TituloCorto}{Fatiga de barras}
+\renewcommand{\Rev}{9}
+\renewcommand{\FechaRev}{9 de diciembre de 2026}
+\supuestostrue
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\begin{tabular}{rl}
+Caso & Caso I de ISO 5049-1 (LC 8 a 17 de RISA V19 / 1,5), 7 posiciones del carro\\
+Contrapeso & 27,5 kN y 40 kN por separado; gobierna el peor\\
+Clase & C (ISO 5049-1 §7.2.1): $N = 7{,}28\times10^{5}$ ciclos en 5 años\\
+\end{tabular}\\[0.6cm]
+\small
+\begin{tabular}{@{}p{8.4cm}cc@{}}\toprule
+Verificación (ISO 5049-1, rige) & Uso & Estado\\\midrule
+Riel HEB 120 en nudos y montantes (347, K3) & \usowarn{93} & \cumple\\
+Barras tubulares, extremos soldados (348, K3) & 84\,\% & \cumple\\
+Extremos a escuadra de R-ALA y cartelas, hoy (442, K4) & \usobad{148} & \nocumple\\
+Ídem con el arreglo propuesto (342, K3) & \usowarn{93} & \cumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994 (§7, tablas 18, 20 y 21)\\
+Control & CIRSOC 301-2018, Apéndice 3 (lado a lado)\\
+Cargas & RISA-3D V19, 14 corridas (\texttt{datos-risa/V19/})\\
+Geometría & STEP del 7 dic 2026 (\texttt{cad/}, D-37)\\
+Cálculo & \texttt{calc.py}, \texttt{curvas.py}, \texttt{step\_heb.py}, \texttt{memoria.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+S-025 curvas digitalizadas; S-034 frente de pila de 1 m; S-035 radios de los tubos; S-036 propiedades del HEB 120;
+S-037 corrimiento STEP–RISA; S-038 topes laterales sin definir; S-039 categoría CIRSOC por analogía.
+\textbf{A verificar hasta pasar la revisión independiente.}
+\end{minipage}}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Esta memoria verifica a fatiga todas las barras del puente recuperador (grupos \texttt{1\_} del modelo
+RISA V19) con ISO 5049-1:1994, que rige, y con el Apéndice 3 de CIRSOC 301-2018 como control lado a lado.
+Se calcula desde cero (pedido del responsable, 9 dic): número de ciclos, clase, curvas de la norma,
+puntos de verificación y tensiones.
+
+\textbf{Resultado.} Las barras verifican con los detalles K3, con un máximo de \usowarn{93} en el riel HEB 120 (M431).
+Lo nuevo de esta revisión: los extremos a escuadra de las chapas de cierre R-ALA y de las cartelas G8/G9
+soldadas al riel son detalles K4 (tabla 18, n.\textdegree~442) y \textbf{no verifican} en 13 barras (máximo \usobad{148}).
+Se propone un arreglo simple sobre las piezas ya fabricadas: esquinas redondeadas con radio mayor que 50~mm en cada extremo
+libre y finales de cordón amolados. Con eso pasan a K3 y el máximo baja a \usowarn{93}.
+
+\textbf{Fuera del alcance:} nudos y uniones (hilo de nudos), carro del redler, topes laterales del riel del carro
+(sin definir, S-038) y la rueda del carro sobre el riel (D-48).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+8 & 8 dic 2026 & Primera con RISA V19. Clase C supuesta; ciclos 5,2e5 barridas y 1,3e7 entradas (S-026).\\
+9 & 9 dic 2026 & Desde cero. Clase C determinada con §7.2.1 y el funcionamiento real (D-49). Curvas leídas de nuevo
+del PDF. Piezas soldadas sobre el HEB medidas en el STEP: extremos a escuadra (K4) y arreglo propuesto.
+Control CIRSOC 301 Ap.~3. Liberaciones de la cinta revisadas. No se unifica con la Rev.~3 de la otra sesión (decisión del responsable).\\
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y criterio}
+% =====================================================================
+\begin{table}[H]\centering\small
+\caption{Normas usadas (leídas en la sesión del 9 dic 2026).}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Norma & Edición & Uso\\\midrule
+ISO 5049-1 & 1994 & Rige. §7.1 (caso I), §7.2.1 (clases), §7.2.2 ($\kappa$), §7.2.3 ($\sigma_{max}$), tabla 18 (casos de construcción), tablas 20 y 21 ($\sigma_D$, clases B y C).\\
+CIRSOC 301 & 2018 & Control. Apéndice 3: §3.1 (rango de tensión, $\le 0{,}66F_y$), ec.~(3.1), tabla 3.1 (categorías D, E, E$'$).\\
+\bottomrule\end{tabularx}\end{table}
+
+Regla del proyecto (fijada por el responsable el 9 dic 2026): rigen ISO 5049-1 y CIRSOC; AISC 360 solo sirve para
+pasar los resultados de IDEA StatiCa a ISO + CIRSOC, y Shigley queda como comparación final. Una norma rige y la otra
+va rotulada como control; no se mezclan en una misma verificación. Todo problema que no verifica se entrega con
+propuestas simples que no rediseñen lo que ya está en producción.
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+\subsection{Esfuerzos}
+Se usan las 14 corridas RISA V19 del repo (\texttt{datos-risa/V19/}, D-31): 7 posiciones del carro
+(CENTRADO, DERECHA, DERECHA-CENTRO, IZQUIERDA, IZQUIERDA-CENTRO y las dos posiciones extra RUEDA … – CENTRO …)
+por 2 contrapesos (27,5 y 40 kN). De cada corrida se leen las fuerzas de sección de las combinaciones 8 a 17
+(caso I con $\nu_I = 1{,}5$ ya aplicado) en las 5 estaciones de cada barra, tal como las reporta RISA (D-46).
+Convención del reporte: $N>0$ es compresión; kN y kN·m; $M_z$ es el eje fuerte del HEB.
+
+\textbf{Liberaciones.} El reporte no exporta las liberaciones de extremo (S-033). Se revisó la coherencia de los
+apoyos de la cinta (M306 y M308 fijos, 20 deslizantes) en los esfuerzos reportados: los deslizantes no
+transmiten fuerza longitudinal y los fijos sí. El archivo \texttt{CENTRADO.r3d} de Drive es anterior a la V19
+y no se usó.
+
+\subsection{Secciones y material}
+\begin{table}[H]\centering\small
+\caption{Secciones (módulos resistentes $S$ a los dos ejes).}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Sección & Origen & Uso\\\midrule
+HEB 120: $A=3400\mmc$, $S_z=144\cmc$, $S_y=52{,}9\cmc$ & Catálogo\supu{S-036} & Riel del carro\\
+Tubos 50×50×4,75; 80×80×6,35; 120×120 & Integración numérica con radio exterior $2t$ e interior $t$\supu{S-035} & Resto\\
+\bottomrule\end{tabularx}\end{table}
+Acero F-24, asimilado a Fe~360 de ISO 5049-1 (registro del subproyecto). Calidad de soldadura K3 en todo el puente.
+
+\subsection{Geometría de las piezas soldadas al riel}
+\texttt{step\_heb.py} lee el STEP del 7 dic (D-37) con OpenCascade y lista todos los sólidos a $\le 2\mm$ de cada
+HEB 120 (regla de taller: lo que está a $\le 2\mm$ se suelda). Sobre el HEB hay, en cada nudo: la chapa de cierre
+R-ALA de $6\times94\mm$ entre las puntas de las alas (largos 100, 300 y 500 mm), el rigidizador transversal R-AL de 6,4 mm,
+las cartelas G8/G9 de 6 mm bajo el ala inferior (en el plano del alma) y los tubos de diagonales, montantes y columnas.
+El STEP está corrido 56 mm respecto de RISA (S-037): $|x_{RISA}| = |z_{STEP}| - 56\mm$, alineando la columna extrema.
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[x=0.2mm,y=0.2mm]
+\fill[perfil corte] (-60,0) rectangle (60,11);
+\fill[perfil corte] (-60,109) rectangle (60,120);
+\fill[perfil corte] (-3.25,11) rectangle (3.25,109);
+\draw[chapa corte inv] (60,13) rectangle (66,107);
+\draw[chapa corte inv] (-3,-145) rectangle (3,0);
+\draw[perfil corte] (-28.6,120) rectangle (28.6,177);
+\draw[ext] (66,100) -- (110,130) node[rotulo pieza,anchor=west] {R-ALA $6\times94$ (chapa de cierre)};
+\draw[ext] (3,-90) -- (40,-90) node[rotulo pieza,anchor=west] {cartela G8/G9, $e=6$};
+\draw[ext] (28.6,160) -- (60,180) node[rotulo pieza,anchor=west] {macizo 2¼″ (riel del carro)};
+\draw[ext] (60,5) -- (100,-20) node[rotulo pieza,anchor=west] {HEB 120};
+\sgcota{-60,0}{-60,120}{0.7}{120}
+\sgcota{-3,-145}{-3,0}{1.2}{145}
+\sgcota{66,107}{66,13}{0.5}{94}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x=0.12mm,y=0.12mm]
+\draw[sg/visible] (-600,0) -- (600,0) (-600,120) -- (600,120);
+\draw[sg/fina] (-600,11) -- (600,11) (-600,109) -- (600,109);
+\draw[chapa vista] (-250,13) rectangle (250,107);
+\draw[chapa vista] (-211.3,0) -- (-211.3,-72) -- (-142.4,-144.5) -- (-25,-144.5) -- (-25,-10) -- (-35,0) -- cycle;
+\draw[chapa vista] (211.3,0) -- (211.3,-72) -- (142.4,-144.5) -- (25,-144.5) -- (25,-10) -- (35,0) -- cycle;
+\draw[perfil] (-25,0) rectangle (25,-230);
+\draw[eje] (0,170) -- (0,-250);
+\draw[eje gris] (-512.5,170) -- (-512.5,-150);
+\node[rotulo,above] at (-512.5,170) {estación 4};
+\node[rotulo,above] at (0,170) {nudo (estación 5)};
+\fill[bad] (-250,13) circle (6) (250,13) circle (6) (-250,107) circle (6) (250,107) circle (6) (-211.3,0) circle (6) (211.3,0) circle (6);
+\node[rotulo pieza] at (130,60) {R-ALA};
+\node[rotulo pieza] at (-120,-70) {G8};
+\node[rotulo pieza,anchor=west] at (40,-215) {diagonal 50×50};
+\sgcota{-250,120}{250,120}{0.45}{500}
+\sgcota{-211.3,-145}{211.3,-145}{-1.5}{422,6}
+\sgcota{-211.3,0}{-211.3,-72}{-0.6}{72}
+\sgcota{-512.5,-145}{0,-145}{-2.2}{512,5}
+\node[rotulo,text=bad,anchor=west] at (270,-40) {extremos libres a escuadra};
+\end{tikzpicture}
+\caption{Riel HEB 120 con las piezas soldadas que salen del STEP. Arriba, corte transversal en un nudo; abajo, vista
+lateral desde la R-ALA en el nudo $|x_{RISA}|=2113$ (barra M431, extremo J; estaciones de RISA cada 512,5~mm).
+Cotas en mm, desde el eje del nudo y desde los bordes de las piezas. En rojo, los extremos libres a escuadra.}
+\label{fig:heb}
+\end{figure}
+
+\subsection{Curvas de la norma}
+Las curvas $\sigma_D(\kappa)$ de las tablas 20 (clase B) y 21 (clase C) se leen otra vez del PDF de la norma
+a 600~dpi con \texttt{curvas.py}: calibración de ejes con la grilla, seguimiento de cada curva por continuidad y
+lectura de la menor cuando hay dos trazos. Coinciden con la Rev.~8 dentro de unos 2~MPa (S-025). Fuera del
+tramo leído de una curva K4 se toma el último valor leído, que queda del lado seguro porque $\sigma_D$ crece con $\kappa$.
+
+% =====================================================================
+\section{Número de ciclos y clase (ISO 5049-1 §7.2.1)}
+% =====================================================================
+§7.2.1 clasifica por la cantidad de ciclos de tensión de cada elemento en la vida: clase A de $2\times10^4$ a
+$2\times10^5$, B de $2\times10^5$ a $6\times10^5$ y C más de $6\times10^5$. Cada barra ve dos familias de ciclos
+(D-49): la pasada del carro en cada barrida y los movimientos del puente. Se suman, como dice la cláusula
+(lectura aceptada por el responsable el 9 dic).
+
+\textbf{Arena por locación.} Del HTML de secuencias (Drive, \emph{Nomade-Secuencias-Programacion}, 4 nov 2026):
+210 eventos de fractura por locación, 185 con perfil estándar y 25 con perfil alternativo (5 pozos $\times$ 42 etapas).
+\[ m_{loc} = 185\times231{,}8 + 25\times233{,}6 = \resultado{48\,723\ \mathrm{t}} \]
+
+\textbf{Arena por barrida.} Avance hacia la pila $D=0{,}45\m$, ancho de carril $0{,}725\m$ y 25 carriles
+(recorrido de 18,04 m del HTML), frente de pila de 1 m\supu{S-034} y densidad aparente $1{,}6\ \mathrm{t/m^3}$ (responsable, 9 dic):
+\[ m_b = 0{,}45\times0{,}725\times25\times1{,}0\times1{,}6 = \resultado{13{,}05\ \mathrm{t}} \]
+
+\textbf{Barridas en la vida.} Vida de 5 años (responsable) y 13 locaciones por año: $65$ locaciones.
+\[ N_b = \frac{m_{loc}}{m_b}\,n_{loc} = \frac{48\,723}{13{,}05}\times65 = 3\,734\times65 = \resultado{2{,}43\times10^{5}} \]
+El carro hace un movimiento en U: al llegar al final arranca en el otro sentido, así que pasa una vez por cada
+barra en cada barrida.
+
+\textbf{Movimientos del puente.} Dos por barrida (D-38): $N_p = 2N_b = 4{,}85\times10^{5}$.
+\[ N = N_b + N_p = \resultado{7{,}28\times10^{5}} > 6\times10^5 \ \Rightarrow\ \textbf{clase C} \]
+Con solo las barridas sería clase B; se usa C por la suma literal de §7.2.1.
+
+% =====================================================================
+\section{Método de verificación}
+% =====================================================================
+\textbf{Tensión normal} en las cuatro esquinas de cada sección, para cada estación, posición y combinación:
+\[ \sigma = \frac{1}{\nu_I}\left(-\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right),\qquad \nu_I=1{,}5 \]
+\textbf{Ciclo} (§7.2.2 y §7.2.3): $\sigma_{max}$ es la de mayor valor absoluto entre las 7 posiciones y las 10
+combinaciones, con su signo; $\sigma_{min}$ es el extremo algebraico opuesto; $\kappa = \sigma_{min}/\sigma_{max}$.
+\[ U = \frac{|\sigma_{max}|}{\sigma_D(\kappa)} \le 1 \]
+
+\textbf{Puntos verificados} (tabla 18):
+\begin{itemize}[nosep]
+\item Barras tubulares soldadas en sus extremos (estaciones 1 y 5): n.\textdegree~348, K3.
+\item Cordón inferior 120×120 y riel HEB 120, continuos con piezas soldadas: n.\textdegree~347, K3. El HEB en las 5 estaciones
+(montante soldado a mitad de barra).
+\item Extremos libres a escuadra de R-ALA y cartelas (figura~\ref{fig:heb}): n.\textdegree~442, K4 (aprobado por el responsable
+el 9 dic). Se toman las dos estaciones de RISA que encierran el extremo, sin interpolar.
+\item Los mismos extremos con el arreglo propuesto: n.\textdegree~342, K3.
+\end{itemize}
+En total 9\,472 puntos (barra $\times$ estación $\times$ esquina $\times$ contrapeso).
+
+% =====================================================================
+\section{Ejemplo resuelto: riel HEB 120, barra M431, estación 4}
+% =====================================================================
+Esquina $+y,+z$, contrapeso 40 kN. El máximo absoluto aparece con el carro en RUEDA IZQ – CENTRO DERECHO, LC 10:
+$N=247{,}41\kN$, $M_y=-0{,}533\kNm$, $M_z=-10{,}122\kNm$.
+\begin{align*}
+\sigma_{max} &= \frac{1}{1{,}5}\left(-\frac{247{,}41\times10^3}{3400} + \frac{-0{,}533\times10^6}{52{,}9\times10^3} + \frac{-10{,}122\times10^6}{144\times10^3}\right)\\
+&= \frac{-72{,}77 -10{,}08 -70{,}29}{1{,}5} = \resultado{-102{,}1\MPa}
+\end{align*}
+El otro extremo es con el carro en IZQUIERDA, LC 11 ($N=109{,}02\kN$, $M_y=0{,}017\kNm$, $M_z=-0{,}376\kNm$):
+$\sigma_{min} = -22{,}9\MPa$, así que $\kappa = -22{,}9/(-102{,}1) = 0{,}224$ (compresión–compresión).
+\begin{itemize}[nosep]
+\item Riel en el nudo (347, K3, tabla 21 compresión): $\sigma_D = 109{,}2\MPa$, $U = \usowarn{93}$: \cumple.
+\item Extremo a escuadra de la R-ALA y de la cartela G8 en esta estación (442, K4): $\sigma_D = 69{,}1\MPa$, $U = \usobad{148}$: \nocumple.
+\item Con el arreglo propuesto (342, K3): $\sigma_D = 109{,}2\MPa$, $U = \usowarn{93}$: \cumple.
+\end{itemize}
+Orden de magnitud: $|\sigma_{max}| \approx 100\MPa$ con $\kappa \approx 0{,}2$ está bajo el tope de 160~MPa de Fe~360 y es
+coherente con un riel continuo cargado por la rueda del carro y la compresión del cordón superior.
+
+% =====================================================================
+\section{Resultados por grupo de barras}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\caption{Peor punto de cada grupo (detalles K3). $\sigma$ en MPa.}
+\begin{tabularx}{\linewidth}{@{}X l c l c r r r r l@{}}\toprule
+Grupo & Barra & Est. & Detalle (tabla 18) & CP [kN] & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ & $U$ & Estado\\\midrule
+Riel del carro HEB 120 & M431 & 4 & continuo (347, K3) & 40 & $-102{,}1$ & $0{,}22$ & $109{,}2$ & \usowarn{93} & \cumple\\
+Salientes 50×50 & M610 & 5 & extremo (348, K3) & 40 & $48{,}4$ & $-0{,}41$ & $57{,}3$ & 84\,\% & \cumple\\
+Cordón inferior 120×120 & M640 & 5 & continuo (347, K3) & 40 & $88{,}2$ & $0{,}39$ & $106{,}2$ & 83\,\% & \cumple\\
+Montantes 50×50 & M450 & 5 & extremo (348, K3) & 27.5 & $-53{,}9$ & $-0{,}21$ & $77{,}5$ & 70\,\% & \cumple\\
+Diagonales Pratt 80×80 & M254 & 1 & extremo (348, K3) & 27.5 & $33{,}4$ & $-0{,}15$ & $68{,}4$ & 49\,\% & \cumple\\
+Cruces 50×50 & M289 & 5 & extremo (348, K3) & 40 & $48{,}8$ & $0{,}45$ & $113{,}5$ & 43\,\% & \cumple\\
+Refuerzos 80×80 & M272 & 5 & extremo (348, K3) & 27.5 & $-41{,}5$ & $0{,}41$ & $129{,}6$ & 32\,\% & \cumple\\
+Unión cinta–puente 80×80 & M308 & 5 & extremo (348, K3) & 27.5 & $-49{,}4$ & $0{,}88$ & $160{,}0$ & 31\,\% & \cumple\\
+Transversales 80×80 & M33 & 1 & extremo (348, K3) & 40 & $32{,}1$ & $0{,}38$ & $105{,}6$ & 30\,\% & \cumple\\
+Columnas 80×80 & M24 & 1 & extremo (348, K3) & 40 & $-35{,}9$ & $0{,}54$ & $149{,}4$ & 24\,\% & \cumple\\
+Columnas 50×50 & M32 & 1 & extremo (348, K3) & 27.5 & $-22{,}1$ & $0{,}10$ & $98{,}2$ & 23\,\% & \cumple\\
+Cruces verticales 80×80 & M210 & 1 & extremo (348, K3) & 40 & $-28{,}8$ & $0{,}43$ & $132{,}1$ & 22\,\% & \cumple\\
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=7.5cm,xmin=-0.2,xmax=0.7,ymin=0,ymax=170,
+  xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$|\sigma|$ [MPa]},grid=major,grid style={gray!25},
+  legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west},title={\small Riel HEB 120, compresión, clase C (tabla 21)}]
+\addplot[thick,ok] coordinates {(-1.000,48.60) (-0.975,48.60) (-0.950,49.40) (-0.925,50.10) (-0.900,50.80) (-0.875,51.60) (-0.850,52.20) (-0.825,52.90) (-0.800,53.50) (-0.775,54.50) (-0.750,55.10) (-0.725,55.90) (-0.700,56.80) (-0.675,57.60) (-0.650,58.00) (-0.625,58.40) (-0.600,59.40) (-0.575,61.10) (-0.550,62.70) (-0.525,63.20) (-0.500,63.60) (-0.475,64.70) (-0.450,65.70) (-0.425,66.70) (-0.400,67.90) (-0.375,69.10) (-0.350,70.30) (-0.325,71.50) (-0.300,72.70) (-0.275,74.00) (-0.250,75.20) (-0.225,76.50) (-0.200,77.80) (-0.175,78.70) (-0.150,79.90) (-0.125,82.40) (-0.100,84.00) (-0.075,85.30) (-0.050,87.10) (-0.025,88.80) (0.000,90.40) (0.025,92.50) (0.050,94.50) (0.075,96.50) (0.100,98.50) (0.125,99.50) (0.150,103.40) (0.175,104.90) (0.200,107.00) (0.225,109.30) (0.250,112.00) (0.275,114.50) (0.300,117.10) (0.325,119.60) (0.350,121.30) (0.375,125.50) (0.400,128.40) (0.425,131.60) (0.450,134.90) (0.475,138.50) (0.500,141.80) (0.525,146.20) (0.550,150.30) (0.575,154.90) (0.600,157.60) (0.625,160.00) (0.650,160.00) (0.675,160.00) (0.700,160.00) (0.725,160.00) (0.750,160.00) (0.775,160.00) (0.800,159.20) (0.825,160.00) (0.850,160.00) (0.875,160.00) (0.900,160.00) (0.925,160.00) (0.950,160.00) (0.975,160.00) (1.000,160.00)}; \addlegendentry{$\sigma_D$ K3}
+\addplot[thick,bad] coordinates {(-1.000,31.10) (-0.975,31.10) (-0.950,31.10) (-0.925,31.30) (-0.900,31.70) (-0.875,31.90) (-0.850,32.10) (-0.825,32.40) (-0.800,32.40) (-0.775,32.40) (-0.750,32.80) (-0.725,33.00) (-0.700,33.40) (-0.675,33.60) (-0.650,34.00) (-0.625,34.20) (-0.600,34.60) (-0.575,34.90) (-0.550,35.30) (-0.525,35.90) (-0.500,36.40) (-0.475,36.80) (-0.450,37.40) (-0.425,37.70) (-0.400,38.20) (-0.375,38.60) (-0.350,38.80) (-0.325,40.10) (-0.300,41.50) (-0.275,42.90) (-0.250,43.40) (-0.225,43.80) (-0.200,44.60) (-0.175,45.60) (-0.150,46.50) (-0.125,47.70) (-0.100,49.00) (-0.075,50.30) (-0.050,51.60) (-0.025,52.90) (0.000,54.30) (0.025,55.60) (0.050,57.00) (0.075,58.00) (0.100,59.20) (0.125,62.10) (0.150,63.50) (0.175,65.30) (0.200,67.20) (0.225,69.10) (0.250,71.10) (0.275,73.10) (0.300,75.30) (0.325,77.60) (0.350,78.90) (0.375,81.80) (0.400,85.20) (0.425,87.80) (0.450,90.90) (0.475,94.30) (0.500,97.70) (0.525,100.80) (0.550,105.40) (0.575,109.40) (0.600,114.00) (0.625,118.20)}; \addlegendentry{$\sigma_D$ K4}
+\addplot[only marks,mark=*,mark size=1.2pt,acero] coordinates {(0.134,78.72) (0.358,59.49) (0.249,102.03) (0.330,79.22) (0.316,79.82) (0.224,102.09) (0.199,93.40) (0.259,45.87) (0.396,20.86) (0.294,13.26) (0.284,82.05) (0.257,73.28) (0.419,51.98) (0.319,82.61) (0.322,38.20) (0.255,58.91) (0.317,82.04) (0.313,81.46) (0.190,27.92) (0.228,18.29) (-0.034,6.14) (0.579,15.04) (0.458,5.41) (0.379,10.14) (0.350,81.63) (0.360,81.33) (0.388,74.09) (0.392,74.00)}; \addlegendentry{nudos y montantes (347)}
+\addplot[only marks,mark=triangle*,mark size=2pt,bad] coordinates {(0.134,78.72) (0.358,59.49) (0.249,102.03) (0.330,79.22) (0.316,79.82) (0.224,102.09) (0.199,93.40) (0.259,45.87) (0.396,20.86) (0.294,13.26) (0.284,82.05) (0.257,73.28) (0.419,51.98) (0.319,82.61) (0.322,38.20) (0.255,58.91) (0.317,82.04) (0.313,81.46) (0.190,27.92) (0.228,18.29) (-0.034,6.14) (0.579,15.04) (0.458,5.41) (0.379,10.14) (0.358,81.35) (0.360,81.33) (0.391,74.03) (0.392,74.00)}; \addlegendentry{extremos a escuadra (442 hoy; 342 propuesta)}
+\end{axis}
+\end{tikzpicture}
+\caption{Puntos verificados del riel (peor por barra) sobre las curvas leídas de la tabla 21. Un triángulo sobre la
+curva K4 no verifica hoy; bajo la curva K3 verifica con el arreglo. Los puntos en tracción del riel están en la tabla~\ref{tab:rala}.}
+\end{figure}
+
+% =====================================================================
+\section{Extremos a escuadra sobre el riel: hallazgo y arreglo}
+% =====================================================================
+\textbf{Hoy.} La R-ALA termina recta y su cordón longitudinal llega a la punta del ala del HEB; la cartela G8/G9
+baja a escuadra los últimos 72 mm antes del chaflán. Es el caso 442 de la tabla 18 (\emph{parts of stiffeners finishing
+in right angles fixed by fillet weld parallel to the stress direction}), K4. La norma no tiene variante K3 para un
+extremo a escuadra.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Extremos libres con $U>0{,}8$ hoy, peor estación de cada barra; $|x|$ del extremo en mm de RISA.}
+\label{tab:rala}
+\begin{tabularx}{\linewidth}{@{}l c X c r r r r r r@{}}\toprule
+Barra & Est. & Extremos en la estación & CP & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ K4 & $U$ hoy & $\sigma_D$ K3 & $U$ arreglo\\\midrule
+M431 & 4 & cartela 2324, R-ALA 2363 & 40 & $-102{,}1$ & $0{,}22$ & $69{,}1$ & \usobad{148} & $109{,}2$ & \usowarn{93}\\
+M428 & 4 & cartela 2324, R-ALA 2363 & 40 & $-102{,}0$ & $0{,}25$ & $71{,}0$ & \usobad{144} & $111{,}9$ & \usowarn{91}\\
+M432 & 4 & cartela 4374, R-ALA 4413 & 40 & $-93{,}4$ & $0{,}20$ & $67{,}1$ & \usobad{139} & $106{,}9$ & 87\,\%\\
+M426 & 2 & R-ALA 8013, cartela 8052 & 27.5 & $33{,}9$ & $-0{,}91$ & $24{,}4$ & \usobad{139} & $42{,}8$ & 79\,\%\\
+M436 & 4 & cartela 2324, R-ALA 2363 & 40 & $-82{,}0$ & $0{,}28$ & $73{,}9$ & \usobad{111} & $115{,}4$ & 71\,\%\\
+M439 & 1 & R-ALA 1863, cartela 1902 & 40 & $-82{,}6$ & $0{,}32$ & $77{,}1$ & \usobad{107} & $119{,}0$ & 69\,\%\\
+M442 & 4 & cartela 2324, R-ALA 2363 & 40 & $-82{,}0$ & $0{,}32$ & $76{,}8$ & \usobad{107} & $118{,}8$ & 69\,\%\\
+M443 & 1 & R-ALA 1863, cartela 1902 & 40 & $-81{,}5$ & $0{,}31$ & $76{,}5$ & \usobad{106} & $118{,}4$ & 69\,\%\\
+M430 & 1 & R-ALA 1863, cartela 1902 & 40 & $-79{,}8$ & $0{,}32$ & $76{,}8$ & \usobad{104} & $118{,}7$ & 67\,\%\\
+M437 & 4 & cartela 4374, R-ALA 4413 & 40 & $-73{,}3$ & $0{,}26$ & $71{,}7$ & \usobad{102} & $112{,}7$ & 65\,\%\\
+M641 & 4 & R-ALA 13 & 40 & $-81{,}4$ & $0{,}36$ & $79{,}8$ & \usobad{102} & $122{,}6$ & 66\,\%\\
+M429 & 1 & R-ALA 1863, cartela 1902 & 40 & $-79{,}2$ & $0{,}33$ & $77{,}8$ & \usobad{102} & $119{,}9$ & 66\,\%\\
+M642 & 1 & R-ALA 13 & 40 & $-81{,}3$ & $0{,}36$ & $80{,}1$ & \usobad{102} & $123{,}0$ & 66\,\%\\
+M643 & 4 & R-ALA 13 & 40 & $-74{,}0$ & $0{,}39$ & $83{,}9$ & 88\,\% & $127{,}3$ & 58\,\%\\
+M644 & 1 & R-ALA 13 & 40 & $-74{,}0$ & $0{,}39$ & $84{,}1$ & 88\,\% & $127{,}5$ & 58\,\%\\
+M441 & 4 & cartela 6424, R-ALA 6463 & 40 & $-58{,}9$ & $0{,}25$ & $71{,}5$ & 82\,\% & $112{,}5$ & 52\,\%\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Propuesta (sin rediseño).} Se redondean las esquinas de cada extremo libre con un radio mayor que 50~mm,
+tangente a la línea del cordón, y se amolan los finales de cordón; los últimos $10e = 60\mm$ del cordón quedan con
+calidad especial (K3, como todo el puente). En la cartela alcanza una esquina con $R=60\mm$. En la R-ALA, de 94~mm de alto,
+un radio mayor que 47~mm no entra en las dos esquinas: se cortan dos arcos de $R=100\mm$, cada uno tangente a su cordón, que se
+cortan en el eje de la chapa (punta ojival de 85~mm). Es el caso 342 (\emph{corners cut off}, $r>50\mm$), K3, con los finales
+amolados que pide también el caso 341. Se hace con plantilla, amoladora y corte manual: no cambia las piezas ni el
+armado. El recorte de la cartela queda lejos del tubo de la diagonal; su efecto sobre el nudo lo confirma el hilo de nudos.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.16mm,y=0.16mm]
+\begin{scope}
+\node[rotulo,font=\bfseries] at (100,150) {HOY};
+\draw[sg/visible] (-60,0) -- (260,0) (-60,120) -- (260,120);
+\draw[chapa vista] (-60,13) -- (150,13) -- (150,107) -- (-60,107);
+\draw[chapa vista] (-60,0) -- (111.3,0) -- (111.3,-72) -- (60,-125) -- (-60,-125);
+\fill[soldadura] (-60,10) rectangle (150,13) (-60,107) rectangle (150,110) (-60,-3) rectangle (111.3,0);
+\fill[bad] (150,13) circle (5) (150,107) circle (5) (111.3,0) circle (5);
+\node[rotulo,text=bad,anchor=west] at (155,60) {442, K4};
+\end{scope}
+\begin{scope}[shift={(460,0)}]
+\node[rotulo,font=\bfseries,text=nueva] at (60,150) {PROPUESTA};
+\draw[sg/visible] (-60,0) -- (260,0) (-60,120) -- (260,120);
+\draw[chapa vista] (-60,13) -- (65.2,13) arc[start angle=-90,end angle=-32,radius=100] arc[start angle=32,end angle=90,radius=100] -- (-60,107);
+\draw[nueva,thick,dashed] (65.2,13) -- (150,13) -- (150,107) -- (65.2,107);
+\draw[chapa vista] (-60,0) -- (51.3,0) arc[start angle=90,end angle=0,radius=60] -- (111.3,-72) -- (60,-125) -- (-60,-125);
+\draw[nueva,thick,dashed] (51.3,0) -- (111.3,0) -- (111.3,-60);
+\fill[soldadura] (-60,10) rectangle (65.2,13) (-60,107) rectangle (65.2,110) (-60,-3) rectangle (51.3,0);
+\draw[ext] (120,90) -- (175,110) node[rotulo,anchor=west] {$R=100$ (punta ojival)};
+\draw[ext] (95,-20) -- (175,-20) node[rotulo,anchor=west] {$R=60$};
+\node[rotulo,text=nueva,anchor=west] at (175,60) {342, K3};
+\node[rotulo,anchor=west] at (175,-45) {finales de cordón amolados};
+\end{scope}
+\end{tikzpicture}
+\caption{Extremo de R-ALA (arriba, entre las alas) y de cartela (abajo, bajo el ala inferior). HOY a la izquierda y
+PROPUESTA a la derecha, con lo que se recorta en trazo naranja. Escala 1:2 aproximada; resto según STEP.}
+\end{figure}
+
+Con el arreglo ninguna barra supera 1: máximo \usowarn{93} (M431). La alternativa de chaflán recto a $60^\circ$ (caso 341)
+también verifica por ISO, pero en el control CIRSOC queda en categoría E (sección~\ref{sec:cirsoc}); por eso se recomienda el radio.
+Mientras no se decida, \textbf{el veredicto de esas 13 barras es ``No verifica''} y aplica el criterio de la norma: una unión
+que no verifica no se produce sin el arreglo.
+
+% =====================================================================
+\section{Control CIRSOC 301-2018, Apéndice 3}\label{sec:cirsoc}
+% =====================================================================
+Control lado a lado, rotulado; no cambia el veredicto de ISO 5049-1. Rango de tensión
+$\Delta\sigma = |\sigma_{max}-\sigma_{min}|$ con las mismas cargas (de servicio, sin $\nu_I$) y $N = 7{,}28\times10^{5}$ variaciones en la vida (definición de $N$ de la ec.~3.1).
+\[ F_{SR} = \left(\frac{327\,C_f}{N}\right)^{0{,}333} \ge F_{TH} \qquad \text{(ec. 3.1)} \]
+\begin{itemize}[nosep]
+\item Hoy: el texto de 7.1 (piezas accesorias largas, $a>100\mm$, $b>20\mm$, categoría E$'$, $C_f=3{,}9\times10^8$, $F_{TH}=18\MPa$)
+habla de soldadura a tope de penetración completa; se aplica por analogía a los filetes\supu{S-039}.
+$F_{SR} = 55{,}7\MPa$; el peor $\Delta\sigma = 79{,}2\MPa$ da \usobad{142}: \nocumple{} (8 barras sobre 1).
+\item Arreglo propuesto: 7.2, soldadura de filete con radio de transición $R>50\mm$ y soldadura pulida: categoría D,
+$C_f=22\times10^8$, $F_{TH}=48\MPa$. $F_{SR} = 99{,}1\MPa$; peor 80\,\%: \cumple.
+\item Con chaflán recto a $60^\circ$ en vez del radio ($R\le50\mm$): categoría E, $F_{SR} = 78{,}7\MPa$, peor \usobad{101}: no alcanza.
+\item Tensión máxima de servicio $\le 0{,}66F_y = 155{,}1\MPa$ ($F_y=235\MPa$, F-24): peor $|\sigma| = 102{,}1\MPa$ en M431, 66\,\%: \cumple.
+\end{itemize}
+Para las barras tubulares CIRSOC 301 Ap.~3 no trae una categoría de nudo de tubos; ese control no se hace aquí.
+
+% =====================================================================
+\section{Resumen}
+% =====================================================================
+\begin{enumerate}[nosep]
+\item Clase C por §7.2.1: $7{,}28\times10^{5}$ ciclos en 5 años (barridas más movimientos del puente).
+\item Todas las barras verifican con los detalles K3: riel HEB \usowarn{93}, Salientes 50×50 84\,\%.
+\item Los extremos a escuadra de R-ALA y cartelas G8/G9 (K4) no verifican en 13 barras del riel, hasta \usobad{148}.
+\item Arreglo recomendado: esquinas redondeadas ($R=60\mm$ en cartelas, $R=100\mm$ ojival en R-ALA) y cordones amolados en cada extremo libre: ISO \usowarn{93}, CIRSOC 80\,\%.
+\end{enumerate}
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[nosep]
+\item Responsable: aprobar el arreglo y la clasificación 342 de los extremos con radio (interpretación).
+\item Responsable: confirmar la analogía CIRSOC 7.1 para filetes (S-039).
+\item Topes laterales del riel del carro: sin definir (S-038). Si se sueldan con extremos a escuadra sobre el HEB, son K4 y no verifican.
+\item Esquema 3D interactivo HOY / PROPUESTA del arreglo (normas §8.2).
+\item Revisión independiente antes de emitir.
+\end{enumerate}
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule
+ID & Supuesto & Impacto\\\midrule
+S-025 & Curvas de las tablas 20 y 21 digitalizadas ($\pm2\MPa$) & Todas las $U$\\
+S-034 & Frente de pila por barrida: 1 m & Ciclos; con más de 1{,}21 m sería clase B\\
+S-035 & Radios de los tubos: exterior $2t$, interior $t$ & Módulos de los tubos\\
+S-036 & HEB 120 con propiedades de catálogo & Tensiones del riel\\
+S-037 & Corrimiento STEP–RISA de 56 mm & Ubicación de los extremos en las estaciones\\
+S-038 & Topes laterales del riel sin definir & Posibles extremos K4 adicionales\\
+S-039 & CIRSOC 7.1 (a tope) aplicado por analogía a filetes & Solo el control\\
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Verificación antes de emitir (normas §15)}
+% =====================================================================
+\begin{itemize}[nosep]
+\item Datos cotejados con su fuente: RISA V19, STEP del 7 dic, HTML de secuencias, PDF de ISO 5049-1 y de CIRSOC 301.
+\item Cláusulas leídas en la sesión: ISO 5049-1 §7, tabla 18 (341, 342, 347, 348, 442), tablas 20 y 21; CIRSOC 301 Ap.~3 §3.1, §3.2, tabla 3.1 (7.1, 7.2).
+\item Aritmética: toda por script (\texttt{calc.py}); el ejemplo resuelto se comprueba contra el script.
+\item Revisión independiente: pendiente.
+\end{itemize}
+
+% =====================================================================
+\section{Scripts y archivos}
+% =====================================================================
+\begin{itemize}[nosep]
+\item \texttt{step\_heb.py}: piezas soldadas sobre el HEB desde el STEP $\to$ \texttt{step\_heb.json}.
+\item \texttt{curvas.py}: lectura de las tablas 20 y 21 del PDF $\to$ \texttt{curvas.json} y \texttt{curvas\_control.png}.
+\item \texttt{calc.py}: ciclos, tensiones, $\kappa$, $\sigma_D$, $U$ y control CIRSOC $\to$ \texttt{fat\_datos.json}.
+\item \texttt{memoria.py}: esta memoria.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{iso} ISO 5049-1:1994. \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}.
+\bibitem{cirsoc} CIRSOC 301-2018. \emph{Reglamento Argentino de Estructuras de Acero para Edificios}, Apéndice 3.
+\end{thebibliography}
+\end{document}

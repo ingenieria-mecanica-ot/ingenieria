@@ -30,10 +30,16 @@ NU_I = 1.5
 LC_I = range(8, 18)
 
 # ---------------------------------------------------------------- ciclos (§7.2.1)
-OPER = dict(anios=5, loc_por_anio=13,                      # Fede, 9 dic (vida 5 años) y registro (13/año)
-            eventos=(185, 25), t_evento=(231.8, 233.6),    # HTML de secuencias (FRAC.std / FRAC.alt)
-            carril=0.725, n_carriles=25, avance=0.45,      # HTML: swath, carriles, RPLAN.D [m]
-            frente=1.0, rho=1.6)                           # frente de pila ≈ 1 m (comitente); 1,6 t/m³ (Fede, 9 dic)
+# HTML = "Nomade-Secuencias-Programacion - Chilindrina y Redler STEP.html" (Drive, Otros/Simulaciones/
+# Simulaciones HTML/HTML Simulations/Simulaciones, modificado 4 nov 2026), leído el 9 dic 2026:
+#   FRAC: 5 pozos x 42 etapas = 210 eventos; las 5 primeras de cada pozo con perfil alternativo (25) y el
+#   resto estándar (185); integralT = 231,85 t (estándar) y 233,63 t (alternativo); "210 eventos a 12 por día".
+#   RG.swath = 0,725 m (ancho de carril); RPLAN.D = 0,45 m (avance hacia la pila por barrida);
+#   cfg.travelMin/Max = -9,247 / 8,791 m: 18,04 m de recorrido -> floor(18,04/0,725) + 1 = 25 carriles.
+OPER = dict(anios=5, loc_por_anio=13,                      # Fede, 9 dic (vida 5 años); registro (13 locaciones/año)
+            eventos=(185, 25), t_evento=(231.8, 233.6),    # HTML (FRAC, integralT)
+            carril=0.725, n_carriles=25, avance=0.45,      # HTML (RG.swath, carriles, RPLAN.D) [m]
+            frente=1.0, rho=1.6)                           # SUPUESTO S-026: frente de pila 1 m; 1,6 t/m³ (Fede, 9 dic)
 
 
 def ciclos(o=OPER):
@@ -140,20 +146,44 @@ def ciclo(serie):
     return smax, sotro, sotro / smax if smax else 1.0, i
 
 
-def extremos_rala(off=None):
-    """Extremos de las chapas R-ALA sobre el HEB, en |x| de RISA [mm]. El STEP está corrido respecto de RISA:
-    se alinea la columna del extremo (CT) con el nudo de RISA x = ±10 313 (off = |z_CT| - 10 313)."""
+TUBOS = ('_CT', '_C', '_M', '_CUP-E', '_S')   # piezas tubulares soldadas al HEB (sufijo del nombre en el STEP)
+
+
+def extremos_libres(off=None):
+    """Extremos libres a escuadra de las piezas longitudinales soldadas al HEB, en |x| de RISA [mm].
+    Familias: 'R-ALA' (chapa de cierre de 6 mm entre las puntas de las alas, extremos rectos) y
+    'G' (cartelas G8/G9 de 6 mm bajo el ala inferior, en el plano del alma; el extremo que no apoya
+    en un tubo baja a escuadra 72 mm antes del chaflán: vértices (915; z) y (843; z) del STEP).
+    Un extremo de cartela a <= 2 mm de un tubo está soldado al tubo y no es libre.
+    El STEP está corrido respecto de RISA: se alinea la columna del extremo (CT) con el nudo de RISA
+    x = ±10 313 (off = |z_CT| - 10 313)."""
     R = json.load(open(os.path.join(AQUI, 'step_heb.json')))
-    ext = set()
+    ext = {}
     for h in R:
         z0 = h['caja'][2]
         ct = [z0 + (p['desde'] + p['hasta']) / 2 for p in h['piezas'] if p['pieza'].endswith('_CT')]
         o = abs(ct[0]) - 10313.0 if off is None else off
+        tubos = [(p['desde'], p['hasta']) for p in h['piezas'] if p['pieza'].endswith(TUBOS)]
         for p in h['piezas']:
-            if 'R - ALA' in p['pieza']:
-                for s in (p['desde'], p['hasta']):
-                    ext.add(round(abs(z0 + s) - o))
-    return sorted(ext), o
+            fam = 'R-ALA' if 'R - ALA' in p['pieza'] else 'G' if re.search(r'G[89]_G[89]', p['pieza']) else None
+            if not fam:
+                continue
+            for s in (p['desde'], p['hasta']):
+                if fam == 'G' and any(a - 2 <= s <= b + 2 for a, b in tubos):
+                    continue
+                ext.setdefault(round(abs(z0 + s) - o), set()).add(fam)
+    return {k: sorted(v) for k, v in sorted(ext.items())}, o
+
+
+# ---------------------------------------------------------------- control CIRSOC 301-2018 Ap. 3 (lado a lado)
+FY = 235.0                   # F-24 (registro: F-24 = Fe 360) [MPa]
+CIRSOC_CAT = {'E1': (3.9e8, 18.0), 'E': (11e8, 31.0), 'D': (22e8, 48.0)}   # Tabla 3.1: E', E y D (Cf, FTH [MPa])
+
+
+def F_SR(cat, N):
+    """Ec. (3.1): F_SR = (327 Cf / N)^0,333 >= F_TH [MPa]."""
+    cf, fth = CIRSOC_CAT[cat]
+    return max((327.0 * cf / N) ** 0.333, fth)
 
 
 def main():
@@ -169,8 +199,8 @@ def main():
         por_cp.setdefault(cp, {})[pos] = F
     pos_l = sorted(next(iter(por_cp.values())))
     assert len(pos_l) == 7 and all(len(v) == 7 for v in por_cp.values())
-    rala, off = extremos_rala()
-    print('Extremos R-ALA |x| [mm]:', rala, ' corrimiento STEP-RISA', off)
+    rala, off = extremos_libres()
+    print('Extremos libres |x| [mm]:', rala, ' corrimiento STEP-RISA', off)
 
     puntos = []
     for cp, P in por_cp.items():
@@ -182,26 +212,33 @@ def main():
             if st == '1_Larguero HEB120':
                 cand = [('C', e, 347, 'K3') for e in range(5)]
                 Lm = abs(xj - xi)
-                for xe in rala:  # extremo de chapa dentro de la barra (no en los nudos)
+                for xe, fam in rala.items():  # extremo libre dentro de la barra (no en los nudos)
                     lo, hi = sorted((abs(xi), abs(xj)))
                     if lo + 1 < xe < hi - 1 and np.sign(xi) * np.sign(xj) >= 0:
                         d = abs(xe - abs(xi)) / Lm * 4       # posición en estaciones desde I
                         for e in sorted({int(np.floor(d)), int(np.ceil(d))}):
-                            cand.append(('R', e, 442, 'K4', xe))
+                            cand.append(('R', e, 442, 'K4', xe, '+'.join(fam)))   # hoy: a escuadra
+                            cand.append(('P', e, 342, 'K3', xe, '+'.join(fam)))   # propuesta: transición R >= 50 mm y finales amolados
             elif st in CONTINUOS:
                 cand = [('C', 0, 347, 'K3'), ('C', 4, 347, 'K3')]
             else:
                 cand = [('E', 0, 348, 'K3'), ('E', 4, 348, 'K3')]
             for c in cand:
                 tipo, e, caso, det = c[:4]
+                cat = {'R': 'E1', 'P': 'D'}.get(tipo)   # P con chaflán recto en vez de radio: 'E' (Uc_E)
                 for q in range(4):
                     serie = sig[:, :, e, q].ravel()
                     smax, sotro, kap, i = ciclo(serie)
                     sD = sigma_D(clase, det, kap, smax)
                     ip, il = divmod(i, 10)
+                    dsig = abs(smax - sotro)
+                    fsr = F_SR(cat, cic['N']) if cat else None
                     puntos.append(dict(barra=mb, set=st, cp=cp, tipo=tipo, est=e + 1, esq=q, caso=caso, det=det,
-                                       xe=c[4] if len(c) > 4 else None, smax=smax, sotro=sotro, kappa=kap,
-                                       dsig=abs(smax - sotro), sD=sD, U=abs(smax) / sD, pos=pos_l[ip], lc=il + 8))
+                                       xe=c[4] if len(c) > 4 else None, fam=c[5] if len(c) > 5 else None,
+                                       smax=smax, sotro=sotro, kappa=kap, dsig=dsig, sD=sD, U=abs(smax) / sD,
+                                       cat=cat, FSR=fsr, Uc=dsig / fsr if fsr else None,
+                                       Uc_E=dsig / F_SR('E', cic['N']) if tipo == 'P' else None, U066=abs(smax) / (0.66 * FY),
+                                       pos=pos_l[ip], lc=il + 8))
     json.dump(dict(ciclos=cic, oper=OPER, puntos=puntos, rala=rala, off=off),
               open(os.path.join(AQUI, 'fat_datos.json'), 'w'))
     # resumen: peor por barra y tipo, el peor contrapeso
