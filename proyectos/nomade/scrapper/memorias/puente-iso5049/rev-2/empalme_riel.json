@@ -1,0 +1,258 @@
+{
+ "nota": "Puente \u2014 resistencia de las barras seg\u00fan ISO 5049-1:1994 \u00a75.3, con RISA V19. Rev. 2.\n\nFactores (ver la tabla de factores de la memoria):\n  - Las combinaciones de RISA LC 8\u201368 traen las cargas \u00d7 \u03bd del caso (I 1,5; II 1,33; III 1,2; ISO \u00a75.3).\n  - ISO \u00a75.3: \u03c3(cargas) \u2264 \u03c3a = R_p0,2/\u03bd  \u21d4  \u03c3(cargas \u00d7 \u03bd) \u2264 R_p0,2. Se usa la segunda forma: U = \u03c3cp(RISA)/R_p0,2.\n    Un solo factor (\u03bd). No se vuelve a dividir R_p0,2 por \u03bd.\n  - Shigley (control): n = R_p0,2 / \u03c3cp(cargas sin \u03bd) = \u03bd / U. Verifica si n \u2265 \u03bd del caso.\nEsfuerzos en todo punto de cada barra f\u00edsica (recon.py de la fatiga Rev. 9): extremos, nudos intermedios y, en el riel\nHEB, la rueda del carro como carga m\u00f3vil (D-38: superposici\u00f3n de la flexi\u00f3n local, movil.py).\nBarras sin carga m\u00f3vil: \u03c3 = |N|/A + |My|/Sy + |Mz|/Sz (suma de valores absolutos, del lado seguro, igual que la Rev. 1).\nRiel HEB con la rueda m\u00f3vil: \u03c3 en las 4 esquinas con su signo, N, My y Mz de la misma posici\u00f3n de la rueda; la rueda se\ncorre s\u00f3lo hasta mitad de camino a la posici\u00f3n RISA vecina (estado global y rueda coherentes, igual que movil.py).\n\u03c4 = max(|Vy|/Avy, |Vz|/Avz) + |T|/Wt, en la misma posici\u00f3n de la rueda (Vy del riel = dMz/dX del momento total,\nel lado mayor);  \u03c3cp = \u221a(\u03c3\u00b2 + 3\u03c4\u00b2).",
+ "unidades": "kN, kN\u00b7m; con \u03bd salvo fatiga",
+ "envolvente": {
+  "I": {
+   "Vmax": {
+    "V": 136.1825045097365,
+    "M": -6.025963322383219,
+    "N": 278.008,
+    "corrida": "RUEDA IZQ - CENTRO DERECHO_27.5",
+    "lc": 11,
+    "riel": 750,
+    "ruedas_x": [
+     -523.5,
+     1976.5
+    ]
+   },
+   "Vmin": {
+    "V": -133.42027680033877,
+    "M": -5.319512912931842,
+    "N": 277.408,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_27.5",
+    "lc": 8,
+    "riel": 750,
+    "ruedas_x": [
+     -1983.0,
+     517.0
+    ]
+   },
+   "Mmax": {
+    "V": 28.567566586949987,
+    "M": 2.1815875987436097,
+    "N": 278.008,
+    "corrida": "RUEDA IZQ - CENTRO DERECHO_27.5",
+    "lc": 11,
+    "riel": 750,
+    "ruedas_x": [
+     -3.5,
+     2496.5
+    ]
+   },
+   "Mmin": {
+    "V": 76.62892446385037,
+    "M": -6.036838825580625,
+    "N": 277.408,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_27.5",
+    "lc": 8,
+    "riel": 750,
+    "ruedas_x": [
+     -3013.0,
+     -513.0
+    ]
+   },
+   "Nmax": {
+    "V": -24.982363876499434,
+    "M": -1.5215766411718232,
+    "N": 319.102,
+    "corrida": "CENTRADO_40",
+    "lc": 11,
+    "riel": -750,
+    "ruedas_x": [
+     -1250.0,
+     1250.0
+    ]
+   },
+   "Nmin": {
+    "V": -2.1762330757393396,
+    "M": -0.241,
+    "N": 139.034,
+    "corrida": "IZQUIERDA_27.5",
+    "lc": 11,
+    "riel": 750,
+    "ruedas_x": [
+     -10313.0,
+     -7813.0
+    ]
+   }
+  },
+  "II": {
+   "Vmax": {
+    "V": 126.80973423566,
+    "M": -5.577687197048708,
+    "N": 241.716,
+    "corrida": "RUEDA IZQ - CENTRO DERECHO_27.5",
+    "lc": 34,
+    "riel": 750,
+    "ruedas_x": [
+     -523.5,
+     1976.5
+    ]
+   },
+   "Vmin": {
+    "V": -124.23310963830119,
+    "M": -4.9580164975840715,
+    "N": 256.274,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_27.5",
+    "lc": 31,
+    "riel": 750,
+    "ruedas_x": [
+     -1983.0,
+     517.0
+    ]
+   },
+   "Mmax": {
+    "V": 26.585289836120406,
+    "M": 2.070515832651586,
+    "N": 241.716,
+    "corrida": "RUEDA IZQ - CENTRO DERECHO_27.5",
+    "lc": 34,
+    "riel": 750,
+    "ruedas_x": [
+     -3.5,
+     2496.5
+    ]
+   },
+   "Mmin": {
+    "V": 71.42770430410742,
+    "M": -5.624876398134736,
+    "N": 256.274,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_27.5",
+    "lc": 31,
+    "riel": 750,
+    "ruedas_x": [
+     -3013.0,
+     -513.0
+    ]
+   },
+   "Nmax": {
+    "V": -23.976433122784922,
+    "M": -1.5521994606050948,
+    "N": 297.961,
+    "corrida": "CENTRADO_40",
+    "lc": 22,
+    "riel": -750,
+    "ruedas_x": [
+     -1250.0,
+     1250.0
+    ]
+   },
+   "Nmin": {
+    "V": -1.9270072207715774,
+    "M": -0.193,
+    "N": 114.036,
+    "corrida": "IZQUIERDA_27.5",
+    "lc": 22,
+    "riel": 750,
+    "ruedas_x": [
+     -10313.0,
+     -7813.0
+    ]
+   }
+  },
+  "III": {
+   "Vmax": {
+    "V": 132.69564289919944,
+    "M": -5.897927485231742,
+    "N": 177.918,
+    "corrida": "RUEDA IZQ - CENTRO DERECHO_40",
+    "lc": 55,
+    "riel": -750,
+    "ruedas_x": [
+     -523.5,
+     1976.5
+    ]
+   },
+   "Vmin": {
+    "V": -131.17380573823348,
+    "M": -5.230777024831261,
+    "N": 177.265,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_40",
+    "lc": 55,
+    "riel": -750,
+    "ruedas_x": [
+     -1983.0,
+     517.0
+    ]
+   },
+   "Mmax": {
+    "V": -45.034641543032585,
+    "M": 2.8273908153202347,
+    "N": 168.71,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_40",
+    "lc": 55,
+    "riel": 750,
+    "ruedas_x": [
+     -3013.0,
+     -513.0
+    ]
+   },
+   "Mmin": {
+    "V": 78.91101034485581,
+    "M": -5.9480465756923735,
+    "N": 177.265,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO_40",
+    "lc": 55,
+    "riel": -750,
+    "ruedas_x": [
+     -3013.0,
+     -513.0
+    ]
+   },
+   "Nmax": {
+    "V": -20.106896904953263,
+    "M": -1.2199617167609405,
+    "N": 265.64,
+    "corrida": "CENTRADO_40",
+    "lc": 59,
+    "riel": -750,
+    "ruedas_x": [
+     -1250.0,
+     1250.0
+    ]
+   },
+   "Nmin": {
+    "V": 0.44435059409097394,
+    "M": -0.182,
+    "N": 102.608,
+    "corrida": "IZQUIERDA_27.5",
+    "lc": 54,
+    "riel": 750,
+    "ruedas_x": [
+     -10313.0,
+     -7813.0
+    ]
+   }
+  }
+ },
+ "fatiga_casoI_sin_nu": {
+  "750": {
+   "V": [
+    -88.94685120022585,
+    90.78833633982434
+   ],
+   "M": [
+    -4.02455921705375,
+    1.4543917324957398
+   ],
+   "N": [
+    92.68933333333332,
+    206.41600000000003
+   ]
+  },
+  "-750": {
+   "V": [
+    -27.40640777490741,
+    26.156591296134668
+   ],
+   "M": [
+    -1.3079520242619314,
+    0.24324939288666358
+   ],
+   "N": [
+    93.452,
+    212.73466666666664
+   ]
+  }
+ }
+}
