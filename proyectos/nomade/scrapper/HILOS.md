@@ -1,0 +1,114 @@
+# Scrapper — hilos de trabajo y primer mensaje de cada uno
+
+**Fecha:** 9 dic 2026. Un hilo por sistema. Cada hilo trabaja en su rama y actualiza el registro al cerrar (skill `handoff`).
+
+## Preámbulo común (va al principio de todo primer mensaje)
+
+```
+Subproyecto Scrapper (proyectos/nomade/scrapper/). Antes de nada: git pull de main y leé CLAUDE.md, ESTADO.md, DECISIONES.md, DESCARTES.md, supuestos.csv, INTERPRETACIONES-PENDIENTES.md, memorias/INDICE.md y datos-risa/V19/README.md. Decime qué marcas de normas cargaste.
+Reglas de este trabajo:
+- No preguntes lo que ya está en el registro. Lo que puedas averiguar solo (ayuda de RISA, normas, CAD, datos), averigualo.
+- Cargas: solo datos-risa/V19/ (14 corridas, con P-Delta, compresión positiva). Lectores ya hechos en memorias/_cargas-v19/.
+- Geometría: cad/10.03 - Scrapper.STEP.xz (exportado el 7 dic). Medí ahí; no supongas.
+- Las memorias V19 del 8 dic son la base: se revisan y se completan con la plantilla del departamento (logo y verde de marca, esquemas tipo plano), no se rehacen de cero. Todo sigue "a verificar" (D-30) hasta pasar la revisión independiente.
+- Preguntas: todas juntas, una sola vez, y solo las que el registro no contesta.
+```
+
+## 1. Fatiga de barras del puente (hilo ya abierto)
+
+```
+Corrección de rumbo. No hagas una memoria Rev. 0 nueva: ya existe "Fatiga de barras" Rev. 8 con V19 en memorias/fatiga-barras/rev-8/ (tex, PDF, calc.py y curvas digitalizadas). Tu tarea es la Rev. 9: revisarla y completarla.
+Ya definido (no preguntar):
+- Combinaciones: caso I (8 a 17) dividido por 1,5, en las 7 posiciones. Incluye las inercias con los dos signos.
+- Dos familias de ciclos: barrida del carro (5,2e5) y entrada a la pila, que es el avance del puente (1,3e7). La traslación del puente cuenta. El redler vuelve vacío.
+- Contrapeso: 27,5 y 40 kN por separado; gobierna el peor.
+- Las posiciones "RUEDA ... – CENTRO ..." son posiciones extra para buscar el caso crítico; entran en el ciclo.
+- Acero F-24 = Fe 360 de la ISO; K3 en todo; 50×50 de 4,75 mm; cruce de diagonales soldado.
+- Alcance: barras del puente (grupos 1_). El carro va en su hilo y los nudos en el hilo de nudos.
+A resolver en la Rev. 9:
+1. Unificar con la fatiga Rev. 3 de la otra sesión (0,89 contra 0,93 en el riel HEB): encontrá por qué difieren.
+2. Traeme, con el texto de ISO 5049-1 §7 leído, la decisión de clase: C en todo, o barrida en B y entrada a la pila en C.
+3. Liberaciones: el reporte no las exporta. Los apoyos de la cinta son 2 fijos (M306 y M308) y 20 deslizantes; no supongas extremos rígidos ahí.
+4. Soldaduras a mitad de barra sobre el riel HEB (topes laterales cada 500 mm, rigidizadores, chapas de cierre): sacalas del STEP.
+5. Revisión independiente y handoff.
+```
+
+## 2. Nudos: fatiga y verificación completa de todos los nudos
+
+```
+Tarea: verificación completa, a resistencia y a fatiga, de TODOS los nudos y uniones del puente con V19, una memoria por unión.
+Base (8 dic, V19): junta del larguero inferior Rev. 5, llaves de columnas Rev. 1, empalme del riel Rev. 1, bridas a la testera Rev. 1 (lateral, superior y de refuerzo), nudos soldados Rev. 6, criterios de uniones Rev. 0, fatiga de uniones soldadas Rev. 7 y nudos en IDEA Rev. 3 (cargas anteriores). Sus fuentes están en el zip que te adjunto (fuentes_tex_memorias_V19.zip): subilas a memorias/ como primer paso.
+Criterio: ISO 5049-1 rige; CIRSOC 301 / AISC 360-22 y Shigley al lado. CIDECT quedó fuera (D-29): la pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) o con IDEA.
+Puntos que ya se sabe que hay que cerrar:
+1. Empalme del riel: la cota sin contacto entre extremos da 107 %. Confirmá en el STEP si los rieles quedan a tope.
+2. Pared del larguero bajo la cartela de las diagonales y cruces en X: rehacer por la norma que rige.
+3. Nudos en IDEA con V19.
+4. Fatiga de cada nudo: detalle asignado por geometría sobre el STEP, pieza por pieza.
+5. Inventario: listá todos los nudos del STEP y marcá cuáles no tienen memoria.
+Primero el inventario y el plan; después las preguntas.
+```
+
+## 3. Testera
+
+```
+Tarea: testera del carro del redler (diseño propio en cajón con bloques de rueda Demag DRS 200) e interfaz con la testera comercial de 80 t del puente.
+Estado: ESTADO.md §3 y §9. La testera del carro no tiene memoria. De la del puente faltan datos del proveedor (entre ejes real ≈ 2300 mm contra 3000 mm en RISA, freno, variador) y los planos de agujeros para el fabricante.
+Con V19: rueda del carro 51,3 kN (casos I y II) y 60,3 kN (caso III); estaba al 96–97 % con cargas anteriores: recalcular primero eso.
+Entregables: memoria de la testera del carro y planos de agujeros de la testera del puente.
+```
+
+## 4. Traslación (rieles, ruedas, vía y motores)
+
+```
+Tarea: todo lo que rueda. Vía del puente (riel A75 sobre durmientes), rueda–riel del puente, riel del carro (barra maciza 2¼″ sobre el HEB), rueda–riel del carro, topes y motores.
+Estado: ESTADO.md §3, §7 y §8. Memorias V19: via-puente/rev-6, rueda-riel-puente/rev-3, topes-barra-rodadura/rev-1.
+Abierto:
+1. Rueda–riel del puente: desgaste 112 % con clase T8. Calculá la clase real del mecanismo con las horas de traslación y leé FEM 2.131 (tabla T.4-2.4.1.5).
+2. Vía: durmiente cada 350 mm (tosca 71 %, riel 74 %) o cada 300 mm (63 % y 71 %).
+3. Riel del carro: sujeción vertical sin definir. Última idea: grapa que abraza el ala con bulón menor a M20 (aceptado). Con V19 la carga lateral sube 66 % (16,3 kN).
+4. Rueda–riel del carro con V19.
+5. Topes de fin de carrera y paragolpes.
+```
+
+## 5. Carro del redler
+
+```
+Tarea: estructura del carro y sus uniones con el redler.
+Estado: ESTADO.md §9 y §10. Memorias: carro Rev. 4 (cargas anteriores) y uniones carro–redler Rev. 0 (7 dic).
+Abierto:
+1. En RISA V19 los tubos 80×80 del carro están en 4,763 mm y el proyecto dice 6,35. No hay más corridas del modelo integrado; sí se puede correr el modelo del carro solo.
+2. Verificación del carro como se va a construir, con el peso actualizado del redler (≈ +430 kg).
+3. Cerrar con el fabricante la unión carro–redler (propuesta propia: 4 M20 10.9 y placa de 1″, regulación mecánica de altura).
+4. Fatiga del carro (refuerzos 50×50: 0,83 con K3 en la fatiga Rev. 8).
+```
+
+## 6. Contrapeso
+
+```
+Tarea: contrapeso de losas de hormigón, regulable entre 27,5 y 40 kN, en canasto soldado al carro.
+Estado: ESTADO.md §9. Memoria: contrapeso (uniones) Rev. 0, 27 nov, cargas anteriores.
+Abierto: planos del canasto soldado, sujeción e izaje de las losas, secuencia de montaje y desmontaje mensual, y recálculo con V19.
+```
+
+## 7. Unión puente–cinta
+
+```
+Tarea: cerrar la unión cinta–puente (22 apoyos: 20 deslizantes con M20 sin pretensar en agujero ovalado y 2 fijos pretensados en la punta).
+Estado: ESTADO.md §10. Memoria: union-cinta-puente/rev-2 (V19): estática 79 %, fatiga 0,95 en el poste fijo; con filete común daría 1,50, así que la calidad especial es obligatoria.
+Abierto: modelo en IDEA StatiCa; interacción con la tensión global de la transversal bajo el poste; decidir si la fatiga de esta unión va en clase B (aprobado el 4 dic) o C como el resto; planos.
+```
+
+## 8. Antivuelco
+
+```
+Tarea: garras antivuelco de las dos traslaciones.
+- Puente contra el riel A75: sin diseñar. Tiro de 9,5 kN por rueda con V19 (caso excepcional, punta del redler apoyada).
+- Carro bajo el ala del HEB 120: con V19 la garra toma 46 kN (+22 %); memoria anterior al 54 %.
+Estado: ESTADO.md §1, §3 y §9. Restricciones: no se excava, no se agujerea el ala del HEB con bulones pretensados, nada puede obstruir el paso del redler ni de la garra.
+Entregables: diseño con esquemas HOY / PROPUESTA y memoria de cada garra.
+```
+
+## Otros hilos que conviene abrir
+
+- **CAD y planos:** reorganización del SolidWorks (10.03 y 10.04), planos con los formatos de la empresa y tabla de soldaduras.
+- **Planta (interfaces):** pila, colectora, carpa y posiciones; es del proyecto Nómade, no solo de Scrapper.

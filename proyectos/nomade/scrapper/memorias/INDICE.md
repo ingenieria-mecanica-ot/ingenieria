@@ -2,36 +2,39 @@
 
 El texto de estos archivos está en el proyecto clásico "Laurus Fede" de claude.ai (ruta `claude/<archivo>`). El paquete completo de cada memoria (tex + figuras + scripts) está en la PC de FEA, `D:\LAURUS\NEXA`. **Pendiente:** subir ese paquete al repo desde Claude Code en esa PC (ver `handoffs/2026-12-08_migracion.md`).
 
-**TODAS A VERIFICAR (D-30, 8 dic 2026):** usan cargas anteriores a RISA V19. Ninguna es vigente para emitir hasta recalcular bajo las normas de trabajo 2.0 (ver `../ESTADO.md`).
+**TODO A VERIFICAR (D-30, 8 dic 2026).** Ninguna memoria está emitida bajo las normas 2.0. Las de V19 son la base de trabajo: se revisan, no se rehacen de cero.
 
-## Últimas versiones en chats (relevado el 8 dic; PDF y fuentes en las tarjetas de archivo de cada chat)
+## Última versión de cada memoria (relevado el 9 dic 2026)
 
-| Chat | Memoria | Última |
-|---|---|---|
-| IDEA Statica y RISA 3D | Criterios de uniones abulonadas | Rev. 0 (7 dic) |
-| ídem | Unión central: junta del larguero inferior | Rev. 4 (7 dic) |
-| ídem | Unión central: llaves de las columnas (dos memorias) | Rev. 0 (7 dic) |
-| ídem | Unión central: empalme del riel | Rev. 0 (7 dic) |
-| ídem | Bridas a la testera: lateral, superior y de refuerzo | Rev. 0 (7 dic) |
-| ídem | Nudos soldados | Rev. 4 sin CIDECT; Rev. 5 con CIDECT (7 dic) |
-| ídem | Junta del cordón por Shigley | Rev. 2 (7 dic) |
-| ídem | Uniones abulonadas | Rev. 5 (1 dic) |
-| ídem | Fatiga de soldaduras | Rev. 7 (1 dic) |
-| ídem | Resistencia y fatiga del puente | Rev. 0 (30 nov) |
-| ídem | Puente ISO 5049-1 | Rev. 1 (30 nov) |
-| ídem | Procedimiento de verificación ISO 5049-1 | Rev. 4 (2 dic) |
-| ídem | Topes de la barra de rodadura | Rev. 0 (2 dic) |
-| Contrapeso para redler | Uniones carro–redler | Rev. 0 (7 dic) |
-| ídem | Contrapeso: uniones | Rev. 0 (27 nov) |
-| ídem | Especificación de interfaz carro–redler | Rev. C (24 nov) |
-| Diseño de testera y traslación | Rueda–riel | Rev. 2 (1 dic) |
-| ídem | Carro | Rev. 4 (26 nov) |
-| ídem | Motorreductor del carro | Rev. 0 (27 nov) |
-| ídem | Rieles y uniones | Rev. 2 (26 nov) |
-| Diseño de unión puente-cinta | Unión cinta–puente | Rev. 1 (7 dic) |
-| Integración del puente con cinta | Vía del puente | Rev. 5 (2 dic) |
+El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla es la única lista vigente.
 
-Sin memoria: sujeción del riel del carro (opción E) y garra antivuelco del puente.
+| Sistema | Memoria | Última | Cargas | Dónde está | Resultado que gobierna |
+|---|---|---|---|---|---|
+| Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
+| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Riel HEB 0,93 en clase C con K3 |
+| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
+| Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | Chat «IDEA Statica y RISA 3D» | — |
+| Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | Chat «IDEA Statica y RISA 3D», `fuentes_tex_memorias_V19.zip` | Chapa 80 %, deslizamiento 42 % |
+| Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | ídem | ≤ 15 % y ≤ 11 % |
+| Unión central | Empalme del riel | Rev. 1 (8 dic) | V19 | ídem | Aplastamiento 98 %; **la cota sin contacto entre rieles da 107 %, no verifica** |
+| Bridas a la testera | Lateral, superior y de refuerzo | Rev. 1 (8 dic) | V19 | ídem | 20 %, 12 % y 16 %; rosca 58 % |
+| Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | ídem | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
+| Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | ídem | — |
+| Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | ídem y proyecto clásico | Soldaduras ≤ 80,5 % |
+| Cinta–puente | Unión cinta–puente | Rev. 2 (8 dic) | V19 | `union-cinta-puente/rev-2/` | Estática 79 %, fatiga 0,95 (poste fijo) |
+| Vía del puente | Vía del puente | Rev. 6 (8 dic) | V19 | `via-puente/rev-6/` | Durmiente cada 350 mm: tosca 71 %, riel 74 % |
+| Testera y traslación | Rueda–riel del puente | Rev. 3 (8 dic) | V19 | `rueda-riel-puente/rev-3/` | **Desgaste 112 % con clase T8: no verifica** |
+| Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
+| Riel del carro | Rueda–riel del carro | Rev. 2 (1 dic) | Anteriores | Chat «Diseño de testera y traslación» | Con V19 la rueda sube 10–17 % y la carga lateral 66 % |
+| Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
+| Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |
+| Contrapeso | Contrapeso: uniones | Rev. 0 (27 nov) | Anteriores | Chat «Contrapeso para redler» | — |
+| Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
+| Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
+
+Sin memoria: sujeción vertical del riel del carro, garra antivuelco del puente contra el riel A75, testera del carro.
+
+Cargas V19 ya procesadas por unión: `_cargas-v19/uniones_datos.json` (junta central: 319 kN de tracción en el larguero y 319 kN de compresión en el riel).
 
 ## Memorias de cálculo (.tex)
 

@@ -35,3 +35,9 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-29 | 8 dic | Uniones | CIDECT 3 y 8 salen como criterio. La pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) |
 | D-30 | 8 dic | Todo | Todo lo calculado queda "a verificar" hasta recalcular con RISA V19 bajo las normas de trabajo 2.0 |
 | D-31 | 9 dic | Cargas | Las 14 corridas RISA V19 se guardan comprimidas en el repo (`datos-risa/V19/`) y son la fuente única de cargas. Excepción a normas §14.1; el original sigue en Drive |
+| D-32 | 9 dic | Modelo RISA | Las 14 corridas V19 son con P-Delta y sin barras que trabajen solo a tracción. No se superponen ni se escalan combinaciones |
+| D-33 | 9 dic | Modelo RISA | Las posiciones «RUEDA IZQ – CENTRO DERECHO» y «RUEDA DER – CENTRO IZQUIERDO» son posiciones adicionales del carro, agregadas para buscar un caso más crítico. Entran en la envolvente y en el ciclo de fatiga |
+| D-34 | 9 dic | Fatiga | El redler vuelve vacío: cuando el puente retrocede no queda arena que rascar. La traslación del puente (entrada a la pila) cuenta como ciclo de fatiga del puente |
+| D-35 | 9 dic | Fatiga y nudos | Dos hilos separados: fatiga de barras del puente, y fatiga más verificación completa de todos los nudos |
+| D-36 | 9 dic | Geometría | Tubos 50×50: espesor 4,75 mm (el 4,8 del STEP es de modelado). El cruce de diagonales va soldado en todo el perímetro, como en el CAD |
+| D-37 | 9 dic | CAD | STEP de referencia en `cad/` (exportado el 7 dic) |

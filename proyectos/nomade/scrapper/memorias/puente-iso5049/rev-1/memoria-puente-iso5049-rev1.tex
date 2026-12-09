@@ -1,0 +1,550 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{E2A400}    % acento (títulos, reglas)
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Puente de la cinta de arena: verificación global}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{ISO 5049-1:1994, cláusulas 5, 8 y 9, con las cargas de RISA V19}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Puente — ISO 5049-1 (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{8 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Barras & tensión combinada §5.3, cargas × $\nu$ contra $R_{p0,2}$\\
+Estabilidad & code check AISC 360 de RISA llevado a CIRSOC 301-2018\\
+Vuelco & reacciones mínimas en las combinaciones 69–93\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Barras, tensión combinada (§5.3) & 69\,\% & \cumple\\
+Estabilidad de barras (§5.4, CIRSOC 301) & 87\,\% & \cumple\\
+Vuelco (§9): tiro máximo por rueda, 9{,}5 kN & garras & \conf\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994\\
+Complementarias & CIRSOC 301-2018 (estabilidad), IRAM-IAS U 500-503:2012\\
+Cargas & RISA V19 integrado, 14 corridas (7 posiciones × 2 contrapesos)\\
+Geometría & Modelo RISA V19 (Drive › 03 - Datos RISA); secciones del proyecto\\
+Cálculo & \texttt{calc.py}, \texttt{calc\_global\_datos.py}, \texttt{v19lib.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S1 garra antivuelco del puente; S2 peso del puente fabricado; S3 entre ejes de la testera; S4 espesor de los 80×80 del carro en RISA.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar las barras del puente de la cinta de arena según la ISO 5049-1:1994 (tensiones admisibles §5.3 y estabilidad §5.4), el control de pesos (§8) y el vuelco (§9), con las cargas del modelo integrado de RISA V19. Las uniones y la fatiga tienen memorias propias (sección~\ref{sec:otras}); acá solo se resumen.
+
+\textbf{Fuera del alcance:} estructura de la cinta (proveedor), testeras comerciales, barras del carro del redler (memoria del carro; se informan en el anexo como dato), uniones y fatiga (memorias separadas).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & 25 de noviembre de 2026 & Primera emisión (cargas RISA anteriores: 7 posiciones, contrapeso 45 kN; uniones con superficies granalladas).\\
+1 & 8 de diciembre de 2026 & Cargas RISA V19 (14 corridas: 7 posiciones × contrapeso 27,5 y 40 kN). Plantilla del departamento. Postes de la unión cinta–puente en 80×80 (como en V19). Las uniones abulonadas sin granallar (decisión del 08/12) y la fatiga pasan a sus memorias. Se agrega la comparación con la Rev.~0.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §4 casos de carga y $\nu$; §5.3 y tabla 6 tensiones admisibles; §5.4 estabilidad (remite a la norma nacional); §8 pesos finales; §9 y tabla 31 vuelco & En el proyecto\\
+CIRSOC 301-2018 & Cap.~E: $\phi_c=0{,}85$ (E.1); cap.~H interacción. Adopta el AISC 360, que RISA usa en su code check & En el proyecto\\
+IRAM-IAS U 500-503:2012 & Tabla 1: F-24, $R_e=235\MPa$ ($e\le16$) & En el proyecto\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item Las combinaciones de RISA llevan las cargas multiplicadas por $\nu$ del caso (I 1,5; II 1,33; III 1,2): con análisis lineal se compara con $R_{p0,2}$ en lugar de $R_{p0,2}/\nu$ (§5.3). Mismo criterio de la Rev.~0. — Estado: aplicada desde la Rev.~0.
+\item Estabilidad (§5.4): el code check del AISC 360 de RISA, con las cargas $\times\nu$ como cargas mayoradas, se lleva al CIRSOC 301-2018 multiplicando por $0{,}90/0{,}85$ (cambia solo $\phi_c$; lado seguro). — Estado: aplicada desde la Rev.~0.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Acero F-24 (tubos, HEB) & $R_{p0,2}=235\MPa$ & IRAM-IAS U 500-503 tabla 1 ($e\le16$)\\
+Tubos 50×50×4,75 & $A=802\mmc$, $S=10\,519\,\mathrm{mm^3}$ & Radio exterior $2t$, interior $t$ (criterio del proyecto)\\
+Tubos 80×80×6,35 & $A=1\,767\mmc$, $S=38\,696\,\mathrm{mm^3}$ & Ídem\\
+Tubo 120×120×6,35 & $A=2\,787\mmc$, $S=98\,033\,\mathrm{mm^3}$ & Ídem\\
+HEB 120 & $A=3400\mmc$, $W_{fuerte}=144$, $W_{débil}=52{,}9\,\mathrm{cm^3}$ & Catálogo de perfiles\\
+Cargas & LC 8–96, 14 corridas & RISA V19, archivos del 30/11 en Drive\\
+Peso del puente en el modelo & BLC 26 (PP puente y cinta) & RISA V19; control de §8 pendiente\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Cargas}
+% =====================================================================
+\subsection{Combinaciones y factores}
+Las combinaciones del modelo RISA V19 (hoja LC) siguen la ISO 5049-1 §4. Se resolvieron con el carro del redler en 7 posiciones (IZQ, IZC, RDCI, CEN, RICD, DEC, DER) y con los dos contrapesos del rango de proyecto (27,5 y 40 kN): 14 corridas. Se toma la envolvente de las 14 en cada chequeo.
+\begin{table}[H]\centering\small\caption{Combinaciones y su uso.}
+\begin{tabularx}{\linewidth}{@{}llcX@{}}\toprule
+LC & Caso ISO & $\nu$ & Uso\\\midrule
+8–17 & I (principales) & 1,5 & Barras (§5.3), estabilidad, fatiga (sin $\nu$, memoria de fatiga)\\
+18–53 & II (principales + adicionales) & 1,33 & Barras y estabilidad\\
+54–68 & III (especiales) & 1,2 & Barras y estabilidad\\
+69–93 & Vuelco (§9) & $\nu_k$ & Reacciones mínimas: pesos $\times1$, cargas que vuelcan $\times\nu_k$ (tabla 31)\\
+94–96 & Servicio & 1 & Carga de rueda de servicio (memoria de la vía)\\\bottomrule
+\end{tabularx}\end{table}
+Los esfuerzos de cada barra se toman en las 5 estaciones que exporta RISA.
+
+\subsection{Cargas que cambian respecto de la Rev.~0}
+\begin{table}[H]\centering\small\caption{Reacciones de los apoyos (testeras) [kN], RISA V19. Positiva = compresión sobre el riel.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Apoyo (posición) & Máx. diseño ($\times\nu$) & Máx. servicio & Mín. diseño & Mín. vuelco\\\midrule
+%% BEGIN:TABLA_REAC
+N1 ($z=1\,900$) & 112{,}8 & 75{,}7 & 5{,}6 & \textcolor{bad}{-9{,}5}\\
+N2 ($z=1\,900$) & 131{,}5 & 87{,}8 & 9{,}5 & \textcolor{bad}{-8{,}5}\\
+N392 ($z=-1\,100$) & 152{,}4 & 99{,}0 & 59{,}6 & 40{,}8\\
+N393 ($z=-1\,100$) & 128{,}2 & 83{,}5 & 46{,}1 & 31{,}5\\
+%% END:TABLA_REAC
+\bottomrule\end{tabular}\end{table}
+La rueda más cargada pasa de 130 kN (cargas anteriores) a 152{,}4\,kN con $\nu$, y la de servicio queda en 99{,}0\,kN. El tiro máximo de vuelco baja de 10,6 a 9{,}5\,kN.
+
+% =====================================================================
+\section{Barras: tensión combinada (§5.3)}
+% =====================================================================
+\subsection{Método}
+En cada barra, estación, combinación 8–68 y corrida:
+\[
+\sigma=\frac{|N|}{A}+\frac{|M_{y}|}{S_y}+\frac{|M_{z}|}{S_z},\qquad
+\tau=\max\!\left(\frac{|V_y|}{A_{v,y}},\frac{|V_z|}{A_{v,z}}\right)+\frac{|T|}{W_t},\qquad
+\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\ \le\ R_{p0,2}=235\MPa\quad(\text{cargas}\times\nu).
+\]
+Se suman los máximos de cada término aunque no coincidan en el mismo punto: es del lado seguro. Tubos: $A_v=A/2$, $W_t=2(b-t)^2t$. HEB 120: $A_v$ del alma $=h\,t_w$, de las alas $=2bt_f/1{,}5$, $W_t=I_t/t_f$; en RISA $M_z$ es el eje fuerte.
+
+\subsection{Ejemplo: Riel HEB 120}
+Barra M428, estación 4, corrida RDCI / 40, LC 9:
+\[
+\sigma=153{,}0\MPa,\qquad \tau=29{,}7\MPa,\qquad \sigma_{cp}=\sqrt{153{,}0^2+3\cdot29{,}7^2}=\resultado{161{,}5\MPa}\le235\MPa\quad(69\,\%)\quad\text{\cumple}
+\]
+
+\subsection{Resultados}
+\begin{table}[H]\centering\scriptsize\caption{Máxima utilización por grupo del puente, envolvente de las 14 corridas. Tensiones en MPa con cargas $\times\nu$.}
+\begin{tabular}{@{}llllrrrr@{}}\toprule
+Grupo & Barra & Corrida & LC & $\sigma$ & $\tau$ & $\sigma_{cp}$ & $U$\\\midrule
+%% BEGIN:TABLA_BARRAS
+Riel HEB 120 & M428 (est.\ 4) & RDCI / 40 & 9 & 153{,}0 & 29{,}7 & 161{,}5 & 69\,\%\\
+Cordón inferior 120×120 & M640 (est.\ 5) & RICD / 40 & 8 & 132{,}4 & 11{,}9 & 134{,}0 & 57\,\%\\
+Salientes 50×50 & M609 (est.\ 1) & IZC / 27.5 & 8 & 110{,}1 & 18{,}9 & 114{,}9 & 49\,\%\\
+Montantes 50×50 & M450 (est.\ 5) & CEN / 27.5 & 11 & 80{,}8 & 0{,}8 & 80{,}8 & 34\,\%\\
+Cruces 50×50 & M344 (est.\ 5) & RICD / 40 & 10 & 75{,}4 & 1{,}4 & 75{,}4 & 32\,\%\\
+Postes unión cinta–puente 80×80 & M308 (est.\ 5) & IZC / 27.5 & 10 & 74{,}1 & 6{,}7 & 75{,}0 & 32\,\%\\
+Columnas 80×80 & M24 (est.\ 1) & IZQ / 40 & 55 & 66{,}5 & 0{,}5 & 66{,}5 & 28\,\%\\
+Diagonales Pratt 80×80 & M380 (est.\ 5) & IZQ / 40 & 55 & 65{,}1 & 1{,}4 & 65{,}2 & 28\,\%\\
+Refuerzo de extremo 80×80 & M272 (est.\ 5) & IZQ / 27.5 & 8 & 62{,}3 & 0{,}5 & 62{,}3 & 26\,\%\\
+Transversales 80×80 & M42 (est.\ 5) & IZQ / 40 & 11 & 29{,}1 & 31{,}0 & 61{,}0 & 26\,\%\\
+Cruces verticales 80×80 & M210 (est.\ 1) & IZQ / 40 & 13 & 43{,}3 & 1{,}0 & 43{,}3 & 18\,\%\\
+Columnas 50×50 & M6 (est.\ 5) & DER / 27.5 & 30 & 36{,}2 & 0{,}5 & 36{,}2 & 15\,\%\\
+%% END:TABLA_BARRAS
+\bottomrule\end{tabular}\end{table}
+Máximo por caso de carga: I 0{,}69; II 0{,}64; III 0{,}63. Todas las barras del puente verifican.
+
+% =====================================================================
+\section{Estabilidad de barras (§5.4)}
+% =====================================================================
+La ISO remite a la norma nacional. Se usa el code check del AISC 360 de RISA (LRFD, con las cargas $\times\nu$ como cargas mayoradas) y se lleva al CIRSOC 301-2018, que usa $\phi_c=0{,}85$ (E.1) contra 0,90 del AISC: $U_{CIRSOC}=U_{AISC}\times0{,}90/0{,}85$.
+\begin{table}[H]\centering\scriptsize\caption{Code check máximo por grupo, LC 8–68, 14 corridas.}
+\begin{tabular}{@{}llllrlrr@{}}\toprule
+Grupo & Barra & Corrida & LC & Ec. & & $U$ AISC & $U$ CIRSOC\\\midrule
+%% BEGIN:TABLA_UC
+Riel HEB 120 & M431 & RICD / 40 & 10 & H1-1a &  & 0{,}82 & 87\,\%\\
+Cordón inferior 120×120 & M640 & RICD / 40 & 8 & H1-1a &  & 0{,}62 & 66\,\%\\
+Montantes 50×50 & M450 & CEN / 27.5 & 11 & H1-1a &  & 0{,}40 & 42\,\%\\
+Salientes 50×50 & M610 & IZC / 40 & 55 & H1-1b &  & 0{,}38 & 41\,\%\\
+Cruces 50×50 & M344 & RICD / 40 & 10 & H1-1a &  & 0{,}38 & 40\,\%\\
+Refuerzo de extremo 80×80 & M272 & IZQ / 27.5 & 8 & H1-1a &  & 0{,}36 & 38\,\%\\
+Columnas 80×80 & M24 & IZQ / 40 & 55 & H1-1a &  & 0{,}34 & 36\,\%\\
+Diagonales Pratt 80×80 & M645 & DER / 40 & 55 & H1-1a &  & 0{,}32 & 34\,\%\\
+Postes unión cinta–puente 80×80 & M308 & IZC / 27.5 & 10 & H1-1b &  & 0{,}28 & 29\,\%\\
+Columnas 50×50 & M6 & DER / 27.5 & 30 & H1-1a &  & 0{,}25 & 27\,\%\\
+Transversales 80×80 & M42 & IZQ / 27.5 & 8 & H3-6 &  & 0{,}19 & 20\,\%\\
+Cruces verticales 80×80 & M210 & IZQ / 40 & 13 & H1-1b* &  & 0{,}14 & 15\,\%\\
+%% END:TABLA_UC
+\bottomrule\end{tabular}\end{table}
+Máximo 87\,\%, en el riel HEB 120. Los postes de la unión cinta–puente ya figuran en RISA V19 como tubo 80×80×6,35, que es la sección de proyecto.
+
+% =====================================================================
+\section{Comparación con la Rev.~0}
+% =====================================================================
+\begin{table}[H]\centering\small\caption{Utilización por grupo: cargas anteriores (Rev.~0) y V19 (esta revisión).}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Grupo & §5.3 Rev.~0 & §5.3 V19 & CIRSOC Rev.~0 & CIRSOC V19\\\midrule
+%% BEGIN:TABLA_COMP
+Riel HEB 120 & 0{,}63 & 0{,}69 & 0{,}66 & 0{,}87\\
+Cordón inferior 120×120 & 0{,}50 & 0{,}57 & 0{,}48 & 0{,}66\\
+Salientes 50×50 & 0{,}67 & 0{,}49 & 0{,}57 & 0{,}41\\
+Montantes 50×50 & 0{,}34 & 0{,}34 & 0{,}42 & 0{,}42\\
+Cruces 50×50 & 0{,}27 & 0{,}32 & 0{,}31 & 0{,}40\\
+Postes unión cinta–puente 80×80 & 0{,}33 & 0{,}32 & 0{,}43 & 0{,}29\\
+Columnas 80×80 & 0{,}24 & 0{,}28 & 0{,}31 & 0{,}36\\
+Diagonales Pratt 80×80 & 0{,}30 & 0{,}28 & 0{,}36 & 0{,}34\\
+Refuerzo de extremo 80×80 & 0{,}26 & 0{,}26 & 0{,}37 & 0{,}38\\
+Transversales 80×80 & 0{,}57 & 0{,}26 & 0{,}59 & 0{,}20\\
+Cruces verticales 80×80 & 0{,}16 & 0{,}18 & 0{,}14 & 0{,}15\\
+Columnas 50×50 & 0{,}16 & 0{,}15 & 0{,}27 & 0{,}27\\
+%% END:TABLA_COMP
+\bottomrule\end{tabular}\end{table}
+Los salientes bajan porque en V19 los postes de la unión cinta–puente son tubos 80×80 y toman parte de la flexión; el riel sube por la carga de rueda mayor.
+
+% =====================================================================
+\section{Uniones y fatiga}\label{sec:otras}
+% =====================================================================
+Se verifican en memorias propias. Estado con las cargas V19:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item fatiga de barras (ISO 5049-1 §7): recalculada con V19 (memoria de fatiga de barras Rev.~8), K3 en todo el puente;
+\item unión cinta–puente: recalculada con V19 (Rev.~2);
+\item unión central, bridas a la testera y nudos soldados: \textbf{todavía no recalculadas con V19}. Sus memorias vigentes usan las cargas anteriores. En la junta central V19 da 319\,kN de tracción en el eslabón del cordón (V18: 313\,kN) y 319\,kN de compresión en el riel, sin tracción.
+\end{itemize}
+\textbf{Cambio de criterio respecto de la Rev.~0.} La Rev.~0 verificaba los bulones con superficies granalladas ($\mu=0{,}5$). El 08/12 se decidió no granallar: las memorias de uniones deben usar $\mu=0{,}30$ (superficie limpiada, ISO tabla 12).
+
+% =====================================================================
+\section{Pesos finales (§8)}
+% =====================================================================
+Si los pesos propios finales superan en más de 5\,\% a los del cálculo, se repite la verificación. El peso del puente del modelo está en la BLC 26. \textbf{Pendiente:} comparar con el peso del puente fabricado ($\approx3{,}3$ t por mitad sin riel, dato del 25/11) y registrarlo.
+
+% =====================================================================
+\section{Vuelco (§9)}
+% =====================================================================
+Las combinaciones 69–93 aplican $\nu_k$ de la tabla 31 a las cargas que vuelcan y 1,0 a los pesos. Hay seguridad al vuelco si ninguna rueda queda traccionada, o si lo que la tracciona lo toma un dispositivo antivuelco.
+
+El tiro máximo es 9{,}5\,kN en el apoyo N1 (riel de $z=+1900$), en la combinación 90 (DER / 40). En las combinaciones de diseño (8–68) todas las ruedas quedan comprimidas (mínimo 5{,}6\,kN). \textbf{Condición:} las garras antivuelco del puente contra el riel A75 deben resistir al menos 9{,}5\,kN por apoyo (ya incluye $\nu_k$). La garra del puente todavía no está diseñada.
+
+% =====================================================================
+\section{Condiciones de esta memoria}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item Garras antivuelco del puente para 9{,}5\,kN por apoyo como mínimo.
+\item Uniones y fatiga verificadas en sus memorias V19.
+\item Control de pesos finales (§8).
+\end{enumerate}
+
+\section{Barras del carro en el modelo integrado (dato)}
+El carro se verifica en su memoria. Como dato, sus barras en el modelo integrado V19 (con 80×80 de 6,35 mm, sección de proyecto; RISA los tiene con 4,76 mm):
+\begin{table}[H]\centering\scriptsize\begin{tabular}{@{}llllrrrr@{}}\toprule
+Grupo & Barra & Corrida & LC & $\sigma$ & $\tau$ & $\sigma_{cp}$ & $U$\\\midrule
+%% BEGIN:TABLA_CARRO
+Carro: refuerzos 50×50 & M608 (est.\ 1) & DER / 40 & 11 & 177{,}2 & 17{,}5 & 179{,}7 & 76\,\%\\
+Carro: columnas 80×80 & M596 (est.\ 1) & IZQ / 40 & 17 & 145{,}6 & 6{,}0 & 145{,}9 & 62\,\%\\
+Carro: refuerzos 80×80 & M547 (est.\ 1) & IZQ / 40 & 66 & 115{,}4 & 6{,}0 & 115{,}8 & 49\,\%\\
+Carro: columnas 50×50 & M491 (est.\ 5) & DER / 40 & 10 & 96{,}5 & 4{,}4 & 96{,}8 & 41\,\%\\
+Carro: viga de ruedas 120×120 & M486 (est.\ 4) & IZQ / 40 & 18 & 71{,}1 & 16{,}8 & 76{,}8 & 33\,\%\\
+%% END:TABLA_CARRO
+\bottomrule\end{tabular}\end{table}
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+Barras del puente (§5.3) & Riel HEB 120: $\sigma_{cp}=161{,}5\MPa$, uso 69\,\% & \cumple\\
+Estabilidad (CIRSOC 301) & Riel HEB 120: uso 87\,\% & \cumple\\
+Vuelco (§9) & Tiro máximo 9{,}5\,kN por apoyo: lo deben tomar las garras (sin diseñar) & \conf\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} El puente verifica la ISO 5049-1 con las cargas V19: barras 69\,\% (§5.3) y 87\,\% en estabilidad. Diseñar las garras antivuelco del puente para 9{,}5\,kN por apoyo.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & Garra antivuelco del puente & sin diseñar; debe tomar 9{,}5 kN por apoyo & Esta memoria & Vuelco (§9) & a definir\\
+S2 & Peso del puente fabricado & el del modelo (BLC 26) & Control de §8 pendiente & Todas las verificaciones si difiere más de 5\,\% & a verificar\\
+S3 & Entre ejes de la testera & 3000 mm (modelo RISA) & Real ≈ 2300 mm, desconocido (proveedor) & Reparto de carga entre ruedas & a verificar\\
+S4 & Espesor de los 80×80 del carro en RISA & 4,763 mm (proyecto 6,35) & Modelo RISA V19 & Esfuerzos del carro (anexo) & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos de entrada cotejados con su fuente (RISA V19, catálogo, IRAM-IAS) & Hecho\\
+Cláusulas leídas y aplicadas como las escribe la norma & Hecho (ISO §5.3, §9; CIRSOC E.1)\\
+Unidades y dimensiones controladas & Hecho\\
+Aritmética recalculada por código & Hecho\\
+Orden de magnitud y sentido físico controlados & Hecho (\texttt{assert})\\
+Revisión independiente & Agente que no participó (08/12); observaciones corregidas en esta revisión\\
+Registro de supuestos actualizado & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Diseñar la garra antivuelco del puente contra el riel A75 para el tiro de esta memoria.
+\item Control de pesos finales (§8): peso del puente fabricado contra la BLC 26.
+\item Revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{v19\_parse.py}, \texttt{v19\_sec.py}: lectura de las 14 exportaciones de RISA.
+\item \texttt{v19lib.py}: base de cargas y propiedades de sección.
+\item \texttt{calc\_global\_datos.py}: tensiones, code check y reacciones.
+\item \texttt{calc.py}: esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}

@@ -37,6 +37,16 @@ with lzma.open("Scrapper_V19_Integrado_CENTRADO_40.txt.xz", "rt", encoding="lati
 
 En Windows se abren con 7-Zip.
 
+## Convenciones confirmadas
+
+- **Axil:** en RISA-3D la compresión es positiva y la tracción negativa; la tensión axil sigue el mismo signo (ayuda oficial de RISA-3D, «Members – Results»). Control físico: el larguero inferior en el centro de la luz tiene que dar tracción.
+- **Análisis:** con P-Delta y sin barras solo-tracción (D-32). No se superponen combinaciones.
+- **Combinaciones resueltas:** 8 a 96. 8–17 caso I (ν = 1,5), 18–53 caso II (1,33), 54–68 caso III (1,2), 69–93 vuelco, 94–96 servicio sin mayorar (S1, S3, S4).
+- **Liberaciones de extremo:** el reporte no las exporta. Los apoyos de la cinta son 2 fijos (barras M306 y M308) y 20 deslizantes.
+- **Posiciones:** IZQUIERDA, IZQUIERDA-CENTRO, RUEDA DER – CENTRO IZQUIERDO, CENTRADO, RUEDA IZQ – CENTRO DERECHO, DERECHA-CENTRO, DERECHA (D-33).
+- **Numeración:** la cantidad de nudos cambia entre corridas (531 o 533): los nudos se cruzan por coordenadas, no por número.
+- Lectores ya escritos: `../../memorias/_cargas-v19/` (`v19_parse.py`, `v19_sec.py`). RISA deja vacíos la combinación y la barra en las secciones 2 a 5 de cada barra: se completan con la fila anterior.
+
 ## Estructura del reporte (INFERIDA, A CONFIRMAR)
 
 El `.txt` no trae títulos de sección: es la exportación de RISA (versión 23.00) con los bloques uno detrás de otro. Los bloques se distinguen por la cantidad de columnas. Relevado sobre `RUEDA IZQ - CENTRO DERECHO_27.5`; **el significado de cada bloque y de cada columna es una lectura propia, sin confirmar contra RISA**:
@@ -59,4 +69,4 @@ El `.txt` no trae títulos de sección: es la exportación de RISA (versión 23.
 | 14 | 7 | 48 950 | Bloque por barra con `NC` | `1,8,'M7',1,1500,0,'NC'` |
 | 15 | 15 | 50 374 | Verificación de barras por código (uso, ecuación `H1-1b`) | `1,8,'M1','80X80X6.35',0.043,...` |
 
-Antes de usar un bloque en un cálculo: confirmar con el responsable (o con la pantalla de RISA) qué es cada columna, sus unidades y el signo. Se carga como supuesto S-022.
+Antes de usar un bloque en un cálculo: confirmar con el responsable (o con la pantalla de RISA) qué es cada columna, sus unidades y el signo. Se carga como supuesto S-033.

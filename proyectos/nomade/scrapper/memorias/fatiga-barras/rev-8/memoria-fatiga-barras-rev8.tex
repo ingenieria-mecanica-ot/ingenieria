@@ -1,0 +1,496 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{E2A400}    % acento (títulos, reglas)
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Verificación a fatiga de las barras}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente de la cinta de arena y carro del redler — cargas RISA V19}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Fatiga de barras (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{8}
+\newcommand{\FechaRev}{8 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{2.0cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Criterio & clase C con K3 en todo (criterio registrado); B/C de la Rev.~7 como alternativa\\
+Calidad & K3 adoptada; K4 de referencia\\
+Contrapeso & ciclo por contrapeso (27,5 y 40 kN), el peor\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Barras del puente y del carro, clase C, K3 & \usowarn{93} & \cumple\\
+Referencia: K4, clase C (41 puntos > 1) & 1{,}52 & \nocumple\\
+Alternativa B/C (I-1, a aprobar), K3 & 0{,}74 & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994, cláusula 7\\
+Complementarias & IRAM-IAS U 500-503:2012\\
+Cargas & RISA V19 integrado, caso I (LC 8–17), 14 corridas\\
+Geometría & Modelo RISA V19; secciones del proyecto\\
+Cálculo & \texttt{fat\_datos.py}, \texttt{calc.py}, curvas \texttt{curvas\_iso5049\_t20\_t21.json}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S1 curvas $\sigma_D$ leídas en forma digital; S3 espesor de los 80×80 del carro; S2 cantidad de ciclos.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar a fatiga, según la ISO 5049-1:1994 cláusula 7, los extremos soldados de todas las barras del puente y del carro, y el riel y el cordón continuos en los nudos, con las cargas del modelo integrado de RISA V19. Criterio registrado: clase C con calidad especial (K3) en todo (decisión del 25/11). El criterio B/C de la Rev.~7 se informa como alternativa (I-1, pendiente de aprobación).
+
+\textbf{Fuera del alcance:} detalles de nudos con chapas (cartelas, gargantas, G8, R-ALA, cordón ranurado), que necesitan la geometría de la Rev.~7 (sección~\ref{sec:nudos}); topes del riel del carro (memoria de topes); bulones pretensados (§7.3: no requieren verificación).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+2 & 25 de noviembre de 2026 & Clase C, K4 por defecto; 19 extremos con $U>1$ que verifican con K3.\\
+3–7 & 26/11 – 7/12/2026 & Operación real (130 locaciones), curvas releídas a 300 dpi, clases B/C por familia de ciclos, detalles de nudos (memoria de fatiga de soldaduras, solo en chats).\\
+8 & 8 de diciembre de 2026 & Cargas RISA V19 (14 corridas: 7 posiciones × contrapeso 27,5 y 40 kN), ciclo por contrapeso. Plantilla del departamento. Curvas de las tablas 20 y 21 leídas de nuevo de la norma (coinciden con la Rev.~7 en $\pm0{,}5\MPa$ en los puntos de control). Detalles de nudos: pendientes.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §7.1 (caso I, sin $\nu$), §7.2.1 clases, §7.2.2 $\kappa$, §7.2.3 espectro, §7.2.4 y tabla 18 casos, §7.3 y tablas 20–21 admisibles & En el proyecto\\
+IRAM-IAS U 500-503:2012 & F-24 equivalente al Fe 360 (tabla 1) & En el proyecto\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item \textbf{I-1 (Rev.~7, §3.3), solo para la columna «B/C»:} hay dos familias de ciclos. La barrida del carro ($5{,}2\times10^5$ en 130 locaciones) se verifica en clase B con el $\kappa$ del ciclo completo; la entrada a la pila ($1{,}3\times10^7$) en clase C con $\kappa_P=1-\Delta\sigma_P/|\sigma_{max}|$. Las dos con la tensión máxima total. La norma no trae regla para combinar familias. Límite: 150 locaciones. — Estado: \conf.
+\item \textbf{I-2:} el contrapeso de cada equipo es fijo durante la operación (se regula al montar): el ciclo se arma por contrapeso y se informa el peor de los dos. — Estado: \conf.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Acero & F-24 = Fe 360, $R_{p0,2}=235\MPa$ & IRAM-IAS U 500-503; ISO tabla 5\\
+Vida & 10 años × 13 locaciones = 130 & Comitente (01/12)\\
+Barridas & $5{,}2\times10^5$ (clase B) & Rev.~7 §3.3 (frente de pila 1 m)\\
+Entradas a la pila & $1{,}3\times10^7$ (clase C) & Rev.~7 §3.3\\
+Cargas & LC 8–17 / 1,5 & RISA V19, 14 corridas\\
+Secciones & tubos con $r_e=2t$, $r_i=t$; HEB 120 de catálogo & Criterio del proyecto\\
+Curvas $\sigma_D$ & tablas 20 y 21, Fe 360, K3 y K4 (tabla~\ref{tab:curvas}) & Lectura digital de la norma, $\pm2\MPa$ (C K3 tracción entre $\kappa=0{,}1$ y 0,25: hasta $+3\MPa$, ver S1)\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Método}
+% =====================================================================
+\subsection{Qué pide la norma}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item §7.1: se verifica con las fuerzas del caso I cuando cambian más de $2\times10^4$ veces en la vida. Las LC 8–17 de RISA llevan $\nu_I=1{,}5$: se dividen por 1,5.
+\item §7.2.1: clase por cantidad de ciclos: B de $2\times10^5$ a $6\times10^5$, C más de $6\times10^5$.
+\item §7.2.2: $\kappa=\sigma_{min}/\sigma_{max}$, con $\sigma_{max}$ la de mayor valor absoluto, con su signo.
+\item §7.3: $|\sigma_{max}|\le\sigma_D(\kappa)$ de las tablas 20 (B) y 21 (C), por caso constructivo (tabla 18). Si $\sigma_{max}$ es de compresión se usa la mitad inferior del gráfico.
+\end{enumerate}
+
+\subsection{Detalles y casos constructivos (tabla 18)}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Extremo de barra tubular soldada con filete: ``tube bars assembled by fillet weld'' — K4 (calidad normal) o K3 (calidad especial).
+\item Riel HEB y cordón continuos en los nudos, con barras y chapas soldadas encima: n.º 447 (K4) y 347 (K3), ``continuous element on which assembled sections are fixed by fillet weld''. Se usa la tensión del perfil continuo en el nudo.
+\item Cuerpo de las barras: W0; no gobierna frente a los extremos.
+\end{itemize}
+
+\subsection{Tensión nominal y ciclo}
+En cada extremo de barra (estaciones 1 y 5 de RISA) y, en el riel HEB, en las 5 estaciones (lleva topes soldados cada 500 mm), en las cuatro esquinas:
+\[
+\sigma=\frac{1}{1{,}5}\left(-\frac{N}{A}\pm\frac{M_{y}}{S_y}\pm\frac{M_{z}}{S_z}\right)\qquad(\text{tracción }+;\ N\text{ de RISA, compresión }+)
+\]
+Para cada contrapeso, con las 7 posiciones y las 10 combinaciones del caso I (70 valores por esquina):
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Criterio registrado (rige):} $\sigma_{max}$, el otro extremo $\sigma_{otro}$, $\kappa=\sigma_{otro}/\sigma_{max}$ y $U=|\sigma_{max}|/\sigma_{D,C}(\kappa)$, clase C (tabla 21).
+\item \textbf{Alternativa B/C (I-1, a aprobar):} barrida en clase B con $\kappa$; entrada a la pila en clase C con $\kappa_P=1-\Delta\sigma_P/|\sigma_{max}|$ ($\Delta\sigma_P$: rango con el carro quieto); $U=\max(U_A,U_P)$.
+\end{itemize}
+
+\subsection{Curvas admisibles}
+Se leyeron de las tablas 20 y 21 de la norma (Fe 360) con lectura digital a 300 dpi: calibración con las líneas de 160 y 175\,MPa y la grilla de $\kappa$; centro del trazo de cada curva; $\pm2\MPa$. Control contra la Rev.~7: $\sigma_D(0{,}224;\ \text{K4};\ \text{B, compresión})=91{,}6\MPa$ (Rev.~7: 91,4) y K3: 147,0 (146,8).
+\begin{table}[H]\centering\scriptsize\caption{$\sigma_D$ [MPa], Fe 360. Entre puntos se interpola linealmente; en $\kappa=1$, 160\,MPa.}\label{tab:curvas}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Curva & $-1$ & $-0{,}75$ & $-0{,}5$ & $-0{,}25$ & 0 & 0,25 & 0,5 & 0,75 & 0,9\\\midrule
+%% BEGIN:TABLA_CURVAS
+B tracción K3 & 62{,}3 & 69{,}8 & 80{,}3 & 92{,}3 & 106{,}9 & 126{,}5 & 153{,}0 & 160{,}0 & 160{,}0\\
+B tracción K4 & 39{,}5 & 42{,}4 & 46{,}6 & 53{,}5 & 62{,}7 & 81{,}1 & 106{,}9 & 149{,}8 & 160{,}0\\
+B compresión K3 & 65{,}8 & 74{,}7 & 87{,}5 & 102{,}1 & 121{,}6 & 150{,}0 & 159{,}4 & 159{,}4 & 160{,}0\\
+B compresión K4 & 40{,}6 & 45{,}2 & 52{,}8 & 61{,}7 & 74{,}7 & 93{,}6 & 120{,}5 & 158{,}8 & 158{,}8\\
+C tracción K3 & 40{,}7 & 46{,}5 & 53{,}7 & 63{,}1 & 78{,}2 & 93{,}1 & 118{,}1 & 160{,}0 & 160{,}0\\
+C tracción K4 & 23{,}3 & 25{,}9 & 29{,}5 & 36{,}3 & 45{,}3 & 57{,}6 & 80{,}8 & 127{,}2 & 160{,}0\\
+C compresión K3 & 47{,}9 & 54{,}8 & 62{,}4 & 73{,}9 & 90{,}4 & 111{,}5 & 140{,}1 & 158{,}6 & 160{,}0\\
+C compresión K4 & 30{,}9 & 32{,}5 & 35{,}9 & 41{,}4 & 54{,}4 & 71{,}2 & 96{,}8 & 139{,}3 & 158{,}4\\
+%% END:TABLA_CURVAS
+\bottomrule\end{tabular}\end{table}
+
+% =====================================================================
+\section{Ejemplo: Riel HEB 120}
+% =====================================================================
+Barra M431 e4, contrapeso 40{,}0\,kN. Esquina crítica: $\sigma_{max}=-102{,}1\MPa$ (compresión; RICD / 40, LC 10), $\sigma_{otro}=-22{,}9\MPa$, $\Delta\sigma_P=10{,}0\MPa$.
+\begin{gather*}
+\kappa=\frac{-22{,}9}{-102{,}1}=0{,}224,\qquad \sigma_{D,C}(\kappa;\ \mathrm{K3})=109{,}3\MPa\ \Rightarrow\ U=\frac{|-102{,}1|}{109{,}3}=\resultado{\usowarn{93}}\quad\text{\cumple}
+\end{gather*}
+
+% =====================================================================
+\section{Resultados}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize\caption{Puente: máximo por grupo. $n$: extremos verificados; tensiones en MPa sin $\nu$. $U$ con K3 (adoptado); $U_C$ y K4 como referencia.}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrlrrrrrrr@{}}\toprule
+Grupo & $n$ & Punto & CP & $\sigma_{max}$ & $\kappa$ & $U$ C, K3 & $U$ C, K4 & $n_{K4>1}$ & $U$ B/C, K3\\\midrule
+%% BEGIN:TABLA_PU
+Riel HEB 120 & 56 & M431 e4 & 40{,}0 & -102{,}1 & 0{,}22 & \usowarn{93} & 1{,}47 & 21 & 0{,}69\\
+Salientes 50×50 & 52 & M610 J & 40{,}0 & 48{,}4 & -0{,}41 & 85\,\% & 1{,}52 & 2 & 0{,}57\\
+Cordón inferior 120×120 & 48 & M640 J & 40{,}0 & 88{,}2 & 0{,}39 & 83\,\% & 1{,}26 & 10 & 0{,}63\\
+Montantes 50×50 & 40 & M450 J & 27{,}5 & -53{,}9 & -0{,}21 & 70\,\% & 1{,}23 & 4 & 0{,}51\\
+Diagonales Pratt 80×80 & 120 & M254 I & 27{,}5 & 33{,}4 & -0{,}15 & 48\,\% & 0{,}84 & 0 & 0{,}34\\
+Cruces 50×50 & 224 & M289 J & 40{,}0 & 48{,}8 & 0{,}45 & 43\,\% & 0{,}65 & 0 & 0{,}33\\
+Refuerzo de extremo 80×80 & 4 & M272 J & 27{,}5 & -41{,}5 & 0{,}41 & 32\,\% & 0{,}47 & 0 & 0{,}27\\
+Postes unión cinta–puente 80×80 & 44 & M308 J & 27{,}5 & -49{,}4 & 0{,}88 & 31\,\% & 0{,}32 & 0 & 0{,}31\\
+Transversales 80×80 & 46 & M33 I & 40{,}0 & 32{,}1 & 0{,}38 & 30\,\% & 0{,}46 & 0 & 0{,}23\\
+Columnas 80×80 & 20 & M24 I & 40{,}0 & -35{,}9 & 0{,}54 & 25\,\% & 0{,}34 & 0 & 0{,}23\\
+Columnas 50×50 & 32 & M32 I & 27{,}5 & -22{,}1 & 0{,}10 & 22\,\% & 0{,}39 & 0 & 0{,}17\\
+Cruces verticales 80×80 & 30 & M210 I & 40{,}0 & -28{,}8 & 0{,}43 & 22\,\% & 0{,}32 & 0 & 0{,}18\\
+%% END:TABLA_PU
+\bottomrule\end{tabular}}\end{table}
+\begin{table}[H]\centering\scriptsize\caption{Carro del redler (barras del modelo integrado; 80×80 con 6,35 mm de proyecto).}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrlrrrrrrr@{}}\toprule
+Grupo & $n$ & Punto & CP & $\sigma_{max}$ & $\kappa$ & $U$ C, K3 & $U$ C, K4 & $n_{K4>1}$ & $U$ B/C, K3\\\midrule
+%% BEGIN:TABLA_CA
+Carro: refuerzos 50×50 & 76 & M587 J & 27{,}5 & 48{,}1 & -0{,}38 & 83\,\% & 1{,}47 & 4 & 0{,}74\\
+Carro: columnas 80×80 & 24 & M596 I & 40{,}0 & 97{,}0 & 0{,}94 & 61\,\% & 0{,}85 & 0 & 0{,}61\\
+Carro: refuerzos 80×80 & 28 & M496 I & 27{,}5 & -76{,}4 & 0{,}56 & 53\,\% & 0{,}73 & 0 & 0{,}48\\
+Carro: columnas 50×50 & 10 & M491 J & 40{,}0 & 64{,}3 & 0{,}89 & 40\,\% & 0{,}41 & 0 & 0{,}40\\
+Carro: viga de ruedas 120×120 & 4 & M484 J & 27{,}5 & 17{,}0 & 0{,}31 & 17\,\% & 0{,}27 & 0 & 0{,}15\\
+%% END:TABLA_CA
+\bottomrule\end{tabular}}\end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[width=12cm,height=6.5cm,xmin=-1,xmax=1,ymin=0,ymax=170,xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$\sigma$ [MPa]},grid=both,grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west},tick label style={font=\small}]
+%% BEGIN:PLOT_B
+\addplot[thick,acero] coordinates {(-1,40.7) (-0.75,46.5) (-0.5,53.7) (-0.25,63.1) (0,78.2) (0.25,93.1) (0.5,118.1) (0.75,160.0) (0.9,160.0) (1.0,160.0)}; \addlegendentry{K3 tracción, clase C}
+\addplot[thick,acero,dashed] coordinates {(-1,47.9) (-0.75,54.8) (-0.5,62.4) (-0.25,73.9) (0,90.4) (0.25,111.5) (0.5,140.1) (0.75,158.6) (0.9,160.0) (1.0,160.0)}; \addlegendentry{K3 compresión, clase C}
+\addplot[only marks,mark=*,mark size=1.8pt,nueva] coordinates {(0.380,32.1) (0.447,48.8) (-0.153,33.4) (0.385,88.2) (-0.408,48.4) (0.308,17.0) (-0.379,48.1) (0.936,97.0) (0.894,64.3)}; \addlegendentry{grupos, $\sigma_{max}$ de tracción}
+\addplot[only marks,mark=square*,mark size=1.8pt,union] coordinates {(0.545,35.9) (0.097,22.1) (0.429,28.8) (0.410,41.5) (0.885,49.4) (-0.207,53.9) (0.224,102.1) (0.557,76.4)}; \addlegendentry{grupos, $|\sigma_{max}|$ de compresión}
+%% END:PLOT_B
+\end{axis}\end{tikzpicture}
+\caption{Curvas K3 de la clase C (tabla 21) con el punto que gobierna cada grupo ($|\sigma_{max}|$, $\kappa_A$). Ningún punto queda por encima de su curva; el punto más cercano es el riel en un tope.}\end{figure}
+
+\subsection{Comparación con las revisiones anteriores}
+Con las cargas anteriores la Rev.~2 (clase C) daba 19 extremos con $U>1$ en K4 y máximo 0,80 con K3. Con V19 en clase C: K3 máximo \usowarn{93}; con K4, 41 puntos superan 1 (máximo 1{,}52). El riel gobierna en la estación de un tope (M431, 2,6 m de la junta), igual que en la memoria de topes. Con el criterio B/C el máximo con K3 sería 0{,}74.
+
+% =====================================================================
+\section{Detalles de nudos}\label{sec:nudos}
+% =====================================================================
+La memoria de fatiga de soldaduras Rev.~7 (chats del 07/12) verificó además cartelas en el extremo de los tubos, gargantas, las cartelas G8, las chapas R-ALA y el cordón ranurado de la unión central, con la geometría de los STEP (máximo 0,85 en el riel en el extremo de G8). Esos detalles dependen de tablas de geometría (ancho de Whitmore, solapes, catetos) que quedaron en los fuentes de la Rev.~7, en la PC de FEA. \textbf{No se recalculan en esta revisión.}
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+Barras del puente, clase C & máximo \usowarn{93} con K3; 37 puntos > 1 con K4 & \cumple\\
+Barras del carro, clase C & máximo 83\,\% con K3 & \cumple\\
+Detalles de nudos (Rev.~7) & no recalculados (geometría en la PC de FEA) & \conf\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Con el criterio registrado (clase C, K3 en todo) todas las barras verifican: máximo \usowarn{93} (Riel HEB 120, en la estación de un tope). Con K4 no verifican 41 puntos (máximo 1{,}52): la calidad especial (K3) es obligatoria. Con el criterio B/C de la Rev.~7 (I-1, a aprobar) el máximo bajaría a 0{,}74.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & Curvas $\sigma_D$ leídas en forma digital & tabla de esta memoria, ±2 MPa (C K3 tracción, κ 0,1–0,25: hasta +3 MPa, lado inseguro; los puntos que gobiernan tienen κ fuera de ese rango) & ISO 5049-1 tablas 20 y 21 & Todas las U & a verificar\\
+S3 & Espesor de los 80×80 del carro & 6,35 mm (proyecto); RISA usa 4,763 para los esfuerzos & v19lib & Tensiones del carro & a verificar\\
+S2 & Cantidad de ciclos & $5{,}2\times10^5$ barridas; $1{,}3\times10^7$ entradas & Rev. 7 §3.3, frente de pila 1 m & Clase B de la barrida (límite 150 locaciones) & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos de entrada cotejados con su fuente & Hecho (RISA V19, ISO tablas 20–21)\\
+Cláusulas leídas y aplicadas & Hecho (§7)\\
+Unidades controladas & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho\\
+Revisión independiente & Agente que no participó (08/12); observaciones corregidas en esta revisión\\
+Registro de supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Aprobar I-2 (ciclo por contrapeso). I-1 solo cambia la columna B/C (informativa).
+\item Cortes a fatiga (tablas 22–24) por $V$ y $T$: no se verificaron.
+\item Recalcular con V19 los detalles de nudos de la Rev.~7 (cartelas, gargantas, G8, R-ALA, cordón ranurado) con sus tablas de geometría.
+\item Revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{fat\_datos.py}: tensiones en esquinas, ciclos A/P por contrapeso, curvas.
+\item \texttt{curvas\_iso5049\_t20\_t21.json}: lectura digital de las tablas 20 y 21.
+\item \texttt{calc.py}: esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}
