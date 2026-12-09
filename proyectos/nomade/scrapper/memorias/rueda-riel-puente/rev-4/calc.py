@@ -19,10 +19,12 @@ D_BANDA, D_PEST = 250.0, 300.0       # STEP 10.03 (7 dic), pieza «TS80 - Rueda�
 V_MAX = 25.0                         # m/min, velocidad máxima limitada por el variador (registro 12 nov) (SUPUESTO S3)
 # horas de traslación (SUPUESTO S1): barridas × (avance + vuelta) / velocidad real
 N_B, AVANCE, V_OP = 5.2e5, 1.0, 8.0  # S-026 (fatiga Rev. 8): barridas en la vida y frente de pila de 1 m; 8 m/min (registro 12 nov, 8–10)
-T_EST = N_B * 2 * AVANCE / V_OP / 60                 # h
-N_E, RAMPA = 1.3e7, 4.0                              # entradas a la pila (fatiga Rev. 8) y rampa de arranque recomendada (s)
-T_ALT = T_EST + N_E * RAMPA / 3600                   # lectura alternativa: cada entrada es un arranque del puente
-assert 2000 < T_EST < 2400 and 16000 < T_ALT < 17000
+RAMPA = 4.0                                          # s, rampa de arranque recomendada para el variador (registro); una por movimiento
+# Fede, 9 dic: por barrida el puente hace 1 arranque hacia adelante (entrada a la pila) y 1 hacia atrás (movimiento <->)
+T_EST = N_B * 2 * (AVANCE / V_OP * 60 + RAMPA) / 3600      # h
+A_MAX = (6300 * 3600 / (2 * N_B) - RAMPA) * V_OP / 60       # carrera por movimiento que lleva a T = 6300 h (límite de T5)
+T_ALT = N_B * 2 * (2 * AVANCE / V_OP * 60 + RAMPA) / 3600  # sensibilidad: carrera del doble
+assert 3000 < T_EST < 3500 and 1.5 < A_MAX < 3
 
 R = {D: verificar(D, V_MAX, T_EST) for D in (D_BANDA, D_PEST)}
 g = R[D_BANDA]
@@ -45,7 +47,7 @@ for D, col in ((D_BANDA, '#00695c'), (D_PEST, '#8a8a8a')):
         xs += [lo, hi]; ys += [u * 100, u * 100]
     ax.plot(xs, ys, color=col, lw=2, label=f'banda Ø{D:.0f}')
 ax.axhline(100, color='#b71c1c', lw=1, ls='--')
-for T, lab, off in ((T_EST, 'S1: estimación', (6, -30)), (T_ALT, 'S1: lectura alternativa', (-120, 8))):
+for T, lab, off in ((T_EST, 'S1: estimación', (6, -30)), (T_ALT, 'S1 con carrera 2a', (-110, 8))):
     u = verificar(D_BANDA, V_MAX, T)['u2'] * 100
     ax.plot([T], [u], 'o', color='#00695c' if u <= 100 else '#b71c1c'); ax.annotate(f'{lab}\n{T:,.0f} h → {u:.0f} %'.replace(',', '.'), (T, u), textcoords='offset points', xytext=off, fontsize=7)
 for k, lo, hi in T_LIM[3:9]:
@@ -67,7 +69,7 @@ P = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Puente de la
          fuera_alcance='rueda del carro (DRS 200 sobre □2¼″), eje, rodamientos y motores de la testera, vía (memoria propia).',
          recomendacion=(f"Con la banda de Ø{D_BANDA:.0f} del STEP, la rueda verifica a desgaste si el mecanismo de traslación trabaja {fm(TM[D_BANDA],0)}\\,h o menos en la vida (clase T5 o menor). "
                         f"Con la estimación S1 ({fm(T_EST,0)}\\,h, {g['clase']}) da {pct(g['u2'])}. Con la banda de Ø300 el límite sube a {fm(TM[D_PEST],0)}\\,h (T7). "
-                        "Antes de emitir: confirmar las horas (S1) y el diámetro de banda con el proveedor (S2)."))
+                        "Antes de emitir: confirmar la carrera de cada movimiento del puente y la cantidad de barridas (S1)."))
 B = {}
 B['CASOS'] = [fila('(1) Carga máxima', '$P_{mean,II}/(b\\,D)\\le1{,}38\\,p_L$'), fila('(2) Desgaste', '$P_{mean,I}/(b\\,D)\\le p_L\\,C_1\\,C_2$')]
 B['RESUMEN_PORTADA'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), estado(g['u1'])),
@@ -128,13 +130,13 @@ La rueda del proveedor, en el STEP del 7 dic (pieza «TS80 - Rueda»), tiene ban
 % =====================================================================
 FEM §2-1.3.2: la clase T sale de la duración total de uso, «el tiempo durante el cual el mecanismo está efectivamente en movimiento durante la vida de la máquina», en horas (tabla T.2-1.3.2).
 
-\textbf{Estimación S1.} El puente avanza solo cuando el carro está quieto (registro, 8/11). Por cada barrida del carro el puente avanza el frente de pila y, al vaciar la pila, vuelve en vacío el mismo recorrido:
-\[
-T=\frac{N_b\cdot 2\,a}{v}=\frac{""" + fm(N_B / 1e5, 1) + r"""\times10^5\cdot2\cdot""" + fm(AVANCE, 1) + r"""\m}{""" + fm(V_OP, 0) + r"""\,\text{m/min}\cdot60}=\resultado{""" + fm(T_EST, 0) + r"""\,\text{h}}\quad\Rightarrow\quad """ + g['clase'] + r"""
-\]
-con $N_b$ y $a$ del registro de fatiga (S-026, frente de pila de 1\,m, a verificar) y la velocidad real de 8\,m/min (la menor del rango 8–10, que da más horas).
+\textbf{Movimiento del puente (responsable, 9/12).} El puente se mueve solo cuando el carro está quieto (registro, 8/11). Por cada barrida del carro en U, el puente hace un movimiento de ida y vuelta: 1 arranque hacia adelante (entrada a la pila, para que el redler ataque) y 1 arranque hacia atrás; el redler se reposiciona y el puente vuelve a atacar.
 
-\textbf{Lectura alternativa.} La fatiga Rev.~8 cuenta además $1{,}3\times10^7$ «entradas a la pila». Si cada una fuera un arranque del puente con la rampa de 4\,s del variador, se suman $1{,}3\times10^7\cdot4/3600$\,h y resulta $T=""" + fm(T_ALT, 0) + r"""$\,h (""" + clase(T_ALT) + r"""). Qué es una «entrada» lo define el responsable (S1).
+\textbf{Estimación S1.} Con $N_b$ barridas en la vida, carrera $a$ por movimiento, velocidad $v$ y una rampa $t_r$ por arranque:
+\[
+T=\frac{2\,N_b\,(a/v+t_r)}{3600}=\frac{2\cdot""" + fm(N_B / 1e5, 1) + r"""\times10^5\cdot(""" + fm(AVANCE, 1) + r"""\cdot60/""" + fm(V_OP, 0) + r"""+""" + fm(RAMPA, 0) + r""")\,\text{s}}{3600\,\text{s/h}}=\resultado{""" + fm(T_EST, 0) + r"""\,\text{h}}\quad\Rightarrow\quad """ + g['clase'] + r"""
+\]
+con $N_b$ y $a$ (igual al frente de pila de 1\,m) del registro de fatiga (S-026, a verificar), la velocidad real de 8\,m/min (la menor del rango 8–10, que da más horas) y $t_r=4$\,s. La clase T5 llega hasta 6300\,h: alcanza mientras la carrera de cada movimiento sea $a\le""" + fm(A_MAX, 2) + r"""\m$. Con carrera doble ($2a$) resulta $T=""" + fm(T_ALT, 0) + r"""$\,h (""" + clase(T_ALT) + r""").
 
 % =====================================================================
 \section{Verificación}
@@ -170,8 +172,8 @@ Clase & $T$ [h] & $C_2$ & Ø250 & Ø300\\\midrule
 B['TABLA_RESUMEN'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), estado(g['u1'])),
                       fila(f"(2) Desgaste, Ø{D_BANDA:.0f}, {g['clase']}", f"{pct(g['u2'])} (rueda {gov2['n']}, CP {fm(gov2['cp'],0)} kN)", estado(g['u2'])),
                       fila('Límite de horas para que (2) verifique', f"Ø250: {fm(TM[D_BANDA],0)} h; Ø300: {fm(TM[D_PEST],0)} h", '—')]
-B['PENDIENTES'] = ['\\item Horas de traslación del puente en la vida (S1): qué es una «entrada a la pila» y horas o toneladas por locación. Decisión del responsable.',
-                   '\\item Diámetro de la banda (S2) y $R_m$ certificado de la rueda (S5): proveedor SLS.',
+B['PENDIENTES'] = ['\\item Horas de traslación (S1): carrera real de cada movimiento del puente y cantidad de barridas (S-026: frente de pila de 1\\,m sin respaldo).',
+                   '\\item $R_m$ certificado de la rueda (S5): proveedor SLS.',
                    '\\item Entre ejes real de la testera ≈ 2300\\,mm contra 3000\\,mm en RISA (S-023): cambia el reparto entre ruedas.',
                    '\\item DIN 536-1 (A75) sin leer en la sesión (S4).', '\\item Revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_v19.py}: reacción vertical de cada rueda en las 14 corridas V19 (bloque de reacciones).',
@@ -179,9 +181,9 @@ B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_v19.py}: reacción vertical de cad
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19 y STEP sí; riel A75 solo contra la Rev.~2'), fila('Cláusulas', 'FEM leída en la sesión; DIN 536-1 no'),
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho (Hertz, nota 2)'),
                   fila('Revisión independiente', '\\conf'), fila('Supuestos', 'Hecho')]
-SUP = [dict(id='S1', dato='Horas de traslación en la vida', valor=f'{fm(T_EST,0)} h ({g["clase"]}); lectura alternativa {fm(T_ALT,0)} h', fuente='S-026 (5,2e5 barridas, frente 1 m), 8 m/min', impacto='Desgaste: define si verifica', estado='a definir'),
-       dict(id='S2', dato='Diámetro de la banda', valor='Ø250 (pestañas Ø300)', fuente='STEP 10.03, modelo del proveedor', impacto='Desgaste y carga máxima', estado='a verificar'),
-       dict(id='S3', dato='Velocidad para $C_1$', valor='25 m/min', fuente='Registro 12/11 (máxima)', impacto='$C_1$', estado='a verificar'),
+SUP = [dict(id='S1', dato='Horas de traslación en la vida', valor=f'{fm(T_EST,0)} h ({g["clase"]}); T5 hasta carrera {fm(A_MAX,2)} m', fuente='Ida y vuelta por barrida (responsable, 9/12); S-026 (5,2e5 barridas, carrera = frente 1 m); 8 m/min; rampa 4 s', impacto='Desgaste: define si verifica', estado='a definir'),
+       dict(id='S2', dato='Diámetro de la banda', valor='Ø250 (pestañas Ø300)', fuente='STEP 10.03; confirmado por el responsable (9/12)', impacto='Desgaste y carga máxima', estado='cerrado'),
+       dict(id='S3', dato='Velocidad para $C_1$', valor='25 m/min', fuente='Máxima del variador; el responsable deja elegir (9/12): lado seguro', impacto='$C_1$', estado='cerrado'),
        dict(id='S4', dato='Riel A75', valor='$l=75$, $r=8$ mm', fuente='DIN 536-1 según Rev. 2, no leída', impacto='$b$', estado='a verificar'),
        dict(id='S5', dato='$R_m$ de la rueda', valor='570 MPa (SAE 1045)', fuente='Rev. 2, sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar')]
 build(str(HERE), 'memoria-rueda-riel-puente-rev4', P, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)

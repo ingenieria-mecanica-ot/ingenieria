@@ -221,7 +221,7 @@
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
 (1) Carga máxima, Ø250 & 78\,\% & \cumple\\
-(2) Desgaste, Ø250, T4 (2\,167\,h)\supu{S1} & \usowarn{97} & \cumple\\
+(2) Desgaste, Ø250, T5 (3\,322\,h)\supu{S1} & \usowarn{97} & \cumple\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -240,7 +240,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S1 horas de traslación en la vida; S2 diámetro de la banda; S3 velocidad para $C_1$; S4 riel A75; S5 $R_m$ de la rueda.
+S1 horas de traslación en la vida; S4 riel A75; S5 $R_m$ de la rueda.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -311,8 +311,8 @@ Ancho útil & $b=l-\tfrac43 r=64{,}33\mm$ & FEM 4-2.4.1.2 (convexo)\\
 $p_L$ & 5,0\,MPa ($R_m>500$) & T.4-2.4.1.3\\
 Velocidad & 25\,m/min $\Rightarrow n=31{,}8$\,rpm\supu{S3} & Registro 12/11 (máxima del variador)\\
 $C_1$ & 0{,}99 (fila de 35,5\,rpm) & T.4-2.4.1.4.a\\
-Horas de traslación & $T=2\,167$\,h (T4)\supu{S1} & §3; T.2-1.3.2\\
-$C_2$ & 1{,}12 (T4) & T.4-2.4.1.5\\
+Horas de traslación & $T=3\,322$\,h (T5)\supu{S1} & §3; T.2-1.3.2\\
+$C_2$ & 1{,}12 (T5) & T.4-2.4.1.5\\
 Cargas & reacción por rueda / $\nu$ & RISA V19, LC 8–17 (I) y 18–53 (II)\\
 %% END:TABLA_DATOS
 \bottomrule
@@ -348,13 +348,13 @@ La rueda del proveedor, en el STEP del 7 dic (pieza «TS80 - Rueda»), tiene ban
 % =====================================================================
 FEM §2-1.3.2: la clase T sale de la duración total de uso, «el tiempo durante el cual el mecanismo está efectivamente en movimiento durante la vida de la máquina», en horas (tabla T.2-1.3.2).
 
-\textbf{Estimación S1.} El puente avanza solo cuando el carro está quieto (registro, 8/11). Por cada barrida del carro el puente avanza el frente de pila y, al vaciar la pila, vuelve en vacío el mismo recorrido:
-\[
-T=\frac{N_b\cdot 2\,a}{v}=\frac{5{,}2\times10^5\cdot2\cdot1{,}0\m}{8\,\text{m/min}\cdot60}=\resultado{2\,167\,\text{h}}\quad\Rightarrow\quad T4
-\]
-con $N_b$ y $a$ del registro de fatiga (S-026, frente de pila de 1\,m, a verificar) y la velocidad real de 8\,m/min (la menor del rango 8–10, que da más horas).
+\textbf{Movimiento del puente (responsable, 9/12).} El puente se mueve solo cuando el carro está quieto (registro, 8/11). Por cada barrida del carro en U, el puente hace un movimiento de ida y vuelta: 1 arranque hacia adelante (entrada a la pila, para que el redler ataque) y 1 arranque hacia atrás; el redler se reposiciona y el puente vuelve a atacar.
 
-\textbf{Lectura alternativa.} La fatiga Rev.~8 cuenta además $1{,}3\times10^7$ «entradas a la pila». Si cada una fuera un arranque del puente con la rampa de 4\,s del variador, se suman $1{,}3\times10^7\cdot4/3600$\,h y resulta $T=16\,611$\,h (T7). Qué es una «entrada» lo define el responsable (S1).
+\textbf{Estimación S1.} Con $N_b$ barridas en la vida, carrera $a$ por movimiento, velocidad $v$ y una rampa $t_r$ por arranque:
+\[
+T=\frac{2\,N_b\,(a/v+t_r)}{3600}=\frac{2\cdot5{,}2\times10^5\cdot(1{,}0\cdot60/8+4)\,\text{s}}{3600\,\text{s/h}}=\resultado{3\,322\,\text{h}}\quad\Rightarrow\quad T5
+\]
+con $N_b$ y $a$ (igual al frente de pila de 1\,m) del registro de fatiga (S-026, a verificar), la velocidad real de 8\,m/min (la menor del rango 8–10, que da más horas) y $t_r=4$\,s. La clase T5 llega hasta 6300\,h: alcanza mientras la carrera de cada movimiento sea $a\le2{,}37\m$. Con carrera doble ($2a$) resulta $T=5\,489$\,h (T5).
 
 % =====================================================================
 \section{Verificación}
@@ -370,7 +370,7 @@ Rueda que gobierna: N392 (riel de $x=-10\,313$, extremo $z=-1100$), contrapeso d
 (2)\quad \frac{86\,434}{64{,}33\cdot250}=5{,}374\MPa\ \le\ 5{,}0\cdot0{,}99\cdot1{,}12=5{,}544\MPa\quad(\resultado{\usowarn{97}})\quad\cumple
 \end{gather*}
 Unidades: N/(mm·mm) = MPa. Para que (2) verifique con Ø250 hace falta $C_2\ge1{,}086$, es decir clase T5 o menor ($T\le6300$\,h).
-\begin{table}[H]\centering\small\caption{Por rueda y contrapeso, banda Ø250 [kN, sin $\nu$]. Uso (2) con T4.}
+\begin{table}[H]\centering\small\caption{Por rueda y contrapeso, banda Ø250 [kN, sin $\nu$]. Uso (2) con T5.}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
 Rueda & CP & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2)\\\midrule
 N1 & 27{,}5 & 26{,}7 & 75{,}2 & 59{,}1 & 61{,}3 & 55\,\% & 66\,\%\\
@@ -410,14 +410,14 @@ T9 & 50\,000–… & 0{,}80 & \usobad{136} & \usobad{110}\\
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
 (1) Carga máxima, Ø250 & 78\,\% & \cumple\\
-(2) Desgaste, Ø250, T4 & \usowarn{97} (rueda N392, CP 40 kN) & \cumple\\
+(2) Desgaste, Ø250, T5 & \usowarn{97} (rueda N392, CP 40 kN) & \cumple\\
 Límite de horas para que (2) verifique & Ø250: 6\,300 h; Ø300: 25\,000 h & —\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Con la banda de Ø250 del STEP, la rueda verifica a desgaste si el mecanismo de traslación trabaja 6\,300\,h o menos en la vida (clase T5 o menor). Con la estimación S1 (2\,167\,h, T4) da \usowarn{97}. Con la banda de Ø300 el límite sube a 25\,000\,h (T7). Antes de emitir: confirmar las horas (S1) y el diámetro de banda con el proveedor (S2).
+\textbf{Recomendación.} Con la banda de Ø250 del STEP, la rueda verifica a desgaste si el mecanismo de traslación trabaja 6\,300\,h o menos en la vida (clase T5 o menor). Con la estimación S1 (3\,322\,h, T5) da \usowarn{97}. Con la banda de Ø300 el límite sube a 25\,000\,h (T7). Antes de emitir: confirmar la carrera de cada movimiento del puente y la cantidad de barridas (S1).
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -426,9 +426,9 @@ Límite de horas para que (2) verifique & Ø250: 6\,300 h; Ø300: 25\,000 h & �
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
 ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
 %% BEGIN:TABLA_SUPUESTOS
-S1 & Horas de traslación en la vida & 2\,167 h (T4); lectura alternativa 16\,611 h & S-026 (5,2e5 barridas, frente 1 m), 8 m/min & Desgaste: define si verifica & a definir\\
-S2 & Diámetro de la banda & Ø250 (pestañas Ø300) & STEP 10.03, modelo del proveedor & Desgaste y carga máxima & a verificar\\
-S3 & Velocidad para $C_1$ & 25 m/min & Registro 12/11 (máxima) & $C_1$ & a verificar\\
+S1 & Horas de traslación en la vida & 3\,322 h (T5); T5 hasta carrera 2{,}37 m & Ida y vuelta por barrida (responsable, 9/12); S-026 (5,2e5 barridas, carrera = frente 1 m); 8 m/min; rampa 4 s & Desgaste: define si verifica & a definir\\
+S2 & Diámetro de la banda & Ø250 (pestañas Ø300) & STEP 10.03; confirmado por el responsable (9/12) & Desgaste y carga máxima & cerrado\\
+S3 & Velocidad para $C_1$ & 25 m/min & Máxima del variador; el responsable deja elegir (9/12): lado seguro & $C_1$ & cerrado\\
 S4 & Riel A75 & $l=75$, $r=8$ mm & DIN 536-1 según Rev. 2, no leída & $b$ & a verificar\\
 S5 & $R_m$ de la rueda & 570 MPa (SAE 1045) & Rev. 2, sin certificado & $p_L$ (umbral 500 MPa) & a verificar\\
 %% END:TABLA_SUPUESTOS
@@ -458,8 +458,8 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item Horas de traslación del puente en la vida (S1): qué es una «entrada a la pila» y horas o toneladas por locación. Decisión del responsable.
-\item Diámetro de la banda (S2) y $R_m$ certificado de la rueda (S5): proveedor SLS.
+\item Horas de traslación (S1): carrera real de cada movimiento del puente y cantidad de barridas (S-026: frente de pila de 1\,m sin respaldo).
+\item $R_m$ certificado de la rueda (S5): proveedor SLS.
 \item Entre ejes real de la testera ≈ 2300\,mm contra 3000\,mm en RISA (S-023): cambia el reparto entre ruedas.
 \item DIN 536-1 (A75) sin leer en la sesión (S4).
 \item Revisión independiente y revisión del responsable.
