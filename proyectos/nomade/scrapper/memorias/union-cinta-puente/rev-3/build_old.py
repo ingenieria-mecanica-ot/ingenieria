@@ -1,4 +1,4 @@
-"""Rev. 3 (9 dic 2026): clase C, sin rozamiento, chapa vertical 5/8″ en el fijo. Arma memoria_union_cinta_puente_rev0.tex con el preámbulo de la plantilla del proyecto
+"""Rev. 3 (9 dic 2026): clase C, sin rozamiento, chapa vertical ½″ en todos (κ real del fijo). Arma memoria_union_cinta_puente_rev0.tex con el preámbulo de la plantilla del proyecto
 (claude/plantilla-memoria-calculo.tex) y los resultados de calc_u6_rev0.py (checks.json)."""
 import json, subprocess, math as m
 from pathlib import Path
@@ -181,7 +181,7 @@ def _num(pat, txt):
     m_ = re.search(pat, txt)
     return float(m_.group(1).replace("{,}", ".")) if m_ else None
 marks = []
-for cid in ("F1", "F2", "F5", "F6h", "F6", "F6b", "F10", "F11", "F12", "F12b"):
+for cid in ("F1", "F2", "F5", "F5b", "F6", "F6b", "F10", "F10b", "F11", "F12", "F12b"):
     e = C[cid]["eqs"][0]
     k = _num(r"\\kappa=(-?[0-9{},]+)", e)
     smax = _num(r"\\sigma_\{max\}=(-?[0-9{},]+)", e)
@@ -290,11 +290,11 @@ Servicio (fatiga) & ×$\nu$/1,5\ejemplo & S19-1\\
 \section{Verificación a fatiga}
 \textbf{Clase C} (ISO 5049-1 §7.2.1, leída: más de $6\cdot10^5$ ciclos). La cláusula asigna la clase por la cantidad de ciclos que ve cada barra \emph{y cada unión}. Esta unión ve la barrida del carro y los movimientos del puente, igual que las barras (fatiga de barras Rev.~9: $\approx7{,}3\cdot10^5$); clase confirmada por F.~Allegri el 09/12/2026. Fuerzas de caso I sin mayorar (§7.1): las combinaciones de RISA traen $\nu=1{,}5$ en el caso I; la carga de fatiga es caso I / 1,5. \textbf{Sin rozamiento} cinta–puente: RISA no lo modela y, por decisión del responsable (09/12), no se suma a mano; queda pendiente en el apoyo fijo.
 
-\textbf{Curvas.} Tabla 21 (Fe 360, clase C; la tabla 20 es la clase B), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=""" + fm(_CV["C_t_K3"][0],1) + r"""\MPa$ (K3) y $""" + fm(_CV["C_t_K4"][0],1) + r"""\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) con las mismas tensiones de RISA el uso pasa a F1 = """ + fm(UK4["fijo"],2) + r""" y F2 = """ + fm(UK4["desl"],2) + r""" (postes\_risa.py, K4). La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} Con ½″ (HOY) el pie de sus filetes da """ + fm(_U["F6h"],2) + r""" y no verifica en clase C. PROPUESTA aprobada por F.~Allegri (09/12): 5/8″ solo en los 2 apoyos fijos; los 20 deslizantes siguen con ½″. La cara de contacto con la cinta queda donde está: la chapa crece 3,2~mm hacia el lado del HEB.\par\textbf{Cubrejuntas.} Con las tensiones de RISA en las estaciones 1 a 3 del poste (F1, F2) el pie del fin de la cubrejunta verifica con la cubrejunta actual (50×120, 60 sobre el poste): la PROPUESTA de la Rev.~2 (50×150) ya no hace falta y la pieza queda como está en producción.\par\textbf{Filete asiento–poste (F12).} El caso constructivo de la tabla 18 para este filete no se leyó en la sesión: se adopta K4, el más severo de los filetes (SUPUESTO S-U01, a confirmar).
+\textbf{Curvas.} Tabla 21 (Fe 360, clase C; la tabla 20 es la clase B), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=""" + fm(_CV["C_t_K3"][0],1) + r"""\MPa$ (K3) y $""" + fm(_CV["C_t_K4"][0],1) + r"""\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) con las mismas tensiones de RISA el uso pasa a F1 = """ + fm(UK4["fijo"],2) + r""" y F2 = """ + fm(UK4["desl"],2) + r""" (postes\_risa.py, K4). La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} En la Rev.~3 preliminar se tomó $\kappa=0$ (de 0 al máximo) y la chapa de ½″ daba 1,18; por eso se propuso 5/8″. Con RISA la fuerza transversal del fijo en caso I no se invierte ni baja a cero (\texttt{iface\_fijo.py}): con el rango real ($\kappa\approx0{,}77$) la chapa de ½″ verifica (F6) y el refuerzo no hace falta. Supuesto: el mínimo del ciclo es el de las combinaciones de caso I de RISA (S-U07).\par\textbf{Cubrejuntas.} Con las tensiones de RISA en las estaciones 1 a 3 del poste (F1, F2) el pie del fin de la cubrejunta verifica con la cubrejunta actual (50×120, 60 sobre el poste): la PROPUESTA de la Rev.~2 (50×150) ya no hace falta y la pieza queda como está en producción.\par\textbf{Filete asiento–poste (F12).} El caso constructivo de la tabla 18 para este filete no se leyó en la sesión: se adopta K4, el más severo de los filetes (SUPUESTO S-U01, a confirmar).
 
 \begin{figure}[H]\centering
 """ + PLOT + r"""
-\caption{Tabla 21 (clase C, Fe 360): $\sigma_D$ en tracción (llena) y compresión (trazos), con los puntos verificados en valor absoluto. F6h: chapa vertical de ½″ en el fijo (HOY), no verifica.}
+\caption{Tabla 21 (clase C, Fe 360): $\sigma_D$ en tracción (llena) y compresión (trazos), con los puntos verificados en valor absoluto.}
 \end{figure}
 
 """ + "\n".join(check_block(c) for c in fat) + r"""

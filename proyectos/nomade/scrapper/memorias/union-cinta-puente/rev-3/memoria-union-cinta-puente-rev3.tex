@@ -212,7 +212,7 @@
 \begin{tabular}{rl}
 %% BEGIN:CASOS
 Deslizantes (20) & M20 10.9 sin pretensar, agujero ovalado 22×50, arandela-placa 8 mm, chapa vertical ½″\\
-Fijos (2) & M20 10.9 pretensado, superficies sin pintar, \textbf{chapa vertical 5/8″}\\
+Fijos (2) & M20 10.9 pretensado, superficies sin pintar, chapa vertical ½″\\
 Común & poste 80×80×6,35, 2 cartelas, 2 cubrejuntas 50×120 (como en producción), asiento ½″\\
 Pendiente & \textcolor{bad}{rozamiento en el fijo: no se emite}\\
 %% END:CASOS
@@ -224,7 +224,7 @@ Pendiente & \textcolor{bad}{rozamiento en el fijo: no se emite}\\
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
 Verificación estática (máximo) & 88\,\% & \cumple\\
-Fatiga (máximo, K3) & 76\,\% & \cumple\\
+Fatiga (máximo, K3) & 69\,\% & \cumple\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -243,7 +243,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U02 corte clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U04 carga del asiento; S-U05 acero de los tubos; S-U06 acero de la UPN 140 de la cinta; S-U07 chapa vertical 5/8″ del fijo.
+S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U02 corte clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U04 carga del asiento; S-U05 acero de los tubos; S-U06 acero de la UPN 140 de la cinta; S-U07 mínimo del ciclo de $F_t$ en el fijo.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -267,7 +267,7 @@ Rev. & Fecha & Cambios\\\midrule
 0 & 5 de diciembre de 2026 & Primera emisión (cargas RISA 30/11, envolvente única).\\
 1 & 7 de diciembre de 2026 & Cubrejunta 50×150 en los 22 apoyos; contacto repartido; F10; correcciones de la revisión independiente.\\
 2 & 8 de diciembre de 2026 & Cargas RISA V19: envolvente de las 14 corridas, separada en apoyos fijos y deslizantes. Cierra S19-1 (en V19 el caso I gobierna: carga de fatiga = caso I / 1,5). $\sigma_0$ del TS con V19 ($-33{,}0\MPa$). Plantilla del departamento.\\
-3 & 9 de diciembre de 2026 & Clase C (§7.2.1 leída; F. Allegri 09/12). Sin rozamiento: H = fuerza longitudinal de RISA (pendiente en el fijo). Pared del TS por CIRSOC 302-2005 cap. 8 (sale CIDECT 3, D-29). Tensión global del TS desde el bloque 9 de RISA. Chapa vertical 5/8″ en los 2 fijos. Poste, filetes, cubrejuntas y asiento con los esfuerzos de barra de RISA de cada poste (bloque 8) en lugar de brazos propios (revisión independiente, normas §6.8); filete asiento–poste a fatiga (F12); la cubrejunta 50×120 actual alcanza (la 50×150 de la Rev.~1 deja de hacer falta).\\
+3 & 9 de diciembre de 2026 & Clase C (§7.2.1 leída; F. Allegri 09/12). Sin rozamiento: H = fuerza longitudinal de RISA (pendiente en el fijo). Pared del TS por CIRSOC 302-2005 cap. 8 (sale CIDECT 3, D-29). Tensión global del TS desde el bloque 9 de RISA. Chapa vertical ½″ en los 22 (con κ real de RISA; la 5/8″ preliminar no hace falta). Poste, filetes, cubrejuntas y asiento con los esfuerzos de barra de RISA de cada poste (bloque 8) en lugar de brazos propios (revisión independiente, normas §6.8); filete asiento–poste a fatiga (F12); la cubrejunta 50×120 actual alcanza (la 50×150 de la Rev.~1 deja de hacer falta).\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -548,7 +548,7 @@ p=\frac{F_t}{214\cdot85}=0{,}534\ \text{MPa}\qquad M_{max}=862\ \tfrac{\text{N·
 \section{Verificación a fatiga}
 \textbf{Clase C} (ISO 5049-1 §7.2.1, leída: más de $6\cdot10^5$ ciclos). La cláusula asigna la clase por la cantidad de ciclos que ve cada barra \emph{y cada unión}. Esta unión ve la barrida del carro y los movimientos del puente, igual que las barras (fatiga de barras Rev.~9: $\approx7{,}3\cdot10^5$); clase confirmada por F.~Allegri el 09/12/2026. Fuerzas de caso I sin mayorar (§7.1): las combinaciones de RISA traen $\nu=1{,}5$ en el caso I; la carga de fatiga es caso I / 1,5. \textbf{Sin rozamiento} cinta–puente: RISA no lo modela y, por decisión del responsable (09/12), no se suma a mano; queda pendiente en el apoyo fijo.
 
-\textbf{Curvas.} Tabla 21 (Fe 360, clase C; la tabla 20 es la clase B), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=40{,}7\MPa$ (K3) y $23{,}3\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) con las mismas tensiones de RISA el uso pasa a F1 = 0{,}24 y F2 = 0{,}11 (postes\_risa.py, K4). La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} Con ½″ (HOY) el pie de sus filetes da 1{,}18 y no verifica en clase C. PROPUESTA aprobada por F.~Allegri (09/12): 5/8″ solo en los 2 apoyos fijos; los 20 deslizantes siguen con ½″. La cara de contacto con la cinta queda donde está: la chapa crece 3,2~mm hacia el lado del HEB.\par\textbf{Cubrejuntas.} Con las tensiones de RISA en las estaciones 1 a 3 del poste (F1, F2) el pie del fin de la cubrejunta verifica con la cubrejunta actual (50×120, 60 sobre el poste): la PROPUESTA de la Rev.~2 (50×150) ya no hace falta y la pieza queda como está en producción.\par\textbf{Filete asiento–poste (F12).} El caso constructivo de la tabla 18 para este filete no se leyó en la sesión: se adopta K4, el más severo de los filetes (SUPUESTO S-U01, a confirmar).
+\textbf{Curvas.} Tabla 21 (Fe 360, clase C; la tabla 20 es la clase B), lectura digital de la memoria de fatiga de barras Rev.~9 (supuesto S-025): $\sigma_D(\kappa=-1)=40{,}7\MPa$ (K3) y $23{,}3\MPa$ (K4); entre puntos, interpolación lineal. Tabla 24 (corte, clase C, Fe 360), leída en la sesión sobre la página 39 del PDF: soldaduras $\tau_D(-1)\approx58\MPa$ y metal base $\approx67\MPa$; se adoptan 56 y 65 (lectura menos 3\,\%). Casos constructivos de la tabla 18: 345 y 342 (K3, \textbf{solo con filete de calidad especial}), 452 (K4).\par\textbf{Sensibilidad a la calidad del filete.} Con filetes de calidad estándar en las cubrejuntas (caso 449, K4) con las mismas tensiones de RISA el uso pasa a F1 = 0{,}24 y F2 = 0{,}11 (postes\_risa.py, K4). La calidad especial sigue en planos como nota (CIRSOC 304 t.6.1).\par\textbf{Chapa vertical del fijo.} En la Rev.~3 preliminar se tomó $\kappa=0$ (de 0 al máximo) y la chapa de ½″ daba 1,18; por eso se propuso 5/8″. Con RISA la fuerza transversal del fijo en caso I no se invierte ni baja a cero (\texttt{iface\_fijo.py}): con el rango real ($\kappa\approx0{,}77$) la chapa de ½″ verifica (F6) y el refuerzo no hace falta. Supuesto: el mínimo del ciclo es el de las combinaciones de caso I de RISA (S-U07).\par\textbf{Cubrejuntas.} Con las tensiones de RISA en las estaciones 1 a 3 del poste (F1, F2) el pie del fin de la cubrejunta verifica con la cubrejunta actual (50×120, 60 sobre el poste): la PROPUESTA de la Rev.~2 (50×150) ya no hace falta y la pieza queda como está en producción.\par\textbf{Filete asiento–poste (F12).} El caso constructivo de la tabla 18 para este filete no se leyó en la sesión: se adopta K4, el más severo de los filetes (SUPUESTO S-U01, a confirmar).
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}\begin{axis}[width=13cm,height=7.5cm,xmin=-1,xmax=1,ymin=0,ymax=170,grid=both,grid style={gray!20},
@@ -559,16 +559,17 @@ xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$|\sigma_{max}|$ [MPa]},lege
 \addplot[thick,dashed,rueda] coordinates {(-1.00,30.9) (-0.75,32.5) (-0.50,35.9) (-0.25,41.4) (0.00,54.4) (0.25,71.2) (0.50,96.8) (0.75,139.3) (0.90,158.4) (1.00,160.0)}; \addlegendentry{K4, compresión}
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.850,36.1)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.850,36.1) {F1};
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(-0.500,3.9)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:-0.500,3.9) {F2};
-\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,30.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,30.4) {F5};
-\addplot[only marks,mark=*,mark size=2pt,bad] coordinates {(0.000,53.4)}; \node[font=\scriptsize,anchor=south west,bad] at (axis cs:0.000,53.4) {F6h};
-\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,34.2)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,34.2) {F6};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.770,30.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.770,30.4) {F5};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,13.2)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,13.2) {F5b};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.770,53.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.770,53.4) {F6};
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,23.2)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,23.2) {F6b};
-\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,53.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,53.4) {F10};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.770,53.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.770,53.4) {F10};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.000,23.2)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.000,23.2) {F10b};
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(-0.880,20.4)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:-0.880,20.4) {F11};
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.880,107.3)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:0.880,107.3) {F12};
 \addplot[only marks,mark=*,mark size=2pt,black] coordinates {(-0.020,6.3)}; \node[font=\scriptsize,anchor=south west,black] at (axis cs:-0.020,6.3) {F12b};
 \end{axis}\end{tikzpicture}
-\caption{Tabla 21 (clase C, Fe 360): $\sigma_D$ en tracción (llena) y compresión (trazos), con los puntos verificados en valor absoluto. F6h: chapa vertical de ½″ en el fijo (HOY), no verifica.}
+\caption{Tabla 21 (clase C, Fe 360): $\sigma_D$ en tracción (llena) y compresión (trazos), con los puntos verificados en valor absoluto.}
 \end{figure}
 
 \paragraph{F1 · Poste fijo: pies de filete de cartelas y cubrejuntas (metal base)} \textit{ISO 5049-1 §7, t.18 (342 y 345, K3), t.21}.
@@ -592,39 +593,47 @@ $M_{z}$ de RISA (M308, est. 2, LC 9, corrida IZQUIERDA 40). $\kappa$ = −1 como
 \end{gather*}
 \(U=\boxed{0{,}56}\) \quad \cumple
 
-\paragraph{F5 · Filete 4 chapa vertical–asiento, contacto repartido} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+\paragraph{F5 · Filete 4 chapa vertical–asiento (fijo)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+$F_{t}$ de 7{,}52 a 9{,}71 kN (×$\nu$, M306, contrapeso 27.5 kN; \texttt{iface\_fijo.py}): $\kappa$ = 0{,}77.
 \begin{gather*}
-\sigma_w=30{,}4\ \text{MPa}\quad(0\to\max,\ \kappa=0)\qquad \sigma_D=\sigma_D(0)\ \text{(K4)}=45{,}3
+\sigma_w=\frac{F_t\cdot47{,}5}{214\,z\,a_4}\cdot\frac{1}{1{,}5}=30{,}4\ \text{MPa}\quad\kappa=0{,}77\qquad \sigma_D(\kappa)\ \text{(K4)}=132{,}6
 \end{gather*}
-\(U=\boxed{0{,}67}\) \quad \cumple
+\(U=\boxed{0{,}23}\) \quad \cumple
 
-\paragraph{F6h · Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
-Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.
+\paragraph{F6 · Chapa vertical ½″ (fijo): pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+$F_{t}$ de 7{,}52 a 9{,}71 kN (×$\nu$, M306, contrapeso 27.5 kN; \texttt{iface\_fijo.py}): $\kappa$ = 0{,}77. Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.
 \begin{gather*}
-\sigma=53{,}4\ \text{MPa (repartido)}\quad\kappa=0\qquad \sigma_D=\sigma_D(0)\ \text{(K4)}=45{,}3
+\sigma=\frac{F_t\cdot47{,}5}{214\cdot12{,}7^2/6}\cdot\frac{1}{1{,}5}=\frac{9\,707\cdot47{,}5}{5\,753}\cdot\frac{1}{1{,}5}=53{,}4\ \text{MPa}\quad\kappa=0{,}77\qquad \sigma_D(\kappa)\ \text{(K4)}=132{,}6
 \end{gather*}
-\(U=\boxed{1{,}18}\) \quad \nocumple
+\(U=\boxed{0{,}40}\) \quad \cumple
 
-\paragraph{F6 · Chapa vertical (fijo, 5/8″): pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
-$F_{t}$ de RISA V19 del tipo de apoyo (×$\nu$, caso D = caso I en V19), /1,5 para fatiga.
+\paragraph{F10 · Asiento (fijo): pie de los filetes de la chapa vertical (metal base)} \textit{ISO 5049-1 §7, t.18 (331, K3), t.21}.
+$F_{t}$ de 7{,}52 a 9{,}71 kN (×$\nu$, M306, contrapeso 27.5 kN; \texttt{iface\_fijo.py}): $\kappa$ = 0{,}77. En la esquina de la L el momento de la base de la chapa vertical pasa entero al asiento.
 \begin{gather*}
-\sigma=\frac{F_t\cdot47{,}5}{214\cdot15{,}875^2/6}\cdot\frac{1}{1{,}5}=\frac{9\,707\cdot47{,}5}{8\,989}\cdot\frac{1}{1{,}5}=34{,}2\ \text{MPa}\quad\kappa=0\qquad \sigma_D=45{,}3
+\sigma=\frac{6m}{t^2}\cdot\frac{1}{1{,}5}=53{,}4\ \text{MPa}\quad\kappa=0{,}77\qquad \sigma_D(\kappa)\ \text{(K3)}=160{,}0
 \end{gather*}
-\(U=\boxed{0{,}76}\) \quad \cumple
+\(U=\boxed{0{,}33}\) \quad \cumple
 
-\paragraph{F6b · Chapa vertical (deslizante, ½″): pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
-$F_{t}$ de RISA V19 del tipo de apoyo (×$\nu$, caso D = caso I en V19), /1,5 para fatiga.
+\paragraph{F5b · Filete 4 chapa vertical–asiento (deslizante)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+$\kappa$ = 0 (de 0 al máximo): cota.
 \begin{gather*}
-\sigma=\frac{F_t\cdot47{,}5}{214\cdot12{,}7^2/6}\cdot\frac{1}{1{,}5}=\frac{4\,219\cdot47{,}5}{5\,753}\cdot\frac{1}{1{,}5}=23{,}2\ \text{MPa}\quad\kappa=0\qquad \sigma_D=45{,}3
+\sigma_w=\frac{F_t\cdot47{,}5}{214\,z\,a_4}\cdot\frac{1}{1{,}5}=13{,}2\ \text{MPa}\quad\kappa=0{,}00\qquad \sigma_D(\kappa)\ \text{(K4)}=45{,}3
+\end{gather*}
+\(U=\boxed{0{,}29}\) \quad \cumple
+
+\paragraph{F6b · Chapa vertical ½″ (deslizante): pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+$\kappa$ = 0 (de 0 al máximo): cota. Caso 452: la chapa vertical transmite la carga por el doble filete a flexión.
+\begin{gather*}
+\sigma=\frac{F_t\cdot47{,}5}{214\cdot12{,}7^2/6}\cdot\frac{1}{1{,}5}=\frac{4\,219\cdot47{,}5}{5\,753}\cdot\frac{1}{1{,}5}=23{,}2\ \text{MPa}\quad\kappa=0{,}00\qquad \sigma_D(\kappa)\ \text{(K4)}=45{,}3
 \end{gather*}
 \(U=\boxed{0{,}51}\) \quad \cumple
 
-\paragraph{F10 · Asiento: pie de los filetes de la chapa vertical (metal base)} \textit{ISO 5049-1 §7, t.18 (331, K3), t.21}.
-En la esquina de la L el momento de la base de la chapa vertical pasa entero al asiento.
+\paragraph{F10b · Asiento (deslizante): pie de los filetes de la chapa vertical (metal base)} \textit{ISO 5049-1 §7, t.18 (331, K3), t.21}.
+$\kappa$ = 0 (de 0 al máximo): cota. En la esquina de la L el momento de la base de la chapa vertical pasa entero al asiento.
 \begin{gather*}
-m=\frac{F_t\cdot47{,}5}{214}\ \Rightarrow\ \sigma=\frac{6m}{t^2}\cdot\frac{1}{1{,}5}=53{,}4\ \text{MPa (repartido)}\quad\kappa=0\qquad \sigma_D=\sigma_D(0)\ \text{(K3)}=78{,}2
+\sigma=\frac{6m}{t^2}\cdot\frac{1}{1{,}5}=23{,}2\ \text{MPa}\quad\kappa=0{,}00\qquad \sigma_D(\kappa)\ \text{(K3)}=78{,}2
 \end{gather*}
-\(U=\boxed{0{,}68}\) \quad \cumple
+\(U=\boxed{0{,}30}\) \quad \cumple
 
 \paragraph{F9 · TS bajo el poste fijo: corte por torsión alternada (metal base)} \textit{ISO 5049-1 §7, t.24 (metal base, clase C)}.
 $\tau_{I}$: torsión de RISA en la barra M42, caso I (bloque 9, \texttt{ts\_global.py}), sin rozamiento. La tensión normal global del TS va en F11.
@@ -700,10 +709,12 @@ S16 Alma UPN 140: flexión local por el contacto, repartido & ISO 5049-1 §5.3: 
 F1 Poste fijo: pies de filete de cartelas y cubrejuntas (metal base) & ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 23\,\% & \cumple\\
 F2 Poste deslizante: pies de filete de cartelas y cubrejuntas (metal base) & ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 6\,\% & \cumple\\
 F3 Garganta de las cubrejuntas (fijo), corte alternado & ISO 5049-1 §7, t.24 (soldaduras, clase C): uso 56\,\% & \cumple\\
-F5 Filete 4 chapa vertical–asiento, contacto repartido & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 67\,\% & \cumple\\
-F6 Chapa vertical (fijo, 5/8″): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 76\,\% & \cumple\\
-F6b Chapa vertical (deslizante, ½″): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 51\,\% & \cumple\\
-F10 Asiento: pie de los filetes de la chapa vertical (metal base) & ISO 5049-1 §7, t.18 (331, K3), t.21: uso 68\,\% & \cumple\\
+F5 Filete 4 chapa vertical–asiento (fijo) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 23\,\% & \cumple\\
+F6 Chapa vertical ½″ (fijo): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 40\,\% & \cumple\\
+F10 Asiento (fijo): pie de los filetes de la chapa vertical (metal base) & ISO 5049-1 §7, t.18 (331, K3), t.21: uso 33\,\% & \cumple\\
+F5b Filete 4 chapa vertical–asiento (deslizante) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 29\,\% & \cumple\\
+F6b Chapa vertical ½″ (deslizante): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 51\,\% & \cumple\\
+F10b Asiento (deslizante): pie de los filetes de la chapa vertical (metal base) & ISO 5049-1 §7, t.18 (331, K3), t.21: uso 30\,\% & \cumple\\
 F9 TS bajo el poste fijo: corte por torsión alternada (metal base) & ISO 5049-1 §7, t.24 (metal base, clase C): uso 27\,\% & \cumple\\
 F11 TS bajo el poste fijo: tensión normal global en los pies de filete (metal base) & ISO 5049-1 §7, t.18 (345, K3), t.21: uso 40\,\% & \cumple\\
 F12 Filete asiento–poste (fijo) & ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21: uso 69\,\% & \cumple\\
@@ -713,7 +724,7 @@ F12b Filete asiento–poste (deslizante) & ISO 5049-1 §7, t.18 (K4: SUPUESTO S-
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} La unión verifica con las cargas V19: estática 88\,\%, fatiga 76\,\% (F6h, Chapa vertical HOY (½″) en el fijo: pie de los filetes (metal base)). Esfuerzos de los postes tomados de RISA tal cual (bloque 8, estaciones 1 a 5). Sin rozamiento (pendiente) y en clase C. La chapa vertical del apoyo fijo pasa de ½″ a 5/8″ (con ½″ no verifica: F6h). Cubrejuntas: queda la actual (50×120). Calidad especial (K3) obligatoria en los filetes de las cubrejuntas. No se emite hasta cerrar el rozamiento del fijo.
+\textbf{Recomendación.} La unión verifica con las cargas V19: estática 88\,\%, fatiga 69\,\% (S10, Filete asiento–poste (5, contorno), fijo). Esfuerzos de los postes tomados de RISA tal cual (bloque 8, estaciones 1 a 5). Sin rozamiento (pendiente) y en clase C. La chapa vertical queda de ½″ en los 22 apoyos (con el rango real de RISA verifica). Cubrejuntas: queda la actual (50×120). Calidad especial (K3) obligatoria en los filetes de las cubrejuntas. No se emite hasta cerrar el rozamiento del fijo.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -730,7 +741,7 @@ S-U03 & Sección del poste 80×80×6,35 & $r_{ext}=2t$, $r_{int}=t$ (numérico) 
 S-U04 & Carga del asiento & uniforme en los 180 de calce & S18-2 & S9 & a verificar\\
 S-U05 & Acero de los tubos & $f_y\ge235\MPa$ & IRAM-IAS U 500-2592 (S19-2) & todas & a verificar\\
 S-U06 & Acero de la UPN 140 de la cinta & $f_y\ge235\MPa$ & proveedor (S19-5) & S16 & a verificar\\
-S-U07 & Chapa vertical 5/8″ del fijo & crece 3,2 mm hacia el HEB; cara de contacto igual & propuesta aprobada 09/12; falta medir en CAD & F6, S11 & a verificar\\
+S-U07 & Mínimo del ciclo de $F_t$ en el fijo & el de las combinaciones de caso I de RISA ($\kappa\approx0{,}77$) & iface\_fijo.py; si la cinta opera vacía, pedir esa corrida & F5, F6, F10 & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -759,7 +770,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
 \item \textbf{Rozamiento cinta–puente en el apoyo fijo}: RISA no lo modela; con $\mu\cdot N$ acumulado (Rev.~2) el fijo no verifica. Sin cerrar, la memoria no se emite.
-\item Medir en el CAD la chapa vertical de 5/8″ del fijo (crece 3,2 mm hacia el HEB) y el largo del bulón.
+\item Medir en el CAD el largo del bulón del fijo.
 \item Modelo de IDEA del apoyo fijo (poste + TS + cartelas + cubrejuntas): excentricidad de la cubrejunta en el TS (ISO t.18, caso 345).
 \item Nota de planos: filetes de las cubrejuntas en calidad especial (K3); superficies del fijo sin pintar.
 \item Tamaño mínimo de filete (CIRSOC 304) para el filete 4 entre chapa vertical y asiento: leer la tabla; si pide 5~mm, se sube (el cálculo con 4 queda del lado seguro).

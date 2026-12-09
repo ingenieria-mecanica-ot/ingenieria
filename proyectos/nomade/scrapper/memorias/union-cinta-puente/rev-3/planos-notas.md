@@ -9,9 +9,9 @@ Formatos de hoja: "Laurus - a3 - iso" / "Laurus - a4 - iso" (normas §10.1). Med
 | Tipo | Cantidad | Diferencia |
 |---|---|---|
 | Deslizante | 20 | Chapa vertical **½″ (12,7)**; M20 10.9 sin pretensar en ovalado 22 × 50 + arandela-placa 8 mm |
-| Fijo (punta del puente, M306 y M308 en RISA) | 2 | Chapa vertical **5/8″ (15,9)**; M20 10.9 pretensado en agujero Ø22; caras de contacto sin pintura |
+| Fijo (punta del puente, M306 y M308 en RISA) | 2 | Chapa vertical ½″ (igual que los deslizantes); M20 10.9 pretensado en agujero Ø22; caras de contacto sin pintura |
 
-La chapa de 5/8″ conserva la cara de contacto con el alma de la cinta: crece 3,2 mm hacia el lado del HEB. **Revisar en el CAD el largo del bulón del fijo** (M20 × 60 con ½″; con 5/8″ el paquete crece 3,2 mm).
+La chapa vertical es de ½″ en los 22 apoyos: con el rango real de la fuerza transversal de RISA la de ½″ del fijo verifica a fatiga (0,40), así que la de 5/8″ preliminar no hace falta.
 
 ## 2. Piezas por apoyo
 
@@ -21,7 +21,7 @@ La chapa de 5/8″ conserva la cara de contacto con el alma de la cinta: crece 3
 | Cartelas (2) | 100 × 90 × 6,35 | F-24 | Tubo 120×120 |
 | Cubrejuntas (2) | 50 × 120 × 6,35 (60 sobre el poste, 60 sobre el TS): la de producción, no cambia | F-24 | Tubo 120×120 |
 | Asiento | 90 × 214 × ½″ | F-24 | Chapa láser |
-| Chapa vertical | 90 × 214 × ½″ (deslizante) / × 5/8″ (fijo); 2 ovalados 22 × 50 (deslizante) o 2 Ø22 (fijo) | F-24 | Chapa láser |
+| Chapa vertical | 90 × 214 × ½″; 2 ovalados 22 × 50 (deslizante) o 2 Ø22 (fijo) | F-24 | Chapa láser |
 | Arandela-placa (deslizante) | 8 mm (S19-4, a verificar) | F-24 | Chapa 8 |
 | Bulón | M20 10.9 + tuerca + arandela | 10.9 | Comercial |
 | Calces | 1 y 2 mm | F-24 | Chapa fina |
@@ -45,7 +45,7 @@ Calidad K3 en todo (CLAUDE.md del subproyecto); solo inspección visual. Los mar
 
 1. Acero F-24 (IRAM-IAS U 500-503:2012) en chapas y tubos.
 2. Soldaduras W2 a W5: calidad especial (sin entalla ni socavación en el pie; amolar si hace falta). Inspección visual del 100 %.
-3. Apoyos fijos: chapa vertical 5/8″; caras de contacto del par fijo sin pintura ni óxido (μ = 0,30, ISO 5049-1 t.12); bulón M20 10.9 pretensado a 155 kN (ISO 5049-1).
+3. Apoyos fijos: caras de contacto del par fijo sin pintura ni óxido (μ = 0,30, ISO 5049-1 t.12); bulón M20 10.9 pretensado a 155 kN (ISO 5049-1).
 4. Apoyos deslizantes: bulón M20 10.9 sin pretensar (interpretación I18-1); arandela-placa de 8 mm sobre el ovalado. El apriete lo define Fede (no está en el registro).
 5. Regla de taller: todo lo que esté en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
 6. Llave para la tuerca dentro de la U: la elige el taller según el espacio libre del CAD (Fede, 9 dic: "con lo que convenga").
