@@ -60,8 +60,41 @@ def chequeo(Lp, modo):
                 if peor is None or r['u'] > peor['u']: peor = r
     return peor
 
+# ---------------- Propuesta (D: juego igualado, Fede 9/12): patín de 500 mm, cada garra con su tiro del modelo
+LP, T_PL, X_ALMA = 500.0, 25.4, 828.7          # patín y labio [mm]; PL 1″; cara exterior del alma de la testera (z 750 + 132/2 + 12,7)
+P_ROWS = (30.0, 130.0)                          # filas de bulones sobre el borde inferior del alma de la testera (y ≈ 1110, ESQUEMÁTICO), pivote ahí
+FP, MU, NU_T = 155.0, 0.3, {'I': 1.4, 'II': 1.25, 'III': 1.1, 'VU': 1.1}   # ISO 5049-1 tabla 14 (M20 10.9) y tabla 13
+NA = {'I': 46.2, 'II': 52.0, 'III': 57.7, 'VU': 57.7}   # tabla 16, M20, lg = 38,1 mm (interpolado 34–40)
+
+def propuesta():
+    r = chequeo(LP, 'modelo')
+    F, g = max((tiro(v['carro'], b, lc), grp(int(lc))) for v in C.values() for b in v['carro'] for lc in v['carro'][b]['E'] if int(lc) <= 93)
+    nu = NU[g]                                            # labio, pierna y bulones: con el tiro máximo, no el del caso que gobierna el ala
+    xc = (X_IN + S_LAT + X_TIP) / 2                       # centro de contacto, carro corrido hacia afuera
+    e_l = (X_ALMA + S_LAT) - xc                           # brazo del labio desde la cara de la pierna
+    e_p = e_l + T_PL / 2                                  # brazo hasta el plano medio de la pierna
+    out = dict(ala=r, F=F, g=g, nu=nu, xc=xc, e_l=e_l, e_p=e_p)
+    out['labio'] = 6 * F * 1e3 * e_l / (LP * T_PL ** 2)   # MPa, raíz del labio (soldadura a tope K3 = metal base)
+    out['pierna'] = F * 1e3 / (LP * T_PL) + 6 * F * 1e3 * e_p / (LP * T_PL ** 2)
+    M = F * e_l                                           # kN·mm en el plano de contacto pierna–alma
+    h1, h2 = P_ROWS
+    N_b = M * h2 / (2 * (h1 ** 2 + h2 ** 2))              # tracción en cada bulón de la fila alta [kN, con ν]
+    V_b = F / 4
+    out['N_b'], out['V_b'] = N_b, V_b
+    Ta = (FP - N_b / nu) * MU / NU_T[g]                   # deslizamiento con tracción descontada (§6.3.2), característico
+    out['desl'] = (V_b / nu) / Ta
+    out['trac'] = (N_b / nu) / NA[g]
+    out['patin_p'] = F * 1e3 / (LP * (X_TIP - X_IN - S_LAT))   # presión media sobre el patín [MPa]
+    out['luz_bulones'] = X_IN - S_LAT - 779.0              # al empalme del riel (cabezas M20 hasta x = 779, y ≤ 995)
+    out['luz_punta'] = X_ALMA - S_LAT - X_TIP              # pierna contra la punta del ala
+    return out
+
 if __name__ == '__main__':
     for modo in ('modelo', '100'):
-        for Lp in (200, 300, 400, 500, 600, 800):
+        for Lp in (300, 400, 500, 600, 800):
             r = chequeo(Lp, modo)
-            print(modo, Lp, {k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()})
+            print(modo, Lp, round(r['u'], 3), r['pos'], r['b'], r['lc'], round(r['F'], 1), round(r['sx'], 1), round(r['sy'], 1))
+    p = propuesta()
+    json.dump(p, open(f'{H}/garra_carro_res.json', 'w'), indent=1)
+    print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in p.items() if k != 'ala'})
+    assert p['ala']['u'] < 1 and p['desl'] < 1 and p['trac'] < 1 and p['luz_bulones'] > 0 and p['luz_punta'] > 0
