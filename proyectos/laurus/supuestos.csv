@@ -1,1 +1,9 @@
 id,dato,valor_adoptado,justificacion_fuente,impacto,estado,fecha_alta,fecha_cierre,entregables
+S-001,Clima de Hilo (humedad media; temperatura media anual; agua de red),~80 %; ~23 °C; 21–24 °C,memoria-inicial/overview.md sin fuente citada,Cargas de clima y chiller,a verificar,2026-12-09,,ESTADO.md
+S-002,Propiedades LWIR del film TPU (ε; τ_LW; ρ_LW),sin valor,No encontrado; camino recomendado: FTIR del film del proveedor,Radiación de la cubierta y cargas,a definir,2026-12-09,,ESTADO.md
+S-003,K_CO2 Michaelis-Menten para lechuga,sin valor,No encontrado en fuente directa (memoria-inicial/overview.md),Modelo de cultivo,a definir,2026-12-09,,ESTADO.md
+S-004,Carga P99 del chiller,~6.1 kW eléctrico; ~25.5 kW térmico,memoria-inicial/overview.md; modelo de origen no registrado,Selección del chiller,a verificar,2026-12-09,,ESTADO.md
+S-005,Ebara CMA 2.00 M como modelo CAD de la Elektrim LE 200,gemela dimensional,memoria-inicial/overview.md (mismas bocas; 1.5 kW; monorodete); no cotejado con plano de la LE 200,Geometría de la Pump Box,a verificar,2026-12-09,,ESTADO.md
+S-006,Factor K de plegado de chapa,0.50,Valor inicial; manda la deducción del proveedor (memoria-inicial/principios-ingenieria.md),Largo de desarrollo de piezas plegadas,a verificar,2026-12-09,,ESTADO.md
+S-007,Extra en H de Tubo Macho y Tubo Hembra 40+; cuerpo de Tubo Hembra 32×1,+14 mm (medido solo en 40×1¼); cuerpo de la 32×¾,memoria-inicial/fittings-termofusion.md (extrapolado),Geometría CAD de accesorios PPR,a verificar,2026-12-09,,ESTADO.md
+S-008,Pesos de accesorios PPR,pesos de catálogo,Provisorios en $PRP@Weight; a pisar con Propiedades físicas,BOM y pesos,a verificar,2026-12-09,,ESTADO.md
