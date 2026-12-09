@@ -1,0 +1,480 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Rueda de la testera sobre el riel A75}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente de la cinta de arena — FEM 2.131/2.132 §4-2.4 con las cargas RISA V19}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Rueda–riel del puente (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{4}
+\newcommand{\FechaRev}{9 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+(1) Carga máxima & $P_{mean,II}/(b\,D)\le1{,}38\,p_L$\\
+(2) Desgaste & $P_{mean,I}/(b\,D)\le p_L\,C_1\,C_2$\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+(1) Carga máxima, Ø250 & 78\,\% & \cumple\\
+(2) Desgaste, Ø250, T4 (2\,167\,h)\supu{S1} & \usowarn{97} & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & FEM 2.131/2.132 (1997) §4-2.4\\
+Complementarias & ISO 5049-1:1994 (cargas); DIN 536-1 (riel A75)\\
+Cargas & RISA V19: reacción de cada rueda, 14 corridas, dividida por $\nu$\\
+Geometría & STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda» del proveedor; riel A75\\
+Cálculo & \texttt{reacciones\_v19.py}, \texttt{fem\_rueda.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S1 horas de traslación en la vida; S2 diámetro de la banda; S3 velocidad para $C_1$; S4 riel A75; S5 $R_m$ de la rueda.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar el contacto entre la rueda de la testera comercial de 80\,t y el riel A75 por FEM 2.131/2.132 §4-2.4, con las reacciones de RISA V19. La Rev.~4 lee la norma en la sesión, aplica las dos ecuaciones como están escritas, toma la banda de rodadura medida en el STEP y calcula la clase de utilización del mecanismo de traslación.
+
+\textbf{Fuera del alcance:} rueda del carro (DRS 200 sobre □2¼″), eje, rodamientos y motores de la testera, vía (memoria propia).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+2 & 3 de diciembre de 2026 & FEM 2.131 §4-2.4: puente 96\,\% (desgaste) y 65\,\% (carga máxima), cargas anteriores.\\
+3 & 8 de diciembre de 2026 & Cargas RISA V19. Desgaste 112\,\% con T8, sin leer la tabla de $C_2$.\\
+4 & 9 de diciembre de 2026 & FEM leída en la sesión. Ecuación (1) con $P_{mean,II}$ como la escribe la norma (la Rev.~3 usaba $P_{max}$ de los casos I a III). $C_1$ por tabla T.4-2.4.1.4.a a 25\,m/min. Banda Ø250 medida en el STEP (antes Ø300, que es la pestaña). Clase T calculada con las horas de traslación (S1).\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+FEM 2.131/2.132 (1997) & §2-1.3.2 y tabla T.2-1.3.2 (clases T); §4-2.4.1 ecuaciones (1) y (2); 4-2.4.1.1 $P_{mean}$; 4-2.4.1.2 $b$; T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.a $C_1$; T.4-2.4.1.5 $C_2$ & Leída el 9/12 (Drive, .md Docling, págs. PDF 173–178)\\
+ISO 5049-1:1994 & Casos de carga I a III y $\nu$ de las combinaciones de RISA & En el proyecto\\
+DIN 536-1 & A75: $l=75\mm$, $r=8\mm$ & \textbf{No leída}: valores de la Rev.~2 (S4)\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item ISO 5049-1 da las cargas; el contacto rueda–riel se verifica por FEM 2.131/2.132 §4-2.4, con Shigley solo de control (D-20). — Estado: aprobada (01/12).
+\item Las cargas de FEM son sin mayorar: se divide cada combinación de RISA por su $\nu$ (1,5; 1,33). — Estado: criterio de las Rev.~2 y 3, \conf.
+\item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \conf.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Rueda: banda / pestañas & Ø250 × 100 / Ø300\,mm\supu{S2} & STEP 10.03, «TS80 - Rueda» (medido 9/12)\\
+Material de la rueda & SAE 1045, $R_m=570\MPa$\supu{S5} & Rev.~2; sin certificado\\
+Riel A75 & $l=75$, $r=8\mm$, cabeza convexa\supu{S4} & DIN 536-1 (Rev.~2)\\
+Ancho útil & $b=l-\tfrac43 r=64{,}33\mm$ & FEM 4-2.4.1.2 (convexo)\\
+$p_L$ & 5,0\,MPa ($R_m>500$) & T.4-2.4.1.3\\
+Velocidad & 25\,m/min $\Rightarrow n=31{,}8$\,rpm\supu{S3} & Registro 12/11 (máxima del variador)\\
+$C_1$ & 0{,}99 (fila de 35,5\,rpm) & T.4-2.4.1.4.a\\
+Horas de traslación & $T=2\,167$\,h (T4)\supu{S1} & §3; T.2-1.3.2\\
+$C_2$ & 1{,}12 (T4) & T.4-2.4.1.5\\
+Cargas & reacción por rueda / $\nu$ & RISA V19, LC 8–17 (I) y 18–53 (II)\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Geometría de contacto}
+% =====================================================================
+La rueda del proveedor, en el STEP del 7 dic (pieza «TS80 - Rueda»), tiene banda de rodadura cilíndrica de Ø250 y 100\,mm de ancho entre dos pestañas de Ø300 y 46,5\,mm. Las Rev.~2 y 3 usaban $D=300\mm$, que es el diámetro de las pestañas. FEM usa el diámetro de la banda (4-2.4.1: \emph{wheel diameter}).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.018]
+% riel A75 (cabeza esquemática)
+\fill[pattern=north east lines] (-37.5,-60) rectangle (37.5,0);
+\draw[thick] (-37.5,-60) -- (-37.5,-8) arc (180:90:8) -- (29.5,0) arc (90:0:8) -- (37.5,-60);
+% rueda: banda y pestañas (corte por el eje)
+\draw[thick] (-50,0) rectangle (50,250);
+\draw[thick] (-96.5,-25) rectangle (-50,250); \draw[thick] (50,-25) rectangle (96.5,250);
+\draw[dashdotted] (-110,125) -- (110,125);
+% cotas
+\draw[<->] (-50,265) -- (50,265) node[midway,above]{\scriptsize 100 (banda)};
+\draw[<->] (-37.5,-75) -- (37.5,-75) node[midway,below]{\scriptsize $l=75$ (A75)};
+\draw[<->] (120,0) -- (120,250) node[midway,right]{\scriptsize Ø250 (banda)};
+\draw[<->] (150,-25) -- (150,250) node[midway,right]{\scriptsize Ø300 (pestaña)};
+\draw (96.5,-25) -- (155,-25); \draw (50,0) -- (125,0); \draw (50,250) -- (155,250);
+\end{tikzpicture}
+\caption{Corte de la rueda por el eje sobre la cabeza del riel A75 (esquemático para el riel, medidas de la rueda del STEP) [mm]. La banda de 100\,mm deja 12,5\,mm de juego por lado contra la cabeza de 75\,mm.}
+\end{figure}
+
+% =====================================================================
+\section{Clase de utilización del mecanismo de traslación}
+% =====================================================================
+FEM §2-1.3.2: la clase T sale de la duración total de uso, «el tiempo durante el cual el mecanismo está efectivamente en movimiento durante la vida de la máquina», en horas (tabla T.2-1.3.2).
+
+\textbf{Estimación S1.} El puente avanza solo cuando el carro está quieto (registro, 8/11). Por cada barrida del carro el puente avanza el frente de pila y, al vaciar la pila, vuelve en vacío el mismo recorrido:
+\[
+T=\frac{N_b\cdot 2\,a}{v}=\frac{5{,}2\times10^5\cdot2\cdot1{,}0\m}{8\,\text{m/min}\cdot60}=\resultado{2\,167\,\text{h}}\quad\Rightarrow\quad T4
+\]
+con $N_b$ y $a$ del registro de fatiga (S-026, frente de pila de 1\,m, a verificar) y la velocidad real de 8\,m/min (la menor del rango 8–10, que da más horas).
+
+\textbf{Lectura alternativa.} La fatiga Rev.~8 cuenta además $1{,}3\times10^7$ «entradas a la pila». Si cada una fuera un arranque del puente con la rampa de 4\,s del variador, se suman $1{,}3\times10^7\cdot4/3600$\,h y resulta $T=16\,611$\,h (T7). Qué es una «entrada» lo define el responsable (S1).
+
+% =====================================================================
+\section{Verificación}
+% =====================================================================
+FEM §4-2.4.1 pide dos ecuaciones, con $P_{mean}=(P_{min}+2P_{max})/3$ de la misma rueda en el caso de carga que corresponde (4-2.4.1.1). $P_{min}$ y $P_{max}$ se buscan en las 7 posiciones del carro con el mismo contrapeso (es fijo en operación).
+\begin{gather*}
+(1)\quad \frac{P_{mean,II}}{b\,D}\le p_L\,C_{1max}\,C_{2max}=1{,}38\,p_L\qquad(C_{1max}=1{,}2;\ C_{2max}=1{,}15)\\
+(2)\quad \frac{P_{mean,I}}{b\,D}\le p_L\,C_1\,C_2
+\end{gather*}
+Rueda que gobierna: N392 (riel de $x=-10\,313$, extremo $z=-1100$), contrapeso de 40\,kN.
+\begin{gather*}
+(1)\quad \frac{86\,432}{64{,}33\cdot250}=5{,}374\MPa\ \le\ 1{,}38\cdot5{,}0=6{,}90\MPa\quad(\resultado{78\,\%})\quad\cumple\\
+(2)\quad \frac{86\,434}{64{,}33\cdot250}=5{,}374\MPa\ \le\ 5{,}0\cdot0{,}99\cdot1{,}12=5{,}544\MPa\quad(\resultado{\usowarn{97}})\quad\cumple
+\end{gather*}
+Unidades: N/(mm·mm) = MPa. Para que (2) verifique con Ø250 hace falta $C_2\ge1{,}086$, es decir clase T5 o menor ($T\le6300$\,h).
+\begin{table}[H]\centering\small\caption{Por rueda y contrapeso, banda Ø250 [kN, sin $\nu$]. Uso (2) con T4.}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Rueda & CP & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2)\\\midrule
+N1 & 27{,}5 & 26{,}7 & 75{,}2 & 59{,}1 & 61{,}3 & 55\,\% & 66\,\%\\
+N1 & 40{,}0 & 26{,}7 & 74{,}5 & 58{,}6 & 60{,}8 & 55\,\% & 66\,\%\\
+N2 & 27{,}5 & 36{,}8 & 87{,}6 & 70{,}7 & 73{,}0 & 66\,\% & 79\,\%\\
+N2 & 40{,}0 & 36{,}6 & 86{,}9 & 70{,}1 & 72{,}5 & 65\,\% & 79\,\%\\
+N392 & 27{,}5 & 54{,}0 & 89{,}1 & 77{,}4 & 77{,}4 & 70\,\% & 87\,\%\\
+N392 & 40{,}0 & 56{,}1 & 101{,}6 & 86{,}4 & 86{,}4 & 78\,\% & \usowarn{97}\\
+N393 & 27{,}5 & 41{,}6 & 74{,}3 & 63{,}4 & 63{,}8 & 57\,\% & 71\,\%\\
+N393 & 40{,}0 & 42{,}4 & 85{,}5 & 71{,}1 & 71{,}5 & 64\,\% & 80\,\%\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small\caption{Uso a desgaste (2) según la clase de utilización (FEM T.2-1.3.2 y T.4-2.4.1.5), rueda N392, contrapeso de 40\,kN.}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Clase & $T$ [h] & $C_2$ & Ø250 & Ø300\\\midrule
+T2 & 400–800 & 1{,}25 & 87\,\% & 70\,\%\\
+T3 & 800–1\,600 & 1{,}12 & \usowarn{97} & 78\,\%\\
+T4 & 1\,600–3\,200 & 1{,}12 & \usowarn{97} & 78\,\%\\
+T5 & 3\,200–6\,300 & 1{,}12 & \usowarn{97} & 78\,\%\\
+T6 & 6\,300–12\,500 & 1{,}00 & \usobad{109} & 88\,\%\\
+T7 & 12\,500–25\,000 & 0{,}90 & \usobad{121} & \usowarn{98}\\
+T8 & 25\,000–50\,000 & 0{,}80 & \usobad{136} & \usobad{110}\\
+T9 & 50\,000–… & 0{,}80 & \usobad{136} & \usobad{110}\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{uso_vs_horas.pdf}
+\caption{Uso a desgaste (2) contra las horas de traslación en la vida, con los dos puntos de la sección~3 marcados.}\end{figure}
+
+\textbf{Control de orden de magnitud.} Presión de Hertz de la nota 2 de FEM 4-2.4.2: $\sigma_{cg}=\sqrt{0{,}35\,E\,P/(b\,D)}=\sqrt{0{,}35\cdot210\,000\cdot5{,}37}=628\MPa$ con la carga media; razonable para SAE 1045 sobre riel de grúa.
+
+\textbf{Qué cambió respecto de la Rev.~3.} (a) La ecuación (1) usaba $P_{max}$ de los casos I a III; FEM pide $P_{mean,II}$. (b) $C_1$: 0,999 por 1,02 o 0,99 según el diámetro. (c) $D$: 300 por 250. (d) $C_2$ sale de la clase calculada y no de T8 adoptada. Con Ø300 y la clase S1 el desgaste daría 78\,\%.
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+(1) Carga máxima, Ø250 & 78\,\% & \cumple\\
+(2) Desgaste, Ø250, T4 & \usowarn{97} (rueda N392, CP 40 kN) & \cumple\\
+Límite de horas para que (2) verifique & Ø250: 6\,300 h; Ø300: 25\,000 h & —\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Con la banda de Ø250 del STEP, la rueda verifica a desgaste si el mecanismo de traslación trabaja 6\,300\,h o menos en la vida (clase T5 o menor). Con la estimación S1 (2\,167\,h, T4) da \usowarn{97}. Con la banda de Ø300 el límite sube a 25\,000\,h (T7). Antes de emitir: confirmar las horas (S1) y el diámetro de banda con el proveedor (S2).
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & Horas de traslación en la vida & 2\,167 h (T4); lectura alternativa 16\,611 h & S-026 (5,2e5 barridas, frente 1 m), 8 m/min & Desgaste: define si verifica & a definir\\
+S2 & Diámetro de la banda & Ø250 (pestañas Ø300) & STEP 10.03, modelo del proveedor & Desgaste y carga máxima & a verificar\\
+S3 & Velocidad para $C_1$ & 25 m/min & Registro 12/11 (máxima) & $C_1$ & a verificar\\
+S4 & Riel A75 & $l=75$, $r=8$ mm & DIN 536-1 según Rev. 2, no leída & $b$ & a verificar\\
+S5 & $R_m$ de la rueda & 570 MPa (SAE 1045) & Rev. 2, sin certificado & $p_L$ (umbral 500 MPa) & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados & RISA V19 y STEP sí; riel A75 solo contra la Rev.~2\\
+Cláusulas & FEM leída en la sesión; DIN 536-1 no\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho (Hertz, nota 2)\\
+Revisión independiente & \conf\\
+Supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Horas de traslación del puente en la vida (S1): qué es una «entrada a la pila» y horas o toneladas por locación. Decisión del responsable.
+\item Diámetro de la banda (S2) y $R_m$ certificado de la rueda (S5): proveedor SLS.
+\item Entre ejes real de la testera ≈ 2300\,mm contra 3000\,mm en RISA (S-023): cambia el reparto entre ruedas.
+\item DIN 536-1 (A75) sin leer en la sesión (S4).
+\item Revisión independiente y revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{reacciones\_v19.py}: reacción vertical de cada rueda en las 14 corridas V19 (bloque de reacciones).
+\item \texttt{fem\_rueda.py}: tablas de FEM y ecuaciones (1) y (2), con autocontrol (\texttt{assert}).
+\item \texttt{calc.py}: horas, gráfico y memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}
