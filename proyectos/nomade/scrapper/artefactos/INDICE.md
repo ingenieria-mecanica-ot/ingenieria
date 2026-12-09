@@ -14,8 +14,8 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | `brida-blt/` | 1796841600-31e5 |
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 |
-| Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | No se encuentra (9 dic) |
-| Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | No se encuentra (9 dic) |
+| Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
+| Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
 
 Fuera de la carpeta:
 - "Mapas de presión bajo placas de pie" es de otra persona y no se puede mover: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj

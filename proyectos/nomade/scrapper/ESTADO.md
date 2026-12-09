@@ -106,4 +106,6 @@ Uniones cinta–puente en el modelo: 22 apoyos, 2 fijos en la punta del puente (
 
 ## 14. Artefactos (9 dic)
 - Los 10 artefactos accesibles pasaron a la plantilla de estilo única: logo y verde Laurus, selector claro/oscuro, fórmulas en LaTeX y leyenda «A VERIFICAR (D-30)» (D-51). Solo estilo: textos y números sin cambios. Detalle y links en `artefactos/INDICE.md`; handoff `handoffs/2026-12-09_marca-artefactos.md`.
-- No se encuentran: «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)». Hace falta el link vigente o confirmar que se borraron.
+- «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).
+- Criterios confirmados por el responsable (9 dic): los dibujos «en amarillo» siguen en amarillo; los rótulos cortos de visores 3D y SVG quedan en texto; los botones activos de Testera, Mecanismos y Brida BLT conservan su estilo.
+- Aprobado y en pausa: pasar también la redacción (no solo las fórmulas) a tipografía LaTeX. Cambia la plantilla de estilo; se retoma cuando el responsable lo pida (hoy se trabaja un tema a la vez).
