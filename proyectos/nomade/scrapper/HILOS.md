@@ -11,6 +11,7 @@ Cada primer mensaje empieza con esta línea, que manda al hilo a leer el bloque 
 ```
 Subproyecto Scrapper (proyectos/nomade/scrapper/). Antes de nada: git pull de main y leé CLAUDE.md, ESTADO.md, DECISIONES.md, DESCARTES.md, supuestos.csv, INTERPRETACIONES-PENDIENTES.md, memorias/INDICE.md y datos-risa/V19/README.md. Decime qué marcas de normas cargaste.
 Reglas de este trabajo:
+- Context Mode es obligatorio (normas §12.1): corré ctx_doctor al empezar y decime el resultado. Reportes de RISA, .tex, STEP y toda salida grande se procesan con ctx_execute / ctx_batch / ctx_index; nunca se leen enteros al contexto. Si no lo tenés disponible, avisame antes de seguir.
 - No preguntes lo que ya está en el registro. Lo que puedas averiguar solo (ayuda de RISA, normas, CAD, datos), averigualo.
 - Cargas: solo datos-risa/V19/ (14 corridas, con P-Delta, compresión positiva). Lectores ya hechos en memorias/_cargas-v19/.
 - Geometría: cad/10.03 - Scrapper.STEP.xz (exportado el 7 dic). Medí ahí; no supongas.
