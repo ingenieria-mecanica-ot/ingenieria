@@ -84,3 +84,6 @@ Leído en la sesión (Drive, Bibliografía Técnica):
 Consecuencia: D-29 ("pared de los tubos por CIRSOC 301 / AISC 360-22, capítulo de uniones de tubos") no se puede aplicar tal como está escrita. Propuesta al responsable: sumar CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas, para la pared de los tubos, que es a donde remite CIRSOC 301-2018, con IDEA StatiCa como control.
 
 **Decidido (Fede, 9 dic 2026, 16:09):** se suma CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas para la pared de los tubos, con IDEA de control. Corrige D-29; entra a `CLAUDE.md` y `DECISIONES.md` en el handoff.
+
+## Dato para U4 (empalme del riel BPJ), 9 dic
+Envolvente del empalme en x = 0 con la rueda móvil (hilo fatiga de barras): rama `claude/project-thread-vb6dtp`, commit fa2ed80, `proyectos/nomade/scrapper/memorias/puente-iso5049/rev-2/empalme_riel.json` (script `empalme_riel.py`). Caso I con ν: V +136,2 / −133,4 kN (rueda a ~520 mm), M −6,04 / +2,18 kN·m, N 139–319 kN compresión. Fatiga (caso I ÷ 1,5, riel +750): V −88,9 a +90,8 kN, M −4,02 a +1,45 kN·m, N 93–206 kN. Modelo de riel continuo (del lado seguro si el empalme es más flexible).
