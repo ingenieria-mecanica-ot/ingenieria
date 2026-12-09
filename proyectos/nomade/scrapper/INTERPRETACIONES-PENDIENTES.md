@@ -12,7 +12,7 @@ Cada ítem espera una decisión del responsable (normas §4.1). Al decidir, pasa
 |---|---|---|---|
 | 1 | Unión central, larguero inferior: separación entre bulones (P-1) | Aceptar 55–56 mm, menos que los 3 diámetros de CIRSOC 301. Las chapas ya están cortadas | Desvío de norma a registrar o rehacer chapas |
 | 2 | Todas las uniones abulonadas pretensadas (C-1) | Método de apriete y precarga: 155 kN (ISO 5049-1) o 178 kN (CIRSOC 301) | Cambia deslizamiento y fatiga del bulón |
-| 3 | Fatiga de todo el puente | Clase de ciclos B o C. El 25 nov se verificó todo en C; el 4 dic se aprobó B para la unión cinta–puente | Hay que dejar una sola regla escrita |
+| 3 | Fatiga de todo el puente | Clase de ciclos B o C. El 25 nov se verificó todo en C; el 4 dic se aprobó B para la unión cinta–puente | Hay que dejar una sola regla escrita. La fatiga de barras Rev. 9 recomienda C en todo (§7.2 leído) |
 
 ## B. Modelo y datos de los nudos soldados
 
@@ -34,10 +34,11 @@ Cada ítem espera una decisión del responsable (normas §4.1). Al decidir, pasa
 
 | N.º | Dónde | Qué hay que decidir |
 |---|---|---|
-| 10 | Topes laterales del riel del carro | Detalle de fatiga sin cordón del lado de la barra (ítem 344) |
+| 10 | Topes laterales del riel del carro | Detalle de fatiga sin cordón del lado de la barra (ítem 344). La fatiga de barras Rev. 9 usa 344 (K3) en la envolvente: 0,95 |
 | 11 | Topes laterales del riel del carro | Empuje aplicado a media altura del tope |
 | 12 | Unión carro–redler (I-1) | Factor de agujero ovalado de CIRSOC 301 J.3.8 aplicado sobre la ISO 5049-1 |
 | 13 | Unión carro–redler (I-2) | Tensiones admisibles del acero F-24 escaladas |
+| 14 | Apoyos de la cinta (fatiga de barras Rev. 9, I-3) | Si el rozamiento de los 20 deslizantes (μ = 0,30) entra en la fatiga y se acumula en el apoyo fijo: con rozamiento el poste fijo no verifica |
 | 14 | Unión carro–redler (I-3) | Reparto de la fuerza normal entre bulones |
 
 La correspondencia I-1/I-2/I-3 del carro–redler con los ítems 12–14 sale del orden del handoff C; confirmar contra la memoria.

@@ -11,8 +11,9 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Sistema | Memoria | Última | Cargas | Dónde está | Resultado que gobierna |
 |---|---|---|---|---|---|
 | Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
-| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Riel HEB 0,93 en clase C con K3 |
-| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
+| Puente | Fatiga de barras | Rev. 9 (9 dic) | V19 | `fatiga-barras/rev-9/` | Clase C, K3: riel HEB 0,99 (extremo de la ranura R-ALA) y 0,98 bajo la rueda del carro; con rozamiento de la cinta no verifica el apoyo fijo. A verificar |
+| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Reemplazada por la Rev. 9 (no veía el pico bajo la rueda) |
+| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: reemplazada por la Rev. 9 (causa de la diferencia sin determinar: falta el archivo) |
 | Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |
 | Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | `uniones-v19/` (tex, figuras y PDF; sin scripts) | Chapa 80 %, deslizamiento 42 % |
 | Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | `uniones-v19/` | ≤ 15 % y ≤ 11 % |

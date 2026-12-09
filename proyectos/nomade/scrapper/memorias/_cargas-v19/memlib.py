@@ -1,10 +1,10 @@
 """Llenado de plantillas/plantilla_memoria.tex (repo ingenieria) para las memorias V19.
 Es el mismo mecanismo de plantillas/calc.py (\\VAR, BEGIN/END, OPC); el cuerpo propio de cada memoria
 (desde 'Cargas' hasta antes de las secciones opcionales) reemplaza las secciones de ejemplo 'Cargas', 'Caso A' y 'Caso B'."""
-import re, shutil, subprocess
+import os, re, shutil, subprocess
 from pathlib import Path
 
-PLANT = Path('/home/claude/ingenieria/plantillas')
+PLANT = Path(os.environ.get('PLANTILLAS', Path(__file__).resolve().parents[5] / 'plantillas'))
 SEP = ','
 
 def fm(x, d=2):
@@ -30,6 +30,7 @@ def fila(*c):
 def build(out_dir, nombre, P, B, BODY, INCLUIR, SUPUESTOS, extra_preamble=''):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     shutil.copy(PLANT / 'shigley-tikz.sty', out)
+    (out / 'marca').mkdir(exist_ok=True); shutil.copy(PLANT / 'marca' / 'laurus-logo-sin-bajada.pdf', out / 'marca')   # logo de la portada
     tex = (PLANT / 'plantilla_memoria.tex').read_text(encoding='utf-8')
     a = tex.index('% =====================================================================\n\\section{Cargas}')
     b = tex.index('%% OPC:FATIGA')

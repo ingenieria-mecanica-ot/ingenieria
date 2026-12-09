@@ -24,10 +24,12 @@
 
 - **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación: 10 años, 13 locaciones por año, 4 pozos, 168 etapas.
 - **Cargas anteriores:** con K3, máximo 76–80 % (fatiga Rev. 2).
-- **V19 (fatiga de barras Rev. 8, 8 dic, A VERIFICAR), clase C con K3:** riel HEB 0,93 (en la estación de un tope lateral), salientes 0,85, cordón inferior 0,83, refuerzos del carro 0,83. Con filete común (K4) no verifican 41 puntos: K3 es obligatoria. Otra sesión (fatiga Rev. 3, proyecto clásico) dio 0,89 en el mismo riel con otra lectura de curvas: hay que unificar.
-- **Ciclos (definido en la Rev. 7 y usado en la Rev. 8):** hay dos familias. La barrida del carro (5,2 × 10⁵ en 130 locaciones) y la entrada a la pila, que es el avance del puente (1,3 × 10⁷). La traslación del puente cuenta para la fatiga. El contrapeso es fijo en operación: el ciclo se arma por contrapeso y gobierna el peor.
-- **Cantidad de ciclos:** sale de un frente de pila de 1 m, que es un supuesto sin respaldo (2 dic); se quería justificar con la geometría del redler (STEP del redler del 2 dic) y pasar a 168 etapas.
-- **Falta:** decidir el criterio de clase: C en todo (registrado, 25 nov) o barrida en B y entrada a la pila en C (Rev. 7, daría 0,74); fatiga local en extremos de ranuras y esquinas de tubo; detalles de nudos.
+- **V19 (fatiga de barras Rev. 9, 9 dic, A VERIFICAR), clase C con K3:** riel HEB 0,99 en el extremo de la ranura R-ALA del L300 (caso 441, K4), 0,98 bajo la rueda del carro y 0,95 en la envolvente de los topes laterales; salientes 0,85, cordón 0,83, montantes 0,70, Pratt 0,48. La Rev. 8 no veía el pico bajo la rueda: RISA da solo 5 estaciones por barra física y la Rev. 9 reconstruye por equilibrio los nudos intermedios.
+- **Rozamiento de la cinta:** si el rozamiento de los 20 apoyos deslizantes (μ = 0,30) se acumula en el apoyo fijo, el poste fijo no verifica a fatiga (U = 2,29 / 1,53). Pendiente de decisión (S-035, interpretación 14).
+- **Ciclos:** barrida del carro 5,2 × 10⁵ y entrada a la pila 1,3 × 10⁷ (Rev. 7). La Rev. 9 muestra que la barrida queda en clase C (N > 6 × 10⁵) para cualquier frente de pila menor que 22,4 m, así que el frente de 1 m ya no gobierna la clase (S-026).
+- **Clase:** la Rev. 9 recomienda C en todo según ISO 5049-1 §7.2 (texto leído). Decide Fede (interpretación 3).
+- **Fatiga Rev. 3 (otra sesión, 0,89):** reemplazada por la Rev. 9; la causa de la diferencia no se pudo determinar porque el archivo está en el proyecto clásico.
+- **Falta:** decisión de clase y de rozamiento; topes laterales no modelados en el STEP (S-034, detalle 344, interpretación 10); fatiga local en esquinas de tubo; detalles de nudos (hilo de nudos: G8 da 1,13 en clase C según la Rev. 7 de uniones).
 
 ## 3. Testera y traslación del puente
 

@@ -39,6 +39,9 @@ En Windows se abren con 7-Zip.
 
 ## Convenciones confirmadas
 
+- **Estructura de bloques (verificada el 9 dic):** coincide con este README, sin corrimiento. El bloque de nudos tiene 2 líneas de encabezado. Hay 531 nudos, y 533 en CENTRADO.
+- **Barras físicas:** RISA reporta solo 5 estaciones por barra física. Los nudos intermedios (rueda del carro, montantes, cruces) no caen en las estaciones y su pico no aparece en el reporte. Para tomarlos hay que reconstruir por equilibrio (`memorias/fatiga-barras/rev-9/recon.py`).
+
 - **Axil:** en RISA-3D la compresión es positiva y la tracción negativa; la tensión axil sigue el mismo signo (ayuda oficial de RISA-3D, «Members – Results»). Control físico: el larguero inferior en el centro de la luz tiene que dar tracción.
 - **Análisis:** con P-Delta y sin barras solo-tracción (D-32). No se superponen combinaciones.
 - **Combinaciones resueltas:** 8 a 96. 8–17 caso I (ν = 1,5), 18–53 caso II (1,33), 54–68 caso III (1,2), 69–93 vuelco, 94–96 servicio sin mayorar (S1, S3, S4).
@@ -51,7 +54,7 @@ En Windows se abren con 7-Zip.
 | M508, M509 | Vínculos de rueda del carro (barra redonda de 40) | 3584 | Los tres giros |
 | M510, M511 | Vínculos de rueda del carro (barra redonda de 40) | 3712 | Una traslación (y local) y los tres giros |
 
-  Los postes de los 2 apoyos fijos de la cinta (M306 y M308) no tienen liberaciones. El resto de las barras tiene los dos extremos rígidos. Qué bit corresponde a qué grado de libertad es una lectura propia del formato: confirmar en RISA (planilla Members, solapa Advanced).
+  Los postes de los 2 apoyos fijos de la cinta (M306 y M308) no tienen liberaciones. El resto de las barras tiene los dos extremos rígidos. Qué bit corresponde a qué grado de libertad es una lectura propia del formato. **Confirmado por los resultados (fatiga de barras Rev. 9, 9 dic):** en las 14 corridas, los esfuerzos liberados dan cero en el extremo J de esas 44 barras.
 - **Posiciones:** IZQUIERDA, IZQUIERDA-CENTRO, RUEDA DER – CENTRO IZQUIERDO, CENTRADO, RUEDA IZQ – CENTRO DERECHO, DERECHA-CENTRO, DERECHA (D-33).
 - **Numeración:** la cantidad de nudos cambia entre corridas (531 o 533): los nudos se cruzan por coordenadas, no por número.
 - Lectores ya escritos: `../../memorias/_cargas-v19/` (`v19_parse.py`, `v19_sec.py`). RISA deja vacíos la combinación y la barra en las secciones 2 a 5 de cada barra: se completan con la fila anterior.
