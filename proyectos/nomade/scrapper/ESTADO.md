@@ -8,7 +8,7 @@
 ## 0. Lo que hay que saber antes de tocar nada
 
 1. **Qué es.** Puente reticulado de 20,5 m de luz y 1,85 m de alto que se traslada sobre dos rieles de piso y lleva la cinta de arena. Arriba rueda el carro del redler (recuperador de cangilones, de un tercero) con su contrapeso. Son dos equipos iguales; primero se arma uno. Se desarma y se muda cada mes.
-2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de Drive › Datos RISA (7 posiciones del carro × contrapeso 27,5 y 40 kN). **Todas las memorias emitidas usan cargas anteriores** (7 posiciones, contrapeso 45 kN): verifican con esas cargas y falta recalcularlas. Bloqueo: cada archivo pesa ~75 MB.
+2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31) (7 posiciones del carro × contrapeso 27,5 y 40 kN). **Todas las memorias emitidas usan cargas anteriores** (7 posiciones, contrapeso 45 kN): verifican con esas cargas y falta recalcularlas. Bloqueo: cada archivo pesa ~75 MB.
 3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
 4. **Las últimas memorias están solo en los chats** del proyecto clásico (PDF entregados ahí). Lista en §11. Hay que rescatarlas.
 5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; un solo bulón en todo el puente (M20×60 10.9); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.

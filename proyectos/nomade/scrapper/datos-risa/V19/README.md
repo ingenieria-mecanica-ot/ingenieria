@@ -1,0 +1,62 @@
+# Datos RISA V19 — modelo integrado del Scrapper
+
+**Fuente única de cargas del subproyecto** (decisión D-31, 9 dic 2026). Son las 14 corridas del modelo integrado RISA-3D V19: 7 posiciones del carro × contrapeso de 27,5 y 40 kN. No hay más corridas del modelo integrado.
+
+- Recibidas del responsable el 9 dic 2026 como `.zip` (fecha de los `.txt`: 30 nov 2026).
+- Original: Drive `Unidades compartidas › Ingeniería › Proyectos › 10-Frac-sand Silo › 10.03-Scrapper › RISA › Reportes`.
+- Acá están recomprimidas con `xz` (≈ 11 MB cada una; el `.txt` pesa ≈ 75 MB). El contenido es idéntico: `SHA256-txt.txt` tiene la huella de cada `.txt` sin comprimir.
+- Excepción a normas §14.1 (los modelos de cálculo van en Drive): se guardan en el repo para que cualquier hilo las lea sin límite de tamaño.
+
+## Archivos
+
+| Posición del carro | Contrapeso [kN] | Archivo | Tamaño [MB] |
+|---|---|---|---|
+| CENTRADO | 27,5 | `Scrapper_V19_Integrado_CENTRADO_27.5.txt.xz` | 11,3 |
+| CENTRADO | 40 | `Scrapper_V19_Integrado_CENTRADO_40.txt.xz` | 11,3 |
+| DERECHA | 27,5 | `Scrapper_V19_Integrado_DERECHA_27.5.txt.xz` | 11,1 |
+| DERECHA | 40 | `Scrapper_V19_Integrado_DERECHA_40.txt.xz` | 11,1 |
+| DERECHA-CENTRO | 27,5 | `Scrapper_V19_Integrado_DERECHA-CENTRO_27.5.txt.xz` | 11,2 |
+| DERECHA-CENTRO | 40 | `Scrapper_V19_Integrado_DERECHA-CENTRO_40.txt.xz` | 11,2 |
+| IZQUIERDA | 27,5 | `Scrapper_V19_Integrado_IZQUIERDA_27.5.txt.xz` | 10,8 |
+| IZQUIERDA | 40 | `Scrapper_V19_Integrado_IZQUIERDA_40.txt.xz` | 10,8 |
+| IZQUIERDA-CENTRO | 27,5 | `Scrapper_V19_Integrado_IZQUIERDA-CENTRO_27.5.txt.xz` | 11,2 |
+| IZQUIERDA-CENTRO | 40 | `Scrapper_V19_Integrado_IZQUIERDA-CENTRO_40.txt.xz` | 11,2 |
+| RUEDA DER - CENTRO IZQUIERDO | 27,5 | `Scrapper_V19_Integrado_RUEDA DER - CENTRO IZQUIERDO_27.5.txt.xz` | 11,2 |
+| RUEDA DER - CENTRO IZQUIERDO | 40 | `Scrapper_V19_Integrado_RUEDA DER - CENTRO IZQUIERDO_40.txt.xz` | 11,2 |
+| RUEDA IZQ - CENTRO DERECHO | 27,5 | `Scrapper_V19_Integrado_RUEDA IZQ - CENTRO DERECHO_27.5.txt.xz` | 11,3 |
+| RUEDA IZQ - CENTRO DERECHO | 40 | `Scrapper_V19_Integrado_RUEDA IZQ - CENTRO DERECHO_40.txt.xz` | 11,3 |
+
+## Cómo leerlas
+
+```python
+import lzma, csv
+with lzma.open("Scrapper_V19_Integrado_CENTRADO_40.txt.xz", "rt", encoding="latin-1") as h:
+    for fila in csv.reader(h, quotechar="'"):
+        ...
+```
+
+En Windows se abren con 7-Zip.
+
+## Estructura del reporte (INFERIDA, A CONFIRMAR)
+
+El `.txt` no trae títulos de sección: es la exportación de RISA (versión 23.00) con los bloques uno detrás de otro. Los bloques se distinguen por la cantidad de columnas. Relevado sobre `RUEDA IZQ - CENTRO DERECHO_27.5`; **el significado de cada bloque y de cada columna es una lectura propia, sin confirmar contra RISA**:
+
+| Orden | Columnas | Filas | Contenido probable | Primera fila |
+|---|---|---|---|---|
+| 1 | 7 | 531 | Nudos: etiqueta y coordenadas [mm] | `1,'N1',10313,0,1900,0,'No'` |
+| 2 | 8 | 4 | Apoyos | `1,'N2','Reaction','Reaction','Reaction',...` |
+| 3 | 11 | 676 | Secciones y barras (nudo I, nudo J, sección, material) | `1,'1_Union Cinta Puente','80X80X6.35',...` |
+| 4 | 8 | 136 | Cargas distribuidas en barras | `1,'M56','Y',-0.547,-0.547,0,%100,''` |
+| 5 | 12 | 40 | Casos básicos de carga | `1,'PP carro estructura','','DL',...` |
+| 6 | 21 | 96 | Combinaciones de carga | `1,'AUX-L1 cargado','No',...` |
+| 7 | 9 | 47 793 | Reacciones y desplazamientos de nudos por combinación | `1,8,'N2',5.449,87.109,-8.004,0,0,0` |
+| 8 | 10 | 288 805 | Esfuerzos en barras por sección (5 secciones) | `1,8,'M1',1,-7.95,-0.193,...` |
+| 9 | 16 | 115 522 | Máximos y mínimos de esfuerzos por barra, con su posición | `1,8,'M1',max,-7.529,1950,...` |
+| 10 | 10 | 115 522 | Esfuerzos en los extremos I y J | `1,8,'M1',I,-7.95,...` |
+| 11 | 9 | 57 761 | Flechas de barras | `1,8,'M1',-0.136,1,1950,...` |
+| 12 | 11 | 288 805 | Tensiones en barras por sección | `1,8,M1,1,-4.25,...` |
+| 13 | 10 | 288 805 | Bloque por sección con valores `NC` | `1,8,'M1',1,-0.001,-0.02,'NC',...` |
+| 14 | 7 | 48 950 | Bloque por barra con `NC` | `1,8,'M7',1,1500,0,'NC'` |
+| 15 | 15 | 50 374 | Verificación de barras por código (uso, ecuación `H1-1b`) | `1,8,'M1','80X80X6.35',0.043,...` |
+
+Antes de usar un bloque en un cálculo: confirmar con el responsable (o con la pantalla de RISA) qué es cada columna, sus unidades y el signo. Se carga como supuesto S-022.
