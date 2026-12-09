@@ -2,7 +2,11 @@
 
 **Fecha:** 9 dic 2026. Un hilo por sistema. Cada hilo trabaja en su rama y actualiza el registro al cerrar (skill `handoff`).
 
-## Preámbulo común (va al principio de todo primer mensaje)
+## Preámbulo común
+
+Cada primer mensaje empieza con esta línea, que manda al hilo a leer el bloque de abajo:
+
+`Subproyecto Scrapper. Hacé git pull de main, leé proyectos/nomade/scrapper/HILOS.md y seguí su preámbulo común antes de empezar. Decime qué marcas de normas cargaste.`
 
 ```
 Subproyecto Scrapper (proyectos/nomade/scrapper/). Antes de nada: git pull de main y leé CLAUDE.md, ESTADO.md, DECISIONES.md, DESCARTES.md, supuestos.csv, INTERPRETACIONES-PENDIENTES.md, memorias/INDICE.md y datos-risa/V19/README.md. Decime qué marcas de normas cargaste.
@@ -37,7 +41,7 @@ A resolver en la Rev. 9:
 
 ```
 Tarea: verificación completa, a resistencia y a fatiga, de TODOS los nudos y uniones del puente con V19, una memoria por unión.
-Base (8 dic, V19): junta del larguero inferior Rev. 5, llaves de columnas Rev. 1, empalme del riel Rev. 1, bridas a la testera Rev. 1 (lateral, superior y de refuerzo), nudos soldados Rev. 6, criterios de uniones Rev. 0, fatiga de uniones soldadas Rev. 7 y nudos en IDEA Rev. 3 (cargas anteriores). Sus fuentes están en el zip que te adjunto (fuentes_tex_memorias_V19.zip): subilas a memorias/ como primer paso.
+Base (8 dic, V19): junta del larguero inferior Rev. 5, llaves de columnas Rev. 1, empalme del riel Rev. 1, bridas a la testera Rev. 1 (lateral, superior y de refuerzo), nudos soldados Rev. 6, criterios de uniones Rev. 0, fatiga de uniones soldadas Rev. 7 y nudos en IDEA Rev. 3 (cargas anteriores). Fuentes y PDF en memorias/uniones-v19/ (sin scripts de cálculo: hay que rehacerlos). Cargas por unión ya procesadas en memorias/_cargas-v19/uniones_datos.json.
 Criterio: ISO 5049-1 rige; CIRSOC 301 / AISC 360-22 y Shigley al lado. CIDECT quedó fuera (D-29): la pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) o con IDEA.
 Puntos que ya se sabe que hay que cerrar:
 1. Empalme del riel: la cota sin contacto entre extremos da 107 %. Confirmá en el STEP si los rieles quedan a tope.
@@ -105,7 +109,7 @@ Abierto: modelo en IDEA StatiCa; interacción con la tensión global de la trans
 Tarea: garras antivuelco de las dos traslaciones.
 - Puente contra el riel A75: sin diseñar. Tiro de 9,5 kN por rueda con V19 (caso excepcional, punta del redler apoyada).
 - Carro bajo el ala del HEB 120: con V19 la garra toma 46 kN (+22 %); memoria anterior al 54 %.
-Estado: ESTADO.md §1, §3 y §9. Restricciones: no se excava, no se agujerea el ala del HEB con bulones pretensados, nada puede obstruir el paso del redler ni de la garra.
+Estado: ESTADO.md §1, §3 y §9. Restricciones: no se excava; nada puede obstruir el paso del redler ni de la garra; bajo la testera del puente quedan 31 mm libres sobre el riel. Desde el 7 dic se acepta evaluar agujerear el ala del HEB.
 Entregables: diseño con esquemas HOY / PROPUESTA y memoria de cada garra.
 ```
 
