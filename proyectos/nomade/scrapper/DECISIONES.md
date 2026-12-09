@@ -46,3 +46,4 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-40 | 9 dic | Traslación | La velocidad para el factor C1 de FEM se elige a conveniencia: se usa 25 m/min (lado seguro) |
 | D-41 | 9 dic | Vía | El límite de uso de la tosca sube de 70 % a 80 %; D1 (cada 350 mm) y D2 (cada 300 mm) quedan posibles. La elección es de costo |
 | D-42 | 9 dic | Riel del carro | Carga de diseño de la sujeción vertical: a priori 2 veces el peso de la barra, salvo que el carro pueda levantarla. Agujerear la barra 1045: a definir (en espera) |
+| D-43 | 9 dic | Carro | Velocidad máxima del carro: 20 m/min |

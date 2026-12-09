@@ -53,7 +53,7 @@ FEM 2.131/2.132 (1997) §4-2.4 leída el 9 dic. Los códigos son los de las memo
 
 | N.º | Dónde | Qué hay que decidir | Efecto |
 |---|---|---|---|
-| 15 | Rueda del carro (I-2) | $p_L$ con el menor $R_m$ entre rueda (GGG 70) y barra (1045, 570 MPa). T.4-2.4.1.3 habla del material de la rueda | Con $p_L$ de la rueda (5,6) el carro verifica también en T7 (89,5 %); con el de la barra (5,0) da 100,2 % en T7 |
+| 15 | Rueda del carro (I-2) | pL con el menor Rm entre rueda y barra. T.4-2.4.1.3 lo da por el material de la rueda; el riel solo aparece en la nota de ruedas endurecidas. Hoy rige la letra (rueda, 5,6) y la barra va de control | T7: 88 % con la rueda, 98 % con la barra; las dos verifican |
 | 16 | Rueda del carro (I-3) | Roce de la pestaña contra la barra con $\mu$ = 0,25 (FEM 2-2.2.5) | Empuje hacia arriba sobre la barra: 1,43 kN (0,3: 1,75; 0,5: 2,99) |
 | 17 | Rueda del carro (I-4) | Rueda despegada: $P_{min}$ = 0 en $P_{mean}$ | No cambia el veredicto |
 | 18 | Las dos ruedas (I-5) | Casos I y II de FEM iguales a los casos estructurales I y II de RISA (FEM §2-5 tiene casos propios para mecanismos) | Puente: (1) 78 → 90 %, (2) 97 → 98 %; carro sin cambio |

@@ -221,8 +221,8 @@
 \begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
-(1) Carga máxima & 66\,\% & \cumple\\
-(2) Desgaste, T6\supu{S1} & \usowarn{90} & \cumple\\
+(1) Carga máxima & 59\,\% & \cumple\\
+(2) Desgaste, T7\supu{S1} & 88\,\% & \cumple\\
 (3) Empuje hacia arriba sobre la barra & 1{,}43\,kN & —\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
@@ -242,7 +242,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S1 horas del carro; S2 radio de canto de la barra; S3 $R_m$ de la rueda; S4 $R_m$ de la barra; S5 velocidad del carro; S-024 espesor de los 80×80 del carro en RISA; S-033 estructura del reporte RISA.
+S1 horas del carro; S2 radio de canto de la barra; S3 $R_m$ de la rueda; S4 $R_m$ de la barra; S-024 espesor de los 80×80 del carro en RISA; S-033 estructura del reporte RISA.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -290,7 +290,7 @@ Catálogo Demag 20872244 & DRS 200: Ø200, rueda de fundición nodular GGG 70, $
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:INTERPRETACIONES
 \item Cargas de FEM sin mayorar: cada combinación de RISA dividida por su $\nu$. — Estado: criterio del proyecto, \conf.
-\item I-2: $p_L$ con el menor $R_m$ entre rueda y barra. T.4-2.4.1.3 habla del material de la rueda, pero su nota limita $p_L$ para no desgastar el riel; la barra 1045 (570\,MPa) es más blanda que la rueda GGG 70. Con la rueda sola, $p_L=5{,}6$. — Estado: \conf.
+\item $p_L$ al pie de la letra: T.4-2.4.1.3 lo da en función del $R_m$ del material de la rueda. La única mención al riel es para ruedas endurecidas superficialmente: $p_L$ se limita al del acero base de la rueda «ya que un valor mayor arriesgaría un desgaste prematuro del riel». La norma no pide tomar el material del riel. Control I-2, lado a lado: $p_L$ con la barra 1045 (5,0). — Estado: rige la letra; I-2 solo como control.
 \item I-3: el roce de la pestaña contra el costado de la barra se toma con $\mu=0{,}25$ (FEM 2-2.2.5, ``partes estructurales con roce deslizante). — Estado: \conf.
 \item I-4: rueda despegada, $P_{min}=0$ en $P_{mean}$. — Estado: \conf.
 \item I-5: los casos I y II de FEM se toman iguales a los casos estructurales I y II de RISA. FEM tiene casos propios para mecanismos (§2-5): el caso II de mecanismo incluye cargas especiales (caso III estructural). En el carro (2) no cambia. — Estado: \conf.
@@ -310,10 +310,10 @@ Magnitud & Valor & Origen\\\midrule
 Rueda & Ø200, GGG 70, $R_m\ge700\MPa$\supu{S3} & Catálogo Demag; EN 1563\\
 Barra & □57{,}15, SAE 1045, $R_m=570\MPa$\supu{S4} & STEP 10.03; sin certificado\\
 Ancho útil & $b=l-2r=57{,}15-2\cdot3=51{,}15\mm$\supu{S2} & FEM 4-2.4.1.2 (plana)\\
-$p_L$ & 5{,}0\,MPa (I-2) & T.4-2.4.1.3\\
-Velocidad & 25\,m/min $\Rightarrow n=39{,}8$\,rpm, $C_1=0{,}97$\supu{S5} & T.4-2.4.1.4.a (fila 40\,rpm)\\
+$p_L$ & 5{,}6\,MPa (rueda; control 5{,}0 con la barra) & T.4-2.4.1.3\\
+Velocidad & 20\,m/min $\Rightarrow n=31{,}8$\,rpm, $C_1=0{,}99$ & Responsable 9/12; T.4-2.4.1.4.a (fila 35,5\,rpm)\\
 Recorrido del carro & 16{,}08\,m & RISA V19: IZQUIERDA a DERECHA\\
-Horas & $T=2N_b(s/v+t_r)=12\,302$\,h (T6), $C_2=1{,}00$\supu{S1} & S-026; T.2-1.3.2; T.4-2.4.1.5\\
+Horas & $T=2N_b(s/v+t_r)=15\,088$\,h (T7), $C_2=0{,}90$\supu{S1} & S-026; T.2-1.3.2; T.4-2.4.1.5\\
 %% END:TABLA_DATOS
 \bottomrule
 \end{tabularx}
@@ -324,29 +324,29 @@ Horas & $T=2N_b(s/v+t_r)=12\,302$\,h (T6), $C_2=1{,}00$\supu{S1} & S-026; T.2-1.
 \section{Clase de utilización del carro}
 % =====================================================================
 FEM §2-1.3.2: horas en movimiento en la vida. Por cada barrida el carro recorre el puente de punta a punta y vuelve (movimiento en U; responsable, 9/12). El recorrido sale de las posiciones extremas del carro en RISA V19: 16{,}08\,m.
-\[ T=\frac{2\,N_b\,(s/v+t_r)}{3600}=\frac{2\cdot5{,}2\times10^5\cdot(16{,}08\cdot60/25+4)\,\text{s}}{3600\,\text{s/h}}=\resultado{12\,302\,\text{h}}\ \Rightarrow\ T6\quad(C_2=1{,}00) \]
-con $t_r=4$\,s de rampa por arranque, como el puente. La velocidad del carro no está definida: el registro da 25\,m/min para puente y redler, y el motorreductor del carro está a definir (S5). Si el carro anda más lento las horas suben: por debajo de $v=24{,}6$\,m/min la clase pasa a T7 ($C_2=0{,}9$). El recorrido sale de las posiciones de carga de RISA, no de los topes reales (parte de S1). La Rev.~2 había calculado 1550\,h (T3) con otra operación. $N_b$ es el S-026 (frente de pila de 1\,m, sin respaldo).
+\[ T=\frac{2\,N_b\,(s/v+t_r)}{3600}=\frac{2\cdot5{,}2\times10^5\cdot(16{,}08\cdot60/20+4)\,\text{s}}{3600\,\text{s/h}}=\resultado{15\,088\,\text{h}}\ \Rightarrow\ T7\quad(C_2=0{,}90) \]
+con $t_r=4$\,s de rampa por arranque, como el puente. La velocidad máxima del carro es 20\,m/min (responsable, 9/12). Con la máxima las horas son las mínimas; si la velocidad media baja de $v=11{,}7$\,m/min la clase pasa a T8 ($C_2=0{,}8$). $C_1$ se toma con la máxima, que da el $C_1$ menor. El recorrido sale de las posiciones de carga de RISA, no de los topes reales (parte de S1). La Rev.~2 había calculado 1550\,h (T3) con otra operación. $N_b$ es el S-026 (frente de pila de 1\,m, sin respaldo).
 
 % =====================================================================
 \section{Verificación de la rueda}
 % =====================================================================
 Mismas ecuaciones que la rueda del puente (FEM §4-2.4.1); $P_{min}$ y $P_{max}$ de la misma rueda en las 7 posiciones con el mismo contrapeso. Cuando una rueda se despega ($N<0$, la toma la garra) se toma $P_{min}=0$: FEM no prevé cargas negativas y un $P_{min}$ negativo bajaría $P_{mean}$ (interpretación I-4, del lado seguro).
 \begin{gather*}
-(1)\quad\frac{46\,351}{51{,}15\cdot200}=4{,}531\MPa\le1{,}38\cdot5{,}0=6{,}90\MPa\quad(\resultado{66\,\%})\quad\cumple\\
-(2)\quad\frac{44\,740}{51{,}15\cdot200}=4{,}373\MPa\le5{,}0\cdot0{,}97\cdot1{,}00=4{,}850\MPa\quad(\resultado{\usowarn{90}})\quad\cumple
+(1)\quad\frac{46\,351}{51{,}15\cdot200}=4{,}531\MPa\le1{,}38\cdot5{,}6=7{,}73\MPa\quad(\resultado{59\,\%})\quad\cumple\\
+(2)\quad\frac{44\,740}{51{,}15\cdot200}=4{,}373\MPa\le5{,}6\cdot0{,}99\cdot0{,}90=4{,}990\MPa\quad(\resultado{88\,\%})\quad\cumple
 \end{gather*}
-Gobierna la rueda A (x−, z=+750) con contrapeso de 27{,}5\,kN. Con $p_L=5{,}6$ (solo la rueda) el desgaste daría 81\,\%.
+Gobierna la rueda A (x−, z=+750) con contrapeso de 27{,}5\,kN. Control con $p_L=5{,}0$ de la barra (I-2): \usowarn{98}.
 \begin{table}[H]\centering\footnotesize\caption{Por rueda y contrapeso [kN, sin $\nu$]. $H$: fuerza transversal en la pestaña; última columna: empuje hacia arriba $\mu H-N$ con la rueda apoyada (positivo = levanta la barra).}
 \begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & CP & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2) & $H_{max}$ & $\mu H-N$\\\midrule
-A (x−, z=+750) & 27{,}5 & 36{,}6 & 48{,}8 & 44{,}7 & 46{,}4 & 66\,\% & \usowarn{90} & 4{,}0 & -35{,}66\\
-B (x−, z=−750) & 27{,}5 & 0{,}0 & 6{,}4 & 4{,}3 & 4{,}9 & 7\,\% & 9\,\% & 8{,}6 & 1{,}43\\
-C (x+, z=−750) & 27{,}5 & 0{,}0 & 8{,}0 & 5{,}3 & 6{,}0 & 9\,\% & 11\,\% & 8{,}0 & 0{,}97\\
-D (x+, z=+750) & 27{,}5 & 35{,}3 & 47{,}4 & 43{,}4 & 45{,}0 & 64\,\% & 87\,\% & 4{,}5 & -34{,}44\\
-A (x−, z=+750) & 40{,}0 & 34{,}8 & 45{,}9 & 42{,}2 & 43{,}8 & 62\,\% & 85\,\% & 4{,}2 & -33{,}89\\
-B (x−, z=−750) & 40{,}0 & 6{,}3 & 14{,}5 & 11{,}8 & 11{,}8 & 17\,\% & 24\,\% & 8{,}6 & -0{,}18\\
-C (x+, z=−750) & 40{,}0 & 7{,}3 & 15{,}9 & 13{,}1 & 13{,}2 & 19\,\% & 26\,\% & 8{,}1 & -1{,}19\\
-D (x+, z=+750) & 40{,}0 & 33{,}7 & 44{,}5 & 40{,}9 & 42{,}5 & 60\,\% & 82\,\% & 4{,}7 & -32{,}74\\
+A (x−, z=+750) & 27{,}5 & 36{,}6 & 48{,}8 & 44{,}7 & 46{,}4 & 59\,\% & 88\,\% & 4{,}0 & -35{,}66\\
+B (x−, z=−750) & 27{,}5 & 0{,}0 & 6{,}4 & 4{,}3 & 4{,}9 & 6\,\% & 8\,\% & 8{,}6 & 1{,}43\\
+C (x+, z=−750) & 27{,}5 & 0{,}0 & 8{,}0 & 5{,}3 & 6{,}0 & 8\,\% & 10\,\% & 8{,}0 & 0{,}97\\
+D (x+, z=+750) & 27{,}5 & 35{,}3 & 47{,}4 & 43{,}4 & 45{,}0 & 57\,\% & 85\,\% & 4{,}5 & -34{,}44\\
+A (x−, z=+750) & 40{,}0 & 34{,}8 & 45{,}9 & 42{,}2 & 43{,}8 & 55\,\% & 83\,\% & 4{,}2 & -33{,}89\\
+B (x−, z=−750) & 40{,}0 & 6{,}3 & 14{,}5 & 11{,}8 & 11{,}8 & 15\,\% & 23\,\% & 8{,}6 & -0{,}18\\
+C (x+, z=−750) & 40{,}0 & 7{,}3 & 15{,}9 & 13{,}1 & 13{,}2 & 17\,\% & 26\,\% & 8{,}1 & -1{,}19\\
+D (x+, z=+750) & 40{,}0 & 33{,}7 & 44{,}5 & 40{,}9 & 42{,}5 & 54\,\% & 80\,\% & 4{,}7 & -32{,}74\\
 \bottomrule\end{tabular}\end{table}
 \begin{figure}[H]\centering\includegraphics[width=0.82\linewidth]{uso_vs_horas.pdf}\caption{Uso a desgaste (2) de la rueda que gobierna contra las horas del carro.}\end{figure}
 
@@ -367,17 +367,18 @@ Dato para la sujeción vertical del riel (pregunta del responsable, 9/12). Hay d
 \toprule
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
-(1) Carga máxima & 66\,\% & \cumple\\
-(2) Desgaste, T6 & \usowarn{90} (rueda A, CP 27{,}5 kN) & \cumple\\
+(1) Carga máxima & 59\,\% & \cumple\\
+(2) Desgaste, T7 & 88\,\% (rueda A, CP 27{,}5 kN) & \cumple\\
 (3) Empuje de la pestaña sobre la barra & 1{,}43 kN con CP 27,5; negativo con CP 40 & —\\
 Rueda despegada & caso I -2{,}8, caso II -4{,}5 kN (CP 27,5); caso III -33{,}1 kN (CP 40) & Carro y Antivuelco\\
-Velocidad mínima del carro para T6 & 24{,}6 m/min; en T7: 100{,}2\,\% & \nocumple\\
+Control con $p_L$ de la barra (I-2) & \usowarn{98} & \cumple\\
+T8 (velocidad media < 11{,}7 m/min) & \usowarn{99}; con la barra \usobad{110} & \nocumple\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} La rueda verifica solo si el carro anda a 24{,}6\,m/min o más: desgaste \usowarn{90} con T6 a 25\,m/min; carga máxima 66\,\%. Más lento pasa a T7 y el desgaste da 100{,}2\,\%: no verifica con $p_L$ de la barra (I-2); con $p_L$ de la rueda daría 89\,\%. Antes de emitir: velocidad real del carro (S5) y decisión sobre I-2. Con contrapeso de 27,5\,kN las ruedas del lado $z=-750$ se despegan en operación: -2{,}8\,kN en el caso I y -4{,}5\,kN en el caso II (rueda B). En el caso III las ruedas A y D tiran -30{,}2 y -33{,}1\,kN (contrapeso 27,5 y 40). La pestaña puede empujar la barra hacia arriba hasta 1{,}43\,kN en una rueda (contrapeso 27{,}5\,kN); con 40\,kN, nunca.
+\textbf{Recomendación.} La rueda verifica: desgaste 88\,\% con T7 (15\,088\,h a 20\,m/min) y $p_L$ de la rueda, como lo pide T.4-2.4.1.3; carga máxima 59\,\%. Con $p_L$ de la barra (control I-2) da \usowarn{98}. Si la velocidad media baja de 11{,}7\,m/min pasa a T8: \usowarn{99} (\usobad{110} con la barra). Con contrapeso de 27,5\,kN las ruedas del lado $z=-750$ se despegan en operación: -2{,}8\,kN en el caso I y -4{,}5\,kN en el caso II (rueda B). En el caso III las ruedas A y D tiran -30{,}2 y -33{,}1\,kN (contrapeso 27,5 y 40). La pestaña puede empujar la barra hacia arriba hasta 1{,}43\,kN en una rueda (contrapeso 27{,}5\,kN); con 40\,kN, nunca.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -386,11 +387,10 @@ Velocidad mínima del carro para T6 & 24{,}6 m/min; en T7: 100{,}2\,\% & \nocump
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
 ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
 %% BEGIN:TABLA_SUPUESTOS
-S1 & Horas del carro & 12\,302 h (T6) & S-026 (5,2e5 barridas); recorrido de las posiciones RISA (no topes); 25 m/min (S5); rampa 4 s & $C_2$ & a verificar\\
+S1 & Horas del carro & 15\,088 h (T7) & S-026 (5,2e5 barridas); recorrido de las posiciones RISA (no topes); 20 m/min máx. (responsable); rampa 4 s & $C_2$ & a verificar\\
 S2 & Radio de canto de la barra & 3 mm & Registro (el STEP no lo modela) & $b$ & a verificar\\
-S3 & $R_m$ de la rueda & 700 MPa (GGG 70) & Catálogo Demag; EN-GJS-700-2 & $p_L$ si no rige I-2 & a verificar\\
-S4 & $R_m$ de la barra & 570 MPa (SAE 1045) & Sin certificado & $p_L$ (umbral 500 MPa) & a verificar\\
-S5 & Velocidad del carro & 25 m/min & Registro 12/11 (puente y redler); motorreductor del carro a definir & Clase T: T7 por debajo de 24{,}6 m/min & a definir\\
+S3 & $R_m$ de la rueda & 700 MPa (GGG 70) & Catálogo Demag; EN-GJS-700-2 & $p_L$ (umbral 600 MPa) & a verificar\\
+S4 & $R_m$ de la barra & 570 MPa (SAE 1045) & Sin certificado & Control I-2 & a verificar\\
 S-024 & Espesor de los 80×80 del carro en RISA & del modelo & supuestos.csv & Peso del carro & a verificar\\
 S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las cargas & a verificar\\
 %% END:TABLA_SUPUESTOS
@@ -421,9 +421,9 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
 \item Contrapeso mínimo de operación: con 27,5\,kN el carro trabaja colgado de la garra en operación normal (hilos Carro y Antivuelco).
-\item Velocidad real del carro (S5): define si queda en T6 o pasa a T7. Horas (S1): barridas (S-026) y recorrido entre topes.
+\item Horas (S1): barridas (S-026), velocidad media del carro y recorrido entre topes.
 \item Radio de canto de la barra (S2), certificado del 1045 (S4) y de la rueda (S3).
-\item Interpretaciones I-2, I-3 e I-4, y correspondencia de casos FEM–RISA (I-5).
+\item Interpretaciones I-3 e I-4, y correspondencia de casos FEM–RISA (I-5).
 \item Revisión independiente y revisión del responsable.
 %% END:PENDIENTES
 \end{enumerate}

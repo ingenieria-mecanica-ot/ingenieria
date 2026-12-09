@@ -9,7 +9,7 @@ HILOS.md §4: resolver la rueda–riel del puente (112 % con T8), la sujeción v
 | Tema | Estado | Detalle |
 |---|---|---|
 | Rueda–riel del puente | hecho (a verificar) | M-rueda-riel-puente-Rev4: desgaste 97 % en T5 (3322 h), carga máxima 78 %. Ø250 verifica hasta 6300 h. Depende de S-036 |
-| Rueda–riel del carro | hecho (a verificar) | M-rueda-riel-carro-Rev3: desgaste 90 % en T6 a 25 m/min. **Por debajo de 24,6 m/min pasa a T7 y da 100,2 %: no verifica** con pL de la barra (interpretación 15). Depende de S-037 |
+| Rueda–riel del carro | hecho (a verificar) | M-rueda-riel-carro-Rev3: con 20 m/min máx. (D-43) desgaste 88 % en T7 (15 088 h) con pL de la rueda (FEM al pie de la letra); control con pL de la barra 98 %. Si la velocidad media baja de 11,7 m/min pasa a T8 (99 %; 110 % con la barra) |
 | Sujeción vertical del riel del carro (grapa) | en espera | Fede eligió «Esperar» sobre agujerear o no la barra. Carga de diseño ya calculada: max(2 × peso de la barra ≈ 0,5 kN/m, 1,43 kN por rueda) (D-42) |
 | Vía | decidido sin elegir | Límite de la tosca 80 % (D-41): D1 y D2 verifican; elegir por costo. Sin recálculo (la Rev. 6 sigue) |
 | Topes y paragolpes de fin de vía | en curso, sin memoria | Base: ISO 5049-1 §3.3.7 (< 0,5 m/s sin efecto de paragolpes; la máquina anda a 0,42 m/s). Carga propuesta: rueda bloqueada / motor, ≈ 27 kN para el puente sin mayorar (III-4c/d: 32,7 kN de Z total). FEM §2-2.3.7: sin efecto de paragolpes debajo de 0,7 m/s. Sin CAD de topes. En V19 las BLC 16, 19 y 31 (inercia de frenado contra tope) no entran en ninguna combinación |
@@ -21,6 +21,7 @@ HILOS.md §4: resolver la rueda–riel del puente (112 % con T8), la sujeción v
 | D-39 | Rueda Ø300 exterior, banda Ø250; FEM con la banda | Fede, 9/12; coincide con el STEP | D = 300 de las Rev. 2 y 3 |
 | D-40 | Velocidad para C1: a conveniencia, 25 m/min | Fede, 9/12 | — |
 | D-41 | Límite de la tosca 80 % | Fede, 9/12 | 70 % |
+| D-43 | Velocidad máxima del carro 20 m/min | Fede, 9/12 | 25 m/min del registro (puente y redler) |
 | D-42 | Retención vertical: 2 × peso de la barra salvo que el carro pueda levantarla; agujerear la barra a definir | Fede, 9/12 | — |
 
 ## Supuestos
@@ -28,7 +29,7 @@ HILOS.md §4: resolver la rueda–riel del puente (112 % con T8), la sujeción v
 |---|---|---|---|
 | S-028 | Clase T del puente | T8 | cerrado (pasa a S-036) |
 | S-036 | Horas de traslación del puente | 3322 h (T5) | nuevo, a definir |
-| S-037 | Velocidad y horas del carro | 25 m/min, 12 302 h (T6) | nuevo, a definir |
+| S-037 | Horas del carro | 15 088 h (T7) con 20 m/min | nuevo, a verificar |
 | S-038 | Riel A75 l y r | 75 / 8 mm | nuevo, a verificar |
 | S-039 | Rm rueda DRS 200 | 700 MPa (GGG 70) | nuevo, a verificar |
 | S-040 | Rm barra 1045 | 570 MPa | nuevo, a verificar |
@@ -63,8 +64,8 @@ Revisión independiente (agente que no participó, 9/12) hecha sobre las dos mem
 5. Puente: III-4c/d (rueda bloqueada) da 32,7 kN de Z total; garra del puente contra el A75 sin diseñar.
 
 ## Pendientes y próximos pasos
-1. Velocidad real del carro (S-037) y decisión sobre la interpretación 15 (pL de rueda o barra): definen si la rueda del carro verifica.
-2. Carrera de cada movimiento del puente (S-036).
+1. Velocidad media real del carro: si baja de 11,7 m/min pasa a T8 (S-037).
+2. Carrera de cada movimiento del puente (S-036, a definir según Fede 9/12).
 3. Grapa del riel del carro: decidir agujerear o no (D-42) y hacer la memoria.
 4. Topes y paragolpes de fin de vía: memoria por ISO 5049-1 §3.3.7; falta CAD.
 5. Elegir D1 o D2 en la vía por costo.
@@ -73,12 +74,11 @@ Revisión independiente (agente que no participó, 9/12) hecha sobre las dos mem
 8. Interpretaciones 15 a 19 (`INTERPRETACIONES-PENDIENTES.md` §F).
 
 ## Preguntas abiertas para el responsable
-1. ¿A qué velocidad anda el carro? (si es menos de 24,6 m/min, la rueda del carro pasa a T7).
-2. Para pL del carro, ¿rige el material de la rueda o el de la barra?
-3. ¿Qué carrera tiene cada movimiento del puente al atacar la pila?
+1. Interpretación 15: confirmar que pL sale del material de la rueda (letra de FEM), con la barra de control.
+2. Carrera de cada movimiento del puente: a definir.
 
 ## Primer mensaje sugerido para retomar
-> Leé `handoffs/2026-12-09_traslacion.md`. El carro anda a ___ m/min y pL se toma con ___. Rehacé la rueda–riel del carro con eso y seguí con la grapa del riel del carro.
+> Leé `handoffs/2026-12-09_traslacion.md` y seguí con la grapa del riel del carro (agujerear la barra: ___).
 
 ## Skills y herramientas
 Usadas: inicio-tarea, lectura-normas (FEM e ISO desde Drive), memoria-calculo (plantilla vía memlib), handoff; agente revisor-independiente; Python (OCP para el STEP, matplotlib), LaTeX. · Correspondían y no se usaron: artefacto-ingenieria (la grapa quedó en espera, no hubo propuesta geométrica); verificacion-uniones (sin unión a verificar todavía). · No disponibles: DIN 536-1 y certificados de material.
