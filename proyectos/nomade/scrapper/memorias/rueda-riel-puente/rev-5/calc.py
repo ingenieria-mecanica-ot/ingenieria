@@ -98,7 +98,7 @@ B['REVISIONES'] = [fila('2', '3 de diciembre de 2026', 'FEM 2.131 §4-2.4: puent
                    fila('5', P['fecha'], 'Sección de factores: qué coeficiente entra, por qué, y el uso con y sin $\\nu$. Control con las combinaciones de servicio de RISA sin escalar. Carrera de 1\\,m confirmada (S1 cerrado). Vida de 5 años: misma $C_2$.')]
 B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 y tabla T.2-1.3.2 (clases T); §4-2.4.1 ecuaciones (1) y (2); 4-2.4.1.1 $P_{mean}$; 4-2.4.1.2 $b$; T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.a $C_1$; T.4-2.4.1.5 $C_2$', 'Leída el 9/12 (Drive, .md Docling, págs. PDF 173–178)'),
                      fila('ISO 5049-1:1994', 'Casos de carga I a III y $\\nu$ de las combinaciones de RISA', 'En el proyecto'),
-                     fila('DIN 536-1', 'A75: $l=75\\mm$, $r=8\\mm$', '\\textbf{No leída}: valores de la Rev.~2 (S4)')]
+                     fila('DIN 536-1:1991', 'Tabla 1, A75: $k=75\\mm$, radio de canto $r_2=8\\mm$, cabeza convexa $r_1=500\\mm$', 'Leída el 9/12 (Drive, .md Docling)')]
 B['INTERPRETACIONES'] = ['\\item ISO 5049-1 da las cargas; el contacto rueda–riel se verifica por FEM 2.131/2.132 §4-2.4, con Shigley solo de control (D-20). — Estado: aprobada (01/12).',
                          '\\item Las cargas de FEM son sin mayorar: se divide cada combinación de RISA por su $\\nu$ (1,5; 1,33), que es el coeficiente de la estructura de ISO 5049-1 §5.3 y no de FEM. Se muestra también el uso con $\\nu$ y el control con las combinaciones de servicio sin escalar (sección de factores). — Estado: \\conf.',
                          '\\item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \\conf.',
@@ -107,7 +107,7 @@ B['INTERPRETACIONES'] = ['\\item ISO 5049-1 da las cargas; el contacto rueda–r
 n_b, _ = c1(V_MAX, D_BANDA)
 B['TABLA_DATOS'] = [fila('Rueda: banda / pestañas', f'Ø{D_BANDA:.0f} × 100 / Ø{D_PEST:.0f}\\,mm\\supu{{S2}}', 'STEP 10.03, «TS80 - Rueda» (medido 9/12)'),
                     fila('Material de la rueda', 'SAE 1045, $R_m=570\\MPa$\\supu{S5}', 'Rev.~2; sin certificado'),
-                    fila('Riel A75', '$l=75$, $r=8\\mm$, cabeza convexa\\supu{S4}', 'DIN 536-1 (Rev.~2)'),
+                    fila('Riel A75', '$l=k=75$, $r=r_2=8\\mm$, cabeza convexa ($r_1=500$)', 'DIN 536-1:1991, tabla 1'),
                     fila('Ancho útil', f"$b=l-\\tfrac43 r={fm(b,2)}\\mm$", 'FEM 4-2.4.1.2 (convexo)'),
                     fila('$p_L$', '5,0\\,MPa ($R_m>500$)', 'T.4-2.4.1.3'),
                     fila('Velocidad', f"{fm(V_MAX,0)}\\,m/min $\\Rightarrow n={fm(n_b,1)}$\\,rpm\\supu{{S3}}", 'Registro 12/11 (máxima del variador)'),
@@ -216,16 +216,16 @@ B['TABLA_RESUMEN'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), 
 B['PENDIENTES'] = ['\\item Barridas en la vida (S-026) a recalcular con 5 años por el hilo de fatiga: no cambia $C_2$ mientras $T\\le6300$\\,h.',
                    '\\item $R_m$ certificado de la rueda (S5): proveedor SLS.',
                    '\\item Entre ejes real de la testera ≈ 2300\\,mm contra 3000\\,mm en RISA (S-023): cambia el reparto entre ruedas.',
-                   '\\item DIN 536-1 (A75) sin leer en la sesión (S4): $l$, $r$ y $R_m$ del riel.', '\\item Interpretaciones I-2 e I-5.', '\\item Revisión independiente y revisión del responsable.']
+                   '\\item Grado del riel A75 (690 u 880\\,MPa, DIN 536-1 §4.1): se fija en la compra.', '\\item Interpretaciones I-2 e I-5.', '\\item Revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_v19.py}: reacción vertical de cada rueda en las 14 corridas V19 (bloque de reacciones).',
                 '\\item \\texttt{fem\\_rueda.py}: tablas de FEM y ecuaciones (1) y (2), con autocontrol (\\texttt{assert}).', '\\item \\texttt{calc.py}: horas, gráfico y memoria.']
-B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19 y STEP sí; riel A75 solo contra la Rev.~2'), fila('Cláusulas', 'FEM leída en la sesión; DIN 536-1 no'),
+B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19 y STEP sí; riel A75 solo contra la Rev.~2'), fila('Cláusulas', 'FEM y DIN 536-1 leídas en la sesión'),
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho (Hertz, nota 2)'),
                   fila('Revisión independiente', 'Rev.~4 hecha el 9/12; Rev.~5 a revisar'), fila('Supuestos', 'Hecho')]
 SUP = [dict(id='S1', dato='Horas de traslación en la vida', valor=f'{fm(T_EST,0)} h ({g["clase"]}); T5 hasta carrera {fm(A_MAX,2)} m', fuente='Ida y vuelta por barrida (responsable, 9/12); S-026 (5,2e5 barridas, carrera = frente 1 m); 8 m/min; rampa 4 s', impacto='Desgaste: define si verifica', estado='cerrado (carrera 1 m, 9/12)'),
        dict(id='S2', dato='Diámetro de la banda', valor='Ø250 (pestañas Ø300)', fuente='STEP 10.03; confirmado por el responsable (9/12)', impacto='Desgaste y carga máxima', estado='cerrado'),
        dict(id='S3', dato='Velocidad para $C_1$', valor='25 m/min', fuente='Máxima del variador; el responsable deja elegir (9/12): lado seguro', impacto='$C_1$', estado='cerrado'),
-       dict(id='S4', dato='Riel A75', valor='$l=75$, $r=8$ mm', fuente='DIN 536-1 según Rev. 2, no leída', impacto='$b$', estado='a verificar'),
+       dict(id='S4', dato='Riel A75', valor='$l=75$, $r=8$ mm', fuente='DIN 536-1:1991 tabla 1 ($k$, $r_2$), leída el 9/12', impacto='$b$', estado='cerrado'),
        dict(id='S5', dato='$R_m$ de la rueda', valor='570 MPa (SAE 1045)', fuente='Rev. 2, sin certificado', impacto='$p_L$ (umbral 500 MPa)', estado='a verificar'),
        dict(id='S-023', dato='Entre ejes de la testera', valor='3000 mm en RISA (real ≈ 2300)', fuente='supuestos.csv', impacto='Reparto de carga entre ruedas', estado='a verificar'),
        dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Lectura de las reacciones', estado='a verificar')]

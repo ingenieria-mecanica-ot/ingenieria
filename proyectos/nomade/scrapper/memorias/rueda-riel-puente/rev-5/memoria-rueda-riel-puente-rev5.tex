@@ -240,7 +240,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S1 horas de traslación en la vida; S4 riel A75; S5 $R_m$ de la rueda; S-023 entre ejes de la testera; S-033 estructura del reporte RISA.
+S1 horas de traslación en la vida; S5 $R_m$ de la rueda; S-023 entre ejes de la testera; S-033 estructura del reporte RISA.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -280,7 +280,7 @@ Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado
 %% BEGIN:TABLA_NORMAS
 FEM 2.131/2.132 (1997) & §2-1.3.2 y tabla T.2-1.3.2 (clases T); §4-2.4.1 ecuaciones (1) y (2); 4-2.4.1.1 $P_{mean}$; 4-2.4.1.2 $b$; T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.a $C_1$; T.4-2.4.1.5 $C_2$ & Leída el 9/12 (Drive, .md Docling, págs. PDF 173–178)\\
 ISO 5049-1:1994 & Casos de carga I a III y $\nu$ de las combinaciones de RISA & En el proyecto\\
-DIN 536-1 & A75: $l=75\mm$, $r=8\mm$ & \textbf{No leída}: valores de la Rev.~2 (S4)\\
+DIN 536-1:1991 & Tabla 1, A75: $k=75\mm$, radio de canto $r_2=8\mm$, cabeza convexa $r_1=500\mm$ & Leída el 9/12 (Drive, .md Docling)\\
 %% END:TABLA_NORMAS
 \bottomrule
 \end{tabularx}
@@ -309,7 +309,7 @@ Magnitud & Valor & Origen\\\midrule
 %% BEGIN:TABLA_DATOS
 Rueda: banda / pestañas & Ø250 × 100 / Ø300\,mm\supu{S2} & STEP 10.03, «TS80 - Rueda» (medido 9/12)\\
 Material de la rueda & SAE 1045, $R_m=570\MPa$\supu{S5} & Rev.~2; sin certificado\\
-Riel A75 & $l=75$, $r=8\mm$, cabeza convexa\supu{S4} & DIN 536-1 (Rev.~2)\\
+Riel A75 & $l=k=75$, $r=r_2=8\mm$, cabeza convexa ($r_1=500$) & DIN 536-1:1991, tabla 1\\
 Ancho útil & $b=l-\tfrac43 r=64{,}33\mm$ & FEM 4-2.4.1.2 (convexo)\\
 $p_L$ & 5,0\,MPa ($R_m>500$) & T.4-2.4.1.3\\
 Velocidad & 25\,m/min $\Rightarrow n=31{,}8$\,rpm\supu{S3} & Registro 12/11 (máxima del variador)\\
@@ -454,7 +454,7 @@ ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrul
 S1 & Horas de traslación en la vida & 3\,322 h (T5); T5 hasta carrera 2{,}37 m & Ida y vuelta por barrida (responsable, 9/12); S-026 (5,2e5 barridas, carrera = frente 1 m); 8 m/min; rampa 4 s & Desgaste: define si verifica & cerrado (carrera 1 m, 9/12)\\
 S2 & Diámetro de la banda & Ø250 (pestañas Ø300) & STEP 10.03; confirmado por el responsable (9/12) & Desgaste y carga máxima & cerrado\\
 S3 & Velocidad para $C_1$ & 25 m/min & Máxima del variador; el responsable deja elegir (9/12): lado seguro & $C_1$ & cerrado\\
-S4 & Riel A75 & $l=75$, $r=8$ mm & DIN 536-1 según Rev. 2, no leída & $b$ & a verificar\\
+S4 & Riel A75 & $l=75$, $r=8$ mm & DIN 536-1:1991 tabla 1 ($k$, $r_2$), leída el 9/12 & $b$ & cerrado\\
 S5 & $R_m$ de la rueda & 570 MPa (SAE 1045) & Rev. 2, sin certificado & $p_L$ (umbral 500 MPa) & a verificar\\
 S-023 & Entre ejes de la testera & 3000 mm en RISA (real ≈ 2300) & supuestos.csv & Reparto de carga entre ruedas & a verificar\\
 S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las reacciones & a verificar\\
@@ -470,7 +470,7 @@ Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (de
 Control & Estado\\\midrule
 %% BEGIN:CHECKLIST
 Datos cotejados & RISA V19 y STEP sí; riel A75 solo contra la Rev.~2\\
-Cláusulas & FEM leída en la sesión; DIN 536-1 no\\
+Cláusulas & FEM y DIN 536-1 leídas en la sesión\\
 Unidades & Hecho\\
 Aritmética por código & Hecho\\
 Orden de magnitud & Hecho (Hertz, nota 2)\\
@@ -488,7 +488,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \item Barridas en la vida (S-026) a recalcular con 5 años por el hilo de fatiga: no cambia $C_2$ mientras $T\le6300$\,h.
 \item $R_m$ certificado de la rueda (S5): proveedor SLS.
 \item Entre ejes real de la testera ≈ 2300\,mm contra 3000\,mm en RISA (S-023): cambia el reparto entre ruedas.
-\item DIN 536-1 (A75) sin leer en la sesión (S4): $l$, $r$ y $R_m$ del riel.
+\item Grado del riel A75 (690 u 880\,MPa, DIN 536-1 §4.1): se fija en la compra.
 \item Interpretaciones I-2 e I-5.
 \item Revisión independiente y revisión del responsable.
 %% END:PENDIENTES
