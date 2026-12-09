@@ -52,17 +52,18 @@ Hilo de marca. Pasá los artefactos de Nómade listados en proyectos/nomade/scra
 ## 1. Fatiga de barras del puente
 
 ```
-Corrección de rumbo. No hagas una memoria Rev. 0 nueva: ya existe "Fatiga de barras" Rev. 8 con V19 en memorias/fatiga-barras/rev-8/ (tex, PDF, calc.py y curvas digitalizadas). Tu tarea es la Rev. 9: revisarla y completarla.
+No hagas una memoria Rev. 0 nueva: ya existe "Fatiga de barras" Rev. 8 con V19 en memorias/fatiga-barras/rev-8/ (tex, PDF, calc.py y curvas digitalizadas). Tu tarea es la Rev. 9: revisarla y completarla.
 Ya definido (no preguntar):
 - Combinaciones: caso I (8 a 17) dividido por 1,5, en las 7 posiciones. Incluye las inercias con los dos signos.
-- Dos familias de ciclos: barrida del carro (5,2e5) y entrada a la pila, que es el avance del puente (1,3e7). La traslación del puente cuenta. El redler vuelve vacío.
+- Dos familias de ciclos: barrida del carro y entrada a la pila (avance del puente). Movimientos por barrida: D-38. La traslación del puente cuenta y el redler vuelve vacío (D-34). La cantidad de ciclos se calcula desde esas decisiones, mostrando la cuenta; la Rev. 8 usó 5,2e5 y 1,3e7: revisalos contra D-38.
+- Esfuerzos: solo los que reporta RISA en sus secciones y en las posiciones corridas (D-46, D-48). Sin reconstrucciones ni rueda móvil.
 - Contrapeso: 27,5 y 40 kN por separado; gobierna el peor.
 - Las posiciones "RUEDA ... – CENTRO ..." son posiciones extra para buscar el caso crítico; entran en el ciclo.
 - Acero F-24 = Fe 360 de la ISO; K3 en todo; 50×50 de 4,75 mm; cruce de diagonales soldado.
 - Alcance: barras del puente (grupos 1_). El carro va en su hilo y los nudos en el hilo de nudos.
 A resolver en la Rev. 9:
 1. Unificar con la fatiga Rev. 3 de la otra sesión (0,89 contra 0,93 en el riel HEB): encontrá por qué difieren.
-2. Traeme, con el texto de ISO 5049-1 §7 leído, la decisión de clase: C en todo, o barrida en B y entrada a la pila en C.
+2. Clase de fatiga (D-49): determinála con el funcionamiento real del equipo y el texto de ISO 5049-1 leído, mostrando la cuenta. No la supongas.
 3. Liberaciones: el reporte no las exporta. Los apoyos de la cinta son 2 fijos (M306 y M308) y 20 deslizantes; no supongas extremos rígidos ahí.
 4. Soldaduras a mitad de barra sobre el riel HEB (topes laterales cada 500 mm, rigidizadores, chapas de cierre): sacalas del STEP.
 5. Revisión independiente y handoff.
