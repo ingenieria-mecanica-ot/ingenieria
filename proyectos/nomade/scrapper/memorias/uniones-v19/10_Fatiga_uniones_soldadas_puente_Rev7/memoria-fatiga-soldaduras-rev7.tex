@@ -1,0 +1,796 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{2212}{\ensuremath{-}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}\DeclareUnicodeCharacter{2009}{\,}\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\usepackage[a4paper,margin=2.2cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs,tabularx,array}\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}\usepgfplotslibrary{groupplots}\usepackage{caption}\usepackage{float}\usepackage{enumitem}\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}\usepackage{titlesec}\usepackage{graphicx}\usepackage{needspace}
+\definecolor{acero}{HTML}{5B6670}\definecolor{rueda}{HTML}{3D7FC4}\definecolor{motor}{HTML}{D9772B}\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}\definecolor{ok}{HTML}{2C7A4B}\definecolor{bad}{HTML}{B0372B}\definecolor{warn}{HTML}{9A6200}\definecolor{grua}{HTML}{E2A400}
+\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Memoria de cálculo — Fatiga de las uniones soldadas — Rev. 7}\rhead{\small F. Allegri}\cfoot{\small \thepage}
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\kN}{\,\mathrm{kN}}\newcommand{\mm}{\,\mathrm{mm}}\newcommand{\m}{\,\mathrm{m}}\newcommand{\MPa}{\,\mathrm{MPa}}\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+ resorte/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=3pt},thick,union}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}\DeclareUnicodeCharacter{2033}{\ensuremath{''}}\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\usepackage{longtable}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\Uok}[1]{\textcolor{ok}{#1\,\%}}\newcommand{\Uwarn}[1]{\textcolor{warn}{#1\,\%}}\newcommand{\Ubad}[1]{\textcolor{bad}{#1\,\%}}
+\tikzset{blt/.style={circle,draw=bad,fill=bad!25,inner sep=0pt,minimum size=4.4mm},cota/.style={<->,>={Stealth[length=1.6mm]},very thin,acero}}
+\begin{document}
+\begin{titlepage}\centering
+\vspace*{0.4cm}{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries Memoria de cálculo}\\[6pt]
+{\LARGE Fatiga de las uniones soldadas del puente}\\[4pt]
+{\large ISO 5049-1 (tabla 18) y CIRSOC 301-2018 (Apéndice 3), soldadura por soldadura, STEP del 01/12/2026}\\[4pt]
+{\large Puente de la cinta de arena con carro de redler}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.35cm]
+\footnotesize
+\begin{tabular}{@{}p{6.0cm}cccl@{}}\toprule
+Familia de soldaduras (código) & Caso adoptado & $U$ clase C (ref.) & $U$ adoptado & \\\midrule
+Barra sobre barra o riel (T1, T2) & 348 / 347 \textbf{K3} & \textcolor{ok}{0,81} & \Uok{60}\hspace{-0.3em} & \cumple\\
+Rigidizador del riel R-AL (S1) & 333 K3 & \textcolor{ok}{0,59} & \Uok{44}\hspace{-0.3em} & \cumple\\
+Chapa de cierre R-ALA sobre el riel (C1) & 441 K4 (fabricada) & \textcolor{bad}{1,02} & \Uok{79}\hspace{-0.3em} & \cumple\\
+Cartela G8 sobre el riel (G1) & 442 K4 (fabricada) & \textcolor{bad}{1,13} & \Uok{85}\hspace{-0.3em} & \cumple\\
+Resto de las cartelas sobre barras (G1, G2) & 442 K4 & \textcolor{bad}{1,03} & \Uok{78}\hspace{-0.3em} & \cumple\\
+Tubos ranurados sobre cartelas (R1) & 443 K4 & \textcolor{ok}{0,85} & \Uok{57}\hspace{-0.3em} & \cumple\\
+Cordón ranurado de la unión central (R2) & 443 K4 & \textcolor{bad}{1,01} & \Uok{76}\hspace{-0.3em} & \cumple\\
+Tubo a tope sobre chapa extrema (E1) & 414 K4 & \textcolor{ok}{0,34} & \Uok{28}\hspace{-0.3em} & \cumple\\
+Base roscada sobre la testera (B1) & 444 K4 & \textcolor{ok}{0,24} & \Uok{18}\hspace{-0.3em} & \cumple\\
+Chapas de llave en solape (L1, L2) & 444 K4 / 344 K3 & \textcolor{ok}{0,32} & \Uok{21}\hspace{-0.3em} & \cumple\\
+Cartelas (Whitmore) y filetes longitudinales & 442 K4 / tablas 23–24 & \textcolor{warn}{0,95} & \Uok{64}\hspace{-0.3em} & \cumple\\
+\bottomrule\end{tabular}\\[2pt]
+{\scriptsize $U=|\sigma_{max}|/\sigma_D$, Fe 360, caso I sin $\nu$, peor contrapeso (27,5 o 40 kN). \emph{Adoptado}: el mayor entre la barrida del carro en clase B (tabla 20) y la entrada a la pila en clase C (tabla 21), §\ref{sec:clases}; válido hasta 150 locaciones. \emph{Clase C (ref.)}: todo el ciclo en clase C, criterio de la Rev.\,6, informado como referencia.}\\[0.3cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & ISO 5049-1:1994 cl.\ 7; CIRSOC 301-2018 Ap.\ 3; CIRSOC 304 §2.5–2.6\\
+Geometría & STEP \texttt{10.03 - Scrapper - Estructural} del 01/12/2026 (574 sólidos)\\
+Cargas & RISA-3D integrado, corridas del 30/11: 7 posiciones × 2 contrapesos, LC 8–17\\
+Criterio & Solo filetes (inspección visual); calidad especial donde se indica\\
+Elaboró & Federico Allegri\\
+Revisión & 7 — 1 de diciembre de 2026\\
+\end{tabular}\vfill
+\begin{minipage}{0.95\linewidth}\small
+\textbf{Resultado ISO 5049-1 (base del proyecto).} \textbf{Verifican todas las soldaduras}, también G8 y R-ALA tal como están fabricadas (máximo 0,85, riel en el extremo de G8). Los ciclos se separan según la cantidad de veces que se repiten (§7.2.1): la barrida del carro ($5{,}2\times10^5$ en 130 locaciones) es de clase B y la entrada a la pila ($1{,}3\times10^7$) es de clase C (\S\ref{sec:clases}). Límite: 150 locaciones. Curvas de las tablas 20, 21, 23 y 24 leídas del escaneo de la norma, con cada punto verificado marcado (\S\ref{sec:curvas}). Calidad especial donde indica \S\ref{sec:especial}.
+
+\textbf{Resultado CIRSOC 301-2018, Ap.\,3.} Tensión de servicio máxima 85 MPa $<0{,}66F_y$. Con la operación del redler (HTML de secuencias Nómade: 48\,700 t por locación, 25 carriles, frente de 1 m) y la vida de proyecto (10 años × 13 locaciones), el daño acumulado de Miner máximo es \textbf{0,49} (riel en el pie de los montantes): \textbf{verifica} (\S\ref{sec:op}).
+\end{minipage}
+\end{titlepage}
+\tableofcontents\newpage
+
+%=====================================================================
+\section{Registro de cambios}\label{sec:rev}
+\begin{table}[H]\centering\small\caption{Historia de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Rev. & Cambios\\\midrule
+0 (20/11) & Verificación de barras con K4 por grupo.\\
+1 (22/11) & Ciclo por punto físico; tubos de 4,75 mm del carro.\\
+2 (25/11) & Curva de compresión de la tabla 21; criterio B (solo el paso del redler); los nudos con chapas pasan a la memoria de nudos.\\
+\textbf{7 (1/12)} & \textbf{(1) Clases de la ISO por tipo de ciclo} (§7.2.1; \S\ref{sec:clases}): la barrida del carro ($5{,}2\times10^5$ ciclos en 130 locaciones) se verifica en clase B con la tabla 20; la entrada a la pila ($1{,}3\times10^7$ ciclos chicos), en clase C con la tabla 21 y su propio $\kappa$. Con eso verifican G8 y R-ALA fabricados (0,85 y 0,79): el plan de inspección pasa a ser recomendado. Límite de validez: 150 locaciones.
+\textbf{(2) Corrección de las curvas:} se volvieron a leer las tablas 20, 21, 23 y 24 del escaneo de la norma a 300 dpi, con ajuste de la grilla por mínimos cuadrados ($\pm1$ MPa; \S\ref{sec:curvas}). Las de la Rev.\,2 a 6 tenían errores de hasta 3 a 10\,\%: del lado inseguro en K4 tracción ($-3$ a $-10$\,\%) y del lado seguro en compresión. Por eso, con el criterio anterior (todo en clase C), el cordón ranurado R2 pasa de 0,98 a 1,01 y G5/G9 sobre el cordón de 0,99 a 1,03; G8 baja de 1,23 a 1,13 y R-ALA de 1,07 a 1,02.
+\textbf{(3)} Figuras de las tablas de la norma con la curva leída y cada punto verificado.\\
+\textbf{6 (1/12)} & \textbf{G8 y R-ALA quedan como están fabricados} (no se pueden modificar): se verifican sin chaflán; no cumplen la ISO (1,23 y 1,07) y se aceptan por el CIRSOC 301 con la vida real (daño $\le0{,}40$) y un plan de inspección (\S\ref{sec:cambios}).\\
+\textbf{5 (1/12)} & \textbf{Operación y vida} (\S\ref{sec:op}): ciclos por locación a partir del programa de vaciado del Rascador ST (HTML Nómade), 10 años × 13 locaciones, frente de pila de 1 m (ángulo de reposo 42°); daño de Miner con el CIRSOC 301. \textbf{Cartela G8: se vuelve al chaflán recto 40 × 40} (ISO 342): con la operación real el radio (categoría D) no hace falta. Se explica por qué terminar el cordón antes del extremo no mejora el detalle. Figuras de antes y después.\\
+\textbf{4 (1/12)} & \textbf{Verificación con el CIRSOC 301-2018, Apéndice 3} (\S\ref{sec:cirsoc}), con rango de servicio, categorías de la Tabla 3.1 y ciclos admisibles. Cartela G8: el cambio pasa de chaflán a \textbf{radio de 60 mm} en el extremo libre, que cumple a la vez el ítem 342 de la ISO y el 7.2 (categoría D) del CIRSOC; se explica por qué (\S\ref{sec:g8}). Recortes de 14 mm a 45° de las cartelas: confirmados como huelgo para el cordón entre perfiles, sin soldar; el resto de los perímetros, soldado completo. Filete de 4,5 mm en tubos 50×50. Chapas abulonadas en F-36 (confirmado).\\
+\textbf{3 (1/12)} & \textbf{Clasificación soldadura por soldadura sobre el STEP del 01/12.}
+(1) Se relevan con el STEP las 1\,278 superficies de contacto: tipo de unión, largo de solape, ángulo del extremo de cada chapa (\S\ref{sec:step}).
+(2) Se adopta el ítem exacto de la tabla 18 a cada lado de cada soldadura (\S\ref{sec:catalogo}).
+(3) Cargas de las corridas del 30/11 (7 posiciones × 2 contrapesos), las mismas de la memoria de uniones abulonadas Rev.\,4; la Rev.\,2 usaba la corrida del 25/11.
+(4) En el riel y en el cordón la tensión se interpola en el pie de cada soldadura (\S\ref{sec:pie}); la Rev.\,2 usaba la del nudo.
+(5) \textbf{Corrección:} la Rev.\,2 (detalle D5) daba K3 para el cordón ranurado con el ítem 343, que exige soldadura de bisel doble continuo. Con solo filetes (criterio del proyecto: inspección visual) el caso es 443, \textbf{K4}, sin alternativa K3. Lo mismo vale para los tubos ranurados sobre cartelas (R1), que la Rev.\,2 trataba como 448/348.
+(6) \textbf{Corrección:} la Rev.\,2 (D9) suponía que las cartelas podían ir a K3 con calidad especial. El ítem 342 exige además las esquinas cortadas; en el STEP todas las cartelas terminan a 90° sobre la barra, así que hoy son 442 (K4).
+(7) \textbf{Corrección:} el cordón de la unión central se verificaba con la tensión del nudo N524 de RISA (1,08 con K4). Ese nudo está en el centro de la llave, entre los extremos de los dos cordones: en el STEP los cordones terminan en $z=\pm79$ y las ranuras en $z=\pm379$. Con la tensión en esos puntos da 0,98 con K4 (\S\ref{sec:R2}).
+(8) Las cartelas se verifican con la geometría del STEP (¼″, solape real de 50 a 99 mm, ancho de la chapa en el extremo del tubo); la memoria de nudos Rev.\,3 usaba los modelos de IDEA del nudo 2, con otro solape (1,08 con K4 en GUSS3; ahora G8 da 0,90).
+(9) Nuevos: chapas de cierre del riel R-ALA, rigidizadores R-AL, nervios N1, chapas G6 y G7, BSR, y la soldadura de las bases roscadas sobre la testera (B1).\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Objeto y alcance}
+Asignar a cada soldadura portante del puente su caso constructivo de la tabla 18 de la ISO 5049-1 —con el ítem exacto, a cada lado de la soldadura y en la dirección de la tensión— y verificarla a fatiga con la tensión de ese punto. Dejar especificado dónde la calidad especial es obligatoria y qué cambios de geometría hacen falta.
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Incluye:} todas las uniones soldadas del STEP estructural del 01/12 (reticulado, riel, cordones, cartelas, chapas de cierre y rigidizadores del riel, bases BLT, BS y BSR, unión central).
+\item \textbf{No incluye} (no están en el STEP): el carro del redler, los apoyos de la cinta (salientes de RISA M609–M653) y la unión cinta–puente, que siguen en la memoria de fatiga Rev.\,2 (\S\ref{sec:fuera}); la barra de rodadura sobre el riel, que no figura en el STEP.
+\item Bulones pretensados: no requieren verificación a fatiga (ISO 5049-1 §7.3).
+\end{itemize}
+
+%=====================================================================
+\section{Qué pide la norma}\label{sec:norma}
+\subsection{Cláusula 7}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{§7.1:} se verifica con las cargas del caso I (cargas principales, sin mayorar) cuando cambian más de $2\times10^4$ veces en la vida. Abajo de $2\times10^4$ ciclos no hace falta verificar.
+\item \textbf{§7.2.1:} la clase depende de la cantidad de ciclos que ve cada elemento: \textbf{A} entre $2\times10^4$ y $2\times10^5$; \textbf{B} entre $2\times10^5$ y $6\times10^5$ (nota 1: ``la mayoría de los elementos sometidos a fatiga''); \textbf{C} más de $6\times10^5$. Tablas 19, 20 y 21 respectivamente (22, 23 y 24 para corte). Cómo se aplica en este puente: \S\ref{sec:clases}.
+\item \textbf{§7.2.3:} se supone que la tensión máxima se alcanza casi siempre en los ciclos de la vida del aparato (espectro sin descuento por cargas parciales).
+\item \textbf{§7.2.2:} $\kappa=\sigma_{min}/\sigma_{max}$, con $\sigma_{max}$ la de mayor valor absoluto.
+\item \textbf{§7.2.4 y tabla 18:} el caso constructivo (W0 a K4) depende del detalle, de la dirección de la tensión y de la calidad de la soldadura.
+\item \textbf{Tablas 20/21} (clases B/C, tracción y compresión) para el metal base en el pie de la soldadura; \textbf{tablas 23/24} (corte, ``for the weld joints'') para la garganta de los filetes. Verificación: $|\sigma_{max}|\le\sigma_D(\kappa)$.
+\item \textbf{§7.3:} los bulones de alta resistencia pretensados según §6.3 no se verifican a fatiga.
+\end{enumerate}
+
+\subsection{Calidad de la soldadura con solo filetes}
+La tabla 9 define dos calidades. Para filetes, la calidad especial pide bordes sin entallas, amolados si hace falta: es verificable a ojo, así que es compatible con la restricción del proyecto (solo inspección visual). En cambio, los ítems K3 que exigen bisel doble continuo (``double bevel continuous weld'', por ejemplo el 343) o soldadura a tope con ensayo del 100\,\% \textbf{no se pueden usar}: esos detalles quedan en K4.
+
+\subsection{Clase de cada ciclo: barrida del carro y entrada a la pila}\label{sec:clases}
+En este puente hay dos familias de ciclos, con amplitudes y cantidades muy distintas (operación en \S\ref{sec:op}):
+\begin{table}[H]\centering\small\caption{Tipos de ciclo y clase de la ISO 5049-1 §7.2.1 (130 locaciones).}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}Xrcc@{}}\toprule
+Ciclo & Qué lo produce & Ciclos en la vida & Clase & Tabla\\\midrule
+A: barrida del carro & el carro recorre el puente de punta a punta; cada punto pasa de la tensión mínima a la máxima. Se cuenta cada barrida como un ciclo completo (en rigor hace falta ida y vuelta) & $130\cdot3\,983=5{,}18\times10^5$ & B & 20 (23)\\
+P: entrada a la pila & excavación con el carro quieto: aparecen y desaparecen el empuje de la paleta y las inercias & $130\cdot99\,600=1{,}29\times10^7$ & C & 21 (24)\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{Cómo se verifica.} Cada familia con su clase y con su propio $\kappa$, y las dos con la misma tensión máxima:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{A (clase B):} $\sigma_{max}$ y $\kappa=\sigma_{min}/\sigma_{max}$ del ciclo completo (todas las posiciones y combinaciones), es decir, el mismo ciclo que en la Rev.\,6.
+\item \textbf{P (clase C):} $\sigma_{max}$ igual a la del ciclo completo (del lado seguro: se supone que la entrada ocurre con el carro en la posición más desfavorable) y $\kappa_P=1-\Delta\sigma_P/|\sigma_{max}|$, con $\Delta\sigma_P$ el rango con el carro quieto (el mayor de las 7 posiciones).
+\item $U=\max(U_A,\,U_P)$. Se informa además, como referencia, $U$ con el ciclo completo en clase C (criterio de las revisiones anteriores).
+\end{itemize}
+\textbf{Por qué es correcto y qué tiene de interpretación.} La clase se define por la cantidad de ciclos que ve el elemento (§7.2.1), y la tabla da el admisible para que la tensión máxima de ese ciclo se repita ese número de veces (§7.2.3). Ponerle a la barrida, que se repite $5{,}2\times10^5$ veces, el admisible de $1{,}3\times10^7$ repeticiones mezcla las dos familias: le asigna a la grande la cantidad de la chica. La norma no trae una regla explícita para combinar familias; por eso este criterio queda escrito como interpretación del proyecto y \textbf{debe aprobarlo el responsable del proyecto}. Del lado seguro: cada barrida se cuenta como un ciclo completo; las dos familias se verifican con la tensión máxima total; la combinación de las dos (daño acumulado) se controla aparte con el CIRSOC 301 y la regla de Miner (\S\ref{sec:op}), que da como máximo 0,49.
+
+\textbf{Límite de validez.} La clase B llega a $6\times10^5$ ciclos: $6\times10^5/3\,983=150$ locaciones (con el conteo del lado seguro). Si la vida de proyecto supera las 150 locaciones, o el frente de pila es menor que 1 m (más barridas por locación), la barrida pasa a clase C y vuelve a regir el criterio de referencia, con el que cinco detalles superan 1 (\S\ref{sec:cambios}).
+
+\subsection{Ítems de la tabla 18 usados}
+\begin{table}[H]\centering\footnotesize\caption{Ítems de la tabla 18 que se usan (ISO 5049-1:1994, páginas impresas 21–33, PDF 25–37). Descripción resumida; ``esp.'' = calidad especial.}\label{tab:items}
+\begin{tabularx}{\linewidth}{@{}clX>{\raggedright\arraybackslash}p{3.6cm}@{}}\toprule
+Ítem & Caso & Detalle (resumen del texto de la norma) & Aplicación en el puente\\\midrule
+333 & K3 & Alas y almas unidas con doble filete continuo a un rigidizador transversal (calidad normal); vale para la zona del filete & S1: riel con rigidizadores R-AL\\
+233 & K2 & Ídem con filete de calidad especial y esquinas cortadas & (no se adopta)\\
+341 & K3 & Elemento continuo con piezas paralelas a la tensión soldadas \emph{en sus bordes} con filete esp.; las piezas terminan en chaflán y los extremos de los cordones se amolan & C1: chapa de cierre R-ALA en los bordes de las alas del riel, \textbf{con chaflán}\\
+342 & K3 & Elemento continuo con piezas paralelas a la tensión que terminan con \emph{las esquinas cortadas} (figura: $\le60^\circ$); extremos del cordón en la zona $10e$ con filete esp. & G1: cartela sobre la cara de una barra, \textbf{con esquina cortada}\\
+343 & K3 & Chapa con esquinas cortadas que atraviesa el elemento continuo; extremos con \emph{bisel doble continuo} esp. en $10e$ & No aplicable (no es filete)\\
+344 & K3 & Elemento continuo con una platabanda soldada, $e_1\le1{,}5\,e_2$; extremo del cordón con filete esp. & L2: horquilla H/HS sobre columna\\
+347 & K3 & Elemento continuo con piezas armadas soldadas con filete esp. & T1: riel, cordón, Pratt con barras soldadas encima\\
+348 & K3 & Barras tubulares unidas con filete esp. & T1, T2: extremo de la barra que se suelda\\
+414 & K4 & Bridas y tubos unidos con dos filetes o con soldadura HV & E1: tubo a tope sobre chapa extrema\\
+441 & K4 & Elemento continuo con piezas paralelas a la tensión soldadas en sus bordes, que terminan en ángulo recto & C1 sin chaflán\\
+442 & K4 & Elemento continuo con rigidizadores que terminan en ángulo recto, soldados con filete paralelo a la tensión & G1 sin esquina cortada; cartela con el extremo del tubo encima\\
+443 & K4 & Elemento continuo atravesado por una chapa que termina en ángulo recto, con filete (aun de calidad esp.) & R1, R2: tubos ranurados\\
+444 & K4 & Elemento continuo con una chapa plana soldada con filete & L1: chapa de llave E/ES de ½″ sobre columna\\
+447 & K4 & Elemento continuo con piezas armadas soldadas con filete & T1 con calidad normal\\
+448 & K4 & Barras tubulares unidas con filete & T1, T2 con calidad normal\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Cómo se elige el ítem.} Para cada soldadura se mira cada pieza que lleva tensión cíclica: la tensión que se usa es la de esa pieza, en el pie de la soldadura, en la dirección de la pieza. Por ejemplo, una cartela soldada por su canto sobre el riel genera el detalle 442/342 en el \emph{riel} (la tensión del riel corre paralela al cordón y la cartela termina sobre el ala). La misma cartela, en el extremo del tubo que tiene encima, es el elemento continuo de otro detalle 442/342, con la tensión de la cartela (\S\ref{sec:whit}). Así cada soldadura puede tener dos o tres verificaciones.
+
+%=====================================================================
+\section{Datos y método}
+\subsection{Cargas y tensiones}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item RISA-3D, modelo integrado, corridas del 30/11: posiciones IZQ, IZC, CEN, DEC, DER, RDI y RID del redler, contrapeso de 27,5 y de 40 kN; caso I, LC 8 a 17. Las combinaciones llevan $\nu_I=1{,}5$: las tensiones se dividen por 1,5 (la ISO trabaja con tensiones admisibles).
+\item Tensión normal nominal en las cuatro esquinas de la sección: $\sigma=\frac{1}{1{,}5}\left(-\frac{N}{A}\pm\frac{M_{yy}}{S_y}\pm\frac{M_{zz}}{S_z}\right)$, tracción positiva. Ciclo de cada esquina: máximo y mínimo entre las 70 combinaciones (7 posiciones × 10 LC) de un mismo contrapeso; se informa la esquina y el contrapeso más desfavorables.
+\item Secciones: tubos con radio exterior $2t$ (50×50×4,75: $A=802$; 80×80×6,35: $A=1\,779$; 120×120×6,35: $A=2\,804\mm^2$, $S=98\,650\mm^3$); HEB 120 de catálogo ($A=3\,400\mm^2$, $S=144\,000$ / $52\,900\mm^3$), igual que la Rev.\,2.
+\end{itemize}
+
+\subsection{Correspondencia RISA–STEP}
+En RISA el eje $X$ es el largo del puente; en el STEP, el eje $z$. Los nudos del STEP están en $z=\pm(119+2050\,n)$ y los de RISA en $X=\pm(63+2050\,n)$: la junta central del STEP es 112 mm más ancha. Se usa $z=X-56\,\mathrm{sign}(X)$ fuera de la junta y $z=X\cdot119/63$ dentro de ella; $y=Y-1225$; $x=Z$. Cada soldadura del STEP se asocia con el extremo de barra de RISA del mismo tipo más cercano (a menos de 450 mm).
+
+\subsection{Tensión en el pie de la soldadura (riel y cordón)}\label{sec:pie}
+En el riel y en el cordón, que son continuos, la soldadura no está necesariamente en el nudo: las cartelas G8 terminan a 176 mm de él, las chapas R-ALA a 150 y 250 mm, los montantes intermedios a mitad de vano. RISA da los esfuerzos en 5 estaciones por barra (cada 512 mm); entre estaciones se interpolan linealmente los esfuerzos de cada combinación y se arma el ciclo en la posición exacta de cada extremo del cordón de soldadura, medida en el STEP. Se toma el extremo más desfavorable.
+
+\subsection{Cartelas en el extremo del tubo}\label{sec:whit}
+Tensión nominal de la cartela en el extremo del tubo ranurado: $\sigma=N/(b_w\,t)$, con el ancho de Whitmore $b_w=b+2L\tan30^\circ$ limitado al ancho de la chapa en esa sección. $L$ es el solape medido en el STEP (intersección del contorno de la chapa con la huella del tubo); $N$, la axial del tubo. El detalle es 442 (las paredes del tubo terminan en ángulo recto sobre la cartela). Para la entrada a la pila, $\kappa_P$ sale de la fracción del axial que cambia con el carro quieto, en el extremo de la barra de RISA (media de las cuatro esquinas, que es $N/A$).
+
+\subsection{Garganta de los filetes longitudinales}
+$\tau=N/(4\,a\,L)$ con $a=0{,}707\,w$; curva de corte en soldaduras de las tablas 23 (clase B) y 24 (clase C), leídas en \S\ref{sec:curvas}. $w$ = 6 mm en tubos 80×80×6,35 y 4,5 mm en 50×50×4,75 (confirmados el 01/12; el STEP no modela las soldaduras).
+
+\section{Curvas de la norma: lectura y puntos verificados}\label{sec:curvas}
+\subsection{Cómo se leyeron}
+La ISO 5049-1 da las resistencias admisibles solo como gráficos (tablas 19 a 24), sin fórmula. El F-24 ($R_{p0,2}=235$ MPa) corresponde a las curvas ``Fe 360'' (tabla 5 de la norma: Fe 360, 235 MPa hasta 16 mm). Procedimiento, con el PDF del proyecto (\texttt{ISO 5049-1.pdf}, páginas 39, 40, 42 y 43 del archivo; 35, 36, 38 y 39 impresas):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item Escaneo a 300 dpi (2,6 píxeles por MPa en las tablas 20/21; 3,0 en las 23/24).
+\item Detección automática de la grilla: verticales cada 0,2 de $\kappa$ y horizontales cada 20 MPa, en cada panel por separado.
+\item Ajuste por mínimos cuadrados de un mapa afín píxel $\leftrightarrow(\kappa,\sigma)$ con todas las intersecciones. Corrige la rotación del escaneo (0,5°, que sin corregir son hasta 3 MPa de error). Residuo máximo: 2,9 píxeles, es decir \textbf{$\pm1$ MPa}.
+\item Cada curva se sigue por continuidad, cada 0,01 de $\kappa$, sobre la recta de $\kappa$ constante. Se toman los trazos gruesos (las curvas tienen 2,0–2,7 MPa de espesor; la grilla, 0,7–1,2) y el valor es el centro del trazo. Donde la curva pasa por debajo de un rótulo (``50'', ``K4'') se interpola.
+\item Control visual: la curva leída se dibuja sobre el escaneo (puntos naranjas K4, azules K3, verdes soldadura) en las figuras de esta sección.
+\end{enumerate}
+
+\begin{table}[H]\centering\small\caption{$\sigma_D$ y $\tau_D$ [MPa], Fe 360, leídos de las tablas 20, 21, 23 y 24. Entre columnas se interpola con la lectura cada 0,01. Compresión en valor absoluto. Topes: 160 MPa ($\sigma$) y 113 MPa ($\tau$), que la norma da como valores.}\label{tab:curvas}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}cl*{11}{r}@{}}\toprule
+Clase & Curva, $\kappa$ & $-1$ & $-0{,}8$ & $-0{,}6$ & $-0{,}4$ & $-0{,}2$ & 0 & 0,2 & 0,4 & 0,6 & 0,8 & 1\\\midrule
+C & K4 tracción & 24,3 & 26,4 & 29,0 & 32,2 & 37,9 & 44,8 & 54,6 & 72,2 & 98,0 & 140,3 & 160\\
+C & K3 tracción & 41,5 & 46,1 & 51,2 & 57,7 & 65,2 & 76,4 & 88,2 & 105,2 & 131,4 & 160 & 160\\
+C & K4 compresión & 29,0 & 30,3 & 32,7 & 37,0 & 43,4 & 53,6 & 66,8 & 86,2 & 113,1 & 160 & 160\\
+C & K3 compresión & 45,3 & 51,3 & 58,7 & 66,4 & 76,5 & 89,6 & 106,5 & 127,3 & 160 & 160 & 160\\
+C & Soldadura, corte $\tau_D$ & 59,2 & 63,5 & 68,2 & 75,5 & 84,8 & 96,6 & 109,6 & 113 & 113 & 113 & 113\\
+\midrule
+B & K4 tracción & 40,8 & 42,7 & 45,6 & 50,0 & 56,1 & 64,1 & 77,7 & 95,0 & 120,4 & 160 & 160\\
+B & K3 tracción & 63,4 & 69,6 & 77,3 & 85,9 & 96,0 & 108,3 & 122,3 & 140,8 & 160 & 160 & 160\\
+B & K4 compresión & 38,7 & 42,7 & 48,5 & 55,7 & 64,6 & 74,8 & 90,1 & 107,9 & 136,3 & 160 & 160\\
+B & K3 compresión & 63,2 & 70,7 & 80,6 & 92,7 & 107,2 & 122,0 & 142,9 & 160 & 160 & 160 & 160\\
+B & Soldadura, corte $\tau_D$ & 84,7 & 89,6 & 98,7 & 110,2 & 113 & 113 & 113 & 113 & 113 & 113 & 113\\
+\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Corrección respecto de la Rev.\,6.} Las curvas de las revisiones 2 a 6 (lectura de la Rev.\,2, ``$\pm3$ MPa en tracción, $\pm5$ en compresión'') tenían errores mayores que los declarados:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{K4 en tracción, del lado inseguro:} entre $-3$ y $-10$\,\% (por ejemplo, en $\kappa=0{,}4$ la Rev.\,6 usaba 74,7 y la tabla da 72,2 MPa). Por eso suben los $U$ de los detalles traccionados con el criterio de referencia: el cordón ranurado R2 pasa de 0,98 a 1,01 y G5/G9 sobre el cordón, de 0,99 a 1,03.
+\item K3 en tracción: entre $-1$ y $-5$\,\%. Corte en soldaduras: entre $-4$ y $+2$\,\%.
+\item \textbf{Compresión, del lado seguro} en la zona usada ($\kappa$ entre 0 y 0,5): K4 hasta $+9$\,\%, K3 hasta $+14$\,\%. Por eso bajan G8 (de 1,23 a 1,13) y R-ALA (de 1,07 a 1,02) con el mismo criterio.
+\end{itemize}
+Todos los resultados de esta revisión usan las curvas nuevas.
+
+\subsection{Puntos verificados sobre las curvas}
+En cada figura: la cruz negra es la tensión máxima del detalle ($|\sigma_{max}|$ en su $\kappa$); el círculo, el admisible de su curva en ese $\kappa$; la línea une los dos. \textbf{Verifica si la cruz queda entre el eje y el círculo} (más cerca del eje que la curva). Naranja: K4; azul: K3. Se dibujan todos los detalles de \S\ref{sec:res} con $U\ge0{,}5$; los numerados son los críticos, con sus valores al pie.
+
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/B_T.png}
+\caption{Barrida del carro, \textbf{clase B}, tracción (ISO 5049-1, tabla 20, Fe 360). Los cordones en los extremos de G5, G9 y G8 y el cordón ranurado R2 quedan entre 0,71 y 0,89.}\label{fig:BT}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/B_C.png}
+\caption{Barrida del carro, \textbf{clase B}, compresión (tabla 20). Riel en los extremos de G8 (0,85) y de R-ALA L300 (0,79) y L500 (0,76): verifican con la geometría fabricada.}\label{fig:BC}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/C_T.png}
+\caption{Entrada a la pila, \textbf{clase C}, tracción (tabla 21). Ciclos chicos montados sobre la tensión máxima: $\kappa_P$ entre 0,75 y 0,95.}\label{fig:CT}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/C_C.png}
+\caption{Entrada a la pila, \textbf{clase C}, compresión (tabla 21).}\label{fig:CC}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/Cref_T.png}
+\caption{Referencia: ciclo completo en clase C (criterio de la Rev.\,6, con las curvas corregidas), tracción. Solo los detalles con $U\ge0{,}95$. Rigen si la vida supera 150 locaciones.}\label{fig:CrT}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.93\linewidth]{fig7/Cref_C.png}
+\caption{Referencia: ciclo completo en clase C, compresión. G8 (1,13) y R-ALA L300 (1,02) superan 1 con este criterio.}\label{fig:CrC}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{fig7/W_B.png}
+\caption{Garganta de los filetes longitudinales de los tubos sobre las cartelas, barrida en \textbf{clase B} (tabla 23, curva ``for the weld joints'', Fe 360 = 113 MPa).}\label{fig:WB}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{fig7/W_C.png}
+\caption{Ídem, entrada a la pila en \textbf{clase C} (tabla 24).}\label{fig:WC}\end{figure}
+
+%=====================================================================
+\section{Relevamiento del STEP del 01/12}\label{sec:step}
+\subsection{Procedimiento}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item Importación de los 574 sólidos (gmsh/OpenCASCADE) y mallado de sus superficies.
+\item Búsqueda de pares de sólidos a menos de 3 mm: 1\,278 contactos en 162 combinaciones de piezas.
+\item Para cada combinación: tipo de contacto (extremo de tubo contra cara, canto de chapa contra cara, chapa dentro de la ranura de un tubo, chapa contra chapa), largo, posición, y ángulo del contorno de la chapa en cada extremo del cordón.
+\item Espesores de chapa: de la caja exacta de cada sólido (todas las cartelas G1–G9, R-ALA, R-AL, H, HI y HS: ¼″ = 6,35 mm; N1, E, EI, ES y chapas BLT/BS/BSR: ½″ = 12,7 mm).
+\item Se descartan como soldadura: las uniones abulonadas (bases contra la testera, empalme E1, llaves E–H, EI–HI y ES–HS), el contacto a tope de los rieles en E1 y los contactos de esquina con huelgo de 0,6 a 2,9 mm y menos de 10 puntos (\S\ref{sec:nosold}).
+\end{enumerate}
+
+\subsection{Respuestas de geometría}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Extremo de los tubos ranurados.} Corte recto (a 90°), sin rebaje. Solape medido sobre la cartela: Pratt sobre G8 y G9, 80 mm; cruces 50×50 sobre G1–G5, 33 a 64 mm; cruces verticales 80×80 sobre G7 y BS-G2, 80–82 mm; refuerzo sobre G6, 99 mm y sobre BSR-G1, 63 mm; Pratt BCT sobre BLT-G2, 16 y 93 mm (corte oblicuo).
+\item \textbf{Barras que se cruzan.} Una barra sigue entera y la otra se corta en dos mitades soldadas a su costado: cruces de base, techo y verticales; Pratt BC sobre BL; montantes sobre la Pratt.
+\item \textbf{Extremos de las cartelas sobre la barra.} En la esquina interior (contra la barra vecina) tienen un recorte de 14 mm a 45°: es el huelgo para el cordón entre perfiles o entre perfil y ala, y \textbf{no se suelda} (confirmado el 01/12). Todo el resto del perímetro de cada pieza se suelda completo. \textbf{El extremo libre termina a 90° en todas} (G1, G3, G4, G5, G6, G7, G8, G9, N1, BS-G1, BLT-G1), salvo G2, cuyos cantos sobre las columnas centrales siguen en chaflán de unos 30°. Ver figuras \ref{fig:p1}–\ref{fig:g8}.
+\item \textbf{Chapas de cierre del riel R-ALA} (L100, L300 y L500, ¼″ × 94 mm): ubicadas en el plano de las puntas de las alas del HEB, del lado interior, centradas en los nudos; soldadas a los bordes de las alas; extremos rectos.
+\item \textbf{Rigidizadores R-AL} (¼″, 94 × 56 mm): transversales al riel, entre almas y alas, con las esquinas recortadas 8 mm a 45°.
+\end{enumerate}
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{p1.png}
+\caption{Cartelas en su plano (naranja), con las piezas vecinas (STEP del 01/12). De izquierda a derecha: G8 (Pratt sobre el riel o el cordón), G5 (cruces horizontales), G3 (cruces verticales sobre el cordón), G4 (ídem sobre el riel). Ejes en mm desde el centro de la chapa.}\label{fig:p1}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{p2.png}
+\caption{G1 y G2 (columnas centrales), G7 (columna de la testera), G6 (refuerzo).}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{p3.png}
+\caption{G9, nervio N1 de la BS, chapas de cierre R-ALA L300 y L500 (sobre el riel, en gris) y rigidizador R-AL.}\end{figure}
+
+\subsection{Cartela G8 sobre el riel}\label{sec:g8}
+\textbf{Dónde está el problema.} El detalle que la norma castiga es el \emph{fin} de una pieza soldada a lo largo de una barra que trabaja en la dirección del cordón. Ahí la rigidez cambia de golpe y el flujo de tensión del ala se concentra en el pie del último cordón. El recorte de 14 mm a 45° de la otra punta no interviene: está contra el montante y no se suelda.
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item ISO 5049-1, tabla 18: pieza que termina en ángulo recto, 442 (K4); pieza que termina con las esquinas cortadas (figura: $\le60^\circ$; extremo del cordón en $10e$ con calidad especial), 342 (K3). El ítem 346 (cordones ``entre muescas'') clasifica solo el tramo entre extremos, no los extremos.
+\item CIRSOC 301-2018, Tabla 3.1, ítem 7.2: la fisura se inicia ``en la terminación de la soldadura extendida dentro del metal base''; categoría E si $R\le50$ mm.
+\item CIRSOC 301, J.2.2(b)(2): con cargas cíclicas los filetes se retornan alrededor de la esquina, al menos 2 veces el cateto.
+\end{itemize}
+\textbf{Por qué no sirve cortar el cordón antes del extremo.} El pie crítico pasa al fin del cordón, la pieza sigue terminando de golpe (sigue siendo 442 y E) y queda una rendija sin soldar entre la cartela y el ala, que acumula humedad y actúa como entalla. Además contradice el criterio del proyecto (todo el perímetro soldado). La esquina cortada 40 × 40 a 45° habría llevado el detalle a ISO 342 (K3), pero las chapas ya están cortadas y no se modifican: el detalle queda como 442 (K4), que verifica con las clases por tipo de ciclo (0,85; \S\ref{sec:clases} y \S\ref{sec:cambios}).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.026cm,y=-0.026cm]
+\foreach \dx/\tit in {0/{Fabricada (STEP 01-12)}, 270/{Alternativa no aplicada}}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[acero!25] (-60,-12) rectangle (230,0); \draw[acero] (-60,0)--(230,0);
+\fill[acero!40] (-60,0) rectangle (-10,200);
+\fill[rueda!20,rotate around={45:(150,110)}] (90,80) rectangle (250,150);
+\node[font=\small\bfseries] at (85,-70) {\tit};
+\end{scope}}
+\filldraw[fill=grua!35,draw=black,thick] (0,0)--(176.4,0)--(176.4,72.1)--(107.3,144.5)--(-10,144.5)--(-10,10)--cycle;
+\draw[motor,line width=1.6pt] (0,0)--(176.4,0)--(176.4,12) (-10,10)--(-10,144.5);
+\draw[bad,thick] (176.4,0) circle (7);
+\node[font=\scriptsize,bad,anchor=north] at (150,165) {90°: ISO 442 K4};
+\node[font=\scriptsize] at (60,70) {G8 ¼″};
+\begin{scope}[shift={(270,0)}]
+\filldraw[fill=grua!35,draw=black,thick] (0,0)--(136.4,0)--(176.4,40)--(176.4,72.1)--(107.3,144.5)--(-10,144.5)--(-10,10)--cycle;
+\draw[dashed,acero] (136.4,0)--(176.4,0)--(176.4,40);
+\draw[motor,line width=1.6pt] (0,0)--(136.4,0)--(176.4,40) (-10,10)--(-10,144.5);
+\draw[ok,thick] (136.4,0) circle (7);
+\draw[dim] (136.4,-22)--(176.4,-22) node[midway,above,font=\scriptsize]{40};
+\draw[dim] (192,0)--(192,40) node[midway,right,font=\scriptsize]{40};
+\node[font=\scriptsize,ok,anchor=north] at (150,165) {45°: ISO 342 K3};
+\node[font=\scriptsize] at (60,70) {G8 ¼″};
+\end{scope}
+\draw[dim] (0,-35)--(176.4,-35) node[midway,above,font=\scriptsize]{176};
+
+\end{tikzpicture}
+\caption{Cartela G8 en su plano, colgada debajo del ala inferior del riel (gris, arriba) y contra el montante (gris, izquierda), cotas en mm desde los bordes de la chapa (STEP). En naranja, los cordones; el círculo marca el pie crítico. El recorte de 14 × 45° (esquina entre el ala y el montante) no se suelda. Izquierda: como está fabricada, extremo a 90° (es la que se usa). Derecha: alternativa con chaflán 40 × 40 a 45°, no aplicada porque las chapas ya están cortadas.}\label{fig:g8}
+\end{figure}
+
+\subsection{Chapa de cierre R-ALA}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.024cm,y=0.024cm]
+\foreach \yy/\tit in {170/{Fabricada (STEP 01-12)}, 0/{Alternativa no aplicada}}{
+\begin{scope}[shift={(0,\yy)}]
+\fill[acero!40] (0,0) rectangle (560,11) (0,109) rectangle (560,120); \fill[acero!15] (0,11) rectangle (560,109);
+\node[font=\small\bfseries,anchor=west] at (0,135) {\tit};
+\end{scope}}
+\filldraw[fill=grua!45,draw=black] (30,183) rectangle (530,277);
+\draw[motor,line width=1.6pt] (30,183)--(530,183) (30,277)--(530,277);
+\foreach \x/\y in {30/183,530/183,30/277,530/277}{\draw[bad,thick] (\x,\y) circle (7);}
+\node[font=\scriptsize] at (280,230) {R-ALA L500, ¼″ × 94 · extremos rectos: ISO 441 K4};
+\filldraw[fill=grua!45,draw=black] (70,13)--(490,13)--(530,53)--(530,67)--(490,107)--(70,107)--(30,67)--(30,53)--cycle;
+\draw[dashed,acero] (30,13) rectangle (530,107);
+\draw[motor,line width=1.6pt] (70,13)--(490,13)--(530,53) (530,67)--(490,107)--(70,107)--(30,67) (30,53)--(70,13);
+\node[font=\scriptsize] at (280,60) {chaflán 40 × 40 a 45° en las 4 esquinas: ISO 341 K3};
+\draw[dim] (490,-8)--(530,-8) node[midway,below,font=\scriptsize]{40};
+\end{tikzpicture}
+\caption{Chapa de cierre del riel vista desde el interior del puente, entre las puntas de las alas (gris). En naranja, los cordones a las puntas de las alas. Arriba, como está fabricada (es la que se usa); abajo, alternativa con chaflán, no aplicada.}\end{figure}
+
+%=====================================================================
+\section{Catálogo de soldaduras y casos constructivos}\label{sec:catalogo}
+\begin{table}[H]\centering\footnotesize\caption{Tipos de detalle. ``Tensión'': pieza cuyo ciclo se verifica en el pie de la soldadura. K adoptado con la calidad de \S\ref{sec:especial}.}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X c>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}\toprule
+Código & Detalle & Tensión & K4 (normal) & K3 (especial) & Adoptado\\\midrule
+T1 & Barra que termina con filete en todo su contorno sobre la cara de otra barra o del riel & la que termina / la continua & 448 / 447 & 348 / 347 & K3\\
+T2 & Transversal superior sobre la chapa R-ALA & transversal & 448 & 348 & K3\\
+S1 & Rigidizador R-AL con doble filete a alma y alas & riel & 333 (K3) & 233 (K2) & K3\\
+C1 & Chapa R-ALA en los bordes de las alas & riel & 441 & 341 con chaflán & K4 (fabricada sin chaflán)\\
+G1 & Cartela soldada por su canto sobre la cara de una barra & la barra & 442 & 342 con esquina cortada & K4 (fabricadas a 90°)\\
+G2 & G2 (canto en chaflán de 30°) sobre columna central & columna & 442 & 342 & K3\\
+R1 & Tubo ranurado sobre cartela, filetes longitudinales & tubo & 443 & — (343 es bisel doble) & K4\\
+R2 & Cordón ranurado de la unión central con lengüeta EI o horquilla HI & cordón & 443 & — & K4\\
+E1 & Tubo a tope sobre chapa extrema (BLT-G, BS-G, EI, HI) & tubo & 414 & — & K4\\
+L1 & Chapa de llave E o ES (½″) en solape sobre columna & columna & 444 & — ($e_1>1{,}5e_2$) & K4\\
+L2 & Horquilla H o HS (¼″) en solape sobre columna & columna & 444 & 344 & K3\\
+W & Cartela en el extremo del tubo ranurado (Whitmore) & cartela & 442 & 342 (tubo con extremo cortado) & K4\\
+B1 & Base roscada (1¼″) soldada en todo su contorno sobre la pared de la testera (⅝″) & testera & 444 & — ($e_1=31{,}75>1{,}5e_2$) & K4\\
+F & Garganta de los filetes longitudinales & garganta & \multicolumn{2}{c}{tabla 24 (no depende de K)} & —\\
+\bottomrule\end{tabularx}\end{table}
+
+\subsection{Contactos que no son soldadura}\label{sec:nosold}
+Abulonados: las chapas del puente BLT-G, BS-G y BSR-G contra las bases roscadas; BPJ-P y BPJ-R contra el riel; E–H, EI–HI, ES–HS. A tope sin soldar: rieles en E1. Contactos de esquina con huelgo (0,6–2,9 mm, menos de 10 puntos): G1, G4, G6 y G7 contra el riel; G2 y G3 contra el cordón; cruces verticales contra el cordón; G9 contra EI, ES, HI y HS; EI y HI contra la Pratt BL. \textbf{A confirmar en planos} que esas esquinas no llevan soldadura; si la llevan, cada una es un detalle 442 sobre el riel o el cordón.
+
+%=====================================================================
+\section{Resultados por soldadura}\label{sec:res}
+\begin{center}\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}c>{\raggedright\arraybackslash}p{1.75cm}rrrrrrrr@{}}
+\caption{Verificación de cada tipo de soldadura (caso más desfavorable entre todas sus repeticiones). Tensiones en MPa sin $\nu$. $\sigma_{max}$: tensión de mayor valor absoluto (tracción +); $\kappa$: del ciclo completo; $\kappa_P$: de la entrada a la pila. $U_C$: ciclo completo en clase C (referencia); $U_A$: barrida en clase B (tabla 20); $U_P$: entrada a la pila en clase C (tabla 21); $U=\max(U_A,U_P)$. $n$: cantidad de soldaduras del tipo.}\label{tab:res}\\\toprule
+Cód. & Pieza verificada & Soldada a & Caso & Barra, punto & $\sigma_{max}$ & $\kappa$ & $\kappa_P$ & $U_C$ & $U_A$ & $U_P$ & $U$ & $n$\\\midrule\endfirsthead
+\toprule Cód. & Pieza verificada & Soldada a & Caso & Barra, punto & $\sigma_{max}$ & $\kappa$ & $\kappa_P$ & $U_C$ & $U_A$ & $U_P$ & $U$ & $n$\\\midrule\endhead
+T1 & Cordón 120×120×6,35 & Columna 80×80×6,35 & 347 K3 & M640 $z$=+79 & 85,1 & 0,40 & 0,91 & \textcolor{ok}{0,81} & \textcolor{ok}{0,60} & \textcolor{ok}{0,53} & \textbf{\textcolor{ok}{0,60}} & 4\\
+T1 & Cordón 120×120×6,35 & Transversal 80×80×6,35 & 347 K3 & M640 $z$=+79 & 85,1 & 0,40 & 0,91 & \textcolor{ok}{0,81} & \textcolor{ok}{0,60} & \textcolor{ok}{0,53} & \textbf{\textcolor{ok}{0,60}} & 20\\
+T1 & Riel HEB 120 & Columna 80×80×6,35 & 347 K3 & M641 $z$=-79 & -81,4 & 0,35 & 0,78 & \textcolor{ok}{0,66} & \textcolor{ok}{0,51} & \textcolor{ok}{0,51} & \textbf{\textcolor{ok}{0,51}} & 8\\
+T1 & Riel HEB 120 & Montante / columna 50×50×4,75 & 347 K3 & M439 $z$=-1119 & -81,3 & 0,36 & 0,75 & \textcolor{ok}{0,65} & \textcolor{ok}{0,51} & \textcolor{ok}{0,51} & \textbf{\textcolor{ok}{0,51}} & 36\\
+T1 & Montante / columna 50×50×4,75 & Riel HEB 120 & 348 K3 & M450 N44 & -53,8 & -0,21 & 0,83 & \textcolor{ok}{0,71} & \textcolor{ok}{0,51} & \textcolor{ok}{0,34} & \textbf{\textcolor{ok}{0,51}} & 36\\
+T1 & Montante / columna 50×50×4,75 & Pratt 80×80×6,35 & 348 K3 & M450 N9 & -50,7 & -0,19 & 0,82 & \textcolor{ok}{0,65} & \textcolor{ok}{0,47} & \textcolor{ok}{0,32} & \textbf{\textcolor{ok}{0,47}} & 40\\
+T1 & Cordón 120×120×6,35 & Montante / columna 50×50×4,75 & 347 K3 & M419 $z$=+2144 & 65,1 & 0,42 & 0,90 & \textcolor{ok}{0,60} & \textcolor{ok}{0,45} & \textcolor{ok}{0,41} & \textbf{\textcolor{ok}{0,45}} & 16\\
+T1 & Cruz 50×50×4,75 & Cruz 50×50×4,75 & 348 K3 & M289 N175 & 48,8 & 0,45 & 0,94 & \textcolor{ok}{0,44} & \textcolor{ok}{0,33} & \textcolor{ok}{0,30} & \textbf{\textcolor{ok}{0,33}} & 56\\
+T1 & Pratt 80×80×6,35 & Montante / columna 50×50×4,75 & 347 K3 & M390 N48 & -41,3 & 0,31 & 0,87 & \textcolor{ok}{0,35} & \textcolor{ok}{0,26} & \textcolor{ok}{0,26} & \textbf{\textcolor{ok}{0,26}} & 40\\
+T1 & Pratt 80×80×6,35 & Pratt 80×80×6,35 & 348 K3 & M390 N48 & -41,3 & 0,31 & 0,87 & \textcolor{ok}{0,35} & \textcolor{ok}{0,26} & \textcolor{ok}{0,26} & \textbf{\textcolor{ok}{0,26}} & 40\\
+T1 & Columna 80×80×6,35 & Cruz vertical 80×80×6,35 & 347 K3 & M24 N362 & -31,4 & 0,56 & 0,84 & \textcolor{ok}{0,20} & \textcolor{ok}{0,20} & \textcolor{ok}{0,20} & \textbf{\textcolor{ok}{0,20}} & 4\\
+T1 & Columna 80×80×6,35 & Riel HEB 120 & 348 K3 & M632 N476 & 19,4 & 0,27 & 0,88 & \textcolor{ok}{0,21} & \textcolor{ok}{0,15} & \textcolor{ok}{0,12} & \textbf{\textcolor{ok}{0,15}} & 8\\
+T1 & Montante / columna 50×50×4,75 & Cordón 120×120×6,35 & 348 K3 & M25 N16 & -15,3 & -0,26 & 0,75 & \textcolor{ok}{0,21} & \textcolor{ok}{0,15} & \textcolor{ok}{0,10} & \textbf{\textcolor{ok}{0,15}} & 16\\
+T1 & Columna 80×80×6,35 & Cordón 120×120×6,35 & 348 K3 & M2 N12 & -13,3 & -0,28 & 0,81 & \textcolor{ok}{0,18} & \textcolor{ok}{0,13} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,13}} & 4\\
+T1 & Riel HEB 120 & Saliente 50×50×4,75 & 347 K3 & M434 N47 & -20,9 & 0,40 & 0,86 & \textcolor{ok}{0,16} & \textcolor{ok}{0,13} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,13}} & 4\\
+T1 & Transversal 80×80×6,35 & Cordón 120×120×6,35 & 348 K3 & M8 N379 & -20,4 & 0,45 & 0,94 & \textcolor{ok}{0,15} & \textcolor{ok}{0,13} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,13}} & 20\\
+T1 & Cruz vertical 80×80×6,35 & Cruz vertical 80×80×6,35 & 348 K3 & M210 N206 & -20,3 & 0,40 & 0,87 & \textcolor{ok}{0,16} & \textcolor{ok}{0,13} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,13}} & 4\\
+T1 & Cruz vertical 80×80×6,35 & Columna 80×80×6,35 & 348 K3 & M211 N43 & -17,6 & 0,25 & 0,78 & \textcolor{ok}{0,16} & \textcolor{ok}{0,12} & \textcolor{ok}{0,11} & \textbf{\textcolor{ok}{0,12}} & 4\\
+T1 & Saliente 50×50×4,75 & Riel HEB 120 & 348 K3 & M477 N397 & -15,7 & 0,60 & 0,86 & \textcolor{ok}{0,10} & \textcolor{ok}{0,10} & \textcolor{ok}{0,10} & \textbf{\textcolor{ok}{0,10}} & 4\\
+T2 & Transversal 80×80×6,35 & R-ALA L500 & 348 K3 & M33 N369 & 31,9 & 0,38 & 0,73 & \textcolor{ok}{0,31} & \textcolor{ok}{0,23} & \textcolor{ok}{0,20} & \textbf{\textcolor{ok}{0,23}} & 16\\
+T2 & Transversal 80×80×6,35 & R-ALA L300 & 348 K3 & M18 N36 & 20,5 & 0,31 & 0,88 & \textcolor{ok}{0,21} & \textcolor{ok}{0,16} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,16}} & 8\\
+T2 & Transversal 80×80×6,35 & R-ALA L100 & 348 K3 & M478 N399 & 2,9 & 0,39 & 0,56 & \textcolor{ok}{0,03} & \textcolor{ok}{0,02} & \textcolor{ok}{0,02} & \textbf{\textcolor{ok}{0,02}} & 4\\
+S1 & Riel HEB 120 & R-AL & 333 K3 & M431 $z$=+2166 & -69,1 & 0,32 & 0,91 & \textcolor{ok}{0,59} & \textcolor{ok}{0,44} & \textcolor{ok}{0,43} & \textbf{\textcolor{ok}{0,44}} & 28\\
+C1 & Riel HEB 120 & R-ALA L300 & 441 K4 & M641 $z$=-69 & -81,4 & 0,35 & 0,78 & \textcolor{bad}{1,02} & \textcolor{ok}{0,79} & \textcolor{ok}{0,51} & \textbf{\textcolor{ok}{0,79}} & 8\\
+C1 & Riel HEB 120 & R-ALA L500 & 441 K4 & M431 $z$=+2419 & -74,5 & 0,30 & 0,92 & \textcolor{warn}{0,99} & \textcolor{ok}{0,76} & \textcolor{ok}{0,47} & \textbf{\textcolor{ok}{0,76}} & 16\\
+C1 & Riel HEB 120 & R-ALA L100 & 441 K4 & M434 N47 & -20,9 & 0,40 & 0,86 & \textcolor{ok}{0,24} & \textcolor{ok}{0,19} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,19}} & 4\\
+G1 & Riel HEB 120 & G8 & 442 K4 & M432 $z$=+4118 & -78,3 & 0,23 & 0,90 & \textcolor{bad}{1,13} & \textcolor{ok}{0,85} & \textcolor{ok}{0,49} & \textbf{\textcolor{ok}{0,85}} & 32\\
+G1 & Cordón 120×120×6,35 & G9 & 442 K4 & M408 $z$=+169 & 74,2 & 0,40 & 0,90 & \textcolor{bad}{1,03} & \textcolor{ok}{0,78} & \textcolor{ok}{0,46} & \textbf{\textcolor{ok}{0,78}} & 4\\
+G1 & Cordón 120×120×6,35 & G5 & 442 K4 & M408 $z$=+216 & 74,1 & 0,40 & 0,90 & \textcolor{bad}{1,03} & \textcolor{ok}{0,78} & \textcolor{ok}{0,46} & \textbf{\textcolor{ok}{0,78}} & 36\\
+G1 & Cordón 120×120×6,35 & G8 & 442 K4 & M408 $z$=+1958 & 69,5 & 0,43 & 0,91 & \textcolor{warn}{0,94} & \textcolor{ok}{0,71} & \textcolor{ok}{0,43} & \textbf{\textcolor{ok}{0,71}} & 32\\
+G1 & Riel HEB 120 & G9 & 442 K4 & M443 $z$=+261 & -68,4 & 0,35 & 0,77 & \textcolor{ok}{0,86} & \textcolor{ok}{0,67} & \textcolor{ok}{0,44} & \textbf{\textcolor{ok}{0,67}} & 8\\
+G1 & Transversal 80×80×6,35 & G5 & 442 K4 & M33 N369 & 31,9 & 0,38 & 0,73 & \textcolor{ok}{0,46} & \textcolor{ok}{0,34} & \textcolor{ok}{0,27} & \textbf{\textcolor{ok}{0,34}} & 76\\
+G1 & Transversal 80×80×6,35 & G4 & 442 K4 & M33 N369 & 31,9 & 0,38 & 0,73 & \textcolor{ok}{0,46} & \textcolor{ok}{0,34} & \textcolor{ok}{0,27} & \textbf{\textcolor{ok}{0,34}} & 16\\
+G1 & Columna 80×80×6,35 & N1 & 442 K4 & M24 N373 & -35,7 & 0,54 & 0,84 & \textcolor{ok}{0,34} & \textcolor{ok}{0,28} & \textcolor{ok}{0,22} & \textbf{\textcolor{ok}{0,28}} & 8\\
+G1 & Columna 80×80×6,35 & BS-G2 & 442 K4 & M24 N373 & -35,7 & 0,54 & 0,84 & \textcolor{ok}{0,34} & \textcolor{ok}{0,28} & \textcolor{ok}{0,22} & \textbf{\textcolor{ok}{0,28}} & 4\\
+G1 & Columna 80×80×6,35 & BS-G1 & 442 K4 & M24 N373 & -35,7 & 0,54 & 0,84 & \textcolor{ok}{0,34} & \textcolor{ok}{0,28} & \textcolor{ok}{0,22} & \textbf{\textcolor{ok}{0,28}} & 4\\
+G1 & Montante / columna 50×50×4,75 & G4 & 442 K4 & M4 N38 & -15,4 & -0,34 & 0,71 & \textcolor{ok}{0,39} & \textcolor{ok}{0,26} & \textcolor{ok}{0,11} & \textbf{\textcolor{ok}{0,26}} & 16\\
+G1 & Montante / columna 50×50×4,75 & G8 & 442 K4 & M4 N38 & -15,4 & -0,34 & 0,71 & \textcolor{ok}{0,39} & \textcolor{ok}{0,26} & \textcolor{ok}{0,11} & \textbf{\textcolor{ok}{0,26}} & 64\\
+G1 & Montante / columna 50×50×4,75 & G3 & 442 K4 & M25 N16 & -15,3 & -0,26 & 0,75 & \textcolor{ok}{0,37} & \textcolor{ok}{0,25} & \textcolor{ok}{0,10} & \textbf{\textcolor{ok}{0,25}} & 16\\
+G1 & Columna 80×80×6,35 & G7 & 442 K4 & M24 N362 & -31,4 & 0,56 & 0,84 & \textcolor{ok}{0,30} & \textcolor{ok}{0,24} & \textcolor{ok}{0,20} & \textbf{\textcolor{ok}{0,24}} & 4\\
+G1 & Cordón 120×120×6,35 & BLT-G2 & 442 K4 & M425 N17 & 20,3 & 0,30 & 0,86 & \textcolor{ok}{0,33} & \textcolor{ok}{0,24} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,24}} & 4\\
+G1 & Cordón 120×120×6,35 & BLT-G1 & 442 K4 & M425 N17 & 20,3 & 0,30 & 0,86 & \textcolor{ok}{0,33} & \textcolor{ok}{0,24} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,24}} & 4\\
+G1 & Transversal 80×80×6,35 & G1 & 442 K4 & M18 N36 & 20,5 & 0,31 & 0,88 & \textcolor{ok}{0,33} & \textcolor{ok}{0,24} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,24}} & 4\\
+G1 & Columna 80×80×6,35 & G1 & 442 K4 & M632 N476 & 19,4 & 0,27 & 0,88 & \textcolor{ok}{0,33} & \textcolor{ok}{0,24} & \textcolor{ok}{0,12} & \textbf{\textcolor{ok}{0,24}} & 4\\
+G1 & Columna 80×80×6,35 & G9 & 442 K4 & M2 N12 & -13,3 & -0,28 & 0,81 & \textcolor{ok}{0,33} & \textcolor{ok}{0,22} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,22}} & 12\\
+G1 & Transversal 80×80×6,35 & G3 & 442 K4 & M8 N379 & -20,4 & 0,45 & 0,94 & \textcolor{ok}{0,23} & \textcolor{ok}{0,18} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,18}} & 16\\
+G1 & Transversal 80×80×6,35 & G7 & 442 K4 & M42 N43 & 15,5 & 0,44 & 0,66 & \textcolor{ok}{0,21} & \textcolor{ok}{0,16} & \textcolor{ok}{0,15} & \textbf{\textcolor{ok}{0,16}} & 4\\
+G1 & Columna 80×80×6,35 & G6 & 442 K4 & M29 N43 & 5,2 & -0,75 & 0,52 & \textcolor{ok}{0,19} & \textcolor{ok}{0,12} & \textcolor{ok}{0,06} & \textbf{\textcolor{ok}{0,12}} & 2\\
+G1 & Transversal 80×80×6,35 & G2 & 442 K4 & M7 N375 & -11,4 & 0,43 & 0,92 & \textcolor{ok}{0,13} & \textcolor{ok}{0,10} & \textcolor{ok}{0,07} & \textbf{\textcolor{ok}{0,10}} & 4\\
+G2 & Columna 80×80×6,35 & G2 & 342 K3 & M2 N12 & -13,3 & -0,28 & 0,81 & \textcolor{ok}{0,18} & \textcolor{ok}{0,13} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,13}} & 4\\
+R1 & Pratt 80×80×6,35 & G8 & 443 K4 & M254 N39 & 33,2 & -0,15 & 0,88 & \textcolor{ok}{0,85} & \textcolor{ok}{0,57} & \textcolor{ok}{0,21} & \textbf{\textcolor{ok}{0,57}} & 64\\
+R1 & Cruz 50×50×4,75 & G5 & 443 K4 & M289 N11 & 45,1 & 0,38 & 0,93 & \textcolor{ok}{0,66} & \textcolor{ok}{0,49} & \textcolor{ok}{0,28} & \textbf{\textcolor{ok}{0,49}} & 76\\
+R1 & Cruz 50×50×4,75 & G3 & 443 K4 & M289 N11 & 45,1 & 0,38 & 0,93 & \textcolor{ok}{0,66} & \textcolor{ok}{0,49} & \textcolor{ok}{0,28} & \textbf{\textcolor{ok}{0,49}} & 16\\
+R1 & Cruz 50×50×4,75 & G2 & 443 K4 & M357 N375 & 43,9 & 0,38 & 0,93 & \textcolor{ok}{0,64} & \textcolor{ok}{0,47} & \textcolor{ok}{0,27} & \textbf{\textcolor{ok}{0,47}} & 4\\
+R1 & Pratt 80×80×6,35 & G9 & 443 K4 & M403 N524 & 21,1 & -0,63 & 0,83 & \textcolor{ok}{0,74} & \textcolor{ok}{0,47} & \textcolor{ok}{0,14} & \textbf{\textcolor{ok}{0,47}} & 12\\
+R1 & Cruz 50×50×4,75 & G4 & 443 K4 & M331 N369 & -43,3 & 0,28 & 0,74 & \textcolor{ok}{0,59} & \textcolor{ok}{0,45} & \textcolor{ok}{0,30} & \textbf{\textcolor{ok}{0,45}} & 16\\
+R1 & Cruz 50×50×4,75 & G1 & 443 K4 & M330 N372 & -45,5 & 0,44 & 0,85 & \textcolor{ok}{0,52} & \textcolor{ok}{0,40} & \textcolor{ok}{0,28} & \textbf{\textcolor{ok}{0,40}} & 4\\
+R1 & Pratt 80×80×6,35 & BLT-G2 & 443 K4 & M463 N17 & -39,0 & 0,32 & 0,86 & \textcolor{ok}{0,51} & \textcolor{ok}{0,39} & \textcolor{ok}{0,24} & \textbf{\textcolor{ok}{0,39}} & 4\\
+R1 & Refuerzo 80×80×6,35 & G6 & 443 K4 & M272 N43 & -35,1 & 0,28 & 0,78 & \textcolor{ok}{0,48} & \textcolor{ok}{0,36} & \textcolor{ok}{0,22} & \textbf{\textcolor{ok}{0,36}} & 2\\
+R1 & Refuerzo 80×80×6,35 & BSR-G1 & 443 K4 & M272 M272/3 & -37,1 & 0,36 & 0,81 & \textcolor{ok}{0,46} & \textcolor{ok}{0,35} & \textcolor{ok}{0,23} & \textbf{\textcolor{ok}{0,35}} & 2\\
+R1 & Cruz 50×50×4,75 & BLT-G1 & 443 K4 & M348 N17 & 23,2 & 0,29 & 0,83 & \textcolor{ok}{0,38} & \textcolor{ok}{0,27} & \textcolor{ok}{0,15} & \textbf{\textcolor{ok}{0,27}} & 4\\
+R1 & Cruz vertical 80×80×6,35 & BS-G2 & 443 K4 & M210 N373 & -28,6 & 0,43 & 0,83 & \textcolor{ok}{0,33} & \textcolor{ok}{0,26} & \textcolor{ok}{0,18} & \textbf{\textcolor{ok}{0,26}} & 4\\
+R1 & Cruz vertical 80×80×6,35 & G7 & 443 K4 & M211 N43 & -17,6 & 0,25 & 0,78 & \textcolor{ok}{0,25} & \textcolor{ok}{0,19} & \textcolor{ok}{0,11} & \textbf{\textcolor{ok}{0,19}} & 4\\
+R1 & Saliente 50×50×4,75 & BS-G1 & 443 K4 & M477 M477/4 & -12,5 & 0,60 & 0,85 & \textcolor{ok}{0,11} & \textcolor{ok}{0,09} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,09}} & 4\\
+R2 & Cordón 120×120×6,35 & HI & 443 K4 & M408 $z$=+379 & 73,8 & 0,41 & 0,90 & \textcolor{bad}{1,01} & \textcolor{ok}{0,76} & \textcolor{ok}{0,46} & \textbf{\textcolor{ok}{0,76}} & 4\\
+R2 & Cordón 120×120×6,35 & EI & 443 K4 & M407 $z$=-379 & 73,5 & 0,43 & 0,91 & \textcolor{warn}{0,99} & \textcolor{ok}{0,75} & \textcolor{ok}{0,46} & \textbf{\textcolor{ok}{0,75}} & 2\\
+E1 & Columna 80×80×6,35 & BS-G & 414 K4 & M24 N373 & -35,7 & 0,54 & 0,84 & \textcolor{ok}{0,34} & \textcolor{ok}{0,28} & \textcolor{ok}{0,22} & \textbf{\textcolor{ok}{0,28}} & 4\\
+E1 & Cordón 120×120×6,35 & BLT-G & 414 K4 & M425 N17 & 20,3 & 0,30 & 0,86 & \textcolor{ok}{0,33} & \textcolor{ok}{0,24} & \textcolor{ok}{0,13} & \textbf{\textcolor{ok}{0,24}} & 4\\
+E1 & Columna 80×80×6,35 & EI & 414 K4 & M2 N12 & -13,3 & -0,28 & 0,81 & \textcolor{ok}{0,33} & \textcolor{ok}{0,22} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,22}} & 2\\
+E1 & Columna 80×80×6,35 & HI & 414 K4 & M2 N12 & -13,3 & -0,28 & 0,81 & \textcolor{ok}{0,33} & \textcolor{ok}{0,22} & \textcolor{ok}{0,08} & \textbf{\textcolor{ok}{0,22}} & 4\\
+L1 & Columna 80×80×6,35 & ES & 444 K4 & M2 N36 & -10,8 & -0,52 & 0,77 & \textcolor{ok}{0,32} & \textcolor{ok}{0,21} & \textcolor{ok}{0,07} & \textbf{\textcolor{ok}{0,21}} & 2\\
+L1 & Columna 80×80×6,35 & E & 444 K4 & M2 M2/4 & -10,0 & -0,22 & 0,79 & \textcolor{ok}{0,23} & \textcolor{ok}{0,16} & \textcolor{ok}{0,06} & \textbf{\textcolor{ok}{0,16}} & 2\\
+L2 & Columna 80×80×6,35 & HS & 344 K3 & M632 N476 & 19,4 & 0,27 & 0,88 & \textcolor{ok}{0,21} & \textcolor{ok}{0,15} & \textcolor{ok}{0,12} & \textbf{\textcolor{ok}{0,15}} & 4\\
+L2 & Columna 80×80×6,35 & H & 344 K3 & M2 M2/4 & -10,0 & -0,22 & 0,79 & \textcolor{ok}{0,13} & \textcolor{ok}{0,10} & \textcolor{ok}{0,06} & \textbf{\textcolor{ok}{0,10}} & 4\\
+\bottomrule\end{longtable}\end{center}
+
+\subsection{Ejemplo: montante sobre el riel (T1)}
+Montante M450, extremo superior (nudo N44), tubo 50×50×4,75 ($A=802\mm^2$, $S=10\,530\mm^3$), contrapeso de 27,5 kN, caso 348 (K3, calidad especial):
+\begin{gather*}
+\sigma_{max}=-53{,}8\MPa\ (\text{rueda sobre el nudo}),\qquad \sigma_{min}=+11{,}1\MPa,\qquad \kappa=\frac{11{,}1}{-53{,}8}=-0{,}21\\
+\text{A, clase B (tabla 20, K3 compresión): } \sigma_D=106{,}0\MPa\Rightarrow U_A=\frac{53{,}8}{106{,}0}=0{,}51\\
+\text{P, clase C: } \Delta\sigma_P=9{,}3\MPa,\ \kappa_P=1-\frac{9{,}3}{53{,}8}=0{,}83\Rightarrow\sigma_D=160\MPa\ (\text{tope})\Rightarrow U_P=0{,}34\\
+U=\max(0{,}51;\,0{,}34)=\resultado{0{,}51}\ \text{\cumple}\qquad(\text{referencia, todo en clase C: K3 }0{,}71;\ \text{K4 }1{,}25)
+\end{gather*}
+
+\subsection{Ejemplo: riel en el extremo de la cartela G8 (G1)}
+Riel M432, pie del extremo libre de G8 a $z=4\,118$ (STEP), interpolado entre las estaciones de RISA, contrapeso de 40 kN. Geometría fabricada: extremo a 90°, caso 442 (K4).
+\begin{gather*}
+\sigma_{max}=-78{,}3\MPa,\quad\sigma_{min}=-17{,}9\MPa,\quad\kappa=0{,}23\ (\text{compresión});\qquad\Delta\sigma_P=8{,}1\MPa\\
+\text{A, clase B (tabla 20, K4 compresión, }\kappa=0{,}23\text{): }\sigma_D=91{,}8\MPa\Rightarrow U_A=\frac{78{,}3}{91{,}8}=0{,}85\\
+\text{P, clase C (tabla 21): }\kappa_P=1-\frac{8{,}1}{78{,}3}=0{,}90\Rightarrow\sigma_D=160\MPa\Rightarrow U_P=0{,}49\\
+U=\resultado{0{,}85}\ \text{\cumple}\qquad(\text{referencia, todo en clase C: }\sigma_D=69{,}1\MPa,\ U_C=1{,}13)
+\end{gather*}
+Puntos en las figuras \ref{fig:BC} (n.º 1) y \ref{fig:CrC} (n.º 1).
+
+\subsection{Cordón ranurado de la unión central (R2)}\label{sec:R2}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Geometría (STEP): los cordones terminan en $z=\pm79$; la lengüeta EI (½″) entra en el cordón izquierdo y las horquillas HI (¼″) en el derecho, con ranura hasta $z=\pm379$ (300 mm de solape).
+\item El pie crítico del 443 es el fondo de la ranura, donde el tubo todavía lleva toda la fuerza. Hacia el extremo del tubo la fuerza pasa a las chapas por los filetes.
+\item Con la tensión interpolada en $z=+379$ (barra M408, contrapeso de 40 kN): $\sigma_{max}=73{,}8$, $\sigma_{min}=30{,}1\MPa$, $\kappa=0{,}41$, $\Delta\sigma_P=7{,}0\MPa$.
+\begin{gather*}
+\text{A, clase B (tabla 20, K4 tracción): }\sigma_D=96{,}9\MPa\Rightarrow U_A=0{,}76\\
+\text{P, clase C: }\kappa_P=0{,}91,\ \sigma_D=160\MPa\Rightarrow U_P=0{,}46\\
+U=\resultado{0{,}76}\ \text{\cumple}\qquad(\text{referencia, todo en clase C: }\sigma_D=73{,}2\MPa,\ U_C=1{,}01)
+\end{gather*}
+Del lado izquierdo ($z=-379$): 0,75 (referencia 0,99).
+\item No hay alternativa K3 con filetes. Con el criterio de referencia (vida mayor que 150 locaciones) el detalle queda en 1,01: hay que mirarlo junto con los de \S\ref{sec:cambios}. Si hiciera falta margen: cordones 120×120×7,94 en los dos tramos ($A$ +22\,\%, $S$ +18\,\%) darían $U_C\approx0{,}83$ (estimado escalando la tensión, sin correr RISA).
+\item RISA modela la junta con barras cortas de sección de cordón entre $X=\pm63$; ahí da hasta 87,7 MPa ($U=1{,}20$ con K4), pero en esa zona del STEP no hay cordón sino la llave. Esa tensión se usa solo, del lado seguro, para las soldaduras de la columna y de la transversal sobre el extremo del cordón (T1, 347 K3: 0,60; referencia 0,81).
+\end{itemize}
+
+%=====================================================================
+\subsection{Bases roscadas sobre la testera (B1)}\label{sec:B1}
+Las bases BLT-UT, BS-UT y BSR-UT (1¼″) se sueldan con filete en todo el contorno sobre la pared de la testera. Para la testera es una chapa plana soldada con filete: 444 (K4); el 344 no aplica porque la base es más del doble de gruesa que la pared. Tensión de la testera (barras M198–M207 de RISA) interpolada en los extremos de cada base, con la sección de cajón 400 × 280 × ⅝″ sin nervios (datos del fabricante informados, \textbf{a confirmar}; $A=20\,582\mm^2$, $S=2\,301\,000$ / $1\,873\,000\mm^3$), en la esquina más exigida:
+\begin{table}[H]\centering\small\caption{Testera en el pie de las bases (K4, ítem 444).}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Base & Posición [mm] & $\sigma_{max}$ & $\sigma_{min}$ & $\kappa$ & $U_A$ (B) & $U_C$ (ref.)\\\midrule
+BLT (extremo) & 611 & 17,7 & 7,4 & 0,42 & \textcolor{ok}{0,18} & \textcolor{ok}{0,24}\\
+BS (extremo) & 525 & 17,5 & 7,6 & 0,43 & \textcolor{ok}{0,18} & \textcolor{ok}{0,24}\\
+BSR (extremo) & 1\,219 & 11,3 & 4,5 & 0,40 & \textcolor{ok}{0,12} & \textcolor{ok}{0,16}\\\bottomrule
+\end{tabular}\end{table}
+La testera trabaja con tensiones nominales bajas en esos puntos. La resistencia estática de ese filete está en la memoria de uniones abulonadas Rev.\,4 (IDEA usa garganta de 12 mm; el plano, cateto de 10 mm: pendiente de esa memoria).
+
+\section{Cartelas en el extremo de los tubos y filetes longitudinales}\label{sec:gus}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{2.7cm}rrrlrrrrrrrrr@{}}
+\caption{Cartelas (detalle 442, K4) y garganta de los filetes del tubo (tablas 23/24). $t$: espesor de la cartela; $L$: solape del STEP; $b_w$: ancho de Whitmore efectivo; $\sigma_{max}$: en la cartela, sin $\nu$; $U_C$: ciclo completo en clase C (ref.); $U_A$, $U_P$: barrida (clase B) y entrada a la pila (clase C); $w$: cateto del filete; $U_w$: garganta, $\max(U_A,U_P)$.}\\\toprule
+Cartela & Tubo & $t$ & $L$ & $b_w$ & Barra & $\sigma_{max}$ & $\kappa$ & $\kappa_P$ & $U_C$ & $U_A$ & $U_P$ & $w$ & $\tau_{max}$ & $U_w$\\\midrule\endfirsthead
+\toprule Cartela & Tubo & $t$ & $L$ & $b_w$ & Barra & $\sigma_{max}$ & $\kappa$ & $\kappa_P$ & $U_C$ & $U_A$ & $U_P$ & $w$ & $\tau_{max}$ & $U_w$\\\midrule\endhead
+G8 & Pratt BC & 6,35 & 80 & 172 & M258 & 34,0 & -0,27 & 0,85 & \textcolor{warn}{0,95} & \textcolor{ok}{0,63} & \textcolor{ok}{0,21} & 6 & 27,6 & \textcolor{ok}{0,24}\\
+G8 & Pratt BL & 6,35 & 80 & 172 & M258 & 34,0 & -0,27 & 0,85 & \textcolor{warn}{0,95} & \textcolor{ok}{0,63} & \textcolor{ok}{0,21} & 6 & 27,6 & \textcolor{ok}{0,24}\\
+G9 & Pratt BL & 6,35 & 80 & 172 & M403 & 25,2 & -0,69 & 0,82 & \textcolor{warn}{0,91} & \textcolor{ok}{0,57} & \textcolor{ok}{0,17} & 6 & 20,4 & \textcolor{ok}{0,22}\\
+G6 & Refuerzo 80×80 & 6,35 & 99 & 158 & M272 & -61,8 & 0,38 & 0,82 & \textcolor{ok}{0,74} & \textcolor{ok}{0,58} & \textcolor{ok}{0,39} & 6 & -37,2 & \textcolor{ok}{0,33}\\
+G3 & Cruz vert. 50×50×4,75 CVL & 6,35 & 58 & 99 & M289 & 52,2 & 0,42 & 0,93 & \textcolor{ok}{0,71} & \textcolor{ok}{0,54} & \textcolor{ok}{0,33} & 4,5 & 44,8 & \textcolor{ok}{0,40}\\
+BLT-G2 & Pratt BCT & 12,70 & 54 & 95 & M463 & -55,0 & 0,33 & 0,88 & \textcolor{ok}{0,71} & \textcolor{ok}{0,55} & \textcolor{ok}{0,34} & 6 & -71,8 & \textcolor{ok}{0,64}\\
+G3 & Cruz vert. 50×50×4,75 CVC - 1 & 6,35 & 58 & 99 & M336 & 51,9 & 0,44 & 0,93 & \textcolor{ok}{0,69} & \textcolor{ok}{0,52} & \textcolor{ok}{0,32} & 4,5 & 44,6 & \textcolor{ok}{0,39}\\
+G9 & Pratt BC & 6,35 & 80 & 172 & M444 & -23,2 & -0,55 & 0,84 & \textcolor{ok}{0,69} & \textcolor{ok}{0,46} & \textcolor{ok}{0,14} & 6 & -18,8 & \textcolor{ok}{0,19}\\
+G4 & Cruz vert. 50×50×4,75 CVC - 2 & 6,35 & 33 & 88 & M317 & -52,7 & 0,36 & 0,81 & \textcolor{ok}{0,65} & \textcolor{ok}{0,50} & \textcolor{ok}{0,33} & 4,5 & -70,7 & \textcolor{ok}{0,63}\\
+G4 & Cruz vert. 50×50×4,75 CVL & 6,35 & 33 & 88 & M331 & -52,7 & 0,36 & 0,81 & \textcolor{ok}{0,65} & \textcolor{ok}{0,50} & \textcolor{ok}{0,33} & 4,5 & -70,7 & \textcolor{ok}{0,63}\\
+G5 & Cruz base 50×50×4,75 CBC & 6,35 & 54 & 111 & M289 & 46,6 & 0,42 & 0,93 & \textcolor{ok}{0,64} & \textcolor{ok}{0,48} & \textcolor{ok}{0,29} & 4,5 & 48,2 & \textcolor{ok}{0,43}\\
+G5 & Cruz base 50×50×4,75 CBL & 6,35 & 54 & 112 & M289 & 46,2 & 0,42 & 0,93 & \textcolor{ok}{0,63} & \textcolor{ok}{0,47} & \textcolor{ok}{0,29} & 4,5 & 48,2 & \textcolor{ok}{0,43}\\
+G2 & Cruz vert. 50×50×4,75 CVL - UP & 6,35 & 64 & 114 & M357 & 45,4 & 0,42 & 0,93 & \textcolor{ok}{0,62} & \textcolor{ok}{0,47} & \textcolor{ok}{0,28} & 4,5 & 40,6 & \textcolor{ok}{0,36}\\
+G2 & Cruz vert. 50×50×4,75 CVCUP - 1 & 6,35 & 63 & 114 & M357 & 45,4 & 0,42 & 0,93 & \textcolor{ok}{0,62} & \textcolor{ok}{0,47} & \textcolor{ok}{0,28} & 4,5 & 41,3 & \textcolor{ok}{0,37}\\
+G1 & Cruz vert. 50×50×4,75 CVCUP - 2 & 6,35 & 50 & 106 & M330 & -45,5 & 0,39 & 0,85 & \textcolor{ok}{0,54} & \textcolor{ok}{0,43} & \textcolor{ok}{0,28} & 4,5 & -48,6 & \textcolor{ok}{0,43}\\
+G1 & Cruz vert. 50×50×4,75 CVL - UP & 6,35 & 50 & 106 & M330 & -45,5 & 0,39 & 0,85 & \textcolor{ok}{0,54} & \textcolor{ok}{0,43} & \textcolor{ok}{0,28} & 4,5 & -48,6 & \textcolor{ok}{0,43}\\
+G5 & Cruz techo 50×50×4,75 CTC & 6,35 & 64 & 111 & M331 & -41,8 & 0,36 & 0,81 & \textcolor{ok}{0,52} & \textcolor{ok}{0,40} & \textcolor{ok}{0,26} & 4,5 & -36,5 & \textcolor{ok}{0,32}\\
+G5 & Cruz techo 50×50×4,75 CTL & 6,35 & 64 & 112 & M331 & -41,4 & 0,36 & 0,81 & \textcolor{ok}{0,51} & \textcolor{ok}{0,40} & \textcolor{ok}{0,26} & 4,5 & -36,5 & \textcolor{ok}{0,32}\\
+G5 & Cruz base 50×50×4,75 CBLT & 6,35 & 54 & 112 & M367 & 30,8 & 0,38 & 0,86 & \textcolor{ok}{0,45} & \textcolor{ok}{0,33} & \textcolor{ok}{0,19} & 4,5 & 32,2 & \textcolor{ok}{0,28}\\
+G7 & Cruz vert. 80×80×6,35 CVLT & 6,35 & 80 & 141 & M211 & -36,1 & 0,40 & 0,85 & \textcolor{ok}{0,42} & \textcolor{ok}{0,34} & \textcolor{ok}{0,23} & 6 & -24,0 & \textcolor{ok}{0,21}\\
+BSR-G1 & Refuerzo 80×80 & 12,70 & 63 & 153 & M272 & -32,2 & 0,38 & 0,82 & \textcolor{ok}{0,39} & \textcolor{ok}{0,30} & \textcolor{ok}{0,20} & 6 & -58,5 & \textcolor{ok}{0,52}\\
+G7 & Cruz vert. 80×80×6,35 CVCT - 1 & 6,35 & 80 & 141 & M213 & -21,4 & 0,47 & 0,73 & \textcolor{ok}{0,23} & \textcolor{ok}{0,18} & \textcolor{ok}{0,15} & 6 & -14,2 & \textcolor{ok}{0,13}\\
+BS-G2 & Cruz vert. 80×80×6,35 CVLT & 12,70 & 82 & 130 & M210 & -20,1 & 0,41 & 0,85 & \textcolor{ok}{0,23} & \textcolor{ok}{0,18} & \textcolor{ok}{0,13} & 6 & -23,9 & \textcolor{ok}{0,21}\\
+BLT-G1 & Cruz base 50×50×4,75 CBLT & 12,70 & 82 & 122 & M348 & 10,3 & 0,20 & 0,80 & \textcolor{ok}{0,19} & \textcolor{ok}{0,13} & \textcolor{ok}{0,07} & 4,5 & 15,2 & \textcolor{ok}{0,13}\\
+BLT-G1 & Cruz base 50×50×4,75 CBCT & 12,70 & 82 & 122 & M337 & 9,9 & 0,26 & 0,74 & \textcolor{ok}{0,17} & \textcolor{ok}{0,12} & \textcolor{ok}{0,08} & 4,5 & 14,8 & \textcolor{ok}{0,13}\\
+BS-G2 & Cruz vert. 80×80×6,35 CVCT - 2 & 12,70 & 82 & 145 & M212 & -10,8 & 0,48 & 0,74 & \textcolor{ok}{0,11} & \textcolor{ok}{0,09} & \textcolor{ok}{0,07} & 6 & -14,3 & \textcolor{ok}{0,13}\\
+BS-G1 & Saliente 50×50 & 12,70 & 55 & 86 & M477 & -5,3 & 0,66 & 0,83 & \textcolor{ok}{0,04} & \textcolor{ok}{0,04} & \textcolor{ok}{0,03} & 4,5 & -8,3 & \textcolor{ok}{0,07}\\
+\bottomrule\end{longtable}\end{center}
+La Pratt BCT sobre BLT-G2 tiene solape desigual (16 y 93 mm, corte oblicuo): se usa el promedio, 54 mm. Todas las cartelas verifican con K4 (máximo 0,63; referencia en clase C 0,95, G8); no hace falta cortar los extremos de los tubos.
+
+
+%=====================================================================
+\section{Verificación con el CIRSOC 301-2018, Apéndice 3}\label{sec:cirsoc}
+\subsection{Qué pide el reglamento}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{§3.1:} se verifica el \emph{rango} de tensión $\Delta\sigma=\sigma_{max}-\sigma_{min}$ bajo cargas de servicio, en el punto probable de inicio de la fisura, con tensiones nominales de análisis elástico (§3.2), sin factores de concentración. La tensión máxima de servicio debe ser $\le0{,}66\,F_y$. No se evalúa si $\Delta\sigma<F_{TH}$ o si hay menos de $2\times10^4$ ciclos en la vida útil.
+\item \textbf{§3.3(a), expresión (3.1):} para las categorías A a E$'$, $F_{SR}=\left(\dfrac{327\,C_f}{N}\right)^{0{,}333}\ge F_{TH}$ [MPa]. Despejando, la cantidad de ciclos admisible es $N_{adm}=327\,C_f/\Delta\sigma^3$; si $\Delta\sigma\le F_{TH}$ la vida es ilimitada.
+\item \textbf{§3.3(b), expresión (3.2):} para la categoría F (corte en la garganta, ítem 8.2), $F_{SR}=\left(\dfrac{11\times10^4\,C_f}{N}\right)^{0{,}167}\ge F_{TH}=55\MPa$.
+\item \textbf{§3.5:} ángulos entrantes de cortes y recortes con radio $\ge10$ mm; terminaciones de filete según J.2.2(b).
+\item \textbf{Tabla 3.1}, categorías usadas:
+\end{enumerate}
+\begin{table}[H]\centering\footnotesize\caption{Ítems de la Tabla 3.1 del CIRSOC 301-2018 (Apéndice 3, págs.\ 225–239) usados, y su equivalente ISO.}
+\begin{tabularx}{\linewidth}{@{}cc rr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}@{}}\toprule
+Ítem & Cat. & $C_f$ & $F_{TH}$ & Descripción (resumen) & Detalle del puente\\\midrule
+1.1 & A & $250\times10^8$ & 165 & Metal base fuera de toda soldadura & cuerpo de las barras\\
+2.1 & B & $120\times10^8$ & 110 & Sección bruta en juntas de deslizamiento crítico & chapas abulonadas\\
+4.1 & E & $11\times10^8$ & 31 & Metal base en uniones extremas con filetes longitudinales, $t\le12$ mm & R1, R2 (tubo ranurado); cartela en el extremo del tubo\\
+5.6 & C / C$''$ & $44\times10^8$ & 69 & Filetes transversales que transmiten la carga: pie (C) o raíz (C$''$, $R_{FIL}$) & T1, T2, E1: extremo de la barra que se suelda\\
+5.7 & C & $44\times10^8$ & 69 & Pie de filetes transversales de rigidizadores & S1: R-AL sobre el riel\\
+7.2 & E / D & $11 / 22\times10^8$ & 31 / 48 & Pieza accesoria corta con filete, carga longitudinal: E si $R\le50$ mm; D si $R>50$ mm con extremo de soldadura amolado & T1 (barra continua), G1, G2, C1, L1, L2\\
+8.2 & F & $150\times10^{10}$ & 55 & Corte en la garganta de filetes & filetes de los tubos ranurados\\
+3.4(b) & G & — & 48 & Bulones, área neta a tracción & ver memoria de uniones abulonadas Rev.\,5\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{Raíz de los filetes transversales (5.6, C$''$).} $R_{FIL}=\dfrac{0{,}10+1{,}24\,w/t_p}{t_p^{0{,}167}}\le1$ (expresión 3.7, $t_p$ y $w$ en cm). Tubo 50×50×4,75 con filete de 4,5 mm: $R_{FIL}=(0{,}10+1{,}24\cdot0{,}947)/0{,}475^{0{,}167}=1{,}44>1$ $\Rightarrow$ categoría C. Tubo 80×80×6,35 con filete de 6 mm: $(0{,}10+1{,}24\cdot0{,}945)/0{,}635^{0{,}167}=1{,}37>1$ $\Rightarrow$ C. La raíz no gobierna.
+
+\textbf{Uniones tubulares.} El CIRSOC 304 (§2.6.3.6 y Tabla 2.6, categorías DT, ET, K1/K2, X1/X2) clasifica las uniones T, Y y K \emph{de secciones circulares}; no tiene categorías para tubos rectangulares. Para los tubos rectangulares del puente se usan los ítems de chapa de la Tabla 3.1 del CIRSOC 301 (pieza accesoria 7.2 para la barra continua, filete transversal 5.6 para la que termina). La tensión local de la pared del cordón (método del punto caliente, CIDECT Guía 8) queda como control aparte (\S\ref{sec:pend}).
+
+\subsection{Cargas de servicio y rango}
+Se toman las combinaciones del caso I (LC 8 a 17) divididas por $\nu_I=1{,}5$, que son las cargas sin mayorar; el rango es el máximo $\sigma_{max}-\sigma_{min}$ entre las cuatro esquinas, las 7 posiciones del redler y los dos contrapesos, en el mismo punto (pie de la soldadura en el riel y el cordón, \S\ref{sec:pie}; extremo de barra en las demás). Tensión máxima de servicio en todo el puente: 85,1 MPa $<0{,}66\cdot235=155\MPa$ \cumple.
+
+\subsection{Resultados}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.0pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}ccl rrrrl@{}}
+\caption{CIRSOC 301-2018, Apéndice 3. $\Delta\sigma$ y $\sigma_{max}$ en MPa (servicio). $N_{adm}$: ciclos admisibles con la expresión (3.1); $\infty$: $\Delta\sigma\le F_{TH}$, vida ilimitada.}\label{tab:cir}\\\toprule
+Cód. & Pieza verificada & Soldada a & Ítem & Cat. & Barra, punto & $\Delta\sigma$ & $\sigma_{max}$ & $F_{TH}$ & $N_{adm}$ & \\\midrule\endfirsthead
+\toprule Cód. & Pieza verificada & Soldada a & Ítem & Cat. & Barra, punto & $\Delta\sigma$ & $\sigma_{max}$ & $F_{TH}$ & $N_{adm}$ & \\\midrule\endhead
+T1 & Montante o columna 50 & Riel HEB 120 & 5.6 & C & M450 N44 & 64,9 & 53,8 & 69 & $\infty$ & \cumple\\
+G1 & Riel HEB 120 & G8 & 7.2 & E & M432 $z$=+4118 & 60,4 & 78,3 & 31 & 1,6$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Montante o columna 50 & Pratt 80 & 5.6 & C & M450 N9 & 60,1 & 50,7 & 69 & $\infty$ & \cumple\\
+C1 & Riel HEB 120 & R-ALA L500 & 7.2 & E & M431 $z$=+2419 & 52,4 & 74,5 & 31 & 2,5$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Cordón 120 & Columna 80 & 7.2 & E & M640 $z$=+79 & 50,9 & 85,1 & 31 & 2,7$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Cordón 120 & Transversal 80 & 7.2 & E & M640 $z$=+79 & 50,9 & 85,1 & 31 & 2,7$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+S1 & Riel HEB 120 & R-AL & 5.7 & C & M431 $z$=+2166 & 47,1 & 69,1 & 69 & $\infty$ & \cumple\\
+T1 & Riel HEB 120 & Columna 80 & 7.2 & E & M641 $z$=-79 & 45,2 & 74,1 & 31 & 3,9$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+C1 & Riel HEB 120 & R-ALA L300 & 7.2 & E & M641 $z$=-69 & 45,2 & 74,0 & 31 & 3,9$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+G1 & Cordón 120 & G9 & 7.2 & E & M408 $z$=+169 & 44,5 & 74,2 & 31 & 4,1$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+G1 & Cordón 120 & G5 & 7.2 & E & M408 $z$=+216 & 44,3 & 74,1 & 31 & 4,1$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R2 & Cordón 120 & HI & 4.1 & E & M408 $z$=+379 & 43,7 & 73,8 & 31 & 4,3$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R2 & Cordón 120 & EI & 4.1 & E & M407 $z$=-379 & 41,7 & 73,5 & 31 & 5,0$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+G1 & Riel HEB 120 & G9 & 7.2 & E & M443 $z$=+261 & 40,4 & 64,3 & 31 & 5,5$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+G1 & Cordón 120 & G8 & 7.2 & E & M408 $z$=+1958 & 39,8 & 69,6 & 31 & 5,7$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R1 & Pratt 80 & G8 & 4.1 & E & M254 N39 & 38,2 & 33,2 & 31 & 6,4$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Cordón 120 & Montante o columna 50 & 7.2 & E & M419 $z$=+2194 & 37,9 & 65,1 & 31 & 6,6$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Riel HEB 120 & Montante o columna 50 & 7.2 & E & M439 $z$=-1119 & 36,9 & 65,5 & 31 & 7,2$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R1 & Pratt 80 & G9 & 4.1 & E & M403 N524 & 34,4 & 21,6 & 31 & 8,9$\times10^{6}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R1 & Cruz 50 & G4 & 4.1 & E & M331 N369 & 31,2 & 46,8 & 31 & 1,2$\times10^{7}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+R1 & Cruz 50 & G5 & 4.1 & E & M331 N369 & 31,2 & 46,8 & 31 & 1,2$\times10^{7}$ & \textcolor{warn}{\textbf{$N\le N_{adm}$}}\\
+T1 & Pratt 80 & Montante o columna 50 & 7.2 & E & M390 N48 & 28,4 & 41,3 & 31 & $\infty$ & \cumple\\
+T1 & Pratt 80 & Pratt 80 & 5.6 & C & M390 N48 & 28,4 & 41,3 & 69 & $\infty$ & \cumple\\
+R1 & Cruz 50 & G3 & 4.1 & E & M289 N11 & 28,1 & 48,0 & 31 & $\infty$ & \cumple\\
+R1 & Cruz 50 & G2 & 4.1 & E & M357 N375 & 27,1 & 46,6 & 31 & $\infty$ & \cumple\\
+T1 & Cruz 50 & Cruz 50 & 5.6 & C & M289 N175 & 27,0 & 48,8 & 69 & $\infty$ & \cumple\\
+R1 & Pratt 80 & BLT-G2 & 4.1 & E & M463 N17 & 26,6 & 39,0 & 31 & $\infty$ & \cumple\\
+R1 & Cruz 50 & G1 & 4.1 & E & M330 N372 & 26,5 & 44,5 & 31 & $\infty$ & \cumple\\
+R1 & Refuerzo 80 & G6 & 4.1 & E & M272 N43 & 25,2 & 38,3 & 31 & $\infty$ & \cumple\\
+R1 & Refuerzo 80 & BSR-G1 & 4.1 & E & M272 M272/4 & 23,4 & 39,8 & 31 & $\infty$ & \cumple\\
+G1 & Montante o columna 50 & G8 & 7.2 & E & M32 N41 & 20,5 & 22,1 & 31 & $\infty$ & \cumple\\
+G1 & Montante o columna 50 & G4 & 7.2 & E & M32 N41 & 20,5 & 22,1 & 31 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G4 & 7.2 & E & M33 N369 & 19,8 & 31,9 & 31 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G5 & 7.2 & E & M33 N369 & 19,8 & 31,9 & 31 & $\infty$ & \cumple\\
+T2 & Transversal 80 & R-ALA L500 & 5.6 & C & M33 N369 & 19,8 & 31,9 & 69 & $\infty$ & \cumple\\
+G1 & Montante o columna 50 & G3 & 7.2 & E & M6 N15 & 19,0 & 23,5 & 31 & $\infty$ & \cumple\\
+T1 & Montante o columna 50 & Cordón 120 & 5.6 & C & M6 N15 & 19,0 & 23,5 & 69 & $\infty$ & \cumple\\
+G1 & Columna 80 & G9 & 7.2 & E & M2 N12 & 17,0 & 13,3 & 31 & $\infty$ & \cumple\\
+T1 & Columna 80 & Cordón 120 & 5.6 & C & M2 N12 & 17,0 & 13,3 & 69 & $\infty$ & \cumple\\
+G2 & Columna 80 & G2 & 7.2 & E & M2 N12 & 17,0 & 13,3 & 31 & $\infty$ & \cumple\\
+E1 & Columna 80 & EI & 5.6 & C & M2 N12 & 17,0 & 13,3 & 69 & $\infty$ & \cumple\\
+E1 & Columna 80 & HI & 5.6 & C & M2 N12 & 17,0 & 13,3 & 69 & $\infty$ & \cumple\\
+R1 & Cruz 50 & BLT-G1 & 4.1 & E & M348 N17 & 17,0 & 23,2 & 31 & $\infty$ & \cumple\\
+L1 & Columna 80 & ES & 7.2 & E & M2 N36 & 16,5 & 14,0 & 31 & $\infty$ & \cumple\\
+R1 & Cruz vertical 80 & BS-G2 & 4.1 & E & M210 N373 & 16,4 & 28,6 & 31 & $\infty$ & \cumple\\
+G1 & Columna 80 & N1 & 7.2 & E & M24 N373 & 16,2 & 35,7 & 31 & $\infty$ & \cumple\\
+E1 & Columna 80 & BS-G & 5.6 & C & M24 N373 & 16,2 & 35,7 & 69 & $\infty$ & \cumple\\
+G1 & Columna 80 & BS-G1 & 7.2 & E & M24 N373 & 16,2 & 35,7 & 31 & $\infty$ & \cumple\\
+G1 & Columna 80 & BS-G2 & 7.2 & E & M24 N373 & 16,2 & 35,7 & 31 & $\infty$ & \cumple\\
+G1 & Columna 80 & G1 & 7.2 & E & M632 N476 & 14,3 & 19,4 & 31 & $\infty$ & \cumple\\
+L2 & Columna 80 & HS & 7.2 & E & M632 N476 & 14,3 & 19,4 & 31 & $\infty$ & \cumple\\
+T1 & Columna 80 & Riel HEB 120 & 5.6 & C & M632 N476 & 14,3 & 19,4 & 69 & $\infty$ & \cumple\\
+T2 & Transversal 80 & R-ALA L300 & 5.6 & C & M18 N36 & 14,2 & 20,5 & 69 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G1 & 7.2 & E & M18 N36 & 14,2 & 20,5 & 31 & $\infty$ & \cumple\\
+G1 & Cordón 120 & BLT-G2 & 7.2 & E & M425 N17 & 14,2 & 20,3 & 31 & $\infty$ & \cumple\\
+E1 & Cordón 120 & BLT-G & 5.6 & C & M425 N17 & 14,2 & 20,3 & 69 & $\infty$ & \cumple\\
+G1 & Cordón 120 & BLT-G1 & 7.2 & E & M425 N17 & 14,2 & 20,3 & 31 & $\infty$ & \cumple\\
+G1 & Columna 80 & G7 & 7.2 & E & M24 N362 & 14,0 & 31,4 & 31 & $\infty$ & \cumple\\
+T1 & Columna 80 & Cruz vertical 80 & 7.2 & E & M24 N362 & 14,0 & 31,4 & 31 & $\infty$ & \cumple\\
+R1 & Cruz vertical 80 & G7 & 4.1 & E & M211 N43 & 13,1 & 19,9 & 31 & $\infty$ & \cumple\\
+T1 & Cruz vertical 80 & Columna 80 & 5.6 & C & M211 N43 & 13,1 & 19,9 & 69 & $\infty$ & \cumple\\
+C1 & Riel HEB 120 & R-ALA L100 & 7.2 & E & M434 N47 & 12,6 & 20,9 & 31 & $\infty$ & \cumple\\
+T1 & Riel HEB 120 & Saliente 50 & 7.2 & E & M434 N47 & 12,6 & 20,9 & 31 & $\infty$ & \cumple\\
+L2 & Columna 80 & H & 7.2 & E & M2 M2/4 & 12,2 & 10,0 & 31 & $\infty$ & \cumple\\
+L1 & Columna 80 & E & 7.2 & E & M2 M2/4 & 12,2 & 10,0 & 31 & $\infty$ & \cumple\\
+T1 & Cruz vertical 80 & Cruz vertical 80 & 5.6 & C & M210 N206 & 12,2 & 20,3 & 69 & $\infty$ & \cumple\\
+T1 & Transversal 80 & Cordón 120 & 5.6 & C & M8 N379 & 11,2 & 20,4 & 69 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G3 & 7.2 & E & M8 N379 & 11,2 & 20,4 & 31 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G7 & 7.2 & E & M42 N43 & 9,7 & 15,5 & 31 & $\infty$ & \cumple\\
+G1 & Columna 80 & G6 & 7.2 & E & M29 N43 & 9,2 & 7,4 & 31 & $\infty$ & \cumple\\
+G1 & Transversal 80 & G2 & 7.2 & E & M7 N12 & 6,6 & 11,2 & 31 & $\infty$ & \cumple\\
+T1 & Saliente 50 & Riel HEB 120 & 5.6 & C & M477 N397 & 6,3 & 15,7 & 69 & $\infty$ & \cumple\\
+R1 & Saliente 50 & BS-G1 & 4.1 & E & M477 M477/4 & 5,0 & 12,5 & 31 & $\infty$ & \cumple\\
+T2 & Transversal 80 & R-ALA L100 & 5.6 & C & M478 N399 & 2,0 & 3,2 & 69 & $\infty$ & \cumple\\
+\bottomrule\end{longtable}\end{center}
+
+\begin{table}[H]\centering\small\caption{Cartelas en el extremo del tubo (4.1, E) y garganta de los filetes (8.2, F), casos con rango mayor que el umbral.}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Cartela & Tubo & $\Delta\sigma$ chapa & $N_{adm}$ chapa & $\Delta\tau$ garganta & $N_{adm}$ garganta\\\midrule
+G8 & Pratt 80×80 & 43,0 & $4{,}5\times10^6$ & 34,9 & $\infty$\\
+G9 & Pratt 80×80 & 42,3 & $4{,}7\times10^6$ & 34,4 & $\infty$\\
+G6 & Refuerzo 80×80 & 38,1 & $6{,}5\times10^6$ & 22,9 & $\infty$\\
+BLT-G2 & Pratt BCT & 37,0 & $7{,}1\times10^6$ & 48,3 & $\infty$\\
+G4 & Cruz vertical 50×50 & 33,5 & $9{,}6\times10^6$ & 45,0 & $\infty$\\
+\bottomrule\end{tabular}\end{table}
+Las demás cartelas y todas las gargantas quedan por debajo de su umbral. Testera en el pie de las bases (7.2, E): $\Delta\sigma\le10{,}3\MPa<31$ \cumple.
+
+\subsection{Ejemplo: riel en el extremo de G8}
+Pie del extremo libre de G8 sobre el riel, $z=4\,118$: $\sigma_{max}=-17{,}9$, $\sigma_{min}=-78{,}3\MPa$ (compresión; el reglamento no distingue el signo).
+\begin{gather*}
+\Delta\sigma=78{,}3-17{,}9=60{,}4\MPa>F_{TH}=31\MPa\ (\text{E, ítem 7.2, }R\le50\text{ mm})\\
+N_{adm}=\frac{327\cdot11\times10^8}{60{,}4^3}=\resultado{1{,}63\times10^6\ \text{ciclos}}\\
+\text{(el chaflán recto no cambia la categoría E del CIRSOC; ver \S\ref{sec:op})}
+\end{gather*}
+
+\subsection{Lectura del umbral}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item 18 verificaciones de barras y 5 de cartelas superan el umbral de vida ilimitada; la verificación depende del número de ciclos, que se cuenta en \S\ref{sec:op}.
+\item Con la ISO, barrida en clase B y entrada a la pila en clase C (\S\ref{sec:clases}), todo verifica con la geometría fabricada.
+\end{itemize}
+
+%=====================================================================
+\section{Operación del redler y ciclos de carga}\label{sec:op}
+\subsection{Programa de vaciado (fuente)}
+Fuente: \emph{Nómade — Secuencias y programación, Chilindrina y Redler} (HTML del comitente; la geometría está desactualizada pero la operación es la vigente). Datos tomados del motor de la animación:
+\begin{table}[H]\centering\small\caption{Datos de operación del Rascador ST (carro del redler) y del puente.}
+\begin{tabularx}{\linewidth}{@{}lrX@{}}\toprule
+Dato & Valor & Origen en el HTML\\\midrule
+Recorrido del carro sobre el puente & $-9{,}25$ a $+8{,}79$ m & \texttt{travelMin}, \texttt{travelMax}\\
+Ancho de carril (huella del rascador) & 0,725 m $\Rightarrow$ 25 carriles & \texttt{RASCADOR\_META.g.swath}\\
+Avance del puente contra la pila por carril & 0,45 m & \texttt{RPLAN.D}\\
+Densidad aparente de la arena & 1,5 t/m³ & fórmula de avance \texttt{vz}\\
+Velocidades: carro / puente & 20 / 14 m/min & tabla de motores\\
+Arena por evento: perfil estándar / alternativo & 231,8 / 233,6 t & \texttt{FRAC.std}, \texttt{FRAC.alt}\\
+Eventos por locación & 185 + 25 = 210 (12 por día) & \texttt{FRAC}, programa de inyección\\
+\bottomrule\end{tabularx}\end{table}
+Secuencia: el carro se ubica en un carril; el puente avanza contra la pila (excavación), retrocede y el carro traslada al carril siguiente; al llegar al último carril invierte el sentido.
+
+\subsection{Ciclos por locación}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Arena por locación: $185\cdot231{,}8+25\cdot233{,}6=48\,730$ t.
+\item Arena por entrada a la pila: $0{,}725\cdot0{,}45\cdot h\cdot1{,}5$ t. Altura del frente $h=1$ m (comitente: ángulo de reposo de 42°, frente de aproximadamente 1 m) $\Rightarrow$ 0,49 t por entrada.
+\item \textbf{Entradas a la pila:} $48\,730/0{,}49\approx99\,600$ por locación. Cada una es un ciclo chico en posición fija del carro: excavación, empuje lateral e inercias, que aparecen y desaparecen.
+\item \textbf{Barridas del carro:} $99\,600/25\approx3\,980$ por locación. Cada una lleva el carro de punta a punta: es el ciclo grande de las 7 posiciones. Se cuenta cada barrida como un ciclo completo, del lado seguro (en rigor hacen falta ida y vuelta).
+\item Vida de proyecto (comitente): 10 años × 13 locaciones = \textbf{130 locaciones}: $5{,}2\times10^5$ barridas y $1{,}3\times10^7$ entradas a la pila.
+\end{itemize}
+
+\subsection{Rangos de tensión por tipo de ciclo}
+En cada punto se separa el rango total en dos: $\Delta\sigma_A$, el de la barrida (máximo menos mínimo entre todas las posiciones y combinaciones, del lado seguro) y $\Delta\sigma_P$, el de la entrada a la pila (máximo menos mínimo entre combinaciones con el carro quieto, el mayor de las 7 posiciones).
+
+\subsection{Daño acumulado (CIRSOC 301, expresión 3.1 y regla de Miner)}
+\[D=\frac{n_A\,\Delta\sigma_A^3+n_P\,\Delta\sigma_P^3}{327\,C_f}\le1\]
+Del lado seguro, los ciclos de entrada a la pila se suman aunque estén por debajo del umbral $F_{TH}$. Pesan poco en las cartelas (6\,\% en G8), pero en el riel bajo los montantes son más de la mitad del daño: sin ellos $D_{130}$ bajaría de 0,49 a 0,21.
+\begin{table}[H]\centering\small\caption{Los 12 puntos con mayor daño. $N_{loc}$: locaciones admisibles; $D$: daño en 130 locaciones.}
+\begin{tabular}{@{}llllrrrr@{}}\toprule
+Cód. & Pieza verificada & Soldada a & Cat. & $\Delta\sigma_A$ & $\Delta\sigma_P$ & $N_{loc}$ & $D_{130}$\\\midrule
+T1 & Riel HEB 120 & Montante o columna 50 & E & 52,3 & 19,9 & 265 & 0,49\\
+T1 & Riel HEB 120 & Columna 80 & E & 52,6 & 17,6 & 321 & 0,41\\
+C1 & Riel HEB 120 & R-ALA L300 & E & 52,5 & 17,5 & 324 & 0,40\\
+G1 & Riel HEB 120 & G8 & E & 60,4 & 8,1 & 387 & 0,34\\
+G1 & Riel HEB 120 & G9 & E & 44,3 & 15,6 & 497 & 0,26\\
+C1 & Riel HEB 120 & R-ALA L500 & E & 52,4 & 6,2 & 604 & 0,22\\
+T1 & Cordón 120 & Transversal 80 & E & 50,9 & 8,0 & 624 & 0,21\\
+T1 & Cordón 120 & Columna 80 & E & 50,9 & 8,0 & 624 & 0,21\\
+G1 & Cordón 120 & G9 & E & 44,5 & 7,2 & 927 & 0,14\\
+G1 & Cordón 120 & G5 & E & 44,3 & 7,1 & 939 & 0,14\\
+R2 & Cordón 120 & HI & E & 43,7 & 7,0 & 981 & 0,13\\
+R2 & Cordón 120 & EI & E & 41,7 & 6,5 & 1136 & 0,11\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Ejemplo: riel en el pie de los montantes} (categoría E, $C_f=11\times10^8$):
+\begin{gather*}
+D_{loc}=\frac{3\,983\cdot52{,}3^3+99\,600\cdot19{,}9^3}{327\cdot11\times10^8}=\frac{5{,}70\times10^8+7{,}85\times10^8}{3{,}60\times10^{11}}=3{,}77\times10^{-3}\\
+N_{loc}=1/D_{loc}=265\qquad D_{130}=130\cdot3{,}77\times10^{-3}=\resultado{0{,}49}\ \text{\cumple}
+\end{gather*}
+Cartelas en el extremo del tubo (4.1, E), con 3\,980 barridas a $\Delta\sigma=43{,}0$ MPa (G8): $D_{130}=0{,}11$. Gargantas (F): debajo del umbral.
+
+\textbf{Conclusión.} Con la operación real y la vida de proyecto, el puente verifica con el CIRSOC 301 con un daño máximo de 0,49. Para la ISO 5049-1, la barrida ($5{,}2\times10^5$ ciclos) es de clase B y la entrada a la pila ($1{,}3\times10^7$), de clase C (\S\ref{sec:clases}). Si el frente de pila es mayor que 1 m, los ciclos bajan en la misma proporción; si es menor, suben, y con más de $6\times10^5$ barridas en la vida (por ejemplo, frente de 0,87 m con 130 locaciones) la barrida pasa a clase C.
+
+%=====================================================================
+\section{Geometría fabricada y criterio de referencia}\label{sec:cambios}
+Las cartelas G8 y las chapas de cierre R-ALA ya están cortadas, con los extremos a 90°, y no es viable modificarlas en taller (comitente, 01/12). Lo mismo vale para las demás cartelas que terminan a 90° sobre una barra. Se verifican tal como están.
+\begin{table}[H]\centering\small\caption{Detalles con $U_C>0{,}95$ (todo el ciclo en clase C). Con el criterio adoptado (\S\ref{sec:clases}) todos verifican.}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccccc@{}}\toprule
+Detalle & ISO (caso) & $U_C$ (ref.) & $U$ adopt. & CIRSOC & $D_{130}$ & $N_{loc}$\\\midrule
+Riel en el extremo de G8 & 442 (K4) & \textcolor{bad}{1,13} & \textcolor{ok}{0,85} & 7.2 (E) & 0,34 & 387\\
+Cordón en el extremo de G9 / G5 & 442 (K4) & \textcolor{bad}{1,03} & \textcolor{ok}{0,78} & 7.2 (E) & 0,14 & 927\\
+Riel en el extremo de R-ALA L300 & 441 (K4) & \textcolor{bad}{1,02} & \textcolor{ok}{0,79} & 7.2 (E) & 0,40 & 324\\
+Cordón ranurado, llave HI (R2) & 443 (K4) & \textcolor{bad}{1,01} & \textcolor{ok}{0,76} & 4.1 (E) & 0,13 & 981\\
+Riel en el extremo de R-ALA L500 & 441 (K4) & \textcolor{warn}{0,99} & \textcolor{ok}{0,76} & 7.2 (E) & 0,22 & 604\\
+Cordón ranurado, lengüeta EI (R2) & 443 (K4) & \textcolor{warn}{0,99} & \textcolor{ok}{0,75} & 4.1 (E) & 0,11 & 1\,136\\\bottomrule
+\end{tabular}\end{table}
+\textbf{Lectura.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item Con las dos familias de ciclos en su clase (\S\ref{sec:clases}), el máximo es 0,85: \textbf{la ISO verifica sin modificar ninguna chapa} hasta 150 locaciones.
+\item El CIRSOC 301 (reglamento vigente) verifica con la cantidad real de ciclos y la regla de Miner: daño máximo 0,40 en estos detalles, con un margen de 2,5 veces sobre la vida de proyecto (\S\ref{sec:op}).
+\item Si la vida supera las 150 locaciones, los cuatro primeros renglones de la tabla (cinco detalles) pasan 1 con la ISO (hasta 13\,\%), aunque el CIRSOC siga verificando hasta 324 locaciones. En ese caso hay que repetir esta memoria.
+\item Con el criterio de referencia superan 1 solo 2 de las 32 G8 sobre el riel, 2 de las 4 R-ALA L300 y 3 de los 40 extremos de G5/G9 sobre el cordón: los de los nudos donde para la rueda del carro y los de la unión central.
+\end{enumerate}
+\textbf{Medidas recomendadas (no son condición para verificar).}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Cordón de calidad especial que envuelve el extremo de la chapa (CIRSOC 301 J.2.2(b)(2): retorno de al menos 2 veces el cateto), sin arranques ni paradas en la esquina y con el pie amolado en el extremo. Las normas no le dan crédito en la categoría, pero baja la entalla real.
+\item Inspección visual de esos pies, que son los puntos de inicio de fisura del puente: en el montaje, a las 15 locaciones y después cada 15 locaciones, con limpieza previa y registro fotográfico. Ante una indicación lineal en el pie: retirar de servicio y evaluar. La cadencia es una propuesta, no sale de la norma; se ajusta al manual de mantenimiento.
+\end{itemize}
+
+\section{Dónde la calidad especial es obligatoria}\label{sec:especial}
+Calidad especial de filete (tabla 9): bordes sin entallas, amolados donde haga falta. Requisitos de ejecución del proyecto (memoria de fatiga Rev.\,2, \S5): filete continuo alrededor de todo el tubo, sin arranques ni paradas en las esquinas; pie sin mordeduras ni solapes, transición suave; sin cráteres; visual del 100\,\% por personal calificado, con registro.
+
+\begin{table}[H]\centering\small\caption{Soldaduras en las que la calidad especial (K3) es la que permite verificar con el criterio de referencia ($U_C$ con K4 $>1$). Con el criterio adoptado verificarían también con K4.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X cccr@{}}\toprule
+Soldadura & $U_C$ K4 & $U_C$ K3 & $U$ adoptado K4 & Con $U_C>1$ en K4\\\midrule
+Montantes y columnas 50×50 sobre el riel (lado del montante) & 1,25 & 0,71 & 0,84 & 2 de 36\\
+Montantes 50×50 sobre la Pratt & 1,14 & 0,65 & 0,77 & 4 de 40\\
+Transversal inferior y columna central sobre el extremo del cordón (unión central) & 1,18 & 0,81 & 0,90 & 8 de 24\\
+Columnas centrales y montantes sobre el riel (lado del riel) & 1,02 & 0,66 & 0,79 & 4 de 44\\
+\bottomrule\end{tabularx}\end{table}
+\textbf{Decisión: se mantiene la calidad especial} en estas soldaduras y, como criterio del proyecto (memoria del puente Rev.\,0), en todo el puente. Con el criterio adoptado no sería necesaria (máximo 0,90 con K4), pero es una terminación verificable a ojo, casi sin costo, y deja a estas uniones verificando también con el criterio de referencia, es decir, más allá de las 150 locaciones. G8, R-ALA y R2 no tienen alternativa K3 con la geometría fabricada.
+
+%=====================================================================
+\section{Tabla de soldaduras para planos}\label{sec:planos}
+\begin{table}[H]\centering\footnotesize\caption{Especificación por tipo. Todos los filetes en todo el contorno de la unión, salvo indicación. Inspección: visual 100\,\%.}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.2cm}ccc>{\raggedright\arraybackslash}X@{}}\toprule
+Unión & Filete $w$ & Calidad & Ítem & Caso & Observación\\\midrule
+Barra 50×50 sobre barra o riel & 4,5 & especial & 348/347 & K3 & continuo, sin parar en esquinas\\
+Barra 80×80 sobre barra o riel & 6 & especial & 348/347 & K3 & ídem\\
+Transversal superior sobre R-ALA & 6 & especial & 348 & K3 & \\
+Tubo ranurado sobre cartela & 4,5 / 6, 4 cordones & especial & 443 & K4 & solape del STEP (\S\ref{sec:gus})\\
+Cordón ranurado central con EI / HI & a confirmar & especial & 443 & K4 & $U=0{,}76$ ($U_C=1{,}01$): no reducir solape ni garganta\\
+G8 sobre riel o cordón & a confirmar & especial & 442 & K4 & cordón envolviendo el extremo, pie amolado; recorte de 14 no se suelda\\
+Otras cartelas sobre barras & a confirmar & especial & 442 & K4 & \\
+R-ALA sobre bordes de alas del riel & a confirmar & especial & 441 & K4 & cordón envolviendo las esquinas, pie amolado\\
+R-AL a alma y alas & a confirmar & normal o especial & 333 & K3 & esquinas recortadas 8 mm (STEP)\\
+Tubo a tope sobre chapa (BLT-G, BS-G) & a confirmar & especial & 414 & K4 & \\
+Base roscada sobre testera & 10 (plano) & especial & 444 & K4 & ver memoria de uniones abulonadas Rev.\,4\\
+E / ES sobre columna central & a confirmar & especial & 444 & K4 & \\
+H / HS sobre columna central & a confirmar & especial & 344 & K3 & \\
+\bottomrule\end{tabularx}\end{table}
+Catetos confirmados el 01/12: 4,5 mm en tubos 50×50×4,75 y 6 mm en 80×80×6,35; base–testera 10 mm (especificación de soldadura Rev.\,0). Los de cartelas sobre barras y de chapas de llave, a definir en planos (no intervienen en la fatiga del metal base; si se achican por debajo del tubo, repetir \S\ref{sec:gus}).
+
+\section{Fuera del STEP}\label{sec:fuera}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Apoyos de la cinta} (salientes 50×50 de RISA, M609–M653), que no están en el STEP: con las cargas del 30/11 el más exigido es M610 en N362 ($\sigma_{dom}=48{,}3$, $\kappa=-0{,}41$): \textbf{1,40 con K4 y 0,80 con K3} (curvas y criterio de la Rev.\,2; a rehacer con las curvas y clases de esta revisión cuando se defina la unión). Necesitan calidad especial y caso 348/347; su detalle final depende de la unión cinta–puente (en definición).
+\item \textbf{Carro del redler:} memoria de fatiga Rev.\,2 (cargas del 25/11): refuerzos 50×50 con 1,39 en K4 y 0,80 en K3. No se recalculó con las corridas del 30/11 ni con las curvas corregidas de \S\ref{sec:curvas} (en tracción pueden subir hasta 10\,\%).
+\item \textbf{Barra de rodadura sobre el riel:} no figura en el STEP. Si se suelda, el riel pasa a tener un filete longitudinal continuo (ítem 123, K1) y extremos de barra (441/341): hay que verificarlo.
+\end{itemize}
+
+\section{Pendientes}\label{sec:pend}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Aprobación del criterio de clases por tipo de ciclo} (\S\ref{sec:clases}) por el responsable del proyecto, con el límite de 150 locaciones.
+\item Plan de inspección visual de los pies críticos (\S\ref{sec:cambios}) en el manual de mantenimiento (recomendado).
+\item (Sin cambios de chapa: no hace falta repetir IDEA.)
+\item Confirmar en campo la altura típica del frente de pila (se usó 1 m) y el plan de vida (10 años × 13 locaciones); con más de 150 locaciones o un frente menor que 0,87 m, rehacer \S\ref{sec:clases} y \S\ref{sec:op}.
+\item Control de la pared del cordón por punto caliente (CIDECT Guía 8, tubos rectangulares; la guía del proyecto es un PDF escaneado sin texto: hay que leer las tablas de factores de concentración a mano). La memoria de nudos ya mostró tensiones locales de 69–82 MPa en el nudo 1.
+\item RISA: la junta central tiene 126 mm entre nudos y el STEP 238 mm (no cambia los resultados de esta memoria, que toma la tensión fuera de esa zona).
+\end{enumerate}
+
+\section{Resumen}
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item Se clasificaron todas las soldaduras del STEP del 01/12 con el ítem exacto de la tabla 18 a cada lado de la soldadura (74 verificaciones, \S\ref{sec:res}), con las cargas del 30/11 y la tensión en el pie de cada cordón.
+\item Con solo filetes, los ítems que pueden llegar a K3 son 341, 342, 344, 347, 348 y 333. Los detalles 443 (tubos y cordón ranurados), 414 y 444 con chapa de ½″ quedan en K4.
+\item \textbf{Curvas de la norma releídas} del escaneo a 300 dpi con ajuste de la grilla ($\pm1$ MPa), dibujadas sobre la norma con cada punto verificado (\S\ref{sec:curvas}). Las anteriores tenían hasta $-10$\,\% en K4 tracción (lado inseguro).
+\item \textbf{Clases por tipo de ciclo} (§7.2.1): barrida del carro en clase B ($5{,}2\times10^5$), entrada a la pila en clase C ($1{,}3\times10^7$) (\S\ref{sec:clases}). Interpretación del proyecto, a aprobar; válida hasta 150 locaciones.
+\item \textbf{ISO: verifican todas las soldaduras con la geometría fabricada}, máximo 0,85 (riel en el extremo de G8); R-ALA 0,79; cordón ranurado 0,76. Con todo el ciclo en clase C (referencia), cinco detalles superan 1 (hasta 1,13): rigen si la vida pasa de 150 locaciones.
+\item Calidad especial: se mantiene en todo el puente (criterio del proyecto); da margen más allá de las 150 locaciones en montantes, columnas y transversal sobre el riel y el cordón (\S\ref{sec:especial}). Inspección de los pies de G8 y R-ALA, recomendada.
+\item \textbf{CIRSOC 301, Ap.\,3:} con la operación real (10 años × 13 locaciones, \S\ref{sec:op}) el daño de Miner máximo es 0,49 (riel en el pie de los montantes): \textbf{verifica}. G8 fabricada: 0,34.
+\item Bulones: CIRSOC 301 §3.4(b), rango $\le15{,}2$ MPa $<48$ MPa, vida ilimitada (memoria de uniones abulonadas Rev.\,5).
+\item Correcciones acumuladas: 443 sin K3 con filetes; cartelas a 90° en 442; tensión del cordón central en el fondo de la ranura y no en el nudo de RISA; curvas de las tablas 20–24 releídas (Rev.\,7).
+\end{enumerate}
+\end{document}

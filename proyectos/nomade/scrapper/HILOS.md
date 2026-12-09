@@ -53,7 +53,7 @@ Primero el inventario y el plan; después las preguntas.
 ```
 Tarea: testera del carro del redler (diseño propio en cajón con bloques de rueda Demag DRS 200) e interfaz con la testera comercial de 80 t del puente.
 Estado: ESTADO.md §3 y §9. La testera del carro no tiene memoria. De la del puente faltan datos del proveedor (entre ejes real ≈ 2300 mm contra 3000 mm en RISA, freno, variador) y los planos de agujeros para el fabricante.
-Con V19: rueda del carro 51,3 kN (casos I y II) y 60,3 kN (caso III); estaba al 96–97 % con cargas anteriores: recalcular primero eso.
+Diseño hecho el 1–2 dic: cajón con A = 11 316 mm², planos de testera Rev. 1. De la testera del puente (proveedor SLS): confirmar si la banda de rodadura es Ø250 o Ø300 (con Ø250 la rueda no verifica); bajo la testera quedan 31 mm libres sobre el riel.
 Entregables: memoria de la testera del carro y planos de agujeros de la testera del puente.
 ```
 
@@ -65,8 +65,8 @@ Estado: ESTADO.md §3, §7 y §8. Memorias V19: via-puente/rev-6, rueda-riel-pue
 Abierto:
 1. Rueda–riel del puente: desgaste 112 % con clase T8. Calculá la clase real del mecanismo con las horas de traslación y leé FEM 2.131 (tabla T.4-2.4.1.5).
 2. Vía: durmiente cada 350 mm (tosca 71 %, riel 74 %) o cada 300 mm (63 % y 71 %).
-3. Riel del carro: sujeción vertical sin definir. Última idea: grapa que abraza el ala con bulón menor a M20 (aceptado). Con V19 la carga lateral sube 66 % (16,3 kN).
-4. Rueda–riel del carro con V19.
+3. Riel del carro: sujeción vertical. Propuesta en curso: grapa de recortes del tubo 120×120×6,35 con bulón M12 y placa soldada al HEB del otro lado. Faltan tres confirmaciones (ESTADO.md §8). Con V19 la carga lateral sube 66 % (16,3 kN).
+4. Rueda–riel del carro con V19: estaba al 75 % con margen hasta 62,3 kN; V19 da 60,3 kN. Formalizarlo.
 5. Topes de fin de carrera y paragolpes.
 ```
 
@@ -87,7 +87,8 @@ Abierto:
 ```
 Tarea: contrapeso de losas de hormigón, regulable entre 27,5 y 40 kN, en canasto soldado al carro.
 Estado: ESTADO.md §9. Memoria: contrapeso (uniones) Rev. 0, 27 nov, cargas anteriores.
-Abierto: planos del canasto soldado, sujeción e izaje de las losas, secuencia de montaje y desmontaje mensual, y recálculo con V19.
+Definido el 2 dic: canasto soldado al carro, parantes soldados a los anillos, sin vigas de cuelgue; 39,2 kN máximo y 37,85 kN nominal; planos del canasto Rev. 1.
+Abierto: memoria del contrapeso y canasto con el montaje por etapas (vuelco y ganchos en cada una), orejas de izaje, secuencia de desmontaje mensual y recálculo con V19.
 ```
 
 ## 7. Unión puente–cinta
@@ -111,4 +112,4 @@ Entregables: diseño con esquemas HOY / PROPUESTA y memoria de cada garra.
 ## Otros hilos que conviene abrir
 
 - **CAD y planos:** reorganización del SolidWorks (10.03 y 10.04), planos con los formatos de la empresa y tabla de soldaduras.
-- **Planta (interfaces):** pila, colectora, carpa y posiciones; es del proyecto Nómade, no solo de Scrapper.
+- **Planta (interfaces):** pila, colectora, carpa y posiciones; es del proyecto Nómade, no solo de Scrapper. Último estado (3 dic, chat «Integración del puente con cinta»): estudio de opciones con dos puentes, carpa simulada con presión interna y muro de contención lateral; el muro solo rinde si sube la cresta, y eso choca con bajar la boca a 9,0 m. Sin decidir.

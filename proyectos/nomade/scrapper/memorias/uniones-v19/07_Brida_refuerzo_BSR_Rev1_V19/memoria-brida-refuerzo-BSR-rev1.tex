@@ -1,0 +1,160 @@
+% =====================================================================
+%  MEMORIA — Junta del cordón según Shigley
+%  Formato: plantilla estándar del proyecto (memoria de testeras Rev. 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{acero}{HTML}{5B6670}
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{ok}{HTML}{2C7A4B}
+\definecolor{bad}{HTML}{B0372B}
+\definecolor{warn}{HTML}{9A6200}
+\definecolor{grua}{HTML}{E2A400}
+\definecolor{nueva}{HTML}{D85A30}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\Titulo}{Brida de refuerzo BSR (diagonal–testera)}
+\newcommand{\Subtitulo}{Placa G ½″ F-24 sobre base UT 1¼″ F-36 roscada, 6 bulones ISO 7412 M20 10.9}
+\newcommand{\TituloCorto}{Brida de refuerzo BSR}
+\newcommand{\Rev}{1}
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Memoria de cálculo — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok}}
+
+\usepackage{graphicx}\graphicspath{{fig/}}
+\newcommand{\Nm}{\,\mathrm{N\cdot m}}
+\newcommand{\U}[1]{\textbf{#1\,\%}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{0.8cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]{\Huge\bfseries Memoria de cálculo}\\[6pt]{\LARGE \Titulo}\\[4pt]{\large \Subtitulo}\\[8pt]{\color{grua}\rule{\linewidth}{3pt}}\\[0.5cm]
+\footnotesize\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento (bulón más cargado) & §6.3.1 & 16\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional & §6.3.2 & 2\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 13\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón & J.3.6 & 8\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 1\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento en G ($L_c=19$) & J.3.10 & 11\,\% & \cumple\\
+AISC 360-22 & Deslizamiento & J3.9 & 13\,\% & \cumple\\
+Rosca & Engrane en la base F-36 & VDI 2230 & 58\,\% & \cumple\\
+\bottomrule\end{tabularx}\\[0.5cm]\normalsize
+\begin{tabular}{rl}Criterios & \emph{Criterios de verificación de uniones abulonadas}, Rev.\,0\\ Geometría & STEP 10.03 del 07/12/2026\\
+Cargas & RISA V19 (14 corridas), 1708 estados\\ Elaboró & \Autor\\ Revisión & \Rev{} — 8 de diciembre de 2026\\\end{tabular}
+\vfill\begin{minipage}{0.94\linewidth}\small\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}). Primera emisión con la geometría del STEP del 07/12/2026 y los criterios Rev.\,0. Reemplaza, para esta brida, a la memoria de uniones a la testera Rev.\,0 (18/11/2026, concepto anterior).\end{minipage}
+\end{titlepage}\tableofcontents\newpage
+\section{Objeto y geometría}
+Placa G ½″ × 220 × 220, F-24, sobre la base UT 1¼″ × 220 × 220, F-36. 6 bulones verticales: $x=1132/1212/1292$, $z=-10\,289/-10\,449$ (paso 80 × 160). Bordes 30 mm. Un plano de corte. Los bulones atraviesan la base y entran en los agujeros sin rosca de la testera; el engrane es la base completa (31,75 mm).
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth,height=0.4\textheight,keepaspectratio]{f_brida_BSR.pdf}\caption{Vista tipo plano (IRAM 4502/4513). Cotas en mm.}\end{figure}
+\section{Cargas}
+\textbf{Origen.} RISA V19 integrado: 7 posiciones del redler × contrapeso 27,5 y 40 kN (14 corridas, Drive › 03 - Datos RISA). Mismas cargas que la unión central y los nudos. \textbf{Rev.\,1:} reemplaza las cargas de la Rev.\,0 (modelo integrado anterior, contrapeso 45 kN), por indicación de Fede del 07/12/2026: cargas solo de los datos de RISA del Drive (S-7 cerrado).
+
+\textbf{Camino de la carga.} En RISA todas las barras llegan a un único nudo sobre la testera. En la pieza real cada barra está soldada a su placa: a esta brida llegan diagonal de refuerzo 80×80 (M265 / M272). Se suman las fuerzas que esas barras hacen sobre el nudo (por equilibrio, la convención de signos se controló en el modelo) y se trasladan al centroide del grupo de bulones medido en el STEP (supuesto S-8: reparto por barra entre BLT y BS). Se cubren las cuatro esquinas del puente.
+
+\textbf{Fuerzas por bulón.} Corte en el plano de la placa: primario $F/n$ más secundario $M_n r/\sum r^2$. Tracción: las componentes fuera del plano ($F_n$, $M_u$, $M_v$) con giro alrededor del borde comprimido del patrón, $P_i=F_n/n+M\,y_i/\sum y_j^2$ con $y$ desde la fila extrema comprimida; es más exigente que el giro alrededor del centroide. No se suma acción de palanca (supuesto S-10; la placa G de ½″ apoya sobre la base de 1¼″).
+\section{Verificación según ISO 5049-1 (rige)}
+Un plano de rozamiento ($n=1$). $T_a=(F-N)\,\mu/\nu_T$ con $F=154{,}3\kN$, $\mu=0{,}30$, $\nu_T=1{,}4/1{,}25/1{,}1$.
+\begin{equation*}U=\frac{V/\nu}{T_a}:\quad V=8{,}04\kN,\ P=0{,}00\kN\ \text{(N3, IZQ27, LC\,8, caso I)}\ \Rightarrow\ U=\resultado{16\,\%}\quad\cumple\end{equation*}
+Tracción adicional, $N_a=0{,}12R_{p0,2}A_s/(\nu_a\Phi)$ con $l_g\approx48{,}5\mm$: $P=1{,}18\kN$ (N3, LC\,55) $\Rightarrow U=\resultado{2\,\%}$ \cumple.
+\section{Verificación según CIRSOC 301-2018 (LRFD)}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{Deslizamiento (J.3.8–J.3.9):} $\phi R_{str}=1{,}0\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot178\cdot1=60{,}3\kN$ por bulón $\times\,k_{sc}$. $V_u=8{,}04\kN$, $T_u=0{,}00\kN$: $U=\resultado{13\,\%}$ \cumple.
+\item \textbf{Corte del bulón (J.3.6):} $\phi F_{nv}A_b=0{,}75\cdot414\cdot314{,}2=97{,}5\kN$: $U=8\,\%$ \cumple.
+\item \textbf{Tracción + corte (J.3.7):} $U=1\,\%$ \cumple.
+\item \textbf{Aplastamiento en la placa G (J.3.10):} $L_c=30-11=19\mm$, $t=12{,}7\mm$, $F_u=340\MPa$: $\phi R_n=0{,}75\min(1{,}2\cdot19\cdot12{,}7\cdot340;\,2{,}4\cdot20\cdot12{,}7\cdot340)=73{,}8\kN$: $U=11\,\%$ \cumple. En la base roscada no hay aplastamiento: la carga entra por la rosca.
+\item \textbf{Geometría:} separaciones $\ge3d=60\mm$ \cumple; bordes 30 mm $\ge26\mm$ (interpretación I-2) \cumple.
+\end{itemize}
+\section{Rosca en la base F-36}
+$A_{SN}=55{,}0\mm^2/\mm$ (VDI 2230, supuesto S-5); engrane para que rompa el bulón antes que la rosca de la base: $L_{req}=A_sR_m/(0{,}6F_uA_{SN})+P=18{,}3\mm\le31{,}75\mm$: $U=58\,\%$ \cumple. Cumple el criterio de Fede de que no se barra ninguna rosca (01/12/2026).
+\section{AISC 360-22 (referencia)}
+Deslizamiento con $T_b=179\kN$: 13\,\% \cumple.
+\section{Resumen}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento (bulón más cargado) & §6.3.1 & 16\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional & §6.3.2 & 2\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 13\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón & J.3.6 & 8\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 1\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento en G ($L_c=19$) & J.3.10 & 11\,\% & \cumple\\
+AISC 360-22 & Deslizamiento & J3.9 & 13\,\% & \cumple\\
+Rosca & Engrane en la base F-36 & VDI 2230 & 58\,\% & \cumple\\
+\bottomrule\end{tabularx}\end{table}
+Los cordones de soldadura de la base a la testera y de la placa G a las barras se verifican en la memoria de nudos soldados.
+\section{Registro de supuestos y pendientes}\label{sec:sup}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule ID & Dato & Estado\\\midrule
+S-7 & Cargas: RISA V19 del Drive (decisión de Fede, 07/12/2026) & cerrado\\
+S-8 & Reparto por barra entre BLT y BS (cada barra a su placa) & a verificar\\
+S-9 & Fuerza de la diagonal aplicada en el centroide del grupo (RISA modela el nudo con un rígido) & a verificar\\
+S-10 & Sin acción de palanca (placa ½″ sobre base 1¼″) & a verificar con el FEM de la brida\\
+S-5 & Área de rosca VDI 2230 (fuente secundaria) & a verificar\\
+C-1 & Apriete $\ge178\kN$ & método a definir\\
+\bottomrule\end{tabularx}\end{table}
+\end{document}

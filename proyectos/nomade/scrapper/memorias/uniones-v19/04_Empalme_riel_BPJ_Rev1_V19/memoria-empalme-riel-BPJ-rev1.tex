@@ -1,0 +1,187 @@
+% =====================================================================
+%  MEMORIA — Junta del cordón según Shigley
+%  Formato: plantilla estándar del proyecto (memoria de testeras Rev. 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{acero}{HTML}{5B6670}
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{ok}{HTML}{2C7A4B}
+\definecolor{bad}{HTML}{B0372B}
+\definecolor{warn}{HTML}{9A6200}
+\definecolor{grua}{HTML}{E2A400}
+\definecolor{nueva}{HTML}{D85A30}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\Titulo}{Unión central — empalme del riel BPJ (E1)}
+\newcommand{\Subtitulo}{Chapa exterior ⅜″ F-24 + alma del HEB 120 + chapa interior 1¼″ F-36 roscada, 6 bulones ISO 7412 M20 10.9}
+\newcommand{\TituloCorto}{empalme del riel BPJ (E1)}
+\newcommand{\Rev}{1}
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Memoria de cálculo — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok}}
+
+\usepackage{graphicx}\graphicspath{{fig/}}
+\newcommand{\Nm}{\,\mathrm{N\cdot m}}
+\newcommand{\U}[1]{\textbf{#1\,\%}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{0.8cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]{\Huge\bfseries Memoria de cálculo}\\[6pt]{\LARGE \Titulo}\\[4pt]{\large \Subtitulo}\\[8pt]{\color{grua}\rule{\linewidth}{3pt}}\\[0.5cm]
+\footnotesize\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento (bulón y plano más cargado) & §6.3.1 & 56\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional & §6.3.2 & 10\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 39\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón (rosca incluida) & J.3.6 & 28\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 4\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento ($L_c$ mínimo) & J.3.10 & 98\,\% & \cumple\\
+AISC 360-22 & Deslizamiento / corte & J3.9 / J3.7 & 39\,\% & \cumple\\
+Cota & CIRSOC deslizamiento / ISO, carga del lado seguro & §\ref{sec:cota} & 107\,\% & \nocumple\\
+Rosca & Engrane en la chapa F-36 (barrido) & VDI 2230 & 58\,\% & \cumple\\
+\bottomrule\end{tabularx}\\[0.5cm]\normalsize
+\begin{tabular}{rl}Criterios & \emph{Criterios de verificación de uniones abulonadas}, Rev.\,0\\
+Geometría & STEP 10.03 del 07/12/2026\\ Cargas & RISA V19 (14 corridas: 7 pos. × CP 27,5/40) + reparto FEM, 3416 estados\\
+Elaboró & \Autor\\ Revisión & \Rev{} — 8 de diciembre de 2026\\\end{tabular}
+\vfill\begin{minipage}{0.94\linewidth}\small\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}). \textbf{Rev.\,1:} cargas de RISA V19 (Drive › 03 - Datos RISA, 7 posiciones × contrapeso 27,5 y 40 kN); la Rev.\,0 usaba el modelo anterior con contrapeso de 45 kN. Cargas obtenidas con el reparto por rigidez de la unión central (sección~\ref{sec:rep}), más una cota del lado seguro.\end{minipage}
+\end{titlepage}\tableofcontents\newpage
+\section{Objeto y geometría}
+Chapa exterior P ⅜″ (9,5) × 70 × 400, F-24; alma del HEB 120 (6,5); chapa interior R 1¼″ (31,75) × 70 × 400, F-36, roscada M20. 3 bulones por lado a 35, 95 y 155 mm de la junta, sobre el eje del HEB. Bulones roscados en R con engrane completo (decisión del 01/12/2026). Medidas del STEP (contorno de las chapas según su caja envolvente; las piezas reales pueden tener recortes para las columnas, que no cambian las distancias a los agujeros).
+\begin{figure}[H]\centering\includegraphics[width=0.8\linewidth,height=0.42\textheight,keepaspectratio]{f_llave_BPJ.pdf}\caption{Vista tipo plano de la unión (IRAM 4502/4513). Cotas en mm.}\end{figure}
+
+\section{Cargas: reparto entre los componentes de la unión central}\label{sec:rep}
+En el modelo RISA las columnas de las dos mitades no están unidas: lo que cruza la junta son el cordón (M639 / M637) y el riel (M643 / M641), con sus seis esfuerzos en el plano $x=0$. En la pieza real esas fuerzas pasan por cuatro caminos en paralelo: EI/HI, E/H, ES/HS y el riel (contacto a tope + BPJ). Se reparten con un modelo sólido de un reticulado de la junta (memoria de rigidez de la unión central Rev.\,1, actualizado a la geometría del STEP del 07/12/2026):
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Gmsh + scikit-fem, tetraedros cuadráticos (P2), malla de 20 mm, 529,506 grados de libertad; acero $E=200\,000\MPa$, $\nu=0{,}3$.
+\item Bulones como anillos de apriete ligados (unión por rozamiento sin deslizar); testas del riel en contacto (calce a tope garantizado, decisión del 26/11/2026).
+\item Mitad H empotrada a 700 mm de la junta; en la mitad E, 12 casos unitarios (1 kN o 1 kN·m en el plano de la junta, para el cordón y para el riel).
+\item Se suman las fuerzas de interfaz de cada componente; en los 12 casos la suma de los cuatro caminos más el contacto iguala la carga aplicada (error $<1\,\%$).
+\end{itemize}
+\begin{table}[H]\centering\footnotesize\caption{Fracción de cada carga unitaria que pasa por cada componente: $F_x$ (eje del puente) / $F_z$ (vertical), en kN por kN o por kN·m. Ejes del modelo: $x$ a lo largo del puente, $y$ normal al reticulado, $z$ vertical.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Caso & EI/HI & E/H & ES/HS & BPJ & Contacto ($F_x$)\\\midrule
+Cordón $F_x$ & 1{,}00 / 0{,}00 & 0{,}00 / −0{,}00 & 0{,}00 / −0{,}00 & 0{,}00 / 0{,}00 & −0{,}00\\
+Cordón $F_y$ & −0{,}00 / 0{,}00 & 0{,}00 / −0{,}00 & 0{,}00 / −0{,}00 & −0{,}00 / 0{,}00 & 0{,}00\\
+Cordón $F_z$ & 0{,}06 / 0{,}19 & 0{,}03 / 0{,}45 & −0{,}13 / 0{,}60 & −0{,}01 / −0{,}23 & 0{,}05\\
+Cordón $M_x$ & −0{,}00 / 0{,}00 & 0{,}00 / 0{,}00 & −0{,}00 / −0{,}00 & 0{,}01 / −0{,}00 & −0{,}01\\
+Cordón $M_y$ & −0{,}36 / 2{,}40 & 0{,}16 / −1{,}05 & 0{,}14 / −1{,}55 & 0{,}04 / 0{,}20 & 0{,}04\\
+Cordón $M_z$ & 0{,}00 / 0{,}00 & 0{,}00 / 0{,}00 & 0{,}01 / 0{,}01 & −0{,}29 / −0{,}01 & 0{,}27\\
+Riel $F_x$ & 0{,}00 / −0{,}01 & 0{,}00 / 0{,}00 & 0{,}07 / 0{,}00 & 0{,}22 / 0{,}00 & 0{,}71\\
+Riel $F_y$ & 0{,}00 / 0{,}00 & −0{,}00 / 0{,}00 & −0{,}00 / 0{,}01 & 0{,}03 / −0{,}01 & −0{,}03\\
+Riel $F_z$ & 0{,}07 / −0{,}24 & 0{,}02 / 0{,}46 & −0{,}23 / 0{,}66 & 0{,}03 / 0{,}12 & 0{,}11\\
+Riel $M_x$ & −0{,}01 / −0{,}04 & 0{,}00 / −0{,}03 & −0{,}08 / −0{,}07 & 0{,}39 / 0{,}14 & −0{,}30\\
+Riel $M_y$ & −0{,}19 / 0{,}00 & −0{,}02 / −1{,}05 & −1{,}41 / −1{,}14 & 0{,}38 / 2{,}19 & 1{,}24\\
+Riel $M_z$ & 0{,}00 / −0{,}00 & 0{,}00 / 0{,}00 & 0{,}05 / 0{,}00 & −0{,}90 / −0{,}00 & 0{,}85\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Lectura.} La tracción del cordón pasa entera por EI/HI. El corte vertical del cordón se reparte: ES/HS 60\,\%, E/H 45\,\%, EI/HI 19\,\% y el riel −23\,\%. La compresión del riel va 71\,\% por contacto, 22\,\% por BPJ y 7\,\% por ES/HS.
+
+Las matrices se aplican a los 1708 estados de RISA (14 corridas V19 × 2 reticulados × 61 LC). Como no hay en el modelo un elemento que fije qué mitad de RISA es la E del STEP, se calculan las dos correspondencias y se toma la envolvente: 1708 estados. Cada fuerza de interfaz da, por bulón, el corte por plano y la separación (tracción externa del bulón).
+
+\section{Verificación según ISO 5049-1 (rige)}
+Cargas del caso (combinación $\div\nu$). Por bulón y plano, $T\le T_a=(F-N)\,\mu/\nu_T$ con $F=154{,}3\kN$, $\mu=0{,}30$ y $\nu_T=1{,}4/1{,}25/1{,}1$ (tablas 12–13).
+\begin{equation*}U=\frac{T}{T_a}:\quad T=18{,}50\kN\ \text{(RCD40, -750, LC\,8, caso I)}\ \Rightarrow\ U=\resultado{56\,\%}\quad\cumple\end{equation*}
+Tracción adicional (§6.3.2, $N_a=0{,}12R_{p0,2}A_s/(\nu_a\Phi)$): $U=10\,\%$ \cumple.
+\section{Verificación según CIRSOC 301-2018 (LRFD)}
+Combinaciones de RISA como mayoradas (interpretación I-1).
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{Deslizamiento (J.3.8–J.3.9):} $\phi R_{str}=1{,}0\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot178\cdot2=120{,}7\kN$ por bulón, por $k_{sc}=1-T_u/(D_uT_b)$. Bulón más cargado $V_u=47{,}0\kN$ (suma de planos), $T_u=2{,}75\kN$: $U=\resultado{39\,\%}$ \cumple.
+\item \textbf{Corte del bulón (J.3.6):} por plano, $\phi F_{nv}A_b=0{,}75\cdot414\cdot314{,}2=97{,}5\kN$; $V=27{,}8\kN$: $U=28\,\%$ \cumple.
+\item \textbf{Tracción + corte (J.3.7):} $F'_{nt}=1012-2{,}5f_v\le778$: $U=4\,\%$ \cumple.
+\item \textbf{Aplastamiento (J.3.10):} del lado seguro con el $L_c$ más chico de la pieza ($L_c=24\mm$, $t=6{,}50\mm$): $\phi R_n=0{,}75\min(1{,}2L_ctF_u;\,2{,}4dtF_u)=47{,}7\kN$; $V=47{,}0\kN$: $U=98\,\%$ \cumple.
+\end{itemize}
+\subsection{Cota del lado seguro: riel sin contacto}\label{sec:cota}
+Si el contacto a tope no existiera, toda la compresión del riel ($N_{\max}=319{,}1\kN$, CEN40, LC\,11) pasaría por los 3 bulones de un lado: $V=106{,}4\kN$ por bulón. CIRSOC: $U=V/(2\,\phi R_{str})=106{,}4/(2\cdot60{,}3)=\resultado{88\,\%}$; ISO (caso I): $U=\resultado{107\,\%}$. \nocumple.
+\subsection{Rosca en la chapa F-36}
+Área de corte de la rosca interior por mm de engrane (VDI 2230; fórmula de fuente secundaria, supuesto S-5): $A_{SN}=\pi d\,[P/2+(d-D_2)\tan30^\circ]/P=55{,}0\mm^2/\mm$. Engrane para que rompa antes el bulón ($A_sR_m=245\cdot1040=254{,}8\kN$) que la rosca de la chapa ($0{,}6F_u$, $F_u=490\MPa$), más un paso:
+\begin{equation*} L_{req}=\frac{A_sR_m}{0{,}6F_uA_{SN}}+P=\resultado{18{,}3\mm}\ \le\ 31{,}75\mm\quad\Rightarrow\quad U=58\,\%\quad\cumple\end{equation*}
+\section{AISC 360-22 (referencia)}
+Con $T_b=179\kN$ y $F_{nv}=470\MPa$: deslizamiento 39\,\%, corte 25\,\%. \cumple.
+\section{Resumen}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}llXrl@{}}\toprule Norma & Verificación & Cláusula & Uso & Estado\\\midrule
+ISO 5049-1 & Deslizamiento (bulón y plano más cargado) & §6.3.1 & 56\,\% & \cumple\\
+ISO 5049-1 & Tracción adicional & §6.3.2 & 10\,\% & \cumple\\
+CIRSOC 301 & Deslizamiento con $k_{sc}$ & J.3.8, J.3.9 & 39\,\% & \cumple\\
+CIRSOC 301 & Corte del bulón (rosca incluida) & J.3.6 & 28\,\% & \cumple\\
+CIRSOC 301 & Tracción + corte del bulón & J.3.7 & 4\,\% & \cumple\\
+CIRSOC 301 & Aplastamiento ($L_c$ mínimo) & J.3.10 & 98\,\% & \cumple\\
+AISC 360-22 & Deslizamiento / corte & J3.9 / J3.7 & 39\,\% & \cumple\\
+Cota & CIRSOC deslizamiento / ISO, carga del lado seguro & §\ref{sec:cota} & 107\,\% & \nocumple\\
+Rosca & Engrane en la chapa F-36 (barrido) & VDI 2230 & 58\,\% & \cumple\\
+\bottomrule\end{tabularx}\end{table}
+\section{Registro de supuestos y pendientes}\label{sec:sup}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule ID & Dato & Estado\\\midrule
+S-3 & Reparto por rigidez (modelo sólido, anillos ligados, contacto del riel) & adoptado; cota del lado seguro incluida\\
+S-6 & Contorno de chapas según caja envolvente del STEP & a verificar con el plano de la pieza\\
+I-3 & Rosca en el plano de corte & del lado seguro\\
+C-1 & Apriete $\ge178\kN$ (CIRSOC) & método a definir\\
+S-5 & Área de rosca VDI 2230 (fuente secundaria) & a verificar\\
+\bottomrule\end{tabularx}\end{table}
+\end{document}

@@ -1,0 +1,276 @@
+% =====================================================================
+%  MEMORIA — Junta del cordón según Shigley
+%  Formato: plantilla estándar del proyecto (memoria de testeras Rev. 4)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\definecolor{acero}{HTML}{5B6670}
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{ok}{HTML}{2C7A4B}
+\definecolor{bad}{HTML}{B0372B}
+\definecolor{warn}{HTML}{9A6200}
+\definecolor{grua}{HTML}{E2A400}
+\definecolor{nueva}{HTML}{D85A30}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\Titulo}{Uniones abulonadas del puente redler}
+\newcommand{\Subtitulo}{SUBUniones abulonadas del puente redler}
+\newcommand{\TituloCorto}{Criterios de uniones abulonadas}
+\newcommand{\Rev}{0}
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Memoria de cálculo — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok}}
+
+\usepackage{graphicx}\graphicspath{{fig/}}
+\newcommand{\Nm}{\,\mathrm{N\cdot m}}
+\newcommand{\U}[1]{\textbf{#1\,\%}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries Criterios de verificación}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1cm]
+\begin{tabular}{rl}
+Alcance & 7 uniones abulonadas del puente redler (STEP 10.03 del 07/12/2026)\\
+Normas & ISO 5049-1:1994 · CIRSOC 301-2018 · AISC 360-22 · IRAM-IAS U 500-503:2012\\
+Control & Shigley, \emph{Diseño en ingeniería mecánica}, 9.ª ed., cap. 8\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — 7 de diciembre de 2026\\
+\end{tabular}
+\vfill
+\begin{minipage}{0.92\linewidth}\small
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}). Este documento fija, para todas las memorias de uniones abulonadas, qué norma se aplica en qué orden, con qué cargas, y de dónde sale cada factor. Las memorias de cada unión lo citan y no repiten la justificación.
+\end{minipage}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Alcance}
+\begin{table}[H]\centering\small\caption{Uniones abulonadas del STEP 10.03 (medidas en el CAD, 07/12/2026). Todas con bulón ISO 7412 M20×60 clase 10.9 y arandelas ISO 7416; las de la unión central con tuerca ISO 7414, las demás roscadas en la chapa F-36.}
+\footnotesize\begin{tabularx}{\linewidth}{@{}l>{\raggedright}Xc>{\raggedright}p{3.6cm}>{\raggedright}p{2.6cm}p{2.2cm}@{}}\toprule
+Unión & Piezas & Bul.  & Chapas (espesor, acero) & Cargas & Memoria\\\midrule
+EI/HI & lengüeta + horquilla, cordón inferior & 8 & ½″ + 2×¼″, F-24 & RISA integrado + reparto & Rev.\,3 (Shigley Rev.\,0–2)\\
+ES/HS & llave de 740, columnas & 20 & ½″ + 2×¼″, F-24 & reparto por rigidez & nueva\\
+E/H & llave de 250, columnas & 4 & ½″ + 2×¼″, F-24 & reparto por rigidez & nueva\\
+BPJ & empalme del riel (E1) en el alma del HEB & 6 & ⅜″ F-24 + 1¼″ F-36 roscada & RISA integrado + reparto & nueva\\
+BLT & brida lateral a la testera & 8 & ½″ F-24 + base 1¼″ F-36 roscada & Batch (1032) & nueva\\
+BS & brida superior a la testera & 6 & ½″ F-24 + base 1¼″ F-36 roscada & Batch (1032) & nueva\\
+BSR & brida de refuerzo a la testera & 6 & ½″ F-24 + base 1¼″ F-36 roscada & Batch (1032) & nueva\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Orden de verificación}
+Cada memoria verifica en este orden y presenta los resultados lado a lado:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{ISO 5049-1:1994} — norma específica del equipo; \textbf{rige}. Bulones de alta resistencia por rozamiento (§6.3) y chapas por tensiones admisibles (§5.3).
+\item \textbf{CIRSOC 301-2018} (LRFD, cap. J) — reglamento nacional de estructuras de acero. Deslizamiento, corte y tracción del bulón, aplastamiento, bloque de corte, área neta y reglas geométricas.
+\item \textbf{AISC 360-22} (LRFD, cap. J) — referencia; se informa sólo donde sus valores difieren del CIRSOC.
+\item \textbf{Shigley 9.ª ed., cap. 8} — control: rigidez del bulón y de los elementos (conos de Mischke), constante de la unión, separación, fluencia y fatiga del bulón.
+\end{enumerate}
+Una unión se declara \cumple{} sólo si cumple ISO 5049-1 y CIRSOC 301. AISC y Shigley no pueden aprobar algo que las dos primeras rechacen; si señalan un problema que las otras no ven, se informa.
+
+\section{Materiales}
+\begin{table}[H]\centering\small\caption{Aceros de las chapas. IRAM-IAS U 500-503:2012, tabla 1 (leída el 07/12/2026). Criterio de Fede (07/12/2026): \textbf{toda pieza roscada es F-36; todo lo demás, F-24}.}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Acero & $F_y$ ($e\le16$) & $F_y$ ($16<e\le40$) & $F_u$ (mín. de $R_m$) & Equivalente ISO 5049-1 (tabla 6)\\\midrule
+F-24 & 235 MPa & 225 MPa & 340 MPa & Fe 360\\
+F-36 & 355 MPa & 345 MPa & 490 MPa & Fe 510\\\bottomrule
+\end{tabular}\end{table}
+\textbf{Bulón ISO 7412 M20 clase 10.9.} $d=20\mm$, $A_b=\pi d^2/4=314{,}2\mm^2$, $A_s=245\mm^2$ (ISO 5049-1 tabla 14; Shigley tabla 8-1), agujero normal $d_h=22\mm$ (CIRSOC tabla J.3.3; medido en el STEP). Cada norma usa sus propios valores del material del bulón (tabla~\ref{tab:bulon}); no se mezclan.
+
+\begin{table}[H]\centering\small\caption{Propiedades del bulón 10.9 según cada fuente.}\label{tab:bulon}\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXp{3.3cm}l@{}}\toprule
+Fuente & Valor & Uso & Cláusula\\\midrule
+ISO 5049-1 & $R_{p0,2}=900$, $R_m=1000$–$1200\MPa$ & apriete y tracción admisible & §6.3.1.3\\
+CIRSOC 301-18 & $F_{nt}=778$; $F_{nv}=414$ (rosca incl.) / 517 (excl.) MPa & resistencias nominales & tabla J.3.2\\
+AISC 360-22 & $F_{nt}=780$; $F_{nv}=470$ / 580 MPa (grupo 150) & resistencias nominales & tabla J3.2\\
+Shigley & $S_p=830$, $S_{ut}=1040$, $S_y=940$, $S_e=162\MPa$ & rigidez, precarga, fatiga & tablas 8-9 y 8-17\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Cargas}
+\subsection{Origen}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Unión central (EI/HI, ES/HS, E/H, BPJ):} modelo RISA integrado con el redler en 7 posiciones (IZQ, IZC, RCI, CEN, RCD, DEC, DER); CEN e IZQ con contrapeso 45 kN. Esfuerzos de las barras que cruzan el plano de la junta: cordón inferior (M639 en $x=+750$, M637 en $x=-750$) y riel HEB. En RISA las columnas de las dos mitades no están unidas; el reparto entre las llaves se obtiene con el modelo sólido de la junta (sección~\ref{sec:reparto}).
+\item \textbf{Bridas a la testera (BLT, BS, BSR):} corridas Batch de RISA, 1032 combinaciones (decisión de Fede, 07/12/2026).
+\end{itemize}
+
+\subsection{Combinaciones y factores}
+Las combinaciones de RISA (planilla LC) son los casos de ISO 5049-1 ya multiplicados por $\nu$: por ejemplo I-1a $=1{,}5\,(L_1+L_4+L_6+L_7+L_{7Z})$.
+\begin{table}[H]\centering\small\caption{Combinaciones usadas.}
+\begin{tabular}{@{}lccl@{}}\toprule
+LC (RISA) & Caso ISO 5049-1 & $\nu$ (§5.3, §6.3.2) & Contenido\\\midrule
+8–17 & I & 1,5 & cargas principales\\
+18–53 & II & 1,33 & principales + adicionales\\
+54–68 & III & 1,2 & especiales (choques, bloqueo, punta apoyada)\\
+69–93 & vuelco (§9) & — & no se usan para uniones\\
+94–96 & servicio & 1 & no se usan para resistencia\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small\caption{Cómo entra cada combinación en cada verificación.}
+\begin{tabularx}{\linewidth}{@{}p{3cm}X>{\raggedright\arraybackslash}p{5.2cm}@{}}\toprule
+Verificación & Carga usada & Justificación\\\midrule
+ISO 5049-1 & combinación $\div\nu$ = carga del caso; se compara con admisibles que ya contienen $\nu$ o $\nu_T$ & §5.3: $\sigma_a=R_{p0,2}/\nu$; §6.3: $T_a$, $N_a$\\
+CIRSOC 301 / AISC 360 & combinación tal cual, como carga mayorada, contra $\phi R_n$ & \textbf{interpretación} aprobada por Fede (07/12/2026): $\nu$ hace de factor de carga; con $\phi$ queda del lado seguro\\
+Shigley & combinación $\div\nu$ (servicio) & cap. 8 trabaja con cargas de servicio\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Nota sobre el chequeo LRFD de las barras en RISA.} Compara $\nu\,S$ contra $\phi R_n$: aplica $\nu$ y $\phi$ a la vez y es más exigente que ISO 5049-1, que sólo pide $\nu\,S\le R_{p0,2}$. Para fluencia, el uso según ISO es aproximadamente el de RISA $\times\,0{,}9$. No hace falta rehacerlo.
+
+\subsection{Traslado de la carga al grupo}\label{sec:traslado}
+Se corta la pieza en el plano de la junta y se toma la acción de una mitad sobre la otra (ejes locales $u$ a lo largo de la barra, $v$ en el plano de las chapas, $n$ según el eje del bulón):
+\begin{equation*}
+\vec F=-(N,\,V_y,\,V_z),\qquad \vec M_0=-(T,\,M_y,\,M_z),\qquad \vec M_c=\vec M_0+\vec r\times\vec F
+\end{equation*}
+con $\vec r$ del centroide del grupo al punto de corte. Las componentes en el plano ($F_u$, $F_v$, $M_n$) dan corte en los bulones (Shigley ec.~8-56 y 8-57); las de fuera del plano ($F_n$, $M_u$, $M_v$) dan tracción:
+\begin{equation*}
+\vec F_i=\frac{(F_u,F_v)}{n}+\frac{M_n}{\sum r_j^2}(-v_i,\,u_i),\qquad
+P_i=\frac{F_n}{n}+\frac{M_u\,v_i}{\sum v_j^2}-\frac{M_v\,u_i}{\sum u_j^2}.
+\end{equation*}
+
+\subsection{Reparto entre los componentes de la unión central}\label{sec:reparto}
+El total que cruza la junta (cordón + riel) tiene cuatro caminos en paralelo: EI/HI, E/H, ES/HS y el riel (testas a tope + BPJ). La estática no alcanza para repartirlo; se usa:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{Reparto por rigidez:} modelo sólido de la junta (memoria de rigidez de la unión central Rev.\,1, actualizado a la geometría del STEP del 07/12) con casos unitarios; da una matriz de reparto que se aplica a los 896 estados.
+\item \textbf{Cota del lado seguro:} cada llave verificada además con todo el corte vertical de la junta, y BPJ con toda la compresión del riel como si no hubiera contacto.
+\end{enumerate}
+\textbf{EI/HI Rev.\,3} usa los esfuerzos de la barra del cordón tal como salen de RISA (toda la tracción del cordón pasa por la llave; es el camino directo). Cuando esté el reparto, se controla que no cambie el resultado.
+
+\section{ISO 5049-1:1994 — criterios}
+\subsection{Bulones de alta resistencia por rozamiento (§6.3)}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{Apriete} (§6.3.1): $\sigma_F=0{,}7\,R_{p0,2}$ (caso normal) $\Rightarrow F=0{,}7\cdot900\cdot245=154{,}4\kN$ (tabla 14: 155 kN, $M_a=610\Nm$).
+\item \textbf{Coeficiente de rozamiento} (tabla 12): superficies simplemente preparadas (sin pintura ni aceite, óxido quitado con cepillo) $\mu=0{,}30$. Coincide con la clase A del CIRSOC. Las chapas van sin granallar (decisión del 16/11/2026).
+\item \textbf{Seguridad al deslizamiento} (tabla 13): $\nu_T=1{,}4$ / 1,25 / 1,1 en los casos I / II / III.
+\item \textbf{Fuerza transmisible por bulón y por plano} (§6.3.1 y §6.3.2):
+\begin{equation*}T_a=\frac{(F-N)\,\mu\,n}{\nu_T}\qquad (n=1\text{ por plano});\qquad F=154{,}4\kN\Rightarrow T_a=33{,}1\ /\ 37{,}0\ /\ 42{,}1\kN\ (N=0).\end{equation*}
+\item \textbf{Tracción adicional admisible} (§6.3.2, tabla 15): $N_a=0{,}12\,R_{p0,2}\,A_s/(\nu_a\,\Phi)$, con $\Phi$ según $l_g/d$.
+\item \textbf{Fatiga:} los bulones HSFG no requieren verificación a fatiga (§7, texto previo a la tabla 18).
+\end{itemize}
+\subsection{Chapas (§5.3)}
+$\sigma_a=R_{p0,2}/\nu$ y $\tau_a=\sigma_a/\sqrt3$; tensión de comparación $\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\le\sigma_a$, en la sección neta.
+
+\section{CIRSOC 301-2018 (LRFD) — criterios}
+\begin{table}[H]\centering\small\caption{Verificaciones del cap. J y factores (texto leído el 07/12/2026).}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Estado límite & Expresión y factores & Cláusula\\\midrule
+Deslizamiento & $\phi R_{str}=\phi\,\mu\,D_u\,h_f\,T_b\,N_s$; $\phi=1{,}0$ (agujero normal), $\mu=0{,}30$ (clase A), $D_u=1{,}13$, $h_f=1{,}0$, $T_b=178\kN$ & J.3.8, tabla J.3.1\\
+Tracción + deslizamiento & $k_{sc}=1-T_u/(D_u\,T_b\,N_b)$ & J.3.9\\
+Corte del bulón & $\phi F_{nv}A_b$, $\phi=0{,}75$; $F_{nv}=414\MPa$ (rosca incluida, del lado seguro) & J.3.6, tabla J.3.2\\
+Tracción del bulón & $\phi F'_{nt}A_b$; $F'_{nt}=1012-2{,}5f_v\le778\MPa$ & J.3.7, tabla J.3.6\\
+Aplastamiento / desgarro & $\phi R_n$, $\phi=0{,}75$; $R_n=1{,}2\,L_c\,t\,F_u\le2{,}4\,d\,t\,F_u$ (la deformación en servicio es consideración de proyecto) & J.3.10\\
+Separación mínima & $s\ge3d=60\mm$ & J.3.3\\
+Distancia mínima al borde & 26 mm (bordes cortados térmicamente) / 34 mm (cizallados) & J.3.4, tabla J.3.4\\
+Distancia máxima & $\le12t$ y $\le150\mm$ & J.3.5\\
+Tracción en la chapa & fluencia $0{,}9F_yA_g$; rotura $0{,}75F_uA_e$, $A_e=A_n\le0{,}85A_g$ & J.4.1\\
+Bloque de corte & $0{,}75\,[0{,}6F_uA_{nv}+U_{bs}F_uA_{nt}]\le0{,}75\,[0{,}6F_yA_{gv}+U_{bs}F_uA_{nt}]$ & J.4.3\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Interpretación I-2:} las chapas se cortan con láser (proveedor GLO Industrial). Se toman como bordes cortados térmicamente (columna «cortados a soplete» de la tabla J.3.4): 26 mm.
+
+\section{AISC 360-22 — diferencias con el CIRSOC}
+\begin{table}[H]\centering\small\caption{Valores de AISC 360-22 que difieren del CIRSOC 301-18.}
+\footnotesize\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Dato & CIRSOC 301-18 & AISC 360-22 & Efecto\\\midrule
+$T_b$ (M20, 10.9 / grupo 150) & 178 kN & 179 kN & despreciable\\
+$F_{nv}$ rosca incluida / excluida & 414 / 517 MPa & 470 / 580 MPa & AISC da 13\,\% más\\
+$F'_{nt}$ & $1012-2{,}5f_v\le778$ & $1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt}$ & similar\\
+Separación mínima & $3d=60\mm$ & $2\tfrac23d=53{,}3\mm$ (3d preferido) & \textbf{CIRSOC más exigente}\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Shigley — criterios de control}
+Rigidez del bulón (ec. 8-17), de los elementos con conos de Mischke $\alpha=30^\circ$ (ec. 8-20) desde la cara de apoyo de la cabeza ($D_w=34\mm$, medida en el STEP), constante $C=k_b/(k_b+k_m)$, precarga $F_i=0{,}75\,F_p$ (ec. 8-31, unión no permanente), $F_p=A_tS_p$. Factores: fluencia $n_p$ (8-28), separación $n_0$ (8-30), fatiga por Goodman (8-38) y deslizamiento con la pérdida de apriete $(1-C)P$ (ec. 8-25), con $\mu=0{,}30$.
+
+\section{Apriete: diferencias entre normas}\label{sec:apriete}
+\begin{table}[H]\centering\small\caption{Precarga del M20 10.9 según cada fuente.}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{5.2cm}X@{}}\toprule
+Fuente & Precarga & Criterio\\\midrule
+ISO 5049-1 §6.3.1 & $F=154{,}4\kN$ ($0{,}7R_{p0,2}A_s$) & mínima garantizada por el método de apriete\\
+CIRSOC 301-18 tabla J.3.1 & $T_b=178\kN$ (mínima); media de instalación $D_uT_b=201\kN$ & la resistencia al deslizamiento supone $D_uT_b$\\
+Shigley ec. 8-31 & $F_i=0{,}75F_p=152{,}5\kN$ & unión no permanente\\\bottomrule
+\end{tabularx}\end{table}
+\textbf{Conflicto C-1.} Cada norma se verifica con su propia precarga. La especificación de montaje tiene que asegurar la del CIRSOC ($\ge178\kN$), que es la mayor. Con eso la de la ISO (155 kN) también se cumple. Queda a definir el método de apriete en obra (llave calibrada o DTI): ver registro de supuestos.
+
+\section{Registro de interpretaciones, conflictos y supuestos}\label{sec:sup}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXllX@{}}\toprule
+ID & Tema & Adoptado & Estado & Fuente / quién\\\midrule
+I-1 & Combinaciones de RISA ($\times\nu$) usadas como mayoradas en CIRSOC/AISC & sí & cerrado & Fede, 07/12/2026\\
+I-2 & Bordes láser = cortados térmicamente (tabla J.3.4) & 26 mm & a verificar & interpretación\\
+I-3 & Rosca en el plano de corte (CIRSOC $F_{nv}=414$) & del lado seguro & cerrado & largo de rosca $b=31$ de fuente secundaria; la salida de rosca puede llegar al plano\\
+C-1 & Precarga: ISO 155 kN vs CIRSOC 178 kN & cada norma con la suya; montaje $\ge178\kN$ & a definir & método de apriete\\
+S-1 & Material de chapas: roscadas F-36, resto F-24 & — & cerrado & Fede, 07/12/2026\\
+S-2 & $\mu=0{,}30$ (superficie clase A / simplemente preparada) & — & cerrado & Fede, 07/12/2026\\
+S-3 & Reparto de cargas entre llaves de la unión central & FEM + cota & en curso & sección~\ref{sec:reparto}\\
+S-4 & Dimensiones de bulón, tuerca y arandela (ISO 7412/7414/7416) & medidas del STEP; $b=31$ secundaria & a verificar & catálogo del proveedor\\\bottomrule
+\end{tabularx}\end{table}
+\end{document}

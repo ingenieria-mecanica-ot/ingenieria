@@ -13,26 +13,28 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
 | Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Riel HEB 0,93 en clase C con K3 |
 | Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
-| Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | Chat «IDEA Statica y RISA 3D» | — |
-| Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | Chat «IDEA Statica y RISA 3D», `fuentes_tex_memorias_V19.zip` | Chapa 80 %, deslizamiento 42 % |
-| Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | ídem | ≤ 15 % y ≤ 11 % |
-| Unión central | Empalme del riel | Rev. 1 (8 dic) | V19 | ídem | Aplastamiento 98 %; **la cota sin contacto entre rieles da 107 %, no verifica** |
-| Bridas a la testera | Lateral, superior y de refuerzo | Rev. 1 (8 dic) | V19 | ídem | 20 %, 12 % y 16 %; rosca 58 % |
-| Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | ídem | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
-| Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | ídem | — |
-| Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | ídem y proyecto clásico | Soldaduras ≤ 80,5 % |
+| Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |
+| Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | `uniones-v19/` (tex, figuras y PDF; sin scripts) | Chapa 80 %, deslizamiento 42 % |
+| Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | `uniones-v19/` | ≤ 15 % y ≤ 11 % |
+| Unión central | Empalme del riel | Rev. 1 (8 dic) | V19 | `uniones-v19/` | Aplastamiento 98 %; **la cota sin contacto entre rieles da 107 %, no verifica** |
+| Bridas a la testera | Lateral, superior y de refuerzo | Rev. 1 (8 dic) | V19 | `uniones-v19/` | 20 %, 12 % y 16 %; rosca 58 % |
+| Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | `uniones-v19/` | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
+| Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
+| Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
 | Cinta–puente | Unión cinta–puente | Rev. 2 (8 dic) | V19 | `union-cinta-puente/rev-2/` | Estática 79 %, fatiga 0,95 (poste fijo) |
 | Vía del puente | Vía del puente | Rev. 6 (8 dic) | V19 | `via-puente/rev-6/` | Durmiente cada 350 mm: tosca 71 %, riel 74 % |
 | Testera y traslación | Rueda–riel del puente | Rev. 3 (8 dic) | V19 | `rueda-riel-puente/rev-3/` | **Desgaste 112 % con clase T8: no verifica** |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
-| Riel del carro | Rueda–riel del carro | Rev. 2 (1 dic) | Anteriores | Chat «Diseño de testera y traslación» | Con V19 la rueda sube 10–17 % y la carga lateral 66 % |
+| Riel del carro | Rueda–riel del carro | Rev. 2 (1 dic) | Anteriores | Chat «Diseño de testera y traslación» (`rueda-riel-rev2.zip`) | Rueda al 75 %, con margen hasta 62,3 kN por rueda; V19 da 51,3 y 60,3 kN: queda dentro, sin recalcular |
 | Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
 | Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |
 | Contrapeso | Contrapeso: uniones | Rev. 0 (27 nov) | Anteriores | Chat «Contrapeso para redler» | — |
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-Sin memoria: sujeción vertical del riel del carro, garra antivuelco del puente contra el riel A75, testera del carro.
+Sin memoria: sujeción vertical del riel del carro (grapa), garra antivuelco del puente contra el riel A75, testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
+
+Las memorias de `uniones-v19/` compilan (controlado el 9 dic); sus scripts de cálculo no vinieron en el paquete.
 
 Cargas V19 ya procesadas por unión: `_cargas-v19/uniones_datos.json` (junta central: 319 kN de tracción en el larguero y 319 kN de compresión en el riel).
 
