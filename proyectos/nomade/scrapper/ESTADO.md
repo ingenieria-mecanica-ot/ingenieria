@@ -22,12 +22,10 @@
 
 ## 2. Fatiga
 
-- **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación: 10 años, 13 locaciones por año, 4 pozos, 168 etapas.
+- **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación (D-52): 5 años, 13 locaciones por año, 210 eventos por locación (HTML de secuencias), 1,6 t/m³.
 - **Cargas anteriores:** con K3, máximo 76–80 % (fatiga Rev. 2).
-- **V19 (fatiga de barras Rev. 8, 8 dic, A VERIFICAR), clase C con K3:** riel HEB 0,93 (en la estación de un tope lateral), salientes 0,85, cordón inferior 0,83, refuerzos del carro 0,83. Con filete común (K4) no verifican 41 puntos: K3 es obligatoria. Otra sesión (fatiga Rev. 3, proyecto clásico) dio 0,89 en el mismo riel con otra lectura de curvas: hay que unificar.
-- **Ciclos (definido en la Rev. 7 y usado en la Rev. 8):** hay dos familias. La barrida del carro (5,2 × 10⁵ en 130 locaciones) y la entrada a la pila, que es el avance del puente (1,3 × 10⁷). La traslación del puente cuenta para la fatiga. El contrapeso es fijo en operación: el ciclo se arma por contrapeso y gobierna el peor.
-- **Cantidad de ciclos:** sale de un frente de pila de 1 m, que es un supuesto sin respaldo (2 dic); se quería justificar con la geometría del redler (STEP del redler del 2 dic) y pasar a 168 etapas.
-- **Falta:** decidir el criterio de clase: C en todo (registrado, 25 nov) o barrida en B y entrada a la pila en C (Rev. 7, daría 0,74); fatiga local en extremos de ranuras y esquinas de tubo; detalles de nudos.
+- **Fatiga de barras Rev. 9 (9 dic, EN PAUSA, sin revisión independiente)** en `memorias/fatiga-barras/rev-9/`: desde cero (D-54). Clase C por §7.2.1 con 7,28e5 ciclos (D-52). Con K3 todo verifica: riel HEB 0,93 (M431), salientes 0,84, cordón inferior 0,83. Hallazgo: los extremos libres a escuadra de las R-ALA y de las cartelas G8/G9 sobre el riel son K4 (D-53) y no verifican en 13 barras (máx. 1,48; CIRSOC 1,42). Arreglo propuesto sin rediseño: cartela con esquina R 60, R-ALA con doble arco R 100 (punta ojival), cordones amolados → ISO 0,93 y CIRSOC 0,80. Falta la aprobación de Fede. Esquema 3D: https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm
+- **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-038), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9.md`.
 
 ## 3. Testera y traslación del puente
 

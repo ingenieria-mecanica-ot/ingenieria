@@ -481,7 +481,7 @@ armado. El recorte de la cartela queda lejos del tubo de la diagonal; su efecto 
 \end{scope}
 \end{tikzpicture}
 \caption{Extremo de R-ALA (arriba, entre las alas) y de cartela (abajo, bajo el ala inferior). HOY a la izquierda y
-PROPUESTA a la derecha, con lo que se recorta en trazo naranja. Escala 1:2 aproximada; resto según STEP.}
+PROPUESTA a la derecha, con lo que se recorta en trazo naranja. Escala 1:2 aproximada; resto según STEP. Esquema 3D interactivo: \url{https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm}.}
 \end{figure}
 
 Con el arreglo ninguna barra supera 1: máximo <<P1U>> (<<P1b>>). La alternativa de chaflán recto a $60^\circ$ (caso 341)
@@ -523,7 +523,7 @@ Para las barras tubulares CIRSOC 301 Ap.~3 no trae una categoría de nudo de tub
 \item Responsable: aprobar el arreglo y la clasificación 342 de los extremos con radio (interpretación).
 \item Responsable: confirmar la analogía CIRSOC 7.1 para filetes (S-039).
 \item Topes laterales del riel del carro: sin definir (S-038). Si se sueldan con extremos a escuadra sobre el HEB, son K4 y no verifican.
-\item Esquema 3D interactivo HOY / PROPUESTA del arreglo (normas §8.2).
+
 \item Revisión independiente antes de emitir.
 \end{enumerate}
 

@@ -91,3 +91,7 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Rueda del carro como carga móvil propia (`movil.py` del hilo de fatiga de barras, 9 dic): viga continua del riel HEB superpuesta a RISA, y sus resultados (R-ALA 1,80; topes 1,17; variantes de montantes) | No es dato de RISA: es un modelo paralelo (D-46). La rueda no llega al extremo de la ranura: va un tope (D-48) |
 | Clase de fatiga supuesta: "clase B" en la unión cinta–puente (D-23) y "clase C" en la fatiga de barras Rev. 8 y Rev. 9 | No se supone: se determina por el funcionamiento del equipo según ISO 5049-1 (D-49) |
 | Decisión de topes sin soldar y detalle 341 en la ranura del riel (numerada D-45 en la rama del hilo de fatiga) | Salía de los resultados de la rueda móvil, descartada (D-46, D-48). El propio hilo la retiró |
+| Unificar la fatiga de barras Rev. 9 con la Rev. 3 de la otra sesión (HILOS §1, punto 1) | Fede, 9 dic: se calcula todo desde cero (D-54) |
+| Ciclos de la Rev. 7/8: 5,2e5 barridas en 130 locaciones y 1,3e7 entradas a la pila; clase B para la barrida y C para la entrada (Rev. 7) | Reemplazados por la cuenta de D-52 (vida 5 años, D-38, HTML de secuencias): 7,28e5 sumados → clase C |
+| 168 eventos por locación (2 dic) | El HTML de secuencias trae 210 (5 pozos × 42); Fede eligió usar el HTML (D-52) |
+| Chaflán recto a 60° en los extremos libres de R-ALA y cartelas (ISO 341) como arreglo recomendado | Verifica por ISO (0,93) pero el control CIRSOC queda en categoría E con 1,01; se recomienda el radio R > 50 mm (fatiga de barras Rev. 9) |

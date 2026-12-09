@@ -14,6 +14,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Los
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | 18 nov 2026 |
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | 9 nov 2026 |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | 8 nov 2026 |
+| Riel HEB 120 · extremos R-ALA y cartelas · HOY / PROPUESTA (fatiga Rev. 9) | https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm | 9 dic 2026 (v. 1796842723-27c6; fuente `artefactos/fatiga-extremos-heb/index.html`) |
 
 Fuera de la carpeta:
 - "Mapas de presión bajo placas de pie" es de otra persona y no se puede mover: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
