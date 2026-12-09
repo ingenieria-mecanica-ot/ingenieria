@@ -1,0 +1,879 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Unión cinta–puente (apoyos de la cinta)}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador de Scrapper · opción R2 · cargas RISA V19 · fijos en el centro}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Unión cinta–puente (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{3}
+\newcommand{\FechaRev}{9 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\usepackage{shigley-tikz}
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Deslizantes (20) & M20 10.9 sin pretensar, ovalado 22×50, arandela-placa 8\\
+Fijos (2) & M20 10.9 pretensado, en el centro (M646, M648)\\
+Común & poste 80×80×6,35, 2 cartelas, 2 cubrejuntas 50×150\\
+ & asiento y chapa vertical ½″\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Verificación estática (máximo) & 45\,\% & \cumple\\
+Fatiga, clase C (máximo) & \usowarn{91} & \cumple\\
+Fatiga con rozamiento (control) & 87\,\% & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994 (tensiones admisibles)\\
+Complementarias & CIRSOC 302-2005 (cap.\ 8), IRAM-IAS U 500-503:2012\\
+Cargas & RISA-3D V19 integrado, 14 corridas (datos-risa/V19)\\
+Geometría & STEP 10.03 (7 dic), CAD de la unión, STEP FLB Rev.~L\\
+Cálculo & \texttt{cargas\_rev3.py}, \texttt{calc\_rev3.py}, \texttt{memoria\_rev3.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S-027 espesor de arandela-placa; S-033 estructura de los reportes de RISA (bloques y columnas); S-R3-1 curvas σD de la t.21 digitalizadas (ver S-025); S-R3-2 τD de la t.24 en $\kappa$ = $-$1; S-R3-3 fuerza longitudinal de la cinta en el fijo nuevo; S-R3-4 material de la UPN 140 de la cinta (proveedor).
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar la unión entre la cinta (UPN 140) y el puente (transversal TS 80×80×6,35) en los 22 apoyos, a resistencia (ISO 5049-1 §5 y §6; pared del tubo por CIRSOC 302-2005 cap.~8) y a fatiga (ISO 5049-1 §7), con las 14 corridas de RISA V19. Son 20 apoyos deslizantes (M20 10.9 sin pretensar en agujero ovalado) y 2 fijos (M20 10.9 pretensado). \textbf{Desde esta revisión los 2 fijos están en el centro del puente} ($x=-63$, postes M646 y M648), decisión de F.~Allegri del 9 dic.
+
+\textbf{Fuera del alcance:} la cinta (proveedor), salvo el alma de su UPN bajo el contacto; los nudos del puente (memorias de nudos); el control con IDEA StatiCa, que se corre aparte en la PC del responsable.
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & 5 dic 2026 & Primera emisión (cargas RISA del 30/11, envolvente única).\\
+1 & 7 dic 2026 & Cubrejunta 50×150 en los 22 apoyos; contacto repartido; correcciones de la revisión independiente.\\
+2 & 8 dic 2026 & Cargas RISA V19 separadas en fijos y deslizantes; fatiga en clase B.\\
+3 & 9 de diciembre de 2026 & Fijos al centro ($x=-63$). Rozamiento según ISO §3.2.5 a): $\mu=0{,}25$, solo en el caso II; en fatiga, control. Pared del tubo por CIRSOC 302 cap.~8 (antes CIDECT, fuera por D-29). Fatiga en clase C con el ciclo real de cada apoyo ($\kappa$ de V19; la Rev.~2 suponía $\kappa=0$). Tabla de factores. Cargas leídas directamente de las 14 corridas del repo.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §3.2.5 a) y tabla 4 (rozamiento); §5.3, §5.4, t.6–t.8; §6.1–6.3, t.9–t.14; §7.1, §7.2.1–7.2.4, t.18 (342, 345, 449, 452), t.21 y t.24; t.7, t.14–t.16 & Rige. Leída en la sesión del 9 dic (.md e imágenes de página)\\
+CIRSOC 302-2005 & cap.~8: 8.1 b) ec.~8.1.3 y 8.1.4; 8.2 b) ec.~8.2.2 (fuerzas concentradas sobre tubos) & Leída en la sesión (decisión del 9 dic)\\
+IRAM-IAS U 500-503:2012 & t.1: F-24, $R_e=235\MPa$ ($e\le16$) & En el proyecto\\
+AISC 360-22 & J3.2: espesor de arandela-placa sobre ovalado largo & Fuente secundaria (S-027)\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item Retención R2: M20 sin pretensar en agujero ovalado, t.11 con la fila 5.6 como cota de la 10.9. — Estado: aprobada (I18-1, 4 dic).
+\item Contacto alma–chapa vertical repartido en 214 × 85. — Estado: aprobada (7 dic).
+\item Rozamiento: ISO §3.2.5 a) al pie de la letra ($\mu=0{,}25$, carga adicional, solo caso II, tabla 4); en fatiga (§7.1, caso I) solo como control rotulado. — Estado: aprobada (9 dic).
+\item Fuerza longitudinal de la cinta: V19 tiene la cinta fija en la punta; la $\Sigma F_x$ de cada línea se pasa entera al fijo nuevo de esa línea (no hay corridas nuevas). — Estado: \conf.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Acero de chapas y tubos (F-24) & $R_p=235\MPa$ & IRAM-IAS U 500-503 t.1\\
+Poste y transversal 80×80×6,35 & $A=1769\mmc$, $I=1{,}550\cdot10^6\,\mathrm{mm^4}$ & Numérico, $r_{ext}=2t$ (S18-1)\\
+UPN 140 (cinta) & $h=140$, $b=60$, $t_w=7$ & STEP FLB Rev.~L\\
+Alturas sobre la cara del transversal & poste 165,3; asiento 178; $e_F=225{,}5$; $e_H=225$ & STEP 10.03 y CAD de la unión\\
+Rozamiento acero–acero & $\mu=0{,}25$ & ISO 5049-1 §3.2.5 a)\\
+Compresión del transversal bajo los postes & $f\le32{,}9\MPa$ ($\times\nu$) & RISA V19 (\texttt{tension\_ts.py})\\
+Curvas de fatiga & t.21 (C): K3, K4; t.24 (C): $\tau_D(-1)=57$ / $67\MPa$ & Digitalizadas (S-R3-1, S-R3-2)\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Cargas}
+% =====================================================================
+\subsection{Origen y factores}
+Fuerza que cada apoyo hace sobre la cinta: suma, en el nudo superior, de las fuerzas de extremo del poste y del saliente de RISA, llevada a ejes globales ($X$ largo del puente, $Y$ vertical, $Z$ transversal). Se leen directamente las 14 corridas V19 (7 posiciones del carro $\times$ contrapeso de 27,5 y 40\,kN).
+\begin{table}[H]\centering\small\caption{Factores usados en cada verificación (no hay doble $\nu$).}
+\begin{tabularx}{\linewidth}{@{}p{3.6cm}p{4.2cm}X@{}}\toprule
+Verificación & Cargas & Resistencia\\\midrule
+ISO 5049-1 §5 y §6 & combinaciones de RISA, que ya traen $\nu$ (I: 1,5; II: 1,33; III: 1,2) & $R_p=\sigma_a\,\nu$ (§5.3), o $\sigma_w\nu$, $\tau\nu$ de t.10 y t.11 con el $\nu$ del caso: equivale a $\sigma\le\sigma_a$ con cargas sin $\nu$\\
+CIRSOC 302-2005 cap.~8 & las mismas ($\times\nu$) & $\phi R_n$ ($\phi=0{,}95$ fluencia, $0{,}70$ pandeo; tubo con costura: el menor de 8.1 b), lado seguro). Criterio del subproyecto: doble seguridad, declarada\\
+ISO 5049-1 §6.3 (bulón fijo) & $H\times\nu$ & $T_a$ de t.14, que ya incluye $\nu_T$: doble seguridad, cota\\
+ISO 5049-1 §7 (fatiga) & caso I $\div1{,}5$ (sin $\nu$) & $\sigma_D(\kappa)$ de t.21 / t.24, clase C\\
+Chequeo LRFD de RISA & — & no se usa\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{Rozamiento y posición de los fijos}
+\textbf{Norma.} ISO 5049-1 §3.2.5 a): «for structural parts with sliding friction: $\mu=0{,}25$». Es carga adicional (§3.2) y, según la tabla~4, entra solo en el caso II. La fatiga se verifica con las fuerzas del caso I (§7.1), así que el rozamiento no entra en la fatiga exigida; se agrega como control.
+
+\textbf{Cinemática (V19).} Los desplazamientos de nudos de V19 (\texttt{slip\_v19.py}, LC~8 y 94 desde el estado descargado) muestran que la cinta desliza respecto del puente en los deslizantes (hasta 1,85\,mm en servicio, LC~94). Con el fijo en la punta, el fijo junta el rozamiento de toda su línea. Con el fijo en el centro, las dos mitades deslizan en general en sentidos opuestos, pero no está demostrado para todos los cambios de posición del carro (la revisión independiente encontró casos en que una mitad casi no desliza). Por eso se toma la cota: el fijo recibe entero el rozamiento de la mitad que más carga, sin descontar la otra.
+\[H_{fijo}=\max\Bigl(\sum_{x_i<x_{fijo}}\mu\,N_i;\ \sum_{x_i>x_{fijo}}\mu\,N_i\Bigr)+\Bigl|\sum_{\text{línea}}F_x\Bigr|,\qquad N_i=\max(F_{v,i},0)+|F_{t,i}|.\]
+$\Sigma F_x$: fuerza longitudinal total que RISA da a la línea de la cinta (inercias); en V19 la toma el poste de la punta, y acá se pasa entera al fijo nuevo de la línea (interpretación~4). Con la misma regla, en la punta el fijo tomaría $H=16{,}4\kN$; en el centro, $11{,}81\kN$.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[yshift=1.4cm]
+\draw[sg/visible,fill=sgChapa!40] (-5.98,-0.75) rectangle (5.98,0.75);
+\draw[eje gris] (0,-1.0) -- (0,1.0); \node[rotulo,anchor=south] at (0,1.0) {junta central};
+\fill[sgReac] (-6.07,-0.49) rectangle (-5.89,-0.31000000000000005);
+\fill[sgReac] (-6.07,0.31000000000000005) rectangle (-5.89,0.49);
+\draw[sg/visible,fill=white] (-4.79,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-4.79,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-3.60,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-3.60,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-2.41,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-2.41,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-1.23,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-1.23,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-0.04,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-0.04,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (0.04,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (0.04,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (1.23,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (1.23,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (2.41,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (2.41,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (3.60,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (3.60,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (4.79,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (4.79,0.4) circle (0.07);
+\node[font=\small\bfseries,anchor=east] at (-6.28,0) {HOY};
+\node[rotulo,anchor=west] at (6.28,0) {$H=16{,}4\kN$};
+\end{scope}
+\begin{scope}[yshift=-1.4cm]
+\draw[sg/visible,fill=sgChapa!40] (-5.98,-0.75) rectangle (5.98,0.75);
+\draw[eje gris] (0,-1.0) -- (0,1.0); \node[rotulo,anchor=south] at (0,1.0) {junta central};
+\draw[sg/visible,fill=white] (-5.98,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-5.98,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-4.79,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-4.79,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-3.60,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-3.60,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-2.41,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-2.41,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-1.23,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (-1.23,0.4) circle (0.07);
+\fill[sgReac] (-0.13,-0.49) rectangle (0.05,-0.31000000000000005);
+\fill[sgReac] (-0.13,0.31000000000000005) rectangle (0.05,0.49);
+\draw[sg/visible,fill=white] (0.04,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (0.04,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (1.23,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (1.23,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (2.41,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (2.41,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (3.60,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (3.60,0.4) circle (0.07);
+\draw[sg/visible,fill=white] (4.79,-0.4) circle (0.07);
+\draw[sg/visible,fill=white] (4.79,0.4) circle (0.07);
+\node[font=\small\bfseries,anchor=east] at (-6.28,0) {PROPUESTA};
+\node[rotulo,anchor=west] at (6.28,0) {$H=11{,}8\kN$};
+\end{scope}
+\draw[cota] (-5.98,-2.6) -- node[txtcota] {20\,626 (RISA)} (5.98,-2.6);
+\end{tikzpicture}}
+\caption{Planta esquemática del puente con los 22 apoyos de la cinta (2 líneas). HOY: fijos en la punta (M306, M308). PROPUESTA: fijos en el centro, $x=-63$ (M646, M648). Cuadrado lleno: fijo; círculo: deslizante. Posiciones de RISA (el STEP está 56\,mm más afuera en la junta).}
+\end{figure}
+\subsection{Cargas por apoyo}
+\begin{table}[H]\centering\small\caption{Fuerzas por apoyo [kN]. Estática: envolvente de las 14 corridas, LC 8–68 ($\times\nu$); levantamiento con LC 8–93. Fatiga: caso I $\div1{,}5$.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Apoyo & $F_v$ & $F_t$ & $H$ (caso II) & Levantamiento & $F_x$ fatiga\\\midrule
+Deslizante (20) & 15{,}09 & 9{,}71 & 5{,}10 & 5{,}60 & —\\
+Fijo (M646, M648) & 9{,}61 & 4{,}22 & 11{,}81 & 5{,}90 & $\pm$1{,}89\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\footnotesize]
+% transversal TS 80x80x6,35 (en vista; su eje en el plano)
+\draw[perfil] (-7.360,-2.560) rectangle (5.120,0.000); \draw[sg/oculta] (-7.360,-0.203) -- (5.120,-0.203); \draw[sg/oculta] (-7.360,-2.357) -- (5.120,-2.357);
+\node[rotulo pieza] at (-4.800,-1.280) {transversal 80$\times$80$\times$6,35};
+% poste 80x80x6,35
+\draw[perfil] (-2.560,0.000) rectangle (0.000,5.290); \draw[sg/oculta] (-2.357,0.000) -- (-2.357,5.290); \draw[sg/oculta] (-0.203,0.000) -- (-0.203,5.290);
+\node[rotulo pieza,rotate=90] at (-1.280,2.560) {poste 80$\times$80$\times$6,35};
+% cartelas 6,35
+\draw[chapa vista] (0.000,0.480)--(0.480,0.000)--(3.200,0.000)--(3.200,0.320)--(0.000,2.880)--cycle; \draw[chapa vista] (-2.560,0.480)--(-3.040,0.000)--(-5.760,0.000)--(-5.760,0.320)--(-2.560,2.880)--cycle;
+% asiento y chapa vertical 1/2''
+\draw[chapa vista] (-2.560,5.290) rectangle (0.320,5.696); \draw[chapa vista] (-0.406,5.696) rectangle (0.000,8.576);
+\draw[sg/fina,fill=gray!35] (-2.336,5.696) rectangle (-0.422,5.856); \node[rotulo pieza,anchor=north west] at (0.384,5.632) {calce 5 (acero)};
+% UPN 140 de la cinta (en corte)
+\draw[perfil corte] (-0.422,5.856)--(-0.422,10.336)--(-2.342,10.336)--(-2.342,10.016)--(-0.646,10.016)--(-0.646,6.176)--(-2.342,6.176)--(-2.342,5.856)--cycle;
+\node[rotulo pieza,anchor=east] at (-2.560,9.600) {UPN 140 (cinta)};
+% bulón M20 y arandela-placa
+\draw[bulon] (-1.382,6.944) rectangle (0.512,7.584); \draw[arandela] (0.000,6.624) rectangle (0.256,7.904); \draw[hex] (0.512,6.784) rectangle (0.928,7.744);
+\node[rotulo pieza,anchor=west] at (1.024,7.264) {M20 10.9 + arandela-placa 8};
+% cargas
+\draw[fuerza] (-4.800,7.216) -- (-2.400,7.216) node[rotulo,sgFuerza,pos=0,left] {$F_t$};
+\draw[fuerza] (-1.440,12.160) -- (-1.440,10.560) node[rotulo,sgFuerza,pos=0,above] {$F_v$};
+% ejes y cotas (desde la cara superior del transversal y la cara del poste)
+\draw[eje gris] (-1.280,-3.200) -- (-1.280,11.200);
+\coordinate (o) at (4.800,0.000); \coordinate (a) at (4.800,5.290); \coordinate (b) at (4.800,5.696); \coordinate (c) at (4.800,7.216);
+\sgcota{o}{a}{-2.2}{165,3} \sgcota{o}{b}{-3.0}{178} \sgcota{o}{c}{-3.8}{$e_F=225{,}5$}
+\coordinate (p0) at (-2.560,-2.560); \coordinate (p1) at (0.000,-2.560); \coordinate (p2) at (3.200,-2.560);
+\sgcota{p0}{p1}{-0.9}{80} \sgcota{p1}{p2}{-0.9}{100}
+\end{tikzpicture}}
+\caption{Corte transversal del apoyo, vista según el eje del puente (cotas en mm desde la cara superior del transversal). Piezas de la unión en vista; la UPN de la cinta en corte.}
+\end{figure}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\footnotesize]
+\begin{scope}[xshift=0cm]
+\draw[perfil corte] (-1.280,-2.560) rectangle (1.280,0.000); \fill[white,draw=black,line width=0.7pt] (-1.077,-2.357) rectangle (1.077,-0.203);
+\draw[perfil] (-1.280,0.000) rectangle (1.280,5.290); \draw[chapa vista] (-1.920,5.290) rectangle (1.920,5.696);
+\draw[chapa vista] (-1.483,-1.920) rectangle (-1.280,2.880); \draw[chapa vista] (1.280,-1.920) rectangle (1.483,2.880);
+\draw[sg/fina] (-2.880,5.696) -- (2.880,5.696);
+\draw[sg/visible,fill=white] (-0.800,6.848) rectangle (0.800,7.552); \node[rotulo pieza,anchor=west] at (1.664,8.000) {ovalado 22$\times$50};
+\draw[fuerza] (-4.800,7.200) -- (-1.984,7.200) node[rotulo,sgFuerza,pos=0,above right] {$H$};
+\node[rotulo pieza,anchor=north] at (0.000,-3.040) {transversal (corte)};
+\coordinate (q0) at (1.920,0.000); \coordinate (q1) at (1.920,2.880); \coordinate (q2) at (1.920,-1.920); \coordinate (q3) at (1.920,7.200);
+\sgcota{q0}{q1}{-1.3}{90} \sgcota{q2}{q0}{-1.3}{60} \sgcota{q0}{q3}{-2.5}{$e_H=225$}
+\node[font=\small\bfseries] at (0.000,10.560) {Apoyo deslizante};
+\end{scope}
+\begin{scope}[xshift=9.0cm]
+\draw[perfil corte] (-1.280,-2.560) rectangle (1.280,0.000); \fill[white,draw=black,line width=0.7pt] (-1.077,-2.357) rectangle (1.077,-0.203);
+\draw[perfil] (-1.280,0.000) rectangle (1.280,5.290); \draw[chapa vista] (-1.920,5.290) rectangle (1.920,5.696);
+\draw[chapa vista] (-1.483,-1.920) rectangle (-1.280,2.880); \draw[chapa vista] (1.280,-1.920) rectangle (1.483,2.880);
+\draw[sg/fina] (-2.880,5.696) -- (2.880,5.696);
+\draw[sg/visible,fill=white] (0.000,7.200) circle (0.352); \fill[sgFuerza!60,draw=black] (0.000,7.200) circle (0.320); \node[rotulo pieza,anchor=west] at (1.664,8.000) {M20 pretensado, agujero $\varnothing$22};
+\draw[fuerza] (-4.800,7.200) -- (-1.984,7.200) node[rotulo,sgFuerza,pos=0,above right] {$H$};
+\node[rotulo pieza,anchor=north] at (0.000,-3.040) {transversal (corte)};
+\coordinate (q0) at (1.920,0.000); \coordinate (q1) at (1.920,2.880); \coordinate (q2) at (1.920,-1.920); \coordinate (q3) at (1.920,7.200);
+\sgcota{q0}{q1}{-1.3}{90} \sgcota{q2}{q0}{-1.3}{60} \sgcota{q0}{q3}{-2.5}{$e_H=225$}
+\node[font=\small\bfseries] at (0.000,10.560) {Apoyo fijo};
+\end{scope}
+\end{tikzpicture}}
+\caption{Vista lateral: transversal en corte, poste, cubrejuntas 50×150 (90 sobre el poste, 60 sobre el transversal) y rozamiento $H$ a la altura del bulón.}
+\end{figure}
+
+% =====================================================================
+\section{Verificación estática}
+% =====================================================================
+\subsection{Poste 80$\times$80$\times$6,35}
+\paragraph{S1 · Poste fijo: flexión biaxial en la base} \textit{ISO 5049-1 §5.3, t.6}.
+Esquina del poste: las dos flexiones suman. Cota: N, $F_{t}$ y H máximos de combinaciones distintas.
+\begin{gather*}
+M_t=F_t\,e_F=4{,}22\cdot225{,}5=0{,}95\ \text{kN·m}\qquad M_H=H\,e_H=11{,}81\cdot225{,}0=2{,}66\ \text{kN·m}\\
+\sigma=\frac{N}{A}+\frac{M_t+M_H}{S}=\frac{9\,611}{1\,769}+\frac{3\,608\,573}{38\,750}=98{,}6\ \text{MPa}\le235
+\end{gather*}
+\(U=\resultado{0{,}42}\) \quad \cumple
+
+\paragraph{S2 · Poste deslizante: flexión biaxial en la base} \textit{ISO 5049-1 §5.3, t.6}.
+Esquina del poste: las dos flexiones suman. Cota: N, $F_{t}$ y H máximos de combinaciones distintas.
+\begin{gather*}
+M_t=F_t\,e_F=9{,}71\cdot225{,}5=2{,}19\ \text{kN·m}\qquad M_H=H\,e_H=5{,}10\cdot225{,}0=1{,}15\ \text{kN·m}\\
+\sigma=\frac{N}{A}+\frac{M_t+M_H}{S}=\frac{15\,087}{1\,769}+\frac{3\,337\,065}{38\,750}=94{,}6\ \text{MPa}\le235
+\end{gather*}
+\(U=\resultado{0{,}40}\) \quad \cumple
+
+\subsection{Soldaduras}
+\paragraph{S3 · Grupo de filetes poste–TS (frentes + cartelas), fijo} \textit{ISO 5049-1 §6.1, t.10}.
+Se verifican los dos tipos de apoyo; se muestra el que gobierna.
+\begin{gather*}
+I_w=2\,a_6\,\ell_f\,40^2+2\,(2a_5)\frac{140^3-40^3}{3}=13{,}37\cdot10^6\ \text{mm}^4\qquad A_w=1\,877\ \text{mm}^2\\
+\sigma_w=\frac{N}{A_w}+\frac{M_t\cdot140}{I_w}=15{,}1\qquad \tau_w=\frac{F_t}{4\,a_5\cdot100}=3{,}0\\
+\sigma_{w,f}=\frac{N}{A_w}+\frac{M_t\cdot40}{I_w}=8{,}0\qquad \tau_H=\frac{H}{2a_6\ell_f}=25{,}5\\
+\sigma_{wcp}=\max\left(\sqrt{\sigma_w^2+2\tau_w^2};\sqrt{\sigma_{w,f}^2+2\tau_H^2}\right)=36{,}9\ \text{MPa}\le168{,}9
+\end{gather*}
+\(U=\resultado{0{,}22}\) \quad \cumple
+
+\paragraph{S4 · Cubrejuntas, fijo: filete al TS y chapa} \textit{ISO 5049-1 §6.1, t.10 · §5.3}.
+Borde de 50 + 2 laterales de 47 = 144 mm de filete 5.
+\begin{gather*}
+F=\frac{H\,e_H}{80}=\frac{11\,810\cdot225{,}0}{80}=33{,}21\ \text{kN}\\
+\tau_w=\frac{F}{a_5\cdot144}=65{,}2\le168{,}9\qquad \sigma_{chapa}=\frac{F}{50\cdot6{,}35}=104{,}6\le235
+\end{gather*}
+\(U=\resultado{0{,}45}\) \quad \cumple
+
+\paragraph{S4b · Cubrejuntas, deslizante: filete al TS y chapa} \textit{ISO 5049-1 §6.1, t.10 · §5.3}.
+Borde de 50 + 2 laterales de 47 = 144 mm de filete 5.
+\begin{gather*}
+F=\frac{H\,e_H}{80}=\frac{5\,103\cdot225{,}0}{80}=14{,}35\ \text{kN}\\
+\tau_w=\frac{F}{a_5\cdot144}=28{,}2\le168{,}9\qquad \sigma_{chapa}=\frac{F}{50\cdot6{,}35}=45{,}2\le235
+\end{gather*}
+\(U=\resultado{0{,}19}\) \quad \cumple
+
+\paragraph{S8b · Filete cartela–poste (5 doble, 90)} \textit{ISO 5049-1 §6.1, t.10}.
+\begin{gather*}
+\tau_w=\frac{F_c}{2a_5\cdot90}=25{,}3\le168{,}9
+\end{gather*}
+\(U=\resultado{0{,}15}\) \quad \cumple
+
+\paragraph{S10 · Filete asiento–poste (5, contorno)} \textit{ISO 5049-1 §6.1, t.10}.
+Solo las partes planas (4 $\times$ 54,6); el corte de $F_{t}$, en los 2 lados paralelos a $F_{t}$.
+\begin{gather*}
+\sigma_w=\frac{1}{a_5}\left(\frac{M\cdot40}{I_\ell}+\frac{N}{L_\ell}\right)=52{,}3\qquad \tau_w=\frac{F_t}{a_5\cdot2\cdot54{,}6}=25{,}1\qquad \sigma_{wcp}=63{,}2\le192{,}9
+\end{gather*}
+\(U=\resultado{0{,}33}\) \quad \cumple
+
+\paragraph{S12 · Filetes chapa vertical–asiento} \textit{ISO 5049-1 §6.1, t.10}.
+z = 12,7 + 4/3 + 8/3.
+\begin{gather*}
+\sigma_{w,4}=\frac{F_t\cdot47{,}5/214}{z\,a_4}=45{,}6\qquad \tau_w=5{,}3\qquad \sigma_{wcp}=46{,}2\le168{,}9
+\end{gather*}
+\(U=\resultado{0{,}27}\) \quad \cumple
+
+\subsection{TS 80$\times$80$\times$6,35}
+\paragraph{S5 · Torsión del TS bajo el poste (Bredt)} \textit{ISO 5049-1 §5.3}.
+H: el mayor de fijo y deslizante (caso II).
+\begin{gather*}
+T=H\,(e_H+40)=11{,}81\cdot0{,}265=3{,}13\ \text{kN·m}\qquad \tau=\frac{T}{2A_m t}=\frac{3\,129\,553}{2\cdot73{,}65^2\cdot6{,}35}=45{,}4\le135{,}7
+\end{gather*}
+\(U=\resultado{0{,}33}\) \quad \cumple
+
+\paragraph{S6 · Cara del TS bajo la cartela (placa longitudinal)} \textit{CIRSOC 302-2005, 8.2 b), ec. 8.2.2}.
+f: máxima compresión (axil + flexión, $\times$$\nu$) en los transversales que reciben postes, RISA V19 (cota de estaciones de la barra física). Unidades de CIRSOC 302: t, B, N en cm; $F_{y}$ en MPa; $R_{n}$ en kN.
+\begin{gather*}
+k_p=1-0{,}3\frac{f}{F_y}-0{,}3\left(\frac{f}{F_y}\right)^2=1-0{,}3\cdot\frac{32{,}9}{235}-0{,}3\left(\frac{32{,}9}{235}\right)^2=0{,}952\\
+R_n=\frac{F_y t^2}{1-t_1/B}\left[\frac{2N}{B}+4\sqrt{1-t_1/B}\right]k_p\,(10)^{-1}\\=\frac{235\cdot0{,}635^2}{0{,}9206}\left[\frac{2\cdot10}{8}+4\cdot0{,}959\right]0{,}952\cdot0{,}1=62{,}1\ \text{kN}\\
+F_c=16{,}1\ \text{kN}\le\phi R_n=0{,}95\cdot62{,}1=59{,}0\ \text{kN}
+\end{gather*}
+\(U=\resultado{0{,}27}\) \quad \cumple
+
+\paragraph{S7 · Paredes laterales del TS bajo el frente comprimido del poste ($\beta$ = 1)} \textit{CIRSOC 302-2005, 8.1 b) 2), ec. 8.1.3 y 8.1.4}.
+N = espesor de la pared del poste (6,35), sin contar los filetes: cota. R = 2t (S18-1). E = 200 000 MPa (CIRSOC 302 §1.3.4).
+\begin{gather*}
+\text{fluencia local: }R_n=2\,(5R+N)\,F_y\,t\,(10)^{-1}\\=2\,(5\cdot1{,}27+0{,}635)\cdot235\cdot0{,}635\cdot0{,}1=208{,}5\ \text{kN}\quad(\phi=0{,}95)\\
+\text{pandeo localizado: }R_n=0{,}16\,t^2\left[1+3\frac{N}{h}\right]\sqrt{E F_y}\\=0{,}16\cdot0{,}635^2\left[1+3\frac{0{,}635}{5{,}46}\right]\sqrt{200\,000\cdot235}=596{,}6\ \text{kN}\\
+\phi=0{,}70\\
+C=\frac{M_t}{73{,}65}+\frac{N}{2}=37{,}3\ \text{kN}\le\min(0{,}95\cdot208{,}5;\ 0{,}70\cdot596{,}6)=198{,}0\ \text{kN}
+\end{gather*}
+\(U=\resultado{0{,}19}\) \quad \cumple
+
+\subsection{Cartelas 6,35}
+\paragraph{S8 · Pandeo de la cartela (borde libre)} \textit{ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8}.
+k = 0,425: placa con un borde libre (Timoshenko y Gere), origen declarado según §5.4.1. $\nu_B$ de la t.7 (chapa tipo ala: 1,5 / 1,35 / 1,3); como $F_{c}$ ya trae $\nu$, se multiplica por $\nu_B$/$\nu$, que gobierna en el caso III (1,3/1,2).
+\begin{gather*}
+b=\frac{100\cdot90}{\sqrt{100^2+80^2}}=70{,}3\qquad \sigma_{vki}=0{,}425\frac{\pi^2E}{12(1-\nu^2)}\left(\frac{t}{b}\right)^2=659\ \text{MPa}\qquad \sigma_{vk}=235\ \text{(t.8)}\\
+\sigma=\frac{F_c}{t\,b}=\frac{16\,097}{6{,}35\cdot70{,}3}=36{,}1\qquad \sigma\,\frac{\nu_B}{\nu}=36{,}1\cdot1{,}083=39{,}1\le\sigma_{vk}=235
+\end{gather*}
+\(U=\resultado{0{,}17}\) \quad \cumple
+
+\subsection{Asiento ½''}
+\paragraph{S9 · Asiento: voladizo fuera del poste} \textit{ISO 5049-1 §5.3}.
+Carga del ala uniforme en los 180 de calce (S18-2).
+\begin{gather*}
+\sigma=\frac{q\,\ell^2/2}{b\,t^2/6}=\frac{83{,}8\cdot50^2/2}{90\cdot12{,}7^2/6}=43{,}3\le235
+\end{gather*}
+\(U=\resultado{0{,}18}\) \quad \cumple
+
+\paragraph{S9b · L asiento + chapa vertical: torsión de cada ala fuera del poste} \textit{ISO 5049-1 §5.3}.
+\begin{gather*}
+m=\frac{F_t\,(47{,}5+12{,}7)}{214}=2\,731\ \tfrac{\text{N·mm}}{\text{mm}}\qquad \tau=\frac{m\cdot67\cdot t}{(90+90)\,t^3/3}=18{,}9\le135{,}7
+\end{gather*}
+\(U=\resultado{0{,}14}\) \quad \cumple
+
+\subsection{Chapa vertical ½''}
+\paragraph{S11 · Chapa vertical: flexión} \textit{ISO 5049-1 §5.3}.
+Contacto alma–chapa repartido (criterio de F. Allegri, 7 dic).
+\begin{gather*}
+\sigma=\frac{F_t\cdot47{,}5}{214\cdot12{,}7^2/6}=80{,}2\le235
+\end{gather*}
+\(U=\resultado{0{,}34}\) \quad \cumple
+
+\subsection{Bulones}
+\paragraph{S13 · Bulón deslizante M20 10.9: corte y aplastamiento en el alma} \textit{ISO 5049-1 §6.2.2, t.11}.
+$F_{up}$: levantamiento máximo en V19 (LC 8–93). Fila 5.6 de la t.11 como cota inferior de la 10.9.
+\begin{gather*}
+\tau=\frac{F_{up}}{A_s}=\frac{5\,904}{245}=24{,}1\le119{,}7\qquad \sigma_L=\frac{F_{up}}{d\,t_w}=42{,}2\le239{,}4
+\end{gather*}
+\(U=\resultado{0{,}20}\) \quad \cumple
+
+\paragraph{S14 · Arandela-placa 8 mm sobre el ovalado} \textit{ISO 5049-1 §5.3}.
+Espesor $\ge$ 5/16'': AISC 360-22 J3.2, fuente secundaria (S-027).
+\begin{gather*}
+\sigma=\frac{F_{up}\cdot22/4}{80\cdot8^2/6}=38{,}1\le235
+\end{gather*}
+\(U=\resultado{0{,}16}\) \quad \cumple
+
+\paragraph{S15 · Bulón fijo M20 10.9 pretensado: deslizamiento y tracción} \textit{ISO 5049-1 §6.3.1–6.3.2, t.12, t.14, t.16}.
+Bulón horizontal (atraviesa el alma de la UPN): H y $F_{up}$ en el plano de la junta; $F_{t}$ lo tracciona cuando el alma se separa. Cargas $\times$$\nu$ contra los valores del caso I (t.14 y t.16, que ya tienen $\nu_T$ y $\nu_a$): doble seguridad, cota. Caras sin pintura ($\mu$ 0,3 de la t.12).
+\begin{gather*}
+V=\sqrt{H^2+F_{up}^2}=\sqrt{11{,}81^2+5{,}90^2}=13{,}20\ \text{kN}\\
+T_a=\frac{(F-N)\,\mu\,n}{\nu_T}=\frac{(155-4{,}22)\cdot0{,}3\cdot1}{1{,}40}=32{,}3\ \text{kN}\qquad N=4{,}22\le N_a=44{,}2\ \text{kN}
+\end{gather*}
+\(U=\resultado{0{,}41}\) \quad \cumple
+
+\subsection{Cinta (existente)}
+\paragraph{S16 · Alma UPN 140: flexión local por el contacto} \textit{ISO 5049-1 §5.3}.
+\begin{gather*}
+p=\frac{F_t}{214\cdot85}=0{,}534\ \text{MPa}\qquad \sigma=\frac{6M}{t_w^2}=105{,}5\le235
+\end{gather*}
+\(U=\resultado{0{,}45}\) \quad \cumple
+
+
+% =====================================================================
+\section{Verificación a fatiga}
+% =====================================================================
+\textbf{Clase.} ISO 5049-1 §7.2.1 clasifica cada pieza por sus ciclos: A de $2\cdot10^4$ a $2\cdot10^5$, B de $2\cdot10^5$ a $6\cdot10^5$, C más de $6\cdot10^5$. Con un frente de 1\,m hay $5{,}2\cdot10^5$ barridas del carro (clase B, cerca del límite) y $1{,}3\cdot10^7$ entradas del puente a la pila (clase C). Esta memoria verifica todo en \textbf{clase C}, que cubre las dos familias y no depende de la altura del frente; la clase B se informa como referencia.
+
+\textbf{Ciclo.} §7.2.2: $\kappa=\sigma_{min}/\sigma_{max}$. Para cada apoyo y cada contrapeso se toman las 7 posiciones del carro con las 10 combinaciones del caso I ($\div1{,}5$): $\sigma_{max}$ es el extremo de mayor valor absoluto y $\kappa$ el otro extremo dividido por él. Gobierna el peor apoyo. §7.2.3: se supone $\sigma_{max}$ en todos los ciclos.
+
+\textbf{Detalles (t.18, leída sobre las imágenes de página).} 345 (K3): cubrejuntas a los dos lados del poste, con los extremos de los filetes en calidad especial; si no se garantiza la calidad especial, rige el 449 (K4). 342 (K3): punta de la cartela. 452 (K4): chapa vertical y asiento (doble filete con flexión y corte). Corte: t.24, curva de soldadura.
+
+\textbf{Curva de tracción.} Las tablas 21 y 24 se usan también cuando $\sigma_{max}$ es de compresión (F2c, F4, F10): del lado seguro, declarado. \textbf{P-Delta.} Las corridas V19 tienen P-Delta; dividir por 1,5 es aproximado y del lado seguro (el efecto de segundo orden baja con la carga).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[sg plot,width=12.5cm,height=7cm,xmin=-1,xmax=1,ymin=0,ymax=170,ymode=normal,xlabel={$\kappa=\sigma_{min}/\sigma_{max}$},ylabel={$\sigma_D$ [MPa]},legend pos=north west]
+\addplot[sg curva] coordinates {(-1,40.7) (-0.75,46.5) (-0.5,53.7) (-0.25,63.1) (0,78.2) (0.25,93.1) (0.5,118.1) (0.75,160.0) (0.9,160.0) (1.0,160.0)}; \addlegendentry{K3, clase C (t.21)}
+\addplot[sg curva2] coordinates {(-1,23.3) (-0.75,25.9) (-0.5,29.5) (-0.25,36.3) (0,45.3) (0.25,57.6) (0.5,80.8) (0.75,127.2) (0.9,160.0) (1.0,160.0)}; \addlegendentry{K4, clase C (t.21)}
+\addplot[sg punto lleno] coordinates {(-0.298,14.0)}; \node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:-0.298,14.0) {F1 (K3)};
+\addplot[sg punto lleno] coordinates {(-0.937,12.0)}; \node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:-0.937,12.0) {F4 (K3)};
+\addplot[sg punto lleno] coordinates {(-0.775,13.2)}; \node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:-0.775,13.2) {F5 (K4)};
+\addplot[sg punto lleno] coordinates {(-0.775,23.2)}; \node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:-0.775,23.2) {F6 (K4)};
+\addplot[sg punto lleno] coordinates {(-0.775,23.2)}; \node[font=\scriptsize,anchor=south west,fill=white,inner sep=1pt] at (axis cs:-0.775,23.2) {F10 (K4)};
+\end{axis}\end{tikzpicture}
+\caption{Tabla 21 (clase C, Fe 360, tracción) con el punto que gobierna cada verificación.}
+\end{figure}
+\paragraph{F1 · Poste (fijo): pie del filete del fin de la cubrejunta} \textit{ISO 5049-1 §7, t.18 (345, K3), t.21}.
+$F_{x}$: fuerza longitudinal de la cinta (solo en los fijos). $F_{t}$: empuje transversal. $F_{v}$: peso (compresión, +). Caso 345 y no 449: cubrejuntas a ambos lados del poste (sin excentricidad) y extremos de los filetes en calidad especial (nota de plano).
+\begin{gather*}
+\sigma=\pm\frac{(F_x)(e_H-90)}{S}\pm\frac{F_t(e_F-90)\cdot25}{I}-\frac{F_v}{A}\quad\text{(extremos de la cubrejunta, }\pm25\text{)}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=14{,}0\ \text{MPa}\quad\kappa=-0{,}30\\\sigma_{D,C}=61{,}3\quad(\sigma_{D,B}=90{,}0;\ U_B=0{,}16)
+\end{gather*}
+\(U=\resultado{0{,}23}\) \quad \cumple
+
+\paragraph{F2 · Poste (todos los apoyos): pie del filete del fin de la cubrejunta} \textit{ISO 5049-1 §7, t.18 (345, K3), t.21}.
+$F_{x}$: fuerza longitudinal de la cinta (solo en los fijos). $F_{t}$: empuje transversal. $F_{v}$: peso (compresión, +). Caso 345 y no 449: cubrejuntas a ambos lados del poste (sin excentricidad) y extremos de los filetes en calidad especial (nota de plano).
+\begin{gather*}
+\sigma=\pm\frac{(F_x)(e_H-90)}{S}\pm\frac{F_t(e_F-90)\cdot25}{I}-\frac{F_v}{A}\quad\text{(extremos de la cubrejunta, }\pm25\text{)}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=14{,}0\ \text{MPa}\quad\kappa=-0{,}30\\\sigma_{D,C}=61{,}3\quad(\sigma_{D,B}=90{,}0;\ U_B=0{,}16)
+\end{gather*}
+\(U=\resultado{0{,}23}\) \quad \cumple
+
+\paragraph{F4 · Poste: pie de la punta de la cartela (cara frontal)} \textit{ISO 5049-1 §7, t.18 (342, K3), t.21}.
+\begin{gather*}
+\sigma=\frac{F_t(e_F-90)}{S}-\frac{F_v}{A}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=12{,}0\ \text{MPa}\quad\kappa=-0{,}94\\\sigma_{D,C}=42{,}2\quad(\sigma_{D,B}=64{,}2;\ U_B=0{,}19)
+\end{gather*}
+\(U=\resultado{0{,}28}\) \quad \cumple
+
+\paragraph{F5 · Filete 4 chapa vertical–asiento} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+\begin{gather*}
+\sigma_w=\frac{F_t\cdot47{,}5/214}{z\,a_4}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=13{,}2\ \text{MPa}\quad\kappa=-0{,}77\\\sigma_{D,C}=25{,}6\quad(\sigma_{D,B}=42{,}1;\ U_B=0{,}31)
+\end{gather*}
+\(U=\resultado{0{,}52}\) \quad \cumple
+
+\paragraph{F6 · Chapa vertical: pie de los filetes (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+Caso 452: doble filete que transmite flexión y corte.
+\begin{gather*}
+\sigma=\frac{F_t\cdot47{,}5}{214\cdot12{,}7^2/6}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=23{,}2\ \text{MPa}\quad\kappa=-0{,}77\\\sigma_{D,C}=25{,}6\quad(\sigma_{D,B}=42{,}1;\ U_B=0{,}55)
+\end{gather*}
+\(U=\resultado{0{,}91}\) \quad \cumple
+
+\paragraph{F10 · Asiento: pie de los filetes de la chapa vertical (metal base)} \textit{ISO 5049-1 §7, t.18 (452, K4), t.21}.
+El momento de la base de la chapa vertical pasa entero al asiento. Caso 452: T con doble filete que transmite flexión y corte (no 331, que es para agregados sin carga).
+\begin{gather*}
+\sigma=\frac{6m}{t^2},\ m=\frac{F_t\cdot47{,}5}{214}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=23{,}2\ \text{MPa}\quad\kappa=-0{,}77\\\sigma_{D,C}=25{,}6\quad(\sigma_{D,B}=42{,}1;\ U_B=0{,}55)
+\end{gather*}
+\(U=\resultado{0{,}91}\) \quad \cumple
+
+\paragraph{F3 · Garganta de las cubrejuntas del fijo, corte alternado} \textit{ISO 5049-1 §7, t.24 (soldaduras)}.
+t.24 leída sobre la imagen de página ($\kappa$ = $-$1: 59 MPa; se adopta 57). $\kappa$ = $-$1 es cota: la curva sube con $\kappa$.
+\begin{gather*}
+\tau_w=\frac{H_s\,e_H}{80\cdot a_5\cdot144}=\frac{1\,891\cdot225}{80\cdot3{,}54\cdot144}=10{,}4\ \text{MPa}\quad(\kappa=-1,\ \text{cota})\qquad \tau_{D,C}=57\ \text{MPa}
+\end{gather*}
+\(U=\resultado{0{,}18}\) \quad \cumple
+
+\paragraph{F9 · TS bajo el poste fijo: corte por torsión alternada} \textit{ISO 5049-1 §7, t.24 (metal base)}.
+Pared del TS junto a los filetes del poste: curva de soldadura (57), del lado seguro.
+\begin{gather*}
+\tau=\frac{H_s\,(e_H+40)}{2A_m t}=7{,}3\ \text{MPa}\quad(\kappa=-1,\ \text{cota})\qquad \tau_{D,C}=57
+\end{gather*}
+\(U=\resultado{0{,}13}\) \quad \cumple
+
+\paragraph{F7 · Bulón fijo pretensado} \textit{ISO 5049-1 §7.3}.
+\begin{gather*}
+\text{HSFG según §6.3: no requiere verificación a fatiga}
+\end{gather*}
+
+\paragraph{F8 · Bulón deslizante} \textit{ISO 5049-1 §6.2.2 · I18-1}.
+\begin{gather*}
+\text{Sin levantamiento en servicio: no recibe carga cíclica (I18-1)}
+\end{gather*}
+
+\subsection{Control con rozamiento (no exigido por §7.1)}
+\paragraph{F1c · Poste (fijo, control con rozamiento): pie del filete del fin de la cubrejunta} \textit{ISO 5049-1 §7, t.18 (345, K3), t.21}.
+Control: rozamiento del caso I, con los dos sentidos (no exigido por §7.1; criterio aprobado el 9 dic).
+\begin{gather*}
+\sigma=\pm\frac{(F_x+H_r)(e_H-90)}{S}\pm\frac{F_t(e_F-90)\cdot25}{I}-\frac{F_v}{A}\quad\text{(extremos de la cubrejunta, }\pm25\text{)}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=39{,}1\ \text{MPa}\quad\kappa=-0{,}75\\\sigma_{D,C}=46{,}5\quad(\sigma_{D,B}=69{,}7;\ U_B=0{,}56)
+\end{gather*}
+\(U=\resultado{0{,}84}\) \quad \cumple
+
+\paragraph{F2c · Poste (todos, control con rozamiento): pie del filete del fin de la cubrejunta} \textit{ISO 5049-1 §7, t.18 (345, K3), t.21}.
+Control: rozamiento del caso I, con los dos sentidos (no exigido por §7.1; criterio aprobado el 9 dic).
+\begin{gather*}
+\sigma=\pm\frac{(F_x+H_r)(e_H-90)}{S}\pm\frac{F_t(e_F-90)\cdot25}{I}-\frac{F_v}{A}\quad\text{(extremos de la cubrejunta, }\pm25\text{)}\\
+\text{apoyo M646, contrapeso 27,5\,kN: }\sigma_{max}=39{,}1\ \text{MPa}\quad\kappa=-0{,}75\\\sigma_{D,C}=46{,}5\quad(\sigma_{D,B}=69{,}7;\ U_B=0{,}56)
+\end{gather*}
+\(U=\resultado{0{,}84}\) \quad \cumple
+
+\paragraph{F3c · Garganta de las cubrejuntas del fijo, corte alternado, control con rozamiento} \textit{ISO 5049-1 §7, t.24 (soldaduras)}.
+t.24 leída sobre la imagen de página ($\kappa$ = $-$1: 59 MPa; se adopta 57). $\kappa$ = $-$1 es cota: la curva sube con $\kappa$.
+\begin{gather*}
+\tau_w=\frac{H_s\,e_H}{80\cdot a_5\cdot144}=\frac{8\,998\cdot225}{80\cdot3{,}54\cdot144}=49{,}7\ \text{MPa}\quad(\kappa=-1,\ \text{cota})\qquad \tau_{D,C}=57\ \text{MPa}
+\end{gather*}
+\(U=\resultado{0{,}87}\) \quad \cumple
+
+\paragraph{F9c · TS bajo el poste fijo: corte por torsión alternada, control con rozamiento} \textit{ISO 5049-1 §7, t.24 (metal base)}.
+Pared del TS junto a los filetes del poste: curva de soldadura (57), del lado seguro.
+\begin{gather*}
+\tau=\frac{H_s\,(e_H+40)}{2A_m t}=34{,}6\ \text{MPa}\quad(\kappa=-1,\ \text{cota})\qquad \tau_{D,C}=57
+\end{gather*}
+\(U=\resultado{0{,}61}\) \quad \cumple
+
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+S1 & Poste fijo: flexión biaxial en la base: uso 42\,\% & \cumple\\
+S2 & Poste deslizante: flexión biaxial en la base: uso 40\,\% & \cumple\\
+S3 & Grupo de filetes poste–TS (frentes + cartelas), fijo: uso 22\,\% & \cumple\\
+S4 & Cubrejuntas, fijo: filete al TS y chapa: uso 45\,\% & \cumple\\
+S4b & Cubrejuntas, deslizante: filete al TS y chapa: uso 19\,\% & \cumple\\
+S5 & Torsión del TS bajo el poste (Bredt): uso 33\,\% & \cumple\\
+S6 & Cara del TS bajo la cartela (placa longitudinal): uso 27\,\% & \cumple\\
+S7 & Paredes laterales del TS bajo el frente comprimido del poste ($\beta$ = 1): uso 19\,\% & \cumple\\
+S8 & Pandeo de la cartela (borde libre): uso 17\,\% & \cumple\\
+S8b & Filete cartela–poste (5 doble, 90): uso 15\,\% & \cumple\\
+S9 & Asiento: voladizo fuera del poste: uso 18\,\% & \cumple\\
+S9b & L asiento + chapa vertical: torsión de cada ala fuera del poste: uso 14\,\% & \cumple\\
+S10 & Filete asiento–poste (5, contorno): uso 33\,\% & \cumple\\
+S11 & Chapa vertical: flexión: uso 34\,\% & \cumple\\
+S12 & Filetes chapa vertical–asiento: uso 27\,\% & \cumple\\
+S13 & Bulón deslizante M20 10.9: corte y aplastamiento en el alma: uso 20\,\% & \cumple\\
+S14 & Arandela-placa 8 mm sobre el ovalado: uso 16\,\% & \cumple\\
+S15 & Bulón fijo M20 10.9 pretensado: deslizamiento y tracción: uso 41\,\% & \cumple\\
+S16 & Alma UPN 140: flexión local por el contacto: uso 45\,\% & \cumple\\
+F1 & Poste (fijo): pie del filete del fin de la cubrejunta: uso 23\,\% & \cumple\\
+F2 & Poste (todos los apoyos): pie del filete del fin de la cubrejunta: uso 23\,\% & \cumple\\
+F1c & Poste (fijo, control con rozamiento): pie del filete del fin de la cubrejunta: uso 84\,\% & \cumple\\
+F2c & Poste (todos, control con rozamiento): pie del filete del fin de la cubrejunta: uso 84\,\% & \cumple\\
+F4 & Poste: pie de la punta de la cartela (cara frontal): uso 28\,\% & \cumple\\
+F5 & Filete 4 chapa vertical–asiento: uso 52\,\% & \cumple\\
+F6 & Chapa vertical: pie de los filetes (metal base): uso \usowarn{91} & \cumple\\
+F10 & Asiento: pie de los filetes de la chapa vertical (metal base): uso \usowarn{91} & \cumple\\
+F3 & Garganta de las cubrejuntas del fijo, corte alternado: uso 18\,\% & \cumple\\
+F3c & Garganta de las cubrejuntas del fijo, corte alternado, control con rozamiento: uso 87\,\% & \cumple\\
+F9 & TS bajo el poste fijo: corte por torsión alternada: uso 13\,\% & \cumple\\
+F9c & TS bajo el poste fijo: corte por torsión alternada, control con rozamiento: uso 61\,\% & \cumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} La unión verifica con las cargas V19 y los fijos en el centro: estática 45\,\% (S4), fatiga \usowarn{91} en clase C (F6, Chapa vertical: pie de los filetes (metal base)); el control de fatiga con rozamiento llega a 87\,\%. Llevar a planos: los 2 apoyos fijos en M646 y M648 con caras sin pintura; extremos de los filetes de las cubrejuntas en calidad especial (ISO 5049-1 t.18, caso 345).
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S-027 & Espesor de arandela-placa & 8 mm ($\ge$ 5/16'') & AISC 360-22 J3.2 (fuente secundaria) & S14 & a verificar\\
+S-033 & Estructura de los reportes de RISA (bloques y columnas) & Inferida y controlada por equilibrio & Hilo de fatiga de barras & Todas las cargas & a verificar\\
+S-R3-1 & Curvas σD de la t.21 digitalizadas (ver S-025) & ±2 MPa (Rev. 8 de fatiga de barras) & ISO 5049-1 t.21 & F6: 0,91 (hasta 0,99) & a verificar\\
+S-R3-2 & τD de la t.24 en $\kappa$ = $-$1 & 57 (soldadura) / 67 (metal base) MPa & Lectura de la imagen de página (59 / 69,5) & F3, F9 & a verificar\\
+S-R3-3 & Fuerza longitudinal de la cinta en el fijo nuevo & ΣFx de la línea (V19, fijo en la punta) & Interpretación 4 & S1, S15, F1, F3, F9 & a verificar\\
+S-R3-4 & Material de la UPN 140 de la cinta (proveedor) & F-24, 235 MPa & Sin dato del proveedor & S16 & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos de entrada cotejados con su fuente (RISA V19 del repo; geometría de la Rev.~2, del STEP) & Hecho\\
+Cláusulas leídas y aplicadas en la sesión: ISO §3.2.5, t.4, §5.3, §5.4, t.6–t.8, §6.1–6.3, t.10–t.16, §7, t.18, t.24; CIRSOC 302 cap.~8 & Hecho\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho\\
+Revisión independiente (agente revisor, 9 dic): observaciones aplicadas, salvo 2 que decide el responsable (Pendientes) & Hecho\\
+Registro de supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item \textbf{Decisión del responsable:} levantamiento y empuje lateral alternados en los deslizantes M647, M649, M290 y M298 (caso I). El M20 sin pretensar no se admite en fatiga (ISO §6.2.2): F8 queda abierto hasta definir el detalle.
+\item \textbf{Decisión del responsable:} criterio del rozamiento en el fijo del centro (esta revisión usa la cota de una mitad).
+\item Control con IDEA StatiCa del apoyo fijo y de un deslizante (PC del responsable; cargas de esta memoria).
+\item Medir en el STEP el espacio para tubo y torquímetro en la tuerca del M20 dentro de la U.
+\item Notas de plano: fijos en M646 y M648 con caras sin pintura y apriete controlado; filetes de cubrejuntas y cartelas en calidad especial (K3).
+\item Revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+%% OPC:DESCARTES
+\section{Alternativas descartadas}\label{sec:descartes}   % OPCIONAL
+% =====================================================================
+\begin{table}[H]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}X@{}}\toprule
+Opción & Motivo\\\midrule
+%% BEGIN:TABLA_DESCARTES
+Fijos en la punta (M306, M308) & Rozamiento acumulado 16{,}4 kN en el fijo (caso II). Decisión del 9 dic.\\
+4 fijos, un par por mitad & Traba la cinta continua entre los pares; fuerzas dependientes de rigideces a suponer.\\
+%% END:TABLA_DESCARTES
+\bottomrule\end{tabularx}\end{table}
+
+%% /OPC:DESCARTES
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{cargas\_rev3.py}: fuerzas por apoyo de las 14 corridas (\texttt{cargas\_rev3.json}).
+\item \texttt{slip\_v19.py}: deslizamiento cinta–puente por apoyo.
+\item \texttt{tension\_ts.py}: compresión del transversal bajo cada poste.
+\item \texttt{calc\_rev3.py}: verificaciones (\texttt{checks.json}).
+\item \texttt{memoria\_rev3.py}: esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}
