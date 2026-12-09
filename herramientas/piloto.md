@@ -50,3 +50,30 @@ Completar la columna Resultado y decidir:
 | Escritura en Drive | El conector no puede crear ni cambiar archivos en carpetas que no creó (`canAddChildren: false`). El catálogo lo tiene que generar el proceso de la biblioteca en la PC. |
 
 **Conclusión provisoria sobre la bibliografía:** la opción A (Drive) sirve si cada .md se parte por capítulo o sección (archivos de menos de ~150 kB) y hay un `CATALOGO.md` que lista código, título, edición y el archivo de cada capítulo. Así se busca en el catálogo, se abre solo el capítulo y se cita. Los .md ya traen marcas `pagina PDF N` y un índice: sirven para partirlos y para cotejar con el PDF.
+
+## Verificación de entorno del Scrapper (9 dic 2026, hilo del proyecto Nómade en la nube)
+Ejecución de `proyectos/nomade/scrapper/HILOS.md` §0. Sesión en la nube de Claude Code, enlazada a la PC `laurusfede`. Repo en `main` a15bcc9.
+
+| # | Prueba | Resultado | Dato leído |
+|---|---|---|---|
+| 1 | Marcas de normas y versión del plugin | Pasa | `NORMAS-ING-2.0-REPO` (`.claude/rules`) y `NORMAS-ING-0.3.2-HOOK` (hook de inicio) cargadas. `NORMAS-ING-0.3.2-SKILL` disponible (skill `normas-de-trabajo`), no invocada en este hilo. Plugin `ingenieria` 0.3.2 instalado. |
+| 2a | `node -v` ≥ 24.15 | Pasa | v24.23.0 (nube y PC) |
+| 2b | `ctx_doctor` | Pasa con aviso | context-mode 2.2.0: D2–D11 PASS; D1 WARN: hay versión 2.2.11 en npm |
+| 2c | `ctx_execute` con `SHA256-txt.txt` | Pasa | 14 líneas |
+| 3 | Skills del plugin y revisor | Pasa | 10 skills: artefacto-ingenieria, estudio-alternativas, handoff, inicio-tarea, lectura-normas, memoria-calculo, normas-de-trabajo, solidworks-diseno-jerarquico, solidworks-macros-tablas, verificacion-uniones. Agente `ingenieria:revisor-independiente` disponible. |
+| 4a | `C:\ingenieria` | Pasa con aviso | .claude, .claude-plugin, .git, .gitignore, CLAUDE.md, herramientas, kit, macros, plantillas, plugin, proyectos, README.md. El clon de la PC está en 8c14e92, atrasado respecto de `main` (a15bcc9). |
+| 4b | `10.03-Scrapper\RISA` | Pasa | 1_Sistemas, Archivos Calculo, Archivos Exportados, DatosSURTECNICA, IDEAStatica, Imágenes, Reportes, Verificaciones; BLC y LC Integrado CENTRAL.xlsx; 6 modelos V19 (.r3d, .__s, .r3d.prv): CENTRADO, DERECHA, DERECHA-CENTRO, IZQUIERDA, IZQUIERDA-CENTRO, RUEDA DER - CENTRO IZQUIERDO, RUEDA IZQ - CENTRO DERECHO |
+| 4c | `02 - Bibliografía Técnica` | Pasa | _herramientas, _markdown_docling, .remember, 02.01 a 02.10 (Normas y Reglamentos … Matemática) |
+| 5 | LaTeX: `plantilla_memoria.tex` sin cambios | Pasa en la PC; no pasa en la nube | En la shell de la PC: `latexmk -pdf` sin errores, 9 páginas, logo `laurus-logo-sin-bajada.pdf` incluido en la portada (comprobado en la imagen de la página 1). Aviso de pdfTeX: el PDF del logo es versión 1.7 y el máximo es 1.5 (no impide la inclusión). En el contenedor de la nube no hay LaTeX (`pdflatex` no existe y `apt-get` no instala). |
+| 6a | Python: numpy y matplotlib | Pasa en la PC; en la nube con arreglo | PC: numpy 2.2.6, matplotlib 3.10.9. Nube: faltaba matplotlib; se instaló con `pip` para la sesión (numpy 2.5.3, matplotlib 3.11.2). |
+| 6b | Descomprimir una corrida | Pasa | `Scrapper_V19_Integrado_CENTRADO_27.5.txt.xz`: 1 304 002 líneas (contadas por script) |
+| 7 | Decisiones | Pasa | D-46: analítico por norma con los esfuerzos de RISA V19 tal cual; sin modelos propios; lo que falta se pide. D-48: la rueda del carro nunca queda sobre el extremo de la ranura del riel HEB (va un tope); las posiciones de RISA cubren el recorrido. D-49: la clase de fatiga de ISO 5049-1 no se supone; se determina por el funcionamiento real del equipo con la cláusula leída. D-50: se lee la copia del repo si existe; lo demás, de la carpeta de Drive; si difieren, manda Drive y se avisa. |
+
+### Lo que no pasó: causa y arreglo propuesto
+1. **LaTeX en la nube.** Causa: el contenedor no trae TeX Live y la red no deja instalarlo con `apt-get`. Arreglo: compilar las memorias en la shell de la PC (funciona), o sumar TeX Live al script de setup del entorno de la nube.
+2. **matplotlib en la nube.** Causa: no viene en el contenedor. Arreglo: `pip install matplotlib` en el script de setup del entorno (se instala bien).
+3. **Clon de la PC atrasado.** Causa: `C:\ingenieria` no tiene los últimos PR. Arreglo: `git pull` en `C:\ingenieria`.
+4. **context-mode 2.2.0.** Arreglo: `claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode`.
+5. **Carpetas de Drive en la shell de la PC.** `10.03-Scrapper` y `02 - Bibliografía Técnica` se listan bien, pero no se montan en la shell Linux de la PC (sí `C:\ingenieria`). Para leer se usa `device_list_dir` / `device_stage_files`, o el conector de Drive.
+6. **Logo PDF 1.7.** Solo aviso. Arreglo opcional: `\pdfminorversion=7` al inicio de la plantilla.
+7. **Servidor MCP de GitHub.** No conectó (proxy 403); `gh api` funciona.
