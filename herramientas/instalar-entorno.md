@@ -31,3 +31,7 @@ claude plugin install ingenieria-kit --marketplace ingenieria-mecanica-ot/ingeni
 
 ## Límite que no se puede saltear
 El chat de claude.ai (web, escritorio, celular) solo carga **skills**: no corre hooks ni MCP locales. Ahí no hay context-mode ni activación automática por hook. Lo que llega al chat: la skill `normas-de-trabajo` (con la regla de respuestas cortas) y tus preferencias de cuenta.
+
+## Node 24 en la nube (9 dic 2026)
+
+Context Mode pide Node 24.15 o más nuevo; los contenedores de la nube traen Node 22. `.claude/settings.json` tiene un hook de inicio de sesión que instala Node 24 por npm (`npm i -g --force node@24`) cuando encuentra una versión menor. Aprobado por Fede el 9 dic. Probado a mano en un contenedor: `context-mode doctor` pasa con Node 24.23. Si `ctx_doctor` sigue fallando en D2 en la primera sesión, abrir una sesión nueva: el servidor de Context Mode arranca antes que el hook.

