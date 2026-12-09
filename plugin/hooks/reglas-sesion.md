@@ -1,6 +1,6 @@
-# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.0)
+# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.1)
 
-Marca de verificación: NORMAS-ING-0.3.0-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.1-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
@@ -17,5 +17,6 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 11. Antes de emitir: checklist de verificación y revisión independiente en entregables críticos. Lo no verificado se declara.
 12. Registro: Drive guarda los archivos de trabajo; el repo guarda estado, decisiones, descartes, supuestos, memorias y handoffs. Al cerrar, skill `handoff`. Cada persona trabaja en su rama y en la carpeta de su subproyecto.
 13. Al cierre se informan las skills y herramientas usadas, las que faltaron y las no disponibles.
+14. **Context Mode obligatorio, siempre.** Toda lectura, búsqueda o salida grande pasa por `ctx_execute` / `ctx_batch` / `ctx_index` + `ctx_search`; nunca entra el dato crudo al contexto. Al iniciar: `ctx_doctor` (si las herramientas están diferidas, cargarlas). Si no está disponible: avisar antes de seguir y procesar por script con salida mínima. Al cierre: `ctx_stats`.
 
 Fuente completa: repo ingenieria-mecanica-ot/ingenieria, `.claude/rules/normas-de-trabajo.md` (v2.0).

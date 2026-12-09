@@ -3,7 +3,7 @@ name: normas-de-trabajo
 description: Reglas de trabajo del departamento de ingeniería para toda tarea de ingeniería mecánica, estructural, CAD, FEA, CFD, memorias de cálculo, planos, normas, macros o entregables técnicos, en cualquier proyecto. Cargar al empezar cualquiera de esas tareas, en chat, Cowork o Claude Code. No aplica a temas personales.
 ---
 
-Marca de verificación: NORMAS-ING-0.3.0-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.1-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
@@ -22,3 +22,5 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 13. Al cierre se informan las skills y herramientas usadas, las que faltaron y las no disponibles.
 
 Fuente completa: repo ingenieria-mecanica-ot/ingenieria, `.claude/rules/normas-de-trabajo.md` (v2.0).
+
+**Context Mode obligatorio, siempre (normas §12.1–12.4).** Toda lectura, búsqueda o salida grande pasa por `ctx_execute` / `ctx_batch` / `ctx_index` + `ctx_search`. Al iniciar: `ctx_doctor`. Si no está disponible: avisar antes de seguir. Al cierre: `ctx_stats`.
