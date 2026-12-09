@@ -61,3 +61,14 @@ En el STEP hay 144 bulones ISO 7412 M20×60, todos en estas uniones.
 Modos de falla en cada nudo soldado: cordones (ISO 5049-1 rige; CIRSOC 301/304 y Shigley cap. 9 al lado); pared del tubo por cap. K (plastificación de cara, fluencia y pandeo de pared lateral, punzonado); cartela (Whitmore, bloque de corte, pandeo); en C, H y B además el ala y el alma del HEB bajo carga concentrada; fatiga de cada pie de soldadura.
 
 Cargas: las 14 corridas V19, fuerzas de extremo de las barras que llegan a cada nudo, con la reconstrucción por equilibrio en los nudos intermedios (`fatiga-barras/rev-9/recon.py` del hilo §1, cuando entre a main).
+
+## 6. Respuestas del responsable (9 dic 2026, 16:01)
+
+Pasan a `DECISIONES.md` en el handoff del hilo.
+
+1. **Empalme del riel:** se acepta el contacto a tope, con corte (sin fresar). La luz máxima no está fijada: la propone este hilo con la verificación (bulones hasta que la luz se cierra).
+2. **Precarga:** la de ISO 5049-1 (155 kN para M20 10.9). Método de apriete: el que recomiende la norma; el responsable supone torquímetro. Este hilo lo propone con su cláusula.
+3. **Separación 55–56 mm de los bulones del larguero:** se registra el desvío (se verifican aplastamiento y desgarro con la separación real).
+4. **Criterios de fatiga:** se aprueban (a) borde láser como corte térmico, (b) tensión en el pie del cordón y (c) ancho de Whitmore con 30° en las cartelas.
+5. **IDEA StatiCa:** corre en la PC del responsable. Él arma el nudo a mano (se puede automatizar si conviene) y este hilo genera el Excel de cargas desde RISA V19.
+6. **Garganta de la soldadura base roscada–testera:** la que pida la verificación (este hilo la dimensiona).
