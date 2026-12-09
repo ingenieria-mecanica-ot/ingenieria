@@ -89,3 +89,4 @@ Consecuencia: D-29 ("pared de los tubos por CIRSOC 301 / AISC 360-22, capítulo 
 - La envolvente del empalme del riel con rueda móvil (hilo de fatiga de barras) queda descartada: U4 se hace solo con las 14 corridas de RISA V19.
 - `nudo-B/fatiga_G8.py` calcula el momento del riel a 0,211 m del nudo desde las fuerzas de extremo (sección no reportada): queda frenado. El 79 % pasa a pendiente; hay que pedirle a Fede la sección de reporte del HEB en el extremo de G8 (0,211 m de cada nudo B) o usar una estación reportada.
 - La carga de rueda en los nudos B sale de la suma de fuerzas de extremo del reporte; se confirma contra las cargas aplicadas del reporte de RISA antes de emitir.
+- D-48 (9 dic): la rueda nunca queda sobre el extremo de la ranura del riel (tope). U4 se verifica con las fuerzas de extremo de las 14 corridas tal cual; no se evalúa la rueda sobre el empalme.
