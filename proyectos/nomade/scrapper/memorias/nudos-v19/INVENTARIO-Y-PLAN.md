@@ -85,5 +85,7 @@ Consecuencia: D-29 ("pared de los tubos por CIRSOC 301 / AISC 360-22, capítulo 
 
 **Decidido (Fede, 9 dic 2026, 16:09):** se suma CIRSOC 302-2005 (cap. 8 y 9.4) a la tabla de normas para la pared de los tubos, con IDEA de control. Corrige D-29; entra a `CLAUDE.md` y `DECISIONES.md` en el handoff.
 
-## Dato para U4 (empalme del riel BPJ), 9 dic
-Envolvente del empalme en x = 0 con la rueda móvil (hilo fatiga de barras): rama `claude/project-thread-vb6dtp`, commit fa2ed80, `proyectos/nomade/scrapper/memorias/puente-iso5049/rev-2/empalme_riel.json` (script `empalme_riel.py`). Caso I con ν: V +136,2 / −133,4 kN (rueda a ~520 mm), M −6,04 / +2,18 kN·m, N 139–319 kN compresión. Fatiga (caso I ÷ 1,5, riel +750): V −88,9 a +90,8 kN, M −4,02 a +1,45 kN·m, N 93–206 kN. Modelo de riel continuo (del lado seguro si el empalme es más flexible).
+## Corrección de rumbo (D-46, D-47, normas §6.8), 9 dic
+- La envolvente del empalme del riel con rueda móvil (hilo de fatiga de barras) queda descartada: U4 se hace solo con las 14 corridas de RISA V19.
+- `nudo-B/fatiga_G8.py` calcula el momento del riel a 0,211 m del nudo desde las fuerzas de extremo (sección no reportada): queda frenado. El 79 % pasa a pendiente; hay que pedirle a Fede la sección de reporte del HEB en el extremo de G8 (0,211 m de cada nudo B) o usar una estación reportada.
+- La carga de rueda en los nudos B sale de la suma de fuerzas de extremo del reporte; se confirma contra las cargas aplicadas del reporte de RISA antes de emitir.
