@@ -21,7 +21,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | `uniones-v19/` | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
-| Cinta–puente | Unión cinta–puente | Rev. 3 (9 dic, borrador: no se emite hasta cerrar el rozamiento del fijo) | V19 | `union-cinta-puente/rev-3/` | Clase C, sin rozamiento, esfuerzos de los postes de RISA: estática 88 % (filete asiento–poste del fijo), fatiga 0,76 (chapa vertical 5/8″ del fijo) |
+| Cinta–puente | Unión cinta–puente | Rev. 3 (9 dic, borrador: no se emite hasta cerrar el rozamiento del fijo) | V19 | `union-cinta-puente/rev-3/` | Clase C, sin rozamiento, esfuerzos de los postes de RISA: estática 88 % (filete asiento–poste del fijo), fatiga 0,69 (filete asiento–poste del fijo); chapa vertical ½″ en los 22 |
 | Vía del puente | Vía del puente | Rev. 6 (8 dic) | V19 | `via-puente/rev-6/` | Durmiente cada 350 mm: tosca 71 %, riel 74 % |
 | Testera y traslación | Rueda–riel del puente | Rev. 3 (8 dic) | V19 | `rueda-riel-puente/rev-3/` | **Desgaste 112 % con clase T8: no verifica** |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |

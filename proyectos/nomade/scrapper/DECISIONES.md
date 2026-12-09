@@ -21,7 +21,7 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-15 | 26 nov | Riel del carro | Macizo □2¼″ sobre el HEB 120 |
 | D-16 | 26 nov | Carro–redler | El carro se adapta a la unión del fabricante |
 | D-17 | 25 nov–2 dic | Contrapeso | Hormigón regulable, canasto soldado al carro |
-| D-18 | 27 nov (mod. 9 dic) | Cinta–puente | Postes 80×80 y saliente 50×50 en los 22 apoyos; misma unión salvo la chapa vertical de los 2 fijos (D-62) |
+| D-18 | 27 nov | Cinta–puente | Postes 80×80, saliente 50×50, misma unión en todos los apoyos (confirmado 9 dic, D-62) |
 | D-19 | 1 dic | Roscas | Nunca se acepta el barrido; factor grande; área nominal |
 | D-20 | 1 dic | Rueda–riel | Solo ISO 5049-1 + FEM 2.131/2.132; Shigley de control |
 | D-21 | 1 dic | Bulones | M20×60 10.9 en todo el puente; agujeros sin rosca en la testera |
@@ -54,6 +54,6 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-50 | 9 dic | Datos de entrada | Se lee de donde mejor pueda leer Claude: si el dato tiene copia en el repo (`datos-risa/V19/`, `cad/`, memorias), se usa la copia; lo que no está en el repo (IDEA StatiCa, otros archivos de RISA) se lee de la carpeta de Drive de D-47, y si se usa se anota archivo y fecha. Si la copia y el original difieren, manda Drive y se avisa |
 | D-60 | 9 dic | Cinta–puente | Fatiga de la unión en clase C (ISO 5049-1 §7.2.1): ve los mismos ciclos que las barras (Fede) |
 | D-61 | 9 dic | Cinta–puente | Sin rozamiento cinta–puente: se verifica con RISA V19 tal cual. El rozamiento en el apoyo fijo queda pendiente y la memoria no se emite hasta cerrarlo (Fede) |
-| D-62 | 9 dic | Cinta–puente | Chapa vertical de 5/8″ solo en los 2 apoyos fijos (con ½″ no verifica a fatiga: 1,18); los 20 deslizantes siguen con ½″. Par fijo en la punta (M306/M308), como en RISA (Fede) |
+| D-62 | 9 dic | Cinta–puente | Chapa vertical de ½″ en los 22 apoyos, como en producción: con el rango real de la fuerza transversal de RISA (κ ≈ 0,77) la del fijo verifica a fatiga (0,40). Par fijo en la punta (M306/M308), como en RISA (Fede) |
 | D-63 | 9 dic | Normas (todo Nómade) | ISO 5049-1 + CIRSOC; pared de tubo bajo cargas concentradas por CIRSOC 302-2005 cap. 8; AISC solo para pasar a ISO + CIRSOC los resultados de IDEA; Shigley como comparación final; todo problema con propuestas simples que no rediseñen lo que está en producción (Fede). Es la misma regla que D-51 de la rama de fatiga de barras: unificar al mergear |
 | D-64 | 9 dic | Cinta–puente | Planos: Claude entrega piezas, tabla de soldaduras, notas y croquis (`memorias/union-cinta-puente/rev-3/planos-notas.md`); Fede dibuja en las hojas Laurus de SolidWorks (Fede) |

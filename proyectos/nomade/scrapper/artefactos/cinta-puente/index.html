@@ -117,19 +117,19 @@ details.hist[open]>summary{margin-bottom:8px}
 
 <h2>0 · Rev. 22 (09/12): RISA V19, clase C, sin rozamiento · memoria Rev. 3 (borrador)</h2>
 <div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-025 (lectura digital de la curva t.21, clase C), S-U01 (casos de la t.18; K4 en el filete asiento–poste), S-U02 (corte clase C, t.24, 56/65 MPa), S-027 (arandela-placa 8 mm), S-U03 a S-U07 (sección del poste, carga del asiento, aceros, chapa 5/8″ en el CAD). <b>No se emite:</b> el rozamiento cinta–puente en el apoyo fijo queda pendiente (RISA no lo modela).</div>
-<div class="box" style="border-left:4px solid var(--ok);margin-top:10px"><b>Resultado.</b> Con los esfuerzos de RISA V19 tal cual y en clase C, la unión verifica con un solo cambio: <b>chapa vertical de 5/8″ en los 2 apoyos fijos</b> (con ½″ daba 1,18 a fatiga). Poste, filetes, cubrejuntas y pared del TS con los esfuerzos de barra de cada poste que reporta RISA (sin brazos propios). Estática máxima 88 % (filete asiento–poste del fijo, por el momento longitudinal de 2,7 kN·m que RISA da en el poste fijo), fatiga máxima 76 % (chapa vertical del fijo, 5/8″). La cubrejunta actual (50×120) alcanza. Los 20 deslizantes no cambian.</div>
+<div class="box" style="border-left:4px solid var(--ok);margin-top:10px"><b>Resultado.</b> Con los esfuerzos de RISA V19 tal cual y en clase C, la unión verifica <b>sin cambios respecto de producción</b>: chapa vertical ½″ en los 22 apoyos (decisión de Fede, 09/12). Poste, filetes, cubrejuntas y pared del TS con los esfuerzos de barra de cada poste que reporta RISA (sin brazos propios). Estática máxima 88 % (filete asiento–poste del fijo, por el momento longitudinal de 2,7 kN·m que RISA da en el poste fijo), fatiga máxima 0,69 (filete asiento–poste del fijo, K4 supuesto). La cubrejunta actual (50×120) alcanza. Los 20 deslizantes no cambian.</div>
 <h3>Decisiones de Fede (09/12)</h3>
 <ul>
 <li><b>Clase C</b> (ISO 5049-1 §7.2.1): la unión ve los mismos ciclos que las barras (barrida del carro + movimientos del puente).</li>
 <li><b>Sin rozamiento</b>: se usan las fuerzas de RISA tal cual (normas §6.8). El fijo queda pendiente hasta resolver el rozamiento.</li>
 <li><b>Normas</b>: ISO 5049-1 + CIRSOC. La pared del tubo transversal (TS) va por CIRSOC 302-2005 cap. 8 (CIRSOC 301 cap. K remite ahí). CIDECT sale. AISC solo para pasar los resultados de IDEA; Shigley como comparación final.</li>
-<li><b>Chapa vertical 5/8″ solo en los 2 fijos</b>; ½″ en los 20 deslizantes.</li>
+<li><b>Chapa vertical ½″ en los 22</b>: la 5/8″ preliminar salía de tomar κ = 0; con el rango real de RISA (F<sub>t</sub> del fijo de 7,5 a 9,7 kN, κ ≈ 0,77) la ½″ da 0,40.</li>
 </ul>
-<h3>HOY y PROPUESTA: chapa vertical del apoyo fijo</h3>
+<h3>Chapa vertical del apoyo fijo: ½″ (HOY) queda; la 5/8″ se descartó</h3>
 <p class="small">Geometría esquemática con las medidas de la memoria (asiento 90 × 214 × ½″, chapa vertical 90 × 214). La cara de contacto con el alma de la cinta queda donde está: la chapa crece 3,2 mm hacia el lado del HEB. Arrastrá para rotar.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px">
- <div class="card"><div class="hd"><b>HOY · ½″ (12,7 mm)</b><span class="pill p-bad">Fatiga 1,18 · no verifica</span></div><div id="v22a" style="height:280px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div></div>
- <div class="card rec"><div class="hd"><b>PROPUESTA · 5/8″ (15,9 mm)</b><span class="pill p-ok">Fatiga 0,76 · verifica</span></div><div id="v22b" style="height:280px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div></div>
+ <div class="card"><div class="hd"><b>HOY · ½″ (12,7 mm)</b><span class="pill p-ok">Fatiga 0,40 (κ real) · verifica</span></div><div id="v22a" style="height:280px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div></div>
+ <div class="card rec"><div class="hd"><b>PROPUESTA · 5/8″ (15,9 mm)</b><span class="pill">Descartada · 0,26</span></div><div id="v22b" style="height:280px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div></div>
 </div>
 <p class="small">Gris: asiento ½″. Naranja: chapa vertical (pieza que cambia). Azul: alma de la cinta (UPN 140, contacto). El bulón M20 del fijo pasa por la chapa: con 5/8″ el largo del bulón se revisa en el CAD.</p>
 <div class="eqb"><div class="lbl"><span>F6 · Chapa vertical del fijo: pie de los filetes (ISO 5049-1 §7, t.18 caso 452, K4; clase C)</span><span class="pill p-ok">Verifica</span></div>\[ \sigma=\frac{F_t\cdot47{,}5}{214\,t^2/6}\cdot\frac{1}{1{,}5}\qquad t=12{,}7:\ 53{,}4\ \text{MPa}\ (1{,}18)\qquad t=15{,}875:\ 34{,}2\ \text{MPa}\ (0{,}76) \]
@@ -140,7 +140,7 @@ details.hist[open]>summary{margin-bottom:8px}
 <tr><td>S10 filete asiento–poste, fijo</td><td>ménsula propia: 29 %</td><td><b>88 %</b> (RISA, nivel del asiento)</td></tr>
 <tr><td>F12 filete asiento–poste, fijo (fatiga)</td><td>—</td><td>0,69 (K4, SUPUESTO S-U01)</td></tr>
 <tr><td>F1 poste fijo, fin de cubrejunta</td><td>0,95</td><td>0,23 (RISA, bloque 12); cubrejunta 50×120 actual</td></tr>
-<tr><td>F6 chapa vertical del fijo</td><td>0,85 (½″)</td><td>1,18 (½″) → <b>0,76 (5/8″)</b></td></tr>
+<tr><td>F6 chapa vertical del fijo</td><td>0,85 (½″)</td><td><b>0,40 (½″, κ real de RISA)</b>; 1,18 con κ = 0</td></tr>
 <tr><td>S6 cara del TS bajo la cartela</td><td>CIDECT 3</td><td>CIRSOC 302 ec. 8.2.2: 5 % (N y M<sub>y</sub> del poste en RISA)</td></tr>
 <tr><td>S7 paredes del TS bajo el frente</td><td>CIDECT 3</td><td>CIRSOC 302 ec. 8.1.3–8.1.4: 3 %</td></tr>
 <tr><td>F11 TS bajo el fijo, tensión global</td><td>pendiente</td><td>0,40 (RISA, bloque 9)</td></tr>
