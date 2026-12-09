@@ -31,11 +31,12 @@
 
 ## 3. Testera y traslación del puente
 
-- **Definido:** testera comercial de 80 t, 4 ruedas Ø300 de SAE 1045 con garganta de 100 mm, 4 motores de 7,5 HP con caja 1:30, variador y encoder (de otra empresa). Velocidad máxima 25 m/min.
+- **Definido:** testera comercial de 80 t, 4 ruedas de SAE 1045 con banda de rodadura Ø250 × 100 mm y pestañas Ø300 (D-39), garganta de 100 mm, 4 motores de 7,5 HP con caja 1:30, variador y encoder (de otra empresa). Velocidad máxima 25 m/min.
 - **Cargas anteriores:** rueda, eje de 100 mm y arranque con caja 1:30 (memorias del 10–12 nov; rueda–riel Rev. 2).
-- **V19 (rueda–riel del puente Rev. 3, 8 dic, A VERIFICAR): desgaste 112 % con clase de utilización T8, no verifica** (contrapeso 40 kN); carga máxima 93 %. Hay que calcular la clase real del mecanismo de traslación con las horas de uso y leer FEM 2.131 tabla T.4-2.4.1.5 (no se leyó en esa sesión).
+- **V19 (rueda–riel del puente Rev. 4, 9 dic, A VERIFICAR, revisión independiente hecha):** FEM 2.131 §4-2.4 leída. Con la banda Ø250 la rueda verifica a desgaste si el mecanismo trabaja ≤ 6300 h en la vida (T5). Con 2 movimientos por barrida (D-38) da 3322 h (T5, S-036): **desgaste 97 %, carga máxima 78 %** (rueda N392, contrapeso 40 kN). T5 alcanza mientras la carrera de cada movimiento sea ≤ 2,37 m. Con Ø300 el límite sería 25 000 h. Los 112 % de la Rev. 3 venían de T8 adoptada y D = 300. Detalle: `handoffs/2026-12-09_traslacion.md`.
+- **Topes de fin de vía:** sin memoria. ISO 5049-1 §3.3.7: por debajo de 0,5 m/s no se consideran efectos de paragolpes (la máquina anda a 0,42 m/s). Carga de diseño propuesta: la fuerza de la rueda bloqueada / motor (≈ 27 kN para el puente, sin mayorar; III-4c/d da 32,7 kN de Z total). Sin CAD de topes.
 - **Datos medidos del plano del proveedor (1 dic):** bajo las paredes de la testera quedan 31 mm libres sobre la cabeza del riel (45 mm en el ancho interior); eje de rueda a 150 mm; 5 mm de luz por lado entre pestaña y chapa; 4 posiciones posibles de motor.
-- **Falta:** confirmar con el proveedor si la banda de rodadura es de Ø250 o Ø300 (**con Ø250 la rueda no verifica**), el material de la rueda, cómo transmite el reductor y la relación total; entre ejes real, freno y variador; planos de agujeros para el fabricante; garra antivuelco del puente contra el A75, sin diseñar.
+- **Falta:** carrera real de cada movimiento del puente (S-036); el material de la rueda (S-029); DIN 536-1 para el A75 (S-038); cómo transmite el reductor y la relación total; entre ejes real, freno y variador; planos de agujeros para el fabricante; garra antivuelco del puente contra el A75, sin diseñar.
 
 ## 4. Unión central entre mitades (desarmable)
 
@@ -60,21 +61,22 @@
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
 - **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).
-- **V19 (vía Rev. 6, 8 dic):** D1 tosca 71 % (caso I sin ν, criterio 70 %), riel 74 %; D2 tosca 63 %, riel 71 %. D1 queda en el límite: elegir D1/D2.
+- **V19 (vía Rev. 6, 8 dic):** D1 tosca 71 %, riel 74 %; D2 tosca 63 %, riel 71 %. Desde el 9 dic el límite de la tosca es 80 % (D-41): D1 y D2 verifican; la elección es de costo.
 - **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel.
 
 ## 8. Riel del carro (sobre el puente)
 
 - **Definido:** barra maciza □2¼″ SAE 1045 laminada sobre el HEB 120; topes laterales de cuadrado ⅝″. **Desde el 7 dic: el riel tiene que ir sujeto también en vertical.**
-- **Estado:** topes Rev. 1 (8 dic, V19): 0,69 a fatiga con K3. Rueda Demag sobre la barra 75–90 % con cargas anteriores; con V19 la carga de rueda sube 10–17 % y la lateral 66 % (16,3 kN): sin recalcular.
+- **Estado:** topes Rev. 1 (8 dic, V19): 0,69 a fatiga con K3. **Rueda Demag sobre la barra (rueda–riel del carro Rev. 3, 9 dic, V19, A VERIFICAR): desgaste 88 % en T7, carga máxima 59 %**, con 20 m/min máx. (D-43) y 15 088 h (S-037). pL con el material de la rueda, como lo pide FEM T.4-2.4.1.3; con el de la barra (control) da 98 %. Si la velocidad media baja de 11,7 m/min pasa a T8: 99 % (110 % con la barra).
+- **Puede el carro levantar la barra:** la pestaña empuja hacia arriba hasta 1,43 kN (contrapeso 27,5, μ = 0,25); con 40 kN nunca. Las ruedas del lado z = −750 se despegan con contrapeso 27,5 (−2,8 kN caso I, −4,5 kN caso II); en el caso III las ruedas A y D tiran −30,2 y −33,1 kN (27,5 y 40). Ese tiro va a la garra, no a la barra.
 - **Detalle definido (1–2 dic):** topes de cuadrado ⅝″ × 200 en pares cada 500 mm, filete de 7 mm de garganta por afuera y en las puntas; topes de punta de 300 mm; 168 piezas por puente; luz de 6 ± 2 mm entre barras en la junta central; barra pedida enderezada. Planos del riel del carro Rev. 3 (2 dic). Los topes no pueden salir del tubo 120×120×6,35: no verifican.
 - **Sujeción vertical (7 dic, sin cerrar):** retención positiva también en vertical; no se acepta sumar 1,35 t por puente (riel A55 descartado). Última propuesta, que al responsable le gusta: grapa hecha con recortes del tubo 120×120×6,35 y bulón M12, con una placa del otro lado soldada al HEB; cada grapa se corre hasta 250 mm para caer entre topes. Desde el 7 dic se acepta evaluar agujerear la barra y el ala del HEB.
-- **Falta para pasar a planos:** carga de diseño de la retención (propuesta: dos veces el peso); confirmar que la barra 1045 se puede agujerear (Ø22, 6 agujeros por media barra); ancho plano real de las paredes del tubo; largo real de cada HEB en el CAD; altura de pestaña de la rueda (supuesta 15 mm); radio del canto de la barra (supuesto 3 mm).
+- **Falta para pasar a planos:** carga de diseño de la retención: max(2 × peso de la barra ≈ 0,5 kN/m, 1,43 kN por rueda) (D-42); decisión de agujerear la barra (en espera, D-42); confirmar que la barra 1045 se puede agujerear (Ø22, 6 agujeros por media barra); ancho plano real de las paredes del tubo; largo real de cada HEB en el CAD; altura de pestaña de la rueda (supuesta 15 mm); radio del canto de la barra (supuesto 3 mm).
 
 ## 9. Carro del redler y contrapeso
 
 - **Definido:** 4 bloques de rueda Demag DRS 200 (2 motrices); testera del carro de diseño propio en cajón; garras antivuelco bajo el ala del HEB; contrapeso de losas de hormigón regulable (35–40 kN) en canasto soldado al carro; el carro se adapta a los puntos de unión del fabricante del redler.
-- **Cargas anteriores (A VERIFICAR):** soporte del contrapeso 50–69 %; garra 54 % (memorias carro Rev. 4 y contrapeso Rev. 0). Rueda del carro sobre la barra: 75 % (rueda–riel Rev. 2, 1 dic), con margen hasta 62,3 kN por rueda; clase de utilización del carro T3, calculada con la operación real. Con V19 la rueda da 51,3 kN (casos I y II) y 60,3 kN (caso III), dentro del margen, y la garra sube 22 % (46 kN): sin recalcular. En RISA V19 los tubos 80×80 del carro siguen en 4,763 mm (proyecto: 6,35).
+- **Cargas anteriores (A VERIFICAR):** soporte del contrapeso 50–69 %; garra 54 % (memorias carro Rev. 4 y contrapeso Rev. 0). Rueda del carro sobre la barra: rehecha con V19 (§8). Con V19 la garra sube 22 % (46 kN): sin recalcular. En RISA V19 los tubos 80×80 del carro siguen en 4,763 mm (proyecto: 6,35).
 - **Diseño de detalle (1–2 dic):** testera del carro en cajón (A = 11 316 mm²), marcos del carro en ±640 mm (modificable), canasto del contrapeso soldado al carro con parantes soldados a los anillos y sin vigas de cuelgue; el canasto pasa al costado del puente con 290 mm de luz; contrapeso 39,2 kN máximo y 37,85 kN nominal. Redler, carro y contrapeso se desmontan cada mes: falta la secuencia. Planos de testera y canasto Rev. 1 (2 dic). El visor 3D del artefacto todavía muestra el canasto colgado viejo.
 - **Falta:** verificación del carro como se va a construir; peso actualizado del redler (≈ +430 kg); planos del canasto soldado; memoria de la testera del carro; topes y paragolpes.
 

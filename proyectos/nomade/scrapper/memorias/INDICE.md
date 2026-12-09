@@ -23,16 +23,16 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
 | Cinta–puente | Unión cinta–puente | Rev. 2 (8 dic) | V19 | `union-cinta-puente/rev-2/` | Estática 79 %, fatiga 0,95 (poste fijo) |
 | Vía del puente | Vía del puente | Rev. 6 (8 dic) | V19 | `via-puente/rev-6/` | Durmiente cada 350 mm: tosca 71 %, riel 74 % |
-| Testera y traslación | Rueda–riel del puente | Rev. 3 (8 dic) | V19 | `rueda-riel-puente/rev-3/` | **Desgaste 112 % con clase T8: no verifica** |
+| Testera y traslación | Rueda–riel del puente | Rev. 4 (9 dic) | V19 | `rueda-riel-puente/rev-4/` | Desgaste 97 % con T5 (3322 h, S-036); verifica hasta 6300 h. Reemplaza a la Rev. 3 (112 % con T8) |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
-| Riel del carro | Rueda–riel del carro | Rev. 2 (1 dic) | Anteriores | Chat «Diseño de testera y traslación» (`rueda-riel-rev2.zip`) | Rueda al 75 %, con margen hasta 62,3 kN por rueda; V19 da 51,3 y 60,3 kN: queda dentro, sin recalcular |
+| Riel del carro | Rueda–riel del carro | Rev. 3 (9 dic) | V19 | `rueda-riel-carro/rev-3/` | Desgaste 88 % en T7 (20 m/min); control con pL de la barra 98 %. Empuje de la pestaña sobre la barra 1,43 kN |
 | Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
 | Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |
 | Contrapeso | Contrapeso: uniones | Rev. 0 (27 nov) | Anteriores | Chat «Contrapeso para redler» | — |
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-Sin memoria: sujeción vertical del riel del carro (grapa), garra antivuelco del puente contra el riel A75, testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
+Sin memoria: sujeción vertical del riel del carro (grapa), topes y paragolpes de fin de vía (puente y carro), garra antivuelco del puente contra el riel A75, testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
 
 Las memorias de `uniones-v19/` compilan (controlado el 9 dic); sus scripts de cálculo no vinieron en el paquete.
 
