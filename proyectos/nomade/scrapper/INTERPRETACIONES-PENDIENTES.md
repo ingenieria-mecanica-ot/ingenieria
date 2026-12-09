@@ -40,9 +40,7 @@ Cada ítem espera una decisión del responsable (normas §4.1). Al decidir, pasa
 | 13 | Unión carro–redler (I-2) | Tensiones admisibles del acero F-24 escaladas |
 | 14 | Unión carro–redler (I-3) | Reparto de la fuerza normal entre bulones |
 | 15 | Apoyos de la cinta (fatiga de barras Rev. 9, I-3) | **Resuelta (Fede, 9 dic):** rige la letra de la ISO. μ = 0,25 (§3.2.5 a), solo en el caso II de la estática; en la fatiga, solo control rotulado. Falta decidir la posición de los apoyos fijos (hilo de la unión cinta–puente) |
-| 16 | Topes engrapados sin soldar (D-45) | El ala bajo la grapa se trata como metal base W0 (tabla 18, W01); el contacto de la grapa puede generar entalla y desgaste por rozamiento |
-| 17 | Extremos de R-ALA ya fabricados (D-45) | Pasar de 441 (K4) a 341 (K3) chaflanando y amolando el fin de cordón en piezas ya cortadas; falta la geometría del chaflán del croquis de 341 (PDF pág. 29) |
-| 18 | Resistencia del riel con la rueda móvil (Rev. 2) | La superposición de D-44 (aprobada para fatiga) se usa también en la resistencia |
+| 16–18 | Retiradas (9 dic) | Dependían de la rueda móvil propia y de D-45, descartadas por D-46 |
 
 La correspondencia I-1/I-2/I-3 del carro–redler con los ítems 12–14 sale del orden del handoff C; confirmar contra la memoria.
 

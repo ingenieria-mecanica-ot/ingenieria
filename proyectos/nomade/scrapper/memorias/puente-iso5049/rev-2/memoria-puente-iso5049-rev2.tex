@@ -221,7 +221,7 @@ Control Shigley & factor de seguridad $n=R_{p0,2}/\sigma$ con cargas sin $\nu$; 
 \begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
-Barras, tensión combinada (§5.3) & 88\,\% & \cumple\\
+Barras, tensión combinada (§5.3) & 69\,\% & \cumple\\
 Estabilidad de barras (§5.4, CIRSOC 301) & 87\,\% & \cumple\\
 Vuelco (§9): tiro máximo por rueda, 9{,}5 kN & garras & \conf\\
 %% END:RESUMEN_PORTADA
@@ -233,7 +233,7 @@ Norma base & ISO 5049-1:1994\\
 Complementarias & CIRSOC 301-2018 (estabilidad), IRAM-IAS U 500-503:2012; Shigley como control\\
 Cargas & RISA V19 integrado, 14 corridas (7 posiciones × 2 contrapesos), LC 8–68 con P-Delta\\
 Geometría & Modelo RISA V19 (datos-risa/V19); secciones del proyecto\\
-Cálculo & \texttt{resist\_datos.py}, \texttt{calc.py}; \texttt{recon.py} y \texttt{movil.py} de la fatiga de barras Rev.~9\\
+Cálculo & \texttt{resist\_datos.py}, \texttt{calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} — \FechaRev\\
 \end{tabular}
@@ -254,7 +254,7 @@ S1 garra antivuelco del puente; S2 peso del puente fabricado; S3 entre ejes de l
 % =====================================================================
 \section{Objeto, alcance y revisiones}
 % =====================================================================
-Verificar la resistencia de las barras del puente según la ISO 5049-1:1994 (§5.3 tensiones admisibles y §5.4 estabilidad), con las cargas de las 14 corridas RISA V19, dejando explícito qué factor se aplica en cada paso (ISO, CIRSOC 301 LRFD y Shigley). Revisa la Rev.~1: esfuerzos en todo punto de cada barra (no solo en las 5 estaciones de RISA) y la rueda del carro como carga móvil en el riel HEB. Control de pesos (§8) y vuelco (§9) sin cambios.
+Verificar la resistencia de las barras del puente según la ISO 5049-1:1994 (§5.3 tensiones admisibles y §5.4 estabilidad), con las cargas de las 14 corridas RISA V19, dejando explícito qué factor se aplica en cada paso (ISO, CIRSOC 301 LRFD y Shigley). Revisa la Rev.~1: tabla de factores y Shigley como control; esfuerzos de RISA en sus estaciones (D-46). Control de pesos (§8) y vuelco (§9) sin cambios.
 
 \textbf{Fuera del alcance:} uniones (memorias propias, con los mismos factores: criterios de uniones Rev.~0), fatiga (memoria de fatiga de barras Rev.~9), barras del carro (memoria del carro).
 
@@ -265,7 +265,7 @@ Rev. & Fecha & Cambios\\\midrule
 %% BEGIN:REVISIONES
 0 & 25 de noviembre de 2026 & Primera emisión (cargas RISA anteriores).\\
 1 & 8 de diciembre de 2026 & Cargas RISA V19 (14 corridas). Plantilla del departamento. Esfuerzos en las 5 estaciones de RISA.\\
-2 & 9 de diciembre de 2026 & Tabla de factores (ν, ISO, CIRSOC LRFD, Shigley). Esfuerzos en todo punto de cada barra física (nudos intermedios) y rueda del carro como carga móvil en el riel HEB (D-44). Factor de seguridad de Shigley como control. Datos en el repo (antes, rutas locales).\\
+2 & 9 de diciembre de 2026 & Tabla de factores (ν, ISO, CIRSOC LRFD, Shigley). Esfuerzos de RISA en sus 5 estaciones, sin reconstrucciones ni carga móvil propia (D-46). Factor de seguridad de Shigley como control. Datos en el repo (antes, rutas locales).\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -293,7 +293,6 @@ Shigley (10.ª ed.) & Factor de seguridad $n=S_y/\sigma$ (control, cap.~1 y 5) &
 %% BEGIN:INTERPRETACIONES
 \item Las combinaciones de RISA llevan las cargas $\times\nu$ del caso. ISO §5.3 pide $\sigma(\text{cargas})\le R_{p0,2}/\nu$; con análisis lineal es lo mismo que $\sigma(\text{cargas}\times\nu)\le R_{p0,2}$. Con P-Delta, dividir por $\nu$ después de resolver sobrestima levemente el efecto de segundo orden: lado seguro. — Estado: aplicada desde la Rev.~0.
 \item CIRSOC 301 / AISC 360 (LRFD) con las combinaciones de RISA tomadas como cargas mayoradas contra $\phi R_n$: $\nu$ hace de factor de carga. Aprobada por el responsable el 07/12 (criterios de uniones Rev.~0). — Estado: aprobada.
-\item Rueda del carro como carga móvil en el riel HEB: superposición de la flexión local sobre las corridas (D-44, 09/12). — Estado: aprobada.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -345,7 +344,7 @@ LC & Caso ISO & $\nu$ & Uso\\\midrule
 69–93 & Vuelco (§9) & $\nu_k$ & Reacciones mínimas (tabla 31)\\
 94–96 & Servicio & 1 & Carga de rueda de servicio (memoria de la vía)\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Dónde se toman los esfuerzos.} RISA exporta solo 5 estaciones por barra física; los nudos intermedios (rueda del carro, montantes, cruces) quedan entre estaciones. Se reconstruyen por equilibrio en todos ellos y en los extremos (\texttt{recon.py}, fatiga de barras Rev.~9). En el riel HEB se agrega la rueda del carro como carga móvil (D-44): la flexión local, el corte local y la lateral se superponen para cada posición de las ruedas en el recorrido (\texttt{movil.py}); el corte del riel sale de la pendiente del momento total.
+\textbf{Dónde se toman los esfuerzos.} En las 5 estaciones por barra física que reporta RISA (extremos, cuartos y centro), tal como salen del reporte (D-46, normas §6.8). La rueda del carro está en las 7 posiciones corridas, que cubren el recorrido real (D-48).
 
 % =====================================================================
 \section{Barras: tensión combinada (§5.3)}
@@ -356,12 +355,12 @@ En cada punto, combinación 8–68 y corrida:
 \tau=\max\!\left(\frac{|V_y|}{A_{v,y}},\frac{|V_z|}{A_{v,z}}\right)+\frac{|T|}{W_t},\qquad
 \sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\ \le\ R_{p0,2}=235\MPa\quad(\text{cargas}\times\nu)
 \]
-En las barras sin carga móvil se suman los valores absolutos de cada término (lado seguro). En el riel HEB con la rueda móvil se toma $\sigma$ en las cuatro esquinas con su signo, con $N$, $M_y$ y $M_z$ de la misma posición de la rueda; la rueda se corre solo hasta mitad de camino a la posición RISA vecina (estado global y rueda coherentes) y el corte vertical del riel sale de la pendiente del momento total, $V_y=\mathrm dM_z/\mathrm dX$, del lado de la sección. El factor de Shigley sale de las mismas tensiones sin $\nu$: $n=R_{p0,2}/(\sigma_{cp}/\nu)=\nu/U$.
+Se suman los valores absolutos de cada término (lado seguro), igual que la Rev.~1.
 
-\subsection{Ejemplo: Riel HEB 120 (fuera del empalme central)}
-Barra M429, $x=-1\,413$~mm, corrida RDCI / 27.5, LC 10 (caso I, $\nu=1{,}50$), rueda corrida a la posición más desfavorable:
+\subsection{Ejemplo: Riel HEB 120}
+Barra M428, estación 4 de 5, corrida RDCI / 40, LC 9 (caso I, $\nu=1{,}50$):
 \[
-\sigma=179{,}5\MPa,\quad \tau=59{,}2\MPa,\quad \sigma_{cp}=\sqrt{179{,}5^2+3\cdot59{,}2^2}=\resultado{206{,}7\MPa}\le235\MPa\quad(88\,\%),\qquad n=\frac{1{,}50}{0{,}880}=1{,}71
+\sigma=153{,}0\MPa,\quad \tau=29{,}7\MPa,\quad \sigma_{cp}=\sqrt{153{,}0^2+3\cdot29{,}7^2}=\resultado{161{,}5\MPa}\le235\MPa\quad(69\,\%),\qquad n=\frac{1{,}50}{0{,}687}=2{,}18
 \]
 
 \subsection{Resultados}
@@ -369,33 +368,33 @@ Barra M429, $x=-1\,413$~mm, corrida RDCI / 27.5, LC 10 (caso I, $\nu=1{,}50$), r
 \begin{tabular}{@{}lllllrrrrr@{}}\toprule
 Grupo & Barra, $x$ [mm] & Corrida & LC & Caso & $\sigma$ & $\tau$ & $\sigma_{cp}$ & $U$ & $n$ ($\ge\nu$)\\\midrule
 %% BEGIN:TABLA_BARRAS
-Riel HEB 120 (fuera del empalme central) & M429, -1\,413 (móvil) & RDCI / 27.5 & 10 & I (1{,}50) & 179{,}5 & 59{,}2 & 206{,}7 & 88\,\% & 1{,}71\\
-Cordón inferior 120×120 & M640, 63 & RICD / 40 & 8 & I (1{,}50) & 132{,}4 & 11{,}9 & 134{,}0 & 57\,\% & 2{,}63\\
-Salientes 50×50 & M609, 0 & IZC / 27.5 & 8 & I (1{,}50) & 110{,}1 & 18{,}9 & 114{,}9 & 49\,\% & 3{,}07\\
-Montantes 50×50 & M450, 975 & CEN / 27.5 & 11 & I (1{,}50) & 80{,}8 & 0{,}8 & 80{,}8 & 34\,\% & 4{,}36\\
-Cruces 50×50 & M344, 1\,270 & RICD / 40 & 10 & I (1{,}50) & 75{,}3 & 1{,}4 & 75{,}3 & 32\,\% & 4{,}68\\
-Postes unión cinta–puente 80×80 & M308, 293 & IZC / 27.5 & 10 & I (1{,}50) & 74{,}0 & 6{,}7 & 74{,}9 & 32\,\% & 4{,}70\\
-Columnas 80×80 & M24, 0 & IZQ / 40 & 55 & III (1{,}20) & 66{,}5 & 0{,}5 & 66{,}5 & 28\,\% & 4{,}24\\
-Diagonales Pratt 80×80 & M380, 1\,415 & IZQ / 40 & 55 & III (1{,}20) & 65{,}2 & 1{,}4 & 65{,}2 & 28\,\% & 4{,}32\\
-Refuerzo de extremo 80×80 & M272, 2\,264 & IZQ / 27.5 & 8 & I (1{,}50) & 62{,}3 & 0{,}5 & 62{,}3 & 26\,\% & 5{,}66\\
-Transversales 80×80 & M42, 1\,500 & IZQ / 40 & 11 & I (1{,}50) & 29{,}1 & 31{,}0 & 61{,}0 & 26\,\% & 5{,}78\\
-Cruces verticales 80×80 & M210, 0 & IZQ / 40 & 13 & I (1{,}50) & 43{,}3 & 1{,}0 & 43{,}3 & 18\,\% & 8{,}14\\
-Columnas 50×50 & M6, 1\,950 & DER / 27.5 & 30 & II (1{,}33) & 36{,}2 & 0{,}5 & 36{,}2 & 15\,\% & 8{,}63\\
+Riel HEB 120 & M428, est.~4 & RDCI / 40 & 9 & I (1{,}50) & 153{,}0 & 29{,}7 & 161{,}5 & 69\,\% & 2{,}18\\
+Cordón inferior 120×120 & M640, est.~5 & RICD / 40 & 8 & I (1{,}50) & 132{,}4 & 11{,}9 & 134{,}0 & 57\,\% & 2{,}63\\
+Salientes 50×50 & M609, est.~1 & IZC / 27.5 & 8 & I (1{,}50) & 110{,}1 & 18{,}9 & 114{,}9 & 49\,\% & 3{,}07\\
+Montantes 50×50 & M450, est.~5 & CEN / 27.5 & 11 & I (1{,}50) & 80{,}8 & 0{,}8 & 80{,}8 & 34\,\% & 4{,}36\\
+Cruces 50×50 & M344, est.~5 & RICD / 40 & 10 & I (1{,}50) & 75{,}4 & 1{,}4 & 75{,}4 & 32\,\% & 4{,}67\\
+Postes unión cinta–puente 80×80 & M308, est.~5 & IZC / 27.5 & 10 & I (1{,}50) & 74{,}1 & 6{,}7 & 75{,}0 & 32\,\% & 4{,}70\\
+Columnas 80×80 & M24, est.~1 & IZQ / 40 & 55 & III (1{,}20) & 66{,}5 & 0{,}5 & 66{,}5 & 28\,\% & 4{,}24\\
+Diagonales Pratt 80×80 & M380, est.~5 & IZQ / 40 & 55 & III (1{,}20) & 65{,}1 & 1{,}4 & 65{,}2 & 28\,\% & 4{,}33\\
+Refuerzo de extremo 80×80 & M272, est.~5 & IZQ / 27.5 & 8 & I (1{,}50) & 62{,}3 & 0{,}5 & 62{,}3 & 26\,\% & 5{,}66\\
+Transversales 80×80 & M42, est.~5 & IZQ / 40 & 11 & I (1{,}50) & 29{,}1 & 31{,}0 & 61{,}0 & 26\,\% & 5{,}78\\
+Cruces verticales 80×80 & M210, est.~1 & IZQ / 40 & 13 & I (1{,}50) & 43{,}3 & 1{,}0 & 43{,}3 & 18\,\% & 8{,}14\\
+Columnas 50×50 & M6, est.~5 & DER / 27.5 & 30 & II (1{,}33) & 36{,}2 & 0{,}5 & 36{,}2 & 15\,\% & 8{,}62\\
 %% END:TABLA_BARRAS
 \bottomrule\end{tabular}\end{table}
-Todas las barras del puente verifican la resistencia: máximo 88\,\% en Riel HEB 120 (fuera del empalme central), con $n=1{,}71\ge1{,}50$. Respecto de la Rev.~1 (69~\%, riel HEB en una estación de RISA) cambia por los puntos entre estaciones y la rueda móvil.
+Todas las barras del puente verifican la resistencia: máximo 69\,\% en Riel HEB 120, con $n=2{,}18\ge1{,}50$. Coincide con la Rev.~1 (69~\%, riel HEB): mismas estaciones de RISA; cambia solo la presentación de los factores.
 
-\subsection{Riel HEB por caso, con la rueda móvil}
-\begin{table}[H]\centering\small\caption{Riel HEB 120: máximo por caso de carga (rueda móvil incluida).}
+\subsection{Riel HEB por caso}
+\begin{table}[H]\centering\small\caption{Riel HEB 120: máximo por caso de carga, en las estaciones de RISA.}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
-Caso ($\nu$) & $X$ [mm] & $\sigma$ & $\tau$ & $U$ & $n$\\\midrule
+Caso ($\nu$) & Barra, estación & $\sigma$ & $\tau$ & $U$ & $n$\\\midrule
 %% BEGIN:TABLA_HEB
-I (1{,}50) & -1\,413 & 179{,}5 & 59{,}2 & 88\,\% & 1{,}71\\
-II (1{,}33) & -1\,413 & 164{,}8 & 55{,}1 & 81\,\% & 1{,}64\\
-III (1{,}20) & -1\,463 & 176{,}5 & 47{,}6 & 83\,\% & 1{,}45\\
+I (1{,}50) & M428, 4 & 153{,}0 & 29{,}7 & 69\,\% & 2{,}18\\
+II (1{,}33) & M431, 4 & 142{,}2 & 27{,}1 & 64\,\% & 2{,}09\\
+III (1{,}20) & M431, 5 & 124{,}3 & 46{,}9 & 63\,\% & 1{,}90\\
 %% END:TABLA_HEB
 \bottomrule\end{tabular}\end{table}
-\textbf{Empalme central del riel.} Entre las columnas de $x=\pm63$ el riel tiene el empalme abulonado de la unión central (los dos HEB terminan a tope en $x=0$; compresión por contacto, decisión del responsable). RISA lo modela continuo. Con la rueda a unos 520~mm del empalme ese tramo de 126~mm toma un corte de hasta 136~kN con $\nu$ ($U=1{,}74$ si el riel fuera continuo, por corte en el alma). Ese esfuerzo es del empalme (unión U4) y se verifica en la memoria de nudos con la envolvente \texttt{empalme\_riel.json}; la tabla de arriba es el riel fuera del empalme.
+El empalme central del riel (U4) lo verifica la memoria de la unión central (hilo de nudos).
 
 % =====================================================================
 \section{Estabilidad de barras (§5.4)}
@@ -433,7 +432,7 @@ Sin cambios desde la Rev.~1. El control de pesos sigue pendiente (BLC 26 contra 
 \toprule
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
-Barras del puente (§5.3) & Riel HEB 120 (fuera del empalme central): $\sigma_{cp}=206{,}7\MPa$, uso 88\,\%, $n=1{,}71$ & \cumple\\
+Barras del puente (§5.3) & Riel HEB 120: $\sigma_{cp}=161{,}5\MPa$, uso 69\,\%, $n=2{,}18$ & \cumple\\
 Estabilidad (CIRSOC 301) & Riel HEB 120: uso 87\,\% & \cumple\\
 Vuelco (§9) & Tiro máximo 9{,}5\,kN por apoyo: garras (sin diseñar) & \conf\\
 %% END:TABLA_RESUMEN
@@ -441,7 +440,7 @@ Vuelco (§9) & Tiro máximo 9{,}5\,kN por apoyo: garras (sin diseñar) & \conf\\
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Resistencia (§5.3): las barras del puente verifican, máximo 88\,\% en Riel HEB 120 (fuera del empalme central) (Shigley $n=1{,}71$ contra $\nu=1{,}50$). Estabilidad CIRSOC 301: 87\,\%. Los factores quedan explícitos en la tabla~\ref{tab:factores}: $\nu$ se aplica una vez en la ISO; en CIRSOC/AISC se suma $\phi$ por criterio aprobado. La resistencia no es la limitante del riel HEB: lo es la fatiga con la rueda móvil (memoria de fatiga de barras Rev.~9).
+\textbf{Recomendación.} Resistencia (§5.3): las barras del puente verifican, máximo 69\,\% en Riel HEB 120 (Shigley $n=2{,}18$ contra $\nu=1{,}50$). Estabilidad CIRSOC 301: 87\,\%. Los factores quedan explícitos en la tabla~\ref{tab:factores}: $\nu$ se aplica una vez en la ISO; en CIRSOC/AISC se suma $\phi$ por criterio aprobado. En el riel HEB gobierna la fatiga (memoria de fatiga de barras Rev.~9).
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -482,8 +481,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 %% BEGIN:PENDIENTES
 \item Garra antivuelco del puente para el tiro de esta memoria.
 \item Control de pesos finales (§8).
-\item Code check de estabilidad con la rueda móvil en el riel HEB (RISA no la incluye).
-\item Empalme central del riel (U4) con la envolvente de \texttt{empalme\_riel.json}: hilo de nudos.
+\item Empalme central del riel (U4): memoria de la unión central (hilo de nudos).
 \item Revisión del responsable.
 %% END:PENDIENTES
 \end{enumerate}
@@ -493,8 +491,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \section{Scripts de cálculo}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:SCRIPTS
-\item \texttt{resist\_datos.py}: tensiones en todo punto, rueda móvil y code check de RISA.
-\item \texttt{recon.py}, \texttt{movil.py} (fatiga de barras Rev.~9): reconstrucción de esfuerzos y carga móvil.
+\item \texttt{resist\_datos.py}: tensiones en las estaciones de RISA y code check de RISA.
 \item \texttt{global\_datos.json} (\_cargas-v19): reacciones y vuelco de la Rev.~1.
 \item \texttt{calc.py}: esta memoria.
 %% END:SCRIPTS

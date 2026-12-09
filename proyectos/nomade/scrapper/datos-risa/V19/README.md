@@ -40,7 +40,7 @@ En Windows se abren con 7-Zip.
 ## Convenciones confirmadas
 
 - **Estructura de bloques (verificada el 9 dic):** coincide con este README, sin corrimiento. El bloque de nudos tiene 2 líneas de encabezado. Hay 531 nudos, y 533 en CENTRADO.
-- **Barras físicas:** RISA reporta solo 5 estaciones por barra física. Los nudos intermedios (rueda del carro, montantes, cruces) no caen en las estaciones. El bloque de máximos (16 columnas: máximo y mínimo de cada componente por barra, con su abscisa) sí trae el pico. Para tener el esfuerzo en cualquier abscisa se reconstruye por equilibrio (`memorias/fatiga-barras/rev-9/recon.py`). En un nudo que cae en una estación, RISA mezcla los lados por componente.
+- **Barras físicas:** RISA reporta solo 5 estaciones por barra física. Los nudos intermedios (rueda del carro, montantes, cruces) no caen en las estaciones. El bloque de máximos (16 columnas: máximo y mínimo de cada componente por barra, con su abscisa) sí trae el pico. No se reconstruyen esfuerzos entre estaciones (D-46): si un detalle no cae en una estación, se pide la sección de reporte a RISA. En un nudo que cae en una estación, RISA mezcla los lados por componente.
 
 - **Axil:** en RISA-3D la compresión es positiva y la tracción negativa; la tensión axil sigue el mismo signo (ayuda oficial de RISA-3D, «Members – Results»). Control físico: el larguero inferior en el centro de la luz tiene que dar tracción.
 - **Análisis:** con P-Delta y sin barras solo-tracción (D-32). No se superponen combinaciones.
