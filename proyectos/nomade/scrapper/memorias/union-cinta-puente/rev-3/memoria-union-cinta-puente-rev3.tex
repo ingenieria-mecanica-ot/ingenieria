@@ -243,7 +243,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U02 corte clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U04 carga del asiento; S-U05 acero de los tubos; S-U06 acero de la UPN 140 de la cinta; S-U07 mínimo del ciclo de $F_t$ en el fijo.
+S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U02 corte clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U04 carga del asiento; S-U05 acero de los tubos; S-U06 acero de la UPN 140 de la cinta; S-U07 mínimo del ciclo de $F_t$ en el fijo; S-U08 esfuerzos de RISA V19 con el método de análisis directo de la AISC 360-22.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -679,6 +679,56 @@ Levantamiento máximo de los deslizantes en V19: 5{,}90 kN (LC 8–93, ×$\nu$).
 
 
 % =====================================================================
+\section{Desglose de factores}
+% =====================================================================
+Regla del proyecto (D-65, D-66): cada norma con sus propios factores, sin mezclarlos.
+\begin{enumerate}[nosep]
+\item \textbf{Cargas.} Los esfuerzos de RISA V19 ya vienen multiplicados por $\nu$ de la ISO 5049-1 (1,5 / 1,33 / 1,2 en los casos I / II / III). No hay factores LRFD de carga (1,2D / 1,6L) ni cargas nocionales.
+\item \textbf{Análisis.} RISA corre con el método de análisis directo de la AISC 360-22 (rigidez 0,8\,$EA$ y 0,8\,$\tau_b EI$, \emph{Yes (Iterative)}). No multiplica los esfuerzos por un número: cambia el reparto. Se declara (SUPUESTO S-U08) y no entra en el FS.
+\item \textbf{ISO 5049-1 (rige).} Esfuerzo $\times\nu$ contra la resistencia sin dividir: $R_{p0,2}$ en chapas y barras, tabla ISO $\times\nu$ en filetes y bulones. Sin $\phi$.
+\item \textbf{CIRSOC 302 (pared del TS).} Esfuerzo $\times\nu$ contra $\phi R_n$; al lado, el uso sin $\phi$.
+\item \textbf{FS limpio} = resistencia de referencia / esfuerzo sin $\nu$ = $\nu/(U\,\phi)$. En filetes la referencia es la tabla ISO $\times\nu$, no $f_y$. Si la verificación usa fuerzas de interfaz envolventes de los casos I–III (sin LC), el FS se acota con $\nu = 1{,}2$ ($\ge$).
+\item \textbf{Fatiga.} Cargas de caso I sin $\nu$ ($\div$\,1,5) contra el admisible de fatiga de la tabla ISO: FS = $1/U$ frente a ese admisible.
+\end{enumerate}
+\begin{longtable}{@{}lllcrcrrr@{}}
+\caption{Factores por verificación.}\\\toprule
+ID & Norma & LC & Caso & $\nu$ & $\phi$ & Uso & Uso sin $\phi$ & FS limpio\\\midrule\endhead
+S1 & ISO 5049-1 §5.3 & 8 & I & 1{,}50 & — & 25\,\% & 25\,\% & 5{,}93\\
+S2 & ISO 5049-1 §5.3 & 8 & I & 1{,}50 & — & 3\,\% & 3\,\% & 55{,}56\\
+S3 & ISO 5049-1 §6.1 & 54 & III & 1{,}20 & — & 9\,\% & 9\,\% & 13{,}19\\
+S4 & ISO 5049-1 §6.1 & 9 & I & 1{,}50 & — & 32\,\% & 32\,\% & 4{,}67\\
+S5 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & — & 19\,\% & 19\,\% & $\ge$6{,}28\\
+S6 & CIRSOC 302-2005 §8.2 (b) & 17 & I & 1{,}50 & 0{,}95 & 5\,\% & 5\,\% & 31{,}58\\
+S7 & CIRSOC 302-2005 §8.1 (b)(2) & 8 & I & 1{,}50 & 0{,}95 & 3\,\% & 3\,\% & 47{,}85\\
+S8 & ISO 5049-1 §5.4.1 & — & I–III & $\ge$1{,}20 & — & 3\,\% & 3\,\% & $\ge$42{,}86\\
+S8b & ISO 5049-1 §6.1 & — & I–III & $\ge$1{,}20 & — & 3\,\% & 3\,\% & $\ge$44{,}44\\
+S9 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & — & 18\,\% & 18\,\% & $\ge$6{,}52\\
+S9b & ISO 5049-1 §5.3 & 10 & I & 1{,}50 & — & 65\,\% & 65\,\% & 2{,}31\\
+S9c & ISO 5049-1 §5.3 & 55 & III & 1{,}20 & — & 4\,\% & 4\,\% & 34{,}29\\
+S10 & ISO 5049-1 §6.1 & 10 & I & 1{,}50 & — & 88\,\% & 88\,\% & 1{,}70\\
+S10b & ISO 5049-1 §6.1 & 22 & II & 1{,}33 & — & 8\,\% & 8\,\% & 17{,}05\\
+S11 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & — & 34\,\% & 34\,\% & $\ge$3{,}52\\
+S12 & ISO 5049-1 §6.1 & — & I–III & $\ge$1{,}20 & — & 27\,\% & 27\,\% & $\ge$4{,}38\\
+S13 & ISO 5049-1 §6.2.2 & 8 & I & 1{,}50 & — & 20\,\% & 20\,\% & 7{,}46\\
+S14 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & — & 16\,\% & 16\,\% & $\ge$7{,}41\\
+S15 & ISO 5049-1 §6.3 & — & I–III & $\ge$1{,}20 & — & 14\,\% & 14\,\% & $\ge$8{,}70\\
+S16 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & — & 45\,\% & 45\,\% & $\ge$2{,}67\\
+F1 & ISO 5049-1 §7 & 8 & I ($\div$1,5) & — & — & 23\,\% & 23\,\% & 4{,}42\\
+F2 & ISO 5049-1 §7 & 8 & I ($\div$1,5) & — & — & 6\,\% & 6\,\% & 16{,}13\\
+F3 & ISO 5049-1 §7 & 9 & I ($\div$1,5) & — & — & 56\,\% & 56\,\% & 1{,}79\\
+F5 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 23\,\% & 23\,\% & 4{,}37\\
+F6 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 40\,\% & 40\,\% & 2{,}48\\
+F10 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 33\,\% & 33\,\% & 2{,}99\\
+F5b & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 29\,\% & 29\,\% & 3{,}42\\
+F6b & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 51\,\% & 51\,\% & 1{,}95\\
+F10b & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 30\,\% & 30\,\% & 3{,}37\\
+F9 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 27\,\% & 27\,\% & 3{,}76\\
+F11 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & — & 40\,\% & 40\,\% & 2{,}51\\
+F12 & ISO 5049-1 §7 & 8 & I ($\div$1,5) & — & — & 69\,\% & 69\,\% & 1{,}46\\
+F12b & ISO 5049-1 §7 & 8 & I ($\div$1,5) & — & — & 12\,\% & 12\,\% & 8{,}47\\
+\bottomrule\end{longtable}
+
+% =====================================================================
 \section{Resumen de resultados}
 % =====================================================================
 \begin{table}[H]\centering\small
@@ -686,39 +736,39 @@ Levantamiento máximo de los deslizantes en V19: 5{,}90 kN (LC 8–93, ×$\nu$).
 \toprule
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
-S1 Poste fijo: flexión biaxial en la base & ISO 5049-1 §5.3, t.6: uso 25\,\% & \cumple\\
-S2 Poste deslizante: flexión biaxial en la base & ISO 5049-1 §5.3, t.6: uso 3\,\% & \cumple\\
-S3 Grupo de filetes poste–TS (frentes + cartelas), fijo & ISO 5049-1 §6.1, t.10: uso 9\,\% & \cumple\\
-S4 Cubrejuntas, fijo: filete al TS y chapa & ISO 5049-1 §6.1, t.10 · §5.3: uso 32\,\% & \cumple\\
-S5 Torsión del TS bajo el poste fijo (Bredt, RISA) & ISO 5049-1 §5.3: uso 19\,\% & \cumple\\
-S6 Cara del TS bajo la cartela (fuerza longitudinal en el centro de la cara) & CIRSOC 302-2005 §8.2 (b), ec. 8.2.2: uso 5\,\% & \cumple\\
-S7 Paredes laterales del TS bajo el frente comprimido del poste (ancho cargado = B) & CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4: uso 3\,\% & \cumple\\
-S8 Pandeo de la cartela (borde libre) & ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8: uso 3\,\% & \cumple\\
-S8b Filete cartela–poste (5 doble, 90) & ISO 5049-1 §6.1, t.10: uso 3\,\% & \cumple\\
-S9 Asiento: voladizo fuera del poste & ISO 5049-1 §5.3: uso 18\,\% & \cumple\\
-S9b L asiento + chapa vertical (fijo): torsión de cada ala fuera del poste & ISO 5049-1 §5.3: uso 65\,\% & \cumple\\
-S9c L asiento + chapa vertical (deslizante): torsión de cada ala fuera del poste & ISO 5049-1 §5.3: uso 4\,\% & \cumple\\
-S10 Filete asiento–poste (5, contorno), fijo & ISO 5049-1 §6.1, t.10: uso 88\,\% & \cumple\\
-S10b Filete asiento–poste (5, contorno), deslizante & ISO 5049-1 §6.1, t.10: uso 8\,\% & \cumple\\
-S11 Chapa vertical: flexión & ISO 5049-1 §5.3: uso 34\,\% & \cumple\\
-S12 Filetes chapa vertical–asiento, contacto repartido & ISO 5049-1 §6.1, t.10: uso 27\,\% & \cumple\\
-S13 Bulón deslizante M20 10.9: corte y aplastamiento en el alma & ISO 5049-1 §6.2.2, t.11: uso 20\,\% & \cumple\\
-S14 Arandela-placa 8 mm sobre el ovalado & ISO 5049-1 §5.3 · AISC 360-22 J3.2 (espesor ≥ 5/16″): uso 16\,\% & \cumple\\
-S15 Bulón fijo M20 10.9 pretensado: deslizamiento & ISO 5049-1 §6.3, t.12–t.14: uso 14\,\% & \cumple\\
-S16 Alma UPN 140: flexión local por el contacto, repartido & ISO 5049-1 §5.3: uso 45\,\% & \cumple\\
-F1 Poste fijo: pies de filete de cartelas y cubrejuntas (metal base) & ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 23\,\% & \cumple\\
-F2 Poste deslizante: pies de filete de cartelas y cubrejuntas (metal base) & ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 6\,\% & \cumple\\
-F3 Garganta de las cubrejuntas (fijo), corte alternado & ISO 5049-1 §7, t.24 (soldaduras, clase C): uso 56\,\% & \cumple\\
-F5 Filete 4 chapa vertical–asiento (fijo) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 23\,\% & \cumple\\
-F6 Chapa vertical ½″ (fijo): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 40\,\% & \cumple\\
-F10 Asiento (fijo): pie de los filetes de la chapa vertical (metal base) & ISO 5049-1 §7, t.18 (331, K3), t.21: uso 33\,\% & \cumple\\
-F5b Filete 4 chapa vertical–asiento (deslizante) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 29\,\% & \cumple\\
-F6b Chapa vertical ½″ (deslizante): pie de los filetes (metal base) & ISO 5049-1 §7, t.18 (452, K4), t.21: uso 51\,\% & \cumple\\
-F10b Asiento (deslizante): pie de los filetes de la chapa vertical (metal base) & ISO 5049-1 §7, t.18 (331, K3), t.21: uso 30\,\% & \cumple\\
-F9 TS bajo el poste fijo: corte por torsión alternada (metal base) & ISO 5049-1 §7, t.24 (metal base, clase C): uso 27\,\% & \cumple\\
-F11 TS bajo el poste fijo: tensión normal global en los pies de filete (metal base) & ISO 5049-1 §7, t.18 (345, K3), t.21: uso 40\,\% & \cumple\\
-F12 Filete asiento–poste (fijo) & ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21: uso 69\,\% & \cumple\\
-F12b Filete asiento–poste (deslizante) & ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21: uso 12\,\% & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S1 Poste fijo: flexión biaxial en la base} & {\footnotesize ISO 5049-1 §5.3, t.6: uso 25\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S2 Poste deslizante: flexión biaxial en la base} & {\footnotesize ISO 5049-1 §5.3, t.6: uso 3\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S3 Grupo de filetes poste–TS (frentes + cartelas), fijo} & {\footnotesize ISO 5049-1 §6.1, t.10: uso 9\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S4 Cubrejuntas, fijo: filete al TS y chapa} & {\footnotesize ISO 5049-1 §6.1, t.10 · §5.3: uso 32\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S5 Torsión del TS bajo el poste fijo (Bredt, RISA)} & {\footnotesize ISO 5049-1 §5.3: uso 19\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S6 Cara del TS bajo la cartela (fuerza longitudinal en el centro de la cara)} & {\footnotesize CIRSOC 302-2005 §8.2 (b), ec. 8.2.2: uso 5\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S7 Paredes laterales del TS bajo el frente comprimido del poste (ancho cargado = B)} & {\footnotesize CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4: uso 3\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S8 Pandeo de la cartela (borde libre)} & {\footnotesize ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8: uso 3\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S8b Filete cartela–poste (5 doble, 90)} & {\footnotesize ISO 5049-1 §6.1, t.10: uso 3\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S9 Asiento: voladizo fuera del poste} & {\footnotesize ISO 5049-1 §5.3: uso 18\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S9b L asiento + chapa vertical (fijo): torsión de cada ala fuera del poste} & {\footnotesize ISO 5049-1 §5.3: uso 65\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S9c L asiento + chapa vertical (deslizante): torsión de cada ala fuera del poste} & {\footnotesize ISO 5049-1 §5.3: uso 4\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S10 Filete asiento–poste (5, contorno), fijo} & {\footnotesize ISO 5049-1 §6.1, t.10: uso 88\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S10b Filete asiento–poste (5, contorno), deslizante} & {\footnotesize ISO 5049-1 §6.1, t.10: uso 8\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S11 Chapa vertical: flexión} & {\footnotesize ISO 5049-1 §5.3: uso 34\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S12 Filetes chapa vertical–asiento, contacto repartido} & {\footnotesize ISO 5049-1 §6.1, t.10: uso 27\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S13 Bulón deslizante M20 10.9: corte y aplastamiento en el alma} & {\footnotesize ISO 5049-1 §6.2.2, t.11: uso 20\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S14 Arandela-placa 8 mm sobre el ovalado} & {\footnotesize ISO 5049-1 §5.3 · AISC 360-22 J3.2 (espesor ≥ 5/16″): uso 16\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S15 Bulón fijo M20 10.9 pretensado: deslizamiento} & {\footnotesize ISO 5049-1 §6.3, t.12–t.14: uso 14\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright S16 Alma UPN 140: flexión local por el contacto, repartido} & {\footnotesize ISO 5049-1 §5.3: uso 45\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F1 Poste fijo: pies de filete de cartelas y cubrejuntas (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 23\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F2 Poste deslizante: pies de filete de cartelas y cubrejuntas (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (342 y 345, K3), t.21: uso 6\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F3 Garganta de las cubrejuntas (fijo), corte alternado} & {\footnotesize ISO 5049-1 §7, t.24 (soldaduras, clase C): uso 56\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F5 Filete 4 chapa vertical–asiento (fijo)} & {\footnotesize ISO 5049-1 §7, t.18 (452, K4), t.21: uso 23\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F6 Chapa vertical ½″ (fijo): pie de los filetes (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (452, K4), t.21: uso 40\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F10 Asiento (fijo): pie de los filetes de la chapa vertical (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (331, K3), t.21: uso 33\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F5b Filete 4 chapa vertical–asiento (deslizante)} & {\footnotesize ISO 5049-1 §7, t.18 (452, K4), t.21: uso 29\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F6b Chapa vertical ½″ (deslizante): pie de los filetes (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (452, K4), t.21: uso 51\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F10b Asiento (deslizante): pie de los filetes de la chapa vertical (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (331, K3), t.21: uso 30\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F9 TS bajo el poste fijo: corte por torsión alternada (metal base)} & {\footnotesize ISO 5049-1 §7, t.24 (metal base, clase C): uso 27\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F11 TS bajo el poste fijo: tensión normal global en los pies de filete (metal base)} & {\footnotesize ISO 5049-1 §7, t.18 (345, K3), t.21: uso 40\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F12 Filete asiento–poste (fijo)} & {\footnotesize ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21: uso 69\,\%} & \cumple\\
+\parbox[t]{6.2cm}{\footnotesize\raggedright F12b Filete asiento–poste (deslizante)} & {\footnotesize ISO 5049-1 §7, t.18 (K4: SUPUESTO S-U01), t.21: uso 12\,\%} & \cumple\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
@@ -742,6 +792,7 @@ S-U04 & Carga del asiento & uniforme en los 180 de calce & S18-2 & S9 & a verifi
 S-U05 & Acero de los tubos & $f_y\ge235\MPa$ & IRAM-IAS U 500-2592 (S19-2) & todas & a verificar\\
 S-U06 & Acero de la UPN 140 de la cinta & $f_y\ge235\MPa$ & proveedor (S19-5) & S16 & a verificar\\
 S-U07 & Mínimo del ciclo de $F_t$ en el fijo & el de las combinaciones de caso I de RISA ($\kappa\approx0{,}77$) & iface\_fijo.py; si la cinta opera vacía, pedir esa corrida & F5, F6, F10 & a verificar\\
+S-U08 & Esfuerzos de RISA V19 con el método de análisis directo de la AISC 360-22 & rigidez 0{,}8$\,EA$ y 0{,}8$\,\tau_b EI$ (Yes, Iterative); sin cargas nocionales & Fede, 9 dic (D-65): no se re-corre; la ISO 5049-1 no pide esa reducción & todas las estáticas; efecto no cuantificado & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.

@@ -363,6 +363,27 @@ add("F8", "Fatiga", "Bulón deslizante", "ISO 5049-1 §6.2.2 · I18-1",
     [r"\text{Sin levantamiento en servicio: no recibe carga cíclica (interpretación I18-1 aprobada)}"], 0.0,
     f"Levantamiento máximo de los deslizantes en V19: {fm(Fup/1e3,2)} kN (LC 8–93, ×ν). El criterio W12 de la t.18 queda a releer (pendiente).", "fatiga")
 
+# ------------------------------------------------------------------ desglose de factores (D-65, D-66)
+# Estática: U = esfuerzo ×ν / resistencia (ISO) o ×ν / φ·Rn (CIRSOC 302). Sin φ: U·φ. FS limpio = resistencia / esfuerzo sin ν = ν/(U·φ).
+# ν del caso de la combinación que gobierna (LC de la nota). Sin LC (fuerzas de interfaz, envolvente casos I–III): cota con ν mínimo 1,2 (FS ≥).
+# Fatiga: cargas de caso I sin ν (÷1,5) contra el admisible de fatiga de la tabla: FS = 1/U frente a ese admisible.
+import re as _re
+GRUPOS = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
+NU = {'I': nu_I, 'II': nu_II, 'III': nu_III}
+PHI = {'S6': phi6, 'S7': 0.95 if Cf/1e3/(0.95*Rn73) >= Cf/1e3/(0.70*Rn74) else 0.70}
+for c in C:
+    c['phi'] = PHI.get(c['id'], 1.0)
+    lc = _re.findall(r'LC (\d+)', c['nota'])
+    cs = next((g for g, r in GRUPOS.items() if lc and int(lc[0]) in r), None)
+    c['caso'], c['lc'] = cs, (int(lc[0]) if lc else None)
+    c['nu'] = NU[cs] if cs else nu_III
+    c['nu_cota'] = cs is None
+    if c['tipo'] == 'fatiga':
+        c['FS'] = round(1/c['U'], 2) if c['U'] > 0 else None
+    else:
+        c['FS'] = round(c['nu']/(c['U']*c['phi']), 2) if c['U'] > 0 else None
+assert all(c['FS'] is None or c['FS'] > 1 for c in C), 'FS limpio < 1'
+
 json.dump(dict(checks=C, Fc=Fc, S_p=S_p, I_p=I_p, w_lim=w_lim, b_tau=b_tau), open(HERE/"checks.json", "w"), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']:5s} {c['U']:5.2f}  {c['titulo']}")

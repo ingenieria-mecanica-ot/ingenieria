@@ -73,7 +73,7 @@ Tipo & $F_v$ & $F_t$ & $F_x$ & Levantamiento & $H$ (Rev.~2, con rozamiento: no s
 Respecto de la Rev.~1 (envolvente única): el peso sobre los deslizantes baja de 16,8 a """ + fm(ds['Fv_D'], 1) + r"""\,kN y sobre los fijos de 27,2 a """ + fm(fj['Fv_D'], 1) + r"""\,kN.
 
 """ + cuerpo
-B['TABLA_RESUMEN'] = [fila(f"{c['id']} {c['titulo']}", f"{c['ref']}: uso {pct(c['U'])}", estado(c['U'])) for c in C if c['U'] > 0 and c['id'] not in ('F1h', 'F6h')]
+B['TABLA_RESUMEN'] = [fila(f"\\parbox[t]{{6.2cm}}{{\\footnotesize\\raggedright {c['id']} {c['titulo']}}}", f"{{\\footnotesize {c['ref']}: uso {pct(c['U'])}}}", estado(c['U'])) for c in C if c['U'] > 0 and c['id'] not in ('F1h', 'F6h')]
 B['PENDIENTES'] = ['\\item \\textbf{Rozamiento cinta–puente en el apoyo fijo}: RISA no lo modela; con $\\mu\\cdot N$ acumulado (Rev.~2) el fijo no verifica. Sin cerrar, la memoria no se emite.', '\\item Medir en el CAD el largo del bulón del fijo.', '\\item Modelo de IDEA del apoyo fijo (poste + TS + cartelas + cubrejuntas): excentricidad de la cubrejunta en el TS (ISO t.18, caso 345).',
                    '\\item Nota de planos: filetes de las cubrejuntas en calidad especial (K3); superficies del fijo sin pintar.', '\\item Tamaño mínimo de filete (CIRSOC 304) para el filete 4 entre chapa vertical y asiento: leer la tabla; si pide 5~mm, se sube (el cálculo con 4 queda del lado seguro).', '\\item Criterio W12 de la tabla 18 para el bulón deslizante (levantamiento ' + fm(ds['up_VU'],2) + r'~kN): releer.', '\\item Casos constructivos de la tabla 18 (342, 345, 331, 452 y K4 del filete asiento–poste): releer (S-U01).',
                    '\item Revisión del responsable.']
@@ -89,7 +89,37 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='lectura d
        dict(id='S-U04', dato='Carga del asiento', valor='uniforme en los 180 de calce', fuente='S18-2', impacto='S9', estado='a verificar'),
        dict(id='S-U05', dato='Acero de los tubos', valor='$f_y\\ge235\\MPa$', fuente='IRAM-IAS U 500-2592 (S19-2)', impacto='todas', estado='a verificar'),
        dict(id='S-U06', dato='Acero de la UPN 140 de la cinta', valor='$f_y\\ge235\\MPa$', fuente='proveedor (S19-5)', impacto='S16', estado='a verificar'),
-       dict(id='S-U07', dato='Mínimo del ciclo de $F_t$ en el fijo', valor='el de las combinaciones de caso I de RISA ($\\kappa\\approx0{,}77$)', fuente='iface\\_fijo.py; si la cinta opera vacía, pedir esa corrida', impacto='F5, F6, F10', estado='a verificar')]
+       dict(id='S-U07', dato='Mínimo del ciclo de $F_t$ en el fijo', valor='el de las combinaciones de caso I de RISA ($\\kappa\\approx0{,}77$)', fuente='iface\\_fijo.py; si la cinta opera vacía, pedir esa corrida', impacto='F5, F6, F10', estado='a verificar'),
+       dict(id='S-U08', dato='Esfuerzos de RISA V19 con el método de análisis directo de la AISC 360-22', valor='rigidez 0{,}8$\\,EA$ y 0{,}8$\\,\\tau_b EI$ (Yes, Iterative); sin cargas nocionales', fuente='Fede, 9 dic (D-65): no se re-corre; la ISO 5049-1 no pide esa reducción', impacto='todas las estáticas; efecto no cuantificado', estado='a verificar')]
+# ---- desglose de factores (D-65, D-66): una fila por verificación, cada norma con sus factores
+def _ff(c):
+    fat = c['tipo'] == 'fatiga'
+    lc = '—' if c['lc'] is None else str(c['lc'])
+    cs = 'I ($\\div$1,5)' if fat else ('I–III' if c['nu_cota'] else c['caso'])
+    nu = '—' if fat else (('$\\ge$' if c['nu_cota'] else '') + fm(c['nu'], 2))
+    ph = fm(c['phi'], 2) if c['phi'] < 1 else '—'
+    fs = ('$\\ge$' if c['nu_cota'] and not fat else '') + fm(c['FS'], 2)
+    return fila(c['id'], c['ref'].split(' ·')[0].split(',')[0], lc, cs, nu, ph, pct(c['U']), pct(c['U']*c['phi']), fs)
+body += r"""
+% =====================================================================
+\section{Desglose de factores}
+% =====================================================================
+Regla del proyecto (D-65, D-66): cada norma con sus propios factores, sin mezclarlos.
+\begin{enumerate}[nosep]
+\item \textbf{Cargas.} Los esfuerzos de RISA V19 ya vienen multiplicados por $\nu$ de la ISO 5049-1 (1,5 / 1,33 / 1,2 en los casos I / II / III). No hay factores LRFD de carga (1,2D / 1,6L) ni cargas nocionales.
+\item \textbf{Análisis.} RISA corre con el método de análisis directo de la AISC 360-22 (rigidez 0,8\,$EA$ y 0,8\,$\tau_b EI$, \emph{Yes (Iterative)}). No multiplica los esfuerzos por un número: cambia el reparto. Se declara (SUPUESTO S-U08) y no entra en el FS.
+\item \textbf{ISO 5049-1 (rige).} Esfuerzo $\times\nu$ contra la resistencia sin dividir: $R_{p0,2}$ en chapas y barras, tabla ISO $\times\nu$ en filetes y bulones. Sin $\phi$.
+\item \textbf{CIRSOC 302 (pared del TS).} Esfuerzo $\times\nu$ contra $\phi R_n$; al lado, el uso sin $\phi$.
+\item \textbf{FS limpio} = resistencia de referencia / esfuerzo sin $\nu$ = $\nu/(U\,\phi)$. En filetes la referencia es la tabla ISO $\times\nu$, no $f_y$. Si la verificación usa fuerzas de interfaz envolventes de los casos I–III (sin LC), el FS se acota con $\nu = 1{,}2$ ($\ge$).
+\item \textbf{Fatiga.} Cargas de caso I sin $\nu$ ($\div$\,1,5) contra el admisible de fatiga de la tabla ISO: FS = $1/U$ frente a ese admisible.
+\end{enumerate}
+\begin{longtable}{@{}lllcrcrrr@{}}
+\caption{Factores por verificación.}\\\toprule
+ID & Norma & LC & Caso & $\nu$ & $\phi$ & Uso & Uso sin $\phi$ & FS limpio\\\midrule\endhead
+""" + "\n".join(_ff(c) for c in C if c['U'] > 0 and c['id'] not in ('F1h', 'F6h')) + r"""
+\bottomrule\end{longtable}
+"""
+
 build('.', 'memoria-union-cinta-puente-rev3', P, B, body,
       dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP,
       extra_preamble=r'\tikzset{pz/.style={draw=acero,fill=acero!18,line width=0.5pt},pn/.style={draw=nueva!80!black,fill=nueva!35,line width=0.5pt}}')
