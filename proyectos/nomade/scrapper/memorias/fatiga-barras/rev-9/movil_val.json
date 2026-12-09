@@ -1,0 +1,74 @@
+[
+ {
+  "de": "DERECHA-CENTRO_27.5",
+  "a": "RUEDA IZQ - CENTRO DERECHO_27.5",
+  "D": -2050.0,
+  "err": 1.4216392988764568,
+  "err_MPa": 6.581663420724336,
+  "pico_pred": 11.935048932020674,
+  "pico_risa": 11.481274652157358
+ },
+ {
+  "de": "DERECHA-CENTRO_40",
+  "a": "RUEDA IZQ - CENTRO DERECHO_40",
+  "D": -2050.0,
+  "err": 1.3431834662233069,
+  "err_MPa": 6.218441973256051,
+  "pico_pred": 11.46667680665863,
+  "pico_risa": 11.054619404760777
+ },
+ {
+  "de": "IZQUIERDA-CENTRO_27.5",
+  "a": "RUEDA DER - CENTRO IZQUIERDO_27.5",
+  "D": 4100.0,
+  "err": 2.5482258638134683,
+  "err_MPa": 11.79734196209939,
+  "pico_pred": 11.694098026012318,
+  "pico_risa": 11.510108788216172
+ },
+ {
+  "de": "IZQUIERDA-CENTRO_40",
+  "a": "RUEDA DER - CENTRO IZQUIERDO_40",
+  "D": 4100.0,
+  "err": 2.3906183428585663,
+  "err_MPa": 11.067677513234104,
+  "pico_pred": 11.219199455546223,
+  "pico_risa": 11.083100005867031
+ },
+ {
+  "de": "DERECHA_27.5",
+  "a": "DERECHA-CENTRO_27.5",
+  "D": -3650.0,
+  "err": 2.806800891424672,
+  "err_MPa": 12.994448571410517,
+  "pico_pred": 13.13263122771835,
+  "pico_risa": 11.857283535712018
+ },
+ {
+  "de": "DERECHA_40",
+  "a": "DERECHA-CENTRO_40",
+  "D": -3650.0,
+  "err": 2.5420135934478534,
+  "err_MPa": 11.768581451147469,
+  "pico_pred": 12.401064184733084,
+  "pico_risa": 11.38139083341273
+ },
+ {
+  "de": "CENTRADO_27.5",
+  "a": "RUEDA IZQ - CENTRO DERECHO_27.5",
+  "D": 1313.0,
+  "err": 2.2445893659516987,
+  "err_MPa": 10.391617434961569,
+  "pico_pred": 12.934836843764433,
+  "pico_risa": 11.481274652157358
+ },
+ {
+  "de": "CENTRADO_40",
+  "a": "RUEDA IZQ - CENTRO DERECHO_40",
+  "D": 1313.0,
+  "err": 2.077242272963389,
+  "err_MPa": 9.616862374830504,
+  "pico_pred": 12.333728517552224,
+  "pico_risa": 11.054619404760777
+ }
+]

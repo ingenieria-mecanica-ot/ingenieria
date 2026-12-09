@@ -41,3 +41,4 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-35 | 9 dic | Fatiga y nudos | Dos hilos separados: fatiga de barras del puente, y fatiga más verificación completa de todos los nudos |
 | D-36 | 9 dic | Geometría | Tubos 50×50: espesor 4,75 mm (el 4,8 del STEP es de modelado). El cruce de diagonales va soldado en todo el perímetro, como en el CAD |
 | D-37 | 9 dic | CAD | STEP de referencia en `cad/` (exportado el 7 dic) |
+| D-38 | 9 dic | Fatiga de barras | Riel HEB: la envolvente de la rueda del carro como carga móvil se arma superponiendo la flexión local de la rueda sobre las 14 corridas V19 (excepción a D-32, solo para esto). Elegido por Fede en el hilo de fatiga de barras |

@@ -1,7 +1,7 @@
 """Prepara la caché de las 14 corridas V19 (datos-risa/V19/*.txt.xz) para esta memoria. Se corre una vez:
     V19_DIR=/ruta/cache python3 prep_v19.py
 Genera en V19_DIR: sec_<pos>.npy y barras.txt (estaciones, con _cargas-v19/v19_sec.py), geo.pkl (nudos y barras)
-y geoE_<pos>.pkl (nudos, barras y fuerzas de extremo I/J de LC 8-17 de cada corrida)."""
+y geoE_<pos>.pkl (nudos, barras, fuerzas de extremo I/J de LC 8-68 y code check AISC de RISA de cada corrida)."""
 import csv, glob, lzma, os, pickle, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -24,7 +24,7 @@ def secciones(f):
 
 def extremos(f):
     key = Path(f).name.replace('Scrapper_V19_Integrado_', '').replace('.txt', '')
-    NOD, MEM, E = {}, {}, {}; lc = m = None
+    NOD, MEM, E, UC = {}, {}, {}, {}; lc = m = None
     with open(f, encoding='latin-1') as h:
         for i, l in enumerate(h):
             p = l.rstrip('\n').split(',')
@@ -35,8 +35,13 @@ def extremos(f):
                 continue
             if len(p) == 10 and p[3] in ('I', 'J'):
                 if p[1] != "''": lc = int(p[1]); m = p[2].strip("'")
-                if lc <= 17: E[(lc, m, p[3])] = np.array(list(map(float, p[4:10])))
-    pickle.dump(dict(NOD=NOD, MEM=MEM, E=E), open(W / f'geoE_{key}.pkl', 'wb'))
+                if lc <= 68: E[(lc, m, p[3])] = np.array(list(map(float, p[4:10])))
+            elif len(p) == 15:                 # code check AISC 360 de RISA: (LC, barra) -> (UC, UC corte, ecuación)
+                r = next(csv.reader([l], quotechar="'"))
+                if r[1].isdigit():
+                    try: UC[(int(r[1]), r[2])] = (float(r[4]), float(r[6]), r[14])
+                    except ValueError: pass
+    pickle.dump(dict(NOD=NOD, MEM=MEM, E=E, UC=UC), open(W / f'geoE_{key}.pkl', 'wb'))
     if 'IZQUIERDA-CENTRO_40' in key:   # geo.pkl para v19lib (nudos y barras; el set de cada barra no cambia entre corridas)
         pickle.dump(({n: tuple(v) for n, v in NOD.items()}, MEM), open(W / 'geo.pkl', 'wb'))
     return key, len(NOD), len(MEM), len(E)
@@ -44,5 +49,5 @@ def extremos(f):
 if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex:
         txt = list(ex.map(descomprimir, sorted(glob.glob(str(DATOS / '*.txt.xz')))))
-        list(ex.map(secciones, txt))
+        if not os.environ.get('SOLO_EXTREMOS'): list(ex.map(secciones, txt))
         for r in ex.map(extremos, txt): print(r)

@@ -39,8 +39,7 @@ Cada ítem espera una decisión del responsable (normas §4.1). Al decidir, pasa
 | 12 | Unión carro–redler (I-1) | Factor de agujero ovalado de CIRSOC 301 J.3.8 aplicado sobre la ISO 5049-1 |
 | 13 | Unión carro–redler (I-2) | Tensiones admisibles del acero F-24 escaladas |
 | 14 | Unión carro–redler (I-3) | Reparto de la fuerza normal entre bulones |
-| 15 | Apoyos de la cinta (fatiga de barras Rev. 9, I-3) | Si el rozamiento de los 20 deslizantes (μ = 0,30) entra en la fatiga y se acumula en el apoyo fijo: con rozamiento el poste fijo no verifica |
-| 16 | Riel HEB, rueda del carro como carga móvil (fatiga de barras Rev. 9, I-6) | Superponer el efecto local de la rueda (línea de influencia) sobre las 14 corridas, como excepción a D-32, para armar la envolvente. Sin eso el riel no queda demostrado: en los extremos de R-ALA (K4) la estimación da U = 1,2–1,4 |
+| 15 | Apoyos de la cinta (fatiga de barras Rev. 9, I-3) | **Resuelta (Fede, 9 dic):** rige la letra de la ISO. μ = 0,25 (§3.2.5 a), solo en el caso II de la estática; en la fatiga, solo control rotulado. Falta decidir la posición de los apoyos fijos (hilo de la unión cinta–puente) |
 
 La correspondencia I-1/I-2/I-3 del carro–redler con los ítems 12–14 sale del orden del handoff C; confirmar contra la memoria.
 
