@@ -35,3 +35,14 @@ El chat de claude.ai (web, escritorio, celular) solo carga **skills**: no corre 
 ## Node 24 en la nube (9 dic 2026)
 
 Context Mode pide Node 24.15 o más nuevo; los contenedores de la nube traen Node 22. `.claude/settings.json` tiene un hook de inicio de sesión que instala Node 24 por npm (`npm i -g --force node@24`) cuando encuentra una versión menor. Aprobado por Fede el 9 dic. Probado a mano en un contenedor: `context-mode doctor` pasa con Node 24.23. Si `ctx_doctor` sigue fallando en D2 en la primera sesión, abrir una sesión nueva: el servidor de Context Mode arranca antes que el hook.
+
+## Actualización automática en la PC (9 dic 2026)
+
+`herramientas/actualizar.bat` actualiza los plugins de Claude Code y hace `git pull` del clon. Se programa una sola vez por PC, en una terminal:
+
+```
+schtasks /create /tn "Ingenieria - actualizar" /tr "cmd /c start /min C:\ingenieria\herramientas\actualizar.bat" /sc hourly /f
+```
+
+Corre cada hora con la sesión abierta. Registro: `%LOCALAPPDATA%\ingenieria-actualizar.log`. Si el clon tiene cambios locales sin subir, el `pull` no pisa nada: falla y queda anotado. Para quitarla: `schtasks /delete /tn "Ingenieria - actualizar" /f`.
+
