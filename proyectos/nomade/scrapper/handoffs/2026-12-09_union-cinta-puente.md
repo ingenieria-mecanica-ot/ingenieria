@@ -26,3 +26,12 @@ Hilo: "Unión puente–cinta" (HILOS.md §7). Rama `claude/project-thread-hl8v0i
 
 ## Numeración
 D-60 a D-64 y S-U01 a S-U07 se tomaron altos para no chocar con la rama de fatiga de barras (D-51 a D-54, S-034 a S-039). D-63 es la misma regla que D-51: unificar al mergear.
+
+## Addendum 9 dic, noche (Rev. 4 en curso)
+- Fede: los apoyos de la cinta están en diseño; quiere **todas las chapas del tubo 120×120×6,35** (chapa más gruesa encarece). Pidió memoria completa y artefacto actualizado.
+- STEP nuevo (Drive del proyecto: `10.03 - Scrapper.STEP` con la cinta, `10.03 - Scrapper - Estructural.STEP`, `UCP - Fijo/Movil.STEP`): 22 apoyos; mitad H (Z = +10 369 del CAD) = extremo X = −10 313 de RISA (M306/M308). El CAD tenía 4 fijos al centro.
+- Piezas del UCP nuevo: poste 80×80×6,35 de 197; asiento 200×100×½″; chapa vertical 200×80×½″ (agujeros ±60 en el fijo, colisas ±50–70 en el móvil); G10 = cartelas 65×65×6,35; Refuerzo UC = cubrejuntas 50×150×6,35. Sin diagonal 50×50 en los postes (RISA sí la tiene).
+- Banda de retorno: borde a 26 mm de la cartela interior (base de rodillos de retorno Y = 1076; cartelas Y 1015–1080). Banda no modelada: ancho y flecha a confirmar.
+- Tarjetas abiertas: disposición de fijos (recomendado: 2 en el extremo H, como RISA); diagonal 50×50 (recomendado: poste sin diagonal con fuerzas de RISA, SUPUESTO). Elegido por Fede: L del 120 (asiento + chapa vertical en una pieza).
+- `memorias/union-cinta-puente/rev-4/`: `iface_todos.py` (fuerza apoyo–cinta de los 22, casos I) y `opciones_120.py` (pata vertical de la L: 16 móviles con una L verifican; M646/M647 y fijos necesitan dos L anidadas; fijos además fallan la torsión de los voladizos, 1,30 → buscar cartelas alineadas con las caras del poste).
+- Falta: asiento 6,35, soldaduras y bulones con la geometría nueva; esquina de la L 10 mm afuera de la cara del poste (UPN se corre); curvas W de la t.21 sin digitalizar (se usó K3 como cota); artefacto y memoria Rev. 4.
