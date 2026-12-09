@@ -1,16 +1,28 @@
 """Memoria — Fatiga de barras del puente (ISO 5049-1 §7) con RISA V19. Rev. 9 (revisa y completa la Rev. 8).
 Orden: V19_DIR=<caché> python3 prep_v19.py ; python3 fat9_datos.py ; python3 roz.py ; python3 calc.py"""
 import rutas, json, math
+import numpy as np
 from memlib import fm, pct, estado, fila, build
 from v19lib import NOMBRE
 
 d = json.load(open(rutas.AQUI / 'fat9_datos.json')); G = d['grupos']; HEB = d['heb']
 R = json.load(open(rutas.AQUI / 'roz.json'))
-MV = json.load(open(rutas.AQUI / 'movil.json')); VAL = json.load(open(rutas.AQUI / 'movil_val.json'))
+MV = json.load(open(rutas.AQUI / 'movil.json')); M2 = json.load(open(rutas.AQUI / 'movil_mont2.json')); VAL = json.load(open(rutas.AQUI / 'movil_val.json'))
 UMR = MV['max_tipo']['RALA'][1][0]; UMT = MV['max_tipo']['riel'][1][0]; UMA = MV['max_tipo']['RAL'][1][0]
 UMT2 = max(u for x, u in MV['perfil']['-750'] if not any(abs(abs(x) - r) < 0.6 for r in [13, 313, 1863, 2363, 3913, 4413, 5963, 6463, 8013, 8513, 10063, 10363, 10663]))
 R8 = json.load(open(rutas.AQUI / 'rev8_reproducida.json'))   # fat_datos.py de la Rev. 8 corrido de nuevo (el fat_datos.json del repo es de una corrida anterior)
 CV = json.load(open(rutas.AQUI / 'curvas_iso5049_t20_t21.json'))
+# ---- alternativas del riel (decisión de Fede del 9/12: topes sin soldar + montantes; se suma el extremo 341 de la R-ALA)
+_sD = lambda s_, K, k: float(np.interp(k, CV['kappa'], CV[f'C_{s_}_{K}']))
+def alt(m, K_rala, w0):
+    ra = max(abs(r[3]) / _sD('t' if r[3] > 0 else 'c', K_rala, r[4]) for r in m['rala'])
+    if w0:   # W0 con κ ≥ −0,3, tracción y compresión: tope del Fe 360, 160 MPa (tabla 21, lectura gráfica: W0 llega a 160 cerca de κ = −0,4); fuera de eso, K3 (del lado seguro)
+        tp = max(abs(sg) / (160.0 if k_ >= -0.3 else _sD('t' if sg > 0 else 'c', 'K3', k_)) for _, _, v in m['topes_det'] for sg, k_, _ in v)
+    else:
+        tp = m['max_tipo']['riel'][1][0]
+    return ra, tp, m['max_tipo']['RAL'][1][0]
+ALT = [('Hoy', alt(MV, 'K4', False)), ('Topes sin soldar (W0)', alt(MV, 'K4', True)), ('Montantes intermedios', alt(M2, 'K4', False)),
+       ('R-ALA con extremo 341 (K3)', alt(MV, 'K3', False)), ('Las tres medidas', alt(M2, 'K3', True))]
 orden = sorted(G, key=lambda s: -G[s]['U'])
 U9 = G[orden[0]]['U']; Urueda = HEB['rueda']['U']; Urala = HEB['RALA']['U']; Utope = HEB['tope']['U']
 U8heb = R8['1_Larguero HEB120']['UC3']
@@ -26,7 +38,8 @@ assert 22 < h_lim < 23
 # ---- rozamiento en el apoyo fijo
 def rz(fx, key, t): return R[fx]['barras'][key][t]['U']
 Hmax = max(R[f]['Hmax'] for f in R)
-URZ = max(rz(f, k, 'conH') for f in R for k in R[f]['barras'])
+URZ = max(rz(f, k, 'conH') for f in R for k in R[f]['barras']); URZ0 = max(rz(f, k, 'sinH') for f in R for k in R[f]['barras'])
+Xmax = max(R[f]['Xmax'] for f in R)
 
 def nombre_det(t):
     return {'rueda': 'bajo la rueda del carro (nudo de la rueda)', 'tope': 'envolvente de los topes (cada 25 mm)', 'nudo': 'nudo con montante o cruce',
@@ -44,9 +57,10 @@ P = dict(
             'Revisa la Rev.~8: agrega los puntos entre estaciones de RISA, los detalles del riel medidos en el STEP y el rozamiento de los apoyos de la cinta.'),
     fuera_alcance='barras del carro del redler (hilo del carro); nudos, cartelas G1–G9 y uniones (hilo de nudos); topes de la barra de rodadura como pieza (memoria de topes); corte a fatiga (tablas 22–24).',
     recomendacion=(f"Clase C con calidad especial (K3) en todo. \\textbf{{El riel HEB 120 del carro no verifica con la rueda como carga móvil}} (D-38): "
-                   f"extremos de las chapas de cierre R-ALA (441, K4) hasta {fm(UMR, 2)} y topes laterales soldados sobre el ala superior (344, K3) hasta {fm(UMT, 2)}, junto a la junta central, en el riel cargado. "
-                   f"Causa: flexión local del riel entre montantes (tramos de unos 1\\,025~mm) bajo la rueda, sumada al axil del cordón. Hay que rediseñar (alternativas pendientes de decisión del responsable). "
-                   f"El resto de las barras verifica: salientes 85~\\%, cordón 83~\\%, montantes 70~\\%. El apoyo fijo de la cinta con rozamiento se verifica en la memoria de la unión cinta--puente.),
+                   f"extremos de las chapas de cierre R-ALA (441, K4) hasta {fm(UMR, 2)} y topes laterales soldados sobre el ala superior (344, K3) hasta {fm(UMT, 2)}, en el riel cargado. "
+                   f"Causa: flexión local del riel entre montantes (tramos de 1\\,025~mm) bajo la rueda, sumada al axil del cordón. "
+                   f"\\textbf{{Propuesta}} (sección~\\ref{{sec:alt}}): topes engrapados sin soldar (W0), extremos de R-ALA chaflanados y amolados (341, K3) y montantes intermedios; con las tres, R-ALA {fm(ALT[4][1][0], 2)} y topes {fm(ALT[4][1][1], 2)}. "
+                   "El resto de las barras verifica: salientes 85~\\%, cordón 83~\\%, montantes 70~\\%. El apoyo fijo de la cinta (ahora en el centro) con rozamiento se verifica en la memoria de la unión cinta--puente."),
 )
 B = {}
 B['CASOS'] = [fila('Clase', 'C en todo (I-1, a confirmar)'), fila('Calidad', 'K3 (especial) en todo; R-ALA fabricada sin chaflán: 441, K4'),
@@ -84,6 +98,7 @@ def fila_g(s):
 B['TABLA_PU'] = [fila_g(s) for s in orden]
 B['TABLA_HEB'] = [fila(nombre_det(t), caso_det[t], f"{v['best'][0]} {fm(v['best'][2], 0)}", fm(v['best'][7], 1), fm(v['best'][8], 2), pct(v['U']))
                   for t, v in sorted(HEB.items(), key=lambda kv: -kv[1]['U'])]
+B['TABLA_ALT'] = [fila(n, f"{fm(r[0], 2)} {estado(r[0])}", f"{fm(r[1], 2)} {estado(r[1])}", fm(r[2], 2)) for n, r in ALT]
 B['TABLA_ROZ'] = [fila(f, k.replace(' ', ', extremo '), fm(R[f]['Hmax'], 1), pct(r['sinH']['U']), fm(r['conH']['smax'], 1), fm(r['conH']['kappa'], 2), pct(r['conH']['U']))
                   for f in R for k, r in R[f]['barras'].items()]
 B['TABLA_CURVAS'] = [fila(f"C {'tracción' if s == 't' else 'compresión'} {K}", *[fm(v, 1) for v in CV[f'C_{s}_{K}'][:9]]) for s in 'tc' for K in ('K3', 'K4')]
@@ -110,6 +125,7 @@ P.update(e_barra=e[0], e_x=fm(e[2], 0), e_s=fm(es, 1), e_k=fm(ek, 3), e_sd=fm(es
          errheb=fm(d['err_MPa']['1_Larguero HEB120'], 1), errpratt=fm(max(d['err_MPa'].values()), 1),
          kmon=fm(MV['k_montante'], 0), rmsmon=fm(MV['rms_montante'], 1), valerr=fm(max(v['err_MPa'] for v in VAL), 0),
          valsob=fm(100 * max(v['pico_pred'] / v['pico_risa'] - 1 for v in VAL), 0), UMRf=fm(UMR, 2), UMTf=fm(UMT, 2), UMAf=pct(UMA),
+         altM=fm(ALT[2][1][0], 2), altC=fm(ALT[3][1][0], 2), alt3r=fm(ALT[4][1][0], 2), alt3t=fm(ALT[4][1][1], 2), Xmax=fm(Xmax, 2), URZ0=pct(URZ0),
          recorrido=', '.join(f"{L}: de {fm(a, 0)} a {fm(b, 0)}~mm" for L, (a, b) in sorted(MV['recorrido'].items())))
 
 body = r"""
@@ -222,7 +238,7 @@ Grupo & $n$ & Barra y $x$ [mm] & CP & $\sigma_{max}$ & $\kappa$ & $U$ & $U$ K4 &
 %% BEGIN:TABLA_PU
 %% END:TABLA_PU
 \bottomrule\end{tabular}}\end{table}
-\begin{table}[H]\centering\small\caption{Riel HEB 120 por tipo de punto.}
+\begin{table}[H]\centering\small\caption{Riel HEB 120 por tipo de punto.}\label{tab:heb}
 \begin{tabular}{@{}llllrr@{}}\toprule
 Punto & Caso & Barra y $x$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$\\\midrule
 %% BEGIN:TABLA_HEB
@@ -245,12 +261,12 @@ La rueda del carro recorre el riel en cada barrida (\VAR{recorrido}). Las 14 cor
 \[
 \mathbf S(X;\Delta)=\mathbf S_{RISA}(X)-\mathbf S_{loc}\big(X;\ X_r\big)+\mathbf S_{loc}\big(X;\ X_r+\Delta\big)
 \]
-con $X_r$ la posición de las ruedas en la corrida y $\Delta$ el corrimiento (cada 10~mm, dentro del recorrido de las 7 posiciones; las dos ruedas de un riel se corren juntas). $\mathbf S_{loc}$ sale de una viga continua a lo largo del riel (Euler--Bernoulli, HEB~120 de catálogo):
+con $X_r$ la posición de las ruedas en la corrida y $\Delta$ el corrimiento (cada 10~mm; las dos ruedas de un riel se corren juntas). $\mathbf S_{loc}$ sale de una viga continua a lo largo del riel (Euler--Bernoulli, HEB~120 de catálogo):
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Vertical ($M_z$): apoyos rígidos en los nudos de columna y en los extremos; apoyo elástico $k$ en los montantes 50×50 (apoyan a mitad de la diagonal Pratt). $k=\VAR{kmon}$~N/mm se ajustó para que la reacción del montante del modelo iguale su axil en RISA (error RMS \VAR{rmsmon}~kN en las 14 corridas).
 \item Lateral ($M_y$): apoyos en los nudos de columna y extremos (transversales y cruces).
 \item El signo de la superposición se controla con el quiebre del momento bajo la rueda: con el signo correcto desaparece.
-\item El estado global de cada corrida se combina con cualquier posición de las ruedas: del lado seguro.
+\item El estado global de cada corrida se combina con las ruedas corridas solo hasta mitad de camino a la posición RISA vecina: así el estado global y la rueda son coherentes y $\sigma_{min}$, $\sigma_{max}$ y $\kappa$ salen de estados reales. Con cualquier posición del recorrido (primera versión de esta revisión) $\kappa$ salía de estados mezclados que no existen y daba $U=1{,}93$; corregido el 9/12.
 \end{itemize}
 \textbf{Validación contra RISA.} Se llevan las ruedas de una corrida a la posición que tienen en otra y se compara el $M_z$ predicho con el de RISA (tabla~\ref{tab:val}). El pico predicho es igual o mayor que el de RISA (hasta \VAR{valsob}~\% mayor) y el error máximo es \VAR{valerr}~MPa: el método es conservador.
 \begin{table}[H]\centering\small\caption{Validación de la superposición (riel $z=+750$, LC 8--17). Momentos en kN·m con $\nu$; error en MPa sin $\nu$.}\label{tab:val}
@@ -274,11 +290,25 @@ Detalle & Caso & Riel $z$, $X$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$ & Estado\\
 \addplot[thick,bad,dashed,domain=-10800:10800] {1}; \addlegendentry{$U=1$}
 \end{axis}\end{tikzpicture}
 \caption{Uso a fatiga a lo largo del riel con la rueda móvil: topes (ala superior, K3) y extremos de R-ALA (K4). La junta central está en $X=0$.}\end{figure}
-\textbf{Lectura.} El riel cargado ($z=+750$) no verifica: los extremos de R-ALA llegan a \VAR{UMRf} y los topes soldados sobre el ala superior a \VAR{UMTf}, los dos junto a la junta central, donde se suman el axil del riel y la flexión local de la rueda (tramos de 1\,025~mm entre columna y montante). Los rigidizadores R-AL verifican (\VAR{UMAf}). Esto reemplaza los valores ``bajo la rueda'' y ``envolvente de topes'' de la tabla~\ref{tab:heb}, que solo veían las 7 posiciones. \textbf{Hay que rediseñar el riel o sus detalles} (alternativas en la sección de pendientes).
+\textbf{Lectura.} El riel cargado ($z=+750$) no verifica: los extremos de R-ALA llegan a \VAR{UMRf} y los topes soldados sobre el ala superior a \VAR{UMTf}, los dos junto a la junta central, donde se suman el axil del riel y la flexión local de la rueda (tramos de 1\,025~mm entre columna y montante). Los rigidizadores R-AL verifican (\VAR{UMAf}). Esto reemplaza los valores ``bajo la rueda'' y ``envolvente de topes'' de la tabla~\ref{tab:heb}, que solo veían las 7 posiciones. \textbf{Hay que cambiar los detalles del riel} (sección~\ref{sec:alt}).
 
-\section{Apoyo fijo de la cinta: rozamiento de los deslizantes (I-3, solo control)}\label{sec:roz}
+\subsection{Alternativas para el riel (decisión del responsable del 9/12: topes sin soldar y montantes)}\label{sec:alt}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Topes sin cordón sobre el ala} (engrapados por debajo del ala, sin agujeros): el ala es metal base sin perforar, tabla~18 W01, caso W0. Con $\kappa\ge-0{,}3$, en tracción y en compresión, la curva W0 de la tabla~21 (clase C) está en el tope del Fe~360, $\sigma_D=160\MPa$ (lectura gráfica: llega a 160 cerca de $\kappa=-0{,}4$; S-025). Los puntos con $\kappa<-0{,}3$ se comparan con K3, del lado seguro. Abulonados (W12, caso W1) dan lo mismo en esa zona, pero el taller no agujerea macizos.
+\item \textbf{Montantes intermedios} a mitad de cada tramo columna--montante (20 por riel): el modelo local suma apoyos elásticos con el mismo $k$ (SUPUESTO S-036). La flexión que ya trae RISA se saca con el modelo de hoy y se vuelve a poner con el nuevo.
+\item \textbf{Extremo de la R-ALA chaflanado y con el fin de cordón amolado}: pasa del caso 441 (K4, partes que terminan en ángulo recto) al 341 (K3, ``these parts finish by chamfers; the ends of the seams are ground''), tabla~18. Calidad especial con solo inspección visual: S-037.
+\end{itemize}
+\begin{table}[H]\centering\small\caption{Riel HEB con la rueda móvil, riel cargado, clase C: uso máximo por alternativa.}\label{tab:alt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Alternativa & Extremo R-ALA & Topes (ala superior) & R-AL\\\midrule
+%% BEGIN:TABLA_ALT
+%% END:TABLA_ALT
+\bottomrule\end{tabular}\end{table}
+\textbf{Lectura.} Ninguna medida sola alcanza. Los topes sin soldar resuelven los topes, pero no las R-ALA. Los montantes bajan las R-ALA a \VAR{altM} y el extremo 341, a \VAR{altC}. \textbf{Recomendación: las tres medidas juntas} (R-ALA \VAR{alt3r}, topes \VAR{alt3t}). Esquema 3D HOY / PROPUESTA en el artefacto ``Riel HEB del carro: fatiga y propuesta''. Falta verificar la diagonal Pratt con el montante nuevo y la grampa de los topes.
+
+\section{Apoyo fijo de la cinta en el centro y rozamiento de los deslizantes (I-3, solo control)}\label{sec:roz}
 % =====================================================================
-En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudinal y el giro (confirmado en los resultados: $V_y=M_z=0$ en los postes): RISA no transmite rozamiento. La memoria de la unión cinta--puente Rev.~2 sí lo toma, acumulado en el apoyo fijo de cada línea y alternado en cada barrida. Con ese mismo criterio, el apoyo fijo (poste M306/M308 y saliente M609/M610) recibe en su nudo superior una fuerza longitudinal de hasta $\pm\VAR{Hmax}$~kN (caso I sin $\nu$), que se reparte entre poste y saliente con un pórtico local empotrado en la base.
+En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudinal y el giro (confirmado en los resultados: $V_y=M_z=0$ en los postes): RISA no transmite rozamiento. Por decisión del responsable (9/12) los apoyos fijos pasan al centro: postes M646 y M648 ($x=-63$), con sus salientes M652 y M651; M306 y M308 (punta) pasan a deslizantes. RISA V19 los tiene en la punta, así que se corrige a mano: la fuerza longitudinal que RISA da en el fijo de la punta (caso I, ÷1,5; hasta \VAR{Xmax}~kN) se aplica en el nudo superior del fijo del centro de su línea y se reparte entre poste y saliente con un pórtico local empotrado en la base. En la punta queda la de RISA (del lado seguro). Como control se suma $\pm H$, el rozamiento de los otros 20 apoyos de la línea acumulado en el fijo: hasta $\pm\VAR{Hmax}$~kN sin $\nu$, con $H=\mu\sum(|F_v|+|F_t|)$ de los deslizantes, sin compensación entre mitades (cota alta; el criterio final lo decide el responsable en la memoria cinta--puente).
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=0.012cm,y=0.012cm,font=\scriptsize]
@@ -294,13 +324,13 @@ En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudin
 \caption{Apoyo fijo de la cinta, vista lateral (esquema; cotas en mm desde la cara superior del transversal). La fuerza longitudinal del rozamiento flexiona el poste, que no tiene diagonal en ese plano.}
 \end{figure}
 
-\begin{table}[H]\centering\small\caption{Apoyo fijo con y sin rozamiento, clase C, K3. $H$: máximo sin $\nu$ [kN]; tensiones en MPa.}
+\begin{table}[H]\centering\small\caption{Apoyo fijo del centro sin y con rozamiento, clase C, K3. ``Sin $H$'' ya incluye la fuerza longitudinal pasada desde la punta. $H$: máximo sin $\nu$ [kN]; tensiones en MPa.}
 \begin{tabular}{@{}llrrrrr@{}}\toprule
 Línea & Barra, extremo & $H$ & $U$ sin $H$ & $\sigma_{max}$ con $H$ & $\kappa$ & $U$ con $H$\\\midrule
 %% BEGIN:TABLA_ROZ
 %% END:TABLA_ROZ
 \bottomrule\end{tabular}\end{table}
-\textbf{Lectura.} Con $\mu=0{,}25$ la base del poste fijo da \VAR{URZ}. Por decisión del responsable (9/12) el rozamiento es carga adicional (ISO 5049-1 §3.2.5~a, $\mu=0{,}25$ para piezas con rozamiento de deslizamiento), entra en la estática con el caso II y no en la fatiga (§7.1 pide el caso I): esta tabla es solo un control rotulado.
+\textbf{Lectura.} Sin rozamiento el fijo del centro verifica (\VAR{URZ0}). Con la cota alta del rozamiento la base del poste da \VAR{URZ}. Por decisión del responsable (9/12) el rozamiento es carga adicional (ISO 5049-1 §3.2.5~a, $\mu=0{,}25$ para piezas con rozamiento de deslizamiento), entra en la estática con el caso II y no en la fatiga (§7.1 pide el caso I): esta tabla es solo un control rotulado.
 
 \textbf{Límites de este control.} El pórtico local toma la base del poste empotrada, pero está a mitad del transversal 80×80 y puede girar por torsión: si gira libre, el saliente toma casi toda la fuerza. No incluye la cubrejunta. El rozamiento propio de cada deslizante da $U\le0{,}45$ (revisión independiente).
 
@@ -318,11 +348,11 @@ B['TABLA_RESUMEN'] = [fila('Riel HEB, rueda móvil: extremos de R-ALA (441, K4)'
                       fila('Riel HEB bajo la rueda del carro', pct(Urueda), estado(Urueda)),
                       fila('Riel HEB, envolvente de topes (344, K3)', pct(Utope), estado(Utope)),
                       fila('Apoyo fijo con rozamiento (control; rige la memoria cinta--puente)', fm(URZ, 2), estado(URZ))]
-B['PENDIENTES'] = ['\\item \\textbf{Bloquea la emisión:} rediseño del riel HEB del carro (R-ALA y topes) con HOY y PROPUESTA; alternativas a elegir por el responsable (topes sin cordón sobre el ala, montantes intermedios, perfil mayor).',
+B['PENDIENTES'] = ['\\item \\textbf{Bloquea la emisión:} que el responsable adopte la propuesta del riel (sección~\\ref{sec:alt}); después, verificar la diagonal Pratt con el montante nuevo y la grampa de los topes.',
                    '\\item Decidir I-1 (clase C) e I-4 (topes 344).',
                    '\\item Extremo de R-ALA L300 junto a la junta: cae dentro del empalme abulonado de la unión central (bulones M20 en el alma a 15–175~mm del extremo del riel); RISA modela el riel continuo. Se verifica con la unión central (hilo de nudos).',
                    '\\item Punta del riel: en el STEP el HEB mide 10\\,900~mm (voladizo 531~mm) y en RISA 10\\,713~mm (400~mm); el extremo de la R-ALA L100 cae fuera del riel de RISA.',
-                   '\\item Apoyos fijos de la cinta: el responsable los pasó al centro (M646 y M648, $x=-63$; 9/12) y M306/M308 quedan deslizantes. RISA V19 los tiene al revés: la memoria de la unión cinta--puente corrige a mano esos esfuerzos; los postes y salientes afectados se actualizan acá cuando estén esos valores.',
+                   '\\item Rozamiento en el fijo del centro: criterio de suma ($H$ sin compensar mitades, cota alta) a decidir por el responsable en la memoria cinta--puente; acá queda como control.',
                    '\\item Cortes a fatiga (tablas 22–24) por $V$ y $T$: no se verificaron.',
                    '\\item Causa de la diferencia con la Rev.~3: hace falta su archivo. Las variantes probadas (0,79, 0,94 y 0,96) no tienen script en el repo.',
                    '\\item Revisión del responsable.']

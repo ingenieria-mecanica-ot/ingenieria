@@ -7,10 +7,14 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / '_cargas-v19'))
 from memlib import fm, pct, estado, fila, build
 NOMBRE = {'1_Columas C80': 'Columnas 80×80', '1_Columna C50': 'Columnas 50×50', '1_Cruces C50': 'Cruces 50×50', '1_Cruces Verticales C80': 'Cruces verticales 80×80',
-          '1_Larguero HEB120': 'Riel HEB 120', '1_Larguero C120': 'Cordón inferior 120×120', '1_Montante C50': 'Montantes 50×50', '1_Pratt C80': 'Diagonales Pratt 80×80',
+          '1_Larguero HEB120': 'Riel HEB 120 (fuera del empalme central)', '1_Larguero C120': 'Cordón inferior 120×120', '1_Montante C50': 'Montantes 50×50', '1_Pratt C80': 'Diagonales Pratt 80×80',
           '1_Refuerzo Puente C80': 'Refuerzo de extremo 80×80', '1_Saliente C50': 'Salientes 50×50', '1_Transversal Puente C80': 'Transversales 80×80',
           '1_Union Cinta Puente': 'Postes unión cinta–puente 80×80'}
 d = json.load(open(AQUI / 'resist_datos.json')); RES, UC = d['res'], d['uc']
+EMP = json.load(open(AQUI / 'empalme_riel.json'))
+# El tramo de 126 mm entre las columnas de x = ±63 es el empalme abulonado del riel (U4): lo verifica el hilo de nudos.
+JUNTA = RES.pop('1_Larguero HEB120'); RES['1_Larguero HEB120'] = RES.pop('HEB fuera de la junta central')
+UJ = max(v['U'] for v in JUNTA.values()); VJ = max(abs(EMP['envolvente'][c][k]['V']) for c in EMP['envolvente'] for k in ('Vmax', 'Vmin'))
 g = json.load(open(AQUI.parents[1] / '_cargas-v19' / 'global_datos.json')); R = g['reac']
 PHI = 0.90 / 0.85                                       # AISC φc = 0,90 -> CIRSOC 301-2018 E.1 φc = 0,85 (lado seguro)
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
@@ -89,7 +93,7 @@ LC & Caso ISO & $\nu$ & Uso\\\midrule
 69–93 & Vuelco (§9) & $\nu_k$ & Reacciones mínimas (tabla 31)\\
 94–96 & Servicio & 1 & Carga de rueda de servicio (memoria de la vía)\\\bottomrule
 \end{tabularx}\end{table}
-\textbf{Dónde se toman los esfuerzos.} RISA exporta solo 5 estaciones por barra física; los nudos intermedios (rueda del carro, montantes, cruces) quedan entre estaciones. Se reconstruyen por equilibrio en todos ellos y en los extremos (\texttt{recon.py}, fatiga de barras Rev.~9). En el riel HEB se agrega la rueda del carro como carga móvil (D-38): la flexión local, el corte local y la lateral se superponen para cada posición de las ruedas en el recorrido (\texttt{movil.py}); el corte local se suma con los dos signos (cota).
+\textbf{Dónde se toman los esfuerzos.} RISA exporta solo 5 estaciones por barra física; los nudos intermedios (rueda del carro, montantes, cruces) quedan entre estaciones. Se reconstruyen por equilibrio en todos ellos y en los extremos (\texttt{recon.py}, fatiga de barras Rev.~9). En el riel HEB se agrega la rueda del carro como carga móvil (D-38): la flexión local, el corte local y la lateral se superponen para cada posición de las ruedas en el recorrido (\texttt{movil.py}); el corte del riel sale de la pendiente del momento total.
 
 % =====================================================================
 \section{Barras: tensión combinada (§5.3)}
@@ -100,7 +104,7 @@ En cada punto, combinación 8–68 y corrida:
 \tau=\max\!\left(\frac{|V_y|}{A_{v,y}},\frac{|V_z|}{A_{v,z}}\right)+\frac{|T|}{W_t},\qquad
 \sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\ \le\ R_{p0,2}=235\MPa\quad(\text{cargas}\times\nu)
 \]
-Se suman los valores absolutos de cada término (lado seguro). El factor de Shigley sale de las mismas tensiones sin $\nu$: $n=R_{p0,2}/(\sigma_{cp}/\nu)=\nu/U$.
+En las barras sin carga móvil se suman los valores absolutos de cada término (lado seguro). En el riel HEB con la rueda móvil se toma $\sigma$ en las cuatro esquinas con su signo, con $N$, $M_y$ y $M_z$ de la misma posición de la rueda; la rueda se corre solo hasta mitad de camino a la posición RISA vecina (estado global y rueda coherentes) y el corte vertical del riel sale de la pendiente del momento total, $V_y=\mathrm dM_z/\mathrm dX$, del lado de la sección. El factor de Shigley sale de las mismas tensiones sin $\nu$: $n=R_{p0,2}/(\sigma_{cp}/\nu)=\nu/U$.
 
 \subsection{Ejemplo: \VAR{ej_nombre}}
 Barra \VAR{ej_barra}, $x=\VAR{ej_x}$~mm, corrida \VAR{ej_pos}, LC \VAR{ej_lc} (caso \VAR{ej_caso}, $\nu=\VAR{ej_nu}$)\VAR{ej_movil}:
@@ -124,6 +128,7 @@ Caso ($\nu$) & $X$ [mm] & $\sigma$ & $\tau$ & $U$ & $n$\\\midrule
 %% BEGIN:TABLA_HEB
 %% END:TABLA_HEB
 \bottomrule\end{tabular}\end{table}
+\textbf{Empalme central del riel.} Entre las columnas de $x=\pm63$ el riel tiene el empalme abulonado de la unión central (los dos HEB terminan a tope en $x=0$; compresión por contacto, decisión del responsable). RISA lo modela continuo. Con la rueda a unos 520~mm del empalme ese tramo de 126~mm toma un corte de hasta \VAR{VJ}~kN con $\nu$ ($U=\VAR{UJ}$ si el riel fuera continuo, por corte en el alma). Ese esfuerzo es del empalme (unión U4) y se verifica en la memoria de nudos con la envolvente \texttt{empalme\_riel.json}; la tabla de arriba es el riel fuera del empalme.
 
 % =====================================================================
 \section{Estabilidad de barras (§5.4)}
@@ -147,10 +152,11 @@ def fila_g(s):
                 fm(v['sig'], 1), fm(v['tau'], 1), fm(v['U'] * 235, 1), pct(v['U']), fm(v['n'], 2))
 B['TABLA_BARRAS'] = [fila_g(s) for s in sorted(peor, key=lambda s: -peor[s][1]['U'])]
 B['TABLA_HEB'] = [fila(f"{c} ({fm(NU[c], 2)})", fm(v['x'], 0), fm(v['sig'], 1), fm(v['tau'], 1), pct(v['U']), fm(v['n'], 2)) for c, v in sorted(heb_m.items())]
-B['TABLA_UC'] = [fila(NOMBRE.get(s, s), u['barra'], alias(u['pos']), u['lc'], u['eq'], '', fm(u['uc'], 2), pct(u['uc'] * PHI)) for s, u in sorted(UCp.items(), key=lambda x: -x[1]['uc'])]
+nomUC = lambda s: NOMBRE.get(s, s).replace(' (fuera del empalme central)', '')
+B['TABLA_UC'] = [fila(nomUC(s), u['barra'], alias(u['pos']), u['lc'], u['eq'], '', fm(u['uc'], 2), pct(u['uc'] * PHI)) for s, u in sorted(UCp.items(), key=lambda x: -x[1]['uc'])]
 cE, ej = peor[smax]
 P.update(ej_nombre=NOMBRE.get(smax, smax), ej_barra=ej['barra'], ej_x=fm(ej['x'], 0), ej_pos=alias(ej['pos']), ej_lc=ej['lc'], ej_caso=cE, ej_nu=fm(NU[cE], 2),
-         ej_movil=', rueda corrida a la posición más desfavorable' if ej.get('movil') else '',
+         ej_movil=', rueda corrida a la posición más desfavorable' if ej.get('movil') else '', VJ=fm(VJ, 0), UJ=fm(UJ, 2),
          ej_sig=fm(ej['sig'], 1), ej_tau=fm(ej['tau'], 1), ej_scp=fm(ej['U'] * 235, 1), ej_U=pct(ej['U']), ej_Uf=fm(ej['U'], 3), ej_n=fm(ej['n'], 2),
          tiro=fm(tiro_max, 1), n_tiro=n_tiro, rueda=fm(rueda, 1), rueda_s=fm(rueda_s, 1),
          lectura_barras=(f"Todas las barras del puente verifican la resistencia: máximo {pct(Umax)} en {NOMBRE.get(smax, smax)}, con $n={fm(ej['n'], 2)}\\ge{fm(NU[cE], 2)}$. "
@@ -161,10 +167,10 @@ P.update(ej_nombre=NOMBRE.get(smax, smax), ej_barra=ej['barra'], ej_x=fm(ej['x']
                         f"Los factores quedan explícitos en la tabla~\\ref{{tab:factores}}: $\\nu$ se aplica una vez en la ISO; en CIRSOC/AISC se suma $\\phi$ por criterio aprobado. "
                         f"La resistencia no es la limitante del riel HEB: lo es la fatiga con la rueda móvil (memoria de fatiga de barras Rev.~9)."))
 B['TABLA_RESUMEN'] = [fila('Barras del puente (§5.3)', f"{NOMBRE.get(smax, smax)}: $\\sigma_{{cp}}={fm(ej['U'] * 235, 1)}\\MPa$, uso {pct(Umax)}, $n={fm(ej['n'], 2)}$", estado(Umax)),
-                      fila('Estabilidad (CIRSOC 301)', f"{NOMBRE.get(sUC, sUC)}: uso {pct(UCmax)}", estado(UCmax)),
+                      fila('Estabilidad (CIRSOC 301)', f"{nomUC(sUC)}: uso {pct(UCmax)}", estado(UCmax)),
                       fila('Vuelco (§9)', f"Tiro máximo {fm(tiro_max, 1)}\\,kN por apoyo: garras (sin diseñar)", '\\conf')]
 B['PENDIENTES'] = ['\\item Garra antivuelco del puente para el tiro de esta memoria.', '\\item Control de pesos finales (§8).',
-                   '\\item Code check de estabilidad con la rueda móvil en el riel HEB (RISA no la incluye).', '\\item Revisión del responsable.']
+                   '\\item Code check de estabilidad con la rueda móvil en el riel HEB (RISA no la incluye).', '\\item Empalme central del riel (U4) con la envolvente de \\texttt{empalme\\_riel.json}: hilo de nudos.', '\\item Revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{resist\\_datos.py}: tensiones en todo punto, rueda móvil y code check de RISA.',
                 '\\item \\texttt{recon.py}, \\texttt{movil.py} (fatiga de barras Rev.~9): reconstrucción de esfuerzos y carga móvil.',
                 '\\item \\texttt{global\\_datos.json} (\\_cargas-v19): reacciones y vuelco de la Rev.~1.', '\\item \\texttt{calc.py}: esta memoria.']

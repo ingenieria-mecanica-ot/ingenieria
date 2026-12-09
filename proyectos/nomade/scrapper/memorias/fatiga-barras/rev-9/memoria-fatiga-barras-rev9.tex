@@ -213,7 +213,8 @@
 %% BEGIN:CASOS
 Clase & C en todo (I-1, a confirmar)\\
 Calidad & K3 (especial) en todo; R-ALA fabricada sin chaflán: 441, K4\\
-Rozamiento & sin él (modelo RISA) y con él (I-3, a confirmar)\\
+Rozamiento & carga adicional, caso II (§3.2.5): acá solo control (I-3)\\
+Rueda del carro & carga móvil: superposición de la flexión local (D-38)\\
 %% END:CASOS
 \end{tabular}\\[0.8cm]
 %% OPC:RESUMEN_PORTADA
@@ -222,10 +223,11 @@ Rozamiento & sin él (modelo RISA) y con él (I-3, a confirmar)\\
 \begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
-Riel HEB con la rueda como carga móvil & estimado 1,2–1,4 & No demostrado\\
+Riel HEB, rueda móvil: extremo de R-ALA (K4) & 1{,}80 & \nocumple\\
+Riel HEB, rueda móvil: topes en el ala superior (K3) & 1{,}17 & \nocumple\\
 Barras del puente en las 7 posiciones de RISA, clase C & \usowarn{99} & \cumple\\
 Riel HEB bajo la rueda del carro, K3 & \usowarn{98} & \cumple\\
-Apoyo fijo de la cinta con rozamiento (control) & 2{,}31 & Rige la memoria cinta--puente\\
+Apoyo fijo de la cinta con rozamiento (control) & 2{,}38 & Rige la memoria cinta--puente\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -244,7 +246,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-026 programa de vaciado; S-025 curvas $\sigma_D$ leídas en forma digital; S-034 topes del riel del carro no modelados en el STEP; S-035 rozamiento de los apoyos deslizantes.
+S-026 programa de vaciado; S-025 curvas $\sigma_D$ leídas en forma digital; S-034 topes del riel del carro no modelados en el STEP.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -293,10 +295,10 @@ IRAM-IAS U 500-503:2012 & F-24 equivalente al Fe 360 & En el proyecto\\
 %% BEGIN:INTERPRETACIONES
 \item \textbf{I-1, clase C en todo:} la clase se asigna a cada elemento por su cantidad total de ciclos (§7.2.1) y la tensión máxima se supone en casi todos ellos (§7.2.3). La norma no trae regla para separar familias de ciclos: no se usa el criterio B/C de la Rev.~7. Contradice D-23 (unión cinta--puente en clase B, 4/12): aplicado a los postes de esa unión, C queda del lado seguro; la regla única la decide el responsable (interpretación n.º 3). — Estado: \conf.
 \item \textbf{I-2:} el contrapeso es fijo durante la operación: el ciclo se arma por contrapeso (27,5 o 40~kN) y rige el peor (igual que la Rev.~8). — Estado: \conf.
-\item \textbf{I-3, rozamiento:} los 20 apoyos deslizantes transmiten $\mu\,(|F_v|+|F_t|)$, $\mu=0{,}30$, que se acumula en el apoyo fijo de su línea y se invierte en cada barrida (criterio de la memoria unión cinta--puente Rev.~2). — Estado: \conf.
+\item \textbf{I-3, rozamiento:} decidido por el responsable el 9/12 con la letra de la ISO 5049-1: el rozamiento es carga adicional (§3.2.5~a, $\mu=0{,}25$ para piezas con rozamiento de deslizamiento) y entra solo en el caso II; la fatiga se verifica con el caso I (§7.1). Acá va solo como control rotulado: los 20 deslizantes transmiten $\mu\,(|F_v|+|F_t|)$, acumulado en el apoyo fijo de su línea y alternado. — Estado: decidido (control).
 \item \textbf{I-4, topes del riel del carro:} cuadrado de $\tfrac58$" (15,9~mm) sobre el ala de 11~mm: caso 344 ($e_1\le1{,}5\,e_2$), K3 (interpretación pendiente n.º 10 del registro). — Estado: \conf.
 \item \textbf{I-5:} chapas de cierre R-ALA fabricadas con extremo recto: caso 441 (K4), igual que la Rev.~7 de soldaduras. Se aplica K4 en las cuatro esquinas, aunque la chapa está solo del lado interior (lado seguro). — Estado: \conf.
-\item \textbf{I-6, rueda como carga móvil:} la envolvente sobre la posición de la rueda exige superponer su efecto local sobre las corridas, y D-32 no permite superponer. Sin eso el riel HEB no queda demostrado. — Estado: \conf.
+\item \textbf{I-6, rueda como carga móvil:} la envolvente sobre la posición de la rueda se arma superponiendo su flexión local sobre las corridas (excepción a D-32). — Estado: decidido por el responsable (D-38, 9/12).
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -448,7 +450,7 @@ Columnas 50×50 & 40 & M32 0 & 27{,}5 & -22{,}1 & 0{,}10 & 22\,\% & 0{,}39 & 0 &
 Cruces verticales 80×80 & 30 & M210 0 & 40{,}0 & -28{,}8 & 0{,}43 & 22\,\% & 0{,}32 & 0 & 0{,}22\\
 %% END:TABLA_PU
 \bottomrule\end{tabular}}\end{table}
-\begin{table}[H]\centering\small\caption{Riel HEB 120 por tipo de punto.}
+\begin{table}[H]\centering\small\caption{Riel HEB 120 por tipo de punto.}\label{tab:heb}
 \begin{tabular}{@{}llllrr@{}}\toprule
 Punto & Caso & Barra y $x$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$\\\midrule
 %% BEGIN:TABLA_HEB
@@ -478,12 +480,81 @@ rigidizador R-AL fuera de nudo & 333 (K3) & M443 1\,850 & -65{,}9 & 0{,}34 & 54\
 \textbf{Lectura.} El riel HEB queda al límite en dos puntos: el extremo de la chapa de cierre R-ALA L300 junto a la junta (\usowarn{99}, K4, la chapa ya está fabricada con extremo recto) y bajo la rueda del carro (\usowarn{98}, K3). La diferencia con la Rev.~8 (0{,}93) es la sección bajo la rueda, que las 5 estaciones de RISA no muestran. El bloque de máximos de RISA (máximo y mínimo por barra con su abscisa) sí la trae: $M_z=-11{,}476$~kN·m en $x=1601{,}6$ (M431, LC~10), contra $-11{,}24$ reconstruido; con ese valor $U=0{,}995$. Con un error de lectura de la curva de $-2\MPa$ (S-025) el extremo de la R-ALA pasaría 1: el resultado depende de esa lectura.
 
 % =====================================================================
-\section{Riel HEB: la rueda como carga móvil (I-6) --- no demostrado}\label{sec:movil}
-La rueda del carro recorre el riel en cada barrida (de $-10\,313$ a $+8\,263$~mm, aprox.). Las 14 corridas la tienen solo en 7 posiciones, y ninguna la pone sobre un extremo de chapa de cierre R-ALA. Con la rueda a unos 450~mm de un nudo, la flexión local del riel es $\sigma_{M_z}\approx50$ a $53\MPa$ en las 7 posiciones. En los extremos de R-ALA (K4) el axil solo ya da unos $-49\MPa$. Con la rueda encima, la revisión independiente estima $\sigma\approx-88$ a $-98\MPa$, $\kappa\approx0{,}24$ y $\sigma_{D,K4}\approx71\MPa$, es decir \textbf{U del orden de 1,2 a 1,4}. Esto no se pudo resolver con las corridas existentes: la envolvente pide superponer el efecto local de la rueda (línea de influencia) sobre las corridas, y D-32 no permite superponer. \textbf{Estado: no demostrado; bloquea la emisión.}
+\section{Riel HEB: la rueda como carga móvil (I-6, D-38)}\label{sec:movil}
+La rueda del carro recorre el riel en cada barrida (M508: de -10\,313 a 5\,763~mm, M509: de -10\,313 a 5\,763~mm, M510: de -7\,813 a 8\,263~mm, M511: de -7\,813 a 8\,263~mm). Las 14 corridas la tienen solo en 7 posiciones, y ninguna la pone sobre un extremo de chapa de cierre R-ALA ni sobre los tramos junto a la junta central, donde el axil del riel es máximo. Por decisión del responsable (D-38) la envolvente se arma superponiendo la flexión local de la rueda:
+\[
+\mathbf S(X;\Delta)=\mathbf S_{RISA}(X)-\mathbf S_{loc}\big(X;\ X_r\big)+\mathbf S_{loc}\big(X;\ X_r+\Delta\big)
+\]
+con $X_r$ la posición de las ruedas en la corrida y $\Delta$ el corrimiento (cada 10~mm; las dos ruedas de un riel se corren juntas). $\mathbf S_{loc}$ sale de una viga continua a lo largo del riel (Euler--Bernoulli, HEB~120 de catálogo):
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Vertical ($M_z$): apoyos rígidos en los nudos de columna y en los extremos; apoyo elástico $k$ en los montantes 50×50 (apoyan a mitad de la diagonal Pratt). $k=100\,000$~N/mm se ajustó para que la reacción del montante del modelo iguale su axil en RISA (error RMS 2{,}1~kN en las 14 corridas).
+\item Lateral ($M_y$): apoyos en los nudos de columna y extremos (transversales y cruces).
+\item El signo de la superposición se controla con el quiebre del momento bajo la rueda: con el signo correcto desaparece.
+\item El estado global de cada corrida se combina con las ruedas corridas solo hasta mitad de camino a la posición RISA vecina: así el estado global y la rueda son coherentes y $\sigma_{min}$, $\sigma_{max}$ y $\kappa$ salen de estados reales. Con cualquier posición del recorrido (primera versión de esta revisión) $\kappa$ salía de estados mezclados que no existen y daba $U=1{,}93$; corregido el 9/12.
+\end{itemize}
+\textbf{Validación contra RISA.} Se llevan las ruedas de una corrida a la posición que tienen en otra y se compara el $M_z$ predicho con el de RISA (tabla~\ref{tab:val}). El pico predicho es igual o mayor que el de RISA (hasta 13~\% mayor) y el error máximo es 13~MPa: el método es conservador.
+\begin{table}[H]\centering\small\caption{Validación de la superposición (riel $z=+750$, LC 8--17). Momentos en kN·m con $\nu$; error en MPa sin $\nu$.}\label{tab:val}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+De la corrida & A la corrida & $\Delta$ [mm] & Pico predicho & Pico RISA & Error máx.\\\midrule
+%% BEGIN:TABLA_VAL
+DEC / 27.5 & RICD / 27.5 & -2\,050 & 11{,}94 & 11{,}48 & 6{,}6\\
+DEC / 40 & RICD / 40 & -2\,050 & 11{,}47 & 11{,}05 & 6{,}2\\
+IZC / 27.5 & RDCI / 27.5 & 4\,100 & 11{,}69 & 11{,}51 & 11{,}8\\
+IZC / 40 & RDCI / 40 & 4\,100 & 11{,}22 & 11{,}08 & 11{,}1\\
+DER / 27.5 & DEC / 27.5 & -3\,650 & 13{,}13 & 11{,}86 & 13{,}0\\
+DER / 40 & DEC / 40 & -3\,650 & 12{,}40 & 11{,}38 & 11{,}8\\
+CEN / 27.5 & RICD / 27.5 & 1\,313 & 12{,}93 & 11{,}48 & 10{,}4\\
+CEN / 40 & RICD / 40 & 1\,313 & 12{,}33 & 11{,}05 & 9{,}6\\
+%% END:TABLA_VAL
+\bottomrule\end{tabular}\end{table}
+\textbf{Esquinas.} Los topes están sobre el ala superior: se toman solo las esquinas del ala superior. Las chapas R-ALA cierran las puntas de las dos alas (lado interior) y los rigidizadores R-AL van a las dos alas: se toman las cuatro esquinas.
+\begin{table}[H]\centering\small\caption{Riel HEB con la rueda móvil, clase C. $\sigma_{max}$ en MPa sin $\nu$.}\label{tab:movil}
+\begin{tabular}{@{}llrrrrl@{}}\toprule
+Detalle & Caso & Riel $z$, $X$ [mm] & $\sigma_{max}$ & $\kappa$ & $U$ & Estado\\\midrule
+%% BEGIN:TABLA_MOVIL
+Extremo de chapa de cierre R-ALA & 441, K4 & +750, -8\,513 & 49{,}0 & -0{,}66 & 1{,}80 & \nocumple\\
+Extremo de chapa de cierre R-ALA & 441, K4 & -750, -13 & -92{,}7 & 0{,}31 & 1{,}19 & \nocumple\\
+Topes sobre el ala superior & 344, K3 & +750, -1\,623 & -123{,}3 & 0{,}18 & 1{,}17 & \nocumple\\
+Topes sobre el ala superior & 344, K3 & -750, 3\,407 & -103{,}3 & 0{,}24 & 0{,}94 & \cumple\\
+Rigidizador R-AL & 333, K3 & +750, 263 & -76{,}7 & 0{,}34 & 0{,}63 & \cumple\\
+Rigidizador R-AL & 333, K3 & -750, 263 & -74{,}2 & 0{,}30 & 0{,}63 & \cumple\\
+%% END:TABLA_MOVIL
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[width=15cm,height=6cm,xmin=-10800,xmax=10800,ymin=0,ymax=2.1,xlabel={$X$ a lo largo del puente [mm]},ylabel={$U$},grid=both,grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.5,0.98)},anchor=north,legend columns=3},tick label style={font=\small},scaled x ticks=false,xticklabel style={/pgf/number format/1000 sep=\,}]
+%% BEGIN:PLOT_MOVIL
+\addplot[thick,acero] coordinates {(-10613,0.169) (-10563,0.254) (-10513,0.339) (-10463,0.424) (-10413,0.508) (-10313,0.678) (-10263,0.618) (-10213,0.563) (-10163,0.534) (-10113,0.466) (-10013,0.557) (-9963,0.618) (-9913,0.674) (-9863,0.722) (-9813,0.758) (-9763,0.784) (-9713,0.797) (-9663,0.797) (-9613,0.784) (-9563,0.759) (-9513,0.722) (-9463,0.676) (-9413,0.623) (-9363,0.562) (-9313,0.495) (-9273,0.462) (-9223,0.528) (-9173,0.603) (-9123,0.675) (-9073,0.740) (-9023,0.798) (-8973,0.847) (-8923,0.884) (-8873,0.910) (-8823,0.923) (-8773,0.924) (-8723,0.915) (-8673,0.907) (-8623,0.888) (-8573,0.859) (-8523,0.818) (-8473,0.729) (-8423,0.594) (-8373,0.515) (-8323,0.529) (-8273,0.462) (-8223,0.567) (-8173,0.648) (-8123,0.718) (-8073,0.791) (-8023,0.850) (-7973,0.902) (-7923,0.946) (-7873,0.981) (-7823,1.005) (-7773,1.017) (-7723,1.018) (-7673,1.008) (-7623,0.984) (-7573,0.950) (-7523,0.906) (-7473,0.855) (-7423,0.798) (-7373,0.735) (-7323,0.666) (-7273,0.596) (-7233,0.542) (-7183,0.603) (-7133,0.662) (-7083,0.718) (-7033,0.767) (-6983,0.809) (-6933,0.843) (-6883,0.873) (-6833,0.898) (-6783,0.912) (-6733,0.915) (-6683,0.908) (-6633,0.883) (-6583,0.854) (-6533,0.812) (-6483,0.761) (-6433,0.702) (-6383,0.638) (-6333,0.573) (-6283,0.501) (-6233,0.433) (-6183,0.690) (-6133,0.758) (-6083,0.826) (-6033,0.892) (-5983,0.958) (-5933,1.014) (-5883,1.059) (-5833,1.092) (-5783,1.113) (-5733,1.122) (-5683,1.119) (-5633,1.104) (-5583,1.078) (-5533,1.042) (-5483,0.995) (-5433,0.937) (-5383,0.874) (-5333,0.806) (-5283,0.731) (-5233,0.672) (-5188,0.633) (-5143,0.683) (-5093,0.749) (-5043,0.812) (-4993,0.868) (-4943,0.917) (-4893,0.957) (-4843,0.986) (-4793,1.004) (-4743,1.010) (-4693,1.007) (-4643,0.999) (-4593,0.979) (-4543,0.946) (-4493,0.902) (-4443,0.850) (-4393,0.788) (-4343,0.718) (-4293,0.642) (-4243,0.563) (-4193,0.480) (-4143,0.497) (-4093,0.577) (-4043,0.656) (-3993,0.732) (-3943,0.802) (-3893,0.867) (-3843,0.923) (-3793,0.970) (-3743,1.006) (-3693,1.033) (-3643,1.055) (-3593,1.064) (-3543,1.061) (-3493,1.046) (-3443,1.021) (-3393,0.985) (-3343,0.941) (-3293,0.886) (-3243,0.825) (-3193,0.761) (-3143,0.695) (-3103,0.718) (-3053,0.779) (-3003,0.838) (-2953,0.891) (-2903,0.938) (-2853,0.975) (-2803,1.001) (-2753,1.016) (-2703,1.020) (-2653,1.012) (-2603,0.991) (-2553,0.960) (-2503,0.929) (-2453,0.886) (-2403,0.832) (-2353,0.768) (-2303,0.700) (-2253,0.627) (-2203,0.550) (-2153,0.479) (-2103,0.716) (-2053,0.784) (-2003,0.853) (-1953,0.921) (-1903,0.984) (-1853,1.040) (-1803,1.088) (-1753,1.125) (-1703,1.150) (-1653,1.164) (-1603,1.165) (-1553,1.165) (-1503,1.157) (-1453,1.138) (-1403,1.108) (-1353,1.066) (-1303,1.016) (-1253,0.954) (-1213,0.900) (-1163,0.830) (-1113,0.758) (-1073,0.738) (-1023,0.803) (-973,0.863) (-923,0.917) (-873,0.963) (-823,0.998) (-773,1.022) (-723,1.032) (-673,1.030) (-623,1.015) (-573,0.988) (-523,0.949) (-473,0.899) (-423,0.840) (-373,0.776) (-323,0.707) (-273,0.639) (-223,0.638) (-173,0.668) (-123,0.725) (-73,0.830) (-23,0.685) (17,0.658) (63,0.921) (107,0.761) (157,0.688) (207,0.647) (257,0.624) (297,0.678) (337,0.732) (387,0.799) (437,0.861) (487,0.916) (537,0.962) (587,0.996) (637,1.018) (687,1.027) (737,1.025) (787,1.010) (837,0.983) (887,0.944) (937,0.897) (987,0.843) (1037,0.783) (1087,0.720) (1127,0.760) (1177,0.822) (1227,0.883) (1267,0.929) (1317,0.980) (1367,1.022) (1417,1.055) (1467,1.078) (1517,1.088) (1567,1.086) (1617,1.071) (1667,1.043) (1717,1.003) (1767,0.951) (1817,0.889) (1907,0.878) (1957,0.814) (2007,0.747) (2057,0.676) (2107,0.606) (2147,0.509) (2197,0.592) (2247,0.675) (2297,0.754) (2347,0.826) (2387,0.878) (2437,0.934) (2487,0.985) (2537,1.030) (2577,1.056) (2627,1.078) (2677,1.088) (2727,1.084) (2777,1.069) (2827,1.042) (2877,1.004) (2927,0.958) (2977,0.903) (3027,0.841) (3077,0.781) (3127,0.720) (3167,0.757) (3217,0.821) (3267,0.883) (3317,0.945) (3367,1.002) (3417,1.051) (3467,1.090) (3517,1.118) (3567,1.134) (3617,1.137) (3667,1.143) (3717,1.137) (3767,1.118) (3817,1.087) (3867,1.045) (3957,0.934) (4007,0.871) (4057,0.805) (4107,0.735) (4157,0.667) (4197,0.461) (4247,0.539) (4297,0.614) (4347,0.684) (4397,0.750) (4437,0.799) (4487,0.852) (4537,0.895) (4587,0.928) (4627,0.947) (4677,0.962) (4727,0.976) (4777,0.978) (4827,0.967) (4877,0.946) (4927,0.914) (4977,0.874) (5027,0.825) (5077,0.771) (5127,0.713) (5177,0.651) (5217,0.689) (5267,0.753) (5317,0.813) (5367,0.868) (5417,0.916) (5467,0.957) (5517,0.987) (5567,1.013) (5617,1.032) (5667,1.040) (5717,1.038) (5763,1.019) (5807,0.996) (5857,0.962) (5907,0.918) (5957,0.863) (5997,0.816) (6047,0.748) (6097,0.673) (6147,0.597) (6197,0.523) (6237,0.429) (6287,0.503) (6337,0.574) (6387,0.675) (6437,0.814) (6477,0.860) (6527,0.905) (6577,0.940) (6627,0.963) (6677,0.974) (6727,0.973) (6777,0.972) (6827,0.960) (6877,0.936) (6927,0.901) (6977,0.856) (7027,0.800) (7077,0.736) (7127,0.666) (7177,0.592) (7227,0.520) (7267,0.545) (7317,0.614) (7367,0.680) (7417,0.741) (7467,0.794) (7517,0.839) (7567,0.873) (7617,0.901) (7667,0.917) (7717,0.919) (7767,0.908) (7817,0.883) (7867,0.844) (7917,0.793) (7967,0.730) (8057,0.590) (8107,0.505) (8157,0.430) (8207,0.402) (8257,0.397) (8297,0.450) (8347,0.422) (8397,0.395) (8447,0.370) (8497,0.345) (8537,0.324) (8587,0.299) (8637,0.233) (8687,0.212) (8737,0.194) (8787,0.174) (8837,0.154) (8887,0.136) (8937,0.127) (8987,0.122) (9037,0.118) (9087,0.116) (9137,0.118) (9187,0.127) (9237,0.139) (9287,0.152) (9327,0.151) (9377,0.141) (9427,0.131) (9477,0.121) (9527,0.112) (9577,0.108) (9627,0.104) (9677,0.100) (9727,0.096) (9777,0.092) (9827,0.088) (9877,0.084) (9927,0.080) (9977,0.077) (10027,0.073) (10067,0.070) (10117,0.068) (10167,0.065) (10217,0.066) (10267,0.075) (10313,0.132) (10357,0.118) (10397,0.104) (10447,0.088) (10497,0.072) (10547,0.056) (10597,0.041) (10647,0.026) (10687,0.015)}; \addlegendentry{topes, riel $z=+750$}
+\addplot[thick,acero!50,dotted] coordinates {(-10613,0.128) (-10563,0.192) (-10513,0.255) (-10463,0.318) (-10413,0.381) (-10313,0.507) (-10263,0.480) (-10213,0.438) (-10163,0.413) (-10113,0.339) (-10013,0.348) (-9963,0.356) (-9913,0.367) (-9863,0.382) (-9813,0.395) (-9763,0.409) (-9713,0.430) (-9663,0.448) (-9613,0.463) (-9563,0.473) (-9513,0.480) (-9463,0.484) (-9413,0.502) (-9363,0.519) (-9313,0.533) (-9273,0.541) (-9223,0.547) (-9173,0.549) (-9123,0.549) (-9073,0.547) (-9023,0.559) (-8973,0.567) (-8923,0.571) (-8873,0.571) (-8823,0.567) (-8773,0.557) (-8723,0.541) (-8673,0.521) (-8623,0.496) (-8573,0.468) (-8523,0.437) (-8473,0.422) (-8423,0.387) (-8373,0.352) (-8323,0.319) (-8273,0.308) (-8223,0.443) (-8173,0.484) (-8123,0.518) (-8073,0.551) (-8023,0.584) (-7973,0.614) (-7923,0.642) (-7873,0.665) (-7823,0.685) (-7773,0.698) (-7723,0.706) (-7673,0.709) (-7623,0.708) (-7573,0.703) (-7523,0.694) (-7473,0.680) (-7423,0.663) (-7373,0.643) (-7323,0.620) (-7273,0.595) (-7233,0.569) (-7183,0.580) (-7133,0.596) (-7083,0.611) (-7033,0.623) (-6983,0.631) (-6933,0.636) (-6883,0.635) (-6833,0.630) (-6783,0.620) (-6733,0.608) (-6683,0.596) (-6633,0.571) (-6583,0.550) (-6533,0.525) (-6483,0.496) (-6433,0.465) (-6383,0.431) (-6333,0.452) (-6283,0.477) (-6233,0.515) (-6183,0.512) (-6133,0.549) (-6083,0.589) (-6033,0.627) (-5983,0.663) (-5933,0.696) (-5883,0.725) (-5833,0.751) (-5783,0.772) (-5733,0.788) (-5683,0.800) (-5633,0.807) (-5583,0.811) (-5533,0.813) (-5483,0.810) (-5433,0.803) (-5383,0.792) (-5333,0.776) (-5283,0.757) (-5233,0.738) (-5188,0.734) (-5143,0.740) (-5093,0.752) (-5043,0.763) (-4993,0.770) (-4943,0.773) (-4893,0.772) (-4843,0.767) (-4793,0.757) (-4743,0.743) (-4693,0.723) (-4643,0.699) (-4593,0.680) (-4543,0.649) (-4493,0.614) (-4443,0.585) (-4393,0.554) (-4343,0.521) (-4293,0.485) (-4243,0.462) (-4193,0.482) (-4143,0.524) (-4093,0.506) (-4043,0.520) (-3993,0.558) (-3943,0.594) (-3893,0.627) (-3843,0.661) (-3793,0.697) (-3743,0.729) (-3693,0.756) (-3643,0.778) (-3593,0.794) (-3543,0.806) (-3493,0.813) (-3443,0.815) (-3393,0.813) (-3343,0.806) (-3293,0.795) (-3243,0.781) (-3193,0.764) (-3143,0.745) (-3103,0.748) (-3053,0.763) (-3003,0.776) (-2953,0.785) (-2903,0.791) (-2853,0.792) (-2803,0.788) (-2753,0.779) (-2703,0.765) (-2653,0.745) (-2603,0.719) (-2553,0.682) (-2503,0.646) (-2453,0.605) (-2403,0.560) (-2353,0.513) (-2303,0.511) (-2253,0.527) (-2203,0.545) (-2153,0.563) (-2103,0.579) (-2053,0.605) (-2003,0.630) (-1953,0.664) (-1903,0.700) (-1853,0.734) (-1803,0.771) (-1753,0.807) (-1703,0.838) (-1653,0.864) (-1603,0.886) (-1553,0.902) (-1503,0.912) (-1453,0.918) (-1403,0.918) (-1353,0.914) (-1303,0.905) (-1253,0.892) (-1213,0.879) (-1163,0.860) (-1113,0.839) (-1073,0.828) (-1023,0.834) (-973,0.837) (-923,0.837) (-873,0.834) (-823,0.826) (-773,0.815) (-723,0.800) (-673,0.780) (-623,0.757) (-573,0.731) (-523,0.701) (-473,0.669) (-423,0.636) (-373,0.601) (-323,0.567) (-273,0.567) (-223,0.591) (-173,0.615) (-123,0.639) (-73,0.663) (-23,0.643) (17,0.627) (63,0.737) (107,0.675) (157,0.648) (207,0.621) (257,0.594) (297,0.572) (337,0.587) (387,0.622) (437,0.657) (487,0.692) (537,0.724) (587,0.754) (637,0.782) (687,0.805) (737,0.825) (787,0.842) (837,0.854) (887,0.862) (937,0.866) (987,0.866) (1037,0.864) (1087,0.859) (1127,0.834) (1177,0.829) (1227,0.843) (1267,0.852) (1317,0.859) (1367,0.863) (1417,0.861) (1467,0.855) (1517,0.843) (1567,0.826) (1617,0.803) (1667,0.776) (1717,0.743) (1767,0.705) (1817,0.670) (1907,0.693) (1957,0.646) (2007,0.596) (2057,0.546) (2107,0.561) (2147,0.591) (2197,0.575) (2247,0.558) (2297,0.568) (2347,0.617) (2387,0.655) (2437,0.700) (2487,0.741) (2537,0.778) (2577,0.805) (2627,0.834) (2677,0.859) (2727,0.879) (2777,0.893) (2827,0.904) (2877,0.910) (2927,0.911) (2977,0.909) (3027,0.904) (3077,0.895) (3127,0.884) (3167,0.893) (3217,0.908) (3267,0.920) (3317,0.929) (3367,0.934) (3417,0.936) (3467,0.932) (3517,0.925) (3567,0.912) (3617,0.895) (3667,0.873) (3717,0.847) (3767,0.820) (3817,0.789) (3867,0.754) (3957,0.682) (4007,0.638) (4057,0.592) (4107,0.546) (4157,0.557) (4197,0.576) (4247,0.557) (4297,0.538) (4347,0.520) (4397,0.527) (4437,0.552) (4487,0.581) (4537,0.616) (4587,0.649) (4627,0.672) (4677,0.696) (4727,0.714) (4777,0.727) (4827,0.735) (4877,0.738) (4927,0.736) (4977,0.730) (5027,0.721) (5077,0.708) (5127,0.692) (5177,0.674) (5217,0.689) (5267,0.708) (5317,0.724) (5367,0.737) (5417,0.747) (5467,0.753) (5517,0.755) (5567,0.752) (5617,0.744) (5667,0.732) (5717,0.723) (5763,0.709) (5807,0.697) (5857,0.676) (5907,0.651) (5957,0.622) (5997,0.597) (6047,0.563) (6097,0.528) (6147,0.495) (6197,0.516) (6237,0.367) (6287,0.353) (6337,0.396) (6387,0.442) (6437,0.500) (6477,0.532) (6527,0.569) (6577,0.604) (6627,0.634) (6677,0.661) (6727,0.683) (6777,0.700) (6827,0.713) (6877,0.721) (6927,0.725) (6977,0.725) (7027,0.720) (7077,0.712) (7127,0.700) (7177,0.685) (7227,0.669) (7267,0.673) (7317,0.684) (7367,0.692) (7417,0.698) (7467,0.700) (7517,0.699) (7567,0.693) (7617,0.683) (7667,0.669) (7717,0.650) (7767,0.627) (7817,0.599) (7867,0.567) (7917,0.532) (7967,0.493) (8057,0.414) (8107,0.366) (8157,0.316) (8207,0.327) (8257,0.352) (8297,0.257) (8347,0.247) (8397,0.238) (8447,0.229) (8497,0.219) (8537,0.213) (8587,0.208) (8637,0.203) (8687,0.198) (8737,0.194) (8787,0.189) (8837,0.184) (8887,0.180) (8937,0.175) (8987,0.170) (9037,0.166) (9087,0.162) (9137,0.158) (9187,0.154) (9237,0.151) (9287,0.147) (9327,0.144) (9377,0.137) (9427,0.131) (9477,0.124) (9527,0.117) (9577,0.111) (9627,0.105) (9677,0.099) (9727,0.093) (9777,0.090) (9827,0.091) (9877,0.093) (9927,0.097) (9977,0.102) (10027,0.107) (10067,0.112) (10117,0.117) (10167,0.122) (10217,0.128) (10267,0.133) (10313,0.115) (10357,0.101) (10397,0.088) (10447,0.072) (10497,0.056) (10547,0.041) (10597,0.027) (10647,0.017) (10687,0.016)}; \addlegendentry{topes, riel $z=-750$}
+\addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(-8513,1.805) (-1863,1.663) (-5963,1.653) (3913,1.623) (-8013,1.517) (4413,1.511) (-6463,1.508) (-2363,1.491) (-3913,1.446) (5963,1.412) (6463,1.410) (-4413,1.364) (-13,1.356) (13,1.353) (2363,1.352) (1863,1.320) (313,1.071) (8013,1.059) (-313,1.056) (-10063,1.044) (-10363,1.028) (8513,0.603) (10063,0.226) (10363,0.184) (-10663,0.147) (10663,0.037)}; \addlegendentry{R-ALA, $z=+750$}
+%% END:PLOT_MOVIL
+\addplot[thick,bad,dashed,domain=-10800:10800] {1}; \addlegendentry{$U=1$}
+\end{axis}\end{tikzpicture}
+\caption{Uso a fatiga a lo largo del riel con la rueda móvil: topes (ala superior, K3) y extremos de R-ALA (K4). La junta central está en $X=0$.}\end{figure}
+\textbf{Lectura.} El riel cargado ($z=+750$) no verifica: los extremos de R-ALA llegan a 1{,}80 y los topes soldados sobre el ala superior a 1{,}17, los dos junto a la junta central, donde se suman el axil del riel y la flexión local de la rueda (tramos de 1\,025~mm entre columna y montante). Los rigidizadores R-AL verifican (63\,\%). Esto reemplaza los valores ``bajo la rueda'' y ``envolvente de topes'' de la tabla~\ref{tab:heb}, que solo veían las 7 posiciones. \textbf{Hay que cambiar los detalles del riel} (sección~\ref{sec:alt}).
 
-\section{Apoyo fijo de la cinta: rozamiento de los deslizantes (I-3)}\label{sec:roz}
+\subsection{Alternativas para el riel (decisión del responsable del 9/12: topes sin soldar y montantes)}\label{sec:alt}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Topes sin cordón sobre el ala} (engrapados por debajo del ala, sin agujeros): el ala es metal base sin perforar, tabla~18 W01, caso W0. Con $\kappa\ge-0{,}3$, en tracción y en compresión, la curva W0 de la tabla~21 (clase C) está en el tope del Fe~360, $\sigma_D=160\MPa$ (lectura gráfica: llega a 160 cerca de $\kappa=-0{,}4$; S-025). Los puntos con $\kappa<-0{,}3$ se comparan con K3, del lado seguro. Abulonados (W12, caso W1) dan lo mismo en esa zona, pero el taller no agujerea macizos.
+\item \textbf{Montantes intermedios} a mitad de cada tramo columna--montante (20 por riel): el modelo local suma apoyos elásticos con el mismo $k$ (SUPUESTO S-036). La flexión que ya trae RISA se saca con el modelo de hoy y se vuelve a poner con el nuevo.
+\item \textbf{Extremo de la R-ALA chaflanado y con el fin de cordón amolado}: pasa del caso 441 (K4, partes que terminan en ángulo recto) al 341 (K3, ``these parts finish by chamfers; the ends of the seams are ground''), tabla~18. Calidad especial con solo inspección visual: S-037.
+\end{itemize}
+\begin{table}[H]\centering\small\caption{Riel HEB con la rueda móvil, riel cargado, clase C: uso máximo por alternativa.}\label{tab:alt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Alternativa & Extremo R-ALA & Topes (ala superior) & R-AL\\\midrule
+%% BEGIN:TABLA_ALT
+Hoy & 1{,}80 \nocumple & 1{,}17 \nocumple & 0{,}63\\
+Topes sin soldar (W0) & 1{,}80 \nocumple & 0{,}85 \cumple & 0{,}63\\
+Montantes intermedios & 1{,}46 \nocumple & 0{,}97 \cumple & 0{,}65\\
+R-ALA con extremo 341 (K3) & 1{,}03 \nocumple & 1{,}17 \nocumple & 0{,}63\\
+Las tres medidas & 0{,}89 \cumple & 0{,}68 \cumple & 0{,}65\\
+%% END:TABLA_ALT
+\bottomrule\end{tabular}\end{table}
+\textbf{Lectura.} Ninguna medida sola alcanza. Los topes sin soldar resuelven los topes, pero no las R-ALA. Los montantes bajan las R-ALA a 1{,}46 y el extremo 341, a 1{,}03. \textbf{Recomendación: las tres medidas juntas} (R-ALA 0{,}89, topes 0{,}68). Esquema 3D HOY / PROPUESTA en el artefacto ``Riel HEB del carro: fatiga y propuesta''. Falta verificar la diagonal Pratt con el montante nuevo y la grampa de los topes.
+
+\section{Apoyo fijo de la cinta en el centro y rozamiento de los deslizantes (I-3, solo control)}\label{sec:roz}
 % =====================================================================
-En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudinal y el giro (confirmado en los resultados: $V_y=M_z=0$ en los postes): RISA no transmite rozamiento. La memoria de la unión cinta--puente Rev.~2 sí lo toma, acumulado en el apoyo fijo de cada línea y alternado en cada barrida. Con ese mismo criterio, el apoyo fijo (poste M306/M308 y saliente M609/M610) recibe en su nudo superior una fuerza longitudinal de hasta $\pm13{,}6$~kN (caso I sin $\nu$), que se reparte entre poste y saliente con un pórtico local empotrado en la base.
+En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudinal y el giro (confirmado en los resultados: $V_y=M_z=0$ en los postes): RISA no transmite rozamiento. Por decisión del responsable (9/12) los apoyos fijos pasan al centro: postes M646 y M648 ($x=-63$), con sus salientes M652 y M651; M306 y M308 (punta) pasan a deslizantes. RISA V19 los tiene en la punta, así que se corrige a mano: la fuerza longitudinal que RISA da en el fijo de la punta (caso I, ÷1,5; hasta 3{,}85~kN) se aplica en el nudo superior del fijo del centro de su línea y se reparte entre poste y saliente con un pórtico local empotrado en la base. En la punta queda la de RISA (del lado seguro). Como control se suma $\pm H$, el rozamiento de los otros 20 apoyos de la línea acumulado en el fijo: hasta $\pm13{,}7$~kN sin $\nu$, con $H=\mu\sum(|F_v|+|F_t|)$ de los deslizantes, sin compensación entre mitades (cota alta; el criterio final lo decide el responsable en la memoria cinta--puente).
 
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=0.012cm,y=0.012cm,font=\scriptsize]
@@ -499,21 +570,21 @@ En el modelo los 20 apoyos deslizantes tienen liberada la traslación longitudin
 \caption{Apoyo fijo de la cinta, vista lateral (esquema; cotas en mm desde la cara superior del transversal). La fuerza longitudinal del rozamiento flexiona el poste, que no tiene diagonal en ese plano.}
 \end{figure}
 
-\begin{table}[H]\centering\small\caption{Apoyo fijo con y sin rozamiento, clase C, K3. $H$: máximo sin $\nu$ [kN]; tensiones en MPa.}
+\begin{table}[H]\centering\small\caption{Apoyo fijo del centro sin y con rozamiento, clase C, K3. ``Sin $H$'' ya incluye la fuerza longitudinal pasada desde la punta. $H$: máximo sin $\nu$ [kN]; tensiones en MPa.}
 \begin{tabular}{@{}llrrrrr@{}}\toprule
 Línea & Barra, extremo & $H$ & $U$ sin $H$ & $\sigma_{max}$ con $H$ & $\kappa$ & $U$ con $H$\\\midrule
 %% BEGIN:TABLA_ROZ
-M306 & M306, extremo I & 13{,}6 & 25\,\% & 129{,}4 & -0{,}44 & \usobad{231}\\
-M306 & M306, extremo J & 13{,}6 & 26\,\% & -42{,}8 & 0{,}82 & 27\,\%\\
-M306 & M609, extremo I & 13{,}6 & 46\,\% & 87{,}5 & 0{,}08 & \usobad{105}\\
-M306 & M609, extremo J & 13{,}6 & 15\,\% & -23{,}7 & 0{,}48 & 17\,\%\\
-M308 & M308, extremo I & 10{,}5 & 23\,\% & 103{,}5 & -0{,}42 & \usobad{183}\\
-M308 & M308, extremo J & 10{,}5 & 31\,\% & -50{,}6 & 0{,}84 & 32\,\%\\
-M308 & M610, extremo I & 10{,}5 & 80\,\% & 45{,}0 & -0{,}49 & 83\,\%\\
-M308 & M610, extremo J & 10{,}5 & 85\,\% & 77{,}5 & -0{,}62 & \usobad{154}\\
+M646 & M646, extremo I & 13{,}7 & 18\,\% & 107{,}2 & -0{,}82 & \usobad{238}\\
+M646 & M646, extremo J & 13{,}7 & 3\,\% & -4{,}2 & -0{,}45 & 6\,\%\\
+M646 & M652, extremo I & 13{,}7 & 18\,\% & 47{,}5 & -0{,}91 & \usobad{111}\\
+M646 & M652, extremo J & 13{,}7 & 14\,\% & -10{,}7 & -0{,}62 & 18\,\%\\
+M648 & M648, extremo I & 12{,}0 & 35\,\% & 94{,}5 & -0{,}86 & \usobad{215}\\
+M648 & M648, extremo J & 12{,}0 & 2\,\% & 2{,}1 & -0{,}69 & 4\,\%\\
+M648 & M651, extremo I & 12{,}0 & 17\,\% & 42{,}6 & -0{,}79 & \usowarn{93}\\
+M648 & M651, extremo J & 12{,}0 & 6\,\% & -7{,}4 & -0{,}20 & 10\,\%\\
 %% END:TABLA_ROZ
 \bottomrule\end{tabular}\end{table}
-\textbf{Lectura.} Si se adopta I-3, la base del poste fijo (2{,}31) y el saliente no verifican: el apoyo fijo necesita una pieza que tome la fuerza longitudinal en su plano (rediseño con HOY y PROPUESTA, pendiente de la decisión). El transversal bajo el poste recibe además esa flexión como torsión: el corte a fatiga (tablas 22–24) queda pendiente.
+\textbf{Lectura.} Sin rozamiento el fijo del centro verifica (35\,\%). Con la cota alta del rozamiento la base del poste da 2{,}38. Por decisión del responsable (9/12) el rozamiento es carga adicional (ISO 5049-1 §3.2.5~a, $\mu=0{,}25$ para piezas con rozamiento de deslizamiento), entra en la estática con el caso II y no en la fatiga (§7.1 pide el caso I): esta tabla es solo un control rotulado.
 
 \textbf{Límites de este control.} El pórtico local toma la base del poste empotrada, pero está a mitad del transversal 80×80 y puede girar por torsión: si gira libre, el saliente toma casi toda la fuerza. No incluye la cubrejunta. El rozamiento propio de cada deslizante da $U\le0{,}45$ (revisión independiente).
 
@@ -532,17 +603,19 @@ La Rev.~3 (proyecto clásico, 8/12) daba 0,89 en el riel HEB y la Rev.~8, 0,93. 
 \toprule
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
-Riel HEB con la rueda como carga móvil (I-6) & estimado 1,2–1,4 & No demostrado\\
+Riel HEB, rueda móvil: extremos de R-ALA (441, K4) & 1{,}80 & \nocumple\\
+Riel HEB, rueda móvil: topes sobre el ala superior (344, K3) & 1{,}17 (riel cargado); 0{,}94 (el otro) & \nocumple\\
+Riel HEB, rueda móvil: rigidizadores R-AL (333, K3) & 63\,\% & \cumple\\
 Barras del puente, clase C, 7 posiciones de RISA & máximo \usowarn{99}: riel HEB en el extremo de R-ALA (K4) & \cumple\\
 Riel HEB bajo la rueda del carro & \usowarn{98} & \cumple\\
 Riel HEB, envolvente de topes (344, K3) & \usowarn{95} & \cumple\\
-Apoyo fijo con rozamiento (control; rige la memoria cinta--puente) & 2{,}31 & \nocumple\\
+Apoyo fijo con rozamiento (control; rige la memoria cinta--puente) & 2{,}38 & \nocumple\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Clase C con calidad especial (K3) en todo. \textbf{El riel HEB no queda demostrado}: la rueda del carro recorre todo el riel y RISA solo la tiene en 7 posiciones. Con esas posiciones el máximo es \usowarn{99} (extremo de la chapa de cierre R-ALA, detalle 441, K4) y \usowarn{98} bajo la rueda; con la rueda sobre un extremo de R-ALA la estimación de la revisión independiente da 1,2 a 1,4. Hace falta la envolvente de la carga móvil (I-6, decisión del responsable por D-32). El resto de las barras verifica: salientes 85~\%, cordón 83~\%. El apoyo fijo de la cinta con rozamiento se verifica en la memoria de la unión cinta--puente.
+\textbf{Recomendación.} Clase C con calidad especial (K3) en todo. \textbf{El riel HEB 120 del carro no verifica con la rueda como carga móvil} (D-38): extremos de las chapas de cierre R-ALA (441, K4) hasta 1{,}80 y topes laterales soldados sobre el ala superior (344, K3) hasta 1{,}17, en el riel cargado. Causa: flexión local del riel entre montantes (tramos de 1\,025~mm) bajo la rueda, sumada al axil del cordón. \textbf{Propuesta} (sección~\ref{sec:alt}): topes engrapados sin soldar (W0), extremos de R-ALA chaflanados y amolados (341, K3) y montantes intermedios; con las tres, R-ALA 0{,}89 y topes 0{,}68. El resto de las barras verifica: salientes 85~\%, cordón 83~\%, montantes 70~\%. El apoyo fijo de la cinta (ahora en el centro) con rozamiento se verifica en la memoria de la unión cinta--puente.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -554,7 +627,7 @@ ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrul
 S-026 & Programa de vaciado & 130 locaciones, carril 0,725~m, avance 0,45~m, 1,5~t/m³, 25 carriles & Rev.~7 §3.3; registro & Clase C para frente < 22~m & a verificar\\
 S-025 & Curvas $\sigma_D$ leídas en forma digital & ±2 MPa & ISO 5049-1 tablas 20 y 21 & Todas las U; R-ALA al límite & a verificar\\
 S-034 & Topes del riel del carro no modelados en el STEP & envolvente a lo largo de todo el riel, cada 25 mm & STEP 7/12; registro (pares cada 500 mm) & Riel HEB & a verificar\\
-S-035 & Rozamiento de los apoyos deslizantes & $\mu=0{,}30$, acumulado en el fijo, alternado en cada barrida & Memoria unión cinta--puente Rev.~2 & Apoyo fijo: no verifica & a definir\\
+S-035 & Rozamiento de los apoyos deslizantes & $\mu=0{,}25$ (ISO 5049-1 §3.2.5~a), caso II; en fatiga solo control & Decisión del responsable, 9/12 & Control del apoyo fijo & cerrado\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -571,7 +644,7 @@ Cláusulas leídas y aplicadas & Hecho (§7, tabla 18, leídos el 9/12)\\
 Unidades controladas & Hecho\\
 Aritmética por código & Hecho\\
 Orden de magnitud & Parcial: tensión bajo la rueda contra el bloque de máximos de RISA (108,1 contra 107,0~MPa)\\
-Revisión independiente & Hecha (9/12): no se puede emitir hasta resolver I-6\\
+Revisión independiente & Hecha (9/12) sobre la versión sin carga móvil; la envolvente móvil (D-38) queda sin revisión independiente\\
 Registro de supuestos & Hecho\\
 %% END:CHECKLIST
 \bottomrule\end{tabularx}\end{table}
@@ -582,11 +655,11 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item \textbf{Bloquea la emisión:} envolvente de la rueda como carga móvil en el riel HEB (I-6); si el extremo de R-ALA no verifica, rediseñar ese detalle (HOY y PROPUESTA).
-\item Decidir I-1 (clase C), I-3 (rozamiento) e I-4 (topes 344).
+\item \textbf{Bloquea la emisión:} que el responsable adopte la propuesta del riel (sección~\ref{sec:alt}); después, verificar la diagonal Pratt con el montante nuevo y la grampa de los topes.
+\item Decidir I-1 (clase C) e I-4 (topes 344).
 \item Extremo de R-ALA L300 junto a la junta: cae dentro del empalme abulonado de la unión central (bulones M20 en el alma a 15–175~mm del extremo del riel); RISA modela el riel continuo. Se verifica con la unión central (hilo de nudos).
 \item Punta del riel: en el STEP el HEB mide 10\,900~mm (voladizo 531~mm) y en RISA 10\,713~mm (400~mm); el extremo de la R-ALA L100 cae fuera del riel de RISA.
-\item Si se adopta I-3: rediseño del apoyo fijo de la cinta (HOY y PROPUESTA) y corte a fatiga del transversal bajo el poste.
+\item Rozamiento en el fijo del centro: criterio de suma ($H$ sin compensar mitades, cota alta) a decidir por el responsable en la memoria cinta--puente; acá queda como control.
 \item Cortes a fatiga (tablas 22–24) por $V$ y $T$: no se verificaron.
 \item Causa de la diferencia con la Rev.~3: hace falta su archivo. Las variantes probadas (0,79, 0,94 y 0,96) no tienen script en el repo.
 \item Revisión del responsable.
@@ -601,7 +674,8 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \item \texttt{prep\_v19.py}: caché de las 14 corridas (estaciones, nudos, barras y fuerzas de extremo).
 \item \texttt{recon.py}: esfuerzos en cualquier punto de una barra física, por equilibrio, validados contra las estaciones.
 \item \texttt{fat9\_datos.py}: tensiones, ciclos y $U$ en todos los puntos; detalles del riel del STEP.
-\item \texttt{roz.py}: rozamiento en el apoyo fijo de la cinta.
+\item \texttt{roz.py}: rozamiento en el apoyo fijo de la cinta (control).
+\item \texttt{movil.py}: envolvente de la rueda móvil en el riel HEB (superposición de la flexión local); \texttt{movil\_val.py}: su validación contra RISA.
 \item \texttt{calc.py}: esta memoria. Curvas: \texttt{curvas\_iso5049\_t20\_t21.json} (de la Rev.~8).
 %% END:SCRIPTS
 \end{itemize}
