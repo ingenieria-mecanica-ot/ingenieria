@@ -5,8 +5,8 @@ Rev. 3 (9 dic 2026), sobre calc_u6.py de la Rev. 2:
     acumulado en el fijo queda PENDIENTE.
   - Fatiga en clase C (Fede, 9 dic; ISO 5049-1 §7.2.1 leída): t.20/21 de la lectura digital de fatiga de barras Rev. 9
     (curvas_iso5049_t20_t21.json, S-025) y t.24 (corte, clase C) leída en la sesión sobre la página 39 del PDF.
-  - S6/S7 siguen con CIDECT 3 SOLO como referencia: CIDECT salió como criterio (D-29); el reemplazo espera la
-    decisión de Fede sobre la norma (AISC 360-22 K3/K4 + IDEA, CIRSOC 302-05 o AISC 360-16 K1.2).
+  - S6/S7 (pared del TS): CIRSOC 302-2005 cap. 8 en lugar de CIDECT 3 (D-29). Regla de Fede del 9 dic: ISO + CIRSOC;
+    AISC solo para pasar resultados de IDEA; Shigley como comparación final.
 
 
 Todo el cálculo está acá; la aritmética no se hace a mano.
@@ -112,24 +112,34 @@ add("S5", "TS 80×80×6,35", "Torsión del TS bajo el poste fijo (Bredt)", "ISO 
     [rf"T=H\,(e_H+40)={fm(Hf/1e3,1)}\cdot{fm((eH+40)/1e3,3)}={fm(T/1e6,2)}\ \text{{kN·m}}\qquad \tau=\frac{{T}}{{2A_m t}}=\frac{{{fm(T,0)}}}{{2\cdot73{{,}}65^2\cdot6{{,}}35}}={fm(tau,1)}\le{fm(t_lim,1)}"],
     tau/t_lim)
 
-# S6 cara del TS bajo cada cartela: CIDECT 3 t.12, placa longitudinal
-# n = σ0/fy0 del TS: cota con la tensión máxima de todas las transversales 80×80 (memoria del puente ISO 5049 Rev. 0, t. "Máxima utilización por grupo": M27, 106,2 MPa ×ν)
-beta = tp/bp; eta = 100/bp
-s0 = -33.0     # Rev. 2: máxima compresión de las transversales 80×80 en V19 (M42, IZC/27,5)
-n = s0/fy; fn = 1.3*(1+n)
-N1 = fy*tp**2/(1-beta)*(2*eta+4*m.sqrt(1-beta))*fn
-add("S6", "TS 80×80×6,35", "Cara del TS bajo la cartela (placa longitudinal)", "CIDECT 3, tabla 12",
-    [rf"\beta=\frac{{t_1}}{{b_0}}=\frac{{6{{,}}35}}{{80}}={fm(beta,3)}\qquad \eta=\frac{{h_1}}{{b_0}}=\frac{{100}}{{80}}={fm(eta,2)}\qquad n=\frac{{\sigma_0}}{{f_{{y0}}}}=\frac{{{fm(s0,1)}}}{{235}}={fm(n,3)}\qquad f(n)=1{{,}}3(1+n)={fm(fn,3)}",
-     rf"N_1^*=\frac{{f_{{y0}}t_0^2}}{{1-\beta}}\left[2\eta+4(1-\beta)^{{0{{,}}5}}\right]f(n)=\frac{{235\cdot6{{,}}35^2}}{{{fm(1-beta,3)}}}\left[{fm(2*eta,2)}+4\cdot{fm(m.sqrt(1-beta),3)}\right]\cdot{fm(fn,3)}={fm(N1/1e3,1)}\ \text{{kN}}",
-     rf"F_c={fm(Fc/1e3,1)}\ \text{{kN}}\le N_1^*"],
-    Fc/N1, "σ₀: máxima compresión (axil + flexión, ×ν) de todas las transversales 80×80 del puente en RISA V19 (barra M42, IZC / 27,5): cota del TS bajo cualquier poste. f(n) < 1, se usa tal como está en la tabla.")
-# S7 cara del TS bajo el frente comprimido del poste: CIDECT 3 t.12 placa transversal β = 1
-Nst = fy*tp*(2*tp+10*tp)
+# S6 / S7 pared del TS: CIRSOC 302-2005 cap. 8 (CIRSOC 301-2018 cap. K remite ahí; regla de Fede del 9 dic: ISO + CIRSOC).
+# Unidades del reglamento: cm, MPa -> kN (factor 10^-1). Cargas ×ν de RISA contra φ·Rn (criterio de diseño del subproyecto).
+# Tubo IRAM-IAS U 500-2592 (con costura): φ = 0,95 (fluencia) y 0,70 (pandeo localizado).
+# f: máxima compresión del TS en la ubicación (ts_global.py, bloque 9 de RISA V19, barra M42 bajo los fijos, ×ν): 30,6 MPa.
+_TS = _j.load(open(HERE / 'ts_global.json'))
+f_ts = max(-v['smin'] for k, v in _TS.items() if k.endswith('|I-III'))
+kp = min(1.0, 1 - 0.3*(f_ts/fy) - 0.3*(f_ts/fy)**2)
+Bc, tc, t1c, Nc = bp/10, tp/10, tp/10, 100/10
+Rn6 = fy*tc**2/(1-t1c/Bc)*(2*Nc/Bc + 4*m.sqrt(1-t1c/Bc))*kp/10
+phi6 = 0.95
+add("S6", "TS 80×80×6,35", "Cara del TS bajo la cartela (fuerza longitudinal en el centro de la cara)", "CIRSOC 302-2005 §8.2 (b), ec. 8.2.2",
+    [rf"k_p=1-0{{,}}3\frac{{f}}{{F_y}}-0{{,}}3\left(\frac{{f}}{{F_y}}\right)^2=1-0{{,}}3\cdot\frac{{{fm(f_ts,1)}}}{{235}}-0{{,}}3\left(\frac{{{fm(f_ts,1)}}}{{235}}\right)^2={fm(kp,3)}",
+     rf"R_n=\frac{{F_y t^2}}{{1-t_1/B}}\left[\frac{{2N}}{{B}}+4\sqrt{{1-t_1/B}}\right]k_p\,10^{{-1}}=\frac{{235\cdot0{{,}}635^2}}{{{fm(1-t1c/Bc,4)}}}\left[\frac{{2\cdot10}}{{8}}+4\cdot{fm(m.sqrt(1-t1c/Bc),3)}\right]{fm(kp,3)}\cdot0{{,}}1={fm(Rn6,1)}\ \text{{kN}}",
+     rf"F_c={fm(Fc/1e3,1)}\ \text{{kN}}\ (\times\nu)\le\phi R_n=0{{,}}95\cdot{fm(Rn6,1)}={fm(phi6*Rn6,1)}\ \text{{kN}}"],
+    Fc/1e3/(phi6*Rn6), "N = 100 mm de cartela sobre el TS; t₁ = 6,35 (cartela). f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.")
+# S7: frente comprimido del poste = fuerza transversal en todo el ancho (b1 = B): §8.1 (b)(2), fluencia local (8.1.3) y pandeo localizado (8.1.4) de las paredes laterales
+Rc = 2*tp/10                       # radio exterior de esquina r = 2t (S18-1, STEP)
+Nb = tp/10                         # longitud de apoyo a lo largo del TS: pared del poste (sin contar el filete: cota)
+hc = (bp - 2*2*tp)/10              # parte plana de la pared lateral (80 − 2·2t)
+Rn73 = 2*(5*Rc + Nb)*fy*tc/10
+Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)
 Cf = Mt/(bp-tp) + Fv_f/2
-add("S7", "TS 80×80×6,35", "Pared lateral del TS bajo el frente comprimido (β = 1)", "CIDECT 3, tabla 12 (placa transversal)",
-    [rf"N_1^*=f_{{y0}}t_0\,(2t_1+10t_0)=235\cdot6{{,}}35\,(12{{,}}7+63{{,}}5)={fm(Nst/1e3,1)}\ \text{{kN}}",
-     rf"C=\frac{{M_t}}{{73{{,}}65}}+\frac{{N}}{{2}}=\frac{{{fm(Mt,0)}}}{{73{{,}}65}}+\frac{{{fm(Fv_f,0)}}}{{2}}={fm(Cf/1e3,1)}\ \text{{kN}}\le N_1^*"],
-    Cf/Nst, "Todo el momento por los frentes (sin ayuda de las cartelas): cota.")
+U7 = max(Cf/1e3/(0.95*Rn73), Cf/1e3/(0.70*Rn74))
+add("S7", "TS 80×80×6,35", "Paredes laterales del TS bajo el frente comprimido del poste (b₁ = B)", "CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4",
+    [rf"R_{{n,\mathrm{{fluencia}}}}=2(5R+N)F_y t\,10^{{-1}}=2(5\cdot{fm(Rc,2)}+{fm(Nb,3)})\cdot235\cdot0{{,}}635\cdot0{{,}}1={fm(Rn73,1)}\ \text{{kN}}",
+     rf"R_{{n,\mathrm{{pandeo}}}}=0{{,}}16\,t^2\left[1+3\frac{{N}}{{h}}\right]\sqrt{{E F_y}}=0{{,}}16\cdot0{{,}}635^2\left[1+3\frac{{{fm(Nb,3)}}}{{{fm(hc,2)}}}\right]\sqrt{{210000\cdot235}}={fm(Rn74,1)}\ \text{{kN}}",
+     rf"C=\frac{{M_t}}{{73{{,}}65}}+\frac{{N}}{{2}}={fm(Cf/1e3,1)}\ \text{{kN}}\ (\times\nu)\qquad U=\max\left(\frac{{C}}{{0{{,}}95R_{{n,f}}}};\frac{{C}}{{0{{,}}70R_{{n,p}}}}\right)"],
+    U7, "Todo el momento por los frentes (sin ayuda de las cartelas): cota. R = 2t y h = 80 − 4t (STEP, S18-1). N = espesor de la pared del poste, sin el filete: cota.")
 
 # S8 cartela: pandeo de chapa (ISO §5.4.1: método del fabricante, con origen declarado) + filete a poste
 b_c = 100*90/m.hypot(100, 80)                 # distancia del vértice al borde libre

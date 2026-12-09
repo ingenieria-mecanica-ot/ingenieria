@@ -82,28 +82,29 @@
   {
    "id": "S6",
    "grupo": "TS 80×80×6,35",
-   "titulo": "Cara del TS bajo la cartela (placa longitudinal)",
-   "ref": "CIDECT 3, tabla 12",
+   "titulo": "Cara del TS bajo la cartela (fuerza longitudinal en el centro de la cara)",
+   "ref": "CIRSOC 302-2005 §8.2 (b), ec. 8.2.2",
    "eqs": [
-    "\\beta=\\frac{t_1}{b_0}=\\frac{6{,}35}{80}=0{,}079\\qquad \\eta=\\frac{h_1}{b_0}=\\frac{100}{80}=1{,}25\\qquad n=\\frac{\\sigma_0}{f_{y0}}=\\frac{-33{,}0}{235}=-0{,}140\\qquad f(n)=1{,}3(1+n)=1{,}117",
-    "N_1^*=\\frac{f_{y0}t_0^2}{1-\\beta}\\left[2\\eta+4(1-\\beta)^{0{,}5}\\right]f(n)=\\frac{235\\cdot6{,}35^2}{0{,}921}\\left[2{,}50+4\\cdot0{,}959\\right]\\cdot1{,}117=72{,}9\\ \\text{kN}",
-    "F_c=16{,}1\\ \\text{kN}\\le N_1^*"
+    "k_p=1-0{,}3\\frac{f}{F_y}-0{,}3\\left(\\frac{f}{F_y}\\right)^2=1-0{,}3\\cdot\\frac{30{,}6}{235}-0{,}3\\left(\\frac{30{,}6}{235}\\right)^2=0{,}956",
+    "R_n=\\frac{F_y t^2}{1-t_1/B}\\left[\\frac{2N}{B}+4\\sqrt{1-t_1/B}\\right]k_p\\,10^{-1}=\\frac{235\\cdot0{,}635^2}{0{,}9206}\\left[\\frac{2\\cdot10}{8}+4\\cdot0{,}959\\right]0{,}956\\cdot0{,}1=62{,}4\\ \\text{kN}",
+    "F_c=16{,}1\\ \\text{kN}\\ (\\times\\nu)\\le\\phi R_n=0{,}95\\cdot62{,}4=59{,}2\\ \\text{kN}"
    ],
-   "U": 0.221,
-   "nota": "σ₀: máxima compresión (axil + flexión, ×ν) de todas las transversales 80×80 del puente en RISA V19 (barra M42, IZC / 27,5): cota del TS bajo cualquier poste. f(n) < 1, se usa tal como está en la tabla.",
+   "U": 0.272,
+   "nota": "N = 100 mm de cartela sobre el TS; t₁ = 6,35 (cartela). f: máxima compresión de las transversales bajo los postes (RISA V19, bloque 9, ×ν). φ de tubo con costura.",
    "tipo": "estática"
   },
   {
    "id": "S7",
    "grupo": "TS 80×80×6,35",
-   "titulo": "Pared lateral del TS bajo el frente comprimido (β = 1)",
-   "ref": "CIDECT 3, tabla 12 (placa transversal)",
+   "titulo": "Paredes laterales del TS bajo el frente comprimido del poste (b₁ = B)",
+   "ref": "CIRSOC 302-2005 §8.1 (b)(2), ec. 8.1.3 y 8.1.4",
    "eqs": [
-    "N_1^*=f_{y0}t_0\\,(2t_1+10t_0)=235\\cdot6{,}35\\,(12{,}7+63{,}5)=113{,}7\\ \\text{kN}",
-    "C=\\frac{M_t}{73{,}65}+\\frac{N}{2}=\\frac{2\\,188\\,910}{73{,}65}+\\frac{15\\,087}{2}=37{,}3\\ \\text{kN}\\le N_1^*"
+    "R_{n,\\mathrm{fluencia}}=2(5R+N)F_y t\\,10^{-1}=2(5\\cdot1{,}27+0{,}635)\\cdot235\\cdot0{,}635\\cdot0{,}1=208{,}5\\ \\text{kN}",
+    "R_{n,\\mathrm{pandeo}}=0{,}16\\,t^2\\left[1+3\\frac{N}{h}\\right]\\sqrt{E F_y}=0{,}16\\cdot0{,}635^2\\left[1+3\\frac{0{,}635}{5{,}46}\\right]\\sqrt{210000\\cdot235}=611{,}4\\ \\text{kN}",
+    "C=\\frac{M_t}{73{,}65}+\\frac{N}{2}=37{,}3\\ \\text{kN}\\ (\\times\\nu)\\qquad U=\\max\\left(\\frac{C}{0{,}95R_{n,f}};\\frac{C}{0{,}70R_{n,p}}\\right)"
    ],
-   "U": 0.328,
-   "nota": "Todo el momento por los frentes (sin ayuda de las cartelas): cota.",
+   "U": 0.188,
+   "nota": "Todo el momento por los frentes (sin ayuda de las cartelas): cota. R = 2t y h = 80 − 4t (STEP, S18-1). N = espesor de la pared del poste, sin el filete: cota.",
    "tipo": "estática"
   },
   {
