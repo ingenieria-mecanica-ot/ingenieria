@@ -29,7 +29,8 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
 
 ## Fuentes de datos
-- Cargas: solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31). No se usan otros archivos subidos. Estructura del reporte: ver su `README.md` (supuesto S-033).
+- Cargas: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
+- Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
 - CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
 
@@ -61,5 +62,5 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 
 ## Registro del subproyecto
 - Estado: `ESTADO.md` (handoff maestro). `DECISIONES.md` (vigentes). `DESCARTES.md`. `supuestos.csv`. `handoffs/`.
-- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones extraídas a `DECISIONES.md` (D-001 a D-038, a revisar por Fede).
+- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones vigentes en `DECISIONES.md` (D-01 a D-50; D-44 y D-45 no existen: eran de la rueda móvil, descartada).
 - Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.

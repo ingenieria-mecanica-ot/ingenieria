@@ -26,7 +26,7 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-20 | 1 dic | Rueda–riel | Solo ISO 5049-1 + FEM 2.131/2.132; Shigley de control |
 | D-21 | 1 dic | Bulones | M20×60 10.9 en todo el puente; agujeros sin rosca en la testera |
 | D-22 | 1–2 dic | Topes | Fin de vía apretado al A75; riel del carro con cuadrado ⅝″ |
-| D-23 | 4 dic | Cinta–puente | Retención con M20 sin pretensar en agujero ovalado; 2 apoyos fijos pretensados; fatiga clase B |
+| D-23 | 4 dic | Cinta–puente | Retención con M20 sin pretensar en agujero ovalado; 2 apoyos fijos pretensados. Clase de fatiga: ver D-49 |
 | D-24 | 7 dic | Cinta–puente | Se mantienen las cubrejuntas |
 | D-25 | 7 dic | Riel del carro | Tiene que ir sujeto, no simplemente apoyado |
 | D-26 | 7 dic | Material | Toda pieza roscada F-36; todo lo demás F-24 |
@@ -34,13 +34,21 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-28 | 8 dic | Vía | No se hace ensayo de placa en la tosca |
 | D-29 | 8 dic | Uniones | CIDECT 3 y 8 salen como criterio. La pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) |
 | D-30 | 8 dic | Todo | Todo lo calculado queda "a verificar" hasta recalcular con RISA V19 bajo las normas de trabajo 2.0 |
-| D-31 | 9 dic | Cargas | Las 14 corridas RISA V19 se guardan comprimidas en el repo (`datos-risa/V19/`) y son la fuente única de cargas. Excepción a normas §14.1; el original sigue en Drive |
+| D-31 | 9 dic | Cargas | Las 14 corridas RISA V19 se guardan comprimidas en el repo (`datos-risa/V19/`): es la copia que leen los hilos. Excepción a normas §14.1; el original sigue en Drive (D-50) |
 | D-32 | 9 dic | Modelo RISA | Las 14 corridas V19 son con P-Delta y sin barras que trabajen solo a tracción. No se superponen ni se escalan combinaciones |
 | D-33 | 9 dic | Modelo RISA | Las posiciones «RUEDA IZQ – CENTRO DERECHO» y «RUEDA DER – CENTRO IZQUIERDO» son posiciones adicionales del carro, agregadas para buscar un caso más crítico. Entran en la envolvente y en el ciclo de fatiga |
 | D-34 | 9 dic | Fatiga | El redler vuelve vacío: cuando el puente retrocede no queda arena que rascar. La traslación del puente (entrada a la pila) cuenta como ciclo de fatiga del puente |
 | D-35 | 9 dic | Fatiga y nudos | Dos hilos separados: fatiga de barras del puente, y fatiga más verificación completa de todos los nudos |
 | D-36 | 9 dic | Geometría | Tubos 50×50: espesor 4,75 mm (el 4,8 del STEP es de modelado). El cruce de diagonales va soldado en todo el perímetro, como en el CAD |
 | D-37 | 9 dic | CAD | STEP de referencia en `cad/` (exportado el 7 dic) |
+| D-38 | 9 dic | Traslación | Entrada a la pila: por cada barrida el puente hace 1 arranque hacia adelante (ataca la pila) y 1 hacia atrás; el redler se reposiciona y el puente vuelve a atacar. Son 2 movimientos del puente por barrida (≈ 1,04 × 10⁶ en la vida). El carro hace un movimiento en U a lo largo del puente |
+| D-39 | 9 dic | Testera | La rueda de la testera tiene Ø300 exterior (pestañas) y banda de rodadura Ø250 (coincide con el STEP «TS80 - Rueda»). FEM se aplica con la banda |
+| D-40 | 9 dic | Traslación | La velocidad para el factor C1 de FEM se elige a conveniencia: se usa 25 m/min (lado seguro) |
+| D-41 | 9 dic | Vía | El límite de uso de la tosca sube de 70 % a 80 %; D1 (cada 350 mm) y D2 (cada 300 mm) quedan posibles. La elección es de costo |
+| D-42 | 9 dic | Riel del carro | Carga de diseño de la sujeción vertical: a priori 2 veces el peso de la barra, salvo que el carro pueda levantarla. Agujerear la barra 1045: a definir (en espera) |
+| D-43 | 9 dic | Carro | Velocidad máxima del carro: 20 m/min |
 | D-46 | 9 dic | Método | Verificación analítica por norma con los esfuerzos de RISA V19 tal como salen del reporte, y nada más. No se arman modelos propios para completar a RISA (rueda móvil, viga continua, superposiciones). Si falta una posición del carro o una sección de reporte, se pide la corrida de RISA. FEA solo si hace falta, después del analítico y con acuerdo de Fede. Deja sin efecto la rueda móvil del hilo de fatiga (numerada D-44 en su rama) |
-| D-47 | 9 dic | Datos de entrada | Todo lo de RISA y de IDEA StatiCa se toma de la carpeta de Drive `10.03-Scrapper\RISA` (Unidades compartidas › Ingeniería › Proyectos › 10-Frac-sand Silo). Es el único dato de entrada de esfuerzos y de verificaciones de IDEA |
+| D-47 | 9 dic | Datos de entrada | Todo lo de RISA y de IDEA StatiCa sale de la carpeta de Drive `10.03-Scrapper\RISA` (Unidades compartidas › Ingeniería › Proyectos › 10-Frac-sand Silo). Es el original; cómo se lee: D-50 |
 | D-48 | 9 dic | Fatiga del riel del carro | La rueda del carro nunca queda sobre el extremo de la ranura del riel HEB: ahí va un tope. Las posiciones del carro corridas en RISA V19 cubren el recorrido real; no se agregan posiciones intermedias ni se evalúa la rueda sobre ese extremo. Cierra el hallazgo H-01 de la revisión independiente de la fatiga de barras Rev. 9 |
+| D-49 | 9 dic | Fatiga | La clase de fatiga (grupo de ISO 5049-1) no se supone: se determina analizando el funcionamiento real del equipo (ciclos y movimientos de D-34 y D-38) con la cláusula de la norma leída. Vale para barras, nudos y la unión cinta–puente. Reemplaza la "clase B" de D-23 y la "clase C" usada en la fatiga de barras |
+| D-50 | 9 dic | Datos de entrada | Se lee de donde mejor pueda leer Claude: si el dato tiene copia en el repo (`datos-risa/V19/`, `cad/`, memorias), se usa la copia; lo que no está en el repo (IDEA StatiCa, otros archivos de RISA) se lee de la carpeta de Drive de D-47, y si se usa se anota archivo y fecha. Si la copia y el original difieren, manda Drive y se avisa |

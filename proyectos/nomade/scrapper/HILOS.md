@@ -15,6 +15,8 @@ Reglas de este trabajo:
 - Context Mode es obligatorio (normas §12.1): corré ctx_doctor al empezar y decime el resultado. Reportes de RISA, .tex, STEP y toda salida grande se procesan con ctx_execute / ctx_batch / ctx_index; nunca se leen enteros al contexto. Si no lo tenés disponible, avisame antes de seguir.
 - No preguntes lo que ya está en el registro. Lo que puedas averiguar solo (ayuda de RISA, normas, CAD, datos), averigualo.
 - Carro (D-48): la rueda nunca queda sobre el extremo de la ranura del riel HEB; va un tope. Las posiciones de RISA cubren el recorrido; no se piden ni se inventan posiciones intermedias.
+- Clase de fatiga (D-49): no se supone B ni C. Se determina con el funcionamiento real del equipo y la cláusula de ISO 5049-1 leída.
+- Lectura de datos (D-50): si hay copia en el repo, se lee la copia; lo demás, de la carpeta de Drive.
 - Datos de entrada (D-47): todo lo de RISA y de IDEA StatiCa sale de la carpeta de Drive `G:\Unidades compartidas\Ingeniería\Proyectos\10-Frac-sand Silo\10.03-Scrapper\RISA` (subcarpetas: 1_Sistemas, Archivos Calculo, Archivos Exportados, DatosSURTECNICA, IDEAStatica, Imágenes, Reportes, Verificaciones). Se lee con el conector de Drive o desde la PC. En el repo, `datos-risa/V19/` es copia de `Reportes`. Si un dato no está ahí, se pide; no se genera.
 - Cargas: solo datos-risa/V19/ (14 corridas, con P-Delta, compresión positiva). Lectores ya hechos en memorias/_cargas-v19/.
 - Geometría: cad/10.03 - Scrapper.STEP.xz (exportado el 7 dic). Medí ahí; no supongas.
