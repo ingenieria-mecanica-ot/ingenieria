@@ -17,9 +17,29 @@ Agente revisor-independiente, 9 dic. Veredicto: **no se puede emitir.**
 - **H-01 (bloquea):** la rueda del carro es una carga móvil y solo se evaluó en las 7 posiciones de RISA. Con la rueda sobre un extremo de R-ALA (K4) la estimación da U = 1,2–1,4. La envolvente pide superponer el efecto local de la rueda, y D-32 no lo permite: queda como interpretación 16 para Fede.
 - Corregido: elección del lado por componente en `recon.py` (error 1,27 → 0,52; tensión HEB 3,1 MPa, Pratt 3,9 MPa, declarados); J de Bredt en `roz.py` (2,29 → 2,31); "%" de más en la tabla del rozamiento; puntos distintos (2 519); §7.3; S-026 en la memoria; D-23 citado; curvas (difieren hasta 7 MPa en tracción K3 con κ 0,6–0,75, no gobierna); bloque de máximos de RISA (U bajo la rueda 0,995); límites del pórtico del apoyo fijo; empalme de la unión central sobre el extremo de R-ALA L300 y largo de la punta (pendientes).
 
-## Pendiente (decisiones de Fede)
-0. **Interpretación 16:** aprobar la superposición del efecto local de la rueda para armar la envolvente del riel HEB. Si los extremos de R-ALA no verifican, hay que rediseñar ese detalle.
-1. Clase C en todo (recomendado), o barrida B / pila C.
-2. ¿Entra el rozamiento de los deslizantes en la fatiga de barras? Si entra, hay que rediseñar el apoyo fijo.
-3. Detalle 344 para los topes laterales y su posición real (no están en el STEP).
-4. Subir la fatiga Rev. 3 para cerrar la causa de 0,89 contra 0,93.
+## Segunda parte (tarde del 9 dic)
+- **Rueda móvil (D-44, antes D-38: renumerada para no chocar con el PR de Traslación):** `movil.py`. La rueda se corre solo hasta mitad de camino a la posición RISA vecina, así κ sale de estados reales. La primera versión mezclaba estados y daba κ ≈ 0 (1,93). Resultado: R-ALA 1,80 (K4, x = −8 513, tracción con inversión), topes 1,17 (K3), R-AL 0,63.
+- **Validación contra RISA en los extremos R-ALA:** `movil_val_rala.py`, 3 960 comparaciones. La flexión local tiene un error ≤ 12 MPa. El pico está en tramos donde ninguna corrida pone rueda (por ejemplo, de −9 288 a −8 263); en los tramos con rueda de RISA, la rueda queda a 200 mm del extremo, no encima. Fede dudó del resultado ("todos los casos tienen una rueda entre montante y columna"): esta es la respuesta.
+- **Alternativas** (artefacto "Riel HEB del carro: fatiga y propuesta", https://claude.ai/artifact/Muo24fbBMAZzDvsXUWP51L):
+
+  | Variante | R-ALA | Topes |
+  |---|---|---|
+  | Topes W0 | 1,80 | 0,85 |
+  | 20 montantes por riel | 1,46 | 0,97 |
+  | R-ALA 341 | 1,03 | — |
+  | Las tres | 0,89 | 0,68 |
+  | 341 + topes W0 + 8 montantes por riel bajo las R-ALA (±1 600, ±3 650, ±5 700, ±8 775) | 0,97 | — |
+
+  **D-45:** Fede eligió topes sin soldar + 341, sin montantes. Con eso las R-ALA quedan en 1,03, sin cerrar.
+- **Apoyos fijos de la cinta en el centro** (M646/M648): `roz.py` pasa la X de RISA desde la punta al centro. Sin rozamiento da ≤ 0,35. El rozamiento es control: Fede eligió la cota de una mitad (H = 11,8 kN con ν, en el caso II), y el hilo cinta–puente pasará los valores finales. Además, M647, M649, M290 y M298 pasan a fijos pretensados (decisión de Fede en ese hilo): hay que actualizar `roz.py` cuando lleguen.
+- **Resistencia Rev. 2** (`memorias/puente-iso5049/rev-2/`), con ν una sola vez:
+  - Riel fuera del empalme: 0,88 (n = 1,71).
+  - Resto de las barras: ≤ 0,57.
+  - Empalme del riel: envolvente en `empalme_riel.json`, pasada al hilo de Nudos (U4). V = 136 kN con ν, con la rueda a 520 mm.
+- **Segunda revisión independiente** (no se emite): B-1, la máscara de |x| > 300 deja sin verificar los tramos de 63 a 300; B-2, 163 kN contra 136 kN en el empalme; B-3, el empalme está modelado continuo (S-044); I-4, faltan las soldaduras de los montantes al ala inferior con la rueda móvil; I-6, el corte en los nudos de columna; I-9, la fatiga por corte del alma (tablas 22–24) no está verificada y puede gobernar; I-3, falta digitalizar W0; I-7, la geometría del chaflán del caso 341; M-1 a M-8, menores. Interpretaciones nuevas: 16, 17 y 18.
+
+## Pendiente
+1. Cerrar la R-ALA en 1,03 (8 montantes, un detalle K2 o perfil); Fede frenó las alternativas hasta convencerse del resultado.
+2. Revisión independiente: B-1, B-2, B-3, I-4, I-6 e I-9.
+3. Rozamiento final y fijos pretensados (hilo cinta–puente).
+4. Clase C (I-1) y la causa de la Rev. 3 (0,89).

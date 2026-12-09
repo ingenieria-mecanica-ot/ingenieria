@@ -1,4 +1,4 @@
-"""Riel HEB 120: envolvente de la rueda del carro como carga móvil (interpretación 16; decisión D-44 del 9/12/2026).
+"""Riel HEB 120: envolvente de la rueda del carro como carga móvil (decisión D-44 del 9/12/2026).
 
 Estado con las ruedas corridas Δ a lo largo del riel, para cada corrida y cada LC del caso I:
     S(X; Δ) = S_RISA(X) − S_loc(X; ruedas en su lugar) + S_loc(X; ruedas corridas Δ)
