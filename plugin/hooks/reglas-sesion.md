@@ -1,6 +1,6 @@
-# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.0)
+# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.2)
 
-Marca de verificación: NORMAS-ING-0.3.0-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.2-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
@@ -10,12 +10,13 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 4. Normas técnicas: las de la tabla de normas del subproyecto. Pocas, sin mezclar en una verificación (una rige, otra de control). Cada valor se cita con norma, edición y cláusula. Conflictos e interpretaciones: los decide el responsable.
 5. Cero supuestos no declarados. Lo que falta se pide. Lo provisorio se marca SUPUESTO y va a `supuestos.csv`; el entregable lleva "CONTIENE SUPUESTOS A VERIFICAR".
 6. Geometría del CAD o STEP real; material de la norma para el grado y el espesor. Nunca se cita algo no leído en la sesión.
-7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado, "Verifica" / "No verifica" con el uso. Aritmética por código; el script se conserva. Primero analítico por norma, después FEA. Toda unión se verifica en todos sus modos de falla; las roscadas, siempre al barrido.
+7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado, "Verifica" / "No verifica" con el uso. Aritmética por código; el script se conserva. Primero analítico por norma, después FEA. Toda unión se verifica en todos sus modos de falla; las roscadas, siempre al barrido. Esfuerzos: los que reporta el modelo estructural del proyecto (RISA u otro), tal cual; **prohibido armar modelos propios** (cargas móviles, vigas continuas, superposiciones) para completarlos: si falta una posición o sección, se pide la corrida.
 8. Memorias con `plantillas/plantilla_memoria.tex` y `calc.py`: completas, seguibles por alguien ajeno, con control de revisiones.
 9. Propuestas geométricas: HOY al lado de PROPUESTA, con esquemas 3D interactivos; cotas desde bordes o caras vecinas.
 10. Entregables con la plantilla de estilo única; matemática en LaTeX; macros y scripts completos.
 11. Antes de emitir: checklist de verificación y revisión independiente en entregables críticos. Lo no verificado se declara.
 12. Registro: Drive guarda los archivos de trabajo; el repo guarda estado, decisiones, descartes, supuestos, memorias y handoffs. Al cerrar, skill `handoff`. Cada persona trabaja en su rama y en la carpeta de su subproyecto.
 13. Al cierre se informan las skills y herramientas usadas, las que faltaron y las no disponibles.
+14. **Context Mode obligatorio, siempre.** Toda lectura, búsqueda o salida grande pasa por `ctx_execute` / `ctx_batch` / `ctx_index` + `ctx_search`; nunca entra el dato crudo al contexto. Al iniciar: `ctx_doctor` (si las herramientas están diferidas, cargarlas). Si no está disponible: avisar antes de seguir y procesar por script con salida mínima. Al cierre: `ctx_stats`.
 
 Fuente completa: repo ingenieria-mecanica-ot/ingenieria, `.claude/rules/normas-de-trabajo.md` (v2.0).
