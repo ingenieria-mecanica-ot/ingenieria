@@ -10,7 +10,7 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 
 ## 2. Identidad visual (de la Unión central)
 - Ficha técnica de taller: neutros acero (fondo #f4f5f3, paneles blancos, tinta #1d2329, gris #5d6670, filetes #d8dcd9, lienzo 3D #e9ebe7).
-- Acento **amarillo de memoria #d9a400** (igual que las franjas de las memorias LaTeX): franjas del encabezado y marcador de cada `h2`.
+- Acento **verde oscuro de la marca Laurus #0a6836** (hasta el 8 dic 2026 era el amarillo #d9a400). Logo en el encabezado: `plantillas/marca/laurus-logo-sin-bajada.svg`, embebido en el HTML. Va, igual que en las memorias LaTeX, en las franjas del encabezado y marcador de cada `h2`.
 - Naranja #d85a30 = piezas nuevas / de la unión (igual en el 3D). Estados: verde #2c7a4b verifica, ámbar #9a6200 atención, rojo #b0372b no verifica (píldoras `.pill`).
 - Tipografía IBM Plex: Sans Condensed (títulos, etiquetas), Sans (texto), Mono (números en tablas y `.num`). Tema oscuro con las mismas variables.
 
@@ -18,7 +18,7 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 1. `header` con franjas amarillas: `h1` (qué es) + `.sub` **de una línea** (subsistema · normas · fecha). Sin historial de revisiones en el subtítulo.
 2. `.decision`: **como máximo 3–4 celdas**: recomendada (borde verde), alternativa, dato clave / pendiente.
 3. Visor 3D en panel `.viewer`: filas `.row` con etiqueta `.lbl` y botones de vista / opciones, lienzo `#v`, rótulos HTML superpuestos `.lb`, caja `#info` con lo que se está viendo, leyenda corta (≤ 6 colores).
-4. Secciones con `h2` (marcador amarillo): requisitos y cargas (`.grid2` de `.box`), cálculo (bloques de ecuaciones), piezas (tabla), opciones (`.cards`, la recomendada con `.rec`).
+4. Secciones con `h2` (marcador verde de marca): requisitos y cargas (`.grid2` de `.box`), cálculo (bloques de ecuaciones), piezas (tabla), opciones (`.cards`, la recomendada con `.rec`).
 5. **Opciones descartadas e historial** dentro de `<details class="hist">`, cerrados por defecto.
 6. Pendientes y fuentes al final, en `.small`.
 
@@ -35,10 +35,10 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 ## 6. CSS base (copiar tal cual)
 ```css
 :root{
-  /* Ficha técnica de taller: neutros acero, amarillo de memoria (franjas) como acento de estructura,
+  /* Ficha técnica de taller: neutros acero, verde de marca (franjas) como acento de estructura,
      naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
   --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
-  --accent:#d9a400; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
   --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
