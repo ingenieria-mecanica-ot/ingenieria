@@ -41,3 +41,8 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-35 | 9 dic | Fatiga y nudos | Dos hilos separados: fatiga de barras del puente, y fatiga más verificación completa de todos los nudos |
 | D-36 | 9 dic | Geometría | Tubos 50×50: espesor 4,75 mm (el 4,8 del STEP es de modelado). El cruce de diagonales va soldado en todo el perímetro, como en el CAD |
 | D-37 | 9 dic | CAD | STEP de referencia en `cad/` (exportado el 7 dic) |
+| D-38 | 9 dic | Traslación | Entrada a la pila: por cada barrida el puente hace 1 arranque hacia adelante (ataca la pila) y 1 hacia atrás; el redler se reposiciona y el puente vuelve a atacar. Son 2 movimientos del puente por barrida (≈ 1,04 × 10⁶ en la vida). El carro hace un movimiento en U a lo largo del puente |
+| D-39 | 9 dic | Testera | La rueda de la testera tiene Ø300 exterior (pestañas) y banda de rodadura Ø250 (coincide con el STEP «TS80 - Rueda»). FEM se aplica con la banda |
+| D-40 | 9 dic | Traslación | La velocidad para el factor C1 de FEM se elige a conveniencia: se usa 25 m/min (lado seguro) |
+| D-41 | 9 dic | Vía | El límite de uso de la tosca sube de 70 % a 80 %; D1 (cada 350 mm) y D2 (cada 300 mm) quedan posibles. La elección es de costo |
+| D-42 | 9 dic | Riel del carro | Carga de diseño de la sujeción vertical: a priori 2 veces el peso de la barra, salvo que el carro pueda levantarla. Agujerear la barra 1045: a definir (en espera) |

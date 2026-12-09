@@ -46,3 +46,15 @@ La correspondencia I-1/I-2/I-3 del carro–redler con los ítems 12–14 sale de
 
 - Soldadura base–testera: garganta de 12 mm en IDEA y 7,1 mm en el plan (29 % → ~49 %).
 - Sujeción del riel del carro: abierta; se acepta un bulón menor a M20 (aclarado el 8 dic).
+
+## F. Rueda–riel (9 dic, hilo Traslación)
+
+FEM 2.131/2.132 (1997) §4-2.4 leída el 9 dic. Los códigos son los de las memorias rueda–riel del puente Rev. 4 y del carro Rev. 3.
+
+| N.º | Dónde | Qué hay que decidir | Efecto |
+|---|---|---|---|
+| 15 | Rueda del carro (I-2) | $p_L$ con el menor $R_m$ entre rueda (GGG 70) y barra (1045, 570 MPa). T.4-2.4.1.3 habla del material de la rueda | Con $p_L$ de la rueda (5,6) el carro verifica también en T7 (89,5 %); con el de la barra (5,0) da 100,2 % en T7 |
+| 16 | Rueda del carro (I-3) | Roce de la pestaña contra la barra con $\mu$ = 0,25 (FEM 2-2.2.5) | Empuje hacia arriba sobre la barra: 1,43 kN (0,3: 1,75; 0,5: 2,99) |
+| 17 | Rueda del carro (I-4) | Rueda despegada: $P_{min}$ = 0 en $P_{mean}$ | No cambia el veredicto |
+| 18 | Las dos ruedas (I-5) | Casos I y II de FEM iguales a los casos estructurales I y II de RISA (FEM §2-5 tiene casos propios para mecanismos) | Puente: (1) 78 → 90 %, (2) 97 → 98 %; carro sin cambio |
+| 19 | Las dos ruedas | $C_1$ sin interpolar (fila de velocidad igual o mayor) y cargas de FEM = combinación RISA / ν | Lado seguro |
