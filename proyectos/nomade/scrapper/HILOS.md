@@ -24,7 +24,32 @@ Reglas de este trabajo:
 - Preguntas: todas juntas, una sola vez, y solo las que el registro no contesta.
 ```
 
-## 1. Fatiga de barras del puente (hilo ya abierto)
+## 0. Verificación de entorno (primero, antes de cualquier cálculo)
+
+```
+Hilo de verificación de entorno. No calcules nada. git pull de main y devolvé una tabla pasa / no pasa con el dato leído:
+1. Marcas de normas cargadas (repo y plugin ingenieria) y versión del plugin.
+2. node -v (tiene que ser 24.15 o más nuevo) y resultado completo de ctx_doctor. Probá ctx_execute con una cuenta de líneas de datos-risa/V19/SHA256-txt.txt.
+3. Skills del plugin ingenieria disponibles (lista) y agente revisor-independiente.
+4. Acceso a la PC: listá solo los nombres de C:\ingenieria, de G:\Unidades compartidas\Ingeniería\Proyectos\10-Frac-sand Silo\10.03-Scrapper\RISA y de G:\Mi unidad\02 - Bibliografía Técnica.
+5. LaTeX: compilá plantillas/plantilla_memoria.tex sin cambios y decí si sale el logo de la marca en la portada.
+6. Python: importá numpy y matplotlib; descomprimí una corrida de datos-risa/V19 y decí cuántas líneas tiene (por script, sin volcarla).
+7. Leé el preámbulo de HILOS.md y DECISIONES.md y decime en una línea cada una: D-46, D-48, D-49 y D-50.
+Lo que no pase: causa y arreglo propuesto. Guardá el resultado en herramientas/piloto.md por PR.
+```
+
+## 9. Marca en los artefactos existentes
+
+```
+Hilo de marca. Pasá los artefactos de Nómade listados en proyectos/nomade/scrapper/CLAUDE.md a la plantilla de estilo única (plantillas/plantilla-estilo-artefactos.md, skill artefacto-ingenieria): verde de marca, logo Laurus en el encabezado, misma tipografía. No cambies contenido técnico ni números: solo estilo. Cada artefacto se actualiza en su mismo link y su fuente queda en scrapper/artefactos/<nombre>/index.html. Empezá por el cuaderno de diseño del puente y mostrame ese antes de seguir con el resto. Los que tengan resultados anteriores a V19 llevan arriba la leyenda "A VERIFICAR (D-30)".
+```
+
+## Trabajo de los hilos borrados (proyecto Nomade anterior)
+
+- PR #16 (rama `claude/project-thread-7ox5qx`): rueda–riel del puente Rev. 4 y del carro Rev. 3, analíticas por FEM 2.131. El hilo de Traslación lo revisa contra D-38 a D-43 y D-46 y sigue desde ahí.
+- PR #15 (rama `claude/project-thread-vb6dtp`): fatiga de barras Rev. 9 y resistencia Rev. 2. Usa la rueda móvil (`movil.py`) y una reconstrucción de esfuerzos entre estaciones (`recon.py`): las dos violan D-46. Sirve solo como referencia de hallazgos; no es base.
+
+## 1. Fatiga de barras del puente
 
 ```
 Corrección de rumbo. No hagas una memoria Rev. 0 nueva: ya existe "Fatiga de barras" Rev. 8 con V19 en memorias/fatiga-barras/rev-8/ (tex, PDF, calc.py y curvas digitalizadas). Tu tarea es la Rev. 9: revisarla y completarla.
