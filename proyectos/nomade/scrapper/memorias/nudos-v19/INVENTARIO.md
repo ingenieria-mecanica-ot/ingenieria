@@ -59,21 +59,26 @@ Orden de cada memoria: geometría del STEP → cargas V19 por extremo de barra (
 
 | N.º | Memoria | Cubre | Base |
 |---|---|---|---|
-| 0 | Criterios de uniones Rev. 1 | Materiales, precarga, apriete, combinaciones, clase de fatiga y ciclos comunes | Criterios Rev. 0 |
-| 1 | Junta del larguero inferior Rev. 6 | UA-1 | Rev. 5 |
+| 0 | Criterios de uniones Rev. 1 | Materiales, precarga 155 kN (ISO), apriete, combinaciones, clase de fatiga y ciclos comunes | Criterios Rev. 0 |
+| 1 | Junta del larguero inferior Rev. 6 | UA-1 (separación 55–56 mm: desvío aceptado) | Rev. 5 |
 | 2 | Llave superior de columnas Rev. 2 | UA-2 | Rev. 1 |
 | 3 | Llave inferior de columnas Rev. 2 | UA-3 | Rev. 1 |
 | 4 | Empalme del riel Rev. 2 | UA-4 (a tope, D-14) | Rev. 1 |
-| 5 | Brida lateral BLT Rev. 2 | UA-5 + NS-8 lado larguero | Rev. 1 |
+| 5 | Brida lateral BLT Rev. 2 | UA-5 | Rev. 1 |
 | 6 | Brida superior BS Rev. 2 | UA-6 | Rev. 1 |
 | 7 | Brida de refuerzo BSR Rev. 2 | UA-7 | Rev. 1 |
-| 8 | Nudo inferior intermedio Rev. 0 | NS-2 (incluye pared del larguero bajo G8) | Rev. 6 y Rev. 7 |
-| 9 | Nudo superior intermedio sobre el riel Rev. 0 | NS-1 | Rev. 6 y Rev. 7 |
-| 10 | Montantes 50×50 Rev. 0 | NS-3 y NS-4 | Rev. 6 y Rev. 7 |
-| 11 | Cruces en X Rev. 0 | NS-5 y NS-6 | Rev. 6 |
-| 12 | Nudos de cabecera Rev. 0 | NS-7 y NS-8 (soldaduras) | Rev. 6, Rev. 7, IDEA Rev. 3 |
-| 13 | Punta en voladizo Rev. 0 | NS-9 | — |
-| 14 | Nudos junto a la unión central Rev. 0 | NS-10 | Rev. 6, IDEA Rev. 3 |
-| 15 | Nudos en IDEA con V19 | Control de 8 a 14 | IDEA Rev. 3 (solo después del analítico y con acuerdo, D-46) |
+| 8 | Nudo superior intermedio sobre el riel Rev. 0 | NS-1 | Rev. 6 y Rev. 7 |
+| 9 | Nudo inferior intermedio Rev. 0 | NS-2 (incluye pared del larguero bajo G8) | Rev. 6 y Rev. 7 |
+| 10 | Montante contra el riel Rev. 0 | NS-3 | Rev. 6 y Rev. 7 |
+| 11 | Montante contra la diagonal Rev. 0 | NS-4 | Rev. 6 y Rev. 7 |
+| 12 | Cruce en X de piso y techo Rev. 0 | NS-5 | Rev. 6 |
+| 13 | Cruce de la cruz vertical Rev. 0 | NS-6 | Rev. 6 |
+| 14 | Nudo superior de cabecera Rev. 0 | NS-7 | Rev. 6, Rev. 7, IDEA Rev. 3 |
+| 15 | Nudo inferior de cabecera Rev. 0 | NS-8 (soldaduras; las bridas van en 5 y 6) | Rev. 6, IDEA Rev. 3 |
+| 16 | Punta en voladizo Rev. 0 | NS-9 | — |
+| 17 | Nudos junto a la unión central Rev. 0 | NS-10 | Rev. 6, IDEA Rev. 3 |
+| 18 | Nudos en IDEA con V19 | Control de 1 a 17 | Corridas de IDEA en Drive `10.03-Scrapper\RISA\IDEAStatica` (por API si se puede); después del analítico (D-46) |
+
+Decisiones de Fede del 9 dic para este plan: una memoria por nudo, sistema, equipo o pieza, todo separado; precarga 155 kN por ISO 5049-1; filete base–testera el que convenga, preferible igual en todas; fatiga con borde láser = corte térmico, tensión nominal en el pie del cordón y ancho de Whitmore; soldaduras sobre el riel entre nudos (R-ALA, chapas de cierre) en el hilo de barras, las del nudo (R-AL, transversal–R-ALA) acá.
 
 Cada memoria cubre todas las instancias de su tipo y muestra la que gobierna. Todo queda "a verificar" hasta la revisión independiente.
