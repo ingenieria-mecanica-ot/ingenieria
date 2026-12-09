@@ -20,3 +20,4 @@ S-018,Empalme soldado con END,200.000 $/m (100.000–400.000),"Memoria vía del 
 S-019,Stock chapa 1½″–2″,disponible en 1500×6000,"Memoria vía del puente Rev. 5, S29","C1, C3",a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
 S-020,IVA,misma base en todas las cotizaciones,"Memoria vía del puente Rev. 5, S30",Comparativa,a verificar,2026-12-02,,proyecto clásico Laurus Fede: claude/memoria-via-puente-costos-rev5.tex
 S-021,Cargas de todas las memorias emitidas,"Anteriores a RISA V19 (7 posiciones, contrapeso 45 kN)","Decisión D-30, 8 dic 2026",Todos los veredictos del subproyecto,a verificar,2026-12-08,,Todas las memorias de memorias/INDICE.md
+S-022,Estructura de los reportes RISA V19,"Bloques y columnas según datos-risa/V19/README.md","Inferido del archivo, sin confirmar contra RISA",Todas las cargas leídas de los reportes,a verificar,2026-12-09,,Todo recálculo V19

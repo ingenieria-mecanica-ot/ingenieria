@@ -34,3 +34,4 @@ Solo lo vigente. Lo reemplazado está en `DESCARTES.md`. Historial textual compl
 | D-28 | 8 dic | Vía | No se hace ensayo de placa en la tosca |
 | D-29 | 8 dic | Uniones | CIDECT 3 y 8 salen como criterio. La pared de los tubos se verifica por CIRSOC 301 / AISC 360-22 (capítulo de uniones de tubos) |
 | D-30 | 8 dic | Todo | Todo lo calculado queda "a verificar" hasta recalcular con RISA V19 bajo las normas de trabajo 2.0 |
+| D-31 | 9 dic | Cargas | Las 14 corridas RISA V19 se guardan comprimidas en el repo (`datos-risa/V19/`) y son la fuente única de cargas. Excepción a normas §14.1; el original sigue en Drive |
