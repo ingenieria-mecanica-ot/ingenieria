@@ -23,6 +23,12 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 
 ## Criterios de diseño propios
 - Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
+- **Factores, desglosados en cada verificación (D-65, D-66; todo el puente y todos los hilos).** Cada norma con sus propios factores, sin mezclarlos:
+  1. Carga: RISA V19 ya trae ν de la ISO (1,5 / 1,33 / 1,2 en casos I / II / III). No hay factores LRFD de carga (1,2D/1,6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
+  2. Análisis: RISA corre con el Método de Análisis Directo de la AISC (rigidez 0,8·EA y 0,8·τb·EI, "Yes (Iterative)"). No es un factor numérico; se declara (S-U08) y no se re-corre.
+  3. ISO 5049-1 (rige): esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν (contaría ν dos veces).
+  4. CIRSOC / AISC (control, lado a lado): esfuerzo ×ν contra φ·Rn, con φ de esa norma; se informa también el uso sin φ. IDEA StatiCa (AISC 360-22 LRFD) se traduce igual.
+  5. Cada verificación termina con el factor de seguridad global limpio = resistencia / esfuerzo sin ν (= ν / uso ISO).
 - Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
 - Soldaduras: calidad K3 en todo; solo inspección visual.
