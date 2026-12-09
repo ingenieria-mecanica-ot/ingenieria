@@ -1,0 +1,517 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Nudo superior tipo (B) bajo el riel HEB}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper · cargas RISA V19 · resistencia y fatiga}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Nudo superior B (V19)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{9 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{/home/user/ingenieria/plantillas/marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{/home/user/ingenieria/plantillas/marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Nudos & 16 (líneas $\pm750$, a $\pm2113$, $\pm4163$, $\pm6213$, $\pm8263\mm$)\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Cordón G8–ala, ISO 5049-1 (rige) & \usowarn{98} & \cumple\\
+Cordón G8–ala, CIRSOC 301 & \usobad{107} & \nocumple\\
+Cartela G8 contra el ala (metal base) & \usowarn{96} & \cumple\\
+Pared de la transversal bajo G5 & 63\,\% & \cumple\\
+Alma del riel bajo la rueda & 41\,\% & \cumple\\
+Resto de las verificaciones & 54\,\% & \cumple\\
+Fatiga, criterio adoptado en la Rev.~7 / todo en clase C & 85\,\% / \usobad{113} & \conf\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994\\
+Complementarias & CIRSOC 301-2018, CIRSOC 302-2005\\
+Cargas & RISA V19, 14 corridas, LC 8--68\\
+Geometría & STEP 10.03 Scrapper (7 dic 2026)\\
+Cálculo & \texttt{verif\_B.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S-B1 filete de la cartela G8 contra el ala del riel y del rigidizador R-AL; S-B2 resistencia a tracción de las chapas F-24; S-B3 solapes de los tubos ranurados y anchos de Whitmore de G5 y G4; S-12 electrodo E70.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Esta memoria verifica a resistencia el \textbf{nudo superior tipo (B)} del puente recuperador con las cargas V19, y resume su fatiga. Es el nudo donde la columna 50×50, las dos diagonales Pratt 80×80, la transversal superior 80×80 (TS) y las cruces de techo y verticales 50×50 llegan al riel HEB~120, que es continuo. Hay 16 nudos B: líneas $\pm750$, a $\pm2113$, $\pm4163$, $\pm6213$ y $\pm8263\mm$ del centro (inventario de nudos, tipo B).
+
+Se verifican el metal base de cada pieza que recibe fuerza (alma y ala del riel, pared de la transversal, cartelas, rigidizador y chapa de cierre) y los cordones que no cubren las memorias anteriores (cartela G8 contra el ala y rigidizador R-AL). Los cordones de extremo de cada barra ya están verificados con V19 en la memoria de nudos soldados Rev.~6 (sección~\ref{sec:rev6}).
+
+\textbf{Fuera del alcance:} el saliente 50×50 del apoyo de la cinta, que no está en el STEP (hilo de la unión cinta–puente); la rueda del carro y el riel de 2¼″ (hilo de traslación); la fatiga, que se toma de la memoria de fatiga Rev.~7 sin recalcular (sección~\ref{sec:fat}).
+
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule Rev. & Fecha & Cambios\\\midrule
+0 & 9 de diciembre de 2026 & Primera emisión. Reemplaza, para este nudo, la sección de pared y cartelas (CIDECT~3) de la memoria de nudos soldados Rev.~6 y el modelo IDEA ``Nudo~2'' de la Rev.~3 (cargas anteriores).\\\bottomrule\end{tabularx}\end{table}
+
+\section{Normas y documentos de referencia}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Documento & Uso en esta memoria & Leído\\\midrule
+ISO 5049-1:1994 & Rige. §6.1 y tablas 6 y 10: cordones; §7: fatiga (vía Rev.~7) & sí\\
+CIRSOC 301-2018 & Lado a lado (LRFD): J.2.4 y tabla J.2.5 (filetes); J.4.1 a J.4.4 (chapas); J.10.1 a J.10.3 y J.10.5 (ala y alma del riel); E.3 (pandeo) & sí\\
+CIRSOC 302-2005 & Pared de tubos (decisión del responsable, 9 dic 2026): 8.2.2 (chapa longitudinal sobre tubo rectangular); 9.4.4, tablas 9.4.13 y 9.4.14 (barra de alma sobre cordón doble Te) & sí\\
+Nudos soldados Rev.~6 & Cordones de extremo de barra con V19 (cita) & sí\\
+Fatiga de uniones soldadas Rev.~7 & Fatiga de cada detalle con V19 (cita) & sí\\\bottomrule\end{tabularx}\end{table}
+CIDECT 3 ya no se usa (D-29). Shigley cap.~9 (control de cordones) no se leyó en esta sesión: no se aplica acá; queda en la Rev.~6.
+
+\subsection*{Interpretaciones}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{I-B1.} Las expresiones de la tabla 9.4.14 del CIRSOC 302 dan directamente la resistencia de diseño $P_{dn}=\phi P_{nn}$ (el encabezado de la tabla lo dice así y las fórmulas no traen otro $\phi$). Estado: \conf.
+\item \textbf{I-B2.} Compresión de las cartelas por Whitmore: $K=1{,}2$ y largo libre medido sobre el eje del tubo (77 mm en G8; el solape en G5 y G4). Es del lado seguro; la norma no fija $K$ ni el largo para una cartela. Estado: \conf.
+\item \textbf{I-B3.} Toda la fuerza de la Pratt pasa por el cordón G8–ala; no se cuenta el cordón vertical de G8 contra la columna. Es del lado seguro. Estado: \conf.
+\item \textbf{I-B4.} Rueda del carro sobre el ala superior con largo de apoyo $N=0$ (no se reparte a través del riel de 2¼″). Es del lado seguro. Estado: \conf.
+\item \textbf{I-B5.} La tabla 9.4.14 solo da resistencia axil para cordón doble Te: los momentos de la columna 50×50 se verifican en su cordón (Rev.~6), no en el ala. Estado: \conf.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Dato & Valor & Fuente\\\midrule
+Riel HEB 120 & $h=b=120$, $t_w=6{,}5$, $t_f=11$, $r=12$, $d_w=74$, $k=t_f+r=23\mm$ & STEP 10.03 (7 dic)\\
+Cartelas G8, G4, G5; R-AL; R-ALA L500 & ¼″ ($6{,}35\mm$); G8 $186{,}3\times144{,}5$; G4 $90{,}8\times98{,}9$; G5 $90\times150$; R-AL $54{,}8\times94$; L500 $94\times500\mm$ & STEP\\
+Columna; Pratt; transversal; cruces & 50×50×4,8; 80×80×6,35; 80×80×6,35; 50×50×4,8 & STEP\\
+Eje de la Pratt & $43{,}6^\circ$ con el riel; corta el plano inferior del ala a $63\mm$ del nudo y pasa por el eje del riel & STEP\\
+Solapes y Whitmore & Pratt sobre G8: 80; cruz de techo sobre G5: 64 (111); cruz vertical sobre G4: 33 (88) mm\supu{S-B3} & Rev.~7\\
+Acero de riel y chapas (F-24) & $F_y=235\MPa$, $F_u=370\MPa$\supu{S-B2}, $E=200\,000\MPa$ & IRAM-IAS U 500-503\\
+Electrodo & E70, $F_{EXX}=480\MPa$\supu{S-12} & Rev.~6\\
+Filetes G8–ala y R-AL & $h=4{,}5\mm$, $a=0{,}707h=3{,}18\mm$\supu{S-B1} & a confirmar\\\bottomrule\end{tabularx}\end{table}
+
+\section{Geometría del nudo}
+Medida en el STEP (vistas de la figura~\ref{fig:geo}; cotas en mm desde bordes de pieza). La Pratt no toca el riel: va ranurada sobre la cartela G8, que cuelga del ala inferior \emph{en el plano del alma}, pegada a la columna. Las dos G8 y la columna forman bajo el ala una placa de $186+50+186=422\mm$. La transversal TS llega entre las alas, contra la chapa de cierre R-ALA L500 (de punta a punta de ala); detrás de su eje, el rigidizador R-AL une la chapa con el alma. G5 (horizontal, a media altura de la TS) recibe las cruces de techo; G4 (vertical, bajo la TS y el ala) recibe la cruz vertical.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.017cm,y=0.017cm,font=\scriptsize]
+% riel HEB (alzado, plano del alma) y riel 2¼"
+\fill[acero!25] (-420,-60) rectangle (420,60); \draw[acero,thick] (-420,-60) -- (420,-60) (-420,60) -- (420,60);
+\draw[acero] (-420,-49) -- (420,-49) (-420,49) -- (420,49);
+\fill[acero!45] (-420,60) rectangle (420,117); \node at (330,88) {riel 2¼″};
+\node at (330,0) {HEB 120};
+% columna
+\fill[acero!30] (-25,-60) rectangle (25,-400); \draw[acero,thick] (-25,-60) -- (-25,-400) (25,-60) -- (25,-400);
+\node[rotate=90] at (0,-330) {columna 50×50};
+% G8 (dos)
+\filldraw[fill=nueva!25,draw=nueva,thick] (25,-60) rectangle (211.3,-204.5);
+\filldraw[fill=nueva!25,draw=nueva,thick] (-25,-60) rectangle (-211.3,-204.5);
+\node[nueva] at (150,-110) {G8}; \node[nueva] at (-150,-110) {G8};
+% Pratt (eje y contorno) a 43,6°: extremo del tubo a 164 mm del nudo sobre el eje (STEP)
+\draw[dash dot,thin] (0,0) -- (-500,-476); \draw[dash dot,thin] (0,0) -- (500,-476);
+\foreach \s in {1,-1} {
+  \draw[acero,thick] ({\s*(118.7+27.6)},{-113+29.0}) -- ({\s*(118.7+27.6)},{-113+29.0}) -- ++({\s*0.724*330},{-0.690*330});
+  \draw[acero,thick] ({\s*(118.7-27.6)},{-113-29.0}) -- ++({\s*0.724*330},{-0.690*330});
+  \draw[acero,thick] ({\s*(118.7+27.6)},{-113+29.0}) -- ({\s*(118.7-27.6)},{-113-29.0});
+}
+\node[acero] at (-400,-300) {Pratt 80×80}; \node[acero] at (400,-300) {Pratt 80×80};
+% fuerza y cotas
+\fill (63,-60) circle (5); \fill (-63,-60) circle (5);
+\draw[dim] (25,-235) -- (211.3,-235) node[midway,below] {186};
+\draw[dim] (-25,-235) -- (25,-235) node[midway,below] {50};
+\draw[dim] (240,-60) -- (240,-204.5) node[midway,right] {144};
+\draw[dim] (0,-20) -- (63,-20) node[midway,above] {63};
+\draw[dim] (63,-140) -- (118.2,-140) node[midway,below] {$e=55$};
+\draw[thin,densely dotted] (118.2,-60) -- (118.2,-150);
+\node[align=left] at (330,-170) {punto donde el eje\\ de la Pratt corta el ala};
+\draw[->,thin] (285,-150) -- (70,-66);
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}[x=0.03cm,y=0.03cm,font=\scriptsize]
+% corte transversal por el eje de la TS (x hacia adentro del puente)
+\fill[acero!25] (-60,-60) rectangle (60,-49); \fill[acero!25] (-60,49) rectangle (60,60); \fill[acero!25] (-3.25,-49) rectangle (3.25,49);
+\draw[acero,thick] (-60,-60) rectangle (60,-49) (-60,49) rectangle (60,60) (-3.25,-49) rectangle (3.25,49);
+\fill[acero!45] (-28.5,60) rectangle (28.5,117);
+\filldraw[fill=nueva!25,draw=nueva] (5,-47) rectangle (60,47); \node[nueva] at (32,30) {R-AL};
+\filldraw[fill=nueva!40,draw=nueva] (60,-47) rectangle (66.35,47); \node[nueva,anchor=south] (l5) at (95,75) {R-ALA L500}; \draw[nueva,->,thin] (l5.south west) -- (64,44);
+\draw[acero,thick] (67,-40) rectangle (180,40); \draw[acero] (67,-33.65) -- (180,-33.65) (67,33.65) -- (180,33.65); \node at (125,18) {TS 80×80};
+\draw[nueva,thick] (66,-3.2) -- (156,-3.2); \node[nueva,anchor=west] at (182,-3) {G5 (detrás de la TS)};
+\filldraw[fill=nueva!25,draw=nueva] (25,-60) -- (60,-60) -- (60,-40) -- (116,-40) -- (116,-139) -- (25,-139) -- cycle; \node[nueva] at (80,-110) {G4};
+\fill[acero!30] (-25,-60) rectangle (25,-160); \draw[acero,thick] (-25,-60) -- (-25,-160) (25,-60) -- (25,-160); \node[rotate=90] at (0,-120) {columna};
+\draw[dim] (-60,72) -- (60,72) node[midway,above] {120};
+\draw[dim] (190,-40) -- (190,40) node[pos=0.8,right] {80};
+\draw[dim] (66.35,-150) -- (116,-150) node[midway,below] {56};
+\end{tikzpicture}
+\caption{Nudo B. Arriba: alzado en el plano del alma del riel (escala 1:59 aprox.), con el eje de las Pratt y la excentricidad $e$ entre el punto donde la fuerza llega al ala y el centro del cordón G8–ala. Abajo: corte transversal por el eje de la transversal TS (1:33 aprox.). Geometría del STEP 10.03 del 7 dic 2026.}\label{fig:geo}
+\end{figure}
+
+\section{Cargas}
+\subsection{Origen y combinaciones}
+Fuerzas de extremo de las barras de RISA V19 que llegan a cada nudo B, 14 corridas (7 posiciones del carro × contrapeso 27,5 y 40~kN), combinaciones LC~8 a 68: caso~I ($\nu=1{,}5$), II (1,33) y III (1,2). Las combinaciones de RISA ya están multiplicadas por $\nu$ (criterios de uniones Rev.~0, I-1). Se usan así:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{CIRSOC 301 / 302}: la combinación tal cual, como carga mayorada, contra $\phi R_n$.
+\item \textbf{ISO 5049-1}: la combinación dividida por $\nu$ (carga del caso), contra el admisible del caso.
+\end{itemize}
+\subsection{Fuerza de cada barra sobre el nudo}
+La acción de una barra sobre el nudo es $+\mathbf E_J$ en su extremo J y $-\mathbf E_I$ en el I, pasada a ejes globales con los ejes locales de RISA (compresión positiva). Control: en los 16 nudos, las 14 corridas y LC 8, 30 y 60, la suma de fuerzas da cero salvo donde está la rueda del carro: ahí falta la carga de la rueda (hasta $71{,}3\kN$ en \text{DER40, LC~55, N380}), que se toma como carga sobre el ala superior. Las barras redondas de 40 (M508 a M511) son los vínculos de rueda del modelo y se cuentan como rueda.
+
+\subsection{Camino de cada fuerza}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Pratt: por la cartela G8 al ala inferior y al alma del riel. La fuerza llega al cordón G8–ala con la excentricidad $e=55\mm$ de la figura~\ref{fig:geo} (el momento se calcula con la fuerza y el punto reales en cada estado, no con $e$ fijo).
+\item Columna: directo al ala inferior, centrada con el alma.
+\item Transversal TS: a la chapa R-ALA L500 y, por el rigidizador R-AL, al alma.
+\item Cruces de techo: por G5 a la cara lateral de la TS. Cruz vertical: por G4 a la cara inferior de la TS y al ala.
+\end{itemize}
+
+\section{Verificaciones}
+\subsection{Cordón de la cartela G8 contra el ala del riel (gobierna)}\label{sec:g8}
+Dos filetes de $L=186{,}3\mm$, uno a cada lado de la chapa. Método de línea: área $A=2aL=1\,186\mm^2$, módulo en el plano $S=2aL^2/6=36{,}8\cdot10^3\mm^3$. El momento sobre el centro del cordón es $\mathbf M_C=\mathbf M_O+(\mathbf O-\mathbf C)\times\mathbf F$, con O el nudo de RISA (eje del riel) y C el centro del cordón ($118\mm$ a lo largo y $60\mm$ abajo).
+
+Estado más exigente: \text{DER40, LC~31, N35}, Pratt M390, caso II ($\nu=1{,}33$). Fuerzas sobre la cartela: $F_\parallel=-71{,}8\kN$ (a lo largo del riel), $F_\perp=68{,}2\kN$ (empuja hacia el ala), $M_C=-3{,}78\kNm$.
+\begin{gather*}
+\sigma=-\frac{F_\perp}{A}-\frac{|M_C|}{S}-\frac{|M_u|}{t\,a\,L}=-57{,}5-102{,}6-14{,}3=-174{,}4\MPa\ \text{(compresión)},\qquad
+\tau=61{,}7\MPa\\
+\textbf{ISO 5049-1, §6.1:}\quad \bar\sigma=\frac{\sigma_a}{\sigma_{w,adm}}\,\frac{\sigma}{\nu}=\frac{180}{145}\cdot\frac{-174{,}4}{1{,}33}=-162{,}8\MPa\\
+\sigma_{wcp}=\sqrt{\bar\sigma^2+2(\tau/\nu)^2}=175{,}5\MPa\le\sigma_a=180\MPa\Rightarrow\resultado{98\,\%}\ \cumple\\
+\textbf{CIRSOC 301, J.2.4:}\quad f=\sqrt{\sigma^2+\tau^2}=185{,}0\MPa\\ \phi F_{nw}=0{,}60\cdot0{,}6\cdot480=172{,}8\MPa\ \Rightarrow\ \resultado{107\,\%}\ \nocumple
+\end{gather*}
+($\sigma_{w,adm}$: tabla 10, filete, compresión transversal, Fe 360 caso II; $\sigma_a$: tabla 6.) El momento de la excentricidad duplica la tensión normal.
+
+\textbf{Lectura.} Con el filete supuesto de 4,5~mm verifica por ISO 5049-1 (la norma que rige) y no por CIRSOC (107\,\%). El cordón necesario por CIRSOC es $h\ge4{,}82\mm$: con $h=5\mm$ el uso baja a \usowarn{96} y con $h=6\mm$ a 80\,\%. Además el cálculo es del lado seguro: no cuenta el cordón vertical de G8 contra la columna (I-B3). \textbf{Hace falta saber el filete real de G8 contra el ala} (S-B1).
+
+\textbf{Metal base de G8 contra el ala.} La misma fuerza por unidad de largo, sobre la chapa de 6,35: $\sigma=-174{,}8$, $\tau=61{,}8\MPa$; $\sqrt{(\sigma/0{,}9F_y)^2+(\tau/0{,}9\cdot0{,}6F_y)^2}=\resultado{96\,\%}$ \cumple. No depende del filete.
+
+\subsection{Cartela G8: Whitmore y bloque de corte}
+Ancho de Whitmore desde las líneas de soldadura del tubo ranurado ($w=80-6{,}35=73{,}65\mm$), con $30^\circ$ (criterio aprobado el 9 dic): $b_W=w+2L\tan30^\circ=73{,}65+2\cdot80\cdot0{,}577=166{,}0\mm$.
+\begin{gather*}
+\text{Tracción (J.4.1):}\ \phi R_n=0{,}9F_yb_Wt=223{,}0\kN;\quad N=85{,}6\kN\ (\text{IZC40, LC~11, N39})\Rightarrow\resultado{38\,\%}\\
+\text{Compresión (J.4.4 y E.3):}\ \lambda_c=\frac{KL}{r\pi}\sqrt{F_y/E}=\frac{1{,}2\cdot77}{1{,}833\,\pi}\sqrt{235/200\,000}=0{,}550,\ \\ F_{cr}=0{,}658^{\lambda_c^2}F_y=207{,}1\MPa, \phi_cP_n=0{,}85F_{cr}b_Wt=185{,}5\kN;\quad N=99{,}7\kN\ (\text{DER27,5, LC~8, N35})\Rightarrow\resultado{54\,\%}\\
+\text{Bloque de corte (J.4.3):}\ A_{gv}=2\cdot80\cdot6{,}35,\ A_{nt}=73{,}65\cdot6{,}35\\ \phi R_n=0{,}75\min(0{,}6F_uA_{nv},0{,}6F_yA_{gv})+F_uA_{nt}=237{,}2\kN\Rightarrow\resultado{36\,\%}
+\end{gather*}
+
+\subsection{Ala y alma del riel bajo las cargas concentradas}
+Las cargas están a más de $d=120\mm$ del extremo del riel (es continuo). G8 tiene 6,35~mm de ancho sobre el ala, menos que $0{,}15b_f=18\mm$: no corresponde la flexión local del ala (J.10.1); sí bajo la columna y bajo G4.
+\begin{gather*}
+\text{J.10.2:}\ R_n=(5k+N)F_{yw}t_w:\ \ N=50\ (\text{columna})\to252{,}0\kN;\ \ N=186\ (\text{G8})\to460{,}3\kN;\\ N=422\to821{,}3\kN;\ \ N=0\ (\text{rueda})\to175{,}7\kN\\
+\text{J.10.3:}\ \phi R_n=0{,}75\cdot0{,}08\,t_w^2\left[1+3\frac{N}{d}\left(\frac{t_w}{t_f}\right)^{1,5}\right]\sqrt{\frac{EF_{yw}t_f}{t_w}}:\\ 354{,}5\ (N=50);\ 704{,}5\ (N=186);\ 226{,}1\kN\ (N=0)\\
+\text{J.10.1:}\ \phi R_n=0{,}9\cdot0{,}625\,t_f^2F_{yf}=159{,}9\kN\\
+\text{J.10.5:}\ \phi R_n=0{,}9\cdot\frac{2{,}4\,t_w^3\sqrt{EF_{yw}}}{h}=549{,}6\kN\ (h=d_w=74\mm)
+\end{gather*}
+Máximo: rueda del carro sobre el nudo, $71{,}3\kN$ (\text{DER40, LC~55, N380}): 41\,\% por fluencia del alma. El rigidizador R-AL, a un lado del alma en el eje del nudo, no se cuenta.
+
+\subsection{Columna 50×50 sobre el ala del riel (CIRSOC 302, tabla 9.4.14)}
+Campo de validez (tabla 9.4.13, nudo T): $H_b/B_b=1$; $d_w/t_w=11{,}4\le1{,}5\sqrt{E/F_{yo}}=43{,}8$; $d_w=74\le400\mm$; $B_o/t_f=10{,}9\le1{,}1\sqrt{E/F_{yi}}=32{,}1$; $B_b/t_b=10{,}4\le32{,}1$. Válido.
+\begin{gather*}
+b_w=\frac{H_b}{\sin\theta}+5(t_f+r)=5+5\cdot2{,}3=16{,}5\,\mathrm{cm}\le2t_b+10(t_f+r)=23{,}96\\
+P_{dn}=\frac{F_{yo}t_wb_w}{\sin\theta}(10)^{-1}=235\cdot0{,}65\cdot16{,}5\cdot0{,}1=252{,}0\kN\ \text{(9.4.49)}\\
+b_{eff}=t_w+2r+7\frac{F_{yo}}{F_{yi}}t_f=0{,}65+2{,}4+7{,}7=10{,}75\to B_b=5\,\mathrm{cm}\\
+P_{dn}=1{,}9F_{y1}t_{b1}b_{eff}(10)^{-1}=107{,}2\kN\ \text{(9.4.50)}\\
+|P_u|=23{,}8\kN\ (\text{DER27,5, LC~30, N35})\Rightarrow\resultado{22\,\%}\ \cumple
+\end{gather*}
+
+\subsection{Transversal TS contra la chapa R-ALA L500 y el rigidizador R-AL}
+La TS apoya de punta en la chapa L500, que está entre las puntas de las alas; detrás de su eje está R-AL. Se verifica la chapa al corte en el contorno del tubo con la fuerza por unidad de largo del contorno (axil y los dos momentos), y R-AL tomando todo el axil (del lado seguro).
+\begin{gather*}
+q=\frac{N}{4b}+\frac{M_v+M_h}{S_w},\ S_w=b^2+\frac{b^2}{3}=8\,533\mm^2\\
+q=243{,}1\,\mathrm{N/mm}\ (\text{CEN40, LC~18, N369});\quad \frac{q/t}{0{,}9\cdot0{,}6F_y}=\resultado{30\,\%}\\
+\text{R-AL (J.4.4, }K=0{,}65\text{, }L=54{,}8\mm\text{): }\phi_cP_n=117{,}0\kN;\ N=45{,}0\kN\Rightarrow\resultado{38\,\%}\\
+\text{cordón R-AL–alma: ISO }44\,\%,\ \text{CIRSOC }44\,\%
+\end{gather*}
+
+\subsection{Cartelas G5 y G4 sobre la transversal (CIRSOC 302, 8.2.2)}
+Chapa longitudinal sobre una cara del tubo 80×80×6,35: $R_n=\dfrac{F_yt^2}{1-t_1/B}\left[\dfrac{2N}{B}+4\sqrt{1-t_1/B}\right]k_p(10)^{-1}$, $\phi=0{,}95$; $k_p=1$ con la TS traccionada y $k_p=1-0{,}3f/F_y-0{,}3(f/F_y)^2$ con la TS comprimida ($f$ con axil y flexión de la TS en cada estado).
+\begin{gather*}
+\text{G5 (}N=90\text{): }\phi R_n=59{,}5\kN\,k_p;\quad P_u=37{,}4\kN\ (\text{RCD40, LC~8, N41})\Rightarrow\resultado{63\,\%}\\
+\text{G4 (}N=56\text{, solo bajo el tubo): }\phi R_n=51{,}2\kN\,k_p;\ \ P_u=12{,}7\kN\Rightarrow\resultado{25\,\%}
+\end{gather*}
+G5 también está soldada a la chapa L500 y G4 al ala: no se cuenta (del lado seguro). Whitmore de G5 y G4 con la cruz: 36\,\% y 15\,\%.
+
+\subsection{Cordones de extremo de barra (memoria de nudos soldados Rev.~6)}\label{sec:rev6}
+Verificados con V19 por ISO 5049-1 y CIRSOC 301 (máximo de las dos) en el nudo superior: saliente 50×50 de la cinta 68\,\%, cruces 50×50 52\,\%, Pratt 80×80 47\,\%, transversal 34\,\%, columna 50×50 25\,\%. Todos \cumple.
+
+\section{Fatiga}\label{sec:fat}
+Se toma de la memoria de fatiga Rev.~7 (ISO 5049-1 §7, V19, geometría del STEP, todos los detalles del nudo B). Se revisó que cada detalle de esa tabla corresponde a una pieza del nudo B en el STEP vigente. Dos criterios de clase:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Adoptado en la Rev.~7:} la barrida del carro ($5{,}2\times10^5$ ciclos) en clase B y la entrada a la pila ($1{,}3\times10^7$) en clase C.
+\item \textbf{Todo en clase C}: es lo que recomienda el hilo de fatiga de barras; no está decidido.
+\end{itemize}
+\begin{table}[H]\centering\small\begin{tabularx}{\linewidth}{@{}Xlrr@{}}\toprule Detalle del nudo B & ISO tabla 18 & Todo en clase C & Adoptado Rev.~7\\\midrule
+Riel HEB en el extremo de G8 & 442 K4 & \usobad{113} & 85\,\%\\
+Riel HEB en el extremo de R-ALA L500 & 441 K4 & \usowarn{99} & 76\,\%\\
+Cartela G8 en el extremo de la Pratt & 442 K4 & \usowarn{95} & 63\,\%\\
+Pratt 80×80 ranurada sobre G8 & 443 K4 & 85\,\% & 57\,\%\\
+Riel HEB bajo la columna 50×50 & 347 K3 & 65\,\% & 51\,\%\\
+Columna 50×50 contra el riel & 348 K3 & 71\,\% & 51\,\%\\
+Cartela G4 en el extremo de la cruz vertical & 442 K4 & 65\,\% & 50\,\%\\
+Cruz vertical ranurada sobre G4 & 443 K4 & 59\,\% & 45\,\%\\
+Riel HEB en el rigidizador R-AL & 333 K3 & 59\,\% & 44\,\%\\
+Cartela G5 en el extremo de la cruz de techo & 442 K4 & 52\,\% & 40\,\%\\
+Transversal 80×80 en G5 y G4 & 442 K4 & 46\,\% & 34\,\%\\
+Columna 50×50 en G8 y G4 & 442 K4 & 39\,\% & 26\,\%\\
+Transversal 80×80 contra R-ALA L500 & 348 K3 & 31\,\% & 23\,\%\\
+\bottomrule\end{tabularx}\caption{Fatiga del nudo B (Rev.~7). Con todo en clase C, el riel en el extremo de G8 no verifica (113\,\%).}\end{table}
+\textbf{Lectura.} Si se adopta la clase C para todo, el riel en el extremo de G8 pasa a 113\,\% y la L500 queda en 99\,\%. La G8 ya está cortada y no se puede modificar (Rev.~7, §6). Esta memoria no lo resuelve: depende de la decisión de clase del hilo de fatiga de barras.
+
+\section{Resumen de resultados}
+\begin{table}[H]\centering\scriptsize\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}p{3.3cm}rl@{}}\toprule Verificación & Norma & Estado más exigente & Uso & \\\midrule
+Cordón cartela G8–ala del riel (filete $h=4{,}5$\supu{S-B1}) & ISO 5049-1 §6.1, tabla 10 & \text{DER40, LC~31, N35} & \usowarn{98} & \cumple\\
+Ídem, LRFD & CIRSOC 301 J.2.4 & \text{DER40, LC~31, N35} & \usobad{107} & \nocumple\\
+Cartela G8, sección contra el ala & CIRSOC 301 J.4.1, J.4.2 & \text{DER40, LC~31, N35} & \usowarn{96} & \cumple\\
+Cartela G8, Whitmore a compresión & CIRSOC 301 J.4.4, E.3 & \text{DER27,5, LC~8, N35} & 54\,\% & \cumple\\
+Cartela G8, Whitmore a tracción & CIRSOC 301 J.4.1 & \text{IZC40, LC~11, N39} & 38\,\% & \cumple\\
+Cartela G8, bloque de corte & CIRSOC 301 J.4.3 & \text{IZC40, LC~11, N39} & 36\,\% & \cumple\\
+Alma del riel bajo G8, fluencia local & CIRSOC 301 J.10.2 & \text{DER27,5, LC~8, N35} & 15\,\% & \cumple\\
+Alma del riel bajo G8, pandeo localizado & CIRSOC 301 J.10.3 & \text{DER27,5, LC~8, N35} & 10\,\% & \cumple\\
+Alma del riel bajo G8 + columna + G8 & CIRSOC 301 J.10.2 & \text{DER27,5, LC~8, N35} & 8\,\% & \cumple\\
+Columna 50×50 sobre el ala: plastificación del alma & CIRSOC 302 exp. 9.4.49 & \text{DER27,5, LC~30, N35} & 9\,\% & \cumple\\
+Columna 50×50 sobre el ala: desigual distribución & CIRSOC 302 exp. 9.4.50 & \text{DER27,5, LC~30, N35} & 22\,\% & \cumple\\
+Ala del riel bajo la columna (tracción) & CIRSOC 301 J.10.1 & \text{DER40, LC~55, N35} & 6\,\% & \cumple\\
+Alma del riel bajo la rueda del carro, fluencia & CIRSOC 301 J.10.2 & \text{DER40, LC~55, N380} & 41\,\% & \cumple\\
+Alma del riel bajo la rueda, pandeo localizado & CIRSOC 301 J.10.3 & \text{DER40, LC~55, N380} & 32\,\% & \cumple\\
+Alma: rueda arriba y columna abajo & CIRSOC 301 J.10.5 & \text{DER27,5, LC~30, N35} & 4\,\% & \cumple\\
+Chapa R-ALA L500 en el contorno de la transversal & CIRSOC 301 J.4.2 & \text{CEN40, LC~18, N369} & 30\,\% & \cumple\\
+Rigidizador R-AL detrás de la transversal & CIRSOC 301 J.4.4 & \text{RCD40, LC~13, N25} & 38\,\% & \cumple\\
+Cordón R-AL–alma (filete $h=4{,}5$\supu{S-B1}) & ISO 5049-1 §6.1, tabla 10 & \text{RCD40, LC~13, N25} & 44\,\% & \cumple\\
+Ídem, LRFD & CIRSOC 301 J.2.4 & \text{RCD40, LC~13, N25} & 44\,\% & \cumple\\
+Cara lateral de la transversal bajo G5 & CIRSOC 302 8.2.2 & \text{RCD40, LC~8, N41} & 63\,\% & \cumple\\
+Cartela G5, Whitmore (cruz de techo) & CIRSOC 301 J.4.1, J.4.4 & \text{RCD40, LC~8, N41} & 36\,\% & \cumple\\
+Cara inferior de la transversal bajo G4 & CIRSOC 302 8.2.2 & \text{IZC40, LC~54, N357} & 25\,\% & \cumple\\
+Ala del riel bajo G4 (tracción) & CIRSOC 301 J.10.1 & \text{DER40, LC~54, N40} & 5\,\% & \cumple\\
+Cartela G4, Whitmore (cruz vertical) & CIRSOC 301 J.4.1, J.4.4 & \text{IZC40, LC~54, N357} & 15\,\% & \cumple\\
+\bottomrule\end{tabularx}\caption{Máximo de cada verificación en los 16 nudos B, 14 corridas y LC 8–68. Posición: CEN centrado, DER derecha, DEC derecha–centro, IZQ, IZC, RCI rueda der.–centro izq., RCD rueda izq.–centro der.; 27,5 o 40 = contrapeso.}\end{table}
+\textbf{Recomendación.} Confirmar el filete de las cartelas G8 contra el ala del riel. Si es de 5~mm o más, el nudo B verifica entero a resistencia. Si es de 4,5~mm, verifica por ISO 5049-1 (97\,\%, la que rige) pero no por CIRSOC (107\,\%): conviene recargar el cordón a 6~mm en los 32 lados de G8 sobre el riel. La fatiga queda atada a la decisión de clase.
+
+\section{Registro de supuestos}\label{sec:sup}
+\begin{table}[H]\centering\scriptsize\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}X>{\raggedright\arraybackslash}p{2.6cm}l@{}}\toprule ID & Dato & Valor & Fuente o justificación & Impacto & Estado\\\midrule
+S-B1 & Filete de la cartela G8 contra el ala del riel y del rigidizador R-AL & $h=4{,}5\mm$ & No está en el STEP ni en el plano; la Rev.~7 lo deja ``a confirmar''. Se toma el menor del criterio del 01/12/2026 & Con 4,5 mm el cordón G8 no verifica por CIRSOC (107\,\%); con 5 mm sí & a verificar\\
+S-B2 & Resistencia a tracción de las chapas F-24 & $F_u=370\MPa$ & Valor de la plantilla del departamento (\texttt{calc.py}); la tabla de IRAM-IAS U 500-503 no se leyó en esta sesión & Solo el bloque de corte de G8 (36\,\%) & a verificar\\
+S-B3 & Solapes de los tubos ranurados y anchos de Whitmore de G5 y G4 & Pratt 80; techo 64 (111); vertical 33 (88) mm & Relevados en el STEP del 01/12 (fatiga Rev.~7, tabla de cartelas); el STEP vigente es el del 7 dic & Whitmore de G8, G5 y G4 & a verificar\\
+S-12 & Electrodo E70 & $F_{EXX}=480\MPa$ & Nudos soldados Rev.~6 & Todos los cordones & a verificar\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Verificación antes de emitir}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Datos cotejados con el STEP del 7 dic (riel, chapas, tubos, ángulo y eje de la Pratt) y con el modelo RISA V19.
+\item Cláusulas leídas en esta sesión: ISO 5049-1 §6.1 y tablas 6 y 10; CIRSOC 301 J.2.4, tabla J.2.5, J.4.1 a J.4.4, J.10.1 a J.10.3, J.10.5, E.3; CIRSOC 302 8.2.2, 9.4.4, tablas 9.4.13 y 9.4.14 (cotejadas con la imagen de la página).
+\item Aritmética por código (\texttt{verif\_B.py}, \texttt{calc.py}); equilibrio de fuerzas de cada nudo controlado.
+\item Orden de magnitud: el cordón G8 lleva una Pratt de unos 100~kN con 55~mm de excentricidad, coherente con un uso cercano a 1 para 4,5~mm de filete.
+\item Revisión independiente: \conf.
+\end{itemize}
+
+\section{Pendientes}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Filete real de G8 contra el ala del riel (S-B1).
+\item Decisión de clase de fatiga (hilo de fatiga de barras).
+\item Interpretaciones I-B1 a I-B5.
+\item Control con IDEA StatiCa del nudo B con cargas V19 (Excel de cargas de este hilo).
+\end{itemize}
+
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \texttt{cargas\_nudo.py}: acción de cada barra sobre el nudo y control de equilibrio.
+\item \texttt{verif\_B.py}: todas las verificaciones en los 16 nudos, 14 corridas y LC 8–68; escribe \texttt{resultados.json}.
+\item \texttt{calc.py}: arma esta memoria.
+\item Datos: \texttt{../inventario/} (STEP y modelo RISA) y \texttt{datos-risa/V19/}.
+\end{itemize}
+\end{document}
