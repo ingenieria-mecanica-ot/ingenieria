@@ -348,7 +348,7 @@
 <rect x="-2.8" y="-4.4" width="33.6" height="52.8" mask="url(#mask-114)" transform="matrix(0.119936, 0, 0, 0.119936, 0.719616, -5.277187)"/>
 </g>
 <g id="glyph-4-19">
-<rect x="-3.4" y="-4.5" width="40.8" height="54" mask="url(#mask-115)" transform="matrix(0.119936, 0, 0, 0.119936, 0.359808, -5.277187)"/>
+<rect x="-3.5" y="-4.6" width="42" height="55.2" mask="url(#mask-115)" transform="matrix(0.119936, 0, 0, 0.119936, 0.479744, -5.397123)"/>
 </g>
 <g id="glyph-4-20">
 <rect x="-1.9" y="-6.7" width="22.8" height="80.4" mask="url(#mask-116)" transform="matrix(0.119936, 0, 0, 0.119936, 0.479744, -5.996804)"/>
@@ -37387,7 +37387,7 @@
 <mask id="mask-114">
 <use xlink:href="#source-4924"/>
 </mask>
-<image id="source-4932" x="0" y="0" width="34" height="45" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAtCAAAAADueubLAAAAAmJLR0QA/4ePzL8AAACxSURBVDiNxZTbDsMgDENtxP//cvZE5+CEVtOm8VKSHBk3XIhtxJrQJrmuRfbAqtIBSkxFIgPCzA7YVQ8EMcyiWR+NCDJyJtqFMuIdE0UeVN7NZ7FvH3m5GzOblehadzYAEAsaRtjxYF6IuQqaXTuvsSNFZ6L/aaFHnVaZr3Q3BPntNj5BOgf/8NK2o1Ip7xPAZ16aDV4iGPDT2HtRRq8oLWPxnssjP6oFxPQpoLsHXtMviK0nVsAye2gAAAAASUVORK5CYII="/>
+<image id="source-4932" x="0" y="0" width="35" height="46" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAuCAAAAACHLP9bAAAAAmJLR0QA/4ePzL8AAACTSURBVDiN1ZRRCoAwDEOT4v2vPD8E3dqsZTAU8yXyaLK1HYEGgEjEi0mpm0lkFbCRYR2HdR3WXqzzECVDADi671795VuNwOTRxxaaLDMWl5ldbcX4YRE2YZ4iE0cuP/U8j5evo4bbFOIkvZgxeiaXMzdptbw7sw3Zt4PBKrTwzTfhYeZvwzd5/sPEnsbN7f80jeAEaksWVRO3eEQAAAAASUVORK5CYII="/>
 <mask id="mask-115">
 <use xlink:href="#source-4932"/>
 </mask>
