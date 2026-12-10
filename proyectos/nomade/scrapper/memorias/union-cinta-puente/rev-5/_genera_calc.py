@@ -1,0 +1,81 @@
+"""Genera rev-5/calc.py a partir de rev-4/calc.py con los cambios de la Rev. 5 (se conserva para trazabilidad).
+Cambios: geometría de los STEP UCP Fijo/Móvil del 10/12 20:59; contacto UPN–chapa desde el calce; retroceso de F_t por el
+bulón (brazo h_b = 50); W7 del fijo = 6; asiento del fijo 94; brazo de M_y de los bulones del fijo = h_b; rótulos de e_v;
+solo las dos opciones finales (A: fijo ½″, C: deslizante 6,35); bloque de control Shigley (9.ª ed.)."""
+from pathlib import Path
+H = Path(__file__).resolve().parent
+s = (H.parent / 'rev-4' / 'calc.py').read_text(encoding='utf-8')
+
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:80])
+    s = s.replace(a, b)
+
+rep('"""Unión cinta–puente, Rev. 4 (9 dic 2026, EN CURSO, a verificar)',
+    '"""Unión cinta–puente, Rev. 5 (10 dic 2026, a verificar). Generado por _genera_calc.py desde rev-4/calc.py.\n'
+    'Rev. 5: geometría de los STEP UCP Fijo y Móvil del 10/12 20:59 (asiento 94 × 200, chapa vertical 80 × 200, calce 20 × 180\n'
+    'a 15 de la cara interior de la chapa, bulones a 50 sobre el asiento); retroceso de F_t por el bulón; control Shigley.\n\n'
+    'Historia (Rev. 4, 9 dic 2026)')
+rep("HERE = Path(__file__).parent", "HERE = Path(__file__).parent\nDAT = HERE.parent / 'rev-4'          # datos de RISA y curvas: los de la Rev. 4, sin copiar")
+for f in ("open(HERE / 'curvas_iso5049_t20_t21.json')", "gzip.open(HERE / f'postes_v2{_S}.json.gz', 'rt')",
+          "gzip.open(HERE / f'iface_v2{_S}.json.gz', 'rt')", "open(HERE / 'ts_global_v2.json')", "open(HERE / f'postes_v2{_S}_nudos.json')"):
+    rep(f, f.replace('HERE /', 'DAT /'))
+rep("e_c = (5 + Hch)/2                                   # resultante del contacto repartido sobre el asiento (criterio de la Rev. 3)",
+    "TC = 6.35                                           # calce (STEP 10/12): la UPN apoya 6,35 sobre el asiento\n"
+    "e_c = (TC + Hch)/2                                  # resultante del contacto repartido UPN–chapa, de la cara del calce al borde superior (S-U11)\n"
+    "h_b = 50.0                                          # eje de los bulones sobre el asiento (STEP 10/12: 1,5 d bajo el borde superior)")
+a = s.index("OPC = {'A'"); b = s.index("C = []\ndef add(")
+s = s[:a] + """OPC = {'A': dict(t=12.7, b_as=94.0, w_in=5, w_out=6, e_v=31.35,   # fijo: ½″; asiento 94 (STEP); W7 = 6 (ceja 9,8: el 8 se come la arista)
+            txt='½″, asiento 94'),                                      # e_v = 30,85 (plano medio de la chapa) + 0,5 (centro del calce)
+       'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=28.2,     # deslizante: 6,35 del tubo 120; e_v = 27,675 + 0,5 (S-U14)
+            txt='6,35 del tubo 120')}
+
+""" + s[b:]
+rep("Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v", "Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v")
+rep("f'T = |M_y|/200·60 + q·60·36 = {d[\"Tw\"]/1e3:.1f} kN·mm", "f'T = |M_y|/200·60 + q·60·{e_v:.1f} = {d[\"Tw\"]/1e3:.1f} kN·mm")
+rep("f'σ = 6·q·36·(73,65 − 36)/73,65/t² = {d[\"s9e\"]:.1f} MPa'", "f'σ = 6·q·{e_v:.1f}·(73,65 − {e_v:.1f})/73,65/t² = {d[\"s9e\"]:.1f} MPa'")
+rep("f'σ = 6·q·36/t² = {d[\"s9f\"]:.1f} MPa', d['s9f']/s_lim, W(w, d) + '. m ≤ q·36: cota.'",
+    "f'σ = 6·q·{e_v:.1f}/t² = {d[\"s9f\"]:.1f} MPa', d['s9f']/s_lim, W(w, d) + f'. m ≤ q·{e_v:.1f}: cota.'")
+rep("Nb = abs(v[2])/2 + abs(v[4])/40.0/2", "Nb = abs(v[2])/2 + abs(v[4])/h_b/2")
+rep("f'N = |V_z|/2 + |M_y|/(2·40) = {N15/1e3:.1f} kN;", "f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN;")
+rep("Nb = abs(v5[2])*1e3/2 + abs(v5[4])*1e6/40.0/2", "Nb = abs(v5[2])*1e3/2 + abs(v5[4])*1e6/h_b/2")
+# fatiga de la chapa vertical: el retroceso de F_t lo toma el bulón (brazo h_b), el empuje el contacto (brazo e_c)
+a = s.index("def ft_rango(g):"); b = s.index("# ------------------------------------------------------------------ opción L")
+s = s[:a] + '''def ft_series(g):
+    """F_t de cada poste en los LC del caso I (N, ×ν), en el orden de las corridas y LC."""
+    for p in IF[next(iter(IF))]:
+        if (p in FIX) != (g == 'fijo'): continue
+        yield p, np.array([IF[r][p][str(lc)][2] for r in IF for lc in GR['I']])*1e3
+def rango(sig):
+    hi = sig[np.argmax(abs(sig))]; lo = sig.min() if hi > 0 else sig.max()
+    return hi, lo, lo/hi
+FAT = {}
+for o, P in OPC.items():
+    t = P['t']; S_ch = Lch*t**2/6; lev = t + P['w_in']/3 + P['w_out']/3; aI = 0.707*P['w_in']
+    for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
+        sfx = ('' if g == 'fijo' else 'b') + o
+        for fid, tit, det, k_s in (('F5', f'Filete {P["w_in"]} chapa vertical–asiento', 'K4', 1/(Lch*lev*aI)),
+                                   ('F6', 'Chapa vertical: pie de los filetes (metal base)', 'K4', 1/S_ch),
+                                   ('F10', 'Asiento: pie de los filetes de la chapa vertical', 'K3', 1/S_ch)):
+            best = (0,)
+            for p, F in ft_series(g):
+                for s_emp in (1, -1):          # sentido de empuje desconocido: se toman los dos y se informa el peor
+                    sig = np.where(F*s_emp >= 0, F*e_c, F*h_b)*k_s*srv
+                    hi, lo, k = rango(sig)
+                    u = abs(hi)/sD(det, k, True)
+                    if u > best[0]: best = (u, hi, lo, k, p, s_emp, abs(F).max())
+            u, hi, lo, k, p, s_emp, Fm = best
+            FAT[fid + sfx] = dict(hi=hi, lo=lo, k=k, p=p, Fm=Fm)
+            add(fid + sfx, 'Fatiga', f'{tit} ({nm}, {P["txt"]})', f'ISO 5049-1 §7, t.18 ({"452" if det == "K4" else "331"}, {det}), t.21',
+                f'σ_max = {hi:.1f}; σ_min = {lo:.1f} MPa; κ = {k:.2f}; σ_D = {sD(det, k):.1f}', u,
+                f'{p}: F_t de RISA V2 caso I ÷ 1,5 (máx. {Fm/1e3:.2f} kN ×ν). Empuje con brazo e_c = {e_c:.1f} (contacto); '
+                f'retroceso con brazo h_b = {h_b:.0f} (bulón).', 'fatiga', opc=o)
+
+''' + s[b:]
+# fuera las opciones que ya no se usan (L de la esquina del tubo)
+a = s.index("# ------------------------------------------------------------------ opción L"); b = s.index("json.dump(dict(checks=C")
+s = s[:a] + open(H / '_shigley_block.py', encoding='utf-8').read() + '\n' + s[b:]
+rep("open(HERE / f'checks_v2{_S}.json', 'w', encoding='utf-8')", "open(HERE / f'checks_v5{_S}.json', 'w', encoding='utf-8')")
+rep("json.dump(dict(checks=C, ", "json.dump(dict(checks=C, SH=SH, FAT=FAT, geo=dict(e_c=e_c, h_b=h_b, Lch=Lch, Hch=Hch, TC=TC), ")
+(H / 'calc.py').write_text(s, encoding='utf-8')
+print('OK calc.py', len(s))

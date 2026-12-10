@@ -167,12 +167,15 @@ La lista se actualiza cuando se suma una herramienta. El stack específico de ca
 
 No se emite ninguna memoria ni cálculo sin: cada dato cotejado con su fuente · cada cláusula leída y aplicada como está escrita · unidades controladas · aritmética recalculada por código · orden de magnitud controlado · revisión independiente en entregables críticos (alguien o un agente que no participó) · registro de supuestos actualizado. Lo que no pudo verificarse se declara; nunca se presenta como verificado.
 
+15.1. **Criterio de cierre (Fede, 10 dic 2026, permanente).** Nada se da por cerrado si no está verificado al 100 %: procedimiento, cálculo, supuestos y resultados, todos cubiertos y documentados. Si un dato no se puede obtener, la incógnita la define el responsable con un supuesto que él acepta; nunca se cierra por criterio propio ni "porque sí". Lo que tenga algo abierto se informa como abierto, con la lista de lo que falta.
+
 Al cierre de cada tarea se informan las skills y herramientas usadas, las que correspondían y no se usaron, y las no disponibles.
 
 ## 16. Registro de cambios
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 10 dic 2026 | §15.1: criterio de cierre; nada se cierra sin procedimiento, cálculo, supuestos y resultados verificados al 100 %; las incógnitas las define el responsable. |
 | 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |
 | 2.0 (agregado) | 9 dic 2026 | §6.8: esfuerzos solo del modelo estructural del proyecto; sin modelos paralelos propios. |
 | 2.0 | 8 dic 2026 | Reglas de departamento, no de una persona ni de un proyecto: salen las listas de normas técnicas y los criterios de diseño (pasan a cada subproyecto); se agregan los niveles proyecto, subproyecto y persona; `DESCARTES.md` y handoff maestro; MATLAB en el software. |
