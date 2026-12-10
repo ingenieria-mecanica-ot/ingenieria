@@ -102,5 +102,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Material deslizante (UHMW/PTFE) bajo la UPN | Fede, 10 dic: no se puede implementar. Con μ = 0,25 de ISO 5049-1 §3.2.5 (caso II) el fijo verifica igual |
 | Todos los apoyos de la cinta deslizantes | La cinta queda sin restricción longitudinal (solo el rozamiento) y RISA no lo modela |
 | D-61: sin rozamiento cinta–puente | Reemplazada por D-70 (10 dic): el rozamiento ISO §3.2.5 se corrió en RISA y cambia el filete del fijo (D-69) |
-| 10 dic | Cinta–puente | Chapa vertical del deslizante de 6,35 (D-72, D-75), con bulón a 45 o chapa de 220 | El retroceso de F_t entra por un solo bulón y su arandela-placa de 80: uso 1,13–1,48 en fatiga (K4). Se pasa a ½″ (D-77). El bisel en K (K3) queda sin recalcular. |
-| 10 dic | Cinta–puente | Todos los apoyos cinta–puente fijos (pretensar los deslizantes) | RISA V19_V2_Fijo: la flecha baja 4 mm, pero cada poste toma M_z 6,68 kN·m y el larguero de la cinta llega a 3,29 (code check). |
+| Chapa vertical del deslizante de 6,35 (D-72, D-75), con bulón a 45 o chapa de 220 (10 dic) | El retroceso de F_t entra por un solo bulón y su arandela-placa de 80: uso 1,13–1,48 en fatiga (K4). Se pasa a ½″ (D-77). El bisel en K (K3) queda sin recalcular. |
+| Todos los apoyos cinta–puente fijos, pretensando los deslizantes (10 dic) | RISA V19_V2_Fijo: la flecha baja 4 mm, pero cada poste toma M_z 6,68 kN·m y el larguero de la cinta llega a 3,29 (code check). |
