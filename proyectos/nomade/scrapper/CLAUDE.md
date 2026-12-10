@@ -34,7 +34,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
 - Soldaduras: calidad K3 en todo; solo inspección visual.
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
-- Esquemas 2D (normas §8.4, D-74): tipo plano en LaTeX con `shigley-tikz.sty` (vista y corte acotados, cotas desde bordes de pieza, estilo Shigley). Soldaduras **siempre con símbolo ISO 2553** (sistema A: cateto z, lado de la flecha / lado opuesto, todo alrededor), nunca filetes dibujados. Rótulos con el texto del lado opuesto a la flecha: ninguna línea cruza un texto. Antes de diseñar una unión soldada, ubicar las chapas según cómo se suelda: todo filete en un rincón real y accesible.
+- Esquemas 2D (normas §8.4, D-74): tipo plano en LaTeX con `shigley-tikz.sty` (vista y corte acotados, cotas desde bordes de pieza, estilo Shigley). Soldaduras dibujadas en su rincón real y **siempre acotadas con símbolo ISO 2553** (sistema A: cateto z, lado de la flecha / lado opuesto, todo alrededor). Rótulos con el texto del lado opuesto a la flecha: ninguna línea cruza un texto. Antes de diseñar una unión soldada, ubicar las chapas según cómo se suelda: todo filete en un rincón real y accesible.
 
 ## Fuentes de datos
 - Cargas (D-67, 9 dic): **corridas RISA V19_V2, contrapeso 35 kN** (Drive `10.03-Scrapper\RISA\Reportes\V19_V2`): sin diagonales en los postes de la cinta, postes y perfiles del carro corregidos. Son las finales para todas las verificaciones. Antes: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
