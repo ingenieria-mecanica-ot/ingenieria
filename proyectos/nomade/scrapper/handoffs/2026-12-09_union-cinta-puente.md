@@ -45,3 +45,10 @@ D-60 a D-64 y S-U01 a S-U07 se tomaron altos para no chocar con la rama de fatig
 - IDEA StatiCa: licencia vencida (prueba de 14 días); Fede pidió extensión. El modelo del fijo sigue pendiente.
 - Falta: fatiga de la torsión del voladizo del fijo; memoria Rev. 4 en LaTeX; revisión independiente; curva W de la t.21.
 - **Revisión independiente (agente revisor-independiente, 10 dic) incorporada:** flexión local de la pata horizontal en los voladizos (S9f, cota m = q·36), interacción σ–τ (S9g), peso en 180 de calce (S-U04), filete asiento–poste en 3 lados para la L (S10L: bajo la esquina redondeada no entra el filete). **Conclusión final de la sesión: 20 deslizantes con una L de 6,35 del tubo (máx. 0,95, cota); 2 fijos con asiento 100×200 y chapa vertical de ½″ (máx. 0,85)**; las 2 L anidadas no alcanzan en el fijo (1,09 y S10L 1,04). Pendiente del revisor: S15 con posible ν doble (conservador), mínimo de filete t. J.2.4 para la opción de 2 chapas, ancho y cotas reales de la L en el CAD.
+
+
+## Addendum 10 dic, madrugada: memoria Rev. 4 (borrador)
+- `memorias/union-cinta-puente/rev-4/build.py` arma la memoria (18 págs.) desde `calc.py` / `checks_v2.json`. PDF también en archivos del proyecto `nomade/cinta-puente/`.
+- Revisión independiente de la memoria (10/12) incorporada: S6/S7 con uso ISO sin φ y CIRSOC con φ; S15 reemplazado por el grupo de 2 bulones del fijo con V_y, M_z, M_y y V_z del extremo del poste (est. 5), contra μ(F − N) de ISO §6.3.1–6.3.2 (leídos): 0,45; S13b deslizantes con M_z (en V2 M_z = 0 arriba); levantamiento solo LC 8–68 (69–93 son vuelco); aplastamiento con 6,35; F12L/F12bL fatiga del filete de 3 lados (0,84 fijo, 0,39 deslizante); filete interior ½″ 4 → 5 (CIRSOC t.J.2.4); S9g con el ν de sus LC; S-U13 (K3 en la esquina de la L); S-033 en la lista.
+- Lectura de ISO §6.3.2: la prohibición de tracción adicional aplica a la precarga de 0,8 R_p0,2 (×1,14); con 0,7 R_p0,2 la tracción se admite reduciendo T. Queda como interpretación a confirmar.
+- Bloqueos para emitir: D-61 (rozamiento del fijo) y la decisión de Fede sobre L en deslizantes / ½″ en fijos (cambia D-62 y D-18; si aprueba → D-68 y D-62/D-18 a DESCARTES).
