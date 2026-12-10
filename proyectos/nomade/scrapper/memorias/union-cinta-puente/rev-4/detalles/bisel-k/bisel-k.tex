@@ -1,0 +1,44 @@
+% Bisel en K (ISO 5049-1 t.18 caso 352, K3) contra doble filete (caso 452, K4): chapa vertical 6,35 del deslizante sobre el asiento 6,35.
+% Geometría de la preparación ESQUEMÁTICA (SUPUESTO S-U16): bisel 45°, talón 2, separación 0; a definir con el soldador (WPS).
+\documentclass[border=4mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{shigley-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.32cm,y=0.32cm]
+% ---------------- HOY
+\begin{scope}
+\node[font=\bfseries\small,anchor=west] at (-16,24) {HOY: doble filete z5 (t.18 caso 452, K4)};
+\draw[chapa corte] (-14,-6.35) rectangle (14,0);                % asiento 6,35
+\draw[chapa corte] (-3.175,0) rectangle (3.175,20);             % chapa vertical 6,35
+\fill[soldadura] (-3.175,0)--(-8.175,0)--(-3.175,5)--cycle;
+\fill[soldadura] (3.175,0)--(8.175,0)--(3.175,5)--cycle;
+\sgcota{-3.175,20}{3.175,20}{0.45}{6,35}
+\sgcota{14,-6.35}{14,0}{-0.5}{6,35}
+\sgcota{3.175,0}{8.175,0}{-2.5}{5}
+\draw[sg/fina,-{Stealth[length=3pt]}] (10,9)--(6,1.6); \node[rotulo,anchor=west] at (10,9) {pie del filete: muesca K4};
+\node[rotulo pieza] at (-9,14) {chapa vertical};
+\node[rotulo pieza] at (-9,-3.2) {asiento};
+\end{scope}
+% ---------------- PROPUESTA
+\begin{scope}[xshift=13cm]
+\node[font=\bfseries\small,anchor=west,text=sgFuerza] at (-16,24) {PROPUESTA: bisel en K (t.18 caso 352, K3)};
+\draw[chapa corte] (-14,-6.35) rectangle (14,0);
+% chapa con los dos biseles de 45° y talón de 2 centrado
+\draw[chapa corte] (-1,0)--(1,0)--(3.175,2.175)--(3.175,20)--(-3.175,20)--(-3.175,2.175)--cycle;
+% soldadura: llena cada bisel hasta la cara de la chapa + refuerzo de filete 3
+\fill[soldadura] (1,0)--(3.175,2.175)--(3.175,5.175)--(6.175,0)--cycle;
+\fill[soldadura] (-1,0)--(-3.175,2.175)--(-3.175,5.175)--(-6.175,0)--cycle;
+\draw[sg/oculta] (-3.175,0)--(-3.175,2.175) (3.175,0)--(3.175,2.175);
+\sgcota{-1,-0.0}{1,0}{-2.5}{talón 2}
+\sgcota{-3.175,20}{3.175,20}{0.45}{6,35}
+\sgcota{3.175,0}{3.175,2.175}{-1.6}{2,2}
+\draw (3.175,7)--(3.175,7) ; \node[rotulo,anchor=west] at (4.6,3.6) {45°};
+\sgcota{3.175,0}{6.175,0}{-2.5}{3}
+\draw[sg/fina,-{Stealth[length=3pt]}] (10,9)--(4.2,4.6); \node[rotulo,anchor=west] at (10,9) {refuerzo de filete z3};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-10,7)--(-2.2,1.2); \node[rotulo,anchor=east] at (-10,7) {bisel 45° a amoladora (lleno de soldadura)};
+\node[rotulo pieza] at (-9,14) {chapa vertical};
+\node[rotulo pieza] at (-9,-3.2) {asiento};
+\end{scope}
+\node[font=\footnotesize,align=left,anchor=north west,text width=24cm] at (-16,-11) {Corte transversal al pie de la chapa vertical del deslizante, escala 4:1 aprox. Geometría de la preparación \textbf{esquemática (SUPUESTO S-U16)}: bisel 45° en las dos caras, talón 2, separación 0, raíz de cada lado repasada; la define el soldador. Con el talón de 2 la penetración no es completa: la t.18 dice "double bevel continuous weld" sin pedir penetración completa (a confirmar). La ISO 2553 (símbolo) no está en la biblioteca.};
+\end{tikzpicture}
+\end{document}
