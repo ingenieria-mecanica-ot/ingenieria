@@ -8,7 +8,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Los
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | 17 nov 2026 |
 | Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | 7 dic 2026 |
 | Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | 7 dic 2026 |
-| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | 9–10 dic 2026 · Rev. 24, versión 1796928727-d2f6 (estado actual 10 dic) (fuente: marca de la rama del hilo de marca + sección Rev. 22 con los esfuerzos de los postes de RISA) |
+| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | 9–10 dic 2026 · Rev. 24, versión 1796930519-bb4c (estado actual 10 dic) (fuente: marca de la rama del hilo de marca + sección Rev. 22 con los esfuerzos de los postes de RISA) |
 | Vía del puente: apoyo con el espacio real (compartido) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | 3 dic 2026 |
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | 5 dic 2026 |
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | 18 nov 2026 |

@@ -49,17 +49,17 @@ html = f"""
 <tr><td>Poste</td><td colspan="2">Tubo 80×80×6,35, 197 sobre el TS, sin diagonal 50×50</td><td>Tubo 80×80</td></tr>
 <tr><td>Cartelas (G10)</td><td colspan="2">2 × triángulo 65 × 65 × 6,35, filete 5 doble</td><td>Tubo 120×120</td></tr>
 <tr><td>Cubrejuntas</td><td colspan="2">2 × 50 × 150 × 6,35 (60 sobre el TS, 90 sobre el poste), filete 5</td><td>Tubo 120×120</td></tr>
-<tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>100 × 200 × ½″</b> (CAD de hoy)</td><td>Desliz.: tubo 120×120 · fijo: chapa ½″</td></tr>
+<tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>100 × 200 × ½″</b> (CAD de hoy) + calce</td><td>Desliz.: tubo 120×120 · fijo: chapa ½″</td></tr>
 <tr><td>Chapa vertical</td><td>80 × 200 × 6,35, filetes 5 + 5</td><td><b>80 × 200 × ½″</b>, filetes 8 afuera + 5 adentro</td><td>Desliz.: tubo 120×120 · fijo: chapa ½″</td></tr>
-<tr><td>Calce (nuevo)</td><td>20 × 180 × 6,35 bajo el ala de la UPN, a 1 mm del filete de la chapa vertical, soldado al asiento: levanta la UPN 6,35 (libra el filete 5) y apoya el peso cerca de la chapa</td><td>No lleva</td><td>Tubo 120×120</td></tr>
+<tr><td>Calce (nuevo)</td><td>20 × 180 × 6,35 bajo el ala de la UPN, a 1 mm del filete de la chapa vertical, soldado al asiento: levanta la UPN 6,35 (libra el filete 5) y apoya el peso cerca de la chapa</td><td>Igual, a 1 mm del filete 5 de la chapa ½″ (D-73)</td><td>Tubo 120×120</td></tr>
 <tr><td>Filete asiento–poste</td><td>5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>6, en todo el perímetro, esquinas incluidas (D-69)</td><td>—</td></tr>
 <tr><td>Bulón</td><td><b>1</b> M20 10.9 centrado, sin pretensar, en colisa + arandela-placa 8 mm (D-71)</td><td>2 M20 10.9 a ±60, pretensados, caras sin pintura</td><td>Comercial · arandela: chapa 8 (mínimo de norma)</td></tr>
 </table></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px">
  <div class="card rec"><div class="hd"><b>Deslizante · 2 chapas del tubo + calce</b>{pill(gD['U'])}</div><div id="v25a" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gD['id']} · {gD['titulo']}.</p></div>
- <div class="card rec"><div class="hd"><b>Fijo · asiento y chapa vertical de ½″</b>{pill(gF['U'])}</div><div id="v25b" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gF['id']} · {gF['titulo']}.</p></div>
+ <div class="card rec"><div class="hd"><b>Fijo · chapas de ½″ + calce</b>{pill(gF['U'])}</div><div id="v25b" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gF['id']} · {gF['titulo']}.</p></div>
 </div>
-<p class="small">Esquema con las medidas del STEP UCP del 9/12 (asiento del deslizante 94). Gris: poste. Verde: cartelas y cubrejuntas. Naranja: asiento y chapa vertical (6,35 en el deslizante, ½″ en el fijo). Verde oscuro: calce de 6,35 bajo el ala de la UPN (solo deslizantes). Azul: alma de la cinta. Arrastrá para rotar.</p>
+<p class="small">Esquema con las medidas del STEP UCP del 9/12 (asiento del deslizante 94). Gris: poste. Verde: cartelas y cubrejuntas. Naranja: asiento y chapa vertical (6,35 en el deslizante, ½″ en el fijo). Verde oscuro: calce de 6,35 bajo el ala de la UPN (en todos, D-73). Azul: alma de la cinta. Arrastrá para rotar.</p>
 
 <h3>Verificaciones del diseño (V19_V2 y V19_Roz)</h3>
 <p>Cargas en la interfaz (×ν): fijo F<sub>v</sub> {kN(D['Fv']['fijo'])}, F<sub>t</sub> {kN(D['Ft']['fijo'])}, H {kN(D['Hf'])} kN; deslizantes F<sub>v</sub> {kN(D['Fv']['desl'])}, F<sub>t</sub> {kN(D['Ft']['desl'])} kN, levantamiento {kN(D['Fup'])} kN. ISO 5049-1 rige (×ν contra R<sub>p</sub>; fatiga clase C, caso I ÷ 1,5); CIRSOC 301-2018 de control con φ; FS limpio = ν / uso ISO (D-66).</p>
@@ -75,6 +75,7 @@ html = f"""
 <tr><td>Material deslizante (UHMW / PTFE)</td><td>No se puede implementar (Fede, 10/12). Además no hace falta: con μ = 0,25 de la ISO el fijo verifica</td><td class="n">—</td></tr>
 <tr><td>Todos los apoyos deslizantes</td><td>La cinta queda sin restricción longitudinal (solo el rozamiento la sostendría) y RISA no lo modela</td><td class="n">—</td></tr>
 <tr><td>Fijos en el centro (CAD del 9/12)</td><td>RISA no lo modela y carga la unión central</td><td class="n">—</td></tr>
+<tr><td>Fijo con chapas simples de 6,35 y calce</td><td>Flexión del voladizo del asiento y fatiga del pie de la chapa vertical (Fede 10/12 preguntó)</td><td class="n">{pill(1.22)}</td></tr>
 <tr><td>Fijo con chapas dobles de 6,35</td><td>Verifica, pero soldar dos chapas superpuestas es más trabajo que cortar una de ½″ (Fede, 10/12, D-72)</td><td class="n">{pill(CM['S9gC']['U'])}</td></tr>
 <tr><td>1 bulón en los fijos</td><td>Sin par para tomar M<sub>z</sub> (RISA da momento en el fijo); en los deslizantes sí alcanza 1 (D-71)</td><td class="n">—</td></tr>
 <tr><td>Placas más cortas (180)</td><td>La fatiga del pie del filete de la chapa vertical del deslizante (F6bC) sube de 0,90 a 1,00</td><td class="n">—</td></tr>
@@ -106,10 +107,10 @@ html = f"""
   box(-40,40,40,237.3,-40,-40+tp,g);box(-40,40,40,237.3,40-tp,40,g);box(-40,-40+tp,40,237.3,-40,40,g);box(40-tp,40,40,237.3,-40,40,g);
   box(-3.2,3.2,40,105,40,105,gr);box(-3.2,3.2,40,105,-105,-40,gr);       // cartelas
   box(40,46.4,-20,130,-25,25,gr);box(-46.4,-40,-20,130,-25,25,gr);       // cubrejuntas
-  var t=L?6.35:12.7, za=L?-47:-60, zb=L?47:40, zc=L?37.2:40, hc=L?6.35:0;
+  var t=L?6.35:12.7, za=L?-47:-60, zb=L?47:40, zc=L?37.2:40, hc=6.35;
   box(-100,100,237.3,237.3+t,za,zb,o);
   box(-100,100,237.3+t,237.3+t+80,zc-t,zc,o);
-  if(L) box(-90,90,237.3+t,237.3+t+6.35,zc-t-5-1-20,zc-t-5-1,0x2f6b45);
+  box(-90,90,237.3+t,237.3+t+6.35,zc-t-5-1-20,zc-t-5-1,0x2f6b45);
   box(-110,110,237.3+t+hc,237.3+t+80,zc-t-7,zc-t,bl,.55);
   var a=0.9,b=0.4,R=620;function place(){{cam.position.set(R*Math.sin(a)*Math.cos(b),150+R*Math.sin(b),R*Math.cos(a)*Math.cos(b));cam.lookAt(0,170,0);r.render(sc,cam);}}place();
   var d=null;el.addEventListener('pointerdown',function(e){{d=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId);}});

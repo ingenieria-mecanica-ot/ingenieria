@@ -134,7 +134,7 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47
             asiento_txt='asiento 94×200×6,35\\\\(tubo 120×120×6,35)', chapa_txt='chapa vertical 80×200×6,35\\\\(tubo 120); W7/W8: filete 5',
             w_poste_txt='W6: filete 5, caras planas\\\\(4 × 54,6)', bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-40, 60), chapa_x=(-40, -27.3), w_in=5, w_out=8, w_poste=6,
-            calce=None, arandela=False, bulones_x=[-60, 60], colisa=None,
+            calce=(-21.3, -1.3), arandela=False, bulones_x=[-60, 60], colisa=None,   # D-73: calce también en los fijos (la UPN chocaba con el filete 5)
             asiento_txt='asiento 100×200×½″ (D-72)', chapa_txt='chapa vertical 80×200×½″\\\\W7: filete 8 (exterior); W8: filete 5',
             w_poste_txt='W6: filete 6 en TODO el perímetro\\\\esquinas incluidas, sin cortar (D-69)', bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
@@ -144,7 +144,7 @@ Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×6,35 & F-24 & cara del tubo 120×120\\
-Chapa vertical & 80×200×6,35, 1 colisa horizontal 22×50 centrada a 40 del asiento & F-24 & cara del tubo 120×120\\
+Chapa vertical & 80×200×6,35, 1 colisa horizontal 22×50 centrada a 46,35 del asiento & F-24 & cara del tubo 120×120\\
 Calce & 20×180×6,35, a 1 del filete 5 de la chapa & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
@@ -153,7 +153,8 @@ Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 100×200×12,7 (½″) & F-24 & chapa láser\\
-Chapa vertical & 80×200×12,7 (½″), 2 agujeros Ø22 a ±60 y 40 del asiento & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″), 2 agujeros Ø22 a ±60 y 46,35 del asiento & F-24 & chapa láser\\
+Calce & 20×180×6,35, a 1 del filete 5 de la chapa (D-73) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
@@ -161,7 +162,7 @@ W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especia
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7/W8 & Chapa vertical – asiento & deslizantes 5 + 5; fijos 8 + 5 & 200 & \\
-W9 & Calce – asiento (deslizantes) & 5 & lado exterior 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
+W9 & Calce – asiento (todos) & 5 & lado exterior 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
 }
 
 def pagina(T, tab):
