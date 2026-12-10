@@ -1,0 +1,198 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}
+\usepackage{shigley-tikz}
+\definecolor{laurus}{HTML}{0A6836}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: detalles (esquema, no es plano)}
+\rhead{\small 10 dic 2026 · borrador · A VERIFICAR}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\begin{document}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste), altura del bulón a 40 del asiento (STEP UCP). Geometría del STEP UCP del 9 dic y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, asiento 94). Cotas en mm desde bordes de pieza. Los planos de taller van en las hojas Laurus de SolidWorks (D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
+\section*{Apoyo deslizante (20)}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[perfil] (-4.59,-2.16) rectangle (4.59,0.00);
+\draw[sg/oculta] (-4.59,-1.99)--(4.59,-1.99) (-4.59,-0.17)--(4.59,-0.17);
+\node[rotulo pieza] at (3.24,-1.08) {TS 80×80×6,35};
+\draw[chapa vista] (-0.68,-1.62) rectangle (0.68,2.43);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.33);
+\draw[sg/fina] (-0.68,-1.62) rectangle (0.68,2.43);
+\filldraw[chapa vista] (1.08,0.00)--(2.83,0.00)--(1.08,1.75)--cycle;
+\filldraw[soldadura] (1.08,1.75)--(1.22,1.75)--(1.08,1.89)--cycle;
+\filldraw[soldadura] (2.83,0.00)--(2.97,0.00)--(2.83,0.14)--cycle;
+\filldraw[chapa vista] (-1.08,0.00)--(-2.83,0.00)--(-1.08,1.75)--cycle;
+\filldraw[soldadura] (-1.08,1.75)--(-1.22,1.75)--(-1.08,1.89)--cycle;
+\filldraw[soldadura] (-2.83,0.00)--(-2.97,0.00)--(-2.83,0.14)--cycle;
+\draw[chapa corte] (-1.27,5.33) rectangle (1.27,5.50);
+\draw[chapa corte inv] (-1.27,5.50) rectangle (-1.10,7.66);
+\filldraw[soldadura] (-1.10,5.50)--(-0.96,5.50)--(-1.10,5.63)--cycle;
+\filldraw[soldadura] (-1.27,5.63)--(-1.27,5.33)--(-1.40,5.41)--cycle;
+\filldraw[soldadura] (-1.08,5.33)--(-1.22,5.33)--(-1.08,5.19)--cycle;
+\filldraw[soldadura] (1.08,5.33)--(1.22,5.33)--(1.08,5.19)--cycle;
+\draw[chapa corte fina] (-0.94,5.50) rectangle (-0.40,5.67);
+\draw[sg/oculta] (-1.10,5.67)--(0.52,5.67)--(0.52,5.94)--(-0.91,5.94)--(-0.91,9.18)--(0.52,9.18)--(0.52,9.45)--(-1.10,9.45)--cycle;
+\node[rotulo pieza] at (-0.07,7.56) {UPN 140};
+\node[rotulo,text=black!60] at (-0.07,7.18) {(cinta)};
+\draw[arandela] (-1.48,5.90) rectangle (-1.27,7.25);
+\draw[hex] (-1.84,6.17) rectangle (-1.48,6.98);
+\draw[bulon] (-1.48,6.31) rectangle (-0.31,6.85);
+\draw[hex] (-0.91,6.17) rectangle (-0.48,6.98);
+\draw[eje] (-2.02,6.58)--(-0.10,6.58);
+\draw[eje] (0.00,-2.48)--(0.00,8.06);
+\sgcota[pos=1,right=2pt]{-1.27,5.33}{1.27,5.33}{-0.35}{94}
+\sgcota[]{-1.08,0.00}{1.08,0.00}{-3.0001}{80}
+\sgcota[right]{1.27,5.33}{1.27,5.50}{-0.45}{6,35}
+\sgcota[]{-1.27,5.50}{-1.27,7.66}{1.9001}{80}
+\sgcota[]{-1.27,5.50}{-1.27,6.58}{0.9001}{40}
+\sgcota[]{-1.08,0.00}{-1.08,5.33}{2.4001}{197,3}
+\sgcota[]{-2.83,0.00}{-1.08,0.00}{0.4501}{65}
+\sgcota[]{-1.08,0.00}{-1.08,1.75}{0.5001}{65}
+\sgcota[]{1.08,5.50}{1.27,5.50}{0.10010000000000001}{7}
+\draw[sg/fina,-{Stealth[length=3pt]}] (2.48,4.38)--(1.13,5.41);\node[rotulo,anchor=west,align=left] at (2.48,4.38) {asiento 94×200×6,35\\(tubo 120×120×6,35)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-7.48,9.55)--(-1.22,7.39);\node[rotulo,anchor=west,align=left] at (-7.48,9.55) {chapa vertical 80×200×6,35\\(tubo 120); W7/W8: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (2.56,3.30)--(1.13,5.25);\node[rotulo,anchor=west,align=left] at (2.56,3.30) {W6: filete 5, caras planas\\(4 × 54,6)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (3.78,1.22)--(2.16,0.40);\node[rotulo,anchor=west,align=left] at (3.78,1.22) {cartela 65×65×6,35 (×2)\\W2/W3: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.32,-3.46)--(0.00,-1.08);\node[rotulo,anchor=west,align=left] at (-4.32,-3.46) {cubrejunta 50×150×6,35 (×2)\\60 sobre el TS, 90 sobre el poste; W4/W5: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (2.48,6.31)--(-0.67,5.58);\node[rotulo,anchor=west,align=left] at (2.48,6.31) {calce 20×180×6,35\\a 1 del filete 5; filete 5 al asiento};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-7.70,8.60)--(-1.65,6.96);\node[rotulo,anchor=west,align=left] at (-7.70,8.60) {1 M20 10.9 sin pretensar (D-71)\\arandela-placa 8 sobre la colisa};
+\node[font=\bfseries\small] at (0,10.26) {Corte transversal (mirando a lo largo de la cinta)};
+\end{scope}
+\begin{scope}[xshift=15.2cm]
+\draw[perfil corte] (-1.08,-2.16) rectangle (1.08,0.00);
+\draw[chapa vista] (-0.91,-1.99) rectangle (0.91,-0.17);
+\fill[white] (-0.91,-1.99) rectangle (0.91,-0.17); \draw[sg/visible] (-0.91,-1.99) rectangle (0.91,-0.17);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.33);
+\draw[chapa corte] (1.08,-1.62) rectangle (1.25,2.43);
+\draw[chapa corte] (-1.08,-1.62) rectangle (-1.25,2.43);
+\draw[sg/oculta] (-0.09,0.00) rectangle (0.09,1.75);
+\draw[chapa vista] (-2.70,5.33) rectangle (2.70,5.50);
+\draw[chapa vista] (-2.70,5.50) rectangle (2.70,7.66);
+\draw[sg/visible,fill=white] (-0.38,6.28)--(0.38,6.28) arc[start angle=-90,end angle=90,radius=0.30]--(-0.38,6.88) arc[start angle=90,end angle=270,radius=0.30]--cycle;
+\sgcentro{0.00,6.58}{0.49}
+\draw[chapa vista] (-2.43,5.50) rectangle (2.43,5.67);
+\sgcota[]{-2.43,5.67}{2.43,5.67}{0.35009999999999997}{180}
+\draw[eje] (0.00,-2.48)--(0.00,8.06);
+\sgcota[]{-2.70,7.66}{2.70,7.66}{0.5501}{200}
+\sgcota[]{-1.08,-2.16}{1.08,-2.16}{-0.5001}{80}
+\sgcota[]{1.25,-1.62}{1.25,0.00}{-0.6001}{60}
+\sgcota[]{1.25,0.00}{1.25,2.43}{-0.6001}{90}
+\sgcota[]{-0.68,6.58}{0.68,6.58}{0.75}{50}
+\sgcota[]{-2.70,6.58}{-0.68,6.58}{0.75}{75}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,8.74)--(-1.62,7.39);\node[rotulo,anchor=west,align=left] at (-5.13,8.74) {chapa vertical (de frente)\\colisa 22×50 centrada};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,3.78)--(-1.22,2.97);\node[rotulo,anchor=west,align=left] at (-5.13,3.78) {poste 80×80×6,35};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,1.62)--(-1.16,1.08);\node[rotulo,anchor=west,align=left] at (-5.13,1.62) {cubrejunta (de canto)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,-1.22)--(-0.81,-1.08);\node[rotulo,anchor=west,align=left] at (-5.13,-1.22) {TS 80×80×6,35 (corte)};
+\node[font=\bfseries\small] at (0,10.26) {Vista lateral (desde la UPN)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\clearpage
+{\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
+Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
+Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
+Asiento & 94×200×6,35 & F-24 & cara del tubo 120×120\\
+Chapa vertical & 80×200×6,35, 1 colisa horizontal 22×50 centrada a 40 del asiento & F-24 & cara del tubo 120×120\\
+Calce & 20×180×6,35, a 1 del filete 5 de la chapa & F-24 & tubo 120×120\\
+Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
+Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}}
+\clearpage
+\section*{Apoyo fijo (2, extremo H: M306/M308)}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[perfil] (-4.59,-2.16) rectangle (4.59,0.00);
+\draw[sg/oculta] (-4.59,-1.99)--(4.59,-1.99) (-4.59,-0.17)--(4.59,-0.17);
+\node[rotulo pieza] at (3.24,-1.08) {TS 80×80×6,35};
+\draw[chapa vista] (-0.68,-1.62) rectangle (0.68,2.43);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.33);
+\draw[sg/fina] (-0.68,-1.62) rectangle (0.68,2.43);
+\filldraw[chapa vista] (1.08,0.00)--(2.83,0.00)--(1.08,1.75)--cycle;
+\filldraw[soldadura] (1.08,1.75)--(1.22,1.75)--(1.08,1.89)--cycle;
+\filldraw[soldadura] (2.83,0.00)--(2.97,0.00)--(2.83,0.14)--cycle;
+\filldraw[chapa vista] (-1.08,0.00)--(-2.83,0.00)--(-1.08,1.75)--cycle;
+\filldraw[soldadura] (-1.08,1.75)--(-1.22,1.75)--(-1.08,1.89)--cycle;
+\filldraw[soldadura] (-2.83,0.00)--(-2.97,0.00)--(-2.83,0.14)--cycle;
+\draw[chapa corte] (-1.08,5.33) rectangle (1.62,5.67);
+\draw[chapa corte inv] (-1.08,5.67) rectangle (-0.74,7.83);
+\filldraw[soldadura] (-0.74,5.67)--(-0.60,5.67)--(-0.74,5.80)--cycle;
+\filldraw[soldadura] (-1.08,5.89)--(-1.08,5.33)--(-1.30,5.50)--cycle;
+\filldraw[soldadura] (-1.08,5.33)--(-1.24,5.33)--(-1.08,5.17)--cycle;
+\filldraw[soldadura] (1.08,5.33)--(1.24,5.33)--(1.08,5.17)--cycle;
+\draw[sg/oculta] (-0.74,5.67)--(0.88,5.67)--(0.88,5.94)--(-0.55,5.94)--(-0.55,9.18)--(0.88,9.18)--(0.88,9.45)--(-0.74,9.45)--cycle;
+\node[rotulo pieza] at (0.29,7.56) {UPN 140};
+\node[rotulo,text=black!60] at (0.29,7.18) {(cinta)};
+\draw[hex] (-1.43,6.34) rectangle (-1.08,7.16);
+\draw[bulon] (-1.08,6.48) rectangle (0.05,7.02);
+\draw[hex] (-0.55,6.34) rectangle (-0.12,7.16);
+\draw[eje] (-1.62,6.75)--(0.26,6.75);
+\draw[eje] (0.00,-2.48)--(0.00,8.23);
+\sgcota[pos=1,right=2pt]{-1.08,5.33}{1.62,5.33}{-0.35}{100}
+\sgcota[]{-1.08,0.00}{1.08,0.00}{-3.0001}{80}
+\sgcota[right]{1.62,5.33}{1.62,5.67}{-0.45}{12,7}
+\sgcota[]{-1.08,5.67}{-1.08,7.83}{1.9001}{80}
+\sgcota[]{-1.08,5.67}{-1.08,6.75}{0.9001}{40}
+\sgcota[]{-1.08,0.00}{-1.08,5.33}{2.4001}{197,3}
+\sgcota[]{-2.83,0.00}{-1.08,0.00}{0.4501}{65}
+\sgcota[]{-1.08,0.00}{-1.08,1.75}{0.5001}{65}
+\sgcota[]{1.08,5.67}{1.62,5.67}{0.10010000000000001}{20}
+\draw[sg/fina,-{Stealth[length=3pt]}] (2.83,4.38)--(1.48,5.50);\node[rotulo,anchor=west,align=left] at (2.83,4.38) {asiento 100×200×½″ (D-72)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-7.29,9.72)--(-1.03,7.56);\node[rotulo,anchor=west,align=left] at (-7.29,9.72) {chapa vertical 80×200×½″\\W7: filete 8 (exterior); W8: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (2.56,3.30)--(1.13,5.25);\node[rotulo,anchor=west,align=left] at (2.56,3.30) {W6: filete 6 en TODO el perímetro\\esquinas incluidas, sin cortar (D-69)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (3.78,1.22)--(2.16,0.40);\node[rotulo,anchor=west,align=left] at (3.78,1.22) {cartela 65×65×6,35 (×2)\\W2/W3: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.32,-3.46)--(0.00,-1.08);\node[rotulo,anchor=west,align=left] at (-4.32,-3.46) {cubrejunta 50×150×6,35 (×2)\\60 sobre el TS, 90 sobre el poste; W4/W5: filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-7.29,8.78)--(-1.24,7.13);\node[rotulo,anchor=west,align=left] at (-7.29,8.78) {2 M20 10.9 pretensados a 0,7\,$R_{p0,2}$ (D-71)\\agujeros Ø22; caras sin pintura};
+\node[font=\bfseries\small] at (0,10.26) {Corte transversal (mirando a lo largo de la cinta)};
+\end{scope}
+\begin{scope}[xshift=15.2cm]
+\draw[perfil corte] (-1.08,-2.16) rectangle (1.08,0.00);
+\draw[chapa vista] (-0.91,-1.99) rectangle (0.91,-0.17);
+\fill[white] (-0.91,-1.99) rectangle (0.91,-0.17); \draw[sg/visible] (-0.91,-1.99) rectangle (0.91,-0.17);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.33);
+\draw[chapa corte] (1.08,-1.62) rectangle (1.25,2.43);
+\draw[chapa corte] (-1.08,-1.62) rectangle (-1.25,2.43);
+\draw[sg/oculta] (-0.09,0.00) rectangle (0.09,1.75);
+\draw[chapa vista] (-2.70,5.33) rectangle (2.70,5.67);
+\draw[chapa vista] (-2.70,5.67) rectangle (2.70,7.83);
+\draw[sg/visible,fill=white] (-1.62,6.75) circle (0.30);
+\sgcentro{-1.62,6.75}{0.49}
+\draw[sg/visible,fill=white] (1.62,6.75) circle (0.30);
+\sgcentro{1.62,6.75}{0.49}
+\draw[eje] (0.00,-2.48)--(0.00,8.23);
+\sgcota[]{-2.70,7.83}{2.70,7.83}{0.5501}{200}
+\sgcota[]{-1.08,-2.16}{1.08,-2.16}{-0.5001}{80}
+\sgcota[]{1.25,-1.62}{1.25,0.00}{-0.6001}{60}
+\sgcota[]{1.25,0.00}{1.25,2.43}{-0.6001}{90}
+\sgcota[]{-1.62,6.75}{1.62,6.75}{0.75}{120}
+\sgcota[]{-2.70,6.75}{-1.62,6.75}{0.75}{40}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,8.91)--(-1.62,7.56);\node[rotulo,anchor=west,align=left] at (-5.13,8.91) {chapa vertical (de frente)\\2 agujeros Ø22};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,3.78)--(-1.22,2.97);\node[rotulo,anchor=west,align=left] at (-5.13,3.78) {poste 80×80×6,35};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,1.62)--(-1.16,1.08);\node[rotulo,anchor=west,align=left] at (-5.13,1.62) {cubrejunta (de canto)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.13,-1.22)--(-0.81,-1.08);\node[rotulo,anchor=west,align=left] at (-5.13,-1.22) {TS 80×80×6,35 (corte)};
+\node[font=\bfseries\small] at (0,10.26) {Vista lateral (desde la UPN)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\clearpage
+{\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
+Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
+Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
+Asiento & 100×200×12,7 (½″) & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″), 2 agujeros Ø22 a ±60 y 40 del asiento & F-24 & chapa láser\\
+Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}}
+\clearpage
+\section*{Tabla de soldaduras (los dos tipos)}
+{\small \begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete [mm] & Largo & Nota\\\midrule
+W1 & Poste – cara superior del TS & 6 & perímetro & \\
+W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
+W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
+W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
+W7/W8 & Chapa vertical – asiento & deslizantes 5 + 5; fijos 8 + 5 & 200 & \\
+W9 & Calce – asiento (deslizantes) & 5 & lado exterior 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}}
+
+\medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos.}
+\end{document}

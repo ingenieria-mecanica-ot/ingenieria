@@ -101,3 +101,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | UPN de la cinta apoyada directo sobre el asiento (sin calce) | El talón choca con el filete 5 de la chapa vertical y el peso queda lejos de la chapa: se usa un calce de 6,35 del tubo (opción C, 10 dic) |
 | Material deslizante (UHMW/PTFE) bajo la UPN | Fede, 10 dic: no se puede implementar. Con μ = 0,25 de ISO 5049-1 §3.2.5 (caso II) el fijo verifica igual |
 | Todos los apoyos de la cinta deslizantes | La cinta queda sin restricción longitudinal (solo el rozamiento) y RISA no lo modela |
+| D-61: sin rozamiento cinta–puente | Reemplazada por D-70 (10 dic): el rozamiento ISO §3.2.5 se corrió en RISA y cambia el filete del fijo (D-69) |

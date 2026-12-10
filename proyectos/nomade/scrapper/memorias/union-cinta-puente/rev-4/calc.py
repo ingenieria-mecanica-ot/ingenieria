@@ -84,10 +84,7 @@ OPC = {'A': dict(t=12.7, b_as=100.0, w_in=5, w_out=8,   # filete interior 4 -> 5
        # UPN 6,35 por encima del filete y lleva el peso cerca de la chapa (e_v = 3,2 + 5 + 1 + 10 = 19, SUPUESTO S-U14);
        # en el fijo la chapa vertical y el asiento son dobles (2 × 6,35 del tubo, soldadas en los bordes: cada una la mitad).
        'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=19.0, nch={'fijo': 2, 'desl': 1}, nas={'fijo': 2, 'desl': 1},
-                 txt='6,35 del tubo + calce junto a la chapa'),
-       # D (Fede 10/12): solución final del FIJO = asiento 100 y chapa vertical de ½″ cortadas a láser (una sola chapa, no dos
-       # de 6,35 soldadas), filetes 8 + 5, con el mismo calce que C: e_v = 12,7/2 + 5 + 1 + 10 = 22,35. Los deslizantes siguen en C.
-       'D': dict(t=12.7, b_as=100.0, w_in=5, w_out=8, e_v=22.35, txt='½″ láser + calce (fijo)')}
+                 txt='6,35 del tubo + calce junto a la chapa')}
 
 C = []
 def add(id_, grupo, titulo, ref, eq, U, nota='', tipo='estática', Uc=None, lc=None, opc=None, nu_=None):
