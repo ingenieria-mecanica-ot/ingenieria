@@ -176,18 +176,39 @@ for o, P in OPC.items():
     t = P['t']; S_ch = Lch*t**2/6
     for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
         sfx = ('' if g == 'fijo' else 'b') + o
-        # asiento: voladizo de 60 fuera del poste, carga de la cinta repartida en los 200
-        (F, w) = Fv[g]; q = F/Lch; Ma = q*l_vol**2/2; Sa = P['b_as']*t**2/6
-        add('S9' + sfx, f'Asiento {P["txt"]}', f'Asiento ({nm}): voladizo de 60 fuera del poste', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
-            f'q = {q:.1f} N/mm; M = q·60²/2 = {Ma:.0f} N·mm; σ = M/(b t²/6) = {Ma/Sa:.1f} MPa (b = {P["b_as"]:.0f}, t = {t})',
-            Ma/Sa/s_lim, f'F_v de RISA V2 ({donde(w)}). Sin contar la chapa vertical (cota).', lc=w[2], opc=o,
-            Uc=Ma/(phi_b*1.5*fy*Sa))
-        # L asiento + chapa: torsión de cada ala fuera del poste (momento del poste en el nivel del asiento)
-        M9, v9, w9 = gov(g, '45', lambda v: max(abs(v[4]), abs(v[5])))
-        Tw = M9/Lch*l_vol; J = (P['b_as'] + Hch)*t**3/3; tL = Tw*t/J
-        add('S9c' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa vertical ({nm}): torsión fuera del poste', 'ISO 5049-1 §5.3',
-            f'M = {M9/1e6:.3f} kN·m (×ν); T = M/200·60 = {Tw/1e3:.1f} kN·mm; τ = T t/J = {tL:.1f} ≤ {t_lim:.1f}',
-            tL/t_lim, f'RISA V2 ({donde(w9)}). Sección abierta en L (Saint-Venant).', lc=w9[3], opc=o)
+        # Asiento + chapa vertical = sección en L de 200 de largo sobre el poste (soldada en A y B; de una pieza en la L del tubo).
+        # Rev. 4 corrige la Rev. 3: el momento LONGITUDINAL del poste (M_z) no tuerce los voladizos: la L lo lleva como viga
+        # (S9d) y lo baja al poste por el filete (S10). La torsión de cada voladizo viene del momento TRANSVERSAL (M_y) y del
+        # peso de la cinta, que apoya excéntrico respecto de la esquina de la L (e_v = 36: SUPUESTO S-U12, ala de la UPN 140
+        # de 60 apoyada del lado de adentro de la cara de contacto).
+        b_h, h_v = P['b_as'], Hch
+        A1, A2 = b_h*t, (h_v - t)*t
+        yc = (A1*t/2 + A2*(t + (h_v - t)/2))/(A1 + A2)
+        I_L = b_h*t**3/12 + A1*(yc - t/2)**2 + t*(h_v - t)**3/12 + A2*(t + (h_v - t)/2 - yc)**2
+        S_L = I_L/(h_v - yc)                                  # fibra más alejada: borde superior de la pata vertical
+        (F, w) = Fv[g]; q = F/Lch; Ma = q*l_vol**2/2
+        add('S9' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): voladizo de 60 a flexión vertical', 'ISO 5049-1 §5.3',
+            f'q = {q:.1f} N/mm; M = q·60²/2 = {Ma:.0f} N·mm; I_L = {I_L:.0f} mm⁴; σ = M/S_L = {Ma/S_L:.1f} MPa',
+            Ma/S_L/s_lim, f'F_v de RISA V2 ({donde(w)}). Sección en L (asiento {b_h:.0f} × {t} + pata de {h_v:.0f}).', lc=w[2], opc=o)
+        e_v = 36.0
+        My9, v9, w9 = gov(g, '45', lambda v: abs(v[4]))
+        J = (b_h + h_v)*t**3/3
+        Tw = My9/Lch*l_vol + q*l_vol*e_v; tL = Tw*t/J
+        add('S9c' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): torsión de cada voladizo', 'ISO 5049-1 §5.3',
+            f'M_y = {My9/1e6:.3f} kN·m (×ν); T = M_y/200·60 + q·60·{e_v:.0f} = {Tw/1e3:.1f} kN·mm; τ = T t/J = {tL:.1f} ≤ {t_lim:.1f}',
+            tL/t_lim, f'M_y de RISA V2 ({donde(w9)}) y el peso q de S9 (suma de los dos: cota). Saint-Venant, sección abierta.',
+            lc=w9[3], opc=o)
+        # asiento sobre el poste: faja transversal entre las dos paredes (luz 73,65 entre planos medios), carga de la cinta
+        # como línea a e_v = 36 de la pared exterior (S-U12); simplemente apoyada (cota)
+        Ls = bp - tp; Me = q*e_v*(Ls - e_v)/Ls; sE = 6*Me/t**2
+        add('S9e' + sfx, f'Asiento {P["txt"]}', f'Asiento ({nm}): faja transversal entre las paredes del poste', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
+            f'm = q·36·(73,65 − 36)/73,65 = {Me:.0f} N·mm/mm; σ = 6m/t² = {sE:.1f} MPa', sE/s_lim,
+            f'q de S9 ({donde(w)}). Simplemente apoyada en las paredes: cota.', lc=w[2], opc=o, Uc=Me/(phi_b*1.5*fy*t**2/6))
+        Mz9, vz, wz = gov(g, '45', lambda v: abs(v[5]))
+        sLz = Mz9/2/S_L
+        add('S9d' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): momento longitudinal del poste', 'ISO 5049-1 §5.3',
+            f'M_z = {Mz9/1e6:.3f} kN·m (×ν); σ = (M_z/2)/S_L = {sLz:.1f} MPa', sLz/s_lim,
+            f'RISA V2 ({donde(wz)}). La L lo reparte a los dos lados del poste (mitad por lado: SUPUESTO S-U12).', lc=wz[3], opc=o)
         # chapa vertical: flexión por el empuje transversal
         (F, w) = Ft[g]; Mv = F*e_c
         add('S11' + sfx, f'Chapa vertical {P["txt"]}', f'Chapa vertical ({nm}): flexión', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',

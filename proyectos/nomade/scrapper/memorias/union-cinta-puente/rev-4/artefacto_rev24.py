@@ -18,8 +18,11 @@ def cell(u, nota=''): return f"<td class='n'>{pill(u)}{nota}</td>"
 # columnas: HOY ½″ (A), 2 chapas 6,35 soldadas (B), 1 L del tubo, 2 L anidadas. Asiento de las L = pata horizontal de 6,35:
 # 1 L = mismos valores que B (S9, S9c); 2 L = la mitad (dos chapas iguales que se reparten el momento y la torsión: cota lineal).
 def filas(sx):
-    return [('Asiento: voladizo de 60', U('S9'+sx+'A'), U('S9'+sx+'B'), U('S9'+sx+'B'), U('S9'+sx+'B')/2),
-            ('Asiento + pata: torsión fuera del poste', U('S9c'+sx+'A'), U('S9c'+sx+'B'), U('S9c'+sx+'B'), U('S9c'+sx+'B')/2),
+    h = lambda k: U(k)/2
+    return [('Asiento + pata (L): flexión vertical del voladizo', U('S9'+sx+'A'), U('S9'+sx+'B'), U('S9'+sx+'B'), h('S9'+sx+'B')),
+            ('L: torsión de cada voladizo (M_y + peso excéntrico)', U('S9c'+sx+'A'), U('S9c'+sx+'B'), U('S9c'+sx+'B'), h('S9c'+sx+'B')),
+            ('L: momento longitudinal del poste (M_z)', U('S9d'+sx+'A'), U('S9d'+sx+'B'), U('S9d'+sx+'B'), h('S9d'+sx+'B')),
+            ('Asiento: faja transversal sobre el poste', U('S9e'+sx+'A'), U('S9e'+sx+'B'), U('S9e'+sx+'B'), h('S9e'+sx+'B')),
             ('Chapa / pata vertical: flexión', U('S11'+sx+'A'), U('S11'+sx+'B'), U('S11'+sx+'L1'), U('S11'+sx+'L2')),
             ('Fatiga: chapa / pata vertical en la raíz', U('F6'+sx+'A'), U('F6'+sx+'B'), U('F6'+sx+'L1'), U('F6'+sx+'L2')),
             ('Filetes chapa–asiento (estática)', U('S12'+sx+'A'), U('S12'+sx+'B'), None, None),
@@ -34,11 +37,12 @@ comunes = [c for c in D['checks'] if c['opc'] is None]
 
 html = f"""
 <h2>0 · Rev. 24 (09/12, noche): RISA V19_V2 (35 kN, finales, D-67) · todo del tubo 120×120×6,35 · memoria Rev. 4 (en curso)</h2>
-<div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U09 (F<sub>EXX</sub> = 480 MPa: solo la columna CIRSOC de soldaduras), S-U10 (cara plana del tubo 120 del taller: diseñada con el radio máximo de norma 3t, 81,9 mm), S-U11 (contacto UPN–chapa repartido: resultante a 42,5 en las 2 chapas y a 40 en la L), la curva K3 de la t.21 como cota del metal base en la esquina de la L (Rev. 23) y los de la Rev. 22. Sin revisión independiente: todo queda <b>a verificar</b>.</div>
+<div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U09 (F<sub>EXX</sub> = 480 MPa: solo la columna CIRSOC de soldaduras), S-U10 (cara plana del tubo 120 del taller: diseñada con el radio máximo de norma 3t, 81,9 mm), S-U11 (contacto UPN–chapa repartido: resultante a 42,5 en las 2 chapas y a 40 en la L), S-U12 (peso de la cinta a 36 mm de la esquina de la L; M<sub>z</sub> mitad a cada lado del poste), la curva K3 de la t.21 como cota del metal base en la esquina de la L (Rev. 23) y los de la Rev. 22. Sin revisión independiente: todo queda <b>a verificar</b>.</div>
 <div class="box" style="border-left:4px solid var(--ok);margin-top:10px"><b>Resultado con las corridas finales (V19_V2).</b> La Rev. 23 usaba RISA V19; con V2 el empuje transversal baja (fijo {D['Ft']['fijo']/1e3:.2f} kN, deslizantes {D['Ft']['desl']/1e3:.2f} kN ×ν) y los resultados mejoran:
 <ul style="margin:6px 0 0 18px">
 <li><b>Deslizantes (20): una sola L de 6,35 de la esquina del tubo verifica en todos</b>, también en los 4 móviles del centro (máximo {f2(mx('b',3))}). Las 2 chapas de 6,35 soldadas también pasan, pero más justas ({f2(mx('b',2))}, fatiga en el pie del filete): la L es mejor porque no tiene soldadura en la raíz.</li>
-<li><b>Fijos (2): la pata vertical de 6,35 alcanza (una L: {f2(max(U('S11L1'),U('F6L1')))}), pero el asiento de 6,35 no</b>: torsión de los voladizos {f2(U('S9cB'))} con una L y {f2(U('S9cB')/2)} con dos. El fijo lleva {D['Fv']['fijo']/1e3:.1f} kN de peso (los deslizantes {D['Fv']['desl']/1e3:.1f}). <b>Recomendación hoy: los 2 fijos con asiento y chapa vertical de ½″</b> (todo ≤ {f2(mx('',1))}). Si se quieren del tubo, falta calcular las cartelas bajo los voladizos (Rev. 23, en estudio).</li>
+<li><b>Fijos (2): dos L anidadas del tubo verifican</b> (máximo {f2(mx('',4))}). Una sola L queda en {f2(mx('',3))} (torsión de los voladizos y faja del asiento): no la recomiendo. Corrección respecto de la Rev. 23: el momento del poste fijo que gobernaba la torsión era el <b>longitudinal</b> M<sub>z</sub> ({C['S9dB']['eq'].split(';')[0].split('= ')[1]}), que la L lleva como viga y baja al poste por el filete (S9d, S10); los voladizos los tuerce solo el transversal M<sub>y</sub> más el peso excéntrico de la cinta (S-U12).</li>
+<li><b>Con esto, todas las chapas de los 22 apoyos salen del tubo 120×120×6,35</b>, salvo la arandela-placa de 8 mm (mínimo de norma). Los ½″ de hoy quedan como respaldo de los fijos.</li>
 <li>Cartelas G10 (65 × 65) y cubrejuntas (50 × 150): del tubo, verifican con V2. Arandela-placa: 8 mm por norma.</li>
 </ul></div>
 <p class="small">La disposición de fijos sigue la Rev. 23: 2 fijos en el extremo H (M306/M308 de RISA), los 4 del centro del CAD pasan a móviles. Estos números valen solo para esa disposición.</p>
@@ -58,7 +62,7 @@ html = f"""
 <p class="small">Esquema con las medidas del STEP UCP del 9/12. Gris: poste. Naranja: asiento y chapa vertical (las piezas que cambian; en la propuesta, la L de 6,35). Azul: alma de la cinta. Arrastrá para rotar. La geometría de la L con la cinta corrida está en la Rev. 23.</p>
 {tabla('', 'Fijo (2)')}
 {tabla('b', 'Deslizante (20)')}
-<p class="small">Asiento de la L: pata horizontal de 6,35, mismos valores que las 2 chapas; con 2 L se toma la mitad (cota lineal, a confirmar). “No hay”: la L no tiene soldadura entre asiento y chapa. Cada verificación, con su columna CIRSOC 301 (φ) y el FS limpio, en <code>rev-4/checks_v2.json</code> (script <code>rev-4/calc.py</code>).</p>
+<p class="small">Asiento de la L: pata horizontal de 6,35, mismos valores que las 2 chapas; con 2 L anidadas cada una toma la mitad (supone que trabajan juntas: soldadas en sus bordes, a confirmar). “No hay”: la L no tiene soldadura entre asiento y chapa. Cada verificación, con su columna CIRSOC 301 (φ) y el FS limpio, en <code>rev-4/checks_v2.json</code> (script <code>rev-4/calc.py</code>).</p>
 <h3>Lo que no depende de la opción (V2)</h3>
 <div class="tbl"><table>{HEAD}{''.join(row(c) for c in comunes)}</table></div>
 <p class="small">El filete asiento–poste del fijo (S10, 0,85 ISO) sigue siendo lo más exigido de la unión: va con calidad especial (Rev. 22). La columna CIRSOC de soldaduras depende de S-U09.</p>
