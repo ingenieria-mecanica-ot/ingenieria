@@ -172,6 +172,32 @@ for id_, nm, g in (('S10', 'fijo', 'fijo'), ('S10b', 'deslizante', 'desl')):
         f'σ_w,t = {st_:.1f}; σ_w,c = {sc_:.1f}; τ_w = {tv:.1f} MPa', U10, f'RISA V2 ({donde(w)}); máx. est. 4–5 (cota).', lc=w[3],
         Uc=m.hypot(max(abs(st_), abs(sc_)), tv)/(phi_w*0.6*FEXX))
 
+# Fijo: filete asiento–poste de 6 en TODO el perímetro del 80×80 (partes planas + 4 esquinas R 12,7, cara exterior),
+# propuesta 10/12 por el rozamiento. Grupo de líneas elástico por puntos, misma fórmula que S10 (σ por N, M_y, M_z; τ por V y T).
+def _perim(rc=12.7, n=60):
+    pts = []; c = 40 - rc
+    for k in np.linspace(-c, c, n):
+        pts += [(k, 40.0), (k, -40.0), (40.0, k), (-40.0, k)]
+    for cy, cz, a0 in ((c, c, 0), (-c, c, 90), (-c, -c, 180), (c, -c, 270)):
+        for a in np.linspace(a0, a0 + 90, 16)[1:-1]:
+            pts.append((cy + rc*m.cos(m.radians(a)), cz + rc*m.sin(m.radians(a))))
+    P = np.array(pts); Lw = 4*2*c + 2*m.pi*rc
+    return P, Lw/len(P), Lw
+_PP, _dP, _LP = _perim()
+_Iyp = (_PP[:, 1]**2).sum()*_dP; _Izp = (_PP[:, 0]**2).sum()*_dP; _Ipp = _Iyp + _Izp; _rmx = np.hypot(_PP[:, 0], _PP[:, 1]).max()
+def _s10p(v, a=0.707*6):
+    best = 0
+    for sy in (1, -1):
+        for sz in (1, -1):
+            sw = (-v[0]/_LP + sy*v[4]*_PP[:, 1]/_Iyp + sz*v[5]*_PP[:, 0]/_Izp)/a
+            tv = (m.hypot(v[1], v[2])/_LP + abs(v[3])*_rmx/_Ipp)/a
+            best = max(best, m.sqrt(sw.max()**2 + 2*tv**2)/w_lim, m.sqrt(sw.min()**2 + 2*tv**2)/wc_lim)
+    return best
+U10p, v, w = gov('fijo', '45', _s10p)
+add('S10P', 'Soldaduras', 'Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas)', 'ISO 5049-1 §6.1, t.10',
+    f'L_w = {_LP:.0f} mm; a = 4,24; N = {v[0]/1e3:.2f} kN; M_y = {v[4]/1e6:.3f}; M_z = {v[5]/1e6:.3f} kN·m (×ν)', U10p,
+    f'RISA ({donde(w)}). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos.', lc=w[3],
+    Uc=U10p*w_lim/(phi_w*0.6*FEXX))
 Fup, wup = iface('desl', lambda F: -F[1])          # LC 8–68 (casos I–III); 69–93 son de vuelco (revisión indep.)
 add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
     f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·6,35) = {Fup/(20*6.35):.1f} ≤ {b_bear:.0f}',

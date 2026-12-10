@@ -205,6 +205,23 @@
    "opc": null
   },
   {
+   "id": "S10P",
+   "grupo": "Soldaduras",
+   "titulo": "Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas)",
+   "ref": "ISO 5049-1 §6.1, t.10",
+   "eq": "L_w = 298 mm; a = 4,24; N = 14.77 kN; M_y = -0.262; M_z = -2.297 kN·m (×ν)",
+   "U": 0.471,
+   "Uc": 0.46,
+   "nota": "RISA (M308, LC 10, corrida IZQUIERDA-CENTRO 35, est. 4). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos.",
+   "tipo": "estática",
+   "caso": "I",
+   "lc": 10,
+   "nu": 1.5,
+   "nu_cota": false,
+   "FS": 3.18,
+   "opc": null
+  },
+  {
    "id": "S13",
    "grupo": "Bulones",
    "titulo": "Bulón deslizante M20 10.9: corte y aplastamiento",
