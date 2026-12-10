@@ -219,11 +219,11 @@ def _b15(v):
     R = m.hypot(abs(v[1])/2, abs(v[5])/120.0)
     Nb = abs(v[2])/2 + abs(v[4])/h_b/2
     return R/(mu*(F_p - Nb)), R, Nb
-U15, v15, w15 = gov('fijo', '5', lambda v: _b15(v)[0])
+U15, v15, w15 = gov('fijo', '5', lambda v: max(_b15(v)[0], _b15(v)[2]/(0.12*900*245/0.42)))
 _, R15, N15 = _b15(v15)
 add('S15', 'Bulones', 'Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, M_z y tracción', 'ISO 5049-1 §6.3.1, §6.3.2, t.12',
     f'V_y = {v15[1]/1e3:.2f} kN; M_z = {v15[5]/1e6:.2f} kN·m; R = √((V_y/2)² + (M_z/120)²) = {R15/1e3:.1f} kN; '
-    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN; μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,
+    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN ≤ N_a·ν = 0,12·900·245/0,42 = {0.12*900*245/0.42/1e3:.1f} kN (§6.3.2, t.15); μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,
     f'RISA V2 ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).',
     lc=w15[3])
 # deslizantes (Fede 10/12): 1 M20 centrado en una colisa horizontal. RISA libera el extremo del poste deslizante (código 2176):
@@ -299,12 +299,12 @@ for o, P in OPC.items():
     def st(F, v):
         q = max(F[1], 0.0)/180.0
         Ma = q*l_vol**2/2; Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v
-        d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/2/S_L, s9e=6*q*e_v*(Ls - e_v)/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
+        d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/2/S_L, s9e=6*q*36.325*37.325/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
                  My=v[4], Mz=v[5], Fv=F[1], Ft=F[2])
         na = P.get('nas', {}).get(g_cur, 1)
         for k_ in ('s9', 'tau', 's9d', 's9e', 's9f'): d[k_] /= na
         d['s9g'] = max(m.sqrt((d['s9'] + d['s9d'])**2 + 3*d['tau']**2), m.sqrt(d['s9f']**2 + 3*d['tau']**2))
-        Mv = abs(F[2])*e_c; d['s11'] = Mv/(S_ch*P.get('nch', {}).get(g_cur, 1))
+        Mv = abs(F[2])*max(e_c, h_b); d['s11'] = Mv/(S_ch*P.get('nch', {}).get(g_cur, 1))
         sw = Mv/Lch/lev/aI; tv = abs(F[2])/Lch/(aI + aO); d['s12'] = m.sqrt(sw**2 + 2*tv**2); d['s12c'] = m.hypot(sw, tv)
         return d
     for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
@@ -324,7 +324,7 @@ for o, P in OPC.items():
             W(w, d) + '. Los dos términos de la misma combinación, sumados en valor absoluto (sentido más desfavorable).', lc=w[3], opc=o)
         d, w = G('s9e')
         add('S9e' + sfx, f'Asiento {P["txt"]}', f'Asiento ({nm}): faja transversal entre las paredes del poste', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
-            f'σ = 6·q·{e_v:.1f}·(73,65 − {e_v:.1f})/73,65/t² = {d["s9e"]:.1f} MPa', d['s9e']/s_lim, W(w, d) + '. Simplemente apoyada: cota.',
+            f'σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = {d["s9e"]:.1f} MPa', d['s9e']/s_lim, W(w, d) + '. Simplemente apoyada: cota.',
             lc=w[3], opc=o, Uc=d['s9e']/(phi_b*1.5*fy))
         d, w = G('s9d')
         add('S9d' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): momento longitudinal del poste', 'ISO 5049-1 §5.3',
@@ -338,7 +338,7 @@ for o, P in OPC.items():
             d['s9g']/s_lim, W(w, d) + '.', lc=w[3], opc=o)
         d, w = G('s11')
         add('S11' + sfx, f'Chapa vertical {P["txt"]}', f'Chapa vertical ({nm}): flexión', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
-            f'σ = |F_t|·{e_c:.1f}/(200 t²/6) = {d["s11"]:.1f} MPa', d['s11']/s_lim, W(w, d) + '. Contacto repartido en 200 × 75 (S-U11).',
+            f'σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·{max(e_c, h_b):.1f}/(200 t²/6) = {d["s11"]:.1f} MPa', d['s11']/s_lim, W(w, d) + '. Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).',
             lc=w[3], opc=o, Uc=d['s11']/(phi_b*1.5*fy))
         d, w = G('s12')
         add('S12' + sfx, 'Soldaduras', f'Filetes chapa vertical–asiento ({P["w_out"]} + {P["w_in"]}), {nm}', 'ISO 5049-1 §6.1, t.10',
@@ -501,7 +501,7 @@ for o, P in OPC.items():
             best = (0,)
             for p, F in ft_series(g):
                 for s_emp in (1, -1):          # sentido de empuje desconocido: se toman los dos y se informa el peor
-                    sig = np.where(F*s_emp >= 0, F*e_c, F*h_b)*k_s*srv
+                    sig = (F*h_b if g == 'fijo' else np.where(F*s_emp >= 0, F*e_c, F*h_b))*k_s*srv
                     hi, lo, k = rango(sig)
                     u = abs(hi)/sD(det, k, True)
                     if u > best[0]: best = (u, hi, lo, k, p, s_emp, abs(F).max())
@@ -527,47 +527,60 @@ def sh(id_, ref_iso, titulo, ec, n, nota):
     SH.append(dict(id=id_, iso=ref_iso, titulo=titulo, eq=ec, n=round(n, 2), nota=nota))
 for g, nm, o in (('desl', 'deslizante', 'C'), ('fijo', 'fijo', 'A')):
     P = OPC[o]; t = P['t']; sfx = ('' if g == 'fijo' else 'b') + o
-    Fmax, w_ = Ft[g]; nu_ = nu[caso(w_[2])]
-    F_s = Fmax/nu_                                            # servicio
+    F_s, w_ = iface(g, lambda F: abs(F[2]))                   # se recorre F/ν de cada LC (máximo de servicio, revisión indep. m9)
+    F_s, w_ = max(((abs(IF[r][p][str(lc)][2])*1e3/nu[caso(lc)], (r, p, lc)) for r in IF for p in IF[r] if (p in FIX) == (g == 'fijo') for lc in LC_U), key=lambda x: x[0])
+    nu_ = nu[caso(w_[2])]; Fmax = F_s*nu_
     # chapa vertical, estática (metal base): n = S_y/σ
-    sig = F_s*e_c/(Lch*t**2/6)
-    sh('SH11' + sfx, 'S11' + sfx, f'Chapa vertical ({nm}): flexión, metal base', f'σ = F_t e_c/(L t²/6) = {F_s/1e3:.2f}·{e_c:.1f}/(200·{t}²/6) = {sig:.1f} MPa; n = S_y/σ = {Sy_b/sig:.2f}',
-       Sy_b/sig, f'F_t = {Fmax/1e3:.2f} kN ×ν ÷ {nu_} ({w_[1]}, LC {w_[2]}).')
+    sig = F_s*max(e_c, h_b)/(Lch*t**2/6)
+    sh('SH11' + sfx, 'S11' + sfx, f'Chapa vertical ({nm}): flexión, metal base', f'σ = F_t·max(e_c, h_b)/(L t²/6) = {F_s/1e3:.2f}·{max(e_c, h_b):.1f}/(200·{t}²/6) = {sig:.1f} MPa; n = S_y/σ = {Sy_b/sig:.2f}',
+       Sy_b/sig, f'F_t de servicio {F_s/1e3:.2f} kN ({w_[1]}, LC {w_[2]}). Por construcción coincide con el FS limpio de la ISO: no es un control independiente.')
     # filetes chapa–asiento: t.9-2 patrón 3 (dos líneas de largo b = L separadas d = t), h = el menor de los dos catetos
     h_ = min(P['w_in'], P['w_out']); A_ = 1.414*h_*Lch; Iu = Lch*t**2/2; I_ = 0.707*h_*Iu
-    t1 = F_s/A_; t2 = F_s*e_c*(t/2)/I_; tau = m.hypot(t1, t2)
+    t1 = F_s/A_; t2 = F_s*max(e_c, h_b)*(t/2)/I_; tau = m.hypot(t1, t2)
     sh('SH12' + sfx, 'S12' + sfx, f'Filetes chapa vertical–asiento ({nm})',
        f"τ' = V/A = {t1:.1f}; τ'' = M c/I = {t2:.1f}; τ = {tau:.1f} MPa; n = 0,577·393/τ = {0.577*Sy_e/tau:.2f}; código: τ ≤ 0,30·482 = 144,6",
        0.577*Sy_e/tau, f't.9-2 patrón 3, b = 200, d = t = {t}, h = {h_} (el menor). Pésimo: no cuenta el brazo extra de los filetes.')
 # filete asiento–poste del fijo (W6, 6): t.9-2 patrón 6 (rectángulo b = d = 80), cargas de la combinación que gobierna S10
 def _sh10(v, h_=6.0):
     b_ = d_ = 80.0; A_ = 1.414*h_*(b_ + d_); Iu = d_**2*(3*b_ + d_)/6; I_ = 0.707*h_*Iu
-    t1 = (abs(v[0]) + m.hypot(v[1], v[2]))/A_; t2 = (abs(v[4]) + abs(v[5]))*(d_/2)/I_
-    return m.hypot(t1, t2), t1, t2
+    tn = abs(v[0])/A_ + (abs(v[4]) + abs(v[5]))*(d_/2)/I_      # N y M colineales: suma algebraica (revisión indep. M10)
+    tv = m.hypot(v[1], v[2])/A_
+    return m.hypot(tn, tv), tv, tn
 tau10, v10, w10 = gov('fijo', '45', lambda v: _sh10(v)[0])
 _, t1, t2 = _sh10(v10); nu_ = nu[caso(w10[3])]
 sh('SH10', 'S10', 'Filete asiento–poste del fijo (6, contorno 80×80)',
-   f"τ' = (|N| + |V|)/A = {t1/nu_:.1f}; τ'' = (|M_y| + |M_z|)·40/I = {t2/nu_:.1f}; τ = {tau10/nu_:.1f} MPa; n = 0,577·393/τ = {0.577*Sy_e*nu_/tau10:.2f}",
-   0.577*Sy_e*nu_/tau10, f'Esfuerzos de RISA ÷ ν = {nu_} ({donde(w10)}). Suma de los dos momentos en la esquina: cota.')
+   f"τ_V = |V|/A = {t1/nu_:.1f}; τ_N+M = |N|/A + (|M_y| + |M_z|)·40/I = {t2/nu_:.1f}; τ = {tau10/nu_:.1f} MPa; aporte: n = 0,577·393/τ = {0.577*Sy_e*nu_/tau10:.2f}; metal base sobre el cateto (τ·0,707): n = 0,577·235/(0,707 τ) = {0.577*Sy_b*nu_/(0.707*tau10):.2f}",
+   min(0.577*Sy_e*nu_/tau10, 0.577*Sy_b*nu_/(0.707*tau10)), f'Esfuerzos de RISA ÷ ν = {nu_} ({donde(w10)}). Suma de los dos momentos en la esquina: cota.')
 # fatiga: chapa vertical (metal base, flexión) y filete (corte en la garganta)
 ka = 272.0*Sut_b**-0.995
 for fid, nm, o in (('F6bC', 'deslizante', 'C'), ('F6A', 'fijo', 'A')):
     t = OPC[o]['t']; de = 0.808*m.sqrt(t*Lch); kb = 1.24*de**-0.107
     Se = ka*kb*1.0*0.5*Sut_b
     f_ = FAT[fid]; sa = abs(f_['hi'] - f_['lo'])/2; sm = (f_['hi'] + f_['lo'])/2
-    nf = 1/(1.5*sa/Se + 1.5*sm/Sut_b) if sm >= 0 else Se/(1.5*sa)      # σ_m < 0: σ_a = S_e/n (p. 291)
+    nf = 1/(2.0*sa/Se + 2.0*sm/Sut_b) if sm >= 0 else Se/(2.0*sa)      # K_fs = 2,0 (t.9-5, a tope en T con esquinas agudas); σ_m < 0: σ_a = S_e/n (p. 291)
     sh('SH' + fid, fid, f'Fatiga de la chapa vertical ({nm}), pie del filete, vida infinita',
-       f'k_a = {ka:.3f}; d_e = {de:.1f}; k_b = {kb:.3f}; S_e = {Se:.1f}; σ_a = {sa:.1f}; σ_m = {sm:.1f}; K_fs = 1,5; n_f = {nf:.2f}',
-       nf, f'Goodman (6-46) con K_fs en σ_a y σ_m. Mismas tensiones de servicio que la ISO ({f_["p"]}).')
+       f'k_a = {ka:.3f}; d_e = {de:.1f}; k_b = {kb:.3f}; S_e = {Se:.1f}; σ_a = {sa:.1f}; σ_m = {sm:.1f}; K_fs = 2,0; n_f = {nf:.2f}',
+       nf, f'Goodman (6-46) con K_fs = 2,0 (unión en T, t.9-5) en σ_a y σ_m. Mismas tensiones de servicio que la ISO ({f_["p"]}).')
 for fid, nm, o in (('F5bC', 'deslizante', 'C'), ('F5A', 'fijo', 'A')):
-    f_ = FAT[fid]; Sse = ka*1.0*0.59*0.5*Sut_e
+    f_ = FAT[fid]; Sse = ka*1.0*0.59*0.5*Sut_b                          # metal base (como los ejemplos 9-5 y 9-6)
     sa = abs(f_['hi'] - f_['lo'])/2; sm = (f_['hi'] + f_['lo'])/2
-    nf = 1/(1.5*sa/Sse + 1.5*abs(sm)/(0.67*Sut_e))   # corte: el signo de τ_m no cambia la garganta
+    nf = 1/(2.0*sa/Sse + 2.0*abs(sm)/(0.67*Sut_b))   # K_fs = 2,0 (T); S_su = 0,67 S_ut del metal base (6-54)
     sh('SH' + fid, fid, f'Fatiga del filete chapa–asiento ({nm}), corte en la garganta',
-       f'S_se = k_a·0,59·0,5·482 = {Sse:.1f}; τ_a = {sa:.1f}; τ_m = {sm:.1f}; K_fs = 1,5; n_f = {nf:.2f}',
+       f'S_se = k_a·0,59·0,5·340 = {Sse:.1f}; τ_a = {sa:.1f}; τ_m = {sm:.1f}; K_fs = 2,0; n_f = {nf:.2f}',
        nf, 'Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media.')
 
-json.dump(dict(checks=C, SH=SH, FAT=FAT, geo=dict(e_c=e_c, h_b=h_b, Lch=Lch, Hch=Hch, TC=TC), Fv={g: Fv[g][0] for g in Fv}, Ft={g: Ft[g][0] for g in Ft}, Fup=Fup, Hf=Hf),
+SENS = []
+for t_, det_, lab_ in ((6.35, 'K4', '6,35 filete (452, K4)'), (6.35, 'K3', '6,35 bisel en K (352, K3)'), (12.7, 'K4', '½″ filete (452, K4)')):
+    for b_ in (200.0, 180.0, 137.0):
+        for ep_ in (e_c, Hch):
+            best = 0.0
+            for p, F in ft_series('desl'):
+                for s_emp in (1, -1):
+                    sig = np.where(F*s_emp >= 0, F*ep_, F*h_b)/(b_*t_**2/6)*srv
+                    hi, lo, k = rango(sig)
+                    best = max(best, abs(hi)/sD(det_, k, True))
+            SENS.append(dict(caso=lab_, b=b_, e=round(ep_, 1), U=round(best, 3)))
+json.dump(dict(checks=C, SH=SH, FAT=FAT, SENS=SENS, geo=dict(e_c=e_c, h_b=h_b, Lch=Lch, Hch=Hch, TC=TC), Fv={g: Fv[g][0] for g in Fv}, Ft={g: Ft[g][0] for g in Ft}, Fup=Fup, Hf=Hf),
           open(HERE / f'checks_v5{_S}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']:6s} {c['U']:5.2f} {('' if c['Uc'] is None else f'{c[chr(85)+chr(99)]:.2f}'):>5s} FS {c['FS']}  {c['titulo']}")
