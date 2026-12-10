@@ -102,3 +102,7 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Material deslizante (UHMW/PTFE) bajo la UPN | Fede, 10 dic: no se puede implementar. Con μ = 0,25 de ISO 5049-1 §3.2.5 (caso II) el fijo verifica igual |
 | Todos los apoyos de la cinta deslizantes | La cinta queda sin restricción longitudinal (solo el rozamiento) y RISA no lo modela |
 | D-61: sin rozamiento cinta–puente | Reemplazada por D-70 (10 dic): el rozamiento ISO §3.2.5 se corrió en RISA y cambia el filete del fijo (D-69) |
+| Deslizante de 6,35 del tubo 120 (opción C de D-72) | 10 dic: F6 no verifica (1,02) y depende del ancho efectivo y del contacto; reemplazado por ½″ (D-75) |
+| F6: bajar el bulón a 45 o alargar la chapa vertical a 220 | Con un solo bulón el ancho efectivo no crece con el largo; sin sustento (revisión independiente 10/12) |
+| F6: bisel en K de la chapa de 6,35 (ISO t.18 caso 352, K3) | Verifica solo con contacto repartido y ancho ≥ 180; con ancho 137 y contacto en el borde da 1,20 |
+| Fijar los 22 apoyos de la cinta (o pretensar el bulón del deslizante) | Corrida V19_V2_Fijo: flecha −4 mm, pero el larguero de la cinta llega a 3,29 y los postes reciben 31 kN / 6,7 kN·m |

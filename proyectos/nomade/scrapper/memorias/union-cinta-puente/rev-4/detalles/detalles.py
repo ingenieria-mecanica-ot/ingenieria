@@ -26,7 +26,7 @@ def lbl(p, q, txt):
     return (f'\\draw[sg/fina,-{{Stealth[length=3pt]}}] {pt(*q)}--{pt(*p)};'
             f'\\node[rotulo,anchor={anchor},align={"right" if anchor == "east" else "left"},xshift={sep}pt] at {pt(*q)} {{{txt}}};')
 
-TS, HP = 80.0, 197.3            # TS 80×80×6,35; poste desde la cara superior del TS hasta la cara inferior del asiento
+TS, HP = 80.0, 190.95           # TS 80×80×6,35; poste desde la cara superior del TS hasta la cara inferior del asiento
 TP = 6.35
 UPN = dict(h=140, b=60, tw=7, tf=10)
 X_ALMA = -24.5                  # cara interior de la chapa vertical = alma de la UPN (STEP: z = 24,5)
@@ -176,9 +176,9 @@ def lateral(T):
     return '\n'.join(o)
 
 CALCE = (-9.5, 10.5)                              # STEP 10/12: z de −10,5 a +9,5 (x = −z), a 15 de la cara interior de la chapa
-DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
+DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
-            asiento_txt='asiento 94×200×6,35\\\\(cara del tubo 120×120)', chapa_txt='chapa vertical 80×200×6,35\\\\(cara del tubo 120×120)',
+            asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
@@ -187,16 +187,16 @@ FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7',
 
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
-Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
+Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 94×200×6,35, centrado en el poste & F-24 & cara del tubo 120×120\\
-Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & cara del tubo 120×120\\
+Asiento & 94×200×12,7 (½″), centrado en el poste (D-75) & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
-Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
+Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
@@ -208,7 +208,7 @@ W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
-W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8 en el fijo\\
+W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8\\
 W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
 W9 & Calce – asiento & 5 & 2 lados de 180 + 2 extremos de 20 (todo alrededor) & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes\\\bottomrule\end{tabular}""",
 }
@@ -281,11 +281,11 @@ DOC = r"""\documentclass[10pt]{article}
 \definecolor{laurus}{HTML}{0A6836}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: detalles (esquema, no es plano)}
-\rhead{\small 10 dic 2026 · Rev. 5 · ABIERTO}\cfoot{\small\thepage}
+\rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR / ABIERTO:} geometría de los STEP UCP Fijo y Móvil del 10/12 (20:59). \textbf{F6 (fatiga de la chapa vertical del deslizante) da 1,02: corrección pendiente del responsable.} Bulón del deslizante pretensado o no: pendiente. S-U11 (contacto UPN–chapa), S-U14 (peso en el centro del calce), S-U15 (holgura arandela–radio de la UPN), S-U16 (retroceso por el bulón). Cotas en mm desde bordes de pieza. Filetes con su cateto y numerados W1…W9. Calidad K3, inspección visual; acero F-24; electrodo E70.}
-""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + PAG_K + r"""\section*{Tabla de soldaduras (los dos tipos)}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} geometría de los STEP UCP Fijo y Móvil del 10/12 (20:59) con las chapas de ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U11 (contacto UPN–chapa), S-U14 (peso en el centro del calce), S-U15 (holgura arandela–radio de la UPN), S-U16 (retroceso por el bulón), S-U17 (ancho efectivo). Cotas en mm desde bordes de pieza. Filetes con su cateto y numerados W1…W9. Calidad K3, inspección visual; acero F-24; electrodo E70. Memoria: rev-5.}
+""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos)}
 {\small """ + TAB['SOLD'] + r"""}
 
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}

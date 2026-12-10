@@ -86,8 +86,8 @@ l_vol = (Lch - bp)/2                                # voladizo del asiento fuera
 a5, a6 = 0.707*5, 0.707*6
 OPC = {'A': dict(t=12.7, b_as=94.0, w_in=5, w_out=6, e_v=31.35,   # fijo: ½″; asiento 94 (STEP); W7 = 6 (ceja 9,8: el 8 se come la arista)
             txt='½″, asiento 94'),                                      # e_v = 30,85 (plano medio de la chapa) + 0,5 (centro del calce)
-       'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=28.2,     # deslizante: 6,35 del tubo 120; e_v = 27,675 + 0,5 (S-U14)
-            txt='6,35 del tubo 120')}
+       'C': dict(t=12.7, b_as=94.0, w_in=5, w_out=5, e_v=31.35,    # deslizante: ½″ (D-75); e_v = 30,85 + 0,5 (S-U14)
+            txt='½″, asiento 94')}
 
 C = []
 def add(id_, grupo, titulo, ref, eq, U, nota='', tipo='estática', Uc=None, lc=None, opc=None, nu_=None):
@@ -132,13 +132,28 @@ tau5 = TS['M306|I-III']['tau']
 add('S5', 'TS 80×80×6,35', 'Torsión del TS bajo el poste fijo (Bredt, RISA V2)', 'ISO 5049-1 §5.3',
     f'τ = T/(2 A_m t) = {tau5:.1f} MPa ≤ {t_lim:.1f}', tau5/t_lim, 'Barra M42, bloque 9, casos I–III (ts_global_v2.json).')
 
-f_ts = max(-v['smin'] for k, v in TS.items() if k.endswith('|I-III'))
+def _f_ts(w):
+    import lzma as _lz, csv as _cs
+    run, p_, s_, lc_ = w; barra = TS[f'{p_}|I-III']['barra']
+    f_ = HERE.parents[2] / 'datos-risa' / ('V19_Roz' if ROZ else 'V19_V2') / f'Scrapper_V19_Integrado_{run}.txt.xz'
+    ext = {}; lc = m_ = None
+    for l in _lz.open(f_, 'rt', errors='replace'):
+        if l.count(',') != 15: continue
+        r = next(_cs.reader([l], quotechar="'"))
+        if r[3] not in ('max', 'min'): continue
+        if r[1]: lc, m_ = int(r[1]), r[2]
+        if lc == lc_ and m_ == barra: ext[r[3]] = [float(x) for x in r[4:16:2]]
+        if len(ext) == 2: break
+    mx, mn = ext['max'], ext['min']
+    My = max(abs(mx[4]), abs(mn[4]))*1e6; Mz = max(abs(mx[5]), abs(mn[5]))*1e6
+    return -(-mx[0]*1e3/1870.71 - (My + Mz)/(1.704e6/40)), barra
+f_ts, _barra6 = _f_ts(wFc)
 kp = min(1.0, 1 - 0.3*(f_ts/fy) - 0.3*(f_ts/fy)**2)
 Bc, tc, Nc = bp/10, tp/10, 65/10
 Rn6 = fy*tc**2/(1 - tc/Bc)*(2*Nc/Bc + 4*m.sqrt(1 - tc/Bc))*kp/10
 add('S6', 'TS 80×80×6,35', 'Cara del TS bajo la cartela', 'CIRSOC 302-2005 §8.2 (b), ec. 8.2.2',
     f'k_p = {kp:.3f}; R_n = {Rn6:.1f} kN; F_c = {Fc/1e3:.1f} kN ≤ φR_n = {0.95*Rn6:.1f}', Fc/1e3/Rn6,
-    f'RISA V2 ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.', lc=wFc[3],
+    f'RISA ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.', lc=wFc[3],
     Uc=Fc/1e3/(0.95*Rn6))
 Rc, Nb, hc = 2*tp/10, tp/10, (bp - 4*tp)/10
 Rn73 = 2*(5*Rc + Nb)*fy*tc/10; Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)

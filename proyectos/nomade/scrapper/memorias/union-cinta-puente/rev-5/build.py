@@ -81,21 +81,21 @@ DCL_APOYO = r"""
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=0.032cm,y=0.032cm]
 \fill[acero!8] (-40,-40) rectangle (40,0); \draw[pz] (-40,-40)--(-40,0)--(40,0)--(40,-40); \draw[pz] (-33.65,-40)--(-33.65,0) (33.65,-40)--(33.65,0);
-\draw[pn] (-47,0) rectangle (47,6.35);                 % asiento 94
-\draw[pn] (-30.85,6.35) rectangle (-24.5,86.35);       % chapa vertical 80 (6,35)
-\draw[pn] (-9.5,6.35) rectangle (10.5,12.7);           % calce 20
-\fill[nueva!80!black] (-24.5,6.35)--(-19.5,6.35)--(-24.5,11.35)--cycle; \fill[nueva!80!black] (-30.85,6.35)--(-35.85,6.35)--(-30.85,11.35)--cycle;
+\draw[pn] (-47,0) rectangle (47,12.7);                  % asiento 94 × ½″
+\draw[pn] (-37.2,12.7) rectangle (-24.5,92.7);         % chapa vertical 80 × ½″
+\draw[pn] (-9.5,12.7) rectangle (10.5,19.05);          % calce 20 × 6,35
+\fill[nueva!80!black] (-24.5,12.7)--(-19.5,12.7)--(-24.5,17.7)--cycle; \fill[nueva!80!black] (-37.2,12.7)--(-42.2,12.7)--(-37.2,17.7)--cycle;
 \fill[nueva!80!black] (-47,0)--(-40,0)--(-40,-5)--cycle; \fill[nueva!80!black] (47,0)--(40,0)--(40,-5)--cycle;
-\draw[upn] (-24.5,12.7) rectangle (-17.5,152.7); \draw[upn] (-17.5,12.7) rectangle (42.5,22.7); \draw[upn] (-17.5,142.7) rectangle (42.5,152.7);
-\draw[line width=1.6pt,black!70] (-44,56.35)--(-8,56.35); \node[font=\scriptsize,left] at (-44,56.35) {bulón a 50};
+\draw[upn] (-24.5,19.05) rectangle (-17.5,159.05); \draw[upn] (-17.5,19.05) rectangle (42.5,29.05); \draw[upn] (-17.5,149.05) rectangle (42.5,159.05);
+\draw[line width=1.6pt,black!70] (-50,62.7)--(-8,62.7); \node[font=\scriptsize,left] at (-50,62.7) {bulón a 50};
 \draw[fz] (75,45)--(-16,45) node[pos=0,right,font=\scriptsize]{$F_t$ (empuje)};
 \draw[fz] (0.5,70)--(0.5,13.5); \node[font=\scriptsize,right] at (2,66) {$F_v$};
 \draw[rx] (0,-75)--(0,-42); \node[font=\scriptsize,right,text=red!60!black] at (3,-70) {$N,V,M$ de RISA};
 \draw[ct] (-47,-52)--(47,-52) node[midway,below,font=\scriptsize]{94};
-\draw[ct] (-60,6.35)--(-60,86.35) node[midway,left,font=\scriptsize]{80};
+\draw[ct] (-62,12.7)--(-62,92.7) node[midway,left,font=\scriptsize]{80};
 \node[font=\scriptsize] at (20,100) {UPN 140};
 \end{tikzpicture}
-\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
+\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
 \end{figure}"""
 DCL_CHAPA = r"""
 \begin{figure}[H]\centering
@@ -158,9 +158,9 @@ Corridas finales (D-67): RISA V19\_V2, 7 posiciones del carro con contrapeso 35~
 % =====================================================================
 Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} del 10/12 (20:59), con el eje del poste como origen:
 \begin{itemize}[nosep]
-\item Poste 80×80×6,35: 197,3 sobre la cara del TS en los deslizantes; 190,95 en los fijos (el asiento de ½″ queda a la misma altura).
-\item Asiento 94 × 200 (6,35 en los deslizantes, ½″ en los fijos), centrado en el poste.
-\item Chapa vertical 80 × 200, cara interior a 24,5 del eje (alma de la UPN), 6,35 en los deslizantes y ½″ en los fijos.
+\item Poste 80×80×6,35: 190,95 sobre la cara del TS en los 22 apoyos (D-75). El modelo de RISA tiene los deslizantes de 197,3: 6,35 mm de diferencia en la altura de la punta (S-U18).
+\item Asiento 94 × 200 × ½″ en los 22 apoyos (D-75), centrado en el poste, chapa láser.
+\item Chapa vertical 80 × 200 × ½″ en los 22 apoyos (D-75), cara interior a 24,5 del eje (alma de la UPN), chapa láser.
 \item Calce 20 × 180 × 6,35 de $-10{,}5$ a $+9{,}5$ del eje: a 15 de la cara interior de la chapa, con filete 5 a los dos lados.
 \item Bulones a 50 sobre el asiento ($1{,}5\,d$ bajo el borde superior): 1 M20 en colisa 22×50 en los deslizantes; 2 M20 a $\pm60$ en los fijos.
 \item Cartelas G10 65×65×6,35 y cubrejuntas 50×150×6,35, sin cambios.
@@ -175,7 +175,7 @@ Rige la ISO 5049-1:1994, releída el 10/12 para esta revisión: §3.2.5, §4 (t.
 \textbf{Cómo se usa Shigley.} Como control, con cargas de servicio (esfuerzo de RISA $\div\nu$) y factor de seguridad $n$: metal base $n=S_y/\sigma$; filetes $\tau=\sqrt{\tau'^2+\tau''^2}$ con las propiedades de la t.9-2 y $n=0{,}577\,S_y/\tau$; fatiga a vida infinita con $S_e=k_ak_bk_ck_dk_eS'_e$, superficie ``como sale de la forja'' (§9-7), $K_{fs}=1{,}5$ (filete transversal, en la punta; t.9-5) sobre $\sigma_a$ y $\sigma_m$, y Goodman modificado (6-46). La ISO es más severa en fatiga porque su caso K4 ya incluye la muesca, los defectos y las tensiones residuales de una soldadura de calidad normal; Shigley no.
 
 % =====================================================================
-\section{Chapa vertical (gobierna)}
+\section{Chapa vertical}
 % =====================================================================
 """ + DCL_CHAPA + FIGS('fig_dce.pdf', 'DCE de la chapa vertical por unidad de $F_t$: corte y momento en la altura. El momento en el pie es $F_t\\,e_c$ con el empuje y $F_t\\,h_b$ con el retroceso.', 'dce') + r"""
 \subsection{Estática (S11)}
@@ -236,9 +236,9 @@ Shigley (t.9-2, patrón 6, rectángulo 80×80): """ + tx(SHp('SH10')['eq'], True
 """ + f"{eqv('S15')}{res('S15')}" + r"""
 
 \textbf{Deslizante: 1 M20 en colisa} (ISO 5049-1 §6.2, t.11). RISA libera la punta del poste deslizante: $M_z=0$ en todos los LC, así que el bulón solo toma el levantamiento y el retroceso de $F_t$.
-""" + f"{eqv('S13b')}{res('S13b')}" + r"\textbf{Estado por norma: a decidir} (§6.2.2, ver abajo)." + r"""
+""" + f"{eqv('S13b')}{res('S13b')}" + r"\textbf{Estado por norma: interpretación aceptada (D-76, §6.2.2, ver abajo).}" + r"""
 
-\textbf{Interpretación a revisar (§6.2.2).} La norma no tolera bulones no calibrados en uniones sometidas a fatiga. La I18-1 (04/12) lo aceptó porque el bulón no recibía carga cíclica. Con el retroceso de $F_t$ en los LC del caso I, el bulón sí recibe tracción alternada en servicio, de unos """ + fm(abs(min(f6['lo'], f6['hi']))*200*6.35**2/6/50/1e3, 2) + r"""~kN ($\approx$~""" + fm(abs(min(f6['lo'], f6['hi']))*200*6.35**2/6/50/245, 0) + r"""~MPa en el M20). Es despreciable para el bulón, pero la base de la I18-1 ya no se cumple al pie de la letra: decide el responsable.
+\textbf{Interpretación aceptada por el responsable (§6.2.2, D-76, 10/12).} La norma no tolera bulones no calibrados en uniones sometidas a fatiga. Con el retroceso de $F_t$ en los LC del caso I el bulón recibe tracción alternada en servicio, de unos """ + fm(abs(min(f6['lo'], f6['hi']))*200*6.35**2/6/50/1e3, 2) + r"""~kN ($\approx$~""" + fm(abs(min(f6['lo'], f6['hi']))*200*6.35**2/6/50/245, 0) + r"""~MPa en el M20). Pretensarlo lo convertiría en fijo, y la corrida V19\_V2\_Fijo muestra que fijar los 22 apoyos lleva el larguero de la cinta a 3,29: el responsable acepta el bulón sin pretensar (D-76).
 
 \textbf{Agujeros: tamaño, separación y distancias a borde} (CIRSOC 301-2018 J.3.2–J.3.5, leídas el 10/12; la ISO 5049-1 no las regula).
 \begin{center}\small\begin{tabular}{@{}lllll@{}}\toprule
@@ -262,10 +262,10 @@ Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, 
 % =====================================================================
 \section{Sensibilidad y alternativas para F6}
 % =====================================================================
-La tensión de la chapa vertical es $\sigma\propto e/(b\,t^2)$ y el admisible de fatiga K4 clase C con $\kappa<0$ ronda los 30~MPa. La revisión independiente señaló dos datos que el cálculo no puede fijar y que mueven F6: \textbf{el ancho efectivo $b$} con que la chapa toma el retroceso, que entra por un solo bulón y su arandela-placa de 80 (S-U17: el cálculo usa $b=200$; abriendo a 45° desde la arandela-placa resulta $\approx180$, y desde la arandela del bulón $\approx137$), y \textbf{la posición del contacto} en el empuje (S-U11: repartido o en el borde superior, brazo 80). Los define el responsable; mientras tanto se informa el rango.
+La tensión de la chapa vertical es $\sigma\propto e/(b\,t^2)$ y el admisible de fatiga K4 clase C con $\kappa<0$ ronda los 30~MPa. La revisión independiente señaló dos datos que el cálculo no puede fijar y que mueven F6: \textbf{el ancho efectivo $b$} con que la chapa toma el retroceso, que entra por un solo bulón y su arandela-placa de 80 (S-U17: el cálculo usa $b=200$; abriendo a 45° desde la arandela-placa resulta $\approx180$, y desde la arandela del bulón $\approx137$), y \textbf{la posición del contacto} en el empuje (S-U11: repartido o en el borde superior, brazo 80). Con esta tabla el responsable eligió ½″ en los deslizantes (D-75): es la única opción que verifica en todo el rango, sin depender de S-U11 ni de S-U17.
 """ + FIGS('fig_sens.pdf', 'Uso a fatiga F6 del deslizante según el ancho efectivo $b$ y la posición del contacto, para la chapa de 6,35 con filetes (hoy), con bisel en K (caso 352, K3) y para ½″.', 'sens') + TABLA_SENS + r"""
 \begin{enumerate}[nosep]
-\item \textbf{Deslizante de ½″} con las mismas medidas: verifica en todo el rango (peor """ + fm(max(r['U'] for r in D['SENS'] if r['caso'].startswith('½')), 2) + r"""). Es la única que cierra sin depender de S-U11 ni de S-U17.
+\item \textbf{Deslizante de ½″ (adoptada, D-75)}: verifica en todo el rango (peor """ + fm(max(r['U'] for r in D['SENS'] if r['caso'].startswith('½')), 2) + r"""). Es la única que cierra sin depender de S-U11 ni de S-U17.
 \item \textbf{Bisel en K} (caso 352, K3; lámina de detalles): verifica con contacto repartido o con $b\ge180$; con $b=137$ y contacto en el borde da """ + fm(max(r['U'] for r in D['SENS'] if 'bisel' in r['caso']), 2) + r""". Depende de los dos supuestos.
 \item Bajar el bulón a 45 o alargar la chapa a 220: descartadas. Con un solo bulón el ancho efectivo no crece con el largo, y el brazo no es el único término que gobierna.
 \end{enumerate}
@@ -290,17 +290,19 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
                  'con las corridas finales de RISA (V19\\_V2) y con el rozamiento cinta–puente corrido en RISA (V19\\_Roz). '
                  'Cada pieza con su diagrama de cuerpo libre, la fórmula, la cláusula, los valores y el resultado por la ISO 5049-1, con CIRSOC 301-2018 y Shigley al lado.'),
          fuera_alcance='la cinta y su larguero (tercero); el control con IDEA StatiCa (licencia pendiente).',
-         recomendacion=(f"\\textbf{{ABIERTA (normas §15.1).}} Con la geometría de los STEP del 10/12 todo verifica salvo la \\textbf{{fatiga de la chapa vertical del deslizante (F6), uso {fm(K['F6bC']['U'], 2)}}} con ancho 200 y contacto repartido, y entre 1,1 y 2,1 con anchos efectivos y contactos realistas (S-U17, S-U11). "
-                        "El deslizante de ½″ verifica en todo el rango (peor 0,53); el bisel en K solo con los supuestos favorables. Pendientes del responsable: F6, §6.2.2 (bulón no calibrado en una unión con fatiga), S-U11, S-U17 y las decisiones D-62, D-71 y D-72. "
-                        f"Resto: máximo estático {fm(Us, 2)} ({cs['id']}). Fijar los 22 apoyos (corrida V19\\_V2\\_Fijo) no conviene: el larguero de la cinta pasa de 0,91 a 3,29."))
+         recomendacion=(f"Configuración adoptada (D-75, D-76): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \\textbf{{asiento 94×200 y chapa vertical 80×200 de ½″ en los 22}}, calce 20×180×6,35 con doble filete, poste de 190,95, "
+                        "1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. "
+                        f"Máximo estático {fm(Us, 2)} ({cs['id']}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
+                        "Fijar los 22 apoyos no conviene (corrida V19\\_V2\\_Fijo: el larguero de la cinta llega a 3,29). "
+                        "\\textbf{{Estado: abierta hasta la segunda revisión independiente y la confirmación del responsable de S-U11 y S-U17}} (normas §15.1)."))
 B = {}
-B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de 6,35 (tubo 120); calce 20×180; 1 M20 en colisa a 50'),
+B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de ½″ (D-75); calce 20×180×6,35; 1 M20 sin pretensar en colisa a 50 (D-76)'),
               fila('Fijos (2, extremo H)', 'asiento 94×200 y chapa 80×200 de ½″; calce 20×180; 2 M20 pretensados a ±60, a 50'),
               fila('Común', 'poste 80×80×6,35; cartelas 65×65 y cubrejuntas 50×150 del tubo 120')]
 B['RESUMEN_PORTADA'] = [fila('Verificación estática (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
 B['REVISIONES'] = [fila('0–3', '5 al 9 de diciembre de 2026', 'Ver Rev. 4.'),
                    fila('4', '10 de diciembre de 2026', 'RISA V19\\_V2 y V19\\_Roz; opción C; 1 bulón en deslizantes (D-71); fijos de ½″ (D-72).'),
-                   fila('5', P['fecha'], 'Geometría final de los STEP del 10/12 (asiento 94, chapa 80, calce 20×180 a 15 de la chapa, bulones a 50, poste del fijo 190,95). '
+                   fila('5', P['fecha'], 'Geometría final de los STEP del 10/12 (asiento 94, chapa 80, calce 20×180 a 15 de la chapa, bulones a 50) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). '
                         'Retroceso de $F_t$ por el bulón en la fatiga de la chapa vertical. W7 del fijo = 6. Control Shigley lado a lado. Curvas de fatiga cotejadas con el escaneo. Desarrollo completo con DCL y DCE.')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.2.5; §4 t.4; §5.1–5.3 t.5–6; §5.4.3 t.7; §6.1 t.10; §6.2 t.11; §6.3 t.12–13; §7.1–7.3, t.18 y t.21 (clase C)', 'Rige'),
                      fila('CIRSOC 301-2018', 'F.1 ($\\phi_b=0{,}90$), F.11.1, t.J.2.5 ($\\phi=0{,}60$)', 'Control (D-66)'),
@@ -329,16 +331,14 @@ def _fr(c_):
     return fila(f"{{\\footnotesize {c_['id']}}}", f"{{\\footnotesize {tx(c_['titulo'])}: ISO {pct(c_['U'])}" + (f"; Shigley $n={fm(SHp(shid)['n'], 1)}$" if shid else '') + "}",
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
-B['TABLA_RESUMEN'] = [r.replace('\\cumple', 'a decidir (§6.2.2)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item \\textbf{F6 del deslizante}: ½″ (verifica en todo el rango) o bisel en K (depende de S-U11 y S-U17). Bulón a 45 y chapa de 220: descartadas.',
-                   '\\item §6.2.2: bulón no calibrado del deslizante en una unión con fatiga (no pretensar: la corrida V19\\_V2\\_Fijo muestra que fijar los 22 apoyos sobrecarga el larguero de la cinta, 3,29).',
-                   '\\item S-U11 (contacto) y S-U17 (ancho efectivo): definir; o un FEA local con acuerdo del responsable.',
-                   '\\item D-62, D-71 y D-72: actualizar según lo que se defina (revisión independiente, M6).',
-                   '\\item S6: rehacer $k_p$ con la tensión de la TS de la misma combinación.',
+B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
+B['PENDIENTES'] = ['\\item S-U11 (contacto repartido) y S-U17 (ancho efectivo 200): con ½″ no deciden el resultado (peor F6 0,53); confirmar que quedan definidos así.',
+                   '\\item S-U18: postes de los deslizantes de 197,3 en el modelo de RISA contra 190,95 en el diseño (6,35 mm de diferencia de altura).',
                    '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
+                   '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
-                   '\\item Segunda revisión independiente y del responsable.']
+                   '\\item Segunda revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{\\_genera\\_calc.py} y \\texttt{\\_shigley\\_block.py}: arman \\texttt{calc.py} de la Rev.~5 desde la Rev.~4 (cambios trazables).',
                 '\\item \\texttt{calc.py}: todas las verificaciones (\\texttt{checks\\_v5.json}; con \\texttt{DATOS=V19\\_Roz}, \\texttt{checks\\_v5\\_roz.json}).',
                 '\\item \\texttt{\\_relevar\\_t21.py}: control del relevamiento de la t.21. \\texttt{figuras.py}: figuras. \\texttt{build.py}: esta memoria.']
@@ -354,7 +354,8 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas
        dict(id='S-U12', dato='Reparto de $M_z$ entre voladizos', valor='mitad por lado', fuente='criterio', impacto='S9c, S9d, S9g', estado='a verificar'),
        dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=28{,}2$ (desl.), 31,35 (fijo)', fuente='STEP 10/12', impacto='S9*', estado='a verificar'),
        dict(id='S-U15', dato='Holgura arandela–radio de la UPN', valor='43,65 contra ≈38,5', fuente='catálogo UPN 140', impacto='montaje', estado='a verificar'),
-       dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200 (toda la chapa); rango 137–180', fuente='a definir por el responsable', impacto='F5, F6, F10, S11, S12', estado='a definir'),
+       dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200; con ½″ verifica aun con 137 (F6 0,53)', fuente='a definir por el responsable', impacto='F5, F6, F10, S11, S12', estado='a definir'),
+       dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño (D-75)', fuente='STEP 10/12 y modelo V19\\_V2', impacto='esfuerzos de los postes', estado='a verificar'),
        dict(id='S-U02', dato='Corte en soldaduras, clase C, t.24', valor='56 / 65 MPa ($\\kappa=-1$)', fuente='lectura de la pág. 39', impacto='F3, F9', estado='a verificar'),
        dict(id='S-U03', dato='Sección del poste 80×80×6,35', valor='$r_{ext}=2t$', fuente='STEP', impacto='S1, S2, S7, F1, F2', estado='a verificar'),
        dict(id='S-U05', dato='Acero de los tubos (y de las chapas cortadas del tubo 120)', valor='$f_y\\ge235\\MPa$, equivalente a Fe 360 de la ISO', fuente='IRAM-IAS U 500-2592', impacto='todas', estado='a verificar'),

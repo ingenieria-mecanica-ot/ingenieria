@@ -107,5 +107,30 @@ for t_, det_, lab_ in ((6.35, 'K4', '6,35 filete (452, K4)'), (6.35, 'K3', '6,35
                     best = max(best, abs(hi)/sD(det_, k, True))
             SENS.append(dict(caso=lab_, b=b_, e=round(ep_, 1), U=round(best, 3)))
 json.dump(dict(checks=C, SH=SH, FAT=FAT, SENS=SENS,""")
+
+# ---- D-75 (Fede 10/12 21:47): deslizantes de ½″ (asiento 94×200 y chapa vertical 80×200), calce 6,35; e_v = 30,85 + 0,5
+rep("'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=28.2,     # deslizante: 6,35 del tubo 120; e_v = 27,675 + 0,5 (S-U14)\n            txt='6,35 del tubo 120')}",
+    "'C': dict(t=12.7, b_as=94.0, w_in=5, w_out=5, e_v=31.35,    # deslizante: ½″ (D-75); e_v = 30,85 + 0,5 (S-U14)\n            txt='½″, asiento 94')}")
+# ---- revisión indep. M9: S6 con la tensión del TS de la MISMA combinación que F_c (bloque 9 de RISA, barra bajo el poste fijo)
+rep("f_ts = max(-v['smin'] for k, v in TS.items() if k.endswith('|I-III'))",
+    """def _f_ts(w):
+    import lzma as _lz, csv as _cs
+    run, p_, s_, lc_ = w; barra = TS[f'{p_}|I-III']['barra']
+    f_ = HERE.parents[2] / 'datos-risa' / ('V19_Roz' if ROZ else 'V19_V2') / f'Scrapper_V19_Integrado_{run}.txt.xz'
+    ext = {}; lc = m_ = None
+    for l in _lz.open(f_, 'rt', errors='replace'):
+        if l.count(',') != 15: continue
+        r = next(_cs.reader([l], quotechar="'"))
+        if r[3] not in ('max', 'min'): continue
+        if r[1]: lc, m_ = int(r[1]), r[2]
+        if lc == lc_ and m_ == barra: ext[r[3]] = [float(x) for x in r[4:16:2]]
+        if len(ext) == 2: break
+    mx, mn = ext['max'], ext['min']
+    My = max(abs(mx[4]), abs(mn[4]))*1e6; Mz = max(abs(mx[5]), abs(mn[5]))*1e6
+    return -(-mx[0]*1e3/1870.71 - (My + Mz)/(1.704e6/40)), barra
+f_ts, _barra6 = _f_ts(wFc)""")
+rep("f'RISA V2 ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.'",
+    "f'RISA ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.'")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
