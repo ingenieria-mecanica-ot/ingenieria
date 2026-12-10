@@ -17,7 +17,10 @@ import csv, glob, gzip, json, lzma, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'datos-risa', 'V19_V2'))
+SET = os.environ.get('DATOS', 'V19_V2')          # V19_Roz: corrida de prueba con el caso Rozamiento (10/12), LC 8–133
+SRC = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'datos-risa', SET))
+SUF = '' if SET == 'V19_V2' else '_roz'
+LCMAX = 96 if SET == 'V19_V2' else 132   # el reporte V19_Roz trae LC 8–132 (la 133 de prueba no se exportó)
 FIX = {'M306', 'M308'}
 post, iface, nudos = {}, {}, {}
 for f in sorted(glob.glob(os.path.join(SRC, 'Scrapper_V19_Integrado_*_35.txt.xz'))):
@@ -43,7 +46,7 @@ for f in sorted(glob.glob(os.path.join(SRC, 'Scrapper_V19_Integrado_*_35.txt.xz'
         if len(r) == 10 and r[3] in ('1', '2', '3', '4', '5', 'I', 'J') and "'NC'" not in l:
             if r[1] not in ("''", ''):
                 lc, m = int(r[1]), r[2].strip("'")
-            if m in mem and 8 <= lc <= 96:
+            if m in mem and 8 <= lc <= LCMAX:
                 v = [float(x) for x in r[4:10]]
                 if r[3] == 'J': J[(m, lc)] = v
                 elif r[3] in '12345': P[m][r[3]][str(lc)] = v
@@ -53,14 +56,14 @@ for f in sorted(glob.glob(os.path.join(SRC, 'Scrapper_V19_Integrado_*_35.txt.xz'
         z = np.array([0, 0, 1.]); y = np.cross(z, x)
         nudos[p] = {'I': nod[i].tolist(), 'J': nod[j].tolist(), 'fijo': p in FIX}
         o[p] = {}
-        for lc in range(8, 97):
+        for lc in range(8, LCMAX + 1):
             v = J[(p, lc)]
             F = v[0]*x + v[1]*y + v[2]*z          # extremo J en ejes globales
             # signo de rev-3/iface_fijo.py (verificado por equilibrio en la Rev. 2): sobre la cinta = −(−F_J) = +F_J
             o[p][str(lc)] = [round(float(c), 4) for c in F]
 n = {k: sum(len(v[e]) for v in d.values() for e in v) for k, d in post.items()}
-assert len(post) == 7 and all(x == 22*5*89 for x in n.values()), n
-json.dump(post, gzip.open(os.path.join(HERE, 'postes_v2.json.gz'), 'wt'))
-json.dump(iface, gzip.open(os.path.join(HERE, 'iface_v2.json.gz'), 'wt'))
-json.dump(nudos, open(os.path.join(HERE, 'postes_v2_nudos.json'), 'w'), indent=0)
+assert all(x == 22*5*(LCMAX - 7) for x in n.values()), n
+json.dump(post, gzip.open(os.path.join(HERE, f'postes_v2{SUF}.json.gz'), 'wt'))
+json.dump(iface, gzip.open(os.path.join(HERE, f'iface_v2{SUF}.json.gz'), 'wt'))
+json.dump(nudos, open(os.path.join(HERE, f'postes_v2{SUF}_nudos.json'), 'w'), indent=0)
 print('ok', len(post), 'corridas', sorted(post))

@@ -40,12 +40,17 @@ def sD(det, k, tr=True):
 tDw_m1, tDp_m1 = 56.0, 65.0                      # t.24 clase C, κ = −1 (Rev. 3)
 
 # ------------------------------------------------------------------ datos RISA V2
-PF = json.load(gzip.open(HERE / 'postes_v2.json.gz', 'rt'))
-IF = json.load(gzip.open(HERE / 'iface_v2.json.gz', 'rt'))
+import os as _os
+ROZ = _os.environ.get('DATOS') == 'V19_Roz'          # corrida de prueba con el caso Rozamiento en RISA (10/12)
+_S = '_roz' if ROZ else ''
+PF = json.load(gzip.open(HERE / f'postes_v2{_S}.json.gz', 'rt'))
+IF = json.load(gzip.open(HERE / f'iface_v2{_S}.json.gz', 'rt'))
 TS = json.load(open(HERE / 'ts_global_v2.json'))
 FIX = {'M306', 'M308'}
 GR = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
 LC_U = range(8, 69)
+if ROZ:   # caso II con rozamiento en RISA: LC 18–53 (+1,33) y 97–132 (−1,33)
+    GR['II'] = list(range(18, 54)) + list(range(97, 133)); LC_U = list(range(8, 69)) + list(range(97, 133))
 caso = lambda lc: next(g for g, r in GR.items() if lc in r)
 def risa(g, est, lcs=LC_U):
     for r, d in PF.items():
@@ -318,7 +323,7 @@ for o, P in OPC.items():
 # asiento–poste; cada deslizante en la cara del asiento (250 del eje del TS).
 MU_R = 0.25
 LINE = {}
-NUD = json.load(open(HERE / 'postes_v2_nudos.json'))
+NUD = json.load(open(HERE / f'postes_v2{_S}_nudos.json'))
 for p_, v_ in NUD.items(): LINE.setdefault(round(v_['I'][2]), []).append(p_)
 def roz():
     for z_, ps in LINE.items():
@@ -328,7 +333,7 @@ def roz():
                 Hr = MU_R*sum(max(0.0, IF[r][p_][str(lc)][1]) for p_ in sl)*1e3
                 yield Hr, fx, sl, r, lc
 best = {}
-for Hr, fx, sl, r, lc in roz():
+for Hr, fx, sl, r, lc in ([] if ROZ else roz()):   # con V19_Roz el rozamiento ya está en RISA
     v1 = PF[r][fx]['1'][str(lc)]; v5 = PF[r][fx]['5'][str(lc)]; v4 = PF[r][fx]['4'][str(lc)]
     # R1 poste fijo en la base
     s1 = abs(v1[0])*1e3/A_p + (abs(v1[4]) + abs(v1[5]))*1e6/S_p + Hr*290/S_p
@@ -352,7 +357,7 @@ TXT = {'R1': ('Poste fijo 80×80', 'Poste fijo: base con el rozamiento de su lí
        'R15': ('Bulones', 'Bulones del fijo con el rozamiento: deslizamiento', 'ISO 5049-1 §3.2.5, §6.3'),
        'R10': ('Soldaduras', 'Filete asiento–poste del fijo (4 lados) con el rozamiento', 'ISO 5049-1 §3.2.5, §6.1'),
        'R2': ('Poste deslizante 80×80', 'Poste deslizante: base con su μ·N', 'ISO 5049-1 §3.2.5, §5.3')}
-for k_, (u_, Hr, p_, r, lc) in best.items():
+for k_, (u_, Hr, p_, r, lc) in ({} if ROZ else best).items():
     g_, tit, ref = TXT[k_]
     add(k_, g_, tit, ref, f'H_r = {Hr/1e3:.2f} kN (×ν, μ = 0,25)', u_,
         f'{p_}, LC {lc}, corrida {r.replace("_", " ")}: H_r y los esfuerzos de RISA de la misma combinación de caso II.', lc=lc)
@@ -363,12 +368,12 @@ for k_, (u_, Hr, p_, r, lc) in best.items():
 # 0,93·A; AISC 360-22 B4.2 a leer); rigidez del DAM (S-U08). Uso sin φ = UC·0,9; FS limpio = ν/(UC·0,9).
 import csv as _csv, glob as _glob, lzma as _lzma
 _UC = {}
-for f in sorted(_glob.glob(str(HERE.parents[2] / 'datos-risa' / 'V19_V2' / 'Scrapper_V19_Integrado_*_35.txt.xz'))):
+for f in sorted(_glob.glob(str(HERE.parents[2] / 'datos-risa' / ('V19_Roz' if ROZ else 'V19_V2') / 'Scrapper_V19_Integrado_*_35.txt.xz'))):
     run = Path(f).name[len('Scrapper_V19_Integrado_'):-len('.txt.xz')]
     for l in _lzma.open(f, 'rt', errors='replace'):
         if l.count(',') == 14 and ",'M" in l:
             r = next(_csv.reader([l], quotechar="'"))
-            if r[2] in PF[run] and r[1].isdigit() and int(r[1]) < 69:
+            if r[2] in PF[run] and r[1].isdigit() and int(r[1]) in LC_U:
                 try: uc, ucv = float(r[4]), float(r[6])
                 except ValueError: continue
                 k = 'fijo' if r[2] in FIX else 'desl'
@@ -386,7 +391,7 @@ def corners(v):            # tensión de esquina desde los esfuerzos (tracción 
     return [(-v[0] + sy*v[4]/40*1 + sz*v[5]/40*1) for sy in (1, -1) for sz in (1, -1)]
 for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
     best = (0,)
-    for p in PF['CENTRADO_35']:
+    for p in PF[next(iter(PF))]:
         if (p in FIX) != g: continue
         for s in '123':
             V = np.array([[(-v[0]*1e3/A_p + sy*v[4]*1e6/S_p + sz*v[5]*1e6/S_p) for sy in (1, -1) for sz in (1, -1)]
@@ -411,7 +416,7 @@ add('F11', 'Fatiga', 'TS bajo el poste fijo: tensión normal global en los pies 
     f'σ_max = {g_hi:.1f}; σ_min = {g_lo:.1f}; κ = {kg:.2f}; σ_D = {sdg:.1f}', abs(g_hi)/sdg, 'Extremos de toda la barra M42 (cota).', 'fatiga')
 def _f12(g):
     best = (0,)
-    for p in PF['CENTRADO_35']:
+    for p in PF[next(iter(PF))]:
         if (p in FIX) != (g == 'fijo'): continue
         for s in '45':
             V = [PF[r][p][s][str(lc)] for r in PF for lc in GR['I']]
@@ -428,7 +433,7 @@ for id_, nm, g in (('F12', 'fijo', 'fijo'), ('F12b', 'deslizante', 'desl')):
         f'σ_max = {hi:.1f}; σ_min = {lo:.1f}; κ = {k:.2f}; σ_D = {sd:.1f}', u, f'{p}, est. {s}, caso I ÷ 1,5.', 'fatiga')
 def _f12_3(g):
     best = (0,)
-    for p in PF['CENTRADO_35']:
+    for p in PF[next(iter(PF))]:
         if (p in FIX) != (g == 'fijo'): continue
         for s in '45':
             V = np.array([PF[r][p][s][str(lc)] for r in PF for lc in GR['I']])*np.array([1e3, 1e3, 1e3, 1e6, 1e6, 1e6])
@@ -447,7 +452,7 @@ for id_, nm, g in (('F12L', 'fijo', 'fijo'), ('F12bL', 'deslizante', 'desl')):
 # chapa vertical, su filete y el asiento: F_t de la interfaz, poste por poste (rango real de RISA, caso I ÷ 1,5)
 def ft_rango(g):
     out = []
-    for p in IF['CENTRADO_35']:
+    for p in IF[next(iter(IF))]:
         if (p in FIX) != (g == 'fijo'): continue
         fz = np.array([IF[r][p][str(lc)][2] for r in IF for lc in GR['I']])*1e3
         hi = fz[np.argmax(abs(fz))]; lo = fz.min() if hi > 0 else fz.max()
@@ -485,6 +490,6 @@ for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
             f'{p}: rango real por poste, caso I ÷ 1,5.', 'fatiga', opc=f'L{n}')
 
 json.dump(dict(checks=C, Fv={g: Fv[g][0] for g in Fv}, Ft={g: Ft[g][0] for g in Ft}, Fup=Fup, Hf=Hf),
-          open(HERE / 'checks_v2.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          open(HERE / f'checks_v2{_S}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']:6s} {c['U']:5.2f} {('' if c['Uc'] is None else f'{c[chr(85)+chr(99)]:.2f}'):>5s} FS {c['FS']}  {c['titulo']}")
