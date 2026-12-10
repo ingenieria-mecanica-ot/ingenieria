@@ -32,7 +32,7 @@ w_lim = min(113*1.5, 127*1.33, 141*1.2)          # ISO t.10, Fe 360, filete, ×�
 wc_lim = min(130*1.5, 145*1.33, 163*1.2)
 b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, fila 5.6 (cota)
 Ta = 33.2e3                                      # ISO t.14, M20 10.9, μ 0,3, caso I
-FEXX = 480.0                                     # SUPUESTO S-U09
+FEXX = 480.0                                     # E70 (Fede 10/12: 70 ksi = 482,6 MPa; 480 del lado seguro). S-U09 cerrado
 phi_b, phi_w = 0.90, 0.60                        # CIRSOC 301-2018 F.1 y Tabla J.2.5
 CV = json.load(open(HERE / 'curvas_iso5049_t20_t21.json'))
 def sD(det, k, tr=True):
