@@ -78,13 +78,13 @@ e_c = (5 + Hch)/2                                   # resultante del contacto re
 l_vol = (Lch - bp)/2                                # voladizo del asiento fuera del poste: 60
 a5, a6 = 0.707*5, 0.707*6
 OPC = {'A': dict(t=12.7, b_as=100.0, w_in=5, w_out=8,   # filete interior 4 -> 5: mínimo de CIRSOC 301-2018 t.J.2.4 (revisión indep. 10/12)
-            e_v=6.35 + 5 + 1 + 10,   # D-73 (Fede 10/12): calce de 6,35 también en el fijo (la UPN chocaba con el filete 5): peso a 22,35 del eje de la chapa ½″ (S-U14)
+            e_v=6.35 + 5 + 10 + 10,   # D-73/D-75: calce también en el fijo, a 10 del pie de W8 (doble filete W9): peso a 31,35 del eje de la chapa ½″ (S-U14)
             txt='½″ + calce'),
        'B': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, txt='6,35 del tubo 120×120'),  # B: Fede 10/12, r_ext = 2t = ½″, r_int = ¼″ -> cara plana 94,6; asiento 94 centrado: 7 mm por lado, filete 5 en los 4 lados
        # C (10/12): B + calce de 6,35 del tubo (20 de ancho, 180 de largo) bajo el ala de la UPN, a 1 mm del filete 5: levanta la
-       # UPN 6,35 por encima del filete y lleva el peso cerca de la chapa (e_v = 3,2 + 5 + 1 + 10 = 19, SUPUESTO S-U14);
+       # UPN 6,35 por encima del filete y lleva el peso cerca de la chapa (D-75, Fede 10/12: a 10 del pie de W8 para soldarlo a los dos lados: e_v = 3,2 + 5 + 10 + 10 = 28,2, SUPUESTO S-U14);
        # en el fijo la chapa vertical y el asiento son dobles (2 × 6,35 del tubo, soldadas en los bordes: cada una la mitad).
-       'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=19.0, nch={'fijo': 2, 'desl': 1}, nas={'fijo': 2, 'desl': 1},
+       'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=3.2 + 5 + 10 + 10, nch={'fijo': 2, 'desl': 1}, nas={'fijo': 2, 'desl': 1},
                  txt='6,35 del tubo + calce junto a la chapa')}
 
 C = []

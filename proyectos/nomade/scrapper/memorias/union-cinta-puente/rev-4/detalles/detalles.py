@@ -83,7 +83,8 @@ def corte(T, detalle=False):
         o.append(fil((x, HP), sx, -1, wp))
     c0, c1 = T['calce']
     o.append(rect(c0, ya, c1, ya + TP, 'chapa corte fina'))
-    o.append(fil((c1, ya), 1, 1, 5))                                 # W9 del lado libre del calce
+    o.append(fil((c1, ya), 1, 1, 5))                                 # W9 a los dos cantos del calce
+    o.append(fil((c0, ya), -1, 1, 5))
     yb = ya + TP                                                     # base de la UPN
     xw = xi; u = UPN
     o.append(f'\\draw[sg/oculta] {pt(xw,yb)}--{pt(xw+u["b"],yb)}--{pt(xw+u["b"],yb+u["tf"])}--{pt(xw+u["tw"],yb+u["tf"])}--'
@@ -120,7 +121,7 @@ def corte(T, detalle=False):
         o.append(lbl((xi + 3.5, yb + 56), (R, yb + 62), 'UPN 140 (cinta), en trazos'))
         o.append(wsym((xi + 1.7, ya + 1.7), (R, ya + 52), wi, ref='W8 (la UPN apoya sobre el calce\\\\y no lo toca)'))
         o.append(lbl((c0 + 10, ya + TP/2), (R, ya + 32), 'calce 20×180×6,35' + ('' if T['calce_ok'] else ' (PROPUESTA)')))
-        o.append(wsym((c1 + 1.7, ya + 1.7), (R, ya + 14), 5, ref='W9'))
+        o.append(wsym((c1 + 1.7, ya + 1.7), (R, ya + 14), 5, ref='W9 (×2: los dos cantos del calce)'))
         o.append(lbl((xa1 - 4, HP + t/2), (R, HP - 6), T['asiento_txt']))
         return '\n'.join(x for x in o if x)
     # cotas (desde bordes de pieza)
@@ -198,7 +199,7 @@ def lateral(T):
     o.append(lbl((-30, -40), (-170, -45), 'TS 80×80×6,35 (corte)'))
     return '\n'.join(o)
 
-CALCE = (X_ALMA + 5 + 1, X_ALMA + 5 + 1 + 20)       # a 1 del pie del filete W8; 20 de ancho
+CALCE = (X_ALMA + 5 + 10, X_ALMA + 5 + 10 + 20)     # a 10 del pie de W8 (espacio para el W9 de ese lado y el electrodo); 20 de ancho
 DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='caras planas, 4 × 54,6', HP=197.3, w6_todo=False,
             asiento_txt='asiento 94×200×6,35\\\\(cara del tubo 120×120)', chapa_txt='chapa vertical 80×200×6,35\\\\(cara del tubo 120×120)',
@@ -211,20 +212,20 @@ FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7',
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10 y chaflán 32,5 (P6) & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×6,35, centrado en el poste & F-24 & cara del tubo 120×120\\
 Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 46,35 del asiento & F-24 & cara del tubo 120×120\\
-Calce & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, \textbf{190,95} sobre la cara del TS (6,35 menos que el deslizante: la UPN queda a la misma altura, D-73) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10 y chaflán 32,5 (P6) & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 100×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 46,35 del asiento & F-24 & chapa láser\\
-Calce (D-73) & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Calce (D-73) & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
@@ -233,7 +234,7 @@ W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especia
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 8 & 200 & \\
 W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
-W9 & Calce – asiento & 5 & lado libre 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
+W9 & Calce – asiento & 5 & los dos cantos 2×180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes de presentar el calce\\\bottomrule\end{tabular}""",
 }
 
 def pagina(T, tab):

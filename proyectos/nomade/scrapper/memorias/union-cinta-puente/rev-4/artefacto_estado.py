@@ -32,7 +32,7 @@ from cambios_step import html_cambios
 CAMBIOS = html_cambios({'S15': (1.20, 0.61), 'F6bC': (1.68, 0.90), 'F6bC90': (1.01, 0.90), 'S9gbC': (1.50, 0.69)})
 html = f"""
 <h2>Estado actual (10/12) · RISA V19_V2 (35 kN, D-67) · memoria Rev. 4 (borrador, no se emite)</h2>
-<div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U11 (contacto UPN–chapa repartido), S-U12 (M<sub>z</sub> mitad por lado), S-U14 (calce de 20 a 1 mm del filete: peso a 19 mm del eje de la chapa vertical), S-U15 (bulón del deslizante a 46,35 sobre el asiento, radio de la UPN de catálogo), S-U01/S-U02/S-025/S-027 (tablas de fatiga y arandela). Revisión independiente hecha e incorporada; el rozamiento ya está corrido en RISA (V19_Roz); IDEA del fijo sigue pendiente. Cerrados: S-U09 (electrodo E70 del taller) y S-U10 (radios del tubo).</div>
+<div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U11 (contacto UPN–chapa repartido), S-U12 (M<sub>z</sub> mitad por lado), S-U14 (calce de 20 a 10 mm del pie de W8: peso a 28,2 mm del eje de la chapa del deslizante y 31,35 en el fijo), S-U15 (bulón del deslizante a 46,35 sobre el asiento, radio de la UPN de catálogo), S-U01/S-U02/S-025/S-027 (tablas de fatiga y arandela). Revisión independiente hecha e incorporada; el rozamiento ya está corrido en RISA (V19_Roz); IDEA del fijo sigue pendiente. Cerrados: S-U09 (electrodo E70 del taller) y S-U10 (radios del tubo).</div>
 
 {CAMBIOS}
 <h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>
@@ -48,15 +48,21 @@ html = f"""
 <details open><summary><b>Soldaduras y notas</b></summary>
 <figure style="margin:10px 0"><figcaption class="small"><b>Tabla de soldaduras W1–W9 y notas</b></figcaption><img src="detalle-5.svg" alt="Tabla de soldaduras W1–W9 y notas" style="width:100%;border:1px solid var(--line);border-radius:6px;background:#fff"></figure>
 </details>
+<details open><summary><b>Piezas (placas): plano de cada una</b></summary>
+<p class="small">Vista de frente y de canto de cada placa, cotas desde bordes, agujeros y colisa acotados, escala, material, origen y cantidad por puente. Deslizante 6,35 × 200 × 80 del tubo 120 (elegido el 10 dic); fijo ½″ de 200 con 2 Ø22 a ±60; calce 20 × 180 a 10 de W8 con doble filete (D-75). Cartela y cubrejunta medidas del STEP UCP del 10 dic. <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>
+<figure style="margin:10px 0"><figcaption class="small"><b>P1 asiento y P2 chapa vertical del deslizante</b></figcaption><img src="pieza-1.svg" alt="P1 asiento y P2 chapa vertical del deslizante" style="width:100%;border:1px solid var(--line);border-radius:6px;background:#fff"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>P3 asiento y P4 chapa vertical del fijo; P5 calce; P6 cartela</b></figcaption><img src="pieza-2.svg" alt="P3 asiento y P4 chapa vertical del fijo; P5 calce; P6 cartela" style="width:100%;border:1px solid var(--line);border-radius:6px;background:#fff"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>P7 cubrejunta, P8 arandela-placa y lista de piezas</b></figcaption><img src="pieza-3.svg" alt="P7 cubrejunta, P8 arandela-placa y lista de piezas" style="width:100%;border:1px solid var(--line);border-radius:6px;background:#fff"></figure>
+</details>
 
 <h3>Diseño que verifica: deslizantes del tubo 120×120×6,35, fijos de ½″ (D-71, D-72)</h3>
 <div class="tbl"><table><tr><th>Pieza</th><th>Deslizante (20)</th><th>Fijo (2, extremo H = M306/M308)</th><th>De dónde sale</th></tr>
 <tr><td>Poste</td><td colspan="2">Tubo 80×80×6,35, 197 sobre el TS, sin diagonal 50×50</td><td>Tubo 80×80</td></tr>
-<tr><td>Cartelas (G10)</td><td colspan="2">2 × triángulo 65 × 65 × 6,35, filete 5 doble</td><td>Tubo 120×120</td></tr>
+<tr><td>Cartelas (G10)</td><td colspan="2">2 × 65 × 65 × 6,35 con despunte 10 y chaflán 32,5 (STEP), filete 5 doble</td><td>Tubo 120×120</td></tr>
 <tr><td>Cubrejuntas</td><td colspan="2">2 × 50 × 150 × 6,35 (60 sobre el TS, 90 sobre el poste), filete 5</td><td>Tubo 120×120</td></tr>
 <tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>100 × 200 × ½″</b> (CAD de hoy) + calce</td><td>Desliz.: tubo 120×120 · fijo: chapa ½″</td></tr>
 <tr><td>Chapa vertical</td><td>80 × 200 × 6,35, filetes 5 + 5</td><td><b>80 × 200 × ½″</b>, filetes 8 afuera + 5 adentro</td><td>Desliz.: tubo 120×120 · fijo: chapa ½″</td></tr>
-<tr><td>Calce (nuevo)</td><td>20 × 180 × 6,35 bajo el ala de la UPN, a 1 mm del filete de la chapa vertical, soldado al asiento: levanta la UPN 6,35 (libra el filete 5) y apoya el peso cerca de la chapa</td><td>Igual, a 1 mm del filete 5 de la chapa ½″ (D-73)</td><td>Tubo 120×120</td></tr>
+<tr><td>Calce (nuevo)</td><td>20 × 180 × 6,35 bajo el ala de la UPN, a 10 mm del pie del filete W8, soldado al asiento a los dos cantos (W9 doble, D-75): levanta la UPN 6,35 (libra el filete) y apoya el peso a 28 mm de la chapa</td><td>Igual (D-73, D-75)</td><td>Tubo 120×120</td></tr>
 <tr><td>Filete asiento–poste</td><td>5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>6, en todo el perímetro, esquinas incluidas (D-69)</td><td>—</td></tr>
 <tr><td>Bulón</td><td><b>1</b> M20 10.9 centrado, sin pretensar, en colisa + arandela-placa 8 mm (D-71)</td><td>2 M20 10.9 a ±60, pretensados, caras sin pintura</td><td>Comercial · arandela: chapa 8 (mínimo de norma)</td></tr>
 </table></div>

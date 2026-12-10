@@ -1,9 +1,8 @@
 """Planos de pieza (esquema tipo plano, estilo Shigley) de las placas de la unión cinta–puente.
 Uso: python piezas.py  -> piezas-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
-Geometría: STEP UCP Fijo y Móvil del 10/12 (19:53) con los cambios de cierre propuestos el 10/12 (20:39, A CONFIRMAR por Fede):
-  deslizante: asiento y chapa vertical de ½″, 120 de largo (chapa 90 de alto), colisa 22×50 centrada a 45 del borde inferior;
-  fijo: asiento ½″ 100×200, chapa vertical ½″ 90×200 con 2 Ø22 a ±60 y 45 del borde inferior;
-  calce 40×120×6,35 (los 22); cartela G10 65×65×6,35; cubrejunta 50×150×6,35; arandela-placa 8 del deslizante (S-027).
+Geometría elegida por Fede el 10/12 (20:44): deslizante 6,35 × 200 × 80 del tubo 120 (colisa 22×50 a 46,35 del borde inferior);
+  fijo ½″: asiento 100×200, chapa vertical 80×200 con 2 Ø22 a ±60 (D-71, D-72); calce 20×180×6,35 a 10 de W8, doble filete (D-75);
+  cartela y cubrejunta del STEP UCP del 10/12; arandela-placa 8 del deslizante (S-027).
 Cada pieza: vista de frente y canto, cotas desde bordes de pieza, material, origen y cantidad por puente."""
 import subprocess, shutil
 from pathlib import Path
@@ -19,9 +18,12 @@ def placa(P):
     global S
     L, A, t = P['L'], P['A'], P['t']
     S = min(0.055, 11.5/(L + 60))                  # la pieza y su canto entran en media hoja
-    o = [f'\\draw[chapa vista] {pt(0,0)} rectangle {pt(L,A)};']
-    if P.get('tri'):                                     # cartela: triángulo rectángulo de catetos L y A
-        o = [f'\\draw[chapa vista] {pt(0,0)}--{pt(L,0)}--{pt(0,A)}--cycle;']
+    rc = f",rounded corners={f(P['r']*S)}cm" if P.get('r') else ''
+    o = [f'\\draw[chapa vista{rc}] {pt(0,0)} rectangle {pt(L,A)};']
+    if P.get('poly'):                                    # contorno poligonal (cartela del STEP)
+        o = ['\\draw[chapa vista] ' + '--'.join(pt(x, y) for x, y in P['poly']) + '--cycle;']
+        o.append(cota((0, A), (32.5, A), 0.45, '32,5')); o.append(cota((L, 32.5), (L, 0), 0.45, '32,5'))
+        o.append(f'\\node[rotulo,anchor=west] at {pt(12,6)} {{despunte 10×10}};')
     for (x, y, d) in P.get('agujeros', []):
         o.append(f'\\draw[sg/visible,fill=white] {pt(x,y)} circle ({f(d/2*S)});')
         o.append(f'\\sgcentro{{{f(x*S)},{f(y*S)}}}{{{f((d/2+5)*S)}}}')
@@ -59,20 +61,21 @@ def placa(P):
     return '\n'.join(o)
 
 PIEZAS = [
-    dict(cod='P1', nombre='Asiento del deslizante', L=120, A=94, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
-         cant='20', nota='Sin agujeros. Centrado sobre el poste (7 por lado).'),
-    dict(cod='P2', nombre='Chapa vertical del deslizante', L=120, A=90, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-         colisas=[(60, 45, 50, 22)], nota='Colisa horizontal 22×50 centrada; eje a 45 del borde inferior (= 45 sobre el asiento).'),
+    dict(cod='P1', nombre='Asiento del deslizante', L=200, A=94, t=6.35, mat='F-24 (IRAM-IAS U 500-503), 6,35', origen='cara plana del tubo 120×120×6,35',
+         cant='20', nota='Sin agujeros. Centrado sobre el poste (7 por lado). Cara plana del tubo: 120 - 2 × 12,7 = 94,6.'),
+    dict(cod='P2', nombre='Chapa vertical del deslizante', L=200, A=80, t=6.35, mat='F-24, 6,35', origen='cara plana del tubo 120×120×6,35', cant='20',
+         colisas=[(100, 46.35, 50, 22)], nota='Colisa horizontal 22×50 centrada; eje a 46,35 del borde inferior (sobre el calce, S-U15).'),
     dict(cod='P3', nombre='Asiento del fijo', L=200, A=100, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
-         nota='Sin agujeros. Centrado sobre el poste (10 por lado); deja 12,8 de ceja para W7.'),
-    dict(cod='P4', nombre='Chapa vertical del fijo', L=200, A=90, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
-         agujeros=[(40, 45, 22), (160, 45, 22)], nota='2 Ø22 a ±60 del centro; eje a 45 del borde inferior. Cara de contacto con la UPN sin pintura (par pretensado).'),
-    dict(cod='P5', nombre='Calce', L=120, A=40, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='22',
-         nota='Mismo calce en los 22 apoyos. Filete 5 todo alrededor (W9); a 20 de la cara interior de la chapa vertical.'),
-    dict(cod='P6', nombre='Cartela G10', L=65, A=65, t=6.35, tri=True, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
-         nota='Triángulo rectángulo; los catetos van al TS y al poste (W2/W3, filete 5 doble).'),
-    dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
-         nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
+         nota='Sin agujeros. Centrado sobre el poste (10 por lado); deja 12,8 de ceja para W7 (filete 8).'),
+    dict(cod='P4', nombre='Chapa vertical del fijo', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
+         agujeros=[(40, 46.35, 22), (160, 46.35, 22)], nota='2 Ø22 a ±60 del centro; eje a 46,35 del borde inferior. Cara de contacto con la UPN sin pintura (par pretensado).'),
+    dict(cod='P5', nombre='Calce', L=180, A=20, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='22',
+         nota='Mismo calce en los 22 apoyos. A 10 del pie de W8 (15 de la cara interior de la chapa); filete 5 en los dos cantos y los extremos (W9). Soldar W8 antes.'),
+    dict(cod='P6', nombre='Cartela G10', L=65, A=65, t=6.35, poly=[(0, 10), (0, 65), (32.5, 65), (65, 32.5), (65, 0), (10, 0)],
+         mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
+         nota='Del STEP: despunte 10×10 en el rincón poste–TS y chaflán 32,5×32,5 en la punta. Los bordes de 65 van al TS y al poste (W2/W3, filete 5 doble).'),
+    dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, r=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
+         nota='Esquinas R6,35 (STEP). 60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
     dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=8, mat='F-24, chapa 8', origen='chapa láser', cant='20',
          agujeros=[(40, 20, 22)], nota='Bajo la cabeza del bulón, sobre la colisa (S-027).'),
 ]
@@ -97,10 +100,10 @@ DOC = r"""\documentclass[10pt]{article}
 \usepackage{shigley-tikz}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: piezas (esquema, no es plano)}
-\rhead{\small 10 dic 2026 · borrador · A CONFIRMAR}\cfoot{\small\thepage}
+\rhead{\small 10 dic 2026 · borrador · A VERIFICAR}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR / A CONFIRMAR:} medidas del STEP UCP Fijo y Móvil del 10/12 con los cambios de cierre propuestos el 10/12 (deslizante de ½″; fijo de 200 con bulones a ±60, chapa corrida 3,18 y asiento de 100), todavía sin confirmar por el responsable. S-027 (arandela-placa 8). Bulón a 45 del asiento (S-U15: medir en el CAD el choque de la arandela con el radio de la UPN). Cotas en mm desde bordes de pieza. Tolerancias, rebabas y marcado: según los planos de taller en las hojas Laurus de SolidWorks (D-64).}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} deslizante 6,35 × 200 × 80 del tubo 120 (elegido el 10/12); fijo ½″ de 200 con bulones a ±60, chapa corrida 3,18 y asiento de 100; calce 20 × 180 a 10 de W8 (D-75). Cartela y cubrejunta del STEP UCP del 10/12. S-027 (arandela-placa 8). Agujeros y colisa a 46,35 del borde inferior (S-U15: medir en el CAD el choque de la arandela con el radio de la UPN). Cotas en mm desde bordes de pieza. Tolerancias, rebabas y marcado: según los planos de taller en las hojas Laurus de SolidWorks (D-64).}
 
 \medskip
 """ + paginas() + r"""

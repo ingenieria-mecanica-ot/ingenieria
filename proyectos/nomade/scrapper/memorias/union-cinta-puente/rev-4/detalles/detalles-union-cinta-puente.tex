@@ -34,8 +34,9 @@
 \filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
 \filldraw[soldadura] (-1.08,5.33)--(-1.22,5.33)--(-1.08,5.19)--cycle;
 \filldraw[soldadura] (1.08,5.33)--(1.22,5.33)--(1.08,5.19)--cycle;
-\draw[chapa corte fina] (-0.50,5.50) rectangle (0.04,5.67);
-\filldraw[soldadura] (0.04,5.50)--(0.18,5.50)--(0.04,5.63)--cycle;
+\draw[chapa corte fina] (-0.26,5.50) rectangle (0.28,5.67);
+\filldraw[soldadura] (0.28,5.50)--(0.42,5.50)--(0.28,5.63)--cycle;
+\filldraw[soldadura] (-0.26,5.50)--(-0.39,5.50)--(-0.26,5.63)--cycle;
 \draw[sg/oculta] (-0.66,5.67)--(0.96,5.67)--(0.96,5.94)--(-0.47,5.94)--(-0.47,9.18)--(0.96,9.18)--(0.96,9.45)--(-0.66,9.45)--cycle;
 \node[rotulo pieza] at (0.26,8.69) {UPN 140};
 \node[rotulo,text=black!60] at (0.26,8.32) {(cinta)};
@@ -115,8 +116,9 @@
 \filldraw[soldadura] (-2.08,17.31)--(-1.66,17.31)--(-2.08,17.74)--cycle;
 \filldraw[soldadura] (-3.40,16.77)--(-3.83,16.77)--(-3.40,16.35)--cycle;
 \filldraw[soldadura] (3.40,16.77)--(3.83,16.77)--(3.40,16.35)--cycle;
-\draw[chapa corte fina] (-1.57,17.31) rectangle (0.13,17.85);
-\filldraw[soldadura] (0.13,17.31)--(0.55,17.31)--(0.13,17.74)--cycle;
+\draw[chapa corte fina] (-0.81,17.31) rectangle (0.89,17.85);
+\filldraw[soldadura] (0.89,17.31)--(1.32,17.31)--(0.89,17.74)--cycle;
+\filldraw[soldadura] (-0.81,17.31)--(-1.23,17.31)--(-0.81,17.74)--cycle;
 \draw[sg/oculta] (-2.08,17.85)--(3.02,17.85)--(3.02,18.70)--(-1.49,18.70)--(-1.49,28.90)--(3.02,28.90)--(3.02,29.75)--(-2.08,29.75)--cycle;
 \draw[arandela] (-3.30,19.12) rectangle (-2.62,23.38);
 \draw[hex] (-4.41,19.98) rectangle (-3.30,22.53);
@@ -129,10 +131,10 @@
 \sgcota[]{-4.00,16.77}{4.00,16.77}{-1.0001}{94}
 \sgcota[]{-4.00,17.31}{-2.62,17.31}{2.3001}{16,15}
 \sgcota[]{-2.62,17.31}{-2.08,17.31}{2.3001}{6,35}
-\sgcota[]{-2.08,17.85}{-1.57,17.85}{1.0001}{6}
-\sgcota[]{-1.57,17.85}{0.13,17.85}{1.0001}{20}
+\sgcota[]{-2.08,17.85}{-0.81,17.85}{1.0001}{15}
+\sgcota[]{-0.81,17.85}{0.89,17.85}{1.0001}{20}
 \sgcota[right]{4.00,16.77}{4.00,17.31}{-0.6}{6,35}
-\sgcota[right]{0.13,17.31}{0.13,17.85}{-1.6001}{6,35}
+\sgcota[right]{0.89,17.31}{0.89,17.85}{-1.6001}{6,35}
 \sgcota[]{-2.62,17.31}{-2.62,21.25}{2.6001000000000003}{46,35}
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,23.69)--(-2.79,22.41);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,23.69) {chapa vertical 80×200×6,35\\(cara del tubo 120×120)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,21.76)--(-4.41,21.93);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,21.76) {1 M20 10.9 sin pretensar (D-71)\\arandela-placa 8 sobre la colisa};
@@ -140,8 +142,8 @@
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.375,15.921)--(-3.74,16.63); \draw[line width=0.45pt] (-6.375,15.921)--(-7.825,15.921); \draw[line width=0.45pt] (-6.995,15.921)--(-6.995,16.091)--(-6.825,15.921); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (-7.025,15.921) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (-6.375,15.851)--(-7.825,15.851); \draw[line width=0.45pt] (-7.825,15.921)--(-7.945,16.021) (-7.825,15.921)--(-7.945,15.821); \node[font=\scriptsize,anchor=east,align=right,inner sep=1pt] at (-7.965,15.921) {W6 caras planas, 4 × 54,6};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,23.12)--(-1.79,22.61);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,23.12) {UPN 140 (cinta), en trazos};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.675,21.730)--(-1.94,17.45); \draw[line width=0.45pt] (4.675,21.730)--(6.125,21.730); \draw[line width=0.45pt] (5.295,21.730)--(5.295,21.900)--(5.465,21.730); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,21.730) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,21.660)--(6.125,21.660); \draw[line width=0.45pt] (6.125,21.730)--(6.245,21.830) (6.125,21.730)--(6.245,21.630); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,21.730) {W8 (la UPN apoya sobre el calce\\y no lo toca)};
-\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,20.03)--(-0.72,17.58);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,20.03) {calce 20×180×6,35};
-\draw[sg/fina,-{Stealth[length=3pt]}] (4.675,18.500)--(0.27,17.45); \draw[line width=0.45pt] (4.675,18.500)--(6.125,18.500); \draw[line width=0.45pt] (5.295,18.500)--(5.295,18.670)--(5.465,18.500); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,18.500) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,18.430)--(6.125,18.430); \draw[line width=0.45pt] (6.125,18.500)--(6.245,18.600) (6.125,18.500)--(6.245,18.400); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,18.500) {W9};
+\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,20.03)--(0.04,17.58);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,20.03) {calce 20×180×6,35};
+\draw[sg/fina,-{Stealth[length=3pt]}] (4.675,18.500)--(1.04,17.45); \draw[line width=0.45pt] (4.675,18.500)--(6.125,18.500); \draw[line width=0.45pt] (5.295,18.500)--(5.295,18.670)--(5.465,18.500); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,18.500) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,18.430)--(6.125,18.430); \draw[line width=0.45pt] (6.125,18.500)--(6.245,18.600) (6.125,18.500)--(6.245,18.400); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,18.500) {W9 (×2: los dos cantos del calce)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,16.26)--(3.66,17.04);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,16.26) {asiento 94×200×6,35\\(cara del tubo 120×120)};
 \draw[sg/fina,dashed] (-5.27,15.58) rectangle (3.83,23.38);
 \end{tikzpicture}
@@ -149,11 +151,11 @@
 \vspace{2mm}
 {\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10 y chaflán 32,5 (P6) & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×6,35, centrado en el poste & F-24 & cara del tubo 120×120\\
 Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 46,35 del asiento & F-24 & cara del tubo 120×120\\
-Calce & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}}
 \clearpage
@@ -180,8 +182,9 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
 \filldraw[soldadura] (-1.08,5.16)--(-1.24,5.16)--(-1.08,4.99)--cycle;
 \filldraw[soldadura] (1.08,5.16)--(1.24,5.16)--(1.08,4.99)--cycle;
-\draw[chapa corte fina] (-0.50,5.50) rectangle (0.04,5.67);
-\filldraw[soldadura] (0.04,5.50)--(0.18,5.50)--(0.04,5.63)--cycle;
+\draw[chapa corte fina] (-0.26,5.50) rectangle (0.28,5.67);
+\filldraw[soldadura] (0.28,5.50)--(0.42,5.50)--(0.28,5.63)--cycle;
+\filldraw[soldadura] (-0.26,5.50)--(-0.39,5.50)--(-0.26,5.63)--cycle;
 \draw[sg/oculta] (-0.66,5.67)--(0.96,5.67)--(0.96,5.94)--(-0.47,5.94)--(-0.47,9.18)--(0.96,9.18)--(0.96,9.45)--(-0.66,9.45)--cycle;
 \node[rotulo pieza] at (0.26,8.69) {UPN 140};
 \node[rotulo,text=black!60] at (0.26,8.32) {(cinta)};
@@ -263,8 +266,9 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \filldraw[soldadura] (-2.08,17.31)--(-1.66,17.31)--(-2.08,17.74)--cycle;
 \filldraw[soldadura] (-3.40,16.23)--(-3.91,16.23)--(-3.40,15.72)--cycle;
 \filldraw[soldadura] (3.40,16.23)--(3.91,16.23)--(3.40,15.72)--cycle;
-\draw[chapa corte fina] (-1.57,17.31) rectangle (0.13,17.85);
-\filldraw[soldadura] (0.13,17.31)--(0.55,17.31)--(0.13,17.74)--cycle;
+\draw[chapa corte fina] (-0.81,17.31) rectangle (0.89,17.85);
+\filldraw[soldadura] (0.89,17.31)--(1.32,17.31)--(0.89,17.74)--cycle;
+\filldraw[soldadura] (-0.81,17.31)--(-1.23,17.31)--(-0.81,17.74)--cycle;
 \draw[sg/oculta] (-2.08,17.85)--(3.02,17.85)--(3.02,18.70)--(-1.49,18.70)--(-1.49,28.90)--(3.02,28.90)--(3.02,29.75)--(-2.08,29.75)--cycle;
 \draw[arandela] (-3.50,19.72) rectangle (-3.16,22.78);
 \draw[hex] (-4.61,19.97) rectangle (-3.50,22.53);
@@ -277,10 +281,10 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \sgcota[]{-4.25,16.23}{4.25,16.23}{-1.0001}{100}
 \sgcota[]{-4.25,17.31}{-3.16,17.31}{2.3001}{12,8}
 \sgcota[]{-3.16,17.31}{-2.08,17.31}{2.3001}{12,7}
-\sgcota[]{-2.08,17.85}{-1.57,17.85}{1.0001}{6}
-\sgcota[]{-1.57,17.85}{0.13,17.85}{1.0001}{20}
+\sgcota[]{-2.08,17.85}{-0.81,17.85}{1.0001}{15}
+\sgcota[]{-0.81,17.85}{0.89,17.85}{1.0001}{20}
 \sgcota[right]{4.25,16.23}{4.25,17.31}{-0.6}{12,7}
-\sgcota[right]{0.13,17.31}{0.13,17.85}{-1.6001}{6,35}
+\sgcota[right]{0.89,17.31}{0.89,17.85}{-1.6001}{6,35}
 \sgcota[]{-3.16,17.31}{-3.16,21.25}{2.6001000000000003}{46,35}
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,23.69)--(-3.33,22.41);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,23.69) {chapa vertical 80×200×½″ (D-72)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,21.76)--(-4.61,21.93);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,21.76) {2 M20 10.9 pretensados a 0,7\,$R_{p0,2}$ (D-71)\\agujeros Ø22; caras sin pintura};
@@ -288,8 +292,8 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.375,15.381)--(-3.74,16.06); \draw[line width=0.45pt] (-6.375,15.381)--(-7.825,15.381); \draw[line width=0.45pt] (-6.995,15.381)--(-6.995,15.551)--(-6.825,15.381); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (-7.025,15.381) {z6}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (-6.375,15.311)--(-7.825,15.311); \draw[line width=0.45pt] (-6.375,15.381) circle (0.07); \draw[line width=0.45pt] (-7.825,15.381)--(-7.945,15.481) (-7.825,15.381)--(-7.945,15.281); \node[font=\scriptsize,anchor=east,align=right,inner sep=1pt] at (-7.965,15.381) {W6 sin cortar en las esquinas (D-69)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,23.12)--(-1.79,22.61);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,23.12) {UPN 140 (cinta), en trazos};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.675,21.730)--(-1.94,17.45); \draw[line width=0.45pt] (4.675,21.730)--(6.125,21.730); \draw[line width=0.45pt] (5.295,21.730)--(5.295,21.900)--(5.465,21.730); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,21.730) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,21.660)--(6.125,21.660); \draw[line width=0.45pt] (6.125,21.730)--(6.245,21.830) (6.125,21.730)--(6.245,21.630); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,21.730) {W8 (la UPN apoya sobre el calce\\y no lo toca)};
-\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,20.03)--(-0.72,17.58);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,20.03) {calce 20×180×6,35};
-\draw[sg/fina,-{Stealth[length=3pt]}] (4.675,18.500)--(0.27,17.45); \draw[line width=0.45pt] (4.675,18.500)--(6.125,18.500); \draw[line width=0.45pt] (5.295,18.500)--(5.295,18.670)--(5.465,18.500); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,18.500) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,18.430)--(6.125,18.430); \draw[line width=0.45pt] (6.125,18.500)--(6.245,18.600) (6.125,18.500)--(6.245,18.400); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,18.500) {W9};
+\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,20.03)--(0.04,17.58);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,20.03) {calce 20×180×6,35};
+\draw[sg/fina,-{Stealth[length=3pt]}] (4.675,18.500)--(1.04,17.45); \draw[line width=0.45pt] (4.675,18.500)--(6.125,18.500); \draw[line width=0.45pt] (5.295,18.500)--(5.295,18.670)--(5.465,18.500); \node[font=\scriptsize,anchor=south east,inner sep=0.5pt] at (5.265,18.500) {z5}; \draw[line width=0.35pt,dash pattern=on 1.2pt off 0.8pt] (4.675,18.430)--(6.125,18.430); \draw[line width=0.45pt] (6.125,18.500)--(6.245,18.600) (6.125,18.500)--(6.245,18.400); \node[font=\scriptsize,anchor=west,align=left,inner sep=1pt] at (6.265,18.500) {W9 (×2: los dos cantos del calce)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,15.72)--(3.91,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,15.72) {asiento 100×200×½″ (D-72)};
 \draw[sg/fina,dashed] (-5.27,15.04) rectangle (3.83,23.38);
 \end{tikzpicture}
@@ -297,11 +301,11 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \vspace{2mm}
 {\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, \textbf{190,95} sobre la cara del TS (6,35 menos que el deslizante: la UPN queda a la misma altura, D-73) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10 y chaflán 32,5 (P6) & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 100×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 46,35 del asiento & F-24 & chapa láser\\
-Calce (D-73) & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Calce (D-73) & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}}
 \clearpage
 \section*{Tabla de soldaduras (los dos tipos)}
@@ -312,7 +316,7 @@ W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especia
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 8 & 200 & \\
 W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
-W9 & Calce – asiento & 5 & lado libre 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}}
+W9 & Calce – asiento & 5 & los dos cantos 2×180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes de presentar el calce\\\bottomrule\end{tabular}}
 
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}
 \end{document}

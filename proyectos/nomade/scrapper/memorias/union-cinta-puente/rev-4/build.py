@@ -84,15 +84,16 @@ FIG = r"""
 \begin{scope}[xshift=6.6cm]
 \fill[acero!8] (-40,-45) rectangle (40,0); \draw[pz] (-40,-45)--(-40,0)--(40,0)--(40,-45); \draw[pz] (-33.65,-45)--(-33.65,0) (33.65,-45)--(33.65,0);
 \draw[pn] (-47,0) rectangle (47,6.35);
-\draw[pn] (-47,6.35) rectangle (-40.65,86.35);
-\fill[nueva!80!black] (-40.65,6.35)--(-35.65,6.35)--(-40.65,11.35)--cycle;
+\draw[pn] (-30.85,6.35) rectangle (-24.5,86.35);
+\fill[nueva!80!black] (-24.5,6.35)--(-19.5,6.35)--(-24.5,11.35)--cycle; \fill[nueva!80!black] (-30.85,6.35)--(-35.85,6.35)--(-30.85,11.35)--cycle;
 \fill[nueva!80!black] (-47,0)--(-40,0)--(-40,-6)--cycle; \fill[nueva!80!black] (47,0)--(40,0)--(40,-6)--cycle;
-\draw[pn] (-34.65,6.35) rectangle (-14.65,12.7);
-\draw[upn] (-40.65,12.7) rectangle (-33.65,152.7); \draw[upn] (-33.65,12.7) rectangle (26.35,22.7); \draw[upn] (-33.65,142.7) rectangle (26.35,152.7);
+\draw[pn] (-9.5,6.35) rectangle (10.5,12.7);
+\fill[nueva!80!black] (-9.5,6.35)--(-14.5,6.35)--(-9.5,11.35)--cycle; \fill[nueva!80!black] (10.5,6.35)--(15.5,6.35)--(10.5,11.35)--cycle;
+\draw[upn] (-24.5,12.7) rectangle (-17.5,152.7); \draw[upn] (-17.5,12.7) rectangle (35.5,22.7); \draw[upn] (-17.5,142.7) rectangle (35.5,152.7);
 \draw[ct] (-47,-55)--(47,-55) node[midway,below,font=\scriptsize]{94};
 \draw[ct] (62,0)--(62,6.35); \node[right,font=\scriptsize] at (63,3) {6,35};
 \draw[ct] (-62,6.35)--(-62,86.35) node[midway,left,font=\scriptsize]{80};
-\draw[->,>=stealth,line width=0.3pt] (60,40)--(-30,10); \node[right,font=\scriptsize,align=left] at (60,40) {calce 20×180×6,35\\a 1 del filete 5};
+\draw[->,>=stealth,line width=0.3pt] (60,40)--(2,10); \node[right,font=\scriptsize,align=left] at (60,40) {calce 20×180×6,35\\a 10 del pie de W8};
 \draw[->,>=stealth,line width=0.3pt] (60,-30)--(44,-3); \node[right,font=\scriptsize,align=left] at (60,-30) {filete asiento–poste\\fijos: 6 perimetral (D-69)};
 \node[font=\scriptsize] at (0,80) {UPN 140};
 \node[font=\bfseries\small,text=nueva!80!black] at (10,175) {PROPUESTA (opción C)};
@@ -213,7 +214,7 @@ Cambio de CAD pendiente: pasar los 4 apoyos del centro a deslizantes (colisas) y
 Pedido del responsable (09/12): cortar las chapas del tubo 120×120×6,35 del taller; en los 2 fijos, chapa de ½″ cortada (F.~Allegri 10/12: más simple que soldar dos de 6,35). La cara plana del tubo es de 94,6~mm ($r_{ext}=2t=$ ½″, $r_{int}=$ ¼″, dato de F.~Allegri 10/12). Configuración:
 \begin{enumerate}[nosep]
 \item \textbf{Asiento} 94×200 y \textbf{chapa vertical} 80×200, de 6,35, soldados entre sí (filete 5), en los 20 deslizantes. En los 2 fijos: asiento 100×200 y chapa vertical 80×200 de \textbf{½″}, filete chapa–asiento 8 afuera y 5 adentro, como el CAD de hoy (D-72), y el mismo calce (D-73: sin él la UPN choca con el filete 5 interior; con él el peso queda a 22,35 del eje de la chapa).
-\item \textbf{Calce} (todos los apoyos, D-73) 20×180×6,35 soldado al asiento a 1~mm del filete de la chapa vertical: levanta la UPN 6,35 por encima del filete y lleva el peso a 19~mm del eje de la chapa (SUPUESTO S-U14).
+\item \textbf{Calce} (todos los apoyos, D-73) 20×180×6,35 soldado al asiento a 10~mm del pie del filete interior W8 y soldado a los dos cantos (W9 doble; D-75): levanta la UPN 6,35 por encima del filete y lleva el peso a 28,2~mm del eje de la chapa en el deslizante y a 31,35 en el fijo (SUPUESTO S-U14).
 \item \textbf{Filete asiento–poste}: 5 en los deslizantes (caras planas, 4 × 54,6); \textbf{6 en todo el perímetro} en los fijos, esquinas R~12,7 incluidas ($L_w\approx298$~mm; D-69).
 \item Bulones M20 10.9 con arandela-placa de 8 (D-71): \textbf{1 centrado} sin pretensar en colisa en los deslizantes (RISA da el extremo articulado, $M_z=0$: el bulón solo toma el levantamiento); \textbf{2 a ±60} pretensados a $0{,}7R_{p0,2}$ en los fijos (toman $M_z$ como par).
 \end{enumerate}
@@ -280,7 +281,7 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='lectura d
        dict(id='S-U08', dato='Esfuerzos de RISA con el método de análisis directo de la AISC', valor='0,8$\\,EA$ y 0,8$\\,\\tau_b EI$; sin nocionales', fuente='D-65: no se re-corre', impacto='estáticas', estado='a verificar'),
        dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='resultante repartida', fuente='criterio de la Rev. 3', impacto='S11, S12, F5, F6, F10', estado='a verificar'),
        dict(id='S-U12', dato='Reparto de $M_z$ entre los voladizos del asiento', valor='mitad por lado', fuente='geometría UPN 140 y STEP UCP', impacto='S9c, S9d, S9g', estado='a verificar'),
-       dict(id='S-U14', dato='Posición del peso con el calce', valor='a 19 mm del eje de la chapa vertical', fuente='calce de 20 a 1 mm del filete 5', impacto='S9*C, S11*C, F*C', estado='a verificar')]
+       dict(id='S-U14', dato='Posición del peso con el calce', valor='a 28,2 mm (deslizante) y 31,35 mm (fijo) del eje de la chapa vertical', fuente='calce de 20 a 10 mm del pie de W8 (D-75)', impacto='S9*C, S11*C, F*C', estado='a verificar')]
 
 out = _H
 build(str(out), 'memoria-union-cinta-puente-rev4', P, B, body,
