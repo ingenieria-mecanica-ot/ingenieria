@@ -56,8 +56,8 @@ def corte(T):
              f'{pt(xw+u["tw"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"])}--{pt(xw,yb+u["h"])}--cycle;')
     o.append(f'\\node[rotulo pieza] at {pt(xw+38,yb+u["h"]/2)} {{UPN 140}};')
     o.append(f'\\node[rotulo,text=black!60] at {pt(xw+38,yb+u["h"]/2-14)} {{(cinta)}};')
-    # bulón horizontal a 40 sobre el asiento
-    yB = ya + 40; L0 = xc[0] - (8 if T['arandela'] else 0)
+    # bulón horizontal a 40 sobre la base de la UPN (con calce: 46,35 sobre el asiento; la arandela libra el radio de raíz del ala)
+    yB = yb + 40; L0 = xc[0] - (8 if T['arandela'] else 0)
     if T['arandela']:
         o.append(rect(L0, yB - 25, xc[0], yB + 25, 'arandela'))
     o.append(rect(L0 - 13, yB - 15, L0, yB + 15, 'hex'))
@@ -70,7 +70,7 @@ def corte(T):
     o.append(cota((-40, 0), (40, 0), -0.0001 - 3.0, '80'))
     o.append(cota((xa1, HP), (xa1, ya), -0.45, T['t_txt'], 'right'))
     o.append(cota((xc[0], ya), (xc[0], ya + 80), 0.0001 + 1.9, '80'))
-    o.append(cota((xc[0], ya), (xc[0], yB), 0.0001 + 0.9, '40'))
+    o.append(cota((xc[0], ya), (xc[0], yB), 0.0001 + 0.9, f'{yB-ya:g}'.replace('.', ',')))
     o.append(cota((-40, 0), (-40, HP), 0.0001 + 2.4, f'{HP:.1f}'.replace('.', ',')))
     o.append(cota((-105, 0), (-40, 0), 0.0001 + 0.45, '65'))
     o.append(cota((-40, 0), (-40, 65), 0.0001 + 0.5, '65'))
@@ -84,7 +84,7 @@ def corte(T):
     if T.get('calce'):
         c0, c1 = T['calce']
         o.append(lbl(((c0 + c1)/2, ya + TP/2), (xa1 + 45, ya + 30), 'calce 20×180×6,35\\\\a 1 del filete 5; filete 5 al asiento'))
-    o.append(lbl((L0 - 6, yB + 14), (L0 - 230, yB + 75), T['bulon_txt'], 'west'))
+    o.append(lbl((L0 - 6, yB + 14), (L0 - 230, ya + 115), T['bulon_txt'], 'west'))
     return '\n'.join(x for x in o if x)
 
 def lateral(T):
@@ -100,7 +100,7 @@ def lateral(T):
     o.append(rect(-TP/2, 0, TP/2, 65, 'sg/oculta'))                  # cartela del lado de la vista (de canto)
     o.append(rect(-100, HP, 100, ya, 'chapa vista'))                 # asiento
     o.append(rect(-100, ya, 100, ya + 80, 'chapa vista'))            # chapa vertical (de frente)
-    yB = ya + 40
+    yB = ya + 40 + (TP if T.get('calce') else 0)
     for xb in T['bulones_x']:
         if T['colisa']:
             L = T['colisa']; r = 11
@@ -183,7 +183,7 @@ DOC = r"""\documentclass[10pt]{article}
 \rhead{\small 10 dic 2026 · borrador · A VERIFICAR}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste), altura del bulón a 40 del asiento (STEP UCP). Geometría del STEP UCP del 9 dic y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, asiento 94). Cotas en mm desde bordes de pieza. Los planos de taller van en las hojas Laurus de SolidWorks (D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste), bulón a 40 sobre la base de la UPN (STEP UCP; en el deslizante, con el calce, 46,35 sobre el asiento para que la arandela libre el radio de raíz del ala). Geometría del STEP UCP del 9 dic y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, asiento 94). Cotas en mm desde bordes de pieza. Los planos de taller van en las hojas Laurus de SolidWorks (D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
 """ + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos)}
 {\small """ + TAB['SOLD'] + r"""}
 
