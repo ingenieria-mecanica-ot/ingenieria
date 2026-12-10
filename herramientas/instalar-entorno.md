@@ -36,13 +36,16 @@ El chat de claude.ai (web, escritorio, celular) solo carga **skills**: no corre 
 
 Context Mode pide Node 24.15 o más nuevo; los contenedores de la nube traen Node 22. `.claude/settings.json` tiene un hook de inicio de sesión que instala Node 24 por npm (`npm i -g --force node@24`) cuando encuentra una versión menor. Aprobado por Fede el 9 dic. Probado a mano en un contenedor: `context-mode doctor` pasa con Node 24.23. Si `ctx_doctor` sigue fallando en D2 en la primera sesión, abrir una sesión nueva: el servidor de Context Mode arranca antes que el hook.
 
-## Actualización automática en la PC (9 dic 2026)
+## Actualización automática en la PC (9–10 dic 2026)
 
-`herramientas/actualizar.bat` actualiza los plugins de Claude Code y hace `git pull` del clon. Se programa una sola vez por PC, en una terminal:
+`herramientas/actualizar.bat` actualiza los plugins de Claude Code y adelanta `main` en `C:\ingenieria` (si el clon quedó en la rama de un hilo, no la toca). Se instala **fuera del clon**, porque las sesiones de Claude cambian de rama en `C:\ingenieria` y el archivo desaparece. Una vez por PC, en cmd:
 
 ```
-schtasks /create /tn "Ingenieria - actualizar" /tr "wscript.exe C:\ingenieria\herramientas\actualizar.vbs" /sc hourly /f
+git -C C:\ingenieria fetch origin main
+mkdir "%LOCALAPPDATA%\ingenieria-actualizar"
+git -C C:\ingenieria show origin/main:herramientas/actualizar.bat > "%LOCALAPPDATA%\ingenieria-actualizar\actualizar.bat"
+git -C C:\ingenieria show origin/main:herramientas/actualizar.vbs > "%LOCALAPPDATA%\ingenieria-actualizar\actualizar.vbs"
+schtasks /create /tn "Ingenieria - actualizar" /tr "wscript.exe \"%LOCALAPPDATA%\ingenieria-actualizar\actualizar.vbs\"" /sc hourly /f
 ```
 
-Corre cada hora con la sesión abierta, sin abrir ventana (`actualizar.vbs` llama al `.bat` oculto). Registro: `%LOCALAPPDATA%\ingenieria-actualizar.log`. Si el clon tiene cambios locales sin subir, el `pull` no pisa nada: falla y queda anotado. Para quitarla: `schtasks /delete /tn "Ingenieria - actualizar" /f`.
-
+Corre cada hora sin ventana. Registro: `%LOCALAPPDATA%\ingenieria-actualizar.log`. Si cambia el `.bat` en el repo, se repiten las dos líneas de `git show`. Para quitarla: `schtasks /delete /tn "Ingenieria - actualizar" /f`.
