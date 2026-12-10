@@ -35,3 +35,12 @@ D-60 a D-64 y S-U01 a S-U07 se tomaron altos para no chocar con la rama de fatig
 - Tarjetas abiertas: disposición de fijos (recomendado: 2 en el extremo H, como RISA); diagonal 50×50 (recomendado: poste sin diagonal con fuerzas de RISA, SUPUESTO). Elegido por Fede: L del 120 (asiento + chapa vertical en una pieza).
 - `memorias/union-cinta-puente/rev-4/`: `iface_todos.py` (fuerza apoyo–cinta de los 22, casos I) y `opciones_120.py` (pata vertical de la L: 16 móviles con una L verifican; M646/M647 y fijos necesitan dos L anidadas; fijos además fallan la torsión de los voladizos, 1,30 → buscar cartelas alineadas con las caras del poste).
 - Falta: asiento 6,35, soldaduras y bulones con la geometría nueva; esquina de la L 10 mm afuera de la cara del poste (UPN se corre); curvas W de la t.21 sin digitalizar (se usó K3 como cota); artefacto y memoria Rev. 4.
+
+## Addendum 9–10 dic, sesión en la PC de Fede (Remote Control): Rev. 4 con V19_V2
+- Datos: `datos-risa/V19_V2/` (7 corridas .txt.xz del 9 dic, contrapeso 35 kN, SHA256 del original; modelo V2 IZQUIERDA-CENTRO .r3d.xz). En V2 los fijos siguen siendo M306/M308 (sin liberación) y los 20 deslizantes tienen el código 2176; no hay salientes.
+- `rev-4/datos_v2.py` (bloque 8 de los 22 postes y fuerza apoyo→cinta = extremo J, signo de rev-3/iface_fijo.py), `rev-4/ts_global_v2.py` (TS bajo los postes), `rev-4/calc.py` (todas las verificaciones de la Rev. 3 con V2 y la geometría del STEP UCP del 9 dic; opciones A ½″, B 2 chapas 6,35, L1/L2 del hilo) → `checks_v2.json`. `rev-4/artefacto_rev24.py` → sección Rev. 24 del artefacto (versión 1796860902-0c7a).
+- Resultado (a verificar, sin revisión independiente): con V2 una sola L de 6,35 del tubo verifica en los 20 deslizantes (máx. 0,47, fatiga de la raíz con K3 como cota); 2 chapas de 6,35 soldadas también (0,90). Fijos: la pata vertical de 6,35 alcanza (0,77) pero el asiento de 6,35 no (torsión de voladizos 2,50; con 2 L 1,25): recomendado ½″ en los 2 fijos o cartelas bajo los voladizos (sin calcular).
+- Comunes con V2: S10 filete asiento–poste del fijo 0,85 (ISO), F12 0,68, F3 0,65, F11 0,61; el resto ≤ 0,46.
+- CIRSOC 301-2018 leído en la sesión: F.1 (φb 0,90), F.11.1, tabla J.2.5 (filete φ 0,60, 0,6 F_EXX). IRAM-IAS U 500-2592:2005 §4.10.7 (radio ≤ 3t). Supuestos nuevos S-U09 a S-U11.
+- IDEA StatiCa: licencia vencida (prueba de 14 días); Fede pidió extensión. El modelo del fijo sigue pendiente.
+- Falta: cartelas bajo los voladizos si los fijos van del tubo; memoria Rev. 4 en LaTeX; revisión independiente; curva W de la t.21.
