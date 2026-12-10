@@ -30,7 +30,7 @@ TS, HP = 80.0, 197.3            # TS 80×80×6,35; poste desde la cara superior 
 TP = 6.35
 UPN = dict(h=140, b=60, tw=7, tf=10)
 X_ALMA = -24.5                  # cara interior de la chapa vertical = alma de la UPN (STEP: z = 24,5)
-SUBE = 40.0                     # bulón: 40 sobre el ala de la UPN (S-U15)
+SUBE = 43.65                    # bulón: 50 sobre el asiento = 43,65 sobre el ala de la UPN (STEP 10/12; S-U15)
 
 def corte(T, detalle=False):
     """Corte transversal (mirando a lo largo de la cinta)."""
@@ -59,7 +59,8 @@ def corte(T, detalle=False):
         o.append(fil((x, HP), sx, -1, wp))
     c0, c1 = T['calce']
     o.append(rect(c0, ya, c1, ya + TP, 'chapa corte fina'))
-    o.append(fil((c1, ya), 1, 1, 5))                                 # W9 del lado libre del calce
+    o.append(fil((c1, ya), 1, 1, 5))                                 # W9: doble filete (STEP 10/12, Fede)
+    o.append(fil((c0, ya), -1, 1, 5))
     yb = ya + TP                                                     # base de la UPN
     xw = xi; u = UPN
     o.append(f'\\draw[sg/oculta] {pt(xw,yb)}--{pt(xw+u["b"],yb)}--{pt(xw+u["b"],yb+u["tf"])}--{pt(xw+u["tw"],yb+u["tf"])}--'
@@ -87,7 +88,7 @@ def corte(T, detalle=False):
         o.append(cota((c0, yb), (c1, yb), 0.0001 + 1.0, f'{c1-c0:g}'))
         o.append(cota((xa1, HP), (xa1, ya), -0.6, T['t_txt'], 'right'))
         o.append(cota((c1, ya), (c1, yb), -0.0001 - 1.6, '6,35', 'right'))
-        o.append(cota((xo, ya), (xo, yB), 0.0001 + 2.6, '46,35'))
+        o.append(cota((xo, ya), (xo, yB), 0.0001 + 2.6, '50'))
         L, R = -75, 55
         o.append(lbl((xo - 2, ya + 60), (L, ya + 75), T['chapa_txt']))
         o.append(lbl((L0 - 13, yB + 8), (L, yB + 6), T['bulon_txt']))
@@ -160,7 +161,7 @@ def lateral(T):
     o.append(cota((-40, -TS), (40, -TS), -0.0001 - 0.5, '80'))
     o.append(cota((40 + TP, -60), (40 + TP, 0), -0.0001 - 0.6, '60'))
     o.append(cota((40 + TP, 0), (40 + TP, 90), -0.0001 - 0.6, '90'))
-    o.append(cota((100, ya), (100, yB), -0.0001 - 0.6, '46,35'))
+    o.append(cota((100, ya), (100, yB), -0.0001 - 0.6, '50'))
     if len(T['bulones_x']) == 2:
         o.append(cota((-60, yB), (60, yB), 0.75, '120'))
         o.append(cota((-100, yB), (-60, yB), 0.75, '40'))
@@ -174,14 +175,14 @@ def lateral(T):
     o.append(lbl((-30, -40), (-170, -45), 'TS 80×80×6,35 (corte)'))
     return '\n'.join(o)
 
-CALCE = (X_ALMA + 5 + 1, X_ALMA + 5 + 1 + 20)       # a 1 del pie del filete W8; 20 de ancho
+CALCE = (-9.5, 10.5)                              # STEP 10/12: z de −10,5 a +9,5 (x = −z), a 15 de la cara interior de la chapa
 DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×6,35\\\\(cara del tubo 120×120)', chapa_txt='chapa vertical 80×200×6,35\\\\(cara del tubo 120×120)',
             bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
-FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=8, w_poste=6,
-            calce=CALCE, calce_ok=False, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
-            asiento_txt='asiento 100×200×½″ (D-72)', chapa_txt='chapa vertical 80×200×½″ (D-72)',
+FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
+            calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
+            asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-72)',
             bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
@@ -190,26 +191,26 @@ Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×6,35, centrado en el poste & F-24 & cara del tubo 120×120\\
-Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 46,35 del asiento & F-24 & cara del tubo 120×120\\
-Calce & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & cara del tubo 120×120\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 100×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
-Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 46,35 del asiento & F-24 & chapa láser\\
-Calce (PROPUESTA) & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
+Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
-W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 8 & 200 & \\
+W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8 en el fijo\\
 W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
-W9 & Calce – asiento & 5 & lado libre 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
+W9 & Calce – asiento & 5 & 2 lados de 180 + 2 extremos de 20 (todo alrededor) & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes\\\bottomrule\end{tabular}""",
 }
 
 def pagina(T, tab):
@@ -221,6 +222,57 @@ def pagina(T, tab):
             "\\clearpage\n\\section*{" + T['nombre'] + ": detalle A (cabeza del apoyo, ampliada)}\n\\begin{center}\n\\begin{tikzpicture}\n"
             + detalle(T) + "\n\\end{tikzpicture}\n\\end{center}\n\\vspace{2mm}\n{\\small " + TAB[tab] + "}\n\\clearpage\n")
 
+
+def kbisel():
+    """Opción 4 para F6: chapa vertical del deslizante con bisel en K (doble bisel, penetración completa), caso 352 de la
+    ISO 5049-1 t.18 (K3). Escala grande: S_k cm/mm. Tres vistas: HOY (doble filete, 452 K4), preparación y soldada."""
+    Sk = 0.21
+    P = lambda x, y: f'({x*Sk:.2f},{y*Sk:.2f})'
+    t, tal, g = 6.35, 1.0, 1.0                     # espesor, talón, luz de raíz
+    b = (t - tal)/2                                # profundidad del bisel por lado: 2,675 (45°)
+    o = []
+    def base(x0):
+        o.append(f'\\draw[chapa corte] {P(x0-14,-6.35)} rectangle {P(x0+14+t,0)};')
+    # --- HOY: doble filete 5
+    x0 = 0; base(x0)
+    o.append(f'\\draw[chapa corte inv] {P(x0,0)} rectangle {P(x0+t,22)};')
+    o.append(f'\\filldraw[soldadura] {P(x0,0)}--{P(x0-5,0)}--{P(x0,5)}--cycle; \\filldraw[soldadura] {P(x0+t,0)}--{P(x0+t+5,0)}--{P(x0+t,5)}--cycle;')
+    o.append(f'\\node[font=\\small\\bfseries] at {P(x0+t/2,27)} {{HOY: doble filete 5}};')
+    o.append(f'\\node[rotulo,align=center] at {P(x0+t/2,-11)} {{caso 452 · K4\\\\$\\sigma_D\\approx30$ MPa · F6 = 1,02}};')
+    o.append(f'\\draw[red!70!black,line width=1.2pt] {P(x0+0.3,0.15)}--{P(x0+t-0.3,0.15)}; \\draw[sg/fina,red!70!black,-{{Stealth[length=3pt]}}] {P(x0-9,9)}--{P(x0+1,0.4)}; \\node[rotulo,anchor=east,text=red!70!black,align=right] at {P(x0-9,9)} {{raíz sin fundir\\\\(la muesca de K4)}};')
+    # --- PREPARACIÓN
+    x0 = 48; base(x0)
+    o.append(f'\\filldraw[chapa corte inv] {P(x0,g+b)}--{P(x0+b,g)}--{P(x0+b+tal,g)}--{P(x0+t,g+b)}--{P(x0+t,22)}--{P(x0,22)}--cycle;')
+    o.append(f'\\node[font=\\small\\bfseries] at {P(x0+t/2,27)} {{PREPARACIÓN (moladora)}};')
+    o.append(cota((0,0),(0,0),0,'').replace('\\sgcota[]{0.00,0.00}{0.00,0.00}{0}{}',''))
+    o.append(f'\\sgcota[]{{{(x0+b)*Sk:.2f},{(g)*Sk:.2f}}}{{{(x0+b+tal)*Sk:.2f},{(g)*Sk:.2f}}}{{-0.55}}{{talón 1}}')
+    o.append(f'\\sgcota[]{{{(x0)*Sk:.2f},{0:.2f}}}{{{(x0)*Sk:.2f},{(g+b)*Sk:.2f}}}{{0.9}}{{2,7}}')
+    o.append(f'\\node[rotulo,anchor=west] at {P(x0+t+2,g+b/2+1)} {{45° a cada lado}};')
+    o.append(f'\\node[rotulo,anchor=west] at {P(x0+t+2,-2.5)} {{luz de raíz 0–1}};')
+    o.append(f'\\node[rotulo,align=center] at {P(x0+t/2,-11)} {{bisel 45° × 2,7 por lado\\\\talón 1 · luz 0–1}};')
+    # --- SOLDADA
+    x0 = 96; base(x0)
+    o.append(f'\\filldraw[chapa corte inv] {P(x0,g+b)}--{P(x0+b,g)}--{P(x0+b+tal,g)}--{P(x0+t,g+b)}--{P(x0+t,22)}--{P(x0,22)}--cycle;')
+    o.append(f'\\filldraw[soldadura] {P(x0-3,0)}--{P(x0+t+3,0)}--{P(x0+t,g+b+3)}--{P(x0+t,g+b)}--{P(x0+b+tal,g)}--{P(x0+b,g)}--{P(x0,g+b)}--{P(x0,g+b+3)}--cycle;')
+    o.append(f'\\node[font=\\small\\bfseries] at {P(x0+t/2,27)} {{PROPUESTA: bisel en K}};')
+    o.append(f'\\node[rotulo,align=center] at {P(x0+t/2,-11)} {{caso 352 · K3 · penetración completa\\\\$\\sigma_D\\approx54{{,}}5$ MPa · F6 $\\approx$ 0,56}};')
+    o.append(f'\\draw[sg/fina,-{{Stealth[length=3pt]}}] {P(x0-10,10)}--{P(x0-1.5,g+b+1.5)}; \\node[rotulo,anchor=east,align=right] at {P(x0-10,10)} {{filete de remate 3\\\\a los dos lados}};')
+    return '\n'.join(o)
+
+PAG_K = (r"""\section*{Opción 4 para F6: chapa vertical del deslizante con bisel en K (ISO 5049-1 t.18, caso 352, K3)}
+\begin{center}\begin{tikzpicture}
+""" + kbisel() + r"""
+\end{tikzpicture}\end{center}
+\noindent{\small \textbf{Qué es.} El borde inferior de la chapa vertical se bisela a 45° de los dos lados con moladora, dejando un talón de 1 mm, y se suelda de los dos lados hasta llenar el bisel (soldadura a tope en K, penetración completa), con un filete de remate chico de cada lado para que el pie no quede en muesca. Así la t.18 de la ISO 5049-1 la clasifica en el caso 352 (doble bisel continuo que une piezas a flexión y corte), grupo K3, en lugar del 452 (doble filete), K4.
+
+\textbf{Qué exige la norma (ISO 5049-1 t.9, leída el 10/12).} Calidad normal: la parte sin fundir en la raíz no puede pasar de 3~mm ni de $0{,}2\,e$ (rige la menor): con $e=6{,}35$, \textbf{1,27~mm}. Por eso el talón de 1 y la luz de raíz de 0 a 1. Calidad especial (necesaria solo para el caso 252, K2): raíz repelada y vuelta a soldar, penetración completa y control de laminaciones de la chapa. Para K3 alcanza la calidad normal.
+
+\textbf{Taller.} Bisel con moladora y disco de desbaste, guiado con una regla a 45°: 2,7~mm por lado en los 200~mm de cada chapa. Soldar alternando lados para no torcer la chapa; el primer pase de cada lado tiene que fundir el talón. Con solo inspección visual no se puede comprobar la raíz: se recomienda una probeta de procedimiento cortada y atacada (macrografía) antes de producir las 20.
+
+\textbf{Efecto en el cálculo.} F6: de 1,02 a $\approx0{,}56$ (t.21, clase C, K3 con $\kappa=-0{,}48$). S12 pasa a soldadura en K de calidad normal (t.10 fila 2: 140 / 160 / 180~MPa), con más resistencia que los filetes. F5 (filete) deja de existir. Lo demás no cambia. \textbf{A confirmar por el responsable.}}
+\clearpage
+""")
+
 DOC = r"""\documentclass[10pt]{article}
 \usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
@@ -229,11 +281,11 @@ DOC = r"""\documentclass[10pt]{article}
 \definecolor{laurus}{HTML}{0A6836}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: detalles (esquema, no es plano)}
-\rhead{\small 10 dic 2026 · borrador · A VERIFICAR}\cfoot{\small\thepage}
+\rhead{\small 10 dic 2026 · Rev. 5 · ABIERTO}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U15 (bulón a 46,35 del asiento: radio de raíz de la UPN de catálogo), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste). \textbf{PROPUESTA sin confirmar:} calce también en los fijos (sin calce la UPN pisa W8). Geometría del STEP UCP del 9 dic (asiento ±49,9 y chapa vertical de 24,5 a 37,2 del eje del poste) y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, chapas de 6,35 del deslizante). Cotas en mm desde bordes de pieza. Filetes dibujados con su cateto y numerados W1…W9 (tabla al final); la simbolización normalizada va en los planos de taller (hojas Laurus de SolidWorks, D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
-""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos)}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR / ABIERTO:} geometría de los STEP UCP Fijo y Móvil del 10/12 (20:59). \textbf{F6 (fatiga de la chapa vertical del deslizante) da 1,02: corrección pendiente del responsable.} Bulón del deslizante pretensado o no: pendiente. S-U11 (contacto UPN–chapa), S-U14 (peso en el centro del calce), S-U15 (holgura arandela–radio de la UPN), S-U16 (retroceso por el bulón). Cotas en mm desde bordes de pieza. Filetes con su cateto y numerados W1…W9. Calidad K3, inspección visual; acero F-24; electrodo E70.}
+""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + PAG_K + r"""\section*{Tabla de soldaduras (los dos tipos)}
 {\small """ + TAB['SOLD'] + r"""}
 
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}
