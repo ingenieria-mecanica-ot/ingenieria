@@ -209,7 +209,7 @@ El asiento y la chapa vertical forman una sección en L de 200 sobre el poste (s
 \begin{itemize}[nosep]
 \item Voladizo de 60 a flexión vertical (S9): $\sigma=\dfrac{q\,l^2/2}{S_L}$, $q=F_v/180$, $l=60$.
 \item Torsión de cada voladizo (S9c): $T=\dfrac{|M_y|}{200}\,60+q\,60\,e_v$, $\tau=\dfrac{T\,t}{J}$, $J=\dfrac{(b+h)\,t^3}{3}$.
-\item Momento longitudinal (S9d): $\sigma=\dfrac{|M_z|/2}{S_L}$ (mitad por lado, S-U12).
+\item Momento longitudinal (S9d), por equilibrio: el $M_z$ entra por el par de bulones a $\pm60$ ($F_b=|M_z|/120$) y cada fuerza carga un voladizo a 20 de la cara del poste: $\sigma=\dfrac{F_b\cdot20}{S_L}=\dfrac{|M_z|}{6\,S_L}$ (en el deslizante $M_z=0$).
 \item Faja entre las paredes del poste (S9e): $\sigma=\dfrac{6\,q\,e_v\,(L_s-e_v)}{L_s\,t^2}$.
 \item Flexión local de la pata horizontal (S9f): $\sigma=\dfrac{6\,q\,e_v}{t^2}$.
 \item Interacción con la misma combinación (S9g): $\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\le R_{p0,2}$ (ISO §5.3).
@@ -354,7 +354,7 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas
        dict(id='S-U01', dato='Casos constructivos de la t.18', valor='452 (K4) chapa y asiento–poste; 331, 342, 345 (K3)', fuente='t.18 leída el 10/12', impacto='fatiga', estado='a verificar'),
        dict(id='S-U04', dato='Carga del asiento', valor='uniforme en los 180 del calce', fuente='criterio', impacto='S9', estado='a verificar'),
        dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='repartido de 6,35 a 80', fuente='criterio; definido por el responsable (D-77)', impacto='S11, S12, F5, F6, F10', estado='cerrado'),
-       dict(id='S-U12', dato='Reparto de $M_z$ entre voladizos', valor='mitad por lado', fuente='criterio; definido por el responsable (D-77)', impacto='S9c, S9d, S9g', estado='cerrado'),
+       dict(id='S-U12', dato='Reparto de $M_z$ entre voladizos', valor='por equilibrio: par de bulones a ±60, $M=|M_z|/6$', fuente='resuelto por equilibrio (Fede 10/12)', impacto='S9d, S9g', estado='cerrado'),
        dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=31{,}35$ (½″, D-75)', fuente='STEP 10/12; definido por el responsable (D-77)', impacto='S9*', estado='cerrado'),
        dict(id='S-U15', dato='Holgura arandela–radio de la UPN', valor='43,65 contra ≈38,5', fuente='catálogo UPN 140', impacto='montaje', estado='a verificar'),
        dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200; con ½″ verifica aun con 137 (F6 0,53)', fuente='a definir por el responsable; definido por el responsable (D-77)', impacto='F5, F6, F10, S11, S12', estado='cerrado'),

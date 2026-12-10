@@ -165,5 +165,13 @@ sap = Fup*22/4/(80*8**2/6)""")
 rep("add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',\n    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·6,35) = {Fup/(20*6.35):.1f} ≤ {b_bear:.0f}',\n    max(Fup/245/b_tau, Fup/(20*6.35)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la pata de 6,35.', lc=wup[2])",
     "add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',\n    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·12,7) = {Fup/(20*12.7):.1f} ≤ {b_bear:.0f}',\n    max(Fup/245/b_tau, Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la chapa de ½″ (D-75).', lc=wup[2])")
 
+
+# ---- S-U12 por equilibrio (Fede 10/12 22:02): el M_z de la punta del poste entra por los bulones como un par de fuerzas
+# verticales a ±60 (fijo: F_b = |M_z|/120); cada una carga un voladizo de la L a 60 − 40 = 20 de la cara del poste:
+# M = F_b·20 = |M_z|/6 (todo a los bulones, sin el apoyo del ala en el calce: cota). En el deslizante M_z = 0 (liberado en RISA).
+rep("s9d=abs(v[5])/2/S_L", "s9d=abs(v[5])/120.0*(60.0 - 40.0)/S_L")
+rep("f'σ = (|M_z|/2)/S_L = {d[\"s9d\"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Mitad por lado (S-U12).'",
+    "f'σ = (|M_z|/120)·(60 − 40)/S_L = {d[\"s9d\"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Equilibrio: par de los bulones a ±60, voladizo de 20 desde la cara del poste (S-U12 resuelto).'")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))

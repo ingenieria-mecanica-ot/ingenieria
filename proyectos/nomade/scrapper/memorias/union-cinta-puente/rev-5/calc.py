@@ -322,7 +322,7 @@ for o, P in OPC.items():
     def st(F, v):
         q = max(F[1], 0.0)/180.0
         Ma = q*l_vol**2/2; Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v
-        d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/2/S_L, s9e=6*q*36.325*37.325/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
+        d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/120.0*(60.0 - 40.0)/S_L, s9e=6*q*36.325*37.325/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
                  My=v[4], Mz=v[5], Fv=F[1], Ft=F[2])
         na = P.get('nas', {}).get(g_cur, 1)
         for k_ in ('s9', 'tau', 's9d', 's9e', 's9f'): d[k_] /= na
@@ -351,7 +351,7 @@ for o, P in OPC.items():
             lc=w[3], opc=o, Uc=d['s9e']/(phi_b*1.5*fy))
         d, w = G('s9d')
         add('S9d' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): momento longitudinal del poste', 'ISO 5049-1 §5.3',
-            f'σ = (|M_z|/2)/S_L = {d["s9d"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Mitad por lado (S-U12).', lc=w[3], opc=o)
+            f'σ = (|M_z|/120)·(60 − 40)/S_L = {d["s9d"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Equilibrio: par de los bulones a ±60, voladizo de 20 desde la cara del poste (S-U12 resuelto).', lc=w[3], opc=o)
         d, w = G('s9f')
         add('S9f' + sfx, f'Asiento {P["txt"]}', f'Pata horizontal ({nm}): flexión local en el voladizo', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
             f'σ = 6·q·{e_v:.1f}/t² = {d["s9f"]:.1f} MPa', d['s9f']/s_lim, W(w, d) + f'. m ≤ q·{e_v:.1f}: cota.', lc=w[3], opc=o, Uc=d['s9f']/(phi_b*1.5*fy))
