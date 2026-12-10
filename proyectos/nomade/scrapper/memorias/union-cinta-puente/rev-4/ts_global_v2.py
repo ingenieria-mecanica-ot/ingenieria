@@ -8,14 +8,16 @@ Columnas del bloque 9: índice, LC, barra, max|min, y para N, Vy, Vz, T, My, Mz:
 RISA deja vacíos LC y barra en la fila "min": se completan con la fila anterior (README de V19).
 Signo RISA: compresión positiva. Tensión de esquina (tracción +): -N/A ± |My|/S ± |Mz|/S (cota: máximos de
 cada componente, aunque estén en distintas posiciones). Torsión: Bredt, τ = T / (2·Am·t).
-Uso: python ts_global_v2.py  -> ts_global_v2.json (Rev. 4: copia de rev-3/ts_global.py, solo cambia la fuente)
+Uso: python ts_global_v2.py  -> ts_global_v2.json; con DATOS=V19_Roz -> ts_global_v2_roz.json (Rev. 4: copia de rev-3/ts_global.py, solo cambia la fuente)
 """
 import csv, glob, json, lzma, os
-D = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'datos-risa', 'V19_V2'))
+SET = os.environ.get('DATOS', 'V19_V2')          # V19_Roz: con el rozamiento cinta–puente (BLC 41, LC 97–132), 10/12
+SUF = '' if SET == 'V19_V2' else '_roz'
+D = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'datos-risa', SET))
 rd = lambda l: next(csv.reader([l], quotechar="'"))
 A, S = 1870.71, 1.704e6 / 40            # RISA, bloque 3: 80X80X6.35 (A [mm²], I [mm⁴] / c)
 t = 6.35; Am = (80 - t) ** 2            # Bredt: área encerrada por la línea media (esquinas vivas: cota)
-GRUPOS = {'I': range(8, 18), 'I-III': range(8, 69)}
+GRUPOS = {'I': range(8, 18), 'I-III': list(range(8, 69)) + (list(range(97, 133)) if SUF else [])}   # LC 97–132: caso II con −1,33·BLC 41
 out = {}
 for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*_35.txt.xz')):
     run = os.path.basename(f)[len('Scrapper_V19_Integrado_'):-7]
@@ -65,7 +67,7 @@ for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*_35.txt.xz')):
             if smax > o['smax']: o['smax'], o['run_smax'] = round(smax, 2), run
             if smin < o['smin']: o['smin'], o['run_smin'] = round(smin, 2), run
             if tau > o['tau']: o['tau'], o['run_tau'] = round(tau, 2), run
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ts_global_v2.json'), 'w'), indent=1)
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'ts_global_v2{SUF}.json'), 'w'), indent=1)
 for gr in GRUPOS:
     print(f'--- grupo {gr} (MPa, cargas ×ν de RISA)')
     for k, o in out.items():

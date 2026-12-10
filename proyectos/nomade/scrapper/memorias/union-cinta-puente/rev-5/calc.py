@@ -48,9 +48,10 @@ tDw_m1, tDp_m1 = 56.0, 65.0                      # t.24 clase C, κ = −1 (Rev.
 import os as _os
 ROZ = _os.environ.get('DATOS') == 'V19_Roz'          # corrida de prueba con el caso Rozamiento en RISA (10/12)
 _S = '_roz' if ROZ else ''
+_RUN = 'V19_Roz' if ROZ else 'V2'
 PF = json.load(gzip.open(DAT / f'postes_v2{_S}.json.gz', 'rt'))
 IF = json.load(gzip.open(DAT / f'iface_v2{_S}.json.gz', 'rt'))
-TS = json.load(open(DAT / 'ts_global_v2.json'))
+TS = json.load(open(DAT / f'ts_global_v2{_S}.json'))
 FIX = {'M306', 'M308'}
 GR = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
 LC_U = range(8, 69)
@@ -103,7 +104,7 @@ for id_, nm, g in (('S1', 'fijo', 'fijo'), ('S2', 'deslizante', 'desl')):
     Mu = abs(v[4]) + abs(v[5])
     add(id_, 'Poste 80×80×6,35', f'Poste {nm}: flexión biaxial en la base', 'ISO 5049-1 §5.3, t.6',
         f'N = {v[0]/1e3:.2f} kN; My = {v[4]/1e6:.3f}; Mz = {v[5]/1e6:.3f} kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = {s:.1f} MPa ≤ 235',
-        s/s_lim, f'RISA V2 ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
+        s/s_lim, f'RISA {_RUN} ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
 
 Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 40**3)/3      # frentes + 2 cartelas de 65 sobre el TS (de 40 a 105 del eje)
 Aw = 2*a6*fl + 2*(2*a5)*65
@@ -116,7 +117,7 @@ swcp, v3, w3 = gov('fijo', '12', lambda v: _s3(v)[0])
 fr3 = max(m.hypot(*_s3(v3)[1:3]), m.hypot(*_s3(v3)[3:5]))
 add('S3', 'Soldaduras', 'Grupo de filetes poste–TS (frentes + cartelas 65), fijo', 'ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5',
     f'I_w = {Iw/1e6:.2f}e6 mm⁴; A_w = {Aw:.0f} mm²; σ_wcp = {swcp:.1f} MPa ≤ {w_lim:.1f}', swcp/w_lim,
-    f'RISA V2 ({donde(w3)}). Cartelas G10 de 65 sobre el TS, filete 5 doble; frentes filete 6.', lc=w3[3],
+    f'RISA {_RUN} ({donde(w3)}). Cartelas G10 de 65 sobre el TS, filete 5 doble; frentes filete 6.', lc=w3[3],
     Uc=fr3/(phi_w*0.6*FEXX))
 Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*65/Iw)*(2*a5*65))
 
@@ -125,12 +126,12 @@ for id_, nm, g in (('S4', 'fijo', 'fijo'), ('S4b', 'deslizante', 'desl')):
     tau = F/(a5*144); sc = F/(50*tp)
     add(id_, 'Soldaduras', f'Cubrejuntas 50×150, {nm}: filete al TS y chapa', 'ISO 5049-1 §6.1, t.10 · §5.3',
         f'F = |Mz|/80 = {F/1e3:.1f} kN; τ_w = F/(a5·144) = {tau:.1f} ≤ {w_lim:.1f}; σ = F/(50·6,35) = {sc:.1f} ≤ 235',
-        max(tau/w_lim, sc/s_lim), f'RISA V2 ({donde(w)}). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.', lc=w[3],
+        max(tau/w_lim, sc/s_lim), f'RISA {_RUN} ({donde(w)}). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.', lc=w[3],
         Uc=tau/(phi_w*0.6*FEXX))
 
 tau5 = TS['M306|I-III']['tau']
-add('S5', 'TS 80×80×6,35', 'Torsión del TS bajo el poste fijo (Bredt, RISA V2)', 'ISO 5049-1 §5.3',
-    f'τ = T/(2 A_m t) = {tau5:.1f} MPa ≤ {t_lim:.1f}', tau5/t_lim, 'Barra M42, bloque 9, casos I–III (ts_global_v2.json).')
+add('S5', 'TS 80×80×6,35', f'Torsión del TS bajo el poste fijo (Bredt, RISA {_RUN})', 'ISO 5049-1 §5.3',
+    f'τ = T/(2 A_m t) = {tau5:.1f} MPa ≤ {t_lim:.1f}', tau5/t_lim, f'Barra M42, bloque 9, casos I–III (ts_global_v2{_S}.json).')
 
 def _f_ts(w):
     import lzma as _lz, csv as _cs
@@ -160,7 +161,7 @@ Rn73 = 2*(5*Rc + Nb)*fy*tc/10; Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)
 Cf, v7, w7 = gov('fijo', '12', lambda v: abs(v[4])/(bp - tp) + abs(v[0])/2)
 add('S7', 'TS 80×80×6,35', 'Paredes laterales del TS bajo el frente comprimido del poste', 'CIRSOC 302-2005 §8.1 (b)(2)',
     f'C = {Cf/1e3:.1f} kN; R_n fluencia {Rn73:.1f} / pandeo {Rn74:.1f} kN', max(Cf/1e3/Rn73, Cf/1e3/Rn74),
-    f'RISA V2 ({donde(w7)}). Uso sin φ; con φ (0,95 fluencia, 0,70 pandeo) en la otra columna.', lc=w7[3],
+    f'RISA {_RUN} ({donde(w7)}). Uso sin φ; con φ (0,95 fluencia, 0,70 pandeo) en la otra columna.', lc=w7[3],
     Uc=max(Cf/1e3/(0.95*Rn73), Cf/1e3/(0.70*Rn74)))
 
 b_c = 65*65/m.hypot(65, 65)
@@ -187,7 +188,7 @@ for id_, nm, g in (('S10', 'fijo', 'fijo'), ('S10b', 'deslizante', 'desl')):
     U10, v, w = gov(g, '45', lambda v: _s10(v, W10[g])[0])
     _, st_, sc_, tv = _s10(v, W10[g])
     add(id_, 'Soldaduras', f'Filete asiento–poste ({W10[g]}, contorno), {nm}', 'ISO 5049-1 §6.1, t.10',
-        f'σ_w,t = {st_:.1f}; σ_w,c = {sc_:.1f}; τ_w = {tv:.1f} MPa', U10, f'RISA V2 ({donde(w)}); máx. est. 4–5 (cota).', lc=w[3],
+        f'σ_w,t = {st_:.1f}; σ_w,c = {sc_:.1f}; τ_w = {tv:.1f} MPa', U10, f'RISA {_RUN} ({donde(w)}); máx. est. 4–5 (cota).', lc=w[3],
         Uc=m.hypot(max(abs(st_), abs(sc_)), tv)/(phi_w*0.6*FEXX))
 
 # Fijo: filete asiento–poste de 6 en TODO el perímetro del 80×80 (partes planas + 4 esquinas R 12,7, cara exterior),
@@ -266,7 +267,7 @@ R13, v13, w13, up13 = _b13c()
 v13 = [v13[0]*1e3, v13[1]*1e3, v13[2]*1e3, v13[3]*1e6, v13[4]*1e6, v13[5]*1e6]
 add('S13b', 'Bulones', 'Bulón deslizante único (1 M20 centrado): M_z del extremo del poste = 0 en RISA', 'ISO 5049-1 §6.2.2, t.11',
     f'M_z = {v13[5]/1e6:.2f} kN·m (extremo liberado en RISA, todos los deslizantes y LC); R = F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·6,35) = {R13/(20*6.35):.1f} ≤ {b_bear:.0f}',
-    max(R13/245/b_tau, R13/(20*6.35)/b_bear), f'RISA V2 ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
+    max(R13/245/b_tau, R13/(20*6.35)/b_bear), f'RISA {_RUN} ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
 
 
 # Revisión independiente (hallazgo 1): en B y en la L el lado exterior del poste queda bajo la esquina de la L (radio) o al ras:
@@ -291,7 +292,7 @@ for id_, nm, g in (('S10L', 'fijo', 'fijo'), ('S10bL', 'deslizante', 'desl')):
     U10, v, w = gov(g, '45', _s10_3)
     add(id_, 'Soldaduras', f'Filete asiento–poste en 3 lados (L o 2 chapas 6,35), {nm}', 'ISO 5049-1 §6.1, t.10',
         f'N = {v[0]/1e3:.2f} kN; M_y = {v[4]/1e6:.3f}; M_z = {v[5]/1e6:.3f} kN·m; grupo de 3 lados × 54,6, filete 5', U10,
-        f'RISA V2 ({donde(w)}). Sin el lado exterior (esquina de la L): revisión independiente.', lc=w[3], opc='B')
+        f'RISA {_RUN} ({donde(w)}). Sin el lado exterior (esquina de la L): revisión independiente.', lc=w[3], opc='B')
 
 # ================================================================== ESTÁTICA, asiento y chapa vertical por opción
 # Fede, 10/12: cada verificación con UNA combinación (corrida, poste, LC): todos los esfuerzos que intervienen salen de esa misma
@@ -461,7 +462,7 @@ for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
         f'{p}, est. {s}; 7 posiciones × LC 8–17, ÷1,5, contrapeso 35 kN. Esquinas con N, My, Mz de RISA.', 'fatiga')
 F3v, v, w = gov('fijo', '12', lambda v: abs(v[5])/bp/(a5*144)*srv, GR['I'])
 add('F3', 'Fatiga', 'Garganta de las cubrejuntas (fijo), corte alternado', 'ISO 5049-1 §7, t.24 (soldaduras, clase C)',
-    f'τ_w = {F3v:.1f} MPa (κ = −1) ≤ τ_D = 56', F3v/tDw_m1, f'RISA V2 ({donde(w)}).', 'fatiga')
+    f'τ_w = {F3v:.1f} MPa (κ = −1) ≤ τ_D = 56', F3v/tDw_m1, f'RISA {_RUN} ({donde(w)}).', 'fatiga')
 taus = TS['M306|I']['tau']*srv
 add('F9', 'Fatiga', 'TS bajo el poste fijo: torsión alternada', 'ISO 5049-1 §7, t.24 (metal base, clase C)',
     f'τ = {taus:.1f} MPa (κ = −1) ≤ 65', taus/tDp_m1, 'M42, bloque 9, caso I ÷ 1,5.', 'fatiga')

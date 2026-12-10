@@ -173,5 +173,13 @@ rep("s9d=abs(v[5])/2/S_L", "s9d=abs(v[5])/120.0*(60.0 - 40.0)/S_L")
 rep("f'σ = (|M_z|/2)/S_L = {d[\"s9d\"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Mitad por lado (S-U12).'",
     "f'σ = (|M_z|/120)·(60 − 40)/S_L = {d[\"s9d\"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Equilibrio: par de los bulones a ±60, voladizo de 20 desde la cara del poste (S-U12 resuelto).'")
 
+
+# ---- revisión independiente 10/12 noche: S5 con la TS de la misma corrida (V2 o Roz) y rótulos de la corrida
+rep("TS = json.load(open(DAT / 'ts_global_v2.json'))", "TS = json.load(open(DAT / f'ts_global_v2{_S}.json'))")
+rep("'Torsión del TS bajo el poste fijo (Bredt, RISA V2)'", "f'Torsión del TS bajo el poste fijo (Bredt, RISA {_RUN})'")
+rep("'Barra M42, bloque 9, casos I–III (ts_global_v2.json).'", "f'Barra M42, bloque 9, casos I–III (ts_global_v2{_S}.json).'")
+s = s.replace("f'RISA V2 (", "f'RISA {_RUN} (")
+rep("_S = '_roz' if ROZ else ''", "_S = '_roz' if ROZ else ''\n_RUN = 'V19_Roz' if ROZ else 'V2'")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
