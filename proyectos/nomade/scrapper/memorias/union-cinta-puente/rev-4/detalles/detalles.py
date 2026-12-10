@@ -1,8 +1,12 @@
 """Detalles tipo plano (esquema Shigley) de los dos apoyos de la cinta: deslizante (opción C) y fijo (½″, D-72).
-Uso: python3 detalles.py  -> detalles-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
-Geometría: STEP UCP del 9 dic + decisiones D-69, D-71, D-72 y opción C. Medidas en mm; escala de dibujo S cm/mm.
-Ejes del dibujo: corte transversal = mirando a lo largo de la cinta (x = transversal del puente, a lo largo del TS);
-vista lateral = mirando a lo largo del TS desde el lado de la UPN (x = a lo largo de la cinta)."""
+Uso: python detalles.py  -> detalles-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
+Geometría: STEP UCP del 9 dic (asiento z = ±49,9; chapa vertical z = 24,5…37,2; alma de la UPN en z = 24,5) + decisiones
+D-69, D-71, D-72 y opción C. Medidas en mm; escala de dibujo S cm/mm.
+Ejes del dibujo: corte transversal = mirando a lo largo de la cinta (x = −z del STEP: la chapa vertical queda a la izquierda);
+vista lateral = mirando a lo largo del TS desde el lado de la UPN (x = a lo largo de la cinta).
+Rev. 10/12 (tarde): chapa vertical en su lugar real (no al borde del asiento), filetes dibujados con su cateto en cada
+rincón y rotulados W1…W9, rótulos sin texto sobre las flechas, bulón a 46,35 del asiento (sobre el calce), calce también
+en el fijo (propuesta)."""
 import subprocess, shutil
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -11,88 +15,128 @@ f = lambda v: f'{v:.2f}'
 def pt(x, y): return f'({f(x*S)},{f(y*S)})'
 def rect(x0, y0, x1, y1, st): return f'\\draw[{st}] {pt(x0,y0)} rectangle {pt(x1,y1)};'
 def tri(a, b, c, st='soldadura'): return f'\\filldraw[{st}] {pt(*a)}--{pt(*b)}--{pt(*c)}--cycle;'
+def fil(c, dx, dy, w):
+    """Filete en el rincón c: catetos w en las direcciones dx (±1, horizontal) y dy (±1, vertical)."""
+    return tri(c, (c[0] + dx*w, c[1]), (c[0], c[1] + dy*w))
 def cota(a, b, d, txt, opt=''): return f'\\sgcota[{opt}]{{{f(a[0]*S)},{f(a[1]*S)}}}{{{f(b[0]*S)},{f(b[1]*S)}}}{{{d}}}{{{txt}}}'
-def lbl(p, q, txt, anchor='west'): return (f'\\draw[sg/fina,-{{Stealth[length=3pt]}}] {pt(*q)}--{pt(*p)};'
-                                           f'\\node[rotulo,anchor={anchor},align=left] at {pt(*q)} {{{txt}}};')
+def lbl(p, q, txt):
+    """Rótulo en q con flecha a p. El texto se ancla del lado opuesto a la flecha: nunca queda encima de ella."""
+    anchor = 'east' if p[0] > q[0] else 'west'
+    sep = -1.5 if anchor == 'east' else 1.5
+    return (f'\\draw[sg/fina,-{{Stealth[length=3pt]}}] {pt(*q)}--{pt(*p)};'
+            f'\\node[rotulo,anchor={anchor},align={"right" if anchor == "east" else "left"},xshift={sep}pt] at {pt(*q)} {{{txt}}};')
 
-TS, HP = 80.0, 197.3            # TS 80×80×6,35; poste sobre la cara superior del TS hasta la cara inferior del asiento
+TS, HP = 80.0, 197.3            # TS 80×80×6,35; poste desde la cara superior del TS hasta la cara inferior del asiento
 TP = 6.35
 UPN = dict(h=140, b=60, tw=7, tf=10)
+X_ALMA = -24.5                  # cara interior de la chapa vertical = alma de la UPN (STEP: z = 24,5)
+SUBE = 40.0                     # bulón: 40 sobre el ala de la UPN (S-U15)
 
-def corte(T):
+def corte(T, detalle=False):
     """Corte transversal (mirando a lo largo de la cinta)."""
-    t, (xa0, xa1), xc = T['t'], T['asiento_x'], T['chapa_x']
-    ya = HP + t                                   # cara superior del asiento
+    t, (xa0, xa1) = T['t'], T['asiento_x']
+    xi = X_ALMA; xo = xi - t                       # caras interior y exterior de la chapa vertical
+    ya = HP + t                                    # cara superior del asiento
+    wi, wo, wp = T['w_in'], T['w_out'], T['w_poste']
     o = []
     o.append(rect(-170, -TS, 170, 0, 'perfil'))                      # TS a lo largo (vista)
     o.append(f'\\draw[sg/oculta] {pt(-170,-TS+TP)}--{pt(170,-TS+TP)} {pt(-170,-TP)}--{pt(170,-TP)};')
-    o.append(f'\\node[rotulo pieza] at {pt(120,-TS/2)} {{TS 80×80×6,35}};')
-    o.append(rect(-25, -60, 25, 90, 'chapa vista'))                  # cubrejunta (cara del poste, frente)
+    o.append(f'\\node[rotulo pieza] at {pt(125,-TS/2)} {{TS 80×80×6,35}};' if not detalle else '')
+    o.append(rect(-25, -60, 25, 90, 'chapa vista'))                  # cubrejunta (sobre la cara del poste que mira al lector)
     o.append(rect(-40, 0, 40, HP, 'perfil'))                         # poste
     o.append(rect(-25, -60, 25, 90, 'sg/fina'))
-    for s in (1, -1):                                                # cartelas 65×65 (G10)
+    for s in (1, -1):                                                # cartelas 65×65 (G10), de frente
         o.append(f'\\filldraw[chapa vista] {pt(40*s,0)}--{pt(105*s,0)}--{pt(40*s,65)}--cycle;')
-        o.append(tri((40*s, 65), (40*s+5*s, 65), (40*s, 70)))
-        o.append(tri((105*s, 0), (105*s+5*s, 0), (105*s, 5)))
+        # W2/W3: los filetes corren a lo largo de los dos catetos; de frente se ven como una franja de 5
+        o.append(f'\\fill[sgSold] {pt(40*s,0)}--{pt(105*s,0)}--{pt(105*s-5*s,5)}--{pt(40*s+5*s,5)}--cycle;')
+        o.append(f'\\fill[sgSold] {pt(40*s,0)}--{pt(40*s+5*s,5)}--{pt(40*s+5*s,60)}--{pt(40*s,65)}--cycle;')
+        o.append(fil((40*s, 0), s, 1, 6) if s < 0 else '')       # W1 (el del otro lado queda detrás de la cartela)
     o.append(rect(xa0, HP, xa1, ya, 'chapa corte'))                  # asiento
-    o.append(rect(xc[0], ya, xc[1], ya + 80, 'chapa corte inv'))     # chapa vertical
-    # filetes chapa–asiento y asiento–poste
-    wi, wo, wp = T['w_in'], T['w_out'], T['w_poste']
-    o.append(tri((xc[1], ya), (xc[1] + wi, ya), (xc[1], ya + wi)))
-    if xc[0] > xa0 + 1:
-        o.append(tri((xc[0], ya), (xc[0] - wo, ya), (xc[0], ya + wo)))
-    else:                                                            # canto a canto (fijo): cordón sobre los dos bordes
-        o.append(tri((xc[0], ya + wo), (xc[0], ya - t), (xc[0] - wo, ya - t/2)))
-    for x, sx in ((-40, -1), (40, 1)):
-        o.append(tri((x, HP), (x + sx*wp, HP), (x, HP - wp)))
-    yb = ya                                                          # base de la UPN
-    if T.get('calce'):
-        c0, c1 = T['calce']
-        o.append(rect(c0, ya, c1, ya + TP, 'chapa corte fina'))
-        yb = ya + TP
-    xw = xc[1]                                                       # alma de la UPN contra la chapa vertical
-    u = UPN
+    o.append(rect(xo, ya, xi, ya + 80, 'chapa corte inv'))           # chapa vertical
+    o.append(fil((xo, ya), -1, 1, wo))                               # W7 exterior
+    o.append(fil((xi, ya), 1, 1, wi))                                # W8 interior (queda bajo el calce)
+    for x, sx in ((-40, -1), (40, 1)):                               # W6 asiento–poste
+        o.append(fil((x, HP), sx, -1, wp))
+    c0, c1 = T['calce']
+    o.append(rect(c0, ya, c1, ya + TP, 'chapa corte fina'))
+    o.append(fil((c1, ya), 1, 1, 5))                                 # W9 del lado libre del calce
+    yb = ya + TP                                                     # base de la UPN
+    xw = xi; u = UPN
     o.append(f'\\draw[sg/oculta] {pt(xw,yb)}--{pt(xw+u["b"],yb)}--{pt(xw+u["b"],yb+u["tf"])}--{pt(xw+u["tw"],yb+u["tf"])}--'
              f'{pt(xw+u["tw"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"])}--{pt(xw,yb+u["h"])}--cycle;')
-    o.append(f'\\node[rotulo pieza] at {pt(xw+38,yb+u["h"]/2)} {{UPN 140}};')
-    o.append(f'\\node[rotulo,text=black!60] at {pt(xw+38,yb+u["h"]/2-14)} {{(cinta)}};')
-    # bulón horizontal a 40 sobre el asiento
-    yB = ya + 40; L0 = xc[0] - (8 if T['arandela'] else 0)
-    if T['arandela']:
-        o.append(rect(L0, yB - 25, xc[0], yB + 25, 'arandela'))
+    if not detalle:
+        o.append(f'\\node[rotulo pieza] at {pt(xw+34,yb+u["h"]-28)} {{UPN 140}};')
+        o.append(f'\\node[rotulo,text=black!60] at {pt(xw+34,yb+u["h"]-42)} {{(cinta)}};')
+    # bulón horizontal a SUBE sobre el ala de la UPN
+    yB = yb + SUBE; ar = 8 if T['arandela'] else 4
+    L0 = xo - ar
+    o.append(rect(L0, yB - (25 if T['arandela'] else 18), xo, yB + (25 if T['arandela'] else 18), 'arandela'))
     o.append(rect(L0 - 13, yB - 15, L0, yB + 15, 'hex'))
-    o.append(rect(L0, yB - 10, xw + u['tw'] + 22, yB + 10, 'bulon'))
-    o.append(rect(xw + u['tw'], yB - 15, xw + u['tw'] + 16, yB + 15, 'hex'))
-    o.append(f'\\draw[eje] {pt(L0-20,yB)}--{pt(xw+u["tw"]+30,yB)};')
-    o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+95)};')
+    xn = xw + u['tw']
+    o.append(rect(xn, yB - 18, xn + 4, yB + 18, 'arandela'))
+    o.append(rect(L0, yB - 10, xn + 4 + 16 + 6, yB + 10, 'bulon'))
+    o.append(rect(xn + 4, yB - 15, xn + 4 + 16, yB + 15, 'hex'))
+    o.append(f'\\draw[eje] {pt(L0-22,yB)}--{pt(xn+30,yB)};')
+    o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+100)};')
+    if detalle:
+        # Detalle A: cotas finas y rótulos de la cabeza del apoyo
+        o.append(cota((xa0, HP), (xa1, HP), -0.0001 - 1.0, f'{xa1-xa0:g}'))
+        o.append(cota((xa0, ya), (xo, ya), 0.0001 + 2.3, f'{xo-xa0:.2f}'.rstrip('0').rstrip('.').replace('.', ',')))
+        o.append(cota((xo, ya), (xi, ya), 0.0001 + 2.3, T['t_txt']))
+        o.append(cota((xi, yb), (c0, yb), 0.0001 + 1.0, f'{c0-xi:g}'))
+        o.append(cota((c0, yb), (c1, yb), 0.0001 + 1.0, f'{c1-c0:g}'))
+        o.append(cota((xa1, HP), (xa1, ya), -0.6, T['t_txt'], 'right'))
+        o.append(cota((c1, ya), (c1, yb), -0.0001 - 1.6, '6,35', 'right'))
+        o.append(cota((xo, ya), (xo, yB), 0.0001 + 2.6, '46,35'))
+        L, R = -75, 55
+        o.append(lbl((xo - 2, ya + 60), (L, ya + 75), T['chapa_txt']))
+        o.append(lbl((L0 - 13, yB + 8), (L, yB + 6), T['bulon_txt']))
+        o.append(lbl((xo - wo/3, ya + wo/3), (L, ya + 12), f'W7 · filete {wo}'))
+        o.append(lbl((-44, HP - wp/3), (L, HP - 10), f'W6 · filete {wp}' + T['w6_txt']))
+        o.append(lbl((xi + 3.5, yb + 56), (R, yb + 62), 'UPN 140 (cinta), en trazos'))
+        o.append(lbl((xi + 1.7, ya + 1.7), (R, ya + 52), f'W8 · filete {wi}: la UPN apoya\\\\sobre el calce y no lo toca'))
+        o.append(lbl((c0 + 10, ya + TP/2), (R, ya + 32), 'calce 20×180×6,35' + ('' if T['calce_ok'] else ' (PROPUESTA)')))
+        o.append(lbl((c1 + 1.7, ya + 1.7), (R, ya + 14), 'W9 · filete 5'))
+        o.append(lbl((xa1 - 4, HP + t/2), (R, HP - 6), T['asiento_txt']))
+        return '\n'.join(x for x in o if x)
     # cotas (desde bordes de pieza)
-    o.append(cota((xa0, HP), (xa1, HP), -0.35, f'{xa1-xa0:g}', 'pos=1,right=2pt'))
     o.append(cota((-40, 0), (40, 0), -0.0001 - 3.0, '80'))
-    o.append(cota((xa1, HP), (xa1, ya), -0.45, T['t_txt'], 'right'))
-    o.append(cota((xc[0], ya), (xc[0], ya + 80), 0.0001 + 1.9, '80'))
-    o.append(cota((xc[0], ya), (xc[0], yB), 0.0001 + 0.9, '40'))
+    o.append(cota((xo, ya), (xo, ya + 80), 0.0001 + 1.0, '80'))
     o.append(cota((-40, 0), (-40, HP), 0.0001 + 2.4, f'{HP:.1f}'.replace('.', ',')))
     o.append(cota((-105, 0), (-40, 0), 0.0001 + 0.45, '65'))
     o.append(cota((-40, 0), (-40, 65), 0.0001 + 0.5, '65'))
-    o.append(cota((40, ya), (xa1, ya), 0.0001 + 0.1, f'{xa1-40:g}') if xa1 - 40 > 1 else '')
-    # rótulos
-    o.append(lbl((xa1 - 5, HP + t/2), (xa1 + 45, HP - 35), T['asiento_txt']))
-    o.append(lbl((xc[0] + 2, ya + 70), (xc[0] - 230, ya + 150), T['chapa_txt'], 'west'))
-    o.append(lbl((42, HP - 3), (95, HP - 75), T['w_poste_txt']))
-    o.append(lbl((80, 15), (140, 45), 'cartela 65×65×6,35 (×2)\\\\W2/W3: filete 5'))
-    o.append(lbl((0, -40), (-160, -128), 'cubrejunta 50×150×6,35 (×2)\\\\60 sobre el TS, 90 sobre el poste; W4/W5: filete 5', 'west'))
-    if T.get('calce'):
-        c0, c1 = T['calce']
-        o.append(lbl(((c0 + c1)/2, ya + TP/2), (xa1 + 45, ya + 30), 'calce 20×180×6,35\\\\a 1 del filete 5; filete 5 al asiento'))
-    o.append(lbl((L0 - 6, yB + 14), (L0 - 230, yB + 75), T['bulon_txt'], 'west'))
+    o.append(f'\\draw[sg/fina,dashed] {pt((xa0+xa1)/2 - 8, ya + 25)} circle ({f(72*S)});')
+    o.append(f'\\node[rotulo,font=\\bfseries\\small] at {pt(-95, ya + 95)} {{A}};')
+    # rótulos: piezas a la izquierda, soldaduras a la derecha; flechas sin cruzar texto
+    L, R = -150, 120
+    o.append(lbl((-88, 10), (L, 130), 'cartela 65×65×6,35 (×2)'))
+    o.append(lbl((-10, -40), (L, -115), 'cubrejunta 50×150×6,35 (×2)\\\\60 sobre el TS, 90 sobre el poste'))
+    o.append(lbl((-43, 2), (L, -14), 'W1 · filete 6 (perímetro)'))
+    o.append(lbl((20, 88), (R, 125), 'W4/W5 · filete 5\\\\(contorno de la cubrejunta)'))
+    o.append(lbl((60, 32), (R, 70), 'W3 · filete 5 doble\\\\(cartela–poste)'))
+    o.append(lbl((85, 2.5), (R, 30), 'W2 · filete 5 doble\\\\(cartela–TS)'))
+    o.append(lbl((45, HP + 40), (R, HP + 40), 'cabeza del apoyo:\\\\ver detalle A'))
     return '\n'.join(x for x in o if x)
+
+def detalle(T):
+    """Detalle A: la cabeza del apoyo ampliada (asiento, chapa vertical, calce, UPN, bulón y filetes W6–W9)."""
+    global S
+    s0 = S; S = 0.085
+    t = T['t']; ya = HP + t
+    x0, x1, y0, y1 = -62, 45, HP - 14, ya + TP + 65
+    body = corte(T, detalle=True)
+    out = (f'\\begin{{scope}}\\clip {pt(x0,y0)} rectangle {pt(x1,y1)};\n' + '\n'.join(
+        l for l in body.split('\n') if 'rotulo' not in l and 'sgcota' not in l and 'Stealth' not in l) + '\n\\end{scope}\n'
+        + '\n'.join(l for l in body.split('\n') if 'rotulo' in l or 'sgcota' in l or 'Stealth' in l)
+        + f'\n\\draw[sg/fina,dashed] {pt(x0,y0)} rectangle {pt(x1,y1)};')
+    S = s0
+    return out
 
 def lateral(T):
     """Vista lateral (mirando a lo largo del TS, desde el lado de la UPN)."""
     t = T['t']; ya = HP + t
     o = []
     o.append(rect(-40, -TS, 40, 0, 'perfil corte'))                  # TS en corte
-    o.append(rect(-40 + TP, -TS + TP, 40 - TP, -TP, 'chapa vista'))
     o.append(f'\\fill[white] {pt(-40+TP,-TS+TP)} rectangle {pt(40-TP,-TP)}; \\draw[sg/visible] {pt(-40+TP,-TS+TP)} rectangle {pt(40-TP,-TP)};')
     o.append(rect(-40, 0, 40, HP, 'perfil'))                         # poste
     for s in (1, -1):                                                # cubrejuntas de canto
@@ -100,77 +144,82 @@ def lateral(T):
     o.append(rect(-TP/2, 0, TP/2, 65, 'sg/oculta'))                  # cartela del lado de la vista (de canto)
     o.append(rect(-100, HP, 100, ya, 'chapa vista'))                 # asiento
     o.append(rect(-100, ya, 100, ya + 80, 'chapa vista'))            # chapa vertical (de frente)
-    yB = ya + 40
+    o.append(rect(-90, ya, 90, ya + TP, 'chapa vista'))              # calce (delante de la chapa)
+    yB = ya + TP + SUBE
     for xb in T['bulones_x']:
         if T['colisa']:
-            L = T['colisa']; r = 11
-            o.append(f'\\draw[sg/visible,fill=white] {pt(xb-L/2+r,yB-r)}--{pt(xb+L/2-r,yB-r)} arc[start angle=-90,end angle=90,radius={f(r*S)}]'
-                     f'--{pt(xb-L/2+r,yB+r)} arc[start angle=90,end angle=270,radius={f(r*S)}]--cycle;')
+            Lc = T['colisa']; r = 11
+            o.append(f'\\draw[sg/visible,fill=white] {pt(xb-Lc/2+r,yB-r)}--{pt(xb+Lc/2-r,yB-r)} arc[start angle=-90,end angle=90,radius={f(r*S)}]'
+                     f'--{pt(xb-Lc/2+r,yB+r)} arc[start angle=90,end angle=270,radius={f(r*S)}]--cycle;')
         else:
             o.append(f'\\draw[sg/visible,fill=white] {pt(xb,yB)} circle ({f(11*S)});')
         o.append(f'\\sgcentro{{{f(xb*S)},{f(yB*S)}}}{{{f(18*S)}}}')
-    if T.get('calce'):
-        o.append(rect(-90, ya, 90, ya + TP, 'chapa vista'))
-        o.append(cota((-90, ya + TP), (90, ya + TP), 0.0001 + 0.35, '180'))
     o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+95)};')
     o.append(cota((-100, ya + 80), (100, ya + 80), 0.0001 + 0.55, '200'))
+    o.append(cota((-90, HP), (90, HP), -0.0001 - 0.3, '180'))
     o.append(cota((-40, -TS), (40, -TS), -0.0001 - 0.5, '80'))
     o.append(cota((40 + TP, -60), (40 + TP, 0), -0.0001 - 0.6, '60'))
     o.append(cota((40 + TP, 0), (40 + TP, 90), -0.0001 - 0.6, '90'))
+    o.append(cota((100, ya), (100, yB), -0.0001 - 0.6, '46,35'))
     if len(T['bulones_x']) == 2:
         o.append(cota((-60, yB), (60, yB), 0.75, '120'))
         o.append(cota((-100, yB), (-60, yB), 0.75, '40'))
     else:
         o.append(cota((-T['colisa']/2, yB), (T['colisa']/2, yB), 0.75, f'{T["colisa"]:g}'))
         o.append(cota((-100, yB), (-T['colisa']/2, yB), 0.75, f'{100 - T["colisa"]/2:g}'))
-    o.append(lbl((-60, ya + 70), (-190, ya + 120), 'chapa vertical (de frente)' + (f'\\\\colisa 22×{T["colisa"]:g} centrada' if T['colisa'] else f'\\\\2 agujeros Ø22'), 'west'))
-    o.append(lbl((-45, 110), (-190, 140), 'poste 80×80×6,35', 'west'))
-    o.append(lbl((-43, 40), (-190, 60), 'cubrejunta (de canto)', 'west'))
-    o.append(lbl((-30, -40), (-190, -45), 'TS 80×80×6,35 (corte)', 'west'))
+    o.append(lbl((-90, ya + 30), (-170, ya + 125), 'chapa vertical (de frente)' + (f'\\\\colisa 22×{T["colisa"]:g} centrada' if T['colisa'] else '\\\\2 agujeros Ø22')))
+    o.append(lbl((-70, ya + 3), (-170, ya - 25), 'calce 180 (delante)'))
+    o.append(lbl((-30, 120), (-170, 140), 'poste 80×80×6,35'))
+    o.append(lbl((-43, 40), (-170, 60), 'cubrejunta (de canto)'))
+    o.append(lbl((-30, -40), (-170, -45), 'TS 80×80×6,35 (corte)'))
     return '\n'.join(o)
 
-DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47, 47), chapa_x=(-47, -40.65), w_in=5, w_out=5, w_poste=5,
-            calce=(-34.65, -14.65), arandela=True, bulones_x=[0], colisa=50,
-            asiento_txt='asiento 94×200×6,35\\\\(tubo 120×120×6,35)', chapa_txt='chapa vertical 80×200×6,35\\\\(tubo 120); W7/W8: filete 5',
-            w_poste_txt='W6: filete 5, caras planas\\\\(4 × 54,6)', bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
-FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-40, 60), chapa_x=(-40, -27.3), w_in=5, w_out=8, w_poste=6,
-            calce=None, arandela=False, bulones_x=[-60, 60], colisa=None,
-            asiento_txt='asiento 100×200×½″ (D-72)', chapa_txt='chapa vertical 80×200×½″\\\\W7: filete 8 (exterior); W8: filete 5',
-            w_poste_txt='W6: filete 6 en TODO el perímetro\\\\esquinas incluidas, sin cortar (D-69)', bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
+CALCE = (X_ALMA + 5 + 1, X_ALMA + 5 + 1 + 20)       # a 1 del pie del filete W8; 20 de ancho
+DESL = dict(nombre='Apoyo deslizante (20)', t=6.35, t_txt='6,35', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
+            calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
+            asiento_txt='asiento 94×200×6,35\\\\(cara del tubo 120×120)', chapa_txt='chapa vertical 80×200×6,35\\\\(cara del tubo 120×120)',
+            bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
+FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=8, w_poste=6,
+            calce=CALCE, calce_ok=False, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
+            asiento_txt='asiento 100×200×½″ (D-72)', chapa_txt='chapa vertical 80×200×½″ (D-72)',
+            bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 94×200×6,35 & F-24 & cara del tubo 120×120\\
-Chapa vertical & 80×200×6,35, 1 colisa horizontal 22×50 centrada a 40 del asiento & F-24 & cara del tubo 120×120\\
-Calce & 20×180×6,35, a 1 del filete 5 de la chapa & F-24 & tubo 120×120\\
+Asiento & 94×200×6,35, centrado en el poste & F-24 & cara del tubo 120×120\\
+Chapa vertical & 80×200×6,35; cara exterior a 16,15 del borde del asiento; 1 colisa 22×50 centrada a 46,35 del asiento & F-24 & cara del tubo 120×120\\
+Calce & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
 Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 197,3 sobre la cara del TS & F-24 & tubo 80×80\\
 Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 100×200×12,7 (½″) & F-24 & chapa láser\\
-Chapa vertical & 80×200×12,7 (½″), 2 agujeros Ø22 a ±60 y 40 del asiento & F-24 & chapa láser\\
+Asiento & 100×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 46,35 del asiento & F-24 & chapa láser\\
+Calce (PROPUESTA) & 20×180×6,35, a 6 de la cara interior de la chapa (1 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
- 'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete [mm] & Largo & Nota\\\midrule
+ 'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
-W7/W8 & Chapa vertical – asiento & deslizantes 5 + 5; fijos 8 + 5 & 200 & \\
-W9 & Calce – asiento (deslizantes) & 5 & lado exterior 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
+W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 8 & 200 & \\
+W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
+W9 & Calce – asiento & 5 & lado libre 180 + 2 extremos 20 & mínimo CIRSOC 301 t.J.2.4 para 6,35; del lado de la chapa no entra\\\bottomrule\end{tabular}""",
 }
 
 def pagina(T, tab):
     return (f"\\section*{{{T['nombre']}}}\n\\begin{{center}}\n"
             "\\begin{tikzpicture}\n\\begin{scope}\n" + corte(T) + "\n\\node[font=\\bfseries\\small] at (0,"
-            + f(380*S) + ") {Corte transversal (mirando a lo largo de la cinta)};\n\\end{scope}\n"
-            "\\begin{scope}[xshift=15.2cm]\n" + lateral(T) + "\n\\node[font=\\bfseries\\small] at (0," + f(380*S)
+            + f(385*S) + ") {Corte transversal (mirando a lo largo de la cinta)};\n\\end{scope}\n"
+            "\\begin{scope}[xshift=15.0cm]\n" + lateral(T) + "\n\\node[font=\\bfseries\\small] at (0," + f(385*S)
             + ") {Vista lateral (desde la UPN)};\n\\end{scope}\n\\end{tikzpicture}\n\\end{center}\n"
-            "\\clearpage\n{\\small " + TAB[tab] + "}\n\\clearpage\n")
+            "\\clearpage\n\\section*{" + T['nombre'] + ": detalle A (cabeza del apoyo, ampliada)}\n\\begin{center}\n\\begin{tikzpicture}\n"
+            + detalle(T) + "\n\\end{tikzpicture}\n\\end{center}\n\\vspace{2mm}\n{\\small " + TAB[tab] + "}\n\\clearpage\n")
 
 DOC = r"""\documentclass[10pt]{article}
 \usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
@@ -183,15 +232,17 @@ DOC = r"""\documentclass[10pt]{article}
 \rhead{\small 10 dic 2026 · borrador · A VERIFICAR}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste), altura del bulón a 40 del asiento (STEP UCP). Geometría del STEP UCP del 9 dic y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, asiento 94). Cotas en mm desde bordes de pieza. Los planos de taller van en las hojas Laurus de SolidWorks (D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} S-U14 (UPN apoyada sobre el calce), S-U15 (bulón a 46,35 del asiento: radio de raíz de la UPN de catálogo), S-U11 (contacto UPN–chapa), S-027 (arandela-placa 8), largo de la colisa 22×50 (recorrido ±14; RISA da hasta 6,9 de corrimiento cinta–poste). \textbf{PROPUESTA sin confirmar:} calce también en los fijos (sin calce la UPN pisa W8). Geometría del STEP UCP del 9 dic (asiento ±49,9 y chapa vertical de 24,5 a 37,2 del eje del poste) y de las decisiones D-69, D-71 y D-72; \textbf{esquemática} donde el CAD todavía no la tiene (calce, chapas de 6,35 del deslizante). Cotas en mm desde bordes de pieza. Filetes dibujados con su cateto y numerados W1…W9 (tabla al final); la simbolización normalizada va en los planos de taller (hojas Laurus de SolidWorks, D-64). Calidad K3, inspección visual; acero F-24; electrodo E70.}
 """ + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos)}
 {\small """ + TAB['SOLD'] + r"""}
 
-\medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos.}
+\medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}
 \end{document}
 """
 if __name__ == '__main__':
-    shutil.copy(H.parents[1] / 'rev-4' / 'marca' / 'laurus-logo-sin-bajada.pdf', H)
+    logo = H.parents[1] / 'rev-4' / 'marca' / 'laurus-logo-sin-bajada.pdf'
+    if logo.exists():
+        shutil.copy(logo, H)
     (H / 'detalles-union-cinta-puente.tex').write_text(DOC, encoding='utf-8')
     for _ in range(2):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
