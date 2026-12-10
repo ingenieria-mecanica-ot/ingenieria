@@ -438,7 +438,7 @@ Fatiga: filete y asiento al pie de la chapa & 0{,}13 & 0{,}50 & — & —\\
 \textbf{Máximo} & \textbf{0{,}23} & \textbf{0{,}90} & \textbf{0{,}88} & \textbf{0{,}44}\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Resultado.} En los deslizantes verifican las 2 chapas de 6,35 del tubo soldadas (máximo 0{,}90: fatiga del pie del filete de la chapa vertical, con el rango real de $F_t$; estática 0{,}88, interacción $\sigma$–$\tau$ en el voladizo con la combinación que gobierna). Con el radio real del tubo (Fede, 10/12: ½″ exterior, ¼″ interior) la cara plana es 94,6 y el asiento sale de 94: el filete asiento–poste va en los 4 lados. La L de una pieza se descarta: la UPN no apoya bien en el radio interior y el filete asiento–poste quedaría en 3 lados. En los fijos el peso es mayor (15{,}3~kN contra 6{,}5~kN) y con 6,35 no verifica la flexión local del asiento en el voladizo. \textbf{Propuesta: 2 chapas de 6,35 del tubo en los 20 deslizantes; ½″ en los 2 fijos.} Cartelas y cubrejuntas salen del tubo en todos los apoyos. La decide el responsable (cambia D-62 y D-18).
+\textbf{Resultado.} Con un calce de 6,35 del tubo (20 × 180) bajo el ala de la UPN, a 1~mm del filete de la chapa vertical (opción C), \textbf{todas las chapas salen del tubo 120×120×6,35}: el calce levanta la UPN por encima del filete 5 y lleva el peso a 19~mm de la chapa (S-U14). Deslizantes: asiento 94 y chapa vertical simples, máximo 0{,}90 (fatiga del pie del filete de la chapa vertical). Fijos: asiento y chapa vertical dobles (2 × 6,35), máximo 0{,}61 en estas piezas; en la unión gobierna el filete asiento–poste (S10 0{,}85). Rozamiento (ISO 5049-1 §3.2.5, μ = 0,25, caso II): verifica (máximo 0{,}64). Se descartan: chapas simples en el fijo, la L del tubo, la UPN sin calce, el material deslizante y todos deslizantes. La decide el responsable (cambia D-62 y D-18).
 
 % =====================================================================
 \section{Verificaciones de la configuración propuesta}
@@ -464,6 +464,8 @@ S3 & \textbf{Grupo de filetes poste–TS (frentes + cartelas 65), fijo}\newline 
 S4 & \textbf{Cubrejuntas 50×150, fijo: filete al TS y chapa}\newline {\footnotesize F = |Mz|/80 = 27{,}7 kN; \ensuremath{τ_{w}} = F/(a5·144) = 54{,}4 ≤ 168{,}9; σ = F/(50·6,35) = 87{,}2 ≤ 235\newline ISO 5049-1 §6.1, t.10 · §5.3. RISA V2 (M306, LC 8, corrida IZQUIERDA-CENTRO 35, est. 1). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.} & 0{,}37 & 0{,}32 & 4{,}04 & \cumple\\[2pt]
 S8b & \textbf{Filete cartela–poste (5 doble, 65)}\newline {\footnotesize \ensuremath{τ_{w}} = \ensuremath{F_{c}}/(2 a5 65) = 29{,}5 ≤ 168{,}9\newline ISO 5049-1 §6.1, t.10. } & 0{,}17 & 0{,}17 & 8{,}58 & \cumple\\[2pt]
 S10 & \textbf{Filete asiento–poste (5, contorno), fijo}\newline {\footnotesize \ensuremath{σ_{w,t}} = 124{,}5; \ensuremath{σ_{w,c}} = 162{,}8; \ensuremath{τ_{w}} = 7{,}2 MPa\newline ISO 5049-1 §6.1, t.10. RISA V2 (M308, LC 13, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4); máx. est. 4–5 (cota).} & 0{,}85 & 0{,}94 & 1{,}77 & \cumple\\[2pt]
+R4 & \textbf{Cubrejuntas del fijo con el rozamiento}\newline {\footnotesize \ensuremath{H_{r}} = 8{,}28 kN (×ν, μ = 0,25)\newline ISO 5049-1 §3.2.5, §6.1. M306, LC 31, corrida RUEDA DER - CENTRO IZQUIERDO 35: \ensuremath{H_{r}} y los esfuerzos de RISA de la misma combinación de caso II.} & 0{,}63 & — & 2{,}12 & \cumple\\[2pt]
+R10 & \textbf{Filete asiento–poste del fijo (4 lados) con el rozamiento}\newline {\footnotesize \ensuremath{H_{r}} = 7{,}80 kN (×ν, μ = 0,25)\newline ISO 5049-1 §3.2.5, §6.1. M308, LC 40, corrida RUEDA DER - CENTRO IZQUIERDO 35: \ensuremath{H_{r}} y los esfuerzos de RISA de la misma combinación de caso II.} & 0{,}64 & — & 2{,}07 & \cumple\\[2pt]
 \bottomrule\end{longtable}
 \subsection{TS 80×80×6,35}
 \begin{longtable}{@{}p{1.0cm}p{9.2cm}rrrc@{}}\toprule
@@ -484,6 +486,17 @@ S13 & \textbf{Bulón deslizante M20 10.9: corte y aplastamiento}\newline {\footn
 S14 & \textbf{Arandela-placa 8 mm sobre el ovalado}\newline {\footnotesize σ = 16{,}5 ≤ 235\newline ISO 5049-1 §5.3. El espesor de 8 lo fija la AISC 360-22 J3.2 (≥ 5/16″; S19-4): no sale del tubo.} & 0{,}07 & — & $\ge$17{,}12 & \cumple\\[2pt]
 S15 & \textbf{Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, \ensuremath{M_{z}} y tracción}\newline {\footnotesize \ensuremath{V_{y}} = 2{,}00 kN; \ensuremath{M_{z}} = -2{,}44 kN·m; R = √((\ensuremath{V_{y}}/2)² + (\ensuremath{M_{z}}/120)²) = 20{,}4 kN; N = |\ensuremath{V_{z}}|/2 + |\ensuremath{M_{y}}|/(2·40) = 1{,}9 kN; μ(F − N) = 45{,}7 kN\newline ISO 5049-1 §6.3.1, §6.3.2, t.12. RISA V2 (M308, LC 10, corrida IZQUIERDA-CENTRO 35, est. 5). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).} & 0{,}45 & — & 3{,}37 & \cumple\\[2pt]
 S13b & \textbf{Bulones deslizantes con el par \ensuremath{M_{z}} del extremo del poste}\newline {\footnotesize \ensuremath{M_{z}} = 0{,}00 kN·m; \ensuremath{F_{up}} = 2{,}56 kN (misma combinación); R = |\ensuremath{M_{z}}|/100 + \ensuremath{F_{up}} = 2{,}56 kN; τ = 10{,}4 ≤ 120; \ensuremath{σ_{L}} = R/(20·6,35) = 20{,}1 ≤ 239\newline ISO 5049-1 §6.2.2, t.11. RISA V2 (M649, LC 55, corrida RUEDA IZQ - CENTRO DERECHO 35, est. 5). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).} & 0{,}09 & — & 13{,}77 & \cumple\\[2pt]
+R15 & \textbf{Bulones del fijo con el rozamiento: deslizamiento}\newline {\footnotesize \ensuremath{H_{r}} = 7{,}86 kN (×ν, μ = 0,25)\newline ISO 5049-1 §3.2.5, §6.3. M308, LC 32, corrida IZQUIERDA-CENTRO 35: \ensuremath{H_{r}} y los esfuerzos de RISA de la misma combinación de caso II.} & 0{,}30 & — & 4{,}42 & \cumple\\[2pt]
+\bottomrule\end{longtable}
+\subsection{Poste fijo 80×80}
+\begin{longtable}{@{}p{1.0cm}p{9.2cm}rrrc@{}}\toprule
+ID & Verificación, ecuación con valores y origen & ISO & CIRSOC & FS & \\\midrule\endhead
+R1 & \textbf{Poste fijo: base con el rozamiento de su línea}\newline {\footnotesize \ensuremath{H_{r}} = 8{,}27 kN (×ν, μ = 0,25)\newline ISO 5049-1 §3.2.5, §5.3. M306, LC 30, corrida RUEDA DER - CENTRO IZQUIERDO 35: \ensuremath{H_{r}} y los esfuerzos de RISA de la misma combinación de caso II.} & 0{,}58 & — & 2{,}29 & \cumple\\[2pt]
+\bottomrule\end{longtable}
+\subsection{Poste deslizante 80×80}
+\begin{longtable}{@{}p{1.0cm}p{9.2cm}rrrc@{}}\toprule
+ID & Verificación, ecuación con valores y origen & ISO & CIRSOC & FS & \\\midrule\endhead
+R2 & \textbf{Poste deslizante: base con su μ·N}\newline {\footnotesize \ensuremath{H_{r}} = 1{,}12 kN (×ν, μ = 0,25)\newline ISO 5049-1 §3.2.5, §5.3. M282, LC 22, corrida DERECHA-CENTRO 35: \ensuremath{H_{r}} y los esfuerzos de RISA de la misma combinación de caso II.} & 0{,}14 & — & 9{,}86 & \cumple\\[2pt]
 \bottomrule\end{longtable}
 \subsection{Fatiga}
 \begin{longtable}{@{}p{1.0cm}p{9.2cm}rrrc@{}}\toprule
@@ -553,6 +566,11 @@ S13 & ISO 5049-1 §6.2.2 & 55 & III & 1{,}20 & 0{,}09 & — & 13{,}77\\
 S14 & ISO 5049-1 §5.3 & — & I–III & $\ge$1{,}20 & 0{,}07 & — & $\ge$17{,}12\\
 S15 & ISO 5049-1 §6.3.1 & 10 & I & 1{,}50 & 0{,}45 & — & 3{,}37\\
 S13b & ISO 5049-1 §6.2.2 & 55 & III & 1{,}20 & 0{,}09 & — & 13{,}77\\
+R1 & ISO 5049-1 §3.2.5 & 30 & II & 1{,}33 & 0{,}58 & — & 2{,}29\\
+R4 & ISO 5049-1 §3.2.5 & 31 & II & 1{,}33 & 0{,}63 & — & 2{,}12\\
+R15 & ISO 5049-1 §3.2.5 & 32 & II & 1{,}33 & 0{,}30 & — & 4{,}42\\
+R10 & ISO 5049-1 §3.2.5 & 40 & II & 1{,}33 & 0{,}64 & — & 2{,}07\\
+R2 & ISO 5049-1 §3.2.5 & 22 & II & 1{,}33 & 0{,}14 & — & 9{,}86\\
 F1 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & 0{,}46 & — & 2{,}20\\
 F2 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & 0{,}15 & — & 6{,}52\\
 F3 & ISO 5049-1 §7 & — & I ($\div$1,5) & — & 0{,}65 & — & 1{,}54\\
@@ -603,6 +621,11 @@ Elemento & Resultado & Estado\\\midrule
 {\footnotesize S14} & {\footnotesize Arandela-placa 8 mm sobre el ovalado: uso 7\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S15} & {\footnotesize Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, \ensuremath{M_{z}} y tracción: uso 45\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S13b} & {\footnotesize Bulones deslizantes con el par \ensuremath{M_{z}} del extremo del poste: uso 9\,\%} & {\footnotesize \cumple}\\
+{\footnotesize R1} & {\footnotesize Poste fijo: base con el rozamiento de su línea: uso 58\,\%} & {\footnotesize \cumple}\\
+{\footnotesize R4} & {\footnotesize Cubrejuntas del fijo con el rozamiento: uso 63\,\%} & {\footnotesize \cumple}\\
+{\footnotesize R15} & {\footnotesize Bulones del fijo con el rozamiento: deslizamiento: uso 30\,\%} & {\footnotesize \cumple}\\
+{\footnotesize R10} & {\footnotesize Filete asiento–poste del fijo (4 lados) con el rozamiento: uso 64\,\%} & {\footnotesize \cumple}\\
+{\footnotesize R2} & {\footnotesize Poste deslizante: base con su μ·N: uso 14\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F1} & {\footnotesize Poste fijo: pies de filete de cartelas y cubrejuntas: uso 46\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F2} & {\footnotesize Poste deslizante: pies de filete de cartelas y cubrejuntas: uso 15\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F3} & {\footnotesize Garganta de las cubrejuntas (fijo), corte alternado: uso 65\,\%} & {\footnotesize \cumple}\\
@@ -686,7 +709,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
 \item \textbf{Bloqueante (D-61): rozamiento cinta–puente en el apoyo fijo.} RISA no lo modela; sin cerrarlo la memoria no se emite.
-\item \textbf{Decisión del responsable}: ½″ en los 2 fijos y 2 chapas de 6,35 del tubo en los 20 deslizantes; disposición de fijos (2 en el extremo H).
+\item \textbf{Decisión del responsable}: todo del tubo 120×120×6,35 con calce (opción C): chapas simples en los 20 deslizantes y dobles en los 2 fijos; disposición de fijos (2 en el extremo H).
 \item CAD: pasar los 4 apoyos del centro a deslizantes, fijos en el extremo H; dibujar la L y medir sus cotas reales.
 \item Medir el radio de esquina de un tubo 120×120×6,35 del taller (S-U10): fija el ancho de la L.
 \item Banda de retorno a 26~mm de la cartela interior: confirmar el despeje en el CAD con la banda cargada (recortar o bajar la cartela si hace falta).

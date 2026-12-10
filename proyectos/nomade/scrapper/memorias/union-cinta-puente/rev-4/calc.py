@@ -74,7 +74,12 @@ l_vol = (Lch - bp)/2                                # voladizo del asiento fuera
 a5, a6 = 0.707*5, 0.707*6
 OPC = {'A': dict(t=12.7, b_as=100.0, w_in=5, w_out=8,   # filete interior 4 -> 5: mínimo de CIRSOC 301-2018 t.J.2.4 (revisión indep. 10/12)
             txt='½″ (CAD de hoy)'),
-       'B': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, txt='6,35 del tubo 120×120')}  # B: Fede 10/12, r_ext = 2t = ½″, r_int = ¼″ -> cara plana 94,6; asiento 94 centrado: 7 mm por lado, filete 5 en los 4 lados
+       'B': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, txt='6,35 del tubo 120×120'),  # B: Fede 10/12, r_ext = 2t = ½″, r_int = ¼″ -> cara plana 94,6; asiento 94 centrado: 7 mm por lado, filete 5 en los 4 lados
+       # C (10/12): B + calce de 6,35 del tubo (20 de ancho, 180 de largo) bajo el ala de la UPN, a 1 mm del filete 5: levanta la
+       # UPN 6,35 por encima del filete y lleva el peso cerca de la chapa (e_v = 3,2 + 5 + 1 + 10 = 19, SUPUESTO S-U14);
+       # en el fijo la chapa vertical y el asiento son dobles (2 × 6,35 del tubo, soldadas en los bordes: cada una la mitad).
+       'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=19.0, nch={'fijo': 2, 'desl': 1}, nas={'fijo': 2, 'desl': 1},
+                 txt='6,35 del tubo + calce junto a la chapa')}
 
 C = []
 def add(id_, grupo, titulo, ref, eq, U, nota='', tipo='estática', Uc=None, lc=None, opc=None, nu_=None):
@@ -243,9 +248,8 @@ def combos(g):
                     yield F, [v[0]*1e3, v[1]*1e3, v[2]*1e3, v[3]*1e6, v[4]*1e6, v[5]*1e6], (r, p, s, lc)
 Fv = {g: iface(g, lambda F: F[1]) for g in ('fijo', 'desl')}       # solo para el resumen
 Ft = {g: iface(g, lambda F: abs(F[2])) for g in ('fijo', 'desl')}
-e_v = 36.0
 for o, P in OPC.items():
-    t = P['t']; S_ch = Lch*t**2/6
+    t = P['t']; S_ch = Lch*t**2/6; e_v = P.get('e_v', 36.0)
     # Asiento + chapa vertical = sección en L de 200 sobre el poste (soldada en A y B; de una pieza en la L del tubo).
     # M_z (longitudinal) lo lleva la L como viga (S9d) y baja por el filete (S10); los voladizos los tuercen M_y y el peso
     # excéntrico de la cinta (e_v = 36: S-U12). Peso uniforme en los 180 de calce (S-U04).
@@ -260,12 +264,15 @@ for o, P in OPC.items():
         Ma = q*l_vol**2/2; Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v
         d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/2/S_L, s9e=6*q*e_v*(Ls - e_v)/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
                  My=v[4], Mz=v[5], Fv=F[1], Ft=F[2])
+        na = P.get('nas', {}).get(g_cur, 1)
+        for k_ in ('s9', 'tau', 's9d', 's9e', 's9f'): d[k_] /= na
         d['s9g'] = max(m.sqrt((d['s9'] + d['s9d'])**2 + 3*d['tau']**2), m.sqrt(d['s9f']**2 + 3*d['tau']**2))
-        Mv = abs(F[2])*e_c; d['s11'] = Mv/S_ch
+        Mv = abs(F[2])*e_c; d['s11'] = Mv/(S_ch*P.get('nch', {}).get(g_cur, 1))
         sw = Mv/Lch/lev/aI; tv = abs(F[2])/Lch/(aI + aO); d['s12'] = m.sqrt(sw**2 + 2*tv**2); d['s12c'] = m.hypot(sw, tv)
         return d
     for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
         sfx = ('' if g == 'fijo' else 'b') + o
+        g_cur = g
         ALL = [(st(F, v), w) for F, v, w in combos(g)]
         def G(k):
             return max(ALL, key=lambda x: x[0][k])
@@ -300,6 +307,55 @@ for o, P in OPC.items():
         add('S12' + sfx, 'Soldaduras', f'Filetes chapa vertical–asiento ({P["w_out"]} + {P["w_in"]}), {nm}', 'ISO 5049-1 §6.1, t.10',
             f'σ_wcp = {d["s12"]:.1f} ≤ {w_lim:.1f}', d['s12']/w_lim, W(w, d) + f'. z = {lev:.1f}.', lc=w[3], opc=o,
             Uc=d['s12c']/(phi_w*0.6*FEXX))
+
+# ================================================================== ROZAMIENTO cinta–puente (ISO 5049-1 §3.2.5 a), leída 10/12)
+# "structural parts with sliding friction: μ = 0,25"; es carga adicional (§3.2) -> caso II (t.4). RISA no la modela (D-61).
+# RISA V2 sí da el corrimiento cinta–poste en cada deslizante (hasta 6,9 mm, rango 3,8 caso I / 2,5 servicio): los postes
+# (≈ 60 kN/mm) no lo absorben, así que la chapa desliza. Cada deslizante toma μ·N en el asiento y la cinta lo lleva al fijo de
+# su línea. Estática pura (sin modelo propio): H_r = 0,25·ΣN de los 10 deslizantes de la línea, en la MISMA combinación de
+# caso II (LC 18–53, ×ν = 1,33), sumado en valor absoluto a lo que RISA da en el fijo (sentido más desfavorable).
+# Brazos: el fijo lo recibe por sus bulones, a 40 sobre el asiento -> 290 del eje del TS (est. 1) y 40 sobre el filete
+# asiento–poste; cada deslizante en la cara del asiento (250 del eje del TS).
+MU_R = 0.25
+LINE = {}
+NUD = json.load(open(HERE / 'postes_v2_nudos.json'))
+for p_, v_ in NUD.items(): LINE.setdefault(round(v_['I'][2]), []).append(p_)
+def roz():
+    for z_, ps in LINE.items():
+        fx = next(p_ for p_ in ps if p_ in FIX); sl = [p_ for p_ in ps if p_ not in FIX]
+        for r in IF:
+            for lc in GR['II']:
+                Hr = MU_R*sum(max(0.0, IF[r][p_][str(lc)][1]) for p_ in sl)*1e3
+                yield Hr, fx, sl, r, lc
+best = {}
+for Hr, fx, sl, r, lc in roz():
+    v1 = PF[r][fx]['1'][str(lc)]; v5 = PF[r][fx]['5'][str(lc)]; v4 = PF[r][fx]['4'][str(lc)]
+    # R1 poste fijo en la base
+    s1 = abs(v1[0])*1e3/A_p + (abs(v1[4]) + abs(v1[5]))*1e6/S_p + Hr*290/S_p
+    # R4 cubrejuntas del fijo: (|M_z| + H_r·290)/80
+    F4 = (abs(v1[5])*1e6 + Hr*290)/bp; u4 = max(F4/(a5*144)/w_lim, F4/(50*tp)/s_lim)
+    # R15 bulones del fijo: V_y + H_r
+    R = m.hypot((abs(v5[1])*1e3 + Hr)/2, abs(v5[5])*1e6/120.0); Nb = abs(v5[2])*1e3/2 + abs(v5[4])*1e6/40.0/2
+    u15 = R/(mu*(F_p - Nb))
+    # R10 filete asiento–poste del fijo (4 lados): M_z + H_r·40 en el nivel del asiento
+    vv = [v4[0]*1e3, v4[1]*1e3, v4[2]*1e3, v4[3]*1e6, v4[4]*1e6, abs(v4[5])*1e6 + Hr*40]
+    u10 = _s10(vv)[0]
+    for k_, u_ in (('R1', s1/s_lim), ('R4', u4), ('R15', u15), ('R10', u10)):
+        if u_ > best.get(k_, (0,))[0]: best[k_] = (u_, Hr, fx, r, lc)
+    # deslizantes: su propio μ·N en la cara del asiento, sumado a RISA en la base
+    for p_ in sl:
+        N_ = max(0.0, IF[r][p_][str(lc)][1])*1e3; w1 = PF[r][p_]['1'][str(lc)]
+        s2 = abs(w1[0])*1e3/A_p + (abs(w1[4]) + abs(w1[5]))*1e6/S_p + MU_R*N_*250/S_p
+        if s2/s_lim > best.get('R2', (0,))[0]: best['R2'] = (s2/s_lim, MU_R*N_, p_, r, lc)
+TXT = {'R1': ('Poste fijo 80×80', 'Poste fijo: base con el rozamiento de su línea', 'ISO 5049-1 §3.2.5, §5.3'),
+       'R4': ('Soldaduras', 'Cubrejuntas del fijo con el rozamiento', 'ISO 5049-1 §3.2.5, §6.1'),
+       'R15': ('Bulones', 'Bulones del fijo con el rozamiento: deslizamiento', 'ISO 5049-1 §3.2.5, §6.3'),
+       'R10': ('Soldaduras', 'Filete asiento–poste del fijo (4 lados) con el rozamiento', 'ISO 5049-1 §3.2.5, §6.1'),
+       'R2': ('Poste deslizante 80×80', 'Poste deslizante: base con su μ·N', 'ISO 5049-1 §3.2.5, §5.3')}
+for k_, (u_, Hr, p_, r, lc) in best.items():
+    g_, tit, ref = TXT[k_]
+    add(k_, g_, tit, ref, f'H_r = {Hr/1e3:.2f} kN (×ν, μ = 0,25)', u_,
+        f'{p_}, LC {lc}, corrida {r.replace("_", " ")}: H_r y los esfuerzos de RISA de la misma combinación de caso II.', lc=lc)
 
 # ================================================================== FATIGA (clase C; caso I ÷ 1,5)
 srv = 1/1.5
@@ -379,8 +435,8 @@ for o, P in OPC.items():
     for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
         sfx = ('' if g == 'fijo' else 'b') + o
         for fid, tit, det, fsig in (('F5', f'Filete {P["w_in"]} chapa vertical–asiento', 'K4', lambda F: F*e_c/Lch/lev/aI),
-                                    ('F6', 'Chapa vertical: pie de los filetes (metal base)', 'K4', lambda F: F*e_c/S_ch),
-                                    ('F10', 'Asiento: pie de los filetes de la chapa vertical', 'K3', lambda F: F*e_c/S_ch)):
+                                    ('F6', 'Chapa vertical: pie de los filetes (metal base)', 'K4', lambda F: F*e_c/(S_ch*P.get('nch', {}).get(g, 1))),
+                                    ('F10', 'Asiento: pie de los filetes de la chapa vertical', 'K3', lambda F: F*e_c/(S_ch*P.get('nas', {}).get(g, 1)))):
             best = max(((fsig(F)*srv/sD(det, k), F, k, p) for p, F, k in ft_rango(g)), key=lambda x: x[0])
             u, F, k, p = best
             add(fid + sfx, 'Fatiga', f'{tit} ({nm}, {P["txt"]})', f'ISO 5049-1 §7, t.18 ({"452" if det == "K4" else "331"}, {det}), t.21',

@@ -220,7 +220,7 @@ Pedido del responsable (09/12): cortar todas las chapas del tubo 120×120×6,35 
 \item \textbf{2 L anidadas}: dos L iguales, una dentro de la otra (cota lineal: cada una la mitad).
 \end{enumerate}
 """ + FIG + T_fijo + T_desl + r"""
-\textbf{Resultado.} En los deslizantes verifican las 2 chapas de 6,35 del tubo soldadas (máximo """ + fm(max(U("F6bB"), U("S9gbB")), 2) + r""": fatiga del pie del filete de la chapa vertical, con el rango real de $F_t$; estática """ + fm(U("S9gbB"), 2) + r""", interacción $\sigma$–$\tau$ en el voladizo con la combinación que gobierna). Con el radio real del tubo (Fede, 10/12: ½″ exterior, ¼″ interior) la cara plana es 94,6 y el asiento sale de 94: el filete asiento–poste va en los 4 lados. La L de una pieza se descarta: la UPN no apoya bien en el radio interior y el filete asiento–poste quedaría en 3 lados. En los fijos el peso es mayor (""" + fm(Fv['fijo']/1e3, 1) + r"""~kN contra """ + fm(Fv['desl']/1e3, 1) + r"""~kN) y con 6,35 no verifica la flexión local del asiento en el voladizo. \textbf{Propuesta: 2 chapas de 6,35 del tubo en los 20 deslizantes; ½″ en los 2 fijos.} Cartelas y cubrejuntas salen del tubo en todos los apoyos. La decide el responsable (cambia D-62 y D-18).
+\textbf{Resultado.} Con un calce de 6,35 del tubo (20 × 180) bajo el ala de la UPN, a 1~mm del filete de la chapa vertical (opción C), \textbf{todas las chapas salen del tubo 120×120×6,35}: el calce levanta la UPN por encima del filete 5 y lleva el peso a 19~mm de la chapa (S-U14). Deslizantes: asiento 94 y chapa vertical simples, máximo """ + fm(max(U("F6bC"), U("S9gbC")), 2) + r""" (fatiga del pie del filete de la chapa vertical). Fijos: asiento y chapa vertical dobles (2 × 6,35), máximo """ + fm(max(U("S9gC"), U("F10C"), U("F6C")), 2) + r""" en estas piezas; en la unión gobierna el filete asiento–poste (S10 """ + fm(U("S10"), 2) + r"""). Rozamiento (ISO 5049-1 §3.2.5, μ = 0,25, caso II): verifica (máximo """ + fm(max(U("R1"), U("R4"), U("R10"), U("R15")), 2) + r"""). Se descartan: chapas simples en el fijo, la L del tubo, la UPN sin calce, el material deslizante y todos deslizantes. La decide el responsable (cambia D-62 y D-18).
 
 % =====================================================================
 \section{Verificaciones de la configuración propuesta}
@@ -256,7 +256,7 @@ ID & Norma & LC & Caso & $\nu$ & Uso ISO & Uso CIRSOC & FS limpio\\\midrule\endh
 
 B['TABLA_RESUMEN'] = [fila(f"{{\\footnotesize {c['id']}}}", f"{{\\footnotesize {tx(c['titulo'])}: uso {pct(c['U'])}}}", f"{{\\footnotesize {estado(c['U'])}}}") for c in REC]
 B['PENDIENTES'] = ['\\item \\textbf{Bloqueante (D-61): rozamiento cinta–puente en el apoyo fijo.} RISA no lo modela; sin cerrarlo la memoria no se emite.',
-                   '\\item \\textbf{Decisión del responsable}: ½″ en los 2 fijos y 2 chapas de 6,35 del tubo en los 20 deslizantes; disposición de fijos (2 en el extremo H).',
+                   '\\item \\textbf{Decisión del responsable}: todo del tubo 120×120×6,35 con calce (opción C): chapas simples en los 20 deslizantes y dobles en los 2 fijos; disposición de fijos (2 en el extremo H).',
                    '\\item CAD: pasar los 4 apoyos del centro a deslizantes, fijos en el extremo H; dibujar la L y medir sus cotas reales.',
                    '\\item Medir el radio de esquina de un tubo 120×120×6,35 del taller (S-U10): fija el ancho de la L.',
                    '\\item Banda de retorno a 26~mm de la cartela interior: confirmar el despeje en el CAD con la banda cargada (recortar o bajar la cartela si hace falta).',
