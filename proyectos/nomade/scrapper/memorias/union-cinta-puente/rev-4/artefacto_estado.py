@@ -26,10 +26,15 @@ umax = lambda ids: max(CM[i]['U'] for i in ids if i in CM)
 gov = lambda ids: max((CM[i] for i in ids if i in CM), key=lambda c: c['U'])
 gD, gF = gov(DESL), gov(FIJO)
 
+from cambios_step import html_cambios
+# usos HOY (STEP 10/12: 120 de largo, chapa 90, calce 40 a 43 de la chapa, bulones ±30) -> PROPUESTA (200, 80, calce 20 a 10 de W8, ±60);
+# calculados con calc.py modificado en esas medidas (V19_V2 y V19_Roz, la peor), 10/12
+CAMBIOS = html_cambios({'S15': (1.20, 0.61), 'F6bC': (1.68, 0.90), 'F6bC90': (1.01, 0.90), 'S9gbC': (1.50, 0.69)})
 html = f"""
 <h2>Estado actual (10/12) · RISA V19_V2 (35 kN, D-67) · memoria Rev. 4 (borrador, no se emite)</h2>
 <div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U11 (contacto UPN–chapa repartido), S-U12 (M<sub>z</sub> mitad por lado), S-U14 (calce de 20 a 1 mm del filete: peso a 19 mm del eje de la chapa vertical), S-U15 (bulón del deslizante a 46,35 sobre el asiento, radio de la UPN de catálogo), S-U01/S-U02/S-025/S-027 (tablas de fatiga y arandela). Revisión independiente hecha e incorporada; el rozamiento ya está corrido en RISA (V19_Roz); IDEA del fijo sigue pendiente. Cerrados: S-U09 (electrodo E70 del taller) y S-U10 (radios del tubo).</div>
 
+{CAMBIOS}
 <h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>
 <p class="small">Corte transversal y vista lateral de cada apoyo, detalle A de la cabeza ampliada con la tabla de piezas, y tabla de soldaduras. Filetes dibujados en su rincón y acotados con símbolo ISO 2553 (D-74: z = cateto en mm; círculo = todo alrededor; la norma no está en la biblioteca, a verificar). Poste del fijo de 190,95: la UPN apoya a 210 sobre el TS en los 22, igual que en el CAD de hoy (D-73). Cotas en mm desde bordes de pieza. Geometría del STEP UCP del 9/12 con D-69 a D-72; es <b>esquemática</b> donde el CAD todavía no la tiene (calce, asiento de 94). Bulón del deslizante a 46,35 sobre el asiento para librar el radio de raíz del ala de la UPN (S-U15, confirmar en el CAD). <a href="detalles-union-cinta-puente.pdf">Descargar las láminas en PDF</a>.</p>
 <details open><summary><b>Apoyo deslizante (20)</b></summary>
