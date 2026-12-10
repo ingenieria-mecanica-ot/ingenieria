@@ -74,7 +74,7 @@ l_vol = (Lch - bp)/2                                # voladizo del asiento fuera
 a5, a6 = 0.707*5, 0.707*6
 OPC = {'A': dict(t=12.7, b_as=100.0, w_in=5, w_out=8,   # filete interior 4 -> 5: mínimo de CIRSOC 301-2018 t.J.2.4 (revisión indep. 10/12)
             txt='½″ (CAD de hoy)'),
-       'B': dict(t=6.35, b_as=81.0, w_in=5, w_out=3, txt='6,35 del tubo 120×120')}
+       'B': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, txt='6,35 del tubo 120×120')}  # B: Fede 10/12, r_ext = 2t = ½″, r_int = ¼″ -> cara plana 94,6; asiento 94 centrado: 7 mm por lado, filete 5 en los 4 lados
 
 C = []
 def add(id_, grupo, titulo, ref, eq, U, nota='', tipo='estática', Uc=None, lc=None, opc=None, nu_=None):
