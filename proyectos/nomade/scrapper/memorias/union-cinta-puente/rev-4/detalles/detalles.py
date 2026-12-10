@@ -1,12 +1,8 @@
-"""Detalles tipo plano (esquema Shigley) de los dos apoyos de la cinta: deslizante (opción C) y fijo (½″, D-72).
-Uso: python detalles.py  -> detalles-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
-Geometría: STEP UCP del 9 dic (asiento z = ±49,9; chapa vertical z = 24,5…37,2; alma de la UPN en z = 24,5) + decisiones
-D-69, D-71, D-72 y opción C. Medidas en mm; escala de dibujo S cm/mm.
-Ejes del dibujo: corte transversal = mirando a lo largo de la cinta (x = −z del STEP: la chapa vertical queda a la izquierda);
-vista lateral = mirando a lo largo del TS desde el lado de la UPN (x = a lo largo de la cinta).
-Rev. 10/12 (tarde): chapa vertical en su lugar real (no al borde del asiento), filetes dibujados con su cateto en cada
-rincón y rotulados W1…W9, rótulos sin texto sobre las flechas, bulón a 46,35 del asiento (sobre el calce), calce también
-en el fijo (propuesta)."""
+"""Detalles tipo plano (esquema Shigley) de los dos apoyos de la cinta, Rev. 5 (10/12): geometría de los STEP UCP Fijo/Móvil
+del 10/12 20:59 con ½″ en los 22 apoyos, calce 20×180×6,35 con doble filete, poste 190,95 y bulones a 50 (D-75, D-76).
+Uso: python detalles.py  -> detalles-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus). Medidas en mm.
+Ejes del dibujo: corte transversal = mirando a lo largo de la cinta (x = −z del STEP: la chapa vertical a la izquierda);
+vista lateral = mirando a lo largo del TS desde el lado de la UPN."""
 import subprocess, shutil
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -182,7 +178,7 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47
             bulon_txt='1 M20 10.9 sin pretensar (D-71)\\\\arandela-placa 8 sobre la colisa')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
-            asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-72)',
+            asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {

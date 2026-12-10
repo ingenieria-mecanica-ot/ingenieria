@@ -1,10 +1,7 @@
-"""Planos de pieza (esquema tipo plano, estilo Shigley) de las placas de la unión cinta–puente.
+"""Planos de pieza (esquema tipo plano, estilo Shigley) de las placas de la unión cinta–puente, Rev. 5 (10/12).
 Uso: python piezas.py  -> piezas-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
-Geometría: STEP UCP Fijo y Móvil del 10/12 (20:59), tal cual (Rev. 5). Antes: propuesta del 10/12 20:39 (descartada por Fede).
-  deslizante: asiento y chapa vertical de ½″, 120 de largo (chapa 90 de alto), colisa 22×50 centrada a 45 del borde inferior;
-  fijo: asiento ½″ 100×200, chapa vertical ½″ 90×200 con 2 Ø22 a ±60 y 45 del borde inferior;
-  calce 40×120×6,35 (los 22); cartela G10 65×65×6,35; cubrejunta 50×150×6,35; arandela-placa 8 del deslizante (S-027).
-Cada pieza: vista de frente y canto, cotas desde bordes de pieza, material, origen y cantidad por puente."""
+Geometría: STEP UCP Fijo y Móvil del 10/12 20:59 con D-75 (½″ en los 22: asiento 94×200, chapa vertical 80×200; calce 20×180×6,35;
+bulones a 50) y D-76. Cada pieza: frente y canto, cotas desde bordes, material, origen y cantidad por puente."""
 import subprocess, shutil
 from pathlib import Path
 H = Path(__file__).resolve().parent

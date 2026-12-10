@@ -132,5 +132,38 @@ f_ts, _barra6 = _f_ts(wFc)""")
 rep("f'RISA V2 ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.'",
     "f'RISA ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.'")
 
+
+# ---- 2.ª revisión independiente (10/12 noche)
+# M1: S15 por ISO 5049-1 §6.3.2 al pie de la letra: T_a = (F − N_a)·μ·n/ν_T, N_a = 0,12·R_p0,2·A_s/(ν_a·φ); se compara la fuerza de
+# servicio por bulón (R/ν) con T_a, y N/ν con N_a. φ de la t.15 con l_g = 12,7 + 7 (alma UPN 140) + 2·4 (arandelas, SUPUESTO) = 27,7:
+# l_g/d = 1,39 -> φ = 0,40 (t.15, entre 1 y 1,5: se toma el valor de 1,5, del lado seguro).
+rep("""def _b15(v):
+    R = m.hypot(abs(v[1])/2, abs(v[5])/120.0)
+    Nb = abs(v[2])/2 + abs(v[4])/h_b/2
+    return R/(mu*(F_p - Nb)), R, Nb
+U15, v15, w15 = gov('fijo', '5', lambda v: max(_b15(v)[0], _b15(v)[2]/(0.12*900*245/0.42)))""",
+"""PHI_T15, NU_T = 0.40, {'I': 1.4, 'II': 1.25, 'III': 1.1}
+def _b15(v, lc):
+    cs_ = caso(lc); nu_a = nu[cs_]
+    R = m.hypot(abs(v[1])/2, abs(v[5])/120.0); Nb = abs(v[2])/2 + abs(v[4])/h_b/2
+    Na = 0.12*900*245/(nu_a*PHI_T15); Ta = (F_p - Na)*mu/NU_T[cs_]
+    return max((R/nu_a)/Ta, (Nb/nu_a)/Na), R, Nb, Na, Ta
+_c15 = [(_b15(v, w[3])[0], v, w) for v, w in risa('fijo', '5')]
+U15, v15, w15 = max(_c15, key=lambda x: x[0])""")
+rep("_, R15, N15 = _b15(v15)", "_, R15, N15, Na15, Ta15 = _b15(v15, w15[3])")
+rep("""    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN ≤ N_a·ν = 0,12·900·245/0,42 = {0.12*900*245/0.42/1e3:.1f} kN (§6.3.2, t.15); μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,""",
+"""    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN; ν = {nu[caso(w15[3])]}; N_a = 0,12·900·245/(ν·0,40) = {Na15/1e3:.1f} kN; T_a = (F − N_a)·0,3/ν_T = {Ta15/1e3:.1f} kN (§6.3.1, §6.3.2, t.12, t.13, t.15); R/ν = {R15/nu[caso(w15[3])]/1e3:.1f} kN ≤ T_a', U15,""")
+rep("    f'RISA V2 ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).',",
+    "    f'RISA ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. §6.3.2 al pie de la letra (2.ª revisión independiente).',")
+# M7: tracción del bulón del deslizante por el retroceso de F_t (S-U16), ISO 5049-1 t.11, no calibrados 5.6 (cota de la 10.9): σ_z = 150/170/188
+rep("sap = Fup*22/4/(80*8**2/6)", """Fr13, wr13 = iface('desl', lambda F: abs(F[2]))
+sz_lim = min(150*1.5, 170*1.33, 188*1.2)
+add('S13t', 'Bulones', 'Bulón deslizante: tracción por el retroceso de F_t (S-U16)', 'ISO 5049-1 §6.2.2, t.11',
+    f'F_t = {Fr13/1e3:.2f} kN (×ν); σ_z = F_t/A_s = {Fr13/245:.1f} ≤ {sz_lim:.0f}', Fr13/245/sz_lim,
+    f'{donde(wr13)}. Sentido de empuje desconocido: se toma |F_t| completo como tracción. Corte (levantamiento) y tracción no coinciden en la misma dirección; la t.11 no da interacción.', lc=wr13[2])
+sap = Fup*22/4/(80*8**2/6)""")
+rep("add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',\n    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·6,35) = {Fup/(20*6.35):.1f} ≤ {b_bear:.0f}',\n    max(Fup/245/b_tau, Fup/(20*6.35)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la pata de 6,35.', lc=wup[2])",
+    "add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',\n    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·12,7) = {Fup/(20*12.7):.1f} ≤ {b_bear:.0f}',\n    max(Fup/245/b_tau, Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la chapa de ½″ (D-75).', lc=wup[2])")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
