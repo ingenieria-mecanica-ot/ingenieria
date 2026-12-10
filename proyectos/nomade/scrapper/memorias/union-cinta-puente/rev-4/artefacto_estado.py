@@ -46,7 +46,7 @@ html = f"""
 <p>Cargas en la interfaz (×ν): fijo F<sub>v</sub> {kN(D['Fv']['fijo'])}, F<sub>t</sub> {kN(D['Ft']['fijo'])}, H {kN(D['Hf'])} kN; deslizantes F<sub>v</sub> {kN(D['Fv']['desl'])}, F<sub>t</sub> {kN(D['Ft']['desl'])} kN, levantamiento {kN(D['Fup'])} kN. ISO 5049-1 rige (×ν contra R<sub>p</sub>; fatiga clase C, caso I ÷ 1,5); CIRSOC 301-2018 de control con φ; FS limpio = ν / uso ISO (D-66).</p>
 <details open><summary><b>Deslizante (20)</b>: máximo {f2(umax(DESL))}</summary>{tabla(DESL)}</details>
 <details><summary><b>Fijo (2)</b>: máximo {f2(umax(FIJO))}</summary>{tabla(FIJO)}</details>
-<p class="small">S9gb suma máximos de combinaciones distintas (cota). Detalle y ecuaciones: <code>rev-4/calc.py</code>, <code>rev-4/checks_v2.json</code> y la memoria Rev. 4 (borrador).</p>
+<p class="small">Cada verificación usa <b>una sola combinación</b> (corrida, poste, LC): todos los esfuerzos que intervienen salen de esa misma combinación; la tabla dice cuál gobierna. Detalle y ecuaciones: <code>rev-4/calc.py</code>, <code>rev-4/checks_v2.json</code> y la memoria Rev. 4 (borrador).</p>
 
 <h3>Descartado (no verifica)</h3>
 <div class="tbl"><table><tr><th>Opción</th><th>Por qué</th><th>Uso</th></tr>
@@ -61,7 +61,7 @@ html = f"""
 <h3>Mi opinión</h3>
 <ol>
 <li><b>Cerrar con L del tubo en los 20 deslizantes y ½″ en los 2 fijos.</b> Es lo único que verifica en todo, y los fijos son 2 piezas: el sobrecosto de la chapa de ½″ es chico.</li>
-<li><b>El número del deslizante ({f2(C['S9gbB']['U'])}) es una cota</b>: suma el peso máximo con la torsión máxima de combinaciones distintas y toma el peso a 36 mm de la esquina (S-U12). Antes de liberar el plano, medir en el CAD dónde apoya el ala de la UPN sobre la L; si apoya más cerca de la esquina, baja.</li>
+<li><b>El número del deslizante ({f2(C['S9gbB']['U'])}, con la combinación que gobierna, sin mezclar)</b> depende de dónde apoya el peso de la cinta: se tomó a 36 mm de la esquina de la L (S-U12). Antes de liberar el plano, medir en el CAD dónde apoya el ala de la UPN sobre la L; si apoya más cerca de la esquina, baja.</li>
 <li><b>Lo más exigido de la unión es el filete asiento–poste del fijo</b> (S10 {f2(C['S10']['U'])} ISO, {f2(C['S10']['Uc'])} CIRSOC con F<sub>EXX</sub> supuesto): confirmar el electrodo del taller y pedir calidad especial con inspección visual del 100 %.</li>
 <li><b>Corregir el CAD:</b> los 4 fijos del centro pasan a móviles y van 2 fijos en el extremo H (Z = +10 369 del CAD). Sin eso, nada de esto vale.</li>
 <li>Siguen abiertos: el rozamiento cinta–puente en el fijo, el modelo de IDEA del fijo (licencia), la holgura de la banda de retorno con la cartela interior (Rev. 23: 26 mm) y medir el radio de esquina de un tubo 120 del taller.</li>
@@ -95,7 +95,7 @@ html = f"""
 """
 t = IDX.read_text(encoding='utf-8')
 if '<h2>Estado actual (10/12)' in t:                       # re-generación: reemplaza la sección anterior
-    a = t.index('<h2>Estado actual (10/12)'); b = t.index('<details class="hist2">')
+    a = t.index('<h2>Estado actual (10/12)'); b = t.index('<details class="hist2"')
     t = t[:a] + html + '\n' + t[b:]
 else:
     a = t.index('<h2>0 · Rev. 24'); b = t.index('<h2>Pendientes')
