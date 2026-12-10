@@ -84,7 +84,10 @@ OPC = {'A': dict(t=12.7, b_as=100.0, w_in=5, w_out=8,   # filete interior 4 -> 5
        # UPN 6,35 por encima del filete y lleva el peso cerca de la chapa (e_v = 3,2 + 5 + 1 + 10 = 19, SUPUESTO S-U14);
        # en el fijo la chapa vertical y el asiento son dobles (2 × 6,35 del tubo, soldadas en los bordes: cada una la mitad).
        'C': dict(t=6.35, b_as=94.0, w_in=5, w_out=5, e_v=19.0, nch={'fijo': 2, 'desl': 1}, nas={'fijo': 2, 'desl': 1},
-                 txt='6,35 del tubo + calce junto a la chapa')}
+                 txt='6,35 del tubo + calce junto a la chapa'),
+       # D (Fede 10/12): solución final del FIJO = asiento 100 y chapa vertical de ½″ cortadas a láser (una sola chapa, no dos
+       # de 6,35 soldadas), filetes 8 + 5, con el mismo calce que C: e_v = 12,7/2 + 5 + 1 + 10 = 22,35. Los deslizantes siguen en C.
+       'D': dict(t=12.7, b_as=100.0, w_in=5, w_out=8, e_v=22.35, txt='½″ láser + calce (fijo)')}
 
 C = []
 def add(id_, grupo, titulo, ref, eq, U, nota='', tipo='estática', Uc=None, lc=None, opc=None, nu_=None):
@@ -223,8 +226,8 @@ add('S15', 'Bulones', 'Bulones del fijo (2 M20 10.9 pretensados): deslizamiento 
     f'N = |V_z|/2 + |M_y|/(2·40) = {N15/1e3:.1f} kN; μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,
     f'RISA V2 ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).',
     lc=w15[3])
-# deslizantes: 2 M20 en colisas horizontales (centros entre ±50 y ±70: se toma 100 entre bulones, cota). El par M_z del extremo
-# del poste carga los bulones en vertical; el levantamiento F_up se suma entero a un bulón (cota).
+# deslizantes (Fede 10/12): 1 M20 centrado en una colisa horizontal. RISA libera el extremo del poste deslizante (código 2176):
+# M_z en la est. 5 es 0, así que el bulón solo toma el levantamiento. Si apareciera M_z, un solo bulón no tiene par: se exige ~0.
 def _b13c():
     best = (0,)
     for r in IF:
@@ -232,13 +235,14 @@ def _b13c():
             if p in FIX: continue
             for lc in LC_U:
                 v = PF[r][p]['5'][str(lc)]; up = max(0.0, -IF[r][p][str(lc)][1]*1e3)
-                R = abs(v[5])*1e6/100.0 + up
+                assert abs(v[5]) < 1e-3, f'M_z ≠ 0 en la punta del deslizante {p} LC {lc}: 1 bulón no alcanza'
+                R = up
                 if R > best[0]: best = (R, v, (r, p, '5', lc), up)
     return best
 R13, v13, w13, up13 = _b13c()
 v13 = [v13[0]*1e3, v13[1]*1e3, v13[2]*1e3, v13[3]*1e6, v13[4]*1e6, v13[5]*1e6]
-add('S13b', 'Bulones', 'Bulones deslizantes con el par M_z del extremo del poste', 'ISO 5049-1 §6.2.2, t.11',
-    f'M_z = {v13[5]/1e6:.2f} kN·m; F_up = {up13/1e3:.2f} kN (misma combinación); R = |M_z|/100 + F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·6,35) = {R13/(20*6.35):.1f} ≤ {b_bear:.0f}',
+add('S13b', 'Bulones', 'Bulón deslizante único (1 M20 centrado): M_z del extremo del poste = 0 en RISA', 'ISO 5049-1 §6.2.2, t.11',
+    f'M_z = {v13[5]/1e6:.2f} kN·m (extremo liberado en RISA, todos los deslizantes y LC); R = F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·6,35) = {R13/(20*6.35):.1f} ≤ {b_bear:.0f}',
     max(R13/245/b_tau, R13/(20*6.35)/b_bear), f'RISA V2 ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
 
 

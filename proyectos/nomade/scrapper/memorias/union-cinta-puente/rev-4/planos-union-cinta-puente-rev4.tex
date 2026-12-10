@@ -1,0 +1,238 @@
+\documentclass{article}
+\usepackage[a3paper,landscape,margin=12mm]{geometry}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\DeclareUnicodeCharacter{2033}{\ensuremath{''}}\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\usepackage{booktabs,array,enumitem,graphicx,xcolor}
+\usepackage{shigley-tikz}
+\definecolor{nueva}{HTML}{D85A30}\definecolor{grua}{HTML}{0A6836}
+\setlist{leftmargin=*,nosep}
+\pagestyle{empty}
+% \sold{punto}{codo (con unidades)}{cateto}{1 derecha / -1 izquierda}{1 = todo alrededor}{texto}
+\newcommand{\sold}[6]{%
+  \coordinate (sk) at ($(#1)+(#2)$);
+  \draw[sg/fina,-{Stealth[length=3.5pt,width=2.2pt]}] (sk) -- (#1);
+  \draw[sg/fina] (sk) -- ++(#4*30mm,0);
+  \draw[sg/fina,fill=white] ($(sk)+(#4*6mm,0)$) -- ++(0,-2.2mm) -- ++(#4*2.2mm,2.2mm) -- cycle;
+  \node[font=\scriptsize,inner sep=0.5pt] at ($(sk)+(#4*4mm,-1.4mm)$) {#3};
+  \node[font=\scriptsize,inner sep=0.5pt,anchor=south] at ($(sk)+(#4*17mm,0.3mm)$) {#6};
+  \ifnum#5=1 \draw[sg/fina] (sk) circle (1.1mm);\fi}
+\begin{document}
+\noindent\includegraphics[height=11mm]{marca/laurus-logo-sin-bajada.pdf}\hfill{\small Nómade · Scrapper · 10 dic 2026}\par\vspace{2mm}
+
+\begin{tikzpicture}[x=0.03333cm,y=0.03333cm]
+\node[anchor=north west,font=\bfseries\large] at (-5.2cm,426.35) {Unión cinta–puente · Apoyo FIJO};
+\node[anchor=north west,font=\small] at (-5.2cm,408.35) {2 por cinta, extremo H (M306 y M308 en RISA) · esquema tipo plano, escala 1:3 en A3 · Rev.~4 · A VERIFICAR};
+\begin{scope}[xshift=0cm]
+\draw[perfil] (-150,216.35) rectangle (150,356.35);
+\draw[sg/fina] (-150,226.35) -- (150,226.35) (-150,346.35) -- (150,346.35);
+\node[rotulo pieza] at (-110,342.35) {UPN 140 (cinta)};
+\draw[chapa corte, even odd rule, rounded corners=0.423cm] (-40,-80) rectangle (40,0) (-33.65,-73.65) rectangle (33.65,-6.35);
+\draw[chapa vista] (40,-60) rectangle (46.35,90); \draw[chapa vista] (-46.35,-60) rectangle (-40,90);
+\draw[chapa vista] (-40,0) rectangle (40,197.3); \draw[sg/fina] (-27.3,0) -- (-27.3,197.3) (27.3,0) -- (27.3,197.3);
+\draw[chapa] (-3.175,0) rectangle (3.175,65);
+\draw[chapa vista] (-100,197.3) rectangle (100,210.0);
+\draw[chapa vista,fill=nueva!12] (-100,210.0) rectangle (100,290.0);
+\draw[sg/oculta] (-90,210.0) rectangle (90,216.35);
+\draw[arandela] (-60,256.35) circle (0.617cm); \draw[hex] (-60,256.35) +(0:17.3) -- +(60:17.3) -- +(120:17.3) -- +(180:17.3) -- +(240:17.3) -- +(300:17.3) -- cycle; \sgcentro{-60,256.35}{0.75}
+\draw[arandela] (60,256.35) circle (0.617cm); \draw[hex] (60,256.35) +(0:17.3) -- +(60:17.3) -- +(120:17.3) -- +(180:17.3) -- +(240:17.3) -- +(300:17.3) -- cycle; \sgcentro{60,256.35}{0.75}
+\draw[eje] (0,-95) -- (0,366.35);
+\sgcota{-100,197.3}{100,197.3}{-0.9}{200}
+
+\sgcota{46.35,-60}{46.35,0}{-0.6}{60}
+\sgcota{46.35,0}{46.35,90}{-0.6}{90}
+\sgcota{-40,-80}{40,-80}{-0.5}{80}
+\sgcota{-100,290.0}{-60,290.0}{0.6}{40}
+\sgcota{-60,290.0}{60,290.0}{0.6}{120}
+\sgcota{60,290.0}{100,290.0}{0.6}{40}
+\node[font=\scriptsize,anchor=west] at (104,274.35) {2 × Ø22};
+\sgcota{100,210.0}{100,256.35}{-0.5}{46{,}35}
+\node[font=\bfseries] at (0,-125) {VISTA B (desde afuera)};
+\end{scope}
+\begin{scope}[xshift=12.3cm]
+\fill[sgChapa!60] (-140,-73.65) rectangle (140,-6.35);
+\draw[chapa corte] (-140,-6.35) rectangle (140,0); \draw[chapa corte] (-140,-80.0) rectangle (140,-73.65);
+\draw[sg/fina] (-140,-85) -- (-140,5) (140,-85) -- (140,5);
+\node[rotulo pieza] at (0,-40) {TS 80×80×6,35};
+\fill[sgChapa!60] (-33.65,0) rectangle (33.65,197.3);
+\draw[chapa corte] (-40,0) rectangle (-33.65,197.3); \draw[chapa corte] (33.65,0) rectangle (40,197.3);
+\node[rotulo pieza,rotate=90] at (0,110) {poste 80×80×6,35};
+\draw[chapa corte inv] (40,0) -- (105,0) -- (40,65) -- cycle; \draw[chapa corte inv] (-40,0) -- (-105,0) -- (-40,65) -- cycle;
+\sgfilete{40,0}{90}{0}{1.8mm} \sgfilete{-40,0}{90}{180}{1.8mm}
+\draw[chapa corte inv] (-50.0,197.3) rectangle (50.0,210.0);
+\fill[soldadura] (40,197.3) -- (46,197.3) -- (40,191.3) -- cycle; \fill[soldadura] (-40,197.3) -- (-46,197.3) -- (-40,191.3) -- cycle;
+\draw[chapa corte] (24.500000000000004,210.0) rectangle (37.2,290.0);
+\fill[soldadura] (37.2,210.0) -- (45.2,210.0) -- (37.2,218.0) -- cycle; \fill[soldadura] (24.500000000000004,210.0) -- (19.500000000000004,210.0) -- (24.500000000000004,215.0) -- cycle;
+\draw[sg/visible, fill=nueva!25, postaction={pattern={Lines[angle=45,distance=2pt,line width=0.3pt]}, pattern color=nueva!80!black}] (-1.4999999999999964,210.0) rectangle (18.500000000000004,216.35);
+\fill[soldadura] (-1.4999999999999964,210.0) -- (-5.4999999999999964,210.0) -- (-1.4999999999999964,214.0) -- cycle;
+\draw[perfil corte] (24.500000000000004,216.35) -- (-35.5,216.35) -- (-35.5,226.35) -- (17.500000000000004,226.35) -- (17.500000000000004,346.35) -- (-35.5,346.35) -- (-35.5,356.35) -- (24.500000000000004,356.35) -- cycle;
+\node[rotulo pieza,anchor=east] at (-39.5,306.35) {UPN 140 (cinta)};
+\draw[bulon] (-8.499999999999996,246.35000000000002) rectangle (40.2,266.35);
+\draw[arandela] (37.2,237.85000000000002) rectangle (40.2,274.85); \draw[hex] (40.2,241.35000000000002) rectangle (52.7,271.35);
+\draw[arandela] (14.500000000000004,237.85000000000002) rectangle (17.500000000000004,274.85); \draw[hex] (-3.4999999999999964,241.35000000000002) rectangle (14.500000000000004,271.35);
+\draw[eje] (-14.499999999999996,256.35) -- (60.7,256.35);
+\draw[eje] (0,-95) -- (0,366.35);
+\sgcota{-40,0}{-40,197.3}{2.9}{197{,}3}
+\sgcota{105,0}{40,0}{0.75}{65}
+\sgcota{-40,0}{-40,65}{0.55}{65}
+\sgcota{-50.0,197.3}{-40,197.3}{-0.9}{10}
+\sgcota{50.0,210.0}{50.0,197.3}{0.45}{12{,}7}
+\sgcota{37.2,290.0}{37.2,210.0}{1.15}{80}
+\sgcota{24.500000000000004,290.0}{37.2,290.0}{1.0}{12{,}7}
+\sgcota{37.2,290.0}{40,290.0}{0.45}{2,8}
+\sgcota{-1.4999999999999964,210.0}{18.500000000000004,210.0}{-0.55}{20}
+\sgcota{-35.5,216.35}{-35.5,256.35}{0.75}{40}
+\sold{40,195.3}{14mm,-9mm}{6}{1}{1}{W6}
+\sold{39.2,212.0}{13mm,11mm}{8}{1}{0}{W7}
+\sold{22.500000000000004,212.0}{-10mm,-24mm}{5}{-1}{0}{W8}
+\sold{-3.4999999999999964,211.0}{-8mm,-7mm}{4}{-1}{0}{W9}
+\sold{40,1}{18mm,9mm}{6}{1}{1}{W1}
+\sold{-60,20}{-12mm,11mm}{5}{-1}{0}{W2/W3}
+\node[font=\bfseries] at (0,-125) {CORTE A–A (por el eje del poste)};
+\end{scope}
+\node[anchor=north west,text width=13.6cm,font=\scriptsize] at (19.2cm,396.35) {%
+\textbf{Piezas por apoyo}\par\smallskip
+\begin{tabular}{@{}p{2.3cm}c p{5.6cm}p{0.8cm}p{2.2cm}@{}}\toprule
+Pieza & Cant. & Medidas & Mat. & Origen\\\midrule
+Poste & 1 & Tubo 80×80×6,35 × 197,3 sobre el TS & F-24 & sin cambios \\
+Cartela (G10) & 2 & Triángulo 65 × 65 × 6,35 & F-24 & tubo 120×120 \\
+Cubrejunta & 2 & 50 × 150 × 6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120 \\
+Asiento & 1 & 100 × 200 × 12{,}7 & F-24 & chapa ½″ láser \\
+Chapa vertical & 1 & 80 × 200 × 12{,}7; 2 Ø22 a ±60 & F-24 & chapa ½″ láser \\
+Calce (nuevo) & 1 & 20 × 180 × 6,35 & F-24 & tubo 120×120 \\
+Bulón & 2 & M20 10.9 + tuerca + arandelas, pretensado & 10.9 & comercial \\
+\bottomrule\end{tabular}\par\bigskip
+\textbf{Soldaduras} (filete, cateto en mm)\par\smallskip
+\begin{tabular}{@{}l p{4.0cm}p{3.2cm}p{3.6cm}@{}}\toprule
+N.º & Unión & Filete & Nota\\\midrule
+W1 & Poste–TS & 6 todo alrededor & sin cambios \\
+W2/W3 & Cartela–TS y cartela–poste & 5 doble, 65 & calidad especial en la punta \\
+W4/W5 & Cubrejunta–TS y –poste & 5 & sin cambios; calidad especial en el fin \\
+W6 & Asiento–poste & 6 todo alrededor, esquinas incluidas & D-69; perimetral: S10P \\
+W7 & Chapa vertical–asiento, exterior & 8 × 200 &  \\
+W8 & Chapa vertical–asiento, interior & 5 × 200 & mín. CIRSOC t.J.2.4 \\
+W9 & Calce–asiento & 4 × 180, lado exterior & constructivo (no calculado) \\
+\bottomrule\end{tabular}\par\bigskip
+\textbf{Notas}\par\smallskip
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Acero F-24 (IRAM-IAS U 500-503:2012). Medidas en mm.
+\item Soldaduras calidad K3, inspección visual 100\,\%; electrodo E70. Todo lo que está en contacto o a $\le$ 2 mm se suelda, salvo las placas abulonadas.
+\item Bulones M20 10.9 pretensados; caras de contacto chapa vertical–alma de la UPN sin pintura ni óxido ($\mu$ = 0,30, ISO 5049-1 t.12).
+\item El ala de la UPN apoya sobre el calce, no sobre el asiento: libra el filete W8; el calce queda a 1 del pie de W8 (SUPUESTO S-U14). Bulón a 40 sobre el ala de la UPN (con el calce: 46,35 sobre el asiento).
+\item Calce, posición del bulón y arandela-placa: ESQUEMÁTICOS (no están en el CAD del 9/12). UPN 140 dibujada con alas de espesor constante.
+\end{enumerate}\par\medskip
+\textbf{Uso (ISO 5049-1, RISA V19\_V2 + rozamiento V19\_Roz):} Gobierna: fatiga del poste (F12) 0,68 · bulones con rozamiento 0,61 · W6 perimetral 0,60 · asiento y chapa $\le$ 0,38.
+};
+\end{tikzpicture}
+
+\newpage
+\noindent\includegraphics[height=11mm]{marca/laurus-logo-sin-bajada.pdf}\hfill{\small Nómade · Scrapper · 10 dic 2026}\par\vspace{2mm}
+
+\begin{tikzpicture}[x=0.03333cm,y=0.03333cm]
+\node[anchor=north west,font=\bfseries\large] at (-5.2cm,420.0) {Unión cinta–puente · Apoyo DESLIZANTE};
+\node[anchor=north west,font=\small] at (-5.2cm,402.0) {20 por cinta · esquema tipo plano, escala 1:3 en A3 · Rev.~4 · A VERIFICAR};
+\begin{scope}[xshift=0cm]
+\draw[perfil] (-150,210.0) rectangle (150,350.0);
+\draw[sg/fina] (-150,220.0) -- (150,220.0) (-150,340.0) -- (150,340.0);
+\node[rotulo pieza] at (-110,336.0) {UPN 140 (cinta)};
+\draw[chapa corte, even odd rule, rounded corners=0.423cm] (-40,-80) rectangle (40,0) (-33.65,-73.65) rectangle (33.65,-6.35);
+\draw[chapa vista] (40,-60) rectangle (46.35,90); \draw[chapa vista] (-46.35,-60) rectangle (-40,90);
+\draw[chapa vista] (-40,0) rectangle (40,197.3); \draw[sg/fina] (-27.3,0) -- (-27.3,197.3) (27.3,0) -- (27.3,197.3);
+\draw[chapa] (-3.175,0) rectangle (3.175,65);
+\draw[chapa vista] (-100,197.3) rectangle (100,203.65);
+\draw[chapa vista,fill=nueva!12] (-100,203.65) rectangle (100,283.65);
+\draw[sg/oculta] (-90,203.65) rectangle (90,210.0);
+\draw[arandela] (-40,225.0) rectangle (40,275.0);
+\draw[sg/oculta, rounded corners=0.367cm] (-25,239.0) rectangle (25,261.0);
+\draw[hex] (0,250.0) +(0:17.3) -- +(60:17.3) -- +(120:17.3) -- +(180:17.3) -- +(240:17.3) -- +(300:17.3) -- cycle; \sgcentro{0,250.0}{0.75}
+\draw[eje] (0,-95) -- (0,360.0);
+\sgcota{-100,197.3}{100,197.3}{-0.9}{200}
+
+\sgcota{46.35,-60}{46.35,0}{-0.6}{60}
+\sgcota{46.35,0}{46.35,90}{-0.6}{90}
+\sgcota{-40,-80}{40,-80}{-0.5}{80}
+\sgcota{-25,283.65}{25,283.65}{0.6}{50}
+\sgcota{-100,283.65}{-25,283.65}{0.6}{75}
+\node[font=\scriptsize,anchor=west] at (104,268.0) {colisa 22 × 50 (oculta)};
+\sgcota{100,203.65}{100,250.0}{-0.5}{46{,}35}
+\node[font=\bfseries] at (0,-125) {VISTA B (desde afuera)};
+\end{scope}
+\begin{scope}[xshift=12.3cm]
+\fill[sgChapa!60] (-140,-73.65) rectangle (140,-6.35);
+\draw[chapa corte] (-140,-6.35) rectangle (140,0); \draw[chapa corte] (-140,-80.0) rectangle (140,-73.65);
+\draw[sg/fina] (-140,-85) -- (-140,5) (140,-85) -- (140,5);
+\node[rotulo pieza] at (0,-40) {TS 80×80×6,35};
+\fill[sgChapa!60] (-33.65,0) rectangle (33.65,197.3);
+\draw[chapa corte] (-40,0) rectangle (-33.65,197.3); \draw[chapa corte] (33.65,0) rectangle (40,197.3);
+\node[rotulo pieza,rotate=90] at (0,110) {poste 80×80×6,35};
+\draw[chapa corte inv] (40,0) -- (105,0) -- (40,65) -- cycle; \draw[chapa corte inv] (-40,0) -- (-105,0) -- (-40,65) -- cycle;
+\sgfilete{40,0}{90}{0}{1.8mm} \sgfilete{-40,0}{90}{180}{1.8mm}
+\draw[chapa corte inv] (-47.0,197.3) rectangle (47.0,203.65);
+\fill[soldadura] (40,197.3) -- (45,197.3) -- (40,192.3) -- cycle; \fill[soldadura] (-40,197.3) -- (-45,197.3) -- (-40,192.3) -- cycle;
+\draw[chapa corte] (30.85,203.65) rectangle (37.2,283.65);
+\fill[soldadura] (37.2,203.65) -- (42.2,203.65) -- (37.2,208.65) -- cycle; \fill[soldadura] (30.85,203.65) -- (25.85,203.65) -- (30.85,208.65) -- cycle;
+\draw[sg/visible, fill=nueva!25, postaction={pattern={Lines[angle=45,distance=2pt,line width=0.3pt]}, pattern color=nueva!80!black}] (4.850000000000001,203.65) rectangle (24.85,210.0);
+\fill[soldadura] (4.850000000000001,203.65) -- (0.8500000000000014,203.65) -- (4.850000000000001,207.65) -- cycle;
+\draw[perfil corte] (30.85,210.0) -- (-29.15,210.0) -- (-29.15,220.0) -- (23.85,220.0) -- (23.85,340.0) -- (-29.15,340.0) -- (-29.15,350.0) -- (30.85,350.0) -- cycle;
+\node[rotulo pieza,anchor=east] at (-33.15,300.0) {UPN 140 (cinta)};
+\draw[bulon] (-2.1499999999999986,240.0) rectangle (45.2,260.0);
+\draw[arandela] (37.2,225.0) rectangle (45.2,275.0); \draw[hex] (45.2,235.0) rectangle (57.7,265.0);
+\draw[arandela] (20.85,231.5) rectangle (23.85,268.5); \draw[hex] (2.8500000000000014,235.0) rectangle (20.85,265.0);
+\draw[eje] (-8.149999999999999,250.0) -- (65.7,250.0);
+\draw[eje] (0,-95) -- (0,360.0);
+\sgcota{-40,0}{-40,197.3}{2.9}{197{,}3}
+\sgcota{105,0}{40,0}{0.75}{65}
+\sgcota{-40,0}{-40,65}{0.55}{65}
+\sgcota{-47.0,197.3}{-40,197.3}{-0.9}{7}
+\sgcota{47.0,203.65}{47.0,197.3}{0.45}{6{,}35}
+\sgcota{37.2,283.65}{37.2,203.65}{1.15}{80}
+\sgcota{30.85,283.65}{37.2,283.65}{1.0}{6{,}35}
+\sgcota{37.2,283.65}{40,283.65}{0.45}{2,8}
+\sgcota{4.850000000000001,203.65}{24.85,203.65}{-0.55}{20}
+\sgcota{-29.15,210.0}{-29.15,250.0}{0.75}{40}
+\sold{40,195.3}{14mm,-9mm}{5}{1}{1}{W6}
+\sold{39.2,205.65}{13mm,11mm}{5}{1}{0}{W7}
+\sold{28.85,205.65}{-10mm,-24mm}{5}{-1}{0}{W8}
+\sold{2.8500000000000014,204.65}{-8mm,-7mm}{4}{-1}{0}{W9}
+\sold{40,1}{18mm,9mm}{6}{1}{1}{W1}
+\sold{-60,20}{-12mm,11mm}{5}{-1}{0}{W2/W3}
+\node[font=\bfseries] at (0,-125) {CORTE A–A (por el eje del poste)};
+\end{scope}
+\node[anchor=north west,text width=13.6cm,font=\scriptsize] at (19.2cm,390.0) {%
+\textbf{Piezas por apoyo}\par\smallskip
+\begin{tabular}{@{}p{2.3cm}c p{5.6cm}p{0.8cm}p{2.2cm}@{}}\toprule
+Pieza & Cant. & Medidas & Mat. & Origen\\\midrule
+Poste & 1 & Tubo 80×80×6,35 × 197,3 sobre el TS & F-24 & sin cambios \\
+Cartela (G10) & 2 & Triángulo 65 × 65 × 6,35 & F-24 & tubo 120×120 \\
+Cubrejunta & 2 & 50 × 150 × 6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120 \\
+Asiento & 1 & 94 × 200 × 6{,}35 & F-24 & tubo 120×120 \\
+Chapa vertical & 1 & 80 × 200 × 6{,}35; colisa 22 × 50 centrada & F-24 & tubo 120×120 \\
+Calce (nuevo) & 1 & 20 × 180 × 6,35 & F-24 & tubo 120×120 \\
+Bulón & 1 & M20 10.9 + tuerca + arandelas, sin pretensar & 10.9 & comercial \\
+Arandela-placa & 1 & 80 × 50 × 8 (alto 50: a definir en CAD) & F-24 & chapa 8 \\
+\bottomrule\end{tabular}\par\bigskip
+\textbf{Soldaduras} (filete, cateto en mm)\par\smallskip
+\begin{tabular}{@{}l p{4.0cm}p{3.2cm}p{3.6cm}@{}}\toprule
+N.º & Unión & Filete & Nota\\\midrule
+W1 & Poste–TS & 6 todo alrededor & sin cambios \\
+W2/W3 & Cartela–TS y cartela–poste & 5 doble, 65 & calidad especial en la punta \\
+W4/W5 & Cubrejunta–TS y –poste & 5 & sin cambios; calidad especial en el fin \\
+W6 & Asiento–poste & 5 todo alrededor & D-69 \\
+W7 & Chapa vertical–asiento, exterior & 5 × 200 &  \\
+W8 & Chapa vertical–asiento, interior & 5 × 200 & mín. CIRSOC t.J.2.4 \\
+W9 & Calce–asiento & 4 × 180, lado exterior & constructivo (no calculado) \\
+\bottomrule\end{tabular}\par\bigskip
+\textbf{Notas}\par\smallskip
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Acero F-24 (IRAM-IAS U 500-503:2012). Medidas en mm.
+\item Soldaduras calidad K3, inspección visual 100\,\%; electrodo E70. Todo lo que está en contacto o a $\le$ 2 mm se suelda, salvo las placas abulonadas.
+\item Bulón M20 10.9 sin pretensar, centrado en la colisa (la cinta desliza $\pm$14). Un solo bulón: RISA da el extremo del poste articulado ($M_z$ = 0).
+\item El ala de la UPN apoya sobre el calce, no sobre el asiento: libra el filete W8; el calce queda a 1 del pie de W8 (SUPUESTO S-U14). Bulón a 40 sobre el ala de la UPN (con el calce: 46,35 sobre el asiento).
+\item Calce, posición del bulón y arandela-placa: ESQUEMÁTICOS (no están en el CAD del 9/12). UPN 140 dibujada con alas de espesor constante.
+\end{enumerate}\par\medskip
+\textbf{Uso (ISO 5049-1, RISA V19\_V2 + rozamiento V19\_Roz):} Gobierna: fatiga del pie del filete de la chapa vertical (F6b) 0,90 · asiento 0,47 · bulón 0,09.
+};
+\end{tikzpicture}
+
+\end{document}

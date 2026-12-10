@@ -14,7 +14,7 @@ def pill(u):
 
 # diseño final: qué verificaciones le corresponden a cada tipo de apoyo
 DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S13b', 'S14', 'R2', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC', 'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']
-FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S15', 'R1', 'R4', 'R10', 'R15', 'S9C', 'S9cC', 'S9dC', 'S9eC', 'S9fC', 'S9gC', 'S11C', 'S12C', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5C', 'F6C', 'F10C']
+FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S15', 'R1', 'R4', 'R10', 'R15', 'S10P', 'S9D', 'S9cD', 'S9dD', 'S9eD', 'S9fD', 'S9gD', 'S11D', 'S12D', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5D', 'F6D', 'F10D']
 def tabla(ids):
     rows = ''.join(f"<tr><td>{C[i]['id']}</td><td>{C[i]['titulo']}</td><td>{C[i]['ref']}</td><td class='n'>{pill(C[i]['U'])}</td>"
                    f"<td class='n'>{f2(C[i]['Uc'])}</td><td class='n'>{f2(C[i]['FS'])}</td></tr>" for i in ids if i in C)
@@ -28,22 +28,23 @@ html = f"""
 <h2>Estado actual (10/12) · RISA V19_V2 (35 kN, D-67) · memoria Rev. 4 (borrador, no se emite)</h2>
 <div class="box" style="border-left:4px solid var(--warn)"><b>CONTIENE SUPUESTOS A VERIFICAR:</b> S-U09 (F<sub>EXX</sub> = 480 MPa, solo la columna CIRSOC de soldaduras), S-U10 cerrado (radio de esquina del tubo 120: ½″ exterior y ¼″ interior, dato de Fede), S-U11 (contacto UPN–chapa repartido), S-U12 (M<sub>z</sub> mitad por lado), S-U14 (calce de 20 a 1 mm del filete: peso a 19 mm del eje de la chapa vertical), S-U01/S-U02/S-025/S-027 (tablas de fatiga y arandela). Revisión independiente hecha e incorporada; el rozamiento del fijo y el modelo de IDEA siguen pendientes.</div>
 
-<h3>Diseño que verifica: todas las chapas del tubo 120×120×6,35</h3>
+<h3>Diseño que verifica (10/12): deslizantes del tubo 120×120×6,35, fijos de ½″ láser</h3>
+<p class="small">Esquemas tipo plano de las dos uniones (A3, escala 1:3): <code>rev-4/planos-union-cinta-puente-rev4.pdf</code> (fuente <code>planos.py</code>).</p>
 <div class="tbl"><table><tr><th>Pieza</th><th>Deslizante (20)</th><th>Fijo (2, extremo H = M306/M308)</th><th>De dónde sale</th></tr>
 <tr><td>Poste</td><td colspan="2">Tubo 80×80×6,35, 197 sobre el TS, sin diagonal 50×50</td><td>Tubo 80×80</td></tr>
 <tr><td>Cartelas (G10)</td><td colspan="2">2 × triángulo 65 × 65 × 6,35, filete 5 doble</td><td>Tubo 120×120</td></tr>
 <tr><td>Cubrejuntas</td><td colspan="2">2 × 50 × 150 × 6,35 (60 sobre el TS, 90 sobre el poste), filete 5</td><td>Tubo 120×120</td></tr>
-<tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>doble</b>: 2 × (94 × 200 × 6,35) superpuestas, soldadas en los bordes</td><td>Tubo 120×120</td></tr>
-<tr><td>Chapa vertical</td><td>80 × 200 × 6,35, filetes 5 + 5</td><td><b>doble</b>: 2 × (80 × 200 × 6,35), soldadas en los bordes</td><td>Tubo 120×120</td></tr>
+<tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>100 × 200 × ½″</b> (una chapa, no dos de 6,35 soldadas)</td><td>Desl.: tubo 120×120 · Fijo: chapa ½″ láser</td></tr>
+<tr><td>Chapa vertical</td><td>80 × 200 × 6,35, filetes 5 + 5</td><td><b>80 × 200 × ½″</b>, filetes 8 + 5, 2 Ø22 a ±60</td><td>Desl.: tubo 120×120 · Fijo: chapa ½″ láser</td></tr>
 <tr><td>Calce (nuevo)</td><td colspan="2">20 × 180 × 6,35 bajo el ala de la UPN, a 1 mm del filete de la chapa vertical, soldado al asiento: levanta la UPN 6,35 (libra el filete 5) y apoya el peso cerca de la chapa</td><td>Tubo 120×120</td></tr>
-<tr><td>Filete asiento–poste</td><td>5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>6, en los 4 lados (D-69)</td><td>—</td></tr>
-<tr><td>Bulón</td><td>M20 10.9 sin pretensar en colisa + arandela-placa 8 mm</td><td>2 M20 10.9 pretensados, caras sin pintura</td><td>Comercial · arandela: chapa 8 (mínimo de norma)</td></tr>
+<tr><td>Filete asiento–poste</td><td>5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>6 en todo el perímetro, esquinas incluidas (D-69; S10P)</td><td>—</td></tr>
+<tr><td>Bulón</td><td><b>1</b> M20 10.9 sin pretensar, centrado en colisa 22 × 50 + arandela-placa 8 mm (RISA: M<sub>z</sub> = 0 en la punta del poste)</td><td>2 M20 10.9 pretensados, caras sin pintura</td><td>Comercial · arandela: chapa 8 (mínimo de norma)</td></tr>
 </table></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px">
  <div class="card rec"><div class="hd"><b>Deslizante · 2 chapas del tubo + calce</b>{pill(gD['U'])}</div><div id="v25a" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gD['id']} · {gD['titulo']}.</p></div>
- <div class="card rec"><div class="hd"><b>Fijo · chapas dobles del tubo + calce</b>{pill(gF['U'])}</div><div id="v25b" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gF['id']} · {gF['titulo']}.</p></div>
+ <div class="card rec"><div class="hd"><b>Fijo · asiento y chapa ½″ láser + calce</b>{pill(gF['U'])}</div><div id="v25b" style="height:260px;background:var(--canvas);border-radius:6px;cursor:grab;touch-action:none"></div><p class="small">Gobierna: {gF['id']} · {gF['titulo']}.</p></div>
 </div>
-<p class="small">Esquema con las medidas del STEP UCP del 9/12 (asiento del deslizante 94). Gris: poste. Verde: cartelas y cubrejuntas. Naranja: asiento y chapa vertical (simples en el deslizante, dobles en el fijo). Verde oscuro: calce de 6,35 bajo el ala de la UPN. Azul: alma de la cinta. Arrastrá para rotar.</p>
+<p class="small">Esquema con las medidas del STEP UCP del 9/12 (asiento del deslizante 94). Gris: poste. Verde: cartelas y cubrejuntas. Naranja: asiento y chapa vertical (6,35 en el deslizante, ½″ en el fijo). Verde oscuro: calce de 6,35 bajo el ala de la UPN. Azul: alma de la cinta. Arrastrá para rotar.</p>
 
 <h3>Verificaciones del diseño (V19_V2)</h3>
 <p>Cargas en la interfaz (×ν): fijo F<sub>v</sub> {kN(D['Fv']['fijo'])}, F<sub>t</sub> {kN(D['Ft']['fijo'])}, H {kN(D['Hf'])} kN; deslizantes F<sub>v</sub> {kN(D['Fv']['desl'])}, F<sub>t</sub> {kN(D['Ft']['desl'])} kN, levantamiento {kN(D['Fup'])} kN. ISO 5049-1 rige (×ν contra R<sub>p</sub>; fatiga clase C, caso I ÷ 1,5); CIRSOC 301-2018 de control con φ; FS limpio = ν / uso ISO (D-66).</p>
@@ -61,16 +62,16 @@ html = f"""
 <tr><td>Fijos en el centro (CAD del 9/12)</td><td>RISA no lo modela y carga la unión central</td><td class="n">—</td></tr>
 <tr><td>Chapa vertical 5/8″</td><td>Innecesaria (D-62 anulada)</td><td class="n">—</td></tr>
 </table></div>
-<p class="small">Alternativa que verifica pero ya no hace falta: fijo con asiento y chapa vertical de ½″ (máx. {pill(C['S10']['U'])}, el mismo filete asiento–poste).</p>
+<p class="small">Verifica pero se deja (Fede, 10/12): fijo con asiento y chapa vertical dobles de 6,35 del tubo (máx. chapas {pill(C['S9gC']['U'])}); soldar dos chapas superpuestas es más trabajo que cortar una de ½″.</p>
 
 <h3>Rozamiento cinta–puente (ISO 5049-1 §3.2.5)</h3>
 <p>La ISO fija μ = 0,25 para "partes estructurales con rozamiento por deslizamiento" y lo trata como carga adicional (caso II). RISA V2 muestra que la cinta sí desliza sobre los deslizantes (corrimiento cinta–poste de hasta 6,9 mm; rango 3,8 mm en el caso I y 2,5 mm en servicio), y los postes son demasiado rígidos para absorberlo. Cada deslizante toma 0,25·N y la cinta lleva la suma al fijo de su línea. <b>Corrido en RISA (V19_Roz, 10/12):</b> caso 41 "Rozamiento" (par ±0,25·N a cada lado de la liberación de los 20 deslizantes), ×1,33 en las 36 combinaciones de caso II y en los dos sentidos (LC 18–53 y 97–132), posición RUEDA DER – CENTRO IZQUIERDO. A cada fijo le llegan ≈ 8,2 kN ×ν. Fijo con el rozamiento de RISA: filete asiento–poste {pill(CR['S10']['U'])} (CIRSOC {f2(CR['S10']['Uc'])}; con filete 5 daba {f2(CR['S10']['U']*6/5)} / {f2(CR['S10']['Uc']*6/5)}, por eso pasa a 6, D-69; con el filete 6 en todo el perímetro, esquinas incluidas, baja a {f2(CR['S10P']['U'])} / {f2(CR['S10P']['Uc'])}), bulones {pill(CR['S15']['U'])}, cubrejuntas {pill(CR['S4']['U'])}, poste en la base {pill(CR['S1']['U'])}. La cuenta a mano anterior quedaba corta (0,64 en el filete): RISA lleva más momento al asiento. No entra en fatiga (la ISO §7 usa solo las cargas principales).</p>
 
 <h3>Mi opinión</h3>
 <ol>
-<li><b>Con el calce sale todo del tubo, también los fijos.</b> El calce de 6,35 bajo el ala de la UPN resuelve lo constructivo (la UPN ya no choca con el filete y queda levantada 6,35) y además lleva el peso al lado de la chapa vertical: la flexión del asiento baja a menos de la mitad. Los fijos van con asiento y chapa vertical dobles (dos chapas del tubo superpuestas).</li>
+<li><b>Deslizantes del tubo, fijos de ½″ láser (Fede, 10/12).</b> El calce de 6,35 bajo el ala de la UPN resuelve lo constructivo (la UPN ya no choca con el filete y queda levantada 6,35) y lleva el peso al lado de la chapa vertical. En los 2 fijos, en vez de soldar dos chapas de 6,35, van asiento y chapa vertical de ½″ cortadas: el asiento y la chapa quedan en ≤ {f2(max(C[i]['U'] for i in ('S9D','S9cD','S9dD','S9eD','S9fD','S9gD','S11D','S12D')))}. Deslizantes con <b>1 bulón</b> centrado (RISA da M<sub>z</sub> = 0 en la punta): uso {f2(C['S13b']['U'])}; ahorra 20 bulones, 20 arandelas-placa y 40 agujeros. El largo de 200 no se puede achicar: la fatiga de la chapa vertical del deslizante ({f2(C['F6bC']['U'])}) crece con 1/L.</li>
 <li><b>Deslizantes:</b> máximo {f2(umax(DESL))}, que es la fatiga del pie del filete de la chapa vertical ({f2(C['F6bC']['U'])}). Si se quiere más margen, la chapa vertical doble también en los deslizantes lo baja a la mitad; no es necesario.</li>
-<li><b>Fijos:</b> máximo {f2(umax(FIJO))}: el filete asiento–poste (S10), igual que con ½″. Confirmar el electrodo (la columna CIRSOC da {f2(C['S10']['Uc'])} con F<sub>EXX</sub> supuesto) y pedir calidad especial.</li>
+<li><b>Fijos:</b> máximo {f2(umax(FIJO))} ({gF['id']}). Con el rozamiento: bulones {f2(CR['S15']['U'])}, filete asiento–poste perimetral {f2(CR['S10P']['U'])}. Electrodo E70; calidad especial en W6.</li>
 <li><b>El rozamiento solo cambia el filete del fijo:</b> con el μ = 0,25 de la ISO (caso II) corrido en RISA, el filete asiento–poste del fijo pasa de 5 a 6 (D-69) y queda en {f2(CR['S10']['U'])} ISO / {f2(CR['S10']['Uc'])} CIRSOC. No hace falta material deslizante.</li>
 <li><b>No a todos deslizantes:</b> la cinta necesita un punto fijo longitudinal; sin él solo la sostiene el rozamiento, que no es confiable ni lo modela RISA.</li>
 <li><b>Para cerrar:</b> en el CAD, 2 fijos en el extremo H y los del centro a móviles; dibujar el calce (20 × 180 × 6,35) y confirmar que el ala de la UPN apoya sobre él (S-U14); IDEA del fijo cuando vuelva la licencia; holgura de la banda de retorno con la cartela interior (26 mm).</li>
