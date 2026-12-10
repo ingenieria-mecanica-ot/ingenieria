@@ -52,9 +52,9 @@ UNI = r"""\usepackage{newunicodechar}
 
 # ---------------------------------------------------------------- configuración propuesta (opción C) y sus verificaciones
 FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10P', 'S15',
-        'S9C', 'S9cC', 'S9dC', 'S9eC', 'S9fC', 'S9gC', 'S11C', 'S12C',
-        'F1', 'F3', 'F9', 'F11', 'F12', 'F5C', 'F6C', 'F10C']
-DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S13b', 'S14',
+        'S9A', 'S9cA', 'S9dA', 'S9eA', 'S9fA', 'S9gA', 'S11A', 'S12A',     # D-72: asiento y chapa vertical de ½″ (CAD de hoy)
+        'F1', 'F3', 'F9', 'F11', 'F12', 'F5A', 'F6A', 'F10A']
+DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S14',          # D-71: 1 bulón centrado (S13b, par de 2 bulones, ya no aplica)
         'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC',
         'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']
 REC = [K[i] for i in FIJO + DESL if i in K and K[i]['U'] > 0]
@@ -98,7 +98,7 @@ FIG = r"""
 \node[font=\bfseries\small,text=nueva!80!black] at (10,175) {PROPUESTA (opción C)};
 \end{scope}
 \end{tikzpicture}
-\caption{Corte transversal del apoyo (mirando a lo largo de la cinta). Gris: piezas de hoy; naranja: piezas nuevas, todas cortadas del tubo 120×120×6,35. Deslizantes: asiento y chapa vertical simples; fijos: asiento y chapa vertical dobles (2 × 6,35, no dibujado). El calce levanta la UPN 6,35 por encima del filete 5 de la chapa vertical. Esquema \textbf{esquemático}: espesores y anchos del STEP UCP del 9 dic y de la Rev.~4; cara plana del tubo 94,6 con $r_{ext}=2t$ (dato de F.~Allegri, S-U10 cerrado). Cotas desde los bordes de las piezas.}
+\caption{Corte transversal del apoyo (mirando a lo largo de la cinta). Gris: piezas de hoy; naranja: piezas nuevas, todas cortadas del tubo 120×120×6,35. Corresponde a los 20 deslizantes. Los 2 fijos llevan asiento y chapa vertical de ½″, como el dibujo HOY y sin calce (D-72). El calce levanta la UPN 6,35 por encima del filete 5 de la chapa vertical. Esquema \textbf{esquemático}: espesores y anchos del STEP UCP del 9 dic y de la Rev.~4; cara plana del tubo 94,6 con $r_{ext}=2t$ (dato de F.~Allegri, S-U10 cerrado). Cotas desde los bordes de las piezas.}
 \end{figure}
 """
 
@@ -116,20 +116,20 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
                  'y el code check de RISA como control) y a fatiga (ISO 5049-1 §7, clase C).'),
          fuera_alcance='la cinta y su larguero (los diseña un tercero; ver el aviso sobre el larguero M57 en Pendientes); el control con IDEA StatiCa (licencia vencida, extensión pedida); el despeje de la banda de retorno respecto de la cartela interior (26~mm en el STEP), que se resuelve en el CAD.',
          recomendacion=(f"La unión verifica con la opción C (todo del tubo 120×120×6,35): estática {pct(Us)} ({cs['id']}), fatiga {pct(Uf)} ({cf['id']}). "
-                        f"\\textbf{{20 deslizantes}}: asiento 94 y chapa vertical de 6,35, calce 20×180×6,35 bajo el ala de la UPN, 2 M20 sin pretensar en colisas (máximo {fm(uD, 2)}). "
-                        f"\\textbf{{2 fijos en el extremo H}} (M306/M308 de RISA): asiento y chapa vertical dobles (2 × 6,35), calce, 2 M20 10.9 pretensados y "
+                        f"\\textbf{{20 deslizantes}}: asiento 94 y chapa vertical de 6,35, calce 20×180×6,35 bajo el ala de la UPN, 1 M20 sin pretensar en colisa centrada (D-71; máximo {fm(uD, 2)}). "
+                        f"\\textbf{{2 fijos en el extremo H}} (M306/M308 de RISA): asiento 100×200 y chapa vertical 80×200 de ½″ como en el CAD de hoy, sin calce (D-72), 2 M20 10.9 pretensados y "
                         f"\\textbf{{filete asiento–poste de 6 en todo el perímetro}} (D-69; máximo {fm(uF, 2)}). "
                         "Rozamiento cinta–puente (ISO 5049-1 §3.2.5, μ = 0,25 en el asiento y en la chapa vertical, caso II) corrido en RISA: incluido. Sin material deslizante. A verificar hasta la revisión independiente."))
 B = {}
-B['CASOS'] = [fila('Deslizantes (20)', 'chapas simples 6,35 del tubo 120 + calce; M20 en colisas'),
-              fila('Fijos (2, extremo H)', 'chapas dobles 2×6,35 + calce; M20 pretensados; filete 6'),
+B['CASOS'] = [fila('Deslizantes (20)', 'chapas 6,35 del tubo 120 + calce; 1 M20 en colisa'),
+              fila('Fijos (2, extremo H)', 'chapas ½″ (CAD de hoy); 2 M20 pretensados; filete 6'),
               fila('Común', 'poste 80×80×6,35; cartelas y cubrejuntas del tubo 120')]
 B['RESUMEN_PORTADA'] = [fila('Verificación estática (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
 B['REVISIONES'] = [fila('0', '5 de diciembre de 2026', 'Primera emisión (cargas RISA 30/11).'),
                    fila('1', '7 de diciembre de 2026', 'Cubrejunta 50×150; contacto repartido; correcciones de la revisión independiente.'),
                    fila('2', '8 de diciembre de 2026', 'Cargas RISA V19 (14 corridas), fijos y deslizantes por separado.'),
                    fila('3', '9 de diciembre de 2026', 'Clase C; sin rozamiento; CIRSOC 302 cap. 8 en la pared del TS; esfuerzos de barra de RISA en postes y filetes; chapa vertical ½″; desglose de factores (D-65, D-66).'),
-                   fila('4', P['fecha'], 'Cargas RISA V19\\_V2, contrapeso 35 kN (D-67). Opción C: todas las chapas del tubo 120×120×6,35, con calce; fijos con chapas dobles. '
+                   fila('4', P['fecha'], 'Cargas RISA V19\\_V2, contrapeso 35 kN (D-67). Deslizantes: opción C (chapas del tubo 120×120×6,35, calce) y 1 bulón (D-71); fijos: chapas de ½″ (D-72) y 2 bulones. '
                         'Rozamiento ISO §3.2.5 corrido en RISA (V19\\_Roz, $\\mu(N+|F_t|)$, dos sentidos): filete asiento–poste de los fijos 6 perimetral (D-69). '
                         'Code check de RISA como control en barras (D-68). Electrodo E70 (S-U09 cerrado). Una sola combinación por verificación.')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.2.5 (rozamiento, μ = 0,25); §4 t.4; §5.3 y t.6; §5.4 y t.7–8; §6.1 y t.10; §6.2 y t.11; §6.3 y t.12–14; §7.2.1, t.18, t.21 y t.24 (clase C)', 'Rige'),
@@ -152,7 +152,8 @@ B['TABLA_DATOS'] = [fila('Acero de chapas y tubos (F-24)', '$R_p=235\\MPa$', 'IR
                     fila('Levantamiento (deslizantes)', f"${fm(D['Fup']/1e3,2)}\\kN$", 'RISA V19\\_V2, LC 8–68'),
                     fila('Fuerza longitudinal en el fijo', f"$H={fm(D['Hf']/1e3,2)}$ sin rozamiento; ${fm(DR['Hf']/1e3,2)}\\kN$ con rozamiento (×$\\nu$)", 'RISA V19\\_V2 y V19\\_Roz'),
                     fila('Poste', '80×80×6,35, 197,3 sobre la cara del TS', 'STEP UCP 9 dic'),
-                    fila('Asiento, chapa vertical y calce', '94×200, 80×200 y 20×180, todos de 6,35 (dobles en los fijos)', 'Tubo 120×120×6,35; cara plana 94,6'),
+                    fila('Deslizantes: asiento, chapa vertical y calce', '94×200, 80×200 y 20×180, de 6,35', 'Tubo 120×120×6,35; cara plana 94,6'),
+                    fila('Fijos: asiento y chapa vertical', '100×200 y 80×200, de ½″', 'STEP UCP 9 dic (D-72)'),
                     fila('Cartelas (G10) y cubrejuntas', '65×65×6,35 y 50×150×6,35', 'STEP UCP 9 dic'),
                     fila('Fatiga', 'caso I $\\div$ 1,5, rango real por poste', 'RISA V19\\_V2, LC 8–17')]
 
@@ -207,17 +208,17 @@ RISA tiene 22 postes con 2 fijos, M306 y M308, en $X=-10\,313$ (punta del puente
 Cambio de CAD pendiente: pasar los 4 apoyos del centro a deslizantes (colisas) y poner los 2 fijos en el extremo H.
 
 % =====================================================================
-\section{Configuración propuesta: todo del tubo 120×120×6,35 (opción C)}
+\section{Configuración propuesta: deslizantes del tubo 120×120×6,35 (opción C) y fijos de ½″}
 % =====================================================================
-Pedido del responsable (09/12): cortar todas las chapas del tubo 120×120×6,35 del taller. La cara plana del tubo es de 94,6~mm ($r_{ext}=2t=$ ½″, $r_{int}=$ ¼″, dato de F.~Allegri 10/12). Configuración:
+Pedido del responsable (09/12): cortar las chapas del tubo 120×120×6,35 del taller; en los 2 fijos, chapa de ½″ cortada (F.~Allegri 10/12: más simple que soldar dos de 6,35). La cara plana del tubo es de 94,6~mm ($r_{ext}=2t=$ ½″, $r_{int}=$ ¼″, dato de F.~Allegri 10/12). Configuración:
 \begin{enumerate}[nosep]
-\item \textbf{Asiento} 94×200 y \textbf{chapa vertical} 80×200, de 6,35, soldados entre sí (filete 5). En los fijos, dobles (dos chapas superpuestas soldadas en los bordes; cada una se toma con la mitad, sin acción compuesta).
-\item \textbf{Calce} 20×180×6,35 soldado al asiento a 1~mm del filete de la chapa vertical: levanta la UPN 6,35 por encima del filete y lleva el peso a 19~mm del eje de la chapa (SUPUESTO S-U14).
+\item \textbf{Asiento} 94×200 y \textbf{chapa vertical} 80×200, de 6,35, soldados entre sí (filete 5), en los 20 deslizantes. En los 2 fijos: asiento 100×200 y chapa vertical 80×200 de \textbf{½″}, filete chapa–asiento 8 afuera y 5 adentro, como el CAD de hoy (D-72).
+\item \textbf{Calce} (solo deslizantes) 20×180×6,35 soldado al asiento a 1~mm del filete de la chapa vertical: levanta la UPN 6,35 por encima del filete y lleva el peso a 19~mm del eje de la chapa (SUPUESTO S-U14).
 \item \textbf{Filete asiento–poste}: 5 en los deslizantes (caras planas, 4 × 54,6); \textbf{6 en todo el perímetro} en los fijos, esquinas R~12,7 incluidas ($L_w\approx298$~mm; D-69).
-\item Bulones: 2 M20 10.9 por apoyo, sin pretensar en colisas en los deslizantes y pretensados a $0{,}7R_{p0,2}$ en los fijos; arandela-placa de 8.
+\item Bulones M20 10.9 con arandela-placa de 8 (D-71): \textbf{1 centrado} sin pretensar en colisa en los deslizantes (RISA da el extremo articulado, $M_z=0$: el bulón solo toma el levantamiento); \textbf{2 a ±60} pretensados a $0{,}7R_{p0,2}$ en los fijos (toman $M_z$ como par).
 \end{enumerate}
 """ + FIG + r"""
-\textbf{Descartadas} (ver \texttt{DESCARTES.md}): la L cortada de la esquina del tubo (la UPN no apoya en el radio interior y el filete asiento–poste queda en 3 lados); la UPN apoyada sin calce (choca con el filete 5); chapas simples en los fijos (2,15); fijos en el centro; todos deslizantes; material deslizante UHMW/PTFE (la ISO §3.2.5 no da un μ menor y suma piezas; F.~Allegri 10/12).
+\textbf{Descartadas} (ver \texttt{DESCARTES.md}): la L cortada de la esquina del tubo (la UPN no apoya en el radio interior y el filete asiento–poste queda en 3 lados); la UPN apoyada sin calce (choca con el filete 5); chapas simples de 6,35 en los fijos (2,15); chapas dobles de 6,35 en los fijos (verifican, pero soldar dos chapas es más trabajo que cortar una de ½″; D-72); 1 bulón en los fijos (sin par para $M_z$); placas más cortas (la fatiga F6bC sube a 1,00 con 180~mm); fijos en el centro; todos deslizantes; material deslizante UHMW/PTFE (la ISO §3.2.5 no da un μ menor y suma piezas; F.~Allegri 10/12).
 
 % =====================================================================
 \section{Verificaciones de la configuración propuesta}
