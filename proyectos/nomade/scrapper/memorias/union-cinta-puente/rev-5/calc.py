@@ -218,8 +218,13 @@ add('S10P', 'Soldaduras', 'Filete asiento–poste del fijo: 6 en todo el períme
     Uc=U10p*w_lim/(phi_w*0.6*FEXX))
 Fup, wup = iface('desl', lambda F: -F[1])          # LC 8–68 (casos I–III); 69–93 son de vuelco (revisión indep.)
 add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
-    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·6,35) = {Fup/(20*6.35):.1f} ≤ {b_bear:.0f}',
-    max(Fup/245/b_tau, Fup/(20*6.35)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la pata de 6,35.', lc=wup[2])
+    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·12,7) = {Fup/(20*12.7):.1f} ≤ {b_bear:.0f}',
+    max(Fup/245/b_tau, Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la chapa de ½″ (D-75).', lc=wup[2])
+Fr13, wr13 = iface('desl', lambda F: abs(F[2]))
+sz_lim = min(150*1.5, 170*1.33, 188*1.2)
+add('S13t', 'Bulones', 'Bulón deslizante: tracción por el retroceso de F_t (S-U16)', 'ISO 5049-1 §6.2.2, t.11',
+    f'F_t = {Fr13/1e3:.2f} kN (×ν); σ_z = F_t/A_s = {Fr13/245:.1f} ≤ {sz_lim:.0f}', Fr13/245/sz_lim,
+    f'{donde(wr13)}. Sentido de empuje desconocido: se toma |F_t| completo como tracción. Corte (levantamiento) y tracción no coinciden en la misma dirección; la t.11 no da interacción.', lc=wr13[2])
 sap = Fup*22/4/(80*8**2/6)
 add('S14', 'Bulones', 'Arandela-placa 8 mm sobre el ovalado', 'ISO 5049-1 §5.3', f'σ = {sap:.1f} ≤ 235', sap/s_lim,
     'El espesor de 8 lo fija la AISC 360-22 J3.2 (≥ 5/16″; S19-4): no sale del tubo.')
@@ -230,16 +235,19 @@ Hf, wH = iface('fijo', lambda F: abs(F[0]))
 # M_y y F_t (V_z) traccionan los bulones (F_t con su valor absoluto: cota). ISO 5049-1 §6.3.1 y §6.3.2 (leídos 10/12):
 # T = (F − N)·μ·n/ν_T. Por D-66 el esfuerzo ×ν va contra la resistencia sin dividir μ·(F − N): ν (≥ 1,2) reemplaza a ν_T (≤ 1,4).
 F_p, mu = 0.7*900*245, 0.3                                   # §6.3.1: σ_F = 0,7 R_p0,2; A_s = 245; t.12 Fe 360 superficies preparadas
-def _b15(v):
-    R = m.hypot(abs(v[1])/2, abs(v[5])/120.0)
-    Nb = abs(v[2])/2 + abs(v[4])/h_b/2
-    return R/(mu*(F_p - Nb)), R, Nb
-U15, v15, w15 = gov('fijo', '5', lambda v: max(_b15(v)[0], _b15(v)[2]/(0.12*900*245/0.42)))
-_, R15, N15 = _b15(v15)
+PHI_T15, NU_T = 0.40, {'I': 1.4, 'II': 1.25, 'III': 1.1}
+def _b15(v, lc):
+    cs_ = caso(lc); nu_a = nu[cs_]
+    R = m.hypot(abs(v[1])/2, abs(v[5])/120.0); Nb = abs(v[2])/2 + abs(v[4])/h_b/2
+    Na = 0.12*900*245/(nu_a*PHI_T15); Ta = (F_p - Na)*mu/NU_T[cs_]
+    return max((R/nu_a)/Ta, (Nb/nu_a)/Na), R, Nb, Na, Ta
+_c15 = [(_b15(v, w[3])[0], v, w) for v, w in risa('fijo', '5')]
+U15, v15, w15 = max(_c15, key=lambda x: x[0])
+_, R15, N15, Na15, Ta15 = _b15(v15, w15[3])
 add('S15', 'Bulones', 'Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, M_z y tracción', 'ISO 5049-1 §6.3.1, §6.3.2, t.12',
     f'V_y = {v15[1]/1e3:.2f} kN; M_z = {v15[5]/1e6:.2f} kN·m; R = √((V_y/2)² + (M_z/120)²) = {R15/1e3:.1f} kN; '
-    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN ≤ N_a·ν = 0,12·900·245/0,42 = {0.12*900*245/0.42/1e3:.1f} kN (§6.3.2, t.15); μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,
-    f'RISA V2 ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).',
+    f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN; ν = {nu[caso(w15[3])]}; N_a = 0,12·900·245/(ν·0,40) = {Na15/1e3:.1f} kN; T_a = (F − N_a)·0,3/ν_T = {Ta15/1e3:.1f} kN (§6.3.1, §6.3.2, t.12, t.13, t.15); R/ν = {R15/nu[caso(w15[3])]/1e3:.1f} kN ≤ T_a', U15,
+    f'RISA ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. §6.3.2 al pie de la letra (2.ª revisión independiente).',
     lc=w15[3])
 # deslizantes (Fede 10/12): 1 M20 centrado en una colisa horizontal. RISA libera el extremo del poste deslizante (código 2176):
 # M_z en la est. 5 es 0, así que el bulón solo toma el levantamiento. Si apareciera M_z, un solo bulón no tiene par: se exige ~0.
