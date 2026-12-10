@@ -1,0 +1,22 @@
+# Handoff · Unión cinta–puente · 10 dic 2026 (noche)
+
+Rama `claude/project-thread-faq8ap`. Responsable: Federico Allegri.
+
+## Qué quedó hecho
+1. **Rozamiento en RISA en 6 de 7 posiciones.** `rev-5/generar_r3d_roz.py` genera los `.r3d` con el BLC 41 desde los modelos V19_V2 y el `CENTRADO_Roz` de Fede (control: el CENTRADO generado sale igual al de Fede en casos, cargas y combinaciones). Fede corrió 6 en RISA (`RISA\Roz_generados\`, reportes en `Reportes\V19_V2_Roz`). Controlado que RISA guardó las mismas cargas y factores. Copia comprimida en `datos-risa/V19_Roz/` (README y SHA256); la corrida de prueba vieja de RUEDA DER queda aparte en `parcial_RUEDA-DER_1213/`.
+2. **Cálculo y memoria Rev. 5** regenerados con las 6 posiciones: todo verifica. Estático 0,88 (S10, fijo M308, LC 111, IZQUIERDA-CENTRO), S15 0,84, fatiga 0,68 (F12), deslizante 0,25. S10L > 1 es la opción B (L de 6,35), descartada; no aplica.
+3. **Supuestos:** S-U12 resuelto por equilibrio (par de bulones a ±60, M = |M_z|/6); S-U18, S-U19, S-U20 cerrados con D-78.
+4. Revisión independiente incorporada: S5 (torsión del TS) ahora con la corrida de rozamiento (0,28; antes 0,23 solo V2), textos de LC 18–53/97–132, D-70 y fuentes al día, S-U21 registrado.
+5. Artefacto VYvm9CEEt2EKNXKhw4MJRD actualizado (estado y rozamiento); fuente en `artefactos/cinta-puente/index.html`.
+
+## Qué falta (abierto, no se cierra sin esto)
+1. **Correr RUEDA DER – CENTRO IZQUIERDO con rozamiento:** abrir `RISA\Roz_generados\Scrapper_V19_Integrado_RUEDA DER - CENTRO IZQUIERDO_Roz.r3d`, resolver y exportar a `Reportes\V19_V2_Roz` como los otros. Después: copiar el .xz a `datos-risa/V19_Roz/`, `DATOS=V19_Roz python rev-4/datos_v2.py`, `DATOS=V19_Roz python rev-4/ts_global_v2.py`, `python rev-5/build.py`.
+2. Confirmar S-U21: F = 0,25·(N + |F_t|) con N y |F_t| máximos de servicio de cada posición (pueden venir de combinaciones distintas), aplicada igual en todo el caso II (cota). Hallazgo de la revisión independiente.
+3. S-U15 (holgura arandela–radio de la UPN) en el CAD.
+4. Confirmar corte térmico de los bordes con agujeros (t.J.3.4).
+5. Límite de flecha (dato del responsable).
+6. IDEA StatiCa del fijo cuando vuelva la licencia.
+7. Revisión del responsable de la memoria Rev. 5.
+
+## Para retomar
+Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuestos.csv` S-U*, memoria `memorias/union-cinta-puente/rev-5/`.

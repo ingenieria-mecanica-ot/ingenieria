@@ -1,6 +1,7 @@
 """Datos de RISA V19_V2 (contrapeso 35 kN, sin salientes 50×50; corridas del 9 dic) para la unión cinta–puente, Rev. 4.
 
-Lee las 7 exportaciones comprimidas de datos-risa/V19_V2/ (copia del Drive 10.03-Scrapper/RISA/Reportes/V19_V2).
+Lee las exportaciones comprimidas de datos-risa/V19_V2/ (7, Drive Reportes/V19_V2) o, con DATOS=V19_Roz, de datos-risa/V19_Roz/
+(Drive Reportes/V19_V2_Roz, con el rozamiento cinta–puente; salidas con sufijo _roz).
 Tal cual las reporta RISA (D-46, normas §6.8): no se interpola ni se reconstruye nada.
 
 Salidas (en esta carpeta):
@@ -17,10 +18,10 @@ import csv, glob, gzip, json, lzma, os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SET = os.environ.get('DATOS', 'V19_V2')          # V19_Roz: corrida de prueba con el caso Rozamiento (10/12), LC 8–133
+SET = os.environ.get('DATOS', 'V19_V2')          # V19_Roz: corridas con el BLC 41 Rozamiento (10/12; LC 18–53 con +1,33 y 97–132 con −1,33)
 SRC = os.path.normpath(os.path.join(HERE, '..', '..', '..', 'datos-risa', SET))
 SUF = '' if SET == 'V19_V2' else '_roz'
-LCMAX = 96 if SET == 'V19_V2' else 132   # el reporte V19_Roz trae LC 8–132 (la 133 de prueba no se exportó)
+LCMAX = 96 if SET == 'V19_V2' else 132   # los reportes V19_Roz traen LC 8–132
 FIX = {'M306', 'M308'}
 post, iface, nudos = {}, {}, {}
 for f in sorted(glob.glob(os.path.join(SRC, 'Scrapper_V19_Integrado_*_35.txt.xz'))):
