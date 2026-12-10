@@ -59,12 +59,10 @@ def placa(P):
     return '\n'.join(o)
 
 PIEZAS = [
-    dict(cod='P1', nombre='Asiento del deslizante', L=200, A=94, t=6.35, mat='F-24 (IRAM-IAS U 500-503), 6,35', origen='cara del tubo 120×120×6,35 (corte térmico)',
-         cant='20', nota='Sin agujeros. Centrado sobre el poste (7 por lado).'),
-    dict(cod='P2', nombre='Chapa vertical del deslizante', L=200, A=80, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35 (corte térmico)', cant='20',
-         colisas=[(100, 50, 50, 22)], nota='Colisa horizontal 22×50 (ovalado largo M20, CIRSOC 301 t.J.3.3) centrada; eje a 50 del borde inferior. \\textbf{F6 a fatiga: 1,02, corrección pendiente}.'),
-    dict(cod='P3', nombre='Asiento del fijo', L=200, A=94, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
-         nota='Sin agujeros. Centrado sobre el poste; deja 9,8 de ceja para W7 (filete 6).'),
+    dict(cod='P1', nombre='Asiento (los 22)', L=200, A=94, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
+         cant='22', nota='Sin agujeros. Centrado sobre el poste (7 por lado). Mismo asiento en fijos y deslizantes (D-75).'),
+    dict(cod='P2', nombre='Chapa vertical del deslizante', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
+         colisas=[(100, 50, 50, 22)], nota='Colisa horizontal 22×50 (ovalado largo M20, CIRSOC 301 t.J.3.3) centrada; eje a 50 del borde inferior (D-75).'),
     dict(cod='P4', nombre='Chapa vertical del fijo', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
          agujeros=[(40, 50, 22), (160, 50, 22)], nota='2 Ø22 a ±60 del centro; eje a 50 del borde inferior (30 al superior ≥ 26, CIRSOC 301 t.J.3.4). Cara de contacto con la UPN sin pintura (par pretensado).'),
     dict(cod='P5', nombre='Calce', L=180, A=20, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='22',
@@ -97,10 +95,10 @@ DOC = r"""\documentclass[10pt]{article}
 \usepackage{shigley-tikz}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: piezas (esquema, no es plano)}
-\rhead{\small 10 dic 2026 · Rev. 5 · ABIERTO}\cfoot{\small\thepage}
+\rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR / ABIERTO:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59). \textbf{F6 (fatiga de la chapa vertical del deslizante) da 1,02: la corrección (bulón a 45, chapa de 220 o ½″) la define el responsable y puede cambiar P2.} Bulón del deslizante pretensado o no: pendiente (ISO 5049-1 §6.2.2 / §6.3). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
 
 \medskip
 """ + paginas() + r"""
