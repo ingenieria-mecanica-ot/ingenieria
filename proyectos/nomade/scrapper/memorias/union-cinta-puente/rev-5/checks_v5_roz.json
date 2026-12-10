@@ -260,7 +260,7 @@
    "grupo": "Bulones",
    "titulo": "Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, M_z y tracción",
    "ref": "ISO 5049-1 §6.3.1, §6.3.2, t.12",
-   "eq": "V_y = 12.07 kN; M_z = -3.29 kN·m; R = √((V_y/2)² + (M_z/120)²) = 28.1 kN; N = |V_z|/2 + |M_y|/(2·50) = 1.4 kN; μ(F − N) = 45.9 kN",
+   "eq": "V_y = 12.07 kN; M_z = -3.29 kN·m; R = √((V_y/2)² + (M_z/120)²) = 28.1 kN; N = |V_z|/2 + |M_y|/(2·50) = 1.4 kN ≤ N_a·ν = 0,12·900·245/0,42 = 63.0 kN (§6.3.2, t.15); μ(F − N) = 45.9 kN",
    "U": 0.612,
    "Uc": null,
    "nota": "RISA V2 (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. Sin rozamiento cinta–puente (D-61).",
@@ -362,16 +362,16 @@
    "grupo": "Asiento ½″, asiento 94",
    "titulo": "Asiento (fijo): faja transversal entre las paredes del poste",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = 6·q·31.4·(73,65 − 31.4)/73,65/t² = 56.6 MPa",
-   "U": 0.241,
-   "Uc": 0.178,
+   "eq": "σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = 57.8 MPa",
+   "U": 0.246,
+   "Uc": 0.182,
    "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Simplemente apoyada: cota.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 6.23,
+   "FS": 6.09,
    "opc": "A"
   },
   {
@@ -430,16 +430,16 @@
    "grupo": "Chapa vertical ½″, asiento 94",
    "titulo": "Chapa vertical (fijo): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·43.2/(200 t²/6) = 42.6 MPa",
-   "U": 0.181,
-   "Uc": 0.134,
-   "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Contacto repartido en 200 × 75 (S-U11).",
+   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 49.3 MPa",
+   "U": 0.21,
+   "Uc": 0.155,
+   "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 8.28,
+   "FS": 7.15,
    "opc": "A"
   },
   {
@@ -447,16 +447,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (6 + 5), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 20.4 ≤ 168.9",
-   "U": 0.12,
-   "Uc": 0.116,
+   "eq": "σ_wcp = 23.4 ≤ 168.9",
+   "U": 0.139,
+   "Uc": 0.134,
    "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). z = 16.4.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 12.45,
+   "FS": 10.83,
    "opc": "A"
   },
   {
@@ -498,16 +498,16 @@
    "grupo": "Asiento ½″, asiento 94",
    "titulo": "Asiento (deslizante): faja transversal entre las paredes del poste",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = 6·q·31.4·(73,65 − 31.4)/73,65/t² = 24.3 MPa",
-   "U": 0.103,
-   "Uc": 0.077,
+   "eq": "σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = 24.8 MPa",
+   "U": 0.106,
+   "Uc": 0.078,
    "nota": "M647, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 6.53 kN, F_t = -0.85 kN, M_y = 0.056, M_z = 0.000 kN·m (×ν). Simplemente apoyada: cota.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 14.51,
+   "FS": 14.19,
    "opc": "A"
   },
   {
@@ -566,16 +566,16 @@
    "grupo": "Chapa vertical ½″, asiento 94",
    "titulo": "Chapa vertical (deslizante): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·43.2/(200 t²/6) = 20.9 MPa",
-   "U": 0.089,
-   "Uc": 0.066,
-   "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). Contacto repartido en 200 × 75 (S-U11).",
+   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 24.2 MPa",
+   "U": 0.103,
+   "Uc": 0.076,
+   "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 14.93,
+   "FS": 12.9,
    "opc": "A"
   },
   {
@@ -583,16 +583,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (6 + 5), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 10.0 ≤ 168.9",
-   "U": 0.059,
-   "Uc": 0.057,
+   "eq": "σ_wcp = 11.5 ≤ 168.9",
+   "U": 0.068,
+   "Uc": 0.066,
    "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). z = 16.4.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 22.45,
+   "FS": 19.52,
    "opc": "A"
   },
   {
@@ -634,16 +634,16 @@
    "grupo": "Asiento 6,35 del tubo 120",
    "titulo": "Asiento (fijo): faja transversal entre las paredes del poste",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = 6·q·28.2·(73,65 − 28.2)/73,65/t² = 218.7 MPa",
-   "U": 0.931,
-   "Uc": 0.689,
+   "eq": "σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = 231.4 MPa",
+   "U": 0.985,
+   "Uc": 0.729,
    "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Simplemente apoyada: cota.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 1.61,
+   "FS": 1.52,
    "opc": "C"
   },
   {
@@ -702,16 +702,16 @@
    "grupo": "Chapa vertical 6,35 del tubo 120",
    "titulo": "Chapa vertical (fijo): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·43.2/(200 t²/6) = 170.2 MPa",
-   "U": 0.724,
-   "Uc": 0.537,
-   "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Contacto repartido en 200 × 75 (S-U11).",
+   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 197.1 MPa",
+   "U": 0.839,
+   "Uc": 0.621,
+   "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 2.07,
+   "FS": 1.79,
    "opc": "C"
   },
   {
@@ -719,16 +719,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (5 + 5), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 33.8 ≤ 168.9",
-   "U": 0.2,
-   "Uc": 0.195,
+   "eq": "σ_wcp = 39.1 ≤ 168.9",
+   "U": 0.231,
+   "Uc": 0.225,
    "nota": "M306, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 15.21 kN, F_t = -5.30 kN, M_y = 0.355, M_z = -1.818 kN·m (×ν). z = 9.7.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 7.49,
+   "FS": 6.49,
    "opc": "C"
   },
   {
@@ -770,16 +770,16 @@
    "grupo": "Asiento 6,35 del tubo 120",
    "titulo": "Asiento (deslizante): faja transversal entre las paredes del poste",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = 6·q·28.2·(73,65 − 28.2)/73,65/t² = 93.9 MPa",
-   "U": 0.4,
-   "Uc": 0.296,
+   "eq": "σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = 99.3 MPa",
+   "U": 0.423,
+   "Uc": 0.313,
    "nota": "M647, LC 8, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 6.53 kN, F_t = -0.85 kN, M_y = 0.056, M_z = 0.000 kN·m (×ν). Simplemente apoyada: cota.",
    "tipo": "estática",
    "caso": "I",
    "lc": 8,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 3.75,
+   "FS": 3.55,
    "opc": "C"
   },
   {
@@ -838,16 +838,16 @@
    "grupo": "Chapa vertical 6,35 del tubo 120",
    "titulo": "Chapa vertical (deslizante): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·43.2/(200 t²/6) = 83.7 MPa",
-   "U": 0.356,
-   "Uc": 0.264,
-   "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). Contacto repartido en 200 × 75 (S-U11).",
+   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 96.9 MPa",
+   "U": 0.413,
+   "Uc": 0.306,
+   "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 3.73,
+   "FS": 3.22,
    "opc": "C"
   },
   {
@@ -855,16 +855,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (5 + 5), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 16.6 ≤ 168.9",
-   "U": 0.099,
-   "Uc": 0.096,
+   "eq": "σ_wcp = 19.2 ≤ 168.9",
+   "U": 0.114,
+   "Uc": 0.111,
    "nota": "M282, LC 22, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 4: F_v = 4.44 kN, F_t = -2.61 kN, M_y = 0.174, M_z = 0.117 kN·m (×ν). z = 9.7.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 13.5,
+   "FS": 11.69,
    "opc": "C"
   },
   {
@@ -1264,72 +1264,72 @@
    "id": "SH11bC",
    "iso": "S11bC",
    "titulo": "Chapa vertical (deslizante): flexión, metal base",
-   "eq": "σ = F_t e_c/(L t²/6) = 1.96·43.2/(200·6.35²/6) = 62.9 MPa; n = S_y/σ = 3.73",
-   "n": 3.73,
-   "nota": "F_t = 2.61 kN ×ν ÷ 1.33 (M282, LC 22)."
+   "eq": "σ = F_t·max(e_c, h_b)/(L t²/6) = 1.96·50.0/(200·6.35²/6) = 72.9 MPa; n = S_y/σ = 3.22",
+   "n": 3.22,
+   "nota": "F_t de servicio 1.96 kN (M282, LC 22). Por construcción coincide con el FS limpio de la ISO: no es un control independiente."
   },
   {
    "id": "SH12bC",
    "iso": "S12bC",
    "titulo": "Filetes chapa vertical–asiento (deslizante)",
-   "eq": "τ' = V/A = 1.4; τ'' = M c/I = 18.8; τ = 18.9 MPa; n = 0,577·393/τ = 12.00; código: τ ≤ 0,30·482 = 144,6",
-   "n": 12.0,
+   "eq": "τ' = V/A = 1.4; τ'' = M c/I = 21.8; τ = 21.9 MPa; n = 0,577·393/τ = 10.37; código: τ ≤ 0,30·482 = 144,6",
+   "n": 10.37,
    "nota": "t.9-2 patrón 3, b = 200, d = t = 6.35, h = 5 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
   },
   {
    "id": "SH11A",
    "iso": "S11A",
    "titulo": "Chapa vertical (fijo): flexión, metal base",
-   "eq": "σ = F_t e_c/(L t²/6) = 3.53·43.2/(200·12.7²/6) = 28.4 MPa; n = S_y/σ = 8.28",
-   "n": 8.28,
-   "nota": "F_t = 5.30 kN ×ν ÷ 1.5 (M306, LC 8)."
+   "eq": "σ = F_t·max(e_c, h_b)/(L t²/6) = 4.41·50.0/(200·12.7²/6) = 41.0 MPa; n = S_y/σ = 5.73",
+   "n": 5.73,
+   "nota": "F_t de servicio 4.41 kN (M306, LC 66). Por construcción coincide con el FS limpio de la ISO: no es un control independiente."
   },
   {
    "id": "SH12A",
    "iso": "S12A",
    "titulo": "Filetes chapa vertical–asiento (fijo)",
-   "eq": "τ' = V/A = 2.5; τ'' = M c/I = 17.0; τ = 17.2 MPa; n = 0,577·393/τ = 13.21; código: τ ≤ 0,30·482 = 144,6",
-   "n": 13.21,
+   "eq": "τ' = V/A = 3.1; τ'' = M c/I = 24.5; τ = 24.7 MPa; n = 0,577·393/τ = 9.16; código: τ ≤ 0,30·482 = 144,6",
+   "n": 9.16,
    "nota": "t.9-2 patrón 3, b = 200, d = t = 12.7, h = 5 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
   },
   {
    "id": "SH10",
    "iso": "S10",
    "titulo": "Filete asiento–poste del fijo (6, contorno 80×80)",
-   "eq": "τ' = (|N| + |V|)/A = 12.8; τ'' = (|M_y| + |M_z|)·40/I = 68.5; τ = 69.6 MPa; n = 0,577·393/τ = 3.26",
-   "n": 3.26,
+   "eq": "τ_V = |V|/A = 6.9; τ_N+M = |N|/A + (|M_y| + |M_z|)·40/I = 74.4; τ = 74.7 MPa; aporte: n = 0,577·393/τ = 3.04; metal base sobre el cateto (τ·0,707): n = 0,577·235/(0,707 τ) = 2.57",
+   "n": 2.57,
    "nota": "Esfuerzos de RISA ÷ ν = 1.33 (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Suma de los dos momentos en la esquina: cota."
   },
   {
    "id": "SHF6bC",
    "iso": "F6bC",
    "titulo": "Fatiga de la chapa vertical (deslizante), pie del filete, vida infinita",
-   "eq": "k_a = 0.824; d_e = 28.8; k_b = 0.866; S_e = 121.2; σ_a = 8.8; σ_m = -48.2; K_fs = 1,5; n_f = 9.20",
-   "n": 9.2,
-   "nota": "Goodman (6-46) con K_fs en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M282)."
+   "eq": "k_a = 0.824; d_e = 28.8; k_b = 0.866; S_e = 121.2; σ_a = 8.8; σ_m = -48.2; K_fs = 2,0; n_f = 6.90",
+   "n": 6.9,
+   "nota": "Goodman (6-46) con K_fs = 2,0 (unión en T, t.9-5) en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M282)."
   },
   {
    "id": "SHF6A",
    "iso": "F6A",
    "titulo": "Fatiga de la chapa vertical (fijo), pie del filete, vida infinita",
-   "eq": "k_a = 0.824; d_e = 40.7; k_b = 0.834; S_e = 116.8; σ_a = 3.1; σ_m = -29.8; K_fs = 1,5; n_f = 25.39",
-   "n": 25.39,
-   "nota": "Goodman (6-46) con K_fs en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M306)."
+   "eq": "k_a = 0.824; d_e = 40.7; k_b = 0.834; S_e = 116.8; σ_a = 3.1; σ_m = -29.8; K_fs = 2,0; n_f = 19.04",
+   "n": 19.04,
+   "nota": "Goodman (6-46) con K_fs = 2,0 (unión en T, t.9-5) en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M306)."
   },
   {
    "id": "SHF5bC",
    "iso": "F5bC",
    "titulo": "Fatiga del filete chapa–asiento (deslizante), corte en la garganta",
-   "eq": "S_se = k_a·0,59·0,5·482 = 117.1; τ_a = 1.7; τ_m = -9.5; K_fs = 1,5; n_f = 15.14",
-   "n": 15.14,
+   "eq": "S_se = k_a·0,59·0,5·340 = 82.6; τ_a = 1.7; τ_m = -9.5; K_fs = 2,0; n_f = 8.01",
+   "n": 8.01,
    "nota": "Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media."
   },
   {
    "id": "SHF5A",
    "iso": "F5A",
    "titulo": "Fatiga del filete chapa–asiento (fijo), corte en la garganta",
-   "eq": "S_se = k_a·0,59·0,5·482 = 117.1; τ_a = 1.4; τ_m = -13.8; K_fs = 1,5; n_f = 12.12",
-   "n": 12.12,
+   "eq": "S_se = k_a·0,59·0,5·340 = 82.6; τ_a = 1.4; τ_m = -13.8; K_fs = 2,0; n_f = 6.41",
+   "n": 6.41,
    "nota": "Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media."
   }
  ],
@@ -1419,6 +1419,116 @@
    "Fm": 2299.0
   }
  },
+ "SENS": [
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 200.0,
+   "e": 43.2,
+   "U": 0.49
+  },
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 200.0,
+   "e": 80.0,
+   "U": 0.783
+  },
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 180.0,
+   "e": 43.2,
+   "U": 0.544
+  },
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 180.0,
+   "e": 80.0,
+   "U": 0.87
+  },
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 137.0,
+   "e": 43.2,
+   "U": 0.715
+  },
+  {
+   "caso": "6,35 filete (452, K4)",
+   "b": 137.0,
+   "e": 80.0,
+   "U": 1.144
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 200.0,
+   "e": 43.2,
+   "U": 0.379
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 200.0,
+   "e": 80.0,
+   "U": 0.607
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 180.0,
+   "e": 43.2,
+   "U": 0.422
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 180.0,
+   "e": 80.0,
+   "U": 0.674
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 137.0,
+   "e": 43.2,
+   "U": 0.554
+  },
+  {
+   "caso": "6,35 bisel en K (352, K3)",
+   "b": 137.0,
+   "e": 80.0,
+   "U": 0.886
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 200.0,
+   "e": 43.2,
+   "U": 0.122
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 200.0,
+   "e": 80.0,
+   "U": 0.196
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 180.0,
+   "e": 43.2,
+   "U": 0.136
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 180.0,
+   "e": 80.0,
+   "U": 0.218
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 137.0,
+   "e": 43.2,
+   "U": 0.179
+  },
+  {
+   "caso": "½″ filete (452, K4)",
+   "b": 137.0,
+   "e": 80.0,
+   "U": 0.286
+  }
+ ],
  "geo": {
   "e_c": 43.175,
   "h_b": 50.0,

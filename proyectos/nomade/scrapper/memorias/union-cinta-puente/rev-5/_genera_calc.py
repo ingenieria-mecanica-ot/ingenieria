@@ -77,5 +77,35 @@ a = s.index("# -----------------------------------------------------------------
 s = s[:a] + open(H / '_shigley_block.py', encoding='utf-8').read() + '\n' + s[b:]
 rep("open(HERE / f'checks_v2{_S}.json', 'w', encoding='utf-8')", "open(HERE / f'checks_v5{_S}.json', 'w', encoding='utf-8')")
 rep("json.dump(dict(checks=C, ", "json.dump(dict(checks=C, SH=SH, FAT=FAT, geo=dict(e_c=e_c, h_b=h_b, Lch=Lch, Hch=Hch, TC=TC), ")
+
+# ---- Revisión independiente del 10/12 (noche): correcciones que no dependen del responsable
+# M1: estática de la chapa vertical y sus filetes con el brazo mayor de los dos sentidos (empuje e_c, retroceso h_b)
+rep("Mv = abs(F[2])*e_c; d['s11'] = Mv/(S_ch*P.get('nch', {}).get(g_cur, 1))",
+    "Mv = abs(F[2])*max(e_c, h_b); d['s11'] = Mv/(S_ch*P.get('nch', {}).get(g_cur, 1))")
+rep("f'σ = |F_t|·{e_c:.1f}/(200 t²/6) = {d[\"s11\"]:.1f} MPa', d['s11']/s_lim, W(w, d) + '. Contacto repartido en 200 × 75 (S-U11).'",
+    "f'σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·{max(e_c, h_b):.1f}/(200 t²/6) = {d[\"s11\"]:.1f} MPa', d['s11']/s_lim, W(w, d) + '. Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).'")
+# m2: faja entre paredes con la carga ubicada desde las paredes del poste (calce centrado a −0,5: a = 36,325, b = 37,325)
+rep("s9e=6*q*e_v*(Ls - e_v)/Ls/t**2", "s9e=6*q*36.325*37.325/Ls/t**2")
+rep("f'σ = 6·q·{e_v:.1f}·(73,65 − {e_v:.1f})/73,65/t² = {d[\"s9e\"]:.1f} MPa'", "f'σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = {d[\"s9e\"]:.1f} MPa'")
+# M2: fijo pretensado: el empuje también entra por la zona apretada del bulón -> brazo h_b en los dos sentidos
+rep("sig = np.where(F*s_emp >= 0, F*e_c, F*h_b)*k_s*srv", "sig = (F*h_b if g == 'fijo' else np.where(F*s_emp >= 0, F*e_c, F*h_b))*k_s*srv")
+# M8: §6.3.2: N ≤ N_a = 0,12 R_p0,2 A_s/(ν_a φ); con el esfuerzo ×ν: N ≤ 0,12·900·245/φ; φ de la t.15 con l_g/d = (12,7 + 7)/20 ≈ 1 -> 0,42
+rep("U15, v15, w15 = gov('fijo', '5', lambda v: _b15(v)[0])",
+    "U15, v15, w15 = gov('fijo', '5', lambda v: max(_b15(v)[0], _b15(v)[2]/(0.12*900*245/0.42)))")
+rep("f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN; μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,",
+    "f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN ≤ N_a·ν = 0,12·900·245/0,42 = {0.12*900*245/0.42/1e3:.1f} kN (§6.3.2, t.15); μ(F − N) = {mu*(F_p - N15)/1e3:.1f} kN', U15,")
+
+rep("json.dump(dict(checks=C, SH=SH, FAT=FAT,", """SENS = []
+for t_, det_, lab_ in ((6.35, 'K4', '6,35 filete (452, K4)'), (6.35, 'K3', '6,35 bisel en K (352, K3)'), (12.7, 'K4', '½″ filete (452, K4)')):
+    for b_ in (200.0, 180.0, 137.0):
+        for ep_ in (e_c, Hch):
+            best = 0.0
+            for p, F in ft_series('desl'):
+                for s_emp in (1, -1):
+                    sig = np.where(F*s_emp >= 0, F*ep_, F*h_b)/(b_*t_**2/6)*srv
+                    hi, lo, k = rango(sig)
+                    best = max(best, abs(hi)/sD(det_, k, True))
+            SENS.append(dict(caso=lab_, b=b_, e=round(ep_, 1), U=round(best, 3)))
+json.dump(dict(checks=C, SH=SH, FAT=FAT, SENS=SENS,""")
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
