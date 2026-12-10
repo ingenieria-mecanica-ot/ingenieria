@@ -357,6 +357,29 @@ for k_, (u_, Hr, p_, r, lc) in best.items():
     add(k_, g_, tit, ref, f'H_r = {Hr/1e3:.2f} kN (×ν, μ = 0,25)', u_,
         f'{p_}, LC {lc}, corrida {r.replace("_", " ")}: H_r y los esfuerzos de RISA de la misma combinación de caso II.', lc=lc)
 
+# ================================================================== CONTROL AISC: code check de RISA de los postes (Fede, 10/12)
+# Tabla del code check del reporte V2 (UC con φ = 0,9, capacidades φPn del cap. E/D/F, ecuación del cap. H, LC que gobierna).
+# Declarado: φ = 0,9; espesor de diseño 0,93·t que RISA usa en tubos con costura (φPnt/φ = 411,6 kN -> F_y = 236 MPa con
+# 0,93·A; AISC 360-22 B4.2 a leer); rigidez del DAM (S-U08). Uso sin φ = UC·0,9; FS limpio = ν/(UC·0,9).
+import csv as _csv, glob as _glob, lzma as _lzma
+_UC = {}
+for f in sorted(_glob.glob(str(HERE.parents[2] / 'datos-risa' / 'V19_V2' / 'Scrapper_V19_Integrado_*_35.txt.xz'))):
+    run = Path(f).name[len('Scrapper_V19_Integrado_'):-len('.txt.xz')]
+    for l in _lzma.open(f, 'rt', errors='replace'):
+        if l.count(',') == 14 and ",'M" in l:
+            r = next(_csv.reader([l], quotechar="'"))
+            if r[2] in PF[run] and r[1].isdigit() and int(r[1]) < 69:
+                try: uc, ucv = float(r[4]), float(r[6])
+                except ValueError: continue
+                k = 'fijo' if r[2] in FIX else 'desl'
+                if uc > _UC.get(k, (0,))[0]: _UC[k] = (uc, ucv, r[2], run, int(r[1]), r[14])
+for id_, g, nm in (('K1', 'fijo', 'fijo'), ('K2', 'desl', 'deslizante')):
+    uc, ucv, p_, run, lc, eq = _UC[g]
+    add(id_, 'Control AISC (RISA)', f'Poste {nm}: code check de RISA (UC con φ)', 'AISC 360-22 cap. H (RISA, LRFD)',
+        f'UC = {uc:.3f} (ec. {eq}); corte {ucv:.3f}; sin φ: {uc*0.9:.3f}', uc,
+        f'{p_}, LC {lc}, corrida {run.replace("_", " ")}. Factores: φ = 0,9; 0,93·t; DAM. La ISO (S1/S2) rige.', lc=lc, Uc=uc)
+    C[-1]['FS'] = round(C[-1]['nu']/(uc*0.9), 2)
+
 # ================================================================== FATIGA (clase C; caso I ÷ 1,5)
 srv = 1/1.5
 def corners(v):            # tensión de esquina desde los esfuerzos (tracción +): −N/A ± My/S ± Mz/S

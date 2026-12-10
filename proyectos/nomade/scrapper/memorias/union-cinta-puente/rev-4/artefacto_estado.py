@@ -12,8 +12,8 @@ def pill(u):
     return f'<span class="pill {"p-ok" if u <= 0.9 else ("p-warn" if u <= 1.0 else "p-bad")}">{f2(u)}</span>'
 
 # diseño final: qué verificaciones le corresponden a cada tipo de apoyo
-DESL = ['S2', 'S4b', 'S10b', 'S13', 'S13b', 'S14', 'R2', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC', 'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']
-FIJO = ['S1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S15', 'R1', 'R4', 'R10', 'R15', 'S9C', 'S9cC', 'S9dC', 'S9eC', 'S9fC', 'S9gC', 'S11C', 'S12C', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5C', 'F6C', 'F10C']
+DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S13b', 'S14', 'R2', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC', 'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']
+FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S15', 'R1', 'R4', 'R10', 'R15', 'S9C', 'S9cC', 'S9dC', 'S9eC', 'S9fC', 'S9gC', 'S11C', 'S12C', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5C', 'F6C', 'F10C']
 def tabla(ids):
     rows = ''.join(f"<tr><td>{C[i]['id']}</td><td>{C[i]['titulo']}</td><td>{C[i]['ref']}</td><td class='n'>{pill(C[i]['U'])}</td>"
                    f"<td class='n'>{f2(C[i]['Uc'])}</td><td class='n'>{f2(C[i]['FS'])}</td></tr>" for i in ids if i in C)

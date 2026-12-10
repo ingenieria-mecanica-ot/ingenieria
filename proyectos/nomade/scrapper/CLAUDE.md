@@ -29,6 +29,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
   3. ISO 5049-1 (rige): esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν (contaría ν dos veces).
   4. CIRSOC / AISC (control, lado a lado): esfuerzo ×ν contra φ·Rn, con φ de esa norma; se informa también el uso sin φ. IDEA StatiCa (AISC 360-22 LRFD) se traduce igual.
   5. Cada verificación termina con el factor de seguridad global limpio = resistencia / esfuerzo sin ν (= ν / uso ISO).
+  6. Barras (D-68): se suma el code check de RISA (UC con φ, uso sin φ = UC·0,9, FS limpio) con sus factores declarados (φ, 0,93·t de tubos con costura, DAM). Cada verificación con una sola combinación: nunca máximos de combinaciones distintas (Fede, 10 dic).
 - Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
 - Soldaduras: calidad K3 en todo; solo inspección visual.
