@@ -43,6 +43,9 @@
 - **V19 (8 dic, en el chat «IDEA Statica y RISA 3D», A VERIFICAR):** junta del larguero Rev. 5 (deslizamiento 42 %, chapa 80 %); llaves de columnas Rev. 1 (≤ 15 %); empalme del riel Rev. 1 (aplastamiento 98 %). **La cota del empalme del riel sin contacto entre extremos da 107 %: no verifica; con los rieles a tope sí.**
 - **Falta:** las dos columnas de bulones del larguero están a 40–56 mm, menos que lo que pide la norma (chapas ya cortadas: decisión pendiente); confirmar el calce a tope del riel en el CAD (de eso depende el 107 %).
 
+## Bulonería: criterio antiaflojamiento (10 dic, propuesta)
+- Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
+
 ## 5. Bridas puente–testera
 
 - **Definido:** base roscada de 1¼″ en F-36 soldada a la testera (filete de 10 mm) + placa del puente con agujeros pasantes; M20×60 10.9 pretensado a 155 kN; agujeros sin rosca en la testera. Tres bridas: lateral, superior y de refuerzo.

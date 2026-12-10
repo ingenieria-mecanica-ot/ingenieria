@@ -4,6 +4,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Los
 
 | Artefacto | Link | Última modificación |
 |---|---|---|
+| Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | 10 dic 2026 |
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | 18 nov 2026 |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | 17 nov 2026 |
 | Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | 7 dic 2026 |
