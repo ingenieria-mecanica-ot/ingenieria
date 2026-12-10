@@ -158,15 +158,17 @@ add('S8b', 'Soldaduras', 'Filete cartela–poste (5 doble, 65)', 'ISO 5049-1 §6
 
 Iw2, Lw2 = 2*fl*40**2 + 2*fl**3/12, 4*fl
 rp2 = m.hypot(40, fl/2); Jw2 = 2*Iw2
-def _s10(v):
+W10 = {'fijo': 6, 'desl': 5}   # D-69 (Fede, 10/12): filete asiento–poste 6 en los 2 fijos (con rozamiento de RISA, 5 daba 0,93 ISO / 1,03 CIRSOC); 5 en los deslizantes
+def _s10(v, w=5):
+    aw = 0.707*w
     M = abs(v[4]) + abs(v[5])
-    st_ = (-v[0]/Lw2 + M*40/Iw2)/a5; sc_ = (v[0]/Lw2 + M*40/Iw2)/a5
-    tv = (m.hypot(v[1], v[2])/Lw2 + abs(v[3])*rp2/Jw2)/a5
+    st_ = (-v[0]/Lw2 + M*40/Iw2)/aw; sc_ = (v[0]/Lw2 + M*40/Iw2)/aw
+    tv = (m.hypot(v[1], v[2])/Lw2 + abs(v[3])*rp2/Jw2)/aw
     return max(m.sqrt(st_**2 + 2*tv**2)/w_lim, m.sqrt(sc_**2 + 2*tv**2)/wc_lim), st_, sc_, tv
 for id_, nm, g in (('S10', 'fijo', 'fijo'), ('S10b', 'deslizante', 'desl')):
-    U10, v, w = gov(g, '45', lambda v: _s10(v)[0])
-    _, st_, sc_, tv = _s10(v)
-    add(id_, 'Soldaduras', f'Filete asiento–poste (5, contorno), {nm}', 'ISO 5049-1 §6.1, t.10',
+    U10, v, w = gov(g, '45', lambda v: _s10(v, W10[g])[0])
+    _, st_, sc_, tv = _s10(v, W10[g])
+    add(id_, 'Soldaduras', f'Filete asiento–poste ({W10[g]}, contorno), {nm}', 'ISO 5049-1 §6.1, t.10',
         f'σ_w,t = {st_:.1f}; σ_w,c = {sc_:.1f}; τ_w = {tv:.1f} MPa', U10, f'RISA V2 ({donde(w)}); máx. est. 4–5 (cota).', lc=w[3],
         Uc=m.hypot(max(abs(st_), abs(sc_)), tv)/(phi_w*0.6*FEXX))
 
@@ -344,7 +346,7 @@ for Hr, fx, sl, r, lc in ([] if ROZ else roz()):   # con V19_Roz el rozamiento y
     u15 = R/(mu*(F_p - Nb))
     # R10 filete asiento–poste del fijo (4 lados): M_z + H_r·40 en el nivel del asiento
     vv = [v4[0]*1e3, v4[1]*1e3, v4[2]*1e3, v4[3]*1e6, v4[4]*1e6, abs(v4[5])*1e6 + Hr*40]
-    u10 = _s10(vv)[0]
+    u10 = _s10(vv, W10["fijo"])[0]
     for k_, u_ in (('R1', s1/s_lim), ('R4', u4), ('R15', u15), ('R10', u10)):
         if u_ > best.get(k_, (0,))[0]: best[k_] = (u_, Hr, fx, r, lc)
     # deslizantes: su propio μ·N en la cara del asiento, sumado a RISA en la base

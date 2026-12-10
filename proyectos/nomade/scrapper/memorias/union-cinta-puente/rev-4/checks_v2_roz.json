@@ -173,18 +173,18 @@
   {
    "id": "S10",
    "grupo": "Soldaduras",
-   "titulo": "Filete asiento–poste (5, contorno), fijo",
+   "titulo": "Filete asiento–poste (6, contorno), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_w,t = 148.9; σ_w,c = 177.2; τ_w = 22.9 MPa",
-   "U": 0.934,
-   "Uc": 1.034,
+   "eq": "σ_w,t = 124.1; σ_w,c = 147.7; τ_w = 19.1 MPa",
+   "U": 0.779,
+   "Uc": 0.862,
    "nota": "RISA V2 (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5); máx. est. 4–5 (cota).",
    "tipo": "estática",
    "caso": "II",
    "lc": 115,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 1.42,
+   "FS": 1.71,
    "opc": null
   },
   {

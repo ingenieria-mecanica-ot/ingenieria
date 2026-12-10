@@ -6,6 +6,7 @@ HERE = Path(__file__).parent
 IDX = HERE.parents[2] / 'artefactos' / 'cinta-puente' / 'index.html'
 D = json.load(open(HERE / 'checks_v2.json', encoding='utf-8'))
 C = {c['id']: c for c in D['checks']}
+CR = {c['id']: c for c in json.load(open(HERE / 'checks_v2_roz.json', encoding='utf-8'))['checks']}   # corrida RISA con el caso Rozamiento (V19_Roz)
 f2 = lambda x: '—' if x is None else f'{x:.2f}'.replace('.', ',')
 kN = lambda x: f'{x/1e3:.1f}'.replace('.', ',')
 def pill(u):
@@ -35,7 +36,7 @@ html = f"""
 <tr><td>Asiento</td><td>94 × 200 × 6,35</td><td><b>doble</b>: 2 × (94 × 200 × 6,35) superpuestas, soldadas en los bordes</td><td>Tubo 120×120</td></tr>
 <tr><td>Chapa vertical</td><td>80 × 200 × 6,35, filetes 5 + 5</td><td><b>doble</b>: 2 × (80 × 200 × 6,35), soldadas en los bordes</td><td>Tubo 120×120</td></tr>
 <tr><td>Calce (nuevo)</td><td colspan="2">20 × 180 × 6,35 bajo el ala de la UPN, a 1 mm del filete de la chapa vertical, soldado al asiento: levanta la UPN 6,35 (libra el filete 5) y apoya el peso cerca de la chapa</td><td>Tubo 120×120</td></tr>
-<tr><td>Filete asiento–poste</td><td colspan="2">5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>—</td></tr>
+<tr><td>Filete asiento–poste</td><td>5, en los 4 lados (el asiento de 94 deja 7 mm por lado)</td><td>6, en los 4 lados (D-69)</td><td>—</td></tr>
 <tr><td>Bulón</td><td>M20 10.9 sin pretensar en colisa + arandela-placa 8 mm</td><td>2 M20 10.9 pretensados, caras sin pintura</td><td>Comercial · arandela: chapa 8 (mínimo de norma)</td></tr>
 </table></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:10px">
@@ -63,14 +64,14 @@ html = f"""
 <p class="small">Alternativa que verifica pero ya no hace falta: fijo con asiento y chapa vertical de ½″ (máx. {pill(C['S10']['U'])}, el mismo filete asiento–poste).</p>
 
 <h3>Rozamiento cinta–puente (ISO 5049-1 §3.2.5)</h3>
-<p>La ISO fija μ = 0,25 para "partes estructurales con rozamiento por deslizamiento" y lo trata como carga adicional (caso II). RISA V2 muestra que la cinta sí desliza sobre los deslizantes (corrimiento cinta–poste de hasta 6,9 mm; rango 3,8 mm en el caso I y 2,5 mm en servicio), y los postes son demasiado rígidos para absorberlo. Cada deslizante toma 0,25·N y la cinta lleva la suma al fijo de su línea. Por estática, con la misma combinación de caso II: H<sub>r</sub> = {C['R1']['eq'].split('= ')[1].split(' kN')[0].replace('.', ',')} kN ×ν en la combinación que gobierna el poste fijo (μ = 0,25 sobre el peso de los 10 deslizantes de la línea). Verifica: poste fijo {pill(C['R1']['U'])}, cubrejuntas {pill(C['R4']['U'])}, filete asiento–poste {pill(C['R10']['U'])}, bulones {pill(C['R15']['U'])}, poste deslizante {pill(C['R2']['U'])}. No entra en fatiga (la ISO §7 usa solo las cargas principales).</p>
+<p>La ISO fija μ = 0,25 para "partes estructurales con rozamiento por deslizamiento" y lo trata como carga adicional (caso II). RISA V2 muestra que la cinta sí desliza sobre los deslizantes (corrimiento cinta–poste de hasta 6,9 mm; rango 3,8 mm en el caso I y 2,5 mm en servicio), y los postes son demasiado rígidos para absorberlo. Cada deslizante toma 0,25·N y la cinta lleva la suma al fijo de su línea. <b>Corrido en RISA (V19_Roz, 10/12):</b> caso 41 "Rozamiento" (par ±0,25·N a cada lado de la liberación de los 20 deslizantes), ×1,33 en las 36 combinaciones de caso II y en los dos sentidos (LC 18–53 y 97–132), posición RUEDA DER – CENTRO IZQUIERDO. A cada fijo le llegan ≈ 8,2 kN ×ν. Fijo con el rozamiento de RISA: filete asiento–poste {pill(CR['S10']['U'])} (CIRSOC {f2(CR['S10']['Uc'])}; con filete 5 daba 0,93 / 1,03, por eso pasa a 6, D-69), bulones {pill(CR['S15']['U'])}, cubrejuntas {pill(CR['S4']['U'])}, poste en la base {pill(CR['S1']['U'])}. La cuenta a mano anterior quedaba corta (0,64 en el filete): RISA lleva más momento al asiento. No entra en fatiga (la ISO §7 usa solo las cargas principales).</p>
 
 <h3>Mi opinión</h3>
 <ol>
 <li><b>Con el calce sale todo del tubo, también los fijos.</b> El calce de 6,35 bajo el ala de la UPN resuelve lo constructivo (la UPN ya no choca con el filete y queda levantada 6,35) y además lleva el peso al lado de la chapa vertical: la flexión del asiento baja a menos de la mitad. Los fijos van con asiento y chapa vertical dobles (dos chapas del tubo superpuestas).</li>
 <li><b>Deslizantes:</b> máximo {f2(umax(DESL))}, que es la fatiga del pie del filete de la chapa vertical ({f2(C['F6bC']['U'])}). Si se quiere más margen, la chapa vertical doble también en los deslizantes lo baja a la mitad; no es necesario.</li>
 <li><b>Fijos:</b> máximo {f2(umax(FIJO))}: el filete asiento–poste (S10), igual que con ½″. Confirmar el electrodo (la columna CIRSOC da {f2(C['S10']['Uc'])} con F<sub>EXX</sub> supuesto) y pedir calidad especial.</li>
-<li><b>El rozamiento no cambia el diseño:</b> con el μ = 0,25 de la ISO (caso II) el fijo verifica con margen ({f2(max(C[k]['U'] for k in ('R1','R4','R10','R15')))}). No hace falta material deslizante.</li>
+<li><b>El rozamiento solo cambia el filete del fijo:</b> con el μ = 0,25 de la ISO (caso II) corrido en RISA, el filete asiento–poste del fijo pasa de 5 a 6 (D-69) y queda en {f2(CR['S10']['U'])} ISO / {f2(CR['S10']['Uc'])} CIRSOC. No hace falta material deslizante.</li>
 <li><b>No a todos deslizantes:</b> la cinta necesita un punto fijo longitudinal; sin él solo la sostiene el rozamiento, que no es confiable ni lo modela RISA.</li>
 <li><b>Para cerrar:</b> en el CAD, 2 fijos en el extremo H y los del centro a móviles; dibujar el calce (20 × 180 × 6,35) y confirmar que el ala de la UPN apoya sobre él (S-U14); IDEA del fijo cuando vuelva la licencia; holgura de la banda de retorno con la cartela interior (26 mm).</li>
 </ol>
