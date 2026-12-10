@@ -253,7 +253,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U04 carga del asiento; S-U11 contacto UPN–chapa vertical; S-U12 reparto de $M_z$ entre voladizos; S-U14 posición del peso sobre el calce; S-U15 holgura arandela–radio de la UPN; S-U17 ancho efectivo de la chapa vertical para el retroceso (un bulón); S-U18 largo de los postes deslizantes en RISA; S-U02 corte en soldaduras, clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U05 acero de los tubos (y de las chapas cortadas del tubo 120); S-U08 esfuerzos de RISA con el método de análisis directo; S-U10 cara plana del tubo 120×120×6,35; S-U16 retroceso de $F_t$.
+S-025 curvas de fatiga t.21 (clase C); S-027 espesor de arandela-placa; S-U01 casos constructivos de la t.18; S-U04 carga del asiento; S-U15 holgura arandela–radio de la UPN; S-U18 largo de los postes deslizantes en RISA; S-U02 corte en soldaduras, clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U05 acero de los tubos (y de las chapas cortadas del tubo 120); S-U08 esfuerzos de RISA con el método de análisis directo; S-U10 cara plana del tubo 120×120×6,35.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -309,7 +309,7 @@ CIRSOC 301-2018 & J.3.2–J.3.5, t.J.3.3–J.3.5 & Agujeros y bordes\\
 \item Bulones pretensados: $\nu$ de las cargas en lugar de $\nu_T$ de la t.13 (más exigente). — Criterio de esta memoria.
 \item Bulón no calibrado del deslizante en una unión con fatiga (§6.2.2): I18-1 (04/12) se apoyaba en que no hay carga cíclica; con el retroceso de $F_t$ sí la hay, chica. — \textbf{A decidir por el responsable}.
 \item Fatiga en clase C (§7.2.1). — D-60.
-\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14) y ancho efectivo 200 (S-U17). — Supuestos que define el responsable.
+\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14), retroceso por el bulón (S-U16) y ancho efectivo 200 (S-U17). — Definidos por el responsable (D-77, 10/12).
 \item Valor de comparación del §6.1: se usa $\sqrt{\sigma^2+2\tau^2}\le\sigma_w$ en lugar de $\sqrt{\bar\sigma^2+2\tau^2}\le\sigma_a$ con $\bar\sigma=\sigma\,\sigma_a/\sigma_w$ (del lado seguro). — Criterio de esta memoria.
 \item Equivalencia entre F-24 (IRAM) y Fe 360 (ISO 630) para usar las t.10, t.11 y t.21. — A confirmar.
 \item Rozamiento corrido en RISA en una sola de las 7 posiciones (V19\_Roz). — Hueco declarado.
@@ -621,7 +621,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Configuración adoptada (D-75, D-76): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \textbf{asiento 94×200 y chapa vertical 80×200 de ½″ en los 22}, calce 20×180×6,35 con doble filete, poste de 190,95, 1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. Máximo estático 0{,}88 (S10), máximo a fatiga 0{,}68 (F12). Fijar los 22 apoyos no conviene (corrida V19\_V2\_Fijo: el larguero de la cinta llega a 3,29). \textbf{{Estado: abierta hasta la segunda revisión independiente y la confirmación del responsable de S-U11 y S-U17}} (normas §15.1).
+\textbf{Recomendación.} Configuración adoptada (D-75, D-76): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \textbf{asiento 94×200 y chapa vertical 80×200 de ½″ en los 22}, calce 20×180×6,35 con doble filete, poste de 190,95, 1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. Máximo estático 0{,}88 (S10), máximo a fatiga 0{,}68 (F12). Fijar los 22 apoyos no conviene (corrida V19\_V2\_Fijo: el larguero de la cinta llega a 3,29). \textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77).
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -634,18 +634,18 @@ S-025 & Curvas de fatiga t.21 (clase C) & relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤
 S-027 & Espesor de arandela-placa & 8 mm & AISC 360-22 J3.2 (secundaria) & S14 & a verificar\\
 S-U01 & Casos constructivos de la t.18 & 452 (K4) chapa y asiento–poste; 331, 342, 345 (K3) & t.18 leída el 10/12 & fatiga & a verificar\\
 S-U04 & Carga del asiento & uniforme en los 180 del calce & criterio & S9 & a verificar\\
-S-U11 & Contacto UPN–chapa vertical & repartido de 6,35 a 80 & criterio & S11, S12, F5, F6, F10 & a verificar\\
-S-U12 & Reparto de $M_z$ entre voladizos & mitad por lado & criterio & S9c, S9d, S9g & a verificar\\
-S-U14 & Posición del peso sobre el calce & centro del calce: $e_v=28{,}2$ (desl.), 31,35 (fijo) & STEP 10/12 & S9* & a verificar\\
+S-U11 & Contacto UPN–chapa vertical & repartido de 6,35 a 80 & criterio; definido por el responsable (D-77) & S11, S12, F5, F6, F10 & cerrado\\
+S-U12 & Reparto de $M_z$ entre voladizos & mitad por lado & criterio; definido por el responsable (D-77) & S9c, S9d, S9g & cerrado\\
+S-U14 & Posición del peso sobre el calce & centro del calce: $e_v=28{,}2$ (desl.), 31,35 (fijo) & STEP 10/12; definido por el responsable (D-77) & S9* & cerrado\\
 S-U15 & Holgura arandela–radio de la UPN & 43,65 contra ≈38,5 & catálogo UPN 140 & montaje & a verificar\\
-S-U17 & Ancho efectivo de la chapa vertical para el retroceso (un bulón) & 200; con ½″ verifica aun con 137 (F6 0,53) & a definir por el responsable & F5, F6, F10, S11, S12 & a definir\\
+S-U17 & Ancho efectivo de la chapa vertical para el retroceso (un bulón) & 200; con ½″ verifica aun con 137 (F6 0,53) & a definir por el responsable; definido por el responsable (D-77) & F5, F6, F10, S11, S12 & cerrado\\
 S-U18 & Largo de los postes deslizantes en RISA & 197,3 en el modelo; 190,95 en el diseño (D-75) & STEP 10/12 y modelo V19\_V2 & esfuerzos de los postes & a verificar\\
 S-U02 & Corte en soldaduras, clase C, t.24 & 56 / 65 MPa ($\kappa=-1$) & lectura de la pág. 39 & F3, F9 & a verificar\\
 S-U03 & Sección del poste 80×80×6,35 & $r_{ext}=2t$ & STEP & S1, S2, S7, F1, F2 & a verificar\\
 S-U05 & Acero de los tubos (y de las chapas cortadas del tubo 120) & $f_y\ge235\MPa$, equivalente a Fe 360 de la ISO & IRAM-IAS U 500-2592 & todas & a verificar\\
 S-U08 & Esfuerzos de RISA con el método de análisis directo & 0,8\,EA y 0,8\,$	au_b$\,EI & D-65 & estáticas & a verificar\\
 S-U10 & Cara plana del tubo 120×120×6,35 & 94,6 con $r_{ext}=½″$ (asiento 94) & dato de F. Allegri & asiento del deslizante & a verificar\\
-S-U16 & Retroceso de $F_t$ & por el bulón, a 50 del asiento & STEP 10/12 & F5, F6, F10 & a verificar\\
+S-U16 & Retroceso de $F_t$ & por el bulón, a 50 del asiento & STEP 10/12; definido por el responsable (D-77) & F5, F6, F10 & cerrado\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -673,7 +673,6 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item S-U11 (contacto repartido) y S-U17 (ancho efectivo 200): con ½″ no deciden el resultado (peor F6 0,53); confirmar que quedan definidos así.
 \item S-U18: postes de los deslizantes de 197,3 en el modelo de RISA contra 190,95 en el diseño (6,35 mm de diferencia de altura).
 \item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).
 \item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.

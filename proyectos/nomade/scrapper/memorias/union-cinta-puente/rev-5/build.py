@@ -294,7 +294,7 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
                         "1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. "
                         f"Máximo estático {fm(Us, 2)} ({cs['id']}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
                         "Fijar los 22 apoyos no conviene (corrida V19\\_V2\\_Fijo: el larguero de la cinta llega a 3,29). "
-                        "\\textbf{{Estado: abierta hasta la segunda revisión independiente y la confirmación del responsable de S-U11 y S-U17}} (normas §15.1)."))
+                        "\\textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77)."))
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de ½″ (D-75); calce 20×180×6,35; 1 M20 sin pretensar en colisa a 50 (D-76)'),
               fila('Fijos (2, extremo H)', 'asiento 94×200 y chapa 80×200 de ½″; calce 20×180; 2 M20 pretensados a ±60, a 50'),
@@ -315,7 +315,7 @@ B['INTERPRETACIONES'] = ['\\item Factores: esfuerzo $\\times\\nu$ contra $R_{p0,
                          '\\item Bulones pretensados: $\\nu$ de las cargas en lugar de $\\nu_T$ de la t.13 (más exigente). — Criterio de esta memoria.',
                          '\\item Bulón no calibrado del deslizante en una unión con fatiga (§6.2.2): I18-1 (04/12) se apoyaba en que no hay carga cíclica; con el retroceso de $F_t$ sí la hay, chica. — \\textbf{A decidir por el responsable}.',
                          '\\item Fatiga en clase C (§7.2.1). — D-60.',
-                         '\\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14) y ancho efectivo 200 (S-U17). — Supuestos que define el responsable.',
+                         '\\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14), retroceso por el bulón (S-U16) y ancho efectivo 200 (S-U17). — Definidos por el responsable (D-77, 10/12).',
                          '\\item Valor de comparación del §6.1: se usa $\\sqrt{\\sigma^2+2\\tau^2}\\le\\sigma_w$ en lugar de $\\sqrt{\\bar\\sigma^2+2\\tau^2}\\le\\sigma_a$ con $\\bar\\sigma=\\sigma\\,\\sigma_a/\\sigma_w$ (del lado seguro). — Criterio de esta memoria.',
                          '\\item Equivalencia entre F-24 (IRAM) y Fe 360 (ISO 630) para usar las t.10, t.11 y t.21. — A confirmar.',
                          '\\item Rozamiento corrido en RISA en una sola de las 7 posiciones (V19\\_Roz). — Hueco declarado.',
@@ -332,8 +332,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item S-U11 (contacto repartido) y S-U17 (ancho efectivo 200): con ½″ no deciden el resultado (peor F6 0,53); confirmar que quedan definidos así.',
-                   '\\item S-U18: postes de los deslizantes de 197,3 en el modelo de RISA contra 190,95 en el diseño (6,35 mm de diferencia de altura).',
+B['PENDIENTES'] = [                   '\\item S-U18: postes de los deslizantes de 197,3 en el modelo de RISA contra 190,95 en el diseño (6,35 mm de diferencia de altura).',
                    '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
@@ -350,18 +349,18 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas
        dict(id='S-027', dato='Espesor de arandela-placa', valor='8 mm', fuente='AISC 360-22 J3.2 (secundaria)', impacto='S14', estado='a verificar'),
        dict(id='S-U01', dato='Casos constructivos de la t.18', valor='452 (K4) chapa y asiento–poste; 331, 342, 345 (K3)', fuente='t.18 leída el 10/12', impacto='fatiga', estado='a verificar'),
        dict(id='S-U04', dato='Carga del asiento', valor='uniforme en los 180 del calce', fuente='criterio', impacto='S9', estado='a verificar'),
-       dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='repartido de 6,35 a 80', fuente='criterio', impacto='S11, S12, F5, F6, F10', estado='a verificar'),
-       dict(id='S-U12', dato='Reparto de $M_z$ entre voladizos', valor='mitad por lado', fuente='criterio', impacto='S9c, S9d, S9g', estado='a verificar'),
-       dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=28{,}2$ (desl.), 31,35 (fijo)', fuente='STEP 10/12', impacto='S9*', estado='a verificar'),
+       dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='repartido de 6,35 a 80', fuente='criterio; definido por el responsable (D-77)', impacto='S11, S12, F5, F6, F10', estado='cerrado'),
+       dict(id='S-U12', dato='Reparto de $M_z$ entre voladizos', valor='mitad por lado', fuente='criterio; definido por el responsable (D-77)', impacto='S9c, S9d, S9g', estado='cerrado'),
+       dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=28{,}2$ (desl.), 31,35 (fijo)', fuente='STEP 10/12; definido por el responsable (D-77)', impacto='S9*', estado='cerrado'),
        dict(id='S-U15', dato='Holgura arandela–radio de la UPN', valor='43,65 contra ≈38,5', fuente='catálogo UPN 140', impacto='montaje', estado='a verificar'),
-       dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200; con ½″ verifica aun con 137 (F6 0,53)', fuente='a definir por el responsable', impacto='F5, F6, F10, S11, S12', estado='a definir'),
+       dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200; con ½″ verifica aun con 137 (F6 0,53)', fuente='a definir por el responsable; definido por el responsable (D-77)', impacto='F5, F6, F10, S11, S12', estado='cerrado'),
        dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño (D-75)', fuente='STEP 10/12 y modelo V19\\_V2', impacto='esfuerzos de los postes', estado='a verificar'),
        dict(id='S-U02', dato='Corte en soldaduras, clase C, t.24', valor='56 / 65 MPa ($\\kappa=-1$)', fuente='lectura de la pág. 39', impacto='F3, F9', estado='a verificar'),
        dict(id='S-U03', dato='Sección del poste 80×80×6,35', valor='$r_{ext}=2t$', fuente='STEP', impacto='S1, S2, S7, F1, F2', estado='a verificar'),
        dict(id='S-U05', dato='Acero de los tubos (y de las chapas cortadas del tubo 120)', valor='$f_y\\ge235\\MPa$, equivalente a Fe 360 de la ISO', fuente='IRAM-IAS U 500-2592', impacto='todas', estado='a verificar'),
        dict(id='S-U08', dato='Esfuerzos de RISA con el método de análisis directo', valor='0,8\,EA y 0,8\,$\tau_b$\,EI', fuente='D-65', impacto='estáticas', estado='a verificar'),
        dict(id='S-U10', dato='Cara plana del tubo 120×120×6,35', valor='94,6 con $r_{ext}=½″$ (asiento 94)', fuente='dato de F. Allegri', impacto='asiento del deslizante', estado='a verificar'),
-       dict(id='S-U16', dato='Retroceso de $F_t$', valor='por el bulón, a 50 del asiento', fuente='STEP 10/12', impacto='F5, F6, F10', estado='a verificar')]
+       dict(id='S-U16', dato='Retroceso de $F_t$', valor='por el bulón, a 50 del asiento', fuente='STEP 10/12; definido por el responsable (D-77)', impacto='F5, F6, F10', estado='cerrado')]
 
 build(str(_H), 'memoria-union-cinta-puente-rev5', P, B, body,
       dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP, extra_preamble=UNI)
