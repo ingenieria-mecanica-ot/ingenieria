@@ -41,8 +41,8 @@ Context Mode pide Node 24.15 o más nuevo; los contenedores de la nube traen Nod
 `herramientas/actualizar.bat` actualiza los plugins de Claude Code y hace `git pull` del clon. Se programa una sola vez por PC, en una terminal:
 
 ```
-schtasks /create /tn "Ingenieria - actualizar" /tr "cmd /c start /min C:\ingenieria\herramientas\actualizar.bat" /sc hourly /f
+schtasks /create /tn "Ingenieria - actualizar" /tr "wscript.exe C:\ingenieria\herramientas\actualizar.vbs" /sc hourly /f
 ```
 
-Corre cada hora con la sesión abierta. Registro: `%LOCALAPPDATA%\ingenieria-actualizar.log`. Si el clon tiene cambios locales sin subir, el `pull` no pisa nada: falla y queda anotado. Para quitarla: `schtasks /delete /tn "Ingenieria - actualizar" /f`.
+Corre cada hora con la sesión abierta, sin abrir ventana (`actualizar.vbs` llama al `.bat` oculto). Registro: `%LOCALAPPDATA%\ingenieria-actualizar.log`. Si el clon tiene cambios locales sin subir, el `pull` no pisa nada: falla y queda anotado. Para quitarla: `schtasks /delete /tn "Ingenieria - actualizar" /f`.
 
