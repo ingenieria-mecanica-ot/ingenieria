@@ -169,6 +169,31 @@ Hf, wH = iface('fijo', lambda F: abs(F[0]))
 add('S15', 'Bulones', 'Bulón fijo M20 10.9 pretensado: deslizamiento', 'ISO 5049-1 §6.3, t.12–t.14',
     f'H = {Hf/1e3:.2f} kN (×ν) ≤ T_a = 33,2 kN', Hf/Ta, f'RISA V2 ({donde(wH)}). Sin rozamiento cinta–puente (pendiente, Rev. 3).', lc=wH[2])
 
+
+# Revisión independiente (hallazgo 1): en B y en la L el lado exterior del poste queda bajo la esquina de la L (radio) o al ras:
+# no entra el filete 5. Grupo de 3 lados (frente, dorso e interior; partes planas de 54,6), elástico por puntos.
+_pts = []
+for k in np.linspace(-fl/2, fl/2, 41):
+    _pts += [(k, -40.0), (40.0, k), (-40.0, k)]           # (y longitudinal, z transversal): interior z = −40; frente y dorso y = ±40
+_pts = np.array(_pts); _ds = fl/41
+_c = _pts.mean(0); _d = _pts - _c
+_Iy = (_d[:, 1]**2).sum()*_ds; _Iz = (_d[:, 0]**2).sum()*_ds; _Ip = _Iy + _Iz; _L3 = len(_pts)*_ds
+def _s10_3(v):
+    best = 0
+    for sy in (1, -1):                                     # el lado que falta puede ser cualquiera de los dos transversales
+        z = sy*_d[:, 1]
+        sw = (-v[0]/_L3 + v[4]*z/_Iy + v[5]*_d[:, 0]/_Iz)/a5
+        tv = (m.hypot(v[1], v[2])/_L3 + abs(v[3])*np.hypot(_d[:, 0], _d[:, 1]).max()/_Ip)/a5
+        for s_ in (sw.max(), -sw.min()):
+            lim = w_lim if s_ == sw.max() else wc_lim
+            best = max(best, m.sqrt(s_**2 + 2*tv**2)/lim)
+    return best
+for id_, nm, g in (('S10L', 'fijo', 'fijo'), ('S10bL', 'deslizante', 'desl')):
+    U10, v, w = gov(g, '45', _s10_3)
+    add(id_, 'Soldaduras', f'Filete asiento–poste en 3 lados (L o 2 chapas 6,35), {nm}', 'ISO 5049-1 §6.1, t.10',
+        f'N = {v[0]/1e3:.2f} kN; M_y = {v[4]/1e6:.3f}; M_z = {v[5]/1e6:.3f} kN·m; grupo de 3 lados × 54,6, filete 5', U10,
+        f'RISA V2 ({donde(w)}). Sin el lado exterior (esquina de la L): revisión independiente.', lc=w[3], opc='B')
+
 # ================================================================== ESTÁTICA, asiento y chapa vertical por opción
 Fv = {g: iface(g, lambda F: F[1]) for g in ('fijo', 'desl')}
 Ft = {g: iface(g, lambda F: abs(F[2])) for g in ('fijo', 'desl')}
@@ -186,7 +211,7 @@ for o, P in OPC.items():
         yc = (A1*t/2 + A2*(t + (h_v - t)/2))/(A1 + A2)
         I_L = b_h*t**3/12 + A1*(yc - t/2)**2 + t*(h_v - t)**3/12 + A2*(t + (h_v - t)/2 - yc)**2
         S_L = I_L/(h_v - yc)                                  # fibra más alejada: borde superior de la pata vertical
-        (F, w) = Fv[g]; q = F/Lch; Ma = q*l_vol**2/2
+        (F, w) = Fv[g]; q = F/180.0; Ma = q*l_vol**2/2              # S-U04: peso de la cinta uniforme en los 180 de calce (revisión indep.)
         add('S9' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): voladizo de 60 a flexión vertical', 'ISO 5049-1 §5.3',
             f'q = {q:.1f} N/mm; M = q·60²/2 = {Ma:.0f} N·mm; I_L = {I_L:.0f} mm⁴; σ = M/S_L = {Ma/S_L:.1f} MPa',
             Ma/S_L/s_lim, f'F_v de RISA V2 ({donde(w)}). Sección en L (asiento {b_h:.0f} × {t} + pata de {h_v:.0f}).', lc=w[2], opc=o)
@@ -209,6 +234,17 @@ for o, P in OPC.items():
         add('S9d' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): momento longitudinal del poste', 'ISO 5049-1 §5.3',
             f'M_z = {Mz9/1e6:.3f} kN·m (×ν); σ = (M_z/2)/S_L = {sLz:.1f} MPa', sLz/s_lim,
             f'RISA V2 ({donde(wz)}). La L lo reparte a los dos lados del poste (mitad por lado: SUPUESTO S-U12).', lc=wz[3], opc=o)
+        # Revisión independiente (hallazgo 2): flexión local de la pata horizontal en los voladizos. Fuera del poste el peso,
+        # a e_v de la esquina, solo reacciona en la esquina: m ≤ q·e_v (cota superior).
+        sF = 6*q*e_v/t**2
+        add('S9f' + sfx, f'Asiento {P["txt"]}', f'Pata horizontal ({nm}): flexión local en el voladizo', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
+            f'm = q·{e_v:.0f} = {q*e_v:.0f} N·mm/mm; σ = 6m/t² = {sF:.1f} MPa', sF/s_lim,
+            f'q de S9 ({donde(w)}); la placa también descarga hacia el poste: cota.', lc=w[2], opc=o, Uc=q*e_v/(phi_b*1.5*fy*t**2/6))
+        # hallazgo 5: interacción en la raíz del voladizo (von Mises, combinaciones distintas sumadas: cota)
+        sc1 = m.sqrt((Ma/S_L + sLz)**2 + 3*tL**2); sc2 = m.sqrt(sF**2 + 3*tL**2)
+        add('S9g' + sfx, f'Asiento {P["txt"]}', f'Voladizo ({nm}): interacción σ–τ (von Mises)', 'ISO 5049-1 §5.3',
+            f'√((σ_S9+σ_S9d)² + 3τ²) = {sc1:.1f}; √(σ_S9f² + 3τ²) = {sc2:.1f} MPa ≤ 235', max(sc1, sc2)/s_lim,
+            'Máximos de combinaciones distintas sumados: cota.', opc=o)
         # chapa vertical: flexión por el empuje transversal
         (F, w) = Ft[g]; Mv = F*e_c
         add('S11' + sfx, f'Chapa vertical {P["txt"]}', f'Chapa vertical ({nm}): flexión', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
