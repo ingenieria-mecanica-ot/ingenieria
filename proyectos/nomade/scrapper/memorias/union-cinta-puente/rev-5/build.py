@@ -319,7 +319,7 @@ B['INTERPRETACIONES'] = ['\\item Factores: esfuerzo $\\times\\nu$ contra $R_{p0,
                          '\\item Fatiga en clase C (§7.2.1). — D-60.',
                          '\\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14), retroceso por el bulón (S-U16) y ancho efectivo 200 (S-U17). — Definidos por el responsable (D-77, 10/12).',
                          '\\item Valor de comparación del §6.1: se usa $\\sqrt{\\sigma^2+2\\tau^2}\\le\\sigma_w$ en lugar de $\\sqrt{\\bar\\sigma^2+2\\tau^2}\\le\\sigma_a$ con $\\bar\\sigma=\\sigma\\,\\sigma_a/\\sigma_w$ (del lado seguro). — Criterio de esta memoria.',
-                         '\\item Equivalencia entre F-24 (IRAM) y Fe 360 (ISO 630) para usar las t.10, t.11, t.12 y t.21: los dos con $R_{p0,2}=235$ ($e\\le16$). — SUPUESTO S-U19, a definir por el responsable.',
+                         '\\item Material con los datos de IRAM-IAS U 500-503 t.1 (F-24); las tablas de la ISO por grado se entran con la columna Fe 360 (mismo $R_{p0,2}=235$); el $R_m$ mínimo de F-24 (340) es menor que el de Fe 360 (360). — D-78 (Fede, 10/12).',
                          '\\item Rozamiento corrido en RISA en una sola de las 7 posiciones (V19\\_Roz). — Hueco declarado.',
                          '\\item S6: $k_p$ con la tensión de la barra M42 en la misma corrida y LC que $F_c$ (bloque 9). — Resuelto (2.ª revisión).']
 B['TABLA_DATOS'] = [fila('Acero (F-24)', '$R_{p0,2}=235$, $R_m\\ge340\\MPa$', 'IRAM-IAS U 500-503:2012 t.1'),
@@ -334,8 +334,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = [                   '\\item S-U18: postes de los deslizantes de 197,3 en el modelo de RISA contra 190,95 en el diseño (6,35 mm de diferencia de altura).',
-                   '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
+B['PENDIENTES'] = [                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
@@ -349,8 +348,8 @@ B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19
                   fila('Revisión independiente', '10/12: incorporada salvo lo que define el responsable (F6, §6.2.2, S-U11, S-U17, decisiones)'), fila('Registro de supuestos', 'Hecho')]
 SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2', fuente='ISO 5049-1 t.21, cotejo 10/12', impacto='fatiga', estado='a verificar'),
        dict(id='S-027', dato='Espesor de arandela-placa', valor='8 mm', fuente='CIRSOC 301-2018 J.3.2 (leída 10/12)', impacto='S14', estado='cerrado'),
-       dict(id='S-U19', dato='Equivalencia F-24 (IRAM) y Fe 360 (ISO 630) para las tablas de la ISO', valor='$R_{p0,2}=235$ en los dos ($e\\le16$)', fuente='IRAM-IAS U 500-503 t.1; ISO 5049-1 t.5', impacto='todas', estado='a definir'),
-       dict(id='S-U20', dato='Largo de apriete de los bulones del fijo', valor='$l_g=27{,}7$ (12,7 + 7 + 2×4): $\\varphi=0{,}40$', fuente='STEP; arandelas de 4 supuestas', impacto='S15', estado='a verificar'),
+       dict(id='S-U19', dato='Equivalencia F-24 (IRAM) y Fe 360 (ISO 630) para las tablas de la ISO', valor='$R_{p0,2}=235$ en los dos ($e\\le16$)', fuente='IRAM-IAS U 500-503 t.1; D-78 (Fede)', impacto='todas', estado='cerrado'),
+       dict(id='S-U20', dato='Largo de apriete de los bulones del fijo', valor='$l_g=27{,}7$ (12,7 + 7 + 2×4): $\\varphi=0{,}40$', fuente='arandelas de 4 mm (Fede, D-78)', impacto='S15', estado='cerrado'),
        dict(id='S-U01', dato='Casos constructivos de la t.18', valor='452 (K4) chapa y asiento–poste; 331, 342, 345 (K3)', fuente='t.18 leída el 10/12', impacto='fatiga', estado='a verificar'),
        dict(id='S-U04', dato='Carga del asiento', valor='uniforme en los 180 del calce', fuente='criterio', impacto='S9', estado='a verificar'),
        dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='repartido de 6,35 a 80', fuente='criterio; definido por el responsable (D-77)', impacto='S11, S12, F5, F6, F10', estado='cerrado'),
@@ -358,7 +357,7 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas
        dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=31{,}35$ (½″, D-75)', fuente='STEP 10/12; definido por el responsable (D-77)', impacto='S9*', estado='cerrado'),
        dict(id='S-U15', dato='Holgura arandela–radio de la UPN', valor='43,65 contra ≈38,5', fuente='catálogo UPN 140', impacto='montaje', estado='a verificar'),
        dict(id='S-U17', dato='Ancho efectivo de la chapa vertical para el retroceso (un bulón)', valor='200; con ½″ verifica aun con 137 (F6 0,53)', fuente='a definir por el responsable; definido por el responsable (D-77)', impacto='F5, F6, F10, S11, S12', estado='cerrado'),
-       dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño (D-75)', fuente='STEP 10/12 y modelo V19\\_V2', impacto='esfuerzos de los postes', estado='a verificar'),
+       dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño (D-75)', fuente='insignificante (Fede, D-78)', impacto='esfuerzos de los postes', estado='cerrado'),
        dict(id='S-U02', dato='Corte en soldaduras, clase C, t.24', valor='56 / 65 MPa ($\\kappa=-1$)', fuente='lectura de la pág. 39', impacto='F3, F9', estado='a verificar'),
        dict(id='S-U03', dato='Sección del poste 80×80×6,35', valor='$r_{ext}=2t$', fuente='STEP', impacto='S1, S2, S7, F1, F2', estado='a verificar'),
        dict(id='S-U05', dato='Acero de los tubos (y de las chapas cortadas del tubo 120)', valor='$f_y\\ge235\\MPa$, equivalente a Fe 360 de la ISO', fuente='IRAM-IAS U 500-2592', impacto='todas', estado='a verificar'),
