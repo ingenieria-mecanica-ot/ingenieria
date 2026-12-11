@@ -233,6 +233,15 @@ VERIF = f"""
 </table></div>
 """
 
+GR = json.loads((R5 / 'grapa.json').read_text(encoding='utf-8'))
+grows = ''.join(f"<tr><td class='mono'>{c['id']}</td><td>{esc(c['titulo'])}</td><td class='small'>{esc(c['ref'])}</td><td class='small'>{esc(c['eq'])}</td><td class='n'>{pill(c['U'])}</td></tr>" for c in GR['checks'])
+GRAPA = f"""
+<h2 id="grapa">Propuesta en estudio: deslizante con grapa abulonada</h2>
+<div class="box" style="border-left:4px solid var(--warn)"><b>No adoptada, a decidir.</b> El bulón sin pretensar que atraviesa chapa y alma choca con ISO 5049-1 §6.2.2 y CIRSOC 301 J.3.1(b) (fatiga y vibración). La propuesta lo saca: una grapa de ½″ apoyada en un suplemento soldado (½″ + 6,35) al asiento ampliado a 142, con 1 M20 HV 10.9 pretensado (el mismo juego que los fijos, §6.3). La grapa pasa 17,5 sobre el ala inferior de la UPN con 2,7 de luz (levantamiento); el suplemento queda a 2 de la punta del ala (retroceso). La cinta se baja desde arriba y después se colocan las grapas.</div>
+<figure style="margin:10px 0"><img src="grapa.svg" alt="HOY y PROPUESTA del deslizante" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"><figcaption class="small">HOY: bulón por el alma, sin pretensar, colisa y doble tuerca. PROPUESTA: grapa abulonada pretensada. Formato plano (shigley-tikz).</figcaption></figure>
+<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Cuenta</th><th>Uso</th></tr>{grows}</table></div>
+<p class="small">Bulón M20×75 HV (apriete {fm(GR['geo']['grip'], 1)}: grapa, suplemento, asiento y 2 arandelas; tuerca 16). Medidas HV de fasten.it (fuente secundaria). Se van del deslizante: colisa, arandela-placa, bulón 4.6, doble tuerca y fijador. Se suman: asiento 142 en lugar de 94, grapa ½″ 75×80 y suplemento ½″ + 6,35 de 57,5×80 (3 piezas láser), un juego HV y 2 filetes de 80.</p>
+"""
 HIST = ('\n<h2>Historial (revisiones anteriores, sin actualizar)</h2>\n<details><summary>Ver el historial completo del 04/12 al 10/12 '
         '(opciones, decisiones y números de cada revisión; los valores vigentes son los de arriba)</summary>\n' + historial + '\n</details>\n')
 
@@ -240,6 +249,6 @@ PROC = (R5 / 'procedimiento' / 'seccion.html').read_text(encoding='utf-8')
 COMO = ('\n<h2 id="como-se-verifico">Cómo se verificó: cargas, DCL, DCE y norma</h2>\n'
         '<p class="small">Generado con <code>rev-5/procedimiento/build.py</code> desde el mismo cálculo (checks_v5*.json). '
         'Cada pieza con su diagrama de cuerpo libre, sus diagramas de esfuerzos, la fórmula, la cláusula y el resultado.</p>\n' + PROC)
-new = (t[:i_head] + HEADER + TOP + viewer + planos + VERIF + COMO + HIST + t[i_wend:i_mesh] + mesh_js + t[i_meshend:i_view] + VIEW + t[i_viewend:])
+new = (t[:i_head] + HEADER + TOP + viewer + planos + VERIF + GRAPA + COMO + HIST + t[i_wend:i_mesh] + mesh_js + t[i_meshend:i_view] + VIEW + t[i_viewend:])
 SRC.write_text(new, encoding='utf-8', newline='')
 print('OK', len(t), '->', len(new), '| fijo', fm(uF['U']), uF['id'], '| desl', fm(uD['U']), uD['id'], '| fatiga', fm(fat['U']), fat['id'])
