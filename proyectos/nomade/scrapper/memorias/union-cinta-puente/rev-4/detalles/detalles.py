@@ -42,10 +42,11 @@ def corte(T, detalle=False):
     o.append(rect(-40, 0, 40, HP, 'perfil'))                         # poste
     o.append(rect(-25, -60, 25, 90, 'sg/fina'))
     for s in (1, -1):                                                # cartelas 65×65 (G10), de frente
-        o.append(f'\\filldraw[chapa vista] {pt(40*s,0)}--{pt(105*s,0)}--{pt(40*s,65)}--cycle;')
-        # W2/W3: los filetes corren a lo largo de los dos catetos; de frente se ven como una franja de 5
-        o.append(f'\\fill[sgSold] {pt(40*s,0)}--{pt(105*s,0)}--{pt(105*s-5*s,5)}--{pt(40*s+5*s,5)}--cycle;')
-        o.append(f'\\fill[sgSold] {pt(40*s,0)}--{pt(40*s+5*s,5)}--{pt(40*s+5*s,60)}--{pt(40*s,65)}--cycle;')
+        # cartela G10 del STEP: 65×65 con despunte 10 en el rincón y chaflán 32,5 en la punta
+        o.append(f'\\filldraw[chapa vista] {pt(50*s,0)}--{pt(105*s,0)}--{pt(105*s,32.5)}--{pt(72.5*s,65)}--{pt(40*s,65)}--{pt(40*s,10)}--cycle;')
+        # W2/W3: los filetes corren a lo largo de los dos lados de 55; de frente se ven como una franja de 5
+        o.append(f'\\fill[sgSold] {pt(50*s,0)}--{pt(105*s,0)}--{pt(105*s,5)}--{pt(50*s,5)}--cycle;')
+        o.append(f'\\fill[sgSold] {pt(40*s,10)}--{pt(45*s,10)}--{pt(45*s,65)}--{pt(40*s,65)}--cycle;')
         o.append(fil((40*s, 0), s, 1, 6) if s < 0 else '')       # W1 (el del otro lado queda detrás de la cartela)
     o.append(rect(xa0, HP, xa1, ya, 'chapa corte'))                  # asiento
     o.append(rect(xo, ya, xi, ya + 80, 'chapa corte inv'))           # chapa vertical
@@ -106,7 +107,7 @@ def corte(T, detalle=False):
     o.append(f'\\node[rotulo,font=\\bfseries\\small] at {pt(-95, ya + 95)} {{A}};')
     # rótulos: piezas a la izquierda, soldaduras a la derecha; flechas sin cruzar texto
     L, R = -150, 120
-    o.append(lbl((-88, 10), (L, 130), 'cartela 65×65×6,35 (×2)'))
+    o.append(lbl((-88, 10), (L, 130), 'cartela G10 65×65×6,35 (×2)\\\\despunte 10, chaflán 32,5'))
     o.append(lbl((-10, -40), (L, -115), 'cubrejunta 50×150×6,35 (×2)\\\\60 sobre el TS, 90 sobre el poste'))
     o.append(lbl((-43, 2), (L, -14), 'W1 · filete 6 (perímetro)'))
     o.append(lbl((20, 88), (R, 125), 'W4/W5 · filete 5\\\\(contorno de la cubrejunta)'))
@@ -184,7 +185,7 @@ FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7',
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×12,7 (½″), centrado en el poste (D-75) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & chapa láser\\
@@ -193,7 +194,7 @@ Arandela-placa & 8 sobre la colisa (S-027) & F-24 & chapa 8\\
 Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
@@ -201,7 +202,7 @@ Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) &
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
-W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
+W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8\\

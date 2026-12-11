@@ -17,8 +17,13 @@ def placa(P):
     L, A, t = P['L'], P['A'], P['t']
     S = min(0.055, 11.5/(L + 60))                  # la pieza y su canto entran en media hoja
     o = [f'\\draw[chapa vista] {pt(0,0)} rectangle {pt(L,A)};']
-    if P.get('tri'):                                     # cartela: triángulo rectángulo de catetos L y A
-        o = [f'\\draw[chapa vista] {pt(0,0)}--{pt(L,0)}--{pt(0,A)}--cycle;']
+    if P.get('tri'):                                     # cartela G10 (STEP UCP 10.03.01.02): 65×65 con despunte 10 y chaflán 32,5
+        d, c = P['despunte'], P['chaflan']
+        o = [f'\\draw[chapa vista] {pt(d,0)}--{pt(L,0)}--{pt(L,A-c)}--{pt(L-c,A)}--{pt(0,A)}--{pt(0,d)}--cycle;']
+        o.append(cota((0, 0), (0, d), -0.35, num(d)))                      # despunte en el rincón poste–TS
+        o.append(cota((L - c, A), (L, A), 0.45, num(c)))                   # chaflán
+        o.append(cota((L, A - c), (L, A), -0.45, num(c)))
+        o.append(f'\\node[rotulo,anchor=east] at {pt(-14,d/2)} {{rincón poste–TS}};')
     for (x, y, d) in P.get('agujeros', []):
         o.append(f'\\draw[sg/visible,fill=white] {pt(x,y)} circle ({f(d/2*S)});')
         o.append(f'\\sgcentro{{{f(x*S)},{f(y*S)}}}{{{f((d/2+5)*S)}}}')
@@ -64,8 +69,8 @@ PIEZAS = [
          agujeros=[(40, 50, 22), (160, 50, 22)], nota='2 Ø22 a ±60 del centro; eje a 50 del borde inferior (30 al superior ≥ 26, CIRSOC 301 t.J.3.4). Cara de contacto con la UPN sin pintura (par pretensado).'),
     dict(cod='P5', nombre='Calce', L=180, A=20, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='22',
          nota='Mismo calce en los 22 apoyos, a 15 de la cara interior de la chapa vertical; filete 5 en los dos lados largos y los extremos (W9). Soldar W8 antes.'),
-    dict(cod='P6', nombre='Cartela G10', L=65, A=65, t=6.35, tri=True, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
-         nota='Triángulo rectángulo; los catetos van al TS y al poste (W2/W3, filete 5 doble).'),
+    dict(cod='P6', nombre='Cartela G10', L=65, A=65, t=6.35, tri=True, despunte=10, chaflan=32.5, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
+         nota='Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).'),
     dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
          nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
     dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=8, mat='F-24, chapa 8', origen='chapa láser', cant='20',

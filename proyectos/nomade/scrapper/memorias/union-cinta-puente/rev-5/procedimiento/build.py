@@ -236,30 +236,30 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 
 <h2>4 · Pieza por pieza: DCL y DCE</h2>
 <h3>4.1 · El apoyo y las cargas de RISA</h3>
-<div class="grid2"><div>{dcl_apoyo()}</div><div>
+<div class="grid2"><div><img src="dcl-apoyo.svg" alt="DCL del apoyo deslizante, corte transversal" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 <p>RISA da, en la punta de cada poste (estaciones 4 y 5), <b>N, V<sub>y</sub>, V<sub>z</sub>, T, M<sub>y</sub>, M<sub>z</sub></b>, ya mayorados por ν (1,5 / 1,33 / 1,2). La cinta transmite:</p>
 <ul><li><b>F<sub>v</sub></b> (peso) por el ala de la UPN al calce y de ahí al asiento.</li><li><b>F<sub>t</sub></b> (transversal) por el alma de la UPN a la chapa vertical cuando empuja; por el bulón cuando tira.</li><li><b>H</b> (longitudinal): el rozamiento de los deslizantes (μ = 0,25, BLC 41 de V19_Roz) se acumula en los fijos, que lo toman con los 2 bulones pretensados.</li></ul>
 <p class="small">Peor deslizante: F<sub>v</sub> = {fmt(geo['Fv']['desl'][0]/1e3)} kN, F<sub>t</sub> = {fmt(Ft_d/1e3)} kN (×ν). Peor fijo: F<sub>v</sub> = {fmt(geo['Fv']['fijo'][0]/1e3)} kN, F<sub>t</sub> = {fmt(geo['Ft']['fijo'][0]/1e3)} kN.</p></div></div>
 
 <h3>4.2 · Chapa vertical</h3>
-<div class="grid2"><div>{dcl_chapa(12.7, e_c, 'deslizante, ½″')}</div><div>{dce_chapa(Ft_d, e_c, 200, 12.7)}</div></div>
+<div class="grid2"><div><img src="dcl-chapa.svg" alt="DCL de la chapa vertical: empuje y retroceso" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div><img src="fig_dce.svg" alt="DCE de la chapa vertical" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"><p class='small'>σ al pie = M/(L·t²/6): con el empuje M = F<sub>t</sub>·e<sub>c</sub>; con el retroceso M = F<sub>t</sub>·h<sub>b</sub> (gobierna, S11).</p></div></div>
 {eqb('Estática · ISO 5049-1 §5.3 (S11)', r'\[\sigma=\frac{F_t\,\max(e_c,h_b)}{L\,t^2/6}\le 235\ \text{MPa}\]', f'{S11["eq"]} · uso {fmt(S11["U"])} · FS = {fmt(S11["FS"])}')}
 {eqb('Fatiga · ISO 5049-1 §7, t.18 caso 452 (K4), t.21 clase C (F6)', r'\[\sigma=\frac{F_{t,I}/1{,}5\cdot e}{L\,t^2/6};\quad \kappa=\frac{\sigma_{min}}{\sigma_{max}}\ \Rightarrow\ \sigma_D\ (\text{t.21})\]', f'{F6["eq"]} · uso {fmt(F6["U"])}. {F6["nota"]}')}
 
 <h3>4.3 · Asiento</h3>
-<div class="grid2"><div>{dcl_asiento(12.7, 31.35, 'los 22, ½″')}</div><div>
+<div class="grid2"><div><img src="dcl-asiento.svg" alt="DCL del asiento" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('Flexión local de la pata horizontal (S9f)', r'\[\sigma=\frac{6\,q\,e_v}{t^2}\]', f'{S9f["eq"]} · uso {fmt(S9f["U"])}')}
 {eqb('Faja entre las paredes del poste (S9e)', r'\[\sigma=\frac{6\,q\,a\,b}{L_s\,t^2},\quad L_s=73{,}65\]', f'{S9e["eq"]} · uso {fmt(S9e["U"])}')}
 {eqb('Von Mises con la misma combinación (S9g)', r'\[\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\le R_{p0,2}\]', f'{S9g["eq"]} · uso {fmt(S9g["U"])}')}
 </div></div>
 
 <h3>4.4 · Filete asiento–poste del fijo (W6, el que gobierna)</h3>
-<div class="grid2"><div>{dcl_w6()}</div><div>
+<div class="grid2"><div><img src="dcl-w6.svg" alt="Filete asiento–poste del fijo en planta" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('ISO 5049-1 §6.1, t.10 (S10)', r'\[\sigma_w=\frac{-N}{L_w}+\frac{(|M_y|+|M_z|)\,c}{I_w}\Big/a,\qquad \sigma_{cp}=\sqrt{\sigma_w^2+2\tau_w^2}\le 169\ \text{MPa}\]', f'{S10["eq"]} · uso {fmt(S10["U"])} ({S10["nota"]})')}
 <p class="small">Cota: filete contado solo en las caras planas y |M<sub>y</sub>| + |M<sub>z</sub>| sumados en la misma esquina. Con el filete 6 en todo el perímetro (D-69), S10P = {fmt(peor('S10P')['U'])}.</p></div></div>
 
 <h3>4.5 · Bulones</h3>
-<div class="grid2"><div>{dcl_bulones()}</div><div>
+<div class="grid2"><div><img src="dcl-bulones.svg" alt="Bulones del fijo" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('Fijo: 2 M20 10.9 pretensados · ISO 5049-1 §6.3.1–6.3.2 (S15)', r'\[R=\sqrt{\left(\frac{V_y}{2}\right)^2+\left(\frac{M_z}{120}\right)^2}\le T_a=\frac{(F-N_a)\,\mu\,n}{\nu_T}\]', f'{S15["eq"]} · uso {fmt(S15["U"])}')}
 {eqb('Deslizante: 1 M20 en colisa (S13b)', r'\[\tau=\frac{F_{up}}{A_s},\qquad \sigma_L=\frac{F_{up}}{d\,t_{min}},\ t_{min}=7\ (\text{alma UPN})\]', f'{S13["eq"]} · uso {fmt(S13["U"])}')}
 {eqb('Deslizante: tracción por el retroceso (S13t)', r'\[\sigma_z=\frac{F_t}{A_s}\]', f'{S13t["eq"]} · uso {fmt(S13t["U"])}')}

@@ -64,8 +64,9 @@ def fig_relev():
 # ---------------------------------------------------------------- 3. sensibilidad de F6 del deslizante
 def fig_sens():
     f = FAT['F6bC']; hi, lo = f['hi'], f['lo']
+    T0 = 12.7                                     # FAT['F6bC'] sale de calc.py con la chapa adoptada (½″, D-75): se escala desde ahí
     def U(L=200, t=6.35, hb=50.0):
-        esc = (200/L)*(6.35/t)**2
+        esc = (200/L)*(T0/t)**2
         h_, l_ = hi*esc*hb/50, lo*esc            # el lado que gobierna es el del bulón (σ_hi con brazo h_b)
         a, b = (h_, l_) if abs(h_) >= abs(l_) else (l_, h_)
         kk = b/a
@@ -77,7 +78,7 @@ def fig_sens():
     ax.plot(Ls, [U(L, t=12.7) for L in Ls], color=AZ, lw=1.8, ls='-.', label='½″, bulón a 50')
     ax.axhline(1, color=GR, ls=':', lw=1); ax.text(122, 1.03, 'uso = 1', color=GR, fontsize=7.5)
     ax.axvline(200, color=GR, ls=':', lw=0.9); ax.text(202, 2.3, 'STEP 10/12', color=GR, fontsize=7.5)
-    ax.plot(200, U(200), 'o', mfc='none', mec=RO, ms=7)
+    ax.plot(200, U(200), 'o', mfc='none', mec=RO, ms=7); ax.plot(200, U(200, t=12.7), 'o', mfc='none', mec=AZ, ms=7)
     ax.set_xlabel('Largo de la chapa vertical L (mm)'); ax.set_ylabel('Uso a fatiga F6 (ISO)')
     ax.set_ylim(0, 2.6); ax.set_title('Chapa vertical del deslizante: sensibilidad de la fatiga'); grilla(ax)
     ax.legend(loc='upper right')

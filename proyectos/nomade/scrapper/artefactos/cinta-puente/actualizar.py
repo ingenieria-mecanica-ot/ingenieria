@@ -95,7 +95,7 @@ planos = planos.replace(
     re.search(r'<p class="small">Vista de frente y de canto de cada placa.*?</p>', planos, re.S).group(0),
     '<p class="small">Vista de frente y de canto de cada placa, cotas desde bordes, agujeros y colisa acotados, material, origen y cantidad '
     'por puente: P1 asiento 94×200×½″ (22), P2 chapa vertical del deslizante 80×200×½″ con colisa 22×50 (20), P4 chapa vertical del fijo '
-    '80×200×½″ con 2 Ø22 a ±60 (2), P5 calce 20×180×6,35 (22), P6 cartela 65×65×6,35 (44), P7 cubrejunta 50×150×6,35 (44), P8 '
+    '80×200×½″ con 2 Ø22 a ±60 (2), P5 calce 20×180×6,35 (22), P6 cartela G10 65×65×6,35 con despunte 10 y chaflán 32,5 (44), P7 cubrejunta 50×150×6,35 (44), P8 '
     'arandela-placa 80×40×8 (20). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
 planos = planos.replace('<h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>', '<h2>Planos de detalle y de piezas (para el CAD)</h2>')
 
@@ -114,7 +114,7 @@ viewer = re.sub(r'<p class="small" style="margin-top:6px">Sección del puente.*?
                 '<p class="small" style="margin-top:6px">Sección del puente en un poste, con las dos líneas de la cinta. Puente: STEP 10.03. '
                 'Cinta: STEP FLB Rev. L, subida 27 mm para que la UPN apoye a 210 sobre el TS como en el diseño final (D-73). '
                 'Piezas de la unión armadas con las medidas de los STEP UCP del 10/12 (20:59) y D-75/D-76: poste 80×80×6,35 de 190,95, '
-                'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas 65×65 y cubrejuntas 50×150 de 6,35, '
+                'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas G10 de 65×65 con despunte 10 y chaflán 32,5 y cubrejuntas 50×150 de 6,35, '
                 'arandela-placa 80×40×8 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
 
 # ------------------------------------------------------------------ malla: sin las piezas viejas; cinta subida 27 mm
@@ -142,7 +142,7 @@ function caja(sg,x0,x1,y0,y1,z0,z1,mat,lst){[1,-1].forEach(s=>{const g=new THREE
  m.position.set(s*(XP-(x0+x1)/2),Y0+(y0+y1)/2,(z0+z1)/2);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));scene.add(m);piezas[lst].push(m);});}
 function cil(x0,x1,y,z,r,lst){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,24);const m=new THREE.Mesh(g,mB);m.rotation.z=Math.PI/2;
  m.position.set(s*(XP-(x0+x1)/2),Y0+y,z);scene.add(m);piezas[lst].push(m);});}
-function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(65,0);sh.lineTo(0,65);sh.lineTo(0,0);
+function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(10,0);sh.lineTo(65,0);sh.lineTo(65,32.5);sh.lineTo(32.5,65);sh.lineTo(0,65);sh.lineTo(0,10);sh.lineTo(10,0);
  const g=new THREE.ExtrudeGeometry(sh,{depth:TP,bevelEnabled:false});const m=new THREE.Mesh(g,mN);
  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));
  const xd=sx*40; m.scale.set(-s*sx,1,1); m.position.set(s*(XP-xd),Y0,-TP/2); scene.add(m); piezas.comun.push(m);});}
@@ -161,7 +161,7 @@ const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa ve
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
-lab('cartela 65×65',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
+lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
 lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
 let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');
  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}

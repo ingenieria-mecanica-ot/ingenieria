@@ -10,7 +10,7 @@ Qué cambia respecto de la Rev. 3 (rev-3/calc.py, de donde salen las fórmulas):
     poste; en V2 no hay saliente). ts_global_v2.py -> ts_global_v2.json (bloque 9 de la TS bajo los postes).
   - Geometría: STEP "UCP - Fijo" / "UCP - Movil" del 9 dic (medidos en esta sesión):
       poste 80×80×6,35 de 197,3 sobre la cara del TS; asiento 100 × 200 × 12,7 (cara superior a 210 sobre el TS);
-      chapa vertical 80 × 200 × 12,7 (agujeros Ø22 / colisas a 40 sobre el asiento); cartelas (G10) triángulo 65 × 65 × 6,35;
+      chapa vertical 80 × 200 × 12,7 (agujeros Ø22 / colisas a 40 sobre el asiento); cartelas (G10) 65 × 65 × 6,35 con despunte 10 y chaflán 32,5 (STEP): filetes de 55;
       cubrejuntas (Refuerzo UC) 50 × 150 × 6,35 (60 sobre la cara lateral del TS, 90 sobre el poste).
   - Opciones para el asiento y la chapa vertical: A = ½″ (CAD de hoy); B = 6,35 cortadas del tubo 120×120×6,35.
     En B el asiento pasa a 81 de ancho (de −40 a +41 del eje del poste: deja 3,8 para el filete 3 exterior de la chapa vertical): la cara plana garantizada del tubo es 120 − 2·3t = 81,9 (IRAM-IAS U 500-2592:2005
@@ -106,20 +106,20 @@ for id_, nm, g in (('S1', 'fijo', 'fijo'), ('S2', 'deslizante', 'desl')):
         f'N = {v[0]/1e3:.2f} kN; My = {v[4]/1e6:.3f}; Mz = {v[5]/1e6:.3f} kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = {s:.1f} MPa ≤ 235',
         s/s_lim, f'RISA {_RUN} ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
 
-Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 40**3)/3      # frentes + 2 cartelas de 65 sobre el TS (de 40 a 105 del eje)
-Aw = 2*a6*fl + 2*(2*a5)*65
+Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 50**3)/3      # frentes + 2 cartelas G10: filete de 55 sobre el TS (de 50 a 105 del eje; despunte 10)
+Aw = 2*a6*fl + 2*(2*a5)*55
 def _s3(v):
     N, Mt = abs(v[0]), abs(v[4])
-    sw = N/Aw + Mt*105/Iw; tw = abs(v[2])/(2*2*a5*65)
+    sw = N/Aw + Mt*105/Iw; tw = abs(v[2])/(2*2*a5*55)
     swf = N/Aw + Mt*40/Iw; twH = abs(v[1])/(2*a6*fl)
     return max(m.sqrt(sw**2 + 2*tw**2), m.sqrt(swf**2 + 2*twH**2)), sw, tw, swf, twH
 swcp, v3, w3 = gov('fijo', '12', lambda v: _s3(v)[0])
 fr3 = max(m.hypot(*_s3(v3)[1:3]), m.hypot(*_s3(v3)[3:5]))
-add('S3', 'Soldaduras', 'Grupo de filetes poste–TS (frentes + cartelas 65), fijo', 'ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5',
+add('S3', 'Soldaduras', 'Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo', 'ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5',
     f'I_w = {Iw/1e6:.2f}e6 mm⁴; A_w = {Aw:.0f} mm²; σ_wcp = {swcp:.1f} MPa ≤ {w_lim:.1f}', swcp/w_lim,
-    f'RISA {_RUN} ({donde(w3)}). Cartelas G10 de 65 sobre el TS, filete 5 doble; frentes filete 6.', lc=w3[3],
+    f'RISA {_RUN} ({donde(w3)}). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6.', lc=w3[3],
     Uc=fr3/(phi_w*0.6*FEXX))
-Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*65/Iw)*(2*a5*65))
+Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*77.5/Iw)*(2*a5*55))   # tensión en el centro del filete (77,5) × su área
 
 for id_, nm, g in (('S4', 'fijo', 'fijo'), ('S4b', 'deslizante', 'desl')):
     F, v, w = gov(g, '12', lambda v: abs(v[5])/bp)
@@ -150,11 +150,11 @@ def _f_ts(w):
     return -(-mx[0]*1e3/1870.71 - (My + Mz)/(1.704e6/40)), barra
 f_ts, _barra6 = _f_ts(wFc)
 kp = min(1.0, 1 - 0.3*(f_ts/fy) - 0.3*(f_ts/fy)**2)
-Bc, tc, Nc = bp/10, tp/10, 65/10
+Bc, tc, Nc = bp/10, tp/10, 55/10
 Rn6 = fy*tc**2/(1 - tc/Bc)*(2*Nc/Bc + 4*m.sqrt(1 - tc/Bc))*kp/10
 add('S6', 'TS 80×80×6,35', 'Cara del TS bajo la cartela', 'CIRSOC 302-2005 §8.2 (b), ec. 8.2.2',
     f'k_p = {kp:.3f}; R_n = {Rn6:.1f} kN; F_c = {Fc/1e3:.1f} kN ≤ φR_n = {0.95*Rn6:.1f}', Fc/1e3/Rn6,
-    f'RISA ({donde(wFc)}). N = 65 (cartela G10). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.', lc=wFc[3],
+    f'RISA ({donde(wFc)}). N = 55 (apoyo de la cartela G10 sobre el TS, sin el despunte). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.', lc=wFc[3],
     Uc=Fc/1e3/(0.95*Rn6))
 Rc, Nb, hc = 2*tp/10, tp/10, (bp - 4*tp)/10
 Rn73 = 2*(5*Rc + Nb)*fy*tc/10; Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)
@@ -164,15 +164,15 @@ add('S7', 'TS 80×80×6,35', 'Paredes laterales del TS bajo el frente comprimido
     f'RISA {_RUN} ({donde(w7)}). Uso sin φ; con φ (0,95 fluencia, 0,70 pandeo) en la otra columna.', lc=w7[3],
     Uc=max(Cf/1e3/(0.95*Rn73), Cf/1e3/(0.70*Rn74)))
 
-b_c = 65*65/m.hypot(65, 65)
+b_c = (72.5 + 105 - 2*40)/m.sqrt(2)      # del rincón (40, 40) al chaflán x + y = 177,5 (STEP): 68,9
 s_vki = 0.425*m.pi**2*E/(12*(1 - 0.3**2))*(tp/b_c)**2
 s_vk = min(s_vki, 192.0)          # t.8 Fe 360 arranca en 192: por encima se toma 192 (cota)
 s_c = Fc/(tp*b_c)
-add('S8', 'Cartelas G10 6,35 (tubo 120×120)', 'Pandeo de la cartela 65×65 (borde libre)', 'ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8',
+add('S8', 'Cartelas G10 6,35 (tubo 120×120)', 'Pandeo de la cartela G10 (borde libre: el chaflán)', 'ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8',
     f'b = {b_c:.1f}; σ_vki = {s_vki:.0f} MPa; σ_vk ≥ {s_vk:.0f} (t.8); σ = F_c/(t b) = {s_c:.1f}', s_c/s_vk,
     'k = 0,425 (un borde libre). σ_vk tomado como 192 (inicio de la t.8) aunque σ_vki es mayor: cota.', lc=wFc[3])
-tcw = Fc/(2*a5*65)
-add('S8b', 'Soldaduras', 'Filete cartela–poste (5 doble, 65)', 'ISO 5049-1 §6.1, t.10', f'τ_w = F_c/(2 a5 65) = {tcw:.1f} ≤ {w_lim:.1f}',
+tcw = Fc/(2*a5*55)
+add('S8b', 'Soldaduras', 'Filete cartela–poste (5 doble, 55)', 'ISO 5049-1 §6.1, t.10', f'τ_w = F_c/(2 a5 55) = {tcw:.1f} ≤ {w_lim:.1f}',
     tcw/w_lim, '', lc=wFc[3], Uc=tcw/(phi_w*0.6*FEXX))
 
 Iw2, Lw2 = 2*fl*40**2 + 2*fl**3/12, 4*fl
