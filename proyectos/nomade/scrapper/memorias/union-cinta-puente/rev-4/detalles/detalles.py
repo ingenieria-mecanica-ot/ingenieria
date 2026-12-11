@@ -99,6 +99,9 @@ def corte(T, detalle=False):
             o.append(cota((gx0, yt), (xi + u['b'], yt), 0.0001 + 3.2, f"{xi + u['b'] - gx0:g}".replace('.', ',')))
             o.append(cota((gx0, yt), (37.5, yt), 0.0001 + 2.0, f'{37.5 - gx0:g}'.replace('.', ',')))
             o.append(cota((gb, HP), (xa1, HP), -0.0001 - 1.0, f'{xa1-gb:g}'))
+            # cotas desde la cara interior de la chapa vertical (= cara del alma), para el CAD (Fede 11/12: el CAD quedó corrido 3)
+            o.append(cota((xi, yt), (37.5, yt), 0.0001 + 4.4, f'{37.5 - xi:g}'.replace('.', ',') + ' (canto del suplemento)'))
+            o.append(cota((xi, yt), (gb, yt), 0.0001 + 5.6, f'{gb - xi:g}'.replace('.', ',') + ' (eje del bulón)'))
             o.append(cota((xa1, ya), (xa1, ya + hs), -0.6, '19,05 (¾″)', 'right'))
             o.append(cota((xa1, ya + hs), (xa1, yt), -0.6, '12,7 (½″)', 'right'))
             L, R_ = -75, 122
