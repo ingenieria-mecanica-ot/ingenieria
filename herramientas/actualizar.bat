@@ -1,7 +1,6 @@
 @echo off
 rem Actualiza los plugins de Claude Code y el clon del repo ingenieria en esta PC.
-rem Se copia fuera del clon (%LOCALAPPDATA%\ingenieria-actualizar) y lo corre el Programador de tareas:
-rem las sesiones de Claude cambian de rama en C:\ingenieria y el archivo desaparece del clon.
+rem Se corre a mano al cerrar el dia, con los hilos ya cerrados (ver herramientas/instalar-entorno.md).
 rem El git pull va al final: este archivo puede cambiar con el pull.
 set REPO=C:\ingenieria
 set LOG=%LOCALAPPDATA%\ingenieria-actualizar.log
