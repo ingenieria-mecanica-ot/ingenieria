@@ -6,7 +6,8 @@ del poste; z a lo largo de la cinta):
   asiento ½″ ampliado 142×200 (x = −47 … +95).
   UPN 140: alma de −24,5 a −17,5; ala inferior de −24,5 a +35,5, apoyada en el calce (6,35) sobre el asiento.
   suplemento ¾″ (19,05) de una pieza, x = 37,5 … 95, 80 a lo largo; grapa ½″ x = 20 … 95, 80 a lo largo; pasa 15,5 sobre el ala
-  con luz real 3,9 sobre la cara inclinada (8 %) del ala (2,7 si el ala fuera recta de 10). Las tres piezas son láser y la grapa y el suplemento NO se sueldan: los aprieta el bulón.
+  con luz real 3,9 sobre la cara inclinada (8 %) del ala (2,7 si el ala fuera recta de 10). Las tres piezas son láser. La grapa (64 de ancho)
+  va SOLDADA al suplemento (80) con 2 filetes de 8 laterales (Fede 11/12 13:03): una sola pieza guiada por la punta del ala.
   bulón: 1 M20 HV 10.9 pretensado en x = 68 (27 al borde exterior), vertical: grapa + suplemento + asiento.
 Cargas: RISA V19_V2 y V19_Roz, interfaz cinta–poste de los 20 deslizantes, CADA verificación con la combinación que la gobierna
 (levantamiento y retroceso de la MISMA corrida, poste y LC).
@@ -37,7 +38,7 @@ for roz, run in ((False, 'V2'), (True, 'V19_Roz')):
 s_lim = 235.0
 T, T6 = 12.7, 6.35
 TG, TS = 12.7, 19.05
-XG0, XS0, XE, XB, B = 20.0, 37.5, 95.0, 68.0, 80.0     # revisión indep. 11/12: asiento 142 (aprobado), bulón a 68: 27 al borde, 4,5 de luz arandela–filete W6
+XG0, XS0, XE, XB, B, BG = 20.0, 37.5, 95.0, 68.0, 80.0, 64.0     # BG: grapa más angosta (8 por lado) para el rincón de los filetes grapa–suplemento (Fede 11/12 13:03). revisión indep. 11/12: asiento 142 (aprobado), bulón a 68: 27 al borde, 4,5 de luz arandela–filete W6
 W_AS = XE + 47.0
 F_p = 0.7*900*245                                      # ISO §6.3.1: σ = 0,7·Rp0,2 sobre A_s (t.14: 155 kN)
 MU, MU_C = 0.30, 0.25                                  # ISO t.12 (preparación simple, Fe 360) · rozamiento cinta–poste D-70 (ISO §3.2.5)
@@ -62,13 +63,13 @@ wU = max(COMB, key=lambda c: c[4]); Fup = wU[4]
 wT = max(COMB, key=lambda c: c[5]); Ft = wT[5]
 
 # G1 nariz de la grapa (voladizo desde el borde del suplemento; carga en la punta: cota)
-a1 = XS0 - XG0; s1 = Fup*a1/(B*TG**2/6)
+a1 = XS0 - XG0; s1 = Fup*a1/(BG*TG**2/6)
 add('G1', 'Grapa ½″: flexión de la nariz por el levantamiento', 'ISO 5049-1 §5.3',
-    f'σ = F_up·{fx(a1)}/({B:g}·12,7²/6) = {fx(s1)} MPa ≤ 235', s1/s_lim, 'Carga en la punta de la nariz (cota).', wU)
+    f'σ = F_up·{fx(a1)}/({BG:g}·12,7²/6) = {fx(s1)} MPa ≤ 235', s1/s_lim, 'Carga en la punta de la nariz (cota).', wU)
 # G1b grapa en la sección del agujero (palanca: nariz en XG0, bulón en XB, apoyo en XE)
-M1b = Fup*(XB - XG0); s1b = M1b/((B - 22)*TG**2/6)
+M1b = Fup*(XB - XG0); s1b = M1b/((BG - 22)*TG**2/6)
 add('G1b', 'Grapa ½″: flexión en la sección del agujero (palanca)', 'ISO 5049-1 §5.3',
-    f'M = F_up·({XB:g} − {XG0:g}) = {fx(M1b/1e6, 3)} kN·m; σ = M/(({B:g} − 22)·12,7²/6) = {fx(s1b)} MPa ≤ 235', s1b/s_lim, 'Sección neta descontando el agujero Ø22; ancho entero (80 < 37 + 2·48).', wU)
+    f'M = F_up·({XB:g} − {XG0:g}) = {fx(M1b/1e6, 3)} kN·m; σ = M/(({BG:g} − 22)·12,7²/6) = {fx(s1b)} MPa ≤ 235', s1b/s_lim, 'Sección neta descontando el agujero Ø22; ancho entero de la grapa (64). Los filetes laterales no se cuentan (lado seguro).', wU)
 # G2 bulón: tracción adicional por palanca, ×ν ÷ ν contra N_a (como S15)
 def u2(c): N = c[4]*(XE - XG0)/(XE - XB); return (N/nu[c[3]])/Na(c[3]), N
 w2 = max(COMB, key=lambda c: u2(c)[0]); U2, N2 = u2(w2)
@@ -83,7 +84,7 @@ def u3(c):
     Tq = (ft*EZ + MU_C*(ft*(XB - XS0) + up*(XB - XG0)))/nu[cs]
     return V/Ta(cs) + Tq/(Ta(cs)*RM), V, Tq
 w3 = max(COMB, key=lambda c: u3(c)[0]); U3, V3, Tq3 = u3(w3)
-add('G3', 'Suplemento ¾″ sin soldar: retroceso, roce a lo largo y giro (rozamiento)', 'ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13 · mecánica: anillo de presión uniforme',
+add('G3', 'Grapa + suplemento soldados: retroceso, roce a lo largo y giro (rozamiento suplemento–asiento)', 'ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13 · mecánica: anillo de presión uniforme',
     f'V = √((F_t + 0,08·F_up)² + (0,25·(F_t + F_up))²)/ν = {fx(V3/1e3, 2)} kN; T = [F_t·{EZ:g} + 0,25·(F_t·{XB-XS0:g} + F_up·{XB-XG0:g})]/ν = {fx(Tq3/1e3, 3)} kN·m; '
     f'T_a = (F − N_a)·μ/ν_T = {fx(Ta(w3[3])/1e3)} kN; r_m = {fx(RM)}; V/T_a + T/(T_a·r_m) = {fx(U3, 3)}', U3,
     'Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12). Cotas: F_t en un extremo del largo (con el ala recta entra centrada), rozamiento contado solo bajo la arandela, componente 0,08·F_up de la cara inclinada del ala (pendiente 8 %, IRAM-IAS U 500-509-2) sumada al retroceso, roce de la cinta μ 0,25 (D-70) contra el canto y la nariz.', w3)
@@ -92,9 +93,35 @@ s9 = Ft/(H9*B)
 add('G9', 'Contacto punta del ala de la UPN – canto del suplemento', 'ISO 5049-1 §5.3',
     f'σ = F_t/({fx(H9)}·{B:g}) = {fx(s9)} MPa ≤ 235', s9/s_lim, 'Punta del ala: t1 = 7,6 (IRAM-IAS U 500-509-2) menos el redondeo r2 = 5: quedan 2,6 de cara plana contra el canto de 19,05 (cota).', wT)
 # G11 ala inferior de la UPN: voladizo desde el alma hasta la nariz de la grapa (material de la cinta: S-U27)
-a11 = XG0 - (-17.5); t11 = t_ala(-17.5); s11 = Fup*a11/(B*t11**2/6)
+a11 = XG0 - (-17.5); t11 = t_ala(-17.5); s11 = Fup*a11/(BG*t11**2/6)
 add('G11', 'Ala inferior de la UPN 140 (cinta): flexión local por la nariz', 'ISO 5049-1 §5.3',
-    f'σ = F_up·{fx(a11)}/({B:g}·{fx(t11)}²/6) = {fx(s11)} MPa ≤ 235', s11/s_lim, 'Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 80 (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: SUPUESTO S-U27.', wU)
+    f'σ = F_up·{fx(a11)}/({BG:g}·{fx(t11)}²/6) = {fx(s11)} MPa ≤ 235', s11/s_lim, 'Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 64 de la nariz (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: SUPUESTO S-U27.', wU)
+# G12 filetes grapa–suplemento (Fede 11/12 13:03: se sueldan; una sola pieza guiada por la punta del ala)
+# Dos filetes longitudinales en z = ±BG/2, de XS0 a XE, en el rincón que deja la grapa de 64 sobre el suplemento de 80.
+# CIRSOC 301-2018 t.J.2.4 (leída 11/12): parte más gruesa ¾″ = 19,05 > 19 → lado mínimo 8, una pasada; J.2.2(b): máx. 12,7 − 2.
+# Toman, como cota, todo lo que la grapa recibe en el plano (el rozamiento grapa–suplemento no se cuenta):
+#   F_x = 0,08·F_up (cara inclinada del ala) y F_z = 0,25·F_up (roce de la cinta en la nariz, D-70), ambas en la nariz (x = XG0, z = 0).
+WL, LW = 8.0, XE - XS0; AW = 0.707*WL; LE = LW - 2*WL          # largo efectivo descontando un lado en cada extremo (cota)
+XC = (XS0 + XE)/2; ZW = BG/2
+IPW = 2*AW*(LE*ZW**2 + LE**3/12)                              # momento polar de los dos cordones (garganta)
+def tw12(c):
+    up = c[4]; fx_, fz_ = PEND*up, MU_C*up; Tw = fz_*(XC - XG0)
+    tx = fx_/(2*AW*LE) + Tw*ZW/IPW; tz = fz_/(2*AW*LE) + Tw*(LE/2)/IPW
+    return m.hypot(tx, tz)
+TAU_A = {'I': 113.0, 'II': 127.0, 'III': 141.0}                # ISO 5049-1 t.10, corte, todos los tipos de soldadura, Fe 360 (leída 11/12)
+w12 = max(COMB, key=lambda c: tw12(c)/nu[c[3]]/TAU_A[c[3]]); t12 = tw12(w12); U12 = t12/nu[w12[3]]/TAU_A[w12[3]]
+add('G12', 'Filetes grapa–suplemento (2 × 8, longitudinales): corte', 'ISO 5049-1 §6.1, t.10 · CIRSOC 301-2018 t.J.2.4, J.2.2(b)',
+    f'F_x = 0,08·F_up, F_z = 0,25·F_up en la nariz; T = F_z·{fx(XC - XG0, 2)}; a = 0,707·8 = {fx(AW, 2)}; l_ef = {fx(LW)} − 2·8 = {fx(LE)}; '
+    f'I_p = {fx(IPW/1e3)}·10³ mm⁴; τ_w = {fx(t12, 2)} MPa ×ν; τ_w/ν = {fx(t12/nu[w12[3]], 2)} ≤ τ_a = {TAU_A[w12[3]]:g} (caso {w12[3]})', U12,
+    'Método elástico del grupo de cordones (centro en el medio del largo). Lado 8 = mínimo de t.J.2.4 para ¾″ (una pasada). El rozamiento grapa–suplemento bajo la arandela no se cuenta (lado seguro).', w12)
+c12 = t12/(0.60*0.6*480)                                       # control CIRSOC J.2.5: φ 0,60, F_nw = 0,6·F_EXX, F_EXX 480 (S-U09)
+add('G12c', 'Filetes grapa–suplemento: control CIRSOC 301 (φ·F_nw)', 'CIRSOC 301-2018 t.J.2.5',
+    f'τ_w = {fx(t12, 2)} MPa ×ν ≤ φ·0,6·F_EXX = 0,60·0,6·480 = {fx(0.6*0.6*480)} MPa', c12, 'Control, no rige. F_EXX = 480: SUPUESTO S-U09.', w12)
+w12f = max((c for c in COMB if c[0].startswith('V2') and c[3] == 'I'), key=lambda c: tw12(c))
+t12f = tw12(w12f)/1.5
+add('G12f', 'Fatiga: filetes grapa–suplemento, corte (clase C)', 'ISO 5049-1 §7, t.24 (soldaduras, clase C)',
+    f'τ_w,máx = {fx(t12f, 2)} MPa (caso I ÷ 1,5); κ tomado −1 (cota) ≤ τ_D = 56', t12f/56.0,
+    'Todos los deslizantes, caso I de V2. Mismo τ_D que F3 de la memoria (t.24, clase C, κ = −1).', w12f)
 # G4 asiento ampliado: voladizo desde la cara del poste hasta el bulón
 M4 = N2*(XB - 40.0); s4 = M4/(200*T**2/6)
 add('G4', f'Asiento ½″ ampliado ({W_AS:g}): voladizo cara del poste – bulón', 'ISO 5049-1 §5.3',
@@ -110,15 +137,21 @@ sm8 = w8[5]/1.5*43.175/W7; sD8 = float(_np.interp(0.0, CV['kappa'], CV['C_t_K4']
 add('G8', 'Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje', 'ISO 5049-1 §7, t.18 (452, K4), t.21',
     f'σ_max = F_t,I/1,5·43,2/W = {fx(sm8)} MPa; σ_min = 0 (sin retroceso); κ = 0; σ_D = {fx(sD8)}', sm8/sD8,
     'Todos los deslizantes, caso I de V2, el mayor |F_t| tomado como empuje (cualquier sentido). En la opción A, con el retroceso por el bulón, F6 daba 0,25.', w8)
+# G12b fatiga del metal base de la grapa en el extremo de los filetes (x = XS0): flexión de la nariz, K4 (el más severo: cota)
+w12b = max((c for c in COMB if c[0].startswith('V2') and c[3] == 'I'), key=lambda c: c[4])
+s12b = w12b[4]/1.5*(XS0 - XG0)/(BG*TG**2/6); sD12b = float(_np.interp(0.0, CV['kappa'], CV['C_t_K4']))
+add('G12b', 'Fatiga: grapa en el extremo de los filetes (flexión de la nariz)', 'ISO 5049-1 §7, t.18 (K4, cota), t.21',
+    f'σ_max = F_up,I/1,5·{fx(XS0 - XG0)}/({BG:g}·12,7²/6) = {fx(s12b)} MPa; σ_min = 0; κ = 0; σ_D = {fx(sD12b)}', s12b/sD12b,
+    'Todos los deslizantes, caso I de V2. Se toma K4 (grupo de entalla más severo de t.18) en lugar de clasificar el extremo del filete longitudinal: cota.', w12b)
 # G6 bordes del agujero (D-84: corte láser, t.J.3.4: 26)
-e6 = min(XE - XB, XB - XS0)
+e6 = min(XE - XB, XB - XS0, BG/2)
 add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)',
-    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5) = {fx(e6)} ≥ 26', 26/e6)
+    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5, {BG:g}/2) = {fx(e6)} ≥ 26', 26/e6)
 # Largo del bulón (medidas HV de fasten.it: k 13, m 16, arandela 4, rosca b 33; S-U26)
 lmin = grip + 16 + 2*2.5
 L_B = 75
-masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*B*TG + (XE - XS0)*B*TS)
-geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-47, XE), ancho_asiento=W_AS, largo=B, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
+masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*BG*TG + (XE - XS0)*B*TS)
+geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-47, XE), ancho_asiento=W_AS, largo=B, ancho_grapa=BG, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            phi=PHI, rosca_en_apriete=round(grip - (L_B - 33), 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB)), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
@@ -138,8 +171,9 @@ def base(o, dx, ancho):
     o.append(f'\\draw[chapa corte inv] {P(X(XI-T),T)} rectangle {P(X(XI),T+80)};')
     o.append(f'\\draw[chapa corte fina] {P(X(-9.5),T)} rectangle {P(X(10.5),T+T6)};')
     yb = T + T6
-    o.append(f'\\draw[sg/oculta] {P(X(XI),yb)}--{P(X(XI+60),yb)}--{P(X(XI+60),yb+10)}--{P(X(XI+7),yb+10)}--{P(X(XI+7),yb+130)}'
-             f'--{P(X(XI+60),yb+130)}--{P(X(XI+60),yb+140)}--{P(X(XI),yb+140)}--cycle;')
+    ti = t_ala(XI + 7)                                                    # UPN 140 con la pendiente 8 % de la cara interior de las alas
+    o.append(f'\\draw[sg/oculta] {P(X(XI),yb)}--{P(X(XI+60),yb)}--{P(X(XI+60),yb+T1)}--{P(X(XI+7),yb+ti)}--{P(X(XI+7),yb+140-ti)}'
+             f'--{P(X(XI+60),yb+140-T1)}--{P(X(XI+60),yb+140)}--{P(X(XI),yb+140)}--cycle;')
     return X
 o = []
 X = base(o, 0, 47)                                                       # HOY
@@ -159,14 +193,15 @@ for xx in ():
     o.append(f'\\draw[soldadura] {P(X(xx),T)}--{P(X(xx+(5 if xx == XS0 else -5)),T)}--{P(X(xx),T+5)}--cycle;' if xx == XS0 else
              f'\\draw[soldadura] {P(X(xx),T)}--{P(X(xx+5),T)}--{P(X(xx),T+5)}--cycle;')
 o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(25),175)} {{PROPUESTA: grapa abulonada}};')
-o.append(ref((X(60) - 230 + 230, yt - 4), (X(150), yt + 40), f'grapa ½″ láser ({B:g} a lo largo)', 'west'))
-o.append(ref((X(85), T + 10), (X(150), T + 15), 'suplemento ¾″ láser, sin soldar', 'west'))
+o.append(ref((X(60) - 230 + 230, yt - 4), (X(150), yt + 40), f'grapa ½″ láser ({BG:g} a lo largo), soldada al suplemento', 'west'))
+o.append(ref((X(85), T + 10), (X(150), T + 15), f'suplemento ¾″ láser ({B:g}): 2 filetes 8 laterales con la grapa', 'west'))
 o.append(ref((X(XB + 10), -8), (X(150), -20), 'M20 HV 10.9 pretensado, mismo juego que los fijos', 'west'))
 o.append(flecha((X(5), T + T6 + 11), (X(5), T + T6 + 30), '', 'north')); o.append(f'\\node[rotulo,anchor=south,text=sgFuerza] at {P(X(5),T+T6+31)} {{$F_{{up}}$}};')
 o.append(flecha((X(-10), T + T6 + 5), (X(35), T + T6 + 5), '$F_t$ (retroceso)', 'east'))
 o.append(cota((X(-47), 0), (X(XE), 0), -2.6, f'{W_AS:g}'))
 o.append(cota((X(XB), yt), (X(XE), yt), 1.1, f'{XE - XB:g}'))
 o.append(cota((X(XG0), yt), (X(XS0), yt), 1.1, '17,5'))
+o.append(ref((X(XG0 + 4), T + T6 + t_ala(XG0 + 4) + 1), (X(-60), yt + 30), f'luz {fx(LUZ)} sobre el ala inclinada (8 \\%)', 'east'))
 DOC = (r"""\documentclass[tikz,border=3mm]{standalone}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,newunicodechar}
 \newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{½}{\ensuremath{\tfrac12}}
@@ -197,12 +232,12 @@ spec2 = importlib.util.spec_from_file_location('piezas', H.parent / 'rev-4' / 'd
 pz = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(pz)
 PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=200, A=W_AS, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            agujeros=[(100, 47 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a ' + f'{XB:g} del eje del poste y a {XE - XB:g} del borde exterior.'),
-      dict(cod='P9', nombre='Grapa (opción B)', L=B, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-           agujeros=[(B/2, XB - XG0, 22)], nota='Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.'),
+      dict(cod='P9', nombre='Grapa (opción B)', L=BG, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
+           agujeros=[(BG/2, XB - XG0, 22)], nota='Ancho 64 (8 por lado menos que el suplemento, para el rincón de los filetes). Pasa 15,5 sobre el ala inferior de la UPN con 3,9 de luz (ala inclinada 8 \\%). Va SOLDADA al suplemento P10: 2 filetes de 8 laterales, de 57,5.'),
       dict(cod='P2B', nombre='Chapa vertical del deslizante (opción B)', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            nota='Lisa, sin agujeros ni colisa: solo toma el empuje del alma por contacto. Cara interior contra el alma de la UPN.'),
       dict(cod='P10', nombre='Suplemento (opción B)', L=B, A=XE - XS0, t=19.05, mat='F-24, chapa ¾″', origen='chapa láser', cant='20',
-           agujeros=[(B/2, XB - XS0, 22)], nota='Una pieza, SIN SOLDAR: la aprieta el bulón HV contra el asiento; caras sin pintura ($\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.')]
+           agujeros=[(B/2, XB - XS0, 22)], nota='Una pieza, SOLDADA a la grapa P9 (2 filetes de 8 laterales) antes del montaje; el conjunto entra de costado y lo aprieta el bulón HV contra el asiento. Cara inferior sin pintura ($\\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.')]
 _com = {P['cod']: dict(P) for P in pz.PIEZAS}
 for c in ('P5', 'P6', 'P7'): PB.append(_com[c])                 # piezas comunes que lleva cada deslizante B (sin cambios)
 PB.insert(0, PB.pop(0))
