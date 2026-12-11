@@ -107,3 +107,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | F6: bisel en K de la chapa de 6,35 (ISO t.18 caso 352, K3) | Verifica solo con contacto repartido y ancho ≥ 180; con ancho 137 y contacto en el borde da 1,20 |
 | Fijar los 22 apoyos de la cinta (o pretensar el bulón del deslizante) | Corrida V19_V2_Fijo: flecha −4 mm, pero el larguero de la cinta llega a 3,29 y los postes reciben 31 kN / 6,7 kN·m |
 | Asiento del fijo de 100×200 (D-72) | 10 dic: el STEP final y D-75 usan 94×200 en los 22 apoyos |
+| Deslizante con bulón por el alma sin pretensar (D-76, con D-82 4.6, D-85 arandela Ø84 y traba de tuerca) | 11 dic: bulón común en unión con fatiga va contra ISO 5049-1 §6.2.2 y el criterio de CIRSOC 301 J.3.1(b); la traba sumaba piezas y dudas. Reemplazado por la grapa abulonada pretensada (D-87). La "grapa" de esta tabla vuelve con el dato nuevo. |
