@@ -25,3 +25,8 @@ Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuest
 - Fede corrió RUEDA DER – CENTRO IZQUIERDO con el modelo generado (09:33). Controlado: BLC 41 con 20 + 20 cargas, iguales a las generadas. Incorporado a `datos-risa/V19_Roz/` (7 posiciones).
 - Con las 7: S10 0,88 y S15 0,85 (M308, LC 115, RUEDA DER – CENTRO IZQUIERDO), S5 0,28, fatiga 0,68, deslizante 0,25. Todo verifica. Memoria, artefacto y registro al día.
 - El punto 1 de "Qué falta" queda hecho. Sigue abierto desde el punto 2 (S-U21 a confirmar por Fede).
+
+## Actualización 11 dic (artefactos)
+- Artefacto principal VYvm9CEEt2EKNXKhw4MJRD rehecho (versión 1796993668-e400) con `artefactos/cinta-puente/actualizar.py` (entrada fija `index.base.html` = versión 1796992773-c0e2): estado, visor 3D con las piezas de D-75/D-76 armadas con las medidas de los STEP UCP del 10/12 (cinta del STEP FLB subida 27 mm a la cota final, botón «Corte por la unión»), planos, verificaciones generadas de `checks_v5*.json`, rozamiento por posición, registro; lo anterior queda en «Historial».
+- «Cómo se verificó» ALubCxGL4uj77syoXM4bzm (versión 1796993663-2431) reescrito para ½″ y las 7 posiciones: `rev-5/procedimiento/build.py` → `index.html`.
+- Corrección en calc: aplastamiento del bulón contra el alma de la UPN 140 (7), la parte más delgada (antes 12,7 / 6,35). Usos sin cambio (gobierna el corte del bulón).

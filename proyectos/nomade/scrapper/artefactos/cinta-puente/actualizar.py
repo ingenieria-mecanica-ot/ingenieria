@@ -1,0 +1,240 @@
+"""Actualiza el artefacto «Unión cinta–puente» (VYvm9CEEt2EKNXKhw4MJRD) al estado vigente (11/12/2026).
+Uso: python actualizar.py  (lee y reescribe index.html de esta carpeta; deja una copia index.prev.html).
+- Arriba: estado, visor 3D, planos, verificaciones, rozamiento y registro, todo generado de rev-5 (checks_v5*.json).
+- Visor 3D: puente (STEP 10.03) tal cual; cinta (STEP FLB Rev. L) subida a la cota del diseño final (UPN a 210 sobre el TS);
+  las piezas de la unión se arman paramétricas con las medidas de los STEP UCP del 10/12 20:59 y D-75/D-76 (las mismas de
+  rev-4/detalles/detalles.py y piezas.py). Sin agujeros ni colisa (simplificación declarada).
+- Abajo, en «Historial», todo lo anterior sin tocar."""
+import json, re, shutil
+from pathlib import Path
+import openpyxl
+
+H = Path(__file__).resolve().parent
+R5 = H.parents[1] / 'memorias' / 'union-cinta-puente' / 'rev-5'
+SRC = H / 'index.html'
+BASE = H / 'index.base.html'          # versión publicada 1796992773-c0e2 (entrada fija: el script se puede volver a correr)
+if not BASE.exists():
+    shutil.copy(SRC, BASE)
+t = BASE.read_text(encoding='utf-8')
+
+# ------------------------------------------------------------------ datos
+V = json.loads((R5 / 'checks_v5.json').read_text(encoding='utf-8'))
+RZ = json.loads((R5 / 'checks_v5_roz.json').read_text(encoding='utf-8'))
+KV = {c['id']: c for c in V['checks']}; KR = {c['id']: c for c in RZ['checks']}
+def pick(i):                     # misma regla que build.py: la fatiga de V2; lo demás, la corrida que da el mayor uso
+    v, r = KV.get(i), KR.get(i)
+    if r is None or (v is not None and (v['tipo'] == 'fatiga' or v['U'] >= r['U'])):
+        return dict(v, run='V19_V2')
+    return dict(r, run='V19_Roz')
+FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S10P', 'S15',
+        'S9A', 'S9cA', 'S9dA', 'S9eA', 'S9fA', 'S9gA', 'S11A', 'S12A', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5A', 'F6A', 'F10A']
+DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S13b', 'S13t', 'S14', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC',
+        'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']
+fm = lambda v, n=2: f'{v:.{n}f}'.replace('.', ',')
+def pill(u):
+    return f'<span class="pill {"p-ok" if u < 0.9 else ("p-warn" if u <= 1 else "p-bad")}">{fm(u)}</span>'
+esc = lambda s: (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+def donde(c):
+    n = (c['nota'] or '') + ' ' + (c['eq'] or '')
+    m = re.search(r'(M\d+), LC (\d+), corrida ([A-Z][A-Z \-]+?)(?: 35)?(?=[,).]|$)', n)
+    if m:
+        return f'{m.group(1)}, LC {m.group(2)}, {m.group(3).strip()}'
+    m = re.search(r'\b(M\d+)\b(?:, (est\. \d))?', n)
+    return (m.group(1) + (', ' + m.group(2) if m.group(2) else '')) if m else ''
+def tabla(ids):
+    cs = sorted([pick(i) for i in ids if i in KV or i in KR], key=lambda c: -c['U'])
+    rows = ''.join(f"<tr><td class='mono'>{c['id']}</td><td>{esc(c['titulo'])}</td><td class='small'>{esc(c['ref'])}</td>"
+                   f"<td class='n'>{pill(c['U'])}</td><td class='n'>{fm(c['Uc']) if isinstance(c.get('Uc'), (int, float)) else '—'}</td>"
+                   f"<td class='n'>{fm(c['FS']) if isinstance(c.get('FS'), (int, float)) else '—'}</td><td class='small'>{esc(donde(c))} · {c['run']}</td></tr>"
+                   for c in cs)
+    return cs, ('<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Uso ISO (×ν)</th><th>Uso CIRSOC (φ)</th>'
+                f'<th>FS limpio</th><th>Combinación · corrida</th></tr>{rows}</table></div>')
+cF, tF = tabla(FIJO); cD, tD = tabla(DESL)
+uF, uD = cF[0], cD[0]
+fat = max([c for c in cF + cD if c['tipo'] == 'fatiga'], key=lambda c: c['U'])
+
+# rozamiento por posición (planillas de cargas_rozamiento.py)
+POS = [('CENTRADO', 'CENTRADO'), ('DERECHA', 'DERECHA'), ('DERECHA-CENTRO', 'DERECHA-CENTRO'), ('IZQUIERDA', 'IZQUIERDA'),
+       ('IZQUIERDA-CENTRO', 'IZQUIERDA-CENTRO'), ('RUEDA-DER_CENTRO-IZQUIERDO', 'RUEDA DER – CENTRO IZQUIERDO'),
+       ('RUEDA-IZQ_CENTRO-DERECHO', 'RUEDA IZQ – CENTRO DERECHO')]
+roz = []
+for tag, nom in POS:
+    ws = openpyxl.load_workbook(R5 / 'rozamiento_por_posicion' / f'rozamiento_{tag}_barras.xlsx').active
+    F = [float(r[2]) for r in ws.iter_rows(min_row=2, values_only=True) if r[0]]
+    assert len(F) == 20, (tag, len(F))
+    roz.append((nom, sum(F), max(F)))
+roz_rows = ''.join(f"<tr><td>{n}</td><td class='n'>{fm(s)}</td><td class='n'>{fm(s/2)}</td><td class='n'>{fm(m, 3)}</td></tr>" for n, s, m in roz)
+
+# ------------------------------------------------------------------ cortes del archivo actual
+i_body = t.index('<body>'); i_head = t.index('<header>'); i_hend = t.index('</header>') + len('</header>')
+i_3d = t.index('<h2>Modelo 3D (geometría de los STEP)</h2>')
+i_est = t.index('<h2>Estado actual (10/12)')
+i_pl = t.index('<h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>')
+i_dis = t.index('<h3>Diseño que verifica: deslizantes del tubo 120×120×6,35, fijos de ½″ (D-71, D-72)</h3>')
+i_three = t.index('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>')
+i_wend = t.rindex('</div>', 0, i_three)
+i_mesh = t.index('<script>const U6MESH=')
+i_meshend = t.index('</script>', i_mesh) + len('</script>')
+i_view = t.index("<script>{\nconst host=document.getElementById('v');")
+i_viewend = t.index('</script>', i_view) + len('</script>')
+assert i_head < i_hend < i_3d < i_est < i_pl < i_dis < i_wend < i_three < i_mesh < i_view
+logo = re.search(r'<div class="marca">.*?</div>', t[i_head:i_hend], re.S).group(0)
+planos = t[i_pl:i_dis]
+viewer_old = t[i_3d:i_est]
+historial = t[i_hend:i_3d] + t[i_est:i_pl] + t[i_dis:i_wend]
+
+# planos: textos al día
+planos = planos.replace(
+    re.search(r'<p class="small">Corte transversal y vista lateral.*?</p>', planos, re.S).group(0),
+    '<p class="small">Corte transversal y vista lateral de cada apoyo, detalle A de la cabeza ampliada con la tabla de piezas, y tabla de '
+    'soldaduras W1–W9. Geometría de los STEP UCP Fijo y Móvil del 10/12 (20:59) con la configuración decidida: <b>½″ en los 22 apoyos</b> '
+    '(asiento 94×200, chapa vertical 80×200), calce 20×180×6,35 con doble filete, poste de 190,95 (la UPN apoya a 210 sobre el TS), '
+    'bulones a 50 del asiento (D-75, D-76). Filetes acotados con símbolo ISO 2553 (D-74). Cotas en mm desde bordes de pieza. '
+    'Holgura arandela–radio de la UPN a medir en el CAD (S-U15). <a href="detalles-union-cinta-puente.pdf">Láminas en PDF</a>.</p>')
+planos = planos.replace(
+    re.search(r'<p class="small">Vista de frente y de canto de cada placa.*?</p>', planos, re.S).group(0),
+    '<p class="small">Vista de frente y de canto de cada placa, cotas desde bordes, agujeros y colisa acotados, material, origen y cantidad '
+    'por puente: P1 asiento 94×200×½″ (22), P2 chapa vertical del deslizante 80×200×½″ con colisa 22×50 (20), P4 chapa vertical del fijo '
+    '80×200×½″ con 2 Ø22 a ±60 (2), P5 calce 20×180×6,35 (22), P6 cartela 65×65×6,35 (44), P7 cubrejunta 50×150×6,35 (44), P8 '
+    'arandela-placa 80×40×8 (20). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
+planos = planos.replace('<h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>', '<h2>Planos de detalle y de piezas (para el CAD)</h2>')
+
+# visor: leyenda, texto y casillas
+viewer = viewer_old.replace('<h2>Modelo 3D (geometría de los STEP)</h2>', '<h2>Modelo 3D de la unión (configuración final)</h2>')
+viewer = re.sub(r'(<button data-v="union">[^<]*</button>)', r'\1<button data-v="corte">Corte por la unión</button>', viewer, count=1)
+viewer = viewer.replace('<button data-p="desl" class="on">Deslizante (20)</button><button data-p="fijo">Fijo, en la punta (2)</button>',
+                        '<button data-p="desl" class="on">Deslizante (20)</button><button data-p="fijo">Fijo, extremo H (2: M306/M308)</button>')
+viewer = re.sub(r'<div class="legend">.*?</div>',
+                '<div class="legend"><span><i class="sw" style="background:#9aa3ab"></i>puente (STEP 10.03)</span>'
+                '<span><i class="sw" style="background:#8fa9c4"></i>cinta (STEP FLB Rev. L)</span>'
+                '<span><i class="sw" style="background:#d85a30"></i>piezas de la unión (D-75)</span>'
+                '<span><i class="sw" style="background:#2b5fa8"></i>M20 10.9</span>'
+                '<span><i class="sw" style="background:#E24B4A;opacity:.5"></i>franja del carro (supuesta)</span></div>', viewer, count=1, flags=re.S)
+viewer = re.sub(r'<p class="small" style="margin-top:6px">Sección del puente.*?</p>',
+                '<p class="small" style="margin-top:6px">Sección del puente en un poste, con las dos líneas de la cinta. Puente: STEP 10.03. '
+                'Cinta: STEP FLB Rev. L, subida 27 mm para que la UPN apoye a 210 sobre el TS como en el diseño final (D-73). '
+                'Piezas de la unión armadas con las medidas de los STEP UCP del 10/12 (20:59) y D-75/D-76: poste 80×80×6,35 de 190,95, '
+                'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas 65×65 y cubrejuntas 50×150 de 6,35, '
+                'arandela-placa 80×40×8 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
+
+# ------------------------------------------------------------------ malla: sin las piezas viejas; cinta subida 27 mm
+mesh = json.loads(t[i_mesh + len('<script>const U6MESH='):t.index('</script>', i_mesh)].strip().rstrip(';'))
+DY = 27
+cinta = mesh['cinta']
+for k in range(1, len(cinta), 3):
+    cinta[k] += DY
+mesh_js = '<script>const U6MESH=' + json.dumps({'puente': mesh['puente'], 'cinta': cinta}, separators=(',', ':')) + ';</script>'
+
+VIEW = r"""<script>{ const host=document.getElementById('v'); if(host){
+const W=()=>host.clientWidth,H=()=>host.clientHeight;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,W()/H(),1,20000);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,window.devicePixelRatio));ren.setSize(W(),H());host.appendChild(ren.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,0.85));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(800,1500,1200);scene.add(dl);
+const grp={};const COL={puente:0x9aa3ab,cinta:0x8fa9c4};
+for(const k in U6MESH){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(U6MESH[k],3));geo.computeVertexNormals();
+ const me=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:COL[k],side:THREE.DoubleSide,transparent:k==='cinta',opacity:k==='cinta'?0.75:1}));grp[k]=me;scene.add(me);
+ if(k!=='cinta'){me.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:0x5d6670})));}}
+// ---- piezas de la unión (mm). Coordenadas del dibujo: xd a lo largo del TS (chapa vertical en xd<0), y sobre la cara superior del TS, z a lo largo de la cinta.
+const Y0=-285, XP=528, HP=190.95, T=12.7, TP=6.35, XI=-24.5, YA=HP+T, YB=YA+50;
+const mN=new THREE.MeshLambertMaterial({color:0xd85a30,side:THREE.DoubleSide}), mB=new THREE.MeshLambertMaterial({color:0x2b5fa8});
+const piezas={desl:[],fijo:[],comun:[]};
+function caja(sg,x0,x1,y0,y1,z0,z1,mat,lst){[1,-1].forEach(s=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);const m=new THREE.Mesh(g,mat);
+ m.position.set(s*(XP-(x0+x1)/2),Y0+(y0+y1)/2,(z0+z1)/2);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));scene.add(m);piezas[lst].push(m);});}
+function cil(x0,x1,y,z,r,lst){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,24);const m=new THREE.Mesh(g,mB);m.rotation.z=Math.PI/2;
+ m.position.set(s*(XP-(x0+x1)/2),Y0+y,z);scene.add(m);piezas[lst].push(m);});}
+function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(65,0);sh.lineTo(0,65);sh.lineTo(0,0);
+ const g=new THREE.ExtrudeGeometry(sh,{depth:TP,bevelEnabled:false});const m=new THREE.Mesh(g,mN);
+ m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));
+ const xd=sx*40; m.scale.set(-s*sx,1,1); m.position.set(s*(XP-xd),Y0,-TP/2); scene.add(m); piezas.comun.push(m);});}
+// poste 80×80×6,35 (4 paredes)
+caja(1,-40,40,0,HP,-40,-40+TP,mN,'comun');caja(1,-40,40,0,HP,40-TP,40,mN,'comun');caja(1,-40,-40+TP,0,HP,-40+TP,40-TP,mN,'comun');caja(1,40-TP,40,0,HP,-40+TP,40-TP,mN,'comun');
+caja(1,-47,47,HP,YA,-100,100,mN,'comun');                       // asiento 94×200×½″
+caja(1,XI-T,XI,YA,YA+80,-100,100,mN,'comun');                   // chapa vertical 80×200×½″
+caja(1,-9.5,10.5,YA,YA+TP,-90,90,mN,'comun');                    // calce 20×180×6,35
+caja(1,-25,25,-60,90,40,40+TP,mN,'comun');caja(1,-25,25,-60,90,-40-TP,-40,mN,'comun');   // cubrejuntas 50×150
+cartela(1);cartela(-1);                                          // cartelas 65×65×6,35
+// deslizante: 1 M20 en colisa + arandela-placa 80×40×8; fijo: 2 M20 a ±60
+caja(1,XI-T-8,XI-T,YB-20,YB+20,-40,40,mN,'desl');
+cil(XI-T-8-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-8-13,XI-T-8,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
+[-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
+const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20 10.9 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa de 8 (D-76). Uso máximo '+'__UD__'+'.',
+ fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
+const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
+lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
+lab('cartela 65×65',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
+lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
+let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');
+ document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPos(b.dataset.p));
+const gal=new THREE.Mesh(new THREE.BoxGeometry(158,300,640),new THREE.MeshLambertMaterial({color:0xE24B4A,transparent:true,opacity:.15,depthWrite:false}));
+gal.position.set(750,1262-1300,0);scene.add(gal);const gal2=gal.clone();gal2.position.x=-750;scene.add(gal2);
+const tgt=new THREE.Vector3(0,-150,0);let th=0.75,ph=1.1,r=3000;
+const V={iso:[0.75,1.1,3000,0,-150,0],union:[-0.75,1.2,700,520,-140,0],front:[0.0001,Math.PI/2,2900,0,-100,0],corte:[0.0001,Math.PI/2,520,545,-120,0],top:[0.0001,0.02,2900,0,-150,0]};
+function place(){cam.position.set(tgt.x+r*Math.sin(ph)*Math.sin(th),tgt.y+r*Math.cos(ph),tgt.z+r*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt);}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=V[b.dataset.v];[th,ph,r]=v;ren.clippingPlanes=b.dataset.v==='corte'?[new THREE.Plane(new THREE.Vector3(0,0,-1),0)]:[];tgt.set(v[3],v[4],v[5]);document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b));place();});
+document.getElementById('tc').onchange=e=>{if(grp.cinta)grp.cinta.visible=e.target.checked};
+document.getElementById('tp').onchange=e=>{if(grp.puente)grp.puente.visible=e.target.checked};
+document.getElementById('tg').onchange=e=>{gal.visible=gal2.visible=e.target.checked};
+let drag=null;host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:e.button};host.setPointerCapture(e.pointerId)});
+host.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.b===2||e.shiftKey){const k=r/800;const Rr=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),U=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(Rr,-dx*k).addScaledVector(U,dy*k);}
+ else{th-=dx*0.008;ph=Math.min(Math.PI-0.02,Math.max(0.02,ph-dy*0.008));}place();});
+host.addEventListener('pointerup',()=>drag=null);host.addEventListener('contextmenu',e=>e.preventDefault());
+host.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(8000,Math.max(150,r*(1+e.deltaY*0.001)));place();},{passive:false});
+new ResizeObserver(()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H());}).observe(host);
+setPos('desl');place();
+(function loop(){requestAnimationFrame(loop);ren.render(scene,cam);lbls.forEach(l=>{const p=l.p.clone().project(cam);const vis=p.z<1&&!l.hide;l.d.style.display=vis?'':'none';if(vis){l.d.style.left=((p.x+1)/2*W())+'px';l.d.style.top=((1-p.y)/2*H())+'px';}});})();
+}}</script>""".replace("'+'__UD__'+'", fm(uD['U'])).replace("'+'__UF__'+'", fm(uF['U']))
+
+# ------------------------------------------------------------------ parte nueva de arriba
+HEADER = f"""<header>
+{logo}
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U15 (holgura arandela–UPN, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
+<h1>Unión cinta–puente</h1>
+<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 10/12 · memoria Rev. 5 · 11/12/2026</div>
+</header>"""
+
+TOP = f"""
+<div class="decision">
+<div class="dcell"><b>Configuración decidida (D-75, D-76)</b><span>22 apoyos con asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95, bulones a 50 del asiento.</span></div>
+<div class="dcell"><b>Deslizantes (20)</b><span>1 M20 10.9 sin pretensar en colisa 22×50, arandela-placa 8. Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
+<div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}, con el rozamiento).</span></div>
+<div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
+</div>
+
+<div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
+<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="https://claude.ai/artifact/ALubCxGL4uj77syoXM4bzm">Cómo se verificó (DCL, DCE y norma)</a>.</div>
+"""
+
+VERIF = f"""
+<h2>Verificaciones (ISO 5049-1 rige; CIRSOC 301 y Shigley de control)</h2>
+<p>Cargas en la interfaz (×ν, V19_V2): fijo F<sub>v</sub> {fm(V['Fv']['fijo']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['fijo']/1e3, 2)} kN; deslizante F<sub>v</sub> {fm(V['Fv']['desl']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['desl']/1e3, 2)} kN. ISO 5049-1: esfuerzo ×ν contra R<sub>p0,2</sub> = 235 MPa o la tabla × ν (D-65); fatiga clase C con el caso I ÷ 1,5. CIRSOC 301-2018 con φ, lado a lado. FS limpio = resistencia / esfuerzo sin ν (D-66). En cada fila, la corrida (V2 o Roz) que da el mayor uso; la fatiga sale de V2 (el rozamiento es caso II).</p>
+<details open><summary><b>Fijo (2)</b>: máximo {fm(uF['U'])}</summary>{tF}</details>
+<details open><summary><b>Deslizante (20)</b>: máximo {fm(uD['U'])}</summary>{tD}</details>
+<p class="small">S10 cuenta el filete solo en las caras planas del poste (cota); con el filete 6 en todo el perímetro (D-69), S10P = {fm(pick('S10P')['U'])}. Shigley 9.ª ed. como control en la memoria (sección de soldaduras y chapas).</p>
+
+<h2>Rozamiento cinta–puente (ISO 5049-1 §3.2.5)</h2>
+<p>μ = 0,25 en cada apoyo deslizante, como carga del caso II. Corrido en RISA como BLC 41 «Rozamiento»: en cada poste deslizante, F = 0,25·(N + |F<sub>t</sub>|) con N y |F<sub>t</sub>| máximos de servicio de esa posición (LC 94–96), como un par ±F a cada lado de la liberación del poste. Se suma con +1,33 a las 36 combinaciones del caso II (LC 18–53) y con −1,33 en sus copias (LC 97–132). La cinta lleva la suma de cada línea a su fijo. La regla de la fuerza por poste es una cota (S-U21, a confirmar).</p>
+<div class="tbl"><table><tr><th>Posición del carro</th><th>Σ F (20 postes) [kN]</th><th>Por línea, al fijo [kN]</th><th>Máx. por poste [kN]</th></tr>{roz_rows}</table></div>
+<p class="small">Servicio, sin ν. Modelos generados con <code>rev-5/generar_r3d_roz.py</code> y resueltos en RISA por Fede (10–11/12); cargas cotejadas poste por poste contra las planillas. Con el rozamiento, el filete asiento–poste del fijo pasa de {fm(KV['S10']['U'])} a {fm(KR['S10']['U'])} y los bulones del fijo de {fm(KV['S15']['U'])} a {fm(KR['S15']['U'])}.</p>
+
+<h2>Decisiones, supuestos y pendientes</h2>
+<div class="tbl"><table><tr><th>Registro</th><th>Contenido</th><th>Estado</th></tr>
+<tr><td>D-75</td><td>½″ en los 22 apoyos (asiento y chapa vertical); calce de 6,35; poste de 190,95.</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-76</td><td>Bulón del deslizante sin pretensar (§6.2.2 aceptada).</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-77</td><td>Supuestos de cálculo S-U11 (contacto repartido), S-U14, S-U16 (retroceso por el bulón), S-U17 (ancho 200).</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-78</td><td>Material F-24 (IRAM-IAS U 500-503 t.1), tablas ISO por la columna Fe 360; arandelas de 4; S-U18 insignificante.</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-70</td><td>Rozamiento por ISO 5049-1 §3.2.5, corrido en RISA en las 7 posiciones.</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>S-U21</td><td>Fuerza de rozamiento por poste con los máximos de servicio de cada posición, igual en todo el caso II.</td><td><span class="pill p-warn">a confirmar</span></td></tr>
+<tr><td>S-U15</td><td>Holgura arandela–radio de la UPN (bulón a 50 del asiento).</td><td><span class="pill p-warn">medir en el CAD</span></td></tr>
+<tr><td>—</td><td>Bordes con agujeros cortados térmicamente (CIRSOC t.J.3.4: 26; con cizalla pide 34).</td><td><span class="pill p-warn">confirmar</span></td></tr>
+<tr><td>—</td><td>Límite de flecha del puente y de la punta del redler; IDEA StatiCa del fijo.</td><td><span class="pill p-warn">pendiente</span></td></tr>
+</table></div>
+"""
+
+HIST = ('\n<h2>Historial (revisiones anteriores, sin actualizar)</h2>\n<details><summary>Ver el historial completo del 04/12 al 10/12 '
+        '(opciones, decisiones y números de cada revisión; los valores vigentes son los de arriba)</summary>\n' + historial + '\n</details>\n')
+
+new = (t[:i_head] + HEADER + TOP + viewer + planos + VERIF + HIST + t[i_wend:i_mesh] + mesh_js + t[i_meshend:i_view] + VIEW + t[i_viewend:])
+SRC.write_text(new, encoding='utf-8', newline='')
+print('OK', len(t), '->', len(new), '| fijo', fm(uF['U']), uF['id'], '| desl', fm(uD['U']), uD['id'], '| fatiga', fm(fat['U']), fat['id'])
