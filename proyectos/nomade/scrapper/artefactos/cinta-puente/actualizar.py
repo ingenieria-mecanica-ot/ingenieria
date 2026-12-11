@@ -103,7 +103,7 @@ planos = planos.replace('<h3>Planos de detalle (esquema tipo plano, para termina
 viewer = viewer_old.replace('<h2>Modelo 3D (geometría de los STEP)</h2>', '<h2>Modelo 3D de la unión (configuración final)</h2>')
 viewer = re.sub(r'(<button data-v="union">[^<]*</button>)', r'\1<button data-v="corte">Corte por la unión</button>', viewer, count=1)
 viewer = viewer.replace('<button data-p="desl" class="on">Deslizante (20)</button><button data-p="fijo">Fijo, en la punta (2)</button>',
-                        '<button data-p="desl" class="on">Deslizante (20)</button><button data-p="fijo">Fijo, extremo H (2: M306/M308)</button>')
+                        '<button data-p="desl" class="on">HOY: deslizante (20)</button><button data-p="grapa">PROPUESTA: deslizante con grapa</button><button data-p="fijo">Fijo, extremo H (2: M306/M308)</button>')
 viewer = re.sub(r'<div class="legend">.*?</div>',
                 '<div class="legend"><span><i class="sw" style="background:#9aa3ab"></i>puente (STEP 10.03)</span>'
                 '<span><i class="sw" style="background:#8fa9c4"></i>cinta (STEP FLB Rev. L)</span>'
@@ -137,7 +137,7 @@ for(const k in U6MESH){const geo=new THREE.BufferGeometry();geo.setAttribute('po
 // ---- piezas de la unión (mm). Coordenadas del dibujo: xd a lo largo del TS (chapa vertical en xd<0), y sobre la cara superior del TS, z a lo largo de la cinta.
 const Y0=-285, XP=528, HP=190.95, T=12.7, TP=6.35, XI=-24.5, YA=HP+T, YB=YA+50;
 const mN=new THREE.MeshLambertMaterial({color:0xd85a30,side:THREE.DoubleSide}), mB=new THREE.MeshLambertMaterial({color:0x2b5fa8});
-const piezas={desl:[],fijo:[],comun:[]};
+const piezas={desl:[],fijo:[],comun:[],grapa:[]};
 function caja(sg,x0,x1,y0,y1,z0,z1,mat,lst){[1,-1].forEach(s=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);const m=new THREE.Mesh(g,mat);
  m.position.set(s*(XP-(x0+x1)/2),Y0+(y0+y1)/2,(z0+z1)/2);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));scene.add(m);piezas[lst].push(m);});}
 function cil(x0,x1,y,z,r,lst,mat=mB){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,48);const m=new THREE.Mesh(g,mat);m.rotation.z=Math.PI/2;
@@ -157,13 +157,20 @@ cartela(1);cartela(-1);                                          // cartelas 65�
 cil(XI-T-6.35,XI-T,YB,0,42,'desl',mN);  // arandela redonda Ø84×6,35 (D-85)
 cil(XI-T-6.35-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-6.35-13,XI-T-6.35,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
 [-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
-const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela redonda Ø84×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
+// PROPUESTA (esquemática, sin CAD): grapa abulonada al asiento, 1 M20 10.9 pretensado; sin bulón por el alma
+function cilV(x,y0,y1,z,r,lst,mat=mB){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,y1-y0,32);const m=new THREE.Mesh(g,mat);m.position.set(s*(XP-x),Y0+(y0+y1)/2,z);scene.add(m);piezas[lst].push(m);});}
+const GX=95, GZ0=5, GZ1=85, GB=66, GZ=45, HS=3*TP;
+caja(1,47,GX,HP,YA,-100,100,mN,'grapa');                       // asiento agrandado de 94 a 142 (lado de la punta del ala)
+caja(1,37.5,GX,YA,YA+HS,GZ0,GZ1,mN,'grapa');                    // suplemento 3 × 6,35 (tope del retroceso a 2 de la punta del ala)
+caja(1,23.5,GX,YA+HS,YA+HS+TP,GZ0,GZ1,mN,'grapa');              // grapa 6,35: pasa 12 sobre el ala con ≈2,7 de juego
+cilV(GB,HP-16-8,YA+HS+TP+13,GZ,10,'grapa');caja(1,GB-16,GB+16,YA+HS+TP,YA+HS+TP+13,GZ-16,GZ+16,mB,'grapa');caja(1,GB-16,GB+16,HP-16,HP,GZ-16,GZ+16,mB,'grapa');
+const INFO={grapa:'<b>PROPUESTA · deslizante con grapa</b> (esquemática, sin CAD). Se saca el bulón por el alma (colisa, arandela Ø84, bulón 4.6). Una grapa de 6,35 sobre un suplemento de 3 × 6,35 pasa por encima de la punta del ala inferior de la UPN con ≈2 mm de juego: toma el levantamiento por arriba y el retroceso de F<sub>t</sub> por el costado; la cinta corre libre a lo largo y se baja desde arriba antes de poner la grapa. Se fija al asiento (agrandado de 94 a 142) con 1 M20 10.9 pretensado, el mismo de los fijos (ISO 5049-1 §6.3; CIRSOC J.3). El bulón va corrido de la cartela G10. Falta verificar: grapa, suplemento, bulón, asiento agrandado y soldaduras.',desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela redonda Ø84×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
-lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
+lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');lab('grapa + 1 M20 10.9 pretensado',[XP-GB,Y0+YA+60,GZ+40],'grapa');lab('asiento 142',[XP-80,Y0+HP-10,110],'grapa');
 lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
-let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');
+let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');piezas.grapa.forEach(m=>m.visible=o==='grapa');
  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setPos(b.dataset.p));
 const gal=new THREE.Mesh(new THREE.BoxGeometry(158,300,640),new THREE.MeshLambertMaterial({color:0xE24B4A,transparent:true,opacity:.15,depthWrite:false}));
