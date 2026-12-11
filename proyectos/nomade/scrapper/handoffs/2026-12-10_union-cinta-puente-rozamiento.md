@@ -28,5 +28,5 @@ Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuest
 
 ## Actualización 11 dic (artefactos)
 - Artefacto principal VYvm9CEEt2EKNXKhw4MJRD rehecho (versión 1796993668-e400) con `artefactos/cinta-puente/actualizar.py` (entrada fija `index.base.html` = versión 1796992773-c0e2): estado, visor 3D con las piezas de D-75/D-76 armadas con las medidas de los STEP UCP del 10/12 (cinta del STEP FLB subida 27 mm a la cota final, botón «Corte por la unión»), planos, verificaciones generadas de `checks_v5*.json`, rozamiento por posición, registro; lo anterior queda en «Historial».
-- «Cómo se verificó» ALubCxGL4uj77syoXM4bzm (versión 1796993663-2431) reescrito para ½″ y las 7 posiciones: `rev-5/procedimiento/build.py` → `index.html`.
+- «Cómo se verificó» (DCL, DCE, cargas y norma) integrado como sección del artefacto único VYvm9CEEt2EKNXKhw4MJRD (11/12, pedido de Fede: un solo artefacto por unión). El artefacto aparte ALubCxGL4uj77syoXM4bzm se borró; fuente `rev-5/procedimiento/build.py`.
 - Corrección en calc: aplastamiento del bulón contra el alma de la UPN 140 (7), la parte más delgada (antes 12,7 / 6,35). Usos sin cambio (gobierna el corte del bulón).
