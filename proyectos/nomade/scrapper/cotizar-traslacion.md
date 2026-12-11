@@ -47,3 +47,35 @@ Cargas de rueda del carro con V19_V2, sin ν (vínculos M508–M511): caso I 47,
 Testeras B 3650: 40 t, trocha 24 m, entre ejes 3600 mm, 20 m/min, motores 2 × 2 HP, CMAA 74 clase C, freno a disco, ruedas 180–255 HB, FEM 1Am, carga máxima por rueda 26 000 kg, **ruedas para vía de 50 mm**. Precio U$S 20 500 + IVA; oferta válida 10 días (hasta el 20 dic). Sin memoria de cálculo ni fines de carrera.
 
 Es una testera de puente: no sirve para el carro del redler, y para el puente actual no encaja con el riel A75 (cabeza de 75 mm). Falta saber para qué se pidió.
+
+## 4. Pliegos para pedir cotización a FORVIS (11 dic 2026)
+
+Pedido de Fede: la Z10710 sirvió de referencia para futuros puentes (la de 80 t costó 37 kUSD + IVA y la B 3650 de 40 t, 20,5 kUSD + IVA). La B 3650 admite 26 t por rueda y la nuestra lleva 15 t con ν, así que podría alcanzar una testera más chica. Hay que pedirla con estos datos y que el proveedor declare norma, clase y grupo. Norma: rige FEM 2.131/2.132 para la rueda–riel. CMAA 70/74, la norma de FORVIS, entra solo como control si Fede la consigue.
+
+### 4.1 Testera del puente (próximos puentes)
+| Dato | Valor | Origen |
+|---|---|---|
+| Carga máxima por rueda para compra | 15 t (valor con ν, decisión de Fede del 10 dic) | Memoria del proyecto |
+| Carga máxima por rueda sin ν: caso I / caso III / servicio | 96,4 / 118,9 / 93,8 kN | RISA V19_V2, rueda N392 |
+| Carga media FEM, caso I | 82,7 kN | Rueda–riel Rev. 6 |
+| Levantamiento máximo de una rueda (vuelco) | 9,2 kN | RISA V19_V2 |
+| Fuerza de traslación del puente sin ν: caso II / caso III | 15,6 / 27,3 kN | Motores Rev. 1 |
+| Adherencia requerida | μ = 0,12 (4 ruedas motrices) | Motores Rev. 1 |
+| Velocidad | máxima 25 m/min con variador; trabajo 8–10 m/min | Registro 12 nov |
+| Horas de traslación en la vida | 3322 h (clase T5 de FEM, 10 años); 1661 h con 5 años | Rueda–riel Rev. 6 |
+| Trocha (entre rieles) | 20 626 mm | RISA |
+| Riel | A75 (DIN 536-1), cabeza 75 mm | — |
+| Entre ejes | a definir con el proveedor (la actual: 2594 mm en el STEP) | S-023 |
+| Pedir que declaren | norma y clase (CMAA), grupo FEM, carga admisible por rueda y dureza, Ø de banda, freno, rendimiento de la transmisión, par de arranque o límite del variador | — |
+
+### 4.2 Cabezales del carro del redler
+| Dato | Valor | Origen |
+|---|---|---|
+| Carga por rueda sin ν: caso I / caso II / caso III / servicio | 47,1 / 49,5 / 59,1 / 45,7 kN | RISA V19_V2, vínculos M508–M511 |
+| Carga media FEM, caso I | 43,2 kN | Cálculo del 11 dic |
+| Carga mínima de una rueda en operación | 1,0 kN (caso II, contrapeso 35 kN): lleva garra antivuelco | RISA V19_V2 |
+| Velocidad | 20 m/min | D-43 |
+| Horas de traslación | 15 088 h (T7, 10 años); 7544 h (T6, 5 años) | Rueda–riel del carro Rev. 4 |
+| Riel | barra cuadrada □2¼″ (57,15 mm) SAE 1045, cantos vivos, sobre HEB 120 | D-42 |
+| Rueda propuesta | Ø250 (preliminar FEM 71 %); Ø160 no verifica | Sección 2 |
+| Pedir | garganta para la barra de 57,15 mm (nota 4.3 de los cabezales: «diferentes tamaños de riel»), dureza y material de la rueda, carga admisible sobre cabeza plana, motorreductor y freno para 20 m/min, entre ejes mínimo, peso del cabezal | — |
