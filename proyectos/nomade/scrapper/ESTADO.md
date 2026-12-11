@@ -61,7 +61,7 @@
 
 ## 7. Vía del puente (piso)
 
-- **V19_V2 (11 dic):** las cargas de rueda bajan respecto de V19: suma por riel caso I 174,9 kN (antes 179,9), rueda máxima 96,4 kN (antes 101,6), levantamiento 9,2 kN (antes 9,5). La Rev. 6 de la vía queda del lado seguro. Pendiente: aceptación del modelo de riel sobre apoyos elásticos de la Rev. 6 frente a D-46. Lista de compra en `cotizar-traslacion.md`.
+- **V19_V2 (11 dic):** las cargas de rueda bajan respecto de V19: suma por riel caso I 174,9 kN (antes 179,9), rueda máxima 96,4 kN (antes 101,6), levantamiento 9,2 kN (antes 9,5). La Rev. 6 de la vía queda del lado seguro. Modelo de riel sobre apoyos elásticos aceptado (D-TR8, 11/12): la Rev. 6 queda como base para cotizar durmientes. Lista de compra en `cotizar-traslacion.md`.
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
 - **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).
