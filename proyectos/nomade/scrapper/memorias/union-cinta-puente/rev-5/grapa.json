@@ -1,0 +1,75 @@
+{
+ "checks": [
+  {
+   "id": "G1",
+   "titulo": "Grapa ½″: flexión de la nariz por el levantamiento",
+   "ref": "ISO 5049-1 §5.3 · Shigley t.A-9",
+   "eq": "σ = F_up·17.5/(80·12,7²/6) = 20.8 MPa ≤ 235",
+   "U": 0.0885,
+   "nota": "Carga en la punta de la nariz (cota)."
+  },
+  {
+   "id": "G2",
+   "titulo": "Bulón M20 HV 10.9 pretensado: tracción exterior (palanca)",
+   "ref": "ISO 5049-1 §6.3.2 · Shigley §8-7",
+   "eq": "N = F_up·(95 − 20)/(95 − 68) = 7.10 kN ≤ N_a = 44.1 kN",
+   "U": 0.161,
+   "nota": "Palanca con apoyo en el borde exterior del suplemento (cota). N_a como en S15. El retroceso no pasa por el bulón: lo toma el suplemento soldado."
+  },
+  {
+   "id": "G3",
+   "titulo": "Filetes suplemento–asiento (5, dos líneas de 80): retroceso de F_t",
+   "ref": "ISO 5049-1 §6.1, t.10 · Shigley t.9-2",
+   "eq": "τ = F_t/(2a·80) = 5.3; σ = F_t·11.35/(57,5·a·80) = 2.1; √(σ² + 2τ²) = 7.8 ≤ 168.9",
+   "U": 0.046,
+   "nota": ""
+  },
+  {
+   "id": "G4",
+   "titulo": "Asiento ½″ ampliado (142): voladizo cara del poste – bulón",
+   "ref": "ISO 5049-1 §5.3",
+   "eq": "M = N·(68 − 40) = 0.199 kN·m; σ = M/(200·12,7²/6) = 37.0 MPa ≤ 235",
+   "U": 0.1573,
+   "nota": ""
+  },
+  {
+   "id": "G5",
+   "titulo": "Fatiga: filetes suplemento–asiento, retroceso alternado",
+   "ref": "ISO 5049-1 §7, t.24 (clase C, κ = −1)",
+   "eq": "τ_eq = 5.2 MPa ≤ 56",
+   "U": 0.0924,
+   "nota": "Caso I ÷ 1,5; F_t completo como amplitud (cota)."
+  },
+  {
+   "id": "G6",
+   "titulo": "Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)",
+   "ref": "CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)",
+   "eq": "mín(95 − 68, 68 − 37,5) = 27.0 ≥ 26",
+   "U": 0.963,
+   "nota": ""
+  }
+ ],
+ "geo": {
+  "asiento": [
+   -47,
+   95
+  ],
+  "suplemento": [
+   37.5,
+   95.0,
+   19.049999999999997
+  ],
+  "grapa": [
+   20.0,
+   95.0,
+   12.7
+  ],
+  "bulon_x": 68.0,
+  "grip": 52.449999999999996,
+  "l_min": 73.44999999999999,
+  "l": 75,
+  "rosca_en_apriete": 10.45
+ },
+ "Fup": 2556.0,
+ "Ft": 2991.0
+}

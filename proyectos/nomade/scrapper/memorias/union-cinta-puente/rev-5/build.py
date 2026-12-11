@@ -194,6 +194,16 @@ Grupo de líneas sobre el contorno del 80×80 (partes planas; en el fijo, 6 en t
 Shigley (t.9-2, patrón 6, rectángulo 80×80): """ + tx(SHp('SH10')['eq'], True) + r""".
 
 % =====================================================================
+\section{Propuesta en estudio: deslizante con grapa abulonada}
+% =====================================================================
+Pedido del responsable (11/12): simplificar el deslizante. El bulón sin pretensar que atraviesa chapa y alma choca con ISO 5049-1 §6.2.2 y CIRSOC 301 J.3.1(b) (fatiga y vibración). Propuesta: sacar ese bulón y retener la UPN con una grapa de ½″ apoyada en un suplemento soldado al asiento (ampliado a 142), con 1 M20 HV 10.9 pretensado, el mismo juego que los fijos (§6.3). La grapa pasa 17,5 sobre el ala inferior con 2,7 de luz (levantamiento) y el suplemento queda a 2 de la punta del ala (retroceso). La cinta se monta desde arriba y la grapa se coloca después. \textbf{No adoptada: a decidir por el responsable.}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{grapa-union-cinta-puente.pdf}
+\caption{HOY (bulón por el alma, sin pretensar) y PROPUESTA (grapa abulonada pretensada), corte transversal, formato plano.}\label{fig:grapa}
+\end{figure}
+""" + ''.join(f"\\textbf{{{c_['id']}}} — {tx(c_['titulo'])}: {tx(c_['eq'], True)} ({tx(c_['ref'])}). Uso {fm(c_['U'], 2)}. {tx(c_.get('nota',''))}\\par\n" for c_ in json.load(open(_H / 'grapa.json', encoding='utf-8'))['checks']) + r"""
+
+% =====================================================================
 \section{Bulones}
 % =====================================================================
 
