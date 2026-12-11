@@ -189,7 +189,7 @@ setPos('desl');place();
 # ------------------------------------------------------------------ parte nueva de arriba
 HEADER = f"""<header>
 {logo}
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U15 (holgura arandela–UPN, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U15 (holgura arandela–UPN, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
 <div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 10/12 · memoria Rev. 5 · 11/12/2026</div>
 </header>"""
@@ -203,7 +203,7 @@ TOP = f"""
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
-<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -225,7 +225,7 @@ VERIF = f"""
 <tr><td>D-77</td><td>Supuestos de cálculo S-U11 (contacto repartido), S-U14, S-U16 (retroceso por el bulón), S-U17 (ancho 200).</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>D-78</td><td>Material F-24 (IRAM-IAS U 500-503 t.1), tablas ISO por la columna Fe 360; arandelas de 4; S-U18 insignificante.</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>D-70</td><td>Rozamiento por ISO 5049-1 §3.2.5, corrido en RISA en las 7 posiciones.</td><td><span class="pill p-ok">vigente</span></td></tr>
-<tr><td>S-U21</td><td>Fuerza de rozamiento por poste con los máximos de servicio de cada posición, igual en todo el caso II.</td><td><span class="pill p-warn">a confirmar</span></td></tr>
+<tr><td>S-U21</td><td>Fuerza de rozamiento por poste con los máximos de servicio de cada posición, igual en todo el caso II.</td><td><span class="pill p-ok">aceptado (10/12)</span></td></tr>
 <tr><td>S-U15</td><td>Holgura arandela–radio de la UPN (bulón a 50 del asiento).</td><td><span class="pill p-warn">medir en el CAD</span></td></tr>
 <tr><td>—</td><td>Bordes con agujeros cortados térmicamente (CIRSOC t.J.3.4: 26; con cizalla pide 34).</td><td><span class="pill p-warn">confirmar</span></td></tr>
 <tr><td>—</td><td>Límite de flecha del puente y de la punta del redler; IDEA StatiCa del fijo.</td><td><span class="pill p-warn">pendiente</span></td></tr>

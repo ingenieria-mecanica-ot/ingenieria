@@ -169,7 +169,7 @@ filas = ''.join(f"<tr><td class='n'>{c['id']}</td><td>{c['titulo']}</td><td>{c['
                 f"<td class='n'>{fmt(c['FS']) if isinstance(c['FS'], (int, float)) else '—'}</td><td class='small'>{corr(c)}</td></tr>" for c in TOP)
 
 NORMA = [
-    ('§3.2.5', 'Rozamiento en partes que deslizan: μ = 0,25, carga del caso II.', 'Corrido en RISA en las 7 posiciones (BLC 41: F = 0,25·(N + |F_t|) por poste, ×1,33 en los dos sentidos). La regla de la fuerza por poste es S-U21, a confirmar.', 'Literal + supuesto', 'p-warn'),
+    ('§3.2.5', 'Rozamiento en partes que deslizan: μ = 0,25, carga del caso II.', 'Corrido en RISA en las 7 posiciones (BLC 41: F = 0,25·(N + |F_t|) por poste, ×1,33 en los dos sentidos). La regla de la fuerza por poste es S-U21, aceptada por el responsable (10/12).', 'Literal + supuesto aceptado', 'p-ok'),
     ('§5.3', 'Admisible estático: σa = Rp0,2/1,5 · /1,33 · /1,2 (casos I, II, III).', 'Esfuerzo de RISA ×ν contra Rp0,2 = 235 MPa (D-65). Es la misma desigualdad multiplicada por ν.', 'Equivalente', 'p-ok'),
     ('§6.1, t.10', 'Filete, Fe 360: 113 / 127 / 141 MPa (I / II / III); valor de comparación para tensiones combinadas.', 'σw ×ν contra 113·1,5 = 169 MPa (el menor de los tres productos). F-24 entra por la columna Fe 360 (D-78).', 'Equivalente', 'p-ok'),
     ('§6.2.2, t.11', 'Bulones no calibrados: no se toleran en uniones sometidas a fatiga.', 'Deslizante: M20 4.6 sin pretensar en colisa (arandela-placa 6,35, D-82); recibe la tracción alternada del retroceso de F_t (chica). Aceptado por el responsable (D-76). Aplastamiento contra el alma de la UPN (7), la parte más delgada.', 'Aceptado (D-76)', 'p-ok'),
@@ -211,12 +211,12 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 <header><div class="marca" style="display:flex;justify-content:space-between;align-items:center"><h1>Unión cinta–puente: cómo se verificó</h1>
 <img class="logo" style="height:46px;background:#fff;border-radius:6px;padding:3px 8px" alt="Laurus" src="data:image/svg+xml;base64,{LOGO}"></div>
 <div class="sub">Scrapper · ISO 5049-1:1994 rige, CIRSOC 301-2018 y Shigley de control · RISA V19_V2 y V19_Roz (7 posiciones) · configuración D-75/D-76 · memoria Rev. 5 · 11/12/2026</div></header>
-<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Abiertos: S-U21 (fuerza de rozamiento por poste: máximos de servicio N y |F<sub>t</sub>| de cada posición, aplicada igual en todo el caso II; cota), S-U15 (holgura arandela–radio de la UPN, a medir en el CAD), S-025 (curvas de la t.21 relevadas). Definidos por el responsable: S-U11, S-U14, S-U16, S-U17 (D-77). Pendientes: corte térmico de los bordes, límite de flecha, IDEA del fijo, revisión del responsable.</div>
+<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Abiertos: S-U15 (holgura arandela–radio de la UPN, a medir en el CAD), S-025 (curvas de la t.21 relevadas). Definidos por el responsable: S-U11, S-U14, S-U16, S-U17 (D-77). Pendientes: corte térmico de los bordes, límite de flecha, IDEA del fijo, revisión del responsable.</div>
 
 <h2>1 · Respuesta corta</h2>
 <div class="cards">
 <div class="card"><div class="hd"><h3 style="margin:0">¿Verifica?</h3>{pill(Umax)}</div><p style="margin:6px 0 0">Sí, todo. El peor es el filete asiento–poste del fijo con el rozamiento ({cmax['id']}, {fmt(Umax)}); la fatiga, {fmt(F12['U'])} (F12). El deslizante queda en {fmt(Ud)}.</p></div>
-<div class="card"><div class="hd"><h3 style="margin:0">¿La norma al pie de la letra?</h3><span class="pill p-ok">sí</span></div><p style="margin:6px 0 0">Literal o equivalente en estática, soldaduras, bulones y fatiga. Dos decisiones del responsable: §6.2.2 (bulón sin pretensar, D-76) y los supuestos de D-77. Un supuesto abierto: S-U21. Ver sección 3.</p></div>
+<div class="card"><div class="hd"><h3 style="margin:0">¿La norma al pie de la letra?</h3><span class="pill p-ok">sí</span></div><p style="margin:6px 0 0">Literal o equivalente en estática, soldaduras, bulones y fatiga. Dos decisiones del responsable: §6.2.2 (bulón sin pretensar, D-76) y los supuestos de D-77. S-U21 aceptado (10/12). Ver sección 3.</p></div>
 <div class="card"><div class="hd"><h3 style="margin:0">¿Por qué cambió tanto antes?</h3><span class="pill p-ok">fatiga K4</span></div><p style="margin:6px 0 0">Con 6,35 la chapa vertical trabajaba casi en el admisible de fatiga y cualquier cambio de geometría se notaba entero. Con ½″ la tensión baja a la cuarta parte. Ver sección 2.</p></div>
 </div>
 
