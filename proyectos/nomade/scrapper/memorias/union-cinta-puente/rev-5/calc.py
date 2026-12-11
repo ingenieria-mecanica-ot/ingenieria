@@ -219,8 +219,8 @@ add('S10P', 'Soldaduras', 'Filete asiento–poste del fijo: 6 en todo el períme
     Uc=U10p*w_lim/(phi_w*0.6*FEXX))
 Fup, wup = iface('desl', lambda F: -F[1])          # LC 8–68 (casos I–III); 69–93 son de vuelco (revisión indep.)
 add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
-    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·12,7) = {Fup/(20*12.7):.1f} ≤ {b_bear:.0f}',
-    max(Fup/245/b_tau, Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la chapa de ½″ (D-75).', lc=wup[2])
+    f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·7) = {Fup/(20*7.0):.1f} ≤ {b_bear:.0f}',
+    max(Fup/245/b_tau, Fup/(20*7.0)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la parte más delgada: alma de la UPN 140 (7; la chapa es de ½″).', lc=wup[2])
 Fr13, wr13 = iface('desl', lambda F: abs(F[2]))
 sz_lim = min(150*1.5, 170*1.33, 188*1.2)
 add('S13t', 'Bulones', 'Bulón deslizante: tracción por el retroceso de F_t (S-U16)', 'ISO 5049-1 §6.2.2, t.11',
@@ -266,8 +266,8 @@ def _b13c():
 R13, v13, w13, up13 = _b13c()
 v13 = [v13[0]*1e3, v13[1]*1e3, v13[2]*1e3, v13[3]*1e6, v13[4]*1e6, v13[5]*1e6]
 add('S13b', 'Bulones', 'Bulón deslizante único (1 M20 centrado): M_z del extremo del poste = 0 en RISA', 'ISO 5049-1 §6.2.2, t.11',
-    f'M_z = {v13[5]/1e6:.2f} kN·m (extremo liberado en RISA, todos los deslizantes y LC); R = F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·6,35) = {R13/(20*6.35):.1f} ≤ {b_bear:.0f}',
-    max(R13/245/b_tau, R13/(20*6.35)/b_bear), f'RISA {_RUN} ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
+    f'M_z = {v13[5]/1e6:.2f} kN·m (extremo liberado en RISA, todos los deslizantes y LC); R = F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·7) = {R13/(20*7.0):.1f} ≤ {b_bear:.0f}',
+    max(R13/245/b_tau, R13/(20*7.0)/b_bear), f'RISA {_RUN} ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
 
 
 # Revisión independiente (hallazgo 1): en B y en la L el lado exterior del poste queda bajo la esquina de la L (radio) o al ras:

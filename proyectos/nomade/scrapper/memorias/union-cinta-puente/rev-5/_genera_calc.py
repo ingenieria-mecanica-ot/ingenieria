@@ -181,5 +181,13 @@ rep("'Barra M42, bloque 9, casos I–III (ts_global_v2.json).'", "f'Barra M42, b
 s = s.replace("f'RISA V2 (", "f'RISA {_RUN} (")
 rep("_S = '_roz' if ROZ else ''", "_S = '_roz' if ROZ else ''\n_RUN = 'V19_Roz' if ROZ else 'V2'")
 
+
+# ---- 11/12: aplastamiento contra la parte más delgada que atraviesa el bulón: el alma de la UPN 140 (t_w = 7), no la chapa
+rep("σ_L = F_up/(20·12,7) = {Fup/(20*12.7):.1f}", "σ_L = F_up/(20·7) = {Fup/(20*7.0):.1f}")
+rep("Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la chapa de ½″ (D-75).'",
+    "Fup/(20*7.0)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la parte más delgada: alma de la UPN 140 (7; la chapa es de ½″).'")
+rep("σ_L = R/(20·6,35) = {R13/(20*6.35):.1f}", "σ_L = R/(20·7) = {R13/(20*7.0):.1f}")
+rep("R13/(20*6.35)/b_bear)", "R13/(20*7.0)/b_bear)")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
