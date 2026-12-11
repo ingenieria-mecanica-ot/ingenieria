@@ -30,3 +30,11 @@ Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuest
 - Artefacto principal VYvm9CEEt2EKNXKhw4MJRD rehecho (versión 1796993668-e400) con `artefactos/cinta-puente/actualizar.py` (entrada fija `index.base.html` = versión 1796992773-c0e2): estado, visor 3D con las piezas de D-75/D-76 armadas con las medidas de los STEP UCP del 10/12 (cinta del STEP FLB subida 27 mm a la cota final, botón «Corte por la unión»), planos, verificaciones generadas de `checks_v5*.json`, rozamiento por posición, registro; lo anterior queda en «Historial».
 - «Cómo se verificó» ALubCxGL4uj77syoXM4bzm (versión 1796993663-2431) reescrito para ½″ y las 7 posiciones: `rev-5/procedimiento/build.py` → `index.html`.
 - Corrección en calc: aplastamiento del bulón contra el alma de la UPN 140 (7), la parte más delgada (antes 12,7 / 6,35). Usos sin cambio (gobierna el corte del bulón).
+
+## Actualización 11 dic (esquemas y planos)
+- Cartela G10 con la forma real del STEP UCP (pieza 10.03.01.02 - G10: 65×65×6,35, despunte 10×10 en el rincón poste–TS, chaflán 32,5×32,5): cálculo (filetes y apoyo de 55: S3 0,27, S6 0,28, S8 0,16, S8b 0,21), plano de detalle, plano de pieza P6 y visor 3D.
+- DCL rehechos en formato plano (shigley-tikz) con `rev-5/dcl.py` → `dcl-union-cinta-puente.pdf` (memoria) y `fig/dcl-*.svg` (artefacto): apoyo, chapa vertical (empuje y retroceso), asiento, W6 en planta, bulones del fijo.
+- Figura de sensibilidad F6 corregida (estaba escalada desde 6,35 con la tensión de ½″).
+- Artefacto VYvm9CEEt2EKNXKhw4MJRD publicado con la versión del repo (1796995471-5211), por pedido de Fede (opción A) sobre dos publicaciones paralelas del asistente.
+- Bulón: M20×60 sirve para fijos y deslizantes en todas las opciones de arandela (apriete 27,7 a 31,7 + tuerca 18–20 + ≈5).
+- **Abierto:** arandela del deslizante. Fede no quiere arandela-placa de 8 (P8). CIRSOC 301 J.3.2 la exige sobre ovalado largo. Opciones: (1) colisa corta 22×26 con arandela normal (recomendada); (2) arandela de 6,35 como apartamiento registrado; (3) placa de 8. Hasta que decida, planos y cálculo siguen con P8.
