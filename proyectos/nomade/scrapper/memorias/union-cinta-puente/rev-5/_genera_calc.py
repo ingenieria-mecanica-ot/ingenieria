@@ -209,5 +209,37 @@ rep("tcw = Fc/(2*a5*65)", "tcw = Fc/(2*a5*55)")
 rep("'Filete cartela–poste (5 doble, 65)'", "'Filete cartela–poste (5 doble, 55)'")
 rep("f'τ_w = F_c/(2 a5 65) = {tcw:.1f}", "f'τ_w = F_c/(2 a5 55) = {tcw:.1f}")
 
+
+# ---- 2.ª revisión 11/12 (R1, R2, R3, R4)
+# R1: filete cartela–poste con la excentricidad de F_c: la resultante en el TS cae a 77,5 del eje y el filete está a 40:
+# M = F_c·37,5 sobre la línea de 55 (2 filetes de 5). Modelo elástico de línea, sin fuerza horizontal en W2: cota.
+rep("tcw = Fc/(2*a5*55)", "tcw = Fc/(2*a5*55); scw = 6*Fc*(77.5 - 40)/(2*a5*55**2); ccw = m.sqrt(scw**2 + 2*tcw**2)")
+rep("add('S8b', 'Soldaduras', 'Filete cartela–poste (5 doble, 55)', 'ISO 5049-1 §6.1, t.10', f'τ_w = F_c/(2 a5 55) = {tcw:.1f} ≤ {w_lim:.1f}',\n    tcw/w_lim, '', lc=wFc[3], Uc=tcw/(phi_w*0.6*FEXX))",
+    "add('S8b', 'Soldaduras', 'Filete cartela–poste (5 doble, 55) con la excentricidad de F_c', 'ISO 5049-1 §6.1, t.10',\n    f'τ_w = F_c/(2 a5 55) = {tcw:.1f}; σ_w = 6 F_c·37,5/(2 a5 55²) = {scw:.1f}; √(σ² + 2τ²) = {ccw:.1f} ≤ {w_lim:.1f}',\n    ccw/w_lim, 'F_c con su excentricidad: resultante a 77,5 del eje del poste, filete a 40 (M = F_c·37,5). Modelo elástico de línea sin fuerza horizontal en W2 (cota; con el par horizontal entre W2 y el filete el uso baja a ≈ 0,30). Gobierna el fijo: en los deslizantes F_c ≈ 6 kN.', lc=wFc[3], Uc=ccw/(phi_w*0.6*FEXX))")
+# R2: esbeltez con 68,9 (rincón al chaflán), tensión sobre el borde libre del chaflán (46)
+rep("s_c = Fc/(tp*b_c)", "b_ch = 32.5*m.sqrt(2)                 # largo del chaflán (borde libre): 46,0\ns_c = Fc/(tp*b_ch)")
+rep("f'b = {b_c:.1f}; σ_vki = {s_vki:.0f} MPa; σ_vk ≥ {s_vk:.0f} (t.8); σ = F_c/(t b) = {s_c:.1f}'",
+    "f'b = {b_c:.1f} (esbeltez, rincón–chaflán); σ_vki = {s_vki:.0f} MPa; σ_vk ≥ {s_vk:.0f} (t.8); σ = F_c/(t·46) = {s_c:.1f} (sobre el chaflán)'")
+# R3 y R4: notas
+rep("Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6.",
+    "Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6. S3, S6, S8 y S8b se verifican en el fijo, que gobierna (deslizante: S3 ≈ 0,12, F_c ≈ 6 kN).")
+rep("Aplastamiento en la parte más delgada: alma de la UPN 140 (7; la chapa es de ½″).'",
+    "Aplastamiento en la parte más delgada: alma de la UPN 140 (7; la chapa es de ½″); acero de la UPN según S-U06.'")
+
+
+# ---- D-82 (Fede, 11/12, en el hilo del proyecto): deslizantes con 1 M20 4.6 sin pretensar y arandela-placa 80×40×6,35
+# cortada del tubo 120×120×6,35 (CIRSOC 301 J.3.2 pide ≥ 8 mm sobre ovalado largo: apartamiento aceptado por el responsable).
+# ISO 5049-1 t.11, bulones no calibrados (leída 11/12): 4.6 y 5.6 tienen los mismos τ_s 80/90/100 y σ_L 160/180/200;
+# tracción σ_z: 4.6 = 100/113/125 (5.6 = 150/170/188).
+rep("b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, fila 5.6 (cota)",
+    "b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, no calibrados 4.6 (= 5.6 en τ_s y σ_L)")
+rep("'Bulón deslizante M20 10.9: corte y aplastamiento'", "'Bulón deslizante M20 4.6 (D-82): corte y aplastamiento'")
+rep("Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).", "Bulón a cortante en la colisa: M20 4.6 no calibrado (D-82), ISO t.11.")
+rep("sz_lim = min(150*1.5, 170*1.33, 188*1.2)", "sz_lim = min(100*1.5, 113*1.33, 125*1.2)          # ISO t.11, σ_z de la clase 4.6 (D-82)")
+rep("sap = Fup*22/4/(80*8**2/6)", "sap = Fup*22/4/(80*6.35**2/6)")
+rep("'Arandela-placa 8 mm sobre el ovalado'", "'Arandela-placa 80×40×6,35 sobre el ovalado (D-82)'")
+rep("'El espesor de 8 lo fija la AISC 360-22 J3.2 (≥ 5/16″; S19-4): no sale del tubo.'",
+    "'Chapa de 6,35 del tubo 120×120 (D-82). CIRSOC 301-2018 J.3.2 pide ≥ 8 mm sobre ovalado largo: apartamiento aceptado por el responsable (D-82); el uso es bajo. Giro de la arandela: ver pendientes.'")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))

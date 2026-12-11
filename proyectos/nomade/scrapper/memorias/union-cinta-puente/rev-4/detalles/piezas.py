@@ -20,10 +20,9 @@ def placa(P):
     if P.get('tri'):                                     # cartela G10 (STEP UCP 10.03.01.02): 65×65 con despunte 10 y chaflán 32,5
         d, c = P['despunte'], P['chaflan']
         o = [f'\\draw[chapa vista] {pt(d,0)}--{pt(L,0)}--{pt(L,A-c)}--{pt(L-c,A)}--{pt(0,A)}--{pt(0,d)}--cycle;']
-        o.append(cota((0, 0), (0, d), -0.35, num(d)))                      # despunte en el rincón poste–TS
         o.append(cota((L - c, A), (L, A), 0.45, num(c)))                   # chaflán
         o.append(cota((L, A - c), (L, A), -0.45, num(c)))
-        o.append(f'\\node[rotulo,anchor=east] at {pt(-14,d/2)} {{rincón poste–TS}};')
+        o.append(f'\\draw[sg/fina] {pt(d/3,d/3)}--{pt(-12,-10)}; \\node[rotulo,anchor=east] at {pt(-12,-10)} {{despunte {num(d)}×{num(d)} (rincón poste–TS)}};')
     for (x, y, d) in P.get('agujeros', []):
         o.append(f'\\draw[sg/visible,fill=white] {pt(x,y)} circle ({f(d/2*S)});')
         o.append(f'\\sgcentro{{{f(x*S)},{f(y*S)}}}{{{f((d/2+5)*S)}}}')
@@ -73,8 +72,8 @@ PIEZAS = [
          nota='Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).'),
     dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
          nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
-    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=8, mat='F-24, chapa 8', origen='chapa láser', cant='20',
-         agujeros=[(40, 20, 22)], nota='Cubre toda la colisa con el bulón en cualquier posición (CIRSOC 301 J.3.2: chapa ≥ 8 sobre ovalados largos).'),
+    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='20',
+         agujeros=[(40, 20, 22)], nota='Sobre la colisa 22×50 de la chapa vertical del deslizante, bajo la cabeza del M20 4.6 (D-82). CIRSOC 301 J.3.2 pide ≥ 8: apartamiento aceptado (D-82).'),
 ]
 
 def bloque(P):

@@ -122,7 +122,7 @@ Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} del 10/12 (20:
 \item Chapa vertical 80 × 200 × ½″ en los 22 apoyos (D-75), cara interior a 24,5 del eje (alma de la UPN), chapa láser.
 \item Calce 20 × 180 × 6,35 de $-10{,}5$ a $+9{,}5$ del eje: a 15 de la cara interior de la chapa, con filete 5 a los dos lados.
 \item Bulones a 50 sobre el asiento ($1{,}5\,d$ bajo el borde superior): 1 M20 en colisa 22×50 en los deslizantes; 2 M20 a $\pm60$ en los fijos.
-\item Cartelas G10 65×65×6,35 y cubrejuntas 50×150×6,35, sin cambios.
+\item Cartelas G10 de 65×65×6,35 con despunte 10×10 y chaflán 32,5 (STEP, pieza 10.03.01.02): filetes de 55 contra el TS y el poste; cubrejuntas 50×150×6,35.
 \end{itemize}
 """ + DCL_APOYO + r"""
 
@@ -260,14 +260,14 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
                  'Cada pieza con su diagrama de cuerpo libre, la fórmula, la cláusula, los valores y el resultado por la ISO 5049-1, con CIRSOC 301-2018 y Shigley al lado.'),
          fuera_alcance='la cinta y su larguero (tercero); el control con IDEA StatiCa (licencia pendiente).',
          recomendacion=(f"Configuración adoptada (D-75, D-76): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \\textbf{{asiento 94×200 y chapa vertical 80×200 de ½″ en los 22}}, calce 20×180×6,35 con doble filete, poste de 190,95, "
-                        "1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. "
+                        "1 M20×60 4.6 sin pretensar en colisa con arandela-placa 80×40×6,35 en los deslizantes (D-82) y 2 M20 10.9 pretensados en los fijos, bulones a 50 del asiento. "
                         f"Máximo estático {fm(Us, 2)} ({cs['id']}: filete asiento–poste del fijo contado solo en las caras planas, cota; con el perímetro completo de D-69, S10P = {fm(K['S10P']['U'], 2)}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
                         "Fijar los 22 apoyos no conviene (corrida V19\\_V2\\_Fijo: el larguero de la cinta llega a 3,29). "
                         "\\textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77)."))
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de ½″ (D-75); calce 20×180×6,35; 1 M20 sin pretensar en colisa a 50 (D-76)'),
               fila('Fijos (2, extremo H)', 'asiento 94×200 y chapa 80×200 de ½″; calce 20×180; 2 M20 pretensados a ±60, a 50'),
-              fila('Común', 'poste 80×80×6,35; cartelas 65×65 y cubrejuntas 50×150 del tubo 120')]
+              fila('Común', 'poste 80×80×6,35; cartelas G10 65×65 (despunte 10, chaflán 32,5) y cubrejuntas 50×150 del tubo 120')]
 B['RESUMEN_PORTADA'] = [fila('Verificación estática (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
 B['REVISIONES'] = [fila('0–3', '5 al 9 de diciembre de 2026', 'Ver Rev. 4.'),
                    fila('4', '10 de diciembre de 2026', 'RISA V19\\_V2 y V19\\_Roz; opción C; 1 bulón en deslizantes (D-71); fijos de ½″ (D-72).'),
@@ -301,7 +301,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item Confirmar S-U21 (fuerza de rozamiento por poste: cota con los máximos de servicio de cada posición).',                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
+B['PENDIENTES'] = ['\\item Arandela-placa del deslizante: impedir el giro (prismática sobre la colisa) y normas de producto de bulones, tuercas y arandelas (EN 14399 / ISO 4014, 4032, 7089: no están en la biblioteca).', '\\item Confirmar S-U21 (fuerza de rozamiento por poste: cota con los máximos de servicio de cada posición).',                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
@@ -314,7 +314,7 @@ B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho'),
                   fila('Revisión independiente', '10/12: incorporada salvo lo que define el responsable (F6, §6.2.2, S-U11, S-U17, decisiones)'), fila('Registro de supuestos', 'Hecho')]
 SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2', fuente='ISO 5049-1 t.21, cotejo 10/12', impacto='fatiga', estado='a verificar'),
-       dict(id='S-027', dato='Espesor de arandela-placa', valor='8 mm', fuente='CIRSOC 301-2018 J.3.2 (leída 10/12)', impacto='S14', estado='cerrado'),
+       dict(id='S-027', dato='Espesor de arandela-placa', valor='6,35 (del tubo 120×120); CIRSOC J.3.2 pide 8: apartamiento', fuente='D-82 (Fede, 11/12)', impacto='S14', estado='cerrado'),
        dict(id='S-U19', dato='Equivalencia F-24 (IRAM) y Fe 360 (ISO 630) para las tablas de la ISO', valor='$R_{p0,2}=235$ en los dos ($e\\le16$)', fuente='IRAM-IAS U 500-503 t.1; D-78 (Fede)', impacto='todas', estado='cerrado'),
        dict(id='S-U20', dato='Largo de apriete de los bulones del fijo', valor='$l_g=27{,}7$ (12,7 + 7 + 2×4): $\\varphi=0{,}40$', fuente='arandelas de 4 mm (Fede, D-78)', impacto='S15', estado='cerrado'),
        dict(id='S-U01', dato='Casos constructivos de la t.18', valor='452 (K4) chapa y asiento–poste; 331, 342, 345 (K3)', fuente='t.18 leída el 10/12', impacto='fatiga', estado='a verificar'),

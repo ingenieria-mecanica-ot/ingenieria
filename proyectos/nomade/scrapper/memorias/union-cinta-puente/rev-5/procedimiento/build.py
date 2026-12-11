@@ -172,7 +172,7 @@ NORMA = [
     ('§3.2.5', 'Rozamiento en partes que deslizan: μ = 0,25, carga del caso II.', 'Corrido en RISA en las 7 posiciones (BLC 41: F = 0,25·(N + |F_t|) por poste, ×1,33 en los dos sentidos). La regla de la fuerza por poste es S-U21, a confirmar.', 'Literal + supuesto', 'p-warn'),
     ('§5.3', 'Admisible estático: σa = Rp0,2/1,5 · /1,33 · /1,2 (casos I, II, III).', 'Esfuerzo de RISA ×ν contra Rp0,2 = 235 MPa (D-65). Es la misma desigualdad multiplicada por ν.', 'Equivalente', 'p-ok'),
     ('§6.1, t.10', 'Filete, Fe 360: 113 / 127 / 141 MPa (I / II / III); valor de comparación para tensiones combinadas.', 'σw ×ν contra 113·1,5 = 169 MPa (el menor de los tres productos). F-24 entra por la columna Fe 360 (D-78).', 'Equivalente', 'p-ok'),
-    ('§6.2.2, t.11', 'Bulones no calibrados: no se toleran en uniones sometidas a fatiga.', 'Deslizante: M20 sin pretensar en colisa; recibe la tracción alternada del retroceso de F_t (chica). Aceptado por el responsable (D-76). Aplastamiento contra el alma de la UPN (7), la parte más delgada.', 'Aceptado (D-76)', 'p-ok'),
+    ('§6.2.2, t.11', 'Bulones no calibrados: no se toleran en uniones sometidas a fatiga.', 'Deslizante: M20 4.6 sin pretensar en colisa con arandela-placa de 6,35 (D-82); recibe la tracción alternada del retroceso de F_t (chica). Aceptado por el responsable (D-76). Aplastamiento contra el alma de la UPN (7), la parte más delgada.', 'Aceptado (D-76)', 'p-ok'),
     ('§6.3.1, §6.3.2, t.12, t.13, t.15', 'Ta = (F − Na)·μ·n/νT; Na = 0,12·Rp0,2·As/(νa·φ); μ = 0,3; νT 1,4 / 1,25 / 1,1; φ = 0,40.', 'Al pie de la letra (S15); arandelas de 4: l_g = 27,7, φ = 0,40 (D-78).', 'Literal', 'p-ok'),
     ('§7.1', 'Fatiga con las cargas del caso I (principales), si varían más de 2×10⁴ veces.', 'Esfuerzos del caso I de RISA ÷ 1,5 (se saca el ν). El rozamiento es caso II: no entra.', 'Literal', 'p-ok'),
     ('§7.2.1', 'Clase C: más de 6×10⁵ ciclos.', 'Clase C (D-60: los mismos ciclos que las barras).', 'Literal (dato de Fede)', 'p-ok'),
@@ -184,11 +184,12 @@ norma_html = ''.join(f"<tr><td class='n'>{a}</td><td>{b}</td><td>{c}</td><td><sp
 HALL = [
     ('1', 'Chapa vertical de 6,35 del deslizante', 'No verificaba a fatiga (F6 1,02 con tu STEP, hasta 2,1 según el ancho efectivo y el punto de contacto). Con ½″ la tensión baja a la cuarta parte: F6 ' + fmt(F6['U']) + ' en todo el rango de S-U11/S-U17 (peor 0,53).', 'Resuelto (D-75)', 'p-ok'),
     ('2', 'Retroceso de F<sub>t</sub> por el bulón', 'Cuando F<sub>t</sub> cambia de signo, la UPN tira del bulón a 50 del asiento: entra en la fatiga con ese brazo.', 'Incorporado', 'p-ok'),
-    ('3', 'Bulón del deslizante y §6.2.2', 'El bulón recibe tracción alternada chica (S13t ' + fmt(S13t['U']) + '). Se acepta sin pretensar.', 'Aceptado (D-76)', 'p-ok'),
+    ('3', 'Bulón del deslizante y §6.2.2', 'El bulón (M20 4.6, D-82) recibe tracción alternada chica (S13t ' + fmt(S13t['U']) + ', con σ_z de la clase 4.6). Se acepta sin pretensar.', 'Aceptado (D-76)', 'p-ok'),
     ('4', 'Bulones pretensados del fijo', 'S15 al pie de la letra del §6.3.2 (N<sub>a</sub> con φ = 0,40 y ν<sub>T</sub>): ' + fmt(S15['U']) + '.', 'Literal', 'p-ok'),
     ('5', 'Distancias a borde de los agujeros', 'CIRSOC 301-2018 t.J.3.4 leída: 26 con borde cortado térmicamente; con cizalla pide 34 y el borde superior (30) no alcanza.', 'Confirmar corte térmico', 'p-warn'),
-    ('6', 'Rozamiento en las 7 posiciones', 'Corrido en RISA (V19_Roz). Gobierna el filete asiento–poste del fijo: S10 ' + fmt(S10['U']) + ' (M308, LC 115, RUEDA DER – CENTRO IZQUIERDO). La torsión de la TS (S5) también se toma de esas corridas.', 'Hecho', 'p-ok'),
+    ('6', 'Rozamiento en las 7 posiciones', 'Corrido en RISA (V19_Roz). Filete asiento–poste del fijo: S10 ' + fmt(S10['U']) + ' (M308, LC 115, RUEDA DER – CENTRO IZQUIERDO). La torsión de la TS (S5) también se toma de esas corridas.', 'Hecho', 'p-ok'),
     ('7', 'M<sub>z</sub> del fijo en el asiento (S-U12)', 'Por equilibrio: el par de bulones a ±60 lleva F<sub>b</sub> = |M<sub>z</sub>|/120 a un voladizo de 20 → M = |M<sub>z</sub>|/6.', 'Resuelto', 'p-ok'),
+    ('9', 'Filete cartela–poste con la excentricidad de F<sub>c</sub>', 'La revisión del 11/12 marcó que S8b no tomaba el momento F<sub>c</sub>·37,5 (resultante a 77,5 del eje, filete a 40). Con el modelo elástico de línea da ' + fmt(peor('S8b')['U']) + ' (cota; con el par horizontal entre W2 y el filete baja a ≈ 0,30).', 'Incorporado', 'p-warn'),
     ('8', 'Aplastamiento del bulón', 'Se toma contra el alma de la UPN 140 (7), la parte más delgada que atraviesa el bulón.', 'Corregido 11/12', 'p-ok'),
 ]
 hall_html = ''.join(f"<div class='card'><div class='hd'><h3 style='margin:0'>{n} · {a}</h3><span class='pill {p}'>{c}</span></div><p style='margin:6px 0 0;font-size:14px'>{b}</p></div>" for n, a, b, c, p in HALL)
@@ -215,7 +216,7 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 
 <h2>1 · Respuesta corta</h2>
 <div class="cards">
-<div class="card"><div class="hd"><h3 style="margin:0">¿Verifica?</h3>{pill(Umax)}</div><p style="margin:6px 0 0">Sí, todo. El peor es el filete asiento–poste del fijo con el rozamiento ({cmax['id']}, {fmt(Umax)}); la fatiga, {fmt(F12['U'])} (F12). El deslizante queda en {fmt(Ud)}.</p></div>
+<div class="card"><div class="hd"><h3 style="margin:0">¿Verifica?</h3>{pill(Umax)}</div><p style="margin:6px 0 0">Sí, todo. El peor es {cmax['titulo'].lower()} ({cmax['id']}, {fmt(Umax)}); el filete asiento–poste del fijo con el rozamiento da {fmt(S10['U'])}; la fatiga, {fmt(F12['U'])} (F12). El deslizante queda en {fmt(Ud)}.</p></div>
 <div class="card"><div class="hd"><h3 style="margin:0">¿La norma al pie de la letra?</h3><span class="pill p-ok">sí</span></div><p style="margin:6px 0 0">Literal o equivalente en estática, soldaduras, bulones y fatiga. Dos decisiones del responsable: §6.2.2 (bulón sin pretensar, D-76) y los supuestos de D-77. Un supuesto abierto: S-U21. Ver sección 3.</p></div>
 <div class="card"><div class="hd"><h3 style="margin:0">¿Por qué cambió tanto antes?</h3><span class="pill p-ok">fatiga K4</span></div><p style="margin:6px 0 0">Con 6,35 la chapa vertical trabajaba casi en el admisible de fatiga y cualquier cambio de geometría se notaba entero. Con ½″ la tensión baja a la cuarta parte. Ver sección 2.</p></div>
 </div>
