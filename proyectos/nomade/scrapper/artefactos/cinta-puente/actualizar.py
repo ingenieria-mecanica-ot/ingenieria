@@ -231,7 +231,7 @@ npz = len(list((R5 / 'fig').glob('grapa-piezas-*.svg')))
 PZ = ''.join(img(f'grapa-piezas-{k}.svg', f'Opción B · planos de pieza, lámina {k} de {npz}.') for k in range(1, npz + 1))
 HEADER = f"""<header>
 {logo}
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U28 (caras de rozamiento sin pintura: suplemento–asiento en los deslizantes y alma de la UPN donde apoya la chapa en los 2 fijos, ISO §6.3.1), S-025 (curvas t.21). A verificar hasta la revisión del responsable (normas §15.1).</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-025 (curvas t.21). A verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
 <div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 10/12 · memoria Rev. 5 · deslizantes: opción B (D-87) · 11/12/2026</div>
 </header>"""
@@ -244,7 +244,7 @@ TOP = f"""
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
-<br><b>Abierto:</b> S-U21, S-U28 (pintura), límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
+<br><b>Abierto:</b> S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
 """
 
 VERIF = f"""
@@ -277,7 +277,7 @@ VERIF = f"""
 GRAPA = f"""
 <h2 id="grapa">Opción B · deslizante con grapa abulonada (ADOPTADA, D-87)</h2>
 <div class="box" style="border-left:4px solid var(--ok)"><b>Adoptada por Fede el 11/12.</b> En los 20 deslizantes sale el bulón sin pretensar que atravesaba chapa vertical y alma de la UPN. La UPN se retiene con una <b>grapa ½″ {g(xe-xg0)}×{g(GEO['ancho_grapa'])}</b> <b>soldada</b> (2 filetes de 8, W10; Fede 11/12) a un <b>suplemento ¾″ {g(xe-xs0)}×{g(LB)}</b>: una sola pieza guiada por la punta del ala, apretada contra el <b>asiento ½″ {g(xe-xa0)}×200</b> por <b>1 M20 HV 10.9 pretensado</b> a {g(XBL)} del eje del poste (ISO 5049-1 §6.3). Las tres piezas son láser. Chapa vertical lisa, calce, poste, cartelas y cubrejuntas: como antes. Uso máximo {pill(UB)} ({cUB['id']}).</div>
-<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U28 caras de rozamiento sin pintura (también el alma de la UPN en los 2 fijos). Definidos por Fede y cerrados: S-U24 (STEP UCP 11/12), S-U25 (la cinta toma el par del levantamiento excéntrico), S-U26 (ISO 7412 10.9 + ISO 4775 + ISO 7416, largos por Shigley), S-U27 (UPN F-24).</div>
+<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · Definidos por Fede y cerrados: S-U28 (caras de rozamiento sin pintura; en los 2 fijos se amola y cepilla el alma de la UPN donde apoya la chapa, ISO §6.3.1), S-U24 (STEP UCP 11/12), S-U25 (la cinta toma el par del levantamiento excéntrico), S-U26 (ISO 7412 10.9 + ISO 4775 + ISO 7416, largos por Shigley), S-U27 (UPN F-24).</div>
 <h3>Cómo trabaja</h3>
 <ul><li><b>Peso:</b> ala inferior de la UPN sobre el calce y el asiento, como antes.</li><li><b>Empuje transversal:</b> alma contra la chapa vertical lisa (G7, G8).</li>
 <li><b>Levantamiento</b> ({fm(GR['Fup']/1e3)} kN ×ν): el ala toca la nariz de la grapa ({g(35.5-xg0)} sobre el ala, {fm(GEO['luz_real'])} de luz sobre la cara inclinada al 8 % del ala, IRAM-IAS U 500-509-2). La nariz apoya en esa cara inclinada y empuja la grapa hacia la punta con 0,08·F<sub>up</sub> (entra en G3 y G12). La grapa hace palanca sobre el canto exterior del suplemento y el bulón la retiene (G1, G1b, G2). El par que queda sobre la UPN lo toma la cinta (S-U25).</li>
@@ -340,7 +340,7 @@ DEC = DEC.replace('<tr><td>D-76</td><td>Bulón del deslizante sin pretensar (§6
                   '<tr><td>D-87</td><td>Deslizantes: opción B, grapa ½″ soldada al suplemento ¾″ con 1 M20 HV 10.9 pretensado.</td><td><span class="pill p-ok">vigente</span></td></tr>'
                   '<tr><td>D-76, D-82, D-85</td><td>Opción A: bulón 4.6 sin pretensar por el alma, colisa y arandela Ø84.</td><td><span class="pill p-bad">descartada</span></td></tr>'
                   '<tr><td>S-U25</td><td>La cinta toma el par del levantamiento excéntrico de la grapa.</td><td><span class="pill p-ok">definido por Fede</span></td></tr>'
-                  '<tr><td>S-U26, S-U27</td><td>Juego ISO 7412 10.9 + ISO 4775 + ISO 7416 con largos por Shigley (M20×75 y M20×50); UPN F-24.</td><td><span class="pill p-ok">cerrado</span></td></tr><tr><td>S-U28</td><td>Caras de rozamiento sin pintura: suplemento–asiento y alma de la UPN en los 2 fijos.</td><td><span class="pill p-warn">a confirmar</span></td></tr>')
+                  '<tr><td>S-U26, S-U27</td><td>Juego ISO 7412 10.9 + ISO 4775 + ISO 7416 con largos por Shigley (M20×75 y M20×50); UPN F-24.</td><td><span class="pill p-ok">cerrado</span></td></tr><tr><td>S-U28</td><td>Caras de rozamiento sin pintura: suplemento–asiento y alma de la UPN en los 2 fijos (amolar y cepillar 200×80, sellar bordes).</td><td><span class="pill p-ok">cerrado</span></td></tr>')
 DEC = DEC.replace('<tr><td>S-U15</td><td>Holgura arandela–radio de la UPN (bulón a 50 del asiento).</td><td><span class="pill p-warn">medir en el CAD</span></td></tr>', '')
 PORQUE = """
 <h2 id="por-que-a">Por qué se descartó la opción A</h2>
