@@ -73,8 +73,8 @@ PIEZAS = [
          nota='Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).'),
     dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
          nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
-    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=8, mat='F-24, chapa 8', origen='chapa láser', cant='20',
-         agujeros=[(40, 20, 22)], nota='Cubre toda la colisa con el bulón en cualquier posición (CIRSOC 301 J.3.2: chapa ≥ 8 sobre ovalados largos).'),
+    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=6.35, mat='F-24, tubo 120×120×6,35', origen='corte del tubo 120×120×6,35 (D-82)', cant='20',
+         agujeros=[(40, 20, 22)], nota='Cubre toda la colisa con el bulón en cualquier posición (CIRSOC 301 J.3.2; con bulón común 4.6 no rige el mínimo de 8, D-82).'),
 ]
 
 def bloque(P):

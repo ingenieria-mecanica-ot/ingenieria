@@ -1,0 +1,117 @@
+% =====================================================================
+%  shigley-tikz.sty — estilos de figuras técnicas tipo Shigley / plano
+%  Laurus / F. Allegri — Rev. 0 (07/12/2026)
+%  Uso: \usepackage{shigley-tikz} en el preámbulo (o en un standalone)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{shigley-tikz}[2026/12/07 Figuras tecnicas estilo Shigley]
+\RequirePackage{amsmath}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,patterns,patterns.meta,shadings,calc,decorations.pathmorphing,
+  decorations.pathreplacing,decorations.markings,positioning,intersections,backgrounds}
+\usepgfplotslibrary{fillbetween}
+
+% ------------------------------------------------------------------ colores
+\definecolor{sgAcero}{RGB}{176,184,192}      % gris acero
+\definecolor{sgPizarra}{RGB}{112,128,150}    % azul pizarra
+\definecolor{sgChapa}{RGB}{214,221,229}      % chapa en vista
+\definecolor{sgChapaOsc}{RGB}{184,195,207}
+\definecolor{sgEje}{RGB}{150,30,30}          % rojo oscuro de ejes
+\definecolor{sgFuerza}{RGB}{24,62,138}       % azul de cargas
+\definecolor{sgReac}{RGB}{150,30,30}         % reacciones
+\definecolor{sgSold}{RGB}{40,40,40}
+\definecolor{sgCota}{RGB}{40,40,40}
+
+% ------------------------------------------------------------------ grosores (tipo plano)
+\tikzset{
+  sg/visible/.style={line width=0.7pt, draw=black},        % arista visible
+  sg/fina/.style={line width=0.35pt, draw=black!75},       % auxiliar
+  sg/oculta/.style={line width=0.45pt, draw=black!70, dash pattern=on 3pt off 1.5pt},
+  % ---- piezas
+  chapa/.style={sg/visible, top color=sgChapa, bottom color=sgChapaOsc},
+  chapa vista/.style={sg/visible, fill=sgChapa!70},
+  chapa corte/.style={sg/visible, fill=white, postaction={pattern={Lines[angle=45,distance=3.2pt,line width=0.35pt]}, pattern color=black!70}},
+  chapa corte inv/.style={sg/visible, fill=white, postaction={pattern={Lines[angle=-45,distance=3.2pt,line width=0.35pt]}, pattern color=black!70}},
+  chapa corte fina/.style={sg/visible, fill=white, postaction={pattern={Lines[angle=45,distance=2pt,line width=0.3pt]}, pattern color=black!70}},
+  perfil/.style={sg/visible, top color=sgAcero!55, bottom color=sgAcero!90},
+  perfil corte/.style={sg/visible, fill=sgAcero!35, postaction={pattern={Lines[angle=45,distance=3.2pt,line width=0.35pt]}, pattern color=black!70}},
+  % ---- cilindros (bulones, pasadores, ejes): brillo al centro
+  cil h/.style={sg/visible, top color=gray!45, bottom color=gray!45, middle color=white},     % eje horizontal
+  cil v/.style={sg/visible, left color=gray!45, right color=gray!45, middle color=white},    % eje vertical
+  bulon/.style={cil h},
+  bulon v/.style={cil v},
+  hex/.style={sg/visible, top color=gray!55, bottom color=gray!55, middle color=gray!8},
+  arandela/.style={sg/visible, fill=gray!25},
+  rosca/.style={line width=0.3pt, draw=black!80},
+  % ---- soldadura
+  soldadura/.style={draw=black, fill=sgSold, line width=0.5pt},
+  % ---- ejes y simetría
+  eje/.style={draw=sgEje, line width=0.4pt, dash pattern=on 7pt off 1.5pt on 1.2pt off 1.5pt},
+  eje gris/.style={draw=black!55, line width=0.35pt, dash pattern=on 7pt off 1.5pt on 1.2pt off 1.5pt},
+  corte/.style={draw=black, line width=0.9pt, dash pattern=on 7pt off 1.5pt on 1.2pt off 1.5pt},
+  % ---- cotas
+  cota/.style={draw=sgCota, line width=0.4pt, {Stealth[length=4pt,width=2.2pt]}-{Stealth[length=4pt,width=2.2pt]}},
+  cota1/.style={draw=sgCota, line width=0.4pt, -{Stealth[length=4pt,width=2.2pt]}},
+  ext/.style={draw=black!60, line width=0.3pt},
+  txtcota/.style={font=\footnotesize, fill=white, inner sep=1pt},
+  % ---- cargas
+  fuerza/.style={draw=sgFuerza, line width=1.3pt, -{Stealth[length=6pt,width=4.5pt]}},
+  fuerza fina/.style={draw=sgFuerza, line width=0.9pt, -{Stealth[length=5pt,width=3.5pt]}},
+  reaccion/.style={draw=sgReac, line width=1.3pt, -{Stealth[length=6pt,width=4.5pt]}},
+  reaccion fina/.style={draw=sgReac, line width=0.9pt, -{Stealth[length=5pt,width=3.5pt]}},
+  momento/.style={draw=sgFuerza, line width=1.1pt, -{Stealth[length=5.5pt,width=4pt]}},
+  rotulo/.style={font=\footnotesize, inner sep=1.5pt},
+  rotulo pieza/.style={font=\footnotesize\itshape, inner sep=1pt},
+  % ---- apoyos / superficies fijas
+  fijo/.style={draw=none, pattern={Lines[angle=45,distance=3pt,line width=0.35pt]}, pattern color=black!70},
+}
+
+% ------------------------------------------------------------------ macros
+% \sgcota{A}{B}{dist}{texto}: cota paralela a AB desplazada 'dist' (cm, + a la izquierda de A->B).
+% Líneas de extensión: arrancan 1 mm separadas de la pieza y pasan 1,5 mm la línea de cota.
+\newcommand{\sgcota}[5][]{%
+  \pgfmathsetmacro\sgs{sign(#4)}\pgfmathsetmacro\sgd{#4}%
+  \coordinate (sgA0) at ($(#2)!\sgs*1mm!90:(#3)$);
+  \coordinate (sgB0) at ($(#3)!\sgs*1mm!-90:(#2)$);
+  \coordinate (sgA1) at ($(#2)!\sgd cm!90:(#3)$);
+  \coordinate (sgB1) at ($(#3)!\sgd cm!-90:(#2)$);
+  \coordinate (sgA2) at ($(#2)!\sgd cm+\sgs*1.5mm!90:(#3)$);
+  \coordinate (sgB2) at ($(#3)!\sgd cm+\sgs*1.5mm!-90:(#2)$);
+  \draw[ext] (sgA0) -- (sgA2); \draw[ext] (sgB0) -- (sgB2);
+  \draw[cota] (sgA1) -- node[txtcota,#1] {#5} (sgB1);}
+% \sgcotasimple{A}{B}{texto}: cota directa entre dos puntos (sin extensiones)
+\newcommand{\sgcotasimple}[4][]{\draw[cota] (#2) -- node[txtcota,#1] {#4} (#3);}
+% \sgmomento{centro}{radio}{ang ini}{ang fin}{texto}
+\newcommand{\sgmomento}[5]{\draw[momento] ($(#1)+(#3:#2)$) arc[start angle=#3, end angle=#4, radius=#2] node[rotulo, sgFuerza] {#5};}
+% \sgsuelo{A}{B}: superficie fija achurada bajo el segmento AB (espesor 2,5 mm)
+\newcommand{\sgsuelo}[2]{\fill[fijo] (#1) rectangle ($(#2)+(0,-2.5mm)$); \draw[sg/visible] (#1) -- (#2);}
+% \sgfilete{P}{dir1}{dir2}{w}: triángulo de filete en la esquina P con catetos w en direcciones (ángulos)
+\newcommand{\sgfilete}[4]{\fill[soldadura] (#1) -- ($(#1)+(#2:#4)$) -- ($(#1)+(#3:#4)$) -- cycle;}
+% \sgcentro{P}{tam}: cruz de centro (eje en las dos direcciones)
+\newcommand{\sgcentro}[2]{\draw[eje] ($(#1)+(-#2,0)$) -- ($(#1)+(#2,0)$); \draw[eje] ($(#1)+(0,-#2)$) -- ($(#1)+(0,#2)$);}
+% \sgpunto{P}: vector saliente (punto en círculo); \sgcruz{P}: vector entrante
+\newcommand{\sgsaliente}[2][sgFuerza]{\draw[#1, line width=0.8pt] (#2) circle (2.2pt); \fill[#1] (#2) circle (0.9pt);}
+\newcommand{\sgentrante}[2][sgFuerza]{\draw[#1, line width=0.8pt] (#2) circle (2.2pt) ($(#2)+(-1.5pt,-1.5pt)$) -- ($(#2)+(1.5pt,1.5pt)$) ($(#2)+(-1.5pt,1.5pt)$) -- ($(#2)+(1.5pt,-1.5pt)$);}
+% \sgrosca{x0}{x1}{yc}{r}{paso}: hilos de rosca vistos de costado (eje horizontal)
+\newcommand{\sgrosca}[5]{\pgfmathsetmacro\sgxb{#1+#5}\foreach \sgx in {#1,\sgxb,...,#2}{\draw[rosca] (\sgx,{#3+#4}) -- ({\sgx+0.5*#5},{#3-#4});}
+  \draw[rosca] (#1,{#3+0.83*#4}) -- (#2,{#3+0.83*#4}); \draw[rosca] (#1,{#3-0.83*#4}) -- (#2,{#3-0.83*#4});}
+
+% ------------------------------------------------------------------ gráficos pgfplots
+\pgfplotsset{
+  sg plot/.style={
+    axis lines=left, axis line style={line width=0.6pt, -{Stealth[length=5pt]}},
+    tick style={line width=0.4pt, black}, tick align=outside, major tick length=3pt,
+    every axis label/.append style={font=\small}, label style={font=\small},
+    ticklabel style={font=\footnotesize, /pgf/number format/use comma, /pgf/number format/1000 sep={\,}},
+    grid=none, legend style={draw=none, fill=none, font=\footnotesize, cells={anchor=west}},
+    every axis plot/.append style={line width=0.9pt, black},
+    clip=false},
+  sg curva/.style={line width=0.9pt, black},
+  sg curva2/.style={line width=0.9pt, black, dash pattern=on 4pt off 2pt},
+  sg curva3/.style={line width=0.9pt, black, dash pattern=on 1pt off 1.5pt},
+  sg punto/.style={only marks, mark=*, mark size=1.8pt, mark options={fill=white, draw=black, line width=0.6pt}},
+  sg punto lleno/.style={only marks, mark=*, mark size=2pt, black},
+}
+\endinput

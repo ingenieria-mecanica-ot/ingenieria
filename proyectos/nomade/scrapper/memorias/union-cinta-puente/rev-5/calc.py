@@ -35,7 +35,7 @@ nu = {'I': 1.5, 'II': 1.33, 'III': 1.2}
 s_lim, t_lim = fy, fy/m.sqrt(3)
 w_lim = min(113*1.5, 127*1.33, 141*1.2)          # ISO t.10, Fe 360, filete, ×ν
 wc_lim = min(130*1.5, 145*1.33, 163*1.2)
-b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, fila 5.6 (cota)
+b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, bulones no calibrados 4.6 (= 5.6 en τ y σL); deslizante M20 4.6 (D-82)
 Ta = 33.2e3                                      # ISO t.14, M20 10.9, μ 0,3, caso I
 FEXX = 480.0                                     # E70 (Fede 10/12: 70 ksi = 482,6 MPa; 480 del lado seguro). S-U09 cerrado
 phi_b, phi_w = 0.90, 0.60                        # CIRSOC 301-2018 F.1 y Tabla J.2.5
@@ -218,17 +218,18 @@ add('S10P', 'Soldaduras', 'Filete asiento–poste del fijo: 6 en todo el períme
     f'RISA ({donde(w)}). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos.', lc=w[3],
     Uc=U10p*w_lim/(phi_w*0.6*FEXX))
 Fup, wup = iface('desl', lambda F: -F[1])          # LC 8–68 (casos I–III); 69–93 son de vuelco (revisión indep.)
-add('S13', 'Bulones', 'Bulón deslizante M20 10.9: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
+add('S13', 'Bulones', 'Bulón deslizante M20 4.6: corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
     f'F_up = {Fup/1e3:.2f} kN; τ = {Fup/245:.1f} ≤ {b_tau:.0f}; σ_L = F_up/(20·7) = {Fup/(20*7.0):.1f} ≤ {b_bear:.0f}',
     max(Fup/245/b_tau, Fup/(20*7.0)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–68 ({donde(wup)}). Aplastamiento en la parte más delgada: alma de la UPN 140 (7; la chapa es de ½″).', lc=wup[2])
 Fr13, wr13 = iface('desl', lambda F: abs(F[2]))
-sz_lim = min(150*1.5, 170*1.33, 188*1.2)
+sz_lim = min(100*1.5, 113*1.33, 125*1.2)               # ISO t.11, no calibrados 4.6: σz 100/113/125 (D-82)
 add('S13t', 'Bulones', 'Bulón deslizante: tracción por el retroceso de F_t (S-U16)', 'ISO 5049-1 §6.2.2, t.11',
     f'F_t = {Fr13/1e3:.2f} kN (×ν); σ_z = F_t/A_s = {Fr13/245:.1f} ≤ {sz_lim:.0f}', Fr13/245/sz_lim,
     f'{donde(wr13)}. Sentido de empuje desconocido: se toma |F_t| completo como tracción. Corte (levantamiento) y tracción no coinciden en la misma dirección; la t.11 no da interacción.', lc=wr13[2])
-sap = Fup*22/4/(80*8**2/6)
-add('S14', 'Bulones', 'Arandela-placa 8 mm sobre el ovalado', 'ISO 5049-1 §5.3', f'σ = {sap:.1f} ≤ 235', sap/s_lim,
-    'El espesor de 8 lo fija la AISC 360-22 J3.2 (≥ 5/16″; S19-4): no sale del tubo.')
+t_ap = 6.35                                          # arandela-placa 80×40×6,35 del tubo 120×120×6,35 (D-82)
+sap = Fup*22/4/(80*t_ap**2/6)
+add('S14', 'Bulones', 'Arandela-placa 80×40×6,35 sobre la colisa', 'ISO 5049-1 §5.3', f'σ = F_up·22/4/(80·6,35²/6) = {sap:.1f} ≤ 235', sap/s_lim,
+    'CIRSOC 301-2018 J.3.2: con bulón común (4.6) la arandela solo tiene que cubrir la colisa; el mínimo de 8 mm rige para bulones de alta resistencia (D-82).')
 Hf, wH = iface('fijo', lambda F: abs(F[0]))
 # Bulones del fijo (revisión indep. 10/12, hallazgo 2): 2 M20 10.9 pretensados a ±60 (STEP UCP Fijo), a 40 sobre el asiento.
 # Esfuerzos del extremo superior del poste (bloque 8, est. 5) tal como los da RISA: el par en el plano del alma (M_z) y la
@@ -267,7 +268,7 @@ R13, v13, w13, up13 = _b13c()
 v13 = [v13[0]*1e3, v13[1]*1e3, v13[2]*1e3, v13[3]*1e6, v13[4]*1e6, v13[5]*1e6]
 add('S13b', 'Bulones', 'Bulón deslizante único (1 M20 centrado): M_z del extremo del poste = 0 en RISA', 'ISO 5049-1 §6.2.2, t.11',
     f'M_z = {v13[5]/1e6:.2f} kN·m (extremo liberado en RISA, todos los deslizantes y LC); R = F_up = {R13/1e3:.2f} kN; τ = {R13/245:.1f} ≤ {b_tau:.0f}; σ_L = R/(20·7) = {R13/(20*7.0):.1f} ≤ {b_bear:.0f}',
-    max(R13/245/b_tau, R13/(20*7.0)/b_bear), f'RISA {_RUN} ({donde(w13)}). Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).', lc=w13[3])
+    max(R13/245/b_tau, R13/(20*7.0)/b_bear), f'RISA {_RUN} ({donde(w13)}). Bulón M20 4.6 a cortante en la colisa (t.11, no calibrados).', lc=w13[3])
 
 
 # Revisión independiente (hallazgo 1): en B y en la L el lado exterior del poste queda bajo la esquina de la L (radio) o al ras:

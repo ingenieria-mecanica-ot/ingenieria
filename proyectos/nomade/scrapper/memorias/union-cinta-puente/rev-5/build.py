@@ -219,7 +219,7 @@ Fijo, a los extremos & t.J.3.4 & 26 & 40 & \cumple\\
 Deslizante, colisa 22×50 & t.J.3.3, ovalado largo M20 & 22×50 & 22×50 & \cumple\\
 Deslizante, al borde superior & t.J.3.4 + t.J.3.5 ($C_2=0$, eje paralelo al borde) & 26 & 30 & \cumple\\
 Deslizante, a los extremos & t.J.3.4 + t.J.3.5 ($C_2=0{,}75d=15$, eje perpendicular) & 41 & 100 & \cumple\\
-Arandela-placa sobre la colisa & J.3.2, $\ge8$ de grado estructural, cubre el óvalo & 8 & 8 (80×40) & \cumple\\
+Arandela-placa sobre la colisa & J.3.2, bulón común (4.6): cubrir el óvalo ($\ge8$ solo con alta resistencia) & cubre 22×50 & 80×40×6,35 & \cumple\\
 \bottomrule\end{tabular}\end{center}
 Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, plasma u oxicorte); con bordes cizallados la t.J.3.4 pide 34 y el borde superior (30) no alcanza. El uso de ovalados largos lo aprueba el responsable (J.3.2); solo en una de las partes unidas (la chapa vertical) y, si la unión es de tipo aplastamiento (bulón sin pretensar), con la dimensión mayor normal a la fuerza: el levantamiento es vertical y la colisa horizontal (cumple); $F_t$ tracciona el bulón (no lo corta).
 
@@ -260,12 +260,12 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
                  'Cada pieza con su diagrama de cuerpo libre, la fórmula, la cláusula, los valores y el resultado por la ISO 5049-1, con CIRSOC 301-2018 y Shigley al lado.'),
          fuera_alcance='la cinta y su larguero (tercero); el control con IDEA StatiCa (licencia pendiente).',
          recomendacion=(f"Configuración adoptada (D-75, D-76): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \\textbf{{asiento 94×200 y chapa vertical 80×200 de ½″ en los 22}}, calce 20×180×6,35 con doble filete, poste de 190,95, "
-                        "1 M20 sin pretensar en colisa en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. "
+                        "1 M20 4.6 sin pretensar en colisa (arandela-placa 6,35) en los deslizantes y 2 M20 pretensados en los fijos, bulones a 50 del asiento. "
                         f"Máximo estático {fm(Us, 2)} ({cs['id']}: filete asiento–poste del fijo contado solo en las caras planas, cota; con el perímetro completo de D-69, S10P = {fm(K['S10P']['U'], 2)}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
                         "Fijar los 22 apoyos no conviene (corrida V19\\_V2\\_Fijo: el larguero de la cinta llega a 3,29). "
                         "\\textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77)."))
 B = {}
-B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de ½″ (D-75); calce 20×180×6,35; 1 M20 sin pretensar en colisa a 50 (D-76)'),
+B['CASOS'] = [fila('Deslizantes (20)', 'asiento 94×200 y chapa 80×200 de ½″ (D-75); calce 20×180×6,35; 1 M20 4.6 sin pretensar en colisa 22×50 a 50, arandela-placa 80×40×6,35 (D-76, D-82)'),
               fila('Fijos (2, extremo H)', 'asiento 94×200 y chapa 80×200 de ½″; calce 20×180; 2 M20 pretensados a ±60, a 50'),
               fila('Común', 'poste 80×80×6,35; cartelas 65×65 y cubrejuntas 50×150 del tubo 120')]
 B['RESUMEN_PORTADA'] = [fila('Verificación estática (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
@@ -314,7 +314,7 @@ B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho'),
                   fila('Revisión independiente', '10/12: incorporada salvo lo que define el responsable (F6, §6.2.2, S-U11, S-U17, decisiones)'), fila('Registro de supuestos', 'Hecho')]
 SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2', fuente='ISO 5049-1 t.21, cotejo 10/12', impacto='fatiga', estado='a verificar'),
-       dict(id='S-027', dato='Espesor de arandela-placa', valor='8 mm', fuente='CIRSOC 301-2018 J.3.2 (leída 10/12)', impacto='S14', estado='cerrado'),
+       dict(id='S-027', dato='Espesor de arandela-placa', valor='6,35 mm (80×40, del tubo 120×120×6,35) con bulón M20 4.6', fuente='CIRSOC 301-2018 J.3.2 (leída 11/12): el mínimo de 8 rige solo con bulones de alta resistencia; D-82', impacto='S13t, S14', estado='cerrado'),
        dict(id='S-U19', dato='Equivalencia F-24 (IRAM) y Fe 360 (ISO 630) para las tablas de la ISO', valor='$R_{p0,2}=235$ en los dos ($e\\le16$)', fuente='IRAM-IAS U 500-503 t.1; D-78 (Fede)', impacto='todas', estado='cerrado'),
        dict(id='S-U20', dato='Largo de apriete de los bulones del fijo', valor='$l_g=27{,}7$ (12,7 + 7 + 2×4): $\\varphi=0{,}40$', fuente='arandelas de 4 mm (Fede, D-78)', impacto='S15', estado='cerrado'),
        dict(id='S-U01', dato='Casos constructivos de la t.18', valor='452 (K4) chapa y asiento–poste; 331, 342, 345 (K3)', fuente='t.18 leída el 10/12', impacto='fatiga', estado='a verificar'),

@@ -96,7 +96,7 @@ planos = planos.replace(
     '<p class="small">Vista de frente y de canto de cada placa, cotas desde bordes, agujeros y colisa acotados, material, origen y cantidad '
     'por puente: P1 asiento 94×200×½″ (22), P2 chapa vertical del deslizante 80×200×½″ con colisa 22×50 (20), P4 chapa vertical del fijo '
     '80×200×½″ con 2 Ø22 a ±60 (2), P5 calce 20×180×6,35 (22), P6 cartela G10 65×65×6,35 con despunte 10 y chaflán 32,5 (44), P7 cubrejunta 50×150×6,35 (44), P8 '
-    'arandela-placa 80×40×8 (20). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
+    'arandela-placa 80×40×6,35 del tubo 120×120×6,35 (20; D-82). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
 planos = planos.replace('<h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>', '<h2>Planos de detalle y de piezas (para el CAD)</h2>')
 
 # visor: leyenda, texto y casillas
@@ -115,7 +115,7 @@ viewer = re.sub(r'<p class="small" style="margin-top:6px">Sección del puente.*?
                 'Cinta: STEP FLB Rev. L, subida 27 mm para que la UPN apoye a 210 sobre el TS como en el diseño final (D-73). '
                 'Piezas de la unión armadas con las medidas de los STEP UCP del 10/12 (20:59) y D-75/D-76: poste 80×80×6,35 de 190,95, '
                 'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas G10 de 65×65 con despunte 10 y chaflán 32,5 y cubrejuntas 50×150 de 6,35, '
-                'arandela-placa 80×40×8 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
+                'arandela-placa 80×40×6,35 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
 
 # ------------------------------------------------------------------ malla: sin las piezas viejas; cinta subida 27 mm
 mesh = json.loads(t[i_mesh + len('<script>const U6MESH='):t.index('</script>', i_mesh)].strip().rstrip(';'))
@@ -153,15 +153,15 @@ caja(1,XI-T,XI,YA,YA+80,-100,100,mN,'comun');                   // chapa vertica
 caja(1,-9.5,10.5,YA,YA+TP,-90,90,mN,'comun');                    // calce 20×180×6,35
 caja(1,-25,25,-60,90,40,40+TP,mN,'comun');caja(1,-25,25,-60,90,-40-TP,-40,mN,'comun');   // cubrejuntas 50×150
 cartela(1);cartela(-1);                                          // cartelas 65×65×6,35
-// deslizante: 1 M20 en colisa + arandela-placa 80×40×8; fijo: 2 M20 a ±60
-caja(1,XI-T-8,XI-T,YB-20,YB+20,-40,40,mN,'desl');
-cil(XI-T-8-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-8-13,XI-T-8,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
+// deslizante: 1 M20 4.6 en colisa + arandela-placa 80×40×6,35; fijo: 2 M20 a ±60
+caja(1,XI-T-TP,XI-T,YB-20,YB+20,-40,40,mN,'desl');
+cil(XI-T-TP-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-TP-13,XI-T-TP,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
 [-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
-const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20 10.9 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa de 8 (D-76). Uso máximo '+'__UD__'+'.',
+const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa 80×40×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
-lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
+lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 4.6 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');
 lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
 let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');
  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}
@@ -197,7 +197,7 @@ HEADER = f"""<header>
 TOP = f"""
 <div class="decision">
 <div class="dcell"><b>Configuración decidida (D-75, D-76)</b><span>22 apoyos con asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95, bulones a 50 del asiento.</span></div>
-<div class="dcell"><b>Deslizantes (20)</b><span>1 M20 10.9 sin pretensar en colisa 22×50, arandela-placa 8. Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
+<div class="dcell"><b>Deslizantes (20)</b><span>1 M20 4.6 sin pretensar en colisa 22×50, arandela-placa 80×40×6,35 (D-82). Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
 <div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}, con el rozamiento).</span></div>
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
