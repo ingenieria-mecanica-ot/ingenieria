@@ -6,73 +6,73 @@
 \begin{document}
 \noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
 \begin{tikzpicture}[x=0.09cm,y=0.09cm]
-\draw[chapa corte inv] (20.00,0.00) rectangle (92.00,12.70);
+\draw[chapa corte inv] (20.00,0.00) rectangle (93.00,12.70);
 \draw[sg/fina] (55.00,0.00)--(55.00,12.70) (77.00,0.00)--(77.00,12.70);
 \draw[eje gris] (66.00,-30.00)--(66.00,42.70);
 \draw[fuerza] (22.00,-32.00)--(22.00,-1.00); \node[rotulo,anchor=north,text=sgFuerza] at (22.00,-32.00) {$F_{up}$};
 \draw[reaccion] (66.00,42.70)--(66.00,13.70); \node[rotulo,anchor=south,text=sgReac] at (66.00,42.70) {$N$ (bulón)};
-\draw[reaccion] (90.00,-32.00)--(90.00,-1.00); \node[rotulo,anchor=north,text=sgReac] at (90.00,-32.00) {$R$ (borde del suplemento)};
+\draw[reaccion] (91.00,-32.00)--(91.00,-1.00); \node[rotulo,anchor=north,text=sgReac] at (91.00,-32.00) {$R$ (borde del suplemento)};
 \sgcota[]{20.00,12.70}{66.00,12.70}{2.4}{46}
-\sgcota[]{66.00,12.70}{92.00,12.70}{2.4}{26}
-\sgcota[]{20.00,12.70}{92.00,12.70}{4.2}{72}
-\node[rotulo,anchor=west] at (104.00,6.35) {$N = F_{up}\,\dfrac{72}{26}$,\quad $R = N - F_{up}$};
+\sgcota[]{66.00,12.70}{93.00,12.70}{2.4}{27}
+\sgcota[]{20.00,12.70}{93.00,12.70}{4.2}{73}
+\node[rotulo,anchor=west] at (105.00,6.35) {$N = F_{up}\,\dfrac{73}{27}$,\quad $R = N - F_{up}$};
 \end{tikzpicture}
 
 \newpage
 \noindent\begin{minipage}[t]{0.49\linewidth}
 \textbf{P1B · Asiento ampliado del deslizante (opción B)}\\[1mm]
 \begin{tikzpicture}
-\draw[chapa vista] (0.00,0.00) rectangle (8.85,6.15);
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,6.19);
 \draw[sg/visible,fill=white] (4.42,5.00) circle (0.49);
 \sgcentro{4.42,5.00}{0.71}
 \sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
-\sgcota[]{0.00,0.00}{0.00,6.15}{0.55}{139}
-\sgcota[]{0.00,6.15}{4.42,6.15}{0.45}{100}
-\sgcota[]{4.42,6.15}{8.85,6.15}{0.45}{100}
+\sgcota[]{0.00,0.00}{0.00,6.19}{0.55}{140}
+\sgcota[]{0.00,6.19}{4.42,6.19}{0.45}{100}
+\sgcota[]{4.42,6.19}{8.85,6.19}{0.45}{100}
 \sgcota[]{8.85,0.00}{8.85,5.00}{-0.45}{113}
 \node[rotulo,anchor=south west] at (4.95,5.40) {Ø22};
-\draw[chapa corte] (10.84,0.00) rectangle (11.40,6.15);
-\sgcota[]{10.84,6.15}{11.40,6.15}{0.45}{12,7}
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,6.19);
+\sgcota[]{10.84,6.19}{11.40,6.19}{0.45}{12,7}
 \node[rotulo,anchor=north] at (11.12,-0.18) {canto};
 \node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
 \end{tikzpicture}\\[1mm]
-{\small 200 × 139 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a 66 del eje del poste y a 26 del borde exterior.}
+{\small 200 × 140 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a 66 del eje del poste y a 27 del borde exterior.}
 \end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
 \textbf{P9 · Grapa (opción B)}\\[1mm]
 \begin{tikzpicture}
-\draw[chapa vista] (0.00,0.00) rectangle (4.40,3.96);
+\draw[chapa vista] (0.00,0.00) rectangle (4.40,4.01);
 \draw[sg/visible,fill=white] (2.20,2.53) circle (0.60);
 \sgcentro{2.20,2.53}{0.88}
 \sgcota[]{0.00,0.00}{4.40,0.00}{-0.55}{80}
-\sgcota[]{0.00,0.00}{0.00,3.96}{0.55}{72}
-\sgcota[]{0.00,3.96}{2.20,3.96}{0.45}{40}
-\sgcota[]{2.20,3.96}{4.40,3.96}{0.45}{40}
+\sgcota[]{0.00,0.00}{0.00,4.01}{0.55}{73}
+\sgcota[]{0.00,4.01}{2.20,4.01}{0.45}{40}
+\sgcota[]{2.20,4.01}{4.40,4.01}{0.45}{40}
 \sgcota[]{4.40,0.00}{4.40,2.53}{-0.45}{46}
 \node[rotulo,anchor=south west] at (2.86,3.02) {Ø22};
-\draw[chapa corte] (6.88,0.00) rectangle (7.57,3.96);
-\sgcota[]{6.88,3.96}{7.57,3.96}{0.45}{12,7}
+\draw[chapa corte] (6.88,0.00) rectangle (7.57,4.01);
+\sgcota[]{6.88,4.01}{7.57,4.01}{0.45}{12,7}
 \node[rotulo,anchor=north] at (7.22,-0.22) {canto};
 \node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
 \end{tikzpicture}\\[1mm]
-{\small 80 × 72 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.}
+{\small 80 × 73 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.}
 \end{minipage}
 \par\vspace{6mm}\noindent\begin{minipage}[t]{0.49\linewidth}
 \textbf{P10 · Suplemento (opción B)}\\[1mm]
 \begin{tikzpicture}
-\draw[chapa vista] (0.00,0.00) rectangle (4.40,3.00);
+\draw[chapa vista] (0.00,0.00) rectangle (4.40,3.05);
 \draw[sg/visible,fill=white] (2.20,1.57) circle (0.60);
 \sgcentro{2.20,1.57}{0.88}
 \sgcota[]{0.00,0.00}{4.40,0.00}{-0.55}{80}
-\sgcota[]{0.00,0.00}{0.00,3.00}{0.55}{54,5}
-\sgcota[]{0.00,3.00}{2.20,3.00}{0.45}{40}
-\sgcota[]{2.20,3.00}{4.40,3.00}{0.45}{40}
+\sgcota[]{0.00,0.00}{0.00,3.05}{0.55}{55,5}
+\sgcota[]{0.00,3.05}{2.20,3.05}{0.45}{40}
+\sgcota[]{2.20,3.05}{4.40,3.05}{0.45}{40}
 \sgcota[]{4.40,0.00}{4.40,1.57}{-0.45}{28,5}
 \node[rotulo,anchor=south west] at (2.86,2.06) {Ø22};
-\draw[chapa corte] (6.88,0.00) rectangle (7.92,3.00);
-\sgcota[]{6.88,3.00}{7.92,3.00}{0.45}{19,05}
+\draw[chapa corte] (6.88,0.00) rectangle (7.92,3.05);
+\sgcota[]{6.88,3.05}{7.92,3.05}{0.45}{19,05}
 \node[rotulo,anchor=north] at (7.40,-0.22) {canto};
 \node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
 \end{tikzpicture}\\[1mm]
-{\small 80 × 54.5 × 19,05; F-24, chapa ¾″; origen: chapa láser; cantidad por puente: 20.\\ Una pieza, SIN SOLDAR: la aprieta el bulón HV contra el asiento; caras sin pintura ($\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.}
+{\small 80 × 55.5 × 19,05; F-24, chapa ¾″; origen: chapa láser; cantidad por puente: 20.\\ Una pieza, SIN SOLDAR: la aprieta el bulón HV contra el asiento; caras sin pintura ($\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.}
 \end{minipage}
 \end{document}

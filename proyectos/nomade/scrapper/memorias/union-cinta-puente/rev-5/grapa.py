@@ -27,7 +27,7 @@ T, T6 = 12.7, 6.35
 # v4 (Fede 11/12: sin soldar placas de 6,35; puede no salir del tubo): grapa ½″ y suplemento de UNA pieza de ¾″ (19,05), las dos
 # láser, SIN SOLDAR: el bulón HV pretensado aprieta grapa + suplemento + asiento y el retroceso pasa por rozamiento (ISO §6.3.1).
 TG, TS = 12.7, 19.05
-XG0, XS0, XE, XB, B = 20.0, 37.5, 92.0, 66.0, 80.0     # bulón a 66: 26 al borde exterior y 3,5 de luz tuerca–filete W6
+XG0, XS0, XE, XB, B = 20.0, 37.5, 93.0, 66.0, 80.0     # bulón a 66: 27 al borde exterior (1 de margen sobre los 26) y 3,5 de luz tuerca–filete W6
 W_AS = XE + 47.0
 F_p = 0.7*900*245                                      # pretensado ISO §6.3 (0,7·R_p0,2·A_s), 10.9
 MU, NU_T = 0.30, 1.4                                   # ISO t.12 (superficies limpias, como los fijos) y t.13 caso I
@@ -163,7 +163,7 @@ PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=20
       dict(cod='P9', nombre='Grapa (opción B)', L=B, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            agujeros=[(B/2, XB - XG0, 22)], nota='Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.'),
       dict(cod='P10', nombre='Suplemento (opción B)', L=B, A=XE - XS0, t=19.05, mat='F-24, chapa ¾″', origen='chapa láser', cant='20',
-           agujeros=[(B/2, XB - XS0, 22)], nota='Una pieza, SIN SOLDAR: la aprieta el bulón HV contra el asiento; caras sin pintura ($\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.')]
+           agujeros=[(B/2, XB - XS0, 22)], nota='Una pieza, SIN SOLDAR: la aprieta el bulón HV contra el asiento; caras sin pintura ($\\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.')]
 DOCB = (r"""\documentclass[10pt]{article}
 \usepackage[a4paper,landscape,margin=1.2cm]{geometry}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}

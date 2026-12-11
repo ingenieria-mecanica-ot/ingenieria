@@ -20,16 +20,16 @@
    "id": "G2",
    "titulo": "Bulón M20 HV 10.9 pretensado: tracción exterior (palanca)",
    "ref": "ISO 5049-1 §6.3.2 · Shigley §8-7",
-   "eq": "N = F_up·(92 − 20)/(92 − 66) = 7.08 kN ≤ N_a = 44.1 kN",
-   "U": 0.1605,
+   "eq": "N = F_up·(93 − 20)/(93 − 66) = 6.91 kN ≤ N_a = 44.1 kN",
+   "U": 0.1567,
    "nota": "Palanca con apoyo en el borde exterior del suplemento (cota). N_a como en S15."
   },
   {
    "id": "G3",
    "titulo": "Suplemento ¾″ sin soldar: retroceso por rozamiento",
    "ref": "ISO 5049-1 §6.3.1, t.12, t.13",
-   "eq": "T_a = (F − N)·μ·n/ν_T = (154.3 − 7.1)·0,30·1/1,4 = 31.6 kN ≥ F_t = 2.99 kN",
-   "U": 0.0948,
+   "eq": "T_a = (F − N)·μ·n/ν_T = (154.3 − 6.9)·0,30·1/1,4 = 31.6 kN ≥ F_t = 2.99 kN",
+   "U": 0.0947,
    "nota": "Un plano de rozamiento (suplemento–asiento), con la tracción del levantamiento descontada aunque no coincidan. Caras de contacto sin pintura (μ 0,30, como los fijos). F_t ×ν contra T_a con ν_T del caso I (cota)."
   },
   {
@@ -42,10 +42,10 @@
   },
   {
    "id": "G4",
-   "titulo": "Asiento ½″ ampliado (139): voladizo cara del poste – bulón",
+   "titulo": "Asiento ½″ ampliado (140): voladizo cara del poste – bulón",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "M = N·(66 − 40) = 0.184 kN·m (cota); σ = M/(200·12,7²/6) = 34.2 MPa ≤ 235",
-   "U": 0.1457,
+   "eq": "M = N·(66 − 40) = 0.180 kN·m (cota); σ = M/(200·12,7²/6) = 33.4 MPa ≤ 235",
+   "U": 0.1422,
    "nota": ""
   },
   {
@@ -68,26 +68,26 @@
    "id": "G6",
    "titulo": "Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)",
    "ref": "CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)",
-   "eq": "mín(92 − 66, 66 − 37,5) = 26.0 ≥ 26",
-   "U": 1.0,
+   "eq": "mín(93 − 66, 66 − 37,5) = 27.0 ≥ 26",
+   "U": 0.963,
    "nota": ""
   }
  ],
  "geo": {
   "asiento": [
    -47,
-   92.0
+   93.0
   ],
-  "ancho_asiento": 139.0,
+  "ancho_asiento": 140.0,
   "largo": 80.0,
   "suplemento": [
    37.5,
-   92.0,
+   93.0,
    19.05
   ],
   "grapa": [
    20.0,
-   92.0,
+   93.0,
    12.7
   ],
   "bulon_x": 66.0,
@@ -95,7 +95,7 @@
   "l_min": 73.45,
   "l": 75,
   "rosca_en_apriete": 10.45,
-  "kg_extra_apoyo": 1.96
+  "kg_extra_apoyo": 1.98
  },
  "Fup": 2556.0,
  "Ft": 2991.0

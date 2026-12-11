@@ -38,3 +38,14 @@ Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuest
 - Artefacto VYvm9CEEt2EKNXKhw4MJRD publicado con la versión del repo (1796995471-5211), por pedido de Fede (opción A) sobre dos publicaciones paralelas del asistente.
 - Bulón: M20×60 sirve para fijos y deslizantes en todas las opciones de arandela (apriete 27,7 a 31,7 + tuerca 18–20 + ≈5).
 - **Abierto:** arandela del deslizante. Fede no quiere arandela-placa de 8 (P8). CIRSOC 301 J.3.2 la exige sobre ovalado largo. Opciones: (1) colisa corta 22×26 con arandela normal (recomendada); (2) arandela de 6,35 como apartamiento registrado; (3) placa de 8. Hasta que decida, planos y cálculo siguen con P8.
+
+## 11 dic, tarde: cierre con la opción B (D-85)
+- Fede: "si da con eso cerramos con eso"; pidió planos completos y cálculo detallado de B y aclarar el descarte de A.
+- M20×60 no alcanza en B: apriete asiento 12,7 + suplemento 19,05 + grapa 12,7 + 2 arandelas HV 4 = 52,45; con tuerca 16 y salida pide 73,5 → M20×75 HV. El suplemento ¾″ lo fija la altura del ala de la UPN sobre el asiento y la grapa ½″ la flexión en el agujero (G1b con 6,35 daba 1,34). Mismo sistema HV que los fijos, otro largo.
+- Borde del agujero llevado a 27 (asiento a +93, grapa 73, suplemento 55,5): G6 0,96.
+- `rev-4/detalles/detalles.py` genera ahora también `detalles-B-union-cinta-puente.pdf` (corte, lateral, detalle A, lista de piezas).
+- Artefacto: pestaña B adoptada por defecto, con planos, cálculo desarrollado (ecuación de cada G), supuestos de B; los botones del visor 3D cambian la pestaña de abajo (desl→A, grapa→B, fijo→A). Comparación con el porqué del descarte de A.
+- Registro: D-85, D-86; A, todo-fijo, buje/calibrado y suplemento soldado a DESCARTES; S-U15, S-U16, S-027 no aplican; nuevos S-U22, S-U23, S-U24.
+- Nota: el asistente publicó en paralelo (b012) una arandela redonda Ø84 para la A rotulada "D-85" y "S-U21 aceptado (10/12)"; la A quedó descartada y D-85 en el repo es la opción B. S-U21 sigue "a confirmar" en supuestos.csv hasta que Fede lo confirme acá.
+- Pendiente: revisión independiente de la parte B, CAD, S-U21/22/23/24.
+
