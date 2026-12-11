@@ -148,12 +148,12 @@ function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(10,
  const xd=sx*40; m.scale.set(-s*sx,1,1); m.position.set(s*(XP-xd),Y0,-TP/2); scene.add(m); piezas.comun.push(m);});}
 // poste 80×80×6,35 (4 paredes)
 caja(1,-40,40,0,HP,-40,-40+TP,mN,'comun');caja(1,-40,40,0,HP,40-TP,40,mN,'comun');caja(1,-40,-40+TP,0,HP,-40+TP,40-TP,mN,'comun');caja(1,40-TP,40,0,HP,-40+TP,40-TP,mN,'comun');
-caja(1,-47,47,HP,YA,-100,100,mN,'a94');                        // asiento 94×200×½″ (opción A y fijos)
-caja(1,-50,92,HP,YA,-100,100,mN,'grapa');                      // opción B: asiento 142 (STEP UCP Móvil 11/12)
-caja(1,37.5,92,YA,YA+19.05,-40,40,mN,'grapa');                 // suplemento ¾″ sin soldar
-caja(1,17,92,YA+19.05,YA+31.75,-32,32,mN,'grapa');             // grapa ½″
-[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(10,10,75,24);const m=new THREE.Mesh(g,mB);m.position.set(s*(XP-65),Y0+YA+31.75+13-37.5,0);scene.add(m);piezas.grapa.push(m);});
-caja(1,49,81,YA+31.75,YA+31.75+13,-16,16,mB,'grapa');caja(1,49,81,HP-16,HP,-16,16,mB,'grapa');
+caja(1,-50,50,HP,YA,-100,100,mN,'a94');                      // asiento del fijo 100 (STEP 11/12 17:31)                        // asiento 94×200×½″ (opción A y fijos)
+caja(1,-50,95,HP,YA,-100,100,mN,'grapa');                      // opción B: asiento 142 (STEP UCP Móvil 11/12)
+caja(1,37.5,95,YA,YA+19.05,-40,40,mN,'grapa');                 // suplemento ¾″ sin soldar
+caja(1,20,95,YA+19.05,YA+31.75,-32,32,mN,'grapa');             // grapa ½″
+[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(10,10,75,24);const m=new THREE.Mesh(g,mB);m.position.set(s*(XP-68),Y0+YA+31.75+13-37.5,0);scene.add(m);piezas.grapa.push(m);});
+caja(1,52,84,YA+31.75,YA+31.75+13,-16,16,mB,'grapa');caja(1,52,84,HP-16,HP,-16,16,mB,'grapa');
 caja(1,XI-T,XI,YA,YA+80,-100,100,mN,'comun');                   // chapa vertical 80×200×½″
 caja(1,-9.5,10.5,YA,YA+TP,-90,90,mN,'comun');                    // calce 20×180×6,35
 caja(1,-25,25,-60,90,40,40+TP,mN,'comun');caja(1,-25,25,-60,90,-40-TP,-40,mN,'comun');   // cubrejuntas 50×150
@@ -162,11 +162,11 @@ cartela(1);cartela(-1);                                          // cartelas 65�
 caja(1,XI-T-6.35,XI-T,YB-20,YB+20,-40,40,mN,'desl');
 cil(XI-T-6.35-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-6.35-13,XI-T-6.35,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
 [-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
-const INFO={grapa:'<b>Deslizante, opción B</b> (adoptada, D-85). Sin bulón por el alma: grapa ½″ (75×64) soldada a un suplemento ¾″ (54,5×80) sobre el asiento ampliado a 142, apretados por 1 M20×75 HV 10.9 pretensado. Levantamiento a la nariz de la grapa, retroceso al canto del suplemento; la cinta corre libre. Ver la pestaña B.',desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa 80×40×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
+const INFO={grapa:'<b>Deslizante, opción B</b> (adoptada, D-85). Sin bulón por el alma: grapa ½″ (75×64) soldada a un suplemento ¾″ (57,5×80) sobre el asiento ampliado a 145, apretados por 1 M20×75 ISO 7412 10.9 pretensado. Levantamiento a la nariz de la grapa, retroceso al canto del suplemento; la cinta corre libre. Ver la pestaña B.',desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa 80×40×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
-lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');lab('grapa ½″ + suplemento ¾″, M20 HV pretensado',[XP-65,Y0+YA+50,60],'grapa');lab('asiento 142',[XP-90,Y0+YA,110],'grapa');
+lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');lab('grapa ½″ + suplemento ¾″, M20 HV pretensado',[XP-68,Y0+YA+50,60],'grapa');lab('asiento 145',[XP-90,Y0+YA,110],'grapa');
 lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
 let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');piezas.a94.forEach(m=>m.visible=o!=='grapa');piezas.grapa.forEach(m=>m.visible=o==='grapa');
  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}
@@ -194,21 +194,22 @@ setPos('grapa');place();
 # ------------------------------------------------------------------ parte nueva de arriba
 HEADER = f"""<header>
 {logo}
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U15 (holgura arandela–UPN, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U22 (caras de rozamiento sin pintura), S-U23 (bulonería HV: CIRSOC 305 sin leer completa), S-U24 (luz tuerca–W6, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
-<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 10/12 · memoria Rev. 5 · 11/12/2026</div>
+<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP Fijo y Móvil del 11/12 (17:31) · deslizantes: opción B (D-85) · memoria Rev. 5 · 11/12/2026</div>
 </header>"""
 
+GR = json.loads((R5 / 'grapa.json').read_text(encoding='utf-8'))
 TOP = f"""
 <div class="decision">
-<div class="dcell"><b>Configuración decidida (D-75, D-76)</b><span>22 apoyos con asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95, bulones a 50 del asiento.</span></div>
-<div class="dcell"><b>Deslizantes (20)</b><span>1 M20×60 4.6 sin pretensar en colisa 22×50, arandela-placa 80×40×6,35 (D-82). Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
-<div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
+<div class="dcell"><b>Configuración final (D-75, D-85; STEP 11/12)</b><span>22 apoyos con chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95. Asiento ½″: 100×200 en los fijos, 145×200 en los deslizantes.</span></div>
+<div class="dcell"><b>Deslizantes (20) · opción B</b><span>Grapa ½″ 75×64 soldada (W10) al suplemento ¾″ 57,5×80, 1 M20×75 ISO 7412 10.9 pretensado a 68; chapa vertical lisa. Uso máximo {pill(max(c['U'] for c in GR['checks']))} (G1b).</span></div>
+<div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20 ISO 7412 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 
-<div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
-<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Deslizantes con la opción B (D-85; la A, descartada por norma, queda en su pestaña). Fijos: asiento 100 del STEP final; sus verificaciones usan el asiento de 94 (cota: el de 100 tiene más inercia). Supuestos S-U11, S-U14 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78); S-U15, S-U16 y S-027 no aplican con la B.
+<br><b>Abierto:</b> S-U21; S-U22 (caras sin pintura); S-U23 (CIRSOC 305 completa: hilos libres, sobresaliente y método de pretensado); S-U24 (llave en la tuerca, CAD); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -244,23 +245,23 @@ UB = max(c['U'] for c in GR['checks'] if c['id'] != 'G6')
 img = lambda f, alt: f'<figure style="margin:10px 0"><img src="{f}" alt="{alt}" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"><figcaption class="small">{alt}</figcaption></figure>'
 GRAPA = f"""
 <h2 id="grapa">Opción B · deslizante con grapa abulonada (adoptada, D-85)</h2>
-<div class="box" style="border-left:4px solid var(--warn)"><b>Adoptada por Fede (D-85, 11/12).</b> Saca el bulón sin pretensar que atraviesa chapa vertical y alma de la UPN (el que choca con ISO 5049-1 §6.2.2 y CIRSOC 301 J.3.1(b) por fatiga y vibración). La UPN se retiene con una grapa de ½″ soldada a un suplemento de ¾″ (<b>una sola pieza</b>, 2 filetes 5 laterales, W10), sobre el asiento ampliado a 142, todo apretado por 1 M20×75 HV 10.9 <b>pretensado</b> (mismo juego EN 14399 que los fijos, ISO §6.3). Fijos, chapa vertical, calce, poste, cartelas y cubrejuntas: sin cambios.</div>
+<div class="box" style="border-left:4px solid var(--warn)"><b>Adoptada por Fede (D-85, 11/12).</b> Saca el bulón sin pretensar que atraviesa chapa vertical y alma de la UPN (el que choca con ISO 5049-1 §6.2.2 y CIRSOC 301 J.3.1(b) por fatiga y vibración). La UPN se retiene con una grapa de ½″ soldada a un suplemento de ¾″ (<b>una sola pieza</b>, 2 filetes 5 laterales, W10), sobre el asiento ampliado a 145, todo apretado por 1 M20×75 ISO 7412 10.9 <b>pretensado</b> (misma familia ISO 7412 que los fijos, ISO §6.3). Fijos, chapa vertical, calce, poste, cartelas y cubrejuntas: sin cambios.</div>
 <h3>Cómo trabaja</h3>
 <ul><li><b>Peso:</b> igual que hoy, por el calce al asiento.</li><li><b>Empuje transversal:</b> igual que hoy, alma contra la chapa vertical.</li>
-<li><b>Levantamiento</b> ({fm(GR['Fup']/1e3)} kN ×ν): el ala inferior de la UPN toca la arista interior de la nariz de la grapa (20,5 sobre el ala). Luz: <b>3,6</b>, porque la cara interior del ala tiene pendiente 8 % (IRAM-IAS U 500-509-2, UPN 140: 7,6 en la punta, 12,4 junto al alma). El contacto en la arista es el que se usa en G1b y G2 (brazo máximo).</li>
+<li><b>Levantamiento</b> ({fm(GR['Fup']/1e3)} kN ×ν): el ala inferior de la UPN toca la arista interior de la nariz de la grapa (17,5 sobre el ala). Luz: <b>3,9</b>, porque la cara interior del ala tiene pendiente 8 % (IRAM-IAS U 500-509-2, UPN 140: 7,6 en la punta, 12,4 junto al alma). El contacto en la arista es el que se usa en G1b y G2 (brazo máximo).</li>
 <li><b>Retroceso</b> ({fm(GR['Ft']/1e3)} kN ×ν): la punta del ala toca el canto del suplemento (2 de luz); el suplemento lo pasa al asiento por rozamiento (apretado por el bulón). La punta del ala es de 7,6 con redondeo r<sub>2</sub> = 5: G9 toma solo la cara plana de 2,6.</li>
-<li><b>STEP «UCP - Movil» (Fede, 11/12 17:26):</b> grapa 75×64 de x = 17 a 92, suplemento de 34,5 a 92 (80 a lo largo), asiento de −50 a +92, bulón en 65. <b>Choque:</b> el canto del suplemento en 34,5 pisaba 1 mm la punta del ala (35,5 con el alma contra la chapa). <b>Corrección:</b> suplemento de 37,5 a 92 (54,5 × 80): queda a 2 de la punta del ala con el alma contra la chapa y a 4,5 en la posición del CAD de la cinta.</li>
-<li><b>Medidas reales de la UPN</b> (malla del STEP FLB Rev. L subida 27, la del visor): alma de −27 a −20 del eje del poste (2,5 de luz a la chapa vertical en el CAD), ala inferior de −27 a +33, apoyada en el calce a 6,35; espesor del ala 8,8 bajo la arista de la nariz (x = 17) y 8,0 en x = 28, con el redondeo de la punta de 28 a 33. Con eso: luz nariz–ala 4,0 en el CAD (3,6 con el alma contra la chapa) y luz punta del ala–suplemento 4,5 en el CAD (2 con el alma contra la chapa). El ala superior llega a x = 33: el bulón (65) y la llave quedan afuera. No hay otra parte de la cinta entre x = 33 y 170 hasta 260 sobre el asiento en el tramo del visor (±107 a lo largo de la cinta).</li>
-<li><b>Deslizamiento:</b> la cinta corre libre a lo largo; nada aprieta el alma. <b>Montaje:</b> se baja la cinta desde arriba y después cada grapa (soldada a su suplemento) se coloca deslizándola en horizontal desde el lado de adentro de la cinta (por arriba no entra: el ala superior de la UPN tapa la nariz); el bulón entra desde arriba a 65 del eje, fuera del ala superior (que llega a 33); para la mudanza se sacan.</li></ul>
+<li><b>Diseño final: STEP «UCP - Movil» y «UCP - Fijo» de Fede (11/12 17:31).</b> Deslizante: asiento ½″ de −50 a +95 (145), grapa ½″ 75×64 de 20 a 95, suplemento ¾″ 57,5×80 de 37,5 a 95 (a 2 de la punta del ala con el alma contra la chapa; 4,5 en la posición del CAD de la cinta), bulón en 68: la arandela de la tuerca queda a 4,5 del pie del filete W6. Fijo: asiento 100×200 (de −50 a +50), chapa vertical con 2 Ø22 a ±60, sin otros cambios.</li>
+<li><b>Medidas reales de la UPN</b> (malla del STEP FLB Rev. L subida 27, la del visor): alma de −27 a −20 del eje del poste (2,5 de luz a la chapa vertical en el CAD), ala inferior de −27 a +33, apoyada en el calce a 6,35; espesor del ala 8,6 bajo la arista de la nariz (x = 20) y 8,0 en x = 28, con el redondeo de la punta de 28 a 33. Con eso: luz nariz–ala 4,1 en el CAD (3,9 con el alma contra la chapa) y luz punta del ala–suplemento 4,5 en el CAD (2 con el alma contra la chapa). El ala superior llega a x = 33: el bulón (68) y la llave quedan afuera. No hay otra parte de la cinta entre x = 33 y 170 hasta 260 sobre el asiento en el tramo del visor (±107 a lo largo de la cinta).</li>
+<li><b>Deslizamiento:</b> la cinta corre libre a lo largo; nada aprieta el alma. <b>Montaje:</b> se baja la cinta desde arriba y después cada grapa (soldada a su suplemento) se coloca deslizándola en horizontal desde el lado de adentro de la cinta (por arriba no entra: el ala superior de la UPN tapa la nariz); el bulón entra desde arriba a 68 del eje, fuera del ala superior (que llega a 33); para la mudanza se sacan.</li></ul>
 <h3>Planos de detalle de la opción B (formato plano)</h3>
 {img('detalle-B-1.svg', 'Deslizante B: corte transversal y vista lateral.')}
 {img('detalle-B-2.svg', 'Deslizante B: detalle A de la cabeza y lista de piezas.')}
-<p class="small"><a href="detalles-B-union-cinta-puente.pdf">Láminas de la opción B en PDF</a>. Soldaduras: las mismas W1–W9 del deslizante de hoy, más W10 (2 filetes 5 × 54,5) que une la grapa y el suplemento en una pieza para que no giren entre sí; el conjunto se coloca deslizándola en horizontal desde el lado de adentro de la cinta (por arriba no entra: el ala superior de la UPN tapa la nariz).</p>
+<p class="small"><a href="detalles-B-union-cinta-puente.pdf">Láminas de la opción B en PDF</a>. Soldaduras: las mismas W1–W9 del deslizante de hoy, más W10 (2 filetes 5 × 57,5) que une la grapa y el suplemento en una pieza para que no giren entre sí; el conjunto se coloca deslizándola en horizontal desde el lado de adentro de la cinta (por arriba no entra: el ala superior de la UPN tapa la nariz).</p>
 <h3>Corte: HOY y PROPUESTA (formato plano)</h3>
 {img('grapa.svg', 'HOY: bulón por el alma, sin pretensar, en colisa. PROPUESTA: grapa ½″ soldada al suplemento ¾″, apretados por el bulón pretensado.')}
 <h3>DCL de la grapa (palanca)</h3>
 <div class="grid2"><div>{img('grapa-dcl.svg', 'La grapa gira sobre el borde exterior del suplemento: el bulón toma N = F_up·75/27.')}</div><div>
-<p>Con la nariz empujada hacia arriba por el ala, la grapa apoya en el borde exterior del suplemento (92 del eje del poste) y el bulón (65) la retiene: \\(N=F_{{up}}\\,(92-17)/(92-65)\\) = {fm(GR['checks'][2]['eq'].split('= ')[-1].split(' kN')[0].replace('.', ','),) if False else ''}{GR['checks'][2]['eq'].split(' ≤')[0].split('= ')[-1].replace('.', ',')}. El bulón está pretensado a 0,7·R<sub>p0,2</sub>·A<sub>s</sub> ≈ 154 kN: la tracción exterior es chica frente al pretensado (ISO §6.3.2, N<sub>a</sub> = 44,1 kN como en S15).</p></div></div>
+<p>Con la nariz empujada hacia arriba por el ala, la grapa apoya en el borde exterior del suplemento (95 del eje del poste) y el bulón (68) la retiene: \\(N=F_{{up}}\\,(95-20)/(95-68)\\) = {fm(GR['checks'][2]['eq'].split('= ')[-1].split(' kN')[0].replace('.', ','),) if False else ''}{GR['checks'][2]['eq'].split(' ≤')[0].split('= ')[-1].replace('.', ',')}. El bulón está pretensado a 0,7·R<sub>p0,2</sub>·A<sub>s</sub> ≈ 154 kN: la tracción exterior es chica frente al pretensado (ISO §6.3.2, N<sub>a</sub> = 44,1 kN como en S15).</p></div></div>
 <h3>Verificaciones (ISO 5049-1 rige; tensiones con Shigley y CIRSOC, D-83)</h3>
 <div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Cuenta</th><th>Uso</th></tr>{grows}</table></div>
 <p class="small">Máximo {fm(UB)}. G6 es la distancia a borde: 27 contra 26 exigidos (corte láser, D-84). Lo demás del deslizante (chapa vertical, asiento del lado de la chapa, filetes de la cabeza, poste) no cambia y queda como en la opción A.</p>
@@ -271,26 +272,30 @@ GRAPA = f"""
 {img('fig_t21.svg', 'ISO 5049-1 t.21 (clase C): curvas K3/K4 con los puntos verificados; la estrella es G8, la chapa vertical del deslizante en la opción B (solo empuje, κ = 0).')}
 <h3>Supuestos de la opción B</h3>
 <ul><li><b>Rozamiento del suplemento</b> (G3): μ = 0,30 (ISO t.12) exige caras de contacto de asiento, suplemento y grapa sin pintura, como en los fijos. Condición de taller y de pintura.</li>
-<li><b>Bulonería HV</b>: medidas de fasten.it (fuente secundaria). EN 14399-4 solo está el extracto (UNE, 4 de 22 páginas, sin tablas) y EN 1090-2 no está: falta leer hilos libres mínimos (hoy {fm(GR['geo']['rosca_en_apriete'], 1)} de rosca dentro del apriete), sobresaliente y método de pretensado.</li>
+<li><b>S-U23 · Bulonería</b>: ISO 7412 10.9 + tuerca ISO 4775 (m 18) + arandelas ISO 7416 (4), como en el STEP (familia de CIRSOC 301 J.3). El M20×75 sobresale {fm(GR['geo']['sobresale'], 2)} de la tuerca; Shigley (cap. 8) toma dos roscas (5). Falta leer la Rec. CIRSOC 305 completa: sobresaliente mínimo y método de pretensado. Si pide 2 roscas: M20×80.</li>
 <li><b>Palanca de la grapa</b> (G1b, G2): apoyo en el borde exterior del suplemento y carga en la punta de la nariz: cota.</li>
-<li><b>Luz tuerca–filete W6</b>: 3,5 mm con la tuerca bajo el asiento a 65 del eje: confirmar en el CAD con la llave.</li>
+<li><b>S-U24 · Luz tuerca–filete W6</b>: STEP con bulones (11/12): 3,4 mm de la tuerca y 4,5 de la arandela al pie de W6. Se pretensa girando la cabeza desde arriba y la tuerca se sostiene con llave fija.</li>
+<li><b>S-U06 · Material de la UPN</b>: F-24 (Fede 11/12), en G9 y G13.</li>
+<li><b>Combinaciones</b>: G2 y G3 con F_up y F_t de la misma combinación, sin ν, al pie de la letra de la ISO §6.3.1–6.3.2; las demás con la envolvente ×ν (F_up y F_t pueden venir de combinaciones distintas: cota del lado seguro).</li>
 <li><b>Ya no aplican</b>: S-U15 (arandela–radio de la UPN), S-U16 (retroceso por el bulón) y S-027 / D-82 (arandela-placa).</li></ul>
 <h3>Piezas (planos)</h3>
-{img('grapa-piezas.svg', 'P1B asiento ampliado 142×200×½″ (reemplaza a P1 en los deslizantes), P9 grapa 75×64×½″ y P10 suplemento 54,5×80×¾″, las tres láser; P10 sin soldar.')}
+{img('grapa-piezas.svg', 'P1B asiento ampliado 145×200×½″ (reemplaza a P1 en los deslizantes), P9 grapa 75×64×½″ y P10 suplemento 57,5×80×¾″, las tres láser; P9 y P10 soldadas entre sí (W10).')}
+{img('grapa-piezas-2.svg', 'P10 suplemento 57,5×80×¾″, soldado a la grapa P9 (W10).')}
 <h3>Bulonería</h3>
-<ul><li>Deslizantes: M20×75 HV 10.9, tuerca HV y 2 arandelas EN 14399-6 (h 4), pretensado; cabeza arriba, tuerca bajo el asiento. Apriete {fm(GR['geo']['grip'], 1)} + tuerca 16: sobresale ≈ 6,5. Rosca dentro del apriete {fm(GR['geo']['rosca_en_apriete'], 1)}.</li>
-<li>Fijos: sin cambios, M20×60 HV 10.9. Dos largos del mismo juego; misma tuerca y arandelas.</li>
+<ul><li>Deslizantes: M20×75 ISO 7412 10.9, tuerca ISO 4775 y 2 arandelas ISO 7416, pretensado a 0,7·R<sub>p0,2</sub>; cabeza arriba, tuerca bajo el asiento. Apriete {fm(GR['geo']['grip'], 2)} + tuerca 18: sobresale {fm(GR['geo']['sobresale'], 2)} (S-U23).</li>
+<li>Fijos: ISO 7412 10.9 de la misma familia. El M20×60 del STEP sobresale 14,3; con M20×50 sobresale 4,3 y con M20×55, 9,3 (apriete 27,7 + tuerca 18). A definir por Fede con S-U23.</li>
+<li>Barrido de rosca: la ISO 5049-1 §6.3.1 lo pide considerar solo en el caso excepcional σ<sub>F</sub> = 0,8·R<sub>p0,2</sub>; acá caso normal (0,7) con tuerca de la misma familia.</li>
 <li>Peso agregado por deslizante frente a la A: ≈ {fm(GR['geo']['kg_extra_apoyo'], 1)} kg (asiento más ancho, grapa y suplemento, menos la arandela-placa); ≈ {fm(20*GR['geo']['kg_extra_apoyo'], 0)} kg por puente.</li>
-<li>Medidas HV de fasten.it (fuente secundaria); EN 14399 y EN 1090-2 no están en la biblioteca.</li></ul>
+</ul>
 <h3>Pros y contras</h3>
 <div class="grid2"><div class="box" style="border-left:4px solid var(--ok)"><b>A favor</b><ul>
 <li>Cumple ISO 5049-1 y CIRSOC 301 sin apartamientos: todo bulón pretensado (§6.3, J.3.1).</li>
 <li>No hay rosca que se afloje: sin doble tuerca, fijador ni chaveta; inspección simple (marca de apriete).</li>
-<li>Una sola familia de bulonería (EN 14399 HV), la misma de los fijos.</li>
+<li>Una sola familia de bulonería (ISO 7412 10.9), la misma de los fijos.</li>
 <li>Salen la colisa, la arandela-placa y el bulón 4.6. Una sola soldadura nueva, entre chapas gruesas: W10 une grapa y suplemento en una pieza; el conjunto se aprieta con el bulón.</li>
 <li>El retroceso no pasa por un bulón: lo toma el canto del suplemento, apretado contra el asiento. Usos bajos (máx. {fm(UB)}).</li></ul></div>
 <div class="box" style="border-left:4px solid var(--bad)"><b>En contra</b><ul>
-<li>Más material: asiento 142 en vez de 94, grapa ½″ y suplemento ¾″ (≈ 2 kg por apoyo, ≈ 40 kg por puente); una pieza láser más por apoyo (chapa ¾″).</li>
+<li>Más material: asiento 145 en vez de 94, grapa ½″ y suplemento ¾″ (≈ 2 kg por apoyo, ≈ 40 kg por puente); una pieza láser más por apoyo (chapa ¾″).</li>
 <li>20 juegos HV pretensados más: apriete controlado en montaje y en cada mudanza.</li>
 <li>Dos largos de bulón (60 y 75). Caras del suplemento sin pintura para el rozamiento.</li>
 <li>Más pasos en el montaje: colocar y pretensar 20 grapas después de bajar la cinta.</li>
@@ -302,9 +307,9 @@ COMP = f"""
 <tr><td>Norma</td><td><span class="pill p-warn">apartamiento</span> ISO 5049-1 §6.2.2 (no calibrado en fatiga) y CIRSOC J.3.1(b) (sin pretensar con vibración); arandela de 6,35 contra J.3.2 (8). Aceptado por Fede.</td><td><span class="pill p-ok">cumple</span> todo pretensado (§6.3, J.3.1); sin apartamientos.</td></tr>
 <tr><td>Uso máximo del deslizante</td><td>{fm(uD['U'])} ({uD['id']})</td><td>{fm(max(uD['U'], UB))} (G1b, grapa)</td></tr>
 <tr><td>Aflojamiento por vibración</td><td>Bulón sin pretensar: depende de la traba de la tuerca.</td><td>No aplica: bulón pretensado y retroceso por contacto con un canto soldado.</td></tr>
-<tr><td>Piezas por deslizante</td><td>Asiento 94 (láser), chapa con colisa (láser), arandela-placa (láser), bulón 4.6 + tuerca + arandela.</td><td>Asiento 142 (láser), chapa sin colisa (láser), grapa ½″ (láser), suplemento ¾″ (láser, sin soldar), juego HV.</td></tr>
+<tr><td>Piezas por deslizante</td><td>Asiento 94 (láser), chapa con colisa (láser), arandela-placa (láser), bulón 4.6 + tuerca + arandela.</td><td>Asiento 145 (láser), chapa sin colisa (láser), grapa ½″ (láser), suplemento ¾″ (láser, sin soldar), juego HV.</td></tr>
 <tr><td>Corte láser</td><td>3 piezas por apoyo.</td><td>4 piezas por apoyo; sin soldaduras nuevas.</td></tr>
-<tr><td>Bulonería</td><td>2 familias: HV 10.9 (fijos) y 4.6 común (deslizantes).</td><td>1 familia: HV 10.9 (largos 60 y 75).</td></tr>
+<tr><td>Bulonería</td><td>2 familias: ISO 7412 10.9 (fijos) y 4.6 común (deslizantes).</td><td>1 familia: ISO 7412 10.9 (largos a definir en los fijos y 75 en los deslizantes).</td></tr>
 <tr><td>Montaje y mudanza</td><td>Bajar la cinta y pasar 20 bulones por colisa y alma; tuerca a mano.</td><td>Bajar la cinta, colocar 20 grapas y pretensar 20 bulones.</td></tr>
 <tr><td>Costo</td><td>Menor.</td><td>Mayor: ≈ 40 kg de chapa por puente, 20 piezas láser más, juegos HV y apriete controlado. Sin precios para cuantificar.</td></tr>
 </table></div>

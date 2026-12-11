@@ -94,7 +94,7 @@ def corte(T, detalle=False):
             o.append(lbl((c0 + 10, ya + TP/2), (L, ya - 6), 'calce 20×180×6,35'))
             o.append(lbl((xg0 + 25, yt - 3), (R, yt + 30), 'grapa ½″ (P9)'))
             o.append(lbl((xs0 + 6, ya + 10), (R, ya + 12), 'suplemento ¾″ (P10), soldado a la grapa (W10)'))
-            o.append(lbl((xb + 16, yt + 12), (R, yt + 48), 'M20×75 HV 10.9 pretensado\\\\arandelas EN 14399-6'))
+            o.append(lbl((xb + 16, yt + 12), (R, yt + 48), 'M20×75 ISO 7412 10.9 pretensado\\\\tuerca ISO 4775, arandelas ISO 7416'))
             o.append(lbl((xa1 - 4, HP + t/2), (R, HP - 8), T['asiento_txt']))
             return '\n'.join(x for x in o if x)
     # bulón horizontal a SUBE sobre el ala de la UPN
@@ -221,17 +221,17 @@ def lateral(T):
     return '\n'.join(o)
 
 CALCE = (-9.5, 10.5)                              # STEP 10/12: z de −10,5 a +9,5 (x = −z), a 15 de la cara interior de la chapa
-DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
+DESL = dict(nombre='Apoyo deslizante, OPCIÓN A: DESCARTADA (D-85), no fabricar', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela-placa 80×40×6,35 sobre la colisa')
-DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-50, 92), w_in=5, w_out=5, w_poste=5,
+DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-50, 95), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, w6_txt='\\\\(4 caras planas × 54,6)',
-            grapa=dict(xg0=17.0, xs0=37.5, xe=92.0, xb=65.0),
-            asiento_txt='asiento 142×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
-FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
+            grapa=dict(xg0=20.0, xs0=37.5, xe=95.0, xb=68.0),
+            asiento_txt='asiento 145×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
+FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
-            asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
+            asiento_txt='asiento 100×200×½″ (STEP 11/12)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
@@ -248,18 +248,18 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
+Asiento & 100×200×12,7 (½″), centrado en el poste (STEP UCP Fijo 11/12) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'DESL_B': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
-Asiento (P1B) & 142×200×12,7 (½″), de $-50$ a $+92$ del eje del poste (STEP UCP Móvil 11/12); 1 agujero Ø22 a 65 del eje y 27 del borde & F-24 & chapa láser\\
-Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
+Asiento (P1B) & 145×200×12,7 (½″), de $-50$ a $+95$ del eje del poste (STEP UCP Móvil 11/12 17:31); 1 agujero Ø22 a 68 del eje y 27 del borde & F-24 & chapa láser\\
+Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa); cara exterior a 12,8 del borde del asiento ($-37,2$ del eje del poste) & F-24 & chapa láser\\
 Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 75×64×12,7 (½″), de $+17$ a $+92$; agujero Ø22 a 65; nariz de 20,5 sobre el ala (luz 3,6 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
-Suplemento (P10) & 54,5×80×19,05 (¾″), de \textbf{$+37,5$} a $+92$ (STEP: 34,5, pisaba el ala); Ø22 a 65; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
-Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
+Grapa (P9) & 75×64×12,7 (½″), de $+20$ a $+95$; agujero Ø22 a 68; nariz de 17,5 sobre el ala (luz 3,9 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
+Suplemento (P10) & 57,5×80×19,05 (¾″), de $+37,5$ a $+95$, a 2 de la punta del ala; Ø22 a 68; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
+Bulón & 1 M20×75 ISO 7412 10.9 + tuerca ISO 4775 + 2 arandelas ISO 7416, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
@@ -342,7 +342,7 @@ DOC = r"""\documentclass[10pt]{article}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
 \noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} geometría de los STEP UCP Fijo y Móvil del 10/12 (20:59) con las chapas de ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U11 (contacto UPN–chapa), S-U14 (peso en el centro del calce), S-U15 (holgura arandela–radio de la UPN), S-U16 (retroceso por el bulón), S-U17 (ancho efectivo). Cotas en mm desde bordes de pieza. Filetes con su cateto y numerados W1…W9. Calidad K3, inspección visual; acero F-24; electrodo E70. Memoria: rev-5.}
-""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos)}
+""" + pagina(DESL, 'DESL') + pagina(FIJO, 'FIJO') + r"""\section*{Tabla de soldaduras (los dos tipos; en la opción B se suma W10, ver la lámina B)}
 {\small """ + TAB['SOLD'] + r"""}
 
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}

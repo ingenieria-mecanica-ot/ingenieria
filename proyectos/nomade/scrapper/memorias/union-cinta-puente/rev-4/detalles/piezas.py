@@ -1,6 +1,6 @@
 """Planos de pieza (esquema tipo plano, estilo Shigley) de las placas de la unión cinta–puente, Rev. 5 (10/12).
 Uso: python piezas.py  -> piezas-union-cinta-puente.tex / .pdf (shigley-tikz.sty, logo Laurus).
-Geometría: STEP UCP Fijo y Móvil del 10/12 20:59 con D-75 (½″ en los 22: asiento 94×200, chapa vertical 80×200; calce 20×180×6,35;
+Geometría: STEP UCP Fijo y Móvil del 11/12 17:31 (asiento del fijo 100; deslizantes con la opción B, D-85: ver rev-5/grapa.py); antes STEP del 10/12 20:59 con D-75 (½″ en los 22: asiento 94×200, chapa vertical 80×200; calce 20×180×6,35;
 bulones a 50) y D-76. Cada pieza: frente y canto, cotas desde bordes, material, origen y cantidad por puente."""
 import subprocess, shutil
 from pathlib import Path
@@ -60,10 +60,10 @@ def placa(P):
     return '\n'.join(o)
 
 PIEZAS = [
-    dict(cod='P1', nombre='Asiento (los 22)', L=200, A=94, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
-         cant='22', nota='Sin agujeros. Centrado sobre el poste (7 por lado). Mismo asiento en fijos y deslizantes (D-75).'),
+    dict(cod='P1', nombre='Asiento del fijo (2)', L=200, A=100, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
+         cant='2', nota='Sin agujeros. Centrado sobre el poste (10 por lado), STEP UCP Fijo 11/12. Los 20 deslizantes llevan P1B (145, opción B, D-85).'),
     dict(cod='P2', nombre='Chapa vertical del deslizante', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-         colisas=[(100, 50, 50, 22)], nota='Colisa horizontal 22×50 (ovalado largo M20, CIRSOC 301 t.J.3.3) centrada; eje a 50 del borde inferior (D-75).'),
+         nota='Lisa, sin agujeros (opción B, D-85): el retroceso lo toma el suplemento de la grapa.'),
     dict(cod='P4', nombre='Chapa vertical del fijo', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
          agujeros=[(40, 50, 22), (160, 50, 22)], nota='2 Ø22 a ±60 del centro; eje a 50 del borde inferior (30 al superior ≥ 26, CIRSOC 301 t.J.3.4). Cara de contacto con la UPN sin pintura (par pretensado).'),
     dict(cod='P5', nombre='Calce', L=180, A=20, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='22',
@@ -72,8 +72,6 @@ PIEZAS = [
          nota='Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).'),
     dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
          nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
-    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='20',
-         agujeros=[(40, 20, 22)], nota='Sobre la colisa 22×50 de la chapa vertical del deslizante, bajo la cabeza del M20 4.6 (D-82). CIRSOC 301 J.3.2 pide ≥ 8: apartamiento aceptado (D-82).'),
 ]
 
 def bloque(P):
@@ -99,7 +97,7 @@ DOC = r"""\documentclass[10pt]{article}
 \rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 11/12 (17:31) con ½″ en los 22 apoyos y poste de 190,95 (D-75). Deslizantes con la opción B (D-85): asiento P1B, grapa P9 y suplemento P10 en la lámina de la grapa. S-U22 (caras sin pintura), S-U24 (luz tuerca–W6). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
 
 \medskip
 """ + paginas() + r"""

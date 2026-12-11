@@ -4,33 +4,39 @@
    "id": "G1",
    "titulo": "Grapa ½″: flexión de la nariz por el levantamiento",
    "ref": "ISO 5049-1 §5.3 · Shigley t.A-9",
-   "eq": "σ = F_up·20,5/(64·12,7²/6) = 30,5 MPa ≤ 235",
-   "U": 0.1296,
-   "nota": "Carga en la punta de la nariz (cota)."
+   "eq": "σ = F_up·17,5/(64·12,7²/6) = 26,0 MPa ≤ 235",
+   "U": 0.1106,
+   "nota": "Carga en la punta de la nariz (cota).",
+   "FS": 10.85,
+   "U_cirsoc": 0.0819
   },
   {
    "id": "G1b",
    "titulo": "Grapa ½″: flexión en la sección del agujero (palanca)",
    "ref": "ISO 5049-1 §5.3 · Shigley t.A-9",
-   "eq": "M = F_up·(65 − 17) = 0,123 kN·m; σ = M/((64 − 22)·12,7²/6) = 108,7 MPa ≤ 235",
+   "eq": "M = F_up·(68 − 20) = 0,123 kN·m; σ = M/((64 − 22)·12,7²/6) = 108,7 MPa ≤ 235",
    "U": 0.4624,
-   "nota": "Sección neta descontando el agujero Ø22."
+   "nota": "Sección neta descontando el agujero Ø22.",
+   "FS": 2.6,
+   "U_cirsoc": 0.3425
   },
   {
    "id": "G2",
-   "titulo": "Bulón M20 HV 10.9 pretensado: tracción exterior (palanca)",
-   "ref": "ISO 5049-1 §6.3.2 · Shigley §8-7",
-   "eq": "N = F_up·(92 − 17)/(92 − 65) = 7,10 kN ≤ N_a = 44,1 kN",
-   "U": 0.161,
-   "nota": "Palanca con apoyo en el borde exterior del suplemento (cota). N_a como en S15."
+   "titulo": "Bulón M20 10.9 pretensado: tracción exterior (palanca)",
+   "ref": "ISO 5049-1 §6.3.2, t.15",
+   "eq": "N = F_up·(95 − 20)/(95 − 68) = 2,13·2,78 = 5,92 kN (sin ν) ≤ N_a = 0,12·900·245/(ν_a·φ) = 62,5 kN (ν_a = 1,2, φ = 0,353, l_g/d = 2,62)",
+   "U": 0.0946,
+   "nota": "Combinación que gobierna: RUEDA IZQ - CENTRO DERECHO_35, M649, LC 55. Palanca con apoyo en el borde exterior del suplemento (cota).",
+   "FS": 10.57
   },
   {
    "id": "G3",
    "titulo": "Suplemento ¾″ apretado por el bulón: retroceso por rozamiento",
-   "ref": "ISO 5049-1 §6.3.1, t.12, t.13",
-   "eq": "T_a = (F − N)·μ·n/ν_T = (154,3 − 7,1)·0,30·1/1,4 = 31,6 kN ≥ F_t = 2,99 kN",
-   "U": 0.0948,
-   "nota": "Un plano de rozamiento (suplemento–asiento), con la tracción del levantamiento descontada aunque no coincidan. Caras de contacto sin pintura (μ 0,30, como los fijos). F_t ×ν contra T_a con ν_T del caso I (cota)."
+   "ref": "ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13",
+   "eq": "T = F_t = 2,25 kN (sin ν) ≤ T_a = (F − N_a)·μ·n/ν_T = (154,3 − 56,4)·0,30·1/1,25 = 23,5 kN",
+   "U": 0.0957,
+   "nota": "Al pie de la letra: se descuenta N_a (no la N real). Combinación que gobierna: DERECHA-CENTRO_35, M282, LC 22. Un plano de rozamiento (suplemento–asiento); caras sin pintura (S-U22).",
+   "FS": 10.45
   },
   {
    "id": "G9",
@@ -38,23 +44,27 @@
    "ref": "ISO 5049-1 §5.3 · IRAM-IAS U 500-509-2 (UPN 140)",
    "eq": "σ = F_t/((7,6 − 5)·80) = 14,4 MPa ≤ 235",
    "U": 0.0612,
-   "nota": "Punta del ala: t1 = 7,6 con redondeo r2 = 5; se toma solo la cara plana de 2,6 (cota)."
+   "nota": "Punta del ala: t1 = 7,6 con redondeo r2 = 5; se toma solo la cara plana de 2,6 (cota). UPN de F-24 (S-U06, Fede 11/12).",
+   "FS": 21.73
   },
   {
    "id": "G10",
-   "titulo": "Filetes grapa–suplemento W10 (2 × 5 × 54,5): retroceso completo (cota)",
+   "titulo": "Filetes grapa–suplemento W10 (2 × 5 × 57,5): retroceso completo (cota)",
    "ref": "ISO 5049-1 §6.1, t.10 (filete, calidad normal)",
-   "eq": "τ = F_t/(2·0,707·5·54,5) = 7,8 MPa ≤ 169,5",
-   "U": 0.0458,
-   "nota": "Solo para que grapa y suplemento no giren entre sí; la carga va por el apriete del bulón."
+   "eq": "τ = F_t/(2·0,707·5·57,5) = 7,4 MPa ≤ 169,5",
+   "U": 0.0434,
+   "nota": "Solo para que grapa y suplemento no giren entre sí; la carga va por el apriete del bulón.",
+   "FS": 30.65
   },
   {
    "id": "G4",
-   "titulo": "Asiento ½″ ampliado (142): voladizo cara del poste – bulón",
+   "titulo": "Asiento ½″ ampliado (145): voladizo cara del poste – bulón",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "M = N·(65 − 40) = 0,177 kN·m (cota); σ = M/(200·12,7²/6) = 33,0 MPa ≤ 235",
-   "U": 0.1405,
-   "nota": ""
+   "eq": "M = N·(68 − 40) = 0,199 kN·m (cota); σ = M/(200·12,7²/6) = 37,0 MPa ≤ 235",
+   "U": 0.1573,
+   "nota": "",
+   "FS": 7.63,
+   "U_cirsoc": 0.1165
   },
   {
    "id": "G7",
@@ -62,51 +72,83 @@
    "ref": "ISO 5049-1 §5.3",
    "eq": "σ = F_t·43,2/(200·12,7²/6) = 24,0 MPa ≤ 235",
    "U": 0.1022,
-   "nota": "Con la opción B la chapa solo recibe el empuje por contacto (S-U11); el retroceso no pasa por ella."
+   "nota": "Con la opción B la chapa solo recibe el empuje por contacto (S-U11); el retroceso no pasa por ella.",
+   "FS": 13.01,
+   "U_cirsoc": 0.0757
   },
   {
    "id": "G8",
    "titulo": "Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = 3,7; σ_min = 0 (sin retroceso); κ = 0; σ_D = 45,3",
-   "U": 0.0811,
-   "nota": "Tensión del empuje de calc.py (F6bC, brazo e_c), caso I ÷ 1,5. En la opción A, con el retroceso por el bulón, F6 da 0,25."
+   "eq": "σ_max = 6,6; σ_min = 0 (sin retroceso); κ = 0; σ_D = 45,3",
+   "U": 0.1452,
+   "nota": "Mayor de: el empuje de calc.py (F6bC, brazo e_c) y la fuerza del retroceso de la A llevada al brazo del empuje (43,2/50), porque el sentido del empuje es desconocido; caso I ÷ 1,5.",
+   "FS": 6.89
+  },
+  {
+   "id": "G11",
+   "titulo": "Aplastamiento y desgarro en el agujero (chapa ½″, borde exterior)",
+   "ref": "CIRSOC 301-2018 J.3.10, ec. J.3.6a (control)",
+   "eq": "φR_n = 0,75·mín(1,2·1,60·1,27·370·0,1; 2,4·2·1,27·370·0,1) = 67,7 kN ≥ F_t = 2,99 kN",
+   "U": 0.0442,
+   "nota": "Como si la unión deslizara (estado límite último). L_c al borde exterior (27) menos medio agujero.",
+   "FS": 30.09
+  },
+  {
+   "id": "G12",
+   "titulo": "Punzonado de la grapa ½″ bajo la arandela (Ø37)",
+   "ref": "ISO 5049-1 §5.3 · Shigley",
+   "eq": "τ = N/(π·37·12,7) = 4,8 MPa ≤ 235/√3 = 135,7",
+   "U": 0.0354,
+   "nota": "N de la palanca ×ν (cota).",
+   "FS": 33.9
+  },
+  {
+   "id": "G13",
+   "titulo": "Ala inferior de la UPN: flexión local por la nariz de la grapa",
+   "ref": "ISO 5049-1 §5.3 · IRAM-IAS U 500-509-2",
+   "eq": "σ = F_up·27,5/(64·11,0²/6) = 54,1 MPa ≤ 235",
+   "U": 0.2301,
+   "nota": "Voladizo desde el pie del radio alma–ala (x = −7,5) hasta la arista de la nariz (x = 20), ancho de la grapa; UPN de F-24 (S-U06, Fede 11/12).",
+   "FS": 5.22,
+   "U_cirsoc": 0.1704
   },
   {
    "id": "G6",
    "titulo": "Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)",
    "ref": "CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)",
-   "eq": "mín(92 − 65, 65 − 37,5, 64/2) = 27,0 ≥ 26",
+   "eq": "mín(95 − 68, 68 − 37,5, 64/2) = 27,0 ≥ 26",
    "U": 0.963,
-   "nota": ""
+   "nota": "",
+   "FS": null
   }
  ],
  "geo": {
   "asiento": [
    -50.0,
-   92.0
+   95.0
   ],
-  "ancho_asiento": 142.0,
+  "ancho_asiento": 145.0,
   "largo": 64.0,
   "suplemento": [
    37.5,
-   92.0,
+   95.0,
    19.05
   ],
   "grapa": [
-   17.0,
-   92.0,
+   20.0,
+   95.0,
    12.7
   ],
-  "bulon_x": 65.0,
+  "bulon_x": 68.0,
   "grip": 52.45,
-  "l_min": 73.45,
+  "l_min": 75.45,
   "l": 75,
-  "rosca_en_apriete": 10.45,
+  "sobresale": 4.55,
   "luz_nariz_nominal": 2.7,
-  "luz_nariz_real": 3.62,
+  "luz_nariz_real": 3.86,
   "ancho_suplemento": 80.0,
-  "kg_extra_apoyo": 1.93
+  "kg_extra_apoyo": 2.02
  },
  "Fup": 2556.0,
  "Ft": 2991.0
