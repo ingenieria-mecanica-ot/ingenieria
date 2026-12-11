@@ -35,17 +35,99 @@ def arrow(x1, y1, x2, y2, c=F, w=2):
 def txt(x, y, s, c='#1d2329', sz=11, a='start', it=False):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{sz}" fill="{c}" text-anchor="{a}" font-family="IBM Plex Sans,sans-serif"{" font-style=\"italic\"" if it else ""}>{s}</text>'
 
-# DCL y DCE: figuras tipo plano en dcl/dcl.tex (shigley-tikz, D-74), exportadas a PNG con dcl/build.sh
-def fig(n, alt, w=460):
-    b64 = base64.b64encode((H / 'dcl' / f'dcl-{n}.png').read_bytes()).decode()
-    return (f'<img alt="{alt}" src="data:image/png;base64,{b64}" '
-            f'style="width:100%;max-width:{w}px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px">')
-dcl_apoyo = lambda: fig(1, 'DCL del apoyo deslizante, corte transversal')
-dcl_chapa = lambda *a, **k: fig(2, 'DCL de la chapa vertical: empuje y retroceso', 620)
-dce_chapa = lambda *a, **k: fig(3, 'DCE de la chapa vertical por unidad de Ft')
-dcl_asiento = lambda *a, **k: fig(4, 'DCL del asiento, corte transversal')
-dcl_w6 = lambda: fig(5, 'Filete W6 asiento–poste del fijo, en planta', 400)
-dcl_bulones = lambda: fig(6, 'Bulones del fijo, chapa vertical de frente')
+def dcl_apoyo():
+    k = 1.7; X = lambda z: 215 - z*k; Y = lambda y: 40 + (300 - y)*k      # z transversal (chapa a la izquierda), y desde la cara del TS
+    b = [rect(X(40), Y(190.95), 80*k, 40*k, G, .45)]                               # tramo superior del poste (190,95)
+    b.append(rect(X(47), Y(203.65), 94*k, 12.7*k, G, .8))                          # asiento ½″
+    b.append(rect(X(37.2), Y(283.65), 12.7*k, 80*k, O, .85))                       # chapa vertical ½″
+    b.append(rect(X(9.5), Y(210), 20*k, 6.35*k, G, .6))                           # calce 20×180×6,35
+    b.append(f'<path d="M{X(24.5):.1f},{Y(210):.1f} L{X(-35.5):.1f},{Y(210):.1f} L{X(-35.5):.1f},{Y(220):.1f} L{X(17.5):.1f},{Y(220):.1f} L{X(17.5):.1f},{Y(298):.1f} M{X(24.5):.1f},{Y(210):.1f} L{X(24.5):.1f},{Y(298):.1f}" fill="none" stroke="{B}" stroke-dasharray="5 3" stroke-width="1.2"/>')
+    b.append(txt(X(-8), Y(285), 'UPN 140 (cinta)', B, 10))
+    b.append(f'<line x1="{X(50):.1f}" y1="{Y(253.65):.1f}" x2="{X(8):.1f}" y2="{Y(253.65):.1f}" stroke="#555" stroke-width="5"/>')
+    b.append(txt(X(50) - 4, Y(253.65) + 4, 'bulón a 50', '#555', 10, 'end'))
+    b.append(arrow(X(-70), Y(240), X(17.5) + 3, Y(240)))                           # Ft al alma (empuje)
+    b.append(txt(X(-70) - 2, Y(240) + 16, 'F<tspan baseline-shift="sub" font-size="8">t</tspan>', F, 12))
+    b.append(arrow(X(-14), Y(262), X(-14), Y(216.35) - 2))                         # peso sobre el calce
+    b.append(txt(X(-18), Y(262) + 4, 'F<tspan baseline-shift="sub" font-size="8">v</tspan>', F, 12))
+    b.append(arrow(X(0), Y(150), X(0), Y(185), R, 2))
+    b.append(txt(X(0) + 6, Y(160), 'N, V, M de RISA (punta del poste)', R, 10.5))
+    b.append(f'<line x1="{X(0):.1f}" y1="{Y(150):.1f}" x2="{X(0):.1f}" y2="{Y(298):.1f}" stroke="{R}" stroke-dasharray="8 2 2 2" stroke-width=".6"/>')
+    b.append(txt(10, 18, 'DCL · apoyo (los 22 iguales, ½″), corte transversal', '#1d2329', 12))
+    return svg(400, 320, ''.join(b))
+
+def dcl_chapa(t, e_c, nombre, bul=50):
+    k = 2.2; x0 = 120; Y = lambda y: 250 - y*k
+    b = [rect(x0, Y(80), t*k, 80*k, O, .85), rect(x0 - 40, Y(0), t*k + 80, 6*k, G, .45)]
+    for y in range(10, 80, 9):                                                    # contacto repartido (S-U11)
+        b.append(arrow(x0 + t*k + 60, Y(y), x0 + t*k + 2, Y(y), F, 1.2))
+    b.append(f'<line x1="{x0 + t*k + 60:.1f}" y1="{Y(6.35):.1f}" x2="{x0 + t*k + 60:.1f}" y2="{Y(80):.1f}" stroke="{F}" stroke-width="1"/>')
+    b.append(txt(x0 + t*k + 64, Y(48), 'p = F<tspan baseline-shift="sub" font-size="8">t</tspan>/(L·73,65)', F, 10.5))
+    b.append(f'<circle cx="{x0 + t*k/2:.1f}" cy="{Y(bul):.1f}" r="4" fill="#fff" stroke="#333"/>')
+    b.append(txt(x0 - 6, Y(bul) + 4, 'bulón', '#333', 9.5, 'end'))
+    b.append(arrow(x0 - 30, Y(0) - 14, x0 - 4, Y(0) - 14, R, 1.6)); b.append(txt(x0 - 32, Y(0) - 10, 'V = F<tspan baseline-shift="sub" font-size="8">t</tspan>', R, 10.5, 'end'))
+    b.append(f'<path d="M{x0 - 22:.1f},{Y(0) + 4:.1f} a14,14 0 1,1 18,-24" fill="none" stroke="{R}" stroke-width="1.4" marker-end="url(#ar)"/>')
+    b.append(txt(x0 - 26, Y(0) + 22, 'M = F<tspan baseline-shift="sub" font-size="8">t</tspan>·e<tspan baseline-shift="sub" font-size="8">c</tspan>', R, 10.5, 'end'))
+    b.append(f'<line x1="{x0 + t*k + 75:.1f}" y1="{Y(0):.1f}" x2="{x0 + t*k + 75:.1f}" y2="{Y(e_c):.1f}" stroke="#333" stroke-width=".7"/>')
+    b.append(txt(x0 + t*k + 79, Y(e_c/2) + 4, f'e<tspan baseline-shift="sub" font-size="8">c</tspan> = {fmt(e_c, 1)}', '#333', 10.5))
+    b.append(txt(10, 16, f'DCL · chapa vertical ({nombre})', '#1d2329', 12))
+    return svg(330, 300, ''.join(b), 330)
+
+def dce_chapa(Ft, e_c, L, t):
+    """Diagramas de corte y momento a lo largo de la altura de la chapa (contacto uniforme entre 6,35 y 80)."""
+    a, c = 6.35, 80.0; w = Ft/(c - a)
+    ys = [i*0.5 for i in range(0, 161)]
+    V = [Ft if y <= a else w*(c - y) if y <= c else 0 for y in ys]
+    M = [(Ft*(e_c - y) if y <= a else w*(c - y)**2/2) for y in ys]
+    k = 2.2; Y = lambda y: 250 - y*k
+    sx = 110/max(V); sm = 110/max(M)
+    pv = ' '.join(f'{60 + v*sx:.1f},{Y(y):.1f}' for y, v in zip(ys, V))
+    pm = ' '.join(f'{210 + m*sm:.1f},{Y(y):.1f}' for y, m in zip(ys, M))
+    b = [f'<polygon points="60,{Y(0):.1f} {pv} 60,{Y(80):.1f}" fill="{F}" fill-opacity=".18" stroke="{F}"/>',
+         f'<polygon points="210,{Y(0):.1f} {pm} 210,{Y(80):.1f}" fill="{R}" fill-opacity=".15" stroke="{R}"/>',
+         f'<line x1="60" y1="{Y(0)}" x2="60" y2="{Y(85)}" stroke="#333"/><line x1="210" y1="{Y(0)}" x2="210" y2="{Y(85)}" stroke="#333"/>',
+         txt(60, Y(88), 'V(y)', F, 11), txt(210, Y(88), 'M(y)', R, 11),
+         txt(60 + max(V)*sx + 3, Y(2), f'{fmt(Ft/1e3)} kN', F, 10), txt(210 + max(M)*sm + 3, Y(2), f'{fmt(max(M)/1e6, 3)} kN·m', R, 10),
+         txt(10, 16, 'DCE · corte y momento en la chapa (×ν)', '#1d2329', 12),
+         txt(10, 265, f'σ al pie = M/(L·t²/6) = {fmt(max(M)/(L*t**2/6), 1)} MPa', '#1d2329', 11)]
+    return svg(360, 275, ''.join(b), 360)
+
+def dcl_asiento(t, e_v, nombre):
+    k = 2.6; X = lambda z: 190 - z*k; Y = lambda y: 150 - y*k
+    b = [rect(X(47), Y(t), 94*k, t*k, O, .85), rect(X(40), Y(0), 6.35*k, 30*k, G, .45), rect(X(-33.65), Y(0), 6.35*k, 30*k, G, .45)]
+    zc = 24.5 + t/2                                                               # eje de la chapa vertical
+    b.append(rect(X(24.5 + t), Y(t + 30), t*k, 30*k, G, .6))
+    zcal = -0.5
+    b.append(arrow(X(zcal), Y(t) - 55, X(zcal), Y(t) - 2))
+    b.append(txt(X(zcal) + 4, Y(t) - 46, 'q = F<tspan baseline-shift="sub" font-size="8">v</tspan>/180', F, 10.5))
+    b.append(arrow(X(36.8), Y(0) + 34, X(36.8), Y(0) + 4, R, 1.6)); b.append(arrow(X(-36.8), Y(0) + 34, X(-36.8), Y(0) + 4, R, 1.6))
+    b.append(txt(X(0), Y(0) + 52, 'apoyo en las paredes del poste (73,65 entre ejes)', R, 10, 'middle'))
+    b.append(f'<line x1="{X(zc):.1f}" y1="{Y(t) - 66:.1f}" x2="{X(zcal):.1f}" y2="{Y(t) - 66:.1f}" stroke="#333" stroke-width=".7"/>')
+    b.append(txt((X(zc) + X(zcal))/2, Y(t) - 70, f'e<tspan baseline-shift="sub" font-size="8">v</tspan> = {fmt(e_v, 1)}', '#333', 10.5, 'middle'))
+    b.append(txt(10, 16, f'DCL · asiento ({nombre}), corte transversal', '#1d2329', 12))
+    return svg(380, 250, ''.join(b), 380)
+
+def dcl_bulones():
+    k = 1.3; X = lambda x: 190 + x*k; Y = lambda y: 170 - y*k
+    b = [rect(X(-100), Y(80), 200*k, 80*k, O, .7)]
+    for xb in (-60, 60):
+        b.append(f'<circle cx="{X(xb):.1f}" cy="{Y(50):.1f}" r="{11*k:.1f}" fill="#fff" stroke="#333"/>')
+        b.append(arrow(X(xb), Y(50), X(xb) + 40, Y(50), F, 1.6))
+        b.append(arrow(X(xb), Y(50), X(xb), Y(50) + (38 if xb > 0 else -38), R, 1.6))
+    b.append(txt(X(60) + 44, Y(50) + 4, 'V<tspan baseline-shift="sub" font-size="8">y</tspan>/2', F, 10.5))
+    b.append(txt(X(60) + 4, Y(50) + 52, 'M<tspan baseline-shift="sub" font-size="8">z</tspan>/120', R, 10.5))
+    b.append(f'<path d="M{X(-20):.1f},{Y(70):.1f} a28,28 0 1,1 40,0" fill="none" stroke="{R}" stroke-width="1.4" marker-end="url(#ar)"/>')
+    b.append(txt(X(0), Y(84), 'M<tspan baseline-shift="sub" font-size="8">z</tspan> (punta del poste fijo)', R, 10.5, 'middle'))
+    b.append(txt(10, 16, 'DCL · bulones del fijo (chapa vertical de frente)', '#1d2329', 12))
+    return svg(380, 200, ''.join(b), 380)
+
+def dcl_w6():
+    k = 2.0; X = lambda z: 150 + z*k; Y = lambda y: 120 - y*k
+    b = [f'<rect x="{X(-40)}" y="{Y(40)}" width="{80*k}" height="{80*k}" fill="none" stroke="{O}" stroke-width="5"/>']
+    b.append(f'<polygon points="{X(40) + 4},{Y(40)} {X(40) + 50},{Y(40)} {X(40) + 4},{Y(-40)}" fill="{R}" fill-opacity=".15" stroke="{R}"/>')
+    b.append(txt(X(40) + 8, Y(44), 'σ por M (lineal)', R, 10))
+    b.append(txt(X(0), Y(0) + 4, 'filete W6 (contorno 80×80)', '#333', 10.5, 'middle'))
+    b.append(txt(10, 16, 'DCL · filete asiento–poste del fijo, en planta', '#1d2329', 12))
+    return svg(330, 220, ''.join(b), 330)
 
 def chart_sd():
     CV = json.loads((H.parents[1] / 'rev-4' / 'curvas_iso5049_t20_t21.json').read_text(encoding='utf-8'))
@@ -154,30 +236,30 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 
 <h2>4 · Pieza por pieza: DCL y DCE</h2>
 <h3>4.1 · El apoyo y las cargas de RISA</h3>
-<div class="grid2"><div>{dcl_apoyo()}</div><div>
+<div class="grid2"><div><img src="dcl-apoyo.svg" alt="DCL del apoyo deslizante, corte transversal" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 <p>RISA da, en la punta de cada poste (estaciones 4 y 5), <b>N, V<sub>y</sub>, V<sub>z</sub>, T, M<sub>y</sub>, M<sub>z</sub></b>, ya mayorados por ν (1,5 / 1,33 / 1,2). La cinta transmite:</p>
 <ul><li><b>F<sub>v</sub></b> (peso) por el ala de la UPN al calce y de ahí al asiento.</li><li><b>F<sub>t</sub></b> (transversal) por el alma de la UPN a la chapa vertical cuando empuja; por el bulón cuando tira.</li><li><b>H</b> (longitudinal): el rozamiento de los deslizantes (μ = 0,25, BLC 41 de V19_Roz) se acumula en los fijos, que lo toman con los 2 bulones pretensados.</li></ul>
 <p class="small">Peor deslizante: F<sub>v</sub> = {fmt(geo['Fv']['desl'][0]/1e3)} kN, F<sub>t</sub> = {fmt(Ft_d/1e3)} kN (×ν). Peor fijo: F<sub>v</sub> = {fmt(geo['Fv']['fijo'][0]/1e3)} kN, F<sub>t</sub> = {fmt(geo['Ft']['fijo'][0]/1e3)} kN.</p></div></div>
 
 <h3>4.2 · Chapa vertical</h3>
-<div class="grid2"><div>{dcl_chapa(12.7, e_c, 'deslizante, ½″')}</div><div>{dce_chapa(Ft_d, e_c, 200, 12.7)}</div></div>
+<div class="grid2"><div><img src="dcl-chapa.svg" alt="DCL de la chapa vertical: empuje y retroceso" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div><img src="fig_dce.svg" alt="DCE de la chapa vertical" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"><p class='small'>σ al pie = M/(L·t²/6): con el empuje M = F<sub>t</sub>·e<sub>c</sub>; con el retroceso M = F<sub>t</sub>·h<sub>b</sub> (gobierna, S11).</p></div></div>
 {eqb('Estática · ISO 5049-1 §5.3 (S11)', r'\[\sigma=\frac{F_t\,\max(e_c,h_b)}{L\,t^2/6}\le 235\ \text{MPa}\]', f'{S11["eq"]} · uso {fmt(S11["U"])} · FS = {fmt(S11["FS"])}')}
 {eqb('Fatiga · ISO 5049-1 §7, t.18 caso 452 (K4), t.21 clase C (F6)', r'\[\sigma=\frac{F_{t,I}/1{,}5\cdot e}{L\,t^2/6};\quad \kappa=\frac{\sigma_{min}}{\sigma_{max}}\ \Rightarrow\ \sigma_D\ (\text{t.21})\]', f'{F6["eq"]} · uso {fmt(F6["U"])}. {F6["nota"]}')}
 
 <h3>4.3 · Asiento</h3>
-<div class="grid2"><div>{dcl_asiento(12.7, 31.35, 'los 22, ½″')}</div><div>
+<div class="grid2"><div><img src="dcl-asiento.svg" alt="DCL del asiento" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('Flexión local de la pata horizontal (S9f)', r'\[\sigma=\frac{6\,q\,e_v}{t^2}\]', f'{S9f["eq"]} · uso {fmt(S9f["U"])}')}
 {eqb('Faja entre las paredes del poste (S9e)', r'\[\sigma=\frac{6\,q\,a\,b}{L_s\,t^2},\quad L_s=73{,}65\]', f'{S9e["eq"]} · uso {fmt(S9e["U"])}')}
 {eqb('Von Mises con la misma combinación (S9g)', r'\[\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\le R_{p0,2}\]', f'{S9g["eq"]} · uso {fmt(S9g["U"])}')}
 </div></div>
 
 <h3>4.4 · Filete asiento–poste del fijo (W6, el que gobierna)</h3>
-<div class="grid2"><div>{dcl_w6()}</div><div>
+<div class="grid2"><div><img src="dcl-w6.svg" alt="Filete asiento–poste del fijo en planta" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('ISO 5049-1 §6.1, t.10 (S10)', r'\[\sigma_w=\frac{-N}{L_w}+\frac{(|M_y|+|M_z|)\,c}{I_w}\Big/a,\qquad \sigma_{cp}=\sqrt{\sigma_w^2+2\tau_w^2}\le 169\ \text{MPa}\]', f'{S10["eq"]} · uso {fmt(S10["U"])} ({S10["nota"]})')}
 <p class="small">Cota: filete contado solo en las caras planas y |M<sub>y</sub>| + |M<sub>z</sub>| sumados en la misma esquina. Con el filete 6 en todo el perímetro (D-69), S10P = {fmt(peor('S10P')['U'])}.</p></div></div>
 
 <h3>4.5 · Bulones</h3>
-<div class="grid2"><div>{dcl_bulones()}</div><div>
+<div class="grid2"><div><img src="dcl-bulones.svg" alt="Bulones del fijo" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px"></div><div>
 {eqb('Fijo: 2 M20 10.9 pretensados · ISO 5049-1 §6.3.1–6.3.2 (S15)', r'\[R=\sqrt{\left(\frac{V_y}{2}\right)^2+\left(\frac{M_z}{120}\right)^2}\le T_a=\frac{(F-N_a)\,\mu\,n}{\nu_T}\]', f'{S15["eq"]} · uso {fmt(S15["U"])}')}
 {eqb('Deslizante: 1 M20 en colisa (S13b)', r'\[\tau=\frac{F_{up}}{A_s},\qquad \sigma_L=\frac{F_{up}}{d\,t_{min}},\ t_{min}=7\ (\text{alma UPN})\]', f'{S13["eq"]} · uso {fmt(S13["U"])}')}
 {eqb('Deslizante: tracción por el retroceso (S13t)', r'\[\sigma_z=\frac{F_t}{A_s}\]', f'{S13t["eq"]} · uso {fmt(S13t["U"])}')}

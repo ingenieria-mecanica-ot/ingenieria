@@ -362,8 +362,8 @@ Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} del 10/12 (20:
 \end{itemize}
 
 \begin{figure}[H]\centering
-\includegraphics[page=1,width=0.62\linewidth]{procedimiento/dcl/dcl.pdf}
-\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
+\includegraphics[page=1,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75; formato plano, shigley-tikz). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
 \end{figure}
 
 % =====================================================================
@@ -378,9 +378,9 @@ Rige la ISO 5049-1:1994, releída el 10/12 para esta revisión: §3.2.5, §4 (t.
 % =====================================================================
 
 \begin{figure}[H]\centering
-\includegraphics[page=2,width=0.95\linewidth]{procedimiento/dcl/dcl.pdf}
-\caption{DCL de la chapa vertical como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. Contacto repartido entre la cara del calce y el borde superior (S-U11); retroceso tomado por el bulón en tracción, a $h_b=50$ (STEP 10/12).}\label{fig:dclchapa}
-\end{figure}\begin{figure}[H]\centering\includegraphics[page=3,width=0.7\linewidth]{procedimiento/dcl/dcl.pdf}\caption{DCE de la chapa vertical por unidad de $F_t$: corte y momento en la altura (línea llena: empuje; a trazos: retroceso). El momento en el pie es $F_t\,e_c$ con el empuje y $F_t\,h_b$ con el retroceso.}\label{fig:dce}\end{figure}
+\includegraphics[page=2,width=0.95\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{DCL de la chapa vertical de ½″ (D-75) como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. Contacto repartido entre la cara del calce y el borde superior (S-U11); retroceso tomado por el bulón en tracción, a $h_b=50$ (STEP 10/12).}\label{fig:dclchapa}
+\end{figure}\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{fig/fig_dce.pdf}\caption{DCE de la chapa vertical por unidad de $F_t$: corte y momento en la altura. El momento en el pie es $F_t\,e_c$ con el empuje y $F_t\,h_b$ con el retroceso.}\label{fig:dce}\end{figure}
 \subsection{Estática (S11)}
 Voladizo empotrado en el asiento, ancho $L=200$:
 \[ \sigma=\frac{M}{W}=\frac{F_t\,e_c}{L\,t^2/6}\qquad\text{(ISO 5049-1 §5.3: } \sigma\,\nu\le R_{p0,2}\text{)} \]
@@ -407,7 +407,7 @@ Shigley (deslizante, vida infinita): \ensuremath{k_{a}} = 0{,}824; \ensuremath{d
 % =====================================================================
 
 \begin{figure}[H]\centering
-\includegraphics[page=4,width=0.62\linewidth]{procedimiento/dcl/dcl.pdf}
+\includegraphics[page=3,width=0.72\linewidth]{dcl-union-cinta-puente.pdf}
 \caption{DCL del asiento de ½″ (D-75) en corte transversal (x del dibujo = $-z$ del STEP; el calce va de $z=-10{,}5$ a $+9{,}5$ y la chapa de 24,5 a 37,2): el peso de la cinta llega por el calce a $e_v$ del plano medio de la chapa vertical (S-U14) y baja a las paredes del poste. Con esta resultante se arman la faja entre paredes (S9e), la flexión local de la pata horizontal (S9f) y la torsión de los voladizos (S9c).}\label{fig:dclasiento}
 \end{figure}
 El asiento y la chapa vertical forman una sección en L de 200 sobre el poste (soldada en los dos rincones). Con la combinación de cada verificación:
@@ -442,6 +442,11 @@ Shigley (t.9-2, patrón 3: dos líneas de 200 separadas $t$): τ' = V/A = 1{,}6;
 
 
 \subsection{Filete asiento–poste (S10, S10P, F12)}
+
+\begin{figure}[H]\centering
+\includegraphics[page=4,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{Filete asiento–poste del fijo (W6) en planta: contorno del poste 80×80 con el filete de 6 en todo el perímetro (D-69) y la distribución lineal de $\sigma_w$ por $M_y$ y $M_z$, más $N$.}\label{fig:w6}
+\end{figure}
 Grupo de líneas sobre el contorno del 80×80 (partes planas; en el fijo, 6 en todo el perímetro con las esquinas, D-69): $\sigma_w=\left(-\dfrac{N}{L_w}\pm\dfrac{M_y\,c}{I_w}\pm\dfrac{M_z\,c}{I_w}\right)\Big/a$, $\tau_w=\left(\dfrac{|V|}{L_w}+\dfrac{|T|\,r}{J_w}\right)\Big/a$; comparación $\sqrt{\sigma_w^2+2\tau_w^2}$ contra la t.10 (ISO §6.1).
 \textbf{S10} — Filete asiento–poste (6, contorno), fijo: \ensuremath{σ_{w,t}} = 143{,}7; \ensuremath{σ_{w,c}} = 166{,}8; \ensuremath{τ_{w}} = 23{,}7 MPa\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}88 — \cumple; uso CIRSOC 0{,}97; FS limpio 1{,}51; Shigley $n=2{,}55$. Corrida V19\_Roz. RISA V19\_Roz (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5); máx. est. 4–5 (cota).}}\par\medskip 
 \textbf{S10P} — Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas): \ensuremath{L_{w}} = 298 mm; a = 4,24; N = 10{,}70 kN; \ensuremath{M_{y}} = 0{,}007; \ensuremath{M_{z}} = -3{,}316 kN·m (×ν)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}60 — \cumple; uso CIRSOC 0{,}59; FS limpio 2{,}20. Corrida V19\_Roz. RISA (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos.}}\par\medskip 
@@ -454,6 +459,11 @@ Shigley (t.9-2, patrón 6, rectángulo 80×80): \ensuremath{τ_{V}} = |V|/A = 6{
 % =====================================================================
 \section{Bulones}
 % =====================================================================
+
+\begin{figure}[H]\centering
+\includegraphics[page=5,width=0.8\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{Bulones del fijo: chapa vertical de frente. Cada bulón toma $V_y/2$ a lo largo de la cinta y $M_z/120$ del par de la punta del poste (bulones a $\pm60$, a 50 del asiento).}\label{fig:bulones}
+\end{figure}
 \textbf{Fijo: 2 M20 10.9 pretensados a $\pm60$} (ISO 5049-1 §6.3.1, §6.3.2, t.12 y t.13). Al pie de la letra: fuerza transmisible por rozamiento $T_a=(F-N_a)\,\mu\,n/\nu_T$ con $F=0{,}7\,R_{p0,2}\,A_s$, $\mu=0{,}30$ (t.12, superficies limpias), $n=1$ plano, $\nu_T$ de la t.13 (1,4 / 1,25 / 1,1), y la tracción adicional admisible $N_a=0{,}12\,R_{p0,2}\,A_s/(\nu_a\,\varphi)$ con $\varphi=0{,}40$ (t.15, $l_g/d\approx1{,}4$: 12,7 + 7 del alma + 2 arandelas de 4, SUPUESTO S-U20). Se compara la fuerza de servicio por bulón $R/\nu$ con $T_a$ y $N/\nu$ con $N_a$. Fuerza por bulón: $R=\sqrt{(V_y/2)^2+(M_z/120)^2}$; tracción $N=|V_z|/2+|M_y|/(2\,h_b)$.
 \ensuremath{V_{y}} = 12{,}23 kN; \ensuremath{M_{z}} = -3{,}32 kN·m; R = √((\ensuremath{V_{y}}/2)² + (\ensuremath{M_{z}}/120)²) = 28{,}3 kN; N = |\ensuremath{V_{z}}|/2 + |\ensuremath{M_{y}}|/(2·50) = 1{,}4 kN; ν = 1{,}33; \ensuremath{N_{a}} = 0,12·900·245/(ν·0,40) = 49{,}7 kN; \ensuremath{T_{a}} = (F − \ensuremath{N_{a}})·0,3/\ensuremath{ν_{T}} = 25{,}1 kN (§6.3.1, §6.3.2, t.12, t.13, t.15); R/ν = 21{,}3 kN ≤ \ensuremath{T_{a}}\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}85 — \cumple; FS limpio 1{,}57. Corrida V19\_Roz. RISA (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. §6.3.2 al pie de la letra (2.ª revisión independiente).}}\par\medskip 
 
@@ -483,14 +493,14 @@ Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, 
 \textbf{S2} — Poste deslizante: flexión biaxial en la base. N = 4{,}54 kN; My = 0{,}854; Mz = 0{,}498 kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = 37{,}5 MPa ≤ 235 (ISO 5049-1 §5.3, t.6)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}16 — \cumple; FS limpio 8{,}34. Corrida V19\_Roz. RISA V19\_Roz (M282, LC 22, corrida DERECHA-CENTRO 35, est. 1). Esquina: las dos flexiones suman (cota).}}\par\medskip 
 \textbf{K1} — Poste fijo: code check de RISA (UC con φ). UC = 0{,}426 (ec. H1-1b); corte 0{,}188; sin φ: 0{,}383 (AISC 360-22 cap. H (RISA, LRFD))\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}43 — \cumple; uso CIRSOC 0{,}43; FS limpio 3{,}47. Corrida V19\_Roz. M306, LC 18, corrida IZQUIERDA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. La ISO (S1/S2) rige.}}\par\medskip 
 \textbf{K2} — Poste deslizante: code check de RISA (UC con φ). UC = 0{,}138 (ec. H1-1b); corte 0{,}040; sin φ: 0{,}124 (AISC 360-22 cap. H (RISA, LRFD))\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}14 — \cumple; uso CIRSOC 0{,}14; FS limpio 10{,}71. Corrida V19\_Roz. M282, LC 22, corrida DERECHA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. La ISO (S1/S2) rige.}}\par\medskip 
-\textbf{S3} — Grupo de filetes poste–TS (frentes + cartelas 65), fijo. \ensuremath{I_{w}} = 5{,}90e6 mm⁴; \ensuremath{A_{w}} = 1382 mm²; \ensuremath{σ_{wcp}} = 42{,}4 MPa ≤ 168{,}9 (ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}25 — \cumple; uso CIRSOC 0{,}22; FS limpio 5{,}29. Corrida V19\_Roz. RISA V19\_Roz (M306, LC 30, corrida IZQUIERDA-CENTRO 35, est. 1). Cartelas G10 de 65 sobre el TS, filete 5 doble; frentes filete 6.}}\par\medskip 
+\textbf{S3} — Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo. \ensuremath{I_{w}} = 5{,}61e6 mm⁴; \ensuremath{A_{w}} = 1241 mm²; \ensuremath{σ_{wcp}} = 45{,}0 MPa ≤ 168{,}9 (ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}27 — \cumple; uso CIRSOC 0{,}26; FS limpio 5{,}64. Corrida V19\_V2. RISA V2 (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6.}}\par\medskip 
 \textbf{S4} — Cubrejuntas 50×150, fijo: filete al TS y chapa. F = |Mz|/80 = 33{,}2 kN; \ensuremath{τ_{w}} = F/(a5·144) = 65{,}2 ≤ 168{,}9; σ = F/(50·6,35) = 104{,}5 ≤ 235 (ISO 5049-1 §6.1, t.10 · §5.3)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}45 — \cumple; uso CIRSOC 0{,}38; FS limpio 2{,}99. Corrida V19\_Roz. RISA V19\_Roz (M306, LC 35, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 1). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.}}\par\medskip 
 \textbf{S4b} — Cubrejuntas 50×150, deslizante: filete al TS y chapa. F = |Mz|/80 = 6{,}4 kN; \ensuremath{τ_{w}} = F/(a5·144) = 12{,}6 ≤ 168{,}9; σ = F/(50·6,35) = 20{,}2 ≤ 235 (ISO 5049-1 §6.1, t.10 · §5.3)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}09 — \cumple; uso CIRSOC 0{,}07; FS limpio 15{,}51. Corrida V19\_Roz. RISA V19\_Roz (M292, LC 18, corrida IZQUIERDA-CENTRO 35, est. 1). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.}}\par\medskip 
 \textbf{S5} — Torsión del TS bajo el poste fijo (Bredt, RISA V19\_Roz). τ = T/(2 \ensuremath{A_{m}} t) = 37{,}8 MPa ≤ 135{,}7 (ISO 5049-1 §5.3)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}28 — \cumple; FS limpio $\ge$4{,}31. Corrida V19\_Roz. Barra M42, bloque 9, casos I–III (\texttt{ts\_global\_v2\_roz.json}).}}\par\medskip 
-\textbf{S6} — Cara del TS bajo la cartela. \ensuremath{k_{p}} = 0{,}925; \ensuremath{R_{n}} = 52{,}0 kN; \ensuremath{F_{c}} = 13{,}6 kN ≤ \ensuremath{φR_{n}} = 49{,}4 (CIRSOC 302-2005 §8.2 (b), ec. 8.2.2)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso CIRSOC 302 (sin φ) 0{,}26 — \cumple; uso CIRSOC 0{,}28; FS limpio 5{,}75. Corrida V19\_V2. RISA (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). N = 65 (cartela G10). f = 48{,}6 MPa: compresión máxima de la barra M42 en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.}}\par\medskip 
+\textbf{S6} — Cara del TS bajo la cartela. \ensuremath{k_{p}} = 0{,}925; \ensuremath{R_{n}} = 49{,}6 kN; \ensuremath{F_{c}} = 13{,}8 kN ≤ \ensuremath{φR_{n}} = 47{,}2 (CIRSOC 302-2005 §8.2 (b), ec. 8.2.2)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso CIRSOC 302 (sin φ) 0{,}28 — \cumple; uso CIRSOC 0{,}29; FS limpio 5{,}40. Corrida V19\_V2. RISA (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). N = 55 (apoyo de la cartela G10 sobre el TS, sin el despunte). f = 48{,}6 MPa: compresión máxima de la barra M42 en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.}}\par\medskip 
 \textbf{S7} — Paredes laterales del TS bajo el frente comprimido del poste. C = 30{,}4 kN; \ensuremath{R_{n}} fluencia 208{,}5 / pandeo 611{,}4 kN (CIRSOC 302-2005 §8.1 (b)(2))\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso CIRSOC 302 (sin φ) 0{,}15 — \cumple; uso CIRSOC 0{,}15; FS limpio 10{,}29. Corrida V19\_V2. RISA V2 (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). Uso sin φ; con φ (0,95 fluencia, 0,70 pandeo) en la otra columna.}}\par\medskip 
-\textbf{S8} — Pandeo de la cartela 65×65 (borde libre). b = 46{,}0; \ensuremath{σ_{vki}} = 1540 MPa; \ensuremath{σ_{vk}} ≥ 192 (t.8); σ = \ensuremath{F_{c}}/(t b) = 46{,}5 (ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}24 — \cumple; FS limpio 6{,}19. Corrida V19\_V2. k = 0,425 (un borde libre). \ensuremath{σ_{vk}} tomado como 192 (inicio de la t.8) aunque \ensuremath{σ_{vki}} es mayor: cota.}}\par\medskip 
-\textbf{S8b} — Filete cartela–poste (5 doble, 65). \ensuremath{τ_{w}} = \ensuremath{F_{c}}/(2 a5 65) = 29{,}5 ≤ 168{,}9 (ISO 5049-1 §6.1, t.10)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}17 — \cumple; uso CIRSOC 0{,}17; FS limpio 8{,}58. Corrida V19\_V2. }}\par\medskip 
+\textbf{S8} — Pandeo de la cartela G10 (borde libre: el chaflán). b = 68{,}9; \ensuremath{σ_{vki}} = 684 MPa; \ensuremath{σ_{vk}} ≥ 192 (t.8); σ = \ensuremath{F_{c}}/(t b) = 31{,}5 (ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}16 — \cumple; FS limpio 9{,}14. Corrida V19\_V2. k = 0,425 (un borde libre). \ensuremath{σ_{vk}} tomado como 192 (inicio de la t.8) aunque \ensuremath{σ_{vki}} es mayor: cota.}}\par\medskip 
+\textbf{S8b} — Filete cartela–poste (5 doble, 55). \ensuremath{τ_{w}} = \ensuremath{F_{c}}/(2 a5 55) = 35{,}5 ≤ 168{,}9 (ISO 5049-1 §6.1, t.10)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}21 — \cumple; uso CIRSOC 0{,}20; FS limpio 7{,}14. Corrida V19\_V2. }}\par\medskip 
 \textbf{S14} — Arandela-placa 8 mm sobre el ovalado. σ = 16{,}5 ≤ 235 (ISO 5049-1 §5.3)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}07 — \cumple; FS limpio $\ge$17{,}12. Corrida V19\_V2. El espesor de 8 lo fija la AISC 360-22 J3{,}2 (≥ 5/16″; S19-4): no sale del tubo.}}\par\medskip 
 \textbf{F1} — Poste fijo: pies de filete de cartelas y cubrejuntas. \ensuremath{σ_{max}} = -72{,}6; \ensuremath{σ_{min}} = -61{,}6 MPa; κ = 0{,}85; \ensuremath{σ_{D}} = 159{,}5 (ISO 5049-1 §7, t.18 (342, 345, K3), t.21)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}46 — \cumple; FS limpio 2{,}20. Corrida V19\_V2. M306, est. 1; 7 posiciones × LC 8–17, ÷1,5, contrapeso 35 kN. Esquinas con N, My, Mz de RISA.}}\par\medskip 
 \textbf{F2} — Poste deslizante: pies de filete de cartelas y cubrejuntas. \ensuremath{σ_{max}} = 6{,}7; \ensuremath{σ_{min}} = -5{,}8 MPa; κ = -0{,}86; \ensuremath{σ_{D}} = 44{,}0 (ISO 5049-1 §7, t.18 (342, 345, K3), t.21)\par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small Uso ISO 0{,}15 — \cumple; FS limpio 6{,}52. Corrida V19\_V2. M646, est. 1; 7 posiciones × LC 8–17, ÷1,5, contrapeso 35 kN. Esquinas con N, My, Mz de RISA.}}\par\medskip 
@@ -503,7 +513,7 @@ Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, 
 \section{Sensibilidad y alternativas para F6}
 % =====================================================================
 La tensión de la chapa vertical es $\sigma\propto e/(b\,t^2)$ y el admisible de fatiga K4 clase C con $\kappa<0$ ronda los 30~MPa. La revisión independiente señaló dos datos que el cálculo no puede fijar y que mueven F6: \textbf{el ancho efectivo $b$} con que la chapa toma el retroceso, que entra por un solo bulón y su arandela-placa de 80 (S-U17: el cálculo usa $b=200$; abriendo a 45° desde la arandela-placa resulta $\approx180$, y desde la arandela del bulón $\approx137$), y \textbf{la posición del contacto} en el empuje (S-U11: repartido o en el borde superior, brazo 80). Con esta tabla el responsable eligió ½″ en los deslizantes (D-75): es la única opción que verifica en todo el rango, sin depender de S-U11 ni de S-U17.
-\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{fig/fig_sens.pdf}\caption{Uso a fatiga F6 del deslizante según el ancho efectivo $b$ y la posición del contacto, para la chapa de 6,35 con filetes (hoy), con bisel en K (caso 352, K3) y para ½″.}\label{fig:sens}\end{figure}\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule Chapa vertical del deslizante & $b=200$, repartido & $b=180$, repartido & $b=137$, repartido & $b=137$, en el borde\\\midrule
+\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{fig/fig_sens.pdf}\caption{Uso a fatiga F6 del deslizante según el largo (ancho efectivo) $L$ de la chapa vertical: 6,35 con el bulón a 50 (STEP 10/12) y a 45, descartadas, y ½″ (adoptada, D-75). Escalado de la tensión de calc.py con $\sigma\propto 1/(L\,t^2)$ y $\kappa$ de la misma combinación. La tabla siguiente agrega la posición del contacto y el bisel en K.}\label{fig:sens}\end{figure}\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule Chapa vertical del deslizante & $b=200$, repartido & $b=180$, repartido & $b=137$, repartido & $b=137$, en el borde\\\midrule
 6,35 filete (452, K4) & 1{,}02 & 1{,}13 & 1{,}48 & 2{,}13\\
 6,35 bisel en K (352, K3) & 0{,}56 & 0{,}62 & 0{,}82 & 1{,}20\\
 ½″ filete (452, K4) & 0{,}25 & 0{,}28 & 0{,}37 & 0{,}53\\
@@ -543,18 +553,18 @@ Elemento & Resultado & Estado\\\midrule
 {\footnotesize F9} & {\footnotesize TS bajo el poste fijo: torsión alternada: ISO 32\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F6A} & {\footnotesize Chapa vertical: pie de los filetes (metal base) (fijo, ½″, asiento 94): ISO 31\,\%; Shigley $n=10{,}7$} & {\footnotesize \cumple}\\
 {\footnotesize S5} & {\footnotesize Torsión del TS bajo el poste fijo (Bredt, RISA V19\_Roz): ISO 28\,\%} & {\footnotesize \cumple}\\
-{\footnotesize S6} & {\footnotesize Cara del TS bajo la cartela: ISO 26\,\%} & {\footnotesize \cumple}\\
+{\footnotesize S6} & {\footnotesize Cara del TS bajo la cartela: ISO 28\,\%} & {\footnotesize \cumple}\\
+{\footnotesize S3} & {\footnotesize Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo: ISO 27\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F6bC} & {\footnotesize Chapa vertical: pie de los filetes (metal base) (deslizante, ½″, asiento 94): ISO 25\,\%; Shigley $n=9{,}2$} & {\footnotesize \cumple}\\
-{\footnotesize S3} & {\footnotesize Grupo de filetes poste–TS (frentes + cartelas 65), fijo: ISO 25\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S9eA} & {\footnotesize Asiento (fijo): faja transversal entre las paredes del poste: ISO 25\,\%} & {\footnotesize \cumple}\\
-{\footnotesize S8} & {\footnotesize Pandeo de la cartela 65×65 (borde libre): ISO 24\,\%} & {\footnotesize \cumple}\\
 {\footnotesize F10A} & {\footnotesize Asiento: pie de los filetes de la chapa vertical (fijo, ½″, asiento 94): ISO 24\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S11A} & {\footnotesize Chapa vertical (fijo): flexión: ISO 23\,\%; Shigley $n=5{,}5$} & {\footnotesize \cumple}\\
 {\footnotesize F12b} & {\footnotesize Filete asiento–poste (deslizante): ISO 23\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S9cA} & {\footnotesize L asiento + chapa (fijo): torsión de cada voladizo: ISO 22\,\%} & {\footnotesize \cumple}\\
+{\footnotesize S8b} & {\footnotesize Filete cartela–poste (5 doble, 55): ISO 21\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S9gbC} & {\footnotesize Voladizo (deslizante): interacción σ–τ (von Mises), misma combinación: ISO 19\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S9fbC} & {\footnotesize Pata horizontal (deslizante): flexión local en el voladizo: ISO 18\,\%} & {\footnotesize \cumple}\\
-{\footnotesize S8b} & {\footnotesize Filete cartela–poste (5 doble, 65): ISO 18\,\%} & {\footnotesize \cumple}\\
+{\footnotesize S8} & {\footnotesize Pandeo de la cartela G10 (borde libre: el chaflán): ISO 16\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S2} & {\footnotesize Poste deslizante: flexión biaxial en la base: ISO 16\,\%} & {\footnotesize \cumple}\\
 {\footnotesize S12A} & {\footnotesize Filetes chapa vertical–asiento (6 + 5), fijo: ISO 15\,\%; Shigley $n=8{,}8$} & {\footnotesize \cumple}\\
 {\footnotesize F2} & {\footnotesize Poste deslizante: pies de filete de cartelas y cubrejuntas: ISO 15\,\%} & {\footnotesize \cumple}\\

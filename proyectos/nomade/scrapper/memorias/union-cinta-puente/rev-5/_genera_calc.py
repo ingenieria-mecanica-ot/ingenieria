@@ -189,5 +189,25 @@ rep("Fup/(20*12.7)/b_bear), f'Levantamiento máximo de los deslizantes, LC 8–6
 rep("σ_L = R/(20·6,35) = {R13/(20*6.35):.1f}", "σ_L = R/(20·7) = {R13/(20*7.0):.1f}")
 rep("R13/(20*6.35)/b_bear)", "R13/(20*7.0)/b_bear)")
 
+
+# ---- 11/12: cartela G10 con la forma real del STEP UCP (10.03.01.02 - G10): placa 65×65×6,35 con despunte 10×10 en el rincón
+# poste–TS y chaflán 32,5×32,5 en la punta. Filetes contra el TS y contra el poste de 55 (de 50 a 105 del eje del poste).
+rep("cartelas (G10) triángulo 65 × 65 × 6,35;", "cartelas (G10) 65 × 65 × 6,35 con despunte 10 y chaflán 32,5 (STEP): filetes de 55;")
+rep("Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 40**3)/3      # frentes + 2 cartelas de 65 sobre el TS (de 40 a 105 del eje)",
+    "Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 50**3)/3      # frentes + 2 cartelas G10: filete de 55 sobre el TS (de 50 a 105 del eje; despunte 10)")
+rep("Aw = 2*a6*fl + 2*(2*a5)*65", "Aw = 2*a6*fl + 2*(2*a5)*55")
+rep("tw = abs(v[2])/(2*2*a5*65)", "tw = abs(v[2])/(2*2*a5*55)")
+rep("'Grupo de filetes poste–TS (frentes + cartelas 65), fijo'", "'Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo'")
+rep("Cartelas G10 de 65 sobre el TS, filete 5 doble; frentes filete 6.", "Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6.")
+rep("Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*65/Iw)*(2*a5*65))",
+    "Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*77.5/Iw)*(2*a5*55))   # tensión en el centro del filete (77,5) × su área")
+rep("Bc, tc, Nc = bp/10, tp/10, 65/10", "Bc, tc, Nc = bp/10, tp/10, 55/10")
+rep("N = 65 (cartela G10).", "N = 55 (apoyo de la cartela G10 sobre el TS, sin el despunte).")
+rep("b_c = 65*65/m.hypot(65, 65)", "b_c = (72.5 + 105 - 2*40)/m.sqrt(2)      # del rincón (40, 40) al chaflán x + y = 177,5 (STEP): 68,9")
+rep("'Pandeo de la cartela 65×65 (borde libre)'", "'Pandeo de la cartela G10 (borde libre: el chaflán)'")
+rep("tcw = Fc/(2*a5*65)", "tcw = Fc/(2*a5*55)")
+rep("'Filete cartela–poste (5 doble, 65)'", "'Filete cartela–poste (5 doble, 55)'")
+rep("f'τ_w = F_c/(2 a5 65) = {tcw:.1f}", "f'τ_w = F_c/(2 a5 55) = {tcw:.1f}")
+
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))

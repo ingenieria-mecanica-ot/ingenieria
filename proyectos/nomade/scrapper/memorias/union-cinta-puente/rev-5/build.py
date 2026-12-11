@@ -80,60 +80,17 @@ def res(i, sh=None):
 # ---------------------------------------------------------------- esquemas TikZ (DCL)
 DCL_APOYO = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.032cm,y=0.032cm]
-\fill[acero!8] (-40,-40) rectangle (40,0); \draw[pz] (-40,-40)--(-40,0)--(40,0)--(40,-40); \draw[pz] (-33.65,-40)--(-33.65,0) (33.65,-40)--(33.65,0);
-\draw[pn] (-47,0) rectangle (47,12.7);                  % asiento 94 × ½″
-\draw[pn] (-37.2,12.7) rectangle (-24.5,92.7);         % chapa vertical 80 × ½″
-\draw[pn] (-9.5,12.7) rectangle (10.5,19.05);          % calce 20 × 6,35
-\fill[nueva!80!black] (-24.5,12.7)--(-19.5,12.7)--(-24.5,17.7)--cycle; \fill[nueva!80!black] (-37.2,12.7)--(-42.2,12.7)--(-37.2,17.7)--cycle;
-\fill[nueva!80!black] (-47,0)--(-40,0)--(-40,-5)--cycle; \fill[nueva!80!black] (47,0)--(40,0)--(40,-5)--cycle;
-\draw[upn] (-24.5,19.05) rectangle (-17.5,159.05); \draw[upn] (-17.5,19.05) rectangle (42.5,29.05); \draw[upn] (-17.5,149.05) rectangle (42.5,159.05);
-\draw[line width=1.6pt,black!70] (-50,62.7)--(-8,62.7); \node[font=\scriptsize,left] at (-50,62.7) {bulón a 50};
-\draw[fz] (75,45)--(-16,45) node[pos=0,right,font=\scriptsize]{$F_t$ (empuje)};
-\draw[fz] (0.5,70)--(0.5,13.5); \node[font=\scriptsize,right] at (2,66) {$F_v$};
-\draw[rx] (0,-75)--(0,-42); \node[font=\scriptsize,right,text=red!60!black] at (3,-70) {$N,V,M$ de RISA};
-\draw[ct] (-47,-52)--(47,-52) node[midway,below,font=\scriptsize]{94};
-\draw[ct] (-62,12.7)--(-62,92.7) node[midway,left,font=\scriptsize]{80};
-\node[font=\scriptsize] at (20,100) {UPN 140};
-\end{tikzpicture}
-\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
+\includegraphics[page=1,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75; formato plano, shigley-tikz). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
 \end{figure}"""
 DCL_CHAPA = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.045cm,y=0.045cm]
-\begin{scope}
-\draw[pz] (-30,-6) rectangle (30,0); \draw[pn] (0,0) rectangle (6.35,80);
-\foreach \y in {10,18,...,78} {\draw[fz,line width=0.5pt] (40,\y)--(7,\y);}
-\draw (40,6.35)--(40,80); \node[right,font=\scriptsize] at (41,62) {$p=\dfrac{F_t}{L\,(80-6{,}35)}$};
-\draw[rx] (-22,-12)--(-2,-12); \node[left,font=\scriptsize,text=red!60!black] at (-22,-12) {$V=F_t$};
-\draw[rx] (-14,14) arc[start angle=150,end angle=-60,radius=10]; \node[left,font=\scriptsize,text=red!60!black] at (-16,18) {$M=F_t\,e_c$};
-\draw[ct] (75,0)--(75,43.2) node[midway,right,font=\scriptsize]{$e_c=43{,}2$};
-\node[font=\small\bfseries] at (10,92) {Empuje (contacto)};
-\end{scope}
-\begin{scope}[xshift=6.4cm]
-\draw[pz] (-30,-6) rectangle (30,0); \draw[pn] (0,0) rectangle (6.35,80);
-\draw[fz] (45,50)--(7,50) node[pos=0,above right,font=\scriptsize]{$F_t$ (bulón)};
-\fill[black!70] (-6,47) rectangle (0,53);
-\draw[rx] (-22,-12)--(-2,-12); \node[left,font=\scriptsize,text=red!60!black] at (-22,-12) {$V=F_t$};
-\draw[rx] (-14,14) arc[start angle=150,end angle=-60,radius=10]; \node[left,font=\scriptsize,text=red!60!black] at (-16,18) {$M=F_t\,h_b$};
-\draw[ct] (60,0)--(60,50) node[midway,right,font=\scriptsize]{$h_b=50$};
-\node[font=\small\bfseries] at (10,92) {Retroceso (bulón)};
-\end{scope}
-\end{tikzpicture}
-\caption{DCL de la chapa vertical como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. Contacto repartido entre la cara del calce y el borde superior (S-U11); retroceso tomado por el bulón en tracción, a $h_b=50$ (STEP 10/12).}\label{fig:dclchapa}
+\includegraphics[page=2,width=0.95\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{DCL de la chapa vertical de ½″ (D-75) como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. Contacto repartido entre la cara del calce y el borde superior (S-U11); retroceso tomado por el bulón en tracción, a $h_b=50$ (STEP 10/12).}\label{fig:dclchapa}
 \end{figure}"""
 DCL_ASIENTO = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.05cm,y=0.05cm]
-\draw[pn] (-47,0) rectangle (47,12.7);
-\draw[pz] (-40,-30)--(-40,0) (-33.65,-30)--(-33.65,0) (33.65,-30)--(33.65,0) (40,-30)--(40,0);
-\draw[pn] (-37.2,12.7) rectangle (-24.5,36);
-\draw[pn] (-9.5,12.7) rectangle (10.5,19.05);
-\draw[fz] (0.5,46)--(0.5,19.6); \node[right,font=\scriptsize] at (1.5,42) {$q=F_v/180$ (sobre el calce)};
-\draw[rx] (-36.8,-22)--(-36.8,-1); \draw[rx] (36.8,-22)--(36.8,-1);
-\node[font=\scriptsize,text=red!60!black] at (0,-26) {apoyo en las paredes del poste, $L_s=73{,}65$ entre ejes};
-\draw[ct] (-30.85,54)--(0.5,54) node[midway,above,font=\scriptsize]{$e_v=31{,}35$};
-\end{tikzpicture}
+\includegraphics[page=3,width=0.72\linewidth]{dcl-union-cinta-puente.pdf}
 \caption{DCL del asiento de ½″ (D-75) en corte transversal (x del dibujo = $-z$ del STEP; el calce va de $z=-10{,}5$ a $+9{,}5$ y la chapa de 24,5 a 37,2): el peso de la cinta llega por el calce a $e_v$ del plano medio de la chapa vertical (S-U14) y baja a las paredes del poste. Con esta resultante se arman la faja entre paredes (S9e), la flexión local de la pata horizontal (S9f) y la torsión de los voladizos (S9c).}\label{fig:dclasiento}
 \end{figure}"""
 FIGS = lambda f, cap, lab, w='0.92': f"\\begin{{figure}}[H]\\centering\\includegraphics[width={w}\\linewidth]{{fig/{f}}}\\caption{{{cap}}}\\label{{fig:{lab}}}\\end{{figure}}"
@@ -227,6 +184,11 @@ Shigley (t.9-2, patrón 3: dos líneas de 200 separadas $t$): """ + tx(SHp('SH12
 """ + ''.join(f"\\textbf{{{i}}} — {eqv(i)}{res(i, s)}\n" for i, s in (('F5bC', 'SHF5bC'), ('F5A', 'SHF5A'))) + r"""
 
 \subsection{Filete asiento–poste (S10, S10P, F12)}
+
+\begin{figure}[H]\centering
+\includegraphics[page=4,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{Filete asiento–poste del fijo (W6) en planta: contorno del poste 80×80 con el filete de 6 en todo el perímetro (D-69) y la distribución lineal de $\sigma_w$ por $M_y$ y $M_z$, más $N$.}\label{fig:w6}
+\end{figure}
 Grupo de líneas sobre el contorno del 80×80 (partes planas; en el fijo, 6 en todo el perímetro con las esquinas, D-69): $\sigma_w=\left(-\dfrac{N}{L_w}\pm\dfrac{M_y\,c}{I_w}\pm\dfrac{M_z\,c}{I_w}\right)\Big/a$, $\tau_w=\left(\dfrac{|V|}{L_w}+\dfrac{|T|\,r}{J_w}\right)\Big/a$; comparación $\sqrt{\sigma_w^2+2\tau_w^2}$ contra la t.10 (ISO §6.1).
 """ + ''.join(f"\\textbf{{{i}}} — {tx(K[i]['titulo'])}: {eqv(i)}{res(i, s)}\n" for i, s in (('S10', 'SH10'), ('S10P', None), ('S10b', None), ('F12', None), ('F12b', None)) if i in K) + r"""
 Shigley (t.9-2, patrón 6, rectángulo 80×80): """ + tx(SHp('SH10')['eq'], True) + r""".
@@ -234,6 +196,11 @@ Shigley (t.9-2, patrón 6, rectángulo 80×80): """ + tx(SHp('SH10')['eq'], True
 % =====================================================================
 \section{Bulones}
 % =====================================================================
+
+\begin{figure}[H]\centering
+\includegraphics[page=5,width=0.8\linewidth]{dcl-union-cinta-puente.pdf}
+\caption{Bulones del fijo: chapa vertical de frente. Cada bulón toma $V_y/2$ a lo largo de la cinta y $M_z/120$ del par de la punta del poste (bulones a $\pm60$, a 50 del asiento).}\label{fig:bulones}
+\end{figure}
 \textbf{Fijo: 2 M20 10.9 pretensados a $\pm60$} (ISO 5049-1 §6.3.1, §6.3.2, t.12 y t.13). Al pie de la letra: fuerza transmisible por rozamiento $T_a=(F-N_a)\,\mu\,n/\nu_T$ con $F=0{,}7\,R_{p0,2}\,A_s$, $\mu=0{,}30$ (t.12, superficies limpias), $n=1$ plano, $\nu_T$ de la t.13 (1,4 / 1,25 / 1,1), y la tracción adicional admisible $N_a=0{,}12\,R_{p0,2}\,A_s/(\nu_a\,\varphi)$ con $\varphi=0{,}40$ (t.15, $l_g/d\approx1{,}4$: 12,7 + 7 del alma + 2 arandelas de 4, SUPUESTO S-U20). Se compara la fuerza de servicio por bulón $R/\nu$ con $T_a$ y $N/\nu$ con $N_a$. Fuerza por bulón: $R=\sqrt{(V_y/2)^2+(M_z/120)^2}$; tracción $N=|V_z|/2+|M_y|/(2\,h_b)$.
 """ + f"{eqv('S15')}{res('S15')}" + r"""
 
@@ -265,7 +232,7 @@ Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, 
 \section{Sensibilidad y alternativas para F6}
 % =====================================================================
 La tensión de la chapa vertical es $\sigma\propto e/(b\,t^2)$ y el admisible de fatiga K4 clase C con $\kappa<0$ ronda los 30~MPa. La revisión independiente señaló dos datos que el cálculo no puede fijar y que mueven F6: \textbf{el ancho efectivo $b$} con que la chapa toma el retroceso, que entra por un solo bulón y su arandela-placa de 80 (S-U17: el cálculo usa $b=200$; abriendo a 45° desde la arandela-placa resulta $\approx180$, y desde la arandela del bulón $\approx137$), y \textbf{la posición del contacto} en el empuje (S-U11: repartido o en el borde superior, brazo 80). Con esta tabla el responsable eligió ½″ en los deslizantes (D-75): es la única opción que verifica en todo el rango, sin depender de S-U11 ni de S-U17.
-""" + FIGS('fig_sens.pdf', 'Uso a fatiga F6 del deslizante según el ancho efectivo $b$ y la posición del contacto, para la chapa de 6,35 con filetes (hoy), con bisel en K (caso 352, K3) y para ½″.', 'sens') + TABLA_SENS + r"""
+""" + FIGS('fig_sens.pdf', 'Uso a fatiga F6 del deslizante según el largo (ancho efectivo) $L$ de la chapa vertical: 6,35 con el bulón a 50 (STEP 10/12) y a 45, descartadas, y ½″ (adoptada, D-75). Escalado de la tensión de calc.py con $\\sigma\\propto 1/(L\\,t^2)$ y $\\kappa$ de la misma combinación. La tabla siguiente agrega la posición del contacto y el bisel en K.', 'sens') + TABLA_SENS + r"""
 \begin{enumerate}[nosep]
 \item \textbf{Deslizante de ½″ (adoptada, D-75)}: verifica en todo el rango (peor """ + fm(max(r['U'] for r in D['SENS'] if r['caso'].startswith('½')), 2) + r"""). Es la única que cierra sin depender de S-U11 ni de S-U17.
 \item \textbf{Bisel en K} (caso 352, K3; lámina de detalles): verifica con contacto repartido o con $b\ge180$; con $b=137$ y contacto en el borde da """ + fm(max(r['U'] for r in D['SENS'] if 'bisel' in r['caso']), 2) + r""". Depende de los dos supuestos.

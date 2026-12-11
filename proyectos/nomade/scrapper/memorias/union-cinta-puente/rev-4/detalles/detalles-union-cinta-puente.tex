@@ -20,12 +20,12 @@
 \draw[chapa vista] (-0.68,-1.62) rectangle (0.68,2.43);
 \draw[perfil] (-1.08,0.00) rectangle (1.08,5.16);
 \draw[sg/fina] (-0.68,-1.62) rectangle (0.68,2.43);
-\filldraw[chapa vista] (1.08,0.00)--(2.83,0.00)--(1.08,1.75)--cycle;
-\fill[sgSold] (1.08,0.00)--(2.83,0.00)--(2.70,0.14)--(1.22,0.14)--cycle;
-\fill[sgSold] (1.08,0.00)--(1.22,0.14)--(1.22,1.62)--(1.08,1.75)--cycle;
-\filldraw[chapa vista] (-1.08,0.00)--(-2.83,0.00)--(-1.08,1.75)--cycle;
-\fill[sgSold] (-1.08,0.00)--(-2.83,0.00)--(-2.70,0.14)--(-1.22,0.14)--cycle;
-\fill[sgSold] (-1.08,0.00)--(-1.22,0.14)--(-1.22,1.62)--(-1.08,1.75)--cycle;
+\filldraw[chapa vista] (1.35,0.00)--(2.83,0.00)--(2.83,0.88)--(1.96,1.75)--(1.08,1.75)--(1.08,0.27)--cycle;
+\fill[sgSold] (1.35,0.00)--(2.83,0.00)--(2.83,0.14)--(1.35,0.14)--cycle;
+\fill[sgSold] (1.08,0.27)--(1.22,0.27)--(1.22,1.75)--(1.08,1.75)--cycle;
+\filldraw[chapa vista] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.88)--(-1.96,1.75)--(-1.08,1.75)--(-1.08,0.27)--cycle;
+\fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
+\fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
 \filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
 \draw[chapa corte] (-1.27,5.16) rectangle (1.27,5.50);
 \draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
@@ -53,7 +53,7 @@
 \sgcota[]{-1.08,0.00}{-1.08,1.75}{0.5001}{65}
 \draw[sg/fina,dashed] (-0.22,6.17) circle (1.94);
 \node[rotulo,font=\bfseries\small] at (-2.56,8.06) {A};
-\draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,3.51)--(-2.38,0.27);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,3.51) {cartela 65×65×6,35 (×2)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,3.51)--(-2.38,0.27);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,3.51) {cartela G10 65×65×6,35 (×2)\\despunte 10, chaflán 32,5};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,-3.10)--(-0.27,-1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,-3.10) {cubrejunta 50×150×6,35 (×2)\\60 sobre el TS, 90 sobre el poste};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,-0.38)--(-1.16,0.05);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,-0.38) {W1 · filete 6 (perímetro)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (3.24,3.38)--(0.54,2.38);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (3.24,3.38) {W4/W5 · filete 5\\(contorno de la cubrejunta)};
@@ -102,12 +102,12 @@
 \draw[chapa vista] (-2.12,-5.10) rectangle (2.12,7.65);
 \draw[perfil] (-3.40,0.00) rectangle (3.40,16.23);
 \draw[sg/fina] (-2.12,-5.10) rectangle (2.12,7.65);
-\filldraw[chapa vista] (3.40,0.00)--(8.93,0.00)--(3.40,5.53)--cycle;
-\fill[sgSold] (3.40,0.00)--(8.93,0.00)--(8.50,0.43)--(3.83,0.43)--cycle;
-\fill[sgSold] (3.40,0.00)--(3.83,0.43)--(3.83,5.10)--(3.40,5.53)--cycle;
-\filldraw[chapa vista] (-3.40,0.00)--(-8.93,0.00)--(-3.40,5.53)--cycle;
-\fill[sgSold] (-3.40,0.00)--(-8.93,0.00)--(-8.50,0.43)--(-3.83,0.43)--cycle;
-\fill[sgSold] (-3.40,0.00)--(-3.83,0.43)--(-3.83,5.10)--(-3.40,5.53)--cycle;
+\filldraw[chapa vista] (4.25,0.00)--(8.93,0.00)--(8.93,2.76)--(6.16,5.53)--(3.40,5.53)--(3.40,0.85)--cycle;
+\fill[sgSold] (4.25,0.00)--(8.93,0.00)--(8.93,0.43)--(4.25,0.43)--cycle;
+\fill[sgSold] (3.40,0.85)--(3.83,0.85)--(3.83,5.53)--(3.40,5.53)--cycle;
+\filldraw[chapa vista] (-4.25,0.00)--(-8.93,0.00)--(-8.93,2.76)--(-6.16,5.53)--(-3.40,5.53)--(-3.40,0.85)--cycle;
+\fill[sgSold] (-4.25,0.00)--(-8.93,0.00)--(-8.93,0.43)--(-4.25,0.43)--cycle;
+\fill[sgSold] (-3.40,0.85)--(-3.83,0.85)--(-3.83,5.53)--(-3.40,5.53)--cycle;
 \filldraw[soldadura] (-3.40,0.00)--(-3.91,0.00)--(-3.40,0.51)--cycle;
 \draw[chapa corte] (-4.00,16.23) rectangle (4.00,17.31);
 \draw[chapa corte inv] (-3.16,17.31) rectangle (-2.08,24.11);
@@ -150,7 +150,7 @@
 \vspace{2mm}
 {\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×12,7 (½″), centrado en el poste (D-75) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & chapa láser\\
@@ -168,12 +168,12 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \draw[chapa vista] (-0.68,-1.62) rectangle (0.68,2.43);
 \draw[perfil] (-1.08,0.00) rectangle (1.08,5.16);
 \draw[sg/fina] (-0.68,-1.62) rectangle (0.68,2.43);
-\filldraw[chapa vista] (1.08,0.00)--(2.83,0.00)--(1.08,1.75)--cycle;
-\fill[sgSold] (1.08,0.00)--(2.83,0.00)--(2.70,0.14)--(1.22,0.14)--cycle;
-\fill[sgSold] (1.08,0.00)--(1.22,0.14)--(1.22,1.62)--(1.08,1.75)--cycle;
-\filldraw[chapa vista] (-1.08,0.00)--(-2.83,0.00)--(-1.08,1.75)--cycle;
-\fill[sgSold] (-1.08,0.00)--(-2.83,0.00)--(-2.70,0.14)--(-1.22,0.14)--cycle;
-\fill[sgSold] (-1.08,0.00)--(-1.22,0.14)--(-1.22,1.62)--(-1.08,1.75)--cycle;
+\filldraw[chapa vista] (1.35,0.00)--(2.83,0.00)--(2.83,0.88)--(1.96,1.75)--(1.08,1.75)--(1.08,0.27)--cycle;
+\fill[sgSold] (1.35,0.00)--(2.83,0.00)--(2.83,0.14)--(1.35,0.14)--cycle;
+\fill[sgSold] (1.08,0.27)--(1.22,0.27)--(1.22,1.75)--(1.08,1.75)--cycle;
+\filldraw[chapa vista] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.88)--(-1.96,1.75)--(-1.08,1.75)--(-1.08,0.27)--cycle;
+\fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
+\fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
 \filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
 \draw[chapa corte] (-1.27,5.16) rectangle (1.27,5.50);
 \draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
@@ -201,7 +201,7 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \sgcota[]{-1.08,0.00}{-1.08,1.75}{0.5001}{65}
 \draw[sg/fina,dashed] (-0.22,6.17) circle (1.94);
 \node[rotulo,font=\bfseries\small] at (-2.56,8.06) {A};
-\draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,3.51)--(-2.38,0.27);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,3.51) {cartela 65×65×6,35 (×2)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,3.51)--(-2.38,0.27);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,3.51) {cartela G10 65×65×6,35 (×2)\\despunte 10, chaflán 32,5};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,-3.10)--(-0.27,-1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,-3.10) {cubrejunta 50×150×6,35 (×2)\\60 sobre el TS, 90 sobre el poste};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,-0.38)--(-1.16,0.05);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,-0.38) {W1 · filete 6 (perímetro)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (3.24,3.38)--(0.54,2.38);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (3.24,3.38) {W4/W5 · filete 5\\(contorno de la cubrejunta)};
@@ -252,12 +252,12 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \draw[chapa vista] (-2.12,-5.10) rectangle (2.12,7.65);
 \draw[perfil] (-3.40,0.00) rectangle (3.40,16.23);
 \draw[sg/fina] (-2.12,-5.10) rectangle (2.12,7.65);
-\filldraw[chapa vista] (3.40,0.00)--(8.93,0.00)--(3.40,5.53)--cycle;
-\fill[sgSold] (3.40,0.00)--(8.93,0.00)--(8.50,0.43)--(3.83,0.43)--cycle;
-\fill[sgSold] (3.40,0.00)--(3.83,0.43)--(3.83,5.10)--(3.40,5.53)--cycle;
-\filldraw[chapa vista] (-3.40,0.00)--(-8.93,0.00)--(-3.40,5.53)--cycle;
-\fill[sgSold] (-3.40,0.00)--(-8.93,0.00)--(-8.50,0.43)--(-3.83,0.43)--cycle;
-\fill[sgSold] (-3.40,0.00)--(-3.83,0.43)--(-3.83,5.10)--(-3.40,5.53)--cycle;
+\filldraw[chapa vista] (4.25,0.00)--(8.93,0.00)--(8.93,2.76)--(6.16,5.53)--(3.40,5.53)--(3.40,0.85)--cycle;
+\fill[sgSold] (4.25,0.00)--(8.93,0.00)--(8.93,0.43)--(4.25,0.43)--cycle;
+\fill[sgSold] (3.40,0.85)--(3.83,0.85)--(3.83,5.53)--(3.40,5.53)--cycle;
+\filldraw[chapa vista] (-4.25,0.00)--(-8.93,0.00)--(-8.93,2.76)--(-6.16,5.53)--(-3.40,5.53)--(-3.40,0.85)--cycle;
+\fill[sgSold] (-4.25,0.00)--(-8.93,0.00)--(-8.93,0.43)--(-4.25,0.43)--cycle;
+\fill[sgSold] (-3.40,0.85)--(-3.83,0.85)--(-3.83,5.53)--(-3.40,5.53)--cycle;
 \filldraw[soldadura] (-3.40,0.00)--(-3.91,0.00)--(-3.40,0.51)--cycle;
 \draw[chapa corte] (-4.00,16.23) rectangle (4.00,17.31);
 \draw[chapa corte inv] (-3.16,17.31) rectangle (-2.08,24.11);
@@ -300,7 +300,7 @@ Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bott
 \vspace{2mm}
 {\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
-Cartelas G10 (2) & triángulo 65×65×6,35 & F-24 & tubo 120×120\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
 Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
@@ -310,7 +310,7 @@ Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 &
 \section*{Tabla de soldaduras (los dos tipos)}
 {\small \begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
-W2/W3 & Cartela – TS / cartela – poste & 5 doble & 65 / 65 & calidad especial en la punta (fatiga K3)\\
+W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
 W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especial en el fin de la cubrejunta\\
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8\\
