@@ -221,7 +221,7 @@ Deslizante, al borde superior & t.J.3.4 + t.J.3.5 ($C_2=0$, eje paralelo al bord
 Deslizante, a los extremos & t.J.3.4 + t.J.3.5 ($C_2=0{,}75d=15$, eje perpendicular) & 41 & 100 & \cumple\\
 Arandela-placa sobre la colisa & J.3.2, $\ge8$ de grado estructural, cubre el óvalo & 8 & 8 (80×40) & \cumple\\
 \bottomrule\end{tabular}\end{center}
-Condiciones: los bordes de las chapas deben ser cortados térmicamente (láser, plasma u oxicorte); con bordes cizallados la t.J.3.4 pide 34 y el borde superior (30) no alcanza. El uso de ovalados largos lo aprueba el responsable (J.3.2); solo en una de las partes unidas (la chapa vertical) y, si la unión es de tipo aplastamiento (bulón sin pretensar), con la dimensión mayor normal a la fuerza: el levantamiento es vertical y la colisa horizontal (cumple); $F_t$ tracciona el bulón (no lo corta).
+Bordes cortados térmicamente (láser, D-84): la t.J.3.4 pide 26 y el borde superior (30) cumple; con bordes cizallados pediría 34. El uso de ovalados largos lo aprueba el responsable (J.3.2); solo en una de las partes unidas (la chapa vertical) y, si la unión es de tipo aplastamiento (bulón sin pretensar), con la dimensión mayor normal a la fuerza: el levantamiento es vertical y la colisa horizontal (cumple); $F_t$ tracciona el bulón (no lo corta).
 
 % =====================================================================
 \section{Poste, cartelas, cubrejuntas y TS}
@@ -301,7 +301,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item Arandela-placa del deslizante: impedir el giro (prismática sobre la colisa) y normas de producto de bulones, tuercas y arandelas (EN 14399 / ISO 4014, 4032, 7089: no están en la biblioteca).', '\\item Confirmar S-U21 (fuerza de rozamiento por poste: cota con los máximos de servicio de cada posición).',                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
+B['PENDIENTES'] = ['\\item Arandela-placa del deslizante: impedir el giro (prismática sobre la colisa) y normas de producto de bulones, tuercas y arandelas (EN 14399 / ISO 4014, 4032, 7089: no están en la biblioteca).', '\\item Confirmar S-U21 (fuerza de rozamiento por poste: cota con los máximos de servicio de cada posición).',                                      
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',

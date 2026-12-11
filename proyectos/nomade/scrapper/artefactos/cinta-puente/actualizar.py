@@ -203,7 +203,7 @@ TOP = f"""
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
-<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -227,7 +227,8 @@ VERIF = f"""
 <tr><td>D-70</td><td>Rozamiento por ISO 5049-1 §3.2.5, corrido en RISA en las 7 posiciones.</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>S-U21</td><td>Fuerza de rozamiento por poste con los máximos de servicio de cada posición, igual en todo el caso II.</td><td><span class="pill p-warn">a confirmar</span></td></tr>
 <tr><td>S-U15</td><td>Holgura arandela–radio de la UPN (bulón a 50 del asiento).</td><td><span class="pill p-warn">medir en el CAD</span></td></tr>
-<tr><td>—</td><td>Bordes con agujeros cortados térmicamente (CIRSOC t.J.3.4: 26; con cizalla pide 34).</td><td><span class="pill p-warn">confirmar</span></td></tr>
+<tr><td>D-84</td><td>Todo con corte térmico (láser): bordes por CIRSOC t.J.3.4 (26).</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-83</td><td>Sin fórmula en la ISO: tensión con CIRSOC y Shigley, verificación contra la ISO.</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>—</td><td>Límite de flecha del puente y de la punta del redler; IDEA StatiCa del fijo.</td><td><span class="pill p-warn">pendiente</span></td></tr>
 </table></div>
 """
