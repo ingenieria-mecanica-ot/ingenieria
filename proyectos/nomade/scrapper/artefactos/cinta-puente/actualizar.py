@@ -194,7 +194,7 @@ setPos('grapa');place();
 # ------------------------------------------------------------------ parte nueva de arriba
 HEADER = f"""<header>
 {logo}
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U22 (caras de rozamiento sin pintura), S-U23 (bulonería HV: CIRSOC 305 sin leer completa), S-U24 (luz tuerca–W6, CAD), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U22 (caras de rozamiento sin pintura), S-U25 (pintura del alma de la UPN en los fijos), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
 <div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP Fijo y Móvil del 11/12 (17:31) · deslizantes: opción B (D-85) · memoria Rev. 5 · 11/12/2026</div>
 </header>"""
@@ -209,7 +209,7 @@ TOP = f"""
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Deslizantes con la opción B (D-85; la A, descartada por norma, queda en su pestaña). Fijos: asiento 100 del STEP final; sus verificaciones usan el asiento de 94 (cota: el de 100 tiene más inercia). Supuestos S-U11, S-U14 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78); S-U15, S-U16 y S-027 no aplican con la B.
-<br><b>Abierto:</b> S-U21; S-U22 (caras sin pintura); S-U23 (CIRSOC 305 completa: hilos libres, sobresaliente y método de pretensado); S-U24 (llave en la tuerca, CAD); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> S-U21; S-U22 (caras sin pintura); S-U25 (pintura del alma de la UPN en los 2 fijos); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -272,7 +272,7 @@ GRAPA = f"""
 {img('fig_t21.svg', 'ISO 5049-1 t.21 (clase C): curvas K3/K4 con los puntos verificados; la estrella es G8, la chapa vertical del deslizante en la opción B (solo empuje, κ = 0).')}
 <h3>Supuestos de la opción B</h3>
 <ul><li><b>Rozamiento del suplemento</b> (G3): μ = 0,30 (ISO t.12) exige caras de contacto de asiento, suplemento y grapa sin pintura, como en los fijos. Condición de taller y de pintura.</li>
-<li><b>S-U23 · Bulonería</b>: ISO 7412 10.9 + tuerca ISO 4775 (m 18) + arandelas ISO 7416 (4), como en el STEP (familia de CIRSOC 301 J.3). Largos por Shigley (t.8-7 y §8-3, 1–2 roscas afuera): M20×75 en los deslizantes (4,55) y M20×50 en los fijos (4,3). ISO 5049-1 y CIRSOC 301 no fijan el largo; la Rec. CIRSOC 305 (texto completo, no está en la biblioteca) queda como control pendiente del método de pretensado.</li>
+<li><b>S-U23 · Bulonería</b>: ISO 7412 10.9 + tuerca ISO 4775 (m 18) + arandelas ISO 7416 (4), como en el STEP (familia de CIRSOC 301 J.3). Largos por Shigley (t.8-7 y §8-3, 1–2 roscas afuera): M20×75 en los deslizantes (4,55) y M20×50 en los fijos (4,3). ISO 5049-1 y CIRSOC 301 no fijan el largo. Rec. CIRSOC 305 (Comentarios, glosario y C 8.2, leídos 11/12): «suficiente acoplamiento de la rosca» = el extremo del bulón sale de la tuerca o queda al menos a ras; se puede girar la tuerca o la cabeza mientras la otra se sostiene (C 8.2.1); el pretensado por llave calibrada exige calibración (C 8.2.2). El pretensado mínimo de la 305 es 0,7·R<sub>m</sub>; rige la ISO 5049-1 §6.3.1: 0,7·R<sub>p0,2</sub> = 154 kN (caso normal), con llave calibrada.</li>
 <li><b>Palanca de la grapa</b> (G1b, G2): apoyo en el borde exterior del suplemento y carga en la punta de la nariz: cota.</li>
 <li><b>S-U24 · Luz tuerca–filete W6</b>: STEP con bulones (11/12): 3,4 mm de la tuerca y 4,5 de la arandela al pie de W6. Se pretensa girando la cabeza desde arriba y la tuerca se sostiene con llave fija.</li>
 <li><b>S-U06 · Material de la UPN</b>: F-24 (Fede 11/12), en G9 y G13.</li>
