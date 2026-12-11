@@ -238,7 +238,7 @@ HEADER = f"""<header>
 
 TOP = f"""
 <div class="decision">
-<div class="dcell"><b>Configuración (D-75, D-87)</b><span>22 apoyos con chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95. Asiento ½″: 94×200 en los fijos, {g(xe-xa0)}×200 en los deslizantes.</span></div>
+<div class="dcell"><b>Configuración (D-75, D-87)</b><span>22 apoyos con chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95. Asiento ½″: 100×200 en los fijos (STEP UCP Fijo; el cálculo usa 94, del lado seguro), {g(xe-xa0)}×200 en los deslizantes.</span></div>
 <div class="dcell"><b>Deslizantes (20) · opción B</b><span>Grapa ½″ soldada al suplemento ¾″ (una pieza), 1 M20 HV 10.9 pretensado; chapa vertical lisa. Uso máximo {pill(UB)} ({cUB['id']}).</span></div>
 <div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20×50 ISO 7412 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
