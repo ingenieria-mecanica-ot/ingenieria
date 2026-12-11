@@ -194,7 +194,7 @@ setPos('grapa');place();
 # ------------------------------------------------------------------ parte nueva de arriba
 HEADER = f"""<header>
 {logo}
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U22 (caras de rozamiento sin pintura), S-U25 (pintura del alma de la UPN en los fijos), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-U22 (caras de rozamiento sin pintura), S-025 (curvas t.21). Memoria Rev. 5 a verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
 <div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP Fijo y Móvil del 11/12 (17:31) · deslizantes: opción B (D-85) · memoria Rev. 5 · 11/12/2026</div>
 </header>"""
@@ -209,7 +209,7 @@ TOP = f"""
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Deslizantes con la opción B (D-85; la A, descartada por norma, queda en su pestaña). Fijos: asiento 100 del STEP final; sus verificaciones usan el asiento de 94 (cota: el de 100 tiene más inercia). Supuestos S-U11, S-U14 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78); S-U15, S-U16 y S-027 no aplican con la B.
-<br><b>Abierto:</b> S-U21; S-U22 (caras sin pintura); S-U25 (pintura del alma de la UPN en los 2 fijos); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> S-U21; S-U22 (caras sin pintura); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
