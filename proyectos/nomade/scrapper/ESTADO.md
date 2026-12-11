@@ -35,7 +35,8 @@
 - **Cargas anteriores:** rueda, eje de 100 mm y arranque con caja 1:30 (memorias del 10–12 nov; rueda–riel Rev. 2).
 - **V19 (rueda–riel del puente Rev. 4, 9 dic, A VERIFICAR, revisión independiente hecha):** FEM 2.131 §4-2.4 leída. Con la banda Ø250 la rueda verifica a desgaste si el mecanismo trabaja ≤ 6300 h en la vida (T5). Con 2 movimientos por barrida (D-38) da 3322 h (T5, S-036): **desgaste 97 %, carga máxima 78 %** (rueda N392, contrapeso 40 kN). T5 alcanza mientras la carrera de cada movimiento sea ≤ 2,37 m. Con Ø300 el límite sería 25 000 h. Los 112 % de la Rev. 3 venían de T8 adoptada y D = 300. Detalle: `handoffs/2026-12-09_traslacion.md`.
 - **Rev. 5 y motores (9 dic, hilo Traslación, A VERIFICAR, sin revisión independiente):** rueda–riel del puente Rev. 5: 97 % sin ν (con ν daría 145 %, no corresponde; control con combinaciones de servicio 96 %); carrera de 1 m confirmada (S-036 cerrado). Motores Rev. 0: relación 30 × 58/38 = 45,8 → 24,9 m/min a 1450 rpm (confirma la banda Ø250); fuerza de traslación 15,6 kN sin ν; par 32 % (η 0,9) a 58 % (η 0,5), verifica con η ≥ 0,29; adherencia 60 % de μ = 0,20 (FEM). Entre ejes de la testera en el STEP: 2594 mm.
-- **Topes de fin de vía:** sin memoria. ISO 5049-1 §3.3.7: por debajo de 0,5 m/s no se consideran efectos de paragolpes (la máquina anda a 0,42 m/s). Carga de diseño propuesta: la fuerza de la rueda bloqueada / motor (≈ 27 kN para el puente, sin mayorar; III-4c/d da 32,7 kN de Z total). Sin CAD de topes.
+- **V19_V2 (11 dic, hilo Traslación, A VERIFICAR, revisión independiente en curso):** rueda–riel del puente Rev. 6: desgaste 93 % (T5, rueda N392), carga máxima 75 %; con ν daría 139 %, no corresponde; servicio 91 %. Motores Rev. 1: sin cambios (15,6 kN de traslación, par al 32 % con η 0,9).
+- **Topes de fin de vía (11 dic, Rev. 0, A VERIFICAR):** tope abulonado a fricción al patín del A75 (sin agujerear el riel), 4 M20 10.9 a 155 kN, chapas de 1¼″ y ½″ F-24, tacos contra la chapa frontal de la testera frente a sus paredes. Fuerza 44,2 kN por riel (μ = 0,25, ISO §3.3.4). Uso máximo 66 % (barra de mordaza por el apriete); deslizamiento 27 %. Falta: pared de la testera (S-T01) y tramo libre bajo el riel (S-T02). Artefacto: https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH
 - **Datos medidos del plano del proveedor (1 dic):** bajo las paredes de la testera quedan 31 mm libres sobre la cabeza del riel (45 mm en el ancho interior); eje de rueda a 150 mm; 5 mm de luz por lado entre pestaña y chapa; 4 posiciones posibles de motor.
 - **Falta:** el material de la rueda (S-029); rendimiento de la caja y rpm del motor (supuestos de la memoria de motores); entre ejes real, freno y variador; planos de agujeros para el fabricante; garra antivuelco del puente contra el A75, sin diseñar.
 
@@ -59,6 +60,8 @@
 - **Falta:** fatiga y verificación completa de todos los nudos con V19, incluidos los de IDEA.
 
 ## 7. Vía del puente (piso)
+
+- **V19_V2 (11 dic):** las cargas de rueda bajan respecto de V19: suma por riel caso I 174,9 kN (antes 179,9), rueda máxima 96,4 kN (antes 101,6), levantamiento 9,2 kN (antes 9,5). La Rev. 6 de la vía queda del lado seguro. Pendiente: aceptación del modelo de riel sobre apoyos elásticos de la Rev. 6 frente a D-46. Lista de compra en `cotizar-traslacion.md`.
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
 - **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).

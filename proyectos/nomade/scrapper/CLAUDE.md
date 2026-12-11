@@ -53,6 +53,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm |
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
+| Tope de fin de vía del puente | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 | Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 |
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX |
 

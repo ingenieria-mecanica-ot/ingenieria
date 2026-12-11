@@ -38,3 +38,6 @@ S-038,Riel A75: ancho y radio de cabeza,"l = 75 mm, r = 8 mm","DIN 536-1:1991 ta
 S-039,Rm de la rueda Demag DRS 200,"700 MPa (GGG 70, EN-GJS-700-2)","Rueda–riel del carro Rev. 3, S3; catálogo Demag",pL si no rige I-2,a verificar,2026-12-09,,memorias/rueda-riel-carro/rev-3
 S-040,Rm de la barra □2¼″ SAE 1045,570 MPa,"Rueda–riel del carro Rev. 3, S4; sin certificado",pL (umbral 500 MPa),a verificar,2026-12-09,,memorias/rueda-riel-carro/rev-3
 S-041,Radio de canto de la barra □2¼″,3 mm,"Rueda–riel del carro Rev. 3, S2; el STEP la modela con cantos vivos",Ancho útil b,a verificar,2026-12-09,,memorias/rueda-riel-carro/rev-3
+S-T01,Pared y chapa frontal de la testera del puente,"chapa 15,9 mm (STEP); pared sin medir","Tope de fin de vía Rev. 0, S1",Contacto del tope,a verificar,2026-12-11,,memorias/topes-fin-via-puente/rev-0
+S-T02,Tramo libre bajo el riel A75 para el tope,"≥ 450 mm sin durmiente, ≥ 60 mm bajo el patín","Tope de fin de vía Rev. 0, S2",Montaje del tope; disposición de durmientes,a definir,2026-12-11,,memorias/topes-fin-via-puente/rev-0
+S-T03,Electrodo,"E70 (FEXX 480 MPa), solo para el control CIRSOC","Tope de fin de vía Rev. 0, S3; sin registro",Control CIRSOC de filetes,a definir,2026-12-11,,memorias/topes-fin-via-puente/rev-0
