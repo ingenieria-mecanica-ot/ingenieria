@@ -129,3 +129,45 @@ if r.returncode:
     print(r.stdout[-2000:]); raise SystemExit(1)
 subprocess.run(['pdftocairo', '-svg', 'grapa-union-cinta-puente.pdf', 'fig/grapa.svg'], cwd=H, check=True)
 print('OK figura')
+
+# ------------------------------------------------------------------ DCL de la grapa (palanca) y planos de pieza de la opción B
+g = []
+g.append(f'\\draw[chapa corte inv] {P(XG0,0)} rectangle {P(XE,TG)};')
+g.append(f'\\draw[sg/fina] {P(XB-11,0)}--{P(XB-11,TG)} {P(XB+11,0)}--{P(XB+11,TG)};')
+g.append(f'\\draw[eje gris] {P(XB,-30)}--{P(XB,TG+30)};')
+g.append(flecha((XG0 + 2, -32), (XG0 + 2, -1), '$F_{up}$', 'north'))
+g.append(flecha((XB, TG + 30), (XB, TG + 1), '$N$ (bulón)', 'south', 'reaccion'))
+g.append(flecha((XE - 2, -32), (XE - 2, -1), '$R$ (borde del suplemento)', 'north', 'reaccion'))
+g.append(cota((XG0, TG), (XB, TG), 2.4, '48'))
+g.append(cota((XB, TG), (XE, TG), 2.4, '27'))
+g.append(cota((XG0, TG), (XE, TG), 4.2, '75'))
+g.append(f'\\node[rotulo,anchor=west] at {P(XE+12,TG/2)} {{$N = F_{{up}}\\,\\dfrac{{75}}{{27}}$,\\quad $R = N - F_{{up}}$}};')
+DCLG = dcl.fig('\n'.join(g), 0.09)
+spec2 = importlib.util.spec_from_file_location('piezas', H.parent / 'rev-4' / 'detalles' / 'piezas.py')
+pz = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(pz)
+PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=200, A=142, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
+           agujeros=[(100, 47 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a 68 del eje del poste y a 27 del borde exterior.'),
+      dict(cod='P9', nombre='Grapa (opción B)', L=150, A=XE - XG0, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='20',
+           agujeros=[(75, XB - XG0, 22)], nota='Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.'),
+      dict(cod='P10', nombre='Suplemento (opción B), 3 por apoyo', L=150, A=XE - XS0, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='60 (3 por apoyo)',
+           agujeros=[(75, XB - XS0, 22)], nota='Tres capas soldadas entre sí y al asiento (filete 5 en los dos lados de 150); el canto interior queda a 2 de la punta del ala de la UPN.')]
+DOCB = (r"""\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\newunicodechar{½}{\ensuremath{\tfrac12}}
+\usepackage{shigley-tikz}\pagestyle{empty}
+\begin{document}
+\noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
+""" + DCLG + r"""
+\newpage
+\noindent""" + '\\hfill'.join(pz.bloque(Q) for Q in PB[:2]) + r"""
+\par\vspace{6mm}\noindent""" + pz.bloque(PB[2]) + r"""
+\end{document}
+""")
+(H / 'grapa-piezas.tex').write_text(DOCB, encoding='utf-8')
+r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'grapa-piezas.tex'], cwd=H, capture_output=True, text=True)
+if r.returncode:
+    print(r.stdout[-2000:]); raise SystemExit(1)
+for i, n in ((1, 'grapa-dcl'), (2, 'grapa-piezas'), (3, 'grapa-piezas-2')):
+    subprocess.run(['pdftocairo', '-svg', '-f', str(i), '-l', str(i), 'grapa-piezas.pdf', f'fig/{n}.svg'], cwd=H, check=True)
+print('OK piezas B')
