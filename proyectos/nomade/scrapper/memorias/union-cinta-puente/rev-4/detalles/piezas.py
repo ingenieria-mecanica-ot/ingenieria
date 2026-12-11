@@ -23,6 +23,8 @@ def placa(P):
         o.append(cota((L - c, A), (L, A), 0.45, num(c)))                   # chaflán
         o.append(cota((L, A - c), (L, A), -0.45, num(c)))
         o.append(f'\\draw[sg/fina] {pt(d/3,d/3)}--{pt(-12,-10)}; \\node[rotulo,anchor=east] at {pt(-12,-10)} {{despunte {num(d)}×{num(d)} (rincón poste–TS)}};')
+    if P.get('redonda'):                                 # arandela redonda (D-83): círculo Ø L con agujero central
+        o = [f'\\draw[chapa vista] {pt(L/2,A/2)} circle ({f(L/2*S)});']
     for (x, y, d) in P.get('agujeros', []):
         o.append(f'\\draw[sg/visible,fill=white] {pt(x,y)} circle ({f(d/2*S)});')
         o.append(f'\\sgcentro{{{f(x*S)},{f(y*S)}}}{{{f((d/2+5)*S)}}}')
@@ -32,6 +34,14 @@ def placa(P):
                  f'--{pt(x-l/2+r,y+r)} arc[start angle=90,end angle=270,radius={f(r*S)}]--cycle;')
         o.append(f'\\sgcentro{{{f(x*S)},{f(y*S)}}}{{{f((l/2+5)*S)}}}')
     # cotas generales
+    if P.get('redonda'):
+        o.append(cota((0, A/2), (L, A/2), -(A/2*S + 0.55), 'Ø' + num(L)))
+        o.append(f'\\node[rotulo,anchor=south west] at {pt(L/2+P["agujeros"][0][2]/2+1,A/2+2)} {{Ø{num(P["agujeros"][0][2])}}};')
+        xc = L + 45
+        o.append(f'\\draw[chapa corte] {pt(xc,0)} rectangle {pt(xc+t,A)};')
+        o.append(cota((xc, A), (xc + t, A), 0.45, num(t)))
+        o.append(f'\\node[rotulo,anchor=north] at {pt(xc+t/2,-4)} {{canto}};')
+        return '\n'.join(o)
     o.append(cota((0, 0), (L, 0), -0.55, num(L)))
     o.append(cota((0, 0), (0, A), 0.55, num(A)))
     # cotas de agujeros desde el borde izquierdo y el inferior
@@ -72,14 +82,14 @@ PIEZAS = [
          nota='Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).'),
     dict(cod='P7', nombre='Cubrejunta', L=50, A=150, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='44 (2 por apoyo)',
          nota='60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).'),
-    dict(cod='P8', nombre='Arandela-placa del deslizante', L=80, A=40, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='20',
-         agujeros=[(40, 20, 22)], nota='Sobre la colisa 22×50 de la chapa vertical del deslizante, bajo la cabeza del M20 4.6 (D-82). CIRSOC 301 J.3.2: con bulón común basta cubrir el óvalo (el mínimo de 8 es para alta resistencia; D-82).'),
+    dict(cod='P8', nombre='Arandela redonda del deslizante', L=84, A=84, t=6.35, redonda=True, dim='Ø84 × 6,35', mat='F-24, 6,35', origen='cara del tubo 120×120×6,35, corte láser', cant='20',
+         agujeros=[(42, 42, 22)], nota='Redonda: no tiene orientación, no puede girar y dejar la colisa descubierta (D-83). Radio 42 ≥ 39 = 50 − 11: cubre la colisa 22×50 con el bulón en cualquier punto (CIRSOC 301 J.3.2; con bulón común 4.6 no rige el mínimo de 8, D-82). Borde inferior a 8 del asiento (3 sobre el filete W7).'),
 ]
 
 def bloque(P):
     return (f"\\begin{{minipage}}[t]{{0.49\\linewidth}}\n\\textbf{{{P['cod']} · {P['nombre']}}}\\\\[1mm]\n"
             "\\begin{tikzpicture}\n" + placa(P) + f"\n\\node[rotulo,anchor=north west] at (0,{-1.25}) {{escala 1:{num(round(1/(S*10),1))}}};" + "\n\\end{tikzpicture}\\\\[1mm]\n"
-            f"{{\\small {P['L']:g} × {P['A']:g} × {num(P['t'])}; {P['mat']}; origen: {P['origen']}; cantidad por puente: {P['cant']}.\\\\ {P['nota']}}}\n"
+            f"{{\\small {P.get('dim') or f"{P['L']:g} × {P['A']:g} × {num(P['t'])}"}; {P['mat']}; origen: {P['origen']}; cantidad por puente: {P['cant']}.\\\\ {P['nota']}}}\n"
             "\\end{minipage}")
 
 def paginas():
@@ -105,7 +115,7 @@ DOC = r"""\documentclass[10pt]{article}
 """ + paginas() + r"""
 \vfill
 {\small\begin{tabular}{@{}llllll@{}}\toprule Cód. & Pieza & Medidas [mm] & Material & Origen & Cant. por puente\\\midrule
-""" + '\n'.join(f"{P['cod']} & {P['nombre']} & {P['L']:g} × {P['A']:g} × {num(P['t'])} & {P['mat'].split(',')[0]} & {P['origen']} & {P['cant']}\\\\" for P in PIEZAS) + r"""
+""" + '\n'.join(f"{P['cod']} & {P['nombre']} & {P.get('dim') or f"{P['L']:g} × {P['A']:g} × {num(P['t'])}"} & {P['mat'].split(',')[0]} & {P['origen']} & {P['cant']}\\\\" for P in PIEZAS) + r"""
 \bottomrule\end{tabular}}
 \end{document}
 """
