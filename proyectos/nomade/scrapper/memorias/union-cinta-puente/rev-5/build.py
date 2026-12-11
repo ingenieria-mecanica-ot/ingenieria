@@ -301,7 +301,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item Normas de producto de bulones, tuercas y arandelas (EN 14399 / ISO 4014, 4032, 7089: no están en la biblioteca).',                                       
+B['PENDIENTES'] = ['\\item Normas de producto (D-86): textos de ISO 7412, ISO 4775 e ISO 7416 (fijos) e ISO 898-1, 4016 y 4034 (deslizantes), no están en la biblioteca; traba de la tuerca del deslizante (D-76, apartamiento de ISO 5049-1 §6.2.2 aceptado) a definir y largo del bulón con la tuerca elegida.',                                       
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
