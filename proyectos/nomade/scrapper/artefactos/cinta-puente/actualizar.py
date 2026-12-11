@@ -244,7 +244,7 @@ TOP = f"""
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
-<br><b>Abierto:</b> S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
+<br><b>Abierto:</b> orden de los módulos de la cinta (la real trae 1×6 + 2×3 + 4×2 m; recomendado 2-2-6 girado-2-2-3-3, empalmes a 80 de la chapa vertical; falta el STEP del módulo de 3 m para las diagonales sobre los apoyos +6269, +8319 y los fijos), los 2 choques con la cinta (estación de retorno y diagonal del STEP anterior), S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
 """
 
 VERIF = f"""
