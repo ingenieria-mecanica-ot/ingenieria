@@ -172,7 +172,7 @@ NORMA = [
     ('§3.2.5', 'Rozamiento en partes que deslizan: μ = 0,25, carga del caso II.', 'Corrido en RISA en las 7 posiciones (BLC 41: F = 0,25·(N + |F_t|) por poste, ×1,33 en los dos sentidos). La regla de la fuerza por poste es S-U21, aceptada por el responsable (10/12).', 'Literal + supuesto aceptado', 'p-ok'),
     ('§5.3', 'Admisible estático: σa = Rp0,2/1,5 · /1,33 · /1,2 (casos I, II, III).', 'Esfuerzo de RISA ×ν contra Rp0,2 = 235 MPa (D-65). Es la misma desigualdad multiplicada por ν.', 'Equivalente', 'p-ok'),
     ('§6.1, t.10', 'Filete, Fe 360: 113 / 127 / 141 MPa (I / II / III); valor de comparación para tensiones combinadas.', 'σw ×ν contra 113·1,5 = 169 MPa (el menor de los tres productos). F-24 entra por la columna Fe 360 (D-78).', 'Equivalente', 'p-ok'),
-    ('§6.2.2, t.11', 'Bulones no calibrados: no se toleran en uniones sometidas a fatiga.', 'Deslizante: M20 4.6 sin pretensar en colisa con arandela-placa de 6,35 (D-82); recibe la tracción alternada del retroceso de F_t (chica). Aceptado por el responsable (D-76). Aplastamiento contra el alma de la UPN (7), la parte más delgada.', 'Aceptado (D-76)', 'p-ok'),
+    ('§6.2.2, t.11', 'Bulones no calibrados: no se toleran en uniones sometidas a fatiga.', 'Deslizante: M20 4.6 sin pretensar en colisa con arandela redonda Ø84×6,35 cortada a láser (D-82, D-85); recibe la tracción alternada del retroceso de F_t (chica). Aceptado por el responsable (D-76). Aplastamiento contra el alma de la UPN (7), la parte más delgada.', 'Aceptado (D-76)', 'p-ok'),
     ('§6.3.1, §6.3.2, t.12, t.13, t.15', 'Ta = (F − Na)·μ·n/νT; Na = 0,12·Rp0,2·As/(νa·φ); μ = 0,3; νT 1,4 / 1,25 / 1,1; φ = 0,40.', 'Al pie de la letra (S15); arandelas de 4: l_g = 27,7, φ = 0,40 (D-78).', 'Literal', 'p-ok'),
     ('§7.1', 'Fatiga con las cargas del caso I (principales), si varían más de 2×10⁴ veces.', 'Esfuerzos del caso I de RISA ÷ 1,5 (se saca el ν). El rozamiento es caso II: no entra.', 'Literal', 'p-ok'),
     ('§7.2.1', 'Clase C: más de 6×10⁵ ciclos.', 'Clase C (D-60: los mismos ciclos que las barras).', 'Literal (dato de Fede)', 'p-ok'),
@@ -212,7 +212,7 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 <header><div class="marca" style="display:flex;justify-content:space-between;align-items:center"><h1>Unión cinta–puente: cómo se verificó</h1>
 <img class="logo" style="height:46px;background:#fff;border-radius:6px;padding:3px 8px" alt="Laurus" src="data:image/svg+xml;base64,{LOGO}"></div>
 <div class="sub">Scrapper · ISO 5049-1:1994 rige, CIRSOC 301-2018 y Shigley de control · RISA V19_V2 y V19_Roz (7 posiciones) · configuración D-75/D-76 · memoria Rev. 5 · 11/12/2026</div></header>
-<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Abiertos: S-U15 (holgura arandela–radio de la UPN, a medir en el CAD), S-025 (curvas de la t.21 relevadas). Definidos por el responsable: S-U11, S-U14, S-U16, S-U17 (D-77). Pendientes: corte térmico de los bordes, límite de flecha, IDEA del fijo, revisión del responsable.</div>
+<div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Abiertos: S-U15 (holgura arandela–radio de la UPN, a medir en el CAD), S-025 (curvas de la t.21 relevadas). Definidos por el responsable: S-U11, S-U14, S-U16, S-U17 (D-77). Pendientes: límite de flecha, IDEA del fijo, revisión del responsable.</div>
 
 <h2>1 · Respuesta corta</h2>
 <div class="cards">

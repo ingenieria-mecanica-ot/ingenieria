@@ -96,7 +96,7 @@ planos = planos.replace(
     '<p class="small">Vista de frente y de canto de cada placa, cotas desde bordes, agujeros y colisa acotados, material, origen y cantidad '
     'por puente: P1 asiento 94×200×½″ (22), P2 chapa vertical del deslizante 80×200×½″ con colisa 22×50 (20), P4 chapa vertical del fijo '
     '80×200×½″ con 2 Ø22 a ±60 (2), P5 calce 20×180×6,35 (22), P6 cartela G10 65×65×6,35 con despunte 10 y chaflán 32,5 (44), P7 cubrejunta 50×150×6,35 (44), P8 '
-    'arandela-placa 80×40×6,35 del tubo 120 (20; D-82). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
+    'arandela redonda Ø84×6,35 del tubo 120, láser (20; D-85). <a href="piezas-union-cinta-puente.pdf">PDF de las piezas</a>.</p>')
 planos = planos.replace('<h3>Planos de detalle (esquema tipo plano, para terminar el CAD)</h3>', '<h2>Planos de detalle y de piezas (para el CAD)</h2>')
 
 # visor: leyenda, texto y casillas
@@ -115,7 +115,7 @@ viewer = re.sub(r'<p class="small" style="margin-top:6px">Sección del puente.*?
                 'Cinta: STEP FLB Rev. L, subida 27 mm para que la UPN apoye a 210 sobre el TS como en el diseño final (D-73). '
                 'Piezas de la unión armadas con las medidas de los STEP UCP del 10/12 (20:59) y D-75/D-76: poste 80×80×6,35 de 190,95, '
                 'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas G10 de 65×65 con despunte 10 y chaflán 32,5 y cubrejuntas 50×150 de 6,35, '
-                'arandela-placa 80×40×6,35 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
+                'arandela redonda Ø84×6,35 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
 
 # ------------------------------------------------------------------ malla: sin las piezas viejas; cinta subida 27 mm
 mesh = json.loads(t[i_mesh + len('<script>const U6MESH='):t.index('</script>', i_mesh)].strip().rstrip(';'))
@@ -140,7 +140,7 @@ const mN=new THREE.MeshLambertMaterial({color:0xd85a30,side:THREE.DoubleSide}), 
 const piezas={desl:[],fijo:[],comun:[]};
 function caja(sg,x0,x1,y0,y1,z0,z1,mat,lst){[1,-1].forEach(s=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);const m=new THREE.Mesh(g,mat);
  m.position.set(s*(XP-(x0+x1)/2),Y0+(y0+y1)/2,(z0+z1)/2);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));scene.add(m);piezas[lst].push(m);});}
-function cil(x0,x1,y,z,r,lst){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,24);const m=new THREE.Mesh(g,mB);m.rotation.z=Math.PI/2;
+function cil(x0,x1,y,z,r,lst,mat=mB){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,48);const m=new THREE.Mesh(g,mat);m.rotation.z=Math.PI/2;
  m.position.set(s*(XP-(x0+x1)/2),Y0+y,z);scene.add(m);piezas[lst].push(m);});}
 function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(10,0);sh.lineTo(65,0);sh.lineTo(65,32.5);sh.lineTo(32.5,65);sh.lineTo(0,65);sh.lineTo(0,10);sh.lineTo(10,0);
  const g=new THREE.ExtrudeGeometry(sh,{depth:TP,bevelEnabled:false});const m=new THREE.Mesh(g,mN);
@@ -153,11 +153,11 @@ caja(1,XI-T,XI,YA,YA+80,-100,100,mN,'comun');                   // chapa vertica
 caja(1,-9.5,10.5,YA,YA+TP,-90,90,mN,'comun');                    // calce 20×180×6,35
 caja(1,-25,25,-60,90,40,40+TP,mN,'comun');caja(1,-25,25,-60,90,-40-TP,-40,mN,'comun');   // cubrejuntas 50×150
 cartela(1);cartela(-1);                                          // cartelas 65×65×6,35
-// deslizante: 1 M20 en colisa + arandela-placa 80×40×6,35; fijo: 2 M20 a ±60
-caja(1,XI-T-6.35,XI-T,YB-20,YB+20,-40,40,mN,'desl');
+// deslizante: 1 M20 en colisa + arandela redonda Ø84×6,35; fijo: 2 M20 a ±60
+cil(XI-T-6.35,XI-T,YB,0,42,'desl',mN);  // arandela redonda Ø84×6,35 (D-85)
 cil(XI-T-6.35-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-6.35-13,XI-T-6.35,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
 [-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
-const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela-placa 80×40×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
+const INFO={desl:'<b>Apoyo deslizante</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela redonda Ø84×6,35 (D-76, D-82). Uso máximo '+'__UD__'+'.',
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
@@ -197,13 +197,13 @@ HEADER = f"""<header>
 TOP = f"""
 <div class="decision">
 <div class="dcell"><b>Configuración decidida (D-75, D-76)</b><span>22 apoyos con asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95, bulones a 50 del asiento.</span></div>
-<div class="dcell"><b>Deslizantes (20)</b><span>1 M20×60 4.6 sin pretensar en colisa 22×50, arandela-placa 80×40×6,35 (D-82). Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
+<div class="dcell"><b>Deslizantes (20)</b><span>1 M20×60 4.6 sin pretensar en colisa 22×50, arandela redonda Ø84×6,35 (D-82). Uso máximo {pill(uD['U'])} ({uD['id']}).</span></div>
 <div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
-<br><b>Abierto:</b> medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> medir S-U15 en el CAD; límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -227,7 +227,8 @@ VERIF = f"""
 <tr><td>D-70</td><td>Rozamiento por ISO 5049-1 §3.2.5, corrido en RISA en las 7 posiciones.</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>S-U21</td><td>Fuerza de rozamiento por poste con los máximos de servicio de cada posición, igual en todo el caso II.</td><td><span class="pill p-ok">aceptado (10/12)</span></td></tr>
 <tr><td>S-U15</td><td>Holgura arandela–radio de la UPN (bulón a 50 del asiento).</td><td><span class="pill p-warn">medir en el CAD</span></td></tr>
-<tr><td>—</td><td>Bordes con agujeros cortados térmicamente (CIRSOC t.J.3.4: 26; con cizalla pide 34).</td><td><span class="pill p-warn">confirmar</span></td></tr>
+<tr><td>D-84</td><td>Todo con corte térmico (láser): bordes por CIRSOC t.J.3.4 (26).</td><td><span class="pill p-ok">vigente</span></td></tr>
+<tr><td>D-83</td><td>Sin fórmula en la ISO: tensión con CIRSOC y Shigley, verificación contra la ISO.</td><td><span class="pill p-ok">vigente</span></td></tr>
 <tr><td>—</td><td>Límite de flecha del puente y de la punta del redler; IDEA StatiCa del fijo.</td><td><span class="pill p-warn">pendiente</span></td></tr>
 </table></div>
 """

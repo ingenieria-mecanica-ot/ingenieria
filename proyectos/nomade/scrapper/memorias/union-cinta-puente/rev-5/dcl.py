@@ -38,7 +38,7 @@ def f_apoyo():
     o.append(f'\\draw[sg/oculta] {P(XI,yb)}--{P(XI+UPN_B,yb)}--{P(XI+UPN_B,yb+UPN_F)}--{P(XI+UPN_W,yb+UPN_F)}--{P(XI+UPN_W,yb+UPN_H-UPN_F)}'
              f'--{P(XI+UPN_B,yb+UPN_H-UPN_F)}--{P(XI+UPN_B,yb+UPN_H)}--{P(XI,yb+UPN_H)}--cycle;')
     o.append(f'\\draw[bulon] {P(XO-6.35,YB-10)} rectangle {P(XI+UPN_W+3,YB+10)}; \\draw[hex] {P(XO-19.35,YB-15)} rectangle {P(XO-6.35,YB+15)};')
-    o.append(f'\\draw[hex] {P(XI+UPN_W+3,YB-15)} rectangle {P(XI+UPN_W+15,YB+15)}; \\draw[arandela] {P(XO-6.35,YB-20)} rectangle {P(XO,YB+20)};')
+    o.append(f'\\draw[hex] {P(XI+UPN_W+3,YB-15)} rectangle {P(XI+UPN_W+15,YB+15)}; \\draw[arandela] {P(XO-6.35,YB-42)} rectangle {P(XO,YB+42)};')
     o.append(f'\\draw[eje gris] {P(XO-28,YB)}--{P(XI+UPN_W+20,YB)};')
     # cargas de la cinta
     o.append(flecha((4, yb + UPN_F + 68), (4, yb + UPN_F + 1), '$F_v$', 'south'))

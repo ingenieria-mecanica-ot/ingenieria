@@ -229,8 +229,8 @@ add('S13t', 'Bulones', 'Bulón deslizante: tracción por el retroceso de F_t (S-
     f'F_t = {Fr13/1e3:.2f} kN (×ν); σ_z = F_t/A_s = {Fr13/245:.1f} ≤ {sz_lim:.0f}', Fr13/245/sz_lim,
     f'{donde(wr13)}. Sentido de empuje desconocido: se toma |F_t| completo como tracción. Corte (levantamiento) y tracción no coinciden en la misma dirección; la t.11 no da interacción.', lc=wr13[2])
 sap = Fup*22/4/(80*6.35**2/6)
-add('S14', 'Bulones', 'Arandela-placa 80×40×6,35 sobre el ovalado (D-82)', 'ISO 5049-1 §5.3', f'σ = {sap:.1f} ≤ 235', sap/s_lim,
-    'Chapa de 6,35 del tubo 120×120 (D-82). CIRSOC 301-2018 J.3.2 (leída 11/12): con bulón común (4.6) la arandela solo tiene que cubrir el óvalo; el mínimo de 8 mm rige para bulones de alta resistencia (D-82). Giro de la arandela: ver pendientes.')
+add('S14', 'Bulones', 'Arandela redonda Ø84×6,35 sobre el ovalado (D-82, D-85)', 'ISO 5049-1 §5.3', f'σ = {sap:.1f} ≤ 235', sap/s_lim,
+    'Chapa de 6,35 del tubo 120×120 (D-82). CIRSOC 301-2018 J.3.2 (leída 11/12): con bulón común (4.6) la arandela solo tiene que cubrir el óvalo; el mínimo de 8 mm rige para bulones de alta resistencia (D-82). Redonda Ø84 cortada a láser (D-85): sin orientación, no puede girar y destapar la colisa; radio 42 ≥ 39 = 50 − 11. Ancho de la sección: 80, menor que la cuerda del Ø84 al borde del óvalo (81), del lado seguro.')
 Hf, wH = iface('fijo', lambda F: abs(F[0]))
 # Bulones del fijo (revisión indep. 10/12, hallazgo 2): 2 M20 10.9 pretensados a ±60 (STEP UCP Fijo), a 40 sobre el asiento.
 # Esfuerzos del extremo superior del poste (bloque 8, est. 5) tal como los da RISA: el par en el plano del alma (M_z) y la

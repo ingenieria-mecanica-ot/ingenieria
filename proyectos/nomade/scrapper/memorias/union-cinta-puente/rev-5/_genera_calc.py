@@ -237,9 +237,9 @@ rep("'Bulón deslizante M20 10.9: corte y aplastamiento'", "'Bulón deslizante M
 rep("Bulón a cortante en la colisa (fila 5.6 como cota de la 10.9).", "Bulón a cortante en la colisa: M20 4.6 no calibrado (D-82), ISO t.11.")
 rep("sz_lim = min(150*1.5, 170*1.33, 188*1.2)", "sz_lim = min(100*1.5, 113*1.33, 125*1.2)          # ISO t.11, σ_z de la clase 4.6 (D-82)")
 rep("sap = Fup*22/4/(80*8**2/6)", "sap = Fup*22/4/(80*6.35**2/6)")
-rep("'Arandela-placa 8 mm sobre el ovalado'", "'Arandela-placa 80×40×6,35 sobre el ovalado (D-82)'")
+rep("'Arandela-placa 8 mm sobre el ovalado'", "'Arandela redonda Ø84×6,35 sobre el ovalado (D-82, D-85)'")
 rep("'El espesor de 8 lo fija la AISC 360-22 J3.2 (≥ 5/16″; S19-4): no sale del tubo.'",
-    "'Chapa de 6,35 del tubo 120×120 (D-82). CIRSOC 301-2018 J.3.2 (leída 11/12): con bulón común (4.6) la arandela solo tiene que cubrir el óvalo; el mínimo de 8 mm rige para bulones de alta resistencia (D-82). Giro de la arandela: ver pendientes.'")
+    "'Chapa de 6,35 del tubo 120×120 (D-82). CIRSOC 301-2018 J.3.2 (leída 11/12): con bulón común (4.6) la arandela solo tiene que cubrir el óvalo; el mínimo de 8 mm rige para bulones de alta resistencia (D-82). Redonda Ø84 cortada a láser (D-85): sin orientación, no puede girar y destapar la colisa; radio 42 ≥ 39 = 50 − 11. Ancho de la sección: 80, menor que la cuerda del Ø84 al borde del óvalo (81), del lado seguro.'")
 
 (H / 'calc.py').write_text(s, encoding='utf-8')
 print('OK calc.py', len(s))
