@@ -27,7 +27,7 @@
 \fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
 \fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
 \filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
-\draw[chapa corte] (-1.27,5.16) rectangle (2.51,5.50);
+\draw[chapa corte] (-1.35,5.16) rectangle (2.48,5.50);
 \draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
 \filldraw[soldadura] (-1.00,5.50)--(-1.14,5.50)--(-1.00,5.63)--cycle;
 \filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
@@ -39,20 +39,20 @@
 \draw[sg/oculta] (-0.66,5.67)--(0.96,5.67)--(0.96,5.88)--(-0.47,5.99)--(-0.47,9.13)--(0.96,9.24)--(0.96,9.45)--(-0.66,9.45)--cycle;
 \node[rotulo pieza] at (0.26,8.69) {UPN 140};
 \node[rotulo,text=black!60] at (0.26,8.32) {(cinta)};
-\draw[chapa corte] (1.01,5.50) rectangle (2.51,6.01);
-\draw[chapa corte inv] (0.54,6.01) rectangle (2.51,6.36);
-\draw[arandela] (1.28,6.36) rectangle (2.28,6.46);
-\draw[hex] (1.35,6.46) rectangle (2.21,6.81);
-\draw[arandela] (1.28,5.05) rectangle (2.28,5.16);
-\draw[hex] (1.35,4.62) rectangle (2.21,5.05);
-\draw[bulon v] (1.51,4.45) rectangle (2.05,6.46);
-\draw[eje] (1.78,4.24)--(1.78,7.06);
+\draw[chapa corte] (1.01,5.50) rectangle (2.48,6.01);
+\draw[chapa corte inv] (0.46,6.01) rectangle (2.48,6.36);
+\draw[arandela] (1.26,6.36) rectangle (2.25,6.46);
+\draw[hex] (1.32,6.46) rectangle (2.19,6.81);
+\draw[arandela] (1.26,5.05) rectangle (2.25,5.16);
+\draw[hex] (1.32,4.62) rectangle (2.19,5.05);
+\draw[bulon v] (1.48,4.45) rectangle (2.02,6.46);
+\draw[eje] (1.75,4.24)--(1.75,7.06);
 \draw[eje] (0.00,-2.48)--(0.00,8.20);
 \draw[eje] (0.00,-2.48)--(0.00,8.20);
 \sgcota[]{-1.08,0.00}{1.08,0.00}{-3.0001}{80}
 \sgcota[]{-1.00,5.50}{-1.00,7.66}{1.0001}{80}
 \sgcota[]{-1.08,0.00}{-1.08,5.16}{2.4001}{190,9}
-\draw[sg/fina,dashed] (0.40,6.17) circle (1.94);
+\draw[sg/fina,dashed] (0.35,6.17) circle (1.94);
 \node[rotulo,font=\bfseries\small] at (-2.56,8.06) {A};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,3.51)--(-1.62,1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,3.51) {cartela G10 (×2), ver pieza P6\\65×65×6,35, despunte 10, chaflán 32,5};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.05,-3.10)--(-0.27,-1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.05,-3.10) {cubrejunta 50×150×6,35 (×2)\\60 sobre el TS, 90 sobre el poste};
@@ -73,16 +73,16 @@
 \draw[chapa vista] (-2.70,5.16) rectangle (2.70,5.50);
 \draw[chapa vista] (-2.70,5.50) rectangle (2.70,7.66);
 \draw[chapa vista] (-2.43,5.50) rectangle (2.43,5.67);
-\draw[chapa vista] (-0.94,5.50) rectangle (0.94,6.01);
-\draw[chapa vista] (-1.08,6.01) rectangle (1.08,6.36);
-\filldraw[soldadura] (0.94,6.01)--(1.08,6.01)--(0.94,5.88)--cycle;
-\filldraw[soldadura] (-0.94,6.01)--(-1.08,6.01)--(-0.94,5.88)--cycle;
+\draw[chapa vista] (-1.08,5.50) rectangle (1.08,6.01);
+\draw[chapa vista] (-0.86,6.01) rectangle (0.86,6.36);
+\filldraw[soldadura] (0.86,6.01)--(1.00,6.01)--(0.86,6.15)--cycle;
+\filldraw[soldadura] (-0.86,6.01)--(-1.00,6.01)--(-0.86,6.15)--cycle;
 \draw[hex] (-0.43,6.46) rectangle (0.43,6.81);
 \draw[arandela] (-0.50,6.36) rectangle (0.50,6.46);
 \draw[eje] (0.00,-2.48)--(0.00,8.06);
-\sgcota[]{-1.08,6.36}{1.08,6.36}{0.9001}{80}
-\sgcota[]{-0.94,5.50}{0.94,5.50}{0.0001}{70}
-\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,5.63)--(-1.00,5.96);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,5.63) {W10 · filete 5 (×2), grapa–suplemento};
+\sgcota[]{-0.86,6.36}{0.86,6.36}{0.9001}{64}
+\sgcota[]{-1.08,5.50}{1.08,5.50}{0.0001}{80}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,5.63)--(-0.92,6.07);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,5.63) {W10 · filete 5 (×2), grapa–suplemento};
 \sgcota[]{-2.70,7.66}{2.70,7.66}{0.5501}{200}
 \sgcota[]{-1.08,-2.16}{1.08,-2.16}{-0.5001}{80}
 \draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,8.87)--(-1.62,7.12);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,8.87) {chapa vertical lisa (detrás)};
@@ -98,7 +98,7 @@
 \section*{Apoyo deslizante, opción B (20): detalle A (cabeza del apoyo, ampliada)}
 \begin{center}
 \begin{tikzpicture}
-\begin{scope}\clip (-4.65,12.07) rectangle (7.42,20.62);
+\begin{scope}\clip (-4.65,12.07) rectangle (7.35,20.62);
 \draw[perfil] (-12.75,-6.00) rectangle (12.75,0.00);
 \draw[sg/oculta] (-12.75,-5.52)--(12.75,-5.52) (-12.75,-0.48)--(12.75,-0.48);
 \draw[chapa vista] (-1.88,-4.50) rectangle (1.88,6.75);
@@ -111,7 +111,7 @@
 \fill[sgSold] (-3.75,0.00)--(-7.88,0.00)--(-7.88,0.38)--(-3.75,0.38)--cycle;
 \fill[sgSold] (-3.00,0.75)--(-3.38,0.75)--(-3.38,4.88)--(-3.00,4.88)--cycle;
 \filldraw[soldadura] (-3.00,0.00)--(-3.45,0.00)--(-3.00,0.45)--cycle;
-\draw[chapa corte] (-3.52,14.32) rectangle (6.97,15.27);
+\draw[chapa corte] (-3.75,14.32) rectangle (6.90,15.27);
 \draw[chapa corte inv] (-2.79,15.27) rectangle (-1.84,21.27);
 \filldraw[soldadura] (-2.79,15.27)--(-3.17,15.27)--(-2.79,15.65)--cycle;
 \filldraw[soldadura] (-1.84,15.27)--(-1.46,15.27)--(-1.84,15.65)--cycle;
@@ -121,44 +121,44 @@
 \filldraw[soldadura] (0.79,15.27)--(1.16,15.27)--(0.79,15.65)--cycle;
 \filldraw[soldadura] (-0.71,15.27)--(-1.09,15.27)--(-0.71,15.65)--cycle;
 \draw[sg/oculta] (-1.84,15.75)--(2.66,15.75)--(2.66,16.32)--(-1.31,16.64)--(-1.31,25.36)--(2.66,25.68)--(2.66,26.25)--(-1.84,26.25)--cycle;
-\draw[chapa corte] (2.81,15.27) rectangle (6.97,16.70);
-\draw[chapa corte inv] (1.50,16.70) rectangle (6.97,17.65);
-\draw[arandela] (3.56,17.65) rectangle (6.34,17.95);
-\draw[hex] (3.75,17.95) rectangle (6.15,18.93);
-\draw[arandela] (3.56,14.02) rectangle (6.34,14.32);
-\draw[hex] (3.75,12.82) rectangle (6.15,14.02);
-\draw[bulon v] (4.20,12.37) rectangle (5.70,17.95);
-\draw[eje] (4.95,11.77)--(4.95,19.60);
+\draw[chapa corte] (2.81,15.27) rectangle (6.90,16.70);
+\draw[chapa corte inv] (1.27,16.70) rectangle (6.90,17.65);
+\draw[arandela] (3.49,17.65) rectangle (6.26,17.95);
+\draw[hex] (3.67,17.95) rectangle (6.08,18.93);
+\draw[arandela] (3.49,14.02) rectangle (6.26,14.32);
+\draw[hex] (3.67,12.82) rectangle (6.08,14.02);
+\draw[bulon v] (4.12,12.37) rectangle (5.62,17.95);
+\draw[eje] (4.88,11.77)--(4.88,19.60);
 \draw[eje] (0.00,-6.90)--(0.00,22.77);
 \end{scope}
-\sgcota[]{1.50,17.65}{2.81,17.65}{0.9001}{17,5}
-\sgcota[]{4.95,17.65}{6.97,17.65}{0.9001}{27}
+\sgcota[]{1.27,17.65}{2.81,17.65}{0.9001}{20,5}
+\sgcota[]{4.88,17.65}{6.90,17.65}{0.9001}{27}
 \sgcota[]{2.66,15.90}{2.81,15.90}{0.0001}{2}
-\sgcota[left]{1.50,16.41}{1.50,16.70}{1.6001}{3,9}
-\draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,18.75)--(1.20,16.39);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,18.75) {ala con pendiente 8\,\% (IRAM-IAS U 500-509-2):\\luz real 3,9 bajo la arista de la nariz};
-\sgcota[right]{6.97,15.27}{6.97,16.70}{-0.7001}{19,05}
-\sgcota[right]{6.97,16.70}{6.97,17.65}{-0.7001}{12,7}
-\sgcota[]{0.00,11.77}{4.95,11.77}{-0.4001}{66}
+\sgcota[left]{1.27,16.43}{1.27,16.70}{1.6001}{3,6}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,18.75)--(0.97,16.41);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,18.75) {ala con pendiente 8\,\% (IRAM-IAS U 500-509-2):\\luz real 3,6 bajo la arista de la nariz};
+\sgcota[right]{6.90,15.27}{6.90,16.70}{-0.7001}{19,05}
+\sgcota[right]{6.90,16.70}{6.90,17.65}{-0.7001}{12,7}
+\sgcota[]{0.00,11.77}{4.88,11.77}{-0.4001}{65}
 \draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,20.90)--(-2.94,19.77);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,20.90) {chapa vertical 80×200×½″, lisa (P2B)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,16.17)--(-2.92,15.40);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,16.17) {W7 · filete 5};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,13.57)--(-3.30,14.20);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,13.57) {W6 · filete 5\\(4 caras planas × 54,6)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,23.10)--(-1.57,19.95);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,23.10) {UPN 140 (cinta), en trazos};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-5.62,14.82)--(0.04,15.51);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-5.62,14.82) {calce 20×180×6,35};
-\draw[sg/fina,-{Stealth[length=3pt]}] (8.62,19.90)--(3.38,17.43);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.62,19.90) {grapa ½″ (P9)};
-\draw[sg/fina,-{Stealth[length=3pt]}] (8.62,16.17)--(3.26,16.02);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.62,16.17) {suplemento ¾″ (P10), soldado a la grapa (W10)};
-\draw[sg/fina,-{Stealth[length=3pt]}] (8.62,21.25)--(6.15,18.55);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.62,21.25) {M20×75 HV 10.9 pretensado\\arandelas EN 14399-6};
-\draw[sg/fina,-{Stealth[length=3pt]}] (8.62,13.72)--(6.67,14.80);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.62,13.72) {asiento 140×200×½″ (P1B)};
-\draw[sg/fina,dashed] (-4.65,12.07) rectangle (7.42,20.62);
+\draw[sg/fina,-{Stealth[length=3pt]}] (8.55,19.90)--(3.15,17.43);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.55,19.90) {grapa ½″ (P9)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (8.55,16.17)--(3.26,16.02);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.55,16.17) {suplemento ¾″ (P10), soldado a la grapa (W10)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (8.55,21.25)--(6.08,18.55);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.55,21.25) {M20×75 HV 10.9 pretensado\\arandelas EN 14399-6};
+\draw[sg/fina,-{Stealth[length=3pt]}] (8.55,13.72)--(6.60,14.80);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (8.55,13.72) {asiento 142×200×½″ (P1B)};
+\draw[sg/fina,dashed] (-4.65,12.07) rectangle (7.35,20.62);
 \end{tikzpicture}
 \end{center}
 \vspace{2mm}
 {\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
-Asiento (P1B) & 140×200×12,7 (½″), de $-47$ a $+93$ del eje del poste; 1 agujero Ø22 a 66 del eje y 27 del borde & F-24 & chapa láser\\
+Asiento (P1B) & 142×200×12,7 (½″), de $-50$ a $+92$ del eje del poste (STEP UCP Móvil 11/12); 1 agujero Ø22 a 65 del eje y 27 del borde & F-24 & chapa láser\\
 Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
 Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala (luz 2,7 con $t_f$ = 10; 3,9 real por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
-Suplemento (P10) & 55,5×70×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{soldado a la grapa} (W10: 2 filetes 5 × 53) & F-24 & chapa láser\\
+Grapa (P9) & 75×64×12,7 (½″), de $+17$ a $+92$; agujero Ø22 a 65; nariz de 20,5 sobre el ala (luz 3,6 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
+Suplemento (P10) & 54,5×80×19,05 (¾″), de \textbf{$+37,5$} a $+92$ (STEP: 34,5, pisaba el ala); Ø22 a 65; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
 Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}}
 \clearpage
 \end{document}

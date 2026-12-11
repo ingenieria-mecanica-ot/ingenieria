@@ -77,12 +77,12 @@ def corte(T, detalle=False):
         o.append(f'\\draw[eje] {pt(xb,HP-34)}--{pt(xb,yt+26)};')
         o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+100)};')
         if detalle:
-            o.append(cota((xg0, yt), (xs0, yt), 0.0001 + 0.9, '17,5'))
+            o.append(cota((xg0, yt), (xs0, yt), 0.0001 + 0.9, f'{xs0-xg0:g}'.replace('.', ',')))
             o.append(cota((xb, yt), (xe, yt), 0.0001 + 0.9, f'{xe-xb:g}'))
             o.append(cota((xw + u['b'], yb + 2), (xs0, yb + 2), 0.0001 + 0.0, '2'))
             e_n = u['t1'] + u['pend']*(xw + u['b'] - xg0)            # espesor del ala bajo la arista interior de la nariz
             o.append(cota((xg0, yb + e_n), (xg0, ya + ts), 0.0001 + 1.6, f'{ya + ts - yb - e_n:.1f}'.replace('.', ','), 'left'))
-            o.append(lbl((xg0 - 4, yb + e_n - 0.3), (-75, yb + 40), 'ala con pendiente 8\\,\\% (IRAM-IAS U 500-509-2):\\\\luz real 3,9 bajo la arista de la nariz'))
+            o.append(lbl((xg0 - 4, yb + e_n - 0.3), (-75, yb + 40), 'ala con pendiente 8\\,\\% (IRAM-IAS U 500-509-2):\\\\luz real ' + f'{ya + ts - yb - e_n:.1f}'.replace('.', ',') + ' bajo la arista de la nariz'))
             o.append(cota((xe, ya), (xe, ya + ts), -0.0001 - 0.7, '19,05', 'right'))
             o.append(cota((xe, ya + ts), (xe, yt), -0.0001 - 0.7, '12,7', 'right'))
             o.append(cota((0, HP - 34), (xb, HP - 34), -0.0001 - 0.4, f'{xb:g}'))
@@ -176,14 +176,14 @@ def lateral(T):
     o.append(rect(-90, ya, 90, ya + TP, 'chapa vista'))              # calce (delante de la chapa)
     yB = ya + TP + SUBE
     if T.get('grapa'):
-        o.append(rect(-35, ya, 35, ya + 19.05, 'chapa vista')); o.append(rect(-40, ya + 19.05, 40, ya + 31.75, 'chapa vista'))
-        for sg in (1, -1):                                           # W10: filetes laterales 5 grapa–suplemento (de canto)
-            o.append(f'\\filldraw[soldadura] {pt(35*sg, ya+19.05)}--{pt(40*sg, ya+19.05)}--{pt(35*sg, ya+14.05)}--cycle;')
+        o.append(rect(-40, ya, 40, ya + 19.05, 'chapa vista')); o.append(rect(-32, ya + 19.05, 32, ya + 31.75, 'chapa vista'))
+        for sg in (1, -1):                                           # W10: filetes 5 sobre el suplemento contra los cantos de la grapa
+            o.append(f'\\filldraw[soldadura] {pt(32*sg, ya+19.05)}--{pt(37*sg, ya+19.05)}--{pt(32*sg, ya+24.05)}--cycle;')
         o.append(rect(-16, ya + 31.75 + 4, 16, ya + 31.75 + 17, 'hex')); o.append(rect(-18.5, ya + 31.75, 18.5, ya + 35.75, 'arandela'))
         o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+95)};')
-        o.append(cota((-40, ya + 31.75), (40, ya + 31.75), 0.0001 + 0.9, '80'))
-        o.append(cota((-35, ya), (35, ya), 0.0001 + 0.0, '70'))
-        o.append(lbl((-37, ya + 17), (-170, ya + 5), 'W10 · filete 5 (×2), grapa–suplemento'))
+        o.append(cota((-32, ya + 31.75), (32, ya + 31.75), 0.0001 + 0.9, '64'))
+        o.append(cota((-40, ya), (40, ya), 0.0001 + 0.0, '80'))
+        o.append(lbl((-34, ya + 21), (-170, ya + 5), 'W10 · filete 5 (×2), grapa–suplemento'))
         o.append(cota((-100, ya + 80), (100, ya + 80), 0.0001 + 0.55, '200'))
         o.append(cota((-40, -TS), (40, -TS), -0.0001 - 0.5, '80'))
         o.append(lbl((-60, ya + 60), (-170, ya + 125), 'chapa vertical lisa (detrás)'))
@@ -225,10 +225,10 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela-placa 80×40×6,35 sobre la colisa')
-DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-47, 93), w_in=5, w_out=5, w_poste=5,
+DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-50, 92), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, w6_txt='\\\\(4 caras planas × 54,6)',
-            grapa=dict(xg0=20.0, xs0=37.5, xe=93.0, xb=66.0),
-            asiento_txt='asiento 140×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
+            grapa=dict(xg0=17.0, xs0=37.5, xe=92.0, xb=65.0),
+            asiento_txt='asiento 142×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
@@ -254,11 +254,11 @@ Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) &
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'DESL_B': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
-Asiento (P1B) & 140×200×12,7 (½″), de $-47$ a $+93$ del eje del poste; 1 agujero Ø22 a 66 del eje y 27 del borde & F-24 & chapa láser\\
+Asiento (P1B) & 142×200×12,7 (½″), de $-50$ a $+92$ del eje del poste (STEP UCP Móvil 11/12); 1 agujero Ø22 a 65 del eje y 27 del borde & F-24 & chapa láser\\
 Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
 Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala (luz 2,7 con $t_f$ = 10; 3,9 real por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
-Suplemento (P10) & 55,5×70×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{soldado a la grapa} (W10: 2 filetes 5 × 53) & F-24 & chapa láser\\
+Grapa (P9) & 75×64×12,7 (½″), de $+17$ a $+92$; agujero Ø22 a 65; nariz de 20,5 sobre el ala (luz 3,6 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
+Suplemento (P10) & 54,5×80×19,05 (¾″), de \textbf{$+37,5$} a $+92$ (STEP: 34,5, pisaba el ala); Ø22 a 65; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
 Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
