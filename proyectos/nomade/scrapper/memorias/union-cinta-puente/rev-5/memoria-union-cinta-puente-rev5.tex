@@ -362,22 +362,7 @@ Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} del 10/12 (20:
 \end{itemize}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.032cm,y=0.032cm]
-\fill[acero!8] (-40,-40) rectangle (40,0); \draw[pz] (-40,-40)--(-40,0)--(40,0)--(40,-40); \draw[pz] (-33.65,-40)--(-33.65,0) (33.65,-40)--(33.65,0);
-\draw[pn] (-47,0) rectangle (47,12.7);                  % asiento 94 × ½″
-\draw[pn] (-37.2,12.7) rectangle (-24.5,92.7);         % chapa vertical 80 × ½″
-\draw[pn] (-9.5,12.7) rectangle (10.5,19.05);          % calce 20 × 6,35
-\fill[nueva!80!black] (-24.5,12.7)--(-19.5,12.7)--(-24.5,17.7)--cycle; \fill[nueva!80!black] (-37.2,12.7)--(-42.2,12.7)--(-37.2,17.7)--cycle;
-\fill[nueva!80!black] (-47,0)--(-40,0)--(-40,-5)--cycle; \fill[nueva!80!black] (47,0)--(40,0)--(40,-5)--cycle;
-\draw[upn] (-24.5,19.05) rectangle (-17.5,159.05); \draw[upn] (-17.5,19.05) rectangle (42.5,29.05); \draw[upn] (-17.5,149.05) rectangle (42.5,159.05);
-\draw[line width=1.6pt,black!70] (-50,62.7)--(-8,62.7); \node[font=\scriptsize,left] at (-50,62.7) {bulón a 50};
-\draw[fz] (75,45)--(-16,45) node[pos=0,right,font=\scriptsize]{$F_t$ (empuje)};
-\draw[fz] (0.5,70)--(0.5,13.5); \node[font=\scriptsize,right] at (2,66) {$F_v$};
-\draw[rx] (0,-75)--(0,-42); \node[font=\scriptsize,right,text=red!60!black] at (3,-70) {$N,V,M$ de RISA};
-\draw[ct] (-47,-52)--(47,-52) node[midway,below,font=\scriptsize]{94};
-\draw[ct] (-62,12.7)--(-62,92.7) node[midway,left,font=\scriptsize]{80};
-\node[font=\scriptsize] at (20,100) {UPN 140};
-\end{tikzpicture}
+\includegraphics[page=1,width=0.62\linewidth]{procedimiento/dcl/dcl.pdf}
 \caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto; el retroceso, por el bulón. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
 \end{figure}
 
@@ -393,28 +378,9 @@ Rige la ISO 5049-1:1994, releída el 10/12 para esta revisión: §3.2.5, §4 (t.
 % =====================================================================
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.045cm,y=0.045cm]
-\begin{scope}
-\draw[pz] (-30,-6) rectangle (30,0); \draw[pn] (0,0) rectangle (6.35,80);
-\foreach \y in {10,18,...,78} {\draw[fz,line width=0.5pt] (40,\y)--(7,\y);}
-\draw (40,6.35)--(40,80); \node[right,font=\scriptsize] at (41,62) {$p=\dfrac{F_t}{L\,(80-6{,}35)}$};
-\draw[rx] (-22,-12)--(-2,-12); \node[left,font=\scriptsize,text=red!60!black] at (-22,-12) {$V=F_t$};
-\draw[rx] (-14,14) arc[start angle=150,end angle=-60,radius=10]; \node[left,font=\scriptsize,text=red!60!black] at (-16,18) {$M=F_t\,e_c$};
-\draw[ct] (75,0)--(75,43.2) node[midway,right,font=\scriptsize]{$e_c=43{,}2$};
-\node[font=\small\bfseries] at (10,92) {Empuje (contacto)};
-\end{scope}
-\begin{scope}[xshift=6.4cm]
-\draw[pz] (-30,-6) rectangle (30,0); \draw[pn] (0,0) rectangle (6.35,80);
-\draw[fz] (45,50)--(7,50) node[pos=0,above right,font=\scriptsize]{$F_t$ (bulón)};
-\fill[black!70] (-6,47) rectangle (0,53);
-\draw[rx] (-22,-12)--(-2,-12); \node[left,font=\scriptsize,text=red!60!black] at (-22,-12) {$V=F_t$};
-\draw[rx] (-14,14) arc[start angle=150,end angle=-60,radius=10]; \node[left,font=\scriptsize,text=red!60!black] at (-16,18) {$M=F_t\,h_b$};
-\draw[ct] (60,0)--(60,50) node[midway,right,font=\scriptsize]{$h_b=50$};
-\node[font=\small\bfseries] at (10,92) {Retroceso (bulón)};
-\end{scope}
-\end{tikzpicture}
+\includegraphics[page=2,width=0.95\linewidth]{procedimiento/dcl/dcl.pdf}
 \caption{DCL de la chapa vertical como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. Contacto repartido entre la cara del calce y el borde superior (S-U11); retroceso tomado por el bulón en tracción, a $h_b=50$ (STEP 10/12).}\label{fig:dclchapa}
-\end{figure}\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{fig/fig_dce.pdf}\caption{DCE de la chapa vertical por unidad de $F_t$: corte y momento en la altura. El momento en el pie es $F_t\,e_c$ con el empuje y $F_t\,h_b$ con el retroceso.}\label{fig:dce}\end{figure}
+\end{figure}\begin{figure}[H]\centering\includegraphics[page=3,width=0.7\linewidth]{procedimiento/dcl/dcl.pdf}\caption{DCE de la chapa vertical por unidad de $F_t$: corte y momento en la altura (línea llena: empuje; a trazos: retroceso). El momento en el pie es $F_t\,e_c$ con el empuje y $F_t\,h_b$ con el retroceso.}\label{fig:dce}\end{figure}
 \subsection{Estática (S11)}
 Voladizo empotrado en el asiento, ancho $L=200$:
 \[ \sigma=\frac{M}{W}=\frac{F_t\,e_c}{L\,t^2/6}\qquad\text{(ISO 5049-1 §5.3: } \sigma\,\nu\le R_{p0,2}\text{)} \]
@@ -441,16 +407,7 @@ Shigley (deslizante, vida infinita): \ensuremath{k_{a}} = 0{,}824; \ensuremath{d
 % =====================================================================
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.05cm,y=0.05cm]
-\draw[pn] (-47,0) rectangle (47,12.7);
-\draw[pz] (-40,-30)--(-40,0) (-33.65,-30)--(-33.65,0) (33.65,-30)--(33.65,0) (40,-30)--(40,0);
-\draw[pn] (-37.2,12.7) rectangle (-24.5,36);
-\draw[pn] (-9.5,12.7) rectangle (10.5,19.05);
-\draw[fz] (0.5,46)--(0.5,19.6); \node[right,font=\scriptsize] at (1.5,42) {$q=F_v/180$ (sobre el calce)};
-\draw[rx] (-36.8,-22)--(-36.8,-1); \draw[rx] (36.8,-22)--(36.8,-1);
-\node[font=\scriptsize,text=red!60!black] at (0,-26) {apoyo en las paredes del poste, $L_s=73{,}65$ entre ejes};
-\draw[ct] (-30.85,54)--(0.5,54) node[midway,above,font=\scriptsize]{$e_v=31{,}35$};
-\end{tikzpicture}
+\includegraphics[page=4,width=0.62\linewidth]{procedimiento/dcl/dcl.pdf}
 \caption{DCL del asiento de ½″ (D-75) en corte transversal (x del dibujo = $-z$ del STEP; el calce va de $z=-10{,}5$ a $+9{,}5$ y la chapa de 24,5 a 37,2): el peso de la cinta llega por el calce a $e_v$ del plano medio de la chapa vertical (S-U14) y baja a las paredes del poste. Con esta resultante se arman la faja entre paredes (S9e), la flexión local de la pata horizontal (S9f) y la torsión de los voladizos (S9c).}\label{fig:dclasiento}
 \end{figure}
 El asiento y la chapa vertical forman una sección en L de 200 sobre el poste (soldada en los dos rincones). Con la combinación de cada verificación:
