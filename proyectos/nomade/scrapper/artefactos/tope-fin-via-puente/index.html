@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tope de fin de vía del puente</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{height:44px;width:auto;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"> <svg role="img" aria-label="Laurus" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 425.2 290.6" style="enable-background:new 0 0 425.2 290.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0A6836;}
+	.st1{fill:#509642;}
+	.st2{fill:#80C342;}
+	.st3{fill:none;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<g>
+							<g>
+								<g>
+									<path class="st0" d="M72.6,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.3-0.1v14.2c0.2,0,0.4,0,0.6,0
+										c7.5,0.3,13.6,6.5,13.6,14.1l0,0H85l0,0C85,132,80.1,123.4,72.6,118.3z"/>
+									<path class="st1" d="M92.1,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1C63,85.3,59.9,85,56.7,85v14.2
+										c1.8,0,3.5,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8l0,0h14.2l0,0
+										c0-12-3.7-23.1-10.1-32.2C100.2,105,96.4,100.9,92.1,97.5z"/>
+									<path class="st2" d="M125.2,91.3c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9c-3.9-2.6-8.1-4.9-12.4-6.9
+										c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7v14.2c5,0,10,0.5,14.7,1.5c4.7,1,9.3,2.5,13.6,4.4
+										c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10.1,13.8c0.2,0.3,0.3,0.6,0.5,0.9
+										c1.9-5.4,4.3-10.6,7.1-15.5C125.9,92.3,125.6,91.8,125.2,91.3z"/>
+								</g>
+								<g>
+									<path class="st2" d="M290,106.4c-2.4-5.3-5.4-10.4-8.9-15.1c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9
+										c-3.9-2.6-8.1-4.9-12.4-6.9c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7s-14.5,0.9-21.2,2.7
+										c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9c-3.7,3.5-7,7.3-10,11.4
+										c-3.4,4.7-6.4,9.7-8.9,15.1c-4.9,10.8-7.7,22.7-7.7,35.3l0,0h14.2l0,0c0-12.5,3.2-24.2,8.9-34.3c2.8-5,6.2-9.7,10.1-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5s10,0.5,14.7,1.5
+										c4.7,1,9.3,2.5,13.6,4.4c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10,13.8
+										c5.6,10.2,8.9,21.9,8.9,34.3h14.2C297.6,129.1,294.9,117.2,290,106.4z"/>
+									<path class="st0" d="M228.5,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.4-0.1c-0.8,0-1.6,0-2.4,0.1
+										c-5,0.4-9.6,2.1-13.6,4.8c-7.5,5.1-12.4,13.7-12.4,23.5l0,0h14.2l0,0c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0
+										s0.4,0,0.6,0c7.6,0.3,13.6,6.5,13.6,14.1h14.2C240.9,132,236,123.4,228.5,118.3z"/>
+									<path class="st1" d="M248,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1c-3.1-0.5-6.2-0.8-9.4-0.8
+										s-6.4,0.3-9.4,0.8c-4.8,0.8-9.3,2.2-13.6,4.1c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12
+										c-6.3,9.2-10.1,20.2-10.1,32.2l0,0h14.2l0,0c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1
+										c1.7-0.2,3.5-0.3,5.3-0.3s3.6,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8
+										h14.2c0-12-3.7-23.1-10.1-32.2C256.1,105,252.3,100.9,248,97.5z"/>
+								</g>
+								<g>
+									<path class="st2" d="M347.2,59.4c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9
+										c-3.7,3.5-7,7.3-10,11.4c-0.4,0.5-0.7,1-1,1.4c2.8,4.9,5.2,10.1,7.1,15.4c0.1-0.3,0.3-0.6,0.5-0.8c2.8-5,6.2-9.7,10-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5V56.7
+										C361.2,56.7,354,57.6,347.2,59.4z"/>
+									<path class="st1" d="M345.5,89.9c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12c-6.3,9.2-10.1,20.2-10.1,32.2H326
+										c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1c1.7-0.2,3.5-0.3,5.3-0.3V85
+										c-3.2,0-6.4,0.3-9.4,0.8C354.3,86.6,349.8,88,345.5,89.9z"/>
+									<path class="st0" d="M352.6,118.3c-7.5,5.1-12.4,13.7-12.4,23.5h14.2c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0v-14.2
+										c-0.8,0-1.6,0-2.4,0.1C361.1,113.9,356.5,115.6,352.6,118.3z"/>
+								</g>
+							</g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path d="M70.9,219.7h20.6v14.2H56.7v-77.9h14.2L70.9,219.7L70.9,219.7z"/>
+											<path d="M345.1,235.1c-13.6,0-21.8-10-21.8-22c0-0.5,0,1.1,0-2.7h14.2c0,0,0,4.1,0,4.5c0,3.7,4,6.6,7.6,6.6
+												c6.7,0,8.5-2.9,8.5-8.7c0-12.5-30.4-17.9-30.4-37.5c0-11.2,9.8-20.4,21.8-20.4c15.3,0,23.4,9.2,23.4,20.4
+												c0,0.3,0,2.7,0,4.5h-14.2c0,0,0-4.2,0-4.4c0-5.3-3.3-7.6-8.5-7.6c-5.1,0-7.5,3.2-7.5,8.5c0,11,30.1,18.1,30.1,36.8
+												C368.5,225.1,361.2,235.1,345.1,235.1z"/>
+										</g>
+									</g>
+									<g>
+										<path d="M184.2,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											s21.3-8.6,21.3-23.9v-55.4H184.2z"/>
+									</g>
+									<g>
+										<path d="M297.6,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											c11.6,0,21.3-8.6,21.3-23.9v-55.4H297.6z"/>
+									</g>
+									<path d="M120.5,154.8c-11.6,0-21.3,8.6-21.3,23.9v55.2h14.2v-21.3h14.2v21.3h14.2v-55.2
+										C141.7,163.3,132.1,154.8,120.5,154.8z M113.4,198.4v-23c0-3.9,3.2-7.1,7.1-7.1c3.9,0,7.1,3.2,7.1,7.1v23L113.4,198.4
+										L113.4,198.4z"/>
+									<path d="M259.2,233.9h-15.4l-11.2-21.3c-0.8,0-5.9,0-5.9,0v21.3h-14.2v-77.9h21.3c13.4,0,21.3,9.6,21.3,26.8
+										c0,9.8-0.2,18.8-9.9,25.3L259.2,233.9z M241.5,184.2c0-14.2-6-14.2-11.1-14.2c-0.8,0-3.6,0-3.6,0v28.4h3.6
+										C235.5,198.5,241.5,198.4,241.5,184.2z"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<rect class="st3" width="425.2" height="290.6"/>
+</g>
+</svg>
+<h1>Tope de fin de vía del puente</h1></div>
+  <div class="sub">Scrapper · vía del puente (riel A75) · ISO 5049-1 rige, CIRSOC 301 de control, Shigley de comparación · RISA V19_V2 · 11 dic 2026 · a verificar</div>
+</header>
+
+<div class="decision">
+  <div class="dcell"><b>Recomendada</b><span>Tope abulonado al patín del A75, sin agujerear el riel, con tacos contra la chapa frontal de la testera</span></div>
+  <div class="dcell"><b>Fuerza de diseño</b><span>44,2 kN por riel</span> · ruedas bloqueadas, μ = 0,25 (ISO §3.3.4)</div>
+  <div class="dcell"><b>Uso máximo</b><span>66 % (barra de mordaza, apriete)</span> · deslizamiento 27 %</div>
+  <div class="dcell" style="border-left-color:var(--warn)"><b>Pendiente</b><span>Pared de la testera (proveedor) y tramo libre bajo el riel (vía)</span></div>
+</div>
+
+<h2>Esquema 3D: hoy y propuesta</h2>
+<div class="viewer">
+  <div class="row"><span class="lbl">Estado</span>
+    <button id="bHoy">Hoy</button><button id="bProp" class="on">Propuesta</button></div>
+  <div class="row"><span class="lbl">Vista</span>
+    <button data-v="iso" class="on">Isométrica</button><button data-v="lat">Lateral</button><button data-v="fre">Desde el extremo del riel</button><button data-v="pla">Planta</button></div>
+  <div class="row"><span class="lbl">Mostrar</span>
+    <label><input type="checkbox" id="cTest" checked> Testera</label>
+    <label><input type="checkbox" id="cLab" checked> Rótulos</label></div>
+  <div id="v"></div>
+  <div id="info"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:#8c969e"></i>Riel A75 (existente)</span>
+    <span><i class="sw" style="background:#7d9bb5"></i>Testera comercial (en producción)</span>
+    <span><i class="sw" style="background:#d85a30"></i>Tope (nuevo)</span>
+    <span><i class="sw" style="background:#2b5fa8"></i>Bulones M20 10.9</span>
+  </div>
+</div>
+
+<h2>Por qué este tope</h2>
+<div class="grid2">
+  <div class="box"><h3>No puede frenar la rueda</h3><p class="small">El fondo del cajón de la testera queda a 20 mm sobre el hongo del riel y la chapa frontal está 219 mm delante del eje de la rueda (STEP 10.03). Un taco que frene la rueda tendría que medir más de 20 mm y chocaría antes con el cajón.</p></div>
+  <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15,9 mm) justo delante de las paredes del cajón, en z = ±156 mm. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
+  <div class="box"><h3>No agujerea el riel</h3><p class="small">El A75 es acero de 690 a 880 MPa y el taller no agujerea macizos. Dos barras de mordaza aprietan el patín contra la placa base con 4 bulones que pasan por fuera del patín. Se desarma y se mueve en cada mudanza.</p></div>
+  <div class="box"><h3>No carga la vía</h3><p class="small">Las ruedas empujan el riel hacia atrás con la misma fuerza con que el tope lo empuja hacia adelante. El par queda dentro del riel y no pasa a los durmientes.</p></div>
+</div>
+
+<h2>Cálculo</h2>
+<div class="tbl"><table>
+<tr><th>Dato</th><th>Valor</th><th>Origen</th></tr>
+<tr><td>Carga de las 2 ruedas del riel, sin ν</td><td class="n">176,6 kN</td><td>RISA V19_V2, IZQUIERDA 35, LC 36, riel x− (N2 + N392)</td></tr>
+<tr><td>Coeficiente con ruedas bloqueadas</td><td class="n">μ = 0,25</td><td>ISO 5049-1 §3.3.4 (carga especial, caso III)</td></tr>
+<tr><td>Bulones</td><td class="n">4 M20 10.9, F = 155 kN, 610 N·m</td><td>ISO 5049-1 tabla 14</td></tr>
+<tr><td>Rozamiento</td><td class="n">μ = 0,30, 2 caras</td><td>ISO 5049-1 tabla 12</td></tr>
+<tr><td>Chapas</td><td class="n">F-24, R<sub>p0,2</sub> = 235 MPa</td><td>IRAM-IAS U 500-503</td></tr>
+</table></div>
+
+<div class="eqb"><div class="lbl">Fuerza de diseño · ISO 5049-1 §3.3.4</div>
+\[ F=\mu\,P_{riel}=0{,}25\cdot176{,}6=\boxed{44{,}2\ \text{kN por riel}} \]
+<p class="small">Los motores a par nominal empujan 27,0 kN por riel; se toma la adherencia, que es el techo físico. Velocidad 0,42 m/s &lt; 0,5 m/s: sin efecto de paragolpes (§3.3.7).</p></div>
+
+<div class="eqb"><div class="lbl">Deslizamiento sobre el patín · ISO 5049-1 §6.3.1 y §6.3.2</div>
+\[ k=\frac{c}{a+c}=\frac{23}{22+23}=0{,}511\qquad \Delta N=\frac{F\,y}{2\,b}=\frac{44{,}2\cdot175}{2\cdot320}=12{,}1\ \text{kN} \]
+\[ \sum T_a=k\,\mu\,n\,\frac{4F_p-2\Delta N}{\nu_T}=0{,}511\cdot0{,}30\cdot2\cdot\frac{620-24{,}2}{1{,}1}=166{,}1\ \text{kN}\ \ge 44{,}2\quad\boxed{27\,\%} \]
+<span class="pill p-ok">Verifica</span> <span class="small">Tracción adicional en los bulones traseros 12,1 kN contra 71,2 kN de tabla 16 (17 %).</span></div>
+
+<div class="eqb"><div class="lbl">Barra de mordaza 60 × 1¼″ · apriete del bulón (estado permanente, caso I)</div>
+\[ \sigma=\frac{F_p\,a\,c/(a+c)}{b\,t^2/6}=\frac{155\,000\cdot11{,}24}{101\cdot31{,}75^2/6}=103\ \text{MPa}\ \le\ \frac{235}{1{,}5}=157\quad\boxed{66\,\%} \]
+<span class="pill p-ok">Verifica</span></div>
+
+<div class="eqb"><div class="lbl">Poste 1¼″ y filetes de 8 mm al pie · ISO 5049-1 §5.3, §6.1 y tabla 10</div>
+\[ \sigma_{cp,\,poste}=13{,}7\ \text{MPa}\ \le 195{,}8\quad\boxed{7\,\%}\qquad \sigma_{wcp,\,filete}=48\ \text{MPa}\ \le 195{,}8\quad\boxed{25\,\%} \]
+<span class="pill p-ok">Verifica</span> <span class="small">Shigley §9-4 (tabla 9-2): 24 %. CIRSOC 301 J.3.8 y J.2 con ν = 1,2: deslizamiento 22 % (25 % con 155 kN de apriete), filete 19 %.</span></div>
+
+<h2>Piezas</h2>
+<div class="tbl"><table>
+<tr><th>Pieza</th><th>Cant. por tope</th><th>Medida</th><th>Material</th></tr>
+<tr><td>Placa base (bajo el patín)</td><td class="n">1</td><td class="n">400 × 420 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Barra de mordaza</td><td class="n">2</td><td class="n">400 × 60 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Calce</td><td class="n">2</td><td class="n">400 × 20 × ½″</td><td>F-24</td></tr>
+<tr><td>Poste (trapecio, oxicorte)</td><td class="n">2</td><td class="n">base 250, cabeza 80, alto 225 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Taco de contacto</td><td class="n">2</td><td class="n">100 × 100 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Bulón + 2 arandelas templadas + tuerca</td><td class="n">4</td><td class="n">M20 × 110, 10.9, pretensado 155 kN</td><td>ISO 10.9</td></tr>
+</table></div>
+<p class="small">Topes por puente: 4 (un tope por riel en cada extremo de la vía). Filetes de 8 mm, calidad K3, inspección visual.</p>
+
+<h2>Pendientes</h2>
+<ul class="small">
+  <li>S1: espesor de pared y de chapa frontal de la testera, y que nada sobresalga de la cara frontal frente a los tacos (proveedor).</li>
+  <li>S2: tramo de riel sin durmiente de 450 mm y 60 mm libres bajo el patín, donde va la placa base (memoria de la vía).</li>
+  <li>S3: electrodo E70 solo para el control CIRSOC (lo define el responsable).</li>
+  <li>Final de carrera eléctrico antes del tope y posición final de la carrera (control, terceros).</li>
+  <li>Revisión independiente de la memoria Rev. 0.</li>
+</ul>
+<p class="small">Fuente: memoria <span class="mono">memorias/topes-fin-via-puente/rev-0</span> del repo ingenieria. Geometría del tope: propuesta; riel A75 esquemático (DIN 536-1); testera del STEP 10.03.</p>
+</div>
+
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const V=document.getElementById('v'), info=document.getElementById('info');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,5,20000);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2)); V.appendChild(R.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,0.9));
+const dl=new THREE.DirectionalLight(0xffffff,0.6); dl.position.set(800,1500,1200); scene.add(dl);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const mRail=M(0x8c969e), mTest=M(0x7d9bb5), mTope=M(0xd85a30), mBul=M(0x2b5fa8), mRueda=M(0x5d6670);
+const G={hoy:new THREE.Group(),tope:new THREE.Group(),test:new THREE.Group()};
+Object.values(G).forEach(g=>scene.add(g));
+// caja: x a lo largo del riel (testera hacia +x), y vertical, z transversal [mm]
+function box(g,m,x0,x1,y0,y1,z0,z1){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(b);return b}
+// riel A75 esquemático: patín 200, alma, hongo 75; pie en y = 0, hongo en y = 85
+const XR0=-1300, XR1=3600;
+box(G.hoy,mRail,XR0,XR1,0,13,-100,100); box(G.hoy,mRail,XR0,XR1,13,48,-22.5,22.5); box(G.hoy,mRail,XR0,XR1,48,85,-37.5,37.5);
+// testera: cara frontal en x = XC (contacto con los tacos), cajón 312 × 430, fondo 20 sobre el hongo
+const XC=31.75, YB=85+20;
+box(G.test,mTest,XC,XC+3032,YB,YB+430,-156,156);
+[219,2813].forEach(xw=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(125,125,100,40),mRueda);c.rotation.x=Math.PI/2;c.position.set(XC+xw,85+125,0);G.test.add(c);
+  [-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(150,150,46.5,40),mRueda);f.rotation.x=Math.PI/2;f.position.set(XC+xw,85+125,s*(50+23.25));G.test.add(f)})});
+// tope
+const T=31.75;
+box(G.tope,mTope,-400,0,-T,0,-210,210);                          // placa base bajo el patín
+[-1,1].forEach(s=>{
+  box(G.tope,mTope,-400,0,12.7,12.7+T,s>0?80:-140,s>0?140:-80);   // barra de mordaza
+  box(G.tope,mTope,-400,0,0,12.7,s>0?125:-145,s>0?145:-125);       // calce
+  // poste trapecio en el plano x-y, espesor en z
+  const sh=new THREE.Shape(); sh.moveTo(-250,0); sh.lineTo(0,0); sh.lineTo(0,225); sh.lineTo(-80,225); sh.closePath();
+  const pg=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false}); const p=new THREE.Mesh(pg,mTope); p.position.z=s>0?157:-183; G.tope.add(p);
+  box(G.tope,mTope,0,T,125,225,s>0?120:-220,s>0?220:-120);        // taco
+  [-40,-360].forEach(xb=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(10,10,110,16),mBul);b.position.set(xb,5,s*112);G.tope.add(b);
+    const n=new THREE.Mesh(new THREE.CylinderGeometry(17,17,16,6),mBul);n.position.set(xb,12.7+T+8,s*112);G.tope.add(n)});
+});
+// rótulos
+const labs=[{t:'Riel A75',p:[-1100,90,0],g:'hoy'},{t:"Testera (chapa frontal 15,9)",p:[XC+150,YB+430,-156],g:"test"},
+ {t:'Taco contra la pared',p:[16,230,170],g:'tope'},{t:'Poste 1¼″',p:[-120,150,-170],g:'tope'},
+ {t:'Placa base bajo el patín',p:[-200,-35,-210],g:'tope'},{t:'Barra de mordaza + M20',p:[-360,60,110],g:'tope',s:1},
+ {t:'Rueda Ø250',p:[XC+219,85+260,0],g:'test',s:1}];
+labs.forEach(l=>{l.el=document.createElement('div');l.el.className='lb'+(l.s?' s':'');l.el.textContent=l.t;V.appendChild(l.el)});
+// cámara orbital propia
+let tgt=new THREE.Vector3(-100,120,0), rad=1900, th=2.35, ph=1.1;
+function place(){cam.position.set(tgt.x+rad*Math.sin(ph)*Math.cos(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt)}
+const VIEWS={iso:[2.35,1.1,1900,[-100,120,0]],lat:[-Math.PI/2+0.0001,Math.PI/2-0.0001,2600,[300,150,0]],fre:[Math.PI+0.0001,Math.PI/2-0.05,1500,[0,120,0]],pla:[-Math.PI/2,0.02,2600,[200,0,0]]};
+function view(k){const v=VIEWS[k];th=v[0];ph=v[1];rad=v[2];tgt.set(...v[3]);place();
+  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+let drag=null;
+R.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,e.button];R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointerup',()=>drag=null);
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;
+  if(drag[2]===2||e.shiftKey){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*rad/800).addScaledVector(u,dy*rad/800)}
+  else{th+=dx*0.006;ph=Math.min(Math.PI-0.02,Math.max(0.02,ph-dy*0.006))}place()});
+R.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+R.domElement.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(9000,Math.max(300,rad*(1+Math.sign(e.deltaY)*0.1)));place()},{passive:false});
+// estados
+const cTest=document.getElementById('cTest'), cLab=document.getElementById('cLab');
+let prop=true;
+function estado(p){prop=p;G.tope.visible=p;
+  document.getElementById('bHoy').classList.toggle('on',!p);document.getElementById('bProp').classList.toggle('on',p);
+  info.innerHTML=p?'<b>Propuesta.</b> Tope apretado al patín del riel con 4 bulones M20 10.9 (sin agujerear el riel). Los dos tacos tocan la chapa frontal de la testera frente a sus paredes. Fuerza de diseño 44,2 kN; uso máximo 66 %.'
+                  :'<b>Hoy.</b> El riel termina sin tope. Si el puente llega al extremo con los motores andando, nada lo detiene antes de que la rueda salga del riel.'}
+document.getElementById('bHoy').onclick=()=>estado(false); document.getElementById('bProp').onclick=()=>estado(true);
+cTest.onchange=()=>G.test.visible=cTest.checked;
+function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size); size(); view('iso'); estado(true);
+const v3=new THREE.Vector3();
+(function loop(){R.render(scene,cam);
+  labs.forEach(l=>{const vis=cLab.checked&&G[l.g].visible;if(!vis){l.el.style.display='none';return}
+    v3.set(...l.p).project(cam);if(v3.z>1){l.el.style.display='none';return}
+    l.el.style.display='';l.el.style.left=((v3.x+1)/2*V.clientWidth+6)+'px';l.el.style.top=((1-v3.y)/2*V.clientHeight-10)+'px'});
+  requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>
