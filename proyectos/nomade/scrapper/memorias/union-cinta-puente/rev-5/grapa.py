@@ -3,9 +3,9 @@ Uso: python grapa.py -> grapa.json (verificaciones), grapa-union-cinta-puente.pd
 
 Geometría (mm; x a lo largo del TS desde el eje del poste, positivo hacia la punta del ala de la UPN; y desde la cara superior
 del poste; z a lo largo de la cinta):
-  asiento ½″ ampliado 145×200 (x = −50 … +95; STEP UCP Móvil de Fede, 11/12 14:31: ceja de 12,8 para el filete W7).
+  asiento ½″ ampliado 148×200 (x = −50 … +98; D-87: 1,5·d al borde; STEP UCP Móvil de Fede, 11/12 14:31: ceja de 12,8 para el filete W7).
   UPN 140: alma de −24,5 a −17,5; ala inferior de −24,5 a +35,5, apoyada en el calce (6,35) sobre el asiento.
-  suplemento ¾″ (19,05) de una pieza, x = 37,5 … 95, 80 a lo largo; grapa ½″ x = 20 … 95, 80 a lo largo; pasa 15,5 sobre el ala
+  suplemento ¾″ (19,05) de una pieza, x = 37,5 … 98, 80 a lo largo; grapa ½″ x = 20 … 98, 80 a lo largo; pasa 15,5 sobre el ala
   con luz real 3,9 sobre la cara inclinada (8 %) del ala (2,7 si el ala fuera recta de 10). Las tres piezas son láser. La grapa (64 de ancho)
   va SOLDADA al suplemento (80) con 2 filetes de 8 laterales (Fede 11/12 13:03): una sola pieza guiada por la punta del ala.
   bulón: 1 M20 HV 10.9 pretensado en x = 68 (27 al borde exterior), vertical: grapa + suplemento + asiento.
@@ -38,7 +38,7 @@ for roz, run in ((False, 'V2'), (True, 'V19_Roz')):
 s_lim = 235.0
 T, T6 = 12.7, 6.35
 TG, TS = 12.7, 19.05
-XG0, XS0, XE, XB, B, BG = 20.0, 37.5, 95.0, 68.0, 80.0, 64.0     # BG: grapa más angosta (8 por lado) para el rincón de los filetes grapa–suplemento (Fede 11/12 13:03). revisión indep. 11/12: asiento 142 (aprobado), bulón a 68: 27 al borde, 4,5 de luz arandela–filete W6
+XG0, XS0, XE, XB, B, BG = 20.0, 37.5, 98.0, 68.0, 80.0, 64.0     # BG: grapa más angosta (8 por lado) para el rincón de los filetes grapa–suplemento (Fede 11/12 13:03). revisión indep. 11/12: asiento 142 (aprobado), bulón a 68: 27 al borde, 4,5 de luz arandela–filete W6
 W_AS = XE + 50.0                                       # STEP UCP Móvil final (11/12 14:31)
 F_p = 0.7*900*245                                      # ISO §6.3.1: σ = 0,7·Rp0,2 sobre A_s (t.14: 155 kN)
 MU, MU_C = 0.30, 0.25                                  # ISO t.12 (preparación simple, Fe 360) · rozamiento cinta–poste D-70 (ISO §3.2.5)
@@ -143,16 +143,25 @@ s12b = w12b[4]/1.5*(XS0 - XG0)/(BG*TG**2/6); sD12b = float(_np.interp(0.0, CV['k
 add('G12b', 'Fatiga: grapa en el extremo de los filetes (flexión de la nariz)', 'ISO 5049-1 §7, t.18 (K4, cota), t.21',
     f'σ_max = F_up,I/1,5·{fx(XS0 - XG0)}/({BG:g}·12,7²/6) = {fx(s12b)} MPa; σ_min = 0; κ = 0; σ_D = {fx(sD12b)}', s12b/sD12b,
     'Todos los deslizantes, caso I de V2. Se toma K4 (grupo de entalla más severo de t.18) en lugar de clasificar el extremo del filete longitudinal: cota.', w12b)
-# G6 bordes del agujero (D-84: corte láser, t.J.3.4: 26)
+# G6 bordes del agujero. ISO 5049-1 no fija mínimo; CIRSOC 301 t.J.3.4 (láser, D-84): 26; criterio adoptado (Fede 11/12, D-87):
+# 1,5·d = 30 (Shigley §8-12: «al menos 1½ diámetros desde el borde»)
 e6 = min(XE - XB, XB - XS0, BG/2)
-add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)',
-    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5, {BG:g}/2) = {fx(e6)} ≥ 26', 26/e6)
-# Largo del bulón (medidas HV de fasten.it: k 13, m 16, arandela 4, rosca b 33; S-U26)
-lmin = grip + 16 + 2*2.5
+add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'D-87: 1,5·d (Shigley §8-12); control CIRSOC 301-2018 t.J.3.4 (láser): 26',
+    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5, {BG:g}/2) = {fx(e6)} ≥ 1,5·20 = 30 (CIRSOC: 26, uso {fx(26/e6)})', 30/e6)
+# Largo del bulón: ISO 5049-1 y CIRSOC 301 no lo fijan; CIRSOC 305 Comentarios (glosario): el extremo al menos al ras de la tuerca.
+# Shigley t.8-7: L > l + H; §8-3: lo ideal es que sobresalgan 1 o 2 roscas (p = 2,5). Tuerca ISO 4775 H = 18, arandelas 4 (STEP UCP 11/12).
+H_N, P_R = 18.0, 2.5
+lmin = grip + H_N
 L_B = 75
+SOB = L_B - lmin
+assert P_R <= SOB <= 2*P_R, SOB
+GRIP_F = 12.7 + 7.0 + 2*4                              # fijo: chapa vertical ½″ + alma UPN 140 + 2 arandelas
+L_F = 50
+SOB_F = L_F - GRIP_F - H_N
+assert P_R <= SOB_F <= 2*P_R, SOB_F
 masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*BG*TG + (XE - XS0)*B*TS)
 geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-50, XE), ancho_asiento=W_AS, largo=B, ancho_grapa=BG, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
-           phi=PHI, rosca_en_apriete=round(grip - (L_B - 33), 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
+           phi=PHI, rosca_en_apriete=round(grip - (L_B - 46), 2), sobresale=round(SOB, 2), grip_fijo=GRIP_F, l_fijo=L_F, sobresale_fijo=round(SOB_F, 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB)), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']} {c['U']:.3f}  {c['titulo']} | {c['comb']}")
@@ -233,7 +242,7 @@ pz = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(pz)
 PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=200, A=W_AS, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            agujeros=[(100, 50 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos llevan P1 de 100). El agujero queda a ' + f'{XB:g} del eje del poste y a {XE - XB:g} del borde exterior.'),
       dict(cod='P9', nombre='Grapa (opción B)', L=BG, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-           agujeros=[(BG/2, XB - XG0, 22)], nota='Ancho 64 (8 por lado menos que el suplemento, para el rincón de los filetes). Pasa 15,5 sobre el ala inferior de la UPN con 3,9 de luz (ala inclinada 8 \\%). Va SOLDADA al suplemento P10: 2 filetes de 8 laterales, de 57,5.'),
+           agujeros=[(BG/2, XB - XG0, 22)], nota='Ancho 64 (8 por lado menos que el suplemento, para el rincón de los filetes). Pasa 15,5 sobre el ala inferior de la UPN con 3,9 de luz (ala inclinada 8 \\%). Va SOLDADA al suplemento P10: 2 filetes de 8 laterales, de 60,5.'),
       dict(cod='P2B', nombre='Chapa vertical del deslizante (opción B)', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            nota='Lisa, sin agujeros ni colisa: solo toma el empuje del alma por contacto. Cara interior contra el alma de la UPN.'),
       dict(cod='P10', nombre='Suplemento (opción B)', L=B, A=XE - XS0, t=19.05, mat='F-24, chapa ¾″', origen='chapa láser', cant='20',

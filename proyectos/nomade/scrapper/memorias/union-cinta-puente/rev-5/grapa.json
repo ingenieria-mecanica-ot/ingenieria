@@ -22,8 +22,8 @@
    "id": "G2",
    "titulo": "Bulón M20 HV 10.9 pretensado: tracción adicional (palanca)",
    "ref": "ISO 5049-1 §6.3.2, t.15, t.16",
-   "eq": "N = F_up·(95 − 20)/(95 − 68) = 7,10 kN ×ν; N/ν = 5,92 ≤ N_a = 0,12·Rp0,2·A_s/(ν_a·φ) = 62,5 kN (l_g/d = 2,62, φ = 0,353)",
-   "U": 0.0946,
+   "eq": "N = F_up·(98 − 20)/(98 − 68) = 6,65 kN ×ν; N/ν = 5,54 ≤ N_a = 0,12·Rp0,2·A_s/(ν_a·φ) = 62,5 kN (l_g/d = 2,62, φ = 0,353)",
+   "U": 0.0886,
    "nota": "Palanca con apoyo en el borde exterior del suplemento (cota). t.16 (d 20, l_g 52, caso I) da 49,8 kN.",
    "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
   },
@@ -58,8 +58,8 @@
    "id": "G12",
    "titulo": "Filetes grapa–suplemento (2 × 8, longitudinales): corte",
    "ref": "ISO 5049-1 §6.1, t.10 · CIRSOC 301-2018 t.J.2.4, J.2.2(b)",
-   "eq": "F_x = 0,08·F_up, F_z = 0,25·F_up en la nariz; T = F_z·46,25; a = 0,707·8 = 5,66; l_ef = 57,5 − 2·8 = 41,5; I_p = 548,1·10³ mm⁴; τ_w = 3,29 MPa ×ν; τ_w/ν = 2,74 ≤ τ_a = 141 (caso III)",
-   "U": 0.0194,
+   "eq": "F_x = 0,08·F_up, F_z = 0,25·F_up en la nariz; T = F_z·47,75; a = 0,707·8 = 5,66; l_ef = 60,5 − 2·8 = 44,5; I_p = 598,5·10³ mm⁴; τ_w = 3,15 MPa ×ν; τ_w/ν = 2,63 ≤ τ_a = 141 (caso III)",
+   "U": 0.0186,
    "nota": "Método elástico del grupo de cordones (centro en el medio del largo). Lado 8 = mínimo de t.J.2.4 para ¾″ (una pasada). El rozamiento grapa–suplemento bajo la arandela no se cuenta (lado seguro).",
    "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
   },
@@ -67,8 +67,8 @@
    "id": "G12c",
    "titulo": "Filetes grapa–suplemento: control CIRSOC 301 (φ·F_nw)",
    "ref": "CIRSOC 301-2018 t.J.2.5",
-   "eq": "τ_w = 3,29 MPa ×ν ≤ φ·0,6·F_EXX = 0,60·0,6·480 = 172,8 MPa",
-   "U": 0.019,
+   "eq": "τ_w = 3,15 MPa ×ν ≤ φ·0,6·F_EXX = 0,60·0,6·480 = 172,8 MPa",
+   "U": 0.0182,
    "nota": "Control, no rige. F_EXX = 480: SUPUESTO S-U09.",
    "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
   },
@@ -76,17 +76,17 @@
    "id": "G12f",
    "titulo": "Fatiga: filetes grapa–suplemento, corte (clase C)",
    "ref": "ISO 5049-1 §7, t.24 (soldaduras, clase C)",
-   "eq": "τ_w,máx = 2,03 MPa (caso I ÷ 1,5); κ tomado −1 (cota) ≤ τ_D = 56",
-   "U": 0.0363,
+   "eq": "τ_w,máx = 1,95 MPa (caso I ÷ 1,5); κ tomado −1 (cota) ≤ τ_D = 56",
+   "U": 0.0348,
    "nota": "Todos los deslizantes, caso I de V2. Mismo τ_D que F3 de la memoria (t.24, clase C, κ = −1).",
    "comb": "M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso I)"
   },
   {
    "id": "G4",
-   "titulo": "Asiento ½″ ampliado (145): voladizo cara del poste – bulón",
+   "titulo": "Asiento ½″ ampliado (148): voladizo cara del poste – bulón",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "M = N·(68 − 40) = 0,199 kN·m (cota); σ = M/(200·12,7²/6) = 37,0 MPa ≤ 235",
-   "U": 0.1573,
+   "eq": "M = N·(68 − 40) = 0,186 kN·m (cota); σ = M/(200·12,7²/6) = 34,6 MPa ≤ 235",
+   "U": 0.1473,
    "nota": "",
    "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
   },
@@ -120,9 +120,9 @@
   {
    "id": "G6",
    "titulo": "Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)",
-   "ref": "CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)",
-   "eq": "mín(95 − 68, 68 − 37,5, 64/2) = 27,0 ≥ 26",
-   "U": 0.963,
+   "ref": "D-87: 1,5·d (Shigley §8-12); control CIRSOC 301-2018 t.J.3.4 (láser): 26",
+   "eq": "mín(98 − 68, 68 − 37,5, 64/2) = 30,0 ≥ 1,5·20 = 30 (CIRSOC: 26, uso 0,9)",
+   "U": 1.0,
    "nota": "",
    "comb": ""
   }
@@ -133,28 +133,32 @@
   "t_ala_punta": 7.6,
   "asiento": [
    -50,
-   95.0
+   98.0
   ],
-  "ancho_asiento": 145.0,
+  "ancho_asiento": 148.0,
   "largo": 80.0,
   "ancho_grapa": 64.0,
   "suplemento": [
    37.5,
-   95.0,
+   98.0,
    19.05
   ],
   "grapa": [
    20.0,
-   95.0,
+   98.0,
    12.7
   ],
   "bulon_x": 68.0,
   "grip": 52.45,
-  "l_min": 73.45,
+  "l_min": 70.45,
   "l": 75,
   "phi": 0.35264999999999996,
-  "rosca_en_apriete": 10.45,
-  "kg_extra_apoyo": 1.93
+  "rosca_en_apriete": 23.45,
+  "sobresale": 4.55,
+  "grip_fijo": 27.7,
+  "l_fijo": 50,
+  "sobresale_fijo": 4.3,
+  "kg_extra_apoyo": 2.04
  },
  "Fup": 2556.0,
  "Ft": 2991.0,

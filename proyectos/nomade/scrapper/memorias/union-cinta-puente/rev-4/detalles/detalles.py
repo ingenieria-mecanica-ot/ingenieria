@@ -81,7 +81,7 @@ def corte(T, detalle=False):
     if T.get('grapa'):
         # D-87: grapa ½″ sobre suplemento ½″ + 6,35 (soldado al asiento) y 1 M20 10.9 pretensado vertical (corte por el bulón)
         # opción B v2 (rev-5/grapa.py): todo del tubo 120×120×6,35 salvo el asiento
-        gx0, gx1, gb, hs, tg = 20.0, 95.0, 68.0, 3*TP, T['t']   # D-87 (rev-5/grapa.py): grapa ½″ 75×80 y suplemento ¾″ 57,5×80, láser, SIN SOLDAR
+        gx0, gx1, gb, hs, tg = 20.0, 98.0, 68.0, 3*TP, T['t']   # D-87 (rev-5/grapa.py): grapa ½″ 75×80 y suplemento ¾″ 57,5×80, láser, SIN SOLDAR
         o.append(rect(37.5, ya, gx1, ya + hs, 'chapa corte'))
         o.append(rect(gx0, ya + hs, gx1, ya + hs + tg, 'chapa corte inv'))
         yt = ya + hs + tg
@@ -110,8 +110,8 @@ def corte(T, detalle=False):
             o.append(lbl((-44, HP - wp/3), (L, HP - 10), f'W6 · filete {wp}' + T['w6_txt']))
             o.append(lbl((xi + 3.5, yb + 56), (L, yb + 92), 'UPN 140 (cinta), en trazos'))
             o.append(lbl((gb + 16, yt + 12), (R_, yt + 30), T['bulon_txt']))
-            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa ½″ 75×64, láser (P9), soldada a P10\\\\pasa 15,5 sobre el ala, luz 3,9 (ala al 8 \\%)'))
-            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento ¾″ 57,5×80, láser (P10)\\\\2 filetes 8 con la grapa (vista lateral)'))
+            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa ½″ 78×64, láser (P9), soldada a P10\\\\pasa 15,5 sobre el ala, luz 3,9 (ala al 8 \\%)'))
+            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento ¾″ 60,5×80, láser (P10)\\\\2 filetes 8 con la grapa (vista lateral)'))
             o.append(lbl((c0 + 10, ya + TP/2), (L, ya - 10), 'calce 20×180×6,35 · W8, W9 filete 5'))
             o.append(lbl((xa1 - 4, HP + t/2), (R_, HP - 22), T['asiento_txt']))
         return '\n'.join(x for x in o if x)
@@ -198,7 +198,7 @@ def lateral(T):
         o.append(rect(-40, ya, 40, ys, 'chapa vista')); o.append(rect(-32, ys, 32, yg, 'chapa vista'))   # suplemento 80, grapa 64
         for s_ in (1, -1):                                           # W10: filetes 8 grapa–suplemento, en el rincón de 8
             o.append(tri((32*s_, ys), (40*s_, ys), (32*s_, ys + 8)))
-        o.append(simb2553([(37, ys + 2.5)], (112, ys + 30), 'z8', '57,5 · W10 (los 2 laterales)', largo=44))
+        o.append(simb2553([(37, ys + 2.5)], (112, ys + 30), 'z8', '60,5 · W10 (los 2 laterales)', largo=44))
         o.append(rect(-16, yg, 16, yg + 17, 'hex')); o.append(f'\\draw[eje] {pt(0,HP-30)}--{pt(0,ya+60)};')
         o.append(cota((-32, yg), (32, yg), 1.2, '64'))
         o.append(cota((-100, yg), (-32, yg), 1.2, '68'))
@@ -236,14 +236,14 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela redonda Ø84×6,35 sobre la colisa (D-85)')
-DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ soldada al suplemento ¾″ (D-87, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-50, 95), w_in=5, w_out=5, w_poste=5,
+DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ soldada al suplemento ¾″ (D-87, STEP UCP 11/12 con borde a 98)', t=12.7, t_txt='12,7', asiento_x=(-50, 98), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, grapa=True, w6_txt='\\\\(4 caras planas × 54,6)',
-            asiento_txt='asiento 145×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
-            bulon_txt='1 M20×75 HV 10.9 pretensado\\\\mismo juego que los fijos; a 27 del borde')
+            asiento_txt='asiento 148×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
+            bulon_txt='1 M20×75 ISO 7412 10.9 pretensado\\\\tuerca ISO 4775, 2 arandelas ISO 7416\\\\a 30 del borde (1,5 d)')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 100×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
-            bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
+            bulon_txt='2 M20×50 ISO 7412 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
@@ -259,12 +259,12 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 145×200×12,7 (½″): 50 hacia la chapa y 95 hacia la punta del ala (STEP UCP Móvil final); 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
+Asiento & 148×200×12,7 (½″): 50 hacia la chapa y 98 hacia la punta del ala (STEP UCP Móvil final + 3 por D-87); 1 agujero Ø22 a 30 del borde (1,5 d) (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Suplemento & 57,5×80×19,05 (¾″), una pieza, agujero Ø22 a 27 del canto exterior; soldado a la grapa (W10); cara inferior sin pintura ($\mu$ = 0,30) & F-24 & chapa láser ¾″\\
-Grapa & 75×64×12,7 (½″), agujero Ø22 a 27 del canto exterior y 32 de los laterales; pasa 15,5 sobre el ala con 3,9 de luz (ala al 8 \%); soldada al suplemento (W10) & F-24 & chapa láser ½″\\
-Bulón & 1 M20×75 HV 10.9 + tuerca + 2 arandelas (EN 14399-4/-6), pretensado a 0,7\,$R_{p0,2}$; apriete 52,45 & 10.9 & comercial\\\bottomrule\end{tabular}""",
+Suplemento & 60,5×80×19,05 (¾″), una pieza, agujero Ø22 a 30 del canto exterior; soldado a la grapa (W10); cara inferior sin pintura ($\mu$ = 0,30) & F-24 & chapa láser ¾″\\
+Grapa & 78×64×12,7 (½″), agujero Ø22 a 30 del canto exterior y 32 de los laterales; pasa 15,5 sobre el ala con 3,9 de luz (ala al 8 \%); soldada al suplemento (W10) & F-24 & chapa láser ½″\\
+Bulón & 1 M20×75 ISO 7412 10.9 + tuerca ISO 4775 + 2 arandelas ISO 7416 (CIRSOC 301 §A.3.2; largo por Shigley t.8-7, sobresale 4,55), pretensado a 0,7\,$R_{p0,2}$; apriete 52,45 & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
@@ -272,7 +272,7 @@ Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tub
 Asiento & 100×200×12,7 (½″), centrado en el poste (STEP UCP Fijo final) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
+Bulones & 2 M20×50 ISO 7412 10.9 + tuerca ISO 4775 + 2 arandelas ISO 7416 (largo por Shigley t.8-7: apriete 27,7 + tuerca 18, sobresale 4,3), pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
@@ -364,7 +364,7 @@ DOC = r"""\documentclass[10pt]{article}
 
 SOLD_B = r"""\begin{tabular}{@{}lllll@{}}\toprule Soldadura & Une & Cateto [mm] & Largo & Nota\\\midrule
 W6, W7, W8, W9 & como en la opción A & 5 & & sin cambios\\
-W10 (2) & Grapa ½″ (64) – suplemento ¾″ (80), laterales & 8 (mín. t.J.2.4, una pasada) & 57,5 c/u & en taller, antes del montaje (Fede 11/12); G12 0,02, G12f 0,04\\\bottomrule\end{tabular}"""
+W10 (2) & Grapa ½″ (64) – suplemento ¾″ (80), laterales & 8 (mín. t.J.2.4, una pasada) & 60,5 c/u & en taller, antes del montaje (Fede 11/12); G12 0,02, G12f 0,04\\\bottomrule\end{tabular}"""
 DOC_B = (r"""\documentclass[10pt]{article}
 \usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
@@ -376,7 +376,7 @@ DOC_B = (r"""\documentclass[10pt]{article}
 \rhead{\small 11 dic 2026 · D-87 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-""" + r"""\noindent{\small\textbf{OPCIÓN B, ADOPTADA (D-87). CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); norma y medidas del juego HV, largo M20×75 u 80 (S-U26); caras de rozamiento sin pintura (S-U28); medidas HV de catálogo (fuente secundaria). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
+""" + r"""\noindent{\small\textbf{OPCIÓN B, ADOPTADA (D-87). CONTIENE SUPUESTOS A VERIFICAR:} caras de rozamiento sin pintura (S-U28); en los fijos, alma de la UPN sin pintura donde apoya la chapa (a confirmar). Geometría del STEP UCP 11/12 con el borde exterior a 98 (D-87, 1,5 d). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
 
 """ + pagina(DESLB, 'DESLB') + r"""\section*{Soldaduras de la opción B}
 {\small """ + SOLD_B + r"""}
