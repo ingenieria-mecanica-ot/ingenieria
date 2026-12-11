@@ -203,7 +203,7 @@ TOP = f"""
 </div>
 
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Verificado con RISA V19_V2 (7 posiciones) y con el rozamiento cinta–puente cargado en RISA en las 7 posiciones (V19_Roz, BLC 41). Cada verificación usa una sola combinación y se informa cuál. Revisión independiente hecha e incorporada. Supuestos S-U11, S-U14, S-U16 y S-U17 definidos por Fede (D-77); S-U12 resuelto por equilibrio; S-U18, S-U19 y S-U20 cerrados (D-78).
-<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="https://claude.ai/artifact/ALubCxGL4uj77syoXM4bzm">Cómo se verificó (DCL, DCE y norma)</a>.</div>
+<br><b>Abierto:</b> confirmar S-U21; medir S-U15 en el CAD; confirmar corte térmico de los bordes con agujeros (CIRSOC t.J.3.4); límite de flecha; IDEA StatiCa del fijo; revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a> · <a href="#como-se-verifico">Cómo se verificó (cargas, DCL, DCE y norma)</a>.</div>
 """
 
 VERIF = f"""
@@ -235,6 +235,10 @@ VERIF = f"""
 HIST = ('\n<h2>Historial (revisiones anteriores, sin actualizar)</h2>\n<details><summary>Ver el historial completo del 04/12 al 10/12 '
         '(opciones, decisiones y números de cada revisión; los valores vigentes son los de arriba)</summary>\n' + historial + '\n</details>\n')
 
-new = (t[:i_head] + HEADER + TOP + viewer + planos + VERIF + HIST + t[i_wend:i_mesh] + mesh_js + t[i_meshend:i_view] + VIEW + t[i_viewend:])
+PROC = (R5 / 'procedimiento' / 'seccion.html').read_text(encoding='utf-8')
+COMO = ('\n<h2 id="como-se-verifico">Cómo se verificó: cargas, DCL, DCE y norma</h2>\n'
+        '<p class="small">Generado con <code>rev-5/procedimiento/build.py</code> desde el mismo cálculo (checks_v5*.json). '
+        'Cada pieza con su diagrama de cuerpo libre, sus diagramas de esfuerzos, la fórmula, la cláusula y el resultado.</p>\n' + PROC)
+new = (t[:i_head] + HEADER + TOP + viewer + planos + VERIF + COMO + HIST + t[i_wend:i_mesh] + mesh_js + t[i_meshend:i_view] + VIEW + t[i_viewend:])
 SRC.write_text(new, encoding='utf-8', newline='')
 print('OK', len(t), '->', len(new), '| fijo', fm(uF['U']), uF['id'], '| desl', fm(uD['U']), uD['id'], '| fatiga', fm(fat['U']), fat['id'])

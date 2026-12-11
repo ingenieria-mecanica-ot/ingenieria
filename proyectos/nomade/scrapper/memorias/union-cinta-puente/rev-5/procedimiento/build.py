@@ -275,4 +275,8 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 
 if __name__ == '__main__':
     (H / 'index.html').write_text(PAGE, encoding='utf-8')
+    # sección para el artefacto único de la unión (artefactos/cinta-puente/actualizar.py la inserta)
+    sec = PAGE[PAGE.index('<h2>1 · Respuesta corta</h2>'):PAGE.index('</main>')]
+    sec = sec.replace('<h3', '<h4').replace('</h3>', '</h4>').replace('<h2', '<h3').replace('</h2>', '</h3>')
+    (H / 'seccion.html').write_text(sec, encoding='utf-8')
     print('OK', len(PAGE))
