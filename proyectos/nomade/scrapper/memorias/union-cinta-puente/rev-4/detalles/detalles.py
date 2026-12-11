@@ -67,12 +67,13 @@ def corte(T, detalle=False):
         o.append(f'\\node[rotulo,text=black!60] at {pt(xw+34,yb+u["h"]-42)} {{(cinta)}};')
     if T.get('grapa'):
         # D-87: grapa ½″ sobre suplemento ½″ + 6,35 (soldado al asiento) y 1 M20 10.9 pretensado vertical (corte por el bulón)
-        gx0, gx1, gb, hs = 23.5, 95.0, 66.0, 12.7 + TP
-        o.append(rect(37.5, ya, gx1, ya + 12.7, 'chapa corte'))
-        o.append(rect(37.5, ya + 12.7, gx1, ya + hs, 'chapa corte fina'))
-        o.append(rect(gx0, ya + hs, gx1, ya + hs + 12.7, 'chapa corte inv'))
-        o.append(fil((37.5, ya), -1, 1, 5)); o.append(fil((gx1, ya), 1, 1, 5))          # W10 suplemento–asiento
-        yt = ya + hs + 12.7
+        # opción B v2 (rev-5/grapa.py): todo del tubo 120×120×6,35 salvo el asiento
+        gx0, gx1, gb, hs = 20.0, 95.0, 68.0, 3*TP
+        for k in range(3):
+            o.append(rect(37.5, ya + k*TP, gx1, ya + (k + 1)*TP, 'chapa corte fina' if k % 2 else 'chapa corte'))
+            o.append(fil((37.5, ya + k*TP), -1, 1, 4)); o.append(fil((gx1, ya + k*TP), 1, 1, 4))   # W10: cada capa a la de abajo / al asiento
+        o.append(rect(gx0, ya + hs, gx1, ya + hs + TP, 'chapa corte inv'))
+        yt = ya + hs + TP
         o.append(rect(gb - 16, yt, gb + 16, yt + 4, 'arandela')); o.append(rect(gb - 16, yt + 4, gb + 16, yt + 17, 'hex'))
         o.append(rect(gb - 16, HP - 4, gb + 16, HP, 'arandela')); o.append(rect(gb - 16, HP - 20, gb + 16, HP - 4, 'hex'))
         o.append(rect(gb - 10, HP - 26, gb + 10, yt + 4, 'bulon'))
@@ -84,18 +85,19 @@ def corte(T, detalle=False):
             o.append(cota((xo, ya), (xi, ya), 0.0001 + 2.3, T['t_txt']))
             o.append(cota((xi, yb), (c0, yb), 0.0001 + 1.0, f'{c0-xi:g}'))
             o.append(cota((c0, yb), (c1, yb), 0.0001 + 1.0, f'{c1-c0:g}'))
-            o.append(cota((gx0, yt), (xi + u['b'], yt), 0.0001 + 3.2, '12'))
+            o.append(cota((gx0, yt), (xi + u['b'], yt), 0.0001 + 3.2, f"{xi + u['b'] - gx0:g}".replace('.', ',')))
+            o.append(cota((gx0, yt), (37.5, yt), 0.0001 + 2.0, '17,5'))
             o.append(cota((gb, HP), (xa1, HP), -0.0001 - 1.0, f'{xa1-gb:g}'))
-            o.append(cota((xa1, ya), (xa1, ya + hs), -0.6, '19,05', 'right'))
-            o.append(cota((xa1, ya + hs), (xa1, yt), -0.6, '12,7', 'right'))
+            o.append(cota((xa1, ya), (xa1, ya + hs), -0.6, '3 × 6,35', 'right'))
+            o.append(cota((xa1, ya + hs), (xa1, yt), -0.6, '6,35', 'right'))
             L, R_ = -75, 122
             o.append(lbl((xo - 2, ya + 60), (L, ya + 75), T['chapa_txt']))
             o.append(lbl((xo - wo/3, ya + wo/3), (L, ya + 12), f'W7 · filete {wo}'))
             o.append(lbl((-44, HP - wp/3), (L, HP - 10), f'W6 · filete {wp}' + T['w6_txt']))
             o.append(lbl((xi + 3.5, yb + 56), (L, yb + 92), 'UPN 140 (cinta), en trazos'))
             o.append(lbl((gb + 16, yt + 12), (R_, yt + 30), T['bulon_txt']))
-            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa ½″ (P8): pasa 12 sobre\\\\la punta del ala, juego ≈2'))
-            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento ½″ + 6,35 (P9, P10)\\\\W10 · filete 5, soldado al asiento'))
+            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa 6,35×75×150 del tubo (P8B)\\\\pasa 15,5 sobre el ala, luz 2,7'))
+            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento 3 × 6,35×57,5×150 del tubo (P9B)\\\\W10 · filete 5: capas entre sí y al asiento'))
             o.append(lbl((c0 + 10, ya + TP/2), (L, ya - 10), 'calce 20×180×6,35 · W8, W9 filete 5'))
             o.append(lbl((xa1 - 4, HP + t/2), (R_, HP - 22), T['asiento_txt']))
         return '\n'.join(x for x in o if x)
@@ -177,10 +179,11 @@ def lateral(T):
     o.append(rect(-90, ya, 90, ya + TP, 'chapa vista'))              # calce (delante de la chapa)
     yB = ya + TP + SUBE
     if T.get('grapa'):
-        o.append(rect(5, ya, 85, ya + 12.7 + TP, 'chapa vista')); o.append(rect(5, ya + 12.7 + TP, 85, ya + 2*12.7 + TP, 'chapa vista'))
-        o.append(rect(29, ya + 2*12.7 + TP, 61, ya + 2*12.7 + TP + 17, 'hex')); o.append(f'\\draw[eje] {pt(45,HP-30)}--{pt(45,ya+60)};')
-        o.append(cota((5, ya + 2*12.7 + TP), (85, ya + 2*12.7 + TP), 1.2, '80'))
-        o.append(cota((-100, ya + 2*12.7 + TP), (5, ya + 2*12.7 + TP), 1.2, '105'))
+        yg = ya + 4*TP
+        o.append(rect(-75, ya, 75, ya + 3*TP, 'chapa vista')); o.append(rect(-75, ya + 3*TP, 75, yg, 'chapa vista'))
+        o.append(rect(-16, yg, 16, yg + 17, 'hex')); o.append(f'\\draw[eje] {pt(0,HP-30)}--{pt(0,ya+60)};')
+        o.append(cota((-75, yg), (75, yg), 1.2, '150'))
+        o.append(cota((-100, yg), (-75, yg), 1.2, '25'))
     for xb in T['bulones_x']:
         if T['colisa']:
             Lc = T['colisa']; r = 11
@@ -211,10 +214,14 @@ def lateral(T):
     return '\n'.join(o)
 
 CALCE = (-9.5, 10.5)                              # STEP 10/12: z de −10,5 a +9,5 (x = −z), a 15 de la cara interior de la chapa
-DESL = dict(nombre='Apoyo deslizante (20) con grapa (D-87, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-47, 95), w_in=5, w_out=5, w_poste=5,
+DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
+            calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
+            asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
+            bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela redonda Ø84×6,35 sobre la colisa (D-85)')
+DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa del tubo (en estudio, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-47, 95), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, grapa=True, w6_txt='\\\\(4 caras planas × 54,6)',
-            asiento_txt='asiento 142×200×½″ (D-87)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
-            bulon_txt='1 M20 10.9 pretensado (D-87)\\\\igual al de los fijos; a 29 del borde')
+            asiento_txt='asiento 142×200×½″ (único láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
+            bulon_txt='1 M20×70 HV 10.9 pretensado\\\\mismo juego que los fijos; a 27 del borde')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
@@ -225,12 +232,21 @@ TAB = {
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 29 del borde y 45 del eje (D-87) & F-24 & chapa láser\\
+Asiento & 94×200×12,7 (½″), centrado en el poste (D-75) & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & chapa láser\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
+Arandela redonda & Ø84×6,35, agujero Ø22, sobre la colisa (D-85) & F-24 & tubo 120×120, láser\\
+Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comercial\\\bottomrule\end{tabular}""",
+ 'DESLB': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
+Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
+Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
+Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Suplemento & 57,5×80×12,7 (½″) + 57,5×80×6,35, soldado al asiento (W10) & F-24 & chapa láser / tubo 120×120\\
-Grapa & 71,5×80×12,7 (½″), agujero Ø22; pasa 12 sobre la punta del ala con juego ≈2 & F-24 & chapa láser\\
-Bulón & 1 M20 10.9 + tuerca + 2 arandelas, pretensado a 0,7\,$R_{p0,2}$ (igual a los fijos) & 10.9 & comercial\\\bottomrule\end{tabular}""",
+Suplemento (3) & 3 × 57,5×150×6,35 apiladas (19,05), agujero Ø22; capas soldadas entre sí y al asiento (W10) & F-24 & cara del tubo 120×120\\
+Grapa & 75×150×6,35, agujero Ø22; pasa 15,5 sobre el ala con 2,7 de luz; no se suelda & F-24 & cara del tubo 120×120 (plano 81,9)\\
+Bulón & 1 M20×70 HV 10.9 + tuerca + 2 arandelas (EN 14399-4/-6), pretensado a 0,7\,$R_{p0,2}$; apriete 46,1 & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
@@ -246,8 +262,7 @@ W4/W5 & Cubrejunta – TS / – poste & 5 & 50 + 2×47 / 2×90 & calidad especia
 W6 & Asiento – poste & \textbf{deslizantes 5} (caras planas); \textbf{fijos 6 perimetral} & & fijo: sin cortar en las esquinas (D-69)\\
 W7 & Chapa vertical – asiento, lado exterior & deslizantes 5; fijos 6 & 200 & ceja de 9,8\\
 W8 & Chapa vertical – asiento, lado de la UPN & 5 & 200 & queda bajo el calce: la UPN no lo toca\\
-W9 & Calce – asiento & 5 & 2 lados de 180 + 2 extremos de 20 (todo alrededor) & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes\\
-W10 & Suplemento – asiento (deslizantes) & 5 & todo alrededor & suplemento ½″ + 6,35; la grapa NO se suelda\\\bottomrule\end{tabular}""",
+W9 & Calce – asiento & 5 & 2 lados de 180 + 2 extremos de 20 (todo alrededor) & mínimo CIRSOC 301 t.J.2.4 para 6,35; soldar W8 antes\\\bottomrule\end{tabular}""",
 }
 
 def pagina(T, tab):
@@ -328,6 +343,28 @@ DOC = r"""\documentclass[10pt]{article}
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela redonda Ø84×6,35 (D-85); el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}
 \end{document}
 """
+
+SOLD_B = r"""\begin{tabular}{@{}lllll@{}}\toprule Soldadura & Une & Cateto [mm] & Largo & Nota\\\midrule
+W6, W7, W8, W9 & como en la opción A & 5 & & sin cambios\\
+W10 & Suplemento: capa 1 – asiento, capa 2 – capa 1, capa 3 – capa 2 & 5 & 2 lados de 150 por capa & 6 filetes de 150 por apoyo; la grapa NO se suelda\\\bottomrule\end{tabular}"""
+DOC_B = (r"""\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}
+\usepackage{shigley-tikz}
+\definecolor{laurus}{HTML}{0A6836}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: opción B, grapa (esquema, no es plano)}
+\rhead{\small 11 dic 2026 · en estudio · a verificar}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\begin{document}
+""" + r"""\noindent{\small\textbf{OPCIÓN B, EN ESTUDIO (no adoptada). CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); ancho efectivo de la grapa 133 (S-U23); medidas HV de catálogo (fuente secundaria). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
+
+""" + pagina(DESLB, 'DESLB') + r"""\section*{Soldaduras de la opción B}
+{\small """ + SOLD_B + r"""}
+\end{document}
+""")
+
 if __name__ == '__main__':
     logo = H.parents[1] / 'rev-4' / 'marca' / 'laurus-logo-sin-bajada.pdf'
     if logo.exists():
@@ -336,3 +373,7 @@ if __name__ == '__main__':
     for _ in range(2):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
     print('OK' if (H / 'detalles-union-cinta-puente.pdf').exists() and r.returncode == 0 else r.stdout[-1500:])
+    (H / 'detalles-grapa.tex').write_text(DOC_B, encoding='utf-8')
+    for _ in range(2):
+        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-grapa.tex'], cwd=H, capture_output=True, text=True)
+    print('OK B' if (H / 'detalles-grapa.pdf').exists() and r.returncode == 0 else r.stdout[-1500:])

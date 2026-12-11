@@ -252,43 +252,6 @@ add('S15', 'Bulones', 'Bulones del fijo (2 M20 10.9 pretensados): deslizamiento 
     f'N = |V_z|/2 + |M_y|/(2·{h_b:.0f}) = {N15/1e3:.1f} kN; ν = {nu[caso(w15[3])]}; N_a = 0,12·900·245/(ν·0,40) = {Na15/1e3:.1f} kN; T_a = (F − N_a)·0,3/ν_T = {Ta15/1e3:.1f} kN (§6.3.1, §6.3.2, t.12, t.13, t.15); R/ν = {R15/nu[caso(w15[3])]/1e3:.1f} kN ≤ T_a', U15,
     f'RISA ({donde(w15)}). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. §6.3.2 al pie de la letra (2.ª revisión independiente).',
     lc=w15[3])
-# ---- D-87 (Fede 11/12): deslizante con GRAPA ABULONADA (reemplaza al bulón por el alma de D-76/D-82/D-85).
-# Geometría esquemática (sin CAD): asiento agrandado a 142 (xd −47…95); suplemento ½″ + 6,35 soldado al asiento (xd 37,5…95);
-# grapa ½″ × 80 (xd 23,5…95) sobre la punta del ala de la UPN (punta en xd 35,5) con ≈2 mm de juego; 1 M20 10.9 pretensado en xd 66.
-# Cargas por apoyo de la interfaz de RISA (IF) de una MISMA combinación: levantamiento −F_y y retroceso |F_z| (cota: con valor
-# absoluto, sin saber el sentido). Contacto del levantamiento en el extremo de la grapa (xd 23,5): cota del brazo.
-G_X0, G_XB, G_XH, G_T, G_B, G_D = 23.5, 66.0, 95.0, 12.7, 80.0, 22.0
-k_pry = (G_XH - G_X0)/(G_XH - G_XB)                        # palanca de la grapa: N = F_up·(95 − 23,5)/(95 − 66)
-def _gr(Fx, Fy, Fz, lc):
-    cs_ = caso(lc); nu_a = nu[cs_]
-    up = max(-Fy, 0.0); ret = abs(Fz)
-    N = up*k_pry; Na = 0.12*900*245/(nu_a*PHI_T15); Ta = (F_p - Na)*mu/NU_T[cs_]
-    M = up*(G_XB - G_X0); sg = 6*M/((G_B - G_D)*G_T**2)
-    return dict(UN=(N/nu_a)/Na, UT=(ret/nu_a)/Ta, Ug=sg/235.0, N=N, Na=Na, Ta=Ta, up=up, ret=ret, sg=sg, nu=nu_a)
-_G = [(_gr(*[c*1e3 for c in IF[r][p][str(lc)]], lc), (r, p, lc)) for r in IF for p in IF[r] if p not in FIX for lc in LC_U]
-gN = max(_G, key=lambda t: t[0]['UN']); gT = max(_G, key=lambda t: t[0]['UT']); gS = max(_G, key=lambda t: t[0]['Ug'])
-gC = max(_G, key=lambda t: t[0]['UN'] + t[0]['UT'])
-d_ = gN[0]
-add('G1', 'Grapa', 'Grapa: bulón M20 10.9 pretensado a tracción (palanca de la grapa)', 'ISO 5049-1 §6.3.2, t.15',
-    f'N = F_up·(95 − 23,5)/(95 − 66) = {d_["up"]/1e3:.2f}·{k_pry:.2f} = {d_["N"]/1e3:.2f} kN; N/ν = {d_["N"]/d_["nu"]/1e3:.2f} ≤ N_a = {d_["Na"]/1e3:.1f} kN',
-    d_['UN'], f'RISA ({donde(gN[1])}). Palanca con el contacto en el extremo de la grapa (cota). Geometría esquemática (D-87).', lc=gN[1][2])
-d_ = gT[0]
-add('G2', 'Grapa', 'Grapa: retroceso de F_t por rozamiento (bulón pretensado)', 'ISO 5049-1 §6.3.1, t.12, t.13',
-    f'|F_z| = {d_["ret"]/1e3:.2f} kN; /ν = {d_["ret"]/d_["nu"]/1e3:.2f} ≤ T_a = (F − N_a)·0,3/ν_T = {d_["Ta"]/1e3:.1f} kN',
-    d_['UT'], f'RISA ({donde(gT[1])}). |F_z| con valor absoluto (cota del sentido).', lc=gT[1][2])
-d_ = gC[0]
-add('G3', 'Grapa', 'Grapa: tracción y deslizamiento juntos (misma combinación)', 'ISO 5049-1 §6.3.1, §6.3.2',
-    f'N/ν/N_a + |F_z|/ν/T_a = {d_["UN"]:.3f} + {d_["UT"]:.3f}', d_['UN'] + d_['UT'],
-    f'RISA ({donde(gC[1])}). Suma lineal: cota (la ISO los verifica por separado).', lc=gC[1][2])
-d_ = gS[0]
-add('G4', 'Grapa', 'Grapa ½″: flexión en la sección del bulón', 'ISO 5049-1 §5.3 (D-83: momento por estática)',
-    f'M = F_up·(66 − 23,5) = {d_["up"]*(G_XB-G_X0)/1e3:.1f} N·m; σ = 6M/((80 − 22)·12,7²) = {d_["sg"]:.1f} ≤ 235 MPa',
-    d_['Ug'], f'RISA ({donde(gS[1])}). Esfuerzo ×ν contra R_p0,2 (D-66). Con 6,35 daba > 1: se adopta ½″.', lc=gS[1][2])
-d_ = gN[0]
-M_as = abs(d_['N']*(G_XB - 40.0) - (d_['N'] - d_['up'])*(G_XH - 40.0)); s_as = 6*M_as/(200.0*12.7**2)
-add('G5', 'Grapa', 'Asiento agrandado (142): voladizo fuera del poste con la palanca de la grapa', 'ISO 5049-1 §5.3',
-    f'M(cara del poste) = |N·26 − (N − F_up)·55| = {M_as/1e3:.1f} N·m; σ = 6M/(200·12,7²) = {s_as:.1f} ≤ 235 MPa', s_as/235.0,
-    f'RISA ({donde(gN[1])}). Sin contar la cartela G10 debajo (cota).', lc=gN[1][2])
 # deslizantes (Fede 10/12): 1 M20 centrado en una colisa horizontal. RISA libera el extremo del poste deslizante (código 2176):
 # M_z en la est. 5 es 0, así que el bulón solo toma el levantamiento. Si apareciera M_z, un solo bulón no tiene par: se exige ~0.
 def _b13c():

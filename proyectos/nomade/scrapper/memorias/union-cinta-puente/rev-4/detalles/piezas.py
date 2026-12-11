@@ -92,35 +92,54 @@ def bloque(P):
             f"{{\\small {P.get('dim') or f"{P['L']:g} × {P['A']:g} × {num(P['t'])}"}; {P['mat']}; origen: {P['origen']}; cantidad por puente: {P['cant']}.\\\\ {P['nota']}}}\n"
             "\\end{minipage}")
 
-def paginas():
+def paginas(PZ=None):
+    PZ = PIEZAS if PZ is None else PZ
     out = []
-    for i in range(0, len(PIEZAS), 2):
-        par = PIEZAS[i:i+2]
+    for i in range(0, len(PZ), 2):
+        par = PZ[i:i+2]
         out.append('\\noindent' + '\\hfill'.join(bloque(P) for P in par) + '\n\\vspace{6mm}\n')
     return '\n'.join(out)
 
-DOC = r"""\documentclass[10pt]{article}
+def doc(PZ, tit, aviso):
+    return r"""\documentclass[10pt]{article}
 \usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
-\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\newunicodechar{±}{\ensuremath{\pm}}\newunicodechar{≥}{\ensuremath{\ge}}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{Ø}{\O}\newunicodechar{±}{\ensuremath{\pm}}\newunicodechar{≥}{\ensuremath{\ge}}
 \usepackage{shigley-tikz}
 \pagestyle{fancy}\fancyhf{}
-\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: piezas (esquema, no es plano)}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: """ + tit + r""" (esquema, no es plano)}
 \rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
+""" + aviso + r"""
 
 \medskip
-""" + paginas() + r"""
+""" + paginas(PZ) + r"""
 \vfill
 {\small\begin{tabular}{@{}llllll@{}}\toprule Cód. & Pieza & Medidas [mm] & Material & Origen & Cant. por puente\\\midrule
-""" + '\n'.join(f"{P['cod']} & {P['nombre']} & {P.get('dim') or f"{P['L']:g} × {P['A']:g} × {num(P['t'])}"} & {P['mat'].split(',')[0]} & {P['origen']} & {P['cant']}\\\\" for P in PIEZAS) + r"""
+""" + '\n'.join(f"{P['cod']} & {P['nombre']} & {P.get('dim') or f"{P['L']:g} × {P['A']:g} × {num(P['t'])}"} & {P['mat'].split(',')[0]} & {P['origen']} & {P['cant']}\\\\" for P in PZ) + r"""
 \bottomrule\end{tabular}}
 \end{document}
 """
+
+PIEZAS_B = [
+    dict(cod='P1B', nombre='Asiento del deslizante, opción B', L=200, A=142, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser (única del apoyo)',
+         cant='20', agujeros=[(100, 115, 22)], nota='47 hacia la chapa vertical y 95 hacia la punta del ala de la UPN (xd −47…95). Agujero Ø22 a 27 del borde de la punta del ala (xd 68), centrado a lo largo. Los 2 fijos siguen con P1 (94).'),
+    dict(cod='P8B', nombre='Grapa', L=150, A=75, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35 (plano 81,9)', cant='20',
+         agujeros=[(75, 48, 22)], nota='xd 20…95: pasa 15,5 sobre el ala inferior de la UPN con 2,7 de luz. Agujero a 27 del borde exterior. No se suelda: se aprieta con el bulón HV.'),
+    dict(cod='P9B', nombre='Suplemento (3 capas)', L=150, A=57.5, t=6.35, mat='F-24, 6,35', origen='cara del tubo 120×120×6,35', cant='60 (3 por apoyo)',
+         agujeros=[(75, 30.5, 22)], nota='xd 37,5…95, a 2 de la punta del ala (tope del retroceso). Capas soldadas entre sí y al asiento: filete 5 en los dos lados de 150 (W10).'),
+]
+
+DOC = doc(PIEZAS, "piezas", r"""\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}""")
+DOC_B = doc(PIEZAS_B, "piezas de la opción B, grapa", r"""\noindent{\small\textbf{OPCIÓN B, EN ESTUDIO. CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); ancho efectivo de la grapa (S-U23). Las piezas comunes (P2 sin colisa, P5, P6, P7) son las de la opción A; sale P8 (arandela Ø84).}""")
+
 if __name__ == '__main__':
     (H / 'piezas-union-cinta-puente.tex').write_text(DOC, encoding='utf-8')
     for _ in range(2):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'piezas-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
     print('OK' if (H / 'piezas-union-cinta-puente.pdf').exists() and r.returncode == 0 else r.stdout[-2000:])
+    (H / 'piezas-grapa.tex').write_text(DOC_B, encoding='utf-8')
+    for _ in range(2):
+        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'piezas-grapa.tex'], cwd=H, capture_output=True, text=True)
+    print('OK B' if (H / 'piezas-grapa.pdf').exists() and r.returncode == 0 else r.stdout[-2000:])

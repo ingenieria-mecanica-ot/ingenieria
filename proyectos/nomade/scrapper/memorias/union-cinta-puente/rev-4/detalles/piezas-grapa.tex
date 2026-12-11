@@ -1,0 +1,80 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{Ø}{\O}\newunicodechar{±}{\ensuremath{\pm}}\newunicodechar{≥}{\ensuremath{\ge}}
+\usepackage{shigley-tikz}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: piezas de la opción B, grapa (esquema, no es plano)}
+\rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\begin{document}
+\noindent{\small\textbf{OPCIÓN B, EN ESTUDIO. CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); ancho efectivo de la grapa (S-U23). Las piezas comunes (P2 sin colisa, P5, P6, P7) son las de la opción A; sale P8 (arandela Ø84).}
+
+\medskip
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P1B · Asiento del deslizante, opción B}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,6.28);
+\draw[sg/visible,fill=white] (4.42,5.09) circle (0.49);
+\sgcentro{4.42,5.09}{0.71}
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,6.28}{0.55}{142}
+\sgcota[]{0.00,6.28}{4.42,6.28}{0.45}{100}
+\sgcota[]{4.42,6.28}{8.85,6.28}{0.45}{100}
+\sgcota[]{8.85,0.00}{8.85,5.09}{-0.45}{115}
+\node[rotulo,anchor=south west] at (4.95,5.48) {Ø22};
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,6.28);
+\sgcota[]{10.84,6.28}{11.40,6.28}{0.45}{12,7}
+\node[rotulo,anchor=north] at (11.12,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 142 × 12,7; F-24 (IRAM-IAS U 500-503), chapa ½″; origen: chapa láser (única del apoyo); cantidad por puente: 20.\\ 47 hacia la chapa vertical y 95 hacia la punta del ala de la UPN (xd −47…95). Agujero Ø22 a 27 del borde de la punta del ala (xd 68), centrado a lo largo. Los 2 fijos siguen con P1 (94).}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P8B · Grapa}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.21,4.11);
+\draw[sg/visible,fill=white] (4.11,2.63) circle (0.60);
+\sgcentro{4.11,2.63}{0.88}
+\sgcota[]{0.00,0.00}{8.21,0.00}{-0.55}{150}
+\sgcota[]{0.00,0.00}{0.00,4.11}{0.55}{75}
+\sgcota[]{0.00,4.11}{4.11,4.11}{0.45}{75}
+\sgcota[]{4.11,4.11}{8.21,4.11}{0.45}{75}
+\sgcota[]{8.21,0.00}{8.21,2.63}{-0.45}{48}
+\node[rotulo,anchor=south west] at (4.76,3.12) {Ø22};
+\draw[chapa corte] (10.68,0.00) rectangle (11.03,4.11);
+\sgcota[]{10.68,4.11}{11.03,4.11}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.85,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 150 × 75 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35 (plano 81,9); cantidad por puente: 20.\\ xd 20…95: pasa 15,5 sobre el ala inferior de la UPN con 2,7 de luz. Agujero a 27 del borde exterior. No se suelda: se aprieta con el bulón HV.}
+\end{minipage}
+\vspace{6mm}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P9B · Suplemento (3 capas)}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.21,3.15);
+\draw[sg/visible,fill=white] (4.11,1.67) circle (0.60);
+\sgcentro{4.11,1.67}{0.88}
+\sgcota[]{0.00,0.00}{8.21,0.00}{-0.55}{150}
+\sgcota[]{0.00,0.00}{0.00,3.15}{0.55}{57,5}
+\sgcota[]{0.00,3.15}{4.11,3.15}{0.45}{75}
+\sgcota[]{4.11,3.15}{8.21,3.15}{0.45}{75}
+\sgcota[]{8.21,0.00}{8.21,1.67}{-0.45}{30,5}
+\node[rotulo,anchor=south west] at (4.76,2.16) {Ø22};
+\draw[chapa corte] (10.68,0.00) rectangle (11.03,3.15);
+\sgcota[]{10.68,3.15}{11.03,3.15}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.85,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 150 × 57.5 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 60 (3 por apoyo).\\ xd 37,5…95, a 2 de la punta del ala (tope del retroceso). Capas soldadas entre sí y al asiento: filete 5 en los dos lados de 150 (W10).}
+\end{minipage}
+\vspace{6mm}
+
+\vfill
+{\small\begin{tabular}{@{}llllll@{}}\toprule Cód. & Pieza & Medidas [mm] & Material & Origen & Cant. por puente\\\midrule
+P1B & Asiento del deslizante, opción B & 200 × 142 × 12,7 & F-24 (IRAM-IAS U 500-503) & chapa láser (única del apoyo) & 20\\
+P8B & Grapa & 150 × 75 × 6,35 & F-24 & cara del tubo 120×120×6,35 (plano 81,9) & 20\\
+P9B & Suplemento (3 capas) & 150 × 57.5 × 6,35 & F-24 & cara del tubo 120×120×6,35 & 60 (3 por apoyo)\\
+\bottomrule\end{tabular}}
+\end{document}

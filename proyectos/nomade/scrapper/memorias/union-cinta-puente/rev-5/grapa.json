@@ -12,9 +12,9 @@
    "id": "G1b",
    "titulo": "Grapa 6,35: flexión en la sección del agujero (palanca)",
    "ref": "ISO 5049-1 §5.3 · Shigley t.A-9",
-   "eq": "M = F_up·(68 − 20) = 0.123 kN·m; σ = M/((150 − 22)·6,35²/6) = 142.6 MPa ≤ 235",
-   "U": 0.6069,
-   "nota": "Sección neta descontando el agujero Ø22."
+   "eq": "M = F_up·(68 − 20) = 0.123 kN·m; b_ef = 37 + 2·48 = 133 ≤ 150; σ = M/((133 − 22)·6,35²/6) = 164.5 MPa ≤ 235",
+   "U": 0.6999,
+   "nota": "Sección neta descontando el agujero Ø22. Ancho efectivo: reparto a 45° desde la arandela HV (Ø37) hasta la nariz (SUPUESTO S-U23, a aceptar por el responsable); con los 150 enteros daría 0,61."
   },
   {
    "id": "G2",
@@ -70,8 +70,10 @@
   "grapa": [
    20.0,
    95.0,
-   12.7
+   6.35
   ],
+  "largo": 150.0,
+  "b_ef": 133.0,
   "bulon_x": 68.0,
   "grip": 46.099999999999994,
   "l_min": 67.1,

@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}
+\usepackage{shigley-tikz}
+\definecolor{laurus}{HTML}{0A6836}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: opción B, grapa (esquema, no es plano)}
+\rhead{\small 11 dic 2026 · en estudio · a verificar}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\begin{document}
+\noindent{\small\textbf{OPCIÓN B, EN ESTUDIO (no adoptada). CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); ancho efectivo de la grapa 133 (S-U23); medidas HV de catálogo (fuente secundaria). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
+
+\section*{Opción B · apoyo deslizante (20) con grapa del tubo (en estudio, esquemático)}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}
+\draw[perfil] (-4.59,-2.16) rectangle (4.59,0.00);
+\draw[sg/oculta] (-4.59,-1.99)--(4.59,-1.99) (-4.59,-0.17)--(4.59,-0.17);
+\node[rotulo pieza] at (3.38,-1.08) {TS 80×80×6,35};
+\draw[chapa vista] (-0.68,-1.62) rectangle (0.68,2.43);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.16);
+\draw[sg/fina] (-0.68,-1.62) rectangle (0.68,2.43);
+\filldraw[chapa vista] (1.35,0.00)--(2.83,0.00)--(2.83,0.88)--(1.96,1.75)--(1.08,1.75)--(1.08,0.27)--cycle;
+\fill[sgSold] (1.35,0.00)--(2.83,0.00)--(2.83,0.14)--(1.35,0.14)--cycle;
+\fill[sgSold] (1.08,0.27)--(1.22,0.27)--(1.22,1.75)--(1.08,1.75)--cycle;
+\filldraw[chapa vista] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.88)--(-1.96,1.75)--(-1.08,1.75)--(-1.08,0.27)--cycle;
+\fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
+\fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
+\filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
+\draw[chapa corte] (-1.27,5.16) rectangle (2.56,5.50);
+\draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
+\filldraw[soldadura] (-1.00,5.50)--(-1.14,5.50)--(-1.00,5.63)--cycle;
+\filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
+\filldraw[soldadura] (-1.08,5.16)--(-1.22,5.16)--(-1.08,5.02)--cycle;
+\filldraw[soldadura] (1.08,5.16)--(1.22,5.16)--(1.08,5.02)--cycle;
+\draw[chapa corte fina] (-0.26,5.50) rectangle (0.28,5.67);
+\filldraw[soldadura] (0.28,5.50)--(0.42,5.50)--(0.28,5.63)--cycle;
+\filldraw[soldadura] (-0.26,5.50)--(-0.39,5.50)--(-0.26,5.63)--cycle;
+\draw[sg/oculta] (-0.66,5.67)--(0.96,5.67)--(0.96,5.94)--(-0.47,5.94)--(-0.47,9.18)--(0.96,9.18)--(0.96,9.45)--(-0.66,9.45)--cycle;
+\node[rotulo pieza] at (0.26,8.69) {UPN 140};
+\node[rotulo,text=black!60] at (0.26,8.32) {(cinta)};
+\draw[chapa corte] (1.01,5.50) rectangle (2.56,5.67);
+\filldraw[soldadura] (1.01,5.50)--(0.90,5.50)--(1.01,5.61)--cycle;
+\filldraw[soldadura] (2.56,5.50)--(2.67,5.50)--(2.56,5.61)--cycle;
+\draw[chapa corte fina] (1.01,5.67) rectangle (2.56,5.84);
+\filldraw[soldadura] (1.01,5.67)--(0.90,5.67)--(1.01,5.78)--cycle;
+\filldraw[soldadura] (2.56,5.67)--(2.67,5.67)--(2.56,5.78)--cycle;
+\draw[chapa corte] (1.01,5.84) rectangle (2.56,6.01);
+\filldraw[soldadura] (1.01,5.84)--(0.90,5.84)--(1.01,5.95)--cycle;
+\filldraw[soldadura] (2.56,5.84)--(2.67,5.84)--(2.56,5.95)--cycle;
+\draw[chapa corte inv] (0.54,6.01) rectangle (2.56,6.18);
+\draw[arandela] (1.40,6.18) rectangle (2.27,6.29);
+\draw[hex] (1.40,6.29) rectangle (2.27,6.64);
+\draw[arandela] (1.40,5.05) rectangle (2.27,5.16);
+\draw[hex] (1.40,4.62) rectangle (2.27,5.05);
+\draw[bulon] (1.57,4.45) rectangle (2.11,6.29);
+\draw[eje] (1.84,4.29)--(1.84,6.83);
+\draw[eje] (0.00,-2.48)--(0.00,8.20);
+\node[font=\bfseries\small] at (0,10.39) {Corte transversal (mirando a lo largo de la cinta)};
+\end{scope}
+\begin{scope}[xshift=15.0cm]
+\draw[perfil corte] (-1.08,-2.16) rectangle (1.08,0.00);
+\fill[white] (-0.91,-1.99) rectangle (0.91,-0.17); \draw[sg/visible] (-0.91,-1.99) rectangle (0.91,-0.17);
+\draw[perfil] (-1.08,0.00) rectangle (1.08,5.16);
+\draw[chapa corte] (1.08,-1.62) rectangle (1.25,2.43);
+\draw[chapa corte] (-1.08,-1.62) rectangle (-1.25,2.43);
+\draw[sg/oculta] (-0.09,0.00) rectangle (0.09,1.75);
+\draw[chapa vista] (-2.70,5.16) rectangle (2.70,5.50);
+\draw[chapa vista] (-2.70,5.50) rectangle (2.70,7.66);
+\draw[chapa vista] (-2.43,5.50) rectangle (2.43,5.67);
+\draw[chapa vista] (-2.02,5.50) rectangle (2.02,6.01);
+\draw[chapa vista] (-2.02,6.01) rectangle (2.02,6.18);
+\draw[hex] (-0.43,6.18) rectangle (0.43,6.64);
+\draw[eje] (0.00,4.35)--(0.00,7.12);
+\sgcota[]{-2.02,6.18}{2.02,6.18}{1.2}{150}
+\sgcota[]{-2.70,6.18}{-2.02,6.18}{1.2}{25}
+\draw[eje] (0.00,-2.48)--(0.00,8.06);
+\sgcota[]{-2.70,7.66}{2.70,7.66}{0.5501}{200}
+\sgcota[]{-2.43,5.16}{2.43,5.16}{-0.3001}{180}
+\sgcota[]{-1.08,-2.16}{1.08,-2.16}{-0.5001}{80}
+\sgcota[]{1.25,-1.62}{1.25,0.00}{-0.6001}{60}
+\sgcota[]{1.25,0.00}{1.25,2.43}{-0.6001}{90}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,8.87)--(-2.43,6.31);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,8.87) {chapa vertical (de frente)\\sin agujeros (grapa, D-87)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,4.82)--(-1.89,5.58);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,4.82) {calce 180 (delante)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,3.78)--(-0.81,3.24);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,3.78) {poste 80×80×6,35};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,1.62)--(-1.16,1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,1.62) {cubrejunta (de canto)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-4.59,-1.22)--(-0.81,-1.08);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-4.59,-1.22) {TS 80×80×6,35 (corte)};
+\node[font=\bfseries\small] at (0,10.39) {Vista lateral (desde la UPN)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\clearpage
+\section*{Opción B · apoyo deslizante (20) con grapa del tubo (en estudio, esquemático): detalle A (cabeza del apoyo, ampliada)}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\clip (-5.27,13.68) rectangle (9.18,22.41);
+\draw[perfil] (-14.45,-6.80) rectangle (14.45,0.00);
+\draw[sg/oculta] (-14.45,-6.26)--(14.45,-6.26) (-14.45,-0.54)--(14.45,-0.54);
+\draw[chapa vista] (-2.12,-5.10) rectangle (2.12,7.65);
+\draw[perfil] (-3.40,0.00) rectangle (3.40,16.23);
+\draw[sg/fina] (-2.12,-5.10) rectangle (2.12,7.65);
+\filldraw[chapa vista] (4.25,0.00)--(8.93,0.00)--(8.93,2.76)--(6.16,5.53)--(3.40,5.53)--(3.40,0.85)--cycle;
+\fill[sgSold] (4.25,0.00)--(8.93,0.00)--(8.93,0.43)--(4.25,0.43)--cycle;
+\fill[sgSold] (3.40,0.85)--(3.83,0.85)--(3.83,5.53)--(3.40,5.53)--cycle;
+\filldraw[chapa vista] (-4.25,0.00)--(-8.93,0.00)--(-8.93,2.76)--(-6.16,5.53)--(-3.40,5.53)--(-3.40,0.85)--cycle;
+\fill[sgSold] (-4.25,0.00)--(-8.93,0.00)--(-8.93,0.43)--(-4.25,0.43)--cycle;
+\fill[sgSold] (-3.40,0.85)--(-3.83,0.85)--(-3.83,5.53)--(-3.40,5.53)--cycle;
+\filldraw[soldadura] (-3.40,0.00)--(-3.91,0.00)--(-3.40,0.51)--cycle;
+\draw[chapa corte] (-4.00,16.23) rectangle (8.08,17.31);
+\draw[chapa corte inv] (-3.16,17.31) rectangle (-2.08,24.11);
+\filldraw[soldadura] (-3.16,17.31)--(-3.59,17.31)--(-3.16,17.74)--cycle;
+\filldraw[soldadura] (-2.08,17.31)--(-1.66,17.31)--(-2.08,17.74)--cycle;
+\filldraw[soldadura] (-3.40,16.23)--(-3.83,16.23)--(-3.40,15.81)--cycle;
+\filldraw[soldadura] (3.40,16.23)--(3.83,16.23)--(3.40,15.81)--cycle;
+\draw[chapa corte fina] (-0.81,17.31) rectangle (0.89,17.85);
+\filldraw[soldadura] (0.89,17.31)--(1.32,17.31)--(0.89,17.74)--cycle;
+\filldraw[soldadura] (-0.81,17.31)--(-1.23,17.31)--(-0.81,17.74)--cycle;
+\draw[sg/oculta] (-2.08,17.85)--(3.02,17.85)--(3.02,18.70)--(-1.49,18.70)--(-1.49,28.90)--(3.02,28.90)--(3.02,29.75)--(-2.08,29.75)--cycle;
+\draw[chapa corte] (3.19,17.31) rectangle (8.08,17.85);
+\filldraw[soldadura] (3.19,17.31)--(2.85,17.31)--(3.19,17.65)--cycle;
+\filldraw[soldadura] (8.08,17.31)--(8.42,17.31)--(8.08,17.65)--cycle;
+\draw[chapa corte fina] (3.19,17.85) rectangle (8.08,18.39);
+\filldraw[soldadura] (3.19,17.85)--(2.85,17.85)--(3.19,18.19)--cycle;
+\filldraw[soldadura] (8.08,17.85)--(8.42,17.85)--(8.08,18.19)--cycle;
+\draw[chapa corte] (3.19,18.39) rectangle (8.08,18.93);
+\filldraw[soldadura] (3.19,18.39)--(2.85,18.39)--(3.19,18.73)--cycle;
+\filldraw[soldadura] (8.08,18.39)--(8.42,18.39)--(8.08,18.73)--cycle;
+\draw[chapa corte inv] (1.70,18.93) rectangle (8.08,19.47);
+\draw[arandela] (4.42,19.47) rectangle (7.14,19.81);
+\draw[hex] (4.42,19.81) rectangle (7.14,20.91);
+\draw[arandela] (4.42,15.89) rectangle (7.14,16.23);
+\draw[hex] (4.42,14.53) rectangle (7.14,15.89);
+\draw[bulon] (4.93,14.02) rectangle (6.63,19.81);
+\draw[eje] (5.78,13.51)--(5.78,21.51);
+\draw[eje] (0.00,-7.82)--(0.00,25.81);
+\end{scope}
+\sgcota[]{-4.00,16.23}{8.08,16.23}{-2.6001000000000003}{142}
+\sgcota[]{-4.00,17.31}{-3.16,17.31}{2.3001}{9,8}
+\sgcota[]{-3.16,17.31}{-2.08,17.31}{2.3001}{12,7}
+\sgcota[]{-2.08,17.85}{-0.81,17.85}{1.0001}{15}
+\sgcota[]{-0.81,17.85}{0.89,17.85}{1.0001}{20}
+\sgcota[]{1.70,19.47}{3.02,19.47}{3.2001000000000004}{15,5}
+\sgcota[]{1.70,19.47}{3.19,19.47}{2.0001}{17,5}
+\sgcota[]{5.78,16.23}{8.08,16.23}{-1.0001}{27}
+\sgcota[right]{8.08,17.31}{8.08,18.93}{-0.6}{3 × 6,35}
+\sgcota[right]{8.08,18.93}{8.08,19.47}{-0.6}{6,35}
+\draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,23.69)--(-3.33,22.41);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,23.69) {chapa vertical 80×200×½″, sin agujeros};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,18.33)--(-3.30,17.45);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,18.33) {W7 · filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,15.38)--(-3.74,16.09);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,15.38) {W6 · filete 5\\(4 caras planas × 54,6)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,25.67)--(-1.79,22.61);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,25.67) {UPN 140 (cinta), en trazos};
+\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,22.02)--(7.14,20.49);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,22.02) {1 M20×70 HV 10.9 pretensado\\mismo juego que los fijos; a 27 del borde};
+\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,19.44)--(6.80,19.61);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,19.44) {grapa 6,35×75×150 del tubo (P8B)\\pasa 15,5 sobre el ala, luz 2,7};
+\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,16.29)--(7.23,17.99);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,16.29) {suplemento 3 × 6,35×57,5×150 del tubo (P9B)\\W10 · filete 5: capas entre sí y al asiento};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,16.46)--(0.04,17.58);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,16.46) {calce 20×180×6,35 · W8, W9 filete 5};
+\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,14.36)--(7.74,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,14.36) {asiento 142×200×½″ (único láser)};
+\draw[sg/fina,dashed] (-5.27,13.68) rectangle (9.18,22.41);
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+{\small \begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
+Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
+Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
+Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
+Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
+Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
+Suplemento (3) & 3 × 57,5×150×6,35 apiladas (19,05), agujero Ø22; capas soldadas entre sí y al asiento (W10) & F-24 & cara del tubo 120×120\\
+Grapa & 75×150×6,35, agujero Ø22; pasa 15,5 sobre el ala con 2,7 de luz; no se suelda & F-24 & cara del tubo 120×120 (plano 81,9)\\
+Bulón & 1 M20×70 HV 10.9 + tuerca + 2 arandelas (EN 14399-4/-6), pretensado a 0,7\,$R_{p0,2}$; apriete 46,1 & 10.9 & comercial\\\bottomrule\end{tabular}}
+\clearpage
+\section*{Soldaduras de la opción B}
+{\small \begin{tabular}{@{}lllll@{}}\toprule Soldadura & Une & Cateto [mm] & Largo & Nota\\\midrule
+W6, W7, W8, W9 & como en la opción A & 5 & & sin cambios\\
+W10 & Suplemento: capa 1 – asiento, capa 2 – capa 1, capa 3 – capa 2 & 5 & 2 lados de 150 por capa & 6 filetes de 150 por apoyo; la grapa NO se suelda\\\bottomrule\end{tabular}}
+\end{document}

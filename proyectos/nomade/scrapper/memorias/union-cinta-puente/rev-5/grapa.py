@@ -37,9 +37,11 @@ s1 = Fup*a1/(B*TG**2/6)
 add('G1', 'Grapa 6,35: flexión de la nariz por el levantamiento', 'ISO 5049-1 §5.3 · Shigley t.A-9',
     f'σ = F_up·{a1:.1f}/(150·6,35²/6) = {s1:.1f} MPa ≤ 235', s1/s_lim, 'Carga en la punta de la nariz (cota).')
 # G1b grapa en la sección del agujero (palanca: nariz en 20, bulón en 68, apoyo en 95)
-M1b = Fup*(XB - XG0); s1b = M1b/((B - 22)*TG**2/6)
+M1b = Fup*(XB - XG0); B_EF = min(B, 37 + 2*(XB - XG0)); s1b = M1b/((B_EF - 22)*TG**2/6)
+assert abs(B_EF - 133) < 1e-9
 add('G1b', 'Grapa 6,35: flexión en la sección del agujero (palanca)', 'ISO 5049-1 §5.3 · Shigley t.A-9',
-    f'M = F_up·(68 − 20) = {M1b/1e6:.3f} kN·m; σ = M/((150 − 22)·6,35²/6) = {s1b:.1f} MPa ≤ 235', s1b/s_lim, 'Sección neta descontando el agujero Ø22.')
+    f'M = F_up·(68 − 20) = {M1b/1e6:.3f} kN·m; b_ef = 37 + 2·48 = {B_EF:.0f} ≤ 150; σ = M/((133 − 22)·6,35²/6) = {s1b:.1f} MPa ≤ 235', s1b/s_lim,
+    'Sección neta descontando el agujero Ø22. Ancho efectivo: reparto a 45° desde la arandela HV (Ø37) hasta la nariz (SUPUESTO S-U23, a aceptar por el responsable); con los 150 enteros daría 0,61.')
 # G2 bulón: tracción por palanca (apoyo en el borde exterior del suplemento)
 N2 = Fup*(XE - XG0)/(XE - XB)
 add('G2', 'Bulón M20 HV 10.9 pretensado: tracción exterior (palanca)', 'ISO 5049-1 §6.3.2 · Shigley §8-7',
@@ -66,7 +68,7 @@ add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'C
 # Largo del bulón (EN 14399-4/-6 vía fasten.it: k 13, m 16, arandela 4, rosca b 33)
 grip = TG + NS*T6 + T + 2*4
 lmin = grip + 16 + 2*2.5
-geo = dict(asiento=(-47, 95), suplemento=(XS0, XE, T + T6), grapa=(XG0, XE, T), bulon_x=XB, grip=grip, l_min=lmin, l=70,
+geo = dict(asiento=(-47, 95), suplemento=(XS0, XE, NS*TG), grapa=(XG0, XE, TG), largo=B, b_ef=B_EF, bulon_x=XB, grip=grip, l_min=lmin, l=70,
            rosca_en_apriete=round(grip - (70 - 33), 2))
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
