@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\newunicodechar{½}{\ensuremath{\tfrac12}}
+\usepackage{shigley-tikz}\pagestyle{empty}
+\begin{document}
+\noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
+\begin{tikzpicture}[x=0.09cm,y=0.09cm]
+\draw[chapa corte inv] (20.00,0.00) rectangle (95.00,6.35);
+\draw[sg/fina] (57.00,0.00)--(57.00,6.35) (79.00,0.00)--(79.00,6.35);
+\draw[eje gris] (68.00,-30.00)--(68.00,36.35);
+\draw[fuerza] (22.00,-32.00)--(22.00,-1.00); \node[rotulo,anchor=north,text=sgFuerza] at (22.00,-32.00) {$F_{up}$};
+\draw[reaccion] (68.00,36.35)--(68.00,7.35); \node[rotulo,anchor=south,text=sgReac] at (68.00,36.35) {$N$ (bulón)};
+\draw[reaccion] (93.00,-32.00)--(93.00,-1.00); \node[rotulo,anchor=north,text=sgReac] at (93.00,-32.00) {$R$ (borde del suplemento)};
+\sgcota[]{20.00,6.35}{68.00,6.35}{2.4}{48}
+\sgcota[]{68.00,6.35}{95.00,6.35}{2.4}{27}
+\sgcota[]{20.00,6.35}{95.00,6.35}{4.2}{75}
+\node[rotulo,anchor=west] at (107.00,3.17) {$N = F_{up}\,\dfrac{75}{27}$,\quad $R = N - F_{up}$};
+\end{tikzpicture}
+
+\newpage
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P1B · Asiento ampliado del deslizante (opción B)}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,6.28);
+\draw[sg/visible,fill=white] (4.42,5.09) circle (0.49);
+\sgcentro{4.42,5.09}{0.71}
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,6.28}{0.55}{142}
+\sgcota[]{0.00,6.28}{4.42,6.28}{0.45}{100}
+\sgcota[]{4.42,6.28}{8.85,6.28}{0.45}{100}
+\sgcota[]{8.85,0.00}{8.85,5.09}{-0.45}{115}
+\node[rotulo,anchor=south west] at (4.95,5.48) {Ø22};
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,6.28);
+\sgcota[]{10.84,6.28}{11.40,6.28}{0.45}{12,7}
+\node[rotulo,anchor=north] at (11.12,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 142 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a 68 del eje del poste y a 27 del borde exterior.}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P9 · Grapa (opción B)}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.21,4.11);
+\draw[sg/visible,fill=white] (4.11,2.63) circle (0.60);
+\sgcentro{4.11,2.63}{0.88}
+\sgcota[]{0.00,0.00}{8.21,0.00}{-0.55}{150}
+\sgcota[]{0.00,0.00}{0.00,4.11}{0.55}{75}
+\sgcota[]{0.00,4.11}{4.11,4.11}{0.45}{75}
+\sgcota[]{4.11,4.11}{8.21,4.11}{0.45}{75}
+\sgcota[]{8.21,0.00}{8.21,2.63}{-0.45}{48}
+\node[rotulo,anchor=south west] at (4.76,3.12) {Ø22};
+\draw[chapa corte] (10.68,0.00) rectangle (11.03,4.11);
+\sgcota[]{10.68,4.11}{11.03,4.11}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.85,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 150 × 75 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 20.\\ Nariz de 17,5 sobre el ala inferior de la UPN con 2,7 de luz. Se coloca después de bajar la cinta.}
+\end{minipage}
+\par\vspace{6mm}\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P10 · Suplemento (opción B), 3 por apoyo}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.21,3.15);
+\draw[sg/visible,fill=white] (4.11,1.67) circle (0.60);
+\sgcentro{4.11,1.67}{0.88}
+\sgcota[]{0.00,0.00}{8.21,0.00}{-0.55}{150}
+\sgcota[]{0.00,0.00}{0.00,3.15}{0.55}{57,5}
+\sgcota[]{0.00,3.15}{4.11,3.15}{0.45}{75}
+\sgcota[]{4.11,3.15}{8.21,3.15}{0.45}{75}
+\sgcota[]{8.21,0.00}{8.21,1.67}{-0.45}{30,5}
+\node[rotulo,anchor=south west] at (4.76,2.16) {Ø22};
+\draw[chapa corte] (10.68,0.00) rectangle (11.03,3.15);
+\sgcota[]{10.68,3.15}{11.03,3.15}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.85,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 150 × 57.5 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 60 (3 por apoyo).\\ Tres capas soldadas entre sí y al asiento (filete 5 en los dos lados de 150); el canto interior queda a 2 de la punta del ala de la UPN.}
+\end{minipage}
+\end{document}
