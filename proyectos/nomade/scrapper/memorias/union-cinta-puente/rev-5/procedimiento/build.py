@@ -228,7 +228,7 @@ PAGE = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
 <tr><td>6,35 × 200 × 80, STEP del 10/12</td><td class="n">1</td><td class="n">1,02 (hasta 2,1)</td></tr>
 <tr><td><b>½″ × 200 × 80 (D-75, adoptada)</b></td><td class="n">÷ 4</td><td class="n"><b>{fmt(F6['U'])}</b></td></tr></table></div>
 <p class="small">El rango de 6,35 depende del ancho efectivo (S-U17) y del punto de contacto (S-U11). Con ½″ verifica en todo ese rango.</p>
-</div><div>{chart_sd()}
+</div><div><img src="fig_t21.svg" alt="ISO 5049-1 t.21, clase C: tensión de fatiga admisible contra κ, con los puntos verificados" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:6px">
 <p class="small">La gobierna la fatiga: detalle 452 (K4), clase C y F<sub>t</sub> que cambia de signo (κ negativo).</p></div></div>
 
 <h2>3 · La norma, cláusula por cláusula</h2>
