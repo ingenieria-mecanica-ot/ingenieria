@@ -21,23 +21,19 @@
 \draw[chapa corte inv] (192.80,12.70) rectangle (205.50,92.70);
 \draw[chapa corte fina] (220.50,12.70) rectangle (240.50,19.05);
 \draw[sg/oculta] (205.50,19.05)--(265.50,19.05)--(265.50,29.05)--(212.50,29.05)--(212.50,149.05)--(265.50,149.05)--(265.50,159.05)--(205.50,159.05)--cycle;
-\draw[chapa corte fina] (267.50,12.70) rectangle (325.00,19.05);
-\draw[chapa corte fina] (267.50,19.05) rectangle (325.00,25.40);
-\draw[chapa corte fina] (267.50,25.40) rectangle (325.00,31.75);
-\draw[chapa corte inv] (250.00,31.75) rectangle (325.00,38.10);
-\draw[bulon v] (288.00,-30.00) rectangle (308.00,51.10);
-\draw[hex] (282.00,38.10) rectangle (314.00,51.10); \draw[hex] (282.00,-16.00) rectangle (314.00,0.00);
-\draw[soldadura] (267.50,12.70)--(272.50,12.70)--(267.50,17.70)--cycle;
-\draw[soldadura] (325.00,12.70)--(330.00,12.70)--(325.00,17.70)--cycle;
+\draw[chapa corte] (267.50,12.70) rectangle (322.00,31.75);
+\draw[chapa corte inv] (250.00,31.75) rectangle (322.00,44.45);
+\draw[bulon v] (286.00,-30.00) rectangle (306.00,57.45);
+\draw[hex] (280.00,44.45) rectangle (312.00,57.45); \draw[hex] (280.00,-16.00) rectangle (312.00,0.00);
 \node[font=\small\bfseries,anchor=south] at (255.00,175.00) {PROPUESTA: grapa abulonada};
-\draw[sg/fina] (290.00,34.10)--(380.00,78.10); \node[rotulo,anchor=west] at (380.00,78.10) {grapa 6,35 del tubo 120 (150 a lo largo)};
-\draw[sg/fina] (315.00,22.70)--(380.00,27.70); \node[rotulo,anchor=west] at (380.00,27.70) {suplemento 3 × 6,35 del tubo, soldado};
-\draw[sg/fina] (308.00,-8.00)--(380.00,-20.00); \node[rotulo,anchor=west] at (380.00,-20.00) {M20 HV 10.9 pretensado, mismo juego que los fijos};
+\draw[sg/fina] (290.00,40.45)--(380.00,84.45); \node[rotulo,anchor=west] at (380.00,84.45) {grapa ½″ láser (80 a lo largo)};
+\draw[sg/fina] (315.00,22.70)--(380.00,27.70); \node[rotulo,anchor=west] at (380.00,27.70) {suplemento ¾″ láser, sin soldar};
+\draw[sg/fina] (306.00,-8.00)--(380.00,-20.00); \node[rotulo,anchor=west] at (380.00,-20.00) {M20 HV 10.9 pretensado, mismo juego que los fijos};
 \draw[fuerza] (235.00,30.05)--(235.00,49.05); \node[rotulo,anchor=north,text=sgFuerza] at (235.00,30.05) {};
 \node[rotulo,anchor=south,text=sgFuerza] at (235.00,50.05) {$F_{up}$};
 \draw[fuerza] (220.00,24.05)--(265.00,24.05); \node[rotulo,anchor=east,text=sgFuerza] at (220.00,24.05) {$F_t$ (retroceso)};
-\sgcota[]{183.00,0.00}{325.00,0.00}{-2.6}{142}
-\sgcota[]{298.00,38.10}{325.00,38.10}{1.1}{27}
-\sgcota[]{250.00,38.10}{267.50,38.10}{1.1}{17,5}
+\sgcota[]{183.00,0.00}{322.00,0.00}{-2.6}{139}
+\sgcota[]{296.00,44.45}{322.00,44.45}{1.1}{26}
+\sgcota[]{250.00,44.45}{267.50,44.45}{1.1}{17,5}
 \end{tikzpicture}
 \end{document}
