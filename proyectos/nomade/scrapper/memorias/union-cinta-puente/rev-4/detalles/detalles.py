@@ -66,7 +66,7 @@ def corte(T, detalle=False):
         o.append(f'\\node[rotulo pieza] at {pt(xw+34,yb+u["h"]-28)} {{UPN 140}};')
         o.append(f'\\node[rotulo,text=black!60] at {pt(xw+34,yb+u["h"]-42)} {{(cinta)}};')
     # bulón horizontal a SUBE sobre el ala de la UPN
-    yB = yb + SUBE; ar = 6.35 if T['arandela'] else 4
+    yB = yb + SUBE; ar = 8 if T['arandela'] else 4
     L0 = xo - ar
     o.append(rect(L0, yB - (25 if T['arandela'] else 18), xo, yB + (25 if T['arandela'] else 18), 'arandela'))
     o.append(rect(L0 - 13, yB - 15, L0, yB + 15, 'hex'))
@@ -101,13 +101,11 @@ def corte(T, detalle=False):
     o.append(cota((-40, 0), (40, 0), -0.0001 - 3.0, '80'))
     o.append(cota((xo, ya), (xo, ya + 80), 0.0001 + 1.0, '80'))
     o.append(cota((-40, 0), (-40, HP), 0.0001 + 2.4, f'{HP:.1f}'.replace('.', ',')))
-    o.append(cota((-105, 0), (-40, 0), 0.0001 + 0.45, '65'))
-    o.append(cota((-40, 0), (-40, 65), 0.0001 + 0.5, '65'))
     o.append(f'\\draw[sg/fina,dashed] {pt((xa0+xa1)/2 - 8, ya + 25)} circle ({f(72*S)});')
     o.append(f'\\node[rotulo,font=\\bfseries\\small] at {pt(-95, ya + 95)} {{A}};')
     # rótulos: piezas a la izquierda, soldaduras a la derecha; flechas sin cruzar texto
     L, R = -150, 120
-    o.append(lbl((-88, 10), (L, 130), 'cartela G10 65×65×6,35 (×2)\\\\despunte 10, chaflán 32,5'))
+    o.append(lbl((-60, 40), (L, 130), 'cartela G10 (×2), ver pieza P6\\\\65×65×6,35, despunte 10, chaflán 32,5'))
     o.append(lbl((-10, -40), (L, -115), 'cubrejunta 50×150×6,35 (×2)\\\\60 sobre el TS, 90 sobre el poste'))
     o.append(lbl((-43, 2), (L, -14), 'W1 · filete 6 (perímetro)'))
     o.append(lbl((20, 88), (R, 125), 'W4/W5 · filete 5\\\\(contorno de la cubrejunta)'))
@@ -176,7 +174,7 @@ CALCE = (-9.5, 10.5)                              # STEP 10/12: z de −10,5 a +
 DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
-            bulon_txt='1 M20 4.6 sin pretensar (D-82)\\\\arandela-placa 6,35 sobre la colisa')
+            bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela-placa 80×40×6,35 sobre la colisa')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
@@ -190,8 +188,8 @@ Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tub
 Asiento & 94×200×12,7 (½″), centrado en el poste (D-75) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 1 colisa 22×50 centrada a 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Arandela-placa & 80×40×6,35 sobre la colisa (S-027, D-82) & F-24 & tubo 120×120×6,35\\
-Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comercial\\\bottomrule\end{tabular}""",
+Arandela-placa & 80×40×6,35 sobre la colisa (D-82) & F-24 & tubo 120×120\\
+Bulón & 1 M20 10.9 + tuerca + arandela, sin pretensar & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\

@@ -37,8 +37,8 @@ def f_apoyo():
     yb = YA + TP                                                                               # UPN, a trazos
     o.append(f'\\draw[sg/oculta] {P(XI,yb)}--{P(XI+UPN_B,yb)}--{P(XI+UPN_B,yb+UPN_F)}--{P(XI+UPN_W,yb+UPN_F)}--{P(XI+UPN_W,yb+UPN_H-UPN_F)}'
              f'--{P(XI+UPN_B,yb+UPN_H-UPN_F)}--{P(XI+UPN_B,yb+UPN_H)}--{P(XI,yb+UPN_H)}--cycle;')
-    o.append(f'\\draw[bulon] {P(XO-8,YB-10)} rectangle {P(XI+UPN_W+3,YB+10)}; \\draw[hex] {P(XO-21,YB-15)} rectangle {P(XO-8,YB+15)};')
-    o.append(f'\\draw[hex] {P(XI+UPN_W+3,YB-15)} rectangle {P(XI+UPN_W+15,YB+15)}; \\draw[arandela] {P(XO-6.35,YB-17)} rectangle {P(XO,YB+17)};')
+    o.append(f'\\draw[bulon] {P(XO-6.35,YB-10)} rectangle {P(XI+UPN_W+3,YB+10)}; \\draw[hex] {P(XO-19.35,YB-15)} rectangle {P(XO-6.35,YB+15)};')
+    o.append(f'\\draw[hex] {P(XI+UPN_W+3,YB-15)} rectangle {P(XI+UPN_W+15,YB+15)}; \\draw[arandela] {P(XO-6.35,YB-20)} rectangle {P(XO,YB+20)};')
     o.append(f'\\draw[eje gris] {P(XO-28,YB)}--{P(XI+UPN_W+20,YB)};')
     # cargas de la cinta
     o.append(flecha((4, yb + UPN_F + 68), (4, yb + UPN_F + 1), '$F_v$', 'south'))
@@ -76,7 +76,7 @@ def f_chapa():
             o.append(f'\\node[rotulo,anchor=west,text=sgFuerza] at {P(X(58),70)} {{$p=\\dfrac{{F_t}}{{L\\,(80-6{{,}}35)}}$}};')
             o.append(cota((X(T + 45), 0), (X(T + 45), 43.2), -2.6, '$e_c=43{,}2$'))
             o.append(flecha((X(-50), -14), (X(-2), -14), '$V=F_t$', 'east', 'reaccion fina'))
-            o.append(f'\\draw[momento,draw=sgReac] {P(X(-14),30)} arc[start angle=120,end angle=230,radius=16];'
+            o.append(f'\\draw[momento,draw=sgReac] {P(X(-14)-2.28,3.88)} arc[start angle=230,end angle=120,radius=16];'
                      f'\\node[rotulo,anchor=east,text=sgReac] at {P(X(-24),18)} {{$M=F_t\\,e_c$}};')
             o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(T/2),95)} {{Empuje (contacto)}};')
         else:
@@ -84,7 +84,7 @@ def f_chapa():
             o.append(f'\\draw[fuerza] {P(X(T+1),YB-YA)}--{P(X(T+50),YB-YA)}; \\node[rotulo,anchor=west,text=sgFuerza] at {P(X(T+52),YB-YA)} {{$F_t$ (bulón)}};')
             o.append(cota((X(-13), YB - YA), (X(-13), 0), -0.9, '$h_b=50$'))
             o.append(flecha((X(T + 50), -14), (X(T + 2), -14), '$V=F_t$', 'west', 'reaccion fina'))
-            o.append(f'\\draw[momento,draw=sgReac] {P(X(T+14),30)} arc[start angle=60,end angle=-50,radius=16];'
+            o.append(f'\\draw[momento,draw=sgReac] {P(X(T+14)+2.28,3.88)} arc[start angle=-50,end angle=60,radius=16];'
                      f'\\node[rotulo,anchor=west,text=sgReac] at {P(X(T+30),18)} {{$M=F_t\\,h_b$}};')
             o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(T/2),95)} {{Retroceso (bulón)}};')
         o.append(cota((X(0), 80), (X(T), 80), 0.5, '12,7'))
@@ -101,8 +101,8 @@ def f_asiento():
     o.append(f'\\draw[chapa corte fina] {P(-9.5,T)} rectangle {P(10.5,T+TP)};')
     o.append(f'\\draw[eje gris] {P(-30.85,T-6)}--{P(-30.85,T+48)};')
     o.append(flecha((0.5, T + TP + 42), (0.5, T + TP + 1), '$F_v$ (sobre el calce, 180 de largo)', 'south'))
-    for x in (-36.8, 36.8):
-        o.append(flecha((x, -62), (x, -24), '$R$', 'north', 'reaccion'))
+    for x, n in ((-36.8, 'a'), (36.8, 'b')):
+        o.append(flecha((x, -62), (x, -24), f'$R_{n}$', 'north', 'reaccion'))
     o.append(cota((-36.8, -62), (0.5, -62), 0.9, '$a=37{,}3$'))
     o.append(cota((0.5, -62), (36.8, -62), 0.9, '$b=36{,}3$'))
     o.append(cota((-36.8, -62), (36.8, -62), 2.1, '$L_s=73{,}65$ (entre ejes de paredes)'))
@@ -122,13 +122,14 @@ def f_w6():
     o.append(f'\\draw[eje] {P(-54,0)}--{P(54,0)} {P(0,-54)}--{P(0,54)};')
     o.append(f'\\node[rotulo,anchor=west] at {P(55,0)} {{$z$}}; \\node[rotulo,anchor=south west] at {P(1,54)} {{$y$}};')
     # tensión lineal por M_z: diagrama sobre el lado derecho
-    o.append(f'\\draw[sg/fina] {P(75,-46)}--{P(75,46)}; \\fill[sgFuerza!20] {P(75,-46)}--{P(75,46)}--{P(100,46)}--cycle; \\draw[sgFuerza] {P(75,-46)}--{P(100,46)}--{P(75,46)};')
-    o.append(f'\\node[rotulo,anchor=west,text=sgFuerza] at {P(102,46)} {{$\\sigma_{{w,\\max}}$}};')
-    o.append(f'\\node[rotulo,anchor=north,text=sgFuerza,align=center] at {P(87,-50)} {{$\\sigma_w$ lineal\\\\por $M_y$, $M_z$}};')
+    o.append(f'\\draw[sg/fina] {P(85,-46)}--{P(85,46)}; \\fill[sgFuerza!20] {P(85,0)}--{P(85,46)}--{P(105,46)}--cycle; \\fill[sgReac!20] {P(85,0)}--{P(85,-46)}--{P(65,-46)}--cycle;'
+             f'\\draw[sgFuerza] {P(65,-46)}--{P(105,46)}--{P(85,46)}; \\draw[sgReac] {P(65,-46)}--{P(85,-46)};')
+    o.append(f'\\node[rotulo,anchor=west,text=sgFuerza] at {P(107,46)} {{$+\\sigma_{{w}}$ (tracción)}}; \\node[rotulo,anchor=east,text=sgReac] at {P(63,-46)} {{$-\\sigma_{{w}}$}};')
+    o.append(f'\\node[rotulo,anchor=north,text=sgFuerza,align=center] at {P(85,-56)} {{$\\sigma_w$ lineal por $M_y$, $M_z$\\\\(más $N$ uniforme)}};')
     o.append(cota((-40, 40), (40, 40), 1.7, '80'))
     o.append(cota((-40, -40), (-40, 40), 1.7, '80'))
-    o.append(ref((40 + w/2, -20), (95, -75), 'filete W6 de 6 en todo el perímetro (D-69)', 'west'))
-    o.append(f'\\sgsaliente[sgReac]{{-20,-20}} \\node[rotulo,anchor=north east,text=sgReac] at {P(-22,-23)} {{$N$}};')
+    o.append(ref((40 + w/2, 30), (60, 70), 'filete W6 de 6 en todo el perímetro (D-69)', 'west'))
+    o.append(f'\\sgsaliente[sgReac]{{0,0}} \\node[rotulo,anchor=north east,text=sgReac] at {P(-3,-3)} {{$N$}};')
     return fig('\n'.join(o), 0.06)
 
 # ------------------------------------------------------------------ 5. bulones del fijo (chapa vertical de frente)
