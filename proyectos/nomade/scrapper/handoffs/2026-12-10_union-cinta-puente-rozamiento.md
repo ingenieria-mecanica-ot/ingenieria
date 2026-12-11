@@ -20,3 +20,8 @@ Rama `claude/project-thread-faq8ap`. Responsable: Federico Allegri.
 
 ## Para retomar
 Leer `ESTADO.md` (entrada cinta–puente), `DECISIONES.md` D-75 a D-78, `supuestos.csv` S-U*, memoria `memorias/union-cinta-puente/rev-5/`.
+
+## Actualización 11 dic
+- Fede corrió RUEDA DER – CENTRO IZQUIERDO con el modelo generado (09:33). Controlado: BLC 41 con 20 + 20 cargas, iguales a las generadas. Incorporado a `datos-risa/V19_Roz/` (7 posiciones).
+- Con las 7: S10 0,88 y S15 0,85 (M308, LC 115, RUEDA DER – CENTRO IZQUIERDO), S5 0,28, fatiga 0,68, deslizante 0,25. Todo verifica. Memoria, artefacto y registro al día.
+- El punto 1 de "Qué falta" queda hecho. Sigue abierto desde el punto 2 (S-U21 a confirmar por Fede).

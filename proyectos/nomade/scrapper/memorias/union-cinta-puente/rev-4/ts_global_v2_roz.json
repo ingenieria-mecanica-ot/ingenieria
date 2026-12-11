@@ -244,10 +244,10 @@
   "grupo": "1_Transversal Puente C80",
   "x_pie": 195.0,
   "L": 1500.0,
-  "smax": 32.3,
+  "smax": 36.59,
   "smin": -1.62,
   "tau": 0.38,
-  "run_smax": "CENTRADO_35",
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
   "run_smin": "DERECHA_35",
   "run_tau": "CENTRADO_35"
  },
@@ -256,11 +256,11 @@
   "grupo": "1_Transversal Puente C80",
   "x_pie": 195.0,
   "L": 1500.0,
-  "smax": 34.09,
-  "smin": -6.38,
+  "smax": 38.74,
+  "smin": -6.84,
   "tau": 5.44,
-  "run_smax": "CENTRADO_35",
-  "run_smin": "IZQUIERDA_35",
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
   "run_tau": "IZQUIERDA-CENTRO_35"
  },
  "M296|I": {
@@ -270,10 +270,10 @@
   "L": 1500.0,
   "smax": 47.54,
   "smin": -3.22,
-  "tau": 1.41,
+  "tau": 1.81,
   "run_smax": "CENTRADO_35",
   "run_smin": "CENTRADO_35",
-  "run_tau": "CENTRADO_35"
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M296|I-III": {
   "barra": "M33",
@@ -282,10 +282,10 @@
   "L": 1500.0,
   "smax": 51.0,
   "smin": -13.05,
-  "tau": 6.23,
+  "tau": 6.75,
   "run_smax": "CENTRADO_35",
   "run_smin": "CENTRADO_35",
-  "run_tau": "CENTRADO_35"
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M298|I": {
   "barra": "M27",
@@ -340,10 +340,10 @@
   "grupo": "1_Transversal Puente C80",
   "x_pie": 1305.0,
   "L": 1500.0,
-  "smax": 32.3,
+  "smax": 36.59,
   "smin": -1.62,
   "tau": 0.38,
-  "run_smax": "CENTRADO_35",
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
   "run_smin": "DERECHA_35",
   "run_tau": "CENTRADO_35"
  },
@@ -352,11 +352,11 @@
   "grupo": "1_Transversal Puente C80",
   "x_pie": 1305.0,
   "L": 1500.0,
-  "smax": 34.09,
-  "smin": -6.38,
+  "smax": 38.74,
+  "smin": -6.84,
   "tau": 5.44,
-  "run_smax": "CENTRADO_35",
-  "run_smin": "IZQUIERDA_35",
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
   "run_tau": "IZQUIERDA-CENTRO_35"
  },
  "M304|I": {
@@ -366,10 +366,10 @@
   "L": 1500.0,
   "smax": 47.54,
   "smin": -3.22,
-  "tau": 1.41,
+  "tau": 1.81,
   "run_smax": "CENTRADO_35",
   "run_smin": "CENTRADO_35",
-  "run_tau": "CENTRADO_35"
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M304|I-III": {
   "barra": "M33",
@@ -378,10 +378,10 @@
   "L": 1500.0,
   "smax": 51.0,
   "smin": -13.05,
-  "tau": 6.23,
+  "tau": 6.75,
   "run_smax": "CENTRADO_35",
   "run_smin": "CENTRADO_35",
-  "run_tau": "CENTRADO_35"
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M306|I": {
   "barra": "M42",
@@ -460,24 +460,24 @@
   "grupo": "1_Columas C80",
   "x_pie": 1305.0,
   "L": 1500.0,
-  "smax": 23.14,
-  "smin": -5.41,
-  "tau": 0.45,
-  "run_smax": "IZQUIERDA-CENTRO_35",
-  "run_smin": "IZQUIERDA-CENTRO_35",
-  "run_tau": "RUEDA IZQ - CENTRO DERECHO_35"
+  "smax": 34.52,
+  "smin": -11.29,
+  "tau": 0.57,
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M647|I-III": {
   "barra": "M632",
   "grupo": "1_Columas C80",
   "x_pie": 1305.0,
   "L": 1500.0,
-  "smax": 26.16,
-  "smin": -9.03,
-  "tau": 4.44,
-  "run_smax": "CENTRADO_35",
-  "run_smin": "IZQUIERDA-CENTRO_35",
-  "run_tau": "IZQUIERDA-CENTRO_35"
+  "smax": 36.99,
+  "smin": -15.96,
+  "tau": 6.98,
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M648|I": {
   "barra": "M18",
@@ -508,23 +508,23 @@
   "grupo": "1_Columas C80",
   "x_pie": 195.0,
   "L": 1500.0,
-  "smax": 23.14,
-  "smin": -5.41,
-  "tau": 0.45,
-  "run_smax": "IZQUIERDA-CENTRO_35",
-  "run_smin": "IZQUIERDA-CENTRO_35",
-  "run_tau": "RUEDA IZQ - CENTRO DERECHO_35"
+  "smax": 34.52,
+  "smin": -11.29,
+  "tau": 0.57,
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  },
  "M649|I-III": {
   "barra": "M632",
   "grupo": "1_Columas C80",
   "x_pie": 195.0,
   "L": 1500.0,
-  "smax": 26.16,
-  "smin": -9.03,
-  "tau": 4.44,
-  "run_smax": "CENTRADO_35",
-  "run_smin": "IZQUIERDA-CENTRO_35",
-  "run_tau": "IZQUIERDA-CENTRO_35"
+  "smax": 36.99,
+  "smin": -15.96,
+  "tau": 6.98,
+  "run_smax": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_smin": "RUEDA DER - CENTRO IZQUIERDO_35",
+  "run_tau": "RUEDA DER - CENTRO IZQUIERDO_35"
  }
 }

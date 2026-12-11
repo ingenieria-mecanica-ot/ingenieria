@@ -149,7 +149,7 @@ body = r"""
 % =====================================================================
 \section{Cargas}
 % =====================================================================
-Corridas finales (D-67): RISA V19\_V2, 7 posiciones del carro con contrapeso 35~kN, y V19\_Roz, con el rozamiento cinta–puente de la ISO 5049-1 §3.2.5 ($\mu=0{,}25$, caso II; BLC 41 con $F=0{,}25\,(N+|F_t|)$ en cada poste deslizante, sumado con $+1{,}33$ en las 36 combinaciones de caso II, LC 18–53, y con $-1{,}33$ en sus copias, LC 97–132). En cada poste, $N$ y $|F_t|$ son los máximos de servicio de esa posición en LC 94–96 (pueden venir de combinaciones distintas) y $F$ se aplica igual en todas las combinaciones del caso II: es una cota de la fuerza de rozamiento, no la de cada combinación (SUPUESTO S-U21, a confirmar por el responsable). El caso se cargó en RISA en 6 de las 7 posiciones (corridas del 10/12, 19:12–19:27; modelos generados con \texttt{generar\_r3d\_roz.py} y abiertos, controlados y resueltos en RISA por el responsable). \textbf{Falta RUEDA DER – CENTRO IZQUIERDO}: su corrida de prueba del mediodía tenía 19 de las 20 cargas y la regla anterior $F=0{,}25\,N$; dio los mismos máximos (S10 0,875 contra 0,876; S15 0,840 contra 0,842), pero no reemplaza a la corrida definitiva (pendiente). Los esfuerzos se toman tal como los reporta RISA (normas §6.8), sin modelos propios: \textbf{poste, filetes, cubrejuntas y pared del TS} con los esfuerzos de barra de cada poste (bloque 8, estaciones 1–2 en la base y 4–5 en el asiento) y de la TS (bloque 9); \textbf{asiento, chapa vertical y bulones} con la fuerza que la punta del poste ejerce sobre la cinta.
+Corridas finales (D-67): RISA V19\_V2, 7 posiciones del carro con contrapeso 35~kN, y V19\_Roz, con el rozamiento cinta–puente de la ISO 5049-1 §3.2.5 ($\mu=0{,}25$, caso II; BLC 41 con $F=0{,}25\,(N+|F_t|)$ en cada poste deslizante, sumado con $+1{,}33$ en las 36 combinaciones de caso II, LC 18–53, y con $-1{,}33$ en sus copias, LC 97–132). En cada poste, $N$ y $|F_t|$ son los máximos de servicio de esa posición en LC 94–96 (pueden venir de combinaciones distintas) y $F$ se aplica igual en todas las combinaciones del caso II: es una cota de la fuerza de rozamiento, no la de cada combinación (SUPUESTO S-U21, a confirmar por el responsable). El caso se cargó en RISA en las 7 posiciones (6 corridas del 10/12, 19:12–19:27, y RUEDA DER – CENTRO IZQUIERDO del 11/12, 09:33; modelos generados con \texttt{generar\_r3d\_roz.py} y abiertos, controlados y resueltos en RISA por el responsable). Con las 7, la combinación que gobierna el fijo es M308, LC 115, RUEDA DER – CENTRO IZQUIERDO. Los esfuerzos se toman tal como los reporta RISA (normas §6.8), sin modelos propios: \textbf{poste, filetes, cubrejuntas y pared del TS} con los esfuerzos de barra de cada poste (bloque 8, estaciones 1–2 en la base y 4–5 en el asiento) y de la TS (bloque 9); \textbf{asiento, chapa vertical y bulones} con la fuerza que la punta del poste ejerce sobre la cinta.
 
 \textbf{Factores.} RISA ya trae el $\nu$ de la ISO 5049-1 (1,5 / 1,33 / 1,2 en los casos I / II / III). La ISO 5049-1 §5.3 define la tensión admisible como $\sigma_a=R_{p0,2}/\nu$; esta memoria compara el esfuerzo $\times\nu$ con $R_{p0,2}$ sin dividir, que es la misma desigualdad (D-65). Cada verificación usa \textbf{una sola combinación} (corrida, poste, LC) y se informa cuál; nunca se combinan máximos de combinaciones distintas. Fatiga: cargas del caso I sin $\nu$ (§7.1), es decir $\div1{,}5$.
 
@@ -285,7 +285,7 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          titulo_corto='Unión cinta–puente', rev='5', fecha='10 de diciembre de 2026',
          norma_base='ISO 5049-1:1994 (rige)',
          normas_compl='CIRSOC 301-2018, code check de RISA y Shigley 9.ª ed. (control)',
-         origen_cargas='RISA V19\\_V2 (7 corridas, 35 kN) y V19\\_Roz (rozamiento, 6 de 7 posiciones)',
+         origen_cargas='RISA V19\\_V2 (7 corridas, 35 kN) y V19\\_Roz (rozamiento, 7 posiciones)',
          origen_geometria='STEP UCP – Fijo y UCP – Movil, 10/12 20:59',
          scripts='\\texttt{calc.py}, \\texttt{figuras.py} y \\texttt{build.py} (carpeta \\texttt{rev-5})',
          objeto=('Verificar la unión entre la cinta (UPN 140) y el puente (TS 80×80×6,35) en los 22 apoyos con la geometría final de los STEP del 10/12, '
@@ -320,7 +320,7 @@ B['INTERPRETACIONES'] = ['\\item Factores: esfuerzo $\\times\\nu$ contra $R_{p0,
                          '\\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14), retroceso por el bulón (S-U16) y ancho efectivo 200 (S-U17). — Definidos por el responsable (D-77, 10/12).',
                          '\\item Valor de comparación del §6.1: se usa $\\sqrt{\\sigma^2+2\\tau^2}\\le\\sigma_w$ en lugar de $\\sqrt{\\bar\\sigma^2+2\\tau^2}\\le\\sigma_a$ con $\\bar\\sigma=\\sigma\\,\\sigma_a/\\sigma_w$ (del lado seguro). — Criterio de esta memoria.',
                          '\\item Material con los datos de IRAM-IAS U 500-503 t.1 (F-24); las tablas de la ISO por grado se entran con la columna Fe 360 (mismo $R_{p0,2}=235$); el $R_m$ mínimo de F-24 (340) es menor que el de Fe 360 (360). — D-78 (Fede, 10/12).',
-                         '\\item Rozamiento corrido en RISA en 6 de las 7 posiciones (V19\\_Roz); falta RUEDA DER – CENTRO IZQUIERDO (modelo ya generado). — Pendiente declarado.',
+                         '\\item Rozamiento corrido en RISA en las 7 posiciones (V19\\_Roz), con la fuerza por poste de S-U21. — D-70.',
                          '\\item S6: $k_p$ con la tensión de la barra M42 en la misma corrida y LC que $F_c$ (bloque 9). — Resuelto (2.ª revisión).']
 B['TABLA_DATOS'] = [fila('Acero (F-24)', '$R_{p0,2}=235$, $R_m\\ge340\\MPa$', 'IRAM-IAS U 500-503:2012 t.1'),
                     fila('Electrodo E70', '$S_{ut}=482$, $S_y=393\\MPa$; $F_{EXX}=480$', 'Shigley t.9-3; S-U09 cerrado'),
@@ -334,7 +334,7 @@ def _fr(c_):
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
 B['TABLA_RESUMEN'] = [r.replace('\\cumple', '\\cumple{} (D-76)') if r.startswith('{\\footnotesize S13b}') else r for r in B['TABLA_RESUMEN']]
-B['PENDIENTES'] = ['\\item Correr en RISA \\texttt{Roz\\_generados/Scrapper\\_V19\\_Integrado\\_RUEDA DER - CENTRO IZQUIERDO\\_Roz.r3d} y exportar su reporte (la 7.ª posición con rozamiento).',                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
+B['PENDIENTES'] = ['\\item Confirmar S-U21 (fuerza de rozamiento por poste: cota con los máximos de servicio de cada posición).',                                      '\\item Bordes de las chapas con agujeros: confirmar corte térmico (t.J.3.4).',
                    '\\item Holgura arandela–radio de la UPN (S-U15): medir en el CAD.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
@@ -342,7 +342,7 @@ B['PENDIENTES'] = ['\\item Correr en RISA \\texttt{Roz\\_generados/Scrapper\\_V1
 B['SCRIPTS'] = ['\\item \\texttt{\\_genera\\_calc.py} y \\texttt{\\_shigley\\_block.py}: arman \\texttt{calc.py} de la Rev.~5 desde la Rev.~4 (cambios trazables).',
                 '\\item \\texttt{calc.py}: todas las verificaciones (\\texttt{checks\\_v5.json}; con \\texttt{DATOS=V19\\_Roz}, \\texttt{checks\\_v5\\_roz.json}).',
                 '\\item \\texttt{\\_relevar\\_t21.py}: control del relevamiento de la t.21. \\texttt{figuras.py}: figuras. \\texttt{build.py}: esta memoria.']
-B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19\\_Roz 6/7; STEP 10/12)'),
+B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19\\_Roz; STEP 10/12)'),
                   fila('Cláusulas leídas en la sesión', 'Hecho, 10/12 (ISO 5049-1, Shigley 9.ª ed., IRAM-IAS U 500-503)'),
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho'),
                   fila('Revisión independiente', '10/12: incorporada salvo lo que define el responsable (F6, §6.2.2, S-U11, S-U17, decisiones)'), fila('Registro de supuestos', 'Hecho')]
