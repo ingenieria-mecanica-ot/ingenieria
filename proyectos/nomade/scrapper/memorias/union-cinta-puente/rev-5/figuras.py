@@ -42,7 +42,7 @@ def fig_t21():
         ax.plot(f['k'], abs(f['hi']), mk, mfc='none', mec=col, mew=1.5, ms=7, label=f'{lab}: σ = {dec(abs(f["hi"]))}, σD = {dec(sd)}')
         ax.plot([f['k'], f['k']], [abs(f['hi']), sd], color=col, lw=0.8, ls=':')
     gj = H / 'grapa.json'
-    if gj.exists():                               # opción B adoptada (D-85): chapa vertical del deslizante, solo empuje (κ = 0)
+    if gj.exists():                               # opción B adoptada (D-87): chapa vertical del deslizante, solo empuje (κ = 0)
         g8 = [c for c in json.loads(gj.read_text(encoding='utf-8'))['checks'] if c['id'] == 'G8'][0]
         sm = g8['U']*float(np.interp(0.0, k, CV['C_t_K4']))
         ax.plot(0.0, sm, '*', mfc='none', mec='#1b7a3e', mew=1.4, ms=10, label=f'G8 chapa vertical, desl. opción B: σ = {dec(sm)}, σD = {dec(sm/g8["U"])}')
