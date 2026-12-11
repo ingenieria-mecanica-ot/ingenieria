@@ -24,7 +24,7 @@ def lbl(p, q, txt):
 
 TS, HP = 80.0, 190.95           # TS 80×80×6,35; poste desde la cara superior del TS hasta la cara inferior del asiento
 TP = 6.35
-UPN = dict(h=140, b=60, tw=7, tf=10)
+UPN = dict(h=140, b=60, tw=7, tf=10, t1=7.6, pend=0.08)   # IRAM-IAS U 500-509-2: tf a mitad del ala, t1 en la punta, pendiente 8 %
 X_ALMA = -24.5                  # cara interior de la chapa vertical = alma de la UPN (STEP: z = 24,5)
 SUBE = 43.65                    # bulón: 50 sobre el asiento = 43,65 sobre el ala de la UPN (STEP 10/12; S-U15)
 
@@ -60,8 +60,9 @@ def corte(T, detalle=False):
     o.append(fil((c0, ya), -1, 1, 5))
     yb = ya + TP                                                     # base de la UPN
     xw = xi; u = UPN
-    o.append(f'\\draw[sg/oculta] {pt(xw,yb)}--{pt(xw+u["b"],yb)}--{pt(xw+u["b"],yb+u["tf"])}--{pt(xw+u["tw"],yb+u["tf"])}--'
-             f'{pt(xw+u["tw"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"]-u["tf"])}--{pt(xw+u["b"],yb+u["h"])}--{pt(xw,yb+u["h"])}--cycle;')
+    tr = u['t1'] + u['pend']*(u['b'] - u['tw'])                     # espesor del ala junto al alma (cara interior con pendiente 8 %)
+    o.append(f'\\draw[sg/oculta] {pt(xw,yb)}--{pt(xw+u["b"],yb)}--{pt(xw+u["b"],yb+u["t1"])}--{pt(xw+u["tw"],yb+tr)}--'
+             f'{pt(xw+u["tw"],yb+u["h"]-tr)}--{pt(xw+u["b"],yb+u["h"]-u["t1"])}--{pt(xw+u["b"],yb+u["h"])}--{pt(xw,yb+u["h"])}--cycle;')
     if not detalle:
         o.append(f'\\node[rotulo pieza] at {pt(xw+34,yb+u["h"]-28)} {{UPN 140}};')
         o.append(f'\\node[rotulo,text=black!60] at {pt(xw+34,yb+u["h"]-42)} {{(cinta)}};')
@@ -78,7 +79,10 @@ def corte(T, detalle=False):
         if detalle:
             o.append(cota((xg0, yt), (xs0, yt), 0.0001 + 0.9, '17,5'))
             o.append(cota((xb, yt), (xe, yt), 0.0001 + 0.9, f'{xe-xb:g}'))
-            o.append(cota((xw + u['b'], yb + u['tf']), (xs0, yb + u['tf']), 0.0001 + 0.5, '2'))
+            o.append(cota((xw + u['b'], yb + 2), (xs0, yb + 2), 0.0001 + 0.0, '2'))
+            e_n = u['t1'] + u['pend']*(xw + u['b'] - xg0)            # espesor del ala bajo la arista interior de la nariz
+            o.append(cota((xg0, yb + e_n), (xg0, ya + ts), 0.0001 + 1.6, f'{ya + ts - yb - e_n:.1f}'.replace('.', ','), 'left'))
+            o.append(lbl((xg0 - 4, yb + e_n - 0.3), (-75, yb + 40), 'ala con pendiente 8\\,\\% (IRAM-IAS U 500-509-2):\\\\luz real 3,9 bajo la arista de la nariz'))
             o.append(cota((xe, ya), (xe, ya + ts), -0.0001 - 0.7, '19,05', 'right'))
             o.append(cota((xe, ya + ts), (xe, yt), -0.0001 - 0.7, '12,7', 'right'))
             o.append(cota((0, HP - 34), (xb, HP - 34), -0.0001 - 0.4, f'{xb:g}'))
@@ -88,8 +92,8 @@ def corte(T, detalle=False):
             o.append(lbl((-44, HP - wp/3), (L, HP - 10), f'W6 · filete {wp}' + T['w6_txt']))
             o.append(lbl((xi + 3.5, yb + 56), (L, yb + 98), 'UPN 140 (cinta), en trazos'))
             o.append(lbl((c0 + 10, ya + TP/2), (L, ya - 6), 'calce 20×180×6,35'))
-            o.append(lbl((xg0 + 25, yt - 3), (R, yt + 30), 'grapa ½″ (P9), sin soldar'))
-            o.append(lbl((xs0 + 6, ya + 10), (R, ya + 12), 'suplemento ¾″ (P10), sin soldar'))
+            o.append(lbl((xg0 + 25, yt - 3), (R, yt + 30), 'grapa ½″ (P9)'))
+            o.append(lbl((xs0 + 6, ya + 10), (R, ya + 12), 'suplemento ¾″ (P10), soldado a la grapa (W10)'))
             o.append(lbl((xb + 16, yt + 12), (R, yt + 48), 'M20×75 HV 10.9 pretensado\\\\arandelas EN 14399-6'))
             o.append(lbl((xa1 - 4, HP + t/2), (R, HP - 8), T['asiento_txt']))
             return '\n'.join(x for x in o if x)
@@ -146,7 +150,7 @@ def corte(T, detalle=False):
 def detalle(T):
     """Detalle A: la cabeza del apoyo ampliada (asiento, chapa vertical, calce, UPN, bulón y filetes W6–W9)."""
     global S
-    s0 = S; S = 0.085
+    s0 = S; S = 0.075 if T.get('grapa') else 0.085
     t = T['t']; ya = HP + t
     x0, x1, y0, y1 = -62, (T['grapa']['xe'] + 6 if T.get('grapa') else 45), HP - 30, ya + TP + 65
     body = corte(T, detalle=True)
@@ -172,10 +176,14 @@ def lateral(T):
     o.append(rect(-90, ya, 90, ya + TP, 'chapa vista'))              # calce (delante de la chapa)
     yB = ya + TP + SUBE
     if T.get('grapa'):
-        o.append(rect(-40, ya, 40, ya + 19.05, 'chapa vista')); o.append(rect(-40, ya + 19.05, 40, ya + 31.75, 'chapa vista'))
+        o.append(rect(-35, ya, 35, ya + 19.05, 'chapa vista')); o.append(rect(-40, ya + 19.05, 40, ya + 31.75, 'chapa vista'))
+        for sg in (1, -1):                                           # W10: filetes laterales 5 grapa–suplemento (de canto)
+            o.append(f'\\filldraw[soldadura] {pt(35*sg, ya+19.05)}--{pt(40*sg, ya+19.05)}--{pt(35*sg, ya+14.05)}--cycle;')
         o.append(rect(-16, ya + 31.75 + 4, 16, ya + 31.75 + 17, 'hex')); o.append(rect(-18.5, ya + 31.75, 18.5, ya + 35.75, 'arandela'))
         o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+95)};')
         o.append(cota((-40, ya + 31.75), (40, ya + 31.75), 0.0001 + 0.9, '80'))
+        o.append(cota((-35, ya), (35, ya), 0.0001 + 0.0, '70'))
+        o.append(lbl((-37, ya + 17), (-170, ya + 5), 'W10 · filete 5 (×2), grapa–suplemento'))
         o.append(cota((-100, ya + 80), (100, ya + 80), 0.0001 + 0.55, '200'))
         o.append(cota((-40, -TS), (40, -TS), -0.0001 - 0.5, '80'))
         o.append(lbl((-60, ya + 60), (-170, ya + 125), 'chapa vertical lisa (detrás)'))
@@ -249,8 +257,8 @@ Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 
 Asiento (P1B) & 140×200×12,7 (½″), de $-47$ a $+93$ del eje del poste; 1 agujero Ø22 a 66 del eje y 27 del borde & F-24 & chapa láser\\
 Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
 Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala con 2,7 de luz & F-24 & chapa láser\\
-Suplemento (P10) & 55,5×80×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{sin soldar} & F-24 & chapa láser\\
+Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala (luz 2,7 con $t_f$ = 10; 3,9 real por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
+Suplemento (P10) & 55,5×70×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{soldado a la grapa} (W10: 2 filetes 5 × 53) & F-24 & chapa láser\\
 Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
@@ -340,7 +348,7 @@ DOC = r"""\documentclass[10pt]{article}
 \medskip\noindent{\small Notas: 1) todo lo que esté en contacto o a $\le$ 2~mm se suelda, salvo las placas abulonadas (regla de taller). 2) Fijos: caras de contacto del par abulonado sin pintura ni óxido ($\mu = 0{,}30$, ISO 5049-1 t.12). 3) Deslizantes: bulón sin pretensar con arandela-placa; el apriete lo define el responsable. 4) La UPN es de la cinta (tercero): se dibuja en trazos. 5) Filete N = cateto N~mm (garganta $a = 0{,}707\,N$).}
 \end{document}
 """
-DOC_B = DOC.split('\\begin{document}')[0] + '\\begin{document}\n' + r"""\noindent{\small\textbf{OPCIÓN B (en estudio): deslizante con grapa abulonada.} Mismo poste, cartelas, cubrejuntas, calce, chapa vertical (lisa) y soldaduras W1–W9 que el deslizante de hoy. Sin soldaduras nuevas: grapa y suplemento se aprietan con el bulón pretensado. Cotas en mm desde bordes de pieza o desde el eje del poste. Memoria: rev-5 (grapa.py).}
+DOC_B = DOC.split('\\begin{document}')[0] + '\\begin{document}\n' + r"""\noindent{\small\textbf{OPCIÓN B (adoptada, D-85): deslizante con grapa abulonada.} Mismo poste, cartelas, cubrejuntas, calce, chapa vertical (lisa) y soldaduras W1–W9 que el deslizante de hoy. Única soldadura nueva: W10, 2 filetes 5 que hacen de grapa y suplemento una sola pieza (no giran entre sí); el conjunto se aprieta con el bulón pretensado. Cotas en mm desde bordes de pieza o desde el eje del poste. Memoria: rev-5 (grapa.py).}
 """ + pagina(DESL_B, 'DESL_B') + r"""\end{document}
 """
 if __name__ == '__main__':

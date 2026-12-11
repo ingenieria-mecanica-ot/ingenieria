@@ -111,3 +111,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Cinta–puente: todos los apoyos fijos pretensados (1 bulón en los móviles) | Si no desliza: larguero de la cinta 3,29 (V19_V2_Fijo); si desliza: unión pretensada deslizando con carga alternada, fuera de ISO §6.3 y CIRSOC 305 C 4.3 (11/12) |
 | Cinta–puente: bulón pretensado con buje / bulón calibrado (escariado) | Mecanizado y tolerancias finas de terceros, costo (Fede 11/12) |
 | Cinta–puente: grapa con suplemento de 3 chapas de 6,35 soldadas | Soldaduras de placas finas; reemplazado por suplemento ¾″ sin soldar (11/12) |
+| Cinta–puente: grapa y suplemento sueltos (sin soldar) | Con un solo bulón pueden girar uno respecto del otro y la nariz salirse del ala; se sueldan con W10 (Fede 11/12) |
