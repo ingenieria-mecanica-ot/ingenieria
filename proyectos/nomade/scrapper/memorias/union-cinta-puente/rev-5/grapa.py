@@ -178,7 +178,7 @@ pz = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(pz)
 PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=200, A=W_AS, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            agujeros=[(100, 47 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a ' + f'{XB:g} del eje del poste y a {XE - XB:g} del borde exterior.'),
       dict(cod='P9', nombre='Grapa (opción B)', L=B, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-           agujeros=[(B/2, XB - XG0, 22)], nota='Nariz de 17,5 sobre el ala inferior de la UPN: luz 2,7 con tf = 10, 3,9 real en la arista interior por la pendiente 8 \\% del ala. Se suelda al suplemento P10 y el conjunto se coloca después de bajar la cinta.'),
+           agujeros=[(B/2, XB - XG0, 22)], nota='Nariz de 17,5 sobre el ala inferior de la UPN: luz 2,7 con tf = 10, 3,9 real en la arista interior por la pendiente 8 \\% del ala. Se suelda al suplemento P10; el conjunto se coloca después de bajar la cinta, deslizándolo en horizontal desde adentro de la cinta (por arriba lo tapa el ala superior de la UPN).'),
       dict(cod='P10', nombre='Suplemento (opción B)', L=BS, A=XE - XS0, t=19.05, mat='F-24, chapa ¾″', origen='chapa láser', cant='20',
            agujeros=[(BS/2, XB - XS0, 22)], nota='Soldado a la grapa P9 con 2 filetes 5 en los cantos largos (de 40 a 93, centrado a lo ancho de la grapa); el bulón HV aprieta el conjunto contra el asiento; cara inferior sin pintura ($\\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.')]
 DOCB = (r"""\documentclass[10pt]{article}
