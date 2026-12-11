@@ -142,7 +142,7 @@ function caja(sg,x0,x1,y0,y1,z0,z1,mat,lst){[1,-1].forEach(s=>{const g=new THREE
  m.position.set(s*(XP-(x0+x1)/2),Y0+(y0+y1)/2,(z0+z1)/2);m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));scene.add(m);piezas[lst].push(m);});}
 function cil(x0,x1,y,z,r,lst){[1,-1].forEach(s=>{const g=new THREE.CylinderGeometry(r,r,x1-x0,24);const m=new THREE.Mesh(g,mB);m.rotation.z=Math.PI/2;
  m.position.set(s*(XP-(x0+x1)/2),Y0+y,z);scene.add(m);piezas[lst].push(m);});}
-function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(65,0);sh.lineTo(0,65);sh.lineTo(0,0);
+function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(10,0);sh.lineTo(65,0);sh.lineTo(65,32.5);sh.lineTo(32.5,65);sh.lineTo(0,65);sh.lineTo(0,10);sh.lineTo(10,0);/* G10 del STEP: despunte 10, chaflán 32,5 */
  const g=new THREE.ExtrudeGeometry(sh,{depth:TP,bevelEnabled:false});const m=new THREE.Mesh(g,mN);
  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x5a2a14})));
  const xd=sx*40; m.scale.set(-s*sx,1,1); m.position.set(s*(XP-xd),Y0,-TP/2); scene.add(m); piezas.comun.push(m);});}
