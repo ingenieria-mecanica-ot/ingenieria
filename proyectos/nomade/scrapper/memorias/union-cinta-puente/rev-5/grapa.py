@@ -83,6 +83,8 @@ L_B = 75
 masa = 7.85e-6*(45*200*T + (XE - XG0)*B*TG + (XE - XS0)*B*TS)      # kg agregados por apoyo frente a A (sin la arandela-placa)
 geo = dict(asiento=(-47, XE), ancho_asiento=W_AS, largo=B, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            rosca_en_apriete=round(grip - (L_B - 33), 2), kg_extra_apoyo=round(masa - 7.85e-6*80*40*6.35, 2))
+import re as _re
+for _c in C: _c['eq'] = _re.sub(r'(?<=\d)\.(?=\d)', ',', _c['eq'])   # coma decimal (normas §2.5)
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']} {c['U']:.2f}  {c['titulo']}")

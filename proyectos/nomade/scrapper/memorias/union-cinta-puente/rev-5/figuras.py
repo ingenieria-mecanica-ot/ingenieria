@@ -34,17 +34,22 @@ def fig_t21():
     ax.plot(k, CV['C_c_K4'], color=RO, lw=1.4, ls='--', label='K4 · compresión')
     ax.axhline(160, color=GR, ls=':', lw=0.9); ax.text(-0.98, 163, 'tope Fe 360 = 160', color=GR, fontsize=7.5)
     ax.axvline(0, color=GR, ls=':', lw=0.9)
-    pts = [('F6bC', 'o', NA, 'F6 chapa vertical, deslizante'), ('F5bC', 's', VE, 'F5 filete chapa–asiento, desl.'),
+    pts = [('F6bC', 'o', NA, 'F6 chapa vertical, desl. opción A'), ('F5bC', 's', VE, 'F5 filete chapa–asiento, desl. A'),
            ('F10bC', '^', AZ, 'F10 asiento, desl.'), ('F6A', 'D', '#8e44ad', 'F6 chapa vertical, fijo')]
     for i, mk, col, lab in pts:
         f = FAT[i]; det = 'K3' if i.startswith('F10') else 'K4'
         sd = float(np.interp(f['k'], k, CV[f'C_t_{det}']))
         ax.plot(f['k'], abs(f['hi']), mk, mfc='none', mec=col, mew=1.5, ms=7, label=f'{lab}: σ = {dec(abs(f["hi"]))}, σD = {dec(sd)}')
         ax.plot([f['k'], f['k']], [abs(f['hi']), sd], color=col, lw=0.8, ls=':')
+    gj = H / 'grapa.json'
+    if gj.exists():                               # opción B adoptada (D-85): chapa vertical del deslizante, solo empuje (κ = 0)
+        g8 = [c for c in json.loads(gj.read_text(encoding='utf-8'))['checks'] if c['id'] == 'G8'][0]
+        sm = g8['U']*float(np.interp(0.0, k, CV['C_t_K4']))
+        ax.plot(0.0, sm, '*', mfc='none', mec='#1b7a3e', mew=1.4, ms=10, label=f'G8 chapa vertical, desl. opción B: σ = {dec(sm)}, σD = {dec(sm/g8["U"])}')
     ax.set_xlim(-1, 1); ax.set_ylim(0, 175)
     ax.set_xlabel('κ = σmín / σmáx'); ax.set_ylabel('σD admisible y σmáx de servicio (MPa)')
     ax.set_title('ISO 5049-1 t.21 (clase C): σD y los puntos verificados'); grilla(ax)
-    ax.legend(loc='upper left', frameon=True, ncol=1)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.13), frameon=True, ncol=2, fontsize=7)
     fig.savefig(OUT / 'fig_t21.pdf'); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. control del relevamiento
@@ -77,10 +82,10 @@ def fig_sens():
     ax.plot(Ls, [U(L, hb=45) for L in Ls], color=NA, lw=1.8, ls='--', label='6,35, bulón a 45')
     ax.plot(Ls, [U(L, t=12.7) for L in Ls], color=AZ, lw=1.8, ls='-.', label='½″, bulón a 50')
     ax.axhline(1, color=GR, ls=':', lw=1); ax.text(122, 1.03, 'uso = 1', color=GR, fontsize=7.5)
-    ax.axvline(200, color=GR, ls=':', lw=0.9); ax.text(202, 2.3, 'STEP 10/12', color=GR, fontsize=7.5)
+    ax.axvline(200, color=GR, ls=':', lw=0.9); ax.text(202, 0.5, 'STEP 10/12', color=GR, fontsize=7.5)
     ax.plot(200, U(200), 'o', mfc='none', mec=RO, ms=7); ax.plot(200, U(200, t=12.7), 'o', mfc='none', mec=AZ, ms=7)
     ax.set_xlabel('Largo de la chapa vertical L (mm)'); ax.set_ylabel('Uso a fatiga F6 (ISO)')
-    ax.set_ylim(0, 2.6); ax.set_title('Chapa vertical del deslizante: sensibilidad de la fatiga'); grilla(ax)
+    ax.set_ylim(0, 2.6); ax.set_title('Chapa vertical del deslizante, opción A: sensibilidad de la fatiga'); grilla(ax)
     ax.legend(loc='upper right')
     fig.savefig(OUT / 'fig_sens.pdf'); plt.close(fig)
 
@@ -119,4 +124,7 @@ if __name__ == '__main__':
     fig_t21(); fig_relev(); fig_sens(); fig_dce()
     import sys
     fig_usos(sys.argv[1].split(',') if len(sys.argv) > 1 else sorted(K, key=lambda i: -K[i]['U'])[:14])
+    import subprocess
+    for n in ('fig_t21', 'fig_relev', 'fig_sens', 'fig_dce', 'fig_usos'):   # SVG para el artefacto, igual que fig_dce
+        subprocess.run(['pdftocairo', '-svg', OUT / f'{n}.pdf', OUT / f'{n}.svg'], check=True)
     print('OK', sorted(p.name for p in OUT.iterdir()))
