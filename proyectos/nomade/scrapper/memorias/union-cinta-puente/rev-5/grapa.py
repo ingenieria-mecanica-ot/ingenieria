@@ -6,7 +6,7 @@ del poste; z a lo largo de la cinta):
   asiento ½″ ampliado 142×200 (x = −47 … +95).
   UPN 140: alma de −24,5 a −17,5; ala inferior de −24,5 a +35,5, apoyada en el calce (6,35) sobre el asiento.
   suplemento ¾″ (19,05) de una pieza, x = 37,5 … 95, 80 a lo largo; grapa ½″ x = 20 … 95, 80 a lo largo; pasa 15,5 sobre el ala
-  con 2,7 de luz. Las tres piezas son láser y la grapa y el suplemento NO se sueldan: los aprieta el bulón.
+  con luz real 3,9 sobre la cara inclinada (8 %) del ala (2,7 si el ala fuera recta de 10). Las tres piezas son láser y la grapa y el suplemento NO se sueldan: los aprieta el bulón.
   bulón: 1 M20 HV 10.9 pretensado en x = 68 (27 al borde exterior), vertical: grapa + suplemento + asiento.
 Cargas: RISA V19_V2 y V19_Roz, interfaz cinta–poste de los 20 deslizantes, CADA verificación con la combinación que la gobierna
 (levantamiento y retroceso de la MISMA corrida, poste y LC).
@@ -48,6 +48,12 @@ Ta = lambda cs: (F_p - Na(cs))*MU*1/NU_T[cs]           # ISO §6.3.1–6.3.2, co
 RO, RI = 37/2, 22/2                                    # arandela HV Ø37 (S-U26) y agujero Ø22
 RM = 2/3*(RO**3 - RI**3)/(RO**2 - RI**2)               # radio medio de rozamiento, anillo con presión uniforme
 EZ = B/2
+# UPN 140, IRAM-IAS U 500-509-2 (tabla leída 11/12): b 60, t_f 10 a b/2, cara interior del ala con pendiente 8 %, t1 = 7,6 en la punta, r2 = 5
+PEND, TF, T1, R2, X_ESP = 0.08, 10.0, 7.60, 5.0, -24.5   # X_ESP: espalda del alma (x de la cara exterior)
+def t_ala(x): return TF + PEND*((X_ESP + 30.0) - x)       # espesor del ala a la abscisa x
+Y_ALA = T + T6                                            # cara inferior (plana) del ala, sobre el calce
+LUZ = (T + TS) - (Y_ALA + t_ala(XG0))                     # luz real nariz de la grapa – cara inclinada del ala
+H9 = T1 - R2                                              # altura plana de contacto de la punta contra el canto (sin el redondeo r2)
 C = []
 def add(i, tit, ref, eq, U, nota='', w=None):
     C.append(dict(id=i, titulo=tit, ref=ref, eq=eq, U=round(U, 4), nota=nota, comb=(f'{w[1]}, LC {w[2]}, {w[0]} (caso {w[3]})' if w else '')))
@@ -73,22 +79,22 @@ add('G2', 'Bulón M20 HV 10.9 pretensado: tracción adicional (palanca)', 'ISO 5
 def u3(c):
     ft, up, cs = c[5], c[4], c[3]
     Fzl = MU_C*(ft + up)                                      # roce de la cinta que corre contra el canto y la nariz
-    V = m.hypot(ft, Fzl)/nu[cs]
+    V = m.hypot(ft + PEND*up, Fzl)/nu[cs]                     # la nariz apoya en la cara inclinada 8 %: empuja la grapa hacia la punta
     Tq = (ft*EZ + MU_C*(ft*(XB - XS0) + up*(XB - XG0)))/nu[cs]
     return V/Ta(cs) + Tq/(Ta(cs)*RM), V, Tq
 w3 = max(COMB, key=lambda c: u3(c)[0]); U3, V3, Tq3 = u3(w3)
 add('G3', 'Suplemento ¾″ sin soldar: retroceso, roce a lo largo y giro (rozamiento)', 'ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13 · mecánica: anillo de presión uniforme',
-    f'V = √(F_t² + (0,25·(F_t + F_up))²)/ν = {fx(V3/1e3, 2)} kN; T = [F_t·{EZ:g} + 0,25·(F_t·{XB-XS0:g} + F_up·{XB-XG0:g})]/ν = {fx(Tq3/1e3, 3)} kN·m; '
+    f'V = √((F_t + 0,08·F_up)² + (0,25·(F_t + F_up))²)/ν = {fx(V3/1e3, 2)} kN; T = [F_t·{EZ:g} + 0,25·(F_t·{XB-XS0:g} + F_up·{XB-XG0:g})]/ν = {fx(Tq3/1e3, 3)} kN·m; '
     f'T_a = (F − N_a)·μ/ν_T = {fx(Ta(w3[3])/1e3)} kN; r_m = {fx(RM)}; V/T_a + T/(T_a·r_m) = {fx(U3, 3)}', U3,
-    'Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12). Cotas: F_t en un extremo del largo (con el ala recta entra centrada), rozamiento contado solo bajo la arandela, roce de la cinta μ 0,25 (D-70) contra el canto y la nariz.', w3)
+    'Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12). Cotas: F_t en un extremo del largo (con el ala recta entra centrada), rozamiento contado solo bajo la arandela, componente 0,08·F_up de la cara inclinada del ala (pendiente 8 %, IRAM-IAS U 500-509-2) sumada al retroceso, roce de la cinta μ 0,25 (D-70) contra el canto y la nariz.', w3)
 # G9 contacto de la punta del ala contra el canto del suplemento
-s9 = Ft/(10*B)
+s9 = Ft/(H9*B)
 add('G9', 'Contacto punta del ala de la UPN – canto del suplemento', 'ISO 5049-1 §5.3',
-    f'σ = F_t/(10·{B:g}) = {fx(s9)} MPa ≤ 235', s9/s_lim, 'Ala de 10 (nominal) contra el canto de 19,05.', wT)
+    f'σ = F_t/({fx(H9)}·{B:g}) = {fx(s9)} MPa ≤ 235', s9/s_lim, 'Punta del ala: t1 = 7,6 (IRAM-IAS U 500-509-2) menos el redondeo r2 = 5: quedan 2,6 de cara plana contra el canto de 19,05 (cota).', wT)
 # G11 ala inferior de la UPN: voladizo desde el alma hasta la nariz de la grapa (material de la cinta: S-U27)
-a11 = XG0 - (-17.5); s11 = Fup*a11/(B*10**2/6)
+a11 = XG0 - (-17.5); t11 = t_ala(-17.5); s11 = Fup*a11/(B*t11**2/6)
 add('G11', 'Ala inferior de la UPN 140 (cinta): flexión local por la nariz', 'ISO 5049-1 §5.3',
-    f'σ = F_up·{fx(a11)}/({B:g}·10²/6) = {fx(s11)} MPa ≤ 235', s11/s_lim, 'Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 80 (el ala es continua: reparte más). Material de la UPN de la cinta: SUPUESTO S-U27.', wU)
+    f'σ = F_up·{fx(a11)}/({B:g}·{fx(t11)}²/6) = {fx(s11)} MPa ≤ 235', s11/s_lim, 'Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 80 (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: SUPUESTO S-U27.', wU)
 # G4 asiento ampliado: voladizo desde la cara del poste hasta el bulón
 M4 = N2*(XB - 40.0); s4 = M4/(200*T**2/6)
 add('G4', f'Asiento ½″ ampliado ({W_AS:g}): voladizo cara del poste – bulón', 'ISO 5049-1 §5.3',
@@ -112,7 +118,7 @@ add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'C
 lmin = grip + 16 + 2*2.5
 L_B = 75
 masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*B*TG + (XE - XS0)*B*TS)
-geo = dict(asiento=(-47, XE), ancho_asiento=W_AS, largo=B, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
+geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-47, XE), ancho_asiento=W_AS, largo=B, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            phi=PHI, rosca_en_apriete=round(grip - (L_B - 33), 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB)), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:

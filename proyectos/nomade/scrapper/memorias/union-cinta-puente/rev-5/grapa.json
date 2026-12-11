@@ -31,27 +31,27 @@
    "id": "G3",
    "titulo": "Suplemento ¾″ sin soldar: retroceso, roce a lo largo y giro (rozamiento)",
    "ref": "ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13 · mecánica: anillo de presión uniforme",
-   "eq": "V = √(F_t² + (0,25·(F_t + F_up))²)/ν = 2,32 kN; T = [F_t·40 + 0,25·(F_t·30.5 + F_up·48)]/ν = 107,103 kN·m; T_a = (F − N_a)·μ/ν_T = 23,5 kN; r_m = 15,1; V/T_a + T/(T_a·r_m) = 0,401",
+   "eq": "V = √((F_t + 0,08·F_up)² + (0,25·(F_t + F_up))²)/ν = 2,32 kN; T = [F_t·40 + 0,25·(F_t·30.5 + F_up·48)]/ν = 107,103 kN·m; T_a = (F − N_a)·μ/ν_T = 23,5 kN; r_m = 15,1; V/T_a + T/(T_a·r_m) = 0,401",
    "U": 0.401,
-   "nota": "Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12). Cotas: F_t en un extremo del largo (con el ala recta entra centrada), rozamiento contado solo bajo la arandela, roce de la cinta μ 0,25 (D-70) contra el canto y la nariz.",
+   "nota": "Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12). Cotas: F_t en un extremo del largo (con el ala recta entra centrada), rozamiento contado solo bajo la arandela, componente 0,08·F_up de la cara inclinada del ala (pendiente 8 %, IRAM-IAS U 500-509-2) sumada al retroceso, roce de la cinta μ 0,25 (D-70) contra el canto y la nariz.",
    "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)"
   },
   {
    "id": "G9",
    "titulo": "Contacto punta del ala de la UPN – canto del suplemento",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "σ = F_t/(10·80) = 3,7 MPa ≤ 235",
-   "U": 0.0159,
-   "nota": "Ala de 10 (nominal) contra el canto de 19,05.",
+   "eq": "σ = F_t/(2,6·80) = 14,4 MPa ≤ 235",
+   "U": 0.0612,
+   "nota": "Punta del ala: t1 = 7,6 (IRAM-IAS U 500-509-2) menos el redondeo r2 = 5: quedan 2,6 de cara plana contra el canto de 19,05 (cota).",
    "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)"
   },
   {
    "id": "G11",
    "titulo": "Ala inferior de la UPN 140 (cinta): flexión local por la nariz",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "σ = F_up·37,5/(80·10²/6) = 71,9 MPa ≤ 235",
-   "U": 0.3059,
-   "nota": "Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 80 (el ala es continua: reparte más). Material de la UPN de la cinta: SUPUESTO S-U27.",
+   "eq": "σ = F_up·37,5/(80·11,8²/6) = 51,3 MPa ≤ 235",
+   "U": 0.2182,
+   "nota": "Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 80 (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: SUPUESTO S-U27.",
    "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
   },
   {
@@ -92,6 +92,9 @@
   }
  ],
  "geo": {
+  "luz_real": 3.860000000000003,
+  "t_ala_nariz": 8.84,
+  "t_ala_punta": 7.6,
   "asiento": [
    -47,
    95.0
