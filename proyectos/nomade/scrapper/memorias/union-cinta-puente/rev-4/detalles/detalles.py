@@ -236,13 +236,13 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela redonda Ø84×6,35 sobre la colisa (D-85)')
-DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ soldada al suplemento ¾″ (D-87, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-47, 95), w_in=5, w_out=5, w_poste=5,
+DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ soldada al suplemento ¾″ (D-87, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-50, 95), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, grapa=True, w6_txt='\\\\(4 caras planas × 54,6)',
-            asiento_txt='asiento 142×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
+            asiento_txt='asiento 145×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
             bulon_txt='1 M20×75 HV 10.9 pretensado\\\\mismo juego que los fijos; a 27 del borde')
-FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
+FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
-            asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
+            asiento_txt='asiento 100×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
@@ -259,8 +259,8 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
-Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
+Asiento & 145×200×12,7 (½″): 50 hacia la chapa y 95 hacia la punta del ala (STEP UCP Móvil final); 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Suplemento & 57,5×80×19,05 (¾″), una pieza, agujero Ø22 a 27 del canto exterior; soldado a la grapa (W10); cara inferior sin pintura ($\mu$ = 0,30) & F-24 & chapa láser ¾″\\
 Grapa & 75×64×12,7 (½″), agujero Ø22 a 27 del canto exterior y 32 de los laterales; pasa 15,5 sobre el ala con 3,9 de luz (ala al 8 \%); soldada al suplemento (W10) & F-24 & chapa láser ½″\\
@@ -269,8 +269,8 @@ Bulón & 1 M20×75 HV 10.9 + tuerca + 2 arandelas (EN 14399-4/-6), pretensado a 
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
-Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
+Asiento & 100×200×12,7 (½″), centrado en el poste (STEP UCP Fijo final) & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule

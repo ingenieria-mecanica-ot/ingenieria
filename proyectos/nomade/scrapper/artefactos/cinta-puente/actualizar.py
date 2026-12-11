@@ -114,8 +114,8 @@ viewer = re.sub(r'<p class="small" style="margin-top:6px">Sección del puente.*?
                 '<p class="small" style="margin-top:6px">Sección del puente en un poste, con las dos líneas de la cinta. Puente: STEP 10.03. '
                 'Cinta: STEP FLB Rev. L, subida 27 mm para que la UPN apoye a 210 sobre el TS como en el diseño final (D-73). '
                 'Piezas de la unión armadas con las medidas de los STEP UCP del 10/12 (20:59) y D-75/D-76: poste 80×80×6,35 de 190,95, '
-                'asiento 94×200×½″, chapa vertical 80×200×½″, calce 20×180×6,35, cartelas G10 de 65×65 con despunte 10 y chaflán 32,5 y cubrejuntas 50×150 de 6,35, '
-                'arandela redonda Ø84×6,35 (deslizante). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
+                'asiento ½″ de 100×200 en los fijos y 145×200 en los deslizantes (STEP UCP Fijo y Móvil finales, 11/12), chapa vertical 80×200×½″, calce 20×180×6,35, grapa ½″ 75×64 soldada al suplemento ¾″ 57,5×80 y M20×75 HV (opción B, D-87),  cartelas G10 de 65×65 con despunte 10 y chaflán 32,5 y cubrejuntas 50×150 de 6,35, '
+                'arandela redonda Ø84×6,35 (opción A, descartada). Agujeros, colisa y filetes no se dibujan: ver los planos.</p>', viewer, count=1, flags=re.S)
 
 # ------------------------------------------------------------------ malla: sin las piezas viejas; cinta subida 27 mm
 mesh = json.loads(t[i_mesh + len('<script>const U6MESH='):t.index('</script>', i_mesh)].strip().rstrip(';'))
@@ -148,8 +148,8 @@ function cartela(sx){[1,-1].forEach(s=>{const sh=new THREE.Shape();sh.moveTo(10,
  const xd=sx*40; m.scale.set(-s*sx,1,1); m.position.set(s*(XP-xd),Y0,-TP/2); scene.add(m); piezas.comun.push(m);});}
 // poste 80×80×6,35 (4 paredes)
 caja(1,-40,40,0,HP,-40,-40+TP,mN,'comun');caja(1,-40,40,0,HP,40-TP,40,mN,'comun');caja(1,-40,-40+TP,0,HP,-40+TP,40-TP,mN,'comun');caja(1,40-TP,40,0,HP,-40+TP,40-TP,mN,'comun');
-caja(1,-47,47,HP,YA,-100,100,mN,'a94');                        // asiento 94×200×½″ (opción A y fijos)
-caja(1,-47,95,HP,YA,-100,100,mN,'grapa');                      // opción B: asiento 142
+caja(1,-50,50,HP,YA,-100,100,mN,'a94');                        // asiento 100×200×½″ (fijos, STEP final)
+caja(1,-50,95,HP,YA,-100,100,mN,'grapa');                      // opción B: asiento 145 (STEP final)
 caja(1,37.5,95,YA,YA+19.05,-40,40,mN,'grapa');                 // suplemento ¾″ (80), soldado a la grapa
 caja(1,20,95,YA+19.05,YA+31.75,-32,32,mN,'grapa');             // grapa ½″ (64)
 const mW=new THREE.MeshLambertMaterial({color:0x3a3a3a});           // W10: filetes 8 grapa–suplemento, laterales, de 37,5 a 95
@@ -167,11 +167,11 @@ cartela(1);cartela(-1);                                          // cartelas 65�
 cil(XI-T-6.35,XI-T,YB,0,42,'desl',mN);  // arandela redonda Ø84×6,35 (D-85)
 cil(XI-T-6.35-13,XI+7+18,YB,0,10,'desl');caja(1,XI-T-6.35-13,XI-T-6.35,YB-15,YB+15,-15,15,mB,'desl');caja(1,XI+7,XI+7+18,YB-15,YB+15,-15,15,mB,'desl');
 [-60,60].forEach(z=>{cil(XI-T-13,XI+7+18,YB,z,10,'fijo');caja(1,XI-T-13,XI-T,YB-15,YB+15,z-15,z+15,mB,'fijo');caja(1,XI+7,XI+7+18,YB-15,YB+15,z-15,z+15,mB,'fijo');});
-const INFO={grapa:'<b>Deslizante, opción B</b> (adoptada, D-87). Sin bulón por el alma: grapa ½″ (75×64) soldada al suplemento ¾″ (57,5×80) con 2 filetes de 8 sobre el asiento ampliado a 142, apretados por 1 M20×75 HV 10.9 pretensado. Levantamiento a la nariz de la grapa, retroceso al canto del suplemento; la cinta corre libre. Ver la pestaña B.',desl:'<b>Apoyo deslizante, opción A (DESCARTADA, ver la pestaña A)</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela redonda Ø84×6,35 (D-76, D-82, D-85). Uso máximo '+'__UD__'+'.',
+const INFO={grapa:'<b>Deslizante, opción B</b> (adoptada, D-87). Sin bulón por el alma: grapa ½″ (75×64) soldada al suplemento ¾″ (57,5×80) con 2 filetes de 8 sobre el asiento ampliado a 145, apretados por 1 M20×75 HV 10.9 pretensado. Levantamiento a la nariz de la grapa, retroceso al canto del suplemento; la cinta corre libre. Ver la pestaña B.',desl:'<b>Apoyo deslizante, opción A (DESCARTADA, ver la pestaña A)</b> (20 de 22). Asiento 94×200 y chapa vertical 80×200 de ½″ (D-75), calce 20×180×6,35 con doble filete, poste de 190,95. La cinta apoya el ala en el calce y puede correrse a lo largo del puente. Peso → calce y asiento; empuje transversal → contacto del alma contra la chapa vertical; retroceso y levantamiento → 1 M20×60 4.6 sin pretensar en colisa 22×50 a 50 del asiento, con arandela redonda Ø84×6,35 (D-76, D-82, D-85). Uso máximo '+'__UD__'+'.',
  fijo:'<b>Apoyo fijo</b> (2, extremo H sobre la testera: M306 y M308). Las mismas chapas de ½″ y 2 M20 10.9 pretensados a ±60 en agujeros Ø22: frenan el rozamiento de toda la línea (BLC 41 de RISA). Filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo '+'__UF__'+'.'};
 const lbls=[];function lab(t,p,pos,sm){const d=document.createElement('div');d.className='lb'+(sm?' s':'');d.textContent=t;host.appendChild(d);lbls.push({d,p:new THREE.Vector3(...p),pos});}
 lab('poste 80×80 (190,95)',[XP,Y0+100,0]);lab('asiento ½″',[XP+60,Y0+YA,110]);lab('chapa vertical ½″',[XP-XI+T,Y0+YA+70,110]);lab('calce',[XP,Y0+YA+3,-100]);
-lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');lab('grapa ½″ + suplemento ¾″, M20 HV pretensado',[XP-66,Y0+YA+50,60],'grapa');lab('asiento 142',[XP-90,Y0+YA,110],'grapa');
+lab('cartela G10',[XP+90,Y0+15,0]);lab('cubrejunta 50×150',[XP,Y0-30,52]);lab('M20 sin pretensar (colisa)',[XP-XI+T+20,Y0+YB,0],'desl');lab('2 M20 pretensados',[XP-XI+T+20,Y0+YB,60],'fijo');lab('grapa ½″ + suplemento ¾″, M20 HV pretensado',[XP-66,Y0+YA+50,60],'grapa');lab('asiento 145',[XP-90,Y0+YA,110],'grapa');
 lab('UPN 140 de la cinta',[525,-10+27,-260],null,1);lab('TS 80×80',[300,-325,40],null,1);lab('HEB 120 (riel)',[750,-270,-200],null,1);lab('unión de la otra línea',[-560,-120,0],null,1);
 let POS='desl';function setPos(o){POS=o;piezas.desl.forEach(m=>m.visible=o==='desl');piezas.fijo.forEach(m=>m.visible=o==='fijo');piezas.a94.forEach(m=>m.visible=o!=='grapa');piezas.grapa.forEach(m=>m.visible=o==='grapa');
  document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===o));lbls.forEach(l=>{if(l.pos)l.hide=(l.pos!==o)});const i=document.getElementById('info');if(i)i.innerHTML=INFO[o];}
@@ -323,13 +323,14 @@ GRAPA = f"""
 """
 FIJOP = f"""
 <h2>Apoyo fijo (2: M306/M308, extremo H)</h2>
-<div class="box" style="border-left:4px solid var(--accent)">Sin cambios: asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35, 2 M20×60 HV 10.9 pretensados a ±60 en agujeros Ø22, filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo {pill(uF['U'])} ({uF['id']}).</div>
+<div class="box" style="border-left:4px solid var(--accent)">Asiento 100×200 (STEP UCP Fijo final, 11/12; el cálculo usa 94, del lado seguro: menos sección en L) y chapa vertical 80×200 de ½″, calce 20×180×6,35, 2 M20×60 HV 10.9 pretensados a ±60 en agujeros Ø22, filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo {pill(uF['U'])} ({uF['id']}).</div>
 {img('detalle-3.svg', 'Fijo · corte transversal y vista lateral.')}
 {img('detalle-4.svg', 'Fijo · detalle A de la cabeza del apoyo.')}
 {img('detalle-5.svg', 'Tabla de soldaduras (fijo y partes comunes).')}
 <h3>Planos de pieza (comunes y del fijo)</h3>
-{img('pieza-1.svg', 'Piezas P1–P5 (P2 con colisa es de la opción A, descartada).')}
-{img('pieza-2.svg', 'Piezas P6 y P7.')}
+{img('pieza-1.svg', 'P1 asiento del fijo 100×200×½″ (P2, con colisa, es de la opción A, descartada).')}
+{img('pieza-2.svg', 'P4 chapa vertical del fijo y P5 calce.')}
+{img('pieza-3.svg', 'P6 cartela G10 y P7 cubrejunta.')}
 <h3>Verificaciones del fijo</h3>
 {tF}
 """

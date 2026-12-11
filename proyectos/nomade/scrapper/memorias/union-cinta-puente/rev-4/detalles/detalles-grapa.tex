@@ -28,7 +28,7 @@
 \fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
 \fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
 \filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
-\draw[chapa corte] (-1.27,5.16) rectangle (2.56,5.50);
+\draw[chapa corte] (-1.35,5.16) rectangle (2.56,5.50);
 \draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
 \filldraw[soldadura] (-1.00,5.50)--(-1.14,5.50)--(-1.00,5.63)--cycle;
 \filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
@@ -107,7 +107,7 @@
 \fill[sgSold] (-4.25,0.00)--(-8.93,0.00)--(-8.93,0.43)--(-4.25,0.43)--cycle;
 \fill[sgSold] (-3.40,0.85)--(-3.83,0.85)--(-3.83,5.53)--(-3.40,5.53)--cycle;
 \filldraw[soldadura] (-3.40,0.00)--(-3.91,0.00)--(-3.40,0.51)--cycle;
-\draw[chapa corte] (-4.00,16.23) rectangle (8.08,17.31);
+\draw[chapa corte] (-4.25,16.23) rectangle (8.08,17.31);
 \draw[chapa corte inv] (-3.16,17.31) rectangle (-2.08,24.11);
 \filldraw[soldadura] (-3.16,17.31)--(-3.59,17.31)--(-3.16,17.74)--cycle;
 \filldraw[soldadura] (-2.08,17.31)--(-1.66,17.31)--(-2.08,17.74)--cycle;
@@ -127,8 +127,8 @@
 \draw[eje] (5.78,13.51)--(5.78,22.05);
 \draw[eje] (0.00,-7.82)--(0.00,25.81);
 \end{scope}
-\sgcota[]{-4.00,16.23}{8.08,16.23}{-2.6001000000000003}{142}
-\sgcota[]{-4.00,17.31}{-3.16,17.31}{2.3001}{9,8}
+\sgcota[]{-4.25,16.23}{8.08,16.23}{-2.6001000000000003}{145}
+\sgcota[]{-4.25,17.31}{-3.16,17.31}{2.3001}{12,8}
 \sgcota[]{-3.16,17.31}{-2.08,17.31}{2.3001}{12,7}
 \sgcota[]{-2.08,17.85}{-0.81,17.85}{1.0001}{15}
 \sgcota[]{-0.81,17.85}{0.89,17.85}{1.0001}{20}
@@ -147,7 +147,7 @@
 \draw[sg/fina,-{Stealth[length=3pt]}] (10.37,19.44)--(6.80,19.61);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,19.44) {grapa ½″ 75×64, láser (P9), soldada a P10\\pasa 15,5 sobre el ala, luz 3,9 (ala al 8 \%)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (10.37,16.29)--(7.23,17.99);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,16.29) {suplemento ¾″ 57,5×80, láser (P10)\\2 filetes 8 con la grapa (vista lateral)};
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,16.46)--(0.04,17.58);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,16.46) {calce 20×180×6,35 · W8, W9 filete 5};
-\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,14.36)--(7.74,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,14.36) {asiento 142×200×½″ (láser)};
+\draw[sg/fina,-{Stealth[length=3pt]}] (10.37,14.36)--(7.74,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (10.37,14.36) {asiento 145×200×½″ (láser)};
 \draw[sg/fina,dashed] (-5.27,13.68) rectangle (9.18,22.41);
 \end{tikzpicture}
 \end{center}
@@ -156,8 +156,8 @@
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
-Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
+Asiento & 145×200×12,7 (½″): 50 hacia la chapa y 95 hacia la punta del ala (STEP UCP Móvil final); 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Suplemento & 57,5×80×19,05 (¾″), una pieza, agujero Ø22 a 27 del canto exterior; soldado a la grapa (W10); cara inferior sin pintura ($\mu$ = 0,30) & F-24 & chapa láser ¾″\\
 Grapa & 75×64×12,7 (½″), agujero Ø22 a 27 del canto exterior y 32 de los laterales; pasa 15,5 sobre el ala con 3,9 de luz (ala al 8 \%); soldada al suplemento (W10) & F-24 & chapa láser ½″\\

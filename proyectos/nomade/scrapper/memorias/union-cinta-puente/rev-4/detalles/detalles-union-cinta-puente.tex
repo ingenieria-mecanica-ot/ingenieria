@@ -173,7 +173,7 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 \fill[sgSold] (-1.35,0.00)--(-2.83,0.00)--(-2.83,0.14)--(-1.35,0.14)--cycle;
 \fill[sgSold] (-1.08,0.27)--(-1.22,0.27)--(-1.22,1.75)--(-1.08,1.75)--cycle;
 \filldraw[soldadura] (-1.08,0.00)--(-1.24,0.00)--(-1.08,0.16)--cycle;
-\draw[chapa corte] (-1.27,5.16) rectangle (1.27,5.50);
+\draw[chapa corte] (-1.35,5.16) rectangle (1.35,5.50);
 \draw[chapa corte inv] (-1.00,5.50) rectangle (-0.66,7.66);
 \filldraw[soldadura] (-1.00,5.50)--(-1.17,5.50)--(-1.00,5.66)--cycle;
 \filldraw[soldadura] (-0.66,5.50)--(-0.53,5.50)--(-0.66,5.63)--cycle;
@@ -255,7 +255,7 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 \fill[sgSold] (-4.25,0.00)--(-8.93,0.00)--(-8.93,0.43)--(-4.25,0.43)--cycle;
 \fill[sgSold] (-3.40,0.85)--(-3.83,0.85)--(-3.83,5.53)--(-3.40,5.53)--cycle;
 \filldraw[soldadura] (-3.40,0.00)--(-3.91,0.00)--(-3.40,0.51)--cycle;
-\draw[chapa corte] (-4.00,16.23) rectangle (4.00,17.31);
+\draw[chapa corte] (-4.25,16.23) rectangle (4.25,17.31);
 \draw[chapa corte inv] (-3.16,17.31) rectangle (-2.08,24.11);
 \filldraw[soldadura] (-3.16,17.31)--(-3.67,17.31)--(-3.16,17.82)--cycle;
 \filldraw[soldadura] (-2.08,17.31)--(-1.66,17.31)--(-2.08,17.74)--cycle;
@@ -273,12 +273,12 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 \draw[eje] (-5.37,21.56)--(1.06,21.56);
 \draw[eje] (0.00,-7.82)--(0.00,25.81);
 \end{scope}
-\sgcota[]{-4.00,16.23}{4.00,16.23}{-1.0001}{94}
-\sgcota[]{-4.00,17.31}{-3.16,17.31}{2.3001}{9,8}
+\sgcota[]{-4.25,16.23}{4.25,16.23}{-1.0001}{100}
+\sgcota[]{-4.25,17.31}{-3.16,17.31}{2.3001}{12,8}
 \sgcota[]{-3.16,17.31}{-2.08,17.31}{2.3001}{12,7}
 \sgcota[]{-2.08,17.85}{-0.81,17.85}{1.0001}{15}
 \sgcota[]{-0.81,17.85}{0.89,17.85}{1.0001}{20}
-\sgcota[right]{4.00,16.23}{4.00,17.31}{-0.6}{12,7}
+\sgcota[right]{4.25,16.23}{4.25,17.31}{-0.6}{12,7}
 \sgcota[right]{0.89,17.31}{0.89,17.85}{-1.6001}{6,35}
 \sgcota[]{-3.16,17.31}{-3.16,21.56}{2.6001000000000003}{50}
 \draw[sg/fina,-{Stealth[length=3pt]}] (-6.38,23.69)--(-3.33,22.41);\node[rotulo,anchor=east,align=right,xshift=-1.5pt] at (-6.38,23.69) {chapa vertical 80×200×½″ (D-75)};
@@ -289,7 +289,7 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,21.73)--(-1.94,17.45);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,21.73) {W8 · filete 5: la UPN apoya\\sobre el calce y no lo toca};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,20.03)--(0.04,17.58);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,20.03) {calce 20×180×6,35};
 \draw[sg/fina,-{Stealth[length=3pt]}] (4.68,18.50)--(1.04,17.45);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,18.50) {W9 · filete 5};
-\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,15.72)--(3.66,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,15.72) {asiento 94×200×½″};
+\draw[sg/fina,-{Stealth[length=3pt]}] (4.68,15.72)--(3.91,16.77);\node[rotulo,anchor=west,align=left,xshift=1.5pt] at (4.68,15.72) {asiento 100×200×½″};
 \draw[sg/fina,dashed] (-5.27,15.04) rectangle (3.83,23.38);
 \end{tikzpicture}
 \end{center}
@@ -298,8 +298,8 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
-Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
+Asiento & 100×200×12,7 (½″), centrado en el poste (STEP UCP Fijo final) & F-24 & chapa láser\\
+Chapa vertical & 80×200×12,7 (½″); cara exterior a 12,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}}
 \clearpage

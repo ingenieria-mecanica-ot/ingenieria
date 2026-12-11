@@ -3,7 +3,7 @@ Uso: python grapa.py -> grapa.json (verificaciones), grapa-union-cinta-puente.pd
 
 Geometría (mm; x a lo largo del TS desde el eje del poste, positivo hacia la punta del ala de la UPN; y desde la cara superior
 del poste; z a lo largo de la cinta):
-  asiento ½″ ampliado 142×200 (x = −47 … +95).
+  asiento ½″ ampliado 145×200 (x = −50 … +95; STEP UCP Móvil de Fede, 11/12 14:31: ceja de 12,8 para el filete W7).
   UPN 140: alma de −24,5 a −17,5; ala inferior de −24,5 a +35,5, apoyada en el calce (6,35) sobre el asiento.
   suplemento ¾″ (19,05) de una pieza, x = 37,5 … 95, 80 a lo largo; grapa ½″ x = 20 … 95, 80 a lo largo; pasa 15,5 sobre el ala
   con luz real 3,9 sobre la cara inclinada (8 %) del ala (2,7 si el ala fuera recta de 10). Las tres piezas son láser. La grapa (64 de ancho)
@@ -39,7 +39,7 @@ s_lim = 235.0
 T, T6 = 12.7, 6.35
 TG, TS = 12.7, 19.05
 XG0, XS0, XE, XB, B, BG = 20.0, 37.5, 95.0, 68.0, 80.0, 64.0     # BG: grapa más angosta (8 por lado) para el rincón de los filetes grapa–suplemento (Fede 11/12 13:03). revisión indep. 11/12: asiento 142 (aprobado), bulón a 68: 27 al borde, 4,5 de luz arandela–filete W6
-W_AS = XE + 47.0
+W_AS = XE + 50.0                                       # STEP UCP Móvil final (11/12 14:31)
 F_p = 0.7*900*245                                      # ISO §6.3.1: σ = 0,7·Rp0,2 sobre A_s (t.14: 155 kN)
 MU, MU_C = 0.30, 0.25                                  # ISO t.12 (preparación simple, Fe 360) · rozamiento cinta–poste D-70 (ISO §3.2.5)
 grip = TG + TS + T + 2*4                               # + 2 arandelas HV de 4 (fasten.it, secundaria: S-U26)
@@ -151,7 +151,7 @@ add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'C
 lmin = grip + 16 + 2*2.5
 L_B = 75
 masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*BG*TG + (XE - XS0)*B*TS)
-geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-47, XE), ancho_asiento=W_AS, largo=B, ancho_grapa=BG, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
+geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-50, XE), ancho_asiento=W_AS, largo=B, ancho_grapa=BG, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            phi=PHI, rosca_en_apriete=round(grip - (L_B - 33), 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
 json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB)), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
@@ -167,7 +167,7 @@ def base(o, dx, ancho):
     X = lambda x: x + dx
     o.append(f'\\draw[perfil] {P(X(-40),-30)} rectangle {P(X(40),0)};')
     o.append(f'\\draw[sg/fina,decorate,decoration={{zigzag,amplitude=1.2pt,segment length=6pt}}] {P(X(-46),-30)}--{P(X(46),-30)};')
-    o.append(f'\\draw[chapa corte] {P(X(-47),0)} rectangle {P(X(ancho),T)};')
+    o.append(f'\\draw[chapa corte] {P(X(-50),0)} rectangle {P(X(ancho),T)};')
     o.append(f'\\draw[chapa corte inv] {P(X(XI-T),T)} rectangle {P(X(XI),T+80)};')
     o.append(f'\\draw[chapa corte fina] {P(X(-9.5),T)} rectangle {P(X(10.5),T+T6)};')
     yb = T + T6
@@ -176,13 +176,13 @@ def base(o, dx, ancho):
              f'--{P(X(XI+60),yb+140-T1)}--{P(X(XI+60),yb+140)}--{P(X(XI),yb+140)}--cycle;')
     return X
 o = []
-X = base(o, 0, 47)                                                       # HOY
+X = base(o, 0, 50)                                                       # HOY (fijo y A: asiento 100 del STEP final)
 yb = T + 50
 o.append(f'\\draw[bulon] {P(X(XI-T-6.35),yb-10)} rectangle {P(X(XI+7+3),yb+10)}; \\draw[hex] {P(X(XI-T-19.35),yb-15)} rectangle {P(X(XI-T-6.35),yb+15)};')
 o.append(f'\\draw[hex] {P(X(XI+7+3),yb-15)} rectangle {P(X(XI+7+19),yb+15)}; \\draw[hex] {P(X(XI+7+19),yb-15)} rectangle {P(X(XI+7+35),yb+15)};')
 o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(0),175)} {{HOY: bulón por el alma}};')
 o.append(ref((XI - T - 12, yb + 15), (-95, yb + 60), 'M20 sin pretensar en colisa, doble tuerca', 'east'))
-o.append(cota((-47, 0), (47, 0), -2.6, '94'))
+o.append(cota((-50, 0), (50, 0), -2.6, '100'))
 X = base(o, 230, 95)                                                     # PROPUESTA
 o.append(f'\\draw[chapa corte] {P(X(XS0),T)} rectangle {P(X(XE),T+TS)};')
 o.append(f'\\draw[chapa corte inv] {P(X(XG0),T+TS)} rectangle {P(X(XE),T+TS+TG)};')
@@ -198,7 +198,7 @@ o.append(ref((X(85), T + 10), (X(150), T + 15), f'suplemento ¾″ láser ({B:g}
 o.append(ref((X(XB + 10), -8), (X(150), -20), 'M20 HV 10.9 pretensado, mismo juego que los fijos', 'west'))
 o.append(flecha((X(5), T + T6 + 11), (X(5), T + T6 + 30), '', 'north')); o.append(f'\\node[rotulo,anchor=south,text=sgFuerza] at {P(X(5),T+T6+31)} {{$F_{{up}}$}};')
 o.append(flecha((X(-10), T + T6 + 5), (X(35), T + T6 + 5), '$F_t$ (retroceso)', 'east'))
-o.append(cota((X(-47), 0), (X(XE), 0), -2.6, f'{W_AS:g}'))
+o.append(cota((X(-50), 0), (X(XE), 0), -2.6, f'{W_AS:g}'))
 o.append(cota((X(XB), yt), (X(XE), yt), 1.1, f'{XE - XB:g}'))
 o.append(cota((X(XG0), yt), (X(XS0), yt), 1.1, '17,5'))
 o.append(ref((X(XG0 + 4), T + T6 + t_ala(XG0 + 4) + 1), (X(-60), yt + 30), f'luz {fx(LUZ)} sobre el ala inclinada (8 \\%)', 'east'))
@@ -231,7 +231,7 @@ DCLG = dcl.fig('\n'.join(g), 0.09)
 spec2 = importlib.util.spec_from_file_location('piezas', H.parent / 'rev-4' / 'detalles' / 'piezas.py')
 pz = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(pz)
 PB = [dict(cod='P1B', nombre='Asiento ampliado del deslizante (opción B)', L=200, A=W_AS, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
-           agujeros=[(100, 47 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos siguen con P1 de 94). El agujero queda a ' + f'{XB:g} del eje del poste y a {XE - XB:g} del borde exterior.'),
+           agujeros=[(100, 50 + XB, 22)], nota='Reemplaza a P1 en los 20 deslizantes (los 2 fijos llevan P1 de 100). El agujero queda a ' + f'{XB:g} del eje del poste y a {XE - XB:g} del borde exterior.'),
       dict(cod='P9', nombre='Grapa (opción B)', L=BG, A=XE - XG0, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
            agujeros=[(BG/2, XB - XG0, 22)], nota='Ancho 64 (8 por lado menos que el suplemento, para el rincón de los filetes). Pasa 15,5 sobre el ala inferior de la UPN con 3,9 de luz (ala inclinada 8 \\%). Va SOLDADA al suplemento P10: 2 filetes de 8 laterales, de 57,5.'),
       dict(cod='P2B', nombre='Chapa vertical del deslizante (opción B)', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',

@@ -83,7 +83,7 @@
   },
   {
    "id": "G4",
-   "titulo": "Asiento ½″ ampliado (142): voladizo cara del poste – bulón",
+   "titulo": "Asiento ½″ ampliado (145): voladizo cara del poste – bulón",
    "ref": "ISO 5049-1 §5.3",
    "eq": "M = N·(68 − 40) = 0,199 kN·m (cota); σ = M/(200·12,7²/6) = 37,0 MPa ≤ 235",
    "U": 0.1573,
@@ -132,10 +132,10 @@
   "t_ala_nariz": 8.84,
   "t_ala_punta": 7.6,
   "asiento": [
-   -47,
+   -50,
    95.0
   ],
-  "ancho_asiento": 142.0,
+  "ancho_asiento": 145.0,
   "largo": 80.0,
   "ancho_grapa": 64.0,
   "suplemento": [
@@ -154,7 +154,7 @@
   "l": 75,
   "phi": 0.35264999999999996,
   "rosca_en_apriete": 10.45,
-  "kg_extra_apoyo": 1.87
+  "kg_extra_apoyo": 1.93
  },
  "Fup": 2556.0,
  "Ft": 2991.0,

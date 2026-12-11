@@ -70,8 +70,8 @@ def placa(P):
     return '\n'.join(o)
 
 PIEZAS = [
-    dict(cod='P1', nombre='Asiento (los 22)', L=200, A=94, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
-         cant='22', nota='Sin agujeros. Centrado sobre el poste (7 por lado). Mismo asiento en fijos y deslizantes (D-75).'),
+    dict(cod='P1', nombre='Asiento del fijo', L=200, A=100, t=12.7, mat='F-24 (IRAM-IAS U 500-503), chapa ½″', origen='chapa láser',
+         cant='2', nota='Sin agujeros. Centrado sobre el poste (10 por lado; STEP UCP Fijo final, 11/12). Los 20 deslizantes llevan P1B (145, opción B, D-87).'),
     dict(cod='P2', nombre='Chapa vertical del deslizante', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='20',
          colisas=[(100, 50, 50, 22)], nota='Colisa horizontal 22×50 (ovalado largo M20, CIRSOC 301 t.J.3.3) centrada; eje a 50 del borde inferior (D-75).'),
     dict(cod='P4', nombre='Chapa vertical del fijo', L=200, A=80, t=12.7, mat='F-24, chapa ½″', origen='chapa láser', cant='2',
