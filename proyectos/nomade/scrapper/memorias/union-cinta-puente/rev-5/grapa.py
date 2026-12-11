@@ -206,11 +206,12 @@ DOCB = (r"""\documentclass[10pt]{article}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
 \usepackage{amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\newunicodechar{½}{\ensuremath{\tfrac12}}
 \usepackage{shigley-tikz}\pagestyle{empty}
+\usepackage[active,tightpage]{preview}\setlength\PreviewBorder{8pt}
 \begin{document}
-\noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
+\begin{preview}\begin{minipage}{26cm}\noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
 """ + DCLG + r"""
-\newpage
-""" + '\n\\newpage\n'.join('\\noindent' + '\\hfill'.join(pz.bloque(Q) for Q in par) for par in PARES) + r"""
+\end{minipage}\end{preview}
+""" + '\n'.join('\\begin{preview}\\begin{minipage}{26cm}\\noindent' + '\\hfill'.join(pz.bloque(Q) for Q in par) + '\\end{minipage}\\end{preview}' for par in PARES) + r"""
 \end{document}
 """)
 (H / 'grapa-piezas.tex').write_text(DOCB, encoding='utf-8')
@@ -249,7 +250,7 @@ fig.savefig(H / 'fig' / 'grapa_t21.pdf'); plt.close(fig)
 cs = sorted(C, key=lambda c: -c['U'])
 fig, ax = plt.subplots(figsize=(6.6, 3.6))
 ax.barh(range(len(cs)), [c['U'] for c in cs], color=[fg.RO if c['U'] > 0.9 else fg.AZ for c in cs], alpha=0.85)
-ax.set_yticks(range(len(cs)), [f"{c['id']} · {c['titulo'][:42]}" for c in cs]); ax.invert_yaxis()
+ax.set_yticks(range(len(cs)), [f"{c['id']} · {c['titulo'].split(':')[0].split(' (')[0]}" for c in cs]); ax.invert_yaxis()
 ax.axvline(1, color=fg.GR, ls=':', lw=1); ax.set_xlim(0, 1.1); ax.set_xlabel('Uso ISO 5049-1 (esfuerzo / resistencia, o σ/σD en fatiga)')
 ax.set_title('Opción B · usos de las verificaciones de la grapa'); fg.grilla(ax)
 fig.savefig(H / 'fig' / 'grapa_usos.pdf'); plt.close(fig)

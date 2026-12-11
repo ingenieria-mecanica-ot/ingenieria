@@ -68,7 +68,7 @@ def corte(T, detalle=False):
     if T.get('grapa'):
         # D-87: grapa ½″ sobre suplemento ½″ + 6,35 (soldado al asiento) y 1 M20 10.9 pretensado vertical (corte por el bulón)
         # opción B v2 (rev-5/grapa.py): todo del tubo 120×120×6,35 salvo el asiento
-        gx0, gx1, gb, hs, tg = 20.0, 92.0, 66.0, 3*TP, T['t']   # v4 (rev-5/grapa.py): grapa ½″ 72×80 y suplemento ¾″ 54,5×80, láser, SIN SOLDAR
+        gx0, gx1, gb, hs, tg = 20.0, 95.0, 68.0, 3*TP, T['t']   # D-87 (rev-5/grapa.py): grapa ½″ 75×80 y suplemento ¾″ 57,5×80, láser, SIN SOLDAR
         o.append(rect(37.5, ya, gx1, ya + hs, 'chapa corte'))
         o.append(rect(gx0, ya + hs, gx1, ya + hs + tg, 'chapa corte inv'))
         yt = ya + hs + tg
@@ -94,8 +94,8 @@ def corte(T, detalle=False):
             o.append(lbl((-44, HP - wp/3), (L, HP - 10), f'W6 · filete {wp}' + T['w6_txt']))
             o.append(lbl((xi + 3.5, yb + 56), (L, yb + 92), 'UPN 140 (cinta), en trazos'))
             o.append(lbl((gb + 16, yt + 12), (R_, yt + 30), T['bulon_txt']))
-            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa ½″ 72×80, láser (P9)\\\\pasa 15,5 sobre el ala, luz 2,7'))
-            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento ¾″ 54,5×80, láser (P10)\\\\sin soldar: lo aprieta el bulón'))
+            o.append(lbl((80, ya + hs + 8), (R_, ya + hs + 6), 'grapa ½″ 75×80, láser (P9)\\\\pasa 15,5 sobre el ala, luz 2,7'))
+            o.append(lbl((85, ya + 8), (R_, ya - 12), 'suplemento ¾″ 57,5×80, láser (P10)\\\\sin soldar: lo aprieta el bulón'))
             o.append(lbl((c0 + 10, ya + TP/2), (L, ya - 10), 'calce 20×180×6,35 · W8, W9 filete 5'))
             o.append(lbl((xa1 - 4, HP + t/2), (R_, HP - 22), T['asiento_txt']))
         return '\n'.join(x for x in o if x)
@@ -216,10 +216,10 @@ DESL = dict(nombre='Apoyo deslizante (20)', t=12.7, t_txt='12,7', asiento_x=(-47
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela redonda Ø84×6,35 sobre la colisa (D-85)')
-DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ y suplemento ¾″ sin soldar (en estudio, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-47, 92), w_in=5, w_out=5, w_poste=5,
+DESLB = dict(nombre='Opción B · apoyo deslizante (20) con grapa ½″ y suplemento ¾″ sin soldar (D-87, esquemático)', t=12.7, t_txt='12,7', asiento_x=(-47, 95), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, grapa=True, w6_txt='\\\\(4 caras planas × 54,6)',
-            asiento_txt='asiento 139×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
-            bulon_txt='1 M20×75 HV 10.9 pretensado\\\\mismo juego que los fijos; a 26 del borde')
+            asiento_txt='asiento 142×200×½″ (láser)', chapa_txt='chapa vertical 80×200×½″, sin agujeros',
+            bulon_txt='1 M20×75 HV 10.9 pretensado\\\\mismo juego que los fijos; a 27 del borde')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-47, 47), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 94×200×½″', chapa_txt='chapa vertical 80×200×½″ (D-75)',
@@ -239,11 +239,11 @@ Bulón & 1 M20×60 4.6 + tuerca + arandela, sin pretensar (D-82) & 4.6 & comerci
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
 Cartelas G10 (2) & 65×65×6,35, despunte 10, chaflán 32,5 & F-24 & tubo 120×120\\
 Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tubo 120×120\\
-Asiento & 139×200×12,7 (½″): 47 hacia la chapa y 92 hacia la punta del ala; 1 agujero Ø22 a 26 del borde (xd 66), centrado a lo largo & F-24 & chapa láser (única)\\
+Asiento & 142×200×12,7 (½″): 47 hacia la chapa y 95 hacia la punta del ala; 1 agujero Ø22 a 27 del borde (xd 68), centrado a lo largo & F-24 & chapa láser (única)\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; sin agujeros & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Suplemento & 54,5×80×19,05 (¾″), una pieza, agujero Ø22 a 26 del canto exterior; SIN SOLDAR (lo aprieta el bulón; caras sin pintura, $\mu$ = 0,30) & F-24 & chapa láser ¾″\\
-Grapa & 72×80×12,7 (½″), agujero Ø22 a 26 del canto exterior; pasa 15,5 sobre el ala con 2,7 de luz; no se suelda & F-24 & chapa láser ½″\\
+Suplemento & 57,5×80×19,05 (¾″), una pieza, agujero Ø22 a 27 del canto exterior; SIN SOLDAR (lo aprieta el bulón; caras sin pintura, $\mu$ = 0,30) & F-24 & chapa láser ¾″\\
+Grapa & 75×80×12,7 (½″), agujero Ø22 a 27 del canto exterior; pasa 15,5 sobre el ala con 2,7 de luz; no se suelda & F-24 & chapa láser ½″\\
 Bulón & 1 M20×75 HV 10.9 + tuerca + 2 arandelas (EN 14399-4/-6), pretensado a 0,7\,$R_{p0,2}$; apriete 52,45 & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'FIJO': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste & 80×80×6,35, 190,95 sobre la cara del TS (D-75) & F-24 & tubo 80×80\\
@@ -253,14 +253,6 @@ Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
- 'DESL_B': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
-Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
-Asiento (P1B) & 140×200×12,7 (½″), de $-47$ a $+93$ del eje del poste; 1 agujero Ø22 a 66 del eje y 27 del borde & F-24 & chapa láser\\
-Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
-Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala con 2,7 de luz & F-24 & chapa láser\\
-Suplemento (P10) & 55,5×80×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{sin soldar} & F-24 & chapa láser\\
-Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
@@ -361,10 +353,10 @@ DOC_B = (r"""\documentclass[10pt]{article}
 \definecolor{laurus}{HTML}{0A6836}
 \pagestyle{fancy}\fancyhf{}
 \lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: opción B, grapa (esquema, no es plano)}
-\rhead{\small 11 dic 2026 · en estudio · a verificar}\cfoot{\small\thepage}
+\rhead{\small 11 dic 2026 · D-87 · a verificar}\cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.6pt}
 \begin{document}
-""" + r"""\noindent{\small\textbf{OPCIÓN B, EN ESTUDIO (no adoptada). CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); distancia a borde 26 = mínimo de t.J.3.4; medidas HV de catálogo (fuente secundaria). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
+""" + r"""\noindent{\small\textbf{OPCIÓN B, ADOPTADA (D-87). CONTIENE SUPUESTOS A VERIFICAR:} geometría esquemática sin CAD (S-U24); norma y medidas del juego HV, largo M20×75 u 80 (S-U26); caras de rozamiento sin pintura (S-U28); medidas HV de catálogo (fuente secundaria). Lo que no cambia (poste, chapa vertical, calce, cartelas, cubrejuntas) es igual a la opción A.}
 
 """ + pagina(DESLB, 'DESLB') + r"""\section*{Soldaduras de la opción B}
 {\small """ + SOLD_B + r"""}
@@ -376,11 +368,8 @@ if __name__ == '__main__':
     if logo.exists():
         shutil.copy(logo, H)
     (H / 'detalles-union-cinta-puente.tex').write_text(DOC, encoding='utf-8')
-    (H / 'detalles-B-union-cinta-puente.tex').write_text(DOC_B, encoding='utf-8')
     for _ in range(2):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
-        rb = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-B-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
-    print('B', 'OK' if rb.returncode == 0 else rb.stdout[-1500:])
     print('OK' if (H / 'detalles-union-cinta-puente.pdf').exists() and r.returncode == 0 else r.stdout[-1500:])
     (H / 'detalles-grapa.tex').write_text(DOC_B, encoding='utf-8')
     for _ in range(2):

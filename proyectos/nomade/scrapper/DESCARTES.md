@@ -110,7 +110,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Grapa con suplemento de 3 chapas de 6,35 soldadas entre sí (B v2) | Fede 11/12: demasiada soldadura y material. Reemplazada por suplemento ¾″ de una pieza y grapa ½″, sin soldar (B v4) |
 | Bulón M20×60 en la grapa (un solo largo en toda la estructura) | El apriete de la B es 52,45: hace falta ≥ M20×70. Solo entraría con grapa 6,35 de ≈130, sin arandela bajo la cabeza y 1,9 de rosca afuera (depende de EN 1090-2, no disponible) |
 | Asiento del fijo de 100×200 (D-72) | 10 dic: el STEP final y D-75 usan 94×200 en los 22 apoyos |
-| Cinta–puente, opción A: deslizante con 1 M20 sin pretensar en colisa por chapa y alma (D-76, D-82: 4.6, arandela-placa 6,35) | Fatiga y vibración: ISO 5049-1 §6.2.2, CIRSOC 301 J.1.10(d) y J.3.1(a), Rec. CIRSOC 305 Com. C 4.1/C 4.2; ninguna traba lo resuelve; pretensar traba el deslizamiento; calibrado y buje descartados por taller y costo; FEM no se aplica (D-86). Reemplazada por D-85 (11/12) |
 | Cinta–puente: todos los apoyos fijos pretensados (1 bulón en los móviles) | Si no desliza: larguero de la cinta 3,29 (V19_V2_Fijo); si desliza: unión pretensada deslizando con carga alternada, fuera de ISO §6.3 y CIRSOC 305 C 4.3 (11/12) |
 | Cinta–puente: bulón pretensado con buje / bulón calibrado (escariado) | Mecanizado y tolerancias finas de terceros, costo (Fede 11/12) |
-| Cinta–puente: grapa con suplemento de 3 chapas de 6,35 soldadas | Soldaduras de placas finas; reemplazado por suplemento ¾″ sin soldar (11/12) |
