@@ -105,12 +105,12 @@ def corte(T, detalle=False):
     o.append(rect(L0, yB - (42 if T['arandela'] else 18), xo, yB + (42 if T['arandela'] else 18), 'arandela'))
     o.append(rect(L0 - 13, yB - 15, L0, yB + 15, 'hex'))
     xn = xw + u['tw']
-    o.append(rect(xn, yB - 18, xn + 4, yB + 18, 'arandela'))
-    o.append(rect(L0, yB - 10, xn + 4 + 16 + 6, yB + 10, 'bulon'))
-    o.append(rect(xn + 4, yB - 15, xn + 4 + 16, yB + 15, 'hex'))
-    o.append(f'\\draw[eje] {pt(L0-22,yB)}--{pt(xn+30,yB)};')
+    if not T.get('grapa'): o.append(rect(xn, yB - 18, xn + 4, yB + 18, 'arandela'))
+    if not T.get('grapa'): o.append(rect(L0, yB - 10, xn + 4 + 16 + 6, yB + 10, 'bulon'))
+    if not T.get('grapa'): o.append(rect(xn + 4, yB - 15, xn + 4 + 16, yB + 15, 'hex'))
+    if not T.get('grapa'): o.append(f'\\draw[eje] {pt(L0-22,yB)}--{pt(xn+30,yB)};')
     o.append(f'\\draw[eje] {pt(0,-TS-12)}--{pt(0,ya+100)};')
-    if detalle:
+    if detalle and not T.get('grapa'):
         # Detalle A: cotas finas y rótulos de la cabeza del apoyo
         o.append(cota((xa0, HP), (xa1, HP), -0.0001 - 1.0, f'{xa1-xa0:g}'))
         o.append(cota((xa0, ya), (xo, ya), 0.0001 + 2.3, f'{xo-xa0:.2f}'.rstrip('0').rstrip('.').replace('.', ',')))
@@ -253,6 +253,14 @@ Asiento & 94×200×12,7 (½″), centrado en el poste & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
 Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
+ 'DESL_B': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
+Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
+Asiento (P1B) & 140×200×12,7 (½″), de $-47$ a $+93$ del eje del poste; 1 agujero Ø22 a 66 del eje y 27 del borde & F-24 & chapa láser\\
+Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa) & F-24 & chapa láser\\
+Calce & 20×180×6,35 & F-24 & tubo 120×120\\
+Grapa (P9) & 73×80×12,7 (½″), de $+20$ a $+93$; agujero Ø22; nariz de 17,5 sobre el ala con 2,7 de luz & F-24 & chapa láser\\
+Suplemento (P10) & 55,5×80×19,05 (¾″), de $+37,5$ a $+93$; agujero Ø22; a 2 de la punta del ala; \textbf{sin soldar} & F-24 & chapa láser\\
+Bulón & 1 M20×75 HV 10.9 + tuerca HV + 2 arandelas EN 14399-6, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\
 W2/W3 & Cartela – TS / cartela – poste & 5 doble & 55 / 55 & calidad especial en la punta (fatiga K3)\\
@@ -368,8 +376,11 @@ if __name__ == '__main__':
     if logo.exists():
         shutil.copy(logo, H)
     (H / 'detalles-union-cinta-puente.tex').write_text(DOC, encoding='utf-8')
+    (H / 'detalles-B-union-cinta-puente.tex').write_text(DOC_B, encoding='utf-8')
     for _ in range(2):
         r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
+        rb = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'detalles-B-union-cinta-puente.tex'], cwd=H, capture_output=True, text=True)
+    print('B', 'OK' if rb.returncode == 0 else rb.stdout[-1500:])
     print('OK' if (H / 'detalles-union-cinta-puente.pdf').exists() and r.returncode == 0 else r.stdout[-1500:])
     (H / 'detalles-grapa.tex').write_text(DOC_B, encoding='utf-8')
     for _ in range(2):
