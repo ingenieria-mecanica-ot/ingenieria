@@ -24,10 +24,10 @@
    "id": "G2",
    "titulo": "Bulón M20 10.9 pretensado: tracción exterior (palanca)",
    "ref": "ISO 5049-1 §6.3.2, t.15",
-   "eq": "N = F_up·(95 − 20)/(95 − 68) = 2,13·2,78 = 5,92 kN (sin ν) ≤ N_a = 0,12·900·245/(ν_a·φ) = 62,5 kN (ν_a = 1,2, φ = 0,353, l_g/d = 2,62)",
-   "U": 0.0946,
-   "nota": "Combinación que gobierna: RUEDA IZQ - CENTRO DERECHO_35, M649, LC 55. Palanca con apoyo en el borde exterior del suplemento (cota).",
-   "FS": 10.57
+   "eq": "N = F_up·(98 − 20)/(98 − 68) = 2,13·2,60 = 5,54 kN (sin ν) ≤ N_a = 0,12·900·245/(ν_a·φ) = 62,5 kN (ν_a = 1,2, φ = 0,353, l_g/d = 2,62)",
+   "U": 0.0886,
+   "nota": "Combinación que gobierna: RUEDA IZQ - CENTRO DERECHO_35, M649, LC 55. Palanca con apoyo en el borde exterior del suplemento (cota). Control Shigley §8-9 (t.8-11: S_p = 830 MPa en 10.9; C = 1 y C = 0 como cotas): n_p = S_p·A_t/(C·P + F_i) = 1.27, n_L = (S_p·A_t − F_i)/(C·P) = 8.8, n_0 = F_i/(P(1 − C)) = 28 (ec. 8-28, 8-29 y separación).",
+   "FS": 11.29
   },
   {
    "id": "G3",
@@ -49,22 +49,22 @@
   },
   {
    "id": "G10",
-   "titulo": "Filetes grapa–suplemento W10 (2 × 5 × 57,5): retroceso completo (cota)",
+   "titulo": "Filetes grapa–suplemento W10 (2 × 5 × 60,5): retroceso completo (cota)",
    "ref": "ISO 5049-1 §6.1, t.10 (filete, calidad normal)",
-   "eq": "τ = F_t/(2·0,707·5·57,5) = 7,4 MPa ≤ 169,5",
-   "U": 0.0434,
+   "eq": "τ = F_t/(2·0,707·5·60,5) = 7,0 MPa ≤ 169,5",
+   "U": 0.0413,
    "nota": "Solo para que grapa y suplemento no giren entre sí; la carga va por el apriete del bulón.",
-   "FS": 30.65
+   "FS": 32.2
   },
   {
    "id": "G4",
-   "titulo": "Asiento ½″ ampliado (145): voladizo cara del poste – bulón",
+   "titulo": "Asiento ½″ ampliado (148): voladizo cara del poste – bulón",
    "ref": "ISO 5049-1 §5.3",
-   "eq": "M = N·(68 − 40) = 0,199 kN·m (cota); σ = M/(200·12,7²/6) = 37,0 MPa ≤ 235",
-   "U": 0.1573,
+   "eq": "M = N·(68 − 40) = 0,186 kN·m (cota); σ = M/(200·12,7²/6) = 34,6 MPa ≤ 235",
+   "U": 0.1473,
    "nota": "",
-   "FS": 7.63,
-   "U_cirsoc": 0.1165
+   "FS": 8.15,
+   "U_cirsoc": 0.1091
   },
   {
    "id": "G7",
@@ -89,19 +89,19 @@
    "id": "G11",
    "titulo": "Aplastamiento y desgarro en el agujero (chapa ½″, borde exterior)",
    "ref": "CIRSOC 301-2018 J.3.10, ec. J.3.6a (control)",
-   "eq": "φR_n = 0,75·mín(1,2·1,60·1,27·370·0,1; 2,4·2·1,27·370·0,1) = 67,7 kN ≥ F_t = 2,99 kN",
-   "U": 0.0442,
+   "eq": "φR_n = 0,75·mín(1,2·1,90·1,27·370·0,1; 2,4·2·1,27·370·0,1) = 80,4 kN ≥ F_t = 2,99 kN",
+   "U": 0.0372,
    "nota": "Como si la unión deslizara (estado límite último). L_c al borde exterior (27) menos medio agujero.",
-   "FS": 30.09
+   "FS": 35.75
   },
   {
    "id": "G12",
    "titulo": "Punzonado de la grapa ½″ bajo la arandela (Ø37)",
    "ref": "ISO 5049-1 §5.3 · Shigley",
-   "eq": "τ = N/(π·37·12,7) = 4,8 MPa ≤ 235/√3 = 135,7",
-   "U": 0.0354,
+   "eq": "τ = N/(π·37·12,7) = 4,5 MPa ≤ 235/√3 = 135,7",
+   "U": 0.0332,
    "nota": "N de la palanca ×ν (cota).",
-   "FS": 33.9
+   "FS": 36.14
   },
   {
    "id": "G13",
@@ -116,39 +116,39 @@
   {
    "id": "G6",
    "titulo": "Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)",
-   "ref": "CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)",
-   "eq": "mín(95 − 68, 68 − 37,5, 64/2) = 27,0 ≥ 26",
-   "U": 0.963,
-   "nota": "",
+   "ref": "ISO 5049-1: sin requisito · CIRSOC 301-2018 t.J.3.4 (26, láser) · Shigley §8-12 (1,5 d = 30, criterio adoptado)",
+   "eq": "mín(98 − 68, 68 − 37,5, 64/2) = 30,0 ≥ 1,5·20 = 30 (CIRSOC: 26)",
+   "U": 1.0,
+   "nota": "Criterio del responsable (11/12): 1,5 d en todos los bordes.",
    "FS": null
   }
  ],
  "geo": {
   "asiento": [
    -50.0,
-   95.0
+   98.0
   ],
-  "ancho_asiento": 145.0,
+  "ancho_asiento": 148.0,
   "largo": 64.0,
   "suplemento": [
    37.5,
-   95.0,
+   98.0,
    19.05
   ],
   "grapa": [
    20.0,
-   95.0,
+   98.0,
    12.7
   ],
   "bulon_x": 68.0,
   "grip": 52.45,
-  "l_min": 75.45,
+  "l_min": 70.45,
   "l": 75,
   "sobresale": 4.55,
   "luz_nariz_nominal": 2.7,
   "luz_nariz_real": 3.86,
   "ancho_suplemento": 80.0,
-  "kg_extra_apoyo": 2.02
+  "kg_extra_apoyo": 2.14
  },
  "Fup": 2556.0,
  "Ft": 2991.0

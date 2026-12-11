@@ -225,14 +225,14 @@ DESL = dict(nombre='Apoyo deslizante, OPCIÓN A: DESCARTADA (D-85), no fabricar'
             calce=CALCE, calce_ok=True, arandela=True, bulones_x=[0], colisa=50, w6_txt='\\\\(4 caras planas × 54,6)',
             asiento_txt='asiento 94×200×½″ (D-75)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
             bulon_txt='1 M20×60 4.6 sin pretensar (D-82)\\\\arandela-placa 80×40×6,35 sobre la colisa')
-DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-50, 95), w_in=5, w_out=5, w_poste=5,
+DESL_B = dict(nombre='Apoyo deslizante, opción B (20)', t=12.7, t_txt='12,7', asiento_x=(-50, 98), w_in=5, w_out=5, w_poste=5,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[], colisa=None, w6_txt='\\\\(4 caras planas × 54,6)',
-            grapa=dict(xg0=20.0, xs0=37.5, xe=95.0, xb=68.0),
-            asiento_txt='asiento 145×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
+            grapa=dict(xg0=20.0, xs0=37.5, xe=98.0, xb=68.0),
+            asiento_txt='asiento 148×200×½″ (P1B)', chapa_txt='chapa vertical 80×200×½″, lisa (P2B)', bulon_txt='')
 FIJO = dict(nombre='Apoyo fijo (2, extremo H: M306/M308)', t=12.7, t_txt='12,7', asiento_x=(-50, 50), w_in=5, w_out=6, w_poste=6,
             calce=CALCE, calce_ok=True, arandela=False, bulones_x=[-60, 60], colisa=None, w6_txt='\\\\en TODO el perímetro, sin cortar (D-69)',
             asiento_txt='asiento 100×200×½″ (STEP 11/12)', chapa_txt='chapa vertical 80×200×½″ (D-75)',
-            bulon_txt='2 M20 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
+            bulon_txt='2 M20×50 ISO 7412 10.9 pretensados a 0,7\\,$R_{p0,2}$ (D-71)\\\\agujeros Ø22; caras sin pintura')
 
 TAB = {
  'DESL': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
@@ -251,14 +251,14 @@ Cubrejuntas (2) & 50×150×6,35 (60 sobre el TS, 90 sobre el poste) & F-24 & tub
 Asiento & 100×200×12,7 (½″), centrado en el poste (STEP UCP Fijo 11/12) & F-24 & chapa láser\\
 Chapa vertical & 80×200×12,7 (½″); cara exterior a 9,8 del borde del asiento; 2 agujeros Ø22 a ±60 y 50 del asiento & F-24 & chapa láser\\
 Calce & 20×180×6,35, a 15 de la cara interior de la chapa (10 del pie de W8) & F-24 & tubo 120×120\\
-Bulones & 2 M20 10.9 + tuerca + arandela, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
+Bulones & 2 M20×50 ISO 7412 10.9 + tuerca ISO 4775 + 2 arandelas ISO 7416, pretensados a 0,7\,$R_{p0,2}$ & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'DESL_B': r"""\begin{tabular}{@{}llll@{}}\toprule Pieza & Medidas [mm] & Material & Origen\\\midrule
 Poste, cartelas, cubrejuntas & como en el deslizante de hoy & F-24 & tubos 80 y 120\\
-Asiento (P1B) & 145×200×12,7 (½″), de $-50$ a $+95$ del eje del poste (STEP UCP Móvil 11/12 17:31); 1 agujero Ø22 a 68 del eje y 27 del borde & F-24 & chapa láser\\
+Asiento (P1B) & 148×200×12,7 (½″), de $-50$ a $+98$ del eje del poste; 1 agujero Ø22 a 68 del eje y 30 del borde (1,5 d) & F-24 & chapa láser\\
 Chapa vertical (P2B) & 80×200×12,7 (½″), \textbf{lisa} (sin colisa); cara exterior a 12,8 del borde del asiento ($-37,2$ del eje del poste) & F-24 & chapa láser\\
 Calce & 20×180×6,35 & F-24 & tubo 120×120\\
-Grapa (P9) & 75×64×12,7 (½″), de $+20$ a $+95$; agujero Ø22 a 68; nariz de 17,5 sobre el ala (luz 3,9 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
-Suplemento (P10) & 57,5×80×19,05 (¾″), de $+37,5$ a $+95$, a 2 de la punta del ala; Ø22 a 68; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
+Grapa (P9) & 78×64×12,7 (½″), de $+20$ a $+98$; agujero Ø22 a 68; nariz de 17,5 sobre el ala (luz 3,9 bajo la arista, por la pendiente 8\,\% del ala) & F-24 & chapa láser\\
+Suplemento (P10) & 60,5×80×19,05 (¾″), de $+37,5$ a $+98$, a 2 de la punta del ala; Ø22 a 68; \textbf{soldado a la grapa} (W10) & F-24 & chapa láser\\
 Bulón & 1 M20×75 ISO 7412 10.9 + tuerca ISO 4775 + 2 arandelas ISO 7416, pretensado; caras de contacto sin pintura & 10.9 & comercial\\\bottomrule\end{tabular}""",
  'SOLD': r"""\begin{tabular}{@{}lllll@{}}\toprule N.º & Unión & Filete (cateto) [mm] & Largo & Nota\\\midrule
 W1 & Poste – cara superior del TS & 6 & perímetro & \\

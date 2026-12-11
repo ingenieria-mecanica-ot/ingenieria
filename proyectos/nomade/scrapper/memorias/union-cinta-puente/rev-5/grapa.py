@@ -38,7 +38,9 @@ BS, WF = 80.0, 5.0                                        # ancho del suplemento
 T1, PEND, XTIP = 7.6, 0.08, 35.5                         # espesor del ala en la punta, pendiente, x de la punta del ala
 # v7 (STEP «UCP - Movil» final de Fede, 11/12 17:31): todo corrido 3 hacia afuera: grapa de 20 a 95, suplemento de 37,5 a 95,
 # asiento de −50 a +95 (145), bulón en 68 (4,5 de luz de la arandela de la tuerca al pie de W6).
-XG0, XS0, XE, XB, B = 20.0, 37.5, 95.0, 68.0, 64.0     # B: ancho de la grapa a lo largo de la cinta
+# v8 (Fede 11/12 18:04: todo a 1,5 D, Shigley §8-12 «al menos 1½ diámetros desde el borde»): borde exterior de 95 a 98 en
+# asiento, grapa y suplemento (30 del agujero). ISO 5049-1 no fija distancia; CIRSOC t.J.3.4 pide 26.
+XG0, XS0, XE, XB, B = 20.0, 37.5, 98.0, 68.0, 64.0     # B: ancho de la grapa a lo largo de la cinta
 LW = XE - XS0
 X_AS0 = -50.0
 W_AS = XE - X_AS0
@@ -84,7 +86,9 @@ u2, (r2, p2, l2, fu2, N2s) = best2; u3, (r3, p3, l3, ft3, Ta3) = best3
 N2 = Fup*lev                                                                  # ×ν, para G4 (cota)
 add('G2', 'Bulón M20 10.9 pretensado: tracción exterior (palanca)', 'ISO 5049-1 §6.3.2, t.15',
     f'N = F_up·({XE:g} − {XG0:g})/({XE:g} − {XB:g}) = {fu2/1e3:.2f}·{lev:.2f} = {N2s/1e3:.2f} kN (sin ν) ≤ N_a = 0,12·900·245/(ν_a·φ) = {Na_c(l2)/1e3:.1f} kN (ν_a = {NU(l2)}, φ = {PHI:.3f}, l_g/d = {lg/20:.2f})',
-    u2, f'Combinación que gobierna: {r3 if False else r2}, {p2}, LC {l2}. Palanca con apoyo en el borde exterior del suplemento (cota).')
+    u2, f'Combinación que gobierna: {r2}, {p2}, LC {l2}. Palanca con apoyo en el borde exterior del suplemento (cota). '
+        f'Control Shigley §8-9 (t.8-11: S_p = 830 MPa en 10.9; C = 1 y C = 0 como cotas): n_p = S_p·A_t/(C·P + F_i) = {830*245/(N2s + F_p):.2f}, '
+        f'n_L = (S_p·A_t − F_i)/(C·P) = {(830*245 - F_p)/N2s:.1f}, n_0 = F_i/(P(1 − C)) = {F_p/N2s:.0f} (ec. 8-28, 8-29 y separación).')
 add('G3', 'Suplemento ¾″ apretado por el bulón: retroceso por rozamiento', 'ISO 5049-1 §6.3.1, §6.3.2, t.12, t.13',
     f'T = F_t = {ft3/1e3:.2f} kN (sin ν) ≤ T_a = (F − N_a)·μ·n/ν_T = ({F_p/1e3:.1f} − {Na_c(l3)/1e3:.1f})·0,30·1/{NUT(l3)} = {Ta3/1e3:.1f} kN',
     u3, f'Al pie de la letra: se descuenta N_a (no la N real). Combinación que gobierna: {r3}, {p3}, LC {l3}. Un plano de rozamiento (suplemento–asiento); caras sin pintura (S-U22).')
@@ -136,12 +140,12 @@ add('G13', 'Ala inferior de la UPN: flexión local por la nariz de la grapa', 'I
 # 0,7·R_p0,2, con tuerca de la misma familia (ISO 7412 + ISO 4775 + ISO 7416, lista de CIRSOC 301 J.3).
 # G6 bordes del agujero (D-84: corte láser, t.J.3.4: 26)
 e6 = min(XE - XB, XB - XS0, B/2)
-add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'CIRSOC 301-2018 t.J.3.4 (borde cortado térmicamente)',
-    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5, {B:g}/2) = {e6:.1f} ≥ 26', 26/e6)
+add('G6', 'Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)', 'ISO 5049-1: sin requisito · CIRSOC 301-2018 t.J.3.4 (26, láser) · Shigley §8-12 (1,5 d = 30, criterio adoptado)',
+    f'mín({XE:g} − {XB:g}, {XB:g} − 37,5, {B:g}/2) = {e6:.1f} ≥ 1,5·20 = 30 (CIRSOC: 26)', 30/e6, 'Criterio del responsable (11/12): 1,5 d en todos los bordes.')
 # Largo del bulón: ISO 7412 M20×75 + tuerca ISO 4775 (m = 18) + 2 arandelas ISO 7416 (4), como en el STEP 11/12: sobresale 4,55
 grip = TG + TS + T + 2*4
-lmin = grip + 18 + 2*2.5
-L_B = 75                                               # STEP 11/12; sobresale L_B − grip − 18 = 4,55 (Shigley cap. 8: dos roscas más allá de la tuerca = 5) → S-U23
+lmin = grip + 18                                       # Shigley t.8-7: L > l + H
+L_B = 75                                               # Shigley t.8-7: L > l + H = 52,45 + 18 = 70,45; §8-3: ideal 1–2 roscas afuera (2,5–5) → 75 (4,55)
 masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*B*TG + (XE - XS0)*BS*TS)      # kg agregados por apoyo frente a A (sin la arandela-placa)
 geo = dict(asiento=(X_AS0, XE), ancho_asiento=W_AS, largo=B, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            sobresale=round(L_B - grip - 18, 2), luz_nariz_nominal=round(luz_nom, 2), luz_nariz_real=round(luz_real, 2), ancho_suplemento=BS, kg_extra_apoyo=round(masa - 7.85e-6*80*40*6.35, 2))
