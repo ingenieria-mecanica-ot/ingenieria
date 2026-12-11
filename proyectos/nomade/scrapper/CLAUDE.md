@@ -40,7 +40,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Fuentes de datos
 - Cargas (D-67, 9 dic): **corridas RISA V19_V2, contrapeso 35 kN** (Drive `10.03-Scrapper\RISA\Reportes\V19_V2`): sin diagonales en los postes de la cinta, postes y perfiles del carro corregidos. Son las finales para todas las verificaciones. Antes: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
 - Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
-- Rozamiento cinta–puente (D-70): corridas V19_Roz = V19_V2 + BLC 41, en `datos-risa/V19_Roz/` (6 de 7 posiciones al 10/12; ver su README).
+- Rozamiento cinta–puente (D-70): corridas V19_Roz = V19_V2 + BLC 41, en `datos-risa/V19_Roz/` (7 posiciones, 10–11 dic; ver su README).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
 - CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
 
