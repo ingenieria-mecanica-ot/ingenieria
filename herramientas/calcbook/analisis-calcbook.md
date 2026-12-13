@@ -205,6 +205,8 @@ Consecuencias:
 
 **Recomendación:** ISO 5049-1 para cargas, casos y fatiga; AISC 360-22 para resistencias de barras y uniones (la app trae ASD y LRFD); el chequeo ISO de tensiones admisibles va lado a lado como control. Cambia la regla 7 del proyecto: lo decide Fede.
 
+**DECISIÓN (Fede, 13 dic 2026, 17:51 ART):** se adopta "ISO 5049-1 para cargas, casos y fatiga + AISC 360-22 para resistencias; chequeo ISO lado a lado como control" para la app y para lo que está en diseño (carro, testera, contrapeso, antivuelco). El puente sigue con D-65/D-66 sin cambios. Pendiente: pasarla a `proyectos/nomade/scrapper/DECISIONES.md` con número propio (hay decisiones D-51 a D-66 en ramas sin mergear) y actualizar la regla 7 de las instrucciones del proyecto. Falta definir el esquema de factores ISO → AISC (ASD propuesto) antes del primer módulo.
+
 ## 13. ¿Nuestro CalcBook reemplaza a IDEA StatiCa?
 
 **No; se complementan.**
