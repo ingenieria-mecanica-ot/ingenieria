@@ -232,3 +232,35 @@ Consecuencias:
    - AISC Design Guide 1 (placas base), 29 (arriostramientos verticales, UFM) y 24 (uniones de tubos HSS);
    - AWS D1.1 (solo está la D1.2 de aluminio).
 3. **Decisión sobre la norma base** (§12).
+
+## 15. Rev. 2 (13 dic 2026): reportes, plantilla y infraestructura
+
+**Reportes de referencia.** 13 "Detailed Report" exportados de CalcBook con sus datos por defecto, en Drive `02 - Bibliografía Técnica/_referencias/CalcBook/` (CB-01 a CB-13). Son casos de prueba: cada módulo nuestro tiene que dar los mismos números con los mismos datos.
+
+| Módulo | Chequeos (según el reporte) | Referencias que cita el reporte |
+|---|---|---|
+| CB-01 Riostra vertical con cartela soldada (UFM) | Tracción, compresión, soldaduras, Whitmore | AISC 360 D2, E2, E3, J2, J4-5; Manual 8-5; Design Guide 29 |
+| CB-02 Doble ángulo | Corte, aplastamiento, desgarro, fluencia y rotura por corte, bloque de corte | J3-1, J3-6a/c, J4-3, J4-4, J4-5, B4.3b |
+| CB-03 Unión abulonada | Lo de CB-02 más tracción | J4-1, J4-2 |
+| CB-04 Placa base | Aplastamiento en hormigón | J8, J8-2 |
+| CB-05 Grupo de soldadura (rectángulo) | Método elástico | Manual Eq. 8-11, J2-4 |
+| CB-06 Unión soldada simple | Cordón, metal base | J2-4, J4-1, J4-5, J2.2b, tabla J2.5 |
+| CB-07 Shear tab | Grupo excéntrico de bulones, chapa, cordón | Manual 7-2a, 7-6a, 7-8a, Parte 10 |
+| CB-08 Carga puntual en ala | Líneas de fluencia | Sin cita |
+| CB-09 Cargas concentradas en alas | Flexión local del ala, fluencia del alma | J10.1, J10.2 |
+| CB-10 Corte en zona de panel | Panel del alma | J10.6 (J10-9) |
+| CB-11 Efecto palanca (T) | Prying | Manual Eq. 9-17, 9-18 |
+| CB-12 Bulón individual | Tracción y corte combinados | J3.8 |
+| CB-13 Flujo de corte en soldadura (W) | VQ/I | J2.4 |
+
+Las referencias de la tabla son las que imprime CalcBook; antes de usarlas en un módulo nuestro se leen en la norma (regla de lectura de normas). Normas que faltan para cubrirlos: AISC Steel Construction Manual 16.ª ed., Design Guides 1, 24 y 29, AWS D1.1.
+
+**Plantilla LaTeX.** Se agregó `plantillas/memoria-paso.sty` (rótulo por página, tabla resumen con barra de uso, datos al lado del esquema, bloque de verificación, paso con referencia a la derecha y desglose de factores D-65/D-66) y `plantillas/pasos.py` (genera esos bloques desde Python). La plantilla lo carga si existe; la plantilla completa sigue compilando igual. Demo: `python3 plantillas/pasos.py`.
+
+**Infraestructura recomendada.**
+1. Núcleo de cálculo en Python: un módulo por verificación, cada uno devuelve sus pasos (fórmula, sustitución, resultado, referencia). Unidades controladas en el código.
+2. Salida: LaTeX → PDF para la memoria (decisión de Fede) y HTML/KaTeX para pantalla, desde los mismos pasos.
+3. Entrada RISA-3D: los lectores de reportes que ya existen en `proyectos/nomade/scrapper/memorias/_cargas-v19/`, una combinación por chequeo.
+4. Entrada IDEA StatiCa: API REST de Connection; se leen los resultados y se ponen lado a lado como control.
+5. Pruebas: cada módulo contra su reporte CB-xx y contra una memoria nuestra ya verificada.
+6. App de escritorio: después, como interfaz sobre el mismo núcleo.

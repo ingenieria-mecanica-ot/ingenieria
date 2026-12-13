@@ -1,0 +1,108 @@
+% memoria-paso.sty — formato "paso a paso" de las memorias (propuesta Rev. 0, 13/12/2026)
+%
+% Toma la anatomía de los reportes de CalcBook (resumen con uso por chequeo,
+% datos al lado del esquema, fórmula -> valores -> resultado con la referencia
+% a la derecha) y la lleva a la marca Laurus. No copia código ni texto de CalcBook:
+% solo el orden de la información.
+%
+% Se carga desde plantilla_memoria.tex (después de definir los colores ok, bad,
+% warn, grua y laurusclaro). Los bloques los genera pasos.py desde calc.py.
+%
+% Comandos:
+%   \rotulo{proyecto}{memoria}{rev}{fecha}{autor}{revisor}   encabezado en cada página
+%   \begin{resumenverif} \filaresumen{...}x7 \end{resumenverif}
+%   \datosyesquema{<tabla de datos>}{<esquema tikz o \imagen>}
+%   \begin{verificacion}{titulo}{demanda}{capacidad}{uso}{estado}  ... \end{verificacion}
+%   \paso{titulo}{nota}{ecuacion general}{sustitucion}{resultado}{referencia}
+%   \factores{RISA xnu}{sin nu}{resistencia}{phi u Omega}{uso}{FS global}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{memoria-paso}[2026/12/13 pasos de verificacion estilo Laurus]
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{tabularx,booktabs,array,xcolor,amsmath,fancyhdr,lastpage,graphicx,tikz}
+
+\providecolor{ok}{HTML}{2C7A4B}
+\providecolor{bad}{HTML}{B0372B}
+\providecolor{warn}{HTML}{9A6200}
+\providecolor{grua}{HTML}{0A6836}
+\providecolor{laurusclaro}{HTML}{80C342}
+\colorlet{fondopaso}{grua!4}
+
+% ---------- rótulo en cada página ----------
+\newcommand{\rotulo}[6]{%
+  \fancypagestyle{rotulo}{%
+    \fancyhf{}%
+    \fancyhead[L]{\IfFileExists{marca/laurus-logo-sin-bajada.pdf}%
+      {\includegraphics[height=7mm]{marca/laurus-logo-sin-bajada.pdf}}{\textbf{\color{grua}Laurus}}}%
+    \fancyhead[C]{\footnotesize\begin{tabular}{@{}l@{}}\textbf{#1}\\#2\end{tabular}}%
+    \fancyhead[R]{\scriptsize\begin{tabular}{@{}r@{\ }l@{}}
+      Rev.:&#3\quad Fecha: #4\\ Autor:&#5\quad Revisó: #6\end{tabular}}%
+    \fancyfoot[C]{\scriptsize Laurus · Oficina técnica · Página \thepage\ de \pageref{LastPage}}%
+    \renewcommand{\headrulewidth}{0.6pt}%
+    \renewcommand{\headrule}{\color{grua}\hrule height 0.6pt}}%
+  \setlength{\headheight}{24pt}%
+  \pagestyle{rotulo}}
+
+% ---------- estado ----------
+\newcommand{\pastilla}[2]{\tcbox[on line,boxsep=0pt,left=3pt,right=3pt,top=1pt,bottom=1pt,
+  colback=#1!12,colframe=#1,boxrule=0.4pt,arc=2pt]{\scriptsize\bfseries\color{#1}#2}}
+\newcommand{\verifica}{\pastilla{ok}{VERIFICA}}
+\newcommand{\noverifica}{\pastilla{bad}{NO VERIFICA}}
+\newcommand{\aviso}{\pastilla{warn}{A VERIFICAR}}
+% barra de uso: \barrauso{0.62}
+\newcommand{\barrauso}[1]{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \pgfmathsetmacro{\u}{min(#1,1)}%
+  \pgfmathparse{#1>1?"bad":(#1>0.9?"warn":"ok")}\edef\c{\pgfmathresult}%
+  \colorbox{black!8}{\rlap{\color{\c}\rule{\u\dimexpr 18mm\relax}{2.2mm}}\hspace{18mm}}%
+  \endgroup}
+
+% ---------- tabla resumen ----------
+% columnas: verificación | combinación | demanda | capacidad | unidad | uso | estado
+\newenvironment{resumenverif}{%
+  \par\small\noindent
+  \tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}X l r r l r c c@{}}
+  \toprule
+  \textbf{Verificación}&\textbf{Combinación}&\textbf{Demanda}&\textbf{Capacidad}&
+  \textbf{Unidad}&\textbf{Uso}&&\textbf{Estado}\\ \midrule}%
+  {\bottomrule\endtabularx\par}
+% \filaresumen{texto}{comb}{dem}{cap}{unidad}{uso, número 0..}{estado}{gobierna: g o vacío}
+\newcommand{\filaresumen}[8]{%
+  \ifx g#8\relax\bfseries\fi #1&#2&#3&#4&#5&\pgfmathprintnumber[fixed,precision=0]{\fpeval{100*#6}}\,\%&
+  \barrauso{#6}&#7\\}
+
+% ---------- datos al lado del esquema ----------
+% \datosyesquema{<tabla de datos>}{<esquema tikz o \imagen>}
+\newcommand{\datosyesquema}[2]{%
+  \par\noindent\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\small #1\end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\centering #2\end{minipage}\par\medskip}
+
+% ---------- bloque de verificación ----------
+% \begin{verificacion}{título}{demanda}{capacidad}{uso (0..)}{\verifica}
+\newtcolorbox{verificacion}[5]{enhanced,breakable,
+  colback=white,colframe=grua,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,
+  title={\bfseries #1},coltitle=white,colbacktitle=grua,
+  before upper={%
+    \noindent\colorbox{fondopaso}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+      Demanda: \textbf{#2}\hfill Capacidad: \textbf{#3}\hfill
+      Uso: \textbf{\pgfmathprintnumber[fixed,precision=0]{\fpeval{100*#4}}\,\%}\ \barrauso{#4}\hfill #5}}\par\medskip}}
+
+% ---------- paso ----------
+% \paso{título}{nota}{ecuación general}{sustitución}{resultado}{referencia}
+\newcommand{\paso}[6]{%
+  \par\noindent\begin{minipage}[t]{0.76\linewidth}\vspace{0pt}%
+    \textbf{#1}\ifx\relax#2\relax\else\\{\footnotesize\color{black!70}#2}\fi
+    \vspace{-0.4\baselineskip}%
+    \begin{align*} #3 \\ &= #4 \\ &= \boxed{#5}\end{align*}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.22\linewidth}\vspace{2pt}\raggedleft
+    {\footnotesize\itshape\color{grua}#6}\end{minipage}\par
+  {\color{black!12}\hrule}\smallskip}
+
+% ---------- desglose de factores (regla D-65/D-66) ----------
+\newcommand{\factores}[6]{%
+  \par\smallskip\noindent{\footnotesize
+  \begin{tabularx}{\linewidth}{@{}XXXXXX@{}}\toprule
+  RISA $\times\nu$ & Sin $\nu$ & Resistencia & $\phi$ / $\Omega$ & Uso & FS global\\\midrule
+  #1&#2&#3&#4&#5&#6\\\bottomrule\end{tabularx}}\par}
+\endinput
