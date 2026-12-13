@@ -264,3 +264,26 @@ Las referencias de la tabla son las que imprime CalcBook; antes de usarlas en un
 4. Entrada IDEA StatiCa: API REST de Connection; se leen los resultados y se ponen lado a lado como control.
 5. Pruebas: cada módulo contra su reporte CB-xx y contra una memoria nuestra ya verificada.
 6. App de escritorio: después, como interfaz sobre el mismo núcleo.
+
+## 16. Rev. 3 (13 dic 2026, noche): formato B y CBFEM
+
+**Formato A descartado por Fede** (le faltaba pulido). Se sacaron `memoria-paso.sty` y `pasos.py` y la plantilla volvió a como estaba.
+
+**Formato B:** `herramientas/calcbook/formato-memoria/g8.py`. Mantiene la plantilla de la oficina y suma lo de CalcBook:
+- Hoja de resumen: datos generales, esquema acotado con símbolos por pieza ($t^{G8}$, $b^{PR}$…) al lado de las tablas de datos, y tabla de resultados.
+- Diagrama de fuerzas en las interfaces, con los valores sobre las flechas.
+- Cabecera por verificación: estado de carga, demanda, capacidad, uso y estado.
+- Pasos con un pictograma que resalta lo que se calcula, y la referencia debajo.
+
+Caso: cartela G8 del nudo A, con las resistencias en AISC 360-22. Las cláusulas se leyeron en la sesión: J2.4, tabla J2.5, J4.1, J4.3, J4.4, E1 y E3.
+
+**IDEA StatiCa (CBFEM).** El método lo describe el propio reporte del Nudo 1 (anexo teórico). Puntos principales:
+- Placas como cáscaras, malladas cada una por separado y unidas por vínculos de interpolación sin masa.
+- Acero elastoplástico ideal, con límite de deformación plástica del 5 %.
+- Soldaduras como elemento elastoplástico en esos vínculos.
+- Bulones como resortes no lineales, con contacto solo a compresión entre placas.
+- Hormigón como Winkler–Pasternak.
+- Cargas en el extremo de los segmentos de barra.
+- No linealidad geométrica en tubos y pandeo lineal (LBA).
+
+Todo eso se puede armar en Code_Aster con elementos de cáscara, VMIS_ISOT_LINE, LIAISON_MAIL/RBE, elementos discretos y contacto. El esfuerzo es grande y hay que validarlo contra IDEA en nudos ya corridos.
