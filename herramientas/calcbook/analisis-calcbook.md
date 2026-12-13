@@ -1,6 +1,6 @@
 # CalcBook: análisis de features y factibilidad de una app propia
 
-**Fecha:** 13 dic 2026 · **Pedido de:** Fede · **Estado:** investigación y propuesta (no se construyó la app; Fede decide)
+**Fecha:** 13 dic 2026 · **Rev. 1:** 13 dic 2026, recorrido de la app instalada, norma base y plan por fases (§11–§14) · **Pedido de:** Fede · **Estado:** investigación y propuesta (Fede eligió arrancar por la opción A)
 **Material leído en la sesión:** reporte de ejemplo `CalcBookReport.pdf` (25 páginas, completo), sitio www.calcbook.com (inicio, módulos, precios, descarga, about, legal/ToS, EULA y entradas del blog: placa base, bolt design, P-M, muro de contención), metadatos del instalador `CalcBook+Setup.exe` (no se ejecutó ni se desempaquetó).
 
 ---
@@ -160,3 +160,73 @@ El costo dominante es **escribir y verificar cada módulo**, no la tecnología.
 
 ---
 *Fuentes web leídas el 13 dic 2026: https://www.calcbook.com/ · /modules · /professional-pricing · /download · /about · /legal · /eula · /steel-beam-calculator · /post/base-plate-design · /post/bolt-design · /post/column-pm-interaction-diagram · /post/retaining-wall-design.*
+
+---
+
+# Rev. 1 — recorrido de la app, norma base y plan
+
+## 11. Recorrido de la app instalada (CalcBook v2.3.8, prueba gratuita, en la PC de Fede)
+
+**Ventana principal**
+- Barra de pestañas: una pestaña por cálculo (varios cálculos en un mismo archivo `.cb`), botón `+` para agregar, "Project Browser" para volver a la lista de proyectos (avisa si hay cambios sin guardar).
+- Izquierda, **Input** con dos pestañas: **Capacity** (geometría, materiales, opciones; secciones plegables) y **Demand** (cargas por tipo: D, L, Lr, S, E, W, para cada esfuerzo: momento, axil con signo "compresión +, levantamiento −", corte).
+- Botón `(i)` al lado de los datos con criterio (p. ej. Fnv, Ubs): ayuda contextual.
+- Recuadro fijo abajo a la izquierda: **Capacidad / Demanda / D/C** del chequeo que gobierna, con la combinación y "Design OK"; debajo, panel **Issues or Warnings**.
+- Derecha, **Output**: la memoria misma, en vivo. Encabezado con logo de la empresa, nombre de proyecto, descripción, Rev., fecha, autor, revisor, n.º de proyecto. **Design Summary** con planta y corte acotados que se redibujan (al cargar 500 kN aparece la flecha "P = 800 kN" mayorada en el corte) y tabla Demanda / Capacidad / DCR / OK con la combinación de cada fila. Sub-pestañas Design Summary / Input Summary / Demand Input Summary.
+- Debajo: **Demand Calculation** y **Capacity Calculation**, cada verificación plegable con "Expand All / Collapse All"; al expandir se ven los mismos pasos del PDF (fórmula, sustitución, resultado, referencia a la derecha, croquis al margen).
+- Barra superior derecha: aviso de cambios sin guardar, norma (AISC 16th Edition), método (LRFD), combinaciones (ASCE 7-22), buscar, imprimir/exportar, ajustes.
+
+**Combinaciones de carga:** ASCE 7-22, 7-16, 7-05, "None" o **combinaciones propias** ("Define New…"): juegos con nombre, LRFD o ASD, un factor por tipo de carga (D, L, Lr, S, E, W), importar/exportar. Solo esos seis tipos de carga: las cargas propias de ISO 5049-1 (material, excavación, rozamiento, efectos dinámicos, topes) no tienen casillero.
+
+**Ajustes:** método de diseño (LRFD/ASD) por cálculo; unidades (cambiarlas exige cálculo nuevo); valores por defecto (autor, revisor, matrícula, método para acero y para madera, unidades, pantalla de inicio); combinaciones; **datos de empresa** (varias empresas, logo, nombre, email) que salen en el encabezado.
+
+**Exportar PDF:** "Summary Output" (hoja resumen) o "Detailed Report" (todas las páginas y pasos), como el ejemplo.
+
+**Módulos habilitados en la prueba:** solo acero (soldadura, unión abulonada, unión soldada, placa base, arriostramiento vertical UFM, shear tab simple y doble, carga puntual sobre ala, cargas concentradas en alas, panel nodal, efecto palanca, bulón individual, soldadura de flujo de corte).
+
+**Qué copiamos de la experiencia (no del código):** entrada a la izquierda y memoria viva a la derecha; resumen fijo con el chequeo que gobierna; avisos; esquemas que se redibujan; secciones plegables; dos tipos de PDF; datos de empresa y valores por defecto.
+
+**Qué no se hace:** no se abre ni se descompila el `.exe` (el EULA lo prohíbe y no hace falta: todo el razonamiento por norma está escrito en el Detailed Report). La prueba gratuita es "solo para evaluación": sus reportes sirven para estudiar y para comparar números, no como cálculo de diseño.
+
+## 12. ¿AISC 360 como norma base y la ISO 5049-1 como chequeo final?
+
+**Opinión: a medias sí.** AISC 360 sirve como norma de **resistencias** (barras y uniones). No puede reemplazar a ISO 5049-1 en las **cargas**.
+
+Lo leído en la sesión:
+1. AISC 360-22 §B2: las cargas y combinaciones son "las del código de edificación aplicable"; si no hay, las de ASCE/SEI 7. §B3: LRFD (Ru ≤ φRn) o ASD (Ra ≤ Rn/Ω).
+2. ISO 5049-1 §1: fija las cargas, sus tipos y combinaciones para equipos móviles de manejo continuo de graneles, y nombra a los "scrapers" entre los equipos a los que se aplica adaptada. §4 y tabla 4: casos I, II y III. §5.3: tensión admisible = Rp0,2 dividido por un coeficiente de seguridad. §5.4: el pandeo se verifica "con las reglas nacionales existentes".
+3. AISC 360-22 Apéndice 3: fatiga cuando el número de ciclos de carga variable supera 20 000.
+
+Consecuencias:
+- ASCE 7 no tiene cargas de material, excavación, rozamiento de traslación, topes ni efectos dinámicos de estos equipos. Las cargas y los casos los sigue dando ISO 5049-1.
+- RISA y IDEA hacen el code check con AISC 360, y la propia ISO manda el pandeo a la norma nacional. Por eso usar AISC 360 para las resistencias **es coherente**.
+- El punto delicado son los factores. Los casos de ISO son de tensiones admisibles (×ν). Su par natural en AISC es **ASD** (carga del caso sin mayorar contra Rn/Ω), no LRFD. Hoy RISA compara cargas ×ν contra φRn (doble factor, ya anotado en la memoria del proyecto). Pasar de un esquema al otro es una interpretación: la decide Fede (normas §4.1) y queda como decisión.
+- **El puente no se toca:** está en producción, rigen D-65/D-66 y no se re-corre RISA. El cambio aplicaría a lo que está en diseño (carro, testera, contrapeso, antivuelco) y a la app.
+
+**Recomendación:** ISO 5049-1 para cargas, casos y fatiga; AISC 360-22 para resistencias de barras y uniones (la app trae ASD y LRFD); el chequeo ISO de tensiones admisibles va lado a lado como control. Cambia la regla 7 del proyecto: lo decide Fede.
+
+## 13. ¿Nuestro CalcBook reemplaza a IDEA StatiCa?
+
+**No; se complementan.**
+- CalcBook (y la app propia) resuelve **uniones tipo** con fórmulas cerradas de la norma: soldaduras, grupos de bulones, chapas, placas base. Reemplaza el cálculo a mano y las planillas.
+- IDEA StatiCa calcula **cualquier geometría** por elementos finitos de componentes (CBFEM): nudos de tubos, cartelas no estándar, rigidizadores. Los nudos del puente necesitan IDEA.
+- Lo que sí se puede: que la app lea los resultados de IDEA por su API REST (Connection REST API) y los pase al mismo formato de memoria, traducidos a nuestro criterio de factores.
+
+## 14. Plan por fases
+
+| Fase | Qué | Resultado | Depende de |
+|---|---|---|---|
+| **0. Recolección** (en curso) | Normas, reportes de ejemplo por módulo, catálogo de estilo y de esquemas, mapa módulo → cláusulas | Carpeta de referencia + tabla de módulos | Material que pase Fede (abajo) |
+| **1. Motor** | Motor Python + HTML/KaTeX → PDF A4 Laurus, con lo observado en §11: encabezado, resumen con chequeo que gobierna, resúmenes de entrada y de demanda, avisos, esquemas paramétricos, secciones plegables en pantalla, PDF resumen y detallado, combinaciones propias (casos ISO), datos de empresa y valores por defecto | Generador probado con el prototipo actual | Decisión de norma base (§12) |
+| **2. Módulos** | Por prioridad del proyecto: cordón de filete, grupo de soldaduras excéntrico, bulón individual, grupo de bulones, elementos de unión (fluencia, rotura, bloque de corte), efecto palanca, placa base, cargas locales en alas | Cada módulo validado 3 veces: cálculo a mano, mismo caso en CalcBook (mismos datos, deben dar igual) y revisión independiente | Fase 1 |
+| **3. Enlace con RISA** | Leer los resultados exportados de RISA (ya hay parsers en `proyectos/nomade/scrapper/memorias/_cargas-v19/`) y armar la demanda por barra y combinación, sin mezclar combinaciones (regla del 10 dic) | La demanda llega sola a cada módulo | Fase 2 |
+| **4. Enlace con IDEA** | Leer resultados de IDEA por su API REST y volcarlos al formato de memoria | Memorias de nudos con el mismo estilo | Licencia de IDEA vigente |
+| **5. Interfaz** | Primero web (artefacto): entrada a la izquierda, memoria viva a la derecha. Después, si conviene, `.exe` interno (Electron o Tauri), sin comercializar | App propia de la oficina | Fases 1–3 andando |
+
+**Lo que pido para la fase 0**
+1. **Reportes de CalcBook** "Detailed Report" de cada módulo de acero, con los datos por defecto y, si se puede, con un caso nuestro (p. ej. una unión del puente). Sirven como referencia de estilo y como "oráculo" para comparar números. Guardarlos en una carpeta de Drive, por ejemplo `02 - Bibliografía Técnica/_referencias/CalcBook/`.
+2. **Normas que faltan en la bibliografía** (hay AISC 360-22, ASCE 7-22, CIRSOC 301/302/304, ISO 5049-1, FEM 2.131):
+   - AISC Steel Construction Manual, 16.ª ed. (partes 7 a 10: grupos excéntricos de bulones y soldaduras, uniones simples; CalcBook cita "AISC Manual Eq. (8-5)");
+   - AISC Design Guide 1 (placas base), 29 (arriostramientos verticales, UFM) y 24 (uniones de tubos HSS);
+   - AWS D1.1 (solo está la D1.2 de aluminio).
+3. **Decisión sobre la norma base** (§12).
