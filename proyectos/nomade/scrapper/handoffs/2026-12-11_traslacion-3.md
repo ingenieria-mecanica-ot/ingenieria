@@ -21,3 +21,18 @@ Hilo «Traslación: rieles, ruedas, vía y motores». Rama `claude/project-threa
 
 ## Normas leídas en la sesión
 ISO 5049-1 §3.3.4, §3.3.7, tabla 4, §5.3, §6.1, tablas 10, 12–16; CIRSOC 301 J.3.1, J.3.8, J.3.9, J.2; Shigley §9-4 y tabla 9-2; DIN 536-1 tabla 1; FEM 2.131 §4-2.4 (9/12).
+
+## Agregado 13 dic 2026
+- Revisión independiente de las 3 memorias de PR #34: no se emiten.
+  - Rueda: dividir las combinaciones por ν choca con D-32; con las combinaciones de servicio 94–96 da 91 %.
+  - Motores: la adherencia rueda por rueda da μ 0,153.
+  - Tope: falta el barrido de rosca; con sección neta la barra da 84 %; faltan modos de falla.
+  - Siguen pendientes de Fede: la rueda con servicio y qué μ rige.
+- Requisitos de servicio R-01 a R-16 en `operacion/REQUISITOS.md` (D-TR9). Horas de traslación salen del simulador de FLB corrido con los requisitos (`operacion/horas_traslacion.py`):
+  - puente 10 035 h (T6);
+  - carro 7 207 h (T6).
+- **Impacto:** la rueda–riel del puente (Rev. 6) usaba 3322 h (T5) y el Ø250 verifica solo hasta 6300 h. Hay que rehacer el desgaste con T6.
+- Falta:
+  - espectro de carga (km, clase L) con las posiciones del carro y los grupos M;
+  - S-T01: espesores de la testera, medirlos del STEP;
+  - calidad del riel A75 (690 u 880).
