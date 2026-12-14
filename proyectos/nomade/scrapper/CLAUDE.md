@@ -61,7 +61,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Artefactos (carpeta "Nómade (arena)" en la página Artifacts de claude.ai)
 | Artefacto | Link |
 |---|---|
-| Puente recuperador (artefacto único del puente: resumen, unión cinta–puente, unión central, bridas, método) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
+| Puente recuperador (artefacto único del puente; por ahora solo la unión cinta–puente) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
 | Traslación (vías, rieles, ruedas, testeras, motores, topes y garras) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 | Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 |
 

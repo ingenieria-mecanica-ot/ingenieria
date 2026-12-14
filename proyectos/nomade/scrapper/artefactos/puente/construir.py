@@ -208,6 +208,8 @@ for f in ('grapa-piezas.pdf', 'memoria-union-cinta-puente-rev6.pdf'):
     (OUT / f).write_bytes((REV6 / f).read_bytes())
 cp = limpiar_cp(cp)
 (OUT / 'cinta-puente.html').write_text(cp.replace('<body>', '<body>' + nav('cinta-puente.html'), 1), encoding='utf-8')
+# Fede, 14 dic 18:21: por ahora el artefacto lleva solo la unión cinta–puente
+(OUT / 'solo-cinta-puente.html').write_text(cp, encoding='utf-8')
 
 # resumen
 head = re.search(r'<head>.*?</head>', (A / 'caminos-carga' / 'index.html').read_text(encoding='utf-8'), re.S).group(0)

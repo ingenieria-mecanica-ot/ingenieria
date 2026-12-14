@@ -20,3 +20,7 @@ Hilo: Unión cinta–puente (rama `claude/project-thread-hl8v0i`).
 
 ## Abierto en la memoria Rev. 6
 Barrido de rosca y apriete RCSC (faltan ISO 898-2 / 4775), torsión H3.2 (reporte M42), bloque de corte del ala de la UPN (CAD), filete 5 en bordes de 6,35 (J2.2b), AISC cap. K, presión de arandela sobre el asiento ¼″ y luz de llave, soportes de retorno en el CAD, IDEA del fijo, supuestos S-U07 y S-033.
+
+## Corrección (14 dic 18:21 ART)
+Fede: las pestañas Unión central, Bridas y Método habían perdido casi todo al recortarlas, porque el filtro automático sacaba los párrafos con cifras. Se retiraron y el artefacto quedó solo con la unión cinta–puente (versión 1797283316-58d4). Lo nuevo se agrega ahí. Al cerrar lo que falta, se arma el artefacto completo desde las páginas enteras del repo, actualizadas con planos, esquemas y simulaciones.
+Lección: no recortar páginas con filtros automáticos. Se migra el contenido completo y se revisa a mano qué está superado.
