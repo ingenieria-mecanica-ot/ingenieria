@@ -139,7 +139,7 @@ tx.append(r"""
 \section{Objeto, alcance y revisiones}
 Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el puente: par del motor, potencia y adherencia rueda--riel, con las fuerzas de traslación del modelo estructural.
 
-\textbf{Fuera del alcance:} dientes de la corona y el piñón, caja reductora, rodamientos y eje (componentes comerciales del Proveedor); freno; variador; rueda--riel (memoria propia).
+\textbf{Fuera del alcance:} dientes de la corona y el piñón, caja reductora, rodamientos y eje (componentes comerciales del Proveedor); variador (sin freno mecánico, decisión interna D-TR21); rueda--riel (memoria propia).
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
 0 & 14 dic 2026 & Emisión.\\\bottomrule
@@ -271,6 +271,7 @@ S-M04 & Pendiente de la vía & sin fijar; """ + fm(F_INC1, 3) + r"""\,kN por cad
 \item Aprobación de la interpretación I-M6.
 \item Si el puente avanza mientras el redler excava: con avance rige $F=""" + fm(F_DIS, 2) + r"""$\,kN; sin avance, """ + fm(ESIN['F'], 2) + r"""\,kN.
 \item Hoja del motorreductor (Proveedor): rendimiento de la caja, par de arranque e inercia del rotor.
+\item Retención sin freno mecánico (decisión interna D-TR21: variador con encoder): si el puente queda quieto mientras el redler excava, los motores retienen a velocidad cero; verificar el par y la ventilación de los motores TEM MS112M1-4 (5,5\,kW, IP55, S1, sin ventilación forzada) con el Fabricante.
 \item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II): la garantiza el Proveedor.
 \end{itemize}
 """)
