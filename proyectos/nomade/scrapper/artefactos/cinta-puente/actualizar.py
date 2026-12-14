@@ -244,7 +244,7 @@ TOP = f"""
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
-<br><b>Abierto:</b> orden de módulos a confirmar por Fede: con el STEP real (CT Movil REV L, 13/12) y orden libre, el mejor es 2-2-6 girado-2-3-3-2 desde z −9086 (empalmes a 345 del apoyo, mín. 325; diagonales libres salvo en el apoyo +4219, donde el bulón se corre 12 mm a lo largo de la cinta; rev-5/modulos/orden_libre.py), el choque con la estación de retorno, S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
+<br><b>Abierto:</b> orden de módulos a confirmar por Fede: con el STEP real (CT Movil REV L) y orden libre, sin mover bulones de la unión, el mejor es 2-2-6 girado-2-3-2-3 desde z −9086 (empalmes a 345 del apoyo, mín. 325; en +4219 la diagonal pasa 21 mm sobre la cabeza y la tapa 6 mm en planta: se aprieta la tuerca de abajo; soportes de retorno a correr en −4219 (21 mm), +6269 (135) y +8319 (139); rev-5/modulos/orden_libre.py y retorno.py), S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
 """
 
 VERIF = f"""
