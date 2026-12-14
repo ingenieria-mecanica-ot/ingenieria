@@ -123,3 +123,10 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Carro: 2 motrices del lado z = +750 (una sola testera) | Fede quiere motor en las dos testeras (14 dic); reemplazado por 4 motrices, 2 por testera (D-TR20). Verificaba (μ 0,067 / 0,059). |
 | Carro: 1 motor por testera, misma X y Z opuestas | No verifica la adherencia: rueda motriz del riel z = −750 con 8 kN, μ 0,253–0,288 > 0,25 en traslación; frenos al excavar 0,96–1,91 (14 dic). |
 | Carro: frenos al excavar contando solo los 2 del lado +750 con F_E/2 (232 N·m) y giro sumando valores absolutos (3,93 kN) | Revisión independiente (14 dic): no es conservador; riel por riel da 584 N·m y el giro con signo 5,49 kN (D-TR20 actualizada). |
+
+## Unión cinta–puente: espesores
+| Descartado | Motivo |
+|---|---|
+| Asiento y chapa vertical ½″ en los 20 deslizantes (D-75) | Sobrados con la grapa: pasan a ¼″ y ⅜″ (D-99, costo) |
+| Chapa vertical ¼″ en los deslizantes | Fatiga del pie de los filetes G8 = 1,25 |
+| Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
