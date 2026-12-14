@@ -20,8 +20,10 @@ Ta = 33.2e3                                      # ISO t.14, M20 10.9, μ 0,3, c
 FEXX = 480.0                                     # E70 (Fede 10/12: 70 ksi = 482,6 MPa; 480 del lado seguro). S-U09 cerrado
 phi_b, phi_w = 0.90, 0.60                        # CIRSOC 301-2018 F.1 y Tabla J.2.5
 CV = json.load(open(DAT / 'curvas_iso5049_t20_t21.json'))
-def sD(det, k, tr=True):
-    return float(np.interp(k, CV['kappa'], CV[f"C_{'t' if tr else 'c'}_{det}"]))
+SD_TUBO = fy_t/1.5                               # techo de la t.21 para el tubo grado I: σa del caso I = R_p0,2/1,5 (ISO §5.3; la t.21 rotula Fe 360 = 160 = t.6) (D-101)
+def sD(det, k, tr=True, tubo=False):
+    v = float(np.interp(k, CV['kappa'], CV[f"C_{'t' if tr else 'c'}_{det}"]))
+    return min(v, SD_TUBO) if tubo else v
 tDw_m1, tDp_m1 = 56.0, 65.0                      # t.24 clase C, κ = −1 (Rev. 3)
 
 # ------------------------------------------------------------------ datos RISA V2
@@ -580,14 +582,15 @@ for id_, g, nm in (('K1', 'fijo', 'fijo'), ('K2', 'desl', 'deslizante')):
 
 # ================================================================== FATIGA (clase C; caso I ÷ 1,5)
 srv = 1/1.5
-def PFAT(det, hi, lo, k, caso_fat, tr=None):
+def PFAT(det, hi, lo, k, caso_fat, tr=None, tubo=False):
     """Pasos comunes de fatiga ISO 5049-1 §7: relación κ y tensión límite σ_D de la t.21 (clase C, Fe 360)."""
     tr = (hi > 0) if tr is None else tr          # flexión de chapa: siempre hay una cara traccionada (tr=True)
     s_ = 'tracción' if tr else 'compresión'
     return [paso('Relación de tensiones', 'Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.',
                  r'\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{%s}{%s} = %s' % (L(lo), L(hi), B(k, 2, '')), ref='ISO 5049-1 §7.2.2'),
             paso('Tensión límite de fatiga', 'Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo %s, grupo %s; curva de %s de la t.21 para Fe 360.' % (caso_fat, det, s_),
-                 r'\sigma_D &= %s' % B(sD(det, k, tr)), ref='ISO 5049-1 §7.2.1, t.18, t.21')]
+                 r'\sigma_D &= %s' % B(sD(det, k, tr, tubo)), ref='ISO 5049-1 §7.2.1, t.18, t.21')] + ([paso('Techo del tubo', 'El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.',
+                 r'\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = %s' % B(SD_TUBO), ref='ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2')] if tubo else [])
 def corners(v):            # tensión de esquina desde los esfuerzos (tracción +): −N/A ± My/S ± Mz/S
     return [(-v[0] + sy*v[4]/40*1 + sz*v[5]/40*1) for sy in (1, -1) for sz in (1, -1)]
 for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
@@ -599,7 +602,7 @@ for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
                           for r in PF for v in (PF[r][p][s][str(lc)] for lc in GR['I'])])*srv
             for c in range(4):
                 col = V[:, c]; hi = col[np.argmax(abs(col))]; lo = col.min() if hi > 0 else col.max(); k = lo/hi if hi else 0
-                sd = sD('K3', k, hi > 0); u = abs(hi)/sd
+                sd = sD('K3', k, hi > 0, True); u = abs(hi)/sd
                 if u > best[0]: best = (u, hi, lo, k, sd, p, s)
     u, hi, lo, k, sd, p, s = best
     add(id_, 'Fatiga', f'Poste {nm}: pies de filete de cartelas y cubrejuntas', 'ISO 5049-1 §7, t.18 (342, 345, K3), t.21',
@@ -608,7 +611,7 @@ for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
         que=f'En el poste {nm}, el pie de los filetes de las cartelas y de las cubrejuntas es un punto de concentración de tensiones que se repite en cada pasada del carro.',
         pasos=[paso('Tensión de servicio en la esquina del poste', 'En las 4 esquinas, con los esfuerzos de cada combinación del caso I de las 7 posiciones del carro, divididos por $\\nu$ = 1,5 (cargas de servicio). Se toma la esquina y la estación con mayor uso (barra %s, estación %s).' % (p, s),
                      r'\sigma &= \Big(-\frac{N}{A}\pm\frac{M_y}{S}\pm\frac{M_z}{S}\Big)\frac{1}{1{,}5},\qquad A = %s%s,\ S = %s%s' % (L(A_p, 1), mm2, L(S_p, 0), mm3),
-                     r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(hi), B(lo)), ref='ISO 5049-1 §7.1')] + PFAT('K3', hi, lo, k, '342 y 345'))
+                     r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(hi), B(lo)), ref='ISO 5049-1 §7.1')] + PFAT('K3', hi, lo, k, '342 y 345', tubo=True))
 F3v, v, w = gov('fijo', '12', lambda v: abs(v[5])/bp/(a5*144)*srv, GR['I'])
 add('F3', 'Fatiga', 'Garganta de las cubrejuntas (fijo), corte alternado', 'ISO 5049-1 §7, t.24 (soldaduras, clase C)',
     f'τ_w = {F3v:.1f} MPa (κ = −1) ≤ τ_D = 56', F3v/tDw_m1, f'RISA {_RUN} ({donde(w)}).', 'fatiga', rz=_risa(v, w, _RUN),
@@ -625,12 +628,12 @@ add('F9', 'Fatiga', 'TS bajo el poste fijo: torsión alternada', 'ISO 5049-1 §7
                 r'\tau &= \frac{\tau_{I}}{1{,}5} = \frac{%s}{1{,}5} = %s' % (L(TS['M306|I']['tau']), B(taus)), ref='ISO 5049-1 §7.1'),
            paso('Tensión límite de fatiga en corte', 'Inversión completa ($\\kappa = -1$), metal base, clase de carga C.', r'\tau_D &= %s' % B(tDp_m1), ref='ISO 5049-1 t.24')])
 _g = TS['M306|I']; gmax, gmin = _g['smax']*srv, _g['smin']*srv
-g_hi, g_lo = (gmin, gmax) if abs(gmin) >= abs(gmax) else (gmax, gmin); kg = g_lo/g_hi; sdg = sD('K3', kg, g_hi > 0)
+g_hi, g_lo = (gmin, gmax) if abs(gmin) >= abs(gmax) else (gmax, gmin); kg = g_lo/g_hi; sdg = sD('K3', kg, g_hi > 0, True)
 add('F11', 'Fatiga', 'TS bajo el poste fijo: tensión normal global en los pies de filete', 'ISO 5049-1 §7, t.18 (345, K3), t.21',
     f'σ_max = {g_hi:.1f}; σ_min = {g_lo:.1f}; κ = {kg:.2f}; σ_D = {sdg:.1f}', abs(g_hi)/sdg, 'Extremos de toda la barra M42 (cota).', 'fatiga',
     que='La flexión global de la TS bajo el poste fijo pasa por los pies de los filetes del poste en cada pasada del carro.',
     pasos=[paso('Tensiones de servicio', 'Máxima y mínima tensión normal de toda la barra M42 en el caso I, divididas por 1,5 (se toman los extremos de la barra: lado seguro).',
-                r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(g_hi), B(g_lo)), ref='ISO 5049-1 §7.1')] + PFAT('K3', g_hi, g_lo, kg, '345'))
+                r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(g_hi), B(g_lo)), ref='ISO 5049-1 §7.1')] + PFAT('K3', g_hi, g_lo, kg, '345', tubo=True))
 def _f12(g):
     best = (0,)
     for p in PF[next(iter(PF))]:
@@ -641,7 +644,7 @@ def _f12(g):
                 for sz in (1, -1):
                     sg = [(-v[0]*1e3/Lw2 + (sy*v[4] + sz*v[5])*1e6*40/Iw2)/(0.707*W10[g])*srv for v in V]
                     hi = max(sg, key=abs); lo = min(sg) if hi > 0 else max(sg); k = lo/hi
-                    sd = sD('K4', k, hi > 0)
+                    sd = sD('K4', k, hi > 0, True)
                     if abs(hi)/sd > best[0]: best = (abs(hi)/sd, hi, lo, k, sd, p, s)
     return best
 for id_, nm, g in (('F12', 'fijo', 'fijo'), ('F12b', 'deslizante', 'desl')):
@@ -651,7 +654,7 @@ for id_, nm, g in (('F12', 'fijo', 'fijo'), ('F12b', 'deslizante', 'desl')):
         que=f'El filete asiento–poste del {nm} cambia de tensión en cada pasada del carro.',
         pasos=[paso('Tensión de servicio en la garganta', 'Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra %s, estación %s).' % (p, s),
                      r'\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot%d' % W10[g],
-                     r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(hi), B(lo)), ref='ISO 5049-1 §7.1')] + PFAT('K4', hi, lo, k, '452 (Supuesto S-U01)'))
+                     r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(hi), B(lo)), ref='ISO 5049-1 §7.1')] + PFAT('K4', hi, lo, k, '452 (Supuesto S-U01)', tubo=True))
 def _f12_3(g):
     best = (0,)
     for p in PF[next(iter(PF))]:
@@ -663,7 +666,7 @@ def _f12_3(g):
                 S = (-V[:, [0]]/_L3 + V[:, [4]]*z/_Iy + V[:, [5]]*_d[:, 0]/_Iz)/(0.707*W10[g])*srv      # [LC × puntos]
                 for j in range(S.shape[1]):
                     col = S[:, j]; hi = col[np.argmax(abs(col))]; lo = col.min() if hi > 0 else col.max(); k = lo/hi if hi else 0
-                    sd = sD('K4', k, hi > 0)
+                    sd = sD('K4', k, hi > 0, True)
                     if abs(hi)/sd > best[0]: best = (abs(hi)/sd, hi, lo, k, sd, p, s)
     return best
 for id_, nm, g in (('F12L', 'fijo', 'fijo'), ('F12bL', 'deslizante', 'desl')):

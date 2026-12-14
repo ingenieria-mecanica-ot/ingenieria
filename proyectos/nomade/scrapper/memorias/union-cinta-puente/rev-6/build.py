@@ -364,7 +364,7 @@ B['INTERPRETACIONES'] = ['\\item \\textbf{I-R6a}: en la grapa, toda la fuerza a 
                          '\\item \\textbf{I-R6e}: paredes de la TS con la resistencia nominal de CIRSOC 302 §8.1 y §8.2 y los $\\phi$ de AISC J10.2 y J4.5 (AISC no trae fórmula para chapa sobre tubo rectangular). — Decisión interna D-100.',
                          '\\item \\textbf{I-R6f}: clase A de AISC J3.9 ($\\mu=0{,}30$) para caras amoladas y cepilladas sin pintura. — Decisión interna D-100.',
                          '\\item \\textbf{I-R6g}: cartela G10 con $K=1{,}0$ (extremos soldados). — Decisión interna D-100.',
-                         '\\item \\textbf{I-R6h}: en los controles ISO de los filetes sobre tubo (S3, S8b, S10, S10P) y del pandeo de la cartela G10 (S8) se usan las t.10 y t.8 de Fe 360: el tubo grado I ($F_y=205$) no figura en la ISO 5049-1; la resistencia que rige es la de AISC J2.4, que depende del electrodo E70 y no pide verificar el metal base en filetes. — Estado: a confirmar.']
+                         '\\item \\textbf{I-R6h}: tubo grado I ($F_y=205$), que la ISO 5049-1 no lista: en fatiga se usan las curvas de la t.21 tal cual, con el techo horizontal igual al admisible del caso I de la §5.3, $205/1{,}5 = 136{,}7\\MPa$ (la t.21 rotula su techo Fe 360 = 160, el de la t.6); en los filetes sobre tubo, la t.10 de Fe 360 como control, porque la resistencia que rige es la de AISC J2.4 con el electrodo E70 y AISC no pide verificar el metal base en filetes. — Decisión interna D-101.']
 B['TABLA_DATOS'] = [fila('Acero de chapas (F-24)', '$F_y=235$, $F_u=360\\MPa$', 'Norma IRAM-IAS U 500-42:2000 t.1'),
                      fila('Acero de tubos sin costura (grado I)', '$F_y=205$, $F_u=310\\MPa$; espesor de diseño $0{,}93\\,t$', 'Norma IRAM-IAS U 500-218:2004 t.2; AISC 360-22 B4.2; Decisión interna D-94'),
                     fila('Electrodo E70', '$F_{EXX}=480\\MPa$', 'Decisión interna D-94'),
@@ -388,8 +388,7 @@ B['PENDIENTES'] = [                   '\\item Barrido de rosca del M20 con la tu
                    '\\item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.',
                    f'\\item CAD de los deslizantes: asiento {PA}, chapa vertical {PC} y postes ' + L_POSTE + ' mm más largos que los de los fijos, para mantener el nivel de la cinta; fijos con M20×50.',
                    '\\item Correr los 3 soportes de retorno de la cinta sobre el asiento (Tercero).',
-                   '\\item Interpretación I-R6h (tablas ISO de Fe 360 en filetes, cartelas y fatiga sobre tubo grado I): a definir.',
-                   '\\item Tamaño máximo del filete 5 en el borde del calce y de las cubrejuntas de 6,35: AISC J2.2(b) pide $t-2$ salvo que se indique en el plano que se completa el espesor.',
+                                      '\\item Tamaño máximo del filete 5 en el borde del calce y de las cubrejuntas de 6,35: AISC J2.2(b) pide $t-2$ salvo que se indique en el plano que se completa el espesor.',
                    '\\item Efectividad de los filetes sobre la cara del tubo (AISC 360-22 cap. K) en S3, S4 y S6: a justificar.',
                    '\\item Presión bajo la arandela del M20 pretensado sobre el asiento de ' + PA + ' y holgura de la llave contra el filete asiento–poste.',
                    '\\item Control con IDEA StatiCa del fijo.']
@@ -417,8 +416,7 @@ SUP = [
        dict(id='S-U21', dato='Fuerza de rozamiento por poste en V19\\_Roz', valor='$0{,}25\\,(N+|F_t|)$ con los máximos de servicio de cada posición', fuente='Supuesto; Decisión interna D-100', impacto='fijo', estado='cerrado'),
        dict(id='S-U26', dato='Juego de bulonería y largos', valor='ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×70 deslizante, M20×50 fijo', fuente='Decisión interna D-87', impacto='bulones', estado='cerrado'),
        dict(id='S-U27', dato='Material de la UPN 140 de la cinta', valor='F-24', fuente='Tercero (fabricante de la cinta)', impacto='ala de la UPN', estado='cerrado'),
-       dict(id='I-R6h', dato='Tablas ISO de Fe 360 (t.10, t.8, t.21) en filetes y cartelas sobre tubo grado I', valor='tablas de Fe 360 sin escalar', fuente='Interpretación', impacto='controles ISO S3, S8, S8b, S10, S10P; fatiga F1, F9, F11, F12', estado='a definir'),
-       dict(id='S-U07', dato='Mínimo del ciclo de $F_t$ en el apoyo fijo', valor='$\\kappa$ de los casos I de las posiciones de RISA', fuente='Modelo estructural', impacto='fatiga del fijo', estado='a verificar'),
+              dict(id='S-U07', dato='Mínimo del ciclo de $F_t$ en el apoyo fijo', valor='$\\kappa$ de los casos I de las posiciones de RISA', fuente='Modelo estructural', impacto='fatiga del fijo', estado='a verificar'),
        dict(id='S-033', dato='Estructura de los reportes de RISA V19', valor='bloques y columnas según el README de las corridas', fuente='Modelo estructural', impacto='todos los esfuerzos', estado='a verificar'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 

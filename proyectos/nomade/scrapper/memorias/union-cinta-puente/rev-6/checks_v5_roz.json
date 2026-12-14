@@ -2592,8 +2592,8 @@
    "grupo": "Fatiga",
    "titulo": "Poste fijo: pies de filete de cartelas y cubrejuntas",
    "ref": "ISO 5049-1 §7, t.18 (342, 345, K3), t.21",
-   "eq": "σ_max = -72.6; σ_min = -61.6 MPa; κ = 0.85; σ_D = 159.5",
-   "U": 0.455,
+   "eq": "σ_max = -72.6; σ_min = -61.6 MPa; κ = 0.85; σ_D = 136.7",
+   "U": 0.531,
    "Uc": null,
    "nota": "M306, est. 1; 7 posiciones × LC 8–17, ÷1,5, contrapeso 35 kN. Esquinas con N, My, Mz de RISA.",
    "tipo": "fatiga",
@@ -2601,7 +2601,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 2.2,
+   "FS": 1.88,
    "opc": null,
    "pasos": [
     {
@@ -2625,9 +2625,17 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de compresión de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{159{,}5\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{136{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2674,6 +2682,14 @@
       "\\sigma_D &= \\boxed{44{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2805,6 +2821,14 @@
       "\\sigma_D &= \\boxed{53{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2815,8 +2839,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste (6, fijo)",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -90.5; σ_min = -83.5; κ = 0.92; σ_D = 158.8",
-   "U": 0.57,
+   "eq": "σ_max = -90.5; σ_min = -83.5; κ = 0.92; σ_D = 136.7",
+   "U": 0.662,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5.",
    "tipo": "fatiga",
@@ -2824,7 +2848,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.76,
+   "FS": 1.51,
    "opc": null,
    "pasos": [
     {
@@ -2848,9 +2872,17 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{158{,}8\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{136{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2897,6 +2929,14 @@
       "\\sigma_D &= \\boxed{34{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2907,8 +2947,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste en 3 lados (L), fijo",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -111.1; σ_min = -102.2; κ = 0.92; σ_D = 158.7",
-   "U": 0.7,
+   "eq": "σ_max = -111.1; σ_min = -102.2; κ = 0.92; σ_D = 136.7",
+   "U": 0.813,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5. Grupo de 3 lados de S10L.",
    "tipo": "fatiga",
@@ -2916,7 +2956,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.43,
+   "FS": 1.23,
    "opc": "B",
    "pasos": [],
    "rz": null,

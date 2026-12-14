@@ -249,7 +249,7 @@ Común & poste 80×80×6,35; bulones ISO 7412 10.9 pretensados\\
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
 Resistencia, AISC 360-22: DCR máximo (Fijo: separación y bordes de los agujeros) & 0{,}87 & \cumple\\
-Fatiga, ISO 5049-1: uso máximo (Garganta de las cubrejuntas (fijo), corte alternado) & 0{,}65 & \cumple\\
+Fatiga, ISO 5049-1: uso máximo (Filete asiento–poste (6, fijo)) & 0{,}66 & \cumple\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -268,7 +268,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-I-R6h tablas ISO de Fe 360 (t.10, t.8, t.21) en filetes y cartelas sobre tubo grado I; S-U07 mínimo del ciclo de $F_t$ en el apoyo fijo; S-033 estructura de los reportes de RISA V19.
+S-U07 mínimo del ciclo de $F_t$ en el apoyo fijo; S-033 estructura de los reportes de RISA V19.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -327,7 +327,7 @@ RISA-3D V19\_V2 y V19\_Roz & Esfuerzos por barra, estación y combinación, ya $
 \item \textbf{I-R6e}: paredes de la TS con la resistencia nominal de CIRSOC 302 §8.1 y §8.2 y los $\phi$ de AISC J10.2 y J4.5 (AISC no trae fórmula para chapa sobre tubo rectangular). — Decisión interna D-100.
 \item \textbf{I-R6f}: clase A de AISC J3.9 ($\mu=0{,}30$) para caras amoladas y cepilladas sin pintura. — Decisión interna D-100.
 \item \textbf{I-R6g}: cartela G10 con $K=1{,}0$ (extremos soldados). — Decisión interna D-100.
-\item \textbf{I-R6h}: en los controles ISO de los filetes sobre tubo (S3, S8b, S10, S10P) y del pandeo de la cartela G10 (S8) se usan las t.10 y t.8 de Fe 360: el tubo grado I ($F_y=205$) no figura en la ISO 5049-1; la resistencia que rige es la de AISC J2.4, que depende del electrodo E70 y no pide verificar el metal base en filetes. — Estado: a confirmar.
+\item \textbf{I-R6h}: tubo grado I ($F_y=205$), que la ISO 5049-1 no lista: en fatiga se usan las curvas de la t.21 tal cual, con el techo horizontal igual al admisible del caso I de la §5.3, $205/1{,}5 = 136{,}7\MPa$ (la t.21 rotula su techo Fe 360 = 160, el de la t.6); en los filetes sobre tubo, la t.10 de Fe 360 como control, porque la resistencia que rige es la de AISC J2.4 con el electrodo E70 y AISC no pide verificar el metal base en filetes. — Decisión interna D-101.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -416,10 +416,10 @@ Filetes chapa vertical–asiento (6 + 5), fijo & 0{,}12 & \okbox\\
 L asiento + chapa (fijo): voladizo de 60 a flexión vertical & 0{,}02 & \okbox\\
 Bulones del fijo: tracción con palanca & 0{,}01 & \okbox\\
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos fijos (2): fatiga, ISO 5049-1}\\\cmidrule(r){1-3}
-\textbf{Garganta de las cubrejuntas (fijo), corte alternado} & \textbf{0{,}65} & \okbox\\
+\textbf{Filete asiento–poste (6, fijo)} & \textbf{0{,}66} & \okbox\\
+Garganta de las cubrejuntas (fijo), corte alternado & 0{,}65 & \okbox\\
 TS bajo el poste fijo: tensión normal global en los pies de filete & 0{,}61 & \okbox\\
-Filete asiento–poste (6, fijo) & 0{,}57 & \okbox\\
-Poste fijo: pies de filete de cartelas y cubrejuntas & 0{,}46 & \okbox\\
+Poste fijo: pies de filete de cartelas y cubrejuntas & 0{,}53 & \okbox\\
 TS bajo el poste fijo: torsión alternada & 0{,}32 & \okbox\\
 Chapa vertical: pie de los filetes (metal base) (fijo, ½″, asiento 94) & 0{,}31 & \okbox\\
 Asiento: pie de los filetes de la chapa vertical (fijo, ½″, asiento 94) & 0{,}24 & \okbox\\
@@ -722,19 +722,21 @@ J_w &= 2\,I_w = 403\,697\,\mathrm{mm^3},\qquad r = \sqrt{40^2+(l_f/2)^2} = 48{,}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{25{,}2}{216{,}0} = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}14, factor de seguridad sin $\nu$ 9{,}31.}
-\chequeo{Filete asiento–poste (6, fijo)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}57}{\okbox}
+\chequeo{Filete asiento–poste (6, fijo)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}66}{\okbox}
 \par\noindent{\small El filete asiento–poste del fijo cambia de tensión en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la garganta}{Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M308, estación 4).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot6\\[3pt]
 \sigma_{max} &= \boxed{-90{,}5\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{-83{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-83{,}5}{-90{,}5} = \boxed{0{,}92}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
-\paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{158{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}57}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
+\paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
+\paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}66}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
 \chequeo{Filete asiento–poste (5, deslizante)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}23}{\okbox}
 \par\noindent{\small El filete asiento–poste del deslizante cambia de tensión en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la garganta}{Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M647, estación 4).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot5\\[3pt]
 \sigma_{max} &= \boxed{-7{,}7\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{4{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{4{,}9}{-7{,}7} = \boxed{-0{,}63}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{34{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
+\paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
 
 % =====================================================================
@@ -977,19 +979,21 @@ C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = \boxed{64\,047\,\mathrm{mm^3}}\en
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{153{,}4}{216{,}0} = \boxed{0{,}71}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}91, factor de seguridad sin $\nu$ 1{,}65.}
-\chequeo{Poste fijo: pies de filete de cartelas y cubrejuntas}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}46}{\okbox}
+\chequeo{Poste fijo: pies de filete de cartelas y cubrejuntas}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}53}{\okbox}
 \par\noindent{\small En el poste fijo, el pie de los filetes de las cartelas y de las cubrejuntas es un punto de concentración de tensiones que se repite en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la esquina del poste}{En las 4 esquinas, con los esfuerzos de cada combinación del caso I de las 7 posiciones del carro, divididos por $\nu$ = 1,5 (cargas de servicio). Se toma la esquina y la estación con mayor uso (barra M306, estación 1).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \Big(-\frac{N}{A}\pm\frac{M_y}{S}\pm\frac{M_z}{S}\Big)\frac{1}{1{,}5},\qquad A = 1769{,}4\,\mathrm{mm^2},\ S = 38\,750\,\mathrm{mm^3}\\[3pt]
 \sigma_{max} &= \boxed{-72{,}6\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{-61{,}6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-61{,}6}{-72{,}6} = \boxed{0{,}85}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
-\paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{159{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (342, 345, K3), t.21}
+\paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
+\paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}53}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (342, 345, K3), t.21}
 \chequeo{Poste deslizante: pies de filete de cartelas y cubrejuntas}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}15}{\okbox}
 \par\noindent{\small En el poste deslizante, el pie de los filetes de las cartelas y de las cubrejuntas es un punto de concentración de tensiones que se repite en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la esquina del poste}{En las 4 esquinas, con los esfuerzos de cada combinación del caso I de las 7 posiciones del carro, divididos por $\nu$ = 1,5 (cargas de servicio). Se toma la esquina y la estación con mayor uso (barra M646, estación 1).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \Big(-\frac{N}{A}\pm\frac{M_y}{S}\pm\frac{M_z}{S}\Big)\frac{1}{1{,}5},\qquad A = 1769{,}4\,\mathrm{mm^2},\ S = 38\,750\,\mathrm{mm^3}\\[3pt]
 \sigma_{max} &= \boxed{6{,}7\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{-5{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-5{,}8}{6{,}7} = \boxed{-0{,}86}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de tracción de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{44{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
+\paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (342, 345, K3), t.21}
 \chequeo{Garganta de las cubrejuntas (fijo), corte alternado}{Barra M306 · LC 8 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{—}{—}{0{,}65}{\okbox}
 \par\noindent{\small La garganta del filete de las cubrejuntas del fijo recibe un corte que cambia de signo con la pasada del carro.}\par\medskip
@@ -1007,6 +1011,7 @@ C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = \boxed{64\,047\,\mathrm{mm^3}}\en
 \paso{Tensiones de servicio}{Máxima y mínima tensión normal de toda la barra M42 en el caso I, divididas por 1,5 (se toman los extremos de la barra: lado seguro).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{max} &= \boxed{-32{,}4\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{26{,}4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{26{,}4}{-32{,}4} = \boxed{-0{,}82}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 345, grupo K3; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{53{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
+\paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (345, K3), t.21}
 
 % =====================================================================
@@ -1035,7 +1040,7 @@ Las curvas K3 y K4 de la t.21 que usa el cálculo se cotejaron contra la página
 Elemento & Resultado & Estado\\\midrule
 %% BEGIN:TABLA_RESUMEN
 {\footnotesize Fijo, resistencia} & {\footnotesize Fijo: separación y bordes de los agujeros: DCR 0{,}87} & {\footnotesize \cumple}\\
-{\footnotesize Fijo, fatiga} & {\footnotesize Garganta de las cubrejuntas (fijo), corte alternado: uso 0{,}65} & {\footnotesize \cumple}\\
+{\footnotesize Fijo, fatiga} & {\footnotesize Filete asiento–poste (6, fijo): uso 0{,}66} & {\footnotesize \cumple}\\
 {\footnotesize Deslizante, resistencia} & {\footnotesize Distancias a borde del agujero Ø22 (grapa, suplemento, asiento): DCR 0{,}82} & {\footnotesize \cumple}\\
 {\footnotesize Deslizante, fatiga} & {\footnotesize Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje: uso 0{,}56} & {\footnotesize \cumple}\\
 %% END:TABLA_RESUMEN
@@ -1043,7 +1048,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ¼″ y chapa vertical ⅜″. Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}65. \textbf{Estado: a verificar} hasta cerrar los pendientes.
+\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ¼″ y chapa vertical ⅜″. Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}66. \textbf{Estado: a verificar} hasta cerrar los pendientes.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -1067,7 +1072,6 @@ S-U19 & Equivalencia F-24 y Fe 360 para las tablas de la ISO & $F_y=235$ en los 
 S-U21 & Fuerza de rozamiento por poste en V19\_Roz & $0{,}25\,(N+|F_t|)$ con los máximos de servicio de cada posición & Supuesto; Decisión interna D-100 & fijo & cerrado\\
 S-U26 & Juego de bulonería y largos & ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×70 deslizante, M20×50 fijo & Decisión interna D-87 & bulones & cerrado\\
 S-U27 & Material de la UPN 140 de la cinta & F-24 & Tercero (fabricante de la cinta) & ala de la UPN & cerrado\\
-I-R6h & Tablas ISO de Fe 360 (t.10, t.8, t.21) en filetes y cartelas sobre tubo grado I & tablas de Fe 360 sin escalar & Interpretación & controles ISO S3, S8, S8b, S10, S10P; fatiga F1, F9, F11, F12 & a definir\\
 S-U07 & Mínimo del ciclo de $F_t$ en el apoyo fijo & $\kappa$ de los casos I de las posiciones de RISA & Modelo estructural & fatiga del fijo & a verificar\\
 S-033 & Estructura de los reportes de RISA V19 & bloques y columnas según el README de las corridas & Modelo estructural & todos los esfuerzos & a verificar\\
 S-U28 & Caras de rozamiento & suplemento–asiento y alma de la UPN en los fijos sin pintura & Decisión interna & G3, S15 & cerrado\\
@@ -1104,7 +1108,6 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.
 \item CAD de los deslizantes: asiento ¼″, chapa vertical ⅜″ y postes 6,35 mm más largos que los de los fijos, para mantener el nivel de la cinta; fijos con M20×50.
 \item Correr los 3 soportes de retorno de la cinta sobre el asiento (Tercero).
-\item Interpretación I-R6h (tablas ISO de Fe 360 en filetes, cartelas y fatiga sobre tubo grado I): a definir.
 \item Tamaño máximo del filete 5 en el borde del calce y de las cubrejuntas de 6,35: AISC J2.2(b) pide $t-2$ salvo que se indique en el plano que se completa el espesor.
 \item Efectividad de los filetes sobre la cara del tubo (AISC 360-22 cap. K) en S3, S4 y S6: a justificar.
 \item Presión bajo la arandela del M20 pretensado sobre el asiento de ¼″ y holgura de la llave contra el filete asiento–poste.

@@ -73,3 +73,5 @@ Lección: el material de los tubos cambió tarde (D-94) y tocó tres scripts; la
 | E = 210 000 en el código | 200 000 (AISC) |
 
 Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle anterior en checks que no se renombraron. Al cambiar un detalle, buscar en los scripts toda referencia a la pieza que se va (h_b, "bulón").
+
+- 14 dic, D-101: techo de la t.21 para tubo = 205/1,5 (F12 0,57 → 0,66). Primera propuesta decía "escalar" las tablas: mal dicho, se pierde trazabilidad; lo correcto es el techo por §5.3 con las curvas intactas.
