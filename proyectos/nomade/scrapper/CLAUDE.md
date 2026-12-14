@@ -61,19 +61,11 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Artefactos (carpeta "Nómade (arena)" en la página Artifacts de claude.ai)
 | Artefacto | Link |
 |---|---|
-| Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV |
-| Unión central del puente (base de la plantilla de estilo) | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 |
-| Vías de rodadura | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 |
+| Puente recuperador (artefacto único del puente: resumen, unión cinta–puente, unión central, bridas, método) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
+| Traslación (vías, rieles, ruedas, testeras, motores, topes y garras) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 | Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 |
-| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
-| Vía del puente: apoyo con el espacio real | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ |
-| Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb |
-| Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm |
-| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
-| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
-| Tope de fin de vía del puente | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 
-- El "cuaderno de diseño" del puente se actualiza con cada idea o recomendación acordada, en el mismo estilo (3D interactivos con controles).
+- Un solo artefacto por sistema (Fede, 14 dic): se actualiza siempre el mismo, sin mezclar información superada. El del puente se arma con `artefactos/puente/construir.py`. Historia: `artefactos/INDICE.md`.
 - Desde el 9 dic los 10 artefactos accesibles están en la plantilla de estilo única (marca Laurus, tema claro/oscuro, fórmulas en LaTeX, D-51); fuentes y herramienta en `artefactos/`. «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).
 - "Mapas de presión bajo placas de pie" es de otra persona y no está en la carpeta. Link: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
 
