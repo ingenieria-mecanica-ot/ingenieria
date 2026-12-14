@@ -15,9 +15,14 @@ T_LIM = [('T0', 0, 200), ('T1', 200, 400), ('T2', 400, 800), ('T3', 800, 1600), 
 C1A = [(200, .66), (160, .72), (125, .77), (112, .79), (100, .82), (90, .84), (80, .87), (71, .89), (63, .91), (56, .92), (50, .94), (45, .96),
        (40, .97), (35.5, .99), (31.5, 1.0), (28, 1.02), (25, 1.03), (22.4, 1.04), (20, 1.06), (18, 1.07), (16, 1.09), (14, 1.1), (12.5, 1.11),
        (11.2, 1.12), (10, 1.13), (8, 1.14), (6.3, 1.15), (5.6, 1.16), (5, 1.17)]   # T.4-2.4.1.4.a [rpm, C1]
-def c1(v, D):   # sin interpolar: fila tabulada de velocidad de giro igual o mayor (C1 menor, del lado seguro)
+C1B = {200: {10: 1.09, 12.5: 1.06, 16: 1.03, 20: 1.0}, 250: {10: 1.11, 12.5: 1.09, 16: 1.06, 20: 1.03},
+       315: {10: 1.13, 12.5: 1.11, 16: 1.09, 20: 1.06}}   # T.4-2.4.1.4.b [D mm][v m/min] -> C1 (leída 14/12)
+def c1_tab_a(v, D):   # sin interpolar: fila tabulada de velocidad de giro igual o mayor (C1 menor, del lado seguro)
     n = v / (math.pi * D / 1000)   # v [m/min], D [mm] -> n [rpm]
     return n, [c for rpm, c in C1A if rpm >= n][-1]
+def c1(v, D):   # T.4-2.4.1.4.b da C1 directo cuando D y v están tabulados; si no, tabla .a del lado seguro
+    n, ca = c1_tab_a(v, D)
+    return n, C1B.get(D, {}).get(v, ca)
 def clase(T): return next(k for k, lo, hi in T_LIM if lo < T <= hi or (k == 'T0' and T <= hi))
 def c2(T):
     k = clase(T); i = int(k[1])

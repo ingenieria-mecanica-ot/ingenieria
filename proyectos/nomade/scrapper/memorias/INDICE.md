@@ -27,7 +27,8 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
 | `motores-traslacion-puente/rev-1/` | 2026-12-11 | Motores de traslación del puente con V19_V2 | A verificar |
-| `rueda-riel-puente/rev-7/` | 2026-12-14 | Rueda–riel del puente, clase T6 (10 035 h), 20 m/min, riel grado 880: desgaste 101 % (NO verifica con Rm 570; 90 % con Rm > 600) | A verificar |
+| `rueda-riel-puente/rev-7/` | 2026-12-14 | Rueda–riel del puente, clase T6 (10 035 h), 20 m/min, riel grado 880, C1 1,03 (tabla .b): desgaste 99,8 % (verifica sin margen; 89 % con Rm > 600) | A verificar |
+| `topes-fin-via-puente/rev-1/` | 2026-12-14 | Tope de fin de vía: F = μΣP 63,2 kN (una testera), M20×110 10.9 + ISO 4775, barra con arista en z = 90; máx. 88 % (barra) | A verificar |
 | `motores-traslacion-puente/rev-2/` | 2026-12-14 | Motores TEM 5,5 kW a 1440 rpm; adherencia rueda por rueda 61 % (ISO μ 0,25), FEM 76 %; par 32–58 % | A verificar |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |

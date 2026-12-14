@@ -32,7 +32,7 @@ M_N = P_M / (N_M * 2 * math.pi / 60)       # N·m nominal del motor
 V_NOM = math.pi * D_B / 1000 * N_M / I_TOT # m/min a velocidad nominal del motor
 assert abs(I_TOT - 45.789) < 0.01 and abs(M_N - 36.47) < 0.05 and 24 < V_NOM < 25
 
-# ---------------- fuerzas de traslación (sin ν) y adherencia por riel
+# ---------------- fuerzas de traslación (sin ν) y adherencia rueda por rueda (D-TR11)
 def env(lcs, nu=True):
     best = None
     for p, Rp in R.items():
@@ -69,8 +69,8 @@ print(E, A, 'Mn', M_N, 'ETA_MIN', ETA_MIN, U, 'P', P_REQ, 'Uadh', U_ADH, U_ADH_F
 
 def lcnom(k): return f"{E[k]['p'].replace('_', ' / ')}, LC {E[k]['lc']}"
 P = dict(titulo='Motores de traslación del puente', subtitulo='Testera comercial de 80 t: 4 motores TEM MS112M1-4 de 5,5 kW, caja 1:30 y corona--piñón Z58/Z38 — fuerzas de RISA V19\\_V2',
-         titulo_corto='Motores de traslación del puente', rev='2', fecha='14 de diciembre de 2026', norma_base='ISO 5049-1:1994 §3.3.4 y §5.3 (rige)',
-         normas_compl='FEM 2.131/2.132 (1997) §2-5 y §2-2.3.4 (control)', origen_cargas='RISA V19\\_V2 (contrapeso 35\\,kN): reacciones Z e Y, 4 apoyos, / $\\nu$',
+         titulo_corto='Motores de traslación del puente', rev='2', fecha='14 de diciembre de 2026', norma_base='FEM 2.131/2.132 (1997) §2-5; ISO 5049-1 §3.3.4 rige la adherencia',
+         normas_compl='ISO 5049-1 §5.3; FEM §2-2.3.4 (control de adherencia)', origen_cargas='RISA V19\\_V2 (contrapeso 35\\,kN): reacciones Z e Y, 4 apoyos, / $\\nu$',
          origen_geometria='STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda», banda Ø250', scripts='\\texttt{reacciones\\_xyz\\_v19.py}, \\texttt{calc.py}',
          objeto=('Verificar que los 4 motorreductores de la testera comercial de 80\\,t pueden mover el puente con las fuerzas de traslación de RISA V19\\_V2 (contrapeso de 35\\,kN) '
                  '(par del motor, potencia y velocidad) y que la adherencia rueda--riel alcanza para transmitir esa fuerza.'),
@@ -78,27 +78,27 @@ P = dict(titulo='Motores de traslación del puente', subtitulo='Testera comercia
          recomendacion=(f"Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\\nu$ es {fm(F_DIS,1)}\\,kN y pide en cada motor "
                         f"{fm(M_REQ_ETA,1)}\\,N·m/$\\eta$ contra {fm(M_N,1)}\\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que {fm(ETA_MIN,2)} "
                         f"(con $\\eta=0{{,}}9$ el uso es {pct(U[0.9])}; con 0,5, {pct(U[0.5])}). La adherencia pide $\\mu={fm(AG['mu'],3)}$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 ({pct(U_ADH)}; control FEM 0,20: {pct(U_ADH_FEM)}). "
-                        f"Falta el rendimiento real de la caja 1:30 (S2) para cerrar; con cualquier caja de engranajes verifica."))
+                        f"Falta el rendimiento real de la caja 1:30 (S2, S-M02) para cerrar; con cualquier caja de engranajes verifica. Las interpretaciones 1 a 3 esperan la aprobación del responsable."))
 B = {}
 B['CASOS'] = [fila('(1) Par en el motor', '$M=F\\,r/(n_m\\,i\\,\\eta)\\le M_N$'), fila('(2) Adherencia', '$(F/4)/P_{rueda}\\le\\mu$'), fila('(3) Velocidad', '$v=\\pi D\\,n/i$')]
-B['RESUMEN_PORTADA'] = [fila('(1) Par del motor, $\\eta=0{,}9$\\supu{S2}', pct(U[0.9]), estado(U[0.9])), fila('(1) Rendimiento mínimo necesario', fm(ETA_MIN, 2), '—'),
+B['RESUMEN_PORTADA'] = [fila('(1) Par del motor, $\\eta=0{,}9$\\supu{S2 (S-M02)}', pct(U[0.9]), estado(U[0.9])), fila('(1) Rendimiento mínimo necesario', fm(ETA_MIN, 2), '—'),
                         fila('(2) Adherencia, ISO $\\mu=0{,}25$', pct(U_ADH), estado(U_ADH))]
-B['REVISIONES'] = [fila('0', P['fecha'], 'Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).'),
-                   fila('1', P['fecha'], 'Cargas de RISA V19\\_V2 con contrapeso de 35\\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\\_V2\\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.'),
+B['REVISIONES'] = [fila('0', '9 de diciembre de 2026', 'Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).'),
+                   fila('1', '11 de diciembre de 2026', 'Cargas de RISA V19\\_V2 con contrapeso de 35\\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\\_V2\\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.'),
                    fila('2', P['fecha'], 'Revisión independiente (11/12) y datos del responsable (14/12): motor TEM MS112M1-4 de 5,5\\,kW a 1440\\,rpm (cierra S1); velocidad 20\\,m/min (R-06); adherencia rueda por rueda; rige ISO $\\mu=0{,}25$ con FEM 0,20 de control (D-TR11); se quita FEM 3-7 (es contra el arrastre por viento, no de tracción).')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.3.4 ($\\mu=0{,}25$, rige); §5.3 ($\\nu$)', 'Leída el 9/12'),
                      fila('FEM 2.131/2.132 (1997)', '§2-5 y tabla T.2-5.1.3 (casos de carga del mecanismo de traslación); §2-2.3.4 ($\\mu=0{,}20$, control); §2-4.2.1 (roces)', 'Leída el 9/12 y el 14/12 (.md Docling)')]
 B['INTERPRETACIONES'] = ['\\item La fuerza que tienen que hacer los motores es la suma de las reacciones Z de los apoyos de RISA en cada combinación, dividida por su $\\nu$: RISA restringe Z en un apoyo por riel (N1 y N2) y esa reacción es la que transmiten las ruedas. — Estado: \\conf.',
                          '\\item Los casos I y II de FEM para el mecanismo (T.2-5.1.3) se toman iguales a los casos estructurales I y II de RISA. El caso III (bloqueo de una rueda, LC 62--65) es una carga que se origina en el deslizamiento de las ruedas y no una fuerza que los motores tengan que vencer: se informa y no se verifica como demanda. — Estado: \\conf.',
                          '\\item Límite del motor: el par nominal $M_N$ (servicio continuo). El arranque con variador puede dar más; no se cuenta. — Estado: lado seguro, \\conf.',
-                         '\\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: \\conf\\ (D-TR11, 14/12).',
+                         '\\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: aprobada (D-TR11, 14/12). RISA restringe la traslación solo en N1 y N2 (N392 y N393 dan $Z=0$): con esa reacción tal cual, N1 llegaría a $Z/Y=0{,}31$. Ese reparto es una condición de borde del modelo, no del mecanismo: con 4 motores iguales cada rueda empuja $F/4$.',
                          '\\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 no se usan: no son casos de la ISO para este mecanismo.']
 B['TABLA_DATOS'] = [fila('Motores', f'{N_MOT} × TEM MS112M1-4, {fm(P_HP,1)}\\,HP = {fm(P_M/1000,1)}\\,kW, $\\eta_{{mot}}={fm(ETA_MOT*100,1)}$\\,\\%', 'Responsable 14/12'),
                     fila('Velocidad del motor', f'{fm(N_M,0)}\\,rpm (4 polos, 50\\,Hz)', 'Placa (responsable 14/12)'),
                     fila('Velocidad de trabajo', f'{fm(V_MAX,0)}\\,m/min', 'Requisito R-06 (D-TR9)'),
                     fila('Par nominal', f'$M_N=P/\\omega={fm(M_N,2)}$\\,N·m', 'Cálculo'),
                     fila('Reducción', f'$i=30\\cdot58/38={fm(I_TOT,3)}$', 'Responsable 9/12'),
-                    fila('Rendimiento de la transmisión', '$\\eta$ desconocido\\supu{S2}', 'Se da el mínimo necesario'),
+                    fila('Rendimiento de la transmisión', '$\\eta$ desconocido\\supu{S2 (S-M02)}', 'Se da el mínimo necesario'),
                     fila('Rueda', f'banda Ø{fm(D_B,0)}, $r={fm(r*1000,0)}\\mm$', 'D-39; STEP'),
                     fila('Fuerzas', 'reacciones Z e Y de RISA / $\\nu$', 'RISA V19\\_V2, 7 corridas')]
 tab = [fila(k if k != 'S' else 'Servicio (94--96)', lcnom(k), fm(E_NU[k]['F'], 2), fm(E[k]['F'], 2), fm(E[k]['Fy'], 1)) for k in ('I', 'II', 'III', 'S')]
@@ -162,8 +162,8 @@ B['PENDIENTES'] = ['\\item Hoja de datos del motorreductor (proveedor de la test
 B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_xyz\\_v19.py}: reacciones X, Y, Z de los 4 apoyos en las 7 corridas V19\\_V2 (bloque de reacciones).', '\\item \\texttt{calc.py}: cálculo y memoria, con autocontrol (\\texttt{assert}).']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2 y relación del responsable'), fila('Cláusulas', 'FEM e ISO leídas en la sesión'), fila('Unidades', 'Hecho'),
                   fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho (velocidad y roce de rodadura)'), fila('Revisión independiente', 'Pendiente'), fila('Supuestos', 'Hecho')]
-SUP = [dict(id='S1', dato='Velocidad nominal del motor', valor='1440 rpm (TEM MS112M1-4)', fuente='Responsable 14/12', impacto='Par nominal', estado='cerrado'),
-       dict(id='S2', dato='Rendimiento de la transmisión', valor=f'desconocido; mínimo {fm(ETA_MIN,2)}', fuente='Sin hoja de datos', impacto='Par del motor', estado='a verificar'),
+SUP = [dict(id='S1 (S-M01)', dato='Velocidad nominal del motor', valor='1440 rpm (TEM MS112M1-4)', fuente='Responsable 14/12', impacto='Par nominal', estado='cerrado'),
+       dict(id='S2 (S-M02)', dato='Rendimiento de la transmisión', valor=f'desconocido; mínimo {fm(ETA_MIN,2)}', fuente='Sin hoja de datos', impacto='Par del motor', estado='a verificar'),
        dict(id='S-023', dato='Entre ejes de la testera', valor='3000 mm en RISA; 2594 mm en el STEP', fuente='STEP (13/12); se usan las reacciones de RISA tal cual (D-46)', impacto='Reparto entre ruedas (adherencia)', estado='cerrado'),
        dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Lectura de las reacciones', estado='a verificar')]
 (HERE / 'marca').mkdir(exist_ok=True); shutil.copy(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf', HERE / 'marca')

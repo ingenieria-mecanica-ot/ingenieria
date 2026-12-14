@@ -221,7 +221,7 @@
 \begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
-(1) Par del motor, $\eta=0{,}9$\supu{S2} & 32\,\% & \cumple\\
+(1) Par del motor, $\eta=0{,}9$\supu{S2 (S-M02)} & 32\,\% & \cumple\\
 (1) Rendimiento mínimo necesario & 0{,}29 & —\\
 (2) Adherencia, ISO $\mu=0{,}25$ & 61\,\% & \cumple\\
 %% END:RESUMEN_PORTADA
@@ -229,8 +229,8 @@ Verificación & Uso & Estado\\\midrule
 %% /OPC:RESUMEN_PORTADA
 \normalsize
 \begin{tabular}{rl}
-Norma base & ISO 5049-1:1994 §3.3.4 y §5.3 (rige)\\
-Complementarias & FEM 2.131/2.132 (1997) §2-5 y §2-2.3.4 (control)\\
+Norma base & FEM 2.131/2.132 (1997) §2-5; ISO 5049-1 §3.3.4 rige la adherencia\\
+Complementarias & ISO 5049-1 §5.3; FEM §2-2.3.4 (control de adherencia)\\
 Cargas & RISA V19\_V2 (contrapeso 35\,kN): reacciones Z e Y, 4 apoyos, / $\nu$\\
 Geometría & STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda», banda Ø250\\
 Cálculo & \texttt{reacciones\_xyz\_v19.py}, \texttt{calc.py}\\
@@ -242,7 +242,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S2 rendimiento de la transmisión; S-033 estructura del reporte RISA.
+S2 (S-M02) rendimiento de la transmisión; S-033 estructura del reporte RISA.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -263,8 +263,8 @@ Verificar que los 4 motorreductores de la testera comercial de 80\,t pueden move
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
 Rev. & Fecha & Cambios\\\midrule
 %% BEGIN:REVISIONES
-0 & 14 de diciembre de 2026 & Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).\\
-1 & 14 de diciembre de 2026 & Cargas de RISA V19\_V2 con contrapeso de 35\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\_V2\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.\\
+0 & 9 de diciembre de 2026 & Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).\\
+1 & 11 de diciembre de 2026 & Cargas de RISA V19\_V2 con contrapeso de 35\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\_V2\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.\\
 2 & 14 de diciembre de 2026 & Revisión independiente (11/12) y datos del responsable (14/12): motor TEM MS112M1-4 de 5,5\,kW a 1440\,rpm (cierra S1); velocidad 20\,m/min (R-06); adherencia rueda por rueda; rige ISO $\mu=0{,}25$ con FEM 0,20 de control (D-TR11); se quita FEM 3-7 (es contra el arrastre por viento, no de tracción).\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
@@ -292,7 +292,7 @@ FEM 2.131/2.132 (1997) & §2-5 y tabla T.2-5.1.3 (casos de carga del mecanismo d
 \item La fuerza que tienen que hacer los motores es la suma de las reacciones Z de los apoyos de RISA en cada combinación, dividida por su $\nu$: RISA restringe Z en un apoyo por riel (N1 y N2) y esa reacción es la que transmiten las ruedas. — Estado: \conf.
 \item Los casos I y II de FEM para el mecanismo (T.2-5.1.3) se toman iguales a los casos estructurales I y II de RISA. El caso III (bloqueo de una rueda, LC 62--65) es una carga que se origina en el deslizamiento de las ruedas y no una fuerza que los motores tengan que vencer: se informa y no se verifica como demanda. — Estado: \conf.
 \item Límite del motor: el par nominal $M_N$ (servicio continuo). El arranque con variador puede dar más; no se cuenta. — Estado: lado seguro, \conf.
-\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: \conf\ (D-TR11, 14/12).
+\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: aprobada (D-TR11, 14/12). RISA restringe la traslación solo en N1 y N2 (N392 y N393 dan $Z=0$): con esa reacción tal cual, N1 llegaría a $Z/Y=0{,}31$. Ese reparto es una condición de borde del modelo, no del mecanismo: con 4 motores iguales cada rueda empuja $F/4$.
 \item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 no se usan: no son casos de la ISO para este mecanismo.
 %% END:INTERPRETACIONES
 \end{enumerate}
@@ -312,7 +312,7 @@ Velocidad del motor & 1\,440\,rpm (4 polos, 50\,Hz) & Placa (responsable 14/12)\
 Velocidad de trabajo & 20\,m/min & Requisito R-06 (D-TR9)\\
 Par nominal & $M_N=P/\omega=36{,}47$\,N·m & Cálculo\\
 Reducción & $i=30\cdot58/38=45{,}789$ & Responsable 9/12\\
-Rendimiento de la transmisión & $\eta$ desconocido\supu{S2} & Se da el mínimo necesario\\
+Rendimiento de la transmisión & $\eta$ desconocido\supu{S2 (S-M02)} & Se da el mínimo necesario\\
 Rueda & banda Ø250, $r=125\mm$ & D-39; STEP\\
 Fuerzas & reacciones Z e Y de RISA / $\nu$ & RISA V19\_V2, 7 corridas\\
 %% END:TABLA_DATOS
@@ -391,7 +391,7 @@ Potencia en llanta & 5{,}19 de 22{,}0 kW & \cumple\\
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\nu$ es 15{,}6\,kN y pide en cada motor 10{,}6\,N·m/$\eta$ contra 36{,}5\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que 0{,}29 (con $\eta=0{,}9$ el uso es 32\,\%; con 0,5, 58\,\%). La adherencia pide $\mu=0{,}153$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 (61\,\%; control FEM 0,20: 76\,\%). Falta el rendimiento real de la caja 1:30 (S2) para cerrar; con cualquier caja de engranajes verifica.
+\textbf{Recomendación.} Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\nu$ es 15{,}6\,kN y pide en cada motor 10{,}6\,N·m/$\eta$ contra 36{,}5\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que 0{,}29 (con $\eta=0{,}9$ el uso es 32\,\%; con 0,5, 58\,\%). La adherencia pide $\mu=0{,}153$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 (61\,\%; control FEM 0,20: 76\,\%). Falta el rendimiento real de la caja 1:30 (S2, S-M02) para cerrar; con cualquier caja de engranajes verifica. Las interpretaciones 1 a 3 esperan la aprobación del responsable.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -400,8 +400,8 @@ Potencia en llanta & 5{,}19 de 22{,}0 kW & \cumple\\
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
 ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
 %% BEGIN:TABLA_SUPUESTOS
-S1 & Velocidad nominal del motor & 1440 rpm (TEM MS112M1-4) & Responsable 14/12 & Par nominal & cerrado\\
-S2 & Rendimiento de la transmisión & desconocido; mínimo 0{,}29 & Sin hoja de datos & Par del motor & a verificar\\
+S1 (S-M01) & Velocidad nominal del motor & 1440 rpm (TEM MS112M1-4) & Responsable 14/12 & Par nominal & cerrado\\
+S2 (S-M02) & Rendimiento de la transmisión & desconocido; mínimo 0{,}29 & Sin hoja de datos & Par del motor & a verificar\\
 S-023 & Entre ejes de la testera & 3000 mm en RISA; 2594 mm en el STEP & STEP (13/12); se usan las reacciones de RISA tal cual (D-46) & Reparto entre ruedas (adherencia) & cerrado\\
 S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las reacciones & a verificar\\
 %% END:TABLA_SUPUESTOS
