@@ -211,9 +211,9 @@ B['INTERPRETACIONES'] = ['\\item I-1 (aprobada, D-TR13): llegada al tope con mot
                          '\\item I-4 (aprobada): $\\mu=0{,}30$ de tabla 12 con las caras cepilladas y desengrasadas en cada mudanza.',
                          '\\item I-5 (rechazada; D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\\MPa$ para $16<e\\le40$.',
                          '\\item I-6 (aprobada): siempre rompe antes el bulón que la rosca.',
-                         '\\item I-7 (\\textbf{a confirmar}): la tabla 10 de ISO da $\\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=' + fm(R_W, 3) + '$) por la fluencia IRAM: $\\sigma_w=' + fm(SW['trac'], 1) + '$\\,MPa. Con la relación del Fe 360 sería ' + fm(SW_ALT['trac'], 1) + '\\,MPa.',
+                         '\\item I-7 (aprobada, D-TR14: la peor relación): la tabla 10 de ISO da $\\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=' + fm(R_W, 3) + '$) por la fluencia IRAM: $\\sigma_w=' + fm(SW['trac'], 1) + '$\\,MPa. Con la relación del Fe 360 sería ' + fm(SW_ALT['trac'], 1) + '\\,MPa.',
                          '\\item I-8 (\\textbf{a confirmar}): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.',
-                         '\\item I-9 (\\textbf{a confirmar}): $N_a$ de ISO tabla 16 (chapas macizas, §6.3.2) aplicada a un paquete con hueco bajo la barra (' + fm(H_AIRE, 1) + '\\,mm): extrapolación.']
+                         '\\item I-9 (aprobada, D-TR14): $N_a$ de ISO tabla 16 (chapas macizas, §6.3.2) aplicada a un paquete con hueco bajo la barra (' + fm(H_AIRE, 1) + '\\,mm): extrapolación.']
 B['TABLA_DATOS'] = [fila('Carga de las 2 ruedas de un riel', f"{fm(PR['P'],1)}\\,kN sin $\\nu$", f"RISA V19\\_V2, {PR['pos'].replace('_',' ')}, LC {PR['lc']} (caso {PR['caso']})"),
                     fila('Coeficiente de bloqueo', '$\\mu=0{,}25$', 'ISO §3.3.4'),
                     fila('Chapas F-24', f"$R_p$ 225 ($16<e\\le40$), 235 ($e\\le16$); $R_a\\ge{fm(RA_MIN,0)}$", 'IRAM-IAS U 500-503 tabla 1'),
@@ -404,7 +404,7 @@ B['TABLA_RESUMEN'] = [fila('Fuerza de diseño', f"{fm(F/1e3,1)} kN ($\\mu P_{{ri
                       fila('Arista sobre el ala', 'no verificado', '—'),
                       fila('CIRSOC: deslizamiento / filete', f"{pct(U_CIR_DESL)} / {pct(U_CIR_W)}", estado(max(U_CIR_DESL, U_CIR_W))),
                       fila('Shigley: filete poste–base', pct(U_SH), estado(U_SH)), fila('FS deslizamiento', fm(1 / (U_DESL_LO * NUT_III), 2), '—')]
-B['PENDIENTES'] = ['\\item Aprobación de I-7, I-8 e I-9.', '\\item Acceso de la llave a la tuerca junto al poste (CAD).',
+B['PENDIENTES'] = ['\\item Aprobación de I-8 (palanqueo; control por Kulak propuesto).', '\\item Acceso de la llave a la tuerca junto al poste (CAD).',
                    '\\item Asiento de la arista y del borde del calce: sin criterio normativo; chaflán de 2\\,mm y reapriete (decide el responsable).',
                    '\\item Memoria de la vía: anclaje longitudinal del extremo del riel para $F$; tramo sin durmiente (S-T02).',
                    '\\item Certificado de las tuercas ISO 4775 clase 10 (S-T05).', '\\item Final de carrera y límite de 60\\,Hz del variador (I-1): control, de terceros.',
