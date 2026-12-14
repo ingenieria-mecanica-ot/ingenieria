@@ -267,7 +267,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C01 (rendimiento e inercia del motorreductor), S-C02 (pendiente de la vía del carro), S-C04 (trocha y entre ejes); interpretaciones I-T5 e I-T6 a aprobar.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C07 (par del freno y par estático de la caja, a confirmar por el Fabricante).
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -292,7 +292,7 @@ FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación;
 RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V19\_V2 y V19\_V2\_Roz), contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
-\textbf{Interpretaciones de la norma} (I-T1 a I-T4 aprobadas, decisión interna D-TR18; I-T5 e I-T6 a aprobar):
+\textbf{Interpretaciones de la norma} (aprobadas: I-T1 a I-T4, decisión interna D-TR18; I-T5 e I-T6, decisión interna D-TR22):
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item \textbf{I-T1}: la fuerza de traslación es la suma de los cortes en X de los 4 vínculos de rueda de RISA, dividida por $\nu$ (mismo criterio que el puente, decisión interna D-TR12).
 \item \textbf{I-T2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
@@ -310,7 +310,7 @@ RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V
 \draw[fill=black] (-0.18,-0.07) rectangle (0.18,0.07);
 \draw[fill=black] (2.32,-0.07) rectangle (2.68,0.07);
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};\end{tikzpicture}\end{center}
-{\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; supuesto S-C04). Rellenas: ruedas motrices, las 4, dos por testera (decisión interna D-TR20).}
+{\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; decisión interna D-TR22). Rellenas: ruedas motrices, las 4, dos por testera (decisión interna D-TR20).}
 
 \medskip\noindent
 \begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
@@ -335,7 +335,7 @@ $n_m$ & 1\,440 & rpm\\
 Símbolo & Qué es & Unidad & Origen\\\midrule
 $v$ & Velocidad de traslación del carro & m/min & Decisión interna D-43, D-TR9\\
 $D$, $r$ & Diámetro y radio de la rueda & mm, m & Fabricante: Demag DRS 200\\
-$t$, $b$ & Trocha (entre rieles) y distancia entre ejes de rueda & mm & Modelo estructural; supuesto S-C04\\
+$t$, $b$ & Trocha (entre rieles) y distancia entre ejes de rueda & mm & Modelo estructural; decisión interna D-TR22\\
 $\nu$ & Factor de amplificación del caso de carga (I: 1,5; II: 1,33; III: 1,2) & -- & ISO 5049-1 §5.3\\
 $V_X$ & Corte en X (dirección de traslación) de un vínculo de rueda; el modelo lo da $\times\nu$ y aquí se divide por $\nu$ & kN & Modelo estructural\\
 $P$, $P_m$ & Carga vertical de una rueda; de la rueda que manda & kN & Modelo estructural, dividida por $\nu$\\
@@ -357,9 +357,9 @@ $\Sigma P^{+}$ & Carga vertical de las ruedas motrices del riel $z=+750$ & kN & 
 $s$ & Sentido de la fuerza total en X ($\pm1$) & -- & Modelo estructural\\
 $R_t$ & Resistencia a la traslación & kN & ISO 5049-1 §3.2.5 b)\\
 $M_f$, $M_r$ & Par de retención y par motor por rueda & N\,m & Cálculo\\
-$n_r$, $n_m$, $i$ & Velocidad de la rueda y del motor; relación de reducción & rpm, -- & Cálculo; supuesto S-C01\\
+$n_r$, $n_m$, $i$ & Velocidad de la rueda y del motor; relación de reducción & rpm, -- & Cálculo; decisión interna D-TR22\\
 $P_{ll}$, $P_{mot}$ & Potencia en las llantas; potencia de cada motor & kW & Cálculo\\
-$\eta$ & Rendimiento mínimo admitido del motorreductor & -- & Supuesto S-C01\\
+$\eta$ & Rendimiento mínimo admitido del motorreductor & -- & decisión interna D-TR22\\
 $H$ & Fuerza lateral sobre las pestañas por el par de giro & kN & Interpretación I-T5\\
 DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 \end{tabularx}}
@@ -411,6 +411,9 @@ F=1{,}66+2{,}99\\[2pt]
 F=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA IZQ - CENTRO DERECHO Roz, LC~42}
 
 \subsection{Fuerza en X al excavar, carro quieto}
+\paso{Control de orden de magnitud}{La carga vertical de las 4 ruedas, sin $\nu$, es la del redler, el contrapeso y el carro más el material sobre el redler (L4). Es coherente con los pesos conocidos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Sigma P=99{,}6\kN\\[2pt]
+m\,g\approx44{,}1+35+6{,}9\text{ a }9{,}8=86{,}0\text{ a }88{,}9\kN\end{aligned}$\par\vspace{2pt}}{Tercero (redler 4500\,kg); decisión interna D-67 (contrapeso 35\,kN); carro 700 a 1000\,kg}
+
 \pasofig{Fuerza a retener con los motores}{Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
 F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz, LC~98; decisión interna D-TR17}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
 \draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
@@ -424,8 +427,8 @@ F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz, LC~98; decis
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
-Masas rotantes del motor & Se suma con la inercia del rotor del motorreductor elegido & Supuesto S-C01\\
-Inclinación de la vía & 0{,}120\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$) & ISO 5049-1 §3.1.7; supuesto S-C02\\
+Masas rotantes del motor & No se suman: el arranque y la parada los fija la rampa del variador (tabla de frenado en marcha) & Decisión interna D-TR22\\
+Inclinación de la vía & 0{,}120\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$); vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
 Viento & No hay: todo va bajo la carpa & Decisión interna (alcance del proyecto)\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -444,7 +447,7 @@ H=\boxed{5{,}49\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz
 
 \section{Verificaciones}
 \subsection*{Comparación de arreglos de ruedas motrices}
-Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
+Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (decisión interna D-TR22); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 4 ruedas (M508, M509, M510, M511) & 4 & 0{,}144 & 0{,}55 $\to$ 2{,}20 & 5{,}49 & 0{,}153 & 584 & 1{,}12 & \okbox\\
@@ -463,7 +466,7 @@ Ruedas motrices & Motores & $M_f$ rueda [N\,m] & $M_f/i$ motor [N\,m] & Con fren
 4 ruedas & 4 & 584 & 12{,}9 & 0{,}75 & 2{,}20\\
 2 del lado z = +750 & 2 & 767 & 17{,}0 & 1{,}50 & 3{,}00\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize Solo los arreglos que verifican la adherencia. Par nominal de un motor de 4 polos a 1440\,rpm (supuesto S-C01): 0,75\,kW, 4{,}97\,N\,m; 2,2\,kW, 14{,}59\,N\,m; 3\,kW, 19{,}89\,N\,m. Se adopta motorreductor con freno (decisión interna D-TR21).}
+{\footnotesize Solo los arreglos que verifican la adherencia. Par nominal de un motor de 4 polos a 1440\,rpm (decisión interna D-TR22): 0,75\,kW, 4{,}97\,N\,m; 2,2\,kW, 14{,}59\,N\,m; 3\,kW, 19{,}89\,N\,m. Se adopta motorreductor con freno (decisión interna D-TR21).}
 
 \textbf{Con un motor o un freno fuera de servicio} (mismo cálculo, sin la rueda indicada):
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l r r r r@{}}\toprule
@@ -543,24 +546,28 @@ M_f=\boxed{584\,\mathrm{N\,m}}\quad(12{,}91\,\mathrm{N\,m}\ \text{en el eje del 
 \paso{Par del freno en el eje del motor}{Par mínimo del freno de cada motorreductor, que se cierra con el carro detenido para excavar. Sin rendimiento de la reducción (lado seguro). Lo verifica el Proveedor con su catálogo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_{fm}=\frac{M_f}{i}\\[2pt]
 M_{fm}=\frac{584}{45{,}2}\\[2pt]
 M_{fm}=\boxed{12{,}91\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Cálculo; decisión interna D-TR21}
+\subsection*{Frenado en marcha: rampa del variador}\paso{Aceleración que trae el modelo}{Las combinaciones I-2 tienen la inercia del carro con los dos signos: la mitad de la diferencia entre LC 14 y 15 es la fuerza de inercia. La mayor de las 14 corridas se toma como límite.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a=\frac{|\Sigma V_X^{(14)}-\Sigma V_X^{(15)}|/2}{\Sigma P/g}\\[2pt]
+a=\boxed{0{,}160\,\mathrm{m/s^2}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural (BLC 15, inercia del carro $\pm$)}
+\paso{Rampa de arranque y de frenado}{Con esa rampa, el arranque y el frenado en marcha quedan dentro de la traslación ya verificada (adherencia y potencia). El freno se cierra con el carro detenido; en una parada de emergencia con el carro en marcha las ruedas pueden patinar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a_{var}\le a\\[2pt]
+a_{var}\le0{,}16\,\mathrm{m/s^2},\quad t\ge\frac{v}{a}=2{,}1\,\mathrm{s},\quad d=\frac{v^2}{2a}=0{,}35\,\mathrm{m}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-TR21}
 \chequeo{Potencia de cada motor}{RUEDA IZQ - CENTRO DERECHO Roz, LC~42}{0{,}554\,kW}{0{,}75\,kW}{0{,}74}{\okbox}
 \paso{Potencia en las llantas}{Potencia mecánica que llega a la vía.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v\\[2pt]
 P_{ll}=4{,}65\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
 P_{ll}=\boxed{1{,}55\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-43}
 \paso{Potencia de cada motor}{Por potencia basta 0{,}75\,kW; el tamaño adoptado, 0{,}75\,kW, lo fija la retención; verifica con cualquier motorreductor de rendimiento mayor que 0{,}52.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mot}=\frac{P_{ll}}{n\,\eta}\\[2pt]
 P_{mot}=\frac{1{,}55}{4\cdot0{,}7}\\[2pt]
-P_{mot}=\boxed{0{,}554\kW}\le0{,}75\kW\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01}
+P_{mot}=\boxed{0{,}554\kW}\le0{,}75\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
 \paso{Par y velocidad de la rueda}{Relación del motorreductor; el variador ajusta la velocidad fina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=\frac{F}{n}\,r=116\,\mathrm{N\,m}\\[2pt]
 n_r=\frac{v}{\pi D}=31{,}8\,\mathrm{rpm}\\[2pt]
-i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01: motor de 4 polos a 50 Hz}
+i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22: motor de 4 polos a 50 Hz}
 
 \section{Especificación de los motorreductores}
 Datos para pedir cotización: 4 unidades iguales, una por rueda motriz, con freno. La marca y el modelo los define el Proveedor con su catálogo.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}p{3.4cm} X p{3.8cm}@{}}\toprule
 Dato & Valor & Origen\\\midrule
 Velocidad de salida & 31{,}8\,rpm (20\,m/min, rueda $\varnothing$200) & Decisión interna D-43\\
-Relación & $i\approx45$ con motor de 4 polos & Cálculo; supuesto S-C01\\
-Motor & 0{,}75\,kW, 4 polos, 1440\,rpm & Cálculo; supuesto S-C01\\
+Relación & $i\approx45$ con motor de 4 polos & Cálculo; decisión interna D-TR22\\
+Motor & 0{,}75\,kW, 4 polos, 1440\,rpm & Cálculo; decisión interna D-TR22\\
 Modelo & Lentax F1T3 con motor de 0,75\,kW con freno, eje hueco & Fabricante (catálogo 622)\\
 Par de salida en traslación & 116\,N\,m por rueda & Cálculo\\
 Freno & $\ge12{,}9$\,N\,m en el eje del motor ($\ge584$\,N\,m en la rueda), cerrado con el carro detenido para excavar & Decisión interna D-TR21; interpretación I-T6\\
@@ -569,7 +576,7 @@ Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en 
 \end{tabularx}\end{center}
 
 \subsection*{Selección en el catálogo del Fabricante (Lentax, catálogo 622, rev. 28-10-2022)}
-Motorreductores de engranajes con eje hueco, para montar sobre el eje de la rueda con brazo de torsión. El catálogo exige factor de seguridad del equipo $f_z\ge f_s$ (pág. 10); para mecanismos de traslación de grúas, $f_s=1{,}80$ con 16 a 24\,h de servicio (pág. 13; supuesto S-C06). Candidatos con motor de 0,75\,kW (1\,HP), 4 polos (págs. 25--26):
+Motorreductores de engranajes con eje hueco, para montar sobre el eje de la rueda con brazo de torsión. El catálogo exige factor de seguridad del equipo $f_z\ge f_s$ (pág. 10); para mecanismos de traslación de grúas, $f_s=1{,}80$ con 16 a 24\,h de servicio (pág. 13; decisión interna D-TR22). Candidatos con motor de 0,75\,kW (1\,HP), 4 polos (págs. 25--26):
 \begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}l r r r r r r r X@{}}\toprule
 Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & $f_z$ & $M_f/(M_2 f_z)$ & Freno [N\,m]\\\midrule
 F0T3 & 45{,}81 & 31{,}0 & 19{,}5 & 51{,}3 & 221 & 2{,}95 \okbox & 0{,}90 & 12{,}7\\
@@ -588,18 +595,12 @@ F1T3 & 49{,}64 & 28{,}6 & 18{,}0 & 55{,}6 & 239 & 3{,}95 \okbox & 0{,}62 & 11{,}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge0{,}52$; inercia a sumar con la hoja del motor & a definir\\
-S-C02 & Pendiente de la vía del carro & sin fijar; 0{,}120\,kN por cada 1\,‰ & a definir\\
-S-C06 & Horas de servicio diarias del carro & 16 a 24\,h: $f_s=1{,}8$ (Lentax, pág. 13) & a verificar\\
-S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
+S-C07 & Par del freno ($\ge$11{,}8\,N\,m en el motor) y par estático de la caja ($\ge$584\,N\,m) del Lentax F1T3 & no figuran en el catálogo 622 & a confirmar por el Fabricante\\\bottomrule
 \end{tabularx}\end{center}
-\textbf{Pendientes:}
+\textbf{Datos cerrados por decisión interna D-TR22:} vía del carro nivelada (0\,‰); servicio de 24\,h por día ($f_s=1{,}8$); trocha 1500 y entre ejes 2500\,mm; rendimiento $\eta=0{,}7$ (el catálogo de Lentax da 0{,}95 para el F1T3); sin corrida del carro solo: el giro se toma con I-T5.
+
+\textbf{Interfaz con otras memorias:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Aprobación de las interpretaciones I-T5 e I-T6.
-\item Frenado en marcha por el variador, con el freno abierto (freno de 584\,N\,m): verificar la desaceleración y la adherencia de las ruedas del riel $z=-750$, o limitarla con la rampa del variador.
-\item Confirmación de Lentax para el F1T3: par del freno ($\ge$11,8\,N\,m en el motor), par estático admisible de la caja, rendimiento e inercia del rotor.
-\item Fuerza lateral de giro en la verificación de pestañas (rueda--riel del carro).
-\item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (I-T5).
-\item Control de equilibrio de la demanda: suma de las reacciones de los 4 vínculos contra la resultante de las cargas de cada combinación (el reporte usado no trae las resultantes por combinación).
+\item La fuerza lateral de giro (5{,}49\,kN por eje) entra en la verificación de pestañas de la memoria rueda--riel del carro.
 \end{itemize}
 \end{document}

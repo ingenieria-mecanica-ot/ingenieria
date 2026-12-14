@@ -267,7 +267,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-M02 (rendimiento de la transmisión), S-M03 (inercia del rotor), S-M04 (pendiente de la vía).
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-M03 (inercia del rotor, a confirmar por el Fabricante).
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -296,7 +296,7 @@ RISA-3D V19\_V2 & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas, contr
 \item \textbf{I-M2} (D-TR12): los casos I y II del mecanismo (FEM T.2-5.1.3) son los casos I y II de RISA. El caso III (bloqueo de una rueda) no es demanda de los motores.
 \item \textbf{I-M3} (D-TR12): el límite del motor es su par nominal $M_N$, sin el extra de arranque del variador.
 \item \textbf{I-M4} (D-TR11): 4 motores iguales en un variador: cada rueda transmite $F/4$; manda la rueda menos cargada de la misma combinación. RISA restringe Z solo en N1 y N2: es una condición de borde del modelo, no del mecanismo.
-\item \textbf{I-M6} (a aprobar): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
+\item \textbf{I-M6} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -334,7 +334,7 @@ Símbolo & Qué es & Unidad & Origen\\\midrule
 $P_M$, $n_m$ & Potencia y velocidad nominal de cada motor (TEM MS112M1-4, 7,5\,HP) & kW, rpm & Proveedor\\
 $\eta_{mot}$ & Rendimiento del motor eléctrico & -- & Proveedor\\
 $i$ & Relación total: caja 1:30 y corona--piñón Z58/Z38 ($30\cdot58/38$) & -- & Proveedor\\
-$\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & Supuesto S-M02\\
+$\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & decisión interna D-TR22\\
 $D$, $r$ & Diámetro y radio de la banda de rodadura & mm, m & CAD (D-39)\\
 $v$ & Velocidad de trabajo & m/min & Requisito R-06 (D-TR9)\\
 $\nu$ & Factor del caso de carga (I: 1,5; II: 1,33) & -- & ISO 5049-1 §5.3\\
@@ -353,7 +353,7 @@ Par de cada motor & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~8} & 16
 \textbf{Adherencia rueda--riel} & \textit{\footnotesize IZQUIERDA, LC~48} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
 Potencia en los ejes de los motores & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~8} & 8{,}0\,kW & 22{,}0\,kW & 0{,}36 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR con $\eta=0{,}7$ (supuesto S-M02). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR10). El par verifica con cualquier transmisión de rendimiento mayor que 0{,}31.}
+{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR10). El par verifica con cualquier transmisión de rendimiento mayor que 0{,}31.}
 
 \section{Demanda}
 \subsection{Combinaciones de RISA que se usan}
@@ -388,7 +388,7 @@ F=\boxed{16{,}79\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA IZQ - CENTRO DERECHO, 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
 Masas rotantes & 0{,}179\,kN en la llanta por cada 0,01\,kg\,m² de rotor por motor & Supuesto S-M03\\
-Inclinación de la vía & 0{,}288\,kN por cada 1\,‰ de pendiente & ISO 5049-1 §3.1.7; supuesto S-M04\\
+Inclinación de la vía & 0{,}288\,kN por cada 1\,‰ de pendiente; vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
 Viento & No hay: todo va bajo la carpa & Proyecto\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -399,7 +399,7 @@ M_N=\frac{5\,500\,\mathrm{W}}{2\pi\cdot1\,440/60\,\mathrm{rad/s}}\\[2pt]
 M_N=\boxed{36{,}47\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Proveedor (placa del motor)}
 \pasofig{Par pedido en cada motor}{Rendimiento mínimo que verifica: 0{,}31. Con $\eta=0{,}9$, DCR 0{,}35.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\frac{F\,r}{N\,i\,\eta}\\[2pt]
 M=\frac{16\,792\cdot0{,}125}{4\cdot45{,}79\cdot0{,}7}\\[2pt]
-M=\boxed{16{,}4\,\mathrm{N\,m}}\le36{,}5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; supuesto S-M02}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
+M=\boxed{16{,}4\,\mathrm{N\,m}}\le36{,}5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-TR22}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
 \draw[thick] (0.2,0) -- (0.2,2) (2.8,0) -- (2.8,2);
 \draw[thick] (0,-0.12) rectangle (3,0.12) (0,1.88) rectangle (3,2.12);
 \draw[fill=black] (0.04000000000000001,-0.08) rectangle (0.36,0.08);
@@ -439,21 +439,18 @@ P_{ll}=16{,}79\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
 P_{ll}=\boxed{5{,}60\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; requisito R-06}
 \paso{Potencia en los ejes}{En la red, con $\eta_{mot}$: 9{,}59\,kW.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{eje}=\frac{P_{ll}}{\eta}\\[2pt]
 P_{eje}=\frac{5{,}60}{0{,}7}\\[2pt]
-P_{eje}=\boxed{8{,}00\kW}\le22{,}0\kW\end{aligned}$\par\vspace{2pt}}{Supuesto S-M02}
+P_{eje}=\boxed{8{,}00\kW}\le22{,}0\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-M02 & Rendimiento de la transmisión & $\eta=0{,}7$; verifica con $\eta\ge0{,}31$ & a verificar\\
-S-M03 & Inercia del rotor del motor & 0{,}179\,kN por cada 0,01\,kg\,m² & a verificar\\
-S-M04 & Pendiente de la vía & sin fijar; 0{,}288\,kN por cada 1\,‰ & a definir\\\bottomrule
+S-M03 & Inercia del rotor del motor & 0{,}179\,kN por cada 0,01\,kg\,m² & a confirmar por el Fabricante\\
+\bottomrule
 \end{tabularx}\end{center}
-\textbf{Pendientes:}
+\textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=16{,}79$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0{,}7$ (verifica con $\eta\ge0{,}31$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).
+
+\textbf{Interfaz con el Proveedor:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Aprobación de la interpretación I-M6.
-\item Si el puente avanza mientras el redler excava: con avance rige $F=16{,}79$\,kN; sin avance, 15{,}58\,kN.
-\item Hoja del motorreductor (Proveedor): rendimiento de la caja, par de arranque e inercia del rotor.
-\item Retención sin freno mecánico (decisión interna D-TR21: variador con encoder): si el puente queda quieto mientras el redler excava, los motores retienen a velocidad cero; verificar el par y la ventilación de los motores TEM MS112M1-4 (5,5\,kW, IP55, S1, sin ventilación forzada) con el Fabricante.
-\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II): la garantiza el Proveedor.
+\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II): la garantiza el Proveedor del equipo comprado.
 \end{itemize}
 \end{document}

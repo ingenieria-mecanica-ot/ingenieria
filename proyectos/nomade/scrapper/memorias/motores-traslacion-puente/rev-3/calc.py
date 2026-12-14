@@ -159,7 +159,7 @@ RISA-3D V19\_V2 & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas, contr
 \item \textbf{I-M2} (D-TR12): los casos I y II del mecanismo (FEM T.2-5.1.3) son los casos I y II de RISA. El caso III (bloqueo de una rueda) no es demanda de los motores.
 \item \textbf{I-M3} (D-TR12): el límite del motor es su par nominal $M_N$, sin el extra de arranque del variador.
 \item \textbf{I-M4} (D-TR11): 4 motores iguales en un variador: cada rueda transmite $F/4$; manda la rueda menos cargada de la misma combinación. RISA restringe Z solo en N1 y N2: es una condición de borde del modelo, no del mecanismo.
-\item \textbf{I-M6} (a aprobar): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
+\item \textbf{I-M6} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
 \end{itemize}
 """)
 tx.append(r"""
@@ -191,7 +191,7 @@ Símbolo & Qué es & Unidad & Origen\\\midrule
 $P_M$, $n_m$ & Potencia y velocidad nominal de cada motor (TEM MS112M1-4, 7,5\,HP) & kW, rpm & Proveedor\\
 $\eta_{mot}$ & Rendimiento del motor eléctrico & -- & Proveedor\\
 $i$ & Relación total: caja 1:30 y corona--piñón Z58/Z38 ($30\cdot58/38$) & -- & Proveedor\\
-$\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & Supuesto S-M02\\
+$\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & decisión interna D-TR22\\
 $D$, $r$ & Diámetro y radio de la banda de rodadura & mm, m & CAD (D-39)\\
 $v$ & Velocidad de trabajo & m/min & Requisito R-06 (D-TR9)\\
 $\nu$ & Factor del caso de carga (I: 1,5; II: 1,33) & -- & ISO 5049-1 §5.3\\
@@ -210,7 +210,7 @@ Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 """ + "".join(f"{('\\textbf{'+t+'}') if i == gob else t} & \\textit{{\\footnotesize {e}}} & {dm} & {cp} & {fm(d, 2)} & {'\\okbox' if d <= 1 else '\\nobox'}\\\\\n"
               for i, ((t, d, e), dm, cp) in enumerate(zip(chk, [f"{fm(M_REQ_ETA / ETA_REF, 1)}\\,N\\,m", f"$\\mu$ {fm(AG['mu'], 3)}", f"{fm(P_EJE[ETA_REF], 1)}\\,kW"],
                                                            [f"{fm(M_N, 1)}\\,N\\,m", fm(MU_ISO, 2), f"{fm(N_MOT * P_M / 1000, 1)}\\,kW"]))) + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR con $\eta=0{,}7$ (supuesto S-M02). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR10). El par verifica con cualquier transmisión de rendimiento mayor que """ + fm(ETA_MIN, 2) + r""".}
+{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR10). El par verifica con cualquier transmisión de rendimiento mayor que """ + fm(ETA_MIN, 2) + r""".}
 """)
 tx.append(r"""
 \section{Demanda}
@@ -236,7 +236,7 @@ Control & LC 97--132 (corrida \_Roz) & Caso II con rozamiento cinta--puente (BLC
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
 Masas rotantes & """ + fm(F_J01, 3) + r"""\,kN en la llanta por cada 0,01\,kg\,m² de rotor por motor & Supuesto S-M03\\
-Inclinación de la vía & """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ de pendiente & ISO 5049-1 §3.1.7; supuesto S-M04\\
+Inclinación de la vía & """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ de pendiente; vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
 Viento & No hay: todo va bajo la carpa & Proyecto\\\bottomrule
 \end{tabularx}\end{center}
 """)
@@ -247,7 +247,7 @@ tx.append(r"""
           'Proveedor (placa del motor)', 'Par que el motor da en servicio continuo (I-M3).')
    + paso('Par pedido en cada motor', al(r"M=\frac{F\,r}{N\,i\,\eta}", r"M=\frac{" + fm(F_DIS * 1e3, 0) + r"\cdot" + fm(r, 3) + "}{" + str(N_MOT) + r"\cdot" + fm(I_TOT, 2) + r"\cdot" + fm(ETA_REF, 1) + "}",
                                        r"M=\boxed{" + fm(M_REQ_ETA / ETA_REF, 1) + r"\,\mathrm{N\,m}}\le" + fm(M_N, 1) + r"\,\mathrm{N\,m}"),
-          'Paso 5.2; supuesto S-M02', f'Rendimiento mínimo que verifica: {fm(ETA_MIN, 2)}. Con $\\eta=0{{,}}9$, DCR {fm(U[0.9], 2)}.', picto('M'))
+          'Paso 5.2; decisión interna D-TR22', f'Rendimiento mínimo que verifica: {fm(ETA_MIN, 2)}. Con $\\eta=0{{,}}9$, DCR {fm(U[0.9], 2)}.', picto('M'))
    + paso('Velocidad a la frecuencia nominal', al(r"v_N=\frac{\pi D\,n_m}{i}", r"v_N=\frac{\pi\cdot0{,}250\cdot" + fm(N_M, 0) + "}{" + fm(I_TOT, 2) + "}", r"v_N=\boxed{" + fm(V_NOM, 1) + r"\,\mathrm{m/min}}"),
           'Proveedor; CAD', f'Mayor que la de trabajo ({fm(V_MAX, 0)}\\,m/min): el variador trabaja a unos {fm(50 * V_MAX / V_NOM, 1)}\\,Hz.')
    + chequeo('Adherencia rueda--riel', lcn(AG['p'], AG['lc']), f"$\\mu={fm(AG['mu'], 3)}$", f"$\\mu={fm(MU_ISO, 2)}$", U_ADH)
@@ -257,27 +257,24 @@ tx.append(r"""
    + chequeo('Potencia en los ejes de los motores', lcn(EI['p'], EI['lc']), f"{fm(P_EJE[ETA_REF], 1)}\\,kW", f"{fm(N_MOT * P_M / 1000, 1)}\\,kW", P_EJE[ETA_REF] / (N_MOT * P_M / 1000))
    + paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_DIS, 2) + r"\kN\cdot" + fm(V_MAX / 60, 3) + r"\,\mathrm{m/s}", r"P_{ll}=\boxed{" + fm(P_REQ, 2) + r"\kW}"), 'Paso 5.2; requisito R-06', 'Potencia mecánica que llega a la vía.')
    + paso('Potencia en los ejes', al(r"P_{eje}=\frac{P_{ll}}{\eta}", r"P_{eje}=\frac{" + fm(P_REQ, 2) + "}{" + fm(ETA_REF, 1) + "}", r"P_{eje}=\boxed{" + fm(P_EJE[ETA_REF], 2) + r"\kW}\le" + fm(N_MOT * P_M / 1000, 1) + r"\kW"),
-          'Supuesto S-M02', f'En la red, con $\\eta_{{mot}}$: {fm(P_EL[ETA_REF], 2)}\\,kW.'))
+          'decisión interna D-TR22', f'En la red, con $\\eta_{{mot}}$: {fm(P_EL[ETA_REF], 2)}\\,kW.'))
 tx.append(r"""
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-M02 & Rendimiento de la transmisión & $\eta=0{,}7$; verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$ & a verificar\\
-S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,01\,kg\,m² & a verificar\\
-S-M04 & Pendiente de la vía & sin fijar; """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ & a definir\\\bottomrule
+S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,01\,kg\,m² & a confirmar por el Fabricante\\
+\bottomrule
 \end{tabularx}\end{center}
-\textbf{Pendientes:}
+\textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=""" + fm(F_DIS, 2) + r"""$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0{,}7$ (verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).
+
+\textbf{Interfaz con el Proveedor:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Aprobación de la interpretación I-M6.
-\item Si el puente avanza mientras el redler excava: con avance rige $F=""" + fm(F_DIS, 2) + r"""$\,kN; sin avance, """ + fm(ESIN['F'], 2) + r"""\,kN.
-\item Hoja del motorreductor (Proveedor): rendimiento de la caja, par de arranque e inercia del rotor.
-\item Retención sin freno mecánico (decisión interna D-TR21: variador con encoder): si el puente queda quieto mientras el redler excava, los motores retienen a velocidad cero; verificar el par y la ventilación de los motores TEM MS112M1-4 (5,5\,kW, IP55, S1, sin ventilación forzada) con el Fabricante.
-\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II): la garantiza el Proveedor.
+\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II): la garantiza el Proveedor del equipo comprado.
 \end{itemize}
 """)
 porta = portada([(c[0], c[1]) for c in chk], gob,
                 [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
-                'memorias/motores-traslacion-puente/rev-3/calc.py', 'S-M02 (rendimiento de la transmisión), S-M03 (inercia del rotor), S-M04 (pendiente de la vía).')
+                'memorias/motores-traslacion-puente/rev-3/calc.py', 'S-M03 (inercia del rotor, a confirmar por el Fabricante).')
 vals = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Scrapper · testera comercial de 80\\,t, 4 motores TEM de 5,5\\,kW',
             titulo_corto='Potencia de traslación del puente', rev='0', fecha='14 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-potencia-traslacion-puente', vals, porta, "".join(tx))
