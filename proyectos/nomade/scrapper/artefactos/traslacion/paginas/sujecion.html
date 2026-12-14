@@ -258,8 +258,8 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
     <ul>
       <li><b>Piezas por estación:</b> 2 chapas ½″ × 36 × 300 (reemplazan un par de topes), 2 M12×110 10.9 separados 40 mm, 2 tuercas hexagonales gruesas clase 10 y 4 arandelas templadas (ISO 5049-1 §6.3.1.2: sin arandela elástica).</li>
       <li><b>Apriete:</b> 53,3 kN con llave dinamométrica, 126 N·m (ISO 5049-1 tabla 14, M12 10.9, σ = 0,7 R<sub>p0,2</sub>). Las caras chapa–barra van sin pintura ni aceite y cepilladas (§6.3.1, μ = 0,3 de la tabla 12).</li>
-      <li><b>ISO 5049-1 (rige, al pie de la letra, D-TR24):</b> rozamiento en 2 caras con T<sub>a</sub> = 2·(F − N<sub>a</sub>)·μ·n/ν<sub>T</sub>: <b>0,84</b> (gobierna, Izquierda Roz, LC 97, riel −750); tracción adicional de un bulón 0,28; fatiga del filete chapa–ala (K4, clase C) 0,63.</li>
-      <li><b>AISC 360-22 (lado a lado):</b> corte 0,32 · tracción con corte 0,18 · aplastamiento chapa 0,27 · filete 0,24 · flexión local del ala 0,22 · barrido de rosca 0,60 (tuerca gruesa m 12).</li>
+      <li><b>ISO 5049-1 (rige, al pie de la letra, D-TR24):</b> rozamiento en 2 caras con T<sub>a</sub> = 2·(F − N<sub>a</sub>)·μ·n/ν<sub>T</sub>: <b>0,90</b> (gobierna, Izquierda Roz, LC 97, riel −750); tracción adicional de un bulón 0,27; fatiga del filete chapa–ala (K4, clase C) 0,63.</li>
+      <li><b>AISC 360-22 (lado a lado):</b> corte 0,32 · tracción con corte 0,18 · aplastamiento chapa 0,27 · filete 0,24 · flexión local del ala 0,40 · barrido de rosca 0,60 (tuerca gruesa m 12).</li>
       <li><b>Por qué 2 bulones y chapa 300:</b> con un solo bulón la ISO al pie de la letra da 1,68 (no verifica); con la chapa de 200 el filete no verifica a fatiga (52 MPa contra 45,3). Memoria: <i>Sujeción de la barra del carro al HEB, Rev. 0</i>.</li>
       <li><b>Montaje:</b> una llave dinamométrica y lugar libre al costado del ala para la llave. Si la barra se desarma en cada mudanza, el bulón se cambia por uno nuevo (a definir).</li>
     </ul></div>
@@ -296,7 +296,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Trabajo de un Tercero</td><td>24 agujeros Ø14 en la barra</td><td>Agujero y rosca en la barra</td><td>Calificación del procedimiento</td></tr>
 <tr><td>Barra reemplazable</td><td>Sí, 24 bulones</td><td>Sí</td><td>No</td></tr>
 <tr><td>Bulones (variante 1A, 2 M12 10.9): corte / tracción con corte</td><td class="n">DCR 0,32 / 0,18 (AISC 360-22)</td><td>—</td><td>—</td></tr>
-<tr><td>Rozamiento de los bulones pretensados (variante 1A)</td><td class="n">0,84 (ISO 5049-1 §6.3.2, rige)</td><td>—</td><td>—</td></tr>
+<tr><td>Rozamiento de los bulones pretensados (variante 1A)</td><td class="n">0,90 (ISO 5049-1 §6.3.2, rige)</td><td>—</td><td>—</td></tr>
 <tr><td>Chapa, agujeros, filete y barra (topes cada 500)</td><td class="n">DCR ≤ 0,54</td><td>—</td><td>—</td></tr>
 <tr><td>Peso agregado por carro</td><td class="n">+15,4 kg</td><td>—</td><td>—</td></tr>
 </table></div>
@@ -309,7 +309,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
     <p>\(F = 2\,q\,s = 1{,}01\ \text{kN}\)</p>
     <p class="small">Con una sujeción cada 2 m la barra sube 0,29 mm entre sujeciones. Para 1 mm, el paso máximo sería 2,71 m.</p></div>
   <div class="eqb"><div class="lbl">Chapa: flexión en la base</div>
-    <p class="small">La verificación completa por AISC 360-22, con las fuerzas de RISA combinación por combinación (empuje lateral \(H = 11{,}47\ \text{kN}\), fuerza longitudinal \(F_x = 15{,}87\ \text{kN}\), ambas \(\times\nu\)), está en la memoria única <span class="mono">memorias/sujecion-barra-carro/rev-0</span>, con plano de detalle, lista de piezas y las alternativas (1 bulón, 8.8, 1B). Gobierna el rozamiento ISO, 0,84.</p>
+    <p class="small">La verificación completa por AISC 360-22, con las fuerzas de RISA combinación por combinación (empuje lateral \(H = 11{,}47\ \text{kN}\), fuerza longitudinal \(F_x = 15{,}87\ \text{kN}\), ambas \(\times\nu\)), está en la memoria única <span class="mono">memorias/sujecion-barra-carro/rev-0</span>, con plano de detalle, lista de piezas y las alternativas (1 bulón, 8.8, 1B). Gobierna el rozamiento ISO, 0,90.</p>
 <p>\(e_{min} = 18\ \text{mm} \ (\text{AISC Tabla J3.4M}) \Rightarrow y_b = 18,\ h = 36\ \text{mm}\)</p></div>
   <div class="eqb"><div class="lbl">Opción 2: pared de la barra</div>
     <p class="small">Eje del bulón lo más cerca posible del alma sin que la cabeza (entrecaras \(s\)) toque el radio de acuerdo:</p>
@@ -419,8 +419,8 @@ R.domElement.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(6000,M
 // estados
 const cRue=document.getElementById('cRue'), cGar=document.getElementById('cGar'), cLab=document.getElementById('cLab');
 const TXT={hoy:'<b>Hoy: sin sujeción.</b> La barra apoya sobre el ala y la guían los topes ⅝″ × 200 cada 500 mm. Nada la retiene hacia arriba: el empuje de la pestaña (0,46 kN) la levanta 0,07 mm en el medio y 10,6 mm en la junta central.',
- cmp:'<b>1A (z = 0) y 1B (z = 250) en el mismo tramo.</b> 1A reemplaza un par de topes por la tope-grapa con 2 M12 10.9 pretensados: verifica la ISO que rige (máx. 0,84) y AISC. 1B deja los topes y agrega una grapa entre ellos con M12 8.8: AISC 0,53, pero no cumple ISO 5049-1 §6.2.2.',
- o1:'<b>Variante 1A adoptada (D-TR24): tope-grapa con 2 M12 10.9 pretensados.</b> Cada 2 m, dos chapas ½″ × 36 × 300 reemplazan un par de topes; 2 M12×110 10.9 a 40 mm, apretados a 126 N·m. Gobierna el rozamiento ISO, 0,84; fatiga del filete 0,63; corte AISC 0,32. 24 por carro.',
+ cmp:'<b>1A (z = 0) y 1B (z = 250) en el mismo tramo.</b> 1A reemplaza un par de topes por la tope-grapa con 2 M12 10.9 pretensados: verifica la ISO que rige (máx. 0,90) y AISC. 1B deja los topes y agrega una grapa entre ellos con M12 8.8: AISC 0,53, pero no cumple ISO 5049-1 §6.2.2.',
+ o1:'<b>Variante 1A adoptada (D-TR24): tope-grapa con 2 M12 10.9 pretensados.</b> Cada 2 m, dos chapas ½″ × 36 × 300 reemplazan un par de topes; 2 M12×110 10.9 a 40 mm, apretados a 126 N·m. Gobierna el rozamiento ISO, 0,90; fatiga del filete 0,63; corte AISC 0,32. 24 por carro.',
  o1b:'<b>Variante 1B: topes ⅝″ + grapa 8.8 (no verifica ISO).</b> Quedan todos los topes, que toman el empuje (filete 0,36); entre dos de ellos (z = 250) va una grapa de chapas ½″ × 36 × 200 con 2 mm de luz a la barra y un M12×110 8.8 a corte solo (0,53). Cumple AISC 360-22, no cumple ISO 5049-1 §6.2.2 (bulón sin pretensar con fatiga).',
  o2:'<b>Opción 2: bulón desde abajo (no se puede construir).</b> Solo cabe del lado interior; con la cabeza fuera del radio de acuerdo, la rosca M12 sale 3,1 mm por el costado de la barra (en rojo). Agujerea el ala del HEB y rosca el 1045.',
  o3:'<b>Opción 3: soldadura (no admitida).</b> SAE 1045 fuera de la tabla 3.1 de CIRSOC 304: el procedimiento se califica con ensayos, que el proyecto no admite. Precalentamiento y barra no reemplazable.'};

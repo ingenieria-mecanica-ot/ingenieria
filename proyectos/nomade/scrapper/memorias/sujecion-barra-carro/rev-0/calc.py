@@ -48,7 +48,9 @@ AB = math.pi * D**2 / 4
 FNT, FNV = 0.75 * FU_BU, 0.450 * FU_BU          # AISC Tabla J3.2, partes roscadas (I-S1)
 PHI = 0.75
 y_pest = A_B - H_PEST
-LG = 2 * T_P + A_B                              # largo apretado (ISO §6.3.2)
+T_W, T_AR = 6.5, 2.5   # alma del HEB 120 (STEP 10.03); arandela templada M12 de 2,5 mm (Supuesto S-SB04; l_g/d queda dentro de ISO t.15)
+LG = 2 * T_P + A_B + 2 * T_AR                   # largo apretado: barra + 2 chapas + 2 arandelas templadas (ISO §6.3.2)
+E_ALA = A_B / 2 + T_P / 2 - T_W / 2              # brazo del levantamiento de la chapa hasta la cara del alma
 _T15 = [(0.5, .43), (1, .42), (1.5, .40), (2, .38), (2.5, .36), (3, .33), (3.5, .32), (4, .30), (4.5, .29), (5, .27), (5.5, .26), (6, .25), (6.5, .24), (7, .22), (7.5, .21)]
 def phi_e(x):
     for (a, fa), (b, fb) in zip(_T15, _T15[1:]):
@@ -119,7 +121,7 @@ for f in filas():
                  u_roz=r['Vs'] / TA[f['caso']], u_na=r['N0'] / NA[f['caso']],
                  u_cp=d['V'] / N_BU / (PHI * rn(T_P, FU_P)), u_cb=d['V'] / N_BU / (PHI * rn(A_B, FU_B)),
                  u_fp=r['M_p'] / Z_n / (0.90 * FY_P), u_vp=max(H, d['T']) / (0.60 * FY_P * L_P * T_P),
-                 u_w=d['fw'] / rw, u_bm=d['fw'] / rbm, u_ala=d['M_B'] / L_P / m_ala, u_bb=sig / (0.90 * FY_B),
+                 u_w=d['fw'] / rw, u_bm=d['fw'] / rbm, u_ala=(d['M_B'] + d['Vv'] * E_ALA) / L_P / m_ala, u_bb=sig / (0.90 * FY_B),
                  sw=d['fw'] / f['nu'] / (0.707 * W))
         r['u_fat'] = r['sw'] / SIG_D if f['caso'] == 'I' else 0.0          # fatiga: casos I sin ν (§7)
         R.append(r)
@@ -137,7 +139,7 @@ print('barrido L_req', round(L_REQ, 2), 'Fu tuerca min', round(FU_NUT), 'sigD', 
 def lcn(r): return f"{r['p'].replace('_35', '').replace('_', ' ').title()}, LC~{r['lc']} ($\\nu={fm(r['nu'], 2)}$), riel {r['riel']}"
 kN = lambda x, d=2: fm(x / 1e3, d) + r"\,\mathrm{kN}"
 g = lambda k: G[k]
-L_bul = LG + 2 * 2.5 + M_T + 2 * P_R
+L_bul = LG + M_T + 2 * P_R
 
 # (verificación, clave, demanda, capacidad)
 VER = [('Rozamiento con apriete (ISO §6.3.2)', 'u_roz', kN(g('u_roz')['Vs']), kN(TA[g('u_roz')['caso']])),
@@ -150,7 +152,7 @@ VER = [('Rozamiento con apriete (ISO §6.3.2)', 'u_roz', kN(g('u_roz')['Vs']), k
        ('Corte de la chapa en la base', 'u_vp', kN(max(g('u_vp')['H'], g('u_vp')['T'])), kN(0.6 * FY_P * L_P * T_P)),
        ('Filete chapa--ala: aporte', 'u_w', fm(g('u_w')['fw'], 0) + r"\,\mathrm{N/mm}", fm(rw, 0) + r"\,\mathrm{N/mm}"),
        ('Filete chapa--ala: metal base', 'u_bm', fm(g('u_bm')['fw'], 0) + r"\,\mathrm{N/mm}", fm(rbm, 0) + r"\,\mathrm{N/mm}"),
-       ('Flexión local del ala del HEB', 'u_ala', fm(g('u_ala')['M_B'] / L_P, 0) + r"\,\mathrm{N\,mm/mm}", fm(m_ala, 0) + r"\,\mathrm{N\,mm/mm}"),
+       ('Flexión local del ala del HEB', 'u_ala', fm((g('u_ala')['M_B'] + g('u_ala')['Vv'] * E_ALA) / L_P, 0) + r"\,\mathrm{N\,mm/mm}", fm(m_ala, 0) + r"\,\mathrm{N\,mm/mm}"),
        ('Fatiga del filete chapa--ala (ISO §7)', 'u_fat', fm(g('u_fat')['sw'], 1) + r"\,\mathrm{MPa}", fm(SIG_D, 1) + r"\,\mathrm{MPa}"),
        ('Flexión lateral de la barra', 'u_bb', fm(g('u_bb')['sig'], 0) + r"\,\mathrm{MPa}", fm(0.9 * FY_B, 0) + r"\,\mathrm{MPa}")]
 gob = max(range(len(VER)), key=lambda i: G[VER[i][1]][VER[i][1]])
@@ -163,7 +165,7 @@ ESQ = r"""\begin{tikzpicture}[x=0.75mm,y=0.75mm]
 \draw[chapa corte] (-41.275,0) rectangle (-28.575,36);
 \draw[chapa corte] (28.575,0) rectangle (41.275,36);
 \draw[bulon] (-55,15) rectangle (55,21);
-\draw[hex] (-55,11) rectangle (-47,25); \draw[hex] (47,11) rectangle (55,25);
+\draw[hex] (-55,9) rectangle (-47,27); \draw[hex] (47,9) rectangle (55,27);
 \draw[arandela] (-47,6) rectangle (-41.275,30); \draw[arandela] (41.275,6) rectangle (47,30);
 \sgfilete{-41.275,0}{180}{90}{2.2}\sgfilete{41.275,0}{0}{90}{2.2}
 \draw[eje] (-60,18) -- (75,18); \draw[eje] (0,-16) -- (0,62);
@@ -206,7 +208,7 @@ def picto(txt):
             r"\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);"
             + txt + r"\end{tikzpicture}")
 
-SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-033 (columnas del reporte de RISA), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca).'
+SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-033 (columnas del reporte de RISA), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca), S-SB04 (espesor de la arandela).'
 porta = portada(FILAS, gob,
                 [('Rige', r'ISO 5049-1:1994: cargas, bulones (§6.3), fatiga (§7)'),
                  ('Resistencias', 'AISC 360-22 (LRFD), lado a lado')],
@@ -241,7 +243,9 @@ Geometría de diseño, sin CAD (esquemática). Barra y HEB medidos del STEP 10.0
 Cantidades por sujeción. Por carro: 24 sujeciones, 48 chapas (""" + fm(48 * T_P * H_P * L_P * 7.85e-6, 1) + r"""\,kg), 48 bulones, 48 tuercas, 96 arandelas y 48 agujeros en la barra.
 \begin{itemize}\small
 \item Apriete: """ + fm(M_A_PRE, 0) + r"""\,N\,m con llave dinamométrica (ISO 5049-1 tabla 14); bulón y tuerca nuevos en cada montaje; sin arandela elástica.
-\item Largo del bulón: $l_g$ (""" + fm(LG, 2) + r""") + 2 arandelas (2,5) + tuerca (12) + 2 hilos libres (1,75) = """ + fm(L_bul, 1) + r"""\,mm; se adopta 110\,mm.
+\item Superficies de contacto chapa--barra: sin pintura, aceite ni cascarilla suelta, cepilladas (ISO 5049-1 §6.3.1 y tabla 12, condición de $\mu=0{,}3$).
+\item Las chapas se presentan apoyadas contra la barra, con los bulones apretados, antes de soldarlas al ala: el apriete no debe cerrar ninguna luz.
+\item Largo del bulón: $l_g$ (""" + fm(LG, 2) + r""", con 2 arandelas de 2,5) + tuerca (12) + 2 hilos libres (2 × 1,75) = """ + fm(L_bul, 1) + r"""\,mm; se adopta 110\,mm.
 \item Cada tope-grapa reemplaza un par de topes ⅝″; ocupa de $-150$ a $+150$\,mm del eje del par reemplazado y los pares vecinos empiezan a 400\,mm.
 \item Agujeros de la barra: a no menos de 18\,mm de su extremo (AISC Tabla J3.4M).
 \end{itemize}
@@ -286,10 +290,10 @@ $t_f$ & Espesor del ala del HEB 120 & 11\,mm & CAD (STEP 10.03)\\
 $t^p$, $h^p$, $L^p$ & Espesor, alto y largo de la chapa & """ + f"{fm(T_P, 1)} / {fm(H_P, 0)} / {fm(L_P, 0)}" + r"""\,mm & Decisión interna D-TR19, D-TR24\\
 $n_b$, $s_b$ & Bulones por sujeción y separación & 2 / 40\,mm & Decisión interna D-TR24\\
 $d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M\\
-$y_b$ & Altura del eje de los bulones sobre el ala & """ + fm(Y_B, 0) + r"""\,mm & Decisión interna D-TR19\\
+$y_b$ & Altura del eje de los bulones sobre el ala & """ + fm(Y_B, 0) + r"""\,mm & Decisión interna D-TR19, D-TR24\\
 $e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
 $w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 110) & 6 / """ + fm(Lw, 0) + r"""\,mm & Decisión interna D-TR24\\
-$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & Decisión interna D-TR19; registro del riel del carro\\
+$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & Decisión interna D-TR19, D-TR24\\
 $F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
 $F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
 $F_u^{bu}$, $R_{p0,2}$ & Rotura (mínimo) y límite elástico del bulón 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
@@ -297,7 +301,7 @@ $A_s$ & Sección resistente de la rosca M12 & 84,3\,mm$^2$ & Norma (ISO 5049-1 t
 $F$, $M_a$ & Fuerza de apriete y par ($\sigma_F=0{,}7R_{p0,2}$) & 53,3\,kN / 126\,N\,m & Norma (ISO 5049-1 tabla 14)\\
 $\mu$, $n$ & Rozamiento y planos de rozamiento & 0,3 / 2 & Norma (ISO 5049-1 tabla 12); I-S7\\
 $\nu_T$ & Seguridad al deslizamiento (I / II / III) & 1,4 / 1,25 / 1,1 & Norma (ISO 5049-1 tabla 13)\\
-$l_g$ & Largo apretado: barra + 2 chapas & """ + fm(LG, 2) + r"""\,mm & Geometría\\
+$l_g$ & Largo apretado: barra + 2 chapas + 2 arandelas & """ + fm(LG, 2) + r"""\,mm & CAD; Decisión interna D-TR24; Supuesto S-SB04\\
 $\varphi$ & Coeficiente de alargamiento para $l_g/d=""" + fm(LG / D, 2) + r"""$ & """ + fm(PHI_E, 3) + r""" & Norma (ISO 5049-1 tabla 15, interpolado)\\
 $\nu_a$ & Coeficiente de la tracción adicional (I / II / III) & 1,5 / 1,33 / 1,2 & Norma (ISO 5049-1 §6.3.2)\\
 $p$, $m$ & Paso de la rosca y altura de la tuerca gruesa M12 & 1,75 / 12\,mm & Shigley Tablas 8-1 y A-31\\
@@ -319,7 +323,7 @@ $V_b$, $V$, $T$ & Tirón vertical, corte total y tracción total de los bulones 
 Todas las verificaciones cumplen. Gobierna el rozamiento con apriete de la ISO, con DCR """ + fm(G['u_roz']['u_roz'], 2) + r""". Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
 
 \begin{center}\footnotesize\begin{tabular}{@{}lccccc@{}}\toprule Fila & Demanda $\times\nu$ & Demanda sin $\nu$ & Factor de la norma & Uso sin factor & FS global limpio\\\midrule
-Rozamiento ISO & $""" + kN(g('u_roz')['V']) + "$ & $" + kN(g('u_roz')['Vs']) + r"""$ & $\nu_T=""" + fm(NU_T[g('u_roz')['caso']], 2) + "$ & " + fm(g('u_roz')['u_roz'] * NU_T[g('u_roz')['caso']], 2) + " & " + fm(1 / (g('u_roz')['u_roz'] * NU_T[g('u_roz')['caso']]), 2) + r"""\\
+Rozamiento ISO & $""" + kN(g('u_roz')['V']) + "$ & $" + kN(g('u_roz')['Vs']) + r"""$ & $\nu_T=""" + fm(NU_T[g('u_roz')['caso']], 2) + "$ & " + fm(g('u_roz')['u_roz'] / NU_T[g('u_roz')['caso']], 2) + " & " + fm(NU_T[g('u_roz')['caso']] / g('u_roz')['u_roz'], 2) + r"""\\
 Corte AISC & $""" + kN(g('u_v')['V']) + "$ & $" + kN(g('u_v')['V'] / g('u_v')['nu']) + r"""$ & $\phi=0{,}75$ & """ + fm(g('u_v')['u_v'] * PHI, 2) + " & " + fm(g('u_v')['nu'] / (g('u_v')['u_v'] * PHI), 2) + r"""\\\bottomrule\end{tabular}\end{center}
 Geometría: el borde superior de la chapa queda """ + fm(y_pest - H_P, 1) + r"""\,mm por debajo de la pestaña de la rueda.
 
@@ -401,9 +405,9 @@ paso('Fuerza por unidad de largo', al(r"f_{w,A}=\frac{\sqrt{H^2+(V_b+F_v)^2+F_x^
 paso('Resistencia del metal de aporte y del metal base', al(r"\phi r_n=0{,}75\cdot 0{,}60\cdot 480\cdot 0{,}707\cdot 6=\boxed{" + fm(rw, 0) + r"\,\mathrm{N/mm}}",
      r"\phi r_{n,base}=0{,}75\cdot 0{,}60\cdot 360\cdot 6=" + fm(rbm, 0) + r"\,\mathrm{N/mm}", r"DCR=" + fm(g('u_w')['u_w'], 2) + r"\quad DCR_{base}=" + fm(g('u_bm')['u_bm'], 2)),
      'AISC 360-22 J2.4, ec. J2-4; J4.2, ec. J4-4; Tabla J2.5'),
-chequeo('Flexión local del ala del HEB', lcn(g('u_ala')), r"$m=" + fm(g('u_ala')['M_B'] / L_P, 0) + r"\,\mathrm{N\,mm/mm}$", r"$\phi m_n=" + fm(m_ala, 0) + r"\,\mathrm{N\,mm/mm}$", g('u_ala')['u_ala']),
-paso('Momento por unidad de largo en el ala', al(r"m=\frac{M_B}{L^p}=\frac{T\,y_b}{L^p}=\boxed{" + fm(g('u_ala')['M_B'] / L_P, 0) + r"\,\mathrm{N\,mm/mm}}"),
-     'I-S3', 'El par de la base de la chapa B pasa al ala en el largo de la chapa, sin reparto más allá de sus extremos (lado seguro).'),
+chequeo('Flexión local del ala del HEB', lcn(g('u_ala')), r"$m=" + fm((g('u_ala')['M_B'] + g('u_ala')['Vv'] * E_ALA) / L_P, 0) + r"\,\mathrm{N\,mm/mm}$", r"$\phi m_n=" + fm(m_ala, 0) + r"\,\mathrm{N\,mm/mm}$", g('u_ala')['u_ala']),
+paso('Momento por unidad de largo en el ala', al(r"m=\frac{M_B+(V_b+F_v)\,e_a}{L^p}=\frac{T\,y_b+(V_b+F_v)\,e_a}{L^p}", r"e_a=\frac{a}{2}+\frac{t^p}{2}-\frac{t_w}{2}=" + fm(E_ALA, 1) + r"\,\mathrm{mm}", r"m=\boxed{" + fm((g('u_ala')['M_B'] + g('u_ala')['Vv'] * E_ALA) / L_P, 0) + r"\,\mathrm{N\,mm/mm}}"),
+     'I-S3; CAD ($t_w$ 6,5)', 'El par de la base de la chapa B y el levantamiento de la chapa, con brazo hasta la cara del alma, pasan al ala en el largo de la chapa, sin reparto más allá de sus extremos (lado seguro).'),
 paso('Resistencia del ala por unidad de largo', al(r"\phi m_n=0{,}90\,F_y^p\,\frac{t_f^2}{4}=0{,}90\cdot 235\cdot\frac{11^2}{4}=\boxed{" + fm(m_ala, 0) + r"\,\mathrm{N\,mm/mm}}",
      r"DCR=" + fm(g('u_ala')['u_ala'], 2)), 'AISC 360-22 F11, ec. F11-1 (franja de ala de ancho unitario)'),
 chequeo('Fatiga del filete chapa--ala (ISO §7)', lcn(g('u_fat')), r"$\sigma=" + fm(g('u_fat')['sw'], 1) + r"\,\mathrm{MPa}$", r"$\sigma_D=" + fm(SIG_D, 1) + r"\,\mathrm{MPa}$", g('u_fat')['u_fat']),
@@ -432,7 +436,8 @@ S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge 
 S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
 S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
 S-033 & Columnas del reporte de RISA (vínculos de rueda) & según README & a verificar\\
-S-T06 & Áreas de corte de la rosca & VDI 2230 & a verificar\\\bottomrule
+S-T06 & Áreas de corte de la rosca & VDI 2230 & a verificar\\
+S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 """]
 
