@@ -19,6 +19,7 @@ Uso: python3 g8c.py  (escribe y compila salida/memoria-G8-formatoC.tex)
 import math, os, re, subprocess
 from pathlib import Path
 import numpy as np
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor")); import aisc as mt
 
 AQUI = Path(__file__).resolve().parent
 REPO = AQUI.parents[2]
@@ -65,92 +66,56 @@ Lfree = sW - y0 / math.sin(math.radians(thH))               # I-B2: de Whitmore 
 gl = lambda s, k: s * u + k * n                              # local (s, k) -> global
 lo = lambda p: np.array([p @ u, p @ n])                      # global -> local
 
-# =============================================================== Pratt: fluencia y rotura (D2, D3, tabla D3.1 caso 5)
+# =============================================================== verificaciones: motor (herramientas/calcbook/motor/aisc.py)
+# Pratt: fluencia y rotura (D2, D3, tabla D3.1 caso 5)
 ri_d = ro - tP                                              # radio interior con el espesor de diseño
-Ag = bP**2 - (bP - 2 * tP)**2 - (4 - math.pi) * (ro**2 - ri_d**2)   # sección real con esquinas redondeadas
-An = Ag - 2 * ranura * tP                                   # B4.3b: tubo ranurado
-bb = bP / 2 - t / 2                                         # b de la tabla D3.1 caso 5
-xb = bb - (2 * bb**2 + tP * bP - 2 * tP**2) / (2 * bP + 4 * bb - 4 * tP)
-U = 1 - xb / Lov
-Ae = An * U
-phiPy = 0.90 * Fy * Ag / 1000
-phiPr = 0.75 * Fu * Ae / 1000
+Ag = mt.area_tubo_cuadrado(bP, tP, ro)
+_U = mt.U_tubo_ranurado(bP, tP, t, Lov); bb, xb, U = _U["b"], _U["xb"], _U["U"]
+_R = mt.traccion_rotura_ranurado(Fu, Ag, tP, ranura, U); An, Ae, phiPr = _R["An"], _R["Ae"], _R["phiRn"]
+phiPy = mt.traccion_fluencia(Fy, Ag)["phiRn"]
 
-# =============================================================== filetes Pratt–G8 (4 cordones longitudinales)
+# filetes Pratt–G8 (4 cordones longitudinales)
 nfil = 4
 qP = Nc["N"] * 1000 / (nfil * Lov)                          # N/mm por cordón
-phiRw = 0.75 * 0.60 * FEXX * a_w                            # N/mm, k_ds = 1 (carga paralela al eje)
-phiRbm = min(1.00 * 0.60 * Fy * tP, 0.75 * 0.60 * Fu * tP)  # metal base: pared del tubo (J4-3, J4-4)
+phiRw = mt.filete_resistencia(FEXX, a_w)["phiRn"]           # k_ds = 1 (carga paralela al eje)
+phiRbm = mt.metal_base_corte(Fy, Fu, tP)["phiRn"]           # metal base: pared del tubo (J4-3, J4-4)
 phiRP = min(phiRw, phiRbm)
 
-# =============================================================== Whitmore recortado en el borde de G8
+# Whitmore recortado en el borde de G8
 def rango_k(s):
     """Tramo de la recta s = cte (normal a la Pratt) que queda dentro del contorno de G8."""
-    ks = []
-    P0 = gl(s, 0)
-    for i in range(len(G8)):
-        a, b = G8[i], G8[(i + 1) % len(G8)]
-        d = b - a
-        M = np.c_[n, -d]
-        if abs(np.linalg.det(M)) < 1e-9:
-            continue
-        k, tt = np.linalg.solve(M, a - P0)
-        if 0 <= tt <= 1:
-            ks.append(k)
-    return min(ks), max(ks)
-bW0 = (bP - tP) + 2 * Lov * math.tan(math.radians(30))     # sin recorte
+    return mt.tramo_en_contorno(G8, gl(s, 0), n)
 kmin, kmax = rango_k(sW)
-kW1, kW2 = max(-bW0 / 2, kmin), min(bW0 / 2, kmax)
-bW = kW2 - kW1
+_W = mt.whitmore(bP - tP, Lov, (kmin, kmax)); bW0, kW1, kW2, bW = _W["b0"], _W["k1"], _W["k2"], _W["b"]
 Aw = bW * t
-phiRty = 0.90 * Fy * Aw / 1000
+phiRty = mt.fluencia_whitmore(Fy, bW, t)["phiRn"]
 
 # pandeo (J4.4 -> E3) con la misma área de Whitmore
-r = t / math.sqrt(12); esb = K * Lfree / r
-Fe = math.pi**2 * E / esb**2
-Fn = 0.658**(Fy / Fe) * Fy if esb <= 4.71 * math.sqrt(E / Fy) else 0.877 * Fe
-phiPn = 0.90 * Fn * Aw / 1000
+_B = mt.pandeo_chapa(E, Fy, t, K, Lfree, Aw); r, esb, Fe, Fn, phiPn = _B["r"], _B["esb"], _B["Fe"], _B["Fn"], _B["phiRn"]
 
-# bloque de corte en G8 (J4-5)
+# bloque de corte en G8 (J4-5), sin agujeros: Anv = Agv
 Agv = 2 * Lov * t; Ant = (bP - tP) * t
-bs1, bs2 = (0.6 * Fu * Agv + Fu * Ant) / 1000, (0.6 * Fy * Agv + Fu * Ant) / 1000
-phiRbs = 0.75 * min(bs1, bs2)
+_S = mt.bloque_corte(Fy, Fu, Agv, Agv, Ant); bs1, bs2, phiRbs = _S["rotura"], _S["fluencia"], _S["phiRn"]
 
-# =============================================================== demanda: método de fuerza uniforme (Manual 15.ª, parte 13)
+# demanda: método de fuerza uniforme (Manual 15.ª, parte 13)
 P = Nc["N"]
 th = math.radians(90 - thH)                                 # ángulo de la Pratt con la vertical
 eb, ec = BCh / 2, bC / 2
 abar, bbar = desp + lb / 2, desp + lc / 2
-Kufm = eb * math.tan(th) - ec                               # (13-16)
-beta = bbar
-alpha = Kufm + beta * math.tan(th)                          # (13-15)
-rr = math.hypot(alpha + ec, beta + eb)                      # (13-6)
-Vc, Hc, Vb, Hb = beta * P / rr, ec * P / rr, eb * P / rr, alpha * P / rr
-Mb = Vb * (alpha - abar) / 1000                             # (13-17), kN·m
-assert abs(Hb + Hc - P * math.sin(th)) < 1e-6 and abs(Vb + Vc - P * math.cos(th)) < 1e-6
+_F = mt.ufm(P, 90 - thH, eb, ec, bbar, abar)
+Kufm, beta, alpha, rr = _F["K"], _F["beta"], _F["alpha"], _F["r"]
+Vc, Hc, Vb, Hb, Mb = _F["Vc"], _F["Hc"], _F["Vb"], _F["Hb"], _F["Mb"]
 # equilibrio de momentos de la cartela alrededor del punto de trabajo (fuerzas sobre la cartela)
 mom = (x0 + abar) * Vb - y0 * Hb + x0 * Vc - (y0 + bbar) * Hc + Mb * 1000
 assert abs(mom) < 1e-6 * P * 100, mom                      # la Pratt pasa por el P.T.: no aporta
 
-# =============================================================== filetes de las interfaces (DG 29, fpeak / 1,25 favg)
-def interfaz(N_, V_, M_, l):
-    fa = N_ * 1000 / (2 * l); fv = V_ * 1000 / (2 * l); fb = 2 * M_ * 1e6 / l**2
-    fpk = math.hypot(fa + fb, fv)
-    fav = 0.5 * (math.hypot(fa - fb, fv) + fpk)
-    f = max(fpk, 1.25 * fav)
-    ang = math.degrees(math.atan2(fa + fb, fv))
-    kds = 1 + 0.5 * math.sin(math.radians(ang))**1.5
-    cap = 0.75 * 0.60 * FEXX * kds * a_w
-    return dict(fa=fa, fv=fv, fb=fb, fpk=fpk, fav=fav, f=f, ang=ang, kds=kds, cap=cap)
+# filetes de las interfaces (DG 29, fpeak / 1,25 favg)
+interfaz = lambda N_, V_, M_, l: mt.filete_dg29(N_, V_, M_, l, FEXX, a_w)
 Wb = interfaz(Vb, Hb, abs(Mb), lb)
 Wc = interfaz(Hc, Vc, 0.0, lc)
 
 # bordes de la cartela: interacción plástica del Manual 15.ª, ec. 9-1
-def borde(Pr, Vr, Mr, l):
-    Pc = 0.90 * Fy * l * t / 1000; Vcap = 1.00 * 0.60 * Fy * l * t / 1000
-    Mc = 0.90 * Fy * t * l**2 / 4 / 1e6
-    ratio = Mr / Mc + (Pr / Pc)**2 + (Vr / Vcap)**4
-    return dict(Pc=Pc, Vc=Vcap, Mc=Mc, ratio=ratio)
+borde = lambda Pr, Vr, Mr, l: mt.borde_interaccion(Fy, t, l, Pr, Vr, Mr)
 Bb = borde(Vb, Hb, abs(Mb), lb)
 Bc = borde(Hc, Vc, 0.0, lc)
 
