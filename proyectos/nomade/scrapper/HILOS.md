@@ -118,7 +118,8 @@ Abierto:
 3. Contrapeso: losas (medidas y cantidad para 35 kN), insertos, canasto soldado al carro.
 4. Orejas de izaje y secuencia de montaje/desmontaje mensual con vuelco por etapa.
 5. Fatiga del carro: clase y ciclo a definir por Fede.
-Entregables: una memoria por pieza o unión (estructura, J1, J2, canasto y su unión, orejas, montaje) y el artefacto «Carro del redler» actualizado (sin crear artefactos nuevos).
+Fuera de este hilo (van a Traslación, porque son la rodadura y el riel): testera del carro con bloques DRS 200, ruedas, motor y reductor, barra de rodadura y su sujeción al HEB, topes y garra antivuelco.
+Entregables: una memoria por pieza o unión (estructura, J1, J2, canasto y su unión, orejas, montaje) y el artefacto «Carro del redler» actualizado (sin crear artefactos nuevos). Contenido del artefacto: estructura del carro, uniones carro–redler y regulación de altura, contrapeso y canasto, vuelco del carro y reacciones por rueda (dato de salida para Traslación), izaje y montaje. Su sección «Testera del carro: DRS 200, antivuelco y accionamiento» pasa al artefacto de Traslación y recién después se quita de este.
 ```
 
 ## 6. Contrapeso
