@@ -12,10 +12,12 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 - Ficha técnica de taller: neutros acero (fondo #f4f5f3, paneles blancos, tinta #1d2329, gris #5d6670, filetes #d8dcd9, lienzo 3D #e9ebe7).
 - Acento **verde oscuro de la marca Laurus #0a6836** (hasta el 8 dic 2026 era el amarillo #d9a400). Logo en el encabezado: `plantillas/marca/laurus-logo-sin-bajada.svg`, embebido en el HTML. Va, igual que en las memorias LaTeX, en las franjas del encabezado y marcador de cada `h2`.
 - Naranja #d85a30 = piezas nuevas / de la unión (igual en el 3D). Estados: verde #2c7a4b verifica, ámbar #9a6200 atención, rojo #b0372b no verifica (píldoras `.pill`).
-- Tipografía IBM Plex: Sans Condensed (títulos, etiquetas), Sans (texto), Mono (números en tablas y `.num`). Tema oscuro con las mismas variables.
+- Tipografía IBM Plex: Sans Condensed (títulos, etiquetas), Sans (texto), Mono (números en tablas y `.num`). Tema oscuro con las mismas variables; ahí el acento es el verde claro de la marca #80c342 (el verde oscuro no se lee sobre fondo oscuro). Desde el 9 dic 2026 el amarillo #f0c33c ya no se usa.
+- **Selector de tema claro / oscuro** en el encabezado de todo artefacto (botón `#tema`, ver §6). Arranca según el sistema.
+- **Matemática en LaTeX**: toda fórmula, variable con subíndice o expresión numérica con operadores va en MathJax (`\(...\)` en línea, `\[...\]` en bloque), también dentro de párrafos, notas y celdas. El texto corrido sigue en IBM Plex.
 
 ## 3. Estructura de página (orden fijo)
-1. `header` con franjas amarillas: `h1` (qué es) + `.sub` **de una línea** (subsistema · normas · fecha). Sin historial de revisiones en el subtítulo.
+1. `header` con franjas verdes de marca, logo y selector de tema: `h1` (qué es) + `.sub` **de una línea** (subsistema · normas · fecha). Sin historial de revisiones en el subtítulo.
 2. `.decision`: **como máximo 3–4 celdas**: recomendada (borde verde), alternativa, dato clave / pendiente.
 3. Visor 3D en panel `.viewer`: filas `.row` con etiqueta `.lbl` y botones de vista / opciones, lienzo `#v`, rótulos HTML superpuestos `.lb`, caja `#info` con lo que se está viendo, leyenda corta (≤ 6 colores).
 4. Secciones con `h2` (marcador verde de marca): requisitos y cargas (`.grid2` de `.box`), cálculo (bloques de ecuaciones), piezas (tabla), opciones (`.cards`, la recomendada con `.rec`).
@@ -46,10 +48,10 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
-  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
-  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
@@ -118,6 +120,18 @@ tr:last-child td{border-bottom:none}
 .res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
 details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
 details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+
+/* ---- selector de tema (9/12/2026) ---- */
+#tema{font-size:12px;padding:3px 9px}
+```
+
+Botón y script del selector (el botón va en el `header`; el script, al final del `body`):
+```html
+<button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
 ```
 
 ## 7. Fuera de alcance

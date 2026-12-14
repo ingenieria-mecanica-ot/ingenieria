@@ -54,14 +54,12 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
 | Tope de fin de vía del puente | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
-| Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 |
-| Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX |
 
 - El "cuaderno de diseño" del puente se actualiza con cada idea o recomendación acordada, en el mismo estilo (3D interactivos con controles).
-- Sigue pendiente pasar los artefactos viejos a la plantilla de estilo única.
+- Desde el 9 dic los 10 artefactos accesibles están en la plantilla de estilo única (marca Laurus, tema claro/oscuro, fórmulas en LaTeX, D-51); fuentes y herramienta en `artefactos/`. «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).
 - "Mapas de presión bajo placas de pie" es de otra persona y no está en la carpeta. Link: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
 
 ## Registro del subproyecto
 - Estado: `ESTADO.md` (handoff maestro). `DECISIONES.md` (vigentes). `DESCARTES.md`. `supuestos.csv`. `handoffs/`.
-- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones vigentes en `DECISIONES.md` (D-01 a D-50; D-44 y D-45 no existen: eran de la rueda móvil, descartada).
+- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones vigentes en `DECISIONES.md` (D-01 a D-51; D-44 y D-45 no existen: eran de la rueda móvil, descartada).
 - Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.
