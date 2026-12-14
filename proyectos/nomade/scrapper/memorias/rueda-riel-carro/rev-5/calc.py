@@ -1,4 +1,4 @@
-"""Memoria rueda–riel del carro, Rev. 5: RISA V19_V2 (contrapeso 35 kN), clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
+"""Memoria rueda–riel del carro: RISA V19_V2 (contrapeso 35 kN), clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
 dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN), sobre la barra □2¼″ SAE 1045 apoyada en el HEB 120.
 FEM 2.131/2.132 (1997) §4-2.4.1, T.4-2.4.1.3/.4/.5 y §2-1.3.2 (tablas en rueda-riel-puente/rev-7/fem_rueda.py, leídas el 9 y el 14 dic 2026).
 Shigley (9.ª ed. en español) ec. (2-21) S_u = 3,4·HB MPa para aceros, leída el 14 dic 2026.
@@ -87,7 +87,7 @@ ax.grid(True, which='both', lw=0.3); ax.legend(fontsize=7, loc='upper left'); fi
 # ---------------- memoria
 (HERE / 'marca').mkdir(exist_ok=True); shutil.copy(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf', HERE / 'marca')
 P = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Carro del redler: rueda Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045 — FEM 2.131/2.132 §4-2.4, RISA V19\\_V2',
-         titulo_corto='Rueda–riel del carro', rev='5', fecha='14 de diciembre de 2026', norma_base='FEM 2.131/2.132 (1997) §4-2.4',
+         titulo_corto='Rueda–riel del carro', rev='0', fecha='14 de diciembre de 2026', norma_base='FEM 2.131/2.132 (1997) §4-2.4',
          normas_compl='ISO 5049-1:1994 (cargas); Shigley ec. (2-21)', origen_cargas='RISA V19\\_V2 (CP 35\\,kN): vínculos M508--M511, / $\\nu$',
          origen_geometria='Barra □2¼″ (STEP 10.03); rueda DRS 200 (catálogo Demag)', scripts='\\texttt{cargas\\_carro\\_v19v2.py}, \\texttt{calc.py}',
          objeto=('Verificar el contacto entre la rueda del carro del redler y la barra de rodadura □2¼″ SAE 1045 por FEM 2.131/2.132 §4-2.4, con las fuerzas de RISA V19\\_V2 (contrapeso de 35\\,kN), '
@@ -102,10 +102,7 @@ B = {}
 B['CASOS'] = [fila('(1) Carga máxima', '$P_{mean,II}/(b\\,D)\\le1{,}38\\,p_L$'), fila('(2) Desgaste', '$P_{mean,I}/(b\\,D)\\le p_L\\,C_1\\,C_2$'), fila('(3) Empuje de la pestaña', '$\\mu H-N$ con la rueda apoyada')]
 B['RESUMEN_PORTADA'] = [fila('(1) Carga máxima, Demag', pct(U1), estado(U1)), fila('(2) Desgaste T6, Demag\\supu{S3}', pct(U2), estado(U2)),
                         fila('(2) Desgaste T6, FORVIS Ø200\\supu{S5}', pct(U2F), estado(U2F)), fila('(3) Empuje sobre la barra', f"{fm(max(up['up'],0),2)}\\,kN", '—')]
-B['REVISIONES'] = [fila('0–2', '24 nov – 1 dic 2026', 'Cargas anteriores a V19 (chat «Diseño de testera y traslación»).'),
-                   fila('3', '9 de diciembre de 2026', 'Rehecha con V19 y FEM leída en la sesión; horas con el ciclo de barridas; empuje de la pestaña.'),
-                   fila('4', '9 de diciembre de 2026', 'Factores con y sin $\\nu$; servicio sin escalar; 20\\,m/min.'),
-                   fila('5', P['fecha'], 'RISA V19\\_V2 con contrapeso de 35\\,kN (datos finales); horas de los requisitos R-01 a R-13 (7207\\,h, T6; D-TR9); $C_1$ de T.4-2.4.1.4.b; rueda FORVIS de 262 BHN como alternativa ($R_m$ por Shigley ec. 2-21).')]
+B['REVISIONES'] = [fila('0', P['fecha'], 'Emisión.')]
 B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 (clases T); §2-2.2.5 ($\\mu$); §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.b $C_1$; T.4-2.4.1.5 $C_2$', 'Leída el 9/12 y el 14/12'),
                      fila('ISO 5049-1:1994', 'Casos I a III y $\\nu$ de las combinaciones de RISA', 'En el proyecto'),
                      fila('Shigley (9.ª ed.)', 'Ec. (2-21): $S_u\\approx3{,}4\\,HB$\\,MPa, aceros (aproximación gruesa)', 'Leída el 14/12'),
@@ -126,7 +123,7 @@ body = r"""
 % =====================================================================
 \section{Clase de utilización del carro}
 % =====================================================================
-Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=""" + fm(T_C, 0) + r"""$\,h en la vida: clase """ + clase(T_C) + r""" (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=""" + fm(c2(T_C), 2) + r"""$. La Rev.~4 usaba 15\,088\,h (T7) con 10 años y otro ciclo.
+Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=""" + fm(T_C, 0) + r"""$\,h en la vida: clase """ + clase(T_C) + r""" (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=""" + fm(c2(T_C), 2) + r"""$.
 
 % =====================================================================
 \section{Factores en juego}
@@ -167,14 +164,14 @@ Dato para la sujeción de la barra al HEB 120 (D-42).
 \item \textbf{La rueda se despega.} Con contrapeso de 35\,kN ninguna rueda queda traccionada en los casos I y II: la mínima es """ + fm(lift['lift_II'], 1) + r"""\,kN (rueda """ + RUEDA[lift['m']] + r""") y en el caso I, """ + fm(liftI['lift_I'], 1) + r"""\,kN. En el caso III (LC 54--68: punta del redler apoyada, choques) la rueda """ + RUEDA[l3['m']] + r""" tira """ + fm(-l3['lift_III'], 1) + r"""\,kN sin $\nu$. Ese tiro lo toma la garra antivuelco bajo el ala del HEB~120; la barra no lo recibe.
 \item \textbf{La pestaña roza contra el costado de la barra.} El empuje neto hacia arriba es $\mu H-N$ con la rueda apoyada. Máximo: """ + fm(up['up'], 2) + r"""\,kN (rueda """ + RUEDA[up['m']] + r"""). Con $\mu=0{,}3$: """ + fm(up['upmu'][0.3], 2) + r"""\,kN; con 0,5: """ + fm(up['upmu'][0.5], 2) + r"""\,kN. """ + ('Negativo: la barra no se levanta.' if up['up'] <= 0 else 'Es la carga hacia arriba de la sujeción.') + r"""
 \end{enumerate}
-Con 2 ruedas motrices de un solo riel (memoria de potencia del carro, Rev.~0) el giro suma una fuerza lateral de hasta 5,3\,kN por eje, del orden de $H_{max}$ de la tabla. Se suman en la misma combinación con la corrida del carro solo con X restringido en las ruedas motrices (pendiente); con eso se verifican las pestañas y los topes laterales ⅝″.
+Con 2 ruedas motrices de un solo riel (memoria de potencia de traslación del carro) el giro suma una fuerza lateral de hasta 5,3\,kN por eje, del orden de $H_{max}$ de la tabla. Se suman en la misma combinación con la corrida del carro solo con X restringido en las ruedas motrices (pendiente); con eso se verifican las pestañas y los topes laterales ⅝″.
 """
 B['TABLA_RESUMEN'] = [fila('(1) Carga máx., D / F', f'{pct(U1)} / {pct(U1F)}', estado(U1)), fila('(2) Desgaste T6, D / F', f'{pct(U2)} / {pct(U2F)}', estado(U2)),
                       fila('(2) control barra (I-2)', pct(U2_B), estado(U2_B)), fila('(2) servicio sin escalar', pct(U2_SERV), estado(U2_SERV)),
                       fila('Despegue caso III', f"{fm(-l3['lift_III'],1)} kN a la garra", '—'), fila('(3) Empuje de la pestaña', f"{fm(up['up'],2)} kN", '—')]
 B['PENDIENTES'] = ['\\item Radio de canto de la barra (S2), certificado del 1045 (S4), material de la rueda (S3, S5).',
                    '\\item FORVIS: diámetro y material de la rueda del cabezal en la cotización.', '\\item Fuerza lateral con 2 motrices: corrida del carro solo; pestañas y topes laterales ⅝″.', '\\item Interpretación I-6.', '\\item Revisión independiente y revisión del responsable.']
-B['SCRIPTS'] = ['\\item \\texttt{cargas\\_carro\\_v19v2.py}: esfuerzos de los vínculos M508--M511 en las 7 corridas V19\\_V2.', '\\item \\texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \\texttt{fem\\_rueda.py} de la rueda del puente, Rev.~7.']
+B['SCRIPTS'] = ['\\item \\texttt{cargas\\_carro\\_v19v2.py}: esfuerzos de los vínculos M508--M511 en las 7 corridas V19\\_V2.', '\\item \\texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \\texttt{fem\\_rueda.py} de la memoria rueda--riel del puente.']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2, requisitos, catálogos'), fila('Cláusulas', 'FEM y Shigley leídos en la sesión'), fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'),
                   fila('Orden de magnitud', f"Suma de las 4 ruedas en LC 8/ν: {fm(min(W8),0)} a {fm(max(W8),0)} kN (carro + redler + contrapeso de 35)"), fila('Revisión independiente', 'Pendiente'), fila('Supuestos', 'Hecho')]
 SUP = [dict(id='S2', dato='Radio de canto de la barra', valor='3 mm', fuente='Registro (el STEP no lo modela)', impacto='$b$', estado='a verificar'),

@@ -124,7 +124,7 @@
 \newcommand{\Subtitulo}{Carro del redler: rueda Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045 — FEM 2.131/2.132 §4-2.4, RISA V19\_V2}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Rueda–riel del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{5}
+\newcommand{\Rev}{0}
 \newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -264,10 +264,7 @@ Verificar el contacto entre la rueda del carro del redler y la barra de rodadura
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
 Rev. & Fecha & Cambios\\\midrule
 %% BEGIN:REVISIONES
-0–2 & 24 nov – 1 dic 2026 & Cargas anteriores a V19 (chat «Diseño de testera y traslación»).\\
-3 & 9 de diciembre de 2026 & Rehecha con V19 y FEM leída en la sesión; horas con el ciclo de barridas; empuje de la pestaña.\\
-4 & 9 de diciembre de 2026 & Factores con y sin $\nu$; servicio sin escalar; 20\,m/min.\\
-5 & 14 de diciembre de 2026 & RISA V19\_V2 con contrapeso de 35\,kN (datos finales); horas de los requisitos R-01 a R-13 (7207\,h, T6; D-TR9); $C_1$ de T.4-2.4.1.4.b; rueda FORVIS de 262 BHN como alternativa ($R_m$ por Shigley ec. 2-21).\\
+0 & 14 de diciembre de 2026 & Emisión.\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -326,7 +323,7 @@ Horas & 7\,207\,h (T6), $C_2=1{,}00$ & R-01 a R-13 (D-TR9); T.2-1.3.2; T.4-2.4.1
 % =====================================================================
 \section{Clase de utilización del carro}
 % =====================================================================
-Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=7\,207$\,h en la vida: clase T6 (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=1{,}00$. La Rev.~4 usaba 15\,088\,h (T7) con 10 años y otro ciclo.
+Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=7\,207$\,h en la vida: clase T6 (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=1{,}00$.
 
 % =====================================================================
 \section{Factores en juego}
@@ -370,7 +367,7 @@ Dato para la sujeción de la barra al HEB 120 (D-42).
 \item \textbf{La rueda se despega.} Con contrapeso de 35\,kN ninguna rueda queda traccionada en los casos I y II: la mínima es 1{,}0\,kN (rueda B (x−, z=−750)) y en el caso I, 2{,}7\,kN. En el caso III (LC 54--68: punta del redler apoyada, choques) la rueda A (x−, z=+750) tira 32{,}0\,kN sin $\nu$. Ese tiro lo toma la garra antivuelco bajo el ala del HEB~120; la barra no lo recibe.
 \item \textbf{La pestaña roza contra el costado de la barra.} El empuje neto hacia arriba es $\mu H-N$ con la rueda apoyada. Máximo: 0{,}46\,kN (rueda B (x−, z=−750)). Con $\mu=0{,}3$: 0{,}78\,kN; con 0,5: 2{,}05\,kN. Es la carga hacia arriba de la sujeción.
 \end{enumerate}
-Con 2 ruedas motrices de un solo riel (memoria de potencia del carro, Rev.~0) el giro suma una fuerza lateral de hasta 5,3\,kN por eje, del orden de $H_{max}$ de la tabla. Se suman en la misma combinación con la corrida del carro solo con X restringido en las ruedas motrices (pendiente); con eso se verifican las pestañas y los topes laterales ⅝″.
+Con 2 ruedas motrices de un solo riel (memoria de potencia de traslación del carro) el giro suma una fuerza lateral de hasta 5,3\,kN por eje, del orden de $H_{max}$ de la tabla. Se suman en la misma combinación con la corrida del carro solo con X restringido en las ruedas motrices (pendiente); con eso se verifican las pestañas y los topes laterales ⅝″.
 
 % =====================================================================
 \section{Resumen de resultados}
@@ -446,7 +443,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:SCRIPTS
 \item \texttt{cargas\_carro\_v19v2.py}: esfuerzos de los vínculos M508--M511 en las 7 corridas V19\_V2.
-\item \texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \texttt{fem\_rueda.py} de la rueda del puente, Rev.~7.
+\item \texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \texttt{fem\_rueda.py} de la memoria rueda--riel del puente.
 %% END:SCRIPTS
 \end{itemize}
 

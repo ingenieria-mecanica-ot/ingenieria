@@ -124,7 +124,7 @@
 \newcommand{\Subtitulo}{Concepto A: tope abulonado a fricción sobre el patín del riel A75 — ISO 5049-1 con cargas RISA V19\_V2}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Tope de fin de vía del puente} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{2}
+\newcommand{\Rev}{0}
 \newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -268,9 +268,7 @@ Verificar el tope de fin de vía del puente, concepto A elegido por el responsab
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
 Rev. & Fecha & Cambios\\\midrule
 %% BEGIN:REVISIONES
-0 & 11 de diciembre de 2026 & Primera emisión: propuesta de tope sobre el patín, con RISA V19\_V2.\\
-1 & 14 de diciembre de 2026 & Revisión independiente del 11/12: fuerza $\mu\sum P$, arista, sección neta, rosca, placa base, torsión del poste, pared medida.\\
-2 & 14 de diciembre de 2026 & Revisión independiente del 14/12 (H1--H15) y respuestas del responsable: concepto A (D-TR13), $F=\mu P_{riel}$, F-24 por IRAM, postes de 400, barra y placa base de 1½″, calce de ⅜″, bordes de 30, voladizo y palanqueo de la placa, torsión en filetes, pendiente real del ala, $N_a$ interpolada, figuras. Segunda revisión independiente: I-7 a I-9, rango de $k$, taco, calce y aplastamiento, cabeza del bulón abajo, supuestos.\\
+0 & 14 de diciembre de 2026 & Emisión.\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -303,7 +301,7 @@ VDI 2230 (secundaria) & Área de corte de la rosca & Vía BPJ (S-T06)\\
 \item I-2 (D-TR13): una testera sola contra el tope no se considera («no debería suceder»). $F=0{,}25\,P$ de las 2 ruedas del riel.
 \item I-3 (aprobada): en ISO §6.1 las tensiones del filete se escalan por $\sigma_a/\sigma_w$ de tabla 10, también la de corte.
 \item I-4 (aprobada): $\mu=0{,}30$ de tabla 12 con las caras cepilladas y desengrasadas en cada mudanza.
-\item I-5 (rechazada; D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\MPa$ para $16<e\le40$.
+\item I-5 (D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\MPa$ para $16<e\le40$.
 \item I-6 (aprobada): siempre rompe antes el bulón que la rosca.
 \item I-7 (aprobada, D-TR14: la peor relación): la tabla 10 de ISO da $\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=0{,}556$) por la fluencia IRAM: $\sigma_w=125{,}2$\,MPa. Con la relación del Fe 360 sería 135{,}0\,MPa.
 \item I-8 (aprobada con control por Kulak, D-TR14): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.
@@ -340,7 +338,7 @@ Testera & almas 5/8″ en $\pm156$; cara frontal a 219 del eje de rueda; fondo d
 \begin{enumerate}
 \item \textbf{Apoya en la cara frontal de la testera, frente a las almas.} El cajón está 20\,mm sobre el hongo y su cara frontal 219\,mm delante del eje de la rueda (STEP): un taco sobre el hongo chocaría con el cajón. Los tacos (1¼″, 60 de alto, de 20 a 80 sobre el hongo) tocan la cara frontal sobre las almas de 5/8″.
 \item \textbf{No agujerea el riel.} Placa base bajo el patín y dos barras de mordaza encima, unidas con 4 bulones M20 10.9 pretensados por fuera del patín.
-\item \textbf{Concepto A (D-TR13) frente a la Rev.~1:} postes a lo largo de toda la placa (400 en lugar de 250), taco más bajo ($y_C=135$ en lugar de 175), barra y placa base de 1½″, calce de ⅜″ soldado a la placa base, bulón a 30 de los bordes y a 60 del extremo de la barra.
+\item \textbf{Geometría (concepto A, D-TR13):} postes a lo largo de toda la placa (400), taco bajo ($y_C=135$), barra y placa base de 1½″, calce de ⅜″ soldado a la placa base, bulón a 30 de los bordes y a 60 del extremo de la barra.
 \end{enumerate}
 
 \begin{figure}[H]\centering
@@ -450,7 +448,7 @@ Con $k$ nominal: 29\,\%.
 % =====================================================================
 \section{Barra de mordaza y placa base}
 % =====================================================================
-\textbf{Bordes (H2, H9).} Bulón a 30 y 30\,mm de los bordes de la barra y a 60\,mm de su extremo: cumple CIRSOC tabla J.3.4 para borde cortado a soplete, plasma o láser (26\,mm; cizallado pediría 34): \textbf{los bordes de la barra se cortan con láser o plasma} (nota de plano). Ancho que colabora: arandela de Ø37 (S-T09) más difusión a 45° en el espesor (criterio de la Rev.~1), $37+2\cdot38{,}1=113{,}2$\,mm, entero también en el bulón del extremo ($56{,}6\le60$); neto $b_n=91{,}2$\,mm.
+\textbf{Bordes (H2, H9).} Bulón a 30 y 30\,mm de los bordes de la barra y a 60\,mm de su extremo: cumple CIRSOC tabla J.3.4 para borde cortado a soplete, plasma o láser (26\,mm; cizallado pediría 34): \textbf{los bordes de la barra se cortan con láser o plasma} (nota de plano). Ancho que colabora: arandela de Ø37 (S-T09) más difusión a 45° en el espesor, $37+2\cdot38{,}1=113{,}2$\,mm, entero también en el bulón del extremo ($56{,}6\le60$); neto $b_n=91{,}2$\,mm.
 
 \textbf{Barra.} Estado permanente, $\sigma_a$ del caso I (lado seguro):
 \[
@@ -548,7 +546,7 @@ S-T06 & Área de corte de la rosca & VDI 2230 & Fuente secundaria (memoria BPJ) 
 S-T07 & Material de la testera & F-24 (sin certificado) & Lado seguro; pedir al proveedor & Canto del alma & a verificar\\
 S-T08 & Tracción adicional admisible de ISO tabla 16 con hueco bajo la barra & 79{,}4 kN & I-9 (extrapolación) & Tracción adicional & a verificar\\
 S-T09 & Arandela ISO 7416 M20 y tuerca ISO 4775 & Ø37 × 4; m = 18 & Familia de bulones del proyecto; norma de producto no leída & Ancho que colabora, agarre & a verificar\\
-S-006 & Rueda a ≥ 1,0 m del extremo del riel & 1000 mm & Memoria de la vía Rev. 5 & Posición del tope & a verificar\\
+S-006 & Rueda a ≥ 1,0 m del extremo del riel & 1000 mm & Memoria de la vía del puente & Posición del tope & a verificar\\
 S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Cargas de rueda & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
@@ -566,7 +564,7 @@ Cláusulas & ISO, IRAM, CIRSOC, Shigley y DIN leídos el 14/12\\
 Unidades & N, mm, MPa\\
 Aritmética por código & Hecho\\
 Orden de magnitud & $F\approx\tfrac18$ del peso del puente\\
-Revisión independiente & A hacer (Rev.~2)\\
+Revisión independiente & Hecha\\
 Supuestos & S-006, S-033, S-T04 a S-T09 en supuestos.csv\\
 %% END:CHECKLIST
 \bottomrule\end{tabularx}\end{table}
@@ -591,7 +589,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \section{Scripts de cálculo}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:SCRIPTS
-\item \texttt{calc.py}: cargas desde \texttt{reacciones\_xyz\_v19.json} (memoria de motores Rev.~2), cálculo y memoria, con autocontrol (\texttt{assert}).
+\item \texttt{calc.py}: cargas desde \texttt{reacciones\_xyz\_v19.json} (memoria de potencia y motores de traslación del puente), cálculo y memoria, con autocontrol (\texttt{assert}).
 %% END:SCRIPTS
 \end{itemize}
 

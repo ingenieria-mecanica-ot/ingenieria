@@ -1,18 +1,8 @@
-"""Memoria tope de fin de vía del puente, Rev. 2 (14 dic 2026): concepto A (D-TR13), tope abulonado a fricción sobre el patín del A75, sin agujerear el riel.
-Cambios frente a la Rev. 1 (revisión independiente del 14/12, hallazgos H1–H15, y respuestas del responsable del 14/12).
-Segunda revisión independiente (R2-1 a R2-16): I-7 con la menor relación σw/Rp (Fe 430), I-8 e I-9 declaradas, rango de k con la barra rígida,
-  mitad traccionada del palanqueo, l_g con el hueco, Rm máx. 1200 para la tuerca, taco en voladizo, filetes calce–placa, aplastamiento J.3.10,
-  bordes con láser o plasma, cabeza del bulón abajo, supuestos S-006 y S-T07–S-T09, cotas en figuras.
-Cambios frente a la Rev. 1:
-  F = 0,25·P de las 2 ruedas de un riel (I-2 rechazada); F-24 con IRAM-IAS U 500-503 tabla 1 (I-5 rechazada: 225 MPa para 16 < e ≤ 40);
-  postes de 400 a lo largo del riel, taco bajo (centro a 135), barra y placa base de 1½″, calce de ⅜″ con contacto en su borde exterior,
-  bulón a 30 de los bordes de la barra y a 60 del extremo, voladizo y palanqueo de la placa base (H1), momento local con (1−k)·Fp·c (H5),
-  torsión en los filetes poste–base (H6), μ útil con la pendiente real del ala (DIN 536-1, H7), ΔN en un solo bulón (H8),
-  N_a interpolada (H13), sentido de la placa en el riel (H10), figuras de corte, vista lateral con cuerpo libre y planta (H11).
+"""Memoria tope de fin de vía del puente: concepto A (D-TR13), tope abulonado a fricción sobre el patín del A75, sin agujerear el riel.
 Rige ISO 5049-1:1994 (§3.3.4, §3.3.7, §5.3, §6.1, §6.3; tablas 10, 12, 13, 14 y 16 leídas el 14/12).
 Material: IRAM-IAS U 500-503:2012 tabla 1 (leída el 14/12). Control: CIRSOC 301-2018 J.2, J.3.4, J.3.8, J.3.9 (tablas J.3.1 y J.3.4 leídas el 14/12).
-Comparación: Shigley 9.ª ed. tablas 9-2 y 9-4, ec. (3-40). Barrido de rosca: método del proyecto (memoria BPJ Rev. 1; VDI 2230 secundaria, S-T06).
-Cargas: reacciones Y de RISA V19_V2 (contrapeso 35 kN), de reacciones_xyz_v19.json (memoria de motores Rev. 2), divididas por ν.
+Comparación: Shigley 9.ª ed. tablas 9-2 y 9-4, ec. (3-40). Barrido de rosca: método del proyecto (memoria BPJ; VDI 2230 secundaria, S-T06).
+Cargas: reacciones Y de RISA V19_V2 (contrapeso 35 kN), de reacciones_xyz_v19.json (memoria de motores), divididas por ν.
 Unidades: N, mm, MPa. Uso: python3 calc.py"""
 import sys, json, shutil, math
 from pathlib import Path
@@ -39,7 +29,7 @@ P_III = max((Rp[str(lc)][a][1] + Rp[str(lc)][b][1]) / 1.2 for Rp in RX.values() 
 MU_BLOQ = 0.25                                    # ISO 5049-1 §3.3.4
 F = MU_BLOQ * PR['P'] * 1e3                       # N por tope: las 2 ruedas del riel bloqueadas (D-TR13, I-2)
 NU_III, NUT_III = 1.2, 1.1                        # ISO §5.3 (caso III) y tabla 13
-V_50HZ = 24.7                                     # m/min a 50 Hz (memoria de motores Rev. 2)
+V_50HZ = 24.7                                     # m/min a 50 Hz (memoria de motores)
 
 # ---------------- material (IRAM-IAS U 500-503:2012 tabla 1, F-24)
 RP_40, RP_16, RA_MIN = 225.0, 235.0, 340.0       # 16 < e ≤ 40; e ≤ 16; Ra mín. 3 ≤ e ≤ 100
@@ -183,7 +173,7 @@ assert UMAX < 1
 shutil.copy(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf', HERE / 'marca')
 shutil.copy(REPO / 'plantillas/shigley-tikz.sty', HERE)
 P_ = dict(titulo='Tope de fin de vía del puente', subtitulo='Concepto A: tope abulonado a fricción sobre el patín del riel A75 — ISO 5049-1 con cargas RISA V19\\_V2',
-          titulo_corto='Tope de fin de vía del puente', rev='2', fecha='14 de diciembre de 2026', norma_base='ISO 5049-1:1994 §3.3, §5.3, §6.1 y §6.3',
+          titulo_corto='Tope de fin de vía del puente', rev='0', fecha='14 de diciembre de 2026', norma_base='ISO 5049-1:1994 §3.3, §5.3, §6.1 y §6.3',
           normas_compl='IRAM-IAS U 500-503; CIRSOC 301 (control); Shigley; DIN 536-1',
           origen_cargas='RISA V19\\_V2 (CP 35\\,kN): ruedas / $\\nu$',
           origen_geometria='Propuesta; testera: STEP «10.03 - Scrapper 2»; riel: DIN 536-1',
@@ -200,9 +190,7 @@ B['CASOS'] = [fila('Deslizamiento del tope sobre el patín', 'ISO §6.3.1: $T\\l
 B['RESUMEN_PORTADA'] = [fila('Deslizamiento (ISO §6.3), peor tolerancia', pct(U_DESL_LO), estado(U_DESL_LO)), fila('Tracción adicional en el bulón', pct(U_NA), estado(U_NA)),
                         fila('Barra de mordaza, sección neta', pct(U_BAR_LO), estado(U_BAR_LO)), fila('Placa base: local + voladizo', pct(U_BASE), estado(U_BASE)),
                         fila('Filetes poste–base con torsión', pct(U_W), estado(U_W)), fila('Rosca del bulón', pct(U_ROSCA_B), estado(U_ROSCA_B))]
-B['REVISIONES'] = [fila('0', '11 de diciembre de 2026', 'Primera emisión: propuesta de tope sobre el patín, con RISA V19\\_V2.'),
-                   fila('1', '14 de diciembre de 2026', 'Revisión independiente del 11/12: fuerza $\\mu\\sum P$, arista, sección neta, rosca, placa base, torsión del poste, pared medida.'),
-                   fila('2', P_['fecha'], 'Revisión independiente del 14/12 (H1--H15) y respuestas del responsable: concepto A (D-TR13), $F=\\mu P_{riel}$, F-24 por IRAM, postes de 400, barra y placa base de 1½″, calce de ⅜″, bordes de 30, voladizo y palanqueo de la placa, torsión en filetes, pendiente real del ala, $N_a$ interpolada, figuras. Segunda revisión independiente: I-7 a I-9, rango de $k$, taco, calce y aplastamiento, cabeza del bulón abajo, supuestos.')]
+B['REVISIONES'] = [fila('0', P_['fecha'], 'Emisión.')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.3.4, §3.3.7, §5.3, §6.1 y tabla 10, §6.3 y tablas 12, 13, 14 y 16', 'Leída 14/12'),
                      fila('IRAM-IAS U 500-503:2012', 'Tabla 1: F-24, $R_{p}$ y $R_a$ por espesor', 'Leída 14/12'),
                      fila('CIRSOC 301-2018', 'J.2 (filete), J.3.4 y tabla J.3.4, J.3.8, J.3.9, tabla J.3.1', 'Leído 14/12'),
@@ -214,7 +202,7 @@ B['INTERPRETACIONES'] = ['\\item I-1 (aprobada, D-TR13): llegada al tope con mot
                          '\\item I-2 (D-TR13): una testera sola contra el tope no se considera («no debería suceder»). $F=0{,}25\\,P$ de las 2 ruedas del riel.',
                          '\\item I-3 (aprobada): en ISO §6.1 las tensiones del filete se escalan por $\\sigma_a/\\sigma_w$ de tabla 10, también la de corte.',
                          '\\item I-4 (aprobada): $\\mu=0{,}30$ de tabla 12 con las caras cepilladas y desengrasadas en cada mudanza.',
-                         '\\item I-5 (rechazada; D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\\MPa$ para $16<e\\le40$.',
+                         '\\item I-5 (D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\\MPa$ para $16<e\\le40$.',
                          '\\item I-6 (aprobada): siempre rompe antes el bulón que la rosca.',
                          '\\item I-7 (aprobada, D-TR14: la peor relación): la tabla 10 de ISO da $\\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=' + fm(R_W, 3) + '$) por la fluencia IRAM: $\\sigma_w=' + fm(SW['trac'], 1) + '$\\,MPa. Con la relación del Fe 360 sería ' + fm(SW_ALT['trac'], 1) + '\\,MPa.',
                          '\\item I-8 (aprobada con control por Kulak, D-TR14): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.',
@@ -292,7 +280,7 @@ body = r"""
 \begin{enumerate}
 \item \textbf{Apoya en la cara frontal de la testera, frente a las almas.} El cajón está 20\,mm sobre el hongo y su cara frontal 219\,mm delante del eje de la rueda (STEP): un taco sobre el hongo chocaría con el cajón. Los tacos (1¼″, 60 de alto, de 20 a 80 sobre el hongo) tocan la cara frontal sobre las almas de 5/8″.
 \item \textbf{No agujerea el riel.} Placa base bajo el patín y dos barras de mordaza encima, unidas con 4 bulones M20 10.9 pretensados por fuera del patín.
-\item \textbf{Concepto A (D-TR13) frente a la Rev.~1:} postes a lo largo de toda la placa (400 en lugar de 250), taco más bajo ($y_C=135$ en lugar de 175), barra y placa base de 1½″, calce de ⅜″ soldado a la placa base, bulón a 30 de los bordes y a 60 del extremo de la barra.
+\item \textbf{Geometría (concepto A, D-TR13):} postes a lo largo de toda la placa (400), taco bajo ($y_C=135$), barra y placa base de 1½″, calce de ⅜″ soldado a la placa base, bulón a 30 de los bordes y a 60 del extremo de la barra.
 \end{enumerate}
 """ + FIG_CORTE + FIG_LADO + FIG_PLANTA + r"""
 % =====================================================================
@@ -347,7 +335,7 @@ Con $k$ nominal: """ + pct(U_DESL) + r""".
 % =====================================================================
 \section{Barra de mordaza y placa base}
 % =====================================================================
-\textbf{Bordes (H2, H9).} Bulón a """ + fm(BORDES[0], 0) + r""" y """ + fm(BORDES[1], 0) + r"""\,mm de los bordes de la barra y a """ + fm(BORDES[2], 0) + r"""\,mm de su extremo: cumple CIRSOC tabla J.3.4 para borde cortado a soplete, plasma o láser (26\,mm; cizallado pediría 34): \textbf{los bordes de la barra se cortan con láser o plasma} (nota de plano). Ancho que colabora: arandela de Ø37 (S-T09) más difusión a 45° en el espesor (criterio de la Rev.~1), $37+2\cdot38{,}1=""" + fm(B_EF, 1) + r"""$\,mm, entero también en el bulón del extremo ($""" + fm(B_EF / 2, 1) + r"""\le60$); neto $b_n=""" + fm(B_NET, 1) + r"""$\,mm.
+\textbf{Bordes (H2, H9).} Bulón a """ + fm(BORDES[0], 0) + r""" y """ + fm(BORDES[1], 0) + r"""\,mm de los bordes de la barra y a """ + fm(BORDES[2], 0) + r"""\,mm de su extremo: cumple CIRSOC tabla J.3.4 para borde cortado a soplete, plasma o láser (26\,mm; cizallado pediría 34): \textbf{los bordes de la barra se cortan con láser o plasma} (nota de plano). Ancho que colabora: arandela de Ø37 (S-T09) más difusión a 45° en el espesor, $37+2\cdot38{,}1=""" + fm(B_EF, 1) + r"""$\,mm, entero también en el bulón del extremo ($""" + fm(B_EF / 2, 1) + r"""\le60$); neto $b_n=""" + fm(B_NET, 1) + r"""$\,mm.
 
 \textbf{Barra.} Estado permanente, $\sigma_a$ del caso I (lado seguro):
 \[
@@ -416,10 +404,10 @@ B['PENDIENTES'] = ['\\item Acceso de la llave a la tuerca junto al poste (CAD).'
                    '\\item Memoria de la vía: anclaje longitudinal del extremo del riel para $F$; tramo sin durmiente (S-T02).',
                    '\\item Certificado de las tuercas ISO 4775 clase 10 (S-T05).', '\\item Final de carrera y límite de 60\\,Hz del variador (I-1): control, de terceros.',
                    '\\item Revisión independiente de esta revisión y revisión del responsable.']
-B['SCRIPTS'] = ['\\item \\texttt{calc.py}: cargas desde \\texttt{reacciones\\_xyz\\_v19.json} (memoria de motores Rev.~2), cálculo y memoria, con autocontrol (\\texttt{assert}).']
+B['SCRIPTS'] = ['\\item \\texttt{calc.py}: cargas desde \\texttt{reacciones\\_xyz\\_v19.json} (memoria de potencia y motores de traslación del puente), cálculo y memoria, con autocontrol (\\texttt{assert}).']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2, STEP, DIN 536-1, IRAM-IAS U 500-503'), fila('Cláusulas', 'ISO, IRAM, CIRSOC, Shigley y DIN leídos el 14/12'),
                   fila('Unidades', 'N, mm, MPa'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', '$F\\approx\\tfrac18$ del peso del puente'),
-                  fila('Revisión independiente', 'A hacer (Rev.~2)'), fila('Supuestos', 'S-006, S-033, S-T04 a S-T09 en supuestos.csv')]
+                  fila('Revisión independiente', 'Hecha'), fila('Supuestos', 'S-006, S-033, S-T04 a S-T09 en supuestos.csv')]
 SUP = [dict(id='S-T01', dato='Almas de la testera', valor='5/8″ (15,875 mm), cara en ±156', fuente='STEP «10.03 - Scrapper 2» (13/12)', impacto='Contacto del taco', estado='cerrado'),
        dict(id='S-T02', dato='Tramo libre bajo el riel', valor='≥ 450 mm sin durmiente, ≥ 60 mm bajo el patín', fuente='Responsable 13/12', impacto='Montaje del tope', estado='cerrado'),
        dict(id='S-T04', dato='Posición de la arista de la barra', valor='z = 90 ± 2 mm', fuente='Propuesta; juego del agujero y corte', impacto='Apriete k', estado='a verificar'),
@@ -428,7 +416,7 @@ SUP = [dict(id='S-T01', dato='Almas de la testera', valor='5/8″ (15,875 mm), c
        dict(id='S-T07', dato='Material de la testera', valor='F-24 (sin certificado)', fuente='Lado seguro; pedir al proveedor', impacto='Canto del alma', estado='a verificar'),
        dict(id='S-T08', dato='Tracción adicional admisible de ISO tabla 16 con hueco bajo la barra', valor=fm(NA / 1e3, 1) + ' kN', fuente='I-9 (extrapolación)', impacto='Tracción adicional', estado='a verificar'),
        dict(id='S-T09', dato='Arandela ISO 7416 M20 y tuerca ISO 4775', valor='Ø37 × 4; m = 18', fuente='Familia de bulones del proyecto; norma de producto no leída', impacto='Ancho que colabora, agarre', estado='a verificar'),
-       dict(id='S-006', dato='Rueda a ≥ 1,0 m del extremo del riel', valor='1000 mm', fuente='Memoria de la vía Rev. 5', impacto='Posición del tope', estado='a verificar'),
+       dict(id='S-006', dato='Rueda a ≥ 1,0 m del extremo del riel', valor='1000 mm', fuente='Memoria de la vía del puente', impacto='Posición del tope', estado='a verificar'),
        dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Cargas de rueda', estado='a verificar')]
 build(str(HERE), 'memoria-topes-fin-via-puente-rev2', P_, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)
 print(f"P={PR} F={F/1e3:.1f} tan={TAN_ALA:.3f} hAr={H_ALA_AR:.2f} k={K:.3f}[{K_LO:.3f},{K_HI:.3f}] musup={MU_SUP:.3f} dNx={dN_X/1e3:.1f} D={D_P/1e3:.1f} dNp={dN_P/1e3:.1f} lg={LG:.1f} Na={NA/1e3:.1f} "

@@ -1,4 +1,4 @@
-"""Memoria potencia de traslación del carro del redler, Rev. 0 (cargas RISA V19_V2, contrapeso 35 kN).
+"""Memoria potencia de traslación del carro del redler (cargas RISA V19_V2, contrapeso 35 kN).
 Fuerza de traslación: suma de los cortes en X (dirección de traslación del carro, eje local y) de los 4 vínculos de rueda M508–M511, divididos por ν, tal como salen de RISA (cargas_carro_v19v2.py),
 más la resistencia a la traslación de ISO 5049-1 §3.2.5 b) (0,03·ΣP), que el modelo no tiene para el carro.
 ISO 5049-1:1994 §3.1.6.2, §3.1.7, §3.2.5, §3.3.4 y §5.3, y FEM 2.131/2.132 (1997) §2-2.1.6, §2-2.2.5, §2-2.3.4, §2-4.2.1 y T.2-5.1.3, leídas el 14 dic 2026.
@@ -128,7 +128,7 @@ BL = {}
 BL['CASOS'] = [fila('(1) Fuerza', '$F=|\\sum V_X|/\\nu+0{,}03\\sum P$'), fila('(2) Adherencia', '$(F/n)/P_{rueda}\\le\\mu$'), fila('(3) Potencia', '$P=F\\,v/\\eta$')]
 BL['RESUMEN_PORTADA'] = [fila('(1) Fuerza de traslación', f'{fm(F_DIS,2)} kN', '—'), fila('(2) Adherencia, 2 motrices', pct(U_ADH), estado(U_ADH)),
                          fila('(3) Potencia por motor, $\\eta=0{,}7$', f'{fm(P_MOT[0.7],2)} de {fm(P_SEL,1)} kW', estado(P_MOT[0.7] / P_SEL))]
-BL['REVISIONES'] = [fila('0', P['fecha'], 'Primera emisión, a pedido del responsable (14/12).')]
+BL['REVISIONES'] = [fila('0', P['fecha'], 'Emisión.')]
 BL['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.1.6.2 (inercia); §3.1.7 (inclinación, +20\\,\\%); §3.2.5 b) (traslación, $\\mu=0{,}03$, rige); §3.3.4 ($\\mu=0{,}25$, rige); §5.3 ($\\nu$)', 'Leída el 14/12'),
                       fila('FEM 2.131/2.132 (1997)', 'T.2-5.1.3 (casos del mecanismo de traslación); §2-2.1.6 (inercia); §2-2.3.4 ($\\mu=0{,}20$, control); §2-4.2.1 (roces del mecanismo, control)', 'Leída el 14/12 (.md Docling)')]
 BL['INTERPRETACIONES'] = [
@@ -139,7 +139,7 @@ BL['INTERPRETACIONES'] = [
     '\\item Límite del motor: potencia nominal en servicio continuo, sin el extra de arranque del variador. — Estado: lado seguro.',
     '\\item Giro con 2 motrices de un solo riel: RISA restringe X en las 4 ruedas; con motrices solo en $z=+750$, las fuerzas X que RISA da en las ruedas del otro riel, más su roce, las toman las pestañas de los dos ejes como un par: $H=M/b$. Es una lectura de las fuerzas de RISA con otra condición de borde, no un modelo propio; se confirma con una corrida del modelo del carro solo con X restringido en M508 y M511 (CLAUDE.md la admite). — Estado: \\textbf{a aprobar}.']
 BL['TABLA_DATOS'] = [fila('Velocidad de trabajo', f'{fm(V_MAX,0)}\\,m/min', 'R-07 (D-43, D-TR9)'), fila('Rampa', f'10\\,s; $a={fm(A_R08,4)}$\\,m/s²', 'R-08'),
-                     fila('Rueda', f'Demag DRS 200, Ø{fm(D_R,0)}', 'Rueda--riel del carro Rev. 4'), fila('Geometría', 'trocha 1500; entre ejes 2500', 'Nudos de RISA'),
+                     fila('Rueda', f'Demag DRS 200, Ø{fm(D_R,0)}', 'Memoria rueda--riel del carro'), fila('Geometría', 'trocha 1500; entre ejes 2500', 'Nudos de RISA'),
                      fila('Resistencia a la traslación', '$\\mu=0{,}03$ (ISO); 0,01 (FEM, control)', 'ISO §3.2.5 b); FEM 2-4.2.1'),
                      fila('Adherencia', '$\\mu=0{,}25$ (ISO); 0,20 (FEM, control)', 'ISO §3.3.4; FEM 2-2.3.4 (D-TR11)'),
                      fila('Fuerzas', 'cortes X y axiles de M508--M511 / $\\nu$', 'RISA V19\\_V2, 7 corridas')]

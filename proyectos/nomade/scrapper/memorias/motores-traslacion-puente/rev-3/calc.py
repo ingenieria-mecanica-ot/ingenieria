@@ -1,4 +1,4 @@
-"""Memoria potencia y motores de traslación del puente, Rev. 3 (cargas V19_V2, contrapeso 35 kN): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
+"""Memoria potencia y motores de traslación del puente (cargas V19_V2, contrapeso 35 kN): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
 Fuerza de traslación: suma de las reacciones Z (dirección de traslación) de los apoyos en RISA V19_V2, divididas por ν, tal como salen (reacciones_xyz_v19.py).
 FEM 2.131/2.132 (1997) §2-5 tabla T.2-5.1.3, §2-2.3.4, §2-4.2.1 y §2-2.2.5 leídas el 9 y el 14 dic 2026; ISO 5049-1:1994 §3.1.6.2, §3.1.7, §3.2.5, §3.3.4 y §5.3 leídas el 14 dic 2026.
 Uso: python3 reacciones_xyz_v19.py (una vez) ; python3 calc.py"""
@@ -104,7 +104,7 @@ print(E, A, 'Mn', M_N, 'ETA_MIN', ETA_MIN, U, 'P', P_REQ, 'Uadh', U_ADH, U_ADH_F
 
 def lcnom(k): return f"{E[k]['p'].replace('_', ' / ')}, LC {E[k]['lc']}"
 P = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Testera comercial de 80 t: 4 motores TEM MS112M1-4 de 5,5 kW, caja 1:30 y corona--piñón Z58/Z38 — fuerzas de RISA V19\\_V2',
-         titulo_corto='Potencia de traslación del puente', rev='3', fecha='14 de diciembre de 2026', norma_base='ISO 5049-1 §3.2.5 y §3.3.4 (rige); FEM 2.131 §2-4 y §2-5',
+         titulo_corto='Potencia de traslación del puente', rev='0', fecha='14 de diciembre de 2026', norma_base='ISO 5049-1 §3.2.5 y §3.3.4 (rige); FEM 2.131 §2-4 y §2-5',
          normas_compl='ISO 5049-1 §3.1.6.2, §3.1.7 y §5.3; FEM §2-2.3.4 y §2-4.2.1 (control)', origen_cargas='RISA V19\\_V2 (contrapeso 35\\,kN): reacciones Z e Y, 4 apoyos, / $\\nu$',
          origen_geometria='STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda», banda Ø250', scripts='\\texttt{reacciones\\_xyz\\_v19.py}, \\texttt{calc.py}',
          objeto=('Calcular la potencia que pide la traslación del puente y verificar que los 4 motorreductores de la testera comercial de 80\\,t pueden mover el puente con las fuerzas de traslación de RISA V19\\_V2 (contrapeso de 35\\,kN) '
@@ -119,10 +119,7 @@ B = {}
 B['CASOS'] = [fila('(1) Par en el motor', '$M=F\\,r/(n_m\\,i\\,\\eta)\\le M_N$'), fila('(2) Adherencia', '$(F/4)/P_{rueda}\\le\\mu$'), fila('(3) Velocidad', '$v=\\pi D\\,n/i$'), fila('(4) Potencia', '$P=F\\,v/\\eta$')]
 B['RESUMEN_PORTADA'] = [fila('(1) Par del motor, $\\eta=0{,}9$\\supu{S2 (S-M02)}', pct(U[0.9]), estado(U[0.9])), fila('(1) Rendimiento mínimo necesario', fm(ETA_MIN, 2), '—'),
                         fila('(2) Adherencia, ISO $\\mu=0{,}25$', pct(U_ADH), estado(U_ADH)), fila('(4) Potencia en el eje, $\\eta=0{,}7$', f'{fm(P_EJE[0.7],1)} de 22,0 kW', '\\cumple')]
-B['REVISIONES'] = [fila('0', '9 de diciembre de 2026', 'Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).'),
-                   fila('1', '11 de diciembre de 2026', 'Cargas de RISA V19\\_V2 con contrapeso de 35\\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\\_V2\\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.'),
-                   fila('2', P['fecha'], 'Revisión independiente (11/12) y datos del responsable (14/12): motor TEM MS112M1-4 de 5,5\\,kW a 1440\\,rpm (cierra S1); velocidad 20\\,m/min (R-06); adherencia rueda por rueda; rige ISO $\\mu=0{,}25$ con FEM 0,20 de control (D-TR11); se quita FEM 3-7 (es contra el arrastre por viento, no de tracción).'),
-                   fila('3', P['fecha'], 'Pasa a memoria de potencia (pedido del responsable, 14/12): desglose de la fuerza por carga de RISA; caso I del mecanismo con la resistencia a la traslación (FEM T.2-5.1.3, interpretación 6); controles ISO 0,03 y rampa R-08; masas rotantes; inclinación; potencia en llanta, eje y red.')]
+B['REVISIONES'] = [fila('0', P['fecha'], 'Emisión.')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.1.6.2 (inercia); §3.1.7 (inclinación, +20\\,\\%); §3.2.5 b) (traslación, $\\mu=0{,}03$, rige); §3.3.4 ($\\mu=0{,}25$, rige); §5.3 ($\\nu$)', 'Leída el 9/12 y el 14/12'),
                      fila('FEM 2.131/2.132 (1997)', '§2-5 y tabla T.2-5.1.3 (casos de carga del mecanismo de traslación); §2-2.3.4 ($\\mu=0{,}20$, control); §2-4.2.1 (roces del mecanismo, 0,005--0,01 con rodamientos, control); §2-2.1.6 (inercia)', 'Leída el 9/12 y el 14/12 (.md Docling)')]
 B['INTERPRETACIONES'] = ['\\item La fuerza que tienen que hacer los motores es la suma de las reacciones Z de los apoyos de RISA en cada combinación, dividida por su $\\nu$: RISA restringe Z en un apoyo por riel (N1 y N2) y esa reacción es la que transmiten las ruedas. — Estado: aprobada (D-TR12, 14/12).',
