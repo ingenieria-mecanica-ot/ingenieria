@@ -1,0 +1,141 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.6cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{Ø}{\O}\newunicodechar{±}{\ensuremath{\pm}}\newunicodechar{≥}{\ensuremath{\ge}}
+\usepackage{shigley-tikz}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\includegraphics[height=0.55cm]{laurus-logo-sin-bajada.pdf}\quad\small Nómade · Scrapper · Unión cinta–puente: piezas (esquema, no es plano)}
+\rhead{\small 10 dic 2026 · Rev. 5 · a verificar}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.6pt}
+\begin{document}
+\noindent{\small\textbf{CONTIENE SUPUESTOS A VERIFICAR:} medidas de los STEP UCP Fijo y Móvil del 10/12 (20:59) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). S-U15 (holgura arandela–radio de la UPN). Distancias a borde según CIRSOC 301-2018 t.J.3.4 para bordes cortados térmicamente (26 para M20); con bordes cizallados serían 34. Cotas en mm desde bordes de pieza. Tolerancias y marcado: planos de taller en las hojas Laurus de SolidWorks (D-64)}
+
+\medskip
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P1 · Asiento del fijo}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,4.42);
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,4.42}{0.55}{100}
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,4.42);
+\sgcota[]{10.84,4.42}{11.40,4.42}{0.45}{12,7}
+\node[rotulo,anchor=north] at (11.12,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 100 × 12,7; F-24 (IRAM-IAS U 500-503), chapa ½″; origen: chapa láser; cantidad por puente: 2.\\ Sin agujeros. Centrado sobre el poste (10 por lado; STEP UCP Fijo final, 11/12). Los 20 deslizantes llevan P1B (145, opción B, D-87).}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P2 · Chapa vertical del deslizante}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,3.54);
+\draw[sg/visible,fill=white] (3.80,1.73)--(5.04,1.73) arc[start angle=-90,end angle=90,radius=0.49]--(3.80,2.70) arc[start angle=90,end angle=270,radius=0.49]--cycle;
+\sgcentro{4.42,2.21}{1.33}
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,3.54}{0.55}{80}
+\sgcota[]{0.00,3.54}{4.42,3.54}{0.45}{100}
+\sgcota[]{4.42,3.54}{8.85,3.54}{0.45}{100}
+\sgcota[]{8.85,0.00}{8.85,2.21}{-0.45}{50}
+\sgcota[]{3.32,1.73}{5.53,1.73}{-0.35}{50}
+\node[rotulo,anchor=south west] at (5.57,2.61) {colisa 22×50};
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,3.54);
+\sgcota[]{10.84,3.54}{11.40,3.54}{0.45}{12,7}
+\node[rotulo,anchor=north] at (11.12,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 80 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Colisa horizontal 22×50 (ovalado largo M20, CIRSOC 301 t.J.3.3) centrada; eje a 50 del borde inferior (D-75).}
+\end{minipage}
+\vspace{6mm}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P4 · Chapa vertical del fijo}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,3.54);
+\draw[sg/visible,fill=white] (1.77,2.21) circle (0.49);
+\sgcentro{1.77,2.21}{0.71}
+\draw[sg/visible,fill=white] (7.08,2.21) circle (0.49);
+\sgcentro{7.08,2.21}{0.71}
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,3.54}{0.55}{80}
+\sgcota[]{0.00,3.54}{1.77,3.54}{0.45}{40}
+\sgcota[]{1.77,3.54}{7.08,3.54}{0.45}{120}
+\sgcota[]{7.08,3.54}{8.85,3.54}{0.45}{40}
+\sgcota[]{8.85,0.00}{8.85,2.21}{-0.45}{50}
+\node[rotulo,anchor=south west] at (2.30,2.61) {Ø22};
+\draw[chapa corte] (10.84,0.00) rectangle (11.40,3.54);
+\sgcota[]{10.84,3.54}{11.40,3.54}{0.45}{12,7}
+\node[rotulo,anchor=north] at (11.12,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 80 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 2.\\ 2 Ø22 a ±60 del centro; eje a 50 del borde inferior (30 al superior ≥ 26, CIRSOC 301 t.J.3.4). Cara de contacto con la UPN sin pintura (par pretensado).}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P5 · Calce}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.62,0.96);
+\sgcota[]{0.00,0.00}{8.62,0.00}{-0.55}{180}
+\sgcota[]{0.00,0.00}{0.00,0.96}{0.55}{20}
+\draw[chapa corte] (10.78,0.00) rectangle (11.09,0.96);
+\sgcota[]{10.78,0.96}{11.09,0.96}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.93,-0.19) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,1};
+\end{tikzpicture}\\[1mm]
+{\small 180 × 20 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 22.\\ Mismo calce en los 22 apoyos, a 15 de la cara interior de la chapa vertical; filete 5 en los dos lados largos y los extremos (W9). Soldar W8 antes.}
+\end{minipage}
+\vspace{6mm}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P6 · Cartela G10}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.55,0.00)--(3.58,0.00)--(3.58,1.79)--(1.79,3.58)--(0.00,3.58)--(0.00,0.55)--cycle;
+\sgcota[]{1.79,3.58}{3.58,3.58}{0.45}{32,5}
+\sgcota[]{3.58,1.79}{3.58,3.58}{-0.45}{32,5}
+\draw[sg/fina] (0.18,0.18)--(-0.66,-0.55); \node[rotulo,anchor=east] at (-0.66,-0.55) {despunte 10×10 (rincón poste–TS)};
+\sgcota[]{0.00,0.00}{3.58,0.00}{-0.55}{65}
+\sgcota[]{0.00,0.00}{0.00,3.58}{0.55}{65}
+\draw[chapa corte] (6.05,0.00) rectangle (6.40,3.58);
+\sgcota[]{6.05,3.58}{6.40,3.58}{0.45}{6,35}
+\node[rotulo,anchor=north] at (6.22,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 65 × 65 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 44 (2 por apoyo).\\ Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P7 · Cubrejunta}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (2.75,8.25);
+\sgcota[]{0.00,0.00}{2.75,0.00}{-0.55}{50}
+\sgcota[]{0.00,0.00}{0.00,8.25}{0.55}{150}
+\draw[chapa corte] (5.22,0.00) rectangle (5.57,8.25);
+\sgcota[]{5.22,8.25}{5.57,8.25}{0.45}{6,35}
+\node[rotulo,anchor=north] at (5.40,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 50 × 150 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 44 (2 por apoyo).\\ 60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).}
+\end{minipage}
+\vspace{6mm}
+
+\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P8 · Arandela redonda del deslizante}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (2.31,2.31) circle (2.31);
+\draw[sg/visible,fill=white] (2.31,2.31) circle (0.60);
+\sgcentro{2.31,2.31}{0.88}
+\sgcota[]{0.00,2.31}{4.62,2.31}{-2.8600000000000003}{Ø84}
+\node[rotulo,anchor=south west] at (2.97,2.42) {Ø22};
+\draw[chapa corte] (7.09,0.00) rectangle (7.44,4.62);
+\sgcota[]{7.09,4.62}{7.44,4.62}{0.45}{6,35}
+\node[rotulo,anchor=north] at (7.27,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small Ø84 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35, corte láser; cantidad por puente: 20.\\ Redonda: no tiene orientación, no puede girar y dejar la colisa descubierta (D-83). Radio 42 ≥ 39 = 50 − 11: cubre la colisa 22×50 con el bulón en cualquier punto (CIRSOC 301 J.3.2; con bulón común 4.6 no rige el mínimo de 8, D-82). Borde inferior a 8 del asiento (3 sobre el filete W7).}
+\end{minipage}
+\vspace{6mm}
+
+\vfill
+{\small\begin{tabular}{@{}llllll@{}}\toprule Cód. & Pieza & Medidas [mm] & Material & Origen & Cant. por puente\\\midrule
+P1 & Asiento del fijo & 200 × 100 × 12,7 & F-24 (IRAM-IAS U 500-503) & chapa láser & 2\\
+P2 & Chapa vertical del deslizante & 200 × 80 × 12,7 & F-24 & chapa láser & 20\\
+P4 & Chapa vertical del fijo & 200 × 80 × 12,7 & F-24 & chapa láser & 2\\
+P5 & Calce & 180 × 20 × 6,35 & F-24 & cara del tubo 120×120×6,35 & 22\\
+P6 & Cartela G10 & 65 × 65 × 6,35 & F-24 & cara del tubo 120×120×6,35 & 44 (2 por apoyo)\\
+P7 & Cubrejunta & 50 × 150 × 6,35 & F-24 & cara del tubo 120×120×6,35 & 44 (2 por apoyo)\\
+P8 & Arandela redonda del deslizante & Ø84 × 6,35 & F-24 & cara del tubo 120×120×6,35, corte láser & 20\\
+\bottomrule\end{tabular}}
+\end{document}

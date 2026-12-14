@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Unión central del puente</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  /* Ficha técnica de taller: neutros acero, amarillo de memoria (franjas) como acento de estructura,
+     naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --hl:#d9a400; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+/* visor */
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* tablas y fichas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card .nums{display:flex;flex-wrap:wrap;gap:6px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.card .pc{font-size:13px;color:var(--muted)}
+.card .pc b{color:var(--ink)}
+.card button{align-self:flex-start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.eq{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
+</style>
+</head>
+<body><style>.pnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;background:var(--panel,#fff);border-bottom:2px solid var(--accent,#0a6836);font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}.pnav b{margin-right:10px;align-self:center;color:var(--accent,#0a6836)}.pnav a{padding:4px 10px;border:1px solid var(--line,#d8dcd9);border-radius:4px;color:var(--ink,#1d2329);text-decoration:none;font-size:14px}.pnav a.on{background:var(--accent,#0a6836);color:#fff;border-color:var(--accent,#0a6836)}</style><nav class="pnav" aria-label="Temas del puente"><b>Puente recuperador</b><a href="index.html">Resumen</a><a href="cinta-puente.html">Unión cinta–puente</a><a href="union-central.html" class="on">Unión central</a><a href="bridas.html">Bridas a la testera</a><a href="metodo.html">Método: caminos de carga</a></nav>
+<div class="wrap">
+<header><button aria-label="Cambiar tema claro u oscuro" id="tema" type="button">Tema oscuro</button><h1>Unión central desmontable del puente</h1><div class="sub">Empalme en X = 0 entre las dos mitades: llaves en horquilla, larguero con 8 M20 en chapas pasantes en ranuras hechas en el taller, riel HEB con chapa interior roscada de 1¼″ (ESTADO §4).</div><p class="averif" role="note">Página del artefacto único del Puente. Contiene solo lo vigente al 14 dic 2026; las cifras de verificación están en las memorias de cada tema (ver Resumen). Lo superado quedó en el historial del repo.</p></header>
+
+<h2>Ranura del larguero en el taller · paso a paso (opción 8)</h2>
+<p class="small" style="max-width:none">El larguero de 12 m no entra en la CNC de tubos, así que la ranura de 180 mm se hace a mano. No necesita precisión de CNC: la placa no apoya en la ranura, va soldada, y los agujeros de las dos mitades los asegura el gálibo de armado, no la ranura. Elegí la mitad y recorré los pasos; el modelo se puede girar.</p>
+<section aria-label="Procedimiento de ranura en 3D" class="viewer">
+<div class="row" id="vr-var"><span class="lbl">Mitad</span><button data-var="A">Lengüeta PL ½″ · ranura 13,7</button><button data-var="B">Horquilla 2 × PL ¼″ · ranura 27,4</button></div>
+<div class="row" id="vr-pasos"></div>
+<div id="vr-txt" style="font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px"></div>
+<div aria-label="Modelo 3D del extremo del larguero: arrastrar para rotar, rueda para acercar" id="vr" style="position:relative;height:500px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none"></div>
+<div class="tbl"></div>
+
+</section>
+<h2>Requisitos y lo que cruza la junta</h2>
+<div class="grid2">
+<div class="box">
+<h3>Requisitos</h3>
+<ul>
+<li><b>Desmontable y reproducible:</b> vuelve a dar dos mitades y el rearmado repite la geometría (riel sin escalón).</li>
+
+<li><b>Cordón inferior 120×120×6,35:</b> del lado interior llegan la transversal (a media altura) y el gusset G2; arriba, el montante y la diagonal Pratt. Libres: cara exterior e inferior.</li>
+<li><b>Riel HEB120:</b> el redler pasa por arriba y por afuera, y la <b>garra antivuelco corre bajo el ala superior</b>: nada sobre el ala, al costado ni dentro de los canales. Abajo está el montante; adentro, la placa de cierre.</li>
+</ul>
+</div>
+<div class="box">
+
+<div class="tbl"></div>
+
+</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>// Procedimiento de ranura del larguero en el taller: escena 3D propia, paso a paso.
+(function(){
+const host=document.getElementById('vr'); if(!host||!window.THREE)return;
+const W=()=>host.clientWidth, H=()=>host.clientHeight;
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true}); ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ren.setSize(W(),H()); host.appendChild(ren.domElement);
+const cam=new THREE.PerspectiveCamera(32,W()/H(),5,8000);
+const sc=new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff,0x667788,0.95));
+const dl=new THREE.DirectionalLight(0xffffff,0.55); dl.position.set(400,700,-300); sc.add(dl);
+let G=new THREE.Group(); sc.add(G);
+const LB=[]; // rótulos HTML
+const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1});
+function box(x0,x1,y0,y1,z0,z1,c,o=1){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),M(c,o));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);G.add(m);return m}
+function cylY(x,y0,y1,z,r,c,o=1){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y1-y0,40),M(c,o));m.position.set(x,(y0+y1)/2,z);G.add(m);return m}
+function cylX(x0,x1,y,z,r,c,o=1){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,x1-x0,24),M(c,o));m.rotation.z=Math.PI/2;m.position.set((x0+x1)/2,y,z);G.add(m);return m}
+function lab(t,p,s){LB.push({t,p:new THREE.Vector3(...p),s})}
+const T=6.35,L=650,ZS=200; // pared, largo mostrado, largo de ranura (hasta el centro del agujero)
+const C={tubo:0x9aa0a6,traz:0xd0302a,corte:0xf08a1c,agu:0x2a2f35,guia:0xd9a400,prensa:0x2b5fa8,placa:0xD85A30,sold:0x7b3fb5,col:0x6f93b8,gal:0x2c9a5b,bul:0x2b5fa8};
+let VAR='A', PASO=1;
+const VARS={A:{n:'mitad con lengüeta (PL ½″)',w:13.7,dr:'Ø14',pl:[[-6.35,6.35]]},
+            B:{n:'mitad con horquilla (2 PL ¼″)',w:27.4,dr:'Ø28',pl:[[-13.2,-6.85],[6.85,13.2]]}};
+function tubo(abierto){
+  const w=VARS[VAR].w, top=[60-T,60], bot=[-60,-60+T];
+  box(-60,-60+T,-60,60,0,L,C.tubo); box(60-T,60,-60,60,0,L,C.tubo);           // caras laterales
+  for(const yy of [top,bot]){
+    if(abierto){box(-60+T,-w/2,yy[0],yy[1],0,ZS,C.tubo);box(w/2,60-T,yy[0],yy[1],0,ZS,C.tubo);box(-60+T,60-T,yy[0],yy[1],ZS,L,C.tubo)}
+    else box(-60+T,60-T,yy[0],yy[1],0,L,C.tubo);
+  }
+}
+function agujeros(){const w=VARS[VAR].w;cylY(0,60-T-0.4,60.4,ZS,w/2,C.agu);cylY(0,-60.4,-60+T+0.4,ZS,w/2,C.agu)}
+function trazos(y){const w=VARS[VAR].w,s=y>0?1:-1,yy=y+s*0.35;
+  box(-0.6,0.6,yy-0.3,yy+0.3,0,330,C.traz); for(const x of [-w/2,w/2])box(x-0.6,x+0.6,yy-0.3,yy+0.3,0,ZS,C.traz);
+  box(-w/2-8,w/2+8,yy-0.3,yy+0.3,ZS-0.6,ZS+0.6,C.traz)}
+function cortes(y){const w=VARS[VAR].w,s=y>0?1:-1,yy=y+s*0.4;for(const x of [-w/2,w/2])box(x-0.8,x+0.8,yy-0.4,yy+0.4,0,ZS,C.corte)}
+function placas(){for(const [a,b] of VARS[VAR].pl){
+  box(a,b,-60+0.01,60-0.01,-70,ZS,C.placa); box(a,b,-175,-60,-70,0,C.placa); box(a,b,60,175,-70,0,C.placa)}
+  if(VAR==='B')box(-6.85,6.85,-50,50,ZS-12,ZS,C.placa,0.9);
+}
+function columna(o){box(-40,40,60,420,0,80,C.col,o); box(-6.35,6.35,60,200,80,300,C.col,o)}
+function soldaduras(){const xs=VAR==='A'?[[-6.35,6.35]]:VARS.B.pl;
+  for(const [a,b] of xs){for(const x of [a-2.6,b+2.6])box(x-2.5,x+2.5,-65,-60,0,ZS,C.sold);   // filetes de 5 mm abajo
+    box(a-3,b+3,60-1,60+0.25,0,ZS,C.sold)}                                              // bisel al ras arriba
+}
+const PASOS=[
+ {t:'1 · Cortar a medida y trazar',cam:[380,420,-330],tg:[0,40,140],
+  f(){tubo(false);trazos(60);lab('eje: medir desde las dos caras laterales, no desde la costura',[0,62,320]);lab('bordes de la ranura: ancho w',[VARS[VAR].w/2,62,90]);lab('fin de la ranura: 200 mm desde la cara',[0,62,ZS])},
+  h:`<li>Cortar el larguero a medida y a escuadra (sierra). La cara del extremo es la referencia de todo lo que sigue.</li>
+     <li>Trazar el eje en la cara superior midiendo desde <b>las dos caras laterales</b> y promediando; la costura del tubo no sirve de referencia.</li>
+     <li>Trazar los dos bordes de la ranura (ancho <b>w</b>) y la línea transversal a <b>200 mm</b> de la cara.</li>`},
+ {t:'2 · Agujerear el fondo de la ranura',cam:[360,380,-260],tg:[0,40,170],
+  f(){tubo(false);trazos(60);agujeros();cylY(0,64,150,ZS,VARS[VAR].w/2,0x55606b,0.85);box(-45,45,150,215,ZS-55,ZS+55,0x3d4650,0.9);lab('taladro magnético con broca anular '+VARS[VAR].dr,[0,215,ZS]);lab('agujero centrado en la línea de 200',[0,60,ZS])},
+  h:`<li>Con taladro magnético y broca anular <b>${'%%DR%%'}</b>, agujerear la pared superior centrado en la línea de 200 mm.</li>
+     <li>El agujero hace que el fondo de la ranura quede redondo: sin esquina viva no arranca una fisura por fatiga ahí.</li>`},
+ {t:'3 · Fijar la guía y cortar',cam:[330,300,-300],tg:[0,50,110],
+  f(){tubo(false);trazos(60);agujeros();cortes(60);const w=VARS[VAR].w;
+   box(w/2+30,w/2+68,60,66.35,-30,250,C.guia);for(const z of [30,200]){box(w/2+40,72,66.35,80,z-10,z+10,C.prensa);box(60,72,-70,80,z-10,z+10,C.prensa)}
+   const d=new THREE.Mesh(new THREE.CylinderGeometry(57,57,1.2,48),M(0x4b525a,0.85));d.rotation.z=Math.PI/2;d.position.set(w/2,70,120);G.add(d);
+   lab('guía: planchuela recta 1½″ × ¼″ sujeta con 2 prensas',[w/2+50,66,250]);lab('disco de corte de 1 mm, pegado a la guía',[w/2,128,120]);lab('cortar desde la cara hasta tocar el agujero; solo la pared',[w/2,62,20])},
+  h:`<li>Sujetar una planchuela recta con dos prensas, paralela al trazo, a la distancia del borde de la amoladora al disco.</li>
+     <li>Cortar con amoladora de 4½″ y disco de 1 mm (o plasma manual apoyado en la guía) desde la cara del extremo hasta tocar el agujero. Cortar solo la pared de 6,35.</li>
+     <li>Mover la guía al otro lado y cortar el segundo borde.</li>`},
+ {t:'4 · Dar vuelta el tubo y repetir abajo',cam:[360,-420,-300],tg:[0,-40,120],
+  f(){tubo(false);agujeros();trazos(-60);cortes(-60);cortes(60);lab('pared inferior: trazo desde las mismas caras laterales',[0,-62,300]);lab('antes de cortar: controlar con escuadra en la cara del extremo que los dos trazos están alineados',[0,-62,0])},
+  h:`<li>Girar el tubo 180°. Trazar la pared inferior desde <b>las mismas caras laterales</b> que arriba.</li>
+     <li>Antes de cortar, comprobar con una escuadra apoyada en la cara del extremo que los trazos de arriba y de abajo están en el mismo plano.</li>
+     <li>Agujerear y cortar igual que arriba.</li>`},
+ {t:'5 · Sacar la tira y controlar',cam:[340,360,-320],tg:[0,30,100],
+  f(){tubo(true);agujeros();const w=VARS[VAR].w;box(-w/2,w/2,60-T+90,60+90,0,ZS,C.tubo,0.55);lab('tira descartada',[0,155,90]);
+   box(-w/2+0.6,w/2-0.6,-90,90,-40,40,C.gal,0.55);lab('placa de prueba: tiene que pasar por las dos ranuras a la vez',[0,90,0])},
+  h:`<li>Sacar las tiras, amolar a la línea y quitar la rebaba (adentro también).</li>
+     <li>Controles: ancho <b>\\(w + 1{,}5 / -0\\ \\mathrm{mm}\\)</b>; bordes rectos ±1 mm en los 200; eje ±1 mm respecto de las caras laterales.</li>
+     <li>Pasar una placa de prueba del espesor real por las dos ranuras a la vez: si entra derecha, las ranuras están alineadas.</li>`},
+ {t:'6 · Presentar la placa con el gálibo',cam:[1050,520,-850],tg:[0,0,-10],
+  f(){tubo(true);agujeros();placas();columna(0.35);
+   box(-70,70,-185,185,-82,-74,C.gal,0.3);for(let i=0;i<6;i++){const y=(i-2.5)*56;cylX(-45,45,y,-35,9,C.bul)}
+   lab('gálibo de armado: fija la luz (72) y la altura del grupo en el eje del larguero',[0,185,-77]);lab('pernos de armado en los 6 agujeros',[45,140,-35]);lab('placa: 200 mm dentro del larguero, al ras arriba y abajo',[0,0,ZS-20]);lab('columna y cartela de la Pratt: se sueldan después',[0,300,40],1)},
+  h:`<li>Las placas se cortan con sus agujeros antes (no en el larguero).</li>
+     <li>Presentar la placa con un <b>gálibo</b>: una placa con los 6 agujeros a la posición de la otra mitad (luz 72), o directamente las placas de las dos mitades abulonadas entre sí con pernos de armado.</li>
+     <li>Así los agujeros de las dos mitades coinciden aunque la ranura tenga 1 mm de error. Puntear recién con el gálibo puesto.</li>`},
+ {t:'7 · Soldar y controlar',cam:[360,-330,-330],tg:[0,-20,100],
+  f(){tubo(true);agujeros();placas();soldaduras();columna(0.25);
+   lab('pared inferior: filetes de 5 mm a los dos lados, 200 mm',[0,-66,90]);lab('pared superior: bisel al ras (ahí apoyan la columna y la cartela)',[0,62,140],1);lab('agujero del fondo: queda libre, sin soldar',[0,-62,ZS])},
+  h:`<li>Pared inferior: filetes de 5 mm a los dos lados de cada placa, en los 200 mm.</li>
+     <li>Pared superior: bisel al ras y amolado. Arriba apoyan la columna y la cartela de la Pratt, que se sueldan después.</li>
+     <li>Soldar alternando lados y paredes para no torcer, y sacar el gálibo recién con todo frío.</li>
+     <li>Control: visual del 100 %, tintas penetrantes en los fondos de ranura y en los extremos de los filetes, y escuadra de las placas.</li>`}
+];
+function hacer(){
+  sc.remove(G);G=new THREE.Group();sc.add(G);LB.length=0;
+  const P=PASOS[PASO-1];P.f();
+  tgt.set(...P.tg);cam.position.set(...P.cam.map((v,i)=>P.tg[i]+(v-P.tg[i])*0.62));sph.setFromVector3(cam.position.clone().sub(tgt));
+  document.getElementById('vr-txt').innerHTML=`<b>${P.t}</b> — ${VARS[VAR].n}, ranura w = ${String(VARS[VAR].w).replace('.',',')} mm<ul>${P.h.replace('%%DR%%',VARS[VAR].dr)}</ul>`;
+  document.querySelectorAll('#vr-pasos button').forEach(b=>b.classList.toggle('on',+b.dataset.p===PASO));
+  document.querySelectorAll('#vr-var button').forEach(b=>b.classList.toggle('on',b.dataset.var===VAR));
+}
+// órbita simple
+const tgt=new THREE.Vector3(),sph=new THREE.Spherical();let drag=null;
+host.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)});
+host.addEventListener('pointerup',()=>drag=null);
+host.addEventListener('pointermove',e=>{if(!drag)return;sph.theta-=(e.clientX-drag[0])*0.008;sph.phi=Math.max(0.05,Math.min(Math.PI-0.05,sph.phi-(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY]});
+host.addEventListener('wheel',e=>{e.preventDefault();sph.radius=Math.max(150,Math.min(3000,sph.radius*(1+Math.sign(e.deltaY)*0.1)))},{passive:false});
+const ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;pointer-events:none';host.appendChild(ov);
+function loop(){
+  if(ren.domElement.width!==Math.floor(W()*ren.getPixelRatio())){ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()}
+  cam.position.copy(tgt).add(new THREE.Vector3().setFromSpherical(sph));cam.lookAt(tgt);ren.render(sc,cam);
+  ov.innerHTML=LB.map(l=>{const v=l.p.clone().project(cam);if(v.z>1)return'';const x=(v.x+1)/2*W(),y=(1-v.y)/2*H();
+    return `<span class="lb${l.s?' s':''}" style="left:${Math.round(x)}px;top:${Math.round(y)}px;transform:translate(-50%,-120%)">${l.t}</span>`}).join('');
+  requestAnimationFrame(loop)}
+document.getElementById('vr-pasos').innerHTML=PASOS.map((p,i)=>`<button data-p="${i+1}">${p.t}</button>`).join('');
+document.getElementById('vr-pasos').addEventListener('click',e=>{const b=e.target.closest('button');if(b){PASO=+b.dataset.p;hacer()}});
+document.getElementById('vr-var').addEventListener('click',e=>{const b=e.target.closest('button');if(b){VAR=b.dataset.var;hacer()}});
+window.ranuraPaso=(v,p)=>{VAR=v;PASO=p;hacer()};
+hacer();loop();
+})();
+</script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Brida lateral BLT: conceptos</title>
+<style>
+:root{--bg:#eef0f1;--panel:#fff;--ink:#1d2329;--muted:#5d6872;--line:#d4d9dd;--ok:#2d7a4c;--bad:#b0372b;--warn:#9a6200;--acc:#0a6836}
+@media (prefers-color-scheme:dark){:root{--bg:#15191c;--panel:#1c2226;--ink:#e3e7ea;--muted:#9aa5ae;--line:#2e363c;--ok:#62c48d;--bad:#ff7f6e;--warn:#f0c33a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{border-bottom:3px solid var(--acc);padding-bottom:8px}h1{margin:0;font-size:clamp(22px,3vw,30px)}.sub{margin:4px 0 0;color:var(--muted);max-width:100ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.viewer{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#v3d{width:100%;height:min(70vh,640px);min-height:380px;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}.lbl{position:absolute;transform:translate(-50%,-110%);font:11.5px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);padding:2px 6px;border-radius:3px;white-space:nowrap}
+.lbl.n{border-color:var(--ok);color:var(--ok)}.lbl.q{border-color:var(--warn);color:var(--warn)}
+.bar{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+button,.chk{font:500 13px system-ui,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:5px 9px;cursor:pointer}
+button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}.chk{display:inline-flex;gap:6px;align-items:center}
+.hint{position:absolute;left:10px;bottom:10px;font:11px ui-monospace,monospace;color:var(--muted);background:var(--panel);padding:3px 7px;border-radius:3px;border:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}.card h2{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card h3{margin:0 0 6px;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+ol,ul{margin:6px 0 0;padding-left:20px}li{margin:2px 0}.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid currentColor}
+svg text{fill:var(--ink)}
+:root{--bg:#f4f5f3;--panel:#ffffff;--muted:#5d6670;--line:#d8dcd9;--canvas:#e9ebe7;--ok:#2c7a4b;--warn:#9a6200;--bad:#b0372b;--accent:#0a6836;--accent-ink:#ffffff;--piece:#d85a30;--hl:#d9a400;color-scheme:light;--ink:#1d2329}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191d;--panel:#1d2329;--muted:#9aa4ad;--line:#323a42;--canvas:#252c33;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--accent:#80c342;--accent-ink:#15191d;--piece:#ef7a4f;--hl:#f0c33c;color-scheme:dark;--ink:#e7eaec}}
+:root[data-theme="dark"]{--bg:#15191d;--panel:#1d2329;--muted:#9aa4ad;--line:#323a42;--canvas:#252c33;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--accent:#80c342;--accent-ink:#15191d;--piece:#ef7a4f;--hl:#f0c33c;color-scheme:dark;--ink:#e7eaec}
+:root[data-theme="light"]{--bg:#f4f5f3;--panel:#ffffff;--muted:#5d6670;--line:#d8dcd9;--canvas:#e9ebe7;--ok:#2c7a4b;--warn:#9a6200;--bad:#b0372b;--accent:#0a6836;--accent-ink:#ffffff;--piece:#d85a30;--hl:#d9a400;color-scheme:light;--ink:#1d2329}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,button,.sub,th{font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:10px 0}
+header .marca,header .averif{flex-basis:100%}
+button[aria-pressed="true"],button.on{background:color-mix(in srgb,var(--piece) 14%,var(--panel));color:var(--ink);border-color:var(--piece);font-weight:600}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
+h2{display:flex;align-items:center;gap:8px}
+h2::before{content:"";flex:none;width:5px;height:1.15em;background:var(--accent);border-radius:1px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/></head><body><style>.pnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;background:var(--panel,#fff);border-bottom:2px solid var(--accent,#0a6836);font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}.pnav b{margin-right:10px;align-self:center;color:var(--accent,#0a6836)}.pnav a{padding:4px 10px;border:1px solid var(--line,#d8dcd9);border-radius:4px;color:var(--ink,#1d2329);text-decoration:none;font-size:14px}.pnav a.on{background:var(--accent,#0a6836);color:#fff;border-color:var(--accent,#0a6836)}</style><nav class="pnav" aria-label="Temas del puente"><b>Puente recuperador</b><a href="index.html">Resumen</a><a href="cinta-puente.html">Unión cinta–puente</a><a href="union-central.html">Unión central</a><a href="bridas.html" class="on">Bridas a la testera</a><a href="metodo.html">Método: caminos de carga</a></nav><div class="wrap">
+<header><button aria-label="Cambiar tema claro u oscuro" id="tema" type="button">Tema oscuro</button><h1>Bridas del puente a la testera</h1><div class="sub">Concepto adoptado: base roscada de 1¼″ F-36 soldada a la testera y placa del puente con agujeros pasantes, M20 10.9 pretensado; en la brida lateral (BLT), la superior (BS) y la de refuerzo (ESTADO §5).</div><p class="averif" role="note">Página del artefacto único del Puente. Contiene solo lo vigente al 14 dic 2026; las cifras de verificación están en las memorias de cada tema (ver Resumen). Lo superado quedó en el historial del repo.</p></header>
+
+<div class="card" style="border-color:#2c9a5b"><h2>Concepto pulido: doble placa con base roscada</h2>
+<div class="g4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div><svg role="img" viewbox="0 0 410 400" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#b0372b"></path></marker></defs><rect fill="#8b949c" fill-opacity="0.35" height="248.0" stroke="#3b4248" stroke-width="0.8" width="174.8" x="48.4" y="155.7"></rect><rect fill="#ffffff" fill-opacity="0.9" height="228.2" stroke="#8b949c" stroke-width="0.8" width="155.0" x="58.4" y="165.6"></rect><text fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="start" x="53.4" y="416.1">testera 400×282×⅝″</text><rect fill="#6f93b8" fill-opacity="0.9" height="9.9" stroke="#3b4248" stroke-width="0.8" width="211.4" x="11.9" y="145.8"></rect><rect fill="#6f93b8" fill-opacity="0.9" height="9.9" stroke="#3b4248" stroke-width="0.8" width="211.4" x="11.9" y="135.9"></rect><text fill="#6f93b8" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="start" x="16.2" y="130.9">BS recortada</text><rect fill="#b8bfc6" fill-opacity="0.6" height="113.5" stroke="#3b4248" stroke-width="0.8" width="49.6" x="111.1" y="22.4"></rect><text fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle" x="135.9" y="31.7">columna ext.</text><rect fill="#2c9a5b" fill-opacity="0.95" height="210.8" stroke="#3b4248" stroke-width="0.8" width="19.7" x="223.6" y="143.3"></rect><rect fill="#9fd3b4" fill-opacity="0.95" height="223.2" stroke="#3b4248" stroke-width="0.8" width="7.9" x="243.3" y="130.9"></rect><rect fill="#b8bfc6" fill-opacity="0.7" height="74.4" stroke="#3b4248" stroke-width="0.8" width="168.1" x="251.1" y="242.5"></rect><line stroke="#b0372b" stroke-dasharray="5 3" stroke-width="0.8" x1="251.1" x2="419.2" y1="279.7" y2="279.7"></line><text fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="end" x="388.2" y="329.3">larguero</text><line stroke="#3b4248" stroke-width="1" x1="251.1" x2="419.2" y1="203.7" y2="44.1"></line><line stroke="#3b4248" stroke-width="1" x1="251.1" x2="419.2" y1="135.3" y2="-24.3"></line><line stroke="#3b4248" stroke-width="1.6" x1="251.1" x2="251.1" y1="203.7" y2="135.3"></line><line stroke="#b0372b" stroke-dasharray="5 3" stroke-width="0.8" x1="135.2" x2="419.2" y1="279.7" y2="9.9"></line><text fill="var(--ink)" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="end" x="363.4" y="47.2">diagonal</text><rect fill="#2b5fa8" fill-opacity="0.25" height="12.4" stroke="#2b5fa8" stroke-dasharray="3 2" stroke-width="0.8" width="34.7" x="225.1" y="326.2"></rect><rect fill="#2b5fa8" fill-opacity="0.85" height="19.8" stroke="#2b5fa8" stroke-width="0.8" width="8.1" x="251.1" y="322.5"></rect><rect fill="#2b5fa8" fill-opacity="0.25" height="12.4" stroke="#2b5fa8" stroke-dasharray="3 2" stroke-width="0.8" width="34.7" x="225.1" y="227.0"></rect><rect fill="#2b5fa8" fill-opacity="0.85" height="19.8" stroke="#2b5fa8" stroke-width="0.8" width="8.1" x="251.1" y="223.3"></rect><rect fill="#2b5fa8" fill-opacity="0.25" height="12.4" stroke="#2b5fa8" stroke-dasharray="3 2" stroke-width="0.8" width="34.7" x="225.1" y="158.8"></rect><rect fill="#2b5fa8" fill-opacity="0.85" height="19.8" stroke="#2b5fa8" stroke-width="0.8" width="8.1" x="251.1" y="155.1"></rect><text fill="#2c9a5b" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle" x="230.1" y="50.3">base 1¼″ roscada</text><text fill="#2c7a4b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="start" x="282.8" y="130.9">placa ½″</text><text fill="#2c7a4b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" x="351.0" y="189.8">diagonal soldada</text><text fill="#2c7a4b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" x="351.0" y="199.1">directo a la placa</text><line marker-end="url(#fl)" stroke="#b0372b" stroke-width="1.2" x1="282.8" x2="264.2" y1="369.6" y2="337.4"></line><text fill="#b0372b" font-family="ui-monospace,Menlo,monospace" font-size="10" text-anchor="middle" x="289.0" y="378.9">llave del lado del puente</text></svg><p style="font-size:13px;color:var(--muted);margin:4px 0 0">Corte por el eje del larguero. La diagonal se prolonga sobre su mismo eje hasta la placa (corte vertical) y apoya justo encima del larguero; la cruz igual, a su lado.</p></div>
+<div><svg viewbox="0 0 260 280" width="100%" xmlns="http://www.w3.org/2000/svg"><rect fill="#9fd3b4" fill-opacity="0.5" height="223.2" stroke="#2c7a4b" width="210.8" x="26.4" y="33.7"></rect><rect fill="none" fill-opacity="0" height="210.8" stroke="#2c7a4b" stroke-dasharray="5 3" width="161.2" x="51.2" y="46.1"></rect><rect fill="#b8bfc6" fill-opacity="0.8" height="74.4" stroke="#3b4248" width="74.4" x="94.6" y="145.3"></rect><rect fill="#b8bfc6" fill-opacity="0.8" height="68.4" stroke="#3b4248" width="49.6" x="107.0" y="38.2"></rect><rect fill="#b8bfc6" fill-opacity="0.8" height="31.0" stroke="#3b4248" width="38.4" x="27.9" y="167.0"></rect><circle cx="72.9" cy="235.2" fill="#2b5fa8" r="6.8"></circle><circle cx="72.9" cy="136.0" fill="#2b5fa8" r="6.8"></circle><circle cx="72.9" cy="67.8" fill="#2b5fa8" r="6.8"></circle><circle cx="190.7" cy="235.2" fill="#2b5fa8" r="6.8"></circle><circle cx="190.7" cy="136.0" fill="#2b5fa8" r="6.8"></circle><circle cx="190.7" cy="67.8" fill="#2b5fa8" r="6.8"></circle><text font-family="ui-monospace,monospace" font-size="10" text-anchor="middle" x="131.8" y="185.6">larguero</text><text font-family="ui-monospace,monospace" font-size="10" text-anchor="middle" x="131.8" y="83.3">diagonal</text><text font-family="ui-monospace,monospace" font-size="9" text-anchor="middle" x="45.6" y="185.6">cruz</text><text font-family="ui-monospace,monospace" font-size="9.5" text-anchor="middle" x="131.8" y="275.5">placa ½″ 340×360 · base 1¼″ 260×340 (trazo)</text><text font-family="ui-monospace,monospace" font-size="9" text-anchor="middle" x="190.7" y="250.7">6 M20</text><line stroke="#3b4248" x1="26.4" x2="237.2" y1="25.6" y2="25.6"></line><text font-family="ui-monospace,monospace" font-size="9" text-anchor="middle" x="131.8" y="21.3">340</text><text font-family="ui-monospace,monospace" font-size="8.5" text-anchor="middle" x="72.9" y="266.2">±95</text></svg><p style="font-size:13px;color:var(--muted);margin:4px 0 0">Placa del puente vista desde el puente: 6 M20 a ±95 del eje, en \(y = -1060\), −900 y −790, \(a \ge 35\ \mathrm{mm}\) de cada barra para que entre la llave. La base (trazo) es más angosta: solo tiene que tomar los bulones.</p></div>
+<div></div></div>
+<h3 style="margin-top:12px">Qué se rosca y cómo se arma</h3><ol>
+<li><b>Solo se rosca la base</b> (la placa soldada a la testera). La placa del puente lleva agujeros pasantes Ø22: si las dos estuvieran roscadas el bulón no podría apretarlas una contra otra y sería imposible hacer coincidir las dos roscas.</li>
+
+<li>Taller del puente: larguero, diagonal y cruz prolongados hasta la placa de ½″ y soldados directo, sin cartelas.</li>
+
+<li>Si la base se galvaniza, repasar la rosca después del baño.</li></ol>
+<h3>Lo que pide</h3><ul>
+<li><b>Sacar el vuelo de la BS del lado del puente y sus dos nervios</b> (o hacer la BS también con base roscada): la base sube 20 mm sobre el canto de la testera y la placa del puente pasa por donde hoy está el nervio central de la BS. Control de choques con el STEP sin ese vuelo: 0.</li>
+<li>Larguero 84 mm más largo, diagonal 130 mm más larga sobre su eje y cruz 110 mm más larga.</li>
+</ul>
+</div>
+
+
+
+<div class="card"><h2>Extender la placa roscada a las otras bridas</h2><ul>
+<li><b>Brida superior (BS)</b>: la fila de bulones del lado del puente está en \(z = -10192\), 24 mm por delante de la cara de la testera. Por eso la placa vuela 59 mm y lleva nervios abajo: es para llegar a las tuercas. Con la placa de abajo roscada (1¼″) los bulones pueden ir sobre la testera, sin vuelo y sin nervios.</li>
+<li>Eso es justamente lo que necesitan la placa roscada y el bulón alojado de la BLT: <b>sin el vuelo de la BS, la placa de la BLT puede ir directo contra la testera</b>.</li>
+<li>Brida de refuerzo (BSR): mismo criterio, sus bulones también están del lado accesible de una placa soldada a la viga.</li>
+<li>Unión central: no aplica (horquillas con tuerca accesible a los dos lados).</li>
+<li>En todas: la rosca resiste más que el bulón; la placa roscada pasa a 1¼″ (o ⅝″ con suplementos roscados).</li></ul></div>
+
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>

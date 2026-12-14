@@ -1,0 +1,884 @@
+[
+{
+"apoyo": -2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -6269,
+"caja": "paso del bulón y llave por arriba (xd 46…90, y 42,4…120, z ±25)",
+"pieza": "FLB - Diagonal bas t simple_Predeterminado<Como mecanizada>",
+"vol": 1294,
+"xd": [
+68.7,
+93.8
+],
+"y": [
+70.0,
+74.8
+],
+"z": [
+-3.8,
+27.8
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": -8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Soporte retorno Ø25R01_Predeterminado",
+"vol": 7621,
+"xd": [
+20.0,
+39.1
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-43.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "tuerca, punta del bulón y llave por abajo (xd 46…90, y −50…−19,05, z ±25)",
+"pieza": "FLB - Soporte retorno Ø25R01_Predeterminado",
+"vol": 5899,
+"xd": [
+46.0,
+63.8
+],
+"y": [
+-50.0,
+-19.1
+],
+"z": [
+-25.0,
+25.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "tuerca, punta del bulón y llave por abajo (xd 46…90, y −50…−19,05, z ±25)",
+"pieza": "FLB - Rod Ret STD AB800 Ø127 Ø25 - Caño_Predeterminado",
+"vol": 1308,
+"xd": [
+80.5,
+90.0
+],
+"y": [
+-43.3,
+-21.5
+],
+"z": [
+-25.0,
+25.0
+]
+},
+{
+"apoyo": 4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 10369,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 10369,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Soporte retorno Ø25R01_Predeterminado",
+"vol": 7621,
+"xd": [
+20.0,
+39.1
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-43.0,
+45.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "tuerca, punta del bulón y llave por abajo (xd 46…90, y −50…−19,05, z ±25)",
+"pieza": "FLB - Rod Ret STD AB800 Ø127 Ø25 - Caño_Predeterminado",
+"vol": 1308,
+"xd": [
+80.5,
+90.0
+],
+"y": [
+-43.3,
+-21.5
+],
+"z": [
+-25.0,
+25.0
+]
+},
+{
+"apoyo": 2169,
+"caja": "tuerca, punta del bulón y llave por abajo (xd 46…90, y −50…−19,05, z ±25)",
+"pieza": "FLB - Soporte retorno Ø25R01_Predeterminado",
+"vol": 5899,
+"xd": [
+46.0,
+63.8
+],
+"y": [
+-50.0,
+-19.1
+],
+"z": [
+-25.0,
+25.0
+]
+},
+{
+"apoyo": 4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 4219,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 6269,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 8319,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 10369,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "10.03.01.05.01 - Apoyo Horizontal",
+"vol": 17088,
+"xd": [
+20.0,
+49.9
+],
+"y": [
+-6.4,
+0.0
+],
+"z": [
+-45.0,
+45.0
+]
+},
+{
+"apoyo": 10369,
+"caja": "grapa+suplemento+cabeza (xd 20…95, y −6,35…42,4, z ±45)",
+"pieza": "FLB - Estructura bastidor simple 2m_Predeterminado<Como mecanizada>",
+"vol": 11067,
+"xd": [
+20.0,
+35.5
+],
+"y": [
+-0.0,
+8.8
+],
+"z": [
+-45.0,
+45.0
+]
+}
+]

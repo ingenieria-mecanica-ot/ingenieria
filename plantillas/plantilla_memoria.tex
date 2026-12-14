@@ -1,10 +1,27 @@
 % =====================================================================
-%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
 %  Autor: Federico Allegri
 %  Base: memoria de las testeras del puente redler (Rev. 4)
 %  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
 %  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
 %  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
 %
 %  USO
 %   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
@@ -194,7 +211,34 @@
          empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
                              \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
 
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
 \begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
 
 % =====================================================================
 %  PORTADA
@@ -258,7 +302,7 @@ Revisión & \Rev{} — \FechaRev\\
 \begin{table}[H]\centering\small
 \caption{Control de revisiones.}
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
-Rev. & Fecha & Cambios\\\midrule
+Rev. & Fecha & Alcance de la emisión\\\midrule
 %% BEGIN:REVISIONES
 0 & \VAR{fecha} & Primera emisión.\\
 %% END:REVISIONES
@@ -284,10 +328,10 @@ IRAM-IAS U 500-503:2012 & Acero de chapas y perfiles (tabla 1) & En el proyecto\
 \end{tabularx}
 \end{table}
 
-\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\textbf{Interpretaciones de norma.} Cada interpretación (I-NN) se aplica solo con la decisión interna que la adopta.
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:INTERPRETACIONES
-\item \VAR{interpretacion} — Estado: \conf.
+\item \VAR{interpretacion} — Decisión interna \VAR{id_decision}.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -301,18 +345,52 @@ Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para
 \toprule
 Magnitud & Valor & Origen\\\midrule
 %% BEGIN:TABLA_DATOS
-Acero de la estructura (F-24) & \(f_y=235\MPa\), \(f_u=370\MPa\) & IRAM-IAS U 500-503 tabla 1\\
-Luz de cálculo & \(L=\VAR{L}\m\) & Modelo RISA\\
+Acero de la estructura (F-24) & \(f_y=235\MPa\), \(f_u=370\MPa\) & Norma: IRAM-IAS U 500-503 tabla 1\\
+Luz de cálculo & \(L=\VAR{L}\m\) & Modelo estructural (RISA)\\
 Carga de diseño & \(P=\VAR{P}\kN\) & \VAR{origen}\\
-Coeficiente supuesto & \(\mu=0{,}14\)\supu{S1} & Estimado, a confirmar\\
+Coeficiente supuesto & \(\mu=0{,}14\)\supu{S1} & Supuesto S1\\
 %% END:TABLA_DATOS
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\begin{table}[H]\centering\footnotesize
+\caption{Nomenclatura: cada símbolo con qué es, su unidad y su origen.}
+\begin{tabularx}{\linewidth}{@{}l X l l@{}}
+\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+%% BEGIN:TABLA_NOMENCLATURA
+\(f_y\) & Tensión de fluencia del acero & MPa & Norma: IRAM-IAS U 500-503 tabla 1\\
+\(L\) & Luz de cálculo & m & Modelo estructural (RISA)\\
+%% END:TABLA_NOMENCLATURA
+\bottomrule
+\end{tabularx}
+\end{table}
+
 % =====================================================================
-\section{Cargas}
+\section{Resumen de verificaciones}
 % =====================================================================
+Una fila por modo de falla, con la combinación que gobierna; la fila que gobierna, en negrita.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}X l c c c c@{}}
+\toprule
+Verificación & Combinación & Demanda & Capacidad & DCR & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+\VAR{elemento} & \VAR{combinacion} & \VAR{demanda} & \VAR{capacidad} & \VAR{dcr} & \cumple\\
+\VAR{elemento} & \VAR{combinacion} & \VAR{demanda} & \VAR{capacidad} & \VAR{dcr} & \nocumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Factores del proyecto.} \VAR{factores}
+
+\textbf{Recomendación.} \VAR{recomendacion}
+
+% =====================================================================
+\section{Demanda}
+% =====================================================================
+De dónde sale cada fuerza: modelo estructural, barra o nudo y combinación, tal como los reporta el software. Diagrama de cuerpo libre y control de equilibrio.
 \subsection{Combinaciones y factores}
 \VAR{criterio_combinaciones}
 
@@ -328,39 +406,6 @@ Elemento & Servicio & Caso I & Caso II & Caso III\\\midrule
 \bottomrule
 \end{tabular}
 \end{table}
-
-% =====================================================================
-\section{Caso A — \VAR{caso_A}}
-% =====================================================================
-
-\subsection{Geometría: hoy y propuesta}
-% Esquema 2D estilo verificación de uniones: piezas rotuladas, cotas
-% desde bordes de chapa o caras vecinas, zona libre rayada.
-% Pieza existente en acero, pieza nueva en naranja (nueva).
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.06cm,y=0.06cm,font=\scriptsize]
-% ---- HOY
-\begin{scope}
-\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
-\fill[acero!60,draw=black] (-10,0) rectangle (10,30);
-\fill[soldadura] (10,0)--(17,0)--(10,7)--cycle;
-\fill[libre] (20,0) rectangle (50,25);
-\draw[dim] (-50,-16)--(50,-16) node[midway,below]{100};
-\draw[dim] (10,36)--(50,36) node[midway,above]{40 libre};
-\node[align=center] at (0,-30) {\textbf{HOY}: pieza existente};
-\end{scope}
-% ---- PROPUESTA
-\begin{scope}[xshift=7.5cm]
-\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
-\fill[nueva,draw=black] (-10,0) rectangle (25,20);
-\fill[soldadura] (25,0)--(32,0)--(25,7)--cycle;
-\draw[dim] (-10,26)--(25,26) node[midway,above]{35};
-\draw[dim] (32,-16)--(50,-16) node[midway,below]{18};
-\node[align=center] at (0,-30) {\textbf{PROPUESTA}: pieza nueva};
-\end{scope}
-\end{tikzpicture}
-\caption{Corte transversal, esquema (cotas en mm desde el borde de la chapa y entre caras vecinas). En naranja, la pieza nueva; rayado, la zona libre.}
-\end{figure}
 
 \subsection{Esquema y diagrama de cuerpo libre}
 % Viga simplemente apoyada con carga puntual (calc.py puede escribir \def\La, \def\aa).
@@ -395,16 +440,52 @@ Elemento & Servicio & Caso I & Caso II & Caso III\\\midrule
 \caption{Diagrama de momento flector (positivo hacia abajo, lado traccionado).}
 \end{figure}
 
-\subsection{Verificación}
-\textbf{Método (\VAR{norma_seccion}).} Fórmula general, origen de cada coeficiente (norma y cláusula), valores sustituidos con unidades, resultado y estado.
-\begin{gather*}
-M_{max}=\frac{P\,a\,(L-a)}{L}=\frac{\VAR{P}\cdot\VAR{a}\cdot(\VAR{L}-\VAR{a})}{\VAR{L}}=\resultado{\VAR{Mmax}\kNm}\\
-\sigma=\frac{M_{max}}{S}=\frac{\VAR{Mmax}\cdot10^6}{\VAR{S}}=\VAR{sigma}\MPa\ \le\ \phi f_y=\VAR{phify}\MPa\quad(\VAR{uso}\,\%)\quad\text{\cumple}
-\end{gather*}
-% Caso que no verifica:            ... \quad\text{\nocumple}
-% Aprovechamiento > 90 %:  \usowarn{93};  > 100 %:  \usobad{105}
+% =====================================================================
+\section{Verificaciones}
+% =====================================================================
 
-\subsection{Comparación de alternativas}
+\subsection{Geometría: hoy y propuesta}   % solo si la memoria propone un cambio
+% Esquema 2D estilo verificación de uniones: piezas rotuladas, cotas
+% desde bordes de chapa o caras vecinas, zona libre rayada.
+% Pieza existente en acero, pieza nueva en naranja (nueva).
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.06cm,y=0.06cm,font=\scriptsize]
+% ---- HOY
+\begin{scope}
+\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
+\fill[acero!60,draw=black] (-10,0) rectangle (10,30);
+\fill[soldadura] (10,0)--(17,0)--(10,7)--cycle;
+\fill[libre] (20,0) rectangle (50,25);
+\draw[dim] (-50,-16)--(50,-16) node[midway,below]{100};
+\draw[dim] (10,36)--(50,36) node[midway,above]{40 libre};
+\node[align=center] at (0,-30) {\textbf{HOY}: pieza existente};
+\end{scope}
+% ---- PROPUESTA
+\begin{scope}[xshift=7.5cm]
+\fill[acero!30,draw=black] (-50,-10) rectangle (50,0);
+\fill[nueva,draw=black] (-10,0) rectangle (25,20);
+\fill[soldadura] (25,0)--(32,0)--(25,7)--cycle;
+\draw[dim] (-10,26)--(25,26) node[midway,above]{35};
+\draw[dim] (32,-16)--(50,-16) node[midway,below]{18};
+\node[align=center] at (0,-30) {\textbf{PROPUESTA}: pieza nueva};
+\end{scope}
+\end{tikzpicture}
+\caption{Corte transversal, esquema (cotas en mm desde el borde de la chapa y entre caras vecinas). En naranja, la pieza nueva; rayado, la zona libre.}
+\end{figure}
+
+% Una banda \chequeo por modo de falla y, adentro, un \paso por cálculo:
+% título, una línea de qué y para qué, ecuación en bloque (fórmula general,
+% valores con unidades, resultado enmarcado) y referencia (norma y cláusula).
+% Estado: \okbox o \nobox. DCR > 0,90 con \usowarn; > 1,00 con \usobad.
+\chequeo{\VAR{modo_1}}{\VAR{combinacion_1}}{\(\VAR{demanda_1}\)}{\(\VAR{capacidad_1}\)}{\VAR{dcr_1}}{\okbox}
+\paso{Momento máximo}{Momento en la sección más solicitada, para la tensión normal.}
+{\[M_{max}=\frac{P\,a\,(L-a)}{L}=\frac{\VAR{P}\cdot\VAR{a}\cdot(\VAR{L}-\VAR{a})}{\VAR{L}}=\resultado{\VAR{Mmax}\kNm}\]}{\VAR{ref_Mmax}}
+\paso{Tensión normal}{Tensión en la fibra extrema con el módulo resistente de la sección.}
+{\[\sigma=\frac{M_{max}}{S}=\frac{\VAR{Mmax}\cdot10^6}{\VAR{S}}=\resultado{\VAR{sigma}\MPa}\]}{\VAR{norma_seccion}}
+\paso{Relación demanda/capacidad}{Cociente entre la tensión y la resistencia de diseño.}
+{\[\mathrm{DCR}=\frac{\sigma}{\phi f_y}=\frac{\VAR{sigma}}{\VAR{phify}}=\resultado{\VAR{dcr_1}}\]}{\VAR{norma_seccion}}
+
+\subsection{Comparación de alternativas}   % OPCIONAL
 \begin{table}[H]\centering\small
 \caption{Alternativas analizadas: aprovechamiento máximo de todas las combinaciones.}
 \begin{tabular}{@{}lcccl@{}}
@@ -420,12 +501,8 @@ $250\times250\times8$ & 59{,}5 & 70 MPa & 32\,\% & \\
 \end{table}
 Se adopta \VAR{adoptado} porque \VAR{criterio_adopcion}.
 
-\clearpage
-% =====================================================================
-\section{Caso B — \VAR{caso_B}}
-% =====================================================================
-% Repetir la estructura del Caso A (geometría, DCL, verificación, alternativas).
-\VAR{desarrollo_caso_B}
+% Siguiente modo de falla: otra banda \chequeo con sus \paso.
+\VAR{desarrollo_verificaciones}
 
 %% OPC:FATIGA
 % =====================================================================
@@ -435,10 +512,10 @@ Se adopta \VAR{adoptado} porque \VAR{criterio_adopcion}.
 Detalle \VAR{detalle} de \VAR{norma_fatiga}, cita textual breve de la tabla y condición geométrica que cumple.
 
 \subsection{Método}
-Para cada punto: $\sigma_{max}$ (con signo) y $\kappa=\sigma_{min}/\sigma_{max}$; $\sigma_D(\kappa,\ \mathrm{K},\ \text{clase})$ de las tablas de la norma, leídas en el PDF.
-\[
-U=\frac{|\sigma_{max}|}{\sigma_D(\kappa,\ \mathrm{K},\ \text{clase})}\le1
-\]
+\paso{Relación de tensiones}{Para cada punto, con la tensión máxima con su signo.}
+{\[\kappa=\frac{\sigma_{min}}{\sigma_{max}}\]}{\VAR{norma_fatiga}}
+\paso{Uso a fatiga}{Tensión máxima contra la admisible de las tablas de la norma para \(\kappa\), el grupo K y la clase.}
+{\[U=\frac{|\sigma_{max}|}{\sigma_D(\kappa,\ \mathrm{K},\ \text{clase})}\le1\]}{\VAR{norma_fatiga}}
 
 \subsection{Puntos verificados sobre la curva de la norma}
 \begin{figure}[H]\centering
@@ -530,24 +607,7 @@ Partida & Opción 1 & Opción 2 & Opción 3\\\midrule
 
 %% /OPC:COSTOS
 % =====================================================================
-\section{Resumen de resultados}
-% =====================================================================
-\begin{table}[H]\centering\small
-\begin{tabular}{@{}lp{9.2cm}l@{}}
-\toprule
-Elemento & Resultado & Estado\\\midrule
-%% BEGIN:TABLA_RESUMEN
-\VAR{elemento} & \VAR{resultado} & \cumple\\
-\VAR{elemento} & \VAR{resultado} & \nocumple\\
-%% END:TABLA_RESUMEN
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{Recomendación.} \VAR{recomendacion}
-
-% =====================================================================
-\section{Registro de supuestos}\label{sec:sup}
+\section{Supuestos vigentes}\label{sec:sup}
 % =====================================================================
 \begin{table}[H]\centering\scriptsize
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule

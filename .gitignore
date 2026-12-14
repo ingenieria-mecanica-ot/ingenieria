@@ -30,3 +30,6 @@ desktop.ini
 *.STEP
 *.stp
 *.r3d
+
+# Python
+__pycache__/

@@ -1,0 +1,37 @@
+{
+ "CENTRADO_35": {
+  "postes": 20,
+  "suma_kN": 15.21,
+  "max_kN": 1.224
+ },
+ "DERECHA-CENTRO_35": {
+  "postes": 20,
+  "suma_kN": 15.41,
+  "max_kN": 1.28
+ },
+ "DERECHA_35": {
+  "postes": 20,
+  "suma_kN": 15.48,
+  "max_kN": 1.241
+ },
+ "IZQUIERDA-CENTRO_35": {
+  "postes": 20,
+  "suma_kN": 15.38,
+  "max_kN": 1.315
+ },
+ "IZQUIERDA_35": {
+  "postes": 20,
+  "suma_kN": 15.81,
+  "max_kN": 1.241
+ },
+ "RUEDA DER - CENTRO IZQUIERDO_35": {
+  "postes": 20,
+  "suma_kN": 15.88,
+  "max_kN": 1.206
+ },
+ "RUEDA IZQ - CENTRO DERECHO_35": {
+  "postes": 20,
+  "suma_kN": 15.82,
+  "max_kN": 1.239
+ }
+}

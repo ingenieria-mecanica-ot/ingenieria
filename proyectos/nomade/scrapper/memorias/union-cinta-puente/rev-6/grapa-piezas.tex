@@ -1,0 +1,132 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish]{babel}
+\usepackage{amsmath,newunicodechar}\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\newunicodechar{½}{\ensuremath{\tfrac12}}\newunicodechar{¼}{\ensuremath{\tfrac14}}\newunicodechar{⅜}{\ensuremath{\tfrac38}}
+\usepackage{shigley-tikz}\pagestyle{empty}
+\usepackage[active,tightpage]{preview}\setlength\PreviewBorder{8pt}
+\begin{document}
+\begin{preview}\begin{minipage}{26cm}\noindent\textbf{Opción B · grapa abulonada: DCL de la grapa}\par\medskip
+\begin{tikzpicture}[x=0.09cm,y=0.09cm]
+\draw[chapa corte inv] (20.00,0.00) rectangle (100.00,12.70);
+\draw[sg/fina] (57.00,0.00)--(57.00,12.70) (79.00,0.00)--(79.00,12.70);
+\draw[eje gris] (68.00,-30.00)--(68.00,42.70);
+\draw[fuerza] (22.00,-32.00)--(22.00,-1.00); \node[rotulo,anchor=north,text=sgFuerza] at (22.00,-32.00) {$F_{up}$};
+\draw[reaccion] (68.00,42.70)--(68.00,13.70); \node[rotulo,anchor=south,text=sgReac] at (68.00,42.70) {$N$ (bulón)};
+\draw[reaccion] (98.00,-32.00)--(98.00,-1.00); \node[rotulo,anchor=north,text=sgReac] at (98.00,-32.00) {$R$ (borde del suplemento)};
+\sgcota[]{20.00,12.70}{68.00,12.70}{2.4}{48}
+\sgcota[]{68.00,12.70}{100.00,12.70}{2.4}{32}
+\sgcota[]{20.00,12.70}{100.00,12.70}{4.2}{80}
+\node[rotulo,anchor=west] at (112.00,6.35) {$N = F_{up}\,\dfrac{80}{32}$,\quad $R = N - F_{up}$};
+\end{tikzpicture}
+
+\end{minipage}\end{preview}
+\begin{preview}\begin{minipage}{26cm}\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P1B · Asiento ampliado del deslizante}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,6.63);
+\draw[sg/visible,fill=white] (4.42,5.22) circle (0.49);
+\sgcentro{4.42,5.22}{0.71}
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,6.63}{0.55}{150}
+\sgcota[]{0.00,6.63}{4.42,6.63}{0.45}{100}
+\sgcota[]{4.42,6.63}{8.85,6.63}{0.45}{100}
+\sgcota[]{8.85,0.00}{8.85,5.22}{-0.45}{118}
+\node[rotulo,anchor=south west] at (4.95,5.62) {Ø22};
+\draw[chapa corte] (10.84,0.00) rectangle (11.12,6.63);
+\sgcota[]{10.84,6.63}{11.12,6.63}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.98,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 150 × 6,35; F-24, chapa ¼″; origen: chapa láser; cantidad por puente: 20.\\ Va en los 20 deslizantes (los 2 fijos llevan el asiento de 100). El agujero queda a 68 del eje del poste y a 32 del borde exterior.}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P9 · Grapa}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (3.52,4.40);
+\draw[sg/visible,fill=white] (1.76,2.64) circle (0.60);
+\sgcentro{1.76,2.64}{0.88}
+\sgcota[]{0.00,0.00}{3.52,0.00}{-0.55}{64}
+\sgcota[]{0.00,0.00}{0.00,4.40}{0.55}{80}
+\sgcota[]{0.00,4.40}{1.76,4.40}{0.45}{32}
+\sgcota[]{1.76,4.40}{3.52,4.40}{0.45}{32}
+\sgcota[]{3.52,0.00}{3.52,2.64}{-0.45}{48}
+\node[rotulo,anchor=south west] at (2.42,3.14) {Ø22};
+\draw[chapa corte] (6.00,0.00) rectangle (6.69,4.40);
+\sgcota[]{6.00,4.40}{6.69,4.40}{0.45}{12,7}
+\node[rotulo,anchor=north] at (6.34,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 64 × 80 × 12,7; F-24, chapa ½″; origen: chapa láser; cantidad por puente: 20.\\ Ancho 64 (8 por lado menos que el suplemento, para el rincón de los filetes). Pasa 15,5 sobre el ala inferior de la UPN con 3,9 de luz (ala inclinada 8 \%). Va SOLDADA al suplemento P10: 2 filetes de 8 laterales, de 63.5.}
+\end{minipage}\end{minipage}\end{preview}
+\begin{preview}\begin{minipage}{26cm}\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P2B · Chapa vertical del deslizante}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.85,3.54);
+\sgcota[]{0.00,0.00}{8.85,0.00}{-0.55}{200}
+\sgcota[]{0.00,0.00}{0.00,3.54}{0.55}{80}
+\draw[chapa corte] (10.84,0.00) rectangle (11.26,3.54);
+\sgcota[]{10.84,3.54}{11.26,3.54}{0.45}{9,53}
+\node[rotulo,anchor=north] at (11.05,-0.18) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,3};
+\end{tikzpicture}\\[1mm]
+{\small 200 × 80 × 9,53; F-24, chapa ⅜″; origen: chapa láser; cantidad por puente: 20.\\ Lisa, sin agujeros ni colisa: solo toma el empuje del alma por contacto. Cara interior contra el alma de la UPN.}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P10 · Suplemento (opción B)}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (4.40,3.49);
+\draw[sg/visible,fill=white] (2.20,1.73) circle (0.60);
+\sgcentro{2.20,1.73}{0.88}
+\sgcota[]{0.00,0.00}{4.40,0.00}{-0.55}{80}
+\sgcota[]{0.00,0.00}{0.00,3.49}{0.55}{63,5}
+\sgcota[]{0.00,3.49}{2.20,3.49}{0.45}{40}
+\sgcota[]{2.20,3.49}{4.40,3.49}{0.45}{40}
+\sgcota[]{4.40,0.00}{4.40,1.73}{-0.45}{31,5}
+\node[rotulo,anchor=south west] at (2.86,2.23) {Ø22};
+\draw[chapa corte] (6.88,0.00) rectangle (7.92,3.49);
+\sgcota[]{6.88,3.49}{7.92,3.49}{0.45}{19,05}
+\node[rotulo,anchor=north] at (7.40,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 80 × 63.5 × 19,05; F-24, chapa ¾″; origen: chapa láser; cantidad por puente: 20.\\ Una pieza, SOLDADA a la grapa P9 (2 filetes de 8 laterales) antes del montaje; el conjunto entra de costado y lo aprieta el bulón HV contra el asiento. Cara inferior sin pintura ($\mu$ = 0,30). El canto interior queda a 2 de la punta del ala de la UPN.}
+\end{minipage}\end{minipage}\end{preview}
+\begin{preview}\begin{minipage}{26cm}\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P5 · Calce}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (8.62,0.96);
+\sgcota[]{0.00,0.00}{8.62,0.00}{-0.55}{180}
+\sgcota[]{0.00,0.00}{0.00,0.96}{0.55}{20}
+\draw[chapa corte] (10.78,0.00) rectangle (11.09,0.96);
+\sgcota[]{10.78,0.96}{11.09,0.96}{0.45}{6,35}
+\node[rotulo,anchor=north] at (10.93,-0.19) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:2,1};
+\end{tikzpicture}\\[1mm]
+{\small 180 × 20 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 22.\\ Mismo calce en los 22 apoyos, a 15 de la cara interior de la chapa vertical; filete 5 en los dos lados largos y los extremos (W9). Soldar W8 antes.}
+\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}
+\textbf{P6 · Cartela G10}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.55,0.00)--(3.58,0.00)--(3.58,1.79)--(1.79,3.58)--(0.00,3.58)--(0.00,0.55)--cycle;
+\sgcota[]{1.79,3.58}{3.58,3.58}{0.45}{32,5}
+\sgcota[]{3.58,1.79}{3.58,3.58}{-0.45}{32,5}
+\draw[sg/fina] (0.18,0.18)--(-0.66,-0.55); \node[rotulo,anchor=east] at (-0.66,-0.55) {despunte 10×10 (rincón poste–TS)};
+\sgcota[]{0.00,0.00}{3.58,0.00}{-0.55}{65}
+\sgcota[]{0.00,0.00}{0.00,3.58}{0.55}{65}
+\draw[chapa corte] (6.05,0.00) rectangle (6.40,3.58);
+\sgcota[]{6.05,3.58}{6.40,3.58}{0.45}{6,35}
+\node[rotulo,anchor=north] at (6.22,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 65 × 65 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 44 (2 por apoyo).\\ Placa 65 × 65 con despunte 10 × 10 en el rincón poste–TS y chaflán 32,5 × 32,5 en la punta (STEP UCP, pieza 10.03.01.02 - G10). Lados de 55 contra el TS y contra el poste (W2/W3, filete 5 doble).}
+\end{minipage}\end{minipage}\end{preview}
+\begin{preview}\begin{minipage}{26cm}\noindent\begin{minipage}[t]{0.49\linewidth}
+\textbf{P7 · Cubrejunta}\\[1mm]
+\begin{tikzpicture}
+\draw[chapa vista] (0.00,0.00) rectangle (2.75,8.25);
+\sgcota[]{0.00,0.00}{2.75,0.00}{-0.55}{50}
+\sgcota[]{0.00,0.00}{0.00,8.25}{0.55}{150}
+\draw[chapa corte] (5.22,0.00) rectangle (5.57,8.25);
+\sgcota[]{5.22,8.25}{5.57,8.25}{0.45}{6,35}
+\node[rotulo,anchor=north] at (5.40,-0.22) {canto};
+\node[rotulo,anchor=north west] at (0,-1.25) {escala 1:1,8};
+\end{tikzpicture}\\[1mm]
+{\small 50 × 150 × 6,35; F-24, 6,35; origen: cara del tubo 120×120×6,35; cantidad por puente: 44 (2 por apoyo).\\ 60 sobre el TS y 90 sobre el poste; filete 5 en el contorno (W4/W5).}
+\end{minipage}\end{minipage}\end{preview}
+\end{document}

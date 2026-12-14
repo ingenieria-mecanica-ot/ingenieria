@@ -1,0 +1,502 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Tope de fin de vía del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Tope abulonado a fricción sobre el patín del riel A75 — ISO 5049-1 con cargas RISA V19\_V2}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Tope de fin de vía del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{11 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Deslizamiento del tope sobre el patín & ISO §6.3.1: $T\le\sum T_a$\\
+Tracción adicional en bulones & ISO §6.3.2, tabla 16\\
+Barra de mordaza, poste y filetes & ISO §5.3 y §6.1, tabla 10\\
+Contacto con la testera & Presión y pared\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Deslizamiento (ISO §6.3) & 27\,\% & \cumple\\
+Poste (ISO §5.3) & 7\,\% & \cumple\\
+Filetes poste–base (ISO §6.1) & 25\,\% & \cumple\\
+Barra de mordaza (apriete) & 66\,\% & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994 §3.3.4, §5.3, §6.1 y §6.3\\
+Complementarias & CIRSOC 301-2018 J.2, J.3.8 y J.3.9 (control); Shigley 9.ª ed. §9-4 (comparación); DIN 536-1 (riel A75)\\
+Cargas & RISA V19\_V2 (contrapeso 35\,kN): reacciones verticales de las ruedas de cada riel, divididas por $\nu$\\
+Geometría & Propuesta de esta memoria (el tope está en diseño); testera del STEP 10.03 (7 dic); riel A75 de DIN 536-1\\
+Cálculo & \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S1 pared y chapa frontal de la testera; S2 tramo libre bajo el riel; S3 electrodo.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Proponer y verificar el tope de fin de vía del puente: lo que detiene la testera si el puente llega al extremo del riel con los motores andando. Se busca una pieza simple, que se monte y se mueva en cada mudanza sin agujerear el riel ni tocar la testera, que está en producción.
+
+\textbf{Fuera del alcance:} final de carrera eléctrico y lógica del variador (control, de terceros); garra antivuelco; vía y durmientes (memoria propia).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & 11 de diciembre de 2026 & Primera emisión: propuesta de tope sobre el patín, con RISA V19\_V2.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §3.3.4 (bloqueo, $\mu=0{,}25$); §3.3.7 (sin paragolpes bajo 0,5\,m/s); tabla 4 (caso III); §5.3 ($\sigma_a=R_{p0,2}/\nu$); §6.1 y tabla 10 (soldaduras); §6.3, tablas 12 a 16 (bulones a fricción) & Leída el 11/12 (Drive, .md Docling)\\
+CIRSOC 301-2018 & J.3.1 (tabla J.3.1), J.3.8 (ec. J.3.4), J.3.9 (ec. J.3.5), J.2 (tabla J.2.5, filete) & Leído el 11/12; control lado a lado\\
+Shigley, 9.ª ed. (esp.) & §9-4, tabla 9-2 caso 2 & Leído el 11/12; comparación\\
+DIN 536-1:1991 & Tabla 1, A75: $h_1=85$, $b_1=200$ & Leída el 9/12\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item I-1: la llegada al tope con los motores andando se trata como el bloqueo de ISO §3.3.4 (carga especial, caso III): la fuerza máxima que el puente puede hacer contra el tope es la de adherencia de las ruedas motrices, $\mu=0{,}25$ por la carga de las ruedas del riel. Por §3.3.7 no hay efecto de paragolpes (0,42\,m/s < 0,5\,m/s). — Estado: \conf.
+\item I-2: la carga de rueda para el tope es la mayor del riel en los casos I, II y servicio, sin $\nu$ (estados en que el puente anda). — Estado: \conf.
+\item I-3: en ISO §6.1 la comparación se arma con las tensiones del filete escaladas por $\sigma_a/\sigma_{w}$ de tabla 10, también la de corte (lado seguro). — Estado: \conf.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Carga de las ruedas del riel & 176{,}6\,kN sin $\nu$ & RISA V19\_V2, IZQUIERDA 35, LC 36, riel x− (N2, N392)\\
+Coeficiente de bloqueo & $\mu=0{,}25$ & ISO §3.3.4\\
+Bulones & M20 10.9, $F=155$\,kN, 610\,N·m & ISO tabla 14\\
+Rozamiento & $\mu=0{,}30$, 2 caras & ISO tabla 12\\
+Chapas & F-24, $R_{p0,2}=235\MPa$ & IRAM-IAS U 500-503\\
+Riel A75 & $h_1=85$, $b_1=200\mm$ & DIN 536-1 tabla 1\\
+Testera & chapa frontal 15,9; paredes en $\pm156$; fondo a 20\,mm sobre el hongo & STEP 10.03 (medido 9/12)\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Por qué este tope}
+% =====================================================================
+\begin{enumerate}
+\item \textbf{No puede tocar la rueda.} El fondo del cajón de la testera queda a 20\,mm sobre el hongo del riel y la chapa frontal está 219\,mm delante del eje de la rueda (STEP 10.03). Un taco sobre el hongo que frene la rueda tendría que medir más de 20\,mm de alto y chocaría antes con el cajón. Por eso el tope apoya en la chapa frontal de la testera.
+\item \textbf{Apoya frente a las paredes.} La chapa frontal tiene 15,9\,mm y está soldada a las paredes del cajón en $z=\pm156$. Los dos tacos del tope apoyan sobre esa línea, así la fuerza entra directo a las paredes y la chapa no trabaja a flexión.
+\item \textbf{No agujerea el riel.} El A75 es acero de 690 a 880\,MPa y el taller no agujerea macizos. El tope se aprieta al patín con dos barras de mordaza y 4 bulones que pasan por fuera del patín. Se desarma y se mueve en cada mudanza.
+\item \textbf{No carga la vía.} Las ruedas empujan el riel hacia atrás con la misma fuerza con que el tope empuja el riel hacia adelante: el par queda dentro del riel y no pasa a los durmientes.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.016]
+% corte transversal por el riel: placa base, patín, barras, calces, bulones
+\fill[pattern=north east lines] (-210,0) rectangle (210,31.75);
+\draw[thick] (-210,0) rectangle (210,31.75);
+% riel A75
+\draw[thick] (-100,31.75) -- (100,31.75) -- (100,42.75) -- (22.5,60) -- (22.5,77) -- (37.5,85) -- (37.5,116.75) -- (-37.5,116.75) -- (-37.5,85) -- (-22.5,77) -- (-22.5,60) -- (-100,42.75) -- cycle;
+% barras y calces
+\foreach \s in {-1,1}{
+  \draw[thick] (\s*80,44.45) rectangle (\s*140,76.2);
+  \draw[thick] (\s*125,31.75) rectangle (\s*145,44.45);
+  \draw[dashdotted] (\s*112,-20) -- (\s*112,96);
+  \draw[thick] (\s*157,31.75) rectangle (\s*183,256.75);
+}
+\draw[<->] (-100,-40) -- (100,-40) node[midway,below]{\scriptsize $b_1=200$};
+\draw[<->] (112,-70) -- (-112,-70) node[midway,below]{\scriptsize bulones a 224};
+\draw[<->] (-210,-100) -- (210,-100) node[midway,below]{\scriptsize placa base 420 × 1¼″};
+\draw[<->] (240,31.75) -- (240,116.75) node[midway,right]{\scriptsize $h_1=85$};
+\draw[<->] (240,116.75) -- (240,256.75) node[midway,right]{\scriptsize 140 (taco hasta +140)};
+\draw[<->] (157,290) -- (183,290) node[midway,above]{\scriptsize poste 1¼″ en $z=\pm170$};
+\end{tikzpicture}
+\caption{Corte transversal del tope por la fila de bulones [mm]; los postes están en la parte delantera de la placa base y se dibujan proyectados. Barras de mordaza 60 × 1¼″ sobre el borde del patín; calces de ½″ por fuera del bulón; postes de 1¼″ en $z=\pm170$ que llevan los tacos de contacto. Riel esquemático (DIN 536-1).}
+\end{figure}
+
+% =====================================================================
+\section{Fuerza de diseño}
+% =====================================================================
+ISO 5049-1 §3.3.4: con ruedas bloqueadas, el rozamiento entre ruedas motrices y riel se toma $\mu=0{,}25$, si los motores tienen potencia para hacerlo. Las 4 ruedas del puente son motrices (4 motorreductores). La mayor carga de las dos ruedas de un riel, sin $\nu$, en los casos I, II y servicio de RISA V19\_V2 es
+\[
+P_{riel}=86{,}1+90{,}5=\resultado{176{,}6\,\text{kN}}\quad(\text{IZQUIERDA 35, LC 36, riel x− (N2, N392))}
+\]
+\[
+F=\mu\,P_{riel}=0{,}25\cdot176{,}6=\resultado{44{,}2\,\text{kN por riel}}
+\]
+Con el par nominal de los motores (memoria de motores Rev.~1) dos motores empujan a lo sumo $2\,M_N\,i/r=27{,}0$\,kN con $\eta=1$; el par de arranque del motor y el límite de corriente del variador no están en el registro, así que se toma la adherencia, que es el techo físico (lado seguro). La fuerza es carga especial: caso III, $\nu=1{,}2$ en el acero (§5.3) y seguridad al deslizamiento $\nu_T=1{,}1$ (tabla 13).
+
+% =====================================================================
+\section{Factores en juego}
+% =====================================================================
+\begin{table}[H]\centering\small\caption{Factores de la verificación del tope.}
+\begin{tabular}{@{}p{3cm}p{2cm}p{6cm}p{2.4cm}@{}}\toprule
+Factor & Valor & Origen y función & ¿Entra?\\\midrule
+$\nu$ de RISA & I 1,5; II 1,33 & Lo traen las combinaciones; se quita para obtener la carga de rueda real & No (se divide)\\
+$\mu$ de bloqueo & 0,25 & ISO §3.3.4: techo de la fuerza que hacen las ruedas & Sí\\
+$\nu_{III}$ & 1,2 & ISO §5.3: $\sigma_a=R_{p0,2}/1{,}2$ en chapas y filetes; tabla 10 ya lo trae & Sí\\
+$\nu_T$ & 1,1 & ISO tabla 13, deslizamiento en caso III & Sí\\
+$\mu$ de rozamiento & 0,30 & ISO tabla 12, superficies cepilladas & Sí\\
+$\phi$, $D_u$ & 1,0; 1,13 & CIRSOC J.3.8 (solo control) & Control\\\bottomrule
+\end{tabular}\end{table}
+
+% =====================================================================
+\section{Deslizamiento del tope sobre el patín}
+% =====================================================================
+Cada barra de mordaza apoya en el borde del patín ($z=90$) y en el calce ($z=135$), con el bulón en $z=112$. La parte de la fuerza del bulón que aprieta el patín es
+\[
+k=\frac{c}{a+c}=\frac{23}{22+23}=0{,}511
+\]
+El patín queda apretado entre la barra (arriba) y la placa base (abajo): 2 caras de rozamiento por bulón. El momento del poste, $M=F\,y=44{,}2\cdot175=7{,}73$\,kN·m, lo toman los 2 bulones traseros a tracción con el apoyo delantero de la placa base contra el patín, con brazo 320\,mm: $\Delta N=12{,}08$\,kN por bulón trasero. ISO §6.3.2: $T_a=(F-N)\,\mu\,n/\nu_T$.
+\[
+\sum T_a=k\,\mu\,n\,\frac{4F-2\Delta N}{\nu_T}=0{,}511\cdot0{,}30\cdot2\cdot\frac{4\cdot155-2\cdot12{,}08}{1{,}1}=166{,}1\,\text{kN}\ \ge\ F=44{,}2\,\text{kN}\quad(\resultado{27\,\%})\quad\cumple
+\]
+Tracción adicional admisible (ISO tabla 16, M20, $l_g\approx76$\,mm, caso III): $N_a=71{,}2$\,kN $\ge\Delta N=12{,}08$\,kN (17\,\%) \cumple.
+
+% =====================================================================
+\section{Barra de mordaza, poste y filetes}
+% =====================================================================
+\textbf{Barra de mordaza (apriete del bulón).} Viga apoyada en patín y calce, carga $F_p=155$\,kN en el bulón, ancho que colabora $37+2\cdot31{,}75=100$\,mm. Es un estado permanente de montaje: se compara con $\sigma_a$ del caso I (lado seguro).
+\[
+\sigma=\frac{F_p\,a\,c/(a+c)}{b\,t^2/6}=\frac{155\,000\cdot11{,}24}{100\cdot31{,}75^2/6}=103\MPa\ \le\ 235/1{,}5=156{,}7\MPa\quad(\resultado{66\,\%})\quad\cumple
+\]
+\textbf{Poste (cada uno toma $F/2$).} Chapa de 1¼″ de 250\,mm de base: $M=22{,}08\cdot175=3{,}86$\,kN·m.
+\[
+\sigma=\frac{M}{t\,L^2/6}=11{,}7\MPa;\quad\tau=1{,}5\frac{V}{t\,L}=4{,}2\MPa;\quad\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}=13{,}7\ \le\ 235/1{,}2=195{,}8\MPa\quad(\resultado{7\,\%})
+\]
+\textbf{Filetes poste–placa base.} Dos filetes de 8\,mm de lado ($a=5{,}66$) a lo largo de la base del poste. ISO §6.1 con tabla 10 (Fe 360, caso III, filete: 141\,MPa):
+\[
+\sigma_\perp=\frac{M}{2\,a\,L^2/6}=32{,}8\MPa;\ \ \tau_\parallel=\frac{V}{2\,a\,L}=7{,}8\MPa;\ \ \sigma_{wcp}=48{,}1\ \le\ \sigma_a=195{,}8\MPa\quad(\resultado{25\,\%})\quad\cumple
+\]
+Shigley §9-4 (tabla 9-2, caso 2: $A=1{,}414\,h\,d$, $I=0{,}707\,h\,d^3/6$): $\tau=\sqrt{\tau'^2+\tau''^2}=33{,}7\MPa$, 24\,\% del corte admisible de tabla 10. Coincide en orden con ISO.
+
+% =====================================================================
+\section{Contacto con la testera}
+% =====================================================================
+Cada taco ($100\times100$) cae con 36\,mm sobre la chapa frontal, frente a la pared. Presión: $\sigma=22{,}08\,\text{kN}/(36\cdot100)=6{,}1\MPa$. Para que la pared tome $F/2$ en compresión directa en 100\,mm de alto alcanza un espesor de 1{,}1\,mm con $\sigma_a$ del caso III. La pared real no está medida (S1): se pide al proveedor.
+
+% =====================================================================
+\section{Control CIRSOC 301 (lado a lado)}
+% =====================================================================
+Cargas con $\nu=1{,}2$: $F_u=53{,}0$\,kN. Deslizamiento J.3.8: $R_{str}=D_u\,\mu\,h_f\,T_b\,N_s$ con $D_u=1{,}13$, $\mu=0{,}30$ (clase A), $h_f=1$, $T_b=178$\,kN (tabla J.3.1), $N_s=2$, $\phi=1{,}0$, por $k$ y por $K_{sc}=1-T_u/(D_u\,T_b\,N_b)=0{,}964$ en los bulones traseros (J.3.9): $\sum\phi R_{str}=242{,}3$\,kN, uso 22\,\%. Con el apriete real del proyecto (155\,kN, menor que los 178\,kN de CIRSOC) 25\,\%. Filete J.2 ($\phi=0{,}75$, $0{,}6\,F_{EXX}$, E70 S3): 19\,\%.
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+Fuerza de diseño por riel & 44{,}2 kN (μ = 0,25, sin ν) & —\\
+Deslizamiento (ISO §6.3) & 27\,\% & \cumple\\
+Tracción adicional bulón trasero (tabla 16) & 17\,\% & \cumple\\
+Barra de mordaza (apriete) & 66\,\% & \cumple\\
+Poste (§5.3) & 7\,\% & \cumple\\
+Filetes poste–base (§6.1) & 25\,\% & \cumple\\
+Control CIRSOC deslizamiento / filete & 22\,\% / 19\,\% & \cumple\\
+Comparación Shigley filete & 24\,\% & \cumple\\
+Factor de seguridad global al deslizamiento (sin νT) & 3{,}42 & —\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Tope de chapas de 1¼″ y ½″ (F-24) apretado al patín del A75 con 4 bulones M20 10.9 pretensados a 155\,kN, sin agujerear el riel, con dos tacos que apoyan en la chapa frontal de la testera frente a sus paredes. Fuerza de diseño 44{,}2\,kN por riel (ruedas bloqueadas, $\mu=0{,}25$). Uso máximo 66\,\%: verifica en todos los modos con amplio margen. Falta que el proveedor de la testera confirme el espesor de la pared frontal y que la vía deje un tramo libre bajo el riel para la placa base (S1, S2).
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & Pared y chapa frontal de la testera & chapa 15,9 (STEP); pared sin medir & STEP 10.03 & Contacto del taco & a verificar\\
+S2 & Tramo libre bajo el riel & ≥ 450 mm de largo, ≥ 60 mm bajo el patín & Propuesta & Montaje del tope & a definir\\
+S3 & Electrodo & E70 ($F_{EXX}=480$ MPa) & Sin registro & Solo el control CIRSOC & a definir\\
+S4 & Par de arranque de los motores & no se usa: manda la adherencia μ = 0,25 & ISO §3.3.4 & Fuerza de diseño (lado seguro) & cerrado\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados & RISA V19\_V2, STEP 10.03, DIN 536-1\\
+Cláusulas & ISO, CIRSOC y Shigley leídos el 11/12\\
+Unidades & N, mm, MPa\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho: $F\approx0{,}25\times$ media testera\\
+Revisión independiente & A hacer\\
+Supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item S1: espesor de las paredes y de la chapa frontal de la testera, y que nada sobresalga de la cara frontal en la zona de los tacos: proveedor de la testera.
+\item S2: tramo de riel sin durmiente de al menos 450\,mm, con 60\,mm libres bajo el patín para la placa base y las cabezas de los bulones: lo fija la memoria de la vía.
+\item S3: electrodo E70 para el control CIRSOC (lo define el responsable).
+\item Posición del tope en el riel (carrera final) y final de carrera eléctrico antes del tope: control (terceros).
+\item Revisión independiente y revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{calc.py}: cargas desde \texttt{reacciones\_xyz\_v19.json} (memoria de motores Rev.~1), cálculo y memoria, con autocontrol (\texttt{assert}).
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}

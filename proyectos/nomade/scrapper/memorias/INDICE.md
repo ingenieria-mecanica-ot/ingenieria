@@ -10,9 +10,12 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 
 | Sistema | Memoria | Última | Cargas | Dónde está | Resultado que gobierna |
 |---|---|---|---|---|---|
-| Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
-| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Riel HEB 0,93 en clase C con K3 |
-| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
+| Puente | Puente ISO 5049-1 | Rev. 2 (9 dic) | V19 | `puente-iso5049/rev-2/` | Resistencia en las estaciones de RISA (D-46): máximo 0,69 en el riel HEB (Shigley n = 2,18 ≥ 1,5); factores explícitos (ν una vez). Sin emitir. |
+| Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Reemplazada por la Rev. 2 |
+| Puente | Fatiga de barras | Rev. 9 (9 dic) | V19 | `fatiga-barras/rev-9/` | Estaciones de RISA (D-46, D-48): todo verifica, riel HEB 0,93 (344, K3), igual que la Rev. 8. Sin emitir: extremos de R-ALA y R-AL sin estación de RISA, rozamiento caso II pendiente. |
+| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Reemplazada por la Rev. 9 (no veía el pico bajo la rueda) |
+| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: reemplazada por la Rev. 9 (causa de la diferencia sin determinar: falta el archivo) |
+| Puente | Fatiga de barras | Rev. 9 (9 dic, en pausa, sin revisión independiente) | V19 | `fatiga-barras/rev-9-desde-cero/` | Clase C (7,28e5). K3: riel HEB 0,93. Extremos a escuadra R-ALA/cartelas K4: 1,48 → arreglo R > 50 mm: 0,93 |
 | Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |
 | Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | `uniones-v19/` (tex, figuras y PDF; sin scripts) | Chapa 80 %, deslizamiento 42 % |
 | Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | `uniones-v19/` | ≤ 15 % y ≤ 11 % |
@@ -21,18 +24,29 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | `uniones-v19/` | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
-| Cinta–puente | Unión cinta–puente | Rev. 2 (8 dic) | V19 | `union-cinta-puente/rev-2/` | Estática 79 %, fatiga 0,95 (poste fijo) |
+| Cinta–puente | Unión cinta–puente | Rev. 3 (9 dic, borrador: no se emite hasta cerrar el rozamiento del fijo) | V19 | `union-cinta-puente/rev-3/` | Clase C, sin rozamiento, esfuerzos de los postes de RISA: estática 88 % (filete asiento–poste del fijo), fatiga 0,69 (filete asiento–poste del fijo); chapa vertical ½″ en los 22 |
 | Vía del puente | Vía del puente | Rev. 6 (8 dic) | V19 | `via-puente/rev-6/` | Durmiente cada 350 mm: tosca 71 %, riel 74 % |
-| Testera y traslación | Rueda–riel del puente | Rev. 3 (8 dic) | V19 | `rueda-riel-puente/rev-3/` | **Desgaste 112 % con clase T8: no verifica** |
+| Testera y traslación | Rueda–riel del puente | Rev. 5 (9 dic) | V19 | `rueda-riel-puente/rev-5/` | Desgaste 97 % sin ν en T5 (con ν 145 %, no corresponde; servicio 96 %). Sección de factores. Reemplaza a la Rev. 4 |
+| Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
+| `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
+| `motores-traslacion-puente/rev-1/` | 2026-12-11 | Motores de traslación del puente con V19_V2 | A verificar |
+| `rueda-riel-puente/rev-7/` | 2026-12-14 | Rueda–riel del puente, clase T6 (10 035 h), 20 m/min, riel grado 880, C1 1,03 (tabla .b): desgaste 99,8 % (verifica sin margen; 89 % con Rm > 600) | A verificar |
+| `topes-fin-via-puente/rev-1/` | 2026-12-14 | Tope de fin de vía: F = μΣP 63,2 kN (una testera), M20×110 10.9 + ISO 4775, barra con arista en z = 90; máx. 88 % (barra) | A verificar |
+| `topes-fin-via-puente/rev-2/` | 2026-12-14 | Tope de fin de vía, concepto A (D-TR13): F = 0,25·P_riel 44,2 kN, barra y placa base 1½″, postes 400, M20×120 10.9 + ISO 4775; máx. 88 % (placa base en la línea de bulones) | A verificar: 2.ª revisión independiente sin modos que no verifiquen; I-7, I-8 e I-9 aprobadas (D-TR14); falta la revisión de Fede |
+| `motores-traslacion-puente/rev-2/` | 2026-12-14 | Motores TEM 5,5 kW a 1440 rpm; adherencia rueda por rueda 61 % (ISO μ 0,25), FEM 76 %; par 32–58 % | A verificar |
+| `motores-traslacion-puente/rev-3/` | 2026-12-14 | Potencia y motores del puente: F 16,8 kN (caso I con 0,03·ΣP, interpretación 6 a aprobar), 5,6 kW en llanta, 8,0 kW en el eje (η 0,7) de 22 kW; adherencia 61 % | A verificar: interpretación 6 |
+| `potencia-traslacion-carro/rev-0/` | 2026-12-14 | Potencia del carro: F 7,66 kN, 2,55 kW en llanta; 2 motrices del lado z = +750 (μ 0,10, 40 %), 2 × 2,2 kW, i ≈ 45; giro 5,3 kN por eje en pestañas | A verificar: interpretaciones 1–3 y 6 |
+| `rueda-riel-carro/rev-5/` | 2026-12-14 | Rueda del carro con V19_V2 y T6 (7207 h): Demag GGG70 75 % (carga 57 %), FORVIS 262 BHN 59 %, control con barra 84 %; empuje de pestaña 0,46 kN; caso III 32 kN a la garra | A verificar: I-6 |
+| `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
-| Riel del carro | Rueda–riel del carro | Rev. 2 (1 dic) | Anteriores | Chat «Diseño de testera y traslación» (`rueda-riel-rev2.zip`) | Rueda al 75 %, con margen hasta 62,3 kN por rueda; V19 da 51,3 y 60,3 kN: queda dentro, sin recalcular |
+| Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |
 | Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
 | Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |
 | Contrapeso | Contrapeso: uniones | Rev. 0 (27 nov) | Anteriores | Chat «Contrapeso para redler» | — |
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-Sin memoria: sujeción vertical del riel del carro (grapa), garra antivuelco del puente contra el riel A75, testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
+Sin memoria: sujeción vertical del riel del carro (grapa), topes y paragolpes de fin de vía (puente y carro), garra antivuelco del puente contra el riel A75, testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
 
 Las memorias de `uniones-v19/` compilan (controlado el 9 dic); sus scripts de cálculo no vinieron en el paquete.
 

@@ -1,20 +1,43 @@
 # Artefactos de Nómade
 
-Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Los links también están en `instrucciones-proyecto.md`.
+Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
-| Artefacto | Link | Última modificación |
-|---|---|---|
-| Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | 18 nov 2026 |
-| Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | 17 nov 2026 |
-| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | 7 dic 2026 |
-| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | 7 dic 2026 |
-| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | 7 dic 2026 |
-| Vía del puente: apoyo con el espacio real (compartido) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | 3 dic 2026 |
-| Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | 5 dic 2026 |
-| Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | 18 nov 2026 |
-| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | 9 nov 2026 |
-| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | 8 nov 2026 |
+## Artefacto único del Puente (desde el 14 dic 2026)
+Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, Carro, Puente) y siempre se actualiza el mismo.
+
+| Artefacto | Link | Fuente | Versión publicada |
+|---|---|---|---|
+| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/construir.py` → `puente/salida/solo-cinta-puente.html` | 1797285284-f7e5 (14 dic) |
+
+Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`, `union-central/`, `brida-blt/`, `caminos-carga/`, `uniones-antiaflojamiento/`, cada una con su `index.html`). El recorte automático a pestañas perdía casi todo su contenido, así que se retiró: se vuelven a sumar enteros, actualizados, cuando se cierre lo que falta (Fede, 14 dic 18:21). Los artefactos borrados son: cuaderno de diseño del puente, Unión central del puente, Brida lateral BLT, Caminos de carga en uniones, Uniones abulonadas antiaflojamiento. «Riel HEB 120 · extremos R-ALA y cartelas» y «Riel HEB del carro» siguen publicados hasta que Fede confirme qué se definió (D-53 y S-047 a S-050 abiertos).
+
+## Registro anterior
+| Artefacto | Link | Carpeta | Versión publicada (9 dic) |
+|---|---|---|---|
+| Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
+| Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
+| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 |
+| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (solo index.html; mallas, imágenes y `lib/` quedan en el artefacto) | 1796841595-2467 |
+| Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `cinta-puente/` | Ahora es «Puente recuperador» (mismo link) |
+| Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 |
+| Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | `caminos-carga/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
+| Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | `brida-blt/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
+| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b |
+| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 |
+| Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
+| Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
+| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) |
+| Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | Absorbido por «Puente recuperador» y borrado (14 dic) |
+| Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
+| Riel HEB 120 · extremos R-ALA y cartelas · HOY / PROPUESTA (fatiga Rev. 9) | https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm | `fatiga-extremos-heb/` | 9 dic 2026 (v. 1796842723-27c6; fuente `artefactos/fatiga-extremos-heb/index.html`) |
 
 Fuera de la carpeta:
 - "Mapas de presión bajo placas de pie" es de otra persona y no se puede mover: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
 - "Instructivo — Ecosistema Claude + GitHub + Notion para Ingeniería" está en la carpeta "Común": https://claude.ai/artifact/LGnSZoDa4HWNTDqbXG8bWv
+
+## Herramienta de marca (`_marca/`)
+- `aplicar.py <carpeta> <original> <salida>`: paleta y encabezado de la plantilla, tema claro/oscuro y fórmulas a LaTeX. El amarillo viejo queda solo como color de resaltado dentro de dibujos (`--hl`), donde el texto dice «en amarillo».
+- `cuaderno_puente.py`: lo mismo para el cuaderno, con las fórmulas pasadas a mano.
+- `latex_auto.py`: conversión automática de fórmulas escritas como texto; las que no reconoce van a mano en `MANUAL` de `aplicar.py`.
+- `buscar_formulas.py` y `revisar.py`: listan lo que queda sin LaTeX y lo que se convirtió, para revisar.
+- Control usado antes de publicar: abrir cada página en Chromium, tocar todos los botones y controles, y comprobar cero errores de JavaScript y cero LaTeX sin renderizar.

@@ -1,0 +1,479 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Potencia de traslación del carro del redler}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro sobre la barra □2¼″: fuerzas de RISA V19\_V2, ruedas motrices y motor}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Potencia de traslación del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+(1) Fuerza & $F=|\sum V_X|/\nu+0{,}03\sum P$\\
+(2) Adherencia & $(F/n)/P_{rueda}\le\mu$\\
+(3) Potencia & $P=F\,v/\eta$\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+(1) Fuerza de traslación & 7{,}66 kN & —\\
+(2) Adherencia, 2 motrices & 40\,\% & \cumple\\
+(3) Potencia por motor, $\eta=0{,}7$ & 1{,}82 de 2{,}2 kW & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1 §3.2.5 y §3.3.4 (rige); FEM 2.131 §2-4 y §2-5\\
+Complementarias & ISO 5049-1 §3.1.6.2, §3.1.7 y §5.3; FEM §2-2.3.4 y §2-4.2.1 (control)\\
+Cargas & RISA V19\_V2 (contrapeso 35\,kN): 4 vínculos de rueda M508--M511, / $\nu$\\
+Geometría & Nudos de RISA (trocha 1500, entre ejes 2500; S3); rueda DRS 200\\
+Cálculo & \texttt{cargas\_carro\_v19v2.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S1 (S-C01) rendimiento e inercia del motorreductor del carro; S2 (S-C02) pendiente de la vía del carro; S3 (S-C04) trocha y entre ejes del carro; S-033 estructura del reporte RISA.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Calcular la potencia que pide la traslación del carro del redler, elegir cuántas ruedas son motrices y dar la potencia, el par y la relación del motorreductor, con las fuerzas de RISA V19\_V2 y la resistencia a la traslación de ISO 5049-1.
+
+\textbf{Fuera del alcance:} caja reductora, rodamientos y eje (comerciales); freno; variador; rueda--riel y pestañas (memoria propia); topes del carro.
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & 14 de diciembre de 2026 & Emisión.\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §3.1.6.2 (inercia); §3.1.7 (inclinación, +20\,\%); §3.2.5 b) (traslación, $\mu=0{,}03$, rige); §3.3.4 ($\mu=0{,}25$, rige); §5.3 ($\nu$) & Leída el 14/12\\
+FEM 2.131/2.132 (1997) & T.2-5.1.3 (casos del mecanismo de traslación); §2-2.1.6 (inercia); §2-2.3.4 ($\mu=0{,}20$, control); §2-4.2.1 (roces del mecanismo, control) & Leída el 14/12 (.md Docling)\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item La fuerza de los motores es la suma de los cortes en X de los 4 vínculos de rueda de RISA (M508--M511), dividida por su $\nu$: es la fuerza que el carro le pasa a la vía en la dirección de traslación. Es el mismo criterio que el del puente (D-TR12). — Estado: \textbf{a aprobar}.
+\item El modelo no tiene resistencia a la traslación del carro (el puente sí: BLC 35). Se suma $0{,}03\sum P$ (ISO §3.2.5 b) en cada combinación, sin $\nu$; FEM T.2-5.1.3 pone el roce en los casos I y II del mecanismo. — Estado: \textbf{a aprobar}.
+\item Casos: I y II de RISA (LC 8--53), como en el puente (D-TR12). El II-1 (LC 18--41) trae la excavación anormal; FEM T.2-5.1.3 no la pone entre las cargas del accionamiento. Se deja dentro, del lado seguro; sin ella el caso II da 4{,}65\,kN. El caso III (choques) no es demanda del motor. El bloqueo de una rueda (2-2.3.4, $\mu=0{,}20$) FEM lo pone en el caso II del accionamiento: con él se dimensiona la transmisión (pendiente). Las LC 97--132 (corrida DERECHA-CENTRO\_Roz, casos II con el rozamiento cinta--puente invertido) se controlaron: 7{,}47\,kN, no gobiernan. — Estado: \textbf{a aprobar}.
+\item Adherencia: motores iguales con un variador, cada rueda motriz transmite $F/n$ y manda la menos cargada de la misma combinación (D-TR11). — Estado: criterio aprobado para el puente (D-TR11).
+\item Límite del motor: potencia nominal en servicio continuo, sin el extra de arranque del variador. — Estado: lado seguro.
+\item Giro con 2 motrices de un solo riel: RISA restringe X en las 4 ruedas; con motrices solo en $z=+750$, las fuerzas X que RISA da en las ruedas del otro riel, más su roce, las toman las pestañas de los dos ejes como un par: $H=M/b$. Es una lectura de las fuerzas de RISA con otra condición de borde, no un modelo propio; se confirma con una corrida del modelo del carro solo con X restringido en M508 y M511 (CLAUDE.md la admite). — Estado: \textbf{a aprobar}.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Velocidad de trabajo & 20\,m/min & R-07 (D-43, D-TR9)\\
+Rampa & 10\,s; $a=0{,}0333$\,m/s² & R-08\\
+Rueda & Demag DRS 200, Ø200 & Memoria rueda--riel del carro\\
+Geometría & trocha 1500; entre ejes 2500 & Nudos de RISA\\
+Resistencia a la traslación & $\mu=0{,}03$ (ISO); 0,01 (FEM, control) & ISO §3.2.5 b); FEM 2-4.2.1\\
+Adherencia & $\mu=0{,}25$ (ISO); 0,20 (FEM, control) & ISO §3.3.4; FEM 2-2.3.4 (D-TR11)\\
+Fuerzas & cortes X y axiles de M508--M511 / $\nu$ & RISA V19\_V2, 7 corridas\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Factores en juego}
+% =====================================================================
+\begin{table}[H]\centering\small\caption{Factores de la potencia del carro.}
+\begin{tabular}{@{}p{2.6cm}p{2.3cm}p{5.4cm}p{2.4cm}@{}}\toprule
+Factor & Valor & Origen y función & ¿Entra acá?\\\midrule
+$\nu$ de ISO 5049-1 & I 1,5; II 1,33; III 1,2 & §5.3: seguridad de la estructura; RISA la lleva en las cargas & No: se quita (/ $\nu$)\\
+$\eta$ de la transmisión & a elegir & Pérdidas del motorreductor & Sí: 0,9 y 0,7\\
+$\mu$ de traslación & 0,03 & ISO §3.2.5 b) & Sí (se suma)\\
+$\mu$ rueda--riel & 0,25 (ISO); 0,20 (FEM) & ISO §3.3.4 rige (D-TR11) & Sí\\\bottomrule
+\end{tabular}\end{table}
+
+% =====================================================================
+\section{Fuerza de traslación}
+% =====================================================================
+\subsection{Qué carga trae cada combinación}
+RISA es lineal: dos combinaciones que solo cambian el signo de una carga básica dan, restadas, su efecto. Fuerza X de los 4 vínculos (corrida IZQUIERDA, sin $\nu$). Control: se reconstruye la LC 8 (-3{,}64\,kN contra -3{,}64\,kN del reporte).
+\begin{table}[H]\centering\small\caption{Fuerza X por carga básica de RISA [kN], sin $\nu$.}
+\begin{tabular}{@{}p{5.6cm}p{3.2cm}rp{3.2cm}@{}}\toprule
+Carga básica & Combinaciones & $F_X$ & Comentario\\\midrule
+Pesos (L1, L4) & (LC 16 + LC 17)/3 & 0{,}17 & —\\
+Inercia de arranque X del carro (BLC 15) & (LC 14 − LC 15)/3 & 1{,}62 & $a=0{,}168$\,m/s²\\
+Excavación lateral X normal (BLC 7) & (LC 10 − LC 9)/3 & 2{,}22 & ISO §3.1.4\\
+Excavación normal y avance Z (BLC 6 + 8) & (LC 12 − LC 16)/1,5 & 0{,}03 & —\\
+Esviaje del carro (BLC 21) & (LC 42 − LC 44)/2,66 & 0{,}01 & Transversal\\
+Inercia Z, puente y carro (L7) & (LC 16 − LC 17)/3 & 0{,}00 & Transversal\\\bottomrule
+\end{tabular}\end{table}
+La inercia de RISA usa $a=0{,}168$\,m/s²; la rampa real (R-08) da 0{,}0333\,m/s², 5{,}0 veces menos: queda del lado seguro.
+
+\subsection{Fuerza por caso}
+\[ F=\frac{\left|\sum V_X\right|}{\nu}+0{,}03\,\frac{\sum P}{\nu} \]
+\begin{table}[H]\centering\small\caption{Fuerza de traslación del carro por caso [kN], sin $\nu$ (interpretaciones 1 a 3).}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Caso & Corrida y combinación & $|\sum V_X|$ & $\sum P$ & $0{,}03\sum P$ & $F$\\\midrule
+I & IZQUIERDA / 35, LC 8 & 2{,}43 & 100{,}4 & 3{,}01 & 5{,}44\\
+II & RUEDA IZQ - CENTRO DERECHO / 35, LC 18 & 4{,}51 & 105{,}0 & 3{,}15 & 7{,}66\\
+III & RUEDA IZQ - CENTRO DERECHO / 35, LC 62 & 12{,}17 & 99{,}6 & 2{,}99 & 15{,}16\\
+Servicio (94--96) & RUEDA IZQ - CENTRO DERECHO / 35, LC 94 & 0{,}04 & 105{,}4 & 3{,}16 & 3{,}20\\
+\bottomrule\end{tabular}\end{table}
+Fuerza de diseño: $F=\max(F_I,F_{II})=\resultado{7{,}66\,\text{kN}}$ (RUEDA IZQ - CENTRO DERECHO / 35, LC 18). Sin la excavación anormal (control FEM): 4{,}65\,kN. Orden de magnitud: la carga vertical total sobre las ruedas en servicio es $\sum P=105{,}4$\,kN (carro, redler, contrapeso y material); con el roce de FEM para ruedas con rodamientos (0,01; si las ruedas los tienen) moverla pide 1{,}05\,kN; el resto es excavación lateral, inercia y el 0,03 de ISO.
+
+\subsection{Lo que RISA no tiene}
+\begin{description}
+\item[Masas rotantes.] $F_J=n\,J\,a\,i^2/r^2$: por cada 0,01\,kg·m² de rotor, 0{,}136\,kN con 2 motores y $i\approx45$. Se cierra con la hoja del motor elegido.
+\item[Inclinación.] ISO §3.1.7: por cada 1\,‰ de pendiente, $105{,}0\cdot0{,}001\cdot1{,}2=0{,}126$\,kN. La vía del carro sigue la flecha del puente; falta fijar la pendiente admisible (S2).
+\item[Viento.] Bajo la carpa: no hay.
+\end{description}
+
+% =====================================================================
+\section{Ruedas motrices y adherencia}
+% =====================================================================
+Motores iguales con un variador: cada rueda motriz transmite $F/n$; manda la menos cargada de la misma combinación (D-TR11). Se prueban cuatro arreglos:
+\begin{table}[H]\centering\small\caption{Adherencia necesaria por arreglo de ruedas motrices (casos I y II, sin $\nu$).}
+\begin{tabular}{@{}p{2.6cm}p{2.3cm}rp{2.3cm}p{3.6cm}l@{}}\toprule
+Motrices & Vínculos & $\mu_{nec}$ & Rueda que manda & Corrida y LC & ISO 0,25\\\midrule
+4 ruedas & M508, M509, M510, M511 & 1{,}628 & M509 (1{,}1 kN) & IZQUIERDA / 35, LC 23 & \nocumple\\
+2 del lado z = +750 & M508, M511 & 0{,}101 & M511 (37{,}5 kN) & RUEDA IZQ - CENTRO DERECHO / 35, LC 24 & \cumple\\
+2 del lado z = −750 & M509, M510 & 3{,}256 & M509 (1{,}1 kN) & IZQUIERDA / 35, LC 23 & \nocumple\\
+2 en diagonal & M508, M510 & 1{,}615 & M510 (2{,}3 kN) & DERECHA / 35, LC 19 & \nocumple\\
+\bottomrule\end{tabular}\end{table}
+Con 4 motrices no alcanza: cuando el redler excava, el carro se apoya sobre el lado z = +750 y las ruedas del otro lado quedan casi descargadas. Las dos ruedas del lado cargado sí alcanzan:
+\[ \mu_{nec}=\frac{F/2}{P_{rueda}}=\frac{3{,}78}{37{,}5}=0{,}101\ \le\ 0{,}25\quad(\resultado{40\,\%})\quad\cumple \]
+Control FEM 2-2.3.4 ($\mu=0{,}20$): 50\,\%. Unidades: kN/kN = 1.
+
+Traccionar un solo riel genera un par de giro que toman las pestañas de los dos ejes (interpretación 6). RISA restringe X en las 4 ruedas; las fuerzas X que da en las ruedas del riel $z=-750$ (M509 y M510), más su roce, son las que ese riel ya no puede tomar. Máximo: IZQUIERDA / 35, LC 44, $\sum V_X=-8{,}24$\,kN y roce 0{,}61\,kN:
+\[ H=\frac{M}{b}=\frac{(8{,}24+0{,}61)\cdot1{,}5}{2{,}5}=\resultado{5{,}31\,\text{kN por eje}} \]
+Unidades: kN·m/m = kN. Incluye el par del esviaje y de la inercia que RISA reparte con fuerzas X opuestas en los dos rieles. Solo por la tracción, con toda la resistencia en el riel no motriz, sería $F\,t/b=4{,}60$\,kN. Esta fuerza lateral entra en la verificación de pestañas de la rueda--riel del carro y se confirma con la corrida del carro solo con X restringido en las ruedas motrices.
+
+% =====================================================================
+\section{Potencia, par y motor}
+% =====================================================================
+\begin{gather*}
+P_{llanta}=F\,v=7{,}66\,\text{kN}\cdot0{,}333\,\text{m/s}=\resultado{2{,}55\,\text{kW}}\\
+P_{motor}=\frac{P_{llanta}}{n\,\eta}=1{,}42\,\text{kW}\ (\eta=0{,}9)\qquad1{,}82\,\text{kW}\ (\eta=0{,}7)\\
+M_{rueda}=\frac{F}{n}\,r=\frac{7\,659}{2}\cdot0{,}100=383\,\text{N·m}\qquad n_{rueda}=\frac{v}{\pi D}=31{,}8\,\text{rpm}
+\end{gather*}
+Unidades: kN·m/s = kW; N·m. Motor recomendado: 2{,}2\,kW (tamaño IEC siguiente a 1{,}82\,kW); verifica con cualquier motorreductor de rendimiento mayor que 0{,}58. Con un motor de 4 polos (1440\,rpm a 50\,Hz) la relación es $i\approx45$; el variador ajusta la velocidad. Si se usa el cabezal FORVIS, el par se recalcula con su diámetro.
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+(1) Fuerza de traslación & 7{,}66 kN & —\\
+(2) Adh., 4 motrices & $\mu=1{,}63$ & \nocumple\\
+(2) Adherencia, 2 motrices & 40\,\% (50\,\%) & \cumple\\
+(3) Potencia en llanta & 2{,}55 kW & —\\
+(3) Motor, $\eta=0{,}7$ & 1{,}82 de 2{,}2 kW & \cumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Depende de las interpretaciones 1, 2, 3 y 6 (a aprobar). Dos ruedas motrices, las del lado más cargado (z = +750 en RISA), con dos motorreductores iguales de 2{,}2\,kW en un variador. La traslación pide 7{,}66\,kN y 2{,}55\,kW en las llantas; con $\eta=0{,}7$, 1{,}82\,kW por motor. La adherencia pide $\mu=0{,}101$ contra 0,25 de ISO (40\,\%). Con las 4 ruedas motrices no alcanza: en el caso I la rueda del lado opuesto queda con 2{,}7\,kN y pediría $\mu=0{,}47$. Par en cada rueda motriz 383\,N·m a 31{,}8\,rpm (relación $\approx45$ con un motor de 4 polos).
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 (S-C01) & Rendimiento e inercia del motorreductor del carro & a elegir; verifica con η ≥ 0{,}58 & Motor no elegido & Potencia y arranque & a definir\\
+S2 (S-C02) & Pendiente de la vía del carro & sin fijar; 0{,}126 kN por cada 1 ‰ & Falta el requisito & Fuerza de traslación & a definir\\
+S3 (S-C04) & Trocha y entre ejes del carro & 1500 y 2500 mm & Nudos de RISA; sin STEP del carro (10.04) cotejado & Giro y reparto & a verificar\\
+S-033 & Estructura del reporte RISA & leída por formato; eje local y = X verificado con la BLC 15 & supuestos.csv & Lectura de las fuerzas & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados & RISA V19\_V2 y requisitos R-07, R-08\\
+Cláusulas & ISO y FEM leídas en la sesión\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho (roce de rodadura y reconstrucción de la LC 8)\\
+Revisión independiente & Pendiente\\
+Supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Aprobación de las interpretaciones 1 a 3 y del arreglo de ruedas motrices.
+\item Hoja del motorreductor elegido: rendimiento e inercia del rotor (S1).
+\item Pendiente admisible de la vía del carro (S2).
+\item Fuerza lateral de giro (5{,}31\,kN por eje) en la verificación de pestañas (rueda--riel del carro).
+\item Si se elige el cabezal FORVIS: diámetro de su rueda para el par y la relación.
+\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3 caso II, 2-2.3.4).
+\item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (interpretación 6).
+\item Revisión independiente y revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{cargas\_carro\_v19v2.py}: esfuerzos de los 4 vínculos de rueda en las 7 corridas V19\_V2.
+\item \texttt{calc.py}: cálculo y memoria, con autocontrol (\texttt{assert}).
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}

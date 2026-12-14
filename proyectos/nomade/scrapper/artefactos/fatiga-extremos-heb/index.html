@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riel HEB 120 · extremos de R-ALA y cartelas · HOY / PROPUESTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ficha técnica de taller: neutros acero, verde de marca (franjas) como acento de estructura,
+     naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+/* visor */
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* tablas y fichas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card .nums{display:flex;flex-wrap:wrap;gap:6px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.card .pc{font-size:13px;color:var(--muted)}
+.card .pc b{color:var(--ink)}
+.card button{align-self:flex-start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.eq{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* ---- agregados de la plantilla (24/11/2026) ---- */
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+
+.logo{height:46px;width:auto}
+.hdtop{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.warnbox{border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel));border-radius:6px;padding:8px 12px;font-size:13px}
+.warnbox b{color:var(--warn)}
+.themebtn{font-size:12px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hdtop"><h1>Riel HEB 120: extremos libres de R-ALA y cartelas</h1><svg class="logo" role="img" aria-label="Laurus" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 425.2 290.6" style="enable-background:new 0 0 425.2 290.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0A6836;}
+	.st1{fill:#509642;}
+	.st2{fill:#80C342;}
+	.st3{fill:none;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<g>
+							<g>
+								<g>
+									<path class="st0" d="M72.6,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.3-0.1v14.2c0.2,0,0.4,0,0.6,0
+										c7.5,0.3,13.6,6.5,13.6,14.1l0,0H85l0,0C85,132,80.1,123.4,72.6,118.3z"/>
+									<path class="st1" d="M92.1,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1C63,85.3,59.9,85,56.7,85v14.2
+										c1.8,0,3.5,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8l0,0h14.2l0,0
+										c0-12-3.7-23.1-10.1-32.2C100.2,105,96.4,100.9,92.1,97.5z"/>
+									<path class="st2" d="M125.2,91.3c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9c-3.9-2.6-8.1-4.9-12.4-6.9
+										c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7v14.2c5,0,10,0.5,14.7,1.5c4.7,1,9.3,2.5,13.6,4.4
+										c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10.1,13.8c0.2,0.3,0.3,0.6,0.5,0.9
+										c1.9-5.4,4.3-10.6,7.1-15.5C125.9,92.3,125.6,91.8,125.2,91.3z"/>
+								</g>
+								<g>
+									<path class="st2" d="M290,106.4c-2.4-5.3-5.4-10.4-8.9-15.1c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9
+										c-3.9-2.6-8.1-4.9-12.4-6.9c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7s-14.5,0.9-21.2,2.7
+										c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9c-3.7,3.5-7,7.3-10,11.4
+										c-3.4,4.7-6.4,9.7-8.9,15.1c-4.9,10.8-7.7,22.7-7.7,35.3l0,0h14.2l0,0c0-12.5,3.2-24.2,8.9-34.3c2.8-5,6.2-9.7,10.1-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5s10,0.5,14.7,1.5
+										c4.7,1,9.3,2.5,13.6,4.4c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10,13.8
+										c5.6,10.2,8.9,21.9,8.9,34.3h14.2C297.6,129.1,294.9,117.2,290,106.4z"/>
+									<path class="st0" d="M228.5,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.4-0.1c-0.8,0-1.6,0-2.4,0.1
+										c-5,0.4-9.6,2.1-13.6,4.8c-7.5,5.1-12.4,13.7-12.4,23.5l0,0h14.2l0,0c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0
+										s0.4,0,0.6,0c7.6,0.3,13.6,6.5,13.6,14.1h14.2C240.9,132,236,123.4,228.5,118.3z"/>
+									<path class="st1" d="M248,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1c-3.1-0.5-6.2-0.8-9.4-0.8
+										s-6.4,0.3-9.4,0.8c-4.8,0.8-9.3,2.2-13.6,4.1c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12
+										c-6.3,9.2-10.1,20.2-10.1,32.2l0,0h14.2l0,0c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1
+										c1.7-0.2,3.5-0.3,5.3-0.3s3.6,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8
+										h14.2c0-12-3.7-23.1-10.1-32.2C256.1,105,252.3,100.9,248,97.5z"/>
+								</g>
+								<g>
+									<path class="st2" d="M347.2,59.4c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9
+										c-3.7,3.5-7,7.3-10,11.4c-0.4,0.5-0.7,1-1,1.4c2.8,4.9,5.2,10.1,7.1,15.4c0.1-0.3,0.3-0.6,0.5-0.8c2.8-5,6.2-9.7,10-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5V56.7
+										C361.2,56.7,354,57.6,347.2,59.4z"/>
+									<path class="st1" d="M345.5,89.9c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12c-6.3,9.2-10.1,20.2-10.1,32.2H326
+										c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1c1.7-0.2,3.5-0.3,5.3-0.3V85
+										c-3.2,0-6.4,0.3-9.4,0.8C354.3,86.6,349.8,88,345.5,89.9z"/>
+									<path class="st0" d="M352.6,118.3c-7.5,5.1-12.4,13.7-12.4,23.5h14.2c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0v-14.2
+										c-0.8,0-1.6,0-2.4,0.1C361.1,113.9,356.5,115.6,352.6,118.3z"/>
+								</g>
+							</g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path d="M70.9,219.7h20.6v14.2H56.7v-77.9h14.2L70.9,219.7L70.9,219.7z"/>
+											<path d="M345.1,235.1c-13.6,0-21.8-10-21.8-22c0-0.5,0,1.1,0-2.7h14.2c0,0,0,4.1,0,4.5c0,3.7,4,6.6,7.6,6.6
+												c6.7,0,8.5-2.9,8.5-8.7c0-12.5-30.4-17.9-30.4-37.5c0-11.2,9.8-20.4,21.8-20.4c15.3,0,23.4,9.2,23.4,20.4
+												c0,0.3,0,2.7,0,4.5h-14.2c0,0,0-4.2,0-4.4c0-5.3-3.3-7.6-8.5-7.6c-5.1,0-7.5,3.2-7.5,8.5c0,11,30.1,18.1,30.1,36.8
+												C368.5,225.1,361.2,235.1,345.1,235.1z"/>
+										</g>
+									</g>
+									<g>
+										<path d="M184.2,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											s21.3-8.6,21.3-23.9v-55.4H184.2z"/>
+									</g>
+									<g>
+										<path d="M297.6,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											c11.6,0,21.3-8.6,21.3-23.9v-55.4H297.6z"/>
+									</g>
+									<path d="M120.5,154.8c-11.6,0-21.3,8.6-21.3,23.9v55.2h14.2v-21.3h14.2v21.3h14.2v-55.2
+										C141.7,163.3,132.1,154.8,120.5,154.8z M113.4,198.4v-23c0-3.9,3.2-7.1,7.1-7.1c3.9,0,7.1,3.2,7.1,7.1v23L113.4,198.4
+										L113.4,198.4z"/>
+									<path d="M259.2,233.9h-15.4l-11.2-21.3c-0.8,0-5.9,0-5.9,0v21.3h-14.2v-77.9h21.3c13.4,0,21.3,9.6,21.3,26.8
+										c0,9.8-0.2,18.8-9.9,25.3L259.2,233.9z M241.5,184.2c0-14.2-6-14.2-11.1-14.2c-0.8,0-3.6,0-3.6,0v28.4h3.6
+										C235.5,198.5,241.5,198.4,241.5,184.2z"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<rect class="st3" width="425.2" height="290.6"/>
+</g>
+</svg>
+</div>
+  <div class="sub">Puente recuperador · fatiga ISO 5049-1 (rige) y CIRSOC 301 Ap. 3 (control) · Rev. 9 · 9 dic 2026
+  <button class="themebtn" id="tema">Tema claro / oscuro</button></div>
+</header>
+
+<div class="warnbox"><b>CONTIENE SUPUESTOS A VERIFICAR</b>: S-025 curvas digitalizadas; S-047 HEB 120 de catálogo; S-048 corrimiento STEP–RISA; S-050 categoría CIRSOC por analogía. Pendiente de revisión independiente y de aprobación del responsable.</div>
+
+<div class="decision">
+  <div class="dcell"><b>Recomendado</b><span>Redondear las esquinas del extremo libre y amolar los cordones: cartela R = 60 mm, R-ALA dos arcos R = 100 mm (punta ojival).</span></div>
+  <div class="dcell" style="border-left-color:var(--bad)"><b>Hoy</b><span>Extremos a escuadra: caso 442, K4. 13 barras del riel no verifican, máximo 148 %.</span></div>
+  <div class="dcell" style="border-left-color:var(--warn)"><b>Alternativa</b><span>Chaflán recto a 60° (caso 341): ISO verifica, pero el control CIRSOC da 101 %.</span></div>
+</div>
+
+<h2>Esquema 3D</h2>
+<div class="viewer">
+  <div class="row"><span class="lbl">Mostrar</span>
+    <button data-m="ambos" class="on">HOY y PROPUESTA</button><button data-m="hoy">HOY</button><button data-m="prop">PROPUESTA</button></div>
+  <div class="row"><span class="lbl">Vista</span>
+    <button data-v="iso">Isométrica</button><button data-v="lat">Lateral (desde la R-ALA)</button><button data-v="inf">Desde abajo</button></div>
+  <div id="v"></div>
+  <div id="info">Nudo del riel en \(|x_{RISA}| = 2113\) mm (barra M431). Geometría del STEP del 7 dic; el radio de la propuesta es el que se corta en taller. En naranja, las piezas recortadas.</div>
+  <div class="legend">
+    <span><i class="sw" style="background:#9aa3ab"></i>HEB 120 y macizo</span>
+    <span><i class="sw" style="background:#7fa3c7"></i>R-ALA y cartelas (hoy)</span>
+    <span><i class="sw" style="background:#d85a30"></i>propuesta recortada</span>
+    <span><i class="sw" style="background:#b0372b"></i>extremo a escuadra (K4)</span>
+    <span><i class="sw" style="background:#c9ccc8"></i>diagonal 50×50</span>
+  </div>
+</div>
+
+<h2>Peor punto: barra M431, estación 4</h2>
+<div class="tbl"><table>
+<tr><th>Dato</th><th>Valor</th><th>Fuente</th></tr>
+<tr><td>Tensión máxima del ciclo</td><td class="n">−102,1 MPa</td><td>RISA V19, LC 10 / 1,5, carro en RUEDA IZQ – CENTRO DERECHO</td></tr>
+<tr><td>Otro extremo del ciclo</td><td class="n">−22,9 MPa</td><td>RISA V19, LC 11 / 1,5, carro en IZQUIERDA</td></tr>
+<tr><td>Ciclos en 5 años</td><td class="n">7,28 × 10⁵ (clase C)</td><td>ISO 5049-1 §7.2.1</td></tr>
+</table></div>
+<div class="grid2" style="margin-top:12px">
+<div class="eqb"><div class="lbl">Hoy · ISO 5049-1 tabla 18 n.º 442 (K4), tabla 21</div>
+\[\kappa=\frac{\sigma_{min}}{\sigma_{max}}=\frac{-22{,}9}{-102{,}1}=0{,}224\qquad \sigma_D=69{,}1\ \text{MPa}\]
+\[U=\frac{|\sigma_{max}|}{\sigma_D}=\frac{102{,}1}{69{,}1}=\boxed{1{,}48}\]
+<span class="pill p-bad">No verifica</span></div>
+<div class="eqb"><div class="lbl">Propuesta · tabla 18 n.º 342 (K3), tabla 21</div>
+\[\sigma_D(\kappa=0{,}224)=109{,}2\ \text{MPa}\]
+\[U=\frac{102{,}1}{109{,}2}=\boxed{0{,}93}\]
+<span class="pill p-ok">Verifica</span></div>
+<div class="eqb"><div class="lbl">Control CIRSOC 301 Ap. 3, ec. 3.1 · hoy (7.1, E′)</div>
+\[F_{SR}=\left(\frac{327\cdot3{,}9\times10^{8}}{7{,}28\times10^{5}}\right)^{0{,}333}=55{,}7\ \text{MPa}\]
+\[\frac{\Delta\sigma}{F_{SR}}=\frac{79{,}2}{55{,}7}=\boxed{1{,}42}\]
+<span class="pill p-bad">No verifica</span></div>
+<div class="eqb"><div class="lbl">Control CIRSOC · propuesta (7.2, R &gt; 50 mm, D)</div>
+\[F_{SR}=\left(\frac{327\cdot22\times10^{8}}{7{,}28\times10^{5}}\right)^{0{,}333}=99{,}1\ \text{MPa}\]
+\[\frac{79{,}2}{99{,}1}=\boxed{0{,}80}\]
+<span class="pill p-ok">Verifica</span></div>
+</div>
+
+<h2>Cómo se hace en taller</h2>
+<div class="box"><ul>
+<li>Marcar con plantilla el radio en cada extremo libre: R = 60 mm en la cartela (esquina contra el ala inferior) y dos arcos R = 100 mm en la R-ALA, cada uno tangente a su cordón.</li>
+<li>Cortar y amolar el borde. Amolar el final de cada cordón para que no quede muesca; los últimos 60 mm de cordón (10 × espesor) con calidad especial.</li>
+<li>Inspección visual. No cambia piezas ni armado. El recorte de la cartela queda a más de 150 mm del tubo de la diagonal; su efecto en el nudo lo confirma el hilo de nudos.</li>
+</ul></div>
+
+<details class="hist"><summary>Alternativas descartadas</summary>
+<p class="small">Chaflán recto a 60° (ISO caso 341): verifica por ISO (93 %) pero el control CIRSOC queda en categoría E con 101 %. Un radio único en las dos esquinas de la R-ALA no entra: la chapa mide 94 mm y el radio tendría que ser mayor que 50 mm.</p>
+</details>
+
+<p class="small">Fuentes: memoria "Fatiga de barras del puente" Rev. 9 (repo, <span class="mono">proyectos/nomade/scrapper/memorias/fatiga-barras/rev-9-desde-cero/</span>); ISO 5049-1:1994 §7 y tablas 18 y 21; CIRSOC 301-2018 Ap. 3, tabla 3.1. Pendientes: aprobación del arreglo por el responsable y revisión independiente.</p>
+</div>
+
+<script>
+(function(){
+const root=document.documentElement;
+document.getElementById('tema').onclick=()=>{const d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);root.setAttribute('data-theme',d?'light':'dark');setBg();};
+const el=document.getElementById('v');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,1,1,20000);
+function setBg(){S.background=new THREE.Color(getComputedStyle(root).getPropertyValue('--canvas').trim()||'#e9ebe7');}
+setBg();
+S.add(new THREE.HemisphereLight(0xffffff,0x888888,0.85));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(500,900,700);S.add(dl);
+const M=(c)=>new THREE.MeshStandardMaterial({color:c,metalness:0.15,roughness:0.75,side:THREE.DoubleSide});
+const mSteel=M(0x9aa3ab),mPlate=M(0x7fa3c7),mNew=M(0xd85a30),mTube=M(0xc9ccc8),mBad=new THREE.MeshBasicMaterial({color:0xb0372b});
+// Ejes: x a lo largo del riel (mm desde el eje del nudo), y vertical desde la cara inferior del HEB, z transversal (R-ALA en z = +60).
+function box(g,x0,x1,y0,y1,z0,z1,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(b);}
+function plate(g,pts,z0,t,m){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));const ge=new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false,curveSegments:24});const me=new THREE.Mesh(ge,m);me.position.z=z0;g.add(me);return me;}
+function arc(cx,cy,r,a0,a1,n){const o=[];for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;o.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}return o;}
+function ralaHoy(){return [[-250,13],[250,13],[250,107],[-250,107]];}
+function ralaProp(){ // dos arcos R=100 tangentes a cada cordón, punta en el eje de la chapa (y=60)
+  const xs=250-84.8,o=[];
+  o.push(...arc(-xs,113,100,270,212,16)); // izquierda, de abajo (y=13) hacia la punta
+  o.push(...arc(-xs,7,100,148,90,16));    // de la punta al borde superior (y=107)
+  o.push(...arc(xs,7,100,90,32,16));
+  o.push(...arc(xs,113,100,-32,-90,16));
+  return o;}
+function gusHoy(s){return [[-211.3,0],[-211.3,-72],[-142.4,-144.5],[-25,-144.5],[-25,-10],[-35,0]].map(p=>[s*p[0],p[1]]);}
+function gusProp(s){const o=[[-35,0],[-151.3,0]];o.push(...arc(-151.3,-60,60,90,180,16));o.push([-211.3,-72],[-142.4,-144.5],[-25,-144.5],[-25,-10]);return o.map(p=>[s*p[0],p[1]]);}
+function modelo(prop){
+  const g=new THREE.Group();
+  box(g,-600,600,0,11,-60,60,mSteel);box(g,-600,600,109,120,-60,60,mSteel);box(g,-600,600,11,109,-3.25,3.25,mSteel);box(g,-600,600,120,177,-28.6,28.6,mSteel);
+  plate(g,prop?ralaProp():ralaHoy(),60,6,prop?mNew:mPlate);
+  for(const s of [-1,1]){const p=plate(g,prop?gusProp(s):gusHoy(s),-3,6,prop?mNew:mPlate);}
+  box(g,-25,25,-260,0,-25,25,mTube);
+  if(!prop){for(const x of [-250,250])for(const y of [13,107]){const b=new THREE.Mesh(new THREE.SphereGeometry(5,12,8),mBad);b.position.set(x,y,63);g.add(b);}
+    for(const x of [-211.3,211.3]){const b=new THREE.Mesh(new THREE.SphereGeometry(5,12,8),mBad);b.position.set(x,0,0);g.add(b);}}
+  return g;}
+const gH=modelo(false),gP=modelo(true);gH.position.y=330;gP.position.y=-330;S.add(gH,gP);
+// rótulos
+const L=[];function lb(txt,obj,v,cl){const d=document.createElement('div');d.className='lb'+(cl?' s':'');d.textContent=txt;el.appendChild(d);L.push({d,obj,v:new THREE.Vector3(...v)});}
+lb('HOY',gH,[-560,200,0]);lb('PROPUESTA',gP,[-560,200,0]);
+lb('R-ALA a escuadra',gH,[250,60,66],1);lb('cartela a escuadra',gH,[-211,-40,0],1);
+lb('R-ALA: arcos R = 100',gP,[230,60,66],1);lb('cartela: R = 60',gP,[-180,-30,0],1);
+// cámara orbital propia
+let th=0.55,ph=0.3,rad=2300;const tgt=new THREE.Vector3(0,-40,0);
+function setCam(){cam.position.set(tgt.x+rad*Math.cos(ph)*Math.sin(th),tgt.y+rad*Math.sin(ph),tgt.z+rad*Math.cos(ph)*Math.cos(th));cam.lookAt(tgt);}
+let drag=null;el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*0.008;ph=Math.max(-1.45,Math.min(1.45,ph+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];});
+el.addEventListener('pointerup',()=>drag=null);
+el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.max(400,Math.min(8000,rad*(1+Math.sign(e.deltaY)*0.1)));},{passive:false});
+const vistas={iso:[0.55,0.3,2300],lat:[0,0.0,2100],inf:[0.5,-0.9,2300]};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{[th,ph,rad]=vistas[b.dataset.v];});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));const m=b.dataset.m;gH.visible=m!=='prop';gP.visible=m!=='hoy';gH.position.y=m==='ambos'?330:0;gP.position.y=m==='ambos'?-330:0;});
+function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();
+const v=new THREE.Vector3();
+(function loop(){setCam();R.render(S,cam);const w=el.clientWidth,h=el.clientHeight;
+  for(const l of L){if(!l.obj.visible){l.d.style.display='none';continue;}v.copy(l.v).add(l.obj.position).project(cam);
+    l.d.style.display=v.z<1?'block':'none';l.d.style.left=((v.x+1)/2*w-l.d.offsetWidth/2)+'px';l.d.style.top=((1-v.y)/2*h-10)+'px';}
+  requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>
