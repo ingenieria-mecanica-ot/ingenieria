@@ -1,0 +1,496 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Potencia de traslación del carro del redler}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · ruedas motrices, frenos y motor}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Potencia de traslación del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Adherencia de las ruedas motrices en la traslación & 0{,}27 & \cumple\\
+Adherencia de las ruedas frenadas al excavar & 0{,}24 & \cumple\\
+\textbf{Potencia de cada motor} & 0{,}74 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & RISA-3D V19\_V2 (contrapeso 35\,kN), dividido por $\nu$\\
+Norma & ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)\\
+Cálculo & \texttt{memorias/potencia-traslacion-carro/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C01 (rendimiento e inercia del motorreductor), S-C02 (pendiente de la vía del carro), S-C04 (trocha y entre ejes).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Se calcula la fuerza y la potencia que pide la traslación del carro del redler, se elige qué ruedas son motrices y se verifica la adherencia de esas ruedas al trasladar y al frenar.
+
+El carro está quieto mientras el redler excava (decisión interna D-TR17). Por eso la excavación no entra en la potencia: la toman los frenos.
+
+\textbf{Fuera del alcance:} caja reductora, rodamientos y eje (comerciales); variador; rueda--riel y pestañas (memoria propia); topes del carro.
+
+\begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 14 dic 2026 & Emisión.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Normas y documentos de referencia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Norma o documento & Uso & Estado\\\midrule
+ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia rueda--riel $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
+FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$ & Control\\
+RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Interpretaciones de la norma (a aprobar):}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{I-T1}: la fuerza de traslación es la suma de los cortes en X de los 4 vínculos de rueda de RISA, dividida por $\nu$ (mismo criterio que el puente, decisión interna D-TR12).
+\item \textbf{I-T2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
+\item \textbf{I-T3}: traslación = combinaciones de RISA con la inercia de arranque del carro (BLC~15): I-2 (LC~14--15) y II-2 (LC~42--45). Excavación con el carro quieto = I-1 (LC~8--13) y II-1 (LC~18--41), sin resistencia a la traslación.
+\item \textbf{I-T4}: motores iguales con un variador y frenos iguales: cada rueda motriz o frenada toma $F/n$; manda la menos cargada de la misma combinación. El $\mu$ de ISO §3.3.4 se usa como límite de adherencia en servicio (decisión interna D-TR11).
+\item \textbf{I-T5}: con las motrices y los frenos en un solo riel, las fuerzas en X que RISA pone en el otro riel las toman las pestañas de los dos ejes como un par.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[scale=1.6]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};\end{tikzpicture}\end{center}
+{\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; supuesto S-C04). Rellenas: ruedas motrices con freno (lado $z=+750$).}
+
+\medskip\noindent
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Carro y rueda}
+$v$ & 20 & m/min\\
+$D$ & 200 & mm\\
+$t$ (trocha) & 1\,500 & mm\\
+$b$ (entre ejes) & 2\,500 & mm\\
+$n$ (motrices) & 2 & --\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Coeficientes}
+$\mu_t$ & 0,03 & --\\
+$\mu$ (ISO) & 0,25 & --\\
+$\mu$ (FEM, control) & 0,20 & --\\
+$\eta$ & 0{,}7 & --\\
+$n_m$ & 1\,440 & rpm\\
+\end{tabular}\end{minipage}
+
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$v$ & Velocidad de traslación del carro & m/min & Requisito R-07 (D-43, D-TR9)\\
+$D$, $r$ & Diámetro y radio de la rueda & mm, m & Fabricante: Demag DRS 200\\
+$t$, $b$ & Trocha (entre rieles) y distancia entre ejes de rueda & mm & Modelo estructural; supuesto S-C04\\
+$\nu$ & Factor de amplificación del caso de carga (I: 1,5; II: 1,33) & -- & ISO 5049-1 §5.3\\
+$V_X$ & Corte en X (dirección de traslación) de un vínculo de rueda; el modelo lo da $\times\nu$ y aquí se divide por $\nu$ & kN & Modelo estructural\\
+$P$, $P_m$ & Carga vertical de una rueda; de la rueda que manda & kN & Modelo estructural, dividida por $\nu$\\
+$\mu_t$ & Coeficiente de resistencia a la traslación & -- & ISO 5049-1 §3.2.5 b)\\
+$\mu$ & Coeficiente de adherencia rueda--riel & -- & ISO 5049-1 §3.3.4 (D-TR11)\\
+$F$ & Fuerza de traslación del carro, sin $\nu$ & kN & Paso 5.2\\
+$F_E$ & Fuerza en X durante la excavación, carro quieto, sin $\nu$ & kN & Paso 5.3\\
+$n$ & Cantidad de ruedas motrices (con freno) & -- & Sección 6\\
+$\eta$ & Rendimiento mínimo admitido del motorreductor & -- & Supuesto S-C01\\
+$H$ & Fuerza lateral sobre las pestañas por el par de giro & kN & Interpretación I-T5\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
+
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
+Adherencia, traslación & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~45} & $\mu$ 0{,}067 & 0{,}25 & 0{,}27 & \okbox\\
+Adherencia, frenado al excavar & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~24} & $\mu$ 0{,}059 & 0{,}25 & 0{,}24 & \okbox\\
+\textbf{Potencia de cada motor} & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~42} & 1{,}11\,kW & 1{,}5\,kW & 0{,}74 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad. En negrita, la que gobierna. Fuerzas de RISA divididas por $\nu$: la adherencia y la potencia son condiciones de servicio, no de resistencia.}
+
+\subsection*{Resultado}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Dos ruedas motrices con freno, las del lado $z=+750$, con dos motorreductores iguales de 1{,}5\,kW en un variador.
+\item Par en cada rueda motriz: 233\,N·m a 31{,}8\,rpm; relación $i\approx45$ con un motor de 4 polos.
+\item Par de freno mínimo en cada rueda frenada: 232\,N·m.
+\item Fuerza lateral sobre las pestañas por el giro: 5{,}31\,kN por eje, estimada con las fuerzas del modelo (interpretación I-T5); se confirma con la corrida del carro solo y va a la memoria rueda--riel del carro.
+\end{itemize}
+
+\section{Demanda}
+\subsection{Combinaciones de RISA que se usan}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}p{2.4cm} p{3.3cm} X p{2.1cm}@{}}\toprule
+Situación & Combinaciones & Cargas básicas & Uso\\\midrule
+Traslación, caso I & I-2 (LC 14--15) & Pesos L1 + L4 e inercia de arranque del carro (BLC 15, $\pm$) & Potencia y adherencia\\
+Traslación, caso II & II-2 (LC 42--45) & Pesos L1 + L5, inercia del carro (BLC 15) y esviaje (BLC 21) & Potencia y adherencia\\
+Excavación, caso I & I-1 (LC 8--13) & Pesos, excavación (BLC 6--8) e inercia Z & Frenos\\
+Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120) & Pesos, excavación anormal (BLC 9--14), traslación del puente & Frenos\\
+Control & II-2 con rozamiento cinta--puente (LC 121--124, corrida \_Roz) & Igual que II-2 más BLC 41 & Control\\\bottomrule
+\end{tabularx}\end{center}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_V2. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (FEM T.2-5.1.3).}
+
+\subsection{Fuerza de traslación}
+\pasofig{Suma de cortes en X}{Lo que la estructura le pide a la vía en la dirección de traslación: inercia de arranque y esviaje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
+\Sigma V_X=\boxed{1{,}66\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; interpretación I-T1}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (2.6,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$F$};\end{tikzpicture}}
+\paso{Resistencia a la traslación}{Roce de rodadura y de los rodamientos que el modelo no tiene; $\sum P$ es la carga vertical de las 4 ruedas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_t=\mu_t\,\sum P\\[2pt]
+R_t=0{,}03\cdot99{,}6\kN\\[2pt]
+R_t=\boxed{2{,}99\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.2.5 b); interpretación I-T2}
+\paso{Fuerza de traslación}{La mayor de los casos I y II. Control con el rozamiento cinta--puente: 4{,}47\,kN, no gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\Sigma V_X+R_t\\[2pt]
+F=1{,}66+2{,}99\\[2pt]
+F=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA IZQ - CENTRO DERECHO, LC~42}
+
+\subsection{Fuerza en X al excavar, carro quieto}
+\pasofig{Fuerza a sostener con los frenos}{Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
+F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA, LC~19; decisión interna D-TR17}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (2.6,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$F$};\end{tikzpicture}}
+
+\subsection{Lo que el modelo no tiene}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Efecto & Cómo entra & Origen\\\midrule
+Masas rotantes del motor & Se suma con la inercia del rotor del motorreductor elegido & Supuesto S-C01\\
+Inclinación de la vía & 0{,}120\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$) & ISO 5049-1 §3.1.7; supuesto S-C02\\
+Viento & No hay: todo va bajo la carpa & Proyecto\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Par de giro con un solo riel motriz}
+\pasofig{Fuerza lateral sobre las pestañas}{Las fuerzas en X que RISA pone en el riel $z=-750$ (superíndice $-$), sin motor ni freno, giran el carro; las toman las pestañas de los dos ejes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=\frac{\left(|\Sigma V_X^{-}|+\mu_t\,\Sigma P^{-}\right)\,t}{b}\\[2pt]
+H=\frac{(8{,}24+0{,}61)\cdot1{,}5}{2{,}5}\\[2pt]
+H=\boxed{5{,}31\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA, LC~44; interpretación I-T5}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (0,2.0) -- (0,1.6); \draw[-latex,very thick,bad] (2.5,1.0) -- (2.5,1.4); \node[bad,font=\scriptsize] at (1.25,0.75) {$H$};\end{tikzpicture}}
+{\small Al excavar, con los frenos del mismo lado: $H=3{,}31$\,kN por eje (IZQUIERDA, LC~22).}
+
+\section{Verificaciones}
+\subsection*{Arreglo de ruedas motrices}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r c@{}}\toprule
+Motrices con freno & Vínculos de RISA & $\mu$ traslación & $\mu$ excavación & $\le0{,}25$\\\midrule
+4 ruedas & M508, M509, M510, M511 & 0{,}144 & 0{,}957 & \nobox\\
+2 del lado z = +750 & M508, M511 & 0{,}067 & 0{,}059 & \okbox\\
+2 del lado z = −750 & M509, M510 & 0{,}288 & 1{,}914 & \nobox\\
+2 en diagonal & M508, M510 & 0{,}253 & 0{,}959 & \nobox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize Con 4 ruedas, al excavar el carro se apoya sobre el lado $z=+750$ y una rueda del lado $z=-750$ queda con 1{,}1\,kN: no sostiene su parte. Las del lado $z=+750$ verifican en las dos situaciones. Con 4 frenos dimensionados cada uno para $F_E/2$, la suma de $\min(\mu P_i,\,F_E/2)$ supera a $F_E$ en 2{,}97\,kN como mínimo: 4 frenos también sostienen, pero duplican motores sin necesidad.}
+
+\subsection*{Carro frenado en las demás situaciones (control)}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r c@{}}\toprule
+Situación (frenos del lado $z=+750$) & Estado que gobierna & $\mu_{nec}$ & $\le0{,}25$\\\midrule
+Traslación del puente, caso I (I-3, LC 16--17) & \textit{\footnotesize IZQUIERDA, LC~16} & 0{,}003 & \okbox\\
+Traslación del puente, caso II (II-3, LC 46--53 y 125--132) & \textit{\footnotesize IZQUIERDA, LC~47} & 0{,}002 & \okbox\\
+Limitador fallado, caso III (III-3, LC 56--61) & \textit{\footnotesize IZQUIERDA, LC~58} & 0{,}029 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+\chequeo{Adherencia de las ruedas motrices en la traslación}{RUEDA IZQ - CENTRO DERECHO, LC~45}{$\mu=0{,}067$}{$\mu=0{,}25$}{0{,}27}{\okbox}
+\pasofig{Fuerza por rueda motriz}{Los dos motores, iguales y en un variador, se reparten la fuerza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_m=\frac{F}{n}\\[2pt]
+F_m=\frac{4{,}57}{2}\\[2pt]
+F_m=\boxed{2{,}29\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-T4}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (2.5,1.5) -- (3.2,1.5) node[right,font=\scriptsize] {$F/n$};\end{tikzpicture}}
+\pasofig{Adherencia necesaria}{$P_m$: rueda M511, la menos cargada de las motrices. Control FEM ($\mu=0{,}20$): DCR 0{,}33.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{F_m}{P_m}\\[2pt]
+\mu_{nec}=\frac{2{,}29}{34{,}3}\\[2pt]
+\mu_{nec}=\boxed{0{,}067}\le0{,}25\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (0,2.1) -- (0,1.6) node[pos=0,above,font=\scriptsize] {$P_m$};\end{tikzpicture}}
+\chequeo{Adherencia de las ruedas frenadas al excavar}{RUEDA IZQ - CENTRO DERECHO, LC~24}{$\mu=0{,}059$}{$\mu=0{,}25$}{0{,}24}{\okbox}
+\pasofig{Fuerza por rueda frenada}{Las ruedas sin freno giran libres: toda la fuerza en X va a las frenadas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_f=\frac{F_E}{n}\\[2pt]
+F_f=\frac{4{,}41}{2}\\[2pt]
+F_f=\boxed{2{,}21\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-T4; D-TR17}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (2.5,1.5) -- (3.2,1.5) node[right,font=\scriptsize] {$F/n$};\end{tikzpicture}}
+\pasofig{Adherencia necesaria}{Control FEM ($\mu=0{,}20$): DCR 0{,}29.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{F_f}{P_m}\\[2pt]
+\mu_{nec}=\frac{2{,}21}{37{,}5}\\[2pt]
+\mu_{nec}=\boxed{0{,}059}\le0{,}25\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
+\draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
+\draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
+\draw[fill=white] (-0.18,-0.07) rectangle (0.18,0.07);
+\draw[fill=white] (2.32,-0.07) rectangle (2.68,0.07);
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[-latex,very thick,bad] (0,2.1) -- (0,1.6) node[pos=0,above,font=\scriptsize] {$P_m$};\end{tikzpicture}}
+\paso{Par de freno mínimo por rueda}{Lo que tiene que sostener el freno de cada motor con el carro quieto, sin factor de seguridad del freno.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_f\,r\\[2pt]
+M_f=2\,324\,\mathrm{N}\cdot0{,}10\,\mathrm{m}\\[2pt]
+M_f=\boxed{232\,\mathrm{N\,m}}\quad(5{,}14\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=45)\end{aligned}$\par\vspace{2pt}}{Paso 5.3}
+\chequeo{Potencia de cada motor}{RUEDA IZQ - CENTRO DERECHO, LC~42}{1{,}11\,kW}{1{,}5\,kW}{0{,}74}{\okbox}
+\paso{Potencia en las llantas}{Potencia mecánica que llega a la vía.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v\\[2pt]
+P_{ll}=4{,}65\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
+P_{ll}=\boxed{1{,}55\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; requisito R-07}
+\paso{Potencia de cada motor}{Se adopta el tamaño IEC siguiente, 1{,}5\,kW; verifica con cualquier motorreductor de rendimiento mayor que 0{,}52.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_m=\frac{P_{ll}}{n\,\eta}\\[2pt]
+P_m=\frac{1{,}55}{2\cdot0{,}7}\\[2pt]
+P_m=\boxed{1{,}11\kW}\le1{,}5\kW\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01}
+\paso{Par y velocidad de la rueda}{Relación del motorreductor; el variador ajusta la velocidad fina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=\frac{F}{n}\,r=233\,\mathrm{N\,m}\\[2pt]
+n_r=\frac{v}{\pi D}=31{,}8\,\mathrm{rpm}\\[2pt]
+i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{Fabricante: motor de 4 polos a 50 Hz}
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
+ID & Dato & Valor adoptado & Estado\\\midrule
+S-C01 & Rendimiento e inercia del motorreductor & $\eta\ge0{,}52$; inercia a sumar con la hoja del motor & a definir\\
+S-C02 & Pendiente de la vía del carro & sin fijar; 0{,}120\,kN por cada 1\,‰ & a definir\\
+S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Aprobación de las interpretaciones I-T1 a I-T5.
+\item Hoja del motorreductor y del freno elegidos: rendimiento, inercia del rotor y par de freno.
+\item Fuerza lateral de giro en la verificación de pestañas (rueda--riel del carro).
+\item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (I-T5).
+\end{itemize}
+\end{document}

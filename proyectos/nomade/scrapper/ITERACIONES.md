@@ -10,6 +10,7 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 5. **Datos finales de RISA:** V19_V2 con contrapeso 35 kN. Todo lo hecho con V19 (27,5 y 40 kN) quedó como antecedente.
 6. **El coeficiente de adherencia lo fija la norma** (ISO §3.3.4 μ 0,25 rige; FEM 0,20 control), no el catálogo del motor. FEM 3-7 es contra el arrastre por viento, no de tracción: no aplica (D-TR11).
 7. **El bulón desde abajo para sujetar la barra del carro** se recomendó el 14/12 sin chequear dos reglas permanentes: agujerea el ala del HEB (fatiga 0,93) y rosca el 1045 (lo roscado es F-36). Antes de recomendar, repasar las restricciones de `CLAUDE.md` y `ESTADO.md §5`.
+9. **Preguntar cómo funciona el equipo antes de armar los casos.** La potencia del carro se calculó con la excavación sumada a la traslación (todas las LC 8–53), y el carro está quieto mientras excava (D-TR17). La traslación son solo las combinaciones con la inercia del carro (I-2, II-2); la excavación la toman los frenos. Antes de elegir combinaciones, leer su tabla de cargas básicas en el reporte y confirmar qué se mueve en cada una.
 8. **La revisión independiente encuentra errores de concepto, no solo de cuentas** (tope Rev. 1: postes fuera del patín, bulones mal ubicados). Correrla antes de mostrar resultados como definitivos.
 
 ## Potencia y motores de traslación del puente (`motores-traslacion-puente/`)
@@ -24,6 +25,7 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 | Vuelta | Fecha | Qué se hizo / corrigió |
 |---|---|---|
 | rev-0 | 14 dic | Primera versión. La revisión independiente corrigió el par de giro sobre las pestañas: 2,3 → 5,3 kN por eje (se había tomado F·t/b en lugar de las fuerzas X de RISA en M509 y M510). |
+| rev-0 (rehecha) | 14 dic | Con D-TR17 (carro quieto al excavar): traslación solo con I-2 y II-2, F 7,66 → 4,65 kN; motores 2,2 → 1,5 kW. Se agrega el frenado al excavar (adherencia de las ruedas frenadas). Siguen las 2 motrices del lado z = +750: ahora las decide el frenado (con 4 ruedas, una rueda del lado z = −750 queda con 1,1 kN). Formato C (D-TR16). |
 
 ## Rueda–riel del carro (`rueda-riel-carro/`)
 | Vuelta | Fecha | Qué se hizo / corrigió |
