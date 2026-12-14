@@ -61,6 +61,7 @@ def eval_nudo(T, d, lc, n, cs):
         for r in (fb, fc):
             r['ac'] = ac
     fop = T['fop'](ext)
+    ext['__ctx'] = (d, lc, n)
     for cid, r in T['caras'](res, ext, fop, cs):
         res[cid] = r
     for k in T['k5']:
@@ -103,6 +104,7 @@ def fatiga(T, C, nudos):
         for n in nudos:
             R, inst = instancias(T, d, n)
             ext = {k: (b, *ND.extremo(d, lc, b)) for k, b in R.items()}
+            ext['__ctx'] = (d, lc, n)
             for mid, f in T['fatiga'](d, lc, n, R, inst, ext):
                 ser.setdefault((mid, n), []).append((f / B.NU['I'], p, lc))
     out, out_sin = {}, {}

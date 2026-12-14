@@ -240,7 +240,7 @@ def generar(carpeta):
     # 1 objeto
     d.add(r"\section{Objeto, alcance y revisiones}" + "\n" + meta.OBJETO + rf"""
 \begin{{figure}}[H]\centering\includegraphics[width=0.72\linewidth]{{vista.png}}
-\caption{{Nudo tipo {meta.TIPO}: piezas del STEP alrededor del punto de trabajo (cubo de 600~mm).}}\end{{figure}}
+\caption{{Nudo tipo {meta.TIPO}: piezas del STEP alrededor del punto de trabajo (cubo de {getattr(meta, 'CUBO', 600)}~mm).}}\end{{figure}}
 Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nudos'])}.
 
 \begin{{table}}[H]\centering\small\caption{{Control de revisiones.}}
@@ -260,11 +260,11 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Estática con las corridas con rozamiento cinta--puente (V19\_Roz); fatiga con V19\_V2 caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
-\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. \hfill\textit{Decisión interna D-90, D-91}
-\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
+""" + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. \hfill\textit{Decisión interna D-90, D-91}
+""" if g else "") + r"""\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
 \item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); filetes por corte (t.24); metal base por su detalle de t.18; techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto entre todas las posiciones y combinaciones del caso I. \hfill\textit{Decisión interna D-TR9, D-101}
-\item Tensión en el cordón junto al extremo de una chapa: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
-\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
+""" + (r"""\item Tensión en el cordón junto al extremo de una chapa: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
+""" if g else "") + r"""\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
 """)
     # 3 datos
@@ -277,10 +277,11 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         for k, v in g.items() if not k.endswith('-')], '@{}lcccccccc@{}',
         'Chapas de nudo (CAD, mm). $\\theta$: ángulo de la barra con la cara de apoyo «columna»; $e_b$, $e_c$: del punto de trabajo a las caras de apoyo; $l_b$, $l_c$: largo de cada filete de interfaz.')
     figs = ''.join(rf"\begin{{minipage}}[b]{{0.48\linewidth}}\centering {cartela_tikz(k, v)}\\[2pt]{{\small {k}}}\end{{minipage}}\hfill" for k, v in g.items() if not k.endswith('-'))
-    d.add(r"\section{Datos de entrada}" + "\n" + meta.DATOS + mat + car + r"""
+    fig_ch = (car + r"""
 \begin{figure}[H]\centering """ + figs + r"""
 \caption{Chapas de nudo en su plano (CAD). Contorno, filetes de interfaz (grueso), eje de la barra (trazos) y tubo sobre la ranura. PT: punto de trabajo.}\end{figure}
-""")
+""") if g else ''
+    d.add(r"\section{Datos de entrada}" + "\n" + meta.DATOS + mat + fig_ch)
     # nomenclatura
     d.add(r"\section{Nomenclatura}" + "\n" + tabla('Símbolo & Unidad & Significado & Origen', [
         r'$N$, $V$, $T$, $M$ & kN, kN·m & Axil ($>0$ compresión), corte, torsión y momento del extremo de barra & Modelo estructural',

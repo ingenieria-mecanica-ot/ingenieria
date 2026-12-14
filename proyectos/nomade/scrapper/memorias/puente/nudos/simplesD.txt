@@ -1,0 +1,8 @@
+D 20 ['N343', 'N341', 'N349', 'N348']
+  MON.pared          0.510 0.510 N9 CENTRADO LC11
+  DIAG.filete        0.485 0.485 N48 DERECHA LC8
+  DIAG.pared         0.420 0.420 N48 DERECHA LC8
+  MON.filete         0.257 0.257 N9 CENTRADO LC11
+  FAT fk5@DIAG0      0.618 0.618 smax -69.8 k 0.31 cap 113.0
+  FAT fk5@DIAG1      0.603 0.603 smax -48.2 k -0.33 cap 80.0
+done

@@ -103,3 +103,19 @@ def fatiga_ciclos(C, nudos, roles, magnitudes):
         smax, sotro, kap, i = B.ciclo(v)
         out.setdefault(cid, []).append(dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, pos=L[i][1], lc=L[i][2]))
     return out
+
+
+def pasantes(d, n, conj=None):
+    """Barras que pasan por el nudo n sin terminar en él (barras físicas del modelo): [(barra-dict, estación 0..4 más cercana)]."""
+    P = np.asarray(d['N'][n], float)
+    out = []
+    for m, (i, j, s) in d['M'].items():
+        if n in (i, j) or (conj and s not in conj):
+            continue
+        a, b = np.asarray(d['N'][i], float), np.asarray(d['N'][j], float)
+        L = np.linalg.norm(b - a); u = (b - a) / L
+        t = (P - a) @ u
+        if 1 < t < L - 1 and np.linalg.norm(a + t * u - P) < 1.0:
+            x, y, z, _ = ejes(d, m)
+            out.append((dict(m=m, set=s, e='I', dir=x, ejes=(x, y, z), L=L), int(round(4 * t / L))))
+    return out
