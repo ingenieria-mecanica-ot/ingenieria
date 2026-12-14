@@ -7,7 +7,37 @@
    "eq": "σ = F_up·17,5/(64·12,7²/6) = 26,0 MPa ≤ 235",
    "U": 0.1106,
    "nota": "Carga en la punta de la nariz (cota).",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Levantamiento de la cinta",
+     "e": "Fuerza hacia arriba de la cinta sobre el apoyo, de RISA, en la combinación que gobierna.",
+     "q": [
+      "F_{up} &= \\boxed{2556\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Tensión de flexión de la nariz",
+     "e": "Voladizo de $a$ = 17,5 (de la nariz al suplemento), con la carga en la punta (lado seguro); sección 64 × 12,7.",
+     "q": [
+      "f_b &= \\frac{F_{up}\\,a}{b_g\\,t_g^2/6} = \\frac{2556\\cdot17{,}5}{64\\cdot12{,}7^2/6} = \\boxed{26{,}0\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "La nariz de la grapa retiene el ala de la UPN cuando la cinta se levanta; trabaja como un voladizo desde el borde del suplemento.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G1b",
@@ -16,7 +46,45 @@
    "eq": "M = F_up·(68 − 20) = 0,123 kN·m; σ = M/((64 − 22)·12,7²/6) = 108,7 MPa ≤ 235",
    "U": 0.4624,
    "nota": "Sección neta descontando el agujero Ø22; ancho entero de la grapa (64). Los filetes laterales no se cuentan (lado seguro).",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Levantamiento de la cinta",
+     "e": "Fuerza hacia arriba de la cinta sobre el apoyo, de RISA, en la combinación que gobierna.",
+     "q": [
+      "F_{up} &= \\boxed{2556\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Momento en la sección del agujero",
+     "e": "Levantamiento en la nariz ($x$ = 20) y bulón en $x$ = 68.",
+     "q": [
+      "M &= F_{up}\\,(68-20) = 2556\\cdot48 = \\boxed{122\\,688\\,\\mathrm{N\\,mm}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Tensión de flexión en la sección neta",
+     "e": "Ancho 64 menos el agujero Ø22.",
+     "q": [
+      "f_b &= \\frac{M}{(64-22)\\,t_g^2/6} = \\frac{122\\,688}{42\\cdot12{,}7^2/6} = \\boxed{108{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "La grapa hace palanca entre la nariz, el bulón y el borde del suplemento; se verifica la sección debilitada por el agujero.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G2",
@@ -25,7 +93,37 @@
    "eq": "N = F_up·(98 − 20)/(98 − 68) = 6,65 kN ×ν; N/ν = 5,54 ≤ N_a = 0,12·Rp0,2·A_s/(ν_a·φ) = 62,5 kN (l_g/d = 2,62, φ = 0,353)",
    "U": 0.0886,
    "nota": "Palanca con apoyo en el borde exterior del suplemento (cota). N_a del caso de la combinación que gobierna.",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Levantamiento de la cinta",
+     "e": "Fuerza hacia arriba de la cinta sobre el apoyo, de RISA, en la combinación que gobierna.",
+     "q": [
+      "F_{up} &= \\boxed{2556\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Tracción adicional en el bulón",
+     "e": "Palanca con apoyo en el borde exterior del suplemento ($x$ = 98): nariz en 20, bulón en 68 (lado seguro).",
+     "q": [
+      "T_u &= F_{up}\\,\\frac{98-20}{98-68} = 2556\\cdot\\frac{78}{30} = \\boxed{6{,}65\\,\\mathrm{kN}}"
+     ],
+     "r": "Equilibrio"
+    }
+   ],
+   "que": "El bulón de la grapa recibe una tracción adicional por la palanca de la nariz cuando la cinta se levanta.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G3",
@@ -34,7 +132,45 @@
    "eq": "F_x = 1,70 kN (RISA); V = √((F_t + 0,08·F_up)² + F_x²)/ν = 2,59 kN; T = (F_t·40 + F_x·48)/ν = 151,4 N·m; T_a = (F − N_a)·μ/ν_T = 23,5 kN; r_m = 15,1; V/T_a + T/(T_a·r_m) = 0,538",
    "U": 0.5375,
    "nota": "Un plano de rozamiento (suplemento–asiento), caras sin pintura (μ 0,30, t.12; S-U28). F_x: fuerza a lo largo de la cinta que reporta RISA en la interfaz, toda a la grapa y aplicada en la nariz (cota; interpretación I-R6a, a confirmar por el responsable: parte la toma el calce). Interacción lineal V/T_a + T/(T_a·r_m) con r_m del anillo de presión uniforme bajo la arandela (interpretación I-R6b, a confirmar). F_t en un extremo del largo y componente 0,08·F_up de la cara inclinada del ala (cotas).",
-   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)"
+   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)",
+   "pasos": [
+    {
+     "t": "Fuerzas de la cinta en la grapa",
+     "e": "De RISA, en la combinación que gobierna: fuerza transversal $F_t$, levantamiento $F_{up}$ y fuerza a lo largo de la cinta $F_x$. La nariz apoya en la cara inclinada 8 %% del ala, que agrega 0,08$\\,F_{up}$ hacia afuera.",
+     "q": [
+      "V &= \\sqrt{(F_t+0{,}08\\,F_{up})^2+F_x^2} = \\sqrt{(2991+0{,}08\\cdot0)^2+1702^2} = \\boxed{3{,}44\\,\\mathrm{kN}}"
+     ],
+     "r": "Interpretación I-R6a"
+    },
+    {
+     "t": "Momento de giro sobre el plano de rozamiento",
+     "e": "$F_t$ con brazo 40 (medio largo de la grapa) y $F_x$ aplicada en la nariz, a 48 del bulón (lado seguro).",
+     "q": [
+      "T &= F_t\\cdot40+F_x\\cdot48 = 2991\\cdot40+1702\\cdot48 = \\boxed{201\\,\\mathrm{N\\,m}}"
+     ],
+     "r": "Equilibrio"
+    },
+    {
+     "t": "Radio medio de rozamiento",
+     "e": "Anillo de presión uniforme bajo la arandela (exterior Ø37, agujero Ø22).",
+     "q": [
+      "r_m &= \\frac23\\,\\frac{r_e^3-r_i^3}{r_e^2-r_i^2} = \\frac23\\,\\frac{18{,}5^3-11^3}{18{,}5^2-11^2} = \\boxed{15{,}07\\,\\mathrm{mm}}"
+     ],
+     "r": "Interpretación I-R6b"
+    }
+   ],
+   "que": "La grapa y el suplemento, soldados, están apretados contra el asiento por el bulón pretensado; deben tomar por rozamiento el retroceso de la cinta, la fuerza a lo largo de la cinta y el giro que generan.",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "V19 Roz DERECHA-CENTRO 35",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.991,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G9",
@@ -43,7 +179,37 @@
    "eq": "σ = F_t/(2,6·80) = 14,4 MPa ≤ 235",
    "U": 0.0612,
    "nota": "Punta del ala: t1 = 7,6 (IRAM-IAS U 500-509-2) menos el redondeo r2 = 5: quedan 2,6 de cara plana contra el canto de 19,05 (cota).",
-   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)"
+   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)",
+   "pasos": [
+    {
+     "t": "Fuerza transversal",
+     "e": "De RISA, en la combinación que gobierna.",
+     "q": [
+      "F_t &= \\boxed{2991\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Presión de contacto",
+     "e": "Cara plana de la punta del ala: espesor 7,6 menos el redondeo de 5 (Norma IRAM-IAS U 500-509-2), en los 80 del suplemento.",
+     "q": [
+      "f_p &= \\frac{F_t}{h_c\\,80} = \\frac{2991}{2{,}6\\cdot80} = \\boxed{14{,}4\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "Con empuje hacia afuera, la punta del ala de la UPN apoya contra el canto del suplemento; se verifica la presión de contacto.",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "V19 Roz DERECHA-CENTRO 35",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.991,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G11",
@@ -51,8 +217,38 @@
    "ref": "ISO 5049-1 §5.3",
    "eq": "σ = F_up·37,5/(64·11,8²/6) = 64,1 MPa ≤ 235",
    "U": 0.2728,
-   "nota": "Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 64 de la nariz (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: F-24 (S-U27, cerrado por Fede 11/12).",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "nota": "Voladizo desde la cara interior del alma hasta el inicio de la nariz (cota), ancho 64 de la nariz (el ala es continua: reparte más); espesor en el arranque con la pendiente 8 %. Material de la UPN de la cinta: F-24 (S-U27, cerrado).",
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Levantamiento de la cinta",
+     "e": "Fuerza hacia arriba de la cinta sobre el apoyo, de RISA, en la combinación que gobierna.",
+     "q": [
+      "F_{up} &= \\boxed{2556\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Tensión de flexión del ala",
+     "e": "Voladizo desde la cara interior del alma ($x$ = −17,5) hasta la nariz ($x$ = 20): $a$ = 37,5; espesor del ala en el arranque, con la pendiente de 8 %: 11,8; ancho 64 (lado seguro: el ala es continua).",
+     "q": [
+      "f_b &= \\frac{F_{up}\\,a}{64\\,t_f^2/6} = \\frac{2556\\cdot37{,}5}{64\\cdot11{,}8^2/6} = \\boxed{64{,}1\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "El ala inferior de la UPN de la cinta se flexiona entre el alma y la nariz de la grapa cuando la cinta se levanta.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G12",
@@ -60,8 +256,54 @@
    "ref": "ISO 5049-1 §6.1, t.10 · CIRSOC 301-2018 t.J.2.4, J.2.2(b)",
    "eq": "F_x = 0,08·F_up, F_z = 0,25·F_up en la nariz; T = F_z·47,75; a = 0,707·8 = 5,66; l_ef = 60,5 − 2·8 = 44,5; I_p = 598,5·10³ mm⁴; τ_w = 3,15 MPa ×ν; τ_w/ν = 2,63 ≤ τ_a = 141 (caso III)",
    "U": 0.0186,
-   "nota": "Método elástico del grupo de cordones (centro en el medio del largo). Lado 8 = mínimo de t.J.2.4 para ¾″ (una pasada). El rozamiento grapa–suplemento bajo la arandela no se cuenta (lado seguro).",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "nota": "Método elástico del grupo de cordones (centro en el medio del largo). El rozamiento grapa–suplemento bajo la arandela no se cuenta (lado seguro).",
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Levantamiento de la cinta",
+     "e": "Fuerza hacia arriba de la cinta sobre el apoyo, de RISA, en la combinación que gobierna.",
+     "q": [
+      "F_{up} &= \\boxed{2556\\,\\mathrm{N}}"
+     ],
+     "r": "RISA-3D, fuerza de interfaz"
+    },
+    {
+     "t": "Fuerzas en la nariz",
+     "e": "Componente de la cara inclinada del ala (8 %) y rozamiento de la cinta (Norma ISO 5049-1 §3.2.5, $\\mu$ = 0,25).",
+     "q": [
+      "F_x &= 0{,}08\\,F_{up} = 204\\,\\mathrm{N},\\qquad F_z = 0{,}25\\,F_{up} = 639\\,\\mathrm{N},\\qquad T = F_z\\cdot47{,}75 = \\boxed{30\\,512\\,\\mathrm{N\\,mm}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Propiedades del grupo de filetes",
+     "e": "Dos filetes de 8 a $\\pm$32, largo efectivo 44,5 (se descuenta un cateto en cada extremo).",
+     "q": [
+      "a &= 0{,}707\\cdot8 = 5{,}66\\,\\mathrm{mm},\\qquad I_p = 2\\,a\\Big(l\\,z^2+\\frac{l^3}{12}\\Big) = 598\\,534\\,\\mathrm{mm^4}"
+     ],
+     "r": "Grupo elástico"
+    },
+    {
+     "t": "Tensión en la garganta",
+     "e": "Suma vectorial de corte directo y torsión en el extremo más cargado.",
+     "q": [
+      "f_w &= \\boxed{3{,}15\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 J2.4"
+    }
+   ],
+   "que": "Los 2 filetes de 8 que unen la grapa al suplemento toman las fuerzas que la cinta aplica en la nariz, en el plano de la grapa.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G12c",
@@ -70,7 +312,20 @@
    "eq": "τ_w = 3,15 MPa ×ν ≤ φ·0,6·F_EXX = 0,60·0,6·480 = 172,8 MPa",
    "U": 0.0182,
    "nota": "Control, no rige. F_EXX = 480 (E70, S-U09 cerrado).",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [],
+   "que": "",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G12f",
@@ -78,8 +333,30 @@
    "ref": "ISO 5049-1 §7, t.24 (soldaduras, clase C)",
    "eq": "τ_w,máx = 1,95 MPa (caso I ÷ 1,5); κ tomado −1 (cota) ≤ τ_D = 56",
    "U": 0.0348,
-   "nota": "Todos los deslizantes, caso I de V2. Mismo τ_D que F3 de la memoria (t.24, clase C, κ = −1).",
-   "comb": "M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso I)"
+   "nota": "Todos los deslizantes, caso I de V2. Mismo τ_D que F3 (t.24, clase C, κ = −1).",
+   "comb": "M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso I)",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Tensión del chequeo estático con cargas de servicio del caso I (÷ 1,5); se toma la inversión completa ($\\kappa = -1$): lado seguro.",
+     "q": [
+      "\\tau_w &= \\boxed{1{,}95\\,\\mathrm{MPa}},\\qquad \\tau_D = \\boxed{56\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7.1, t.24"
+    }
+   ],
+   "que": "Los filetes grapa–suplemento cambian de tensión con cada levantamiento de la cinta.",
+   "rz": {
+    "barra": "M647",
+    "lc": 11,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "I",
+    "Fup": 2.369,
+    "Ft": 1.084,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G4",
@@ -88,7 +365,37 @@
    "eq": "M = N·(68 − 40) = 0,186 kN·m (cota); σ = M/(200·12,7²/6) = 34,6 MPa ≤ 235",
    "U": 0.1473,
    "nota": "",
-   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)"
+   "comb": "M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso III)",
+   "pasos": [
+    {
+     "t": "Momento en la cara del poste",
+     "e": "Tracción adicional del bulón (chequeo del bulón) a 68 − 40 = 28 de la cara del poste.",
+     "q": [
+      "M &= T_u\\,(68-40) = 6646\\cdot28 = \\boxed{186\\,077\\,\\mathrm{N\\,mm}}"
+     ],
+     "r": "Estática"
+    },
+    {
+     "t": "Tensión de flexión",
+     "e": "Sección del asiento 200 × 12,7.",
+     "q": [
+      "f_b &= \\frac{M}{200\\,t^2/6} = \\frac{186\\,077}{200\\cdot12{,}7^2/6} = \\boxed{34{,}6\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "La parte ampliada del asiento, entre la cara del poste y el bulón de la grapa, recibe la tracción del bulón.",
+   "rz": {
+    "barra": "M649",
+    "lc": 55,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "III",
+    "Fup": 2.556,
+    "Ft": 1.094,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G7",
@@ -97,7 +404,29 @@
    "eq": "σ = F_t·43,2/(200·12,7²/6) = 24,0 MPa ≤ 235",
    "U": 0.1022,
    "nota": "La chapa solo recibe el empuje por contacto (S-U11).",
-   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)"
+   "comb": "M282, LC 22, V19_Roz DERECHA-CENTRO_35 (caso II)",
+   "pasos": [
+    {
+     "t": "Tensión de flexión en el pie de la chapa",
+     "e": "Resultante del contacto a $e_c$ = 43,2 del asiento (Supuesto S-U11); sección 200 × 12,7.",
+     "q": [
+      "f_b &= \\frac{F_t\\,e_c}{200\\,t^2/6} = \\frac{2991\\cdot43{,}2}{200\\cdot12{,}7^2/6} = \\boxed{24{,}0\\,\\mathrm{MPa}}"
+     ],
+     "r": "Estática"
+    }
+   ],
+   "que": "En el deslizante la chapa vertical solo recibe el empuje de la cinta por contacto; el retroceso lo toma la grapa.",
+   "rz": {
+    "barra": "M282",
+    "lc": 22,
+    "corrida": "V19 Roz DERECHA-CENTRO 35",
+    "caso": "II",
+    "Fup": 0.0,
+    "Ft": 2.991,
+    "Fx": 1.702,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G8",
@@ -106,7 +435,29 @@
    "eq": "σ_max = F_t,I/1,5·43,2/W = 14,2 MPa; σ_min = 0 (sin retroceso); κ = 0; σ_D = 45,3",
    "U": 0.3132,
    "nota": "Todos los deslizantes, caso I de V2, el mayor |F_t| tomado como empuje (cualquier sentido).",
-   "comb": "M282, LC 11, V2 DERECHA-CENTRO_35 (caso I)"
+   "comb": "M282, LC 11, V2 DERECHA-CENTRO_35 (caso I)",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Mayor fuerza transversal del caso I (÷ 1,5) como empuje; sin retroceso la tensión mínima es 0 ($\\kappa$ = 0).",
+     "q": [
+      "\\sigma_{max} &= \\frac{F_t}{1{,}5}\\cdot\\frac{43{,}2}{200\\cdot12{,}7^2/6} = \\boxed{14{,}2\\,\\mathrm{MPa}},\\qquad \\sigma_D(\\kappa=0) = \\boxed{45{,}3\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7, t.18 (452, K4), t.21"
+    }
+   ],
+   "que": "El pie de los filetes de la chapa vertical del deslizante cambia de tensión con el empuje de la cinta.",
+   "rz": {
+    "barra": "M282",
+    "lc": 11,
+    "corrida": "V2 DERECHA-CENTRO 35",
+    "caso": "I",
+    "Fup": 0.0,
+    "Ft": 2.65,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G12b",
@@ -114,8 +465,30 @@
    "ref": "ISO 5049-1 §7, t.18 (K4, cota), t.21",
    "eq": "σ_max = F_up,I/1,5·17,5/(64·12,7²/6) = 16,1 MPa; σ_min = 0; κ = 0; σ_D = 45,3",
    "U": 0.3546,
-   "nota": "Todos los deslizantes, caso I de V2. Se toma K4 (grupo de entalla más severo de t.18) en lugar de clasificar el extremo del filete longitudinal: cota.",
-   "comb": "M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso I)"
+   "nota": "Todos los deslizantes, caso I de V2. Se toma K4 (grupo de entalla más severo de t.18) para el extremo del filete longitudinal: cota.",
+   "comb": "M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO_35 (caso I)",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Flexión de la nariz en el extremo del filete ($x$ = 37,5) con el mayor levantamiento del caso I (÷ 1,5); grupo K4, el más severo de la t.18 (lado seguro).",
+     "q": [
+      "\\sigma_{max} &= \\frac{F_{up}}{1{,}5}\\cdot\\frac{17{,}5}{64\\cdot12{,}7^2/6} = \\boxed{16{,}1\\,\\mathrm{MPa}},\\qquad \\sigma_D(\\kappa=0) = \\boxed{45{,}3\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §7, t.18, t.21"
+    }
+   ],
+   "que": "La grapa, en el extremo de sus filetes, cambia de tensión con cada levantamiento de la cinta.",
+   "rz": {
+    "barra": "M647",
+    "lc": 11,
+    "corrida": "V2 RUEDA IZQ - CENTRO DERECHO 35",
+    "caso": "I",
+    "Fup": 2.369,
+    "Ft": 1.084,
+    "Fx": 0.0,
+    "iface": true,
+    "grapa": true
+   }
   },
   {
    "id": "G6",
@@ -124,7 +497,19 @@
    "eq": "mín(98 − 68, 68 − 37,5, 64/2) = 30,0 ≥ 1,5·20 = 30 (CIRSOC: 26, uso 0,87)",
    "U": 1.0,
    "nota": "",
-   "comb": ""
+   "comb": "",
+   "pasos": [
+    {
+     "t": "Distancia mínima al borde",
+     "e": "Al canto exterior (98 − 68), al canto del suplemento (68 − 37,5) y a los lados de la grapa (64/2).",
+     "q": [
+      "e &= \\min(30;\\ 30{,}5;\\ 32) = \\boxed{30{,}0\\,\\mathrm{mm}}"
+     ],
+     "r": "Geometría"
+    }
+   ],
+   "que": "El agujero del bulón de la grapa debe quedar lejos de los bordes para que la chapa no se desgarre.",
+   "rz": null
   }
  ],
  "geo": {

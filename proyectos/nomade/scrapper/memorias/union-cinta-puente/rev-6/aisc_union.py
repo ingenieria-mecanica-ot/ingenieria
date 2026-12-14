@@ -185,6 +185,99 @@ phiRp = min(1.00 * 0.60 * Fy, 0.75 * 0.60 * Fu) * m.pi * dw_ * 12.7 / 1e3
 put('G15', N2 / phiRp, f'{f(N2, 2)}~kN', f'{f(phiRp)}~kN',
     f'Punzonado de la grapa ½″ bajo la arandela Ø{f(dw_, 0)}: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·12,7 = {f(phiRp)} kN', 'AISC 360-22 J4.2 (J4-3, J4-4)')
 
+# ---------------------------------------------------------------- pasos de capacidad (formato C, ESTANDAR-MEMORIA.md §2)
+from pasos_tex import L, paso, B as BX, MPa, kN, mm, mm2
+def dcr(id_, dem, cap, u=MPa, d=1):
+    return paso('Relación demanda/capacidad', 'Verifica si es menor o igual que 1.',
+                r'DCR &= \frac{%s}{%s} = %s' % (L(dem, d), L(cap, d), BX(A[id_]['dcr'], 2, '')), ref='AISC 360-22 B3.1 (LRFD)')
+PW = lambda: paso('Resistencia de diseño del filete', 'Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.',
+                  r'\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = %s' % BX(CAP_W), ref='AISC 360-22 J2.4 (J2-4), t.J2.5')
+PF11 = lambda: paso('Resistencia de diseño a flexión de la chapa', 'Barra rectangular flexionada en su eje débil: el momento plástico, con el tope de 1,5 veces el de fluencia; $\phi_b$ = 0,90.',
+                    r'\frac{\phi_b M_n}{S} &= \phi_b\,F_y\,\frac{Z}{S} = 0{,}90\cdot235\cdot1{,}5 = %s' % BX(PHI_B*1.5*Fy), ref='AISC 360-22 F11.1 (F11-1), F1')
+for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
+    A[id_]['pasos'] = [PW(), dcr(id_, C[id_]['Uc']*CAP_W_CIRSOC, CAP_W)]
+for id_ in ('S4', 'S4b'):
+    tau = C[id_]['Uc']*CAP_W_CIRSOC; sc = num(r'σ = F/\(50·6,35\) = ([\d.]+)', C[id_]['eq'])
+    A[id_]['pasos'] = [PW(), paso('Resistencia de diseño de la chapa de la cubrejunta', 'Fluencia de la sección bruta; $\phi$ = 0,90.',
+                                  r'\phi F_y &= 0{,}90\cdot235 = %s' % BX(0.9*Fy), ref='AISC 360-22 J4.1 (J4-1), J4.4 (J4-6)'),
+                       paso('Relación demanda/capacidad', 'Se toma la mayor de las dos.',
+                            r'DCR &= \max\Big(\frac{%s}{%s};\ \frac{%s}{%s}\Big) = %s' % (L(tau), L(CAP_W), L(sc), L(0.9*Fy), BX(A[id_]['dcr'], 2, '')), ref='AISC 360-22 B3.1')]
+A['S5']['pasos'] = [paso('Espesor de diseño y constante torsional', 'Tubo con costura: espesor de diseño 0,93$\,t$. Constante torsional del tubo rectangular.',
+                         r't_d &= 0{,}93\cdot6{,}35 = %s%s' % (L(td, 2), mm),
+                         r'C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = %s' % BX(Cd, 0, r'\,\mathrm{mm^3}'), ref='AISC 360-22 B4.2, H3.1'),
+                    paso('Resistencia de diseño a torsión', 'Pared compacta: tensión crítica 0,6$\,F_y$; $\phi_T$ = 0,90.',
+                         r'\phi T_n &= \phi_T\,0{,}6\,F_y\,C = 0{,}90\cdot0{,}6\cdot235\cdot%s = %s' % (L(Cd, 0), BX(phiT/1e6, 2, r'\,\mathrm{kN\,m}')), ref='AISC 360-22 H3.1 (H3-1)'),
+                    dcr('S5', T5/1e6, phiT/1e6, d=2)]
+A['S8']['pasos'] = [paso('Esbeltez de la cartela', 'Radio de giro de la chapa $r = t/\sqrt{12}$; largo de pandeo $L_c = K\,b$ con $K$ = 1,0 (Interpretación I-R6g).',
+                         r'\frac{L_c}{r} &= \frac{1{,}0\cdot%s}{6{,}35/\sqrt{12}} = %s' % (L(b8), BX(Lc/r8, 1, '')), ref='AISC 360-22 J4.4 (b), E3'),
+                    paso('Tensión crítica de pandeo', 'Pandeo elástico de Euler y curva de pandeo inelástico (esbeltez menor que 4,71$\sqrt{E/F_y}$).',
+                         r'F_e &= \frac{\pi^2E}{(L_c/r)^2} = %s%s,\qquad F_n = 0{,}658^{F_y/F_e}\,F_y = %s' % (L(Fe, 0), MPa, BX(Fn)), ref='AISC 360-22 E3 (E3-2, E3-4)'),
+                    paso('Resistencia de diseño', '$\phi_c$ = 0,90.', r'\phi F_n &= 0{,}90\cdot%s = %s' % (L(Fn), BX(PHI_C*Fn)), ref='AISC 360-22 E1'),
+                    dcr('S8', sig8, PHI_C*Fn)]
+A['S6']['pasos'] = [paso('Flexión de la cara (líneas de fluencia)', 'Resistencia nominal del paso anterior con el $\phi_b$ de AISC (Interpretación I-R6e).',
+                         r'\phi R_n &= 0{,}90\cdot%s = %s' % (L(Rn6), BX(PHI_B*Rn6, 1, kN)), ref='AISC 360-22 J10.10, J4.5'),
+                    paso('Punzonado de la cara', 'Corte en los dos lados de la cartela (55 cada uno), con el espesor de diseño; el menor entre fluencia y rotura por corte.',
+                         r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\cdot2\cdot55\cdot t_d = \min(141{,}0;\ 153{,}0)\cdot110\cdot%s = %s' % (L(td6, 2), BX(phiRp6, 1, kN)),
+                         ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
+                    dcr('S6', Fc6, min(PHI_B*Rn6, phiRp6), d=1)]
+A['S7']['pasos'] = [paso('Resistencia de diseño', 'Fluencia local de las paredes (paso anterior) con $\phi$ = 1,00 (Interpretación I-R6e).',
+                         r'\phi R_n &= 1{,}00\cdot%s = %s' % (L(Ry7), BX(Ry7, 1, kN)), ref='AISC 360-22 J10.2'), dcr('S7', Cs7, Ry7)]
+for id_ in ('S9eA', 'S9fA', 'S11A', 'S9ebC', 'S9fbC', 'S11bC'):
+    A[id_]['pasos'] = [PF11(), dcr(id_, C[id_]['Uc']*PHI_B*1.5*Fy, PHI_B*1.5*Fy)]
+for id_ in ('S9A', 'S9bC'):
+    A[id_]['pasos'] = [PF11(), dcr(id_, C[id_]['U']*Fy, PHI_B*1.5*Fy)]
+for id_ in ('S9cA', 'S9cbC'):
+    A[id_]['pasos'] = [paso('Resistencia de diseño al corte', 'Fluencia por corte; $\phi$ = 1,00.', r'\phi\,0{,}60\,F_y &= 1{,}00\cdot0{,}60\cdot235 = %s' % BX(0.6*Fy), ref='AISC 360-22 J4.2 (a) (J4-3)'),
+                       dcr(id_, C[id_]['U']*Fy/m.sqrt(3), 0.6*Fy)]
+for id_ in ('S9dA', 'S9dbC', 'S9gA', 'S9gbC'):
+    A[id_]['pasos'] = [paso('Resistencia de diseño', 'Momento de fluencia, sin el factor 1,5 de las barras rectangulares, sobre la tensión equivalente (Interpretación I-R6c); $\phi_b$ = 0,90.',
+                            r'\phi_b F_y &= 0{,}90\cdot235 = %s' % BX(PHI_B*Fy), ref='AISC 360-22 F1, J4.5'), dcr(id_, C[id_]['U']*Fy, PHI_B*Fy)]
+A['S15']['pasos'] = [
+    paso('Deslizamiento', 'Pretensado mínimo $T_b$ = 179 kN (Decisión interna D-93); superficie clase A, $\mu$ = 0,30, caras sin pintura (Supuesto S-U28); 1 plano de roce; agujero estándar ($\phi$ = 1,00). La tracción reduce la fuerza de apriete con $k_{sc}$.',
+         r'k_{sc} &= 1-\frac{T_u}{D_u\,T_b\,n_b} = 1-\frac{%s}{1{,}13\cdot179\cdot1} = %s' % (L(N15), L(ksc, 3)),
+         r'\phi R_n &= \phi\,\mu\,D_u\,h_f\,T_b\,n_s\,k_{sc} = 1{,}00\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot179\cdot1\cdot%s = %s' % (L(ksc, 3), BX(phiRs, 1, kN)), ref='AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), t.J3.1M'),
+    paso('Corte del bulón', 'Por si desliza: M20 (área nominal $A_b$ = %s mm²), grupo 150, rosca no excluida.' % L(Ab, 0),
+         r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
+    paso('Aplastamiento en la chapa ½″ y en el alma de la UPN', 'Distancia libre al borde $l_c$ = 40 − 11 = 29; alma de la UPN de 7 mm.',
+         r'\phi R_n &= 0{,}75\cdot\min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = %s' % BX(phiRb, 1, kN),
+         r'\phi R_{n,alma} &= 0{,}75\cdot2{,}4\,d\,t_w\,F_u = %s' % BX(phiRw, 1, kN),
+         ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
+    dcr('S15', R15, min(phiRs, phiRv, phiRb, phiRw))]
+A['S15t']['pasos'] = [paso('Tracción con efecto palanca', 'La palanca no se calcula: se toma el doble de la tracción (lado seguro).', r'2\,T_u &= 2\cdot%s = %s' % (L(N15), BX(2*N15, 1, kN)), ref='AISC 360-22 J3.7'),
+                      paso('Resistencia de diseño a tracción', 'Grupo 150.', r'\phi F_{nt}A_b &= 0{,}75\cdot780\cdot%s = %s' % (L(Ab, 0), BX(0.75*FNT*Ab/1e3, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
+                      dcr('S15t', 2*N15, 0.75*FNT*Ab/1e3)]
+A['S15bs']['pasos'] = [paso('Áreas de corte', 'Chapa ½″ 80×200 con los bulones a $\pm$60: el bloque sale hacia el borde con dos planos de corte de 160 y sin plano traccionado.',
+                            r'A_{gv} &= 2\cdot160\cdot12{,}7 = %s%s,\qquad A_{nv} = 2\,(160-1{,}5\cdot22)\cdot12{,}7 = %s%s' % (L(Agv, 0), mm2, L(Anv, 0), mm2), ref='AISC 360-22 J4.3'),
+                       paso('Resistencia de diseño', '$\phi$ = 0,75; el plano traccionado no existe ($U_{bs}F_uA_{nt}$ = 0).',
+                            r'\phi R_n &= 0{,}75\cdot\min(0{,}60\,F_u\,A_{nv};\ 0{,}60\,F_y\,A_{gv}) = %s' % BX(phiBS, 1, kN), ref='AISC 360-22 J4.3 (J4-5)'),
+                       paso('Demanda', 'Los dos bulones con la fuerza $R$ del chequeo de los bulones (lado seguro).', r'2\,R &= %s' % BX(2*R15, 1, kN), ref=''),
+                       dcr('S15bs', 2*R15, phiBS)]
+A['S15g']['pasos'] = [paso('Separación y distancias al borde', 'Separación mínima $2\tfrac23\,d$ (preferida $3\,d$); distancia mínima al borde para agujero estándar M20: 26.',
+                           r's &= 120 \ge 2\tfrac23\cdot20 = 53,\qquad e = 40 \ge 26', ref='AISC 360-22 J3.3, J3.5, t.J3.4M'), dcr('S15g', 26, 40, u='', d=0)]
+for id_ in ('G1', 'G1b', 'G4', 'G7', 'G11'):
+    A[id_]['pasos'] = [PF11(), dcr(id_, G[id_]['U']*Fy, PHI_B*1.5*Fy)]
+A['G9']['pasos'] = [paso('Resistencia de diseño al contacto', 'Fluencia por compresión local: la punta del ala laminada contra el canto láser no son superficies terminadas, así que no se usa el aplastamiento de J7.',
+                         r'\phi F_y &= 0{,}90\cdot235 = %s' % BX(PHI_C*Fy), ref='AISC 360-22 J4.4 (J4-6)'), dcr('G9', s9, PHI_C*Fy)]
+A['G2']['pasos'] = [paso('Resistencia de diseño a tracción del bulón', 'M20 grupo 150.', r'\phi F_{nt}A_b &= 0{,}75\cdot780\cdot%s = %s' % (L(Ab, 0), BX(phiRt, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
+                    dcr('G2', N2, phiRt, d=2)]
+A['G3']['pasos'] = [paso('Resistencia al deslizamiento', 'Pretensado 179 kN (Decisión interna D-93); un plano de roce suplemento–asiento, clase A sin pintura (Supuesto S-U28, Interpretación I-R6f); $T_u$ = %s kN en esta combinación.' % L(N3, 2),
+                         r'\phi R_n &= 1{,}00\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot179\cdot1\cdot%s = %s' % (L(ksc3, 3), BX(phiR3, 1, kN)), ref='AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a)'),
+                    paso('Interacción de fuerza y giro', 'La fuerza y el giro comparten el mismo rozamiento; el giro se pasa a fuerza con el radio medio (Interpretación I-R6b).',
+                         r'DCR &= \frac{V}{\phi R_n}+\frac{T}{\phi R_n\,r_m} = \frac{%s}{%s}+\frac{%s}{%s\cdot%s} = %s' % (L(V3, 2), L(phiR3), L(T3*1e3, 0), L(phiR3*1e3, 0), L(rm), BX(d3, 2, '')),
+                         ref='Interpretación I-R6b')]
+A['G12']['pasos'] = [PW(), dcr('G12', G['G12c']['U']*CAP_W_CIRSOC, CAP_W, d=2)]
+A['G6']['pasos'] = [paso('Distancia mínima al borde', 'Agujero estándar M20 cortado con láser (Decisión interna D-84).', r'e_{min} &= 26\ \mathrm{mm}\ \le\ e = 30', ref='AISC 360-22 J3.5, t.J3.4M'),
+                    dcr('G6', 26, 30, d=0)]
+A['G13']['pasos'] = [paso('Corte del bulón si desliza', 'Respaldo del deslizamiento: el bulón toma toda la fuerza $V$.', r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv3, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
+                     dcr('G13', V3, phiRv3, d=2)]
+A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada ½″ (grapa y asiento); distancia libre al borde $l_c$ = 30 − 11 = 19.',
+                          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot12{,}7\cdot340;\ 1{,}2\cdot19\cdot12{,}7\cdot340) = %s' % BX(phiRb3, 1, kN), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
+                     dcr('G14', V3, phiRb3, d=2)]
+A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la grapa de 12,7; el menor entre fluencia y rotura por corte.',
+                          r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(141{,}0;\ 153{,}0)\cdot\pi\cdot37\cdot12{,}7 = %s' % BX(phiRp, 1, kN), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
+                     dcr('G15', N2, phiRp, d=2)]
+for k in ('S1', 'S2', 'K1', 'K2'):
+    A[k]['pasos'] = []
 json.dump(A, open(H / 'aisc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for k, v in A.items():
     print(k, v['dcr'])
