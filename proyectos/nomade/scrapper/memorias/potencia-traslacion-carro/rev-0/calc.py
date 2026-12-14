@@ -155,6 +155,14 @@ def degradado(D, sel):
 DEG = {'4 ruedas': degradado(B, ARR['4 ruedas']['Psel']), '2 del lado z = +750': degradado(LADO_MAS, ARR['2 del lado z = +750']['Psel'])}
 assert abs(ARR[REC]['Mf'] - M_FR) < 1 and abs(ARR[REC]['HT'] - GIT['H']) < 0.01
 
+# ---------------- selección Lentax (Fabricante: catálogo 622, págs. 10, 13, 25-26; motor 1 HP, n1 1420 rpm)
+FS_LX = 1.8                                    # pág. 13, grúas, mecanismo de traslación, 16-24 h (S-C06)
+LX = []
+for mod, i_lx, n2, M2, fz in (('F0T3', 45.81, 31.0, 221, 2.95), ('F1T3', 49.64, 28.6, 239, 3.95)):
+    v = n2 * math.pi * D_R / 1000
+    LX.append(dict(mod=mod, i=i_lx, n2=n2, M2=M2, fz=fz, v=v, hz=50 * V * 60 / v, ur=M_FR / (M2 * fz), mb=M_FR / i_lx))
+LX_SEL = 'F1T3'
+assert all(d['fz'] >= FS_LX and d['ur'] < 1 for d in LX)
 assert 3 < F_T < 8 and 3 < F_E < 8 and U_T < 1 and U_E < 1 and AE['4 ruedas']['mu'] > MU_A and P_MOT <= P_SEL
 print(f"F_T {F_T:.2f} ({GT['p']} LC{GT['lc']}) F_E {F_E:.2f} ({GE['p']} LC{GE['lc']})")
 print({c: (round(AT[c]['mu'], 3), round(AE[c]['mu'], 3)) for c in CONF})
@@ -409,17 +417,26 @@ Dato & Valor & Origen\\\midrule
 Velocidad de salida & """ + fm(N_R, 1) + r"""\,rpm (20\,m/min, rueda $\varnothing$200) & Decisión interna D-43\\
 Relación & $i\approx""" + fm(I_REF, 0) + r"""$ con motor de 4 polos & Cálculo; supuesto S-C01\\
 Motor & """ + fm(P_SEL, 2) + r"""\,kW, 4 polos, 1440\,rpm & Cálculo; supuesto S-C01\\
+Modelo & Lentax """ + LX_SEL + r""" con motor de 0,75\,kW con freno, eje hueco & Fabricante (catálogo 622)\\
 Par de salida en traslación & """ + fm(M_R, 0) + r"""\,N\,m por rueda & Cálculo\\
 Freno & $\ge""" + fm(M_FR_MOT, 1) + r"""$\,N\,m en el eje del motor ($\ge""" + fm(M_FR, 0) + r"""$\,N\,m en la rueda), cerrado con el carro detenido para excavar & Decisión interna D-TR21; interpretación I-T6\\
 Par de salida de la caja & $\ge""" + fm(M_FR, 0) + r"""$\,N\,m sostenido por el freno, carro quieto & Cálculo\\
 Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en marcha & Decisión interna D-TR20\\\bottomrule
 \end{tabularx}\end{center}
 
+\subsection*{Selección en el catálogo del Fabricante (Lentax, catálogo 622, rev. 28-10-2022)}
+Motorreductores de engranajes con eje hueco, para montar sobre el eje de la rueda con brazo de torsión. El catálogo exige factor de seguridad del equipo $f_z\ge f_s$ (pág. 10); para mecanismos de traslación de grúas, $f_s=""" + fm(FS_LX, 2) + r"""$ con 16 a 24\,h de servicio (pág. 13; supuesto S-C06). Candidatos con motor de 0,75\,kW (1\,HP), 4 polos (págs. 25--26):
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}l r r r r r r r X@{}}\toprule
+Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & $f_z$ & $M_f/(M_2 f_z)$ & Freno [N\,m]\\\midrule
+""" + "".join(f"{d['mod']} & {fm(d['i'], 2)} & {fm(d['n2'], 1)} & {fm(d['v'], 1)} & {fm(d['hz'], 1)} & {d['M2']} & {fm(d['fz'], 2)} {'\\okbox' if d['fz'] >= FS_LX else '\\nobox'} & {fm(d['ur'], 2)} & {fm(d['mb'], 1)}\\\\\n" for d in LX) + r"""\bottomrule\end{tabularx}\end{center}
+{\footnotesize $M_2$: momento útil de salida con 0,75\,kW; $M_2 f_z$: capacidad de la caja según el catálogo. $M_f/(M_2 f_z)$: retención al excavar (""" + fm(M_FR, 0) + r"""\,N\,m, carro quieto) contra esa capacidad. Freno: par mínimo en el eje del motor, $M_f/i$. Se adopta """ + LX_SEL + r""": verifica $f_z\ge f_s$ con margen y la retención queda en """ + fm([d for d in LX if d['mod'] == LX_SEL][0]['ur'], 2) + r""" de la capacidad; el variador lleva la velocidad a 20\,m/min. El par del freno no figura en el catálogo 622: lo confirma el Fabricante (catálogo 320), junto con el par estático admisible de la caja.}
+
 \section{Referencias}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control).
 \item Modelo estructural RISA-3D V19\_V2 y V19\_V2\_Roz, contrapeso 35\,kN: reportes de las 7 posiciones, vínculos M508--M511.
+\item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13, 25--26.
 \item Registro del subproyecto: decisiones internas D-TR11, D-TR17, D-TR18, D-TR20.
 \end{itemize}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
@@ -427,6 +444,7 @@ Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en 
 ID & Dato & Valor adoptado & Estado\\\midrule
 S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$; inercia a sumar con la hoja del motor & a definir\\
 S-C02 & Pendiente de la vía del carro & sin fijar; """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ & a definir\\
+S-C06 & Horas de servicio diarias del carro & 16 a 24\,h: $f_s=1{,}8$ (Lentax, pág. 13) & a verificar\\
 S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}

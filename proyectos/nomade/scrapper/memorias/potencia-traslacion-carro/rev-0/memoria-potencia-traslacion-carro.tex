@@ -558,17 +558,28 @@ Dato & Valor & Origen\\\midrule
 Velocidad de salida & 31{,}8\,rpm (20\,m/min, rueda $\varnothing$200) & Decisión interna D-43\\
 Relación & $i\approx45$ con motor de 4 polos & Cálculo; supuesto S-C01\\
 Motor & 0{,}75\,kW, 4 polos, 1440\,rpm & Cálculo; supuesto S-C01\\
+Modelo & Lentax F1T3 con motor de 0,75\,kW con freno, eje hueco & Fabricante (catálogo 622)\\
 Par de salida en traslación & 116\,N\,m por rueda & Cálculo\\
 Freno & $\ge12{,}9$\,N\,m en el eje del motor ($\ge584$\,N\,m en la rueda), cerrado con el carro detenido para excavar & Decisión interna D-TR21; interpretación I-T6\\
 Par de salida de la caja & $\ge584$\,N\,m sostenido por el freno, carro quieto & Cálculo\\
 Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en marcha & Decisión interna D-TR20\\\bottomrule
 \end{tabularx}\end{center}
 
+\subsection*{Selección en el catálogo del Fabricante (Lentax, catálogo 622, rev. 28-10-2022)}
+Motorreductores de engranajes con eje hueco, para montar sobre el eje de la rueda con brazo de torsión. El catálogo exige factor de seguridad del equipo $f_z\ge f_s$ (pág. 10); para mecanismos de traslación de grúas, $f_s=1{,}80$ con 16 a 24\,h de servicio (pág. 13; supuesto S-C06). Candidatos con motor de 0,75\,kW (1\,HP), 4 polos (págs. 25--26):
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}l r r r r r r r X@{}}\toprule
+Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & $f_z$ & $M_f/(M_2 f_z)$ & Freno [N\,m]\\\midrule
+F0T3 & 45{,}81 & 31{,}0 & 19{,}5 & 51{,}3 & 221 & 2{,}95 \okbox & 0{,}90 & 12{,}7\\
+F1T3 & 49{,}64 & 28{,}6 & 18{,}0 & 55{,}6 & 239 & 3{,}95 \okbox & 0{,}62 & 11{,}8\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize $M_2$: momento útil de salida con 0,75\,kW; $M_2 f_z$: capacidad de la caja según el catálogo. $M_f/(M_2 f_z)$: retención al excavar (584\,N\,m, carro quieto) contra esa capacidad. Freno: par mínimo en el eje del motor, $M_f/i$. Se adopta F1T3: verifica $f_z\ge f_s$ con margen y la retención queda en 0{,}62 de la capacidad; el variador lleva la velocidad a 20\,m/min. El par del freno no figura en el catálogo 622: lo confirma el Fabricante (catálogo 320), junto con el par estático admisible de la caja.}
+
 \section{Referencias}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control).
 \item Modelo estructural RISA-3D V19\_V2 y V19\_V2\_Roz, contrapeso 35\,kN: reportes de las 7 posiciones, vínculos M508--M511.
+\item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13, 25--26.
 \item Registro del subproyecto: decisiones internas D-TR11, D-TR17, D-TR18, D-TR20.
 \end{itemize}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
@@ -576,6 +587,7 @@ Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en 
 ID & Dato & Valor adoptado & Estado\\\midrule
 S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge0{,}52$; inercia a sumar con la hoja del motor & a definir\\
 S-C02 & Pendiente de la vía del carro & sin fijar; 0{,}120\,kN por cada 1\,‰ & a definir\\
+S-C06 & Horas de servicio diarias del carro & 16 a 24\,h: $f_s=1{,}8$ (Lentax, pág. 13) & a verificar\\
 S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
