@@ -16,6 +16,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 |
 | Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
+| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) |
 | Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | 10 dic 2026 |
 | Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
 
