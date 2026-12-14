@@ -85,7 +85,7 @@ P.update(
     recomendacion="...",
 )
 B["CASOS"] = [fila("Caso A", P["caso_A"]), fila("Caso B", P["caso_B"])]
-B["REVISIONES"] = [fila("0", P["fecha"], "Primera emisión.")]
+B["REVISIONES"] = [fila("0", P["fecha"], "Emisión.")]
 B["INTERPRETACIONES"] = ["\\item Ninguna."]   # o ["\\item ... — Estado: aprobada el dd/mm."]
 
 # ------------------------------------------------------------------ supuestos

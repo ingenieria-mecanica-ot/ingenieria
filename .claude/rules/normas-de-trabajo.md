@@ -78,12 +78,21 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 ## 7. Memorias técnicas
 
 7.1. Se hacen con la plantilla del departamento (`plantillas/plantilla_memoria.tex` + `calc.py`): LaTeX A4, portada, índice, tabla de normas, datos de entrada, esquemas acotados, ecuaciones con valores sustituidos y resultado enmarcado, alternativas evaluadas, resumen, pendientes y registro de supuestos.
-7.2. Redacción clara, uniforme y precisa. Debe poder seguirla alguien ajeno al proyecto: de dónde sale cada valor, aunque quede larga.
+7.2. Se escribe para un lector que no conoce el tema: alguien sin la más mínima idea de lo que lee tiene que poder seguirla. Redacción clara, uniforme y precisa, con poco texto corrido; de dónde sale cada valor, aunque quede larga.
 7.3. Contiene todo lo hecho o planteado: alternativas, analítico, simulación y conclusiones. Una memoria por tema o por unión.
 7.4. Se cita todo lo citable con bibliografía confiable. Lleva esquemas de geometría y de mallas, y renders con el mismo estilo.
 7.5. Si hay FEA, se desarrolla: software y versión, geometría y simplificaciones, materiales, tipo y orden de elemento, malla, condiciones de borde y cargas justificadas, contactos, convergencia con gráfico, criterio de evaluación, singularidades y validación contra el analítico.
 7.6. Criterio de evaluación FEA: tensión nodal promediada, o refinar hasta que elemental y nodal no difieran.
-7.7. Control de revisiones: Rev. 0, 1, 2… con tabla de cambios.
+7.7. Control de revisiones: Rev. 0, 1, 2…, con una línea por revisión emitida (Rev., fecha y alcance de la emisión).
+7.8. **La memoria es el documento definitivo.** No menciona versiones previas, cambios, errores, iteraciones ni el proceso de trabajo (quién dijo qué, en qué sesión). Lista solo los supuestos vigentes; lo cerrado pasa a dato con su fuente. La historia y las lecciones se registran aparte, en el registro del subproyecto (`ITERACIONES.md` o `LECCIONES.md`, `DECISIONES.md`, `DESCARTES.md`).
+7.9. **Anatomía de cada memoria** (formato C, referencia: `herramientas/calcbook/formato-memoria/g8c.py`):
+   1. Resumen arriba: tabla de verificaciones con demanda, capacidad, relación demanda/capacidad (DCR) y estado; la fila que gobierna en negrita.
+   2. Datos de entrada con un esquema acotado y columnas de datos por pieza; cada símbolo con superíndice de la pieza.
+   3. Primero la demanda (de dónde salen las fuerzas), después las verificaciones.
+   4. Una verificación por modo de falla, con cabecera: título, combinación, demanda, capacidad, DCR y estado.
+   5. Cada paso en bloque propio: título corto, una línea de qué se calcula y por qué, fórmula general, valores con unidades, resultado enmarcado y referencia en cursiva a la derecha (norma y cláusula, o fuente del dato). Pictograma chico con la magnitud del paso en rojo cuando ayuda a entenderla.
+7.10. **Fórmulas y nomenclatura.** No hay fórmulas dentro de los párrafos: van en bloque, paso por paso. Todo símbolo se define donde aparece por primera vez y en una tabla de nomenclatura, con su unidad y su origen. Ningún valor queda sin justificar: cálculo, norma, plano, modelo o supuesto.
+7.11. **Redacción impersonal.** Siempre en forma impersonal ("se verifica", "se adopta"), sin primera persona. No se nombran personas ni roles: el origen de cada dato o criterio se rotula con una categoría fija: **Norma**, **Modelo estructural** (RISA u otro), **CAD**, **Proveedor**, **Tercero**, **Decisión interna** (con su ID), **Supuesto** (con su ID) o **Interpretación** (con su ID).
 
 ## 8. Esquemas y dibujos
 
@@ -173,6 +182,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
 | 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |
 | 2.0 (agregado) | 9 dic 2026 | §6.8: esfuerzos solo del modelo estructural del proyecto; sin modelos paralelos propios. |
 | 2.0 | 8 dic 2026 | Reglas de departamento, no de una persona ni de un proyecto: salen las listas de normas técnicas y los criterios de diseño (pasan a cada subproyecto); se agregan los niveles proyecto, subproyecto y persona; `DESCARTES.md` y handoff maestro; MATLAB en el software. |
