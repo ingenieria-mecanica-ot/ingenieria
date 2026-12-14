@@ -163,7 +163,7 @@ details.hist>.below{margin-top:14px}
   </div>
 
   <section class="below" id="below"></section>
-  <iframe id="extFrame" title="Subpestaña" style="display:none;width:100%;min-height:85vh;border:0;background:transparent"></iframe>
+  <iframe id="extFrame" title="Subpestaña" style="display:none;width:100%;height:600px;border:0;background:transparent"></iframe>
 </div>
 
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},startup:{typeset:false}};</script>
@@ -2984,7 +2984,7 @@ $('#tReset').onclick=resetCam;
 const TABS=['resumen','puente','carro','apoyo','presion'];
 const EXT={sujecion:'sujecion.html',garras:'garras.html',tope:'tope.html',via:'via-apoyo.html'};
 function extFit(){const f=document.getElementById('extFrame');try{const d=f.contentDocument;const t=document.documentElement.getAttribute('data-theme');if(t)d.documentElement.setAttribute('data-theme',t);else d.documentElement.removeAttribute('data-theme');const h=d.documentElement.scrollHeight;if(h>200)f.style.height=(h+20)+'px';}catch(e){}}
-document.getElementById('extFrame').addEventListener('load',()=>{extFit();setTimeout(extFit,800);});
+document.getElementById('extFrame').addEventListener('load',()=>{extFit();setTimeout(extFit,800);try{new ResizeObserver(extFit).observe(document.getElementById('extFrame').contentDocument.body);}catch(e){}});
 new MutationObserver(extFit).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function go(tab){const ex=EXT[tab],fx=document.getElementById('extFrame');
   document.querySelector('.main').style.display=ex?'none':'';document.getElementById('below').style.display=ex?'none':'';fx.style.display=ex?'block':'none';

@@ -166,11 +166,11 @@ const SRC={"vias":"paginas/vias.html"};
 const fr=document.getElementById('vista'), res=document.getElementById('resumen');
 function tema(){try{const d=fr.contentDocument; if(!d) return; const t=document.documentElement.getAttribute('data-theme'); if(t) d.documentElement.setAttribute('data-theme',t); else d.documentElement.removeAttribute('data-theme');}catch(e){}}
 function alto(){try{const h=fr.contentDocument.documentElement.scrollHeight; if(h>200) fr.style.height=(h+20)+'px';}catch(e){}}
-fr.addEventListener('load',()=>{tema(); alto(); setTimeout(alto,800);});
+fr.addEventListener('load',()=>{tema(); alto(); setTimeout(alto,800); try{new ResizeObserver(alto).observe(fr.contentDocument.body);}catch(e){}});
 new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function ir(){const k=(location.hash||'#resumen').slice(1); const s=SRC[k];
  const act=s?k:'resumen'; document.querySelectorAll('.tab').forEach(a=>a.dataset.k===act?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(s){res.style.display='none'; fr.style.display='block'; fr.style.height='85vh'; if(fr.getAttribute('src')!==s) fr.setAttribute('src',s);}
+ if(s){res.style.display='none'; fr.style.display='block'; if(fr.getAttribute('src')!==s) fr.setAttribute('src',s);}
  else{res.style.display=''; fr.style.display='none';}}
 addEventListener('hashchange',ir); ir();
 </script>
