@@ -444,15 +444,18 @@ H=\boxed{5{,}49\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz
 
 \section{Verificaciones}
 \subsection*{Comparación de arreglos de ruedas motrices}
-Se calculan los cuatro arreglos posibles de 2 o 4 ruedas motrices, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); el motor se elige por potencia y por el par de retención al excavar (decisión interna D-TR21).
+Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 4 ruedas (M508, M509, M510, M511) & 4 & 0{,}144 & 0{,}55 $\to$ 2{,}20 & 5{,}49 & 0{,}153 & 584 & 1{,}12 & \okbox\\
 2 del lado z = +750 (M508, M511) & 2 & 0{,}067 & 1{,}11 $\to$ 3{,}00 & 5{,}32 & 0{,}180 & 767 & 3{,}32 & \okbox\\
 2 del lado z = −750 (M509, M510) & 2 & 0{,}289 & 1{,}11 $\to$ 1{,}50 & 6{,}79 & 1{,}048 & -- & 5{,}88 & \nobox\\
+2 en el eje x− (M508, M509) & 2 & 0{,}289 & 1{,}11 $\to$ 4{,}00 & 5{,}49 & 0{,}313 & -- & 3{,}15 & \nobox\\
+2 en el eje x+ (M510, M511) & 2 & 0{,}253 & 1{,}11 $\to$ 4{,}00 & 5{,}49 & 0{,}301 & -- & 2{,}17 & \nobox\\
 2 en diagonal (M508, M510) & 2 & 0{,}253 & 1{,}11 $\to$ 4{,}00 & 5{,}49 & 0{,}312 & -- & 2{,}17 & \nobox\\
+2 en la otra diagonal (M509, M511) & 2 & 0{,}289 & 1{,}11 $\to$ 4{,}00 & 5{,}49 & 0{,}398 & -- & 3{,}15 & \nobox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Con 2 ruedas del lado $z=-750$ o en diagonal, las ruedas motrices del riel $z=-750$ quedan casi descargadas y patinan: no verifican.}
+{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera.}
 
 \textbf{Motor según cómo se retiene el carro al excavar.} Con freno en el motorreductor, el variador detiene el carro y el freno lo retiene: el motor se elige solo por potencia y el freno tiene que dar $M_f/i$ en el eje del motor. Sin freno, el motor tiene que retener a velocidad cero, con encoder, y se elige también por par.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r@{}}\toprule

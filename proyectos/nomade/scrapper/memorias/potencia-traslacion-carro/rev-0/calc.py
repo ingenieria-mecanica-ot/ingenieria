@@ -15,7 +15,10 @@ C = json.load(open(HERE / 'cargas_carro_v19v2.json'))
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33   # 97–132: casos II con rozamiento (corrida _Roz)
 B = ('M508', 'M509', 'M510', 'M511')
 LADO_MAS, LADO_MENOS = ('M508', 'M511'), ('M509', 'M510')       # z = +750 y z = −750 en RISA
-CONF = {'4 ruedas': B, '2 del lado z = +750': LADO_MAS, '2 del lado z = −750': LADO_MENOS, '2 en diagonal': ('M508', 'M510')}
+CONF = {'4 ruedas': B,
+        '2 del lado z = +750': LADO_MAS, '2 del lado z = −750': LADO_MENOS,              # 2 en una testera
+        '2 en el eje x−': ('M508', 'M509'), '2 en el eje x+': ('M510', 'M511'),           # 1 por testera, misma X
+        '2 en diagonal': ('M508', 'M510'), '2 en la otra diagonal': ('M509', 'M511')}     # 1 por testera, X opuestas
 REC = '4 ruedas'                  # D-TR20: 4 motores con freno, 2 por testera
 
 TRAS = {'I': (14, 15), 'II': (42, 43, 44, 45, 121, 122, 123, 124)}   # I-2 y II-2; 121–124 solo en las corridas _Roz (II-2 con −BLC 41)
@@ -343,11 +346,11 @@ Viento & No hay: todo va bajo la carpa & Decisión interna (alcance del proyecto
 tx.append(r"""
 \section{Verificaciones}
 \subsection*{Comparación de arreglos de ruedas motrices}
-Se calculan los cuatro arreglos posibles de 2 o 4 ruedas motrices, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); el motor se elige por potencia y por el par de retención al excavar (decisión interna D-TR21).
+Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 """ + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Psel'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Con 2 ruedas del lado $z=-750$ o en diagonal, las ruedas motrices del riel $z=-750$ quedan casi descargadas y patinan: no verifican.}
+{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera.}
 
 \textbf{Motor según cómo se retiene el carro al excavar.} Con freno en el motorreductor, el variador detiene el carro y el freno lo retiene: el motor se elige solo por potencia y el freno tiene que dar $M_f/i$ en el eje del motor. Sin freno, el motor tiene que retener a velocidad cero, con encoder, y se elige también por par.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r@{}}\toprule
