@@ -85,14 +85,14 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 7.6. Criterio de evaluación FEA: tensión nodal promediada, o refinar hasta que elemental y nodal no difieran.
 7.7. Control de revisiones: Rev. 0, 1, 2…, con una línea por revisión emitida (Rev., fecha y alcance de la emisión).
 7.8. **La memoria es el documento definitivo.** No menciona versiones previas, cambios, errores, iteraciones ni el proceso de trabajo (quién dijo qué, en qué sesión). Lista solo los supuestos vigentes; lo cerrado pasa a dato con su fuente. La historia y las lecciones se registran aparte, en el registro del subproyecto (`ITERACIONES.md` o `LECCIONES.md`, `DECISIONES.md`, `DESCARTES.md`).
-7.9. **Anatomía de cada memoria** (formato C, referencia: `herramientas/calcbook/formato-memoria/g8c.py`):
+7.9. **Anatomía de cada memoria** (formato C). El estándar completo está en `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`; el ejemplo de referencia es `herramientas/calcbook/formato-memoria/g8c.py`. Si este punto y el estándar difieren, manda el estándar:
    1. Resumen arriba: tabla de verificaciones con demanda, capacidad, relación demanda/capacidad (DCR) y estado; la fila que gobierna en negrita.
    2. Datos de entrada con un esquema acotado y columnas de datos por pieza; cada símbolo con superíndice de la pieza.
    3. Primero la demanda (de dónde salen las fuerzas), después las verificaciones.
    4. Una verificación por modo de falla, con cabecera: título, combinación, demanda, capacidad, DCR y estado.
    5. Cada paso en bloque propio: título corto, una línea de qué se calcula y por qué, fórmula general, valores con unidades, resultado enmarcado y referencia en cursiva a la derecha (norma y cláusula, o fuente del dato). Pictograma chico con la magnitud del paso en rojo cuando ayuda a entenderla.
-7.10. **Fórmulas y nomenclatura.** No hay fórmulas dentro de los párrafos: van en bloque, paso por paso. Todo símbolo se define donde aparece por primera vez y en una tabla de nomenclatura, con su unidad y su origen. Ningún valor queda sin justificar: cálculo, norma, plano, modelo o supuesto.
-7.11. **Redacción impersonal.** Siempre en forma impersonal ("se verifica", "se adopta"), sin primera persona. No se nombran personas ni roles: el origen de cada dato o criterio se rotula con una categoría fija: **Norma**, **Modelo estructural** (RISA u otro), **CAD**, **Proveedor**, **Tercero**, **Decisión interna** (con su ID), **Supuesto** (con su ID) o **Interpretación** (con su ID).
+7.10. **Fórmulas y nomenclatura.** No hay fórmulas dentro de los párrafos: van en bloque, paso por paso. Todo símbolo se define donde aparece por primera vez y en una tabla de nomenclatura, con su unidad y su origen. Ningún valor queda sin justificar: cálculo, norma, plano, modelo o supuesto. Párrafos de hasta tres renglones; lo que no entra va a una tabla o a un esquema.
+7.11. **Redacción impersonal.** Siempre en forma impersonal ("se verifica", "se adopta"), sin primera persona. No se nombran personas ni roles: el origen de cada dato o criterio se rotula con una categoría fija: **Norma**, **Modelo estructural** (RISA u otro), **CAD**, **Proveedor**, **Fabricante**, **Tercero**, **Decisión interna** (con su ID), **Supuesto** (con su ID) o **Interpretación** (con su ID).
 
 ## 8. Esquemas y dibujos
 

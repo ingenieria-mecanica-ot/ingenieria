@@ -28,9 +28,10 @@ Cargar en `calc.py` cada dato con su fuente en un comentario:
 - Orden de magnitud y sentido físico de cada resultado.
 
 ## 2 bis. Forma (normas §7.7–7.11)
+- Estándar completo: `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (manda sobre este resumen).
 - Formato C para toda memoria: resumen con DCR arriba → datos con esquema → demanda → una verificación por modo con cabecera → pasos en bloque (qué y por qué en una línea, fórmula, valores, resultado enmarcado, referencia en cursiva). Referencia: `herramientas/calcbook/formato-memoria/g8c.py`.
 - Lector sin la menor idea del tema. Nada de fórmulas dentro de párrafos. Todo símbolo definido con unidad y origen (también en la tabla de nomenclatura). Ningún número sin justificar.
-- Impersonal ("se verifica"), sin personas ni roles: fuentes rotuladas Norma / Modelo estructural / CAD / Proveedor / Tercero / Decisión interna (ID) / Supuesto (ID) / Interpretación (ID).
+- Impersonal ("se verifica"), sin personas ni roles: fuentes rotuladas Norma / Modelo estructural / CAD / Proveedor / Fabricante / Tercero / Decisión interna (ID) / Supuesto (ID) / Interpretación (ID).
 - Definitiva: sin versiones previas, cambios, errores ni iteraciones; una línea por revisión (Rev., fecha, alcance). La historia va a `ITERACIONES.md` / `LECCIONES.md` del subproyecto.
 
 ## 3. Contenido obligatorio
