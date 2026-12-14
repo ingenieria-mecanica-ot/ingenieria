@@ -79,15 +79,20 @@ def eval_nudo(T, d, lc, n, cs):
     return res
 
 
+P40 = 'RUEDA IZQ - CENTRO DERECHO'      # corrida hecha con contrapeso de 40 kN (aviso del 14 dic): se informa aparte
+
+
 def estatica(T, C, nudos):
-    best = {}
+    """Devuelve (mejor con las 7 posiciones, mejor sin la posición corrida con 40 kN)."""
+    best, sin = {}, {}
     for p, d, lc in C.estatica():
         cs = B.caso(lc)
         for n in nudos:
             for cid, r in eval_nudo(T, d, lc, n, cs).items():
-                if r['dcr'] > best.get(cid, dict(dcr=-1))['dcr']:
-                    best[cid] = dict(dcr=r['dcr'], nudo=n, pos=p, lc=lc, caso=cs, res=r)
-    return best
+                for B_, ok in ((best, True), (sin, p != P40)):
+                    if ok and r['dcr'] > B_.get(cid, dict(dcr=-1))['dcr']:
+                        B_[cid] = dict(dcr=r['dcr'], nudo=n, pos=p, lc=lc, caso=cs, res=r)
+    return best, sin
 
 
 def fatiga(T, C, nudos):
@@ -100,8 +105,9 @@ def fatiga(T, C, nudos):
             ext = {k: (b, *ND.extremo(d, lc, b)) for k, b in R.items()}
             for mid, f in T['fatiga'](d, lc, n, R, inst, ext):
                 ser.setdefault((mid, n), []).append((f / B.NU['I'], p, lc))
-    out = {}
-    for (mid, n), L in ser.items():
+    out, out_sin = {}, {}
+    for (mid, n), L0 in ser.items():
+      for L, O in ((L0, out), ([x for x in L0 if x[1] != P40], out_sin)):
         v = np.array([a for a, _, _ in L])
         smax, sotro, kap, i = B.ciclo(v)
         det = T['detalles'][mid.split('@')[0]]
@@ -110,9 +116,9 @@ def fatiga(T, C, nudos):
         else:
             cap = B.sigma_D(cic['clase'], det['grupo'], kap, smax, det['Fy'])
         r = dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, cap=cap, dcr=abs(smax) / cap, pos=L[i][1], lc=L[i][2])
-        if r['dcr'] > out.get(mid, dict(dcr=-1))['dcr']:
-            out[mid] = r
-    return cic, out
+        if r['dcr'] > O.get(mid, dict(dcr=-1))['dcr']:
+            O[mid] = r
+    return cic, out, out_sin
 
 
 def limpiar(o):
@@ -129,3 +135,15 @@ def limpiar(o):
 
 def guardar(path, **kw):
     json.dump(limpiar(kw), open(path, 'w'), indent=1, ensure_ascii=False, default=str)
+
+
+def geometria(T, d, n):
+    """Datos geométricos de cada cartela (iguales en todos los nudos del tipo, salvo el signo)."""
+    R, inst = instancias(T, d, n)
+    g = {}
+    for c, cc, b in inst:
+        g[c['id']] = dict(th=abs(cc.th_deg), sW=cc.sW, Lov=cc.Lov, eb=cc.eb, ec=cc.ec, abar=cc.abar, bbar=cc.bbar,
+                          Lfree=cc.Lfree, bW=cc.W['b'], b0=cc.W['b0'], lb=cc.lb, lc=cc.lc, poli=c['poli'], t=c['t'],
+                          viga=c['viga'], columna=c['columna'], barra=B.SHAPE[b['set']], viga_n=c['viga_n'],
+                          col_n=c['col_n'], h=c['h'], ranura=cc.ranura)
+    return g

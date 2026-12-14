@@ -85,9 +85,9 @@ def _long(Rk, Mk, N, B_, t, fo, t1=6.35):
 
 def caras(res, ext, fo):
     out = []
-    F = sum(ext[k][2] for k in ('C', 'P+', 'P-')); M = sum(ext[k][3] for k in ('C', 'P+', 'P-'))
-    Mtop = M[2] + 0.06 * F[0]
-    out.append(('cordon_sup', _long(F[1], Mtop, 422.6, 120, T_CORD, fo)))
+    for s in '+-':                                     # cara superior del cordón bajo cada G8 (UFM: Vb y Mb, D-91)
+        fb = res['G8' + s + '.filete_viga']
+        out.append(('cordon_sup_G8' + s, _long(fb['F'][1], fb['M'][2], 176.3, 120, T_CORD, fo)))
     for s in '+-':
         fb = res['G5' + s + '.filete_viga']
         out.append(('cordon_lat_G5' + s, _long(fb['F'][1], fb['M'][2], 140.2, 120, T_CORD, fo)))
@@ -150,9 +150,10 @@ def main():
     d0 = C.roz[risa.POS[0]]
     nudos = ND.nudos_por_firma(d0, 250, FIRMA)
     print('nudos A:', len(nudos), nudos)
-    est = TP.estatica(TIPO, C, nudos)
-    cic, fat = TP.fatiga(TIPO, C, nudos)
-    TP.guardar(AQUI / 'datos.json', nudos=nudos, estatica=est, fatiga=fat, ciclos=cic)
+    est, est35 = TP.estatica(TIPO, C, nudos)
+    cic, fat, fat35 = TP.fatiga(TIPO, C, nudos)
+    TP.guardar(AQUI / 'datos.json', nudos=nudos, estatica=est, estatica35=est35, fatiga=fat, fatiga35=fat35, ciclos=cic,
+               geo=TP.geometria(TIPO, C.roz[risa.POS[0]], nudos[0]))
     for k, r in sorted(est.items(), key=lambda kv: -kv[1]['dcr']):
         print(f"{k:24s} {r['dcr']:.3f} {r['nudo']} {r['pos'][:12]} LC{r['lc']} {r['caso']}")
     # fatiga: peor por familia

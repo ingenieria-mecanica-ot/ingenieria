@@ -72,6 +72,28 @@ def solidos(f):
     return out
 
 
+NOMBRES = {}
+
+
+def _recorte(tri, lo, hi):
+    """Recorte de un polígono contra la caja [lo, hi] (Sutherland–Hodgman, 6 planos)."""
+    P = list(tri)
+    for ax in range(3):
+        for lim, sg in ((lo[ax], 1), (hi[ax], -1)):
+            Q = []
+            for k in range(len(P)):
+                a, b = P[k], P[(k + 1) % len(P)]
+                da, db = sg * (a[ax] - lim), sg * (b[ax] - lim)
+                if da >= 0:
+                    Q.append(a)
+                if da * db < 0:
+                    Q.append(a + (b - a) * da / (da - db))
+            P = Q
+            if not P:
+                return np.zeros((0, 3))
+    return np.array(P)
+
+
 def vista(f, png, c, R=350, elev=25, azim=-60, titulo=''):
     S = solidos(f)
     c = np.array(c, float)
@@ -82,15 +104,14 @@ def vista(f, png, c, R=350, elev=25, azim=-60, titulo=''):
         if len(T) == 0:
             continue
         cen = T.reshape(-1, 3)
-        if np.min(np.abs(cen - c).max(axis=1)) > R:
+        lo, hi = T.min(axis=1), T.max(axis=1)              # triángulos cuya caja toca el cubo (barras largas incluidas)
+        T2 = T[np.all((lo <= c + R) & (hi >= c - R), axis=1)]
+        T2 = [p for p in (_recorte(t, c - R, c + R) for t in T2) if len(p) >= 3]
+        if not T2:
             continue
-        T2 = T[np.any(np.abs(T - c).max(axis=2) < R, axis=1)]
-        T2 = np.clip(T2, c - R, c + R)
-        if len(T2) == 0:
-            continue
-        k = nom.split('_')[-1][:14]
+        k = NOMBRES.get(nom.split('_')[-1][:14], nom.split('_')[-1][:14])
         col.setdefault(k, pal[len(col) % 20])
-        pc = Poly3DCollection(T2[:, :, [2, 0, 1]] - c[[2, 0, 1]], facecolor=col[k], edgecolor='none', alpha=0.85)
+        pc = Poly3DCollection([p[:, [2, 0, 1]] - c[[2, 0, 1]] for p in T2], facecolor=col[k], edgecolor='none', alpha=0.85)
         ax.add_collection3d(pc)
     for k, v in col.items():
         ax.plot([], [], [], color=v, lw=6, label=k)
@@ -98,7 +119,7 @@ def vista(f, png, c, R=350, elev=25, azim=-60, titulo=''):
     ax.set_xlim(-R, R); ax.set_ylim(-R, R); ax.set_zlim(-R, R)
     ax.set_xlabel('z STEP (largo)'); ax.set_ylabel('x (transv.)'); ax.set_zlabel('y (vert.)')
     ax.view_init(elev, azim); ax.set_title(titulo)
-    fig.savefig(png, dpi=80, bbox_inches='tight'); plt.close(fig)
+    fig.savefig(png, dpi=160, bbox_inches='tight'); plt.close(fig)
 
 
 if __name__ == '__main__':
