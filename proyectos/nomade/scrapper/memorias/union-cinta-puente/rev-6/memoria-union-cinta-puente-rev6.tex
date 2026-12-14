@@ -138,7 +138,7 @@
 %     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
 \newif\ifsupuestos
 %% BEGIN:FLAG_SUPUESTOS
-\supuestostrue
+\supuestosfalse
 %% END:FLAG_SUPUESTOS
 
 % --- Macros de verificación y marcas de datos
@@ -268,7 +268,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-U07 mínimo del ciclo de $F_t$ en el apoyo fijo; S-033 estructura de los reportes de RISA V19.
+
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -360,7 +360,7 @@ Medidas de los STEP del apoyo fijo y de los DXF de corte del deslizante (Proveed
 Poste & 80×80×6,35, alto 190,95 (fijos) y 197,3 (deslizantes) sobre la TS & Los 22 apoyos\\
 Asiento & Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: ¼″, 150 × 200 (la L asiento–chapa se calcula con 94: lado seguro) & Corte láser\\
 Chapa vertical & 80 × 200, ½″ en los fijos y ⅜″ en los deslizantes; cara interior a 24,5 del eje del poste (alma de la UPN) & Los 22 apoyos\\
-Calce & 6,35 × 20 × 180, con filete 5 a los dos lados & Bajo el ala de la UPN\\
+Calce & 6,35 × 20 × 180, con filete 6 a los dos lados & Bajo el ala de la UPN\\
 Bulones del fijo & 2 M20×50 ISO 7412 10.9 pretensados, a $\pm$60 y a 50 sobre el asiento & 2 apoyos fijos\\
 Grapa del deslizante & Grapa ½″ 80×64 soldada (2 filetes de 8) al suplemento ¾″ 63,5×80; 1 M20×70 ISO 7412 10.9 pretensado a 68 del eje del poste & 20 apoyos deslizantes\\
 Cartelas G10 & 65×65×6,35, despunte 10×10, chaflán 32,5; filetes de 55 a la TS y al poste & Cortadas del tubo 120×120×6,35\\
@@ -395,35 +395,36 @@ Resistencia: rige AISC 360-22 (LRFD). Fatiga: rige ISO 5049-1. En negrita, la ve
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos fijos (2): resistencia, AISC 360-22}\\\cmidrule(r){1-3}
 \textbf{Fijo: separación y bordes de los agujeros} & \textbf{0{,}87} & \okbox\\
 Filete asiento–poste (6, contorno), fijo & 0{,}78 & \okbox\\
-Filete cartela–poste (5 doble, 55) con la excentricidad de \ensuremath{F_{c}} & 0{,}71 & \okbox\\
+Filete cartela–poste (6 doble, 55) con la excentricidad de \ensuremath{F_{c}} & 0{,}61 & \okbox\\
 Cubrejuntas 50×150, fijo: filete al TS y chapa & 0{,}61 & \okbox\\
+TS bajo el poste fijo (M42), con torsión: code check de RISA (UC con φ) & 0{,}57 & \okbox\\
 Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas) & 0{,}54 & \okbox\\
 Voladizo (fijo): interacción σ–τ (von Mises), misma combinación & 0{,}53 & \okbox\\
-Poste fijo: code check de RISA (UC con φ) & 0{,}49 & \okbox\\
 Bulones del fijo (2 M20 10.9 pretensados): deslizamiento con H, \ensuremath{M_{z}} y tracción & 0{,}47 & \okbox\\
-Cara del TS bajo la cartela & 0{,}41 & \okbox\\
+Poste fijo: code check de RISA (UC con φ) & 0{,}46 & \okbox\\
+Cara del TS bajo la cartela & 0{,}43 & \okbox\\
 Torsión del TS bajo el poste fijo (Bredt, RISA V19\_Roz) & 0{,}37 & \okbox\\
 Pata horizontal (fijo): flexión local en el voladizo & 0{,}31 & \okbox\\
-Pandeo de la cartela G10 (borde libre: el chaflán) & 0{,}29 & \okbox\\
+Pandeo de la cartela G10 (borde libre: el chaflán) & 0{,}31 & \okbox\\
 L asiento + chapa (fijo): torsión de cada voladizo & 0{,}21 & \okbox\\
-Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo & 0{,}20 & \okbox\\
 Asiento (fijo): faja transversal entre las paredes del poste & 0{,}18 & \okbox\\
 Paredes laterales del TS bajo el frente comprimido del poste & 0{,}18 & \okbox\\
 Chapa vertical (fijo): flexión & 0{,}17 & \okbox\\
+Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo & 0{,}16 & \okbox\\
 Chapa vertical ½″ del fijo: bloque de corte & 0{,}13 & \okbox\\
 L asiento + chapa (fijo): momento longitudinal del poste & 0{,}13 & \okbox\\
-Filetes chapa vertical–asiento (6 + 5), fijo & 0{,}12 & \okbox\\
+Filetes chapa vertical–asiento (6 + 6), fijo & 0{,}10 & \okbox\\
 L asiento + chapa (fijo): voladizo de 60 a flexión vertical & 0{,}02 & \okbox\\
 Bulones del fijo: tracción con palanca & 0{,}01 & \okbox\\
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos fijos (2): fatiga, ISO 5049-1}\\\cmidrule(r){1-3}
 \textbf{Filete asiento–poste (6, fijo)} & \textbf{0{,}66} & \okbox\\
-Garganta de las cubrejuntas (fijo), corte alternado & 0{,}65 & \okbox\\
 TS bajo el poste fijo: tensión normal global en los pies de filete & 0{,}61 & \okbox\\
+Garganta de las cubrejuntas (fijo), corte alternado & 0{,}54 & \okbox\\
 Poste fijo: pies de filete de cartelas y cubrejuntas & 0{,}53 & \okbox\\
 TS bajo el poste fijo: torsión alternada & 0{,}32 & \okbox\\
 Chapa vertical: pie de los filetes (metal base) (fijo, ½″, asiento 94) & 0{,}31 & \okbox\\
 Asiento: pie de los filetes de la chapa vertical (fijo, ½″, asiento 94) & 0{,}24 & \okbox\\
-Filete 5 chapa vertical–asiento (fijo, ½″, asiento 94) & 0{,}14 & \okbox\\
+Filete 6 chapa vertical–asiento (fijo, ½″, asiento 94) & 0{,}12 & \okbox\\
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos deslizantes (20): resistencia, AISC 360-22}\\\cmidrule(r){1-3}
 \textbf{Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)} & \textbf{0{,}82} & \okbox\\
 Voladizo (deslizante): interacción σ–τ (von Mises), misma combinación & 0{,}79 & \okbox\\
@@ -434,16 +435,16 @@ Asiento (deslizante): faja transversal entre las paredes del poste & 0{,}31 & \o
 Grapa + suplemento soldados: retroceso, roce a lo largo y giro (rozamiento suplemento–asiento) & 0{,}28 & \okbox\\
 L asiento + chapa (deslizante): torsión de cada voladizo & 0{,}25 & \okbox\\
 Ala inferior de la UPN 140 (cinta): flexión local por la nariz & 0{,}20 & \okbox\\
-Poste deslizante: code check de RISA (UC con φ) & 0{,}16 & \okbox\\
+Poste deslizante: code check de RISA (UC con φ) & 0{,}15 & \okbox\\
 Chapa vertical (deslizante): flexión & 0{,}14 & \okbox\\
 Chapa vertical ⅜″: flexión por el empuje & 0{,}14 & \okbox\\
 Cubrejuntas 50×150, deslizante: filete al TS y chapa & 0{,}12 & \okbox\\
-Filete asiento–poste (5, contorno), deslizante & 0{,}12 & \okbox\\
+Filete asiento–poste (6, contorno), deslizante & 0{,}10 & \okbox\\
 Agujero de la grapa y del asiento: aplastamiento y desgarro & 0{,}08 & \okbox\\
 Grapa ½″: flexión de la nariz por el levantamiento & 0{,}08 & \okbox\\
 Contacto punta del ala de la UPN – canto del suplemento & 0{,}07 & \okbox\\
-Filetes chapa vertical–asiento (5 + 5), deslizante & 0{,}07 & \okbox\\
 Asiento del deslizante: punzonado bajo la arandela & 0{,}06 & \okbox\\
+Filetes chapa vertical–asiento (6 + 6), deslizante & 0{,}05 & \okbox\\
 Bulón M20 HV 10.9 pretensado: tracción adicional (palanca) & 0{,}04 & \okbox\\
 Bulón de la grapa: corte si desliza (respaldo) & 0{,}03 & \okbox\\
 Filetes grapa–suplemento (2 × 8, longitudinales): corte & 0{,}01 & \okbox\\
@@ -453,9 +454,9 @@ L asiento + chapa (deslizante): voladizo de 60 a flexión vertical & 0{,}01 & \o
 Asiento: pie de los filetes de la chapa vertical (deslizante, chapa ⅜″, asiento ¼″) & 0{,}42 & \okbox\\
 Fatiga: grapa en el extremo de los filetes (flexión de la nariz) & 0{,}33 & \okbox\\
 Chapa vertical: pie de los filetes (metal base) (deslizante, chapa ⅜″, asiento ¼″) & 0{,}30 & \okbox\\
-Filete asiento–poste (5, deslizante) & 0{,}23 & \okbox\\
+Filete asiento–poste (6, deslizante) & 0{,}19 & \okbox\\
 Poste deslizante: pies de filete de cartelas y cubrejuntas & 0{,}15 & \okbox\\
-Filete 5 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″) & 0{,}10 & \okbox\\
+Filete 6 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″) & 0{,}08 & \okbox\\
 Fatiga: filetes grapa–suplemento, corte (clase C) & 0{,}03 & \okbox\\
 \bottomrule\end{longtable}\end{center}
 % =====================================================================
@@ -654,40 +655,40 @@ S_L &= \frac{I_L}{h-y_c} = \frac{1\,135\,600}{80-23{,}04} = \boxed{19\,937\,\mat
 \section{Soldaduras de la cabeza}
 % =====================================================================
 \subsection{Filetes chapa vertical–asiento}
-\chequeo{Filetes chapa vertical–asiento (6 + 5), fijo}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{25,6~MPa}{216,0~MPa}{0{,}12}{\okbox}
-\par\noindent{\small Los dos filetes que unen la chapa vertical al asiento (6 exterior y 5 interior) toman el momento y el corte del pie de la chapa (fijo).}\par\medskip
+\chequeo{Filetes chapa vertical–asiento (6 + 6), fijo}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{20,9~MPa}{216,0~MPa}{0{,}10}{\okbox}
+\par\noindent{\small Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (fijo).}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el poste M306 y esfuerzos del poste en la estación 4 (cabeza)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_v=15{,}26\,\mathrm{kN}$ & $F_t=-5{,}87\,\mathrm{kN}$ & $M_y=0{,}39\,\mathrm{kN\,m}$ \\ $M_z=-1{,}80\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Brazo entre los filetes}{Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}z &= t+\frac{w_{ext}}{3}+\frac{w_{int}}{3} = 12{,}7+\frac{6}{3}+\frac{5}{3} = \boxed{16{,}37\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Geometría}
-\paso{Tensión normal en la garganta del filete interior}{Par $|F_t|\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|F_t|\,e}{200\,z\,a_{int}} = \frac{5865\cdot50{,}0}{200\cdot16{,}37\cdot3{,}53} = \boxed{25{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
-\paso{Corte en las gargantas}{La fuerza transversal se reparte en los dos filetes.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{|F_t|}{200\,(a_{ext}+a_{int})} = \frac{5865}{200\cdot(4{,}24+3{,}53)} = \boxed{3{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\paso{Resultante en la garganta}{Suma vectorial.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{25{,}6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
+\paso{Brazo entre los filetes}{Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}z &= t+\frac{w_{ext}}{3}+\frac{w_{int}}{3} = 12{,}7+\frac{6}{3}+\frac{6}{3} = \boxed{16{,}70\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Geometría}
+\paso{Tensión normal en la garganta del filete interior}{Par $|F_t|\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|F_t|\,e}{200\,z\,a_{int}} = \frac{5865\cdot50{,}0}{200\cdot16{,}70\cdot4{,}24} = \boxed{20{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
+\paso{Corte en las gargantas}{La fuerza transversal se reparte en los dos filetes.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{|F_t|}{200\,(a_{ext}+a_{int})} = \frac{5865}{200\cdot(4{,}24+4{,}24)} = \boxed{3{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Resultante en la garganta}{Suma vectorial.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{21{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{25{,}6}{216{,}0} = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}15, factor de seguridad sin $\nu$ 9{,}78; Shigley 9.ª ed. con cargas de servicio: $n=8{,}85$.}
-\chequeo{Filetes chapa vertical–asiento (5 + 5), deslizante}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · DERECHA-CENTRO 35}{14,3~MPa}{216,0~MPa}{0{,}07}{\okbox}
-\par\noindent{\small Los dos filetes que unen la chapa vertical al asiento (5 exterior y 5 interior) toman el momento y el corte del pie de la chapa (deslizante).}\par\medskip
-\par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el poste M282 y esfuerzos del poste en la estación 4 (cabeza)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_v=4{,}48\,\mathrm{kN}$ & $F_t=-2{,}99\,\mathrm{kN}$ & $M_y=0{,}20\,\mathrm{kN\,m}$ \\ $M_z=0{,}12\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Brazo entre los filetes}{Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}z &= t+\frac{w_{ext}}{3}+\frac{w_{int}}{3} = 9{,}5+\frac{5}{3}+\frac{5}{3} = \boxed{12{,}86\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Geometría}
-\paso{Tensión normal en la garganta del filete interior}{Par $|F_t|\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|F_t|\,e}{200\,z\,a_{int}} = \frac{2991\cdot43{,}2}{200\cdot12{,}86\cdot3{,}53} = \boxed{14{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
-\paso{Corte en las gargantas}{La fuerza transversal se reparte en los dos filetes.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{|F_t|}{200\,(a_{ext}+a_{int})} = \frac{2991}{200\cdot(3{,}53+3{,}53)} = \boxed{2{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\paso{Resultante en la garganta}{Suma vectorial.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{14{,}4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{20{,}9}{216{,}0} = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}13, factor de seguridad sin $\nu$ 11{,}91; Shigley 9.ª ed. con cargas de servicio: $n=10{,}62$.}
+\chequeo{Filetes chapa vertical–asiento (6 + 6), deslizante}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · DERECHA-CENTRO 35}{11,4~MPa}{216,0~MPa}{0{,}05}{\okbox}
+\par\noindent{\small Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (deslizante).}\par\medskip
+\par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el poste M282 y esfuerzos del poste en la estación 4 (cabeza)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_v=4{,}49\,\mathrm{kN}$ & $F_t=-2{,}97\,\mathrm{kN}$ & $M_y=0{,}20\,\mathrm{kN\,m}$ \\ $M_z=0{,}00\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
+\paso{Brazo entre los filetes}{Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}z &= t+\frac{w_{ext}}{3}+\frac{w_{int}}{3} = 9{,}5+\frac{6}{3}+\frac{6}{3} = \boxed{13{,}53\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Geometría}
+\paso{Tensión normal en la garganta del filete interior}{Par $|F_t|\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|F_t|\,e}{200\,z\,a_{int}} = \frac{2973\cdot43{,}2}{200\cdot13{,}53\cdot4{,}24} = \boxed{11{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
+\paso{Corte en las gargantas}{La fuerza transversal se reparte en los dos filetes.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{|F_t|}{200\,(a_{ext}+a_{int})} = \frac{2973}{200\cdot(4{,}24+4{,}24)} = \boxed{1{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Resultante en la garganta}{Suma vectorial.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{11{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{14{,}3}{216{,}0} = \boxed{0{,}07}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}09, factor de seguridad sin $\nu$ 15{,}48; Shigley 9.ª ed. con cargas de servicio: $n=15{,}63$.}
-\chequeo{Filete 5 chapa vertical–asiento (fijo, ½″, asiento 94)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}14}{\okbox}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{11{,}4}{216{,}0} = \boxed{0{,}05}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}07, factor de seguridad sin $\nu$ 19{,}61; Shigley 9.ª ed. con cargas de servicio: $n=18{,}76$.}
+\chequeo{Filete 6 chapa vertical–asiento (fijo, ½″, asiento 94)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}12}{\okbox}
 \par\noindent{\small El filete interior chapa vertical–asiento cambia de tensión con el empuje transversal de la cinta en cada pasada del carro (fijo).}\par\medskip
-\paso{Tensión de servicio}{Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\,z\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{F_t\,e}{200\,z\,a_{int}}\cdot\frac{1}{1{,}5},\qquad \sigma_{max} = \boxed{-16{,}9\,\mathrm{MPa}},\quad \sigma_{min} = \boxed{-11{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
-\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-11{,}8}{-16{,}9} = \boxed{0{,}70}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
+\paso{Tensión de servicio}{Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\,z\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{F_t\,e}{200\,z\,a_{int}}\cdot\frac{1}{1{,}5},\qquad \sigma_{max} = \boxed{-13{,}8\,\mathrm{MPa}},\quad \sigma_{min} = \boxed{-9{,}6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
+\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-9{,}6}{-13{,}8} = \boxed{0{,}70}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{117{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}14}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (452, K4), t.21}
-\control{Shigley 9.ª ed. con cargas de servicio: $n=5{,}54$.}
-\chequeo{Filete 5 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}10}{\okbox}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (452, K4), t.21}
+\control{Shigley 9.ª ed. con cargas de servicio: $n=6{,}78$.}
+\chequeo{Filete 6 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}08}{\okbox}
 \par\noindent{\small El filete interior chapa vertical–asiento cambia de tensión con el empuje transversal de la cinta en cada pasada del carro (deslizante).}\par\medskip
-\paso{Tensión de servicio}{Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\,z\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{F_t\,e}{200\,z\,a_{int}}\cdot\frac{1}{1{,}5},\qquad \sigma_{max} = \boxed{-6{,}2\,\mathrm{MPa}},\quad \sigma_{min} = \boxed{-1{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
-\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-1{,}9}{-6{,}2} = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
+\paso{Tensión de servicio}{Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\,z\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{F_t\,e}{200\,z\,a_{int}}\cdot\frac{1}{1{,}5},\qquad \sigma_{max} = \boxed{-4{,}9\,\mathrm{MPa}},\quad \sigma_{min} = \boxed{-1{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
+\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{-1{,}5}{-4{,}9} = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{63{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (452, K4), t.21}
-\control{Shigley 9.ª ed. con cargas de servicio: $n=11{,}66$.}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (452, K4), t.21}
+\control{Shigley 9.ª ed. con cargas de servicio: $n=14{,}71$.}
 
 \subsection{Filete asiento–poste}
 \begin{figure}[H]\centering\includegraphics[page=4,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}\caption{Filete asiento–poste del fijo en planta: contorno del poste 80×80 con filete de 6 en todo el perímetro y la distribución lineal de la tensión normal.}\label{fig:w6}\end{figure}\chequeo{Filete asiento–poste (6, contorno), fijo}{Barra M308 · LC 115 (caso II, $\nu=1,33$) · RUEDA DER - CENTRO IZQUIERDO 35}{168,5~MPa}{216,0~MPa}{0{,}78}{\okbox}
@@ -711,17 +712,17 @@ f_v &= \Big(\frac{\sqrt{V_y^2+V_z^2}}{L_w}+\frac{|T|\,r_{max}}{I_y+I_z}\Big)\fra
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{116{,}6}{216{,}0} = \boxed{0{,}54}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}60, factor de seguridad sin $\nu$ 2{,}20.}
-\chequeo{Filete asiento–poste (5, contorno), deslizante}{Barra M282 · LC 97 (caso II, $\nu=1,33$) · DERECHA 35}{25,2~MPa}{216,0~MPa}{0{,}12}{\okbox}
-\par\noindent{\small El filete de 5 que une el asiento con la cabeza del poste deslizante transmite todos los esfuerzos de la punta del poste.}\par\medskip
+\chequeo{Filete asiento–poste (6, contorno), deslizante}{Barra M282 · LC 97 (caso II, $\nu=1,33$) · DERECHA 35}{21,1~MPa}{216,0~MPa}{0{,}10}{\okbox}
+\par\noindent{\small El filete de 6 que une el asiento con la cabeza del poste deslizante transmite todos los esfuerzos de la punta del poste.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M282, estación 4 (cabeza)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=4{,}57\,\mathrm{kN}$ & $V_y=-1{,}65\,\mathrm{kN}$ & $V_z=-2{,}70\,\mathrm{kN}$ \\ $T=0{,}20\,\mathrm{kN\,m}$ & $M_y=0{,}18\,\mathrm{kN\,m}$ & $M_z=-0{,}12\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
 \paso{Propiedades del contorno de filete}{Cuatro lados planos de largo $l_f$ = 54,6 (80 menos las esquinas), tratados como líneas a 40 del eje.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}L_w &= 4\,l_f = 218{,}4\,\mathrm{mm},\qquad I_w = 2\,l_f\,40^2+2\,\frac{l_f^3}{12} = 201\,849\,\mathrm{mm^3}\\[3pt]
-J_w &= 2\,I_w = 403\,697\,\mathrm{mm^3},\qquad r = \sqrt{40^2+(l_f/2)^2} = 48{,}4\,\mathrm{mm},\qquad a = 0{,}707\cdot5 = 3{,}53\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{Grupo elástico de líneas}
-\paso{Tensión normal en la garganta}{Carga axial más los dos momentos, sumados en la esquina más cargada (lado seguro).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \Big(\frac{|N|}{L_w}+\frac{(|M_y|+|M_z|)\,40}{I_w}\Big)\frac1a = \Big(\frac{4565}{218{,}4}+\frac{301\,000\cdot40}{201\,849}\Big)\frac1{3{,}53} = \boxed{22{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\paso{Corte en la garganta}{Corte de la punta del poste más la torsión, en el punto más alejado.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \Big(\frac{\sqrt{V_y^2+V_z^2}}{L_w}+\frac{|T|\,r}{J_w}\Big)\frac1a = \Big(\frac{3163}{218{,}4}+\frac{202\,000\cdot48{,}4}{403\,697}\Big)\frac1{3{,}53} = \boxed{11{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\paso{Resultante en la garganta}{Suma vectorial de las dos tensiones.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{25{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
+J_w &= 2\,I_w = 403\,697\,\mathrm{mm^3},\qquad r = \sqrt{40^2+(l_f/2)^2} = 48{,}4\,\mathrm{mm},\qquad a = 0{,}707\cdot6 = 4{,}24\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{Grupo elástico de líneas}
+\paso{Tensión normal en la garganta}{Carga axial más los dos momentos, sumados en la esquina más cargada (lado seguro).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \Big(\frac{|N|}{L_w}+\frac{(|M_y|+|M_z|)\,40}{I_w}\Big)\frac1a = \Big(\frac{4565}{218{,}4}+\frac{301\,000\cdot40}{201\,849}\Big)\frac1{4{,}24} = \boxed{19{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Corte en la garganta}{Corte de la punta del poste más la torsión, en el punto más alejado.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \Big(\frac{\sqrt{V_y^2+V_z^2}}{L_w}+\frac{|T|\,r}{J_w}\Big)\frac1a = \Big(\frac{3163}{218{,}4}+\frac{202\,000\cdot48{,}4}{403\,697}\Big)\frac1{4{,}24} = \boxed{9{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Resultante en la garganta}{Suma vectorial de las dos tensiones.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+f_v^2} = \boxed{21{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{25{,}2}{216{,}0} = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}14, factor de seguridad sin $\nu$ 9{,}31.}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{21{,}1}{216{,}0} = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}12, factor de seguridad sin $\nu$ 11{,}17.}
 \chequeo{Filete asiento–poste (6, fijo)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}66}{\okbox}
 \par\noindent{\small El filete asiento–poste del fijo cambia de tensión en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la garganta}{Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M308, estación 4).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot6\\[3pt]
@@ -730,14 +731,14 @@ J_w &= 2\,I_w = 403\,697\,\mathrm{mm^3},\qquad r = \sqrt{40^2+(l_f/2)^2} = 48{,}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
 \paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}66}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
-\chequeo{Filete asiento–poste (5, deslizante)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}23}{\okbox}
+\chequeo{Filete asiento–poste (6, deslizante)}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}19}{\okbox}
 \par\noindent{\small El filete asiento–poste del deslizante cambia de tensión en cada pasada del carro.}\par\medskip
-\paso{Tensión de servicio en la garganta}{Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M647, estación 4).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot5\\[3pt]
-\sigma_{max} &= \boxed{-7{,}7\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{4{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
-\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{4{,}9}{-7{,}7} = \boxed{-0{,}63}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
+\paso{Tensión de servicio en la garganta}{Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M647, estación 4).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_w &= \Big(-\frac{N}{L_w}\pm\frac{(M_y\pm M_z)\,40}{I_w}\Big)\frac{1}{a\cdot1{,}5},\quad a = 0{,}707\cdot6\\[3pt]
+\sigma_{max} &= \boxed{-6{,}5\,\mathrm{MPa}},\qquad \sigma_{min} = \boxed{4{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
+\paso{Relación de tensiones}{Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{min}}{\sigma_{max}} = \frac{4{,}1}{-6{,}5} = \boxed{-0{,}63}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2}
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{34{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
 \paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (K4: S-U01), t.21}
 
 % =====================================================================
 \section{Apoyo deslizante: grapa}
@@ -886,49 +887,50 @@ Borde con corte láser & 26 & 30 & AISC 360-22 t.J3.4M (control)\\\bottomrule
 % =====================================================================
 \section{Poste, cartelas, cubrejuntas y TS}
 % =====================================================================
-\chequeo{Poste fijo: code check de RISA (UC con φ)}{Barra M306 · LC 18 (caso II, $\nu=1,33$) · IZQUIERDA-CENTRO 35}{—}{—}{0{,}49}{\okbox}
-\par\noindent{\small El poste fijo (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión y corte combinados la verifica RISA-3D con AISC 360.}\par\medskip
+\chequeo{Poste fijo: code check de RISA (UC con φ)}{Barra M306 · LC 18 (caso II, $\nu=1,33$) · IZQUIERDA-CENTRO 35}{—}{—}{0{,}46}{\okbox}
+\par\noindent{\small Poste fijo (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA).}\par\medskip
 \paso{Relación de interacción de la barra}{RISA-3D compara los esfuerzos de cada sección con las resistencias de diseño de la barra (con $\phi$ = 0,9, espesor de diseño 0,93$\,t$ y la rigidez reducida del método de análisis directo) e informa la mayor relación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC &= \frac{P_r}{2\,P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \boxed{0{,}426}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. H, ec. H1-1b (code check de RISA-3D)}
 \paso{Corte}{Relación de corte que informa RISA en la misma barra y combinación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC_v &= \boxed{0{,}188}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. G (RISA-3D)}
-\paso{Corrección por el acero del tubo}{RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= UC\cdot\frac{235}{205} = 0{,}426\cdot\frac{235}{205} = \boxed{0{,}49}\end{aligned}$\par\vspace{2pt}}{Norma IRAM-IAS U 500-218, t.2}
+\paso{Corrección por el acero del tubo}{RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= UC\cdot\frac{220}{205} = 0{,}426\cdot\frac{220}{205} = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{Norma IRAM-IAS U 500-218, t.2}
 \control{ISO 5049-1 (ISO 5049-1 §5.3, t.6): uso 0{,}56, factor de seguridad sin $\nu$ 2{,}36.}
-\chequeo{Poste deslizante: code check de RISA (UC con φ)}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · DERECHA-CENTRO 35}{—}{—}{0{,}16}{\okbox}
-\par\noindent{\small El poste deslizante (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión y corte combinados la verifica RISA-3D con AISC 360.}\par\medskip
+\chequeo{Poste deslizante: code check de RISA (UC con φ)}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · DERECHA-CENTRO 35}{—}{—}{0{,}15}{\okbox}
+\par\noindent{\small Poste deslizante (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA).}\par\medskip
 \paso{Relación de interacción de la barra}{RISA-3D compara los esfuerzos de cada sección con las resistencias de diseño de la barra (con $\phi$ = 0,9, espesor de diseño 0,93$\,t$ y la rigidez reducida del método de análisis directo) e informa la mayor relación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC &= \frac{P_r}{2\,P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \boxed{0{,}138}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. H, ec. H1-1b (code check de RISA-3D)}
 \paso{Corte}{Relación de corte que informa RISA en la misma barra y combinación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC_v &= \boxed{0{,}040}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. G (RISA-3D)}
-\paso{Corrección por el acero del tubo}{RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= UC\cdot\frac{235}{205} = 0{,}138\cdot\frac{235}{205} = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{Norma IRAM-IAS U 500-218, t.2}
+\paso{Corrección por el acero del tubo}{RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= UC\cdot\frac{220}{205} = 0{,}138\cdot\frac{220}{205} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{Norma IRAM-IAS U 500-218, t.2}
 \control{ISO 5049-1 (ISO 5049-1 §5.3, t.6): uso 0{,}18, factor de seguridad sin $\nu$ 7{,}28.}
-\chequeo{Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{44,2~MPa}{216,0~MPa}{0{,}20}{\okbox}
+\chequeo{Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo}{Barra M306 · LC 30 (caso II, $\nu=1,33$) · IZQUIERDA-CENTRO 35}{34,7~MPa}{216,0~MPa}{0{,}16}{\okbox}
 \par\noindent{\small Los filetes que unen el poste del fijo a la TS (dos frentes y las dos cartelas G10) toman la carga axial, el momento y el corte de la base del poste.}\par\medskip
-\par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}32\,\mathrm{kN}$ & $V_y=-1{,}88\,\mathrm{kN}$ & $V_z=-5{,}87\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}21\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Propiedades del grupo de filetes}{Área e inercia de las gargantas: frentes de filete 6 (largo plano $l_f$) y cartelas con filete 5 doble de 55, entre 50 y 105 del eje.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}a_5 &= 0{,}707\,w_5 = 0{,}707\cdot 5 = 3{,}53\,\mathrm{mm},\qquad a_6 = 0{,}707\cdot 6 = 4{,}24\,\mathrm{mm}\\[3pt]
-A_w &= 2\,a_6\,l_f + 2\,(2\,a_5)\,55 = 2\cdot4{,}24\cdot54{,}6 + 4\cdot3{,}53\cdot 55 = 1241\,\mathrm{mm^2}\\[3pt]
-I_w &= 2\,a_6\,l_f\,40^2 + 2\,(2\,a_5)\,\frac{105^3-50^3}{3} = 5{,}608\times10^{6}\,\mathrm{mm^4}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4; grupo elástico de líneas}
-\paso{Tensión en la garganta del extremo de la cartela}{Normal por la carga axial y el momento del poste, y corte de la cartela; se suman como vector.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|N|}{A_w}+\frac{|M_y|\,105}{I_w} = \frac{15\,318}{1241}+\frac{1\,673\,000\cdot105}{5\,608\,268} = 43{,}7\,\mathrm{MPa}\\[3pt]
-f_v &= \frac{|V_z|}{4\,a_5\,55} = \frac{5867}{4\cdot3{,}53\cdot55} = 7{,}5\,\mathrm{MPa}\\[3pt]
-f_w &= \sqrt{f_n^2+f_v^2} = \boxed{44{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
+\par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=13{,}33\,\mathrm{kN}$ & $V_y=-12{,}24\,\mathrm{kN}$ & $V_z=-5{,}43\,\mathrm{kN}$ \\ $T=0{,}45\,\mathrm{kN\,m}$ & $M_y=1{,}54\,\mathrm{kN\,m}$ & $M_z=-2{,}62\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
+\paso{Propiedades del grupo de filetes}{Área e inercia de las gargantas: frentes de filete 6 (largo plano $l_f$) y cartelas con filete 6 doble de 55, entre 50 y 105 del eje.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}a_6 &= 0{,}707\,w_6 = 0{,}707\cdot 6 = 4{,}24\,\mathrm{mm}\\[3pt]
+A_w &= 2\,a_6\,l_f + 2\,(2\,a_6)\,55 = 2\cdot4{,}24\cdot54{,}6 + 4\cdot4{,}24\cdot 55 = 1396\,\mathrm{mm^2}\\[3pt]
+I_w &= 2\,a_6\,l_f\,40^2 + 2\,(2\,a_6)\,\frac{105^3-50^3}{3} = 6{,}582\times10^{6}\,\mathrm{mm^4}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4; grupo elástico de líneas}
+\paso{Tensión en la garganta del extremo de la cartela}{Normal por la carga axial y el momento del poste, y corte de la cartela; se suman como vector.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{|N|}{A_w}+\frac{|M_y|\,105}{I_w} = \frac{13\,334}{1396}+\frac{1\,544\,000\cdot105}{6\,581\,689} = 34{,}2\,\mathrm{MPa}\\[3pt]
+f_v &= \frac{|V_z|}{4\,a_6\,55} = \frac{5431}{4\cdot4{,}24\cdot55} = 5{,}8\,\mathrm{MPa}\\[3pt]
+f_w &= \sqrt{f_n^2+f_v^2} = \boxed{34{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
+\paso{Ancho efectivo de los frentes (cap. K)}{Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\beta$ = 1). La t.K5.1 toma como efectivo $B_e$ en cada frente transversal y las caras laterales enteras. Como $B_e$ supera la parte plana $l_f$ del frente, todo el filete es efectivo.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}B_e &= \frac{10}{B/t}\,\frac{F_y\,t}{F_{yb}\,t_b}\,B_b = \frac{10}{80/5{,}91}\cdot1\cdot80 = 59{,}1 \ \ge\ l_f = 54{,}6\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2a (K1-1), K5 (t.K5.1)}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{44{,}2}{216{,}0} = \boxed{0{,}20}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2{,}5): uso 0{,}27, factor de seguridad sin $\nu$ 5{,}64.}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{34{,}7}{216{,}0} = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2{,}5): uso 0{,}25, factor de seguridad sin $\nu$ 5{,}36.}
 \chequeo{Cubrejuntas 50×150, fijo: filete al TS y chapa}{Barra M306 · LC 35 (caso II, $\nu=1,33$) · RUEDA DER - CENTRO IZQUIERDO 35}{104,5~MPa}{184,5~MPa}{0{,}61}{\okbox}
 \par\noindent{\small Las dos cubrejuntas 50×150 del poste fijo toman el momento longitudinal de la base como un par de fuerzas; se verifica su filete a la TS y la chapa.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=13{,}29\,\mathrm{kN}$ & $V_y=-12{,}34\,\mathrm{kN}$ & $V_z=-4{,}77\,\mathrm{kN}$ \\ $T=0{,}43\,\mathrm{kN\,m}$ & $M_y=1{,}36\,\mathrm{kN\,m}$ & $M_z=-2{,}65\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
 \paso{Fuerza en cada cubrejunta}{El momento de la base se reparte en un par de fuerzas, una en cada cara del poste, separadas el ancho del poste.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F &= \frac{|M_z|}{b_p} = \frac{2\,655\,000}{80} = \boxed{33\,188\,\mathrm{N}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
-\paso{Tensión en el filete de la cubrejunta}{Filete 5 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \frac{F}{a_5\,l_w} = \frac{33\,188}{3{,}53\cdot144} = \boxed{65{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Tensión en el filete de la cubrejunta}{Filete 6 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \frac{F}{a_6\,l_w} = \frac{33\,188}{4{,}24\cdot144} = \boxed{54{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
 \paso{Tensión en la chapa de la cubrejunta}{Sección de la chapa 50 × 6,35 a tracción o compresión.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f &= \frac{F}{50\,t_c} = \frac{33\,188}{50\cdot6{,}35} = \boxed{104{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \paso{Resistencia de diseño de la chapa de la cubrejunta}{Fluencia de la sección bruta; $\phi$ = 0,90.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_y &= 0{,}90\cdot205 = \boxed{184{,}5\,\mathrm{MPa}}\quad(\text{tubo; se compara }\sigma/0{,}93)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 (J4-1), J4.4 (J4-6), B4.2}
-\paso{Relación demanda/capacidad}{Se toma la mayor de las dos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \max\Big(\frac{65{,}1}{216{,}0};\ \frac{112{,}4}{184{,}5}\Big) = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1}
+\paso{Relación demanda/capacidad}{Se toma la mayor de las dos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \max\Big(\frac{54{,}3}{216{,}0};\ \frac{112{,}4}{184{,}5}\Big) = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1}
 \control{ISO 5049-1 (ISO 5049-1 §6.1, t.10 · §5.3): uso 0{,}51, factor de seguridad sin $\nu$ 2{,}61.}
 \chequeo{Cubrejuntas 50×150, deslizante: filete al TS y chapa}{Barra M292 · LC 18 (caso II, $\nu=1,33$) · IZQUIERDA-CENTRO 35}{20,2~MPa}{184,5~MPa}{0{,}12}{\okbox}
 \par\noindent{\small Las dos cubrejuntas 50×150 del poste deslizante toman el momento longitudinal de la base como un par de fuerzas; se verifica su filete a la TS y la chapa.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M292, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=4{,}89\,\mathrm{kN}$ & $V_y=1{,}75\,\mathrm{kN}$ & $V_z=2{,}25\,\mathrm{kN}$ \\ $T=0{,}28\,\mathrm{kN\,m}$ & $M_y=-0{,}56\,\mathrm{kN\,m}$ & $M_z=0{,}51\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
 \paso{Fuerza en cada cubrejunta}{El momento de la base se reparte en un par de fuerzas, una en cada cara del poste, separadas el ancho del poste.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F &= \frac{|M_z|}{b_p} = \frac{512\,000}{80} = \boxed{6400\,\mathrm{N}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
-\paso{Tensión en el filete de la cubrejunta}{Filete 5 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \frac{F}{a_5\,l_w} = \frac{6400}{3{,}53\cdot144} = \boxed{12{,}6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Tensión en el filete de la cubrejunta}{Filete 6 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \frac{F}{a_6\,l_w} = \frac{6400}{4{,}24\cdot144} = \boxed{10{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
 \paso{Tensión en la chapa de la cubrejunta}{Sección de la chapa 50 × 6,35 a tracción o compresión.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f &= \frac{F}{50\,t_c} = \frac{6400}{50\cdot6{,}35} = \boxed{20{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \paso{Resistencia de diseño de la chapa de la cubrejunta}{Fluencia de la sección bruta; $\phi$ = 0,90.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_y &= 0{,}90\cdot205 = \boxed{184{,}5\,\mathrm{MPa}}\quad(\text{tubo; se compara }\sigma/0{,}93)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 (J4-1), J4.4 (J4-6), B4.2}
-\paso{Relación demanda/capacidad}{Se toma la mayor de las dos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \max\Big(\frac{12{,}6}{216{,}0};\ \frac{21{,}7}{184{,}5}\Big) = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1}
+\paso{Relación demanda/capacidad}{Se toma la mayor de las dos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \max\Big(\frac{10{,}5}{216{,}0};\ \frac{21{,}7}{184{,}5}\Big) = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1}
 \control{ISO 5049-1 (ISO 5049-1 §6.1, t.10 · §5.3): uso 0{,}10, factor de seguridad sin $\nu$ 13{,}53.}
 \chequeo{Torsión del TS bajo el poste fijo (Bredt, RISA V19\_Roz)}{}{2,60~kN·m}{7,09~kN·m}{0{,}37}{\okbox}
 \par\noindent{\small La TS que recibe el poste fijo se tuerce por el momento del poste; se verifica la pared a corte por torsión.}\par\medskip
@@ -940,17 +942,23 @@ C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = \boxed{64\,047\,\mathrm{mm^3}}\en
 \paso{Resistencia de diseño a torsión}{Pared compacta: tensión crítica 0,6$\,F_y$; $\phi_T$ = 0,90.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi T_n &= \phi_T\,0{,}6\,F_y\,C = 0{,}90\cdot0{,}6\cdot205\cdot64\,047 = \boxed{7{,}09\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.1 (H3-1)}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{2{,}60}{7{,}09} = \boxed{0{,}37}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \control{ISO 5049-1 (ISO 5049-1 §5.3): uso 0{,}32, factor de seguridad sin $\nu$ 3{,}76.}
-\chequeo{Cara del TS bajo la cartela}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{13,8~kN}{33,2~kN}{0{,}41}{\okbox}
+\chequeo{TS bajo el poste fijo (M42), con torsión: code check de RISA (UC con φ)}{Barra M42 · LC 34 (caso II, $\nu=1,33$) · RUEDA DER - CENTRO IZQUIERDO 35}{—}{—}{0{,}57}{\okbox}
+\par\noindent{\small TS bajo el poste fijo (M42), con torsión (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA).}\par\medskip
+\paso{Relación de interacción de la barra}{RISA-3D compara los esfuerzos de cada sección con las resistencias de diseño de la barra (con $\phi$ = 0,9, espesor de diseño 0,93$\,t$ y la rigidez reducida del método de análisis directo) e informa la mayor relación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC &= \Big(\frac{P_r}{P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\Big)+\Big(\frac{V_r}{V_c}+\frac{T_r}{T_c}\Big)^2 = \boxed{0{,}532}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. H, ec. H3-6 (code check de RISA-3D)}
+\paso{Corte}{Relación de corte que informa RISA en la misma barra y combinación.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}UC_v &= \boxed{0{,}465}\end{aligned}$\par\vspace{2pt}}{AISC 360 cap. G (RISA-3D)}
+\paso{Corrección por el acero del tubo}{RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= UC\cdot\frac{220}{205} = 0{,}532\cdot\frac{220}{205} = \boxed{0{,}57}\end{aligned}$\par\vspace{2pt}}{Norma IRAM-IAS U 500-218, t.2}
+\control{ISO 5049-1 (ISO 5049-1 §5.3): uso 0{,}32, factor de seguridad sin $\nu$ 3{,}76.}
+\chequeo{Cara del TS bajo la cartela}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{14,3~kN}{33,2~kN}{0{,}43}{\okbox}
 \par\noindent{\small La cartela G10 comprimida apoya sobre la cara superior de la TS; se verifica que esa cara no fluya por flexión ni se perfore.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}32\,\mathrm{kN}$ & $V_y=-1{,}88\,\mathrm{kN}$ & $V_z=-5{,}87\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}21\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Fuerza de la cartela sobre la TS}{Tensión del grupo de filetes en el centro del filete de la cartela (a 77,5 del eje del poste) por su área.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_c &= \Big(\frac{|N|}{A_w}+\frac{|M_y|\,77{,}5}{I_w}\Big)\,2\,a_5\,55 = \Big(\frac{15\,318}{1241}+\frac{1\,673\,000\cdot77{,}5}{5\,608\,268}\Big)\,2\cdot3{,}53\cdot55 = \boxed{13{,}8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Grupo elástico de S3}
+\paso{Fuerza de la cartela sobre la TS}{Tensión del grupo de filetes en el centro del filete de la cartela (a 77,5 del eje del poste) por su área.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_c &= \Big(\frac{|N|}{A_w}+\frac{|M_y|\,77{,}5}{I_w}\Big)\,2\,a_6\,55 = \Big(\frac{15\,318}{1396}+\frac{1\,673\,000\cdot77{,}5}{6\,581\,689}\Big)\,2\cdot4{,}24\cdot55 = \boxed{14{,}3\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Grupo elástico de S3}
 \paso{Reducción por la compresión propia de la TS}{La pared ya comprimida por la flexión global de la TS resiste menos; $f$ es esa compresión en la misma combinación (barra M42).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}k_p &= 1-0{,}3\,\frac{f}{F_y}-0{,}3\Big(\frac{f}{F_y}\Big)^2 = 1-0{,}3\cdot\frac{48{,}6}{205}-0{,}3\Big(\frac{48{,}6}{205}\Big)^2 = \boxed{0{,}912}\end{aligned}$\par\vspace{2pt}}{CIRSOC 302-2005 §8.2 (b)}
 \paso{Resistencia de la cara por líneas de fluencia}{Unidades de la norma: $t$, $b$ y $N$ en cm; $F_y$ en MPa; $R_n$ en kN. $N$ = 5,5 cm es el apoyo de la cartela sin el despunte.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}R_n &= \frac{F_y\,t^2}{1-t/b}\Big(\frac{2N}{b}+4\sqrt{1-t/b}\Big)\,k_p\,(10)^{-1}\\[3pt]
 &= \frac{205\cdot0{,}635^2}{1-0{,}635/8}\Big(\frac{2\cdot5{,}5}{8}+4\sqrt{1-0{,}635/8}\Big)\,0{,}912\cdot0{,}1 = \boxed{42{,}7\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{CIRSOC 302-2005 §8.2 (b), ec. 8.2.2}
 \paso{Flexión de la cara (líneas de fluencia)}{Resistencia nominal del paso anterior con $t_d$ = 0,93·t (factor 0,93² = 0,865, D-94) y el $\phi_b$ de AISC (Interpretación I-R6e).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}90\cdot36{,}9 = \boxed{33{,}2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.10, J4.5}
 \paso{Punzonado de la cara}{Corte en los dos lados de la cartela (55 cada uno), con el espesor de diseño; el menor entre fluencia y rotura por corte.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\cdot2\cdot55\cdot t_d = \min(123{,}0;\ 139{,}5)\cdot110\cdot5{,}91 = \boxed{79{,}9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4)}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{13{,}8}{33{,}2} = \boxed{0{,}41}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (CIRSOC 302-2005 §8.2 (b), ec. 8{,}2.2): uso 0{,}32, factor de seguridad sin $\nu$ 4{,}64.}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{14{,}3}{33{,}2} = \boxed{0{,}43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (CIRSOC 302-2005 §8.2 (b), ec. 8{,}2.2): uso 0{,}34, factor de seguridad sin $\nu$ 4{,}47.}
 \chequeo{Paredes laterales del TS bajo el frente comprimido del poste}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{30,4~kN}{169,2~kN}{0{,}18}{\okbox}
 \par\noindent{\small El frente comprimido del poste fijo apoya sobre las paredes laterales de la TS; se verifican su fluencia local y su pandeo localizado.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}32\,\mathrm{kN}$ & $V_y=-1{,}88\,\mathrm{kN}$ & $V_z=-5{,}87\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}21\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
@@ -960,25 +968,25 @@ C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = \boxed{64\,047\,\mathrm{mm^3}}\en
 \paso{Resistencia de diseño}{Fluencia local de las paredes (paso anterior) con $t_d$ = 0,93·t (D-94) y $\phi$ = 1,00 (Interpretación I-R6e).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\cdot169{,}2 = \boxed{169{,}2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{30{,}4}{169{,}2} = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \control{ISO 5049-1 (CIRSOC 302-2005 §8.1 (b)(2)): uso 0{,}17, factor de seguridad sin $\nu$ 8{,}98.}
-\chequeo{Pandeo de la cartela G10 (borde libre: el chaflán)}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{50,8~MPa}{171,9~MPa}{0{,}29}{\okbox}
+\chequeo{Pandeo de la cartela G10 (borde libre: el chaflán)}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{52,7~MPa}{171,9~MPa}{0{,}31}{\okbox}
 \par\noindent{\small La cartela G10 del fijo trabaja a compresión con un borde libre (el chaflán); se verifica que no pandee.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}32\,\mathrm{kN}$ & $V_y=-1{,}88\,\mathrm{kN}$ & $V_z=-5{,}87\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}21\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Tensión de compresión sobre el borde libre}{La fuerza de la cartela (paso de la cara de la TS) se reparte en el largo del chaflán, $b_{ch} = 32{,}5\sqrt2$.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_c &= \frac{F_c}{t\,b_{ch}} = \frac{13\,790}{6{,}35\cdot46{,}0} = \boxed{47{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
+\paso{Tensión de compresión sobre el borde libre}{La fuerza de la cartela (paso de la cara de la TS) se reparte en el largo del chaflán, $b_{ch} = 32{,}5\sqrt2$.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_c &= \frac{F_c}{t\,b_{ch}} = \frac{14\,311}{6{,}35\cdot46{,}0} = \boxed{49{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
 \paso{Ancho que pandea}{Distancia del rincón soldado (40, 40) al chaflán, medida en el STEP.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}b &= \frac{72{,}5+105-2\cdot40}{\sqrt2} = \boxed{68{,}9\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{STEP 10.03.01.02}
 \paso{Esbeltez de la cartela}{Chapa cortada del tubo: espesor de diseño $t_d$ = 0,93·6,35 (D-94), $F_y$ = 205 MPa; radio de giro $r = t_d/\sqrt{12}$; largo de pandeo $L_c = K\,b$ con $K$ = 1,0 (Interpretación I-R6g).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1{,}0\cdot68{,}9}{5{,}91/\sqrt{12}} = \boxed{40{,}4}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4 (b), E3}
 \paso{Tensión crítica de pandeo}{Pandeo elástico de Euler y curva de pandeo inelástico (esbeltez menor que 4,71$\sqrt{E/F_y}$).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_e &= \frac{\pi^2E}{(L_c/r)^2} = 1208\,\mathrm{MPa},\qquad F_n = 0{,}658^{F_y/F_e}\,F_y = \boxed{190{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-2, E3-4)}
 \paso{Resistencia de diseño}{$\phi_c$ = 0,90.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_n &= 0{,}90\cdot190{,}9 = \boxed{171{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E1}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{50{,}8}{171{,}9} = \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8): uso 0{,}25, factor de seguridad sin $\nu$ 6{,}10.}
-\chequeo{Filete cartela–poste (5 doble, 55) con la excentricidad de \ensuremath{F_{c}}}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{153,4~MPa}{216,0~MPa}{0{,}71}{\okbox}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{52{,}7}{171{,}9} = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8): uso 0{,}26, factor de seguridad sin $\nu$ 5{,}87.}
+\chequeo{Filete cartela–poste (6 doble, 55) con la excentricidad de \ensuremath{F_{c}}}{Barra M306 · LC 11 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{132,7~MPa}{216,0~MPa}{0{,}61}{\okbox}
 \par\noindent{\small El filete doble de 5 que une la cartela G10 al poste toma la fuerza de la cartela con su excentricidad respecto del filete.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}32\,\mathrm{kN}$ & $V_y=-1{,}88\,\mathrm{kN}$ & $V_z=-5{,}87\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}21\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Corte en la garganta}{Fuerza de la cartela repartida en los dos filetes de 55.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{F_c}{2\,a_5\,55} = \frac{13\,790}{2\cdot3{,}53\cdot55} = \boxed{35{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\paso{Tensión normal por la excentricidad}{La fuerza actúa a 77,5 del eje del poste y el filete está a 40: brazo 37,5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{6\,F_c\,37{,}5}{2\,a_5\,55^2} = \frac{6\cdot13\,790\cdot37{,}5}{2\cdot3{,}53\cdot55^2} = \boxed{145{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Flexión de la línea de filete}
-\paso{Tensión combinada en la garganta}{Se toma $\sqrt{f_n^2+2f_v^2}$, mayor que la resultante $\sqrt{f_n^2+f_v^2}$: lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+2\,f_v^2} = \sqrt{145{,}1^2+2\cdot35{,}5^2} = \boxed{153{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1}
+\paso{Corte en la garganta}{Fuerza de la cartela repartida en los dos filetes de 55.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_v &= \frac{F_c}{2\,a_6\,55} = \frac{14\,311}{2\cdot4{,}24\cdot55} = \boxed{30{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
+\paso{Tensión normal por la excentricidad}{La fuerza actúa a 77,5 del eje del poste y el filete está a 40: brazo 37,5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_n &= \frac{6\,F_c\,37{,}5}{2\,a_6\,55^2} = \frac{6\cdot14\,311\cdot37{,}5}{2\cdot4{,}24\cdot55^2} = \boxed{125{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Flexión de la línea de filete}
+\paso{Tensión combinada en la garganta}{Se toma $\sqrt{f_n^2+2f_v^2}$, mayor que la resultante $\sqrt{f_n^2+f_v^2}$: lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \sqrt{f_n^2+2\,f_v^2} = \sqrt{125{,}5^2+2\cdot30{,}7^2} = \boxed{132{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1}
 \paso{Resistencia de diseño del filete}{Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nw} &= \phi\cdot0{,}60\,F_{EXX}\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot1{,}0 = \boxed{216{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
-\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{153{,}4}{216{,}0} = \boxed{0{,}71}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}91, factor de seguridad sin $\nu$ 1{,}65.}
+\paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{132{,}7}{216{,}0} = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
+\control{ISO 5049-1 (ISO 5049-1 §6.1, t.10): uso 0{,}79, factor de seguridad sin $\nu$ 1{,}91.}
 \chequeo{Poste fijo: pies de filete de cartelas y cubrejuntas}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}53}{\okbox}
 \par\noindent{\small En el poste fijo, el pie de los filetes de las cartelas y de las cubrejuntas es un punto de concentración de tensiones que se repite en cada pasada del carro.}\par\medskip
 \paso{Tensión de servicio en la esquina del poste}{En las 4 esquinas, con los esfuerzos de cada combinación del caso I de las 7 posiciones del carro, divididos por $\nu$ = 1,5 (cargas de servicio). Se toma la esquina y la estación con mayor uso (barra M306, estación 1).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \Big(-\frac{N}{A}\pm\frac{M_y}{S}\pm\frac{M_z}{S}\Big)\frac{1}{1{,}5},\qquad A = 1769{,}4\,\mathrm{mm^2},\ S = 38\,750\,\mathrm{mm^3}\\[3pt]
@@ -995,12 +1003,12 @@ C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = \boxed{64\,047\,\mathrm{mm^3}}\en
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de tracción de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{44{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
 \paso{Techo del tubo}{El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_{D} &\le \frac{R_{p0,2}}{1{,}5} = \frac{205}{1{,}5} = \boxed{136{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (342, 345, K3), t.21}
-\chequeo{Garganta de las cubrejuntas (fijo), corte alternado}{Barra M306 · LC 8 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{—}{—}{0{,}65}{\okbox}
+\chequeo{Garganta de las cubrejuntas (fijo), corte alternado}{Barra M306 · LC 8 (caso I, $\nu=1,5$) · IZQUIERDA-CENTRO 35}{—}{—}{0{,}54}{\okbox}
 \par\noindent{\small La garganta del filete de las cubrejuntas del fijo recibe un corte que cambia de signo con la pasada del carro.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; barra M306, estación 1 (base)):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$N=15{,}33\,\mathrm{kN}$ & $V_y=-1{,}96\,\mathrm{kN}$ & $V_z=-5{,}85\,\mathrm{kN}$ \\ $T=0{,}15\,\mathrm{kN\,m}$ & $M_y=1{,}67\,\mathrm{kN\,m}$ & $M_z=-2{,}22\,\mathrm{kN\,m}$\end{tabular}}\par\medskip
-\paso{Tensión de corte de servicio}{Fuerza de la cubrejunta (chequeo estático) con cargas de servicio (÷ 1,5), en la garganta de 144 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\tau_w &= \frac{|M_z|/80}{a_5\cdot144}\cdot\frac{1}{1{,}5} = \frac{2\,216\,000/80}{3{,}53\cdot144\cdot1{,}5} = \boxed{36{,}3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
+\paso{Tensión de corte de servicio}{Fuerza de la cubrejunta (chequeo estático) con cargas de servicio (÷ 1,5), en la garganta de 144 mm.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\tau_w &= \frac{|M_z|/80}{a_6\cdot144}\cdot\frac{1}{1{,}5} = \frac{2\,216\,000/80}{4{,}24\cdot144\cdot1{,}5} = \boxed{30{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
 \paso{Tensión límite de fatiga en corte}{Se toma la inversión completa ($\kappa = -1$), la más desfavorable; soldaduras, clase de carga C.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\tau_D &= \boxed{56{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.24}
-\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}65}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.24 (soldaduras, clase C)}
+\paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}54}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.24 (soldaduras, clase C)}
 \chequeo{TS bajo el poste fijo: torsión alternada}{Caso I de las 7 posiciones del carro, cargas de servicio}{—}{—}{0{,}32}{\okbox}
 \par\noindent{\small La TS bajo el poste fijo se tuerce en un sentido y en el otro con la pasada del carro.}\par\medskip
 \paso{Tensión de corte de servicio}{Torsión máxima de la barra M42 en el caso I (Bredt, como en el chequeo estático), dividida por 1,5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\tau &= \frac{\tau_{I}}{1{,}5} = \frac{31{,}1}{1{,}5} = \boxed{20{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.1}
@@ -1072,8 +1080,10 @@ S-U19 & Equivalencia F-24 y Fe 360 para las tablas de la ISO & $F_y=235$ en los 
 S-U21 & Fuerza de rozamiento por poste en V19\_Roz & $0{,}25\,(N+|F_t|)$ con los máximos de servicio de cada posición & Supuesto; Decisión interna D-100 & fijo & cerrado\\
 S-U26 & Juego de bulonería y largos & ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×70 deslizante, M20×50 fijo & Decisión interna D-87 & bulones & cerrado\\
 S-U27 & Material de la UPN 140 de la cinta & F-24 & Tercero (fabricante de la cinta) & ala de la UPN & cerrado\\
-S-U07 & Mínimo del ciclo de $F_t$ en el apoyo fijo & $\kappa$ de los casos I de las posiciones de RISA & Modelo estructural & fatiga del fijo & a verificar\\
-S-033 & Estructura de los reportes de RISA V19 & bloques y columnas según el README de las corridas & Modelo estructural & todos los esfuerzos & a verificar\\
+S-U07 & Mínimo del ciclo de $F_t$ en el apoyo fijo & $\kappa$ de los casos I de las posiciones de RISA & Modelo estructural; Decisión interna D-102 & fatiga del fijo & cerrado\\
+S-033 & Estructura de los reportes de RISA V19 & bloques y columnas según el README de las corridas (reportes del Drive) & Modelo estructural; Decisión interna D-102 & todos los esfuerzos & cerrado\\
+S-U29 & Barrido de rosca del M20 & bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca & Supuesto; Decisión interna D-102 & bulones & cerrado\\
+S-U30 & Método de apriete & llave calibrada con el factor K del lote a 179 kN y marca de apriete & Supuesto; Decisión interna D-93 y D-102 & pretensado & cerrado\\
 S-U28 & Caras de rozamiento & suplemento–asiento y alma de la UPN en los fijos sin pintura & Decisión interna & G3, S15 & cerrado\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
@@ -1102,16 +1112,10 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item Barrido de rosca del M20 con la tuerca ISO 4775: falta la Norma ISO 898-2 o ISO 4775 en la biblioteca.
-\item Método de apriete del pretensado: AISC remite a la \emph{Specification for Structural Joints} (RCSC), no leída.
-\item Torsión de la TS: AISC H3.2 pide la interacción con carga axial, flexión y corte de la barra M42 en la misma combinación; falta ese reporte de RISA.
-\item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.
 \item CAD de los deslizantes: asiento ¼″, chapa vertical ⅜″ y postes 6,35 mm más largos que los de los fijos, para mantener el nivel de la cinta; fijos con M20×50.
-\item Correr los 3 soportes de retorno de la cinta sobre el asiento (Tercero).
-\item Tamaño máximo del filete 5 en el borde del calce y de las cubrejuntas de 6,35: AISC J2.2(b) pide $t-2$ salvo que se indique en el plano que se completa el espesor.
-\item Efectividad de los filetes sobre la cara del tubo (AISC 360-22 cap. K) en S3, S4 y S6: a justificar.
-\item Presión bajo la arandela del M20 pretensado sobre el asiento de ¼″ y holgura de la llave contra el filete asiento–poste.
-\item Control con IDEA StatiCa del fijo.
+\item Correr en el CAD los 3 soportes de retorno de la cinta que caen sobre el asiento (Tercero); controlar en el CAD la luz de la llave contra el filete asiento–poste.
+\item Planos: filete mínimo 6 donde el espesor lo permite; en los bordes de 6,35 (calce, cartelas y cubrejuntas) se indica «filete al espesor total» (AISC 360-22 J2.2(b); Decisión interna D-102).
+\item Control con IDEA StatiCa del fijo cuando se disponga de la licencia; no condiciona la emisión (Decisión interna D-102).
 %% END:PENDIENTES
 \end{enumerate}
 

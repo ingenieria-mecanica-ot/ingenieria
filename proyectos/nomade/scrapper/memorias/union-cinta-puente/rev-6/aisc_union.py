@@ -37,11 +37,12 @@ def num(pat, s):
     s = re.sub(r'(\d),(\d)', r'\1.\2', s); pat = re.sub(r'(\d),(\d)', r'\1.\2', pat)
     r = re.search(pat, s); assert r, (pat, s[:120]); return float(r.group(1))
 
+FY_RISA = 220.0   # F_y del material del modelo (IRAM-IAS U 500-2592), reporte detallado de RISA M306/M646
 # ---------------------------------------------------------------- postes: code check de RISA (AISC cap. H)
-for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2')):
-    put(s_, C[k_]['U'] * Fy / Fy_t, '—', '—', f'Code check de RISA-3D V19 (AISC 360, H1-1) del poste: {f(C[k_]["U"], 3)} con F_y = 235 (Modelo estructural); '
-        f'por el F_y = 205 del tubo (D-94) se escala por 235/205: {f(C[k_]["U"]*Fy/Fy_t, 3)} (cota: lineal en F_y)',
-        'AISC 360 cap. H (code check RISA-3D)', 'Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).')
+for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2'), ('K3', 'K3')):
+    put(s_, C[k_]['U'] * FY_RISA / Fy_t, '—', '—', f'Code check de RISA-3D (AISC 360-22 LRFD, cap. H): {f(C[k_]["U"], 3)} con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); '
+        f'por el F_y = 205 del tubo (D-94) se escala por 220/205: {f(C[k_]["U"]*FY_RISA/Fy_t, 3)} (cota: lineal en F_y)',
+        'AISC 360-22 cap. H (code check RISA-3D)', 'RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).')
 
 # ---------------------------------------------------------------- filetes: J2.4, φ = 0,75, 0,60·F_EXX, k_ds = 1
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
@@ -143,7 +144,7 @@ put('S15bs', 2 * R15 / phiBS, f'{f(2*R15)}~kN', f'{f(phiBS)}~kN',
     f'Chapa ½″ 80×200, bulones a ±60: bloque hacia el borde a lo largo de 200, dos planos de corte de 160 y sin plano traccionado (U_bs·F_u·A_nt = 0). '
     f'A_gv = 2·160·12,7 = {f(Agv, 0)}; A_nv = 2·(160 − 1,5·22)·12,7 = {f(Anv, 0)} mm²; φR_n = 0,75·mín(0,60·F_u·A_nv; 0,60·F_y·A_gv) = {f(phiBS)} kN; '
     f'demanda: los dos bulones con R = {f(R15)} kN (cota)', 'AISC 360-22 J4.3 (J4-5)',
-    'Bloque en el alma de la UPN: no se verifica, falta la distancia de los agujeros al ala en el CAD.')
+    'Bloque en el alma de la UPN: no aplica (J4.3 pide un borde libre; el alma sigue 545 mm hasta el extremo de la cinta y está unida a las alas). El desgarro del alma lo cubre el aplastamiento J3.10 de S15, calculado con el borde menor de la chapa (30).')
 put('S15g', 26 / LE15, '26~mm (mín.)', f'{f(LE15, 0)}~mm', f'Fijo: separación 120 ≥ 2⅔·d = 53 (J3.3, preferida 3d = 60); bordes 40 (a lo largo) y 30 (al borde superior de la chapa de 80, bulón a 50) ≥ 26 (J3.5, t.J3.4M). Uso 26/{f(LE15, 0)}.',
     'AISC 360-22 J3.3, J3.5, t.J3.4M')
 
@@ -201,6 +202,12 @@ PF11 = lambda: paso('Resistencia de diseño a flexión de la chapa', 'Barra rect
                     r'\frac{\phi_b M_n}{S} &= \phi_b\,F_y\,\frac{Z}{S} = 0{,}90\cdot235\cdot1{,}5 = %s' % BX(PHI_B*1.5*Fy), ref='AISC 360-22 F11.1 (F11-1), F1')
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
     A[id_]['pasos'] = [PW(), dcr(id_, C[id_]['Uc']*CAP_W_CIRSOC, CAP_W)]
+_Be = 10/(80/td)*(Fy_t*td)/(Fy_t*td)*80          # K1-1: poste y TS del mismo tubo
+A['S3']['pasos'].insert(0, paso('Ancho efectivo de los frentes (cap. K)', r'Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\beta$ = 1). La t.K5.1 toma como efectivo $B_e$ en cada frente transversal y las caras laterales enteras. Como $B_e$ supera la parte plana $l_f$ del frente, todo el filete es efectivo.',
+                                r'B_e &= \frac{10}{B/t}\,\frac{F_y\,t}{F_{yb}\,t_b}\,B_b = \frac{10}{80/%s}\cdot1\cdot80 = %s \ \ge\ l_f = 54{,}6%s' % (L(td, 2), L(_Be, 1), mm),
+                                ref='AISC 360-22 K1.2a (K1-1), K5 (t.K5.1)'))
+for id_ in ('S4', 'S4b'):
+    A[id_]['nota'] = (A[id_].get('nota', '') + ' Cubrejunta paralela al eje de la TS: la t.K5.1 de AISC 360-22 solo reduce chapas transversales; el filete es efectivo en todo su largo.').strip()
 for id_ in ('S4', 'S4b'):
     tau = C[id_]['Uc']*CAP_W_CIRSOC; sc = num(r'σ = F/\(50·6,35\) = ([\d.]+)', C[id_]['eq'])
     A[id_]['pasos'] = [PW(), paso('Resistencia de diseño de la chapa de la cubrejunta', 'Fluencia de la sección bruta; $\phi$ = 0,90.',
@@ -281,11 +288,11 @@ A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más de
 A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de %s; el menor entre fluencia y rotura por corte.' % L(TAS, 2),
                           r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(%s;\ %s)\cdot\pi\cdot37\cdot%s = %s' % (L(0.6*Fy), L(0.45*Fu), L(TAS, 2), BX(phiRp, 1, kN)), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
                      dcr('G15', N2, phiRp, d=2)]
-for k in ('S1', 'S2', 'K1', 'K2'):
+for k in ('S1', 'S2', 'K1', 'K2', 'K3'):
     A[k]['pasos'] = []
-for k in ('K1', 'K2'):
-    A[k]['pasos'] = [paso('Corrección por el acero del tubo', 'RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).',
-                         r'DCR &= UC\cdot\frac{235}{205} = %s\cdot\frac{235}{205} = %s' % (L(C[k]["U"], 3), BX(A[k]["dcr"], 2, '')), ref='Norma IRAM-IAS U 500-218, t.2')]
+for k in ('K1', 'K2', 'K3'):
+    A[k]['pasos'] = [paso('Corrección por el acero del tubo', 'RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).',
+                         r'DCR &= UC\cdot\frac{220}{205} = %s\cdot\frac{220}{205} = %s' % (L(C[k]["U"], 3), BX(A[k]["dcr"], 2, '')), ref='Norma IRAM-IAS U 500-218, t.2')]
 json.dump(A, open(H / 'aisc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for k, v in A.items():
     print(k, v['dcr'])

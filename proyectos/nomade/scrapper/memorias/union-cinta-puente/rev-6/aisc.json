@@ -1,66 +1,92 @@
 {
  "S1": {
-  "dcr": 0.488,
+  "dcr": 0.457,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,488 (cota: lineal en F_y)",
-  "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,426 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,457 (cota: lineal en F_y)",
+  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
   "pasos": []
  },
  "S2": {
-  "dcr": 0.158,
+  "dcr": 0.148,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,158 (cota: lineal en F_y)",
-  "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,138 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,148 (cota: lineal en F_y)",
+  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
   "pasos": []
  },
  "K1": {
-  "dcr": 0.488,
+  "dcr": 0.457,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,488 (cota: lineal en F_y)",
-  "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,426 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,457 (cota: lineal en F_y)",
+  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
   "pasos": [
    {
     "t": "Corrección por el acero del tubo",
-    "e": "RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "e": "RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
     "q": [
-     "DCR &= UC\\cdot\\frac{235}{205} = 0{,}426\\cdot\\frac{235}{205} = \\boxed{0{,}49}"
+     "DCR &= UC\\cdot\\frac{220}{205} = 0{,}426\\cdot\\frac{220}{205} = \\boxed{0{,}46}"
     ],
     "r": "Norma IRAM-IAS U 500-218, t.2"
    }
   ]
  },
  "K2": {
-  "dcr": 0.158,
+  "dcr": 0.148,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,158 (cota: lineal en F_y)",
-  "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,138 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,148 (cota: lineal en F_y)",
+  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
   "pasos": [
    {
     "t": "Corrección por el acero del tubo",
-    "e": "RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "e": "RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
     "q": [
-     "DCR &= UC\\cdot\\frac{235}{205} = 0{,}138\\cdot\\frac{235}{205} = \\boxed{0{,}16}"
+     "DCR &= UC\\cdot\\frac{220}{205} = 0{,}138\\cdot\\frac{220}{205} = \\boxed{0{,}15}"
+    ],
+    "r": "Norma IRAM-IAS U 500-218, t.2"
+   }
+  ]
+ },
+ "K3": {
+  "dcr": 0.571,
+  "dem": "—",
+  "cap": "—",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,532 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,571 (cota: lineal en F_y)",
+  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
+  "pasos": [
+   {
+    "t": "Corrección por el acero del tubo",
+    "e": "RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "q": [
+     "DCR &= UC\\cdot\\frac{220}{205} = 0{,}532\\cdot\\frac{220}{205} = \\boxed{0{,}57}"
     ],
     "r": "Norma IRAM-IAS U 500-218, t.2"
    }
   ]
  },
  "S3": {
-  "dcr": 0.205,
-  "dem": "44,2~MPa",
+  "dcr": 0.161,
+  "dem": "34,7~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 44,2 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 34,7 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
+   {
+    "t": "Ancho efectivo de los frentes (cap. K)",
+    "e": "Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\\beta$ = 1). La t.K5.1 toma como efectivo $B_e$ en cada frente transversal y las caras laterales enteras. Como $B_e$ supera la parte plana $l_f$ del frente, todo el filete es efectivo.",
+    "q": [
+     "B_e &= \\frac{10}{B/t}\\,\\frac{F_y\\,t}{F_{yb}\\,t_b}\\,B_b = \\frac{10}{80/5{,}91}\\cdot1\\cdot80 = 59{,}1 \\ \\ge\\ l_f = 54{,}6\\,\\mathrm{mm}"
+    ],
+    "r": "AISC 360-22 K1.2a (K1-1), K5 (t.K5.1)"
+   },
    {
     "t": "Resistencia de diseño del filete",
     "e": "Electrodo E70 ($F_{EXX}$ = 480 MPa, Decisión interna D-94); $\\phi$ = 0,75; sin el aumento por dirección de la carga ($k_{ds}$ = 1): lado seguro.",
@@ -73,17 +99,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{44{,}2}{216{,}0} = \\boxed{0{,}20}"
+     "DCR &= \\frac{34{,}7}{216{,}0} = \\boxed{0{,}16}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S8b": {
-  "dcr": 0.71,
-  "dem": "153,4~MPa",
+  "dcr": 0.614,
+  "dem": "132,7~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 153,4 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 132,7 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -99,7 +125,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{153{,}4}{216{,}0} = \\boxed{0{,}71}"
+     "DCR &= \\frac{132{,}7}{216{,}0} = \\boxed{0{,}61}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -132,10 +158,10 @@
   ]
  },
  "S10b": {
-  "dcr": 0.117,
-  "dem": "25,2~MPa",
+  "dcr": 0.098,
+  "dem": "21,1~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 25,2 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 21,1 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -151,7 +177,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{25{,}2}{216{,}0} = \\boxed{0{,}12}"
+     "DCR &= \\frac{21{,}1}{216{,}0} = \\boxed{0{,}10}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -184,10 +210,10 @@
   ]
  },
  "S12A": {
-  "dcr": 0.118,
-  "dem": "25,6~MPa",
+  "dcr": 0.097,
+  "dem": "20,9~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 25,6 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 20,9 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -203,17 +229,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{25{,}6}{216{,}0} = \\boxed{0{,}12}"
+     "DCR &= \\frac{20{,}9}{216{,}0} = \\boxed{0{,}10}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S12bC": {
-  "dcr": 0.066,
-  "dem": "14,3~MPa",
+  "dcr": 0.053,
+  "dem": "11,4~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 14,3 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 11,4 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -229,7 +255,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{14{,}3}{216{,}0} = \\boxed{0{,}07}"
+     "DCR &= \\frac{11{,}4}{216{,}0} = \\boxed{0{,}05}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -239,9 +265,9 @@
   "dcr": 0.609,
   "dem": "104,5~MPa",
   "cap": "184,5~MPa",
-  "eq": "Filete: f_w = 65,1 ≤ 216,0 MPa (DCR 0,302); chapa 50×6,35 del tubo: σ/0,93 = 112,4 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,609)",
+  "eq": "Filete: f_w = 54,3 ≤ 216,0 MPa (DCR 0,251); chapa 50×6,35 del tubo: σ/0,93 = 112,4 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,609)",
   "ref": "AISC 360-22 J2.4 (J2-4); J4.1 (J4-1), J4.4 (J4-6)",
-  "nota": "",
+  "nota": "Cubrejunta paralela al eje de la TS: la t.K5.1 de AISC 360-22 solo reduce chapas transversales; el filete es efectivo en todo su largo.",
   "pasos": [
    {
     "t": "Resistencia de diseño del filete",
@@ -263,7 +289,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Se toma la mayor de las dos.",
     "q": [
-     "DCR &= \\max\\Big(\\frac{65{,}1}{216{,}0};\\ \\frac{112{,}4}{184{,}5}\\Big) = \\boxed{0{,}61}"
+     "DCR &= \\max\\Big(\\frac{54{,}3}{216{,}0};\\ \\frac{112{,}4}{184{,}5}\\Big) = \\boxed{0{,}61}"
     ],
     "r": "AISC 360-22 B3.1"
    }
@@ -273,9 +299,9 @@
   "dcr": 0.118,
   "dem": "20,2~MPa",
   "cap": "184,5~MPa",
-  "eq": "Filete: f_w = 12,6 ≤ 216,0 MPa (DCR 0,058); chapa 50×6,35 del tubo: σ/0,93 = 21,7 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,118)",
+  "eq": "Filete: f_w = 10,5 ≤ 216,0 MPa (DCR 0,049); chapa 50×6,35 del tubo: σ/0,93 = 21,7 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,118)",
   "ref": "AISC 360-22 J2.4 (J2-4); J4.1 (J4-1), J4.4 (J4-6)",
-  "nota": "",
+  "nota": "Cubrejunta paralela al eje de la TS: la t.K5.1 de AISC 360-22 solo reduce chapas transversales; el filete es efectivo en todo su largo.",
   "pasos": [
    {
     "t": "Resistencia de diseño del filete",
@@ -297,7 +323,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Se toma la mayor de las dos.",
     "q": [
-     "DCR &= \\max\\Big(\\frac{12{,}6}{216{,}0};\\ \\frac{21{,}7}{184{,}5}\\Big) = \\boxed{0{,}12}"
+     "DCR &= \\max\\Big(\\frac{10{,}5}{216{,}0};\\ \\frac{21{,}7}{184{,}5}\\Big) = \\boxed{0{,}12}"
     ],
     "r": "AISC 360-22 B3.1"
    }
@@ -339,10 +365,10 @@
   ]
  },
  "S8": {
-  "dcr": 0.295,
-  "dem": "50,8~MPa",
+  "dcr": 0.307,
+  "dem": "52,7~MPa",
   "cap": "171,9~MPa",
-  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,70; L_c/r = 40,4 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1208 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 190,9 MPa; σ = 50,8 ≤ φF_n = 171,9 MPa",
+  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,70; L_c/r = 40,4 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1208 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 190,9 MPa; σ = 52,7 ≤ φF_n = 171,9 MPa",
   "ref": "AISC 360-22 J4.4 (b), E3 (E3-2, E3-4)",
   "nota": "K = 1,0 (I-R6g: los dos extremos soldados restringen más; con K = 1,2 el DCR da 0,25).",
   "pasos": [
@@ -374,17 +400,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{50{,}8}{171{,}9} = \\boxed{0{,}29}"
+     "DCR &= \\frac{52{,}7}{171{,}9} = \\boxed{0{,}31}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S6": {
-  "dcr": 0.415,
-  "dem": "13,8~kN",
+  "dcr": 0.43,
+  "dem": "14,3~kN",
   "cap": "33,2~kN",
-  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 36,9 kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·36,9 = 33,2 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(123,0; 139,5)·2·55·5,91 = 79,9 kN. F_c = 13,8 kN ×ν",
+  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 36,9 kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·36,9 = 33,2 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(123,0; 139,5)·2·55·5,91 = 79,9 kN. F_c = 14,3 kN ×ν",
   "ref": "AISC 360-22 K2.3, J10.10, J4.5, J4.2 (J4-3, J4-4)",
   "nota": "K2.3 (tubo rectangular) remite al cap. J; J10.10 pide J4.2 y J4.5, y su nota de usuario sugiere líneas de fluencia: se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (Interpretación I-R6e).",
   "pasos": [
@@ -408,7 +434,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{13{,}8}{33{,}2} = \\boxed{0{,}41}"
+     "DCR &= \\frac{14{,}3}{33{,}2} = \\boxed{0{,}43}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -888,7 +914,7 @@
   "cap": "429,8~kN",
   "eq": "Chapa ½″ 80×200, bulones a ±60: bloque hacia el borde a lo largo de 200, dos planos de corte de 160 y sin plano traccionado (U_bs·F_u·A_nt = 0). A_gv = 2·160·12,7 = 4064; A_nv = 2·(160 − 1,5·22)·12,7 = 3226 mm²; φR_n = 0,75·mín(0,60·F_u·A_nv; 0,60·F_y·A_gv) = 429,8 kN; demanda: los dos bulones con R = 28,3 kN (cota)",
   "ref": "AISC 360-22 J4.3 (J4-5)",
-  "nota": "Bloque en el alma de la UPN: no se verifica, falta la distancia de los agujeros al ala en el CAD.",
+  "nota": "Bloque en el alma de la UPN: no aplica (J4.3 pide un borde libre; el alma sigue 545 mm hasta el extremo de la cinta y está unida a las alas). El desgarro del alma lo cubre el aplastamiento J3.10 de S15, calculado con el borde menor de la chapa (30).",
   "pasos": [
    {
     "t": "Áreas de corte",

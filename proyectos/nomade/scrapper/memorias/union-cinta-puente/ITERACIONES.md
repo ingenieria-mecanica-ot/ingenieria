@@ -75,3 +75,10 @@ Lección: el material de los tubos cambió tarde (D-94) y tocó tres scripts; la
 Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle anterior en checks que no se renombraron. Al cambiar un detalle, buscar en los scripts toda referencia a la pieza que se va (h_b, "bulón").
 
 - 14 dic, D-101: techo de la t.21 para tubo = 205/1,5 (F12 0,57 → 0,66). Primera propuesta decía "escalar" las tablas: mal dicho, se pierde trazabilidad; lo correcto es el techo por §5.3 con las curvas intactas.
+
+## D-102 (14 dic, 18:32): cierre de la Rev. 6
+- Fede aceptó como supuestos el barrido (S-U29) y el apriete (S-U30). IDEA queda para cuando haya licencia. Se cerraron S-U07 y S-033.
+- Filete mínimo 6 donde el espesor lo permite. Antes había filetes de 5 en las cartelas, cubrejuntas, chapa–asiento y asiento–poste del deslizante. S8b bajó de 0,71 a 0,61 (AISC).
+- H3.2: no hacía falta un reporte nuevo. El code check de RISA de la barra M42 ya aplica H3-6 (columna de ecuación «H3-6» en el bloque de code check).
+- Lección: el material de los tubos en RISA es Fy 220 (U 500-2592). Los reportes detallados lo muestran. El escalado 235/205 era del lado seguro, pero tenía mal el origen. Antes de suponer el Fy del modelo, hay que mirar el reporte detallado.
+- Lección (artefacto): no recortar páginas con filtros automáticos de texto, porque se pierde casi todo. Se migra el contenido completo y se revisa a mano.
