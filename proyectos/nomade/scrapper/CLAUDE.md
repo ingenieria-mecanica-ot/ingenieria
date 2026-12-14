@@ -69,6 +69,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
 | Tope de fin de vía del puente | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
+| Sujeción de la barra del carro al HEB: 3 opciones | https://claude.ai/artifact/1cxLFXqvFb7L6q786kxV4L |
 
 - El "cuaderno de diseño" del puente se actualiza con cada idea o recomendación acordada, en el mismo estilo (3D interactivos con controles).
 - Desde el 9 dic los 10 artefactos accesibles están en la plantilla de estilo única (marca Laurus, tema claro/oscuro, fórmulas en LaTeX, D-51); fuentes y herramienta en `artefactos/`. «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).

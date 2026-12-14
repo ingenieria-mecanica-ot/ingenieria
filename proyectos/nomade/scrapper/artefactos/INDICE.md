@@ -18,6 +18,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
 | Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | 10 dic 2026 |
 | Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
+| Sujeción de la barra del carro al HEB: 3 opciones | https://claude.ai/artifact/1cxLFXqvFb7L6q786kxV4L | `sujecion-barra-carro/` | 1797273696-3a7e (14 dic 2026) |
 
 Fuera de la carpeta:
 - "Mapas de presión bajo placas de pie" es de otra persona y no se puede mover: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
