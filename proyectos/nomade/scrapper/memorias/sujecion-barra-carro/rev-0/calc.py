@@ -1,4 +1,4 @@
-"""Memoria de la sujeción de la barra de rodadura del carro al HEB 120: tope-grapa con 2 bulones M12 10.9 pretensados
+"""Memoria de la sujeción de la barra de rodadura del carro al HEB 120: tope-grapa con 3 bulones M12 10.9 pretensados
 (D-TR19, D-TR24), formato C (D-89, D-95, D-96). Rige ISO 5049-1 (cargas, uniones pretensadas §6.2-§6.3, fatiga §7);
 AISC 360-22 para resistencias (D-98). Esfuerzos: vínculos de rueda M508-M511 de RISA V19_V2 (cargas_carro_v19v2.json).
 Leído el 14 dic 2026: ISO 5049-1 §6.2.1, §6.2.2, §6.3.1, §6.3.1.2, §6.3.1.3, §6.3.2, tablas 12 a 16, 18 (344, 452), 21;
@@ -23,12 +23,12 @@ RIEL = {'z = +750': ('M508', 'M511'), 'z = −750': ('M509', 'M510')}
 A_B = 57.15            # barra □2¼″ (designación comercial; STEP 10.03 medido con estudio/medir_step.py)
 T_F = 11.0             # ala del HEB 120 (STEP 10.03)
 T_P, H_P, L_P = 12.7, 36.0, 300.0   # chapa ½″ × 36 × 300
-N_BU, S_BU = 2, 40.0   # 2 bulones por tope-grapa, separados 40 (D-TR24)
+N_BU, S_BU = 3, 40.0   # 3 bulones por tope-grapa, separados 40 (D-TR24, D-TR27)
 D, D_H = 12.0, 14.0    # M12; agujero estándar AISC Tabla J3.3M
 Y_B = 18.0             # eje de los bulones sobre el ala
 E_MIN = 18.0           # AISC Tabla J3.4M, M12
 W = 6.0                # cateto del filete
-L_SEG, N_SEG = 110.0, 2  # filete exterior: 2 tramos de 110 por chapa (libre ±40 frente a los bulones)
+L_SEG, N_SEG = 95.0, 2  # filete exterior: 2 tramos de 95 por chapa (libre ±55 frente a los bulones)
 S = 4950.0             # paso entre sujeciones: 3 por media barra de 10 250 (posiciones 150, 5125, 10100; D-TR26)
 N_MB = 3               # tope-grapas por media barra (D-TR26)
 N_CA = 4 * N_MB        # por carro: 2 rieles × 2 medias barras
@@ -79,6 +79,18 @@ L_REQ = F_ROT / (0.6 * FU_BU * A_SG) + P_R
 FU_NUT = AS12 * RM_MAX / (0.6 * A_SN * (M_T - P_R))
 
 # ---------------- demanda por combinación y por riel (RISA ×ν, tal como sale)
+# giro de traslación del carro (memoria de potencia del carro, criterio C-5 / I-T5, D-TR22): lo que el riel z = −750 pide en X
+# menos lo que le dan sus 2 motores (F/2; 4 motrices, D-TR20) lo toman las pestañas, por eje. Se suma al |V_Z| de RISA (mismo signo, lado seguro).
+TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)   # I-2 y II-2: carro en traslación
+MU_T, T_V, B_E = 0.03, 1.5, 2.5                        # ISO 5049-1 §3.2.5 b); trocha y entre ejes del carro [m] (D-TR22)
+def giro(p, lc):
+    if lc not in TRAS: return 0.0
+    e = {m: [x / NU(lc) for x in C[p]['E'][m][str(lc)]['I']] for m in ('M508', 'M509', 'M510', 'M511')}
+    sg = 1.0 if sum(v[1] for v in e.values()) >= 0 else -1.0
+    F = abs(sum(v[1] for v in e.values())) + MU_T * sum(v[0] for v in e.values())
+    mn = RIEL['z = −750']
+    return abs(sum(e[m][1] for m in mn) + sg * MU_T * sum(e[m][0] for m in mn) - sg * F / 2) * T_V / B_E * 1e3   # N, sin ν
+
 def filas():
     for p in C:
         for lc in LCS:
@@ -86,7 +98,9 @@ def filas():
                 continue
             for r, ms in RIEL.items():
                 e = [C[p]['E'][m][str(lc)]['I'] for m in ms]
-                yield dict(p=p, lc=lc, nu=NU(lc), caso=CASO(lc), riel=r, H=max(abs(x[2]) for x in e) * 1e3,
+                hg = giro(p, lc)
+                yield dict(p=p, lc=lc, nu=NU(lc), caso=CASO(lc), riel=r, Hr=max(abs(x[2]) for x in e) * 1e3, hg=hg,
+                           H=max(abs(x[2]) for x in e) * 1e3 + NU(lc) * hg,
                            Fx=abs(sum(x[1] for x in e)) * 1e3)
 
 FV = NU_D42 * F_D42
@@ -134,9 +148,9 @@ for f in filas():
 
 KS = ('u_roz', 'u_na', 'u_v', 'u_t', 'u_cp', 'u_cb', 'u_fp', 'u_vp', 'u_w', 'u_bm', 'u_ala', 'u_fat', 'u_bb')
 G = {k: max(R, key=lambda r: r[k]) for k in KS}
-GH = max(R, key=lambda r: r['H']); GZ = max(R, key=lambda r: r['Fx'])
+HG_MAX = max(r['hg'] for r in R); GH = max(R, key=lambda r: r['H']); GZ = max(R, key=lambda r: r['Fx'])
 U_BAR = L_REQ / M_T
-assert max(G[k][k] for k in G) < 1 and abs(GH['H'] - 11470) < 5 and U_BAR < 1
+assert max(G[k][k] for k in G) < 1 and abs(max(r['Hr'] for r in R) - 11470) < 5 and U_BAR < 1
 for k in G: print(k, round(G[k][k], 3), G[k]['p'], G[k]['lc'], G[k]['riel'], 'yc', G[k]['yc'], G[k]['ch'])
 print('NA', {k: round(v) for k, v in NA.items()}, 'TA', {k: round(v) for k, v in TA.items()}, 'phi', round(PHI_E, 4))
 print('barrido L_req', round(L_REQ, 2), 'Fu tuerca min', round(FU_NUT), 'sigD', SIG_D)
@@ -185,7 +199,7 @@ ESQ = r"""\begin{tikzpicture}[x=0.75mm,y=0.75mm]
 \draw[ext] (-35,30) -- (-72,40) node[rotulo pieza, left] {chapa A};
 \draw[ext] (35,30) -- (35,46) -- (48,46) node[rotulo pieza, right] {chapa B};
 \draw[ext] (-50,-5) -- (-72,-5) node[rotulo pieza, left] {ala del HEB 120};
-\draw[ext] (51,25) -- (62,40) node[rotulo pieza, right] {2 × M12 10.9};
+\draw[ext] (51,25) -- (62,40) node[rotulo pieza, right] {3 × M12 10.9};
 \end{tikzpicture}"""
 
 VISTA = r"""\begin{tikzpicture}[x=0.4mm,y=0.4mm]
@@ -193,18 +207,18 @@ VISTA = r"""\begin{tikzpicture}[x=0.4mm,y=0.4mm]
 \draw[perfil corte] (-190,-11) rectangle (190,0);
 \draw[chapa vista] (-190,0) rectangle (190,57.15);
 \draw[chapa corte] (-150,0) rectangle (150,36);
-\draw[hex] (-27,11) rectangle (-13,25); \draw[hex] (13,11) rectangle (27,25);
-\draw[eje] (-20,-16) -- (-20,66); \draw[eje] (20,-16) -- (20,66); \draw[eje] (-165,18) -- (165,18);
-\draw[soldadura] (-150,0) -- (-40,0); \draw[soldadura] (40,0) -- (150,0);
+\draw[hex] (-47,11) rectangle (-33,25); \draw[hex] (-7,11) rectangle (7,25); \draw[hex] (33,11) rectangle (47,25);
+\draw[eje] (-40,-16) -- (-40,66); \draw[eje] (0,-16) -- (0,66); \draw[eje] (40,-16) -- (40,66); \draw[eje] (-165,18) -- (165,18);
+\draw[soldadura] (-150,0) -- (-55,0); \draw[soldadura] (55,0) -- (150,0);
 \sgcota{-150,0}{150,0}{-2.6}{300}
-\sgcota{-150,0}{-40,0}{-1.4}{110}\sgcota{-40,0}{40,0}{-1.4}{80}\sgcota{40,0}{150,0}{-1.4}{110}
-\sgcota{-20,57.15}{20,57.15}{0.6}{40}
-\sgcota{150,36}{150,0}{1.0}{36}\sgcota{-180,57.15}{-180,0}{0.8}{57,15}\sgcota{27,18}{27,0}{0.5}{18}
+\sgcota{-150,0}{-55,0}{-1.4}{95}\sgcota{-55,0}{55,0}{-1.4}{110}\sgcota{55,0}{150,0}{-1.4}{95}
+\sgcota{-40,57.15}{0,57.15}{0.6}{40}\sgcota{0,57.15}{40,57.15}{0.6}{40}
+\sgcota{150,36}{150,0}{1.0}{36}\sgcota{-180,57.15}{-180,0}{0.8}{57,15}\sgcota{47,18}{47,0}{0.5}{18}
 \draw[ext] (-95,0) -- (-125,-86) -- (-60,-86); \fill (-112,-86) -- (-106,-80) -- (-100,-86) -- cycle;
-\node[rotulo, above right] at (-98,-86) {z6 \ 2$\times$110 (80)};
+\node[rotulo, above right] at (-98,-86) {z6 \ 2$\times$95 (110)};
 \draw[ext] (-120,30) -- (-150,80) node[rotulo pieza, right] {1 chapa ½″ × 36 × 300};
 \draw[ext] (110,50) -- (90,80) node[rotulo pieza, right] {5 barra □2¼″ SAE 1045};
-\draw[ext] (-20,22) -- (-45,66) node[rotulo pieza, left] {2-3-4 2 × M12 × 110 10.9};
+\draw[ext] (-40,22) -- (-65,66) node[rotulo pieza, left] {2-3-4 3 × M12 × 110 10.9};
 \draw[ext] (180,-6) -- (180,-24) node[rotulo pieza, left] {ala HEB 120};
 \end{tikzpicture}"""
 
@@ -236,17 +250,17 @@ Es el mismo detalle y el mismo grupo K3 que los topes laterales ⅝″ soldados 
 
 PLANO = r"""\section{Detalle constructivo y lista de piezas}\label{sec:plano}
 Geometría de diseño, sin CAD (esquemática). Barra y HEB medidos del STEP 10.03.
-\begin{center}""" + VISTA + r"""\\[2pt]{\footnotesize Vista lateral de una sujeción, desde el lado exterior (cotas en mm). Filete ISO 2553: cateto $z$ 6, 2 tramos de 110 con 80 libres frente a los bulones; igual del otro lado de la barra.}\end{center}
+\begin{center}""" + VISTA + r"""\\[2pt]{\footnotesize Vista lateral de una sujeción, desde el lado exterior (cotas en mm). Filete ISO 2553: cateto $z$ 6, 2 tramos de 95 con 110 libres frente a los bulones; igual del otro lado de la barra.}\end{center}
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}c X c l@{}}\toprule Ítem & Pieza & Cant. & Material\\\midrule
-1 & Chapa ½″ × 36 × 300, 2 agujeros Ø14 a 18 del ala, separados 40, centrados & 2 & F-24 (IRAM-IAS U 500-42)\\
-2 & Bulón hexagonal M12 × 110, rosca parcial & 2 & Clase 10.9\\
-3 & Tuerca hexagonal gruesa M12 ($m$ = 12) & 2 & Clase 10 (S-SB03)\\
-4 & Arandela plana templada M12 & 4 & Templada (ISO 5049-1 §6.3.1.2)\\
-5 & 2 agujeros Ø14 pasantes en la barra □2¼″, a 18 de su cara inferior, separados 40 & 2 & SAE 1045 (S-SB01)\\
-6 & Filete z6, 2 × 110 por chapa, lado exterior & 2 & E70\\\bottomrule
+1 & Chapa ½″ × 36 × 300, 3 agujeros Ø14 a 18 del ala, separados 40, centrados & 2 & F-24 (IRAM-IAS U 500-42)\\
+2 & Bulón hexagonal M12 × 110, rosca parcial & 3 & Clase 10.9\\
+3 & Tuerca hexagonal gruesa M12 ($m$ = 12) & 3 & Clase 10 (S-SB03)\\
+4 & Arandela plana templada M12 & 6 & Templada (ISO 5049-1 §6.3.1.2)\\
+5 & 3 agujeros Ø14 pasantes en la barra □2¼″, a 18 de su cara inferior, separados 40 & 3 & SAE 1045 (S-SB01)\\
+6 & Filete z6, 2 × 95 por chapa, lado exterior & 2 & E70\\\bottomrule
 \end{tabularx}\end{center}
-Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + str(2*N_CA) + r""" chapas (""" + fm(2 * N_CA * T_P * H_P * L_P * 7.85e-6, 1) + r"""\,kg), """ + str(2*N_CA) + r""" bulones, """ + str(2*N_CA) + r""" tuercas, """ + str(4*N_CA) + r""" arandelas y """ + str(2*N_CA) + r""" agujeros en la barra. Posiciones en cada media barra de 10\,250\,mm, medidas desde la junta central: 150, 5\,125 y 10\,100\,mm.
+Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + str(2*N_CA) + r""" chapas (""" + fm(2 * N_CA * T_P * H_P * L_P * 7.85e-6, 1) + r"""\,kg), """ + str(N_BU*N_CA) + r""" bulones, """ + str(N_BU*N_CA) + r""" tuercas, """ + str(2*N_BU*N_CA) + r""" arandelas y """ + str(N_BU*N_CA) + r""" agujeros en la barra. Posiciones en cada media barra de 10\,250\,mm, medidas desde la junta central: 150, 5\,125 y 10\,100\,mm.
 \begin{itemize}\small
 \item Apriete: """ + fm(M_A_PRE, 0) + r"""\,N\,m con llave dinamométrica (ISO 5049-1 tabla 14); bulón y tuerca nuevos en cada montaje; sin arandela elástica.
 \item Superficies de contacto chapa--barra: sin pintura, aceite ni cascarilla suelta, cepilladas (ISO 5049-1 §6.3.1 y tabla 12, condición de $\mu=0{,}3$).
@@ -261,7 +275,7 @@ Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + st
 tx = [r"""
 \section{Objeto, alcance y revisiones}
 Se verifica la sujeción de la barra de rodadura del carro del redler (□2¼″ SAE 1045) sobre el ala superior del HEB 120 de la viga del carro.
-La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 300 soldadas al ala, una a cada lado de la barra, y \textbf{dos bulones M12 clase 10.9 pretensados}, pasantes por las dos chapas y la barra, a 18\,mm del ala y separados 40\,mm.
+La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 300 soldadas al ala, una a cada lado de la barra, y \textbf{tres bulones M12 clase 10.9 pretensados}, pasantes por las dos chapas y la barra, a 18\,mm del ala y separados 40\,mm.
 Va una sujeción cada """ + fm(S / 1e3, 1) + r"""\,m (Decisión interna D-TR26): """ + str(N_MB) + r""" por media barra y """ + str(N_CA) + r""" por carro. Cada una reemplaza un par de topes ⅝″.
 
 Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
@@ -298,7 +312,7 @@ $n_b$, $s_b$ & Bulones por sujeción y separación & 2 / 40\,mm & Decisión inte
 $d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M\\
 $y_b$ & Altura del eje de los bulones sobre el ala & """ + fm(Y_B, 0) + r"""\,mm & Decisión interna D-TR19, D-TR24\\
 $e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
-$w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 110) & 6 / """ + fm(Lw, 0) + r"""\,mm & Decisión interna D-TR24\\
+$w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 95) & 6 / """ + fm(Lw, 0) + r"""\,mm & Decisión interna D-TR24\\
 $s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & Decisión interna D-TR19, D-TR24\\
 $F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
 $F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
@@ -336,8 +350,11 @@ Geometría: el borde superior de la chapa queda """ + fm(y_pest - H_P, 1) + r"""
 \section{Demanda}
 Las fuerzas salen de los vínculos de rueda de RISA (M508 a M511), tal como las reporta el modelo, para cada combinación de los casos I, II y III y para cada riel. Las combinaciones 69 a 93 son de vuelco (estabilidad) y no entran.
 """,
-paso('Empuje lateral máximo', al(r"H=\max_i |V_{Z,i}|", r"H=\boxed{" + kN(GH['H']) + "}"), 'Modelo estructural: ' + lcn(GH),
-     'Mayor fuerza transversal de una rueda sobre su riel.'),
+paso('Giro de traslación sobre las pestañas', al(r"H_g=\frac{\left|\,\Sigma V_X^{-}+s\,\mu_t\,\Sigma P^{-}-s\,F/2\,\right|\,t}{b_e}", r"H_{g,max}=\boxed{" + kN(HG_MAX) + r"}\ \text{por eje, sin }\nu"),
+     'Memoria de potencia del carro (criterio C-5); Decisión interna D-TR22',
+     'Con 4 ruedas motrices, lo que el riel $z=-750$ pide en X y no le dan sus 2 motores ($F/2$) gira el carro; lo toman las pestañas. $t=1{,}5$\\,m: trocha; $b_e=2{,}5$\\,m: entre ejes. Solo en las combinaciones de traslación (LC 14, 15, 42 a 45 y 121 a 124).'),
+paso('Empuje lateral máximo', al(r"H=\max_i |V_{Z,i}|+\nu\,H_g", r"H=" + kN(GH['Hr']) + "+" + fm(GH['nu'], 2) + r"\cdot" + kN(GH['hg']), r"H=\boxed{" + kN(GH['H']) + "}"), 'Modelo estructural: ' + lcn(GH) + '; criterio C-5',
+     'Mayor fuerza transversal de una rueda sobre su riel, con el giro sumado con el mismo signo (lado seguro).'),
 paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big|", r"F_x=\boxed{" + kN(GZ['Fx']) + "}"), 'Modelo estructural: ' + lcn(GZ),
      'Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.'),
 paso('Levantamiento de diseño', al(r"F_v=\nu_I\,F_{D42}", r"F_v=1{,}5\cdot " + fm(F_D42 / 1e3, 2) + r"\,\mathrm{kN}", r"F_v=\boxed{" + kN(FV) + "}"),
@@ -406,8 +423,8 @@ paso('Resistencia a flexión, sección neta', al(r"\phi M_n=0{,}90\,F_y^p\,\frac
 chequeo('Corte de la chapa en la base', lcn(g('u_vp')), r"$" + kN(max(g('u_vp')['H'], g('u_vp')['T'])) + "$", r"$\phi R_n=" + kN(0.6 * FY_P * L_P * T_P) + "$", g('u_vp')['u_vp']),
 paso('Fluencia por corte', al(r"\phi R_n=1{,}00\cdot 0{,}60\,F_y^p\,L^p t^p=\boxed{" + kN(0.6 * FY_P * L_P * T_P) + "}", r"DCR=" + fm(g('u_vp')['u_vp'], 2)), 'AISC 360-22 J4.2, ec. J4-3'),
 chequeo('Filete chapa--ala', lcn(g('u_w')) + ', chapa ' + g('u_w')['ch'], r"$f_w=" + fm(g('u_w')['fw'], 0) + r"\,\mathrm{N/mm}$", r"$\phi r_n=" + fm(rw, 0) + r"\,\mathrm{N/mm}$", g('u_w')['u_w']),
-paso('Cateto y tramos', al(r"w=6\ge 5\,\mathrm{mm}\ \ (\text{espesor menor }11\,\mathrm{mm})", r"L_{tramo}=110\ge\max(4w;\,38)=38\,\mathrm{mm}"),
-     'AISC 360-22 Tabla J2.4 y J2.2b(e)', 'Filete exterior en 2 tramos de 110, a cada lado del par de bulones.'),
+paso('Cateto y tramos', al(r"w=6\ge 5\,\mathrm{mm}\ \ (\text{espesor menor }11\,\mathrm{mm})", r"L_{tramo}=95\ge\max(4w;\,38)=38\,\mathrm{mm}"),
+     'AISC 360-22 Tabla J2.4 y J2.2b(e)', 'Filete exterior en 2 tramos de 95, a cada lado del grupo de bulones.'),
 paso('Fuerza por unidad de largo', al(r"f_{w,A}=\frac{\sqrt{H^2+(V_b+F_v)^2+F_x^2}}{L_w},\quad f_{w,B}=\frac{\sqrt{(T\,y_b/t^p+V_b+F_v)^2+T^2+F_x^2}}{L_w}",
      r"f_w=\max(f_{w,A};f_{w,B})=\boxed{" + fm(g('u_w')['fw'], 0) + r"\,\mathrm{N/mm}}"), 'I-S2, I-S3', 'Toda la fuerza en el filete de una chapa; en la chapa B el par $T\\,y_b$ se toma como una fuerza $T\\,y_b/t^p$ en el filete.'),
 paso('Resistencia del metal de aporte y del metal base', al(r"\phi r_n=0{,}75\cdot 0{,}60\cdot 480\cdot 0{,}707\cdot 6=\boxed{" + fm(rw, 0) + r"\,\mathrm{N/mm}}",
@@ -432,6 +449,7 @@ paso('Tensión máxima', al(r"\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-
 \section{Alternativas evaluadas}\label{sec:alt}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Alternativa & Motivo & Estado\\\midrule
 1 M12 10.9 pretensado & ISO 5049-1 §6.3.2 con $N_a$ admisible: $T_a=""" + kN(TA[G['u_roz']['caso']] / N_BU) + r"""$ contra $V/\nu=""" + kN(G['u_roz']['Vs']) + r"""$, DCR """ + fm(G['u_roz']['u_roz'] * N_BU, 2) + r""". & \nocumple\\
+2 M12 10.9 pretensados & ISO 5049-1 §6.3.2 con el giro de traslación sumado: DCR """ + fm(G['u_roz']['u_roz'] * N_BU / 2, 2) + r""". & \nocumple\\
 1 M12 8.8 sin pretensar & El bulón tracciona en cada pasada: ISO 5049-1 §6.2.2 no admite bulones sin ajuste en uniones con fatiga, y AISC 360-22 J3.2 pide pretensado. & \nocumple\\
 Topes ⅝″ + grapa M12 8.8 entre topes & Mismo motivo (ISO §6.2.2); además la grapa flanquea la barra y recibe el empuje igual que la tope-grapa. & \nocumple\\
 Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra y las chapas: el taller no hace mecanizado fino (restricción del subproyecto). & No adoptada\\\bottomrule
@@ -439,7 +457,7 @@ Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra
 
 \section{Supuestos}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule ID & Dato & Valor & Estado\\\midrule
-S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & """ + str(2*N_CA) + r""" por carro & a verificar\\
+S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & """ + str(N_BU*N_CA) + r""" por carro & a verificar\\
 S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge """ + fm(FU_NUT, 0) + r"""$\,MPa & a verificar\\
 S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
 S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
@@ -450,7 +468,7 @@ S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & a verificar\\\bottomrul
 """]
 
 fc.CAB = fc.CAB + "\\usepackage{shigley-tikz}\n"
-vals = dict(titulo='Sujeción de la barra del carro al HEB', subtitulo='Scrapper · tope-grapa: chapas ½″ y 2 bulones M12 10.9 pretensados',
+vals = dict(titulo='Sujeción de la barra del carro al HEB', subtitulo='Scrapper · tope-grapa: chapas ½″ y 3 bulones M12 10.9 pretensados',
             titulo_corto='Sujeción barra del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-sujecion-barra-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

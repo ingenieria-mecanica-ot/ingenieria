@@ -1,5 +1,5 @@
 """Plano de detalle de la tope-grapa (sujeción de la barra □2¼″ del carro al HEB 120), A3, LaTeX + shigley-tikz.
-Geometría de D-TR24 (memoria rev-0). Cantidad por media barra: N_MB (decisión pendiente; 3 recomendada).
+Geometría de D-TR24 (memoria rev-0). 3 bulones por tope-grapa (D-TR27); cantidad por media barra N_MB = 3 (D-TR26).
 Uso: python3 plano.py [N_MB]"""
 import sys, subprocess, os
 from pathlib import Path
@@ -42,7 +42,7 @@ __UNI__
 \sgcota{41.275,36}{41.275,0}{2.6}{36}
 \sgcota{60,18}{60,0}{0.8}{18}
 \draw[ext] (-40,0) -- (-62,-24) -- (-30,-24); \fill (-55,-24) -- (-52,-21) -- (-49,-24) -- cycle;
-\node[font=\footnotesize, above right] at (-48,-24) {6 \ 2$\times$110 (80)};
+\node[font=\footnotesize, above right] at (-48,-24) {6 \ 2$\times$95 (110)};
 \draw[ext] (-22,50) -- (-50,66) node[rotulo pieza, left] {5};
 \draw[ext] (-36,30) -- (-64,44) node[rotulo pieza, left] {1};
 \draw[ext] (-47,26) -- (-66,34) node[rotulo pieza, left] {2};
@@ -57,27 +57,27 @@ __UNI__
 \draw[perfil corte] (-210,-11) rectangle (210,0);
 \draw[chapa vista] (-210,0) rectangle (210,57.15);
 \draw[chapa] (-150,0) rectangle (150,36);
-\foreach \z in {-20,20}{\draw[hex] (\z-9,9) rectangle (\z+9,27); \draw[sg/fina] (\z,18) circle (7);}
-\draw[eje] (-20,-20) -- (-20,70); \draw[eje] (20,-20) -- (20,70); \draw[eje] (-170,18) -- (170,18);
-\draw[soldadura] (-150,-1) rectangle (-40,1); \draw[soldadura] (40,-1) rectangle (150,1);
+\foreach \z in {-40,0,40}{\draw[hex] (\z-9,9) rectangle (\z+9,27); \draw[sg/fina] (\z,18) circle (7);}
+\foreach \z in {-40,0,40}{\draw[eje] (\z,-20) -- (\z,70);} \draw[eje] (-170,18) -- (170,18);
+\draw[soldadura] (-150,-1) rectangle (-55,1); \draw[soldadura] (55,-1) rectangle (150,1);
 \draw[sg/fina] (-195,0) rectangle (-180,15.875); \draw[sg/fina] (180,0) rectangle (195,15.875);
-\sgcota{-150,0}{-40,0}{-1.2}{110}\sgcota{-40,0}{40,0}{-1.2}{80}\sgcota{40,0}{150,0}{-1.2}{110}
+\sgcota{-150,0}{-55,0}{-1.2}{95}\sgcota{-55,0}{55,0}{-1.2}{110}\sgcota{55,0}{150,0}{-1.2}{95}
 \sgcota{-150,0}{150,0}{-2.2}{300}
-\sgcota{20,0}{-20,0}{0.7}{40}
+\sgcota{0,0}{-40,0}{0.7}{40}\sgcota{40,0}{0,0}{0.7}{40}
 \sgcota{150,36}{150,0}{1.0}{36}
-\draw[corte] (-20,80) -- (-20,66); \node[font=\bfseries] at (-28,78) {A};
-\draw[corte] (-20,-25) -- (-20,-35); \node[font=\bfseries] at (-28,-32) {A};
+\draw[corte] (0,80) -- (0,66); \node[font=\bfseries] at (-8,78) {A};
+\draw[corte] (0,-25) -- (0,-35); \node[font=\bfseries] at (-8,-32) {A};
 \draw[ext] (-187,16) -- (-200,40) node[rotulo pieza, above] {tope □⅝″ existente};
 \end{scope}
 % ---------------- VISTA 3: pieza 1 chapa, 1:2 ----------------
 \begin{scope}[shift={(90,110)},x=0.5mm,y=0.5mm]
 \node[font=\bfseries, anchor=west] at (-150,62) {PIEZA 1 \quad CHAPA ½″ × 36 × 300 \quad F-24 \quad (1:2)};
 \draw[chapa vista] (-150,0) rectangle (150,36);
-\foreach \z in {-20,20}{\draw[sg/visible, fill=white] (\z,18) circle (7); \sgcentro{\z,18}{11}}
+\foreach \z in {-40,0,40}{\draw[sg/visible, fill=white] (\z,18) circle (7); \sgcentro{\z,18}{11}}
 \sgcota{-150,36}{150,36}{1.0}{300}
-\sgcota{-150,0}{-20,0}{-0.8}{130}\sgcota{-20,0}{20,0}{-0.8}{40}
-\sgcota{150,36}{150,0}{0.9}{36}\sgcota{30,18}{30,0}{0.5}{18}
-\node[font=\footnotesize] at (55,25) {2 $\times$ Ø14};
+\sgcota{-150,0}{-40,0}{-0.8}{110}\sgcota{-40,0}{0,0}{-0.8}{40}\sgcota{0,0}{40,0}{-0.8}{40}
+\sgcota{150,36}{150,0}{0.9}{36}\sgcota{50,18}{50,0}{0.5}{18}
+\node[font=\footnotesize] at (75,28) {3 $\times$ Ø14};
 \begin{scope}[shift={(185,0)}]
 \draw[chapa corte] (0,0) rectangle (12.7,36);
 \sgcota{0,36}{12.7,36}{0.6}{12,7}
@@ -88,10 +88,10 @@ __UNI__
 \node[font=\bfseries, anchor=west] at (-160,74) {PIEZA 5 \quad BARRA □2¼″ SAE 1045: AGUJEREADO \quad (1:2)};
 \draw[chapa vista] (-160,0) -- (160,0) -- (160,57.15) -- (-160,57.15);
 \draw[sg/visible] (-160,0) -- (-160,57.15); \draw[sg/fina, decorate] (160,0) -- (160,57.15);
-\foreach \z in {-20,20}{\draw[sg/visible, fill=white] (\z,18) circle (7); \sgcentro{\z,18}{11}}
-\sgcota{20,0}{-20,0}{0.7}{40}
+\foreach \z in {-40,0,40}{\draw[sg/visible, fill=white] (\z,18) circle (7); \sgcentro{\z,18}{11}}
+\sgcota{0,0}{-40,0}{0.7}{40}\sgcota{40,0}{0,0}{0.7}{40}
 \sgcota{140,18}{140,0}{0.5}{18}\sgcota{160,57.15}{160,0}{0.8}{57,15}
-\node[font=\footnotesize, align=left, anchor=west] at (-155,30) {2 $\times$ Ø14 pasantes, perpendiculares\\a la cara lateral; desde la cara de apoyo};
+\node[font=\footnotesize, align=left, anchor=west] at (-155,30) {3 $\times$ Ø14 pasantes, perpendiculares\\a la cara lateral; desde la cara de apoyo};
 \begin{scope}[shift={(205,0)}]
 \draw[chapa corte inv] (0,0) rectangle (57.15,57.15);
 \draw[sg/oculta] (0,11) -- (57.15,11); \draw[sg/oculta] (0,25) -- (57.15,25); \draw[eje] (-6,18) -- (63,18);
@@ -110,12 +110,12 @@ __POS__
 % ---------------- LISTA DE PIEZAS, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (245,62) {\begin{tabular}{@{}c l c c l@{}}\toprule
 Ítem & Pieza & x sujeción & x carro & Material\\\midrule
-1 & Chapa ½″ × 36 × 300, 2 agujeros Ø14 (láser) & 2 & __C2__ & F-24 (IRAM-IAS U 500-42)\\
-2 & Bulón hexagonal M12 × 110, rosca parcial & 2 & __C2__ & 10.9\\
-3 & Tuerca hexagonal gruesa M12 ($m$ 12) & 2 & __C2__ & clase 10\\
-4 & Arandela plana templada M12 & 4 & __C4__ & templada\\
-5 & Agujeros Ø14 en la barra □2¼″ & 2 & __C2__ & SAE 1045\\
-6 & Filete z6, 2 × 110 por chapa, lado exterior & 2 & __C2__ & E70\\\bottomrule
+1 & Chapa ½″ × 36 × 300, 3 agujeros Ø14 (láser) & 2 & __C2__ & F-24 (IRAM-IAS U 500-42)\\
+2 & Bulón hexagonal M12 × 110, rosca parcial & 3 & __C3__ & 10.9\\
+3 & Tuerca hexagonal gruesa M12 ($m$ 12) & 3 & __C3__ & clase 10\\
+4 & Arandela plana templada M12 & 6 & __C6__ & templada\\
+5 & Agujeros Ø14 en la barra □2¼″ & 3 & __C3__ & SAE 1045\\
+6 & Filete z6, 2 × 95 por chapa, lado exterior & 2 & __C2__ & E70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=150mm, align=left] at (245,112) {\textbf{Notas}\\[1mm]
 1. Apriete 126 N\,m con llave dinamométrica (ISO 5049-1 tabla 14). Bulón y tuerca nuevos en cada montaje; sin arandela elástica.\\
@@ -136,11 +136,11 @@ UNI = "\n".join(l for l in UNI.splitlines() if l.startswith("\\DeclareUnicodeCha
 POS = "\n".join(
     rf"\draw[chapa] ({p - 150},14) rectangle ({p + 150},20); \draw[ext] ({p},20) -- ({p},30) node[above, font=\footnotesize] {{{fmt(p)}}};"
     for p in pos)
-tex = (TEX.replace("__UNI__", UNI).replace("__POS__", POS).replace("__N__", str(N_MB)).replace("__C2__", str(2 * n_carro)).replace("__C4__", str(4 * n_carro))
+tex = (TEX.replace("__UNI__", UNI).replace("__POS__", POS).replace("__N__", str(N_MB)).replace("__C2__", str(2 * n_carro)).replace("__C3__", str(3 * n_carro)).replace("__C6__", str(6 * n_carro))
        .replace("__LOGO__", str(ROOT / "plantillas/marca/laurus-logo-color.png")))
 out = HERE / "plano-sujecion-barra-carro.tex"
 out.write_text(tex, encoding="utf-8")
 env = dict(os.environ, TEXINPUTS=f".:{ROOT / 'plantillas'}:")
 r = subprocess.run(["pdflatex", "-interaction=nonstopmode", out.name], cwd=HERE, env=env, capture_output=True, text=True)
 log = (HERE / "plano-sujecion-barra-carro.log").read_text(errors="ignore")
-print("pdflatex", r.returncode, [l for l in log.splitlines() if l.startswith("!")][:3], "pos", pos, "bulones/carro", 2 * n_carro)
+print("pdflatex", r.returncode, [l for l in log.splitlines() if l.startswith("!")][:3], "pos", pos, "bulones/carro", 3 * n_carro)
