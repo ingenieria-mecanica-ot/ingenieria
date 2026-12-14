@@ -10,7 +10,7 @@ from pathlib import Path
 import openpyxl
 
 H = Path(__file__).resolve().parent
-R5 = H.parents[1] / 'memorias' / 'union-cinta-puente' / 'rev-5'
+R5 = H.parents[1] / 'memorias' / 'union-cinta-puente' / 'rev-6'
 SRC = H / 'index.html'
 BASE = H / 'index.base.html'          # versión publicada 1796992773-c0e2 (entrada fija: el script se puede volver a correr)
 if not BASE.exists():
@@ -233,7 +233,7 @@ HEADER = f"""<header>
 {logo}
 <p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-025 (curvas t.21). A verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
-<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 10/12 · memoria Rev. 5 · deslizantes: opción B (D-87) · 11/12/2026</div>
+<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 11/12 y cinta real del 14/12 · memoria Rev. 6 (formato C) · deslizantes: opción B (D-87) · 14/12/2026</div>
 </header>"""
 
 TOP = f"""
@@ -244,14 +244,15 @@ TOP = f"""
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
 <div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
-<br><b>Abierto:</b> orden de módulos a confirmar por Fede: con el STEP real (CT Movil REV L) y orden libre, sin mover bulones de la unión, el mejor es 2-2-6 girado-2-3-2-3 desde z −9086 (STEP por módulo de Fede 14/12, módulo de 6 m = 6000; empalmes a 355 del apoyo, mín. 325; en +4219 la diagonal pasa unos 21 mm sobre la cabeza y la tapa 16 mm en planta: se aprieta la tuerca de abajo; soportes de retorno a correr en −4219 (21 mm), +6269 (145) y +8319 (129); rev-5/modulos/orden_libre.py y retorno.py), S-U21, límite de flecha, IDEA StatiCa del fijo, revisión de Fede. <a href="memoria-union-cinta-puente-rev5.pdf">Memoria Rev. 5 (PDF)</a>.</div>
+<br><b>Orden de módulos (adoptado, armado real de Fede 14/12):</b> del tensor al motriz 2-2-6 (girado 180°)-2-3-2-3. Empalmes a 355 o más del eje de cada apoyo (mín. 325); ninguna diagonal toca un bulón (en +4219 pasa sobre la cabeza; se aprieta la tuerca, abajo).
+<br><b>Abierto:</b> correr en el CAD 3 soportes de rodillos de retorno que caen sobre el asiento (−4219: 21 mm hacia el tensor; +6269: 145 hacia el motriz; +8319: 129 hacia el tensor), confirmación de S-U21, límite de flecha, IDEA StatiCa del fijo, revisión independiente de la Rev. 6 y revisión de Fede. <a href="memoria-union-cinta-puente-rev6.pdf">Memoria Rev. 6 (PDF)</a>.</div>
 """
 
 VERIF = f"""
 <h2>Verificaciones (ISO 5049-1 rige; CIRSOC 301 y Shigley de control)</h2>
 <p>Cargas en la interfaz (×ν, V19_V2): fijo F<sub>v</sub> {fm(V['Fv']['fijo']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['fijo']/1e3, 2)} kN; deslizante F<sub>v</sub> {fm(V['Fv']['desl']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['desl']/1e3, 2)} kN. ISO 5049-1: esfuerzo ×ν contra R<sub>p0,2</sub> = 235 MPa o la tabla × ν (D-65); fatiga clase C con el caso I ÷ 1,5. CIRSOC 301-2018 con φ, lado a lado. FS limpio = resistencia / esfuerzo sin ν (D-66). En cada fila, la corrida (V2 o Roz) que da el mayor uso; la fatiga sale de V2 (el rozamiento es caso II).</p>
 <details open><summary><b>Fijo (2)</b>: máximo {fm(uF['U'])}</summary>{tF}</details>
-<details open><summary><b>Deslizante (20)</b>: máximo {fm(uD['U'])}</summary>{tD}</details>
+<details open><summary><b>Deslizante (20), opción B</b>: máximo {fm(max(cDB[0]['U'], UB))} (pieza común; grapa en la tabla de la opción B)</summary>{tDB}</details>
 <p class="small">S10 cuenta el filete solo en las caras planas del poste (cota); con el filete 6 en todo el perímetro (D-69), S10P = {fm(pick('S10P')['U'])}. Shigley 9.ª ed. como control en la memoria (sección de soldaduras y chapas).</p>
 
 <h2>Rozamiento cinta–puente (ISO 5049-1 §3.2.5)</h2>
