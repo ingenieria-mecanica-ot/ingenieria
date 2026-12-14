@@ -27,6 +27,7 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 | rev-0 | 14 dic | Primera versión. La revisión independiente corrigió el par de giro sobre las pestañas: 2,3 → 5,3 kN por eje (se había tomado F·t/b en lugar de las fuerzas X de RISA en M509 y M510). |
 | rev-0 (rehecha) | 14 dic | Con D-TR17 (carro quieto al excavar): traslación solo con I-2 y II-2, F 7,66 → 4,65 kN; motores 2,2 → 1,5 kW. Se agrega el frenado al excavar (adherencia de las ruedas frenadas). Siguen las 2 motrices del lado z = +750: ahora las decide el frenado (con 4 ruedas, una rueda del lado z = −750 queda con 1,1 kN). Formato C (D-TR16). |
 | rev-0 (4 motores) | 14 dic | Fede pide un motor por testera. Con 1 por testera no verifica la adherencia (la rueda motriz del riel z = −750 lleva 8 kN). Se adoptan 4 motrices, 2 por testera (D-TR20): μ 0,144 en traslación, 4 × 0,75 kW; al excavar se cuentan los 2 frenos del lado cargado (I-T6). Lección: preguntar la disposición de testeras y motores antes de elegir las ruedas motrices. |
+| rev-0 (4 motores, corrección) | 14 dic | Revisión independiente: el giro en traslación sumaba valores absolutos (daba 3,93 kN, correcto 5,49 kN con signo) y los frenos al excavar se dimensionaban con F_E/2 contando solo el riel +750 (232 N·m); riel por riel da 583 N·m. | Sumar fuerzas por riel con su signo; dimensionar frenos riel por riel con la adherencia real de cada riel. |
 
 ## Rueda–riel del carro (`rueda-riel-carro/`)
 | Vuelta | Fecha | Qué se hizo / corrigió |
@@ -56,4 +57,3 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 ## Sujeción de la barra del carro (`sujecion-barra-carro/`)
 - 7 dic: opciones A–E; descartadas M20 vertical y desde abajo (no entran), pasante por la pista, taco soldado (K4, riel 1,12), A55 + chapa + grapas (peso), cuñas y tornillos de presión (fricción). Quedó la grapa en C con bulón transversal (E).
 - 14 dic: se recomendó por error el bulón M12 desde abajo (lección 7); corregido el mismo día. Recomendada E; estudio en `estudio/opciones.py`.
-| Potencia carro | rev-0 (4 motores, corrección) | 14 dic | Revisión independiente: el giro en traslación sumaba valores absolutos (daba 3,93 kN, correcto 5,49 kN con signo) y los frenos al excavar se dimensionaban con F_E/2 contando solo el riel +750 (232 N·m); riel por riel da 583 N·m. | Sumar fuerzas por riel con su signo; dimensionar frenos riel por riel con la adherencia real de cada riel. |
