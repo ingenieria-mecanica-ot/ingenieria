@@ -399,7 +399,7 @@
   },
   {
    "id": "G7",
-   "titulo": "Chapa vertical ⅜″ (sin colisa): flexión por el empuje",
+   "titulo": "Chapa vertical ⅜″: flexión por el empuje",
    "ref": "ISO 5049-1 §5.3",
    "eq": "σ = F_t·43,2/(200·9,53²/6) = 42,7 MPa ≤ 235",
    "U": 0.1817,
@@ -441,7 +441,7 @@
      "t": "Tensión de servicio",
      "e": "Mayor fuerza transversal del caso I (÷ 1,5) como empuje; sin retroceso la tensión mínima es 0 ($\\kappa$ = 0).",
      "q": [
-      "\\sigma_{max} &= \\frac{F_t}{1{,}5}\\cdot\\frac{43{,}2}{200\\cdot12{,}7^2/6} = \\boxed{25{,}2\\,\\mathrm{MPa}},\\qquad \\sigma_D(\\kappa=0) = \\boxed{45{,}3\\,\\mathrm{MPa}}"
+      "\\sigma_{max} &= \\frac{F_t}{1{,}5}\\cdot\\frac{43{,}2}{200\\cdot9{,}525^2/6} = \\boxed{25{,}2\\,\\mathrm{MPa}},\\qquad \\sigma_D(\\kappa=0) = \\boxed{45{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7, t.18 (452, K4), t.21"
     }

@@ -57,3 +57,19 @@ Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 
 Máximos después: AISC 0,79 (S9gbC), ISO 0,95 (G6), fatiga 0,68 (F12); ninguno > 1.
 
 Lección: el material de los tubos cambió tarde (D-94) y tocó tres scripts; las constantes de material deben vivir en un solo lugar (como espesores.py).
+
+## Rev. 6, revisión independiente (14 dic)
+
+| Hallazgo | Corrección |
+|---|---|
+| Borde del agujero del fijo tomado 40; el bulón está a 50 en chapa de 80 (borde 30) | S15g 26/30 = 0,87 (gobierna AISC); aplastamiento con l_c 19 |
+| Deslizante: retroceso de F_t "por el bulón" (no existe; lo toma la grapa, G3) | Chapa vertical del deslizante solo con empuje (estática y fatiga F5/F6/F10bC) |
+| G8 con 12,7 en el texto (cálculo con ⅜″) | Texto con TCV |
+| Fatiga de chapas: texto "curva de compresión" y uso con tracción | PFAT con la curva de tracción (cara traccionada) |
+| F12 con garganta a5; el filete del fijo es 6 (D-69) | Garganta 0,707·W10 |
+| Máximo AISC de portada excluía G6 y S15g | Incluidos |
+| Fig. 1 rotulada deslizante dibuja el fijo | Leyenda corregida |
+| Supuestos abiertos sin rótulo en portada (S-033, S-U07, I-R6h) | En la lista: portada con "CONTIENE SUPUESTOS A VERIFICAR" |
+| E = 210 000 en el código | 200 000 (AISC) |
+
+Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle anterior en checks que no se renombraron. Al cambiar un detalle, buscar en los scripts toda referencia a la pieza que se va (h_b, "bulón").

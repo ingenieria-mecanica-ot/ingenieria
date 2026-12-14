@@ -308,7 +308,7 @@
    "grupo": "TS 80×80×6,35",
    "titulo": "Paredes laterales del TS bajo el frente comprimido del poste",
    "ref": "CIRSOC 302-2005 §8.1 (b)(2)",
-   "eq": "C = 30.4 kN; R_n fluencia 181.9 / pandeo 571.0 kN",
+   "eq": "C = 30.4 kN; R_n fluencia 181.9 / pandeo 557.2 kN",
    "U": 0.167,
    "Uc": 0.176,
    "nota": "RISA V19_Roz (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). Uso sin φ; con φ (0,95 fluencia, 0,70 pandeo) en la otra columna.",
@@ -340,7 +340,7 @@
      "t": "Pandeo localizado de las paredes",
      "e": "Alto plano de la pared $h = b - 4t$; mismas unidades.",
      "q": [
-      "R_n &= 0{,}16\\,t^2\\Big[1+3\\,\\frac{N}{h}\\Big]\\sqrt{E\\,F_y} = 0{,}16\\cdot0{,}635^2\\Big[1+3\\,\\frac{0{,}635}{5{,}46}\\Big]\\sqrt{210\\,000\\cdot205} = \\boxed{571{,}0\\,\\mathrm{kN}}"
+      "R_n &= 0{,}16\\,t^2\\Big[1+3\\,\\frac{N}{h}\\Big]\\sqrt{E\\,F_y} = 0{,}16\\cdot0{,}635^2\\Big[1+3\\,\\frac{0{,}635}{5{,}46}\\Big]\\sqrt{210\\,000\\cdot205} = \\boxed{557{,}2\\,\\mathrm{kN}}"
      ],
      "r": "CIRSOC 302-2005 §8.1 (b)(2.2), ec. 8.1.4"
     }
@@ -365,7 +365,7 @@
    "grupo": "Cartelas G10 6,35 (tubo 120×120)",
    "titulo": "Pandeo de la cartela G10 (borde libre: el chaflán)",
    "ref": "ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8",
-   "eq": "b = 68.9 (esbeltez, rincón–chaflán); σ_vki = 684 MPa; σ_vk ≥ 192 (t.8); σ = F_c/(t·46) = 47.2 (sobre el chaflán)",
+   "eq": "b = 68.9 (esbeltez, rincón–chaflán); σ_vki = 652 MPa; σ_vk ≥ 192 (t.8); σ = F_c/(t·46) = 47.2 (sobre el chaflán)",
    "U": 0.246,
    "Uc": null,
    "nota": "k = 0,425 (un borde libre). σ_vk tomado como 192 (inicio de la t.8) aunque σ_vki es mayor: cota.",
@@ -1137,10 +1137,10 @@
    "grupo": "Chapa vertical ½″, asiento 94",
    "titulo": "Chapa vertical (fijo): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 54.5 MPa",
+   "eq": "σ = |F_t|·e/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 54.5 MPa",
    "U": 0.232,
    "Uc": 0.172,
-   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
+   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). Brazo del sentido peor: retroceso por los bulones (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
@@ -1151,7 +1151,7 @@
    "pasos": [
     {
      "t": "Brazo de la fuerza transversal",
-     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; se toma el mayor entre $e_c$ y 50 (altura de los bulones del fijo): lado seguro.",
+     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; con retroceso, los bulones a $h_b$ = 50 la toman; se usa el mayor.",
      "q": [
       "e &= \\max(e_c;\\,h_b) = \\max(43{,}17;\\,50) = \\boxed{50{,}0\\,\\mathrm{mm}}"
      ],
@@ -1556,23 +1556,23 @@
    "grupo": "Chapa vertical ½″, asiento 94",
    "titulo": "Chapa vertical (deslizante): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 27.8 MPa",
-   "U": 0.118,
-   "Uc": 0.088,
-   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
+   "eq": "σ = |F_t|·e/(200 t²/6) = |F_t|·43.2/(200 t²/6) = 24.0 MPa",
+   "U": 0.102,
+   "Uc": 0.076,
+   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). Solo empuje: el retroceso lo toma la grapa con el suplemento, por rozamiento (G3); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 11.24,
+   "FS": 13.01,
    "opc": "A",
    "pasos": [
     {
      "t": "Brazo de la fuerza transversal",
-     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; se toma el mayor entre $e_c$ y 50 (altura de los bulones del fijo): lado seguro.",
+     "e": "Solo empuje: la resultante del contacto está a $e_c$ del asiento. El retroceso no carga la chapa: lo toma la grapa con el suplemento, por rozamiento (G3).",
      "q": [
-      "e &= \\max(e_c;\\,h_b) = \\max(43{,}17;\\,50) = \\boxed{50{,}0\\,\\mathrm{mm}}"
+      "e &= e_c = \\frac{t_c+H}{2} = \\boxed{43{,}2\\,\\mathrm{mm}}"
      ],
      "r": "Geometría (STEP)"
     },
@@ -1580,7 +1580,7 @@
      "t": "Tensión de flexión en el pie de la chapa",
      "e": "Sección de 200 × 12{,}7.",
      "q": [
-      "f_b &= \\frac{|F_t|\\,e}{200\\,t^2/6} = \\frac{2991\\cdot50{,}0}{200\\cdot12{,}7^2/6} = \\boxed{27{,}8\\,\\mathrm{MPa}}"
+      "f_b &= \\frac{|F_t|\\,e}{200\\,t^2/6} = \\frac{2991\\cdot43{,}2}{200\\cdot12{,}7^2/6} = \\boxed{24{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "Estática"
     }
@@ -1604,16 +1604,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (6 + 5), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 13.2 ≤ 168.9",
-   "U": 0.078,
-   "Uc": 0.076,
+   "eq": "σ_wcp = 11.5 ≤ 168.9",
+   "U": 0.068,
+   "Uc": 0.066,
    "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 16.4.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 17.01,
+   "FS": 19.56,
    "opc": "A",
    "pasos": [
     {
@@ -1628,7 +1628,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot50{,}0}{200\\cdot16{,}37\\cdot3{,}53} = \\boxed{12{,}9\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot16{,}37\\cdot3{,}53} = \\boxed{11{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -1644,7 +1644,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{13{,}1\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{11{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -1975,10 +1975,10 @@
    "grupo": "Chapa vertical chapa ⅜″, asiento ¼″",
    "titulo": "Chapa vertical (fijo): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 97.0 MPa",
+   "eq": "σ = |F_t|·e/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 97.0 MPa",
    "U": 0.413,
    "Uc": 0.306,
-   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
+   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). Brazo del sentido peor: retroceso por los bulones (S-U16); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
@@ -1989,7 +1989,7 @@
    "pasos": [
     {
      "t": "Brazo de la fuerza transversal",
-     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; se toma el mayor entre $e_c$ y 50 (altura de los bulones del fijo): lado seguro.",
+     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; con retroceso, los bulones a $h_b$ = 50 la toman; se usa el mayor.",
      "q": [
       "e &= \\max(e_c;\\,h_b) = \\max(43{,}17;\\,50) = \\boxed{50{,}0\\,\\mathrm{mm}}"
      ],
@@ -2394,23 +2394,23 @@
    "grupo": "Chapa vertical chapa ⅜″, asiento ¼″",
    "titulo": "Chapa vertical (deslizante): flexión",
    "ref": "ISO 5049-1 §5.3 · CIRSOC 301 F.11.1",
-   "eq": "σ = |F_t|·max(e_c, h_b)/(200 t²/6) = |F_t|·50.0/(200 t²/6) = 49.5 MPa",
-   "U": 0.21,
-   "Uc": 0.156,
-   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). Brazo del sentido peor: retroceso por el bulón (S-U16); ancho 200 (S-U17).",
+   "eq": "σ = |F_t|·e/(200 t²/6) = |F_t|·43.2/(200 t²/6) = 42.7 MPa",
+   "U": 0.182,
+   "Uc": 0.135,
+   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). Solo empuje: el retroceso lo toma la grapa con el suplemento, por rozamiento (G3); ancho 200 (S-U17).",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 6.32,
+   "FS": 7.32,
    "opc": "C",
    "pasos": [
     {
      "t": "Brazo de la fuerza transversal",
-     "e": "Con empuje, la resultante del contacto está a $e_c$ = 43{,}17 del asiento; se toma el mayor entre $e_c$ y 50 (altura de los bulones del fijo): lado seguro.",
+     "e": "Solo empuje: la resultante del contacto está a $e_c$ del asiento. El retroceso no carga la chapa: lo toma la grapa con el suplemento, por rozamiento (G3).",
      "q": [
-      "e &= \\max(e_c;\\,h_b) = \\max(43{,}17;\\,50) = \\boxed{50{,}0\\,\\mathrm{mm}}"
+      "e &= e_c = \\frac{t_c+H}{2} = \\boxed{43{,}2\\,\\mathrm{mm}}"
      ],
      "r": "Geometría (STEP)"
     },
@@ -2418,7 +2418,7 @@
      "t": "Tensión de flexión en el pie de la chapa",
      "e": "Sección de 200 × 9{,}5.",
      "q": [
-      "f_b &= \\frac{|F_t|\\,e}{200\\,t^2/6} = \\frac{2991\\cdot50{,}0}{200\\cdot9{,}5^2/6} = \\boxed{49{,}5\\,\\mathrm{MPa}}"
+      "f_b &= \\frac{|F_t|\\,e}{200\\,t^2/6} = \\frac{2991\\cdot43{,}2}{200\\cdot9{,}5^2/6} = \\boxed{42{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "Estática"
     }
@@ -2442,16 +2442,16 @@
    "grupo": "Soldaduras",
    "titulo": "Filetes chapa vertical–asiento (5 + 5), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 16.7 ≤ 168.9",
-   "U": 0.099,
-   "Uc": 0.096,
+   "eq": "σ_wcp = 14.5 ≤ 168.9",
+   "U": 0.086,
+   "Uc": 0.083,
    "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 12.9.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 13.44,
+   "FS": 15.48,
    "opc": "C",
    "pasos": [
     {
@@ -2466,7 +2466,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot50{,}0}{200\\cdot12{,}86\\cdot3{,}53} = \\boxed{16{,}5\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot12{,}86\\cdot3{,}53} = \\boxed{14{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -2482,7 +2482,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{16{,}6\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{14{,}4\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -2813,10 +2813,10 @@
   {
    "id": "F12",
    "grupo": "Fatiga",
-   "titulo": "Filete asiento–poste (fijo)",
+   "titulo": "Filete asiento–poste (6, fijo)",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -108.6; σ_min = -100.2; κ = 0.92; σ_D = 158.8",
-   "U": 0.684,
+   "eq": "σ_max = -90.5; σ_min = -83.5; κ = 0.92; σ_D = 158.8",
+   "U": 0.57,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5.",
    "tipo": "fatiga",
@@ -2824,15 +2824,15 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.46,
+   "FS": 1.76,
    "opc": null,
    "pasos": [
     {
      "t": "Tensión de servicio en la garganta",
      "e": "Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M308, estación 4).",
      "q": [
-      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a_5\\cdot1{,}5}",
-      "\\sigma_{max} &= \\boxed{-108{,}6\\,\\mathrm{MPa}},\\qquad \\sigma_{min} = \\boxed{-100{,}2\\,\\mathrm{MPa}}"
+      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a\\cdot1{,}5},\\quad a = 0{,}707\\cdot6",
+      "\\sigma_{max} &= \\boxed{-90{,}5\\,\\mathrm{MPa}},\\qquad \\sigma_{min} = \\boxed{-83{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -2840,7 +2840,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-100{,}2}{-108{,}6} = \\boxed{0{,}92}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-83{,}5}{-90{,}5} = \\boxed{0{,}92}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -2859,7 +2859,7 @@
   {
    "id": "F12b",
    "grupo": "Fatiga",
-   "titulo": "Filete asiento–poste (deslizante)",
+   "titulo": "Filete asiento–poste (5, deslizante)",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
    "eq": "σ_max = -7.7; σ_min = 4.9; κ = -0.63; σ_D = 34.1",
    "U": 0.227,
@@ -2877,7 +2877,7 @@
      "t": "Tensión de servicio en la garganta",
      "e": "Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M647, estación 4).",
      "q": [
-      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a_5\\cdot1{,}5}",
+      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a\\cdot1{,}5},\\quad a = 0{,}707\\cdot5",
       "\\sigma_{max} &= \\boxed{-7{,}7\\,\\mathrm{MPa}},\\qquad \\sigma_{min} = \\boxed{4{,}9\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
@@ -2907,8 +2907,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste en 3 lados (L), fijo",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -133.3; σ_min = -122.6; κ = 0.92; σ_D = 158.7",
-   "U": 0.84,
+   "eq": "σ_max = -111.1; σ_min = -102.2; κ = 0.92; σ_D = 158.7",
+   "U": 0.7,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5. Grupo de 3 lados de S10L.",
    "tipo": "fatiga",
@@ -2916,7 +2916,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.19,
+   "FS": 1.43,
    "opc": "B",
    "pasos": [],
    "rz": null,
@@ -2950,7 +2950,7 @@
    "eq": "σ_max = -16.9; σ_min = -11.8 MPa; κ = 0.70; σ_D = 117.7",
    "U": 0.144,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -2961,7 +2961,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-16{,}9\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-11{,}8\\,\\mathrm{MPa}}"
      ],
@@ -2977,9 +2977,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{130{,}6\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{117{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -2995,7 +2995,7 @@
    "eq": "σ_max = -36.4; σ_min = -25.4 MPa; κ = 0.70; σ_D = 117.7",
    "U": 0.309,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -3006,7 +3006,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-36{,}4\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-25{,}4\\,\\mathrm{MPa}}"
      ],
@@ -3022,9 +3022,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{130{,}6\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{117{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3040,7 +3040,7 @@
    "eq": "σ_max = -36.4; σ_min = -25.4 MPa; κ = 0.70; σ_D = 151.4",
    "U": 0.24,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -3051,7 +3051,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-36{,}4\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-25{,}4\\,\\mathrm{MPa}}"
      ],
@@ -3067,9 +3067,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{154{,}8\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{151{,}4\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3082,23 +3082,23 @@
    "grupo": "Fatiga",
    "titulo": "Filete 5 chapa vertical–asiento (deslizante, ½″, asiento 94)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = 3.5; σ_min = -1.7 MPa; κ = -0.48; σ_D = 30.0",
-   "U": 0.118,
+   "eq": "σ_max = -4.9; σ_min = -1.5 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.077,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 8.47,
+   "FS": 12.92,
    "opc": "A",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{3{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}7\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-4{,}9\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3106,7 +3106,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}7}{3{,}5} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}5}{-4{,}9} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3114,7 +3114,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{30{,}0\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{63{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3127,23 +3127,23 @@
    "grupo": "Fatiga",
    "titulo": "Chapa vertical: pie de los filetes (metal base) (deslizante, ½″, asiento 94)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = 7.6; σ_min = -3.7 MPa; κ = -0.48; σ_D = 30.0",
-   "U": 0.254,
+   "eq": "σ_max = -10.5; σ_min = -3.3 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.167,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 3.94,
+   "FS": 6.0,
    "opc": "A",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{7{,}6\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-3{,}7\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-10{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-3{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3151,7 +3151,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-3{,}7}{7{,}6} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-3{,}3}{-10{,}5} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3159,7 +3159,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{30{,}0\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{63{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3172,23 +3172,23 @@
    "grupo": "Fatiga",
    "titulo": "Asiento: pie de los filetes de la chapa vertical (deslizante, ½″, asiento 94)",
    "ref": "ISO 5049-1 §7, t.18 (331, K3), t.21",
-   "eq": "σ_max = 7.6; σ_min = -3.7 MPa; κ = -0.48; σ_D = 54.4",
-   "U": 0.14,
+   "eq": "σ_max = -10.5; σ_min = -3.3 MPa; κ = 0.31; σ_D = 99.2",
+   "U": 0.106,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 7.14,
+   "FS": 9.42,
    "opc": "A",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{7{,}6\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-3{,}7\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-10{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-3{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3196,7 +3196,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-3{,}7}{7{,}6} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-3{,}3}{-10{,}5} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3204,7 +3204,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{54{,}4\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{99{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3220,7 +3220,7 @@
    "eq": "σ_max = -21.5; σ_min = -15.0 MPa; κ = 0.70; σ_D = 117.7",
    "U": 0.183,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -3231,7 +3231,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-21{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-15{,}0\\,\\mathrm{MPa}}"
      ],
@@ -3247,9 +3247,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{130{,}6\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{117{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3265,7 +3265,7 @@
    "eq": "σ_max = -64.6; σ_min = -45.2 MPa; κ = 0.70; σ_D = 117.7",
    "U": 0.549,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -3276,7 +3276,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-64{,}6\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-45{,}2\\,\\mathrm{MPa}}"
      ],
@@ -3292,9 +3292,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{130{,}6\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{117{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3310,7 +3310,7 @@
    "eq": "σ_max = -145.5; σ_min = -101.6 MPa; κ = 0.70; σ_D = 151.4",
    "U": 0.961,
    "Uc": null,
-   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
@@ -3321,7 +3321,7 @@
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
       "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-145{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-101{,}6\\,\\mathrm{MPa}}"
      ],
@@ -3337,9 +3337,9 @@
     },
     {
      "t": "Tensión límite de fatiga",
-     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de compresión de la t.21 para Fe 360.",
+     "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{154{,}8\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{151{,}4\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3352,23 +3352,23 @@
    "grupo": "Fatiga",
    "titulo": "Filete 5 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = 4.5; σ_min = -2.2 MPa; κ = -0.48; σ_D = 30.0",
-   "U": 0.15,
+   "eq": "σ_max = -6.2; σ_min = -1.9 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.099,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 6.66,
+   "FS": 10.15,
    "opc": "C",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{4{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-2{,}2\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-6{,}2\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}9\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3376,7 +3376,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-2{,}2}{4{,}5} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}9}{-6{,}2} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3384,7 +3384,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{30{,}0\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{63{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3397,23 +3397,23 @@
    "grupo": "Fatiga",
    "titulo": "Chapa vertical: pie de los filetes (metal base) (deslizante, chapa ⅜″, asiento ¼″)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = 13.5; σ_min = -6.5 MPa; κ = -0.48; σ_D = 30.0",
-   "U": 0.452,
+   "eq": "σ_max = -18.7; σ_min = -5.8 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.296,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 2.21,
+   "FS": 3.38,
    "opc": "C",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre el módulo de la chapa vertical, $W = 200\\,t^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{13{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-6{,}5\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-18{,}7\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-5{,}8\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3421,7 +3421,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-6{,}5}{13{,}5} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-5{,}8}{-18{,}7} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3429,7 +3429,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452, grupo K4; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{30{,}0\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{63{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3442,23 +3442,23 @@
    "grupo": "Fatiga",
    "titulo": "Asiento: pie de los filetes de la chapa vertical (deslizante, chapa ⅜″, asiento ¼″)",
    "ref": "ISO 5049-1 §7, t.18 (331, K3), t.21",
-   "eq": "σ_max = 30.5; σ_min = -14.7 MPa; κ = -0.48; σ_D = 54.4",
-   "U": 0.561,
+   "eq": "σ_max = -42.1; σ_min = -13.1 MPa; κ = 0.31; σ_D = 99.2",
+   "U": 0.425,
    "Uc": null,
-   "nota": "M646: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.23 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulón).",
+   "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
    "caso": null,
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.78,
+   "FS": 2.35,
    "opc": "C",
    "pasos": [
     {
      "t": "Tensión de servicio",
-     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso), sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M646, máximo $|F_t|$ = 1{,}23 kN.",
+     "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre el módulo del asiento, $W = 200\\,t_a^2/6$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{30{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-14{,}7\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{W}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-42{,}1\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-13{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3466,7 +3466,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-14{,}7}{30{,}5} = \\boxed{-0{,}48}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-13{,}1}{-42{,}1} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3474,7 +3474,7 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de tracción de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{54{,}4\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{99{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
     }
@@ -3488,23 +3488,23 @@
    "id": "SH11bC",
    "iso": "S11bC",
    "titulo": "Chapa vertical (deslizante): flexión, metal base",
-   "eq": "σ = F_t·max(e_c, h_b)/(L t²/6) = 2.25·50.0/(200·9.525²/6) = 37.2 MPa; n = S_y/σ = 6.32",
-   "n": 6.32,
+   "eq": "σ = F_t·e/(L t²/6) = 2.25·43.2/(200·9.525²/6) = 32.1 MPa; n = S_y/σ = 7.32",
+   "n": 7.32,
    "nota": "F_t de servicio 2.25 kN (M282, LC 22). Por construcción coincide con el FS limpio de la ISO: no es un control independiente."
   },
   {
    "id": "SH12bC",
    "iso": "S12bC",
    "titulo": "Filetes chapa vertical–asiento (deslizante)",
-   "eq": "τ' = V/A = 1.6; τ'' = M c/I = 16.7; τ = 16.8 MPa; n = 0,577·393/τ = 13.52; código: τ ≤ 0,30·482 = 144,6",
-   "n": 13.52,
+   "eq": "τ' = V/A = 1.6; τ'' = M c/I = 14.4; τ = 14.5 MPa; n = 0,577·393/τ = 15.63; código: τ ≤ 0,30·482 = 144,6",
+   "n": 15.63,
    "nota": "t.9-2 patrón 3, b = 200, d = t = 9.525, h = 5 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
   },
   {
    "id": "SH11A",
    "iso": "S11A",
    "titulo": "Chapa vertical (fijo): flexión, metal base",
-   "eq": "σ = F_t·max(e_c, h_b)/(L t²/6) = 4.57·50.0/(200·12.7²/6) = 42.5 MPa; n = S_y/σ = 5.54",
+   "eq": "σ = F_t·e/(L t²/6) = 4.57·50.0/(200·12.7²/6) = 42.5 MPa; n = S_y/σ = 5.54",
    "n": 5.54,
    "nota": "F_t de servicio 4.57 kN (M306, LC 66). Por construcción coincide con el FS limpio de la ISO: no es un control independiente."
   },
@@ -3528,9 +3528,9 @@
    "id": "SHF6bC",
    "iso": "F6bC",
    "titulo": "Fatiga de la chapa vertical (deslizante), pie del filete, vida infinita",
-   "eq": "k_a = 0.778; d_e = 35.3; k_b = 0.847; S_e = 118.6; σ_a = 10.0; σ_m = 3.5; K_fs = 2,0; n_f = 5.30",
-   "n": 5.3,
-   "nota": "Goodman (6-46) con K_fs = 2,0 (unión en T, t.9-5) en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M646)."
+   "eq": "k_a = 0.778; d_e = 35.3; k_b = 0.847; S_e = 118.6; σ_a = 6.5; σ_m = -12.3; K_fs = 2,0; n_f = 9.19",
+   "n": 9.19,
+   "nota": "Goodman (6-46) con K_fs = 2,0 (unión en T, t.9-5) en σ_a y σ_m. Mismas tensiones de servicio que la ISO (M300)."
   },
   {
    "id": "SHF6A",
@@ -3544,8 +3544,8 @@
    "id": "SHF5bC",
    "iso": "F5bC",
    "titulo": "Fatiga del filete chapa–asiento (deslizante), corte en la garganta",
-   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 3.3; τ_m = 1.2; K_fs = 2,0; n_f = 11.05",
-   "n": 11.05,
+   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 2.1; τ_m = -4.1; K_fs = 2,0; n_f = 11.66",
+   "n": 11.66,
    "nota": "Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media."
   },
   {
@@ -3580,25 +3580,25 @@
    "Fm": 5865.0
   },
   "F5bA": {
-   "hi": 3.5403889530646397,
-   "lo": -1.706418503357464,
-   "k": -0.4819861676159479,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -4.8928938718719115,
+   "lo": -1.5198567136317938,
+   "k": 0.3106253177427555,
+   "p": "M300",
+   "Fm": 1967.0
   },
   "F6bA": {
-   "hi": 7.61981523963048,
-   "lo": -3.67264554529109,
-   "k": -0.4819861676159478,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -10.53074896149792,
+   "lo": -3.2711172422344843,
+   "k": 0.31062531774275554,
+   "p": "M300",
+   "Fm": 1967.0
   },
   "F10bA": {
-   "hi": 7.61981523963048,
-   "lo": -3.67264554529109,
-   "k": -0.4819861676159478,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -10.53074896149792,
+   "lo": -3.2711172422344843,
+   "k": 0.31062531774275554,
+   "p": "M300",
+   "Fm": 1967.0
   },
   "F5C": {
    "hi": -21.505159496599603,
@@ -3622,25 +3622,25 @@
    "Fm": 5865.0
   },
   "F5bC": {
-   "hi": 4.5063667555534375,
-   "lo": -2.1720064423811145,
-   "k": -0.4819861676159479,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -6.227896023562175,
+   "lo": -1.934542181187844,
+   "k": 0.3106253177427555,
+   "p": "M300",
+   "Fm": 1967.0
   },
   "F6bC": {
-   "hi": 13.546338203787517,
-   "lo": -6.529147636073049,
-   "k": -0.4819861676159479,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -18.721331487107413,
+   "lo": -5.815319541750194,
+   "k": 0.3106253177427555,
+   "p": "M300",
+   "Fm": 1967.0
   },
   "F10bC": {
-   "hi": 30.47926095852192,
-   "lo": -14.69058218116436,
-   "k": -0.4819861676159478,
-   "p": "M646",
-   "Fm": 1229.0
+   "hi": -42.12299584599168,
+   "lo": -13.084468968937937,
+   "k": 0.31062531774275554,
+   "p": "M300",
+   "Fm": 1967.0
   }
  },
  "SENS": [

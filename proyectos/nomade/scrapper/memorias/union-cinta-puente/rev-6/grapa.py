@@ -174,7 +174,7 @@ add('G4', f'Asiento {PULG[TAS]} ampliado ({W_AS:g}): voladizo cara del poste –
 CV = json.loads((DAT / 'curvas_iso5049_t20_t21.json').read_text(encoding='utf-8'))
 W7 = 200*TCV**2/6
 s7 = Ft*43.175/W7
-add('G7', f'Chapa vertical {PULG[TCV]} (sin colisa): flexión por el empuje', 'ISO 5049-1 §5.3',
+add('G7', f'Chapa vertical {PULG[TCV]}: flexión por el empuje', 'ISO 5049-1 §5.3',
     f'σ = F_t·43,2/(200·{fx(TCV, 2)}²/6) = {fx(s7)} MPa ≤ 235', s7/s_lim, 'La chapa solo recibe el empuje por contacto (S-U11).', wT,
     que='En el deslizante la chapa vertical solo recibe el empuje de la cinta por contacto; el retroceso lo toma la grapa.',
     pasos=[paso('Tensión de flexión en el pie de la chapa', 'Resultante del contacto a $e_c$ = 43,2 del asiento (Supuesto S-U11); sección 200 × %s.' % L(TCV, 2),
@@ -186,7 +186,7 @@ add('G8', 'Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuj
     'Todos los deslizantes, caso I de V2, el mayor |F_t| tomado como empuje (cualquier sentido).', w8,
     que='El pie de los filetes de la chapa vertical del deslizante cambia de tensión con el empuje de la cinta.',
     pasos=[paso('Tensión de servicio', 'Mayor fuerza transversal del caso I (÷ 1,5) como empuje; sin retroceso la tensión mínima es 0 ($\\kappa$ = 0).',
-           r'\sigma_{max} &= \frac{F_t}{1{,}5}\cdot\frac{43{,}2}{200\cdot12{,}7^2/6} = %s,\qquad \sigma_D(\kappa=0) = %s' % (BX(sm8), BX(sD8)), ref='ISO 5049-1 §7, t.18 (452, K4), t.21')])
+           r'\sigma_{max} &= \frac{F_t}{1{,}5}\cdot\frac{43{,}2}{200\cdot%s^2/6} = %s,\qquad \sigma_D(\kappa=0) = %s' % (L(TCV, 3), BX(sm8), BX(sD8)), ref='ISO 5049-1 §7, t.18 (452, K4), t.21')])
 # G12b fatiga del metal base de la grapa en el extremo de los filetes (x = XS0): flexión de la nariz, K4 (el más severo: cota)
 w12b = max((c for c in COMB if c[0].startswith('V2') and c[3] == 'I'), key=lambda c: c[4])
 s12b = w12b[4]/1.5*(XS0 - XG0)/(BG*TG**2/6); sD12b = float(_np.interp(0.0, CV['kappa'], CV['C_t_K4']))

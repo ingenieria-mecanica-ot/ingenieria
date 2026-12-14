@@ -47,7 +47,7 @@ for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2')):
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
     tau = C[id_]['Uc'] * CAP_W_CIRSOC
     put(id_, tau / CAP_W, f'{f(tau)}~MPa', f'{f(CAP_W)}~MPa',
-        f'f_w = {f(tau)} MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = {f(CAP_W)} MPa',
+        f'f_w = {f(tau)} MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = {f(CAP_W)} MPa',
         'AISC 360-22 J2.4 (J2-4), t.J2.5', 'k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). '
         'Metal base: no hace falta en filetes (nota de J2.4).')
 
@@ -120,7 +120,8 @@ R15 = num(r'= ([\d.]+) kN; N =', C['S15']['eq']); N15 = num(r'N = .*?= ([\d.]+) 
 ksc = 1 - N15 / (DU * TB * 1)
 phiRs = 1.00 * MU * DU * HF * TB * 1 * ksc
 phiRv = 0.75 * FNV * Ab / 1e3
-lc = 40 - 22 / 2
+LE15 = min(40.0, 80.0 - 50.0)       # borde del agujero del fijo: 40 a lo largo de la chapa, 30 al borde superior (h_b = 50 en 80); se toma el menor (lado seguro)
+lc = LE15 - 22 / 2
 phiRb = 0.75 * min(2.4 * d * 12.7 * Fu, 1.2 * lc * 12.7 * Fu) / 1e3
 phiRw = 0.75 * 2.4 * d * TW_UPN * Fu / 1e3
 dcr = R15 / min(phiRs, phiRv, phiRb, phiRw)
@@ -143,7 +144,7 @@ put('S15bs', 2 * R15 / phiBS, f'{f(2*R15)}~kN', f'{f(phiBS)}~kN',
     f'A_gv = 2·160·12,7 = {f(Agv, 0)}; A_nv = 2·(160 − 1,5·22)·12,7 = {f(Anv, 0)} mm²; φR_n = 0,75·mín(0,60·F_u·A_nv; 0,60·F_y·A_gv) = {f(phiBS)} kN; '
     f'demanda: los dos bulones con R = {f(R15)} kN (cota)', 'AISC 360-22 J4.3 (J4-5)',
     'Bloque en el alma de la UPN: no se verifica, falta la distancia de los agujeros al ala en el CAD.')
-put('S15g', 26 / 40, '26~mm (mín.)', '40~mm', 'Fijo: separación 120 ≥ 2⅔·d = 53 (J3.3, preferida 3d = 60); borde 40 ≥ 26 (J3.5, t.J3.4M). Uso 26/40.',
+put('S15g', 26 / LE15, '26~mm (mín.)', f'{f(LE15, 0)}~mm', f'Fijo: separación 120 ≥ 2⅔·d = 53 (J3.3, preferida 3d = 60); bordes 40 (a lo largo) y 30 (al borde superior de la chapa de 80, bulón a 50) ≥ 26 (J3.5, t.J3.4M). Uso 26/{f(LE15, 0)}.',
     'AISC 360-22 J3.3, J3.5, t.J3.4M')
 
 # ---------------------------------------------------------------- deslizante B: grapa
@@ -242,7 +243,7 @@ A['S15']['pasos'] = [
          r'\phi R_n &= \phi\,\mu\,D_u\,h_f\,T_b\,n_s\,k_{sc} = 1{,}00\cdot0{,}30\cdot1{,}13\cdot1{,}0\cdot179\cdot1\cdot%s = %s' % (L(ksc, 3), BX(phiRs, 1, kN)), ref='AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), t.J3.1M'),
     paso('Corte del bulón', 'Por si desliza: M20 (área nominal $A_b$ = %s mm²), grupo 150, rosca no excluida.' % L(Ab, 0),
          r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
-    paso('Aplastamiento en la chapa ½″ y en el alma de la UPN', 'Distancia libre al borde $l_c$ = 40 − 11 = 29; alma de la UPN de 7 mm.',
+    paso('Aplastamiento en la chapa ½″ y en el alma de la UPN', 'Distancia libre al borde $l_c$ = %s − 11 = %s (el menor de los bordes 40 y 30); alma de la UPN de 7 mm.' % (L(LE15, 0), L(lc, 0)),
          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = %s' % BX(phiRb, 1, kN),
          r'\phi R_{n,alma} &= 0{,}75\cdot2{,}4\,d\,t_w\,F_u = %s' % BX(phiRw, 1, kN),
          ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
@@ -256,8 +257,8 @@ A['S15bs']['pasos'] = [paso('Áreas de corte', 'Chapa ½″ 80×200 con los bulo
                             r'\phi R_n &= 0{,}75\cdot\min(0{,}60\,F_u\,A_{nv};\ 0{,}60\,F_y\,A_{gv}) = %s' % BX(phiBS, 1, kN), ref='AISC 360-22 J4.3 (J4-5)'),
                        paso('Demanda', 'Los dos bulones con la fuerza $R$ del chequeo de los bulones (lado seguro).', r'2\,R &= %s' % BX(2*R15, 1, kN), ref=''),
                        dcr('S15bs', 2*R15, phiBS)]
-A['S15g']['pasos'] = [paso('Separación y distancias al borde', 'Separación mínima $2\tfrac23\,d$ (preferida $3\,d$); distancia mínima al borde para agujero estándar M20: 26.',
-                           r's &= 120 \ge 2\tfrac23\cdot20 = 53,\qquad e = 40 \ge 26', ref='AISC 360-22 J3.3, J3.5, t.J3.4M'), dcr('S15g', 26, 40, u='', d=0)]
+A['S15g']['pasos'] = [paso('Separación y distancias al borde', r'Separación mínima $2\tfrac23\,d$ (preferida $3\,d$); distancia mínima al borde para agujero estándar M20: 26. Bordes: 40 a lo largo de la chapa y 30 al borde superior (bulón a 50 en la chapa de 80).',
+                           r's &= 120 \ge 2\tfrac23\cdot20 = 53,\qquad e = \min(40;\ 80-50) = %s \ge 26' % L(LE15, 0), ref='AISC 360-22 J3.3, J3.5, t.J3.4M'), dcr('S15g', 26, LE15, u='', d=0)]
 for id_ in ('G1', 'G1b', 'G4', 'G7', 'G11'):
     A[id_]['pasos'] = [PF11(), dcr(id_, G[id_]['U']*Fy, PHI_B*1.5*Fy)]
 A['G9']['pasos'] = [paso('Resistencia de diseño al contacto', 'Fluencia por compresión local: la punta del ala laminada contra el canto láser no son superficies terminadas, así que no se usa el aplastamiento de J7.',
@@ -274,7 +275,7 @@ A['G6']['pasos'] = [paso('Distancia mínima al borde', 'Agujero estándar M20 co
                     dcr('G6', 26, E6, d=0)]
 A['G13']['pasos'] = [paso('Corte del bulón si desliza', 'Respaldo del deslizamiento: el bulón toma toda la fuerza $V$.', r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv3, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
                      dcr('G13', V3, phiRv3, d=2)]
-A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada: el asiento de %s; distancia libre al borde $l_c$ = %s − 11 = %s.' % (L(TAS, 2), L(E6, 0), L(lc3, 0)),
+A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada: el asiento de %s; distancia libre al borde $l_c$ = %s − 11 = %s.' % (L(TAS, 2), L(E6, 1), L(lc3, 1)),
                           r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot%s\cdot360;\ 1{,}2\cdot%s\cdot%s\cdot360) = %s' % (L(TAS, 2), L(lc3, 0), L(TAS, 2), BX(phiRb3, 1, kN)), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
                      dcr('G14', V3, phiRb3, d=2)]
 A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de %s; el menor entre fluencia y rotura por corte.' % L(TAS, 2),

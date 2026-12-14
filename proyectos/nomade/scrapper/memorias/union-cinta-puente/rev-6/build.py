@@ -203,7 +203,7 @@ NOMEN = [(r'$\nu$', 'Factor de amplificación de las cargas de cada caso (1,5 / 
          (r'$F_{up}$', 'Levantamiento de la cinta sobre el apoyo', 'kN', 'RISA-3D ($\\times\\nu$)'),
          (r'$F_y$, $F_u$', 'Tensión de fluencia y de rotura del acero', 'MPa', 'Norma IRAM-IAS U 500-42 (chapas F-24): 235 y 360; U 500-218 grado I (tubos): 205 y 310'),
          (r'$E$', 'Módulo de elasticidad', 'MPa', 'Norma AISC 360-22: 200\\,000'),
-         (r'$F_{EXX}$', 'Resistencia del electrodo E70', 'MPa', 'Decisión interna: 480'),
+         (r'$F_{EXX}$', 'Resistencia del electrodo E70', 'MPa', 'Decisión interna D-94: 480'),
          (r'$t$, $t_p$, $t_d$', 'Espesor de chapa, de la pared del tubo y espesor de diseño del tubo (0,93$\\,t$)', 'mm', 'STEP; AISC 360-22 B4.2'),
          (r'$w$, $a$', 'Cateto del filete y garganta ($a = 0{,}707\\,w$)', 'mm', 'STEP y planos'),
          (r'$e_c$, $e_v$, $h_b$', 'Brazo del contacto de la cinta sobre la chapa, excentricidad del peso sobre el asiento y altura de los bulones del fijo', 'mm', 'STEP; Supuestos S-U11 y S-U14'),
@@ -216,8 +216,8 @@ NOMEN = [(r'$\nu$', 'Factor de amplificación de las cargas de cada caso (1,5 / 
          (r'D-NN, S-NN, I-NN', 'Decisión interna, Supuesto e Interpretación de norma, con su registro', '—', 'Registro del subproyecto (DECISIONES.md, supuestos.csv)')]
 TABLA_NOMEN = (r"\begin{center}\footnotesize\begin{longtable}{@{}p{0.17\linewidth} p{0.40\linewidth} l p{0.25\linewidth}@{}}\toprule Símbolo & Qué es & Unidad & Origen\\\midrule\endhead" + "\n"
                + "\n".join(f"{a} & {b} & {c} & {d}\\\\" for a, b, c, d in NOMEN) + "\n" + r"\bottomrule\end{longtable}\end{center}")
-GEO = [('Poste', '80×80×6,35, alto 190,95 sobre la TS', 'Los 22 apoyos'),
-       ('Asiento', f'Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: {PA}, 150 × 200', 'Corte láser'),
+GEO = [('Poste', '80×80×6,35, alto 190,95 (fijos) y 197,3 (deslizantes) sobre la TS', 'Los 22 apoyos'),
+       ('Asiento', f'Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: {PA}, 150 × 200 (la L asiento–chapa se calcula con 94: lado seguro)', 'Corte láser'),
        ('Chapa vertical', f'80 × 200, ½″ en los fijos y {PC} en los deslizantes; cara interior a 24,5 del eje del poste (alma de la UPN)', 'Los 22 apoyos'),
        ('Calce', '6,35 × 20 × 180, con filete 5 a los dos lados', 'Bajo el ala de la UPN'),
        ('Bulones del fijo', '2 M20×50 ISO 7412 10.9 pretensados, a $\\pm$60 y a 50 sobre el asiento', '2 apoyos fijos'),
@@ -231,7 +231,7 @@ C_ = lambda *ids: ''.join(chk(i, SHM.get(i)) for i in ids if i in K)
 body = r"""
 \subsection*{Geometría}
 Medidas de los STEP del apoyo fijo y de los DXF de corte del deslizante (Proveedor), con el eje del poste como origen.
-""" + TABLA_GEO + FIG(1, '0.78', 'Apoyo deslizante en corte transversal. El ala de la UPN apoya sobre el calce y el alma contra la chapa vertical; la grapa retiene el ala. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.', 'dclapoyo') + r"""
+""" + TABLA_GEO + FIG(1, '0.78', 'Apoyo fijo en corte transversal (chapa y asiento de ½″, bulones a 50 sobre el asiento). El ala de la UPN apoya sobre el calce y el alma contra la chapa vertical. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza. El apoyo deslizante, con su grapa, se muestra en la sección de la grapa.', 'dclapoyo') + r"""
 \subsection*{Nomenclatura}
 """ + TABLA_NOMEN + r"""
 % =====================================================================
@@ -267,7 +267,7 @@ La fuerza transversal $F_t$ cambia de signo entre combinaciones. Con un signo la
 % =====================================================================
 \section{Chapa vertical}
 % =====================================================================
-""" + FIG(2, '0.95', f'Chapa vertical (½″ en los fijos, {PC} en los deslizantes) como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. El contacto de la UPN se reparte entre el calce y el borde superior (Supuesto S-U11).', 'dclchapa') + FIGS('fig_dce.pdf', 'Corte y momento en la altura de la chapa vertical por unidad de $F_t$.', 'dce') + C_('S11bC', 'S11A', 'G7', 'F6bC', 'F6A', 'G8') + FIGS('fig_t21.pdf', 'Norma ISO 5049-1 t.21 (clase C, Fe 360), curvas K3 y K4, con los puntos verificados: cada símbolo es la tensión máxima de servicio del poste que gobierna, y la línea punteada llega a su tensión límite.', 't21') + r"""
+""" + FIG(2, '0.95', f'Chapa vertical (½″ en los fijos, {PC} en los deslizantes) como voladizo empotrado en el asiento. Empuje: el contacto de la UPN se reparte entre el calce y el borde superior (Supuesto S-U11). Retroceso: en el fijo lo toman los bulones a 50; en el deslizante lo toma la grapa con el suplemento (G3) y la chapa queda descargada.', 'dclchapa') + FIGS('fig_dce.pdf', 'Corte y momento en la altura de la chapa vertical por unidad de $F_t$.', 'dce') + C_('S11bC', 'S11A', 'G7', 'F6bC', 'F6A', 'G8') + FIGS('fig_t21.pdf', 'Norma ISO 5049-1 t.21 (clase C, Fe 360), curvas K3 y K4, con los puntos verificados: cada símbolo es la tensión máxima de servicio del poste que gobierna, y la línea punteada llega a su tensión límite.', 't21') + r"""
 % =====================================================================
 \section{Asiento}
 % =====================================================================
@@ -309,7 +309,7 @@ Borde con corte láser & 26 & 30 & AISC 360-22 t.J3.4M (control)\\\bottomrule
 % =====================================================================
 \section{Orden de los módulos de la cinta}
 % =====================================================================
-La cinta tiene 1 módulo de 6 m, 2 de 3 m y 4 de 2 m, intercambiables (Decisión interna). Se probaron todos los órdenes contra los 22 apoyos con dos condiciones: los empalmes a 325 o más del eje de un apoyo y las diagonales del bastidor sin tapar el bulón de la unión.
+La cinta tiene 1 módulo de 6 m, 2 de 3 m y 4 de 2 m, intercambiables (Decisión interna). Se verificaron todos los órdenes posibles contra los 22 apoyos con dos condiciones: los empalmes a 325 o más del eje de un apoyo y las diagonales del bastidor sin tapar el bulón de la unión.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
 Orden adoptado, desde el tensor & 2 – 2 – 6 (girado 180°) – 2 – 3 – 2 – 3\\
 Empalme más cercano a un apoyo & 355 (mínimo 325)\\
@@ -325,7 +325,7 @@ Las curvas K3 y K4 de la t.21 que usa el cálculo se cotejaron contra la página
 """
 
 # ---------------------------------------------------------------- portada, tablas, supuestos
-_EA = [i for i in FIJO + DESL if i in K and K[i]['tipo'] != 'fatiga' and K[i]['U'] and i in AI and i not in ('G6', 'S15g')]
+_EA = [i for i in FIJO + DESL if i in K and K[i]['tipo'] != 'fatiga' and K[i]['U'] and i in AI]
 csA = max(_EA, key=_dcr); UsA = _dcr(csA)
 P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          subtitulo='Apoyos fijos y deslizantes de la cinta sobre el puente recuperador · AISC 360-22 (resistencia) e ISO 5049-1 (cargas y fatiga)',
@@ -367,7 +367,7 @@ B['INTERPRETACIONES'] = ['\\item \\textbf{I-R6a}: en la grapa, toda la fuerza a 
                          '\\item \\textbf{I-R6h}: en los controles ISO de los filetes sobre tubo (S3, S8b, S10, S10P) y del pandeo de la cartela G10 (S8) se usan las t.10 y t.8 de Fe 360: el tubo grado I ($F_y=205$) no figura en la ISO 5049-1; la resistencia que rige es la de AISC J2.4, que depende del electrodo E70 y no pide verificar el metal base en filetes. — Estado: a confirmar.']
 B['TABLA_DATOS'] = [fila('Acero de chapas (F-24)', '$F_y=235$, $F_u=360\\MPa$', 'Norma IRAM-IAS U 500-42:2000 t.1'),
                      fila('Acero de tubos sin costura (grado I)', '$F_y=205$, $F_u=310\\MPa$; espesor de diseño $0{,}93\\,t$', 'Norma IRAM-IAS U 500-218:2004 t.2; AISC 360-22 B4.2; Decisión interna D-94'),
-                    fila('Electrodo E70', '$F_{EXX}=480\\MPa$', 'Decisión interna'),
+                    fila('Electrodo E70', '$F_{EXX}=480\\MPa$', 'Decisión interna D-94'),
                     fila('Brazo del contacto de la cinta', f"$e_c={fm(geo['e_c'], 1)}$ sobre el asiento", 'STEP; Supuesto S-U11'),
                     fila('Altura de los bulones del fijo', f"$h_b={fm(geo['h_b'], 0)}$ sobre el asiento", 'STEP'),
                     fila('Fuerza vertical máxima, fijo / deslizante', f"$F_v={fm(D['Fv']['fijo']/1e3, 1)}$ / ${fm(D['Fv']['desl']/1e3, 1)}\\kN$ ($\\times\\nu$)", 'RISA-3D V19\\_V2'),
@@ -388,7 +388,10 @@ B['PENDIENTES'] = [                   '\\item Barrido de rosca del M20 con la tu
                    '\\item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.',
                    f'\\item CAD de los deslizantes: asiento {PA}, chapa vertical {PC} y postes ' + L_POSTE + ' mm más largos que los de los fijos, para mantener el nivel de la cinta; fijos con M20×50.',
                    '\\item Correr los 3 soportes de retorno de la cinta sobre el asiento (Tercero).',
-                   '\\item Interpretación I-R6h (tablas ISO de Fe 360 en los filetes sobre tubo): a confirmar.',
+                   '\\item Interpretación I-R6h (tablas ISO de Fe 360 en filetes, cartelas y fatiga sobre tubo grado I): a definir.',
+                   '\\item Tamaño máximo del filete 5 en el borde del calce y de las cubrejuntas de 6,35: AISC J2.2(b) pide $t-2$ salvo que se indique en el plano que se completa el espesor.',
+                   '\\item Efectividad de los filetes sobre la cara del tubo (AISC 360-22 cap. K) en S3, S4 y S6: a justificar.',
+                   '\\item Presión bajo la arandela del M20 pretensado sobre el asiento de ' + PA + ' y holgura de la llave contra el filete asiento–poste.',
                    '\\item Control con IDEA StatiCa del fijo.']
 B['SCRIPTS'] = ['\\item \\texttt{calc.py}: poste, TS, asiento, chapa vertical, soldaduras y bulones del fijo, con V19\\_V2 y con V19\\_Roz.',
                 '\\item \\texttt{grapa.py}: verificaciones de la grapa del deslizante (\\texttt{grapa.json}).',
@@ -407,13 +410,16 @@ SUP = [
        dict(id='S-U05', dato='Acero de los tubos y de las chapas cortadas del tubo 120', valor='tubo sin costura grado I: $F_y=205$, $F_u=310\\MPa$, $t_d=0{,}93\\,t$', fuente='Norma IRAM-IAS U 500-218 t.2; Decisión interna D-94', impacto='todas', estado='cerrado'),
        dict(id='S-U08', dato='Esfuerzos de RISA con el método de análisis directo', valor='0,8\\,EA y 0,8\\,$\\tau_b$\\,EI', fuente='Decisión interna D-65 y D-100', impacto='resistencia', estado='cerrado'),
        dict(id='S-U11', dato='Contacto UPN–chapa vertical', valor='repartido de 6,35 a 80', fuente='Decisión interna D-77', impacto='chapa vertical y sus filetes', estado='cerrado'),
-       dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=31{,}35$', fuente='Decisión interna D-77', impacto='asiento', estado='cerrado'),
+       dict(id='S-U14', dato='Posición del peso sobre el calce', valor='centro del calce: $e_v=31{,}35$ (fijo), $29{,}76$ (deslizante)', fuente='Decisión interna D-77', impacto='asiento', estado='cerrado'),
        dict(id='S-U17', dato='Ancho efectivo de la chapa vertical', valor='200', fuente='Decisión interna D-77', impacto='chapa vertical', estado='cerrado'),
-       dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño', fuente='Decisión interna D-78', impacto='esfuerzos de los postes', estado='cerrado'),
+       dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; diseño: 197,3 en los deslizantes y 190,95 en los fijos', fuente='Decisión interna D-78', impacto='esfuerzos de los postes', estado='cerrado'),
        dict(id='S-U19', dato='Equivalencia F-24 y Fe 360 para las tablas de la ISO', valor='$F_y=235$ en los dos ($e\\le16$), en las chapas; tubos según I-R6h', fuente='Decisión interna D-78', impacto='controles ISO', estado='cerrado'),
        dict(id='S-U21', dato='Fuerza de rozamiento por poste en V19\\_Roz', valor='$0{,}25\\,(N+|F_t|)$ con los máximos de servicio de cada posición', fuente='Supuesto; Decisión interna D-100', impacto='fijo', estado='cerrado'),
        dict(id='S-U26', dato='Juego de bulonería y largos', valor='ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×70 deslizante, M20×50 fijo', fuente='Decisión interna D-87', impacto='bulones', estado='cerrado'),
        dict(id='S-U27', dato='Material de la UPN 140 de la cinta', valor='F-24', fuente='Tercero (fabricante de la cinta)', impacto='ala de la UPN', estado='cerrado'),
+       dict(id='I-R6h', dato='Tablas ISO de Fe 360 (t.10, t.8, t.21) en filetes y cartelas sobre tubo grado I', valor='tablas de Fe 360 sin escalar', fuente='Interpretación', impacto='controles ISO S3, S8, S8b, S10, S10P; fatiga F1, F9, F11, F12', estado='a definir'),
+       dict(id='S-U07', dato='Mínimo del ciclo de $F_t$ en el apoyo fijo', valor='$\\kappa$ de los casos I de las posiciones de RISA', fuente='Modelo estructural', impacto='fatiga del fijo', estado='a verificar'),
+       dict(id='S-033', dato='Estructura de los reportes de RISA V19', valor='bloques y columnas según el README de las corridas', fuente='Modelo estructural', impacto='todos los esfuerzos', estado='a verificar'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 
 build(str(_H), 'memoria-union-cinta-puente-rev6', P, B, body,
