@@ -1,0 +1,169 @@
+"""Nudo tipo A del puente: nudo inferior de cordón 120×120 con columna 50, dos diagonales Pratt 80 sobre
+cartelas G8, transversal 80 y tres cruces 50 (vertical sobre G3, horizontales sobre G5).
+
+Geometría: STEP del CAD (cad/10.03 - Scrapper.STEP, nudo en (−750, −975, −8319) del STEP), contornos de chapa
+en el plano de cada chapa, origen en el punto de trabajo (lib/step_chapas.py).
+Demanda: RISA V19_Roz (estática) y V19_V2 caso I ÷ 1,5 (fatiga), los 16 nudos A, todas las combinaciones.
+"""
+import sys
+from pathlib import Path
+import numpy as np
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI.parents[1] / 'lib'))
+import base as B
+import nudo as ND
+import tipo as TP
+import risa
+
+X = np.array([1., 0, 0]); Y = np.array([0, 1., 0]); Z = np.array([0, 0, 1.])
+L120, C50, P80, T80, X50 = '1_Larguero C120', '1_Columna C50', '1_Pratt C80', '1_Transversal Puente C80', '1_Cruces C50'
+FIRMA = [C50, L120, L120, P80, P80, T80, X50, X50, X50]
+T_CORD = B.K_T * 6.35; T_COL = B.K_T * 4.75; T_TI = B.K_T * 6.35
+H = 6.0                                                  # cateto de todos los filetes (D-102, filete único)
+
+
+def roles(d, n):
+    R = {}
+    for b in ND.barras_en(d, n):
+        s, u = b['set'], b['dir']
+        sg = '+' if u[0] > 0 else '-'
+        if s == L120: R['L' + sg] = b
+        elif s == C50: R['C'] = b
+        elif s == T80: R['T'] = b
+        elif s == P80: R['P' + sg] = b
+        elif s == X50: R['XV' if abs(u[1]) > 0.3 else 'X' + sg] = b
+    assert set(R) == {'L+', 'L-', 'C', 'T', 'P+', 'P-', 'XV', 'X+', 'X-'}, (n, sorted(R))
+    return R
+
+
+G8 = dict(poli=[(35, 60), (211.3, 60), (211.3, 132), (142.4, 204.5), (25, 204.5), (25, 70)], eb=60, ec=25,
+          viga=(35, 211.3), columna=(70, 204.5), Lov=79.7)
+G3 = dict(poli=[(68, 40), (68, 50.4), (50.4, 68), (25, 68), (25, 137.9), (71.4, 137.9), (115, 104.4), (115, 40)],
+          eb=40, ec=25, viga=(68, 115), columna=(68, 137.9), Lov=57.9)
+G5 = dict(poli=[(40, 70), (40, 150), (150, 150), (190.2, 95), (190.2, 60), (50, 60)], eb=60, ec=40,
+          viga=(50, 190.2), columna=(70, 150), Lov=53.6)
+COM = dict(t=6.35, Fy=B.FY_F24, Fu=B.FU_F24, h=H)
+
+
+def _sx(s):
+    return X if s == '+' else -X
+
+
+CARTELAS = [dict(id='G8' + s, rol='P' + s, ejes=lambda R, s=s: (_sx(s), Y), viga_n='cordón', col_n='columna', **G8, **COM)
+            for s in '+-'] + \
+           [dict(id='G3', rol='XV', ejes=lambda R: (R['T']['dir'], Y), viga_n='transversal', col_n='columna', **G3, **COM)] + \
+           [dict(id='G5' + s, rol='X' + s, ejes=lambda R, s=s: (_sx(s), R['T']['dir']), viga_n='cordón',
+                 col_n='transversal', **G5, **COM) for s in '+-']
+
+
+def f_comp(e, sec):
+    """Tensión de compresión máxima del extremo (MPa, > 0 compresión) para Qf y kp."""
+    v = e[1]
+    return v[0] * 1e3 / sec['A'] + abs(v[4]) * 1e6 / sec['Sy'] + abs(v[5]) * 1e6 / sec['Sz']
+
+
+SC = B.SEC['120X120X6.35']; SCOL = B.SEC['50X50X4.75']; ST = B.SEC['80X80X6.35']
+
+
+def esquinas(f, s):
+    """Tensión normal en las 4 esquinas [MPa], tracción +; f = (N, Vy, Vz, T, My, Mz), N > 0 compresión."""
+    return [-f[0] * 1e3 / s['A'] + sy * f[4] * 1e6 / s['Sy'] + sz * f[5] * 1e6 / s['Sz'] for sy in (1, -1) for sz in (1, -1)]
+
+
+def fop(ext):
+    return max(f_comp(ext['L+'], SC), f_comp(ext['L-'], SC), 0.0)
+
+
+def _long(Rk, Mk, N, B_, t, fo, t1=6.35):
+    import verif as V
+    R = abs(Rk) * 1e3 + 6 * abs(Mk) * 1e6 / N
+    r = V.placa_long(R, B_, t, B.FY_TUBO, t1, N, fo)
+    r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo)
+    return r
+
+
+def caras(res, ext, fo):
+    out = []
+    F = sum(ext[k][2] for k in ('C', 'P+', 'P-')); M = sum(ext[k][3] for k in ('C', 'P+', 'P-'))
+    Mtop = M[2] + 0.06 * F[0]
+    out.append(('cordon_sup', _long(F[1], Mtop, 422.6, 120, T_CORD, fo)))
+    for s in '+-':
+        fb = res['G5' + s + '.filete_viga']
+        out.append(('cordon_lat_G5' + s, _long(fb['F'][1], fb['M'][2], 140.2, 120, T_CORD, fo)))
+        fc = res['G5' + s + '.filete_col']
+        out.append(('TI_lat_G5' + s, _long(fc['F'][0], 0.0, 80.0, 80, T_TI, max(f_comp(ext['T'], ST), 0))))
+        fc = res['G8' + s + '.filete_col']
+        out.append(('col_G8' + s, _long(fc['F'][0], 0.0, 134.5, 50, T_COL, max(f_comp(ext['C'], SCOL), 0))))
+    fb = res['G3.filete_viga']
+    out.append(('TI_sup_G3', _long(fb['F'][1], fb['M'][2], 47.0, 80, T_TI, max(f_comp(ext['T'], ST), 0))))
+    fc = res['G3.filete_col']
+    out.append(('col_G3', _long(fc['F'][0], 0.0, 69.9, 50, T_COL, max(f_comp(ext['C'], SCOL), 0))))
+    return out
+
+
+K5 = [dict(id='TI', rol='T', B=120, t=T_CORD, Fy=B.FY_TUBO, Bb=80, tb=T_TI, Fyb=B.FY_TUBO, th=90, h=H, off=60,
+           eje_ip=lambda R: Y, eje_op=lambda R: X),
+      dict(id='COL', rol='C', B=120, t=T_CORD, Fy=B.FY_TUBO, Bb=50, tb=T_COL, Fyb=B.FY_TUBO, th=90, h=H, off=60,
+           eje_ip=lambda R: Z, eje_op=lambda R: X)]
+
+DETALLES = {'ft': dict(tipo='corte', iso='t.24'), 'fv': dict(tipo='corte', iso='t.24'), 'fc': dict(tipo='corte', iso='t.24'),
+            'fk5': dict(tipo='corte', iso='t.24'),
+            'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
+            'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_TUBO),
+            'pcord': dict(tipo='normal', grupo='K3', det=342, Fy=B.FY_TUBO)}
+
+
+def magnitudes(d, lc, n, R, inst, ext):
+    import verif as V
+    for c, cc, b in inst:
+        v, Fg, Mg = ext[c['rol']][1:]
+        ac = cc.accion(v, Fg, Mg)
+        sg = -np.sign(ac['N']) or 1.0                 # tracción +
+        yield 'ft@' + c['id'], sg * cc.filetes_tubo(ac, H, 'I')['tw']
+        yield 'fv@' + c['id'], sg * cc.interfaz('b', ac, H, 'I')['tw']
+        yield 'fc@' + c['id'], sg * cc.interfaz('c', ac, H, 'I')['tw']
+        yield 'tr@' + c['id'], -ac['N'] * 1e3 / cc.rotura_tubo(-1.0)['An']
+    for k in K5:
+        bb, v, Fg, Mg = ext[k['rol']]
+        Mf = Mg - np.cross(k['off'] / 1000 * bb['dir'], Fg)
+        Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb'])
+        w = V.k5(1.0, 1.0, 1.0, k['Bb'], k['Bb'], k['th'], k['h'], Be)
+        fw = abs(v[0]) * 1e3 / (w['tw'] * w['le']) + abs(Mf @ k['eje_ip'](R)) * 1e6 / w['Sip'] + abs(Mf @ k['eje_op'](R)) * 1e6 / w['Sop']
+        yield 'fk5@' + k['id'], (-np.sign(v[0]) or 1.0) * fw
+    ix = d['LC'].index(lc)
+    for s in '+-':
+        b = R['L' + s]
+        est = (0, 1) if b['e'] == 'I' else (4, 3)
+        for e in est:
+            sig = esquinas(d['S'][b['m']][ix, e], SC)
+            for q in range(4):
+                yield f'rcord@L{s}e{e}q{q}', sig[q]
+                yield f'pcord@L{s}e{e}q{q}', sig[q]
+
+
+TIPO = dict(id='A', roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)
+
+
+def main():
+    C = ND.Corridas()
+    d0 = C.roz[risa.POS[0]]
+    nudos = ND.nudos_por_firma(d0, 250, FIRMA)
+    print('nudos A:', len(nudos), nudos)
+    est = TP.estatica(TIPO, C, nudos)
+    cic, fat = TP.fatiga(TIPO, C, nudos)
+    TP.guardar(AQUI / 'datos.json', nudos=nudos, estatica=est, fatiga=fat, ciclos=cic)
+    for k, r in sorted(est.items(), key=lambda kv: -kv[1]['dcr']):
+        print(f"{k:24s} {r['dcr']:.3f} {r['nudo']} {r['pos'][:12]} LC{r['lc']} {r['caso']}")
+    # fatiga: peor por familia
+    fam = {}
+    for k, r in fat.items():
+        f = k.split('@')[0] + '@' + k.split('@')[1][:3]
+        if r['dcr'] > fam.get(f, (0, ''))[0]:
+            fam[f] = (r['dcr'], k, r['smax'], r['sotro'], r['kappa'], r['cap'])
+    for f, r in sorted(fam.items(), key=lambda kv: -kv[1][0]):
+        print(f"FAT {f:14s} {r[0]:.3f} {r[1]} smax {r[2]:.1f} otro {r[3]:.1f} k {r[4]:.2f} cap {r[5]:.1f}")
+
+
+if __name__ == '__main__':
+    main()
