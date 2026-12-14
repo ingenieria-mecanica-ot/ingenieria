@@ -4,6 +4,7 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 
 | Artefacto | Link | Carpeta | Versión publicada (9 dic) |
 |---|---|---|---|
+| **Traslación (integral, 14 dic)**: resumen + pestañas Mecanismos 3D, Vías de rodadura, Vía del puente: apoyo, Testera del puente, Tope de fin de vía, Riel del carro: sujeción, Garras antivuelco. Reemplaza a esos 7 artefactos; se actualiza siempre en este link | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | `traslacion/` (copias en `paginas/`) | 1797281555-6b58 |
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | 1796841648-d765 |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | 1796841591-3b76 |
 | Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 |
