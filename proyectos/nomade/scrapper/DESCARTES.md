@@ -114,3 +114,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Asiento del fijo de 100×200 (D-72) | 10 dic: el STEP final y D-75 usan 94×200 en los 22 apoyos |
 | Cinta–puente: todos los apoyos fijos pretensados (1 bulón en los móviles) | Si no desliza: larguero de la cinta 3,29 (V19_V2_Fijo); si desliza: unión pretensada deslizando con carga alternada, fuera de ISO §6.3 y CIRSOC 305 C 4.3 (11/12) |
 | Cinta–puente: bulón pretensado con buje / bulón calibrado (escariado) | Mecanizado y tolerancias finas de terceros, costo (Fede 11/12) |
+| Sujeción barra del carro: bulón vertical desde abajo (opción 2) | No entra: por la garra solo cabe del lado interior y la rosca M12 sale 3,1 mm por el costado de la barra; agujerea el ala del HEB (fatiga 0,93) y rosca el SAE 1045 (lo roscado es F-36). D-TR19, 14/12 |
+| Sujeción barra del carro: soldadura barra–HEB (opción 3) | SAE 1045 fuera de CIRSOC 304 tabla 3.1: EPS a calificar con ensayos (el proyecto no admite ensayos); precalentamiento; barra no reemplazable. D-TR19, 14/12 |

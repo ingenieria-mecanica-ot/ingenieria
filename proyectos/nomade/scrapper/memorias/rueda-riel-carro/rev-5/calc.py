@@ -1,4 +1,4 @@
-"""Memoria rueda–riel del carro: RISA V19_V2 (contrapeso 35 kN), clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
+"""Memoria rueda–riel del carro, formato C (D-89, D-95, D-96, D-TR16): RISA V19_V2 (contrapeso 35 kN), clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
 dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN), sobre la barra □2¼″ SAE 1045 apoyada en el HEB 120.
 FEM 2.131/2.132 (1997) §4-2.4.1, T.4-2.4.1.3/.4/.5 y §2-1.3.2 (tablas en rueda-riel-puente/rev-7/fem_rueda.py, leídas el 9 y el 14 dic 2026).
 Shigley (9.ª ed. en español) ec. (2-21) S_u = 3,4·HB MPa para aceros, leída el 14 dic 2026.
@@ -9,9 +9,8 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 sys.path.insert(0, str(HERE.parents[1] / '_cargas-v19')); sys.path.insert(0, str(HERE.parents[1] / 'rueda-riel-puente/rev-7'))
-import memlib
-memlib.PLANT = REPO / 'plantillas'
-from memlib import fm, pct, estado, fila, build
+sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
+from fc import fm, pc, paso, chequeo, al, portada, documento
 from fem_rueda import c1, c2, clase, T_LIM
 
 d = json.load(open(HERE / 'cargas_carro_v19v2.json'))
@@ -84,99 +83,165 @@ ax.annotate(f'R-01 a R-13: {T_C:,.0f} h → {U2*100:.0f} %'.replace(',', '.'), (
 ax.set_xscale('log'); ax.set_xlim(500, 80000); ax.set_xlabel('Horas de traslación del carro en la vida, T [h]'); ax.set_ylabel('Uso desgaste (2) [%]')
 ax.grid(True, which='both', lw=0.3); ax.legend(fontsize=7, loc='upper left'); fig.tight_layout(); fig.savefig(HERE / 'uso_vs_horas.pdf'); plt.close(fig)
 
-# ---------------- memoria
-(HERE / 'marca').mkdir(exist_ok=True); shutil.copy(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf', HERE / 'marca')
-P = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Carro del redler: rueda Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045 — FEM 2.131/2.132 §4-2.4, RISA V19\\_V2',
-         titulo_corto='Rueda–riel del carro', rev='0', fecha='14 de diciembre de 2026', norma_base='FEM 2.131/2.132 (1997) §4-2.4',
-         normas_compl='ISO 5049-1:1994 (cargas); Shigley ec. (2-21)', origen_cargas='RISA V19\\_V2 (CP 35\\,kN): vínculos M508--M511, / $\\nu$',
-         origen_geometria='Barra □2¼″ (STEP 10.03); rueda DRS 200 (catálogo Demag)', scripts='\\texttt{cargas\\_carro\\_v19v2.py}, \\texttt{calc.py}',
-         objeto=('Verificar el contacto entre la rueda del carro del redler y la barra de rodadura □2¼″ SAE 1045 por FEM 2.131/2.132 §4-2.4, con las fuerzas de RISA V19\\_V2 (contrapeso de 35\\,kN), '
-                 'la clase T6 de los requisitos de servicio (D-TR9) y las dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN). Se da además el empuje de la pestaña sobre la barra, dato de la sujeción.'),
-         fuera_alcance='bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco, sujeción de la barra y topes del carro (memorias propias), HEB 120 bajo la rueda.',
-         recomendacion=(f"Las dos ruedas verifican sobre la barra. Demag DRS 200: desgaste {pct(U2)} (T6, $p_L$ 5,6) y carga máxima {pct(U1)}. "
-                        f"FORVIS de 262 BHN con el mismo Ø200: {pct(U2F)} y {pct(U1F)} ($p_L$ 7,2); de la serie 160 a 315, el Ø mínimo que verifica es {fm(D_MIN_F,0)}\\,mm. "
-                        f"Con $p_L$ de la barra 1045 (control I-2) da {pct(U2_B)}. Con contrapeso de 35\\,kN ninguna rueda se despega en los casos I y II "
-                        f"(mínimo {fm(lift['lift_II'],1)}\\,kN, rueda {RUEDA[lift['m']][0]}); en el caso III la rueda {RUEDA[l3['m']][0]} tira {fm(-l3['lift_III'],1)}\\,kN hacia la garra. "
-                        f"La pestaña empuja la barra hacia arriba como mucho {fm(max(up['up'],0),2)}\\,kN."))
-B = {}
-B['CASOS'] = [fila('(1) Carga máxima', '$P_{mean,II}/(b\\,D)\\le1{,}38\\,p_L$'), fila('(2) Desgaste', '$P_{mean,I}/(b\\,D)\\le p_L\\,C_1\\,C_2$'), fila('(3) Empuje de la pestaña', '$\\mu H-N$ con la rueda apoyada')]
-B['RESUMEN_PORTADA'] = [fila('(1) Carga máxima, Demag', pct(U1), estado(U1)), fila('(2) Desgaste T6, Demag\\supu{S3}', pct(U2), estado(U2)),
-                        fila('(2) Desgaste T6, FORVIS Ø200\\supu{S5}', pct(U2F), estado(U2F)), fila('(3) Empuje sobre la barra', f"{fm(max(up['up'],0),2)}\\,kN", '—')]
-B['REVISIONES'] = [fila('0', P['fecha'], 'Emisión.')]
-B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 (clases T); §2-2.2.5 ($\\mu$); §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.b $C_1$; T.4-2.4.1.5 $C_2$', 'Leída el 9/12 y el 14/12'),
-                     fila('ISO 5049-1:1994', 'Casos I a III y $\\nu$ de las combinaciones de RISA', 'En el proyecto'),
-                     fila('Shigley (9.ª ed.)', 'Ec. (2-21): $S_u\\approx3{,}4\\,HB$\\,MPa, aceros (aproximación gruesa)', 'Leída el 14/12'),
-                     fila('Catálogo Demag 20872244', 'DRS 200: Ø200, fundición nodular GGG 70', 'Leído el 9/12')]
-B['INTERPRETACIONES'] = ['\\item Cargas de FEM sin mayorar: cada combinación de RISA dividida por su $\\nu$ (D-TR10). — Estado: aprobada.',
-                         '\\item $p_L$ al pie de la letra con el $R_m$ de la rueda (T.4-2.4.1.3); control I-2 con la barra 1045 ($p_L$ 5,0). — Estado: rige la letra; I-2 como control.',
-                         '\\item I-3: roce de la pestaña contra el costado de la barra, $\\mu=0{,}25$ (FEM 2-2.2.5). — Estado: \\conf.',
-                         '\\item I-4: rueda despegada, $P_{min}=0$ en $P_{mean}$. — Estado: \\conf.',
-                         '\\item I-6: $R_m$ de la rueda FORVIS por su dureza con Shigley ec. (2-21), que el libro da para aceros como aproximación gruesa ($3{,}4\\cdot262=' + fm(RM[FOR], 0) + '$\\,MPa; $p_L$ 7,2 con $R_m>800$). Lo pidió el responsable (14/12). — Estado: \\textbf{a aprobar}; la cotización de FORVIS debe dar el material.']
-B['TABLA_DATOS'] = [fila('Rueda Demag', f'Ø{D:.0f}, GGG 70, $R_m\\ge700\\MPa$, $p_L$ 5,6\\supu{{S3}}', 'Catálogo Demag; responsable 14/12'),
-                    fila('Rueda FORVIS', f'262 BHN, $R_m\\approx{fm(RM[FOR],0)}\\MPa$, $p_L$ 7,2\\supu{{S5}}', 'Catálogo FORVIS; Shigley (2-21)'),
-                    fila('Barra', f'□{fm(L_BARRA,2)}, SAE 1045, $R_m=570\\MPa$\\supu{{S4}}', 'D-15; sin certificado'),
-                    fila('Ancho útil', f'$b=l-2r={fm(L_BARRA,2)}-2\\cdot{fm(R_CANTO,0)}={fm(b,2)}\\mm$\\supu{{S2}}', 'FEM 4-2.4.1.2 (plana)'),
-                    fila('Velocidad', f'{fm(V,0)}\\,m/min $\\Rightarrow n={fm(n_rpm,1)}$\\,rpm, $C_1={fm(C1,2)}$', 'R-07; T.4-2.4.1.4.b (Ø200, 20\\,m/min)'),
-                    fila('Horas', f'{fm(T_C,0)}\\,h ({clase(T_C)}), $C_2={fm(c2(T_C),2)}$', 'R-01 a R-13 (D-TR9); T.2-1.3.2; T.4-2.4.1.5')]
-tab = [fila(RUEDA[r['m']], fm(r['I'][0], 1), fm(r['I'][1], 1), fm(r['I'][2], 1), fm(r['II'][2], 1), pct(U[DEM][r['m']][0]), pct(U[DEM][r['m']][1]), pct(U[FOR][r['m']][1]), fm(r['Hmax'], 1), fm(r['up'], 2)) for r in filas]
-body = r"""
-% =====================================================================
-\section{Clase de utilización del carro}
-% =====================================================================
-Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=""" + fm(T_C, 0) + r"""$\,h en la vida: clase """ + clase(T_C) + r""" (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=""" + fm(c2(T_C), 2) + r"""$.
+# =============================================================== texto (formato C)
+def picto(rojo, esc=0.9):
+    """Corte de la rueda sobre la barra: banda, pestañas, barra y ala del HEB. Solo la magnitud del paso en rojo."""
+    g = [r"\draw[thick] (-0.57,0) rectangle (0.57,1.14);", r"\draw[thick] (-1.2,-0.22) rectangle (1.2,0);",
+         r"\draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);",
+         r"\node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};"]
+    if rojo == 'P': g.append(r"\draw[-latex,very thick,bad] (0,2.9) -- (0,2.25) node[pos=0,above,font=\scriptsize] {$P$};")
+    if rojo == 'b': g.append(r"\draw[bad,very thick,|-|] (-0.51,1.3) -- (0.51,1.3) node[midway,above,font=\scriptsize] {$b$};")
+    if rojo == 'H': g.append(r"\draw[-latex,very thick,bad] (-1.6,1.0) -- (-0.92,1.0) node[pos=0,left,font=\scriptsize] {$H$};")
+    if rojo == 'up': g.append(r"\draw[-latex,very thick,bad] (1.2,0.9) -- (1.2,1.6) node[right,font=\scriptsize] {$\mu H-N$};")
+    return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
 
-% =====================================================================
-\section{Factores en juego}
-% =====================================================================
-\begin{table}[H]\centering\small\caption{Factores de la verificación rueda--barra del carro.}
-\begin{tabular}{@{}p{2.6cm}p{2.2cm}p{5.2cm}p{2.6cm}@{}}\toprule
-Factor & Valor & Origen y función & ¿Entra acá?\\\midrule
-$\nu$ de ISO 5049-1 & I 1,5; II 1,33; III 1,2 & §5.3, seguridad de la estructura; RISA la lleva en las cargas & No: se quita (D-TR10)\\
-$p_L$ & 5,6 / 7,2\,MPa & T.4-2.4.1.3, $R_m$ de la rueda & Sí\\
-$C_1$ & """ + fm(C1, 2) + r""" & T.4-2.4.1.4.b, Ø y velocidad & Sí\\
-$C_2$ & """ + fm(c2(T_C), 2) + r""" & T.4-2.4.1.5, clase """ + clase(T_C) + r""" & Sí\\
-$C_{1max}\,C_{2max}$ & 1,38 & 4-2.4.1, ecuación (1) & Sí\\
-$\mu$ de la pestaña & 0,25 & FEM 2-2.2.5 (I-3) & Solo en (3)\\\bottomrule
-\end{tabular}\end{table}
-Con las cargas de RISA con $\nu$ el desgaste (2) de la Demag daría """ + pct(G_NU2) + r""" (mezcla el coeficiente de la estructura con los de FEM; no se usa). Control sin escalar: con las combinaciones de servicio S1 y S3 (LC 94 y 95) la rueda """ + RUEDA[SERV[1]][0] + r""" da $P_{mean}=""" + fm(SERV[0], 1) + r"""$\,kN y """ + pct(U2_SERV) + r""". Reserva final a desgaste de la Demag: $1/""" + fm(U2, 3) + r"""=""" + fm(1 / U2, 2) + r"""$.
+q1 = G1['II'][2] * 1e3 / (b * D); q2 = G2['I'][2] * 1e3 / (b * D)
+chk = [('Carga máxima, rueda Demag', U1), ('Desgaste, rueda Demag', U2), ('Carga máxima, rueda FORVIS', U1F), ('Desgaste, rueda FORVIS', U2F)]
+gob = max(range(4), key=lambda i: chk[i][1])
+tab = "".join(f"{RUEDA[r['m']]} & {fm(r['I'][0], 1)} & {fm(r['I'][1], 1)} & {fm(r['I'][2], 1)} & {fm(r['II'][2], 1)} & {fm(U[DEM][r['m']][0], 2)} & {fm(U[DEM][r['m']][1], 2)} & {fm(U[FOR][r['m']][1], 2)} & {fm(r['Hmax'], 1)} & {fm(r['up'], 2)}\\\\\n" for r in filas)
+tx = [r"""
+\section{Objeto, alcance y revisiones}
+Se verifica el contacto entre la rueda del carro del redler y la barra de rodadura □2¼″ SAE 1045, para las dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN). Se da además el empuje de la pestaña sobre la barra, dato de su sujeción.
 
-% =====================================================================
-\section{Verificación de la rueda}
-% =====================================================================
-$P_{mean}=(P_{min}+2P_{max})/3$ de la misma rueda en las 7 posiciones del carro (FEM 4-2.4.1.1). Rueda Demag DRS 200 ($p_L=5{,}6$):
-\begin{gather*}
-(1)\quad\frac{""" + fm(G1['II'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot200}=""" + fm(G1['II'][2] * 1e3 / (b * D), 3) + r"""\MPa\le1{,}38\cdot5{,}6=""" + fm(1.38 * 5.6, 2) + r"""\MPa\quad(\resultado{""" + pct(U1) + r"""})\quad""" + estado(U1) + r"""\\
-(2)\quad\frac{""" + fm(G2['I'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot200}=""" + fm(G2['I'][2] * 1e3 / (b * D), 3) + r"""\MPa\le5{,}6\cdot""" + fm(C1, 2) + r"""\cdot""" + fm(c2(T_C), 2) + r"""=""" + fm(5.6 * C1 * c2(T_C), 3) + r"""\MPa\quad(\resultado{""" + pct(U2) + r"""})\quad""" + estado(U2) + r"""
-\end{gather*}
-Unidades: N/(mm·mm) = MPa. Gobiernan las ruedas """ + RUEDA[G1['m']][0] + r""" (1) y """ + RUEDA[G2['m']][0] + r""" (2), del lado del redler ($z=+750$). Rueda FORVIS de 262 BHN con el mismo Ø200 ($p_L=7{,}2$, I-6): (1) """ + pct(U1F) + r""", (2) """ + pct(U2F) + r""". De la serie 160, 200, 250 y 315\,mm, el Ø mínimo que verifica es """ + fm(D_MIN_F, 0) + r"""\,mm. Control con $p_L=5{,}0$ de la barra (I-2): """ + pct(U2_B) + r""".
-\begin{table}[H]\centering\footnotesize\caption{Por rueda [kN, sin $\nu$]. $H$: fuerza transversal en la pestaña; última columna: empuje hacia arriba $\mu H-N$ con la rueda apoyada (positivo = levanta la barra).}
-\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+\textbf{Fuera del alcance:} bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco, sujeción de la barra, topes del carro y HEB 120 bajo la rueda.
+
+\begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 14 dic 2026 & Emisión.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Normas y documentos de referencia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Norma o documento & Uso & Estado\\\midrule
+FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 ($p_L$); T.4-2.4.1.4.b ($C_1$); T.4-2.4.1.5 ($C_2$); T.2-1.3.2 (clases T); 2-2.2.5 ($\mu$) & Rige\\
+ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
+Shigley, 9.ª ed. & Ec.~(2-21): $S_u\approx3{,}4\,HB$ para aceros & Complemento\\
+Catálogo Demag 20872244 & DRS 200: Ø200, GGG 70 & Fabricante\\
+RISA-3D V19\_V2 & Fuerzas en los vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN & Modelo estructural\\\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Interpretaciones de la norma:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{I-R1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
+\item \textbf{I-R2}: $p_L$ se toma con la $R_m$ de la rueda (T.4-2.4.1.3, al pie de la letra); con la $R_m$ de la barra va de control.
+\item \textbf{I-R3}: roce de la pestaña contra el costado de la barra con $\mu=0{,}25$ (FEM 2-2.2.5).
+\item \textbf{I-R4}: una rueda despegada entra con $P_{min}=0$ en $P_{mean}$.
+\item \textbf{I-R5}: se usan todas las combinaciones de los casos I y II, también las de excavación con el carro quieto (decisión interna D-TR17): del lado seguro.
+\item \textbf{I-R6} (a aprobar): $R_m$ de la rueda FORVIS por su dureza con Shigley ec.~(2-21): $3{,}4\cdot262=""" + fm(RM[FOR], 0) + r"""$\,MPa.
+\end{itemize}
+""", r"""
+\section{Datos de entrada}
+\begin{center}""" + picto(None, 1.3) + r"""\end{center}
+{\footnotesize Corte transversal de la rueda sobre la barra □2¼″, apoyada en el ala del HEB 120. Esquemático: la rueda del carro no está en el CAD.}
+
+\medskip\noindent
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Barra}
+$l^{B}$ & """ + fm(L_BARRA, 2) + r""" & mm\\
+$r^{B}$ (canto) & """ + fm(R_CANTO, 0) + r""" & mm\\
+$b$ & """ + fm(b, 2) + r""" & mm\\
+$R_m^{B}$ & """ + fm(RM_BARRA, 0) + r""" & MPa\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Rueda y servicio}
+$D^{R}$ & """ + fm(D, 0) + r""" & mm\\
+$p_L$ Demag / FORVIS & """ + fm(PL[DEM], 1) + " / " + fm(PL[FOR], 1) + r""" & MPa\\
+$v$ & """ + fm(V, 0) + r""" & m/min\\
+$T$ & """ + fm(T_C, 0) + r""" & h\\
+$C_1$ / $C_2$ & """ + fm(C1, 2) + " / " + fm(c2(T_C), 2) + r""" & --\\
+\end{tabular}\end{minipage}
+
+\smallskip{\footnotesize Superíndices: B = barra; R = rueda.}
+
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$l^B$, $r^B$ & Lado y radio de canto de la barra & mm & CAD; supuesto S2\\
+$b$ & Ancho útil de contacto, $l-2r$ (cabeza plana) & mm & FEM 4-2.4.1.2\\
+$D^R$ & Diámetro de la rueda & mm & Fabricante\\
+$R_m$ & Resistencia a la tracción del material & MPa & Fabricante; supuestos S3, S4, S5\\
+$p_L$ & Presión límite según la $R_m$ de la rueda & MPa & FEM T.4-2.4.1.3\\
+$T$ & Horas de traslación del carro en la vida & h & Requisitos R-01 a R-13 (D-TR9)\\
+$C_1$, $C_2$ & Coeficientes por velocidad y diámetro, y por clase de utilización & -- & FEM T.4-2.4.1.4.b y T.4-2.4.1.5\\
+$\nu$ & Factor del caso de carga (I 1,5; II 1,33; III 1,2) & -- & ISO 5049-1 §5.3\\
+$P_{min}$, $P_{max}$ & Carga vertical mínima y máxima de una rueda en un caso, sin $\nu$ & kN & Modelo estructural\\
+$P_{mean}$ & Carga media, $(P_{min}+2P_{max})/3$ & kN & FEM 4-2.4.1.1\\
+$H$, $N$ & Fuerza transversal sobre la pestaña y carga vertical de la rueda & kN & Modelo estructural\\
+$\mu$ & Roce de la pestaña contra la barra & -- & FEM 2-2.2.5 (I-R3)\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
+""", r"""
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
+""" + "".join(f"{('\\textbf{'+t+'}') if i == gob else t} & {RUEDA[gm['m']][0]} & {fm(q, 2)}\\,MPa & {fm(c, 2)}\\,MPa & {fm(u, 2)} & {'\\okbox' if u <= 1 else '\\nobox'}\\\\\n"
+              for i, ((t, u), gm, q, c) in enumerate(zip(chk, (G1, G2, G1, G2), (q1, q2, q1, q2),
+                                                         (1.38 * PL[DEM], PL[DEM] * C1 * c2(T_C), 1.38 * PL[FOR], PL[FOR] * C1 * c2(T_C))))) + r"""\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad. Cargas del modelo divididas por $\nu$ (I-R1). Control con $p_L$ de la barra (5,0\,MPa): desgaste """ + fm(U2_B, 2) + r""". Control con las combinaciones de servicio S1 y S3 sin escalar: desgaste Demag """ + fm(U2_SERV, 2) + r""".}
+
+\subsection*{Resultado}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Las dos ruedas verifican sobre la barra con Ø200. De la serie 160 a 315, el Ø mínimo de la FORVIS que verifica es """ + fm(D_MIN_F, 0) + r"""\,mm.
+\item Ninguna rueda se despega en los casos I y II (mínimo """ + fm(lift['lift_II'], 1) + r"""\,kN). En el caso III la rueda """ + RUEDA[l3['m']][0] + r""" tira """ + fm(-l3['lift_III'], 1) + r"""\,kN hacia la garra antivuelco.
+\item Empuje de la pestaña hacia arriba sobre la barra: """ + fm(max(up['up'], 0), 2) + r"""\,kN como máximo (dato de la sujeción).
+\end{itemize}
+""", r"""
+\section{Demanda}
+\subsection{Clase de utilización}
+""" + paso('Horas de traslación y clase', al(r"T=" + fm(T_C, 0) + r"\,\mathrm{h}\ \Rightarrow\ \text{clase " + clase(T_C) + r"}\ (6300\ \text{a}\ 12\,500\,\mathrm{h})", r"C_2=\boxed{" + fm(c2(T_C), 2) + "}"),
+           'Requisitos R-01 a R-13 (D-TR9); FEM T.2-1.3.2 y T.4-2.4.1.5', 'Horas del simulador de operación: 5 años, 13 locaciones por año, 210 etapas por locación.')
+   + paso('Velocidad de la rueda', al(r"n=\frac{v}{\pi D}=" + fm(n_rpm, 1) + r"\,\mathrm{rpm}", r"C_1=\boxed{" + fm(C1, 2) + "}"), 'FEM T.4-2.4.1.4.b', 'Con Ø200 y 20\\,m/min.')
+   + r"""
+\subsection{Cargas por rueda}
+""" + paso('Carga media de la rueda', al(r"P_{mean}=\frac{P_{min}+2\,P_{max}}{3}"), 'FEM 4-2.4.1.1; I-R1, I-R4',
+           'Por rueda y por caso, con las 7 posiciones del carro del modelo. Caso I para el desgaste; caso II para la carga máxima.', picto('P'))
+   + r"""
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
-""" + "\n".join(tab) + r"""
-\bottomrule\end{tabular}\end{table}
-\begin{figure}[H]\centering\includegraphics[width=0.82\linewidth]{uso_vs_horas.pdf}\caption{Uso a desgaste (2) de la rueda que gobierna contra las horas del carro, para cada $p_L$.}\end{figure}
+""" + tab + r"""\bottomrule\end{tabular}\end{center}
+{\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y desgaste; D = Demag, F = FORVIS Ø200. Último: empuje hacia arriba con la rueda apoyada (positivo levanta la barra).}
+""", r"""
+\section{Verificaciones}
+""" + chequeo('Carga máxima, rueda Demag', RUEDA[G1['m']] + ', caso II', f"{fm(q1, 2)}\\,MPa", f"{fm(1.38 * PL[DEM], 2)}\\,MPa", U1)
+   + paso('Presión media de contacto, caso II', al(r"q=\frac{P_{mean,II}}{b\,D}", r"q=\frac{" + fm(G1['II'][2] * 1e3, 0) + r"\,\mathrm{N}}{" + fm(b, 2) + r"\cdot" + fm(D, 0) + r"\,\mathrm{mm^2}}", r"q=\boxed{" + fm(q1, 2) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(1)', 'Lo que aprieta la rueda contra la barra con la carga más alta.', picto('b'))
+   + paso('Límite', al(r"q_{lim}=1{,}38\,p_L=1{,}38\cdot" + fm(PL[DEM], 1), r"q_{lim}=\boxed{" + fm(1.38 * PL[DEM], 2) + r"\MPa}"), 'FEM 4-2.4.1, ec.~(1); T.4-2.4.1.3', '$p_L$ de la GGG 70 ($R_m$ 700\\,MPa, supuesto S3).')
+   + chequeo('Desgaste, rueda Demag', RUEDA[G2['m']] + ', caso I', f"{fm(q2, 2)}\\,MPa", f"{fm(PL[DEM] * C1 * c2(T_C), 2)}\\,MPa", U2)
+   + paso('Presión media de contacto, caso I', al(r"q=\frac{P_{mean,I}}{b\,D}", r"q=\frac{" + fm(G2['I'][2] * 1e3, 0) + "}{" + fm(b, 2) + r"\cdot" + fm(D, 0) + "}", r"q=\boxed{" + fm(q2, 2) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(2)', 'La carga de servicio que gasta la rueda.')
+   + paso('Límite', al(r"q_{lim}=p_L\,C_1\,C_2=" + fm(PL[DEM], 1) + r"\cdot" + fm(C1, 2) + r"\cdot" + fm(c2(T_C), 2), r"q_{lim}=\boxed{" + fm(PL[DEM] * C1 * c2(T_C), 2) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(2)', 'Con la velocidad y las horas de la clase ' + clase(T_C) + '.')
+   + chequeo('Carga máxima, rueda FORVIS', RUEDA[G1['m']] + ', caso II', f"{fm(q1, 2)}\\,MPa", f"{fm(1.38 * PL[FOR], 2)}\\,MPa", U1F)
+   + paso('Límite', al(r"q_{lim}=1{,}38\cdot" + fm(PL[FOR], 1), r"q_{lim}=\boxed{" + fm(1.38 * PL[FOR], 2) + r"\MPa}"), 'FEM T.4-2.4.1.3; I-R6', f"$p_L$ con $R_m\\approx{fm(RM[FOR], 0)}$\\,MPa (supuesto S5). Misma presión que la Demag (Ø200).")
+   + chequeo('Desgaste, rueda FORVIS', RUEDA[G2['m']] + ', caso I', f"{fm(q2, 2)}\\,MPa", f"{fm(PL[FOR] * C1 * c2(T_C), 2)}\\,MPa", U2F)
+   + paso('Límite', al(r"q_{lim}=" + fm(PL[FOR], 1) + r"\cdot" + fm(C1, 2) + r"\cdot" + fm(c2(T_C), 2), r"q_{lim}=\boxed{" + fm(PL[FOR] * C1 * c2(T_C), 2) + r"\MPa}"), 'FEM 4-2.4.1, ec.~(2); I-R6', '')
+   + r"""
+\begin{center}\includegraphics[width=0.8\linewidth]{uso_vs_horas.pdf}\end{center}
+{\footnotesize DCR a desgaste de la rueda que gobierna contra las horas del carro en la vida, para cada $p_L$. El punto marca las """ + fm(T_C, 0) + r"""\,h de los requisitos.}
 
-% =====================================================================
-\section{¿Puede el carro levantar la barra?}
-% =====================================================================
-Dato para la sujeción de la barra al HEB 120 (D-42).
-\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
-\item \textbf{La rueda se despega.} Con contrapeso de 35\,kN ninguna rueda queda traccionada en los casos I y II: la mínima es """ + fm(lift['lift_II'], 1) + r"""\,kN (rueda """ + RUEDA[lift['m']] + r""") y en el caso I, """ + fm(liftI['lift_I'], 1) + r"""\,kN. En el caso III (LC 54--68: punta del redler apoyada, choques) la rueda """ + RUEDA[l3['m']] + r""" tira """ + fm(-l3['lift_III'], 1) + r"""\,kN sin $\nu$. Ese tiro lo toma la garra antivuelco bajo el ala del HEB~120; la barra no lo recibe.
-\item \textbf{La pestaña roza contra el costado de la barra.} El empuje neto hacia arriba es $\mu H-N$ con la rueda apoyada. Máximo: """ + fm(up['up'], 2) + r"""\,kN (rueda """ + RUEDA[up['m']] + r"""). Con $\mu=0{,}3$: """ + fm(up['upmu'][0.3], 2) + r"""\,kN; con 0,5: """ + fm(up['upmu'][0.5], 2) + r"""\,kN. """ + ('Negativo: la barra no se levanta.' if up['up'] <= 0 else 'Es la carga hacia arriba de la sujeción.') + r"""
-\end{enumerate}
-Con 2 ruedas motrices de un solo riel (memoria de potencia de traslación del carro) el giro suma una fuerza lateral de hasta 5,3\,kN por eje, del orden de $H_{max}$ de la tabla. Se suman en la misma combinación con la corrida del carro solo con X restringido en las ruedas motrices (pendiente); con eso se verifican las pestañas y los topes laterales ⅝″.
-"""
-B['TABLA_RESUMEN'] = [fila('(1) Carga máx., D / F', f'{pct(U1)} / {pct(U1F)}', estado(U1)), fila('(2) Desgaste T6, D / F', f'{pct(U2)} / {pct(U2F)}', estado(U2)),
-                      fila('(2) control barra (I-2)', pct(U2_B), estado(U2_B)), fila('(2) servicio sin escalar', pct(U2_SERV), estado(U2_SERV)),
-                      fila('Despegue caso III', f"{fm(-l3['lift_III'],1)} kN a la garra", '—'), fila('(3) Empuje de la pestaña', f"{fm(up['up'],2)} kN", '—')]
-B['PENDIENTES'] = ['\\item Radio de canto de la barra (S2), certificado del 1045 (S4), material de la rueda (S3, S5).',
-                   '\\item FORVIS: diámetro y material de la rueda del cabezal en la cotización.', '\\item Fuerza lateral con 2 motrices: corrida del carro solo; pestañas y topes laterales ⅝″.', '\\item Interpretación I-6.', '\\item Revisión independiente y revisión del responsable.']
-B['SCRIPTS'] = ['\\item \\texttt{cargas\\_carro\\_v19v2.py}: esfuerzos de los vínculos M508--M511 en las 7 corridas V19\\_V2.', '\\item \\texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \\texttt{fem\\_rueda.py} de la memoria rueda--riel del puente.']
-B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2, requisitos, catálogos'), fila('Cláusulas', 'FEM y Shigley leídos en la sesión'), fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'),
-                  fila('Orden de magnitud', f"Suma de las 4 ruedas en LC 8/ν: {fm(min(W8),0)} a {fm(max(W8),0)} kN (carro + redler + contrapeso de 35)"), fila('Revisión independiente', 'Pendiente'), fila('Supuestos', 'Hecho')]
-SUP = [dict(id='S2', dato='Radio de canto de la barra', valor='3 mm', fuente='Registro (el STEP no lo modela)', impacto='$b$', estado='a verificar'),
-       dict(id='S3 (S-039)', dato='$R_m$ de la rueda Demag', valor='700 MPa (GGG 70)', fuente='Catálogo Demag; responsable 14/12', impacto='$p_L$ (umbral 600)', estado='a verificar'),
-       dict(id='S4 (S-040)', dato='$R_m$ de la barra', valor='570 MPa (SAE 1045)', fuente='Sin certificado', impacto='Control I-2', estado='a verificar'),
-       dict(id='S5 (S-C03)', dato='$R_m$ de la rueda FORVIS', valor=f'{fm(RM[FOR],0)} MPa (262 BHN)', fuente='Shigley (2-21), I-6', impacto='$p_L$ (umbral 800)', estado='a verificar'),
-       dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv', impacto='Lectura de las cargas', estado='a verificar')]
-build(str(HERE), 'memoria-rueda-riel-carro-rev5', P, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)
+\section{Empuje sobre la barra}
+""" + paso('Despegue de la rueda', al(r"N_{min,I-II}=" + fm(lift['lift_II'], 1) + r"\kN>0", r"N_{min,III}=\boxed{" + fm(l3['lift_III'], 1) + r"\kN}"),
+           'Modelo estructural, caso III (LC 54--68)', f"En los casos I y II ninguna rueda queda traccionada. En el caso III la rueda {RUEDA[l3['m']]} tira; lo toma la garra antivuelco bajo el ala del HEB, no la barra.", picto('P'))
+   + paso('Roce de la pestaña', al(r"E=\mu\,H-N", r"E_{max}=\boxed{" + fm(up['up'], 2) + r"\kN}"), 'FEM 2-2.2.5; I-R3',
+          f"Empuje hacia arriba sobre la barra con la rueda apoyada, rueda {RUEDA[up['m']]}. Con $\\mu=0{{,}}3$: {fm(up['upmu'][0.3], 2)}\\,kN; con 0,5: {fm(up['upmu'][0.5], 2)}\\,kN.", picto('up'))
+   + r"""{\small Con 2 ruedas motrices en un solo riel, el par de giro agrega una fuerza lateral sobre las pestañas (memoria de potencia de traslación del carro). Se suma en la misma combinación con la corrida del carro solo.}
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
+ID & Dato & Valor adoptado & Estado\\\midrule
+S2 & Radio de canto de la barra & 3\,mm (el CAD no lo modela) & a verificar\\
+S3 (S-039) & $R_m$ de la rueda Demag & 700\,MPa (GGG 70) & a verificar\\
+S4 (S-040) & $R_m$ de la barra & 570\,MPa (SAE 1045, sin certificado) & a verificar\\
+S5 (S-C03) & $R_m$ de la rueda FORVIS & """ + fm(RM[FOR], 0) + r"""\,MPa (262 BHN, I-R6) & a verificar\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Aprobación de la interpretación I-R6; diámetro y material de la rueda FORVIS en la cotización.
+\item Fuerza lateral con 2 motrices de un riel: corrida del carro solo; pestañas y topes laterales ⅝″.
+\end{itemize}
+"""]
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+                'memorias/rueda-riel-carro/rev-5/calc.py', 'S2 (canto de la barra), S3 y S5 (material de la rueda), S4 (material de la barra).')
+vals = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Scrapper · Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045',
+            titulo_corto='Rueda--riel del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
+rc, err, ovf = documento(HERE, 'memoria-rueda-riel-carro', vals, porta, "".join(tx))
+print('pdflatex', rc, err[:3], 'overfull', ovf)
