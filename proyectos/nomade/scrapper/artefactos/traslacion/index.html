@@ -139,7 +139,7 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <h1>Traslación</h1></div>
 <div class="sub">Scrapper · puente recuperador y carro del redler · vías, ruedas, motores, topes, sujeción y garras · 14 dic 2026</div>
 </header>
-<nav><a class="tab" href="#resumen" data-k="resumen">Resumen</a><a class="tab" href="#via" data-k="via">Vía del puente</a><a class="tab" href="#tope" data-k="tope">Tope de fin de vía</a><a class="tab" href="#sujecion" data-k="sujecion">Riel del carro: sujeción</a><a class="tab" href="#garras" data-k="garras">Garras antivuelco</a></nav>
+<nav><a class="tab" href="#resumen" data-k="resumen">Resumen</a><a class="tab" href="#via" data-k="via">Vía del puente</a><a class="tab" href="#tope" data-k="tope">Tope de fin de vía</a><a class="tab" href="#sujecion" data-k="sujecion">Riel del carro: sujeción</a><a class="tab" href="#garras" data-k="garras">Garras antivuelco</a><a class="tab" href="#vias" data-k="vias">Vías de rodadura (antecedente)</a><a class="tab" href="#mec" data-k="mec">Mecanismos 3D (antecedente)</a><a class="tab" href="#testera" data-k="testera">Testera del puente 3D (antecedente)</a></nav>
 <section id="resumen" class="panel">
 <h2>Estado de la traslación</h2>
 <table>
@@ -162,7 +162,7 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <iframe id="vista" title="Página de la pestaña"></iframe>
 </div>
 <script>
-const SRC={"via":"paginas/via-apoyo.html","tope":"paginas/tope.html","sujecion":"paginas/sujecion.html","garras":"paginas/garras.html"};
+const SRC={"via":"paginas/via-apoyo.html","tope":"paginas/tope.html","sujecion":"paginas/sujecion.html","garras":"paginas/garras.html","vias":"paginas/vias.html","mec":"paginas/mec.html","testera":"paginas/testera.html"};
 const fr=document.getElementById('vista'), res=document.getElementById('resumen');
 function tema(){try{const d=fr.contentDocument; if(!d) return; const t=document.documentElement.getAttribute('data-theme'); if(t) d.documentElement.setAttribute('data-theme',t); else d.documentElement.removeAttribute('data-theme');}catch(e){}}
 function alto(){try{const h=fr.contentDocument.documentElement.scrollHeight; if(h>200) fr.style.height=(h+20)+'px';}catch(e){}}

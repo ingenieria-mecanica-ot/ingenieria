@@ -1,0 +1,483 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}:root{--bg:#f4f5f3;--panel:#ffffff;--muted:#5d6670;--line:#d8dcd9;--canvas:#e9ebe7;--ok:#2c7a4b;--warn:#9a6200;--bad:#b0372b;--accent:#0a6836;--accent-ink:#ffffff;--piece:#d85a30;--hl:#d9a400;color-scheme:light;--fg:#1d2329}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191d;--panel:#1d2329;--muted:#9aa4ad;--line:#323a42;--canvas:#252c33;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--accent:#80c342;--accent-ink:#15191d;--piece:#ef7a4f;--hl:#f0c33c;color-scheme:dark;--fg:#e7eaec}}
+:root[data-theme="dark"]{--bg:#15191d;--panel:#1d2329;--muted:#9aa4ad;--line:#323a42;--canvas:#252c33;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--accent:#80c342;--accent-ink:#15191d;--piece:#ef7a4f;--hl:#f0c33c;color-scheme:dark;--fg:#e7eaec}
+:root[data-theme="light"]{--bg:#f4f5f3;--panel:#ffffff;--muted:#5d6670;--line:#d8dcd9;--canvas:#e9ebe7;--ok:#2c7a4b;--warn:#9a6200;--bad:#b0372b;--accent:#0a6836;--accent-ink:#ffffff;--piece:#d85a30;--hl:#d9a400;color-scheme:light;--fg:#1d2329}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,button,.sub,th{font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:10px 0}
+header .marca,header .averif{flex-basis:100%}
+button[aria-pressed="true"],button.on{background:color-mix(in srgb,var(--piece) 14%,var(--panel));color:var(--fg);border-color:var(--piece);font-weight:600}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
+h2{display:flex;align-items:center;gap:8px}
+h2::before{content:"";flex:none;width:5px;height:1.15em;background:var(--accent);border-radius:1px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></head><body><div style="border:2px solid var(--warn,#9a6200);border-radius:6px;padding:10px 12px;margin:10px 0 14px;background:var(--panel,#fff);font-size:14px;line-height:1.5" role="note"><b>VIGENCIA (14 dic 2026).</b> Antecedente conservado completo. Motores y frenos vigentes: puente 4 × TEM 5,5 kW sin freno con variador y encoder (D-TR21); carro 4 motorreductores Lentax F1T3 0,75 kW con freno, 2 por testera (D-TR20, D-TR21). Lo que difiera no rige.</div>
+<title>Mecanismos de traslación 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: selector de configuración arriba; visor 3D a la izquierda; panel con la ficha de la configuración y de cada pieza a la derecha. */
+:root{
+  --bg:#eef0f1; --panel:#ffffff; --fg:#1d2328; --muted:#5b6670; --line:#cfd5da; --soft:#f5f6f7;
+  --accent:#0a6836; --hl:#d9a400; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --accent-ink:#3a2c00; --canvas:#e3e7ea; --ok:#2f7d4f; --warn:#b5531f;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181b; --panel:#1c2125; --fg:#e7ebee; --muted:#98a3ad; --line:#2e353b; --soft:#232a2f;
+  --accent:#80c342; --hl:#f0bd1e; --accent-ink:#241b00; --canvas:#101417; --ok:#5fbf86; --warn:#e58a55; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181b; --panel:#1c2125; --fg:#e7ebee; --muted:#98a3ad; --line:#2e353b; --soft:#232a2f;
+  --accent:#80c342; --hl:#f0bd1e; --accent-ink:#241b00; --canvas:#101417; --ok:#5fbf86; --warn:#e58a55; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:15px;box-sizing:border-box;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-top:4px solid var(--accent);padding-top:8px;margin-bottom:8px}
+h1{font-size:1.35rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem}
+.cfg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font-family:var(--display);font-size:.84rem;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.cfg button .k{font-family:var(--mono);opacity:.75;margin-right:4px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;height:calc(100% - 110px);min-height:520px}
+.viewer{position:relative;min-width:0;border:1px solid var(--line);background:var(--canvas);overflow:hidden}
+#c{display:block;width:100%;height:100%}
+.toolbar{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.toolbar>*{pointer-events:auto}
+.slider{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);padding:3px 8px;font-size:.82rem}
+.slider input{width:120px;accent-color:var(--accent)}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);font-family:var(--mono);font-size:11px;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:1px 5px;white-space:nowrap;pointer-events:auto;cursor:pointer}
+.lbl.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.legend{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:4px 7px}
+aside{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);padding:10px 12px;min-width:0}
+.card h2{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.card h3{margin:0 0 4px;font-size:1.08rem;text-wrap:balance}
+.card p{margin:.3em 0 .5em;line-height:1.45}
+.card ul{margin:.2em 0 .5em;padding-left:1.1em;line-height:1.42}
+.card li{margin:.12em 0}
+.spec{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-bottom:6px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc h4{margin:0 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.pc .a h4{color:var(--ok)} .pc .b h4{color:var(--warn)}
+.pc ul{font-size:.86rem}
+#parts{display:flex;flex-wrap:wrap;gap:4px}
+#parts button{font-size:.78rem;padding:3px 7px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:0 5px;border:1px solid currentColor;margin-right:4px}
+.tag.warn{color:var(--warn)} .tag.ok{color:var(--ok)}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr;height:auto} .viewer{height:60vh;min-height:380px} aside{overflow:visible} }
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<header>
+<div class="marca"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg=="><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
+<p class="averif" role="note"><b>A VERIFICAR (D-30)</b> · Resultados anteriores a las corridas RISA V19. Todo lo calculado acá queda a verificar hasta recalcularlo con V19 bajo las normas de trabajo 2.0.</p>
+  <h1>Mecanismos de traslación</h1>
+  <span class="sub">Una estación de rueda Ø300 en las cinco formas habituales de construirla · explosionada a lo largo del eje · cotas en mm</span>
+</header>
+<div class="cfg" id="cfg"></div>
+<div class="wrap">
+  <div class="viewer" id="viewer">
+    <canvas id="c" aria-label="Modelo 3D del mecanismo de traslación"></canvas>
+    <div class="labels" id="labels"></div>
+    <div class="toolbar">
+      <span class="slider"><label for="explode">Explosionar</label><input id="explode" type="range" min="0" max="1" step="0.01" value="0.45"></span>
+      <button id="t-beam" aria-pressed="true">Viga</button>
+      <button id="t-lbl" aria-pressed="true">Etiquetas</button>
+      <button id="v-reset">Vista inicial</button>
+    </div>
+    <div class="legend">arrastrar: girar · rueda: zoom · clic derecho: desplazar · clic en pieza: ficha</div>
+  </div>
+  <aside>
+    <div class="card" id="cinfo"></div>
+    <div class="card"><h2>Piezas</h2><div id="parts"></div></div>
+    <div class="card" id="pinfo"></div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const S = 0.001, V = (x,y,z)=>new THREE.Vector3(x*S,y*S,z*S);
+const canvas = document.getElementById('c'), viewer = document.getElementById('viewer');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.02, 50);
+const controls = new THREE.OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x556070, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.85); sun.position.set(2,4,3); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-3,1,-2); scene.add(fill);
+const grid = new THREE.GridHelper(4, 40); grid.position.y = -0.042; scene.add(grid);
+const edgeMat = new THREE.LineBasicMaterial({color:0x2a3036, transparent:true, opacity:0.5});
+function applyTheme(){ const c = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim() || '#e3e7ea';
+  scene.background = new THREE.Color(c); const dark = scene.background.getHSL({}).l < 0.4;
+  edgeMat.color.set(dark ? '#05070a' : '#2a3036'); grid.material.color.set(dark ? '#2a3238' : '#c4cbd1'); }
+const MAT = {
+  beam:[0xd9a400,0.15,0.6,0.28], wheel:[0xb8bcc1,0.65,0.32], axle:[0xd8dbde,0.75,0.25], brg:[0xc98a2e,0.6,0.35],
+  hous:[0x46525c,0.35,0.5], seal:[0x2a2d30,0,0.85], gear:[0x8f7a52,0.6,0.35], drive:[0x3f6f8e,0.3,0.5],
+  bolt:[0xcfc8a8,0.7,0.35], rail:[0x6e7277,0.6,0.4], key:[0xe9eef2,0.8,0.2], block:[0xc7cdd2,0.4,0.5], cast:[0x7c868e,0.3,0.6]
+};
+function mat(k){ const m = MAT[k]; return new THREE.MeshStandardMaterial({color:m[0], metalness:m[1], roughness:m[2], transparent:m[3]!==undefined, opacity:m[3]===undefined?1:m[3], depthWrite:m[3]===undefined}); }
+
+// ---------- piezas ----------
+let COMPS = [];
+const root = new THREE.Group(); scene.add(root);
+function comp(id, name, ex, info){ const g = new THREE.Group(); root.add(g); const c = {id, name, g, ex:V(...ex), info, meshes:[], anchor:null}; COMPS.push(c); return c; }
+function add(c, geo, mk, x,y,z, edges=true){ const m = new THREE.Mesh(geo, mat(mk)); m.position.copy(V(x,y,z)); m.userData.c = c;
+  if (edges) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), edgeMat)); c.g.add(m); c.meshes.push(m); return m; }
+const box = (c,w,h,d,x,y,z,mk,e=true)=> add(c, new THREE.BoxGeometry(w*S,h*S,d*S), mk, x,y,z, e);
+function cylZ(c, r, len, x,y,z, mk, seg=36, e=false){ const g = new THREE.CylinderGeometry(r*S,r*S,len*S,seg); g.rotateX(Math.PI/2); return add(c,g,mk,x,y,z,e); }
+function cylX(c, r, len, x,y,z, mk, seg=36, e=false){ const g = new THREE.CylinderGeometry(r*S,r*S,len*S,seg); g.rotateZ(Math.PI/2); return add(c,g,mk,x,y,z,e); }
+function ringZ(c, ro, ri, len, x,y,z, mk, seg=48){ const pts=[[ri,-len/2],[ro,-len/2],[ro,len/2],[ri,len/2],[ri,-len/2]].map(([r,h])=>new THREE.Vector2(r*S,h*S));
+  const g = new THREE.LatheGeometry(pts, seg); g.rotateX(Math.PI/2); return add(c,g,mk,x,y,z,false); }
+function lathZ(c, pts, x,y,z, mk){ const g = new THREE.LatheGeometry(pts.map(([r,h])=>new THREE.Vector2(r*S,h*S)), 64); g.rotateX(Math.PI/2); return add(c,g,mk,x,y,z,false); }
+function bolt(c, x,y,z, d, grip, axis='z', sgn=1){ const L = grip + d;
+  const sh = new THREE.CylinderGeometry(d/2*S,d/2*S,L*S,10), hd = new THREE.CylinderGeometry(0.9*d*S,0.9*d*S,0.65*d*S,6);
+  [[sh,0],[hd,(grip/2+0.33*d)*sgn]].forEach(([g,o])=>{ if (axis==='z') g.rotateX(Math.PI/2); if (axis==='x') g.rotateZ(Math.PI/2);
+    add(c, g, 'bolt', x+(axis==='x'?o:0), y+(axis==='y'?o:0), z+(axis==='z'?o:0), false); }); }
+function gear(c, rp, w, nT, x,y,z, mk){ cylZ(c, rp-4, w, x,y,z, mk, 64, true);
+  for (let i=0;i<nT;i++){ const a = i/nT*Math.PI*2; const m = box(c, 7, 9, w, x+Math.cos(a)*(rp+1), y+Math.sin(a)*(rp+1), z, mk, false); m.rotation.z = a; } }
+const wheelPts = [[48,-75],[170,-75],[175,-70],[175,-55],[160,-52],[150,-50],[150,50],[160,52],[175,55],[175,70],[170,75],[48,75],[48,-75]];
+const YC = 150; // centro de rueda
+
+// elementos fijos de contexto: riel
+const ctx = new THREE.Group(); scene.add(ctx);
+(function(){ const g = new THREE.BoxGeometry(2.6, 0.04, 0.08); const m = new THREE.Mesh(g, mat('rail')); m.position.set(0,-0.02,0);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat)); ctx.add(m); })();
+
+// viga (tramo, translúcida)
+function beam(c, opts={}){ const yb=75, yt=425, t=12.7, L=opts.L||900, x0=opts.x0||0;
+  box(c, L, t, 200, x0, yt-t/2, 0, 'beam'); [-1,1].forEach(s=> box(c, L, yt-yb-2*t, t, x0, (yb+yt)/2, s*(100-t/2), 'beam'));
+  const half = L/2; box(c, half-210, t, 200, x0-half+(half-210)/2, yb+t/2, 0, 'beam'); box(c, half-210, t, 200, x0+half-(half-210)/2, yb+t/2, 0, 'beam');
+  c.anchor = V(x0-L/2+80, yt+20, 100); }
+
+// ======================= CONFIGURACIONES =======================
+const CFG = {};
+// ---------- 0: comparación animada eje fijo / eje giratorio ----------
+function stressAxle(c, x, len, r, type){
+  const geo = new THREE.CylinderGeometry(r*S, r*S, len*S, 48, 60, false); geo.rotateX(Math.PI/2);
+  const n = geo.attributes.position.count; geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n*3), 3));
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors:true}));
+  m.position.copy(V(x, YC, 0)); m.userData.c = c; c.g.add(m); c.meshes.push(m);
+  // momento normalizado a lo largo del eje (esquema)
+  const Mn = type==='rot' ? (z=> Math.max(0, 1 - Math.abs(z)/122))
+                          : (z=> 0.65*(Math.abs(z)<=40 ? 1 : Math.max(0, (100-Math.abs(z))/60)));
+  return {mesh:m, Mn, r, type};
+}
+function paintAxle(a, th){
+  const pos = a.mesh.geometry.attributes.position, col = a.mesh.geometry.attributes.color, c = Math.cos(th), s = Math.sin(th);
+  for (let i=0;i<pos.count;i++){
+    const xl = pos.getX(i)/S, yl = pos.getY(i)/S, zl = pos.getZ(i)/S;
+    const rr = Math.hypot(xl, yl); if (rr < a.r*0.98){ col.setXYZ(i, .75,.77,.8); continue; }
+    const yw = xl*s + yl*c;                      // coordenada vertical en el mundo
+    const t = -a.Mn(zl) * yw / a.r;              // + tracción (abajo), − compresión (arriba)
+    const k = Math.min(1, Math.abs(t));
+    if (t >= 0) col.setXYZ(i, .86 + (.84-.86)*k, .87 + (.16-.87)*k, .89 + (.12-.89)*k);
+    else        col.setXYZ(i, .86 + (.13-.86)*k, .87 + (.36-.87)*k, .89 + (.86-.89)*k);
+  }
+  col.needsUpdate = true;
+}
+CFG.comparar = { key:'0', label:'Eje fijo vs eje giratorio (animado)', build(){
+  const XF = -620, XR = 620, rot = [];
+  const mkBeam = (x, id, nm)=>{ const B = comp(id, nm, [0,0,0], {t:'Tramo de viga cajón', s:'Almas a ±100 mm', h:`<p>Las dos almas de la viga son los apoyos del eje, en los dos casos. Lo que cambia es <b>qué</b> se apoya en ellas: el eje quieto (fijo) o los rodamientos (giratorio).</p>`});
+    beam(B, {L:700, x0:x}); B.anchor = V(x-280, 445, 100); return B; };
+  mkBeam(XF, 'vigaF', 'Viga (fijo)'); mkBeam(XR, 'vigaR', 'Viga (giratorio)');
+  // ===== A: EJE FIJO =====
+  const WF = comp('ruedaF','Rueda (gira)',[0,-240,0],{t:'Rueda que gira sobre un eje quieto', s:'Como la rueda delantera de una bicicleta', h:`<p>La rueda tiene <b>rodamientos dentro de su cubo</b> y gira alrededor del eje, que está quieto. Solo gira la rueda (resaltada en naranja con "Resaltar lo que gira").</p>`});
+  lathZ(WF, wheelPts.map(([r,h])=>[r===48?72:r, h]), XF,YC,0,'wheel');
+  const RF = comp('rodF','Rodamientos en el cubo',[0,-240,0],{t:'Rodamientos dentro de la rueda', s:'2 rodamientos en el cubo, a ±40 mm', h:`<p>El aro exterior gira con la rueda y el interior queda quieto, montado sobre el eje fijo. Están protegidos dentro de la viga.</p>`});
+  [-1,1].forEach(s=> ringZ(RF, 70, 41, 30, XF,YC, s*40, 'brg'));
+  const EF = comp('ejeF','Eje FIJO (no gira)',[0,0,420],{t:'Eje fijo', s:'Trabado en las almas con una chapa · color = tensión de flexión', h:`<p>Mirá los colores: <b>abajo siempre rojo (tracción), arriba siempre azul (compresión)</b>, y no cambian nunca. Cada punto del eje soporta siempre la misma tensión: es una carga casi estática y el acero la aguanta con mucho margen.</p><p>Con Ø80 alcanza SAE 1045: según FEM 4-1 usa un 32 % del admisible.</p>`});
+  const aF = stressAxle(EF, XF, 300, 40, 'fix');
+  const TF = comp('trabaF','Chapa de traba',[0,0,250],{t:'Chapa de traba', s:'Impide que el eje gire', h:`<p>Encastra en un plano mecanizado del eje y se abulona al alma. Es lo que hace que el eje sea "fijo".</p>`});
+  box(TF, 150, 60, 12, XF, YC+70, 146, 'hous'); box(EF, 70, 30, 20, XF, YC+40, 140, 'axle');
+  const MF = comp('fibraF','Fibra marcada (fijo)',[0,0,420],{t:'Fibra marcada del eje fijo', s:'Punto de la superficie, abajo, en el centro', h:`<p>Como el eje no gira, el punto marcado <b>siempre está abajo</b>: su tensión es constante. En el gráfico es la línea plana.</p>`});
+  const sF = add(MF, new THREE.SphereGeometry(9*S, 16, 12), 'gear', XF, YC-41, 0, false); sF.material.color.set(0x19c37d); sF.material.emissive.set(0x0a5a38);
+  // ===== B: EJE GIRATORIO =====
+  const WR = comp('ruedaR','Rueda (gira con el eje)',[0,-240,0],{t:'Rueda clavada al eje', s:'A presión (y sin chavetero en la zona de la rueda) · como un eje de tren', h:`<p>La rueda y el eje son <b>una sola pieza que gira</b>. Los rodamientos ya no están en la rueda: están afuera, en las almas de la viga.</p>`});
+  lathZ(WR, wheelPts, XR,YC,0,'wheel');
+  const ER = comp('ejeR','Eje GIRATORIO',[0,0,420],{t:'Eje giratorio', s:'Gira con la rueda · color = tensión de flexión', h:`<p>Mirá los colores: la zona roja (tracción) <b>siempre queda abajo</b>, pero el material gira. Entonces cada punto del eje pasa por rojo y por azul <b>en cada vuelta</b>: tracción, compresión, tracción…</p><p>A 21 rpm, 24 h por día durante 20 años, son unos <b>100 millones de ciclos</b>. Eso es fatiga: el eje se puede romper aunque la tensión esté lejos de la fluencia. FEM 2.131/2.132 lo verifica en el <b>borde del cubo</b>, donde la chaveta o el ajuste concentran tensiones. Con los rodamientos cerca del cubo verifica en cualquier acero; lejos \\((a \\approx 47\\ \\mathrm{mm})\\), con chaveta queda al límite. La solución es la rueda <b>a presión sin chavetero</b>, no un acero más caro.</p><p>El motorreductor se enchufa en el extremo: por eso, con accionamiento directo, el eje <b>tiene</b> que girar.</p>`});
+  const aR = stressAxle(ER, XR, 470, 40, 'rot');
+  const RR = comp('rodR','Rodamientos en las almas',[0,0,0],{t:'Rodamientos en cajas abulonadas a la viga', s:'22216 E o 21316 E · uno fijo, uno libre', h:`<p>El aro interior gira con el eje y el exterior queda quieto en la caja. Las cajas van por fuera de las almas, con retén, laberinto y grasera.</p>`});
+  [-1,1].forEach(s=>{ ringZ(RR, 70, 41, 33, XR,YC, s*122, 'brg'); box(RR, 190,190,30, XR,YC, s*121, 'hous'); });
+  const MR = comp('fibraR','Fibra marcada (giratorio)',[0,0,420],{t:'Fibra marcada del eje giratorio', s:'Gira con el eje', h:`<p>El punto marcado da la vuelta con el eje: pasa por abajo (tracción) y por arriba (compresión) en cada vuelta. En el gráfico es la onda que va de +\\(\\sigma\\) \\(a - \\sigma\\).</p>`});
+  const sR = add(MR, new THREE.SphereGeometry(9*S, 16, 12), 'gear', XR, YC-41, 0, false); sR.material.color.set(0x19c37d); sR.material.emissive.set(0x0a5a38);
+  const DR = comp('motorR','Motorreductor (entra al eje)',[0,0,560],{t:'Motorreductor de eje hueco', s:'Solo posible si el eje gira', h:`<p>El motorreductor mueve el eje, y el eje mueve la rueda. Con eje fijo no hay dónde enchufarlo: habría que poner una corona en la rueda.</p>`});
+  box(DR, 230, 230, 170, XR, YC, 345, 'drive'); cylX(DR, 90, 300, XR-260, YC+30, 345, 'drive', 32, true);
+  // ===== cargas =====
+  const L = comp('cargas','Cargas',[0,0,0],{t:'Cargas sobre el eje', s:'Naranja: carga de rueda desde el riel · rojo: reacciones en los apoyos', h:`<p>El riel empuja la rueda hacia arriba \\((P \\approx 88\\ \\mathrm{kN})\\), y los apoyos del eje la retienen. El eje queda como una viga apoyada en sus extremos con la carga al medio: se curva, con tracción abajo y compresión arriba.</p><ul><li>Fijo: el eje se apoya en las almas (a ±100) y recibe la carga en los rodamientos del cubo (a ±40). El brazo es corto y el momento es menor.</li><li>Giratorio: el eje se apoya en los rodamientos (a ±122) y recibe la carga en la rueda (al centro).</li></ul>`});
+  const arr = (x,y,z,dy,len,colr)=>{ const a = new THREE.ArrowHelper(new THREE.Vector3(0,dy,0), V(x,y,z), len*S, colr, 40*S, 26*S); L.g.add(a); };
+  [XF, XR].forEach(x=> arr(x, -300, 0, 1, 245, 0xf08a24));
+  [-100,100].forEach(z=> arr(XF, YC+230, z, -1, 150, 0xd0392b)); [-122,122].forEach(z=> arr(XR, YC+260, z, -1, 150, 0xd0392b));
+  // piezas que giran
+  rot.push({c:WF, x:XF}, {c:RF, x:XF, ring:true}, {c:WR, x:XR}, {c:ER, x:XR}, {c:MR, x:XR});
+  rot.forEach(o=> o.c.meshes.forEach(m=>{ m.userData.p0 = m.position.clone(); }));
+  // anclas
+  EF.anchor=V(XF+60,YC+50,170); ER.anchor=V(XR+60,YC+50,260); WF.anchor=V(XF-170,YC+190,0); WR.anchor=V(XR-170,YC+190,0);
+  RF.anchor=V(XF,YC+80,40); RR.anchor=V(XR-95,YC+110,-125); MF.anchor=V(XF,YC-60,0); MR.anchor=V(XR,YC-60,0); TF.anchor=V(XF+80,YC+110,146);
+  DR.anchor=V(XR+150,YC+130,345); L.anchor=V(0,-300,0);
+  return { view:[V(-150, 750, 2350), V(0, 170, 0)], ex:{ejeF:[0,0,0], fibraF:[0,0,0], ejeR:[0,0,0], fibraR:[0,0,0], ruedaF:[0,0,0], ruedaR:[0,0,0], rodF:[0,0,0], trabaF:[0,0,0], motorR:[0,0,0]},
+    anim:{ rot, axles:[aF, aR], marks:{F:sF, R:sR}, th:0 },
+    info:{
+    t:'Eje fijo (izquierda) contra eje giratorio (derecha)', s:'Animación · colores del eje: rojo = tracción, azul = compresión, blanco = sin tensión',
+    h:`<ol style="margin:.2em 0 .5em;padding-left:1.2em;line-height:1.45">
+      <li><b>Qué gira.</b> Activá "Resaltar lo que gira". A la izquierda gira solo la rueda; a la derecha giran la rueda y el eje juntos.</li>
+      <li><b>Dónde están los rodamientos.</b> A la izquierda, dentro del cubo de la rueda. A la derecha, en cajas por fuera de las almas.</li>
+      <li><b>Cómo trabaja el eje.</b> En los dos casos la tracción queda abajo. Pero a la derecha el material gira, así que cada punto pasa por rojo y por azul en cada vuelta.</li>
+      <li><b>La fibra verde lo muestra.</b> El gráfico sigue su tensión: plana en el fijo, onda de +\\(\\sigma\\) \\(a - \\sigma\\) en el giratorio.</li>
+      <li><b>Por qué importa.</b> La onda se repite unos 170 millones de veces en la vida útil: fatiga (grupo E8 de FEM). Por eso en el giratorio importa la entalla en el borde del cubo: rueda a presión sin chavetero.</li></ol>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:.4em 0"><button id="a-play" aria-pressed="true">Pausar</button><button id="a-hl" aria-pressed="false">Resaltar lo que gira</button><button id="a-fast" aria-pressed="false">Rápido</button><button id="a-xr" aria-pressed="true">Rueda transparente</button><button id="a-iso" aria-pressed="false">Aislar los ejes</button><button id="a-vf">Acercar fijo</button><button id="a-vr">Acercar giratorio</button></div>
+      <canvas id="sig" height="150" style="width:100%;display:block;border:1px solid var(--line);background:var(--soft)"></canvas>
+      <p class="spec" id="cyc"></p>`,
+    a:['Fijo: tensión constante, SAE 1045 alcanza','Fijo: rodamientos protegidos dentro de la viga','Giratorio: el motorreductor entra directo al eje'],
+    b:['Fijo: el motor no puede ir al eje (hace falta corona)','Giratorio: fatiga con 10⁸ ciclos, pide acero aleado','Giratorio: nada de chaveteros ni cantos vivos en el centro'],
+    v:'Fijo: eje a carga casi constante · Giratorio: eje a fatiga, grupo E8 (FEM 2.131/2.132 §4-1, borde del cubo)'}}; }};
+
+// ---------- 1: lo que describe la cotización ----------
+CFG.cotizado = { key:'1', label:'Cotizado: corona + piñón', build(){
+  const B = comp('viga','Viga cajón',[0,0,0],{t:'Viga cajón 350 × 200 × 12,7', s:'Chapa 1/2" · la rueda va entre las almas', h:`<p>Las almas son los apoyos del eje. Los agujeros de los dos lados se mecanizan juntos, en una sola atada, para que los ejes queden coaxiales.</p>`}); beam(B);
+  const W = comp('rueda','Rueda',[0,-260,0],{t:'Rueda Ø300 de doble pestaña', s:'Garganta 40 a 100 (cotizado) · material y dureza no informados', h:`<p>Montada a presión sobre el eje, con chaveta. Gira con el eje.</p><ul><li>Pedir material y dureza de banda (≥ 220 HB; mínimo de aceptación 150 HB).</li><li>Pestaña de 25 mm de espesor.</li></ul>`});
+  lathZ(W, wheelPts, 0,YC,0,'wheel');
+  const K = comp('chaveta','Chaveta',[0,-120,0],{t:'Chaveta rueda–eje', s:'DIN 6885 · ajuste a presión H7/s6 además de la chaveta', h:`<p>La chaveta transmite el par, y el ajuste a presión evita que la rueda "baile" sobre el eje. El chavetero en el centro del eje es justo donde la flexión es máxima: es lo que hace que un Ø80 de SAE 1045 giratorio no verifique a fatiga. Con anillo cónico de fijación o ajuste prensado sin chaveta se gana un 25 % de resistencia a fatiga.</p>`});
+  box(K, 22, 14, 140, 0, YC+40+5, 0, 'key');
+  const E = comp('eje','Eje giratorio Ø80',[0,0,520],{t:'Eje giratorio Ø80', s:'Material no informado · gira con la rueda', h:`<p>Flexión alternada en cada vuelta (unos 10⁸ ciclos en la vida útil). Según FEM 4-1, con chaveta y alojamientos por fuera de las almas queda al 97 % en SAE 1045 y no verifica en 4140 (106 %), que es más sensible a la entalla. Con la rueda a presión, 84 %.</p><p>El extremo exterior lleva la corona, así que también transmite par.</p>`});
+  cylZ(E, 40, 560, 0,YC,60,'axle');
+  const R = comp('rod','Rodamientos',[0,0,0],{t:'Rodamientos en las almas', s:'Tipo no informado ("alta capacidad")', h:`<p>Uno en cada alma. Exigir el <b>código</b>: un 6316 de bolas no soporta la carga estática \\((s_{0} = 0{,}8)\\). Un 22216 E o un 21316 E sí. El 21316 E tiene las mismas medidas que el 6316.</p><p>Uno fijo y uno libre axialmente.</p>`});
+  [-1,1].forEach(s=> ringZ(R, 70, 40, 33, 0,YC, s*122, 'brg'));
+  const H = comp('aloj','Cajas de rodamiento',[0,0,0],{t:'Cajas de rodamiento abulonadas', s:'4 × M16 por caja · con centrador', h:`<p>Las cajas son las que fijan el eje a la viga. Pedir <b>retén + laberinto + grasera</b>: con polvo de arena, sin sello el rodamiento dura meses.</p>`});
+  [-1,1].forEach(s=>{ box(H, 190,190,30, 0,YC, s*121, 'hous'); [[-70,-70],[70,-70],[-70,70],[70,70]].forEach(([dx,dy])=> bolt(H, dx, YC+dy, s*106, 16, 40,'z',s)); });
+  const T = comp('sello','Tapas y retenes',[0,0,0],{t:'Tapas con retén', s:'Retén doble labio + laberinto engrasado', h:`<p>Es lo más barato del conjunto y lo que más alarga la vida en ambiente con arena.</p>`});
+  [-1,1].forEach(s=> ringZ(T, 75, 41, 10, 0,YC, s*142, 'seal'));
+  const G = comp('corona','Corona (engranaje en la rueda)',[0,0,0],{t:'Corona dentada en el eje (engranaje abierto)', s:'Relación piñón–corona ≈ 1:6,8 para 20 m/min con motorreductor 1:10', h:`<p>Es la etapa final de la reducción: el motorreductor 1:10 mueve el piñón y el piñón mueve la corona. Puede ir en el costado de la rueda o, como acá, en el extremo del eje fuera de la viga.</p><ul><li>Engranaje abierto: verificar con FEM 2.131/2.132 §4-2.3 (método libre, p. ej. ISO 6336), porque trabaja a baja velocidad y con mucho par.</li><li><b>Cubierta</b> y engrase periódico. Con arena, un engranaje abierto sin tapa se gasta rápido.</li><li>Distancia entre centros fija: el motorreductor no puede "flotar" con la viga.</li></ul>`});
+  gear(G, 165, 40, 56, 0,YC, 255, 'gear');
+  const P = comp('pinon','Piñón',[0,0,0],{t:'Piñón', s:'Montado en el eje de salida del motorreductor', h:`<p>Más duro que la corona (templado), porque da 6,8 vueltas por cada vuelta de la corona y se gasta antes.</p>`});
+  gear(P, 26, 46, 10, 0, YC+165+26+8, 255, 'gear'); cylZ(P, 18, 140, 0, YC+199, 310, 'axle');
+  const M = comp('motor','Motorreductor 1:10 + motor 7,5 HP',[0,0,0],{t:'Motorreductor 1:10 con motor de 7,5 HP', s:'Sobre ménsula soldada a la viga · 1 variador (cotizado)', h:`<p>Los 7,5 HP sobran: hacen falta unos 1,5 kW por rueda. Con esa potencia se patina si no se <b>limita el par</b> en el variador (51 % con cuatro motores).</p><ul><li>Confirmar cuántas ruedas son motrices: hacen falta cuatro, o dos con rampa de 6 s o más.</li><li>Freno en cada motor.</li></ul>`});
+  box(M, 230, 220, 200, 0, YC+200, 470, 'drive'); cylX(M, 95, 330, 280, YC+200, 470, 'drive', 32, true); box(M, 300, 15, 240, 50, YC+80, 470, 'hous');
+  const C = comp('cubierta','Cubierta del engranaje',[0,0,0],{t:'Cubierta del engranaje abierto', s:'Chapa abulonada con visor de engrase', h:`<p>No viene en la cotización. Pedirla, o hacerla propia.</p>`});
+  const cg = new THREE.CylinderGeometry(0.205, 0.205, 0.06, 40, 1, true, 0, Math.PI*1.2); cg.rotateX(Math.PI/2);
+  const cm = add(C, cg, 'cast', 0, YC, 255, false); cm.material.transparent = true; cm.material.opacity = 0.35; cm.rotation.z = -0.2;
+  W.anchor=V(-170,YC+180,0); E.anchor=V(0,YC+45,330); R.anchor=V(0,YC+80,-135); H.anchor=V(-95,YC+100,-125); T.anchor=V(60,YC+80,-150); G.anchor=V(150,YC+170,255); P.anchor=V(-40,YC+230,255); M.anchor=V(300,YC+310,470); C.anchor=V(-150,YC+200,255); K.anchor=V(0,YC+60,-30);
+  return { view:[V(-1500, 1100, 1800), V(0, 250, 220)], ex:{rueda:[0,-260,0], chaveta:[0,-140,0], eje:[0,0,560], rod:[0,0,-0], aloj:[0,0,0], sello:[0,0,0], corona:[0,0,330], pinon:[0,0,440], motor:[0,0,560], cubierta:[0,0,250]},
+    expl(c, k){ if (['rod','aloj','sello'].includes(c.id)) return null; },
+    side:true, info:{
+    t:'Lo que describe la cotización (inferido)', s:'Eje giratorio · rodamientos en las almas · motorreductor 1:10 · corona y piñón abiertos',
+    h:`<p>La cotización dice "engranaje en la rueda + piñón" y "motorreductor 1:10". La disposición que corresponde es esta: el motorreductor mueve un piñón, y el piñón mueve una corona solidaria a la rueda (en su costado o en el extremo del eje). Es una construcción clásica de los fabricantes locales.</p>`,
+    a:['Construcción simple y barata, con piezas que se hacen en cualquier taller','El motorreductor es estándar (1:10)','Mucho par en la rueda con poca reducción en la caja'],
+    b:['Engranaje abierto: desgaste con arena, engrase y cubierta','Eje giratorio con chavetero: es el punto débil a fatiga','Hay que alinear la distancia entre centros del piñón y la corona'],
+    v:'Todo con FEM 2.131/2.132: rueda (§4-2.4) · eje a fatiga (§4-1) · rodamientos (§4-2.1, 132 000 h) · engranaje (§4-2.3) · adherencia y par del motor'}}; }};
+// ---------- 2: eje giratorio + motorreductor de eje hueco ----------
+CFG.ejehueco = { key:'2', label:'Eje giratorio + motorreductor de eje hueco · adoptada', build(){
+  const B = comp('viga','Viga cajón',[0,0,0],{t:'Viga cajón', s:'Almas con agujeros mandrinados en una atada', h:`<p>Igual que en la configuración 1.</p>`}); beam(B);
+  const W = comp('rueda','Rueda',[0,-260,0],{t:'Rueda a presión y con chaveta', s:'Así la monta la mayoría de los fabricantes de testeras (ej. CMAA)', h:`<p>Muchos fabricantes montan la motriz a presión y con chaveta, y la conducida solo a presión. Para este puente conviene <b>solo a presión</b> (o anillo cónico): la chaveta en el borde del cubo es la entalla que decide la fatiga del eje (FEM 4-1). Banda templada (400–450 HB en acero) o fundición nodular de unos 280 HB.</p>`});
+  lathZ(W, wheelPts, 0,YC,0,'wheel'); box(W, 22, 14, 140, 0, YC+45, 0, 'key');
+  const E = comp('eje','Eje giratorio',[0,0,520],{t:'Eje de acero aleado bonificado', s:'SAE 1045 o 4140 · rueda a presión · extremo con chaveta o estriado para el motorreductor', h:`<p>Gira con la rueda. El par entra por el extremo, fuera de la zona de flexión máxima. Radios de acuerdo de 5 mm o más en los cambios de diámetro.</p><p>La sección crítica es el borde del cubo (FEM 4-1): conviene la rueda a presión sin chavetero y el asiento un escalón más grueso (Ø90) que los muñones (Ø80).</p>`});
+  cylZ(E, 40, 470, 0,YC,25,'axle'); cylZ(E, 35, 90, 0,YC,300,'axle');
+  const D = comp('sep','Separadores',[0,0,0],{t:'Separadores', s:'Bujes entre el cubo y los rodamientos', h:`<p>Ubican la rueda en el centro y llevan el empuje axial de la rueda guía al rodamiento fijo.</p>`});
+  [-1,1].forEach(s=> ringZ(D, 55, 41, 22, 0,YC, s*87, 'axle'));
+  const R = comp('rod','Rodamientos oscilantes',[0,0,0],{t:'Rodamientos oscilantes de rodillos', s:'22216 E · 21316 E · uno fijo, uno libre', h:`<p>Oscilantes, porque el eje flexa y las dos almas nunca quedan perfectamente alineadas. Iguales a los dos lados de la rueda.</p>`});
+  [-1,1].forEach(s=> ringZ(R, 70, 40, 33, 0,YC, s*122, 'brg'));
+  const H = comp('aloj','Cartuchos de fundición',[0,0,0],{t:'Cartuchos bridados', s:'Fundición · centrador mecanizado · 4 × M16', h:`<p>Sellos de laberinto y una grasera por rodamiento.</p>`});
+  [-1,1].forEach(s=>{ box(H, 190,190,30, 0,YC, s*121, 'hous'); [[-70,-70],[70,-70],[-70,70],[70,70]].forEach(([dx,dy])=> bolt(H, dx, YC+dy, s*106, 16, 40,'z',s)); });
+  const T = comp('sello','Laberintos',[0,0,0],{t:'Sellos de laberinto', s:'Engrasados', h:`<p>Llenos de grasa, forman una barrera contra el polvo.</p>`});
+  [-1,1].forEach(s=> ringZ(T, 75, 41, 10, 0,YC, s*142, 'seal'));
+  const M = comp('motor','Motorreductor de eje hueco',[0,0,0],{t:'Motorreductor de eje hueco (shaft-mounted)', s:'Cónico-helicoidal · ≈ 1,5 kW · \\(i \\approx 68\\) · freno · eje hueco con chavetero o estriado', h:`<p>Se enchufa en el extremo del eje y no hay engranaje abierto. Toda la reducción va dentro de la caja, en baño de aceite.</p><ul><li>No hay que alinear nada: el reductor cuelga del eje.</li><li>Montar con pasta antiengrane o con anillo de contracción, para poder sacarlo.</li></ul>`});
+  box(M, 230, 230, 170, 0, YC, 330, 'drive'); cylX(M, 90, 320, 270, YC+30, 330, 'drive', 32, true);
+  const A = comp('brazo','Brazo de reacción',[0,0,0],{t:'Brazo de reacción', s:'Con buje de goma, abulonado a la viga', h:`<p>Toma el par de reacción de la caja. El buje elástico absorbe la excentricidad del eje: no hay que hacerlo rígido.</p>`});
+  box(A, 40, 230, 14, -150, YC+130, 250, 'hous'); box(A, 60, 60, 60, -150, YC+250, 180, 'seal');
+  W.anchor=V(-170,YC+180,0); E.anchor=V(0,YC+45,270); D.anchor=V(0,YC+60,-90); R.anchor=V(0,YC+80,-135); H.anchor=V(-95,YC+100,-125); T.anchor=V(60,YC+80,-150); M.anchor=V(200,YC+170,330); A.anchor=V(-150,YC+290,210);
+  return { view:[V(-1400, 950, 1700), V(0, 200, 150)], ex:{rueda:[0,-260,0], eje:[0,0,560], sep:[0,0,0], motor:[0,0,520], brazo:[0,0,520]}, info:{
+    t:'Eje giratorio con motorreductor de eje hueco (adoptada)', s:'La construcción más común en testeras industriales actuales · elegida para el puente: helicoidal, \\(i \\approx 68\\), par nominal ≥ 1010 N·m, sin engranajes abiertos',
+    h:`<p>Es la evolución de la configuración 1: se saca la corona y el piñón, y un motorreductor de eje hueco se enchufa directo en el extremo del eje. La rueda va a presión con chaveta, y hay rodamientos oscilantes en cartuchos a los dos lados.</p>`,
+    a:['Sin engranaje abierto: todo en baño de aceite','Sin alineación de motor: el reductor cuelga del eje','Fácil de cambiar el accionamiento'],
+    b:['El eje gira: necesita acero aleado y cuidado con el chavetero','El motorreductor de eje hueco es más caro que uno de patas','Hay que verificar el brazo de reacción y su anclaje'],
+    v:'Rueda · eje a fatiga (giratorio) · rodamientos · capacidad radial del eje hueco del reductor · adherencia'}}; }};
+// ---------- 3: eje fijo ----------
+CFG.ejefijo = { key:'3', label:'Eje fijo, rodamientos en el cubo', build(){
+  const B = comp('viga','Viga cajón',[0,0,0],{t:'Viga cajón', s:'El eje se traba en las almas', h:`<p>El eje no gira: se apoya en las almas y una chapa de traba lo bloquea.</p>`}); beam(B);
+  const W = comp('rueda','Rueda con cubo',[0,-300,0],{t:'Rueda con rodamientos en el cubo', s:'Agujero del cubo mecanizado para dos rodamientos', h:`<p>La rueda gira sobre el eje fijo. El cubo tiene que ser rígido y con buen ajuste del aro exterior (N7 o P7), porque la carga gira respecto del aro exterior.</p>`});
+  lathZ(W, wheelPts.map(([r,h])=>[r===48?72:r, h]), 0,YC,0,'wheel');
+  const R = comp('rod','Rodamientos en el cubo',[0,0,0],{t:'Dos rodamientos dentro de la rueda', s:'22216 E ×2 o cónicos en "O"', h:`<p>Van en el cubo, a los dos lados del plano de la rueda. Están protegidos dentro de la viga.</p>`});
+  [-1,1].forEach(s=> ringZ(R, 70, 40, 33, 0,YC, s*40, 'brg'));
+  const E = comp('eje','Eje fijo',[0,0,480],{t:'Eje fijo', s:'SAE 1045 alcanza · plano de traba en el extremo', h:`<p>La flexión no se invierte: el eje trabaja con carga casi constante, y por eso un Ø80 de SAE 1045 alcanza con holgura (32 % del admisible de FEM 4-1). Es la solución más robusta a fatiga.</p>`});
+  cylZ(E, 40, 300, 0,YC,0,'axle'); box(E, 70, 30, 20, 0, YC+40, 140, 'axle');
+  const T = comp('traba','Chapa de traba',[0,0,0],{t:'Chapa de traba del eje', s:'Abulonada al alma · encastra en el plano del eje', h:`<p>Impide que el eje gire y que se desplace axialmente. Es la pieza que hay que revisar si aparece desgaste en los agujeros de las almas.</p>`});
+  box(T, 150, 60, 12, 0, YC+70, 146, 'hous'); [-50,50].forEach(dx=> bolt(T, dx, YC+85, 140, 12, 25));
+  const SE = comp('sello','Tapas del cubo',[0,0,0],{t:'Tapas y retenes del cubo', s:'Atornilladas al cubo', h:`<p>Sellan el cubo. Hay que hacer el engrase con el eje perforado o con una grasera en la tapa.</p>`});
+  [-1,1].forEach(s=> ringZ(SE, 72, 41, 8, 0,YC, s*80, 'seal'));
+  const G = comp('corona','Corona en la rueda (si es motriz)',[0,0,0],{t:'Corona abulonada al costado de la rueda', s:'Solo en las ruedas motrices', h:`<p>Con eje fijo el par no puede entrar por el eje, así que hay que llevarlo a la rueda: corona en el costado y piñón, o motor con piñón dentro de la viga. Por eso esta configuración se usa sobre todo en ruedas <b>conducidas</b> (locas).</p>`});
+  gear(G, 125, 18, 44, 0,YC, -60, 'gear');
+  W.anchor=V(-170,YC+180,0); R.anchor=V(0,YC+75,40); E.anchor=V(0,YC+45,140); T.anchor=V(80,YC+105,146); SE.anchor=V(-60,YC+70,80); G.anchor=V(0,YC+135,-60);
+  return { view:[V(-1200, 850, 1300), V(0, 170, 50)], ex:{rueda:[0,-300,0], rod:[0,-300,0], sello:[0,-300,0], corona:[0,-300,0], eje:[0,0,480], traba:[0,0,260]}, info:{
+    t:'Eje fijo con rodamientos en el cubo', s:'Típica en ruedas conducidas, carros y bloques de rueda chicos',
+    h:`<p>El eje es un "perno" grueso trabado en las almas, y la rueda gira sobre dos rodamientos alojados en su cubo. Es la mejor solución a fatiga, pero complica llevar el par a la rueda.</p>`,
+    a:['Eje sin fatiga por flexión rotativa: SAE 1045 alcanza','Rodamientos protegidos dentro de la viga','Rueda y rodamientos se cambian como un conjunto'],
+    b:['Para hacerla motriz hace falta corona en la rueda','Engrase más incómodo (eje perforado o tapa)','El cubo tiene que ser más grande'],
+    v:'Rueda · eje estático y fatiga (flexión constante) · rodamientos · ajuste del cubo · corona si es motriz'}}; }};
+// ---------- 4: bloque de rueda ----------
+CFG.bloque = { key:'4', label:'Bloque de rueda (tipo DRS / DWS)', build(){
+  const B = comp('viga','Viga (extremo)',[0,0,0],{t:'Extremo de la viga con placa de unión', s:'El bloque se abulona a la viga: arriba, de costado o de testa', h:`<p>La viga ya no aloja la rueda: solo recibe el bloque. La viga puede ser un perfil o un tubo comercial, y la rueda es un componente de catálogo.</p>`});
+  box(B, 700, 12.7, 200, -420, 425-6, 0, 'beam'); [-1,1].forEach(s=> box(B, 700, 324, 12.7, -420, 250, s*93.6, 'beam')); box(B, 700, 12.7, 200, -420, 81, 0, 'beam'); box(B, 20, 360, 260, -60, 250, 0, 'beam');
+  B.anchor = V(-600, 445, 100);
+  const K = comp('caja','Caja del bloque',[0,0,0],{t:'Caja de fundición o soldada', s:'Lleva los rodamientos y las superficies de unión mecanizadas', h:`<p>Todo el conjunto (caja, rueda, rodamientos y sellos) viene armado y engrasado de fábrica. Las superficies de unión vienen mecanizadas, con agujeros para bulones y pasadores.</p><p>Es el criterio de Demag DRS y DWS. Los DRS usan rodamientos de bolas hasta el tamaño 200 y de rodillos cónicos desde el 250.</p>`});
+  [-1,1].forEach(s=> box(K, 420, 330, 22, 160, 165, s*106, 'block')); box(K, 420, 22, 234, 160, 340, 0, 'block'); box(K, 22, 330, 234, -40, 165, 0, 'block');
+  const W = comp('rueda','Rueda',[0,-260,0],{t:'Rueda de GGG70', s:'Fundición nodular · cubo estriado para el motor', h:`<p>La fundición nodular tiene grafito, que lubrica el contacto, y amortigua bien. Por eso la usan Demag y GH.</p>`});
+  lathZ(W, wheelPts, 160,YC,0,'wheel');
+  const R = comp('rod','Rodamientos',[0,0,0],{t:'Rodamientos en la caja', s:'Engrasados de por vida (sellados)', h:`<p>Van en la caja, a los dos lados de la rueda. Pedir al fabricante la capacidad para nuestro grupo (M8) y la vida a la carga media: 132 000 h según FEM 4-2.1 (clase T9).</p>`});
+  [-1,1].forEach(s=> ringZ(R, 70, 40, 30, 160,YC, s*106, 'brg'));
+  const P = comp('pern','Bulones y pasadores',[0,0,0],{t:'Unión del bloque a la viga', s:'Bulones pretensados + 2 pasadores de centrado', h:`<p>Los pasadores dan la posición exacta (escuadra y trocha), y los bulones aprietan. Así se cambia un bloque sin volver a escuadrar el puente.</p>`});
+  [[-90,-110],[-90,110],[90,-110],[90,110]].forEach(([dz,dy])=> bolt(P, -50, 250+dy*0.9, dz, 20, 40, 'x', -1));
+  const M = comp('motor','Motorreductor enchufable',[0,0,0],{t:'Motorreductor con eje estriado', s:'Se enchufa en el cubo estriado de la rueda · brazo de reacción a la caja', h:`<p>Es un sistema modular: el mismo bloque sirve como rueda motriz o conducida según se le enchufe o no el motor.</p>`});
+  box(M, 210, 210, 150, 160, YC+20, 220, 'drive'); cylX(M, 85, 300, 410, YC+40, 220, 'drive', 32, true); cylZ(M, 30, 60, 160, YC, 130, 'axle');
+  K.anchor=V(330,350,110); W.anchor=V(-10,YC+180,0); R.anchor=V(160,YC+80,-110); P.anchor=V(-60,400,110); M.anchor=V(420,YC+140,220);
+  return { view:[V(-1300, 950, 1600), V(0, 220, 50)], ex:{caja:[0,0,0], rueda:[0,-280,0], rod:[0,-280,0], pern:[-280,0,0], motor:[0,0,460]}, info:{
+    t:'Bloque de rueda de catálogo', s:'Demag DRS / DWS, GH, Stahl, ABUS · la rueda es un componente comprado',
+    h:`<p>La testera se hace con una viga simple y cuatro bloques de rueda de catálogo abulonados. El fabricante del bloque garantiza la rueda, los rodamientos y la carga admisible según grupo y velocidad.</p><p>Para este puente: el DWS 400 o 500 sirve en carga; el DRS no (como máximo 10 t con lo que hay disponible). Para el carro, el DRS 200 alcanza.</p>`,
+    a:['Rueda, rodamientos y carga admisible garantizados por el fabricante','La viga es simple: se puede fabricar en el país','Repuestos estándar · cambio rápido con pasadores'],
+    b:['Costo y plazo de importación','La capacidad de catálogo es optimista frente a nuestro criterio (×1,8): pedir el dato en M8','Hay que respetar sus superficies y pasadores de unión'],
+    v:'Elegir el bloque con la carga media en M8 y nuestro riel · verificar la viga y las uniones'}}; }};
+// ---------- 5: accionamiento central ----------
+CFG.central = { key:'5', label:'Accionamiento central (eje largo)', build(){
+  const B = comp('viga','Viga cajón',[0,0,0],{t:'Viga cajón', s:'Igual que en la configuración 2', h:`<p>La rueda y sus rodamientos son los de un eje giratorio.</p>`}); beam(B);
+  const W = comp('rueda','Rueda',[0,-260,0],{t:'Rueda motriz', s:'A presión y con chaveta', h:`<p>Igual que en la configuración 2.</p>`}); lathZ(W, wheelPts, 0,YC,0,'wheel'); box(W, 22, 14, 140, 0, YC+45, 0, 'key');
+  const E = comp('eje','Eje de rueda',[0,0,0],{t:'Eje giratorio con extremo para acople', s:'SAE 4140', h:`<p>Recibe el par por el acople, desde el eje de transmisión.</p>`}); cylZ(E, 40, 470, 0,YC,25,'axle');
+  const R = comp('rod','Rodamientos y cajas',[0,0,0],{t:'Rodamientos en cajas', s:'Oscilantes de rodillos', h:`<p>Iguales a los de la configuración 2.</p>`});
+  [-1,1].forEach(s=>{ ringZ(R, 70, 40, 33, 0,YC, s*122, 'brg'); box(R, 190,190,30, 0,YC, s*121, 'hous'); });
+  const A = comp('acople','Acople dentado',[0,0,300],{t:'Acople dentado (de engranajes)', s:'Admite desalineación angular y paralela', h:`<p>Absorbe la flexión del puente y la desalineación entre el eje de transmisión y el eje de la rueda.</p>`});
+  cylZ(A, 85, 90, 0,YC, 310, 'drive', 36, true);
+  const L = comp('linea','Eje de transmisión',[0,0,600],{t:'Eje de transmisión largo', s:'Atraviesa todo el puente · un solo motorreductor en el centro', h:`<p>Un motorreductor en el centro del puente mueve las ruedas de los dos testeros por medio de un eje largo. El sincronismo es mecánico: los dos lados giran igual.</p><p>Con 20,5 m de luz hacen falta soportes intermedios cada 2 a 3 m y verificar la velocidad crítica y la torsión. Hoy casi no se usa: se reemplaza por motores individuales con un variador común.</p>`});
+  cylZ(L, 35, 900, 0,YC, 800, 'axle'); box(L, 140, 100, 80, 0, YC-70, 900, 'hous'); bolt(L, -50, YC-110, 900, 16, 30, 'y'); bolt(L, 50, YC-110, 900, 16, 30, 'y');
+  W.anchor=V(-170,YC+180,0); E.anchor=V(0,YC+45,200); R.anchor=V(-95,YC+100,-125); A.anchor=V(0,YC+100,310); L.anchor=V(0,YC+60,1000);
+  return { view:[V(-1900, 1100, 2300), V(0, 200, 450)], ex:{rueda:[0,-260,0], acople:[0,0,300], linea:[0,0,600]}, info:{
+    t:'Accionamiento central con eje largo', s:'Disposición clásica (tipo A4 de CMAA) · hoy en desuso',
+    h:`<p>Un único motorreductor en el centro del puente mueve las dos ruedas motrices, una por testero, con un eje de transmisión largo y acoples dentados. Es lo que se encuentra en puentes viejos.</p>`,
+    a:['Sincronismo mecánico de los dos lados','Un solo motor y un solo freno'],
+    b:['Eje largo con soportes, acoples y alineación a lo largo de 20 m','Más peso y mantenimiento','Hoy un variador común con cuatro motores hace lo mismo'],
+    v:'Torsión y velocidad crítica del eje largo · acoples · rodamientos de los soportes'}}; }};
+
+// ======================= UI =======================
+const cfgBox = document.getElementById('cfg'), partsBox = document.getElementById('parts'), cinfo = document.getElementById('cinfo'), pinfo = document.getElementById('pinfo'), lblBox = document.getElementById('labels');
+let cur = null, meta = null, ex = 0.45, beamOn = true, showLbl = true;
+Object.entries(CFG).forEach(([k,c])=>{ const b = document.createElement('button'); b.innerHTML = `<span class="k">${c.key}</span>${c.label}`; b.dataset.k = k; b.onclick = ()=> load(k); cfgBox.appendChild(b); });
+function clear(){ COMPS.forEach(c=>{ root.remove(c.g); c.g.traverse(o=>{ if (o.geometry) o.geometry.dispose(); if (o.material && o.material.dispose && o.isMesh) o.material.dispose(); }); }); COMPS = []; partsBox.innerHTML = ''; lblBox.innerHTML = ''; }
+function load(k){
+  clear(); cur = k; meta = CFG[k].build();
+  cfgBox.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', b.dataset.k===k));
+  COMPS.forEach(c=>{ if (meta.ex && meta.ex[c.id]) c.ex = V(...meta.ex[c.id]); else if (!meta.ex || !(c.id in meta.ex)) c.ex = c.ex; });
+  COMPS.forEach(c=>{
+    const b = document.createElement('button'); b.textContent = c.name; b.setAttribute('aria-pressed','false'); b.onclick = ()=> sel(c, true); partsBox.appendChild(b); c.btn = b;
+    const l = document.createElement('div'); l.className = 'lbl'; l.textContent = c.name; l.onclick = ()=> sel(c, true); lblBox.appendChild(l); c.lbl = l;
+  });
+  const i = meta.info;
+  cinfo.innerHTML = `<h2>Configuración ${CFG[k].key}</h2><h3>${i.t}</h3><div class="spec">${i.s}</div>${i.h}
+    <div class="pc"><div class="a"><h4>A favor</h4><ul>${i.a.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="b"><h4>En contra</h4><ul>${i.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+    <p><b>Qué verificar:</b> ${i.v}</p>`;
+  pinfo.innerHTML = `<h2>Pieza</h2><p class="spec">Tocá una pieza en el modelo o en la lista.</p>`;
+  applyExplode(); applyBeam(); flyTo(...meta.view, true);
+  if (meta.anim) setupAnim();
+}
+let playing = true, hl = false, fast = false, hist = [], lastT = 0;
+function setupAnim(){
+  playing = true; hl = false; fast = false; hist = []; meta.anim.th = 0; meta.anim.cyc = 0;
+  const bp = document.getElementById('a-play'), bh = document.getElementById('a-hl'), bf = document.getElementById('a-fast');
+  bp.onclick = ()=>{ playing = !playing; bp.setAttribute('aria-pressed', playing); bp.textContent = playing ? 'Pausar' : 'Reproducir'; };
+  bh.onclick = ()=>{ hl = !hl; bh.setAttribute('aria-pressed', hl); paintHL(); };
+  bf.onclick = ()=>{ fast = !fast; bf.setAttribute('aria-pressed', fast); };
+  const bx = document.getElementById('a-xr'); let xr = true;
+  const setXr = ()=>{ COMPS.forEach(c=>{ if (['ruedaF','ruedaR','vigaF','vigaR','motorR'].includes(c.id)) c.meshes.forEach(m=>{ m.material.transparent = true; m.material.opacity = xr ? (c.id.startsWith('viga') ? 0.12 : 0.22) : (c.id.startsWith('viga') ? 0.28 : 1); m.material.depthWrite = !xr && !c.id.startsWith('viga'); m.material.needsUpdate = true; }); }); };
+  bx.onclick = ()=>{ xr = !xr; bx.setAttribute('aria-pressed', xr); setXr(); }; setXr();
+  const bi = document.getElementById('a-iso'); let iso = false;
+  const setIso = v=>{ iso = v; bi.setAttribute('aria-pressed', iso);
+    COMPS.forEach(c=>{ if (['vigaF','vigaR','trabaF','motorR'].includes(c.id)) c.g.visible = !iso;
+      if (c.id==='rodR') c.meshes.forEach(m=>{ m.material.transparent = true; m.material.opacity = iso ? (m.geometry.type==='BoxGeometry' ? 0 : 0.35) : 1; m.visible = !(iso && m.geometry.type==='BoxGeometry'); m.material.needsUpdate = true; });
+      if (c.id==='rodF') c.meshes.forEach(m=>{ m.material.transparent = true; m.material.opacity = iso ? 0.35 : 1; m.material.needsUpdate = true; });
+      if (c.id==='ruedaF' || c.id==='ruedaR') c.meshes.forEach(m=>{ m.material.opacity = iso ? 0.1 : (xr ? 0.22 : 1); }); });
+    if (!iso) applyBeam(); };
+  bi.onclick = ()=> setIso(!iso);
+  document.getElementById('a-vf').onclick = ()=>{ setIso(true); flyTo(V(-620-620, 175, 420), V(-620, 150, 0)); };
+  document.getElementById('a-vr').onclick = ()=>{ setIso(true); flyTo(V(620-700, 175, 480), V(620, 150, 0)); };
+  stepAnim(0);
+}
+function paintHL(){ if (!meta || !meta.anim) return; meta.anim.rot.forEach(o=> o.c.meshes.forEach(m=>{ if (m.material.emissive && !m.material.vertexColors && o.c.id.indexOf('fibra')<0) m.material.emissive.set(hl ? 0x7a3a00 : 0x000000); })); }
+function stepAnim(dt){
+  const A = meta.anim; if (playing) A.th += dt * (fast ? 4.5 : 1.2);
+  const th = A.th, c = Math.cos(th), s = Math.sin(th);
+  A.rot.forEach(o=> o.c.meshes.forEach(m=>{ const p0 = m.userData.p0, px = o.x*S, py = YC*S;
+    const dx = p0.x - px, dy = p0.y - py; m.position.set(px + dx*c - dy*s, py + dx*s + dy*c, p0.z); m.rotation.z = th; }));
+  paintAxle(A.axles[0], 0); paintAxle(A.axles[1], th);
+  // tensión de las fibras marcadas (MPa, esquema con σ máx = 80)
+  const sigF = 80*0.65, sigR = 80*Math.cos(th);
+  if (playing){ hist.push([sigF, sigR]); if (hist.length > 360) hist.shift(); }
+  drawSig(); const cy = document.getElementById('cyc');
+  if (cy) cy.textContent = `Vueltas en la animación: ${Math.floor(th/(2*Math.PI))} · ciclos de tensión: fijo 0, giratorio ${Math.floor(th/(2*Math.PI))} · en 20 años: fijo ≈ 10⁵ (arranques), giratorio ≈ 1,3 × 10⁸`;
+}
+function drawSig(){
+  const cv = document.getElementById('sig'); if (!cv) return; const w = cv.clientWidth, h = 150, dpr = Math.min(devicePixelRatio||1,2);
+  if (cv.width !== w*dpr){ cv.width = w*dpr; cv.height = h*dpr; } const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h);
+  const cs = getComputedStyle(document.documentElement), fg = cs.getPropertyValue('--muted').trim(), ln = cs.getPropertyValue('--line').trim();
+  const pl = 40, pr = 8, y0 = h/2, sy = (h/2 - 18)/90;
+  g.strokeStyle = ln; g.lineWidth = 1; [-80,0,80].forEach(v=>{ g.beginPath(); g.moveTo(pl, y0 - v*sy); g.lineTo(w-pr, y0 - v*sy); g.stroke(); });
+  g.fillStyle = fg; g.font = '10px "IBM Plex Mono", monospace'; g.textAlign = 'right';
+  [['+80',80],['0',0],['−80',-80]].forEach(([t,v])=> g.fillText(t, pl-4, y0 - v*sy + 3));
+  g.textAlign = 'left'; g.fillText('σ fibra [MPa] (esquema)', pl, 11);
+  const n = hist.length, dx = (w - pl - pr)/359;
+  [[0,'#19a36a','fijo: constante'],[1,'#e0662b','giratorio: alterna']].forEach(([k,col,lab],i)=>{
+    g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); hist.forEach((p,j)=>{ const x = pl + (360-n+j)*dx, y = y0 - p[k]*sy; j ? g.lineTo(x,y) : g.moveTo(x,y); }); g.stroke();
+    g.fillStyle = col; g.fillText(lab, pl + 6 + i*130, h-5); });
+}
+function sel(c, focus){
+  COMPS.forEach(o=>{ const on = o===c; o.btn.setAttribute('aria-pressed', on); o.lbl.classList.toggle('sel', on);
+    o.g.traverse(m=>{ if (m.isMesh && m.material.emissive) m.material.emissive.set(on ? 0x5a4300 : 0x000000); }); });
+  pinfo.innerHTML = `<h2>Pieza</h2><h3>${c.info.t}</h3><div class="spec">${c.info.s}</div>${c.info.h}`;
+  if (focus && c.anchor) flyTo(null, c.anchor.clone().add(c.g.position));
+}
+function applyExplode(){ COMPS.forEach(c=> c.g.position.copy(c.ex).multiplyScalar(ex)); }
+function applyBeam(){ COMPS.forEach(c=>{ if (c.id==='viga') c.g.visible = beamOn; }); }
+document.getElementById('explode').addEventListener('input', e=>{ ex = +e.target.value; applyExplode(); });
+const tb = document.getElementById('t-beam'); tb.onclick = ()=>{ beamOn = !beamOn; tb.setAttribute('aria-pressed', beamOn); applyBeam(); };
+const tl = document.getElementById('t-lbl'); tl.onclick = ()=>{ showLbl = !showLbl; tl.setAttribute('aria-pressed', showLbl); lblBox.hidden = !showLbl; };
+document.getElementById('v-reset').onclick = ()=> flyTo(...meta.view);
+// picking
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
+canvas.addEventListener('pointerdown', e=> down = [e.clientX, e.clientY]);
+canvas.addEventListener('pointerup', e=>{ if (!down || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > 5) return;
+  const r = canvas.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1, -(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(COMPS.filter(c=>c.g.visible).flatMap(c=>c.meshes), false); if (hits.length) sel(hits[0].object.userData.c, false); });
+// cámara
+let anim = null;
+function flyTo(pos, tgt, instant){ const p0 = camera.position.clone(), t0 = controls.target.clone();
+  const p1 = pos || camera.position.clone().sub(controls.target).add(tgt);
+  if (instant && !p0.lengthSq()){ camera.position.copy(p1); controls.target.copy(tgt); return; }
+  const dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 600, st = performance.now();
+  anim = now=>{ const k = Math.min(1,(now-st)/dur), e = k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; camera.position.lerpVectors(p0,p1,e); controls.target.lerpVectors(t0,tgt,e); if (k>=1) anim=null; }; }
+function resize(){ const w = viewer.clientWidth, h = viewer.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(viewer); resize();
+const tmp = new THREE.Vector3();
+function labels(){ if (!showLbl) return; const w = viewer.clientWidth, h = viewer.clientHeight;
+  COMPS.forEach(c=>{ if (!c.anchor || !c.g.visible){ c.lbl.hidden = true; return; } tmp.copy(c.anchor).add(c.g.position).project(camera);
+    const v = tmp.z<1 && Math.abs(tmp.x)<1.05 && Math.abs(tmp.y)<1.05; c.lbl.hidden = !v; if (v){ c.lbl.style.left = ((tmp.x+1)/2*w)+'px'; c.lbl.style.top = ((1-tmp.y)/2*h)+'px'; } }); }
+function loop(now){ requestAnimationFrame(loop); const dt = Math.min(0.05, (now - (lastT||now))/1000); lastT = now; if (anim) anim(now); if (meta && meta.anim) stepAnim(dt); controls.update(); renderer.render(scene, camera); labels(); }
+applyTheme(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+load('comparar'); requestAnimationFrame(loop);
+})();
+</script>
+
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>
