@@ -10,9 +10,11 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 
 | Sistema | Memoria | Última | Cargas | Dónde está | Resultado que gobierna |
 |---|---|---|---|---|---|
-| Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
-| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Riel HEB 0,93 en clase C con K3 |
-| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
+| Puente | Puente ISO 5049-1 | Rev. 2 (9 dic) | V19 | `puente-iso5049/rev-2/` | Resistencia en las estaciones de RISA (D-46): máximo 0,69 en el riel HEB (Shigley n = 2,18 ≥ 1,5); factores explícitos (ν una vez). Sin emitir. |
+| Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Reemplazada por la Rev. 2 |
+| Puente | Fatiga de barras | Rev. 9 (9 dic) | V19 | `fatiga-barras/rev-9/` | Estaciones de RISA (D-46, D-48): todo verifica, riel HEB 0,93 (344, K3), igual que la Rev. 8. Sin emitir: extremos de R-ALA y R-AL sin estación de RISA, rozamiento caso II pendiente. |
+| Puente | Fatiga de barras | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Reemplazada por la Rev. 9 (no veía el pico bajo la rueda) |
+| Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: reemplazada por la Rev. 9 (causa de la diferencia sin determinar: falta el archivo) |
 | Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |
 | Unión central | Junta del larguero inferior | Rev. 5 (8 dic) | V19 | `uniones-v19/` (tex, figuras y PDF; sin scripts) | Chapa 80 %, deslizamiento 42 % |
 | Unión central | Llaves de las columnas (dos memorias) | Rev. 1 (8 dic) | V19 | `uniones-v19/` | ≤ 15 % y ≤ 11 % |
