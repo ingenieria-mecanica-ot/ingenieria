@@ -17,7 +17,8 @@ H = Path(__file__).parent
 C = {c['id']: c for c in json.load(open(H / 'checks_v5_roz.json', encoding='utf-8'))['checks']}
 G = {c['id']: c for c in json.load(open(H / 'grapa.json', encoding='utf-8'))['checks']}
 
-Fy, Fu, E, FEXX = 235.0, 340.0, 200000.0, 480.0     # F-24: R_m mín. 340 (D-78, IRAM-IAS U 500-503 t.1); E de AISC E3; E70 (S-U09)
+Fy, Fu, E, FEXX = 235.0, 360.0, 200000.0, 480.0     # chapas F-24, IRAM-IAS U 500-42 t.1 (D-94); E de AISC E3; E70 (D-94)
+Fy_t, Fu_t, TD = 205.0, 310.0, 0.93                              # tubos sin costura U 500-218 grado I, t.2; espesor de diseño 0,93·t (B4.2, D-94)
 PHI_W, PHI_B, PHI_V, PHI_C, PHI_T = 0.75, 0.90, 1.00, 0.90, 0.90
 CAP_W = PHI_W * 0.60 * FEXX          # J2.4 + t.J2.5, k_ds = 1 (J2-5 no se usa: lado seguro) = 216 MPa
 CAP_W_CIRSOC = 0.60 * 0.60 * FEXX    # el Uc de calc.py: φ = 0,60 (CIRSOC 301 t.J.2.5) = 172,8 MPa
@@ -38,8 +39,9 @@ def num(pat, s):
 
 # ---------------------------------------------------------------- postes: code check de RISA (AISC cap. H)
 for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2')):
-    put(s_, C[k_]['U'], '—', '—', f'Code check de RISA-3D V19 (AISC 360, H1-1) del poste: {f(C[k_]["U"], 3)}',
-        'AISC 360 cap. H (code check RISA-3D)', 'Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22).')
+    put(s_, C[k_]['U'] * Fy / Fy_t, '—', '—', f'Code check de RISA-3D V19 (AISC 360, H1-1) del poste: {f(C[k_]["U"], 3)} con F_y = 235 (Modelo estructural); '
+        f'por el F_y = 205 del tubo (D-94) se escala por 235/205: {f(C[k_]["U"]*Fy/Fy_t, 3)} (cota: lineal en F_y)',
+        'AISC 360 cap. H (code check RISA-3D)', 'Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).')
 
 # ---------------------------------------------------------------- filetes: J2.4, φ = 0,75, 0,60·F_EXX, k_ds = 1
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
@@ -53,9 +55,9 @@ for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
 for id_ in ('S4', 'S4b'):
     tau = C[id_]['Uc'] * CAP_W_CIRSOC
     sc = num(r'σ = F/\(50·6,35\) = ([\d.]+)', C[id_]['eq'])
-    dw, dp = tau / CAP_W, sc / (0.90 * Fy)
-    put(id_, max(dw, dp), f'{f(max(tau, sc))}~MPa', f'{f(CAP_W if dw >= dp else 0.9*Fy)}~MPa',
-        f'Filete: f_w = {f(tau)} ≤ {f(CAP_W)} MPa (DCR {f(dw, 3)}); chapa 50×6,35: σ = {f(sc)} ≤ φF_y = 0,90·235 = {f(0.9*Fy)} MPa (J4-1/J4-6, DCR {f(dp, 3)})',
+    dw, dp = tau / CAP_W, sc / TD / (0.90 * Fy_t)
+    put(id_, max(dw, dp), f'{f(max(tau, sc))}~MPa', f'{f(CAP_W if dw >= dp else 0.9*Fy_t)}~MPa',
+        f'Filete: f_w = {f(tau)} ≤ {f(CAP_W)} MPa (DCR {f(dw, 3)}); chapa 50×6,35 del tubo: σ/0,93 = {f(sc/TD)} ≤ φF_y = 0,90·205 = {f(0.9*Fy_t)} MPa (J4-1/J4-6, DCR {f(dp, 3)})',
         'AISC 360-22 J2.4 (J2-4); J4.1 (J4-1), J4.4 (J4-6)')
 
 # ---------------------------------------------------------------- torsión del TS 80×80×6,35: H3.1
@@ -63,32 +65,32 @@ tau5 = num(r'= ([\d.]+) MPa', C['S5']['eq']); t_, B_ = 6.35, 80.0
 T5 = tau5 * 2 * (B_ - t_)**2 * t_                              # N·mm, el mismo T de la ISO
 td = 0.93 * t_                                                 # B4.2: espesor de diseño de tubos con costura
 Cd = 2 * (B_ - td)**2 * td - 4.5 * (4 - m.pi) * td**3          # constante torsional (H3-1)
-assert (B_ - 3*td) / td <= 2.45 * m.sqrt(E / Fy)               # H3.1(b)(1): F_cr = 0,6 F_y
-phiT = PHI_T * 0.6 * Fy * Cd
+assert (B_ - 3*td) / td <= 2.45 * m.sqrt(E / Fy_t)             # H3.1(b)(1): F_cr = 0,6 F_y
+phiT = PHI_T * 0.6 * Fy_t * Cd
 put('S5', T5 / phiT, f'{f(T5/1e6, 2)}~kN·m', f'{f(phiT/1e6, 2)}~kN·m',
     f'T = {f(T5/1e6, 2)} kN·m ×ν (RISA); t_d = 0,93·6,35 = {f(td, 2)}; C = 2(B − t)²t − 4,5(4 − π)t³ = {f(Cd/1e3, 1)}·10³ mm³; '
-    f'φT_n = 0,90·0,6·F_y·C = {f(phiT/1e6, 2)} kN·m', 'AISC 360-22 H3.1 (H3-1), B4.2')
+    f'φT_n = 0,90·0,6·205·C = {f(phiT/1e6, 2)} kN·m', 'AISC 360-22 H3.1 (H3-1), B4.2')
 
 # ---------------------------------------------------------------- pandeo de la cartela G10: E3
 sig8 = num(r'σ = F_c/\(t·46\) = ([\d.]+)', C['S8']['eq']); b8 = num(r'b = ([\d.]+)', C['S8']['eq'])
-r8 = 6.35 / m.sqrt(12); Lc = 1.0 * b8; Fe = m.pi**2 * E / (Lc / r8)**2
-Fn = (0.658**(Fy / Fe)) * Fy if Lc / r8 <= 4.71 * m.sqrt(E / Fy) else 0.877 * Fe
+sig8 /= TD; r8 = TD * 6.35 / m.sqrt(12); Lc = 1.0 * b8; Fe = m.pi**2 * E / (Lc / r8)**2
+Fn = (0.658**(Fy_t / Fe)) * Fy_t if Lc / r8 <= 4.71 * m.sqrt(E / Fy_t) else 0.877 * Fe
 put('S8', sig8 / (PHI_C * Fn), f'{f(sig8)}~MPa', f'{f(PHI_C*Fn)}~MPa',
     f'L_c = K·b = 1,0·{f(b8)} mm; r = t/√12 = {f(r8, 2)}; L_c/r = {f(Lc/r8)} > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = {f(Fe, 0)} MPa; '
     f'F_n = 0,658 elevado a (F_y/F_e), por F_y = {f(Fn)} MPa; σ = {f(sig8)} ≤ φF_n = {f(PHI_C*Fn)} MPa',
     'AISC 360-22 J4.4 (b), E3 (E3-2, E3-4)', 'K = 1,0 (I-R6g: los dos extremos soldados restringen más; con K = 1,2 el DCR da 0,25).')
 
 # ---------------------------------------------------------------- caras del TS: J10.10 (rectangulares: AISC 360-22 cap. K no trae tabla)
-Fc6 = num(r'F_c = ([\d.]+) kN', C['S6']['eq']); Rn6 = num(r'R_n = ([\d.]+) kN', C['S6']['eq'])
+Fc6 = num(r'F_c = ([\d.]+) kN', C['S6']['eq']); Rn6 = num(r'R_n = ([\d.]+) kN', C['S6']['eq']) * TD**2   # t² con el espesor de diseño
 td6 = 0.93 * 6.35
-phiRp6 = min(1.00 * 0.60 * Fy, 0.75 * 0.60 * Fu) * 2 * 55 * td6 / 1e3   # J4.2: menor de fluencia (J4-3) y rotura (J4-4), dos lados de la cartela
+phiRp6 = min(1.00 * 0.60 * Fy_t, 0.75 * 0.60 * Fu_t) * 2 * 55 * td6 / 1e3   # J4.2: menor de fluencia (J4-3) y rotura (J4-4), dos lados de la cartela
 d6 = max(Fc6 / (PHI_B * Rn6), Fc6 / phiRp6)
 put('S6', d6, f'{f(Fc6)}~kN', f'{f(min(PHI_B*Rn6, phiRp6))}~kN',
-    f'Flexión de la cara (líneas de fluencia, J4.5): R_n = {f(Rn6)} kN (modelo de CIRSOC 302 §8.2 b); φR_n = 0,90·{f(Rn6)} = {f(PHI_B*Rn6)} kN. '
-    f'Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(141,0; 153,0)·2·55·{f(td6, 2)} = {f(phiRp6)} kN. F_c = {f(Fc6)} kN ×ν',
+    f'Flexión de la cara (líneas de fluencia, J4.5): R_n = {f(Rn6)} kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·{f(Rn6)} = {f(PHI_B*Rn6)} kN. '
+    f'Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín({f(0.6*Fy_t)}; {f(0.45*Fu_t)})·2·55·{f(td6, 2)} = {f(phiRp6)} kN. F_c = {f(Fc6)} kN ×ν',
     'AISC 360-22 K2.3, J10.10, J4.5, J4.2 (J4-3, J4-4)', 'K2.3 (tubo rectangular) remite al cap. J; J10.10 pide J4.2 y J4.5, y su nota de usuario sugiere líneas de fluencia: '
-    'se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (I-R6e, a confirmar por Fede).')
-Cs7 = num(r'C = ([\d.]+) kN', C['S7']['eq']); Ry7 = num(r'fluencia ([\d.]+)', C['S7']['eq'])
+    'se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (Interpretación I-R6e).')
+Cs7 = num(r'C = ([\d.]+) kN', C['S7']['eq']); Ry7 = num(r'fluencia ([\d.]+)', C['S7']['eq']) * TD   # lineal en t con el espesor de diseño
 put('S7', Cs7 / (1.00 * Ry7), f'{f(Cs7)}~kN', f'{f(Ry7)}~kN',
     f'Paredes laterales bajo el frente comprimido: C = {f(Cs7)} kN ×ν ≤ φR_n = 1,00·{f(Ry7)} kN (fluencia local de pared, J10.2 con φ = 1,00); el pandeo da {f(num(r"pandeo ([\d.]+)", C["S7"]["eq"]))} kN',
     'AISC 360-22 J10.2', 'R_n de CIRSOC 302 §8.1 (b)(2) (misma expresión de fluencia local de alma) con φ de AISC J10.2 (I-R6e).')
@@ -111,7 +113,7 @@ for id_ in ('S9dA', 'S9dbC', 'S9gA', 'S9gbC'):
     put(id_, s / (PHI_B * Fy), f'{f(s)}~MPa', f'{f(PHI_B*Fy)}~MPa',
         f'σ = {f(s)} MPa ×ν ≤ φ_b·F_y = 0,90·235 = {f(PHI_B*Fy)} MPa (momento de fluencia, sin el 1,5 de F11)',
         'AISC 360-22 F1, J4.5', 'Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y '
-        'sobre la tensión equivalente (I-R6c, a confirmar por Fede).')
+        'sobre la tensión equivalente (Interpretación I-R6c).')
 
 # ---------------------------------------------------------------- bulones del fijo (2 M20, deslizamiento crítico)
 R15 = num(r'= ([\d.]+) kN; N =', C['S15']['eq']); N15 = num(r'N = .*?= ([\d.]+) kN; ν', C['S15']['eq'])
@@ -185,7 +187,7 @@ put('G14', V3 / phiRb3, f'{f(V3, 2)}~kN', f'{f(phiRb3)}~kN',
 dw_ = 37.0                                          # arandela ISO 7416 M20, diámetro exterior
 phiRp = min(1.00 * 0.60 * Fy, 0.75 * 0.60 * Fu) * m.pi * dw_ * TAS / 1e3
 put('G15', N2 / phiRp, f'{f(N2, 2)}~kN', f'{f(phiRp)}~kN',
-    f'Punzonado del asiento {PULG[TAS]} (la chapa más delgada) bajo la arandela Ø{f(dw_, 0)}: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·{f(TAS, 2)} = {f(phiRp)} kN', 'AISC 360-22 J4.2 (J4-3, J4-4)')
+    f'Punzonado del asiento {PULG[TAS]} (la chapa más delgada) bajo la arandela Ø{f(dw_, 0)}: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín({f(0.6*Fy)}; {f(0.45*Fu)})·π·37·{f(TAS, 2)} = {f(phiRp)} kN', 'AISC 360-22 J4.2 (J4-3, J4-4)')
 
 # ---------------------------------------------------------------- pasos de capacidad (formato C, ESTANDAR-MEMORIA.md §2)
 from pasos_tex import L, paso, B as BX, MPa, kN, mm, mm2
@@ -201,28 +203,28 @@ for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
 for id_ in ('S4', 'S4b'):
     tau = C[id_]['Uc']*CAP_W_CIRSOC; sc = num(r'σ = F/\(50·6,35\) = ([\d.]+)', C[id_]['eq'])
     A[id_]['pasos'] = [PW(), paso('Resistencia de diseño de la chapa de la cubrejunta', 'Fluencia de la sección bruta; $\phi$ = 0,90.',
-                                  r'\phi F_y &= 0{,}90\cdot235 = %s' % BX(0.9*Fy), ref='AISC 360-22 J4.1 (J4-1), J4.4 (J4-6)'),
+                                  r'\phi F_y &= 0{,}90\cdot205 = %s\quad(\text{tubo; se compara }\sigma/0{,}93)' % BX(0.9*Fy_t), ref='AISC 360-22 J4.1 (J4-1), J4.4 (J4-6), B4.2'),
                        paso('Relación demanda/capacidad', 'Se toma la mayor de las dos.',
-                            r'DCR &= \max\Big(\frac{%s}{%s};\ \frac{%s}{%s}\Big) = %s' % (L(tau), L(CAP_W), L(sc), L(0.9*Fy), BX(A[id_]['dcr'], 2, '')), ref='AISC 360-22 B3.1')]
-A['S5']['pasos'] = [paso('Espesor de diseño y constante torsional', 'Tubo con costura: espesor de diseño 0,93$\,t$. Constante torsional del tubo rectangular.',
+                            r'DCR &= \max\Big(\frac{%s}{%s};\ \frac{%s}{%s}\Big) = %s' % (L(tau), L(CAP_W), L(sc/TD), L(0.9*Fy_t), BX(A[id_]['dcr'], 2, '')), ref='AISC 360-22 B3.1')]
+A['S5']['pasos'] = [paso('Espesor de diseño y constante torsional', 'Espesor de diseño del tubo 0,93$\,t$ (Decisión interna D-94). Constante torsional del tubo rectangular.',
                          r't_d &= 0{,}93\cdot6{,}35 = %s%s' % (L(td, 2), mm),
                          r'C &= 2\,(B-t_d)^2\,t_d-4{,}5\,(4-\pi)\,t_d^3 = %s' % BX(Cd, 0, r'\,\mathrm{mm^3}'), ref='AISC 360-22 B4.2, H3.1'),
                     paso('Resistencia de diseño a torsión', 'Pared compacta: tensión crítica 0,6$\,F_y$; $\phi_T$ = 0,90.',
-                         r'\phi T_n &= \phi_T\,0{,}6\,F_y\,C = 0{,}90\cdot0{,}6\cdot235\cdot%s = %s' % (L(Cd, 0), BX(phiT/1e6, 2, r'\,\mathrm{kN\,m}')), ref='AISC 360-22 H3.1 (H3-1)'),
+                         r'\phi T_n &= \phi_T\,0{,}6\,F_y\,C = 0{,}90\cdot0{,}6\cdot205\cdot%s = %s' % (L(Cd, 0), BX(phiT/1e6, 2, r'\,\mathrm{kN\,m}')), ref='AISC 360-22 H3.1 (H3-1)'),
                     dcr('S5', T5/1e6, phiT/1e6, d=2)]
-A['S8']['pasos'] = [paso('Esbeltez de la cartela', 'Radio de giro de la chapa $r = t/\sqrt{12}$; largo de pandeo $L_c = K\,b$ con $K$ = 1,0 (Interpretación I-R6g).',
-                         r'\frac{L_c}{r} &= \frac{1{,}0\cdot%s}{6{,}35/\sqrt{12}} = %s' % (L(b8), BX(Lc/r8, 1, '')), ref='AISC 360-22 J4.4 (b), E3'),
+A['S8']['pasos'] = [paso('Esbeltez de la cartela', 'Chapa cortada del tubo: espesor de diseño $t_d$ = 0,93·6,35 (D-94), $F_y$ = 205 MPa; radio de giro $r = t_d/\sqrt{12}$; largo de pandeo $L_c = K\,b$ con $K$ = 1,0 (Interpretación I-R6g).',
+                         r'\frac{L_c}{r} &= \frac{1{,}0\cdot%s}{5{,}91/\sqrt{12}} = %s' % (L(b8), BX(Lc/r8, 1, '')), ref='AISC 360-22 J4.4 (b), E3'),
                     paso('Tensión crítica de pandeo', 'Pandeo elástico de Euler y curva de pandeo inelástico (esbeltez menor que 4,71$\sqrt{E/F_y}$).',
                          r'F_e &= \frac{\pi^2E}{(L_c/r)^2} = %s%s,\qquad F_n = 0{,}658^{F_y/F_e}\,F_y = %s' % (L(Fe, 0), MPa, BX(Fn)), ref='AISC 360-22 E3 (E3-2, E3-4)'),
                     paso('Resistencia de diseño', '$\phi_c$ = 0,90.', r'\phi F_n &= 0{,}90\cdot%s = %s' % (L(Fn), BX(PHI_C*Fn)), ref='AISC 360-22 E1'),
                     dcr('S8', sig8, PHI_C*Fn)]
-A['S6']['pasos'] = [paso('Flexión de la cara (líneas de fluencia)', 'Resistencia nominal del paso anterior con el $\phi_b$ de AISC (Interpretación I-R6e).',
+A['S6']['pasos'] = [paso('Flexión de la cara (líneas de fluencia)', 'Resistencia nominal del paso anterior con $t_d$ = 0,93·t (factor 0,93² = 0,865, D-94) y el $\phi_b$ de AISC (Interpretación I-R6e).',
                          r'\phi R_n &= 0{,}90\cdot%s = %s' % (L(Rn6), BX(PHI_B*Rn6, 1, kN)), ref='AISC 360-22 J10.10, J4.5'),
                     paso('Punzonado de la cara', 'Corte en los dos lados de la cartela (55 cada uno), con el espesor de diseño; el menor entre fluencia y rotura por corte.',
-                         r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\cdot2\cdot55\cdot t_d = \min(141{,}0;\ 153{,}0)\cdot110\cdot%s = %s' % (L(td6, 2), BX(phiRp6, 1, kN)),
+                         r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\cdot2\cdot55\cdot t_d = \min(%s;\ %s)\cdot110\cdot%s = %s' % (L(0.6*Fy_t), L(0.45*Fu_t), L(td6, 2), BX(phiRp6, 1, kN)),
                          ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
                     dcr('S6', Fc6, min(PHI_B*Rn6, phiRp6), d=1)]
-A['S7']['pasos'] = [paso('Resistencia de diseño', 'Fluencia local de las paredes (paso anterior) con $\phi$ = 1,00 (Interpretación I-R6e).',
+A['S7']['pasos'] = [paso('Resistencia de diseño', 'Fluencia local de las paredes (paso anterior) con $t_d$ = 0,93·t (D-94) y $\phi$ = 1,00 (Interpretación I-R6e).',
                          r'\phi R_n &= 1{,}00\cdot%s = %s' % (L(Ry7), BX(Ry7, 1, kN)), ref='AISC 360-22 J10.2'), dcr('S7', Cs7, Ry7)]
 for id_ in ('S9eA', 'S9fA', 'S11A', 'S9ebC', 'S9fbC', 'S11bC'):
     A[id_]['pasos'] = [PF11(), dcr(id_, C[id_]['Uc']*PHI_B*1.5*Fy, PHI_B*1.5*Fy)]
@@ -273,13 +275,16 @@ A['G6']['pasos'] = [paso('Distancia mínima al borde', 'Agujero estándar M20 co
 A['G13']['pasos'] = [paso('Corte del bulón si desliza', 'Respaldo del deslizamiento: el bulón toma toda la fuerza $V$.', r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv3, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
                      dcr('G13', V3, phiRv3, d=2)]
 A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada: el asiento de %s; distancia libre al borde $l_c$ = %s − 11 = %s.' % (L(TAS, 2), L(E6, 0), L(lc3, 0)),
-                          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot%s\cdot340;\ 1{,}2\cdot%s\cdot%s\cdot340) = %s' % (L(TAS, 2), L(lc3, 0), L(TAS, 2), BX(phiRb3, 1, kN)), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
+                          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot%s\cdot360;\ 1{,}2\cdot%s\cdot%s\cdot360) = %s' % (L(TAS, 2), L(lc3, 0), L(TAS, 2), BX(phiRb3, 1, kN)), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
                      dcr('G14', V3, phiRb3, d=2)]
 A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de %s; el menor entre fluencia y rotura por corte.' % L(TAS, 2),
-                          r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(141{,}0;\ 153{,}0)\cdot\pi\cdot37\cdot%s = %s' % (L(TAS, 2), BX(phiRp, 1, kN)), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
+                          r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(%s;\ %s)\cdot\pi\cdot37\cdot%s = %s' % (L(0.6*Fy), L(0.45*Fu), L(TAS, 2), BX(phiRp, 1, kN)), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
                      dcr('G15', N2, phiRp, d=2)]
 for k in ('S1', 'S2', 'K1', 'K2'):
     A[k]['pasos'] = []
+for k in ('K1', 'K2'):
+    A[k]['pasos'] = [paso('Corrección por el acero del tubo', 'RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).',
+                         r'DCR &= UC\cdot\frac{235}{205} = %s\cdot\frac{235}{205} = %s' % (L(C[k]["U"], 3), BX(A[k]["dcr"], 2, '')), ref='Norma IRAM-IAS U 500-218, t.2')]
 json.dump(A, open(H / 'aisc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for k, v in A.items():
     print(k, v['dcr'])

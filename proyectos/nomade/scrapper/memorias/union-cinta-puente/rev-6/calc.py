@@ -33,6 +33,8 @@ DAT = HERE.parent / 'rev-4'          # datos de RISA y curvas: los de la Rev. 4,
 fy, E = 235.0, 210000.0
 nu = {'I': 1.5, 'II': 1.33, 'III': 1.2}
 s_lim, t_lim = fy, fy/m.sqrt(3)
+fy_t = 205.0                                     # tubos sin costura IRAM-IAS U 500-218 grado I, t.2 (D-94): poste, TS, cartelas, cubrejuntas, calce
+s_lim_t, t_lim_t = fy_t, fy_t/m.sqrt(3)
 w_lim = min(113*1.5, 127*1.33, 141*1.2)          # ISO t.10, Fe 360, filete, ×ν
 wc_lim = min(130*1.5, 145*1.33, 163*1.2)
 b_tau, b_bear = min(80*1.5, 90*1.33, 100*1.2), min(160*1.5, 180*1.33, 200*1.2)   # ISO t.11, no calibrados 4.6 (= 5.6 en τ_s y σ_L)
@@ -106,8 +108,8 @@ for id_, nm, g in (('S1', 'fijo', 'fijo'), ('S2', 'deslizante', 'desl')):
     s, v, w = gov(g, '12', lambda v: abs(v[0])/A_p + (abs(v[4]) + abs(v[5]))/S_p)
     Mu = abs(v[4]) + abs(v[5])
     add(id_, 'Poste 80×80×6,35', f'Poste {nm}: flexión biaxial en la base', 'ISO 5049-1 §5.3, t.6',
-        f'N = {v[0]/1e3:.2f} kN; My = {v[4]/1e6:.3f}; Mz = {v[5]/1e6:.3f} kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = {s:.1f} MPa ≤ 235',
-        s/s_lim, f'RISA {_RUN} ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
+        f'N = {v[0]/1e3:.2f} kN; My = {v[4]/1e6:.3f}; Mz = {v[5]/1e6:.3f} kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = {s:.1f} MPa ≤ 205',
+        s/s_lim_t, f'RISA {_RUN} ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
 
 Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 50**3)/3      # frentes + 2 cartelas G10: filete de 55 sobre el TS (de 50 a 105 del eje; despunte 10)
 Aw = 2*a6*fl + 2*(2*a5)*55
@@ -141,8 +143,8 @@ for id_, nm, g in (('S4', 'fijo', 'fijo'), ('S4b', 'deslizante', 'desl')):
     F, v, w = gov(g, '12', lambda v: abs(v[5])/bp)
     tau = F/(a5*144); sc = F/(50*tp)
     add(id_, 'Soldaduras', f'Cubrejuntas 50×150, {nm}: filete al TS y chapa', 'ISO 5049-1 §6.1, t.10 · §5.3',
-        f'F = |Mz|/80 = {F/1e3:.1f} kN; τ_w = F/(a5·144) = {tau:.1f} ≤ {w_lim:.1f}; σ = F/(50·6,35) = {sc:.1f} ≤ 235',
-        max(tau/w_lim, sc/s_lim), f'RISA {_RUN} ({donde(w)}). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.', lc=w[3],
+        f'F = |Mz|/80 = {F/1e3:.1f} kN; τ_w = F/(a5·144) = {tau:.1f} ≤ {w_lim:.1f}; σ = F/(50·6,35) = {sc:.1f} ≤ 205',
+        max(tau/w_lim, sc/s_lim_t), f'RISA {_RUN} ({donde(w)}). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.', lc=w[3],
         Uc=tau/(phi_w*0.6*FEXX), rz=_risa(v, w, _RUN),
         que=f'Las dos cubrejuntas 50×150 del poste {nm} toman el momento longitudinal de la base como un par de fuerzas; se verifica su filete a la TS y la chapa.',
         pasos=[paso('Fuerza en cada cubrejunta', 'El momento de la base se reparte en un par de fuerzas, una en cada cara del poste, separadas el ancho del poste.',
@@ -155,7 +157,7 @@ for id_, nm, g in (('S4', 'fijo', 'fijo'), ('S4b', 'deslizante', 'desl')):
 tau5 = TS['M306|I-III']['tau']
 T5_ = tau5*2*(bp - tp)**2*tp
 add('S5', 'TS 80×80×6,35', f'Torsión del TS bajo el poste fijo (Bredt, RISA {_RUN})', 'ISO 5049-1 §5.3',
-    f'τ = T/(2 A_m t) = {tau5:.1f} MPa ≤ {t_lim:.1f}', tau5/t_lim, f'Barra M42, bloque 9, casos I–III (ts_global_v2{_S}.json).',
+    f'τ = T/(2 A_m t) = {tau5:.1f} MPa ≤ {t_lim_t:.1f}', tau5/t_lim_t, f'Barra M42, bloque 9, casos I–III (ts_global_v2{_S}.json).',
     que='La TS que recibe el poste fijo se tuerce por el momento del poste; se verifica la pared a corte por torsión.',
     pasos=[paso('Momento torsor de la TS', 'Momento torsor máximo de la barra M42 (TS bajo el poste fijo) que reporta RISA en los casos I a III.',
                 r'T &= %s' % B(T5_/1e6, 2, r'\,\mathrm{kN\,m}'), ref='RISA-3D, barra M42'),
@@ -179,9 +181,9 @@ def _f_ts(w):
     My = max(abs(mx[4]), abs(mn[4]))*1e6; Mz = max(abs(mx[5]), abs(mn[5]))*1e6
     return -(-mx[0]*1e3/1870.71 - (My + Mz)/(1.704e6/40)), barra
 f_ts, _barra6 = _f_ts(wFc)
-kp = min(1.0, 1 - 0.3*(f_ts/fy) - 0.3*(f_ts/fy)**2)
+kp = min(1.0, 1 - 0.3*(f_ts/fy_t) - 0.3*(f_ts/fy_t)**2)
 Bc, tc, Nc = bp/10, tp/10, 55/10
-Rn6 = fy*tc**2/(1 - tc/Bc)*(2*Nc/Bc + 4*m.sqrt(1 - tc/Bc))*kp/10
+Rn6 = fy_t*tc**2/(1 - tc/Bc)*(2*Nc/Bc + 4*m.sqrt(1 - tc/Bc))*kp/10
 add('S6', 'TS 80×80×6,35', 'Cara del TS bajo la cartela', 'CIRSOC 302-2005 §8.2 (b), ec. 8.2.2',
     f'k_p = {kp:.3f}; R_n = {Rn6:.1f} kN; F_c = {Fc/1e3:.1f} kN ≤ φR_n = {0.95*Rn6:.1f}', Fc/1e3/Rn6,
     f'RISA ({donde(wFc)}). N = 55 (apoyo de la cartela G10 sobre el TS, sin el despunte). f = {f_ts:.1f} MPa: compresión máxima de la barra {_barra6} en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.', lc=wFc[3],
@@ -191,14 +193,14 @@ add('S6', 'TS 80×80×6,35', 'Cara del TS bajo la cartela', 'CIRSOC 302-2005 §8
                 r'F_c &= \Big(\frac{|N|}{A_w}+\frac{|M_y|\,77{,}5}{I_w}\Big)\,2\,a_5\,55 = \Big(\frac{%s}{%s}+\frac{%s\cdot77{,}5}{%s}\Big)\,2\cdot%s\cdot55 = %s' % (L(abs(vFc[0]), 0), L(Aw, 0), L(abs(vFc[4]), 0), L(Iw, 0), L(a5, 2), B(Fc/1e3, 1, kN)),
                 ref='Grupo elástico de S3'),
            paso('Reducción por la compresión propia de la TS', 'La pared ya comprimida por la flexión global de la TS resiste menos; $f$ es esa compresión en la misma combinación (barra %s).' % _barra6,
-                r'k_p &= 1-0{,}3\,\frac{f}{F_y}-0{,}3\Big(\frac{f}{F_y}\Big)^2 = 1-0{,}3\cdot\frac{%s}{235}-0{,}3\Big(\frac{%s}{235}\Big)^2 = %s' % (L(f_ts), L(f_ts), B(kp, 3, '')),
+                r'k_p &= 1-0{,}3\,\frac{f}{F_y}-0{,}3\Big(\frac{f}{F_y}\Big)^2 = 1-0{,}3\cdot\frac{%s}{205}-0{,}3\Big(\frac{%s}{205}\Big)^2 = %s' % (L(f_ts), L(f_ts), B(kp, 3, '')),
                 ref='CIRSOC 302-2005 §8.2 (b)'),
            paso('Resistencia de la cara por líneas de fluencia', 'Unidades de la norma: $t$, $b$ y $N$ en cm; $F_y$ en MPa; $R_n$ en kN. $N$ = 5,5 cm es el apoyo de la cartela sin el despunte.',
                 r'R_n &= \frac{F_y\,t^2}{1-t/b}\Big(\frac{2N}{b}+4\sqrt{1-t/b}\Big)\,k_p\,(10)^{-1}',
-                r'&= \frac{235\cdot0{,}635^2}{1-0{,}635/8}\Big(\frac{2\cdot5{,}5}{8}+4\sqrt{1-0{,}635/8}\Big)\,%s\cdot0{,}1 = %s' % (L(kp, 3), B(Rn6, 1, kN)),
+                r'&= \frac{205\cdot0{,}635^2}{1-0{,}635/8}\Big(\frac{2\cdot5{,}5}{8}+4\sqrt{1-0{,}635/8}\Big)\,%s\cdot0{,}1 = %s' % (L(kp, 3), B(Rn6, 1, kN)),
                 ref='CIRSOC 302-2005 §8.2 (b), ec. 8.2.2')])
 Rc, Nb, hc = 2*tp/10, tp/10, (bp - 4*tp)/10
-Rn73 = 2*(5*Rc + Nb)*fy*tc/10; Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy)
+Rn73 = 2*(5*Rc + Nb)*fy_t*tc/10; Rn74 = 0.16*tc**2*(1 + 3*Nb/hc)*m.sqrt(E*fy_t)
 Cf, v7, w7 = gov('fijo', '12', lambda v: abs(v[4])/(bp - tp) + abs(v[0])/2)
 add('S7', 'TS 80×80×6,35', 'Paredes laterales del TS bajo el frente comprimido del poste', 'CIRSOC 302-2005 §8.1 (b)(2)',
     f'C = {Cf/1e3:.1f} kN; R_n fluencia {Rn73:.1f} / pandeo {Rn74:.1f} kN', max(Cf/1e3/Rn73, Cf/1e3/Rn74),
@@ -208,10 +210,10 @@ add('S7', 'TS 80×80×6,35', 'Paredes laterales del TS bajo el frente comprimido
     pasos=[paso('Fuerza del frente comprimido', 'El momento de la base se toma como un par entre los dos frentes (brazo entre planos medios) más la mitad de la carga axial.',
                 r'C &= \frac{|M_y|}{b_p-t_p}+\frac{|N|}{2} = \frac{%s}{80-6{,}35}+\frac{%s}{2} = %s' % (L(abs(v7[4]), 0), L(abs(v7[0]), 0), B(Cf/1e3, 1, kN)), ref='Equilibrio'),
            paso('Fluencia local de las paredes', 'Unidades de la norma: $R = 2t$ (radio exterior), $N = t_p$ (largo de apoyo) y $t$ en cm; $F_y$ en MPa; $R_n$ en kN.',
-                r'R_n &= 2\,(5R+N)\,F_y\,t\,(10)^{-1} = 2\,(5\cdot1{,}27+0{,}635)\cdot235\cdot0{,}635\cdot0{,}1 = %s' % B(Rn73, 1, kN),
+                r'R_n &= 2\,(5R+N)\,F_y\,t\,(10)^{-1} = 2\,(5\cdot1{,}27+0{,}635)\cdot205\cdot0{,}635\cdot0{,}1 = %s' % B(Rn73, 1, kN),
                 ref='CIRSOC 302-2005 §8.1 (b)(2.1), ec. 8.1.3'),
            paso('Pandeo localizado de las paredes', 'Alto plano de la pared $h = b - 4t$; mismas unidades.',
-                r'R_n &= 0{,}16\,t^2\Big[1+3\,\frac{N}{h}\Big]\sqrt{E\,F_y} = 0{,}16\cdot0{,}635^2\Big[1+3\,\frac{0{,}635}{%s}\Big]\sqrt{210\,000\cdot235} = %s' % (L(hc, 2), B(Rn74, 1, kN)),
+                r'R_n &= 0{,}16\,t^2\Big[1+3\,\frac{N}{h}\Big]\sqrt{E\,F_y} = 0{,}16\cdot0{,}635^2\Big[1+3\,\frac{0{,}635}{%s}\Big]\sqrt{210\,000\cdot205} = %s' % (L(hc, 2), B(Rn74, 1, kN)),
                 ref='CIRSOC 302-2005 §8.1 (b)(2.2), ec. 8.1.4')])
 
 b_c = (72.5 + 105 - 2*40)/m.sqrt(2)      # del rincón (40, 40) al chaflán x + y = 177,5 (STEP): 68,9
@@ -733,7 +735,7 @@ for o, P in OPC.items():
 #   k_a = 272·S_ut^-0,995 (6-19, t.6-2); k_b = 1,24 d_e^-0,107 (6-20), d_e = 0,808 √(h b) (6-25); k_c = 1 flexión, 0,59 corte (6-26);
 #   K_fs = 1,5 filete transversal en la punta (t.9-5), aplicado a σ_a y σ_m (§9-7); Goodman: 1/n = σ_a/S_e + σ_m/S_ut (6-46).
 SH = []
-Sy_b, Sut_b, Sy_e, Sut_e = 235.0, 340.0, 393.0, 482.0
+Sy_b, Sut_b, Sy_e, Sut_e = 235.0, 360.0, 393.0, 482.0    # chapas F-24 IRAM-IAS U 500-42 t.1 (D-94)
 def sh(id_, ref_iso, titulo, ec, n, nota):
     SH.append(dict(id=id_, iso=ref_iso, titulo=titulo, eq=ec, n=round(n, 2), nota=nota))
 for g, nm, o in (('desl', 'deslizante', 'C'), ('fijo', 'fijo', 'A')):
@@ -777,7 +779,7 @@ for fid, nm, o in (('F5bC', 'deslizante', 'C'), ('F5A', 'fijo', 'A')):
     sa = abs(f_['hi'] - f_['lo'])/2; sm = (f_['hi'] + f_['lo'])/2
     nf = 1/(2.0*sa/Sse + 2.0*abs(sm)/(0.67*Sut_b))   # K_fs = 2,0 (T); S_su = 0,67 S_ut del metal base (6-54)
     sh('SH' + fid, fid, f'Fatiga del filete chapa–asiento ({nm}), corte en la garganta',
-       f'S_se = k_a·0,59·0,5·340 = {Sse:.1f}; τ_a = {sa:.1f}; τ_m = {sm:.1f}; K_fs = 2,0; n_f = {nf:.2f}',
+       f'S_se = k_a·0,59·0,5·360 = {Sse:.1f}; τ_a = {sa:.1f}; τ_m = {sm:.1f}; K_fs = 2,0; n_f = {nf:.2f}',
        nf, 'Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media.')
 
 SENS = []

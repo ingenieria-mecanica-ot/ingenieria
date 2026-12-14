@@ -60,4 +60,4 @@ FEM 2.131/2.132 (1997) §4-2.4 leída el 9 dic. Los códigos son los de las memo
 | 17 | Rueda del carro (I-4) | Rueda despegada: $P_{min}$ = 0 en $P_{mean}$ | No cambia el veredicto |
 | 18 | Las dos ruedas (I-5) | Casos I y II de FEM iguales a los casos estructurales I y II de RISA (FEM §2-5 tiene casos propios para mecanismos) | Puente: (1) 78 → 90 %, (2) 97 → 98 %; carro sin cambio |
 | 19 | Las dos ruedas | $C_1$ sin interpolar (fila de velocidad igual o mayor) y cargas de FEM = combinación RISA / ν | Lado seguro |
-- Unión cinta–puente Rev. 6 (AISC rige, D-92, 14 dic): I-R6a a I-R6g (ver supuestos.csv y la memoria rev-6). I-R6d toca el ítem del pretensado (154 kN ISO o 179 kN de la t.J3.1M de AISC).
+- Unión cinta–puente Rev. 6 (AISC rige, D-92, 14 dic): I-R6a a I-R6g aceptadas por Fede (D-100, 14 dic). Abierta: I-R6h, tablas ISO t.10/t.8 de Fe 360 en filetes sobre tubo grado I (Fy 205). I-R6d toca el ítem del pretensado (154 kN ISO o 179 kN de la t.J3.1M de AISC).

@@ -44,3 +44,16 @@ Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 
 | `build.py` usa la plantilla Rev. 1 fijada en `rev-6/plantilla-r1/` | La plantilla del repo pasó a Rev. 2 con otra estructura |
 
 8. **Revisar el costo con la cotización antes de cerrar**: con la grapa, la chapa vertical del deslizante dejó de ser la pieza crítica y la ½″ de D-75 quedó sin motivo.
+
+## Rev. 6, supuestos aceptados y D-94 (14 dic, D-100)
+
+| Qué | Antes | Ahora | Por qué |
+|---|---|---|---|
+| Acero de chapas | F-24 por U 500-503: Fy 235, Fu 340 | U 500-42 t.1: Fy 235, Fu 360 | D-94 |
+| Acero de tubos (poste, TS, G10, cubrejuntas, calce) | Fy ≥ 235 (S-U05) | U 500-218 grado I: Fy 205, Fu 310, t_d 0,93·t | D-94 corrige S-U05 |
+| Code check RISA de postes | UC tal cual | UC × 235/205 | RISA corrió con 235 |
+| Supuestos e interpretaciones | 14 a verificar | cerrados (D-100); abierta I-R6h | «Todo ok» de Fede |
+
+Máximos después: AISC 0,79 (S9gbC), ISO 0,95 (G6), fatiga 0,68 (F12); ninguno > 1.
+
+Lección: el material de los tubos cambió tarde (D-94) y tocó tres scripts; las constantes de material deben vivir en un solo lugar (como espesores.py).

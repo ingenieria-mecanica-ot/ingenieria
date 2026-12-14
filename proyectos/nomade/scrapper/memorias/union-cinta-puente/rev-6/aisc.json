@@ -1,39 +1,57 @@
 {
  "S1": {
-  "dcr": 0.426,
+  "dcr": 0.488,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426",
+  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,488 (cota: lineal en F_y)",
   "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22).",
+  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
   "pasos": []
  },
  "S2": {
-  "dcr": 0.138,
+  "dcr": 0.158,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138",
+  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,158 (cota: lineal en F_y)",
   "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22).",
+  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
   "pasos": []
  },
  "K1": {
-  "dcr": 0.426,
+  "dcr": 0.488,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426",
+  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,488 (cota: lineal en F_y)",
   "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22).",
-  "pasos": []
+  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "pasos": [
+   {
+    "t": "Corrección por el acero del tubo",
+    "e": "RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "q": [
+     "DCR &= UC\\cdot\\frac{235}{205} = 0{,}426\\cdot\\frac{235}{205} = \\boxed{0{,}49}"
+    ],
+    "r": "Norma IRAM-IAS U 500-218, t.2"
+   }
+  ]
  },
  "K2": {
-  "dcr": 0.138,
+  "dcr": 0.158,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138",
+  "eq": "Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138 con F_y = 235 (Modelo estructural); por el F_y = 205 del tubo (D-94) se escala por 235/205: 0,158 (cota: lineal en F_y)",
   "ref": "AISC 360 cap. H (code check RISA-3D)",
-  "nota": "Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22).",
-  "pasos": []
+  "nota": "Edición de AISC 360 que aplica RISA-3D V19: la del programa (Modelo estructural); la memoria aplica 360-22 (D-92).",
+  "pasos": [
+   {
+    "t": "Corrección por el acero del tubo",
+    "e": "RISA-3D calcula con $F_y$ = 235 MPa; el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "q": [
+     "DCR &= UC\\cdot\\frac{235}{205} = 0{,}138\\cdot\\frac{235}{205} = \\boxed{0{,}16}"
+    ],
+    "r": "Norma IRAM-IAS U 500-218, t.2"
+   }
+  ]
  },
  "S3": {
   "dcr": 0.205,
@@ -218,10 +236,10 @@
   ]
  },
  "S4": {
-  "dcr": 0.494,
+  "dcr": 0.609,
   "dem": "104,5~MPa",
-  "cap": "211,5~MPa",
-  "eq": "Filete: f_w = 65,1 ≤ 216,0 MPa (DCR 0,302); chapa 50×6,35: σ = 104,5 ≤ φF_y = 0,90·235 = 211,5 MPa (J4-1/J4-6, DCR 0,494)",
+  "cap": "184,5~MPa",
+  "eq": "Filete: f_w = 65,1 ≤ 216,0 MPa (DCR 0,302); chapa 50×6,35 del tubo: σ/0,93 = 112,4 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,609)",
   "ref": "AISC 360-22 J2.4 (J2-4); J4.1 (J4-1), J4.4 (J4-6)",
   "nota": "",
   "pasos": [
@@ -237,25 +255,25 @@
     "t": "Resistencia de diseño de la chapa de la cubrejunta",
     "e": "Fluencia de la sección bruta; $\\phi$ = 0,90.",
     "q": [
-     "\\phi F_y &= 0{,}90\\cdot235 = \\boxed{211{,}5\\,\\mathrm{MPa}}"
+     "\\phi F_y &= 0{,}90\\cdot205 = \\boxed{184{,}5\\,\\mathrm{MPa}}\\quad(\\text{tubo; se compara }\\sigma/0{,}93)"
     ],
-    "r": "AISC 360-22 J4.1 (J4-1), J4.4 (J4-6)"
+    "r": "AISC 360-22 J4.1 (J4-1), J4.4 (J4-6), B4.2"
    },
    {
     "t": "Relación demanda/capacidad",
     "e": "Se toma la mayor de las dos.",
     "q": [
-     "DCR &= \\max\\Big(\\frac{65{,}1}{216{,}0};\\ \\frac{104{,}5}{211{,}5}\\Big) = \\boxed{0{,}49}"
+     "DCR &= \\max\\Big(\\frac{65{,}1}{216{,}0};\\ \\frac{112{,}4}{184{,}5}\\Big) = \\boxed{0{,}61}"
     ],
     "r": "AISC 360-22 B3.1"
    }
   ]
  },
  "S4b": {
-  "dcr": 0.096,
+  "dcr": 0.118,
   "dem": "20,2~MPa",
-  "cap": "211,5~MPa",
-  "eq": "Filete: f_w = 12,6 ≤ 216,0 MPa (DCR 0,058); chapa 50×6,35: σ = 20,2 ≤ φF_y = 0,90·235 = 211,5 MPa (J4-1/J4-6, DCR 0,096)",
+  "cap": "184,5~MPa",
+  "eq": "Filete: f_w = 12,6 ≤ 216,0 MPa (DCR 0,058); chapa 50×6,35 del tubo: σ/0,93 = 21,7 ≤ φF_y = 0,90·205 = 184,5 MPa (J4-1/J4-6, DCR 0,118)",
   "ref": "AISC 360-22 J2.4 (J2-4); J4.1 (J4-1), J4.4 (J4-6)",
   "nota": "",
   "pasos": [
@@ -271,31 +289,31 @@
     "t": "Resistencia de diseño de la chapa de la cubrejunta",
     "e": "Fluencia de la sección bruta; $\\phi$ = 0,90.",
     "q": [
-     "\\phi F_y &= 0{,}90\\cdot235 = \\boxed{211{,}5\\,\\mathrm{MPa}}"
+     "\\phi F_y &= 0{,}90\\cdot205 = \\boxed{184{,}5\\,\\mathrm{MPa}}\\quad(\\text{tubo; se compara }\\sigma/0{,}93)"
     ],
-    "r": "AISC 360-22 J4.1 (J4-1), J4.4 (J4-6)"
+    "r": "AISC 360-22 J4.1 (J4-1), J4.4 (J4-6), B4.2"
    },
    {
     "t": "Relación demanda/capacidad",
     "e": "Se toma la mayor de las dos.",
     "q": [
-     "DCR &= \\max\\Big(\\frac{12{,}6}{216{,}0};\\ \\frac{20{,}2}{211{,}5}\\Big) = \\boxed{0{,}10}"
+     "DCR &= \\max\\Big(\\frac{12{,}6}{216{,}0};\\ \\frac{21{,}7}{184{,}5}\\Big) = \\boxed{0{,}12}"
     ],
     "r": "AISC 360-22 B3.1"
    }
   ]
  },
  "S5": {
-  "dcr": 0.32,
+  "dcr": 0.367,
   "dem": "2,60~kN·m",
-  "cap": "8,13~kN·m",
-  "eq": "T = 2,60 kN·m ×ν (RISA); t_d = 0,93·6,35 = 5,91; C = 2(B − t)²t − 4,5(4 − π)t³ = 64,0·10³ mm³; φT_n = 0,90·0,6·F_y·C = 8,13 kN·m",
+  "cap": "7,09~kN·m",
+  "eq": "T = 2,60 kN·m ×ν (RISA); t_d = 0,93·6,35 = 5,91; C = 2(B − t)²t − 4,5(4 − π)t³ = 64,0·10³ mm³; φT_n = 0,90·0,6·205·C = 7,09 kN·m",
   "ref": "AISC 360-22 H3.1 (H3-1), B4.2",
   "nota": "",
   "pasos": [
    {
     "t": "Espesor de diseño y constante torsional",
-    "e": "Tubo con costura: espesor de diseño 0,93$\\,t$. Constante torsional del tubo rectangular.",
+    "e": "Espesor de diseño del tubo 0,93$\\,t$ (Decisión interna D-94). Constante torsional del tubo rectangular.",
     "q": [
      "t_d &= 0{,}93\\cdot6{,}35 = 5{,}91\\,\\mathrm{mm}",
      "C &= 2\\,(B-t_d)^2\\,t_d-4{,}5\\,(4-\\pi)\\,t_d^3 = \\boxed{64\\,047\\,\\mathrm{mm^3}}"
@@ -306,7 +324,7 @@
     "t": "Resistencia de diseño a torsión",
     "e": "Pared compacta: tensión crítica 0,6$\\,F_y$; $\\phi_T$ = 0,90.",
     "q": [
-     "\\phi T_n &= \\phi_T\\,0{,}6\\,F_y\\,C = 0{,}90\\cdot0{,}6\\cdot235\\cdot64\\,047 = \\boxed{8{,}13\\,\\mathrm{kN\\,m}}"
+     "\\phi T_n &= \\phi_T\\,0{,}6\\,F_y\\,C = 0{,}90\\cdot0{,}6\\cdot205\\cdot64\\,047 = \\boxed{7{,}09\\,\\mathrm{kN\\,m}}"
     ],
     "r": "AISC 360-22 H3.1 (H3-1)"
    },
@@ -314,25 +332,25 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{2{,}60}{8{,}13} = \\boxed{0{,}32}"
+     "DCR &= \\frac{2{,}60}{7{,}09} = \\boxed{0{,}37}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S8": {
-  "dcr": 0.239,
-  "dem": "47,2~MPa",
-  "cap": "197,1~MPa",
-  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,83; L_c/r = 37,6 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1397 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 219,0 MPa; σ = 47,2 ≤ φF_n = 197,1 MPa",
+  "dcr": 0.295,
+  "dem": "50,8~MPa",
+  "cap": "171,9~MPa",
+  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,70; L_c/r = 40,4 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1208 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 190,9 MPa; σ = 50,8 ≤ φF_n = 171,9 MPa",
   "ref": "AISC 360-22 J4.4 (b), E3 (E3-2, E3-4)",
   "nota": "K = 1,0 (I-R6g: los dos extremos soldados restringen más; con K = 1,2 el DCR da 0,25).",
   "pasos": [
    {
     "t": "Esbeltez de la cartela",
-    "e": "Radio de giro de la chapa $r = t/\\sqrt{12}$; largo de pandeo $L_c = K\\,b$ con $K$ = 1,0 (Interpretación I-R6g).",
+    "e": "Chapa cortada del tubo: espesor de diseño $t_d$ = 0,93·6,35 (D-94), $F_y$ = 205 MPa; radio de giro $r = t_d/\\sqrt{12}$; largo de pandeo $L_c = K\\,b$ con $K$ = 1,0 (Interpretación I-R6g).",
     "q": [
-     "\\frac{L_c}{r} &= \\frac{1{,}0\\cdot68{,}9}{6{,}35/\\sqrt{12}} = \\boxed{37{,}6}"
+     "\\frac{L_c}{r} &= \\frac{1{,}0\\cdot68{,}9}{5{,}91/\\sqrt{12}} = \\boxed{40{,}4}"
     ],
     "r": "AISC 360-22 J4.4 (b), E3"
    },
@@ -340,7 +358,7 @@
     "t": "Tensión crítica de pandeo",
     "e": "Pandeo elástico de Euler y curva de pandeo inelástico (esbeltez menor que 4,71$\\sqrt{E/F_y}$).",
     "q": [
-     "F_e &= \\frac{\\pi^2E}{(L_c/r)^2} = 1397\\,\\mathrm{MPa},\\qquad F_n = 0{,}658^{F_y/F_e}\\,F_y = \\boxed{219{,}0\\,\\mathrm{MPa}}"
+     "F_e &= \\frac{\\pi^2E}{(L_c/r)^2} = 1208\\,\\mathrm{MPa},\\qquad F_n = 0{,}658^{F_y/F_e}\\,F_y = \\boxed{190{,}9\\,\\mathrm{MPa}}"
     ],
     "r": "AISC 360-22 E3 (E3-2, E3-4)"
    },
@@ -348,7 +366,7 @@
     "t": "Resistencia de diseño",
     "e": "$\\phi_c$ = 0,90.",
     "q": [
-     "\\phi F_n &= 0{,}90\\cdot219{,}0 = \\boxed{197{,}1\\,\\mathrm{MPa}}"
+     "\\phi F_n &= 0{,}90\\cdot190{,}9 = \\boxed{171{,}9\\,\\mathrm{MPa}}"
     ],
     "r": "AISC 360-22 E1"
    },
@@ -356,25 +374,25 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{47{,}2}{197{,}1} = \\boxed{0{,}24}"
+     "DCR &= \\frac{50{,}8}{171{,}9} = \\boxed{0{,}29}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S6": {
-  "dcr": 0.309,
+  "dcr": 0.415,
   "dem": "13,8~kN",
-  "cap": "44,6~kN",
-  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 49,6 kN (modelo de CIRSOC 302 §8.2 b); φR_n = 0,90·49,6 = 44,6 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(141,0; 153,0)·2·55·5,91 = 91,6 kN. F_c = 13,8 kN ×ν",
+  "cap": "33,2~kN",
+  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 36,9 kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·36,9 = 33,2 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(123,0; 139,5)·2·55·5,91 = 79,9 kN. F_c = 13,8 kN ×ν",
   "ref": "AISC 360-22 K2.3, J10.10, J4.5, J4.2 (J4-3, J4-4)",
-  "nota": "K2.3 (tubo rectangular) remite al cap. J; J10.10 pide J4.2 y J4.5, y su nota de usuario sugiere líneas de fluencia: se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (I-R6e, a confirmar por Fede).",
+  "nota": "K2.3 (tubo rectangular) remite al cap. J; J10.10 pide J4.2 y J4.5, y su nota de usuario sugiere líneas de fluencia: se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (Interpretación I-R6e).",
   "pasos": [
    {
     "t": "Flexión de la cara (líneas de fluencia)",
-    "e": "Resistencia nominal del paso anterior con el $\\phi_b$ de AISC (Interpretación I-R6e).",
+    "e": "Resistencia nominal del paso anterior con $t_d$ = 0,93·t (factor 0,93² = 0,865, D-94) y el $\\phi_b$ de AISC (Interpretación I-R6e).",
     "q": [
-     "\\phi R_n &= 0{,}90\\cdot49{,}6 = \\boxed{44{,}6\\,\\mathrm{kN}}"
+     "\\phi R_n &= 0{,}90\\cdot36{,}9 = \\boxed{33{,}2\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J10.10, J4.5"
    },
@@ -382,7 +400,7 @@
     "t": "Punzonado de la cara",
     "e": "Corte en los dos lados de la cartela (55 cada uno), con el espesor de diseño; el menor entre fluencia y rotura por corte.",
     "q": [
-     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\cdot2\\cdot55\\cdot t_d = \\min(141{,}0;\\ 153{,}0)\\cdot110\\cdot5{,}91 = \\boxed{91{,}6\\,\\mathrm{kN}}"
+     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\cdot2\\cdot55\\cdot t_d = \\min(123{,}0;\\ 139{,}5)\\cdot110\\cdot5{,}91 = \\boxed{79{,}9\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J4.2 (J4-3, J4-4)"
    },
@@ -390,25 +408,25 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{13{,}8}{44{,}6} = \\boxed{0{,}31}"
+     "DCR &= \\frac{13{,}8}{33{,}2} = \\boxed{0{,}41}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S7": {
-  "dcr": 0.146,
+  "dcr": 0.18,
   "dem": "30,4~kN",
-  "cap": "208,5~kN",
-  "eq": "Paredes laterales bajo el frente comprimido: C = 30,4 kN ×ν ≤ φR_n = 1,00·208,5 kN (fluencia local de pared, J10.2 con φ = 1,00); el pandeo da 611,4 kN",
+  "cap": "169,2~kN",
+  "eq": "Paredes laterales bajo el frente comprimido: C = 30,4 kN ×ν ≤ φR_n = 1,00·169,2 kN (fluencia local de pared, J10.2 con φ = 1,00); el pandeo da 571,0 kN",
   "ref": "AISC 360-22 J10.2",
   "nota": "R_n de CIRSOC 302 §8.1 (b)(2) (misma expresión de fluencia local de alma) con φ de AISC J10.2 (I-R6e).",
   "pasos": [
    {
     "t": "Resistencia de diseño",
-    "e": "Fluencia local de las paredes (paso anterior) con $\\phi$ = 1,00 (Interpretación I-R6e).",
+    "e": "Fluencia local de las paredes (paso anterior) con $t_d$ = 0,93·t (D-94) y $\\phi$ = 1,00 (Interpretación I-R6e).",
     "q": [
-     "\\phi R_n &= 1{,}00\\cdot208{,}5 = \\boxed{208{,}5\\,\\mathrm{kN}}"
+     "\\phi R_n &= 1{,}00\\cdot169{,}2 = \\boxed{169{,}2\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J10.2"
    },
@@ -416,7 +434,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{30{,}4}{208{,}5} = \\boxed{0{,}15}"
+     "DCR &= \\frac{30{,}4}{169{,}2} = \\boxed{0{,}18}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -688,7 +706,7 @@
   "cap": "211,5~MPa",
   "eq": "σ = 27,7 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
-  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
+  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (Interpretación I-R6c).",
   "pasos": [
    {
     "t": "Resistencia de diseño",
@@ -714,7 +732,7 @@
   "cap": "211,5~MPa",
   "eq": "σ = 1,4 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
-  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
+  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (Interpretación I-R6c).",
   "pasos": [
    {
     "t": "Resistencia de diseño",
@@ -740,7 +758,7 @@
   "cap": "211,5~MPa",
   "eq": "σ = 111,2 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
-  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
+  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (Interpretación I-R6c).",
   "pasos": [
    {
     "t": "Resistencia de diseño",
@@ -766,7 +784,7 @@
   "cap": "211,5~MPa",
   "eq": "σ = 166,4 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
-  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
+  "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (Interpretación I-R6c).",
   "pasos": [
    {
     "t": "Resistencia de diseño",
@@ -790,7 +808,7 @@
   "dcr": 0.47,
   "dem": "28,3~kN",
   "cap": "60,3~kN",
-  "eq": "R = 28,3 kN por bulón ×ν; T_u = 1,4 kN. Deslizamiento: k_sc = 1 − T_u/(D_u·T_b·n_b) = 0,993; φR_n = 1,00·μ·D_u·h_f·T_b·n_s·k_sc = 1,00·0,30·1,13·1,0·179·1·0,993 = 60,3 kN. Corte: φF_nv·A_b = 0,75·470·314 = 110,7 kN. Chapa ½″: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) con l_c = 29,0 = 112,7 kN. Alma UPN (t 7,0): φ·2,4dtF_u = 85,7 kN",
+  "eq": "R = 28,3 kN por bulón ×ν; T_u = 1,4 kN. Deslizamiento: k_sc = 1 − T_u/(D_u·T_b·n_b) = 0,993; φR_n = 1,00·μ·D_u·h_f·T_b·n_s·k_sc = 1,00·0,30·1,13·1,0·179·1·0,993 = 60,3 kN. Corte: φF_nv·A_b = 0,75·470·314 = 110,7 kN. Chapa ½″: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) con l_c = 29,0 = 119,3 kN. Alma UPN (t 7,0): φ·2,4dtF_u = 90,7 kN",
   "ref": "AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), J3.7 (J3-1, t.J3.2), J3.11 (J3-6a, J3-6c), t.J3.1M",
   "nota": "Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). T_b = 179 kN (t.J3.1M; D-93: bulonería ISO 10.9 nueva en cada mudanza, apriete controlado).",
   "pasos": [
@@ -815,8 +833,8 @@
     "t": "Aplastamiento en la chapa ½″ y en el alma de la UPN",
     "e": "Distancia libre al borde $l_c$ = 40 − 11 = 29; alma de la UPN de 7 mm.",
     "q": [
-     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\,d\\,t\\,F_u;\\ 1{,}2\\,l_c\\,t\\,F_u) = \\boxed{112{,}7\\,\\mathrm{kN}}",
-     "\\phi R_{n,alma} &= 0{,}75\\cdot2{,}4\\,d\\,t_w\\,F_u = \\boxed{85{,}7\\,\\mathrm{kN}}"
+     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\,d\\,t\\,F_u;\\ 1{,}2\\,l_c\\,t\\,F_u) = \\boxed{119{,}3\\,\\mathrm{kN}}",
+     "\\phi R_{n,alma} &= 0{,}75\\cdot2{,}4\\,d\\,t_w\\,F_u = \\boxed{90{,}7\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J3.11 (J3-6a, J3-6c)"
    },
@@ -1219,10 +1237,10 @@
   ]
  },
  "G14": {
-  "dcr": 0.086,
+  "dcr": 0.082,
   "dem": "3,44~kN",
-  "cap": "39,8~kN",
-  "eq": "Chapa más delgada: el asiento ¼″ (6,35), l_c = 31,5 − 11 = 20,5 mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = 39,8 kN",
+  "cap": "42,2~kN",
+  "eq": "Chapa más delgada: el asiento ¼″ (6,35), l_c = 31,5 − 11 = 20,5 mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = 42,2 kN",
   "ref": "AISC 360-22 J3.11a (J3-6a, J3-6c)",
   "nota": "",
   "pasos": [
@@ -1230,7 +1248,7 @@
     "t": "Aplastamiento y desgarro del agujero",
     "e": "Chapa más delgada: el asiento de 6{,}35; distancia libre al borde $l_c$ = 32 − 11 = 20.",
     "q": [
-     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\cdot20\\cdot6{,}35\\cdot340;\\ 1{,}2\\cdot20\\cdot6{,}35\\cdot340) = \\boxed{39{,}8\\,\\mathrm{kN}}"
+     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\cdot20\\cdot6{,}35\\cdot360;\\ 1{,}2\\cdot20\\cdot6{,}35\\cdot360) = \\boxed{42{,}2\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J3.11 (J3-6a, J3-6c)"
    },
@@ -1238,7 +1256,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{3{,}44}{39{,}83} = \\boxed{0{,}09}"
+     "DCR &= \\frac{3{,}44}{42{,}18} = \\boxed{0{,}08}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -1248,7 +1266,7 @@
   "dcr": 0.061,
   "dem": "6,39~kN",
   "cap": "104,1~kN",
-  "eq": "Punzonado del asiento ¼″ (la chapa más delgada) bajo la arandela Ø37: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·6,35 = 104,1 kN",
+  "eq": "Punzonado del asiento ¼″ (la chapa más delgada) bajo la arandela Ø37: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 162,0)·π·37·6,35 = 104,1 kN",
   "ref": "AISC 360-22 J4.2 (J4-3, J4-4)",
   "nota": "",
   "pasos": [
@@ -1256,7 +1274,7 @@
     "t": "Punzonado bajo la arandela",
     "e": "Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de 6{,}35; el menor entre fluencia y rotura por corte.",
     "q": [
-     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\,\\pi\\,d_w\\,t = \\min(141{,}0;\\ 153{,}0)\\cdot\\pi\\cdot37\\cdot6{,}35 = \\boxed{104{,}1\\,\\mathrm{kN}}"
+     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\,\\pi\\,d_w\\,t = \\min(141{,}0;\\ 162{,}0)\\cdot\\pi\\cdot37\\cdot6{,}35 = \\boxed{104{,}1\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J4.2 (J4-3, J4-4)"
    },
