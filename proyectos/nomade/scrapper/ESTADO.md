@@ -23,7 +23,7 @@
 
 ## 2. Fatiga
 
-- **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación: 10 años, 13 locaciones por año, 4 pozos, 168 etapas.
+- **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación (D-52): 5 años, 13 locaciones por año, 210 eventos por locación (HTML de secuencias), 1,6 t/m³.
 - **Cargas anteriores:** con K3, máximo 76–80 % (fatiga Rev. 2).
 - **Fatiga de barras Rev. 9 (9 dic, D-46 y D-48, A VERIFICAR):** con las 14 corridas en las estaciones de RISA todo verifica; gobierna el riel HEB en una estación interior bajo topes, 0,93 (344, K3), igual que la Rev. 8. La rueda móvil propia (ex D-44) y la propuesta de topes sin soldar + R-ALA 341 (ex D-45) quedan descartadas (DESCARTES.md). H-01 (rueda entre posiciones) cerrado por D-48. Abierto: los extremos de R-ALA (441, K4) y los R-AL no caen en estaciones de RISA (decidir si se piden secciones de reporte en las mismas 14 corridas); rozamiento como caso II (corrida pendiente); fatiga por corte del alma (tablas 22–24); empalme del riel modelado continuo (S-044).
 - **V19 (fatiga de barras Rev. 9, 9 dic, A VERIFICAR), clase C con K3, en las 7 posiciones de RISA:** riel HEB 0,99 en el extremo de la ranura R-ALA del L300 (caso 441, K4), 0,98 bajo la rueda del carro y 0,95 en la envolvente de los topes laterales; salientes 0,85, cordón 0,83, montantes 0,70, Pratt 0,48. La Rev. 8 no veía el pico bajo la rueda: RISA da solo 5 estaciones por barra física y la Rev. 9 reconstruye por equilibrio los nudos intermedios.
@@ -32,6 +32,8 @@
 - **Clase:** la Rev. 9 recomienda C en todo según ISO 5049-1 §7.2 (texto leído). Decide Fede (interpretación 3).
 - **Fatiga Rev. 3 (otra sesión, 0,89):** reemplazada por la Rev. 9; la causa de la diferencia no se pudo determinar porque el archivo está en el proyecto clásico.
 - **Falta:** decisión de clase y de rozamiento; topes laterales no modelados en el STEP (S-034, detalle 344, interpretación 10); fatiga local en esquinas de tubo; detalles de nudos (hilo de nudos: G8 da 1,13 en clase C según la Rev. 7 de uniones).
+- **Fatiga de barras Rev. 9 (9 dic, EN PAUSA, sin revisión independiente)** en `memorias/fatiga-barras/rev-9-desde-cero/`: desde cero (D-54). Clase C por §7.2.1 con 7,28e5 ciclos (D-52). Con K3 todo verifica: riel HEB 0,93 (M431), salientes 0,84, cordón inferior 0,83. Hallazgo: los extremos libres a escuadra de las R-ALA y de las cartelas G8/G9 sobre el riel son K4 (D-53) y no verifican en 13 barras (máx. 1,48; CIRSOC 1,42). Arreglo propuesto sin rediseño: cartela con esquina R 60, R-ALA con doble arco R 100 (punta ojival), cordones amolados → ISO 0,93 y CIRSOC 0,80. Falta la aprobación de Fede. Esquema 3D: https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm
+- **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-038), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9-desde-cero.md`.
 
 ## 3. Testera y traslación del puente
 
