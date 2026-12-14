@@ -289,6 +289,7 @@ IRAM-IAS U 500-503:2012 & Tabla 1: F-24, $R_{p}$ y $R_a$ por espesor & Leída 14
 CIRSOC 301-2018 & J.2 (filete), J.3.4 y tabla J.3.4, J.3.8, J.3.9, tabla J.3.1 & Leído 14/12\\
 Shigley, 9.ª ed. (esp.) & Tablas 9-2 (caso 2) y 9-4; ec. (3-40) & Leído 14/12\\
 DIN 536-1:1991 & Tabla 1 y figura 1, A75: $h_1$, $b_1$, $b_2$, $f_2$, $f_3$ & Leída 14/12\\
+Kulak, Fisher, Struik, 2.ª ed. (2001) & §17.3 (Bouwman, fig.~17.8) y §17.5, ec.~17.5 & Leído 14/12; control\\
 VDI 2230 (secundaria) & Área de corte de la rosca & Vía BPJ (S-T06)\\
 %% END:TABLA_NORMAS
 \bottomrule
@@ -305,7 +306,7 @@ VDI 2230 (secundaria) & Área de corte de la rosca & Vía BPJ (S-T06)\\
 \item I-5 (rechazada; D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\MPa$ para $16<e\le40$.
 \item I-6 (aprobada): siempre rompe antes el bulón que la rosca.
 \item I-7 (aprobada, D-TR14: la peor relación): la tabla 10 de ISO da $\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=0{,}556$) por la fluencia IRAM: $\sigma_w=125{,}2$\,MPa. Con la relación del Fe 360 sería 135{,}0\,MPa.
-\item I-8 (\textbf{a confirmar}): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.
+\item I-8 (aprobada con control por Kulak, D-TR14): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.
 \item I-9 (aprobada, D-TR14): $N_a$ de ISO tabla 16 (chapas macizas, §6.3.2) aplicada a un paquete con hueco bajo la barra (10{,}7\,mm): extrapolación.
 %% END:INTERPRETACIONES
 \end{enumerate}
@@ -426,7 +427,9 @@ Palanqueo transversal (H1, I-8): el poste está en $z=170$, por fuera del bulón
 \[
 \Delta N_p=D\,\frac{z_{poste}+100}{z_{bul}+100}=22{,}4\cdot\frac{270}{220}=27{,}4\,\text{kN}
 \]
-La mitad traccionada ($D$ hacia arriba) hace girar la placa sobre el borde del patín ($z=100$) y carga el bulón opuesto con a lo sumo $D\cdot70/220=7{,}1$\,kN, menos que $\Delta N_p$. Lado seguro, $\Delta N_x$ y $\Delta N_p$ en el mismo bulón: $\Delta N=48{,}7$\,kN. ISO tabla 16, M20, caso III (I-9), interpolada en $l_g=94{,}9$\,mm: $N_a=79{,}4$\,kN.
+La mitad traccionada ($D$ hacia arriba) hace girar la placa sobre el borde del patín ($z=100$) y carga el bulón opuesto con a lo sumo $D\cdot70/220=7{,}1$\,kN, menos que $\Delta N_p$. \textbf{Control por Kulak (I-8).} Kulak §17.5, ec.~17.5 (Douty y McGuire), fuerza de palanca $Q$ en una unión T con placa de espesor $t$, ancho por bulón $w$, $a$ del bulón al punto de palanca y $b$ del bulón a la cara del alma: $Q/T=\left[\tfrac12-\tfrac{w t^4}{30 a b^2 A_b}\right]\big/\left[\tfrac ab\left(\tfrac a{3b}+1\right)+\tfrac{w t^4}{6 a b^2 A_b}\right]$. Con $t=38{,}1$, $w=200$, $a=20$ (borde del patín), $b=34$ (cara del poste) y $A_b=314$\,mm²: $w t^4/(a b^2 A_b)=57{,}6$, el numerador es negativo y $Q=0$: la placa es rígida frente al bulón y no hay palanca adicional. Coincide con los ensayos de Bouwman que cita Kulak §17.3 (fig.~17.8b): con ala de 32\,mm y bulones de 20\,mm a 70\,mm del alma, prácticamente no aumenta la fuerza en el bulón hasta la separación. La ec.~17.5 es para uniones T simétricas: aquí se usa como control del modelo rígido, que da más carga y es el que se verifica.
+
+Lado seguro, $\Delta N_x$ y $\Delta N_p$ en el mismo bulón: $\Delta N=48{,}7$\,kN. ISO tabla 16, M20, caso III (I-9), interpolada en $l_g=94{,}9$\,mm: $N_a=79{,}4$\,kN.
 \[
 \Delta N\le N_a:\quad 48{,}7\le79{,}4\quad(\resultado{61\,\%})\quad\cumple
 \]
@@ -574,7 +577,6 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item Aprobación de I-8 (palanqueo; control por Kulak propuesto).
 \item Acceso de la llave a la tuerca junto al poste (CAD).
 \item Asiento de la arista y del borde del calce: sin criterio normativo; chaflán de 2\,mm y reapriete (decide el responsable).
 \item Memoria de la vía: anclaje longitudinal del extremo del riel para $F$; tramo sin durmiente (S-T02).

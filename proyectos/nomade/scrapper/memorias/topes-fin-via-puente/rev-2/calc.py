@@ -93,6 +93,10 @@ D_P = M_T / (2 * L_POST / 3)                         # resultante de cada mitad 
 dN_P = D_P * (Z_POST + B_PATIN / 2) / (Z_BUL + B_PATIN / 2)   # palanqueo: placa rígida que gira contra el borde opuesto del patín
 dN_P_UP = D_P * (Z_POST - B_PATIN / 2) / (Z_BUL + B_PATIN / 2)   # mitad traccionada: gira sobre el borde del patín z = 100 (cota del bulón opuesto)
 dN = dN_X + dN_P
+# control Kulak (Guide 2.ª ed., §17.5, ec. 17.5, Douty–McGuire): palanqueo de T-stub; a: bulón–punto de palanca (borde del patín z 100), b: bulón–cara del poste (z 154)
+A_K, B_K, W_K, AB_K = Z_BUL - B_PATIN / 2, Z_POST - T_POST / 2 - Z_BUL, L_POST / 2, math.pi * D_B ** 2 / 4
+TERM_K = W_K * T_BASE ** 4 / (A_K * B_K ** 2 * AB_K)
+Q_T_K = max(0.0, (0.5 - TERM_K / 30) / ((A_K / B_K) * (A_K / (3 * B_K) + 1) + TERM_K / 6))
 H_AIRE = H_ALA_AR - PEND_BAR * (Z_BUL - Z_AR)          # hueco entre placa base y barra en el bulón
 LG = T_BAR + H_AIRE + T_BASE + 2 * T_ARAND
 TAB16 = [(88, 76.3), (94, 79.0), (100, 82.0)]       # ISO tabla 16, M20, caso III [mm, kN]
@@ -204,6 +208,7 @@ B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.3.4, §3.3.7, §5.3, §6.1 y t
                      fila('CIRSOC 301-2018', 'J.2 (filete), J.3.4 y tabla J.3.4, J.3.8, J.3.9, tabla J.3.1', 'Leído 14/12'),
                      fila('Shigley, 9.ª ed. (esp.)', 'Tablas 9-2 (caso 2) y 9-4; ec. (3-40)', 'Leído 14/12'),
                      fila('DIN 536-1:1991', 'Tabla 1 y figura 1, A75: $h_1$, $b_1$, $b_2$, $f_2$, $f_3$', 'Leída 14/12'),
+                     fila('Kulak, Fisher, Struik, 2.ª ed. (2001)', '§17.3 (Bouwman, fig.~17.8) y §17.5, ec.~17.5', 'Leído 14/12; control'),
                      fila('VDI 2230 (secundaria)', 'Área de corte de la rosca', 'Vía BPJ (S-T06)')]
 B['INTERPRETACIONES'] = ['\\item I-1 (aprobada, D-TR13): llegada al tope con motores = bloqueo de ISO §3.3.4, caso III, $\\mu=0{,}25$; sin efecto paragolpes por §3.3.7 (' + fm(V_50HZ / 60, 2) + '\\,m/s a 50\\,Hz $<0{,}5$\\,m/s). Condición: variador $\\le60$\\,Hz.',
                          '\\item I-2 (D-TR13): una testera sola contra el tope no se considera («no debería suceder»). $F=0{,}25\\,P$ de las 2 ruedas del riel.',
@@ -212,7 +217,7 @@ B['INTERPRETACIONES'] = ['\\item I-1 (aprobada, D-TR13): llegada al tope con mot
                          '\\item I-5 (rechazada; D-TR13): el F-24 lleva los valores de la IRAM-IAS U 500-503: $R_p=225\\MPa$ para $16<e\\le40$.',
                          '\\item I-6 (aprobada): siempre rompe antes el bulón que la rosca.',
                          '\\item I-7 (aprobada, D-TR14: la peor relación): la tabla 10 de ISO da $\\sigma_w$ para Fe 360 y Fe 430, no para F-24. Se toma la menor relación $\\sigma_w/R_p$ de la tabla (Fe 430, filete caso III: $153/275=' + fm(R_W, 3) + '$) por la fluencia IRAM: $\\sigma_w=' + fm(SW['trac'], 1) + '$\\,MPa. Con la relación del Fe 360 sería ' + fm(SW_ALT['trac'], 1) + '\\,MPa.',
-                         '\\item I-8 (\\textbf{a confirmar}): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.',
+                         '\\item I-8 (aprobada con control por Kulak, D-TR14): palanqueo de la placa base por el poste exterior: placa rígida que gira contra el borde opuesto del patín (mitad comprimida) o sobre el borde del patín (mitad traccionada). La norma no da método.',
                          '\\item I-9 (aprobada, D-TR14): $N_a$ de ISO tabla 16 (chapas macizas, §6.3.2) aplicada a un paquete con hueco bajo la barra (' + fm(H_AIRE, 1) + '\\,mm): extrapolación.']
 B['TABLA_DATOS'] = [fila('Carga de las 2 ruedas de un riel', f"{fm(PR['P'],1)}\\,kN sin $\\nu$", f"RISA V19\\_V2, {PR['pos'].replace('_',' ')}, LC {PR['lc']} (caso {PR['caso']})"),
                     fila('Coeficiente de bloqueo', '$\\mu=0{,}25$', 'ISO §3.3.4'),
@@ -319,7 +324,9 @@ Palanqueo transversal (H1, I-8): el poste está en $z=170$, por fuera del bulón
 \[
 \Delta N_p=D\,\frac{z_{poste}+100}{z_{bul}+100}=""" + fm(D_P / 1e3, 1) + r"""\cdot\frac{270}{220}=""" + fm(dN_P / 1e3, 1) + r"""\,\text{kN}
 \]
-La mitad traccionada ($D$ hacia arriba) hace girar la placa sobre el borde del patín ($z=100$) y carga el bulón opuesto con a lo sumo $D\cdot70/220=""" + fm(dN_P_UP / 1e3, 1) + r"""$\,kN, menos que $\Delta N_p$. Lado seguro, $\Delta N_x$ y $\Delta N_p$ en el mismo bulón: $\Delta N=""" + fm(dN / 1e3, 1) + r"""$\,kN. ISO tabla 16, M20, caso III (I-9), interpolada en $l_g=""" + fm(LG, 1) + r"""$\,mm: $N_a=""" + fm(NA / 1e3, 1) + r"""$\,kN.
+La mitad traccionada ($D$ hacia arriba) hace girar la placa sobre el borde del patín ($z=100$) y carga el bulón opuesto con a lo sumo $D\cdot70/220=""" + fm(dN_P_UP / 1e3, 1) + r"""$\,kN, menos que $\Delta N_p$. \textbf{Control por Kulak (I-8).} Kulak §17.5, ec.~17.5 (Douty y McGuire), fuerza de palanca $Q$ en una unión T con placa de espesor $t$, ancho por bulón $w$, $a$ del bulón al punto de palanca y $b$ del bulón a la cara del alma: $Q/T=\left[\tfrac12-\tfrac{w t^4}{30 a b^2 A_b}\right]\big/\left[\tfrac ab\left(\tfrac a{3b}+1\right)+\tfrac{w t^4}{6 a b^2 A_b}\right]$. Con $t=""" + fm(T_BASE, 1) + r"""$, $w=""" + fm(W_K, 0) + r"""$, $a=""" + fm(A_K, 0) + r"""$ (borde del patín), $b=""" + fm(B_K, 0) + r"""$ (cara del poste) y $A_b=""" + fm(AB_K, 0) + r"""$\,mm²: $w t^4/(a b^2 A_b)=""" + fm(TERM_K, 1) + r"""$, el numerador es negativo y $Q=""" + fm(Q_T_K, 0) + r"""$: la placa es rígida frente al bulón y no hay palanca adicional. Coincide con los ensayos de Bouwman que cita Kulak §17.3 (fig.~17.8b): con ala de 32\,mm y bulones de 20\,mm a 70\,mm del alma, prácticamente no aumenta la fuerza en el bulón hasta la separación. La ec.~17.5 es para uniones T simétricas: aquí se usa como control del modelo rígido, que da más carga y es el que se verifica.
+
+Lado seguro, $\Delta N_x$ y $\Delta N_p$ en el mismo bulón: $\Delta N=""" + fm(dN / 1e3, 1) + r"""$\,kN. ISO tabla 16, M20, caso III (I-9), interpolada en $l_g=""" + fm(LG, 1) + r"""$\,mm: $N_a=""" + fm(NA / 1e3, 1) + r"""$\,kN.
 \[
 \Delta N\le N_a:\quad """ + fm(dN / 1e3, 1) + r"""\le""" + fm(NA / 1e3, 1) + r"""\quad(\resultado{""" + pct(U_NA) + r"""})\quad""" + estado(U_NA) + r"""
 \]
@@ -404,7 +411,7 @@ B['TABLA_RESUMEN'] = [fila('Fuerza de diseño', f"{fm(F/1e3,1)} kN ($\\mu P_{{ri
                       fila('Arista sobre el ala', 'no verificado', '—'),
                       fila('CIRSOC: deslizamiento / filete', f"{pct(U_CIR_DESL)} / {pct(U_CIR_W)}", estado(max(U_CIR_DESL, U_CIR_W))),
                       fila('Shigley: filete poste–base', pct(U_SH), estado(U_SH)), fila('FS deslizamiento', fm(1 / (U_DESL_LO * NUT_III), 2), '—')]
-B['PENDIENTES'] = ['\\item Aprobación de I-8 (palanqueo; control por Kulak propuesto).', '\\item Acceso de la llave a la tuerca junto al poste (CAD).',
+B['PENDIENTES'] = ['\\item Acceso de la llave a la tuerca junto al poste (CAD).',
                    '\\item Asiento de la arista y del borde del calce: sin criterio normativo; chaflán de 2\\,mm y reapriete (decide el responsable).',
                    '\\item Memoria de la vía: anclaje longitudinal del extremo del riel para $F$; tramo sin durmiente (S-T02).',
                    '\\item Certificado de las tuercas ISO 4775 clase 10 (S-T05).', '\\item Final de carrera y límite de 60\\,Hz del variador (I-1): control, de terceros.',
