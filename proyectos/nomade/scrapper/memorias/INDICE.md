@@ -27,6 +27,8 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
 | `motores-traslacion-puente/rev-1/` | 2026-12-11 | Motores de traslación del puente con V19_V2 | A verificar |
+| `rueda-riel-puente/rev-7/` | 2026-12-14 | Rueda–riel del puente, clase T6 (10 035 h), 20 m/min, riel grado 880: desgaste 101 % (NO verifica con Rm 570; 90 % con Rm > 600) | A verificar |
+| `motores-traslacion-puente/rev-2/` | 2026-12-14 | Motores TEM 5,5 kW a 1440 rpm; adherencia rueda por rueda 61 % (ISO μ 0,25), FEM 76 %; par 32–58 % | A verificar |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |

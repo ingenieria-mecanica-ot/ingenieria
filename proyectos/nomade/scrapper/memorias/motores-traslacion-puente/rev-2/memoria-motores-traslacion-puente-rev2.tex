@@ -1,0 +1,451 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Motores de traslación del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Testera comercial de 80 t: 4 motores TEM MS112M1-4 de 5,5 kW, caja 1:30 y corona--piñón Z58/Z38 — fuerzas de RISA V19\_V2}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Motores de traslación del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{2}
+\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+(1) Par en el motor & $M=F\,r/(n_m\,i\,\eta)\le M_N$\\
+(2) Adherencia & $(F/4)/P_{rueda}\le\mu$\\
+(3) Velocidad & $v=\pi D\,n/i$\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+(1) Par del motor, $\eta=0{,}9$\supu{S2} & 32\,\% & \cumple\\
+(1) Rendimiento mínimo necesario & 0{,}29 & —\\
+(2) Adherencia, ISO $\mu=0{,}25$ & 61\,\% & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994 §3.3.4 y §5.3 (rige)\\
+Complementarias & FEM 2.131/2.132 (1997) §2-5 y §2-2.3.4 (control)\\
+Cargas & RISA V19\_V2 (contrapeso 35\,kN): reacciones Z e Y, 4 apoyos, / $\nu$\\
+Geometría & STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda», banda Ø250\\
+Cálculo & \texttt{reacciones\_xyz\_v19.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S2 rendimiento de la transmisión; S-033 estructura del reporte RISA.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar que los 4 motorreductores de la testera comercial de 80\,t pueden mover el puente con las fuerzas de traslación de RISA V19\_V2 (contrapeso de 35\,kN) (par del motor, potencia y velocidad) y que la adherencia rueda--riel alcanza para transmitir esa fuerza.
+
+\textbf{Fuera del alcance:} dientes de la corona y el piñón, caja reductora, rodamientos y eje (componentes comerciales del proveedor); freno; variador; rueda--riel (memoria propia).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0 & 14 de diciembre de 2026 & Primera emisión, con RISA V19 y la relación de la testera dada por el responsable (9/12).\\
+1 & 14 de diciembre de 2026 & Cargas de RISA V19\_V2 con contrapeso de 35\,kN (datos finales, 9/12). DERECHA-CENTRO de la corrida V19\_V2\_Roz (con rozamiento cinta--puente en el caso II). Resultados prácticamente iguales a la Rev.~0.\\
+2 & 14 de diciembre de 2026 & Revisión independiente (11/12) y datos del responsable (14/12): motor TEM MS112M1-4 de 5,5\,kW a 1440\,rpm (cierra S1); velocidad 20\,m/min (R-06); adherencia rueda por rueda; rige ISO $\mu=0{,}25$ con FEM 0,20 de control (D-TR11); se quita FEM 3-7 (es contra el arrastre por viento, no de tracción).\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §3.3.4 ($\mu=0{,}25$, rige); §5.3 ($\nu$) & Leída el 9/12\\
+FEM 2.131/2.132 (1997) & §2-5 y tabla T.2-5.1.3 (casos de carga del mecanismo de traslación); §2-2.3.4 ($\mu=0{,}20$, control); §2-4.2.1 (roces) & Leída el 9/12 y el 14/12 (.md Docling)\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item La fuerza que tienen que hacer los motores es la suma de las reacciones Z de los apoyos de RISA en cada combinación, dividida por su $\nu$: RISA restringe Z en un apoyo por riel (N1 y N2) y esa reacción es la que transmiten las ruedas. — Estado: \conf.
+\item Los casos I y II de FEM para el mecanismo (T.2-5.1.3) se toman iguales a los casos estructurales I y II de RISA. El caso III (bloqueo de una rueda, LC 62--65) es una carga que se origina en el deslizamiento de las ruedas y no una fuerza que los motores tengan que vencer: se informa y no se verifica como demanda. — Estado: \conf.
+\item Límite del motor: el par nominal $M_N$ (servicio continuo). El arranque con variador puede dar más; no se cuenta. — Estado: lado seguro, \conf.
+\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: \conf\ (D-TR11, 14/12).
+\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 no se usan: no son casos de la ISO para este mecanismo.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Motores & 4 × TEM MS112M1-4, 7{,}5\,HP = 5{,}5\,kW, $\eta_{mot}=83{,}4$\,\% & Responsable 14/12\\
+Velocidad del motor & 1\,440\,rpm (4 polos, 50\,Hz) & Placa (responsable 14/12)\\
+Velocidad de trabajo & 20\,m/min & Requisito R-06 (D-TR9)\\
+Par nominal & $M_N=P/\omega=36{,}47$\,N·m & Cálculo\\
+Reducción & $i=30\cdot58/38=45{,}789$ & Responsable 9/12\\
+Rendimiento de la transmisión & $\eta$ desconocido\supu{S2} & Se da el mínimo necesario\\
+Rueda & banda Ø250, $r=125\mm$ & D-39; STEP\\
+Fuerzas & reacciones Z e Y de RISA / $\nu$ & RISA V19\_V2, 7 corridas\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Factores en juego}
+% =====================================================================
+Regla del responsable (9/12): se identifica cada factor, por qué entra y si corresponde.
+\begin{table}[H]\centering\small\caption{Factores de la verificación de los motores.}
+\begin{tabular}{@{}p{2.6cm}p{2.3cm}p{5.4cm}p{2.4cm}@{}}\toprule
+Factor & Valor & Origen y función & ¿Entra acá?\\\midrule
+$\nu$ de ISO 5049-1 & I 1,5; II 1,33; III 1,2 & §5.3: seguridad de la estructura; RISA la lleva multiplicando las cargas & No: se quita (/ $\nu$)\\
+$\eta$ de la transmisión & desconocido & Pérdidas en la caja 1:30 y la corona--piñón & Sí: se da el mínimo\\
+$\mu$ rueda--riel & 0,25 (ISO); 0,20 (FEM) & ISO 5049-1 §3.3.4 rige (D-TR11); FEM 2-2.3.4 control. FEM 3-7 (0,14) no aplica: es contra el arrastre por viento & Sí\\
+Margen del motor & $M_N$ & Sin el extra de arranque del variador & Lado seguro\\\bottomrule
+\end{tabular}\end{table}
+Con las fuerzas tal como salen de RISA (con $\nu$) la fuerza máxima de caso II sería 20{,}72\,kN en lugar de 15{,}58\,kN; el uso del motor subiría en la misma proporción (1,33). Los motores son un mecanismo: el $\nu$ de la estructura no les corresponde.
+
+% =====================================================================
+\section{Velocidad}
+% =====================================================================
+\[ v=\frac{\pi\,D\,n_m}{i}=\frac{\pi\cdot0{,}250\cdot1\,440}{45{,}789}=\resultado{24{,}7\,\text{m/min}} \]
+Es coherente con la banda de Ø250 (D-39) y la relación total. El requisito de trabajo es 20\,m/min (R-06): el variador baja la frecuencia a unos 40{,}5\,Hz. Con la banda de Ø300 daría 29{,}6\,m/min.
+
+% =====================================================================
+\section{Fuerza de traslación}
+% =====================================================================
+Es la suma de las reacciones Z (dirección de traslación) de los apoyos de la testera en cada combinación de RISA V19\_V2. Incluye lo que cada caso tiene: avance del redler contra la pila e inercia de arranque (caso I), más resistencia a la traslación y esviaje (caso II).
+\begin{table}[H]\centering\small\caption{Fuerza de traslación máxima por caso [kN] y carga vertical total en esa combinación.}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Caso & Corrida y combinación & $F$ con $\nu$ & $F$ sin $\nu$ & $\sum P$ sin $\nu$\\\midrule
+I & CENTRADO / 35, LC 8 & 13{,}91 & 9{,}27 & 245{,}7\\
+II & RUEDA DER - CENTRO IZQUIERDO / 35, LC 50 & 20{,}72 & 15{,}58 & 239{,}9\\
+III & CENTRADO / 35, LC 64 & 32{,}73 & 27{,}28 & 239{,}9\\
+Servicio (94--96) & CENTRADO / 35, LC 96 & 9{,}05 & 9{,}05 & 245{,}3\\
+\bottomrule\end{tabular}\end{table}
+Fuerza de diseño de los motores: $F=15{,}58$\,kN (caso II, sin $\nu$). El caso III (bloqueo de una rueda, 27{,}3\,kN) sale del deslizamiento de las ruedas y no es demanda de los motores (interpretación 2).
+
+% =====================================================================
+\section{Par y potencia del motor}
+% =====================================================================
+\begin{gather*}
+M_N=\frac{P}{\omega}=\frac{5\,500\,\text{W}}{1\,440\cdot2\pi/60\,\text{rad/s}}=36{,}47\,\text{N·m}\\
+M=\frac{F\,r}{n_m\,i\,\eta}=\frac{15\,575\cdot0{,}125}{4\cdot45{,}789\,\eta}=\frac{10{,}63}{\eta}\,\text{N·m}\ \le\ M_N\quad\Rightarrow\quad\eta\ge\resultado{0{,}29}
+\end{gather*}
+Unidades: N·m/(1) = N·m. Uso con $\eta=0{,}9$ (reductor de engranajes helicoidales): 32\,\%; con $\eta=0{,}7$: 42\,\%; con $\eta=0{,}5$ (sinfín de baja eficiencia): 58\,\%. \cumple\ para cualquier transmisión razonable.
+
+Potencia en la llanta: $F\,v=15{,}58\cdot0{,}333=5{,}19$\,kW contra $4\cdot5{,}50=22{,}00$\,kW instalados. Orden de magnitud: con roce de rodadura de ruedas con rodamientos ($\mu\le0{,}01$, FEM 2-4.2.1) mover las 24\,t del puente pide unos 2{,}4\,kN; el resto de los 15{,}6\,kN es avance contra la pila, inercia y esviaje.
+
+% =====================================================================
+\section{Adherencia rueda--riel}
+% =====================================================================
+Las 4 ruedas son motrices y los 4 motores, iguales y con el mismo variador, dan el mismo par: cada rueda transmite $F/4$. Manda la rueda con menos carga vertical en la misma combinación (interpretación 4). Rueda más exigida: N1, IZQUIERDA / 35, LC 48 (sin $\nu$):
+\[ \mu_{nec}=\frac{F/4}{P_{rueda}}=\frac{3{,}89}{25{,}5}=0{,}153\ \le\ 0{,}25\ (\text{ISO 5049-1 §3.3.4})\quad(\resultado{61\,\%})\quad\cumple \]
+Unidades: kN/kN = 1. Control FEM 2-2.3.4 ($\mu=0{,}20$): 76\,\% \cumple. Caso I: $\mu=0{,}080$ (rueda N1); caso II: $\mu=0{,}153$ (rueda N1); servicio 94--96: $\mu=0{,}080$. La rueda se descarga cuando el carro con el contrapeso de 35\,kN está en el extremo opuesto.
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+Velocidad, 1440\,rpm & 24{,}7 m/min (trabajo 20) & \cumple\\
+(1) Par, $\eta=0{,}9$ / 0,5 & 32\,\% / 58\,\% & \cumple\\
+Rendimiento mínimo & 0{,}29 & —\\
+(2) Adherencia, ISO (FEM) & 61\,\% (76\,\%) & \cumple\\
+Potencia en llanta & 5{,}19 de 22{,}0 kW & \cumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\nu$ es 15{,}6\,kN y pide en cada motor 10{,}6\,N·m/$\eta$ contra 36{,}5\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que 0{,}29 (con $\eta=0{,}9$ el uso es 32\,\%; con 0,5, 58\,\%). La adherencia pide $\mu=0{,}153$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 (61\,\%; control FEM 0,20: 76\,\%). Falta el rendimiento real de la caja 1:30 (S2) para cerrar; con cualquier caja de engranajes verifica.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S1 & Velocidad nominal del motor & 1440 rpm (TEM MS112M1-4) & Responsable 14/12 & Par nominal & cerrado\\
+S2 & Rendimiento de la transmisión & desconocido; mínimo 0{,}29 & Sin hoja de datos & Par del motor & a verificar\\
+S-023 & Entre ejes de la testera & 3000 mm en RISA; 2594 mm en el STEP & STEP (13/12); se usan las reacciones de RISA tal cual (D-46) & Reparto entre ruedas (adherencia) & cerrado\\
+S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las reacciones & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados & RISA V19\_V2 y relación del responsable\\
+Cláusulas & FEM e ISO leídas en la sesión\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Hecho (velocidad y roce de rodadura)\\
+Revisión independiente & Pendiente\\
+Supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Hoja de datos del motorreductor (proveedor de la testera): rendimiento de la caja 1:30 y par de arranque (S2).
+\item Dientes de la corona y el piñón Z58/Z38 m5: los garantiza el proveedor; no se verifican acá.
+\item Freno y rampa de frenado: fuera de esta memoria (topes de fin de vía).
+\item Revisión independiente y revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{reacciones\_xyz\_v19.py}: reacciones X, Y, Z de los 4 apoyos en las 7 corridas V19\_V2 (bloque de reacciones).
+\item \texttt{calc.py}: cálculo y memoria, con autocontrol (\texttt{assert}).
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}
