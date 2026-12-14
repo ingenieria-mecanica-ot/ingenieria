@@ -19,7 +19,7 @@ for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):
                 mem[r[1]] = r[2:]
             elif n == 10 and r[3] in ('I', 'J'):
                 if r[1] != '': lc = int(r[1]); m = r[2]
-                if m in BAR and (lc <= 68 or lc in (94, 95, 96)):   # 94–96: servicio sin mayorar (control de factores, Rev. 4)
+                if m in BAR and (lc <= 68 or 94 <= lc <= 132):   # 94–96 servicio; 97–132 casos II con rozamiento cinta–puente invertido (solo en la corrida _Roz)
                     E.setdefault(m, {}).setdefault(str(lc), {}).setdefault(r[3], list(map(float, r[4:10])))
     out[pos] = dict(mem=mem, E=E, coord={k: coord.get(k) for v in mem.values() for k in v if isinstance(k, str) and k.startswith('N')})
     print(pos, {b: mem.get(b, '?')[:3] for b in BAR})

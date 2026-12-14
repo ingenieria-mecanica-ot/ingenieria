@@ -232,7 +232,7 @@ Verificación & Uso & Estado\\\midrule
 Norma base & ISO 5049-1 §3.2.5 y §3.3.4 (rige); FEM 2.131 §2-4 y §2-5\\
 Complementarias & ISO 5049-1 §3.1.6.2, §3.1.7 y §5.3; FEM §2-2.3.4 y §2-4.2.1 (control)\\
 Cargas & RISA V19\_V2 (contrapeso 35\,kN): 4 vínculos de rueda M508--M511, / $\nu$\\
-Geometría & Nudos de RISA (trocha 1500, entre ejes 2500); rueda DRS 200\\
+Geometría & Nudos de RISA (trocha 1500, entre ejes 2500; S3); rueda DRS 200\\
 Cálculo & \texttt{cargas\_carro\_v19v2.py}, \texttt{calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} — \FechaRev\\
@@ -242,7 +242,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S1 (S-C01) rendimiento e inercia del motorreductor del carro; S2 (S-C02) pendiente de la vía del carro; S-033 estructura del reporte RISA.
+S1 (S-C01) rendimiento e inercia del motorreductor del carro; S2 (S-C02) pendiente de la vía del carro; S3 (S-C04) trocha y entre ejes del carro; S-033 estructura del reporte RISA.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -289,9 +289,10 @@ FEM 2.131/2.132 (1997) & T.2-5.1.3 (casos del mecanismo de traslación); §2-2.1
 %% BEGIN:INTERPRETACIONES
 \item La fuerza de los motores es la suma de los cortes en X de los 4 vínculos de rueda de RISA (M508--M511), dividida por su $\nu$: es la fuerza que el carro le pasa a la vía en la dirección de traslación. Es el mismo criterio que el del puente (D-TR12). — Estado: \textbf{a aprobar}.
 \item El modelo no tiene resistencia a la traslación del carro (el puente sí: BLC 35). Se suma $0{,}03\sum P$ (ISO §3.2.5 b) en cada combinación, sin $\nu$; FEM T.2-5.1.3 pone el roce en los casos I y II del mecanismo. — Estado: \textbf{a aprobar}.
-\item Casos: I y II de RISA (LC 8--53), como en el puente (D-TR12). El II-1 (LC 18--41) trae la excavación anormal; FEM T.2-5.1.3 no la pone entre las cargas del accionamiento. Se deja dentro, del lado seguro; sin ella el caso II da 4{,}65\,kN. El caso III (bloqueo, choques) no es demanda del motor. — Estado: \textbf{a aprobar}.
+\item Casos: I y II de RISA (LC 8--53), como en el puente (D-TR12). El II-1 (LC 18--41) trae la excavación anormal; FEM T.2-5.1.3 no la pone entre las cargas del accionamiento. Se deja dentro, del lado seguro; sin ella el caso II da 4{,}65\,kN. El caso III (choques) no es demanda del motor. El bloqueo de una rueda (2-2.3.4, $\mu=0{,}20$) FEM lo pone en el caso II del accionamiento: con él se dimensiona la transmisión (pendiente). Las LC 97--132 (corrida DERECHA-CENTRO\_Roz, casos II con el rozamiento cinta--puente invertido) se controlaron: 7{,}47\,kN, no gobiernan. — Estado: \textbf{a aprobar}.
 \item Adherencia: motores iguales con un variador, cada rueda motriz transmite $F/n$ y manda la menos cargada de la misma combinación (D-TR11). — Estado: criterio aprobado para el puente (D-TR11).
 \item Límite del motor: potencia nominal en servicio continuo, sin el extra de arranque del variador. — Estado: lado seguro.
+\item Giro con 2 motrices de un solo riel: RISA restringe X en las 4 ruedas; con motrices solo en $z=+750$, las fuerzas X que RISA da en las ruedas del otro riel, más su roce, las toman las pestañas de los dos ejes como un par: $H=M/b$. Es una lectura de las fuerzas de RISA con otra condición de borde, no un modelo propio; se confirma con una corrida del modelo del carro solo con X restringido en M508 y M511 (CLAUDE.md la admite). — Estado: \textbf{a aprobar}.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -341,7 +342,7 @@ Carga básica & Combinaciones & $F_X$ & Comentario\\\midrule
 Pesos (L1, L4) & (LC 16 + LC 17)/3 & 0{,}17 & —\\
 Inercia de arranque X del carro (BLC 15) & (LC 14 − LC 15)/3 & 1{,}62 & $a=0{,}168$\,m/s²\\
 Excavación lateral X normal (BLC 7) & (LC 10 − LC 9)/3 & 2{,}22 & ISO §3.1.4\\
-Excavación normal (BLC 6) & (LC 12 − LC 16)/1,5 & 0{,}03 & —\\
+Excavación normal y avance Z (BLC 6 + 8) & (LC 12 − LC 16)/1,5 & 0{,}03 & —\\
 Esviaje del carro (BLC 21) & (LC 42 − LC 44)/2,66 & 0{,}01 & Transversal\\
 Inercia Z, puente y carro (L7) & (LC 16 − LC 17)/3 & 0{,}00 & Transversal\\\bottomrule
 \end{tabular}\end{table}
@@ -357,7 +358,7 @@ II & RUEDA IZQ - CENTRO DERECHO / 35, LC 18 & 4{,}51 & 105{,}0 & 3{,}15 & 7{,}66
 III & RUEDA IZQ - CENTRO DERECHO / 35, LC 62 & 12{,}17 & 99{,}6 & 2{,}99 & 15{,}16\\
 Servicio (94--96) & RUEDA IZQ - CENTRO DERECHO / 35, LC 94 & 0{,}04 & 105{,}4 & 3{,}16 & 3{,}20\\
 \bottomrule\end{tabular}\end{table}
-Fuerza de diseño: $F=\max(F_I,F_{II})=\resultado{7{,}66\,\text{kN}}$ (RUEDA IZQ - CENTRO DERECHO / 35, LC 18). Sin la excavación anormal (control FEM): 4{,}65\,kN. Orden de magnitud: el carro pesa 10{,}7\,t; con el roce de FEM para ruedas con rodamientos (0,01) moverlo pide 1{,}05\,kN; el resto es excavación lateral, inercia y el 0,03 de ISO.
+Fuerza de diseño: $F=\max(F_I,F_{II})=\resultado{7{,}66\,\text{kN}}$ (RUEDA IZQ - CENTRO DERECHO / 35, LC 18). Sin la excavación anormal (control FEM): 4{,}65\,kN. Orden de magnitud: la carga vertical total sobre las ruedas en servicio es $\sum P=105{,}4$\,kN (carro, redler, contrapeso y material); con el roce de FEM para ruedas con rodamientos (0,01; si las ruedas los tienen) moverla pide 1{,}05\,kN; el resto es excavación lateral, inercia y el 0,03 de ISO.
 
 \subsection{Lo que RISA no tiene}
 \begin{description}
@@ -382,7 +383,9 @@ Con 4 motrices no alcanza: cuando el redler excava, el carro se apoya sobre el l
 \[ \mu_{nec}=\frac{F/2}{P_{rueda}}=\frac{3{,}78}{37{,}5}=0{,}101\ \le\ 0{,}25\quad(\resultado{40\,\%})\quad\cumple \]
 Control FEM 2-2.3.4 ($\mu=0{,}20$): 50\,\%. Unidades: kN/kN = 1.
 
-Traccionar un solo riel genera un par de giro $F\cdot t/2$ que toman las pestañas de los dos ejes: $H=F\,t/(2\,b)=7{,}66\cdot1{,}5/(2\cdot2{,}5)=2{,}30$\,kN por eje. Esta fuerza lateral se verifica con las pestañas en la memoria rueda--riel del carro.
+Traccionar un solo riel genera un par de giro que toman las pestañas de los dos ejes (interpretación 6). RISA restringe X en las 4 ruedas; las fuerzas X que da en las ruedas del riel $z=-750$ (M509 y M510), más su roce, son las que ese riel ya no puede tomar. Máximo: IZQUIERDA / 35, LC 44, $\sum V_X=-8{,}24$\,kN y roce 0{,}61\,kN:
+\[ H=\frac{M}{b}=\frac{(8{,}24+0{,}61)\cdot1{,}5}{2{,}5}=\resultado{5{,}31\,\text{kN por eje}} \]
+Unidades: kN·m/m = kN. Incluye el par del esviaje y de la inercia que RISA reparte con fuerzas X opuestas en los dos rieles. Solo por la tracción, con toda la resistencia en el riel no motriz, sería $F\,t/b=4{,}60$\,kN. Esta fuerza lateral entra en la verificación de pestañas de la rueda--riel del carro y se confirma con la corrida del carro solo con X restringido en las ruedas motrices.
 
 % =====================================================================
 \section{Potencia, par y motor}
@@ -412,7 +415,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Dos ruedas motrices, las del lado más cargado (z = +750 en RISA), con dos motorreductores iguales de 2{,}2\,kW en un variador. La traslación pide 7{,}66\,kN y 2{,}55\,kW en las llantas; con $\eta=0{,}7$, 1{,}82\,kW por motor. La adherencia pide $\mu=0{,}101$ contra 0,25 de ISO (40\,\%). Con las 4 ruedas motrices no alcanza: en el caso I la rueda del lado opuesto queda con 2{,}7\,kN y pediría $\mu=0{,}47$. Par en cada rueda motriz 383\,N·m a 31{,}8\,rpm (relación $\approx45$ con un motor de 4 polos).
+\textbf{Recomendación.} Depende de las interpretaciones 1, 2, 3 y 6 (a aprobar). Dos ruedas motrices, las del lado más cargado (z = +750 en RISA), con dos motorreductores iguales de 2{,}2\,kW en un variador. La traslación pide 7{,}66\,kN y 2{,}55\,kW en las llantas; con $\eta=0{,}7$, 1{,}82\,kW por motor. La adherencia pide $\mu=0{,}101$ contra 0,25 de ISO (40\,\%). Con las 4 ruedas motrices no alcanza: en el caso I la rueda del lado opuesto queda con 2{,}7\,kN y pediría $\mu=0{,}47$. Par en cada rueda motriz 383\,N·m a 31{,}8\,rpm (relación $\approx45$ con un motor de 4 polos).
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -423,6 +426,7 @@ ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrul
 %% BEGIN:TABLA_SUPUESTOS
 S1 (S-C01) & Rendimiento e inercia del motorreductor del carro & a elegir; verifica con η ≥ 0{,}58 & Motor no elegido & Potencia y arranque & a definir\\
 S2 (S-C02) & Pendiente de la vía del carro & sin fijar; 0{,}126 kN por cada 1 ‰ & Falta el requisito & Fuerza de traslación & a definir\\
+S3 (S-C04) & Trocha y entre ejes del carro & 1500 y 2500 mm & Nudos de RISA; sin STEP del carro (10.04) cotejado & Giro y reparto & a verificar\\
 S-033 & Estructura del reporte RISA & leída por formato; eje local y = X verificado con la BLC 15 & supuestos.csv & Lectura de las fuerzas & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
@@ -454,8 +458,10 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \item Aprobación de las interpretaciones 1 a 3 y del arreglo de ruedas motrices.
 \item Hoja del motorreductor elegido: rendimiento e inercia del rotor (S1).
 \item Pendiente admisible de la vía del carro (S2).
-\item Fuerza lateral de giro (2{,}30\,kN por eje) en la verificación de pestañas (rueda--riel del carro).
+\item Fuerza lateral de giro (5{,}31\,kN por eje) en la verificación de pestañas (rueda--riel del carro).
 \item Si se elige el cabezal FORVIS: diámetro de su rueda para el par y la relación.
+\item Transmisión al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3 caso II, 2-2.3.4).
+\item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (interpretación 6).
 \item Revisión independiente y revisión del responsable.
 %% END:PENDIENTES
 \end{enumerate}

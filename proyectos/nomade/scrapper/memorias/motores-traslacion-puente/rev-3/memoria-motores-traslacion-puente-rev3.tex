@@ -296,8 +296,8 @@ FEM 2.131/2.132 (1997) & §2-5 y tabla T.2-5.1.3 (casos de carga del mecanismo d
 \item Los casos I y II de FEM para el mecanismo (T.2-5.1.3) se toman iguales a los casos estructurales I y II de RISA. El caso III (bloqueo de una rueda, LC 62--65) es una carga que se origina en el deslizamiento de las ruedas y no una fuerza que los motores tengan que vencer: se informa y no se verifica como demanda. — Estado: aprobada (D-TR12, 14/12).
 \item Límite del motor: el par nominal $M_N$ (servicio continuo). El arranque con variador puede dar más; no se cuenta. — Estado: lado seguro, aprobada (D-TR12, 14/12).
 \item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: aprobada (D-TR11, 14/12). RISA restringe la traslación solo en N1 y N2 (N392 y N393 dan $Z=0$): con esa reacción tal cual, N1 llegaría a $Z/Y=0{,}31$. Ese reparto es una condición de borde del modelo, no del mecanismo: con 4 motores iguales cada rueda empuja $F/4$.
-\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 no se usan: no son casos de la ISO para este mecanismo.
-\item Caso I del mecanismo. La tabla T.2-5.1.3 de FEM pone el roce del mecanismo (2-4.2.1) en el caso I, junto con la excavación normal y la inercia. El caso I de RISA no lo trae, porque ISO 5049-1 pone la resistencia a la traslación (§3.2.5) entre las cargas adicionales del caso II de la estructura. Se suma $0{,}03\,\sum P$ (ISO §3.2.5 b, rige) de la misma combinación, sin $\nu$. No es un modelo propio: es la fórmula de la norma con las cargas de rueda de RISA. — Estado: \textbf{a aprobar}.
+\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 de la corrida DERECHA-CENTRO\_Roz son casos II ($\nu=1{,}33$) con el rozamiento cinta--puente invertido: se controlaron y no gobiernan ($F$ máx. 15{,}58\,kN).
+\item Caso I del mecanismo. La tabla T.2-5.1.3 de FEM pone el roce del mecanismo (2-4.2.1) en el caso I, junto con la excavación normal y la inercia. El caso I de RISA no lo trae, porque ISO 5049-1 pone la resistencia a la traslación (§3.2.5) entre las cargas adicionales del caso II de la estructura. Se suma $0{,}03\,\sum P$ de la misma combinación, sin $\nu$: es el valor de ISO §3.2.5 b), que rige (como en D-TR11), y coincide con FEM §2-2.2.5 para ruedas sobre riel; FEM §2-4.2.1 (0,01 con rodamientos) queda de control. No es un modelo propio: es la fórmula de la norma con las cargas de rueda de RISA. — Estado: \textbf{a aprobar}.
 %% END:INTERPRETACIONES
 \end{enumerate}
 
@@ -358,7 +358,7 @@ III & CENTRADO / 35, LC 64 & 32{,}73 & 27{,}28 & 239{,}9\\
 Servicio (94--96) & CENTRADO / 35, LC 96 & 9{,}05 & 9{,}05 & 245{,}3\\
 \bottomrule\end{tabular}\end{table}
 \subsection{Qué carga trae cada combinación}
-RISA es lineal: dos combinaciones que solo cambian el signo de una carga básica dan, restadas, el efecto de esa carga. Así se separa la fuerza Z de las 4 ruedas (corrida RUEDA DER -- CENTRO IZQUIERDO, sin $\nu$). Control: con estos valores se reconstruye la LC 50 (-20{,}71\,kN contra -20{,}72\,kN del reporte).
+RISA es lineal: dos combinaciones que solo cambian el signo de una carga básica dan, restadas, el efecto de esa carga. Así se separa la fuerza Z de las 4 ruedas (corrida RUEDA DER -- CENTRO IZQUIERDO, sin $\nu$). Control: con estos valores se reconstruye la LC 50 (los pesos se toman de L1 + L4; la LC 50 lleva L1 + L5, que solo difieren en cargas sin componente Z) (-20{,}71\,kN contra -20{,}72\,kN del reporte).
 \begin{table}[H]\centering\small\caption{Fuerza Z por carga básica de RISA [kN], sin $\nu$.}
 \begin{tabular}{@{}p{5.2cm}p{3.2cm}rp{3.6cm}@{}}\toprule
 Carga básica de RISA & Combinaciones & $F_Z$ & Valor de la norma\\\midrule
@@ -370,18 +370,18 @@ Resistencia a la traslación (BLC 35) & (LC 46 − LC 50)/2,66 & 10{,}80 & $0{,}
 \end{tabular}\end{table}
 Dos observaciones sobre el modelo, que quedan del lado seguro:
 \begin{enumerate}
-\item La resistencia a la traslación de RISA (BLC 35) vale 10{,}8\,kN $=0{,}045\,\sum P$. ISO 5049-1 §3.2.5 b) da $\mu=0{,}03$: $0{,}03\cdot239{,}9=7{,}20$\,kN. Parece cargada con el peso ya multiplicado por 1,5. Es un 50\,\% de más.
+\item La resistencia a la traslación de RISA (BLC 35) vale 10{,}8\,kN $=0{,}045\,\sum P$. ISO 5049-1 §3.2.5 b) da $\mu=0{,}03$: $0{,}03\cdot239{,}9=7{,}20$\,kN. Es un 50\,\% más que la norma; no se sabe cómo se definió la carga en el modelo (se le pregunta al responsable).
 \item La inercia de RISA usa $a=0{,}195$\,m/s² (0,02\,g). La rampa real de 10\,s a 20\,m/min (R-08) da $a=0{,}0333$\,m/s², 5{,}9 veces menos.
 \end{enumerate}
-Con los valores de la norma y la rampa real, el caso II pediría 8{,}01\,kN en lugar de 15{,}58\,kN (control; rige RISA tal cual, D-46).
+Las dos quedan del lado seguro. No se recombinan: rigen los esfuerzos de RISA tal cual (D-46).
 
 \subsection{Casos del mecanismo (FEM T.2-5.1.3)}
 \begin{description}
 \item[Caso I] excavación normal, inercia y roce del mecanismo. RISA caso I más $0{,}03\sum P$ de la misma combinación (interpretación 6): RUEDA IZQ - CENTRO DERECHO / 35, LC 8:
 \[ F_I=9{,}27+0{,}03\cdot250{,}7=\resultado{16{,}79\,\text{kN}} \]
-\item[Caso II] esviaje, inercia y resistencia a la traslación, tal como salen de RISA: $F_{II}=15{,}58$\,kN (RUEDA DER - CENTRO IZQUIERDO / 35, LC 50).
+\item[Caso II] Tal como salen de RISA, LC 18--53: $F_{II}=15{,}58$\,kN (LC 50, corrida de la tabla anterior). El caso II de RISA trae inercia y excavación anormal, que FEM no pone en el caso II del accionamiento: queda del lado seguro. Sin la excavación anormal (LC 42--53): 15{,}58\,kN.
 \end{description}
-Fuerza de diseño de los motores: $F=\max(F_I,F_{II})=16{,}79$\,kN, sin $\nu$. El caso III (bloqueo de una rueda, 27{,}3\,kN) sale del deslizamiento de las ruedas y no es demanda de los motores (interpretación 2).
+Fuerza de diseño de los motores: $F=\max(F_I,F_{II})=16{,}79$\,kN, sin $\nu$. El caso III (bloqueo de una rueda, 27{,}3\,kN) sale del deslizamiento de las ruedas y no es demanda de los motores (interpretación 2). FEM T.2-5.1.3 pone el bloqueo (2-2.3.4, $\mu=0{,}20$) en el caso II del accionamiento: con él se dimensionan caja, corona--piñón, ejes y chavetas (pendiente, del proveedor).
 
 \subsection{Lo que RISA no tiene}
 \begin{description}
@@ -404,7 +404,7 @@ Unidades: N·m/(1) = N·m. Uso con $\eta=0{,}9$ (reductor de engranajes helicoid
 P_{llanta}=F\,v=16{,}79\,\text{kN}\cdot0{,}333\,\text{m/s}=\resultado{5{,}60\,\text{kW}}\\
 P_{eje}=\frac{P_{llanta}}{\eta}=6{,}22\,\text{kW}\ (\eta=0{,}9)\quad8{,}00\,\text{kW}\ (\eta=0{,}7)\qquad P_{red}=\frac{P_{eje}}{\eta_{mot}}=7{,}46\ /\ 9{,}59\,\text{kW}
 \end{gather*}
-Unidades: kN·m/s = kW. Contra $4\cdot5{,}50=22{,}00$\,kW en los ejes: uso 36\,\% con $\eta=0{,}7$. La potencia en la red usa $\eta_{mot}=0{,}834$ (placa). Orden de magnitud: con el roce de FEM 2-4.2.1 para ruedas con rodamientos ($\mu\le0{,}01$, control) mover las 24\,t del puente pide 2{,}4\,kN; con el 0,03 de ISO, 7{,}2\,kN. El resto de los 16{,}8\,kN es avance contra la pila e inercia.
+Unidades: kN·m/s = kW. Contra $4\cdot5{,}50=22{,}00$\,kW en los ejes: uso 36\,\% con $\eta=0{,}7$. La potencia en la red usa $\eta_{mot}=0{,}834$ (placa). Orden de magnitud: con el roce de FEM 2-4.2.1 para ruedas con rodamientos ($\mu\le0{,}01$, control; si las ruedas van con rodamientos, dato del proveedor) mover la carga vertical total sobre las ruedas ($\sum P=240$\,kN: estructura, cinta, material, carro y contrapeso) pide 2{,}4\,kN; con el 0,03 de ISO, 7{,}2\,kN. El resto de los 16{,}8\,kN es avance contra la pila e inercia.
 
 % =====================================================================
 \section{Adherencia rueda--riel}
@@ -431,7 +431,7 @@ Potencia llanta / eje ($\eta$ 0,7) & 5{,}60 / 8{,}00 de 22{,}0 kW & \cumple\\
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} La traslación del puente pide 5{,}6\,kW en las llantas (6{,}2\,kW en los ejes de los motores con $\eta=0{,}9$; 8{,}0\,kW con 0,7) contra $4\times5{,}5=22$\,kW instalados. Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\nu$ es 16{,}8\,kN (caso I del mecanismo con la resistencia a la traslación de ISO, interpretación 6) y pide en cada motor 11{,}5\,N·m/$\eta$ contra 36{,}5\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que 0{,}31 (con $\eta=0{,}9$ el uso es 35\,\%; con 0,5, 63\,\%). La adherencia pide $\mu=0{,}153$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 (61\,\%; control FEM 0,20: 76\,\%). Falta el rendimiento real de la caja 1:30 (S2, S-M02) y el momento de inercia del rotor (S3) para cerrar; con cualquier caja de engranajes verifica.
+\textbf{Recomendación.} La traslación del puente pide 5{,}6\,kW en las llantas (6{,}2\,kW en los ejes de los motores con $\eta=0{,}9$; 8{,}0\,kW con 0,7) contra $4\times5{,}5=22$\,kW instalados. Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\nu$ es 16{,}8\,kN (caso I del mecanismo con la resistencia a la traslación de ISO, interpretación 6) y pide en cada motor 11{,}5\,N·m/$\eta$ contra 36{,}5\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que 0{,}31 (con $\eta=0{,}9$ el uso es 35\,\%; con 0,5, 63\,\%). La adherencia pide $\mu=0{,}153$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 (61\,\%; control FEM 0,20: 76\,\%). El resultado depende de la interpretación 6 (a aprobar; sin ella $F=15{,}58$\,kN y verifica igual). Falta el rendimiento real de la caja 1:30 (S2, S-M02) y el momento de inercia del rotor (S3) para cerrar; con cualquier caja de engranajes verifica.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -475,7 +475,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 %% BEGIN:PENDIENTES
 \item Hoja de datos del motorreductor (proveedor de la testera): rendimiento de la caja 1:30, par de arranque (S2) y momento de inercia del rotor (S3).
 \item Pendiente máxima de la vía (requisito a fijar, S4) y aprobación de la interpretación 6 (caso I del mecanismo con roce).
-\item Dientes de la corona y el piñón Z58/Z38 m5: los garantiza el proveedor; no se verifican acá.
+\item Transmisión (caja, corona--piñón Z58/Z38 m5, ejes y chavetas) al par de deslizamiento de la rueda, $0{,}20\,P$ (FEM T.2-5.1.3, caso II, 2-2.3.4): lo garantiza el proveedor; pedirlo por escrito.
 \item Freno y rampa de frenado: fuera de esta memoria (topes de fin de vía).
 \item Revisión independiente y revisión del responsable.
 %% END:PENDIENTES

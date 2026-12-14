@@ -78,8 +78,10 @@ DES = dict(L7=(Zs(PD, 16) - Zs(PD, 17)) / 3, B35=(Zs(PD, 46) - Zs(PD, 50)) / 2.6
 REC50 = 1.33 * (DES['BASE'] + DES['L7'] + DES['B33'] - DES['B35'])
 assert abs(REC50 - Zs(PD, 50)) < 0.05
 P50 = E['II']['Fy']; RAT35 = abs(DES['B35']) / P50; A_RISA = abs(DES['L7']) / sum(R[PD]['16'][n][1] for n in RUEDAS) * 1.5 * G
-F_ISO_II = abs(DES['L7']) + MU_T * P50                  # control: caso II con 0,03·ΣP de ISO en lugar del 0,045 de RISA
-F_R08_II = abs(DES['L7']) * A_R08 / A_RISA + MU_T * P50 # control: con la aceleración real de la rampa R-08
+E_FEM2 = env(range(42, 54))                             # control: caso II sin el II-1 (excavación anormal, no figura en T.2-5.1.3 para el accionamiento)
+# LC 97–132 (corrida DERECHA-CENTRO_Roz: casos II con el rozamiento cinta–puente invertido, ν 1,33): control de que no gobiernan
+ROZ = 'DERECHA-CENTRO_Roz_35'
+F_ROZ = max(abs(sum(R[ROZ][str(lc)][n][2] for n in RUEDAS)) / 1.33 for lc in range(97, 133) if str(lc) in R[ROZ])
 # masas rotantes (rotor del motor): fuerza equivalente en la llanta por cada 0,01 kg·m² de J por motor
 F_J01 = N_MOT * 0.01 * A_R08 * I_TOT**2 / (D_B / 2000)**2 / 1e3   # kN
 # inclinación de la vía (ISO §3.1.7, +20 %): por cada 1 ‰
@@ -96,7 +98,7 @@ P_EL = {eta: P_EJE[eta] / ETA_MOT for eta in (0.9, 0.7)}  # kW eléctricos
 U_ADH = max(A['I']['mu'], A['II']['mu']) / MU_ISO; U_ADH_FEM = max(A['I']['mu'], A['II']['mu']) / MU_FEM
 AG = A['I'] if A['I']['mu'] > A['II']['mu'] else A['II']
 assert 8 < F_DIS < 25 and ETA_MIN < 0.35 and 0.04 < RAT35 < 0.05 and 0.15 < A_RISA < 0.25
-print(EI, DES, RAT35, A_RISA, F_ISO_II, F_R08_II, F_J01, F_INC1, P_EJE, P_EL)
+print(EI, DES, RAT35, A_RISA, E_FEM2['F'], F_ROZ, F_J01, F_INC1, P_EJE, P_EL)
 print('RES', F_DIS, U, ETA_MIN, A['I']['mu'], A['II']['mu'], U_ADH, P_REQ, P_EJE)
 print(E, A, 'Mn', M_N, 'ETA_MIN', ETA_MIN, U, 'P', P_REQ, 'Uadh', U_ADH, U_ADH_FEM, 'V_NOM', V_NOM)
 
@@ -112,7 +114,7 @@ P = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Teste
                         f"Los motores alcanzan con mucho margen: la fuerza de traslación máxima sin $\\nu$ es {fm(F_DIS,1)}\\,kN (caso I del mecanismo con la resistencia a la traslación de ISO, interpretación 6) y pide en cada motor "
                         f"{fm(M_REQ_ETA,1)}\\,N·m/$\\eta$ contra {fm(M_N,1)}\\,N·m nominales: verifica con cualquier rendimiento de transmisión mayor que {fm(ETA_MIN,2)} "
                         f"(con $\\eta=0{{,}}9$ el uso es {pct(U[0.9])}; con 0,5, {pct(U[0.5])}). La adherencia pide $\\mu={fm(AG['mu'],3)}$ en la rueda más descargada, contra 0,25 de ISO 5049-1 §3.3.4 ({pct(U_ADH)}; control FEM 0,20: {pct(U_ADH_FEM)}). "
-                        f"Falta el rendimiento real de la caja 1:30 (S2, S-M02) y el momento de inercia del rotor (S3) para cerrar; con cualquier caja de engranajes verifica."))
+                        f"El resultado depende de la interpretación 6 (a aprobar; sin ella $F=15{{,}}58$\\,kN y verifica igual). Falta el rendimiento real de la caja 1:30 (S2, S-M02) y el momento de inercia del rotor (S3) para cerrar; con cualquier caja de engranajes verifica."))
 B = {}
 B['CASOS'] = [fila('(1) Par en el motor', '$M=F\\,r/(n_m\\,i\\,\\eta)\\le M_N$'), fila('(2) Adherencia', '$(F/4)/P_{rueda}\\le\\mu$'), fila('(3) Velocidad', '$v=\\pi D\\,n/i$'), fila('(4) Potencia', '$P=F\\,v/\\eta$')]
 B['RESUMEN_PORTADA'] = [fila('(1) Par del motor, $\\eta=0{,}9$\\supu{S2 (S-M02)}', pct(U[0.9]), estado(U[0.9])), fila('(1) Rendimiento mínimo necesario', fm(ETA_MIN, 2), '—'),
@@ -127,8 +129,8 @@ B['INTERPRETACIONES'] = ['\\item La fuerza que tienen que hacer los motores es l
                          '\\item Los casos I y II de FEM para el mecanismo (T.2-5.1.3) se toman iguales a los casos estructurales I y II de RISA. El caso III (bloqueo de una rueda, LC 62--65) es una carga que se origina en el deslizamiento de las ruedas y no una fuerza que los motores tengan que vencer: se informa y no se verifica como demanda. — Estado: aprobada (D-TR12, 14/12).',
                          '\\item Límite del motor: el par nominal $M_N$ (servicio continuo). El arranque con variador puede dar más; no se cuenta. — Estado: lado seguro, aprobada (D-TR12, 14/12).',
                          '\\item Adherencia: los 4 motores son iguales y el variador les da el mismo par, así que cada rueda transmite $F/4$; manda la rueda con menos carga vertical en esa misma combinación. El $\\mu$ que rige es el de ISO 5049-1 §3.3.4 (0,25); FEM 2-2.3.4 (0,20) va de control. El 0,14 de FEM 3-7 es la seguridad contra el arrastre por viento y no se aplica. — Estado: aprobada (D-TR11, 14/12). RISA restringe la traslación solo en N1 y N2 (N392 y N393 dan $Z=0$): con esa reacción tal cual, N1 llegaría a $Z/Y=0{,}31$. Ese reparto es una condición de borde del modelo, no del mecanismo: con 4 motores iguales cada rueda empuja $F/4$.',
-                         '\\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 no se usan: no son casos de la ISO para este mecanismo.',
-                         '\\item Caso I del mecanismo. La tabla T.2-5.1.3 de FEM pone el roce del mecanismo (2-4.2.1) en el caso I, junto con la excavación normal y la inercia. El caso I de RISA no lo trae, porque ISO 5049-1 pone la resistencia a la traslación (§3.2.5) entre las cargas adicionales del caso II de la estructura. Se suma $0{,}03\\,\\sum P$ (ISO §3.2.5 b, rige) de la misma combinación, sin $\\nu$. No es un modelo propio: es la fórmula de la norma con las cargas de rueda de RISA. — Estado: \\textbf{a aprobar}.']
+                         '\\item Combinaciones: casos I y II de RISA (LC 8--53) y servicio 94--96. Las LC 97--132 de la corrida DERECHA-CENTRO\\_Roz son casos II ($\\nu=1{,}33$) con el rozamiento cinta--puente invertido: se controlaron y no gobiernan ($F$ máx. ' + fm(F_ROZ, 2) + '\\,kN).',
+                         '\\item Caso I del mecanismo. La tabla T.2-5.1.3 de FEM pone el roce del mecanismo (2-4.2.1) en el caso I, junto con la excavación normal y la inercia. El caso I de RISA no lo trae, porque ISO 5049-1 pone la resistencia a la traslación (§3.2.5) entre las cargas adicionales del caso II de la estructura. Se suma $0{,}03\\,\\sum P$ de la misma combinación, sin $\\nu$: es el valor de ISO §3.2.5 b), que rige (como en D-TR11), y coincide con FEM §2-2.2.5 para ruedas sobre riel; FEM §2-4.2.1 (0,01 con rodamientos) queda de control. No es un modelo propio: es la fórmula de la norma con las cargas de rueda de RISA. — Estado: \\textbf{a aprobar}.']
 B['TABLA_DATOS'] = [fila('Motores', f'{N_MOT} × TEM MS112M1-4, {fm(P_HP,1)}\\,HP = {fm(P_M/1000,1)}\\,kW, $\\eta_{{mot}}={fm(ETA_MOT*100,1)}$\\,\\%', 'Responsable 14/12'),
                     fila('Velocidad del motor', f'{fm(N_M,0)}\\,rpm (4 polos, 50\\,Hz)', 'Placa (responsable 14/12)'),
                     fila('Velocidad de trabajo', f'{fm(V_MAX,0)}\\,m/min', 'Requisito R-06 (D-TR9)'),
@@ -169,7 +171,7 @@ Caso & Corrida y combinación & $F$ con $\nu$ & $F$ sin $\nu$ & $\sum P$ sin $\n
 """ + "\n".join(tab) + r"""
 \bottomrule\end{tabular}\end{table}
 \subsection{Qué carga trae cada combinación}
-RISA es lineal: dos combinaciones que solo cambian el signo de una carga básica dan, restadas, el efecto de esa carga. Así se separa la fuerza Z de las 4 ruedas (corrida RUEDA DER -- CENTRO IZQUIERDO, sin $\nu$). Control: con estos valores se reconstruye la LC 50 (""" + fm(REC50, 2) + r"""\,kN contra """ + fm(Zs(PD, 50), 2) + r"""\,kN del reporte).
+RISA es lineal: dos combinaciones que solo cambian el signo de una carga básica dan, restadas, el efecto de esa carga. Así se separa la fuerza Z de las 4 ruedas (corrida RUEDA DER -- CENTRO IZQUIERDO, sin $\nu$). Control: con estos valores se reconstruye la LC 50 (los pesos se toman de L1 + L4; la LC 50 lleva L1 + L5, que solo difieren en cargas sin componente Z) (""" + fm(REC50, 2) + r"""\,kN contra """ + fm(Zs(PD, 50), 2) + r"""\,kN del reporte).
 \begin{table}[H]\centering\small\caption{Fuerza Z por carga básica de RISA [kN], sin $\nu$.}
 \begin{tabular}{@{}p{5.2cm}p{3.2cm}rp{3.6cm}@{}}\toprule
 Carga básica de RISA & Combinaciones & $F_Z$ & Valor de la norma\\\midrule
@@ -181,18 +183,18 @@ Resistencia a la traslación (BLC 35) & (LC 46 − LC 50)/2,66 & """ + fm(abs(DE
 \end{tabular}\end{table}
 Dos observaciones sobre el modelo, que quedan del lado seguro:
 \begin{enumerate}
-\item La resistencia a la traslación de RISA (BLC 35) vale """ + fm(abs(DES['B35']), 1) + r"""\,kN $=""" + fm(RAT35, 3) + r"""\,\sum P$. ISO 5049-1 §3.2.5 b) da $\mu=0{,}03$: $0{,}03\cdot""" + fm(P50, 1) + r"""=""" + fm(MU_T * P50, 2) + r"""$\,kN. Parece cargada con el peso ya multiplicado por 1,5. Es un 50\,\% de más.
+\item La resistencia a la traslación de RISA (BLC 35) vale """ + fm(abs(DES['B35']), 1) + r"""\,kN $=""" + fm(RAT35, 3) + r"""\,\sum P$. ISO 5049-1 §3.2.5 b) da $\mu=0{,}03$: $0{,}03\cdot""" + fm(P50, 1) + r"""=""" + fm(MU_T * P50, 2) + r"""$\,kN. Es un 50\,\% más que la norma; no se sabe cómo se definió la carga en el modelo (se le pregunta al responsable).
 \item La inercia de RISA usa $a=""" + fm(A_RISA, 3) + r"""$\,m/s² (0,02\,g). La rampa real de 10\,s a 20\,m/min (R-08) da $a=""" + fm(A_R08, 4) + r"""$\,m/s², """ + fm(A_RISA / A_R08, 1) + r""" veces menos.
 \end{enumerate}
-Con los valores de la norma y la rampa real, el caso II pediría """ + fm(F_R08_II, 2) + r"""\,kN en lugar de """ + fm(E['II']['F'], 2) + r"""\,kN (control; rige RISA tal cual, D-46).
+Las dos quedan del lado seguro. No se recombinan: rigen los esfuerzos de RISA tal cual (D-46).
 
 \subsection{Casos del mecanismo (FEM T.2-5.1.3)}
 \begin{description}
 \item[Caso I] excavación normal, inercia y roce del mecanismo. RISA caso I más $0{,}03\sum P$ de la misma combinación (interpretación 6): """ + EI['p'].replace('_', ' / ') + r""", LC """ + str(EI['lc']) + r""":
 \[ F_I=""" + fm(EI['Fz'], 2) + r"""+0{,}03\cdot""" + fm(EI['Fy'], 1) + r"""=\resultado{""" + fm(EI['F'], 2) + r"""\,\text{kN}} \]
-\item[Caso II] esviaje, inercia y resistencia a la traslación, tal como salen de RISA: $F_{II}=""" + fm(E['II']['F'], 2) + r"""$\,kN (""" + lcnom('II') + r""").
+\item[Caso II] Tal como salen de RISA, LC 18--53: $F_{II}=""" + fm(E['II']['F'], 2) + r"""$\,kN (LC """ + str(E['II']['lc']) + r""", corrida de la tabla anterior). El caso II de RISA trae inercia y excavación anormal, que FEM no pone en el caso II del accionamiento: queda del lado seguro. Sin la excavación anormal (LC 42--53): """ + fm(E_FEM2['F'], 2) + r"""\,kN.
 \end{description}
-Fuerza de diseño de los motores: $F=\max(F_I,F_{II})=""" + fm(F_DIS, 2) + r"""$\,kN, sin $\nu$. El caso III (bloqueo de una rueda, """ + fm(E['III']['F'], 1) + r"""\,kN) sale del deslizamiento de las ruedas y no es demanda de los motores (interpretación 2).
+Fuerza de diseño de los motores: $F=\max(F_I,F_{II})=""" + fm(F_DIS, 2) + r"""$\,kN, sin $\nu$. El caso III (bloqueo de una rueda, """ + fm(E['III']['F'], 1) + r"""\,kN) sale del deslizamiento de las ruedas y no es demanda de los motores (interpretación 2). FEM T.2-5.1.3 pone el bloqueo (2-2.3.4, $\mu=0{,}20$) en el caso II del accionamiento: con él se dimensionan caja, corona--piñón, ejes y chavetas (pendiente, del proveedor).
 
 \subsection{Lo que RISA no tiene}
 \begin{description}
@@ -215,7 +217,7 @@ Unidades: N·m/(1) = N·m. Uso con $\eta=0{,}9$ (reductor de engranajes helicoid
 P_{llanta}=F\,v=""" + fm(F_DIS, 2) + r"""\,\text{kN}\cdot""" + fm(V_MAX / 60, 3) + r"""\,\text{m/s}=\resultado{""" + fm(P_REQ, 2) + r"""\,\text{kW}}\\
 P_{eje}=\frac{P_{llanta}}{\eta}=""" + fm(P_EJE[0.9], 2) + r"""\,\text{kW}\ (\eta=0{,}9)\quad""" + fm(P_EJE[0.7], 2) + r"""\,\text{kW}\ (\eta=0{,}7)\qquad P_{red}=\frac{P_{eje}}{\eta_{mot}}=""" + fm(P_EL[0.9], 2) + r"""\ /\ """ + fm(P_EL[0.7], 2) + r"""\,\text{kW}
 \end{gather*}
-Unidades: kN·m/s = kW. Contra $4\cdot""" + fm(P_M / 1000, 2) + r"""=""" + fm(4 * P_M / 1000, 2) + r"""$\,kW en los ejes: uso """ + pct(P_EJE[0.7] / 22) + r""" con $\eta=0{,}7$. La potencia en la red usa $\eta_{mot}=""" + fm(ETA_MOT, 3) + r"""$ (placa). Orden de magnitud: con el roce de FEM 2-4.2.1 para ruedas con rodamientos ($\mu\le0{,}01$, control) mover las """ + fm(E['II']['Fy'] / 9.81, 0) + r"""\,t del puente pide """ + fm(MU_T_FEM * E['II']['Fy'], 1) + r"""\,kN; con el 0,03 de ISO, """ + fm(MU_T * E['II']['Fy'], 1) + r"""\,kN. El resto de los """ + fm(F_DIS, 1) + r"""\,kN es avance contra la pila e inercia.
+Unidades: kN·m/s = kW. Contra $4\cdot""" + fm(P_M / 1000, 2) + r"""=""" + fm(4 * P_M / 1000, 2) + r"""$\,kW en los ejes: uso """ + pct(P_EJE[0.7] / 22) + r""" con $\eta=0{,}7$. La potencia en la red usa $\eta_{mot}=""" + fm(ETA_MOT, 3) + r"""$ (placa). Orden de magnitud: con el roce de FEM 2-4.2.1 para ruedas con rodamientos ($\mu\le0{,}01$, control; si las ruedas van con rodamientos, dato del proveedor) mover la carga vertical total sobre las ruedas ($\sum P=""" + fm(E['II']['Fy'], 0) + r"""$\,kN: estructura, cinta, material, carro y contrapeso) pide """ + fm(MU_T_FEM * E['II']['Fy'], 1) + r"""\,kN; con el 0,03 de ISO, """ + fm(MU_T * E['II']['Fy'], 1) + r"""\,kN. El resto de los """ + fm(F_DIS, 1) + r"""\,kN es avance contra la pila e inercia.
 
 % =====================================================================
 \section{Adherencia rueda--riel}
@@ -230,7 +232,7 @@ B['TABLA_RESUMEN'] = [fila('Velocidad, 1440\\,rpm', f'{fm(V_NOM,1)} m/min (traba
                       fila('Potencia llanta / eje ($\\eta$ 0,7)', f'{fm(P_REQ,2)} / {fm(P_EJE[0.7],2)} de {fm(4*P_M/1000,1)} kW', '\\cumple')]
 B['PENDIENTES'] = ['\\item Hoja de datos del motorreductor (proveedor de la testera): rendimiento de la caja 1:30, par de arranque (S2) y momento de inercia del rotor (S3).',
                    '\\item Pendiente máxima de la vía (requisito a fijar, S4) y aprobación de la interpretación 6 (caso I del mecanismo con roce).',
-                   '\\item Dientes de la corona y el piñón Z58/Z38 m5: los garantiza el proveedor; no se verifican acá.',
+                   '\\item Transmisión (caja, corona--piñón Z58/Z38 m5, ejes y chavetas) al par de deslizamiento de la rueda, $0{,}20\\,P$ (FEM T.2-5.1.3, caso II, 2-2.3.4): lo garantiza el proveedor; pedirlo por escrito.',
                    '\\item Freno y rampa de frenado: fuera de esta memoria (topes de fin de vía).', '\\item Revisión independiente y revisión del responsable.']
 B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_xyz\\_v19.py}: reacciones X, Y, Z de los 4 apoyos en las 7 corridas V19\\_V2 (bloque de reacciones).', '\\item \\texttt{calc.py}: cálculo y memoria, con autocontrol (\\texttt{assert}).']
 B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2 y relación del responsable'), fila('Cláusulas', 'FEM e ISO leídas en la sesión'), fila('Unidades', 'Hecho'),
