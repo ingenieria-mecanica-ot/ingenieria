@@ -1,0 +1,125 @@
+tipo,descripcion,x_transv_mm,y_vert_mm,z_largo_mm,extremos de barra que llegan,barra continua que pasa,chapas a menos de 250-300 mm
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-711,-918,-8322,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",702,-921,-8319,CBC + CBLT + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-711,-918,-6272,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",702,-917,-6269,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-711,-918,-4222,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",702,-917,-4219,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-711,-918,-2172,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",702,-917,-2169,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-702,-917,2169,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",711,-918,2172,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-702,-917,4219,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",711,-918,4222,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-702,-917,6269,CBC + CBL + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",711,-918,6272,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",-702,-921,8319,CBC + CBLT + CVL + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+A,"Nudo inferior tipo sobre el cordón 120×120 (G8, G3, G5)",711,-918,8322,CBC + CBL + CVC - 1 + C + BC + BL + TI,Lateral 120x120x6.35,G3 + G5×2 + G8×2
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",701,926,-8322,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-710,926,-8319,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",701,926,-6272,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-710,926,-6269,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",701,926,-4222,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-710,926,-4219,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",701,926,-2172,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-710,926,-2169,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",710,926,2169,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-701,926,2172,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",710,926,4219,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-701,926,4222,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",710,926,6269,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-701,926,6272,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",710,926,8319,CTC + CTL + CVL + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+B,"Nudo superior tipo sobre el riel HEB (G8, G4, G5, R-AL, R-ALA L500)",-701,926,8322,CTC + CTL + CVC - 2 + C + BC + BL + TS,Lateral HEB120 + Riel 2.25in,G4 + G5×2 + G8×2 + L500 + R - AL
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-739,913,-9342,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",761,913,-9342,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-739,913,-7292,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",761,913,-7292,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-739,913,-5242,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",761,913,-5242,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-739,913,-3192,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",761,913,-3192,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-739,913,-1142,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",761,913,-1142,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-761,913,1142,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",739,913,1142,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-761,913,3192,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",739,913,3192,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-761,913,5242,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",739,913,5242,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-761,913,7292,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",739,913,7292,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",-761,913,9342,M,Lateral HEB120 + Riel 2.25in,
+C,"Montante 50×50 bajo el riel HEB, a mitad de vano (paso de la rueda del carro)",739,913,9342,M,Lateral HEB120 + Riel 2.25in,
+D,Cruce de diagonales Pratt con montante (media altura),-767,19,-9344,M + BC + BCT,,
+D,Cruce de diagonales Pratt con montante (media altura),733,19,-9344,M + BC + BCT,,
+D,Cruce de diagonales Pratt con montante (media altura),-766,19,-7293,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),734,19,-7293,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-766,19,-5243,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),734,19,-5243,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-766,19,-3193,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),734,19,-3193,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-766,19,-1143,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),734,19,-1143,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-734,19,1143,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),766,19,1143,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-734,19,3193,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),766,19,3193,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-734,19,5243,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),766,19,5243,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-734,19,7293,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),766,19,7293,M + BC×2,,
+D,Cruce de diagonales Pratt con montante (media altura),-733,19,9344,M + BC + BCT,,
+D,Cruce de diagonales Pratt con montante (media altura),767,19,9344,M + BC + BCT,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,-9344,CBC + CBCT,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,-9344,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,-7294,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,-7294,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,-5244,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,-5244,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,-3194,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,-3194,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,-1144,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,-1144,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,1144,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,1144,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,3194,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,3194,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,5244,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,5244,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,7294,CBC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,7294,CTC×2,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,-954,9344,CBC + CBCT,,
+E,Cruce de diagonales horizontales 50×50 (techo y piso),0,956,9344,CTC×2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-10370,CVCT - 1 + CVCT - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-8340,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-6290,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-4240,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-2190,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,-143,CVCUP - 1 + CVCUP - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,143,CVCUP - 1 + CVCUP - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,2190,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,4240,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,6290,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,8340,CVC - 1 + CVC - 2,,
+F,Cruce de diagonales verticales en planos transversales (50×50; 80×80 en extremos),0,0,10370,CVCT - 1 + CVCT - 2,,
+G,"Extremo superior sobre el riel HEB (columna CT, Pratt, refuerzo, G7/G9/G6)",719,884,-10335,CTL + CVLT + BL + CT + R + TS,Lateral HEB120 + Riel 2.25in,G5 + G6 + G7 + G9 + L300 + R - AL
+G,"Extremo superior sobre el riel HEB (columna CT, Pratt, refuerzo, G7/G9/G6)",-711,923,-10318,CTC + CVCT - 1 + BL + CT + TS,Lateral HEB120 + Riel 2.25in,G5 + G7 + G9 + L300 + R - AL
+G,"Extremo superior sobre el riel HEB (columna CT, Pratt, refuerzo, G7/G9/G6)",732,880,10324,CTC + CVCT - 1 + BL + CT + R + TS,Lateral HEB120 + Riel 2.25in,G5 + G6 + G7 + G9 + L300 + R - AL
+G,"Extremo superior sobre el riel HEB (columna CT, Pratt, refuerzo, G7/G9/G6)",-696,927,10325,CTL + CVLT + BL + CT + TS,Lateral HEB120 + Riel 2.25in,G5 + G7 + G9 + L300 + R - AL
+H,Punta en voladizo del riel HEB (transversal TS + saliente 50×50),-723,959,-10764,S + TS,Lateral HEB120 + Riel 2.25in,L100 + R - AL
+H,Punta en voladizo del riel HEB (transversal TS + saliente 50×50),709,960,-10764,S + TS,Lateral HEB120 + Riel 2.25in,L100 + R - AL
+H,Punta en voladizo del riel HEB (transversal TS + saliente 50×50),-709,960,10764,S + TS,Lateral HEB120 + Riel 2.25in,L100 + R - AL
+H,Punta en voladizo del riel HEB (transversal TS + saliente 50×50),723,959,10764,S + TS,Lateral HEB120 + Riel 2.25in,L100 + R - AL
+I,Pie de columna de extremo sobre bridas BLT/BS (nervios N1),-708,-692,-10341,CVLT + BCT + CT + S,,BLT - G - G2 + BLT - G + BLT - UT + BS - G - G1 + BS - G - G2 + BS - G + BS - UT + N1×4
+I,Pie de columna de extremo sobre bridas BLT/BS (nervios N1),670,-746,-10307,CBCT + CVCT - 2 + BCT + CT + S,,BLT - G - G1 + BLT - G - G2 + BLT - G + BLT - UT + BS - G - G1 + BS - G - G2 + BS - G + BS - UT + N1×4
+I,Pie de columna de extremo sobre bridas BLT/BS (nervios N1),-670,-746,10307,CBCT + CVCT - 2 + BCT + CT + S,,BLT - G - G1 + BLT - G - G2 + BLT - G + BLT - UT + BS - G - G1 + BS - G - G2 + BS - G + BS - UT + N1×4
+I,Pie de columna de extremo sobre bridas BLT/BS (nervios N1),708,-692,10341,CVLT + BCT + CT + S,,BLT - G - G2 + BLT - G + BLT - UT + BS - G - G1 + BS - G - G2 + BS - G + BS - UT + N1×4
+J,Extremo del cordón 120×120 sobre brida lateral BLT,-606,-989,-10173,CBLT,Lateral 120x120x6.35,BLT - G - G1 + BLT - G - G2 + BLT - G + BLT - UT + BS - G + BS - UT
+J,Extremo del cordón 120×120 sobre brida lateral BLT,606,-989,10173,CBLT,Lateral 120x120x6.35,BLT - G - G1 + BLT - G - G2 + BLT - G + BLT - UT + BS - G + BS - UT
+K,Refuerzo 80×80 sobre brida BSR,1202,-682,-10382,R,,BSR - G - G1 + BSR - G + BSR - UT + N1×2
+K,Refuerzo 80×80 sobre brida BSR,1202,-682,10356,R,,BSR - G - G1 + BSR - G + BSR - UT + N1×2
+L,"Junta central superior: soldaduras (columna CUP, G1, G9, R-ALA, llaves ES/HS)",-704,917,0,CTC + CTL + CVCUP - 2 + CVL - UP + BC×2 + CUP-E + CUP-H + TS×2,Lateral HEB120 + Riel 2.25in,BPJ - P + BPJ - R + ES + G1×2 + G5×2 + G9×2 + HS×2 + L300×2
+L,"Junta central superior: soldaduras (columna CUP, G1, G9, R-ALA, llaves ES/HS)",705,917,0,CTC + CTL + CVCUP - 2 + CVL - UP + BC×2 + CUP-E + CUP-H + TS×2,Lateral HEB120 + Riel 2.25in,BPJ - P + BPJ - R + ES + G1×2 + G5×2 + G9×2 + HS×2 + L300×2
+M,"Junta central inferior: soldaduras (columna CUP, G2, G9, chapas EI/HI en cordón ranurado)",-705,-916,0,CBC + CBL + CVCUP - 1 + CVL - UP + BL×2 + CUP-E + CUP-H + TI×2,Lateral 120x120x6.35,EI + G2×2 + G5×2 + G9×2 + HI×2
+M,"Junta central inferior: soldaduras (columna CUP, G2, G9, chapas EI/HI en cordón ranurado)",706,-916,0,CBC + CBL + CVCUP - 1 + CVL - UP + BL×2 + CUP-E + CUP-H + TI×2,Lateral 120x120x6.35,EI + G2×2 + G5×2 + G9×2 + HI×2

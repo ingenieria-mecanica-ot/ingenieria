@@ -116,3 +116,7 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Cinta–puente: bulón pretensado con buje / bulón calibrado (escariado) | Mecanizado y tolerancias finas de terceros, costo (Fede 11/12) |
 | Sujeción barra del carro: bulón vertical desde abajo (opción 2) | No entra: por la garra solo cabe del lado interior y la rosca M12 sale 3,1 mm por el costado de la barra; agujerea el ala del HEB (fatiga 0,93) y rosca el SAE 1045 (lo roscado es F-36). D-TR19, 14/12 |
 | Sujeción barra del carro: soldadura barra–HEB (opción 3) | SAE 1045 fuera de CIRSOC 304 tabla 3.1: EPS a calificar con ensayos (el proyecto no admite ensayos); precalentamiento; barra no reemplazable. D-TR19, 14/12 |
+| Unificar la fatiga de barras Rev. 9 con la Rev. 3 de la otra sesión (HILOS §1, punto 1) | Fede, 9 dic: se calcula todo desde cero (D-54) |
+| Ciclos de la Rev. 7/8: 5,2e5 barridas en 130 locaciones y 1,3e7 entradas a la pila; clase B para la barrida y C para la entrada (Rev. 7) | Reemplazados por la cuenta de D-52 (vida 5 años, D-38, HTML de secuencias): 7,28e5 sumados → clase C |
+| 168 eventos por locación (2 dic) | El HTML de secuencias trae 210 (5 pozos × 42); Fede eligió usar el HTML (D-52) |
+| Chaflán recto a 60° en los extremos libres de R-ALA y cartelas (ISO 341) como arreglo recomendado | Verifica por ISO (0,93) pero el control CIRSOC queda en categoría E con 1,01; se recomienda el radio R > 50 mm (fatiga de barras Rev. 9) |

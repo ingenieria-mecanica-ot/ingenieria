@@ -1,0 +1,515 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Junta del larguero inferior: lengüeta EI y horquilla HI}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper — Nómade}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Junta del larguero inferior} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{6}
+\newcommand{\FechaRev}{9 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+Estados & 1708 por comprobación: 14 corridas × 2 reticulados × 61 combinaciones (LC 8–68)\\
+Estado & A VERIFICAR (D-30)\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+Deslizamiento (ISO §6.3.1) & 42\,\% & \cumple\\
+Chapas con I-J1 (ISO §5.3) & 88\,\% & \cumple\\
+HI solas, tramo de 28 mm (ISO §5.3) & \usobad{101} & \nocumple\\
+Ídem con el suplemento (PROPUESTA) & 55\,\% & \cumple\\
+Fatiga, clase C (ISO §7), con I-J1 & \usowarn{97} & \cumple\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & ISO 5049-1:1994 (rige)\\
+Complementarias & CIRSOC 301-2018 (lado a lado); Shigley (comparación final)\\
+Cargas & RISA-3D V19, 14 corridas (datos-risa/V19), LC 8–68\\
+Geometría & STEP del 7 dic 2026 (cad/)\\
+Cálculo & nucleo.py (cuentas) y calc.py (texto), esta carpeta\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S-J1 cateto de los filetes de las chapas en la ranura del larguero; S-025 curvas t.21 y t.24 digitalizadas.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verifica la junta del larguero inferior en la unión central del puente (UA-1 del inventario): la lengüeta EI de ½″ (mitad E) entre las dos chapas HI de ¼″ de la horquilla (mitad H), con 8 bulones M20 10.9 por rozamiento, en los dos reticulados ($z=\pm750$). Incluye las chapas, los filetes que las unen al larguero 120×120×6,35 dentro de sus ranuras y la fatiga del larguero, de las chapas y de los filetes. Criterios: memoria «Criterios de uniones y nudos» Rev.~1.
+
+\textbf{Fuera del alcance:} la llave superior y la inferior de la unión central (memorias 2 y 3), los nudos de x = ±63 (memoria 17) y el larguero fuera de la junta (hilo de barras).
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0–4 & nov–7 dic 2026 & Emisiones con cargas V17/V18 y reparto por modelo sólido.\\
+5 & 8 dic 2026 & Cargas V19; ISO, CIRSOC, AISC y Shigley; separación 55–56\,mm pendiente.\\
+6 & 9 dic 2026 & Rehecha con scripts. Sin el reparto del modelo sólido (D-46). $\sigma_a$ de la t.6 (160/180/200) en lugar de $R_{p0,2}/\nu$. Se agregan la flexión lateral $M_y$ de RISA en cada sección de chapa, los filetes de las chapas en el larguero, la fatiga en clase C (larguero 443, chapas 442 y W21, filetes t.24) y el pretensado de 155\,kN (Fede, 9 dic). AISC sale (regla de normas del 9 dic). Desvío de separación aceptado (Fede, 9 dic).\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+ISO 5049-1:1994 & §5.3 y t.6; §6.1 y t.10; §6.3 y t.12–16; §7.1–7.3, t.18 (W12, W21, 442, 443, 343), t.21 y t.24 & Rige. Leída 9 dic\\
+CIRSOC 301-2018 & J.3.1, J.3.2, J.3.3, J.3.6, J.3.8, J.3.9, J.3.10, J.4.1, J.4.3 & Lado a lado. Leída 9 dic\\
+IRAM-IAS U 500-503:2012 & Tabla 1: F-24, $e\le16$\,mm & Leída 9 dic\\
+Shigley (ed. en español) & Ec. 5-21; §8-12, ec. 8-53 a 8-57 & Comparación final. Leído 9 dic\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item I-1: combinaciones de RISA como cargas mayoradas en CIRSOC — aprobada (Fede, 7 dic).
+\item Separación entre columnas de bulones 55–56\,mm $<3d$ (J.3.3) — desvío aceptado (Fede, 9 dic).
+\item I-J1: en la zona apretada por los bulones, la flexión lateral ($M_y$) la toma el paquete EI + 2 HI como una sola chapa de 25,4\,mm; la axial y $M_z$ siguen en las chapas que las llevan — \textbf{a aprobar por Fede} (con chapas sueltas no verifica: sección~\ref{sec:chapas}).
+\item I-J2: control CIRSOC del deslizamiento con $T_b=155\kN$ (ISO) y $D_u=1$, porque la t.~J.3.1 pide 178\,kN — \textbf{a aprobar por Fede}.
+\item Fatiga: tensión nominal en el pie del cordón y borde láser = corte térmico — aprobadas (Fede, 9 dic). $\kappa$ y $\sigma_{max}$ como en fatiga de barras Rev.~9.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Lengüeta EI / horquilla HI & 12,7\,mm / 2 × 6,35\,mm; ancho 230\,mm; F-24 & STEP\\
+Agujeros & $\varnothing22$ normales, 8 por chapa & STEP\\
+Bulones (desde el centroide) & filas $v=\pm28,\pm84$; columnas $u=\pm27{,}5$ & STEP\\
+Centroide del grupo & 11,5\,mm hacia la mitad E desde $x=0$ (se toman los dos signos) & STEP\\
+Bordes & filas al canto 31; columna al extremo de EI 35, de HI 32 & STEP\\
+EI / HI / larguero & EI de $x=-379$ a $+51$; HI de $-71$ a $+379$; larguero termina en $\pm79$, ranura hasta $\pm379$ & STEP (signo de $x$: ver I-J3)\\
+Agarre & $l_g=6{,}35+12{,}7+6{,}35+2\cdot4=33{,}4$\,mm & STEP\\
+Filetes de las chapas en la ranura & 4 por mitad, $L=300$\,mm, cateto 5\,mm\supu{J1} & STEP ($L$); cateto: SUPUESTO\\
+Larguero 120×120×6,35 & $A=2\,787\mmc$, $S=98{,}0\times10^3\,$mm$^3$ (radios $2t$/$t$) & Criterio del proyecto\\
+F-24 ($e\le16$) & $R_{p0,2}=235$, $R_m=340\MPa$ (mínimo) & IRAM-IAS U 500-503 t.1\\
+M20 10.9 & $R_{p0,2}=900$, $A_s=245$, $F=155\kN$, $\mu=0{,}30$ & ISO t.12–16; Fede 9 dic\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Geometría}
+% =====================================================================
+\begin{figure}[H]\centering\includegraphics[width=0.84\linewidth]{f_elev.pdf}
+\caption{Junta vista desde las tuercas, escala 1:4 (de la Rev.~5, misma geometría del STEP). Cotas en mm.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.88\linewidth]{f_corte.pdf}
+\caption{Corte por la fila 2, escala 1:2 (Rev.~5). Juego EI–HI 0,95\,mm por lado, que el apriete cierra (Rev.~5, cierre del juego).}\end{figure}
+La EI sale del larguero de la mitad E y termina a 28\,mm de la boca del larguero de la mitad H; las dos HI salen del larguero H y terminan a 8\,mm de la boca del E. Entre la punta de la EI y la boca del larguero H ($x=+51$ a $+79$) las dos HI quedan solas, separadas 14,6\,mm. Cada chapa entra 300\,mm en su larguero, por ranuras en las caras superior e inferior, con filetes longitudinales.
+
+% =====================================================================
+\section{Cargas}
+% =====================================================================
+RISA modela el larguero continuo a través de la junta, con nudos en $x=-63$, 0 y $+63$ (barras M637/M638 en $z=-750$ y M639/M640 en $z=+750$). Se usan los esfuerzos internos que reporta en esas tres secciones, tal cual (D-46), en ejes locales que acá coinciden con los globales: $N$ (compresión $+$), $V_y$ vertical, $V_z$ lateral, $T$, $M_y$ (flexión lateral) y $M_z$ (flexión vertical). Control: en $x=0$ las dos barras dan lo mismo (diferencia máxima 0{,}011\,kN).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Bulones:} esfuerzos de $x=0$ llevados al centroide del grupo ($\pm11{,}5$\,mm; se toman los dos signos y gobierna el peor, I-J3).
+\item \textbf{Chapas:} cada sección se verifica con los esfuerzos de la sección de RISA que le corresponde; si cae entre dos, con la más cargada de las dos (lado seguro, sin interpolar): EI bruta con $x=-63$; EI neta (columna en $x=-39$) con $-63$ y $0$; HI neta (columna en $+16$) con $0$ y $+63$; HI solas con $+63$.
+\item \textbf{Larguero en el fondo de la ranura} ($x=\pm379$): estaciones de RISA a $\pm575{,}5$ y $\pm63$ de las barras M407–M410; la más cargada.
+\end{itemize}
+El larguero está siempre traccionado. Además de la axial, RISA da flexión lateral $M_y$ de hasta 0,5\,kN$\cdot$m en $x=\pm63$ (caso III), que en una chapa de canto es flexión por el eje débil: es lo que gobierna.
+
+% =====================================================================
+\section{ISO 5049-1 (rige)}
+% =====================================================================
+Factores (criterios Rev.~1, sección 1): las combinaciones de RISA traen $\nu$ (1,5 / 1,33 / 1,2); se dividen por $\nu$ y se comparan con admisibles que ya contienen $\nu$. Se informa el uso con esos factores y el factor final sin ellos.
+
+\subsection{Deslizamiento (§6.3.1)}
+Bulón más cargado (grupo rígido, corte directo más secundario por $M_z$; Shigley ec.~8-57 da el mismo reparto), estado RUEDA IZQ–CENTRO DERECHO, CP\,40\,kN, $z=+750$, LC\,8 (caso I):
+\[T=\frac{V}{2\ \text{planos}}=13{,}88\kN;\qquad T_a=\frac{(F-N)\,\mu\,n}{\nu_T}=\frac{(155-0{,}48)\cdot0{,}30\cdot1}{1{,}40}=33{,}11\kN\]
+\[U=\frac{T}{T_a}=\resultado{42\,\%}\ \cumple\qquad\text{factor final sin }\nu,\nu_T:\ 3{,}34\]
+
+\subsection{Tracción adicional del bulón (§6.3.2)}
+$l_g/d=1{,}67\Rightarrow\phi=0{,}393$ (t.15). $N_a=0{,}12\,R_{p0,2}A_s/(\nu_a\phi)$: I 44{,}9, II 50{,}6, III 56{,}1\,kN. Tracción por $V_z$, $T$ y $M_y$ (suma de valores absolutos, lado seguro): $N=1{,}75\kN$, $U=\resultado{3\,\%}$ \cumple.
+
+\subsection{Chapas (§5.3)}\label{sec:chapas}
+$\sigma_{cp}=\sqrt{\sigma^2+3\tau^2}\le\sigma_a$ (§5.3, sin $\sigma_y$), con $\sigma=N/A+|M_z|/W_z+|M_y|/W_y$ en la esquina más cargada y $\tau=1{,}5\,V_y/A$. Valores del caso ($\div\nu$), MPa:
+\begin{table}[H]\centering\small\caption{Chapas, ISO 5049-1 §5.3. $W_y$ con el paquete apretado en la zona de bulones (I-J1).}\begin{tabularx}{\linewidth}{@{}p{3.6cm}rrrrrrrl@{}}\toprule
+Sección & $N/A$ & $M_z/W_z$ & $M_y/W_y$ & $\tau$ & $\sigma_{cp}$ & $\sigma_a$ & $U$ & Estado\\
+\midrule
+EI bruta (x = $-$63) & 66{,}8 & 8{,}9 & 33{,}4 & 5{,}3 & 109{,}4 & 160 & 68\,\% & I, LC\,12\\
+EI neta, columna a $-$39, paquete & 117{,}2 & 14{,}1 & 4{,}7 & 8{,}8 & 136{,}8 & 160 & 86\,\% & I, LC\,8\\
+HI neta, columna a +16, paquete & 118{,}0 & 14{,}3 & 7{,}6 & 9{,}0 & 140{,}7 & 160 & 88\,\% & I, LC\,8\\
+HI bruta (x = +63) & 48{,}9 & 8{,}2 & 145{,}3 & 5{,}3 & 202{,}6 & 200 & \usobad{101} & III, LC\,54\\
+\midrule
+PROPUESTA: HI con suplemento & 72{,}8 & 9{,}4 & 4{,}7 & 5{,}5 & 87{,}4 & 160 & 55\,\% & I, LC\,8\\
+\midrule
+EI neta, columna a $-$39, chapas sueltas & 108{,}1 & 13{,}5 & 54{,}1 & 8{,}6 & 176{,}4 & 160 & \usobad{110} & I, LC\,12\\
+HI neta, columna a +16, chapas sueltas & 79{,}2 & 12{,}5 & 235{,}3 & 8{,}7 & 327{,}4 & 200 & \usobad{164} & III, LC\,54\\
+\bottomrule\end{tabularx}\end{table}
+
+\textbf{Lectura.} La axial sola usa el 70--75\,\% de $\sigma_a$; lo que decide es $M_y$. En la zona de bulones las tres chapas están apretadas por 8 bulones pretensados y trabajan juntas (I-J1): el corte entre ellas por $V_z$ es de unos 3\,kN, muy por debajo del rozamiento disponible (33\,kN por plano y bulón). Con las chapas sueltas, la EI neta da \usobad{110} y las HI netas \usobad{164}.
+En el tramo de 28\,mm entre la punta de la EI y la boca del larguero H las dos HI están solas y no hay nada que las junte: \textbf{\usobad{101} (no verifica, RUEDA IZQ–CENTRO DERECHO, CP\,40\,kN, $z=-750$, LC\,54 (caso III)).} PROPUESTA simple, sin rehacer lo fabricado: un suplemento de ½″ (12,7 × 230 × 28\,mm, F-24) entre las dos HI en ese tramo, soldado con filete a las dos HI en los cantos superior e inferior. Las HI pasan a trabajar como el paquete: 55\,\%.
+
+\subsection{Filetes de las chapas en las ranuras del larguero (§6.1)}
+Cuatro filetes por mitad, $L=300$\,mm, garganta $a=5/\sqrt2=3{,}54$\,mm\supu{J1}. Corte longitudinal $\tau_\parallel=N/(4aL)+M_z/(h\,2aL)$ con $h=113{,}7$\,mm entre caras; $\sigma_\perp$ por $V_y,V_z$. $\sigma_{wcp}=\sqrt{\bar\sigma_\perp^2+2\tau_\parallel^2}\le\sigma_a$ (§6.1), $\bar\sigma_\perp=\sigma_\perp\,\sigma_a/\sigma_{w,\mathrm{trac}}$ (t.10):
+\[\tau_\parallel=54{,}5\MPa,\ \sigma_\perp=2{,}6\MPa\ \Rightarrow\ U=\resultado{48\,\%}\ \cumple\]
+Estado: RUEDA IZQ–CENTRO DERECHO, CP\,40\,kN, $z=+750$, LC\,8 (caso I).
+Cateto mínimo para $U=1$: 2{,}4\,mm. Pared del larguero junto al filete (corte, $t=6{,}35$): $U=30\,\%$ \cumple.
+
+% =====================================================================
+\section{CIRSOC 301-2018 (lado a lado)}
+% =====================================================================
+Combinaciones de RISA tal cual contra $\phi R_n$ (I-1).
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Geometría (J.3.3, J.3.4):} separación 55–56\,mm $<3d=60$: desvío aceptado (Fede, 9 dic). Bordes 31, 32 y 35\,mm $\ge26$ (cortados térmicamente).
+\item \textbf{Deslizamiento (J.3.8, J.3.9):} $\phi R_n=\phi\,D_u\,\mu\,h_f\,T_b\,N_s\,k_{sc}=1{,}0\cdot1{,}0\cdot0{,}30\cdot1\cdot155\cdot2\cdot0{,}995=92{,}6\kN$ (I-J2; con la t.~J.3.1, $T_b=178$ y $D_u=1{,}13$, serían 120,7\,kN). $V_u=41{,}6\kN$: $U=\resultado{45\,\%}$ \cumple.
+\item \textbf{Corte del bulón (J.3.6), rosca incluida:} $\phi R_n=0{,}75\cdot414\cdot314{,}2\cdot2=195{,}1\kN$; $U=\resultado{21\,\%}$ \cumple.
+\item \textbf{Aplastamiento (J.3.10):} $R_n=1{,}2\,L_c\,t\,F_u\le2{,}4\,d\,t\,F_u$, con el $L_c$ menor de cada chapa (EI 24, HI 21\,mm): $\phi R_n$ EI 93{,}3, cada HI 40{,}8\,kN; $U=\resultado{51\,\%}$ \cumple.
+\item \textbf{Chapas (J.4.1):} rotura en la neta ($\phi=0{,}75$, $A_e=A_n\le0{,}85A_g$) y fluencia en la bruta ($\phi=0{,}9$); los momentos se suman con interacción lineal y módulo elástico (lado seguro). Con I-J1: EI neta 80\,\%, HI neta 82\,\%, HI solas \usobad{115} y con el suplemento 62\,\%.
+\item \textbf{Bloque de corte (J.4.3), $U_{bs}=1$:} $\phi R_n=540{,}2\kN$; $U=\resultado{59\,\%}$ \cumple.
+\end{itemize}
+
+% =====================================================================
+\section{Fatiga (ISO 5049-1 §7, clase C)}
+% =====================================================================
+Cargas del caso I (LC 8–17 $\div1{,}5$) en las 7 posiciones del carro, un contrapeso por vez. En cada punto, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa$ el cociente con el extremo opuesto (mismo método que fatiga de barras Rev.~9). Curvas: t.21 y t.24 (clase C, Fe 360) digitalizadas\supu{025}. Bulones: no requieren (§7.3).
+\begin{table}[H]\centering\small\caption{Fatiga, clase C. Peor esquina de cada pieza.}\begin{tabularx}{\linewidth}{@{}p{4.2cm}p{2.6cm}rrrrl@{}}\toprule
+Pieza & Caso (t.18) & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ & $U$ & Estado\\
+\midrule
+tubo EI (x = $-$379) & 443 (K4) & 74{,}6 & 0{,}91 & 160{,}0 & 47\,\% & \cumple\\
+tubo HI (x = +379) & 443 (K4) & 74{,}8 & 0{,}91 & 160{,}0 & 47\,\% & \cumple\\
+EI bruta (x = $-$63) & 442 (K4) & 109{,}1 & 0{,}90 & 160{,}0 & 68\,\% & \cumple\\
+EI neta, columna a $-$39, paquete & W21 (W2; se usa K3, menor) & 136{,}0 & 0{,}91 & 160{,}0 & 85\,\% & \cumple\\
+HI neta, columna a +16, paquete & W21 (W2; se usa K3, menor) & 139{,}9 & 0{,}92 & 160{,}0 & 87\,\% & \cumple\\
+HI bruta (x = +63) & 442 (K4) & 145{,}8 & 0{,}86 & 150{,}2 & \usowarn{97} & \cumple\\
+HI bruta (x = +63) con suplemento & 442 (K4) & 86{,}9 & 0{,}92 & 160{,}0 & 54\,\% & \cumple\\
+filetes EI & t.24, cordón & 54{,}1 & 0{,}91 & 113{,}0 & 48\,\% & \cumple\\
+filetes HI & t.24, cordón & 54{,}5 & 0{,}91 & 113{,}0 & 48\,\% & \cumple\\
+\bottomrule\end{tabularx}\end{table}
+
+\begin{figure}[H]\centering\includegraphics[width=0.8\linewidth]{f_fatiga.pdf}
+\caption{Curvas de la t.21 (K3, K4) y t.24 (corte en cordón), clase C, Fe 360, con los puntos verificados.}\end{figure}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{Larguero ranurado (443, K4):} la chapa pasa por el tubo y termina en ángulo recto, con filetes; no hay K3 con filetes (el 343 pide bisel doble y esquinas recortadas). Con $\kappa\approx0{,}9$ la curva llega al tope de 160\,MPa: $U=0{,}47$. La Rev.~7 de soldaduras daba 1,01 en clase C porque tomaba $\kappa=0{,}41$ (ciclo hasta la pila vacía); acá se usa el ciclo de la Rev.~9 de barras.
+\item \textbf{Chapas perforadas (W21, caso W2):} la W2 (= K0) no está digitalizada; se usa la K3, que queda por debajo en toda la t.21 (lado seguro).
+\item \textbf{HI solas (442, K4):} 0{,}97 sin suplemento; 0{,}54 con él.
+\end{itemize}
+
+% =====================================================================
+\section{Shigley (comparación final)}
+% =====================================================================
+Con cargas del caso ($\div\nu$), sin factores de norma. Si la junta deslizara, el corte del bulón (ec.~8-53, $S_{sy}=0{,}577\,S_y$ ec.~5-21 con $S_y=R_{p0,2}=900$) da $n=11{,}2$; el aplastamiento de la chapa (ec.~8-55, $\sigma=F/(t\,d)$ contra $S_y=235$) da $n=2{,}05$; la tracción de la chapa (ec.~8-54) es la de la sección~\ref{sec:chapas} sin $\nu$: $n=235/\sigma$ = 1{,}68 (paquete). El deslizamiento, sin $\nu$ ni $\nu_T$, tiene factor final 3{,}34. Coincide con la ISO: la junta trabaja a rozamiento con margen y lo que se acerca al límite son las chapas en flexión lateral.
+
+% =====================================================================
+\section{Resumen}
+% =====================================================================
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+ISO: deslizamiento (§6.3.1) & 42\,\% & \cumple\\
+ISO: tracción adicional (§6.3.2) & 3\,\% & \cumple\\
+ISO: EI bruta / EI neta (I-J1) & 68\,\% / 86\,\% & \cumple\\
+ISO: HI neta (I-J1) & 88\,\% & \cumple\\
+ISO: HI solas, tramo de 28\,mm (HOY) & \usobad{101} & \nocumple\\
+ISO: HI con suplemento de ½″ (PROPUESTA) & 55\,\% & \cumple\\
+ISO: filetes en la ranura (cateto 5\,mm\supu{J1}) & 48\,\% & \cumple\\
+CIRSOC: deslizamiento ($T_b=155$, I-J2) / corte / aplastamiento & 45\,\% / 21\,\% / 51\,\% & \cumple\\
+CIRSOC: chapas (I-J1; HI solas HOY) & 82\,\%; \usobad{115} & \nocumple\\
+CIRSOC: bloque de corte & 59\,\% & \cumple\\
+Fatiga clase C: larguero 443 / filetes t.24 & 47\,\% / 48\,\% & \cumple\\
+Fatiga clase C: chapas (I-J1; HI solas HOY) & 87\,\%; \usowarn{97} & \cumple\\
+Shigley: corte del bulón / aplastamiento ($n$) & 11{,}2 / 2{,}05 & \cumple\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Verifica con la interpretación I-J1 (paquete apretado) y la PROPUESTA de suplemento de ½″ entre las HI; sin el suplemento, el tramo de 28\,mm con las HI solas queda en \usobad{101}.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S-J1 & Cateto de los filetes de las chapas en la ranura del larguero & 5 mm & No figura en el STEP & Filetes ISO 48\,\%; mínimo 2{,}4 mm & a verificar\\
+S-025 & Curvas t.21 y t.24 digitalizadas & ±2–3 MPa & Fatiga de barras Rev. 8; t.24 en esta memoria & Usos a fatiga & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados con el STEP y RISA V19 & \cumple\\
+Cláusulas leídas en la sesión y aplicadas como están escritas & \cumple\\
+Aritmética por código & \cumple\\
+Interpretaciones I-J1 e I-J2 aprobadas & \conf\\
+Revisión independiente & \conf\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Fede: aprobar I-J1 (paquete apretado) e I-J2 (CIRSOC con 155\,kN).
+\item Fede: aprobar el suplemento de ½″ entre las HI (PROPUESTA); con su aprobación, esquema 3D HOY/PROPUESTA en el cuaderno del puente.
+\item Cateto real de los filetes de las chapas en la ranura (S-J1): medir en el plano o en obra; alcanza con 2{,}4\,mm.
+\item I-J3: signo del eje $x$ de RISA frente al $z$ del STEP; no cambia resultados (se toman los dos).
+\item Revisión independiente (D-30).
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{nucleo.py}: lectura de RISA V19 (\texttt{../cargas.py}), todas las comprobaciones por estado y la fatiga.
+\item \texttt{calc.py}: texto, tablas y figura de esta memoria.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}

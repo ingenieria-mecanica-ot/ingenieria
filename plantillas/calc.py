@@ -78,7 +78,11 @@ P.update(
     criterio_combinaciones="Las combinaciones se arman según ...",
     caso_A="Alternativa A",
     caso_B="Alternativa B",
-    desarrollo_caso_B="...",
+    desarrollo_verificaciones="",   # más bandas \\chequeo, una por modo de falla
+    modo_1="Flexión de la viga",
+    combinacion_1="RISA · LC I-1",
+    ref_Mmax="Estática",
+    factores="Esfuerzos del modelo estructural tal como salen del reporte; resistencia con su \\(\\phi\\).",
     norma_seccion="CIRSOC 301-2018, cap.~F",
     adoptado="el tubo 200×200×8",
     criterio_adopcion="es el menor con aprovechamiento menor a 75\\,\\%",
@@ -86,7 +90,7 @@ P.update(
 )
 B["CASOS"] = [fila("Caso A", P["caso_A"]), fila("Caso B", P["caso_B"])]
 B["REVISIONES"] = [fila("0", P["fecha"], "Emisión.")]
-B["INTERPRETACIONES"] = ["\\item Ninguna."]   # o ["\\item ... — Estado: aprobada el dd/mm."]
+B["INTERPRETACIONES"] = ["\\item Ninguna."]   # o ["\\item I-01: ... — Decisión interna D-NN."]
 
 # ------------------------------------------------------------------ supuestos
 # estado: "a verificar" | "a definir" | "cerrado"
@@ -107,9 +111,9 @@ S, fy, fu, phi = 361.9e3, 235.0, 370.0, 0.9   # mm3, MPa, MPa, -
 B["TABLA_DATOS"] = [
     fila("Acero de la estructura (F-24)", f"\\(f_y={fm(fy,0)}\\MPa\\), \\(f_u={fm(fu,0)}\\MPa\\)",
          "IRAM-IAS U 500-503 tabla 1"),
-    fila("Luz de cálculo", f"\\(L={fm(L,1)}\\m\\)", "Modelo RISA"),
-    fila("Carga de diseño", f"\\(P={fm(Pk,1)}\\kN\\)", "RISA · LC I-1"),
-    fila("Coeficiente de rozamiento", "\\(\\mu=0{,}14\\)\\supu{S1}", "Estimado, a confirmar"),
+    fila("Luz de cálculo", f"\\(L={fm(L,1)}\\m\\)", "Modelo estructural (RISA)"),
+    fila("Carga de diseño", f"\\(P={fm(Pk,1)}\\kN\\)", "Modelo estructural (RISA), LC I-1"),
+    fila("Coeficiente de rozamiento", "\\(\\mu=0{,}14\\)\\supu{S1}", "Supuesto S1"),
 ]
 
 # ------------------------------------------------------------------ 2. cálculo
@@ -122,13 +126,16 @@ assert 0 < sigma < 1000, "tensión fuera de rango físico"
 
 P.update(P=fm(Pk, 1), a=fm(a, 1), L=fm(L, 1), Mmax=fm(Mmax, 1),
          S=fm(S / 1e3, 1) + "\\cdot10^3", sigma=fm(sigma, 1),
-         phify=fm(phi * fy, 1), uso=fm(u * 100, 0))
+         phify=fm(phi * fy, 1), uso=fm(u * 100, 0),
+         demanda_1=f"\\sigma={fm(sigma,1)}\\MPa", capacidad_1=f"\\phi f_y={fm(phi*fy,1)}\\MPa",
+         dcr_1=fm(u, 2))
 B["PLOT_MOMENTO"] = [
     f"\\addplot[thick,union,fill=union!15] coordinates {{(0,0) ({a},{Mmax:.2f}) ({L},0)}} \\closedcycle;",
     f"\\node[font=\\scriptsize,anchor=north west] at (axis cs:{a},{Mmax:.2f}) {{\\(M_{{max}}={fm(Mmax,1)}\\)}};",
 ]
 B["RESUMEN_PORTADA"] = [fila("Viga, flexión", pct(u), estado(u))]
-B["TABLA_RESUMEN"] = [fila("Viga", f"\\(M_{{max}}={fm(Mmax,1)}\\kNm\\), uso {pct(u)}", estado(u))]
+B["TABLA_RESUMEN"] = [fila(P["modo_1"], P["combinacion_1"], f"\\({P['demanda_1']}\\)",
+                           f"\\({P['capacidad_1']}\\)", P["dcr_1"], estado(u))]
 B["TABLA_DESCARTES"] = [fila("Tubo 150×150×8", "Aprovechamiento 85\\,\\%, sobre el criterio de 75\\,\\%")]
 B["SCRIPTS"] = ["\\item \\texttt{calc.py}: datos, cálculo y llenado de esta memoria."]
 B["PENDIENTES"] = ["\\item Cerrar los supuestos del registro (sección~\\ref{sec:sup})."]
