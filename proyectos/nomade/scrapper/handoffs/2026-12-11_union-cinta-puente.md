@@ -20,3 +20,9 @@ Rama `claude/project-thread-hl8v0i`, PR #28. Artefacto: https://claude.ai/artifa
 
 ## Retomar
 Con el STEP de módulos: correr el análisis de `stepchk/diag.py` (scratchpad, recrear desde el STEP) para empalmes y diagonales contra la línea de bulones x ±462.
+
+## 14 dic
+- Orden de módulos con los STEP reales de Fede (M2m, M3m, M6m de 6000; armado «CT MOVIL – REAL»): del tensor 2-2-6 girado-2-3-2-3, coincide con rev-5/modulos y rev-6/modulos. Los bulones de la unión no se mueven. Hay que correr 3 soportes de retorno (−4219: 21; +6269: 145; +8319: 129).
+- Memoria Rev. 6 (rev-6/build.py, formato C de D-89, normas de D-87 mientras Fede no elija en la tarjeta): resumen DCR, una banda por chequeo, sección de orden de módulos. La revisión independiente marcó 5 bloqueantes; se corrigieron los restos de A, la geometría, la portada y los supuestos. Quedan abiertos los modos del bulón B (barrido de rosca, apriete, respaldo, punzonado) y el metal base de W10.
+- G3 ahora usa la F_x de RISA en la misma combinación: 0,54 (antes 0,40, con el roce estimado). Las interpretaciones I-R6a (toda la F_x a la grapa, en la nariz) e I-R6b (interacción lineal con r_m) son para Fede.
+- Para retomar: leer ISO 898-2 o Shigley cap. 8 y hacer el barrido de rosca; método de apriete; respaldo; W10.
