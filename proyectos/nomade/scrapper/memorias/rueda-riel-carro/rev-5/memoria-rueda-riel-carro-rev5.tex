@@ -1,0 +1,452 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Rueda del carro sobre la barra de rodadura}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler: rueda Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045 — FEM 2.131/2.132 §4-2.4, RISA V19\_V2}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Rueda–riel del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{5}
+\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\centering
+% Logo de la empresa: se incluye si el archivo existe (plantillas/marca/)
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\begin{tabular}{rl}
+%% BEGIN:CASOS
+(1) Carga máxima & $P_{mean,II}/(b\,D)\le1{,}38\,p_L$\\
+(2) Desgaste & $P_{mean,I}/(b\,D)\le p_L\,C_1\,C_2$\\
+(3) Empuje de la pestaña & $\mu H-N$ con la rueda apoyada\\
+%% END:CASOS
+\end{tabular}\\[0.8cm]
+%% OPC:RESUMEN_PORTADA
+% --- Resumen en portada (opcional: borrar el bloque si no se usa)
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & Uso & Estado\\\midrule
+%% BEGIN:RESUMEN_PORTADA
+(1) Carga máxima, Demag & 57\,\% & \cumple\\
+(2) Desgaste T6, Demag\supu{S3} & 75\,\% & \cumple\\
+(2) Desgaste T6, FORVIS Ø200\supu{S5} & 59\,\% & \cumple\\
+(3) Empuje sobre la barra & 0{,}46\,kN & —\\
+%% END:RESUMEN_PORTADA
+\bottomrule\end{tabular}\\[0.8cm]
+%% /OPC:RESUMEN_PORTADA
+\normalsize
+\begin{tabular}{rl}
+Norma base & FEM 2.131/2.132 (1997) §4-2.4\\
+Complementarias & ISO 5049-1:1994 (cargas); Shigley ec. (2-21)\\
+Cargas & RISA V19\_V2 (CP 35\,kN): vínculos M508--M511, / $\nu$\\
+Geometría & Barra □2¼″ (STEP 10.03); rueda DRS 200 (catálogo Demag)\\
+Cálculo & \texttt{cargas\_carro\_v19v2.py}, \texttt{calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} — \FechaRev\\
+\end{tabular}
+\vfill
+\ifsupuestos
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
+%% BEGIN:LISTA_SUPUESTOS
+S2 radio de canto de la barra; S3 (S-039) $R_m$ de la rueda Demag; S4 (S-040) $R_m$ de la barra; S5 (S-C03) $R_m$ de la rueda FORVIS; S-033 estructura del reporte RISA.
+%% END:LISTA_SUPUESTOS
+\end{minipage}}
+\fi
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Objeto, alcance y revisiones}
+% =====================================================================
+Verificar el contacto entre la rueda del carro del redler y la barra de rodadura □2¼″ SAE 1045 por FEM 2.131/2.132 §4-2.4, con las fuerzas de RISA V19\_V2 (contrapeso de 35\,kN), la clase T6 de los requisitos de servicio (D-TR9) y las dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN). Se da además el empuje de la pestaña sobre la barra, dato de la sujeción.
+
+\textbf{Fuera del alcance:} bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco, sujeción de la barra y topes del carro (memorias propias), HEB 120 bajo la rueda.
+
+\begin{table}[H]\centering\small
+\caption{Control de revisiones.}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
+Rev. & Fecha & Cambios\\\midrule
+%% BEGIN:REVISIONES
+0–2 & 24 nov – 1 dic 2026 & Cargas anteriores a V19 (chat «Diseño de testera y traslación»).\\
+3 & 9 de diciembre de 2026 & Rehecha con V19 y FEM leída en la sesión; horas con el ciclo de barridas; empuje de la pestaña.\\
+4 & 9 de diciembre de 2026 & Factores con y sin $\nu$; servicio sin escalar; 20\,m/min.\\
+5 & 14 de diciembre de 2026 & RISA V19\_V2 con contrapeso de 35\,kN (datos finales); horas de los requisitos R-01 a R-13 (7207\,h, T6; D-TR9); $C_1$ de T.4-2.4.1.4.b; rueda FORVIS de 262 BHN como alternativa ($R_m$ por Shigley ec. 2-21).\\
+%% END:REVISIONES
+\bottomrule\end{tabularx}\end{table}
+
+% =====================================================================
+\section{Normas y documentos de referencia}
+% =====================================================================
+Normas base primero (cargas, materiales, estructura), después las específicas del equipo y, como complemento, manuales y libros. Toda fuente secundaria se rotula como tal. Toda cláusula citada se leyó en el texto de la norma.
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas, edición, cláusulas usadas y estado de acceso.}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.8cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Norma (edición) & Uso en esta memoria (cláusulas, tablas, ecuaciones) & Estado\\\midrule
+%% BEGIN:TABLA_NORMAS
+FEM 2.131/2.132 (1997) & §2-1.3.2 (clases T); §2-2.2.5 ($\mu$); §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.b $C_1$; T.4-2.4.1.5 $C_2$ & Leída el 9/12 y el 14/12\\
+ISO 5049-1:1994 & Casos I a III y $\nu$ de las combinaciones de RISA & En el proyecto\\
+Shigley (9.ª ed.) & Ec. (2-21): $S_u\approx3{,}4\,HB$\,MPa, aceros (aproximación gruesa) & Leída el 14/12\\
+Catálogo Demag 20872244 & DRS 200: Ø200, fundición nodular GGG 70 & Leído el 9/12\\
+%% END:TABLA_NORMAS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interpretaciones de norma.} Cada interpretación se discute y aprueba antes de aplicarla; queda registrada acá.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:INTERPRETACIONES
+\item Cargas de FEM sin mayorar: cada combinación de RISA dividida por su $\nu$ (D-TR10). — Estado: aprobada.
+\item $p_L$ al pie de la letra con el $R_m$ de la rueda (T.4-2.4.1.3); control I-2 con la barra 1045 ($p_L$ 5,0). — Estado: rige la letra; I-2 como control.
+\item I-3: roce de la pestaña contra el costado de la barra, $\mu=0{,}25$ (FEM 2-2.2.5). — Estado: \conf.
+\item I-4: rueda despegada, $P_{min}=0$ en $P_{mean}$. — Estado: \conf.
+\item I-6: $R_m$ de la rueda FORVIS por su dureza con Shigley ec. (2-21), que el libro da para aceros como aproximación gruesa ($3{,}4\cdot262=891$\,MPa; $p_L$ 7,2 con $R_m>800$). Lo pidió el responsable (14/12). — Estado: \textbf{a aprobar}; la cotización de FORVIS debe dar el material.
+%% END:INTERPRETACIONES
+\end{enumerate}
+
+% =====================================================================
+\section{Datos de entrada}
+% =====================================================================
+Geometría y espesores medidos del STEP/CAD; materiales leídos de la norma para el grado y el espesor; cargas del modelo indicado.
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de diseño y su origen. \supu{S\#} = supuesto registrado; \ejemplo{} = dato no definido todavía.}
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}X@{}}
+\toprule
+Magnitud & Valor & Origen\\\midrule
+%% BEGIN:TABLA_DATOS
+Rueda Demag & Ø200, GGG 70, $R_m\ge700\MPa$, $p_L$ 5,6\supu{S3} & Catálogo Demag; responsable 14/12\\
+Rueda FORVIS & 262 BHN, $R_m\approx891\MPa$, $p_L$ 7,2\supu{S5} & Catálogo FORVIS; Shigley (2-21)\\
+Barra & □57{,}15, SAE 1045, $R_m=570\MPa$\supu{S4} & D-15; sin certificado\\
+Ancho útil & $b=l-2r=57{,}15-2\cdot3=51{,}15\mm$\supu{S2} & FEM 4-2.4.1.2 (plana)\\
+Velocidad & 20\,m/min $\Rightarrow n=31{,}8$\,rpm, $C_1=1{,}00$ & R-07; T.4-2.4.1.4.b (Ø200, 20\,m/min)\\
+Horas & 7\,207\,h (T6), $C_2=1{,}00$ & R-01 a R-13 (D-TR9); T.2-1.3.2; T.4-2.4.1.5\\
+%% END:TABLA_DATOS
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+\section{Clase de utilización del carro}
+% =====================================================================
+Requisitos de servicio R-01 a R-13 (D-TR9): 5 años, 13 locaciones por año, 210 etapas por locación, carro a 20\,m/min con rampa de 10\,s, pasadas de 0,74\,m. El simulador de operación (\texttt{operacion/simulador}) da $T=7\,207$\,h en la vida: clase T6 (FEM T.2-1.3.2, de 6300 a 12\,500\,h), $C_2=1{,}00$. La Rev.~4 usaba 15\,088\,h (T7) con 10 años y otro ciclo.
+
+% =====================================================================
+\section{Factores en juego}
+% =====================================================================
+\begin{table}[H]\centering\small\caption{Factores de la verificación rueda--barra del carro.}
+\begin{tabular}{@{}p{2.6cm}p{2.2cm}p{5.2cm}p{2.6cm}@{}}\toprule
+Factor & Valor & Origen y función & ¿Entra acá?\\\midrule
+$\nu$ de ISO 5049-1 & I 1,5; II 1,33; III 1,2 & §5.3, seguridad de la estructura; RISA la lleva en las cargas & No: se quita (D-TR10)\\
+$p_L$ & 5,6 / 7,2\,MPa & T.4-2.4.1.3, $R_m$ de la rueda & Sí\\
+$C_1$ & 1{,}00 & T.4-2.4.1.4.b, Ø y velocidad & Sí\\
+$C_2$ & 1{,}00 & T.4-2.4.1.5, clase T6 & Sí\\
+$C_{1max}\,C_{2max}$ & 1,38 & 4-2.4.1, ecuación (1) & Sí\\
+$\mu$ de la pestaña & 0,25 & FEM 2-2.2.5 (I-3) & Solo en (3)\\\bottomrule
+\end{tabular}\end{table}
+Con las cargas de RISA con $\nu$ el desgaste (2) de la Demag daría \usobad{113} (mezcla el coeficiente de la estructura con los de FEM; no se usa). Control sin escalar: con las combinaciones de servicio S1 y S3 (LC 94 y 95) la rueda A da $P_{mean}=42{,}5$\,kN y 74\,\%. Reserva final a desgaste de la Demag: $1/0{,}754=1{,}33$.
+
+% =====================================================================
+\section{Verificación de la rueda}
+% =====================================================================
+$P_{mean}=(P_{min}+2P_{max})/3$ de la misma rueda en las 7 posiciones del carro (FEM 4-2.4.1.1). Rueda Demag DRS 200 ($p_L=5{,}6$):
+\begin{gather*}
+(1)\quad\frac{44\,812}{51{,}15\cdot200}=4{,}380\MPa\le1{,}38\cdot5{,}6=7{,}73\MPa\quad(\resultado{57\,\%})\quad\cumple\\
+(2)\quad\frac{43\,214}{51{,}15\cdot200}=4{,}224\MPa\le5{,}6\cdot1{,}00\cdot1{,}00=5{,}600\MPa\quad(\resultado{75\,\%})\quad\cumple
+\end{gather*}
+Unidades: N/(mm·mm) = MPa. Gobiernan las ruedas A (1) y A (2), del lado del redler ($z=+750$). Rueda FORVIS de 262 BHN con el mismo Ø200 ($p_L=7{,}2$, I-6): (1) 44\,\%, (2) 59\,\%. De la serie 160, 200, 250 y 315\,mm, el Ø mínimo que verifica es 160\,mm. Control con $p_L=5{,}0$ de la barra (I-2): 84\,\%.
+\begin{table}[H]\centering\footnotesize\caption{Por rueda [kN, sin $\nu$]. $H$: fuerza transversal en la pestaña; última columna: empuje hacia arriba $\mu H-N$ con la rueda apoyada (positivo = levanta la barra).}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
+A (x−, z=+750) & 35{,}5 & 47{,}1 & 43{,}2 & 44{,}8 & 57\,\% & 75\,\% & 59\,\% & 4{,}2 & -34{,}59\\
+B (x−, z=−750) & 2{,}7 & 12{,}6 & 9{,}3 & 8{,}8 & 11\,\% & 16\,\% & 13\,\% & 8{,}6 & 0{,}46\\
+C (x+, z=−750) & 3{,}9 & 15{,}2 & 11{,}4 & 11{,}4 & 14\,\% & 20\,\% & 16\,\% & 8{,}1 & -0{,}07\\
+D (x+, z=+750) & 34{,}3 & 45{,}8 & 42{,}0 & 43{,}6 & 55\,\% & 73\,\% & 57\,\% & 4{,}6 & -33{,}43\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=0.82\linewidth]{uso_vs_horas.pdf}\caption{Uso a desgaste (2) de la rueda que gobierna contra las horas del carro, para cada $p_L$.}\end{figure}
+
+% =====================================================================
+\section{¿Puede el carro levantar la barra?}
+% =====================================================================
+Dato para la sujeción de la barra al HEB 120 (D-42).
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{La rueda se despega.} Con contrapeso de 35\,kN ninguna rueda queda traccionada en los casos I y II: la mínima es 1{,}0\,kN (rueda B (x−, z=−750)) y en el caso I, 2{,}7\,kN. En el caso III (LC 54--68: punta del redler apoyada, choques) la rueda A (x−, z=+750) tira 32{,}0\,kN sin $\nu$. Ese tiro lo toma la garra antivuelco bajo el ala del HEB~120; la barra no lo recibe.
+\item \textbf{La pestaña roza contra el costado de la barra.} El empuje neto hacia arriba es $\mu H-N$ con la rueda apoyada. Máximo: 0{,}46\,kN (rueda B (x−, z=−750)). Con $\mu=0{,}3$: 0{,}78\,kN; con 0,5: 2{,}05\,kN. Es la carga hacia arriba de la sujeción.
+\end{enumerate}
+La fuerza lateral sobre las pestañas también la carga el giro que genera traccionar un solo riel (memoria de potencia del carro, Rev.~0: 2,3\,kN por eje); es menor que $H_{max}$ de la tabla y no se suma (no ocurre en la misma combinación de RISA).
+
+% =====================================================================
+\section{Resumen de resultados}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{9.2cm}l@{}}
+\toprule
+Elemento & Resultado & Estado\\\midrule
+%% BEGIN:TABLA_RESUMEN
+(1) Carga máx., D / F & 57\,\% / 44\,\% & \cumple\\
+(2) Desgaste T6, D / F & 75\,\% / 59\,\% & \cumple\\
+(2) control barra (I-2) & 84\,\% & \cumple\\
+(2) servicio sin escalar & 74\,\% & \cumple\\
+Despegue caso III & 32{,}0 kN a la garra & —\\
+(3) Empuje de la pestaña & 0{,}46 kN & —\\
+%% END:TABLA_RESUMEN
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Recomendación.} Las dos ruedas verifican sobre la barra. Demag DRS 200: desgaste 75\,\% (T6, $p_L$ 5,6) y carga máxima 57\,\%. FORVIS de 262 BHN con el mismo Ø200: 59\,\% y 44\,\% ($p_L$ 7,2); de la serie 160 a 315, el Ø mínimo que verifica es 160\,mm. Con $p_L$ de la barra 1045 (control I-2) da 84\,\%. Con contrapeso de 35\,kN ninguna rueda se despega en los casos I y II (mínimo 1{,}0\,kN, rueda B); en el caso III la rueda A tira 32{,}0\,kN hacia la garra. La pestaña empuja la barra hacia arriba como mucho 0{,}46\,kN.
+
+% =====================================================================
+\section{Registro de supuestos}\label{sec:sup}
+% =====================================================================
+\begin{table}[H]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
+ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
+%% BEGIN:TABLA_SUPUESTOS
+S2 & Radio de canto de la barra & 3 mm & Registro (el STEP no lo modela) & $b$ & a verificar\\
+S3 (S-039) & $R_m$ de la rueda Demag & 700 MPa (GGG 70) & Catálogo Demag; responsable 14/12 & $p_L$ (umbral 600) & a verificar\\
+S4 (S-040) & $R_m$ de la barra & 570 MPa (SAE 1045) & Sin certificado & Control I-2 & a verificar\\
+S5 (S-C03) & $R_m$ de la rueda FORVIS & 891 MPa (262 BHN) & Shigley (2-21), I-6 & $p_L$ (umbral 800) & a verificar\\
+S-033 & Estructura del reporte RISA & leída por formato & supuestos.csv & Lectura de las cargas & a verificar\\
+%% END:TABLA_SUPUESTOS
+\bottomrule\end{tabularx}\end{table}
+Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
+
+% =====================================================================
+\section{Verificación antes de emitir}
+% =====================================================================
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}\toprule
+Control & Estado\\\midrule
+%% BEGIN:CHECKLIST
+Datos cotejados & RISA V19\_V2, requisitos, catálogos\\
+Cláusulas & FEM y Shigley leídos en la sesión\\
+Unidades & Hecho\\
+Aritmética por código & Hecho\\
+Orden de magnitud & Suma de las 4 ruedas en LC 8/ν: 100 a 105 kN (carro + redler + contrapeso de 35)\\
+Revisión independiente & Pendiente\\
+Supuestos & Hecho\\
+%% END:CHECKLIST
+\bottomrule\end{tabularx}\end{table}
+Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
+
+% =====================================================================
+\section{Pendientes}
+% =====================================================================
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:PENDIENTES
+\item Radio de canto de la barra (S2), certificado del 1045 (S4), material de la rueda (S3, S5).
+\item FORVIS: diámetro y material de la rueda del cabezal en la cotización.
+\item Interpretación I-6.
+\item Revisión independiente y revisión del responsable.
+%% END:PENDIENTES
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Scripts de cálculo}
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+%% BEGIN:SCRIPTS
+\item \texttt{cargas\_carro\_v19v2.py}: esfuerzos de los vínculos M508--M511 en las 7 corridas V19\_V2.
+\item \texttt{calc.py}: verificación, empuje, gráfico y memoria. Tablas de FEM: \texttt{fem\_rueda.py} de la rueda del puente, Rev.~7.
+%% END:SCRIPTS
+\end{itemize}
+
+\end{document}
