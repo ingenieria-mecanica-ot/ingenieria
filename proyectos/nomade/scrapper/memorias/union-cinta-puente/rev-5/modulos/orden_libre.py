@@ -3,11 +3,11 @@
 # (radio cabeza/arandela 18,5); corrimiento del bulón a lo largo de la cinta <= 60 (suplemento 80 dentro del asiento 200).
 import json, itertools
 R = json.load(open('diagR01.json'))
-BASE = {'6': (0, 6010), '3': (6010, 3000), '2': (12010, 2000)}
+BASE = {'6': (10, 6000), '3': (6010, 3000), '2': (12010, 2000)}
 def rangos(x0, L):
     return [(c[0] - x0, c[1] - x0) for r in R for c in r[7:] if c and x0 - 5 <= c[0] and c[1] <= x0 + L + 5]
 CR = {k: rangos(*v) for k, v in BASE.items()}
-LEN = {'6': 6010, '3': 3000, '2': 2000}
+LEN = {'6': 6000, '3': 3000, '2': 2000}
 APOYOS = [-8319, -6269, -4219, -2169, -119, 119, 2169, 4219, 6269, 8319, 10369]
 import os
 Z0, RW, LIB, SMAX = -9086, 18.5, float(os.environ.get("LIB", 6)), int(os.environ.get("SMAX", 60))
