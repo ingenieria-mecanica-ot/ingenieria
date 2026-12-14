@@ -43,6 +43,9 @@ S-T02,Tramo libre bajo el riel A75 para el tope,"≥ 450 mm sin durmiente, ≥ 6
 S-T03,Electrodo,"E70 (FEXX 480 MPa), solo para el control CIRSOC","Tope de fin de vía Rev. 0, S3; sin registro | Fede 13/12: E70 (R-16)",Control CIRSOC de filetes,cerrado,2026-12-11,2026-12-13,memorias/topes-fin-via-puente/rev-0
 S-M02,Rendimiento de la caja 1:30 + corona–piñón del puente,"desconocido; mínimo 0,29","Motores Rev. 2, S2; sin hoja de datos",Par del motor,a verificar,2026-12-11,,memorias/motores-traslacion-puente/rev-2
 S-M01,Velocidad nominal del motor de traslación del puente,1440 rpm (TEM MS112M1-4),Motores Rev. 1 S1 | Fede 14/12,Par nominal,cerrado,2026-12-11,2026-12-14,memorias/motores-traslacion-puente/rev-2
-S-T04,Posición de la arista de la barra del tope,z = 90 ± 2 mm del eje del riel,Tope Rev. 1; juego del agujero y corte,"Apriete k (0,489–0,535)",a verificar,2026-12-14,,memorias/topes-fin-via-puente/rev-1
-S-T05,Material de la tuerca ISO 4775 M20 del tope,"clase 10, Fu ≥ 498 MPa",Tope Rev. 1; certificado del lote,Barrido de la rosca de la tuerca,a verificar,2026-12-14,,memorias/topes-fin-via-puente/rev-1
+S-T04,Posición de la barra del tope (rígida),s = ±2 mm (arista 90 ± 2),Tope Rev. 2; juego del agujero y corte,"Apriete k (0,467–0,517)",a verificar,2
+S-T05,Material de la tuerca ISO 4775 M20 del tope,"clase 10, Fu ≥ 575 MPa (con Rm 1200 del bulón)",Tope Rev. 2; certificado del lote,Barrido de la rosca de la tuerca,a verificar,2
 S-T06,Área de corte de la rosca para el barrido (tope),"VDI 2230 (A_SN 55,0; A_SG 44,3 mm²/mm)",Tope Rev. 2; fuente secundaria vía memoria BPJ (antes "S-5"),Barrido de rosca del tope,a verificar,2
+S-T07,Material de la testera del puente (almas),F-24 sin certificado,Tope Rev. 2; pedir al proveedor,Canto del alma (25 %),a verificar,2
+S-T08,Tracción adicional admisible N_a del tope,"79,4 kN (ISO tabla 16 con hueco de 10,7 mm bajo la barra)",Tope Rev. 2; I-9 extrapolación,Tracción adicional (61 %),a verificar,2
+S-T09,Arandela ISO 7416 y tuerca ISO 4775 M20,"Ø37 × 4; m = 18",Tope Rev. 2; norma de producto no leída,"Ancho que colabora, agarre",a verificar,2
