@@ -24,8 +24,8 @@
 
 - **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación (D-52): 5 años, 13 locaciones por año, 210 eventos por locación (HTML de secuencias), 1,6 t/m³.
 - **Cargas anteriores:** con K3, máximo 76–80 % (fatiga Rev. 2).
-- **Fatiga de barras Rev. 9 (9 dic, EN PAUSA, sin revisión independiente)** en `memorias/fatiga-barras/rev-9/`: desde cero (D-54). Clase C por §7.2.1 con 7,28e5 ciclos (D-52). Con K3 todo verifica: riel HEB 0,93 (M431), salientes 0,84, cordón inferior 0,83. Hallazgo: los extremos libres a escuadra de las R-ALA y de las cartelas G8/G9 sobre el riel son K4 (D-53) y no verifican en 13 barras (máx. 1,48; CIRSOC 1,42). Arreglo propuesto sin rediseño: cartela con esquina R 60, R-ALA con doble arco R 100 (punta ojival), cordones amolados → ISO 0,93 y CIRSOC 0,80. Falta la aprobación de Fede. Esquema 3D: https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm
-- **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-038), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9.md`.
+- **Fatiga de barras Rev. 9 (9 dic, EN PAUSA, sin revisión independiente)** en `memorias/fatiga-barras/rev-9-desde-cero/`: desde cero (D-54). Clase C por §7.2.1 con 7,28e5 ciclos (D-52). Con K3 todo verifica: riel HEB 0,93 (M431), salientes 0,84, cordón inferior 0,83. Hallazgo: los extremos libres a escuadra de las R-ALA y de las cartelas G8/G9 sobre el riel son K4 (D-53) y no verifican en 13 barras (máx. 1,48; CIRSOC 1,42). Arreglo propuesto sin rediseño: cartela con esquina R 60, R-ALA con doble arco R 100 (punta ojival), cordones amolados → ISO 0,93 y CIRSOC 0,80. Falta la aprobación de Fede. Esquema 3D: https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm
+- **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-038), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9-desde-cero.md`.
 
 ## 3. Testera y traslación del puente
 

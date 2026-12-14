@@ -11,7 +11,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Sistema | Memoria | Última | Cargas | Dónde está | Resultado que gobierna |
 |---|---|---|---|---|---|
 | Puente | Puente ISO 5049-1 | Rev. 1 (8 dic) | V19 | `puente-iso5049/rev-1/` | Estabilidad del riel HEB 87 % |
-| Puente | Fatiga de barras | Rev. 9 (9 dic, en pausa, sin revisión independiente) | V19 | `fatiga-barras/rev-9/` | Clase C (7,28e5). K3: riel HEB 0,93. Extremos a escuadra R-ALA/cartelas K4: 1,48 → arreglo R > 50 mm: 0,93 |
+| Puente | Fatiga de barras | Rev. 9 (9 dic, en pausa, sin revisión independiente) | V19 | `fatiga-barras/rev-9-desde-cero/` | Clase C (7,28e5). K3: riel HEB 0,93. Extremos a escuadra R-ALA/cartelas K4: 1,48 → arreglo R > 50 mm: 0,93 |
 | Puente | Fatiga de barras (anterior) | Rev. 8 (8 dic) | V19 | `fatiga-barras/rev-8/` | Reemplazada por la Rev. 9 |
 | Puente | Fatiga (duplicada, otra sesión) | Rev. 3 (8 dic) | V19 | Proyecto clásico, `claude/memoria-fatiga-rev3.tex` | Riel HEB 0,89: no vale, se unifica con la Rev. 8 |
 | Puente | Fatiga de uniones soldadas | Rev. 7 (1 dic) | Corridas del 30 nov (= V19) | `uniones-v19/` | — |
