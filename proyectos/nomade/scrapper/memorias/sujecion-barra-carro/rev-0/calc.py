@@ -243,7 +243,7 @@ def picto(txt):
             r"\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);"
             + txt + r"\end{tikzpicture}")
 
-SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-033 (columnas del reporte de RISA), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca), S-SB04 (espesor de la arandela).'
+SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca), S-SB04 (espesor de la arandela).'
 porta = portada(FILAS, gob,
                 [('Rige', r'ISO 5049-1:1994: cargas, bulones (§6.3), fatiga (§7)'),
                  ('Resistencias', 'AISC 360-22 (LRFD), lado a lado')],
@@ -346,7 +346,7 @@ $\phi$ & Factor de resistencia (bulones, soldadura, rotura) & 0,75 & AISC J3.7, 
 $\nu$ & Factor de amplificación del caso (I 1,5; II 1,33; III 1,2) & -- & Norma (ISO 5049-1 §5.3); Modelo estructural\\
 $\sigma_D$ & Tensión admisible a fatiga, K4, clase C, $\kappa=0$ & """ + fm(SIG_D, 1) + r"""\,MPa & Norma (ISO 5049-1 tabla 21); I-S6\\
 $H$ & Empuje lateral de una rueda sobre la barra, $\times\nu$ & kN & Modelo estructural (RISA)\\
-$F_x$ & Fuerza longitudinal del riel, $|\sum V_X|$ de sus 2 ruedas, $\times\nu$ & kN & Modelo estructural (RISA); Supuesto S-033\\
+$F_x$ & Fuerza longitudinal del riel, $|\sum V_X|$ de sus 2 ruedas, $\times\nu$ & kN & Modelo estructural (RISA)\\
 $F_v$ & Levantamiento de diseño & kN & Decisión interna D-42; I-S5\\
 $V_b$, $V$, $T$ & Tirón vertical, corte total y tracción total de los bulones & kN & Demanda\\\bottomrule
 \end{tabularx}\end{center}
@@ -481,7 +481,6 @@ S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & """ + str(N_B
 S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge """ + fm(FU_NUT, 0) + r"""$\,MPa & a verificar\\
 S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
 S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
-S-033 & Columnas del reporte de RISA (vínculos de rueda) & según README & a verificar\\
 S-T06 & Áreas de corte de la rosca & VDI 2230 & a verificar\\
 S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & a verificar\\\bottomrule
 \end{tabularx}\end{center}

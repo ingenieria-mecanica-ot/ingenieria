@@ -219,7 +219,7 @@ Clase & $T$ [h] & $C_2$ & DCR Ø250 & DCR Ø300\\\midrule
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-033 & Estructura del reporte de RISA & Leída por formato & a verificar\\\bottomrule
+\multicolumn{4}{@{}l}{Sin supuestos abiertos.}\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
@@ -228,7 +228,7 @@ S-033 & Estructura del reporte de RISA & Leída por formato & a verificar\\\bott
 \end{itemize}
 """]
 porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
-                'memorias/rueda-riel-puente/rev-7/calc.py', 'S-033 (estructura del reporte de RISA).')
+                'memorias/rueda-riel-puente/rev-7/calc.py', '')
 vals = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Scrapper · puente recuperador, testera de 80\\,t',
             titulo_corto='Rueda--riel del puente', rev='0', fecha='14 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-rueda-riel-puente', vals, porta, "".join(tx))
