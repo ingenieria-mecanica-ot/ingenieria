@@ -29,7 +29,9 @@ Y_B = 18.0             # eje de los bulones sobre el ala
 E_MIN = 18.0           # AISC Tabla J3.4M, M12
 W = 6.0                # cateto del filete
 L_SEG, N_SEG = 110.0, 2  # filete exterior: 2 tramos de 110 por chapa (libre ±40 frente a los bulones)
-S = 2000.0             # paso entre sujeciones
+S = 4950.0             # paso entre sujeciones: 3 por media barra de 10 250 (posiciones 150, 5125, 10100; D-TR26)
+N_MB = 3               # tope-grapas por media barra (D-TR26)
+N_CA = 4 * N_MB        # por carro: 2 rieles × 2 medias barras
 S_LAT = 500.0          # paso de los pares de topes laterales ⅝″
 H_PEST = 15.0          # altura de la pestaña de la rueda (S-031)
 FY_P, FU_P = 235.0, 360.0           # F-24, IRAM-IAS U 500-42 t.1 (D-94)
@@ -40,7 +42,11 @@ MU, N_PL = 0.3, 2                   # ISO t.12, superficies simplemente preparad
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}        # ISO t.13
 NU_A = {'I': 1.5, 'II': 1.33, 'III': 1.2}        # ISO §6.3.2
 FEXX = 480.0                        # E70 (D-94)
-F_D42, NU_D42 = 1.01e3, 1.5         # N, D-42: 2 × peso de la barra en un paso (estudio/opciones.py)
+E_ST = 200e3                        # MPa, módulo del acero
+Q_B = A_B**2 * 7.85e-6 * 9.81       # N/mm, peso propio de la barra (7850 kg/m³)
+F_D42, NU_D42 = 2 * Q_B * S, 1.5    # N, D-42: 2 × peso de la barra en un paso
+# flecha elástica de la barra entre sujeciones bajo D-42 (neto q hacia arriba, tramo simplemente apoyado): informativa, sin límite normativo
+FL_D42 = 5 * Q_B * S**4 / (384 * E_ST * A_B**4 / 12); SIG_D42 = Q_B * S**2 / 8 / (A_B**3 / 6)
 P_R, M_T = 1.75, 12.0               # paso M12 (Shigley t.8-1); altura de la tuerca hexagonal gruesa M12 (Shigley t.A-31)
 SIG_D = CV['C_t_K4'][CV['kappa'].index(0)]   # ISO t.21, clase C, K4, κ = 0 (tracción)
 
@@ -240,7 +246,7 @@ Geometría de diseño, sin CAD (esquemática). Barra y HEB medidos del STEP 10.0
 5 & 2 agujeros Ø14 pasantes en la barra □2¼″, a 18 de su cara inferior, separados 40 & 2 & SAE 1045 (S-SB01)\\
 6 & Filete z6, 2 × 110 por chapa, lado exterior & 2 & E70\\\bottomrule
 \end{tabularx}\end{center}
-Cantidades por sujeción. Por carro: 24 sujeciones, 48 chapas (""" + fm(48 * T_P * H_P * L_P * 7.85e-6, 1) + r"""\,kg), 48 bulones, 48 tuercas, 96 arandelas y 48 agujeros en la barra.
+Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + str(2*N_CA) + r""" chapas (""" + fm(2 * N_CA * T_P * H_P * L_P * 7.85e-6, 1) + r"""\,kg), """ + str(2*N_CA) + r""" bulones, """ + str(2*N_CA) + r""" tuercas, """ + str(4*N_CA) + r""" arandelas y """ + str(2*N_CA) + r""" agujeros en la barra. Posiciones en cada media barra de 10\,250\,mm, medidas desde la junta central: 150, 5\,125 y 10\,100\,mm.
 \begin{itemize}\small
 \item Apriete: """ + fm(M_A_PRE, 0) + r"""\,N\,m con llave dinamométrica (ISO 5049-1 tabla 14); bulón y tuerca nuevos en cada montaje; sin arandela elástica.
 \item Superficies de contacto chapa--barra: sin pintura, aceite ni cascarilla suelta, cepilladas (ISO 5049-1 §6.3.1 y tabla 12, condición de $\mu=0{,}3$).
@@ -256,7 +262,7 @@ tx = [r"""
 \section{Objeto, alcance y revisiones}
 Se verifica la sujeción de la barra de rodadura del carro del redler (□2¼″ SAE 1045) sobre el ala superior del HEB 120 de la viga del carro.
 La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 300 soldadas al ala, una a cada lado de la barra, y \textbf{dos bulones M12 clase 10.9 pretensados}, pasantes por las dos chapas y la barra, a 18\,mm del ala y separados 40\,mm.
-Va una sujeción cada """ + fm(S / 1e3, 1) + r"""\,m, en lugar de un par de topes ⅝″: 6 por media barra y 24 por carro.
+Va una sujeción cada """ + fm(S / 1e3, 1) + r"""\,m (Decisión interna D-TR26): """ + str(N_MB) + r""" por media barra y """ + str(N_CA) + r""" por carro. Cada una reemplaza un par de topes ⅝″.
 
 Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
 El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; las alternativas evaluadas, en la sección~\ref{sec:alt}.
@@ -336,6 +342,8 @@ paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big
      'Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.'),
 paso('Levantamiento de diseño', al(r"F_v=\nu_I\,F_{D42}", r"F_v=1{,}5\cdot " + fm(F_D42 / 1e3, 2) + r"\,\mathrm{kN}", r"F_v=\boxed{" + kN(FV) + "}"),
      'Decisión interna D-42; I-S5', 'Dos veces el peso de la barra en un paso, con el $\\nu$ del caso I.'),
+paso('Arqueo de la barra bajo D-42 (informativo)', al(r"f=\frac{5\,q_b\,s^4}{384\,E\,I_b},\quad \sigma=\frac{q_b\,s^2}{8\,W_b}", r"f=\frac{5\cdot " + fm(Q_B, 4) + r"\cdot " + fm(S, 0) + r"^4}{384\cdot 200\,000\cdot " + fm(A_B**4/12, 0) + r"}", r"f=\boxed{" + fm(FL_D42, 1) + r"\,\mathrm{mm}},\quad \sigma=\boxed{" + fm(SIG_D42, 1) + r"\,\mathrm{MPa}}"),
+     'Decisión interna D-TR26', 'Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga.'),
 paso('Tirón vertical al volcar la barra', al(r"V_b=H\,\frac{a-y_c}{a/2}"), 'Equilibrio de la barra; I-S3',
      '$H$ actúa a la altura $y_c$; la barra gira sobre su arista apoyada y los bulones la sostienen.',
      picto(r"\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);")),
@@ -431,7 +439,7 @@ Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra
 
 \section{Supuestos}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule ID & Dato & Valor & Estado\\\midrule
-S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & 48 por carro & a verificar\\
+S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & """ + str(2*N_CA) + r""" por carro & a verificar\\
 S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge """ + fm(FU_NUT, 0) + r"""$\,MPa & a verificar\\
 S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
 S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
