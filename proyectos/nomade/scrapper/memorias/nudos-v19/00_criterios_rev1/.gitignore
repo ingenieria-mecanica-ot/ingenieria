@@ -1,0 +1,4 @@
+out/*.aux
+out/*.log
+out/*.toc
+out/*.out
