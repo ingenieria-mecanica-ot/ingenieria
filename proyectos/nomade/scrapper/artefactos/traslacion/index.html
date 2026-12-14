@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Traslación</title>
-<meta name="claude:search" content="Cuaderno de la traslación del puente recuperador y del carro del redler: resumen de estado y pestañas con los mecanismos en 3D, las vías de rodadura, el apoyo de la vía, la testera, el tope de fin de vía, la sujeción del riel del carro y las garras antivuelco.">
+<meta name="claude:search" content="Cuaderno de la traslación del puente recuperador y del carro del redler: resumen de estado de vías, rieles, testeras, ruedas, motores, topes, sujeción del riel del carro y garras antivuelco, con pestañas de la vía del puente, el tope de fin de vía, la sujeción y las garras, con visores 3D.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 :root{
@@ -139,26 +139,30 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <h1>Traslación</h1></div>
 <div class="sub">Scrapper · puente recuperador y carro del redler · vías, ruedas, motores, topes, sujeción y garras · 14 dic 2026</div>
 </header>
-<nav><a class="tab" href="#resumen" data-k="resumen">Resumen</a><a class="tab" href="#mecanismos" data-k="mecanismos">Mecanismos 3D</a><a class="tab" href="#vias" data-k="vias">Vías de rodadura</a><a class="tab" href="#via-apoyo" data-k="via-apoyo">Vía del puente: apoyo</a><a class="tab" href="#testera" data-k="testera">Testera del puente</a><a class="tab" href="#tope" data-k="tope">Tope de fin de vía</a><a class="tab" href="#sujecion" data-k="sujecion">Riel del carro: sujeción</a><a class="tab" href="#garras" data-k="garras">Garras antivuelco</a></nav>
+<nav><a class="tab" href="#resumen" data-k="resumen">Resumen</a><a class="tab" href="#via" data-k="via">Vía del puente</a><a class="tab" href="#tope" data-k="tope">Tope de fin de vía</a><a class="tab" href="#sujecion" data-k="sujecion">Riel del carro: sujeción</a><a class="tab" href="#garras" data-k="garras">Garras antivuelco</a></nav>
 <section id="resumen" class="panel">
 <h2>Estado de la traslación</h2>
 <table>
 <thead><tr><th>Sistema</th><th>Qué se define</th><th>Resultado</th><th>Memoria</th><th>Estado</th></tr></thead>
 <tbody>
-<tr><td>Puente: motores</td><td>Potencia de traslación, 20 m/min</td><td>F 16,79 kN (avanza mientras el redler excava); 8,0 kW en el eje contra 22 kW instalados (4 × TEM MS112M1-4 de 5,5 kW). Sin freno: variador + encoder</td><td class="mono">motores-traslacion-puente/rev-3</td><td>Revisión final</td></tr>
-<tr><td>Carro: motores</td><td>Arreglo, potencia y retención al excavar</td><td>4 motorreductores con freno, 2 por testera; Lentax F1T3 i 49,64, 0,75 kW; freno ≥ 11,8 N·m en el motor (584 N·m en la rueda)</td><td class="mono">potencia-traslacion-carro/rev-0</td><td>Revisión final</td></tr>
-<tr><td>Puente: rueda–riel</td><td>Rueda SAE 1045 sobre riel A75 grado 880</td><td>Desgaste 99,8 %: verifica sin margen</td><td class="mono">rueda-riel-puente</td><td>A verificar</td></tr>
-<tr><td>Carro: rueda–riel</td><td>Rueda sobre barra □2¼″ SAE 1045</td><td>Demag GGG70 75 %, FORVIS 262 BHN 59 %; falta sumar el giro de 5,49 kN por eje</td><td class="mono">rueda-riel-carro/rev-5</td><td>A rehacer</td></tr>
-<tr><td>Tope de fin de vía</td><td>Tope del puente</td><td>F = μ·ΣP = 63,2 kN; uso máximo 88 %</td><td class="mono">tope-fin-via-puente/rev-1</td><td>A verificar</td></tr>
-<tr><td>Sujeción de la barra del carro</td><td>Tope-grapa cada 2 m</td><td>Opción 1 elegida; falta elegir el bulón (1A recomendada)</td><td class="mono">sujecion-barra-carro/rev-0</td><td>Abierto</td></tr>
-<tr><td>Garras antivuelco</td><td>Garras del carro y del puente</td><td>Sin diseño cerrado</td><td class="mono">—</td><td>Abierto</td></tr>
+<tr><td>Vía del puente</td><td>Apoyo del riel A75 sobre la tosca</td><td>Durmiente corto de hormigón 1080×260×260 cada 350 mm, sin anclajes (D-TR8, base para cotizar). Rev. 6: tosca 71 %, riel 74 % con RISA V19; con V19_V2 las cargas bajan (lado seguro). Falta la cotización</td><td class="mono">via-puente/rev-6</td><td>A verificar</td></tr>
+<tr><td>Rieles</td><td>Puente y carro</td><td>Puente: A75 grado 880. Carro: barra maciza □2¼″ SAE 1045 sobre el HEB 120</td><td class="mono">—</td><td>Definido</td></tr>
+<tr><td>Testera del puente</td><td>Comprada</td><td>Comercial de 80 t, 4 ruedas SAE 1045 (banda Ø250 × 100, pestañas Ø300), almas 5/8″ (STEP). Su unión al reticulado (bridas) es del sistema Puente</td><td class="mono">—</td><td>Definido</td></tr>
+<tr><td>Testera del carro</td><td>A diseñar</td><td>Bloques de rueda Demag DRS 200 o cabezales FORVIS (en cotización)</td><td class="mono">—</td><td>Abierto</td></tr>
+<tr><td>Puente: motores</td><td>Potencia de traslación, 20 m/min</td><td>F 16,79 kN (avanza mientras el redler excava); 8,0 kW en el eje contra 22 kW instalados (4 × TEM MS112M1-4 de 5,5 kW). Sin freno: variador + encoder (D-TR21)</td><td class="mono">motores-traslacion-puente/rev-3</td><td>Revisión final</td></tr>
+<tr><td>Carro: motores</td><td>Arreglo, potencia y retención al excavar</td><td>4 motorreductores con freno, 2 por testera (D-TR20); Lentax F1T3 i 49,64, 0,75 kW; freno ≥ 11,8 N·m en el motor (584 N·m en la rueda)</td><td class="mono">potencia-traslacion-carro/rev-0</td><td>Revisión final</td></tr>
+<tr><td>Puente: rueda–riel</td><td>Rueda SAE 1045 sobre A75 grado 880</td><td>Clase T6 (10 035 h): desgaste 99,8 %, verifica sin margen</td><td class="mono">rueda-riel-puente/rev-7</td><td>A verificar</td></tr>
+<tr><td>Carro: rueda–riel</td><td>Rueda sobre la barra □2¼″</td><td>Demag GGG70 75 %, FORVIS 262 BHN 59 % (T6, 7207 h); falta sumar el giro de 5,49 kN por eje</td><td class="mono">rueda-riel-carro/rev-5</td><td>A rehacer</td></tr>
+<tr><td>Tope de fin de vía</td><td>Tope del puente al patín del A75</td><td>Concepto A (D-TR13): 44,2 kN por tope, barra y placa base 1½″, M20×120 10.9; máximo 88 % (placa base)</td><td class="mono">topes-fin-via-puente/rev-2</td><td>A verificar</td></tr>
+<tr><td>Sujeción del riel del carro</td><td>Tope-grapa cada 2 m (D-TR19)</td><td>Falta elegir el bulón (1A, M12 10.9 pretensado, recomendada)</td><td class="mono">sujecion-barra-carro/rev-0</td><td>Abierto</td></tr>
+<tr><td>Garras antivuelco</td><td>Carro y puente</td><td>Carro: propuesta con patín de 500 mm, a recalcular con V19_V2 (caso III 32 kN). Puente: sin diseñar</td><td class="mono">—</td><td>Abierto</td></tr>
 </tbody></table>
 <p class="sub">Cada pestaña muestra el estudio o el visor 3D de una pieza. Las memorias están en el repo, en <span class="mono">proyectos/nomade/scrapper/memorias/</span>.</p>
 </section>
 <iframe id="vista" title="Página de la pestaña"></iframe>
 </div>
 <script>
-const SRC={"mecanismos":"paginas/mecanismos.html","vias":"paginas/vias.html","via-apoyo":"paginas/via-apoyo.html","testera":"paginas/testera.html","tope":"paginas/tope.html","sujecion":"paginas/sujecion.html","garras":"paginas/garras.html"};
+const SRC={"via":"paginas/via-apoyo.html","tope":"paginas/tope.html","sujecion":"paginas/sujecion.html","garras":"paginas/garras.html"};
 const fr=document.getElementById('vista'), res=document.getElementById('resumen');
 function tema(){try{const d=fr.contentDocument; if(!d) return; const t=document.documentElement.getAttribute('data-theme'); if(t) d.documentElement.setAttribute('data-theme',t); else d.documentElement.removeAttribute('data-theme');}catch(e){}}
 function alto(){try{const h=fr.contentDocument.documentElement.scrollHeight; if(h>200) fr.style.height=(h+20)+'px';}catch(e){}}

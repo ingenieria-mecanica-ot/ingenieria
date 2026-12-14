@@ -32,7 +32,8 @@ r = D_R / 2000                # m
 MU_T = 0.03                   # ISO 5049-1 §3.2.5 b)
 MU_A, MU_A_FEM = 0.25, 0.20   # ISO §3.3.4 (rige, D-TR11); FEM 2-2.3.4 (control)
 ETA = 0.7                     # rendimiento mínimo admitido del motorreductor (D-TR22)
-N_M = 1440.0                  # rpm, motor de 4 polos a 50 Hz
+N_M = 1420.0                  # rpm, Fabricante: Lentax cat. 622, motor 1 HP 4 polos a 50 Hz
+I_SEL = 49.64                 # Fabricante: Lentax cat. 622, F1T3 (caja adoptada)
 IEC = (0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3.0, 4.0, 5.5, 7.5)
 T, BB = 1.5, 2.5              # m, trocha y entre ejes (nudos de RISA, S-C04)
 
@@ -124,9 +125,9 @@ M_R = F_T / N_D * r * 1e3                      # N·m por rueda motriz
 N_R = V * 60 / (math.pi * D_R / 1000)          # rpm
 I_REF = N_M / N_R
 M_FR = FF['f'] * r * 1e3                      # N·m por freno (I-T6)
-M_FR_MOT = M_FR / I_REF                        # N·m de retención en el eje del motor, a velocidad cero (sin rendimiento: lado seguro)
+M_FR_MOT = M_FR / I_SEL                        # N·m del freno en el eje del motor con la caja adoptada (sin rendimiento: lado seguro)
 W_M = N_M * 2 * math.pi / 60                   # rad/s
-M_N = lambda p: p * 1e3 / W_M                  # N·m nominal de un motor de p kW a 1440 rpm
+M_N = lambda p: p * 1e3 / W_M                  # N·m nominal de un motor de p kW a n_m
 P_POT = min(p for p in IEC if p >= P_MOT)      # tamaño por potencia de traslación
 P_SEL = P_POT                                  # D-TR21: motorreductor con freno; el freno retiene al excavar
 ETA_MIN = P_LL / N_D / P_SEL
@@ -145,7 +146,7 @@ def giro_t(D):
     return w
 def fila(D):
     n = len(D); pm = P_LL / n / ETA; fr = frenado(D, EXC['I'] + EXC['II']); at = adher(D, TRAS['I'] + TRAS['II'], MU_T)
-    return dict(n=n, muT=at['mu'], Pm=pm, Pfre=min(p for p in IEC if p >= pm), Mmot=fr['f'] * r * 1e3 / I_REF, Psel=min(p for p in IEC if p >= pm and M_N(p) >= fr['f'] * r * 1e3 / I_REF), HT=giro_t(D)['H'], muE=fr['mu'], Mf=fr['f'] * r * 1e3, HE=fr['E'] * T / BB,
+    return dict(n=n, muT=at['mu'], Pm=pm, Pfre=min(p for p in IEC if p >= pm), Mmot=fr['f'] * r * 1e3 / I_SEL, Psel=min(p for p in IEC if p >= pm and M_N(p) >= fr['f'] * r * 1e3 / I_SEL), HT=giro_t(D)['H'], muE=fr['mu'], Mf=fr['f'] * r * 1e3, HE=fr['E'] * T / BB,
                 ok=at['mu'] <= MU_A and fr['mu'] <= MU_A)
 ARR = {c: fila(D) for c, D in CONF.items()}
 def degradado(D, sel):
@@ -155,7 +156,7 @@ def degradado(D, sel):
         at = adher(Dd, TRAS['I'] + TRAS['II'], MU_T); fr = frenado(Dd, EXC['I'] + EXC['II'])
         out.append(dict(falla=falla, muT=at['mu'], Pm=P_LL / len(Dd) / ETA, sel=sel, muE=fr['mu'], Mf=fr['f'] * r * 1e3))
     return out
-DEG = {'4 ruedas': degradado(B, ARR['4 ruedas']['Psel']), '2 del lado z = +750': degradado(LADO_MAS, ARR['2 del lado z = +750']['Psel'])}
+DEG = {'4 ruedas': degradado(B, ARR['4 ruedas']['Pfre']), '2 del lado z = +750': degradado(LADO_MAS, ARR['2 del lado z = +750']['Pfre'])}
 assert abs(ARR[REC]['Mf'] - M_FR) < 1 and abs(ARR[REC]['HT'] - GIT['H']) < 0.01
 
 # ---------------- selección Lentax (Fabricante: catálogo 622, págs. 10, 13, 25-26; motor 1 HP, n1 1420 rpm)
@@ -165,6 +166,7 @@ for mod, i_lx, n2, M2, fz in (('F0T3', 45.81, 31.0, 221, 2.95), ('F1T3', 49.64, 
     v = n2 * math.pi * D_R / 1000
     LX.append(dict(mod=mod, i=i_lx, n2=n2, M2=M2, fz=fz, v=v, hz=50 * V * 60 / v, ur=M_FR / (M2 * fz), mb=M_FR / i_lx))
 LX_SEL = 'F1T3'
+assert next(d['i'] for d in LX if d['mod'] == LX_SEL) == I_SEL
 ETA_LX = 239 * 28.6 * 2 * math.pi / 60 / 750          # rendimiento que se deduce del catálogo (M2·n2 / P)
 # frenado en marcha: la inercia BLC 15 de RISA (±) ya está en I-2/II-2; se deduce su aceleración
 A_RISA = min(abs(sum(esf(p, 14)['Vx'].values()) - sum(esf(p, 15)['Vx'].values())) / 2 / (sum(esf(p, 14)['P'].values()) / 9.81) for p in C if tiene(p, 14))
@@ -354,7 +356,7 @@ tx.append(r"""
 Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (decisión interna D-TR22); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
-""" + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Psel'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
+""" + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Pfre'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
 {\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera.}
 
 \textbf{Motor según cómo se retiene el carro al excavar.} Con freno en el motorreductor, el variador detiene el carro y el freno lo retiene: el motor se elige solo por potencia y el freno tiene que dar $M_f/i$ en el eje del motor. Sin freno, el motor tiene que retener a velocidad cero, con encoder, y se elige también por par.
@@ -373,7 +375,7 @@ Arreglo & Fuera & $\mu$ trasl. & $P_{mot}$ nec./inst. [kW] & $\mu$ excav. & $M_f
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}p{3.2cm} X X@{}}\toprule
 Criterio & 4 motores, 2 por testera & 2 motores en la testera del riel $z=+750$\\\midrule
 Testeras & Iguales e intercambiables; un solo repuesto & Distintas: una motriz y una libre\\
-Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes: cada uno necesita """ + fm(max(d['Pm'] for d in DEG['4 ruedas']), 2) + " de " + fm(ARR['4 ruedas']['Psel'], 2) + r"""\,kW instalados ($\eta=0{,}7$) & El carro sigue trasladándose con el que queda: necesita """ + fm(max(d['Pm'] for d in DEG['2 del lado z = +750']), 2) + "\\,kW contra " + fm(ARR['2 del lado z = +750']['Psel'], 2) + r"""\,kW instalados\\
+Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes: cada uno necesita """ + fm(max(d['Pm'] for d in DEG['4 ruedas']), 2) + " de " + fm(ARR['4 ruedas']['Pfre'], 2) + r"""\,kW instalados ($\eta=0{,}7$) & El carro sigue trasladándose con el que queda: necesita """ + fm(max(d['Pm'] for d in DEG['2 del lado z = +750']), 2) + "\\,kW contra " + fm(ARR['2 del lado z = +750']['Pfre'], 2) + r"""\,kW instalados\\
 Retención con un motor fuera & Con 3 motores la adherencia verifica en """ + str(sum(d['muE'] <= MU_A for d in DEG['4 ruedas'])) + r""" de los 4 casos, con un par en la rueda de hasta """ + fm(max(d['Mf'] for d in DEG['4 ruedas'] if d['muE'] <= MU_A), 0) + r"""\,N\,m & Con 1 motor la adherencia no verifica\\
 Giro sobre las pestañas al excavar & """ + fm(ARR['4 ruedas']['HE'], 2) + r"""\,kN por eje & """ + fm(ARR['2 del lado z = +750']['HE'], 2) + r"""\,kN por eje\\
 Depende del reparto de cargas & No & Sí: funciona solo si el riel $z=+750$ es siempre el cargado, como en las 14 corridas\\

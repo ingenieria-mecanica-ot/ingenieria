@@ -4,23 +4,23 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 
 | Artefacto | Link | Carpeta | Versión publicada (9 dic) |
 |---|---|---|---|
-| **Traslación (integral, 14 dic)**: resumen + pestañas Mecanismos 3D, Vías de rodadura, Vía del puente: apoyo, Testera del puente, Tope de fin de vía, Riel del carro: sujeción, Garras antivuelco. Reemplaza a esos 7 artefactos; se actualiza siempre en este link | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | `traslacion/` (copias en `paginas/`) | 1797281555-6b58 |
+| **Traslación (integral, 14 dic)**: resumen de estado + pestañas Vía del puente, Tope de fin de vía, Riel del carro: sujeción, Garras antivuelco (con recuadro de VIGENCIA en vía y garras). Único artefacto de traslación: se actualiza siempre en este link | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | `traslacion/` (copias en `paginas/`) | 1797282150-e29f |
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | 1796841648-d765 |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | 1796841591-3b76 |
-| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 |
+| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (solo index.html; mallas, imágenes y `lib/` quedan en el artefacto) | 1796841595-2467 |
 | Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `cinta-puente/` | 1796841597-a0b2 |
-| Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 |
+| Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | `caminos-carga/` | 1796841599-3c5d |
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | `brida-blt/` | 1796841600-31e5 |
-| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b |
-| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 |
+| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
+| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
-| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) |
+| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | 10 dic 2026 |
-| Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
-| Sujeción de la barra del carro al HEB: 3 opciones | https://claude.ai/artifact/1cxLFXqvFb7L6q786kxV4L | `sujecion-barra-carro/` | 1797273696-3a7e (14 dic 2026) |
+| Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
+| Sujeción de la barra del carro al HEB: 3 opciones | https://claude.ai/artifact/1cxLFXqvFb7L6q786kxV4L | `sujecion-barra-carro/` | 1797273696-3a7e (14 dic 2026) — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Riel HEB 120 · extremos R-ALA y cartelas · HOY / PROPUESTA (fatiga Rev. 9) | https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm | `fatiga-extremos-heb/` | 9 dic 2026 (v. 1796842723-27c6; fuente `artefactos/fatiga-extremos-heb/index.html`) |
 
 Fuera de la carpeta:
