@@ -53,8 +53,8 @@ def f_apoyo():
     o.append(cota((XO, YA), (XO, YA + 80), 2.4, '80'))
     o.append(cota((XO - 21, YB), (XO - 21, YA), -1.0, '50'))
     # rótulos de piezas con línea de referencia
-    o.append(ref((30, 6), (95, 22), 'asiento ½″', 'west'))
-    o.append(ref((XO + 4, YA + 76), (-110, YA + 118), 'chapa vertical ½″', 'east'))
+    o.append(ref((30, 6), (95, 22), 'asiento', 'west'))
+    o.append(ref((XO + 4, YA + 76), (-110, YA + 118), 'chapa vertical', 'east'))
     o.append(ref((5, YA + 3), (95, 45), 'calce 6,35', 'west'))
     o.append(ref((XI + 40, yb + UPN_H - 4), (95, yb + UPN_H + 12), 'UPN 140 (cinta)', 'west'))
     o.append(f'\\node[rotulo,anchor=south] at {P(XO-14,YB+18)} {{M20}};')
@@ -87,7 +87,7 @@ def f_chapa():
             o.append(f'\\draw[momento,draw=sgReac] {P(X(T+14)+2.28,3.88)} arc[start angle=-50,end angle=60,radius=16];'
                      f'\\node[rotulo,anchor=west,text=sgReac] at {P(X(T+30),18)} {{$M=F_t\\,h_b$}};')
             o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(T/2),95)} {{Retroceso (bulón)}};')
-        o.append(cota((X(0), 80), (X(T), 80), 0.5, '12,7'))
+        o.append(cota((X(0), 80), (X(T), 80), 0.5, '$t$'))
     return fig('\n'.join(o), 0.05)
 
 # ------------------------------------------------------------------ 3. asiento
@@ -107,9 +107,9 @@ def f_asiento():
     o.append(cota((0.5, -62), (36.8, -62), 0.9, '$b=36{,}3$'))
     o.append(cota((-36.8, -62), (36.8, -62), 2.1, '$L_s=73{,}65$ (entre ejes de paredes)'))
     o.append(cota((-30.85, T + 48), (0.5, T + 48), -1.0, '$e_v=31{,}35$'))
-    o.append(cota((47, 0), (47, T), -0.9, '12,7'))
+    o.append(cota((47, 0), (47, T), -0.9, '$t_a$'))
     o.append(cota((-47, T), (47, T), 5.4, '94'))
-    o.append(ref((-44, 6), (-95, 20), 'asiento ½″', 'east'))
+    o.append(ref((-44, 6), (-95, 20), 'asiento', 'east'))
     o.append(ref((-36, -12), (-95, -12), 'paredes del poste', 'east'))
     return fig('\n'.join(o), 0.07)
 
@@ -155,7 +155,7 @@ def f_bulones():
 FIGS = [('apoyo', f_apoyo), ('chapa', f_chapa), ('asiento', f_asiento), ('w6', f_w6), ('bulones', f_bulones)]
 DOC = (r"""\documentclass[tikz,border=3mm]{standalone}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,newunicodechar}
-\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{½}{\ensuremath{\tfrac12}}
+\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{½}{\ensuremath{\tfrac12}}\newunicodechar{¼}{\ensuremath{\tfrac14}}\newunicodechar{⅜}{\ensuremath{\tfrac38}}
 \newunicodechar{–}{--}\newunicodechar{Ø}{\O}
 \usepackage{shigley-tikz}
 \begin{document}

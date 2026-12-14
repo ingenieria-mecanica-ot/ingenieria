@@ -33,3 +33,43 @@ Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 
 
 6. **La memoria se arma desde el estándar del formato C** (`herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`), no desde una memoria previa en prosa: el cuerpo viejo arrastró párrafos con fórmulas y nombres de personas.
 7. **Escribir cada paso con su fórmula explícita destapa errores**: el S10P subestimado salió al tener que escribir la demanda AISC en un paso propio.
+
+## Rev. 6, costo (14 dic, D-99)
+
+| Qué cambió | Por qué |
+|---|---|
+| Deslizante: asiento ½″ → ¼″, chapa vertical ½″ → ⅜″, M20×75 → M20×70; medidas a los DXF (asiento 150, suplemento 63,5, grapa 80) | Cotización 5319: el asiento y la chapa eran el 58 % del costo y trabajaban a 0,15–0,31 |
+| `calc.py`: la L asiento + chapa admite espesores distintos (t_a, t); F10 usa el módulo del asiento; e_v = 24,5 + t/2 + 0,5 | Antes un solo espesor para las dos piezas |
+| `calc.py` saltea la corrida con rozamiento que quedó copiada en `datos-risa/V19_V2` | La integración de main la sumó y rompía el V2 |
+| `build.py` usa la plantilla Rev. 1 fijada en `rev-6/plantilla-r1/` | La plantilla del repo pasó a Rev. 2 con otra estructura |
+
+8. **Revisar el costo con la cotización antes de cerrar**: con la grapa, la chapa vertical del deslizante dejó de ser la pieza crítica y la ½″ de D-75 quedó sin motivo.
+
+## Rev. 6, supuestos aceptados y D-94 (14 dic, D-100)
+
+| Qué | Antes | Ahora | Por qué |
+|---|---|---|---|
+| Acero de chapas | F-24 por U 500-503: Fy 235, Fu 340 | U 500-42 t.1: Fy 235, Fu 360 | D-94 |
+| Acero de tubos (poste, TS, G10, cubrejuntas, calce) | Fy ≥ 235 (S-U05) | U 500-218 grado I: Fy 205, Fu 310, t_d 0,93·t | D-94 corrige S-U05 |
+| Code check RISA de postes | UC tal cual | UC × 235/205 | RISA corrió con 235 |
+| Supuestos e interpretaciones | 14 a verificar | cerrados (D-100); abierta I-R6h | «Todo ok» de Fede |
+
+Máximos después: AISC 0,79 (S9gbC), ISO 0,95 (G6), fatiga 0,68 (F12); ninguno > 1.
+
+Lección: el material de los tubos cambió tarde (D-94) y tocó tres scripts; las constantes de material deben vivir en un solo lugar (como espesores.py).
+
+## Rev. 6, revisión independiente (14 dic)
+
+| Hallazgo | Corrección |
+|---|---|
+| Borde del agujero del fijo tomado 40; el bulón está a 50 en chapa de 80 (borde 30) | S15g 26/30 = 0,87 (gobierna AISC); aplastamiento con l_c 19 |
+| Deslizante: retroceso de F_t "por el bulón" (no existe; lo toma la grapa, G3) | Chapa vertical del deslizante solo con empuje (estática y fatiga F5/F6/F10bC) |
+| G8 con 12,7 en el texto (cálculo con ⅜″) | Texto con TCV |
+| Fatiga de chapas: texto "curva de compresión" y uso con tracción | PFAT con la curva de tracción (cara traccionada) |
+| F12 con garganta a5; el filete del fijo es 6 (D-69) | Garganta 0,707·W10 |
+| Máximo AISC de portada excluía G6 y S15g | Incluidos |
+| Fig. 1 rotulada deslizante dibuja el fijo | Leyenda corregida |
+| Supuestos abiertos sin rótulo en portada (S-033, S-U07, I-R6h) | En la lista: portada con "CONTIENE SUPUESTOS A VERIFICAR" |
+| E = 210 000 en el código | 200 000 (AISC) |
+
+Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle anterior en checks que no se renombraron. Al cambiar un detalle, buscar en los scripts toda referencia a la pieza que se va (h_b, "bulón").

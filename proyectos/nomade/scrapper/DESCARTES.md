@@ -118,3 +118,10 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Ciclos de la Rev. 7/8: 5,2e5 barridas en 130 locaciones y 1,3e7 entradas a la pila; clase B para la barrida y C para la entrada (Rev. 7) | Reemplazados por la cuenta de D-52 (vida 5 años, D-38, HTML de secuencias): 7,28e5 sumados → clase C |
 | 168 eventos por locación (2 dic) | El HTML de secuencias trae 210 (5 pozos × 42); Fede eligió usar el HTML (D-52) |
 | Chaflán recto a 60° en los extremos libres de R-ALA y cartelas (ISO 341) como arreglo recomendado | Verifica por ISO (0,93) pero el control CIRSOC queda en categoría E con 1,01; se recomienda el radio R > 50 mm (fatiga de barras Rev. 9) |
+
+## Unión cinta–puente: espesores
+| Descartado | Motivo |
+|---|---|
+| Asiento y chapa vertical ½″ en los 20 deslizantes (D-75) | Sobrados con la grapa: pasan a ¼″ y ⅜″ (D-99, costo) |
+| Chapa vertical ¼″ en los deslizantes | Fatiga del pie de los filetes G8 = 1,25 |
+| Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
