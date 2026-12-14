@@ -1,10 +1,27 @@
 % =====================================================================
-%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
 %  Autor: Federico Allegri
 %  Base: memoria de las testeras del puente redler (Rev. 4)
 %  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
 %  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
 %  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
 %
 %  USO
 %   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
@@ -194,6 +211,10 @@
          empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
                              \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
 
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
 
 % --- bloques del formato C
 \usepackage{needspace}
@@ -272,14 +293,14 @@ Catálogo Demag 20872244 & DRS 200: Ø200, GGG 70 & Fabricante\\
 RISA-3D V19\_V2 & Fuerzas en los vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
-\textbf{Interpretaciones de la norma:}
+\textbf{Criterios de cálculo (Decisión interna D-TR23):}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item \textbf{I-R1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
-\item \textbf{I-R2}: $p_L$ se toma con la $R_m$ de la rueda (T.4-2.4.1.3, al pie de la letra); con la $R_m$ de la barra va de control.
-\item \textbf{I-R3}: roce de la pestaña contra el costado de la barra con $\mu=0{,}25$ (FEM 2-2.2.5).
-\item \textbf{I-R4}: una rueda despegada entra con $P_{min}=0$ en $P_{mean}$.
-\item \textbf{I-R5}: se usan todas las combinaciones de los casos I y II, también las de excavación con el carro quieto (decisión interna D-TR17): del lado seguro.
-\item \textbf{I-R6} (a aprobar): $R_m$ de la rueda FORVIS por su dureza con Shigley ec.~(2-21): $3{,}4\cdot262=891$\,MPa.
+\item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
+\item \textbf{C-2}: $p_L$ se toma con la $R_m$ de la rueda (T.4-2.4.1.3, al pie de la letra); con la $R_m$ de la barra va de control.
+\item \textbf{C-3}: roce de la pestaña contra el costado de la barra con $\mu=0{,}25$ (FEM 2-2.2.5).
+\item \textbf{C-4}: una rueda despegada entra con $P_{min}=0$ en $P_{mean}$.
+\item \textbf{C-5}: se usan todas las combinaciones de los casos I y II, también las de excavación con el carro quieto (decisión interna D-TR17): del lado seguro.
+\item \textbf{C-6}: $R_m$ de la rueda FORVIS por su dureza con Shigley ec.~(2-21): $3{,}4\cdot262=891$\,MPa.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -322,7 +343,7 @@ $\nu$ & Factor del caso de carga (I 1,5; II 1,33; III 1,2) & -- & ISO 5049-1 §5
 $P_{min}$, $P_{max}$ & Carga vertical mínima y máxima de una rueda en un caso, sin $\nu$ & kN & Modelo estructural\\
 $P_{mean}$ & Carga media, $(P_{min}+2P_{max})/3$ & kN & FEM 4-2.4.1.1\\
 $H$, $N$ & Fuerza transversal sobre la pestaña y carga vertical de la rueda & kN & Modelo estructural\\
-$\mu$ & Roce de la pestaña contra la barra & -- & FEM 2-2.2.5 (I-R3)\\
+$\mu$ & Roce de la pestaña contra la barra & -- & FEM 2-2.2.5 (C-3)\\
 DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 \end{tabularx}}
 
@@ -334,7 +355,7 @@ Carga máxima, rueda Demag & A & 4{,}38\,MPa & 7{,}73\,MPa & 0{,}57 & \okbox\\
 Carga máxima, rueda FORVIS & A & 4{,}38\,MPa & 9{,}94\,MPa & 0{,}44 & \okbox\\
 Desgaste, rueda FORVIS & A & 4{,}22\,MPa & 7{,}20\,MPa & 0{,}59 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR: relación demanda/capacidad. Cargas del modelo divididas por $\nu$ (I-R1). Control con $p_L$ de la barra (5,0\,MPa): desgaste 0{,}84. Control con las combinaciones de servicio S1 y S3 sin escalar: desgaste Demag 0{,}74.}
+{\footnotesize DCR: relación demanda/capacidad. Cargas del modelo divididas por $\nu$ (C-1). Control con $p_L$ de la barra (5,0\,MPa): desgaste 0{,}84. Control con las combinaciones de servicio S1 y S3 sin escalar: desgaste Demag 0{,}74.}
 
 \subsection*{Resultado}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
@@ -351,7 +372,7 @@ C_2=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{Requisitos R-01 a R-13 (D-TR9)
 C_1=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b}
 
 \subsection{Cargas por rueda}
-\pasofig{Carga media de la rueda}{Por rueda y por caso, con las 7 posiciones del carro del modelo. Caso I para el desgaste; caso II para la carga máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2\,P_{max}}{3}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1; I-R1, I-R4}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\pasofig{Carga media de la rueda}{Por rueda y por caso, con las 7 posiciones del carro del modelo. Caso I para el desgaste; caso II para la carga máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2\,P_{max}}{3}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1; C-1, C-4}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
@@ -385,10 +406,10 @@ q=\boxed{4{,}22\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
 q_{lim}=\boxed{5{,}60\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
 \chequeo{Carga máxima, rueda FORVIS}{A (x−, z=+750), caso II}{4{,}38\,MPa}{9{,}94\,MPa}{0{,}44}{\okbox}
 \paso{Límite}{$p_L$ con $R_m\approx891$\,MPa (supuesto S5). Misma presión que la Demag (Ø200).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=1{,}38\cdot7{,}2\\[2pt]
-q_{lim}=\boxed{9{,}94\MPa}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.3; I-R6}
+q_{lim}=\boxed{9{,}94\MPa}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.3; C-6}
 \chequeo{Desgaste, rueda FORVIS}{A (x−, z=+750), caso I}{4{,}22\,MPa}{7{,}20\,MPa}{0{,}59}{\okbox}
 \paso{Límite}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=7{,}2\cdot1{,}00\cdot1{,}00\\[2pt]
-q_{lim}=\boxed{7{,}20\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2); I-R6}
+q_{lim}=\boxed{7{,}20\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2); C-6}
 
 \begin{center}\includegraphics[width=0.8\linewidth]{uso_vs_horas.pdf}\end{center}
 {\footnotesize DCR a desgaste de la rueda que gobierna contra las horas del carro en la vida, para cada $p_L$. El punto marca las 7\,207\,h de los requisitos.}
@@ -401,7 +422,7 @@ N_{min,III}=\boxed{-32{,}0\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[-latex,very thick,bad] (0,2.9) -- (0,2.25) node[pos=0,above,font=\scriptsize] {$P$};\end{tikzpicture}}
 \pasofig{Roce de la pestaña}{Empuje hacia arriba sobre la barra con la rueda apoyada, rueda B (x−, z=−750). Con $\mu=0{,}3$: 0{,}78\,kN; con 0,5: 2{,}05\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\mu\,H-N\\[2pt]
-E_{max}=\boxed{0{,}46\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; I-R3}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+E_{max}=\boxed{0{,}46\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; C-3}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
@@ -414,11 +435,11 @@ ID & Dato & Valor adoptado & Estado\\\midrule
 S2 & Radio de canto de la barra & 3\,mm (el CAD no lo modela) & a verificar\\
 S3 (S-039) & $R_m$ de la rueda Demag & 700\,MPa (GGG 70) & a verificar\\
 S4 (S-040) & $R_m$ de la barra & 570\,MPa (SAE 1045, sin certificado) & a verificar\\
-S5 (S-C03) & $R_m$ de la rueda FORVIS & 891\,MPa (262 BHN, I-R6) & a verificar\\\bottomrule
+S5 (S-C03) & $R_m$ de la rueda FORVIS & 891\,MPa (262 BHN, C-6) & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Aprobación de la interpretación I-R6; diámetro y material de la rueda FORVIS en la cotización.
+\item Diámetro y material de la rueda FORVIS en la cotización.
 \item Fuerza lateral con 2 motrices de un riel: corrida del carro solo; pestañas y topes laterales ⅝″.
 \end{itemize}
 \end{document}
