@@ -26,3 +26,6 @@
 2. Revisar visualmente el PDF de la memoria 1 y pasarla a revisión independiente.
 3. Seguir con las memorias 2–7 (abulonadas) y 8–17 (nudos soldados); 18 IDEA con V19 cuando Fede tenga IDEA instalado.
 4. Cerrar con la skill handoff (DECISIONES: respuestas de Fede del 9 dic y regla permanente de normas; supuestos S-J1).
+
+## 14 dic 2026: hilo unificado (Fede)
+Este hilo y «Fatiga de barras del puente» pasan a ser uno solo: **verificación estática y a fatiga de todo el puente** (nudos y perfilería). Al retomar, leer también el handoff de fatiga de barras (rama `claude/project-thread-rblnmh`, `handoffs/2026-12-09_fatiga-barras-rev9.md`; Rev. 9 en `memorias/fatiga-barras/rev-9-desde-cero/`, D-53/D-55, S-045 a S-050), que tampoco pasó la revisión independiente. El artefacto va en la pestaña «Barras y fatiga» del artefacto único del Puente. Sigue en pausa hasta que Fede lo pida.
