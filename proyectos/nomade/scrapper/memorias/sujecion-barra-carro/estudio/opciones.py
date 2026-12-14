@@ -32,7 +32,7 @@ B_HEB, TW, TF, R_HEB = 120.0, 6.5, 11.0, 12.0
 H_PEST, BANDA = 15.0, 65.0        # SUPUESTO S-031 (pestaña) y banda de la DRS 200 (catálogo Demag, Fabricante)
 y_pest = a_b - H_PEST              # altura del borde inferior de la pestaña sobre el ala [mm]
 # --- Opción 1: tope-grapa de chapa ½″ × 34 × 200 a cada lado + M12 8.8 pasante por la barra (Ø13) a 22 del ala
-T1, H1, L1, YB1 = 12.7, 34.0, 200.0, 22.0
+T1, H1, L1, YB1 = 12.7, 36.0, 200.0, 18.0   # bulón a 18 y chapa 36: borde mínimo 18 (AISC t.J3.4M); memoria rev-0
 holgura_pest = y_pest - H1
 cab = 20.78 / 2                    # M12: medio ancho entre vértices de la cabeza (s 18)
 arandela = 24.0 / 2                # arandela M12 Ø24

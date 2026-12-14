@@ -1,10 +1,27 @@
 % =====================================================================
-%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 1
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
 %  Autor: Federico Allegri
 %  Base: memoria de las testeras del puente redler (Rev. 4)
 %  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
 %  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
 %  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
 %
 %  USO
 %   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
@@ -193,6 +210,10 @@
                           \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
          empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
                              \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
 
 
 % --- bloques del formato C

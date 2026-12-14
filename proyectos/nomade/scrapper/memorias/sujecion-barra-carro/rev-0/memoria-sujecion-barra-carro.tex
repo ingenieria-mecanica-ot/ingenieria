@@ -1,0 +1,471 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Sujeción de la barra del carro al HEB}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · tope-grapa: chapas ½″ y bulón M12 8.8}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Sujeción barra del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\usepackage{shigley-tikz}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Corte del bulón M12 & 0{,}53 & \cumple\\
+Tracción con corte del bulón & 0{,}46 & \cumple\\
+Aplastamiento y desgarro en la chapa & 0{,}36 & \cumple\\
+Aplastamiento y desgarro en la barra & 0{,}05 & \cumple\\
+Flexión de la chapa & 0{,}13 & \cumple\\
+Corte de la chapa en la base & 0{,}03 & \cumple\\
+Filete chapa--ala: metal de aporte & 0{,}13 & \cumple\\
+Filete chapa--ala: metal base & 0{,}12 & \cumple\\
+\textbf{Flexión lateral de la barra} & 0{,}66 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Resistencias & AISC 360-22 (LRFD)\\
+Cargas & ISO 5049-1:1994 vía RISA V19\_V2 ($\times\nu$)\\
+Cálculo & \texttt{memorias/sujecion-barra-carro/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-SB01 (agujeros en la barra), S-SB02 ($F_u$ del bulón 8.8), S-040 ($F_u$ de la barra), S-031 (pestaña).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Se verifica la sujeción de la barra de rodadura del carro del redler (□2¼″ SAE 1045) sobre el ala superior del HEB 120 de la viga del carro.
+La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 200 soldadas al ala, una a cada lado de la barra, y un bulón M12 clase 8.8 pasante por las dos chapas y la barra, a 18\,mm del ala.
+Va una sujeción cada 2{,}0\,m: 6 por media barra y 24 por carro.
+
+Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_z$) y el levantamiento ($F_v$).
+Queda fuera la fatiga del ala del HEB en los extremos de las chapas (sección~\ref{sec:pend}).
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas e interpretaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+AISC 360-22 & Rige las resistencias (LRFD): J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
+ISO 5049-1:1994 & Cargas y combinaciones; entran como las reporta RISA V19\_V2, ya multiplicadas por $\nu$ (Decisión interna D-65).\\
+IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-94).\\
+Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20) y grado de la tuerca (§8).\\\bottomrule
+\end{tabularx}\end{center}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Interpretación (a aprobar)\\\midrule
+I-S1 & El bulón ISO clase 8.8 se toma como parte roscada de AISC Tabla J3.2: $F_{nt}=0{,}75F_u$ y $F_{nv}=0{,}450F_u$ (rosca incluida en el plano de corte).\\
+I-S2 & Cada sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación. Todo el corte va a un solo plano del bulón y toda la soldadura de una sola chapa trabaja.\\
+I-S3 & El filete exterior no toma momento. La chapa empujada gira en su base y la sostiene el bulón: el contacto con la barra se toma en el borde superior de la chapa (36\,mm), que da la mayor tracción.\\
+I-S4 & La barra no está en el modelo de RISA. Su flexión lateral entre sujeciones se acota con dos casos de viga de un tramo: simplemente apoyada (centro, sección llena) y empotrada (apoyo, sección neta en el agujero).\\
+I-S5 & El levantamiento de diseño es el de la Decisión interna D-42 (2 veces el peso de la barra en un paso) con el $\nu$ del caso I, y se suma a todas las combinaciones.\\\bottomrule
+\end{tabularx}\end{center}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.75mm,y=0.75mm]
+\fill[fijo] (-60,-11) rectangle (60,-14);
+\draw[perfil corte] (-60,-11) rectangle (60,0);
+\draw[chapa corte inv] (-28.575,0) rectangle (28.575,57.15);
+\draw[chapa corte] (-41.275,0) rectangle (-28.575,36);
+\draw[chapa corte] (28.575,0) rectangle (41.275,36);
+\draw[bulon] (-55,15) rectangle (55,21);
+\draw[hex] (-55,11) rectangle (-47,25); \draw[hex] (47,11) rectangle (55,25);
+\draw[arandela] (-47,6) rectangle (-41.275,30); \draw[arandela] (41.275,6) rectangle (47,30);
+\sgfilete{-41.275,0}{180}{90}{2.2}\sgfilete{41.275,0}{0}{90}{2.2}
+\draw[eje] (-60,18) -- (75,18); \draw[eje] (0,-16) -- (0,62);
+\draw[fuerza] (-58,50) -- (-30,50) node[rotulo, above, pos=0.3] {$H$};
+\draw[fuerza] (14,57.15) -- (14,72) node[rotulo, right] {$F_v$};
+\sgcota{-28.575,57.15}{28.575,57.15}{1.75}{57,15}
+\sgcota{-41.275,36}{-28.575,36}{0.6}{12,7}
+\sgcota{41.275,36}{41.275,0}{3.4}{36}
+\sgcota{55,18}{55,0}{1.0}{18}
+\draw[ext] (-22,52) -- (-48,70) node[rotulo pieza, left] {barra SAE 1045};
+\draw[ext] (-35,30) -- (-72,40) node[rotulo pieza, left] {chapa A};
+\draw[ext] (35,30) -- (35,46) -- (48,46) node[rotulo pieza, right] {chapa B};
+\draw[ext] (-50,-5) -- (-72,-5) node[rotulo pieza, left] {ala del HEB 120};
+\draw[ext] (51,25) -- (62,40) node[rotulo pieza, right] {M12 8.8};
+\end{tikzpicture}\\[2pt]{\footnotesize Corte por el bulón (cotas en mm). $H$: empuje lateral de la rueda; $F_v$: levantamiento. El filete exterior se interrumpe 60\,mm frente al bulón.}\end{center}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Significado & Valor & Origen\\\midrule
+$a$ & Lado de la barra □2¼″ & 57{,}15\,mm & CAD\\
+$t^p$, $h^p$, $L^p$ & Espesor, alto y largo de la chapa & 12{,}7 / 36 / 200\,mm & Decisión interna D-TR19\\
+$d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M\\
+$y_b$ & Altura del eje del bulón sobre el ala & 18\,mm & Decisión interna D-TR19\\
+$e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
+$w$ & Cateto del filete chapa--ala & 6\,mm & Decisión interna D-TR19\\
+$L_w$ & Largo de filete por chapa (2 tramos de 70) & 140\,mm & Decisión interna D-TR19\\
+$s$ & Paso entre sujeciones & 2\,000\,mm & Decisión interna D-TR19\\
+$F_y^p$, $F_u^p$ & Fluencia y rotura de la chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
+$F_y^b$, $F_u^b$ & Fluencia y rotura de la barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
+$F_u^{bu}$ & Rotura del bulón clase 8.8 & 800\,MPa & Supuesto S-SB02\\
+$F_{EXX}$ & Resistencia del electrodo E70 & 480\,MPa & Decisión interna D-94\\
+$A_b$ & Área nominal del bulón, $\pi d^2/4$ & 113{,}1\,mm$^2$ & AISC J3.7\\
+$\phi$ & Factor de resistencia (bulones, soldadura, rotura) & 0,75 & AISC J3.7, J3.11, J2.4\\
+$\nu$ & Factor de amplificación del caso (I 1,5; II 1,33; III 1,2) & -- & Norma (ISO 5049-1 §5.3); Modelo estructural\\
+$H$ & Empuje lateral de una rueda sobre la barra, $\times\nu$ & kN & Modelo estructural (RISA)\\
+$F_z$ & Fuerza longitudinal del riel, $|\sum V_X|$ de sus 2 ruedas, $\times\nu$ & kN & Modelo estructural (RISA)\\
+$F_v$ & Levantamiento de diseño & kN & Decisión interna D-42\\
+$V_b$ & Tirón vertical del bulón al volcar la barra & kN & Verificación del corte del bulón\\
+$T$ & Tracción del bulón & kN & Verificación de tracción del bulón\\
+$V$ & Corte del bulón (resultante) & kN & Verificación del corte del bulón\\\bottomrule
+\end{tabularx}\end{center}
+
+\section{Resumen}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l c c@{}}\toprule Verificación & Combinación que gobierna & DCR & Estado\\\midrule
+Corte del bulón M12 & Izquierda, LC 63 & 0{,}53 & \cumple\\
+Tracción con corte del bulón & Izquierda, LC 18 & 0{,}46 & \cumple\\
+Aplastamiento y desgarro en la chapa & Izquierda, LC 63 & 0{,}36 & \cumple\\
+Aplastamiento y desgarro en la barra & Izquierda, LC 63 & 0{,}05 & \cumple\\
+Flexión de la chapa & Izquierda, LC 18 & 0{,}13 & \cumple\\
+Corte de la chapa en la base & Izquierda, LC 18 & 0{,}03 & \cumple\\
+Filete chapa--ala: metal de aporte & Izquierda, LC 63 & 0{,}13 & \cumple\\
+Filete chapa--ala: metal base & Izquierda, LC 63 & 0{,}12 & \cumple\\
+\textbf{Flexión lateral de la barra} & Izquierda, LC 18 & 0{,}66 & \cumple\\
+\bottomrule\end{tabularx}\end{center}
+Todas las verificaciones cumplen. Gobierna la flexión lateral de la barra, con DCR 0{,}66.
+Geometría: el borde superior de la chapa queda 6{,}1\,mm por debajo de la pestaña de la rueda, y la arandela, 12{,}1\,mm.
+
+\section{Demanda}
+Las fuerzas salen de los vínculos de rueda de RISA (M508 a M511), tal como las reporta el modelo, para cada combinación de los casos I, II y III y para cada riel.
+\paso{Empuje lateral máximo}{Mayor fuerza transversal de una rueda sobre su riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=\max_i |V_{Z,i}|\\[2pt]
+H=\boxed{11{,}45\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: Izquierda, LC~18 ($\nu=1{,}33$), riel z = −750}
+\paso{Fuerza longitudinal máxima}{Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z=\Big|\sum_{\text{riel}} V_{X,i}\Big|\\[2pt]
+F_z=\boxed{15{,}87\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}
+\paso{Levantamiento de diseño}{Dos veces el peso de la barra en un paso, con el $\nu$ del caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_v=\nu_I\,F_{D42}\\[2pt]
+F_v=1{,}5\cdot 1{,}01\,\mathrm{kN}\\[2pt]
+F_v=\boxed{1{,}51\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-42; I-S5}
+
+\section{Verificaciones}
+Cada verificación se hace combinación por combinación con las fuerzas de esa combinación; se muestra la que gobierna.
+\chequeo{Corte del bulón M12}{Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}{$V=16{,}22\,\mathrm{kN}$}{$\phi R_n=30{,}54\,\mathrm{kN}$}{0{,}53}{\okbox}
+\paso{Resistencias nominales del bulón}{Parte roscada con la rosca en el plano de corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{nt}=0{,}75\,F_u^{bu}=600\,\mathrm{MPa}\\[2pt]
+F_{nv}=0{,}450\,F_u^{bu}=360\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Tabla J3.2; I-S1}
+\pasofig{Tirón vertical al volcar la barra}{$H$ actúa en la cara superior de la barra; la barra gira sobre su arista apoyada y el bulón la sostiene.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b=H\,\frac{a-h^p}{a/2}\\[2pt]
+V_b=2{,}45\cdot\frac{57{,}15-36}{28{,}575}\\[2pt]
+V_b=\boxed{1{,}81\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la barra; I-S3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);\end{tikzpicture}}
+\paso{Corte resultante en un plano}{Todo en un solo plano de corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\sqrt{(V_b+F_v)^2+F_z^2}\\[2pt]
+V=\sqrt{(1{,}81+1{,}51)^2+15{,}87^2}\\[2pt]
+V=\boxed{16{,}22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{I-S2}
+\paso{Resistencia al corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,F_{nv}A_b\\[2pt]
+\phi R_n=0{,}75\cdot360\cdot113{,}1\\[2pt]
+\phi R_n=\boxed{30{,}54\,\mathrm{kN}}\\[2pt]
+DCR=0{,}53\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-1}
+\chequeo{Tracción con corte del bulón}{Izquierda, LC~18 ($\nu=1{,}33$), riel z = −750}{$T=22{,}90\,\mathrm{kN}$}{$\phi R_n=49{,}49\,\mathrm{kN}$}{0{,}46}{\okbox}
+\pasofig{Tracción del bulón}{La chapa empujada gira en su base; el bulón la retiene a $y_b$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=H\,\frac{h^p}{y_b}\\[2pt]
+T=11{,}45\cdot\frac{36}{18}\\[2pt]
+T=\boxed{22{,}90\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la chapa; I-S3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-60,36)--(-41.3,36);\draw[fuerza fina,draw=red](44,18)--(64,18);\end{tikzpicture}}
+\paso{Tensión de tracción modificada por el corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}\,\frac{V}{A_b}\le F_{nt}\\[2pt]
+F'_{nt}=1{,}3\cdot600-\frac{600}{0{,}75\cdot360}\cdot\frac{10\,000}{113{,}1}\\[2pt]
+F'_{nt}=\boxed{584\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-3a}
+\paso{Resistencia a tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,F'_{nt}A_b\\[2pt]
+\phi R_n=0{,}75\cdot584\cdot113{,}1\\[2pt]
+\phi R_n=\boxed{49{,}49\,\mathrm{kN}}\\[2pt]
+DCR=0{,}46\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-2}
+\paso{Barrido de la rosca}{Con la tuerca del mismo grado que el bulón, la rosca no se barre antes de que rompa el bulón; la tracción ya está verificada arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{tuerca clase 8 (ISO 7042) con bulón 8.8}\end{aligned}$\par\vspace{2pt}}{Shigley §8 (grado de la tuerca igual al del perno)}
+\chequeo{Aplastamiento y desgarro en la chapa}{Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}{$V=16{,}22\,\mathrm{kN}$}{$\phi R_n=45{,}26\,\mathrm{kN}$}{0{,}36}{\okbox}
+\paso{Distancia libre al borde}{Borde superior de la chapa y borde inferior de la barra, los dos a 18\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c=e_{min}-\frac{d_h}{2}\\[2pt]
+l_c=18-\frac{14}{2}\\[2pt]
+l_c=\boxed{11{,}0\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
+\paso{Resistencia de la chapa}{Se toma la distancia de 11\,mm aunque la resultante no apunte al borde (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\min(1{,}2\,l_c\,t^p F_u^p;\;2{,}4\,d\,t^p F_u^p)\\[2pt]
+R_n=\min(1{,}2\cdot11{,}0\cdot12{,}7\cdot 360;\;2{,}4\cdot 12\cdot12{,}7\cdot 360)\\[2pt]
+\phi R_n=0{,}75\,R_n=\boxed{45{,}26\,\mathrm{kN}}\\[2pt]
+DCR=0{,}36\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11, ec. J3-6a y J3-6c}
+\chequeo{Aplastamiento y desgarro en la barra}{Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}{$V=16{,}22\,\mathrm{kN}$}{$\phi R_n=322{,}50\,\mathrm{kN}$}{0{,}05}{\okbox}
+\paso{Resistencia de la barra}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\min(1{,}2\,l_c\,a\,F_u^b;\;2{,}4\,d\,a\,F_u^b)\\[2pt]
+R_n=\min(1{,}2\cdot11{,}0\cdot57{,}15\cdot 570;\;2{,}4\cdot 12\cdot57{,}15\cdot 570)\\[2pt]
+\phi R_n=\boxed{322{,}50\,\mathrm{kN}}\\[2pt]
+DCR=0{,}05\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11; Supuesto S-040}
+\chequeo{Flexión de la chapa}{Izquierda, LC~18 ($\nu=1{,}33$), riel z = −750}{$M=0{,}206\,\mathrm{kN\,m}$}{$\phi M_n=1{,}586\,\mathrm{kN\,m}$}{0{,}13}{\okbox}
+\paso{Momento en la línea del bulón}{Contacto en el borde superior; la sección del agujero es la más débil.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=H\,(h^p-y_b)\\[2pt]
+M=11{,}45\cdot(36-18)\\[2pt]
+M=\boxed{0{,}206\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{I-S3}
+\paso{Resistencia a flexión, sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_n=0{,}90\,F_y^p\,\frac{(L^p-d_h)\,(t^p)^2}{4}\\[2pt]
+\phi M_n=0{,}90\cdot 235\cdot\frac{(200-14)\cdot 12{,}7^2}{4}\\[2pt]
+\phi M_n=\boxed{1{,}586\,\mathrm{kN\,m}}\\[2pt]
+DCR=0{,}13\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, ec. F11-1 ($Z=1{,}5\,S$ en rectángulo)}
+\chequeo{Corte de la chapa en la base}{Izquierda, LC~18 ($\nu=1{,}33$), riel z = −750}{$H=11{,}45\,\mathrm{kN}$}{$\phi R_n=358{,}14\,\mathrm{kN}$}{0{,}03}{\okbox}
+\paso{Fluencia por corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1{,}00\cdot 0{,}60\,F_y^p\,L^p t^p\\[2pt]
+\phi R_n=0{,}60\cdot 235\cdot 200\cdot 12{,}7\\[2pt]
+\phi R_n=\boxed{358{,}14\,\mathrm{kN}}\\[2pt]
+DCR=0{,}03\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec. J4-3}
+\chequeo{Filete chapa--ala}{Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}{$f_w=117\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}13}{\okbox}
+\paso{Cateto y tramos}{Filete exterior en 2 tramos de 70, a cada lado del bulón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}w=6\ge 5\,\mathrm{mm}\ \ (\text{espesor menor }11\,\mathrm{mm})\\[2pt]
+L_{tramo}=70\ge\max(4w;\,38)=38\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Tabla J2.4 y J2.2b(e)}
+\paso{Fuerza por unidad de largo}{Toda la fuerza en el filete de una chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_w=\frac{\sqrt{H^2+(V_b+F_v)^2+F_z^2}}{L_w}\\[2pt]
+f_w=\frac{\sqrt{2{,}45^2+3{,}33^2+15{,}87^2}\cdot 10^3}{140}\\[2pt]
+f_w=\boxed{117\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{I-S2}
+\paso{Resistencia del metal de aporte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=\phi\,0{,}60F_{EXX}\cdot 0{,}707\,w\\[2pt]
+\phi r_n=0{,}75\cdot 0{,}60\cdot 480\cdot 0{,}707\cdot 6\\[2pt]
+\phi r_n=\boxed{916\,\mathrm{N/mm}}\\[2pt]
+DCR=0{,}13\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec. J2-4 ($k_{ds}=1{,}0$), Tabla J2.5}
+\paso{Resistencia del metal base}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=0{,}75\cdot 0{,}60\,F_u^p\,w\\[2pt]
+\phi r_n=0{,}75\cdot 0{,}60\cdot 360\cdot 6\\[2pt]
+\phi r_n=\boxed{972\,\mathrm{N/mm}}\\[2pt]
+DCR=0{,}12\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec. J4-4; Tabla J2.5}
+\chequeo{Flexión lateral de la barra}{Izquierda, LC~18 ($\nu=1{,}33$), riel z = −750}{$\sigma=184\,\mathrm{MPa}$}{$\phi F_y=279\,\mathrm{MPa}$}{0{,}66}{\okbox}
+\paso{Momentos acotados}{Rueda en el centro del paso: apoyo simple (centro) y empotramiento (agujero).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c=\frac{H\,s}{4}=5{,}73\,\mathrm{kN\,m}\\[2pt]
+M_a=\frac{H\,s}{8}=2{,}86\,\mathrm{kN\,m}\end{aligned}$\par\vspace{2pt}}{I-S4}
+\paso{Tensión máxima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-d_h)\,a^2/6}\Big)\\[2pt]
+\sigma=\max\Big(\frac{5\,726\,000}{31\,110};\ \frac{2\,863\,000}{23\,489}\Big)\\[2pt]
+\sigma=\boxed{184\,\mathrm{MPa}}\\[2pt]
+DCR=\frac{\sigma}{0{,}90\,F_y^b}=0{,}66\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (límite elástico, lado seguro); Shigley Tabla A-20}
+
+\section{Pendientes}\label{sec:pend}
+\begin{itemize}\small
+\item Fatiga del ala del HEB en los extremos de las chapas (ISO 5049-1): mismo detalle que los topes laterales soldados; falta su verificación con RISA V19\_V2.
+\item Aprobación de las interpretaciones I-S1 a I-S5.
+\end{itemize}
+
+\section{Supuestos}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule ID & Dato & Valor & Estado\\\midrule
+S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & 24 por carro & a verificar\\
+S-SB02 & $F_u$ del bulón M12 clase 8.8 (ISO 898-1 no disponible; Shigley Tabla 8-11 da 830\,MPa solo desde M16) & 800\,MPa & a verificar\\
+S-040 & $F_u$ de la barra SAE 1045, sin certificado & 570\,MPa & a verificar\\
+S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\\bottomrule
+\end{tabularx}\end{center}
+\end{document}
