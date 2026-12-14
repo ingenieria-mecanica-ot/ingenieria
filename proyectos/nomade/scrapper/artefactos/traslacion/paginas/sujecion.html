@@ -295,7 +295,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <ul class="small">
   <li>S-SB01: un Tercero hace los 36 agujeros Ø14 en la barra, o el Proveedor la entrega agujereada.</li>
   <li>S-SB03 y S-SB04: certificado de la tuerca clase 10 y espesor de la arandela templada.</li>
-  <li>S-031: altura de pestaña 15 mm de la DRS 200 (gálibo de 6,1 mm).</li>
+
   <li>Fatiga del ala del HEB en los extremos de las chapas: detalle 344, K3 (e<sub>1</sub> 12,7 ≤ 1,5·e<sub>2</sub> 16,5), igual que los topes ⅝″. La ISO pide calidad especial en ese detalle y acá solo hay inspección visual: se resuelve en la fatiga del puente.</li>
 </ul>
 <p class="small">Fuente: STEP «10.03 - Scrapper» (HEB 120: b = h = 120, t<sub>w</sub> 6,5, t<sub>f</sub> 11, r 12; barra 57,15 centrada en el alma; chapas laterales 6,35 en las puntas del ala interior), medido con <span class="mono">estudio/medir_step.py</span>. Rueda DRS 200 (banda 65) y garra antivuelco (patín de bronce bajo el ala exterior, luz 5 mm): esquemáticas; el carro 10.04 no está en el STEP. CIRSOC 304 (2007) §3.4 y tabla 3.1, leídas.</p>
@@ -335,7 +335,7 @@ function par(g,z){[-1,1].forEach(s=>box(g,mTope,s>0?A:-A-15.875,s>0?A+15.875:-A,
   const xw=s>0?A+2+12.7:-A-2-12.7-6.4; box(G.o1b,mWeld,xw,xw+6.4,0,6.4,150,220); box(G.o1b,mWeld,xw,xw+6.4,0,6.4,280,350);
   cyl(G.o1b,mBul,12,2.5,'x',s*(A+2+12.7+1.25),18,250); });
 cyl(G.o1b,mBul,6,110,'x',2,18,250); cyl(G.o1b,mBul,10.4,7.5,'x',-(A+2+12.7+2.5+3.75),18,250,6); cyl(G.o1b,mBul,10.4,12,'x',A+2+12.7+2.5+6,18,250,6);
-// rueda DRS 200 (esquemática): banda 65, pestaña 15 (S-031)
+// rueda DRS 200 (STEP del Fabricante): pestaña 14,4
 const YC=57.15+100, ZR=-160;
 cyl(G.rue,mEsq,100,65,'x',0,YC,ZR,40); [-1,1].forEach(s=>cyl(G.rue,mEsq,115,12,'x',s*38.5,YC,ZR,40));
 // garra antivuelco (esquemática): patín de bronce 300 bajo el ala exterior, luz 5

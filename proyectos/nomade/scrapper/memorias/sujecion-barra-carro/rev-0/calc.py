@@ -36,7 +36,7 @@ S_FL = S + 500.0       # paso máximo si cada sujeción cae en el par de topes m
 N_MB = 3               # tope-grapas por media barra (D-TR26)
 N_CA = 4 * N_MB        # por carro: 2 rieles × 2 medias barras
 S_LAT = 500.0          # paso de los pares de topes laterales ⅝″
-H_PEST = 15.0          # altura de la pestaña de la rueda (S-031)
+H_PEST = 14.4          # altura de la pestaña de la rueda DRS 200: R 114,4 − R 100, STEP del Fabricante (Demag)
 FY_P, FU_P = 235.0, 360.0           # F-24, IRAM-IAS U 500-42 t.1 (D-94)
 FY_B, FU_B = 310.0, 570.0           # SAE 1045 HR, Shigley t.A-20 (S-040)
 FU_BU, FY_BU, RM_MAX = 1000.0, 900.0, 1200.0   # 10.9: Rm 1000 a 1200, Rp0,2 900 (ISO 5049-1 §6.3.1.3)
@@ -243,7 +243,7 @@ def picto(txt):
             r"\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);"
             + txt + r"\end{tikzpicture}")
 
-SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca), S-SB04 (espesor de la arandela).'
+SUPS = r'S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca), S-SB04 (espesor de la arandela).'
 porta = portada(FILAS, gob,
                 [('Rige', r'ISO 5049-1:1994: cargas, bulones (§6.3), fatiga (§7)'),
                  ('Resistencias', 'AISC 360-22 (LRFD), lado a lado')],
@@ -480,7 +480,6 @@ Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra
 S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & """ + str(N_BU*N_CA) + r""" por carro & a verificar\\
 S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge """ + fm(FU_NUT, 0) + r"""$\,MPa & a verificar\\
 S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
-S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
 S-T06 & Áreas de corte de la rosca & VDI 2230 & a verificar\\
 S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & a verificar\\\bottomrule
 \end{tabularx}\end{center}
