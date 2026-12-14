@@ -38,12 +38,14 @@ def pc(u):
 # =============================================================== datos
 E, Fy, Fu, FEXX = 200000.0, 235.0, 370.0, 480.0            # MPa (Fu: S-B2, FEXX: S-12)
 t, LG, HG = 6.35, 186.33, 144.47                            # cartela G8 1/4" (STEP 7 dic)
-bP, tPn, Lov, thH = 80.0, 6.35, 80.0, 43.6                  # Pratt 80x80x6,35; solape; ángulo con la horizontal
+bP, tPn, Lov, thH = 80.0, 6.35, 79.7, 43.6                  # Pratt 80x80x6,35; solape (STEP); ángulo con la horizontal
+ro, ri = 2 * tPn, tPn                                       # radios de esquina exterior e interior (STEP)
+desp = 10.0                                                  # despunte de G8 en el rincón columna-cordón (STEP)
 tP = 0.93 * tPn                                             # espesor de diseño (B4.2, S-C1)
 bC, tC, BCh, tCh = 50.0, 4.8, 120.0, 6.35                   # columna y cordón
 h_w = 6.0; a_w = 0.707 * h_w                                # filete (S-B1)
-K, Lfree = 1.2, 77.0                                        # pandeo de G8 (I-B2)
-ranura = t + 3.0                                            # ancho de la ranura (S-C3)
+K = 1.2                                                     # pandeo de G8 (I-B2)
+ranura = 8.35                                               # ancho de la ranura (STEP: t + 2)
 nu = 1.5                                                    # caso I, ISO 5049-1
 Nt = dict(N=89.29310899503946, lc="LC 8", pos="DER40", nudo="N15", barra="M266")
 Nc = dict(N=91.15115132021097, lc="LC 11", pos="IZC27,5", nudo="N18", barra="M455")
@@ -54,25 +56,18 @@ iso_w = 0.2281875104089662                                  # control ISO del fi
 u = np.array([math.cos(math.radians(thH)), math.sin(math.radians(thH))])
 n = np.array([-u[1], u[0]])
 x0, y0, x1, y1 = bC / 2, BCh / 2, bC / 2 + LG, BCh / 2 + HG  # cartela: caras de columna y cordón
-sW = 163.9                                                  # extremo del tubo dentro de G8 (STEP)
+sW = 164.5                                                  # extremo del tubo dentro de G8 (STEP)
 sE = sW + Lov                                               # comienzo de la unión (borde de G8)
-# contorno de G8: rectángulo del STEP con el vértice cortado normal a la Pratt en sE (S-C4, solo dibujo)
-def cruce_perp(s):
-    pts = []
-    for (a, b) in [((x1, y0), (x1, y1)), ((x0, y1), (x1, y1))]:
-        a, b = np.array(a), np.array(b)
-        d = b - a
-        tt = (s - a @ u) / (d @ u)
-        if 0 <= tt <= 1:
-            pts.append(a + tt * d)
-    return pts
-cR, cT = sorted(cruce_perp(sE), key=lambda p: p[0], reverse=True)
-G8 = [np.array(p) for p in [(x0, y0), (x1, y0), cR, cT, (x0, y1)]]
+cR, cT = np.array([x0 + 186.33, y0 + 72.01]), np.array([x0 + 117.41, y1])   # chaflán de G8 (STEP)
+G8 = [np.array(p) for p in [(x0 + desp, y0), (x1, y0), cR, cT, (x0, y1), (x0, y0 + desp)]]
+lb, lc = LG - desp, HG - desp                               # largos de los filetes de interfaz
+Lfree = sW - y0 / math.sin(math.radians(thH))               # I-B2: de Whitmore al borde soldado, por el eje
 gl = lambda s, k: s * u + k * n                              # local (s, k) -> global
 lo = lambda p: np.array([p @ u, p @ n])                      # global -> local
 
 # =============================================================== Pratt: fluencia y rotura (D2, D3, tabla D3.1 caso 5)
-Ag = 4 * (bP - tP) * tP                                     # S-C2: línea media, esquinas vivas
+ri_d = ro - tP                                              # radio interior con el espesor de diseño
+Ag = bP**2 - (bP - 2 * tP)**2 - (4 - math.pi) * (ro**2 - ri_d**2)   # sección real con esquinas redondeadas
 An = Ag - 2 * ranura * tP                                   # B4.3b: tubo ranurado
 bb = bP / 2 - t / 2                                         # b de la tabla D3.1 caso 5
 xb = bb - (2 * bb**2 + tP * bP - 2 * tP**2) / (2 * bP + 4 * bb - 4 * tP)
@@ -125,7 +120,7 @@ phiRbs = 0.75 * min(bs1, bs2)
 P = Nc["N"]
 th = math.radians(90 - thH)                                 # ángulo de la Pratt con la vertical
 eb, ec = BCh / 2, bC / 2
-abar, bbar = LG / 2, HG / 2
+abar, bbar = desp + lb / 2, desp + lc / 2
 Kufm = eb * math.tan(th) - ec                               # (13-16)
 beta = bbar
 alpha = Kufm + beta * math.tan(th)                          # (13-15)
@@ -147,8 +142,8 @@ def interfaz(N_, V_, M_, l):
     kds = 1 + 0.5 * math.sin(math.radians(ang))**1.5
     cap = 0.75 * 0.60 * FEXX * kds * a_w
     return dict(fa=fa, fv=fv, fb=fb, fpk=fpk, fav=fav, f=f, ang=ang, kds=kds, cap=cap)
-Wb = interfaz(Vb, Hb, abs(Mb), LG)
-Wc = interfaz(Hc, Vc, 0.0, HG)
+Wb = interfaz(Vb, Hb, abs(Mb), lb)
+Wc = interfaz(Hc, Vc, 0.0, lc)
 
 # bordes de la cartela: interacción plástica del Manual 15.ª, ec. 9-1
 def borde(Pr, Vr, Mr, l):
@@ -156,8 +151,8 @@ def borde(Pr, Vr, Mr, l):
     Mc = 0.90 * Fy * t * l**2 / 4 / 1e6
     ratio = Mr / Mc + (Pr / Pc)**2 + (Vr / Vcap)**4
     return dict(Pc=Pc, Vc=Vcap, Mc=Mc, ratio=ratio)
-Bb = borde(Vb, Hb, abs(Mb), LG)
-Bc = borde(Hc, Vc, 0.0, HG)
+Bb = borde(Vb, Hb, abs(Mb), lb)
+Bc = borde(Hc, Vc, 0.0, lc)
 
 # =============================================================== resumen
 #  (id, título, demanda, capacidad, unidad, estado, Rn nominal o None, símbolo demanda, símbolo capacidad)
@@ -206,7 +201,7 @@ def linea_global(xmin=-70, xmax=260, ytop=280, sfin=345, ejes=True, soldar=True)
     g.append(rf"\draw[thin,densely dashed] {pt(gl(sW,-bP/2+tP))} -- {pt(gl(sfin,-bP/2+tP))} {pt(gl(sW,bP/2-tP))} -- {pt(gl(sfin,bP/2-tP))};")
     g.append(corte(a2, b2))
     if soldar:
-        g.append(rf"\draw[line width=1.4pt,densely dotted] ({x0},{y0}) -- ({x1},{y0}) ({x0},{y0}) -- ({x0},{y1});")
+        g.append(rf"\draw[line width=1.4pt,densely dotted] ({x0+desp},{y0}) -- ({x1},{y0}) ({x0},{y0+desp}) -- ({x0},{y1});")
         g.append(rf"\draw[line width=1.4pt,densely dotted] {pt(gl(sW,-bP/2))} -- {pt(gl(sE,-bP/2))} {pt(gl(sW,bP/2))} -- {pt(gl(sE,bP/2))};")
     if ejes:
         g.append(rf"\draw[dash dot,very thin,black!55] ({xmin-10},0) -- ({xmax+10},0) (0,-70) -- (0,{ytop+10}) (0,0) -- {pt(gl(sfin+15,0))};")
@@ -295,8 +290,8 @@ def pic_lpandeo():
     return pic_g(s)
 
 def pic_sold_int():
-    s = rf"\draw[{ROJO},line width=2.2pt,densely dotted] ({x0},{y0}) -- ({x1},{y0});"
-    s += rf"\draw[{ROJO},line width=2.2pt,densely dotted] ({x0},{y0}) -- ({x0},{y1});"
+    s = rf"\draw[{ROJO},line width=2.2pt,densely dotted] ({x0+desp},{y0}) -- ({x1},{y0});"
+    s += rf"\draw[{ROJO},line width=2.2pt,densely dotted] ({x0},{y0+desp}) -- ({x0},{y1});"
     s += rf"\node[{ROJO},anchor=north] at ({(x0+x1)/2},{y0-9}) {{$l_b$}};"
     s += rf"\node[{ROJO},anchor=east] at ({x0-31},{(y0+y1)/2}) {{$l_c$}};"
     return pic_g(s)
@@ -472,7 +467,7 @@ tx.append(r"""
 \section{Datos de entrada}
 \begin{center}""" + esquema_resumen() + r"""\end{center}
 \vspace{-4pt}
-{\footnotesize Esquema del nudo en alzado. Cotas en mm, tomadas del STEP 10.03 del 7 dic 2026. P.T.: punto de trabajo, nudo de RISA donde se cortan los ejes. El vértice cortado de G8 es esquemático (S-C4).}
+{\footnotesize Esquema del nudo en alzado. Cotas en mm, tomadas del STEP 10.03 del 7 dic 2026. P.T.: punto de trabajo, nudo de RISA donde se cortan los ejes. Contorno de G8, ranura, solape y radios de la Pratt medidos en el STEP.}
 
 \medskip\noindent
 \begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
@@ -488,10 +483,11 @@ $E$ & 200\,000 & MPa\\
 \grupo{Diagonal Pratt}
 $B^{PR}=H^{PR}$ & """ + fm(bP, 0) + r""" & mm\\
 $t^{PR}$ nominal & """ + fm(tPn, 2) + r""" & mm\\
-$t^{PR}$ de diseño & """ + fm(tP, 2) + r"""\supu{S-C1} & mm\\
+$t^{PR}$ de diseño & """ + fm(tP, 2) + r""" & mm\\
 $\theta^{PR}$ (horiz.) & """ + fm(thH, 1) + r""" & $^\circ$\\
-$L_{ov}^{PR}$ & """ + fm(Lov, 0) + r""" & mm\\
-ranura & """ + fm(ranura, 2) + r"""\supu{S-C3} & mm\\
+$L_{ov}^{PR}$ & """ + fm(Lov, 1) + r""" & mm\\
+ranura & """ + fm(ranura, 2) + r""" & mm\\
+despunte $d$ & """ + fm(desp, 0) + r""" & mm\\
 \end{tabular}\end{minipage}\hfill
 \begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
 \grupo{Soldadura y apoyos}
@@ -553,9 +549,11 @@ tx.append(paso("Ángulo de la Pratt con la vertical",
     al(rf"\theta &= 90^\circ-\theta^{{PR}} = 90^\circ-{fm(thH,1)}^\circ = {fm(90-thH,1)}^\circ"),
     "Manual AISC 15.ª, fig.~13-2", "El método mide el ángulo desde el eje de la columna."))
 tx.append(paso("Centroides reales de las uniones",
-    al(rf"\bar\alpha &= \tfrac12\,L^{{G8}} = \tfrac12\,({fm(LG,2)}\mm) = {fm(abar,2)}\mm",
-       rf"\bar\beta &= \tfrac12\,H^{{G8}} = \tfrac12\,({fm(HG,2)}\mm) = {fm(bbar,2)}\mm"),
-    "Geometría (STEP)", r"$\bar\alpha$ se mide desde la cara de la columna y $\bar\beta$ desde la cara del cordón.", pic_ab()))
+    al(rf"l_b &= L^{{G8}}-d = {fm(LG,2)}-{fm(desp,0)} = {fm(lb,2)}\mm",
+       rf"l_c &= H^{{G8}}-d = {fm(HG,2)}-{fm(desp,0)} = {fm(lc,2)}\mm",
+       rf"\bar\alpha &= d+\tfrac12\,l_b = {fm(desp,0)}+\tfrac12\,({fm(lb,2)}) = {fm(abar,2)}\mm",
+       rf"\bar\beta &= d+\tfrac12\,l_c = {fm(desp,0)}+\tfrac12\,({fm(lc,2)}) = {fm(bbar,2)}\mm"),
+    "Geometría (STEP)", r"$d$: despunte de G8 en el rincón columna--cordón. $\bar\alpha$ se mide desde la cara de la columna y $\bar\beta$ desde la cara del cordón.", pic_ab()))
 tx.append(paso("Centroide ideal de la unión con el cordón",
     al(r"K &= e_b\tan\theta-e_c",
        rf"&= ({fm(eb,1)}\mm)\tan{fm(90-thH,1)}^\circ-{fm(ec,1)}\mm = {fm(Kufm,2)}\mm",
@@ -593,10 +591,11 @@ tx.append(chequeo("pr_y"))
 tx.append(r"\tema{Área bruta del tubo}" + "\n")
 tx.append(paso("Espesor de diseño de la pared",
     al(rf"t^{{PR}} &= 0{{,}}93\,t_{{nom}} = 0{{,}}93\,({fm(tPn,2)}\mm) = {fm(tP,2)}\mm"),
-    "AISC 360-22 B4.2", "Tubo con costura fabricado fuera de ASTM A1065 y A1085 (S-C1)."))
+    "AISC 360-22 B4.2", "Tubo con costura, fuera de ASTM A1065 y A1085 (regla de Fede del 10 dic: 0,93 t en tubos con costura)."))
 tx.append(paso("Área bruta",
-    al(r"A_g^{PR} &= 4\,(B^{PR}-t^{PR})\,t^{PR}", rf"&= 4\,({fm(bP,0)}-{fm(tP,2)})\,({fm(tP,2)})\mm^2 = {fm(Ag,0)}\mmc"),
-    "AISC 360-22 B4.3a", "Por línea media, con esquinas vivas, hasta tener el área del catálogo del proveedor (S-C2)."))
+    al(r"A_g^{PR} &= B^2-(B-2t)^2-(4-\pi)\,(r_o^2-r_i^2)",
+       rf"&= {fm(bP,0)}^2-({fm(bP,0)}-2\cdot{fm(tP,2)})^2-(4-\pi)\,({fm(ro,1)}^2-{fm(ri_d,2)}^2) = {fm(Ag,0)}\mmc"),
+    "AISC 360-22 B4.3a", r"Sección real del STEP: radio exterior de esquina $r_o=2\,t_{nom}={fm(ro,1)}\mm$; interior $r_i=r_o-t^{PR}$."))
 tx.append(paso("Resistencia de diseño a fluencia",
     al(r"\phi_t P_n &= \phi_t\,F_y\,A_g^{PR}", rf"&= 0{{,}}90\,({fm(Fy,0)}\MPa)\,({fm(Ag,0)}\mmc) = {caja(fm(phiPy,1),'kN')}"),
     "AISC 360-22 D2(a), ec.~(D2-1)"))
@@ -609,10 +608,10 @@ tx.append(paso("Área neta",
 tx.append(paso("Excentricidad de la unión",
     al(r"b &= \tfrac12\,B^{PR}-\tfrac12\,t^{G8} = " + f"{fm(bP/2,1)}-{fm(t/2,3)} = {fm(bb,2)}\\mm",
        r"\bar x &= b-\frac{2b^2+t\,H-2t^2}{2H+4b-4t}",
-       r"&= " + fm(bb, 2) + r"-\frac{2\,(" + fm(bb, 2) + r")^2+(" + fm(tP, 2) + r")(" + fm(bP, 0) + r")-2\,(" + fm(tP, 2) + r")^2}{2\,(" + fm(bP, 0) + r")+4\,(" + fm(bb, 2) + r")-4\,(" + fm(tP, 2) + r")} = " + f"{fm(xb,2)}\\mm"),
+       r"&= " + fm(bb, 2) + r"-\frac{" + f"{fm(2*bb**2,0)}+{fm(tP*bP,0)}-{fm(2*tP**2,0)}" + r"}{" + f"{fm(2*bP,0)}+{fm(4*bb,1)}-{fm(4*tP,1)}" + r"} = " + f"{fm(xb,2)}\\mm"),
     "AISC 360-22 tabla D3.1, caso 5", r"Distancia de la cara de la cartela al centroide de medio tubo.", pic_corte_tubo()))
 tx.append(paso("Factor de retraso de cortante y área efectiva",
-    al(r"U &= 1-\frac{\bar x}{l} = 1-\frac{" + fm(xb, 2) + r"}{" + fm(Lov, 0) + r"} = " + fm(U, 3),
+    al(r"U &= 1-\frac{\bar x}{l} = 1-\frac{" + fm(xb, 2) + r"}{" + fm(Lov, 1) + r"} = " + fm(U, 3),
        rf"A_e &= A_n^{{PR}}\,U = ({fm(An,0)})({fm(U,3)}) = {fm(Ae,0)}\mmc"),
     "AISC 360-22 ec.~(D3-1) y tabla D3.1, caso 5", r"$l$ = largo de la unión = $L_{ov}$."))
 tx.append(paso("Resistencia de diseño a rotura",
@@ -622,12 +621,12 @@ tx.append(paso("Resistencia de diseño a rotura",
 tx.append(chequeo("pr_w"))
 tx.append(r"\tema{Demanda por cordón}" + "\n")
 tx.append(paso("Fuerza por unidad de largo",
-    al(r"q^{PR} &= \frac{P}{n\,L_{ov}} = " + rf"\frac{{{fm(Nc['N'],2)}\cdot10^3\N}}{{{nfil}\,({fm(Lov,0)}\mm)}} = {fm(qP,1)}\,\mathrm{{N/mm}}"),
+    al(r"q^{PR} &= \frac{P}{n\,L_{ov}} = " + rf"\frac{{{fm(Nc['N'],2)}\cdot10^3\N}}{{{nfil}\,({fm(Lov,1)}\mm)}} = {fm(qP,1)}\,\mathrm{{N/mm}}"),
     "Estática", r"Cuatro cordones longitudinales, dos por cada pared ranurada, todos paralelos a la carga.", pic_lov()))
 tx.append(r"\tema{Requisitos de AWS D1.1}" + "\n")
 tx.append(paso("Cateto mínimo y largo",
     al(rf"h^w &= {fm(h_w,1)}\mm \ \ge\ 5\mm \quad (T={fm(t,2)}\mm,\ \text{{carga cíclica}})",
-       rf"L_{{ov}} &= {fm(Lov,0)}\mm \ \ge\ 4\,h^w = {fm(4*h_w,0)}\mm; \qquad L_{{ov}}/h^w = {fm(Lov/h_w,1)} \le 100 \Rightarrow \beta = 1"),
+       rf"L_{{ov}} &= {fm(Lov,1)}\mm \ \ge\ 4\,h^w = {fm(4*h_w,0)}\mm; \qquad L_{{ov}}/h^w = {fm(Lov/h_w,1)} \le 100 \Rightarrow \beta = 1"),
     "AWS D1.1:2020 tabla 7.7, 4.4.2.3 y 4.4.2.5"))
 tx.append(r"\tema{Capacidad por cordón}" + "\n")
 tx.append(paso("Metal de soldadura",
@@ -644,7 +643,7 @@ tx.append(chequeo("g8_y"))
 tx.append(r"\tema{Sección de Whitmore}" + "\n")
 tx.append(paso("Ancho por difusión a 30°",
     al(r"b_{W,0} &= (B^{PR}-t^{PR})+2\,L_{ov}\tan30^\circ",
-       rf"&= ({fm(bP,0)}-{fm(tP,2)})+2\,({fm(Lov,0)})\tan30^\circ = {fm(bW0,1)}\mm"),
+       rf"&= ({fm(bP,0)}-{fm(tP,2)})+2\,({fm(Lov,1)})\tan30^\circ = {fm(bW0,1)}\mm"),
     "Manual AISC 15.ª, parte 9, fig.~9-1",
     "La fuerza se abre 30° a cada lado desde el comienzo de la unión hasta su final.", pic_whit_local()))
 tx.append(paso("Recorte en el borde de la cartela",
@@ -659,11 +658,11 @@ tx.append(paso("Resistencia de diseño a fluencia",
 tx.append(chequeo("g8_b"))
 tx.append(r"\tema{Esbeltez de la cartela}" + "\n")
 tx.append(paso("Largo sin arriostrar y radio de giro",
-    al(rf"L &= {fm(Lfree,0)}\mm \quad\text{{(I-B2)}}",
+    al(rf"L &= s_W-\frac{{y_0}}{{\sin\theta^{{PR}}}} = {fm(sW,1)}-\frac{{{fm(y0,0)}}}{{\sin{fm(thH,1)}^\circ}} = {fm(Lfree,1)}\mm",
        rf"r &= \frac{{t^{{G8}}}}{{\sqrt{{12}}}} = \frac{{{fm(t,2)}\mm}}{{\sqrt{{12}}}} = {fm(r,3)}\mm"),
     "Geometría; I-B2", "Desde el centro de la sección de Whitmore, por el eje de la Pratt, hasta el borde soldado al cordón.", pic_lpandeo()))
 tx.append(paso("Esbeltez efectiva",
-    al(rf"\frac{{L_c}}{{r}} &= \frac{{K\,L}}{{r}} = \frac{{{fm(K,1)}\,({fm(Lfree,0)}\mm)}}{{{fm(r,3)}\mm}} = {fm(esb,1)} > 25"),
+    al(rf"\frac{{L_c}}{{r}} &= \frac{{K\,L}}{{r}} = \frac{{{fm(K,1)}\,({fm(Lfree,1)}\mm)}}{{{fm(r,3)}\mm}} = {fm(esb,1)} > 25"),
     "AISC 360-22 J4.4(b): rige el capítulo E"))
 tx.append(r"\tema{Resistencia a pandeo por flexión}" + "\n")
 tx.append(paso("Tensión de pandeo elástico",
@@ -681,7 +680,7 @@ tx.append(paso("Resistencia de diseño a compresión",
 tx.append(chequeo("g8_s"))
 tx.append(r"\tema{Áreas del bloque}" + "\n")
 tx.append(paso("Corte y tracción",
-    al(rf"A_{{gv}} &= A_{{nv}} = 2\,L_{{ov}}\,t^{{G8}} = 2\,({fm(Lov,0)})({fm(t,2)}) = {fm(Agv,0)}\mmc",
+    al(rf"A_{{gv}} &= A_{{nv}} = 2\,L_{{ov}}\,t^{{G8}} = 2\,({fm(Lov,1)})({fm(t,2)}) = {fm(Agv,0)}\mmc",
        rf"A_{{nt}} &= (B^{{PR}}-t^{{PR}})\,t^{{G8}} = ({fm(bP,0)}-{fm(tP,2)})({fm(t,2)}) = {fm(Ant,0)}\mmc"),
     "Geometría; unión soldada: área neta = área bruta",
     "El bloque se arranca por las dos líneas de soldadura y se corta en el extremo del tubo.", pic_bloque()))
@@ -744,10 +743,7 @@ ID & Dato y valor & Estado\\\midrule
 S-B1 & Cateto de los filetes $h^w=6\mm$ (Rev.~0) & a verificar\\
 S-B2 & $F_u=370\MPa$ del F-24 (Rev.~0) & a verificar\\
 S-12 & Electrodo E70, $F_{EXX}=480\MPa$ (Rev.~0) & a verificar\\
-S-C1 & Pratt con costura, fuera de ASTM A1065/A1085: $t=0{,}93\,t_{nom}$ (B4.2) & a verificar\\
-S-C2 & $A_g$ de la Pratt por línea media con esquinas vivas; falta el área del catálogo & a definir\\
-S-C3 & Ranura de la Pratt $t^{G8}+3=""" + fm(ranura, 2) + r"""\mm$; falta el plano & a definir\\
-S-C4 & Vértice de G8 cortado normal a la Pratt, solo para el dibujo & a verificar\\\bottomrule
+S-B3 & Solape de la Pratt: cerrado con el STEP del 7 dic ($L_{ov}=""" + fm(Lov, 1) + r"""\mm$) & cerrado\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:} paredes del cordón y de la columna bajo G8 (AISC 360-22 cap.~K); esquema de factores ISO~5049-1 $\to$ AISC~360-22; control ISO~5049-1 de cada modo nuevo; revisión independiente.
 """)
@@ -784,7 +780,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B1, S-B2, S-12, S-C1, S-C2, S-C3 y S-C4. Propuesta de formato: no reemplaza a la memoria del nudo A ni pasó revisión independiente.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B1, S-B2 y S-12. Propuesta de formato: no reemplaza a la memoria del nudo A ni pasó revisión independiente.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
