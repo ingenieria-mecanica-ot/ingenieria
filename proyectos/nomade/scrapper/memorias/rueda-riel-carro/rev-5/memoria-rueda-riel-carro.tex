@@ -380,10 +380,10 @@ C_1=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b}
 
 \begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
-A (x−, z=+750) & 35{,}5 & 47{,}1 & 43{,}2 & 44{,}8 & 0{,}57 & 0{,}75 & 0{,}59 & 4{,}2 & -34{,}59\\
-B (x−, z=−750) & 2{,}7 & 12{,}6 & 9{,}3 & 8{,}8 & 0{,}11 & 0{,}16 & 0{,}13 & 8{,}6 & 0{,}46\\
-C (x+, z=−750) & 3{,}9 & 15{,}2 & 11{,}4 & 11{,}4 & 0{,}14 & 0{,}20 & 0{,}16 & 8{,}1 & -0{,}07\\
-D (x+, z=+750) & 34{,}3 & 45{,}8 & 42{,}0 & 43{,}6 & 0{,}55 & 0{,}73 & 0{,}57 & 4{,}6 & -33{,}43\\
+A (x−, z=+750) & 35{,}5 & 47{,}1 & 43{,}2 & 44{,}8 & 0{,}57 & 0{,}75 & 0{,}59 & 8{,}5 & -33{,}51\\
+B (x−, z=−750) & 2{,}7 & 12{,}6 & 9{,}3 & 8{,}8 & 0{,}11 & 0{,}16 & 0{,}13 & 9{,}9 & 0{,}46\\
+C (x+, z=−750) & 3{,}9 & 15{,}2 & 11{,}4 & 11{,}4 & 0{,}14 & 0{,}20 & 0{,}16 & 8{,}8 & -0{,}07\\
+D (x+, z=+750) & 34{,}3 & 45{,}8 & 42{,}0 & 43{,}6 & 0{,}55 & 0{,}73 & 0{,}57 & 9{,}5 & -32{,}14\\
 \bottomrule\end{tabular}\end{center}
 {\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y desgaste; D = Demag, F = FORVIS Ø200. Último: empuje hacia arriba con la rueda apoyada (positivo levanta la barra).}
 
@@ -427,7 +427,13 @@ E_{max}=\boxed{0{,}46\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; C-3}{\begi
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[-latex,very thick,bad] (1.2,0.9) -- (1.2,1.6) node[right,font=\scriptsize] {$\mu H-N$};\end{tikzpicture}}
-{\small Con 2 ruedas motrices en un solo riel, el par de giro agrega una fuerza lateral sobre las pestañas (memoria de potencia de traslación del carro). Se suma en la misma combinación con la corrida del carro solo.}
+\pasofig{Giro de traslación sobre las pestañas}{Con 4 ruedas motrices (2 por testera), lo que el riel $z=-750$ pide en X y no le dan sus motores gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+H_g\\[2pt]
+H_g=\boxed{5{,}49\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{Memoria de potencia del carro; criterio C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\draw[thick] (-1.2,-0.22) rectangle (1.2,0);
+\draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
+\node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
+\draw[-latex,very thick,bad] (1.2,0.9) -- (1.2,1.6) node[right,font=\scriptsize] {$\mu H-N$};\end{tikzpicture}}
+
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
@@ -440,6 +446,6 @@ S5 (S-C03) & $R_m$ de la rueda FORVIS & 891\,MPa (262 BHN, C-6) & a verificar\\\
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Diámetro y material de la rueda FORVIS en la cotización.
-\item Fuerza lateral con 2 motrices de un riel: corrida del carro solo; pestañas y topes laterales ⅝″.
+\item Corrida del carro solo: confirmaría el giro de traslación (criterio C-5); no la hay.
 \end{itemize}
 \end{document}

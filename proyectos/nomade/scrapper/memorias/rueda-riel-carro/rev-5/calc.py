@@ -33,6 +33,20 @@ n_rpm, C1 = c1(V, int(D))
 MU = 0.25                     # FEM 2-2.2.5 (I-3, pestaña contra el costado de la barra)
 assert clase(T_C) == 'T6' and c2(T_C) == 1.0 and abs(b - 51.15) < 0.01 and PL['Demag DRS 200 (GGG 70)'] == 5.6 and PL['FORVIS (262 BHN)'] == 7.2 and PL_B == 5.0
 
+# ---------------- giro de traslación (memoria de potencia del carro, criterio C-5 = I-T5): lo que el riel z = −750 pide en X
+# menos lo que le dan sus 2 motores (F/2, 4 motrices, D-TR20) gira el carro y lo toman las pestañas, por eje; se suma al |V_Z| de RISA (lado seguro)
+TRAS = (14, 15, 42, 43, 44, 45)                 # I-2 y II-2: carro en traslación
+MU_T, T_V, B_E, MENOS = 0.03, 1.5, 2.5, ('M509', 'M510')   # ISO §3.2.5 b); trocha y entre ejes (m); ruedas del riel z = −750
+HG = {}
+for p in d:
+    for lc in TRAS:
+        if str(lc) not in d[p]['E']['M508']: continue
+        e = {m: [x / NU(lc) for x in d[p]['E'][m][str(lc)]['I']] for m in RUEDA}
+        sg = 1.0 if sum(v[1] for v in e.values()) >= 0 else -1.0
+        F = abs(sum(v[1] for v in e.values())) + MU_T * sum(v[0] for v in e.values())
+        HG[(p, lc)] = abs(sum(e[m][1] for m in MENOS) + sg * MU_T * sum(e[m][0] for m in MENOS) - sg * F / 2) * T_V / B_E
+HGMAX = max(HG.values())
+
 # ---------------- cargas por rueda (sin ν, D-TR10)
 filas = []
 for m in RUEDA:
@@ -40,7 +54,7 @@ for m in RUEDA:
     for k, lcs in CASO.items():
         N = [d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d for lc in lcs]
         r[k] = (max(0, min(N)), max(N), (max(0, min(N)) + 2 * max(N)) / 3)   # I-4: rueda despegada -> Pmin = 0
-    up = [(MU * abs(e[2]) / NU(lc) - e[0] / NU(lc), abs(e[2]) / NU(lc)) for p in d for lc in range(8, 69)
+    up = [(MU * (abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) - e[0] / NU(lc), abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) for p in d for lc in range(8, 69)
           for e in [d[p]['E'][m][str(lc)]['I']] if e[0] >= 0]
     r['Hmax'] = max(h for _, h in up); r['up'] = max(u for u, _ in up)
     r['upmu'] = {mu: max(u + (mu - MU) * h for u, h in up) for mu in (0.3, 0.5)}
@@ -223,7 +237,9 @@ Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D
            'Modelo estructural, caso III (LC 54--68)', f"En los casos I y II ninguna rueda queda traccionada. En el caso III la rueda {RUEDA[l3['m']]} tira; lo toma la garra antivuelco bajo el ala del HEB, no la barra.", picto('P'))
    + paso('Roce de la pestaña', al(r"E=\mu\,H-N", r"E_{max}=\boxed{" + fm(up['up'], 2) + r"\kN}"), 'FEM 2-2.2.5; C-3',
           f"Empuje hacia arriba sobre la barra con la rueda apoyada, rueda {RUEDA[up['m']]}. Con $\\mu=0{{,}}3$: {fm(up['upmu'][0.3], 2)}\\,kN; con 0,5: {fm(up['upmu'][0.5], 2)}\\,kN.", picto('up'))
-   + r"""{\small Con 2 ruedas motrices en un solo riel, el par de giro agrega una fuerza lateral sobre las pestañas (memoria de potencia de traslación del carro). Se suma en la misma combinación con la corrida del carro solo.}
+   + paso('Giro de traslación sobre las pestañas', al(r"H=|V_Z|+H_g", r"H_g=\boxed{" + fm(HGMAX, 2) + r"\kN}\ \text{por eje}"), 'Memoria de potencia del carro; criterio C-5',
+          "Con 4 ruedas motrices (2 por testera), lo que el riel $z=-750$ pide en X y no le dan sus motores gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.", picto('up'))
+   + r"""
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
@@ -236,7 +252,7 @@ S5 (S-C03) & $R_m$ de la rueda FORVIS & """ + fm(RM[FOR], 0) + r"""\,MPa (262 BH
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Diámetro y material de la rueda FORVIS en la cotización.
-\item Fuerza lateral con 2 motrices de un riel: corrida del carro solo; pestañas y topes laterales ⅝″.
+\item Corrida del carro solo: confirmaría el giro de traslación (criterio C-5); no la hay.
 \end{itemize}
 """]
 porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
