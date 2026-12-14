@@ -1,0 +1,22 @@
+# Iteraciones y lecciones — unión cinta–puente
+
+Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 es el documento definitivo y no menciona revisiones anteriores, errores ni iteraciones; esa historia vive acá, en `DECISIONES.md`, `DESCARTES.md` y `handoffs/`. Las carpetas `rev-N` anteriores quedan como antecedente interno. Cuando se junte con `proyectos/nomade/scrapper/ITERACIONES.md` (rama de traslación), esta tabla pasa allá como un tema más.
+
+## Vueltas
+
+| Vuelta | Qué se hizo | Qué cambió y por qué |
+|---|---|---|
+| Rev. 1–3 (9 dic) | Chapa vertical 5/8″, regla ISO + CIRSOC, sin rozamiento | La 5/8″ salía de κ = 0; con κ real 0,77 alcanza la ½″ (D-62/D-75) |
+| Rev. 4 (10 dic) | Rozamiento ISO §3.2.5 corrido en RISA (V19_Roz, 7 posiciones) | Fijo en los 2 sobre la testera; 20 deslizantes |
+| Rev. 5 (10–11 dic) | Deslizante con bulón 4.6 por el alma, colisa y arandela Ø84 (opción A, D-76/D-85) | No cumple ISO §6.2.2 ni CIRSOC J.1.10(d)/J.3.1(b) sin pretensar: a DESCARTES |
+| Rev. 5 → 6 (11 dic) | Grapa abulonada pretensada sobre el ala de la UPN (opción B, D-87); bordes a 1,5·d, deslizante a 98 | El retroceso por un solo bulón con arandela-placa 80 daba F6 = 1,13–1,48; con la grapa F6 baja a 0,25 |
+| Rev. 6 (14 dic) | AISC 360-22 LRFD rige la estática (D-92); ISO de control; fatiga ISO. Bulonería ISO 7412 10.9 con Tb = 179 kN (D-93) | Pedido de Fede: formato C de los nudos |
+| Rev. 6 (14 dic) | Revisión independiente | Fu 360 → 340 (D-78); §7 y tabla de normas seguían diciendo que regía la ISO; interpretaciones aplicadas sin confirmar; faltaban J4-3, modos del fijo (tracción con palanca, bloque, separaciones) |
+
+## Lecciones
+
+1. **Cambiar la norma que rige obliga a revisar todo el texto**, no solo los cálculos: tabla de normas, §7, portada, pendientes y `CLAUDE.md`.
+2. **Una interpretación no se aplica antes de que Fede la confirme**: se carga como I-R6x en `supuestos.csv` y se marca abierta.
+3. **Un modo de falla nuevo del diseño (fijo pretensado) trae modos nuevos**: tracción con palanca, bloque de corte y separaciones. Barrer la lista del capítulo J completa.
+4. **El pretensado alto (0,8·Rp0,2) deja abierto el barrido de rosca** hasta tener ISO 898-2 / ISO 4775.
+5. **La memoria se escribe definitiva desde el principio**: nada de "opción A/B", "HOY", "Rev. anterior", "propuesta del 10/12" en notas de cálculo, rótulos de figuras ni listas de scripts.

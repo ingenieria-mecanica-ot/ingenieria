@@ -1,0 +1,88 @@
+{
+ "objeto": "Apoyo fijo cinta–puente (M306/M308): poste 80x80x6,35 sobre el TS 80x80x6,35 con 2 cartelas y 2 cubrejuntas",
+ "normas": "IDEA con AISC 360-22 LRFD (countryCode american); los resultados se traducen a ISO 5049-1 + CIRSOC en la memoria (D-63)",
+ "unidades": "kN, kN·m; cargas RISA V19 ya multiplicadas por nu (casos I-III), estacion 1 del poste = eje del TS (nudo)",
+ "convencion_RISA": "compresion positiva. Ejes locales del poste: x hacia arriba (+Y global), z = +Z global (transversal al puente, eje del TS), y = z x x = -X global (longitudinal). My: flexion en el plano transversal (la toman las cartelas); Mz: flexion en el plano longitudinal (la toman las cubrejuntas)",
+ "geometria": {
+  "TS": "80x80x6,35, horizontal a lo largo de Z global (transversal), continuo, miembro portante; el poste nace a 195 del extremo del TS: modelar el TS como continuo con 2 brazos de 600 cada uno",
+  "poste": "80x80x6,35 vertical, soldado a la cara superior del TS con filete 6 en todo el perimetro; largo modelado 300",
+  "cartelas": "2 chapas triangulares 6,35: catetos 100 sobre la cara del TS (a lo largo del TS) y 90 sobre el poste; una a cada lado del poste en el plano transversal (plano del eje del TS), centradas en la cara del poste; filete 5 doble a TS y a poste",
+  "cubrejuntas": "2 chapas 50x120x6,35 en las 2 caras del poste perpendiculares al eje del TS (longitudinales): 60 sobre el poste y 60 hacia abajo sobre la cara lateral del TS, centradas; filete 5 en los 2 laterales sobre el poste y borde 50 + 2 laterales sobre el TS",
+  "material": "F-24: usar el acero AISC mas cercano con Fy 235 si no hay F-24 (ej. A36 Fy 250: declararlo) — mejor crear/elegir Fy 235",
+  "tubos": "IRAM-IAS U 500-2592 con costura"
+ },
+ "load_effects": [
+  {
+   "nombre": "N_max",
+   "corrida": "IZQUIERDA-CENTRO_40",
+   "poste": "M306",
+   "LC": 55,
+   "N_kN": 5.541,
+   "Vy_kN": 4.922,
+   "Vz_kN": -0.279,
+   "T_kNm": -0.155,
+   "My_kNm": 0.049,
+   "Mz_kNm": -0.88
+  },
+  {
+   "nombre": "Mz_long_max",
+   "corrida": "IZQUIERDA-CENTRO_27.5",
+   "poste": "M306",
+   "LC": 8,
+   "N_kN": 2.666,
+   "Vy_kN": 0.243,
+   "Vz_kN": -1.46,
+   "T_kNm": 0.066,
+   "My_kNm": 0.377,
+   "Mz_kNm": -1.87
+  },
+  {
+   "nombre": "My_transv_max",
+   "corrida": "IZQUIERDA-CENTRO_27.5",
+   "poste": "M306",
+   "LC": 11,
+   "N_kN": 2.638,
+   "Vy_kN": 0.318,
+   "Vz_kN": -1.462,
+   "T_kNm": 0.066,
+   "My_kNm": 0.378,
+   "Mz_kNm": -1.864
+  },
+  {
+   "nombre": "V_max",
+   "corrida": "IZQUIERDA-CENTRO_40",
+   "poste": "M306",
+   "LC": 54,
+   "N_kN": 4.912,
+   "Vy_kN": 4.965,
+   "Vz_kN": -0.483,
+   "T_kNm": -0.139,
+   "My_kNm": 0.104,
+   "Mz_kNm": -0.889
+  },
+  {
+   "nombre": "T_max",
+   "corrida": "IZQUIERDA-CENTRO_40",
+   "poste": "M306",
+   "LC": 55,
+   "N_kN": 5.541,
+   "Vy_kN": 4.922,
+   "Vz_kN": -0.279,
+   "T_kNm": -0.155,
+   "My_kNm": 0.049,
+   "Mz_kNm": -0.88
+  },
+  {
+   "nombre": "comb_S1",
+   "corrida": "IZQUIERDA-CENTRO_27.5",
+   "poste": "M306",
+   "LC": 8,
+   "N_kN": 2.666,
+   "Vy_kN": 0.243,
+   "Vz_kN": -1.46,
+   "T_kNm": 0.066,
+   "My_kNm": 0.377,
+   "Mz_kNm": -1.87
+  }
+ ]
+}

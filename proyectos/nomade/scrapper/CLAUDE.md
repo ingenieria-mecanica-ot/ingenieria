@@ -26,15 +26,26 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Criterios de diseño propios
 - **Memorias (D-89, D-95, D-96): toda memoria sigue `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (formato C).** Redacción impersonal, sin nombres ni "responsable" (vocabulario: Decisión interna, Supuesto, Interpretación, Proveedor, Fabricante, Tercero); fórmulas solo en bloque; tabla de nomenclatura con unidad y origen; ningún número sin origen; párrafos cortos; entendible por alguien ajeno; definitiva, sin historia de iteraciones (eso va a `LECCIONES.md`).
 - **Cambio de norma (13–14 dic, D-92 y D-93):** los nudos del puente y todo lo que está en diseño los rige AISC 360-22 para resistencias, con ISO 5049-1 para cargas y como control lado a lado. Memorias de nudos con el formato C (D-89). Electrodo E70 (FEXX 480) en todo el taller (D-94).
+- **Cierre (D-81, Fede 10 dic, rige en todo):** nada se da por cerrado sin procedimiento, cálculo, supuestos y resultados 100 % verificados y escritos. Un dato que no se puede obtener lo define solo Fede como supuesto aceptable.
 - Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
+- Excepción D-92 (Fede 14 dic): en la unión cinta–puente (memoria Rev. 6) AISC 360-22 LRFD rige la estática y la ISO 5049-1 queda de control; la fatiga sigue con ISO. Formato de memoria: D-89 (formato C), definida en la rama de nudos claude/project-thread-5yjj5n.
+- **Factores, desglosados en cada verificación (D-65, D-66; todo el puente y todos los hilos).** Cada norma con sus propios factores, sin mezclarlos:
+  1. Carga: RISA (V19_V2) ya trae ν de la ISO (1,5 / 1,33 / 1,2 en casos I / II / III). No hay factores LRFD de carga (1,2D/1,6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
+  2. Análisis: RISA corre con el Método de Análisis Directo de la AISC (rigidez 0,8·EA y 0,8·τb·EI, "Yes (Iterative)"). No es un factor numérico; se declara (S-U08) y no se re-corre.
+  3. ISO 5049-1 (rige): esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν (contaría ν dos veces).
+  4. CIRSOC / AISC (control, lado a lado): esfuerzo ×ν contra φ·Rn, con φ de esa norma; se informa también el uso sin φ. IDEA StatiCa (AISC 360-22 LRFD) se traduce igual.
+  5. Cada verificación termina con el factor de seguridad global limpio = resistencia / esfuerzo sin ν (= ν / uso ISO).
+  6. Barras (D-68): se suma el code check de RISA (UC con φ, uso sin φ = UC·0,9, FS limpio) con sus factores declarados (φ, 0,93·t de tubos con costura, DAM). Cada verificación con una sola combinación: nunca máximos de combinaciones distintas (Fede, 10 dic).
 - Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
 - Soldaduras: calidad K3 en todo; solo inspección visual.
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
+- Esquemas 2D (normas §8.4, D-74): tipo plano en LaTeX con `shigley-tikz.sty` (vista y corte acotados, cotas desde bordes de pieza, estilo Shigley). Soldaduras dibujadas en su rincón real y **siempre acotadas con símbolo ISO 2553** (sistema A: cateto z, lado de la flecha / lado opuesto, todo alrededor). Rótulos con el texto del lado opuesto a la flecha: ninguna línea cruza un texto. Antes de diseñar una unión soldada, ubicar las chapas según cómo se suelda: todo filete en un rincón real y accesible.
 
 ## Fuentes de datos
-- Cargas: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
+- Cargas (D-67, 9 dic): **corridas RISA V19_V2, contrapeso 35 kN** (Drive `10.03-Scrapper\RISA\Reportes\V19_V2`): sin diagonales en los postes de la cinta, postes y perfiles del carro corregidos. Son las finales para todas las verificaciones. Antes: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
 - Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
+- Rozamiento cinta–puente (D-70): corridas V19_Roz = V19_V2 + BLC 41, en `datos-risa/V19_Roz/` (7 posiciones, 10–11 dic; ver su README).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
 - CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
 
