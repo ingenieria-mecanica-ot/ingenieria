@@ -106,26 +106,24 @@ Abierto:
 5. Topes de fin de carrera y paragolpes.
 ```
 
-## 5. Carro del redler
+## 5. Carro del redler (incluye el contrapeso desde el 14 dic)
 
 ```
-Tarea: estructura del carro y sus uniones con el redler.
-Estado: ESTADO.md §9 y §10. Memorias: carro Rev. 4 (cargas anteriores) y uniones carro–redler Rev. 0 (7 dic).
+Tarea: diseño completo del carro del redler: estructura, uniones con el redler (J1/J2), canasto y contrapeso de hormigón, orejas de izaje y montaje/desmontaje. Todo está sin diseñar (solo el puente está en producción): se proponen opciones simples, se calculan, se muestran en el artefacto «Carro del redler» (único artefacto del carro, HOY / PROPUESTA en 3D) y se cierra cuando las mejores verifican. Fede hace el CAD después.
+Registro: handoffs 2026-12-09_carro-redler-pausa.md y 2026-12-09_contrapeso-arranque.md.
+Datos (Fede, 9 dic): redler 4500 kg; carro 700–1000 kg; contrapeso mínimo 35 kN (nunca llega a 40 kN); hormigón 2500 kg/m³; la placa de 5/8″ del fabricante del redler verificaba; marcos del carro, losas, insertos, orejas, secuencia de montaje y transporte: a proponer. Sin STEP del carro ni memorias anteriores vigentes.
 Abierto:
-1. En RISA V19 los tubos 80×80 del carro están en 4,763 mm y el proyecto dice 6,35. No hay más corridas del modelo integrado; sí se puede correr el modelo del carro solo.
-2. Verificación del carro como se va a construir, con el peso actualizado del redler (≈ +430 kg).
-3. Cerrar con el fabricante la unión carro–redler (propuesta propia: 4 M20 10.9 y placa de 1″, regulación mecánica de altura).
-4. Fatiga del carro (refuerzos 50×50: 0,83 con K3 en la fatiga Rev. 8).
+1. Estructura del carro: alternativas y prediseño; la corrida RISA del carro solo (con canasto) se pide a Fede cuando haya diseño (D-46).
+2. Uniones carro–redler J1/J2 desde la placa de 5/8″ del fabricante: ISO 5049-1 rige, CIRSOC 301 control, Shigley comparación.
+3. Contrapeso: losas (medidas y cantidad para 35 kN), insertos, canasto soldado al carro.
+4. Orejas de izaje y secuencia de montaje/desmontaje mensual con vuelco por etapa.
+5. Fatiga del carro: clase y ciclo a definir por Fede.
+Entregables: una memoria por pieza o unión (estructura, J1, J2, canasto y su unión, orejas, montaje) y el artefacto «Carro del redler» actualizado (sin crear artefactos nuevos).
 ```
 
 ## 6. Contrapeso
 
-```
-Tarea: contrapeso de losas de hormigón, regulable entre 27,5 y 40 kN, en canasto soldado al carro.
-Estado: ESTADO.md §9. Memoria: contrapeso (uniones) Rev. 0, 27 nov, cargas anteriores.
-Definido el 2 dic: canasto soldado al carro, parantes soldados a los anillos, sin vigas de cuelgue; 39,2 kN máximo y 37,85 kN nominal; planos del canasto Rev. 1.
-Abierto: memoria del contrapeso y canasto con el montaje por etapas (vuelco y ganchos en cada una), orejas de izaje, secuencia de desmontaje mensual y recálculo con V19.
-```
+Integrado en la sección 5 (pedido de Fede, 14 dic). El hilo «Contrapeso» se cerró.
 
 ## 7. Unión puente–cinta
 
