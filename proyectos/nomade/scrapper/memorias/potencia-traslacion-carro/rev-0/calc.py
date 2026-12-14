@@ -225,14 +225,14 @@ FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación;
 RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V19\_V2 y V19\_V2\_Roz), contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
-\textbf{Interpretaciones de la norma} (aprobadas: I-T1 a I-T4, decisión interna D-TR18; I-T5 e I-T6, decisión interna D-TR22):
+\textbf{Criterios de cálculo} (decisiones internas D-TR18, D-TR22): C-1 a C-4, decisión interna D-TR18; C-5 e C-6, decisión interna D-TR22):
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item \textbf{I-T1}: la fuerza de traslación es la suma de los cortes en X de los 4 vínculos de rueda de RISA, dividida por $\nu$ (mismo criterio que el puente, decisión interna D-TR12).
-\item \textbf{I-T2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
-\item \textbf{I-T3}: traslación = combinaciones de RISA con la inercia de arranque del carro (BLC~15): I-2 (LC~14--15) y II-2 (LC~42--45). Excavación con el carro quieto = I-1 (LC~8--13) y II-1 (LC~18--41), sin resistencia a la traslación.
-\item \textbf{I-T4}: motores iguales con un variador: cada rueda motriz toma $F/n$; manda la menos cargada de la misma combinación. El $\mu$ de ISO §3.3.4 se usa como límite de adherencia en servicio (decisión interna D-TR11).
-\item \textbf{I-T5}: lo que cada riel pide en X, con su signo, y no le dan sus motores gira el carro; lo toman las pestañas de los dos ejes como un par.
-\item \textbf{I-T6}: al excavar, cada riel sostiene la fuerza en X que le asigna el modelo. Los 4 motorreductores son iguales y llevan freno, que se cierra con el carro detenido para excavar (decisión interna D-TR21): cada rueda motriz sostiene lo menor entre la fuerza que da su freno ($F_f$) y su adherencia ($\mu P_i$), y el riel sostiene la suma. Lo que un riel no puede sostener por adherencia ($\mu\,\Sigma P$) pasa al otro riel, sumado en valor absoluto aunque los rieles empujen en sentidos opuestos (lado seguro: sobrestima $F_f$), y el par que se forma lo toman las pestañas (I-T5).
+\item \textbf{C-1}: la fuerza de traslación es la suma de los cortes en X de los 4 vínculos de rueda de RISA, dividida por $\nu$ (mismo criterio que el puente, decisión interna D-TR12).
+\item \textbf{C-2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
+\item \textbf{C-3}: traslación = combinaciones de RISA con la inercia de arranque del carro (BLC~15): I-2 (LC~14--15) y II-2 (LC~42--45). Excavación con el carro quieto = I-1 (LC~8--13) y II-1 (LC~18--41), sin resistencia a la traslación.
+\item \textbf{C-4}: motores iguales con un variador: cada rueda motriz toma $F/n$; manda la menos cargada de la misma combinación. El $\mu$ de ISO §3.3.4 se usa como límite de adherencia en servicio (decisión interna D-TR11).
+\item \textbf{C-5}: lo que cada riel pide en X, con su signo, y no le dan sus motores gira el carro; lo toman las pestañas de los dos ejes como un par.
+\item \textbf{C-6}: al excavar, cada riel sostiene la fuerza en X que le asigna el modelo. Los 4 motorreductores son iguales y llevan freno, que se cierra con el carro detenido para excavar (decisión interna D-TR21): cada rueda motriz sostiene lo menor entre la fuerza que da su freno ($F_f$) y su adherencia ($\mu P_i$), y el riel sostiene la suma. Lo que un riel no puede sostener por adherencia ($\mu\,\Sigma P$) pasa al otro riel, sumado en valor absoluto aunque los rieles empujen en sentidos opuestos (lado seguro: sobrestima $F_f$), y el par que se forma lo toman las pestañas (C-5).
 \end{itemize}
 """)
 
@@ -275,12 +275,12 @@ $F_E$ & Fuerza en X durante la excavación, carro quieto, sin $\nu$ & kN & Paso 
 $n$ & Cantidad de ruedas motrices & -- & Decisión interna D-TR20\\
 $F^{+}$, $F^{-}$ & Fuerza en X de cada riel ($z=+750$, $z=-750$), con signo, sin $\nu$ & kN & Modelo estructural\\
 $\Sigma P^{-}$ & Carga vertical del riel $z=-750$ & kN & Modelo estructural\\
-$E$ & Fuerza del riel $z=-750$ que pasa a los motores del riel $z=+750$ & kN & Interpretación I-T6\\
-$F_m$, $F_f$ & Fuerza por rueda motriz; por rueda motriz del riel $z=+750$ & kN & Interpretaciones I-T4, I-T6\\
+$E$ & Fuerza del riel $z=-750$ que pasa a los motores del riel $z=+750$ & kN & Criterio C-6\\
+$F_m$, $F_f$ & Fuerza por rueda motriz; por rueda motriz del riel $z=+750$ & kN & Criterios C-4, C-6\\
 $P_{min}$ & Carga vertical de la rueda menos cargada que se verifica & kN & Modelo estructural\\
 $\mu_{nec}$ & Adherencia necesaria & -- & Cálculo\\
-$F^{o}$, $\Sigma P^{o}$ & Fuerza en X y carga vertical de las ruedas motrices del riel que no sostiene su fuerza & kN & Modelo estructural; interpretación I-T6\\
-$F_D$ & Fuerza en X que sostiene el riel que recibe & kN & Interpretación I-T6\\
+$F^{o}$, $\Sigma P^{o}$ & Fuerza en X y carga vertical de las ruedas motrices del riel que no sostiene su fuerza & kN & Modelo estructural; criterio C-6\\
+$F_D$ & Fuerza en X que sostiene el riel que recibe & kN & Criterio C-6\\
 $P_i$ & Carga vertical de cada rueda motriz del riel que recibe & kN & Modelo estructural\\
 $\Sigma P^{+}$ & Carga vertical de las ruedas motrices del riel $z=+750$ & kN & Modelo estructural\\
 $s$ & Sentido de la fuerza total en X ($\pm1$) & -- & Modelo estructural\\
@@ -289,7 +289,7 @@ $M_f$, $M_r$ & Par de retención y par motor por rueda & N\,m & Cálculo\\
 $n_r$, $n_m$, $i$ & Velocidad de la rueda y del motor; relación de reducción & rpm, -- & Cálculo ($n_r$); Fabricante, catálogo 622 ($n_m$, $i$ de la caja F1T3)\\
 $P_{ll}$, $P_{mot}$ & Potencia en las llantas; potencia de cada motor & kW & Cálculo\\
 $\eta$ & Rendimiento mínimo admitido del motorreductor & -- & decisión interna D-TR22\\
-$H$ & Fuerza lateral sobre las pestañas por el par de giro & kN & Interpretación I-T5\\
+$H$ & Fuerza lateral sobre las pestañas por el par de giro & kN & Criterio C-5\\
 $M_{fm}$ & Par del freno en el eje del motor & N\,m & Cálculo\\
 $\Sigma V_X^{(14)}$, $\Sigma V_X^{(15)}$ & Suma de los cortes en X de las 4 ruedas en las combinaciones LC 14 y LC 15 & kN & Modelo estructural\\
 $m$, $g$ & Masa del conjunto; aceleración de la gravedad (9,81) & kg, m/s$^2$ & Modelo estructural; constante\\
@@ -313,8 +313,8 @@ Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Cuatro ruedas motrices, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de """ + fm(P_SEL, 2) + r"""\,kW en un variador.
 \item Par en cada rueda motriz: """ + fm(M_R, 0) + r"""\,N·m a """ + fm(N_R, 1) + r"""\,rpm; relación necesaria $i\approx""" + fm(I_REF, 0) + r"""$; caja adoptada Lentax F1T3, $i=49{,}64$.
-\item Par de retención mínimo en cada una de las 4 ruedas (interpretación I-T6): """ + fm(M_FR, 0) + r"""\,N·m.
-\item Fuerza lateral sobre las pestañas por el giro: """ + fm(max(GIT['H'], GIE['H']), 2) + r"""\,kN por eje, estimada con las fuerzas del modelo (interpretación I-T5); va a la memoria rueda--riel del carro.
+\item Par de retención mínimo en cada una de las 4 ruedas (criterio C-6): """ + fm(M_FR, 0) + r"""\,N·m.
+\item Fuerza lateral sobre las pestañas por el giro: """ + fm(max(GIT['H'], GIE['H']), 2) + r"""\,kN por eje, estimada con las fuerzas del modelo (criterio C-5); va a la memoria rueda--riel del carro.
 \end{itemize}
 """)
 
@@ -333,9 +333,9 @@ Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120
 
 \subsection{Fuerza de traslación}
 """ + paso('Suma de cortes en X', al(r"\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}", r"\Sigma V_X=" + r"\boxed{" + fm(GT['SX'], 2) + r"\kN}"),
-           'Modelo estructural; interpretación I-T1', 'Lo que la estructura le pide a la vía en la dirección de traslación: inercia de arranque y esviaje.', picto('F'))
+           'Modelo estructural; criterio C-1', 'Lo que la estructura le pide a la vía en la dirección de traslación: inercia de arranque y esviaje.', picto('F'))
    + paso('Resistencia a la traslación', al(r"R_t=\mu_t\,\sum P", r"R_t=0{,}03\cdot" + fm(GT['SP'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * GT['SP'], 2) + r"\kN}"),
-          'ISO 5049-1 §3.2.5 b); interpretación I-T2', 'Roce de rodadura y de los rodamientos que el modelo no tiene; $\\sum P$ es la carga vertical de las 4 ruedas.')
+          'ISO 5049-1 §3.2.5 b); criterio C-2', 'Roce de rodadura y de los rodamientos que el modelo no tiene; $\\sum P$ es la carga vertical de las 4 ruedas.')
    + paso('Fuerza de traslación', al(r"F=\Sigma V_X+R_t", r"F=" + fm(GT['SX'], 2) + "+" + fm(MU_T * GT['SP'], 2), r"F=\boxed{" + fm(F_T, 2) + r"\kN}"),
           lcn(GT), 'La mayor de los casos I y II, en las 14 corridas.')
    + r"""
@@ -357,15 +357,15 @@ Viento & No hay: todo va bajo la carpa & Decisión interna (criterio de planta: 
 """ + paso('Fuerza lateral sobre las pestañas', al(r"H=\frac{\left|\,\Sigma V_X^{-}+s\,\mu_t\,\Sigma P^{-}-s\,F/2\,\right|\,t}{b}",
                                                   r"H=\frac{|" + fm(GIT['vx'], 2) + ("+" if GIT['sg'] > 0 else "-") + fm(GIT['pr'], 2) + ("-" if GIT['sg'] > 0 else "+") + fm(fuerza(GIT, MU_T) / 2, 2) + r"|\cdot" + fm(T, 1) + "}{" + fm(BB, 1) + "}",
                                                   r"H=\boxed{" + fm(GIT['H'], 2) + r"\kN}\ \text{por eje}"),
-           lcn(GIT) + '; interpretación I-T5', 'Lo que RISA pide en X al riel $z=-750$ (superíndice $-$, con su signo) menos lo que dan sus 2 motores ($F/2$) gira el carro; lo toman las pestañas de los dos ejes. $s=\\pm1$: sentido de la fuerza total.', picto('H'))
-   + r"""{\small Al excavar, lo que un riel no sostiene y pasa al otro (I-T6) gira el carro (""" + lcn(FR[REC]['gE']) + r"""):}
+           lcn(GIT) + '; criterio C-5', 'Lo que RISA pide en X al riel $z=-750$ (superíndice $-$, con su signo) menos lo que dan sus 2 motores ($F/2$) gira el carro; lo toman las pestañas de los dos ejes. $s=\\pm1$: sentido de la fuerza total.', picto('H'))
+   + r"""{\small Al excavar, lo que un riel no sostiene y pasa al otro (C-6) gira el carro (""" + lcn(FR[REC]['gE']) + r"""):}
 \[H_E=\frac{E\,t}{b}=\frac{""" + fm(FR[REC]['E'], 2) + r"""\cdot""" + fm(T, 0) + r"""}{""" + fm(BB, 0) + r"""}=\boxed{""" + fm(FR[REC]['E'] * T / BB, 2) + r"""\kN}\ \text{por eje}\]
 """)
 
 tx.append(r"""
 \section{Verificaciones}
 \subsection*{Comparación de arreglos de ruedas motrices}
-Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (decisión interna D-TR22); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
+Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 entre 4) y el de 4, con las mismas combinaciones y las mismas criterios (C-4 en traslación, C-5 para el giro, C-6 en excavación). Potencia con $\eta=0{,}7$ (decisión interna D-TR22); con freno en el motorreductor (decisión interna D-TR21), el motor se elige por potencia y el freno da la retención al excavar.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 """ + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Pfre'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
@@ -393,16 +393,16 @@ Giro sobre las pestañas al excavar & """ + fm(ARR['4 ruedas']['HE'], 2) + r"""\
 Depende del reparto de cargas & No & Sí: funciona solo si el riel $z=+750$ es siempre el cargado, como en las 14 corridas\\
 Cantidad de equipos & 4 motorreductores & 2 motorreductores, cableado en una sola testera\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Se adoptan 4 ruedas motrices, dos por testera (decisión interna D-TR20). Las dos testeras quedan iguales, el carro sigue andando con un motor fuera de servicio y el par de retención y el giro sobre las pestañas son menores. Al excavar, las ruedas del riel $z=-750$ quedan casi descargadas y lo que no sostienen pasa al otro riel (I-T6).}
+{\footnotesize Se adoptan 4 ruedas motrices, dos por testera (decisión interna D-TR20). Las dos testeras quedan iguales, el carro sigue andando con un motor fuera de servicio y el par de retención y el giro sobre las pestañas son menores. Al excavar, las ruedas del riel $z=-750$ quedan casi descargadas y lo que no sostienen pasa al otro riel (C-6).}
 
 \subsection*{Carro frenado en las demás situaciones (control)}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r c@{}}\toprule
-Situación (frenos riel por riel, I-T6) & Estado que gobierna & $\mu_{nec}$ & $\le0{,}25$\\\midrule
+Situación (frenos riel por riel, C-6) & Estado que gobierna & $\mu_{nec}$ & $\le0{,}25$\\\midrule
 """ + "".join(f"{t} & \\textit{{\\footnotesize {lcn(AQ[k])}}} & {fm(AQ[k]['mu'], 3)} & {'\\okbox' if AQ[k]['mu'] <= MU_A else '\\nobox'}\\\\\n" for k, t in (('I-3', 'Traslación del puente, caso I (I-3, LC 16--17)'), ('II-3', 'Traslación del puente, caso II (II-3, LC 46--53 y 125--132)'), ('III-3', 'Limitador fallado, caso III (III-3, LC 56--61)'))) + r"""\bottomrule\end{tabularx}\end{center}
 """)
 tx.append(chequeo('Adherencia de las ruedas motrices en la traslación', lcn(AT[REC]), f"$\\mu={fm(AT[REC]['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_T))
 tx.append(paso('Fuerza por rueda motriz', al(r"F_m=\frac{F}{n}", r"F_m=\frac{" + fm(AT[REC]['F'], 2) + "}{" + str(N_D) + "}", r"F_m=\boxed{" + fm(AT[REC]['f'], 2) + r"\kN}"),
-               'Interpretación I-T4; decisión interna D-TR20', 'Los cuatro motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
+               'Criterio C-4; decisión interna D-TR20', 'Los cuatro motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
           + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_{min}}", r"\mu_{nec}=\frac{" + fm(AT[REC]['f'], 2) + "}{" + fm(AT[REC]['Pm'], 1) + "}",
                                             r"\mu_{nec}=\boxed{" + fm(AT[REC]['mu'], 3) + r"}\le0{,}25"),
                  'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", picto('P' + AT[REC]['m'])))
@@ -411,13 +411,13 @@ RO = lambda g: '$z=-750$' if g['rail'] == '+' else '$z=+750$'
 tx.append(chequeo('Adherencia de las ruedas motrices al excavar', lcn(FB), f"$\\mu={fm(FB['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_E))
 tx.append(paso('Adherencia necesaria de las ruedas motrices', al(r"\mu_{nec}=\frac{|F^{+}|+|F^{-}|}{\Sigma P^{+}+\Sigma P^{-}}", r"\mu_{nec}=\frac{" + fm(FB['F'] if FB['rail'] == '+' else FB['Fo'], 2) + "+" + fm(FB['Fo'] if FB['rail'] == '+' else FB['F'], 2) + "}{" + fm(FB['SPk'] if FB['rail'] == '+' else FB['SPo'], 1) + "+" + fm(FB['SPo'] if FB['rail'] == '+' else FB['SPk'], 1) + "}",
                                             r"\mu_{nec}=\boxed{" + fm(FB['mu'], 3) + r"}\le0{,}25"),
-               'ISO 5049-1 §3.3.4; interpretación I-T6', f"$\\Sigma P$: suma de las cargas verticales de las ruedas motrices de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\\mu_{{nec}}\\le\\mu$. Control FEM ($\\mu=0{{,}}20$): DCR {fm(FB['mu'] / MU_A_FEM, 2)}.", picto('mu'))
+               'ISO 5049-1 §3.3.4; criterio C-6', f"$\\Sigma P$: suma de las cargas verticales de las ruedas motrices de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\\mu_{{nec}}\\le\\mu$. Control FEM ($\\mu=0{{,}}20$): DCR {fm(FB['mu'] / MU_A_FEM, 2)}.", picto('mu'))
           + paso('Lo que pasa de un riel al otro', al(r"E=\max\left(0;\ |F^{o}|-\mu\,\Sigma P^{o}\right)", r"E=\max\left(0;\ " + fm(FF['Fo'], 2) + r"-0{,}25\cdot" + fm(FF['SPo'], 1) + r"\right)", r"E=\boxed{" + fm(FF['Eo'], 2) + r"\kN}"),
-                 lcn(FF) + '; interpretación I-T6', 'Riel ' + RO(FF) + ' (superíndice $o$): lo que sus motores no toman por adherencia pasa al riel ' + RG(FF) + '.')
+                 lcn(FF) + '; criterio C-6', 'Riel ' + RO(FF) + ' (superíndice $o$): lo que sus motores no toman por adherencia pasa al riel ' + RG(FF) + '.')
           + paso('Fuerza que sostiene el riel que recibe', al(r"F_D=|F|+E", r"F_D=" + fm(FF['F'], 2) + "+" + fm(FF['Eo'], 2), r"F_D=\boxed{" + fm(FF['dem'], 2) + r"\kN}"),
-                 'Interpretación I-T6', 'Fuerza en X del propio riel ' + RG(FF) + ' más la que recibe del otro.')
+                 'Criterio C-6', 'Fuerza en X del propio riel ' + RG(FF) + ' más la que recibe del otro.')
           + paso('Fuerza mínima de retención por rueda', al(r"\sum_i \min\left(\mu\,P_i;\ F_f\right)\ge F_D", r"\sum_i \min\left(0{,}25\cdot P_i;\ F_f\right)\ge" + fm(FF['dem'], 2) + r"\kN,\quad P_i=" + ";\\ ".join(fm(x, 1) for x in FF['Pk']) + r"\kN", r"F_f=\boxed{" + fm(FF['f'], 2) + r"\kN}"),
-                 lcn(FF) + '; interpretación I-T6', 'Frenos iguales: cada rueda frenada sostiene lo que permite su freno o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel ' + RG(FF) + ' sostiene $F_D$; es la mayor de todas las combinaciones de excavación.')
+                 lcn(FF) + '; criterio C-6', 'Frenos iguales: cada rueda frenada sostiene lo que permite su freno o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel ' + RG(FF) + ' sostiene $F_D$; es la mayor de todas las combinaciones de excavación.')
           + paso('Par de retención mínimo por rueda', al(r"M_f=F_f\,r", r"M_f=" + fm(FF['f'] * 1e3, 0) + r"\,\mathrm{N}\cdot" + fm(r, 2) + r"\,\mathrm{m}",
                                                     r"M_f=\boxed{" + fm(M_FR, 0) + r"\,\mathrm{N\,m}}\quad(" + fm(M_FR_MOT, 2) + r"\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=" + fm(I_REF, 0) + ")"),
                  'Cálculo', 'Par que retiene el freno de cada una de las 4 ruedas con el carro quieto.'))
@@ -446,7 +446,7 @@ Relación & $i=""" + fm(I_SEL, 2) + r"""$ (necesaria $\approx""" + fm(I_REF, 1) 
 Motor & """ + fm(P_SEL, 2) + r"""\,kW, 4 polos, 1420\,rpm, con freno & Fabricante (catálogo 622)\\
 Modelo & Lentax """ + LX_SEL + r""" con motor de 0,75\,kW con freno, eje hueco & Fabricante (catálogo 622)\\
 Par de salida en traslación & """ + fm(M_R, 0) + r"""\,N\,m por rueda & Cálculo\\
-Freno & $\ge""" + fm(M_FR_MOT, 1) + r"""$\,N\,m en el eje del motor ($\ge""" + fm(M_FR, 0) + r"""$\,N\,m en la rueda), cerrado con el carro detenido para excavar & Decisión interna D-TR21; interpretación I-T6\\
+Freno & $\ge""" + fm(M_FR_MOT, 1) + r"""$\,N\,m en el eje del motor ($\ge""" + fm(M_FR, 0) + r"""$\,N\,m en la rueda), cerrado con el carro detenido para excavar & Decisión interna D-TR21; criterio C-6\\
 Par de salida de la caja & $\ge""" + fm(M_FR, 0) + r"""$\,N\,m sostenido por el freno, carro quieto & Cálculo\\
 Control & Un variador de frecuencia para los 4 motores, con rampa de frenado en marcha & Decisión interna D-TR20\\\bottomrule
 \end{tabularx}\end{center}
@@ -473,7 +473,7 @@ Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & 
 ID & Dato & Valor adoptado & Estado\\\midrule
 S-C07 & Par del freno ($\ge$""" + fm([d for d in LX if d['mod'] == LX_SEL][0]['mb'], 1) + r"""\,N\,m en el motor) y par estático de la caja ($\ge$""" + fm(M_FR, 0) + r"""\,N\,m) del Lentax F1T3; inercia del rotor & no figuran en el catálogo 622 & a confirmar por el Fabricante\\\bottomrule
 \end{tabularx}\end{center}
-\textbf{Datos cerrados por decisión interna D-TR22:} vía del carro nivelada (0\,‰); servicio de 24\,h por día ($f_s=1{,}8$); trocha 1500 y entre ejes 2500\,mm; rendimiento $\eta=0{,}7$ (el catálogo de Lentax da """ + fm(ETA_LX, 2) + r""" para el F1T3); sin corrida del carro solo: el giro se toma con I-T5.
+\textbf{Datos cerrados por decisión interna D-TR22:} vía del carro nivelada (0\,‰); servicio de 24\,h por día ($f_s=1{,}8$); trocha 1500 y entre ejes 2500\,mm; rendimiento $\eta=0{,}7$ (el catálogo de Lentax da """ + fm(ETA_LX, 2) + r""" para el F1T3); sin corrida del carro solo: el giro se toma con C-5.
 
 \textbf{Interfaz con otras memorias:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]

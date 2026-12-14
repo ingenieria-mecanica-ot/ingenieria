@@ -153,13 +153,13 @@ FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación;
 RISA-3D V19\_V2 & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas, contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
-\textbf{Interpretaciones de la norma:}
+\textbf{Criterios de cálculo} (decisiones internas D-TR12, D-TR22):
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item \textbf{I-M1} (D-TR12): la fuerza de los motores es la suma de las reacciones Z (dirección de traslación) de los apoyos de RISA, dividida por $\nu$.
-\item \textbf{I-M2} (D-TR12): los casos I y II del mecanismo (FEM T.2-5.1.3) son los casos I y II de RISA. El caso III (bloqueo de una rueda) no es demanda de los motores.
-\item \textbf{I-M3} (D-TR12): el límite del motor es su par nominal $M_N$, sin el extra de arranque del variador.
-\item \textbf{I-M4} (D-TR11): 4 motores iguales en un variador: cada rueda transmite $F/4$; manda la rueda menos cargada de la misma combinación. RISA restringe Z solo en N1 y N2: es una condición de borde del modelo, no del mecanismo.
-\item \textbf{I-M6} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
+\item \textbf{C-1} (D-TR12): la fuerza de los motores es la suma de las reacciones Z (dirección de traslación) de los apoyos de RISA, dividida por $\nu$.
+\item \textbf{C-2} (D-TR12): los casos I y II del mecanismo (FEM T.2-5.1.3) son los casos I y II de RISA. El caso III (bloqueo de una rueda) no es demanda de los motores.
+\item \textbf{C-3} (D-TR12): el límite del motor es su par nominal $M_N$, sin el extra de arranque del variador.
+\item \textbf{C-4} (D-TR11): 4 motores iguales en un variador: cada rueda transmite $F/4$; manda la rueda menos cargada de la misma combinación. RISA restringe Z solo en N1 y N2: es una condición de borde del modelo, no del mecanismo.
+\item \textbf{C-6} (aprobada, decisión interna D-TR22): el caso I de RISA no trae la resistencia a la traslación (ISO la pone en el caso II de la estructura). Para el caso I del mecanismo se suma $\mu_t\sum P$ de la misma combinación.
 \end{itemize}
 """)
 tx.append(r"""
@@ -230,13 +230,13 @@ Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L
 Caso II & II-1 (LC 18--41), II-3 (LC 46--53) & Pesos, inercia, esviaje (BLC 33) y resistencia a la traslación (BLC 35); en II-1, excavación anormal & Motor y adherencia\\
 Control & LC 97--132 (corrida \_Roz) & Caso II con rozamiento cinta--puente (BLC 41) & Control\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_V2. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (I-M2).}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_V2. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
-           'Modelo estructural; I-M1', 'Lo que las ruedas le pasan a la vía en la dirección de traslación: avance contra la pila e inercia.', picto('F'))
+           'Modelo estructural; C-1', 'Lo que las ruedas le pasan a la vía en la dirección de traslación: avance contra la pila e inercia.', picto('F'))
    + paso('Resistencia a la traslación del caso I', al(r"R_t=\mu_t\sum P", r"R_t=0{,}03\cdot" + fm(EI['Fy'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * EI['Fy'], 2) + r"\kN}"),
-          'ISO 5049-1 §3.2.5 b); I-M6', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0,045$\\,\\sum P$, mayor que el 0,03 de la ISO (del lado seguro).')
+          'ISO 5049-1 §3.2.5 b); C-6', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0,045$\\,\\sum P$, mayor que el 0,03 de la ISO (del lado seguro).')
    + paso('Fuerza de traslación', al(r"F=\max\left(F_Z+R_t;\ F_{II}\right)", r"F=\max\left(" + fm(EI['F'], 2) + ";\\ " + fm(E['II']['F'], 2) + r"\right)", r"F=\boxed{" + fm(F_DIS, 2) + r"\kN}"),
           lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo. Control con el rozamiento cinta--puente: ' + fm(F_ROZ, 2) + r'\,kN.')
    + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
@@ -253,14 +253,14 @@ tx.append(r"""
 \section{Verificaciones}
 """ + chequeo('Par de cada motor', lcn(EI['p'], EI['lc']), f"{fm(M_REQ_ETA / ETA_REF, 1)}\\,N\\,m", f"{fm(M_N, 1)}\\,N\\,m", U[ETA_REF])
    + paso('Par nominal del motor', al(r"M_N=\frac{P_M}{2\pi\,n_m/60}", r"M_N=\frac{" + fm(P_M, 0) + r"\,\mathrm{W}}{2\pi\cdot" + fm(N_M, 0) + r"/60\,\mathrm{rad/s}}", r"M_N=\boxed{" + fm(M_N, 2) + r"\,\mathrm{N\,m}}"),
-          'Proveedor (placa del motor)', 'Par que el motor da en servicio continuo (I-M3).')
+          'Proveedor (placa del motor)', 'Par que el motor da en servicio continuo (C-3).')
    + paso('Par pedido en cada motor', al(r"M=\frac{F\,r}{N\,i\,\eta}", r"M=\frac{" + fm(F_DIS * 1e3, 0) + r"\cdot" + fm(r, 3) + "}{" + str(N_MOT) + r"\cdot" + fm(I_TOT, 2) + r"\cdot" + fm(ETA_REF, 1) + "}",
                                        r"M=\boxed{" + fm(M_REQ_ETA / ETA_REF, 1) + r"\,\mathrm{N\,m}}\le" + fm(M_N, 1) + r"\,\mathrm{N\,m}"),
           'Paso 5.2; decisión interna D-TR22', f'Rendimiento mínimo que verifica: {fm(ETA_MIN, 2)}. Con $\\eta=0{{,}}9$, DCR {fm(U[0.9], 2)}.', picto('M'))
    + paso('Velocidad a la frecuencia nominal', al(r"v_N=\frac{\pi D\,n_m}{i}", r"v_N=\frac{\pi\cdot0{,}250\cdot" + fm(N_M, 0) + "}{" + fm(I_TOT, 2) + "}", r"v_N=\boxed{" + fm(V_NOM, 1) + r"\,\mathrm{m/min}}"),
           'Proveedor; CAD', f'Mayor que la de trabajo ({fm(V_MAX, 0)}\\,m/min): el variador trabaja a unos {fm(50 * V_MAX / V_NOM, 1)}\\,Hz.')
    + chequeo('Adherencia rueda--riel', lcn(AG['p'], AG['lc']), f"$\\mu={fm(AG['mu'], 3)}$", f"$\\mu={fm(MU_ISO, 2)}$", U_ADH)
-   + paso('Fuerza por rueda', al(r"F_r=\frac{F}{4}", r"F_r=\boxed{" + fm(AG['fz'], 2) + r"\kN}"), 'I-M4', 'Los 4 motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
+   + paso('Fuerza por rueda', al(r"F_r=\frac{F}{4}", r"F_r=\boxed{" + fm(AG['fz'], 2) + r"\kN}"), 'C-4', 'Los 4 motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
    + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_r}{P_r}", r"\mu_{nec}=\frac{" + fm(AG['fz'], 2) + "}{" + fm(AG['fy'], 1) + "}", r"\mu_{nec}=\boxed{" + fm(AG['mu'], 3) + r"}\le0{,}25"),
           'ISO 5049-1 §3.3.4 (D-TR11)', f"$P_r$: rueda {AG['rueda']}, la menos cargada; se descarga con el carro y el contrapeso en el extremo opuesto. Control FEM ($\\mu=0{{,}}20$): DCR {fm(U_ADH_FEM, 2)}.", picto('P'))
    + chequeo('Potencia en los ejes de los motores', lcn(EI['p'], EI['lc']), f"{fm(P_EJE[ETA_REF], 1)}\\,kW", f"{fm(N_MOT * P_M / 1000, 1)}\\,kW", P_EJE[ETA_REF] / (N_MOT * P_M / 1000))
