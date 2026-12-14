@@ -120,3 +120,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Ciclos de la Rev. 7/8: 5,2e5 barridas en 130 locaciones y 1,3e7 entradas a la pila; clase B para la barrida y C para la entrada (Rev. 7) | Reemplazados por la cuenta de D-52 (vida 5 años, D-38, HTML de secuencias): 7,28e5 sumados → clase C |
 | 168 eventos por locación (2 dic) | El HTML de secuencias trae 210 (5 pozos × 42); Fede eligió usar el HTML (D-52) |
 | Chaflán recto a 60° en los extremos libres de R-ALA y cartelas (ISO 341) como arreglo recomendado | Verifica por ISO (0,93) pero el control CIRSOC queda en categoría E con 1,01; se recomienda el radio R > 50 mm (fatiga de barras Rev. 9) |
+| Carro: 2 motrices del lado z = +750 (una sola testera) | Fede quiere motor en las dos testeras (14 dic); reemplazado por 4 motrices, 2 por testera (D-TR20). Verificaba (μ 0,067 / 0,059). |
+| Carro: 1 motor por testera, misma X y Z opuestas | No verifica la adherencia: rueda motriz del riel z = −750 con 8 kN, μ 0,253–0,288 > 0,25 en traslación; frenos al excavar 0,96–1,91 (14 dic). |

@@ -26,6 +26,7 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 |---|---|---|
 | rev-0 | 14 dic | Primera versión. La revisión independiente corrigió el par de giro sobre las pestañas: 2,3 → 5,3 kN por eje (se había tomado F·t/b en lugar de las fuerzas X de RISA en M509 y M510). |
 | rev-0 (rehecha) | 14 dic | Con D-TR17 (carro quieto al excavar): traslación solo con I-2 y II-2, F 7,66 → 4,65 kN; motores 2,2 → 1,5 kW. Se agrega el frenado al excavar (adherencia de las ruedas frenadas). Siguen las 2 motrices del lado z = +750: ahora las decide el frenado (con 4 ruedas, una rueda del lado z = −750 queda con 1,1 kN). Formato C (D-TR16). |
+| rev-0 (4 motores) | 14 dic | Fede pide un motor por testera. Con 1 por testera no verifica la adherencia (la rueda motriz del riel z = −750 lleva 8 kN). Se adoptan 4 motrices, 2 por testera (D-TR20): μ 0,144 en traslación, 4 × 0,75 kW; al excavar se cuentan los 2 frenos del lado cargado (I-T6). Lección: preguntar la disposición de testeras y motores antes de elegir las ruedas motrices. |
 
 ## Rueda–riel del carro (`rueda-riel-carro/`)
 | Vuelta | Fecha | Qué se hizo / corrigió |
