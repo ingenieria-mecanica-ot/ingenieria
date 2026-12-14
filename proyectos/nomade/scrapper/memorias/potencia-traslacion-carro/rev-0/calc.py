@@ -17,7 +17,7 @@ B = ('M508', 'M509', 'M510', 'M511')
 LADO_MAS, LADO_MENOS = ('M508', 'M511'), ('M509', 'M510')       # z = +750 y z = −750 en RISA
 CONF = {'4 ruedas': B, '2 del lado z = +750': LADO_MAS, '2 del lado z = −750': LADO_MENOS, '2 en diagonal': ('M508', 'M510')}
 REC = '4 ruedas'                  # D-TR20: 4 motores con freno, 2 por testera
-FRENO = '2 del lado z = +750'      # I-T6: al excavar se cuentan solo los frenos del lado cargado
+
 TRAS = {'I': (14, 15), 'II': (42, 43, 44, 45)}                  # I-2 y II-2: L1/L2 + L4/L5 + BLC 15 (+ BLC 21)
 EXC = {'I': tuple(range(8, 14)), 'II': tuple(range(18, 42)) + tuple(range(97, 121))}   # I-1 y II-1 (y II-1 con rozamiento cinta–puente, corrida _Roz)
 QUIETO = {'I-3': (16, 17), 'II-3': tuple(range(46, 54)) + tuple(range(125, 133)), 'III-3': tuple(range(56, 62))}   # carro frenado sin excavar o con limitador fallado (control)
@@ -64,18 +64,34 @@ def adher(dr, lcs, roz):
     return w
 AT = {c: adher(dr, TRAS['I'] + TRAS['II'], MU_T) for c, dr in CONF.items()}
 AE = {c: adher(dr, EXC['I'] + EXC['II'], 0.0) for c, dr in CONF.items()}
-U_T, U_E = AT[REC]['mu'] / MU_A, AE[FRENO]['mu'] / MU_A
+def frenos(lcs):
+    w = None
+    for s in todos(lcs):
+        Fp = sum(s['Vx'][m] for m in LADO_MAS); Fm = sum(s['Vx'][m] for m in LADO_MENOS)
+        cap = MU_A * sum(max(s['P'][m], 0.0) for m in LADO_MENOS)
+        exc = max(0.0, abs(Fm) - cap)
+        f = (abs(Fp) + exc) / 2
+        m = min(LADO_MAS, key=lambda k: s['P'][k])
+        d = dict(s, Fp=Fp, Fm=Fm, cap=cap, exc=exc, f=f, Pm=s['P'][m], m=m, mu=f / s['P'][m])
+        if w is None or d['mu'] > w['mu']: w = d
+    return w
+def frenos_f(lcs):
+    return max((frenos([lc]) for lc in lcs if any(tiene(p, lc) for p in C)), key=lambda d: d['f'])
+FB = frenos(EXC['I'] + EXC['II'])            # gobierna la adherencia
+FF = frenos_f(EXC['I'] + EXC['II'])          # gobierna el par de freno
+U_T, U_E = AT[REC]['mu'] / MU_A, FB['mu'] / MU_A
 AQ = {k: adher(LADO_MAS, v, 0.0) for k, v in QUIETO.items()}
-# frenos que sostienen: margen real Σ min(μ·P_i, F_E/2) − |ΣV_X| con 4 frenos dimensionados cada uno para F_E/2 (control del arreglo de 4)
-CAP4 = min(sum(min(MU_A * s['P'][m], F_E / 2) for m in B) - abs(sum(s['Vx'].values())) for s in todos(EXC['I'] + EXC['II']))
 
 # ---------------- giro con las motrices (y frenos) en un solo riel: lo que RISA pone en el otro riel lo toman las pestañas como par
 def giro(lcs, roz):
     w = None
     for s in todos(lcs):
         vx = sum(s['Vx'][m] for m in LADO_MENOS); pr = roz * sum(s['P'][m] for m in LADO_MENOS)
-        dr = fuerza(s, roz) / 2 if roz else 0.0    # traslación: los motores del riel −750 dan F/2 (D-TR20); excavación: sus frenos no se cuentan (I-T6)
-        H = abs(abs(vx) + pr - dr) * T / BB
+        sg = 1.0 if sum(s['Vx'].values()) >= 0 else -1.0       # sentido de la fuerza total
+        if roz:    # traslación: el riel −750 pide vx + sg·pr y sus 2 motores dan sg·F/2 (D-TR20)
+            dr = sg * fuerza(s, roz) / 2; H = abs(vx + sg * pr - dr) * T / BB
+        else:      # excavación: lo que el riel −750 no sostiene por adherencia pasa al riel +750 (I-T6)
+            dr = 0.0; H = max(0.0, abs(vx) - MU_A * sum(max(s['P'][m], 0.0) for m in LADO_MENOS)) * T / BB
         if w is None or H > w['H']:
             w = dict(s, H=H, vx=vx, pr=pr)
     return w
@@ -83,7 +99,6 @@ GIT, GIE = giro(TRAS['I'] + TRAS['II'], MU_T), giro(EXC['I'] + EXC['II'], 0.0)
 
 # ---------------- potencia, par y freno
 N_D = 4                                        # motrices (D-TR20)
-N_F = 2                                        # frenos que se cuentan al excavar (I-T6)
 P_LL = F_T * V                                 # kW
 P_MOT = P_LL / N_D / ETA
 P_SEL = min(p for p in IEC if p >= P_MOT)
@@ -91,7 +106,7 @@ ETA_MIN = P_LL / N_D / P_SEL
 M_R = F_T / N_D * r * 1e3                      # N·m por rueda motriz
 N_R = V * 60 / (math.pi * D_R / 1000)          # rpm
 I_REF = N_M / N_R
-M_FR = F_E / N_F * r * 1e3                     # N·m por rueda frenada
+M_FR = FF['f'] * r * 1e3                      # N·m por freno (I-T6)
 M_FR_MOT = M_FR / I_REF                        # N·m en el eje del motor (sin rendimiento)
 F_INC1 = 1.2 * GT['SP'] * 1e-3                 # kN por cada 1 ‰ de pendiente (ISO §3.1.7)
 
@@ -103,22 +118,24 @@ print(f"P_LL {P_LL:.2f} P_MOT {P_MOT:.2f} -> {P_SEL} eta_min {ETA_MIN:.2f} M_R {
 # =============================================================== texto
 def lcn(s): return f"{s['p'].replace('_35', '').replace('_', ' ')}, LC~{s['lc']}"
 def picto(rojo, esc=0.62):
-    """Carro en planta (2500 × 1500), ruedas en las esquinas; motrices del lado z = +750 rellenas. Solo la magnitud del paso en rojo."""
+    """Carro en planta (2500 × 1500), ruedas en las esquinas; las 4 motrices con freno rellenas (D-TR20). Solo la magnitud del paso en rojo."""
     g = [r"\draw[thick] (0,0) rectangle (2.5,1.5);", r"\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);"]
     for x, y, mot in ((0, 1.5, 1), (2.5, 1.5, 1), (0, 0, 1), (2.5, 0, 1)):
         g.append(rf"\draw[{'fill=black' if mot else 'fill=white'}] ({x-0.18},{y-0.07}) rectangle ({x+0.18},{y+0.07});")
     g.append(r"\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};")
     if rojo == 'F': g.append(r"\draw[-latex,very thick,bad] (2.6,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$F$};")
-    if rojo == 'P': g.append(r"\draw[-latex,very thick,bad] (0,2.1) -- (0,1.6) node[pos=0,above,font=\scriptsize] {$P_m$};")
+    if rojo and rojo.startswith('P'):
+        x, y = {'M508': (0, 1.5), 'M509': (0, 0), 'M510': (2.5, 0), 'M511': (2.5, 1.5)}[rojo[1:]]
+        g.append(rf"\draw[-latex,very thick,bad] ({x},{y + 0.6}) -- ({x},{y + 0.1}) node[pos=0,above,font=\scriptsize] {{$P_{{min}}$}};")
     if rojo == 'H': g.append(r"\draw[-latex,very thick,bad] (0,2.0) -- (0,1.6); \draw[-latex,very thick,bad] (2.5,1.0) -- (2.5,1.4); \node[bad,font=\scriptsize] at (1.25,0.75) {$H$};")
     if rojo == 'mu': g.append(r"\draw[-latex,very thick,bad] (2.5,1.5) -- (3.2,1.5) node[right,font=\scriptsize] {$F/n$};")
     return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
 
 chk = [('Adherencia de las ruedas motrices en la traslación', U_T, lcn(AT[REC])),
-       ('Adherencia de las ruedas frenadas al excavar', U_E, lcn(AE[FRENO])),
+       ('Adherencia de las ruedas frenadas al excavar', U_E, lcn(FB)),
        ('Potencia de cada motor', P_MOT / P_SEL, lcn(GT))]
 gob = max(range(len(chk)), key=lambda i: chk[i][1])
-SUPS = 'S-C01 (rendimiento e inercia del motorreductor), S-C02 (pendiente de la vía del carro), S-C04 (trocha y entre ejes).'
+SUPS = 'S-C01 (rendimiento e inercia del motorreductor), S-C02 (pendiente de la vía del carro), S-C04 (trocha y entre ejes); interpretaciones I-T5 e I-T6 a aprobar.'
 
 tx = []
 tx.append(r"""
@@ -138,17 +155,17 @@ El carro está quieto mientras el redler excava (decisión interna D-TR17). Por 
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia rueda--riel $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$ & Control\\
-RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 8 corridas (Drive 10.03-Scrapper\textbackslash RISA\textbackslash Reportes\textbackslash V19\_V2), contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
-\textbf{Interpretaciones de la norma} (I-T1 a I-T5 aprobadas, decisión interna D-TR18; I-T6 a aprobar):
+\textbf{Interpretaciones de la norma} (I-T1 a I-T4 aprobadas, decisión interna D-TR18; I-T5 e I-T6 a aprobar):
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item \textbf{I-T1}: la fuerza de traslación es la suma de los cortes en X de los 4 vínculos de rueda de RISA, dividida por $\nu$ (mismo criterio que el puente, decisión interna D-TR12).
 \item \textbf{I-T2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
 \item \textbf{I-T3}: traslación = combinaciones de RISA con la inercia de arranque del carro (BLC~15): I-2 (LC~14--15) y II-2 (LC~42--45). Excavación con el carro quieto = I-1 (LC~8--13) y II-1 (LC~18--41), sin resistencia a la traslación.
 \item \textbf{I-T4}: motores iguales con un variador y frenos iguales: cada rueda motriz o frenada toma $F/n$; manda la menos cargada de la misma combinación. El $\mu$ de ISO §3.3.4 se usa como límite de adherencia en servicio (decisión interna D-TR11).
-\item \textbf{I-T5}: lo que cada riel pide en X y no le dan sus motores o frenos gira el carro; lo toman las pestañas de los dos ejes como un par.
-\item \textbf{I-T6}: con freno en las 4 ruedas, al excavar se cuentan solo los 2 frenos del lado $z=+750$, cada uno dimensionado para $F_E/2$. Los del lado $z=-750$ suman, pero esas ruedas quedan casi descargadas y pueden patinar.
+\item \textbf{I-T5}: lo que cada riel pide en X, con su signo, y no le dan sus motores o frenos gira el carro; lo toman las pestañas de los dos ejes como un par.
+\item \textbf{I-T6}: con freno en las 4 ruedas, al excavar cada riel sostiene la fuerza en X que le asigna el modelo. Lo que el riel $z=-750$ no puede sostener por adherencia ($\mu\,\Sigma P^{-}$) pasa a los frenos del riel $z=+750$, sumado en valor absoluto (lado seguro), y el par que se forma lo toman las pestañas (I-T5).
 \end{itemize}
 """)
 
@@ -178,10 +195,10 @@ $n_m$ & """ + fm(N_M, 0) + r""" & rpm\\
 \subsection*{Nomenclatura}
 {\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
 Símbolo & Qué es & Unidad & Origen\\\midrule
-$v$ & Velocidad de traslación del carro & m/min & Requisito R-07 (D-43, D-TR9)\\
+$v$ & Velocidad de traslación del carro & m/min & Decisión interna D-43, D-TR9\\
 $D$, $r$ & Diámetro y radio de la rueda & mm, m & Fabricante: Demag DRS 200\\
 $t$, $b$ & Trocha (entre rieles) y distancia entre ejes de rueda & mm & Modelo estructural; supuesto S-C04\\
-$\nu$ & Factor de amplificación del caso de carga (I: 1,5; II: 1,33) & -- & ISO 5049-1 §5.3\\
+$\nu$ & Factor de amplificación del caso de carga (I: 1,5; II: 1,33; III: 1,2) & -- & ISO 5049-1 §5.3\\
 $V_X$ & Corte en X (dirección de traslación) de un vínculo de rueda; el modelo lo da $\times\nu$ y aquí se divide por $\nu$ & kN & Modelo estructural\\
 $P$, $P_m$ & Carga vertical de una rueda; de la rueda que manda & kN & Modelo estructural, dividida por $\nu$\\
 $\mu_t$ & Coeficiente de resistencia a la traslación & -- & ISO 5049-1 §3.2.5 b)\\
@@ -189,7 +206,16 @@ $\mu$ & Coeficiente de adherencia rueda--riel & -- & ISO 5049-1 §3.3.4 (D-TR11)
 $F$ & Fuerza de traslación del carro, sin $\nu$ & kN & Paso 5.2\\
 $F_E$ & Fuerza en X durante la excavación, carro quieto, sin $\nu$ & kN & Paso 5.3\\
 $n$ & Cantidad de ruedas motrices (con freno) & -- & Decisión interna D-TR20\\
-$n_f$ & Frenos que se cuentan al excavar & -- & Interpretación I-T6\\
+$F^{+}$, $F^{-}$ & Fuerza en X de cada riel ($z=+750$, $z=-750$), con signo, sin $\nu$ & kN & Modelo estructural\\
+$\Sigma P^{-}$ & Carga vertical del riel $z=-750$ & kN & Modelo estructural\\
+$E$ & Fuerza del riel $z=-750$ que pasa a los frenos del riel $z=+750$ & kN & Interpretación I-T6\\
+$F_m$, $F_f$ & Fuerza por rueda motriz; por rueda frenada del riel $z=+750$ & kN & Interpretaciones I-T4, I-T6\\
+$P_{min}$ & Carga vertical de la rueda menos cargada que se verifica & kN & Modelo estructural\\
+$\mu_{nec}$ & Adherencia necesaria & -- & Cálculo\\
+$R_t$ & Resistencia a la traslación & kN & ISO 5049-1 §3.2.5 b)\\
+$M_f$, $M_r$ & Par de freno y par motor por rueda & N\,m & Cálculo\\
+$n_r$, $n_m$, $i$ & Velocidad de la rueda y del motor; relación de reducción & rpm, -- & Cálculo; supuesto S-C01\\
+$P_{ll}$, $P_{mot}$ & Potencia en las llantas; potencia de cada motor & kW & Cálculo\\
 $\eta$ & Rendimiento mínimo admitido del motorreductor & -- & Supuesto S-C01\\
 $H$ & Fuerza lateral sobre las pestañas por el par de giro & kN & Interpretación I-T5\\
 DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
@@ -201,14 +227,14 @@ tx.append(r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
 Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 """ + f"""{'\\textbf{Adherencia, traslación}' if gob == 0 else 'Adherencia, traslación'} & \\textit{{\\footnotesize {lcn(AT[REC])}}} & $\\mu$ {fm(AT[REC]['mu'], 3)} & {fm(MU_A, 2)} & {fm(U_T, 2)} & \\okbox\\\\
-{'\\textbf{Adherencia, frenado al excavar}' if gob == 1 else 'Adherencia, frenado al excavar'} & \\textit{{\\footnotesize {lcn(AE[FRENO])}}} & $\\mu$ {fm(AE[FRENO]['mu'], 3)} & {fm(MU_A, 2)} & {fm(U_E, 2)} & \\okbox\\\\
-{'\\textbf{Potencia de cada motor}' if gob == 2 else 'Potencia de cada motor'} & \\textit{{\\footnotesize {lcn(GT)}}} & {fm(P_MOT, 2)}\\,kW & {fm(P_SEL, 1)}\\,kW & {fm(P_MOT / P_SEL, 2)} & \\okbox\\\\""" + r"""
+{'\\textbf{Adherencia, frenado al excavar}' if gob == 1 else 'Adherencia, frenado al excavar'} & \\textit{{\\footnotesize {lcn(FB)}}} & $\\mu$ {fm(FB['mu'], 3)} & {fm(MU_A, 2)} & {fm(U_E, 2)} & \\okbox\\\\
+{'\\textbf{Potencia de cada motor}' if gob == 2 else 'Potencia de cada motor'} & \\textit{{\\footnotesize {lcn(GT)}}} & {fm(P_MOT, 2)}\\,kW & {fm(P_SEL, 2)}\\,kW & {fm(P_MOT / P_SEL, 2)} & \\okbox\\\\""" + r"""
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize DCR: relación demanda/capacidad. En negrita, la que gobierna. Fuerzas de RISA divididas por $\nu$: la adherencia y la potencia son condiciones de servicio, no de resistencia.}
 
 \subsection*{Resultado}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Cuatro ruedas motrices con freno, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de """ + fm(P_SEL, 1) + r"""\,kW en un variador.
+\item Cuatro ruedas motrices con freno, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de """ + fm(P_SEL, 2) + r"""\,kW en un variador.
 \item Par en cada rueda motriz: """ + fm(M_R, 0) + r"""\,N·m a """ + fm(N_R, 1) + r"""\,rpm; relación $i\approx""" + fm(I_REF, 0) + r"""$ con un motor de 4 polos.
 \item Par de freno mínimo en cada una de las 4 ruedas (interpretación I-T6): """ + fm(M_FR, 0) + r"""\,N·m.
 \item Fuerza lateral sobre las pestañas por el giro: """ + fm(max(GIT['H'], GIE['H']), 2) + r"""\,kN por eje, estimada con las fuerzas del modelo (interpretación I-T5); se confirma con la corrida del carro solo y va a la memoria rueda--riel del carro.
@@ -245,7 +271,7 @@ Control & II-2 con rozamiento cinta--puente (LC 121--124, corrida \_Roz) & Igual
 Efecto & Cómo entra & Origen\\\midrule
 Masas rotantes del motor & Se suma con la inercia del rotor del motorreductor elegido & Supuesto S-C01\\
 Inclinación de la vía & """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$) & ISO 5049-1 §3.1.7; supuesto S-C02\\
-Viento & No hay: todo va bajo la carpa & Proyecto\\\bottomrule
+Viento & No hay: todo va bajo la carpa & Decisión interna (alcance del proyecto)\\\bottomrule
 \end{tabularx}\end{center}
 
 \subsection{Par de giro}
@@ -263,7 +289,7 @@ tx.append(r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r c@{}}\toprule
 Ruedas que toman la fuerza & Vínculos de RISA & $\mu$ traslación & $\mu$ excavación & $\le0{,}25$\\\midrule
 """ + taba + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize En traslación, con los 4 motores (decisión interna D-TR20), verifica. Al excavar, una rueda del lado $z=-750$ queda con """ + fm(AE['4 ruedas']['Pm'], 1) + r"""\,kN y no sostiene $F_E/4$: por eso se cuentan solo los frenos del lado $z=+750$ (I-T6). Control: con los 4 frenos de $F_E/2$ cada uno, la suma de $\min(\mu P_i,\,F_E/2)$ supera a $F_E$ en """ + fm(CAP4, 2) + r"""\,kN como mínimo.}
+{\footnotesize La tabla reparte la fuerza total en partes iguales entre las ruedas de cada arreglo. Con 4 motores, la traslación verifica; al excavar, las ruedas del riel $z=-750$ quedan casi descargadas y no sostienen su parte, por eso los frenos se verifican riel por riel (I-T6).}
 
 \subsection*{Carro frenado en las demás situaciones (control)}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r c@{}}\toprule
@@ -273,37 +299,40 @@ Situación (frenos contados: lado $z=+750$) & Estado que gobierna & $\mu_{nec}$ 
 tx.append(chequeo('Adherencia de las ruedas motrices en la traslación', lcn(AT[REC]), f"$\\mu={fm(AT[REC]['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_T))
 tx.append(paso('Fuerza por rueda motriz', al(r"F_m=\frac{F}{n}", r"F_m=\frac{" + fm(AT[REC]['F'], 2) + "}{" + str(N_D) + "}", r"F_m=\boxed{" + fm(AT[REC]['f'], 2) + r"\kN}"),
                'Interpretación I-T4; decisión interna D-TR20', 'Los cuatro motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
-          + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_m}", r"\mu_{nec}=\frac{" + fm(AT[REC]['f'], 2) + "}{" + fm(AT[REC]['Pm'], 1) + "}",
+          + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_{min}}", r"\mu_{nec}=\frac{" + fm(AT[REC]['f'], 2) + "}{" + fm(AT[REC]['Pm'], 1) + "}",
                                             r"\mu_{nec}=\boxed{" + fm(AT[REC]['mu'], 3) + r"}\le0{,}25"),
-                 'ISO 5049-1 §3.3.4', f"$P_m$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", picto('P')))
-tx.append(chequeo('Adherencia de las ruedas frenadas al excavar', lcn(AE[FRENO]), f"$\\mu={fm(AE[FRENO]['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_E))
-tx.append(paso('Fuerza por rueda frenada', al(r"F_f=\frac{F_E}{n_f}", r"F_f=\frac{" + fm(AE[FRENO]['F'], 2) + "}{" + str(N_F) + "}", r"F_f=\boxed{" + fm(AE[FRENO]['f'], 2) + r"\kN}"),
-               'Interpretación I-T6; decisión interna D-TR17', 'Se cuentan los 2 frenos del lado cargado; los otros 2 suman sin contarse.', picto('mu'))
-          + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_f}{P_m}", r"\mu_{nec}=\frac{" + fm(AE[FRENO]['f'], 2) + "}{" + fm(AE[FRENO]['Pm'], 1) + "}",
-                                            r"\mu_{nec}=\boxed{" + fm(AE[FRENO]['mu'], 3) + r"}\le0{,}25"),
-                 'ISO 5049-1 §3.3.4', f"Control FEM ($\\mu=0{{,}}20$): DCR {fm(AE[FRENO]['mu'] / MU_A_FEM, 2)}.", picto('P'))
-          + paso('Par de freno mínimo por rueda', al(r"M_f=F_f\,r", r"M_f=" + fm(F_E / N_F * 1e3, 0) + r"\,\mathrm{N}\cdot" + fm(r, 2) + r"\,\mathrm{m}",
+                 'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", picto('P' + AT[REC]['m'])))
+tx.append(chequeo('Adherencia de las ruedas frenadas al excavar', lcn(FB), f"$\\mu={fm(FB['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_E))
+tx.append(paso('Lo que no sostiene el riel z = −750', al(r"E=\max\left(0;\ |F^{-}|-\mu\,\Sigma P^{-}\right)", r"E=\max\left(0;\ " + fm(abs(FB['Fm']), 2) + "-0{,}25\\cdot" + fm(FB['cap'] / MU_A, 2) + r"\right)", r"E=\boxed{" + fm(FB['exc'], 2) + r"\kN}"),
+               'Interpretación I-T6; decisión interna D-TR17', 'Fuerza en X del riel $z=-750$ que sus frenos no pueden tomar por adherencia.', picto('mu'))
+          + paso('Fuerza por rueda frenada del riel z = +750', al(r"F_f=\frac{|F^{+}|+E}{2}", r"F_f=\frac{" + fm(abs(FB['Fp']), 2) + "+" + fm(FB['exc'], 2) + "}{2}", r"F_f=\boxed{" + fm(FB['f'], 2) + r"\kN}"),
+                 'Interpretación I-T6', 'Los 2 frenos del riel cargado toman lo suyo más lo que pasa del otro riel.')
+          + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_f}{P_{min}}", r"\mu_{nec}=\frac{" + fm(FB['f'], 2) + "}{" + fm(FB['Pm'], 1) + "}",
+                                            r"\mu_{nec}=\boxed{" + fm(FB['mu'], 3) + r"}\le0{,}25"),
+                 'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {FB['m']}, la menos cargada del riel $z=+750$. Control FEM ($\\mu=0{{,}}20$): DCR {fm(FB['mu'] / MU_A_FEM, 2)}.", picto('P' + FB['m']))
+          + paso('Par de freno mínimo por rueda', al(r"M_f=F_{f,max}\,r", r"M_f=" + fm(FF['f'] * 1e3, 0) + r"\,\mathrm{N}\cdot" + fm(r, 2) + r"\,\mathrm{m}",
                                                     r"M_f=\boxed{" + fm(M_FR, 0) + r"\,\mathrm{N\,m}}\quad(" + fm(M_FR_MOT, 2) + r"\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=" + fm(I_REF, 0) + ")"),
-                 'Paso 5.3', 'Lo que tiene que sostener el freno de cada uno de los 4 motores con el carro quieto, sin factor de seguridad del freno.'))
-tx.append(chequeo('Potencia de cada motor', lcn(GT), f"{fm(P_MOT, 2)}\\,kW", f"{fm(P_SEL, 1)}\\,kW", P_MOT / P_SEL))
+                 lcn(FF) + '; interpretación I-T6', 'La mayor $F_f$ de todas las combinaciones de excavación. Es el par que sostiene cada uno de los 4 frenos con el carro quieto, sin factor de seguridad del freno.'))
+tx.append(chequeo('Potencia de cada motor', lcn(GT), f"{fm(P_MOT, 2)}\\,kW", f"{fm(P_SEL, 2)}\\,kW", P_MOT / P_SEL))
 tx.append(paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_T, 2) + r"\kN\cdot" + fm(V, 3) + r"\,\mathrm{m/s}", r"P_{ll}=\boxed{" + fm(P_LL, 2) + r"\kW}"),
-               'Paso 5.2; requisito R-07', 'Potencia mecánica que llega a la vía.')
-          + paso('Potencia de cada motor', al(r"P_m=\frac{P_{ll}}{n\,\eta}", r"P_m=\frac{" + fm(P_LL, 2) + "}{" + str(N_D) + r"\cdot" + fm(ETA, 1) + "}", r"P_m=\boxed{" + fm(P_MOT, 2) + r"\kW}\le" + fm(P_SEL, 1) + r"\kW"),
-                 'Supuesto S-C01', f'Se adopta el tamaño IEC siguiente, {fm(P_SEL, 1)}\\,kW; verifica con cualquier motorreductor de rendimiento mayor que {fm(ETA_MIN, 2)}.')
+               'Paso 5.2; decisión interna D-43', 'Potencia mecánica que llega a la vía.')
+          + paso('Potencia de cada motor', al(r"P_{mot}=\frac{P_{ll}}{n\,\eta}", r"P_{mot}=\frac{" + fm(P_LL, 2) + "}{" + str(N_D) + r"\cdot" + fm(ETA, 1) + "}", r"P_{mot}=\boxed{" + fm(P_MOT, 2) + r"\kW}\le" + fm(P_SEL, 2) + r"\kW"),
+                 'Supuesto S-C01', f'Se adopta el tamaño IEC siguiente, {fm(P_SEL, 2)}\\,kW; verifica con cualquier motorreductor de rendimiento mayor que {fm(ETA_MIN, 2)}.')
           + paso('Par y velocidad de la rueda', al(r"M_r=\frac{F}{n}\,r=" + fm(M_R, 0) + r"\,\mathrm{N\,m}", r"n_r=\frac{v}{\pi D}=" + fm(N_R, 1) + r"\,\mathrm{rpm}", r"i=\frac{n_m}{n_r}\approx\boxed{" + fm(I_REF, 0) + "}"),
-                 'Fabricante: motor de 4 polos a 50 Hz', 'Relación del motorreductor; el variador ajusta la velocidad fina.'))
+                 'Supuesto S-C01: motor de 4 polos a 50 Hz', 'Relación del motorreductor; el variador ajusta la velocidad fina.'))
 
 tx.append(r"""
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-C01 & Rendimiento e inercia del motorreductor & $\eta\ge""" + fm(ETA_MIN, 2) + r"""$; inercia a sumar con la hoja del motor & a definir\\
+S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$; inercia a sumar con la hoja del motor & a definir\\
 S-C02 & Pendiente de la vía del carro & sin fijar; """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ & a definir\\
 S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Aprobación de la interpretación I-T6.
+\item Aprobación de las interpretaciones I-T5 e I-T6.
+\item Frenado con el carro en movimiento (4 frenos de """ + fm(M_FR, 0) + r"""\,N\,m): verificar la desaceleración y la adherencia de las ruedas del riel $z=-750$, o limitarla con la rampa del variador.
 \item Hoja del motorreductor y del freno elegidos: rendimiento, inercia del rotor y par de freno.
 \item Fuerza lateral de giro en la verificación de pestañas (rueda--riel del carro).
 \item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (I-T5).

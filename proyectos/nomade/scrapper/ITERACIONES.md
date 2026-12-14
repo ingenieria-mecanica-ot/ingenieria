@@ -56,3 +56,4 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 ## Sujeción de la barra del carro (`sujecion-barra-carro/`)
 - 7 dic: opciones A–E; descartadas M20 vertical y desde abajo (no entran), pasante por la pista, taco soldado (K4, riel 1,12), A55 + chapa + grapas (peso), cuñas y tornillos de presión (fricción). Quedó la grapa en C con bulón transversal (E).
 - 14 dic: se recomendó por error el bulón M12 desde abajo (lección 7); corregido el mismo día. Recomendada E; estudio en `estudio/opciones.py`.
+| Potencia carro | rev-0 (4 motores, corrección) | 14 dic | Revisión independiente: el giro en traslación sumaba valores absolutos (daba 3,93 kN, correcto 5,49 kN con signo) y los frenos al excavar se dimensionaban con F_E/2 contando solo el riel +750 (232 N·m); riel por riel da 583 N·m. | Sumar fuerzas por riel con su signo; dimensionar frenos riel por riel con la adherencia real de cada riel. |
