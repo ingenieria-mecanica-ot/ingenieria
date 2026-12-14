@@ -18,10 +18,14 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | CIRSOC 301-2018 / AISC 360-22 | Barras y uniones de acero (LRFD), lado a lado con la ISO |
 | CIRSOC 304 | Uniones soldadas |
 | IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles y chapas, F-36 en la pieza roscada |
+| IRAM-IAS U 500-42:2000 | Chapas F-24 (Fy 235 hasta 16 mm, Fu 360) y F-36 roscadas (Fy 355, Fu 490), tabla 1 (D-94) |
+| IRAM-IAS U 500-218:2004 | Tubos sin costura: grado I, Fy 205, Fu 310, tabla 2 (D-94); espesor de diseño 0,93·t por AISC 360-22 B4.2 |
 | FEM 2.131/2.132 | Rueda–riel y mecanismos de traslación (con Shigley solo como control) |
 | Kulak (2.ª ed.) | Manual de uniones abulonadas. CIDECT 3 y 8: fuera como criterio desde el 8 dic (D-29); nudos de tubos por CIRSOC 301 / AISC 360-22 |
 
 ## Criterios de diseño propios
+- **Memorias (D-89, D-95, D-96): toda memoria sigue `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (formato C).** Redacción impersonal, sin nombres ni "responsable" (vocabulario: Decisión interna, Supuesto, Interpretación, Proveedor, Fabricante, Tercero); fórmulas solo en bloque; tabla de nomenclatura con unidad y origen; ningún número sin origen; párrafos cortos; entendible por alguien ajeno; definitiva, sin historia de iteraciones (eso va a `LECCIONES.md`).
+- **Cambio de norma (13–14 dic, D-92 y D-93):** los nudos del puente y todo lo que está en diseño los rige AISC 360-22 para resistencias, con ISO 5049-1 para cargas y como control lado a lado. Memorias de nudos con el formato C (D-89). Electrodo E70 (FEXX 480) en todo el taller (D-94).
 - Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
 - Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.

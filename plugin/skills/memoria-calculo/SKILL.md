@@ -39,6 +39,14 @@ Portada con franjas y tabla de casos/normas/revisión · índice · objeto y alc
 
 Debe poder seguirla alguien ajeno al proyecto: de dónde sale cada valor, aunque quede larga.
 
+## 3b. Redacción y formato (normas §7.8)
+Si el proyecto tiene un estándar de memoria escrito (Nómade: `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`), se sigue punto por punto. En todo caso:
+- Impersonal; sin nombres de personas ni "el responsable": el origen se nombra como Decisión interna, Supuesto, Interpretación, Proveedor, Fabricante, Tercero o Norma.
+- Fórmulas solo en bloque (fórmula → valores → resultado), nunca dentro de un párrafo.
+- Tabla de nomenclatura: cada símbolo con qué es, unidad y origen.
+- Ningún número sin origen; cada paso dice qué calcula y por qué antes de la fórmula; párrafos cortos.
+- La memoria es definitiva: sin versiones previas, errores ni iteraciones. El historial va al registro del proyecto (lecciones aprendidas).
+
 ## 4. Antes de emitir (§14)
 Checklist completo de las normas. En entregables críticos, revisión independiente: un hilo, agente o subagente que no participó revisa datos de entrada contra la fuente, cláusulas contra el texto y aritmética contra el script. Lo que no se pudo verificar se declara en la memoria.
 
