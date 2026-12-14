@@ -214,8 +214,8 @@ Revisión & \Rev{} — \FechaRev\\
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
-S-025 curvas digitalizadas; S-034 frente de pila de 1 m; S-035 radios de los tubos; S-036 propiedades del HEB 120;
-S-037 corrimiento STEP–RISA; S-038 topes laterales sin definir; S-039 categoría CIRSOC por analogía.
+S-025 curvas digitalizadas; S-045 frente de pila de 1 m; S-046 radios de los tubos; S-047 propiedades del HEB 120;
+S-048 corrimiento STEP–RISA; S-049 topes laterales sin definir; S-050 categoría CIRSOC por analogía.
 \textbf{A verificar hasta pasar la revisión independiente.}
 \end{minipage}}
 \end{titlepage}
@@ -238,7 +238,7 @@ Se propone un arreglo simple sobre las piezas ya fabricadas: esquinas redondeada
 libre y finales de cordón amolados. Con eso pasan a K3 y el máximo baja a \usowarn{93}.
 
 \textbf{Fuera del alcance:} nudos y uniones (hilo de nudos), carro del redler, topes laterales del riel del carro
-(sin definir, S-038) y la rueda del carro sobre el riel (D-48).
+(sin definir, S-049) y la rueda del carro sobre el riel (D-48).
 
 \begin{table}[H]\centering\small
 \caption{Control de revisiones.}
@@ -286,8 +286,8 @@ y no se usó.
 \caption{Secciones (módulos resistentes $S$ a los dos ejes).}
 \begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Sección & Origen & Uso\\\midrule
-HEB 120: $A=3400\mmc$, $S_z=144\cmc$, $S_y=52{,}9\cmc$ & Catálogo\supu{S-036} & Riel del carro\\
-Tubos 50×50×4,75; 80×80×6,35; 120×120 & Integración numérica con radio exterior $2t$ e interior $t$\supu{S-035} & Resto\\
+HEB 120: $A=3400\mmc$, $S_z=144\cmc$, $S_y=52{,}9\cmc$ & Catálogo\supu{S-047} & Riel del carro\\
+Tubos 50×50×4,75; 80×80×6,35; 120×120 & Integración numérica con radio exterior $2t$ e interior $t$\supu{S-046} & Resto\\
 \bottomrule\end{tabularx}\end{table}
 Acero F-24, asimilado a Fe~360 de ISO 5049-1 (registro del subproyecto). Calidad de soldadura K3 en todo el puente.
 
@@ -296,7 +296,7 @@ Acero F-24, asimilado a Fe~360 de ISO 5049-1 (registro del subproyecto). Calidad
 HEB 120 (regla de taller: lo que está a $\le 2\mm$ se suelda). Sobre el HEB hay, en cada nudo: la chapa de cierre
 R-ALA de $6\times94\mm$ entre las puntas de las alas (largos 100, 300 y 500 mm), el rigidizador transversal R-AL de 6,4 mm,
 las cartelas G8/G9 de 6 mm bajo el ala inferior (en el plano del alma) y los tubos de diagonales, montantes y columnas.
-El STEP está corrido 56 mm respecto de RISA (S-037): $|x_{RISA}| = |z_{STEP}| - 56\mm$, alineando la columna extrema.
+El STEP está corrido 56 mm respecto de RISA (S-048): $|x_{RISA}| = |z_{STEP}| - 56\mm$, alineando la columna extrema.
 
 \begin{figure}[!htb]\centering
 \begin{tikzpicture}[x=0.2mm,y=0.2mm]
@@ -362,7 +362,7 @@ $2\times10^5$, B de $2\times10^5$ a $6\times10^5$ y C más de $6\times10^5$. Cad
 \[ m_{loc} = 185\times231{,}8 + 25\times233{,}6 = \resultado{48\,723\ \mathrm{t}} \]
 
 \textbf{Arena por barrida.} Avance hacia la pila $D=0{,}45\m$, ancho de carril $0{,}725\m$ y 25 carriles
-(recorrido de 18,04 m del HTML), frente de pila de 1 m\supu{S-034} y densidad aparente $1{,}6\ \mathrm{t/m^3}$ (responsable, 9 dic):
+(recorrido de 18,04 m del HTML), frente de pila de 1 m\supu{S-045} y densidad aparente $1{,}6\ \mathrm{t/m^3}$ (responsable, 9 dic):
 \[ m_b = 0{,}45\times0{,}725\times25\times1{,}0\times1{,}6 = \resultado{13{,}05\ \mathrm{t}} \]
 
 \textbf{Barridas en la vida.} Vida de 5 años (responsable) y 13 locaciones por año: $65$ locaciones.
@@ -530,7 +530,7 @@ $\Delta\sigma = |\sigma_{max}-\sigma_{min}|$ con las mismas cargas (de servicio,
 \[ F_{SR} = \left(\frac{327\,C_f}{N}\right)^{0{,}333} \ge F_{TH} \qquad \text{(ec. 3.1)} \]
 \begin{itemize}[nosep]
 \item Hoy: el texto de 7.1 (piezas accesorias largas, $a>100\mm$, $b>20\mm$, categoría E$'$, $C_f=3{,}9\times10^8$, $F_{TH}=18\MPa$)
-habla de soldadura a tope de penetración completa; se aplica por analogía a los filetes\supu{S-039}.
+habla de soldadura a tope de penetración completa; se aplica por analogía a los filetes\supu{S-050}.
 $F_{SR} = 55{,}7\MPa$; el peor $\Delta\sigma = 79{,}2\MPa$ da \usobad{142}: \nocumple{} (8 barras sobre 1).
 \item Arreglo propuesto: 7.2, soldadura de filete con radio de transición $R>50\mm$ y soldadura pulida: categoría D,
 $C_f=22\times10^8$, $F_{TH}=48\MPa$. $F_{SR} = 99{,}1\MPa$; peor 80\,\%: \cumple.
@@ -554,8 +554,8 @@ Para las barras tubulares CIRSOC 301 Ap.~3 no trae una categoría de nudo de tub
 % =====================================================================
 \begin{enumerate}[nosep]
 \item Responsable: aprobar el arreglo y la clasificación 342 de los extremos con radio (interpretación).
-\item Responsable: confirmar la analogía CIRSOC 7.1 para filetes (S-039).
-\item Topes laterales del riel del carro: sin definir (S-038). Si se sueldan con extremos a escuadra sobre el HEB, son K4 y no verifican.
+\item Responsable: confirmar la analogía CIRSOC 7.1 para filetes (S-050).
+\item Topes laterales del riel del carro: sin definir (S-049). Si se sueldan con extremos a escuadra sobre el HEB, son K4 y no verifican.
 \item Esquema 3D interactivo HOY / PROPUESTA del arreglo (normas §8.2).
 \item Revisión independiente antes de emitir.
 \end{enumerate}
@@ -567,12 +567,12 @@ Para las barras tubulares CIRSOC 301 Ap.~3 no trae una categoría de nudo de tub
 \begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule
 ID & Supuesto & Impacto\\\midrule
 S-025 & Curvas de las tablas 20 y 21 digitalizadas ($\pm2\MPa$) & Todas las $U$\\
-S-034 & Frente de pila por barrida: 1 m & Ciclos; con más de 1{,}21 m sería clase B\\
-S-035 & Radios de los tubos: exterior $2t$, interior $t$ & Módulos de los tubos\\
-S-036 & HEB 120 con propiedades de catálogo & Tensiones del riel\\
-S-037 & Corrimiento STEP–RISA de 56 mm & Ubicación de los extremos en las estaciones\\
-S-038 & Topes laterales del riel sin definir & Posibles extremos K4 adicionales\\
-S-039 & CIRSOC 7.1 (a tope) aplicado por analogía a filetes & Solo el control\\
+S-045 & Frente de pila por barrida: 1 m & Ciclos; con más de 1{,}21 m sería clase B\\
+S-046 & Radios de los tubos: exterior $2t$, interior $t$ & Módulos de los tubos\\
+S-047 & HEB 120 con propiedades de catálogo & Tensiones del riel\\
+S-048 & Corrimiento STEP–RISA de 56 mm & Ubicación de los extremos en las estaciones\\
+S-049 & Topes laterales del riel sin definir & Posibles extremos K4 adicionales\\
+S-050 & CIRSOC 7.1 (a tope) aplicado por analogía a filetes & Solo el control\\
 \bottomrule\end{tabularx}\end{table}
 
 % =====================================================================
