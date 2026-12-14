@@ -6,7 +6,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
 N_MB = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-L_MB, E_P = 10250, 150          # largo de media barra (registro del riel del carro) y distancia de la tope-grapa a la punta
+import re
+L_MB, E_P = 10900, 150          # largo de media barra (dato del proyecto, 14 dic) y distancia de la tope-grapa a la punta
+N_BU = int(re.search(r'^N_BU, S_BU = (\d+)', (HERE / 'calc.py').read_text(), re.M).group(1))   # una sola fuente: calc.py
 assert N_MB >= 2
 paso = (L_MB - 2 * E_P) / (N_MB - 1)
 pos = [round(E_P + i * paso) for i in range(N_MB)]
@@ -32,8 +34,8 @@ __UNI__
 \draw[chapa corte inv] (-28.575,0) rectangle (28.575,57.15);
 \draw[chapa corte] (-41.275,0) rectangle (-28.575,36);
 \draw[chapa corte] (28.575,0) rectangle (41.275,36);
-\draw[bulon] (-58,12) rectangle (58,24);
-\draw[hex] (-49.8,9) rectangle (-43.775,27); \draw[hex] (43.775,9) rectangle (55.775,27);
+\draw[bulon] (-43.775,12) rectangle (66.225,24);
+\draw[hex] (-51.275,9) rectangle (-43.775,27); \draw[hex] (43.775,9) rectangle (55.775,27);
 \draw[arandela] (-43.775,6) rectangle (-41.275,30); \draw[arandela] (41.275,6) rectangle (43.775,30);
 \sgfilete{-41.275,0}{180}{90}{6}\sgfilete{41.275,0}{0}{90}{6}
 \draw[eje] (-66,18) -- (66,18); \draw[eje] (0,-18) -- (0,64);
@@ -60,14 +62,14 @@ __UNI__
 \foreach \z in {-40,0,40}{\draw[hex] (\z-9,9) rectangle (\z+9,27); \draw[sg/fina] (\z,18) circle (7);}
 \foreach \z in {-40,0,40}{\draw[eje] (\z,-20) -- (\z,70);} \draw[eje] (-170,18) -- (170,18);
 \draw[soldadura] (-150,-1) rectangle (-55,1); \draw[soldadura] (55,-1) rectangle (150,1);
-\draw[sg/fina] (-195,0) rectangle (-180,15.875); \draw[sg/fina] (180,0) rectangle (195,15.875);
+\draw[ext,-stealth] (-170,8) -- (-208,8); \draw[ext,-stealth] (170,8) -- (208,8);
 \sgcota{-150,0}{-55,0}{-1.2}{95}\sgcota{-55,0}{55,0}{-1.2}{110}\sgcota{55,0}{150,0}{-1.2}{95}
 \sgcota{-150,0}{150,0}{-2.2}{300}
 \sgcota{0,0}{-40,0}{0.7}{40}\sgcota{40,0}{0,0}{0.7}{40}
 \sgcota{150,36}{150,0}{1.0}{36}
 \draw[corte] (0,80) -- (0,66); \node[font=\bfseries] at (-8,78) {A};
 \draw[corte] (0,-25) -- (0,-35); \node[font=\bfseries] at (-8,-32) {A};
-\draw[ext] (-187,16) -- (-200,40) node[rotulo pieza, above] {tope □⅝″ existente};
+\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos a 400 de cada lado};
 \end{scope}
 % ---------------- VISTA 3: pieza 1 chapa, 1:2 ----------------
 \begin{scope}[shift={(90,110)},x=0.5mm,y=0.5mm]
@@ -101,11 +103,11 @@ __UNI__
 % ---------------- VISTA 5: media barra, ubicación, 1:50 ----------------
 \begin{scope}[shift={(25,8)},x=0.02mm,y=0.5mm]
 \node[font=\bfseries, anchor=west] at (0,58) {UBICACIÓN EN CADA MEDIA BARRA (__N__ tope-grapas; largo 1:50, alto sin escala)};
-\draw[chapa vista] (0,0) rectangle (10250,14);
+\draw[chapa vista] (0,0) rectangle (__L__,14);
 \node[font=\footnotesize, anchor=north west] at (0,-1) {junta central};
-\node[font=\footnotesize, anchor=north east] at (10250,-1) {fin de vía};
+\node[font=\footnotesize, anchor=north east] at (__L__,-1) {fin de vía};
 __POS__
-\sgcota{0,14}{10250,14}{1.6}{10 250}
+\sgcota{0,14}{__L__,14}{1.6}{__LT__}
 \end{scope}
 % ---------------- LISTA DE PIEZAS, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (245,62) {\begin{tabular}{@{}c l c c l@{}}\toprule
@@ -136,7 +138,7 @@ UNI = "\n".join(l for l in UNI.splitlines() if l.startswith("\\DeclareUnicodeCha
 POS = "\n".join(
     rf"\draw[chapa] ({p - 150},14) rectangle ({p + 150},20); \draw[ext] ({p},20) -- ({p},30) node[above, font=\footnotesize] {{{fmt(p)}}};"
     for p in pos)
-tex = (TEX.replace("__UNI__", UNI).replace("__POS__", POS).replace("__N__", str(N_MB)).replace("__C2__", str(2 * n_carro)).replace("__C3__", str(3 * n_carro)).replace("__C6__", str(6 * n_carro))
+tex = (TEX.replace("__UNI__", UNI).replace("__POS__", POS).replace("__N__", str(N_MB)).replace("__C2__", str(2 * n_carro)).replace("__C3__", str(N_BU * n_carro)).replace("__C6__", str(2 * N_BU * n_carro)).replace("__LT__", fmt(L_MB)).replace("__L__", str(L_MB))
        .replace("__LOGO__", str(ROOT / "plantillas/marca/laurus-logo-color.png")))
 out = HERE / "plano-sujecion-barra-carro.tex"
 out.write_text(tex, encoding="utf-8")

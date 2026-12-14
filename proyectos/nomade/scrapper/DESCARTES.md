@@ -70,6 +70,8 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Contrapeso de acero en piezas | Costo |
 | Canasto del contrapeso colgado y desmontable | 10 mm de luz y riesgo en cada desarme |
 | Pedirle cambios al fabricante del redler (26 nov) | Ya estaba fabricando; el carro se adapta |
+| Tope-grapa con 2 M12 10.9 pretensados (D-TR24) | Con el giro de traslación del carro sumado al empuje de la rueda, el rozamiento ISO §6.3.2 da DCR 1,17: pasa a 3 M12 (D-TR27) |
+| Fatiga del ala bajo la chapa con detalle 451 (K4) | DCR 1,44 a 1,73: no verifica sin reforzar el ala, y la cartela choca con el labio de la garra; se adopta el detalle 331 (D-TR29) |
 
 ## Uniones con terceros
 | Descartado | Motivo |

@@ -57,8 +57,8 @@
 \draw[chapa corte inv] (-28.575,0) rectangle (28.575,57.15);
 \draw[chapa corte] (-41.275,0) rectangle (-28.575,36);
 \draw[chapa corte] (28.575,0) rectangle (41.275,36);
-\draw[bulon] (-58,12) rectangle (58,24);
-\draw[hex] (-49.8,9) rectangle (-43.775,27); \draw[hex] (43.775,9) rectangle (55.775,27);
+\draw[bulon] (-43.775,12) rectangle (66.225,24);
+\draw[hex] (-51.275,9) rectangle (-43.775,27); \draw[hex] (43.775,9) rectangle (55.775,27);
 \draw[arandela] (-43.775,6) rectangle (-41.275,30); \draw[arandela] (41.275,6) rectangle (43.775,30);
 \sgfilete{-41.275,0}{180}{90}{6}\sgfilete{41.275,0}{0}{90}{6}
 \draw[eje] (-66,18) -- (66,18); \draw[eje] (0,-18) -- (0,64);
@@ -85,14 +85,14 @@
 \foreach \z in {-40,0,40}{\draw[hex] (\z-9,9) rectangle (\z+9,27); \draw[sg/fina] (\z,18) circle (7);}
 \foreach \z in {-40,0,40}{\draw[eje] (\z,-20) -- (\z,70);} \draw[eje] (-170,18) -- (170,18);
 \draw[soldadura] (-150,-1) rectangle (-55,1); \draw[soldadura] (55,-1) rectangle (150,1);
-\draw[sg/fina] (-195,0) rectangle (-180,15.875); \draw[sg/fina] (180,0) rectangle (195,15.875);
+\draw[ext,-stealth] (-170,8) -- (-208,8); \draw[ext,-stealth] (170,8) -- (208,8);
 \sgcota{-150,0}{-55,0}{-1.2}{95}\sgcota{-55,0}{55,0}{-1.2}{110}\sgcota{55,0}{150,0}{-1.2}{95}
 \sgcota{-150,0}{150,0}{-2.2}{300}
 \sgcota{0,0}{-40,0}{0.7}{40}\sgcota{40,0}{0,0}{0.7}{40}
 \sgcota{150,36}{150,0}{1.0}{36}
 \draw[corte] (0,80) -- (0,66); \node[font=\bfseries] at (-8,78) {A};
 \draw[corte] (0,-25) -- (0,-35); \node[font=\bfseries] at (-8,-32) {A};
-\draw[ext] (-187,16) -- (-200,40) node[rotulo pieza, above] {tope □⅝″ existente};
+\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos a 400 de cada lado};
 \end{scope}
 % ---------------- VISTA 3: pieza 1 chapa, 1:2 ----------------
 \begin{scope}[shift={(90,110)},x=0.5mm,y=0.5mm]
@@ -126,13 +126,13 @@
 % ---------------- VISTA 5: media barra, ubicación, 1:50 ----------------
 \begin{scope}[shift={(25,8)},x=0.02mm,y=0.5mm]
 \node[font=\bfseries, anchor=west] at (0,58) {UBICACIÓN EN CADA MEDIA BARRA (3 tope-grapas; largo 1:50, alto sin escala)};
-\draw[chapa vista] (0,0) rectangle (10250,14);
+\draw[chapa vista] (0,0) rectangle (10900,14);
 \node[font=\footnotesize, anchor=north west] at (0,-1) {junta central};
-\node[font=\footnotesize, anchor=north east] at (10250,-1) {fin de vía};
+\node[font=\footnotesize, anchor=north east] at (10900,-1) {fin de vía};
 \draw[chapa] (0,14) rectangle (300,20); \draw[ext] (150,20) -- (150,30) node[above, font=\footnotesize] {150};
-\draw[chapa] (4975,14) rectangle (5275,20); \draw[ext] (5125,20) -- (5125,30) node[above, font=\footnotesize] {5 125};
-\draw[chapa] (9950,14) rectangle (10250,20); \draw[ext] (10100,20) -- (10100,30) node[above, font=\footnotesize] {10 100};
-\sgcota{0,14}{10250,14}{1.6}{10 250}
+\draw[chapa] (5300,14) rectangle (5600,20); \draw[ext] (5450,20) -- (5450,30) node[above, font=\footnotesize] {5 450};
+\draw[chapa] (10600,14) rectangle (10900,20); \draw[ext] (10750,20) -- (10750,30) node[above, font=\footnotesize] {10 750};
+\sgcota{0,14}{10900,14}{1.6}{10 900}
 \end{scope}
 % ---------------- LISTA DE PIEZAS, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (245,62) {\begin{tabular}{@{}c l c c l@{}}\toprule
