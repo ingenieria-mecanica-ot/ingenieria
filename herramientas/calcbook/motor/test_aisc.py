@@ -22,7 +22,7 @@ def test_formato_c_g8():
     cerca(Ag, 1652, 1)
     u = mt.U_tubo_ranurado(80, tP, 6.35, 79.7)
     cerca(u["xb"], 25.84, 0.01); cerca(u["U"], 0.676, 0.001)
-    cerca(mt.traccion_rotura_ranurado(370, Ag, tP, 8.35, u["U"])["phiRn"], 291.2, 0.1)
+    cerca(mt.traccion_rotura_ranurado(370, Ag, tP, 8.35, u["U"])["phiRn"], 291.2, 0.1)  # Fu de la versión aprobada (antes de D-94)
     cerca(mt.traccion_fluencia(235, Ag)["phiRn"], 349.3, 0.1)
     f = mt.ufm(91.15115132021097, 90 - 43.6, 60, 25, 10 + 134.47 / 2, 10 + 176.33 / 2)
     cerca(f["alpha"], 119.11, 0.01); cerca(f["r"], 199.00, 0.01); cerca(f["Mb"], 0.576, 0.001)

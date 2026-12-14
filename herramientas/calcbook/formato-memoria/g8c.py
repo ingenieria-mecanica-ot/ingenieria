@@ -37,7 +37,8 @@ def pc(u):
 
 
 # =============================================================== datos
-E, Fy, Fu, FEXX = 200000.0, 235.0, 370.0, 480.0            # MPa (Fu: S-B2, FEXX: S-12)
+E, Fy, Fu, FEXX = 200000.0, 235.0, 360.0, 480.0            # MPa: chapa F-24 (IRAM-IAS U 500-42 t.1), E70 (D-94)
+FyP, FuP = 205.0, 310.0                                     # MPa: tubo sin costura grado I (IRAM-IAS U 500-218 t.2, D-94)
 t, LG, HG = 6.35, 186.33, 144.47                            # cartela G8 1/4" (STEP 7 dic)
 bP, tPn, Lov, thH = 80.0, 6.35, 79.7, 43.6                  # Pratt 80x80x6,35; solape (STEP); ángulo con la horizontal
 ro, ri = 2 * tPn, tPn                                       # radios de esquina exterior e interior (STEP)
@@ -71,14 +72,14 @@ lo = lambda p: np.array([p @ u, p @ n])                      # global -> local
 ri_d = ro - tP                                              # radio interior con el espesor de diseño
 Ag = mt.area_tubo_cuadrado(bP, tP, ro)
 _U = mt.U_tubo_ranurado(bP, tP, t, Lov); bb, xb, U = _U["b"], _U["xb"], _U["U"]
-_R = mt.traccion_rotura_ranurado(Fu, Ag, tP, ranura, U); An, Ae, phiPr = _R["An"], _R["Ae"], _R["phiRn"]
-phiPy = mt.traccion_fluencia(Fy, Ag)["phiRn"]
+_R = mt.traccion_rotura_ranurado(FuP, Ag, tP, ranura, U); An, Ae, phiPr = _R["An"], _R["Ae"], _R["phiRn"]
+phiPy = mt.traccion_fluencia(FyP, Ag)["phiRn"]
 
 # filetes Pratt–G8 (4 cordones longitudinales)
 nfil = 4
 qP = Nc["N"] * 1000 / (nfil * Lov)                          # N/mm por cordón
 phiRw = mt.filete_resistencia(FEXX, a_w)["phiRn"]           # k_ds = 1 (carga paralela al eje)
-phiRbm = mt.metal_base_corte(Fy, Fu, tP)["phiRn"]           # metal base: pared del tubo (J4-3, J4-4)
+phiRbm = mt.metal_base_corte(FyP, FuP, tP)["phiRn"]           # metal base: pared del tubo (J4-3, J4-4)
 phiRP = min(phiRw, phiRbm)
 
 # Whitmore recortado en el borde de G8
@@ -414,6 +415,8 @@ ISO 5049-1:1994 & Cargas, casos y factores $\nu$ (ya aplicados por RISA) & Rige 
 ANSI/AISC 360-22 & Resistencias: B4, D2, D3, E3, F11, J2, J4 & Rige resistencias\\
 AISC Steel Construction Manual, 15.ª ed. & Parte 9: Whitmore y ec.~9-1; parte 13: método de fuerza uniforme & Complemento\\
 AISC Design Guide 29 (2014) & Filetes de interfaz: $f_{peak}$ y $1{,}25 f_{avg}$; $K$ de la cartela & Complemento\\
+IRAM-IAS U 500-42:2000 & Chapa F-24 (tabla 1) & Material\\
+IRAM-IAS U 500-218:2004 & Tubo sin costura, grado I (tabla 2) & Material\\
 AWS D1.1/D1.1M:2020 & 4.4.2 (largo y garganta), tabla 7.7 (cateto mínimo) & Rige soldadura\\
 RISA-3D V19\_V2 & Esfuerzos por barra, nudo y combinación, ya $\times\nu$ & Dato\\\bottomrule
 \end{tabularx}\end{center}
@@ -441,7 +444,7 @@ $t^{G8}$ & """ + fm(t, 2) + r""" & mm\\
 $L^{G8}$ & """ + fm(LG, 2) + r""" & mm\\
 $H^{G8}$ & """ + fm(HG, 2) + r""" & mm\\
 $F_y^{G8}$ & """ + fm(Fy, 0) + r""" & MPa\\
-$F_u^{G8}$ & """ + fm(Fu, 0) + r"""\supu{S-B2} & MPa\\
+$F_u^{G8}$ & """ + fm(Fu, 0) + r""" & MPa\\
 $E$ & 200\,000 & MPa\\
 \end{tabular}\end{minipage}\hfill
 \begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
@@ -452,18 +455,19 @@ $t^{PR}$ de diseño & """ + fm(tP, 2) + r""" & mm\\
 $\theta^{PR}$ (horiz.) & """ + fm(thH, 1) + r""" & $^\circ$\\
 $L_{ov}^{PR}$ & """ + fm(Lov, 1) + r""" & mm\\
 ranura & """ + fm(ranura, 2) + r""" & mm\\
+$F_y^{PR}$ / $F_u^{PR}$ & """ + fm(FyP, 0) + " / " + fm(FuP, 0) + r""" & MPa\\
 despunte $d$ & """ + fm(desp, 0) + r""" & mm\\
 \end{tabular}\end{minipage}\hfill
 \begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
 \grupo{Soldadura y apoyos}
-$h^{w}$ (cateto) & """ + fm(h_w, 1) + r"""\supu{S-B1} & mm\\
+$h^{w}$ (cateto) & """ + fm(h_w, 1) + r""" & mm\\
 $a^{w}=0{,}707\,h^w$ & """ + fm(a_w, 2) + r""" & mm\\
-$F_{EXX}$ (E70) & """ + fm(FEXX, 0) + r"""\supu{S-12} & MPa\\
+$F_{EXX}$ (E70) & """ + fm(FEXX, 0) + r""" & MPa\\
 $e_b$ (cordón) & """ + fm(eb, 1) + r""" & mm\\
 $e_c$ (columna) & """ + fm(ec, 1) + r""" & mm\\
 \end{tabular}\end{minipage}
 
-\smallskip{\footnotesize Superíndices: G8 = cartela; PR = diagonal Pratt; w = filete. Acero F-24 de la Rev.~0 del nudo A.}
+\smallskip{\footnotesize Superíndices: G8 = cartela; PR = diagonal Pratt; w = filete. Materiales (D-94): chapa F-24, IRAM-IAS U~500-42 tabla~1; tubo sin costura grado~I, IRAM-IAS U~500-218 tabla~2; electrodo E70.}
 """)
 
 # ------------------------------------------------------------------ 4. resumen
@@ -562,7 +566,7 @@ tx.append(paso("Área bruta",
        rf"&= {fm(bP,0)}^2-({fm(bP,0)}-2\cdot{fm(tP,2)})^2-(4-\pi)\,({fm(ro,1)}^2-{fm(ri_d,2)}^2) = {fm(Ag,0)}\mmc"),
     "AISC 360-22 B4.3a", r"Sección real del STEP: radio exterior de esquina $r_o=2\,t_{nom}={fm(ro,1)}\mm$; interior $r_i=r_o-t^{PR}$."))
 tx.append(paso("Resistencia de diseño a fluencia",
-    al(r"\phi_t P_n &= \phi_t\,F_y\,A_g^{PR}", rf"&= 0{{,}}90\,({fm(Fy,0)}\MPa)\,({fm(Ag,0)}\mmc) = {caja(fm(phiPy,1),'kN')}"),
+    al(r"\phi_t P_n &= \phi_t\,F_y\,A_g^{PR}", rf"&= 0{{,}}90\,({fm(FyP,0)}\MPa)\,({fm(Ag,0)}\mmc) = {caja(fm(phiPy,1),'kN')}"),
     "AISC 360-22 D2(a), ec.~(D2-1)"))
 # 6.2 Pratt rotura
 tx.append(chequeo("pr_r"))
@@ -580,7 +584,7 @@ tx.append(paso("Factor de retraso de cortante y área efectiva",
        rf"A_e &= A_n^{{PR}}\,U = ({fm(An,0)})({fm(U,3)}) = {fm(Ae,0)}\mmc"),
     "AISC 360-22 ec.~(D3-1) y tabla D3.1, caso 5", r"$l$ = largo de la unión = $L_{ov}$."))
 tx.append(paso("Resistencia de diseño a rotura",
-    al(r"\phi_t P_n &= \phi_t\,F_u\,A_e", rf"&= 0{{,}}75\,({fm(Fu,0)}\MPa)\,({fm(Ae,0)}\mmc) = {caja(fm(phiPr,1),'kN')}"),
+    al(r"\phi_t P_n &= \phi_t\,F_u\,A_e", rf"&= 0{{,}}75\,({fm(FuP,0)}\MPa)\,({fm(Ae,0)}\mmc) = {caja(fm(phiPr,1),'kN')}"),
     "AISC 360-22 D2(b), ec.~(D2-2)"))
 # 6.3 filetes Pratt–G8
 tx.append(chequeo("pr_w"))
@@ -599,8 +603,8 @@ tx.append(paso("Metal de soldadura",
        rf"&= 0{{,}}75\,(0{{,}}60)({fm(FEXX,0)}\MPa)(1{{,}}0)({fm(a_w,2)}\mm) = {fm(phiRw,1)}\,\mathrm{{N/mm}}"),
     "AISC 360-22 J2.4, ec.~(J2-4), tabla J2.5", r"$k_{ds}=1$: carga paralela al eje del cordón."))
 tx.append(paso("Metal base: pared del tubo junto al cordón",
-    al(r"\phi R_{nb} &= \min\left(1{,}00\cdot0{,}60\,F_y\,t^{PR};\ 0{,}75\cdot0{,}60\,F_u\,t^{PR}\right)",
-       rf"&= \min\left({fm(0.6*Fy*tP,1)};\ {fm(0.45*Fu*tP,1)}\right) = {fm(phiRbm,1)}\,\mathrm{{N/mm}}",
+    al(r"\phi R_{nb} &= \min\left(1{,}00\cdot0{,}60\,F_y^{PR}\,t^{PR};\ 0{,}75\cdot0{,}60\,F_u^{PR}\,t^{PR}\right)",
+       rf"&= \min\left({fm(0.6*FyP*tP,1)};\ {fm(0.45*FuP*tP,1)}\right) = {fm(phiRbm,1)}\,\mathrm{{N/mm}}",
        rf"\phi R_n &= \min(\phi R_{{nw}};\ \phi R_{{nb}}) = {caja(fm(phiRP,1),'N/mm')}"),
     "AISC 360-22 J2.4 y J4.2, ec.~(J4-3) y (J4-4)"))
 # 6.4 Whitmore
@@ -705,9 +709,10 @@ tx.append(r"""
 \section{Supuestos, interpretaciones y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 ID & Dato y valor & Estado\\\midrule
-S-B1 & Cateto de los filetes $h^w=6\mm$ (Rev.~0) & a verificar\\
-S-B2 & $F_u=370\MPa$ del F-24 (Rev.~0) & a verificar\\
-S-12 & Electrodo E70, $F_{EXX}=480\MPa$ (Rev.~0) & a verificar\\
+S-B1 & Cateto de los filetes $h^w=6\mm$: confirmado por el responsable (D-94) & cerrado\\
+S-B2 & Chapa F-24: $F_u=360\MPa$ (IRAM-IAS U~500-42, tabla~1; la Rev.~0 usaba 370) & cerrado\\
+S-12 & Electrodo E70 del taller, $F_{EXX}=480\MPa$ (D-94) & cerrado\\
+S-C5 & Tubos sin costura grado~I, $F_y=205$, $F_u=310\MPa$ (IRAM-IAS U~500-218, tabla~2): el más bajo de la norma, sin certificado (D-94) & decidido\\
 S-B3 & Solape de la Pratt: cerrado con el STEP del 7 dic ($L_{ov}=""" + fm(Lov, 1) + r"""\mm$) & cerrado\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:} paredes del cordón y de la columna bajo G8 (AISC 360-22 cap.~K); esquema de factores ISO~5049-1 $\to$ AISC~360-22; control ISO~5049-1 de cada modo nuevo; revisión independiente.
@@ -745,7 +750,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-B1, S-B2 y S-12. Propuesta de formato: no reemplaza a la memoria del nudo A ni pasó revisión independiente.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C5 (grado del tubo sin certificado). Propuesta de formato: no reemplaza a la memoria del nudo A ni pasó revisión independiente.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
