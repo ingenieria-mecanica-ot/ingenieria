@@ -398,14 +398,12 @@ tx = []
 # ------------------------------------------------------------------ 1. objeto
 tx.append(r"""
 \section{Objeto, alcance y revisiones}
-Esta memoria verifica la cartela G8 del nudo inferior A del puente recuperador (Scrapper): la chapa de ¼″ que recibe la diagonal Pratt y la une al cordón inferior y a la columna, con todas sus uniones. Es la propuesta de formato C. Sigue la estructura de la plantilla de la oficina y, dentro de ella, el orden de los reportes de CalcBook: primero los datos y el resumen, después la demanda en cada unión y por último cada verificación paso a paso, con un esquema que muestra la magnitud que se calcula.
+Esta memoria verifica la cartela G8 del nudo inferior A del puente recuperador (Scrapper): la chapa de ¼″ que recibe la diagonal Pratt y la une al cordón inferior y a la columna, con todas sus uniones. Se presentan los datos y el resumen, la demanda en cada unión y cada verificación paso a paso, con un esquema que muestra la magnitud que se calcula.
 
-\textbf{Fuera del alcance:} las paredes del cordón y de la columna bajo la cartela (AISC 360-22, cap.~K, sin leer en esta sesión) y el control ISO 5049-1 completo de cada modo. Ambos siguen en la Rev.~0 del nudo A.
+\textbf{Fuera del alcance:} las paredes del cordón y de la columna bajo la cartela (AISC 360-22, cap.~K) y el control ISO 5049-1 completo de cada modo. Ambos se verifican en la memoria del nudo A.
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Cambio\\\midrule
-A & 13 dic 2026 & Formato A (bloques propios): descartado por Fede.\\
-B & 13 dic 2026 & Formato B: plantilla anterior + anatomía de CalcBook.\\
-C & 14 dic 2026 & Estructura completa de la plantilla, esquemas de línea, demanda por el método de fuerza uniforme y modos de falla que faltaban.\\\bottomrule
+0 & 14 dic 2026 & Emisión.\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -420,13 +418,13 @@ IRAM-IAS U 500-218:2004 & Tubo sin costura, grado I (tabla 2) & Material\\
 AWS D1.1/D1.1M:2020 & 4.4.2 (largo y garganta), tabla 7.7 (cateto mínimo) & Rige soldadura\\
 RISA-3D V19\_V2 & Esfuerzos por barra, nudo y combinación, ya $\times\nu$ & Dato\\\bottomrule
 \end{tabularx}\end{center}
-La 15.ª edición del Manual reemplaza a la 16.ª, que no está en la bibliografía. Lo que se cita de ella queda marcado para revisarlo si aparece la 16.ª.
+Del Manual AISC se usa la 15.ª edición.
 
 \textbf{Interpretaciones (a confirmar por el responsable):}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item \textbf{I-B2} (Rev.~0): pandeo de G8 con $K=1{,}2$ y $L=77\mm$, desde la sección de Whitmore hasta el borde soldado al cordón. La práctica del Manual y de la DG~29 es $K=0{,}5$ con el largo promedio; aquí se mantiene la de la Rev.~0, que es más conservadora.
-\item \textbf{I-C1} (nueva): en el método de fuerza uniforme, el borde contra el cordón se toma como el más rígido (más largo y sobre pared más gruesa). Por eso $\beta=\bar\beta$ y el momento por $\alpha\ne\bar\alpha$ queda en esa interfaz (Manual 15.ª, ec.~13-15 a 13-17). Reemplaza al reparto elástico del grupo en L de la Rev.~0 (I-B6).
-\item \textbf{I-C2} (nueva): en los bordes de G8 no se considera pandeo lateral (F11.2), porque están soldados en todo su largo.
+\item \textbf{I-B2}: pandeo de G8 con $K=1{,}2$ y $L=77\mm$, desde la sección de Whitmore hasta el borde soldado al cordón. La práctica del Manual y de la DG~29 es $K=0{,}5$ con el largo promedio; aquí se adopta $K=1{,}2$ por ser más conservador.
+\item \textbf{I-C1} (D-91): en el método de fuerza uniforme, el borde contra el cordón se toma como el más rígido (más largo y sobre pared más gruesa). Por eso $\beta=\bar\beta$ y el momento por $\alpha\ne\bar\alpha$ queda en esa interfaz (Manual 15.ª, ec.~13-15 a 13-17).
+\item \textbf{I-C2}: en los bordes de G8 no se considera pandeo lateral (F11.2), porque están soldados en todo su largo.
 \end{itemize}
 """)
 
@@ -481,7 +479,7 @@ for i, (cid, tit, d, c, un, e, Rn, *_ ) in enumerate(chk):
     dd = 2 if un == "" else 1
     tx.append(f"{B(tit)} & \\textit{{\\footnotesize {est(e)}}} & {B(fm(d,dd))} & {B(fm(c,dd))}~{{\\footnotesize {un}}} & {B(fm(d/c,2))} & {r'\okbox' if d<=c else r'\nobox'}\\\\\n")
 tx.append(r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR: relación demanda/capacidad (\emph{demand-to-capacity ratio}). En negrita, la que gobierna. Demanda de RISA, ya $\times\nu$; capacidad $\phi R_n$ de AISC 360-22 (LRFD). Control ISO 5049-1 del filete G8 (Rev.~0): """ + pc(iso_w) + r""".}
+{\footnotesize DCR: relación demanda/capacidad (\emph{demand-to-capacity ratio}). En negrita, la que gobierna. Demanda de RISA, ya $\times\nu$; capacidad $\phi R_n$ de AISC 360-22 (LRFD). Control ISO 5049-1 del filete G8: """ + pc(iso_w) + r""".}
 
 \subsection*{Desglose de factores (D-65/D-66)}
 \begin{center}\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
@@ -560,7 +558,7 @@ tx.append(chequeo("pr_y"))
 tx.append(r"\tema{Área bruta del tubo}" + "\n")
 tx.append(paso("Espesor de diseño de la pared",
     al(rf"t^{{PR}} &= 0{{,}}93\,t_{{nom}} = 0{{,}}93\,({fm(tPn,2)}\mm) = {fm(tP,2)}\mm"),
-    "AISC 360-22 B4.2", "Tubo con costura, fuera de ASTM A1065 y A1085 (regla de Fede del 10 dic: 0,93 t en tubos con costura)."))
+    "AISC 360-22 B4.2", "Tubo sin costura IRAM-IAS U 500-218: no es ASTM A1065 ni A1085, por lo que se toma 0,93 veces el espesor nominal."))
 tx.append(paso("Área bruta",
     al(r"A_g^{PR} &= B^2-(B-2t)^2-(4-\pi)\,(r_o^2-r_i^2)",
        rf"&= {fm(bP,0)}^2-({fm(bP,0)}-2\cdot{fm(tP,2)})^2-(4-\pi)\,({fm(ro,1)}^2-{fm(ri_d,2)}^2) = {fm(Ag,0)}\mmc"),
@@ -709,20 +707,16 @@ tx.append(r"""
 \section{Supuestos, interpretaciones y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 ID & Dato y valor & Estado\\\midrule
-S-B1 & Cateto de los filetes $h^w=6\mm$: confirmado por el responsable (D-94) & cerrado\\
-S-B2 & Chapa F-24: $F_u=360\MPa$ (IRAM-IAS U~500-42, tabla~1; la Rev.~0 usaba 370) & cerrado\\
-S-12 & Electrodo E70 del taller, $F_{EXX}=480\MPa$ (D-94) & cerrado\\
-S-C5 & Tubos sin costura grado~I, $F_y=205$, $F_u=310\MPa$ (IRAM-IAS U~500-218, tabla~2): el más bajo de la norma, sin certificado (D-94) & decidido\\
-S-B3 & Solape de la Pratt: cerrado con el STEP del 7 dic ($L_{ov}=""" + fm(Lov, 1) + r"""\mm$) & cerrado\\\bottomrule
+S-C5 & Tubos sin costura grado~I, $F_y=205$, $F_u=310\MPa$ (IRAM-IAS U~500-218, tabla~2): el más bajo de la norma, sin certificado (D-94) & decidido\\\bottomrule
 \end{tabularx}\end{center}
-\textbf{Pendientes:} paredes del cordón y de la columna bajo G8 (AISC 360-22 cap.~K); esquema de factores ISO~5049-1 $\to$ AISC~360-22; control ISO~5049-1 de cada modo nuevo; revisión independiente.
+\textbf{Pendientes:} paredes del cordón y de la columna bajo G8 (AISC 360-22 cap.~K); esquema de factores ISO~5049-1 $\to$ AISC~360-22; control ISO~5049-1 de cada modo; revisión independiente.
 """)
 
 # =============================================================== documento
 pre = PLANTILLA.read_text(encoding="utf-8").split(r"\begin{document}")[0]
 vals = dict(titulo="Cartela G8 del nudo inferior A",
-            subtitulo="Puente recuperador Scrapper --- propuesta de formato C",
-            titulo_corto="Nudo A, cartela G8 (formato C)", rev="C", fecha="14 de diciembre de 2026")
+            subtitulo="Puente recuperador Scrapper",
+            titulo_corto="Nudo A, cartela G8", rev="0", fecha="14 de diciembre de 2026")
 for k_, v in vals.items():
     pre = pre.replace(rf"\VAR{{{k_}}}", v)
 porta = r"""\begin{document}
@@ -750,7 +744,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C5 (grado del tubo sin certificado). Propuesta de formato: no reemplaza a la memoria del nudo A ni pasó revisión independiente.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C5 (grado del tubo sin certificado). Pendiente de revisión independiente.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents

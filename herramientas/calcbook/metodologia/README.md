@@ -132,3 +132,7 @@ Falta definir el esquema de factores ISO 5049-1 → AISC 360-22 (se propuso ASD,
 ## Cláusulas leídas en esta sesión
 
 AISC 360-22: B2, B3, apéndice 3 (encabezado), D2, D3, tabla D3.1 completa, E1, E2, E3, E4 (encabezado), J2.4, tabla J2.5, J2-6, J3.2 a J3.11 (tablas J3.1M a J3.5M), J4.1 a J4.4, J7, J8, J9, J10.1 a J10.7. Design Guide 29: Whitmore (pág. 59), $K$ = 0,5 para el pandeo de la cartela (Gross 1990, o Dowswell 2006), factor de ductilidad de la soldadura de 1,25. AWS D1.1:2020: 4.4.2.1 a 4.4.2.9, 7.13 y tabla 7.7. ISO 5049-1: §1, §4, tabla 4, §5.3 y §5.4.
+
+
+## Memoria definitiva (D-95)
+La memoria es lo definitivo: sin menciones de versiones, errores, iteraciones ni del proceso de trabajo (quién dijo qué, en qué sesión). Revisiones: solo Rev., fecha y alcance. Supuestos: solo los vigentes; lo cerrado pasa a dato con su fuente. El historial y lo aprendido van a `LECCIONES.md` (este directorio) y al registro del subproyecto.
