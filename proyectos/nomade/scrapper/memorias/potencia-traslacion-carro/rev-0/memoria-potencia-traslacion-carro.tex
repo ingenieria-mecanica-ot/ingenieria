@@ -309,7 +309,14 @@ RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V
 \draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
 \draw[fill=black] (-0.18,-0.07) rectangle (0.18,0.07);
 \draw[fill=black] (2.32,-0.07) rectangle (2.68,0.07);
-\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};\end{tikzpicture}\end{center}
+\node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
+\draw[|<->|,thin] (0,-0.45) -- (2.5,-0.45) node[midway,below,font=\scriptsize] {$b=2500$};
+\draw[|<->|,thin] (-0.55,0) -- (-0.55,1.5) node[midway,left,font=\scriptsize] {$t=1500$};
+\node[font=\tiny,anchor=south east] at (0,1.5) {M508 (A)};
+\node[font=\tiny,anchor=south west] at (2.5,1.5) {M511 (D)};
+\node[font=\tiny,anchor=north east] at (0,0) {M509 (B)};
+\node[font=\tiny,anchor=north west] at (2.5,0) {M510 (C)};
+\draw[-latex] (2.9,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$x$ (traslación)};\end{tikzpicture}\end{center}
 {\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; decisión interna D-TR22). Rellenas: ruedas motrices, las 4, dos por testera (decisión interna D-TR20).}
 
 \medskip\noindent

@@ -190,6 +190,12 @@ def picto(rojo, esc=0.62):
         g.append(rf"\draw[-latex,very thick,bad] ({x},{y + 0.6}) -- ({x},{y + 0.1}) node[pos=0,above,font=\scriptsize] {{$P_{{min}}$}};")
     if rojo == 'H': g.append(r"\draw[-latex,very thick,bad] (0,2.0) -- (0,1.6); \draw[-latex,very thick,bad] (2.5,1.0) -- (2.5,1.4); \node[bad,font=\scriptsize] at (1.25,0.75) {$H$};")
     if rojo == 'mu': g.append(r"\draw[-latex,very thick,bad] (2.5,1.5) -- (3.2,1.5) node[right,font=\scriptsize] {$F/n$};")
+    if rojo == 'datos':
+        g.append(r"\draw[|<->|,thin] (0,-0.45) -- (2.5,-0.45) node[midway,below,font=\scriptsize] {$b=2500$};")
+        g.append(r"\draw[|<->|,thin] (-0.55,0) -- (-0.55,1.5) node[midway,left,font=\scriptsize] {$t=1500$};")
+        for n_, x, y, an in (('M508 (A)', 0, 1.5, 'south east'), ('M511 (D)', 2.5, 1.5, 'south west'), ('M509 (B)', 0, 0, 'north east'), ('M510 (C)', 2.5, 0, 'north west')):
+            g.append(rf"\node[font=\tiny,anchor={an}] at ({x},{y}) {{{n_}}};")
+        g.append(r"\draw[-latex] (2.9,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$x$ (traslación)};")
     return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
 
 chk = [('Adherencia de las ruedas motrices en la traslación', U_T, lcn(AT[REC])),
@@ -232,7 +238,7 @@ RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V
 
 tx.append(r"""
 \section{Datos de entrada}
-\begin{center}""" + picto(None, 1.6) + r"""\end{center}
+\begin{center}""" + picto('datos', 1.6) + r"""\end{center}
 {\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; decisión interna D-TR22). Rellenas: ruedas motrices, las 4, dos por testera (decisión interna D-TR20).}
 
 \medskip\noindent
@@ -419,7 +425,7 @@ tx.append(paso('Par del freno en el eje del motor', al(r"M_{fm}=\frac{M_f}{i}", 
                'Cálculo; Fabricante ($i$ de la caja F1T3); decisión interna D-TR21', 'Par mínimo del freno de cada motorreductor, que se cierra con el carro detenido para excavar. Sin rendimiento de la reducción (lado seguro). Lo verifica el Proveedor con su catálogo.'))
 tx.append(r"\subsection*{Frenado en marcha: rampa del variador}")
 tx.append(paso('Aceleración que trae el modelo', al(r"a=\frac{|\Sigma V_X^{(14)}-\Sigma V_X^{(15)}|/2}{\Sigma P/g}", r"a=\boxed{" + fm(A_RISA, 3) + r"\,\mathrm{m/s^2}}"),
-               'Modelo estructural (BLC 15, inercia del carro $\pm$)', 'Las combinaciones I-2 tienen la inercia del carro con los dos signos: la mitad de la diferencia entre LC 14 y 15 es la fuerza de inercia. Se toma la menor de las 14 corridas (lado seguro).')
+               'Modelo estructural (BLC 15, inercia del carro $\\pm$)', 'Las combinaciones I-2 tienen la inercia del carro con los dos signos: la mitad de la diferencia entre LC 14 y 15 es la fuerza de inercia. Se toma la menor de las 14 corridas (lado seguro).')
           + paso('Rampa de arranque y de frenado', al(r"a_{var}\le a", r"a_{var}\le" + fm(A_RISA, 2) + r"\,\mathrm{m/s^2},\quad t_r\ge\frac{v}{a}=" + fm(V / A_RISA, 1) + r"\,\mathrm{s},\quad d=\frac{v^2}{2a}=" + fm(V**2 / 2 / A_RISA, 2) + r"\,\mathrm{m}"),
                  'Decisión interna D-TR22', 'Con esa rampa, el arranque y el frenado en marcha quedan dentro de la traslación ya verificada (adherencia y potencia). El freno se cierra con el carro detenido; en una parada de emergencia con el carro en marcha las ruedas pueden patinar.'))
 tx.append(chequeo('Potencia de cada motor', lcn(GT), f"{fm(P_MOT, 3)}\\,kW", f"{fm(P_SEL, 2)}\\,kW", P_MOT / P_SEL))
