@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Caminos de carga en uniones</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Plantilla única Laurus/Fede — estilo "Unión central del puente": ficha técnica de taller,
+   amarillo de memoria como acento, naranja = piezas de la unión, IBM Plex. */
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --hl:#d9a400; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --bolt:#2b5fa8; --weld:#c48a00;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; --bolt:#6f9be0; --weld:#e3b13c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --hl:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; --bolt:#6f9be0; --weld:#e3b13c; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px;flex:none}
+h3{font-size:17px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:76ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+td.n{text-align:right;white-space:nowrap}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.warnbar{background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px solid var(--warn);border-radius:6px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}
+.warnbar b{color:var(--warn)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell.alt{border-left-color:var(--accent)}.dcell.pend{border-left-color:var(--warn)}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:32px}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:96px}
+#info h4{margin:0 0 4px;font-family:var(--font-display);font-size:15px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95;transform:translate(-50%,-50%)}
+.lb.f{border-color:var(--bad);color:var(--bad)}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul,.box ol{margin:0;padding-left:18px}
+.small{font-size:13px;color:var(--muted)}
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eqb .lbl .ref{text-transform:none;letter-spacing:0;font-weight:500}
+.eqb mjx-container{margin:.35em 0!important}
+.eqb p{font-size:14px;margin:4px 0}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+.dcl{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.dcl svg{width:100%;height:auto;display:block}
+.dcl svg text{font-family:var(--font-body);font-size:12px;fill:var(--ink)}
+.dcl svg .m{fill:var(--muted);font-size:11px}
+.dcl svg .fr{fill:var(--bad);font-weight:600}
+.dcl svg .st{stroke:var(--ink);stroke-width:1.4;fill:none}
+.dcl svg .pc{fill:color-mix(in srgb,var(--piece) 22%,var(--panel));stroke:var(--piece);stroke-width:1.4}
+.dcl svg .ex{fill:color-mix(in srgb,var(--muted) 18%,var(--panel));stroke:var(--muted);stroke-width:1.2}
+.dcl svg .wd{fill:var(--weld);stroke:none}
+.dcl svg .bt{fill:var(--bolt)}
+.dcl svg .ar{stroke:var(--bad);stroke-width:2;fill:none;marker-end:url(#ah)}
+.dcl svg .ar2{stroke:var(--bolt);stroke-width:2;fill:none;marker-end:url(#ahb)}
+.dcl svg .dim{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;fill:none}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;counter-reset:c}
+.chain div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--piece);border-radius:6px;padding:8px 10px;font-size:13.5px;counter-increment:c}
+.chain div::before{content:counter(c);font-family:var(--font-display);font-weight:700;color:var(--piece);margin-right:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel,var(--paper)));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display,var(--f-disp));letter-spacing:.04em}
+mjx-container{color:inherit}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</head>
+<body><style>.pnav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;background:var(--panel,#fff);border-bottom:2px solid var(--accent,#0a6836);font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif}.pnav b{margin-right:10px;align-self:center;color:var(--accent,#0a6836)}.pnav a{padding:4px 10px;border:1px solid var(--line,#d8dcd9);border-radius:4px;color:var(--ink,#1d2329);text-decoration:none;font-size:14px}.pnav a.on{background:var(--accent,#0a6836);color:#fff;border-color:var(--accent,#0a6836)}</style><nav class="pnav" aria-label="Temas del puente"><b>Puente recuperador</b><a href="index.html">Resumen</a><a href="cinta-puente.html">Unión cinta–puente</a><a href="union-central.html">Unión central</a><a href="bridas.html">Bridas a la testera</a><a href="metodo.html" class="on">Método: caminos de carga</a></nav>
+<div class="wrap">
+<header><button aria-label="Cambiar tema claro u oscuro" id="tema" type="button">Tema oscuro</button><h1>Método: caminos de carga en uniones</h1><div class="sub">Cómo seguir la fuerza del perfil al nudo, pieza por pieza (cortes, DCL y DCE). Apunte de método: las verificaciones con cifras están en las memorias de cada unión.</div><p class="averif" role="note">Página del artefacto único del Puente. Contiene solo lo vigente al 14 dic 2026; las cifras de verificación están en las memorias de cada tema (ver Resumen). Lo superado quedó en el historial del repo.</p></header>
+
+
+<h2>1. El método en cinco cortes</h2>
+<p>Una unión es una cadena. La fuerza entra por el perfil y sale por el nudo. En el medio pasa por <b>conectores</b> (soldaduras, bulones) y por <b>piezas de paso</b> (cartelas, placas). La verificación no es una sola cuenta: es una cuenta por eslabón, siempre con la misma fuerza que viaja.</p>
+<div class="chain">
+<div><b>Perfil.</b> Sale de RISA: N, V, M en el extremo. Se verifica la sección donde la fuerza empieza a salir (sección neta, retraso de cortante).</div>
+<div><b>Conector 1.</b> La soldadura o los bulones que sacan la fuerza del perfil. Se reparte la fuerza entre cordones o bulones.</div>
+<div><b>Pieza de paso.</b> Cartela o placa. Recibe la fuerza del conector 1 y la lleva al conector 2. Se verifica su sección (Whitmore, bloque de corte, pandeo, flexión).</div>
+<div><b>Conector 2.</b> La soldadura de la cartela o placa al cordón. Aquí aparece casi siempre la excentricidad: V, P y M.</div>
+<div><b>Nudo.</b> La pared del cordón recibe la fuerza local (plastificación de la cara, punzonado). El cordón entero cierra el equilibrio con los demás miembros.</div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="box"><h3 style="margin-top:0">DCL: diagrama de cuerpo libre</h3><p>Se aísla <b>una</b> pieza y se dibujan todas las fuerzas que le hacen las demás. En cada corte la fuerza sobre una pieza es igual y contraria a la fuerza sobre la otra (acción y reacción). Si la suma de fuerzas y momentos de la pieza no da cero, falta una fuerza: casi siempre un momento por excentricidad.</p></div>
+<div class="box"><h3 style="margin-top:0">DCE: diagrama de esfuerzos</h3><p>Dentro de la pieza aislada se recorre la fuerza y se ve cómo cambia N, V, M (o la tensión) sección a sección. El DCE muestra <b>dónde</b> es máxima la solicitación, que es donde se hace la verificación y donde se elige el detalle de fatiga.</p></div>
+</div>
+<h2>2. Visor 3D: recorrer la fuerza paso a paso</h2>
+<div class="viewer">
+<div class="row"><span class="lbl">Unión</span><button class="on" data-ex="E1">E1 · Tubo ranurado en cartela</button><button data-ex="E2">E2 · Brida abulonada</button><button data-ex="E3">E3 · Tubo soldado directo</button></div>
+<div class="row"><span class="lbl">Paso del camino</span><span class="row" id="steps"></span></div>
+<div class="row"><span class="lbl">Vista</span><button id="bExp">Separar piezas (DCL)</button><button data-view="iso">Isométrica</button><button data-view="front">Frente (plano del reticulado)</button><button data-view="top">Planta</button></div>
+<div id="v"></div>
+<div id="info"></div>
+<div class="legend"><span><i class="sw" style="background:#9aa3ab"></i>Cordón (existente)</span><span><i class="sw" style="background:#7d8f9e"></i>Diagonal</span><span><i class="sw" style="background:var(--piece)"></i>Pieza de la unión</span><span><i class="sw" style="background:var(--weld)"></i>Soldadura</span><span><i class="sw" style="background:var(--bolt)"></i>Bulonería</span><span><i class="sw" style="background:var(--bad)"></i>Fuerzas</span></div>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const R = {"E1": {"s_bruto": 36.6, "An": 1764.7, "xbar": 27.6, "U": 0.724, "Ae": 1277.3, "s_neta": 53.6, "u_neta": 0.33, "a": 3.54, "tau_w": 48.4, "wcp_w": 68.4, "u_w": 0.43, "tau_p": 26.9, "u_p": 0.29, "bw": 195.5, "s_wh": 55.1, "u_wh": 0.34, "Agv": 1270.0, "Ant": 508.0, "Rbs": 199.4, "u_bs": 0.34, "Lc": 60.0, "klr": 21.3, "pand": "no", "V": 48.4, "P": 48.4, "e": 60.0, "M": 2.9, "s_perp_N": 26.3, "s_perp_M": 36.4, "s_perp": 62.7, "tau_par": 26.3, "sbar": 88.8, "wcp_g": 96.3, "u_g": 0.6, "wcp_g0": 52.6, "u_g0": 0.33, "beta_p": 0.053, "Rcara": 56.0, "u_cara": 0.86, "dNc": 48.4, "Vc": 48.4, "Mc": 2.9, "fat": [{"det": "Cartela en el extremo del tubo", "item": "441 (K4)", "s": 40.3, "D": 44.8, "u": 0.9}, {"det": "Ídem con chaflán y filete de calidad especial", "item": "341/342 (K3)", "s": 40.3, "D": 76.4, "u": 0.53}, {"det": "Tubo en el fondo de la ranura", "item": "445 (K4)", "s": 39.1, "D": 44.8, "u": 0.87}, {"det": "Cordones longitudinales (corte)", "item": "tabla 24", "s": 35.4, "D": 96.6, "u": 0.37}, {"det": "Cordón en el extremo de la cartela", "item": "442 (K4)", "s": 52.0, "D": 44.8, "u": 1.16}, {"det": "Ídem, extremo achaflanado, calidad especial", "item": "342 (K3)", "s": 52.0, "D": 76.4, "u": 0.68}]}, "E2": {"a": 4.24, "Aw": 1358.0, "Iw": 1448155.0, "s_N": 50.4, "s_M": 22.1, "s_max": 72.5, "tau": 7.4, "sbar": 102.6, "wcp": 103.2, "u_w": 0.64, "Ti": 19.96, "Vi": 1.25, "Sy2": 19600.0, "F": 154.3, "lk": 32.0, "phi": 0.396, "Na": 44.5, "u_N": 0.45, "Ta0": 33.1, "Ta": 23.5, "u_T": 0.05, "bprime": 24.0, "wtrib": 100.0, "Mp": 0.479, "sp": 112.3, "u_p": 0.7, "fat": [{"det": "Tubo en el pie del filete a la placa", "item": "433 (K4)", "s": 40.5, "D": 44.8, "u": 0.9}, {"det": "Bulones HSFG pretensados", "item": "—", "s": "—", "D": "—", "u": "no se verifica"}], "s_tubo_fat": 40.5}, "E3": {"a": 4.24, "beta": 0.667, "eta": 0.943, "gam": 9.45, "Be": 42.3, "le": 310.9, "Lfull": 386.3, "s_full": 41.7, "s_le": 51.8, "sbar": 73.4, "wcp": 73.4, "u_w": 0.46, "Pn": 114.8, "u_cara": 0.6, "Bep": 42.3, "Ppun": 259.7, "u_pun": 0.26, "Pb": 222.8, "u_b": 0.31, "fat": [{"det": "Diagonal en el pie del filete (tensión nominal)", "item": "433 (K4)", "s": 26.7, "D": 44.8, "u": 0.6}, {"det": "Garganta, longitud efectiva", "item": "433 (K4)", "s": 37.9, "D": 44.8, "u": 0.85}, {"det": "Cordón junto a la diagonal", "item": "447 (K4)", "s": 52.0, "D": 44.8, "u": 1.16}]}};
+const box = document.getElementById('v'), info = document.getElementById('info');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let renderer, scene, camera, controls, root, labels = [], exploded = false, cur = 'E1', step = 0;
+const S = 0.01;
+const f = x => String(x).replace('.', ',');                        // mm -> unidades de escena
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const c45 = Math.SQRT1_2;
+const d = V3(-c45, c45, 0), nrm = V3(c45, c45, 0), ez = V3(0, 0, 1), ex = V3(1, 0, 0), ey = V3(0, 1, 0);
+const F0 = V3(-60, 60, 0);             // cruce de la línea de acción con la cara del cordón
+const P = (s, n, z) => F0.clone().addScaledVector(d, s).addScaledVector(nrm, n).addScaledVector(ez, z);
+
+function mat(col, op) { return new THREE.MeshStandardMaterial({color: col, roughness: .65, metalness: .1, transparent: op < 1, opacity: op}); }
+// placa = polígono 2D (en ejes u,v) extruido t a lo largo de w = u x v, centrada en el espesor
+function plate(pts, o, u, v, t, col, op = 1) {
+  const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+  const g = new THREE.ExtrudeGeometry(sh, {depth: t, bevelEnabled: false});
+  g.translate(0, 0, -t / 2);
+  const w = u.clone().cross(v).normalize();
+  const m = new THREE.Matrix4().makeBasis(u, v, w); m.setPosition(o);
+  g.applyMatrix4(m); g.scale(S, S, S);
+  const me = new THREE.Mesh(g, mat(col, op));
+  me.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color: 0x333a40, transparent: true, opacity: .35})));
+  return me;
+}
+// barra de sección cuadrada entre dos puntos (soldaduras, ejes)
+function bar(a, b, s, col) {
+  const len = a.distanceTo(b), g = new THREE.BoxGeometry(s * S, len * S, s * S);
+  const m = new THREE.Mesh(g, mat(col, 1));
+  m.position.copy(a.clone().add(b).multiplyScalar(.5 * S));
+  m.quaternion.setFromUnitVectors(ey, b.clone().sub(a).normalize());
+  return m;
+}
+function cyl(a, b, r, col) {
+  const len = a.distanceTo(b), g = new THREE.CylinderGeometry(r * S, r * S, len * S, 20);
+  const m = new THREE.Mesh(g, mat(col, 1));
+  m.position.copy(a.clone().add(b).multiplyScalar(.5 * S));
+  m.quaternion.setFromUnitVectors(ey, b.clone().sub(a).normalize());
+  return m;
+}
+// tubo cuadrado a lo largo de d, paredes como placas; sMin(n) da el inicio de cada pared
+function tube(s0, s1, Bh, t, col, opt = {}) {
+  const g = new THREE.Group(), h = Bh / 2, miter = opt.miter, slot = opt.slot || 0, hs = opt.hs || 0;
+  // paredes normales a n (n = +h y -h): polígono en (s, z)
+  for (const sg of [1, -1]) {
+    const nOff = sg * (h - t / 2), a0 = miter ? -sg * h : s0;
+    if (slot) {
+      for (const zs of [1, -1]) {
+        const za = zs * hs / 2, zb = zs * h;
+        g.add(plate([[a0, za], [s0 + slot, za], [s0 + slot, zb], [a0, zb]], P(0, nOff, 0), d, ez, t, col));
+      }
+      g.add(plate([[s0 + slot, -h], [s1, -h], [s1, h], [s0 + slot, h]], P(0, nOff, 0), d, ez, t, col));
+    } else g.add(plate([[a0, -h], [s1, -h], [s1, h], [a0, h]], P(0, nOff, 0), d, ez, t, col));
+  }
+  // paredes normales a z: polígono en (s, n)
+  for (const sg of [1, -1]) {
+    const pts = miter ? [[h, -h], [s1, -h], [s1, h], [-h, h]] : [[s0, -h], [s1, -h], [s1, h], [s0, h]];
+    g.add(plate(pts, P(0, 0, sg * (h - t / 2)), d, nrm, t, col));
+  }
+  return g;
+}
+function chord(col) {
+  const g = new THREE.Group(), L = 420, h = 60, t = 6.35;
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, h - t / 2, 0), ex, ez.clone().negate(), t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, -h + t / 2, 0), ex, ez.clone().negate(), t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, 0, h - t / 2), ex, ey, t, col));
+  g.add(plate([[-L, -h], [L, -h], [L, h], [-L, h]], V3(0, 0, -h + t / 2), ex, ey, t, col));
+  return g;
+}
+// flecha de fuerza: origen (mm), dirección, largo (mm)
+function arrow(o, dir, len, txt, col) {
+  const c = new THREE.Color(col || css('--bad'));
+  const a = new THREE.ArrowHelper(dir.clone().normalize(), o.clone().multiplyScalar(S), len * S, c, 22 * S, 12 * S);
+  a.line.material.linewidth = 2;
+  a.userData.lbl = txt; a.userData.o = o.clone().multiplyScalar(S); a.userData.tip = o.clone().addScaledVector(dir.clone().normalize(), len);
+  return a;
+}
+
+const COL = {chord: 0x9aa3ab, diag: 0x7d8f9e};
+// cada ejemplo: piezas (grupo, nombre, vector de separación) y pasos (piezas resaltadas, flechas, texto)
+const EX = {
+ E1() {
+  const pc = css('--piece'), wd = css('--weld');
+  const ch = chord(COL.chord), tb = tube(100, 520, 80, 6.35, COL.diag, {slot: 110, hs: 8.35});
+  const gus = plate([[-130, 60], [130, 60], [-159, 244], [-244, 159]].map(p => [p[0], p[1]]), V3(0, 0, 0), ex, ey, 6.35, pc);
+  const gW = new THREE.Group();
+  for (const zs of [1, -1]) gW.add(bar(V3(-130, 62, zs * 5.7), V3(130, 62, zs * 5.7), 5, wd));
+  const tW = new THREE.Group();
+  for (const ns of [1, -1]) for (const zs of [1, -1]) tW.add(bar(P(100, ns * 41, zs * 5.8), P(200, ns * 41, zs * 5.8), 5, wd));
+  const parts = [[ch, 'cordón', V3(0, -160, 0)], [gW, 'sold. cartela', V3(0, -60, 0)], [gus, 'cartela', V3(0, 0, 0)], [tW, 'cordones', d.clone().multiplyScalar(120)], [tb, 'diagonal', d.clone().multiplyScalar(240)]];
+  const N = 68.4, a = (o, v, l, t) => arrow(o, v, l, t);
+  const nD = d.clone(), nDm = d.clone().negate();
+  const tip = P(520, 0, 0);
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N = 68,4 kN')], h: `<h4>La fuerza que entra</h4>\\(N = 68{,}4\\ \\mathrm{kN}\\) de tracción en el extremo de la diagonal (de RISA). Hay que seguirla hasta que salga por el cordón. Los pasos muestran cada pieza con las fuerzas que recibe.`},
+   {t: '1 Diagonal', on: ['diagonal'], ar: () => [a(tip, nD, 140, 'N'), ...[1, -1].map(s => a(P(150, s * 48, 0), nDm, 90, 'N/2'))], h: `<h4>① Diagonal: sale por dos paredes</h4>Cortada en los cordones, la diagonal recibe N en un extremo y la reacción de los 4 cordones (\\(N / 4\\) cada uno) en el otro. La fuerza de las paredes laterales tiene que llegar por corte a las paredes ranuradas: retraso de cortante. U = ${f(R.E1.U)}, \\(\\sigma\\) = ${f(R.E1.s_neta)} MPa, uso ${Math.round(R.E1.u_neta*100)} %.`},
+   {t: '2 Cordones', on: ['cordones'], ar: () => [1, -1].flatMap(s => [a(P(110, s * 41, 0), nD, 70, ''), a(P(190, s * 52, 0), nDm, 70, '')]).concat([]), h: `<h4>② Cordones longitudinales</h4>Cada filete recibe \\(N / 4\\) del tubo de un lado y la misma fuerza contraria de la cartela del otro: corte paralelo a su eje, \\(\\tau_\\parallel = N/(4aL)\\) = ${f(R.E1.tau_w)} MPa. \\(\\sigma_{wcp} = \\sqrt{2}\\,\\tau\\) = ${f(R.E1.wcp_w)} MPa, uso ${Math.round(R.E1.u_w*100)} %.`},
+   {t: '3 Cartela', on: ['cartela'], ar: () => [a(P(150, 0, 0), nD, 130, 'N'), a(V3(0, 40, 0), V3(1, 0, 0), 110, 'V = ' + f(R.E1.V) + ' kN'), a(V3(0, 200, 0), V3(0, -1, 0), 120, 'P = ' + f(R.E1.P) + ' kN')], h: `<h4>③ Cartela</h4>Recibe N de los cordones (a 45°). En su base la equilibran V = ${f(R.E1.V)} kN (a lo largo del cordón), P = ${f(R.E1.P)} kN (normal) y \\(M = P \\cdot e\\) = ${f(R.E1.M)} kN·m, porque la línea de acción corta la cara a e = ${f(R.E1.e)} mm del centro de la soldadura. Whitmore: bw = ${f(R.E1.bw)} mm, \\(\\sigma\\) = ${f(R.E1.s_wh)} MPa.`},
+   {t: '4 Sold. cartela', on: ['sold. cartela'], ar: () => [-120, -60, 0, 60, 120].map(x => { const s = R.E1.s_perp_N + R.E1.s_perp_M * x / 130; return a(V3(x, 70 + s * 1.4, 0), V3(0, -1, 0), Math.max(8, s * 1.4), x === -120 ? f(R.E1.s_perp) + ' MPa' : ''); }), h: `<h4>④ Soldadura cartela–cordón</h4>P reparte uniforme (${f(R.E1.s_perp_N)} MPa) y M agrega una variación lineal (±${f(R.E1.s_perp_M)} MPa): el máximo, ${f(R.E1.s_perp)} MPa, queda en el extremo del lado de la diagonal. Con \\(\\tau_\\parallel\\) = ${f(R.E1.tau_par)} MPa: \\(\\sigma_{wcp}\\) = ${f(R.E1.wcp_g)} MPa, uso ${Math.round(R.E1.u_g*100)} %.`},
+   {t: '5 Nudo', on: ['cordón'], ar: () => [a(V3(0, 180, 0), V3(0, -1, 0), 110, 'P'), a(V3(-80, 70, 70), V3(1, 0, 0), 100, 'V'), a(V3(420, 0, 0), V3(1, 0, 0), 120, 'N der = N izq + V')], h: `<h4>⑤ Cara del cordón y nudo</h4>P flexiona la pared superior (líneas de rotura): Rn = ${f(R.E1.Rcara)} kN, uso ${Math.round(R.E1.u_cara*100)} %. Es el eslabón más débil. V cambia el axil del cordón en ${f(R.E1.dNc)} kN de un lado al otro del nudo.`},
+  ];
+  return {parts, steps};
+ },
+ E2() {
+  const pc = css('--piece'), wd = css('--weld'), bc = css('--bolt');
+  const ch = chord(COL.chord), stub = tube(0, 170, 80, 6.35, COL.diag, {miter: true}), tb = tube(202, 560, 80, 6.35, COL.diag);
+  const sq = [[-100, -100], [100, -100], [100, 100], [-100, 100]];
+  const p1 = plate(sq, P(178, 0, 0), nrm, ez, 16, pc), p2 = plate(sq, P(194, 0, 0), nrm, ez, 16, pc);
+  const bolts = new THREE.Group();
+  for (const i of [1, -1]) for (const j of [1, -1]) { bolts.add(cyl(P(160, i * 70, j * 70), P(214, i * 70, j * 70), 10, bc)); bolts.add(cyl(P(160, i * 70, j * 70), P(169, i * 70, j * 70), 16, bc)); bolts.add(cyl(P(203, i * 70, j * 70), P(214, i * 70, j * 70), 16, bc)); }
+  const w = new THREE.Group();
+  for (const [n1, z1, n2, z2] of [[43, -43, 43, 43], [-43, -43, -43, 43], [-43, 43, 43, 43], [-43, -43, 43, -43]]) w.add(bar(P(205, n1, z1), P(205, n2, z2), 6, wd));
+  const parts = [[ch, 'cordón', V3(0, -120, 0)], [stub, 'tramo', V3(0, -40, 0)], [p1, 'contrabrida', d.clone().multiplyScalar(20)], [bolts, 'bulones', d.clone().multiplyScalar(110).add(V3(0, 0, 0))], [p2, 'brida', d.clone().multiplyScalar(200)], [w, 'soldadura', d.clone().multiplyScalar(240)], [tb, 'diagonal', d.clone().multiplyScalar(300)]];
+  const a = (o, v, l, t, c) => arrow(o, v, l, t, c);
+  const tip = P(560, 0, 0), nD = d.clone(), nDm = d.clone().negate();
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N + M')], h: `<h4>La fuerza que entra</h4>\\(N = 68{,}4\\ \\mathrm{kN}\\) con \\(M = 0{,}8\\ \\mathrm{kN\\cdot m}\\) y \\(V = 5\\ \\mathrm{kN}\\) en el extremo de la diagonal. Camino: tubo → soldadura → brida → bulones → contrabrida → tramo → cordón.`},
+   {t: '1 Sold. tubo-placa', on: ['soldadura'], ar: () => [-40, 0, 40].map(n => { const s = R.E2.s_N + R.E2.s_M * n / 40; return a(P(205, n, 0), nDm, s * 1.3, n === 40 ? f(R.E2.s_max) + ' MPa' : ''); }), h: `<h4>① Soldadura perimetral</h4>\\(\\sigma_\\perp = N/A_w \\pm M\\,(B/2)/I_w\\) = ${f(R.E2.s_N)} ± ${f(R.E2.s_M)} MPa. Máximo ${f(R.E2.s_max)} MPa del lado traccionado por M. \\(\\sigma_{wcp}\\) = ${f(R.E2.wcp)} MPa, uso ${Math.round(R.E2.u_w*100)} %.`},
+   {t: '2 Brida', on: ['brida'], ar: () => [70, -70].map(n => a(P(250, n, 70), nDm, 60, n > 0 ? 'Ti = ' + f(R.E2.Ti) + ' kN' : '', css('--bolt'))), h: `<h4>② Brida (placa)</h4>La placa recibe la fuerza de la soldadura junto al tubo y la pasa a los bulones, que están ${f(R.E2.bprime)} mm más afuera: flexión de la placa, M = Ti·b′. \\(\\sigma\\) = ${f(R.E2.sp)} MPa sin efecto palanca.`},
+   {t: '3 Bulones', on: ['bulones'], ar: () => [1, -1].flatMap(i => [1, -1].map(j => a(P(214, i * 70, j * 70), nD, 50 + 4 * i, '', css('--bolt')))), h: `<h4>③ Bulones HSFG</h4>Cada bulón recibe \\(T_i = N/4 + M\\,y/\\Sigma y^2\\) = ${f(R.E2.Ti)} kN (el pretensado F = ${f(R.E2.F)} kN evita el despegue). Admisible Na = ${f(R.E2.Na)} kN. El corte \\(V / 4\\) = ${f(R.E2.Vi)} kN pasa por rozamiento: Ta = ${f(R.E2.Ta)} kN.`},
+   {t: '4 Contrabrida y nudo', on: ['contrabrida', 'tramo', 'cordón'], ar: () => [a(V3(-40, 220, 0), V3(0, -1, 0), 120, 'P'), a(V3(-80, 70, 70), V3(1, 0, 0), 100, 'V')], h: `<h4>④ Contrabrida, tramo y nudo</h4>Del otro lado de los bulones el camino se repite al revés: contrabrida → soldadura → tramo de tubo → cordón. El tramo soldado al cordón se verifica como E3.`},
+  ];
+  return {parts, steps};
+ },
+ E3() {
+  const wd = css('--weld'), pc = css('--piece');
+  const ch = chord(COL.chord), tb = tube(0, 520, 80, 6.35, COL.diag, {miter: true});
+  const w = new THREE.Group(), h = 40;
+  const c = [P(h, -h, -h), P(h, -h, h), P(-h, h, h), P(-h, h, -h)].map(p => { p.y = 62; return p; });
+  for (let i = 0; i < 4; i++) w.add(bar(c[i], c[(i + 1) % 4], 6, wd));
+  // líneas de rotura sobre la cara del cordón
+  const yl = new THREE.Group(), q = [V3(-100, 61, -60), V3(-100, 61, 60), V3(-20, 61, 60), V3(-20, 61, -60)];
+  const fp = [V3(-116.6, 61.5, -40), V3(-116.6, 61.5, 40), V3(-3.4, 61.5, 40), V3(-3.4, 61.5, -40)];
+  const lm = new THREE.LineBasicMaterial({color: css('--piece')});
+  const segs = [];
+  for (let i = 0; i < 4; i++) segs.push(fp[i], fp[(i + 1) % 4]);
+  segs.push(fp[0], V3(-200, 61.5, -60), fp[1], V3(-200, 61.5, 60), fp[2], V3(80, 61.5, 60), fp[3], V3(80, 61.5, -60), V3(-200, 61.5, -60), V3(80, 61.5, -60), V3(-200, 61.5, 60), V3(80, 61.5, 60));
+  yl.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs.map(v => v.clone().multiplyScalar(S))), lm));
+  const parts = [[ch, 'cordón', V3(0, -120, 0)], [yl, 'líneas de rotura', V3(0, -120, 0)], [w, 'soldadura', V3(0, 0, 0)], [tb, 'diagonal', d.clone().multiplyScalar(150)]];
+  const a = (o, v, l, t) => arrow(o, v, l, t);
+  const tip = P(520, 0, 0), nD = d.clone();
+  const steps = [
+   {t: 'Vista general', on: [], ar: () => [a(tip, nD, 140, 'N = 68,4 kN')], h: `<h4>La fuerza que entra</h4>Sin pieza de paso: diagonal → soldadura perimetral → pared del cordón → cordón.`},
+   {t: '1 Soldadura', on: ['soldadura'], ar: () => [[-40, -40], [-40, 40], [0, -40], [0, 40]].map(([x, z]) => a(V3(x - 60, 75 + 40, z), V3(0, -1, 0), 40, '')), h: `<h4>① Soldadura con longitud efectiva</h4>La pared del cordón es blanda en el centro: los lados transversales sólo trabajan en Be = ${f(R.E3.Be)} mm junto a las esquinas. le = ${f(R.E3.le)} mm de ${f(R.E3.Lfull)}. \\(\\sigma_\\perp\\) = ${f(R.E3.s_le)} MPa, \\(\\sigma_{wcp}\\) = ${f(R.E3.wcp)} MPa, uso ${Math.round(R.E3.u_w*100)} %.`},
+   {t: '2 Cara del cordón', on: ['cordón', 'líneas de rotura'], ar: () => [a(V3(-60, 230, 0), V3(0, -1, 0), 150, 'N sinθ')], h: `<h4>② Pared del cordón</h4>La componente normal hunde la cara superior y forma un mecanismo de líneas de rotura (naranja). Pn = ${f(R.E3.Pn)} kN, uso ${Math.round(R.E3.u_cara*100)} %: manda. Punzonado ${f(R.E3.Ppun)} kN, ancho efectivo de la diagonal ${f(R.E3.Pb)} kN.`},
+   {t: '3 Nudo', on: ['cordón'], ar: () => [a(V3(420, 0, 0), V3(1, 0, 0), 120, 'N der = N izq + V'), a(V3(-140, 70, 70), V3(1, 0, 0), 100, 'V = N cosθ')], h: `<h4>③ Nudo</h4>Igual que en E1: la componente a lo largo del cordón cambia su axil. RISA ya lo tiene si el nudo está en el punto de trabajo.`},
+  ];
+  return {parts, steps};
+ },
+};
+
+let model;
+function build() {
+  if (root) scene.remove(root);
+  root = new THREE.Group(); scene.add(root);
+  model = EX[cur]();
+  for (const [g, name, off] of model.parts) { g.userData = {name, off}; root.add(g); }
+  document.getElementById('steps').innerHTML = model.steps.map((s, i) => `<button data-st="${i}"${i === step ? ' class="on"' : ''}>${s.t}</button>`).join('');
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { step = +b.dataset.st; apply(); });
+  apply();
+}
+let arrows;
+function apply() {
+  document.querySelectorAll('[data-st]').forEach(b => b.classList.toggle('on', +b.dataset.st === step));
+  const st = model.steps[step];
+  for (const g of root.children) {
+    if (!g.userData.name) continue;
+    const on = !st.on.length || st.on.includes(g.userData.name);
+    g.traverse(o => { if (o.material && o.isMesh) { o.material.transparent = true; o.material.opacity = on ? 1 : .18; o.material.depthWrite = on; } });
+    g.position.copy(exploded ? g.userData.off.clone().multiplyScalar(S) : V3(0, 0, 0));
+  }
+  if (arrows) root.remove(arrows);
+  arrows = new THREE.Group(); root.add(arrows);
+  const focus = st.on.length ? model.parts.find(p => p[1] === st.on[0]) : null;
+  for (const a of st.ar()) { if (exploded && focus) a.position.add(focus[2].clone().multiplyScalar(S)); arrows.add(a); }
+  info.innerHTML = st.h;
+  labels.forEach(l => l.remove()); labels = [];
+  for (const a of arrows.children) if (a.userData.lbl) { const e = document.createElement('div'); e.className = 'lb f'; e.textContent = a.userData.lbl; e._p = a.userData.tip.clone().multiplyScalar(S).add(a.position).sub(a.userData.o); box.appendChild(e); labels.push(e); }
+}
+function view(k) {
+  const t = {iso: [3.2, 3.0, 5.2], front: [0, 1.2, 7.5], top: [0, 8, 0.01]}[k];
+  camera.position.set(...t); controls.target.set(-0.6, 1.0, 0); controls.update();
+}
+function init() {
+  renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  box.appendChild(renderer.domElement);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, .85));
+  const dl = new THREE.DirectionalLight(0xffffff, .6); dl.position.set(4, 8, 6); scene.add(dl);
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  const rs = () => { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(rs); ro.observe(box); rs();
+  view('iso'); build();
+  const v = new THREE.Vector3();
+  (function loop() {
+    requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera);
+    const w = box.clientWidth, h = box.clientHeight;
+    for (const e of labels) { v.copy(e._p).project(camera); e.style.left = ((v.x + 1) / 2 * w) + 'px'; e.style.top = ((1 - v.y) / 2 * h) + 'px'; e.style.display = v.z < 1 ? '' : 'none'; }
+  })();
+}
+document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { cur = b.dataset.ex; step = 0; document.querySelectorAll('[data-ex]').forEach(x => x.classList.toggle('on', x === b)); build(); });
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => view(b.dataset.view));
+document.getElementById('bExp').onclick = e => { exploded = !exploded; e.target.classList.toggle('on', exploded); apply(); };
+if (window.THREE && THREE.OrbitControls) init(); else box.textContent = 'No se pudo cargar three.js.';
+}
+</script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+<script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
+ ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
+</body>
+</html>

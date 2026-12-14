@@ -45,25 +45,25 @@
    "grupo": "Soldaduras",
    "titulo": "Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo",
    "ref": "ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5",
-   "eq": "I_w = 5.61e6 mm⁴; A_w = 1241 mm²; σ_wcp = 45.0 MPa ≤ 168.9",
-   "U": 0.266,
-   "Uc": 0.256,
-   "nota": "RISA V19_Roz (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6. S3, S6, S8 y S8b se verifican en el fijo, que gobierna (deslizante: S3 ≈ 0,12, F_c ≈ 6 kN).",
+   "eq": "I_w = 6.38e6 mm⁴; A_w = 1273 mm²; σ_wcp = 55.0 MPa ≤ 168.9",
+   "U": 0.326,
+   "Uc": 0.239,
+   "nota": "RISA V19_Roz (M306, LC 30, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 1). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 6 doble de 55 sobre el TS; frentes filete 6. S3, S6, S8 y S8b se verifican en el fijo, que gobierna (deslizante: S3 ≈ 0,12, F_c ≈ 6 kN).",
    "tipo": "estática",
-   "caso": "I",
-   "lc": 11,
-   "nu": 1.5,
+   "caso": "II",
+   "lc": 30,
+   "nu": 1.33,
    "nu_cota": false,
-   "FS": 5.64,
+   "FS": 4.08,
    "opc": null,
    "pasos": [
     {
      "t": "Propiedades del grupo de filetes",
-     "e": "Área e inercia de las gargantas: frentes de filete 6 (largo plano $l_f$) y cartelas con filete 5 doble de 55, entre 50 y 105 del eje.",
+     "e": "Área e inercia de las gargantas: frentes de filete 6 con su largo efectivo $B_e$ = 40 (AISC 360-22 t.K5.1: con $\\beta$ = 1, $B_e \\le B_b/2$; menor que la parte plana de 54,6) y cartelas con filete 6 doble de 55, entre 50 y 105 del eje.",
      "q": [
-      "a_5 &= 0{,}707\\,w_5 = 0{,}707\\cdot 5 = 3{,}53\\,\\mathrm{mm},\\qquad a_6 = 0{,}707\\cdot 6 = 4{,}24\\,\\mathrm{mm}",
-      "A_w &= 2\\,a_6\\,l_f + 2\\,(2\\,a_5)\\,55 = 2\\cdot4{,}24\\cdot54{,}6 + 4\\cdot3{,}53\\cdot 55 = 1241\\,\\mathrm{mm^2}",
-      "I_w &= 2\\,a_6\\,l_f\\,40^2 + 2\\,(2\\,a_5)\\,\\frac{105^3-50^3}{3} = 5{,}608\\times10^{6}\\,\\mathrm{mm^4}"
+      "a_6 &= 0{,}707\\,w_6 = 0{,}707\\cdot 6 = 4{,}24\\,\\mathrm{mm}",
+      "A_w &= 2\\,a_6\\,B_e + 2\\,(2\\,a_6)\\,55 = 2\\cdot4{,}24\\cdot40{,}0 + 4\\cdot4{,}24\\cdot 55 = 1273\\,\\mathrm{mm^2}",
+      "I_w &= 2\\,a_6\\,B_e\\,40^2 + 2\\,(2\\,a_6)\\,\\frac{105^3-50^3}{3} = 6{,}384\\times10^{6}\\,\\mathrm{mm^4}"
      ],
      "r": "AISC 360-22 J2.4; grupo elástico de líneas"
     },
@@ -71,24 +71,24 @@
      "t": "Tensión en la garganta del extremo de la cartela",
      "e": "Normal por la carga axial y el momento del poste, y corte de la cartela; se suman como vector.",
      "q": [
-      "f_n &= \\frac{|N|}{A_w}+\\frac{|M_y|\\,105}{I_w} = \\frac{15\\,318}{1241}+\\frac{1\\,673\\,000\\cdot105}{5\\,608\\,268} = 43{,}7\\,\\mathrm{MPa}",
-      "f_v &= \\frac{|V_z|}{4\\,a_5\\,55} = \\frac{5867}{4\\cdot3{,}53\\cdot55} = 7{,}5\\,\\mathrm{MPa}",
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{44{,}3\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|N|}{A_w}+\\frac{|M_y|\\,40}{I_w} = \\frac{13\\,302}{1273}+\\frac{1\\,395\\,000\\cdot40}{6\\,383\\,503} = 19{,}2\\,\\mathrm{MPa}",
+      "f_v &= \\frac{|V_y|}{2\\,a_6\\,B_e} = \\frac{12\\,378}{2\\cdot4{,}24\\cdot40} = 36{,}5\\,\\mathrm{MPa}",
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{41{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
    ],
    "rz": {
-    "N": 15.318,
-    "Vy": -1.881,
-    "Vz": -5.867,
-    "T": 0.146,
-    "My": 1.673,
-    "Mz": -2.209,
+    "N": 13.302,
+    "Vy": -12.378,
+    "Vz": -4.885,
+    "T": 0.442,
+    "My": 1.395,
+    "Mz": -2.65,
     "barra": "M306",
     "est": "1",
-    "lc": 11,
-    "corrida": "IZQUIERDA-CENTRO 35",
+    "lc": 30,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO 35",
     "run": "V19_Roz"
    },
    "que": "Los filetes que unen el poste del fijo a la TS (dos frentes y las dos cartelas G10) toman la carga axial, el momento y el corte de la base del poste."
@@ -98,9 +98,9 @@
    "grupo": "Soldaduras",
    "titulo": "Cubrejuntas 50×150, fijo: filete al TS y chapa",
    "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
-   "eq": "F = |Mz|/80 = 33.2 kN; τ_w = F/(a5·144) = 65.2 ≤ 168.9; σ = F/(50·6,35) = 104.5 ≤ 205",
+   "eq": "F = |Mz|/80 = 33.2 kN; τ_w = F/(a6·144) = 54.3 ≤ 168.9; σ = F/(50·6,35) = 104.5 ≤ 205",
    "U": 0.51,
-   "Uc": 0.377,
+   "Uc": 0.314,
    "nota": "RISA V19_Roz (M306, LC 35, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 1). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.",
    "tipo": "estática",
    "caso": "II",
@@ -120,9 +120,9 @@
     },
     {
      "t": "Tensión en el filete de la cubrejunta",
-     "e": "Filete 5 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.",
+     "e": "Filete 6 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.",
      "q": [
-      "f_w &= \\frac{F}{a_5\\,l_w} = \\frac{33\\,188}{3{,}53\\cdot144} = \\boxed{65{,}2\\,\\mathrm{MPa}}"
+      "f_w &= \\frac{F}{a_6\\,l_w} = \\frac{33\\,188}{4{,}24\\cdot144} = \\boxed{54{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -155,9 +155,9 @@
    "grupo": "Soldaduras",
    "titulo": "Cubrejuntas 50×150, deslizante: filete al TS y chapa",
    "ref": "ISO 5049-1 §6.1, t.10 · §5.3",
-   "eq": "F = |Mz|/80 = 6.4 kN; τ_w = F/(a5·144) = 12.6 ≤ 168.9; σ = F/(50·6,35) = 20.2 ≤ 205",
+   "eq": "F = |Mz|/80 = 6.4 kN; τ_w = F/(a6·144) = 10.5 ≤ 168.9; σ = F/(50·6,35) = 20.2 ≤ 205",
    "U": 0.098,
-   "Uc": 0.073,
+   "Uc": 0.061,
    "nota": "RISA V19_Roz (M292, LC 18, corrida IZQUIERDA-CENTRO 35, est. 1). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.",
    "tipo": "estática",
    "caso": "II",
@@ -177,9 +177,9 @@
     },
     {
      "t": "Tensión en el filete de la cubrejunta",
-     "e": "Filete 5 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.",
+     "e": "Filete 6 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.",
      "q": [
-      "f_w &= \\frac{F}{a_5\\,l_w} = \\frac{6400}{3{,}53\\cdot144} = \\boxed{12{,}6\\,\\mathrm{MPa}}"
+      "f_w &= \\frac{F}{a_6\\,l_w} = \\frac{6400}{4{,}24\\cdot144} = \\boxed{10{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -250,23 +250,23 @@
    "grupo": "TS 80×80×6,35",
    "titulo": "Cara del TS bajo la cartela",
    "ref": "CIRSOC 302-2005 §8.2 (b), ec. 8.2.2",
-   "eq": "k_p = 0.912; R_n = 42.7 kN; F_c = 13.8 kN ≤ φR_n = 40.6",
-   "U": 0.323,
-   "Uc": 0.34,
+   "eq": "k_p = 0.912; R_n = 42.7 kN; F_c = 15.1 kN ≤ φR_n = 40.6",
+   "U": 0.354,
+   "Uc": 0.372,
    "nota": "RISA (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). N = 55 (apoyo de la cartela G10 sobre el TS, sin el despunte). f = 48.6 MPa: compresión máxima de la barra M42 en la misma corrida y LC (bloque 9, ×ν). Uso sin φ; CIRSOC 302 con φ = 0,95 en la otra columna.",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 4.64,
+   "FS": 4.24,
    "opc": null,
    "pasos": [
     {
      "t": "Fuerza de la cartela sobre la TS",
      "e": "Tensión del grupo de filetes en el centro del filete de la cartela (a 77,5 del eje del poste) por su área.",
      "q": [
-      "F_c &= \\Big(\\frac{|N|}{A_w}+\\frac{|M_y|\\,77{,}5}{I_w}\\Big)\\,2\\,a_5\\,55 = \\Big(\\frac{15\\,318}{1241}+\\frac{1\\,673\\,000\\cdot77{,}5}{5\\,608\\,268}\\Big)\\,2\\cdot3{,}53\\cdot55 = \\boxed{13{,}8\\,\\mathrm{kN}}"
+      "F_c &= \\Big(\\frac{|N|}{A_w}+\\frac{|M_y|\\,77{,}5}{I_w}\\Big)\\,2\\,a_6\\,55 = \\Big(\\frac{15\\,318}{1273}+\\frac{1\\,673\\,000\\cdot77{,}5}{6\\,383\\,503}\\Big)\\,2\\cdot4{,}24\\cdot55 = \\boxed{15{,}1\\,\\mathrm{kN}}"
      ],
      "r": "Grupo elástico de S3"
     },
@@ -365,8 +365,8 @@
    "grupo": "Cartelas G10 6,35 (tubo 120×120)",
    "titulo": "Pandeo de la cartela G10 (borde libre: el chaflán)",
    "ref": "ISO 5049-1 §5.4.1, §5.4.3, t.7, t.8",
-   "eq": "b = 68.9 (esbeltez, rincón–chaflán); σ_vki = 652 MPa; σ_vk ≥ 192 (t.8); σ = F_c/(t·46) = 47.2 (sobre el chaflán)",
-   "U": 0.246,
+   "eq": "b = 68.9 (esbeltez, rincón–chaflán); σ_vki = 652 MPa; σ_vk ≥ 192 (t.8); σ = F_c/(t·46) = 51.7 (sobre el chaflán)",
+   "U": 0.269,
    "Uc": null,
    "nota": "k = 0,425 (un borde libre). σ_vk tomado como 192 (inicio de la t.8) aunque σ_vki es mayor: cota.",
    "tipo": "estática",
@@ -374,14 +374,14 @@
    "lc": 11,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 6.1,
+   "FS": 5.57,
    "opc": null,
    "pasos": [
     {
      "t": "Tensión de compresión sobre el borde libre",
      "e": "La fuerza de la cartela (paso de la cara de la TS) se reparte en el largo del chaflán, $b_{ch} = 32{,}5\\sqrt2$.",
      "q": [
-      "f_c &= \\frac{F_c}{t\\,b_{ch}} = \\frac{13\\,790}{6{,}35\\cdot46{,}0} = \\boxed{47{,}2\\,\\mathrm{MPa}}"
+      "f_c &= \\frac{F_c}{t\\,b_{ch}} = \\frac{15\\,094}{6{,}35\\cdot46{,}0} = \\boxed{51{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -412,25 +412,25 @@
   {
    "id": "S8b",
    "grupo": "Soldaduras",
-   "titulo": "Filete cartela–poste (5 doble, 55) con la excentricidad de F_c",
+   "titulo": "Filete cartela–poste (6 doble, 55) con la excentricidad de F_c",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "τ_w = F_c/(2 a5 55) = 35.5; σ_w = 6 F_c·37,5/(2 a5 55²) = 145.1; √(σ² + 2τ²) = 153.5 ≤ 168.9",
-   "U": 0.909,
-   "Uc": 0.888,
+   "eq": "τ_w = F_c/(2 a6 55) = 32.3; σ_w = 6 F_c·37,5/(2 a6 55²) = 132.3; √(σ² + 2τ²) = 140.0 ≤ 168.9",
+   "U": 0.829,
+   "Uc": 0.81,
    "nota": "F_c con su excentricidad: resultante a 77,5 del eje del poste, filete a 40 (M = F_c·37,5). Modelo elástico de línea sin fuerza horizontal en W2 (cota; con el par horizontal entre W2 y el filete el uso baja a ≈ 0,30). Gobierna el fijo: en los deslizantes F_c ≈ 6 kN.",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 1.65,
+   "FS": 1.81,
    "opc": null,
    "pasos": [
     {
      "t": "Corte en la garganta",
      "e": "Fuerza de la cartela repartida en los dos filetes de 55.",
      "q": [
-      "f_v &= \\frac{F_c}{2\\,a_5\\,55} = \\frac{13\\,790}{2\\cdot3{,}53\\cdot55} = \\boxed{35{,}5\\,\\mathrm{MPa}}"
+      "f_v &= \\frac{F_c}{2\\,a_6\\,55} = \\frac{15\\,094}{2\\cdot4{,}24\\cdot55} = \\boxed{32{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -438,7 +438,7 @@
      "t": "Tensión normal por la excentricidad",
      "e": "La fuerza actúa a 77,5 del eje del poste y el filete está a 40: brazo 37,5.",
      "q": [
-      "f_n &= \\frac{6\\,F_c\\,37{,}5}{2\\,a_5\\,55^2} = \\frac{6\\cdot13\\,790\\cdot37{,}5}{2\\cdot3{,}53\\cdot55^2} = \\boxed{145{,}1\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{6\\,F_c\\,37{,}5}{2\\,a_6\\,55^2} = \\frac{6\\cdot15\\,094\\cdot37{,}5}{2\\cdot4{,}24\\cdot55^2} = \\boxed{132{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "Flexión de la línea de filete"
     },
@@ -446,7 +446,7 @@
      "t": "Tensión combinada en la garganta",
      "e": "Se toma $\\sqrt{f_n^2+2f_v^2}$, mayor que la resultante $\\sqrt{f_n^2+f_v^2}$: lado seguro.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+2\\,f_v^2} = \\sqrt{145{,}1^2+2\\cdot35{,}5^2} = \\boxed{153{,}5\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+2\\,f_v^2} = \\sqrt{132{,}3^2+2\\cdot32{,}3^2} = \\boxed{140{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §6.1"
     }
@@ -464,7 +464,64 @@
     "corrida": "IZQUIERDA-CENTRO 35",
     "run": "V19_Roz"
    },
-   "que": "El filete doble de 5 que une la cartela G10 al poste toma la fuerza de la cartela con su excentricidad respecto del filete."
+   "que": "El filete doble de 6 que une la cartela G10 al poste toma la fuerza de la cartela con su excentricidad respecto del filete."
+  },
+  {
+   "id": "S8c",
+   "grupo": "Cartela G10",
+   "titulo": "Cartela G10 en la línea de soldadura: flexión y corte",
+   "ref": "ISO 5049-1 §5.3",
+   "eq": "F_c = 15.09 kN; M = F_c·37,5 = 0.566 kN·m; σ = 6M/(t·55²) = 176.8; τ = F_c/(t·55) = 43.2; √(σ² + 3τ²) = 192.0 ≤ 205",
+   "U": 0.937,
+   "Uc": null,
+   "nota": "Gobierna el fijo (F_c de S8b). La AISC 360-22 la verifica en aisc_union.py con F11 (plástico, Z/S = 1,5 ≤ 1,6) y J4.2.",
+   "tipo": "estática",
+   "caso": null,
+   "lc": null,
+   "nu": 1.2,
+   "nu_cota": true,
+   "FS": 1.28,
+   "opc": null,
+   "pasos": [
+    {
+     "t": "Esfuerzos en la sección",
+     "e": "Sección de la cartela en la línea del filete al poste: 55 de alto y 6,35 de espesor nominal (control ISO, como en los demás chequeos ISO de chapa); brazo 77,5 − 40 = 37,5.",
+     "q": [
+      "M &= F_c\\cdot37{,}5 = 15\\,094\\cdot37{,}5 = \\boxed{0{,}566\\,\\mathrm{kN\\,m}}"
+     ],
+     "r": "Equilibrio"
+    },
+    {
+     "t": "Tensiones",
+     "e": "Flexión elástica y corte medio en la sección de la chapa.",
+     "q": [
+      "\\sigma &= \\frac{6\\,M}{t_d\\,55^2} = \\boxed{176{,}8\\,\\mathrm{MPa}},\\qquad \\tau = \\frac{F_c}{t_d\\,55} = \\boxed{43{,}2\\,\\mathrm{MPa}}"
+     ],
+     "r": "Resistencia de materiales"
+    },
+    {
+     "t": "Tensión de comparación",
+     "e": "Von Mises contra el límite de fluencia del tubo grado I (esfuerzos ×ν, Decisión interna D-65).",
+     "q": [
+      "\\sigma_v &= \\sqrt{\\sigma^2+3\\,\\tau^2} = \\boxed{192{,}0\\,\\mathrm{MPa}} \\le 205"
+     ],
+     "r": "ISO 5049-1 §5.3"
+    }
+   ],
+   "rz": {
+    "N": 15.318,
+    "Vy": -1.881,
+    "Vz": -5.867,
+    "T": 0.146,
+    "My": 1.673,
+    "Mz": -2.209,
+    "barra": "M306",
+    "est": "1",
+    "lc": 11,
+    "corrida": "IZQUIERDA-CENTRO 35",
+    "run": "V19_Roz"
+   },
+   "que": "La cartela G10 (6,35, cortada del tubo) recibe la fuerza $F_c$ con su excentricidad; la sección de la chapa a lo largo de la soldadura al poste resiste la flexión y el corte."
   },
   {
    "id": "S10",
@@ -535,18 +592,18 @@
   {
    "id": "S10b",
    "grupo": "Soldaduras",
-   "titulo": "Filete asiento–poste (5, contorno), deslizante",
+   "titulo": "Filete asiento–poste (6, contorno), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_w,t = 11.0; σ_w,c = 22.8; τ_w = 11.0 MPa",
-   "U": 0.143,
-   "Uc": 0.146,
+   "eq": "σ_w,t = 9.1; σ_w,c = 19.0; τ_w = 9.1 MPa",
+   "U": 0.119,
+   "Uc": 0.122,
    "nota": "RISA V19_Roz (M282, LC 97, corrida DERECHA 35, est. 4); máx. est. 4–5 (cota).",
    "tipo": "estática",
    "caso": "II",
    "lc": 97,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 9.31,
+   "FS": 11.17,
    "opc": null,
    "pasos": [
     {
@@ -554,7 +611,7 @@
      "e": "Cuatro lados planos de largo $l_f$ = 54,6 (80 menos las esquinas), tratados como líneas a 40 del eje.",
      "q": [
       "L_w &= 4\\,l_f = 218{,}4\\,\\mathrm{mm},\\qquad I_w = 2\\,l_f\\,40^2+2\\,\\frac{l_f^3}{12} = 201\\,849\\,\\mathrm{mm^3}",
-      "J_w &= 2\\,I_w = 403\\,697\\,\\mathrm{mm^3},\\qquad r = \\sqrt{40^2+(l_f/2)^2} = 48{,}4\\,\\mathrm{mm},\\qquad a = 0{,}707\\cdot5 = 3{,}53\\,\\mathrm{mm}"
+      "J_w &= 2\\,I_w = 403\\,697\\,\\mathrm{mm^3},\\qquad r = \\sqrt{40^2+(l_f/2)^2} = 48{,}4\\,\\mathrm{mm},\\qquad a = 0{,}707\\cdot6 = 4{,}24\\,\\mathrm{mm}"
      ],
      "r": "Grupo elástico de líneas"
     },
@@ -562,7 +619,7 @@
      "t": "Tensión normal en la garganta",
      "e": "Carga axial más los dos momentos, sumados en la esquina más cargada (lado seguro).",
      "q": [
-      "f_n &= \\Big(\\frac{|N|}{L_w}+\\frac{(|M_y|+|M_z|)\\,40}{I_w}\\Big)\\frac1a = \\Big(\\frac{4565}{218{,}4}+\\frac{301\\,000\\cdot40}{201\\,849}\\Big)\\frac1{3{,}53} = \\boxed{22{,}8\\,\\mathrm{MPa}}"
+      "f_n &= \\Big(\\frac{|N|}{L_w}+\\frac{(|M_y|+|M_z|)\\,40}{I_w}\\Big)\\frac1a = \\Big(\\frac{4565}{218{,}4}+\\frac{301\\,000\\cdot40}{201\\,849}\\Big)\\frac1{4{,}24} = \\boxed{19{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -570,7 +627,7 @@
      "t": "Corte en la garganta",
      "e": "Corte de la punta del poste más la torsión, en el punto más alejado.",
      "q": [
-      "f_v &= \\Big(\\frac{\\sqrt{V_y^2+V_z^2}}{L_w}+\\frac{|T|\\,r}{J_w}\\Big)\\frac1a = \\Big(\\frac{3163}{218{,}4}+\\frac{202\\,000\\cdot48{,}4}{403\\,697}\\Big)\\frac1{3{,}53} = \\boxed{11{,}0\\,\\mathrm{MPa}}"
+      "f_v &= \\Big(\\frac{\\sqrt{V_y^2+V_z^2}}{L_w}+\\frac{|T|\\,r}{J_w}\\Big)\\frac1a = \\Big(\\frac{3163}{218{,}4}+\\frac{202\\,000\\cdot48{,}4}{403\\,697}\\Big)\\frac1{4{,}24} = \\boxed{9{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -578,7 +635,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial de las dos tensiones.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{25{,}3\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{21{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -596,7 +653,7 @@
     "corrida": "DERECHA 35",
     "run": "V19_Roz"
    },
-   "que": "El filete de 5 que une el asiento con la cabeza del poste deslizante transmite todos los esfuerzos de la punta del poste."
+   "que": "El filete de 6 que une el asiento con la cabeza del poste deslizante transmite todos los esfuerzos de la punta del poste."
   },
   {
    "id": "S10P",
@@ -790,8 +847,8 @@
    "grupo": "Soldaduras",
    "titulo": "Filete asiento–poste en 3 lados (L o 2 chapas 6,35), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "N = 10.70 kN; M_y = 0.007; M_z = -3.316 kN·m; grupo de 3 lados × 54,6, filete 5",
-   "U": 1.173,
+   "eq": "N = 10.70 kN; M_y = 0.007; M_z = -3.316 kN·m; grupo de 3 lados × 54,6, filete 6",
+   "U": 0.977,
    "Uc": null,
    "nota": "RISA V19_Roz (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Sin el lado exterior (esquina de la L): revisión independiente.",
    "tipo": "estática",
@@ -799,7 +856,7 @@
    "lc": 115,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 1.13,
+   "FS": 1.36,
    "opc": "B",
    "pasos": [],
    "rz": null,
@@ -810,8 +867,8 @@
    "grupo": "Soldaduras",
    "titulo": "Filete asiento–poste en 3 lados (L o 2 chapas 6,35), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "N = 4.51 kN; M_y = 0.195; M_z = -0.125 kN·m; grupo de 3 lados × 54,6, filete 5",
-   "U": 0.241,
+   "eq": "N = 4.51 kN; M_y = 0.195; M_z = -0.125 kN·m; grupo de 3 lados × 54,6, filete 6",
+   "U": 0.2,
    "Uc": null,
    "nota": "RISA V19_Roz (M282, LC 101, corrida DERECHA-CENTRO 35, est. 4). Sin el lado exterior (esquina de la L): revisión independiente.",
    "tipo": "estática",
@@ -819,7 +876,7 @@
    "lc": 101,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 5.53,
+   "FS": 6.63,
    "opc": "B",
    "pasos": [],
    "rz": null,
@@ -1183,25 +1240,25 @@
   {
    "id": "S12A",
    "grupo": "Soldaduras",
-   "titulo": "Filetes chapa vertical–asiento (6 + 5), fijo",
+   "titulo": "Filetes chapa vertical–asiento (6 + 6), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 25.9 ≤ 168.9",
-   "U": 0.153,
-   "Uc": 0.148,
-   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). z = 16.4.",
+   "eq": "σ_wcp = 21.3 ≤ 168.9",
+   "U": 0.126,
+   "Uc": 0.121,
+   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). z = 16.7.",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 9.78,
+   "FS": 11.91,
    "opc": "A",
    "pasos": [
     {
      "t": "Brazo entre los filetes",
      "e": "Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.",
      "q": [
-      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 12{,}7+\\frac{6}{3}+\\frac{5}{3} = \\boxed{16{,}37\\,\\mathrm{mm}}"
+      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 12{,}7+\\frac{6}{3}+\\frac{6}{3} = \\boxed{16{,}70\\,\\mathrm{mm}}"
      ],
      "r": "Geometría"
     },
@@ -1209,7 +1266,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{5865\\cdot50{,}0}{200\\cdot16{,}37\\cdot3{,}53} = \\boxed{25{,}3\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{5865\\cdot50{,}0}{200\\cdot16{,}70\\cdot4{,}24} = \\boxed{20{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -1217,7 +1274,7 @@
      "t": "Corte en las gargantas",
      "e": "La fuerza transversal se reparte en los dos filetes.",
      "q": [
-      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{5865}{200\\cdot(4{,}24+3{,}53)} = \\boxed{3{,}8\\,\\mathrm{MPa}}"
+      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{5865}{200\\cdot(4{,}24+4{,}24)} = \\boxed{3{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -1225,7 +1282,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{25{,}6\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{21{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -1242,7 +1299,7 @@
     "run": "V19_Roz",
     "iface": true
    },
-   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 5 interior) toman el momento y el corte del pie de la chapa (fijo)."
+   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (fijo)."
   },
   {
    "id": "S9bA",
@@ -1602,25 +1659,25 @@
   {
    "id": "S12bA",
    "grupo": "Soldaduras",
-   "titulo": "Filetes chapa vertical–asiento (6 + 5), deslizante",
+   "titulo": "Filetes chapa vertical–asiento (6 + 6), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 11.5 ≤ 168.9",
-   "U": 0.068,
-   "Uc": 0.066,
-   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 16.4.",
+   "eq": "σ_wcp = 9.4 ≤ 168.9",
+   "U": 0.056,
+   "Uc": 0.054,
+   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 16.7.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 19.56,
+   "FS": 23.77,
    "opc": "A",
    "pasos": [
     {
      "t": "Brazo entre los filetes",
      "e": "Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.",
      "q": [
-      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 12{,}7+\\frac{6}{3}+\\frac{5}{3} = \\boxed{16{,}37\\,\\mathrm{mm}}"
+      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 12{,}7+\\frac{6}{3}+\\frac{6}{3} = \\boxed{16{,}70\\,\\mathrm{mm}}"
      ],
      "r": "Geometría"
     },
@@ -1628,7 +1685,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot16{,}37\\cdot3{,}53} = \\boxed{11{,}2\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot16{,}70\\cdot4{,}24} = \\boxed{9{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -1636,7 +1693,7 @@
      "t": "Corte en las gargantas",
      "e": "La fuerza transversal se reparte en los dos filetes.",
      "q": [
-      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{2991}{200\\cdot(4{,}24+3{,}53)} = \\boxed{1{,}9\\,\\mathrm{MPa}}"
+      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{2991}{200\\cdot(4{,}24+4{,}24)} = \\boxed{1{,}8\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -1644,7 +1701,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{11{,}3\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{9{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -1661,7 +1718,7 @@
     "run": "V19_Roz",
     "iface": true
    },
-   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 5 interior) toman el momento y el corte del pie de la chapa (deslizante)."
+   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (deslizante)."
   },
   {
    "id": "S9C",
@@ -2021,25 +2078,25 @@
   {
    "id": "S12C",
    "grupo": "Soldaduras",
-   "titulo": "Filetes chapa vertical–asiento (5 + 5), fijo",
+   "titulo": "Filetes chapa vertical–asiento (6 + 6), fijo",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 32.8 ≤ 168.9",
-   "U": 0.194,
-   "Uc": 0.188,
-   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). z = 12.9.",
+   "eq": "σ_wcp = 26.0 ≤ 168.9",
+   "U": 0.154,
+   "Uc": 0.149,
+   "nota": "M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 4: F_v = 15.26 kN, F_t = -5.87 kN, M_y = 0.386, M_z = -1.796 kN·m (×ν). z = 13.5.",
    "tipo": "estática",
    "caso": "I",
    "lc": 11,
    "nu": 1.5,
    "nu_cota": false,
-   "FS": 7.73,
+   "FS": 9.74,
    "opc": "C",
    "pasos": [
     {
      "t": "Brazo entre los filetes",
      "e": "Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.",
      "q": [
-      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 9{,}5+\\frac{5}{3}+\\frac{5}{3} = \\boxed{12{,}86\\,\\mathrm{mm}}"
+      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 9{,}5+\\frac{6}{3}+\\frac{6}{3} = \\boxed{13{,}53\\,\\mathrm{mm}}"
      ],
      "r": "Geometría"
     },
@@ -2047,7 +2104,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{5865\\cdot50{,}0}{200\\cdot12{,}86\\cdot3{,}53} = \\boxed{32{,}3\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{5865\\cdot50{,}0}{200\\cdot13{,}53\\cdot4{,}24} = \\boxed{25{,}6\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -2055,7 +2112,7 @@
      "t": "Corte en las gargantas",
      "e": "La fuerza transversal se reparte en los dos filetes.",
      "q": [
-      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{5865}{200\\cdot(3{,}53+3{,}53)} = \\boxed{4{,}1\\,\\mathrm{MPa}}"
+      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{5865}{200\\cdot(4{,}24+4{,}24)} = \\boxed{3{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -2063,7 +2120,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{32{,}5\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{25{,}8\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -2080,7 +2137,7 @@
     "run": "V19_Roz",
     "iface": true
    },
-   "que": "Los dos filetes que unen la chapa vertical al asiento (5 exterior y 5 interior) toman el momento y el corte del pie de la chapa (fijo)."
+   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (fijo)."
   },
   {
    "id": "S9bC",
@@ -2440,25 +2497,25 @@
   {
    "id": "S12bC",
    "grupo": "Soldaduras",
-   "titulo": "Filetes chapa vertical–asiento (5 + 5), deslizante",
+   "titulo": "Filetes chapa vertical–asiento (6 + 6), deslizante",
    "ref": "ISO 5049-1 §6.1, t.10",
-   "eq": "σ_wcp = 14.5 ≤ 168.9",
-   "U": 0.086,
-   "Uc": 0.083,
-   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 12.9.",
+   "eq": "σ_wcp = 11.5 ≤ 168.9",
+   "U": 0.068,
+   "Uc": 0.066,
+   "nota": "M282, LC 22, corrida DERECHA-CENTRO 35, est. 4: F_v = 4.48 kN, F_t = -2.99 kN, M_y = 0.197, M_z = 0.125 kN·m (×ν). z = 13.5.",
    "tipo": "estática",
    "caso": "II",
    "lc": 22,
    "nu": 1.33,
    "nu_cota": false,
-   "FS": 15.48,
+   "FS": 19.49,
    "opc": "C",
    "pasos": [
     {
      "t": "Brazo entre los filetes",
      "e": "Distancia entre las resultantes de los dos filetes: espesor de la chapa más un tercio de cada cateto.",
      "q": [
-      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 9{,}5+\\frac{5}{3}+\\frac{5}{3} = \\boxed{12{,}86\\,\\mathrm{mm}}"
+      "z &= t+\\frac{w_{ext}}{3}+\\frac{w_{int}}{3} = 9{,}5+\\frac{6}{3}+\\frac{6}{3} = \\boxed{13{,}53\\,\\mathrm{mm}}"
      ],
      "r": "Geometría"
     },
@@ -2466,7 +2523,7 @@
      "t": "Tensión normal en la garganta del filete interior",
      "e": "Par $|F_t|\\,e$ (brazo del chequeo de la chapa) tomado por los filetes, repartido en los 200 mm.",
      "q": [
-      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot12{,}86\\cdot3{,}53} = \\boxed{14{,}2\\,\\mathrm{MPa}}"
+      "f_n &= \\frac{|F_t|\\,e}{200\\,z\\,a_{int}} = \\frac{2991\\cdot43{,}2}{200\\cdot13{,}53\\cdot4{,}24} = \\boxed{11{,}3\\,\\mathrm{MPa}}"
      ],
      "r": "Equilibrio"
     },
@@ -2474,7 +2531,7 @@
      "t": "Corte en las gargantas",
      "e": "La fuerza transversal se reparte en los dos filetes.",
      "q": [
-      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{2991}{200\\cdot(3{,}53+3{,}53)} = \\boxed{2{,}1\\,\\mathrm{MPa}}"
+      "f_v &= \\frac{|F_t|}{200\\,(a_{ext}+a_{int})} = \\frac{2991}{200\\cdot(4{,}24+4{,}24)} = \\boxed{1{,}8\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4"
     },
@@ -2482,7 +2539,7 @@
      "t": "Resultante en la garganta",
      "e": "Suma vectorial.",
      "q": [
-      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{14{,}4\\,\\mathrm{MPa}}"
+      "f_w &= \\sqrt{f_n^2+f_v^2} = \\boxed{11{,}4\\,\\mathrm{MPa}}"
      ],
      "r": "AISC 360-22 J2.4 (J2-4)"
     }
@@ -2499,7 +2556,7 @@
     "run": "V19_Roz",
     "iface": true
    },
-   "que": "Los dos filetes que unen la chapa vertical al asiento (5 exterior y 5 interior) toman el momento y el corte del pie de la chapa (deslizante)."
+   "que": "Los dos filetes que unen la chapa vertical al asiento (6 exterior y 6 interior) toman el momento y el corte del pie de la chapa (deslizante)."
   },
   {
    "id": "K1",
@@ -2542,7 +2599,7 @@
     "run": "V19_Roz",
     "est": "—"
    },
-   "que": "El poste fijo (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión y corte combinados la verifica RISA-3D con AISC 360."
+   "que": "Poste fijo (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA)."
   },
   {
    "id": "K2",
@@ -2585,15 +2642,58 @@
     "run": "V19_Roz",
     "est": "—"
    },
-   "que": "El poste deslizante (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión y corte combinados la verifica RISA-3D con AISC 360."
+   "que": "Poste deslizante (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA)."
+  },
+  {
+   "id": "K3",
+   "grupo": "Control AISC (RISA)",
+   "titulo": "TS bajo el poste fijo (M42), con torsión: code check de RISA (UC con φ)",
+   "ref": "AISC 360-22 cap. H (RISA, LRFD)",
+   "eq": "UC = 0.532 (ec. H3-6); corte 0.465; sin φ: 0.479",
+   "U": 0.532,
+   "Uc": 0.532,
+   "nota": "M42, LC 34, corrida RUEDA DER - CENTRO IZQUIERDO 35. Factores: φ = 0,9; 0,93·t; DAM. Este code check es el valor AISC que rige (D-92).",
+   "tipo": "estática",
+   "caso": "II",
+   "lc": 34,
+   "nu": 1.33,
+   "nu_cota": false,
+   "FS": 2.78,
+   "opc": null,
+   "pasos": [
+    {
+     "t": "Relación de interacción de la barra",
+     "e": "RISA-3D compara los esfuerzos de cada sección con las resistencias de diseño de la barra (con $\\phi$ = 0,9, espesor de diseño 0,93$\\,t$ y la rigidez reducida del método de análisis directo) e informa la mayor relación.",
+     "q": [
+      "UC &= \\Big(\\frac{P_r}{P_c}+\\frac{M_{ry}}{M_{cy}}+\\frac{M_{rz}}{M_{cz}}\\Big)+\\Big(\\frac{V_r}{V_c}+\\frac{T_r}{T_c}\\Big)^2 = \\boxed{0{,}532}"
+     ],
+     "r": "AISC 360 cap. H, ec. H3-6 (code check de RISA-3D)"
+    },
+    {
+     "t": "Corte",
+     "e": "Relación de corte que informa RISA en la misma barra y combinación.",
+     "q": [
+      "UC_v &= \\boxed{0{,}465}"
+     ],
+     "r": "AISC 360 cap. G (RISA-3D)"
+    }
+   ],
+   "rz": {
+    "barra": "M42",
+    "lc": 34,
+    "corrida": "RUEDA DER - CENTRO IZQUIERDO 35",
+    "run": "V19_Roz",
+    "est": "—"
+   },
+   "que": "TS bajo el poste fijo (M42), con torsión (tubo 80×80×6,35) es una barra del modelo estructural; su resistencia a carga axial, flexión, corte y torsión combinados la verifica RISA-3D con AISC 360-22 (reporte detallado de RISA)."
   },
   {
    "id": "F1",
    "grupo": "Fatiga",
    "titulo": "Poste fijo: pies de filete de cartelas y cubrejuntas",
    "ref": "ISO 5049-1 §7, t.18 (342, 345, K3), t.21",
-   "eq": "σ_max = -72.6; σ_min = -61.6 MPa; κ = 0.85; σ_D = 159.5",
-   "U": 0.455,
+   "eq": "σ_max = -72.6; σ_min = -61.6 MPa; κ = 0.85; σ_D = 136.7",
+   "U": 0.531,
    "Uc": null,
    "nota": "M306, est. 1; 7 posiciones × LC 8–17, ÷1,5, contrapeso 35 kN. Esquinas con N, My, Mz de RISA.",
    "tipo": "fatiga",
@@ -2601,7 +2701,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 2.2,
+   "FS": 1.88,
    "opc": null,
    "pasos": [
     {
@@ -2625,9 +2725,17 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 342 y 345, grupo K3; curva de compresión de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{159{,}5\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{136{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2674,6 +2782,14 @@
       "\\sigma_D &= \\boxed{44{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2684,8 +2800,8 @@
    "grupo": "Fatiga",
    "titulo": "Garganta de las cubrejuntas (fijo), corte alternado",
    "ref": "ISO 5049-1 §7, t.24 (soldaduras, clase C)",
-   "eq": "τ_w = 36.3 MPa (κ = −1) ≤ τ_D = 56",
-   "U": 0.648,
+   "eq": "τ_w = 30.2 MPa (κ = −1) ≤ τ_D = 56",
+   "U": 0.54,
    "Uc": null,
    "nota": "RISA V19_Roz (M306, LC 8, corrida IZQUIERDA-CENTRO 35, est. 1).",
    "tipo": "fatiga",
@@ -2693,14 +2809,14 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.54,
+   "FS": 1.85,
    "opc": null,
    "pasos": [
     {
      "t": "Tensión de corte de servicio",
      "e": "Fuerza de la cubrejunta (chequeo estático) con cargas de servicio (÷ 1,5), en la garganta de 144 mm.",
      "q": [
-      "\\tau_w &= \\frac{|M_z|/80}{a_5\\cdot144}\\cdot\\frac{1}{1{,}5} = \\frac{2\\,216\\,000/80}{3{,}53\\cdot144\\cdot1{,}5} = \\boxed{36{,}3\\,\\mathrm{MPa}}"
+      "\\tau_w &= \\frac{|M_z|/80}{a_6\\cdot144}\\cdot\\frac{1}{1{,}5} = \\frac{2\\,216\\,000/80}{4{,}24\\cdot144\\cdot1{,}5} = \\boxed{30{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -2805,6 +2921,14 @@
       "\\sigma_D &= \\boxed{53{,}0\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2815,8 +2939,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste (6, fijo)",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -90.5; σ_min = -83.5; κ = 0.92; σ_D = 158.8",
-   "U": 0.57,
+   "eq": "σ_max = -90.5; σ_min = -83.5; κ = 0.92; σ_D = 136.7",
+   "U": 0.662,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5.",
    "tipo": "fatiga",
@@ -2824,7 +2948,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.76,
+   "FS": 1.51,
    "opc": null,
    "pasos": [
     {
@@ -2848,9 +2972,17 @@
      "t": "Tensión límite de fatiga",
      "e": "Clase de carga C (más de $6\\times10^5$ ciclos, Decisión interna D-60); caso constructivo 452 (Supuesto S-U01), grupo K4; curva de compresión de la t.21 para Fe 360.",
      "q": [
-      "\\sigma_D &= \\boxed{158{,}8\\,\\mathrm{MPa}}"
+      "\\sigma_D &= \\boxed{136{,}7\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2859,10 +2991,10 @@
   {
    "id": "F12b",
    "grupo": "Fatiga",
-   "titulo": "Filete asiento–poste (5, deslizante)",
+   "titulo": "Filete asiento–poste (6, deslizante)",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -7.7; σ_min = 4.9; κ = -0.63; σ_D = 34.1",
-   "U": 0.227,
+   "eq": "σ_max = -6.5; σ_min = 4.1; κ = -0.63; σ_D = 34.1",
+   "U": 0.189,
    "Uc": null,
    "nota": "M647, est. 4, caso I ÷ 1,5.",
    "tipo": "fatiga",
@@ -2870,15 +3002,15 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 4.41,
+   "FS": 5.29,
    "opc": null,
    "pasos": [
     {
      "t": "Tensión de servicio en la garganta",
      "e": "Grupo de líneas del chequeo estático, con cargas de servicio (÷ 1,5), en cada combinación del caso I; se toma el punto con mayor uso (barra M647, estación 4).",
      "q": [
-      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a\\cdot1{,}5},\\quad a = 0{,}707\\cdot5",
-      "\\sigma_{max} &= \\boxed{-7{,}7\\,\\mathrm{MPa}},\\qquad \\sigma_{min} = \\boxed{4{,}9\\,\\mathrm{MPa}}"
+      "\\sigma_w &= \\Big(-\\frac{N}{L_w}\\pm\\frac{(M_y\\pm M_z)\\,40}{I_w}\\Big)\\frac{1}{a\\cdot1{,}5},\\quad a = 0{,}707\\cdot6",
+      "\\sigma_{max} &= \\boxed{-6{,}5\\,\\mathrm{MPa}},\\qquad \\sigma_{min} = \\boxed{4{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -2886,7 +3018,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{4{,}9}{-7{,}7} = \\boxed{-0{,}63}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{4{,}1}{-6{,}5} = \\boxed{-0{,}63}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -2897,6 +3029,14 @@
       "\\sigma_D &= \\boxed{34{,}1\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.2.1, t.18, t.21"
+    },
+    {
+     "t": "Techo del tubo",
+     "e": "El techo horizontal de la t.21 es el admisible estático del caso I del acero (Fe 360 = 160 = t.6). Para el tubo grado I se toma el de la §5.3 con su $R_{p0,2}$ (Decisión interna D-101); las curvas no cambian.",
+     "q": [
+      "\\sigma_{D} &\\le \\frac{R_{p0,2}}{1{,}5} = \\frac{205}{1{,}5} = \\boxed{136{,}7\\,\\mathrm{MPa}}"
+     ],
+     "r": "ISO 5049-1 §5.3, t.21; IRAM-IAS U 500-218 t.2"
     }
    ],
    "rz": null,
@@ -2907,8 +3047,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste en 3 lados (L), fijo",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -111.1; σ_min = -102.2; κ = 0.92; σ_D = 158.7",
-   "U": 0.7,
+   "eq": "σ_max = -111.1; σ_min = -102.2; κ = 0.92; σ_D = 136.7",
+   "U": 0.813,
    "Uc": null,
    "nota": "M308, est. 4, caso I ÷ 1,5. Grupo de 3 lados de S10L.",
    "tipo": "fatiga",
@@ -2916,7 +3056,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 1.43,
+   "FS": 1.23,
    "opc": "B",
    "pasos": [],
    "rz": null,
@@ -2927,8 +3067,8 @@
    "grupo": "Fatiga",
    "titulo": "Filete asiento–poste en 3 lados (L), deslizante",
    "ref": "ISO 5049-1 §7, t.18 (K4: S-U01), t.21",
-   "eq": "σ_max = -12.5; σ_min = 9.4; κ = -0.75; σ_D = 32.5",
-   "U": 0.385,
+   "eq": "σ_max = -10.4; σ_min = 7.9; κ = -0.75; σ_D = 32.5",
+   "U": 0.32,
    "Uc": null,
    "nota": "M647, est. 4, caso I ÷ 1,5. Grupo de 3 lados de S10L.",
    "tipo": "fatiga",
@@ -2936,7 +3076,7 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 2.6,
+   "FS": 3.12,
    "opc": "B",
    "pasos": [],
    "rz": null,
@@ -2945,10 +3085,10 @@
   {
    "id": "F5A",
    "grupo": "Fatiga",
-   "titulo": "Filete 5 chapa vertical–asiento (fijo, ½″, asiento 94)",
+   "titulo": "Filete 6 chapa vertical–asiento (fijo, ½″, asiento 94)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = -16.9; σ_min = -11.8 MPa; κ = 0.70; σ_D = 117.7",
-   "U": 0.144,
+   "eq": "σ_max = -13.8; σ_min = -9.6 MPa; κ = 0.70; σ_D = 117.7",
+   "U": 0.117,
    "Uc": null,
    "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
@@ -2956,14 +3096,14 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 6.96,
+   "FS": 8.53,
    "opc": "A",
    "pasos": [
     {
      "t": "Tensión de servicio",
      "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-16{,}9\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-11{,}8\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-13{,}8\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-9{,}6\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -2971,7 +3111,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-11{,}8}{-16{,}9} = \\boxed{0{,}70}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-9{,}6}{-13{,}8} = \\boxed{0{,}70}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3080,10 +3220,10 @@
   {
    "id": "F5bA",
    "grupo": "Fatiga",
-   "titulo": "Filete 5 chapa vertical–asiento (deslizante, ½″, asiento 94)",
+   "titulo": "Filete 6 chapa vertical–asiento (deslizante, ½″, asiento 94)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = -4.9; σ_min = -1.5 MPa; κ = 0.31; σ_D = 63.2",
-   "U": 0.077,
+   "eq": "σ_max = -4.0; σ_min = -1.2 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.063,
    "Uc": null,
    "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
@@ -3091,14 +3231,14 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 12.92,
+   "FS": 15.82,
    "opc": "A",
    "pasos": [
     {
      "t": "Tensión de servicio",
      "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-4{,}9\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}5\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-4{,}0\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}2\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3106,7 +3246,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}5}{-4{,}9} = \\boxed{0{,}31}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}2}{-4{,}0} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3215,10 +3355,10 @@
   {
    "id": "F5C",
    "grupo": "Fatiga",
-   "titulo": "Filete 5 chapa vertical–asiento (fijo, chapa ⅜″, asiento ¼″)",
+   "titulo": "Filete 6 chapa vertical–asiento (fijo, chapa ⅜″, asiento ¼″)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = -21.5; σ_min = -15.0 MPa; κ = 0.70; σ_D = 117.7",
-   "U": 0.183,
+   "eq": "σ_max = -17.0; σ_min = -11.9 MPa; κ = 0.70; σ_D = 117.7",
+   "U": 0.145,
    "Uc": null,
    "nota": "M306: F_t de RISA V2 caso I ÷ 1,5 (máx. 5.87 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso con brazo h_b = 50 (bulones).",
    "tipo": "fatiga",
@@ -3226,14 +3366,14 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 5.47,
+   "FS": 6.91,
    "opc": "C",
    "pasos": [
     {
      "t": "Tensión de servicio",
      "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto) o 50 (retroceso por los bulones), sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M306, máximo $|F_t|$ = 5{,}87 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-21{,}5\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-15{,}0\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-17{,}0\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-11{,}9\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3241,7 +3381,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-15{,}0}{-21{,}5} = \\boxed{0{,}70}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-11{,}9}{-17{,}0} = \\boxed{0{,}70}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3350,10 +3490,10 @@
   {
    "id": "F5bC",
    "grupo": "Fatiga",
-   "titulo": "Filete 5 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″)",
+   "titulo": "Filete 6 chapa vertical–asiento (deslizante, chapa ⅜″, asiento ¼″)",
    "ref": "ISO 5049-1 §7, t.18 (452, K4), t.21",
-   "eq": "σ_max = -6.2; σ_min = -1.9 MPa; κ = 0.31; σ_D = 63.2",
-   "U": 0.099,
+   "eq": "σ_max = -4.9; σ_min = -1.5 MPa; κ = 0.31; σ_D = 63.2",
+   "U": 0.078,
    "Uc": null,
    "nota": "M300: F_t de RISA V2 caso I ÷ 1,5 (máx. 1.97 kN ×ν). Empuje con brazo e_c = 43.2 (contacto); retroceso: lo toma la grapa con el suplemento, por rozamiento (G3), la chapa queda descargada.",
    "tipo": "fatiga",
@@ -3361,14 +3501,14 @@
    "lc": null,
    "nu": 1.2,
    "nu_cota": true,
-   "FS": 10.15,
+   "FS": 12.81,
    "opc": "C",
    "pasos": [
     {
      "t": "Tensión de servicio",
      "e": "Momento del empuje $F_t$ con brazo $e_c$ = 43{,}17 (contacto); el retroceso lo toma la grapa con el suplemento, por rozamiento (G3) y no carga la chapa; sobre la garganta, $200\\,z\\,a_{int}$. Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste M300, máximo $|F_t|$ = 1{,}97 kN.",
      "q": [
-      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-6{,}2\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}9\\,\\mathrm{MPa}}"
+      "\\sigma &= \\frac{F_t\\,e}{200\\,z\\,a_{int}}\\cdot\\frac{1}{1{,}5},\\qquad \\sigma_{max} = \\boxed{-4{,}9\\,\\mathrm{MPa}},\\quad \\sigma_{min} = \\boxed{-1{,}5\\,\\mathrm{MPa}}"
      ],
      "r": "ISO 5049-1 §7.1"
     },
@@ -3376,7 +3516,7 @@
      "t": "Relación de tensiones",
      "e": "Cociente entre la tensión mínima y la máxima del mismo punto en los ciclos del caso I.",
      "q": [
-      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}9}{-6{,}2} = \\boxed{0{,}31}"
+      "\\kappa &= \\frac{\\sigma_{min}}{\\sigma_{max}} = \\frac{-1{,}5}{-4{,}9} = \\boxed{0{,}31}"
      ],
      "r": "ISO 5049-1 §7.2.2"
     },
@@ -3496,9 +3636,9 @@
    "id": "SH12bC",
    "iso": "S12bC",
    "titulo": "Filetes chapa vertical–asiento (deslizante)",
-   "eq": "τ' = V/A = 1.6; τ'' = M c/I = 14.4; τ = 14.5 MPa; n = 0,577·393/τ = 15.63; código: τ ≤ 0,30·482 = 144,6",
-   "n": 15.63,
-   "nota": "t.9-2 patrón 3, b = 200, d = t = 9.525, h = 5 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
+   "eq": "τ' = V/A = 1.3; τ'' = M c/I = 12.0; τ = 12.1 MPa; n = 0,577·393/τ = 18.76; código: τ ≤ 0,30·482 = 144,6",
+   "n": 18.76,
+   "nota": "t.9-2 patrón 3, b = 200, d = t = 9.525, h = 6 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
   },
   {
    "id": "SH11A",
@@ -3512,9 +3652,9 @@
    "id": "SH12A",
    "iso": "S12A",
    "titulo": "Filetes chapa vertical–asiento (fijo)",
-   "eq": "τ' = V/A = 3.2; τ'' = M c/I = 25.4; τ = 25.6 MPa; n = 0,577·393/τ = 8.85; código: τ ≤ 0,30·482 = 144,6",
-   "n": 8.85,
-   "nota": "t.9-2 patrón 3, b = 200, d = t = 12.7, h = 5 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
+   "eq": "τ' = V/A = 2.7; τ'' = M c/I = 21.2; τ = 21.4 MPa; n = 0,577·393/τ = 10.62; código: τ ≤ 0,30·482 = 144,6",
+   "n": 10.62,
+   "nota": "t.9-2 patrón 3, b = 200, d = t = 12.7, h = 6 (el menor). Pésimo: no cuenta el brazo extra de los filetes."
   },
   {
    "id": "SH10",
@@ -3544,24 +3684,24 @@
    "id": "SHF5bC",
    "iso": "F5bC",
    "titulo": "Fatiga del filete chapa–asiento (deslizante), corte en la garganta",
-   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 2.1; τ_m = -4.1; K_fs = 2,0; n_f = 11.66",
-   "n": 11.66,
+   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 1.7; τ_m = -3.2; K_fs = 2,0; n_f = 14.71",
+   "n": 14.71,
    "nota": "Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media."
   },
   {
    "id": "SHF5A",
    "iso": "F5A",
    "titulo": "Fatiga del filete chapa–asiento (fijo), corte en la garganta",
-   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 2.5; τ_m = -14.3; K_fs = 2,0; n_f = 5.54",
-   "n": 5.54,
+   "eq": "S_se = k_a·0,59·0,5·360 = 82.6; τ_a = 2.1; τ_m = -11.7; K_fs = 2,0; n_f = 6.78",
+   "n": 6.78,
    "nota": "Como el ejemplo 9-5 (corte: k_c = 0,59); S_su = 0,67 S_ut para la componente media."
   }
  ],
  "FAT": {
   "F5A": {
-   "hi": -16.8953467939171,
-   "lo": -11.802256745895713,
-   "k": 0.6985507246376812,
+   "hi": -13.798428602483856,
+   "lo": -9.638902299126404,
+   "k": 0.6985507246376811,
    "p": "M306",
    "Fm": 5865.0
   },
@@ -3580,8 +3720,8 @@
    "Fm": 5865.0
   },
   "F5bA": {
-   "hi": -4.8928938718719115,
-   "lo": -1.5198567136317938,
+   "hi": -3.996026099615949,
+   "lo": -1.241266876901548,
    "k": 0.3106253177427555,
    "p": "M300",
    "Fm": 1967.0
@@ -3601,9 +3741,9 @@
    "Fm": 1967.0
   },
   "F5C": {
-   "hi": -21.505159496599603,
-   "lo": -15.022444749798563,
-   "k": 0.6985507246376811,
+   "hi": -17.03761609327027,
+   "lo": -11.901639068052567,
+   "k": 0.6985507246376813,
    "p": "M306",
    "Fm": 5865.0
   },
@@ -3622,8 +3762,8 @@
    "Fm": 5865.0
   },
   "F5bC": {
-   "hi": -6.227896023562175,
-   "lo": -1.934542181187844,
+   "hi": -4.9340950730932605,
+   "lo": -1.5326548498525583,
    "k": 0.3106253177427555,
    "p": "M300",
    "Fm": 1967.0
