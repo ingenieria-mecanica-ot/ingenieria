@@ -138,7 +138,7 @@
 %     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
 \newif\ifsupuestos
 %% BEGIN:FLAG_SUPUESTOS
-\supuestostrue
+\supuestosfalse
 %% END:FLAG_SUPUESTOS
 
 % --- Macros de verificación y marcas de datos
@@ -268,7 +268,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-U31 presión de la arandela sobre el asiento ¼″.
+
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -1094,7 +1094,7 @@ S-U07 & Mínimo del ciclo de $F_t$ en el apoyo fijo & $\kappa$ de los casos I de
 S-033 & Estructura de los reportes de RISA V19 & bloques y columnas según el README de las corridas (reportes del Drive) & Modelo estructural; Decisión interna D-102 & todos los esfuerzos & cerrado\\
 S-U29 & Barrido de rosca del M20 & bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca & Supuesto; Decisión interna D-102 & bulones & cerrado\\
 S-U30 & Método de apriete & llave calibrada con el factor K del lote a 179 kN y marca de apriete & Supuesto; Decisión interna D-93 y D-102 & pretensado & cerrado\\
-S-U31 & Presión de la arandela sobre el asiento ¼″ & arandela endurecida ISO 7416 bajo la cabeza y la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06 & Supuesto & asiento de los deslizantes & a verificar\\
+S-U31 & Presión de la arandela sobre el asiento ¼″ & arandela endurecida ISO 7416 bajo la cabeza y bajo la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06 & Supuesto; Decisión interna D-102 & asiento de los deslizantes & cerrado\\
 S-U28 & Caras de rozamiento & suplemento–asiento y alma de la UPN en los fijos sin pintura & Decisión interna & G3, S15 & cerrado\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}

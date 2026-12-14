@@ -414,7 +414,7 @@ SUP = [
        dict(id='S-033', dato='Estructura de los reportes de RISA V19', valor='bloques y columnas según el README de las corridas (reportes del Drive)', fuente='Modelo estructural; Decisión interna D-102', impacto='todos los esfuerzos', estado='cerrado'),
        dict(id='S-U29', dato='Barrido de rosca del M20', valor='bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca', fuente='Supuesto; Decisión interna D-102', impacto='bulones', estado='cerrado'),
        dict(id='S-U30', dato='Método de apriete', valor='llave calibrada con el factor K del lote a 179 kN y marca de apriete', fuente='Supuesto; Decisión interna D-93 y D-102', impacto='pretensado', estado='cerrado'),
-       dict(id='S-U31', dato='Presión de la arandela sobre el asiento ¼″', valor='arandela endurecida ISO 7416 bajo la cabeza y la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06', fuente='Supuesto', impacto='asiento de los deslizantes', estado='a verificar'),
+       dict(id='S-U31', dato='Presión de la arandela sobre el asiento ¼″', valor='arandela endurecida ISO 7416 bajo la cabeza y bajo la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06', fuente='Supuesto; Decisión interna D-102', impacto='asiento de los deslizantes', estado='cerrado'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 
 build(str(_H), 'memoria-union-cinta-puente-rev6', P, B, body,
