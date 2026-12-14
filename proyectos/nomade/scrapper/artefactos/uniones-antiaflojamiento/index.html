@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniones abulonadas antiaflojamiento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<style>
+:root{--bg:#f4f5f3;--panel:#fff;--ink:#1d2329;--muted:#5d6670;--line:#d8dcd9;--accent:#0a6836;--piece:#d85a30;--ok:#2c7a4b;--warn:#9a6200;--bad:#b0372b;--canvas:#e9ebe7;
+--font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15191d;--panel:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#5cc28a;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--canvas:#252c33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15191d;--panel:#1d2329;--ink:#e7eaec;--muted:#9aa4ad;--line:#323a42;--accent:#5cc28a;--piece:#ef7a4f;--ok:#5cc28a;--warn:#e3aa4a;--bad:#ef7d70;--canvas:#252c33;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700}h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+header .sub{color:var(--muted)}header svg{width:96px;height:auto}
+.alert{border:1px solid var(--warn);border-left:4px solid var(--warn);background:var(--panel);border-radius:6px;padding:8px 12px;font-size:13.5px;margin-bottom:12px}
+.alert b{color:var(--warn)}.alert ul{margin:4px 0 0;padding-left:18px}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell.w{border-left-color:var(--warn)}.dcell.b{border-left-color:var(--bad)}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+#v{position:relative;height:500px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95;transform:translate(-50%,-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}tr:last-child td{border-bottom:none}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.card.no{box-shadow:inset 4px 0 0 var(--bad)}
+.card ul,.card ol{margin:0;padding-left:18px;font-size:13.5px}
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}ol.q{padding-left:20px}ol.q li{margin-bottom:6px}
+@media (max-width:640px){#v{height:400px}.row .lbl{min-width:100%}h1{font-size:25px}header{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+ <div><h1>Uniones abulonadas que no se aflojan</h1>
+ <div class="sub">Nómade · Scrapper (puente recuperador y carro) · ISO 5049-1 + CIRSOC 301 · 10 dic 2026 · propuesta con revisión independiente, a verificar por el responsable</div></div>
+ <svg role="img" aria-label="Laurus" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 425.2 290.6" style="enable-background:new 0 0 425.2 290.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0A6836;}
+	.st1{fill:#509642;}
+	.st2{fill:#80C342;}
+	.st3{fill:none;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<g>
+							<g>
+								<g>
+									<path class="st0" d="M72.6,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.3-0.1v14.2c0.2,0,0.4,0,0.6,0
+										c7.5,0.3,13.6,6.5,13.6,14.1l0,0H85l0,0C85,132,80.1,123.4,72.6,118.3z"/>
+									<path class="st1" d="M92.1,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1C63,85.3,59.9,85,56.7,85v14.2
+										c1.8,0,3.5,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8l0,0h14.2l0,0
+										c0-12-3.7-23.1-10.1-32.2C100.2,105,96.4,100.9,92.1,97.5z"/>
+									<path class="st2" d="M125.2,91.3c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9c-3.9-2.6-8.1-4.9-12.4-6.9
+										c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7v14.2c5,0,10,0.5,14.7,1.5c4.7,1,9.3,2.5,13.6,4.4
+										c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10.1,13.8c0.2,0.3,0.3,0.6,0.5,0.9
+										c1.9-5.4,4.3-10.6,7.1-15.5C125.9,92.3,125.6,91.8,125.2,91.3z"/>
+								</g>
+								<g>
+									<path class="st2" d="M290,106.4c-2.4-5.3-5.4-10.4-8.9-15.1c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9
+										c-3.9-2.6-8.1-4.9-12.4-6.9c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7s-14.5,0.9-21.2,2.7
+										c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9c-3.7,3.5-7,7.3-10,11.4
+										c-3.4,4.7-6.4,9.7-8.9,15.1c-4.9,10.8-7.7,22.7-7.7,35.3l0,0h14.2l0,0c0-12.5,3.2-24.2,8.9-34.3c2.8-5,6.2-9.7,10.1-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5s10,0.5,14.7,1.5
+										c4.7,1,9.3,2.5,13.6,4.4c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10,13.8
+										c5.6,10.2,8.9,21.9,8.9,34.3h14.2C297.6,129.1,294.9,117.2,290,106.4z"/>
+									<path class="st0" d="M228.5,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.4-0.1c-0.8,0-1.6,0-2.4,0.1
+										c-5,0.4-9.6,2.1-13.6,4.8c-7.5,5.1-12.4,13.7-12.4,23.5l0,0h14.2l0,0c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0
+										s0.4,0,0.6,0c7.6,0.3,13.6,6.5,13.6,14.1h14.2C240.9,132,236,123.4,228.5,118.3z"/>
+									<path class="st1" d="M248,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1c-3.1-0.5-6.2-0.8-9.4-0.8
+										s-6.4,0.3-9.4,0.8c-4.8,0.8-9.3,2.2-13.6,4.1c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12
+										c-6.3,9.2-10.1,20.2-10.1,32.2l0,0h14.2l0,0c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1
+										c1.7-0.2,3.5-0.3,5.3-0.3s3.6,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8
+										h14.2c0-12-3.7-23.1-10.1-32.2C256.1,105,252.3,100.9,248,97.5z"/>
+								</g>
+								<g>
+									<path class="st2" d="M347.2,59.4c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9
+										c-3.7,3.5-7,7.3-10,11.4c-0.4,0.5-0.7,1-1,1.4c2.8,4.9,5.2,10.1,7.1,15.4c0.1-0.3,0.3-0.6,0.5-0.8c2.8-5,6.2-9.7,10-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5V56.7
+										C361.2,56.7,354,57.6,347.2,59.4z"/>
+									<path class="st1" d="M345.5,89.9c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12c-6.3,9.2-10.1,20.2-10.1,32.2H326
+										c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1c1.7-0.2,3.5-0.3,5.3-0.3V85
+										c-3.2,0-6.4,0.3-9.4,0.8C354.3,86.6,349.8,88,345.5,89.9z"/>
+									<path class="st0" d="M352.6,118.3c-7.5,5.1-12.4,13.7-12.4,23.5h14.2c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0v-14.2
+										c-0.8,0-1.6,0-2.4,0.1C361.1,113.9,356.5,115.6,352.6,118.3z"/>
+								</g>
+							</g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path d="M70.9,219.7h20.6v14.2H56.7v-77.9h14.2L70.9,219.7L70.9,219.7z"/>
+											<path d="M345.1,235.1c-13.6,0-21.8-10-21.8-22c0-0.5,0,1.1,0-2.7h14.2c0,0,0,4.1,0,4.5c0,3.7,4,6.6,7.6,6.6
+												c6.7,0,8.5-2.9,8.5-8.7c0-12.5-30.4-17.9-30.4-37.5c0-11.2,9.8-20.4,21.8-20.4c15.3,0,23.4,9.2,23.4,20.4
+												c0,0.3,0,2.7,0,4.5h-14.2c0,0,0-4.2,0-4.4c0-5.3-3.3-7.6-8.5-7.6c-5.1,0-7.5,3.2-7.5,8.5c0,11,30.1,18.1,30.1,36.8
+												C368.5,225.1,361.2,235.1,345.1,235.1z"/>
+										</g>
+									</g>
+									<g>
+										<path d="M184.2,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											s21.3-8.6,21.3-23.9v-55.4H184.2z"/>
+									</g>
+									<g>
+										<path d="M297.6,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											c11.6,0,21.3-8.6,21.3-23.9v-55.4H297.6z"/>
+									</g>
+									<path d="M120.5,154.8c-11.6,0-21.3,8.6-21.3,23.9v55.2h14.2v-21.3h14.2v21.3h14.2v-55.2
+										C141.7,163.3,132.1,154.8,120.5,154.8z M113.4,198.4v-23c0-3.9,3.2-7.1,7.1-7.1c3.9,0,7.1,3.2,7.1,7.1v23L113.4,198.4
+										L113.4,198.4z"/>
+									<path d="M259.2,233.9h-15.4l-11.2-21.3c-0.8,0-5.9,0-5.9,0v21.3h-14.2v-77.9h21.3c13.4,0,21.3,9.6,21.3,26.8
+										c0,9.8-0.2,18.8-9.9,25.3L259.2,233.9z M241.5,184.2c0-14.2-6-14.2-11.1-14.2c-0.8,0-3.6,0-3.6,0v28.4h3.6
+										C235.5,198.5,241.5,198.4,241.5,184.2z"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<rect class="st3" width="425.2" height="290.6"/>
+</g>
+</svg>
+
+</header>
+
+<div class="alert"><b>CONTIENE SUPUESTOS A VERIFICAR</b>
+<ul>
+<li>S-B01: factor de par K del lote de bulones real, desconocido. La tabla 14 de la ISO supone K ≈ 0,20.</li>
+<li>S-B02: frecuencias del plan de inspección. Son propuesta; ninguna norma leída las fija.</li>
+<li>S-B03: CIRSOC 305-2007 (a la que remite CIRSOC 301 J.3.1) no está en la biblioteca: no se leyó.</li>
+</ul></div>
+
+<div class="decision">
+ <div class="dcell"><b>Recomendación única</b><span>Toda unión estructural, pretensada a 155 kN con llave dinamométrica calibrada contra el lote real.</span> La ISO 5049-1 §6.3 dice que es "la mejor garantía contra el aflojamiento" y que así no hace falta traba adicional.</div>
+ <div class="dcell w"><b>Hallazgo 1</b><span>Con 610 N·m y bulón negro seco (K = 0,30) la precarga real queda en 102 kN, 66 % de lo calculado.</span> Por eso el par se calibra con el lote, no se toma de tabla.</div>
+ <div class="dcell b"><b>Hallazgo 2</b><span>Los 20 apoyos deslizantes cinta–puente llevan M20 sin pretensar (D-23): son los que se pueden aflojar.</span> Propuesta: buje de largo fijo y bulón pretensado contra él. Si ISO §6.2.2 les aplica, lo decide Fede.</div>
+ <div class="dcell w"><b>Mudanzas</b><span>Un 10.9 pretensado que se afloja no se vuelve a usar</span> (Kulak §4.5). Hoy esa regla está solo en el empalme del riel (D-09): se extiende a todo el puente.</div>
+</div>
+
+<h2>Apoyo deslizante cinta–puente: HOY y PROPUESTA</h2>
+<div class="viewer">
+ <div class="row"><span class="lbl">Estado</span><button id="bH" class="on">HOY</button><button id="bP">PROPUESTA</button><button id="bA">Lado a lado</button></div>
+ <div class="row"><span class="lbl">Vista</span><button data-v="iso">Isométrica</button><button data-v="front">Corte por el bulón</button><button data-v="top">Planta</button></div>
+ <div id="v"></div>
+ <div id="info"></div>
+ <div class="legend"><span><i class="sw" style="background:#9aa6b0"></i>Chapa fija (asiento del poste)</span><span><i class="sw" style="background:#c9cfd4"></i>Chapa con colisa 22×50</span><span><i class="sw" style="background:#2b5fa8"></i>Bulonería</span><span><i class="sw" style="background:#d85a30"></i>Pieza nueva: buje</span></div>
+ <p class="small">Geometría esquemática: chapas de ½″ y arandela-placa de 8 mm según ESTADO.md §10; no se tomó del STEP. Cotas y orden de capas a confirmar en el hilo de la unión cinta–puente.</p>
+</div>
+
+<h2>Qué exige cada norma (leído hoy)</h2>
+<div class="tbl"><table>
+<tr><th>Norma y cláusula</th><th>Qué dice</th><th>Qué implica acá</th></tr>
+<tr><td>ISO 5049-1:1994 §6.3</td><td>Las uniones HSFG (bulón de alta resistencia por rozamiento) con apriete controlado "ofrecen la mejor garantía contra el aflojamiento" y se recomiendan para cargas dinámicas.</td><td>Es la medida principal. Rige.</td></tr>
+<tr><td>ISO 5049-1 §6.3.1</td><td>La fuerza de apriete se garantiza con métodos que permitan controlarla: llave dinamométrica o "nut tapping method". Mínimo: caras sin pintura ni aceite y óxido quitado con cepillo de alambre.</td><td>Llave calibrada. Caras limpias, no granalladas (μ = 0,3, ya adoptado).</td></tr>
+<tr><td>ISO 5049-1 §6.3.1.2</td><td>Arandela bajo la tuerca con dureza al menos igual a la de la tuerca. <b>No se usan arandelas elásticas (Grower).</b> "Los bulones no necesitan traba especial".</td><td>Arandela templada; nada de Grower, contratuerca ni chaveta en las pretensadas.</td></tr>
+<tr><td>ISO 5049-1 tabla 14</td><td>M20 10.9: \(F = 155\) kN con \(M_a = 610\) N·m. M12 10.9: 53,3 kN con 126 N·m.</td><td>Precarga de diseño (decidida por Fede el 9 dic).</td></tr>
+<tr><td>ISO 5049-1 §6.2.2</td><td>Bulones sin ajuste ("non-fitted"): solo en uniones secundarias poco cargadas; <b>no se toleran en uniones con fatiga</b>.</td><td>Los 20 deslizantes M20 sin pretensar de la cinta (D-23) son un mecanismo deslizante. Si se les aplica §6.2.2 es una interpretación que decide Fede.</td></tr>
+<tr><td>ISO 5049-1 §7</td><td>Los HSFG según 6.3 no requieren verificación a fatiga.</td><td>Otra razón para pretensar todo. No alcanza a uniones con buje (el bulón no aprieta las chapas).</td></tr>
+<tr><td>CIRSOC 301-2018 J.3.1(a)</td><td>Uniones pretensadas obligatorias si hay "vibraciones o efectos dinámicos". Deslizamiento crítico si hay fatiga con inversión o agujero ovalado no perpendicular a la fuerza. Remite a CIRSOC 305-2007. J.3.1(b): apriete por giro de tuerca, indicador directo de tracción, llave calibrada o bulón calibrado.</td><td>Pide lo mismo que la ISO: pretensar por vibración.</td></tr>
+<tr><td>CIRSOC 301 tabla J.3.1</td><td>M20 ISO 10.9: tracción mínima 178 kN.</td><td>178 kN da 0,81·Rp0,2: supera el 0,7 normal y hasta el 0,8 excepcional de la ISO. Rige 155 kN (ISO). Como control CIRSOC, a 155 kN la unión <b>no califica como pretensada</b>: se rotula "no verifica" (pregunta ya abierta en el hilo de nudos).</td></tr>
+<tr><td>FEM 2.131 §3-2.3.3.2</td><td>"Donde hay fatiga, deberían usarse uniones por rozamiento" ("should").</td><td>Coincide.</td></tr>
+<tr><td>Kulak 2.ª ed. §4.4, §4.5, §4.7</td><td>Relajación: 2 a 11 % al soltar la llave (5 % medio) y 4 % más en 21 días. A490 (≈ 10.9): no se reutiliza (§4.5) ni se galvaniza (§4.6, fragilización por hidrógeno). §4.3: con llave calibrada va arandela bajo el elemento que gira; calibrar 3 bulones por diámetro cada día.</td><td>Marcar, no reaflojar, bulón nuevo en cada rearme.</td></tr>
+<tr><td>Shigley 9.ª ed. §8 y tabla 8-15</td><td>La vibración afloja pernos flojos; con precarga ≥ 60 % de la carga de prueba "se aflojan muy pocas veces". K (tabla 8-15): negro 0,30; galvanizado 0,20; lubricado 0,18.</td><td>155 kN = 0,76 de la carga de prueba. Comparación.</td></tr>
+</table></div>
+
+<h2>Por qué el par se calibra con el lote</h2>
+<div class="grid2">
+<div class="eqb"><div class="lbl">Tensión de apriete · ISO 5049-1 §6.3.1</div>
+\[\sigma = \frac{F}{A_s} = \frac{155\,000\ \text{N}}{245\ \text{mm}^2} = 633\ \text{MPa} = 0{,}70\,R_{p0,2}\]
+\[\text{CIRSOC: } \frac{178\,000}{245} = 727\ \text{MPa} = \boxed{0{,}81\,R_{p0,2} > 0{,}70}\]
+<span class="pill p-warn">178 kN excede el límite normal ISO: rige 155 kN</span></div>
+<div class="eqb"><div class="lbl">Precarga que da 610 N·m · Shigley ec. 8-27</div>
+\[F_i = \frac{M_a}{K\,d} = \frac{610\ \text{N·m}}{K \cdot 0{,}020\ \text{m}}\]
+<div class="tbl"><table><tr><th>Estado del bulón</th><th>K</th><th>\(F_i\)</th><th>vs 155 kN</th></tr>
+<tr><td>Negro, seco</td><td class="n">0,30</td><td class="n">102 kN</td><td><span class="pill p-bad">0,66</span></td></tr>
+<tr><td>Galvanizado (no en 10.9: Kulak §4.6)</td><td class="n">0,20</td><td class="n">152 kN</td><td><span class="pill p-ok">0,98</span></td></tr>
+<tr><td>Lubricado</td><td class="n">0,18</td><td class="n">169 kN</td><td><span class="pill p-warn">1,09</span></td></tr></table></div></div>
+</div>
+<p>El par de la tabla 14 equivale a K = 0,197. Si el lote real es negro y seco, la junta del larguero de la unión central pasa de 42 % a 64 % de deslizamiento (sigue verificando, pero sin el margen que se cree). Con lubricante, la rosca de la base F-36 recibe más de lo calculado (ya descartado: "lubricante en la rosca", DESCARTES.md da ≈ 225 kN con un K más bajo que el 0,18 de Shigley; el sentido es el mismo). En los ensayos de Shigley (tablas 8-13 y 8-14, pernos chicos a 90 N·m; extrapolado a M20) la dispersión entre bulones al mismo par es 14 % seco y 8 % lubricado: el par solo no asegura la precarga.</p>
+<p class="small">Aritmética: <code>calc_precarga.py</code> junto a este artefacto.</p>
+
+<h2>Qué se usa y qué no</h2>
+<div class="cards">
+<div class="card rec"><h3>Sí</h3><ul>
+<li>M20×60 10.9 con tuerca clase 10 y arandela templada, del mismo proveedor y lote, con certificado.</li>
+<li>Apriete con llave dinamométrica a 155 kN; par fijado con el K del lote que certifica el proveedor.</li>
+<li>Caras de contacto limpias: sin pintura, aceite ni óxido suelto.</li>
+<li>Ajuste sin juego de toda la unión primero; apriete final del centro hacia los bordes.</li>
+<li>Marca de pintura cruzando tuerca, arandela y chapa: el aflojamiento se ve sin herramientas.</li>
+<li>Bulón, tuerca y arandela nuevos cada vez que una unión pretensada se desarma. Sin galvanizar.</li>
+</ul></div>
+<div class="card no"><h3>No</h3><ul>
+<li>Arandela elástica (Grower): la ISO la prohíbe.</li>
+<li>Trabarroscas (adhesivo) en las pretensadas: criterio propio, sin norma leída. Actúa como lubricante, cambia K y descontrola la precarga; la ISO además dice que no hace falta traba.</li>
+<li>Contratuerca, tuerca almenada con chaveta: la ISO no la pide y la almenada impide dar el par exacto. Chavetas y pasadores quedan para ejes y pernos de articulación.</li>
+<li>Giro de tuerca e indicador directo de tracción (arandela DTI): la ISO §6.3.1 solo admite llave dinamométrica o "nut tapping", y estos métodos llevan a ≥ 178 kN, por encima de 0,8·Rp0,2 y de lo calculado para la rosca en F-36.</li>
+<li>Reapretar aflojando: nunca se suelta un bulón para volver a apretarlo.</li>
+</ul></div>
+</div>
+
+<h2>Uniones del puente y del carro</h2>
+<div class="tbl"><table>
+<tr><th>Unión</th><th>Estado</th><th>Hoy</th><th>Medida</th></tr>
+<tr><td>Bridas puente–testera (lateral, superior, refuerzo)</td><td><span class="pill p-ok">producción</span></td><td>M20 10.9 en base roscada F-36, 155 kN</td><td>Calibrar el par contra la base F-36 (rosca en chapa, no tuerca). Arandela templada bajo la cabeza. Marca. Si se desarma en cada mudanza, la rosca de la base se controla con calibre pasa / no pasa antes de rearmar (la testera no se reemplaza).</td></tr>
+<tr><td>Unión central: larguero (8 M20) y llaves de columnas</td><td><span class="pill p-ok">producción</span></td><td>Pretensada, deslizamiento 42 %</td><td>Ídem. Bulonería nueva en cada armado.</td></tr>
+<tr><td>Empalme del riel HEB</td><td><span class="pill p-ok">producción</span></td><td>Chapa roscada 1¼″; se cambian chapa y bulones (D-09)</td><td>Ya cumple la regla de reposición. Marca.</td></tr>
+<tr><td>Cinta–puente: 2 apoyos fijos</td><td><span class="pill p-ok">producción</span></td><td>Pretensados</td><td>Ídem.</td></tr>
+<tr><td>Cinta–puente: 20 apoyos deslizantes</td><td><span class="pill p-ok">producción</span></td><td>M20 sin pretensar en colisa 22×50</td><td><span class="pill p-warn">interpretación pendiente</span> Buje de largo fijo y bulón pretensado contra el buje (visor de arriba): resuelve el aflojamiento; la carga transversal sigue por aplastamiento. Cambia D-23.</td></tr>
+<tr><td>Motorreductores de traslación y brazo de reacción</td><td><span class="pill p-ok">producción</span></td><td>Del proveedor de la testera</td><td>Pedir par, clase y método al proveedor; marca e inspección.</td></tr>
+<tr><td>Grapa del riel del carro (M12)</td><td><span class="pill p-warn">diseño</span></td><td>Propuesta M12</td><td>M12 10.9 pretensado: 53,3 kN (tabla 14), mismo método.</td></tr>
+<tr><td>Carro–redler (4 M20), garras antivuelco, testera del carro</td><td><span class="pill p-warn">diseño</span></td><td>Sin cerrar</td><td>Se diseñan pretensadas desde el inicio. Bloques DRS: par del fabricante.</td></tr>
+</table></div>
+
+<h2>Plan de inspección (propuesta, S-B02)</h2>
+<div class="tbl"><table>
+<tr><th>Cuándo</th><th>Qué</th></tr>
+<tr><td>Al comprar</td><td>El proveedor entrega el K (o el par para 155 kN) ensayado sobre el lote. Kulak §4.3 pide calibrar 3 bulones por diámetro y por día; acá no se hacen ensayos (ESTADO §5), así que se le traslada al proveedor.</td></tr><tr><td>Al montar</td><td>Llave dinamométrica con certificado de calibración. Planilla con unión, par, operario y fecha. Marca de pintura.</td></tr>
+<tr><td>A la semana de operar</td><td>Recorrida visual de las marcas (relajación de Kulak §4.4). Un par de comprobación sería más seguro, pero choca con "sin ensayos": lo decide Fede.</td></tr>
+<tr><td>Mensual</td><td>Recorrida visual de las marcas. Marca corrida = bulón a reemplazar, no a reapretar.</td></tr>
+<tr><td>Cada mudanza</td><td>Toda unión pretensada que se desarma lleva bulonería nueva.</td></tr>
+</table></div>
+
+<h2>Preguntas a Fede</h2>
+<ol class="q">
+<li>La planta se muda cada mes (CLAUDE.md del proyecto). ¿Qué uniones del puente se desarman en cada mudanza: solo la unión central, o también bridas a la testera y cinta–puente? Define la bulonería de reposición y si la rosca de la base F-36 se reusa unas 65 veces.</li>
+<li>¿Los bulones ya están comprados? ¿Terminación y proveedor? Fija el K. Si son galvanizados, se cambian: Kulak §4.6 desaconseja el 10.9 galvanizado.</li>
+<li>El K del lote: ¿se lo pedimos al proveedor (recomendado, no es un ensayo nuestro)? ¿Se acepta un par de comprobación a la semana, o queda solo inspección visual?</li>
+<li>Apoyos deslizantes cinta–puente: ¿ISO §6.2.2 les aplica (interpretación)? ¿Paso la propuesta del buje al hilo de esa unión para calcularla? Cambia D-23.</li>
+<li>¿Agregás CIRSOC 305-2007 a la biblioteca? CIRSOC 301 J.3.1 remite a ella para la ejecución.</li>
+</ol>
+
+<details class="hist"><summary>Fuentes leídas en la sesión</summary>
+<p class="small">ISO 5049-1:1994 §6.2, §6.3 (6.3.1 a 6.3.2), tablas 12, 13 y 14 (cotejada con la página del PDF), §7.3. CIRSOC 301-2018 J.3.1(a), J.3.1(b) y tabla J.3.1. FEM 2.131/2.132:1997 §3-2.3.3.2. Kulak, Fisher y Struik, <i>Guide to Design Criteria for Bolted and Riveted Joints</i>, 2.ª ed., §4.2–4.7. Shigley, 9.ª ed. en español, §8 (carga por fatiga de uniones a tensión), tablas 8-11, 8-13, 8-14 y 8-15. Registro: DECISIONES D-06, D-09, D-21, D-23, D-49; DESCARTES (bridas, unión central); ESTADO §4, §5, §10.</p>
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const el=document.getElementById('v'),info=document.getElementById('info');
+if(!window.THREE){info.textContent='No cargó el visor 3D.';return;}
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,1,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(200,300,250);S.add(dl);
+const ctl=THREE.OrbitControls?new THREE.OrbitControls(C,R.domElement):null;
+const M=c=>new THREE.MeshStandardMaterial({color:c,metalness:.2,roughness:.7});
+const T=12.7,W=8; // chapa ½″ y arandela-placa 8 mm (mm)
+function box(g,w,h,d,c,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);g.add(m);return m}
+function cyl(g,r,h,c,x,y,z,s){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,s||32),M(c));m.position.set(x,y,z);g.add(m);return m}
+function joint(prop,ox){const g=new THREE.Group();g.position.x=ox;
+ box(g,200,T,100,0x9aa6b0,0,-T/2,0);                         // chapa fija
+ const y1=prop?T/2+0.5:T/2;                                    // con buje queda 0,5 mm de luz
+ // chapa con colisa 22×50 (cuatro tramos alrededor del hueco)
+ box(g,75,T,100,0xc9cfd4,-62.5,y1,0);box(g,75,T,100,0xc9cfd4,62.5,y1,0);
+ box(g,50,T,39,0xc9cfd4,0,y1,30.5);box(g,50,T,39,0xc9cfd4,0,y1,-30.5);
+ const yt=y1+T/2+(prop?0.5:0);
+ box(g,70,W,70,0x2b5fa8,0,yt+W/2,0);                           // arandela-placa
+ cyl(g,10,90,0x2b5fa8,0,yt-30,0);                              // bulón
+ cyl(g,16,13,0x2b5fa8,0,-T-6.5,0,6);                           // cabeza
+ cyl(g,16,16,0x2b5fa8,0,yt+W+8,0,6);                           // tuerca
+ if(prop){cyl(g,15,T+1,0xd85a30,0,T/2+0.5,0)}                 // buje: largo = chapa + 1 mm
+ return g}
+const gH=joint(false,0),gP=joint(true,0);S.add(gH,gP);
+const labs=[];function lab(t,g,x,y,z){const d=document.createElement('div');d.className='lb';d.textContent=t;el.appendChild(d);labs.push({d,g,p:new THREE.Vector3(x,y,z)})}
+lab('HOY: M20 sin pretensar',gH,0,75,0);lab('PROPUESTA: buje + M20 pretensado',gP,0,75,0);
+lab('Buje (nuevo)',gP,0,6,-45);lab('Colisa 22×50',gH,0,14,-45);
+const txt={H:'<b>HOY.</b> El M20 queda flojo para que la chapa con colisa deslice. Sin precarga, la vibración puede hacer girar la tuerca. Si ISO 5049-1 §6.2.2 (bulones sin ajuste, no tolerados con fatiga) aplica a este mecanismo es interpretación pendiente.',
+P:'<b>PROPUESTA.</b> Resuelve el aflojamiento; la fuerza transversal sigue pasando por aplastamiento con el juego de la colisa. Un buje de acero dentro de la colisa, de largo igual al espesor de la chapa más 1 mm. El M20 10.9 se pretensa a 155 kN contra el buje: la tuerca no se afloja y la chapa sigue deslizando con 0,5 mm de luz por lado. Arandela-placa de 8 mm como hoy.',
+A:'<b>Lado a lado.</b> Izquierda HOY, derecha PROPUESTA. La única pieza nueva es el buje (naranja).'};
+let mode='H';
+function set(m){mode=m;gH.visible=m!=='P';gP.visible=m!=='H';gH.position.x=m==='A'?-130:0;gP.position.x=m==='A'?130:0;
+ ['H','P','A'].forEach(k=>document.getElementById('b'+k).classList.toggle('on',k===m));info.innerHTML=txt[m];}
+['H','P','A'].forEach(k=>document.getElementById('b'+k).onclick=()=>set(k));
+const views={iso:[260,200,300],front:[0,10,420],top:[0,450,1]};
+function view(k){const v=views[k];C.position.set(v[0]*(mode==='A'?1.6:1),v[1]*(mode==='A'?1.4:1),v[2]*(mode==='A'?1.6:1));C.lookAt(0,10,0);if(ctl){ctl.target.set(0,10,0);ctl.update()}}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+function size(){const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();set('H');view('iso');
+const tmp=new THREE.Vector3();
+(function loop(){requestAnimationFrame(loop);if(ctl)ctl.update();R.render(S,C);
+ labs.forEach(l=>{if(!l.g.visible){l.d.style.display='none';return}tmp.copy(l.p).add(l.g.position).project(C);
+ l.d.style.display=tmp.z<1?'block':'none';l.d.style.left=((tmp.x+1)/2*el.clientWidth)+'px';l.d.style.top=((1-tmp.y)/2*el.clientHeight)+'px'})})();
+})();
+</script>
+</body></html>

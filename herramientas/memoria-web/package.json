@@ -1,0 +1,11 @@
+{
+  "name": "memoria-web-prototipo",
+  "private": true,
+  "description": "Prototipo de memoria de cálculo HTML -> PDF (KaTeX + Chromium). Ver ../calcbook/analisis-calcbook.md",
+  "dependencies": {
+    "katex": "^0.16.11",
+    "@fontsource/ibm-plex-sans": "^5.0.0",
+    "@fontsource/ibm-plex-sans-condensed": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0"
+  }
+}

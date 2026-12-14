@@ -9,8 +9,8 @@ Fuente de las reglas: `.claude/rules/normas-de-trabajo.md` §4, §5, §6, §7, �
 
 ## 0. Antes de empezar
 1. Correr la skill `inicio-tarea` si no se hizo: estado, decisiones vigentes, supuestos abiertos y preguntas en una sola tanda.
-2. Copiar a la carpeta de la memoria `plantillas/plantilla_memoria.tex`, `plantillas/calc.py` y `plantillas/shigley-tikz.sty`. Si falta alguna, pedirla: no reconstruirla de memoria.
-3. Si es una revisión, partir del `calc.py` de la revisión anterior, no de cero.
+2. Copiar a la carpeta de la memoria `plantillas/plantilla_memoria.tex` (Rev. 2, ya en formato C: bandas `\chequeo` y pasos `\paso`/`\pasofig`), `plantillas/calc.py` y `plantillas/shigley-tikz.sty`. Si falta alguna, pedirla: no reconstruirla de memoria.
+3. Si es una revisión, partir del `calc.py` de la revisión anterior, no de cero, y anotar en `ITERACIONES.md` qué cambió y por qué (no en la memoria).
 
 ## 1. Datos de entrada (nada sin fuente)
 Cargar en `calc.py` cada dato con su fuente en un comentario:
@@ -27,8 +27,16 @@ Cargar en `calc.py` cada dato con su fuente en un comentario:
 - Si la norma da curvas o tablas, gráfico con los puntos verificados marcados.
 - Orden de magnitud y sentido físico de cada resultado.
 
+## 2 bis. Forma (normas §7.7–7.11)
+- Estándar completo: `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (manda sobre este resumen).
+- Formato C para toda memoria: resumen con DCR arriba → datos con esquema → demanda → una verificación por modo con cabecera → pasos en bloque (qué y por qué en una línea, fórmula, valores, resultado enmarcado, referencia en cursiva). Referencia: `herramientas/calcbook/formato-memoria/g8c.py`.
+- Lector sin la menor idea del tema. Nada de fórmulas dentro de párrafos. Todo símbolo definido con unidad y origen (también en la tabla de nomenclatura). Ningún número sin justificar.
+- Impersonal ("se verifica"), sin personas ni roles: fuentes rotuladas Norma / Modelo estructural / CAD / Proveedor / Fabricante / Tercero / Decisión interna (ID) / Supuesto (ID) / Interpretación (ID).
+- Si el proyecto tiene reglas propias de memoria (Nómade: criterios de diseño del `CLAUDE.md` del subproyecto), se aplican además de estas.
+- Definitiva: sin versiones previas, cambios, errores ni iteraciones; una línea por revisión (Rev., fecha, alcance). La historia va a `ITERACIONES.md` / `LECCIONES.md` del subproyecto.
+
 ## 3. Contenido obligatorio
-Portada con franjas y tabla de casos/normas/revisión · índice · objeto y alcance · tabla de normas · datos de entrada con valores de ejemplo marcados (e) · esquemas 2D tipo plano (vista + corte acotados, convenciones IRAM, `shigley-tikz.sty`, cotas fuera de rayados y líneas) · cálculo · alternativas evaluadas · FEA si hubo (§7.6 completo) · resumen · pendientes · registro de supuestos · control de revisiones con tabla de cambios · referencias citadas.
+Portada con tabla de verificaciones y DCR, normas y revisión · índice · objeto y alcance · tabla de normas con interpretaciones (I-NN) · datos de entrada con nomenclatura · resumen de verificaciones · demanda · esquemas 2D tipo plano (vista + corte acotados, convenciones IRAM, `shigley-tikz.sty`, cotas fuera de rayados y líneas) · cálculo · alternativas evaluadas · FEA si hubo (§7.6 completo) · resumen · pendientes · supuestos vigentes · control de revisiones (una línea por revisión emitida: Rev., fecha, alcance) · referencias citadas.
 
 Debe poder seguirla alguien ajeno al proyecto: de dónde sale cada valor, aunque quede larga.
 

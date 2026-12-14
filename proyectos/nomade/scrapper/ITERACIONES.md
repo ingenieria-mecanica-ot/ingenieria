@@ -1,0 +1,55 @@
+# Iteraciones y lecciones aprendidas — Scrapper
+
+Registro interno, no entregable (D-TR15). Las memorias de cálculo son el documento definitivo y no mencionan revisiones anteriores, errores ni iteraciones; esa historia vive acá. Cada tema: qué se hizo en cada vuelta, qué se corrigió y por qué, y la lección para no repetirlo. La carpeta `memorias/<tema>/rev-N` conserva cada vuelta como antecedente interno.
+
+## Lecciones generales (traslación, dic 2026)
+1. **Leer la cláusula antes de aplicarla.** Rueda–riel del puente Rev. 3 dio desgaste 112 % con T8 porque no se leyó la tabla de C₂ y se usó P_max de los casos I a III en lugar de P_mean,II como escribe FEM 2.131 ec. (1).
+2. **Medir la geometría en el STEP, no en el catálogo.** La banda de la rueda del puente es Ø250; Ø300 es la pestaña. Con Ø300 el desgaste salía favorable de más.
+3. **Las horas de uso salen del funcionamiento, no de una estimación.** Rueda del puente: 3322 h (T5, barridas a 8 m/min, S-036) pasaron a 10 035 h (T6) con los requisitos R-01 a R-16 (D-TR9). Rueda del carro: 15 088 h (T7) → 7207 h (T6).
+4. **Factores con y sin ν.** Los mecanismos (rueda, motores) no llevan el ν de la estructura: se dividen las fuerzas de RISA por ν (D-TR10) y se muestra el uso con y sin él.
+5. **Datos finales de RISA:** V19_V2 con contrapeso 35 kN. Todo lo hecho con V19 (27,5 y 40 kN) quedó como antecedente.
+6. **El coeficiente de adherencia lo fija la norma** (ISO §3.3.4 μ 0,25 rige; FEM 0,20 control), no el catálogo del motor. FEM 3-7 es contra el arrastre por viento, no de tracción: no aplica (D-TR11).
+7. **El bulón desde abajo para sujetar la barra del carro** se recomendó el 14/12 sin chequear dos reglas permanentes: agujerea el ala del HEB (fatiga 0,93) y rosca el 1045 (lo roscado es F-36). Antes de recomendar, repasar las restricciones de `CLAUDE.md` y `ESTADO.md §5`.
+8. **La revisión independiente encuentra errores de concepto, no solo de cuentas** (tope Rev. 1: postes fuera del patín, bulones mal ubicados). Correrla antes de mostrar resultados como definitivos.
+
+## Potencia y motores de traslación del puente (`motores-traslacion-puente/`)
+| Vuelta | Fecha | Qué se hizo / corrigió |
+|---|---|---|
+| rev-0 | 9 dic | Primera versión: RISA V19 y relación de la testera dada por el responsable. |
+| rev-1 | 11 dic | Cargas V19_V2 con contrapeso 35 kN; DERECHA-CENTRO de la corrida V19_V2_Roz. Resultados prácticamente iguales. |
+| rev-2 | 14 dic | Revisión independiente (11/12) y datos del responsable: motor TEM MS112M1-4 5,5 kW a 1440 rpm; 20 m/min (R-06); adherencia rueda por rueda; ISO μ 0,25 con FEM 0,20 de control; se quitó FEM 3-7. |
+| rev-3 | 14 dic | Pasa a memoria de potencia: desglose de la fuerza por carga de RISA; caso I del mecanismo con resistencia a la traslación (FEM T.2-5.1.3, interpretación 6); controles ISO 0,03 y rampa R-08; masas rotantes; inclinación; potencia en llanta, eje y red. La revisión independiente sacó recombinaciones de BLC que mezclaban casos y agregó el bloqueo al caso II de FEM. |
+
+## Potencia de traslación del carro (`potencia-traslacion-carro/`)
+| Vuelta | Fecha | Qué se hizo / corrigió |
+|---|---|---|
+| rev-0 | 14 dic | Primera versión. La revisión independiente corrigió el par de giro sobre las pestañas: 2,3 → 5,3 kN por eje (se había tomado F·t/b en lugar de las fuerzas X de RISA en M509 y M510). |
+
+## Rueda–riel del carro (`rueda-riel-carro/`)
+| Vuelta | Fecha | Qué se hizo / corrigió |
+|---|---|---|
+| rev-0 a 2 | 24 nov – 1 dic | Cargas anteriores a V19 (chat «Diseño de testera y traslación»). |
+| rev-3 | 9 dic | Rehecha con V19 y FEM leída en la sesión; horas con el ciclo de barridas; empuje de la pestaña. |
+| rev-4 | 9 dic | Factores con y sin ν; servicio sin escalar; 20 m/min. |
+| rev-5 | 14 dic | V19_V2 con CP 35; horas R-01 a R-13 (7207 h, T6); C₁ de la tabla T.4-2.4.1.4.b; FORVIS 262 BHN como alternativa (Rm por Shigley ec. 2-21). |
+
+## Rueda–riel del puente (`rueda-riel-puente/`)
+| Vuelta | Fecha | Qué se hizo / corrigió |
+|---|---|---|
+| rev-2 | 3 dic | FEM 2.131 §4-2.4: 96 % desgaste y 65 % carga máxima, cargas anteriores. |
+| rev-3 | 8 dic | Cargas V19. Desgaste 112 % con T8, sin leer la tabla de C₂ (lección 1). |
+| rev-4 | 9 dic | FEM leída: ec. (1) con P_mean,II; C₁ de la tabla T.4-2.4.1.4.a a 25 m/min; banda Ø250 medida en el STEP (antes Ø300, la pestaña); clase T con horas. |
+| rev-5 | 9 dic | Sección de factores; servicio sin escalar; carrera de 1 m confirmada; vida 5 años. |
+| rev-6 | 11 dic | V19_V2 con CP 35 en lugar de V19 con 27,5 y 40; DERECHA-CENTRO de V19_V2_Roz (I-6). |
+| rev-7 | 14 dic | Horas de requisitos: 10 035 h T6 (antes 3322 h T5, C₂ 1,12 → 1,00); 20 m/min (C₁ 1,03 en lugar de 0,99 a 25); cargas sin ν (D-TR10); sensibilidad al material; correcciones de la revisión del 11/12. |
+
+## Tope de fin de vía del puente (`topes-fin-via-puente/`)
+| Vuelta | Fecha | Qué se hizo / corrigió |
+|---|---|---|
+| rev-0 | 11 dic | Tope sobre el patín del A75, con V19_V2. |
+| rev-1 | 14 dic | Revisión del 11/12: fuerza μΣP, arista, sección neta, rosca, placa base, torsión del poste, pared medida. La segunda revisión lo bloqueó por concepto: postes fuera del patín (z = 170). |
+| rev-2 | 14 dic | Concepto A (D-TR13; B de hormigón descartado por peso). F = 0,25·P de las 2 ruedas de un riel (I-2 rechazada); F-24 por IRAM tabla 1, 225 MPa para 16 < e ≤ 40 (I-5 rechazada); postes de 400 (antes 250), taco bajo (centro a 135, antes 175), barra y placa base 1½″, calce ⅜″, bulón a 30 de los bordes y 60 del extremo; palanqueo (Kulak), torsión en filetes, pendiente real del ala (DIN 536-1), N_a interpolada, figuras. Segunda revisión: I-7 con la menor σw/Rp (Fe 430), I-8 e I-9, rango de k, aplastamiento J.3.10, cabeza del bulón abajo. |
+
+## Sujeción de la barra del carro (`sujecion-barra-carro/`)
+- 7 dic: opciones A–E; descartadas M20 vertical y desde abajo (no entran), pasante por la pista, taco soldado (K4, riel 1,12), A55 + chapa + grapas (peso), cuñas y tornillos de presión (fricción). Quedó la grapa en C con bulón transversal (E).
+- 14 dic: se recomendó por error el bulón M12 desde abajo (lección 7); corregido el mismo día. Recomendada E; estudio en `estudio/opciones.py`.

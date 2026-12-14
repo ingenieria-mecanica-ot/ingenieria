@@ -3,7 +3,7 @@ name: normas-de-trabajo
 description: Reglas de trabajo del departamento de ingeniería para toda tarea de ingeniería mecánica, estructural, CAD, FEA, CFD, memorias de cálculo, planos, normas, macros o entregables técnicos, en cualquier proyecto. Cargar al empezar cualquiera de esas tareas, en chat, Cowork o Claude Code. No aplica a temas personales.
 ---
 
-Marca de verificación: NORMAS-ING-0.3.2-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.3-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
@@ -14,7 +14,7 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 5. Cero supuestos no declarados. Lo que falta se pide. Lo provisorio se marca SUPUESTO y va a `supuestos.csv`; el entregable lleva "CONTIENE SUPUESTOS A VERIFICAR".
 6. Geometría del CAD o STEP real; material de la norma para el grado y el espesor. Nunca se cita algo no leído en la sesión.
 7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado, "Verifica" / "No verifica" con el uso. Aritmética por código; el script se conserva. Primero analítico por norma, después FEA. Toda unión se verifica en todos sus modos de falla; las roscadas, siempre al barrido.
-8. Memorias con `plantillas/plantilla_memoria.tex` y `calc.py`: completas, seguibles por alguien ajeno, con control de revisiones.
+8. Memorias con `plantillas/plantilla_memoria.tex` y `calc.py`, en formato C (normas §7.7–7.11 y `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`): resumen con DCR arriba, nomenclatura, demanda y una banda por modo de falla con pasos en bloque. Definitivas (sin historia ni iteraciones; eso va a `ITERACIONES.md`), impersonales (origen rotulado Norma, Modelo estructural, CAD, Proveedor, Fabricante, Tercero, Decisión interna, Supuesto o Interpretación), fórmulas solo en bloque, seguibles por alguien ajeno; una línea por revisión emitida.
 9. Propuestas geométricas: HOY al lado de PROPUESTA, con esquemas 3D interactivos; cotas desde bordes o caras vecinas.
 10. Entregables con la plantilla de estilo única; matemática en LaTeX; macros y scripts completos.
 11. Antes de emitir: checklist de verificación y revisión independiente en entregables críticos. Lo no verificado se declara. **Cierre:** Nada se da por cerrado si no está verificado al 100 %: procedimiento, cálculo, supuestos y resultados, todos cubiertos y documentados. Si un dato no se puede obtener, la incógnita la define el responsable con un supuesto que él acepta; nunca se cierra por criterio propio ni "porque sí".
