@@ -217,7 +217,7 @@ def _s10p(v, a=0.707*6):
 U10p, v, w = gov('fijo', '45', _s10p)
 add('S10P', 'Soldaduras', 'Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas)', 'ISO 5049-1 §6.1, t.10',
     f'L_w = {_LP:.0f} mm; a = 4,24; N = {v[0]/1e3:.2f} kN; M_y = {v[4]/1e6:.3f}; M_z = {v[5]/1e6:.3f} kN·m (×ν)', U10p,
-    f'RISA ({donde(w)}). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos.', lc=w[3],
+    f'RISA ({donde(w)}). Filete 6 en todo el perímetro, solo en los 2 fijos.', lc=w[3],
     Uc=U10p*w_lim/(phi_w*0.6*FEXX))
 Fup, wup = iface('desl', lambda F: -F[1])          # LC 8–68 (casos I–III); 69–93 son de vuelco (revisión indep.)
 add('S13', 'Bulones', 'Bulón deslizante M20 4.6 (D-82): corte y aplastamiento', 'ISO 5049-1 §6.2.2, t.11',
@@ -440,7 +440,7 @@ for id_, g, nm in (('K1', 'fijo', 'fijo'), ('K2', 'desl', 'deslizante')):
     uc, ucv, p_, run, lc, eq = _UC[g]
     add(id_, 'Control AISC (RISA)', f'Poste {nm}: code check de RISA (UC con φ)', 'AISC 360-22 cap. H (RISA, LRFD)',
         f'UC = {uc:.3f} (ec. {eq}); corte {ucv:.3f}; sin φ: {uc*0.9:.3f}', uc,
-        f'{p_}, LC {lc}, corrida {run.replace("_", " ")}. Factores: φ = 0,9; 0,93·t; DAM. En la Rev. 6 este code check es el valor AISC que rige (D-92).', lc=lc, Uc=uc)
+        f'{p_}, LC {lc}, corrida {run.replace("_", " ")}. Factores: φ = 0,9; 0,93·t; DAM. Este code check es el valor AISC que rige (D-92).', lc=lc, Uc=uc)
     C[-1]['FS'] = round(C[-1]['nu']/(uc*0.9), 2)
 
 # ================================================================== FATIGA (clase C; caso I ÷ 1,5)

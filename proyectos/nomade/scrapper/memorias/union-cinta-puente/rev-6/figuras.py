@@ -34,7 +34,7 @@ def fig_t21():
     ax.plot(k, CV['C_c_K4'], color=RO, lw=1.4, ls='--', label='K4 · compresión')
     ax.axhline(160, color=GR, ls=':', lw=0.9); ax.text(-0.98, 163, 'tope Fe 360 = 160', color=GR, fontsize=7.5)
     ax.axvline(0, color=GR, ls=':', lw=0.9)
-    pts = [('F6bC', 'o', NA, 'F6 chapa vertical, desl. opción A'), ('F5bC', 's', VE, 'F5 filete chapa–asiento, desl. A'),
+    pts = [('F6bC', 'o', NA, 'F6 chapa vertical, deslizante'), ('F5bC', 's', VE, 'F5 filete chapa–asiento, desl. A'),
            ('F10bC', '^', AZ, 'F10 asiento, desl.'), ('F6A', 'D', '#8e44ad', 'F6 chapa vertical, fijo')]
     for i, mk, col, lab in pts:
         f = FAT[i]; det = 'K3' if i.startswith('F10') else 'K4'
@@ -45,7 +45,7 @@ def fig_t21():
     if gj.exists():                               # opción B adoptada (D-87): chapa vertical del deslizante, solo empuje (κ = 0)
         g8 = [c for c in json.loads(gj.read_text(encoding='utf-8'))['checks'] if c['id'] == 'G8'][0]
         sm = g8['U']*float(np.interp(0.0, k, CV['C_t_K4']))
-        ax.plot(0.0, sm, '*', mfc='none', mec='#1b7a3e', mew=1.4, ms=10, label=f'G8 chapa vertical, desl. opción B: σ = {dec(sm)}, σD = {dec(sm/g8["U"])}')
+        ax.plot(0.0, sm, '*', mfc='none', mec='#1b7a3e', mew=1.4, ms=10, label=f'G8 chapa vertical, deslizante: σ = {dec(sm)}, σD = {dec(sm/g8["U"])}')
     ax.set_xlim(-1, 1); ax.set_ylim(0, 175)
     ax.set_xlabel('κ = σmín / σmáx'); ax.set_ylabel('σD admisible y σmáx de servicio (MPa)')
     ax.set_title('ISO 5049-1 t.21 (clase C): σD y los puntos verificados'); grilla(ax)

@@ -131,12 +131,12 @@ CV = json.loads((DAT / 'curvas_iso5049_t20_t21.json').read_text(encoding='utf-8'
 W7 = 200*T**2/6
 s7 = Ft*43.175/W7
 add('G7', 'Chapa vertical ½″ (sin colisa): flexión por el empuje', 'ISO 5049-1 §5.3',
-    f'σ = F_t·43,2/(200·12,7²/6) = {fx(s7)} MPa ≤ 235', s7/s_lim, 'Con la opción B la chapa solo recibe el empuje por contacto (S-U11).', wT)
+    f'σ = F_t·43,2/(200·12,7²/6) = {fx(s7)} MPa ≤ 235', s7/s_lim, 'La chapa solo recibe el empuje por contacto (S-U11).', wT)
 w8 = max((c for c in COMB if c[0].startswith('V2') and c[3] == 'I'), key=lambda c: c[5])
 sm8 = w8[5]/1.5*43.175/W7; sD8 = float(_np.interp(0.0, CV['kappa'], CV['C_t_K4']))
 add('G8', 'Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje', 'ISO 5049-1 §7, t.18 (452, K4), t.21',
     f'σ_max = F_t,I/1,5·43,2/W = {fx(sm8)} MPa; σ_min = 0 (sin retroceso); κ = 0; σ_D = {fx(sD8)}', sm8/sD8,
-    'Todos los deslizantes, caso I de V2, el mayor |F_t| tomado como empuje (cualquier sentido). En la opción A, con el retroceso por el bulón, F6 daba 0,25.', w8)
+    'Todos los deslizantes, caso I de V2, el mayor |F_t| tomado como empuje (cualquier sentido).', w8)
 # G12b fatiga del metal base de la grapa en el extremo de los filetes (x = XS0): flexión de la nariz, K4 (el más severo: cota)
 w12b = max((c for c in COMB if c[0].startswith('V2') and c[3] == 'I'), key=lambda c: c[4])
 s12b = w12b[4]/1.5*(XS0 - XG0)/(BG*TG**2/6); sD12b = float(_np.interp(0.0, CV['kappa'], CV['C_t_K4']))
@@ -201,7 +201,7 @@ o.append(f'\\draw[hex] {P(X(XB-16),yt)} rectangle {P(X(XB+16),yt+13)}; \\draw[he
 for xx in ():
     o.append(f'\\draw[soldadura] {P(X(xx),T)}--{P(X(xx+(5 if xx == XS0 else -5)),T)}--{P(X(xx),T+5)}--cycle;' if xx == XS0 else
              f'\\draw[soldadura] {P(X(xx),T)}--{P(X(xx+5),T)}--{P(X(xx),T+5)}--cycle;')
-o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(25),175)} {{PROPUESTA: grapa abulonada}};')
+o.append(f'\\node[font=\\small\\bfseries,anchor=south] at {P(X(25),175)} {{Deslizante: grapa abulonada}};')
 o.append(ref((X(60) - 230 + 230, yt - 4), (X(150), yt + 40), f'grapa ½″ láser ({BG:g} a lo largo), soldada al suplemento', 'west'))
 o.append(ref((X(85), T + 10), (X(150), T + 15), f'suplemento ¾″ láser ({B:g}): 2 filetes 8 laterales con la grapa', 'west'))
 o.append(ref((X(XB + 10), -8), (X(150), -20), 'M20 HV 10.9 pretensado, mismo juego que los fijos', 'west'))

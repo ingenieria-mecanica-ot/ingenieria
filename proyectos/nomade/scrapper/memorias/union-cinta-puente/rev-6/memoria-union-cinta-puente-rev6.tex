@@ -121,7 +121,7 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Unión cinta–puente (apoyos de la cinta)}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Opción B (D-87) · STEP UCP 11/12 y CT Movil real 14/12 · formato C (D-89) · RISA V19\_V2 y V19\_Roz · AISC 360-22 rige (D-92), ISO 5049-1 de control y en fatiga · BORRADOR: a verificar}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Deslizante con grapa (D-87) · STEP UCP 11/12 y CT Movil real 14/12 · formato C (D-89) · RISA V19\_V2 y V19\_Roz · AISC 360-22 rige (D-92), ISO 5049-1 de control y en fatiga · BORRADOR: a verificar}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Unión cinta–puente} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{6}
@@ -269,7 +269,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-I-R6a–g interpretaciones de la Rev. 6 con AISC (G3, chapas en L, caras del TS, clase A, K de la cartela; I-R6d decidida); S-025 curvas de fatiga t.21 (clase C); S-U01 casos constructivos de la t.18; S-U04 carga del asiento; S-U21 fuerza de rozamiento del BLC 41 por poste; S-U02 corte en soldaduras, clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U05 acero de los tubos (y de las chapas cortadas del tubo 120); S-U08 esfuerzos de RISA con el método de análisis directo.
+I-R6a–g interpretaciones con AISC (G3, chapas en L, caras del TS, clase A, K de la cartela; I-R6d decidida); S-025 curvas de fatiga t.21 (clase C); S-U01 casos constructivos de la t.18; S-U04 carga del asiento; S-U21 fuerza de rozamiento del BLC 41 por poste; S-U02 corte en soldaduras, clase C, t.24; S-U03 sección del poste 80×80×6,35; S-U05 acero de los tubos (y de las chapas cortadas del tubo 120); S-U08 esfuerzos de RISA con el método de análisis directo.
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -290,10 +290,7 @@ Verificar la unión entre la cinta (UPN 140) y el puente (TS 80×80×6,35) en lo
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}X@{}}\toprule
 Rev. & Fecha & Cambios\\\midrule
 %% BEGIN:REVISIONES
-0–3 & 5 al 9 de diciembre de 2026 & Ver Rev. 4.\\
-4 & 10 de diciembre de 2026 & RISA V19\_V2 y V19\_Roz; opción C; 1 bulón en deslizantes (D-71); fijos de ½″ (D-72).\\
-5 & 14 de diciembre de 2026 & Geometría final de los STEP del 10/12 (asiento 94, chapa 80, calce 20×180 a 15 de la chapa, bulones a 50) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). Retroceso de $F_t$ por el bulón en la fatiga de la chapa vertical. W7 del fijo = 6. Control Shigley lado a lado. Curvas de fatiga cotejadas con el escaneo. Desarrollo completo con DCL y DCE.\\
-6 & 14 de diciembre de 2026 & Opción B adoptada (D-87): grapa soldada al suplemento con 1 M20 pretensado en los deslizantes; opción A a descartes. Bordes a 1,5\,$d$; largos de bulón por Shigley (M20×75 y M20×50). Orden de módulos de la cinta con el STEP real. Formato C (D-89): resumen con DCR y una banda por chequeo. Los chequeos de la chapa vertical del deslizante con retroceso (S11b, S12b, F5b, F6b, F10b) quedan como cota: con B la chapa solo recibe el empuje.\\
+6 & 14 de diciembre de 2026 & Emisión.\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -329,7 +326,6 @@ IRAM-IAS U 500-509-2 & UPN 140: ala con pendiente 8 \%, $t_1=7{,}6$ & Geometría
 %% BEGIN:INTERPRETACIONES
 \item Factores: esfuerzo $\times\nu$ contra $R_{p0,2}$ (equivale a $\sigma\le R_{p0,2}/\nu$ del §5.3). — D-65, D-66.
 \item Bulones pretensados: §6.3.2 al pie de la letra ($T_a$ con $N_a$ y $\nu_T$). — Norma.
-\item Bulón no calibrado del deslizante (§6.2.2, D-76): \textbf{descartado} con la opción A; la opción B (D-87) usa un bulón 10.9 pretensado. — D-87.
 \item G3: toda la fuerza a lo largo de RISA a la grapa, aplicada en la nariz (I-R6a), e interacción lineal deslizamiento–giro con el radio medio del anillo bajo la arandela (I-R6b). — \textbf{A confirmar por el responsable}.
 \item I-R6c: chapas en L y tensión combinada $\sigma$–$\tau$ (S9d, S9g): AISC 360-22 no da fórmula propia; se compara la tensión equivalente con $\phi_b F_y$ (sin el 1,5 de F11). — \textbf{A confirmar}.
 \item I-R6d (\textbf{decidida}, Fede 14/12): bulones ISO 7412 10.9 + tuerca ISO 4775 + arandelas ISO 7416 (CIRSOC 301 §A.3.2) tomados como Group 150 de AISC (misma $R_m$ que A490M, nota de la t.J3.1M), pretensados a $T_b=179$ kN (t.J3.1M) con apriete controlado (ISO 5049-1 §6.3.1). Bulonería nueva en cada mudanza: el 10.9, como el A490, no se reutiliza (Kulak, Fisher y Struik 2.ª ed. §4.5).
@@ -405,7 +401,7 @@ F9 & TS bajo el poste fijo: torsión alternada & 0{,}32 & — & \okbox\\
 F6A & Chapa vertical: pie de los filetes (metal base) (fijo, ½″, asiento 94) & 0{,}31 & — & \okbox\\
 F10A & Asiento: pie de los filetes de la chapa vertical (fijo, ½″, asiento 94) & 0{,}24 & — & \okbox\\
 F5A & Filete 5 chapa vertical–asiento (fijo, ½″, asiento 94) & 0{,}14 & — & \okbox\\
-\multicolumn{5}{@{}l}{\small\bfseries Deslizantes (20), opción B: estática, AISC 360-22 rige}\\\cmidrule(r){1-5}
+\multicolumn{5}{@{}l}{\small\bfseries Deslizantes (20): estática, AISC 360-22 rige}\\\cmidrule(r){1-5}
 \textbf{G6} & \textbf{Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)} & \textbf{0{,}87} & 1{,}00 & \okbox\\
 G1b & Grapa ½″: flexión en la sección del agujero (palanca) & 0{,}34 & 0{,}46 & \okbox\\
 G3 & Grapa + suplemento soldados: retroceso, roce a lo largo y giro (rozamiento suplemento–asiento) & 0{,}28 & 0{,}54 & \okbox\\
@@ -430,7 +426,7 @@ G15 & Grapa ½″: punzonado bajo la arandela & 0{,}03 & — & \okbox\\
 G13 & Bulón de la grapa: corte si desliza (respaldo) & 0{,}03 & — & \okbox\\
 G12 & Filetes grapa–suplemento (2 × 8, longitudinales): corte & 0{,}01 & 0{,}02 & \okbox\\
 S9bC & L asiento + chapa (deslizante): voladizo de 60 a flexión vertical & 0{,}01 & 0{,}01 & \okbox\\
-\multicolumn{5}{@{}l}{\small\bfseries Deslizantes (20), opción B: fatiga, ISO 5049-1 rige}\\\cmidrule(r){1-5}
+\multicolumn{5}{@{}l}{\small\bfseries Deslizantes (20): fatiga, ISO 5049-1 rige}\\\cmidrule(r){1-5}
 \textbf{G12b} & \textbf{Fatiga: grapa en el extremo de los filetes (flexión de la nariz)} & \textbf{0{,}35} & — & \okbox\\
 G8 & Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje & 0{,}31 & — & \okbox\\
 F6bC & Chapa vertical: pie de los filetes (metal base) (deslizante, ½″, asiento 94) & 0{,}25 & — & \okbox\\
@@ -458,13 +454,13 @@ Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} (11/12 14:31),
 \item Asiento ½″: 100 × 200 en los fijos (el cálculo de la cabeza usa 94, del lado seguro) y 148 × 200 en los deslizantes ($x=-50$ a $+98$). Los chequeos de la cabeza de los deslizantes (S9*b, S12b, F5b, F6b, F10b) también usan 94: cota.
 \item Chapa vertical 80 × 200 × ½″ en los 22 apoyos (D-75), cara interior a 24,5 del eje (alma de la UPN), chapa láser.
 \item Calce 20 × 180 × 6,35 de $-10{,}5$ a $+9{,}5$ del eje: a 15 de la cara interior de la chapa, con filete 5 a los dos lados.
-\item Fijos: 2 M20×50 ISO 7412 10.9 pretensados a 50 sobre el asiento y a $\pm60$. Deslizantes (opción B): grapa ½″ 78×64 soldada al suplemento ¾″ 60,5×80 (2 filetes de 8), 1 M20×75 ISO 7412 10.9 pretensado vertical en $x=68$; chapa vertical lisa, sin agujero.
+\item Fijos: 2 M20×50 ISO 7412 10.9 pretensados a 50 sobre el asiento y a $\pm60$. Deslizantes: grapa ½″ 78×64 soldada al suplemento ¾″ 60,5×80 (2 filetes de 8), 1 M20×75 ISO 7412 10.9 pretensado vertical en $x=68$; chapa vertical lisa, sin agujero.
 \item Cartelas G10 de 65×65×6,35 con despunte 10×10 y chaflán 32,5 (STEP, pieza 10.03.01.02): filetes de 55 contra el TS y el poste; cubrejuntas 50×150×6,35.
 \end{itemize}
 
 \begin{figure}[H]\centering
 \includegraphics[page=1,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}
-\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75; formato plano, shigley-tikz). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto. Dibujo de la cabeza común (Rev. 5): en la opción B no hay bulón por el alma y el retroceso lo toma la grapa por rozamiento (G3, sección de la grapa). Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
+\caption{DCL del apoyo deslizante en corte transversal (STEP UCP Móvil del 10/12 con las chapas de ½″ de D-75; formato plano, shigley-tikz). El ala de la UPN apoya sobre el calce; el alma, contra la cara interior de la chapa vertical. El empuje $F_t$ entra por contacto. El retroceso lo toma la grapa por rozamiento (G3, sección de la grapa). Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.}\label{fig:dclapoyo}
 \end{figure}
 
 % =====================================================================
@@ -570,7 +566,7 @@ Grupo de líneas sobre el contorno del 80×80 (partes planas; en el fijo, 6 en t
 \chequeo{S10 — Filete asiento–poste (6, contorno), fijo}{M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5 · corrida V19\_Roz, caso II}{168,5~MPa}{216,0~MPa}{0{,}78}{\okbox}
 \paso{Fórmula, valores y resultado}{\ensuremath{k_{ds}} = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2{,}4). RISA V19\_Roz (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5); máx. est. 4–5 (cota). Controles: FS limpio ISO 1{,}51; Shigley $n=2{,}55$.}{\par\hspace*{1.2em}\ensuremath{f_{w}} = 168,5 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); \ensuremath{φR_{n}}/\ensuremath{A_{we}} = φ·0,60·\ensuremath{F_{EXX}}·\ensuremath{k_{ds}} = 0,75·0,60·480·1,0 = 216,0 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.1, t.10): \ensuremath{σ_{w,t}} = 143{,}7; \ensuremath{σ_{w,c}} = 166{,}8; \ensuremath{τ_{w}} = 23{,}7 MPa — uso 0{,}88.\par}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \chequeo{S10P — Filete asiento–poste del fijo: 6 en todo el perímetro (con esquinas)}{M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5 · corrida V19\_Roz, caso II}{102,3~MPa}{216,0~MPa}{0{,}47}{\okbox}
-\paso{Fórmula, valores y resultado}{\ensuremath{k_{ds}} = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2{,}4). RISA (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Propuesta 10/12: filete 6 y perímetro completo solo en los 2 fijos. Controles: FS limpio ISO 2{,}20.}{\par\hspace*{1.2em}\ensuremath{f_{w}} = 102,3 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); \ensuremath{φR_{n}}/\ensuremath{A_{we}} = φ·0,60·\ensuremath{F_{EXX}}·\ensuremath{k_{ds}} = 0,75·0,60·480·1,0 = 216,0 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.1, t.10): \ensuremath{L_{w}} = 298 mm; a = 4,24; N = 10{,}70 kN; \ensuremath{M_{y}} = 0{,}007; \ensuremath{M_{z}} = -3{,}316 kN·m (×ν) — uso 0{,}60.\par}{AISC 360-22 J2.4 (J2-4), t.J2.5}
+\paso{Fórmula, valores y resultado}{\ensuremath{k_{ds}} = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2{,}4). RISA (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Filete 6 en todo el perímetro, solo en los 2 fijos. Controles: FS limpio ISO 2{,}20.}{\par\hspace*{1.2em}\ensuremath{f_{w}} = 102,3 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); \ensuremath{φR_{n}}/\ensuremath{A_{we}} = φ·0,60·\ensuremath{F_{EXX}}·\ensuremath{k_{ds}} = 0,75·0,60·480·1,0 = 216,0 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.1, t.10): \ensuremath{L_{w}} = 298 mm; a = 4,24; N = 10{,}70 kN; \ensuremath{M_{y}} = 0{,}007; \ensuremath{M_{z}} = -3{,}316 kN·m (×ν) — uso 0{,}60.\par}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \chequeo{S10b — Filete asiento–poste (5, contorno), deslizante}{M282, LC 97, corrida DERECHA 35, est. 4 · corrida V19\_Roz, caso II}{25,2~MPa}{216,0~MPa}{0{,}12}{\okbox}
 \paso{Fórmula, valores y resultado}{\ensuremath{k_{ds}} = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2{,}4). RISA V19\_Roz (M282, LC 97, corrida DERECHA 35, est. 4); máx. est. 4–5 (cota). Controles: FS limpio ISO 9{,}31.}{\par\hspace*{1.2em}\ensuremath{f_{w}} = 25,2 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); \ensuremath{φR_{n}}/\ensuremath{A_{we}} = φ·0,60·\ensuremath{F_{EXX}}·\ensuremath{k_{ds}} = 0,75·0,60·480·1,0 = 216,0 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.1, t.10): \ensuremath{σ_{w,t}} = 11{,}0; \ensuremath{σ_{w,c}} = 22{,}8; \ensuremath{τ_{w}} = 11{,}0 MPa — uso 0{,}14.\par}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \chequeo{F12 — Filete asiento–poste (fijo)}{corrida V19\_V2}{—}{—}{0{,}68}{\okbox}
@@ -581,12 +577,12 @@ Grupo de líneas sobre el contorno del 80×80 (partes planas; en el fijo, 6 en t
 Shigley (t.9-2, patrón 6, rectángulo 80×80): \ensuremath{τ_{V}} = |V|/A = 6{,}9; \ensuremath{τ_{N}}+M = |N|/A + (|\ensuremath{M_{y}}| + |\ensuremath{M_{z}}|)·40/I = 74{,}9; τ = 75{,}3 MPa; aporte: n = 0,577·393/τ = 3{,}01; metal base sobre el cateto (τ·0,707): n = 0,577·235/(0,707 τ) = 2{,}55.
 
 % =====================================================================
-\section{Deslizante adoptado: grapa abulonada (D-87)}
+\section{Apoyo deslizante: grapa abulonada (D-87)}
 % =====================================================================
-Adoptado por el responsable el 11/12 (D-87). La opción A (bulón 4.6 sin pretensar por chapa y alma, en colisa) no cumple ISO 5049-1 §6.2.2 ni CIRSOC 301 J.1.10(d) y J.3.1(b): recibe levantamiento y retroceso alternados con vibración (ver DESCARTES). La UPN se retiene con una grapa de ½″ (78×64) soldada con 2 filetes de 8 a un suplemento de ¾″ (60,5×80), apretados contra el asiento ½″ ampliado a 148×200 por 1 M20×75 ISO 7412 10.9 pretensado a 68 del eje del poste (30 al canto, 1,5\,$d$). Las tres piezas son de corte láser. Cada verificación usa la combinación de RISA (V19\_V2 o V19\_Roz) que la gobierna, con levantamiento, retroceso y fuerza a lo largo de esa misma combinación; en el bulón y el rozamiento, esfuerzo $\times\nu$ dividido por $\nu$ contra $N_a$ y $T_a$, como en S15. Supuestos e interpretaciones: S-U25 (la cinta toma el par del levantamiento excéntrico), S-U26 (juego ISO 7412 + 4775 + 7416; M20×75), S-U27 (UPN F-24), S-U28 (caras sin pintura), I-R6a e I-R6b (G3). En la figura, HOY es la opción A descartada.
+La UPN se retiene con una grapa de ½″ (78×64) soldada con 2 filetes de 8 a un suplemento de ¾″ (60,5×80), apretados contra el asiento ½″ ampliado a 148×200 por 1 M20×75 ISO 7412 10.9 pretensado a 68 del eje del poste (30 al canto, 1,5\,$d$). Las tres piezas son de corte láser. Cada verificación usa la combinación de RISA (V19\_V2 o V19\_Roz) que la gobierna, con levantamiento, retroceso y fuerza a lo largo de esa misma combinación; en el bulón y el rozamiento, esfuerzo $\times\nu$ dividido por $\nu$ contra $N_a$ y $T_a$, como en S15. Supuestos e interpretaciones: S-U25 (la cinta toma el par del levantamiento excéntrico), S-U26 (juego ISO 7412 + 4775 + 7416; M20×75), S-U27 (UPN F-24), S-U28 (caras sin pintura), I-R6a e I-R6b (G3).
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth]{grapa-union-cinta-puente.pdf}
-\caption{HOY (bulón por el alma, sin pretensar) y PROPUESTA (grapa abulonada pretensada), corte transversal, formato plano.}\label{fig:grapa}
+\includegraphics[trim=390 0 0 0,clip,width=0.75\linewidth]{grapa-union-cinta-puente.pdf}
+\caption{Apoyo deslizante: grapa abulonada pretensada, corte transversal, formato plano.}\label{fig:grapa}
 \end{figure}
 \chequeo{G1 — Grapa ½″: flexión de la nariz por el levantamiento}{M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO\_35 (caso III)}{26,0~MPa}{317,2~MPa}{0{,}08}{\okbox}
 \paso{Fórmula, valores y resultado}{Carga en la punta de la nariz (cota).}{\par\hspace*{1.2em}Faja rectangular: σ = M/S = 26,0 MPa ×ν ≤ \ensuremath{φ_{b}}·1,5\ensuremath{F_{y}} = 317,2 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §5.3): σ = \ensuremath{F_{up}}·17,5/(64·12,7²/6) = 26,0 MPa ≤ 235 — uso 0{,}11.\par}{AISC 360-22 F11.1 (F11-1), F1}
@@ -609,9 +605,9 @@ Adoptado por el responsable el 11/12 (D-87). La opción A (bulón 4.6 sin preten
 \chequeo{G4 — Asiento ½″ ampliado (148): voladizo cara del poste – bulón}{M649, LC 55, V2 RUEDA IZQ - CENTRO DERECHO\_35 (caso III)}{34,6~MPa}{317,2~MPa}{0{,}11}{\okbox}
 \paso{Fórmula, valores y resultado}{}{\par\hspace*{1.2em}Faja rectangular: σ = M/S = 34,6 MPa ×ν ≤ \ensuremath{φ_{b}}·1,5\ensuremath{F_{y}} = 317,2 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §5.3): M = N·(68 − 40) = 0,186 kN·m (cota); σ = M/(200·12,7²/6) = 34,6 MPa ≤ 235 — uso 0{,}15.\par}{AISC 360-22 F11.1 (F11-1), F1}
 \chequeo{G7 — Chapa vertical ½″ (sin colisa): flexión por el empuje}{M282, LC 22, V19\_Roz DERECHA-CENTRO\_35 (caso II)}{24,0~MPa}{317,2~MPa}{0{,}08}{\okbox}
-\paso{Fórmula, valores y resultado}{Con la opción B la chapa solo recibe el empuje por contacto (S-U11).}{\par\hspace*{1.2em}Faja rectangular: σ = M/S = 24,0 MPa ×ν ≤ \ensuremath{φ_{b}}·1,5\ensuremath{F_{y}} = 317,2 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §5.3): σ = \ensuremath{F_{t}}·43,2/(200·12,7²/6) = 24,0 MPa ≤ 235 — uso 0{,}10.\par}{AISC 360-22 F11.1 (F11-1), F1}
+\paso{Fórmula, valores y resultado}{La chapa solo recibe el empuje por contacto (S-U11).}{\par\hspace*{1.2em}Faja rectangular: σ = M/S = 24,0 MPa ×ν ≤ \ensuremath{φ_{b}}·1,5\ensuremath{F_{y}} = 317,2 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §5.3): σ = \ensuremath{F_{t}}·43,2/(200·12,7²/6) = 24,0 MPa ≤ 235 — uso 0{,}10.\par}{AISC 360-22 F11.1 (F11-1), F1}
 \chequeo{G8 — Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje}{M282, LC 11, V2 DERECHA-CENTRO\_35 (caso I)}{—}{—}{0{,}31}{\okbox}
-\paso{Fórmula, valores y resultado}{Todos los deslizantes, caso I de V2, el mayor |\ensuremath{F_{t}}| tomado como empuje (cualquier sentido). En la opción A, con el retroceso por el bulón, F6 daba 0,25.}{\par\hspace*{1.2em}\ensuremath{σ_{max}} = \ensuremath{F_{t}},I/1,5·43,2/W = 14,2 MPa; \ensuremath{σ_{min}} = 0 (sin retroceso); κ = 0; \ensuremath{σ_{D}} = 45,3\par}{ISO 5049-1 §7, t.18 (452, K4), t.21}
+\paso{Fórmula, valores y resultado}{Todos los deslizantes, caso I de V2, el mayor |\ensuremath{F_{t}}| tomado como empuje (cualquier sentido).}{\par\hspace*{1.2em}\ensuremath{σ_{max}} = \ensuremath{F_{t}},I/1,5·43,2/W = 14,2 MPa; \ensuremath{σ_{min}} = 0 (sin retroceso); κ = 0; \ensuremath{σ_{D}} = 45,3\par}{ISO 5049-1 §7, t.18 (452, K4), t.21}
 \chequeo{G12b — Fatiga: grapa en el extremo de los filetes (flexión de la nariz)}{M647, LC 11, V2 RUEDA IZQ - CENTRO DERECHO\_35 (caso I)}{—}{—}{0{,}35}{\okbox}
 \paso{Fórmula, valores y resultado}{Todos los deslizantes, caso I de V2. Se toma K4 (grupo de entalla más severo de t.18) en lugar de clasificar el extremo del filete longitudinal: cota.}{\par\hspace*{1.2em}\ensuremath{σ_{max}} = \ensuremath{F_{up}},I/1,5·17,5/(64·12,7²/6) = 16,1 MPa; \ensuremath{σ_{min}} = 0; κ = 0; \ensuremath{σ_{D}} = 45,3\par}{ISO 5049-1 §7, t.18 (K4, cota), t.21}
 \chequeo{G6 — Distancias a borde del agujero Ø22 (grapa, suplemento, asiento)}{corrida V19\_V2 / V19\_Roz}{26~mm (mín.)}{30~mm}{0{,}87}{\okbox}
@@ -631,10 +627,9 @@ Adoptado por el responsable el 11/12 (D-87). La opción A (bulón 4.6 sin preten
 \paso{Fórmula, valores y resultado}{Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). \ensuremath{T_{b}} = 179 kN (t.J3{,}1M; D-93: bulonería ISO 10{,}9 nueva en cada mudanza, apriete controlado). RISA (M308, LC 115, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 5). Todo el par a los bulones (sin el apoyo del ala en el asiento): cota. §6.3.2 al pie de la letra (2.ª revisión independiente). Controles: FS limpio ISO 1{,}57.}{\par\hspace*{1.2em}R = 28,3 kN por bulón ×ν; \ensuremath{T_{u}} = 1,4 kN. Deslizamiento: \ensuremath{k_{sc}} = 1 − \ensuremath{T_{u}}/(\ensuremath{D_{u}}·\ensuremath{T_{b}}·\ensuremath{n_{b}}) = 0,993; \ensuremath{φR_{n}} = 1,00·μ·\ensuremath{D_{u}}·\ensuremath{h_{f}}·\ensuremath{T_{b}}·\ensuremath{n_{s}}·\ensuremath{k_{sc}} = 1,00·0,30·1,13·1,0·179·1·0,993 = 60,3 kN. Corte: \ensuremath{φF_{nv}}·\ensuremath{A_{b}} = 0,75·470·314 = 110,7 kN. Chapa ½″: φ·mín(2,4\ensuremath{dtF_{u}}; 1,2\ensuremath{l_{c}}·t·\ensuremath{F_{u}}) con \ensuremath{l_{c}} = 29,0 = 112,7 kN. Alma UPN (t 7,0): φ·2,4\ensuremath{dtF_{u}} = 85,7 kN\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.3.1, §6.3.2, t.12): \ensuremath{V_{y}} = 12{,}23 kN; \ensuremath{M_{z}} = -3{,}32 kN·m; R = √((\ensuremath{V_{y}}/2)² + (\ensuremath{M_{z}}/120)²) = 28{,}3 kN; N = |\ensuremath{V_{z}}|/2 + |\ensuremath{M_{y}}|/(2·50) = 1{,}4 kN; ν = 1{,}33; \ensuremath{N_{a}} = 0,12·900·245/(ν·0,40) = 49{,}7 kN; \ensuremath{T_{a}} = (F − \ensuremath{N_{a}})·0,3/\ensuremath{ν_{T}} = 25{,}1 kN (§6.3.1, §6.3.2, t.12, t.13, t.15); R/ν = 21{,}3 kN ≤ \ensuremath{T_{a}} — uso 0{,}85.\par}{AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), J3.7 (J3-1, t.J3.2), J3.11 (J3-6a, J3-6c), t.J3.1M}
 
 
-\textbf{Deslizante (opción B, D-87): 1 M20×75 ISO 7412 10.9 pretensado} en la grapa, a 68 del eje del poste y 30 del canto exterior (1,5\,$d$, Shigley §8-12; CIRSOC t.J.3.4 = 26 de control). Aprieta grapa ½″ + suplemento ¾″ + asiento ½″ con 2 arandelas ISO 7416 de 4 y tuerca ISO 4775 ($l=52{,}45$; sobresalen 4,55: Shigley t.8-7, ec.~8-14). Toma el levantamiento por palanca de la nariz (G2) y el retroceso de $F_t$ por rozamiento suplemento–asiento sin pintura (G3, ISO §6.3.1, $\mu=0{,}30$). La opción A (bulón 4.6 sin pretensar en colisa, D-76) quedó descartada: no cumple ISO 5049-1 §6.2.2 ni CIRSOC 301 J.1.10(d).
-Verificaciones G2 y G3 en la sección de la grapa.
+\textbf{Deslizante (D-87): 1 M20×75 ISO 7412 10.9 pretensado} en la grapa, a 68 del eje del poste y 30 del canto exterior (1,5\,$d$, Shigley §8-12; CIRSOC t.J.3.4 = 26 de control). Aprieta grapa ½″ + suplemento ¾″ + asiento ½″ con 2 arandelas ISO 7416 de 4 y tuerca ISO 4775 ($l=52{,}45$; sobresalen 4,55: Shigley t.8-7, ec.~8-14). Toma el levantamiento por palanca de la nariz (G2) y el retroceso de $F_t$ por rozamiento suplemento–asiento sin pintura (G3, ISO §6.3.1, $\mu=0{,}30$). Verificaciones G2 y G3 en la sección de la grapa.
 
-\textbf{Modos de la unión B: qué cubre esta revisión y qué queda abierto (normas §6.6 y §15.1):}
+\textbf{Modos de la unión del deslizante: verificados y abiertos (normas §6.6 y §15.1):}
 \begin{enumerate}[nosep]
 \item Corte del bulón si desliza (G13), aplastamiento y desgarro de la grapa y del asiento (G14) y punzonado de la grapa bajo la arandela (G15): verificados con AISC 360-22 J3.7, J3.11 y J4.2.
 \item Metal base de los filetes W10: AISC 360-22 J2.4 dice que no hace falta verificarlo en filetes. Mínimo de la t.J2.4 de AISC: 6 (chapa más delgada ½″ y más gruesa ¾″ caen en el mismo rango); el filete es de 8: cumple.
@@ -656,7 +651,7 @@ Deslizante B, al canto exterior (grapa, suplemento, asiento) & D-87: $1{,}5\,d$ 
 Deslizante B, hacia el ala (suplemento desde $x=37{,}5$) & ídem & 30 & 30,5 & \cumple\\
 Deslizante B, a lo largo de la cinta (grapa 64 / suplemento 80) & ídem & 30 & 32 / 40 & \cumple\\
 \bottomrule\end{tabular}\end{center}
-Bordes cortados con láser (D-84). Rige 1,5\,$d$ = 30 en todos los bordes (D-87, Shigley §8-12); la CIRSOC 301 t.J.3.4 (26 con borde cortado térmicamente) queda como control y la ISO 5049-1 no da mínimo. Ya no hay agujeros ovalados: la opción B usa agujeros normales Ø22.
+Bordes cortados con láser (D-84). Rige 1,5\,$d$ = 30 en todos los bordes (D-87, Shigley §8-12); la CIRSOC 301 t.J.3.4 (26 con borde cortado térmicamente) queda como control y la ISO 5049-1 no da mínimo.
 
 
 % =====================================================================
@@ -678,9 +673,9 @@ Scripts: \texttt{modulos/orden\_libre.py} (todos los órdenes), \texttt{modulos/
 \chequeo{S2 — Poste deslizante: flexión biaxial en la base}{M282, LC 22, corrida DERECHA-CENTRO 35, est. 1 · corrida V19\_Roz, caso II}{—}{—}{0{,}14}{\okbox}
 \paso{Fórmula, valores y resultado}{Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22). RISA V19\_Roz (M282, LC 22, corrida DERECHA-CENTRO 35, est. 1). Esquina: las dos flexiones suman (cota). Controles: FS limpio ISO 8{,}34.}{\par\hspace*{1.2em}Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §5.3, t.6): N = 4{,}54 kN; My = 0{,}854; Mz = 0{,}498 kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = 37{,}5 MPa ≤ 235 — uso 0{,}16.\par}{AISC 360 cap. H (code check RISA-3D)}
 \chequeo{K1 — Poste fijo: code check de RISA (UC con φ)}{corrida V19\_Roz, caso II}{—}{—}{0{,}43}{\okbox}
-\paso{Fórmula, valores y resultado}{Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22). M306, LC 18, corrida IZQUIERDA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. En la Rev. 6 este code check es el valor AISC que rige (D-92). Controles: FS limpio ISO 3{,}47.}{\par\hspace*{1.2em}Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426\par\hspace*{1.2em}\textit{Control ISO 5049-1} (AISC 360-22 cap. H (RISA, LRFD)): UC = 0{,}426 (ec. H1-1b); corte 0{,}188; sin φ: 0{,}383 — uso 0{,}43.\par}{AISC 360 cap. H (code check RISA-3D)}
+\paso{Fórmula, valores y resultado}{Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22). M306, LC 18, corrida IZQUIERDA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. Este code check es el valor AISC que rige (D-92). Controles: FS limpio ISO 3{,}47.}{\par\hspace*{1.2em}Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,426\par\hspace*{1.2em}\textit{Control ISO 5049-1} (AISC 360-22 cap. H (RISA, LRFD)): UC = 0{,}426 (ec. H1-1b); corte 0{,}188; sin φ: 0{,}383 — uso 0{,}43.\par}{AISC 360 cap. H (code check RISA-3D)}
 \chequeo{K2 — Poste deslizante: code check de RISA (UC con φ)}{corrida V19\_Roz, caso II}{—}{—}{0{,}14}{\okbox}
-\paso{Fórmula, valores y resultado}{Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22). M282, LC 22, corrida DERECHA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. En la Rev. 6 este code check es el valor AISC que rige (D-92). Controles: FS limpio ISO 10{,}71.}{\par\hspace*{1.2em}Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138\par\hspace*{1.2em}\textit{Control ISO 5049-1} (AISC 360-22 cap. H (RISA, LRFD)): UC = 0{,}138 (ec. H1-1b); corte 0{,}040; sin φ: 0{,}124 — uso 0{,}14.\par}{AISC 360 cap. H (code check RISA-3D)}
+\paso{Fórmula, valores y resultado}{Edición de AISC 360 que aplica RISA-3D V19: a confirmar (D-92 fija 360-22). M282, LC 22, corrida DERECHA-CENTRO 35. Factores: φ = 0,9; 0,93·t; DAM. Este code check es el valor AISC que rige (D-92). Controles: FS limpio ISO 10{,}71.}{\par\hspace*{1.2em}Code check de RISA-3D V19 (AISC 360, H1-1) del poste: 0,138\par\hspace*{1.2em}\textit{Control ISO 5049-1} (AISC 360-22 cap. H (RISA, LRFD)): UC = 0{,}138 (ec. H1-1b); corte 0{,}040; sin φ: 0{,}124 — uso 0{,}14.\par}{AISC 360 cap. H (code check RISA-3D)}
 \chequeo{S3 — Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo}{M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1 · corrida V19\_V2, caso I}{44,2~MPa}{216,0~MPa}{0{,}20}{\okbox}
 \paso{Fórmula, valores y resultado}{\ensuremath{k_{ds}} = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2{,}4). RISA V2 (M306, LC 11, corrida IZQUIERDA-CENTRO 35, est. 1). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 5 doble de 55 sobre el TS; frentes filete 6. S3, S6, S8 y S8b se verifican en el fijo, que gobierna (deslizante: S3 ≈ 0,12, \ensuremath{F_{c}} ≈ 6 kN). Controles: FS limpio ISO 5{,}64.}{\par\hspace*{1.2em}\ensuremath{f_{w}} = 44,2 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); \ensuremath{φR_{n}}/\ensuremath{A_{we}} = φ·0,60·\ensuremath{F_{EXX}}·\ensuremath{k_{ds}} = 0,75·0,60·480·1,0 = 216,0 MPa\par\hspace*{1.2em}\textit{Control ISO 5049-1} (ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2{,}5): \ensuremath{I_{w}} = 5{,}61e6 mm⁴; \ensuremath{A_{w}} = 1241 mm²; \ensuremath{σ_{wcp}} = 45{,}0 MPa ≤ 168{,}9 — uso 0{,}27.\par}{AISC 360-22 J2.4 (J2-4), t.J2.5}
 \chequeo{S4 — Cubrejuntas 50×150, fijo: filete al TS y chapa}{M306, LC 35, corrida RUEDA DER - CENTRO IZQUIERDO 35, est. 1 · corrida V19\_Roz, caso II}{104,5~MPa}{211,5~MPa}{0{,}49}{\okbox}
@@ -708,21 +703,6 @@ Scripts: \texttt{modulos/orden\_libre.py} (todos los órdenes), \texttt{modulos/
 \chequeo{F11 — TS bajo el poste fijo: tensión normal global en los pies de filete}{corrida V19\_V2}{—}{—}{0{,}61}{\okbox}
 \paso{Fórmula, valores y resultado}{Extremos de toda la barra M42 (cota). Controles: FS limpio ISO 1{,}63.}{\par\hspace*{1.2em}\ensuremath{σ_{max}} = -32{,}4; \ensuremath{σ_{min}} = 26{,}4; κ = -0{,}82; \ensuremath{σ_{D}} = 53{,}0\par}{ISO 5049-1 §7, t.18 (345, K3), t.21}
 
-
-% =====================================================================
-\section{Sensibilidad y alternativas para F6}
-% =====================================================================
-La tensión de la chapa vertical es $\sigma\propto e/(b\,t^2)$ y el admisible de fatiga K4 clase C con $\kappa<0$ ronda los 30~MPa. La revisión independiente señaló dos datos que el cálculo no puede fijar y que mueven F6: \textbf{el ancho efectivo $b$} con que la chapa toma el retroceso, que entra por un solo bulón y su arandela (S-U17: el cálculo usa $b=200$; abriendo a 45° desde la arandela de 80 resulta $\approx180$, y desde la arandela del bulón $\approx137$), y \textbf{la posición del contacto} en el empuje (S-U11: repartido o en el borde superior, brazo 80). Con esta tabla el responsable eligió ½″ en los deslizantes (D-75): es la única opción que verifica en todo el rango, sin depender de S-U11 ni de S-U17.
-\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{fig/fig_sens.pdf}\caption{Uso a fatiga F6 del deslizante según el largo (ancho efectivo) $L$ de la chapa vertical: 6,35 con el bulón a 50 (STEP 10/12) y a 45, descartadas, y ½″ (adoptada, D-75). Escalado de la tensión de calc.py con $\sigma\propto 1/(L\,t^2)$ y $\kappa$ de la misma combinación. La tabla siguiente agrega la posición del contacto y el bisel en K.}\label{fig:sens}\end{figure}\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule Chapa vertical del deslizante & $b=200$, repartido & $b=180$, repartido & $b=137$, repartido & $b=137$, en el borde\\\midrule
-6,35 filete (452, K4) & 1{,}02 & 1{,}13 & 1{,}48 & 2{,}13\\
-6,35 bisel en K (352, K3) & 0{,}56 & 0{,}62 & 0{,}82 & 1{,}20\\
-½″ filete (452, K4) & 0{,}25 & 0{,}28 & 0{,}37 & 0{,}53\\
-\bottomrule\end{tabular}\end{center}
-\begin{enumerate}[nosep]
-\item \textbf{Deslizante de ½″ (adoptada, D-75)}: verifica en todo el rango (peor 0{,}53). Es la única que cierra sin depender de S-U11 ni de S-U17.
-\item \textbf{Bisel en K} (caso 352, K3; lámina de detalles): verifica con contacto repartido o con $b\ge180$; con $b=137$ y contacto en el borde da 1{,}20. Depende de los dos supuestos.
-\item Bajar el bulón a 45 o alargar la chapa a 220: descartadas. Con un solo bulón el ancho efectivo no crece con el largo, y el brazo no es el único término que gobierna.
-\end{enumerate}
 
 % =====================================================================
 \section{Control del relevamiento de las curvas de fatiga}
@@ -806,7 +786,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} Configuración adoptada (D-75, D-87): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \textbf{chapa vertical 80×200 de ½″ en los 22; asiento ½″ 100×200 en los fijos y 148×200 en los deslizantes}, calce 20×180×6,35 con doble filete, poste de 190,95, en los deslizantes grapa ½″ 78×64 soldada al suplemento ¾″ 60,5×80 (2 filetes de 8) con 1 M20×75 ISO 7412 10.9 pretensado a 30 del canto (opción B, D-87; la opción A con bulón 4.6 sin pretensar queda descartada por ISO §6.2.2 y CIRSOC J.1.10(d)), y 2 M20×50 ISO 7412 10.9 pretensados en los fijos a 50 del asiento, con el alma de la UPN sin pintura (S-U28). Orden de módulos de la cinta: 2-2-6 (girado)-2-3-2-3 desde el tensor (§ Orden de módulos). Máximo estático AISC 0{,}78 (S10); máximo ISO de control 1{,}00 (G6: regla de detalle, borde exactamente igual al mínimo adoptado), máximo a fatiga 0{,}68 (F12). Fijar los 22 apoyos no conviene (corrida V19\_V2\_Fijo: el larguero de la cinta llega a 3,29). \textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77).
+\textbf{Recomendación.} Configuración adoptada (D-75, D-87): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \textbf{chapa vertical 80×200 de ½″ en los 22; asiento ½″ 100×200 en los fijos y 148×200 en los deslizantes}, calce 20×180×6,35 con doble filete, poste de 190,95, en los deslizantes grapa ½″ 78×64 soldada al suplemento ¾″ 60,5×80 (2 filetes de 8) con 1 M20×75 ISO 7412 10.9 pretensado a 30 del canto (D-87), y 2 M20×50 ISO 7412 10.9 pretensados en los fijos a 50 del asiento, con el alma de la UPN sin pintura (S-U28). Orden de módulos de la cinta: 2-2-6 (girado)-2-3-2-3 desde el tensor (§ Orden de módulos). Máximo estático AISC 0{,}78 (S10); máximo ISO de control 1{,}00 (G6: regla de detalle, borde exactamente igual al mínimo adoptado), máximo a fatiga 0{,}68 (F12). Fijar los 22 apoyos no conviene (corrida V19\_V2\_Fijo: el larguero de la cinta llega a 3,29). \textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77).
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -815,7 +795,7 @@ Elemento & Resultado & Estado\\\midrule
 \begin{tabularx}{\linewidth}{@{}lp{2.6cm}p{2.8cm}p{3.0cm}Xp{1.5cm}@{}}\toprule
 ID & Dato & Valor adoptado & Justificación / fuente & Impacto & Estado\\\midrule
 %% BEGIN:TABLA_SUPUESTOS
-I-R6a–g & Interpretaciones de la Rev. 6 con AISC (G3, chapas en L, caras del TS, clase A, K de la cartela; I-R6d decidida) & ver Criterios & AISC 360-22, leída 14/12 & G3, S6, S7, S8, S9d, S9g, S15 & a definir\\
+I-R6a–g & Interpretaciones con AISC (G3, chapas en L, caras del TS, clase A, K de la cartela; I-R6d decidida) & ver Criterios & AISC 360-22, leída 14/12 & G3, S6, S7, S8, S9d, S9g, S15 & a definir\\
 S-025 & Curvas de fatiga t.21 (clase C) & relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2 & ISO 5049-1 t.21, cotejo 10/12 & fatiga & a verificar\\
 S-U26 & Juego de bulonería y largos & ISO 7412 10.9 + ISO 4775 (H 18) + 2 ISO 7416 (4); M20×75 deslizante, M20×50 fijo & CIRSOC 301 §A.3.2; Shigley t.8-7 y ec. 8-14 (D-87) & G2, G3, S15 & cerrado\\
 S-U27 & Material de la UPN 140 de la cinta & F-24 ($R_{p0,2}=235$) & Fede 11/12 & G9, G11 & cerrado\\
@@ -881,7 +861,6 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \section{Scripts de cálculo}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:SCRIPTS
-\item \texttt{\_genera\_calc.py} y \texttt{\_shigley\_block.py}: arman \texttt{calc.py} de la Rev.~5 desde la Rev.~4 (cambios trazables).
 \item \texttt{calc.py}: todas las verificaciones (\texttt{checks\_v5.json}; con \texttt{DATOS=V19\_Roz}, \texttt{checks\_v5\_roz.json}).
 \item \texttt{grapa.py}: verificaciones ISO de la grapa del deslizante B (\texttt{grapa.json}).
 \item \texttt{aisc\_union.py}: verificación AISC 360-22 que rige la estática (\texttt{aisc.json}).
