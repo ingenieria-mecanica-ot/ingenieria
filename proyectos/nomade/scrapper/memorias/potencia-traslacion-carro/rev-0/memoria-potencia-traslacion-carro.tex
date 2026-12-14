@@ -138,7 +138,7 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Potencia de traslación del carro del redler}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Scrapper · ruedas motrices, frenos y motor}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Scrapper · ruedas motrices, retención y motor}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Potencia de traslación del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
@@ -254,8 +254,9 @@
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Adherencia de las ruedas motrices en la traslación & 0{,}58 & \cumple\\
-Adherencia de las ruedas frenadas al excavar & 0{,}61 & \cumple\\
-\textbf{Potencia de cada motor} & 0{,}74 & \cumple\\
+Adherencia de las ruedas motrices al excavar & 0{,}61 & \cumple\\
+Potencia de cada motor & 0{,}25 & \cumple\\
+\textbf{Par de retención de cada motor} & 0{,}88 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -298,8 +299,8 @@ RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V
 \item \textbf{I-T2}: el modelo no tiene la resistencia a la traslación del carro. Se suma $\mu_t\sum P$ (ISO §3.2.5 b) en cada combinación de traslación.
 \item \textbf{I-T3}: traslación = combinaciones de RISA con la inercia de arranque del carro (BLC~15): I-2 (LC~14--15) y II-2 (LC~42--45). Excavación con el carro quieto = I-1 (LC~8--13) y II-1 (LC~18--41), sin resistencia a la traslación.
 \item \textbf{I-T4}: motores iguales con un variador: cada rueda motriz toma $F/n$; manda la menos cargada de la misma combinación. El $\mu$ de ISO §3.3.4 se usa como límite de adherencia en servicio (decisión interna D-TR11).
-\item \textbf{I-T5}: lo que cada riel pide en X, con su signo, y no le dan sus motores o frenos gira el carro; lo toman las pestañas de los dos ejes como un par.
-\item \textbf{I-T6}: al excavar, cada riel sostiene la fuerza en X que le asigna el modelo. Con frenos iguales, cada rueda frenada sostiene lo menor entre su freno ($F_f$) y su adherencia ($\mu P_i$), y el riel sostiene la suma. Lo que un riel no puede sostener por adherencia ($\mu\,\Sigma P$) pasa al otro riel, sumado en valor absoluto aunque los rieles empujen en sentidos opuestos (lado seguro: sobrestima $F_f$), y el par que se forma lo toman las pestañas (I-T5).
+\item \textbf{I-T5}: lo que cada riel pide en X, con su signo, y no le dan sus motores gira el carro; lo toman las pestañas de los dos ejes como un par.
+\item \textbf{I-T6}: al excavar, cada riel sostiene la fuerza en X que le asigna el modelo. Sin freno mecánico, los 4 motores iguales retienen el carro por control con encoder (decisión interna D-TR21): cada rueda motriz sostiene lo menor entre la fuerza que da el par de su motor ($F_f$) y su adherencia ($\mu P_i$), y el riel sostiene la suma. Lo que un riel no puede sostener por adherencia ($\mu\,\Sigma P$) pasa al otro riel, sumado en valor absoluto aunque los rieles empujen en sentidos opuestos (lado seguro: sobrestima $F_f$), y el par que se forma lo toman las pestañas (I-T5).
 \end{itemize}
 
 \section{Datos de entrada}
@@ -310,7 +311,7 @@ RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V
 \draw[fill=black] (-0.18,-0.07) rectangle (0.18,0.07);
 \draw[fill=black] (2.32,-0.07) rectangle (2.68,0.07);
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};\end{tikzpicture}\end{center}
-{\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; supuesto S-C04). Rellenas: ruedas motrices con freno, las 4, dos por testera (decisión interna D-TR20).}
+{\footnotesize Carro en planta. Rectángulos: ruedas en los nudos de los vínculos de RISA (trocha 1500, entre ejes 2500; supuesto S-C04). Rellenas: ruedas motrices, las 4, dos por testera (decisión interna D-TR20).}
 
 \medskip\noindent
 \begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
@@ -343,20 +344,20 @@ $\mu_t$ & Coeficiente de resistencia a la traslación & -- & ISO 5049-1 §3.2.5 
 $\mu$ & Coeficiente de adherencia rueda--riel & -- & ISO 5049-1 §3.3.4 (D-TR11)\\
 $F$ & Fuerza de traslación del carro, sin $\nu$ & kN & Paso 5.2\\
 $F_E$ & Fuerza en X durante la excavación, carro quieto, sin $\nu$ & kN & Paso 5.3\\
-$n$ & Cantidad de ruedas motrices (con freno) & -- & Decisión interna D-TR20\\
+$n$ & Cantidad de ruedas motrices & -- & Decisión interna D-TR20\\
 $F^{+}$, $F^{-}$ & Fuerza en X de cada riel ($z=+750$, $z=-750$), con signo, sin $\nu$ & kN & Modelo estructural\\
 $\Sigma P^{-}$ & Carga vertical del riel $z=-750$ & kN & Modelo estructural\\
-$E$ & Fuerza del riel $z=-750$ que pasa a los frenos del riel $z=+750$ & kN & Interpretación I-T6\\
-$F_m$, $F_f$ & Fuerza por rueda motriz; por rueda frenada del riel $z=+750$ & kN & Interpretaciones I-T4, I-T6\\
+$E$ & Fuerza del riel $z=-750$ que pasa a los motores del riel $z=+750$ & kN & Interpretación I-T6\\
+$F_m$, $F_f$ & Fuerza por rueda motriz; por rueda motriz del riel $z=+750$ & kN & Interpretaciones I-T4, I-T6\\
 $P_{min}$ & Carga vertical de la rueda menos cargada que se verifica & kN & Modelo estructural\\
 $\mu_{nec}$ & Adherencia necesaria & -- & Cálculo\\
-$F^{o}$, $\Sigma P^{o}$ & Fuerza en X y carga vertical de las ruedas frenadas del riel que no sostiene su fuerza & kN & Modelo estructural; interpretación I-T6\\
+$F^{o}$, $\Sigma P^{o}$ & Fuerza en X y carga vertical de las ruedas motrices del riel que no sostiene su fuerza & kN & Modelo estructural; interpretación I-T6\\
 $F_D$ & Fuerza en X que sostiene el riel que recibe & kN & Interpretación I-T6\\
-$P_i$ & Carga vertical de cada rueda frenada del riel que recibe & kN & Modelo estructural\\
-$\Sigma P^{+}$ & Carga vertical de las ruedas frenadas del riel $z=+750$ & kN & Modelo estructural\\
+$P_i$ & Carga vertical de cada rueda motriz del riel que recibe & kN & Modelo estructural\\
+$\Sigma P^{+}$ & Carga vertical de las ruedas motrices del riel $z=+750$ & kN & Modelo estructural\\
 $s$ & Sentido de la fuerza total en X ($\pm1$) & -- & Modelo estructural\\
 $R_t$ & Resistencia a la traslación & kN & ISO 5049-1 §3.2.5 b)\\
-$M_f$, $M_r$ & Par de freno y par motor por rueda & N\,m & Cálculo\\
+$M_f$, $M_r$ & Par de retención y par motor por rueda & N\,m & Cálculo\\
 $n_r$, $n_m$, $i$ & Velocidad de la rueda y del motor; relación de reducción & rpm, -- & Cálculo; supuesto S-C01\\
 $P_{ll}$, $P_{mot}$ & Potencia en las llantas; potencia de cada motor & kW & Cálculo\\
 $\eta$ & Rendimiento mínimo admitido del motorreductor & -- & Supuesto S-C01\\
@@ -368,16 +369,17 @@ DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
 Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 Adherencia, traslación & \textit{\footnotesize IZQUIERDA Roz, LC~121} & $\mu$ 0{,}144 & 0{,}25 & 0{,}58 & \okbox\\
-Adherencia, frenado al excavar & \textit{\footnotesize IZQUIERDA Roz, LC~101} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
-\textbf{Potencia de cada motor} & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO Roz, LC~42} & 0{,}554\,kW & 0{,}75\,kW & 0{,}74 & \okbox\\
+Adherencia, retención al excavar & \textit{\footnotesize IZQUIERDA Roz, LC~101} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
+Potencia de cada motor & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO Roz, LC~42} & 0{,}554\,kW & 2{,}20\,kW & 0{,}25 & \okbox\\
+\textbf{Par de retención de cada motor} & \textit{\footnotesize IZQUIERDA Roz, LC~101} & 12{,}91\,N\,m & 14{,}59\,N\,m & 0{,}88 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize DCR: relación demanda/capacidad. En negrita, la que gobierna. Fuerzas de RISA divididas por $\nu$: la adherencia y la potencia son condiciones de servicio, no de resistencia.}
 
 \subsection*{Resultado}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Cuatro ruedas motrices con freno, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de 0{,}75\,kW en un variador.
+\item Cuatro ruedas motrices, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de 2{,}20\,kW en un variador.
 \item Par en cada rueda motriz: 116\,N·m a 31{,}8\,rpm; relación $i\approx45$ con un motor de 4 polos.
-\item Par de freno mínimo en cada una de las 4 ruedas (interpretación I-T6): 584\,N·m.
+\item Par de retención mínimo en cada una de las 4 ruedas (interpretación I-T6): 584\,N·m.
 \item Fuerza lateral sobre las pestañas por el giro: 5{,}49\,kN por eje, estimada con las fuerzas del modelo (interpretación I-T5); se confirma con la corrida del carro solo y va a la memoria rueda--riel del carro.
 \end{itemize}
 
@@ -411,7 +413,7 @@ F=1{,}66+2{,}99\\[2pt]
 F=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA IZQ - CENTRO DERECHO Roz, LC~42}
 
 \subsection{Fuerza en X al excavar, carro quieto}
-\pasofig{Fuerza a sostener con los frenos}{Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
+\pasofig{Fuerza a retener con los motores}{Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
 F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz, LC~98; decisión interna D-TR17}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
 \draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
 \draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
@@ -444,39 +446,39 @@ H=\boxed{5{,}49\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz
 
 \section{Verificaciones}
 \subsection*{Comparación de arreglos de ruedas motrices}
-Se calculan los cuatro arreglos posibles de 2 o 4 ruedas motrices, todas con freno, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01).
+Se calculan los cuatro arreglos posibles de 2 o 4 ruedas motrices, con las mismas combinaciones y las mismas interpretaciones (I-T4 en traslación, I-T5 para el giro, I-T6 en excavación). Potencia con $\eta=0{,}7$ (supuesto S-C01); el motor se elige por potencia y por el par de retención al excavar (decisión interna D-TR21).
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
-Ruedas motrices y frenadas & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
-4 ruedas (M508, M509, M510, M511) & 4 & 0{,}144 & 0{,}55 $\to$ 0{,}75 & 5{,}49 & 0{,}153 & 584 & 1{,}12 & \okbox\\
-2 del lado z = +750 (M508, M511) & 2 & 0{,}067 & 1{,}11 $\to$ 1{,}50 & 5{,}32 & 0{,}180 & 767 & 3{,}32 & \okbox\\
+Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
+4 ruedas (M508, M509, M510, M511) & 4 & 0{,}144 & 0{,}55 $\to$ 2{,}20 & 5{,}49 & 0{,}153 & 584 & 1{,}12 & \okbox\\
+2 del lado z = +750 (M508, M511) & 2 & 0{,}067 & 1{,}11 $\to$ 3{,}00 & 5{,}32 & 0{,}180 & 767 & 3{,}32 & \okbox\\
 2 del lado z = −750 (M509, M510) & 2 & 0{,}289 & 1{,}11 $\to$ 1{,}50 & 6{,}79 & 1{,}048 & -- & 5{,}88 & \nobox\\
-2 en diagonal (M508, M510) & 2 & 0{,}253 & 1{,}11 $\to$ 1{,}50 & 5{,}49 & 0{,}312 & -- & 2{,}17 & \nobox\\
+2 en diagonal (M508, M510) & 2 & 0{,}253 & 1{,}11 $\to$ 4{,}00 & 5{,}49 & 0{,}312 & -- & 2{,}17 & \nobox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Con 2 ruedas del lado $z=-750$ o en diagonal, las ruedas motrices del riel $z=-750$ quedan casi descargadas y patinan: no verifican.}
 
 \textbf{Con un motor o un freno fuera de servicio} (mismo cálculo, sin la rueda indicada):
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l r r r r@{}}\toprule
 Arreglo & Fuera & $\mu$ trasl. & $P_{mot}$ nec./inst. [kW] & $\mu$ excav. & $M_f$ nec./diseño [N\,m]\\\midrule
-4 ruedas & M508 & 0{,}193 & 0{,}74 / 0{,}75 & 0{,}294 & --\\
-4 ruedas & M509 & 0{,}169 & 0{,}74 / 0{,}75 & 0{,}155 & 611 / 584\\
-4 ruedas & M510 & 0{,}193 & 0{,}74 / 0{,}75 & 0{,}177 & 753 / 584\\
-4 ruedas & M511 & 0{,}193 & 0{,}74 / 0{,}75 & 0{,}245 & 1\,168 / 584\\
-2 del lado z = +750 & M508 & 0{,}133 & 2{,}22 / 1{,}50 & 0{,}409 & --\\
-2 del lado z = +750 & M511 & 0{,}127 & 2{,}22 / 1{,}50 & 0{,}331 & --\\
+4 ruedas & M508 & 0{,}193 & 0{,}74 / 2{,}20 & 0{,}294 & --\\
+4 ruedas & M509 & 0{,}169 & 0{,}74 / 2{,}20 & 0{,}155 & 611 / 584\\
+4 ruedas & M510 & 0{,}193 & 0{,}74 / 2{,}20 & 0{,}177 & 753 / 584\\
+4 ruedas & M511 & 0{,}193 & 0{,}74 / 2{,}20 & 0{,}245 & 1\,168 / 584\\
+2 del lado z = +750 & M508 & 0{,}133 & 2{,}22 / 3{,}00 & 0{,}409 & --\\
+2 del lado z = +750 & M511 & 0{,}127 & 2{,}22 / 3{,}00 & 0{,}331 & --\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize En ningún arreglo los frenos que quedan alcanzan con el par de diseño: para sostener el carro con un freno fuera de servicio, el par de cada freno tiene que ser el mayor de la última columna.}
+{\footnotesize En ningún arreglo los motores que quedan alcanzan con el par de diseño: para retener el carro con un motor fuera de servicio, el par de cada motor tiene que ser el mayor de la última columna.}
 
 \textbf{Criterios de operación} (cualitativos, no normativos):
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}p{3.2cm} X X@{}}\toprule
 Criterio & 4 motores, 2 por testera & 2 motores en la testera del riel $z=+750$\\\midrule
 Testeras & Iguales e intercambiables; un solo repuesto & Distintas: una motriz y una libre\\
-Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes, con la potencia instalada justa (0{,}74 de 0{,}75\,kW con $\eta=0{,}7$) & El motor que queda necesita 2{,}22\,kW contra 1{,}50\,kW instalados: solo para llevar el carro a mantenimiento\\
-Freno fuera de servicio & Con 3 frenos la adherencia verifica en 3 de los 4 casos, con un freno de hasta 1\,168\,N\,m & Con 1 freno la adherencia no verifica\\
+Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes: cada uno necesita 0{,}74 de 2{,}20\,kW instalados ($\eta=0{,}7$) & El carro sigue trasladándose con el que queda: necesita 2{,}22\,kW contra 3{,}00\,kW instalados\\
+Retención con un motor fuera & Con 3 motores la adherencia verifica en 3 de los 4 casos, con un par en la rueda de hasta 1\,168\,N\,m & Con 1 motor la adherencia no verifica\\
 Giro sobre las pestañas al excavar & 1{,}12\,kN por eje & 3{,}32\,kN por eje\\
 Depende del reparto de cargas & No & Sí: funciona solo si el riel $z=+750$ es siempre el cargado, como en las 14 corridas\\
-Cantidad de equipos & 4 motorreductores y 4 frenos & 2 motorreductores y 2 frenos, cableado en una sola testera\\\bottomrule
+Cantidad de equipos & 4 motorreductores & 2 motorreductores, cableado en una sola testera\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Se adoptan 4 ruedas motrices con freno, dos por testera (decisión interna D-TR20). Las dos testeras quedan iguales, el carro sigue andando con un motor fuera de servicio y los frenos y el giro sobre las pestañas son menores. Al excavar, las ruedas del riel $z=-750$ quedan casi descargadas y lo que no sostienen pasa al otro riel (I-T6).}
+{\footnotesize Se adoptan 4 ruedas motrices, dos por testera (decisión interna D-TR20). Las dos testeras quedan iguales, el carro sigue andando con un motor fuera de servicio y el par de retención y el giro sobre las pestañas son menores. Al excavar, las ruedas del riel $z=-750$ quedan casi descargadas y lo que no sostienen pasa al otro riel (I-T6).}
 
 \subsection*{Carro frenado en las demás situaciones (control)}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r c@{}}\toprule
@@ -506,8 +508,8 @@ F_m=\boxed{1{,}16\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-T4; decis
 \draw[fill=black] (2.32,-0.07) rectangle (2.68,0.07);
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
 \draw[-latex,very thick,bad] (0,0.6) -- (0,0.1) node[pos=0,above,font=\scriptsize] {$P_{min}$};\end{tikzpicture}}
-\chequeo{Adherencia de las ruedas frenadas al excavar}{IZQUIERDA Roz, LC~101}{$\mu=0{,}153$}{$\mu=0{,}25$}{0{,}61}{\okbox}
-\pasofig{Adherencia necesaria de las ruedas frenadas}{$\Sigma P$: suma de las cargas verticales de las ruedas frenadas de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\mu_{nec}\le\mu$. Control FEM ($\mu=0{,}20$): DCR 0{,}77.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{|F^{+}|+|F^{-}|}{\Sigma P^{+}+\Sigma P^{-}}\\[2pt]
+\chequeo{Adherencia de las ruedas motrices al excavar}{IZQUIERDA Roz, LC~101}{$\mu=0{,}153$}{$\mu=0{,}25$}{0{,}61}{\okbox}
+\pasofig{Adherencia necesaria de las ruedas motrices}{$\Sigma P$: suma de las cargas verticales de las ruedas motrices de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\mu_{nec}\le\mu$. Control FEM ($\mu=0{,}20$): DCR 0{,}77.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{|F^{+}|+|F^{-}|}{\Sigma P^{+}+\Sigma P^{-}}\\[2pt]
 \mu_{nec}=\frac{9{,}81+5{,}53}{85{,}4+14{,}6}\\[2pt]
 \mu_{nec}=\boxed{0{,}153}\le0{,}25\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4; interpretación I-T6}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
 \draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
@@ -517,25 +519,32 @@ F_m=\boxed{1{,}16\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-T4; decis
 \draw[fill=black] (2.32,-0.07) rectangle (2.68,0.07);
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
 \draw[-latex,very thick,bad] (2.5,1.5) -- (3.2,1.5) node[right,font=\scriptsize] {$F/n$};\end{tikzpicture}}
-\paso{Lo que pasa de un riel al otro}{Riel $z=-750$ (superíndice $o$): lo que sus frenos no toman por adherencia pasa al riel $z=+750$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\max\left(0;\ |F^{o}|-\mu\,\Sigma P^{o}\right)\\[2pt]
+\paso{Lo que pasa de un riel al otro}{Riel $z=-750$ (superíndice $o$): lo que sus motores no toman por adherencia pasa al riel $z=+750$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\max\left(0;\ |F^{o}|-\mu\,\Sigma P^{o}\right)\\[2pt]
 E=\max\left(0;\ 5{,}53-0{,}25\cdot14{,}6\right)\\[2pt]
 E=\boxed{1{,}87\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz, LC~101; interpretación I-T6}
 \paso{Fuerza que sostiene el riel que recibe}{Fuerza en X del propio riel $z=+750$ más la que recibe del otro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_D=|F|+E\\[2pt]
 F_D=9{,}81+1{,}87\\[2pt]
 F_D=\boxed{11{,}68\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-T6}
-\paso{Fuerza mínima de cada freno}{Frenos iguales: cada rueda frenada sostiene lo que permite su freno o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel $z=+750$ sostiene $F_D$; es la mayor de todas las combinaciones de excavación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum_i \min\left(\mu\,P_i;\ F_f\right)\ge F_D\\[2pt]
+\paso{Fuerza mínima de retención por rueda}{Motores iguales: cada rueda motriz sostiene lo que permite el par de su motor o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel $z=+750$ sostiene $F_D$; es la mayor de todas las combinaciones de excavación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum_i \min\left(\mu\,P_i;\ F_f\right)\ge F_D\\[2pt]
 \sum_i \min\left(0{,}25\cdot P_i;\ F_f\right)\ge11{,}68\kN,\quad P_i=47{,}9;\ 37{,}5\kN\\[2pt]
 F_f=\boxed{5{,}84\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA Roz, LC~101; interpretación I-T6}
-\paso{Par de freno mínimo por rueda}{Par que sostiene cada uno de los 4 frenos con el carro quieto, sin factor de seguridad del freno.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_f\,r\\[2pt]
+\paso{Par de retención mínimo por rueda}{Par que retiene cada uno de los 4 motores con el carro quieto, a velocidad cero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f=F_f\,r\\[2pt]
 M_f=5\,841\,\mathrm{N}\cdot0{,}10\,\mathrm{m}\\[2pt]
 M_f=\boxed{584\,\mathrm{N\,m}}\quad(12{,}91\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=45)\end{aligned}$\par\vspace{2pt}}{Cálculo}
-\chequeo{Potencia de cada motor}{RUEDA IZQ - CENTRO DERECHO Roz, LC~42}{0{,}554\,kW}{0{,}75\,kW}{0{,}74}{\okbox}
+\chequeo{Par de retención de cada motor}{IZQUIERDA Roz, LC~101}{12{,}91\,N\,m}{14{,}59\,N\,m}{0{,}88}{\okbox}
+\paso{Par en el eje del motor}{Sin freno mecánico, el motor retiene el carro a velocidad cero durante toda la excavación. Sin rendimiento de la reducción (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_{ret}=\frac{M_f}{i}\\[2pt]
+M_{ret}=\frac{584}{45{,}2}\\[2pt]
+M_{ret}=\boxed{12{,}91\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Cálculo; decisión interna D-TR21}
+\paso{Par nominal del motor elegido}{Por potencia bastaría 0{,}75\,kW (4{,}97\,N\,m), que no retiene. Se adopta 2{,}20\,kW. Retener a velocidad cero en forma continua exige encoder y ventilación forzada: dato del fabricante.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_n=\frac{P_n}{\omega_m}\\[2pt]
+M_n=\frac{2\,200\,\mathrm{W}}{150{,}8\,\mathrm{rad/s}}\\[2pt]
+M_n=\boxed{14{,}59\,\mathrm{N\,m}}\ge12{,}91\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01: motor de 4 polos a 50 Hz}
+\chequeo{Potencia de cada motor}{RUEDA IZQ - CENTRO DERECHO Roz, LC~42}{0{,}554\,kW}{2{,}20\,kW}{0{,}25}{\okbox}
 \paso{Potencia en las llantas}{Potencia mecánica que llega a la vía.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v\\[2pt]
 P_{ll}=4{,}65\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
 P_{ll}=\boxed{1{,}55\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-43}
-\paso{Potencia de cada motor}{Se adopta el tamaño IEC siguiente, 0{,}75\,kW; verifica con cualquier motorreductor de rendimiento mayor que 0{,}52.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mot}=\frac{P_{ll}}{n\,\eta}\\[2pt]
+\paso{Potencia de cada motor}{Por potencia basta 0{,}75\,kW; el tamaño adoptado, 2{,}20\,kW, lo fija la retención; verifica con cualquier motorreductor de rendimiento mayor que 0{,}18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mot}=\frac{P_{ll}}{n\,\eta}\\[2pt]
 P_{mot}=\frac{1{,}55}{4\cdot0{,}7}\\[2pt]
-P_{mot}=\boxed{0{,}554\kW}\le0{,}75\kW\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01}
+P_{mot}=\boxed{0{,}554\kW}\le2{,}20\kW\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01}
 \paso{Par y velocidad de la rueda}{Relación del motorreductor; el variador ajusta la velocidad fina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=\frac{F}{n}\,r=116\,\mathrm{N\,m}\\[2pt]
 n_r=\frac{v}{\pi D}=31{,}8\,\mathrm{rpm}\\[2pt]
 i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01: motor de 4 polos a 50 Hz}
@@ -550,15 +559,15 @@ i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{Supuesto S-C01
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge0{,}52$; inercia a sumar con la hoja del motor & a definir\\
+S-C01 & Rendimiento e inercia del motorreductor & $\eta=0{,}7$ en el cálculo; verifica con $\eta\ge0{,}18$; inercia a sumar con la hoja del motor & a definir\\
 S-C02 & Pendiente de la vía del carro & sin fijar; 0{,}120\,kN por cada 1\,‰ & a definir\\
 S-C04 & Trocha y entre ejes del carro & 1500 y 2500\,mm, nudos del modelo estructural & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Aprobación de las interpretaciones I-T5 e I-T6.
-\item Frenado con el carro en movimiento (4 frenos de 584\,N\,m): verificar la desaceleración y la adherencia de las ruedas del riel $z=-750$, o limitarla con la rampa del variador.
-\item Hoja del motorreductor y del freno elegidos: rendimiento, inercia del rotor y par de freno.
+\item Frenado en marcha por el variador (par de retención de 584\,N\,m): verificar la desaceleración y la adherencia de las ruedas del riel $z=-750$, o limitarla con la rampa del variador.
+\item Hoja del motorreductor elegido: rendimiento, inercia del rotor y par continuo a velocidad cero con encoder y ventilación forzada.
 \item Fuerza lateral de giro en la verificación de pestañas (rueda--riel del carro).
 \item Corrida del modelo del carro solo con X restringido en M508 y M511, para confirmar el giro (I-T5).
 \item Control de equilibrio de la demanda: suma de las reacciones de los 4 vínculos contra la resultante de las cargas de cada combinación (el reporte usado no trae las resultantes por combinación).
