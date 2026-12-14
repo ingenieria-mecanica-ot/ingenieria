@@ -17,7 +17,6 @@ Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Des
 | Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
 | Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | 10 dic 2026 |
-| Vía del puente: apoyo con el espacio real (compartido) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | — | 3 dic 2026 |
 | Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
 
 Fuera de la carpeta:
