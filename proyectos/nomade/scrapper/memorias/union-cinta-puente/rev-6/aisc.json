@@ -248,12 +248,12 @@
   "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede)."
  },
  "S15": {
-  "dcr": 0.546,
+  "dcr": 0.47,
   "dem": "28,3~kN",
-  "cap": "51,8~kN",
-  "eq": "R = 28,3 kN por bulón ×ν; T_u = 1,4 kN. Deslizamiento: k_sc = 1 − T_u/(D_u·T_b·n_b) = 0,992; φR_n = 1,00·μ·D_u·h_f·T_b·n_s·k_sc = 1,00·0,30·1,13·1,0·154·1·0,992 = 51,8 kN. Corte: φF_nv·A_b = 0,75·470·314 = 110,7 kN. Chapa ½″: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) con l_c = 29,0 = 112,7 kN. Alma UPN (t 7,0): φ·2,4dtF_u = 85,7 kN",
+  "cap": "60,3~kN",
+  "eq": "R = 28,3 kN por bulón ×ν; T_u = 1,4 kN. Deslizamiento: k_sc = 1 − T_u/(D_u·T_b·n_b) = 0,993; φR_n = 1,00·μ·D_u·h_f·T_b·n_s·k_sc = 1,00·0,30·1,13·1,0·179·1·0,993 = 60,3 kN. Corte: φF_nv·A_b = 0,75·470·314 = 110,7 kN. Chapa ½″: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) con l_c = 29,0 = 112,7 kN. Alma UPN (t 7,0): φ·2,4dtF_u = 85,7 kN",
   "ref": "AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), J3.7 (J3-1, t.J3.2), J3.11 (J3-6a, J3-6c), t.J3.1M",
-  "nota": "Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). T_b = 154 kN (I-R6d)."
+  "nota": "Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). T_b = 179 kN (t.J3.1M; D-93: bulonería ISO 10.9 nueva en cada mudanza, apriete controlado)."
  },
  "S15t": {
   "dcr": 0.015,
@@ -336,10 +336,10 @@
   "nota": ""
  },
  "G3": {
-  "dcr": 0.321,
+  "dcr": 0.276,
   "dem": "3,44~kN; 201~N·m",
-  "cap": "52,2~kN",
-  "eq": "V = 3,44 kN y T = 201 N·m ×ν (caso II, ν = 1,33; misma combinación que la ISO); T_u = 0,00 kN en esa combinación; k_sc = 1,000; φR_n = 1,00·0,30·1,13·1,0·154·1·1,000 = 52,2 kN; V/φR_n + T/(φR_n·r_m) = 0,066 + 0,255 = 0,321 (r_m = 15,1 mm)",
+  "cap": "60,7~kN",
+  "eq": "V = 3,44 kN y T = 201 N·m ×ν (caso II, ν = 1,33; misma combinación que la ISO); T_u = 0,00 kN en esa combinación; k_sc = 1,000; φR_n = 1,00·0,30·1,13·1,0·179·1·1,000 = 60,7 kN; V/φR_n + T/(φR_n·r_m) = 0,057 + 0,220 = 0,276 (r_m = 15,1 mm)",
   "ref": "AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a); I-R6a/b",
   "nota": "Un plano de roce (suplemento–asiento), n_s = 1. La interacción V–T del bulón único es la de la ISO (I-R6b)."
  },

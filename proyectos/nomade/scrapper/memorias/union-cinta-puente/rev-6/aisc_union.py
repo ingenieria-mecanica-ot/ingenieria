@@ -22,7 +22,7 @@ CAP_W = PHI_W * 0.60 * FEXX          # J2.4 + t.J2.5, k_ds = 1 (J2-5 no se usa: 
 CAP_W_CIRSOC = 0.60 * 0.60 * FEXX    # el Uc de calc.py: φ = 0,60 (CIRSOC 301 t.J.2.5) = 172,8 MPa
 d, Ab = 20.0, m.pi * 20.0**2 / 4     # M20: área nominal del cuerpo (J3-1)
 FNT, FNV = 780.0, 470.0              # t.J3.2, Group 150 (la nota de t.J3.1M equipara A490M, 1040 MPa; ISO 10.9 tiene el mismo R_m: I-R6d), rosca no excluida
-TB = 154.0                           # pretensado del procedimiento ISO (0,7·Rp0,2·As); t.J3.1M da 179: se usa el menor (I-R6d)
+TB = 179.0                           # t.J3.1M, M20 Group 150 (Fede 14/12, tarjeta: ISO 10.9 a 179 kN, bulón nuevo en cada mudanza; Kulak §4.5)
 MU, DU, HF = 0.30, 1.13, 1.0         # J3.9: clase A (I-R6f: caras amoladas y cepilladas sin pintura, S-U28), D_u, sin rellenos
 TW_UPN = 7.0                         # alma UPN 140, tabla IRAM-IAS U 500-509-2 que pasó Fede
 
@@ -127,7 +127,7 @@ put('S15', dcr, f'{f(R15)}~kN', f'{f(min(phiRs, phiRv, phiRb, phiRw))}~kN',
     f'Corte: φF_nv·A_b = 0,75·470·{f(Ab, 0)} = {f(phiRv)} kN. Chapa ½″: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) con l_c = {f(lc)} = {f(phiRb)} kN. '
     f'Alma UPN (t {f(TW_UPN)}): φ·2,4dtF_u = {f(phiRw)} kN',
     'AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a), J3.7 (J3-1, t.J3.2), J3.11 (J3-6a, J3-6c), t.J3.1M',
-    'Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). T_b = 154 kN (I-R6d).')
+    'Agujero estándar Ø22: φ = 1,00 en J3-4. Clase A con el alma sin pintura (S-U28). T_b = 179 kN (t.J3.1M; D-93: bulonería ISO 10.9 nueva en cada mudanza, apriete controlado).')
 
 # modos que AISC agrega en los fijos
 put('S15t', 2 * N15 / phiRt0 if (phiRt0 := 0.75 * FNT * Ab / 1e3) else 0, f'{f(2*N15)}~kN', f'{f(phiRt0)}~kN',
