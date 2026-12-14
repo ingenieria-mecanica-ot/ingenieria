@@ -271,7 +271,7 @@ IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-9
 Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20), rosca M12 (Tabla 8-1) y tuerca (Tabla A-31).\\\bottomrule
 \end{tabularx}\end{center}
 
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Interpretación (Decisiones internas D-TR23, D-TR24)\\\midrule
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Interpretación (Decisiones internas D-TR23, D-TR24, D-TR25)\\\midrule
 I-S1 & El bulón ISO clase 10.9 se toma como parte roscada de AISC Tabla J3.2: $F_{nt}=0{,}75F_u$ y $F_{nv}=0{,}450F_u$ (rosca en el plano de corte).\\
 I-S2 & Una sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación; todo el corte en un plano; todo el filete en una chapa.\\
 I-S3 & La altura de contacto barra--chapa $y_c$ recorre de 0 a 36\,mm y se toma la peor. La chapa empujada (A) gira en su base y la retienen los bulones; la otra (B) recibe la tracción de los bulones y su filete toma el par $T\,y_b$.\\

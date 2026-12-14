@@ -70,5 +70,5 @@ FEM 2.131/2.132 (1997) §4-2.4 leída el 9 dic. Los códigos son los de las memo
 - I-S3: altura de contacto barra–chapa y_c como envolvente 0–36 mm; la chapa empujada gira en su base y la retienen los bulones; el filete de la chapa B toma el par T·y_b.
 - I-S4: flexión lateral de la barra entre apoyos laterales (paso 500) acotada con viga simple (centro) y empotrada (apoyo).
 - I-S5: levantamiento de diseño D-42 (2 × peso de la barra en un paso) con ν del caso I en todas las combinaciones; la pestaña empuja 0,46 kN con CP 35 (rueda–riel Rev. 5), menos que 2 × peso.
-- **I-S6 (pendiente de Fede):** fatiga del filete chapa–ala, que transmite carga y es de un solo lado: caso K4 de la tabla 18 (452, el más cercano: doble filete con flexión y corte; no hay caso para filete simple), clase C, κ = 0.
-- **I-S7 (pendiente de Fede):** μ 0,3 de la tabla 12 (Fe 360/430/510, superficies simplemente preparadas) aplicado a la cara laminada de la barra SAE 1045 y a la chapa F-24.
+- **I-S6 (aprobada, D-TR25):** fatiga del filete chapa–ala, que transmite carga y es de un solo lado: caso K4 de la tabla 18 (452, el más cercano: doble filete con flexión y corte; no hay caso para filete simple), clase C, κ = 0.
+- **I-S7 (aprobada, D-TR25):** μ 0,3 de la tabla 12 (Fe 360/430/510, superficies simplemente preparadas) aplicado a la cara laminada de la barra SAE 1045 y a la chapa F-24.
