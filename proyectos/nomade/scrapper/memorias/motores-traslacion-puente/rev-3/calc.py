@@ -193,8 +193,17 @@ $\eta_{mot}$ & Rendimiento del motor eléctrico & -- & Proveedor\\
 $i$ & Relación total: caja 1:30 y corona--piñón Z58/Z38 ($30\cdot58/38$) & -- & Proveedor\\
 $\eta$ & Rendimiento de la transmisión adoptado para el chequeo & -- & decisión interna D-TR22\\
 $D$, $r$ & Diámetro y radio de la banda de rodadura & mm, m & CAD (D-39)\\
-$v$ & Velocidad de trabajo & m/min & Requisito R-06 (D-TR9)\\
-$\nu$ & Factor del caso de carga (I: 1,5; II: 1,33) & -- & ISO 5049-1 §5.3\\
+$v$ & Velocidad de trabajo & m/min & Decisión interna D-TR9 (requisito R-06)\\
+$\nu$ & Coeficiente del caso de carga (I: 1,5; II: 1,33); la ISO lo usa para dividir $R_{p0,2}$ y el modelo lo aplica a las cargas & -- & ISO 5049-1 §5.3; decisiones internas D-65, D-66\\
+$F_Z$ & Reacción en Z del modelo, sin $\nu$ & kN & Modelo estructural\\
+$R_t$ & Resistencia a la traslación del caso I ($\mu_t\sum P$) & kN & ISO 5049-1 §3.2.5 b)\\
+$F_{II}$ & Fuerza de traslación del caso II del modelo, sin $\nu$ & kN & Modelo estructural\\
+$F_r$, $\mu_{nec}$ & Fuerza por rueda motriz; adherencia necesaria & kN, -- & Cálculo\\
+$v_N$ & Velocidad a la frecuencia nominal (50\,Hz) & m/min & Cálculo\\
+$P_{ll}$, $P_{eje}$ & Potencia en las llantas; en los ejes de los motores & kW & Cálculo\\
+$N$ & Cantidad de motores (4) & -- & Proveedor\\
+$J$ & Inercia del rotor de cada motor & kg\,m$^2$ & Supuesto S-M03\\
+$a_R$ & Aceleración de la rampa: 20\,m/min en 10\,s, 0,0333\,m/s$^2$ & m/s$^2$ & Decisión interna D-TR9 (requisito R-08)\\
 $R_Z$, $R_Y$ & Reacciones de apoyo en Z (traslación) y en Y (vertical), ya $\times\nu$ & kN & Modelo estructural\\
 $\sum P$, $P_r$ & Carga vertical total y de la rueda que manda, sin $\nu$ & kN & Modelo estructural\\
 $\mu_t$, $\mu$ & Resistencia a la traslación y adherencia rueda--riel & -- & ISO 5049-1 §3.2.5 b) y §3.3.4\\
@@ -210,7 +219,7 @@ Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 """ + "".join(f"{('\\textbf{'+t+'}') if i == gob else t} & \\textit{{\\footnotesize {e}}} & {dm} & {cp} & {fm(d, 2)} & {'\\okbox' if d <= 1 else '\\nobox'}\\\\\n"
               for i, ((t, d, e), dm, cp) in enumerate(zip(chk, [f"{fm(M_REQ_ETA / ETA_REF, 1)}\\,N\\,m", f"$\\mu$ {fm(AG['mu'], 3)}", f"{fm(P_EJE[ETA_REF], 1)}\\,kW"],
                                                            [f"{fm(M_N, 1)}\\,N\\,m", fm(MU_ISO, 2), f"{fm(N_MOT * P_M / 1000, 1)}\\,kW"]))) + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR10). El par verifica con cualquier transmisión de rendimiento mayor que """ + fm(ETA_MIN, 2) + r""".}
+{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR12). El par verifica con cualquier transmisión de rendimiento mayor que """ + fm(ETA_MIN, 2) + r""".}
 """)
 tx.append(r"""
 \section{Demanda}
@@ -227,17 +236,17 @@ Control & LC 97--132 (corrida \_Roz) & Caso II con rozamiento cinta--puente (BLC
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
            'Modelo estructural; I-M1', 'Lo que las ruedas le pasan a la vía en la dirección de traslación: avance contra la pila e inercia.', picto('F'))
    + paso('Resistencia a la traslación del caso I', al(r"R_t=\mu_t\sum P", r"R_t=0{,}03\cdot" + fm(EI['Fy'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * EI['Fy'], 2) + r"\kN}"),
-          'ISO 5049-1 §3.2.5 b); I-M6', 'El caso I del modelo no la trae; el caso II ya la tiene (BLC 35).')
+          'ISO 5049-1 §3.2.5 b); I-M6', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0,045$\\,\\sum P$, mayor que el 0,03 de la ISO (del lado seguro).')
    + paso('Fuerza de traslación', al(r"F=\max\left(F_Z+R_t;\ F_{II}\right)", r"F=\max\left(" + fm(EI['F'], 2) + ";\\ " + fm(E['II']['F'], 2) + r"\right)", r"F=\boxed{" + fm(F_DIS, 2) + r"\kN}"),
           lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo. Control con el rozamiento cinta--puente: ' + fm(F_ROZ, 2) + r'\,kN.')
-   + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). Rige si el puente no avanza mientras el redler excava.}
+   + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
 
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
-Masas rotantes & """ + fm(F_J01, 3) + r"""\,kN en la llanta por cada 0,01\,kg\,m² de rotor por motor & Supuesto S-M03\\
+Masas rotantes & """ + fm(F_J01, 3) + r"""\,kN en la llanta por cada 0,01\,kg\,m² de rotor por motor ($N\,J\,a_R\,i^2/r^2$) & Supuesto S-M03; decisión interna D-TR9\\
 Inclinación de la vía & """ + fm(F_INC1, 3) + r"""\,kN por cada 1\,‰ de pendiente; vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
-Viento & No hay: todo va bajo la carpa & Proyecto\\\bottomrule
+Viento & No hay: todo va bajo la carpa & Decisión interna (criterio de planta)\\\bottomrule
 \end{tabularx}\end{center}
 """)
 tx.append(r"""
@@ -259,6 +268,14 @@ tx.append(r"""
    + paso('Potencia en los ejes', al(r"P_{eje}=\frac{P_{ll}}{\eta}", r"P_{eje}=\frac{" + fm(P_REQ, 2) + "}{" + fm(ETA_REF, 1) + "}", r"P_{eje}=\boxed{" + fm(P_EJE[ETA_REF], 2) + r"\kW}\le" + fm(N_MOT * P_M / 1000, 1) + r"\kW"),
           'decisión interna D-TR22', f'En la red, con $\\eta_{{mot}}$: {fm(P_EL[ETA_REF], 2)}\\,kW.'))
 tx.append(r"""
+\section{Referencias}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
+\item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control). La nota (3) de esa tabla (freno de la unidad motriz con la máquina fuera de servicio) no se aplica: el puente no lleva freno y se retiene con variador y encoder (decisión interna D-TR21).
+\item Modelo estructural RISA-3D V19\_V2 y V19\_V2\_Roz, contrapeso 35\,kN: reacciones de apoyo de las 7 posiciones.
+\item Proveedor: motor TEM MS112M1-4 (placa): 5,5\,kW, 1440\,rpm, $\eta_{mot}$ 83,4\,\%; testera comercial de 80\,t, caja 1:30 y corona--piñón Z58/Z38.
+\item Registro del subproyecto: decisiones internas D-39, D-65, D-66, D-TR9, D-TR11, D-TR12, D-TR21, D-TR22.
+\end{itemize}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
