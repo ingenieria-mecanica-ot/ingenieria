@@ -46,3 +46,4 @@ La correspondencia I-1/I-2/I-3 del carro–redler con los ítems 12–14 sale de
 
 - Soldadura base–testera: garganta de 12 mm en IDEA y 7,1 mm en el plan (29 % → ~49 %).
 - Sujeción del riel del carro: abierta; se acepta un bulón menor a M20 (aclarado el 8 dic).
+- Unión cinta–puente Rev. 6 (AISC rige, D-92, 14 dic): I-R6a a I-R6g (ver supuestos.csv y la memoria rev-6). I-R6d toca el ítem del pretensado (154 kN ISO o 179 kN de la t.J3.1M de AISC).

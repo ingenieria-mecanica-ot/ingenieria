@@ -41,7 +41,7 @@ def tx(s, dec=False):
     return s.replace('\u2024', '.')
 UNI = r"""\usepackage{newunicodechar}
 \newunicodechar{σ}{\ensuremath{\sigma}}\newunicodechar{τ}{\ensuremath{\tau}}\newunicodechar{κ}{\ensuremath{\kappa}}
-\newunicodechar{ν}{\ensuremath{\nu}}\newunicodechar{φ}{\ensuremath{\phi}}\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{ν}{\ensuremath{\nu}}\newunicodechar{φ}{\ensuremath{\phi}}\newunicodechar{√}{\ensuremath{\surd}}\newunicodechar{π}{\ensuremath{\pi}}\newunicodechar{μ}{\ensuremath{\mu}}
 \newunicodechar{≤}{\ensuremath{\le}}\newunicodechar{≥}{\ensuremath{\ge}}\newunicodechar{²}{\ensuremath{^2}}
 \newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{÷}{\ensuremath{\div}}
 \newunicodechar{−}{\ensuremath{-}}\newunicodechar{·}{\ensuremath{\cdot}}\newunicodechar{×}{\ensuremath{\times}}
@@ -57,10 +57,18 @@ GRP = json.load(open(_H / 'grapa.json', encoding='utf-8'))
 for c_ in GRP['checks']:
     K[c_['id']] = dict(c_, tipo='fatiga' if c_['id'] in ('G8', 'G12b', 'G12f') else 'estática', Uc=None, FS=None, nu_cota=False,
                        fuente='V19\\_V2 / V19\\_Roz', grupo='Deslizante B')
-FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S10P', 'S15',
+AI = json.load(open(_H / 'aisc.json', encoding='utf-8'))
+NUEVOS = ('G13', 'G14', 'G15', 'S15t', 'S15bs', 'S15g')
+for i_, t_ in (('G13', 'Bulón de la grapa: corte si desliza (respaldo)'), ('G14', 'Agujero de la grapa y del asiento: aplastamiento y desgarro'),
+               ('G15', 'Grapa ½″: punzonado bajo la arandela'), ('S15t', 'Bulones del fijo: tracción con palanca'),
+               ('S15bs', 'Chapa vertical ½″ del fijo: bloque de corte'), ('S15g', 'Fijo: separación y bordes de los agujeros')):
+    K[i_] = dict(id=i_, titulo=t_, ref=AI[i_]['ref'], eq=AI[i_]['eq'], U=AI[i_]['dcr'], tipo='estática', Uc=None, FS=None, nu_cota=False,
+                 nota='Modo agregado en la Rev. 6 con AISC 360-22 (ISO 5049-1 no lo trata aparte).', comb=(K['S15'].get('comb', '') if i_.startswith('S15') else K['G3'].get('comb', '')),
+                 fuente='V19\\_Roz', grupo='Deslizante B')
+FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S10P', 'S15', 'S15t', 'S15bs', 'S15g',
         'S9A', 'S9cA', 'S9dA', 'S9eA', 'S9fA', 'S9gA', 'S11A', 'S12A', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5A', 'F6A', 'F10A']
 DESL = ['S2', 'K2', 'S4b', 'S10b', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC',
-        'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC'] + [c_['id'] for c_ in GRP['checks']]
+        'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC'] + [c_['id'] for c_ in GRP['checks'] if c_['id'] != 'G12c'] + ['G13', 'G14', 'G15']
 REC = [K[i] for i in FIJO + DESL if i in K and K[i]['U'] > 0]
 est_ = [c for c in REC if c['tipo'] != 'fatiga']; fat_ = [c for c in REC if c['tipo'] == 'fatiga']
 cs, cf = max(est_, key=lambda c: c['U']), max(fat_, key=lambda c: c['U'])
@@ -104,16 +112,22 @@ def _comb(k_):
     m_ = re.search(r'\(([^()]*LC[^()]*)\)', k_.get('nota') or '')
     return (tx(m_.group(1), True) + ' · ' if m_ else '') + f"corrida {k_['fuente']}" + (f", caso {k_['caso']}" if k_.get('caso') else '')
 def chk(i, sh=None):
-    """Formato C (D-89): banda con demanda, capacidad, DCR y estado; un paso con fórmula, valores, resultado y cláusula."""
-    k_ = K[i]; dc_ = _dc(k_['eq']); U_ = k_['U']
-    dem, cap = (f"{fm(dc_[0], 1)}~{dc_[2]}", f"{fm(dc_[1], 1)}~{dc_[2]}") if dc_ else ('—', '—')
-    band = f"\\chequeo{{{i} — {tx(k_['titulo'])}}}{{{_comb(k_)}}}{{{dem}}}{{{cap}}}{{{fm(U_, 2)}}}{{{'\\okbox' if U_ <= 1 else '\\nobox'}}}\n"
+    """Formato C (D-89) con AISC 360-22 rigiendo (D-92): banda AISC; paso con la fórmula AISC y la ISO 5049-1 de control."""
+    k_ = K[i]; a_ = AI.get(i); U_ = k_['U']
+    if a_ is None or k_['tipo'] == 'fatiga':        # fatiga: rige ISO 5049-1 (D-92)
+        dc_ = _dc(k_['eq'])
+        dem, cap = (f"{fm(dc_[0], 1)}~{dc_[2]}", f"{fm(dc_[1], 1)}~{dc_[2]}") if dc_ else ('—', '—')
+        D_ = U_; ref_ = k_['ref']; eq_ = tx(k_['eq'], True); ctl = ''
+    else:
+        _cl = lambda x: re.sub(r'\b([A-K]\d{1,2})\.(\d{1,2})', '\\1\u2024\\2', x)
+        dem, cap, D_ = a_['dem'], a_['cap'], a_['dcr']; ref_ = _cl(a_['ref']); eq_ = tx(_cl(a_['eq']), True)
+        ctl = '' if i in NUEVOS else f"\\par\\hspace*{{1.2em}}\\textit{{Control ISO 5049-1}} ({tx(k_['ref'], True)}): {tx(k_['eq'], True)} — uso {fm(U_, 2)}."
+    band = f"\\chequeo{{{i} — {tx(k_['titulo'])}}}{{{_comb(k_)}}}{{{dem}}}{{{cap}}}{{{fm(D_, 2)}}}{{{'\\okbox' if D_ <= 1 else '\\nobox'}}}\n"
     extra = []
-    if k_.get('Uc') is not None: extra.append(f"uso CIRSOC {fm(k_['Uc'], 2)}")
-    if k_.get('FS'): extra.append(f"FS limpio {('$\\ge$' if k_.get('nu_cota') and k_['tipo'] != 'fatiga' else '')}{fm(k_['FS'], 2)}")
+    if k_.get('FS'): extra.append(f"FS limpio ISO {('$\\ge$' if k_.get('nu_cota') and k_['tipo'] != 'fatiga' else '')}{fm(k_['FS'], 2)}")
     if sh: extra.append(f"Shigley $n={fm(SHp(sh)['n'], 2)}$")
-    nota = tx(k_.get('nota', ''), True) + ((' Controles: ' + '; '.join(extra) + '.') if extra else '')
-    return band + f"\\paso{{Fórmula, valores y resultado}}{{{nota}}}{{\\par\\hspace*{{1.2em}}{tx(k_['eq'], True)}\\par}}{{{tx(k_['ref'], True)}}}\n"
+    nota = ' '.join(x for x in (tx(a_['nota'], True) if a_ else '', tx(k_.get('nota', ''), True)) if x) + ((' Controles: ' + '; '.join(extra) + '.') if extra else '')
+    return band + f"\\paso{{Fórmula, valores y resultado}}{{{nota}}}{{\\par\\hspace*{{1.2em}}{eq_}{ctl}\\par}}{{{tx(ref_, False)}}}\n"
 def eqv(i):
     return tx(K[i]['eq'], True)
 def res(i, sh=None):
@@ -152,22 +166,28 @@ TABLA_SENS = (r"\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule Chapa v
               + "\n\\bottomrule\\end{tabular}\\end{center}")
 # ---------------------------------------------------------------- cuerpo
 sh6 = SHp('SHF6bC'); f6 = FAT['F6bC']
+def _dcr(i):
+    return AI[i]['dcr'] if i in AI and K[i]['tipo'] != 'fatiga' else K[i]['U']
 def _tabla_dcr():
     filas = []
     for nom, ids in (('Fijos (2)', FIJO), ('Deslizantes (20), opción B', DESL)):
-        L_ = [K[i] for i in ids if i in K and K[i]['U'] > 0]
-        g_ = max(L_, key=lambda k_: k_['U'])['id']
-        filas.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\small\\bfseries {nom}}}\\\\\\cmidrule(r){{1-4}}")
-        for k_ in sorted(L_, key=lambda k_: -k_['U']):
-            B_ = (lambda t: f"\\textbf{{{t}}}") if k_['id'] == g_ else (lambda t: t)
-            filas.append(f"{B_(k_['id'])} & {B_(tx(k_['titulo']))} & {B_(fm(k_['U'], 2))} & {'\\okbox' if k_['U'] <= 1 else '\\nobox'}\\\\")
-    return (r"\begin{center}\footnotesize\begin{longtable}{@{}l p{0.70\linewidth} r c@{}}\toprule ID & Verificación & DCR & \\\midrule\endhead" + "\n"
+        L_ = [K[i] for i in ids if i in K and K[i]['U'] and K[i]['U'] > 0]
+        for tipo_, tt_ in (('estática', 'estática, AISC 360-22 rige'), ('fatiga', 'fatiga, ISO 5049-1 rige')):
+            M_ = [k_ for k_ in L_ if (k_['tipo'] == 'fatiga') == (tipo_ == 'fatiga')]
+            if not M_: continue
+            g_ = max(M_, key=lambda k_: _dcr(k_['id']))['id']
+            filas.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\small\\bfseries {nom}: {tt_}}}\\\\\\cmidrule(r){{1-5}}")
+            for k_ in sorted(M_, key=lambda k_: -_dcr(k_['id'])):
+                B_ = (lambda t: f"\\textbf{{{t}}}") if k_['id'] == g_ else (lambda t: t)
+                D_ = _dcr(k_['id']); iso_ = '—' if k_['id'] in NUEVOS or tipo_ == 'fatiga' else fm(k_['U'], 2)
+                filas.append(f"{B_(k_['id'])} & {B_(tx(k_['titulo']))} & {B_(fm(D_, 2))} & {iso_} & {'\\okbox' if D_ <= 1 else '\\nobox'}\\\\")
+    return (r"\begin{center}\footnotesize\begin{longtable}{@{}l p{0.62\linewidth} r r c@{}}\toprule ID & Verificación & DCR & ISO & \\\midrule\endhead" + "\n"
             + "\n".join(filas) + "\n" + r"\bottomrule\end{longtable}\end{center}")
 body = r"""
 % =====================================================================
 \section{Resumen de verificaciones (formato C)}
 % =====================================================================
-DCR: relación demanda/capacidad (\emph{demand-to-capacity ratio}) = uso de la ISO 5049-1 con los esfuerzos de RISA tal como salen ($\times\nu$) contra la resistencia de la norma. En negrita, el que gobierna cada grupo. Cada chequeo usa una sola corrida, poste y combinación (la que lo gobierna), indicada en su banda. En los chequeos de interacción (G3, S15), de fatiga con $\kappa$ y de reglas de detalle (G6), la banda muestra solo el DCR: la demanda y la capacidad están en el paso. G6 vale 1,00 porque el borde es exactamente el mínimo adoptado (30 = 1,5\,$d$).
+DCR: relación demanda/capacidad (\emph{demand-to-capacity ratio}). Estática (D-92): rige AISC 360-22 LRFD, con los esfuerzos de RISA tal como salen ($\times\nu$ de la ISO, sin factores de carga LRFD) contra $\phi R_n$; la columna ISO es el uso de control de la ISO 5049-1. Fatiga: rige ISO 5049-1. En negrita, el que gobierna cada grupo. Cada chequeo usa una sola corrida, poste y combinación (la que lo gobierna), indicada en su banda. La demanda y la capacidad de cada chequeo están en su banda y el desarrollo en su paso. En la ISO, G6 vale 1,00 porque el borde es exactamente el mínimo adoptado (30 = 1,5\,$d$); en AISC es 26/30 = 0,87 (t.J3.4M). G6 no entra en el máximo estático porque es una regla de detalle.
 """ + _tabla_dcr() + r"""
 % =====================================================================
 \section{Cargas}
@@ -195,7 +215,7 @@ Medida de los STEP \textit{UCP – Fijo} y \textit{UCP – Movil} (11/12 14:31),
 % =====================================================================
 \section{Normas, método y lectura de las cláusulas}
 % =====================================================================
-Rige la ISO 5049-1:1994, releída el 10/12 para esta revisión: §3.2.5, §4 (t.4), §5.1–§5.3 (t.5, t.6), §5.4.3 (t.7), §6.1 (t.10), §6.2 (t.11), §6.3.1 (t.12, t.13), §6.3.2, §7.1, §7.2.1–§7.2.4 (t.18) y §7.3 (t.21). Control lado a lado: CIRSOC 301-2018 (D-66) y Shigley, \textit{Diseño en ingeniería mecánica}, 9.ª ed. en español (D-63), capítulos 6 y 9 leídos el 10/12: ec.~(6-8), (6-18), (6-19) y t.6-2, (6-20), (6-25), (6-26), (6-46), (6-54); t.9-2 a t.9-5 y §9-7. Material: IRAM-IAS U 500-503:2012 t.1, F-24: $R_{p0,2}=235\MPa$ ($e\le16$), $R_m=340$–$470\MPa$ ($3\le e\le100$). Electrodo E70: Shigley t.9-3, $S_{ut}=482$, $S_y=393\MPa$.
+Estática: rige AISC 360-22 LRFD (D-92, Fede 14/12), leída el 14/12 para esta revisión: A3.3, B4.2, E3, F1, F11, H3.1, J2.4 (t.J2.4, t.J2.5), J3.3, J3.5 (t.J3.4M), J3.7–J3.11 (t.J3.1M, t.J3.2), J4.1–J4.4, J10.2, J10.10, K2.3. Cargas, fatiga y control estático: ISO 5049-1:1994, releída el 10/12: §3.2.5, §4 (t.4), §5.1–§5.3 (t.5, t.6), §5.4.3 (t.7), §6.1 (t.10), §6.2 (t.11), §6.3.1 (t.12, t.13), §6.3.2, §7.1, §7.2.1–§7.2.4 (t.18) y §7.3 (t.21). Control lado a lado: CIRSOC 301-2018 (D-66) y Shigley, \textit{Diseño en ingeniería mecánica}, 9.ª ed. en español (D-63), capítulos 6 y 9 leídos el 10/12: ec.~(6-8), (6-18), (6-19) y t.6-2, (6-20), (6-25), (6-26), (6-46), (6-54); t.9-2 a t.9-5 y §9-7. Material: IRAM-IAS U 500-503:2012 t.1, F-24: $R_{p0,2}=235\MPa$ ($e\le16$), $R_m=340$–$470\MPa$ ($3\le e\le100$). Electrodo E70: Shigley t.9-3, $S_{ut}=482$, $S_y=393\MPa$.
 
 \textbf{Cómo se usa Shigley.} Como control, con cargas de servicio (esfuerzo de RISA $\div\nu$) y factor de seguridad $n$: metal base $n=S_y/\sigma$; filetes $\tau=\sqrt{\tau'^2+\tau''^2}$ con las propiedades de la t.9-2 y $n=0{,}577\,S_y/\tau$; fatiga a vida infinita con $S_e=k_ak_bk_ck_dk_eS'_e$, superficie ``como sale de la forja'' (§9-7), $K_{fs}=2{,}0$ (t.9-5, «a tope en T, con esquinas agudas»: la unión chapa–asiento es una T; el 1,5 de «filete transversal, en la punta» daría menos, del lado inseguro) sobre $\sigma_a$ y $\sigma_m$, y Goodman modificado (6-46). La ISO es más severa en fatiga porque su caso K4 ya incluye la muesca, los defectos y las tensiones residuales de una soldadura de calidad normal; Shigley no.
 
@@ -283,12 +303,13 @@ Adoptado por el responsable el 11/12 (D-87). La opción A (bulón 4.6 sin preten
 \textbf{Deslizante (opción B, D-87): 1 M20×75 ISO 7412 10.9 pretensado} en la grapa, a 68 del eje del poste y 30 del canto exterior (1,5\,$d$, Shigley §8-12; CIRSOC t.J.3.4 = 26 de control). Aprieta grapa ½″ + suplemento ¾″ + asiento ½″ con 2 arandelas ISO 7416 de 4 y tuerca ISO 4775 ($l=52{,}45$; sobresalen 4,55: Shigley t.8-7, ec.~8-14). Toma el levantamiento por palanca de la nariz (G2) y el retroceso de $F_t$ por rozamiento suplemento–asiento sin pintura (G3, ISO §6.3.1, $\mu=0{,}30$). La opción A (bulón 4.6 sin pretensar en colisa, D-76) quedó descartada: no cumple ISO 5049-1 §6.2.2 ni CIRSOC 301 J.1.10(d).
 Verificaciones G2 y G3 en la sección de la grapa.
 
-\textbf{Modos de la unión B que esta revisión NO verifica (quedan abiertos, normas §6.6 y §15.1):}
+\textbf{Modos de la unión B: qué cubre esta revisión y qué queda abierto (normas §6.6 y §15.1):}
 \begin{enumerate}[nosep]
-\item Barrido de rosca del M20 con la tuerca ISO 4775 (H 18): falta leer la norma de producto (ISO 898-2) o el procedimiento de Shigley cap.~8 en la sesión.
-\item Método y par de apriete controlado del pretensado (ISO 5049-1 §6.3.1): a definir con el proveedor del juego (S-B01 del hilo de antiaflojamiento).
-\item Aplastamiento y corte del bulón como respaldo si desliza, y punzonado de la grapa bajo la arandela.
-\item Metal base al pie de los filetes W10 y mínimo de t.J.2.4 tomado por la chapa más gruesa (¾″ → 8) o por la más delgada (½″ → 6): con 8 cumple las dos lecturas; falta cotejar el texto de la t.J.2.4.
+\item Corte del bulón si desliza (G13), aplastamiento y desgarro de la grapa y del asiento (G14) y punzonado de la grapa bajo la arandela (G15): verificados con AISC 360-22 J3.7, J3.11 y J4.2.
+\item Metal base de los filetes W10: AISC 360-22 J2.4 dice que no hace falta verificarlo en filetes. Mínimo de la t.J2.4 de AISC: 6 (chapa más delgada ½″ y más gruesa ¾″ caen en el mismo rango); el filete es de 8: cumple.
+\item \textbf{Abierto:} barrido de rosca del M20 con la tuerca ISO 4775 (H 18). AISC A3.3 lo cubre con la tuerca ASTM A563 compatible; para la bulonería ISO falta leer ISO 898-2 o ISO 4775 (no están en la biblioteca). Depende de I-R6d.
+\item Filetes: mínimo de la t.J2.4 de AISC con la chapa más delgada (6,35 → 3; ½″ → 5); todos los filetes (5, 6 y 8) cumplen. Máximo de J2.2b: no aplica, ningún filete va sobre un canto de chapa. Grapa: tracción y corte combinados (J3.8) no hacen falta, la tracción es 6,65 kN frente a 184 kN de capacidad (menos del 30 %, nota de J3.8).
+\item \textbf{Abierto:} método de apriete del pretensado. AISC remite a la \emph{Specification for Structural Joints} (RCSC), no leída en la sesión; la ISO 5049-1 §6.3.1 pide apriete controlado.
 \end{enumerate}
 
 \textbf{Agujeros: tamaño, separación y distancias a borde} (CIRSOC 301-2018 J.3.2–J.3.5, leídas el 10/12; la ISO 5049-1 no las regula).
@@ -342,28 +363,30 @@ Las curvas K3 y K4 de la t.21 que usa el cálculo (\texttt{curvas\_iso5049\_t20\
 """
 
 # ---------------------------------------------------------------- portada, tablas, supuestos
+_EA = [i for i in FIJO + DESL if i in K and K[i]['tipo'] != 'fatiga' and K[i]['U'] and i in AI and i not in ('G6', 'S15g')]
+csA = max(_EA, key=_dcr); UsA = _dcr(csA)
 P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
-         subtitulo='Opción B (D-87) · STEP UCP 11/12 y CT Movil real 14/12 · formato C (D-89) · RISA V19\\_V2 y V19\\_Roz · ISO 5049-1 con CIRSOC 301 y Shigley de control · BORRADOR: a verificar',
+         subtitulo='Opción B (D-87) · STEP UCP 11/12 y CT Movil real 14/12 · formato C (D-89) · RISA V19\\_V2 y V19\\_Roz · AISC 360-22 rige (D-92), ISO 5049-1 de control y en fatiga · BORRADOR: a verificar',
          titulo_corto='Unión cinta–puente', rev='6', fecha='14 de diciembre de 2026',
-         norma_base='ISO 5049-1:1994 (rige)',
-         normas_compl='CIRSOC 301-2018, code check de RISA y Shigley 9.ª ed. (control)',
+         norma_base='AISC 360-22 LRFD (rige la estática, D-92); ISO 5049-1:1994 (cargas, rige la fatiga)',
+         normas_compl='ISO 5049-1 (control estático), CIRSOC 301-2018 y 302, code check de RISA y Shigley 9.ª ed. (control)',
          origen_cargas='RISA V19\\_V2 (7 corridas, 35 kN) y V19\\_Roz (rozamiento, 7 posiciones)',
          origen_geometria='STEP UCP – Fijo y UCP – Movil (11/12 14:31, canto a 98 por D-87) y CT MOVIL – REAL (14/12)',
          scripts='\\texttt{calc.py}, \\texttt{figuras.py} y \\texttt{build.py} (carpeta \\texttt{rev-6}; datos de \\texttt{calc.py} y \\texttt{grapa.py})',
          objeto=('Verificar la unión entre la cinta (UPN 140) y el puente (TS 80×80×6,35) en los 22 apoyos con la geometría final de los STEP del 10/12, '
                  'con las corridas finales de RISA (V19\\_V2) y con el rozamiento cinta–puente corrido en RISA (V19\\_Roz). '
-                 'Cada pieza con su diagrama de cuerpo libre, la fórmula, la cláusula, los valores y el resultado por la ISO 5049-1, con CIRSOC 301-2018 y Shigley al lado.'),
+                 'Cada pieza con su diagrama de cuerpo libre, la fórmula, la cláusula, los valores y el resultado por AISC 360-22 LRFD (rige, D-92), con la ISO 5049-1 de control y en fatiga.'),
          fuera_alcance='la cinta y su larguero (tercero); el control con IDEA StatiCa (licencia pendiente).',
          recomendacion=(f"Configuración adoptada (D-75, D-87): 20 deslizantes y 2 fijos (M306/M308, extremo H, sobre la testera), \\textbf{{chapa vertical 80×200 de ½″ en los 22; asiento ½″ 100×200 en los fijos y 148×200 en los deslizantes}}, calce 20×180×6,35 con doble filete, poste de 190,95, "
                         "en los deslizantes grapa ½″ 78×64 soldada al suplemento ¾″ 60,5×80 (2 filetes de 8) con 1 M20×75 ISO 7412 10.9 pretensado a 30 del canto (opción B, D-87; la opción A con bulón 4.6 sin pretensar queda descartada por ISO §6.2.2 y CIRSOC J.1.10(d)), y 2 M20×50 ISO 7412 10.9 pretensados en los fijos a 50 del asiento, con el alma de la UPN sin pintura (S-U28). Orden de módulos de la cinta: 2-2-6 (girado)-2-3-2-3 desde el tensor (§ Orden de módulos). "
-                        f"Máximo estático {fm(Us, 2)} ({cs['id']}: filete asiento–poste del fijo contado solo en las caras planas, cota; con el perímetro completo de D-69, S10P = {fm(K['S10P']['U'], 2)}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
+                        f"Máximo estático AISC {fm(UsA, 2)} ({csA}); máximo ISO de control {fm(Us, 2)} ({cs['id']}{': regla de detalle, borde exactamente igual al mínimo adoptado' if cs['id'] == 'G6' else ''}), máximo a fatiga {fm(Uf, 2)} ({cf['id']}). "
                         "Fijar los 22 apoyos no conviene (corrida V19\\_V2\\_Fijo: el larguero de la cinta llega a 3,29). "
                         "\\textbf{{Estado: a verificar hasta la segunda revisión independiente}} (normas §15.1); supuestos de cálculo definidos por el responsable (D-77)."))
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', 'asiento 148×200 y chapa lisa 80×200 de ½″; calce 20×180×6,35; grapa ½″ 78×64 + suplemento ¾″ 60,5×80 soldados; 1 M20×75 10.9 pretensado (D-87)'),
               fila('Fijos (2, extremo H)', 'asiento 100×200 (el cálculo usa 94, lado seguro) y chapa 80×200 de ½″; calce 20×180; 2 M20×50 10.9 pretensados a ±60, a 50'),
               fila('Común', 'poste 80×80×6,35; cartelas G10 65×65 (despunte 10, chaflán 32,5) y cubrejuntas 50×150 del tubo 120')]
-B['RESUMEN_PORTADA'] = [fila('Verificación estática (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
+B['RESUMEN_PORTADA'] = [fila('Estática, AISC 360-22 (máximo)', pct(UsA), estado(UsA)), fila('Estática, ISO 5049-1 de control (máximo)', pct(Us), estado(Us)), fila('Fatiga (máximo, clase C)', pct(Uf), estado(Uf))]
 B['REVISIONES'] = [fila('0–3', '5 al 9 de diciembre de 2026', 'Ver Rev. 4.'),
                    fila('4', '10 de diciembre de 2026', 'RISA V19\\_V2 y V19\\_Roz; opción C; 1 bulón en deslizantes (D-71); fijos de ½″ (D-72).'),
                    fila('5', P['fecha'], 'Geometría final de los STEP del 10/12 (asiento 94, chapa 80, calce 20×180 a 15 de la chapa, bulones a 50) con ½″ en los 22 apoyos y poste de 190,95 (D-75); bulón del deslizante sin pretensar (D-76). '
@@ -371,12 +394,13 @@ B['REVISIONES'] = [fila('0–3', '5 al 9 de diciembre de 2026', 'Ver Rev. 4.'),
                    fila('6', P['fecha'], 'Opción B adoptada (D-87): grapa soldada al suplemento con 1 M20 pretensado en los deslizantes; opción A a descartes. Bordes a 1,5\\,$d$; largos de bulón por Shigley (M20×75 y M20×50). Orden de módulos de la cinta con el STEP real. Formato C (D-89): resumen con DCR y una banda por chequeo. Los chequeos de la chapa vertical del deslizante con retroceso (S11b, S12b, F5b, F6b, F10b) quedan como cota: con B la chapa solo recibe el empuje.')]
 B['TABLA_NORMAS'] = [fila('ISO 5049-1:1994', '§3.2.5; §4 t.4; §5.1–5.3 t.5–6; §5.4.3 t.7; §6.1 t.10; §6.2 t.11; §6.3 t.12–13; §7.1–7.3, t.18 y t.21 (clase C)', 'Rige'),
                      fila('CIRSOC 301-2018', 'F.1 ($\\phi_b=0{,}90$), F.11.1, t.J.2.5 ($\\phi=0{,}60$)', 'Control (D-66)'),
-                     fila('AISC 360-22 (code check de RISA)', 'cap. H', 'Control de barras (D-68)'),
+                     fila('AISC 360-22 LRFD', 'J2.4 (t.J2.4, t.J2.5), J3.4 (t.J3.4M), J3.7, J3.9, J3.10, J3.11, t.J3.1M, t.J3.2, J4.1–J4.4, J7, J10.2, J10.10, E3, F1, F11, H3.1, A3.3', 'Rige la estática de la unión (D-92)'),
+                     fila('AISC 360 (code check de RISA)', 'cap. H', 'Postes (D-68)'),
                      fila('Shigley 9.ª ed.', 'cap. 6: (6-8), (6-18)–(6-20), (6-25), (6-26), (6-46), (6-54), t.6-2; cap. 9: t.9-2 a t.9-5, §9-7', 'Control (D-63)'),
                      fila('CIRSOC 302-2005', 'cap. 8', 'Pared del TS'),
                      fila('IRAM-IAS U 500-503:2012', 't.1: F-24, $R_{p0,2}=235$, $R_m=340$–$470\\MPa$', 'Material'),
                      fila('CIRSOC 301-2018', 'J.3.2–J.3.5, t.J.3.3–J.3.5; t.J.2.4 (filete mínimo); §A.3.2 (bulonería admitida)', 'Agujeros, bordes, filetes'),
-                     fila('ISO 5049-1:1994 (bulones pretensados)', '§6.3.1–6.3.2, t.12–t.16; t.24 (corte en soldaduras, clase C)', 'Rige (opción B)'),
+                     fila('ISO 5049-1:1994 (bulones pretensados)', '§6.3.1–6.3.2, t.12–t.16; t.24 (corte en soldaduras, clase C)', 'Control estático; rige la fatiga'),
                      fila('Shigley 9.ª ed., cap. 8', '§8-3 y ec. 8-14 (largo de rosca), t.8-7 (largo del bulón), §8-12 (1,5\\,$d$ al borde)', 'Criterio (D-87)'),
                      fila('ISO 7412, ISO 4775, ISO 7416', 'bulón, tuerca y arandela 10.9 (vía CIRSOC 301 §A.3.2)', 'Producto (textos no leídos)'),
                      fila('IRAM-IAS U 500-509-2', 'UPN 140: ala con pendiente 8 \\%, $t_1=7{,}6$', 'Geometría de la cinta')]
@@ -384,6 +408,11 @@ B['INTERPRETACIONES'] = ['\\item Factores: esfuerzo $\\times\\nu$ contra $R_{p0,
                          '\\item Bulones pretensados: §6.3.2 al pie de la letra ($T_a$ con $N_a$ y $\\nu_T$). — Norma.',
                          '\\item Bulón no calibrado del deslizante (§6.2.2, D-76): \\textbf{descartado} con la opción A; la opción B (D-87) usa un bulón 10.9 pretensado. — D-87.',
                          '\\item G3: toda la fuerza a lo largo de RISA a la grapa, aplicada en la nariz (I-R6a), e interacción lineal deslizamiento–giro con el radio medio del anillo bajo la arandela (I-R6b). — \\textbf{A confirmar por el responsable}.',
+                         '\\item I-R6c: chapas en L y tensión combinada $\\sigma$–$\\tau$ (S9d, S9g): AISC 360-22 no da fórmula propia; se compara la tensión equivalente con $\\phi_b F_y$ (sin el 1,5 de F11). — \\textbf{A confirmar}.',
+                         '\\item I-R6d: bulones ISO 7412 10.9 + tuerca ISO 4775 + arandelas ISO 7416 (CIRSOC 301 §A.3.2) tomados como Group 150 de AISC (la nota de la t.J3.1M equipara A490M con 1040 MPa). AISC A3.3 solo lista bulonería ASTM (F3125, A563, F436). Pretensado de cálculo $T_b=154$ kN (0,7·$R_{p0,2}$·$A_s$ del procedimiento ISO), menor que los 179 kN de la t.J3.1M. — \\textbf{A decidir por el responsable}.',
+                         '\\item I-R6e: caras del TS (S6, S7). AISC 360-22 no trae tabla de chapa–tubo rectangular (cap. K2 solo cubre tubos redondos); J10.10 pide líneas de fluencia y punzonado. Se usa el $R_n$ de CIRSOC 302 §8.2 (b) y §8.1 (b)(2) con los $\\phi$ de AISC (J4.5, J10.2). — \\textbf{A confirmar}.',
+                         '\\item I-R6f: clase A de AISC J3.9 ($\\mu=0{,}30$, \\emph{unpainted clean mill scale}) aplicada a las caras amoladas y cepilladas sin pintura (S-U28). Con $\\mu=0{,}20$ S15 daría 0,82. — \\textbf{A confirmar}.',
+                         '\\item I-R6g: cartela G10 con $K=1{,}0$ (extremos soldados); con $K=1{,}2$ S8 da 0,25. — \\textbf{A confirmar}.',
                          '\\item Fatiga en clase C (§7.2.1). — D-60.',
                          '\\item Contacto UPN–chapa repartido (S-U11), peso en el centro del calce (S-U14), y ancho efectivo 200 (S-U17). — Definidos por el responsable (D-77, 10/12).',
                          '\\item Valor de comparación del §6.1: se usa $\\sqrt{\\sigma^2+2\\tau^2}\\le\\sigma_w$ en lugar de $\\sqrt{\\bar\\sigma^2+2\\tau^2}\\le\\sigma_a$ con $\\bar\\sigma=\\sigma\\,\\sigma_a/\\sigma_w$ (del lado seguro). — Criterio de esta memoria.',
@@ -401,22 +430,28 @@ def _fr(c_):
     return fila(f"{{\\footnotesize {c_['id']}}}", f"{{\\footnotesize {tx(c_['titulo'])}: ISO {pct(c_['U'])}" + (f"; Shigley $n={fm(SHp(shid)['n'], 1)}$" if shid else '') + "}",
                 f"{{\\footnotesize {estado(c_['U'])}}}")
 B['TABLA_RESUMEN'] = [_fr(c_) for c_ in sorted(REC, key=lambda c_: -c_['U'])]
-B['PENDIENTES'] = ['\\item Modos de la unión B sin verificar: barrido de rosca, método y par de apriete, aplastamiento y corte de respaldo, punzonado bajo la arandela, metal base de W10 (sección de bulones).',
-                   '\\item Interpretaciones I-R6a e I-R6b de G3: confirmación del responsable.',
+B['PENDIENTES'] = ['\\item Interpretaciones I-R6a a I-R6g (G3, chapas en L, bulonería ISO como Group 150 de AISC y $T_b$, caras del TS, clase A de las caras amoladas, K de la cartela): decisión del responsable.',
+                   '\\item Barrido de rosca del M20 con la tuerca ISO 4775 (H 18): abierto. Falta ISO 898-2 o ISO 4775 en la biblioteca (o la tuerca ASTM A563 si se pasa a bulonería ASTM).',
+                   '\\item Método de apriete del pretensado: AISC remite a la \\emph{Specification for Structural Joints} (RCSC), no leída en la sesión.',
+                   '\\item Torsión del TS (S5): $T_r/T_c = 0{,}32 > 0{,}20$, AISC H3.2 pide la interacción (H3-6) con P, M y V de la barra M42 en la misma combinación; falta ese reporte de RISA.',
+                   '\\item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.',
                    '\\item CAD de los deslizantes con el canto a 98 (asiento 148, suplemento 60,5, grapa 78) y fijos con M20×50.',
                    '\\item Correr en el CAD los 3 soportes de retorno sobre el asiento (−4219, +6269, +8319; § Orden de módulos).',
                    '\\item S-U21 (fuerza de rozamiento por poste): confirmación del responsable.',
                    '\\item Límite de flecha del puente y de la punta del redler: no definido en el registro (dato a pedir).',
                    '\\item Control con IDEA StatiCa del fijo cuando vuelva la licencia.',
-                   '\\item Revisión independiente de la Rev.~6 y revisión del responsable.']
+                   '\\item Revisión del responsable (la revisión independiente del 14/12 está incorporada; quedan sus puntos abiertos de esta lista).']
 B['SCRIPTS'] = ['\\item \\texttt{\\_genera\\_calc.py} y \\texttt{\\_shigley\\_block.py}: arman \\texttt{calc.py} de la Rev.~5 desde la Rev.~4 (cambios trazables).',
                 '\\item \\texttt{calc.py}: todas las verificaciones (\\texttt{checks\\_v5.json}; con \\texttt{DATOS=V19\\_Roz}, \\texttt{checks\\_v5\\_roz.json}).',
+                '\\item \\texttt{grapa.py}: verificaciones ISO de la grapa del deslizante B (\\texttt{grapa.json}).',
+                '\\item \\texttt{aisc\\_union.py}: verificación AISC 360-22 que rige la estática (\\texttt{aisc.json}).',
                 '\\item \\texttt{\\_relevar\\_t21.py}: control del relevamiento de la t.21. \\texttt{figuras.py}: figuras. \\texttt{build.py}: esta memoria.']
 B['CHECKLIST'] = [fila('Datos de entrada cotejados', 'Hecho (RISA V19\\_V2 y V19\\_Roz; STEP 10/12)'),
-                  fila('Cláusulas leídas en la sesión', 'Hecho, 10/12 (ISO 5049-1, Shigley 9.ª ed., IRAM-IAS U 500-503)'),
+                  fila('Cláusulas leídas en la sesión', 'Hecho: AISC 360-22 el 14/12; ISO 5049-1, Shigley 9.ª ed. e IRAM-IAS U 500-503 el 10/12. No leídas: RCSC, ISO 898-2, ISO 4775'),
                   fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho'),
-                  fila('Revisión independiente', '10/12: incorporada salvo lo que define el responsable (F6, §6.2.2, S-U11, S-U17, decisiones)'), fila('Registro de supuestos', 'Hecho')]
-SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2', fuente='ISO 5049-1 t.21, cotejo 10/12', impacto='fatiga', estado='a verificar'),
+                  fila('Revisión independiente', '14/12 (Rev.~6 con AISC): incorporada; quedan abiertos los puntos de Pendientes'), fila('Registro de supuestos', 'Actualizado; I-R6a a I-R6g a decidir por el responsable')]
+SUP = [dict(id='I-R6a–g', dato='Interpretaciones de la Rev. 6 con AISC (G3, chapas en L, bulonería ISO como Group 150 y $T_b$, caras del TS, clase A, K de la cartela)', valor='ver Criterios', fuente='AISC 360-22, leída 14/12', impacto='G3, S6, S7, S8, S9d, S9g, S15', estado='a definir'),
+       dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas; K4 dif. ≤ 0,9 MPa, K3 ≤ 5,2', fuente='ISO 5049-1 t.21, cotejo 10/12', impacto='fatiga', estado='a verificar'),
        dict(id='S-U26', dato='Juego de bulonería y largos', valor='ISO 7412 10.9 + ISO 4775 (H 18) + 2 ISO 7416 (4); M20×75 deslizante, M20×50 fijo', fuente='CIRSOC 301 §A.3.2; Shigley t.8-7 y ec. 8-14 (D-87)', impacto='G2, G3, S15', estado='cerrado'),
        dict(id='S-U27', dato='Material de la UPN 140 de la cinta', valor='F-24 ($R_{p0,2}=235$)', fuente='Fede 11/12', impacto='G9, G11', estado='cerrado'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura (amolar y cepillar 200×80, sellar después)', fuente='ISO 5049-1 §6.3.1 (Fede 11/12)', impacto='G3, S15', estado='cerrado'),
@@ -438,4 +473,4 @@ SUP = [dict(id='S-025', dato='Curvas de fatiga t.21 (clase C)', valor='relevadas
 
 build(str(_H), 'memoria-union-cinta-puente-rev6', P, B, body,
       dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP, extra_preamble=UNI + CAB)
-print('estática', Us, cs['id'], '| fatiga', Uf, cf['id'], '| fijo', uF, '| desl', uD, '| no verifican', [c_['id'] for c_ in NOV])
+print('AISC', UsA, csA, '| estática', Us, cs['id'], '| fatiga', Uf, cf['id'], '| fijo', uF, '| desl', uD, '| no verifican', [c_['id'] for c_ in NOV])

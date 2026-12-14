@@ -41,14 +41,18 @@ def donde(c):
         return f'{m.group(1)}, LC {m.group(2)}, {m.group(3).strip()}'
     m = re.search(r'\b(M\d+)\b(?:, (est\. \d))?', n)
     return (m.group(1) + (', ' + m.group(2) if m.group(2) else '')) if m else ''
+AI = json.load(open(R5 / 'aisc.json', encoding='utf-8'))
+def ai(i):
+    d_ = AI.get(i, {}).get('dcr'); return pill(d_) if isinstance(d_, (int, float)) else '—'
 def tabla(ids):
     cs = sorted([pick(i) for i in ids if i in KV or i in KR], key=lambda c: -c['U'])
     rows = ''.join(f"<tr><td class='mono'>{c['id']}</td><td>{esc(c['titulo'])}</td><td class='small'>{esc(c['ref'])}</td>"
-                   f"<td class='n'>{pill(c['U'])}</td><td class='n'>{fm(c['Uc']) if isinstance(c.get('Uc'), (int, float)) else '—'}</td>"
+                   f"<td class='n'>{ai(c['id']) if c['tipo'] != 'fatiga' else '—'}</td><td class='n'>{pill(c['U'])}</td>"
                    f"<td class='n'>{fm(c['FS']) if isinstance(c.get('FS'), (int, float)) else '—'}</td><td class='small'>{esc(donde(c))} · {c['run']}</td></tr>"
                    for c in cs)
-    return cs, ('<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Uso ISO (×ν)</th><th>Uso CIRSOC (φ)</th>'
+    return cs, ('<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>DCR AISC 360-22 (rige)</th><th>Uso ISO (×ν; rige en fatiga)</th>'
                 f'<th>FS limpio</th><th>Combinación · corrida</th></tr>{rows}</table></div>')
+AMX = max(((k, v['dcr']) for k, v in AI.items() if isinstance(v['dcr'], (int, float)) and k != 'G6'), key=lambda x: x[1])
 cF, tF = tabla(FIJO); cD, tD = tabla(DESL)
 uF, uD = cF[0], cD[0]
 fat = max([c for c in cF + cD if c['tipo'] == 'fatiga'], key=lambda c: c['U'])
@@ -224,7 +228,8 @@ def bloqueG(i):
     c = GK[i]
     res = f"{esc(c['eq'])} · uso {pill(c['U'])}" + (f" · combinación: {esc(c['comb'])}" if c.get('comb') else '') + (f"<br>{esc(c['nota'])}" if c.get('nota') else '')
     return eqb(f"{c['id']} · {esc(c['titulo'])} · {esc(c['ref'])}", FORM.get(i, ''), res)
-grows = ''.join(f"<tr><td class='mono'>{c['id']}</td><td>{esc(c['titulo'])}</td><td class='small'>{esc(c['ref'])}</td><td class='small'>{esc(c.get('comb',''))}</td><td class='n'>{pill(c['U'])}</td></tr>" for c in sorted(GR['checks'], key=lambda c: -c['U']))
+grows = ''.join(f"<tr><td class='mono'>{c['id']}</td><td>{esc(c['titulo'])}</td><td class='small'>{esc(c['ref'])}</td><td class='small'>{esc(c.get('comb',''))}</td><td class='n'>{ai(c['id']) if c['id'] not in ('G8', 'G12b', 'G12f') else '—'}</td><td class='n'>{pill(c['U'])}</td></tr>" for c in sorted(GR['checks'], key=lambda c: -c['U']))
+grows += ''.join(f"<tr><td class='mono'>{i}</td><td>{t}</td><td class='small'>{esc(AI[i]['ref'])}</td><td class='small'>—</td><td class='n'>{ai(i)}</td><td class='n'>—</td></tr>" for i, t in (('G13', 'Bulón de la grapa: corte si desliza'), ('G14', 'Aplastamiento y desgarro del agujero'), ('G15', 'Punzonado de la grapa bajo la arandela')))
 DESL_B = ['S2', 'K2', 'R2', 'S4b', 'S10b', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S12bC', 'F2', 'F12b', 'F5bC', 'F10bC', 'S3', 'S8', 'S8b']
 cDB, tDB = tabla(DESL_B)
 npz = len(list((R5 / 'fig').glob('grapa-piezas-*.svg')))
@@ -233,23 +238,23 @@ HEADER = f"""<header>
 {logo}
 <p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · S-U21 (fuerza de rozamiento por poste), S-025 (curvas t.21). A verificar hasta la revisión del responsable (normas §15.1).</p>
 <h1>Unión cinta–puente</h1>
-<div class="sub">Scrapper · ISO 5049-1:1994 (rige) · CIRSOC 301-2018 y Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 11/12 y cinta real del 14/12 · memoria Rev. 6 (formato C) · deslizantes: opción B (D-87) · 14/12/2026</div>
+<div class="sub">Scrapper · AISC 360-22 LRFD (rige la estática, D-92) · ISO 5049-1:1994 (cargas, fatiga y control) · Shigley 9.ª ed. (control) · RISA V19_V2 y V19_Roz (rozamiento, 7 posiciones) · STEP UCP del 11/12 y cinta real del 14/12 · memoria Rev. 6 (formato C) · deslizantes: opción B (D-87) · 14/12/2026</div>
 </header>"""
 
 TOP = f"""
 <div class="decision">
 <div class="dcell"><b>Configuración (D-75, D-87)</b><span>22 apoyos con chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 80×80×6,35 de 190,95. Asiento ½″: 100×200 en los fijos (STEP UCP Fijo; el cálculo usa 94, del lado seguro), {g(xe-xa0)}×200 en los deslizantes.</span></div>
-<div class="dcell"><b>Deslizantes (20) · opción B</b><span>Grapa ½″ soldada al suplemento ¾″ (una pieza), 1 M20 HV 10.9 pretensado; chapa vertical lisa. Uso máximo {pill(UB)} ({cUB['id']}).</span></div>
-<div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20×50 ISO 7412 10.9 pretensados a ±60. Uso máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
+<div class="dcell"><b>Deslizantes (20) · opción B</b><span>Grapa ½″ soldada al suplemento ¾″ (una pieza), 1 M20 HV 10.9 pretensado; chapa vertical lisa. Uso ISO máximo {pill(UB)} ({cUB['id']}).</span></div>
+<div class="dcell"><b>Fijos (2: M306/M308, extremo H)</b><span>2 M20×50 ISO 7412 10.9 pretensados a ±60. Uso ISO máximo {pill(uF['U'])} ({uF['id']}: {esc(uF['titulo'])}).</span></div>
 <div class="dcell key"><b>Fatiga (clase C)</b><span>Máximo {pill(fat['U'])} ({fat['id']}). Todo verifica: ningún uso supera 1.</span></div>
 </div>
-<div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
+<div class="box" style="border-left:4px solid var(--accent);margin-top:12px"><b>Memoria Rev. 6 (14/12): AISC 360-22 LRFD rige la estática (D-92), ISO 5049-1 de control y en fatiga.</b> Máximo AISC {pill(AMX[1])} ({AMX[0]}); todo verifica. Interpretaciones I-R6a a I-R6e y bulonería ISO como Group 150 de AISC: a confirmar por Fede.<br><b>Estado al 11/12.</b> Fede adoptó la opción B para los deslizantes; la A queda descartada por norma (pestaña Comparación). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación. Revisión independiente de la B hecha e incorporada.
 <br><b>Orden de módulos (adoptado, armado real de Fede 14/12):</b> del tensor al motriz 2-2-6 (girado 180°)-2-3-2-3. Empalmes a 355 o más del eje de cada apoyo (mín. 325); ninguna diagonal toca un bulón (en +4219 pasa sobre la cabeza; se aprieta la tuerca, abajo).
 <br><b>Abierto:</b> correr en el CAD 3 soportes de rodillos de retorno que caen sobre el asiento (−4219: 21 mm hacia el tensor; +6269: 145 hacia el motriz; +8319: 129 hacia el tensor), confirmación de S-U21, límite de flecha, IDEA StatiCa del fijo, revisión independiente de la Rev. 6 y revisión de Fede. <a href="memoria-union-cinta-puente-rev6.pdf">Memoria Rev. 6 (PDF)</a>.</div>
 """
 
 VERIF = f"""
-<h2>Verificaciones (ISO 5049-1 rige; CIRSOC 301 y Shigley de control)</h2>
+<h2>Verificaciones (AISC 360-22 rige la estática; ISO 5049-1 de control y en fatiga)</h2>
 <p>Cargas en la interfaz (×ν, V19_V2): fijo F<sub>v</sub> {fm(V['Fv']['fijo']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['fijo']/1e3, 2)} kN; deslizante F<sub>v</sub> {fm(V['Fv']['desl']/1e3, 1)}, F<sub>t</sub> {fm(V['Ft']['desl']/1e3, 2)} kN. ISO 5049-1: esfuerzo ×ν contra R<sub>p0,2</sub> = 235 MPa o la tabla × ν (D-65); fatiga clase C con el caso I ÷ 1,5. CIRSOC 301-2018 con φ, lado a lado. FS limpio = resistencia / esfuerzo sin ν (D-66). En cada fila, la corrida (V2 o Roz) que da el mayor uso; la fatiga sale de V2 (el rozamiento es caso II).</p>
 <details open><summary><b>Fijo (2)</b>: máximo {fm(uF['U'])}</summary>{tF}</details>
 <details open><summary><b>Deslizante (20), opción B</b>: máximo {fm(max(cDB[0]['U'], UB))} (pieza común; grapa en la tabla de la opción B)</summary>{tDB}</details>
@@ -277,7 +282,7 @@ VERIF = f"""
 
 GRAPA = f"""
 <h2 id="grapa">Opción B · deslizante con grapa abulonada (ADOPTADA, D-87)</h2>
-<div class="box" style="border-left:4px solid var(--ok)"><b>Adoptada por Fede el 11/12.</b> En los 20 deslizantes sale el bulón sin pretensar que atravesaba chapa vertical y alma de la UPN. La UPN se retiene con una <b>grapa ½″ {g(xe-xg0)}×{g(GEO['ancho_grapa'])}</b> <b>soldada</b> (2 filetes de 8, W10; Fede 11/12) a un <b>suplemento ¾″ {g(xe-xs0)}×{g(LB)}</b>: una sola pieza guiada por la punta del ala, apretada contra el <b>asiento ½″ {g(xe-xa0)}×200</b> por <b>1 M20 HV 10.9 pretensado</b> a {g(XBL)} del eje del poste (ISO 5049-1 §6.3). Las tres piezas son láser. Chapa vertical lisa, calce, poste, cartelas y cubrejuntas: como antes. Uso máximo {pill(UB)} ({cUB['id']}).</div>
+<div class="box" style="border-left:4px solid var(--ok)"><b>Adoptada por Fede el 11/12.</b> En los 20 deslizantes sale el bulón sin pretensar que atravesaba chapa vertical y alma de la UPN. La UPN se retiene con una <b>grapa ½″ {g(xe-xg0)}×{g(GEO['ancho_grapa'])}</b> <b>soldada</b> (2 filetes de 8, W10; Fede 11/12) a un <b>suplemento ¾″ {g(xe-xs0)}×{g(LB)}</b>: una sola pieza guiada por la punta del ala, apretada contra el <b>asiento ½″ {g(xe-xa0)}×200</b> por <b>1 M20 HV 10.9 pretensado</b> a {g(XBL)} del eje del poste (ISO 5049-1 §6.3). Las tres piezas son láser. Chapa vertical lisa, calce, poste, cartelas y cubrejuntas: como antes. Uso ISO máximo {pill(UB)} ({cUB['id']}).</div>
 <div class="averif"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · Definidos por Fede y cerrados: S-U28 (caras de rozamiento sin pintura; en los 2 fijos se amola y cepilla el alma de la UPN donde apoya la chapa, ISO §6.3.1), S-U24 (STEP UCP 11/12), S-U25 (la cinta toma el par del levantamiento excéntrico), S-U26 (ISO 7412 10.9 + ISO 4775 + ISO 7416, largos por Shigley), S-U27 (UPN F-24).</div>
 <h3>Cómo trabaja</h3>
 <ul><li><b>Peso:</b> ala inferior de la UPN sobre el calce y el asiento, como antes.</li><li><b>Empuje transversal:</b> alma contra la chapa vertical lisa (G7, G8).</li>
@@ -315,7 +320,7 @@ GRAPA = f"""
 <div class="grid2"><div>{img('grapa_t21.svg', 'ISO 5049-1 t.21 (clase C): σD y los puntos verificados del deslizante B.')}</div><div><p class="small">Sin retroceso por la chapa, la tensión en el pie de sus filetes no cambia de signo (κ = 0). Se toma el mayor |F<sub>t</sub>| del caso I de V2 como empuje, en cualquier sentido (cota).</p></div></div>
 <h3>Distancias a borde</h3>{bloqueG('G6')}
 <h3>Resumen de la grapa</h3>
-<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Combinación</th><th>Uso</th></tr>{grows}</table></div>
+<div class="tbl"><table><tr><th>ID</th><th>Verificación</th><th>Norma</th><th>Combinación</th><th>DCR AISC (rige)</th><th>Uso ISO</th></tr>{grows}</table></div>
 <h3>Verificaciones del deslizante que no cambian</h3>
 <p>Dependen solo de las fuerzas en la punta del poste que da RISA, que son las mismas con A o con B: poste, filetes asiento–poste y poste–TS, cartelas, cubrejuntas, asiento del lado de la chapa y fatiga de la cabeza. En las de la chapa vertical (S12bC, F5bC) los valores de la A quedan como cota: en la B la chapa ya no recibe el retroceso.</p>
 {tDB}
@@ -324,7 +329,7 @@ GRAPA = f"""
 """
 FIJOP = f"""
 <h2>Apoyo fijo (2: M306/M308, extremo H)</h2>
-<div class="box" style="border-left:4px solid var(--accent)">Asiento 100×200 (STEP UCP Fijo final, 11/12; el cálculo usa 94, del lado seguro: menos sección en L) y chapa vertical 80×200 de ½″, calce 20×180×6,35, 2 M20×50 ISO 7412 10.9 pretensados a ±60 en agujeros Ø22, filete asiento–poste de 6 en todo el perímetro (D-69). Uso máximo {pill(uF['U'])} ({uF['id']}).</div>
+<div class="box" style="border-left:4px solid var(--accent)">Asiento 100×200 (STEP UCP Fijo final, 11/12; el cálculo usa 94, del lado seguro: menos sección en L) y chapa vertical 80×200 de ½″, calce 20×180×6,35, 2 M20×50 ISO 7412 10.9 pretensados a ±60 en agujeros Ø22, filete asiento–poste de 6 en todo el perímetro (D-69). Uso ISO máximo {pill(uF['U'])} ({uF['id']}).</div>
 {img('detalle-3.svg', 'Fijo · corte transversal y vista lateral.')}
 {img('detalle-4.svg', 'Fijo · detalle A de la cabeza del apoyo.')}
 {img('detalle-5.svg', 'Tabla de soldaduras (fijo y partes comunes).')}

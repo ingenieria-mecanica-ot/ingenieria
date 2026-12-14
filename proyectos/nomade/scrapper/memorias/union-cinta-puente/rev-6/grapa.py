@@ -162,7 +162,7 @@ assert P_R <= SOB_F <= 2*P_R, SOB_F
 masa = 7.85e-6*((W_AS - 94)*200*T + (XE - XG0)*BG*TG + (XE - XS0)*B*TS)
 geo = dict(luz_real=LUZ, t_ala_nariz=t_ala(XG0), t_ala_punta=T1, asiento=(-50, XE), ancho_asiento=W_AS, largo=B, ancho_grapa=BG, suplemento=(XS0, XE, TS), grapa=(XG0, XE, TG), bulon_x=XB, grip=grip, l_min=lmin, l=L_B,
            phi=PHI, rosca_en_apriete=round(grip - (L_B - 46), 2), sobresale=round(SOB, 2), grip_fijo=GRIP_F, l_fijo=L_F, sobresale_fijo=round(SOB_F, 2), kg_extra_apoyo=round(masa - 7.85e-6*m.pi*(42**2 - 11**2)*6.35, 2))   # sale la arandela Ø84×6,35 (D-85)
-json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB)), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(dict(checks=C, geo=geo, Fup=Fup, Ft=Ft, n_comb=len(COMB), g3x=dict(nu=nu[w3[3]], V=V3*nu[w3[3]], T=Tq3*nu[w3[3]], up=w3[4], N=w3[4]*(98 - 20)/(98 - 68))), open(H / 'grapa.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c in C:
     print(f"{c['id']} {c['U']:.3f}  {c['titulo']} | {c['comb']}")
 print('comb', len(COMB), 'apriete', grip, 'l_min', round(lmin, 1), f'-> M20×{L_B} HV; φ', round(PHI, 3), '| kg extra por apoyo', geo['kg_extra_apoyo'])

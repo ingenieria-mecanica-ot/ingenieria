@@ -440,7 +440,7 @@ for id_, g, nm in (('K1', 'fijo', 'fijo'), ('K2', 'desl', 'deslizante')):
     uc, ucv, p_, run, lc, eq = _UC[g]
     add(id_, 'Control AISC (RISA)', f'Poste {nm}: code check de RISA (UC con φ)', 'AISC 360-22 cap. H (RISA, LRFD)',
         f'UC = {uc:.3f} (ec. {eq}); corte {ucv:.3f}; sin φ: {uc*0.9:.3f}', uc,
-        f'{p_}, LC {lc}, corrida {run.replace("_", " ")}. Factores: φ = 0,9; 0,93·t; DAM. La ISO (S1/S2) rige.', lc=lc, Uc=uc)
+        f'{p_}, LC {lc}, corrida {run.replace("_", " ")}. Factores: φ = 0,9; 0,93·t; DAM. En la Rev. 6 este code check es el valor AISC que rige (D-92).', lc=lc, Uc=uc)
     C[-1]['FS'] = round(C[-1]['nu']/(uc*0.9), 2)
 
 # ================================================================== FATIGA (clase C; caso I ÷ 1,5)
