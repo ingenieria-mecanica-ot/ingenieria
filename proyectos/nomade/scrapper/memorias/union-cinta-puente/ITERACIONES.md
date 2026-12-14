@@ -20,3 +20,16 @@ Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 
 3. **Un modo de falla nuevo del diseño (fijo pretensado) trae modos nuevos**: tracción con palanca, bloque de corte y separaciones. Barrer la lista del capítulo J completa.
 4. **El pretensado alto (0,8·Rp0,2) deja abierto el barrido de rosca** hasta tener ISO 898-2 / ISO 4775.
 5. **La memoria se escribe definitiva desde el principio**: nada de "opción A/B", "HOY", "Rev. anterior", "propuesta del 10/12" en notas de cálculo, rótulos de figuras ni listas de scripts.
+
+## Rev. 6, legibilidad (14 dic, D-96)
+
+| Qué cambió | Por qué |
+|---|---|
+| Cuerpo reescrito en formato C de `ESTANDAR-MEMORIA.md`: banda por chequeo, línea "qué se verifica", tabla de esfuerzos de RISA, pasos con fórmula en bloque, valores y resultado enmarcado, referencia a la derecha | Pedido de Fede: mucho texto, fórmulas dentro del párrafo y nomenclatura sin origen |
+| Tabla de nomenclatura con símbolo, qué es, unidad y origen | Ídem |
+| Redacción impersonal: "Decisión interna", "Supuesto", "Tercero", "Norma" en lugar de nombres de personas | Ídem |
+| S10P (soldadura de la placa, AISC): la demanda se toma con la tensión combinada del punto gobernante, √(σ²+2τ²)/(φ·0,6·FEXX) | Antes se escalaba el uso ISO por el límite del punto traccionado y subestimaba el caso en que gobierna el punto comprimido (79,5 vs 90,8 MPa) |
+| Figura de la grapa: un solo panel (el deslizante) | El panel del bulón por el alma era historia de diseño |
+
+6. **La memoria se arma desde el estándar del formato C** (`herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`), no desde una memoria previa en prosa: el cuerpo viejo arrastró párrafos con fórmulas y nombres de personas.
+7. **Escribir cada paso con su fórmula explícita destapa errores**: el S10P subestimado salió al tener que escribir la demanda AISC en un paso propio.
