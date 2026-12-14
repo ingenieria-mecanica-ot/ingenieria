@@ -420,7 +420,7 @@ RISA-3D V19\_V2 & Esfuerzos por barra, nudo y combinación, ya $\times\nu$ & Dat
 \end{tabularx}\end{center}
 Del Manual AISC se usa la 15.ª edición.
 
-\textbf{Interpretaciones (a confirmar por el responsable):}
+\textbf{Interpretaciones de la norma (decisión interna):}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item \textbf{I-B2}: pandeo de G8 con $K=1{,}2$ y $L=77\mm$, desde la sección de Whitmore hasta el borde soldado al cordón. La práctica del Manual y de la DG~29 es $K=0{,}5$ con el largo promedio; aquí se adopta $K=1{,}2$ por ser más conservador.
 \item \textbf{I-C1} (D-91): en el método de fuerza uniforme, el borde contra el cordón se toma como el más rígido (más largo y sobre pared más gruesa). Por eso $\beta=\bar\beta$ y el momento por $\alpha\ne\bar\alpha$ queda en esa interfaz (Manual 15.ª, ec.~13-15 a 13-17).
@@ -466,6 +466,27 @@ $e_c$ (columna) & """ + fm(ec, 1) + r""" & mm\\
 \end{tabular}\end{minipage}
 
 \smallskip{\footnotesize Superíndices: G8 = cartela; PR = diagonal Pratt; w = filete. Materiales (D-94): chapa F-24, IRAM-IAS U~500-42 tabla~1; tubo sin costura grado~I, IRAM-IAS U~500-218 tabla~2; electrodo E70.}
+
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$N_t^{PR}$, $N_c^{PR}$ & Fuerza axial de la Pratt a tracción y a compresión & kN & RISA-3D V19\_V2 (ya $\times\nu$)\\
+$\nu$ & Factor de amplificación de cargas del caso & -- & ISO 5049-1, caso I: 1,5\\
+$\phi$ & Factor de resistencia de cada modo de falla & -- & AISC 360-22, en cada cláusula\\
+$F_y$, $F_u$ & Tensión de fluencia y de rotura del acero & MPa & IRAM-IAS U 500-42 y U 500-218\\
+$F_{EXX}$ & Resistencia del metal de aporte & MPa & Electrodo E70\\
+$t$, $B$ & Espesor y lado de chapa o tubo & mm & STEP 10.03\\
+$h^w$, $a^w$ & Cateto y garganta efectiva del filete & mm & Decisión interna D-94; AWS D1.1\\
+$A_g$, $A_n$, $A_e$ & Área bruta, neta y efectiva & mm$^2$ & AISC 360-22 B4.3, D3\\
+$U$, $\bar x$ & Factor de retraso de cortante y excentricidad de la unión & --, mm & AISC 360-22 tabla D3.1\\
+$b_W$ & Ancho de la sección de Whitmore & mm & Manual AISC 15.ª, parte 9\\
+$K$, $L$ & Factor de longitud efectiva y longitud de pandeo & --, mm & Interpretación I-B2\\
+$e_b$, $e_c$ & Distancia del punto de trabajo a la cara del cordón y de la columna & mm & STEP 10.03\\
+$\alpha$, $\beta$ & Ubicación de los centroides de las interfaces según el método de fuerza uniforme & mm & Manual AISC 15.ª, parte 13\\
+$\bar\alpha$, $\bar\beta$ & Ubicación real del centro de cada filete de interfaz & mm & STEP 10.03\\
+$V$, $H$, $M$ & Fuerzas vertical, horizontal y momento en una interfaz ($b$: cordón, $c$: columna) & kN, kN·m & Manual AISC 15.ª, ec.~13-2 a 13-5\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
 """)
 
 # ------------------------------------------------------------------ 4. resumen

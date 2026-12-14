@@ -83,7 +83,8 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 7.4. Se cita todo lo citable con bibliografía confiable. Lleva esquemas de geometría y de mallas, y renders con el mismo estilo.
 7.5. Si hay FEA, se desarrolla: software y versión, geometría y simplificaciones, materiales, tipo y orden de elemento, malla, condiciones de borde y cargas justificadas, contactos, convergencia con gráfico, criterio de evaluación, singularidades y validación contra el analítico.
 7.6. Criterio de evaluación FEA: tensión nodal promediada, o refinar hasta que elemental y nodal no difieran.
-7.7. Control de revisiones: Rev. 0, 1, 2… con tabla de cambios.
+7.7. Control de revisiones: Rev. 0, 1, 2… con fecha y alcance de cada emisión. La memoria es definitiva: no menciona versiones previas, errores ni iteraciones; ese historial va al registro del proyecto como lecciones aprendidas.
+7.8. Redacción: impersonal, sin nombres de personas ni "el responsable" (el origen se nombra como decisión interna, supuesto, interpretación, proveedor, fabricante, tercero o norma); fórmulas solo en bloque; tabla de nomenclatura con unidad y origen de cada símbolo; ningún número sin origen; párrafos cortos. La debe entender alguien ajeno al tema.
 
 ## 8. Esquemas y dibujos
 
@@ -173,6 +174,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 14 dic 2026 | §7.7–7.8: memoria definitiva sin historia de iteraciones; redacción impersonal, fórmulas en bloque, nomenclatura con origen (pedido de Fede). |
 | 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |
 | 2.0 (agregado) | 9 dic 2026 | §6.8: esfuerzos solo del modelo estructural del proyecto; sin modelos paralelos propios. |
 | 2.0 | 8 dic 2026 | Reglas de departamento, no de una persona ni de un proyecto: salen las listas de normas técnicas y los criterios de diseño (pasan a cada subproyecto); se agregan los niveles proyecto, subproyecto y persona; `DESCARTES.md` y handoff maestro; MATLAB en el software. |
