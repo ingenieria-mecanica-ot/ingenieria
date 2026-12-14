@@ -83,7 +83,7 @@ def _long(Rk, Mk, N, B_, t, fo, t1=6.35):
     return r
 
 
-def caras(res, ext, fo):
+def caras(res, ext, fo, cs=None):
     out = []
     for s in '+-':                                     # cara superior del cordón bajo cada G8 (UFM: Vb y Mb, D-91)
         fb = res['G8' + s + '.filete_viga']

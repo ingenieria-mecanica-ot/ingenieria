@@ -61,7 +61,7 @@ def eval_nudo(T, d, lc, n, cs):
         for r in (fb, fc):
             r['ac'] = ac
     fop = T['fop'](ext)
-    for cid, r in T['caras'](res, ext, fop):
+    for cid, r in T['caras'](res, ext, fop, cs):
         res[cid] = r
     for k in T['k5']:
         b, v, F, M = ext[k['rol']]

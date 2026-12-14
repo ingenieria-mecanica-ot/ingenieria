@@ -149,7 +149,26 @@ def p_pared(r, g, cid):
                  'CIRSOC 302-2005 ec.~9.4.23, 9.4.42, 9.4.45 y 9.4.22', f"Rama: {x['rama']}. $\\phi = 1$ (tubo sin costura).")]
 
 
-MODOS = {'rotura': (p_rotura, 'kN'), 'filete_tubo': (p_filete_tubo, 'N/mm'), 'whitmore': (p_whitmore, '—'),
+def p_alma(r, g, cid):
+    x = r['res']
+    return [paso('Fuerza equivalente sobre el alma', al(rf"R &= |F_n| + \frac{{6|M|}}{{l_b}} = {fm(abs(x['Rk']),2)} + \frac{{6\cdot{fm(abs(x['Mk']),3)}}}{{{fm(x['lb'],1)}}}\cdot10^3 = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
+                 'Decisión interna D-91', 'Fuerza normal al ala y momento en el plano del alma, con distribución lineal sobre el largo de apoyo $l_b$.'),
+            paso('Fluencia local del alma', al(rf"R_n &= F_y t_w (5k + l_b) = {fm(B.FY_F24,0)}\cdot6{{,}}5\cdot(5\cdot23 + {fm(x['lb'],1)})/1000 = \boxed{{{fm(x['Ry']/1e3,1)}\kN}}\quad(\phi = 1{{,}}00)",
+                                              rf"U &= {fm(x['uy'],3)}"),
+                 'AISC 360-22 J10-2', 'HEB 120: $t_w = 6{,}5$, $t_f = 11$, $k = t_f + r = 23$~mm (perfil laminado).'),
+            paso('Pandeo local del alma', al(rf"R_n &= 0{{,}}80\,t_w^2\left[1 + 3\frac{{l_b}}{{d}}\left(\frac{{t_w}}{{t_f}}\right)^{{1{{,}}5}}\right]\sqrt{{\frac{{E F_y t_f}}{{t_w}}}}\,Q_f = \boxed{{{fm(x['Rc']/1e3,1)}\kN}}",
+                                             rf"U &= \frac{{R}}{{0{{,}}75\,R_n}} = \boxed{{{fm(x['uc'],3)}}}"),
+                 'AISC 360-22 J10-4 ($Q_f = 1$)', 'Se aplica con el módulo de la fuerza, sin distinguir su signo (del lado seguro).')]
+
+
+def p_perim(r, g, cid):
+    x = r['res']
+    return [paso('Filete perimetral', al(rf"L_w &= 4\cdot 50 = {fm(x['L'],0)}\mm,\quad q_{{\max}} = \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}"),
+                 'Método elástico (Shigley, cap.~9)', 'Axil, cortes, torsión y momentos de la columna en la cara del ala.')] + \
+        [paso(t, al(*e), ref, exp) for t, e, ref, exp in V.pasos_filete(x, '', [], '', r['caso'])[1:]]
+
+
+MODOS = {'filete_perim': (p_perim, 'N/mm'), 'rotura': (p_rotura, 'kN'), 'filete_tubo': (p_filete_tubo, 'N/mm'), 'whitmore': (p_whitmore, '—'),
          'bloque': (p_bloque, 'kN'), 'filete_viga': (p_interfaz, 'N/mm'), 'filete_col': (p_interfaz, 'N/mm'),
          'borde_viga': (p_borde, '—'), 'borde_col': (p_borde, '—'), 'filete': (p_k5, '—'), 'pared': (p_pared, '—')}
 
@@ -158,6 +177,8 @@ def dem_cap(cid, x):
     m = cid.split('.')[-1] if '.' in cid else 'cara'
     if m in ('rotura', 'bloque'):
         return f"{fm(x['dem'],1)} kN", f"{fm(x['cap'],1)} kN"
+    if cid.startswith('alma'):
+        return f"{fm(x['R']/1e3,1)} kN", f"{fm(min(x['Ry'], 0.75*x['Rc'])/1e3,1)} kN"
     if m.startswith('filete_') or (m == 'filete_tubo'):
         return f"{fm(x['q'],0)} N/mm", f"{fm(x['phiRn'],0)} N/mm"
     if m == 'cara':
@@ -296,8 +317,8 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
     # 6 verificaciones
     d.add(r"\section{Verificaciones de resistencia}" + "\n")
     for gid, (k, r) in orden:
-        modo = k.split('.')[-1] if '.' in k else 'cara'
-        fn = MODOS.get(modo, (p_cara, ''))[0]
+        modo = k.split('.')[-1] if '.' in k else ('alma' if k.startswith('alma') else 'cara')
+        fn = p_alma if modo == 'alma' else MODOS.get(modo, (p_cara, ''))[0]
         de, ca = dem_cap(k, r['res'])
         d.add(chequeo(esc(meta.nombre(gid)), comb(r), de, ca, r['dcr']))
         for p in fn(r, g, k):
