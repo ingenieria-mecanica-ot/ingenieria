@@ -125,3 +125,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Asiento y chapa vertical ½″ en los 20 deslizantes (D-75) | Sobrados con la grapa: pasan a ¼″ y ⅜″ (D-99, costo) |
 | Chapa vertical ¼″ en los deslizantes | Fatiga del pie de los filetes G8 = 1,25 |
 | Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
+| Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |

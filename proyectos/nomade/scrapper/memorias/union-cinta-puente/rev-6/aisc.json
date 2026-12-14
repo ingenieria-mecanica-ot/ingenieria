@@ -54,36 +54,62 @@
   ]
  },
  "K3": {
-  "dcr": 0.571,
+  "dcr": 0.613,
   "dem": "—",
   "cap": "—",
-  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, cap. H): 0,532 con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); por el F_y = 205 del tubo (D-94) se escala por 220/205: 0,571 (cota: lineal en F_y)",
-  "ref": "AISC 360-22 cap. H (code check RISA-3D)",
+  "eq": "Code check de RISA-3D (AISC 360-22 LRFD, H3-6) de la TS M42: 0,532 con F_y = 220 (Modelo estructural). H3-6 tiene un término al cuadrado: por el F_y = 205 del tubo (D-94) se escala por (220/205)²: 0,613 (cota)",
+  "ref": "AISC 360-22 H3.2 (H3-6), code check RISA-3D",
   "nota": "RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).",
   "pasos": [
    {
     "t": "Corrección por el acero del tubo",
-    "e": "RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).",
+    "e": "RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo); el tubo grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). H3-6 tiene un término al cuadrado: se escala por el cociente al cuadrado (cota).",
     "q": [
-     "DCR &= UC\\cdot\\frac{220}{205} = 0{,}532\\cdot\\frac{220}{205} = \\boxed{0{,}57}"
+     "DCR &= UC\\cdot\\Big(\\frac{220}{205}\\Big)^2 = 0{,}532\\cdot1{,}152 = \\boxed{0{,}61}"
     ],
-    "r": "Norma IRAM-IAS U 500-218, t.2"
+    "r": "AISC 360-22 H3.2 (H3-6)"
+   }
+  ]
+ },
+ "S8c": {
+  "dcr": 0.687,
+  "dem": "15,09~kN",
+  "cap": "—",
+  "eq": "máx(M_u/φM_n; V_u/φV_n) = máx(0,566/0,824; 15,09/40,0), con t_d = 0,93·6,35 (B4.2); AISC no da interacción flexión–corte para chapas",
+  "ref": "AISC 360-22 F11.1 (F11-1), J4.2 (J4-3)",
+  "nota": "",
+  "pasos": [
+   {
+    "t": "Resistencias de diseño de la chapa",
+    "e": "Flexión plástica de la chapa rectangular ($Z/S$ = 1,5 ≤ 1,6) y corte por fluencia, con $t_d$ = 0,93·6,35.",
+    "q": [
+     "\\phi M_n &= 0{,}90\\,F_y\\,\\frac{t_d\\,55^2}{4} = \\boxed{0{,}824\\,\\mathrm{kN\\,m}},\\qquad \\phi V_n = 1{,}00\\cdot0{,}60\\,F_y\\,t_d\\,55 = \\boxed{40{,}0\\,\\mathrm{kN}}"
+    ],
+    "r": "AISC 360-22 F11.1, J4.2"
+   },
+   {
+    "t": "Relación demanda/capacidad",
+    "e": "Flexión (F11) y corte (J4.2) por separado; la AISC no da interacción para chapas. El control ISO combina las dos con Von Mises.",
+    "q": [
+     "DCR &= \\max\\Big(\\frac{15{,}09\\cdot37{,}5}{824};\\ \\frac{15{,}09}{40{,}0}\\Big) = \\boxed{0{,}69}"
+    ],
+    "r": "AISC 360-22 B3.1"
    }
   ]
  },
  "S3": {
-  "dcr": 0.161,
-  "dem": "34,7~MPa",
+  "dcr": 0.191,
+  "dem": "41,3~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 34,7 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 41,3 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
    {
-    "t": "Ancho efectivo de los frentes (cap. K)",
-    "e": "Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\\beta$ = 1). La t.K5.1 toma como efectivo $B_e$ en cada frente transversal y las caras laterales enteras. Como $B_e$ supera la parte plana $l_f$ del frente, todo el filete es efectivo.",
+    "t": "Largo efectivo de los frentes (cap. K)",
+    "e": "Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\\beta$ = 1). La K1-1 da el ancho efectivo y la t.K5.1 lo limita a $B_b/2$ cuando $\\beta$ > 0,85. Los frentes se toman con $B_e$ = 40 en $A_w$ e $I_w$, menos que su parte plana de 54,6.",
     "q": [
-     "B_e &= \\frac{10}{B/t}\\,\\frac{F_y\\,t}{F_{yb}\\,t_b}\\,B_b = \\frac{10}{80/5{,}91}\\cdot1\\cdot80 = 59{,}1 \\ \\ge\\ l_f = 54{,}6\\,\\mathrm{mm}"
+     "B_e &= \\min\\Big(\\frac{10}{B/t}\\,\\frac{F_y\\,t}{F_{yb}\\,t_b}\\,B_b;\\ B_b;\\ \\frac{B_b}{2}\\Big) = \\min(59{,}1;\\ 80;\\ 40) = \\boxed{40\\,\\mathrm{mm}}"
     ],
     "r": "AISC 360-22 K1.2a (K1-1), K5 (t.K5.1)"
    },
@@ -99,17 +125,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{34{,}7}{216{,}0} = \\boxed{0{,}16}"
+     "DCR &= \\frac{41{,}3}{216{,}0} = \\boxed{0{,}19}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S8b": {
-  "dcr": 0.614,
-  "dem": "132,7~MPa",
+  "dcr": 0.648,
+  "dem": "140,0~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 132,7 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 140,0 MPa ×ν (resultante en la garganta, √(σ² + τ²), del chequeo ISO); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -125,7 +151,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{132{,}7}{216{,}0} = \\boxed{0{,}61}"
+     "DCR &= \\frac{140{,}0}{216{,}0} = \\boxed{0{,}65}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -365,10 +391,10 @@
   ]
  },
  "S8": {
-  "dcr": 0.307,
-  "dem": "52,7~MPa",
+  "dcr": 0.323,
+  "dem": "55,6~MPa",
   "cap": "171,9~MPa",
-  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,70; L_c/r = 40,4 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1208 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 190,9 MPa; σ = 52,7 ≤ φF_n = 171,9 MPa",
+  "eq": "L_c = K·b = 1,0·68,9 mm; r = t/√12 = 1,70; L_c/r = 40,4 > 25 → cap. E (J4.4b); F_e = π²E/(L_c/r)² = 1208 MPa; F_n = 0,658 elevado a (F_y/F_e), por F_y = 190,9 MPa; σ = 55,6 ≤ φF_n = 171,9 MPa",
   "ref": "AISC 360-22 J4.4 (b), E3 (E3-2, E3-4)",
   "nota": "K = 1,0 (I-R6g: los dos extremos soldados restringen más; con K = 1,2 el DCR da 0,25).",
   "pasos": [
@@ -400,17 +426,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{52{,}7}{171{,}9} = \\boxed{0{,}31}"
+     "DCR &= \\frac{55{,}6}{171{,}9} = \\boxed{0{,}32}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S6": {
-  "dcr": 0.43,
-  "dem": "14,3~kN",
+  "dcr": 0.454,
+  "dem": "15,1~kN",
   "cap": "33,2~kN",
-  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 36,9 kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·36,9 = 33,2 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(123,0; 139,5)·2·55·5,91 = 79,9 kN. F_c = 14,3 kN ×ν",
+  "eq": "Flexión de la cara (líneas de fluencia, J4.5): R_n = 36,9 kN (modelo de CIRSOC 302 §8.2 b, con t_d = 0,93·t); φR_n = 0,90·36,9 = 33,2 kN. Corte por punzonado (J4.2): mín(1,00·0,60·F_y; 0,75·0,60·F_u)·2·55·t_d = mín(123,0; 139,5)·2·55·5,91 = 79,9 kN. F_c = 15,1 kN ×ν",
   "ref": "AISC 360-22 K2.3, J10.10, J4.5, J4.2 (J4-3, J4-4)",
   "nota": "K2.3 (tubo rectangular) remite al cap. J; J10.10 pide J4.2 y J4.5, y su nota de usuario sugiere líneas de fluencia: se usa el R_n de líneas de fluencia de CIRSOC 302 §8.2 (b) con φ_b de AISC (Interpretación I-R6e).",
   "pasos": [
@@ -434,7 +460,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{14{,}3}{33{,}2} = \\boxed{0{,}43}"
+     "DCR &= \\frac{15{,}1}{33{,}2} = \\boxed{0{,}45}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -914,7 +940,7 @@
   "cap": "429,8~kN",
   "eq": "Chapa ½″ 80×200, bulones a ±60: bloque hacia el borde a lo largo de 200, dos planos de corte de 160 y sin plano traccionado (U_bs·F_u·A_nt = 0). A_gv = 2·160·12,7 = 4064; A_nv = 2·(160 − 1,5·22)·12,7 = 3226 mm²; φR_n = 0,75·mín(0,60·F_u·A_nv; 0,60·F_y·A_gv) = 429,8 kN; demanda: los dos bulones con R = 28,3 kN (cota)",
   "ref": "AISC 360-22 J4.3 (J4-5)",
-  "nota": "Bloque en el alma de la UPN: no aplica (J4.3 pide un borde libre; el alma sigue 545 mm hasta el extremo de la cinta y está unida a las alas). El desgarro del alma lo cubre el aplastamiento J3.10 de S15, calculado con el borde menor de la chapa (30).",
+  "nota": "Alma de la UPN: el bloque no gobierna. Entre agujeros l_c = 120 − 22 = 98 y hasta el extremo de la cinta 545 (STEP «CT MOVIL - REAL», 14/12; Tercero); hacia el ala no hay borde libre. Con esas distancias 1,2·l_c·t·F_u > 2,4·d·t·F_u, así que gobierna el aplastamiento del alma de S15 (φ·2,4·d·t·F_u).",
   "pasos": [
    {
     "t": "Áreas de corte",

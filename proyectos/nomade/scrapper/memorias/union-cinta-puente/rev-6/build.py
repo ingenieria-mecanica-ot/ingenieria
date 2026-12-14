@@ -73,7 +73,7 @@ for i_, t_ in (('G13', 'Bulón de la grapa: corte si desliza (respaldo)'), ('G14
     K[i_] = dict(id=i_, titulo=t_, ref=AI[i_]['ref'], eq=AI[i_]['eq'], U=AI[i_]['dcr'], tipo='estática', Uc=None, FS=None, nu_cota=False,
                  nota='', que=QUE_N[i_], pasos=[], rz=(K['S15'].get('rz') if i_.startswith('S15') else K['G3'].get('rz')),
                  fuente='V19\\_Roz', grupo='Deslizante B')
-FIJO = ['K1', 'S3', 'S4', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S10P', 'S15', 'S15t', 'S15bs', 'S15g',
+FIJO = ['K1', 'S3', 'S4', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'S8c', 'S10', 'S10P', 'S15', 'S15t', 'S15bs', 'S15g',
         'S9A', 'S9cA', 'S9dA', 'S9eA', 'S9fA', 'S9gA', 'S11A', 'S12A', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5A', 'F6A', 'F10A']
 DESL = ['K2', 'S4b', 'S10b', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC',
         'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC'] + [c_['id'] for c_ in GRP['checks'] if c_['id'] != 'G12c'] + ['G13', 'G14', 'G15']
@@ -305,7 +305,7 @@ Borde con corte láser & 26 & 30 & AISC 360-22 t.J3.4M (control)\\\bottomrule
 % =====================================================================
 \section{Poste, cartelas, cubrejuntas y TS}
 % =====================================================================
-""" + C_('K1', 'K2', 'S3', 'S4', 'S4b', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'F1', 'F2', 'F3', 'F9', 'F11') + r"""
+""" + C_('K1', 'K2', 'S3', 'S4', 'S4b', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'S8c', 'F1', 'F2', 'F3', 'F9', 'F11') + r"""
 % =====================================================================
 \section{Orden de los módulos de la cinta}
 % =====================================================================
@@ -414,6 +414,7 @@ SUP = [
        dict(id='S-033', dato='Estructura de los reportes de RISA V19', valor='bloques y columnas según el README de las corridas (reportes del Drive)', fuente='Modelo estructural; Decisión interna D-102', impacto='todos los esfuerzos', estado='cerrado'),
        dict(id='S-U29', dato='Barrido de rosca del M20', valor='bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca', fuente='Supuesto; Decisión interna D-102', impacto='bulones', estado='cerrado'),
        dict(id='S-U30', dato='Método de apriete', valor='llave calibrada con el factor K del lote a 179 kN y marca de apriete', fuente='Supuesto; Decisión interna D-93 y D-102', impacto='pretensado', estado='cerrado'),
+       dict(id='S-U31', dato='Presión de la arandela sobre el asiento ¼″', valor='arandela endurecida ISO 7416 bajo la cabeza y la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06', fuente='Supuesto', impacto='asiento de los deslizantes', estado='a verificar'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 
 build(str(_H), 'memoria-union-cinta-puente-rev6', P, B, body,

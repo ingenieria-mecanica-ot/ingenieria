@@ -191,7 +191,11 @@ def limpiar_cp(html):
           ' Fatiga sobre tubos con las curvas de ISO 5049-1 t.21 y techo 205/1,5 = 137 MPa (D-101). Verificado con RISA V19_V2 y V19_Roz (7 posiciones), cada verificación con una sola combinación; revisión independiente hecha e incorporada.'),
          ('<b>Orden de módulos (adoptado, armado real de Fede 14/12):</b>', '<b>Orden de módulos (Decisión interna, 14/12):</b>'),
          ('129 hacia el tensor), I-R6h, IDEA StatiCa del fijo y revisión independiente de la Rev. 6.',
-          '129 hacia el tensor); barrido de rosca y apriete RCSC (faltan las normas de producto); torsión H3.2 y bloque de corte del ala de la UPN (CAD); filete 5 en bordes de 6,35 (J2.2b); IDEA StatiCa del fijo; supuestos S-U07 y S-033.'),
+          '129 hacia el tensor); nota de plano «filete al espesor total» en los bordes de 6,35 (AISC J2.2b); IDEA StatiCa del fijo cuando haya licencia (D-102); supuesto S-U31 (presión de la arandela sobre el asiento ¼″).'),
+         (' (D-69)', ' (D-102)'),
+         ('Con el rozamiento, el filete asiento–poste del fijo pasa de 0,70 a 0,88 y los bulones del fijo de 0,57 a 0,85.', 'Con el rozamiento gobiernan el filete asiento–poste y los bulones del fijo (ver la tabla de verificaciones).'),
+         ('Supuestos abiertos: S-U07 y S-033.', 'Supuesto abierto: S-U31 (presión de la arandela sobre el asiento ¼″).'),
+         ('Fatiga sobre tubos con las curvas de ISO 5049-1 t.21 y techo 205/1,5 = 137 MPa (D-101).', 'Filete mínimo 6 en toda la unión donde el espesor lo permite (D-102). Fatiga sobre tubos con las curvas de ISO 5049-1 t.21 y techo 205/1,5 = 137 MPa (D-101). Barrido de rosca y apriete aceptados (D-102); torsión del TS M42 por el code check de RISA (H3-6).'),
          ('IDEA StatiCa del fijo; interpretación I-R6h.', 'IDEA StatiCa del fijo.')]
     for a_, b_ in R:
         out = out.replace(a_, b_)

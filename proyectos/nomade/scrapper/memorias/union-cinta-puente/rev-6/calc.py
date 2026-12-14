@@ -67,7 +67,7 @@ e_c = (TC + Hch)/2                                  # resultante del contacto re
 h_b = 50.0                                          # eje de los bulones sobre el asiento (STEP 10/12: 1,5 d bajo el borde superior)
 EB = lambda g: max((TC + Hch)/2, h_b) if g == 'fijo' else (TC + Hch)/2   # brazo de F_t: fijo, el peor de empuje/retroceso; deslizante, solo empuje (retroceso a la grapa)
 l_vol = (Lch - bp)/2                                # voladizo del asiento fuera del poste: 60
-a5, a6 = 0.707*6, 0.707*6   # D-102: filete mínimo 6 donde el espesor lo permite (a5 conserva el nombre: cartelas, cubrejuntas, chapa–asiento)
+a6 = 0.707*6   # D-102: filete mínimo 6 donde el espesor lo permite
 from espesores import TAS, TCV, PULG
 OPC = {'A': dict(t=12.7, b_as=94.0, w_in=6, w_out=6, e_v=31.35,   # fijo: ½″; asiento 94 (STEP); W7 = 6 (ceja 9,8: el 8 se come la arista)
             txt='½″, asiento 94'),                                      # e_v = 30,85 (plano medio de la chapa) + 0,5 (centro del calce)
@@ -92,46 +92,50 @@ for id_, nm, g in (('S1', 'fijo', 'fijo'), ('S2', 'deslizante', 'desl')):
         f'N = {v[0]/1e3:.2f} kN; My = {v[4]/1e6:.3f}; Mz = {v[5]/1e6:.3f} kN·m (×ν). σ = |N|/A + (|My|+|Mz|)/S = {s:.1f} MPa ≤ 205',
         s/s_lim_t, f'RISA {_RUN} ({donde(w)}). Esquina: las dos flexiones suman (cota).', lc=w[3])
 
-Iw = 2*(a6*fl)*40**2 + 2*(2*a5)*(105**3 - 50**3)/3      # frentes + 2 cartelas G10: filete de 55 sobre el TS (de 50 a 105 del eje; despunte 10)
-Aw = 2*a6*fl + 2*(2*a5)*55
+fle = min(fl, 80/2)    # AISC 360-22 t.K5.1: con β > 0,85, B_e/2 ≤ B_b/4 → B_e ≤ 40 por frente (K1-1 da 59,1)
+Iw = 2*(a6*fle)*40**2 + 2*(2*a6)*(105**3 - 50**3)/3      # frentes + 2 cartelas G10: filete de 55 sobre el TS (de 50 a 105 del eje; despunte 10)
+Aw = 2*a6*fle + 2*(2*a6)*55
 def _s3(v):
     N, Mt = abs(v[0]), abs(v[4])
-    sw = N/Aw + Mt*105/Iw; tw = abs(v[2])/(2*2*a5*55)
-    swf = N/Aw + Mt*40/Iw; twH = abs(v[1])/(2*a6*fl)
+    sw = N/Aw + Mt*105/Iw; tw = abs(v[2])/(2*2*a6*55)
+    swf = N/Aw + Mt*40/Iw; twH = abs(v[1])/(2*a6*fle)
     return max(m.sqrt(sw**2 + 2*tw**2), m.sqrt(swf**2 + 2*twH**2)), sw, tw, swf, twH
 swcp, v3, w3 = gov('fijo', '12', lambda v: _s3(v)[0])
 fr3 = max(m.hypot(*_s3(v3)[1:3]), m.hypot(*_s3(v3)[3:5]))
+_CART3 = m.hypot(*_s3(v3)[1:3]) >= m.hypot(*_s3(v3)[3:5])     # el paso de S3 muestra el punto que gobierna (cartela o frente)
 add('S3', 'Soldaduras', 'Grupo de filetes poste–TS (frentes + cartelas G10, filetes de 55), fijo', 'ISO 5049-1 §6.1, t.10 · CIRSOC 301 t.J.2.5',
     f'I_w = {Iw/1e6:.2f}e6 mm⁴; A_w = {Aw:.0f} mm²; σ_wcp = {swcp:.1f} MPa ≤ {w_lim:.1f}', swcp/w_lim,
     f'RISA {_RUN} ({donde(w3)}). Cartelas G10 (STEP: 65×65, despunte 10, chaflán 32,5) con filete 6 doble de 55 sobre el TS; frentes filete 6. S3, S6, S8 y S8b se verifican en el fijo, que gobierna (deslizante: S3 ≈ 0,12, F_c ≈ 6 kN).', lc=w3[3],
     Uc=fr3/(phi_w*0.6*FEXX),
     que='Los filetes que unen el poste del fijo a la TS (dos frentes y las dos cartelas G10) toman la carga axial, el momento y el corte de la base del poste.',
     rz=_risa(v3, w3, _RUN),
-    pasos=[paso('Propiedades del grupo de filetes', 'Área e inercia de las gargantas: frentes de filete 6 (largo plano $l_f$) y cartelas con filete 6 doble de 55, entre 50 y 105 del eje.',
+    pasos=[paso('Propiedades del grupo de filetes', 'Área e inercia de las gargantas: frentes de filete 6 con su largo efectivo $B_e$ = 40 (AISC 360-22 t.K5.1: con $\\beta$ = 1, $B_e \\le B_b/2$; menor que la parte plana de 54,6) y cartelas con filete 6 doble de 55, entre 50 y 105 del eje.',
                 r'a_6 &= 0{,}707\,w_6 = 0{,}707\cdot 6 = %s%s' % (L(a6, 2), mm),
-                r'A_w &= 2\,a_6\,l_f + 2\,(2\,a_6)\,55 = 2\cdot%s\cdot%s + 4\cdot%s\cdot 55 = %s%s' % (L(a6, 2), L(fl), L(a5, 2), L(Aw, 0), mm2),
-                r'I_w &= 2\,a_6\,l_f\,40^2 + 2\,(2\,a_6)\,\frac{105^3-50^3}{3} = %s%s' % (L(Iw/1e6, 3), r'\times10^{6}' + mm4),
+                r'A_w &= 2\,a_6\,B_e + 2\,(2\,a_6)\,55 = 2\cdot%s\cdot%s + 4\cdot%s\cdot 55 = %s%s' % (L(a6, 2), L(fle), L(a6, 2), L(Aw, 0), mm2),
+                r'I_w &= 2\,a_6\,B_e\,40^2 + 2\,(2\,a_6)\,\frac{105^3-50^3}{3} = %s%s' % (L(Iw/1e6, 3), r'\times10^{6}' + mm4),
                 ref='AISC 360-22 J2.4; grupo elástico de líneas'),
            paso('Tensión en la garganta del extremo de la cartela', 'Normal por la carga axial y el momento del poste, y corte de la cartela; se suman como vector.',
-                r'f_n &= \frac{|N|}{A_w}+\frac{|M_y|\,105}{I_w} = \frac{%s}{%s}+\frac{%s\cdot105}{%s} = %s%s' % (L(abs(v3[0]), 0), L(Aw, 0), L(abs(v3[4]), 0), L(Iw, 0), L(_s3(v3)[1]), MPa),
-                r'f_v &= \frac{|V_z|}{4\,a_6\,55} = \frac{%s}{4\cdot%s\cdot55} = %s%s' % (L(abs(v3[2]), 0), L(a5, 2), L(_s3(v3)[2]), MPa),
+                *((r'f_n &= \frac{|N|}{A_w}+\frac{|M_y|\,105}{I_w} = \frac{%s}{%s}+\frac{%s\cdot105}{%s} = %s%s' % (L(abs(v3[0]), 0), L(Aw, 0), L(abs(v3[4]), 0), L(Iw, 0), L(_s3(v3)[1]), MPa),
+                   r'f_v &= \frac{|V_z|}{4\,a_6\,55} = \frac{%s}{4\cdot%s\cdot55} = %s%s' % (L(abs(v3[2]), 0), L(a6, 2), L(_s3(v3)[2]), MPa))
+                  if _CART3 else
+                  (r'f_n &= \frac{|N|}{A_w}+\frac{|M_y|\,40}{I_w} = \frac{%s}{%s}+\frac{%s\cdot40}{%s} = %s%s' % (L(abs(v3[0]), 0), L(Aw, 0), L(abs(v3[4]), 0), L(Iw, 0), L(_s3(v3)[3]), MPa),
+                   r'f_v &= \frac{|V_y|}{2\,a_6\,B_e} = \frac{%s}{2\cdot%s\cdot%s} = %s%s' % (L(abs(v3[1]), 0), L(a6, 2), L(fle, 0), L(_s3(v3)[4]), MPa))),
                 r'f_w &= \sqrt{f_n^2+f_v^2} = %s' % B(fr3),
                 ref='AISC 360-22 J2.4 (J2-4)')])
-assert m.hypot(*_s3(v3)[1:3]) >= m.hypot(*_s3(v3)[3:5])     # el paso de S3 muestra el extremo de la cartela
-Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*77.5/Iw)*(2*a5*55))   # tensión en el centro del filete (77,5) × su área
+Fc, vFc, wFc = gov('fijo', '12', lambda v: (abs(v[0])/Aw + abs(v[4])*77.5/Iw)*(2*a6*55))   # tensión en el centro del filete (77,5) × su área
 
 for id_, nm, g in (('S4', 'fijo', 'fijo'), ('S4b', 'deslizante', 'desl')):
     F, v, w = gov(g, '12', lambda v: abs(v[5])/bp)
-    tau = F/(a5*144); sc = F/(50*tp)
+    tau = F/(a6*144); sc = F/(50*tp)
     add(id_, 'Soldaduras', f'Cubrejuntas 50×150, {nm}: filete al TS y chapa', 'ISO 5049-1 §6.1, t.10 · §5.3',
-        f'F = |Mz|/80 = {F/1e3:.1f} kN; τ_w = F/(a5·144) = {tau:.1f} ≤ {w_lim:.1f}; σ = F/(50·6,35) = {sc:.1f} ≤ 205',
+        f'F = |Mz|/80 = {F/1e3:.1f} kN; τ_w = F/(a6·144) = {tau:.1f} ≤ {w_lim:.1f}; σ = F/(50·6,35) = {sc:.1f} ≤ 205',
         max(tau/w_lim, sc/s_lim_t), f'RISA {_RUN} ({donde(w)}). Sobre el TS sigue 60 de cubrejunta: borde 50 + 2 × 47.', lc=w[3],
         Uc=tau/(phi_w*0.6*FEXX), rz=_risa(v, w, _RUN),
         que=f'Las dos cubrejuntas 50×150 del poste {nm} toman el momento longitudinal de la base como un par de fuerzas; se verifica su filete a la TS y la chapa.',
         pasos=[paso('Fuerza en cada cubrejunta', 'El momento de la base se reparte en un par de fuerzas, una en cada cara del poste, separadas el ancho del poste.',
                     r'F &= \frac{|M_z|}{b_p} = \frac{%s}{80} = %s' % (L(abs(v[5]), 0), B(F, 0, N_)), ref='Equilibrio'),
                paso('Tensión en el filete de la cubrejunta', 'Filete 6 en contorno de 50 + 2 × 47 = 144 mm sobre la TS.',
-                    r'f_w &= \frac{F}{a_6\,l_w} = \frac{%s}{%s\cdot144} = %s' % (L(F, 0), L(a5, 2), B(tau)), ref='AISC 360-22 J2.4'),
+                    r'f_w &= \frac{F}{a_6\,l_w} = \frac{%s}{%s\cdot144} = %s' % (L(F, 0), L(a6, 2), B(tau)), ref='AISC 360-22 J2.4'),
                paso('Tensión en la chapa de la cubrejunta', 'Sección de la chapa 50 × 6,35 a tracción o compresión.',
                     r'f &= \frac{F}{50\,t_c} = \frac{%s}{50\cdot6{,}35} = %s' % (L(F, 0), B(sc)), ref='AISC 360-22 J4.1')])
 
@@ -171,7 +175,7 @@ add('S6', 'TS 80×80×6,35', 'Cara del TS bajo la cartela', 'CIRSOC 302-2005 §8
     Uc=Fc/1e3/(0.95*Rn6), rz=_risa(vFc, wFc, _RUN),
     que='La cartela G10 comprimida apoya sobre la cara superior de la TS; se verifica que esa cara no fluya por flexión ni se perfore.',
     pasos=[paso('Fuerza de la cartela sobre la TS', 'Tensión del grupo de filetes en el centro del filete de la cartela (a 77,5 del eje del poste) por su área.',
-                r'F_c &= \Big(\frac{|N|}{A_w}+\frac{|M_y|\,77{,}5}{I_w}\Big)\,2\,a_6\,55 = \Big(\frac{%s}{%s}+\frac{%s\cdot77{,}5}{%s}\Big)\,2\cdot%s\cdot55 = %s' % (L(abs(vFc[0]), 0), L(Aw, 0), L(abs(vFc[4]), 0), L(Iw, 0), L(a5, 2), B(Fc/1e3, 1, kN)),
+                r'F_c &= \Big(\frac{|N|}{A_w}+\frac{|M_y|\,77{,}5}{I_w}\Big)\,2\,a_6\,55 = \Big(\frac{%s}{%s}+\frac{%s\cdot77{,}5}{%s}\Big)\,2\cdot%s\cdot55 = %s' % (L(abs(vFc[0]), 0), L(Aw, 0), L(abs(vFc[4]), 0), L(Iw, 0), L(a6, 2), B(Fc/1e3, 1, kN)),
                 ref='Grupo elástico de S3'),
            paso('Reducción por la compresión propia de la TS', 'La pared ya comprimida por la flexión global de la TS resiste menos; $f$ es esa compresión en la misma combinación (barra %s).' % _barra6,
                 r'k_p &= 1-0{,}3\,\frac{f}{F_y}-0{,}3\Big(\frac{f}{F_y}\Big)^2 = 1-0{,}3\cdot\frac{%s}{205}-0{,}3\Big(\frac{%s}{205}\Big)^2 = %s' % (L(f_ts), L(f_ts), B(kp, 3, '')),
@@ -210,23 +214,36 @@ add('S8', 'Cartelas G10 6,35 (tubo 120×120)', 'Pandeo de la cartela G10 (borde 
                 r'f_c &= \frac{F_c}{t\,b_{ch}} = \frac{%s}{6{,}35\cdot%s} = %s' % (L(Fc, 0), L(b_ch), B(s_c)), ref='Equilibrio'),
            paso('Ancho que pandea', 'Distancia del rincón soldado (40, 40) al chaflán, medida en el STEP.',
                 r'b &= \frac{72{,}5+105-2\cdot40}{\sqrt2} = %s' % B(b_c, 1, mm), ref='STEP 10.03.01.02')])
-tcw = Fc/(2*a5*55); scw = 6*Fc*(77.5 - 40)/(2*a5*55**2); ccw = m.sqrt(scw**2 + 2*tcw**2)
+tcw = Fc/(2*a6*55); scw = 6*Fc*(77.5 - 40)/(2*a6*55**2); ccw = m.sqrt(scw**2 + 2*tcw**2)
 add('S8b', 'Soldaduras', 'Filete cartela–poste (6 doble, 55) con la excentricidad de F_c', 'ISO 5049-1 §6.1, t.10',
-    f'τ_w = F_c/(2 a5 55) = {tcw:.1f}; σ_w = 6 F_c·37,5/(2 a5 55²) = {scw:.1f}; √(σ² + 2τ²) = {ccw:.1f} ≤ {w_lim:.1f}',
+    f'τ_w = F_c/(2 a6 55) = {tcw:.1f}; σ_w = 6 F_c·37,5/(2 a6 55²) = {scw:.1f}; √(σ² + 2τ²) = {ccw:.1f} ≤ {w_lim:.1f}',
     ccw/w_lim, rz=_risa(vFc, wFc, _RUN),
-    que='El filete doble de 5 que une la cartela G10 al poste toma la fuerza de la cartela con su excentricidad respecto del filete.',
+    que='El filete doble de 6 que une la cartela G10 al poste toma la fuerza de la cartela con su excentricidad respecto del filete.',
     pasos=[paso('Corte en la garganta', 'Fuerza de la cartela repartida en los dos filetes de 55.',
-                r'f_v &= \frac{F_c}{2\,a_6\,55} = \frac{%s}{2\cdot%s\cdot55} = %s' % (L(Fc, 0), L(a5, 2), B(tcw)), ref='AISC 360-22 J2.4'),
+                r'f_v &= \frac{F_c}{2\,a_6\,55} = \frac{%s}{2\cdot%s\cdot55} = %s' % (L(Fc, 0), L(a6, 2), B(tcw)), ref='AISC 360-22 J2.4'),
            paso('Tensión normal por la excentricidad', 'La fuerza actúa a 77,5 del eje del poste y el filete está a 40: brazo 37,5.',
-                r'f_n &= \frac{6\,F_c\,37{,}5}{2\,a_6\,55^2} = \frac{6\cdot%s\cdot37{,}5}{2\cdot%s\cdot55^2} = %s' % (L(Fc, 0), L(a5, 2), B(scw)), ref='Flexión de la línea de filete'),
+                r'f_n &= \frac{6\,F_c\,37{,}5}{2\,a_6\,55^2} = \frac{6\cdot%s\cdot37{,}5}{2\cdot%s\cdot55^2} = %s' % (L(Fc, 0), L(a6, 2), B(scw)), ref='Flexión de la línea de filete'),
            paso('Tensión combinada en la garganta', 'Se toma $\\sqrt{f_n^2+2f_v^2}$, mayor que la resultante $\\sqrt{f_n^2+f_v^2}$: lado seguro.',
                 r'f_w &= \sqrt{f_n^2+2\,f_v^2} = \sqrt{%s^2+2\cdot%s^2} = %s' % (L(scw), L(tcw), B(ccw)), ref='ISO 5049-1 §6.1')],
     nota='F_c con su excentricidad: resultante a 77,5 del eje del poste, filete a 40 (M = F_c·37,5). Modelo elástico de línea sin fuerza horizontal en W2 (cota; con el par horizontal entre W2 y el filete el uso baja a ≈ 0,30). Gobierna el fijo: en los deslizantes F_c ≈ 6 kN.', lc=wFc[3], Uc=ccw/(phi_w*0.6*FEXX))
 
+# Cartela G10 en la línea de soldadura (revisión independiente, D-102): con filete doble de 6 la garganta (2·4,24) supera t_d de la chapa
+td_c = tp; Mc8 = Fc*37.5; sc8 = 6*Mc8/(td_c*55**2); tc8 = Fc/(td_c*55); vm8 = m.sqrt(sc8**2 + 3*tc8**2)
+add('S8c', 'Cartela G10', 'Cartela G10 en la línea de soldadura: flexión y corte', 'ISO 5049-1 §5.3',
+    f'F_c = {Fc/1e3:.2f} kN; M = F_c·37,5 = {Mc8/1e6:.3f} kN·m; σ = 6M/(t·55²) = {sc8:.1f}; τ = F_c/(t·55) = {tc8:.1f}; √(σ² + 3τ²) = {vm8:.1f} ≤ {s_lim_t:.0f}',
+    vm8/s_lim_t, rz=_risa(vFc, wFc, _RUN),
+    que='La cartela G10 (6,35, cortada del tubo) recibe la fuerza $F_c$ con su excentricidad; la sección de la chapa a lo largo de la soldadura al poste resiste la flexión y el corte.',
+    pasos=[paso('Esfuerzos en la sección', 'Sección de la cartela en la línea del filete al poste: 55 de alto y 6,35 de espesor nominal (control ISO, como en los demás chequeos ISO de chapa); brazo 77,5 − 40 = 37,5.',
+                r'M &= F_c\cdot37{,}5 = %s\cdot37{,}5 = %s' % (L(Fc, 0), B(Mc8/1e6, 3, r'\,\mathrm{kN\,m}')), ref='Equilibrio'),
+           paso('Tensiones', 'Flexión elástica y corte medio en la sección de la chapa.',
+                r'\sigma &= \frac{6\,M}{t_d\,55^2} = %s,\qquad \tau = \frac{F_c}{t_d\,55} = %s' % (B(sc8), B(tc8)), ref='Resistencia de materiales'),
+           paso('Tensión de comparación', 'Von Mises contra el límite de fluencia del tubo grado I (esfuerzos ×ν, Decisión interna D-65).',
+                r'\sigma_v &= \sqrt{\sigma^2+3\,\tau^2} = %s \le %s' % (B(vm8), L(s_lim_t, 0)), ref='ISO 5049-1 §5.3')],
+    nota='Gobierna el fijo (F_c de S8b). La AISC 360-22 la verifica en aisc_union.py con F11 (plástico, Z/S = 1,5 ≤ 1,6) y J4.2.')
 Iw2, Lw2 = 2*fl*40**2 + 2*fl**3/12, 4*fl
 rp2 = m.hypot(40, fl/2); Jw2 = 2*Iw2
-W10 = {'fijo': 6, 'desl': 6}   # D-69 (Fede, 10/12): filete asiento–poste 6 en los 2 fijos (con rozamiento de RISA, 5 daba 0,93 ISO / 1,03 CIRSOC); 5 en los deslizantes
-def _s10(v, w=5):
+W10 = {'fijo': 6, 'desl': 6}   # D-102: filete asiento–poste 6 en los 22 apoyos (reemplaza el 5 de los deslizantes de D-69)
+def _s10(v, w=6):
     aw = 0.707*w
     M = abs(v[4]) + abs(v[5])
     st_ = (-v[0]/Lw2 + M*40/Iw2)/aw; sc_ = (v[0]/Lw2 + M*40/Iw2)/aw
@@ -367,8 +384,8 @@ def _s10_3(v):
     best = 0
     for sy in (1, -1):                                     # el lado que falta puede ser cualquiera de los dos transversales
         z = sy*_d[:, 1]
-        sw = (-v[0]/_L3 + v[4]*z/_Iy + v[5]*_d[:, 0]/_Iz)/a5
-        tv = (m.hypot(v[1], v[2])/_L3 + abs(v[3])*np.hypot(_d[:, 0], _d[:, 1]).max()/_Ip)/a5
+        sw = (-v[0]/_L3 + v[4]*z/_Iy + v[5]*_d[:, 0]/_Iz)/a6
+        tv = (m.hypot(v[1], v[2])/_L3 + abs(v[3])*np.hypot(_d[:, 0], _d[:, 1]).max()/_Ip)/a6
         for s_ in (sw.max(), -sw.min()):
             lim = w_lim if s_ == sw.max() else wc_lim
             best = max(best, m.sqrt(s_**2 + 2*tv**2)/lim)
@@ -525,7 +542,7 @@ for Hr, fx, sl, r, lc in ([] if ROZ else roz()):   # con V19_Roz el rozamiento y
     # R1 poste fijo en la base
     s1 = abs(v1[0])*1e3/A_p + (abs(v1[4]) + abs(v1[5]))*1e6/S_p + Hr*290/S_p
     # R4 cubrejuntas del fijo: (|M_z| + H_r·290)/80
-    F4 = (abs(v1[5])*1e6 + Hr*290)/bp; u4 = max(F4/(a5*144)/w_lim, F4/(50*tp)/s_lim)
+    F4 = (abs(v1[5])*1e6 + Hr*290)/bp; u4 = max(F4/(a6*144)/w_lim, F4/(50*tp)/s_lim)
     # R15 bulones del fijo: V_y + H_r
     R = m.hypot((abs(v5[1])*1e3 + Hr)/2, abs(v5[5])*1e6/120.0); Nb = abs(v5[2])*1e3/2 + abs(v5[4])*1e6/h_b/2
     u15 = R/(mu*(F_p - Nb))
@@ -618,12 +635,12 @@ for id_, nm, g in (('F1', 'fijo', True), ('F2', 'deslizante', False)):
         pasos=[paso('Tensión de servicio en la esquina del poste', 'En las 4 esquinas, con los esfuerzos de cada combinación del caso I de las 7 posiciones del carro, divididos por $\\nu$ = 1,5 (cargas de servicio). Se toma la esquina y la estación con mayor uso (barra %s, estación %s).' % (p, s),
                      r'\sigma &= \Big(-\frac{N}{A}\pm\frac{M_y}{S}\pm\frac{M_z}{S}\Big)\frac{1}{1{,}5},\qquad A = %s%s,\ S = %s%s' % (L(A_p, 1), mm2, L(S_p, 0), mm3),
                      r'\sigma_{max} &= %s,\qquad \sigma_{min} = %s' % (B(hi), B(lo)), ref='ISO 5049-1 §7.1')] + PFAT('K3', hi, lo, k, '342 y 345', tubo=True))
-F3v, v, w = gov('fijo', '12', lambda v: abs(v[5])/bp/(a5*144)*srv, GR['I'])
+F3v, v, w = gov('fijo', '12', lambda v: abs(v[5])/bp/(a6*144)*srv, GR['I'])
 add('F3', 'Fatiga', 'Garganta de las cubrejuntas (fijo), corte alternado', 'ISO 5049-1 §7, t.24 (soldaduras, clase C)',
     f'τ_w = {F3v:.1f} MPa (κ = −1) ≤ τ_D = 56', F3v/tDw_m1, f'RISA {_RUN} ({donde(w)}).', 'fatiga', rz=_risa(v, w, _RUN),
     que='La garganta del filete de las cubrejuntas del fijo recibe un corte que cambia de signo con la pasada del carro.',
     pasos=[paso('Tensión de corte de servicio', 'Fuerza de la cubrejunta (chequeo estático) con cargas de servicio (÷ 1,5), en la garganta de 144 mm.',
-                r'\tau_w &= \frac{|M_z|/80}{a_6\cdot144}\cdot\frac{1}{1{,}5} = \frac{%s/80}{%s\cdot144\cdot1{,}5} = %s' % (L(abs(v[5]), 0), L(a5, 2), B(F3v)), ref='ISO 5049-1 §7.1'),
+                r'\tau_w &= \frac{|M_z|/80}{a_6\cdot144}\cdot\frac{1}{1{,}5} = \frac{%s/80}{%s\cdot144\cdot1{,}5} = %s' % (L(abs(v[5]), 0), L(a6, 2), B(F3v)), ref='ISO 5049-1 §7.1'),
            paso('Tensión límite de fatiga en corte', 'Se toma la inversión completa ($\\kappa = -1$), la más desfavorable; soldaduras, clase de carga C.',
                 r'\tau_D &= %s' % B(tDw_m1), ref='ISO 5049-1 t.24')])
 taus = TS['M306|I']['tau']*srv

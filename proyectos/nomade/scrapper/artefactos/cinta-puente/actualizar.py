@@ -26,7 +26,7 @@ def pick(i):                     # misma regla que build.py: la fatiga de V2; lo
     if r is None or (v is not None and (v['tipo'] == 'fatiga' or v['U'] >= r['U'])):
         return dict(v, run='V19_V2')
     return dict(r, run='V19_Roz')
-FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S8b', 'S10', 'S10P', 'S15',
+FIJO = ['S1', 'K1', 'S3', 'S4', 'S5', 'K3', 'S6', 'S7', 'S8', 'S8b', 'S8c', 'S10', 'S10P', 'S15',
         'S9A', 'S9cA', 'S9dA', 'S9eA', 'S9fA', 'S9gA', 'S11A', 'S12A', 'F1', 'F3', 'F9', 'F11', 'F12', 'F5A', 'F6A', 'F10A']
 DESL = ['S2', 'K2', 'S4b', 'S10b', 'S13', 'S13b', 'S13t', 'S14', 'S9bC', 'S9cbC', 'S9ebC', 'S9fbC', 'S9gbC', 'S11bC', 'S12bC',
         'F2', 'F12b', 'F5bC', 'F6bC', 'F10bC']

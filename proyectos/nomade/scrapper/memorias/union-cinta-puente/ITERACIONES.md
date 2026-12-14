@@ -82,3 +82,9 @@ Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle a
 - H3.2: no hacía falta un reporte nuevo. El code check de RISA de la barra M42 ya aplica H3-6 (columna de ecuación «H3-6» en el bloque de code check).
 - Lección: el material de los tubos en RISA es Fy 220 (U 500-2592). Los reportes detallados lo muestran. El escalado 235/205 era del lado seguro, pero tenía mal el origen. Antes de suponer el Fy del modelo, hay que mirar el reporte detallado.
 - Lección (artefacto): no recortar páginas con filtros automáticos de texto, porque se pierde casi todo. Se migra el contenido completo y se revisa a mano.
+
+### Revisión independiente de D-102 (14 dic, noche)
+- Con filete 6 el ancho efectivo del filete transversal sobre el tubo pasa a Bb/2 = 40 (AISC t.K5.1). Antes no se había limitado.
+- La torsión por H3-6 es cuadrática: el code check de RISA se escala por (220/205)², no lineal (K3 0,57 → 0,61).
+- Faltaba el metal base de la cartela G10 en la línea de soldadura (S8c). Primer cálculo dio ISO 1,01 por usar 0,93·t en el control ISO; el resto de los chequeos ISO usa t nominal, y con t nominal da 0,94. AISC: F11 y J4.2 por separado (0,69); la suma lineal daba 1,06 y no es criterio de la norma.
+- Lección: al cambiar un filete, revisar también el metal base de cada chapa que lo recibe.

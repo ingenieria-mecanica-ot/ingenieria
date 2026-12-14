@@ -39,10 +39,22 @@ def num(pat, s):
 
 FY_RISA = 220.0   # F_y del material del modelo (IRAM-IAS U 500-2592), reporte detallado de RISA M306/M646
 # ---------------------------------------------------------------- postes: code check de RISA (AISC cap. H)
-for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2'), ('K3', 'K3')):
+for s_, k_ in (('S1', 'K1'), ('S2', 'K2'), ('K1', 'K1'), ('K2', 'K2')):
     put(s_, C[k_]['U'] * FY_RISA / Fy_t, '—', '—', f'Code check de RISA-3D (AISC 360-22 LRFD, cap. H): {f(C[k_]["U"], 3)} con F_y = 220, IRAM-IAS U 500-2592 (Modelo estructural, reporte detallado); '
         f'por el F_y = 205 del tubo (D-94) se escala por 220/205: {f(C[k_]["U"]*FY_RISA/Fy_t, 3)} (cota: lineal en F_y)',
         'AISC 360-22 cap. H (code check RISA-3D)', 'RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).')
+
+put('K3', C['K3']['U'] * (FY_RISA / Fy_t)**2, '—', '—',
+    f'Code check de RISA-3D (AISC 360-22 LRFD, H3-6) de la TS M42: {f(C["K3"]["U"], 3)} con F_y = 220 (Modelo estructural). H3-6 tiene un término al cuadrado: '
+    f'por el F_y = 205 del tubo (D-94) se escala por (220/205)²: {f(C["K3"]["U"]*(FY_RISA/Fy_t)**2, 3)} (cota)',
+    'AISC 360-22 H3.2 (H3-6), code check RISA-3D', 'RISA-3D aplica AISC 360-22 LRFD (reporte detallado de RISA, Modelo estructural).')
+td_c8 = 0.93 * 6.35
+Fc8 = num(r'F_c = ([\d.]+) kN', C['S8c']['eq'])
+phiMn8 = 0.90 * Fy_t * td_c8 * 55**2 / 4 / 1e3          # kN·mm; Z/S = 1,5 ≤ 1,6
+phiVn8 = 1.00 * 0.60 * Fy_t * td_c8 * 55 / 1e3
+d8c = max(Fc8 * 37.5 / phiMn8, Fc8 / phiVn8)    # F11 y J4.2 por separado (AISC no da interacción M–V para chapas)
+put('S8c', d8c, f'{f(Fc8, 2)}~kN', '—', f'máx(M_u/φM_n; V_u/φV_n) = máx({f(Fc8*37.5/1e3, 3)}/{f(phiMn8/1e3, 3)}; {f(Fc8, 2)}/{f(phiVn8, 1)}), con t_d = 0,93·6,35 (B4.2); AISC no da interacción flexión–corte para chapas',
+    'AISC 360-22 F11.1 (F11-1), J4.2 (J4-3)')
 
 # ---------------------------------------------------------------- filetes: J2.4, φ = 0,75, 0,60·F_EXX, k_ds = 1
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
@@ -144,7 +156,7 @@ put('S15bs', 2 * R15 / phiBS, f'{f(2*R15)}~kN', f'{f(phiBS)}~kN',
     f'Chapa ½″ 80×200, bulones a ±60: bloque hacia el borde a lo largo de 200, dos planos de corte de 160 y sin plano traccionado (U_bs·F_u·A_nt = 0). '
     f'A_gv = 2·160·12,7 = {f(Agv, 0)}; A_nv = 2·(160 − 1,5·22)·12,7 = {f(Anv, 0)} mm²; φR_n = 0,75·mín(0,60·F_u·A_nv; 0,60·F_y·A_gv) = {f(phiBS)} kN; '
     f'demanda: los dos bulones con R = {f(R15)} kN (cota)', 'AISC 360-22 J4.3 (J4-5)',
-    'Bloque en el alma de la UPN: no aplica (J4.3 pide un borde libre; el alma sigue 545 mm hasta el extremo de la cinta y está unida a las alas). El desgarro del alma lo cubre el aplastamiento J3.10 de S15, calculado con el borde menor de la chapa (30).')
+    'Alma de la UPN: el bloque no gobierna. Entre agujeros l_c = 120 − 22 = 98 y hasta el extremo de la cinta 545 (STEP «CT MOVIL - REAL», 14/12; Tercero); hacia el ala no hay borde libre. Con esas distancias 1,2·l_c·t·F_u > 2,4·d·t·F_u, así que gobierna el aplastamiento del alma de S15 (φ·2,4·d·t·F_u).')
 put('S15g', 26 / LE15, '26~mm (mín.)', f'{f(LE15, 0)}~mm', f'Fijo: separación 120 ≥ 2⅔·d = 53 (J3.3, preferida 3d = 60); bordes 40 (a lo largo) y 30 (al borde superior de la chapa de 80, bulón a 50) ≥ 26 (J3.5, t.J3.4M). Uso 26/{f(LE15, 0)}.',
     'AISC 360-22 J3.3, J3.5, t.J3.4M')
 
@@ -203,8 +215,8 @@ PF11 = lambda: paso('Resistencia de diseño a flexión de la chapa', 'Barra rect
 for id_ in ('S3', 'S8b', 'S10', 'S10b', 'S10P', 'S12A', 'S12bC'):
     A[id_]['pasos'] = [PW(), dcr(id_, C[id_]['Uc']*CAP_W_CIRSOC, CAP_W)]
 _Be = 10/(80/td)*(Fy_t*td)/(Fy_t*td)*80          # K1-1: poste y TS del mismo tubo
-A['S3']['pasos'].insert(0, paso('Ancho efectivo de los frentes (cap. K)', r'Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\beta$ = 1). La t.K5.1 toma como efectivo $B_e$ en cada frente transversal y las caras laterales enteras. Como $B_e$ supera la parte plana $l_f$ del frente, todo el filete es efectivo.',
-                                r'B_e &= \frac{10}{B/t}\,\frac{F_y\,t}{F_{yb}\,t_b}\,B_b = \frac{10}{80/%s}\cdot1\cdot80 = %s \ \ge\ l_f = 54{,}6%s' % (L(td, 2), L(_Be, 1), mm),
+A['S3']['pasos'].insert(0, paso('Largo efectivo de los frentes (cap. K)', r'Unión en T tubo–tubo (poste 80×80 sobre la TS 80×80, $\beta$ = 1). La K1-1 da el ancho efectivo y la t.K5.1 lo limita a $B_b/2$ cuando $\beta$ > 0,85. Los frentes se toman con $B_e$ = 40 en $A_w$ e $I_w$, menos que su parte plana de 54,6.',
+                                r'B_e &= \min\Big(\frac{10}{B/t}\,\frac{F_y\,t}{F_{yb}\,t_b}\,B_b;\ B_b;\ \frac{B_b}{2}\Big) = \min(%s;\ 80;\ 40) = %s' % (L(_Be, 1), BX(40.0, 0, mm)),
                                 ref='AISC 360-22 K1.2a (K1-1), K5 (t.K5.1)'))
 for id_ in ('S4', 'S4b'):
     A[id_]['nota'] = (A[id_].get('nota', '') + ' Cubrejunta paralela al eje de la TS: la t.K5.1 de AISC 360-22 solo reduce chapas transversales; el filete es efectivo en todo su largo.').strip()
@@ -290,7 +302,12 @@ A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arande
                      dcr('G15', N2, phiRp, d=2)]
 for k in ('S1', 'S2', 'K1', 'K2', 'K3'):
     A[k]['pasos'] = []
-for k in ('K1', 'K2', 'K3'):
+A['K3']['pasos'] = [paso('Corrección por el acero del tubo', 'RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo); el tubo grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). H3-6 tiene un término al cuadrado: se escala por el cociente al cuadrado (cota).',
+                     r'DCR &= UC\cdot\Big(\frac{220}{205}\Big)^2 = %s\cdot1{,}152 = %s' % (L(C['K3']['U'], 3), BX(A['K3']['dcr'], 2, '')), ref='AISC 360-22 H3.2 (H3-6)')]
+A['S8c']['pasos'] = [paso('Resistencias de diseño de la chapa', 'Flexión plástica de la chapa rectangular ($Z/S$ = 1,5 ≤ 1,6) y corte por fluencia, con $t_d$ = 0,93·6,35.',
+                          r'\phi M_n &= 0{,}90\,F_y\,\frac{t_d\,55^2}{4} = %s,\qquad \phi V_n = 1{,}00\cdot0{,}60\,F_y\,t_d\,55 = %s' % (BX(phiMn8/1e3, 3, r'\,\mathrm{kN\,m}'), BX(phiVn8, 1, kN)), ref='AISC 360-22 F11.1, J4.2'),
+                     paso('Relación demanda/capacidad', 'Flexión (F11) y corte (J4.2) por separado; la AISC no da interacción para chapas. El control ISO combina las dos con Von Mises.', r'DCR &= \max\Big(\frac{%s\cdot37{,}5}{%s};\ \frac{%s}{%s}\Big) = %s' % (L(Fc8, 2), L(phiMn8, 0), L(Fc8, 2), L(phiVn8, 1), BX(d8c, 2, '')), ref='AISC 360-22 B3.1')]
+for k in ('K1', 'K2'):
     A[k]['pasos'] = [paso('Corrección por el acero del tubo', 'RISA-3D calcula con $F_y$ = 220 MPa (material IRAM-IAS U 500-2592 del modelo, reporte detallado); el tubo sin costura grado I tiene $F_y$ = 205 MPa (Decisión interna D-94). Se escala el code check por el cociente (cota: la resistencia es a lo sumo lineal en $F_y$).',
                          r'DCR &= UC\cdot\frac{220}{205} = %s\cdot\frac{220}{205} = %s' % (L(C[k]["U"], 3), BX(A[k]["dcr"], 2, '')), ref='Norma IRAM-IAS U 500-218, t.2')]
 json.dump(A, open(H / 'aisc.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
