@@ -1,0 +1,5 @@
+_old.tex
+*.aux
+*.log
+*.toc
+*.out

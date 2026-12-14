@@ -1,0 +1,226 @@
+{
+ "V2 CENTRADO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -26.534,
+    "N45",
+    8
+   ],
+   "L_sobre_f": 777,
+   "punta_redler": [
+    -36.162,
+    "N423",
+    12
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -17.645,
+    "N44",
+    96
+   ],
+   "L_sobre_f": 1169,
+   "punta_redler": [
+    -23.965,
+    "N423",
+    96
+   ]
+  }
+ },
+ "V2 DERECHA-CENTRO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -24.23,
+    "N50",
+    8
+   ],
+   "L_sobre_f": 851,
+   "punta_redler": [
+    -30.298,
+    "N423",
+    12
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -16.135,
+    "N50",
+    96
+   ],
+   "L_sobre_f": 1278,
+   "punta_redler": [
+    -20.073,
+    "N423",
+    96
+   ]
+  }
+ },
+ "V2 DERECHA": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -18.159,
+    "N50",
+    8
+   ],
+   "L_sobre_f": 1136,
+   "punta_redler": [
+    -17.157,
+    "N423",
+    11
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -12.106,
+    "N50",
+    96
+   ],
+   "L_sobre_f": 1704,
+   "punta_redler": [
+    -11.251,
+    "N423",
+    96
+   ]
+  }
+ },
+ "V2 IZQUIERDA-CENTRO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -21.156,
+    "N9",
+    8
+   ],
+   "L_sobre_f": 975,
+   "punta_redler": [
+    -25.839,
+    "N423",
+    12
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -14.075,
+    "N9",
+    96
+   ],
+   "L_sobre_f": 1465,
+   "punta_redler": [
+    -17.105,
+    "N423",
+    96
+   ]
+  }
+ },
+ "V2 IZQUIERDA": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -14.024,
+    "N189",
+    10
+   ],
+   "L_sobre_f": 1471,
+   "punta_redler": [
+    -11.978,
+    "N423",
+    12
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -9.333,
+    "N189",
+    96
+   ],
+   "L_sobre_f": 2210,
+   "punta_redler": [
+    -7.851,
+    "N423",
+    94
+   ]
+  }
+ },
+ "V2 RUEDA DER - CENTRO IZQUIERDO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -25.94,
+    "N36",
+    8
+   ],
+   "L_sobre_f": 795,
+   "punta_redler": [
+    -34.957,
+    "N423",
+    11
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -17.257,
+    "N36",
+    96
+   ],
+   "L_sobre_f": 1195,
+   "punta_redler": [
+    -23.162,
+    "N423",
+    96
+   ]
+  }
+ },
+ "V2 RUEDA IZQ - CENTRO DERECHO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -26.533,
+    "N476",
+    8
+   ],
+   "L_sobre_f": 777,
+   "punta_redler": [
+    -34.349,
+    "N423",
+    12
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -17.663,
+    "N476",
+    96
+   ],
+   "L_sobre_f": 1168,
+   "punta_redler": [
+    -22.773,
+    "N423",
+    96
+   ]
+  }
+ },
+ "Fijo RUEDA DER - CENTRO IZQUIERDO": {
+  "diseño (LC 8–68, ×ν)": {
+   "puente": [
+    -22.002,
+    "N36",
+    8
+   ],
+   "L_sobre_f": 937,
+   "punta_redler": [
+    -31.001,
+    "N423",
+    11
+   ]
+  },
+  "servicio (LC 94–96)": {
+   "puente": [
+    -14.728,
+    "N36",
+    96
+   ],
+   "L_sobre_f": 1400,
+   "punta_redler": [
+    -20.609,
+    "N423",
+    96
+   ]
+  }
+ }
+}

@@ -1,0 +1,112 @@
+\documentclass[tikz,border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{amsmath,newunicodechar}
+\newunicodechar{″}{\ensuremath{^{\prime\prime}}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{½}{\ensuremath{\tfrac12}}
+\newunicodechar{–}{--}\newunicodechar{Ø}{\O}
+\usepackage{shigley-tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.055cm,y=0.055cm]
+\draw[perfil] (-40.00,-45.00) rectangle (40.00,0.00); \draw[sg/oculta] (-33.65,-45.00)--(-33.65,0.00) (33.65,-45.00)--(33.65,0.00);
+\draw[sg/fina,decorate,decoration={zigzag,amplitude=1.2pt,segment length=6pt}] (-46.00,-45.00)--(46.00,-45.00);
+\draw[chapa corte] (-47.00,0.00) rectangle (47.00,12.70);
+\draw[chapa corte inv] (-37.20,12.70) rectangle (-24.50,92.70);
+\draw[chapa corte fina] (-9.50,12.70) rectangle (10.50,19.05);
+\draw[sg/oculta] (-24.50,19.05)--(35.50,19.05)--(35.50,29.05)--(-17.50,29.05)--(-17.50,149.05)--(35.50,149.05)--(35.50,159.05)--(-24.50,159.05)--cycle;
+\draw[bulon] (-43.55,52.70) rectangle (-14.50,72.70); \draw[hex] (-56.55,47.70) rectangle (-43.55,77.70);
+\draw[hex] (-14.50,47.70) rectangle (-2.50,77.70); \draw[arandela] (-43.55,20.70) rectangle (-37.20,104.70);
+\draw[eje gris] (-65.20,62.70)--(2.50,62.70);
+\draw[fuerza] (4.00,97.05)--(4.00,30.05); \node[rotulo,anchor=south,text=sgFuerza] at (4.00,97.05) {$F_v$};
+\draw[fuerza] (55.50,128.00)--(-16.50,128.00); \node[rotulo,anchor=west,text=sgFuerza] at (55.50,128.00) {$F_t$ (empuje)};
+\draw[reaccion] (0.00,-95.00)--(0.00,-47.00); \node[rotulo,anchor=north,text=sgReac] at (0.00,-95.00) {$N$};
+\draw[reaccion] (75.00,-45.00)--(42.00,-45.00); \node[rotulo,anchor=west,text=sgReac] at (75.00,-45.00) {$V$};
+\draw[momento,draw=sgReac] (-14.00,-60.00) arc[start angle=200,end angle=340,radius=15];\node[rotulo,text=sgReac,anchor=east] at (-18.00,-62.00) {$M$};
+\node[rotulo,anchor=west,text=sgReac] at (48.00,-70.00) {esfuerzos de RISA};
+\sgcota[]{-37.20,12.70}{-37.20,92.70}{2.4}{80}
+\sgcota[]{-58.20,62.70}{-58.20,12.70}{-1.0}{50}
+\draw[sg/fina] (30.00,6.00)--(95.00,22.00); \node[rotulo,anchor=west] at (95.00,22.00) {asiento ½″};
+\draw[sg/fina] (-33.20,88.70)--(-110.00,130.70); \node[rotulo,anchor=east] at (-110.00,130.70) {chapa vertical ½″};
+\draw[sg/fina] (5.00,15.70)--(95.00,45.00); \node[rotulo,anchor=west] at (95.00,45.00) {calce 6,35};
+\draw[sg/fina] (15.50,155.05)--(95.00,171.05); \node[rotulo,anchor=west] at (95.00,171.05) {UPN 140 (cinta)};
+\node[rotulo,anchor=south] at (-51.20,80.70) {M20};
+\draw[sg/fina] (-38.00,-20.00)--(-110.00,-20.00); \node[rotulo,anchor=east] at (-110.00,-20.00) {poste 80×80};
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.05cm,y=0.05cm]
+\draw[chapa corte inv] (0.00,0.00) rectangle (12.70,80.00);
+\sgsuelo{-35.00,0}{47.70,0}
+\draw[soldadura] (0.00,0.00)--(-5.00,0.00)--(0.00,5.00)--cycle; \draw[soldadura] (12.70,0.00)--(17.70,0.00)--(12.70,5.00)--cycle;
+\draw[fuerza fina] (55.00,12.00)--(13.70,12.00);
+\draw[fuerza fina] (55.00,20.00)--(13.70,20.00);
+\draw[fuerza fina] (55.00,28.00)--(13.70,28.00);
+\draw[fuerza fina] (55.00,36.00)--(13.70,36.00);
+\draw[fuerza fina] (55.00,44.00)--(13.70,44.00);
+\draw[fuerza fina] (55.00,52.00)--(13.70,52.00);
+\draw[fuerza fina] (55.00,60.00)--(13.70,60.00);
+\draw[fuerza fina] (55.00,68.00)--(13.70,68.00);
+\draw[fuerza fina] (55.00,76.00)--(13.70,76.00);
+\draw[sg/fina] (55.00,6.35)--(55.00,80.00);
+\node[rotulo,anchor=west,text=sgFuerza] at (58.00,70.00) {$p=\dfrac{F_t}{L\,(80-6{,}35)}$};
+\sgcota[]{57.70,0.00}{57.70,43.20}{-2.6}{$e_c=43{,}2$}
+\draw[reaccion fina] (-50.00,-14.00)--(-2.00,-14.00); \node[rotulo,anchor=east,text=sgReac] at (-50.00,-14.00) {$V=F_t$};
+\draw[momento,draw=sgReac] (-16.28,3.88) arc[start angle=230,end angle=120,radius=16];\node[rotulo,anchor=east,text=sgReac] at (-24.00,18.00) {$M=F_t\,e_c$};
+\node[font=\small\bfseries,anchor=south] at (6.35,95.00) {Empuje (contacto)};
+\sgcota[]{0.00,80.00}{12.70,80.00}{0.5}{12,7}
+\draw[chapa corte inv] (190.00,0.00) rectangle (202.70,80.00);
+\sgsuelo{155.00,0}{237.70,0}
+\draw[soldadura] (190.00,0.00)--(185.00,0.00)--(190.00,5.00)--cycle; \draw[soldadura] (202.70,0.00)--(207.70,0.00)--(202.70,5.00)--cycle;
+\draw[hex] (177.00,35.00) rectangle (190.00,65.00);
+\draw[fuerza] (203.70,50.00)--(252.70,50.00); \node[rotulo,anchor=west,text=sgFuerza] at (254.70,50.00) {$F_t$ (bulón)};
+\sgcota[]{177.00,50.00}{177.00,0.00}{-0.9}{$h_b=50$}
+\draw[reaccion fina] (252.70,-14.00)--(204.70,-14.00); \node[rotulo,anchor=west,text=sgReac] at (252.70,-14.00) {$V=F_t$};
+\draw[momento,draw=sgReac] (218.98,3.88) arc[start angle=-50,end angle=60,radius=16];\node[rotulo,anchor=west,text=sgReac] at (232.70,18.00) {$M=F_t\,h_b$};
+\node[font=\small\bfseries,anchor=south] at (196.35,95.00) {Retroceso (bulón)};
+\sgcota[]{190.00,80.00}{202.70,80.00}{0.5}{12,7}
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.07cm,y=0.07cm]
+\draw[perfil corte] (-40.00,-22.00) rectangle (-33.65,0.00);
+\draw[perfil corte] (33.65,-22.00) rectangle (40.00,0.00);
+\draw[sg/fina,decorate,decoration={zigzag,amplitude=1.2pt,segment length=6pt}] (-46.00,-22.00)--(46.00,-22.00);
+\draw[chapa corte] (-47.00,0.00) rectangle (47.00,12.70);
+\draw[chapa corte inv] (-37.20,12.70) rectangle (-24.50,42.70);
+\draw[chapa corte fina] (-9.50,12.70) rectangle (10.50,19.05);
+\draw[eje gris] (-30.85,6.70)--(-30.85,60.70);
+\draw[fuerza] (0.50,61.05)--(0.50,20.05); \node[rotulo,anchor=south,text=sgFuerza] at (0.50,61.05) {$F_v$ (sobre el calce, 180 de largo)};
+\draw[reaccion] (-36.80,-62.00)--(-36.80,-24.00); \node[rotulo,anchor=north,text=sgReac] at (-36.80,-62.00) {$R_a$};
+\draw[reaccion] (36.80,-62.00)--(36.80,-24.00); \node[rotulo,anchor=north,text=sgReac] at (36.80,-62.00) {$R_b$};
+\sgcota[]{-36.80,-62.00}{0.50,-62.00}{0.9}{$a=37{,}3$}
+\sgcota[]{0.50,-62.00}{36.80,-62.00}{0.9}{$b=36{,}3$}
+\sgcota[]{-36.80,-62.00}{36.80,-62.00}{2.1}{$L_s=73{,}65$ (entre ejes de paredes)}
+\sgcota[]{-30.85,60.70}{0.50,60.70}{-1.0}{$e_v=31{,}35$}
+\sgcota[]{47.00,0.00}{47.00,12.70}{-0.9}{12,7}
+\sgcota[]{-47.00,12.70}{47.00,12.70}{5.4}{94}
+\draw[sg/fina] (-44.00,6.00)--(-95.00,20.00); \node[rotulo,anchor=east] at (-95.00,20.00) {asiento ½″};
+\draw[sg/fina] (-36.00,-12.00)--(-95.00,-12.00); \node[rotulo,anchor=east] at (-95.00,-12.00) {paredes del poste};
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.06cm,y=0.06cm]
+\fill[soldadura] (-46.00,-46.00) rectangle (46.00,46.00); \fill[white] (-40.00,-40.00) rectangle (40.00,40.00);
+\draw[perfil corte] (-40.00,-40.00) rectangle (40.00,40.00); \fill[white] (-33.65,-33.65) rectangle (33.65,33.65); \draw[sg/visible] (-33.65,-33.65) rectangle (33.65,33.65);
+\draw[eje] (-54.00,0.00)--(54.00,0.00) (0.00,-54.00)--(0.00,54.00);
+\node[rotulo,anchor=west] at (55.00,0.00) {$z$}; \node[rotulo,anchor=south west] at (1.00,54.00) {$y$};
+\draw[sg/fina] (85.00,-46.00)--(85.00,46.00); \fill[sgFuerza!20] (85.00,0.00)--(85.00,46.00)--(105.00,46.00)--cycle; \fill[sgReac!20] (85.00,0.00)--(85.00,-46.00)--(65.00,-46.00)--cycle;\draw[sgFuerza] (65.00,-46.00)--(105.00,46.00)--(85.00,46.00); \draw[sgReac] (65.00,-46.00)--(85.00,-46.00);
+\node[rotulo,anchor=west,text=sgFuerza] at (107.00,46.00) {$+\sigma_{w}$ (tracción)}; \node[rotulo,anchor=east,text=sgReac] at (63.00,-46.00) {$-\sigma_{w}$};
+\node[rotulo,anchor=north,text=sgFuerza,align=center] at (85.00,-56.00) {$\sigma_w$ lineal por $M_y$, $M_z$\\(más $N$ uniforme)};
+\sgcota[]{-40.00,40.00}{40.00,40.00}{1.7}{80}
+\sgcota[]{-40.00,-40.00}{-40.00,40.00}{1.7}{80}
+\draw[sg/fina] (43.00,30.00)--(60.00,70.00); \node[rotulo,anchor=west] at (60.00,70.00) {filete W6 de 6 en todo el perímetro (D-69)};
+\sgsaliente[sgReac]{0,0} \node[rotulo,anchor=north east,text=sgReac] at (-3.00,-3.00) {$N$};
+\end{tikzpicture}
+\begin{tikzpicture}[x=0.06cm,y=0.06cm]
+\draw[chapa vista] (-100.00,0.00) rectangle (100.00,80.00); \sgsuelo{-112,0}{112,0}
+\draw[sg/visible,fill=white] (-60.00,50.00) circle (0.66); \sgcentro{-60,50}{16}
+\draw[sg/visible,fill=white] (60.00,50.00) circle (0.66); \sgcentro{60,50}{16}
+\draw[fuerza] (-60.00,50.00)--(-32.00,50.00); \node[rotulo,anchor=west,text=sgFuerza] at (-60.00,50.00) {};
+\node[rotulo,anchor=north,text=sgFuerza] at (-46.00,47.00) {$V_y/2$};
+\draw[fuerza] (60.00,50.00)--(88.00,50.00); \node[rotulo,anchor=west,text=sgFuerza] at (60.00,50.00) {};
+\node[rotulo,anchor=north,text=sgFuerza] at (74.00,47.00) {$V_y/2$};
+\draw[fuerza] (-60.00,50.00)--(-60.00,22.00); \node[rotulo,anchor=east,text=sgFuerza] at (-63.00,24.00) {$M_z/120$};
+\draw[fuerza] (60.00,50.00)--(60.00,75.00); \node[rotulo,anchor=west,text=sgFuerza] at (63.00,72.00) {$M_z/120$};
+\draw[momento,draw=sgReac] (-15.00,40.00) arc[start angle=220,end angle=-40,radius=19];\node[rotulo,anchor=north,text=sgReac] at (0.00,30.00) {$M_z$ (punta del poste)};
+\sgcota[]{-60.00,80.00}{60.00,80.00}{1.0}{120}
+\sgcota[]{-100.00,80.00}{100.00,80.00}{2.0}{200}
+\sgcota[]{100.00,0.00}{100.00,80.00}{-1.2}{80}
+\sgcota[]{-100.00,50.00}{-100.00,0.00}{-1.2}{50}
+\end{tikzpicture}
+\end{document}

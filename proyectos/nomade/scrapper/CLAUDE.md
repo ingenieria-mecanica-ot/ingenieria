@@ -18,19 +18,37 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | CIRSOC 301-2018 / AISC 360-22 | Barras y uniones de acero (LRFD), lado a lado con la ISO |
 | CIRSOC 304 | Uniones soldadas |
 | IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles y chapas, F-36 en la pieza roscada |
+| IRAM-IAS U 500-42:2000 | Chapas F-24 (Fy 235 hasta 16 mm, Fu 360) y F-36 roscadas (Fy 355, Fu 490), tabla 1 (D-94) |
+| IRAM-IAS U 500-218:2004 | Tubos sin costura: grado I, Fy 205, Fu 310, tabla 2 (D-94); espesor de diseño 0,93·t por AISC 360-22 B4.2 |
 | FEM 2.131/2.132 | Rueda–riel y mecanismos de traslación (con Shigley solo como control) |
 | Kulak (2.ª ed.) | Manual de uniones abulonadas. CIDECT 3 y 8: fuera como criterio desde el 8 dic (D-29); nudos de tubos por CIRSOC 301 / AISC 360-22 |
 
 ## Criterios de diseño propios
+- **Memorias (D-89, D-95, D-96): toda memoria sigue `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (formato C).** Redacción impersonal, sin nombres ni "responsable" (vocabulario: Decisión interna, Supuesto, Interpretación, Proveedor, Fabricante, Tercero); fórmulas solo en bloque; tabla de nomenclatura con unidad y origen; ningún número sin origen; párrafos cortos; entendible por alguien ajeno; definitiva, sin historia de iteraciones (eso va a `ITERACIONES.md` del subproyecto o de la memoria y a `herramientas/calcbook/metodologia/LECCIONES.md`); una sola línea por revisión emitida y las memorias nunca emitidas salen como Rev. 0 (D-TR15, D-TR16). Plantilla: `plantillas/plantilla_memoria.tex` Rev. 2, ya en formato C.
+- **Cambio de norma (13–14 dic, D-97 y D-98):** los nudos del puente y todo lo que está en diseño los rige AISC 360-22 para resistencias, con ISO 5049-1 para cargas y como control lado a lado. Memorias de nudos con el formato C (D-89). Electrodo E70 (FEXX 480) en todo el taller (D-94).
+- **Cierre (D-81, Fede 10 dic, rige en todo):** nada se da por cerrado sin procedimiento, cálculo, supuestos y resultados 100 % verificados y escritos. Un dato que no se puede obtener lo define solo Fede como supuesto aceptable.
 - Uniones de acero: ISO 5049-1 primero (rige); después CIRSOC 301 / AISC 360 LRFD con las combinaciones del modelo (casos ISO × ν contra φ·Rn) y Shigley como control, lado a lado. Una memoria por unión. En nudos soldados se suma Shigley cap. 9.
+- Excepción D-92 (Fede 14 dic): en la unión cinta–puente (memoria Rev. 6) AISC 360-22 LRFD rige la estática y la ISO 5049-1 queda de control; la fatiga sigue con ISO. Formato de memoria: D-89 (formato C).
+- **Factores, desglosados en cada verificación (D-65, D-66; todo el puente y todos los hilos).** Cada norma con sus propios factores, sin mezclarlos:
+  1. Carga: RISA (V19_V2) ya trae ν de la ISO (1,5 / 1,33 / 1,2 en casos I / II / III). No hay factores LRFD de carga (1,2D/1,6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
+  2. Análisis: RISA corre con el Método de Análisis Directo de la AISC (rigidez 0,8·EA y 0,8·τb·EI, "Yes (Iterative)"). No es un factor numérico; se declara (S-U08) y no se re-corre.
+  3. ISO 5049-1 (rige): esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν (contaría ν dos veces).
+  4. CIRSOC / AISC (control, lado a lado): esfuerzo ×ν contra φ·Rn, con φ de esa norma; se informa también el uso sin φ. IDEA StatiCa (AISC 360-22 LRFD) se traduce igual.
+  5. Cada verificación termina con el factor de seguridad global limpio = resistencia / esfuerzo sin ν (= ν / uso ISO).
+  6. Barras (D-68): se suma el code check de RISA (UC con φ, uso sin φ = UC·0,9, FS limpio) con sus factores declarados (φ, 0,93·t de tubos con costura, DAM). Cada verificación con una sola combinación: nunca máximos de combinaciones distintas (Fede, 10 dic).
+- **Combinaciones (D-TR10):** cada componente se verifica con las combinaciones que pide su norma. Si la norma toma las cargas sin el ν de la ISO (p. ej. FEM 2.131 §4-2.4.1, Pmean de los casos I y II), se usan las de RISA divididas por ν, declarándolo.
+- **Mecanismos de traslación (D-TR11, D-TR12; todo motor del proyecto):** fuerza en la llanta = ΣZ de RISA / ν; el caso III (bloqueo) no es demanda del motor; el límite es el par nominal. Adherencia rueda por rueda (cada rueda motriz transmite su parte). El rozamiento rueda–riel lo fija la norma, no el fabricante: rige ISO 5049-1 §3.3.4 (μ 0,25) y FEM 2-2.3.4 (μ 0,20) va de control; FEM 3-7 (μ 0,14) no aplica.
+- **Operación del redler (dato de Fede, 14 dic):** mientras excava, el carro del redler está totalmente quieto (no se traslada). La fuerza de excavación no suma a la potencia de traslación del carro ni a la adherencia de sus ruedas motrices: la toman los frenos, con la adherencia de las ruedas frenadas.
 - Roscas: nunca se acepta el barrido; factor de seguridad grande. Se calcula con área nominal. Toda pieza roscada es F-36.
 - Rueda–riel: ISO 5049-1 para cargas + FEM 2.131/2.132; Shigley solo como control.
 - Soldaduras: calidad K3 en todo; solo inspección visual.
 - Regla de taller: todo lo que está en contacto o a ≤ 2 mm se suelda, salvo las placas abulonadas.
+- Esquemas 2D (normas §8.4, D-74): tipo plano en LaTeX con `shigley-tikz.sty` (vista y corte acotados, cotas desde bordes de pieza, estilo Shigley). Soldaduras dibujadas en su rincón real y **siempre acotadas con símbolo ISO 2553** (sistema A: cateto z, lado de la flecha / lado opuesto, todo alrededor). Rótulos con el texto del lado opuesto a la flecha: ninguna línea cruza un texto. Antes de diseñar una unión soldada, ubicar las chapas según cómo se suelda: todo filete en un rincón real y accesible.
 
 ## Fuentes de datos
-- Cargas: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
+- Cargas (D-67, 9 dic): **corridas RISA V19_V2, contrapeso 35 kN** (Drive `10.03-Scrapper\RISA\Reportes\V19_V2`): sin diagonales en los postes de la cinta, postes y perfiles del carro corregidos. Son las finales para todas las verificaciones. Antes: las 14 corridas RISA V19. Se leen de `datos-risa/V19/` (copia comprimida del Drive, D-31). Original y todo lo de IDEA StatiCa: carpeta de Drive `10.03-Scrapper\RISA` (D-47, D-50).
 - Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
+- Rozamiento cinta–puente (D-70): corridas V19_Roz = V19_V2 + BLC 41, en `datos-risa/V19_Roz/` (7 posiciones, 10–11 dic; ver su README).
 - No hay más corridas del modelo integrado de RISA. Solo se acepta correr el modelo del redler y el carro solo.
 - CAD: SolidWorks. STEP de referencia en `cad/` (exportado el 7 dic, D-37). Hilos de trabajo y su primer mensaje: `HILOS.md`.
 
@@ -53,14 +71,13 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm |
 | Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h |
 | Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE |
-| Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 |
-| Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX |
+| Tope de fin de vía del puente | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 
 - El "cuaderno de diseño" del puente se actualiza con cada idea o recomendación acordada, en el mismo estilo (3D interactivos con controles).
-- Sigue pendiente pasar los artefactos viejos a la plantilla de estilo única.
+- Desde el 9 dic los 10 artefactos accesibles están en la plantilla de estilo única (marca Laurus, tema claro/oscuro, fórmulas en LaTeX, D-51); fuentes y herramienta en `artefactos/`. «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).
 - "Mapas de presión bajo placas de pie" es de otra persona y no está en la carpeta. Link: https://claude.ai/artifact/CDjjLDK9j68YZTaCVgMxEj
 
 ## Registro del subproyecto
 - Estado: `ESTADO.md` (handoff maestro). `DECISIONES.md` (vigentes). `DESCARTES.md`. `supuestos.csv`. `handoffs/`.
-- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones vigentes en `DECISIONES.md` (D-01 a D-50; D-44 y D-45 no existen: eran de la rueda móvil, descartada).
+- Historial sep–dic 2026: copia fiel en `memoria-inicial/` (registro de Fede, estado de uniones, resumen ejecutivo). Decisiones vigentes en `DECISIONES.md` (D-01 a D-98 y D-TR1 a D-TR16; D-44 y D-45 no existen: eran de la rueda móvil, descartada; D-56 a D-59 y D-79 no se usaron).
 - Memorias y notas: `memorias/INDICE.md`. El texto sigue en el proyecto clásico "Laurus Fede"; el paquete completo, en `D:\LAURUS\NEXA`.

@@ -1,0 +1,310 @@
+{
+ "CENTRADO": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -26.21,
+   "LC": 8,
+   "nudo": "N529",
+   "x": 0.0,
+   "L_sobre": 787
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -17.44,
+   "LC": 96,
+   "nudo": "N529",
+   "x": 0.0,
+   "L_sobre": 1183
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -26.7,
+   "LC": 8,
+   "nudo": "N404",
+   "x": 1250.0,
+   "L_sobre": 772
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -17.75,
+   "LC": 96,
+   "nudo": "N476",
+   "x": -1250.0,
+   "L_sobre": 1162
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -36.33,
+   "LC": 8,
+   "nudo": "N462",
+   "x": -612.5,
+   "L_sobre": 568
+  },
+  "punta redler servicio": {
+   "Dy_mm": -23.98,
+   "LC": 96,
+   "nudo": "N462",
+   "x": -612.5,
+   "L_sobre": 860
+  }
+ },
+ "DERECHA-CENTRO": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -24.03,
+   "LC": 8,
+   "nudo": "N494",
+   "x": 1088.0,
+   "L_sobre": 858
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -16.0,
+   "LC": 96,
+   "nudo": "N494",
+   "x": 1088.0,
+   "L_sobre": 1289
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -24.22,
+   "LC": 8,
+   "nudo": "N45",
+   "x": 1088.0,
+   "L_sobre": 852
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -16.13,
+   "LC": 96,
+   "nudo": "N45",
+   "x": 1088.0,
+   "L_sobre": 1279
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -32.12,
+   "LC": 8,
+   "nudo": "N462",
+   "x": 2750.5,
+   "L_sobre": 642
+  },
+  "punta redler servicio": {
+   "Dy_mm": -21.16,
+   "LC": 96,
+   "nudo": "N462",
+   "x": 2750.5,
+   "L_sobre": 975
+  }
+ },
+ "DERECHA": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -18.02,
+   "LC": 8,
+   "nudo": "N494",
+   "x": 1088.0,
+   "L_sobre": 1144
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -12.02,
+   "LC": 96,
+   "nudo": "N494",
+   "x": 1088.0,
+   "L_sobre": 1716
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -18.15,
+   "LC": 8,
+   "nudo": "N488",
+   "x": 844.627602,
+   "L_sobre": 1136
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -12.1,
+   "LC": 96,
+   "nudo": "N488",
+   "x": 844.627602,
+   "L_sobre": 1704
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -20.33,
+   "LC": 8,
+   "nudo": "N462",
+   "x": 6400.5,
+   "L_sobre": 1014
+  },
+  "punta redler servicio": {
+   "Dy_mm": -13.4,
+   "LC": 96,
+   "nudo": "N462",
+   "x": 6400.5,
+   "L_sobre": 1539
+  }
+ },
+ "IZQUIERDA-CENTRO": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -21.02,
+   "LC": 8,
+   "nudo": "N490",
+   "x": -1088.0,
+   "L_sobre": 981
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -13.98,
+   "LC": 96,
+   "nudo": "N490",
+   "x": -1088.0,
+   "L_sobre": 1475
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -21.14,
+   "LC": 8,
+   "nudo": "N44",
+   "x": -1088.0,
+   "L_sobre": 976
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -14.06,
+   "LC": 96,
+   "nudo": "N44",
+   "x": -1088.0,
+   "L_sobre": 1466
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -25.84,
+   "LC": 12,
+   "nudo": "N423",
+   "x": -4800.5,
+   "L_sobre": 798
+  },
+  "punta redler servicio": {
+   "Dy_mm": -17.11,
+   "LC": 96,
+   "nudo": "N423",
+   "x": -4800.5,
+   "L_sobre": 1206
+  }
+ },
+ "IZQUIERDA": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -13.84,
+   "LC": 8,
+   "nudo": "N12",
+   "x": -63.0,
+   "L_sobre": 1490
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -9.21,
+   "LC": 96,
+   "nudo": "N12",
+   "x": -63.0,
+   "L_sobre": 2239
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -13.94,
+   "LC": 8,
+   "nudo": "N498",
+   "x": -844.627602,
+   "L_sobre": 1480
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -9.28,
+   "LC": 96,
+   "nudo": "N498",
+   "x": -844.627602,
+   "L_sobre": 2223
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -11.98,
+   "LC": 12,
+   "nudo": "N423",
+   "x": -8450.5,
+   "L_sobre": 1722
+  },
+  "punta redler servicio": {
+   "Dy_mm": -7.85,
+   "LC": 94,
+   "nudo": "N423",
+   "x": -8450.5,
+   "L_sobre": 2627
+  }
+ },
+ "RUEDA DER - CENTRO IZQUIERDO": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -25.82,
+   "LC": 8,
+   "nudo": "N12",
+   "x": -63.0,
+   "L_sobre": 799
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -17.18,
+   "LC": 96,
+   "nudo": "N12",
+   "x": -63.0,
+   "L_sobre": 1201
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -26.06,
+   "LC": 8,
+   "nudo": "N489",
+   "x": -513.506872,
+   "L_sobre": 791
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -17.34,
+   "LC": 96,
+   "nudo": "N489",
+   "x": -513.506872,
+   "L_sobre": 1190
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -34.96,
+   "LC": 11,
+   "nudo": "N423",
+   "x": -700.5,
+   "L_sobre": 590
+  },
+  "punta redler servicio": {
+   "Dy_mm": -23.16,
+   "LC": 96,
+   "nudo": "N423",
+   "x": -700.5,
+   "L_sobre": 891
+  }
+ },
+ "RUEDA IZQ - CENTRO DERECHO": {
+  "puente y250 I-III (×ν)": {
+   "Dy_mm": -26.42,
+   "LC": 8,
+   "nudo": "N524",
+   "x": 63.0,
+   "L_sobre": 781
+  },
+  "puente y250 servicio": {
+   "Dy_mm": -17.58,
+   "LC": 96,
+   "nudo": "N524",
+   "x": 63.0,
+   "L_sobre": 1173
+  },
+  "puente y2200 I-III (×ν)": {
+   "Dy_mm": -26.66,
+   "LC": 8,
+   "nudo": "N487",
+   "x": 513.506872,
+   "L_sobre": 774
+  },
+  "puente y2200 servicio": {
+   "Dy_mm": -17.75,
+   "LC": 96,
+   "nudo": "N487",
+   "x": 513.506872,
+   "L_sobre": 1162
+  },
+  "punta redler I-III (×ν)": {
+   "Dy_mm": -35.07,
+   "LC": 8,
+   "nudo": "N462",
+   "x": 700.5,
+   "L_sobre": 588
+  },
+  "punta redler servicio": {
+   "Dy_mm": -23.11,
+   "LC": 96,
+   "nudo": "N462",
+   "x": 700.5,
+   "L_sobre": 893
+  }
+ }
+}

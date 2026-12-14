@@ -4,13 +4,13 @@ Convenciones RISA: N>0 compresión; kN, kN·m, mm. LC: 8–17 caso I (×1,5), 18
 69–93 vuelco (pesos ×1, vuelco ×ν_k), 94–96 servicio. Contrapeso: sufijo _27.5 / _40 de la corrida."""
 import glob, os, pickle, numpy as np
 
-D = '/home/claude/risa/v19'
+D = os.environ.get('V19_DIR', '/home/claude/risa/v19')   # caché de prep (fatiga-barras/rev-9/prep_v19.py)
 POS = sorted(os.path.basename(f)[4:-4] for f in glob.glob(f'{D}/sec_*.npy'))
 SEC = {p: np.load(f'{D}/sec_{p}.npy') for p in POS}
 BAR = open(f'{D}/barras.txt').read().split('\n')
 IX = {b: i for i, b in enumerate(BAR)}
-NOD, MEM = pickle.load(open('/home/claude/risa/geo.pkl', 'rb'))
-RAW = {p: pickle.load(open(f'{D}/{p}.pkl', 'rb')) for p in POS}   # R reacciones, E extremos, UC code check
+NOD, MEM = pickle.load(open(os.environ.get('V19_GEO', '/home/claude/risa/geo.pkl'), 'rb'))
+RAW = {p: pickle.load(open(f'{D}/{p}.pkl', 'rb')) for p in POS if os.path.exists(f'{D}/{p}.pkl')}   # R reacciones, E extremos, UC code check
 LC = np.arange(8, 97)
 GRUPOS = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69), 'VU': range(69, 94), 'S': range(94, 97)}
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
