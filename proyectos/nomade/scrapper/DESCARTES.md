@@ -3,6 +3,8 @@
 No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de cada fila: `handoffs/2026-12-08_base/` (A, B, C, D).
 
 ## Configuración y traslación
+- **Sujeción de la barra del carro, 1 bulón M12 8.8 con tuerca ISO 7042 (D-TR19, 14 dic):** reemplazado por 2 M12 10.9 pretensados (D-TR24). Un bulón sin pretensar tracciona en cada pasada: no lo admiten ISO 5049-1 §6.2.2 ni AISC 360-22 J3.2. Con 1 M12 10.9, ISO §6.3.2 al pie de la letra da 1,68.
+- **Variante 1B, topes ⅝″ + grapa M12 8.8 sin pretensar entre topes (14 dic):** ISO 5049-1 §6.2.2 no admite bulón sin ajuste en uniones con fatiga; además la grapa flanquea la barra y recibe empuje igual que la tope-grapa. Cálculo en memorias/sujecion-barra-carro/estudio/variante_1b.py.
 | Descartado | Motivo |
 |---|---|
 | Apoyos intermedios (orugas de miniexcavadora, ruedas sobre tosca) | El puente se resolvió solo con testeras sobre riel: más simple y más fácil de mudar (30 oct) |

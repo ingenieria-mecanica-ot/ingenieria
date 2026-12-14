@@ -63,3 +63,12 @@ FEM 2.131/2.132 (1997) §4-2.4 leída el 9 dic. Los códigos son los de las memo
 - Unión cinta–puente Rev. 6 (AISC rige, D-92, 14 dic): I-R6a a I-R6g aceptadas por Fede (D-100, 14 dic). Abierta: I-R6h, tablas ISO t.10/t.8 de Fe 360 en filetes sobre tubo grado I (Fy 205). I-R6d toca el ítem del pretensado (154 kN ISO o 179 kN de la t.J3.1M de AISC).
 
 **14 dic, 18:10 (D-TR23):** Fede aprobó todas las interpretaciones del hilo Traslación: ítems 10, 11 y 15–19, I-6 de la rueda del carro, I-T1 a I-T6, I-M1 a I-M6 e I-S1 a I-S5. Ya no están pendientes. En las memorias figuran como criterios de cálculo.
+
+**14 dic, 18:40 — Sujeción de la barra del carro (texto de I-S1 a I-S5, aprobadas en D-TR23, y I-S6 nueva):**
+- I-S1: bulón ISO 10.9 como parte roscada de AISC Tabla J3.2 (F_nt 0,75F_u, F_nv 0,450F_u, rosca en el plano de corte).
+- I-S2: una sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación; todo el corte en un plano; todo el filete en una chapa.
+- I-S3: altura de contacto barra–chapa y_c como envolvente 0–36 mm; la chapa empujada gira en su base y la retienen los bulones; el filete de la chapa B toma el par T·y_b.
+- I-S4: flexión lateral de la barra entre apoyos laterales (paso 500) acotada con viga simple (centro) y empotrada (apoyo).
+- I-S5: levantamiento de diseño D-42 (2 × peso de la barra en un paso) con ν del caso I en todas las combinaciones; la pestaña empuja 0,46 kN con CP 35 (rueda–riel Rev. 5), menos que 2 × peso.
+- **I-S6 (pendiente de Fede):** fatiga del filete chapa–ala, que transmite carga y es de un solo lado: caso K4 de la tabla 18 (452, el más cercano: doble filete con flexión y corte; no hay caso para filete simple), clase C, κ = 0.
+- **I-S7 (pendiente de Fede):** μ 0,3 de la tabla 12 (Fe 360/430/510, superficies simplemente preparadas) aplicado a la cara laminada de la barra SAE 1045 y a la chapa F-24.

@@ -138,7 +138,7 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Sujeción de la barra del carro al HEB}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Scrapper · tope-grapa: chapas ½″ y bulón M12 10.9 pretensado (variante 1A)}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Scrapper · tope-grapa: chapas ½″ y 2 bulones M12 10.9 pretensados}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Sujeción barra del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
@@ -254,30 +254,32 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Corte del bulón M12 & 0{,}64 & \cumple\\
-Tracción con corte del bulón & 0{,}36 & \cumple\\
-\textbf{Rozamiento con apriete (ISO, control)} & 0{,}72 & \cumple\\
-Tracción adicional del bulón (ISO, control) & 0{,}57 & \cumple\\
-Aplastamiento y desgarro en la chapa & 0{,}54 & \cumple\\
-Aplastamiento y desgarro en la barra & 0{,}08 & \cumple\\
-Flexión de la chapa & 0{,}24 & \cumple\\
-Corte de la chapa en la base & 0{,}06 & \cumple\\
-Filete chapa--ala: metal de aporte & 0{,}38 & \cumple\\
-Filete chapa--ala: metal base & 0{,}36 & \cumple\\
+\textbf{Rozamiento con apriete (ISO §6.3.2)} & 0{,}84 & \cumple\\
+Tracción adicional de un bulón (ISO §6.3.2) & 0{,}28 & \cumple\\
+Corte de los bulones (AISC) & 0{,}32 & \cumple\\
+Tracción con corte de un bulón (AISC) & 0{,}18 & \cumple\\
+Aplastamiento en la chapa & 0{,}27 & \cumple\\
+Aplastamiento en la barra & 0{,}04 & \cumple\\
+Flexión de la chapa & 0{,}18 & \cumple\\
+Corte de la chapa en la base & 0{,}04 & \cumple\\
+Filete chapa--ala: aporte & 0{,}24 & \cumple\\
+Filete chapa--ala: metal base & 0{,}23 & \cumple\\
+Flexión local del ala del HEB & 0{,}22 & \cumple\\
+Fatiga del filete chapa--ala (ISO §7) & 0{,}63 & \cumple\\
 Flexión lateral de la barra & 0{,}17 & \cumple\\
+Barrido de la rosca & 0{,}60 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
-Resistencias & AISC 360-22 (LRFD)\\
-Control & ISO 5049-1:1994 §6.3 (bulón pretensado)\\
-Cargas & ISO 5049-1:1994 vía RISA V19\_V2 ($\times\nu$)\\
+Rige & ISO 5049-1:1994: cargas, bulones (§6.3), fatiga (§7)\\
+Resistencias & AISC 360-22 (LRFD), lado a lado\\
 Cálculo & \texttt{memorias/sujecion-barra-carro/rev-0/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-SB01 (agujeros en la barra), S-040 ($F_u$ de la barra), S-031 (pestaña).
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-SB01 (agujeros en la barra), S-040 ($F_u$ y $F_y$ de la barra), S-031 (pestaña), S-033 (columnas del reporte de RISA), S-T06 (área de corte de la rosca), S-SB03 ($F_u$ de la tuerca).
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -285,28 +287,30 @@ Revisión & \Rev{} --- \FechaRev\\
 
 \section{Objeto, alcance y revisiones}
 Se verifica la sujeción de la barra de rodadura del carro del redler (□2¼″ SAE 1045) sobre el ala superior del HEB 120 de la viga del carro.
-La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 200 soldadas al ala, una a cada lado de la barra, y un bulón M12 clase 10.9 pretensado, pasante por las dos chapas y la barra, a 18\,mm del ala.
-Va una sujeción cada 2{,}0\,m: 6 por media barra y 24 por carro.
+La sujeción es un \textbf{tope-grapa}: dos chapas ½″ × 36 × 300 soldadas al ala, una a cada lado de la barra, y \textbf{dos bulones M12 clase 10.9 pretensados}, pasantes por las dos chapas y la barra, a 18\,mm del ala y separados 40\,mm.
+Va una sujeción cada 2{,}0\,m, en lugar de un par de topes ⅝″: 6 por media barra y 24 por carro.
 
-Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_z$) y el levantamiento ($F_v$).
-El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; la fatiga del ala, en la sección~\ref{sec:fat}.
+Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
+El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; las alternativas evaluadas, en la sección~\ref{sec:alt}.
 
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-AISC 360-22 & Rige las resistencias (LRFD): J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
-ISO 5049-1:1994 & Cargas y combinaciones; entran como las reporta RISA V19\_V2, ya multiplicadas por $\nu$ (Decisión interna D-65). Control del bulón pretensado (§6.3) y fatiga (§7, tabla 18).\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V19\_V2, ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); fatiga (§7, tablas 18 y 21).\\
+AISC 360-22 & Resistencias (LRFD), lado a lado: J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
 IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-94).\\
-Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20) y grado de la tuerca (§8).\\\bottomrule
+Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20), rosca M12 (Tabla 8-1) y tuerca (Tabla A-31).\\\bottomrule
 \end{tabularx}\end{center}
 
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Criterio de cálculo (Decisiones internas D-TR19, D-TR23)\\\midrule
-C-1 & El bulón ISO clase 10.9 se toma como parte roscada de AISC Tabla J3.2: $F_{nt}=0{,}75F_u$ y $F_{nv}=0{,}450F_u$ (rosca incluida en el plano de corte).\\
-C-2 & Cada sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación. Todo el corte va a un solo plano del bulón y toda la soldadura de una sola chapa trabaja.\\
-C-3 & El filete exterior no toma momento. La chapa empujada gira en su base y la sostiene el bulón: el contacto con la barra se toma en el borde superior de la chapa (36\,mm), que da la mayor tracción.\\
-C-4 & La barra no está en el modelo de RISA. Su flexión lateral entre apoyos laterales (topes ⅝″ y tope-grapa, paso $s_l$) se acota con dos casos de viga de un tramo: simplemente apoyada (centro, sección llena) y empotrada (apoyo, sección neta en el agujero).\\
-C-5 & El levantamiento de diseño es el de la Decisión interna D-42 (2 veces el peso de la barra en un paso) con el $\nu$ del caso I, y se suma a todas las combinaciones.\\\bottomrule
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Interpretación (Decisiones internas D-TR23, D-TR24)\\\midrule
+I-S1 & El bulón ISO clase 10.9 se toma como parte roscada de AISC Tabla J3.2: $F_{nt}=0{,}75F_u$ y $F_{nv}=0{,}450F_u$ (rosca en el plano de corte).\\
+I-S2 & Una sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación; todo el corte en un plano; todo el filete en una chapa.\\
+I-S3 & La altura de contacto barra--chapa $y_c$ recorre de 0 a 36\,mm y se toma la peor. La chapa empujada (A) gira en su base y la retienen los bulones; la otra (B) recibe la tracción de los bulones y su filete toma el par $T\,y_b$.\\
+I-S4 & La flexión lateral de la barra entre apoyos laterales (paso $s_l$) se acota con dos casos de viga de un tramo: apoyos simples (centro, sección llena) y empotrada (apoyo, sección neta).\\
+I-S5 & Levantamiento de diseño: 2 veces el peso de la barra en un paso (Decisión interna D-42), con el $\nu$ del caso I, en todas las combinaciones. La pestaña empuja la barra hacia arriba 0,46\,kN (memoria rueda--riel del carro Rev. 5), menos que ese valor.\\
+I-S6 & Fatiga del filete chapa--ala, que transmite carga y es de un solo lado: caso K4 de la tabla 18 (452, el más cercano), clase C, $\kappa=0$, con la resultante por unidad de largo sobre la garganta.\\
+I-S7 & $\mu=0{,}3$ de la tabla 12 (superficies simplemente preparadas, Fe 360 a Fe 510) se aplica a la cara laminada de la barra SAE 1045 y a la chapa F-24.\\\bottomrule
 \end{tabularx}\end{center}
 
 \section{Datos de entrada}
@@ -331,206 +335,217 @@ C-5 & El levantamiento de diseño es el de la Decisión interna D-42 (2 veces el
 \draw[ext] (-35,30) -- (-72,40) node[rotulo pieza, left] {chapa A};
 \draw[ext] (35,30) -- (35,46) -- (48,46) node[rotulo pieza, right] {chapa B};
 \draw[ext] (-50,-5) -- (-72,-5) node[rotulo pieza, left] {ala del HEB 120};
-\draw[ext] (51,25) -- (62,40) node[rotulo pieza, right] {M12 10.9};
-\end{tikzpicture}\\[2pt]{\footnotesize Corte por el bulón (cotas en mm). $H$: empuje lateral de la rueda; $F_v$: levantamiento. El filete exterior se interrumpe 60\,mm frente al bulón.}\end{center}
+\draw[ext] (51,25) -- (62,40) node[rotulo pieza, right] {2 × M12 10.9};
+\end{tikzpicture}\\[2pt]{\footnotesize Corte por un bulón (cotas en mm). $H$: empuje lateral de la rueda; $F_v$: levantamiento.}\end{center}
 
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Significado & Valor & Origen\\\midrule
-$a$ & Lado de la barra □2¼″ & 57{,}15\,mm & CAD\\
-$t^p$, $h^p$, $L^p$ & Espesor, alto y largo de la chapa & 12{,}7 / 36 / 200\,mm & Decisión interna D-TR19\\
+$a$ & Lado de la barra □2¼″ & 57{,}15\,mm & CAD (STEP 10.03)\\
+$t_f$ & Espesor del ala del HEB 120 & 11\,mm & CAD (STEP 10.03)\\
+$t^p$, $h^p$, $L^p$ & Espesor, alto y largo de la chapa & 12{,}7 / 36 / 300\,mm & Decisión interna D-TR19, D-TR24\\
+$n_b$, $s_b$ & Bulones por sujeción y separación & 2 / 40\,mm & Decisión interna D-TR24\\
 $d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M\\
-$y_b$ & Altura del eje del bulón sobre el ala & 18\,mm & Decisión interna D-TR19\\
+$y_b$ & Altura del eje de los bulones sobre el ala & 18\,mm & Decisión interna D-TR19\\
 $e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
-$w$ & Cateto del filete chapa--ala & 6\,mm & Decisión interna D-TR19\\
-$L_w$ & Largo de filete por chapa (2 tramos de 70) & 140\,mm & Decisión interna D-TR19\\
-$s_l$ & Paso de los topes laterales ⅝″ que guían la barra entre sujeciones & 500\,mm & CAD; Decisión interna D-TR19\\
-$s$ & Paso entre sujeciones & 2\,000\,mm & Decisión interna D-TR19\\
-$F_y^p$, $F_u^p$ & Fluencia y rotura de la chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
-$F_y^b$, $F_u^b$ & Fluencia y rotura de la barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
-$F_u^{bu}$, $R_{p0,2}$ & Rotura (mínimo) y límite elástico del bulón clase 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
+$w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 110) & 6 / 220\,mm & Decisión interna D-TR24\\
+$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & 2\,000 / 500\,mm & Decisión interna D-TR19; registro del riel del carro\\
+$F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
+$F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
+$F_u^{bu}$, $R_{p0,2}$ & Rotura (mínimo) y límite elástico del bulón 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
 $A_s$ & Sección resistente de la rosca M12 & 84,3\,mm$^2$ & Norma (ISO 5049-1 tabla 14)\\
-$F$, $M_a$ & Fuerza de apriete y par de apriete ($\sigma_F=0{,}7R_{p0,2}$) & 53,3\,kN / 126\,N\,m & Norma (ISO 5049-1 tabla 14)\\
-$\mu$, $n$ & Coeficiente de rozamiento (superficies simplemente preparadas) y planos de rozamiento & 0,3 / 2 & Norma (ISO 5049-1 tabla 12); CAD\\
-$\nu_T$ & Coeficiente de seguridad al deslizamiento (casos I / II / III) & 1,4 / 1,25 / 1,1 & Norma (ISO 5049-1 tabla 13)\\
-$l_g$ & Largo apretado: barra + 2 chapas & 82{,}55\,mm & CAD\\
-$\varphi$ & Coeficiente de rigidez del bulón para $l_g/d=6{,}88$ & 0{,}225 & Norma (ISO 5049-1 tabla 15, interpolado)\\
-$\nu_a$ & Coeficiente de la tracción adicional (casos I / II / III) & 1,5 / 1,33 / 1,2 & Norma (ISO 5049-1 §6.3.2)\\
+$F$, $M_a$ & Fuerza de apriete y par ($\sigma_F=0{,}7R_{p0,2}$) & 53,3\,kN / 126\,N\,m & Norma (ISO 5049-1 tabla 14)\\
+$\mu$, $n$ & Rozamiento y planos de rozamiento & 0,3 / 2 & Norma (ISO 5049-1 tabla 12); I-S7\\
+$\nu_T$ & Seguridad al deslizamiento (I / II / III) & 1,4 / 1,25 / 1,1 & Norma (ISO 5049-1 tabla 13)\\
+$l_g$ & Largo apretado: barra + 2 chapas & 82{,}55\,mm & Geometría\\
+$\varphi$ & Coeficiente de alargamiento para $l_g/d=6{,}88$ & 0{,}225 & Norma (ISO 5049-1 tabla 15, interpolado)\\
+$\nu_a$ & Coeficiente de la tracción adicional (I / II / III) & 1,5 / 1,33 / 1,2 & Norma (ISO 5049-1 §6.3.2)\\
+$p$, $m$ & Paso de la rosca y altura de la tuerca gruesa M12 & 1,75 / 12\,mm & Shigley Tablas 8-1 y A-31\\
 $F_{EXX}$ & Resistencia del electrodo E70 & 480\,MPa & Decisión interna D-94\\
-$A_b$ & Área nominal del bulón, $\pi d^2/4$ & 113{,}1\,mm$^2$ & AISC J3.7\\
+$A_b$ & Área nominal de un bulón, $\pi d^2/4$ & 113{,}1\,mm$^2$ & AISC J3.7\\
 $\phi$ & Factor de resistencia (bulones, soldadura, rotura) & 0,75 & AISC J3.7, J3.11, J2.4\\
 $\nu$ & Factor de amplificación del caso (I 1,5; II 1,33; III 1,2) & -- & Norma (ISO 5049-1 §5.3); Modelo estructural\\
+$\sigma_D$ & Tensión admisible a fatiga, K4, clase C, $\kappa=0$ & 45{,}3\,MPa & Norma (ISO 5049-1 tabla 21); I-S6\\
 $H$ & Empuje lateral de una rueda sobre la barra, $\times\nu$ & kN & Modelo estructural (RISA)\\
-$F_z$ & Fuerza longitudinal del riel, $|\sum V_X|$ de sus 2 ruedas, $\times\nu$ & kN & Modelo estructural (RISA)\\
-$F_v$ & Levantamiento de diseño & kN & Decisión interna D-42\\
-$V_b$ & Tirón vertical del bulón al volcar la barra & kN & Verificación del corte del bulón\\
-$T$ & Tracción del bulón & kN & Verificación de tracción del bulón\\
-$V$ & Corte del bulón (resultante) & kN & Verificación del corte del bulón\\\bottomrule
+$F_x$ & Fuerza longitudinal del riel, $|\sum V_X|$ de sus 2 ruedas, $\times\nu$ & kN & Modelo estructural (RISA); Supuesto S-033\\
+$F_v$ & Levantamiento de diseño & kN & Decisión interna D-42; I-S5\\
+$V_b$, $V$, $T$ & Tirón vertical, corte total y tracción total de los bulones & kN & Demanda\\\bottomrule
 \end{tabularx}\end{center}
 
 \section{Resumen}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l c c@{}}\toprule Verificación & Combinación que gobierna & DCR & Estado\\\midrule
-Corte del bulón M12 & Izquierda Roz, LC 97 & 0{,}64 & \cumple\\
-Tracción con corte del bulón & Izquierda Roz, LC 97 & 0{,}36 & \cumple\\
-\textbf{Rozamiento con apriete (ISO, control)} & Izquierda Roz, LC 97 & 0{,}72 & \cumple\\
-Tracción adicional del bulón (ISO, control) & Izquierda Roz, LC 97 & 0{,}57 & \cumple\\
-Aplastamiento y desgarro en la chapa & Izquierda Roz, LC 97 & 0{,}54 & \cumple\\
-Aplastamiento y desgarro en la barra & Izquierda Roz, LC 97 & 0{,}08 & \cumple\\
-Flexión de la chapa & Izquierda Roz, LC 97 & 0{,}24 & \cumple\\
-Corte de la chapa en la base & Izquierda Roz, LC 97 & 0{,}06 & \cumple\\
-Filete chapa--ala: metal de aporte & Izquierda Roz, LC 97 & 0{,}38 & \cumple\\
-Filete chapa--ala: metal base & Izquierda Roz, LC 97 & 0{,}36 & \cumple\\
-Flexión lateral de la barra & Izquierda Roz, LC 97 & 0{,}17 & \cumple\\
-\bottomrule\end{tabularx}\end{center}
-Todas las verificaciones cumplen. Gobierna la rozamiento con apriete (iso, control), con DCR 0{,}72.
-Geometría: el borde superior de la chapa queda 6{,}1\,mm por debajo de la pestaña de la rueda, y la arandela, 12{,}1\,mm.
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l l l c c@{}}\toprule Verificación & Combinación & Demanda & Capacidad & DCR & Estado\\\midrule
+\textbf{Rozamiento con apriete (ISO §6.3.2)} & Izquierda Roz, LC 97 & $18{,}39\,\mathrm{kN}$ & $21{,}94\,\mathrm{kN}$ & 0{,}84 & \cumple\\
+Tracción adicional de un bulón (ISO §6.3.2) & Izquierda Roz, LC 97 & $8{,}62\,\mathrm{kN}$ & $30{,}45\,\mathrm{kN}$ & 0{,}28 & \cumple\\
+Corte de los bulones (AISC) & Izquierda Roz, LC 97 & $24{,}46\,\mathrm{kN}$ & $76{,}34\,\mathrm{kN}$ & 0{,}32 & \cumple\\
+Tracción con corte de un bulón (AISC) & Izquierda Roz, LC 97 & $11{,}47\,\mathrm{kN}$ & $63{,}62\,\mathrm{kN}$ & 0{,}18 & \cumple\\
+Aplastamiento en la chapa & Izquierda Roz, LC 97 & $12{,}23\,\mathrm{kN}$ & $45{,}26\,\mathrm{kN}$ & 0{,}27 & \cumple\\
+Aplastamiento en la barra & Izquierda Roz, LC 97 & $12{,}23\,\mathrm{kN}$ & $322{,}50\,\mathrm{kN}$ & 0{,}04 & \cumple\\
+Flexión de la chapa & Izquierda Roz, LC 97 & $0{,}413\,\mathrm{kN\,m}$ & $2{,}320\,\mathrm{kN\,m}$ & 0{,}18 & \cumple\\
+Corte de la chapa en la base & Izquierda Roz, LC 97 & $22{,}94\,\mathrm{kN}$ & $537{,}21\,\mathrm{kN}$ & 0{,}04 & \cumple\\
+Filete chapa--ala: aporte & Izquierda Roz, LC 97 & $220\,\mathrm{N/mm}$ & $916\,\mathrm{N/mm}$ & 0{,}24 & \cumple\\
+Filete chapa--ala: metal base & Izquierda Roz, LC 97 & $220\,\mathrm{N/mm}$ & $972\,\mathrm{N/mm}$ & 0{,}23 & \cumple\\
+Flexión local del ala del HEB & Izquierda Roz, LC 97 & $1\,376\,\mathrm{N\,mm/mm}$ & $6\,398\,\mathrm{N\,mm/mm}$ & 0{,}22 & \cumple\\
+Fatiga del filete chapa--ala (ISO §7) & Izquierda, LC 8 & $28{,}4\,\mathrm{MPa}$ & $45{,}3\,\mathrm{MPa}$ & 0{,}63 & \cumple\\
+Flexión lateral de la barra & Izquierda Roz, LC 97 & $46\,\mathrm{MPa}$ & $279\,\mathrm{MPa}$ & 0{,}17 & \cumple\\
+Barrido de la rosca & -- & $L_{req}=7{,}2\,\mathrm{mm}$ & $m=12\,\mathrm{mm}$ & 0{,}60 & \cumple\\\bottomrule\end{tabularx}\end{center}
+Todas las verificaciones cumplen. Gobierna el rozamiento con apriete de la ISO, con DCR 0{,}84. Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
+
+\begin{center}\footnotesize\begin{tabular}{@{}lccccc@{}}\toprule Fila & Demanda $\times\nu$ & Demanda sin $\nu$ & Factor de la norma & Uso sin factor & FS global limpio\\\midrule
+Rozamiento ISO & $24{,}46\,\mathrm{kN}$ & $18{,}39\,\mathrm{kN}$ & $\nu_T=1{,}25$ & 1{,}05 & 0{,}95\\
+Corte AISC & $24{,}46\,\mathrm{kN}$ & $18{,}39\,\mathrm{kN}$ & $\phi=0{,}75$ & 0{,}24 & 5{,}53\\\bottomrule\end{tabular}\end{center}
+Geometría: el borde superior de la chapa queda 6{,}1\,mm por debajo de la pestaña de la rueda.
 
 \section{Demanda}
-Las fuerzas salen de los vínculos de rueda de RISA (M508 a M511), tal como las reporta el modelo, para cada combinación de los casos I, II y III y para cada riel.
+Las fuerzas salen de los vínculos de rueda de RISA (M508 a M511), tal como las reporta el modelo, para cada combinación de los casos I, II y III y para cada riel. Las combinaciones 69 a 93 son de vuelco (estabilidad) y no entran.
 \paso{Empuje lateral máximo}{Mayor fuerza transversal de una rueda sobre su riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=\max_i |V_{Z,i}|\\[2pt]
 H=\boxed{11{,}47\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}
-\paso{Fuerza longitudinal máxima}{Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z=\Big|\sum_{\text{riel}} V_{X,i}\Big|\\[2pt]
-F_z=\boxed{15{,}87\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}
+\paso{Fuerza longitudinal máxima}{Suma de las fuerzas en X de las 2 ruedas del mismo riel; la toma la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big|\\[2pt]
+F_x=\boxed{15{,}87\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: Izquierda, LC~63 ($\nu=1{,}20$), riel z = +750}
 \paso{Levantamiento de diseño}{Dos veces el peso de la barra en un paso, con el $\nu$ del caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_v=\nu_I\,F_{D42}\\[2pt]
 F_v=1{,}5\cdot 1{,}01\,\mathrm{kN}\\[2pt]
-F_v=\boxed{1{,}51\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-42; criterio C-5}
+F_v=\boxed{1{,}51\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-42; I-S5}
+\pasofig{Tirón vertical al volcar la barra}{$H$ actúa a la altura $y_c$; la barra gira sobre su arista apoyada y los bulones la sostienen.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b=H\,\frac{a-y_c}{a/2}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la barra; I-S3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);\end{tikzpicture}}
+\pasofig{Corte total y tracción total de los bulones}{La chapa A gira en su base; los bulones la retienen a $y_b$. Cada bulón toma la mitad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\sqrt{(V_b+F_v)^2+F_x^2}\\[2pt]
+T=H\,\frac{y_c}{y_b}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la barra y de la chapa A; I-S2, I-S3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-60,36)--(-41.3,36);\draw[fuerza fina,draw=red](44,18)--(64,18);\end{tikzpicture}}
 
 \section{Verificaciones}
 Cada verificación se hace combinación por combinación con las fuerzas de esa combinación; se muestra la que gobierna.
-\chequeo{Corte del bulón M12}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V=24{,}46\,\mathrm{kN}$}{$\phi R_n=38{,}17\,\mathrm{kN}$}{0{,}64}{\okbox}
-\paso{Pretensado del bulón}{El bulón trabaja a tracción en cada pasada de la rueda: AISC solo admite apriete sin pretensado si la fatiga y el aflojamiento no son condición de diseño. Se aprieta con llave dinamométrica, tuerca clase 10 y arandelas templadas, sin arandela elástica (ISO 5049-1 §6.3.1.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=0{,}7\,R_{p0,2}\,A_s=0{,}7\cdot 900\cdot 84{,}3\\[2pt]
-F=\boxed{53{,}30\,\mathrm{kN}}\quad M_a=126\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1.3 y tabla 14; AISC 360-22 J3.1(a)(2)}
-\paso{Resistencias nominales del bulón}{Parte roscada con la rosca en el plano de corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{nt}=0{,}75\,F_u^{bu}=750\,\mathrm{MPa}\\[2pt]
-F_{nv}=0{,}450\,F_u^{bu}=450\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Tabla J3.2; C-1}
-\pasofig{Tirón vertical al volcar la barra}{$H$ actúa en la cara superior de la barra; la barra gira sobre su arista apoyada y el bulón la sostiene.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b=H\,\frac{a-h^p}{a/2}\\[2pt]
-V_b=11{,}47\cdot\frac{57{,}15-36}{28{,}575}\\[2pt]
-V_b=\boxed{22{,}94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la barra; C-3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);\end{tikzpicture}}
-\paso{Corte resultante en un plano}{Todo en un solo plano de corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\sqrt{(V_b+F_v)^2+F_z^2}\\[2pt]
-V=\sqrt{(22{,}94+1{,}51)^2+0{,}44^2}\\[2pt]
-V=\boxed{24{,}46\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{C-2}
-\paso{Resistencia al corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,F_{nv}A_b\\[2pt]
-\phi R_n=0{,}75\cdot450\cdot113{,}1\\[2pt]
-\phi R_n=\boxed{38{,}17\,\mathrm{kN}}\\[2pt]
-DCR=0{,}64\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-1}
-\chequeo{Tracción con corte del bulón}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$T=22{,}94\,\mathrm{kN}$}{$\phi R_n=63{,}62\,\mathrm{kN}$}{0{,}36}{\okbox}
-\pasofig{Tracción del bulón}{La chapa empujada gira en su base; el bulón la retiene a $y_b$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=H\,\frac{h^p}{y_b}\\[2pt]
-T=11{,}47\cdot\frac{36}{18}\\[2pt]
-T=\boxed{22{,}94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio de la chapa; C-3}{\begin{tikzpicture}[x=0.32mm,y=0.32mm]\draw[perfil corte](-45,-6) rectangle (45,0);\draw[chapa corte inv](-28.6,0) rectangle (28.6,57);\draw[chapa corte](-41.3,0) rectangle (-28.6,36);\draw[chapa corte](28.6,0) rectangle (41.3,36);\draw[bulon](-44,16) rectangle (44,20);\draw[fuerza fina](-60,36)--(-41.3,36);\draw[fuerza fina,draw=red](44,18)--(64,18);\end{tikzpicture}}
-\paso{Tensión de tracción modificada por el corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}\,\frac{V}{A_b}\le F_{nt}\\[2pt]
-F'_{nt}=1{,}3\cdot750-\frac{750}{0{,}75\cdot450}\cdot\frac{10\,014}{113{,}1}\\[2pt]
-F'_{nt}=\boxed{750\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-3a}
-\paso{Resistencia a tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,F'_{nt}A_b\\[2pt]
-\phi R_n=0{,}75\cdot750\cdot113{,}1\\[2pt]
-\phi R_n=\boxed{63{,}62\,\mathrm{kN}}\\[2pt]
-DCR=0{,}36\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-2}
-\paso{Barrido de la rosca}{Con la tuerca del mismo grado que el bulón, la rosca no se barre antes de que rompa el bulón; la tracción ya está verificada arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{tuerca clase 10 con bulón 10.9}\end{aligned}$\par\vspace{2pt}}{Shigley §8 (grado de la tuerca igual al del perno)}
-\chequeo{Rozamiento con apriete (ISO, control)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750, caso II}{$V/\nu=18{,}39\,\mathrm{kN}$}{$T_a=25{,}58\,\mathrm{kN}$}{0{,}72}{\okbox}
-\paso{Fuerza a transmitir sin $
-u$}{La ISO compara cargas sin $
-u$ contra $T_a$, que ya contiene $
-u_T$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{V}{\nu}=\frac{\sqrt{(V_b+F_v)^2+F_z^2}}{\nu}\\[2pt]
-\frac{V}{\nu}=\boxed{18{,}39\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-65}
-\paso{Fuerza transmisible por rozamiento}{La tracción del bulón descuenta apriete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a=\frac{(F-N_0)\,\mu\,n}{\nu_T}\\[2pt]
-N_0=\frac{T}{\nu}=0{,}00\,\mathrm{kN}\\[2pt]
-T_a=\frac{(53{,}3-0{,}00)\cdot 0{,}3\cdot 2}{1{,}25}\\[2pt]
-T_a=\boxed{25{,}58\,\mathrm{kN}}\\[2pt]
-DCR=0{,}72\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1 y §6.3.2, tablas 12 a 14}
-\chequeo{Tracción adicional del bulón (ISO, control)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750, caso II}{$N_0=17{,}25\,\mathrm{kN}$}{$N_a=30{,}45\,\mathrm{kN}$}{0{,}57}{\okbox}
-\paso{Tracción adicional admisible}{Limita la parte de la carga exterior que llega al bulón pretensado. La fórmula reproduce la tabla 16 (M16, $l_g$ 100: 46,5\,kN).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_a=\frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi}\\[2pt]
+\chequeo{Rozamiento con apriete (ISO §6.3.2)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750, caso II}{$V/\nu=18{,}39\,\mathrm{kN}$}{$T_a=21{,}94\,\mathrm{kN}$}{0{,}84}{\okbox}
+\paso{Pretensado de cada bulón}{Tuerca clase 10 y arandelas templadas, sin arandela elástica (ISO 5049-1 §6.3.1.2). AISC 360-22 J3.2 también pide pretensado: el bulón tracciona en cada pasada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=0{,}7\,R_{p0,2}\,A_s=0{,}7\cdot 900\cdot 84{,}3\\[2pt]
+F=\boxed{53{,}30\,\mathrm{kN}}\quad M_a=126\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1.3 y tabla 14}
+\paso{Corte a transmitir sin $\nu$}{La ISO compara cargas sin $\nu$ contra $T_a$, que ya contiene $\nu_T$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{V}{\nu}=\frac{24{,}46\,\mathrm{kN}}{1{,}33}=\boxed{18{,}39\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-65}
+\paso{Fuerza transmisible por rozamiento}{Se descuenta la tracción adicional admisible $N_a$ (siguiente verificación), como lo escribe la norma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a=n_b\,\frac{(F-N_a)\,\mu\,n}{\nu_T}\\[2pt]
+T_a=2\cdot\frac{(53{,}3-30{,}45)\cdot 0{,}3\cdot 2}{1{,}25}\\[2pt]
+T_a=\boxed{21{,}94\,\mathrm{kN}}\\[2pt]
+DCR=0{,}84\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, tablas 12 a 15; Decisión interna D-TR24}
+\chequeo{Tracción adicional de un bulón (ISO §6.3.2)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750, caso II}{$N_0=8{,}62\,\mathrm{kN}$}{$N_a=30{,}45\,\mathrm{kN}$}{0{,}28}{\okbox}
+\paso{Tracción de un bulón sin $\nu$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_0=\frac{T}{n_b\,\nu}=\boxed{8{,}62\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{I-S3}
+\paso{Tracción adicional admisible}{La fórmula reproduce la tabla 16 (M16, $l_g$ 100: 46,5\,kN).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_a=\frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi}\\[2pt]
 N_a=\frac{0{,}12\cdot 900\cdot 84{,}3}{1{,}33\cdot0{,}225}\\[2pt]
 N_a=\boxed{30{,}45\,\mathrm{kN}}\\[2pt]
-DCR=\frac{N_0}{N_a}=0{,}57\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2 y tabla 15}
-\chequeo{Aplastamiento y desgarro en la chapa}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V=24{,}46\,\mathrm{kN}$}{$\phi R_n=45{,}26\,\mathrm{kN}$}{0{,}54}{\okbox}
-\paso{Distancia libre al borde}{Borde superior de la chapa y borde inferior de la barra, los dos a 18\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c=e_{min}-\frac{d_h}{2}\\[2pt]
-l_c=18-\frac{14}{2}\\[2pt]
-l_c=\boxed{11{,}0\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
-\paso{Resistencia de la chapa}{Se toma la distancia de 11\,mm aunque la resultante no apunte al borde (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\min(1{,}2\,l_c\,t^p F_u^p;\;2{,}4\,d\,t^p F_u^p)\\[2pt]
-R_n=\min(1{,}2\cdot11{,}0\cdot12{,}7\cdot 360;\;2{,}4\cdot 12\cdot12{,}7\cdot 360)\\[2pt]
+DCR=\frac{N_0}{N_a}=0{,}28\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2 y tabla 15}
+\chequeo{Corte de los bulones (AISC)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V=24{,}46\,\mathrm{kN}$}{$\phi R_n=76{,}34\,\mathrm{kN}$}{0{,}32}{\okbox}
+\paso{Resistencia al corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{nv}=0{,}450\,F_u^{bu}=450\,\mathrm{MPa}\\[2pt]
+\phi R_n=n_b\,\phi\,F_{nv}A_b=2\cdot 0{,}75\cdot450\cdot113{,}1\\[2pt]
+\phi R_n=\boxed{76{,}34\,\mathrm{kN}}\\[2pt]
+DCR=0{,}32\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-1, Tabla J3.2; I-S1}
+\chequeo{Tracción con corte de un bulón (AISC)}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$T/n_b=11{,}47\,\mathrm{kN}$}{$\phi R_n=63{,}62\,\mathrm{kN}$}{0{,}18}{\okbox}
+\paso{Tensión de tracción modificada por el corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}\,\frac{V}{n_b A_b}\le F_{nt}\\[2pt]
+F'_{nt}=1{,}3\cdot750-\frac{750}{0{,}75\cdot450}\cdot\frac{10\,014}{2\cdot113{,}1}\\[2pt]
+F'_{nt}=\boxed{750\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-3a}
+\paso{Resistencia a tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,F'_{nt}A_b=0{,}75\cdot750\cdot113{,}1=\boxed{63{,}62\,\mathrm{kN}}\\[2pt]
+DCR=0{,}18\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec. J3-2}
+\chequeo{Barrido de la rosca}{bulón 10.9 a rotura}{$L_{req}=7{,}2\,\mathrm{mm}$}{$m=12\,\mathrm{mm}$}{0{,}60}{\okbox}
+\paso{Áreas de corte de la rosca por mm de largo}{$d_3$ reproduce $A_r=76{,}3$\,mm$^2$ de Shigley Tabla 8-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}d_2=d-0{,}6495\,p=10{,}863\quad d_3=d-1{,}2269\,p=9{,}853\\[2pt]
+A_{SG}=\frac{\pi d_3\,(p/2+(d_2-d_3)\tan 30^\circ)}{p}=25{,}80\,\mathrm{mm^2/mm}\\[2pt]
+A_{SN}=\frac{\pi d\,(p/2+(d-d_2)\tan 30^\circ)}{p}=32{,}99\,\mathrm{mm^2/mm}\end{aligned}$\par\vspace{2pt}}{Criterio del proyecto (memoria de topes de fin de vía Rev. 2); VDI 2230, fuente secundaria (S-T06)}
+\paso{Largo de rosca necesario para que rompa antes el bulón}{El bulón rompe por tracción antes de que se barra su rosca dentro de la tuerca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{rot}=A_s\,F_u^{bu}=84{,}30\,\mathrm{kN}\\[2pt]
+L_{req}=\frac{F_{rot}}{0{,}6\,F_u^{bu}A_{SG}}+p=\boxed{7{,}2\,\mathrm{mm}}\\[2pt]
+DCR=\frac{L_{req}}{m}=0{,}60\end{aligned}$\par\vspace{2pt}}{Criterio del proyecto; Shigley Tabla A-31 ($m$)}
+\paso{Resistencia mínima de la tuerca}{Con el bulón más resistente de la clase (1200\,MPa), la rosca de la tuerca no se barre si su material supera este valor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_u^{t}\ge\frac{A_s\,R_{m,max}}{0{,}6\,A_{SN}\,(m-p)}=\frac{84{,}3\cdot 1200}{0{,}6\cdot32{,}99\cdot10{,}25}=\boxed{499\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Criterio del proyecto; Supuesto S-SB03}
+\chequeo{Aplastamiento y desgarro en la chapa}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V/n_b=12{,}23\,\mathrm{kN}$}{$\phi R_n=45{,}26\,\mathrm{kN}$}{0{,}27}{\okbox}
+\paso{Distancia libre al borde}{Borde superior de la chapa y borde inferior de la barra, los dos a 18\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c=e_{min}-\frac{d_h}{2}=18-\frac{14}{2}=\boxed{11{,}0\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
+\paso{Resistencia de la chapa en un agujero}{Se toma la distancia de 11\,mm aunque la resultante no apunte al borde (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\min(1{,}2\,l_c\,t^p F_u^p;\;2{,}4\,d\,t^p F_u^p)\\[2pt]
 \phi R_n=0{,}75\,R_n=\boxed{45{,}26\,\mathrm{kN}}\\[2pt]
-DCR=0{,}54\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11, ec. J3-6a y J3-6c}
-\chequeo{Aplastamiento y desgarro en la barra}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V=24{,}46\,\mathrm{kN}$}{$\phi R_n=322{,}50\,\mathrm{kN}$}{0{,}08}{\okbox}
-\paso{Resistencia de la barra}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\min(1{,}2\,l_c\,a\,F_u^b;\;2{,}4\,d\,a\,F_u^b)\\[2pt]
-R_n=\min(1{,}2\cdot11{,}0\cdot57{,}15\cdot 570;\;2{,}4\cdot 12\cdot57{,}15\cdot 570)\\[2pt]
-\phi R_n=\boxed{322{,}50\,\mathrm{kN}}\\[2pt]
-DCR=0{,}08\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11; Supuesto S-040}
-\chequeo{Flexión de la chapa}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$M=0{,}413\,\mathrm{kN\,m}$}{$\phi M_n=1{,}586\,\mathrm{kN\,m}$}{0{,}24}{\okbox}
-\paso{Momento en la línea del bulón}{Contacto en el borde superior; la sección del agujero es la más débil.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=H\,(h^p-y_b)\\[2pt]
-M=11{,}47\cdot(36-18)\\[2pt]
-M=\boxed{0{,}413\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{C-3}
-\paso{Resistencia a flexión, sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_n=0{,}90\,F_y^p\,\frac{(L^p-d_h)\,(t^p)^2}{4}\\[2pt]
-\phi M_n=0{,}90\cdot 235\cdot\frac{(200-14)\cdot 12{,}7^2}{4}\\[2pt]
-\phi M_n=\boxed{1{,}586\,\mathrm{kN\,m}}\\[2pt]
-DCR=0{,}24\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, ec. F11-1 ($Z=1{,}5\,S$ en rectángulo)}
-\chequeo{Corte de la chapa en la base}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$H=11{,}47\,\mathrm{kN}$}{$\phi R_n=358{,}14\,\mathrm{kN}$}{0{,}06}{\okbox}
-\paso{Fluencia por corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1{,}00\cdot 0{,}60\,F_y^p\,L^p t^p\\[2pt]
-\phi R_n=0{,}60\cdot 235\cdot 200\cdot 12{,}7\\[2pt]
-\phi R_n=\boxed{358{,}14\,\mathrm{kN}}\\[2pt]
-DCR=0{,}06\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec. J4-3}
-\chequeo{Filete chapa--ala}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$f_w=345\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}38}{\okbox}
-\paso{Cateto y tramos}{Filete exterior en 2 tramos de 70, a cada lado del bulón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}w=6\ge 5\,\mathrm{mm}\ \ (\text{espesor menor }11\,\mathrm{mm})\\[2pt]
-L_{tramo}=70\ge\max(4w;\,38)=38\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Tabla J2.4 y J2.2b(e)}
-\paso{Fuerza por unidad de largo}{Toda la fuerza en el filete de una chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_w=\frac{\sqrt{H^2+(V_b+F_v)^2+F_z^2}}{L_w}\\[2pt]
-f_w=\frac{\sqrt{11{,}47^2+10{,}00^2+0{,}44^2}\cdot 10^3}{140}\\[2pt]
-f_w=\boxed{345\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{C-2}
-\paso{Resistencia del metal de aporte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=\phi\,0{,}60F_{EXX}\cdot 0{,}707\,w\\[2pt]
-\phi r_n=0{,}75\cdot 0{,}60\cdot 480\cdot 0{,}707\cdot 6\\[2pt]
-\phi r_n=\boxed{916\,\mathrm{N/mm}}\\[2pt]
-DCR=0{,}38\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec. J2-4 ($k_{ds}=1{,}0$), Tabla J2.5}
-\paso{Resistencia del metal base}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=0{,}75\cdot 0{,}60\,F_u^p\,w\\[2pt]
-\phi r_n=0{,}75\cdot 0{,}60\cdot 360\cdot 6\\[2pt]
-\phi r_n=\boxed{972\,\mathrm{N/mm}}\\[2pt]
-DCR=0{,}36\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec. J4-4; Tabla J2.5}
+DCR=0{,}27\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11, ec. J3-6a y J3-6c}
+\chequeo{Aplastamiento y desgarro en la barra}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$V/n_b=12{,}23\,\mathrm{kN}$}{$\phi R_n=322{,}50\,\mathrm{kN}$}{0{,}04}{\okbox}
+\paso{Resistencia de la barra en un agujero}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0{,}75\min(1{,}2\,l_c\,a\,F_u^b;\;2{,}4\,d\,a\,F_u^b)=\boxed{322{,}50\,\mathrm{kN}}\\[2pt]
+DCR=0{,}04\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11; Supuesto S-040}
+\chequeo{Flexión de la chapa}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$M=0{,}413\,\mathrm{kN\,m}$}{$\phi M_n=2{,}320\,\mathrm{kN\,m}$}{0{,}18}{\okbox}
+\paso{Momento máximo}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_A=H\max\Big(y_c-y_b;\ \frac{y_c\,(y_b-y_c)}{y_b}\Big),\quad M_B=T\,y_b\\[2pt]
+M=\max(M_A;M_B)=\boxed{0{,}413\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{I-S3}
+\paso{Resistencia a flexión, sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_n=0{,}90\,F_y^p\,\frac{(L^p-n_b d_h)\,(t^p)^2}{4}\\[2pt]
+\phi M_n=\boxed{2{,}320\,\mathrm{kN\,m}}\\[2pt]
+DCR=0{,}18\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, ec. F11-1}
+\chequeo{Corte de la chapa en la base}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$22{,}94\,\mathrm{kN}$}{$\phi R_n=537{,}21\,\mathrm{kN}$}{0{,}04}{\okbox}
+\paso{Fluencia por corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1{,}00\cdot 0{,}60\,F_y^p\,L^p t^p=\boxed{537{,}21\,\mathrm{kN}}\\[2pt]
+DCR=0{,}04\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec. J4-3}
+\chequeo{Filete chapa--ala}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750, chapa B}{$f_w=220\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}24}{\okbox}
+\paso{Cateto y tramos}{Filete exterior en 2 tramos de 110, a cada lado del par de bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}w=6\ge 5\,\mathrm{mm}\ \ (\text{espesor menor }11\,\mathrm{mm})\\[2pt]
+L_{tramo}=110\ge\max(4w;\,38)=38\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Tabla J2.4 y J2.2b(e)}
+\paso{Fuerza por unidad de largo}{Toda la fuerza en el filete de una chapa; en la chapa B el par $T\,y_b$ se toma como una fuerza $T\,y_b/t^p$ en el filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{w,A}=\frac{\sqrt{H^2+(V_b+F_v)^2+F_x^2}}{L_w},\quad f_{w,B}=\frac{\sqrt{(T\,y_b/t^p+V_b+F_v)^2+T^2+F_x^2}}{L_w}\\[2pt]
+f_w=\max(f_{w,A};f_{w,B})=\boxed{220\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{I-S2, I-S3}
+\paso{Resistencia del metal de aporte y del metal base}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=0{,}75\cdot 0{,}60\cdot 480\cdot 0{,}707\cdot 6=\boxed{916\,\mathrm{N/mm}}\\[2pt]
+\phi r_{n,base}=0{,}75\cdot 0{,}60\cdot 360\cdot 6=972\,\mathrm{N/mm}\\[2pt]
+DCR=0{,}24\quad DCR_{base}=0{,}23\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec. J2-4; J4.2, ec. J4-4; Tabla J2.5}
+\chequeo{Flexión local del ala del HEB}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$m=1\,376\,\mathrm{N\,mm/mm}$}{$\phi m_n=6\,398\,\mathrm{N\,mm/mm}$}{0{,}22}{\okbox}
+\paso{Momento por unidad de largo en el ala}{El par de la base de la chapa B pasa al ala en el largo de la chapa, sin reparto más allá de sus extremos (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}m=\frac{M_B}{L^p}=\frac{T\,y_b}{L^p}=\boxed{1\,376\,\mathrm{N\,mm/mm}}\end{aligned}$\par\vspace{2pt}}{I-S3}
+\paso{Resistencia del ala por unidad de largo}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi m_n=0{,}90\,F_y^p\,\frac{t_f^2}{4}=0{,}90\cdot 235\cdot\frac{11^2}{4}=\boxed{6\,398\,\mathrm{N\,mm/mm}}\\[2pt]
+DCR=0{,}22\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, ec. F11-1 (franja de ala de ancho unitario)}
+\chequeo{Fatiga del filete chapa--ala (ISO §7)}{Izquierda, LC~8 ($\nu=1{,}50$), riel z = −750}{$\sigma=28{,}4\,\mathrm{MPa}$}{$\sigma_D=45{,}3\,\mathrm{MPa}$}{0{,}63}{\okbox}
+\paso{Tensión en la garganta con las cargas del caso I sin $\nu$}{Se toma toda la fuerza como variable en cada pasada ($\kappa=0$) y la resultante sobre la garganta (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{f_w/\nu}{0{,}707\,w}=\frac{181/1{,}5}{0{,}707\cdot 6}=\boxed{28{,}4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7; I-S6}
+\paso{Tensión admisible}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_D(K4,\ \text{clase C},\ \kappa=0)=\boxed{45{,}3\,\mathrm{MPa}}\\[2pt]
+DCR=0{,}63\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 tabla 21 (curva leída en la memoria de fatiga de barras); I-S6}
 \chequeo{Flexión lateral de la barra}{Izquierda Roz, LC~97 ($\nu=1{,}33$), riel z = −750}{$\sigma=46\,\mathrm{MPa}$}{$\phi F_y=279\,\mathrm{MPa}$}{0{,}17}{\okbox}
 \paso{Momentos acotados}{$M_c$: rueda en el centro del tramo, apoyos simples. $M_a$: rueda a $s_l/3$, extremos empotrados (mayor momento de apoyo, en el agujero).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c=\frac{H\,s_l}{4}=1{,}43\,\mathrm{kN\,m}\\[2pt]
-M_a=\frac{4\,H\,s_l}{27}=0{,}85\,\mathrm{kN\,m}\end{aligned}$\par\vspace{2pt}}{C-4}
-\paso{Tensión máxima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-d_h)\,a^2/6}\Big)\\[2pt]
-\sigma=\max\Big(\frac{1\,433\,750}{31\,110};\ \frac{849\,630}{23\,489}\Big)\\[2pt]
-\sigma=\boxed{46\,\mathrm{MPa}}\\[2pt]
+M_a=\frac{4\,H\,s_l}{27}=0{,}85\,\mathrm{kN\,m}\end{aligned}$\par\vspace{2pt}}{I-S4}
+\paso{Tensión máxima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-d_h)\,a^2/6}\Big)=\boxed{46\,\mathrm{MPa}}\\[2pt]
 DCR=\frac{\sigma}{0{,}90\,F_y^b}=0{,}17\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (límite elástico, lado seguro); Shigley Tabla A-20}
 
-\section{Fatiga del ala del HEB}\label{sec:fat}
-Cada chapa es un elemento soldado con filete sobre el ala del HEB. Corresponde al detalle 344 de la ISO 5049-1, tabla 18: elemento continuo con una chapa soldada, $e_1\le 1{,}5\,e_2$, grupo de entalla K3.
+\section{Fatiga}\label{sec:fat}
+\textbf{Ala del HEB en los extremos de las chapas.} Cada chapa es un elemento soldado con filete sobre el ala: detalle 344 de la ISO 5049-1, tabla 18, grupo K3, con $e_1\le 1{,}5\,e_2$.
 
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Condición del detalle 344 & Valor & Estado\\\midrule
 Espesor de la chapa $e_1$ & 12,7\,mm & --\\
 Espesor del ala $e_2$ (HEB 120) & 11\,mm & --\\
 $e_1\le 1{,}5\,e_2$ & $12{,}7\le 16{,}5$\,mm & \cumple\\\bottomrule\end{tabular}\end{center}
 
-Es el mismo detalle y el mismo grupo K3 que los topes laterales ⅝″ soldados al ala. La fatiga de esa sección del ala se verifica en la memoria de fatiga de las barras del puente, con los esfuerzos de RISA en el ala; esta memoria fija el detalle.
+Es el mismo detalle y el mismo grupo K3 que los topes laterales ⅝″ soldados al ala. La tensión del ala en esa sección es la de la barra del puente: se verifica en la memoria de fatiga de las barras del puente, con los esfuerzos de RISA en el ala (interfaz con esa memoria).
+
+\textbf{Filete chapa--ala.} Transmite la carga de la rueda en cada pasada; se verifica en la sección de verificaciones con el caso K4 (I-S6).
 
 \section{Detalle constructivo y lista de piezas}\label{sec:plano}
-\begin{center}\begin{tikzpicture}[x=0.45mm,y=0.45mm]
-\fill[fijo] (-130,-11) rectangle (130,-14);
-\draw[perfil corte] (-130,-11) rectangle (130,0);
-\draw[chapa vista] (-130,0) rectangle (130,57.15);
-\draw[chapa corte] (-100,0) rectangle (100,36);
-\draw[hex] (-7,11) rectangle (7,25); \draw[eje] (0,-16) -- (0,66); \draw[eje] (-110,18) -- (110,18);
-\draw[soldadura] (-100,0) -- (-30,0); \draw[soldadura] (30,0) -- (100,0);
-\sgcota{-100,36}{100,36}{1.6}{200}
-\sgcota{-100,0}{-30,0}{-1.4}{70}\sgcota{-30,0}{30,0}{-1.4}{60}\sgcota{30,0}{100,0}{-1.4}{70}
-\sgcota{100,36}{100,0}{1.0}{36}\sgcota{-130,57.15}{-130,0}{0.8}{57,15}\sgcota{7,18}{7,0}{0.5}{18}
-\draw[ext] (-65,0) -- (-88,-44) -- (-40,-44); \fill (-62,-44) -- (-56,-38) -- (-50,-44) -- cycle;
-\node[rotulo, above right] at (-48,-44) {z6 \ 2$\times$70 (60)};
-\draw[ext] (-80,30) -- (-110,80) node[rotulo pieza, right] {1 chapa ½″ × 36 × 200};
-\draw[ext] (60,50) -- (40,80) node[rotulo pieza, right] {5 barra □2¼″ SAE 1045};
-\draw[ext] (5,22) -- (-20,66) node[rotulo pieza, left] {2-3-4 M12 × 110 10.9};
-\draw[ext] (110,-6) -- (120,-34) node[rotulo pieza, left] {ala HEB 120};
-\end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de una sujeción, desde el lado exterior (cotas en mm). Filete ISO 2553: cateto $z$ 6, 2 tramos de 70 con 60 libres frente al bulón; igual del otro lado de la barra.}\end{center}
+Geometría de diseño, sin CAD (esquemática). Barra y HEB medidos del STEP 10.03.
+\begin{center}\begin{tikzpicture}[x=0.4mm,y=0.4mm]
+\fill[fijo] (-190,-11) rectangle (190,-14);
+\draw[perfil corte] (-190,-11) rectangle (190,0);
+\draw[chapa vista] (-190,0) rectangle (190,57.15);
+\draw[chapa corte] (-150,0) rectangle (150,36);
+\draw[hex] (-27,11) rectangle (-13,25); \draw[hex] (13,11) rectangle (27,25);
+\draw[eje] (-20,-16) -- (-20,66); \draw[eje] (20,-16) -- (20,66); \draw[eje] (-165,18) -- (165,18);
+\draw[soldadura] (-150,0) -- (-40,0); \draw[soldadura] (40,0) -- (150,0);
+\sgcota{-150,0}{150,0}{-2.6}{300}
+\sgcota{-150,0}{-40,0}{-1.4}{110}\sgcota{-40,0}{40,0}{-1.4}{80}\sgcota{40,0}{150,0}{-1.4}{110}
+\sgcota{-20,57.15}{20,57.15}{0.6}{40}
+\sgcota{150,36}{150,0}{1.0}{36}\sgcota{-180,57.15}{-180,0}{0.8}{57,15}\sgcota{27,18}{27,0}{0.5}{18}
+\draw[ext] (-95,0) -- (-125,-86) -- (-60,-86); \fill (-112,-86) -- (-106,-80) -- (-100,-86) -- cycle;
+\node[rotulo, above right] at (-98,-86) {z6 \ 2$\times$110 (80)};
+\draw[ext] (-120,30) -- (-150,80) node[rotulo pieza, right] {1 chapa ½″ × 36 × 300};
+\draw[ext] (110,50) -- (90,80) node[rotulo pieza, right] {5 barra □2¼″ SAE 1045};
+\draw[ext] (-20,22) -- (-45,66) node[rotulo pieza, left] {2-3-4 2 × M12 × 110 10.9};
+\draw[ext] (180,-6) -- (180,-24) node[rotulo pieza, left] {ala HEB 120};
+\end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de una sujeción, desde el lado exterior (cotas en mm). Filete ISO 2553: cateto $z$ 6, 2 tramos de 110 con 80 libres frente a los bulones; igual del otro lado de la barra.}\end{center}
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}c X c l@{}}\toprule Ítem & Pieza & Cant. & Material\\\midrule
-1 & Chapa ½″ × 36 × 200, agujero Ø14 centrado a 18 del ala & 2 & F-24 (IRAM-IAS U 500-42)\\
-2 & Bulón hexagonal M12 × 110, rosca parcial & 1 & Clase 10.9\\
-3 & Tuerca hexagonal M12 & 1 & Clase 10\\
-4 & Arandela plana templada M12 & 2 & Templada (ISO 5049-1 §6.3.1.2)\\
-5 & Agujero Ø14 pasante en la barra □2¼″, a 18 de su cara inferior & 1 & SAE 1045 (Supuesto S-SB01)\\
-6 & Filete z6, 2 × 70 por chapa, lado exterior & 2 & E70\\\bottomrule
+1 & Chapa ½″ × 36 × 300, 2 agujeros Ø14 a 18 del ala, separados 40, centrados & 2 & F-24 (IRAM-IAS U 500-42)\\
+2 & Bulón hexagonal M12 × 110, rosca parcial & 2 & Clase 10.9\\
+3 & Tuerca hexagonal gruesa M12 ($m$ = 12) & 2 & Clase 10 (S-SB03)\\
+4 & Arandela plana templada M12 & 4 & Templada (ISO 5049-1 §6.3.1.2)\\
+5 & 2 agujeros Ø14 pasantes en la barra □2¼″, a 18 de su cara inferior, separados 40 & 2 & SAE 1045 (S-SB01)\\
+6 & Filete z6, 2 × 110 por chapa, lado exterior & 2 & E70\\\bottomrule
 \end{tabularx}\end{center}
-Cantidades por sujeción. Por carro: 24 sujeciones, 48 chapas (34{,}5\,kg), 24 bulones, 24 tuercas y 48 arandelas.
-Apriete: 126\,N\,m con llave dinamométrica; bulón y tuerca nuevos en cada montaje (Decisión interna sobre antiaflojamiento).
-Largo del bulón: $l_g$ (82{,}55) + 2 arandelas (2,5) + tuerca (12) + 2 hilos libres (1,75) = 103{,}0\,mm; se adopta 110\,mm.
+Cantidades por sujeción. Por carro: 24 sujeciones, 48 chapas (51{,}7\,kg), 48 bulones, 48 tuercas, 96 arandelas y 48 agujeros en la barra.
+\begin{itemize}\small
+\item Apriete: 126\,N\,m con llave dinamométrica (ISO 5049-1 tabla 14); bulón y tuerca nuevos en cada montaje; sin arandela elástica.
+\item Largo del bulón: $l_g$ (82{,}55) + 2 arandelas (2,5) + tuerca (12) + 2 hilos libres (1,75) = 103{,}0\,mm; se adopta 110\,mm.
+\item Cada tope-grapa reemplaza un par de topes ⅝″; ocupa de $-150$ a $+150$\,mm del eje del par reemplazado y los pares vecinos empiezan a 400\,mm.
+\item Agujeros de la barra: a no menos de 18\,mm de su extremo (AISC Tabla J3.4M).
+\end{itemize}
+
+
+\section{Alternativas evaluadas}\label{sec:alt}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Alternativa & Motivo & Estado\\\midrule
+1 M12 10.9 pretensado & ISO 5049-1 §6.3.2 con $N_a$ admisible: $T_a=10{,}97\,\mathrm{kN}$ contra $V/\nu=18{,}39\,\mathrm{kN}$, DCR 1{,}68. & \nocumple\\
+1 M12 8.8 sin pretensar & El bulón tracciona en cada pasada: ISO 5049-1 §6.2.2 no admite bulones sin ajuste en uniones con fatiga, y AISC 360-22 J3.2 pide pretensado. & \nocumple\\
+Topes ⅝″ + grapa M12 8.8 entre topes & Mismo motivo (ISO §6.2.2); además la grapa flanquea la barra y recibe el empuje igual que la tope-grapa. & \nocumple\\
+Bulón ajustado (ISO §6.2.1) & Agujero taladrado y escariado H11/k6 en la barra y las chapas: el taller no hace mecanizado fino (restricción del subproyecto). & No adoptada\\\bottomrule
+\end{tabularx}\end{center}
 
 \section{Supuestos}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule ID & Dato & Valor & Estado\\\midrule
-S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & 24 por carro & a verificar\\
-S-040 & $F_u$ de la barra SAE 1045, sin certificado & 570\,MPa & a verificar\\
-S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\\bottomrule
+S-SB01 & Agujeros Ø14 en la barra SAE 1045, los hace un Tercero & 48 por carro & a verificar\\
+S-SB03 & $F_u$ del material de la tuerca clase 10 (certificado del lote) & $\ge 499$\,MPa & a verificar\\
+S-040 & $F_u$ y $F_y$ de la barra SAE 1045, sin certificado & 570 / 310\,MPa & a verificar\\
+S-031 & Altura de la pestaña de la rueda & 15\,mm & a verificar\\
+S-033 & Columnas del reporte de RISA (vínculos de rueda) & según README & a verificar\\
+S-T06 & Áreas de corte de la rosca & VDI 2230 & a verificar\\\bottomrule
 \end{tabularx}\end{center}
 \end{document}
