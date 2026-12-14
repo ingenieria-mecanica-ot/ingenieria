@@ -33,3 +33,14 @@ Registro interno, no entregable (regla de Fede, 14 dic 2026). La memoria Rev. 6 
 
 6. **La memoria se arma desde el estándar del formato C** (`herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`), no desde una memoria previa en prosa: el cuerpo viejo arrastró párrafos con fórmulas y nombres de personas.
 7. **Escribir cada paso con su fórmula explícita destapa errores**: el S10P subestimado salió al tener que escribir la demanda AISC en un paso propio.
+
+## Rev. 6, costo (14 dic, D-99)
+
+| Qué cambió | Por qué |
+|---|---|
+| Deslizante: asiento ½″ → ¼″, chapa vertical ½″ → ⅜″, M20×75 → M20×70; medidas a los DXF (asiento 150, suplemento 63,5, grapa 80) | Cotización 5319: el asiento y la chapa eran el 58 % del costo y trabajaban a 0,15–0,31 |
+| `calc.py`: la L asiento + chapa admite espesores distintos (t_a, t); F10 usa el módulo del asiento; e_v = 24,5 + t/2 + 0,5 | Antes un solo espesor para las dos piezas |
+| `calc.py` saltea la corrida con rozamiento que quedó copiada en `datos-risa/V19_V2` | La integración de main la sumó y rompía el V2 |
+| `build.py` usa la plantilla Rev. 1 fijada en `rev-6/plantilla-r1/` | La plantilla del repo pasó a Rev. 2 con otra estructura |
+
+8. **Revisar el costo con la cotización antes de cerrar**: con la grapa, la chapa vertical del deslizante dejó de ser la pieza crítica y la ½″ de D-75 quedó sin motivo.

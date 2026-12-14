@@ -192,10 +192,10 @@
   ]
  },
  "S12bC": {
-  "dcr": 0.062,
-  "dem": "13,3~MPa",
+  "dcr": 0.077,
+  "dem": "16,6~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 13,3 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
+  "eq": "f_w = 16,6 MPa ×ν (tensión de comparación de la ISO, √(σ² + 2τ²) en la garganta: cota de la resultante); φR_n/A_we = φ·0,60·F_EXX·k_ds = 0,75·0,60·480·1,0 = 216,0 MPa",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.5",
   "nota": "k_ds = 1,0 (no se toma el aumento por dirección de J2-5: lado seguro). Metal base: no hace falta en filetes (nota de J2.4).",
   "pasos": [
@@ -211,7 +211,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{13{,}3}{216{,}0} = \\boxed{0{,}06}"
+     "DCR &= \\frac{16{,}6}{216{,}0} = \\boxed{0{,}08}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -501,10 +501,10 @@
   ]
  },
  "S9ebC": {
-  "dcr": 0.078,
-  "dem": "24,7~MPa",
+  "dcr": 0.313,
+  "dem": "99,3~MPa",
   "cap": "317,2~MPa",
-  "eq": "σ = M/S = 24,7 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
+  "eq": "σ = M/S = 99,3 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -520,17 +520,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{24{,}7}{317{,}2} = \\boxed{0{,}08}"
+     "DCR &= \\frac{99{,}3}{317{,}2} = \\boxed{0{,}31}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S9fbC": {
-  "dcr": 0.133,
-  "dem": "42,2~MPa",
+  "dcr": 0.506,
+  "dem": "160,5~MPa",
   "cap": "317,2~MPa",
-  "eq": "σ = M/S = 42,2 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
+  "eq": "σ = M/S = 160,5 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -546,17 +546,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{42{,}2}{317{,}2} = \\boxed{0{,}13}"
+     "DCR &= \\frac{160{,}5}{317{,}2} = \\boxed{0{,}51}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "S11bC": {
-  "dcr": 0.088,
-  "dem": "27,9~MPa",
+  "dcr": 0.156,
+  "dem": "49,5~MPa",
   "cap": "317,2~MPa",
-  "eq": "σ = M/S = 27,9 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
+  "eq": "σ = M/S = 49,5 MPa ×ν; φM_n/S = φ_b·F_y·Z/S ≤ φ_b·1,5F_y = 0,90·1,5·235 = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -572,7 +572,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{27{,}9}{317{,}2} = \\boxed{0{,}09}"
+     "DCR &= \\frac{49{,}5}{317{,}2} = \\boxed{0{,}16}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -605,10 +605,10 @@
   ]
  },
  "S9bC": {
-  "dcr": 0.01,
-  "dem": "3,3~MPa",
+  "dcr": 0.013,
+  "dem": "4,2~MPa",
   "cap": "317,2~MPa",
-  "eq": "Voladizo rectangular: σ = M/S = 3,3 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
+  "eq": "Voladizo rectangular: σ = M/S = 4,2 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -624,7 +624,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{3{,}3}{317{,}2} = \\boxed{0{,}01}"
+     "DCR &= \\frac{4{,}2}{317{,}2} = \\boxed{0{,}01}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -657,10 +657,10 @@
   ]
  },
  "S9cbC": {
-  "dcr": 0.089,
-  "dem": "12,5~MPa",
+  "dcr": 0.247,
+  "dem": "34,9~MPa",
   "cap": "141,0~MPa",
-  "eq": "τ = 12,5 MPa ×ν ≤ φ·0,60F_y = 1,00·0,60·235 = 141,0 MPa",
+  "eq": "τ = 34,9 MPa ×ν ≤ φ·0,60F_y = 1,00·0,60·235 = 141,0 MPa",
   "ref": "AISC 360-22 J4.2 (a) (J4-3)",
   "nota": "",
   "pasos": [
@@ -676,7 +676,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{12{,}5}{141{,}0} = \\boxed{0{,}09}"
+     "DCR &= \\frac{34{,}9}{141{,}0} = \\boxed{0{,}25}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -709,10 +709,10 @@
   ]
  },
  "S9dbC": {
-  "dcr": 0.006,
-  "dem": "1,2~MPa",
+  "dcr": 0.007,
+  "dem": "1,4~MPa",
   "cap": "211,5~MPa",
-  "eq": "σ = 1,2 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
+  "eq": "σ = 1,4 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
   "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
   "pasos": [
@@ -728,7 +728,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{1{,}2}{211{,}5} = \\boxed{0{,}01}"
+     "DCR &= \\frac{1{,}4}{211{,}5} = \\boxed{0{,}01}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -761,10 +761,10 @@
   ]
  },
  "S9gbC": {
-  "dcr": 0.213,
-  "dem": "45,1~MPa",
+  "dcr": 0.787,
+  "dem": "166,4~MPa",
   "cap": "211,5~MPa",
-  "eq": "σ = 45,1 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
+  "eq": "σ = 166,4 MPa ×ν ≤ φ_b·F_y = 0,90·235 = 211,5 MPa (momento de fluencia, sin el 1,5 de F11)",
   "ref": "AISC 360-22 F1, J4.5",
   "nota": "Sección en L o tensión combinada σ–τ (von Mises): F10 (ángulos) daría hasta 1,5·M_y y AISC no trata la tensión combinada; se toma φ_b·F_y sobre la tensión equivalente (I-R6c, a confirmar por Fede).",
   "pasos": [
@@ -780,7 +780,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{45{,}1}{211{,}5} = \\boxed{0{,}21}"
+     "DCR &= \\frac{166{,}4}{211{,}5} = \\boxed{0{,}79}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -933,10 +933,10 @@
   ]
  },
  "G1": {
-  "dcr": 0.082,
-  "dem": "26,0~MPa",
+  "dcr": 0.077,
+  "dem": "24,5~MPa",
   "cap": "317,2~MPa",
-  "eq": "Faja rectangular: σ = M/S = 26,0 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
+  "eq": "Faja rectangular: σ = M/S = 24,5 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -952,7 +952,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{26{,}0}{317{,}2} = \\boxed{0{,}08}"
+     "DCR &= \\frac{24{,}5}{317{,}2} = \\boxed{0{,}08}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -985,10 +985,10 @@
   ]
  },
  "G4": {
-  "dcr": 0.109,
-  "dem": "34,6~MPa",
+  "dcr": 0.42,
+  "dem": "133,1~MPa",
   "cap": "317,2~MPa",
-  "eq": "Faja rectangular: σ = M/S = 34,6 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
+  "eq": "Faja rectangular: σ = M/S = 133,1 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -1004,17 +1004,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{34{,}6}{317{,}2} = \\boxed{0{,}11}"
+     "DCR &= \\frac{133{,}1}{317{,}2} = \\boxed{0{,}42}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "G7": {
-  "dcr": 0.076,
-  "dem": "24,0~MPa",
+  "dcr": 0.135,
+  "dem": "42,7~MPa",
   "cap": "317,2~MPa",
-  "eq": "Faja rectangular: σ = M/S = 24,0 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
+  "eq": "Faja rectangular: σ = M/S = 42,7 MPa ×ν ≤ φ_b·1,5F_y = 317,2 MPa",
   "ref": "AISC 360-22 F11.1 (F11-1), F1",
   "nota": "",
   "pasos": [
@@ -1030,7 +1030,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{24{,}0}{317{,}2} = \\boxed{0{,}08}"
+     "DCR &= \\frac{42{,}7}{317{,}2} = \\boxed{0{,}14}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -1089,10 +1089,10 @@
   ]
  },
  "G2": {
-  "dcr": 0.036,
-  "dem": "6,65~kN",
+  "dcr": 0.035,
+  "dem": "6,39~kN",
   "cap": "183,8~kN",
-  "eq": "T_u = 6,65 kN ×ν; φR_n = φF_nt·A_b = 0,75·780·314 = 183,8 kN",
+  "eq": "T_u = 6,39 kN ×ν; φR_n = φF_nt·A_b = 0,75·780·314 = 183,8 kN",
   "ref": "AISC 360-22 J3.7 (J3-1), t.J3.2",
   "nota": "",
   "pasos": [
@@ -1108,7 +1108,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{6{,}65}{183{,}78} = \\boxed{0{,}04}"
+     "DCR &= \\frac{6{,}39}{183{,}78} = \\boxed{0{,}04}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -1141,10 +1141,10 @@
   ]
  },
  "G12": {
-  "dcr": 0.015,
-  "dem": "3,14~MPa",
+  "dcr": 0.014,
+  "dem": "2,99~MPa",
   "cap": "216,0~MPa",
-  "eq": "f_w = 3,14 MPa ×ν ≤ 0,75·0,60·480 = 216,0 MPa; filete 8 ≥ mín. 5 (t.J2.4 con la chapa más delgada, ½″: más de 6 hasta 13)",
+  "eq": "f_w = 2,99 MPa ×ν ≤ 0,75·0,60·480 = 216,0 MPa; filete 8 ≥ mín. 5 (t.J2.4 con la chapa más delgada, ½″: más de 6 hasta 13)",
   "ref": "AISC 360-22 J2.4 (J2-4), t.J2.4, t.J2.5",
   "nota": "",
   "pasos": [
@@ -1160,17 +1160,17 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{3{,}14}{216{,}00} = \\boxed{0{,}01}"
+     "DCR &= \\frac{2{,}99}{216{,}00} = \\boxed{0{,}01}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "G6": {
-  "dcr": 0.867,
+  "dcr": 0.825,
   "dem": "26~mm (mín.)",
-  "cap": "30~mm",
-  "eq": "Borde mínimo del agujero Ø22 (M20, agujero estándar): 26 mm (t.J3.4M); el detalle tiene 30 (= 1,5d, D-87). Uso 26/30.",
+  "cap": "31,5~mm",
+  "eq": "Borde mínimo del agujero Ø22 (M20, agujero estándar): 26 mm (t.J3.4M); el detalle tiene 31,5 (≥ 1,5d = 30, D-87). Uso 26/31,5.",
   "ref": "AISC 360-22 J3.5, t.J3.4M",
   "nota": "",
   "pasos": [
@@ -1178,7 +1178,7 @@
     "t": "Distancia mínima al borde",
     "e": "Agujero estándar M20 cortado con láser (Decisión interna D-84).",
     "q": [
-     "e_{min} &= 26\\ \\mathrm{mm}\\ \\le\\ e = 30"
+     "e_{min} &= 26\\ \\mathrm{mm}\\ \\le\\ e = 32"
     ],
     "r": "AISC 360-22 J3.5, t.J3.4M"
    },
@@ -1186,7 +1186,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{26}{30} = \\boxed{0{,}87}"
+     "DCR &= \\frac{26}{32} = \\boxed{0{,}82}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
@@ -1219,18 +1219,18 @@
   ]
  },
  "G14": {
-  "dcr": 0.047,
+  "dcr": 0.086,
   "dem": "3,44~kN",
-  "cap": "73,8~kN",
-  "eq": "Chapa más delgada ½″ (grapa y asiento), l_c = 30 − 11 = 19,0 mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = 73,8 kN",
+  "cap": "39,8~kN",
+  "eq": "Chapa más delgada: el asiento ¼″ (6,35), l_c = 31,5 − 11 = 20,5 mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = 39,8 kN",
   "ref": "AISC 360-22 J3.11a (J3-6a, J3-6c)",
   "nota": "",
   "pasos": [
    {
     "t": "Aplastamiento y desgarro del agujero",
-    "e": "Chapa más delgada ½″ (grapa y asiento); distancia libre al borde $l_c$ = 30 − 11 = 19.",
+    "e": "Chapa más delgada: el asiento de 6{,}35; distancia libre al borde $l_c$ = 32 − 11 = 20.",
     "q": [
-     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\cdot20\\cdot12{,}7\\cdot340;\\ 1{,}2\\cdot19\\cdot12{,}7\\cdot340) = \\boxed{73{,}8\\,\\mathrm{kN}}"
+     "\\phi R_n &= 0{,}75\\cdot\\min(2{,}4\\cdot20\\cdot6{,}35\\cdot340;\\ 1{,}2\\cdot20\\cdot6{,}35\\cdot340) = \\boxed{39{,}8\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J3.11 (J3-6a, J3-6c)"
    },
@@ -1238,25 +1238,25 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{3{,}44}{73{,}84} = \\boxed{0{,}05}"
+     "DCR &= \\frac{3{,}44}{39{,}83} = \\boxed{0{,}09}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }
   ]
  },
  "G15": {
-  "dcr": 0.032,
-  "dem": "6,65~kN",
-  "cap": "208,1~kN",
-  "eq": "Punzonado de la grapa ½″ bajo la arandela Ø37: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·12,7 = 208,1 kN",
+  "dcr": 0.061,
+  "dem": "6,39~kN",
+  "cap": "104,1~kN",
+  "eq": "Punzonado del asiento ¼″ (la chapa más delgada) bajo la arandela Ø37: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·6,35 = 104,1 kN",
   "ref": "AISC 360-22 J4.2 (J4-3, J4-4)",
   "nota": "",
   "pasos": [
    {
     "t": "Punzonado bajo la arandela",
-    "e": "Perímetro de la arandela Ø37 en la grapa de 12,7; el menor entre fluencia y rotura por corte.",
+    "e": "Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de 6{,}35; el menor entre fluencia y rotura por corte.",
     "q": [
-     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\,\\pi\\,d_w\\,t = \\min(141{,}0;\\ 153{,}0)\\cdot\\pi\\cdot37\\cdot12{,}7 = \\boxed{208{,}1\\,\\mathrm{kN}}"
+     "\\phi R_n &= \\min(1{,}00\\cdot0{,}60\\,F_y;\\ 0{,}75\\cdot0{,}60\\,F_u)\\,\\pi\\,d_w\\,t = \\min(141{,}0;\\ 153{,}0)\\cdot\\pi\\cdot37\\cdot6{,}35 = \\boxed{104{,}1\\,\\mathrm{kN}}"
     ],
     "r": "AISC 360-22 J4.2 (J4-3, J4-4)"
    },
@@ -1264,7 +1264,7 @@
     "t": "Relación demanda/capacidad",
     "e": "Verifica si es menor o igual que 1.",
     "q": [
-     "DCR &= \\frac{6{,}65}{208{,}15} = \\boxed{0{,}03}"
+     "DCR &= \\frac{6{,}39}{104{,}07} = \\boxed{0{,}06}"
     ],
     "r": "AISC 360-22 B3.1 (LRFD)"
    }

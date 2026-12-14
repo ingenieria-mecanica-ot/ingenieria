@@ -9,6 +9,7 @@ Cláusulas leídas en la sesión (14/12, ANSI-AISC 360-22 .md de la bibliografí
  J2.4 (J2-4, J2-5, t.J2.4, t.J2.5), J3.4 (t.J3.4M), J3.7 (J3-1), J3.9 (J3-4), J3.10 (J3-5a), J3.11 (J3-6a, J3-6c),
  t.J3.1M, t.J3.2, J4.1–J4.4 (J4-1, J4-3, J4-4, J4-6), J7 (J7-1), E3 (E3-1..E3-4), F1 (φb), F11 (F11-1), H3.1 (H3-1), A3.3.
 """
+from espesores import TAS, PULG, XE, XS0
 import json, math as m, re
 from pathlib import Path
 
@@ -170,20 +171,21 @@ put('G3', d3, f'{f(V3, 2)}~kN; {f(T3, 0)}~N·m', f'{f(phiR3)}~kN',
 put('G12', G['G12c']['U'] * CAP_W_CIRSOC / CAP_W, f'{f(G["G12c"]["U"]*CAP_W_CIRSOC, 2)}~MPa', f'{f(CAP_W)}~MPa',
     f'f_w = {f(G["G12c"]["U"]*CAP_W_CIRSOC, 2)} MPa ×ν ≤ 0,75·0,60·480 = {f(CAP_W)} MPa; filete 8 ≥ mín. 5 (t.J2.4 con la chapa más delgada, ½″: más de 6 hasta 13)',
     'AISC 360-22 J2.4 (J2-4), t.J2.4, t.J2.5')
-put('G6', 26 / 30, '26~mm (mín.)', '30~mm', 'Borde mínimo del agujero Ø22 (M20, agujero estándar): 26 mm (t.J3.4M); el detalle tiene 30 (= 1,5d, D-87). Uso 26/30.',
+E6 = min(XE - 68.0, 68.0 - XS0, 32.0)
+put('G6', 26 / E6, '26~mm (mín.)', f'{f(E6)}~mm', f'Borde mínimo del agujero Ø22 (M20, agujero estándar): 26 mm (t.J3.4M); el detalle tiene {f(E6)} (≥ 1,5d = 30, D-87). Uso 26/{f(E6)}.',
     'AISC 360-22 J3.5, t.J3.4M')
 # modos nuevos del bulón de la grapa
 phiRv3 = 0.75 * FNV * Ab / 1e3
 put('G13', V3 / phiRv3, f'{f(V3, 2)}~kN', f'{f(phiRv3)}~kN', f'Si desliza, el bulón toma V = {f(V3, 2)} kN ×ν: φF_nv·A_b = 0,75·470·{f(Ab, 0)} = {f(phiRv3)} kN',
     'AISC 360-22 J3.7 (J3-1), t.J3.2', 'Respaldo del deslizamiento crítico (J3.9 pide los estados de unión de aplastamiento).')
-lc3 = 30 - 22 / 2
-phiRb3 = 0.75 * min(2.4 * d * 12.7 * Fu, 1.2 * lc3 * 12.7 * Fu) / 1e3
+lc3 = E6 - 22 / 2
+phiRb3 = 0.75 * min(2.4 * d * TAS * Fu, 1.2 * lc3 * TAS * Fu) / 1e3
 put('G14', V3 / phiRb3, f'{f(V3, 2)}~kN', f'{f(phiRb3)}~kN',
-    f'Chapa más delgada ½″ (grapa y asiento), l_c = 30 − 11 = {f(lc3)} mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = {f(phiRb3)} kN', 'AISC 360-22 J3.11a (J3-6a, J3-6c)')
+    f'Chapa más delgada: el asiento {PULG[TAS]} ({f(TAS, 2)}), l_c = {f(E6)} − 11 = {f(lc3)} mm: φ·mín(2,4dtF_u; 1,2l_c·t·F_u) = {f(phiRb3)} kN', 'AISC 360-22 J3.11a (J3-6a, J3-6c)')
 dw_ = 37.0                                          # arandela ISO 7416 M20, diámetro exterior
-phiRp = min(1.00 * 0.60 * Fy, 0.75 * 0.60 * Fu) * m.pi * dw_ * 12.7 / 1e3
+phiRp = min(1.00 * 0.60 * Fy, 0.75 * 0.60 * Fu) * m.pi * dw_ * TAS / 1e3
 put('G15', N2 / phiRp, f'{f(N2, 2)}~kN', f'{f(phiRp)}~kN',
-    f'Punzonado de la grapa ½″ bajo la arandela Ø{f(dw_, 0)}: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·12,7 = {f(phiRp)} kN', 'AISC 360-22 J4.2 (J4-3, J4-4)')
+    f'Punzonado del asiento {PULG[TAS]} (la chapa más delgada) bajo la arandela Ø{f(dw_, 0)}: mín(1,00·0,60·F_y; 0,75·0,60·F_u)·π·d_w·t = mín(141,0; 153,0)·π·37·{f(TAS, 2)} = {f(phiRp)} kN', 'AISC 360-22 J4.2 (J4-3, J4-4)')
 
 # ---------------------------------------------------------------- pasos de capacidad (formato C, ESTANDAR-MEMORIA.md §2)
 from pasos_tex import L, paso, B as BX, MPa, kN, mm, mm2
@@ -266,15 +268,15 @@ A['G3']['pasos'] = [paso('Resistencia al deslizamiento', 'Pretensado 179 kN (Dec
                          r'DCR &= \frac{V}{\phi R_n}+\frac{T}{\phi R_n\,r_m} = \frac{%s}{%s}+\frac{%s}{%s\cdot%s} = %s' % (L(V3, 2), L(phiR3), L(T3*1e3, 0), L(phiR3*1e3, 0), L(rm), BX(d3, 2, '')),
                          ref='Interpretación I-R6b')]
 A['G12']['pasos'] = [PW(), dcr('G12', G['G12c']['U']*CAP_W_CIRSOC, CAP_W, d=2)]
-A['G6']['pasos'] = [paso('Distancia mínima al borde', 'Agujero estándar M20 cortado con láser (Decisión interna D-84).', r'e_{min} &= 26\ \mathrm{mm}\ \le\ e = 30', ref='AISC 360-22 J3.5, t.J3.4M'),
-                    dcr('G6', 26, 30, d=0)]
+A['G6']['pasos'] = [paso('Distancia mínima al borde', 'Agujero estándar M20 cortado con láser (Decisión interna D-84).', r'e_{min} &= 26\ \mathrm{mm}\ \le\ e = %s' % L(E6, 0), ref='AISC 360-22 J3.5, t.J3.4M'),
+                    dcr('G6', 26, E6, d=0)]
 A['G13']['pasos'] = [paso('Corte del bulón si desliza', 'Respaldo del deslizamiento: el bulón toma toda la fuerza $V$.', r'\phi F_{nv}A_b &= 0{,}75\cdot470\cdot%s = %s' % (L(Ab, 0), BX(phiRv3, 1, kN)), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'),
                      dcr('G13', V3, phiRv3, d=2)]
-A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada ½″ (grapa y asiento); distancia libre al borde $l_c$ = 30 − 11 = 19.',
-                          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot12{,}7\cdot340;\ 1{,}2\cdot19\cdot12{,}7\cdot340) = %s' % BX(phiRb3, 1, kN), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
+A['G14']['pasos'] = [paso('Aplastamiento y desgarro del agujero', 'Chapa más delgada: el asiento de %s; distancia libre al borde $l_c$ = %s − 11 = %s.' % (L(TAS, 2), L(E6, 0), L(lc3, 0)),
+                          r'\phi R_n &= 0{,}75\cdot\min(2{,}4\cdot20\cdot%s\cdot340;\ 1{,}2\cdot%s\cdot%s\cdot340) = %s' % (L(TAS, 2), L(lc3, 0), L(TAS, 2), BX(phiRb3, 1, kN)), ref='AISC 360-22 J3.11 (J3-6a, J3-6c)'),
                      dcr('G14', V3, phiRb3, d=2)]
-A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la grapa de 12,7; el menor entre fluencia y rotura por corte.',
-                          r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(141{,}0;\ 153{,}0)\cdot\pi\cdot37\cdot12{,}7 = %s' % BX(phiRp, 1, kN), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
+A['G15']['pasos'] = [paso('Punzonado bajo la arandela', 'Perímetro de la arandela Ø37 en la chapa más delgada, el asiento de %s; el menor entre fluencia y rotura por corte.' % L(TAS, 2),
+                          r'\phi R_n &= \min(1{,}00\cdot0{,}60\,F_y;\ 0{,}75\cdot0{,}60\,F_u)\,\pi\,d_w\,t = \min(141{,}0;\ 153{,}0)\cdot\pi\cdot37\cdot%s = %s' % (L(TAS, 2), BX(phiRp, 1, kN)), ref='AISC 360-22 J4.2 (J4-3, J4-4)'),
                      dcr('G15', N2, phiRp, d=2)]
 for k in ('S1', 'S2', 'K1', 'K2'):
     A[k]['pasos'] = []

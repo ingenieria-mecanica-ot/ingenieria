@@ -6,8 +6,11 @@ from pathlib import Path
 _H = Path(__file__).resolve().parent
 sys.path.insert(0, str(_H.parent.parent / '_cargas-v19'))
 import memlib
-memlib.PLANT = _H.parents[5] / 'plantillas'
+memlib.PLANT = _H / 'plantilla-r1'   # shortcut: plantilla Rev. 1 fijada; pasar a la Rev. 2 (formato C nativo) en la próxima revisión
 from memlib import fm, pct, estado, fila, build
+from espesores import TAS, TCV, PULG
+PA, PC = PULG[TAS], PULG[TCV]
+L_POSTE = f'{12.7 - TAS:.2f}'.replace('.', ',')
 
 ENV = dict(os.environ, PYTHONIOENCODING='utf-8')
 subprocess.run([sys.executable, 'calc.py'], check=True, capture_output=True, cwd=_H, env=ENV)
@@ -46,7 +49,7 @@ UNI = r"""\usepackage{newunicodechar}
 \newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{÷}{\ensuremath{\div}}
 \newunicodechar{−}{\ensuremath{-}}\newunicodechar{·}{\ensuremath{\cdot}}\newunicodechar{×}{\ensuremath{\times}}
 \newunicodechar{→}{\ensuremath{\to}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{±}{\ensuremath{\pm}}
-\newunicodechar{½}{\ensuremath{\tfrac12}}\newunicodechar{⅔}{\ensuremath{\tfrac23}}\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{½}{\ensuremath{\tfrac12}}\newunicodechar{¼}{\ensuremath{\tfrac14}}\newunicodechar{⅜}{\ensuremath{\tfrac38}}\newunicodechar{⅔}{\ensuremath{\tfrac23}}\newunicodechar{′}{\ensuremath{'}}
 \tikzset{pz/.style={draw=acero,fill=acero!18,line width=0.5pt},pn/.style={draw=nueva!80!black,fill=nueva!35,line width=0.5pt},
  upn/.style={draw=black!60,fill=black!4,line width=0.4pt,dashed},ct/.style={<->,>=stealth,line width=0.3pt},
  fz/.style={->,>=stealth,line width=0.9pt,draw=blue!60!black},rx/.style={->,>=stealth,line width=0.9pt,draw=red!60!black}}"""
@@ -65,7 +68,7 @@ QUE_N = {'G13': 'Si el rozamiento no alcanzara, el bulón de la grapa tomaría l
          'S15bs': 'La chapa vertical del fijo podría desgarrarse en bloque desde los agujeros hacia el borde.',
          'S15g': 'Los agujeros del fijo deben respetar la separación y las distancias mínimas al borde.'}
 for i_, t_ in (('G13', 'Bulón de la grapa: corte si desliza (respaldo)'), ('G14', 'Agujero de la grapa y del asiento: aplastamiento y desgarro'),
-               ('G15', 'Grapa ½″: punzonado bajo la arandela'), ('S15t', 'Bulones del fijo: tracción con palanca'),
+               ('G15', 'Asiento del deslizante: punzonado bajo la arandela'), ('S15t', 'Bulones del fijo: tracción con palanca'),
                ('S15bs', 'Chapa vertical ½″ del fijo: bloque de corte'), ('S15g', 'Fijo: separación y bordes de los agujeros')):
     K[i_] = dict(id=i_, titulo=t_, ref=AI[i_]['ref'], eq=AI[i_]['eq'], U=AI[i_]['dcr'], tipo='estática', Uc=None, FS=None, nu_cota=False,
                  nota='', que=QUE_N[i_], pasos=[], rz=(K['S15'].get('rz') if i_.startswith('S15') else K['G3'].get('rz')),
@@ -214,11 +217,11 @@ NOMEN = [(r'$\nu$', 'Factor de amplificación de las cargas de cada caso (1,5 / 
 TABLA_NOMEN = (r"\begin{center}\footnotesize\begin{longtable}{@{}p{0.17\linewidth} p{0.40\linewidth} l p{0.25\linewidth}@{}}\toprule Símbolo & Qué es & Unidad & Origen\\\midrule\endhead" + "\n"
                + "\n".join(f"{a} & {b} & {c} & {d}\\\\" for a, b, c, d in NOMEN) + "\n" + r"\bottomrule\end{longtable}\end{center}")
 GEO = [('Poste', '80×80×6,35, alto 190,95 sobre la TS', 'Los 22 apoyos'),
-       ('Asiento', '½″ × 200; 100 de ancho en los fijos (el cálculo usa 94) y 148 en los deslizantes', 'Corte láser'),
-       ('Chapa vertical', '½″ × 80 × 200, cara interior a 24,5 del eje del poste (alma de la UPN)', 'Los 22 apoyos'),
+       ('Asiento', f'Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: {PA}, 150 × 200', 'Corte láser'),
+       ('Chapa vertical', f'80 × 200, ½″ en los fijos y {PC} en los deslizantes; cara interior a 24,5 del eje del poste (alma de la UPN)', 'Los 22 apoyos'),
        ('Calce', '6,35 × 20 × 180, con filete 5 a los dos lados', 'Bajo el ala de la UPN'),
        ('Bulones del fijo', '2 M20×50 ISO 7412 10.9 pretensados, a $\\pm$60 y a 50 sobre el asiento', '2 apoyos fijos'),
-       ('Grapa del deslizante', 'Grapa ½″ 78×64 soldada (2 filetes de 8) al suplemento ¾″ 60,5×80; 1 M20×75 ISO 7412 10.9 pretensado a 68 del eje del poste', '20 apoyos deslizantes'),
+       ('Grapa del deslizante', 'Grapa ½″ 80×64 soldada (2 filetes de 8) al suplemento ¾″ 63,5×80; 1 M20×70 ISO 7412 10.9 pretensado a 68 del eje del poste', '20 apoyos deslizantes'),
        ('Cartelas G10', '65×65×6,35, despunte 10×10, chaflán 32,5; filetes de 55 a la TS y al poste', 'Cortadas del tubo 120×120×6,35'),
        ('Cubrejuntas', '50×150×6,35', 'Cortadas del tubo 120×120×6,35')]
 TABLA_GEO = (r"\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Pieza & Medidas (mm) & Dónde\\\midrule" + "\n"
@@ -227,7 +230,7 @@ SHM = {'S11bC': 'SH11bC', 'S11A': 'SH11A', 'S12bC': 'SH12bC', 'S12A': 'SH12A', '
 C_ = lambda *ids: ''.join(chk(i, SHM.get(i)) for i in ids if i in K)
 body = r"""
 \subsection*{Geometría}
-Medidas de los STEP del apoyo fijo y del deslizante, con el eje del poste como origen.
+Medidas de los STEP del apoyo fijo y de los DXF de corte del deslizante (Proveedor), con el eje del poste como origen.
 """ + TABLA_GEO + FIG(1, '0.78', 'Apoyo deslizante en corte transversal. El ala de la UPN apoya sobre el calce y el alma contra la chapa vertical; la grapa retiene el ala. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza.', 'dclapoyo') + r"""
 \subsection*{Nomenclatura}
 """ + TABLA_NOMEN + r"""
@@ -264,11 +267,11 @@ La fuerza transversal $F_t$ cambia de signo entre combinaciones. Con un signo la
 % =====================================================================
 \section{Chapa vertical}
 % =====================================================================
-""" + FIG(2, '0.95', 'Chapa vertical de ½″ como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. El contacto de la UPN se reparte entre el calce y el borde superior (Supuesto S-U11).', 'dclchapa') + FIGS('fig_dce.pdf', 'Corte y momento en la altura de la chapa vertical por unidad de $F_t$.', 'dce') + C_('S11bC', 'S11A', 'G7', 'F6bC', 'F6A', 'G8') + FIGS('fig_t21.pdf', 'Norma ISO 5049-1 t.21 (clase C, Fe 360), curvas K3 y K4, con los puntos verificados: cada símbolo es la tensión máxima de servicio del poste que gobierna, y la línea punteada llega a su tensión límite.', 't21') + r"""
+""" + FIG(2, '0.95', f'Chapa vertical (½″ en los fijos, {PC} en los deslizantes) como voladizo empotrado en el asiento, en los dos sentidos de $F_t$. El contacto de la UPN se reparte entre el calce y el borde superior (Supuesto S-U11).', 'dclchapa') + FIGS('fig_dce.pdf', 'Corte y momento en la altura de la chapa vertical por unidad de $F_t$.', 'dce') + C_('S11bC', 'S11A', 'G7', 'F6bC', 'F6A', 'G8') + FIGS('fig_t21.pdf', 'Norma ISO 5049-1 t.21 (clase C, Fe 360), curvas K3 y K4, con los puntos verificados: cada símbolo es la tensión máxima de servicio del poste que gobierna, y la línea punteada llega a su tensión límite.', 't21') + r"""
 % =====================================================================
 \section{Asiento}
 % =====================================================================
-""" + FIG(3, '0.72', 'Asiento de ½″ en corte transversal: el peso de la cinta llega por el calce a $e_v$ del plano medio de la chapa vertical (Supuesto S-U14) y baja a las paredes del poste.', 'dclasiento') + C_('S9A', 'S9bC', 'S9cA', 'S9cbC', 'S9dA', 'S9eA', 'S9ebC', 'S9fA', 'S9fbC', 'S9gA', 'S9gbC', 'G4', 'F10A', 'F10bC') + r"""
+""" + FIG(3, '0.72', f'Asiento (½″ en los fijos, {PA} en los deslizantes) en corte transversal: el peso de la cinta llega por el calce a $e_v$ del plano medio de la chapa vertical (Supuesto S-U14) y baja a las paredes del poste.', 'dclasiento') + C_('S9A', 'S9bC', 'S9cA', 'S9cbC', 'S9dA', 'S9eA', 'S9ebC', 'S9fA', 'S9fbC', 'S9gA', 'S9gbC', 'G4', 'F10A', 'F10bC') + r"""
 % =====================================================================
 \section{Soldaduras de la cabeza}
 % =====================================================================
@@ -335,14 +338,14 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          objeto=('Verificar la unión entre la cinta (UPN 140) y el puente (TS 80×80×6,35) en los 22 apoyos: 2 fijos y 20 deslizantes. '
                  'Cada pieza y cada soldadura se verifica en todos sus modos de falla, con los esfuerzos del modelo estructural.'),
          fuera_alcance='la cinta y su bastidor (Tercero).',
-         recomendacion=(f"20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Chapa vertical 80×200 de ½″ y asiento de ½″ en los 22. "
-                        "Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×75 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. "
+         recomendacion=(f"20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento {PA} y chapa vertical {PC}. "
+                        f"Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. "
                         f"DCR máximo de resistencia {fm(UsA, 2)}; uso máximo a fatiga {fm(Uf, 2)}. "
                         "\\textbf{Estado: a verificar} hasta cerrar los pendientes."))
 B = {}
-B['CASOS'] = [fila('Deslizantes (20)', 'grapa ½″ + suplemento ¾″, 1 M20×75 10.9 pretensado'),
-              fila('Fijos (2)', '2 M20×50 10.9 pretensados'),
-              fila('Común', 'poste 80×80×6,35; asiento y chapa vertical ½″')]
+B['CASOS'] = [fila('Deslizantes (20)', f'asiento {PA}, chapa {PC}, grapa ½″, suplemento ¾″, 1 M20×70'),
+              fila('Fijos (2)', 'asiento y chapa ½″, 2 M20×50'),
+              fila('Común', 'poste 80×80×6,35; bulones ISO 7412 10.9 pretensados')]
 B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila(f'Fatiga, ISO 5049-1: uso máximo ({tx(cf["titulo"])})', fm(Uf, 2), estado(Uf))]
 B['REVISIONES'] = [fila('6', P['fecha'], 'Emisión.')]
 B['TABLA_NORMAS'] = [fila('ANSI/AISC 360-22 (LRFD)', 'B4.2, E3, F1, F11, H3.1, J2.4 (t.J2.4, t.J2.5), J3.3, J3.5 (t.J3.4M), J3.7–J3.11 (t.J3.1M, t.J3.2), J4.1–J4.4, J10.2, J10.10', 'Rige la resistencia'),
@@ -381,7 +384,7 @@ B['PENDIENTES'] = ['\\item Interpretaciones I-R6a, b, c, e, f y g: a confirmar.'
                    '\\item Método de apriete del pretensado: AISC remite a la \\emph{Specification for Structural Joints} (RCSC), no leída.',
                    '\\item Torsión de la TS: AISC H3.2 pide la interacción con carga axial, flexión y corte de la barra M42 en la misma combinación; falta ese reporte de RISA.',
                    '\\item Bloque de corte en el alma de la UPN de los fijos: falta la distancia de los agujeros al ala en el CAD.',
-                   '\\item CAD de los deslizantes con el canto a 98 (asiento 148, suplemento 60,5, grapa 78) y de los fijos con M20×50.',
+                   f'\\item CAD de los deslizantes: asiento {PA}, chapa vertical {PC} y postes ' + L_POSTE + ' mm más largos que los de los fijos, para mantener el nivel de la cinta; fijos con M20×50.',
                    '\\item Correr los 3 soportes de retorno de la cinta sobre el asiento (Tercero).',
                    '\\item Supuesto S-U21 (fuerza de rozamiento por poste): a confirmar.',
                    '\\item Límite de flecha del puente y de la punta del redler: dato a definir.',
@@ -408,7 +411,7 @@ SUP = [dict(id='I-R6a–g', dato='Interpretaciones de AISC 360-22 (ver Normas)',
        dict(id='S-U18', dato='Largo de los postes deslizantes en RISA', valor='197,3 en el modelo; 190,95 en el diseño', fuente='Decisión interna D-78', impacto='esfuerzos de los postes', estado='cerrado'),
        dict(id='S-U19', dato='Equivalencia F-24 y Fe 360 para las tablas de la ISO', valor='$F_y=235$ en los dos ($e\\le16$)', fuente='Decisión interna D-78', impacto='controles ISO', estado='cerrado'),
        dict(id='S-U21', dato='Fuerza de rozamiento por poste en V19\\_Roz', valor='$0{,}25\\,(N+|F_t|)$ con los máximos de servicio de cada posición', fuente='Supuesto', impacto='fijo', estado='a verificar'),
-       dict(id='S-U26', dato='Juego de bulonería y largos', valor='ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×75 deslizante, M20×50 fijo', fuente='Decisión interna D-87', impacto='bulones', estado='cerrado'),
+       dict(id='S-U26', dato='Juego de bulonería y largos', valor='ISO 7412 10.9 + ISO 4775 + 2 ISO 7416; M20×70 deslizante, M20×50 fijo', fuente='Decisión interna D-87', impacto='bulones', estado='cerrado'),
        dict(id='S-U27', dato='Material de la UPN 140 de la cinta', valor='F-24', fuente='Tercero (fabricante de la cinta)', impacto='ala de la UPN', estado='cerrado'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 

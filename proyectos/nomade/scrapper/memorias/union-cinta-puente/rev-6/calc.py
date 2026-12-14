@@ -85,10 +85,11 @@ e_c = (TC + Hch)/2                                  # resultante del contacto re
 h_b = 50.0                                          # eje de los bulones sobre el asiento (STEP 10/12: 1,5 d bajo el borde superior)
 l_vol = (Lch - bp)/2                                # voladizo del asiento fuera del poste: 60
 a5, a6 = 0.707*5, 0.707*6
+from espesores import TAS, TCV, PULG
 OPC = {'A': dict(t=12.7, b_as=94.0, w_in=5, w_out=6, e_v=31.35,   # fijo: ½″; asiento 94 (STEP); W7 = 6 (ceja 9,8: el 8 se come la arista)
             txt='½″, asiento 94'),                                      # e_v = 30,85 (plano medio de la chapa) + 0,5 (centro del calce)
-       'C': dict(t=12.7, b_as=94.0, w_in=5, w_out=5, e_v=31.35,    # deslizante: ½″ (D-75); e_v = 30,85 + 0,5 (S-U14)
-            txt='½″, asiento 94')}
+       'C': dict(t=TCV, t_as=TAS, b_as=94.0, w_in=5, w_out=5, e_v=24.5 + TCV/2 + 0.5,   # deslizante (espesores.py); e_v: cara interior de la chapa a 24,5 + t/2 + 0,5 (S-U14)
+            txt=f'chapa {PULG[TCV]}, asiento {PULG[TAS]}')}
 
 from pasos_tex import L, paso, B, MPa, N_, Nmm, mm, mm2, mm3, mm4, kN, risa as _risa
 C = []
@@ -411,20 +412,20 @@ def combos(g):
 Fv = {g: iface(g, lambda F: F[1]) for g in ('fijo', 'desl')}       # solo para el resumen
 Ft = {g: iface(g, lambda F: abs(F[2])) for g in ('fijo', 'desl')}
 for o, P in OPC.items():
-    t = P['t']; S_ch = Lch*t**2/6; e_v = P.get('e_v', 36.0)
+    t = P['t']; ta = P.get('t_as', t); S_ch = Lch*t**2/6; e_v = P.get('e_v', 36.0)
     # Asiento + chapa vertical = sección en L de 200 sobre el poste (soldada en A y B; de una pieza en la L del tubo).
     # M_z (longitudinal) lo lleva la L como viga (S9d) y baja por el filete (S10); los voladizos los tuercen M_y y el peso
     # excéntrico de la cinta (e_v = 36: S-U12). Peso uniforme en los 180 de calce (S-U04).
     b_h, h_v = P['b_as'], Hch
-    A1, A2 = b_h*t, (h_v - t)*t
-    yc = (A1*t/2 + A2*(t + (h_v - t)/2))/(A1 + A2)
-    I_L = b_h*t**3/12 + A1*(yc - t/2)**2 + t*(h_v - t)**3/12 + A2*(t + (h_v - t)/2 - yc)**2
-    S_L = I_L/(h_v - yc); J = (b_h + h_v)*t**3/3; Ls = bp - tp
+    A1, A2 = b_h*ta, (h_v - ta)*t
+    yc = (A1*ta/2 + A2*(ta + (h_v - ta)/2))/(A1 + A2)
+    I_L = b_h*ta**3/12 + A1*(yc - ta/2)**2 + t*(h_v - ta)**3/12 + A2*(ta + (h_v - ta)/2 - yc)**2
+    S_L = I_L/(h_v - yc); J = (b_h*ta**3 + h_v*t**3)/3; tJ = max(t, ta); Ls = bp - tp
     lev = t + P['w_in']/3 + P['w_out']/3; aI, aO = 0.707*P['w_in'], 0.707*P['w_out']
     def st(F, v):
         q = max(F[1], 0.0)/180.0
         Ma = q*l_vol**2/2; Tw = abs(v[4])/Lch*l_vol + q*l_vol*e_v
-        d = dict(q=q, s9=Ma/S_L, tau=Tw*t/J, s9d=abs(v[5])/120.0*(60.0 - 40.0)/S_L, s9e=6*q*36.325*37.325/Ls/t**2, s9f=6*q*e_v/t**2, Tw=Tw,
+        d = dict(q=q, s9=Ma/S_L, tau=Tw*tJ/J, s9d=abs(v[5])/120.0*(60.0 - 40.0)/S_L, s9e=6*q*36.325*37.325/Ls/ta**2, s9f=6*q*e_v/ta**2, Tw=Tw,
                  My=v[4], Mz=v[5], Fv=F[1], Ft=F[2])
         na = P.get('nas', {}).get(g_cur, 1)
         for k_ in ('s9', 'tau', 's9d', 's9e', 's9f'): d[k_] /= na
@@ -442,7 +443,7 @@ for o, P in OPC.items():
             return dict(Fv=d['Fv']/1e3, Ft=d['Ft']/1e3, My=d['My']/1e6, Mz=d['Mz']/1e6, barra=w[1], est=w[2], lc=w[3], corrida=w[0].replace('_', ' '), run=_RUN, iface=True)
         PQ = lambda d: paso('Carga repartida del peso de la cinta', 'La fuerza vertical de la cinta sobre el apoyo se reparte en los 180 mm del calce.',
                             r'q &= \frac{F_v}{180} = \frac{%s}{180} = %s' % (L(d['Fv'], 0), B(d['q'], 2, r'\,\mathrm{N/mm}')), ref='Supuesto S-U04')
-        PL = paso('Sección en L del asiento con la chapa vertical', 'El asiento (%s × %s) y la chapa vertical (%s × %s) soldados forman una L; $y_c$ se mide desde la cara inferior del asiento.' % (L(b_h, 0), L(t), L(h_v, 0), L(t)),
+        PL = paso('Sección en L del asiento con la chapa vertical', 'El asiento (%s × %s) y la chapa vertical (%s × %s) soldados forman una L; $y_c$ se mide desde la cara inferior del asiento.' % (L(b_h, 0), L(ta, 2), L(h_v, 0), L(t, 2)),
                   r'y_c &= \frac{A_1\,t/2+A_2\,(t+(h-t)/2)}{A_1+A_2} = %s%s,\qquad I_L = %s%s' % (L(yc, 2), mm, L(I_L, 0), mm4),
                   r'S_L &= \frac{I_L}{h-y_c} = \frac{%s}{%s-%s} = %s' % (L(I_L, 0), L(h_v, 0), L(yc, 2), B(S_L, 0, mm3)), ref='Propiedades de sección')
         assert P.get('nas', {}).get(g, 1) == 1 and P.get('nch', {}).get(g, 1) == 1
@@ -461,16 +462,16 @@ for o, P in OPC.items():
             que=f'Cada voladizo de la L se tuerce por el momento transversal del poste y por el peso excéntrico de la cinta ({nm}).',
             pasos=[PQ(d), paso('Momento torsor del voladizo', 'Parte del momento transversal $M_y$ que toma un voladizo (60 de 200) más el peso del voladizo con su excentricidad $e_v$ = %s (Supuesto S-U14). Se suman en valor absoluto.' % L(e_v, 2),
                    r'T &= \frac{|M_y|}{200}\,60+q\,60\,e_v = \frac{%s}{200}\cdot60+%s\cdot60\cdot%s = %s' % (L(abs(d['My']), 0), L(d['q'], 2), L(e_v, 2), B(d['Tw'], 0, Nmm)), ref='Equilibrio'),
-                   paso('Tensión de corte por torsión', 'Sección abierta de paredes delgadas (la L): $J = (b+h)\\,t^3/3$.',
-                   r'J &= \frac{(%s+%s)\cdot%s^3}{3} = %s%s' % (L(b_h, 0), L(h_v, 0), L(t), L(J, 0), mm4),
-                   r'f_v &= \frac{T\,t}{J} = \frac{%s\cdot%s}{%s} = %s' % (L(d['Tw'], 0), L(t), L(J, 0), B(d['tau'])), ref='Torsión de secciones abiertas')])
+                   paso('Tensión de corte por torsión', 'Sección abierta de paredes delgadas (la L): $J = (b\\,t_a^3+h\\,t^3)/3$, con $t_a$ el espesor del asiento y $t$ el de la chapa; la tensión se toma con el mayor espesor.',
+                   r'J &= \frac{%s\cdot%s^3+%s\cdot%s^3}{3} = %s%s' % (L(b_h, 0), L(ta, 2), L(h_v, 0), L(t, 2), L(J, 0), mm4),
+                   r'f_v &= \frac{T\,t_{max}}{J} = \frac{%s\cdot%s}{%s} = %s' % (L(d['Tw'], 0), L(tJ, 2), L(J, 0), B(d['tau'])), ref='Torsión de secciones abiertas')])
         d, w = G('s9e')
         add('S9e' + sfx, f'Asiento {P["txt"]}', f'Asiento ({nm}): faja transversal entre las paredes del poste', 'ISO 5049-1 §5.3 · CIRSOC 301 F.11.1',
             f'σ = 6·q·a·b/(L_s t²), a = 36,3, b = 37,3 (centro del calce a las paredes) = {d["s9e"]:.1f} MPa', d['s9e']/s_lim, W(w, d) + '. Simplemente apoyada: cota.',
             lc=w[3], opc=o, Uc=d['s9e']/(phi_b*1.5*fy), rz=RZ(w, d),
             que=f'Entre las dos paredes del poste, el asiento trabaja como una faja apoyada que recibe el peso de la cinta ({nm}).',
             pasos=[PQ(d), paso('Tensión de flexión de la faja', 'Faja de ancho unitario simplemente apoyada en las paredes del poste (luz $L_s$ = 80 − 6,35 = 73,65), con la carga a 36,3 y 37,3 de cada pared.',
-                   r'f_b &= \frac{6\,q\,a\,b}{L_s\,t^2} = \frac{6\cdot%s\cdot36{,}3\cdot37{,}3}{73{,}65\cdot%s^2} = %s' % (L(d['q'], 2), L(t), B(d['s9e'])), ref='Estática')])
+                   r'f_b &= \frac{6\,q\,a\,b}{L_s\,t^2} = \frac{6\cdot%s\cdot36{,}3\cdot37{,}3}{73{,}65\cdot%s^2} = %s' % (L(d['q'], 2), L(ta, 2), B(d['s9e'])), ref='Estática')])
         d, w = G('s9d')
         add('S9d' + sfx, f'Asiento {P["txt"]}', f'L asiento + chapa ({nm}): momento longitudinal del poste', 'ISO 5049-1 §5.3',
             f'σ = (|M_z|/120)·(60 − 40)/S_L = {d["s9d"]:.1f} MPa', d['s9d']/s_lim, W(w, d) + '. Equilibrio: par de los bulones a ±60, voladizo de 20 desde la cara del poste (S-U12 resuelto).', lc=w[3], opc=o, rz=RZ(w, d),
@@ -482,7 +483,7 @@ for o, P in OPC.items():
             f'σ = 6·q·{e_v:.1f}/t² = {d["s9f"]:.1f} MPa', d['s9f']/s_lim, W(w, d) + f'. m ≤ q·{e_v:.1f}: cota.', lc=w[3], opc=o, Uc=d['s9f']/(phi_b*1.5*fy), rz=RZ(w, d),
             que=f'La pata horizontal del asiento se flexiona localmente por el peso de la cinta, que apoya a $e_v$ de la chapa vertical ({nm}).',
             pasos=[PQ(d), paso('Tensión de flexión local', 'Momento por unidad de largo $q\\,e_v$ (cota: toda la carga en el voladizo), con $e_v$ = %s (Supuesto S-U14).' % L(e_v, 2),
-                   r'f_b &= \frac{6\,q\,e_v}{t^2} = \frac{6\cdot%s\cdot%s}{%s^2} = %s' % (L(d['q'], 2), L(e_v, 2), L(t), B(d['s9f'])), ref='Estática')])
+                   r'f_b &= \frac{6\,q\,e_v}{t^2} = \frac{6\cdot%s\cdot%s}{%s^2} = %s' % (L(d['q'], 2), L(e_v, 2), L(ta, 2), B(d['s9f'])), ref='Estática')])
         d, w = G('s9g')
         add('S9g' + sfx, f'Asiento {P["txt"]}', f'Voladizo ({nm}): interacción σ–τ (von Mises), misma combinación', 'ISO 5049-1 §5.3',
             f'max(√((σ_S9+σ_S9d)² + 3τ²); √(σ_S9f² + 3τ²)) = {d["s9g"]:.1f} MPa ≤ 235 (σ_S9 = {d["s9"]:.1f}, σ_S9d = {d["s9d"]:.1f}, σ_S9f = {d["s9f"]:.1f}, τ = {d["tau"]:.1f})',
@@ -571,6 +572,7 @@ import csv as _csv, glob as _glob, lzma as _lzma
 _UC = {}
 for f in sorted(_glob.glob(str(HERE.parents[2] / 'datos-risa' / ('V19_Roz' if ROZ else 'V19_V2') / 'Scrapper_V19_Integrado_*_35.txt.xz'))):
     run = Path(f).name[len('Scrapper_V19_Integrado_'):-len('.txt.xz')]
+    if run not in PF: continue                            # V19_V2 también guarda la corrida con rozamiento: va en V19_Roz
     for l in _lzma.open(f, 'rt', errors='replace'):
         if l.count(',') == 14 and ",'M" in l:
             r = next(_csv.reader([l], quotechar="'"))
@@ -695,12 +697,12 @@ def rango(sig):
     return hi, lo, lo/hi
 FAT = {}
 for o, P in OPC.items():
-    t = P['t']; S_ch = Lch*t**2/6; lev = t + P['w_in']/3 + P['w_out']/3; aI = 0.707*P['w_in']
+    t = P['t']; S_ch = Lch*t**2/6; S_as = Lch*P.get('t_as', t)**2/6; lev = t + P['w_in']/3 + P['w_out']/3; aI = 0.707*P['w_in']
     for g, nm in (('fijo', 'fijo'), ('desl', 'deslizante')):
         sfx = ('' if g == 'fijo' else 'b') + o
         for fid, tit, det, k_s in (('F5', f'Filete {P["w_in"]} chapa vertical–asiento', 'K4', 1/(Lch*lev*aI)),
                                    ('F6', 'Chapa vertical: pie de los filetes (metal base)', 'K4', 1/S_ch),
-                                   ('F10', 'Asiento: pie de los filetes de la chapa vertical', 'K3', 1/S_ch)):
+                                   ('F10', 'Asiento: pie de los filetes de la chapa vertical', 'K3', 1/S_as)):
             best = (0,)
             for p, F in ft_series(g):
                 for s_emp in (1, -1):          # sentido de empuje desconocido: se toman los dos y se informa el peor
@@ -716,7 +718,7 @@ for o, P in OPC.items():
                 f'retroceso con brazo h_b = {h_b:.0f} (bulón).', 'fatiga', opc=o,
                 que=('La chapa vertical, en el pie de sus filetes, ' if fid == 'F6' else 'El filete interior chapa vertical–asiento ' if fid == 'F5' else 'El asiento, en el pie de los filetes de la chapa, ') + f'cambia de tensión con el empuje transversal de la cinta en cada pasada del carro ({nm}).',
                 pasos=[paso('Tensión de servicio', ('Momento del empuje $F_t$ con brazo $e_c$ = %s (contacto) o 50 (retroceso), sobre ' % L(e_c, 2))
-                             + ('el módulo de la chapa, $W = 200\\,t^2/6$.' if fid != 'F5' else 'la garganta, $200\\,z\\,a_{int}$.')
+                             + ({'F6': 'el módulo de la chapa vertical, $W = 200\\,t^2/6$.', 'F10': 'el módulo del asiento, $W = 200\\,t_a^2/6$.'}.get(fid, 'la garganta, $200\\,z\\,a_{int}$.'))
                              + ' Cargas de servicio (÷ 1,5) en los dos sentidos de empuje; poste %s, máximo $|F_t|$ = %s kN.' % (p, L(Fm/1e3, 2)),
                              r'\sigma &= \frac{F_t\,e}{%s}\cdot\frac{1}{1{,}5},\qquad \sigma_{max} = %s,\quad \sigma_{min} = %s' % ('W' if fid != 'F5' else r'200\,z\,a_{int}', B(hi), B(lo)),
                              ref='ISO 5049-1 §7.1')] + PFAT(det, hi, lo, k, '452' if det == 'K4' else '331'))
