@@ -40,7 +40,7 @@ def tens(H):
     M = H * E                               # par de vuelco
     sig = 6 * M * B / (L * (B**3 - RAIZ**3))   # flexión de las dos gargantas (sección b × L menos el talón t × L)
     tau = H / (2 * W_E * L)                 # corte en las dos gargantas
-    sal = 6 * (M / L) / T_F**2              # flexión local del ala por unidad de largo
+    sal = 6 * (H * (E + T_F / 2) / L) / T_F**2   # flexión local del ala, par respecto de su plano medio
     return M, sig, tau, sal
 M_S, SIG_S, TAU_S, SAL_S = tens(ST['H'])
 M_F, SIG_F, TAU_F, SAL_F = tens(FA['H'] / FA['nu'])
@@ -49,7 +49,7 @@ RN_S, RN_V = 0.80 * 0.60 * FEXX, 0.75 * 0.60 * FEXX   # AISC t.J2.5, penetració
 RN_AL = 0.90 * FY                               # AISC F11, momento elástico (lado seguro)
 RN_MB = min(0.90 * FY, 0.75 * FU)               # AISC J4.1: el menor entre fluencia (a) y rotura (b)
 U_AS, U_AV, U_ALA, U_MB = SIG_S / RN_S, TAU_S / RN_V, SAL_S / RN_AL, SIG_S / RN_MB
-SWB_S = 6 * ST['H'] * (B + T_F / 2) / (L * T_W**2)   # flexión transversal del alma, sin reparto a lo largo (lado seguro)
+SWB_S = 6 * ST['H'] * (B + T_F / 2) / (L * T_W**2)   # flexión transversal del alma, sin reparto a lo largo; solo el par que entra por el tope
 U_ALM = SWB_S / RN_AL
 U_FAL = SAL_F / SIG_D           # fatiga del ala en el pie de la soldadura, K4 (lado seguro)
 SIGP = SIG_S * SA[c] / SWT[c]; TAUP = TAU_S * SA[c] / SWS[c]
@@ -102,7 +102,7 @@ GRAF = r"""\begin{tikzpicture}[x=40mm,y=0.4mm,font=\footnotesize]
 _n = ST['nu']
 FSL = [0.60 * FEXX * _n / SIG_S, 0.60 * FEXX * _n / TAU_S, FY * _n / SAL_S, FY * _n / SWB_S, FY * _n / SIG_S, NU[c] / U_ISO, 1 / U_FS, 1 / U_FT, 1 / U_FAL]   # FS limpio: AISC y fatiga 1/DCR; ISO ν/DCR
 fil = "".join(("\\textbf{" + n + "}" if i == GOB else n) + " & " + comb + " & " + d + " & " + cp + " & " + (("\\textbf{" + fm(u, 2) + "}") if i == GOB else fm(u, 2)) + " & " + fm(FSL[i], 1) + " & \\okbox\\\\\n"
-              for i, ((n, u), comb, d, cp) in enumerate(zip(CH,   # zip estricto abajo: 8 chequeos
+              for i, ((n, u), comb, d, cp) in enumerate(zip(CH,   # 9 chequeos
               [f"{ST['p']}, LC {ST['lc']}"] * 6 + [f"{FA['p']}, LC {FA['lc']}"] * 3,
               [MPt(SIG_S), MPt(TAU_S), MPt(SAL_S), MPt(SWB_S), MPt(SIG_S), MPt(SWCP), MPt(SIG_F), MPt(TAU_F), MPt(SAL_F)],
               [MPt(RN_S, 0), MPt(RN_V, 0), MPt(RN_AL, 0), MPt(RN_AL, 0), MPt(RN_MB, 0), MPt(NU[c] * SA[c], 0), MPt(SIG_D3), MPt(TAU_D, 0), MPt(SIG_D)])))
@@ -187,11 +187,11 @@ tx.append(chequeo(CH[1][0], f"{ST['p']}, LC {ST['lc']}", MPt(TAU_S), MPt(RN_V, 0
 tx.append(paso('Corte en la garganta del bisel', al(r"\tau=\frac{H}{2\,w\,L}", r"\tau=\frac{" + fm(ST['H'], 0) + r"}{2\cdot" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_S, 2) + r"}\le\phi\,0{,}60\,F_{EXX}=0{,}75\cdot0{,}60\cdot" + fm(FEXX, 0) + "=" + MPa(RN_V, 0)),
                'AISC 360-22 t.J2.5, penetración parcial, corte', 'Corte directo repartido en la garganta.'))
 tx.append(chequeo(CH[2][0], f"{ST['p']}, LC {ST['lc']}", MPt(SAL_S), MPt(RN_AL, 0), U_ALA))
-tx.append(paso('Flexión local del ala', al(r"\sigma_{al}=\frac{6\,M/L}{t_f^{\,2}}", r"\sigma_{al}=\frac{6\cdot" + fm(M_S / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_S, 1) + r"}\le\phi\,F_y=" + MPa(RN_AL, 0)),
-               'AISC 360-22 F11 con el módulo elástico de una franja unitaria (lado seguro; D-TR36)', 'El par por unidad de largo entra al ala como franja de ancho unitario.'))
+tx.append(paso('Flexión local del ala', al(r"\sigma_{al}=\frac{6\,H\,(e+t_f/2)/L}{t_f^{\,2}}", r"\sigma_{al}=\frac{6\cdot" + fm(ST["H"] * (E + T_F / 2) / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_S, 1) + r"}\le\phi\,F_y=" + MPa(RN_AL, 0)),
+               'AISC 360-22 F11 con el módulo elástico de una franja unitaria (lado seguro; D-TR36)', 'El par respecto del plano medio del ala, por unidad de largo, entra al ala como franja de ancho unitario.'))
 tx.append(chequeo(CH[3][0], f"{ST['p']}, LC {ST['lc']}", MPt(SWB_S), MPt(RN_AL, 0), U_ALM))
 tx.append(paso('Flexión transversal del alma', al(r"\sigma_{w}=\frac{6\,H\,(b+t_f/2)}{L\,t_w^{\,2}}", r"\sigma_{w}=\frac{6\cdot" + fm(ST['H'], 0) + r"\cdot(" + fm(B, 2) + "+" + fm(T_F / 2, 1) + ")}{" + fm(L, 0) + r"\cdot" + fm(T_W, 1) + r"^2}=\boxed{" + MPa(SWB_S, 1) + r"}\le\phi\,F_y=" + MPa(RN_AL, 0)),
-               'AISC 360-22 F11 con el módulo elástico; equilibrio del ala', 'El par respecto del plano medio del ala pasa al alma; se toma solo el largo del tope, sin reparto a lo largo del HEB (lado seguro).'))
+               'AISC 360-22 F11 con el módulo elástico; equilibrio del ala', 'El par respecto del plano medio del ala pasa al alma; se toma solo el largo del tope, sin reparto a lo largo del HEB. Cubre solo el par que entra por el tope (ver pendientes, sección 9).'))
 tx.append(chequeo(CH[4][0], f"{ST['p']}, LC {ST['lc']}", MPt(SIG_S), MPt(RN_MB, 0), U_MB))
 tx.append(paso('Metal base en la cara de fusión', al(r"\sigma\le\min(0{,}90\,F_y;\ 0{,}75\,F_u)", r"\sigma=\boxed{" + MPa(SIG_S, 1) + r"}\le\min(0{,}90\cdot" + fm(FY, 0) + r";\ 0{,}75\cdot" + fm(FU, 0) + ")=" + MPa(RN_MB, 0)),
                'AISC 360-22 t.J2.5 y J4.1: fluencia (a) y rotura (b); $F_y$ y $F_u$ de IRAM-IAS U 500-503', 'Se toma la tensión de la garganta, mayor que la de la cara de fusión (lado seguro).'))
@@ -207,7 +207,7 @@ tx.append(chequeo(CH[7][0], f"{FA['p']}, LC {FA['lc']}", MPt(TAU_F), MPt(TAU_D, 
 tx.append(paso('Fatiga del bisel en corte', al(r"\tau_f=\frac{H_f}{2\,w\,L}", r"\tau_f=\frac{" + fm(FA['H'] / FA['nu'], 0) + r"}{2\cdot" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_F, 2) + r"}\le\tau_D=" + MPa(TAU_D, 0)),
                'ISO 5049-1 §7, t.24 clase C, $\\kappa=0$', 'Corte por separado (C-5).'))
 tx.append(chequeo(CH[8][0], f"{FA['p']}, LC {FA['lc']}", MPt(SAL_F), MPt(SIG_D), U_FAL))
-tx.append(paso('Fatiga del ala en el pie del bisel', al(r"\sigma_{al,f}=\frac{6\,H_f\,e/L}{t_f^{\,2}}", r"\sigma_{al,f}=\frac{6\cdot" + fm(M_F / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_F, 1) + r"}\le\sigma_D=" + MPa(SIG_D)),
+tx.append(paso('Fatiga del ala en el pie del bisel', al(r"\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}", r"\sigma_{al,f}=\frac{6\cdot" + fm(FA["H"] / FA["nu"] * (E + T_F / 2) / L, 0) + "}{" + fm(T_F, 0) + r"^2}=\boxed{" + MPa(SAL_F, 1) + r"}\le\sigma_D=" + MPa(SIG_D)),
                'ISO 5049-1 §7, t.21 clase C, K4, $\\kappa=0$ (lado seguro; C-5)', 'Flexión local transversal del ala en el pie de la soldadura.'))
 tx.append(r"""\section{Detalle y piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
@@ -220,12 +220,13 @@ Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 500\,mm de riel\\\bottomrule\end
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
 \item S-043 (Supuesto): los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld».
-\item Fatiga del alma del HEB por la flexión transversal que le pasa el tope: sin verificar; va a la memoria de fatiga del puente.
+\item S-051 (Supuesto, abierto): alma del HEB 120 bajo el empuje lateral completo de la rueda. La verificación de la sección 7 cuenta solo el par que entra por el tope. La rueda empuja la barra por encima del tope; la diferencia de par baja al ala por la presión vertical entre barra y ala y llega también al alma, repartida en un largo que esta memoria no define. Falta también la interacción con la carga vertical de la rueda, el corte y la tensión global del HEB, y la torsión del HEB. Se resuelve con el Modelo estructural o con un criterio de reparto fijado por Decisión interna.
+\item Fatiga del alma del HEB por la flexión transversal: sin verificar; va a la memoria de fatiga del puente.
 \item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente, con cargas V19\_Roz.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas y fatiga'), ('Resistencias', 'AISC 360-22 (LRFD)')],
-                'memorias/topes-barra-rodadura/rev-2/calc.py', r'S-043 (calidad de soldadura con solo inspección visual para los casos 351 y 352, sin ensayo de laminación del ala).')
+                'memorias/topes-barra-rodadura/rev-2/calc.py', r'S-043 (calidad de soldadura con solo inspección visual para los casos 351 y 352, sin ensayo de laminación del ala) y S-051 (alma del HEB bajo el empuje lateral completo de la rueda: abierto).')
 vals = dict(titulo='Topes laterales de la barra del carro', subtitulo='Scrapper · cuadrado ⅝″ soldado al ala del HEB 120 con doble bisel',
             titulo_corto='Topes de la barra del carro', rev='2', fecha='15 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-topes-barra-rodadura', vals, porta, "".join(tx))
