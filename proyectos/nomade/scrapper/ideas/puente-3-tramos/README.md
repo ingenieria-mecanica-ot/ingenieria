@@ -5,7 +5,7 @@
 ## Origen
 Fotos de una pasarela peatonal reticulada (15 dic): 3 tramos; cada cordón se empalma con cubrejuntas abulonadas en la cara lateral, al costado de un nudo; cordones superior e inferior de la misma sección (abierta).
 
-Motivo de Fede: mejora estructural y de fabricación. El camión de transporte limita el largo y el peso de cada tramo (dimensión a definir).
+Motivo de Fede: mejora estructural y de fabricación. El camión de transporte mide 13 m de largo: los tramos 3-4-3 (6,15 / 8,2 / 6,15 m) entran. El HEB superior es lo que más problemas trae hoy en el taller (Fede, 15 dic).
 
 ## Datos usados
 - Esfuerzo axial de los cordones, tal cual RISA V19_V2 (7 corridas, LC 8–96, ya ×ν): `esfuerzos_cordones.py`.
@@ -35,6 +35,22 @@ El HEB nunca trabaja a tracción (mínimo −0,8 kN). Paneles de 2,05 m, 10 pane
    - Abajo (tracción): cubrejuntas en alas y alma, con todos los bulones accesibles.
    - Costo: unos +0,2 t por puente frente al tubo inferior.
    - Hay que revisar los apoyos de la cinta y las uniones soldadas de diagonales al ala.
+
+## Sin HEB (pedido de Fede, 15 dic): tubo + planchuela superior
+Larguero superior igual al inferior (tubo 120×120×6,35) con una planchuela soldada arriba en todo el largo, con dos filetes corridos:
+
+| Larguero superior | I (cm⁴) | W mínimo (cm³) | kg/m | Δ peso por puente |
+|---|---|---|---|---|
+| HEB 120 | 864 | 144 | 26,7 | — |
+| Tubo + planchuela 160×12,7 | 1107 | 126 | 37,8 | +0,46 t |
+| Tubo + planchuela 180×9,5 (recomendada) | 1032 | 122 | 35,3 | +0,35 t |
+| Tubo + planchuela 200×12,7 | 1175 | 128 | 41,8 | +0,62 t |
+
+- Los nudos superiores pasan a ser tubo–tubo, iguales a los inferiores. No hay ranuras en el ala, ni R-ALA, ni cartelas G8/G9 (hoy son detalles K4 a fatiga).
+- La barra del riel y los topes van sobre la planchuela; la garra se engancha bajo los vuelos de 30 mm.
+- El empalme es igual en los dos cordones.
+- A verificar: flexión local de la planchuela entre las paredes del tubo (107 mm) bajo la rueda; fatiga de los filetes bajo la rueda; W inferior −15 % frente al HEB.
+- Alternativa más liviana: el tubo solo, con la barra encima de una pared (el tubo cerrado toma la torsión). Necesita planchuelas laterales aparte para los topes y la garra.
 
 ## Para pasar de idea a diseño
 Modelo de RISA con la nueva geometría; tabla de normas (empalmes por contacto y abulonados); límite del camión; esquemas 3D HOY / PROPUESTA.
