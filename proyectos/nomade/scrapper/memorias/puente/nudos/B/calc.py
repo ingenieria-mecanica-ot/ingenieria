@@ -169,10 +169,13 @@ def magnitudes(d, lc, n, R, inst, ext):
     for s in '+-':
         b = R['L' + s]
         for e in ((0, 1) if b['e'] == 'I' else (4, 3)):
-            sig = esquinas(d['S'][b['m']][ix, e], SH)
-            for q in range(4):
-                yield f'rcord@L{s}e{e}q{q}', sig[q]
-                yield f'pcord@L{s}e{e}q{q}', sig[q]
+            f_ = d['S'][b['m']][ix, e]
+            sig = esquinas(f_, SH)
+            # Solo el ala inferior lleva soldaduras (G8 bajo el alma, G5 sobre R-ALA en las puntas del ala):
+            # Mz > 0 tracciona la fibra +y (superior), así que la inferior es sz = −1 (q1, q3); 'w' = eje del alma (G8).
+            for q, v_ in ((1, sig[1]), (3, sig[3]), ('w', -f_[0] * 1e3 / SH['A'] - f_[5] * 1e6 / SH['Sz'])):
+                yield f'rcord@L{s}e{e}q{q}', v_
+                yield f'pcord@L{s}e{e}q{q}', v_
 
 
 TIPO = dict(id='B', roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)
