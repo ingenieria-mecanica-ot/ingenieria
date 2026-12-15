@@ -258,7 +258,7 @@ Carga máxima, caso II & 0{,}75 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
-Cargas & RISA-3D V19\_V2 (contrapeso 35\,kN), dividido por $\nu$\\
+Cargas & RISA-3D V19\_Roz, dividido por $\nu$\\
 Norma & FEM 2.131/2.132 (1997) §4-2.4\\
 Cálculo & \texttt{memorias/rueda-riel-puente/rev-7/calc.py}\\
 Elaboró & \Autor\\
@@ -294,7 +294,7 @@ RISA-3D V19\_V2 & Reacciones de rueda N1, N2, N392, N393; 7 corridas, contrapeso
 \item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
 \item \textbf{C-2}: $p_L$ con la $R_m$ de la rueda; el riel A75 grado 880 es más resistente y no gobierna.
 \item \textbf{C-3}: $C_1$ sin interpolar, con la fila de velocidad de giro igual o mayor (lado seguro).
-\item \textbf{C-4}: la corrida DERECHA-CENTRO se toma de V19\_V2\_Roz; las combinaciones 97 a 132 ($-$BLC 41) dan las mismas reacciones de rueda (diferencia menor que 0,1\,kN).
+\item \textbf{C-4}: las 7 corridas son las de RISA V19\_Roz (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
 \item \textbf{C-5}: los casos I y II de FEM son los casos estructurales I y II del modelo; la sensibilidad a los casos de mecanismo (FEM §2-5) va como control.
 \end{itemize}
 
@@ -383,7 +383,7 @@ N393 & 41{,}9 & 81{,}4 & 68{,}2 & 68{,}6 & 0{,}62 & 0{,}82\\
 \section{Verificaciones}
 \chequeo{Carga máxima}{N392, caso II}{5{,}14\,MPa}{6{,}90\,MPa}{0{,}75}{\okbox}
 \pasofig{Presión media de contacto, caso II}{Lo que aprieta la rueda contra el riel con la carga más alta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,II}}{b\,D}\\[2pt]
-q=\frac{82\,677\,\mathrm{N}}{64{,}33\cdot250\,\mathrm{mm^2}}\\[2pt]
+q=\frac{82\,680\,\mathrm{N}}{64{,}33\cdot250\,\mathrm{mm^2}}\\[2pt]
 q=\boxed{5{,}14\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.75,-0.6) -- (-0.75,-0.08) arc (180:90:0.08) -- (0.67,0) arc (90:0:0.08) -- (0.75,-0.6);
 \draw[thick] (-1.0,0) rectangle (1.0,2.5); \draw[thick] (-1.47,-0.25) rectangle (-1.0,2.5) (1.0,-0.25) rectangle (1.47,2.5);
 \node[font=\tiny] at (0,-0.35) {A75}; \node[font=\tiny] at (0,1.25) {rueda};

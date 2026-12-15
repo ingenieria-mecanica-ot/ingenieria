@@ -1,6 +1,6 @@
-"""Memoria rueda–riel del puente (cargas V19_V2, contrapeso 35 kN): rueda de la testera comercial de 80 t sobre riel A75.
+"""Memoria rueda–riel del puente (cargas RISA V19_Roz): rueda de la testera comercial de 80 t sobre riel A75.
 FEM 2.131/2.132 (1997) §4-2.4, leída el 9 dic 2026 (pág. 4-20 a 4-25; clases T: §2-1.3.2, tabla T.2-1.3.2).
-Cargas: reacciones de las 7 corridas RISA V19_V2 (reacciones_v19.py -> reacciones_v19.json), divididas por ν.
+Cargas: reacciones de las 7 corridas RISA V19_Roz (reacciones_v19.py -> reacciones_v19.json), divididas por ν.
 Uso: python3 reacciones_v19.py (una vez) ; python3 calc.py"""
 import sys, shutil
 from pathlib import Path
@@ -116,7 +116,7 @@ RISA-3D V19\_V2 & Reacciones de rueda N1, N2, N392, N393; 7 corridas, contrapeso
 \item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
 \item \textbf{C-2}: $p_L$ con la $R_m$ de la rueda; el riel A75 grado 880 es más resistente y no gobierna.
 \item \textbf{C-3}: $C_1$ sin interpolar, con la fila de velocidad de giro igual o mayor (lado seguro).
-\item \textbf{C-4}: la corrida DERECHA-CENTRO se toma de V19\_V2\_Roz; las combinaciones 97 a 132 ($-$BLC 41) dan las mismas reacciones de rueda (diferencia menor que 0,1\,kN).
+\item \textbf{C-4}: las 7 corridas son las de RISA V19\_Roz (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
 \item \textbf{C-5}: los casos I y II de FEM son los casos estructurales I y II del modelo; la sensibilidad a los casos de mecanismo (FEM §2-5) va como control.
 \end{itemize}
 """, r"""
@@ -227,7 +227,7 @@ ID & Dato & Valor adoptado & Estado\\\midrule
 \item Control por Shigley §3-19 (contacto de cilindros): falta cotejar la ec.~(3-73) con el PDF.
 \end{itemize}
 """]
-porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_Roz, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
                 'memorias/rueda-riel-puente/rev-7/calc.py', '')
 vals = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Scrapper · puente recuperador, testera de 80\\,t',
             titulo_corto='Rueda--riel del puente', rev='0', fecha='14 de diciembre de 2026', clave='')

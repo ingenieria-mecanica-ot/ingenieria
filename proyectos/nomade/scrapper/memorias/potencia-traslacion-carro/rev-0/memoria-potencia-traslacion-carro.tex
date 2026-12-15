@@ -381,7 +381,7 @@ DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 Adherencia, traslación & \textit{\footnotesize IZQUIERDA, LC~121} & $\mu$ 0{,}144 & 0{,}25 & 0{,}58 & \okbox\\
 Adherencia, retención al excavar & \textit{\footnotesize IZQUIERDA, LC~101} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
-\textbf{Potencia de cada motor} & \textit{\footnotesize RUEDA IZQ - CENTRO DERECHO, LC~42} & 0{,}554\,kW & 0{,}75\,kW & 0{,}74 & \okbox\\
+\textbf{Potencia de cada motor} & \textit{\footnotesize IZQUIERDA, LC~14} & 0{,}552\,kW & 0{,}75\,kW & 0{,}74 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize DCR: relación demanda/capacidad. En negrita, la que gobierna. Fuerzas de RISA divididas por $\nu$: la adherencia y la potencia son condiciones de servicio, no de resistencia.}
 
@@ -403,11 +403,11 @@ Excavación, caso I & I-1 (LC 8--13) & Pesos, excavación (BLC 6--8) e inercia Z
 Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120) & Pesos, excavación anormal (BLC 9--14), traslación del puente & Frenos\\
 \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 7 posiciones de V19\_V2\_Roz (V19\_V2 con el rozamiento cinta--puente, BLC 41; Drive 10.03-Scrapper\textbackslash RISA\textbackslash Reportes\textbackslash V19\_V2\_Roz, 10 y 11 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) tampoco entra (decisión interna D-TR30). La corrida RUEDA IZQ -- CENTRO DERECHO tiene contrapeso de 40\,kN en el modelo (5\,kN más que las otras seis): suma $0{,}03\cdot5=0{,}15$\,kN a la resistencia a la traslación, del lado seguro.}
+{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 7 posiciones de V19\_V2\_Roz (V19\_V2 con el rozamiento cinta--puente, BLC 41; Drive 10.03-Scrapper\textbackslash RISA\textbackslash Reportes\textbackslash V19\_V2\_Roz, 10 y 11 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) tampoco entra (decisión interna D-TR30).}
 
 \subsection{Fuerza de traslación}
 \pasofig{Suma de cortes en X}{Lo que la estructura le pide a la vía en la dirección de traslación: inercia de arranque y esviaje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
-\Sigma V_X=\boxed{1{,}66\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; criterio C-1}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
+\Sigma V_X=\boxed{1{,}80\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; criterio C-1}{\begin{tikzpicture}[scale=0.62]\draw[thick] (0,0) rectangle (2.5,1.5);
 \draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);
 \draw[fill=black] (-0.18,1.43) rectangle (0.18,1.57);
 \draw[fill=black] (2.32,1.43) rectangle (2.68,1.57);
@@ -416,14 +416,14 @@ Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
 \draw[-latex,very thick,bad] (2.6,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$F$};\end{tikzpicture}}
 \paso{Resistencia a la traslación}{Roce de rodadura y de los rodamientos que el modelo no tiene; $\sum P$ es la carga vertical de las 4 ruedas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_t=\mu_t\,\sum P\\[2pt]
-R_t=0{,}03\cdot99{,}6\kN\\[2pt]
-R_t=\boxed{2{,}99\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.2.5 b); criterio C-2}
+R_t=0{,}03\cdot94{,}6\kN\\[2pt]
+R_t=\boxed{2{,}84\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.2.5 b); criterio C-2}
 \paso{Fuerza de traslación}{La mayor de los casos I y II, en las 7 corridas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\Sigma V_X+R_t\\[2pt]
-F=1{,}66+2{,}99\\[2pt]
-F=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA IZQ - CENTRO DERECHO, LC~42}
+F=1{,}80+2{,}84\\[2pt]
+F=\boxed{4{,}64\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA, LC~14}
 
 \subsection{Fuerza en X al excavar, carro quieto}
-\paso{Control de orden de magnitud}{La carga vertical de las 4 ruedas, sin $\nu$, es la del redler, el contrapeso y el carro más el material sobre el redler (L4). Es coherente con los pesos conocidos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Sigma P=99{,}6\kN\\[2pt]
+\paso{Control de orden de magnitud}{La carga vertical de las 4 ruedas, sin $\nu$, es la del redler, el contrapeso y el carro más el material sobre el redler (L4). Es coherente con los pesos conocidos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Sigma P=94{,}6\kN\\[2pt]
 m\,g\approx44{,}1+35+6{,}9\text{ a }9{,}8=86{,}0\text{ a }88{,}9\kN\end{aligned}$\par\vspace{2pt}}{Tercero (redler 4500\,kg); decisión interna D-67 (contrapeso 35\,kN); carro 700 a 1000\,kg (rango del registro del subproyecto; el carro no tiene CAD; solo para este control)}
 
 \pasofig{Fuerza a retener con los frenos}{Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}\\[2pt]
@@ -440,7 +440,7 @@ F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA, LC~98; decisión
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
 Masas rotantes del motor & No se suman a $F$: la rampa del variador se ajusta para que la inercia total (carro y rotores) no supere la del modelo (BLC 15); la inercia del rotor la confirma el Fabricante & Decisión interna D-TR22; supuesto S-C07\\
-Inclinación de la vía & 0{,}120\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$); vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
+Inclinación de la vía & 0{,}114\,kN por cada 1\,‰ de pendiente ($1{,}2\sum P\cdot10^{-3}$); vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
 Viento & No hay: todo va bajo la carpa & Decisión interna (criterio de planta: todo va bajo la carpa)\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -464,12 +464,12 @@ Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 en
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 4 ruedas (M508, M509, M510, M511) & 4 & 0{,}144 & 0{,}55 $\to$ 0{,}75 & 5{,}49 & 0{,}153 & 584 & 1{,}12 & \okbox\\
-2 del lado z = +750 (M508, M511) & 2 & 0{,}067 & 1{,}11 $\to$ 1{,}50 & 5{,}32 & 0{,}180 & 767 & 3{,}32 & \okbox\\
-2 del lado z = −750 (M509, M510) & 2 & 0{,}289 & 1{,}11 $\to$ 1{,}50 & 6{,}79 & 1{,}048 & -- & 5{,}88 & \nobox\\
-2 en el eje x− (M508, M509) & 2 & 0{,}289 & 1{,}11 $\to$ 1{,}50 & 5{,}49 & 0{,}313 & -- & 3{,}15 & \nobox\\
-2 en el eje x+ (M510, M511) & 2 & 0{,}253 & 1{,}11 $\to$ 1{,}50 & 5{,}49 & 0{,}301 & -- & 2{,}17 & \nobox\\
-2 en diagonal (M508, M510) & 2 & 0{,}253 & 1{,}11 $\to$ 1{,}50 & 5{,}49 & 0{,}312 & -- & 2{,}17 & \nobox\\
-2 en la otra diagonal (M509, M511) & 2 & 0{,}289 & 1{,}11 $\to$ 1{,}50 & 5{,}49 & 0{,}398 & -- & 3{,}15 & \nobox\\
+2 del lado z = +750 (M508, M511) & 2 & 0{,}066 & 1{,}10 $\to$ 1{,}50 & 5{,}32 & 0{,}180 & 767 & 3{,}32 & \okbox\\
+2 del lado z = −750 (M509, M510) & 2 & 0{,}289 & 1{,}10 $\to$ 1{,}50 & 6{,}79 & 1{,}048 & -- & 5{,}88 & \nobox\\
+2 en el eje x− (M508, M509) & 2 & 0{,}289 & 1{,}10 $\to$ 1{,}50 & 5{,}49 & 0{,}313 & -- & 3{,}15 & \nobox\\
+2 en el eje x+ (M510, M511) & 2 & 0{,}253 & 1{,}10 $\to$ 1{,}50 & 5{,}49 & 0{,}301 & -- & 2{,}17 & \nobox\\
+2 en diagonal (M508, M510) & 2 & 0{,}253 & 1{,}10 $\to$ 1{,}50 & 5{,}49 & 0{,}312 & -- & 2{,}17 & \nobox\\
+2 en la otra diagonal (M509, M511) & 2 & 0{,}289 & 1{,}10 $\to$ 1{,}50 & 5{,}49 & 0{,}398 & -- & 3{,}15 & \nobox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera. El riel $z=+750$ es el cargado por los pesos propios: el redler (45\,kN) cuelga en $z=+1676$, por fuera de ese riel, y el contrapeso (35\,kN) en $z=-1300$; $45\cdot1{,}676=75\,$kN\,m contra $35\cdot1{,}3=46\,$kN\,m (Modelo estructural, cargas nodales de BLC 2 y 3). Con los pesos de servicio (LC 95) las ruedas del riel $z=+750$ llevan unos 28\,kN y las del $z=-750$, unos 8\,kN.}
 
@@ -488,8 +488,8 @@ Arreglo & Fuera & $\mu$ trasl. & $P_{mot}$ nec./inst. [kW] & $\mu$ excav. & $M_f
 4 ruedas & M509 & 0{,}169 & 0{,}74 / 0{,}75 & 0{,}155 & 611 / 584\\
 4 ruedas & M510 & 0{,}193 & 0{,}74 / 0{,}75 & 0{,}177 & 753 / 584\\
 4 ruedas & M511 & 0{,}193 & 0{,}74 / 0{,}75 & 0{,}245 & 1\,168 / 584\\
-2 del lado z = +750 & M508 & 0{,}133 & 2{,}22 / 1{,}50 & 0{,}409 & --\\
-2 del lado z = +750 & M511 & 0{,}127 & 2{,}22 / 1{,}50 & 0{,}331 & --\\
+2 del lado z = +750 & M508 & 0{,}132 & 2{,}21 / 1{,}50 & 0{,}409 & --\\
+2 del lado z = +750 & M511 & 0{,}127 & 2{,}21 / 1{,}50 & 0{,}331 & --\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize En ningún arreglo los motores que quedan alcanzan con el par de diseño: para retener el carro con un motor fuera de servicio, el par de cada motor tiene que ser el mayor de la última columna.}
 
@@ -497,7 +497,7 @@ Arreglo & Fuera & $\mu$ trasl. & $P_{mot}$ nec./inst. [kW] & $\mu$ excav. & $M_f
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}p{3.2cm} X X@{}}\toprule
 Criterio & 4 motores, 2 por testera & 2 motores en la testera del riel $z=+750$\\\midrule
 Testeras & Iguales e intercambiables; un solo repuesto & Distintas: una motriz y una libre\\
-Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes: cada uno necesita 0{,}74 de 0{,}75\,kW instalados ($\eta=0{,}7$) & El carro sigue trasladándose con el que queda: necesita 2{,}22\,kW contra 1{,}50\,kW instalados\\
+Motor fuera de servicio & El carro sigue trasladándose con los 3 restantes: cada uno necesita 0{,}74 de 0{,}75\,kW instalados ($\eta=0{,}7$) & El carro sigue trasladándose con el que queda: necesita 2{,}21\,kW contra 1{,}50\,kW instalados\\
 Retención con un motor fuera & Con 3 motores la adherencia verifica en 3 de los 4 casos, con un par en la rueda de hasta 1\,168\,N\,m & Con 1 motor la adherencia no verifica\\
 Giro sobre las pestañas al excavar & 1{,}12\,kN por eje & 3{,}32\,kN por eje\\
 Depende del reparto de cargas & No & Sí: funciona solo si el riel $z=+750$ es siempre el cargado, como en las 14 corridas\\
@@ -558,16 +558,16 @@ M_f=\boxed{584\,\mathrm{N\,m}}\quad(11{,}77\,\mathrm{N\,m}\ \text{en el eje del 
 M_{fm}=\frac{584}{49{,}64}\\[2pt]
 M_{fm}=\boxed{11{,}77\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Cálculo; Fabricante ($i$ de la caja F1T3); decisión interna D-TR21}
 \subsection*{Frenado en marcha: rampa del variador}\paso{Aceleración que trae el modelo}{Las combinaciones I-2 tienen la inercia del carro con los dos signos: la mitad de la diferencia entre LC 14 y 15 es la fuerza de inercia. Se toma la menor de las 14 corridas (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a=\frac{|\Sigma V_X^{(14)}-\Sigma V_X^{(15)}|/2}{\Sigma P/g}\\[2pt]
-a=\boxed{0{,}160\,\mathrm{m/s^2}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural (BLC 15, inercia del carro $\pm$)}
+a=\boxed{0{,}168\,\mathrm{m/s^2}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural (BLC 15, inercia del carro $\pm$)}
 \paso{Rampa de arranque y de frenado}{Con esa rampa, el arranque y el frenado en marcha quedan dentro de la traslación ya verificada (adherencia y potencia). El freno se cierra con el carro detenido; en una parada de emergencia con el carro en marcha las ruedas pueden patinar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a_{var}\le a\\[2pt]
-a_{var}\le0{,}16\,\mathrm{m/s^2},\quad t_r\ge\frac{v}{a}=2{,}1\,\mathrm{s},\quad d=\frac{v^2}{2a}=0{,}35\,\mathrm{m}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-TR22}
-\chequeo{Potencia de cada motor}{RUEDA IZQ - CENTRO DERECHO, LC~42}{0{,}554\,kW}{0{,}75\,kW}{0{,}74}{\okbox}
+a_{var}\le0{,}17\,\mathrm{m/s^2},\quad t_r\ge\frac{v}{a}=2{,}0\,\mathrm{s},\quad d=\frac{v^2}{2a}=0{,}33\,\mathrm{m}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-TR22}
+\chequeo{Potencia de cada motor}{IZQUIERDA, LC~14}{0{,}552\,kW}{0{,}75\,kW}{0{,}74}{\okbox}
 \paso{Potencia en las llantas}{Potencia mecánica que llega a la vía.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v\\[2pt]
-P_{ll}=4{,}65\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
+P_{ll}=4{,}64\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
 P_{ll}=\boxed{1{,}55\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-43}
 \paso{Potencia de cada motor}{Se adopta el menor tamaño comercial que cubre la potencia, 0{,}75\,kW; la retención la da el freno; verifica con cualquier motorreductor de rendimiento mayor que 0{,}52.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mot}=\frac{P_{ll}}{n\,\eta}\\[2pt]
 P_{mot}=\frac{1{,}55}{4\cdot0{,}7}\\[2pt]
-P_{mot}=\boxed{0{,}554\kW}\le0{,}75\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
+P_{mot}=\boxed{0{,}552\kW}\le0{,}75\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
 \paso{Par y velocidad de la rueda}{Relación necesaria; la caja F1T3 tiene $i=49{,}64$ y el variador ajusta la velocidad.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=\frac{F}{n}\,r=116\,\mathrm{N\,m}\\[2pt]
 n_r=\frac{v}{\pi D}=31{,}8\,\mathrm{rpm}\\[2pt]
 i=\frac{n_m}{n_r}\approx\boxed{45}\end{aligned}$\par\vspace{2pt}}{Fabricante: motor de 4 polos a 50\,Hz, 1420\,rpm (catálogo 622)}

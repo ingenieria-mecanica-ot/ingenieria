@@ -237,7 +237,7 @@ Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
 Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_Roz. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30). La corrida RUEDA IZQ -- CENTRO DERECHO tiene contrapeso de 40\,kN en el modelo (5\,kN más que las otras seis): suma $0{,}03\cdot5=0{,}15$\,kN a la fuerza de traslación, del lado seguro.}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_Roz. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),

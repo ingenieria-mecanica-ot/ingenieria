@@ -1,4 +1,4 @@
-"""Memoria rueda–riel del carro, formato C (D-89, D-95, D-96, D-TR16): RISA V19_V2 (contrapeso 35 kN), clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
+"""Memoria rueda–riel del carro, formato C (D-89, D-95, D-96, D-TR16): RISA V19_Roz, clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
 dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN), sobre la barra □2¼″ SAE 1045 apoyada en el HEB 120.
 FEM 2.131/2.132 (1997) §4-2.4.1, T.4-2.4.1.3/.4/.5 y §2-1.3.2 (tablas en rueda-riel-puente/rev-7/fem_rueda.py, leídas el 9 y el 14 dic 2026).
 Shigley (9.ª ed. en español) ec. (2-21) S_u = 3,4·HB MPa para aceros, leída el 14 dic 2026.
@@ -14,8 +14,8 @@ from fc import fm, pc, paso, chequeo, al, portada, documento
 from fem_rueda import c1, c2, clase, T_LIM
 
 d = json.load(open(HERE / 'cargas_carro_v19v2.json'))
-NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.0
-CASO = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
+NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con −BLC 41 (V19_Roz)
+CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(54, 69)}
 RUEDA = {'M508': 'A (x−, z=+750)', 'M509': 'B (x−, z=−750)', 'M510': 'C (x+, z=−750)', 'M511': 'D (x+, z=+750)'}
 
 # ---------------- datos
@@ -54,12 +54,12 @@ for m in RUEDA:
     for k, lcs in CASO.items():
         N = [d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d for lc in lcs]
         r[k] = (max(0, min(N)), max(N), (max(0, min(N)) + 2 * max(N)) / 3)   # I-4: rueda despegada -> Pmin = 0
-    up = [(MU * (abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) - e[0] / NU(lc), abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) for p in d for lc in range(8, 69)
+    up = [(MU * (abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) - e[0] / NU(lc), abs(e[2]) / NU(lc) + HG.get((p, lc), 0.0)) for p in d for lc in [*range(8, 69), *range(97, 133)]
           for e in [d[p]['E'][m][str(lc)]['I']] if e[0] >= 0]
     r['Hmax'] = max(h for _, h in up); r['up'] = max(u for u, _ in up)
     r['upmu'] = {mu: max(u + (mu - MU) * h for u, h in up) for mu in (0.3, 0.5)}
     lmin = lambda lcs: min(d[p]['E'][m][str(lc)]['I'][0] / NU(lc) for p in d for lc in lcs)
-    r['lift_I'] = lmin(range(8, 18)); r['lift_II'] = lmin(range(18, 54)); r['lift_III'] = lmin(range(54, 69))
+    r['lift_I'] = lmin(range(8, 18)); r['lift_II'] = lmin([*range(18, 54), *range(97, 133)]); r['lift_III'] = lmin(range(54, 69))
     filas.append(r)
 def usos(r, pl, Dd=D, C=C1):
     return r['II'][2] * 1e3 / (b * Dd) / (1.38 * pl), r['I'][2] * 1e3 / (b * Dd) / (pl * C * c2(T_C))
@@ -255,7 +255,7 @@ S5 (S-C03) & $R_m$ de la rueda FORVIS & """ + fm(RM[FOR], 0) + r"""\,MPa (262 BH
 \item Corrida del carro solo: confirmaría el giro de traslación (criterio C-5); no la hay.
 \end{itemize}
 """]
-porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_Roz, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
                 'memorias/rueda-riel-carro/rev-5/calc.py', 'S2 (canto de la barra), S3 y S5 (material de la rueda), S4 (material de la barra).')
 vals = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Scrapper · Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045',
             titulo_corto='Rueda--riel del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
