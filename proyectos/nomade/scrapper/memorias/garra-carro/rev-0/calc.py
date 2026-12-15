@@ -16,8 +16,9 @@ E_F, L_EF, E_L, E_P, T, LP, TF = A['e_f'], A['L_eff'], P['e_l'], P['e_p'], G.T_P
 POS_M, B_M, LC_M = max(((p, b, lc) for p, v in G.C.items() for b in v['carro'] for lc in v['carro'][b]['E'] if not 93 < int(lc) < 97),
                        key=lambda k: G.tiro(G.C[k[0]]['carro'], k[1], k[2]))
 C_A, C_M = f"{A['pos'][:-3]}, LC {A['lc']}", f"{POS_M[:-3]}, LC {LC_M}"
+S_YM = 6 * F_M * E_F / (L_EF * TF**2)             # flexión local AISC con el tiro máximo (su combinación peor)
 S_Y, S_X, S_CP, S_L, S_P = A['sy'], A['sx'], A['scp'], P['labio'], P['pierna']
-CH = [('Ala del HEB, flexión local bajo el patín (AISC F11)', S_Y / (PHI * FY_A), C_A, S_Y, PHI * FY_A, FY_A * NU_A / S_Y),
+CH = [('Ala del HEB, flexión local bajo el patín (AISC F11)', S_YM / (PHI * FY_A), C_M, S_YM, PHI * FY_A, FY_A * NU_M / S_YM),
       ('Ala del HEB, tensión de comparación (ISO §5.3, control)', S_CP / FY_A, C_A, S_CP, FY_A, FY_A * NU_A / S_CP),
       ('Labio de la garra, flexión (AISC F11)', S_L / (PHI * FY_G), C_M, S_L, PHI * FY_G, FY_G * NU_M / S_L),
       ('Pierna de la garra, tracción y flexión (AISC F11)', S_P / (PHI * FY_G), C_M, S_P, PHI * FY_G, FY_G * NU_M / S_P)]
@@ -55,7 +56,7 @@ ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V19\_
 AISC 360-22 & Resistencia: F11 (flexión de chapas) y tabla J2.5 (soldadura de penetración completa: gobierna el metal base) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24: ala del HEB ($e\le16$) y chapa de 1″ ($16<e\le40$)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item C-1. Tiro de cada garra: la tracción del vínculo de su rueda en el Modelo estructural, por combinación. Incluye la carga de punta apoyada con el peso completo (ISO §3.3.2, sin dispositivo limitador; Decisión interna D-TR30).
+\item C-1. Tiro de cada garra: la tracción del vínculo de su rueda en el Modelo estructural, por combinación. Incluye la carga de punta apoyada con el peso completo (ISO §3.3.2, sin dispositivo limitador; Decisión interna D-TR42).
 \item C-2. En los casos I y II ninguna rueda se levanta con el contrapeso de 35\,kN: la garra no trabaja en servicio y no se verifica a fatiga.
 \item C-3. Las dos garras de cada riel toman cada una su tiro. Para eso el juego vertical se iguala con lainas en las cuatro garras. Si una sola tomara todo el lado, el ala no verifica (DCR """ + fm(UNA['u'], 2) + r""").
 \item C-4. El tiro entra al ala en el centro del contacto, con el carro corrido hacia afuera, y se reparte a 45° hasta el pie del radio del alma (Decisión interna D-TR23).
@@ -96,9 +97,9 @@ tx.append(paso('Tiro máximo de una garra', al(r"F=\boxed{" + kN(F_M) + "}"), f"
 tx.append(paso('Tiro en la combinación que gobierna el ala', al(r"F=\boxed{" + kN(F_A) + r"}\qquad\sigma_x=\boxed{" + MPa(S_X) + "}"),
                f"Modelo estructural: {C_A}, vínculo {A['b']}", 'El ala se verifica con el tiro y la tensión longitudinal de una misma combinación.'))
 tx.append(r"\section{Verificaciones}" + "\n")
-tx.append(chequeo(CH[0][0], C_A, MPt(S_Y), MPt(PHI * FY_A, 0), CH[0][1]))
-tx.append(paso('Flexión local del ala', al(r"\sigma_y=\frac{6\,F\,e_f}{L_{ef}\,t_f^{\,2}}", r"\sigma_y=\frac{6\cdot" + fm(F_A, 0) + r"\cdot" + fm(E_F, 1) + "}{" + fm(L_EF, 0) + r"\cdot" + fm(TF, 0) + r"^2}=\boxed{" + MPa(S_Y) + r"}\le\phi F_y=" + fm(PHI, 2) + r"\cdot" + fm(FY_A, 0) + "=" + MPa(PHI * FY_A, 0)),
-               'AISC 360-22 F11 con el módulo elástico; C-4', 'El ala trabaja como voladizo desde el pie del radio del alma.'))
+tx.append(chequeo(CH[0][0], C_M, MPt(S_YM), MPt(PHI * FY_A, 0), CH[0][1]))
+tx.append(paso('Flexión local del ala', al(r"\sigma_y=\frac{6\,F\,e_f}{L_{ef}\,t_f^{\,2}}", r"\sigma_y=\frac{6\cdot" + fm(F_M, 0) + r"\cdot" + fm(E_F, 1) + "}{" + fm(L_EF, 0) + r"\cdot" + fm(TF, 0) + r"^2}=\boxed{" + MPa(S_YM) + r"}\le\phi F_y=" + fm(PHI, 2) + r"\cdot" + fm(FY_A, 0) + "=" + MPa(PHI * FY_A, 0)),
+               'AISC 360-22 F11 con el módulo elástico; C-4', 'El ala trabaja como voladizo desde el pie del radio del alma. Se usa el tiro máximo de la garra.'))
 tx.append(chequeo(CH[1][0], C_A, MPt(S_CP), MPt(FY_A, 0), CH[1][1]))
 tx.append(paso('Tensión de comparación', al(r"\sigma_{cp}=\sqrt{\sigma_x^2+\sigma_y^2+|\sigma_x\,\sigma_y|}", r"\sigma_{cp}=\sqrt{" + fm(S_X, 1) + "^2+" + fm(S_Y, 1) + "^2+" + fm(S_X, 1) + r"\cdot" + fm(S_Y, 1) + r"}=\boxed{" + MPa(S_CP) + r"}\le F_y=" + MPa(FY_A, 0)),
                'ISO 5049-1 §5.3; D-65', 'Tensiones con $\\nu$ contra la fluencia sin dividir. Se toman con signos opuestos, que es lo más desfavorable.'))

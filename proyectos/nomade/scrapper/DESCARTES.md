@@ -145,3 +145,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Topes ⅝″ con bisel HV de 12,9 mm (talón 3) | Verificaba (fatiga del bisel 0,40), pero exige más amolado y soldadura. Reemplazado por bisel de 10 mm (D-TR37, fatiga 0,66). Bisel de 9 mm: 0,81, sin margen. | 15 dic 2026 |
 | Topes ⅝″ con bisel HV de 10 mm de un solo lado (D-TR37) | Verificaba (fatiga 0,66), pero el comentario de AISC 360-22 J2.1b desaconseja el bisel parcial de un lado con giro sobre el pie, y el talón de 5,9 no cumple la «K-weld» de la ISO t.9. Reemplazado por el doble bisel de 6,5 (D-TR39, 15 dic). |
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
+
+- **Garra del puente: montura de dos mordazas en J con bulón M20 transversal al riel (15 dic).** Descartada por la revisión independiente: el bulón atraviesa la mordaza por el canto (agujero de 22 en chapa de 25,4: 1,7 mm de pared), no es fabricable; además faltaba el equilibrio del momento de cada mordaza. Se rehace con el agujero perpendicular a la chapa (bulón paralelo al riel).
