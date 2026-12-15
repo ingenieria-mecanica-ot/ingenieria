@@ -31,8 +31,8 @@ G = dict(
             (-46.27, -107.5), (46.27, -107.5), (-46.27, 107.5), (46.27, 107.5)],
     # cordón 120×120: eje y_STEP −975 (12,5 mm debajo del centro del grupo)
     eje_cordon=(-750.0, -975.0),
-    # bulón ISO 7412 M20×60 10.9 + arandela ISO 7416 (4,1 mm); cabeza en z −10167,05
-    d=20.0, P=2.5, As=245.0, L_bulon=60.0, t_arand=4.1, t_web=15.9,
+    # bulón M20×45 10.9 EN 14399-4 (HV) + arandela EN 14399-6 (4,1 mm); cabeza en z −10167,05 (D-114)
+    d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.1, t_web=15.9,
     # cartelas (½″): G1 horizontal (cruz de piso), G2 vertical (Pratt). Borde soldado a G en z −10183,55
     # tramo del borde de cada cartela que apoya sobre G (G1 sobresale de G hasta x −526,89; G2 hasta y −669,98)
     G1=dict(t=12.7, y=-975.0, x=(-680.0, -600.0), x_fin=-526.89),
@@ -66,7 +66,7 @@ def Na(caso):
 # ------------------------------------------------------------------ barrido de rosca (perfil básico M20×2,5)
 D2 = G['d'] - 0.649519 * G['P']                         # diámetro de flancos del perfil básico
 ANCHO = G['P'] / 2 + (G['d'] - D2) * math.tan(math.radians(30))   # ancho del filete interior al diámetro d
-LE_UT = G['tUT'] - G['P']                               # S-UA5-03: engrane = espesor de la base menos un paso
+LE_UT = G['L_bulon'] - G['t_arand'] - G['tG'] - 2 * G['P']   # engrane: largo dentro de la base menos un paso de entrada y uno de punta
 L_ROSCA_LIBRE = G['L_bulon'] - G['t_arand'] - G['tG'] - G['tUT']  # largo que sobresale detrás de la base
 
 

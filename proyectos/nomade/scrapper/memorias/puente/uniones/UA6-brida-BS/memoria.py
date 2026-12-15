@@ -199,7 +199,7 @@ def main():
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control y fatiga)',
               'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN', 'STEP del 7 dic 2026 (10.03 - Scrapper)',
               'memorias/puente/uniones/UA6-brida-BS/calc.py',
-              'S-UA6-01 (bulón totalmente roscado), S-UA6-02 (agujeros en la tapa de la testera o bulón M20$\\times$45), '
+              'S-UA6-01 (largo de la caña del bulón), '
               'S-T07 (material de la testera), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN2 (contrapeso 40~kN en una posición); '
               'interpretaciones I-UA6-1 a I-UA6-8.')
 
@@ -208,7 +208,7 @@ def main():
 Se verifica a resistencia estática y a fatiga la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$60 10.9 con arandela ISO 7416.
+\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 EN 14399-4 (sistema HV) con arandela EN 14399-6 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
 \item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera, y fatiga.
 \item \textbf{Fuera del alcance:} los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
 \end{itemize}
@@ -275,7 +275,7 @@ La geometría se mide en el STEP del CAD (7 dic 2026): contornos de chapa, aguje
 \begin{enumerate}[nosep]
 \item Caras de contacto BS-G/BS-UT sin pintura ni aceite, con laminación limpia (clase A, $\mu = 0{,}30$).
 \item Apriete controlado a 155~kN con llave calibrada y marca de apriete; bulones nuevos en cada mudanza.
-\item Bulón con rosca hasta a lo sumo 16,7~mm bajo la cabeza (Supuesto S-UA6-01).
+\item Bulón con caña lisa de a lo sumo 16,7~mm bajo la cabeza (Supuesto S-UA6-01).
 \end{enumerate}
 """)
     d.add(r"\section{Nomenclatura}" + "\n" + tabla('Símbolo & Unidad & Significado & Origen', [
@@ -407,15 +407,15 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
                'AISC 360-22 J3.5, t.J3.4M', 'El mínimo está en las esquinas redondeadas (R\\,31,75): agujero a 2,5~mm del centro del radio.'))
     d.add(paso('Distancia máxima al borde', al(r"e &= 30\mm \le \min(12\,t;\ 150) = 150\mm"), 'AISC 360-22 J3.6', ''))
     # R1
-    d.add(chequeo('R1 · Barrido de rosca de BS-UT: jerarquía', 'Geometría y materiales', f"{kN(g['R_bulon'])} kN", f"{kN(g['R_barrido_nom']['M20x60'])} kN", g['R1']['dcr']))
+    d.add(chequeo('R1 · Barrido de rosca de BS-UT: jerarquía', 'Geometría y materiales', f"{kN(g['R_bulon'])} kN", f"{kN(g['R_barrido_nom']['M20x45'])} kN", g['R1']['dcr']))
     d.add(paso('Área de barrido de la rosca interior', al(rf"D_2 &= d - 0{{,}}6495\,P = 20 - 0{{,}}6495\cdot2{{,}}5 = {fm(g['D2'],3)}\mm",
                                                           rf"A_{{SN}} &= \frac{{\pi\,d\,\left[P/2 + (d - D_2)\tan30^\circ\right]}}{{P}} = \boxed{{{fm(g['A_SN'],2)}\mm^2/\mathrm{{mm}}}}"),
                'Perfil básico M20$\\times$2,5; I-UA6-3', 'Cilindro de diámetro $d$ por donde se cortan los filetes de la rosca de BS-UT.'))
-    d.add(paso('Largo de engrane', al(rf"L_e &= t^{{UT}} - P = 31{{,}}75 - 2{{,}}5 = {fm(g['LE']['M20x60'],2)}\mm"),
-               'CAD; I-UA6-3', 'La punta del M20$\\times$60 sale de BS-UT (Supuesto S-UA6-02); se descuenta un paso por el avellanado de entrada.'))
+    d.add(paso('Largo de engrane', al(rf"L_e &= L - t_{{ar}} - t^{{G}} - 2P = 45 - 4{{,}}0 - 12{{,}}7 - 2\cdot2{{,}}5 = {fm(g['LE']['M20x45'],2)}\mm"),
+               'CAD; I-UA6-3', 'La punta del M20$\\times$45 queda dentro de BS-UT; se descuenta un paso por el avellanado de entrada y uno por la punta.'))
     d.add(paso('Rotura del bulón contra barrido de la rosca', al(rf"R_{{b}} &= A_s\,R_{{m,\max}} = 245\cdot1200 = {kN(g['R_bulon'])}\kN",
-                                                                 rf"R_{{n,b}} &= 0{{,}}6\,F_u^{{UT}}A_{{SN}}L_e = 0{{,}}6\cdot490\cdot{fm(g['A_SN'],2)}\cdot{fm(g['LE']['M20x60'],2)} = {kN(g['R_barrido_nom']['M20x60'])}\kN",
-                                                                 rf"U &= R_b/R_{{n,b}} = \boxed{{{fm(g['R1']['dcr'],3)}}}\quad(\text{{con M20}}\times\text{{45}}:\ L_e = {fm(g['LE']['M20x45'],1)}\mm,\ U = {fm(g['R1']['dcr45'],3)})"),
+                                                                 rf"R_{{n,b}} &= 0{{,}}6\,F_u^{{UT}}A_{{SN}}L_e = 0{{,}}6\cdot490\cdot{fm(g['A_SN'],2)}\cdot{fm(g['LE']['M20x45'],2)} = {kN(g['R_barrido_nom']['M20x45'])}\kN",
+                                                                 rf"U &= R_b/R_{{n,b}} = \boxed{{{fm(g['R1']['dcr'],3)}}}"),
                'AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3; Decisión interna D-19', 'Valores nominales: el bulón más resistente posible rompe antes que la rosca de la base.'))
     # R2
     r = E['R2']
@@ -477,8 +477,7 @@ Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma 
 
     # 8 supuestos
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', [
-        r'S-UA6-01 & Rosca del bulón & Hasta a lo sumo 16,7~mm bajo la cabeza (bulón totalmente roscado); plano de corte por la rosca & El largo roscado no figura en el CAD; con caña lisa el bulón no entra en la rosca de BS-UT & a verificar',
-        r'S-UA6-02 & Punta del bulón & El M20$\times$60 entra 11,5~mm en la tapa de la testera: agujeros $\varnothing$22 en la tapa (Decisión interna D-21) o bulón M20$\times$45 (barrido verificado con ambos) & CAD: la tapa no tiene agujeros & a definir',
+        r'S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45; a confirmar con el certificado del lote & a verificar',
         r'S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar',
         r'S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar',
         r'S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0,8) & Modelo estructural & a verificar',

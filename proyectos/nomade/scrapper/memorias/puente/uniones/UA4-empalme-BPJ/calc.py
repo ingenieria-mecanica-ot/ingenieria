@@ -55,7 +55,8 @@ s_b = sorted({round(abs((b['caja'][2] + b['caja'][5]) / 2)) for b in _bul})     
 shank = [c for b in _bul for c in b['cilindros'] if c['r'] == 10.0][0]
 x_punta = shank['caja'][0]                                         # 708,15
 x_R_int = _R['caja'][0]                                            # 715
-L_fuera = round(x_R_int - x_punta, 2)                              # largo del bulón fuera de R
+L_BUL = 50.0                                                       # M20×50 EN 14399-4 (D-114); el STEP tiene M20×60
+L_fuera = round(x_R_int - x_punta - (60.0 - L_BUL), 2)             # negativo: la punta queda dentro de R
 lim_web = (hH / 2 - tf)                                            # del eje del alma a la cara interior del ala (49)
 assert s_b == [35, 95, 155] and abs(Lp - 400) < 0.5 and abs(hp - 70) < 0.5
 
@@ -516,7 +517,7 @@ def j14b2(Pu):
 # ------------------------------------------------------------------ barrido de rosca
 def barrido():
     ASN = math.pi * d_b * 7 / 8                       # mm²/mm de engrane (perfil básico, d nominal)
-    Le = tR - P_rosca
+    Le = tR + min(L_fuera, 0.0) - 2 * P_rosca          # largo dentro de R menos un paso de entrada y uno de punta
     Rstr = 0.6 * FuR * ASN * Le
     Fb = As * Rm_max
     u = Fb / Rstr

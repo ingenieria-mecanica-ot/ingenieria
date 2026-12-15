@@ -6,7 +6,7 @@ Unidades internas: N, mm, MPa (N·mm para momentos). RISA entrega kN y kN·m.
 Fuentes:
   - Geometría: STEP 10.03 (7 dic 2026): contornos de puente/lib/step_chapas.json (BSR-G, BSR-UT, BSR-G-G1, N1),
     caja orientada del tubo «Refuerzo 80x80x6.35» (step_solidos.json) y caras cilíndricas de agujeros y bulones
-    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón ISO 7412 M20×60, arandela ISO 7416 de 4 mm).
+    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón M20×60 en el STEP, arandela de 4 mm; bulón adoptado M20×45 EN 14399-4, D-114).
   - Esfuerzos: RISA V19_Roz (estática, LC 8–68 y 97–132) y V19_V2 (fatiga, LC 8–17 ÷ 1,5); extremo J de las barras
     M265 (nudo N4) y M272 (nudo N3), grupo «1_Refuerzo Puente C80», con puente/lib/nudo.py.
   - Normas leídas en la sesión (15 dic 2026): AISC 360-22 D2, t.D3.1 (caso 5), F11, J2.2b (t.J2.4), J2.4 (J2-4, t.J2.5),
@@ -35,8 +35,9 @@ N_B = len(BUL)
 T_G, T_UT, T_G1, T_N1, T_ARAND = 12.70, 31.75, 12.69, 12.69, 4.0  # espesores medidos (STEP)
 T_TAPA = 15.9                             # tapa de la testera bajo UT (STEP: y −790,9 a −775,0)
 G_HALF, G_R = 110.0, 31.75                # G y UT: 220 × 220 con esquinas R 31,75 (centros de arco a ±78,25)
-LB = 60.0                                 # largo del bulón bajo cabeza
-PROTR = LB - T_ARAND - T_G - T_UT         # lo que el bulón pasa por debajo de UT (entra en la tapa de la testera)
+LB = 45.0                                 # largo del bulón bajo cabeza: M20×45 EN 14399-4 (D-114)
+PROTR = LB - T_ARAND - T_G - T_UT         # negativo: la punta queda dentro de UT y la tapa de la testera no se agujerea
+L_E = LB - T_ARAND - T_G - 2 * P_ROSCA    # engrane: largo dentro de UT menos un paso de entrada y uno de punta
 LG = T_ARAND + T_G                        # largo de apriete: arandela + G (la rosca resiste en UT)
 # G1 (plano x_loc = ±6,35) en coordenadas (z_loc, y_loc), del contorno del STEP
 G1_POLI = [(-74.8, 127.9), (-74.8, 12.7), (70.0, 12.7), (70.0, 151.6), (12.0, 151.6)]
@@ -253,7 +254,7 @@ def chequeos(F, M, cs):
                 best = r
         R[cid] = best or dict(dcr=0.0, dem=0.0, cap=1.0, i=0, lcl=30.0, t=tp, Fu=fu)
     # B7 barrido de la rosca de UT (J4.2 rotura por corte sobre el área de la rosca)
-    rn_str = 0.60 * FU_UT * ASN_MM * T_UT
+    rn_str = 0.60 * FU_UT * ASN_MM * L_E
     dem = TB + tt
     R['B7'] = dict(dcr=dem / (PHI['str'] * rn_str), dem=dem, cap=PHI['str'] * rn_str, i=i_t, tt=tt)
     # B8 bloque de corte en G (J4.3): |V| total contra el menor de los dos bloques
@@ -411,8 +412,8 @@ def geometria():
 
 def jerarquia():
     """Barrido nominal de la rosca de UT contra la rotura del bulón (criterio del proyecto: el bulón rompe antes)."""
-    rn_int = 0.60 * FU_UT * ASN_MM * T_UT
-    rn_ext = 0.60 * FU_B * ASB_MM * T_UT
+    rn_int = 0.60 * FU_UT * ASN_MM * L_E
+    rn_ext = 0.60 * FU_B * ASB_MM * L_E
     bul_max = AS * RM_MAX
     le_min = bul_max / (0.60 * FU_UT * ASN_MM)
     return dict(rn_int=rn_int, rn_ext=rn_ext, bul_max=bul_max, fs=rn_int / bul_max, le_min=le_min)

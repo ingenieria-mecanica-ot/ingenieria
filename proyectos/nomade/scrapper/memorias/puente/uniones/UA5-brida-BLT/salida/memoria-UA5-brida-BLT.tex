@@ -277,7 +277,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-U08 (análisis directo), S-048 (corrimiento STEP--RISA), S-PN2 (una posición con 40~kN), S-UA5-01 (reparto por barra), S-UA5-02 (superficies de contacto), S-UA5-03 (bulón roscado y agujeros de la testera), S-UA5-04 (sin palanca), S-UA5-05 (material de la testera).\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-U08 (análisis directo), S-048 (corrimiento STEP--RISA), S-PN2 (una posición con 40~kN), S-UA5-01 (reparto por barra), S-UA5-02 (superficies de contacto), S-UA5-04 (sin palanca), S-UA5-05 (material de la testera).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -331,9 +331,8 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 \node[rotulo,fill=white,inner sep=1pt] at (150,100) {cordón};
 \end{tikzpicture}\caption{Brida BLT vista desde el puente: placa G, base UT detrás (oculta), cordón y cartelas en corte. Cotas en mm, del STEP, desde los bordes de G.}\label{fig:esq}\end{figure}\begin{figure}[H]\centering
 \begin{tikzpicture}[x=0.3mm,y=0.3mm,font=\footnotesize]
-% alma de la testera (comercial) en corte, con el agujero sin rosca frente al bulón
+% alma de la testera (comercial) en corte, sin agujeros
 \fill[pattern={Lines[angle=45,distance=3.2pt,line width=0.35pt]},pattern color=black!50] (-15.9,-40) rectangle (0,450);
-\fill[white] (-15.9,234) rectangle (0,256);
 \draw[sg/visible] (0,-40) -- (0,450); \draw[sg/fina] (-15.9,-40) -- (-15.9,450);
 \node[rotulo,rotate=90] at (-30,120) {alma de la testera};
 % base UT y placa G
@@ -349,7 +348,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 % bulón de la fila superior: arandela, cabeza y caña roscada
 \draw[arandela] (44.45,235) rectangle (48.55,255);
 \draw[hex] (48.55,228) rectangle (61.05,262);
-\draw[bulon] (-11.45,235) rectangle (44.45,255);
+\draw[bulon] (3.55,235) rectangle (44.45,255);
 \draw[eje gris] (-25,245) -- (75,245);
 \draw[eje gris] (-25,125) -- (245,125);
 % cotas desde las caras de las piezas
@@ -368,7 +367,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 \node[anchor=east,inner sep=1pt] at (-88,371) {z8};
 \node[rotulo] at (16,140) {UT}; \node[rotulo] at (38,30) {G}; \node[rotulo] at (110,300) {G2};
 \node[rotulo] at (150,125) {cordón};
-\end{tikzpicture}\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$60 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}\begin{table}[H]\centering\small
+\end{tikzpicture}\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$45 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}\begin{table}[H]\centering\small
 \caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule
 Rev. & Fecha & Alcance\\\midrule
@@ -402,7 +401,7 @@ Placa G (BLT-G) & $b^G\times h^G\times t^G$ & 300 $\times$ 325 $\times$ 12,7 mm,
  & agujeros & 8 $\times$ Ø22 (estándar para M20) & CAD; AISC t.~J3.3M\\
 Base UT (BLT-UT) & $b^{UT}\times h^{UT}\times t^{UT}$ & 250 $\times$ 275 $\times$ 31,75 mm, roscada M20 & CAD (STEP)\\
  & $F_y^{UT}$ / $F_u^{UT}$ & 345 / 490 MPa (F-36, $16<e\le40$) & Norma: IRAM-IAS U 500-503 t.~1\\
-Bulones & M20 10.9 ISO 7412 $\times$ 60, arandela ISO 7416 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; ISO 5049-1 t.~14\\
+Bulones & M20$\times$45 10.9 EN 14399-4 (sistema HV), arandela EN 14399-6 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114; ISO 5049-1 t.~14\\
  & $R_m$ / $R_{p0,2}$ & 1000--1200 / 900 MPa & ISO 5049-1 t.~16 (nota)\\
  & precarga $F$ & 155 kN ($\sigma_F=0{,}7R_{p0,2}$) & ISO 5049-1 t.~14; Decisión interna (9 dic)\\
 Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)\\
@@ -445,7 +444,7 @@ Deslizamiento G--UT & AISC J3.9, J3.10 & LC 8 (I) & 0{,}22 & 0{,}22 & \cumple\\
 Placa G: aplastamiento y desgarro & AISC J3.11 & LC 31 (II) & 0{,}11 & 0{,}11 & \cumple\\
 Placa G: corte de la sección bruta & AISC J4.2 & LC 8 (I) & 0{,}13 & 0{,}13 & \cumple\\
 Base UT: flexión junto al filete & AISC F11 & LC 30 (II) & 0{,}08 & 0{,}08 & \cumple\\
-Base UT: barrido de la rosca & AISC J4.2 & LC 30 (II) & 0{,}06 & 0{,}06 & \cumple\\
+Base UT: barrido de la rosca & AISC J4.2 & LC 30 (II) & 0{,}07 & 0{,}07 & \cumple\\
 Filete base UT--testera (z 8) & AISC J2.4 & LC 31 (II) & 0{,}18 & 0{,}18 & \cumple\\
 ISO: deslizamiento (control) & ISO §6.3.1 & LC 55 (III) & 0{,}26 & 0{,}26 & \cumple\\
 ISO: tracción adicional del bulón (control) & ISO §6.3.2 & LC 30 (II) & 0{,}32 & 0{,}32 & \cumple\\
@@ -506,14 +505,14 @@ U &= \frac{M_f}{\phi M_n} = \boxed{0{,}853}\quad(\text{sin }\phi:\ 0{,}768),\qqu
 \chequeo{Base UT: flexión junto al filete}{LC 30 (caso II, $\nu$ = 1{,}33) · Derecha · N17}{$1{,}185\kNm$}{$14{,}594\kNm$}{0{,}08}{\okbox}
 \paso{Franja entre el filete del borde y la fila vecina}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f &= \textstyle\sum T_i\,e = 1{,}185\kNm,\qquad e = 30{,}0\mm,\quad b_{ef} = 4\,e\,n = 186\mm\\[2pt]
 \phi M_n &= 0{,}90\,F_y^{UT}\frac{b_{ef}(t^{UT})^2}{4} = 0{,}90\cdot345\cdot\frac{186\cdot31{,}75^2}{4} = 14{,}59\kNm,\qquad U = \boxed{0{,}081}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; I-UA5-05}
-\chequeo{Base UT: barrido de la rosca}{LC 30 (caso II, $\nu$ = 1{,}33) · Derecha · N17}{$20{,}3\kN$}{$354{,}6\kN$}{0{,}06}{\okbox}
+\chequeo{Base UT: barrido de la rosca}{LC 30 (caso II, $\nu$ = 1{,}33) · Derecha · N17}{$20{,}3\kN$}{$281{,}2\kN$}{0{,}07}{\okbox}
 \paso{Área de barrido de la rosca interior}{Superficie cilíndrica de diámetro $d$ por donde se cortarían los filetes de la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D_2 &= d - 0{,}6495\,P = 20 - 0{,}6495\cdot2{,}5 = 18{,}376\mm\\[2pt]
-L_e &= t^{UT} - P = 31{,}75 - 2{,}5 = 29{,}25\mm\\[2pt]
-A_{sn} &= \pi\,d\,L_e\,\frac{P/2 + (d-D_2)\tan30^\circ}{P} = \pi\cdot20\cdot29{,}25\cdot\frac{2{,}187}{2{,}5} = \boxed{1\,608\,\mathrm{mm^2}}\end{aligned}$\par\vspace{2pt}}{Perfil básico de la rosca métrica (designación M20$\times$2,5); I-UA5-03; Supuesto S-UA5-03}
-\paso{Resistencia al barrido}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u^{UT}A_{sn} = 0{,}75\cdot0{,}60\cdot490\cdot1\,608 = \boxed{354{,}6\kN}\\[2pt]
-U &= \frac{T_i}{\phi R_n} = \frac{20{,}29}{354{,}6} = \boxed{0{,}057},\qquad n = 31{,}0\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4)}
-\paso{Jerarquía: el bulón rompe antes que la rosca de la base}{Ni con el apriete máximo ni con la rotura del bulón se barre la rosca de la base; la testera no trabaja como tuerca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_s R_{m,\text{máx}} &= 245\cdot1200 = 294{,}0\kN,\qquad 0{,}60\,F_u^{UT}A_{sn} = 472{,}8\kN\\[2pt]
-\frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}A_{sn}} &= \boxed{0{,}62} < 1,\qquad L_{e,\text{mín}} = \frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}\pi d\,(\ldots)/P} = 18{,}2\mm\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~16 (nota); criterio del subproyecto: la rosca no se barre}
+L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4{,}1 - 12{,}7 - 2\cdot2{,}5 = 23{,}20\mm\\[2pt]
+A_{sn} &= \pi\,d\,L_e\,\frac{P/2 + (d-D_2)\tan30^\circ}{P} = \pi\cdot20\cdot23{,}20\cdot\frac{2{,}187}{2{,}5} = \boxed{1\,275\,\mathrm{mm^2}}\end{aligned}$\par\vspace{2pt}}{Perfil básico de la rosca métrica (designación M20$\times$2,5); I-UA5-03; Decisión interna D-114}
+\paso{Resistencia al barrido}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u^{UT}A_{sn} = 0{,}75\cdot0{,}60\cdot490\cdot1\,275 = \boxed{281{,}2\kN}\\[2pt]
+U &= \frac{T_i}{\phi R_n} = \frac{20{,}29}{281{,}2} = \boxed{0{,}072},\qquad n = 24{,}6\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4)}
+\paso{Jerarquía: el bulón rompe antes que la rosca de la base}{Ni con el apriete máximo ni con la rotura del bulón se barre la rosca de la base; la testera no trabaja como tuerca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_s R_{m,\text{máx}} &= 245\cdot1200 = 294{,}0\kN,\qquad 0{,}60\,F_u^{UT}A_{sn} = 375{,}0\kN\\[2pt]
+\frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}A_{sn}} &= \boxed{0{,}78} < 1,\qquad L_{e,\text{mín}} = \frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}\pi d\,(\ldots)/P} = 18{,}2\mm\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~16 (nota); criterio del subproyecto: la rosca no se barre}
 \chequeo{Filete base UT--testera}{LC 31 (caso II, $\nu$ = 1{,}33) · Derecha · N17}{$221\,N/mm$}{$1\,222\,N/mm$}{0{,}18}{\okbox}
 \paso{Fuerza por unidad de largo (método elástico)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathbf{q}(\mathbf{r}) &= \frac{\mathbf{F}}{L} + \mathbf{J}^{-1}\mathbf{M}_c\times\mathbf{r},\qquad L = 796\mm\\[2pt]
 q_{\text{máx}} &= \boxed{221\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico del grupo de filetes; grupo perimetral de la base (tramos rectos, 796 mm)}
@@ -529,7 +528,7 @@ Separación mínima entre centros & 60{,}0 mm & $\ge 3d$ = 60 mm (preferida; mí
 Distancia a borde mínima (G / UT) & 30{,}0 / 30{,}0 mm & $\ge$ 26 mm & AISC J3.4, t.~J3.4M\\
 Distancia a borde máxima (G) & 80{,}0 mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.5\\
 Cateto del filete base--testera & 8 mm & $\ge$ 6 mm (alma 15,9 mm); $\le t-2$ & AISC t.~J2.4, J2.2b\\
-Largo del bulón detrás de la base & 11{,}45 mm & entra en el agujero sin rosca de la testera & Decisión interna D-21; Supuesto S-UA5-03\\
+Punta del bulón al fondo de la base & 3{,}55 mm & $>0$: el bulón no sobresale; la testera no se agujerea & Decisión interna D-114\\
 \bottomrule\end{tabular}\end{table}
 \section{Verificación a fatiga}
 \textbf{Clase.} Con $N=2{,}19\cdot10^6$ ciclos en la vida (4,88$\cdot10^5$ pasadas y 1,70$\cdot10^6$ arranques del puente) la clase es C (ISO 5049-1 §7.2.1; base común del puente). Cargas: V19\_V2, combinaciones 8--17 (caso I) divididas por 1,5; en cada punto del filete se toma, dentro de cada combinación, el máximo y el valor extremo opuesto de las 7 posiciones del carro (batch; rige la combinación de mayor DCR), $\kappa=\sigma_{mín}/\sigma_{máx}$.
@@ -552,14 +551,13 @@ S-048 & Corrimiento STEP--RISA & $|x_{RISA}|=|z_{STEP}|-56$~mm & CAD y modelo es
 S-PN2 & Posición «Rueda izq.--centro der.» & corrida con 40~kN; se informa DCR sin ella & Tercero & a definir\\
 S-UA5-01 & Reparto entre bridas & cordón, Pratt y cruz de piso por la BLT; columna, cruz vertical y saliente por la BS & Equilibrio de cada barra con su placa & a verificar\\
 S-UA5-02 & Superficies de contacto G--UT & limpias, sin pintura: clase A, $\mu$ = 0,30 (ISO: simplemente preparadas) & AISC J3.9; ISO t.~12 & a verificar\\
-S-UA5-03 & Bulón y agujeros de la testera & bulón roscado en todo el largo bajo G; engrane $t^{UT}-P$; la punta (11,45 mm) entra en agujeros Ø22 sin rosca del alma, que el STEP no muestra & Decisión interna D-21; CAD & a verificar\\
 S-UA5-04 & Reparto de la tracción & giro alrededor de la fila extrema comprimida; sin acción de palanca ($k_{sc}\ge0{,}89$: la unión no se descomprime) & Método & a verificar\\
 S-UA5-05 & Material del alma de la testera & no menor que F-24 (Fe 360) para el filete y la fatiga & Fabricante & a verificar\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Pendientes}
 \begin{enumerate}[nosep]
-\item Confirmar en el CAD los ocho agujeros Ø22 sin rosca en el alma de la testera (S-UA5-03) o un bulón más corto que no la alcance; con el M20$\times$60 actual el STEP muestra interferencia.
-\item Comprar el bulón con rosca hasta 16,8~mm bajo la cabeza como máximo (S-UA5-03): con caña lisa más larga no entra en la base.
+\item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
+\item Compra: la caña lisa del bulón no puede pasar de 16,8~mm bajo la cabeza (arandela más placa G). El M20$\times$45 EN 14399-4 tiene 33~mm de rosca nominal y 12~mm de caña.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
 \item Dependencia con la memoria del nudo NS-8: si su interfaz rígida (I-H1) pasa a la placa G, el filete G2--G no verifica (1,32 estático; 2,40 a fatiga).
 \item Revisión independiente (normas de trabajo §15).

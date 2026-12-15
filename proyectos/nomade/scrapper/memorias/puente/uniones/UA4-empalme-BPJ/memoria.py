@@ -90,7 +90,7 @@ def esquema():
     t.append(rf"\draw[ext] ({bf2},{hb_ + 2}) -- ({bf2},{hb_ + 70}); \draw[ext] ({-bf2},{hb_ + 2}) -- ({-bf2},{hb_ + 70});")
     t.append(rf"\sgcotasimple{{{-bf2},{hb_ + 66}}}{{{bf2},{hb_ + 66}}}{{{fm(C.bf, 0)}}}")
     t.append(r"\end{tikzpicture}")
-    t.append(r"\caption{Corte transversal por un bulón (CAD, mm). La chapa R va del lado interior, entre las alas; el bulón entra desde afuera, con arandela bajo la cabeza, atraviesa P y el alma y rosca en todo el espesor de R (sobresale " + fm(C.L_fuera, 1) + r"~mm). La unión no tiene soldaduras.}\label{fig:corte}\end{figure}")
+    t.append(r"\caption{Corte transversal por un bulón (CAD, mm). La chapa R va del lado interior, entre las alas; el bulón entra desde afuera, con arandela bajo la cabeza, atraviesa P y el alma y rosca en R; la punta queda " + fm(-C.L_fuera, 1) + r"~mm dentro de R. La unión no tiene soldaduras.}\label{fig:corte}\end{figure}")
     return '\n'.join(t) + '\n'
 
 
@@ -160,7 +160,7 @@ def escribir(L):
 Se verifica a resistencia estática y a fatiga el empalme del riel HEB 120 en la unión central desmontable del puente recuperador (UA-4). Hay dos empalmes iguales, uno por riel (modelo estructural: $x = 0$, $y = 2200$, $z = \pm750$~mm).
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} chapa interior BPJ-R de 1~1/4$''$ (31,75~mm), F-36, roscada M20; chapa exterior BPJ-P de 3/8$''$ (9,53~mm), F-24; alma del HEB 120; 3 bulones M20$\times$60 10.9 por lado.
+\item \textbf{Piezas:} chapa interior BPJ-R de 1~1/4$''$ (31,75~mm), F-36, roscada M20; chapa exterior BPJ-P de 3/8$''$ (9,53~mm), F-24; alma del HEB 120; 3 bulones M20$\times$50 10.9 EN~14399-4 (sistema HV) por lado.
 \item \textbf{Funcionamiento:} los extremos de los dos rieles quedan a tope (contacto) y transmiten el axil y la flexión; las chapas y los bulones transmiten el corte y la torsión y mantienen los extremos alineados.
 \item \textbf{Modos de falla:} contacto (descompresión y aplastamiento), bulón (corte, tracción, combinados, deslizamiento), aplastamiento y desgarro en cada chapa, chapas (corte, flexión, tracción, bloque de corte), sección neta del riel, barrido de rosca en R, separaciones y bordes, exigencias de AISC J1.4(b) y fatiga.
 \item \textbf{Fuera del alcance:} el riel fuera de la zona del empalme (memoria de barras), las demás uniones de la unión central (UA-1 a UA-3) y el macizo de 2~1/4$''$.
@@ -187,7 +187,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \item Esfuerzos del modelo estructural tal cual, en el extremo de la barra del riel que llega a la junta; cada chequeo con una sola combinación y posición del carro (la de mayor relación). \hfill\textit{Decisión interna D-46, D-68}
 \item Estática con las corridas con rozamiento cinta--puente (V19\_Roz, LC 8--68 y 97--132); fatiga con V19\_V2, caso~I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
 \item Rieles a tope, sin luz entre extremos (STEP: los dos terminan en el mismo plano). \hfill\textit{Decisión interna D-14}
-\item Bulones M20$\times$60 10.9 con arandela endurecida, pretensados a $F = 155$~kN con apriete controlado (ISO 5049-1 t.~14, 610~N\,m). \hfill\textit{Decisión interna D-21, D-09}
+\item Bulones M20$\times$50 10.9 EN~14399-4 con arandela EN~14399-6, pretensados a $F = 155$~kN con apriete controlado (ISO 5049-1 t.~14, 610~N\,m). \hfill\textit{Decisión interna D-114, D-09}
 \item Roscas: el barrido nunca se acepta; se verifica que el bulón rompa antes que la rosca de la chapa, con el área nominal. \hfill\textit{Decisión interna (criterio del subproyecto)}
 \item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición (DCR$_{35}$). \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
@@ -196,11 +196,11 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \begin{enumerate}[nosep, label=I-UA4-\arabic*:, leftmargin=5.2em]
 \item El contacto a tope transmite $N$, $M_y$ y $M_z$ mientras la sección no se descomprima (se verifica en cada combinación). Los bulones toman $V_y$, $V_z$ y $T$; el rozamiento entre los extremos se desprecia (lado seguro).
 \item Se aplica AISC J1.4(b) (barra comprimida que no es columna). Se verifican las dos exigencias: (1) tracción del 50\,\% de $P_u$ y (2) carga transversal del 2\,\% de $P_u$, con la barra articulada entre los nudos del modelo vecinos a la junta ($x = \pm63$~mm).
-\item Bulón ISO 7412 10.9 tomado como Group 150 de AISC (igual que en la unión cinta--puente, D-93), con roscas no excluidas de los dos planos de corte.
+\item Bulón 10.9 tomado como Group 150 de AISC (igual que en la unión cinta--puente, D-93), con roscas no excluidas de los dos planos de corte.
 \item En el deslizamiento AISC (J3.9) se usa la precarga instalada $F = 155$~kN con $D_u = 1{,}00$ en lugar de $T_b = 179$~kN (t.~J3.1M) con $D_u = 1{,}13$.
 \item El corte, el axil y la flexión en el plano se reparten entre P y R en proporción a su espesor (misma altura, mismas deformaciones); la flexión fuera del plano, en proporción a $t^3$ (chapas que flexan por separado).
 \item Grupo de bulones por el método elástico, con el corte de la junta aplicado a la distancia $e$ del baricentro. La tracción por $V_z$ se toma con el giro alrededor del baricentro y la torsión con un par bulón--borde de chapa de brazo $h/2$.
-\item Barrido: la resistencia del filete interior es $0{,}6F_u$ (AISC J4-4) sobre el área de corte nominal del perfil básico; largo de engrane $t^R - P$.
+\item Barrido: la resistencia del filete interior es $0{,}6F_u$ (AISC J4-4) sobre el área de corte nominal del perfil básico; largo de engrane: tramo del bulón dentro de R menos dos pasos.
 \item Fatiga: metal base con agujeros de bulones de alta resistencia pretensados, caso W12 (curva W1); bordes de chapa cortados, W11 (curva W1). Se toma $\sigma_D$ de $\kappa = -1$ (mínimo de la curva, lado seguro) y la curva de Fe~360 también para R. El corte del metal base se compara con la curva de filetes de t.~24 (más baja que la del metal base).
 \item Rotura por flexión de la sección neta (AISC J4.5): $M_n = F_u Z_{net}$, $\phi = 0{,}75$.
 \item Largo de apriete para t.~15: $l_g = t^P + t^w + t_{ar}$.
@@ -342,8 +342,8 @@ Los esfuerzos salen del reporte del modelo estructural: fuerzas del extremo J de
     A(paso('Área de corte de la rosca interior', al(
         f"A_{{SN}} = \\pi d\\,\\tfrac{{7}}{{8}} = \\pi\\cdot20\\cdot0{{,}}875 = \\boxed{{{fm(BR['ASN'], 2)}\\mmc/\\mathrm{{mm}}}}"),
         'Supuesto S-UA4-3; Interpretación I-UA4-7', 'En el diámetro nominal, el filete de la chapa ocupa 7/8 del paso (la cresta del bulón ocupa P/8).'))
-    A(paso('Largo de engrane', al(f"L_e = t^R - P = {fm(C.tR, 2)} - {fm(C.P_rosca, 1)} = \\boxed{{{fm(BR['Le'], 2)}\\mm}}"),
-           'CAD; Supuesto S-UA4-4', 'El bulón atraviesa toda la chapa R; se descuenta un paso por el primer filete incompleto.'))
+    A(paso('Largo de engrane', al(f"L_e = t^R - {fm(-C.L_fuera, 2)} - 2P = {fm(C.tR, 2)} - {fm(-C.L_fuera, 2)} - 2\\cdot{fm(C.P_rosca, 1)} = \\boxed{{{fm(BR['Le'], 2)}\\mm}}"),
+           'CAD; Supuesto S-UA4-4', 'La punta del M20$\\times$50 queda dentro de R; se descuenta un paso de entrada y uno de punta.'))
     A(paso('Resistencia al barrido y jerarquía', al(
         f"R_{{str}} = 0{{,}}6F_u^R A_{{SN}} L_e = 0{{,}}6\\cdot{fm(C.FuR, 0)}\\cdot{fm(BR['ASN'], 2)}\\cdot{fm(BR['Le'], 2)} = \\boxed{{{fm(BR['Rstr'] / 1e3, 1)}\\kN}}",
         f"F_{{bul}} = A_s R_{{m,\\max}} = {fm(C.As, 0)}\\cdot{fm(C.Rm_max, 0)} = {fm(BR['Fb'] / 1e3, 1)}\\kN,\\quad U = \\frac{{F_{{bul}}}}{{R_{{str}}}} = \\boxed{{{fm(BR['dcr'], 3)}}}",

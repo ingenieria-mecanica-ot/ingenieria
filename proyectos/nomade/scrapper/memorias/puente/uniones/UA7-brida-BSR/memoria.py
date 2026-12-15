@@ -238,16 +238,16 @@ def b_bulon():
         rf"A_{{SN}}' &= \frac{{\pi\,d\,\left[P/2 + (d-D_2)\tan30^\circ\right]}}{{P}} = \frac{{\pi\cdot20\cdot[1{{,}}25 + {fm(20 - G['D2'], 3)}\cdot0{{,}}5774]}}{{2{{,}}5}} = \boxed{{{fm(G['ASN_MM'], 2)}\ \mathrm{{mm^2/mm}}}}"),
         'Perfil básico de la rosca métrica M20$\\times$2,5 (geometría)', 'Superficie cilíndrica de diámetro $d$ donde se cortan los filetes de la base (rosca interna, el material más débil).'))
     s.append(paso('Resistencia al barrido', al(
-        rf"R_n &= 0{{,}}60\,F_u\,A_{{SN}}'\,L_e = 0{{,}}60\cdot{fm(c['FU_UT'], 0)}\cdot{fm(G['ASN_MM'], 2)}\cdot{fm(K.T_UT, 2)} = {kn(J['rn_int'])}\ \mathrm{{kN}}",
+        rf"R_n &= 0{{,}}60\,F_u\,A_{{SN}}'\,L_e = 0{{,}}60\cdot{fm(c['FU_UT'], 0)}\cdot{fm(G['ASN_MM'], 2)}\cdot{fm(K.L_E, 2)} = {kn(J['rn_int'])}\ \mathrm{{kN}}",
         rf"\phi R_n &= 0{{,}}75\cdot{kn(J['rn_int'])} = \boxed{{{kn(r['cap'])}\ \mathrm{{kN}}}}"),
-        'AISC 360-22 J4.2 (J4-4), Interpretación I-UA7-5', '$L_e$: espesor completo de UT (Supuesto S-UA7-1: rosca del bulón en todo el espesor).'))
+        'AISC 360-22 J4.2 (J4-4), Interpretación I-UA7-5', '$L_e = L - t_{ar} - t^G - 2P$: largo del M20$\\times$45 dentro de UT menos un paso de entrada y uno de punta.'))
     s.append(paso('Demanda: precarga más tracción externa', al(
         rf"T_b + t_u &= {kn(c['TB'], 0)} + {kn(r['tt'], 2)} = {kn(r['dem'], 2)}\ \mathrm{{kN}}", cierre(r, PHI['str'])),
         'ISO 5049-1 t.14; sección~\\ref{sec:dem}', 'Lado seguro: toda la tracción externa se suma a la precarga.'))
     s.append(paso('Jerarquía: el bulón rompe antes que la rosca de la base', al(
         rf"A_s\,R_{{m,\max}} &= {fm(c['AS'], 0)}\cdot{fm(c['RM_MAX'], 0)} = {kn(J['bul_max'])}\ \mathrm{{kN}} < R_n = {kn(J['rn_int'])}\ \mathrm{{kN}}",
-        rf"\frac{{R_n}}{{A_s\,R_{{m,\max}}}} &= \boxed{{{fm(J['fs'], 2)}}};\quad L_{{e,\min}} = \frac{{A_s R_{{m,\max}}}}{{0{{,}}60\,F_u\,A_{{SN}}'}} = {fm(J['le_min'], 1)}\mm < {fm(K.T_UT, 2)}\mm",
-        rf"R_{{n,ext}} &= 0{{,}}60\,F_{{u,b}}\,A_{{SB}}'\,L_e = 0{{,}}60\cdot1000\cdot{fm(G['ASB_MM'], 2)}\cdot{fm(K.T_UT, 2)} = {kn(J['rn_ext'])}\ \mathrm{{kN}}"),
+        rf"\frac{{R_n}}{{A_s\,R_{{m,\max}}}} &= \boxed{{{fm(J['fs'], 2)}}};\quad L_{{e,\min}} = \frac{{A_s R_{{m,\max}}}}{{0{{,}}60\,F_u\,A_{{SN}}'}} = {fm(J['le_min'], 1)}\mm < {fm(K.L_E, 2)}\mm",
+        rf"R_{{n,ext}} &= 0{{,}}60\,F_{{u,b}}\,A_{{SB}}'\,L_e = 0{{,}}60\cdot1000\cdot{fm(G['ASB_MM'], 2)}\cdot{fm(K.L_E, 2)} = {kn(J['rn_ext'])}\ \mathrm{{kN}}"),
         'ISO 5049-1 §6.3.1.3 ($R_m$ 1000--1200 MPa); criterio del subproyecto (roscas)',
         'Sin $\\phi$, con el bulón más resistente admitido: el barrido de la base nunca es la primera falla. La rosca del bulón ($A_{SB}\'$ en $D_1$) tampoco gobierna.'))
     # bloque de corte
@@ -360,8 +360,7 @@ FATN = {'W1-sigma': 'Tubo--G1, $\\sigma_\\perp$ (448, K4)', 'W1-tau': 'Tubo--G1,
         'W2-tau': 'G1 y N1--G, $\\tau$ (t.24)', 'W3-sigma': 'UT--testera, $\\sigma_\\perp$ (444, K4)', 'W3-tau': 'UT--testera, $\\tau$ (t.24)'}
 
 SUPUESTOS = [
-    r'S-UA7-1 & Rosca del bulón en todo el espesor de UT & vástago liso $\le l_g = 16{,}7$~mm (bulón totalmente roscado) & Proveedor & a verificar',
-    rf'S-UA7-2 & Agujero pasante en la tapa de la testera & el bulón sobresale {fm(K.PROTR, 1)}~mm bajo UT; el CAD no tiene el agujero & Fabricante (testera), CAD & a verificar',
+    r'S-UA7-1 & Caña lisa del bulón & $\le l_g = 16{,}7$~mm; EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45 & Proveedor (certificado del lote) & a verificar',
     r'S-UA7-3 & Ranura del tubo & espesor de G1 + 2~mm & CAD (la ranura no está modelada) & a verificar',
     r'S-UA7-4 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
@@ -395,14 +394,14 @@ def main():
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas, control y fatiga)',
               'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN', 'STEP 10.03 del 7 dic 2026',
               'memorias/puente/uniones/UA7-brida-BSR/calc.py',
-              'S-UA7-1 (rosca del bulón en toda la base), S-UA7-2 (agujero en la tapa de la testera), S-UA7-3 (ranura del tubo), '
+              'S-UA7-1 (caña lisa del bulón), S-UA7-3 (ranura del tubo), '
               'S-UA7-4 (filete base--testera), S-U08 (análisis directo), S-PN2 (una posición corrida con 40~kN).')
     # 1 objeto
     d.add(r"\section{Objeto, alcance y revisiones}" + r"""
 Se verifica la unión abulonada entre el refuerzo diagonal de extremo del puente (tubo 80$\times$80$\times$6,35, grupo «1\_Refuerzo Puente C80» del modelo) y la testera.
 Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M272, nudos N4 y N3; STEP: $x$ = 1212, $z = \pm10\,369$).
 
-\textbf{Piezas.} Base UT 1¼″ (31,75~mm) roscada, F-36, soldada a la tapa de la testera. Placa G ½″ con cartela G1 y dos rigidizadores N1, F-24, soldada al tubo. Seis bulones ISO~7412 M20$\times$60 10.9 con arandela ISO~7416, roscados en UT.
+\textbf{Piezas.} Base UT 1¼″ (31,75~mm) roscada, F-36, soldada a la tapa de la testera. Placa G ½″ con cartela G1 y dos rigidizadores N1, F-24, soldada al tubo. Seis bulones M20$\times$45 10.9 EN~14399-4 (sistema HV) con arandela EN~14399-6, roscados en UT (Decisión interna D-114); la punta queda dentro de UT y la tapa de la testera no se agujerea.
 
 \textbf{Alcance.} Bulones, rosca de la base, placa G, cartela G1, tubo en la ranura, filetes tubo--G1, G1--G, N1--G y base--testera; estática y fatiga. Fuera del alcance: la testera (Fabricante) y la barra fuera de la unión.
 
@@ -436,9 +435,9 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
         'Rigidizadores N1 & 2 de 65$\\times$65$\\times$12,69 (despunte 10), a 46,3--59,0 del centro & CAD',
         f"Tubo & 80$\\times$80$\\times$6,35, eje a {fm(G['ang_step'], 1)}° de la vertical; ranurado sobre G1 en $L_w$ = {fm(G['LW'], 1)} & CAD",
         'Bulones & 2 filas ($x = \\pm80$) $\\times$ 3 columnas ($z$ = $-80$; 0; 80), bordes 30 & CAD',
-        'Bulón & ISO 7412 M20$\\times$60 10.9, arandela ISO 7416 de 4~mm & CAD',
+        'Bulón & M20$\\times$45 10.9 EN 14399-4, arandela EN 14399-6 de 4~mm & Decisión interna D-114',
         f"Largo de apriete $l_g$ & {fm(G['LG'], 1)}~mm (arandela + G) & CAD; Interpretación I-UA7-9",
-        f"Bulón bajo UT & {fm(G['PROTR'], 1)}~mm dentro de la tapa de la testera ({fm(K.T_TAPA, 1)}~mm) & CAD; Supuesto S-UA7-2",
+        f"Punta del bulón & {fm(-G['PROTR'], 1)}~mm antes de la cara inferior de UT: la tapa de la testera no se agujerea & Decisión interna D-114",
         'Modelo: nudo de la testera & N4 (M265) y N3 (M272): solo refuerzo, testera y enlace rígido & Modelo estructural'],
         '@{}p{3.6cm}p{8.4cm}p{3.4cm}@{}', 'Geometría (mm).')
     mat = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', [
@@ -473,7 +472,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
         '$l_c$ & mm & Distancia libre en la dirección de la fuerza & CAD',
         '$d$, $P$, $D_1$, $D_2$ & mm & Diámetro nominal, paso, diámetro menor y medio de la rosca & Perfil básico M20$\\times$2,5',
         '$A_{SN}\'$, $A_{SB}\'$ & mm$^2$/mm & Área de corte de la rosca interna (en $d$) y externa (en $D_1$) & Cálculo',
-        '$L_e$ & mm & Largo de rosca enganchado (31,75) & CAD; S-UA7-1',
+        '$L_e$ & mm & Largo de rosca enganchado (23,3) & Decisión interna D-114',
         '$R_{m,\\max}$ & MPa & Resistencia máxima del bulón 10.9 (1200) & ISO 5049-1 §6.3.1.3',
         '$A_{gv}$, $A_{nv}$, $A_{nt}$ & mm$^2$ & Áreas bruta y neta a corte, neta a tracción & AISC J4.3',
         "$b'$, $p$ & mm & Brazo y ancho de G por bulón & CAD",
@@ -562,7 +561,7 @@ Clase de solicitación C ($N = {fm(cic['N'] / 1e6, 2)}\cdot10^6$ ciclos: {fm(cic
           + r"""\textbf{Pendientes}
 \begin{enumerate}[nosep]
 \item Confirmar el largo de rosca del bulón (S-UA7-1): con el vástago liso por debajo de la cara superior de UT el bulón no entra en la rosca.
-\item Confirmar en la testera el agujero pasante para el extremo del bulón (S-UA7-2) o acortar el bulón a M20$\times$50 (sobresale 1,6~mm).
+\item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
 \item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UA7-4).
 \end{enumerate}
 

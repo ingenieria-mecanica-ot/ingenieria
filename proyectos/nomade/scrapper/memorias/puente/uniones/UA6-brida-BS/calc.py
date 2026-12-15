@@ -37,7 +37,7 @@ TAPA = dict(t=15.9, y_sup=-775.0, y_inf=-790.9)            # TS80 - Tapa (tester
 BUL_X = [-840.0, -660.0, -480.0]                           # bulones (solidos ISO 7412 del STEP)
 BUL_Z = [-10289.0, -10449.0]
 ARANDELA = 4.0                                             # ISO 7416 del STEP
-L_BUL = 60.0                                               # M20×60 (cabeza 12,5 + 60 en la caja del sólido: 72,5)
+L_BUL = 45.0                                               # M20×45 EN 14399-4 (D-114); el STEP todavía tiene M20×60
 y_cabeza = G['y_sup'] + ARANDELA                           # −726,5
 y_punta = y_cabeza - L_BUL                                 # −786,5
 C_BUL = np.array([np.mean(BUL_X), G['y_inf'], np.mean(BUL_Z)])
@@ -87,8 +87,7 @@ TA = {c: (F_P - NA[c]) * MU * 1 / NU_T[c] for c in NU}
 # barrido de rosca (perfil básico ISO M20×2,5)
 D2 = d_b - 0.649519 * P_ROS
 A_SN = math.pi * d_b * (P_ROS / 2 + (d_b - D2) * math.tan(math.radians(30))) / P_ROS     # mm²/mm
-LE = {'M20x60': (G['y_inf'] - UT['y_inf']) - P_ROS,                                       # 31,75 − avellanado de entrada
-      'M20x45': (G['y_inf'] - (y_cabeza - 45.0)) - 2 * P_ROS}                              # punta dentro de UT
+LE = {'M20x45': (G['y_inf'] - y_punta) - 2 * P_ROS}                              # punta dentro de UT
 
 
 # ------------------------------------------------------------------ paso STEP -> RISA
@@ -275,8 +274,8 @@ def fin(o):
     """Completa los DCR que dependen de capacidades fijas."""
     b = o['B7']
     b['dcr'] = b['Fz'] / BLQ['lat']['phiRn'] + b['Fx'] / BLQ['luz']['phiRn']
-    # barrido: (Fp + t) contra φ·0,6·Fu·A_SN·Le (M20×60, D-21)
-    Rs = 0.6 * FU_UT * A_SN * LE['M20x60']
+    # barrido: (Fp + t) contra φ·0,6·Fu·A_SN·Le (M20×45, D-114)
+    Rs = 0.6 * FU_UT * A_SN * LE['M20x45']
     o['R2'].update(dcr=(F_P + o['R2']['t']) / (0.75 * Rs), Rn=Rs, cap=0.75 * Rs)
     # flexión de G (F11-1) y control ISO
     M = o['P1']['t'] * B_FLEX; Z = P_FLEX * G['t'] ** 2 / 4; S = P_FLEX * G['t'] ** 2 / 6
@@ -386,7 +385,7 @@ def main():
                L_UT=2 * ((G['Lx'] - 2 * G['Rc']) + (G['Lz'] - 2 * G['Rc'])),
                B8=dict(e_min=E_MIN, e_req=26.0, s_min=min(160.0, 180.0), s_req=8 / 3 * d_b, claro=160.0 - G['dh'],
                        e_max=30.0, e_max_adm=min(12 * G['t'], 150.0), dcr=max(26.0 / E_MIN, 8 / 3 * d_b / 160.0, 30.0 / min(12 * G['t'], 150.0))),
-               R1=dict(dcr=A_s * 1200.0 / (0.6 * FU_UT * A_SN * LE['M20x60']), dcr45=A_s * 1200.0 / (0.6 * FU_UT * A_SN * LE['M20x45'])),
+               R1=dict(dcr=A_s * 1200.0 / (0.6 * FU_UT * A_SN * LE['M20x45'])),
                G1=G1, G2=G2, H_UT=H_UT, H_GG=H_GG, B_FLEX=B_FLEX, P_FLEX=P_FLEX, FY_UT=FY_UT, FU_UT=FU_UT)
     D = dict(estatica=best, estatica35=best35, fatiga={f'{a}|{b}|{c}': v for (a, b, c), v in fat.items()}, geo=geo)
     json.dump(js(D), open(AQUI / 'datos.json', 'w'), indent=1, ensure_ascii=False)
