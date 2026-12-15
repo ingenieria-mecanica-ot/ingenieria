@@ -166,7 +166,8 @@ for mod, i_lx, n2, M2, fz in (('F0T3', 45.81, 31.0, 221, 2.95), ('F1T3', 49.64, 
     v = n2 * math.pi * D_R / 1000
     LX.append(dict(mod=mod, i=i_lx, n2=n2, M2=M2, fz=fz, v=v, hz=50 * V * 60 / v, ur=M_FR / (M2 * fz), mb=M_FR / i_lx))
 LX_SEL = 'F1T3'
-A2 = ARR['2 del lado z = +750']                  # alternativa de 2 motores (única de 2 que verifica)
+A2K = '2 del lado z = +750'
+A2 = ARR[A2K]                  # alternativa de 2 motores (única de 2 que verifica)
 LX2 = []                                          # Fabricante: catálogo 622, pág. 30; motor 2 HP (1,5 kW), n1 1400 rpm
 for mod, i_lx, n2, M2, fz in (('F1T3', 49.64, 28.2, 485, 1.95), ('F1T3', 47.50, 29.5, 464, 2.15), ('F2T3', 51.33, 27.0, 502, 3.30), ('F2T3', 44.23, 32.0, 432, 3.80)):
     v = n2 * math.pi * D_R / 1000
@@ -320,10 +321,15 @@ DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 tx.append(r"""
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+\multicolumn{6}{@{}l}{\textit{Arreglo A (adoptado): 4 motores, 2 por testera}}\\
 Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 """ + f"""{'\\textbf{Adherencia, traslación}' if gob == 0 else 'Adherencia, traslación'} & \\textit{{\\footnotesize {lcn(AT[REC])}}} & $\\mu$ {fm(AT[REC]['mu'], 3)} & {fm(MU_A, 2)} & {fm(U_T, 2)} & \\okbox\\\\
 {'\\textbf{Adherencia, retención al excavar}' if gob == 1 else 'Adherencia, retención al excavar'} & \\textit{{\\footnotesize {lcn(FB)}}} & $\\mu$ {fm(FB['mu'], 3)} & {fm(MU_A, 2)} & {fm(U_E, 2)} & \\okbox\\\\
-{'\\textbf{Potencia de cada motor}' if gob == 2 else 'Potencia de cada motor'} & \\textit{{\\footnotesize {lcn(GT)}}} & {fm(P_MOT, 3)}\\,kW & {fm(P_SEL, 2)}\\,kW & {fm(P_MOT / P_SEL, 2)} & \\okbox\\\\""" + r"""
+{'\\textbf{Potencia de cada motor}' if gob == 2 else 'Potencia de cada motor'} & \\textit{{\\footnotesize {lcn(GT)}}} & {fm(P_MOT, 3)}\\,kW & {fm(P_SEL, 2)}\\,kW & {fm(P_MOT / P_SEL, 2)} & \\okbox\\\\
+\\midrule\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{Arreglo B (alternativa): 2 motores en la testera del riel $z=+750$}}}}\\\\
+Adherencia, traslación & \\textit{{\\footnotesize {lcn(AT[A2K])}}} & $\\mu$ {fm(AT[A2K]['mu'], 3)} & {fm(MU_A, 2)} & {fm(AT[A2K]['mu'] / MU_A, 2)} & \\okbox\\\\
+Adherencia, retención al excavar & \\textit{{\\footnotesize {lcn(FR[A2K]['gm'])}}} & $\\mu$ {fm(FR[A2K]['gm']['mu'], 3)} & {fm(MU_A, 2)} & {fm(FR[A2K]['gm']['mu'] / MU_A, 2)} & \\okbox\\\\
+Potencia de cada motor & \\textit{{\\footnotesize {lcn(GT)}}} & {fm(A2['Pm'], 3)}\\,kW & {fm(A2['Pfre'], 2)}\\,kW & {fm(A2['Pm'] / A2['Pfre'], 2)} & \\okbox\\\\""" + r"""
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize DCR: relación demanda/capacidad. En negrita, la que gobierna. Fuerzas de RISA divididas por $\nu$: la adherencia y la potencia son condiciones de servicio, no de resistencia.}
 
@@ -332,6 +338,7 @@ Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
 \item Cuatro ruedas motrices, dos por testera (decisión interna D-TR20), con cuatro motorreductores iguales de """ + fm(P_SEL, 2) + r"""\,kW en un variador.
 \item Par en cada rueda motriz: """ + fm(M_R, 0) + r"""\,N·m a """ + fm(N_R, 1) + r"""\,rpm; relación necesaria $i\approx""" + fm(I_REF, 0) + r"""$; caja adoptada Lentax F1T3, $i=49{,}64$.
 \item Par de retención mínimo en cada una de las 4 ruedas (criterio C-6): """ + fm(M_FR, 0) + r"""\,N·m.
+\item Alternativa que también verifica: 2 motores en la testera del riel $z=+750$ (las otras 2 ruedas, locas), Lentax """ + L2['mod'] + r""" $i=""" + fm(L2['i'], 2) + r"""$ con motor de 1,5\,kW con freno; retención """ + fm(A2['Mf'], 0) + r"""\,N·m por rueda frenada. Desarrollo completo en §6.2 y §7.2.
 \item Fuerza lateral sobre las pestañas por el giro: """ + fm(max(GIT['H'], GIE['H']), 2) + r"""\,kN por eje, estimada con las fuerzas del modelo (criterio C-5); va a la memoria rueda--riel del carro.
 \end{itemize}
 """)
@@ -427,41 +434,51 @@ Cantidad de equipos & 4 motorreductores & 2 motorreductores, cableado en una sol
 Situación (frenos riel por riel, C-6) & Estado que gobierna & $\mu_{nec}$ & $\le0{,}25$\\\midrule
 """ + "".join(f"{t} & \\textit{{\\footnotesize {lcn(AQ[k])}}} & {fm(AQ[k]['mu'], 3)} & {'\\okbox' if AQ[k]['mu'] <= MU_A else '\\nobox'}\\\\\n" for k, t in (('I-3', 'Traslación del puente, caso I (I-3, LC 16--17)'), ('II-3', 'Traslación del puente, caso II (II-3, LC 46--53 y 125--132)'), ('III-3', 'Limitador fallado, caso III (III-3, LC 56--61)'))) + r"""\bottomrule\end{tabularx}\end{center}
 """)
-tx.append(chequeo('Adherencia de las ruedas motrices en la traslación', lcn(AT[REC]), f"$\\mu={fm(AT[REC]['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_T))
-tx.append(paso('Fuerza por rueda motriz', al(r"F_m=\frac{F}{n}", r"F_m=\frac{" + fm(AT[REC]['F'], 2) + "}{" + str(N_D) + "}", r"F_m=\boxed{" + fm(AT[REC]['f'], 2) + r"\kN}"),
-               'Criterio C-4; decisión interna D-TR20', 'Los cuatro motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
-          + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_{min}}", r"\mu_{nec}=\frac{" + fm(AT[REC]['f'], 2) + "}{" + fm(AT[REC]['Pm'], 1) + "}",
-                                            r"\mu_{nec}=\boxed{" + fm(AT[REC]['mu'], 3) + r"}\le0{,}25"),
-                 'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", lado('mu', rotulo=AT[REC]['m'])))
-RG = lambda g: '$z=+750$' if g['rail'] == '+' else '$z=-750$'
-RO = lambda g: '$z=-750$' if g['rail'] == '+' else '$z=+750$'
-tx.append(chequeo('Adherencia de las ruedas motrices al excavar', lcn(FB), f"$\\mu={fm(FB['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_E))
-tx.append(paso('Adherencia necesaria de las ruedas motrices', al(r"\mu_{nec}=\frac{|F^{+}|+|F^{-}|}{\Sigma P^{+}+\Sigma P^{-}}", r"\mu_{nec}=\frac{" + fm(FB['F'] if FB['rail'] == '+' else FB['Fo'], 2) + "+" + fm(FB['Fo'] if FB['rail'] == '+' else FB['F'], 2) + "}{" + fm(FB['SPk'] if FB['rail'] == '+' else FB['SPo'], 1) + "+" + fm(FB['SPo'] if FB['rail'] == '+' else FB['SPk'], 1) + "}",
-                                            r"\mu_{nec}=\boxed{" + fm(FB['mu'], 3) + r"}\le0{,}25"),
-               'ISO 5049-1 §3.3.4; criterio C-6', f"$\\Sigma P$: suma de las cargas verticales de las ruedas motrices de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\\mu_{{nec}}\\le\\mu$. Control FEM ($\\mu=0{{,}}20$): DCR {fm(FB['mu'] / MU_A_FEM, 2)}.", picto('mu'))
-          + paso('Lo que pasa de un riel al otro', al(r"E=\max\left(0;\ |F^{o}|-\mu\,\Sigma P^{o}\right)", r"E=\max\left(0;\ " + fm(FF['Fo'], 2) + r"-0{,}25\cdot" + fm(FF['SPo'], 1) + r"\right)", r"E=\boxed{" + fm(FF['Eo'], 2) + r"\kN}"),
-                 lcn(FF) + '; criterio C-6', 'Riel ' + RO(FF) + ' (superíndice $o$): lo que sus motores no toman por adherencia pasa al riel ' + RG(FF) + '.')
-          + paso('Fuerza que sostiene el riel que recibe', al(r"F_D=|F|+E", r"F_D=" + fm(FF['F'], 2) + "+" + fm(FF['Eo'], 2), r"F_D=\boxed{" + fm(FF['dem'], 2) + r"\kN}"),
-                 'Criterio C-6', 'Fuerza en X del propio riel ' + RG(FF) + ' más la que recibe del otro.')
-          + paso('Fuerza mínima de retención por rueda', al(r"\sum_i \min\left(\mu\,P_i;\ F_f\right)\ge F_D", r"\sum_i \min\left(0{,}25\cdot P_i;\ F_f\right)\ge" + fm(FF['dem'], 2) + r"\kN,\quad P_i=" + ";\\ ".join(fm(x, 1) for x in FF['Pk']) + r"\kN", r"F_f=\boxed{" + fm(FF['f'], 2) + r"\kN}"),
-                 lcn(FF) + '; criterio C-6', 'Frenos iguales: cada rueda frenada sostiene lo que permite su freno o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel ' + RG(FF) + ' sostiene $F_D$; es la mayor de todas las combinaciones de excavación.')
-          + paso('Par de retención mínimo por rueda', al(r"M_f=F_f\,r", r"M_f=" + fm(FF['f'] * 1e3, 0) + r"\,\mathrm{N}\cdot" + fm(r, 2) + r"\,\mathrm{m}",
-                                                    r"M_f=\boxed{" + fm(M_FR, 0) + r"\,\mathrm{N\,m}}\quad(" + fm(M_FR_MOT, 2) + r"\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=" + fm(I_REF, 0) + ")"),
-                 'Cálculo', 'Par que retiene el freno de cada una de las 4 ruedas con el carro quieto.'))
-tx.append(paso('Par del freno en el eje del motor', al(r"M_{fm}=\frac{M_f}{i}", r"M_{fm}=\frac{" + fm(M_FR, 0) + "}{" + fm(I_SEL, 2) + "}", r"M_{fm}=\boxed{" + fm(M_FR_MOT, 2) + r"\,\mathrm{N\,m}}"),
-               'Cálculo; Fabricante ($i$ de la caja F1T3); decisión interna D-TR21', 'Par mínimo del freno de cada motorreductor, que se cierra con el carro detenido para excavar. Sin rendimiento de la reducción (lado seguro). Lo verifica el Proveedor con su catálogo.'))
+def verif(c, titulo, caja, isel, n1):
+    fb, ff = FR[c]['gm'], FR[c]['gf']
+    nd = len(CONF[c]); pm = P_LL / nd / ETA; ps = min(p for p in IEC if p >= pm); etamin = P_LL / nd / ps
+    mr = F_T / nd * r * 1e3; mf = ff['f'] * r * 1e3; mfm = mf / isel
+    tx.append(r"\subsection{" + titulo + "}" + "\n")
+    tx.append(chequeo('Adherencia de las ruedas motrices en la traslación', lcn(AT[c]), f"$\\mu={fm(AT[c]['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", AT[c]['mu'] / MU_A))
+    tx.append(paso('Fuerza por rueda motriz', al(r"F_m=\frac{F}{n}", r"F_m=\frac{" + fm(AT[c]['F'], 2) + "}{" + str(nd) + "}", r"F_m=\boxed{" + fm(AT[c]['f'], 2) + r"\kN}"),
+                   'Criterio C-4; decisión interna D-TR20', f'Los {nd} motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
+              + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_{min}}", r"\mu_{nec}=\frac{" + fm(AT[c]['f'], 2) + "}{" + fm(AT[c]['Pm'], 1) + "}",
+                                                r"\mu_{nec}=\boxed{" + fm(AT[c]['mu'], 3) + r"}\le0{,}25"),
+                     'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[c]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[c]['mu'] / MU_A_FEM, 2)}.", lado('mu', rotulo=AT[c]['m'])))
+    RG = lambda g: '$z=+750$' if g['rail'] == '+' else '$z=-750$'
+    RO = lambda g: '$z=-750$' if g['rail'] == '+' else '$z=+750$'
+    tx.append(chequeo('Adherencia de las ruedas motrices al excavar', lcn(fb), f"$\\mu={fm(fb['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", fb['mu'] / MU_A))
+    tx.append(paso('Adherencia necesaria de las ruedas motrices', al(r"\mu_{nec}=\frac{|F^{+}|+|F^{-}|}{\Sigma P^{+}+\Sigma P^{-}}", r"\mu_{nec}=\frac{" + fm(fb['F'] if fb['rail'] == '+' else fb['Fo'], 2) + "+" + fm(fb['Fo'] if fb['rail'] == '+' else fb['F'], 2) + "}{" + fm(fb['SPk'] if fb['rail'] == '+' else fb['SPo'], 1) + "+" + fm(fb['SPo'] if fb['rail'] == '+' else fb['SPk'], 1) + "}",
+                                                r"\mu_{nec}=\boxed{" + fm(fb['mu'], 3) + r"}\le0{,}25"),
+                   'ISO 5049-1 §3.3.4; criterio C-6', f"$\\Sigma P$: suma de las cargas verticales de las ruedas motrices de cada riel. Si un riel patina, lo que no sostiene pasa al otro: el conjunto sostiene mientras $\\mu_{{nec}}\\le\\mu$. Control FEM ($\\mu=0{{,}}20$): DCR {fm(fb['mu'] / MU_A_FEM, 2)}.", picto('mu'))
+              + paso('Lo que pasa de un riel al otro', al(r"E=\max\left(0;\ |F^{o}|-\mu\,\Sigma P^{o}\right)", r"E=\max\left(0;\ " + fm(ff['Fo'], 2) + r"-0{,}25\cdot" + fm(ff['SPo'], 1) + r"\right)", r"E=\boxed{" + fm(ff['Eo'], 2) + r"\kN}"),
+                     lcn(ff) + '; criterio C-6', 'Riel ' + RO(ff) + ' (superíndice $o$): lo que sus motores no toman por adherencia pasa al riel ' + RG(ff) + '.')
+              + paso('Fuerza que sostiene el riel que recibe', al(r"F_D=|F|+E", r"F_D=" + fm(ff['F'], 2) + "+" + fm(ff['Eo'], 2), r"F_D=\boxed{" + fm(ff['dem'], 2) + r"\kN}"),
+                     'Criterio C-6', 'Fuerza en X del propio riel ' + RG(ff) + ' más la que recibe del otro.')
+              + paso('Fuerza mínima de retención por rueda', al(r"\sum_i \min\left(\mu\,P_i;\ F_f\right)\ge F_D", r"\sum_i \min\left(0{,}25\cdot P_i;\ F_f\right)\ge" + fm(ff['dem'], 2) + r"\kN,\quad P_i=" + ";\\ ".join(fm(x, 1) for x in ff['Pk']) + r"\kN", r"F_f=\boxed{" + fm(ff['f'], 2) + r"\kN}"),
+                     lcn(ff) + '; criterio C-6', 'Frenos iguales: cada rueda frenada sostiene lo que permite su freno o su adherencia, lo que sea menor. Se busca la menor $F_f$ con la que el riel ' + RG(ff) + ' sostiene $F_D$; es la mayor de todas las combinaciones de excavación.')
+              + paso('Par de retención mínimo por rueda', al(r"M_f=F_f\,r", r"M_f=" + fm(ff['f'] * 1e3, 0) + r"\,\mathrm{N}\cdot" + fm(r, 2) + r"\,\mathrm{m}",
+                                                        r"M_f=\boxed{" + fm(mf, 0) + r"\,\mathrm{N\,m}}\quad(" + fm(mfm, 2) + r"\,\mathrm{N\,m}\ \text{en el eje del motor con}\ i=" + fm(isel, 2) + ")"),
+                     'Cálculo', f'Par que retiene el freno de cada una de las {nd} ruedas motrices con el carro quieto.'))
+    tx.append(paso('Par del freno en el eje del motor', al(r"M_{fm}=\frac{M_f}{i}", r"M_{fm}=\frac{" + fm(mf, 0) + "}{" + fm(isel, 2) + "}", r"M_{fm}=\boxed{" + fm(mfm, 2) + r"\,\mathrm{N\,m}}"),
+                   'Cálculo; Fabricante ($i$ de la caja '+caja+'); decisión interna D-TR21', 'Par mínimo del freno de cada motorreductor, que se cierra con el carro detenido para excavar. Sin rendimiento de la reducción (lado seguro). Lo verifica el Proveedor con su catálogo.'))
+    tx.append(chequeo('Potencia de cada motor', lcn(GT), f"{fm(pm, 3)}\\,kW", f"{fm(ps, 2)}\\,kW", pm / ps))
+    tx.append(paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_T, 2) + r"\kN\cdot" + fm(V, 3) + r"\,\mathrm{m/s}", r"P_{ll}=\boxed{" + fm(P_LL, 2) + r"\kW}"),
+                   'Paso 5.2; decisión interna D-43', 'Potencia mecánica que llega a la vía.')
+              + paso('Potencia de cada motor', al(r"P_{mot}=\frac{P_{ll}}{n\,\eta}", r"P_{mot}=\frac{" + fm(P_LL, 2) + "}{" + str(nd) + r"\cdot" + fm(ETA, 1) + "}", r"P_{mot}=\boxed{" + fm(pm, 3) + r"\kW}\le" + fm(ps, 2) + r"\kW"),
+                     'decisión interna D-TR22', f'Se adopta el menor tamaño comercial que cubre la potencia, {fm(ps, 2)}\\,kW; la retención la da el freno; verifica con cualquier motorreductor de rendimiento mayor que {fm(etamin, 2)}.')
+              + paso('Par y velocidad de la rueda', al(r"M_r=\frac{F}{n}\,r=" + fm(mr, 0) + r"\,\mathrm{N\,m}", r"n_r=\frac{v}{\pi D}=" + fm(N_R, 1) + r"\,\mathrm{rpm}", r"i=\frac{n_m}{n_r}\approx\boxed{" + fm(I_REF, 0) + "}"),
+                     f'Fabricante: motor de 4 polos a 50\\,Hz, {n1}\\,rpm (catálogo 622)', 'Relación necesaria; la caja '+caja+' tiene $i='+fm(isel, 2)+'$ y el variador ajusta la velocidad.'))
+    return dict(pm=pm, ps=ps, mf=mf, mfm=mfm)
+V4 = verif(REC, 'Arreglo A (adoptado): 4 motores, 2 por testera', LX_SEL, I_SEL, 1420)
+V2 = verif('2 del lado z = +750', r'Arreglo B: 2 motores en la testera del riel $z=+750$', L2['mod'], L2['i'], 1400)
+assert abs(V4['mf'] - M_FR) < 1 and abs(V2['mf'] - A2['Mf']) < 1 and abs(V2['mfm'] - L2['mb']) < 0.01
+
 tx.append(r"\subsection*{Frenado en marcha: rampa del variador}")
 tx.append(paso('Aceleración que trae el modelo', al(r"a=\frac{|\Sigma V_X^{(14)}-\Sigma V_X^{(15)}|/2}{\Sigma P/g}", r"a=\boxed{" + fm(A_RISA, 3) + r"\,\mathrm{m/s^2}}"),
                'Modelo estructural (BLC 15, inercia del carro $\\pm$)', 'Las combinaciones I-2 tienen la inercia del carro con los dos signos: la mitad de la diferencia entre LC 14 y 15 es la fuerza de inercia. Se toma la menor de las 14 corridas (lado seguro).')
           + paso('Rampa de arranque y de frenado', al(r"a_{var}\le a", r"a_{var}\le" + fm(A_RISA, 2) + r"\,\mathrm{m/s^2},\quad t_r\ge\frac{v}{a}=" + fm(V / A_RISA, 1) + r"\,\mathrm{s},\quad d=\frac{v^2}{2a}=" + fm(V**2 / 2 / A_RISA, 2) + r"\,\mathrm{m}"),
                  'Decisión interna D-TR22', 'Con esa rampa, el arranque y el frenado en marcha quedan dentro de la traslación ya verificada (adherencia y potencia). El freno se cierra con el carro detenido; en una parada de emergencia con el carro en marcha las ruedas pueden patinar.'))
-tx.append(chequeo('Potencia de cada motor', lcn(GT), f"{fm(P_MOT, 3)}\\,kW", f"{fm(P_SEL, 2)}\\,kW", P_MOT / P_SEL))
-tx.append(paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_T, 2) + r"\kN\cdot" + fm(V, 3) + r"\,\mathrm{m/s}", r"P_{ll}=\boxed{" + fm(P_LL, 2) + r"\kW}"),
-               'Paso 5.2; decisión interna D-43', 'Potencia mecánica que llega a la vía.')
-          + paso('Potencia de cada motor', al(r"P_{mot}=\frac{P_{ll}}{n\,\eta}", r"P_{mot}=\frac{" + fm(P_LL, 2) + "}{" + str(N_D) + r"\cdot" + fm(ETA, 1) + "}", r"P_{mot}=\boxed{" + fm(P_MOT, 3) + r"\kW}\le" + fm(P_SEL, 2) + r"\kW"),
-                 'decisión interna D-TR22', f'Se adopta el menor tamaño comercial que cubre la potencia, {fm(P_SEL, 2)}\\,kW; la retención la da el freno; verifica con cualquier motorreductor de rendimiento mayor que {fm(ETA_MIN, 2)}.')
-          + paso('Par y velocidad de la rueda', al(r"M_r=\frac{F}{n}\,r=" + fm(M_R, 0) + r"\,\mathrm{N\,m}", r"n_r=\frac{v}{\pi D}=" + fm(N_R, 1) + r"\,\mathrm{rpm}", r"i=\frac{n_m}{n_r}\approx\boxed{" + fm(I_REF, 0) + "}"),
-                 'Fabricante: motor de 4 polos a 50\\,Hz, 1420\\,rpm (catálogo 622)', 'Relación necesaria; la caja F1T3 tiene $i=49{,}64$ y el variador ajusta la velocidad.'))
 
 tx.append(r"""
 \section{Especificación de los motorreductores}
