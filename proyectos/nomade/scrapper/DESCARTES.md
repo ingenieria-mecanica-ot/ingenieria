@@ -142,3 +142,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Tope cuadrado 1″ | No entra sobre el ala del HEB (31,4 mm libres) y suma costo y peso (Fede, 15 dic). | 15 dic 2026 |
 | Topes ⅝″ con filete perimetral (exterior 6, interior 5, luz 6) | El filete interior queda en el camino de la barra: la barra apoya primero sobre la soldadura y la levanta (revisión independiente, 15 dic). Reemplazado por bisel HV exterior (D-TR35). | 15 dic 2026 |
 | D-TR34: fatiga del filete del tope ⅝″ con K3 | Reemplazada por D-TR35/D-TR36: el tope ya no lleva filete longitudinal (bisel HV, caso 451 K4). | 15 dic 2026 |
+| Topes ⅝″ con bisel HV de 12,9 mm (talón 3) | Verificaba (fatiga del bisel 0,40), pero exige más amolado y soldadura. Reemplazado por bisel de 10 mm (D-TR37, fatiga 0,66). Bisel de 9 mm: 0,81, sin margen. | 15 dic 2026 |

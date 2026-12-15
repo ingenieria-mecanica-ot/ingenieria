@@ -56,21 +56,21 @@
 \draw[sg/visible] (-12,0) .. controls (-13,-4) and (-11,-7) .. (-12,-11);
 \draw[chapa corte inv] (-12,0) -- (28.575,0) -- (28.575,30) -- (-12,30);
 \draw[sg/visible] (-12,30) .. controls (-13,26) and (-11,22) .. (-12,0);
-\draw[chapa corte] (34.575,0) -- (37.575,0) -- (50.45,12.875) -- (50.45,15.875) -- (34.575,15.875) -- cycle;
-\fill[soldadura] (37.575,0) -- (50.45,12.875) -- (52.45,0) -- cycle;
+\draw[chapa corte] (34.575,0) -- (40.45,0) -- (50.45,10) -- (50.45,15.875) -- (34.575,15.875) -- cycle;
+\fill[soldadura] (40.45,0) -- (50.45,10) -- (52.45,0) -- cycle;
 \draw[eje] (0,-14) -- (0,33); \node[font=\scriptsize, anchor=south, fill=white, inner sep=1pt] at (0,33) {eje de la barra};
 % cotas desde bordes
 \sgcota{28.575,15.875}{34.575,15.875}{1.4}{6}
 \sgcota{34.575,15.875}{50.45,15.875}{1.4}{15,88}
 \sgcota{50.45,15.875}{50.45,0}{1.2}{15,88}
-\sgcota{50.45,12.875}{50.45,0}{0.5}{12,88}
-\sgcota{34.575,0}{37.575,0}{-1.6}{3}
+\sgcota{50.45,10}{50.45,0}{0.5}{10}
+\sgcota{34.575,0}{40.45,0}{-1.6}{5,88}
 \sgcota{50.45,0}{60,0}{-1.6}{9,55}
-\draw[ext] (37.575,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
+\draw[ext] (40.45,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
 % símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
-\draw[ext] (46.013,2) -- (54,20) -- (70,20);
+\draw[ext] (47.45,2) -- (54,20) -- (70,20);
 \draw[line width=0.5pt] (60.5,20) -- (60.5,23.5) (60.5,20) -- (64,23.5);
-\node[font=\footnotesize, anchor=south east] at (60.2,20) {s12,88};
+\node[font=\footnotesize, anchor=south east] at (60.2,20) {s10};
 \node[font=\footnotesize, anchor=south west] at (64.5,20) {200};
 \draw[ext] (20,-6) -- (26,-16) node[rotulo pieza, right] {ala HEB 120 ($t_f$ 11)};
 \draw[ext] (8,24) -- (-2,40) node[rotulo pieza, left] {barra □2¼″};
@@ -94,7 +94,7 @@
 \node[font=\bfseries] at (46,72) {B}; \node[font=\bfseries] at (46,-72) {B};
 \draw[ext] (-60,52.45) -- (-80,86) -- (-130,86);
 \draw[line width=0.5pt] (-110,86) -- (-110,93) (-110,86) -- (-103,93);
-\node[font=\footnotesize, anchor=south east] at (-111,86) {s12,88};
+\node[font=\footnotesize, anchor=south east] at (-111,86) {s10};
 \node[font=\footnotesize, anchor=south west] at (-102,86) {200};
 \draw[ext] (103,-52.45) -- (125,-82) -- (150,-82);
 \fill (133,-82) -- (133,-75) -- (140,-82) -- cycle;
@@ -106,14 +106,14 @@
 \begin{scope}[shift={(20,62)}]
 \node[font=\bfseries, anchor=west] at (-6,40) {PIEZA 1 \quad TOPE □⅝″ × 200 \quad F-24 laminado \quad (1:1)};
 \draw[chapa vista, fill=gray!55] (0,0) rectangle (200,15.875);
-\draw[sg/visible] (0,12.875) -- (200,12.875);
+\draw[sg/visible] (0,10) -- (200,10);
 \sgcota{0,15.875}{200,15.875}{1.0}{200}
 \sgcota{200,15.875}{200,0}{1.0}{15,88}
-\sgcota{0,12.875}{0,0}{-1.0}{12,88}
+\sgcota{0,10}{0,0}{-1.0}{10}
 \node[font=\footnotesize, anchor=north west] at (0,-3) {vista desde la cara exterior: arista del bisel a 45° en toda la longitud};
 \begin{scope}[shift={(218,0)},x=2mm,y=2mm]
-\draw[chapa corte] (0,0) -- (3,0) -- (15.875,12.875) -- (15.875,15.875) -- (0,15.875) -- cycle;
-\sgcota{0,0}{3,0}{-0.8}{3}
+\draw[chapa corte] (0,0) -- (5.875,0) -- (15.875,10) -- (15.875,15.875) -- (0,15.875) -- cycle;
+\sgcota{0,0}{5.875,0}{-0.8}{5,88}
 \sgcota{0,15.875}{15.875,15.875}{0.8}{15,88}
 \node[font=\footnotesize] at (7.938,-6) {sección (2:1)};
 \end{scope}
@@ -121,14 +121,14 @@
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, bisel 45°, talón 3 & 2 & F-24 (U 500-503)\\
-2 & Soldadura HV s12,88 × 200, arista exterior & 2 & E70\\
+1 & Tope □⅝″ × 200, bisel 45° de 10, talón 5,88 & 2 & F-24 (U 500-503)\\
+2 & Soldadura HV s10 × 200, arista exterior & 2 & E70\\
 3 & Filete z6 en las dos puntas de cada tope & 4 & E70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° amolado o fresado en la arista exterior del tope, talón 3 contra el ala.\\
+1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de 5,88 contra el ala.\\
 2. Cara interior del tope sin soldadura: luz 6 entre barra y tope, libre en toda la longitud.\\
-3. Soldadura calidad corriente (ISO 5049-1 tabla 9: raíz sin fundir menor de 3 mm), electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);

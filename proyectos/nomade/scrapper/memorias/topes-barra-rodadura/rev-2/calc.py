@@ -1,5 +1,5 @@
 """Memoria de los topes laterales de la barra de rodadura del carro: cuadrado 5/8" x 200 soldado al ala del HEB 120 con
-bisel de penetración total (HV) del lado exterior y filete en las puntas; cara interior libre (D-TR35). Formato C (D-89,
+bisel HV de penetración parcial (10 mm) del lado exterior y filete en las puntas; cara interior libre (D-TR35). Formato C (D-89,
 D-95, D-96). Empuje lateral H = |V_Z| de RISA V19_Roz (D-TR31) + giro de traslación del carro (D-TR22), repartido a lo largo
 del tope y aplicado en su borde superior (D-TR35). Estática AISC 360-22 J2.5 y J4 (rige, D-98) e ISO 5049-1 §6.1 y tablas
 6 y 10 (control); fatiga ISO 5049-1 §7, caso I, tablas 18 (caso 451, K4), 21 y 24. Unidades: N, mm, MPa. Uso: python3 calc.py"""
@@ -22,15 +22,16 @@ TAU_D = 98.0                    # ISO t.24 (pág. 39), clase C, Fe 360, κ = 0 (
 # ---------------- geometría y material (D-TR35, D-94, D-78)
 B, L, T_F = 15.875, 200.0, 11.0
 W_P, LUZ, E = 6.0, 6.0, 15.875  # filete de las puntas; luz barra–tope por lado; brazo del empuje = b
-RAIZ = 3.0                      # raíz sin fundir admitida (ISO t.9, calidad corriente: < 3 mm); garganta efectiva b − 3 (lado seguro, D-TR36)
-W_E = B - RAIZ
+BISEL = 10.0                    # profundidad del bisel a 45° (D-TR37)
+RAIZ = B - BISEL                # talón: no se cuenta como fundido (lado seguro, D-TR36/D-TR37)
+W_E = BISEL                     # garganta efectiva = profundidad del bisel
 FEXX = 480.0                    # E70 (D-94)
 FY = 235.0                      # F-24 laminado, e ≤ 16: IRAM-IAS U 500-503 t.1 (D-78)
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
 SA = {'I': 160.0, 'II': 180.0, 'III': 200.0}    # ISO t.6, Fe 360 (D-78)
 SWT = {'I': 140.0, 'II': 160.0, 'III': 180.0}   # ISO t.10 fila «K-weld, current quality» (la menor fuera de filetes, D-TR35)
 SWS = {'I': 113.0, 'II': 127.0, 'III': 141.0}   # ISO t.10, corte, todas las soldaduras
-# ---------------- tensiones en la unión (sección b × L del pie del tope = garganta del bisel de penetración total)
+# ---------------- tensiones en la unión (sección b × L del pie del tope = garganta del bisel, w = 10)
 def tens(H):
     M = H * E                               # par de vuelco
     sig = 6 * M / (L * W_E**2)              # flexión de la garganta efectiva w × L
@@ -60,14 +61,14 @@ CORTE = r"""\begin{tikzpicture}[x=1.05mm,y=1.05mm,font=\footnotesize]
 \fill[gray!15] (-60,-11) rectangle (60,0); \draw (-60,-11) rectangle (60,0); \node[below] at (-35,-11) {ala HEB 120, $t_f=11$};
 \fill[gray!35] (-28.6,0) rectangle (28.6,57.15); \draw (-28.6,0) rectangle (28.6,57.15); \node at (0,40) {barra □2¼″};
 \foreach \s in {1,-1}{
- \fill[gray!55] (\s*34.6,0) -- (\s*34.6,15.9) -- (\s*50.5,15.9) -- (\s*50.5,12.9) -- (\s*37.6,0) -- cycle;
- \fill[black] (\s*37.6,0) -- (\s*50.5,12.9) -- (\s*52.5,0) -- cycle;
+ \fill[gray!55] (\s*34.6,0) -- (\s*34.6,15.9) -- (\s*50.5,15.9) -- (\s*50.5,10) -- (\s*40.5,0) -- cycle;
+ \fill[black] (\s*40.5,0) -- (\s*50.5,10) -- (\s*52.5,0) -- cycle;
  \draw (\s*34.6,0) rectangle (\s*50.5,15.9);}
 \draw[<->] (28.6,22) -- (34.6,22) node[midway,above] {6};
 \draw[<->] (34.6,-15) -- (50.5,-15) node[midway,below] {15,9};
 \draw[<->] (57,0) -- (57,15.9) node[midway,right] {15,9};
 \draw[->,thick,red] (22,15.9) -- (34.6,15.9) node[pos=0,left] {$H$};
-\node[above] at (52.5,16.5) {HV, talón 3};
+\node[above] at (52.5,16.5) {HV 10, talón 5,9};
 \end{tikzpicture}"""
 PLANTA = r"""\begin{tikzpicture}[x=0.55mm,y=0.55mm,font=\footnotesize]
 \fill[gray!35] (-20,-28.6) rectangle (240,28.6); \draw (-20,-28.6) -- (240,-28.6) (-20,28.6) -- (240,28.6); \node at (230,0) {barra};
@@ -107,18 +108,18 @@ Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 504
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
-AISC 360-22 & Resistencia: J2.5 (bisel de penetración total: rige el metal base), J4.1, J4.2 y F11 (Decisión interna D-98)\\
+AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), J4.1, J4.2 y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. Empuje lateral $H$ = mayor $|V_Z|$ de las dos ruedas de un riel más el giro de traslación del carro, por combinación (Decisión interna D-TR22).
 \item C-2. Un solo tope toma todo $H$, repartido a lo largo del tope (la barra es recta y mucho más rígida que el tope) y aplicado en su borde superior, $e=b$; sin reparto con las tope-grapas (Decisión interna D-TR36).
-\item C-3. Sección resistente: garganta efectiva del bisel $w=b-3$\,mm por $L$, tomando como no fundidos los 3\,mm de raíz que admite la calidad corriente (ISO t.9); se verifica como penetración parcial (AISC t.J2.5); los filetes de las puntas no se cuentan (Decisión interna D-TR36).
+\item C-3. Sección resistente: garganta efectiva igual a la profundidad del bisel, $w=10$\,mm, por $L$; el talón de 5,9\,mm no se cuenta como fundido; se verifica como penetración parcial (AISC t.J2.5); los filetes de las puntas no se cuentan (Decisiones internas D-TR36 y D-TR37).
 \item C-4. ISO §6.1 para el bisel HV de un lado con la fila «K-weld, current quality» de la tabla 10; F-24 entra por la columna Fe 360 (mismo $R_{p0,2}$; $R_m$ mínimo 340 contra 360) (Decisión interna D-78, D-TR36).
 \item C-5. Fatiga con las fuerzas del caso I sin $\nu$ (ISO §7); clase C, la más severa del §7.2.1 (lado seguro); cada tope recibe empuje solo hacia afuera: $\kappa=0$. Bisel: caso 451 de la tabla 18 (HV de un lado, K4), con solo inspección visual (Supuesto S-043); tracción contra la tabla 21 y corte contra la tabla 24, por separado. Ala del HEB en el pie del bisel: flexión local transversal contra K4 de la tabla 21 (lado seguro) (Decisión interna D-TR36).
 \end{itemize}
 
 \section{Datos de entrada}
-\begin{center}""" + CORTE + r"""\\[2pt]{\footnotesize Corte transversal en un par de topes (mm). Bisel HV de penetración total del lado exterior; la cara interior queda libre.}\\[6pt]
+\begin{center}""" + CORTE + r"""\\[2pt]{\footnotesize Corte transversal en un par de topes (mm). Bisel HV de 10 mm del lado exterior; la cara interior queda libre.}\\[6pt]
 """ + PLANTA + r"""\\[2pt]{\footnotesize Planta de un tope (mm): empuje repartido y soldaduras. Pares cada 500\,mm a lo largo del riel.}\end{center}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $b$ & Lado del tope □⅝″ (ancho y alto) & """ + fm(B, 2) + r"""\,mm & Decisión interna D-TR35\\
@@ -140,7 +141,7 @@ $H,\ H_f$ & Empuje lateral sobre un tope, estático ($\times\nu$) y de fatiga (c
 $V_Z,\ H_g$ & Empuje de la rueda en RISA; empuje por el giro del carro & N & Modelo estructural; D-TR22\\
 $e$ & Altura de aplicación de $H$ sobre el ala ($=b$) & mm & Decisión interna D-TR35\\
 $M$ & Par de vuelco del tope, $H\,e$ & N\,mm & Equilibrio del tope\\
-$w$ & Garganta efectiva del bisel, $b-3$ & mm & Decisión interna D-TR36\\
+$w$ & Garganta efectiva: profundidad del bisel & mm & Decisión interna D-TR37\\
 $\sigma,\ \tau$ & Tracción y corte en la garganta $w\times L$ del bisel & MPa & AISC t.J2.5\\
 $\sigma_{al,f}$ & Flexión local del ala con $H_f$ & MPa & ISO §7\\
 $\sigma_{al}$ & Flexión local del ala del HEB & MPa & AISC F11\\
@@ -166,7 +167,7 @@ tx.append(paso('Empuje lateral, fatiga', al(r"H_f=\frac{H}{\nu}", r"H_f=\frac{" 
 tx.append(paso('Par de vuelco', al(r"M=H\,e", r"M=" + fm(ST['H'], 0) + r"\cdot" + fm(E, 2) + r"=\boxed{" + fm(M_S / 1e3, 1) + r"\,\mathrm{kN\,mm}}"), 'Equilibrio del tope; C-2', 'El empuje en el borde superior da el mayor brazo.'))
 tx.append(r"\section{Verificaciones}" + "\n")
 tx.append(chequeo(CH[0][0], f"{ST['p']}, LC {ST['lc']}", MPt(SIG_S), MPt(RN_S, 0), U_AS))
-tx.append(paso('Tracción en la garganta del bisel', al(r"\sigma=\frac{6\,M}{L\,w^2},\quad w=b-3", r"\sigma=\frac{6\cdot" + fm(M_S, 0) + "}{" + fm(L, 0) + r"\cdot" + fm(W_E, 2) + r"^2}=\boxed{" + MPa(SIG_S, 1) + r"}\le\phi\,0{,}60\,F_{EXX}=0{,}80\cdot0{,}60\cdot" + fm(FEXX, 0) + "=" + MPa(RN_S, 0)),
+tx.append(paso('Tracción en la garganta del bisel', al(r"\sigma=\frac{6\,M}{L\,w^2},\quad w=10", r"\sigma=\frac{6\cdot" + fm(M_S, 0) + "}{" + fm(L, 0) + r"\cdot" + fm(W_E, 2) + r"^2}=\boxed{" + MPa(SIG_S, 1) + r"}\le\phi\,0{,}60\,F_{EXX}=0{,}80\cdot0{,}60\cdot" + fm(FEXX, 0) + "=" + MPa(RN_S, 0)),
                'AISC 360-22 t.J2.5, penetración parcial, tracción normal al eje; C-3', 'Flexión de la garganta efectiva por el par de vuelco.'))
 tx.append(chequeo(CH[1][0], f"{ST['p']}, LC {ST['lc']}", MPt(TAU_S), MPt(RN_V, 0), U_AV))
 tx.append(paso('Corte en la garganta del bisel', al(r"\tau=\frac{H}{w\,L}", r"\tau=\frac{" + fm(ST['H'], 0) + "}{" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_S, 2) + r"}\le\phi\,0{,}60\,F_{EXX}=0{,}75\cdot0{,}60\cdot" + fm(FEXX, 0) + "=" + MPa(RN_V, 0)),
@@ -192,7 +193,7 @@ tx.append(r"""\section{Detalle y piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
 Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 500\,mm de riel\\\bottomrule\end{tabular}\end{center}
 \begin{itemize}\itemsep0pt
-\item Bisel HV a 45° en todo el ancho del tope, desde la cara exterior, con talón de 2\,mm junto a la cara interior; penetración total a lo largo de los 200\,mm; filete 6 en las dos puntas.
+\item Bisel HV a 45° de 10\,mm desde la cara exterior, con talón de 5,9\,mm junto a la cara interior, a lo largo de los 200\,mm; filete 6 en las dos puntas.
 \item Cara interior libre de soldadura; luz de """ + fm(LUZ, 0) + r"""\,mm entre barra y tope, ubicada con un calce y la barra puesta.
 \end{itemize}
 

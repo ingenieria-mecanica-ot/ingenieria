@@ -4,12 +4,13 @@ import os, subprocess
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
-B, RAIZ, LUZ, L = 15.875, 3.0, 6.0, 200.0
+B, BISEL, LUZ, L = 15.875, 10.0, 6.0, 200.0   # bisel 10 a 45° (D-TR37)
+RAIZ = B - BISEL
 XB = 57.15 / 2                    # media barra □2¼″ (STEP 10.03)
 XI = XB + LUZ                     # cara interior del tope
 XO = XI + B                       # cara exterior del tope
 XR = XI + RAIZ                    # fin del talón
-HB = B - RAIZ                     # altura del bisel a 45°
+HB = BISEL                        # altura del bisel a 45°
 assert abs((XO - XR) - HB) < 1e-9 and 60 - XO > 0   # bisel a 45° y tope dentro del ala (120/2)
 f = lambda v: f"{v:.3f}".rstrip('0').rstrip('.')
 c = lambda v: f"{v:.2f}".rstrip('0').rstrip('.').replace('.', ',')
@@ -39,7 +40,7 @@ __UNI__
 \sgcota{__XI__,__B__}{__XO__,__B__}{1.4}{__Bt__}
 \sgcota{__XO__,__B__}{__XO__,0}{1.2}{__Bt__}
 \sgcota{__XO__,__HB__}{__XO__,0}{0.5}{__HBt__}
-\sgcota{__XI__,0}{__XR__,0}{-1.6}{3}
+\sgcota{__XI__,0}{__XR__,0}{-1.6}{__RAt__}
 \sgcota{__XO__,0}{60,0}{-1.6}{__Rt__}
 \draw[ext] (__XR__,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
 % símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
@@ -88,7 +89,7 @@ __UNI__
 \node[font=\footnotesize, anchor=north west] at (0,-3) {vista desde la cara exterior: arista del bisel a 45° en toda la longitud};
 \begin{scope}[shift={(218,0)},x=2mm,y=2mm]
 \draw[chapa corte] (0,0) -- (__RA__,0) -- (__B__,__HB__) -- (__B__,__B__) -- (0,__B__) -- cycle;
-\sgcota{0,0}{__RA__,0}{-0.8}{3}
+\sgcota{0,0}{__RA__,0}{-0.8}{__RAt__}
 \sgcota{0,__B__}{__B__,__B__}{0.8}{__Bt__}
 \node[font=\footnotesize] at (__Bh__,-6) {sección (2:1)};
 \end{scope}
@@ -96,14 +97,14 @@ __UNI__
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, bisel 45°, talón 3 & 2 & F-24 (U 500-503)\\
+1 & Tope □⅝″ × 200, bisel 45° de 10, talón __RAt__ & 2 & F-24 (U 500-503)\\
 2 & Soldadura HV s__HBt__ × 200, arista exterior & 2 & E70\\
 3 & Filete z6 en las dos puntas de cada tope & 4 & E70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° amolado o fresado en la arista exterior del tope, talón 3 contra el ala.\\
+1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de __RAt__ contra el ala.\\
 2. Cara interior del tope sin soldadura: luz __LUZt__ entre barra y tope, libre en toda la longitud.\\
-3. Soldadura calidad corriente (ISO 5049-1 tabla 9: raíz sin fundir menor de 3 mm), electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);
@@ -116,7 +117,7 @@ UNI = open(HERE.parents[1] / "sujecion-barra-carro/rev-0/memoria-sujecion-barra-
 UNI = "\n".join(l for l in UNI.splitlines() if l.startswith("\\DeclareUnicodeCharacter"))
 rep = {"__UNI__": UNI, "__XB__": f(XB), "__XI__": f(XI), "__XO__": f(XO), "__XR__": f(XR), "__HB__": f(HB), "__B__": f(B),
        "__XW__": f(XO + 2), "__XWm__": f((XR + XO + 2) / 2 + 1), "__XRm__": f(XI + RAIZ / 2), "__XOw__": f(XO + 2),
-       "__RA__": f(RAIZ), "__Bh__": f(B / 2), "__LUZt__": c(LUZ), "__Bt__": c(B), "__HBt__": c(HB), "__Rt__": c(60 - XO),
+       "__RA__": f(RAIZ), "__RAt__": c(RAIZ), "__Bh__": f(B / 2), "__LUZt__": c(LUZ), "__Bt__": c(B), "__HBt__": c(HB), "__Rt__": c(60 - XO),
        "__LOGO__": str(ROOT / "plantillas/marca/laurus-logo-color.png")}
 tex = TEX
 for k, v in rep.items(): tex = tex.replace(k, v)
