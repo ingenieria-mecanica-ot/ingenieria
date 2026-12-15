@@ -2980,7 +2980,7 @@ $('#tReset').onclick=resetCam;
 
 /* ---------- pestañas con hash ---------- */
 const TABS=['resumen','puente','carro','apoyo','presion'];
-const EXT={sujecion:'sujecion.html?v=c1dd8137',garras:'garras.html?v=6b135d29',tope:'tope.html?v=b9efb9ef',via:'via-apoyo.html?v=f9b57b75'};
+const EXT={sujecion:'sujecion.html?v=9fd23a99',garras:'garras.html?v=6b135d29',tope:'tope.html?v=b9efb9ef',via:'via-apoyo.html?v=f9b57b75'};
 function extFit(){const f=document.getElementById('extFrame');try{const d=f.contentDocument;const t=document.documentElement.getAttribute('data-theme');if(t)d.documentElement.setAttribute('data-theme',t);else d.documentElement.removeAttribute('data-theme');f.style.height='300px';const h=d.documentElement.scrollHeight;f.style.height=(Math.max(h,300)+20)+'px';}catch(e){}}
 document.getElementById('extFrame').addEventListener('load',()=>{extFit();setTimeout(extFit,800);try{new ResizeObserver(extFit).observe(document.getElementById('extFrame').contentDocument.body);}catch(e){}});
 new MutationObserver(extFit).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
