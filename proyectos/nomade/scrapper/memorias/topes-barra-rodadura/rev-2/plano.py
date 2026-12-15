@@ -4,7 +4,7 @@ import os, subprocess
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
-B, BISEL, LUZ, L = 15.875, 6.5, 6.0, 200.0   # doble bisel (K) de 6,5 a 45° por lado (D-TR39)
+B, BISEL, LUZ, L = 15.875, 7.0, 6.0, 200.0   # doble bisel (K) de 7 nominal (mínimo 6,5, el de cálculo) a 45° por lado (D-TR39)
 RAIZ = B - 2 * BISEL              # talón central
 XB = 57.15 / 2                    # media barra □2¼″ (STEP 10.03)
 XI = XB + LUZ                     # cara interior del tope
@@ -45,12 +45,12 @@ __UNI__
 \sgcota{__XQ__,0}{__XR__,0}{-1.6}{__RAt__}
 \sgcota{__XO__,0}{60,0}{-1.6}{__Rt__}
 \draw[ext] (__XR__,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
-% símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
+% símbolo ISO 2553 (sistema A): doble bisel K, garganta s
 \draw[ext] (__XWm__,2) -- (54,20) -- (70,20);
 \draw[line width=0.5pt] (60.5,16.5) -- (60.5,23.5) (60.5,20) -- (64,23.5) (60.5,20) -- (64,16.5);
-\node[font=\footnotesize, anchor=south east] at (60.2,20) {s__HBt__};
+\node[font=\footnotesize, anchor=south east] at (60.2,20) {s6,5};
 \node[font=\footnotesize, anchor=south west] at (64.5,20) {200};
-\node[font=\scriptsize, anchor=north west] at (54,19.4) {s__HBt__};
+\node[font=\scriptsize, anchor=north west] at (54,19.4) {s6,5};
 \draw[ext] (__XIm__,1.5) -- (20,8) node[rotulo pieza, left] {enrasada};
 \draw[ext] (20,-6) -- (26,-16) node[rotulo pieza, right] {ala HEB 120 ($t_f$ 11)};
 \draw[ext] (8,24) -- (-2,40) node[rotulo pieza, left] {barra □2¼″};
@@ -74,7 +74,7 @@ __UNI__
 \node[font=\bfseries] at (46,72) {B}; \node[font=\bfseries] at (46,-72) {B};
 \draw[ext] (-60,__XOw__) -- (-80,86) -- (-130,86);
 \draw[line width=0.5pt] (-110,79) -- (-110,93) (-110,86) -- (-103,93) (-110,86) -- (-103,79);
-\node[font=\footnotesize, anchor=south east] at (-111,86) {s__HBt__};
+\node[font=\footnotesize, anchor=south east] at (-111,86) {s6,5};
 \node[font=\footnotesize, anchor=south west] at (-102,86) {200};
 \draw[ext] (103,-__XOw__) -- (125,-82) -- (150,-82);
 \fill (133,-82) -- (133,-75) -- (140,-82) -- cycle;
@@ -101,14 +101,14 @@ __UNI__
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, doble bisel 45° de __HBt__, talón __RAt__ & 2 & F-24 (U 500-503)\\
-2 & Soldadura K s__HBt__ × 200, una por lado & 4 & Alambre clase 70\\
+1 & Tope □⅝″ × 200, doble bisel 45° de __HBt__ (mín. 6,5), talón __RAt__ & 2 & F-24 (U 500-503)\\
+2 & Soldadura K s6,5 × 200, una por lado & 4 & Alambre clase 70\\
 3 & Filete z6 en las dos puntas de cada tope & 4 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° de __HBt__ mm, amolado en las dos aristas inferiores del tope; queda un talón central de __RAt__ (máximo 3).\\
+1. Bisel a 45° de __HBt__ mm (mínimo 6,5), amolado en las dos aristas inferiores del tope; queda un talón central de __RAt__ (máximo 2,9).\\
 2. Soldadura interior enrasada con la cara interior del tope: amolar lo que sobresalga hacia la barra. Luz __LUZt__ entre barra y tope. Soldar los topes sin la barra puesta, ubicados con plantilla.\\
-3. Soldadura de doble bisel (K): el cálculo toma los __HBt__ mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura de doble bisel (K): el cálculo toma 6,5 mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);

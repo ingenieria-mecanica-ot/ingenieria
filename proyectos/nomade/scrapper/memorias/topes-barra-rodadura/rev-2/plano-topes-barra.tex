@@ -56,19 +56,19 @@
 \draw[sg/visible] (-12,0) .. controls (-13,-4) and (-11,-7) .. (-12,-11);
 \draw[chapa corte inv] (-12,0) -- (28.575,0) -- (28.575,30) -- (-12,30);
 \draw[sg/visible] (-12,30) .. controls (-13,26) and (-11,22) .. (-12,0);
-\draw[chapa corte] (34.575,6.5) -- (41.075,0) -- (43.95,0) -- (50.45,6.5) -- (50.45,15.875) -- (34.575,15.875) -- cycle;
-\fill[soldadura] (43.95,0) -- (50.45,6.5) -- (52.45,0) -- cycle;
-\fill[soldadura] (41.075,0) -- (34.575,6.5) -- (34.575,0) -- cycle;
+\draw[chapa corte] (34.575,7) -- (41.575,0) -- (43.45,0) -- (50.45,7) -- (50.45,15.875) -- (34.575,15.875) -- cycle;
+\fill[soldadura] (43.45,0) -- (50.45,7) -- (52.45,0) -- cycle;
+\fill[soldadura] (41.575,0) -- (34.575,7) -- (34.575,0) -- cycle;
 \draw[eje] (0,-14) -- (0,33); \node[font=\scriptsize, anchor=south, fill=white, inner sep=1pt] at (0,33) {eje de la barra};
 % cotas desde bordes
 \sgcota{28.575,15.875}{34.575,15.875}{1.4}{6}
 \sgcota{34.575,15.875}{50.45,15.875}{1.4}{15,88}
 \sgcota{50.45,15.875}{50.45,0}{1.2}{15,88}
-\sgcota{50.45,6.5}{50.45,0}{1.7}{6,5}
-\sgcota{41.075,0}{43.95,0}{-1.6}{2,9}
+\sgcota{50.45,7}{50.45,0}{1.7}{7}
+\sgcota{41.575,0}{43.45,0}{-1.6}{1,9}
 \sgcota{50.45,0}{60,0}{-1.6}{9,55}
-\draw[ext] (43.95,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
-% símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
+\draw[ext] (43.45,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
+% símbolo ISO 2553 (sistema A): doble bisel K, garganta s
 \draw[ext] (51.15,2) -- (54,20) -- (70,20);
 \draw[line width=0.5pt] (60.5,16.5) -- (60.5,23.5) (60.5,20) -- (64,23.5) (60.5,20) -- (64,16.5);
 \node[font=\footnotesize, anchor=south east] at (60.2,20) {s6,5};
@@ -109,14 +109,14 @@
 \begin{scope}[shift={(20,62)}]
 \node[font=\bfseries, anchor=west] at (-6,40) {PIEZA 1 \quad TOPE □⅝″ × 200 \quad F-24 laminado \quad (1:1)};
 \draw[chapa vista, fill=gray!55] (0,0) rectangle (200,15.875);
-\draw[sg/visible] (0,6.5) -- (200,6.5);
+\draw[sg/visible] (0,7) -- (200,7);
 \sgcota{0,15.875}{200,15.875}{1.0}{200}
 \sgcota{200,15.875}{200,0}{1.0}{15,88}
-\sgcota{0,6.5}{0,0}{-1.0}{6,5}
+\sgcota{0,7}{0,0}{-1.0}{7}
 \node[font=\footnotesize, anchor=north west] at (0,-3) {vista lateral: bisel a 45° en las dos aristas inferiores, en toda la longitud};
 \begin{scope}[shift={(218,0)},x=2mm,y=2mm]
-\draw[chapa corte] (0,6.5) -- (6.5,0) -- (9.375,0) -- (15.875,6.5) -- (15.875,15.875) -- (0,15.875) -- cycle;
-\sgcota{6.5,0}{9.375,0}{-0.8}{2,9}
+\draw[chapa corte] (0,7) -- (7,0) -- (8.875,0) -- (15.875,7) -- (15.875,15.875) -- (0,15.875) -- cycle;
+\sgcota{7,0}{8.875,0}{-0.8}{1,9}
 \sgcota{0,15.875}{15.875,15.875}{0.8}{15,88}
 \node[font=\footnotesize] at (7.938,-6) {sección (2:1)};
 \end{scope}
@@ -124,14 +124,14 @@
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, doble bisel 45° de 6,5, talón 2,9 & 2 & F-24 (U 500-503)\\
+1 & Tope □⅝″ × 200, doble bisel 45° de 7 (mín. 6,5), talón 1,9 & 2 & F-24 (U 500-503)\\
 2 & Soldadura K s6,5 × 200, una por lado & 4 & Alambre clase 70\\
 3 & Filete z6 en las dos puntas de cada tope & 4 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° de 6,5 mm, amolado en las dos aristas inferiores del tope; queda un talón central de 2,9 (máximo 3).\\
+1. Bisel a 45° de 7 mm (mínimo 6,5), amolado en las dos aristas inferiores del tope; queda un talón central de 1,9 (máximo 2,9).\\
 2. Soldadura interior enrasada con la cara interior del tope: amolar lo que sobresalga hacia la barra. Luz 6 entre barra y tope. Soldar los topes sin la barra puesta, ubicados con plantilla.\\
-3. Soldadura de doble bisel (K): el cálculo toma los 6,5 mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura de doble bisel (K): el cálculo toma 6,5 mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);
