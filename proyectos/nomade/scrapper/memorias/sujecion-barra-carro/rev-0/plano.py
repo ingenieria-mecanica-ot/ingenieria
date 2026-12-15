@@ -41,8 +41,8 @@ __UNI__
 \draw[eje] (-66,18) -- (66,18); \draw[eje] (0,-18) -- (0,64);
 \sgcota{-28.575,57.15}{28.575,57.15}{0.8}{57,15}
 \sgcota{-41.275,36}{-28.575,36}{0.6}{12,7}
-\sgcota{41.275,36}{41.275,0}{2.6}{36}
-\sgcota{60,18}{60,0}{0.8}{18}
+\sgcota{41.275,36}{41.275,0}{3.8}{36}
+\sgcota{66.225,18}{66.225,0}{0.6}{18}
 \draw[ext] (-40,0) -- (-62,-24) -- (-30,-24); \fill (-55,-24) -- (-52,-21) -- (-49,-24) -- cycle;
 \node[font=\footnotesize, above right] at (-48,-24) {6 \ 2$\times$95 (110)};
 \draw[ext] (-22,50) -- (-50,66) node[rotulo pieza, left] {5};
@@ -53,7 +53,7 @@ __UNI__
 \draw[ext] (52,-5) -- (64,-5) node[rotulo pieza, right] {ala HEB 120};
 \end{scope}
 % ---------------- VISTA 2: conjunto, vista lateral exterior, 1:2 ----------------
-\begin{scope}[shift={(235,195)},x=0.5mm,y=0.5mm]
+\begin{scope}[shift={(265,195)},x=0.5mm,y=0.5mm]
 \node[font=\bfseries] at (0,120) {CONJUNTO \quad VISTA LATERAL EXTERIOR \quad (1:2)};
 \fill[fijo] (-210,-11) rectangle (210,-15);
 \draw[perfil corte] (-210,-11) rectangle (210,0);
@@ -101,7 +101,7 @@ __UNI__
 \end{scope}
 \end{scope}
 % ---------------- VISTA 5: media barra, ubicación, 1:50 ----------------
-\begin{scope}[shift={(25,8)},x=0.02mm,y=0.5mm]
+\begin{scope}[shift={(14,8)},x=0.02mm,y=0.5mm]
 \node[font=\bfseries, anchor=west] at (0,58) {UBICACIÓN EN CADA MEDIA BARRA (__N__ tope-grapas; largo 1:50, alto sin escala)};
 \draw[chapa vista] (0,0) rectangle (__L__,14);
 \node[font=\footnotesize, anchor=north west] at (0,-1) {junta central};
