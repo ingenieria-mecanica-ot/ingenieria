@@ -1,0 +1,482 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Tope de fin de vía del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · tope abulonado a fricción sobre el patín del riel A75}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Tope de fin de vía del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Deslizamiento sobre el patín (ISO §6.3) & 0{,}31 & \cumple\\
+Tracción adicional del bulón (ISO §6.3.2) & 0{,}61 & \cumple\\
+\textbf{Rotura del bulón (ISO §6.3.1.3)} & 0{,}80 & \cumple\\
+Barrido de la rosca & 0{,}65 & \cumple\\
+Barra: flexión por el apriete (AISC F11) & 0{,}54 & \cumple\\
+Barra: corte (AISC J4.2) & 0{,}25 & \cumple\\
+Barra: aplastamiento en el agujero (AISC J3.10) & 0{,}11 & \cumple\\
+Placa base en la línea de bulones (AISC F11) & 0{,}62 & \cumple\\
+Placa base en el borde del patín (AISC F11) & 0{,}13 & \cumple\\
+Poste: flexión (AISC F11) & 0{,}03 & \cumple\\
+Poste: corte y torsión (AISC J4.2) & 0{,}14 & \cumple\\
+Filete poste–base: aporte (AISC J2.4) & 0{,}14 & \cumple\\
+Filete poste–base: metal base (AISC J2.4) & 0{,}14 & \cumple\\
+Filete taco–poste (AISC J2.4) & 0{,}58 & \cumple\\
+Canto del poste: contacto (AISC J7) & 0{,}09 & \cumple\\
+Alma de la testera: contacto (AISC J7) & 0{,}18 & \cumple\\
+Taco: flexión (AISC F11) & 0{,}28 & \cumple\\
+Filete calce–placa base (AISC J2.4) & 0{,}04 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & ISO 5049-1:1994: cargas, bulones (§6.3)\\
+Resistencias & AISC 360-22 (LRFD)\\
+Cálculo & \texttt{memorias/topes-fin-via-puente/rev-3/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-T01, S-T04 a S-T09 (sección 8).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica el tope de fin de vía del puente: detiene la testera si el puente llega al extremo del riel A75 con los motores andando. Va abulonado a fricción sobre el patín del riel, sin agujerearlo (concepto A, decisión interna D-TR13). Hay uno por riel, en cada extremo de la vía.
+
+Cada tope tiene una placa base de 1½″ bajo el patín, dos barras de 60 × 1½″ sobre el patín (una a cada lado del hongo), cuatro bulones M20 10.9 pretensados que aprietan barras y placa contra el patín, dos postes de 1¼″ soldados a la placa base y un taco de 1¼″ en cada poste, contra las almas de la testera.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 15 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+ISO 5049-1:1994 & Rige: cargas (§3.3.4 bloqueo de la traslación, caso III, $\nu=1{,}2$, §5.3); bulones pretensados (§6.3, tablas 12 a 16).\\
+AISC 360-22 & Resistencias LRFD de placas, barras y soldaduras: F11, J2.4, J3.10, J4.2, J7 (decisión interna D-98). Control del deslizamiento por J3.8.\\
+IRAM-IAS U 500-503:2012 & F-24, tabla 1: $F_y=235$\,MPa ($e\le16$), $225$\,MPa ($16<e\le40$); $F_u\ge340$\,MPa.\\
+DIN 536-1 & Geometría del riel A75 (tabla 1).\\
+Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Criterios de cálculo} (decisiones internas D-TR13, D-TR14, D-TR23):
+\begin{itemize}\small
+\item \textbf{C-1}: la llegada al tope con los motores andando es el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$. No hay efecto paragolpes (§3.3.7): a 0{,}41\,m/s la velocidad es menor que 0,7\,m/s.
+\item \textbf{C-2}: el tope recibe las 2 ruedas de un riel; una testera sola contra el tope no se considera.
+\item \textbf{C-3}: las cargas de rueda son las de RISA divididas por $\nu$; se toma la mayor suma de las 2 ruedas de un riel en los casos I, II y de servicio.
+\item \textbf{C-4}: $\mu=0{,}30$ de la tabla 12 (superficies simplemente preparadas), con las caras cepilladas y desengrasadas en cada mudanza; en la cara superior, sobre el ala inclinada del riel, se usa la parte útil en la dirección del riel.
+\item \textbf{C-5}: el F-24 lleva los valores de la IRAM-IAS U 500-503 para su espesor.
+\item \textbf{C-6}: el bulón rompe antes que la rosca (barrido con el bulón a rotura).
+\item \textbf{C-7}: barra rígida apoyada en la arista interior sobre el ala y en el borde exterior del calce; la fracción $k$ del apriete que llega al patín sale de esa palanca.
+\item \textbf{C-8}: palanqueo de la placa base: placa rígida que gira contra el borde opuesto del patín; control con Kulak.
+\item \textbf{C-9}: $N_a$ de la tabla 16 (chapas macizas) se aplica al paquete con el hueco bajo la barra (10{,}7\,mm).
+\item \textbf{C-10}: el apriete de los bulones es una acción permanente: en AISC se mayora con $\nu=1{,}5$ (caso I); lo que viene de la fuerza del tope, con $\nu=1{,}2$ (caso III).
+\end{itemize}
+
+\section{Datos de entrada}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.017]
+\draw[thick] (-210,-38.1) rectangle (210,0); \fill[pattern=north east lines] (-210,-38.1) rectangle (210,0);
+\draw[thick] (-100,0) -- (100,0) -- (100,11) -- (45,15.4) -- (22.5,22) -- (22.5,45.5) -- (37.5,50) -- (37.5,85) -- (-37.5,85) -- (-37.5,50) -- (-22.5,45.5) -- (-22.5,22) -- (-45,15.4) -- (-100,11) -- cycle;
+\foreach \s in {-1,1}{
+  \draw[thick] (\s*132,0) rectangle (\s*150,9.525);
+  \draw[thick,rotate around={\s*-2.17:(\s*90,11.8)}] (\s*90,11.8) rectangle (\s*150,49.9);
+  \draw[dashdotted] (\s*120,-60) -- (\s*120,90);
+  \draw[thick] (\s*154,0) rectangle (\s*186,165);
+  \draw (\s*120,-38.1) -- (\s*120,-38.1);
+}
+\fill (90,11.8) circle (3); \fill (150,9.5) circle (3);
+\draw[<->] (-100,-70) -- (100,-70) node[midway,below]{\scriptsize $b_1=200$};
+\draw[<->] (120,-100) -- (-120,-100) node[midway,below]{\scriptsize bulones a 240};
+\draw[<->] (-210,-130) -- (210,-130) node[midway,below]{\scriptsize placa base 420 × 1½″};
+\draw[<->] (90,110) -- (120,110) node[midway,above]{\scriptsize 30}; \draw[<->] (120,110) -- (150,110) node[midway,above]{\scriptsize 30};
+\draw[<->] (0,135) -- (90,135) node[midway,above]{\scriptsize 90};
+\draw[<->] (154,190) -- (186,190) node[midway,above]{\scriptsize poste 1¼″}; \draw[<->] (0,225) -- (170,225) node[midway,above]{\scriptsize 170};
+\draw[<->] (240,0) -- (240,85) node[midway,right]{\scriptsize 85};
+\end{tikzpicture}
+\caption{Corte transversal por un bulón [mm]. Barra de 60 × 1½″ apoyada en el ala por su arista interior ($z=90$, punto) y en el borde exterior del calce de 18 × ⅜″ ($z=132$ a 150, punto); bulón a 30 de cada borde de la barra. Postes de 1¼″ con eje en $z=170$. Riel según DIN 536-1 (ala de $f_3=11$ a $f_2=15{,}4$).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.016]
+\fill[pattern=north east lines] (0,-38.1) rectangle (400,0); \draw[thick] (0,-38.1) rectangle (400,0);
+\draw[thick] (0,0) -- (400,0) -- (400,165) -- (280,165) -- cycle;
+\draw[thick] (400,105) rectangle (431.75,165);
+\draw[thick,fill=gray!20] (431.75,105) rectangle (520,260) node[pos=0.5]{\scriptsize testera};
+\draw[dashdotted] (340,-80) -- (340,60); \draw[dashdotted] (60,-80) -- (60,60);
+\draw[->,very thick] (470,135) -- (436,135) node[above right]{\scriptsize $F$};
+\draw[->,thick] (340,-95) -- (340,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
+\draw[<->] (60,-130) -- (340,-130) node[midway,below]{\scriptsize $b=280$};
+\draw[<->] (0,-160) -- (400,-160) node[midway,below]{\scriptsize placa base y barra 400};
+\draw[<->] (-30,0) -- (-30,135) node[midway,left]{\scriptsize $y_C=135$};
+\draw[<->] (0,-100) -- (60,-100) node[midway,below]{\scriptsize 60};
+\draw[dashed] (-10,135) -- (431,135); \draw[<->] (380,0) -- (380,165) node[midway,left]{\scriptsize 165}; \draw[<->] (280,185) -- (400,185) node[midway,above]{\scriptsize 120}; \node[right] at (452,90) {\scriptsize taco 105--165}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
+\end{tikzpicture}
+\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 135 sobre la cara superior de la placa base (20 a 80 sobre el hongo del riel). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=0.016]
+\fill[gray!25] (-150,-100) rectangle (560,100);
+\draw[thick] (0,-210) rectangle (400,210); \draw (-150,-100) -- (560,-100); \draw (-150,100) -- (560,100);
+\draw[thick] (0,-37.5) -- (560,-37.5); \draw[thick] (0,37.5) -- (560,37.5);
+\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (400,\s*150); \draw[thick] (0,\s*154) rectangle (400,\s*186); \draw[thick] (400,\s*120) rectangle (431.75,\s*220);
+  \foreach \x in {60,340}{ \draw (\x,\s*120) circle (11); } }
+\draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (340,-250) node[midway,below]{\scriptsize 280}; \draw[<->] (340,-250) -- (400,-250) node[midway,below]{\scriptsize 60};
+\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (560,156); \draw[dashed] (0,-156) -- (560,-156);
+\node at (-100,0) {\scriptsize \rotatebox{90}{extremo del riel}}; \node at (520,0) {\scriptsize \rotatebox{90}{hacia el puente}};
+\end{tikzpicture}
+\caption{Planta [mm]. Placa base 400 × 420, barras 400 × 60 sobre el patín (gris), postes de 400 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge781$ del extremo del riel; la placa ocupa de 749 a 349\,mm del extremo.}
+\end{figure}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
+Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15{,}4$, $f_3=11$\,mm; pendiente del ala 0{,}080 & DIN 536-1 tabla 1\\
+Testera & almas de 15,875\,mm en $z=\pm156$; cara frontal a 219\,mm del eje de la rueda & CAD (STEP 10.03); supuesto S-T01\\
+Placa base, barras & 1½″ (38,1\,mm); placa 400 × 420, barras 400 × 60 & Decisión interna D-TR13\\
+Postes, tacos, calce & 1¼″ × 400 × 165; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 400 & Decisión interna D-TR13\\
+Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1040$\,MPa & ISO tabla 14; supuestos S-T05, S-T09\\
+Rozamiento & $\mu=0{,}30$; cara superior $\mu'=0{,}289$ & ISO tabla 12; criterio C-4\\
+Filetes & poste--base 8, taco--poste 10, calce 6\,mm; E70 ($F_{EXX}=480$\,MPa) & Decisión interna D-94\\\bottomrule
+\end{tabularx}\end{center}
+
+\section{Resumen}
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule Verificación & DCR\\\midrule
+Deslizamiento sobre el patín (ISO §6.3) & 0{,}31\\
+Tracción adicional del bulón (ISO §6.3.2) & 0{,}61\\
+\textbf{Rotura del bulón (ISO §6.3.1.3)} & 0{,}80\\
+Barrido de la rosca & 0{,}65\\
+Barra: flexión por el apriete (AISC F11) & 0{,}54\\
+Barra: corte (AISC J4.2) & 0{,}25\\
+Barra: aplastamiento en el agujero (AISC J3.10) & 0{,}11\\
+Placa base en la línea de bulones (AISC F11) & 0{,}62\\
+Placa base en el borde del patín (AISC F11) & 0{,}13\\
+Poste: flexión (AISC F11) & 0{,}03\\
+Poste: corte y torsión (AISC J4.2) & 0{,}14\\
+Filete poste–base: aporte (AISC J2.4) & 0{,}14\\
+Filete poste–base: metal base (AISC J2.4) & 0{,}14\\
+Filete taco–poste (AISC J2.4) & 0{,}58\\
+Canto del poste: contacto (AISC J7) & 0{,}09\\
+Alma de la testera: contacto (AISC J7) & 0{,}18\\
+Taco: flexión (AISC F11) & 0{,}28\\
+Filete calce–placa base (AISC J2.4) & 0{,}04\\
+\bottomrule\end{tabular}\end{center}
+Verifica: la mayor relación es 0{,}80 (rotura del bulón (iso §6.3.1.3)).
+
+\section{Demanda}
+\paso{Carga de las 2 ruedas de un riel}{La mayor suma de un riel en los casos I, II y de servicio, sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{R_{Y,1}+R_{Y,2}}{\nu}\\[2pt]
+P=\boxed{176{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz; Izquierda, LC~34 (caso II); criterio C-3}
+\paso{Fuerza del tope}{Las 2 ruedas del riel patinan contra el tope.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\mu\,P\\[2pt]
+F=0{,}25\cdot176{,}6\,\mathrm{kN}\\[2pt]
+F=\boxed{44{,}2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4; criterios C-1 y C-2}
+\paso{Vuelco del tope}{$y_C$: centro del taco sobre la cara superior de la placa base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F\,y_C\\[2pt]
+M=44{,}2\,\mathrm{kN}\cdot135\,\mathrm{mm}\\[2pt]
+M=\boxed{5{,}96\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{CAD (altura del taco)}
+\paso{Tracción del bulón del frente por el vuelco}{$b$: distancia entre bulones en la dirección del riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N_x=\frac{M}{b}\\[2pt]
+\Delta N_x=\frac{5{,}96\,\mathrm{kN\,m}}{280\,\mathrm{mm}}\\[2pt]
+\Delta N_x=\boxed{21{,}3\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio; un solo bulón (lado seguro)}
+\paso{Palanqueo del poste sobre la placa base}{$D$: resultante de la mitad comprimida del pie del poste (distribución triangular).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D=\frac{M}{2L_p/3}\\[2pt]
+\Delta N_p=D\,\frac{z_p+b_1/2}{z_b+b_1/2}\\[2pt]
+D=22{,}4\,\mathrm{kN},\quad \Delta N_p=\boxed{27{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-8; control Kulak §17.5: $q/T=0{,}000$}
+\paso{Tracción adicional del bulón}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N=\Delta N_x+\Delta N_p\\[2pt]
+\Delta N=\boxed{48{,}7\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Los dos efectos en el mismo bulón (lado seguro)}
+\section{Verificaciones}
+\chequeo{Deslizamiento sobre el patín (ISO §6.3)}{caso III}{$F=44{,}2\,\mathrm{kN}$}{$\sum T_a=142{,}8\,\mathrm{kN}$}{0{,}31}{\okbox}
+\paso{Fracción del apriete sobre el patín}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k=\frac{z_e-z_b}{z_e-z_a}\\[2pt]
+k=0{,}500;\ \text{con } s=\pm2\,\mathrm{mm}:\ k_{min}=\boxed{0{,}467}\end{aligned}$\par\vspace{2pt}}{Criterio C-7; supuesto S-T04}
+\paso{Fuerza transmisible}{Dos caras de rozamiento: placa base bajo el patín y barras sobre el ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum T_a=\frac{k\,(n\,F_p-\Delta N)\,(\mu+\mu')}{\nu_t}\\[2pt]
+\sum T_a=\frac{0{,}467\,(4\cdot155-48{,}7)\,(0{,}30+0{,}289)}{1{,}1}\\[2pt]
+\sum T_a=\boxed{142{,}8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO §6.3.1, tablas 12 a 14}
+\noindent\small Control AISC J3.8 (cargas $\times1{,}2$): DCR 0{,}26.\normalsize
+\chequeo{Tracción adicional del bulón (ISO §6.3.2)}{caso III}{$\Delta N=48{,}7\,\mathrm{kN}$}{$N_a=79{,}4\,\mathrm{kN}$}{0{,}61}{\okbox}
+\paso{Tracción admisible}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_g=t_b+h+t_p+2t_a=94{,}9\,\mathrm{mm}\\[2pt]
+N_a=\boxed{79{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO tabla 16, M20, caso III, interpolada; criterio C-9; supuesto S-T08}
+\chequeo{Rotura del bulón (ISO §6.3.1.3)}{apriete y tope}{$F_p+\Delta N=203{,}7\,\mathrm{kN}$}{$A_s R_m=254{,}8\,\mathrm{kN}$}{0{,}80}{\okbox}
+\chequeo{Barrido de la rosca}{bulón a rotura}{$L_{req}=11{,}7\,\mathrm{mm}$}{$m=18\,\mathrm{mm}$}{0{,}65}{\okbox}
+\paso{Largo de rosca necesario}{Tuerca: $F_u\ge575$\,MPa para que no barra antes que el bulón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_{req}=\frac{A_s R_m}{0{,}6\,R_m\,A_{SG}}+P\\[2pt]
+L_{req}=\frac{254{,}8\,\mathrm{kN}}{0{,}6\cdot1\,040\cdot44{,}3}+2{,}5=\boxed{11{,}7\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Criterio C-6; supuestos S-T05, S-T06}
+\chequeo{Barra: flexión por el apriete (AISC F11)}{apriete ×1,5}{$M_u=3{,}60\,\mathrm{kN\,m}$}{$\phi M_n=6{,}70\,\mathrm{kN\,m}$}{0{,}54}{\okbox}
+\paso{Momento en la barra}{Ancho colaborante: 37 + 2t, menos el agujero de 22.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=\nu\,F_p\,\frac{a\,c}{a+c}\\[2pt]
+\phi M_n=0{,}9\,F_y\,\frac{b_n t^2}{4}\\[2pt]
+b_n=91{,}2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
+\chequeo{Barra: corte (AISC J4.2)}{apriete ×1,5}{$V_u=116{,}2\,\mathrm{kN}$}{$\phi V_n=469{,}1\,\mathrm{kN}$}{0{,}25}{\okbox}
+\chequeo{Barra: aplastamiento en el agujero (AISC J3.10)}{caso III}{$F_u=53{,}0\,\mathrm{kN}$}{$\phi R_n=466{,}3\,\mathrm{kN}$}{0{,}11}{\okbox}
+\chequeo{Placa base en la línea de bulones (AISC F11)}{apriete y caso III}{$\sigma_u=189{,}2\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}62}{\okbox}
+\paso{Tensión en la línea de bulones}{Flexión local del bulón más el voladizo del poste, sumadas (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_u=1{,}5\,\frac{(1-k)F_p\,c}{b_n t^2/6}+1{,}2\,\frac{D\,(z_p-z_b)}{(L_p/2-d_h)\,t^2/6}\\[2pt]
+\sigma_u=1{,}5\cdot105{,}4+1{,}2\cdot26{,}0=\boxed{189{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC F11 ($M_n=F_yZ$, $Z/S=1{,}5$); criterio C-10}
+\chequeo{Placa base en el borde del patín (AISC F11)}{caso III}{$\sigma_u=38{,}8\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}13}{\okbox}
+\chequeo{Poste: flexión (AISC F11)}{caso III}{$\sigma_u=8{,}4\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}03}{\okbox}
+\chequeo{Poste: corte y torsión (AISC J4.2)}{caso III}{$\tau_u=19{,}5\,\mathrm{MPa}$}{$\phi\,0{,}6F_y=135{,}0\,\mathrm{MPa}$}{0{,}14}{\okbox}
+\chequeo{Filete poste–base: aporte (AISC J2.4)}{caso III}{$q_u=166\,\mathrm{N/mm}$}{$\phi r_n=1\,222\,\mathrm{N/mm}$}{0{,}14}{\okbox}
+\chequeo{Filete poste–base: metal base (AISC J2.4)}{caso III}{$q_u=166\,\mathrm{N/mm}$}{$\phi r_n=1\,224\,\mathrm{N/mm}$}{0{,}14}{\okbox}
+\chequeo{Filete taco–poste (AISC J2.4)}{caso III}{$q_u=890\,\mathrm{N/mm}$}{$\phi r_n=1\,527\,\mathrm{N/mm}$}{0{,}58}{\okbox}
+\chequeo{Canto del poste: contacto (AISC J7)}{caso III}{$V_u=53{,}0\,\mathrm{kN}$}{$\phi R_n=578{,}6\,\mathrm{kN}$}{0{,}09}{\okbox}
+\chequeo{Alma de la testera: contacto (AISC J7)}{caso III}{$V_u=53{,}0\,\mathrm{kN}$}{$\phi R_n=302{,}2\,\mathrm{kN}$}{0{,}18}{\okbox}
+\chequeo{Taco: flexión (AISC F11)}{caso III}{$\sigma_u=84{,}8\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}28}{\okbox}
+\chequeo{Filete calce–placa base (AISC J2.4)}{caso III}{$q_u=33\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}04}{\okbox}
+\noindent\small Poste: torsión por la excentricidad del contacto (32{,}0\,mm) con Shigley ec.~(3-40). Alma de la testera con $F_y=235$\,MPa (supuesto S-T07). Taco en voladizo desde la cara del poste.\normalsize
+
+\section{Detalle constructivo y lista de piezas}
+\begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Por tope\\\midrule
+Placa base F-24 & 1½″ × 400 × 420 & 1\\
+Barra F-24 & 1½″ × 60 × 400 & 2\\
+Calce F-24 & ⅜″ × 18 × 400 & 2\\
+Poste F-24 & 1¼″ × 400 × 165 & 2\\
+Taco F-24 & 1¼″ × 100 × 60 & 2\\
+Bulón ISO 4014 M20 × 120 10.9, tuerca ISO 4775, 2 arandelas ISO 7416 & ---  & 4\\\bottomrule
+\end{tabular}\end{center}
+Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a 781\,mm o más del extremo del riel. Libre bajo el patín: 60\,mm (supuesto S-T02 aceptado).
+
+\section{Supuestos}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule ID & Supuesto\\\midrule
+S-T01 & Almas de la testera de 15,875\,mm (medidas en el STEP).\\
+S-T04 & Posición de la barra $\pm2$\,mm (juego del agujero y corte).\\
+S-T05 & Tuerca ISO 4775 M20 clase 10, $F_u\ge575$\,MPa.\\
+S-T06 & Áreas de corte de la rosca para el barrido (VDI 2230, fuente secundaria).\\
+S-T07 & Almas de la testera de F-24 (sin certificado del proveedor).\\
+S-T08 & $N_a$ de la tabla 16 con el hueco bajo la barra (extrapolación).\\
+S-T09 & Arandela ISO 7416 y tuerca ISO 4775 M20: $\varnothing37\times4$, $m=18$.\\\bottomrule
+\end{tabularx}\end{center}
+\end{document}
