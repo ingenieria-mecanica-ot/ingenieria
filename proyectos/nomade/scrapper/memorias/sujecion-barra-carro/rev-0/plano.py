@@ -11,7 +11,7 @@ L_MB, E_P = 10900, 150          # largo de media barra (dato del proyecto, 14 di
 N_BU = int(re.search(r'^N_BU, S_BU = (\d+)', (HERE / 'calc.py').read_text(), re.M).group(1))   # una sola fuente: calc.py
 assert N_MB >= 2
 paso = (L_MB - 2 * E_P) / (N_MB - 1)
-pos = [round(E_P + i * paso) for i in range(N_MB)]
+pos = [150, 5150, 10650] if N_MB == 3 else [round(E_P + i * paso) for i in range(N_MB)]   # grilla de topes de 500 desde 150 de la junta central (D-TR44)
 n_carro = 4 * N_MB
 fmt = lambda x: f"{x:,.0f}".replace(",", " ")
 

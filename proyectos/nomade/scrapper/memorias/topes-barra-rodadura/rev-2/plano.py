@@ -98,6 +98,20 @@ __UNI__
 \node[font=\footnotesize] at (__Bh__,-6) {sección (2:1)};
 \end{scope}
 \end{scope}
+% ---------------- UBICACIÓN DE LOS PARES EN CADA MEDIA BARRA, 1:50 ----------------
+\begin{scope}[shift={(14,10)},x=0.02mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (0,52) {UBICACIÓN EN CADA MEDIA BARRA \quad (largo 1:50, alto sin escala) \quad 19 pares de topes + 3 tope-grapas};
+\draw (0,4) rectangle (10900,10);
+\fill[black!75] (0,-3) rectangle (300,17);\draw[fill=gray!35] (550,0) rectangle (750,14);\draw[fill=gray!35] (1050,0) rectangle (1250,14);\draw[fill=gray!35] (1550,0) rectangle (1750,14);\draw[fill=gray!35] (2050,0) rectangle (2250,14);\draw[fill=gray!35] (2550,0) rectangle (2750,14);\draw[fill=gray!35] (3050,0) rectangle (3250,14);\draw[fill=gray!35] (3550,0) rectangle (3750,14);\draw[fill=gray!35] (4050,0) rectangle (4250,14);\draw[fill=gray!35] (4550,0) rectangle (4750,14);\fill[black!75] (5000,-3) rectangle (5300,17);\draw[fill=gray!35] (5550,0) rectangle (5750,14);\draw[fill=gray!35] (6050,0) rectangle (6250,14);\draw[fill=gray!35] (6550,0) rectangle (6750,14);\draw[fill=gray!35] (7050,0) rectangle (7250,14);\draw[fill=gray!35] (7550,0) rectangle (7750,14);\draw[fill=gray!35] (8050,0) rectangle (8250,14);\draw[fill=gray!35] (8550,0) rectangle (8750,14);\draw[fill=gray!35] (9050,0) rectangle (9250,14);\draw[fill=gray!35] (9550,0) rectangle (9750,14);\draw[fill=gray!35] (10050,0) rectangle (10250,14);\fill[black!75] (10500,-3) rectangle (10800,17);
+\node[font=\footnotesize, anchor=north west] at (0,-5) {junta central (origen de cotas)};
+\node[font=\footnotesize, anchor=north east] at (10900,-5) {fin de vía};
+\node[font=\footnotesize, anchor=north] at (5450,-5) {negro: tope-grapa \quad gris: par de topes □⅝″};
+\foreach \x in {0,150,10650,10900} \draw[thin] (\x,19) -- (\x,36);
+\draw[stealth-stealth,thin] (0,34) -- (150,34); \node[font=\footnotesize, anchor=south] at (75,34) {150};
+\draw[stealth-stealth,thin] (150,34) -- node[font=\footnotesize, above] {21 $\times$ 500 = 10 500 (eje a eje de cada par)} (10650,34);
+\draw[stealth-stealth,thin] (10650,34) -- (10900,34); \node[font=\footnotesize, anchor=south] at (10775,34) {250};
+\draw[stealth-stealth,thin] (150,26) -- node[font=\footnotesize, above] {5000} (5150,26); \draw[stealth-stealth,thin] (5150,26) -- node[font=\footnotesize, above] {5500} (10650,26); \draw[thin] (5150,19) -- (5150,28);
+\end{scope}
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
@@ -108,8 +122,8 @@ __UNI__
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
 1. Bisel a 45° de __HBt__ mm (mínimo 6,5), amolado en las dos aristas inferiores del tope; queda un talón central de __RAt__ (máximo 2,9).\\
 2. Soldadura interior enrasada con la cara interior del tope: amolar lo que sobresalga hacia la barra. Luz __LUZt__ entre barra y tope. Soldar los topes sin la barra puesta, ubicados con plantilla.\\
-3. Soldadura de doble bisel (K): el cálculo toma 6,5 mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
-4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
+3. Soldadura de doble bisel (K): el cálculo toma 6,5 mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Decisión interna D-TR41). Símbolos ISO 2553, sistema A.\\
+4. Pares cada 500 mm eje a eje. El centro del primer par va a 150 mm de la punta de la media barra del lado de la junta central; el último queda a 250 mm de la punta del fin de vía. En 150, 5150 y 10 650 va una tope-grapa en lugar del par (ver plano de la sujeción). Por media barra: 19 pares (38 topes) y 3 tope-grapas.\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
