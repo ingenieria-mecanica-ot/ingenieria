@@ -35,7 +35,7 @@ FAM = {'ft': 'Filetes barra--chapa', 'fv': 'Filete chapa--', 'fc': 'Filete chapa
 def familia_fat(k):
     p, q = k.split('@')
     if p == 'rcord':
-        return 'Riel HEB en el extremo de G8 y G5, hoy (442, K4)'
+        return 'Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)'
     if p == 'pcord':
         return 'PROPUESTA: extremo redondeado y amolado (342, K3)'
     if p == 'fk5':
@@ -97,8 +97,7 @@ La sección de Whitmore de G8 no verifica por el momento fuera del plano que la 
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del cordón), '
-                     'S-PN2 (una posición corrida con 40~kN). La chapa G8 no verifica a resistencia (sección~\\ref{sec:propg8}) y el riel en el extremo de las chapas G8 y G5 no verifica a fatiga hoy: '
-                     'la propuesta de la sección~\\ref{sec:prop} requiere la aprobación de la Decisión interna D-53.')
+                     'S-PN2 (una posición corrida con 40~kN).')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
@@ -108,28 +107,7 @@ SUPUESTOS = [
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
 ]
 
-PROPUESTA = PROPUESTA_G8 + r"""
-\subsection{Propuesta para el riel en el extremo de las chapas}\label{sec:prop}
-Hoy los extremos de G8 (bajo el ala inferior) y de G5 (sobre R-ALA) terminan a escuadra sobre el riel: detalle 442 (K4) de la t.18. La propuesta, sin rediseño y aplicable a lo ya fabricado, es cortar la esquina de la chapa con radio $R \ge 50$~mm tangente al cordón y amolar el filete en la transición: detalle 342 (K3). \hfill\textit{Decisión interna D-53 (a aprobar)}
 
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.03cm,y=0.03cm]
-\begin{scope}
-\fill[acero!20] (0,0) rectangle (160,-40); \draw (0,0) -- (160,0); \node[font=\scriptsize] at (80,-20) {riel HEB 120};
-\fill[acero!45] (10,0) -- (100,0) -- (100,72) -- (10,72) -- cycle; \draw (10,0) -- (100,0) -- (100,72) -- (10,72);
-\fill[red] (100,0) circle (3); \node[font=\scriptsize,red,right] at (102,8) {442 (K4)};
-\node[font=\bfseries\small] at (80,95) {HOY};
-\end{scope}
-\begin{scope}[xshift=210]
-\fill[acero!20] (0,0) rectangle (160,-40); \draw (0,0) -- (160,0); \node[font=\scriptsize] at (80,-20) {riel HEB 120};
-\fill[acero!45] (10,0) -- (135,0) arc (-90:-180:60 and 60) -- (75,72) -- (10,72) -- cycle;
-\draw (10,0) -- (135,0); \draw (135,0) arc (-90:-180:60); \draw (75,60) -- (75,72) -- (10,72);
-\fill[grua] (135,0) circle (3); \node[font=\scriptsize,grua,right] at (137,8) {342 (K3), $R \ge 50$, amolado};
-\node[font=\bfseries\small] at (80,95) {PROPUESTA};
-\end{scope}
-\end{tikzpicture}
-\caption{Extremo de la chapa sobre el riel: hoy a escuadra; propuesta con radio tangente y filete amolado. Esquemático.}\end{figure}
-"""
 
 
 # ---- filetes: tensión normal σ⊥ (sufijo s) y corte en el plano de la cara (sufijo l), ISO 5049-1 §7.3

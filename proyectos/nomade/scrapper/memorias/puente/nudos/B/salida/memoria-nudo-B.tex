@@ -256,9 +256,9 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Resistencia estática (AISC 360-22 rige): Chapa G8 (diagonal Pratt): sección de Whitmore & 0{,}57 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Riel HEB en el extremo de G8 y G5, hoy (442, K4)} & 1{,}48 & \nocumple\\
-Fatiga (ISO 5049-1 §7): PROPUESTA: extremo redondeado y amolado (342, K3) & 0{,}94 & \cumple\\
+\textbf{Fatiga (ISO 5049-1 §7): Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)} & 1{,}37 & \nocumple\\
 Fatiga (ISO 5049-1 §7): Filete transversal--R-ALA -- tensión normal (448, K4) & 0{,}72 & \cumple\\
+Fatiga (ISO 5049-1 §7): Barra de G8 en el fin de la ranura (443, K4) & 0{,}67 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -270,7 +270,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del cordón), S-PN2 (una posición corrida con 40~kN). La chapa G8 no verifica a resistencia (sección~\ref{sec:propg8}) y el riel en el extremo de las chapas G8 y G5 no verifica a fatiga hoy: la propuesta de la sección~\ref{sec:prop} requiere la aprobación de la Decisión interna D-53.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del cordón), S-PN2 (una posición corrida con 40~kN).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -435,8 +435,7 @@ Chapa G4 (cruz vertical): borde junto a la columna & interacción & 1,00 & 0{,}0
 \caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
 \begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Riel HEB en el extremo de G8 y G5, hoy (442, K4) & -102{,}2 & -22{,}6 & 0{,}22 & 68{,}8 & 1{,}48 & 1{,}39 & \nocumple\\
-PROPUESTA: extremo redondeado y amolado (342, K3) & -102{,}2 & -22{,}6 & 0{,}22 & 109{,}0 & 0{,}94 & 0{,}87 & \cumple\\
+Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4) & 32{,}8 & -31{,}7 & -0{,}97 & 24{,}0 & 1{,}37 & 1{,}37 & \nocumple\\
 Filete transversal--R-ALA -- tensión normal (448, K4) & 47{,}1 & 15{,}6 & 0{,}33 & 65{,}5 & 0{,}72 & 0{,}72 & \cumple\\
 Barra de G8 en el fin de la ranura (443, K4) & 24{,}1 & -6{,}2 & -0{,}26 & 35{,}7 & 0{,}67 & 0{,}67 & \cumple\\
 Barra de G5 en el fin de la ranura (443, K4) & -45{,}7 & -17{,}4 & 0{,}38 & 82{,}5 & 0{,}55 & 0{,}55 & \cumple\\
@@ -748,12 +747,9 @@ U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\ri
 Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
 Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Riel HEB en el extremo de G8 y G5, hoy (442, K4)}{Rueda Izq - Centro Derecho, LC~10, nudo N25}{102{,}2 MPa}{68{,}8 MPa}{1{,}48}{\nobox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -102{,}2\MPa,\quad \sigma_{otro} = -22{,}6\MPa,\quad \kappa = 0{,}221\\[2pt]
-\text{admisible} &= 68{,}8\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}484}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{PROPUESTA: extremo redondeado y amolado (342, K3)}{Rueda Izq - Centro Derecho, LC~10, nudo N25}{102{,}2 MPa}{109{,}0 MPa}{0{,}94}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -102{,}2\MPa,\quad \sigma_{otro} = -22{,}6\MPa,\quad \kappa = 0{,}221\\[2pt]
-\text{admisible} &= 109{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}938}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 342 (K3), clase C; techo $F_y/1{,}5$}
+\chequeo{Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)}{Izquierda, LC~10, nudo N39}{32{,}8 MPa}{24{,}0 MPa}{1{,}37}{\nobox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 32{,}8\MPa,\quad \sigma_{otro} = -31{,}7\MPa,\quad \kappa = -0{,}967\\[2pt]
+\text{admisible} &= 24{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}366}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filete transversal--R-ALA -- tensión normal (448, K4)}{Centrado, LC~8, nudo N369}{47{,}1 MPa}{65{,}5 MPa}{0{,}72}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 47{,}1\MPa,\quad \sigma_{otro} = 15{,}6\MPa,\quad \kappa = 0{,}331\\[2pt]
 \text{admisible} &= 65{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}719}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
@@ -826,35 +822,6 @@ Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y 
 \chequeo{Filete columna--ala del HEB -- corte}{Centrado, LC~8, nudo N369}{0{,}5 MPa}{102{,}0 MPa}{0{,}00}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}5\MPa,\quad \sigma_{otro} = -0{,}0\MPa,\quad \kappa = 0{,}053\\[2pt]
 \text{admisible} &= 102{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}005}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-
-\subsection{Chapa G8: momento fuera de su plano}\label{sec:propg8}
-La sección de Whitmore de G8 no verifica por el momento fuera del plano que la diagonal Pratt le transmite en su extremo (modelo estructural con nudos rígidos): la chapa de 6,35~mm resiste fuera de su plano solo $\phi M_{op} = 0{,}34$~kN·m. Dos alternativas, a decidir:
-\begin{enumerate}[nosep]
-\item \textbf{Nervio:} chapa de 6,35~mm soldada perpendicular a G8, a lo largo del eje de la diagonal, entre el extremo del tubo y el ala del HEB (una por cara). Sin rediseño del resto; se suelda sobre lo fabricado.
-\item \textbf{Modelo:} liberar en el modelo estructural el giro fuera del plano en el extremo de las diagonales Pratt (la chapa no da empotramiento en esa dirección) y verificar las barras con esa corrida.
-\end{enumerate}
-\hfill\textit{Decisión pendiente}
-
-\subsection{Propuesta para el riel en el extremo de las chapas}\label{sec:prop}
-Hoy los extremos de G8 (bajo el ala inferior) y de G5 (sobre R-ALA) terminan a escuadra sobre el riel: detalle 442 (K4) de la t.18. La propuesta, sin rediseño y aplicable a lo ya fabricado, es cortar la esquina de la chapa con radio $R \ge 50$~mm tangente al cordón y amolar el filete en la transición: detalle 342 (K3). \hfill\textit{Decisión interna D-53 (a aprobar)}
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.03cm,y=0.03cm]
-\begin{scope}
-\fill[acero!20] (0,0) rectangle (160,-40); \draw (0,0) -- (160,0); \node[font=\scriptsize] at (80,-20) {riel HEB 120};
-\fill[acero!45] (10,0) -- (100,0) -- (100,72) -- (10,72) -- cycle; \draw (10,0) -- (100,0) -- (100,72) -- (10,72);
-\fill[red] (100,0) circle (3); \node[font=\scriptsize,red,right] at (102,8) {442 (K4)};
-\node[font=\bfseries\small] at (80,95) {HOY};
-\end{scope}
-\begin{scope}[xshift=210]
-\fill[acero!20] (0,0) rectangle (160,-40); \draw (0,0) -- (160,0); \node[font=\scriptsize] at (80,-20) {riel HEB 120};
-\fill[acero!45] (10,0) -- (135,0) arc (-90:-180:60 and 60) -- (75,72) -- (10,72) -- cycle;
-\draw (10,0) -- (135,0); \draw (135,0) arc (-90:-180:60); \draw (75,60) -- (75,72) -- (10,72);
-\fill[grua] (135,0) circle (3); \node[font=\scriptsize,grua,right] at (137,8) {342 (K3), $R \ge 50$, amolado};
-\node[font=\bfseries\small] at (80,95) {PROPUESTA};
-\end{scope}
-\end{tikzpicture}
-\caption{Extremo de la chapa sobre el riel: hoy a escuadra; propuesta con radio tangente y filete amolado. Esquemático.}\end{figure}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

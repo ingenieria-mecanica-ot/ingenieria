@@ -140,8 +140,7 @@ DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fvs'
             'fcols': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
             'ftl': dict(tipo='corte'), 'fvl': dict(tipo='corte'), 'fcl': dict(tipo='corte'), 'fcoll': dict(tipo='corte'),
             'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
-            'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_F24),
-            'pcord': dict(tipo='normal', grupo='K3', det=342, Fy=B.FY_F24)}
+            'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_F24)}
 
 
 def magnitudes(d, lc, n, R, inst, ext):
@@ -175,7 +174,6 @@ def magnitudes(d, lc, n, R, inst, ext):
             # Mz > 0 tracciona la fibra +y (superior), así que la inferior es sz = −1 (q1, q3); 'w' = eje del alma (G8).
             for q, v_ in ((1, sig[1]), (3, sig[3]), ('w', -f_[0] * 1e3 / SH['A'] - f_[5] * 1e6 / SH['Sz'])):
                 yield f'rcord@L{s}e{e}q{q}', v_
-                yield f'pcord@L{s}e{e}q{q}', v_
 
 
 TIPO = dict(id='B', roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)
