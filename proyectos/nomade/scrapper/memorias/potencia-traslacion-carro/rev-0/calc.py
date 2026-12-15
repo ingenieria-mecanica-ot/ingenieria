@@ -166,6 +166,15 @@ for mod, i_lx, n2, M2, fz in (('F0T3', 45.81, 31.0, 221, 2.95), ('F1T3', 49.64, 
     v = n2 * math.pi * D_R / 1000
     LX.append(dict(mod=mod, i=i_lx, n2=n2, M2=M2, fz=fz, v=v, hz=50 * V * 60 / v, ur=M_FR / (M2 * fz), mb=M_FR / i_lx))
 LX_SEL = 'F1T3'
+A2 = ARR['2 del lado z = +750']                  # alternativa de 2 motores (única de 2 que verifica)
+LX2 = []                                          # Fabricante: catálogo 622, pág. 30; motor 2 HP (1,5 kW), n1 1400 rpm
+for mod, i_lx, n2, M2, fz in (('F1T3', 49.64, 28.2, 485, 1.95), ('F1T3', 47.50, 29.5, 464, 2.15), ('F2T3', 51.33, 27.0, 502, 3.30), ('F2T3', 44.23, 32.0, 432, 3.80)):
+    v = n2 * math.pi * D_R / 1000
+    LX2.append(dict(mod=mod, i=i_lx, n2=n2, M2=M2, fz=fz, v=v, hz=50 * V * 60 / v, ur=A2['Mf'] / (M2 * fz), mb=A2['Mf'] / i_lx))
+LX2_SEL = ('F2T3', 44.23)
+L2 = next(d for d in LX2 if (d['mod'], d['i']) == LX2_SEL)
+L4 = next(d for d in LX if d['mod'] == LX_SEL)
+assert A2['Pfre'] == 1.5 and L2['fz'] >= FS_LX and L2['ur'] < 1 and L2['hz'] <= 60
 assert next(d['i'] for d in LX if d['mod'] == LX_SEL) == I_SEL
 ETA_LX = 239 * 28.6 * 2 * math.pi / 60 / 750          # rendimiento que se deduce del catálogo (M2·n2 / P)
 # frenado en marcha: la inercia BLC 15 de RISA (±) ya está en I-2/II-2; se deduce su aceleración
@@ -456,6 +465,21 @@ tx.append(paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_T
 
 tx.append(r"""
 \section{Especificación de los motorreductores}
+De los 7 arreglos de la sección~6 verifican dos: 4 motores (2 por testera) y 2 motores en la testera del riel $z=+750$. Los dos se seleccionan en el catálogo con el mismo criterio; se adopta el de 4 motores (Decisión interna D-TR20).
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}p{3.3cm} X X@{}}\toprule
+ & \textbf{4 motores, 2 por testera (adoptado)} & 2 motores, testera del riel $z=+750$\\\midrule
+Potencia necesaria / instalada por motor & """ + fm(ARR['4 ruedas']['Pm'], 2) + " / " + fm(ARR['4 ruedas']['Pfre'], 2) + r"""\,kW & """ + fm(A2['Pm'], 2) + " / " + fm(A2['Pfre'], 2) + r"""\,kW\\
+Adherencia, traslación / al excavar & $\mu$ """ + fm(ARR['4 ruedas']['muT'], 3) + " / " + fm(ARR['4 ruedas']['muE'], 3) + r""" & $\mu$ """ + fm(A2['muT'], 3) + " / " + fm(A2['muE'], 3) + r"""\\
+Par de retención por rueda frenada & """ + fm(ARR['4 ruedas']['Mf'], 0) + r"""\,N\,m & """ + fm(A2['Mf'], 0) + r"""\,N\,m\\
+Motorreductor (Lentax, cat. 622) & """ + LX_SEL + r""" $i=""" + fm(I_SEL, 2) + r"""$, 0,75\,kW con freno & """ + L2['mod'] + r""" $i=""" + fm(L2['i'], 2) + r"""$, 1,5\,kW con freno\\
+$f_z$ del catálogo ($\ge""" + fm(FS_LX, 1) + r"""$) & """ + fm(L4['fz'], 2) + r""" & """ + fm(L2['fz'], 2) + r"""\\
+Freno en el eje del motor & $\ge""" + fm(M_FR_MOT, 1) + r"""$\,N\,m & $\ge""" + fm(L2['mb'], 1) + r"""$\,N\,m\\
+Frecuencia para 20\,m/min & """ + fm(L4['hz'], 1) + r"""\,Hz & """ + fm(L2['hz'], 1) + r"""\,Hz\\
+Giro sobre las pestañas al excavar & """ + fm(ARR['4 ruedas']['HE'], 2) + r"""\,kN por eje & """ + fm(A2['HE'], 2) + r"""\,kN por eje\\
+Un motor fuera de servicio & Sigue con 3 (""" + fm(max(d['Pm'] for d in DEG['4 ruedas']), 2) + r""" de 0,75\,kW) & No sigue: el que queda necesita """ + fm(max(d['Pm'] for d in DEG['2 del lado z = +750']), 2) + r"""\,kW de 1,5\\\bottomrule
+\end{tabularx}\end{center}
+
+\subsection{Arreglo adoptado: 4 motores, 2 por testera}
 Datos para pedir cotización: 4 unidades iguales, una por rueda motriz, con freno. La marca y el modelo los define el Proveedor con su catálogo.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}p{3.4cm} X p{3.8cm}@{}}\toprule
 Dato & Valor & Origen\\\midrule
@@ -476,12 +500,19 @@ Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & 
 """ + "".join(f"{d['mod']} & {fm(d['i'], 2)} & {fm(d['n2'], 1)} & {fm(d['v'], 1)} & {fm(d['hz'], 1)} & {d['M2']} & {fm(d['fz'], 2)} {'\\okbox' if d['fz'] >= FS_LX else '\\nobox'} & {fm(d['ur'], 2)} & {fm(d['mb'], 1)}\\\\\n" for d in LX) + r"""\bottomrule\end{tabularx}\end{center}
 {\footnotesize $M_2$: momento útil de salida con 0,75\,kW; $M_2 f_z$: capacidad de la caja según el catálogo. $M_f/(M_2 f_z)$: retención al excavar (""" + fm(M_FR, 0) + r"""\,N\,m, carro quieto) contra esa capacidad. Freno: par mínimo en el eje del motor, $M_{fm}$. Se adopta """ + LX_SEL + r""": verifica $f_z\ge f_s$ con margen y la retención queda en """ + fm([d for d in LX if d['mod'] == LX_SEL][0]['ur'], 2) + r""" de la capacidad; el variador lleva la velocidad a 20\,m/min. El par del freno no figura en el catálogo 622: lo confirma el Fabricante (catálogo 320), junto con el par estático admisible de la caja.}
 
+\subsection{Alternativa: 2 motores en la testera del riel $z=+750$}
+Candidatos con motor de 1,5\,kW (2\,HP), 4 polos, 1400\,rpm (catálogo 622, pág. 30), con el par de retención de este arreglo ($M_f=""" + fm(A2['Mf'], 0) + r"""$\,N\,m por rueda frenada):
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}l r r r r r r r X@{}}\toprule
+Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & $f_z$ & $M_f/(M_2 f_z)$ & Freno [N\,m]\\\midrule
+""" + "".join(f"{d['mod']} & {fm(d['i'], 2)} & {fm(d['n2'], 1)} & {fm(d['v'], 1)} & {fm(d['hz'], 1)} & {d['M2']} & {fm(d['fz'], 2)} {'\\okbox' if d['fz'] >= FS_LX else '\\nobox'} & {fm(d['ur'], 2)} & {fm(d['mb'], 1)}\\\\\n" for d in LX2) + r"""\bottomrule\end{tabularx}\end{center}
+{\footnotesize Si se eligiera esta alternativa: """ + L2['mod'] + r""" $i=""" + fm(L2['i'], 2) + r"""$, el de mayor $f_z$ y menor uso de la caja al retener, y el único que da 20\,m/min a 50\,Hz. Par del freno: lo confirma el Fabricante (catálogo 320).}
+
 \section{Referencias}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control).
 \item Modelo estructural RISA-3D V19\_V2\_Roz: reportes de las 7 posiciones, vínculos M508--M511.
-\item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13, 25--26.
+\item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13, 25--26 y 30.
 \item Fabricante: Demag, bloque de rueda DRS 200 (diámetro de rueda 200\,mm).
 \item Lentax, catálogo 320 (frenos de motor): a consultar para el par del freno (S-C07).
 \item Registro del subproyecto: decisiones internas D-43, D-67, D-TR9, D-TR11, D-TR12, D-TR17, D-TR18, D-TR20, D-TR21, D-TR22.
