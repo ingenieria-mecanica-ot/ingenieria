@@ -125,7 +125,7 @@ IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D
 \item C-2. Un solo tope toma todo $H$, repartido a lo largo del tope (la barra es recta y mucho más rígida que el tope) y aplicado en su borde superior, $e=b$; sin reparto con las tope-grapas (Decisión interna D-TR36).
 \item C-3. Sección resistente: dos gargantas, una por bisel, de $w=6{,}5$\,mm cada una por $L$ (profundidad mínima; el plano pide 7\,mm nominal); el talón central máximo $t=b-2w=2{,}9$\,mm no se cuenta como fundido; se verifica como penetración parcial (AISC t.J2.5); los filetes de las puntas no se cuentan. Soldadura MIG/MAG (GMAW) con mezcla argón--CO$_2$ en posición plana u horizontal: para un bisel a 45° la garganta efectiva es la profundidad del bisel, sin descuento (AISC t.J2.1); mínimo de la t.J2.3 para el ala de 11\,mm: 5\,mm (Decisiones internas D-TR38 y D-TR39).
 \item C-4. ISO §6.1 con la fila «K-weld, current quality» de la tabla 10: el talón de 2,9\,mm queda por debajo de los 3\,mm y de $0{,}2\,b$ que la tabla 9 admite sin soldar en la raíz; F-24 entra por la columna Fe 360 (mismo $R_{p0,2}$; $R_m$ mínimo 340 contra 360) (Decisiones internas D-78 y D-TR39).
-\item C-5. Fatiga con las fuerzas del caso I sin $\nu$ (ISO §7); clase C, la más severa del §7.2.1 (lado seguro); cada tope recibe empuje solo hacia afuera: $\kappa=0$. Doble bisel: casos 351 y 352 de la tabla 18 («Double bevel continuous welds perpendicular to the stress direction between parts which cross» y «Double bevel continuous weld connecting parts submitted to bending and shearing stresses»), los dos K3, con solo inspección visual (Supuesto S-043); tracción contra la tabla 21 y corte contra la tabla 24, por separado. Ala del HEB en el pie del bisel: flexión local transversal contra K4 de la tabla 21 (lado seguro) (Decisión interna D-TR36).
+\item C-5. Fatiga con las fuerzas del caso I sin $\nu$ (ISO §7); clase C, la más severa del §7.2.1 (lado seguro); cada tope recibe empuje solo hacia afuera: $\kappa=0$. Doble bisel: casos 351 y 352 de la tabla 18 («Double bevel continuous welds perpendicular to the stress direction between parts which cross» y «Double bevel continuous weld connecting parts submitted to bending and shearing stresses»), los dos K3, con solo inspección visual (Decisión interna D-TR41); tracción contra la tabla 21 y corte contra la tabla 24, por separado. Ala del HEB en el pie del bisel: flexión local transversal contra K4 de la tabla 21 (lado seguro) (Decisión interna D-TR36).
 \item C-6. La soldadura del lado de la barra queda enrasada con la cara interior del tope, para que la barra no apoye sobre ella; los topes se sueldan sin la barra puesta, ubicados con plantilla (Decisión interna D-TR39).
 \end{itemize}
 
@@ -197,7 +197,7 @@ tx.append(paso('Tensión de comparación', al(r"\sigma_{wcp}=\sqrt{\left(\sigma\
                f'ISO 5049-1 §6.1, t.6 y t.10 (Fe 360, caso {c}); C-4', 'Esfuerzo con $\\nu$ contra la admisible sin dividir por $\\nu$; el corte se lleva a la escala de $\\sigma_a$ como la tracción (lado seguro).'))
 tx.append(chequeo(CH[5][0], f"{FA['p']}, LC {FA['lc']}", MPt(SIG_F), MPt(SIG_D3), U_FS))
 tx.append(paso('Fatiga del bisel en tracción', al(r"\sigma_f=\frac{6\,H_f\,e\,b}{L\,(b^3-t^3)}", r"\sigma_f=\frac{6\cdot" + fm(FA['H'] / FA['nu'], 0) + r"\cdot" + fm(E, 2) + r"\cdot" + fm(B, 2) + "}{" + fm(L, 0) + r"\cdot(" + fm(B, 2) + "^3-" + fm(RAIZ, 2) + r"^3)}=\boxed{" + MPa(SIG_F, 1) + r"}\le\sigma_D=" + MPa(SIG_D3)),
-               'ISO 5049-1 §7, t.18 caso 351 (K3), t.21 clase C, $\\kappa=0$; Supuesto S-043', 'De 0 al máximo en cada pasada (C-5).'))
+               'ISO 5049-1 §7, t.18 caso 351 (K3), t.21 clase C, $\\kappa=0$; Decisión interna D-TR41', 'De 0 al máximo en cada pasada (C-5).'))
 tx.append(r"\begin{center}" + GRAF + r"\\[2pt]{\footnotesize ISO 5049-1 t.21, clase C, Fe 360: K3 (trazo) con el punto del bisel (azul) y K4 (línea llena) con el punto del ala (naranja).}\end{center}" + "\n")
 tx.append(chequeo(CH[6][0], f"{FA['p']}, LC {FA['lc']}", MPt(TAU_F), MPt(TAU_D, 0), U_FT))
 tx.append(paso('Fatiga del bisel en corte', al(r"\tau_f=\frac{H_f}{2\,w\,L}", r"\tau_f=\frac{" + fm(FA['H'] / FA['nu'], 0) + r"}{2\cdot" + fm(W_E, 2) + r"\cdot" + fm(L, 0) + r"}=\boxed{" + MPa(TAU_F, 2) + r"}\le\tau_D=" + MPa(TAU_D, 0)),
@@ -215,13 +215,13 @@ Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 500\,mm de riel\\\bottomrule\end
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item S-043 (Supuesto): los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld».
+\item Sin supuestos abiertos. Los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld» (Decisión interna D-TR41).
 \item Efectos locales en el alma del HEB 120 (flexión transversal bajo el empuje lateral de la rueda): fuera del alcance de esta memoria. El empuje está aplicado sobre el HEB en el Modelo estructural y el HEB lleva rigidizadores; los efectos locales se analizan en una etapa posterior por elementos finitos (Decisión interna D-TR40).
 \item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente, con cargas V19\_Roz.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas y fatiga'), ('Resistencias', 'AISC 360-22 (LRFD)')],
-                'memorias/topes-barra-rodadura/rev-2/calc.py', r'S-043 (calidad de soldadura con solo inspección visual para los casos 351 y 352, sin ensayo de laminación del ala).')
+                'memorias/topes-barra-rodadura/rev-2/calc.py', '')
 vals = dict(titulo='Topes laterales de la barra del carro', subtitulo='Scrapper · cuadrado ⅝″ soldado al ala del HEB 120 con doble bisel',
             titulo_corto='Topes de la barra del carro', rev='2', fecha='15 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-topes-barra-rodadura', vals, porta, "".join(tx))
