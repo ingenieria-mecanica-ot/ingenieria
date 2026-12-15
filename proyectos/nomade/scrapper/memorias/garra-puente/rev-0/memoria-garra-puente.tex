@@ -1,0 +1,390 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Garra antivuelco del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · montura flotante sobre la cabeza del riel A75}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Garra antivuelco del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Labio de la mordaza, flexión (AISC F11) & 0{,}32 & \cumple\\
+Vástago de la mordaza, tracción y flexión (AISC F11) & 0{,}49 & \cumple\\
+\textbf{Bulón M20, flexión (criterio C-4)} & 0{,}53 & \cumple\\
+Bulón M20, corte doble (AISC J3.7) & 0{,}04 & \cumple\\
+Agujero de la mordaza, aplastamiento (AISC J3.11) & 0{,}03 & \cumple\\
+Filete de la oreja a la testera (AISC J2.4) & 0{,}12 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & ISO 5049-1:1994: cargas\\
+Resistencias & AISC 360-22 (LRFD)\\
+Cálculo & \texttt{memorias/garra-puente/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052 (geometría esquemática de la garra y de la oreja; medidas del A75 a cotejar).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la garra antivuelco del puente: una montura que abraza la cabeza del riel A75 y cuelga del extremo de la testera. Impide que una rueda se levante cuando la punta del redler queda apoyada.
+
+La rueda tiene 12{,}5\,mm de juego lateral por lado sobre el riel y la cabeza sobresale 15\,mm del alma. Un gancho fijo a la testera no engancha en todas las posiciones. Por eso la montura es flotante: se guía en la cabeza del riel y se desliza de costado sobre su bulón.
+
+Fuera del alcance: la pared de la testera donde se suelda la oreja (Proveedor) y la fatiga, porque la garra solo trabaja con cargas especiales (C-2).
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 15 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42)\\
+AISC 360-22 & Resistencia: F11 (flexión de chapas), J3.7 y tabla J3.2 (bulón), J3.11 (aplastamiento), J2.4 (filete) (Decisión interna D-98)\\
+IRAM-IAS U 500-503 & F-24, chapa de 1″ ($16<e\le40$)\\
+DIN 536-1 & Medidas del riel A75\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep0pt
+\item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación. La garra está más afuera que la rueda, así que su tiro real es algo menor.
+\item C-2. El apoyo solo se levanta en las combinaciones 89 y 90 (vuelco con la punta apoyada). En los casos I, II y III queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
+\item C-3. Todo el tiro se asigna a una sola mordaza y a la punta de su labio (lado seguro).
+\item C-4. La AISC no trae la flexión de un bulón. Se limita la tensión elástica de flexión del bulón, sin contar el buje, a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$. Bulón 10.9 tomado como Group 150 (Decisión interna D-93).
+\item C-5. Filete de la oreja: tensiones elásticas de corte y de flexión compuestas, contra la resistencia del filete sin el aumento por dirección.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.6mm,y=0.6mm,font=\scriptsize]
+\fill[gray!30] (-37.5,-35) rectangle (37.5,0); \fill[gray!30] (-22.5,-75) rectangle (22.5,-35);
+\draw (-22.5,-75) -- (-22.5,-35) -- (-37.5,-35) -- (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-35) -- (22.5,-75);
+\node at (0,-17) {cabeza A75}; \node at (0,-60) {alma};
+\foreach \s in {1,-1} {
+ \fill[green!30!gray!40] (\s*65.0,70) -- (\s*65.0,-60) -- (\s*28.0,-60) -- (\s*28.0,-40) -- (\s*40.0,-40) -- (\s*40.0,70) -- cycle;
+ \draw (\s*65.0,70) -- (\s*65.0,-60) -- (\s*28.0,-60) -- (\s*28.0,-40) -- (\s*40.0,-40) -- (\s*40.0,70) -- cycle;}
+\fill[gray!55] (-12.7,15) rectangle (12.7,110); \draw (-12.7,15) rectangle (12.7,110); \node[above] at (0,110) {oreja, a la testera};
+\fill[white] (-40.0,28) rectangle (40.0,52); \draw (-40.0,28) rectangle (40.0,52);
+\fill[black!70] (-88,35) rectangle (88,45); \fill[black!70] (-96,30) rectangle (-88,50); \fill[black!70] (65.0,30) rectangle (81.0,50);
+\node[right] at (90,60) {bulón M20 con buje}; \node[left] at (-65.0,0) {mordaza};
+\draw[red,thick,-stealth] (30.0,-28) -- (30.0,-40) node[pos=0,above] {$F$};
+\draw[|<->|] (28.0,-66) -- node[below] {$a=12$} (40.0,-66);
+\draw[|<->|] (40.0,-80) -- node[below] {$b_s=25$} (65.0,-80);
+\draw[|<->|] (-71.0,-60) -- node[left] {$h_l=20$} (-71.0,-40);
+\draw[|<->|] (-40.0,78) -- node[above] {$80$} (40.0,78);
+\draw[|<->|] (-37.5,6) -- node[above] {$k=75$} (37.5,6);
+\end{tikzpicture}\\[2pt]{\footnotesize Corte transversal al riel en la garra (mm). Geometría esquemática (Supuesto S-052). Enganche del labio bajo la cabeza: 7 a 12\,mm; luz mínima al alma: 3\,mm.}\end{center}
+
+\section{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$F$ & Tiro de la garra, con $\nu$ & 9{,}22\,kN & Modelo estructural\\
+$k$ & Ancho de la cabeza del A75 & 75\,mm & Norma (DIN 536-1 t.1)\\
+$t$ & Espesor de la mordaza y de la oreja (1″) & 25{,}4\,mm & Supuesto S-052\\
+$a$ & Vuelo del labio & 12\,mm & Supuesto S-052\\
+$h_l$ & Alto del labio & 20\,mm & Supuesto S-052\\
+$b_s$ & Ancho del vástago de la mordaza & 25\,mm & Supuesto S-052\\
+$e_s$ & Brazo del tiro al eje del vástago, $a+b_s/2$ & 24{,}5\,mm & Supuesto S-052\\
+$d$ & Diámetro del bulón M20 10.9 & 20\,mm & Supuesto S-052\\
+$l_b$ & Luz del bulón entre ejes de vástagos & 105\,mm & Supuesto S-052\\
+$h_o,\ e_o,\ z$ & Oreja: largo del cordón, brazo del bulón a la testera y cateto & 120 / 55 / 6\,mm & Supuesto S-052\\
+$F_y,\ F_u$ & F-24, $16<e\le40$ & 225 / 340\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & 780 / 470\,MPa & Norma (AISC t.J3.2)\\
+$F_{EXX}$ & Metal de aporte clase 70 & 480\,MPa & Decisión interna D-94\\
+$\nu$ & Coeficiente de la combinación & 1{,}2 & Norma (ISO §5)\\
+$\phi$ & Factor de resistencia: flexión 0,90; bulón, aplastamiento y filete 0,75 & --- & Norma (AISC)\\
+\bottomrule\end{tabularx}\end{center}
+
+\section{Resumen de verificaciones}
+Todas con la combinación DERECHA, LC 90, apoyo N1.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r r c@{}}\toprule
+Verificación & Demanda & Capacidad & DCR & FS & \\\midrule
+Labio de la mordaza, flexión (AISC F11) & $65{,}3\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}32 & 4{,}1 & \okbox\\
+Vástago de la mordaza, tracción y flexión (AISC F11) & $99{,}9\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}49 & 2{,}7 & \okbox\\
+\textbf{Bulón M20, flexión (criterio C-4)} & $308{,}2\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & \textbf{0{,}53} & 3{,}0 & \okbox\\
+Bulón M20, corte doble (AISC J3.7) & $14{,}7\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}04 & 38{,}4 & \okbox\\
+Agujero de la mordaza, aplastamiento (AISC J3.11) & $18{,}1\,\mathrm{MPa}$ & $612\,\mathrm{MPa}$ & 0{,}03 & 54{,}0 & \okbox\\
+Filete de la oreja a la testera (AISC J2.4) & $26{,}5\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}12 & 13{,}0 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize FS: factor de seguridad global limpio: resistencia nominal sin $\phi$ sobre la tensión sin $\nu$.}
+
+\section{Demanda}
+\paso{Tiro de la garra}{Única reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=|R_Y|=\boxed{9{,}22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: DERECHA, LC 90, apoyo N1}
+\section{Verificaciones}
+\chequeo{Labio de la mordaza, flexión (AISC F11)}{DERECHA, LC 90}{$65{,}3\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}32}{\okbox}
+\paso{Flexión del labio}{El labio es un voladizo desde la cara del vástago, cortado de la misma chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_l=\frac{6\,F\,a}{t\,h_l^{\,2}}\\[2pt]
+\sigma_l=\frac{6\cdot9\,220\cdot12}{25{,}4\cdot20^2}=\boxed{65{,}3\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 con el módulo elástico; C-3}
+\chequeo{Vástago de la mordaza, tracción y flexión (AISC F11)}{DERECHA, LC 90}{$99{,}9\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}49}{\okbox}
+\paso{Tracción y flexión del vástago}{El tiro es excéntrico respecto del eje del vástago.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_s=\frac{F}{b_s\,t}+\frac{6\,F\,e_s}{t\,b_s^{\,2}}\\[2pt]
+\sigma_s=\frac{9\,220}{25\cdot25{,}4}+\frac{6\cdot9\,220\cdot24{,}5}{25{,}4\cdot25^2}=\boxed{99{,}9\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, suma elástica (lado seguro); C-3}
+\chequeo{Bulón M20, flexión (criterio C-4)}{DERECHA, LC 90}{$308{,}2\,\mathrm{MPa}$}{$585\,\mathrm{MPa}$}{0{,}53}{\okbox}
+\paso{Flexión del bulón}{La oreja se desliza sobre el buje: el caso peor es con la oreja al centro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=\frac{F\,l_b}{4}\qquad\sigma_b=\frac{32\,M_b}{\pi\,d^3}\\[2pt]
+M_b=\frac{9\,220\cdot105}{4}=242\,\mathrm{N\,m}\\[2pt]
+\sigma_b=\boxed{308{,}2\,\mathrm{MPa}}\le\phi F_{nt}=585\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Criterio C-4; AISC 360-22 t.J3.2}
+\chequeo{Bulón M20, corte doble (AISC J3.7)}{DERECHA, LC 90}{$14{,}7\,\mathrm{MPa}$}{$352\,\mathrm{MPa}$}{0{,}04}{\okbox}
+\paso{Corte del bulón}{Dos planos de corte, uno en cada mordaza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_v=\frac{F/2}{\pi d^2/4}\\[2pt]
+f_v=\frac{4\,610}{314}=\boxed{14{,}7\,\mathrm{MPa}}\le\phi F_{nv}=352\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte}
+\chequeo{Agujero de la mordaza, aplastamiento (AISC J3.11)}{DERECHA, LC 90}{$18{,}1\,\mathrm{MPa}$}{$612\,\mathrm{MPa}$}{0{,}03}{\okbox}
+\paso{Aplastamiento del agujero}{Todo el tiro en el agujero de una mordaza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,2{,}4\,d\,t\,F_u\\[2pt]
+\phi R_n=0{,}75\cdot2{,}4\cdot20\cdot25{,}4\cdot340=\boxed{310{,}90\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11 (J3-6a); C-3}
+\chequeo{Filete de la oreja a la testera (AISC J2.4)}{DERECHA, LC 90}{$26{,}5\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}12}{\okbox}
+\paso{Filete de la oreja}{Dos filetes verticales, uno por cara de la oreja; el tiro es excéntrico respecto de la testera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,h_o}\right)^2+\left(\frac{6\,F\,e_o}{2\cdot0{,}707\,z\,h_o^{\,2}}\right)^2}\\[2pt]
+f=\sqrt{9{,}1^2+24{,}9^2}=\boxed{26{,}5\,\mathrm{MPa}}\le\phi\,0{,}60\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5; C-5}
+\section{Detalle y piezas}
+\begin{itemize}\itemsep0pt
+\item Cuatro garras, una en cada extremo de testera.
+\item Dos mordazas iguales por garra, cortadas en J de chapa de 1″ F-24 en una sola pieza, sin soldadura.
+\item Un bulón M20 10.9 con tuerca y un buje de caño entre las mordazas. El bulón se aprieta contra el buje; la oreja queda libre de costado.
+\item Una oreja de chapa de 1″ con agujero para el buje, soldada al extremo de la testera con filete 6 por las dos caras.
+\item Juego vertical entre labio y cabeza del riel: 5\,mm. La montura se arma desde arriba, sin sacar el puente del riel.
+\end{itemize}
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{itemize}\itemsep0pt
+\item S-052 (Supuesto): geometría de la garra y posición de la oreja en la testera, esquemáticas. Faltan el plano del extremo de la testera (Proveedor) y el cotejo de las medidas del A75 con el PDF de la DIN 536-1.
+\item Pared de la testera bajo la oreja: sin verificar (Proveedor).
+\item Paso de la montura sobre las grampas del riel y los topes de fin de vía: a comprobar con el CAD de la vía.
+\end{itemize}
+\end{document}

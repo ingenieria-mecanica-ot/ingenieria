@@ -136,8 +136,24 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Carga de diseño</td><td>39,1 kN (cargas anteriores)</td><td>46,0 kN (V19)</td><td>+18 %</td></tr>
 </tbody></table></div>
 
-<h2>Garra del puente (en consulta)</h2>
-<p>La garra va soldada a la testera (Fede, 9 dic). Un gancho fijo bajo la cabeza del A75 queda suelto o toca el alma, porque la rueda deja ±12,5 mm de juego y la cabeza sobresale solo 15 mm. La propuesta es un gancho que corre de costado sobre un perno soldado a la testera y se guía en la cabeza del riel con dos patines: toma solo el tiro vertical de 9,5 kN.</p>
+<h2>Garra del puente (memoria Rev. 0, 15 dic)</h2>
+<p>Montura flotante sobre la cabeza del riel A75, colgada del extremo de la testera. Un gancho fijo no sirve: la rueda deja ±12,5 mm de juego y la cabeza sobresale solo 15 mm del alma. La montura se guía en la cabeza del riel y corre de costado sobre su bulón.</p>
+<img src="../planos/garra-puente-corte.png" alt="Corte transversal al riel: dos mordazas en J, bulón M20 con buje y oreja soldada a la testera" style="max-width:100%;background:#fff;border-radius:6px">
+<div class="tbl"><table><thead><tr><th>Pieza</th><th>Qué es</th><th>Cantidad por garra</th></tr></thead><tbody>
+<tr><td>Mordaza</td><td>Chapa de 1″ F-24 cortada en J en una sola pieza, sin soldadura; labio de 12 mm bajo la cabeza</td><td>2 iguales</td></tr>
+<tr><td>Bulón</td><td>M20 10.9 con tuerca y buje de caño de 80 mm entre mordazas</td><td>1</td></tr>
+<tr><td>Oreja</td><td>Chapa de 1″ con agujero para el buje, soldada al extremo de la testera con filete 6 por las dos caras</td><td>1</td></tr>
+</tbody></table></div>
+<p><b>Carga:</b> 9,22 kN, única reacción negativa de los cuatro apoyos del puente en RISA V19_Roz (apoyo N1, posición DERECHA, LC 90, vuelco con la punta del redler apoyada; D-TR42). Cuatro garras, una por extremo de testera.</p>
+<div class="tbl"><table><thead><tr><th>Verificación (AISC 360-22)</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Labio de la mordaza, flexión</td><td class="mono">0,32</td></tr>
+<tr><td>Vástago de la mordaza, tracción y flexión</td><td class="mono">0,49</td></tr>
+<tr><td><b>Bulón M20, flexión (gobierna)</b></td><td class="mono"><b>0,53</b></td></tr>
+<tr><td>Bulón M20, corte doble</td><td class="mono">0,04</td></tr>
+<tr><td>Agujero de la mordaza, aplastamiento</td><td class="mono">0,03</td></tr>
+<tr><td>Filete de la oreja a la testera</td><td class="mono">0,12</td></tr>
+</tbody></table></div>
+<p class="small"><b>Abierto:</b> geometría esquemática (S-052): faltan el plano del extremo de la testera (proveedor) y cotejar las medidas del A75 con la DIN 536-1; pared de la testera bajo la oreja sin verificar; paso de la montura sobre las grampas del riel y los topes de fin de vía; revisión independiente. Memoria: <span class="mono">memorias/garra-puente/rev-0/</span>.</p>
 
 <details class="hist"><summary>Fuentes y pendientes</summary><ul class="small">
 <li>Cargas: <code>memorias/antivuelco/cargas_antivuelco_v19.py</code> y <code>heb_v19.py</code> (14 corridas V19). Cálculo: <code>garra_carro.py</code>.</li>
