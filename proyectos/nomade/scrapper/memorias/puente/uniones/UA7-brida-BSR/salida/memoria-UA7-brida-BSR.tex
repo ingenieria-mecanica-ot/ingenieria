@@ -1,0 +1,704 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Brida del refuerzo diagonal a la testera (BSR)}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) --- unión UA-7}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Brida BSR (UA-7)} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+\usepackage{shigley-tikz}\usepackage{adjustbox}
+\begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\small
+\begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Resistencia (AISC 360-22): Cartela G1 en su base} & 0{,}79 & \cumple\\
+Resistencia (AISC 360-22): Barrido de la rosca de UT & 0{,}41 & \cumple\\
+Resistencia (AISC 360-22): Pared del tubo a corte & 0{,}38 & \cumple\\
+Resistencia (AISC 360-22): Filetes G1 y N1 -- G & 0{,}35 & \cumple\\
+Resistencia (AISC 360-22): Filetes tubo--G1 & 0{,}34 & \cumple\\
+Control ISO 5049-1 §6.3: deslizamiento & 0{,}16 & \cumple\\
+Fatiga (ISO 5049-1 §7): G1 y N1--G, $\sigma_\perp$ (451, K4) & 0{,}63 & \cumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas, control y fatiga)\\
+Cargas & RISA-3D V19\_Roz (estática) y V19\_V2 (fatiga), contrapeso 35~kN\\
+Geometría & STEP 10.03 del 7 dic 2026\\
+Cálculo & \texttt{memorias/puente/uniones/UA7-brida-BSR/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA7-1 (rosca del bulón en toda la base), S-UA7-2 (agujero en la tapa de la testera), S-UA7-3 (ranura del tubo), S-UA7-4 (filete base--testera), S-U08 (análisis directo), S-PN2 (una posición corrida con 40~kN).\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la unión abulonada entre el refuerzo diagonal de extremo del puente (tubo 80$\times$80$\times$6,35, grupo «1\_Refuerzo Puente C80» del modelo) y la testera.
+Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M272, nudos N4 y N3; STEP: $x$ = 1212, $z = \pm10\,369$).
+
+\textbf{Piezas.} Base UT 1¼″ (31,75~mm) roscada, F-36, soldada a la tapa de la testera. Placa G ½″ con cartela G1 y dos rigidizadores N1, F-24, soldada al tubo. Seis bulones ISO~7412 M20$\times$60 10.9 con arandela ISO~7416, roscados en UT.
+
+\textbf{Alcance.} Bulones, rosca de la base, placa G, cartela G1, tubo en la ranura, filetes tubo--G1, G1--G, N1--G y base--testera; estática y fatiga. Fuera del alcance: la testera (Fabricante) y la barra fuera de la unión.
+
+\begin{table}[H]\centering\small\caption{Control de revisiones.}
+\begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 15 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+\section{Normas y criterios de cálculo}
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas.}
+\begin{tabular}{@{}p{3.2cm}p{6.6cm}p{5.2cm}@{}}\toprule
+Norma & Cláusulas & Uso\\\midrule
+ANSI/AISC 360-22 & B4.2, D2, t.D3.1, F11, J2.2b (t.J2.4), J2.4 (t.J2.5), J3.3--J3.11, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.4 & Rige: resistencias (LRFD)\\
+ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2, t.12--t.15, §7.2.1, §7.3, t.18 (444, 448, 451), t.21, t.24 & Cargas ($\nu$), control estático y fatiga\\
+IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24 y F-36; tubos grado I (Decisión interna D-94)\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Criterios de cálculo}
+\begin{enumerate}[nosep]
+\item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$, con el uso sin $\phi$ al lado. ISO: según cada cláusula. Factor de seguridad global limpio $n = \nu/(U/\phi)$. \hfill\textit{Decisión interna D-65, D-66, D-97, D-98}
+\item Esfuerzos del modelo tal como salen del reporte, sin modelos propios; cada chequeo con una sola combinación y posición del carro. \hfill\textit{Decisión interna D-46, D-68}
+\item Estática con V19\_Roz (LC 8--68 y 97--132); fatiga con V19\_V2, caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
+\item Precarga del M20 10.9: $F$ = 155~kN (ISO 5049-1 t.14), apriete controlado. \hfill\textit{Decisión interna (9 dic)}
+\item Roscas: el barrido nunca se acepta; se calcula con el área nominal y el bulón debe romper antes. Toda pieza roscada es F-36. \hfill\textit{Criterio del subproyecto, D-26}
+\item Filetes de 6~mm en las chapas de nudo, electrodo E70. Todo lo que está en contacto se suelda. \hfill\textit{Decisión interna D-94; regla de taller}
+\item Fatiga: clase C; en los filetes, $\sigma_\perp$ con t.21 y su caso de t.18 (K4) y el corte con t.24, del mismo método elástico; techo $\sigma_D \le F_y/1{,}5$. Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3). \hfill\textit{Decisión interna D-101, D-105}
+\item La posición «Rueda izq.~--~centro derecho» está corrida con contrapeso de 40~kN: se informa el resultado sin ella. \hfill\textit{Supuesto S-PN2}
+\end{enumerate}
+\begin{table}[H]\centering\small
+\caption{Interpretaciones.}
+\begin{tabular}{@{}lp{14.2cm}@{}}\toprule
+ID & Interpretación (pendiente de aprobación)\\\midrule
+I-UA7-1 & Acción del refuerzo: N, V y M del extremo J de la barra aplicados en el baricentro de los filetes tubo--G1. Como el eje de la barra del modelo (30,5° de la vertical) no coincide con el del tubo real (15,3°), se calculan dos variantes y rige la mayor: A, fuerzas globales del modelo; B, esfuerzos locales del modelo sobre los ejes del tubo real.\\
+I-UA7-2 & El grupo «Refuerzo» no figura en la lista de barras de alma de la Decisión interna D-107: se conservan los momentos y la torsión de su extremo.\\
+I-UA7-3 & AISC J3-4 con $D_uT_b$ = 155~kN, la precarga ISO de t.14 (sin el 1,13), por el apriete del proyecto. Común a BLT, BS y BSR.\\
+I-UA7-4 & Bulón ISO 10.9 como «threaded parts» de AISC t.J3.2 con $F_u$ = 1000~MPa: $F_{nt}$ = 750, $F_{nv}$ = 450~MPa (rosca en el plano). Común a BLT, BS y BSR.\\
+I-UA7-5 & Barrido de la rosca de UT por AISC J4.2 (rotura por corte) sobre el área de corte del perfil básico M20$\times$2,5, y jerarquía nominal contra $A_sR_{m,\max}$. Común a BLT, BS y BSR.\\
+I-UA7-6 & Bloque de corte de G: corte total contra el menor de los dos bloques ortogonales (hacia un borde lateral o de luz).\\
+I-UA7-7 & Tracción de bulones con placa rígida y giro alrededor del baricentro: la tracción externa es mucho menor que la precarga y la unión no despega; sin efecto palanca.\\
+I-UA7-8 & Base de G1: tensión normal elástica como suma de los máximos de cada término, sin las N1.\\
+I-UA7-9 & ISO §6.3.2: largo de apriete $l_g$ = arandela + G (la base UT hace de tuerca). Común a BLT, BS y BSR.\\
+\bottomrule\end{tabular}\end{table}
+\section{Datos de entrada}
+Ejes locales (los del modelo): $x$ a lo largo de la luz, $y$ vertical hacia arriba, $z$ lateral hacia afuera. Origen: centro del grupo de bulones en el plano de contacto G--UT. Superíndices de pieza: $^{G}$, $^{UT}$, $^{G1}$, $^{t}$ (tubo), $^{b}$ (bulón).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.34mm,y=0.34mm]
+\draw[chapa corte inv] (-150,-47.65) rectangle (150,-31.75);
+\node[rotulo pieza,fill=white] at (-125,-39.7) {tapa};
+\draw[chapa corte] (-110.0,-31.75) rectangle (110.0,0);
+\draw[chapa corte inv] (-110.0,0) rectangle (110.0,12.7);
+\draw[sg/visible,fill=white] (-90,16.7) rectangle (-70,-43.3);
+\draw[hex] (-97,16.7) rectangle (-63,29.2);
+\draw[arandela] (-100,12.7) rectangle (-60,16.7);
+\draw[eje gris] (-80,34.7) -- (-80,-53.65);
+\draw[sg/visible,fill=white] (-10,16.7) rectangle (10,-43.3);
+\draw[hex] (-17,16.7) rectangle (17,29.2);
+\draw[arandela] (-20,12.7) rectangle (20,16.7);
+\draw[eje gris] (0,34.7) -- (0,-53.65);
+\draw[sg/visible,fill=white] (70,16.7) rectangle (90,-43.3);
+\draw[hex] (63,16.7) rectangle (97,29.2);
+\draw[arandela] (60,12.7) rectangle (100,16.7);
+\draw[eje gris] (80,34.7) -- (80,-53.65);
+\draw[chapa vista] (-74.8,127.9) -- (-74.8,12.7) -- (70.0,12.7) -- (70.0,151.6) -- (12.0,151.6) -- cycle;
+\draw[sg/oculta] (46.3,12.7) -- (46.3,77.6) (59.0,12.7) -- (59.0,77.6);
+\draw[perfil,fill opacity=0.55] (28.5,72.2) -- (-32.0,294.0) -- (-109.2,273.0) -- (-48.6,51.1) -- cycle;
+\draw[sg/visible,decorate,decoration={zigzag,segment length=6,amplitude=2}] (-32.0,294.0) -- (-109.2,273.0);
+\draw[eje] (-3.5,37.5) -- (-77.2,307.6);
+\draw[soldadura,line width=1.6pt,draw=sgSold!80!black] (28.5,72.2) -- (7.2,150.3);
+\draw[soldadura,line width=1.6pt,draw=sgSold!80!black] (-48.6,51.1) -- (-70.0,129.2);
+\sgfilete{-110.0,-31.75}{180}{270}{8}
+\sgfilete{110.0,-31.75}{0}{270}{8}
+\sgfilete{-74.8,12.7}{180}{90}{6}
+\sgfilete{70,12.7}{0}{90}{6}
+\draw[sg/fina,-{Stealth[length=3pt]}] (150,-80) -- (114.0,-35.75);
+\draw[line width=0.5pt] (150,-80) -- (184,-80);
+\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] (150,-77.8) -- (184,-77.8);
+\draw[line width=0.5pt] (162,-80) -- (162,-86) -- (168,-80) ;
+\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at (161.5,-83) {z8};
+\draw[line width=0.5pt] (150,-80) circle (2.2);
+\node[font=\scriptsize,anchor=west,inner sep=1pt,align=left] at (185,-79) {UT--tapa};
+\draw[sg/fina,-{Stealth[length=3pt]}] (150,60) -- (72,15.7);
+\draw[line width=0.5pt] (150,60) -- (184,60);
+\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] (150,62.2) -- (184,62.2);
+\draw[line width=0.5pt] (162,60) -- (162,54) -- (168,60) ;
+\draw[line width=0.5pt] (162,62.2) -- (162,68.2) -- (168,62.2);
+\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at (161.5,57) {z6};
+\node[font=\scriptsize,anchor=west,inner sep=1pt,align=left] at (185,61) {G1--G};
+\draw[sg/fina,-{Stealth[length=3pt]}] (150,140) -- (19.006542970431234,110.74761811046746);
+\draw[line width=0.5pt] (150,140) -- (184,140);
+\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] (150,142.2) -- (184,142.2);
+\draw[line width=0.5pt] (162,140) -- (162,134) -- (168,140) ;
+\draw[line width=0.5pt] (162,142.2) -- (162,148.2) -- (168,142.2);
+\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at (161.5,137) {z6};
+\node[font=\scriptsize,anchor=west,inner sep=1pt,align=left] at (185,141) {tubo--G1, 81};
+\draw[sg/fina,-{Stealth[length=3pt]}] (150,100) -- (46.3,45);
+\draw[line width=0.5pt] (150,100) -- (184,100);
+\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] (150,102.2) -- (184,102.2);
+\draw[line width=0.5pt] (162,100) -- (162,94) -- (168,100) ;
+\draw[line width=0.5pt] (162,102.2) -- (162,108.2) -- (168,102.2);
+\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at (161.5,97) {z6};
+\node[font=\scriptsize,anchor=west,inner sep=1pt,align=left] at (185,101) {N1--G, N1--G1};
+\sgcota{-110.0,-47.65}{110.0,-47.65}{-1.9}{220}
+\sgcota{-110.0,-47.65}{-80,-47.65}{-1.1}{30}
+\sgcota{-80,-47.65}{0,-47.65}{-1.1}{80}
+\sgcota{0,-47.65}{80,-47.65}{-1.1}{80}
+\sgcota{80,-47.65}{110.0,-47.65}{-1.1}{30}
+\draw[cota] (-162,-31.75) -- (-162,0) node[midway,left,font=\footnotesize] {31,75};
+\draw[cota] (-162,0) -- (-162,12.7) node[midway,left,font=\footnotesize] {12,7};
+\draw[cota] (95,12.7) -- (95,151.6) node[midway,right,font=\footnotesize] {138,9};
+\node[rotulo pieza] at (-40,40) {G1};
+\node[rotulo pieza,fill=white] at (-95,6.35) {G};
+\node[rotulo pieza,fill=white] at (-95,-15.875) {UT};
+\node[rotulo pieza,anchor=west,align=left] at (-12.695157600090681,274.578197352247) {tubo 80$\times$80$\times$6,35\\eje a 15{,}3° de la vertical};
+\end{tikzpicture}
+\caption{Vista en la dirección de la luz: G, UT y tapa de la testera en corte por la fila de bulones $x=-80$; G1, N1 (trazos) y tubo detrás del plano de corte. Cotas en mm, desde bordes de pieza. Filetes con símbolo ISO~2553 (sistema A, cateto $z$).}\label{fig:corte}\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.34mm,y=0.34mm]
+\draw[chapa vista] (-78.25,-110.0) -- (78.25,-110.0) arc[start angle=-90,end angle=0,radius=31.75] -- (110.0,78.25) arc[start angle=0,end angle=90,radius=31.75] -- (-78.25,110.0) arc[start angle=90,end angle=180,radius=31.75] -- (-110.0,-78.25) arc[start angle=180,end angle=270,radius=31.75] -- cycle;
+\draw[chapa corte] (-74.8,-6.35) rectangle (70,6.35);
+\draw[chapa corte inv] (46.3,6.35) rectangle (59.0,71.4);
+\draw[chapa corte inv] (46.3,-6.35) rectangle (59.0,-71.4);
+\draw[sg/visible,fill=white] (-80.0,-80.0) circle (11.0);
+\sgcentro{-80.0,-80.0}{15}
+\draw[sg/visible,fill=white] (0.0,-80.0) circle (11.0);
+\sgcentro{0.0,-80.0}{15}
+\draw[sg/visible,fill=white] (80.0,-80.0) circle (11.0);
+\sgcentro{80.0,-80.0}{15}
+\draw[sg/visible,fill=white] (-80.0,80.0) circle (11.0);
+\sgcentro{-80.0,80.0}{15}
+\draw[sg/visible,fill=white] (0.0,80.0) circle (11.0);
+\sgcentro{0.0,80.0}{15}
+\draw[sg/visible,fill=white] (80.0,80.0) circle (11.0);
+\sgcentro{80.0,80.0}{15}
+\sgcota{-110.0,-110.0}{-80,-110.0}{-0.9}{30}
+\sgcota{-80,-110.0}{0,-110.0}{-0.9}{80}
+\sgcota{0,-110.0}{80,-110.0}{-0.9}{80}
+\sgcota{80,-110.0}{110.0,-110.0}{-0.9}{30}
+\sgcota{110.0,-110.0}{110.0,-80}{-0.9}{30}
+\sgcota{110.0,-80}{110.0,80}{-0.9}{160}
+\sgcota{110.0,80}{110.0,110.0}{-0.9}{30}
+\node[rotulo pieza,fill=white] at (-40,40) {G};
+\draw[cota] (-74.8,-40) -- (70,-40) node[midway,txtcota] {144,8};
+\draw[ext] (-74.8,-6.35) -- (-74.8,-44) (70,-6.35) -- (70,-44);
+\node[rotulo pieza,fill=white] at (-30,14) {G1};
+\node[rotulo pieza,fill=white] at (25,45) {N1};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-150,0) -- (-125,0) node[pos=0,left,font=\scriptsize] {$z$};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-150,0) -- (-150,25) node[above,font=\scriptsize] {$x$};
+\node[font=\scriptsize,align=center] at (0,128.0) {R 31,75 en las 4 esquinas; agujeros $\varnothing$22};
+\end{tikzpicture}
+\caption{Planta de la placa G con G1 y N1 (en corte) y los seis agujeros. Bulones numerados 1 a 6: fila $x=-80$ de $z=-80$ a $z=80$, luego fila $x=+80$.}\label{fig:planta}\end{figure}
+\begin{table}[H]\centering\small
+\caption{Geometría (mm).}
+\begin{tabular}{@{}p{3.6cm}p{8.4cm}p{3.4cm}@{}}\toprule
+Dato & Valor & Origen\\\midrule
+Placa G (BSR-G) & 220$\times$220$\times$12,7, esquinas R~31,75, 6 agujeros $\varnothing$22 & CAD\\
+Base UT (BSR-UT) & 220$\times$220$\times$31,75, 6 agujeros roscados M20 ($\varnothing$17,5) & CAD\\
+Cartela G1 & 144,8 (base) $\times$ 138,9, $t$ = 12,69, en el plano medio del grupo & CAD\\
+Rigidizadores N1 & 2 de 65$\times$65$\times$12,69 (despunte 10), a 46,3--59,0 del centro & CAD\\
+Tubo & 80$\times$80$\times$6,35, eje a 15{,}3° de la vertical; ranurado sobre G1 en $L_w$ = 81{,}0 & CAD\\
+Bulones & 2 filas ($x = \pm80$) $\times$ 3 columnas ($z$ = $-80$; 0; 80), bordes 30 & CAD\\
+Bulón & ISO 7412 M20$\times$60 10.9, arandela ISO 7416 de 4~mm & CAD\\
+Largo de apriete $l_g$ & 16{,}7~mm (arandela + G) & CAD; Interpretación I-UA7-9\\
+Bulón bajo UT & 11{,}5~mm dentro de la tapa de la testera (15{,}9~mm) & CAD; Supuesto S-UA7-2\\
+Modelo: nudo de la testera & N4 (M265) y N3 (M272): solo refuerzo, testera y enlace rígido & Modelo estructural\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Materiales.}
+\begin{tabular}{@{}p{3.2cm}p{4.6cm}ccp{3.2cm}@{}}\toprule
+Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen\\\midrule
+G, G1, N1 ($t \le 16$) & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94\\
+Base UT (roscada) & F-36 (IRAM-IAS U 500-42) & --- & 490 & Decisión interna D-26, D-94\\
+Tubo & IRAM-IAS U 500-218 grado I, $t_d = 0{,}93t$ & 205 & 310 & Decisión interna D-94\\
+Bulón & ISO 10.9: $R_{p0,2}$ 900, $R_m$ 1000--1200 & 900 & 1000 & ISO 5049-1 §6.3.1.3\\
+Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94\\
+\bottomrule\end{tabular}\end{table}
+\section{Nomenclatura}
+\begin{table}[H]\centering\small
+\caption{Nomenclatura.}
+\begin{tabular}{@{}p{3.3cm}p{1.7cm}p{7.4cm}p{2.8cm}@{}}\toprule
+Símbolo & Unidad & Significado & Origen\\\midrule
+$F$, $M$ & kN, kN$\cdot$m & Fuerza y momento del extremo del refuerzo sobre la brida ($\times\nu$) & Modelo estructural\\
+$N$, $V_y$, $V_z$, $T$, $M_y$, $M_z$ & kN, kN$\cdot$m & Esfuerzos locales del extremo de la barra (N $>$ 0 compresión) & Modelo estructural\\
+$\nu$ & --- & Coeficiente de carga del caso ISO (1,5; 1,33; 1,2) & ISO 5049-1\\
+$M_0$ & kN$\cdot$m & Momento respecto del centro del grupo de bulones & Cálculo\\
+$n_b$ & --- & Número de bulones (6) & CAD\\
+$x_i$, $z_i$ & mm & Posición del bulón $i$ & CAD\\
+$v_u$, $t_u$ & kN & Corte y tracción externa del bulón más cargado & Cálculo\\
+$A_b$, $A_s$ & mm$^2$ & Área nominal (314,2) y resistente (245) del M20 & Geometría; ISO t.14\\
+$F_{nt}$, $F_{nv}$ & MPa & Tensión nominal de tracción y de corte del bulón & AISC t.J3.2\\
+$F'_{nt}$, $f_{rv}$ & MPa & Tracción nominal modificada y tensión de corte requerida & AISC J3.8\\
+$D_uT_b$ & kN & Precarga del bulón (155) & ISO t.14; I-UA7-3\\
+$\mu$, $h_f$, $n_s$, $k_{sc}$ & --- & Rozamiento, rellenos, planos, reducción por tracción & AISC J3.9, J3.10\\
+$l_c$ & mm & Distancia libre en la dirección de la fuerza & CAD\\
+$d$, $P$, $D_1$, $D_2$ & mm & Diámetro nominal, paso, diámetro menor y medio de la rosca & Perfil básico M20$\times$2,5\\
+$A_{SN}'$, $A_{SB}'$ & mm$^2$/mm & Área de corte de la rosca interna (en $d$) y externa (en $D_1$) & Cálculo\\
+$L_e$ & mm & Largo de rosca enganchado (31,75) & CAD; S-UA7-1\\
+$R_{m,\max}$ & MPa & Resistencia máxima del bulón 10.9 (1200) & ISO 5049-1 §6.3.1.3\\
+$A_{gv}$, $A_{nv}$, $A_{nt}$ & mm$^2$ & Áreas bruta y neta a corte, neta a tracción & AISC J4.3\\
+$b'$, $p$ & mm & Brazo y ancho de G por bulón & CAD\\
+$b_W$, $L_w$ & mm & Ancho de Whitmore y largo soldado del tubo sobre G1 & CAD\\
+$q$ & N/mm & Fuerza por unidad de largo del filete & Método elástico\\
+$z$, $a$ & mm & Cateto y garganta del filete ($a = 0{,}707z$) & D-94; AISC J2.2a\\
+$F_{EXX}$, $k_{ds}$ & MPa, --- & Resistencia del electrodo (480) y factor direccional (1) & D-94; AISC J2.4\\
+$\phi$ & --- & Factor de resistencia de cada cláusula & AISC 360-22\\
+$U$, $n$ & --- & Relación demanda/capacidad (DCR) y factor de seguridad global limpio & D-66\\
+$F$ (ISO), $T_a$, $N_a$, $\nu_T$, $\nu_a$, $\varphi$, $l_g$ & kN, ---, mm & Precarga, fuerza transmisible, tracción adicional, seguridades, coef. de alargamiento, apriete & ISO 5049-1 §6.3\\
+$\sigma_\perp$, $\tau$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensiones de servicio, relación de ciclo y resistencias a fatiga & ISO 5049-1 §7\\
+\bottomrule\end{tabular}\end{table}
+\section{Resumen de verificaciones}
+\subsection{Resistencia estática}
+\begin{table}[H]\centering\footnotesize
+\caption{Relación demanda/capacidad de cada modo de falla. DCR$_{35}$: sin la posición corrida con 40~kN. En negrita, la que gobierna.}
+\begin{tabular}{@{}p{4.3cm}p{1.6cm}p{4.4cm}cccc@{}}\toprule
+Verificación & AISC & Combinación (variante) & DCR & sin $\phi$ & DCR$_{35}$ & Estado\\\midrule
+\textbf{Cartela G1 en su base} & J4.1, J4.2 & Izquierda, LC 97 (II), A & 0{,}786 & 0{,}708 & 0{,}786 & \cumple\\
+Barrido de la rosca de UT & J4.2 & Izquierda, LC 55 (III), B & 0{,}406 & 0{,}305 & 0{,}406 & \cumple\\
+Pared del tubo a corte & J4.2 & Izquierda, LC 8 (I), A & 0{,}379 & 0{,}285 & 0{,}379 & \cumple\\
+Filetes G1 y N1 -- G & J2.4 & Izquierda, LC 11 (I), B & 0{,}349 & 0{,}261 & 0{,}349 & \cumple\\
+Filetes tubo--G1 & J2.4 & Izquierda, LC 8 (I), A & 0{,}341 & 0{,}256 & 0{,}341 & \cumple\\
+Cartela G1 (Whitmore) & J4.1, J4.4 & Izquierda, LC 11 (I), B & 0{,}229 & 0{,}206 & 0{,}229 & \cumple\\
+Filete UT -- testera & J2.4 & Izquierda, LC 8 (I), A & 0{,}214 & 0{,}161 & 0{,}214 & \cumple\\
+Deslizamiento & J3.9, J3.10 & Izquierda, LC 8 (I), A & 0{,}170 & 0{,}170 & 0{,}170 & \cumple\\
+ISO: deslizamiento y tracción (control) & ISO §6.3 & Izquierda, LC 8 (I), A & 0{,}159 & 0{,}159 & 0{,}159 & \cumple\\
+Flexión de la placa G & F11 & Izquierda, LC 55 (III), B & 0{,}131 & 0{,}118 & 0{,}131 & \cumple\\
+Aplastamiento y desgarro en G & J3.11a & Izquierda, LC 8 (I), A & 0{,}101 & 0{,}076 & 0{,}101 & \cumple\\
+Bulón a corte & J3.6 & Izquierda, LC 8 (I), A & 0{,}075 & 0{,}056 & 0{,}075 & \cumple\\
+Bloque de corte en G & J4.3 & Izquierda, LC 11 (I), A & 0{,}052 & 0{,}039 & 0{,}052 & \cumple\\
+Aplastamiento y desgarro en UT & J3.11a & Izquierda, LC 8 (I), A & 0{,}030 & 0{,}022 & 0{,}030 & \cumple\\
+Tubo ranurado a tracción & D2, D3 & Izquierda, LC 55 (III), B & 0{,}020 & 0{,}015 & 0{,}020 & \cumple\\
+Bulón a tracción & J3.6 & Izquierda, LC 55 (III), B & 0{,}008 & 0{,}006 & 0{,}008 & \cumple\\
+Bulón a tracción y corte & J3.8 & Izquierda, LC 55 (III), B & 0{,}008 & 0{,}006 & 0{,}008 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\subsection{Fatiga}
+\begin{table}[H]\centering\footnotesize
+\caption{Fatiga ISO 5049-1 §7, clase C, tensiones de servicio en MPa.}
+\begin{tabular}{@{}p{4.6cm}ccccccc@{}}\toprule
+Filete (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
+\textbf{G1 y N1--G, $\sigma_\perp$ (451, K4)} & -49{,}6 & -17{,}6 & 0{,}35 & 79{,}4 & 0{,}625 & 0{,}625 & \cumple\\
+Tubo--G1, $\tau$ (t.24) & 48{,}8 & 20{,}1 & 0{,}41 & 113{,}0 & 0{,}432 & 0{,}432 & \cumple\\
+UT--testera, $\sigma_\perp$ (444, K4) & -29{,}5 & -11{,}8 & 0{,}40 & 85{,}1 & 0{,}347 & 0{,}347 & \cumple\\
+G1 y N1--G, $\tau$ (t.24) & 15{,}1 & 5{,}9 & 0{,}39 & 113{,}0 & 0{,}134 & 0{,}134 & \cumple\\
+Tubo--G1, $\sigma_\perp$ (448, K4) & 6{,}3 & 0{,}9 & 0{,}15 & 51{,}9 & 0{,}122 & 0{,}122 & \cumple\\
+UT--testera, $\tau$ (t.24) & 8{,}9 & 3{,}5 & 0{,}39 & 113{,}0 & 0{,}079 & 0{,}079 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+Factores: las combinaciones traen $\nu$; AISC usa $\phi$ de cada cláusula; el factor limpio $n$ de cada paso es la resistencia nominal sobre el esfuerzo sin $\nu$. El análisis del modelo es el Método de Análisis Directo (rigidez 0,8, Supuesto S-U08).
+\section{Demanda}\label{sec:dem}
+\textbf{Origen.} En el modelo, el extremo J del refuerzo llega a un nudo propio sobre la testera (N4 para M265 y N3 para M272), donde solo concurren la testera y un enlace rígido: toda la acción de la barra pasa por esta brida. Se barren las 7 posiciones del carro, las combinaciones de los casos I, II y III y las dos barras.
+
+\textbf{Geometría del modelo y del CAD.} El eje del refuerzo del modelo forma 30{,}5° con la vertical ($L$ = 2\,264~mm); el tubo real, 15{,}3°. Por eso se calculan las variantes A y B de la Interpretación I-UA7-1.
+
+\textbf{Traslado.} Las acciones se aplican en el baricentro de los filetes tubo--G1, $r_A$ = (0{,}0; 100{,}7; -20{,}7)~mm, y se llevan a cada grupo resistente con $M_c = M + (r_A - c)\times F$.
+\begin{table}[H]\centering\footnotesize
+\caption{Esfuerzos locales del extremo J ($\times\nu$; kN y kN$\cdot$m) de las combinaciones que gobiernan.}
+\begin{tabular}{@{}p{3.6cm}p{2.9cm}p{1.6cm}cccccc@{}}\toprule
+Chequeo & Posición & Barra, var. & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$\\\midrule
+Bulón a corte & Izquierda, LC 8 & M272 A & 92{,}14 & 0{,}15 & 0{,}12 & 0{,}020 & 0{,}174 & -0{,}289\\
+Barrido de la rosca de UT & Izquierda, LC 55 & M272 B & -4{,}54 & 0{,}13 & 0{,}01 & 0{,}013 & 0{,}066 & -0{,}169\\
+Filetes G1 y N1 -- G & Izquierda, LC 11 & M272 B & 92{,}31 & 0{,}14 & 0{,}09 & 0{,}022 & 0{,}099 & -0{,}281\\
+Cartela G1 en su base & Izquierda, LC 97 & M272 A & 85{,}97 & 0{,}11 & 0{,}22 & 0{,}039 & 0{,}244 & -0{,}245\\
+\bottomrule\end{tabular}\end{table}
+\paso{Control de equilibrio del grupo de bulones}{La suma de las fuerzas de los bulones devuelve la acción aplicada.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\textstyle\sum t_i &= -79{,}295 = F_y = -79{,}295\ \mathrm{kN}\\[2pt]
+\textstyle\sum v_{x,i} &= -0{,}119 = F_x = -0{,}119;\quad \sum v_{z,i} = 46{,}935 = F_z = 46{,}935\ \mathrm{kN}\end{aligned}$}\par\vspace{2pt}}{Combinación del chequeo «Bulón a corte»}
+\section{Verificaciones de resistencia}
+\subsection{Bulones y rosca}
+\chequeo{Bulón a corte}{Izquierda, LC~8 (caso I), barra M272, variante A}{$v_u = 7{,}92$ kN}{$\phi R_n = 106{,}0$ kN}{0{,}07}{\okbox}
+\paso{Fuerzas en el plano de contacto}{Acción del refuerzo trasladada al centro del grupo de bulones.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}F &= (-0{,}12;\ -79{,}29;\ 46{,}94)\ \mathrm{kN}\\[2pt]
+M_0 &= M_{ext} + r_A \times F = (3{,}373;\ 0{,}074;\ 0{,}172)\ \mathrm{kN\cdot m}\end{aligned}$}\par\vspace{2pt}}{Equilibrio de la placa G (sección~\ref{sec:dem})}
+\paso{Corte del bulón más cargado}{Reparto del corte entre los seis bulones (bulón 1, numeración de la figura~\ref{fig:planta}).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}v_i &= \frac{(F_x;F_z)}{n_b} + \frac{M_{0,y}}{\sum r^2}\,(z_i;\,-x_i)\\[2pt]
+v_{1} &= \left|\left(-0{,}11;\ 7{,}91\right)\right| = \boxed{7{,}92\ \mathrm{kN}}\end{aligned}$}\par\vspace{2pt}}{Método elástico, placa rígida}
+\paso{Resistencia a corte}{Rosca en el plano de corte (Interpretación I-UA7-4).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= \phi\,F_{nv}\,A_b = 0{,}75\cdot450\cdot314{,}2 = \boxed{106{,}0\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}075}\quad(\text{sin }\phi:\ 0{,}056);\quad n = \frac{\nu}{U/\phi} = 26{,}8\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.6 (J3-1), t.J3.2}
+\chequeo{Bulón a tracción}{Izquierda, LC~55 (caso III), barra M272, variante B}{$t_u = 1{,}35$ kN}{$\phi R_n = 176{,}7$ kN}{0{,}01}{\okbox}
+\pasofig{Tracción del bulón más cargado}{Fuerza externa que suma tracción al bulón (sin la precarga), $M$ en kN$\cdot$mm.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}t_i &= \frac{F_y}{n_b} + \frac{M_{0,z}\,x_i}{\sum x^2} - \frac{M_{0,x}\,z_i}{\sum z^2}\\[2pt]
+t_{4} &= \frac{4{,}41}{6} + \frac{68\cdot(80)}{38\,400} - \frac{153\cdot(-80)}{25\,600} = \boxed{1{,}35\ \mathrm{kN}}\end{aligned}$}\par\vspace{2pt}}{Placa rígida, giro alrededor del baricentro (I-UA7-7)}{\begin{tikzpicture}[x=1mm,y=1mm]\draw[chapa corte] (-9,0) rectangle (9,3);\draw[chapa corte inv] (-9,-6) rectangle (9,0);\draw[bulon v] (-1.6,-6) rectangle (1.6,5);\draw[fuerza] (0,5) -- (0,10);\end{tikzpicture}}
+\paso{Resistencia a tracción}{}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= \phi\,F_{nt}\,A_b = 0{,}75\cdot750\cdot314{,}2 = \boxed{176{,}7\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}008}\quad(\text{sin }\phi:\ 0{,}006);\quad n = \frac{\nu}{U/\phi} = 208{,}8\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.6 (J3-1), t.J3.2}
+\chequeo{Bulón a tracción y corte}{Izquierda, LC~55 (caso III), barra M272, variante B}{$t_u = 1{,}35$ kN}{$\phi R_n = 176{,}7$ kN}{0{,}01}{\okbox}
+\paso{Tensión de tracción modificada}{Bulón 4: la combinación de corte y tracción del mismo bulón.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}f_{rv} &= \frac{v_u}{A_b} = 0{,}6\MPa\\[2pt]
+F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt} = \boxed{750\MPa}\\[2pt]
+\phi R_n &= 0{,}75\cdot750\cdot314{,}2 = 176{,}7\ \mathrm{kN}\\[2pt]
+U &= \boxed{0{,}008}\quad(\text{sin }\phi:\ 0{,}006);\quad n = \frac{\nu}{U/\phi} = 208{,}8\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.8 (J3-2, J3-3a)}
+\chequeo{Deslizamiento}{Izquierda, LC~8 (caso I), barra M272, variante A}{$v_u = 7{,}92$ kN}{$\phi R_n = 46{,}5$ kN}{0{,}17}{\okbox}
+\paso{Resistencia al deslizamiento por bulón}{Superficie clase A, agujero estándar, un plano de deslizamiento; $D_uT_b$ por la Interpretación I-UA7-3.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{t_u}{D_uT_b} = 1 - \frac{0{,}00}{155} = 1{,}000\\[2pt]
+\phi R_n &= \phi\,\mu\,D_uT_b\,h_f\,n_s\,k_{sc}\\[2pt]
+&= 1{,}00\cdot0{,}30\cdot155\cdot1\cdot1\cdot1{,}000 = \boxed{46{,}5\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}170}\quad(\text{sin }\phi:\ 0{,}170);\quad n = \frac{\nu}{U/\phi} = 8{,}8\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.9 (J3-4), J3.10 (J3-5a)}
+\chequeo{Aplastamiento y desgarro en la placa G}{Izquierda, LC~8 (caso I), barra M272, variante A}{$v_u = 7{,}92$ kN}{$\phi R_n = 78{,}1$ kN}{0{,}10}{\okbox}
+\paso{Distancia libre en la dirección de la fuerza}{Del borde del agujero del bulón 1 al borde de la chapa o del agujero vecino, en el sentido en que la chapa arrastra al bulón.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}l_c &= \boxed{19{,}0\mm}\end{aligned}$}\par\vspace{2pt}}{CAD (agujero $\varnothing$22, borde con esquinas R~31,75)}
+\paso{Resistencia en el agujero}{$t = 12{,}70$~mm, $F_u = 360$~MPa; deformación en servicio considerada.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}R_n &= \min(1{,}2\,l_c\,t\,F_u;\ 2{,}4\,d\,t\,F_u) = \min(104{,}1;\ 219{,}5) = 104{,}1\ \mathrm{kN}\\[2pt]
+\phi R_n &= 0{,}75\cdot104{,}1 = \boxed{78{,}1\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}101}\quad(\text{sin }\phi:\ 0{,}076);\quad n = \frac{\nu}{U/\phi} = 19{,}7\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.11a (J3-6a, J3-6c)}
+\chequeo{Aplastamiento y desgarro en la base UT}{Izquierda, LC~8 (caso I), barra M272, variante A}{$v_u = 7{,}92$ kN}{$\phi R_n = 265{,}7$ kN}{0{,}03}{\okbox}
+\paso{Distancia libre en la dirección de la fuerza}{Del borde del agujero del bulón 1 al borde de la chapa o del agujero vecino, en el sentido en que la chapa arrastra al bulón. En UT se toma el agujero $\varnothing$22 (lado seguro: el roscado es menor).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}l_c &= \boxed{19{,}0\mm}\end{aligned}$}\par\vspace{2pt}}{CAD (agujero $\varnothing$22, borde con esquinas R~31,75)}
+\paso{Resistencia en el agujero}{$t = 31{,}75$~mm, $F_u = 490$~MPa; deformación en servicio considerada.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}R_n &= \min(1{,}2\,l_c\,t\,F_u;\ 2{,}4\,d\,t\,F_u) = \min(354{,}2;\ 746{,}8) = 354{,}2\ \mathrm{kN}\\[2pt]
+\phi R_n &= 0{,}75\cdot354{,}2 = \boxed{265{,}7\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}030}\quad(\text{sin }\phi:\ 0{,}022);\quad n = \frac{\nu}{U/\phi} = 67{,}1\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J3.11a (J3-6a, J3-6c)}
+\chequeo{Barrido de la rosca de la base UT}{Izquierda, LC~55 (caso III), barra M272, variante B}{$T_b+t_u = 156{,}4$ kN}{$\phi R_n = 384{,}9$ kN}{0{,}41}{\okbox}
+\paso{Área de corte de la rosca interna por milímetro}{Superficie cilíndrica de diámetro $d$ donde se cortan los filetes de la base (rosca interna, el material más débil).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}D_2 &= d - 0{,}6495\,P = 20 - 0{,}6495\cdot2{,}5 = 18{,}376\mm\\[2pt]
+A_{SN}' &= \frac{\pi\,d\,\left[P/2 + (d-D_2)\tan30^\circ\right]}{P} = \frac{\pi\cdot20\cdot[1{,}25 + 1{,}624\cdot0{,}5774]}{2{,}5} = \boxed{54{,}98\ \mathrm{mm^2/mm}}\end{aligned}$}\par\vspace{2pt}}{Perfil básico de la rosca métrica M20$\times$2,5 (geometría)}
+\paso{Resistencia al barrido}{$L_e$: espesor completo de UT (Supuesto S-UA7-1: rosca del bulón en todo el espesor).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}R_n &= 0{,}60\,F_u\,A_{SN}'\,L_e = 0{,}60\cdot490\cdot54{,}98\cdot31{,}75 = 513{,}2\ \mathrm{kN}\\[2pt]
+\phi R_n &= 0{,}75\cdot513{,}2 = \boxed{384{,}9\ \mathrm{kN}}\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4), Interpretación I-UA7-5}
+\paso{Demanda: precarga más tracción externa}{Lado seguro: toda la tracción externa se suma a la precarga.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}T_b + t_u &= 155 + 1{,}35 = 156{,}35\ \mathrm{kN}\\[2pt]
+U &= \boxed{0{,}406}\quad(\text{sin }\phi:\ 0{,}305);\quad n = \frac{\nu}{U/\phi} = 3{,}9\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.14; sección~\ref{sec:dem}}
+\paso{Jerarquía: el bulón rompe antes que la rosca de la base}{Sin $\phi$, con el bulón más resistente admitido: el barrido de la base nunca es la primera falla. La rosca del bulón ($A_{SB}'$ en $D_1$) tampoco gobierna.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}A_s\,R_{m,\max} &= 245\cdot1\,200 = 294{,}0\ \mathrm{kN} < R_n = 513{,}2\ \mathrm{kN}\\[2pt]
+\frac{R_n}{A_s\,R_{m,\max}} &= \boxed{1{,}75};\quad L_{e,\min} = \frac{A_s R_{m,\max}}{0{,}60\,F_u\,A_{SN}'} = 18{,}2\mm < 31{,}75\mm\\[2pt]
+R_{n,ext} &= 0{,}60\,F_{u,b}\,A_{SB}'\,L_e = 0{,}60\cdot1000\cdot40{,}75\cdot31{,}75 = 776{,}2\ \mathrm{kN}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §6.3.1.3 ($R_m$ 1000--1200 MPa); criterio del subproyecto (roscas)}
+\chequeo{Bloque de corte en la placa G}{Izquierda, LC~11 (caso I), barra M272, variante A}{$V = 47{,}0$ kN}{$\phi R_n = 908{,}1$ kN}{0{,}05}{\okbox}
+\paso{Dos bloques posibles}{Grupo de bulones arrancado hacia un borde lateral ($z$) o de luz ($x$); se compara el corte total $V$ con el menor.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt})\\[2pt]
+R_{n,z} &: A_{gv} = 4\,826,\ A_{nv} = 3\,429,\ A_{nt} = 1\,753\ \mathrm{mm^2}\ \Rightarrow\ 1\,311{,}4\ \mathrm{kN}\\[2pt]
+R_{n,x} &: A_{gv} = 4\,826,\ A_{nv} = 3\,988,\ A_{nt} = 1\,473\ \mathrm{mm^2}\ \Rightarrow\ 1\,210{,}8\ \mathrm{kN}\\[2pt]
+\phi R_n &= 0{,}75\cdot\min(R_{n,z};R_{n,x}) = \boxed{908{,}1\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}052}\quad(\text{sin }\phi:\ 0{,}039);\quad n = \frac{\nu}{U/\phi} = 38{,}6\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.3 (J4-5), $U_{bs} = 1$; Interpretación I-UA7-6}
+\subsection{Separaciones y distancias a borde}
+\begin{table}[H]\centering\small
+\caption{Geometría de la unión (mm).}
+\begin{tabular}{@{}p{4cm}cp{3.6cm}p{2.4cm}c@{}}\toprule
+Dato & Valor & Mínimo / máximo & Norma & Estado\\\midrule
+Separación entre bulones & 80 & $\ge 2\tfrac23 d$ = 53,3 & AISC J3.3 & \cumple\\
+Borde (recto) & 30 & $\ge$ 26 & AISC t.J3.4M & \cumple\\
+Borde (esquina R~31,75) & 29{,}3 & $\ge$ 26 & AISC t.J3.4M & \cumple\\
+Borde máximo & 30 & $\le \min(12t;150)$ = 150 & AISC J3.5 & \cumple\\
+Filete UT--tapa & 8 & $\ge$ 6 (tapa 15,9) & AISC t.J2.4 & \cumple\\
+Filetes de 6 & 6 & $\ge$ 5 (tubo 6,35) / 6 (12,7 con 12,7) & AISC t.J2.4 & \cumple\\
+Filete sobre el borde del tubo & 6 & $\le t = 6{,}35$ & AISC J2.2b & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\subsection{Chapas y tubo}
+\chequeo{Flexión de la placa G}{Izquierda, LC~55 (caso III), barra M272, variante B}{$M_u = 0{,}078$ kN$\cdot$m}{$\phi M_n = 0{,}597$ kN$\cdot$m}{0{,}13}{\okbox}
+\paso{Momento en la cara del filete de G1}{Ménsula de G entre el filete de G1 y la fila de bulones, sin palanca (I-UA7-7).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}b' &= 80 - 6{,}35 - z - d/2 = 57{,}65\mm;\quad M_u = t_u\,b' = 1{,}35\cdot57{,}65 = \boxed{0{,}078\ \mathrm{kN\cdot m}}\end{aligned}$}\par\vspace{2pt}}{CAD; tracción del bulón del chequeo «Bulón a tracción»}
+\paso{Resistencia a flexión}{Ancho de G por bulón extremo: borde más medio paso.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}p &= 30 + 40 = 70\mm;\quad \phi M_n = 0{,}9\,F_y\,\frac{p\,t^2}{4} \le 0{,}9\cdot1{,}5F_y\frac{p\,t^2}{6} = \boxed{0{,}597\ \mathrm{kN\cdot m}}\\[2pt]
+U &= \boxed{0{,}131}\quad(\text{sin }\phi:\ 0{,}118);\quad n = \frac{\nu}{U/\phi} = 10{,}2\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 F11 (F11-1)}
+\chequeo{Cartela G1 en la sección de Whitmore}{Izquierda, LC~11 (caso I), barra M272, variante B}{$N = 92{,}3$ kN}{$\phi R_n = 402{,}8$ kN}{0{,}23}{\okbox}
+\paso{Ancho efectivo}{$b_{G1}$: ancho real de G1 normal al eje del tubo, en el extremo del tubo.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}b_W &= \min(80 + 2\,L_w\tan30^\circ;\ b_{G1}) = \min(173{,}5;\ 150{,}1) = \boxed{150{,}1\mm}\end{aligned}$}\par\vspace{2pt}}{CAD}
+\paso{Esbeltez y resistencia}{Largo libre de G1 entre la placa G y el extremo del tubo, medido sobre el eje; tracción y compresión dan la misma resistencia.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\frac{K\,L}{r} &= \frac{K\cdot50{,}7}{3{,}66} \le 25\quad\text{para todo }K \le 1{,}81\\[2pt]
+\phi R_n &= 0{,}90\,F_y\,b_W\,t = 0{,}90\cdot235\cdot150{,}1\cdot12{,}69 = \boxed{402{,}8\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}229}\quad(\text{sin }\phi:\ 0{,}206);\quad n = \frac{\nu}{U/\phi} = 7{,}3\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.1 (J4-1), J4.4 (J4-6)}
+\chequeo{Cartela G1 en su base}{Izquierda, LC~97 (caso II), barra M272, variante A}{$\sigma = 166{,}3$ MPa}{$\phi F_y = 211{,}5$ MPa}{0{,}79}{\okbox}
+\paso{Tensiones en la sección de base de G1}{Sección $144{,}8\times12{,}69$~mm sin las N1 (lado seguro); se suman los máximos de cada término.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\sigma &= \frac{|F_y|}{A} + \frac{|M_x|}{S_{fuerte}} + \frac{|M_z|}{S_{d\acute{e}bil}} = \frac{74{,}00\cdot10^3}{1\,838} + \frac{2{,}741\cdot10^6}{44\,345} + \frac{0{,}250\cdot10^6}{3\,886} = \boxed{166{,}3\MPa}\\[2pt]
+\tau &= \frac{\sqrt{F_x^2+F_z^2}}{A} + \frac{|M_y|}{L\,t^2/3} = 36{,}0\MPa \le \phi\,0{,}6F_y = 141{,}0\MPa\\[2pt]
+U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}786};\quad n = 1{,}9\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.1 (J4-1), J4.2 (J4-3); Interpretación I-UA7-8}
+\chequeo{Pared del tubo a corte en la ranura}{Izquierda, LC~8 (caso I), barra M272, variante A}{$q = 313$ N/mm}{$\phi R_n = 824$ N/mm}{0{,}38}{\okbox}
+\paso{Rotura por corte de la pared a lo largo del filete}{$q$: mayor fuerza por unidad de largo de los filetes tubo--G1 (método elástico, chequeo de esos filetes); un filete por pared y por lado.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,(0{,}93\,t) = 0{,}75\cdot0{,}60\cdot310\cdot5{,}905 = \boxed{824\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0{,}379}\quad(\text{sin }\phi:\ 0{,}285);\quad n = \frac{\nu}{U/\phi} = 5{,}3\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4), B4.2}
+\chequeo{Tubo ranurado a tracción}{Izquierda, LC~55 (caso III), barra M272, variante B}{$N_t = 4{,}54$ kN}{$\phi R_n = 226{,}4$ kN}{0{,}02}{\okbox}
+\paso{Área efectiva}{$b = B/2 = 40$~mm, $H = 80$~mm, $t = 0{,}93\cdot6{,}35$; ranura del espesor de G1 más 2~mm.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}A_n &= A_g - 2\,(0{,}93t)\,(t_{G1}+2) = 1\,658 - 174 = 1\,484\ \mathrm{mm^2}\\[2pt]
+\bar{x} &= b - \frac{2b^2 + tH - 2t^2}{2H + 4b - 4t} = 27{,}84\mm;\quad U = 1 - \frac{\bar{x}}{l} = 1 - \frac{27{,}84}{81{,}0} = 0{,}656\\[2pt]
+\phi R_n &= 0{,}75\,F_u\,A_n\,U = 0{,}75\cdot310\cdot974 = \boxed{226{,}4\ \mathrm{kN}}\\[2pt]
+U &= \boxed{0{,}020}\quad(\text{sin }\phi:\ 0{,}015);\quad n = \frac{\nu}{U/\phi} = 79{,}8\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 D2 (D-2), t.D3.1 caso 5 (HSS rectangular); Supuesto S-UA7-3}
+\subsection{Filetes}
+\chequeo{Filetes tubo–G1}{Izquierda, LC~8 (caso I), barra M272, variante A}{$q = 313$ N/mm}{$\phi R_n = 916$ N/mm}{0{,}34}{\okbox}
+\paso{Grupo de filetes}{Cuatro filetes de largo $L_w$, a ambos lados de G1 en las dos paredes ranuradas.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}L &= 324{,}0\mm;\quad c = (0{,}0;\ 100{,}7;\ -20{,}7)\mm\end{aligned}$}\par\vspace{2pt}}{CAD; filetes del esquema de la figura~\ref{fig:corte}}
+\pasofig{Fuerza máxima por unidad de largo}{Acción del refuerzo llevada al baricentro del grupo.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}q(r) &= \frac{F}{L} + \omega \times r,\quad \textstyle\sum q\,ds = F,\ \sum r\times q\,ds = M_c\\[2pt]
+q_{\max} &= \boxed{313\ \mathrm{N/mm}}\end{aligned}$}\par\vspace{2pt}}{Método elástico (D-105)}{\begin{tikzpicture}[x=1mm,y=1mm]\draw[chapa corte] (-9,-3) rectangle (9,0);\draw[chapa vista] (-1,0) rectangle (1,9);\sgfilete{1,0}{0}{90}{2.5}\sgfilete{-1,0}{180}{90}{2.5}\draw[fuerza] (4,4) -- (4,9);\end{tikzpicture}}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94); $k_{ds} = 1$ (lado seguro). El metal base no se verifica en filetes (J2.4, nota).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}a &= 0{,}707\,z = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24\cdot1 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0{,}341}\quad(\text{sin }\phi:\ 0{,}256);\quad n = \frac{\nu}{U/\phi} = 5{,}9\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
+\paso{Control ISO}{Tensión $\times\nu$ contra la admisible $\times\nu$; metal base F-24 o tubo ($F_y/235$).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 73{,}7\MPa;\quad \tau_{w,adm}\,\nu = 147{,}9\MPa;\quad U_{ISO} = \boxed{0{,}498};\quad n = 3{,}01\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
+\chequeo{Filetes G1 y N1 – G}{Izquierda, LC~11 (caso I), barra M272, variante B}{$q = 319$ N/mm}{$\phi R_n = 916$ N/mm}{0{,}35}{\okbox}
+\paso{Grupo de filetes}{G1 a G (dos filetes de 144,8) y las dos N1 a G (dos filetes de 55 cada una).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}L &= 509{,}6\mm;\quad c = (0{,}0;\ 12{,}7;\ 21{,}4)\mm\end{aligned}$}\par\vspace{2pt}}{CAD; filetes del esquema de la figura~\ref{fig:corte}}
+\pasofig{Fuerza máxima por unidad de largo}{Acción del refuerzo llevada al baricentro del grupo.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}q(r) &= \frac{F}{L} + \omega \times r,\quad \textstyle\sum q\,ds = F,\ \sum r\times q\,ds = M_c\\[2pt]
+q_{\max} &= \boxed{319\ \mathrm{N/mm}}\end{aligned}$}\par\vspace{2pt}}{Método elástico (D-105)}{\begin{tikzpicture}[x=1mm,y=1mm]\draw[chapa corte] (-9,-3) rectangle (9,0);\draw[chapa vista] (-1,0) rectangle (1,9);\sgfilete{1,0}{0}{90}{2.5}\sgfilete{-1,0}{180}{90}{2.5}\draw[fuerza] (4,4) -- (4,9);\end{tikzpicture}}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94); $k_{ds} = 1$ (lado seguro). El metal base no se verifica en filetes (J2.4, nota).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}a &= 0{,}707\,z = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24\cdot1 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0{,}349}\quad(\text{sin }\phi:\ 0{,}261);\quad n = \frac{\nu}{U/\phi} = 5{,}7\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
+\paso{Control ISO}{Tensión $\times\nu$ contra la admisible $\times\nu$; metal base F-24 o tubo ($F_y/235$).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 75{,}3\MPa;\quad \tau_{w,adm}\,\nu = 169{,}5\MPa;\quad U_{ISO} = \boxed{0{,}444};\quad n = 3{,}38\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
+\chequeo{Filete UT – tapa de la testera}{Izquierda, LC~8 (caso I), barra M272, variante A}{$q = 262$ N/mm}{$\phi R_n = 1\,222$ N/mm}{0{,}21}{\okbox}
+\paso{Grupo de filetes}{Cuatro tramos rectos de 156,5~mm (los arcos de las esquinas no se cuentan, lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}L &= 626{,}0\mm;\quad c = (0{,}0;\ -31{,}7;\ -0{,}0)\mm\end{aligned}$}\par\vspace{2pt}}{CAD; filetes del esquema de la figura~\ref{fig:corte}}
+\pasofig{Fuerza máxima por unidad de largo}{Acción del refuerzo llevada al baricentro del grupo.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}q(r) &= \frac{F}{L} + \omega \times r,\quad \textstyle\sum q\,ds = F,\ \sum r\times q\,ds = M_c\\[2pt]
+q_{\max} &= \boxed{262\ \mathrm{N/mm}}\end{aligned}$}\par\vspace{2pt}}{Método elástico (D-105)}{\begin{tikzpicture}[x=1mm,y=1mm]\draw[chapa corte] (-9,-3) rectangle (9,0);\draw[chapa vista] (-1,0) rectangle (1,9);\sgfilete{1,0}{0}{90}{2.5}\sgfilete{-1,0}{180}{90}{2.5}\draw[fuerza] (4,4) -- (4,9);\end{tikzpicture}}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94); $k_{ds} = 1$ (lado seguro). El metal base no se verifica en filetes (J2.4, nota).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}a &= 0{,}707\,z = 0{,}707\cdot8 = 5{,}66\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a\,k_{ds} = 0{,}75\cdot0{,}60\cdot480\cdot5{,}66\cdot1 = \boxed{1\,222\ \mathrm{N/mm}}\\[2pt]
+U &= \boxed{0{,}214}\quad(\text{sin }\phi:\ 0{,}161);\quad n = \frac{\nu}{U/\phi} = 9{,}3\end{aligned}$}\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5}
+\paso{Control ISO}{Tensión $\times\nu$ contra la admisible $\times\nu$; metal base F-24 o tubo ($F_y/235$).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 46{,}3\MPa;\quad \tau_{w,adm}\,\nu = 169{,}5\MPa;\quad U_{ISO} = \boxed{0{,}273};\quad n = 5{,}49\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
+\subsection{Control ISO 5049-1 de los bulones}
+\chequeo{Control ISO: deslizamiento y tracción adicional}{Izquierda, LC~8 (caso I), barra M272, variante A}{$V/\nu = 5{,}28$ kN}{$T_a = 33{,}2$ kN}{0{,}16}{\okbox}
+\paso{Fuerza transmisible por rozamiento}{$F$ = 155~kN (M20 10.9, t.14); superficies limpias (t.12); cargas sin $\nu$, la seguridad la da $\nu_T$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}T_a &= \frac{(F - N)\,\mu\,n}{\nu_T} = \frac{(155 - 0{,}00)\cdot0{,}3\cdot1}{1{,}40} = \boxed{33{,}21\ \mathrm{kN}};\quad U_T = \frac{V/\nu}{T_a} = 0{,}159\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.12, t.13, t.14}
+\paso{Tracción adicional admisible}{$\varphi$ de t.15 con $l_g/d = 16{,}7/20$ (Interpretación I-UA7-9).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}N_a &= \frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi} = \frac{0{,}12\cdot900\cdot245}{1{,}50\cdot0{,}423} = 41{,}7\ \mathrm{kN};\quad U_N = \frac{N/\nu}{N_a} = 0{,}000\\[2pt]
+U &= \max(U_T;U_N) = \boxed{0{,}159}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}
+\section{Verificación a fatiga}
+Clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos: 4{,}88$\cdot10^5$ pasadas y 1{,}70$\cdot10^6$ arranques; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Los bulones de alta resistencia pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
+\chequeo{Fatiga: G1 y N1--G, $\sigma_\perp$ (451, K4)}{Izquierda, LC 11, barra M272, variante B}{$|\sigma_{\max}| = 49{,}6$ MPa}{adm. = 79{,}4 MPa}{0{,}63}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-17{,}6}{-49{,}6} = 0{,}35\\[2pt]
+\sigma_D &= \boxed{79{,}4\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}625}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 451)}
+\chequeo{Fatiga: Tubo--G1, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 48{,}8$ MPa}{adm. = 113{,}0 MPa}{0{,}43}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{20{,}1}{48{,}8} = 0{,}41\\[2pt]
+\tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}432}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
+\chequeo{Fatiga: UT--testera, $\sigma_\perp$ (444, K4)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 29{,}5$ MPa}{adm. = 85{,}1 MPa}{0{,}35}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-11{,}8}{-29{,}5} = 0{,}40\\[2pt]
+\sigma_D &= \boxed{85{,}1\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}347}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 444)}
+\chequeo{Fatiga: G1 y N1--G, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 15{,}1$ MPa}{adm. = 113{,}0 MPa}{0{,}13}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{5{,}9}{15{,}1} = 0{,}39\\[2pt]
+\tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}134}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
+\chequeo{Fatiga: Tubo--G1, $\sigma_\perp$ (448, K4)}{Izquierda--centro, LC 10, barra M272, variante A}{$|\sigma_{\max}| = 6{,}3$ MPa}{adm. = 51{,}9 MPa}{0{,}12}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{0{,}9}{6{,}3} = 0{,}15\\[2pt]
+\sigma_D &= \boxed{51{,}9\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}122}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 448)}
+\chequeo{Fatiga: UT--testera, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 8{,}9$ MPa}{adm. = 113{,}0 MPa}{0{,}08}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{3{,}5}{8{,}9} = 0{,}39\\[2pt]
+\tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}079}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{table}[H]\centering\footnotesize
+\caption{Supuestos vigentes.}
+\begin{tabular}{@{}p{1.4cm}p{4.0cm}p{4.6cm}p{3.2cm}p{1.6cm}@{}}\toprule
+ID & Dato & Valor & Origen & Estado\\\midrule
+S-UA7-1 & Rosca del bulón en todo el espesor de UT & vástago liso $\le l_g = 16{,}7$~mm (bulón totalmente roscado) & Proveedor & a verificar\\
+S-UA7-2 & Agujero pasante en la tapa de la testera & el bulón sobresale 11{,}5~mm bajo UT; el CAD no tiene el agujero & Fabricante (testera), CAD & a verificar\\
+S-UA7-3 & Ranura del tubo & espesor de G1 + 2~mm & CAD (la ranura no está modelada) & a verificar\\
+S-UA7-4 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir\\
+S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar\\
+S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Modelo estructural & a definir\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Pendientes}
+\begin{enumerate}[nosep]
+\item Confirmar el largo de rosca del bulón (S-UA7-1): con el vástago liso por debajo de la cara superior de UT el bulón no entra en la rosca.
+\item Confirmar en la testera el agujero pasante para el extremo del bulón (S-UA7-2) o acortar el bulón a M20$\times$50 (sobresale 1,6~mm).
+\item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UA7-4).
+\end{enumerate}
+
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-218:2004.
+
+\end{document}
