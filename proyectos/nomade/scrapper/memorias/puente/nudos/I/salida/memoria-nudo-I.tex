@@ -1,0 +1,705 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Nudo NS-9: punta del riel en voladizo}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Nudo NS-9, punta del riel} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+\usepackage{shigley-tikz}
+\begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\small
+\begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Resistencia estática (AISC 360-22 rige): Filetes R-AL--ala inferior (cota superior)} & 0{,}20 & \cumple\\
+Fatiga (ISO 5049-1 §7): Filetes R-AL -- tensión normal (451, K4) & 0{,}17 & \cumple\\
+Fatiga (ISO 5049-1 §7): Chapa R-ALA en el pie del filete de la transversal (447, K4) & 0{,}15 & \cumple\\
+Fatiga (ISO 5049-1 §7): Filetes R-ALA--alas -- tensión normal (451, K4) & 0{,}14 & \cumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (control y fatiga)\\
+Cargas & RISA-3D V19\_Roz (estática) y V19\_V2 (fatiga), contrapeso 35~kN\\
+Geometría & STEP del 7 dic 2026 y modelo estructural\\
+Cálculo & \texttt{memorias/puente/nudos/I/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-NS9-1 (cateto efectivo de R-ALA y R-AL), S-048 (corrimiento STEP--modelo), S-U08 (análisis directo), S-PN1 (estación del riel), S-PN2 (una posición corrida con 40~kN); interpretaciones I-NS9a a I-NS9e a aprobar.\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica a resistencia estática y a fatiga el nudo NS-9 del puente recuperador: la punta del riel HEB~120 en voladizo, donde llegan la transversal 80$\times$80$\times$6,35 y el saliente 50$\times$50$\times$4,75.
+
+\begin{itemize}[nosep]
+\item \textbf{Piezas:} chapa de cierre R-ALA L100 (6,35$\times$94$\times$100) entre las puntas de las alas, del lado interior; rigidizador R-AL (6,35) entre alma y alas, en el eje de la transversal; filetes de la transversal sobre la R-ALA y del saliente bajo el ala inferior.
+\item \textbf{Modos de falla:} filetes (transversal--R-ALA, R-ALA--alas, R-AL--alma y ala, saliente--ala), flexión de la R-ALA, ala y alma del riel bajo el saliente (AISC 360-22 J10.1 a J10.4) y fatiga de filetes y metal base.
+\item \textbf{No aplican:} el nudo no tiene bulones ni piezas roscadas; no hay corte, tracción, aplastamiento ni deslizamiento de bulones, barrido de rosca, separación ni distancias a borde de agujeros.
+\item \textbf{Fuera del alcance:} las barras en su tramo libre (riel, transversal y saliente: memoria de barras del puente) y la fatiga del riel en los extremos de las chapas R-ALA entre nudos (memoria de fatiga de barras).
+\end{itemize}
+
+\begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{vista.png}
+\caption{Nudo NS-9 en el STEP (cubo de 600~mm, origen en el punto de trabajo). LS: riel HEB~120; RC: riel del carro; TS: transversal; S: saliente; L100: R-ALA; R-AL: rigidizador.}\end{figure}
+Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N398, N399 ($x = +10\,713$), $y = 2200$, $z = \pm750$.
+
+\begin{table}[H]\centering\small\caption{Control de revisiones.}
+\begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 15 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+\section{Normas y criterios de cálculo}
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas.}
+\begin{tabular}{@{}p{3.4cm}p{5.2cm}p{6.4cm}@{}}\toprule
+Norma & Cláusulas & Uso\\\midrule
+ANSI/AISC 360-22 & B4.2, F11.1, F11.2, J2.2b, t.~J2.4, J2.4 (J2-4, t.~J2.5), J10.1--J10.4, J10.7 & Rige: resistencias (LRFD)\\
+Manual AISC (método elástico de grupos de filetes) & --- & Fuerza por unidad de largo en grupos de filetes (Decisión interna D-105)\\
+ISO 5049-1:1994 & §5.3, §6.1 t.~10, §7.2.1, §7.3, t.~18 (442, 447, 448, 451), t.~21, t.~24 & Control estático y fatiga (rige la fatiga)\\
+IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfil F-24\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Criterios de cálculo}
+\begin{enumerate}[nosep]
+\item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$, o $n = \nu/(U\phi)$ donde la ISO no tiene control propio. \hfill\textit{Decisión interna D-65, D-66, D-97}
+\item Esfuerzos de extremo de barra del modelo estructural, tal cual; cada chequeo usa una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-46, D-68}
+\item Estática con las corridas con rozamiento cinta--puente (V19\_Roz, LC 8--68 y 97--132); fatiga con V19\_V2, caso I (LC 8--17) $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
+\item Las tres barras conservan $N$, $V$, $T$ y $M$ de extremo (no son barras de alma). \hfill\textit{Decisión interna D-107}
+\item Grupos de filetes por el método elástico; las mismas componentes $\sigma_\perp$ y $\tau_\parallel$ van a la fatiga. Electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-105}
+\item Fatiga: clase de solicitación C; filetes con su caso de t.~18 (448 tubos, 451 chapas que se cruzan, K4) y t.~21 para $\sigma_\perp$, t.~24 para $\tau_\parallel$; metal base por su caso de t.~18; techo $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101, D-105, D-109}
+\item Tensión del riel junto al extremo de la R-ALA: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
+\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición (DCR$_{35}$) al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
+\end{enumerate}
+
+\textbf{Interpretaciones de este nudo}
+\begin{table}[H]\centering\footnotesize
+\caption{Interpretaciones (I-NN).}
+\begin{tabular}{@{}lp{3.2cm}p{8.6cm}l@{}}\toprule
+ID & Tema & Criterio adoptado & Estado\\\midrule
+I-NS9a & Distancia de la carga al extremo del riel (J10.1--J10.3) & Se mide desde el borde de la huella del saliente más cercano al extremo (117,9~mm $< d$): J10.2 con la ecuación de extremo J10-3; J10.1 sin reducción ($> 10t_f$); J10.3 con J10-4 ($> d/2$) & a aprobar\\
+I-NS9b & Flexión de la R-ALA bajo la transversal & Franja de ancho $B^t = 80$ simplemente apoyada en los filetes de las alas (luz 94); $N^t/4$ en cada pared horizontal, $N^t/2$ uniforme en las verticales y $M_h$ como par de las paredes horizontales; sin el R-AL & a aprobar\\
+I-NS9c & Reparto entre R-ALA y R-AL & Cada camino se verifica con todo lo que puede recibir: filetes de la R-ALA con toda la acción de la transversal; R-AL con todo el axil de la transversal y toda la componente vertical del saliente & a aprobar\\
+I-NS9d & Cateto del filete del saliente & Limitado al espesor de la pared, 4,75~mm, por ser un filete a lo largo del borde del tubo (J2.2b(b)(1)) & a aprobar\\
+I-NS9e & Pandeo lateral del alma (J10.4) y extremo libre (J10.7) & No aplican: el R-AL, soldado a las dos alas y al alma en la sección cargada, impide el desplazamiento relativo de las alas; la transversal y la R-ALA impiden el giro del extremo & a aprobar\\
+\bottomrule\end{tabular}\end{table}
+\section{Datos de entrada}
+La geometría sale del STEP del CAD (7 dic 2026), medida sobre los sólidos y los contornos de las chapas. El STEP está corrido 56~mm respecto del modelo estructural: $|x_{RISA}| = |z_{STEP}| - 56$ \hfill\textit{Supuesto S-048}
+
+\begin{table}[H]\centering\small
+\caption{Materiales.}
+\begin{tabular}{@{}p{3.8cm}p{4.3cm}ccp{2.8cm}@{}}\toprule
+Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen\\\midrule
+Transversal y saliente (tubos) & IRAM-IAS U 500-218 grado I & 205 & 310 & Decisión interna D-94\\
+Riel HEB 120, R-ALA, R-AL & F-24 (IRAM-IAS U 500-42), $e \le 16$~mm & 235 & 360 & Decisión interna D-94\\
+Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Geometría (STEP del 7 dic 2026, mm). Superíndice: pieza.}
+\begin{tabular}{@{}p{3cm}p{6.2cm}p{3.2cm}p{2.6cm}@{}}\toprule
+Pieza & Dato & Valor & Origen\\\midrule
+Riel HEB 120 ($^{H}$) & $d$, $b_f$, $t_w$, $t_f$, $r$ & 120; 120; 6,5; 11; 12~mm & CAD (corte del sólido)\\
+ & $k = t_f + r$ & 23~mm & Cálculo\\
+ & Voladizo más allá del punto de trabajo & 131~mm & CAD\\
+Transversal ($^{t}$) & $B^{t}\times t^{t}$ & 80$\times$6,35~mm & CAD\\
+ & Cara de apoyo (R-ALA) desde el alma, $e^{t}$ & 66,4~mm & CAD\\
+Saliente ($^{s}$) & $B^{s}\times t^{s}$; ángulo con la vertical $\theta^{s}$ & 50$\times$4,75~mm; 11,6° & CAD; modelo estructural\\
+ & Huella sobre el ala: $l_b \times B^{s}$ & 51,04$\times$50~mm & CAD\\
+ & Centro de la huella desde el PT; borde al extremo del HEB & $-12{,}3$~mm; 117,9~mm & CAD\\
+R-ALA L100 ($^{R}$) & $L^{R}\times h^{R}\times t_R$ & 100$\times$94$\times$6,35~mm & CAD\\
+ & Plano de la cara interior (puntas de las alas) desde el alma & 60~mm & CAD\\
+R-AL ($^{A}$) & Cantos: contra el alma $l_a^{A}$; contra cada ala $l_f^{A}$; recorte & 72; 43,75; 11$\times$45°~mm & CAD\\
+Huelgos & R-ALA y R-AL contra alas y alma; transversal contra R-ALA & 2,0; 1,0~mm & CAD\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[x=0.034cm,y=0.034cm]
+% riel del carro (macizo 2 1/4") y HEB 120 visto desde el interior del puente
+\draw[sg/visible,fill=gray!15] (-200,60) rectangle (40,117.2);
+\node[rotulo pieza] at (-90,88) {riel del carro $\square$\,2\textonequarter$''$};
+\draw[perfil] (-200,-60) rectangle (131,60);
+\fill[sgAcero!25] (-200,-49) rectangle (131,49);
+\draw[sg/visible] (-200,49)--(131,49) (-200,-49)--(131,-49) (131,-60)--(131,60);
+\draw[sg/visible,fill=white] (-200,-64) -- (-204,-30) -- (-196,0) -- (-204,30) -- (-200,64) -- (-208,64) -- (-208,-64) -- cycle;
+\node[rotulo pieza] at (-130,-30) {HEB 120};
+% R-ALA L100 (vista) y R-AL oculto detrás
+\draw[chapa vista] (-50,-47) rectangle (50,47);
+\draw[sg/oculta] (-3.2,-47)--(-3.2,47) (3.2,-47)--(3.2,47);
+% transversal 80x80x6,35 (cortada, llega hacia el observador)
+\draw[chapa corte] (-40,-40) rectangle (40,40);
+\draw[sg/visible,fill=white] (-33.65,-33.65) rectangle (33.65,33.65);
+\node[rotulo pieza,align=center] at (0,20) {transversal};
+\node[rotulo pieza,align=center] at (0,-20) {80$\times$80};
+% saliente 50x50x4,75 bajo el ala inferior
+\draw[perfil] (-37.82,-60)--(13.219999999999999,-60)--(-15.517872840242802,-200)--(-66.5578728402428,-200)--cycle;
+\draw[sg/visible,fill=white] (-68.5578728402428,-200) -- (-56.557872840242794,-204) -- (-41.557872840242794,-197) -- (-13.517872840242802,-200) -- (-13.517872840242802,-208) -- (-68.5578728402428,-208) -- cycle;
+\node[rotulo pieza,rotate=78.4] at (-32.6689364201214,-130) {saliente 50$\times$50};
+% ejes y punto de trabajo
+\draw[eje] (-215,0)--(150,0);
+\draw[eje] (-9.031902892647738,-44)--(-43.1068092603642,-210);
+\fill (0,0) circle (1.6);
+\node[rotulo,anchor=north west] at (2,-1) {PT};
+% cotas (desde bordes de pieza y el punto de trabajo)
+\draw[ext] (131,62)--(131,140) (0,120)--(0,140);
+\draw[cota] (0,135)--(131,135) node[midway,txtcota] {131};
+\draw[ext] (-50,-62)--(-50,-75) (50,-62)--(50,-75);
+\draw[cota] (-50,-70)--(50,-70) node[pos=0.86,txtcota] {100};
+\draw[ext] (-52,47)--(-75,47) (-52,-47)--(-75,-47);
+\draw[cota] (-70,-47)--(-70,47) node[pos=0.3,txtcota] {94};
+\draw[ext] (13.219999999999999,-62)--(13.219999999999999,-100) (131,-62)--(131,-100);
+\draw[cota] (13.219999999999999,-95)--(131,-95) node[midway,txtcota] {117{,}9};
+\draw[cota] (-37.82,-85)--(13.219999999999999,-85);
+\node[txtcota,anchor=east] at (-39.82,-85) {$l_b$ = 51{,}0};
+\draw[sg/fina] (0,-60)--(0,-175);
+\draw[sg/fina] (0,-165) arc[start angle=-90, end angle=-101.6, radius=165];
+\node[rotulo,anchor=west] at (2,-172) {$\theta^s$ = 11{,}6°};
+% soldaduras (ISO 2553, sistema A)
+\draw[sg/fina,-{Stealth[length=3pt]}] (75,-150)--(14.219999999999999,-62);
+\draw[sg/fina] (75,-150)--(145,-150);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (75,-144)--(145,-144);
+\filldraw[sg/fina,fill=white] (107,-150)--(107,-161)--(118,-150)--cycle;
+\draw[sg/fina] (75,-150) circle (4);
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (106,-151) {z4,75};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (119,-151) {};
+\draw[sg/fina,-{Stealth[length=3pt]}] (165,25)--(40,25);
+\draw[sg/fina] (165,25)--(225,25);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (165,31)--(225,31);
+\filldraw[sg/fina,fill=white] (197,25)--(197,14)--(208,25)--cycle;
+\draw[sg/fina] (165,25) circle (4);
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (196,24) {z6};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (209,24) {};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-185,-115)--(-30,-48);
+\draw[sg/fina] (-185,-115)--(-75,-115);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (-185,-109)--(-75,-109);
+\filldraw[sg/fina,fill=white] (-153,-115)--(-153,-126)--(-142,-115)--cycle;
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (-154,-116) {z6};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (-141,-116) {100 (2 bordes)};
+\end{tikzpicture}
+\caption{Vista desde el interior del puente (plano del riel y la vertical): punta del HEB 120, chapa de cierre R-ALA L100, transversal cortada y saliente bajo el ala inferior. R-AL oculto detrás de la R-ALA (trazos). PT: punto de trabajo del modelo estructural. Cotas en mm (CAD).}\label{fig:elev}
+\end{figure}
+\begin{figure}[H]\centering
+
+\begin{tikzpicture}[x=0.034cm,y=0.034cm]
+% HEB 120 cortado en el punto de trabajo (ala inferior, alma, ala superior)
+\draw[perfil corte] (-60,49)--(60,49)--(60,60)--(-60,60)--cycle;
+\draw[perfil corte] (-60,-60)--(60,-60)--(60,-49)--(-60,-49)--cycle;
+\draw[perfil corte] (-3.25,-49) rectangle (3.25,49);
+\node[rotulo pieza] at (32,0) {HEB 120};
+% R-ALA (corte) y R-AL (corte, recortes de 11 a 45° junto al alma)
+\draw[chapa corte] (-66.35,-47) rectangle (-60,47);
+\draw[chapa corte inv] (-60,-47)--(-16.25,-47)--(-5.25,-36)--(-5.25,36)--(-16.25,47)--(-60,47)--cycle;
+\node[rotulo pieza,fill=white] at (-33,22) {R-AL};
+% transversal (corte longitudinal, paredes superior e inferior)
+\draw[chapa corte] (-250,34.65) rectangle (-67.35,40);
+\draw[chapa corte] (-250,-40) rectangle (-67.35,-34.65);
+\draw[sg/visible,fill=white] (-250,-44) -- (-254,-10) -- (-246,10) -- (-254,44) -- (-260,44) -- (-260,-44) -- cycle;
+\node[rotulo pieza] at (-160,15) {transversal 80$\times$80$\times$6,35};
+% saliente (visto) bajo el ala, centrado en el alma
+\draw[perfil] (-25,-60) rectangle (25,-190);
+\draw[sg/oculta] (-20.25,-60)--(-20.25,-190) (20.25,-60)--(20.25,-190);
+\draw[sg/visible,fill=white] (-29,-190) -- (-10,-194) -- (10,-186) -- (29,-190) -- (29,-198) -- (-29,-198) -- cycle;
+\node[rotulo pieza,rotate=90] at (-11,-130) {saliente};
+% filetes
+\sgfilete{-60,47}{90}{180}{6} \sgfilete{-60,-47}{270}{180}{6}
+\sgfilete{-66.35,40}{90}{180}{6} \sgfilete{-66.35,-40}{270}{180}{6}
+\sgfilete{-25,-60}{180}{270}{4.75} \sgfilete{25,-60}{0}{270}{4.75}
+% ejes
+\draw[eje] (0,75)--(0,-205);
+\draw[eje] (-245,0)--(-70,0);
+% cotas
+\draw[ext] (-60,62)--(-60,95) (60,62)--(60,95);
+\draw[cota] (-60,90)--(60,90) node[midway,txtcota] {120};
+\draw[ext] (-66.35,49)--(-66.35,125) (0,62)--(0,125);
+\draw[cota] (-66.35,118)--(0,118) node[midway,txtcota] {66,4};
+\draw[ext] (62,60)--(95,60) (62,-60)--(95,-60);
+\draw[cota] (90,-60)--(90,60) node[midway,txtcota] {120};
+\draw[ext] (-252,40)--(-275,40) (-252,-40)--(-275,-40);
+\draw[cota] (-270,-40)--(-270,40) node[midway,txtcota] {80};
+\draw[ext] (-25,-192)--(-25,-215) (25,-192)--(25,-215);
+\draw[cota] (-25,-210)--(25,-210) node[midway,txtcota] {50};
+% símbolos ISO 2553
+\draw[sg/fina,-{Stealth[length=3pt]}] (-185,-110)--(-62,-50);
+\draw[sg/fina] (-185,-110)--(-110,-110);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (-185,-104)--(-110,-104);
+\filldraw[sg/fina,fill=white] (-153,-110)--(-153,-121)--(-142,-110)--cycle;
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (-154,-111) {z6};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (-141,-111) {100};
+\draw[sg/fina,-{Stealth[length=3pt]}] (-235,90)--(-70,42);
+\draw[sg/fina] (-235,90)--(-180,90);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (-235,96)--(-180,96);
+\filldraw[sg/fina,fill=white] (-203,90)--(-203,79)--(-192,90)--cycle;
+\draw[sg/fina] (-235,90) circle (4);
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (-204,89) {z6};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (-191,89) {};
+\draw[sg/fina,-{Stealth[length=3pt]}] (110,-100)--(-5.25,-30);
+\draw[sg/fina] (110,-100)--(170,-100);
+\filldraw[sg/fina,fill=white] (142,-100)--(142,-111)--(153,-100)--cycle;\filldraw[sg/fina,fill=white] (142,-100)--(142,-89)--(153,-100)--cycle;
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (141,-101) {z6};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (154,-101) {72};
+\draw[sg/fina,-{Stealth[length=3pt]}] (85,-160)--(25,-62);
+\draw[sg/fina] (85,-160)--(150,-160);
+\draw[sg/fina,dash pattern=on 2pt off 1pt] (85,-154)--(150,-154);
+\filldraw[sg/fina,fill=white] (117,-160)--(117,-171)--(128,-160)--cycle;
+\draw[sg/fina] (85,-160) circle (4);
+\node[rotulo,anchor=north east,inner sep=0.5pt] at (116,-161) {z4,75};
+\node[rotulo,anchor=north west,inner sep=0.5pt] at (129,-161) {};
+\end{tikzpicture}
+\caption{Corte transversal por el punto de trabajo (lado interior del puente a la izquierda): R-ALA en el plano de las puntas de las alas, R-AL entre alma y alas, transversal sobre la R-ALA y saliente bajo el ala, centrado en el alma. Filetes en negro. Cotas en mm (CAD).}\label{fig:corte}
+\end{figure}
+\begin{table}[H]\centering\footnotesize
+\caption{Soldaduras (mm). Los tamaños nominales cumplen los mínimos y máximos de AISC 360-22 J2.2b y t.~J2.4.}
+\begin{tabular}{@{}p{2.7cm}p{2.4cm}ccc p{3cm}p{2.6cm}@{}}\toprule
+Unión & Tipo & $h_{nom}$ & $h_{cál}$ & Largo & Tamaño AISC (J2.2b, t.~J2.4) & Origen\\\midrule
+Transversal--R-ALA & filete todo alrededor & 6 & 6 & 320 & mín. 5; máx. al espesor total (6,35) & Decisión interna D-94, D-102\\
+Saliente--ala inferior & filete todo alrededor & 4,75 & 4,75 & 202,1 & mín. 3; máx. $t^s = 4{,}75$ & Interpretación I-NS9d\\
+R-ALA--puntas de las alas & filete de esquina, 2 bordes & 6 & 4 & 2$\times$100 & mín. 5; máx. al espesor total & D-102; Supuesto S-NS9-1\\
+R-AL--alma & doble filete & 6 & 4 & 2$\times$72 & mín. 5 & D-94; Supuesto S-NS9-1\\
+R-AL--cada ala & doble filete & 6 & 4 & 2$\times$43,75 & mín. 5 & D-94; Supuesto S-NS9-1\\
+R-AL--R-ALA & doble filete & 6 & --- & 2$\times$94 & mín. 5 & Regla de taller ($\le 2$~mm se suelda)\\
+\bottomrule\end{tabular}\end{table}
+\section{Nomenclatura}
+\begin{table}[H]\centering\small
+\caption{Nomenclatura.}
+\begin{tabular}{@{}p{3.2cm}p{1.6cm}p{7.2cm}p{3cm}@{}}\toprule
+Símbolo & Unidad & Significado & Origen\\\midrule
+$N$, $V$, $T$, $M$ & kN, kN·m & Axil ($>0$ compresión), corte, torsión y momento del extremo de barra & Modelo estructural\\
+$\vec F$, $\vec M$ & kN, kN·m & Acción de la barra sobre el nudo, en ejes globales ($x$ luz, $y$ vertical, $z$ lateral) & Modelo estructural\\
+$\nu$ & --- & Coeficiente de la combinación (1,5 / 1,33 / 1,2) & ISO 5049-1 t.~5\\
+$d$, $b_f$, $t_w$, $t_f$, $r$, $k$ & mm & Altura, ancho de ala, espesores de alma y ala, radio de acuerdo y $t_f + r$ del HEB & CAD\\
+$l_b$ & mm & Largo de apoyo del saliente sobre el ala, en la dirección del riel & CAD\\
+$F_n$ & kN & Componente del saliente normal al ala ($>0$ empuja el ala) & Modelo estructural\\
+$N^{t}$, $M_h$ & kN, kN·m & Axil de la transversal y su momento en el plano vertical, en la cara de la R-ALA & Modelo estructural\\
+$B^{t}$, $B^{s}$, $t_R$ & mm & Lado de la transversal y del saliente; espesor de la R-ALA & CAD\\
+$L_w$, $l_a^{A}$, $l_f^{A}$ & mm & Largo del grupo de filetes; cantos del R-AL & CAD\\
+$h$, $a$ & mm & Cateto y garganta del filete ($a = 0{,}707h$) & Decisión interna D-94; Supuesto S-NS9-1\\
+$q$ & N/mm & Fuerza por unidad de largo de filete & Cálculo\\
+$Z$, $S$, $M_u$ & mm$^3$, N·m & Módulos plástico y elástico de la franja; momento requerido & Cálculo\\
+$R_n$, $\phi$ & kN, --- & Resistencia nominal y factor de resistencia & AISC 360-22\\
+$U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
+$n$ & --- & Factor de seguridad global limpio & Decisión interna D-66\\
+$\sigma_{\max}$, $\sigma_{otro}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión de servicio de mayor módulo, extremo opuesto del ciclo, relación $\sigma_{otro}/\sigma_{\max}$ y admisibles de fatiga & ISO 5049-1 §7\\
+\bottomrule\end{tabular}\end{table}
+\section{Resumen de verificaciones}
+\subsection{Resistencia estática}
+\begin{table}[H]\centering\footnotesize
+\caption{Resumen estático (los 4 nudos juntos, el peor). Demanda $\times\nu$ contra $\phi R_n$. DCR$_{35}$: sin la posición corrida con 40~kN (Supuesto S-PN2).}
+\begin{tabular}{@{}p{6.4cm}rrccc@{}}\toprule
+Verificación & Demanda & Capacidad & DCR & DCR$_{35}$ & Estado\\\midrule
+\textbf{Filetes R-AL--ala inferior (cota superior)} & 121 N/mm & 611 N/mm & 0{,}20 & 0{,}20 & \cumple\\
+Chapa R-ALA a flexión bajo la transversal & 26{,}5 N·m & 170{,}6 N·m & 0{,}16 & 0{,}16 & \cumple\\
+Filete saliente--ala inferior & 96 N/mm & 725 N/mm & 0{,}13 & 0{,}13 & \cumple\\
+Filetes R-AL--alma (cota superior) & 74 N/mm & 611 N/mm & 0{,}12 & 0{,}12 & \cumple\\
+Filetes R-ALA--puntas de las alas & 50 N/mm & 611 N/mm & 0{,}08 & 0{,}08 & \cumple\\
+Alma del riel: fluencia local (J10.2) & 10{,}63 kN & 165{,}8 kN & 0{,}06 & 0{,}06 & \cumple\\
+Filete transversal--R-ALA & 29 N/mm & 916 N/mm & 0{,}03 & 0{,}03 & \cumple\\
+Alma del riel: aplastamiento (J10.3) & 10{,}63 kN & 357{,}1 kN & 0{,}03 & 0{,}03 & \cumple\\
+Ala del riel: flexión local (J10.1) & 4{,}21 kN & 159{,}9 kN & 0{,}03 & 0{,}03 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+Desglose de factores: carga con $\nu$ de la ISO ya incluido en las combinaciones; sin factores LRFD de carga ni cargas nocionales; análisis directo de la AISC en el modelo (Supuesto S-U08); $\phi$ de AISC 360-22 en cada resistencia. \hfill\textit{Decisión interna D-65, D-66}
+\subsection{Fatiga}
+\begin{table}[H]\centering\footnotesize
+\caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.~21) y $\tau_\parallel$ contra $\tau_D$ (t.~24); metal base: $\sigma$ contra $\sigma_D$.}
+\begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
+Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
+\textbf{Filetes R-AL -- tensión normal (451, K4)} & -20{,}0 & -13{,}8 & 0{,}69 & 118{,}2 & 0{,}17 & 0{,}17 & \cumple\\
+Chapa R-ALA en el pie del filete de la transversal (447, K4) & 3{,}5 & -3{,}3 & -0{,}92 & 24{,}3 & 0{,}15 & 0{,}15 & \cumple\\
+Filetes R-ALA--alas -- tensión normal (451, K4) & 7{,}2 & 1{,}1 & 0{,}16 & 52{,}7 & 0{,}14 & 0{,}14 & \cumple\\
+Filete saliente--ala -- tensión normal (448, K4) & -15{,}1 & -9{,}9 & 0{,}66 & 118{,}2 & 0{,}13 & 0{,}13 & \cumple\\
+Filetes R-AL -- corte & 12{,}1 & 8{,}4 & 0{,}69 & 113{,}0 & 0{,}11 & 0{,}11 & \cumple\\
+Riel HEB en el nudo: extremo de R-ALA L100 (442, K4) & 2{,}5 & 0{,}6 & 0{,}24 & 57{,}3 & 0{,}04 & 0{,}04 & \cumple\\
+Filete transversal--R-ALA -- tensión normal (448, K4) & 2{,}7 & 0{,}9 & 0{,}33 & 65{,}7 & 0{,}04 & 0{,}04 & \cumple\\
+Filete saliente--ala -- corte & 1{,}9 & 1{,}3 & 0{,}70 & 113{,}0 & 0{,}02 & 0{,}02 & \cumple\\
+Filetes R-ALA--alas -- corte & -1{,}4 & -1{,}0 & 0{,}68 & 113{,}0 & 0{,}01 & 0{,}01 & \cumple\\
+Filete transversal--R-ALA -- corte & -0{,}8 & -0{,}6 & 0{,}72 & 113{,}0 & 0{,}01 & 0{,}01 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\section{Demanda}
+Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo, ejes locales), tal cual. Para cada chequeo se recorren los 4 nudos, las 7 posiciones del carro y todas las combinaciones de la estática; se informa la combinación de mayor relación.
+
+\begin{itemize}[nosep]
+\item \textbf{Riel HEB:} extremo de la barra de 400~mm del voladizo. Su corte vertical llega al nudo y lo toma el saliente; el riel no carga ninguna soldadura del nudo.
+\item \textbf{Transversal:} acción trasladada del punto de trabajo a la cara de la R-ALA (66,4~mm) para su filete, y al plano de las puntas de las alas (60~mm) para la R-ALA y sus filetes.
+\item \textbf{Saliente:} acción trasladada por su eje hasta el pie sobre el ala inferior (60~mm bajo el eje del HEB). Su componente vertical $F_n$ carga el ala, el alma y el R-AL.
+\item \textbf{Control de equilibrio:} la suma de las acciones de las tres barras sobre el nudo es nula en todas las combinaciones (residuo máximo 0{,}021 kN o kN·m: el modelo no aplica cargas en estos nudos).
+\end{itemize}
+\begin{table}[H]\centering\footnotesize
+\caption{Esfuerzos de extremo de la combinación que gobierna la estática (Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397); kN y kN·m, ejes locales del modelo.}
+\begin{tabular}{@{}p{4.4cm}lrrrrrr@{}}\toprule
+Barra & Nudo & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$\\\midrule
+Riel HEB 120 (extremo J) & N397 & -2{,}13 & -10{,}35 & 0{,}50 & 0{,}000 & 0{,}070 & 0{,}251\\
+Transversal (extremo I o J) & N397 & -0{,}43 & -0{,}27 & -0{,}03 & -0{,}158 & -0{,}055 & 0{,}061\\
+Saliente (extremo I) & N397 & 10{,}83 & -0{,}07 & -0{,}07 & -0{,}003 & 0{,}063 & -0{,}094\\
+\bottomrule\end{tabular}\end{table}
+\section{Verificaciones de resistencia}
+\chequeo{Filetes R-AL--ala inferior (cota superior)}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397}{121 N/mm}{611 N/mm}{0{,}20}{\okbox}
+\paso{Fuerza por unidad de largo}{Toda la componente del saliente normal al ala sube por el R-AL (doble filete contra el ala inferior).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_n &= 10{,}63\kN \quad(\text{componente vertical del saliente})\\[2pt]
+q &= \frac{|F_n|}{2\,l_f^{A}} = \frac{10\,626}{2\cdot43{,}75} = \boxed{121\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Interpretación I-NS9c}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot4{,}00 = 2{,}83\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot2{,}83 = \boxed{611\,\mathrm{N/mm}}\\[2pt]
+U &= \frac{q}{\phi R_n} = \frac{121}{611} = \boxed{0{,}199}\quad(\text{sin }\phi:\ 0{,}149)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 42{,}9\MPa,\quad \tau_{w,adm}\,\nu = 169{,}2\MPa,\quad U_{ISO} = \boxed{0{,}254}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 4{,}73\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso III}
+\chequeo{Chapa R-ALA a flexión bajo la transversal}{Izquierda, LC~98 (caso II, $\nu = 1{,}33$), nudo N396}{26{,}5 N·m}{170{,}6 N·m}{0{,}16}{\okbox}
+\paso{Acciones sobre la chapa}{Axil de la transversal (normal a la chapa) y su momento en el plano vertical, en la cara de la R-ALA.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N^{t} &= -3{,}04\kN,\quad M_h = -0{,}082\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural}
+\pasofig{Momento en la franja}{Franja de ancho $B^{t}$ simplemente apoyada en los filetes de las alas (luz 94~mm), cargada por las paredes del tubo; sin el R-AL.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{1,2} &= \frac{N^{t}}{4} \mp \frac{M_h}{B^{t}} \ \text{a } 7\mm \text{ de cada apoyo},\quad w = \frac{N^{t}/2}{B^{t}}\\[2pt]
+M_u &= \max|M(y)| = \boxed{26{,}5\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Interpretación I-NS9b}{\begin{tikzpicture}[x=0.03cm,y=0.03cm]\draw[sg/visible] (0,0)--(94,0); \draw (0,0) pic{apoyofijo}; \draw (94,0) pic{apoyomovil};\draw[fuerza fina] (7,22)--(7,2); \draw[fuerza fina] (87,22)--(87,2);\foreach \x in {17,27,...,77}{\draw[sg/fina,-{Stealth[length=2pt]}] (\x,12)--(\x,1);}\draw[bad,line width=1.2pt] (0,0)--(47,-16)--(94,0); \node[bad,font=\scriptsize] at (47,-24) {$M_u$};\end{tikzpicture}}
+\paso{Resistencia a flexión}{Barra rectangular flexada alrededor del eje débil: no hay pandeo lateral (F11.2a).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z &= \frac{B^{t}\,t_R^2}{4} = 806\mm^3,\quad 1{,}5\,S = 1{,}5\,\frac{B^{t}\,t_R^2}{6} = 806\mm^3\\[2pt]
+\phi M_n &= 0{,}90\,F_y\,\min(Z;\,1{,}5S) = 0{,}90\cdot235\cdot806 = \boxed{170{,}6\,\mathrm{N\,m}}\\[2pt]
+U &= \frac{M_u}{\phi M_n} = \boxed{0{,}155}\quad(\text{sin }\phi:\ 0{,}140)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11-1}
+\paso{Control ISO}{Tensión elástica $\times\nu$ contra $F_y$ sin dividir (Decisión interna D-65).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{M_u}{S} = 49{,}2\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}210},\quad n = \frac{\nu}{U_{ISO}} = 6{,}3\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}155\cdot0{,}90 = 0{,}140,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}140} = \boxed{9{,}5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Filete saliente--ala inferior}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397}{96 N/mm}{725 N/mm}{0{,}13}{\okbox}
+\paso{Grupo de filetes del saliente}{Acciones del extremo del saliente trasladadas del punto de trabajo al pie del saliente sobre el ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F &= (-2{,}11;\ 10{,}63;\ 0{,}07)\kN \quad(\text{ejes globales})\\[2pt]
+M &= (-0{,}057;\ -0{,}015;\ 0{,}090)\kNm \quad(\text{en el baricentro del grupo})\\[2pt]
+L_w &= 2\,(l_b + B^{s}) = 2\,(51{,}04 + 50) = 202{,}1\mm\\[2pt]
+\vec q(\vec r) &= \frac{\vec F}{L_w} + \left(\mathbf K^{-1}\vec M\right)\times\vec r\\[2pt]
+\mathbf K &= \textstyle\sum (r^2\mathbf I - \vec r\,\vec r^{\,T})\,\Delta s \quad(\vec r\text{: desde el baricentro})\\[2pt]
+q_{\max} &= \boxed{96\,\mathrm{N/mm}}\quad(\times\nu)\end{aligned}$\par\vspace{2pt}}{Manual AISC, método elástico (Decisión interna D-105)}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot4{,}75 = 3{,}36\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot3{,}36 = \boxed{725\,\mathrm{N/mm}}\\[2pt]
+U &= \frac{q}{\phi R_n} = \frac{96}{725} = \boxed{0{,}132}\quad(\text{sin }\phi:\ 0{,}099)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 28{,}6\MPa,\quad \tau_{w,adm}\,\nu = 147{,}6\MPa,\quad U_{ISO} = \boxed{0{,}194}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 6{,}19\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso III}
+\chequeo{Filetes R-AL--alma (cota superior)}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397}{74 N/mm}{611 N/mm}{0{,}12}{\okbox}
+\paso{Fuerza por unidad de largo}{El axil de la transversal (normal al alma) y la componente vertical del saliente (a lo largo del filete) pasan juntos por el doble filete contra el alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N^{t} &= 0{,}43\kN,\quad F_n = 10{,}63\kN\\[2pt]
+q &= \frac{\sqrt{(N^{t})^2 + F_n^2}}{2\,l_a^{A}} = \frac{10\,635}{2\cdot72} = \boxed{74\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Interpretación I-NS9c}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot4{,}00 = 2{,}83\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot2{,}83 = \boxed{611\,\mathrm{N/mm}}\\[2pt]
+U &= \frac{q}{\phi R_n} = \frac{74}{611} = \boxed{0{,}121}\quad(\text{sin }\phi:\ 0{,}091)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 26{,}1\MPa,\quad \tau_{w,adm}\,\nu = 169{,}2\MPa,\quad U_{ISO} = \boxed{0{,}154}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 7{,}77\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso III}
+\chequeo{Filetes R-ALA--puntas de las alas}{Derecha, LC~55 (caso III, $\nu = 1{,}20$), nudo N399}{50 N/mm}{611 N/mm}{0{,}08}{\okbox}
+\paso{Grupo de filetes de la R-ALA}{Toda la acción de la transversal pasa por los dos filetes de la R-ALA a las puntas de las alas (sin el R-AL).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F &= (0{,}14;\ -0{,}27;\ 0{,}19)\kN \quad(\text{ejes globales})\\[2pt]
+M &= (0{,}121;\ 0{,}117;\ -0{,}109)\kNm \quad(\text{en el baricentro del grupo})\\[2pt]
+L_w &= 2\,L^{R} = 2\cdot100 = 200\mm,\quad \text{líneas a } y = \pm47\mm\\[2pt]
+q_{\max} &= \boxed{50\,\mathrm{N/mm}}\quad(\times\nu)\end{aligned}$\par\vspace{2pt}}{Manual AISC, método elástico; Interpretación I-NS9c}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot4{,}00 = 2{,}83\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot2{,}83 = \boxed{611\,\mathrm{N/mm}}\\[2pt]
+U &= \frac{q}{\phi R_n} = \frac{50}{611} = \boxed{0{,}081}\quad(\text{sin }\phi:\ 0{,}061)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 17{,}5\MPa,\quad \tau_{w,adm}\,\nu = 169{,}2\MPa,\quad U_{ISO} = \boxed{0{,}104}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 11{,}58\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso III}
+\chequeo{Alma del riel: fluencia local (J10.2)}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397}{10{,}63 kN}{165{,}8 kN}{0{,}06}{\okbox}
+\paso{Fuerza normal al ala}{Componente vertical de la fuerza del saliente sobre el nudo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_n &= 10{,}63\kN \quad(>0:\ \text{el saliente empuja el ala; }\times\nu)\end{aligned}$\par\vspace{2pt}}{Modelo estructural}
+\paso{Resistencia}{Borde de la huella a 117{,}9~mm del extremo del HEB, menos que $d$: se usa la ecuación de extremo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k &= t_f + r = 11 + 12 = 23\mm\\[2pt]
+R_n &= F_y\,t_w\,(2{,}5\,k + l_b) = 235\cdot6{,}5\cdot(2{,}5\cdot23 + 51{,}04)/1000 = \boxed{165{,}8\kN}\\[2pt]
+U &= \frac{|F_n|}{\phi R_n} = \frac{10{,}63}{1{,}00\cdot165{,}8} = \boxed{0{,}064}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-3 ($\phi = 1{,}00$); Interpretación I-NS9a}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}064\cdot1{,}00 = 0{,}064,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}064} = \boxed{18{,}7}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Filete transversal--R-ALA}{Derecha, LC~55 (caso III, $\nu = 1{,}20$), nudo N399}{29 N/mm}{916 N/mm}{0{,}03}{\okbox}
+\paso{Grupo de filetes de la transversal}{Acciones del extremo de la transversal trasladadas 66{,}4~mm del punto de trabajo a la cara de la R-ALA; mismo campo $\vec q$ que el saliente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F &= (0{,}14;\ -0{,}27;\ 0{,}19)\kN \quad(\text{ejes globales})\\[2pt]
+M &= (0{,}119;\ 0{,}117;\ -0{,}109)\kNm \quad(\text{en el baricentro del grupo})\\[2pt]
+L_w &= 4\,B^{t} = 4\cdot80 = 320\mm\\[2pt]
+q_{\max} &= \boxed{29\,\mathrm{N/mm}}\quad(\times\nu)\end{aligned}$\par\vspace{2pt}}{Manual AISC, método elástico (Decisión interna D-105)}
+\paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot6{,}00 = 4{,}24\mm\\[2pt]
+\phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\,\mathrm{N/mm}}\\[2pt]
+U &= \frac{q}{\phi R_n} = \frac{29}{916} = \boxed{0{,}032}\quad(\text{sin }\phi:\ 0{,}024)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 6{,}9\MPa,\quad \tau_{w,adm}\,\nu = 147{,}6\MPa,\quad U_{ISO} = \boxed{0{,}047}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 25{,}73\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso III}
+\chequeo{Alma del riel: aplastamiento (J10.3)}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N397}{10{,}63 kN}{357{,}1 kN}{0{,}03}{\okbox}
+\paso{Fuerza normal al ala}{Componente vertical de la fuerza del saliente sobre el nudo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_n &= 10{,}63\kN \quad(>0:\ \text{el saliente empuja el ala; }\times\nu)\end{aligned}$\par\vspace{2pt}}{Modelo estructural}
+\paso{Resistencia}{Borde de la huella a 117{,}9~mm del extremo, más que $d/2$; $l_b = 51{,}04$, $d = 120$, $t_w = 6{,}5$, $t_f = 11$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 0{,}80\,t_w^2\left[1 + 3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1{,}5}\right]\sqrt{\frac{E\,F_y\,t_f}{t_w}}\,Q_f = \boxed{476{,}2\kN}\\[2pt]
+U &= \frac{\max(F_n,0)}{\phi R_n} = \frac{10{,}63}{0{,}75\cdot476{,}2} = \boxed{0{,}030}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-4 ($\phi = 0{,}75$, $Q_f = 1$)}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}030\cdot0{,}75 = 0{,}022,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}022} = \boxed{53{,}8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Ala del riel: flexión local (J10.1)}{Derecha, LC~13 (caso I, $\nu = 1{,}50$), nudo N398}{4{,}21 kN}{159{,}9 kN}{0{,}03}{\okbox}
+\paso{Fuerza normal al ala}{Componente vertical de la fuerza del saliente sobre el nudo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_n &= -4{,}21\kN \quad(>0:\ \text{el saliente empuja el ala; }\times\nu)\end{aligned}$\par\vspace{2pt}}{Modelo estructural}
+\paso{Resistencia}{Ancho cargado 50~mm $> 0{,}15\,b_f = 18$~mm: aplica. Distancia al extremo 117{,}9~mm $> 10\,t_f$: sin reducción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 6{,}25\,F_y\,t_f^2 = 6{,}25\cdot235\cdot11^2/1000 = \boxed{177{,}7\kN}\\[2pt]
+U &= \frac{\max(-F_n,0)}{\phi R_n} = \frac{4{,}21}{0{,}90\cdot177{,}7} = \boxed{0{,}026}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-1 ($\phi = 0{,}90$)}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}026\cdot0{,}90 = 0{,}024,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}024} = \boxed{63{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\section{Verificación a fatiga}
+Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
+
+Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja de la R-ALA y cada punta de ala del riel) se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
+\begin{itemize}[nosep]
+\item Filetes: $\sigma_\perp = q_\perp/a$ y $\tau_\parallel = q_\parallel/a$ del mismo campo $\vec q$ de la estática. R-AL con los mismos caminos de la Interpretación I-NS9c.
+\item R-ALA: $\sigma = M(y)/S$ de la franja de la Interpretación I-NS9b, en el pie del filete de la transversal.
+\item Riel: $\sigma = -N/A \pm M_z/S_z \pm M_y/S_y$ en las cuatro puntas de ala, estaciones 4 y 5 de la barra del voladizo (Supuesto S-PN1); $A = 3400\mm^2$, $S_z = 144\cdot10^3\mm^3$, $S_y = 52{,}9\cdot10^3\mm^3$ (catálogo del perfil).
+\end{itemize}
+\chequeo{Filetes R-AL -- tensión normal (451, K4)}{Izquierda, LC~17, nudo N397}{20{,}0 MPa}{118{,}2 MPa}{0{,}17}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -20{,}0\MPa,\quad \sigma_{otro} = -13{,}8\MPa,\quad \kappa = 0{,}690\\[2pt]
+\text{admisible} &= 118{,}2\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}169}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 451, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Chapa R-ALA en el pie del filete de la transversal (447, K4)}{Derecha, LC~11, nudo N397}{3{,}5 MPa}{24{,}3 MPa}{0{,}15}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 3{,}5\MPa,\quad \sigma_{otro} = -3{,}3\MPa,\quad \kappa = -0{,}921\\[2pt]
+\text{admisible} &= 24{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}145}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 447, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Filetes R-ALA--alas -- tensión normal (451, K4)}{Derecha, LC~11, nudo N399}{7{,}2 MPa}{52{,}7 MPa}{0{,}14}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 7{,}2\MPa,\quad \sigma_{otro} = 1{,}1\MPa,\quad \kappa = 0{,}159\\[2pt]
+\text{admisible} &= 52{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}136}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 451, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Filete saliente--ala -- tensión normal (448, K4)}{Izquierda, LC~17, nudo N397}{15{,}1 MPa}{118{,}2 MPa}{0{,}13}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -15{,}1\MPa,\quad \sigma_{otro} = -9{,}9\MPa,\quad \kappa = 0{,}656\\[2pt]
+\text{admisible} &= 118{,}2\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}128}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 448, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Filetes R-AL -- corte}{Izquierda, LC~17, nudo N397}{12{,}1 MPa}{113{,}0 MPa}{0{,}11}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 12{,}1\MPa,\quad \sigma_{otro} = 8{,}4\MPa,\quad \kappa = 0{,}690\\[2pt]
+\text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}107}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.~24 (clase C)}
+\chequeo{Riel HEB en el nudo: extremo de R-ALA L100 (442, K4)}{Derecha, LC~11, nudo N398}{2{,}5 MPa}{57{,}3 MPa}{0{,}04}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 2{,}5\MPa,\quad \sigma_{otro} = 0{,}6\MPa,\quad \kappa = 0{,}235\\[2pt]
+\text{admisible} &= 57{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}044}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 442, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Filete transversal--R-ALA -- tensión normal (448, K4)}{Derecha, LC~8, nudo N399}{2{,}7 MPa}{65{,}7 MPa}{0{,}04}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 2{,}7\MPa,\quad \sigma_{otro} = 0{,}9\MPa,\quad \kappa = 0{,}332\\[2pt]
+\text{admisible} &= 65{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}040}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 n.º 448, t.~21 (clase C, K4); techo $F_y/1{,}5$ (D-101)}
+\chequeo{Filete saliente--ala -- corte}{Izquierda, LC~17, nudo N397}{1{,}9 MPa}{113{,}0 MPa}{0{,}02}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 1{,}9\MPa,\quad \sigma_{otro} = 1{,}3\MPa,\quad \kappa = 0{,}703\\[2pt]
+\text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}017}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.~24 (clase C)}
+\chequeo{Filetes R-ALA--alas -- corte}{Izquierda-Centro, LC~17, nudo N396}{1{,}4 MPa}{113{,}0 MPa}{0{,}01}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -1{,}4\MPa,\quad \sigma_{otro} = -1{,}0\MPa,\quad \kappa = 0{,}683\\[2pt]
+\text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}012}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.~24 (clase C)}
+\chequeo{Filete transversal--R-ALA -- corte}{Izquierda-Centro, LC~17, nudo N397}{0{,}8 MPa}{113{,}0 MPa}{0{,}01}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}8\MPa,\quad \sigma_{otro} = -0{,}6\MPa,\quad \kappa = 0{,}725\\[2pt]
+\text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}007}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.~24 (clase C)}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{table}[H]\centering\footnotesize
+\caption{Supuestos vigentes.}
+\begin{tabular}{@{}lp{4.2cm}p{4cm}p{3.6cm}l@{}}\toprule
+ID & Dato & Valor & Origen & Estado\\\midrule
+S-NS9-1 & Cateto efectivo de los filetes de R-ALA y R-AL & 6~mm nominal menos el huelgo de raíz de 2~mm del CAD: 4~mm & Decisión interna D-94, D-102 (cateto); CAD (huelgo) & a verificar\\
+S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar\\
+S-U08 & Análisis del modelo & Análisis directo de la AISC (0,8 EA, 0,8 $\tau_b$ EI), sin cargas nocionales & Modelo estructural & a verificar\\
+S-PN1 & Tensión del riel en el extremo de una chapa & mayor de las dos estaciones vecinas & Sin interpolar & a definir\\
+S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Pendientes:} aprobación de las interpretaciones I-NS9a a I-NS9e; confirmación en los planos de taller de los catetos y del huelgo de la R-ALA y el R-AL (Supuesto S-NS9-1); revisión independiente.
+
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC, \emph{Steel Construction Manual}, parte 8 (grupos de filetes, método elástico). ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-218:2004.
+
+\end{document}

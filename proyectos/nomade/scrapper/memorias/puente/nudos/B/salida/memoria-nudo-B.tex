@@ -256,7 +256,7 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Resistencia estática (AISC 360-22 rige): Chapa G8 (diagonal Pratt): sección de Whitmore & 0{,}57 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)} & 1{,}37 & \nocumple\\
+\textbf{Fatiga (ISO 5049-1 §7): Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)} & 1{,}06 & \nocumple\\
 Fatiga (ISO 5049-1 §7): Filete transversal--R-ALA -- tensión normal (448, K4) & 0{,}72 & \cumple\\
 Fatiga (ISO 5049-1 §7): Barra de G8 en el fin de la ranura (443, K4) & 0{,}67 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
@@ -270,7 +270,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del cordón), S-PN2 (una posición corrida con 40~kN).\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN2 (una posición corrida con 40~kN).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -310,7 +310,7 @@ IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas F-24\\
 \item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
 \item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
 \item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18; techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto entre todas las posiciones y combinaciones del caso I. \hfill\textit{Decisión interna D-TR9, D-101}
-\item Tensión en el cordón junto al extremo de una chapa: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
+\item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 \item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
 \section{Datos de entrada}
@@ -435,7 +435,7 @@ Chapa G4 (cruz vertical): borde junto a la columna & interacción & 1,00 & 0{,}0
 \caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
 \begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4) & 32{,}8 & -31{,}7 & -0{,}97 & 24{,}0 & 1{,}37 & 1{,}37 & \nocumple\\
+Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4) & -77{,}9 & -22{,}0 & 0{,}28 & 73{,}7 & 1{,}06 & 0{,}97 & \nocumple\\
 Filete transversal--R-ALA -- tensión normal (448, K4) & 47{,}1 & 15{,}6 & 0{,}33 & 65{,}5 & 0{,}72 & 0{,}72 & \cumple\\
 Barra de G8 en el fin de la ranura (443, K4) & 24{,}1 & -6{,}2 & -0{,}26 & 35{,}7 & 0{,}67 & 0{,}67 & \cumple\\
 Barra de G5 en el fin de la ranura (443, K4) & -45{,}7 & -17{,}4 & 0{,}38 & 82{,}5 & 0{,}55 & 0{,}55 & \cumple\\
@@ -467,7 +467,7 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
 \begin{itemize}[nosep]
 \item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»).
 \item \textbf{Barras sobre una cara:} axil y momentos del extremo, trasladados a la cara.
-\item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con sus tensiones de esquina en las estaciones del modelo vecinas al nudo.
+\item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con sus tensiones de esquina en la estación del nudo.
 \end{itemize}
 \section{Verificaciones de resistencia}
 \chequeo{Chapa G8 (diagonal Pratt): sección de Whitmore}{Derecha, LC~31 (caso II, $\nu = 1{,}33$), nudo N35}{interacción}{1,00}{0{,}57}{\okbox}
@@ -747,9 +747,9 @@ U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\ri
 Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
 Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)}{Izquierda, LC~10, nudo N39}{32{,}8 MPa}{24{,}0 MPa}{1{,}37}{\nobox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 32{,}8\MPa,\quad \sigma_{otro} = -31{,}7\MPa,\quad \kappa = -0{,}967\\[2pt]
-\text{admisible} &= 24{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}366}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)}{Rueda Izq - Centro Derecho, LC~10, nudo N25}{77{,}9 MPa}{73{,}7 MPa}{1{,}06}{\nobox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -77{,}9\MPa,\quad \sigma_{otro} = -22{,}0\MPa,\quad \kappa = 0{,}282\\[2pt]
+\text{admisible} &= 73{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}057}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filete transversal--R-ALA -- tensión normal (448, K4)}{Centrado, LC~8, nudo N369}{47{,}1 MPa}{65{,}5 MPa}{0{,}72}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 47{,}1\MPa,\quad \sigma_{otro} = 15{,}6\MPa,\quad \kappa = 0{,}331\\[2pt]
 \text{admisible} &= 65{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}719}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
@@ -830,7 +830,6 @@ ID & Dato & Valor & Origen & Estado\\\midrule
 S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar\\
 S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar\\
 S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar\\
-S-PN1 & Tensión del cordón en el extremo de una chapa & mayor de las dos estaciones vecinas & Sin interpolar (norma §6.8) & a definir\\
 S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir\\
 \bottomrule\end{tabular}\end{table}
 

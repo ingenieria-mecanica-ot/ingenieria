@@ -167,12 +167,11 @@ def magnitudes(d, lc, n, R, inst, ext):
     ix = d['LC'].index(lc)
     for s in '+-':
         b = R['L' + s]
-        for e in ((0, 1) if b['e'] == 'I' else (4, 3)):
+        for e in ((0,) if b['e'] == 'I' else (4,)):   # estación del nudo (esfuerzos de extremo de RISA)
             f_ = d['S'][b['m']][ix, e]
-            sig = esquinas(f_, SH)
-            # Solo el ala inferior lleva soldaduras (G8 bajo el alma, G5 sobre R-ALA en las puntas del ala):
-            # Mz > 0 tracciona la fibra +y (superior), así que la inferior es sz = −1 (q1, q3); 'w' = eje del alma (G8).
-            for q, v_ in ((1, sig[1]), (3, sig[3]), ('w', -f_[0] * 1e3 / SH['A'] - f_[5] * 1e6 / SH['Sz'])):
+                        # G8 está soldada bajo el ala inferior, en el eje del alma: fibra inferior sin My (Mz > 0 tracciona la superior).
+            # G5 va sobre R-ALA (a media altura), no sobre el ala; los extremos de R-ALA los verifica la memoria de barras.
+            for q, v_ in (('w', -f_[0] * 1e3 / SH['A'] - f_[5] * 1e6 / SH['Sz']),):
                 yield f'rcord@L{s}e{e}q{q}', v_
 
 

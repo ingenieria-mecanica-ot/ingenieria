@@ -138,7 +138,7 @@ def magnitudes(d, lc, n, R, inst, ext):
     ix = d['LC'].index(lc)
     for s in '+-':
         b = R['L' + s]
-        est = (0, 1) if b['e'] == 'I' else (4, 3)
+        est = (0,) if b['e'] == 'I' else (4,)   # estación del nudo (D-110)
         for e in est:
             sig = esquinas(d['S'][b['m']][ix, e], SC)
             for q in range(3):

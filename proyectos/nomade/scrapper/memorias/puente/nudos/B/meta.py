@@ -35,7 +35,7 @@ FAM = {'ft': 'Filetes barra--chapa', 'fv': 'Filete chapa--', 'fc': 'Filete chapa
 def familia_fat(k):
     p, q = k.split('@')
     if p == 'rcord':
-        return 'Riel HEB, ala inferior, en el extremo de G8 y G5 (442, K4)'
+        return 'Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)'
     if p == 'pcord':
         return 'PROPUESTA: extremo redondeado y amolado (342, K3)'
     if p == 'fk5':
@@ -82,7 +82,7 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 \begin{itemize}[nosep]
 \item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»).
 \item \textbf{Barras sobre una cara:} axil y momentos del extremo, trasladados a la cara.
-\item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con sus tensiones de esquina en las estaciones del modelo vecinas al nudo.
+\item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con sus tensiones de esquina en la estación del nudo.
 \end{itemize}
 """
 
@@ -96,14 +96,13 @@ La sección de Whitmore de G8 no verifica por el momento fuera del plano que la 
 \hfill\textit{Decisión pendiente}
 """
 
-SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del cordón), '
+SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
                      'S-PN2 (una posición corrida con 40~kN).')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
-    r'S-PN1 & Tensión del cordón en el extremo de una chapa & mayor de las dos estaciones vecinas & Sin interpolar (norma §6.8) & a definir',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
 ]
 
