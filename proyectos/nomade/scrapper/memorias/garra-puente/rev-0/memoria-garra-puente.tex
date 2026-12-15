@@ -138,7 +138,7 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Garra antivuelco del puente}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Scrapper · montura flotante sobre la cabeza del riel A75}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Scrapper · chapa en C sobre la cabeza del riel A75}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Garra antivuelco del puente} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
@@ -253,12 +253,12 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Labio de la mordaza, flexión (AISC F11) & 0{,}32 & \cumple\\
-Vástago de la mordaza, tracción y flexión (AISC F11) & 0{,}49 & \cumple\\
-\textbf{Bulón M20, flexión (criterio C-4)} & 0{,}53 & \cumple\\
-Bulón M20, corte doble (AISC J3.7) & 0{,}04 & \cumple\\
-Agujero de la mordaza, aplastamiento (AISC J3.11) & 0{,}03 & \cumple\\
-Filete de la oreja a la testera (AISC J2.4) & 0{,}12 & \cumple\\
+Labio de la C, flexión (AISC F11) & 0{,}40 & \cumple\\
+\textbf{Pierna de la C, tracción y flexión (AISC D2, F11 y H2)} & 0{,}57 & \cumple\\
+Puente de la C en el agujero, flexión (AISC F11) & 0{,}17 & \cumple\\
+Bulón M20, corte simple (AISC J3.7) & 0{,}08 & \cumple\\
+Bulón M20, flexión (Interpretación I-G1) & 0{,}51 & \cumple\\
+Filetes de la oreja y del suplemento (AISC J2.4) & 0{,}16 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -270,121 +270,113 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052 (geometría esquemática de la garra y de la oreja; medidas del A75 a cotejar).
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052 (geometría esquemática; medidas del A75 a cotejar); I-G1 (flexión del bulón, sin aprobar); aplastamiento del agujero alargado sin verificar.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
 \section{Objeto, alcance y revisiones}
-Se verifica la garra antivuelco del puente: una montura que abraza la cabeza del riel A75 y cuelga del extremo de la testera. Impide que una rueda se levante cuando la punta del redler queda apoyada.
+Se verifica la garra antivuelco del puente. Impide que una rueda se levante del riel A75 cuando la punta del redler queda apoyada.
 
-La rueda tiene 12{,}5\,mm de juego lateral por lado sobre el riel y la cabeza sobresale 15\,mm del alma. Un gancho fijo a la testera no engancha en todas las posiciones. Por eso la montura es flotante: se guía en la cabeza del riel y se desliza de costado sobre su bulón.
+La garra es una chapa cortada en C que abraza la cabeza del riel. Cuelga de una oreja fijada al frente de la testera, con un bulón paralelo al riel. El bulón corre en un agujero alargado de la oreja: así la garra sigue el juego lateral de la rueda.
 
-Fuera del alcance: la pared de la testera donde se suelda la oreja (Proveedor) y la fatiga, porque la garra solo trabaja con cargas especiales (C-2).
+Fuera del alcance: la pared de la testera detrás de la oreja (Proveedor) y la fatiga, porque la garra no trabaja en servicio (C-2).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42)\\
-AISC 360-22 & Resistencia: F11 (flexión de chapas), J3.7 y tabla J3.2 (bulón), J3.11 (aplastamiento), J2.4 (filete) (Decisión interna D-98)\\
+ISO 5049-1:1994 & Rige las cargas: §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42); combinación tal como la reporta el Modelo estructural (Decisión interna D-TR31)\\
+AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J3.7 y tabla J3.2 (bulón), J2.4 (filete) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24, chapa de 1″ ($16<e\le40$)\\
 DIN 536-1 & Medidas del riel A75\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación. La garra está más afuera que la rueda, así que su tiro real es algo menor.
-\item C-2. El apoyo solo se levanta en las combinaciones 89 y 90 (vuelco con la punta apoyada). En los casos I, II y III queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
-\item C-3. Todo el tiro se asigna a una sola mordaza y a la punta de su labio (lado seguro).
-\item C-4. La AISC no trae la flexión de un bulón. Se limita la tensión elástica de flexión del bulón, sin contar el buje, a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$. Bulón 10.9 tomado como Group 150 (Decisión interna D-93).
-\item C-5. Filete de la oreja: tensiones elásticas de corte y de flexión compuestas, contra la resistencia del filete sin el aumento por dirección.
+\item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación.
+\item C-2. El apoyo solo se levanta en las combinaciones 89 y 90 (vuelco con la punta apoyada). En las demás queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
+\item C-3. Todo el tiro se asigna a un solo labio y a su punta (lado seguro).
+\item C-4. La cara inferior de la cabeza del riel es inclinada. El labio recibe además un empuje horizontal que lo abre, igual al tiro por la pendiente de esa cara. No se cuenta el rozamiento.
+\item C-5. Flexión de chapas con el módulo elástico (lado seguro respecto de AISC F11).
+\item C-6. Filetes: tensiones elásticas de corte y de flexión compuestas, sin el aumento por dirección.
 \end{itemize}
 
 \section{Datos de entrada}
-\begin{center}\begin{tikzpicture}[x=0.6mm,y=0.6mm,font=\scriptsize]
-\fill[gray!30] (-37.5,-35) rectangle (37.5,0); \fill[gray!30] (-22.5,-75) rectangle (22.5,-35);
-\draw (-22.5,-75) -- (-22.5,-35) -- (-37.5,-35) -- (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-35) -- (22.5,-75);
-\node at (0,-17) {cabeza A75}; \node at (0,-60) {alma};
-\foreach \s in {1,-1} {
- \fill[green!30!gray!40] (\s*65.0,70) -- (\s*65.0,-60) -- (\s*28.0,-60) -- (\s*28.0,-40) -- (\s*40.0,-40) -- (\s*40.0,70) -- cycle;
- \draw (\s*65.0,70) -- (\s*65.0,-60) -- (\s*28.0,-60) -- (\s*28.0,-40) -- (\s*40.0,-40) -- (\s*40.0,70) -- cycle;}
-\fill[gray!55] (-12.7,15) rectangle (12.7,110); \draw (-12.7,15) rectangle (12.7,110); \node[above] at (0,110) {oreja, a la testera};
-\fill[white] (-40.0,28) rectangle (40.0,52); \draw (-40.0,28) rectangle (40.0,52);
-\fill[black!70] (-88,35) rectangle (88,45); \fill[black!70] (-96,30) rectangle (-88,50); \fill[black!70] (65.0,30) rectangle (81.0,50);
-\node[right] at (90,60) {bulón M20 con buje}; \node[left] at (-65.0,0) {mordaza};
-\draw[red,thick,-stealth] (30.0,-28) -- (30.0,-40) node[pos=0,above] {$F$};
-\draw[|<->|] (28.0,-66) -- node[below] {$a=12$} (40.0,-66);
-\draw[|<->|] (40.0,-80) -- node[below] {$b_s=25$} (65.0,-80);
-\draw[|<->|] (-71.0,-60) -- node[left] {$h_l=20$} (-71.0,-40);
-\draw[|<->|] (-40.0,78) -- node[above] {$80$} (40.0,78);
-\draw[|<->|] (-37.5,6) -- node[above] {$k=75$} (37.5,6);
-\end{tikzpicture}\\[2pt]{\footnotesize Corte transversal al riel en la garra (mm). Geometría esquemática (Supuesto S-052). Enganche del labio bajo la cabeza: 7 a 12\,mm; luz mínima al alma: 3\,mm.}\end{center}
+\begin{center}\begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\scriptsize]\begin{scope}\fill[gray!55] (-55,10.0) rectangle (55,110.0); \draw (-55,10.0) rectangle (55,110.0);\fill[gray!25] (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-39.5) -- (22.5,-85) -- (-22.5,-85) -- (-22.5,-39.5) -- (-37.5,-35) -- cycle;\draw (-22.5,-85) -- (-22.5,-39.5) -- (-37.5,-35) -- (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-39.5) -- (22.5,-85); \node at (0,-18) {A75};\fill[green!35!gray!45,fill opacity=.85] (-70.0,70.0) -- (70.0,70.0) -- (70.0,-63.0) -- (28.0,-63.0) -- (28.0,-43.0) -- (40.0,-43.0) -- (40.0,10.0) -- (-40.0,10.0) -- (-40.0,-43.0) -- (-28.0,-43.0) -- (-28.0,-63.0) -- (-70.0,-63.0) -- cycle; \draw[thick] (-70.0,70.0) -- (70.0,70.0) -- (70.0,-63.0) -- (28.0,-63.0) -- (28.0,-43.0) -- (40.0,-43.0) -- (40.0,10.0) -- (-40.0,10.0) -- (-40.0,-43.0) -- (-28.0,-43.0) -- (-28.0,-63.0) -- (-70.0,-63.0) -- cycle;\draw[fill=white] (-14,29.0) -- (14,29.0) arc(-90:90:11) -- (-14,51.0) arc(90:270:11) -- cycle; \fill[black!70] (0,40.0) circle (10);\node at (0,98.0) {oreja PL 1'', agujero alargado 22$\times$50}; \node at (0,19.0) {C, PL 1''};\draw[|<->|] (-70.0,-71.0) -- node[below] {140} (70.0,-71.0);\draw[|<->|] (-78.0,-63.0) -- node[left] {133} (-78.0,70.0);\draw[|<->|] (78.0,10.0) -- node[right] {60} (78.0,70.0);\draw[|<->|] (78.0,-63.0) -- node[right] {20} (78.0,-43.0);\draw[|<->|] (40.0,-85.0) -- node[below] {30} (70.0,-85.0);\draw[|<->|] (-28.0,-85.0) -- node[below] {56} (28.0,-85.0);\draw[red,thick,-stealth] (30.0,-29.0) -- (30.0,-43.0) node[pos=0,above] {$F$}; \draw[red,thick,-stealth] (30.0,-41.0) -- (42.0,-41.0) node[right] {$H$};\end{scope}\begin{scope}[xshift=84mm]\fill[gray!25] (-110,-85) rectangle (110,0); \draw (-110,0) -- (110,0); \node at (-60,-45) {riel A75, de costado};\fill[gray!15] (-110,31) rectangle (0,130.0); \draw (-110,31) -- (0,31) -- (0,130.0); \node at (-60,100.0) {testera};\fill[gray!40] (0,75.0) rectangle (25.4,110.0); \draw (0,75.0) rectangle (25.4,110.0); \node[anchor=west] at (98.19999999999999,100.0) {suplemento PL 1''};\fill[gray!55] (25.4,10.0) rectangle (50.8,110.0); \draw (25.4,10.0) rectangle (50.8,110.0); \node[anchor=west] at (98.19999999999999,85.0) {oreja};\fill[green!35!gray!45] (50.8,-63.0) rectangle (76.19999999999999,70.0); \draw[thick] (50.8,-63.0) rectangle (76.19999999999999,70.0);\fill[black!70] (25.4,30.0) rectangle (92.19999999999999,50.0); \fill[black!70] (13.399999999999999,25.0) rectangle (25.4,55.0); \fill[black!70] (76.19999999999999,25.0) rectangle (88.19999999999999,55.0);\draw[|<->|] (0,-71.0) -- node[below] {76,2} (76.19999999999999,-71.0);\end{scope}\end{tikzpicture}\\[2pt]{\footnotesize Vista de frente y corte por el eje del riel (mm). Geometría esquemática (Supuesto S-052). Enganche del labio bajo la cabeza: 7 a 12\,mm. Luz mínima del labio al alma: 3\,mm.}\end{center}
 
 \section{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
-$F$ & Tiro de la garra, con $\nu$ & 9{,}22\,kN & Modelo estructural\\
-$k$ & Ancho de la cabeza del A75 & 75\,mm & Norma (DIN 536-1 t.1)\\
-$t$ & Espesor de la mordaza y de la oreja (1″) & 25{,}4\,mm & Supuesto S-052\\
-$a$ & Vuelo del labio & 12\,mm & Supuesto S-052\\
-$h_l$ & Alto del labio & 20\,mm & Supuesto S-052\\
-$b_s$ & Ancho del vástago de la mordaza & 25\,mm & Supuesto S-052\\
-$e_s$ & Brazo del tiro al eje del vástago, $a+b_s/2$ & 24{,}5\,mm & Supuesto S-052\\
-$d$ & Diámetro del bulón M20 10.9 & 20\,mm & Supuesto S-052\\
-$l_b$ & Luz del bulón entre ejes de vástagos & 105\,mm & Supuesto S-052\\
-$h_o,\ e_o,\ z$ & Oreja: largo del cordón, brazo del bulón a la testera y cateto & 120 / 55 / 6\,mm & Supuesto S-052\\
-$F_y,\ F_u$ & F-24, $16<e\le40$ & 225 / 340\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
-$F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & 780 / 470\,MPa & Norma (AISC t.J3.2)\\
+$F$ & Tiro de la garra & 9{,}22\,kN & Modelo estructural\\
+$H$ & Empuje que abre el labio (C-4) & 2{,}77\,kN & Cálculo\\
+$k,\ b_3$ & A75: ancho de la cabeza y del alma & 75 / 45\,mm & Norma (DIN 536-1), Supuesto S-052\\
+$h_3,\ h_2$ & A75: altura de la cara inferior de la cabeza, en el borde y en el alma & 35 / 39{,}5\,mm & Norma (DIN 536-1), Supuesto S-052\\
+$t$ & Espesor de la C, la oreja y el suplemento (1″) & 25{,}4\,mm & Supuesto S-052\\
+$a,\ h_l$ & Labio: vuelo y alto & 12 / 20\,mm & Supuesto S-052\\
+$b_s$ & Ancho de la pierna & 30\,mm & Supuesto S-052\\
+$z_s$ & Altura del labio al arranque de la pierna & 53\,mm & Supuesto S-052\\
+$h_b$ & Alto del puente de la C & 60\,mm & Supuesto S-052\\
+$x_t$ & Distancia de la punta del labio al eje del riel & 28\,mm & Supuesto S-052\\
+$d,\ d_h$ & Bulón M20 10.9 y su agujero & 20 / 22\,mm & Supuesto S-052; AISC t.J3.3M\\
+$z,\ l_w,\ e_w$ & Filetes: cateto, largo y brazo del tiro al frente de la testera & 6 / 100 / 50{,}8\,mm & Supuesto S-052\\
+$F_y$ & F-24, $16<e\le40$ & 225\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & 780 / 470\,MPa & Norma (AISC t.J3.2); Decisión interna D-93\\
 $F_{EXX}$ & Metal de aporte clase 70 & 480\,MPa & Decisión interna D-94\\
-$\nu$ & Coeficiente de la combinación & 1{,}2 & Norma (ISO §5)\\
-$\phi$ & Factor de resistencia: flexión 0,90; bulón, aplastamiento y filete 0,75 & --- & Norma (AISC)\\
+$\phi$ & Factor de resistencia: chapas 0,90; bulón y filete 0,75 & --- & Norma (AISC)\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Resumen de verificaciones}
 Todas con la combinación DERECHA, LC 90, apoyo N1.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r r c@{}}\toprule
-Verificación & Demanda & Capacidad & DCR & FS & \\\midrule
-Labio de la mordaza, flexión (AISC F11) & $65{,}3\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}32 & 4{,}1 & \okbox\\
-Vástago de la mordaza, tracción y flexión (AISC F11) & $99{,}9\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}49 & 2{,}7 & \okbox\\
-\textbf{Bulón M20, flexión (criterio C-4)} & $308{,}2\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & \textbf{0{,}53} & 3{,}0 & \okbox\\
-Bulón M20, corte doble (AISC J3.7) & $14{,}7\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}04 & 38{,}4 & \okbox\\
-Agujero de la mordaza, aplastamiento (AISC J3.11) & $18{,}1\,\mathrm{MPa}$ & $612\,\mathrm{MPa}$ & 0{,}03 & 54{,}0 & \okbox\\
-Filete de la oreja a la testera (AISC J2.4) & $26{,}5\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}12 & 13{,}0 & \okbox\\
+Verificación & Demanda & Capacidad & DCR & Uso sin $\phi$ & \\\midrule
+Labio de la C, flexión (AISC F11) & $81{,}7\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}40 & 0{,}36 & \okbox\\
+\textbf{Pierna de la C, tracción y flexión (AISC D2, F11 y H2)} & $115{,}9\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & \textbf{0{,}57} & 0{,}52 & \okbox\\
+Puente de la C en el agujero, flexión (AISC F11) & $33{,}7\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}17 & 0{,}15 & \okbox\\
+Bulón M20, corte simple (AISC J3.7) & $29{,}3\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}08 & 0{,}06 & \okbox\\
+Bulón M20, flexión (Interpretación I-G1) & $298{,}2\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & 0{,}51 & 0{,}38 & \okbox\\
+Filetes de la oreja y del suplemento (AISC J2.4) & $34{,}9\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}16 & 0{,}12 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize FS: factor de seguridad global limpio: resistencia nominal sin $\phi$ sobre la tensión sin $\nu$.}
 
 \section{Demanda}
 \paso{Tiro de la garra}{Única reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=|R_Y|=\boxed{9{,}22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: DERECHA, LC 90, apoyo N1}
+\paso{Empuje que abre el labio}{La cara inclinada de la cabeza empuja el labio hacia afuera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F\,\frac{h_2-h_3}{(k-b_3)/2}\\[2pt]
+H=9\,220\cdot\frac{39{,}5-35}{(75-45)/2}=\boxed{2{,}77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-4}
 \section{Verificaciones}
-\chequeo{Labio de la mordaza, flexión (AISC F11)}{DERECHA, LC 90}{$65{,}3\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}32}{\okbox}
-\paso{Flexión del labio}{El labio es un voladizo desde la cara del vástago, cortado de la misma chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_l=\frac{6\,F\,a}{t\,h_l^{\,2}}\\[2pt]
-\sigma_l=\frac{6\cdot9\,220\cdot12}{25{,}4\cdot20^2}=\boxed{65{,}3\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 con el módulo elástico; C-3}
-\chequeo{Vástago de la mordaza, tracción y flexión (AISC F11)}{DERECHA, LC 90}{$99{,}9\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}49}{\okbox}
-\paso{Tracción y flexión del vástago}{El tiro es excéntrico respecto del eje del vástago.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_s=\frac{F}{b_s\,t}+\frac{6\,F\,e_s}{t\,b_s^{\,2}}\\[2pt]
-\sigma_s=\frac{9\,220}{25\cdot25{,}4}+\frac{6\cdot9\,220\cdot24{,}5}{25{,}4\cdot25^2}=\boxed{99{,}9\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, suma elástica (lado seguro); C-3}
-\chequeo{Bulón M20, flexión (criterio C-4)}{DERECHA, LC 90}{$308{,}2\,\mathrm{MPa}$}{$585\,\mathrm{MPa}$}{0{,}53}{\okbox}
-\paso{Flexión del bulón}{La oreja se desliza sobre el buje: el caso peor es con la oreja al centro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=\frac{F\,l_b}{4}\qquad\sigma_b=\frac{32\,M_b}{\pi\,d^3}\\[2pt]
-M_b=\frac{9\,220\cdot105}{4}=242\,\mathrm{N\,m}\\[2pt]
-\sigma_b=\boxed{308{,}2\,\mathrm{MPa}}\le\phi F_{nt}=585\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Criterio C-4; AISC 360-22 t.J3.2}
-\chequeo{Bulón M20, corte doble (AISC J3.7)}{DERECHA, LC 90}{$14{,}7\,\mathrm{MPa}$}{$352\,\mathrm{MPa}$}{0{,}04}{\okbox}
-\paso{Corte del bulón}{Dos planos de corte, uno en cada mordaza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_v=\frac{F/2}{\pi d^2/4}\\[2pt]
-f_v=\frac{4\,610}{314}=\boxed{14{,}7\,\mathrm{MPa}}\le\phi F_{nv}=352\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte}
-\chequeo{Agujero de la mordaza, aplastamiento (AISC J3.11)}{DERECHA, LC 90}{$18{,}1\,\mathrm{MPa}$}{$612\,\mathrm{MPa}$}{0{,}03}{\okbox}
-\paso{Aplastamiento del agujero}{Todo el tiro en el agujero de una mordaza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,2{,}4\,d\,t\,F_u\\[2pt]
-\phi R_n=0{,}75\cdot2{,}4\cdot20\cdot25{,}4\cdot340=\boxed{310{,}90\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11 (J3-6a); C-3}
-\chequeo{Filete de la oreja a la testera (AISC J2.4)}{DERECHA, LC 90}{$26{,}5\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}12}{\okbox}
-\paso{Filete de la oreja}{Dos filetes verticales, uno por cara de la oreja; el tiro es excéntrico respecto de la testera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,h_o}\right)^2+\left(\frac{6\,F\,e_o}{2\cdot0{,}707\,z\,h_o^{\,2}}\right)^2}\\[2pt]
-f=\sqrt{9{,}1^2+24{,}9^2}=\boxed{26{,}5\,\mathrm{MPa}}\le\phi\,0{,}60\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5; C-5}
+\chequeo{Labio de la C, flexión (AISC F11)}{DERECHA, LC 90}{$81{,}7\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}40}{\okbox}
+\paso{Flexión del labio}{El labio es un voladizo desde la cara de la pierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_l=\frac{6\,(F\,a+H\,h_l/2)}{t\,h_l^{\,2}}\\[2pt]
+\sigma_l=\frac{6\,(9\,220\cdot12+2\,766\cdot10)}{25{,}4\cdot20^2}=\boxed{81{,}7\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; C-3, C-5}
+\chequeo{Pierna de la C, tracción y flexión (AISC D2, F11 y H2)}{DERECHA, LC 90}{$115{,}9\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}57}{\okbox}
+\paso{Tracción y flexión de la pierna}{Sección en el arranque de la pierna, bajo el puente. Tracción y flexión tienen la misma tensión disponible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_s=F\,(a+b_s/2)+H\,z_s\qquad\sigma_s=\frac{F}{b_s\,t}+\frac{6\,M_s}{t\,b_s^{\,2}}\\[2pt]
+M_s=9\,220\cdot27+2\,766\cdot53=396\,\mathrm{N\,m}\\[2pt]
+\sigma_s=\boxed{115{,}9\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2, F11 y H2 (H2-1); C-5}
+\chequeo{Puente de la C en el agujero, flexión (AISC F11)}{DERECHA, LC 90}{$33{,}7\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}17}{\okbox}
+\paso{Flexión del puente en el agujero}{Momento del tiro de un solo labio respecto del bulón, sobre la sección neta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_0=F\,x_t+H\,(z_s+h_b/2)\qquad S_n=\frac{t\,(h_b^{\,3}-d_h^{\,3})}{6\,h_b}\\[2pt]
+M_0=488\,\mathrm{N\,m}\qquad S_n=14\,489\,\mathrm{mm^3}\\[2pt]
+\sigma_p=\frac{M_0}{S_n}=\boxed{33{,}7\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; C-3, C-5}
+\chequeo{Bulón M20, corte simple (AISC J3.7)}{DERECHA, LC 90}{$29{,}3\,\mathrm{MPa}$}{$352\,\mathrm{MPa}$}{0{,}08}{\okbox}
+\paso{Corte del bulón}{Un plano de corte, entre la oreja y la C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_v=\frac{F}{\pi d^2/4}\\[2pt]
+f_v=\frac{9\,220}{314}=\boxed{29{,}3\,\mathrm{MPa}}\le\phi F_{nv}=352\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte}
+\chequeo{Bulón M20, flexión (Interpretación I-G1)}{DERECHA, LC 90}{$298{,}2\,\mathrm{MPa}$}{$585\,\mathrm{MPa}$}{0{,}51}{\okbox}
+\paso{Flexión del bulón}{El tiro pasa de la C a la oreja con un brazo igual a la distancia entre sus planos medios.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=F\,t\qquad\sigma_b=\frac{32\,M_b}{\pi\,d^3}\\[2pt]
+M_b=9\,220\cdot25{,}4=234\,\mathrm{N\,m}\\[2pt]
+\sigma_b=\boxed{298{,}2\,\mathrm{MPa}}\le\phi F_{nt}=585\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Interpretación I-G1; AISC 360-22 t.J3.2}
+\chequeo{Filetes de la oreja y del suplemento (AISC J2.4)}{DERECHA, LC 90}{$34{,}9\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}16}{\okbox}
+\paso{Filetes de la oreja y del suplemento}{Dos filetes verticales por pieza. Se verifica la unión del suplemento a la testera, que tiene el brazo mayor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{6\,F\,e_w}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}\\[2pt]
+f=\sqrt{10{,}9^2+33{,}1^2}=\boxed{34{,}9\,\mathrm{MPa}}\le\phi\,0{,}60\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4); C-6}
 \section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item Cuatro garras, una en cada extremo de testera.
-\item Dos mordazas iguales por garra, cortadas en J de chapa de 1″ F-24 en una sola pieza, sin soldadura.
-\item Un bulón M20 10.9 con tuerca y un buje de caño entre las mordazas. El bulón se aprieta contra el buje; la oreja queda libre de costado.
-\item Una oreja de chapa de 1″ con agujero para el buje, soldada al extremo de la testera con filete 6 por las dos caras.
-\item Juego vertical entre labio y cabeza del riel: 5\,mm. La montura se arma desde arriba, sin sacar el puente del riel.
+\item C: chapa de 1″ F-24 de 140 $\times$ 133\,mm, cortada en una pieza, con un agujero de 22\,mm.
+\item Oreja: chapa de 1″ de 110\,mm de ancho con un agujero alargado de 22 $\times$ 50\,mm, horizontal.
+\item Suplemento: chapa de 1″ entre la testera y la oreja, por encima del bulón. Deja lugar para la cabeza del bulón.
+\item Bulón M20 10.9 con arandelas y dos tuercas, sin apretar contra las chapas: la C tiene que poder correrse.
+\item La C se enhebra por la punta del riel: su boca mide 56\,mm y la cabeza del riel 75\,mm.
 \end{itemize}
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item S-052 (Supuesto): geometría de la garra y posición de la oreja en la testera, esquemáticas. Faltan el plano del extremo de la testera (Proveedor) y el cotejo de las medidas del A75 con el PDF de la DIN 536-1.
-\item Pared de la testera bajo la oreja: sin verificar (Proveedor).
-\item Paso de la montura sobre las grampas del riel y los topes de fin de vía: a comprobar con el CAD de la vía.
+\item S-052 (Supuesto): geometría de la garra, de la oreja y del frente de la testera, esquemáticas. Faltan el plano del extremo de la testera (Proveedor) y el cotejo de las medidas del A75 con la DIN 536-1.
+\item I-G1 (Interpretación, sin aprobar): la AISC no trae la flexión de un bulón. Se limita su tensión elástica de flexión a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$.
+\item Aplastamiento y desgarro en el agujero alargado de la oreja (AISC J3.11a(2)): sin verificar; las ecuaciones no son legibles en la copia disponible de la norma. Referencia: la presión del bulón sobre la chapa es 18\,MPa.
+\item Rosca del bulón al barrido y longitud de caña: a definir con el largo comercial del bulón.
+\item Cateto mínimo del filete según el espesor de la pared de la testera (AISC t.J2.4) y esa pared: sin verificar (Proveedor).
+\item Paso de la C sobre las grampas del riel y los topes de fin de vía: a comprobar con el CAD de la vía.
 \end{itemize}
 \end{document}
