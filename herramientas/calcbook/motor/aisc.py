@@ -135,7 +135,7 @@ def borde_interaccion(Fy, t, l, Pr, Vr, Mr):
 
 # ---------------------------------------------------------------- demanda
 def ufm(P, theta_deg, eb, ec, beta_bar, alpha_bar):
-    """Método de fuerza uniforme, Manual AISC 15.ª parte 13, caso especial 1 (β = β̄, ec. 13-15 a 13-17).
+    """Método de fuerza uniforme, AISC Design Guide 29 §4.2 (ec. 4-1 y 4-2), con β = β̄.
     θ: ángulo de la riostra con la vertical. P en kN. Momento Mb en la interfaz viga (cordón)–cartela, kN·m."""
     th = math.radians(theta_deg)
     K = eb * math.tan(th) - ec                     # 13-16

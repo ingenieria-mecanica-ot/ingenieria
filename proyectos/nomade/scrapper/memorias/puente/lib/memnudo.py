@@ -11,7 +11,7 @@ from doc import Doc, fm, pc, esc, al, paso, chequeo, estado, tabla
 import base as B
 import verif as V
 
-PHI = {'rotura': 0.75, 'bloque': 0.75, 'whitmore': 0.90, 'filete': 0.75, 'borde': 0.90, 'cara': 1.0, 'pared': 1.0}
+PHI = {'corte_pared': 0.75, 'rotura': 0.75, 'bloque': 0.75, 'whitmore': 0.90, 'filete': 0.75, 'borde': 0.90, 'cara': 1.0, 'pared': 1.0}
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 
 
@@ -79,10 +79,10 @@ def p_whitmore(r, g, cid):
                         'AISC 360-22 J4-1', 'La barra tracciona la chapa.'))
     pas.append(paso('Momentos y interacción', al(rf"\phi M_{{ip}} &= 0{{,}}90\,F_y\,\frac{{t\,b_W^2}}{{4}} = {fm(x['Mci'],3)}\kNm,\quad \phi M_{{op}} = 0{{,}}90\,F_y\,\frac{{b_W\,t^2}}{{4}} = {fm(x['Mco'],4)}\kNm",
                                                  rf"U &= \frac{{|N|}}{{\phi P_n}} + \frac{{|M_{{ip}}|}}{{\phi M_{{ip}}}} + \frac{{|M_{{op}}|}}{{\phi M_{{op}}}} = \frac{{{fm(abs(x['N']),2)}}}{{{fm(x['Pc'],1)}}} + \frac{{{fm(abs(x['Mip']),3)}}}{{{fm(x['Mci'],3)}}} + \frac{{{fm(abs(x['Mop']),4)}}}{{{fm(x['Mco'],4)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
-                    'AISC 360-22 H1-1b (forma lineal)', 'Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo.'))
+                    'AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)', 'Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.'))
     s = abs(x['N']) * 1e3 / x['Aw'] + 6 * abs(x['Mip']) * 1e6 / (t * x['bW'] ** 2) + 6 * abs(x['Mop']) * 1e6 / (x['bW'] * t ** 2)
     pas.append(paso('Control ISO', al(rf"\sigma &= \frac{{|N|}}{{b_W t}} + \frac{{6|M_{{ip}}|}}{{t\,b_W^2}} + \frac{{6|M_{{op}}|}}{{b_W t^2}} = {fm(s,1)}\MPa,\quad U_{{ISO}} = \frac{{\sigma}}{{F_y}} = \boxed{{{fm(s/B.FY_F24,3)}}},\quad n = {fm(nu/(s/B.FY_F24),2)}"),
-                    'ISO 5049-1 §5.3', 'Distribución elástica, más exigente que la plástica de la AISC.'))
+                    'ISO 5049-1 §5.3 y §5.4', 'Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.'))
     return pas
 
 
@@ -93,6 +93,15 @@ def p_bloque(r, g, cid):
             paso('Bloque de corte', al(rf"R_n &= \min(0{{,}}6F_uA_{{nv}} + F_uA_{{nt}};\ 0{{,}}6F_yA_{{gv}} + F_uA_{{nt}}) = \min({fm(x['rotura'],1)};\ {fm(x['fluencia'],1)}) \kN",
                                        rf"\phi R_n &= 0{{,}}75\,R_n = \boxed{{{fm(x['cap'],1)}\kN}},\quad U = {fm(x['dem'],1)}/{fm(x['cap'],1)} = \boxed{{{fm(x['dcr'],3)}}}"),
                  'AISC 360-22 J4-5 ($U_{bs}=1$)', 'Chapa F-24 (IRAM-IAS U 500-42).')]
+
+
+def p_corte_pared(r, g, cid):
+    x = r['res']
+    return [paso('Área de corte', al(rf"A_{{v}} &= 4\,L_{{ov}}\,t_d = 4\cdot{fm(x['Lov'],1)}\cdot{fm(x['t'],2)} = {fm(x['A'],0)}\mm^2"),
+                 r'CAD; AISC 360-22 B4.2 ($t_d = 0{,}93\,t$)', 'Cuatro planos de corte en las paredes del tubo, uno por filete de la ranura.'),
+            paso('Resistencia al corte', al(rf"\phi R_n &= \min(1{{,}}00\cdot 0{{,}}6F_yA_v;\ 0{{,}}75\cdot 0{{,}}6F_uA_v) = \min({fm(x['fl'],1)};\ {fm(x['ro'],1)}) = \boxed{{{fm(x['cap'],1)}\kN}}",
+                                            rf"U &= |N|/\phi R_n = {fm(x['dem'],1)}/{fm(x['cap'],1)} = \boxed{{{fm(x['dcr'],3)}}}"),
+                 'AISC 360-22 J4.2 (J4-3, J4-4)', f"Tubo sin costura grado I (IRAM-IAS U 500-218): $F_y$ {fm(x['Fy'],0)}, $F_u$ {fm(x['Fu'],0)} MPa; rige la {x['rige']}.")]
 
 
 def p_interfaz(r, g, cid):
@@ -119,7 +128,7 @@ def p_borde(r, g, cid):
     x = r['res']; gg = g[cid.split('.')[0]]; t = gg['t']
     return [paso('Interacción en el borde', al(rf"P_c &= 0{{,}}90F_y l t = {fm(x['Pc'],1)}\kN,\ V_c = 0{{,}}60F_y l t = {fm(x['Vc'],1)}\kN,\ M_c = 0{{,}}90F_y\frac{{t l^2}}{{4}} = {fm(x['Mc'],3)}\kNm",
                                                rf"U &= \frac{{M_r}}{{M_c}} + \left(\frac{{P_r}}{{P_c}}\right)^2 + \left(\frac{{V_r}}{{V_c}}\right)^4 = \frac{{{fm(x['Mr'],3)}}}{{{fm(x['Mc'],3)}}} + \left(\frac{{{fm(x['Pr'],1)}}}{{{fm(x['Pc'],1)}}}\right)^2 + \left(\frac{{{fm(x['Vr'],1)}}}{{{fm(x['Vc'],1)}}}\right)^4 = \boxed{{{fm(x['dcr'],3)}}}"),
-                 'AISC Design Guide 29 §5.1 (Astaneh-Asl); AISC 360-22 J4.1, J4.2, F2-1', f"Sección de la chapa junto al filete, de largo $l = {fm(x['l'],1)}$~mm.")]
+                 'AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)', f"Sección de la chapa junto al filete, de largo $l = {fm(x['l'],1)}$~mm.")]
 
 
 def p_cara(r, g, cid):
@@ -145,8 +154,13 @@ def p_pared(r, g, cid):
     return [paso('Parámetros', al(rf"\beta &= {fm(x['beta'],3)},\ \eta = {fm(x['eta'],3)},\ Q_f = {fm(x['Qf'],3)}\ (f = {fm(x['fop'],1)}\MPa)"),
                  'CIRSOC 302-2005 t.9.4.6 y t.9.4.7', 'Validez de la tabla 9.4.6: se cumple con los tubos del nudo.'),
             paso('Resistencias y interacción', al(rf"P_{{dn}} &= {fm(x['Pd']/1e3,2)}\kN,\ M_{{dn,ip}} = {fm(x['Mdi']/1e6,3)}\kNm,\ M_{{dn,op}} = {fm(x['Mdo']/1e6,3)}\kNm",
-                                                  rf"U &= \frac{{P}}{{P_{{dn}}}} + \frac{{M_{{ip}}}}{{M_{{dn,ip}}}} + \frac{{M_{{op}}}}{{M_{{dn,op}}}} = \frac{{{fm(abs(x['P'])/1e3,2)}}}{{{fm(x['Pd']/1e3,2)}}} + \frac{{{fm(abs(x['Mip'])/1e6,3)}}}{{{fm(x['Mdi']/1e6,3)}}} + \frac{{{fm(abs(x['Mop'])/1e6,3)}}}{{{fm(x['Mdo']/1e6,3)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
-                 'CIRSOC 302-2005 ec.~9.4.23, 9.4.42, 9.4.45 y 9.4.22', f"Rama: {x['rama']}. $\\phi = 1$ (tubo sin costura).")]
+                                                  rf"U &= \frac{{P}}{{P_{{dn}}}} + \frac{{M_{{ip}}}}{{M_{{dn,ip}}}} + \frac{{M_{{op}}}}{{M_{{dn,op}}}} = \frac{{{fm(abs(x['P'])/1e3,2)}}}{{{fm(x['Pd']/1e3,2)}}} + \frac{{{fm(abs(x['Mip'])/1e6,3)}}}{{{fm(x['Mdi']/1e6,3)}}} + \frac{{{fm(abs(x['Mop'])/1e6,3)}}}{{{fm(x['Mdo']/1e6,3)}}} = \boxed{{{fm(x['u_cirsoc'],3)}}}"),
+                 'CIRSOC 302-2005 ' + ('ec.~9.4.23, 9.4.42, 9.4.45' if x['beta'] <= 0.85 else 'ec.~9.4.24, 9.4.26, 9.4.43, 9.4.44, 9.4.46 y 9.4.47') + ' y 9.4.22',
+                 f"Rama: {x['rama']}. $\\phi = 1$ (tubo sin costura)."),
+            paso('Distorsión del cordón (momento fuera del plano)', al(rf"\phi M_{{n,dist}} &= 0{{,}}95\cdot 2F_y t\left[H_b t + \sqrt{{B H t (B + H)}}\right] = \boxed{{{fm(x['Mdist']/1e6,3)}\kNm}}",
+                                                                   rf"U_{{dist}} &= |M_{{op}}|/\phi M_{{n,dist}} = {fm(abs(x['Mop'])/1e6,3)}/{fm(x['Mdist']/1e6,3)} = \boxed{{{fm(x['u_dist'],3)}}}",
+                                                                   rf"U &= \max(U_{{CIRSOC}};\ U_{{dist}}) = \boxed{{{fm(x['dcr'],3)}}}"),
+                 'AISC 360-22 tabla K4.2, ec.~K4-7', 'Nudo en T o en cruz desbalanceada; cordón cuadrado ($H = B$).')]
 
 
 def p_alma(r, g, cid):
@@ -169,13 +183,27 @@ def p_perim(r, g, cid):
 
 
 MODOS = {'filete_perim': (p_perim, 'N/mm'), 'rotura': (p_rotura, 'kN'), 'filete_tubo': (p_filete_tubo, 'N/mm'), 'whitmore': (p_whitmore, '—'),
-         'bloque': (p_bloque, 'kN'), 'filete_viga': (p_interfaz, 'N/mm'), 'filete_col': (p_interfaz, 'N/mm'),
+         'bloque': (p_bloque, 'kN'), 'corte_pared': (p_corte_pared, 'kN'), 'filete_viga': (p_interfaz, 'N/mm'), 'filete_col': (p_interfaz, 'N/mm'),
          'borde_viga': (p_borde, '—'), 'borde_col': (p_borde, '—'), 'filete': (p_k5, '—'), 'pared': (p_pared, '—')}
+
+
+def p_limpio(r, modo):
+    """Factor de seguridad global limpio de un modo sin control ISO propio: n = ν / (U·φ) (Decisión interna D-66)."""
+    x = r['res']; nu = B.NU[r['caso']]
+    if modo == 'alma':
+        phi = 0.75 if x.get('uc', 0) >= x.get('uy', 0) else 1.0
+    elif modo == 'corte_pared':
+        phi = 1.0 if x['fl'] <= x['ro'] else 0.75
+    else:
+        phi = PHI.get(modo, PHI.get(modo.split('_')[0], 1.0))
+    u0 = r['dcr'] * phi
+    return paso('Factor de seguridad global limpio', al(rf"U_{{0}} &= U\,\phi = {fm(r['dcr'],3)}\cdot{fm(phi,2)} = {fm(u0,3)},\quad n = \frac{{\nu}}{{U_0}} = \frac{{{fm(nu,2)}}}{{{fm(u0,3)}}} = \boxed{{{fm(nu/u0,2) if u0 else '\\infty'}}}"),
+                'Decisión interna D-66', 'Resistencia sin $\\phi$ sobre esfuerzo sin $\\nu$.')
 
 
 def dem_cap(cid, x):
     m = cid.split('.')[-1] if '.' in cid else 'cara'
-    if m in ('rotura', 'bloque'):
+    if m in ('rotura', 'bloque', 'corte_pared'):
         return f"{fm(x['dem'],1)} kN", f"{fm(x['cap'],1)} kN"
     if cid.startswith('alma'):
         return f"{fm(x['R']/1e3,1)} kN", f"{fm(min(x['Ry'], 0.75*x['Rc'])/1e3,1)} kN"
@@ -324,6 +352,8 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         d.add(chequeo(esc(meta.nombre(gid)), comb(r), de, ca, r['dcr']))
         for p in fn(r, g, k):
             d.add(p)
+        if modo != 'rotura' and not modo.startswith('filete'):
+            d.add(p_limpio(r, modo))
     # 7 fatiga
     d.add(r"\section{Verificación a fatiga}" + "\n" + r"""
 Ciclos de diseño: $N = """ + fm(cic['N'] / 1e6, 2) + r"""\cdot10^6$ ($""" + fm(cic['pasadas'] / 1e5, 2) + r"""\cdot10^5$ pasadas del carro más $""" + fm(cic['arranques'] / 1e6, 2) + r"""\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}

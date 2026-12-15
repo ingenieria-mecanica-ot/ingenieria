@@ -67,8 +67,11 @@ SC = B.SEC['120X120X6.35']; SCOL = B.SEC['50X50X4.75']; ST = B.SEC['80X80X6.35']
 
 
 def esquinas(f, s):
-    """Tensión normal en las 4 esquinas [MPa], tracción +; f = (N, Vy, Vz, T, My, Mz), N > 0 compresión."""
-    return [-f[0] * 1e3 / s['A'] + sy * f[4] * 1e6 / s['Sy'] + sz * f[5] * 1e6 / s['Sz'] for sy in (1, -1) for sz in (1, -1)]
+    """Tensión normal en el eje de las caras soldadas del cordón [MPa], tracción +; f = (N, Vy, Vz, T, My, Mz), N > 0 compresión.
+    Cara superior (G8 y columna): Mz > 0 tracciona la fibra +y (convención de RISA deducida del peso propio del larguero,
+    M1 + M5 - 2·M3 = +w·L²/4 en M406, LC 8). Caras laterales (G5 a ambos lados): los dos signos de My. La cara inferior no tiene soldaduras."""
+    ax = -f[0] * 1e3 / s['A']
+    return [ax + f[5] * 1e6 / s['Sz']] + [ax + sg * f[4] * 1e6 / s['Sy'] for sg in (1, -1)]
 
 
 def fop(ext):
@@ -110,8 +113,7 @@ K5 = [dict(id='TI', rol='T', B=120, t=T_CORD, Fy=B.FY_TUBO, Bb=80, tb=T_TI, Fyb=
 DETALLES = {'ft': dict(tipo='corte', iso='t.24'), 'fv': dict(tipo='corte', iso='t.24'), 'fc': dict(tipo='corte', iso='t.24'),
             'fk5': dict(tipo='corte', iso='t.24'),
             'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
-            'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_TUBO),
-            'pcord': dict(tipo='normal', grupo='K3', det=342, Fy=B.FY_TUBO)}
+            'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_TUBO)}
 
 
 def magnitudes(d, lc, n, R, inst, ext):
@@ -137,9 +139,8 @@ def magnitudes(d, lc, n, R, inst, ext):
         est = (0, 1) if b['e'] == 'I' else (4, 3)
         for e in est:
             sig = esquinas(d['S'][b['m']][ix, e], SC)
-            for q in range(4):
+            for q in range(3):
                 yield f'rcord@L{s}e{e}q{q}', sig[q]
-                yield f'pcord@L{s}e{e}q{q}', sig[q]
 
 
 TIPO = dict(id='A', roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)

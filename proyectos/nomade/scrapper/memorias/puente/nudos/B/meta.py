@@ -5,7 +5,7 @@ CORTO = 'Nudo B del riel HEB 120'
 ARCHIVO = 'memoria-nudo-B'
 
 PIEZA = {'G8': 'chapa G8 (diagonal Pratt)', 'G4': 'chapa G4 (cruz vertical)', 'G5': 'chapa G5 (cruz horizontal)'}
-MODO = {'rotura': 'rotura de la barra en la ranura', 'filete_tubo': 'filetes barra--chapa', 'whitmore': 'sección de Whitmore',
+MODO = {'rotura': 'rotura de la barra en la ranura', 'corte_pared': 'corte de las paredes de la barra junto a la ranura', 'filete_tubo': 'filetes barra--chapa', 'whitmore': 'sección de Whitmore',
         'bloque': 'bloque de corte', 'filete_viga': 'filete con la cara de apoyo «viga»', 'filete_col': 'filete con la cara de apoyo «columna»',
         'borde_viga': 'borde junto a la «viga»', 'borde_col': 'borde junto a la «columna»'}
 APOYO = {'G8': ('riel', 'columna'), 'G4': ('transversal', 'columna'), 'G5': ('riel', 'transversal')}

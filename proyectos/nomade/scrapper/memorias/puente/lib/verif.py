@@ -84,11 +84,11 @@ def k1_Be(B, t, Fy, Bb, tb, Fyb):
     return min(10.0 / (B / t) * (Fy * t) / (Fyb * tb) * Bb, Bb)
 
 
-def k5(Pr, Mip, Mop, Bb, Hb, th_deg, h, Be):
+def k5(Pr, Mip, Mop, Bb, Hb, th_deg, h, Be, beta=0.0):
     """AISC 360-22 K5-1/2/3 con K5-5/6/7: Pr [N], M [N·mm]. Interacción lineal."""
     s = math.sin(math.radians(th_deg))
     tw = 0.707 * h
-    if th_deg > 50:                       # K5: Be/2 ≤ Bb/4 cuando θ > 50° (o β > 0,85)
+    if th_deg > 50 or beta > 0.85:        # K5: Be/2 ≤ Bb/4 cuando β > 0,85 o θ > 50°
         Be = min(Be, Bb / 2)
     le = 2 * Hb / s + 2 * Be
     Sip = tw / 3 * (Hb / s) ** 2 + tw * Be * (Hb / s)
@@ -108,7 +108,7 @@ def Qf(fop, Fyo, beta):
 
 
 def pared_T(P, Mip, Mop, B, t, Fyo, Bb, Hb, tb, Fyb, th_deg, fop, X=False):
-    """Nudo T/Y/X de barra rectangular sobre cordón rectangular: 9.4.23 (β ≤ 0,85) o 9.4.24/9.4.26 (β = 1),
+    """Nudo T/Y/X de barra rectangular sobre cordón rectangular: 9.4.23 (β ≤ 0,85) o 9.4.24/9.4.26 (0,85 < β ≤ 1),
     momentos 9.4.42 y 9.4.45, interacción 9.4.22. P [N] (> 0 compresión de la barra), M [N·mm]."""
     s = math.sin(math.radians(th_deg))
     beta, eta = Bb / B, Hb / B
@@ -120,7 +120,7 @@ def pared_T(P, Mip, Mop, B, t, Fyo, Bb, Hb, tb, Fyb, th_deg, fop, X=False):
         Mdo = Fyo * t ** 2 * (Hb * (1 + beta) / (2 * (1 - beta)) + math.sqrt(2 * B * Bb * (1 + beta) / (1 - beta))) * q
         out.update(rama='plastificación de la cara')
     else:
-        # β = 1: pared lateral (9.4.24) y desigual distribución (9.4.26); momentos 9.4.43/9.4.44 y 9.4.46/9.4.47
+        # 0,85 < β ≤ 1: pared lateral (9.4.24) y desigual distribución (9.4.26); momentos 9.4.43/9.4.44 y 9.4.46/9.4.47
         H = B
         if P > 0:      # barra comprimida: Fd = Fcr (art. 4.2 con kL/r = 3,46 (H/t − 4)(1/senθ)^0,5, Q = 1)
             kl = 3.46 * (H / t - 4) * (1 / s) ** 0.5
@@ -136,10 +136,17 @@ def pared_T(P, Mip, Mop, B, t, Fyo, Bb, Hb, tb, Fyb, th_deg, fop, X=False):
         Fcr_ip = (0.8 if X else 1.0) * Fyo
         Zb = Bb * Hb ** 2 / 4 - (Bb - 2 * tb) * (Hb - 2 * tb) ** 2 / 4
         Mdi = min(0.95 * Fyb * (Zb - (1 - be / Bb) * Bb * tb * (Hb - tb)), 0.5 * Fcr_ip * t * (Hb + 5 * t) ** 2)
-        Mdo = min(0.95 * Fyb * (Zb - 0.5 * tb * (Bb - be) ** 2), Fd * t * (Hb + 5 * t) * (B - t))
+        klo = 3.46 * (H / t - 2)              # 9.4.47: Fcr del art. 4.2 con kL/r = 3,46 (H/t − 2), Q = 1
+        Feo = math.pi ** 2 * E / klo ** 2
+        Fcr_op = (0.658 ** (Fyo / Feo)) * Fyo if Fyo / Feo <= 2.25 else 0.877 * Feo
+        Mdo = min(0.95 * Fyb * (Zb - 0.5 * tb * (Bb - be) ** 2), Fcr_op * t * (Hb + 5 * t) * (B - t))
+        out.update(Fcr_op=Fcr_op)
         out.update(rama='pared lateral / desigual distribución', Fd=Fd, Pd1=Pd1, Pd2=Pd2, be=be)
     u = abs(P) / Pd + abs(Mip) / Mdi + abs(Mop) / Mdo
-    out.update(dcr=u, Pd=Pd, Mdi=Mdi, Mdo=Mdo)
+    # AISC 360-22 tabla K4.2, ec. K4-7: falla por distorsión del cordón bajo momento fuera del plano (T y cruz desbalanceada)
+    Mdist = 0.95 * 2 * Fyo * t * (Hb * t + math.sqrt(B * B * t * (B + B)))
+    ud = abs(Mop) / Mdist
+    out.update(dcr=max(u, ud), u_cirsoc=u, u_dist=ud, Mdist=Mdist, Pd=Pd, Mdi=Mdi, Mdo=Mdo)
     return out
 
 

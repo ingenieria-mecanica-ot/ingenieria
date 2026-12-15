@@ -51,6 +51,7 @@ def eval_nudo(T, d, lc, n, cs):
         h = c['h']
         res[c['id'] + '.rotura'] = cc.rotura_tubo(ac['N'])
         res[c['id'] + '.filete_tubo'] = cc.filetes_tubo(ac, h, cs)
+        res[c['id'] + '.corte_pared'] = cc.corte_pared(ac['N'])
         res[c['id'] + '.whitmore'] = cc.whitmore_seccion(ac)
         res[c['id'] + '.bloque'] = cc.bloque(ac['N'])
         fb = cc.interfaz('b', ac, h, cs); fc = cc.interfaz('c', ac, h, cs)

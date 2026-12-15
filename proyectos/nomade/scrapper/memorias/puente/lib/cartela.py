@@ -73,7 +73,6 @@ class Cartela:
         # ejes locales: 1 = eje de la barra, 2 = en el plano, 3 = normal
         F = np.array([-ac['N'], ac['Vip'], ac['Vop']]) * 1000
         rc = (self.sW + self.Lov / 2) / 1000
-        Mc = np.array([ac['T'], ac['Mop'] + ac['Vop'] * (self.Lov / 2) / 1000 * 0, ac['Mip']])
         # momento en el baricentro del grupo: M_c = M_extremo − (r_c − r_ext) × F
         Mc = np.array([ac['T'], ac['Mop'], ac['Mip']]) - np.cross(np.array([self.Lov / 2000, 0, 0]), F / 1000)
         q, i, L, c = V.grupo(P, W, F, Mc * 1e6)
@@ -93,6 +92,16 @@ class Cartela:
         Mco = 0.90 * self.Fy * bW * t ** 2 / 4 / 1e6
         u = abs(N) / Pc + abs(ac['Mip']) / Mci + abs(ac['Mop']) / Mco
         return dict(dcr=u, bW=bW, Aw=Aw, Pc=Pc, Mci=Mci, Mco=Mco, modo=modo, pandeo=B, N=N, Mip=ac['Mip'], Mop=ac['Mop'])
+
+    def corte_pared(self, N):
+        """Corte de las paredes del tubo a lo largo de los 4 filetes de la ranura (AISC 360-22 J4.2): 4 planos Lov × t de diseño."""
+        tb = self.tubo
+        A = 4 * self.Lov * tb['t']
+        fl = 1.00 * 0.6 * tb['Fy'] * A / 1000; ro = 0.75 * 0.6 * tb['Fu'] * A / 1000
+        T = abs(N)
+        cap = min(fl, ro)
+        return dict(dcr=T / cap, dem=T, cap=cap, A=A, fl=fl, ro=ro, t=tb['t'], Lov=self.Lov, Fy=tb['Fy'], Fu=tb['Fu'],
+                    rige='fluencia (J4-3)' if fl <= ro else 'rotura (J4-4)')
 
     def bloque(self, N):
         tb = self.tubo
@@ -121,7 +130,6 @@ class Cartela:
             ext = self.u * self.sW
             vip = ac['Vip'] * np.r_[self.nn, 0.0]
             Fe = vip + np.array([0, 0, ac['Vop']])
-            Me = np.array([*(ac['Mop'] * self.nn * 0 + ac['Mop'] * np.array([self.nn[0], self.nn[1]])), ac['Mip']])
             Me = np.array([ac['T'] * self.u[0] + ac['Mop'] * self.nn[0], ac['T'] * self.u[1] + ac['Mop'] * self.nn[1], ac['Mip']])
             cen = np.array([(x0 + x1) / 2, y, 0.0])
             r = (np.r_[ext, 0.0] - cen) / 1000
