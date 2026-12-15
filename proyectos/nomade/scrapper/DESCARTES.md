@@ -134,3 +134,7 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Asiento y chapa vertical ½″ en los 20 deslizantes (D-75) | Sobrados con la grapa: pasan a ¼″ y ⅜″ (D-99, costo) |
 | Chapa vertical ¼″ en los deslizantes | Fatiga del pie de los filetes G8 = 1,25 |
 | Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
+| Tope-grapa con 2 M12 y caras granalladas (μ 0,5, ISO t.12; 24 agujeros, rozamiento 0,72) | Verificaba, pero suma el granallado: se mantienen 3 M12 sin tratamiento (Fede, 15 dic) |
+| Tope-grapa con 2 M12 sin tratamiento | Rozamiento 1,19 |
+| Tope-grapa con M16 | Borde mínimo 22 (AISC J3.4M) lleva la chapa a 44 de alto, sobre la pestaña de la rueda (42,75) |
+| Chapas del tope-grapa cortadas del tubo 120×120×6,35 (Fy 205) | Flexión de la chapa 0,99 y fatiga del filete 1,23 |
