@@ -30,12 +30,13 @@ E_MIN = 18.0           # AISC Tabla J3.4M, M12
 W = 6.0                # cateto del filete
 L_SEG, N_SEG = 95.0, 2  # filete exterior: 2 tramos de 95 por chapa (libre ±55 frente a los bulones)
 L_MB = 10900.0         # media barra (dato del proyecto, 14 dic; el STEP 10.03 del 7 dic está desactualizado)
-POS = (150.0, L_MB / 2, L_MB - 150.0)   # 3 por media barra (D-TR26), en el par de topes ⅝″ más cercano (D-TR28)
+POS = (L_MB / 2 - 5000.0, L_MB / 2, L_MB / 2 + 5000.0)   # 3 por media barra (D-TR26) en el patrón de 1000 desde la mitad (D-TR46)
 S = POS[1] - POS[0]    # paso nominal entre sujeciones
-S_FL = S + 500.0       # paso máximo si cada sujeción cae en el par de topes más alejado (grilla de 500)
+S_FL = S               # las sujeciones caen en posiciones exactas del patrón (D-TR46)
 N_MB = 3               # tope-grapas por media barra (D-TR26)
 N_CA = 4 * N_MB        # por carro: 2 rieles × 2 medias barras
-S_LAT = 500.0          # paso de los pares de topes laterales ⅝″
+S_LAT = 1000.0         # paso de los apoyos laterales: pares de topes ⅝″ y tope-grapas (D-TR46)
+L_V = POS[0] - 150.0   # voladizo de la barra desde el borde de la tope-grapa extrema hasta la punta
 H_PEST = 14.4          # altura de la pestaña de la rueda DRS 200: R 114,4 − R 100, STEP del Fabricante (Demag)
 FY_P, FU_P = 235.0, 360.0           # F-24, IRAM-IAS U 500-42 t.1 (D-94)
 FY_B, FU_B = 310.0, 570.0           # SAE 1045 HR, Shigley t.A-20 (S-040)
@@ -142,9 +143,9 @@ for f in filas():
         d = dem(H, f['Fx'], yc)
         frv = d['V'] / (N_BU * AB)
         fnt_ = min(1.3 * FNT - FNT / (PHI * FNV) * frv, FNT)
-        M_c = H * S_LAT / 4; M_a = 4 * H * S_LAT / 27
-        sig = max(M_c / S_g, M_a / S_n)
-        r = {**f, **d, 'fnt': fnt_, 'M_c': M_c, 'M_a': M_a, 'sig': sig, 'M_p': max(d['M_A'], d['M_B']),
+        M_c = H * S_LAT / 4; M_a = 4 * H * S_LAT / 27; M_v = H * L_V
+        sig = max(M_c / S_g, M_a / S_n, M_v / S_g)
+        r = {**f, **d, 'fnt': fnt_, 'M_c': M_c, 'M_a': M_a, 'M_v': M_v, 'sig': sig, 'M_p': max(d['M_A'], d['M_B']),
              'Vs': d['V'] / f['nu'], 'N0': d['T'] / (N_BU * f['nu'])}
         r.update(u_v=d['V'] / (N_BU * PHI * FNV * AB), u_t=d['T'] / N_BU / (PHI * fnt_ * AB),
                  u_roz=r['Vs'] / TA[f['caso']], u_na=r['N0'] / NA[f['caso']],
@@ -281,7 +282,7 @@ Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + st
 \item Superficies de contacto chapa--barra: sin pintura, aceite ni cascarilla suelta, cepilladas (ISO 5049-1 §6.3.1 y tabla 12, condición de $\mu=0{,}3$).
 \item Las chapas se presentan apoyadas contra la barra, con los bulones apretados, antes de soldarlas al ala: el apriete no debe cerrar ninguna luz.
 \item Largo del bulón: $l_g$ (""" + fm(LG, 2) + r""", con 2 arandelas de 2,5) + tuerca (12) + 2 hilos libres (2 × 1,75) = """ + fm(L_bul, 1) + r"""\,mm; se adopta 110\,mm.
-\item Cada tope-grapa reemplaza el par de topes ⅝″ más cercano a 150\,mm, a la mitad y a 150\,mm del extremo de la media barra de 10\,900\,mm (D-TR28); ocupa de $-150$ a $+150$\,mm del eje del par reemplazado y los pares vecinos empiezan a 400\,mm.
+\item Las tope-grapas van a 450\,mm, a la mitad (5450\,mm) y a 10\,450\,mm de la punta de la media barra de 10\,900\,mm del lado de la junta central, en el patrón de 1000\,mm que sale de la mitad (D-TR46); ocupa de $-150$ a $+150$\,mm del eje del par reemplazado y los pares vecinos empiezan a 400\,mm.
 \item Agujeros de la barra: a no menos de 18\,mm de su extremo (AISC Tabla J3.4M).
 \end{itemize}
 
@@ -310,7 +311,7 @@ Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-2
 C-1 & El bulón ISO clase 10.9 se toma como parte roscada de AISC Tabla J3.2: $F_{nt}=0{,}75F_u$ y $F_{nv}=0{,}450F_u$ (rosca en el plano de corte).\\
 C-2 & Una sujeción toma sola el empuje lateral de una rueda y toda la fuerza longitudinal de su riel en la misma combinación; en las verificaciones AISC todo el corte en un plano (el rozamiento ISO usa los 2 planos de la unión); todo el filete en una chapa.\\
 C-3 & La altura de contacto barra--chapa $y_c$ recorre de 0 a 36\,mm y se toma la peor. La chapa empujada (A) gira en su base y la retienen los bulones; la otra (B) recibe la tracción de los bulones y su filete toma el par $T\,y_b$.\\
-C-4 & La flexión lateral de la barra entre apoyos laterales (paso $s_l$) se acota con dos casos de viga de un tramo: apoyos simples (centro, sección llena) y empotrada (apoyo, sección neta).\\
+C-4 & La flexión lateral de la barra entre apoyos laterales (paso $s_l$) se acota con dos casos de viga de un tramo: apoyos simples (centro, sección llena) y empotrada (apoyo, sección neta). En las puntas de la media barra se suma el voladizo desde el borde de la tope-grapa extrema.\\
 C-5 & Levantamiento de diseño: 2 veces el peso de la barra en un paso (Decisión interna D-42), con el $\nu$ del caso I, en todas las combinaciones. La pestaña empuja la barra hacia arriba 0,46\,kN (memoria rueda--riel del carro Rev. 5), menos que ese valor.\\
 C-6 & Fatiga del filete chapa--ala, que transmite carga y es de un solo lado: caso K4 de la tabla 18 (452, el más cercano), clase C, $\kappa=0$, con la resultante por unidad de largo sobre la garganta.\\
 C-7 & $\mu=0{,}3$ de la tabla 12 (superficies simplemente preparadas, Fe 360 a Fe 510) se aplica a la cara laminada de la barra SAE 1045 y a la chapa F-24.\\\bottomrule
@@ -328,7 +329,8 @@ $d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M
 $y_b$ & Altura del eje de los bulones sobre el ala & """ + fm(Y_B, 0) + r"""\,mm & Decisión interna D-TR24\\
 $e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
 $w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 95) & 6 / """ + fm(Lw, 0) + r"""\,mm & Decisión interna D-TR24\\
-$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & D-TR26; memoria de topes Rev.~1\\
+$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & D-TR26, D-TR46\\
+$l_v$ & Voladizo de la barra en cada punta, desde el borde de la tope-grapa extrema & """ + fm(L_V, 0) + r"""\,mm & Decisión interna D-TR46\\
 $F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
 $F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
 $F_u^{bu}$, $R_{p0,2}$ & Rotura (mínimo) y límite elástico del bulón 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
@@ -375,7 +377,7 @@ paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big
 paso('Levantamiento de diseño', al(r"F_v=\nu_I\,F_{D42}", r"F_v=1{,}5\cdot " + fm(F_D42 / 1e3, 2) + r"\,\mathrm{kN}", r"F_v=\boxed{" + kN(FV) + "}"),
      'Decisión interna D-42; C-5', 'Dos veces el peso de la barra en un paso, con el $\\nu$ del caso I.'),
 paso('Arqueo de la barra bajo D-42 (informativo)', al(r"f=\frac{5\,q_b\,s^4}{384\,E\,I_b},\quad \sigma=\frac{q_b\,s^2}{8\,W_b}", r"f=\frac{5\cdot " + fm(Q_B, 4) + r"\cdot " + fm(S_FL, 0) + r"^4}{384\cdot 200\,000\cdot " + fm(A_B**4/12, 0) + r"}", r"f=\boxed{" + fm(FL_D42, 1) + r"\,\mathrm{mm}},\quad \sigma=\boxed{" + fm(SIG_D42, 1) + r"\,\mathrm{MPa}}"),
-     'Decisión interna D-TR26, D-TR28', 'Paso máximo $s=' + fm(S_FL, 0) + '\\,$mm (sujeción en el par de topes más alejado). Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el empuje real de la pestaña (0,46\\,kN, C-5) la barra no se levanta: en el centro del paso máximo ese empuje es menor que $5\\,q_b\\,s/8=' + fm(5 * Q_B * S_FL / 8 / 1e3, 2) + '\\,$kN, la fuerza que anula la flecha por peso propio; la barra queda encastrada entre los topes laterales de 15,9\\,mm.'),
+     'Decisión interna D-TR26, D-TR46', 'Paso $s=' + fm(S_FL, 0) + '\\,$mm entre sujeciones. Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el empuje real de la pestaña (0,46\\,kN, C-5) la barra no se levanta: en el centro del paso máximo ese empuje es menor que $5\\,q_b\\,s/8=' + fm(5 * Q_B * S_FL / 8 / 1e3, 2) + '\\,$kN, la fuerza que anula la flecha por peso propio; la barra queda encastrada entre los topes laterales de 15,9\\,mm.'),
 paso('Tirón vertical al volcar la barra', al(r"V_b=H\,\frac{a-y_c}{a/2}"), 'Equilibrio de la barra; C-3',
      '$H$ actúa a la altura $y_c$; la barra gira sobre su arista apoyada y los bulones la sostienen.',
      picto(r"\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);")),
@@ -461,9 +463,9 @@ paso('Tensión de flexión del ala al pie del filete, caso I sin $\\nu$', al(r"\
 paso('Tensión admisible', al(r"\sigma_D(K3,\ \text{clase C},\ \kappa=0)=\boxed{" + fm(SIG_D3, 1) + r"\,\mathrm{MPa}}", r"DCR=" + fm(g('u_fa')['u_fa'], 2)),
      'ISO 5049-1 tabla 18, detalle 331 (pieza continua con filete perpendicular a la tensión), grupo K3; tabla 21; Decisión interna D-TR29'),
 chequeo('Flexión lateral de la barra', lcn(g('u_bb')), r"$\sigma=" + fm(g('u_bb')['sig'], 0) + r"\,\mathrm{MPa}$", r"$\phi F_y=" + fm(0.9 * FY_B, 0) + r"\,\mathrm{MPa}$", g('u_bb')['u_bb']),
-paso('Momentos acotados', al(r"M_c=\frac{H\,s_l}{4}=" + fm(g('u_bb')['M_c'] / 1e6, 2) + r"\,\mathrm{kN\,m}", r"M_a=\frac{4\,H\,s_l}{27}=" + fm(g('u_bb')['M_a'] / 1e6, 2) + r"\,\mathrm{kN\,m}"),
-     'C-4', '$M_c$: rueda en el centro del tramo, apoyos simples. $M_a$: rueda a $s_l/3$, extremos empotrados (mayor momento de apoyo, en el agujero).'),
-paso('Tensión máxima', al(r"\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-d_h)\,a^2/6}\Big)=\boxed{" + fm(g('u_bb')['sig'], 0) + r"\,\mathrm{MPa}}",
+paso('Momentos acotados', al(r"M_c=\frac{H\,s_l}{4}=" + fm(g('u_bb')['M_c'] / 1e6, 2) + r"\,\mathrm{kN\,m}", r"M_a=\frac{4\,H\,s_l}{27}=" + fm(g('u_bb')['M_a'] / 1e6, 2) + r"\,\mathrm{kN\,m}", r"M_v=H\,l_v=" + fm(g('u_bb')['M_v'] / 1e6, 2) + r"\,\mathrm{kN\,m}"),
+     'C-4', '$M_c$: rueda en el centro del tramo, apoyos simples. $M_a$: rueda a $s_l/3$, extremos empotrados (mayor momento de apoyo, en el agujero). $M_v$: rueda en la punta de la media barra, voladizo $l_v$ desde el borde de la tope-grapa extrema (sección llena).'),
+paso('Tensión máxima', al(r"\sigma=\max\Big(\frac{M_c}{a^3/6};\ \frac{M_a}{(a-d_h)\,a^2/6};\ \frac{M_v}{a^3/6}\Big)=\boxed{" + fm(g('u_bb')['sig'], 0) + r"\,\mathrm{MPa}}",
      r"DCR=\frac{\sigma}{0{,}90\,F_y^b}=" + fm(g('u_bb')['u_bb'], 2)), 'AISC 360-22 F11 (límite elástico, lado seguro); Shigley Tabla A-20'),
 "\n" + SEC_FAT + PLANO + r"""
 \section{Alternativas evaluadas}\label{sec:alt}

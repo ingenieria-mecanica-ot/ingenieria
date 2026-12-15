@@ -147,3 +147,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 
 - **Garra del puente: montura de dos mordazas en J con bulón M20 transversal al riel (15 dic).** Descartada por la revisión independiente: el bulón atraviesa la mordaza por el canto (agujero de 22 en chapa de 25,4: 1,7 mm de pared), no es fabricable; además faltaba el equilibrio del momento de cada mordaza. Se rehace con el agujero perpendicular a la chapa (bulón paralelo al riel).
+| D-TR44 (15 dic) | Topes ⅝″ en pares cada 500 mm desde 150 mm de la junta central, tope-grapas en 150, 5150 y 10 650 | Reemplazada por D-TR46 (15 dic): cotas distintas en cada punta rompían el patrón; Fede pidió un solo patrón desde la mitad y paso de 1000 mm. El paso de 500 no salía de ningún cálculo. |
