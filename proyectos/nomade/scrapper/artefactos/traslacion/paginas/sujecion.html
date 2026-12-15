@@ -62,7 +62,7 @@ tr:last-child td{border-bottom:none}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
 .p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
 svg.dcl{width:100%;max-width:300px;height:auto;align-self:center;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
 .card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -276,20 +276,6 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Topes ⅝″ × 200 que se quitan</td><td class="n">−2</td><td class="n">−24</td><td class="n">⅝″ × ⅝″ × 200</td><td>F-24</td></tr>
 </table></div>
 <p class="small">3 estaciones por media barra de 10 900 mm, en el par de topes ⅝″ más cercano a 150, 5 450 y 10 750 mm de la junta central (paso 5,3 m, máximo 5,8 m; D-TR26, D-TR28); 4 medias barras por carro: 12 estaciones y 36 bulones. Filete exterior chapa–ala z6 en dos tramos de 95 mm por chapa con 110 mm libres frente a los bulones. Calidad K3, inspección visual.</p>
-<p class="small"><b>Plano de detalle A3</b> (memoria <span class="mono">sujecion-barra-carro/rev-0/plano.py</span>): corte A–A 1:1, conjunto 1:2, chapa y agujereado de la barra 1:2, ubicación en la media barra y lista de piezas. <b>Agujereado de la barra:</b> taladro magnético o radial, broca HSS-Co Ø14, con la chapa (láser) como plantilla fijada contra la barra; o la barra agujereada por el Proveedor. Bajo la carga D-42 (2 × peso, hacia arriba) la barra se arquea 11,1 mm entre estaciones (24,8 MPa, elástico; informativo).</p>
-
-<h2>Planos</h2>
-<p class="small">Plano de detalle A3 (fuente <span class="mono">memorias/sujecion-barra-carro/rev-0/plano.py</span>). <a href="../planos/plano-sujecion-barra-carro.pdf" target="_blank">Descargar el PDF</a>.</p>
-<details open><summary><b>Plano general</b></summary>
-<figure style="margin:10px 0"><figcaption class="small"><b>Plano general A3: corte, conjunto, piezas, ubicación, lista de piezas y notas</b></figcaption><img src="../planos/sujecion-general.png" alt="Plano general A3: corte, conjunto, piezas, ubicación, lista de piezas y notas" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Corte A–A por un bulón (1:1)</b></figcaption><img src="../planos/sujecion-corte.png" alt="Corte A–A por un bulón (1:1)" style="width:100%;max-width:498px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Conjunto, vista lateral exterior (1:2): 3 M12 a 40, filete z6 2 × 95</b></figcaption><img src="../planos/sujecion-conjunto.png" alt="Conjunto, vista lateral exterior (1:2): 3 M12 a 40, filete z6 2 × 95" style="width:100%;max-width:756px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Ubicación en cada media barra: 150, 5 450 y 10 750 mm desde la junta central</b></figcaption><img src="../planos/sujecion-ubicacion.png" alt="Ubicación en cada media barra: 150, 5 450 y 10 750 mm desde la junta central" style="width:100%;max-width:765px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-</details>
-<details open><summary><b>Piezas: plano de cada una</b></summary>
-<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 1: chapa ½″ × 36 × 300 F-24, 3 agujeros Ø14 (láser); 24 por carro</b></figcaption><img src="../planos/sujecion-chapa.png" alt="Pieza 1: chapa ½″ × 36 × 300 F-24, 3 agujeros Ø14 (láser); 24 por carro" style="width:100%;max-width:655px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 5: agujereado de la barra □2¼″ SAE 1045, 3 × Ø14 por estación; 36 por carro</b></figcaption><img src="../planos/sujecion-barra.png" alt="Pieza 5: agujereado de la barra □2¼″ SAE 1045, 3 × Ø14 por estación; 36 por carro" style="width:100%;max-width:765px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-</details>
 
 <h2>Topes laterales ⅝″ de la barra</h2>
 <div class="decision">
@@ -308,11 +294,28 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td><b>Fatiga del ala en el pie del bisel (ISO t.21, K4)</b></td><td>IZQUIERDA, LC 8</td><td class="n"><b>0,54</b></td></tr>
 </table></div>
 <p class="small">Empuje H = 13,25 kN (×ν, LC 122), repartido a lo largo de un solo tope y aplicado en su borde superior (D-TR36). La luz de 6 mm hace que el empuje lo tomen primero las tope-grapas, que van sin luz. Memoria: <span class="mono">memorias/topes-barra-rodadura/rev-2</span> (Rev. 2; supuesto abierto S-043: calidad con solo inspección visual). Fuera de alcance: fatiga del ala del HEB en la punta del tope (caso 344), en la memoria de fatiga del puente.</p>
-<p class="small">Plano de detalle A3 (fuente <span class="mono">memorias/topes-barra-rodadura/rev-2/plano.py</span>). <a href="../planos/plano-topes-barra.pdf" target="_blank">Descargar el PDF</a>.</p>
-<figure style="margin:10px 0"><figcaption class="small"><b>Plano general A3: corte, planta, pieza, lista de piezas y notas</b></figcaption><img src="../planos/topes-58-general.png" alt="Plano general A3: corte, planta, pieza, lista de piezas y notas" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Corte B–B (2:1): bisel HV s10 en la arista exterior, talón 5,9, luz 6 a la barra, 9,55 al borde del ala</b></figcaption><img src="../planos/topes-58-corte.png" alt="Corte B–B (2:1): bisel HV s10 en la arista exterior, talón 5,9, luz 6 a la barra, 9,55 al borde del ala" style="width:100%;max-width:566px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Vista C, planta de un par de topes (1:2): HV × 200 del lado exterior y filete z6 en las puntas; cara interior libre</b></figcaption><img src="../planos/topes-58-planta.png" alt="Vista C, planta de un par de topes (1:2): HV × 200 del lado exterior y filete z6 en las puntas; cara interior libre" style="width:100%;max-width:611px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
-<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 1: tope □⅝″ × 200 F-24 con bisel 45° de 10 y talón 5,9 (1:1; sección 2:1)</b></figcaption><img src="../planos/topes-58-pieza.png" alt="Pieza 1: tope □⅝″ × 200 F-24 con bisel 45° de 10 y talón 5,9 (1:1; sección 2:1)" style="width:100%;max-width:866px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+
+<h2>Planos</h2>
+<h3>Tope-grapa</h3>
+<p class="small">Plano de detalle A3 (fuente <span class="mono">memorias/sujecion-barra-carro/rev-0/plano.py</span>). <a href="../planos/plano-sujecion-barra-carro.pdf?v=765b1349" target="_blank">Descargar el PDF</a>.</p>
+<details open><summary><b>Plano general</b></summary>
+<figure style="margin:10px 0"><figcaption class="small"><b>Plano general A3: corte, conjunto, piezas, ubicación, lista de piezas y notas</b></figcaption><img src="../planos/sujecion-general.png?v=c7825cff" alt="Plano general A3: corte, conjunto, piezas, ubicación, lista de piezas y notas" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Corte A–A por un bulón (1:1)</b></figcaption><img src="../planos/sujecion-corte.png?v=d3d9e978" alt="Corte A–A por un bulón (1:1)" style="width:100%;max-width:498px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Conjunto, vista lateral exterior (1:2): 3 M12 a 40, filete z6 2 × 95</b></figcaption><img src="../planos/sujecion-conjunto.png?v=cf32122c" alt="Conjunto, vista lateral exterior (1:2): 3 M12 a 40, filete z6 2 × 95" style="width:100%;max-width:756px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Ubicación en cada media barra: 150, 5 450 y 10 750 mm desde la junta central</b></figcaption><img src="../planos/sujecion-ubicacion.png?v=261de86d" alt="Ubicación en cada media barra: 150, 5 450 y 10 750 mm desde la junta central" style="width:100%;max-width:765px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+</details>
+<details open><summary><b>Piezas: plano de cada una</b></summary>
+<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 1: chapa ½″ × 36 × 300 F-24, 3 agujeros Ø14 (láser); 24 por carro</b></figcaption><img src="../planos/sujecion-chapa.png?v=7ef4eea8" alt="Pieza 1: chapa ½″ × 36 × 300 F-24, 3 agujeros Ø14 (láser); 24 por carro" style="width:100%;max-width:655px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 5: agujereado de la barra □2¼″ SAE 1045, 3 × Ø14 por estación; 36 por carro</b></figcaption><img src="../planos/sujecion-barra.png?v=d840f2ea" alt="Pieza 5: agujereado de la barra □2¼″ SAE 1045, 3 × Ø14 por estación; 36 por carro" style="width:100%;max-width:765px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+</details>
+<h3>Topes laterales ⅝″</h3>
+<details open><summary><b>Plano general y vistas</b></summary>
+<p class="small">Plano de detalle A3 (fuente <span class="mono">memorias/topes-barra-rodadura/rev-2/plano.py</span>). <a href="../planos/plano-topes-barra.pdf?v=4d48cd95" target="_blank">Descargar el PDF</a>.</p>
+<figure style="margin:10px 0"><figcaption class="small"><b>Plano general A3: corte, planta, pieza, lista de piezas y notas</b></figcaption><img src="../planos/topes-58-general.png?v=29dedb92" alt="Plano general A3: corte, planta, pieza, lista de piezas y notas" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Corte B–B (2:1): bisel HV s10 en la arista exterior, talón 5,9, luz 6 a la barra, 9,55 al borde del ala</b></figcaption><img src="../planos/topes-58-corte.png?v=deb833fc" alt="Corte B–B (2:1): bisel HV s10 en la arista exterior, talón 5,9, luz 6 a la barra, 9,55 al borde del ala" style="width:100%;max-width:566px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Vista C, planta de un par de topes (1:2): HV × 200 del lado exterior y filete z6 en las puntas; cara interior libre</b></figcaption><img src="../planos/topes-58-planta.png?v=daa7880c" alt="Vista C, planta de un par de topes (1:2): HV × 200 del lado exterior y filete z6 en las puntas; cara interior libre" style="width:100%;max-width:611px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<figure style="margin:10px 0"><figcaption class="small"><b>Pieza 1: tope □⅝″ × 200 F-24 con bisel 45° de 10 y talón 5,9 (1:1; sección 2:1)</b></figcaption><img src="../planos/topes-58-pieza.png?v=0c27a29a" alt="Pieza 1: tope □⅝″ × 200 F-24 con bisel 45° de 10 y talón 5,9 (1:1; sección 2:1)" style="width:100%;max-width:866px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+</details>
 
 <h2>Pendientes</h2>
 <ul class="small">

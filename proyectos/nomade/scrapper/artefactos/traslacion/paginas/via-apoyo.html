@@ -47,7 +47,7 @@ th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--mu
 tr:last-child td{border-bottom:none}
 .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
 .p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
 .card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -569,10 +569,9 @@ new ResizeObserver(size).observe(host);size();build();view('iso');
  for(const l of labels){const p=l.p.clone().project(cam);const vis=p.z<1&&Math.abs(p.x)<1.05&&Math.abs(p.y)<1.05;l.el.style.display=vis?'':'none';l.el.style.left=((p.x+1)/2*w)+'px';l.el.style.top=((1-p.y)/2*h)+'px'}})();
 }
 </script>
-<script>{const r=document.documentElement,b=document.getElementById('tema'),
- osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+<script>{const r=document.documentElement,b=document.getElementById('tema');if(window.parent!==window)b.style.display='none';const osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
  txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
- b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();let w=window;try{while(w.parent!==w){w=w.parent;w.document.documentElement.dataset.theme=r.dataset.theme}}catch(e){}});new MutationObserver(txt).observe(r,{attributes:true,attributeFilter:['data-theme']});txt();}</script>
 <script>{let t=0;const tp=()=>{clearTimeout(t);t=setTimeout(()=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{});},60);};
  ['input','change','click'].forEach(e=>document.addEventListener(e,tp));}</script>
 </body></html>
