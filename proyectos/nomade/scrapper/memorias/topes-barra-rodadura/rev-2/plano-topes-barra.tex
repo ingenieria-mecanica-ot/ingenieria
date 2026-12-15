@@ -63,8 +63,8 @@
 \sgcota{28.575,15.875}{34.575,15.875}{1.4}{6}
 \sgcota{34.575,15.875}{50.45,15.875}{1.4}{15,88}
 \sgcota{50.45,15.875}{50.45,0}{1.2}{15,88}
-\sgcota{50.45,10}{50.45,0}{0.5}{10}
-\sgcota{34.575,0}{40.45,0}{-1.6}{5,88}
+\sgcota{50.45,10}{50.45,0}{1.7}{10}
+\sgcota{34.575,0}{40.45,0}{-1.6}{5,9}
 \sgcota{50.45,0}{60,0}{-1.6}{9,55}
 \draw[ext] (40.45,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
 % símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
@@ -113,7 +113,7 @@
 \node[font=\footnotesize, anchor=north west] at (0,-3) {vista desde la cara exterior: arista del bisel a 45° en toda la longitud};
 \begin{scope}[shift={(218,0)},x=2mm,y=2mm]
 \draw[chapa corte] (0,0) -- (5.875,0) -- (15.875,10) -- (15.875,15.875) -- (0,15.875) -- cycle;
-\sgcota{0,0}{5.875,0}{-0.8}{5,88}
+\sgcota{0,0}{5.875,0}{-0.8}{5,9}
 \sgcota{0,15.875}{15.875,15.875}{0.8}{15,88}
 \node[font=\footnotesize] at (7.938,-6) {sección (2:1)};
 \end{scope}
@@ -121,14 +121,14 @@
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, bisel 45° de 10, talón 5,88 & 2 & F-24 (U 500-503)\\
-2 & Soldadura HV s10 × 200, arista exterior & 2 & E70\\
-3 & Filete z6 en las dos puntas de cada tope & 4 & E70\\\bottomrule
+1 & Tope □⅝″ × 200, bisel 45° de 10, talón 5,9 & 2 & F-24 (U 500-503)\\
+2 & Soldadura HV s10 × 200, arista exterior & 2 & Alambre clase 70\\
+3 & Filete z6 en las dos puntas de cada tope & 4 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de 5,88 contra el ala.\\
+1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de 5,9 contra el ala.\\
 2. Cara interior del tope sin soldadura: luz 6 entre barra y tope, libre en toda la longitud.\\
-3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);

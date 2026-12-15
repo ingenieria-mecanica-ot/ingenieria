@@ -155,7 +155,7 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <tr><td>Carro: rueda–riel</td><td>Rueda sobre la barra □2¼″</td><td>Demag GGG70: carga 0,57, desgaste 0,75. FORVIS 262 BHN: 0,44 y 0,59 (T6, 7207 h); empuje con el giro del carro incluido</td><td class="mono">rueda-riel-carro/rev-5</td><td>Verifica (S2–S5: materiales y canto)</td></tr>
 <tr><td>Tope de fin de vía</td><td>Tope del puente al patín del A75</td><td>Concepto A (D-TR13, D-TR33): barra y placa base 1½″, M20×120 10.9; gobierna la placa base, 0,88; barrido de rosca 0,65</td><td class="mono">topes-fin-via-puente/rev-3</td><td>Verifica (S-T04 a S-T09: Proveedor)</td></tr>
 <tr><td>Sujeción del riel del carro</td><td>Tope-grapa, 3 por media barra, 3 M12 sin tratamiento de superficie por tope-grapa, 36 bulones (D-TR24, D-TR26 a D-TR29, D-TR32); el taller agujerea la barra</td><td>Chapas ½″ × 36 × 300 y 3 M12 10.9 pretensados, 3 por media barra de 10 900; gobierna la fatiga del ala del HEB, 0,84; rozamiento ISO 0,80 con los giros del carro; fatiga del filete 0,77</td><td class="mono">sujecion-barra-carro/rev-0</td><td>Verifica (S-SB03, S-SB04, S-040 abiertos)</td></tr>
-<tr><td>Topes ⅝″ de la barra del carro</td><td>Guía lateral, pares cada 500 mm (D-TR35, D-TR37)</td><td>Cuadrado ⅝″ × 200 con bisel HV de 10 mm por afuera y filete 6 en las puntas; cara interior libre, luz 6 mm. Gobierna la fatiga del ala en el pie del bisel, 0,54 (K4); bisel 0,66 (caso 451)</td><td class="mono">topes-barra-rodadura/rev-2</td><td>Verifica (S-043: calidad con inspección visual)</td></tr>
+<tr><td>Topes ⅝″ de la barra del carro</td><td>Guía lateral, pares cada 500 mm (D-TR35 a D-TR38)</td><td>Cuadrado ⅝″ × 200 con bisel HV de 10 mm por afuera y filete 6 en las puntas; cara interior libre, luz 6 mm. Soldadura MIG/MAG en posición plana u horizontal. Gobierna la fatiga del bisel, 0,66 (caso 451, K4); ala en el pie 0,54</td><td class="mono">topes-barra-rodadura/rev-2</td><td>Verifica (S-043: calidad con inspección visual)</td></tr>
 <tr><td>Garras antivuelco</td><td>Carro y puente</td><td>Carro: gancho de PL 1″ con patín de 500 mm; con V19_Roz 44,8 kN (LC 90, punta apoyada), gobierna el ala del HEB, 0,87; el labio pasa libre del tope-grapa. Falta la fijación a la testera. Puente: sin diseñar</td><td class="mono">—</td><td>Abierto</td></tr>
 </tbody></table>
 <p class="sub">Todo el estudio está en la pestaña «Vías de rodadura»: puente, carro, presiones y, en sus subpestañas, la sujeción del riel del carro, las garras antivuelco, el tope de fin de vía y la vía del puente (Rev. 6). Las memorias están en el repo, en <span class="mono">proyectos/nomade/scrapper/memorias/</span>.</p>
@@ -163,7 +163,7 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <iframe id="vista" title="Página de la pestaña"></iframe>
 </div>
 <script>
-const SRC={"vias":"paginas/vias.html?v=aec804c0"};
+const SRC={"vias":"paginas/vias.html?v=dffc97a6"};
 const fr=document.getElementById('vista'), res=document.getElementById('resumen');
 function tema(){try{const d=fr.contentDocument; if(!d) return; const t=document.documentElement.getAttribute('data-theme'); if(t) d.documentElement.setAttribute('data-theme',t); else d.documentElement.removeAttribute('data-theme');}catch(e){}}
 function alto(){try{const y=scrollY; fr.style.height='300px'; const h=fr.contentDocument.documentElement.scrollHeight; fr.style.height=(Math.max(h,300)+20)+'px'; scrollTo(0,y);}catch(e){}}

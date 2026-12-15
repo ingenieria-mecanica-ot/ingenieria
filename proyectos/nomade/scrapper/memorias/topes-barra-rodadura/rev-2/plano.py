@@ -39,7 +39,7 @@ __UNI__
 \sgcota{__XB__,__B__}{__XI__,__B__}{1.4}{__LUZt__}
 \sgcota{__XI__,__B__}{__XO__,__B__}{1.4}{__Bt__}
 \sgcota{__XO__,__B__}{__XO__,0}{1.2}{__Bt__}
-\sgcota{__XO__,__HB__}{__XO__,0}{0.5}{__HBt__}
+\sgcota{__XO__,__HB__}{__XO__,0}{1.7}{__HBt__}
 \sgcota{__XI__,0}{__XR__,0}{-1.6}{__RAt__}
 \sgcota{__XO__,0}{60,0}{-1.6}{__Rt__}
 \draw[ext] (__XR__,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
@@ -98,13 +98,13 @@ __UNI__
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
 1 & Tope □⅝″ × 200, bisel 45° de 10, talón __RAt__ & 2 & F-24 (U 500-503)\\
-2 & Soldadura HV s__HBt__ × 200, arista exterior & 2 & E70\\
-3 & Filete z6 en las dos puntas de cada tope & 4 & E70\\\bottomrule
+2 & Soldadura HV s__HBt__ × 200, arista exterior & 2 & Alambre clase 70\\
+3 & Filete z6 en las dos puntas de cada tope & 4 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
 1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de __RAt__ contra el ala.\\
 2. Cara interior del tope sin soldadura: luz __LUZt__ entre barra y tope, libre en toda la longitud.\\
-3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Electrodo E70, inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);
@@ -117,7 +117,7 @@ UNI = open(HERE.parents[1] / "sujecion-barra-carro/rev-0/memoria-sujecion-barra-
 UNI = "\n".join(l for l in UNI.splitlines() if l.startswith("\\DeclareUnicodeCharacter"))
 rep = {"__UNI__": UNI, "__XB__": f(XB), "__XI__": f(XI), "__XO__": f(XO), "__XR__": f(XR), "__HB__": f(HB), "__B__": f(B),
        "__XW__": f(XO + 2), "__XWm__": f((XR + XO + 2) / 2 + 1), "__XRm__": f(XI + RAIZ / 2), "__XOw__": f(XO + 2),
-       "__RA__": f(RAIZ), "__RAt__": c(RAIZ), "__Bh__": f(B / 2), "__LUZt__": c(LUZ), "__Bt__": c(B), "__HBt__": c(HB), "__Rt__": c(60 - XO),
+       "__RA__": f(RAIZ), "__RAt__": c(round(RAIZ, 1)), "__Bh__": f(B / 2), "__LUZt__": c(LUZ), "__Bt__": c(B), "__HBt__": c(HB), "__Rt__": c(60 - XO),
        "__LOGO__": str(ROOT / "plantillas/marca/laurus-logo-color.png")}
 tex = TEX
 for k, v in rep.items(): tex = tex.replace(k, v)
