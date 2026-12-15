@@ -137,9 +137,25 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </tbody></table></div>
 
 <h2>Garra del puente: variante A adoptada (D-TR43, 15 dic)</h2>
-<p><b>Se adopta la A, la chapa en C con un bulón.</b> La B queda como segunda opción. Memoria Rev. 0 de la A: gobierna la pierna, 0,57; oreja en el agujero alargado 0,07. <b>La fijación de la oreja a la testera está sin diseñar:</b> la del esquema es solo de referencia (con el solape dibujado los filetes no verifican y el bulón quedaría cautivo); falta el plano del frente de la testera.</p>
+<p><b>Se adopta la A, la chapa en C con un bulón.</b> La B queda como segunda opción. Memoria Rev. 0 de la A, ya con la fijación a la testera (D-TR45): gobierna la rosca de la placa, 0,86; pierna de la C 0,57.</p>
+<h3>Fijación a la testera (D-TR45, 15 dic)</h3>
+<p>La testera es un cajón cerrado (STEP del 15 dic): no se agujerea ni se rosca. Una placa de 1¼″ F-36 con rosca M20 va soldada al frente, centrada en el eje del riel. El bulón M20×60 entra desde el frente y aprieta un buje contra la placa. La C corre sobre el buje por una ranura de 28 × 58 en su puente: flota ±16 mm de costado.</p>
+<img src="../planos/garra-puente-fijacion.png" alt="Vista desde la punta del riel: frente de la testera con la placa roscada de 110 × 110, la C de 140 × 133 con su ranura y el riel A75. Corte por el eje del riel: placa de 31,75, buje de 26,5 y bulón M20×60; el conjunto sobresale 75 mm del frente de la testera" style="max-width:100%;background:#fff;border-radius:6px">
+<div class="tbl"><table><thead><tr><th>Verificación (AISC 360-22, tiro 9,22 kN)</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Labio de la C, flexión</td><td class="mono">0,40</td></tr>
+<tr><td>Pierna de la C, tracción y flexión</td><td class="mono">0,57</td></tr>
+<tr><td>Puente de la C en la ranura, flexión</td><td class="mono">0,18</td></tr>
+<tr><td>Puente de la C, aplastamiento y desgarro en la ranura (criterio I-G2 a aprobar)</td><td class="mono">0,09</td></tr>
+<tr><td>Bulón M20, corte</td><td class="mono">0,08</td></tr>
+<tr><td>Bulón M20, flexión en el fondo de la rosca (criterio I-G1 a aprobar)</td><td class="mono">0,46</td></tr>
+<tr><td><b>Rosca de la placa al barrido (el bulón rompe antes)</b></td><td class="mono"><b>0,86</b></td></tr>
+<tr><td>Filetes de 6 mm de la placa a la testera</td><td class="mono">0,15</td></tr>
+<tr><td>Tapa de la testera junto al filete</td><td class="mono">0,06</td></tr>
+</tbody></table></div>
+<p class="small">Piezas por garra: 1 C de PL 1″ F-24 (140 × 133), 1 placa de PL 1¼″ F-36 (110 × 110), 1 buje de caño Ø26,7 × 26,5, 1 bulón M20×60 10.9 con arandela. Abierto: medidas comerciales del buje, bulón y arandela (S-052); criterios I-G1 e I-G2; cateto mínimo del filete; paso sobre las grampas del riel (el STEP no las trae); revisión independiente. El STEP muestra el riel corrido 25 mm respecto del centro de la testera (S-053): hay que cotejarlo con el tope de fin de vía, que tomó las almas en ±156.</p>
+<h3>Comparación de variantes</h3>
 <p>Carga de diseño: 9,22 kN, única reacción negativa de los cuatro apoyos del puente en RISA V19_Roz (apoyo N1, posición DERECHA, LC 90, punta del redler apoyada con el peso completo; D-TR42). Un gancho fijo a la testera no sirve: la rueda deja ±12,5 mm de juego y la cabeza del A75 sobresale solo 15 mm del alma, así que la garra tiene que flotar de costado.</p>
-<p>Las dos variantes llevan el bulón paralelo al riel: el agujero queda perpendicular a la chapa. La garra flota de costado porque el bulón corre en un agujero alargado de la oreja. La oreja va apoyada de plano contra el frente de la testera, con un suplemento que deja lugar para la cabeza del bulón.</p>
+<p>Las dos variantes llevan el bulón paralelo al riel: el agujero queda perpendicular a la chapa. En la comparación la garra flotaba con un agujero alargado en una oreja; en la A adoptada la ranura pasó al puente de la C (ver arriba).</p>
 <img src="../planos/garra-puente-variantes.png" alt="Variante A: una chapa en C con un bulón. Variante B: dos chapas en J con dos bulones. Vista de frente y corte por el eje del riel" style="max-width:100%;background:#fff;border-radius:6px">
 <div class="tbl"><table><thead><tr><th>Por garra</th><th>A · una chapa en C</th><th>B · dos chapas en J</th></tr></thead><tbody>
 <tr><td>Chapas de 1″ a cortar</td><td>1 C (140 × 133)</td><td>2 J iguales (140 × 133)</td></tr>
@@ -155,7 +171,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Puente de la C o brazo de la J, flexión</td><td class="mono">0,17</td><td class="mono">0,16</td></tr>
 <tr><td>Bulón, corte</td><td class="mono">0,08</td><td class="mono">0,10</td></tr>
 <tr><td>Bulón, flexión (criterio a aprobar)</td><td class="mono">0,51</td><td class="mono">0,60</td></tr>
-<tr><td>Fijación de la oreja a la testera</td><td>Sin diseñar</td><td>Sin diseñar</td></tr>
+<tr><td>Fijación a la testera</td><td>Placa roscada soldada al frente (D-TR45)</td><td>Sin diseñar</td></tr>
 </tbody></table></div>
 <p class="small">Cálculo de comparación con AISC 360-22 y todo el tiro en un solo labio, incluido el empuje de 2,8 kN que abre el labio por la pendiente de la cara inferior de la cabeza. Abierto: geometría esquemática (S-052, medidas del A75 y del frente de la testera sin cotejar); fijación de la oreja a la testera; criterio de flexión del bulón sin aprobar; paso sobre las grampas del riel. Fuente: <span class="mono">memorias/garra-puente/alternativas/calc.py</span>.</p>
 
