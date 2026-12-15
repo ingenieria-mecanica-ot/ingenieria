@@ -1,5 +1,5 @@
-"""Memoria potencia y motores de traslación del puente, formato C (D-89, D-95, D-96, D-TR16) (cargas V19_V2, contrapeso 35 kN): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
-Fuerza de traslación: suma de las reacciones Z (dirección de traslación) de los apoyos en RISA V19_V2, divididas por ν, tal como salen (reacciones_xyz_v19.py).
+"""Memoria potencia y motores de traslación del puente, formato C (D-89, D-95, D-96, D-TR16) (cargas RISA V19_Roz): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
+Fuerza de traslación: suma de las reacciones Z (dirección de traslación) de los apoyos en RISA V19_Roz, divididas por ν, tal como salen (reacciones_xyz_v19.py).
 FEM 2.131/2.132 (1997) §2-5 tabla T.2-5.1.3, §2-2.3.4, §2-4.2.1 y §2-2.2.5 leídas el 9 y el 14 dic 2026; ISO 5049-1:1994 §3.1.6.2, §3.1.7, §3.2.5, §3.3.4 y §5.3 leídas el 14 dic 2026.
 Uso: python3 reacciones_xyz_v19.py (una vez) ; python3 calc.py"""
 import sys, json, math, shutil
@@ -10,8 +10,8 @@ sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, pc, paso, chequeo, al, portada, documento
 
 R = json.load(open(HERE / 'reacciones_xyz_v19.json'))
-NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.0
-CASO = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69), 'S': range(94, 97)}
+NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con el rozamiento cinta–puente invertido (V19_Roz)
+CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(56, 69), 'S': range(94, 97)}   # sin LC 54–55: BLC 25 «punta del redler apoyada» (decisión interna D-TR30)
 RIEL = {'x+': ('N1', 'N393'), 'x−': ('N2', 'N392')}
 
 # ---------------- datos
@@ -70,16 +70,14 @@ def env_I_roz():
 EI = env_I_roz()
 # desglose de la fuerza Z por carga básica de RISA (pares de combinaciones que solo difieren en el signo de una carga; RISA es lineal: se controla reconstruyendo LC 50)
 def Zs(p, lc): return sum(R[p][str(lc)][n][2] for n in RUEDAS)
-PD = 'RUEDA DER - CENTRO IZQUIERDO_35'
+PD = 'RUEDA DER - CENTRO IZQUIERDO'
 DES = dict(L7=(Zs(PD, 16) - Zs(PD, 17)) / 3, B35=(Zs(PD, 46) - Zs(PD, 50)) / 2.66, B33=(Zs(PD, 46) - Zs(PD, 47)) / 2.66,
-           EXC=(Zs(PD, 12) - Zs(PD, 16)) / 1.5, BASE=(Zs(PD, 16) + Zs(PD, 17)) / 3)
-REC50 = 1.33 * (DES['BASE'] + DES['L7'] + DES['B33'] - DES['B35'])
+           EXC=(Zs(PD, 12) - Zs(PD, 16)) / 1.5, BASE=(Zs(PD, 16) + Zs(PD, 17)) / 3,
+           B41=(Zs(PD, 50) - Zs(PD, 129)) / 2.66)   # LC 97–132 = LC 18–53 con el rozamiento BLC 41 invertido
+REC50 = 1.33 * (DES['BASE'] + DES['L7'] + DES['B33'] - DES['B35'] + DES['B41'])
 assert abs(REC50 - Zs(PD, 50)) < 0.05
 P50 = E['II']['Fy']; RAT35 = abs(DES['B35']) / P50; A_RISA = abs(DES['L7']) / sum(R[PD]['16'][n][1] for n in RUEDAS) * 1.5 * G
 E_FEM2 = env(range(42, 54))                             # control: caso II sin el II-1 (excavación anormal, no figura en T.2-5.1.3 para el accionamiento)
-# LC 97–132 (corrida DERECHA-CENTRO_Roz: casos II con el rozamiento cinta–puente invertido, ν 1,33): control de que no gobiernan
-ROZ = 'DERECHA-CENTRO_Roz_35'
-F_ROZ = max(abs(sum(R[ROZ][str(lc)][n][2] for n in RUEDAS)) / 1.33 for lc in range(97, 133) if str(lc) in R[ROZ])
 # masas rotantes (rotor del motor): fuerza equivalente en la llanta por cada 0,01 kg·m² de J por motor
 F_J01 = N_MOT * 0.01 * A_R08 * I_TOT**2 / (D_B / 2000)**2 / 1e3   # kN
 # inclinación de la vía (ISO §3.1.7, +20 %): por cada 1 ‰
@@ -96,7 +94,7 @@ P_EL = {eta: P_EJE[eta] / ETA_MOT for eta in (0.9, 0.7)}  # kW eléctricos
 U_ADH = max(A['I']['mu'], A['II']['mu']) / MU_ISO; U_ADH_FEM = max(A['I']['mu'], A['II']['mu']) / MU_FEM
 AG = A['I'] if A['I']['mu'] > A['II']['mu'] else A['II']
 assert 8 < F_DIS < 25 and ETA_MIN < 0.35 and 0.04 < RAT35 < 0.05 and 0.15 < A_RISA < 0.25
-print(EI, DES, RAT35, A_RISA, E_FEM2['F'], F_ROZ, F_J01, F_INC1, P_EJE, P_EL)
+print(EI, DES, RAT35, A_RISA, E_FEM2['F'], F_J01, F_INC1, P_EJE, P_EL)
 print('RES', F_DIS, U, ETA_MIN, A['I']['mu'], A['II']['mu'], U_ADH, P_REQ, P_EJE)
 print(E, A, 'Mn', M_N, 'ETA_MIN', ETA_MIN, U, 'P', P_REQ, 'Uadh', U_ADH, U_ADH_FEM, 'V_NOM', V_NOM)
 
@@ -115,6 +113,16 @@ print('sin excavación', ESIN)
 
 # =============================================================== texto (formato C)
 def lcn(p, lc): return f"{p.replace('_35', '').replace('_', ' ')}, LC~{lc}"
+def lado(rojo, esc=0.55, rotulo=''):
+    """Una rueda vista de costado sobre su riel (traslación hacia la derecha). Solo la magnitud del paso en rojo."""
+    g = [r"\draw[thick,fill=gray!25] (-1.1,-0.18) rectangle (1.1,0);", r"\draw[thick] (0,0.55) circle (0.55);", r"\fill (0,0.55) circle (0.05);",
+         r"\node[font=\tiny,anchor=north] at (0,-0.2) {riel};"]
+    if rotulo: g.append(r"\node[font=\tiny,anchor=south] at (0,1.12) {%s};" % rotulo)
+    if rojo in ('P', 'mu'): g.append(r"\draw[-latex,very thick,bad] (0,1.75) -- (0,1.12) node[pos=0,above,font=\scriptsize] {$P_r$};")
+    if rojo == 'mu': g.append(r"\draw[-latex,very thick,bad] (0,0) -- (0.9,0) node[above right,font=\scriptsize] {$F_r$};")
+    if rojo == 'M': g.append(r"\draw[bad,very thick,-latex] (0.3,0.55) arc (0:300:0.3); \node[bad,font=\scriptsize,anchor=west] at (0.62,0.75) {$M$};")
+    return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
+
 def picto(rojo, esc=0.55):
     """Puente en planta: dos rieles (x+ arriba, x− abajo), testera con 2 ruedas en cada riel. Solo la magnitud del paso en rojo."""
     g = [r"\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);", r"\draw[thick] (0.2,0) -- (0.2,2) (2.8,0) -- (2.8,2);",
@@ -150,7 +158,7 @@ Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$; 2-4.2.1: roces del mecanismo & Control\\
-RISA-3D V19\_V2 & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas, contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V19\_Roz & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo} (decisiones internas D-TR12, D-TR22):
@@ -227,10 +235,9 @@ tx.append(r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}p{2.4cm} p{3.3cm} X p{2.1cm}@{}}\toprule
 Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
-Caso II & II-1 (LC 18--41), II-3 (LC 46--53) & Pesos, inercia, esviaje (BLC 33) y resistencia a la traslación (BLC 35); en II-1, excavación anormal & Motor y adherencia\\
-Control & LC 97--132 (corrida \_Roz) & Caso II con rozamiento cinta--puente (BLC 41) & Control\\\bottomrule
+Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_V2. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2).}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_Roz. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30). La corrida RUEDA IZQ -- CENTRO DERECHO tiene contrapeso de 40\,kN en el modelo (5\,kN más que las otras seis): suma $0{,}03\cdot5=0{,}15$\,kN a la fuerza de traslación, del lado seguro.}
 
 \subsection{Fuerza de traslación}
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
@@ -238,7 +245,7 @@ Control & LC 97--132 (corrida \_Roz) & Caso II con rozamiento cinta--puente (BLC
    + paso('Resistencia a la traslación del caso I', al(r"R_t=\mu_t\sum P", r"R_t=0{,}03\cdot" + fm(EI['Fy'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * EI['Fy'], 2) + r"\kN}"),
           'ISO 5049-1 §3.2.5 b); C-6', 'El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0,045$\\,\\sum P$, mayor que el 0,03 de la ISO (del lado seguro).')
    + paso('Fuerza de traslación', al(r"F=\max\left(F_Z+R_t;\ F_{II}\right)", r"F=\max\left(" + fm(EI['F'], 2) + ";\\ " + fm(E['II']['F'], 2) + r"\right)", r"F=\boxed{" + fm(F_DIS, 2) + r"\kN}"),
-          lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo. Control con el rozamiento cinta--puente: ' + fm(F_ROZ, 2) + r'\,kN.')
+          lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo.')
    + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
 
 \subsection{Lo que el modelo no tiene}
@@ -256,13 +263,13 @@ tx.append(r"""
           'Proveedor (placa del motor)', 'Par que el motor da en servicio continuo (C-3).')
    + paso('Par pedido en cada motor', al(r"M=\frac{F\,r}{N\,i\,\eta}", r"M=\frac{" + fm(F_DIS * 1e3, 0) + r"\cdot" + fm(r, 3) + "}{" + str(N_MOT) + r"\cdot" + fm(I_TOT, 2) + r"\cdot" + fm(ETA_REF, 1) + "}",
                                        r"M=\boxed{" + fm(M_REQ_ETA / ETA_REF, 1) + r"\,\mathrm{N\,m}}\le" + fm(M_N, 1) + r"\,\mathrm{N\,m}"),
-          'Paso 5.2; decisión interna D-TR22', f'Rendimiento mínimo que verifica: {fm(ETA_MIN, 2)}. Con $\\eta=0{{,}}9$, DCR {fm(U[0.9], 2)}.', picto('M'))
+          'Paso 5.2; decisión interna D-TR22', f'Rendimiento mínimo que verifica: {fm(ETA_MIN, 2)}. Con $\\eta=0{{,}}9$, DCR {fm(U[0.9], 2)}.', lado('M'))
    + paso('Velocidad a la frecuencia nominal', al(r"v_N=\frac{\pi D\,n_m}{i}", r"v_N=\frac{\pi\cdot0{,}250\cdot" + fm(N_M, 0) + "}{" + fm(I_TOT, 2) + "}", r"v_N=\boxed{" + fm(V_NOM, 1) + r"\,\mathrm{m/min}}"),
           'Proveedor; CAD', f'Mayor que la de trabajo ({fm(V_MAX, 0)}\\,m/min): el variador trabaja a unos {fm(50 * V_MAX / V_NOM, 1)}\\,Hz.')
    + chequeo('Adherencia rueda--riel', lcn(AG['p'], AG['lc']), f"$\\mu={fm(AG['mu'], 3)}$", f"$\\mu={fm(MU_ISO, 2)}$", U_ADH)
    + paso('Fuerza por rueda', al(r"F_r=\frac{F}{4}", r"F_r=\boxed{" + fm(AG['fz'], 2) + r"\kN}"), 'C-4', 'Los 4 motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
    + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_r}{P_r}", r"\mu_{nec}=\frac{" + fm(AG['fz'], 2) + "}{" + fm(AG['fy'], 1) + "}", r"\mu_{nec}=\boxed{" + fm(AG['mu'], 3) + r"}\le0{,}25"),
-          'ISO 5049-1 §3.3.4 (D-TR11)', f"$P_r$: rueda {AG['rueda']}, la menos cargada; se descarga con el carro y el contrapeso en el extremo opuesto. Control FEM ($\\mu=0{{,}}20$): DCR {fm(U_ADH_FEM, 2)}.", picto('P'))
+          'ISO 5049-1 §3.3.4 (D-TR11)', f"$P_r$: rueda {AG['rueda']}, la menos cargada; se descarga con el carro y el contrapeso en el extremo opuesto. Control FEM ($\\mu=0{{,}}20$): DCR {fm(U_ADH_FEM, 2)}.", lado('mu'))
    + chequeo('Potencia en los ejes de los motores', lcn(EI['p'], EI['lc']), f"{fm(P_EJE[ETA_REF], 1)}\\,kW", f"{fm(N_MOT * P_M / 1000, 1)}\\,kW", P_EJE[ETA_REF] / (N_MOT * P_M / 1000))
    + paso('Potencia en las llantas', al(r"P_{ll}=F\,v", r"P_{ll}=" + fm(F_DIS, 2) + r"\kN\cdot" + fm(V_MAX / 60, 3) + r"\,\mathrm{m/s}", r"P_{ll}=\boxed{" + fm(P_REQ, 2) + r"\kW}"), 'Paso 5.2; requisito R-06', 'Potencia mecánica que llega a la vía.')
    + paso('Potencia en los ejes', al(r"P_{eje}=\frac{P_{ll}}{\eta}", r"P_{eje}=\frac{" + fm(P_REQ, 2) + "}{" + fm(ETA_REF, 1) + "}", r"P_{eje}=\boxed{" + fm(P_EJE[ETA_REF], 2) + r"\kW}\le" + fm(N_MOT * P_M / 1000, 1) + r"\kW"),
@@ -272,7 +279,7 @@ tx.append(r"""
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control). La nota (3) de esa tabla (freno de la unidad motriz con la máquina fuera de servicio) no se aplica: el puente no lleva freno y se retiene con variador y encoder (decisión interna D-TR21).
-\item Modelo estructural RISA-3D V19\_V2 y V19\_V2\_Roz, contrapeso 35\,kN: reacciones de apoyo de las 7 posiciones.
+\item Modelo estructural RISA-3D V19\_Roz (V19\_V2 con rozamiento cinta--puente): reacciones de apoyo de las 7 posiciones.
 \item Proveedor: motor TEM MS112M1-4 (placa): 5,5\,kW, 1440\,rpm, $\eta_{mot}$ 83,4\,\%; testera comercial de 80\,t, caja 1:30 y corona--piñón Z58/Z38.
 \item Registro del subproyecto: decisiones internas D-39, D-65, D-66, D-TR9, D-TR11, D-TR12, D-TR21, D-TR22.
 \end{itemize}

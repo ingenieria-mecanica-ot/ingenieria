@@ -1,5 +1,5 @@
 """Memoria de potencia de traslación del carro del redler, formato C (D-89, D-95, D-96, D-TR16).
-Cargas: RISA V19_V2, contrapeso 35 kN, 4 vínculos de rueda M508–M511 (cargas_carro_v19v2.py), divididas por ν.
+Cargas: RISA V19_Roz (V19_V2 con rozamiento cinta–puente), 4 vínculos de rueda M508–M511 (cargas_carro_v19v2.py), divididas por ν.
 Criterio D-TR17: el carro está quieto mientras el redler excava. La traslación son las combinaciones de RISA con la
 inercia del carro (BLC 15): I-2 (LC 14–15) y II-2 (LC 42–45). La excavación (I-1, LC 8–13; II-1, LC 18–41) la toman
 los frenos con el carro quieto.
@@ -178,6 +178,15 @@ print(f"P_LL {P_LL:.2f} P_MOT {P_MOT:.2f} -> {P_SEL} eta_min {ETA_MIN:.2f} M_R {
 
 # =============================================================== texto
 def lcn(s): return f"{s['p'].replace('_35', '').replace('_', ' ')}, LC~{s['lc']}"
+def lado(rojo, esc=0.55, rotulo=''):
+    """Una rueda vista de costado sobre su riel (traslación hacia la derecha). Solo la magnitud del paso en rojo."""
+    g = [r"\draw[thick,fill=gray!25] (-1.1,-0.18) rectangle (1.1,0);", r"\draw[thick] (0,0.55) circle (0.55);", r"\fill (0,0.55) circle (0.05);",
+         r"\node[font=\tiny,anchor=north] at (0,-0.2) {riel};"]
+    if rotulo: g.append(r"\node[font=\tiny,anchor=east] at (-0.6,1.0) {%s};" % rotulo)
+    if rojo == 'mu': g.append(r"\draw[-latex,very thick,bad] (0,1.75) -- (0,1.12) node[pos=0,above,font=\scriptsize] {$P_{min}$};"
+                              r"\draw[-latex,very thick,bad] (0,0) -- (0.9,0) node[above right,font=\scriptsize] {$F/n$};")
+    return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
+
 def picto(rojo, esc=0.62):
     """Carro en planta (2500 × 1500), ruedas en las esquinas; las 4 motrices con freno rellenas (D-TR20). Solo la magnitud del paso en rojo."""
     g = [r"\draw[thick] (0,0) rectangle (2.5,1.5);", r"\draw[dash dot,gray] (-0.3,1.5) -- (2.8,1.5) (-0.3,0) -- (2.8,0);"]
@@ -222,7 +231,7 @@ El carro está quieto mientras el redler excava (decisión interna D-TR17). Por 
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia rueda--riel $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$ & Control\\
-RISA-3D V19\_V2 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (V19\_V2 y V19\_V2\_Roz), contrapeso 35\,kN, ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V19\_Roz & Fuerzas en los 4 vínculos de rueda M508--M511, 7 corridas con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo} (decisiones internas D-TR18, D-TR22): C-1 a C-4, decisión interna D-TR18; C-5 e C-6, decisión interna D-TR22):
@@ -329,7 +338,7 @@ Excavación, caso I & I-1 (LC 8--13) & Pesos, excavación (BLC 6--8) e inercia Z
 Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120) & Pesos, excavación anormal (BLC 9--14), traslación del puente & Frenos\\
 \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen 14 corridas: las 7 posiciones de V19\_V2 (Drive 10.03-Scrapper\textbackslash RISA\textbackslash Reportes\textbackslash V19\_V2) y las mismas 7 con el rozamiento cinta--puente (BLC 41; carpeta V19\_V2\_Roz, 10 y 11 dic 2026). En las corridas con rozamiento, LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11).}
+{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 7 posiciones de V19\_V2\_Roz (V19\_V2 con el rozamiento cinta--puente, BLC 41; Drive 10.03-Scrapper\textbackslash RISA\textbackslash Reportes\textbackslash V19\_V2\_Roz, 10 y 11 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) tampoco entra (decisión interna D-TR30). La corrida RUEDA IZQ -- CENTRO DERECHO tiene contrapeso de 40\,kN en el modelo (5\,kN más que las otras seis): suma $0{,}03\cdot5=0{,}15$\,kN a la resistencia a la traslación, del lado seguro.}
 
 \subsection{Fuerza de traslación}
 """ + paso('Suma de cortes en X', al(r"\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}", r"\Sigma V_X=" + r"\boxed{" + fm(GT['SX'], 2) + r"\kN}"),
@@ -337,7 +346,7 @@ Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120
    + paso('Resistencia a la traslación', al(r"R_t=\mu_t\,\sum P", r"R_t=0{,}03\cdot" + fm(GT['SP'], 1) + r"\kN", r"R_t=\boxed{" + fm(MU_T * GT['SP'], 2) + r"\kN}"),
           'ISO 5049-1 §3.2.5 b); criterio C-2', 'Roce de rodadura y de los rodamientos que el modelo no tiene; $\\sum P$ es la carga vertical de las 4 ruedas.')
    + paso('Fuerza de traslación', al(r"F=\Sigma V_X+R_t", r"F=" + fm(GT['SX'], 2) + "+" + fm(MU_T * GT['SP'], 2), r"F=\boxed{" + fm(F_T, 2) + r"\kN}"),
-          lcn(GT), 'La mayor de los casos I y II, en las 14 corridas.')
+          lcn(GT), 'La mayor de los casos I y II, en las 7 corridas.')
    + r"""
 \subsection{Fuerza en X al excavar, carro quieto}
 """ + paso('Control de orden de magnitud', al(r"\Sigma P=" + fm(GT['SP'], 1) + r"\kN", r"m\,g\approx" + fm(44.1, 1) + "+35+" + fm(6.9, 1) + r"\text{ a }" + fm(9.8, 1) + r"=" + fm(86.0, 1) + r"\text{ a }" + fm(88.9, 1) + r"\kN"),
@@ -369,7 +378,7 @@ Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 en
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 """ + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Pfre'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera.}
+{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ (lado de 2, ejes $x-$ y $x+$, diagonales) no verifica: esas ruedas quedan casi descargadas y patinan, en traslación o al excavar. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera. El riel $z=+750$ es el cargado por los pesos propios: el redler (45\,kN) cuelga en $z=+1676$, por fuera de ese riel, y el contrapeso (35\,kN) en $z=-1300$; $45\cdot1{,}676=75\,$kN\,m contra $35\cdot1{,}3=46\,$kN\,m (Modelo estructural, cargas nodales de BLC 2 y 3). Con los pesos de servicio (LC 95) las ruedas del riel $z=+750$ llevan unos 28\,kN y las del $z=-750$, unos 8\,kN.}
 
 \textbf{Motor según cómo se retiene el carro al excavar.} Con freno en el motorreductor, el variador detiene el carro y el freno lo retiene: el motor se elige solo por potencia y el freno da el par $M_{fm}$ en el eje del motor (paso «Par del freno en el eje del motor»). Sin freno, el motor tiene que retener a velocidad cero, con encoder, y se elige también por par.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r@{}}\toprule
@@ -405,7 +414,7 @@ tx.append(paso('Fuerza por rueda motriz', al(r"F_m=\frac{F}{n}", r"F_m=\frac{" +
                'Criterio C-4; decisión interna D-TR20', 'Los cuatro motores, iguales y en un variador, se reparten la fuerza.', picto('mu'))
           + paso('Adherencia necesaria', al(r"\mu_{nec}=\frac{F_m}{P_{min}}", r"\mu_{nec}=\frac{" + fm(AT[REC]['f'], 2) + "}{" + fm(AT[REC]['Pm'], 1) + "}",
                                             r"\mu_{nec}=\boxed{" + fm(AT[REC]['mu'], 3) + r"}\le0{,}25"),
-                 'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", picto('P' + AT[REC]['m'])))
+                 'ISO 5049-1 §3.3.4', f"$P_{{min}}$: rueda {AT[REC]['m']}, la menos cargada de las motrices. Control FEM ($\\mu=0{{,}}20$): DCR {fm(AT[REC]['mu'] / MU_A_FEM, 2)}.", lado('mu', rotulo=AT[REC]['m'])))
 RG = lambda g: '$z=+750$' if g['rail'] == '+' else '$z=-750$'
 RO = lambda g: '$z=-750$' if g['rail'] == '+' else '$z=+750$'
 tx.append(chequeo('Adherencia de las ruedas motrices al excavar', lcn(FB), f"$\\mu={fm(FB['mu'], 3)}$", f"$\\mu={fm(MU_A, 2)}$", U_E))
@@ -462,7 +471,7 @@ Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & 
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control).
-\item Modelo estructural RISA-3D V19\_V2 y V19\_V2\_Roz, contrapeso 35\,kN: reportes de las 7 posiciones, vínculos M508--M511.
+\item Modelo estructural RISA-3D V19\_V2\_Roz: reportes de las 7 posiciones, vínculos M508--M511.
 \item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13, 25--26.
 \item Fabricante: Demag, bloque de rueda DRS 200 (diámetro de rueda 200\,mm).
 \item Lentax, catálogo 320 (frenos de motor): a consultar para el par del freno (S-C07).
@@ -482,7 +491,7 @@ S-C07 & Par del freno ($\ge$""" + fm([d for d in LX if d['mod'] == LX_SEL][0]['m
 """)
 
 porta = portada([(c[0], c[1]) for c in chk], gob,
-                [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
+                [('Cargas', 'RISA-3D V19\\_Roz (rozamiento cinta--puente), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
                 'memorias/potencia-traslacion-carro/rev-0/calc.py', SUPS)
 vals = dict(titulo='Potencia de traslación del carro del redler', subtitulo='Scrapper · ruedas motrices, retención y motor',
             titulo_corto='Potencia de traslación del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
