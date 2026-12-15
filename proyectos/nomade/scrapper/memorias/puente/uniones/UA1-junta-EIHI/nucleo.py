@@ -419,7 +419,7 @@ def serie_fatiga(C2):
     return S
 
 
-FAT = {'EI_neta': ('W12 (W1; curva K3, I-UA1-06)', 'K3', FY), 'EI_neta_paq': ('W12 (W1; curva K3, I-UA1-06)', 'K3', FY), 'HI_neta': ('W21 (W2; curva K3, I-UA1-06)', 'K3', FY),
+FAT = {'EI_neta': ('W12 (curva W1)', 'W1', FY), 'EI_neta_paq': ('W12 (curva W1)', 'W1', FY), 'HI_neta': ('W21 (curva W2)', 'W2', FY),
        'EI_boca': ('442 (K4)', 'K4', FY), 'HI_boca': ('442 (K4)', 'K4', FY), 'tubo': ('443 (K4)', 'K4', FYT),
        'W_EI_s': ('443 (K4), $\\sigma_\\perp$', 'K4', FYT), 'W_HI_s': ('443 (K4), $\\sigma_\\perp$', 'K4', FYT),
        'W_EI_t': ('t.24, $\\tau_\\parallel$', 'tau', None), 'W_HI_t': ('t.24, $\\tau_\\parallel$', 'tau', None)}
@@ -430,8 +430,9 @@ def fatiga(C2):
     out = {}
     for k, L in S.items():
         v = np.array([a for a, _, _ in L])
-        smax, sotro, kap, i = B.ciclo(v)
         tipo, grp, fy = FAT[k[0]]
+        capf = (lambda kp, sm: V.tau_D(kp)) if grp == 'tau' else (lambda kp, sm: B.sigma_D('C', grp, kp, sm, fy))
+        smax, sotro, kap, i = B.ciclo_lc(v, [c for _, _, c in L], capf)   # batch por combinación
         if grp == 'tau':
             sd = V.tau_D(kap)
         else:

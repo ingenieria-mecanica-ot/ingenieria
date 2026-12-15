@@ -356,7 +356,7 @@ def fatiga(v2):
                 for comp, arr in (('sig', S), ('tau', Tq)):
                     A = arr[filt]; tg = [t for t, f in zip(tag, filt) if f]
                     for k in range(A.shape[1]):
-                        smax, sotro, kap, i = B.ciclo(A[:, k])
+                        smax, sotro, kap, i = B.ciclo_lc(A[:, k], [t[1] for t in tg], (lambda kp, sm: B.sigma_D('C', 'K4', kp, sm, 235.0)) if comp == 'sig' else (lambda kp, sm: V.tau_D(kp)))   # batch por combinación
                         if comp == 'sig':
                             sD = B.sigma_D('C', 'K4', kap, smax, 235.0)
                         else:

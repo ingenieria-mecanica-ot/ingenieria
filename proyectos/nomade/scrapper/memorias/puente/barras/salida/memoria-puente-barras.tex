@@ -257,9 +257,9 @@
 Verificación & DCR & Estado\\\midrule
 Estática, todas las barras (ISO 5049-1 §5.3) & 0{,}76 & \cumple\\
 Control AISC 360-22: code check del modelo & 0{,}82 & \cumple\\
-Fatiga, barras y nudos soldados (ISO 5049-1 §7) & 0{,}94 & \cumple\\
-\textbf{Fatiga, extremos de R-ALA y cartelas sobre el riel, hoy (442)} & 1{,}48 & \nocumple\\
-Fatiga, extremos con la propuesta (342) & 0{,}94 & \cumple\\
+Fatiga, barras y nudos soldados (ISO 5049-1 §7) & 0{,}92 & \cumple\\
+\textbf{Fatiga, extremos de R-ALA y cartelas sobre el riel, hoy (442)} & 1{,}46 & \nocumple\\
+Fatiga, extremos con la propuesta (342) & 0{,}92 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -307,7 +307,7 @@ IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfiles F
 \item Cada verificación usa los esfuerzos de una sola combinación y una sola posición del carro, sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Factor de seguridad global limpio: $n = F_y/\sigma_{cp}(\text{sin }\nu) = \nu/U$.
 \item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. No es un factor sobre los resultados. \hfill\textit{Supuesto S-U08}
-\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto con $\sigma_{\max}$ y el extremo opuesto entre todas las posiciones y combinaciones. \hfill\textit{Norma ISO 5049-1 §7.2.2}
+\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto dentro de cada combinación, recorriendo las 7 posiciones del carro, con $\sigma_{\max}$ y el extremo opuesto; rige la combinación de mayor DCR. \hfill\textit{Norma ISO 5049-1 §7.2.2}
 \item Techo de la tensión admisible de fatiga: $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101}
 \end{enumerate}
 
@@ -445,19 +445,19 @@ $N$ & ciclos & Ciclos en la vida & Decisión interna D-TR9\\
 \caption{Peor punto de cada grupo. Estática: ISO 5049-1 §5.3; control AISC: code check del modelo. Fatiga: ISO 5049-1 §7, clase C.}
 \begin{tabular}{@{}p{5.2cm}cccccc@{}}\toprule
 Grupo & Caso & $U$ ISO & $UC$ AISC & Detalle & $U$ fatiga & Estado\\\midrule
-Riel HEB 120 (cordón superior) & I & 0{,}76 & 0{,}82 & 347 & 0{,}94 & \cumple\\
-Cordón inferior 120×120 & I & 0{,}70 & 0{,}67 & 347 & 0{,}89 & \cumple\\
-Transversales 80×80 & II & 0{,}63 & 0{,}57 & 348 & 0{,}33 & \cumple\\
+Riel HEB 120 (cordón superior) & I & 0{,}76 & 0{,}82 & 347 & 0{,}92 & \cumple\\
+Cordón inferior 120×120 & I & 0{,}70 & 0{,}67 & 347 & 0{,}88 & \cumple\\
+Transversales 80×80 & II & 0{,}63 & 0{,}57 & 348 & 0{,}32 & \cumple\\
 Montantes 50×50 & I & 0{,}40 & 0{,}42 & 348 & 0{,}71 & \cumple\\
 Cruces horizontales 50×50 & I & 0{,}39 & 0{,}41 & 348 & 0{,}45 & \cumple\\
 Columnas 80×80 & III & 0{,}34 & 0{,}36 & 348 & 0{,}30 & \cumple\\
-Refuerzo de extremo 80×80 & I & 0{,}33 & 0{,}39 & 348 & 0{,}34 & \cumple\\
+Refuerzo de extremo 80×80 & I & 0{,}33 & 0{,}39 & 348 & 0{,}33 & \cumple\\
 Diagonales Pratt 80×80 & I & 0{,}33 & 0{,}34 & 348 & 0{,}51 & \cumple\\
-Cruces verticales 80×80 & I & 0{,}22 & 0{,}15 & 348 & 0{,}23 & \cumple\\
+Cruces verticales 80×80 & I & 0{,}22 & 0{,}15 & 348 & 0{,}22 & \cumple\\
 Columnas 50×50 & II & 0{,}19 & 0{,}27 & 348 & 0{,}23 & \cumple\\
 Salientes 50×50 & III & 0{,}15 & 0{,}12 & 348 & 0{,}13 & \cumple\\
-\textbf{Riel HEB: extremos R-ALA y cartelas, hoy} & -- & -- & -- & 442 & \textbf{1{,}48} & \nocumple\\
-Riel HEB: extremos con la propuesta & -- & -- & -- & 342 & 0{,}94 & \cumple\\
+\textbf{Riel HEB: extremos R-ALA y cartelas, hoy} & -- & -- & -- & 442 & \textbf{1{,}46} & \nocumple\\
+Riel HEB: extremos con la propuesta & -- & -- & -- & 342 & 0{,}92 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Conclusión.} Todas las barras verifican a estática y a fatiga en su sección corriente y en sus extremos soldados. Los extremos a escuadra de las chapas R-ALA y de las cartelas G8/G9 soldadas al riel HEB no verifican a fatiga (caso 442). Con la terminación de la sección~\ref{sec:prop} (radio y cordones amolados, caso 342) verifican.
@@ -586,51 +586,51 @@ Columnas 50×50 & M6 & DER & 109 & H1-1a & 0{,}251 & 0{,}269 & 0{,}242 & 5{,}49\
 Salientes 50×50 & M477 & IZQ & 55 & H1-1b* & 0{,}109 & 0{,}117 & 0{,}105 & 11{,}40\\
 \bottomrule\end{tabular}\end{table}
 \subsection{Fatiga}
-\paso{Ciclo en cada punto}{Con las cargas del caso~I $\div 1{,}5$: $\sigma_{\max}$ es el mayor valor absoluto entre posiciones y combinaciones; $\sigma_{\text{otro}}$, el extremo algebraico opuesto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{-N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\quad(\text{cuatro esquinas, tracción }+)\\[2pt]
+\paso{Ciclo en cada punto}{Con las cargas del caso~I $\div 1{,}5$: $\sigma_{\max}$ es el mayor valor absoluto entre las 7 posiciones de una misma combinación (batch; rige la combinación de mayor DCR); $\sigma_{\text{otro}}$, el extremo algebraico opuesto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{-N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\quad(\text{cuatro esquinas, tracción }+)\\[2pt]
 \kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad U = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §7.2.2}
-\chequeo{Riel HEB 120 (cordón superior): fatiga, caso 347}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, estación 4, esquina (+y, +z)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=109{,}0\MPa$}{0{,}94}{\okbox}
-\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -102{,}2\MPa,\quad \sigma_{\text{otro}} = -22{,}6\MPa,\quad \kappa = 0{,}221\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}22);\ \frac{F_y}{1{,}5}\right) = \boxed{109{,}0\MPa}\\[2pt]
-U &= \frac{102{,}2}{109{,}0} = \boxed{0{,}938}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Cordón inferior 120×120: fatiga, caso 347}{Caso I $\div$1,5, LC 8, carro RI-CD, barra M640, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=94{,}2\MPa$}{$\sigma_D=105{,}6\MPa$}{0{,}89}{\okbox}
-\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 94{,}2\MPa,\quad \sigma_{\text{otro}} = 35{,}8\MPa,\quad \kappa = 0{,}380\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}38);\ \frac{F_y}{1{,}5}\right) = \boxed{105{,}6\MPa}\\[2pt]
-U &= \frac{94{,}2}{105{,}6} = \boxed{0{,}892}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Transversales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro CEN, barra M33, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=35{,}8\MPa$}{$\sigma_D=110{,}1\MPa$}{0{,}33}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 35{,}8\MPa,\quad \sigma_{\text{otro}} = 15{,}0\MPa,\quad \kappa = 0{,}420\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}42);\ \frac{F_y}{1{,}5}\right) = \boxed{110{,}1\MPa}\\[2pt]
-U &= \frac{35{,}8}{110{,}1} = \boxed{0{,}325}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
+\chequeo{Riel HEB 120 (cordón superior): fatiga, caso 347}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, estación 4, esquina (+y, +z)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=110{,}5\MPa$}{0{,}92}{\okbox}
+\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -102{,}2\MPa,\quad \sigma_{\text{otro}} = -24{,}1\MPa,\quad \kappa = 0{,}236\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}24);\ \frac{F_y}{1{,}5}\right) = \boxed{110{,}5\MPa}\\[2pt]
+U &= \frac{102{,}2}{110{,}5} = \boxed{0{,}925}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de compresión, clase C; Decisión interna D-101}
+\chequeo{Cordón inferior 120×120: fatiga, caso 347}{Caso I $\div$1,5, LC 8, carro RI-CD, barra M640, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=94{,}2\MPa$}{$\sigma_D=107{,}0\MPa$}{0{,}88}{\okbox}
+\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 94{,}2\MPa,\quad \sigma_{\text{otro}} = 37{,}0\MPa,\quad \kappa = 0{,}392\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}39);\ \frac{F_y}{1{,}5}\right) = \boxed{107{,}0\MPa}\\[2pt]
+U &= \frac{94{,}2}{107{,}0} = \boxed{0{,}880}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de tracción, clase C; Decisión interna D-101}
+\chequeo{Transversales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro CEN, barra M33, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=35{,}8\MPa$}{$\sigma_D=111{,}9\MPa$}{0{,}32}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 35{,}8\MPa,\quad \sigma_{\text{otro}} = 15{,}5\MPa,\quad \kappa = 0{,}434\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}43);\ \frac{F_y}{1{,}5}\right) = \boxed{111{,}9\MPa}\\[2pt]
+U &= \frac{35{,}8}{111{,}9} = \boxed{0{,}320}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
 \chequeo{Montantes 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 11, carro CEN, barra M450, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=55{,}0\MPa$}{$\sigma_D=77{,}1\MPa$}{0{,}71}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -55{,}0\MPa,\quad \sigma_{\text{otro}} = 11{,}8\MPa,\quad \kappa = -0{,}214\\[2pt]
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -55{,}0\MPa,\quad \sigma_{\text{otro}} = 11{,}7\MPa,\quad \kappa = -0{,}213\\[2pt]
 \sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(-0{,}21);\ \frac{F_y}{1{,}5}\right) = \boxed{77{,}1\MPa}\\[2pt]
 U &= \frac{55{,}0}{77{,}1} = \boxed{0{,}714}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Cruces horizontales 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 10, carro CEN, barra M289, estación 5, esquina (−y, −z)}{$|\sigma_{\max}|=50{,}9\MPa$}{$\sigma_D=113{,}3\MPa$}{0{,}45}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 50{,}9\MPa,\quad \sigma_{\text{otro}} = 22{,}7\MPa,\quad \kappa = 0{,}445\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}45);\ \frac{F_y}{1{,}5}\right) = \boxed{113{,}3\MPa}\\[2pt]
-U &= \frac{50{,}9}{113{,}3} = \boxed{0{,}449}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
+\chequeo{Cruces horizontales 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 10, carro CEN, barra M289, estación 5, esquina (−y, −z)}{$|\sigma_{\max}|=50{,}9\MPa$}{$\sigma_D=113{,}7\MPa$}{0{,}45}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 50{,}9\MPa,\quad \sigma_{\text{otro}} = 22{,}8\MPa,\quad \kappa = 0{,}449\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}45);\ \frac{F_y}{1{,}5}\right) = \boxed{113{,}7\MPa}\\[2pt]
+U &= \frac{50{,}9}{113{,}7} = \boxed{0{,}448}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
 \chequeo{Columnas 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro RD-CI, barra M632, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=26{,}0\MPa$}{$\sigma_D=85{,}4\MPa$}{0{,}30}{\okbox}
 \paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 26{,}0\MPa,\quad \sigma_{\text{otro}} = 3{,}8\MPa,\quad \kappa = 0{,}146\\[2pt]
 \sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}15);\ \frac{F_y}{1{,}5}\right) = \boxed{85{,}4\MPa}\\[2pt]
 U &= \frac{26{,}0}{85{,}4} = \boxed{0{,}305}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Refuerzo de extremo 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro IZQ, barra M272, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=45{,}4\MPa$}{$\sigma_D=132{,}1\MPa$}{0{,}34}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -45{,}4\MPa,\quad \sigma_{\text{otro}} = -19{,}5\MPa,\quad \kappa = 0{,}429\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}43);\ \frac{F_y}{1{,}5}\right) = \boxed{132{,}1\MPa}\\[2pt]
-U &= \frac{45{,}4}{132{,}1} = \boxed{0{,}344}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Diagonales Pratt 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 11, carro IZQ-C, barra M254, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=34{,}9\MPa$}{$\sigma_D=67{,}9\MPa$}{0{,}51}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 34{,}9\MPa,\quad \sigma_{\text{otro}} = -5{,}7\MPa,\quad \kappa = -0{,}163\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(-0{,}16);\ \frac{F_y}{1{,}5}\right) = \boxed{67{,}9\MPa}\\[2pt]
-U &= \frac{34{,}9}{67{,}9} = \boxed{0{,}514}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Cruces verticales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 13, carro IZQ, barra M210, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=30{,}2\MPa$}{$\sigma_D=133{,}7\MPa$}{0{,}23}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -30{,}2\MPa,\quad \sigma_{\text{otro}} = -13{,}3\MPa,\quad \kappa = 0{,}441\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}44);\ \frac{F_y}{1{,}5}\right) = \boxed{133{,}7\MPa}\\[2pt]
-U &= \frac{30{,}2}{133{,}7} = \boxed{0{,}226}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Columnas 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 11, carro RD-CI, barra M32, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=23{,}3\MPa$}{$\sigma_D=99{,}7\MPa$}{0{,}23}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -23{,}3\MPa,\quad \sigma_{\text{otro}} = -2{,}9\MPa,\quad \kappa = 0{,}126\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}13);\ \frac{F_y}{1{,}5}\right) = \boxed{99{,}7\MPa}\\[2pt]
-U &= \frac{23{,}3}{99{,}7} = \boxed{0{,}234}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
+\chequeo{Refuerzo de extremo 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro IZQ, barra M272, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=45{,}4\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}33}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -45{,}4\MPa,\quad \sigma_{\text{otro}} = -22{,}1\MPa,\quad \kappa = 0{,}486\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}49);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
+U &= \frac{45{,}4}{136{,}7} = \boxed{0{,}332}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
+\chequeo{Diagonales Pratt 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro IZQ-C, barra M254, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=34{,}5\MPa$}{$\sigma_D=68{,}2\MPa$}{0{,}51}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 34{,}5\MPa,\quad \sigma_{\text{otro}} = -5{,}4\MPa,\quad \kappa = -0{,}156\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(-0{,}16);\ \frac{F_y}{1{,}5}\right) = \boxed{68{,}2\MPa}\\[2pt]
+U &= \frac{34{,}5}{68{,}2} = \boxed{0{,}505}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
+\chequeo{Cruces verticales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 13, carro IZQ, barra M210, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=30{,}2\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}22}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -30{,}2\MPa,\quad \sigma_{\text{otro}} = -14{,}9\MPa,\quad \kappa = 0{,}495\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}49);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
+U &= \frac{30{,}2}{136{,}7} = \boxed{0{,}221}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
+\chequeo{Columnas 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro DER, barra M6, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=24{,}8\MPa$}{$\sigma_D=109{,}2\MPa$}{0{,}23}{\okbox}
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -24{,}8\MPa,\quad \sigma_{\text{otro}} = -5{,}6\MPa,\quad \kappa = 0{,}224\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}22);\ \frac{F_y}{1{,}5}\right) = \boxed{109{,}2\MPa}\\[2pt]
+U &= \frac{24{,}8}{109{,}2} = \boxed{0{,}227}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
 \chequeo{Salientes 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 14, carro IZQ, barra M477, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=17{,}9\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}13}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -17{,}9\MPa,\quad \sigma_{\text{otro}} = -11{,}1\MPa,\quad \kappa = 0{,}620\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}62);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
+\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -17{,}9\MPa,\quad \sigma_{\text{otro}} = -12{,}7\MPa,\quad \kappa = 0{,}710\\[2pt]
+\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}71);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
 U &= \frac{17{,}9}{136{,}7} = \boxed{0{,}131}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
 
 \begin{figure}[H]\centering
@@ -640,17 +640,17 @@ legend pos=north west,legend style={font=\scriptsize},grid=both,grid style={blac
 \addplot[thick,ok,dashed] coordinates {(-1.000,48.60) (-0.975,48.60) (-0.950,49.40) (-0.925,50.10) (-0.900,50.80) (-0.875,51.60) (-0.850,52.20) (-0.825,52.90) (-0.800,53.50) (-0.775,54.50) (-0.750,55.10) (-0.725,55.90) (-0.700,56.80) (-0.675,57.60) (-0.650,58.00) (-0.625,58.40) (-0.600,59.40) (-0.575,61.10) (-0.550,62.70) (-0.525,63.20) (-0.500,63.60) (-0.475,64.70) (-0.450,65.70) (-0.425,66.70) (-0.400,67.90) (-0.375,69.10) (-0.350,70.30) (-0.325,71.50) (-0.300,72.70) (-0.275,74.00) (-0.250,75.20) (-0.225,76.50) (-0.200,77.80) (-0.175,78.70) (-0.150,79.90) (-0.125,82.40) (-0.100,84.00) (-0.075,85.30) (-0.050,87.10) (-0.025,88.80) (0.000,90.40) (0.025,92.50) (0.050,94.50) (0.075,96.50) (0.100,98.50) (0.125,99.50) (0.150,103.40) (0.175,104.90) (0.200,107.00) (0.225,109.30) (0.250,112.00) (0.275,114.50) (0.300,117.10) (0.325,119.60) (0.350,121.30) (0.375,125.50) (0.400,128.40) (0.425,131.60) (0.450,134.90) (0.475,138.50) (0.500,141.80) (0.525,146.20) (0.550,150.30) (0.575,154.90) (0.600,157.60) (0.625,160.00) (0.650,160.00) (0.675,160.00) (0.700,160.00) (0.725,160.00) (0.750,160.00) (0.775,160.00) (0.800,159.20) (0.825,160.00) (0.850,160.00) (0.875,160.00) (0.900,160.00) (0.925,160.00) (0.950,160.00) (0.975,160.00) (1.000,160.00)}; \addlegendentry{K3 compresión (t.21)}
 \addplot[thick,bad] coordinates {(-1.000,23.90) (-0.975,23.90) (-0.950,24.30) (-0.925,24.30) (-0.900,24.50) (-0.875,24.90) (-0.850,25.10) (-0.825,25.30) (-0.800,25.90) (-0.775,26.30) (-0.750,26.50) (-0.725,26.70) (-0.700,27.10) (-0.675,27.50) (-0.650,27.50) (-0.625,27.90) (-0.600,28.50) (-0.575,28.70) (-0.550,29.10) (-0.525,29.60) (-0.500,30.00) (-0.475,30.60) (-0.450,31.00) (-0.425,31.40) (-0.400,32.20) (-0.375,32.80) (-0.350,33.50) (-0.325,34.20) (-0.300,34.60) (-0.275,35.20) (-0.250,36.00) (-0.225,36.50) (-0.200,36.70) (-0.175,37.00) (-0.150,38.00) (-0.125,39.10) (-0.100,40.20) (-0.075,41.30) (-0.050,42.40) (-0.025,43.50) (0.000,44.80) (0.025,45.90) (0.050,47.00) (0.075,48.20) (0.100,49.60) (0.125,50.80) (0.150,52.20) (0.175,53.60) (0.200,55.20) (0.225,56.60) (0.250,58.20) (0.275,61.40) (0.300,62.70) (0.325,64.90) (0.350,67.70) (0.375,70.00) (0.400,72.30) (0.425,74.70) (0.450,77.00) (0.475,81.00) (0.500,82.90) (0.525,86.60) (0.550,90.30) (0.575,93.90)}; \addlegendentry{K4 tracción}
 \addplot[thick,bad,dashed] coordinates {(-1.000,31.10) (-0.975,31.10) (-0.950,31.10) (-0.925,31.30) (-0.900,31.70) (-0.875,31.90) (-0.850,32.10) (-0.825,32.40) (-0.800,32.40) (-0.775,32.40) (-0.750,32.80) (-0.725,33.00) (-0.700,33.40) (-0.675,33.60) (-0.650,34.00) (-0.625,34.20) (-0.600,34.60) (-0.575,34.90) (-0.550,35.30) (-0.525,35.90) (-0.500,36.40) (-0.475,36.80) (-0.450,37.40) (-0.425,37.70) (-0.400,38.20) (-0.375,38.60) (-0.350,38.80) (-0.325,40.10) (-0.300,41.50) (-0.275,42.90) (-0.250,43.40) (-0.225,43.80) (-0.200,44.60) (-0.175,45.60) (-0.150,46.50) (-0.125,47.70) (-0.100,49.00) (-0.075,50.30) (-0.050,51.60) (-0.025,52.90) (0.000,54.30) (0.025,55.60) (0.050,57.00) (0.075,58.00) (0.100,59.20) (0.125,62.10) (0.150,63.50) (0.175,65.30) (0.200,67.20) (0.225,69.10) (0.250,71.10) (0.275,73.10) (0.300,75.30) (0.325,77.60) (0.350,78.90) (0.375,81.80) (0.400,85.20) (0.425,87.80) (0.450,90.90) (0.475,94.30) (0.500,97.70) (0.525,100.80) (0.550,105.40) (0.575,109.40) (0.600,114.00) (0.625,118.20)}; \addlegendentry{K4 compresión}
-\addplot[only marks,mark=*,mark size=1.6pt,acero] coordinates {(0.221,102.17) (0.380,94.20) (0.420,35.80) (-0.214,55.04) (0.445,50.91) (0.146,26.04) (0.429,45.43) (-0.163,34.90) (0.441,30.18) (0.126,23.32) (0.620,17.94)}; \addlegendentry{peor punto de cada grupo}
-\addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(0.221,102.17)}; \addlegendentry{extremos R-ALA y cartelas}
+\addplot[only marks,mark=*,mark size=1.6pt,acero] coordinates {(0.236,102.17) (0.392,94.20) (0.434,35.80) (-0.213,55.04) (0.449,50.91) (0.146,26.04) (0.486,45.43) (-0.156,34.47) (0.495,30.18) (0.224,24.79) (0.710,17.94)}; \addlegendentry{peor punto de cada grupo}
+\addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(0.236,102.17)}; \addlegendentry{extremos R-ALA y cartelas}
 \addplot[black!50,dotted,thick] coordinates {(-1,136.7) (1,136.7)}; \addlegendentry{techo tubos $205/1{,}5$}
 \end{axis}\end{tikzpicture}
 \caption{Curvas de la ISO 5049-1 (clase C, Fe 360) con los puntos verificados.}\end{figure}
 
 \subsection{Extremos de las chapas R-ALA y de las cartelas sobre el riel}\label{sec:prop}
 Las chapas de cierre R-ALA (entre las puntas de las alas del HEB) y las cartelas G8/G9 (bajo el ala inferior) terminan a escuadra. Sus extremos están entre dos estaciones del modelo: se toma la estación de mayor tensión, sin interpolar.
-\chequeo{Extremo a escuadra (hoy), caso 442}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, $|x|=2\,324$ mm (G)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=68{,}8\MPa$}{1{,}48}{\nobox}
-\paso{Tensión admisible K4}{Pieza soldada en el sentido de la tensión que termina a escuadra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}221,\quad \sigma_D = \boxed{68{,}8\MPa},\quad U = \boxed{1{,}48}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 442 (K4), t.21}
-\paso{Control CIRSOC 301-2018}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= \left(\frac{327\,C_f}{N}\right)^{0{,}333} = 38{,}6\MPa,\quad \frac{\Delta\sigma}{F_{SR}} = \frac{79{,}6}{38{,}6} = 2{,}06\end{aligned}$\par\vspace{2pt}}{CIRSOC 301-2018 Ap.~3 ec.~(3.1), categoría E$'$ (Supuesto S-050)}
+\chequeo{Extremo a escuadra (hoy), caso 442}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, $|x|=2\,324$ mm (G)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=70{,}0\MPa$}{1{,}46}{\nobox}
+\paso{Tensión admisible K4}{Pieza soldada en el sentido de la tensión que termina a escuadra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}236,\quad \sigma_D = \boxed{70{,}0\MPa},\quad U = \boxed{1{,}46}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 442 (K4), t.21}
+\paso{Control CIRSOC 301-2018}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= \left(\frac{327\,C_f}{N}\right)^{0{,}333} = 38{,}6\MPa,\quad \frac{\Delta\sigma}{F_{SR}} = \frac{78{,}1}{38{,}6} = 2{,}02\end{aligned}$\par\vspace{2pt}}{CIRSOC 301-2018 Ap.~3 ec.~(3.1), categoría E$'$ (Supuesto S-050)}
 
 \textbf{Propuesta (sin rediseño).} Cortar los extremos con radio de transición: R~60 en las cartelas G8/G9 y R~100 en las chapas R-ALA, con el cordón llevado hasta $10\,e$ del extremo y los finales amolados. El detalle pasa al caso 342 (K3).
 
@@ -670,8 +670,8 @@ Las chapas de cierre R-ALA (entre las puntas de las alas del HEB) y las cartelas
 \end{scope}
 \end{tikzpicture}
 \caption{Extremo de la chapa soldada sobre el riel: hoy y propuesta (esquema, sin escala).}\end{figure}
-\chequeo{Extremo con la propuesta, caso 342}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=109{,}0\MPa$}{0{,}94}{\okbox}
-\paso{Tensión admisible K3}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{109{,}0\MPa},\quad U = \boxed{0{,}94}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 342 (K3), t.21; CIRSOC categoría D: 1{,}16}
+\chequeo{Extremo con la propuesta, caso 342}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=110{,}5\MPa$}{0{,}92}{\okbox}
+\paso{Tensión admisible K3}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{110{,}5\MPa},\quad U = \boxed{0{,}92}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 342 (K3), t.21; CIRSOC categoría D: 1{,}14}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}llllc@{}}\toprule

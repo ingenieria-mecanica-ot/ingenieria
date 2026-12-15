@@ -595,10 +595,10 @@ def fatiga():
                     sop = r['Vz'] * 1e3 * sc * t ** 3 / SUMT3 / (hp * t ** 2 / 6)
                     for a in (1, -1):
                         for b in (1, -1):
-                            puntos.setdefault((f'ch{pz}', m, a, b), []).append((pos, a * sip + b * sop))
+                            puntos.setdefault((f'ch{pz}', m, a, b), []).append((pos, a * sip + b * sop, lc))
                     tV = r['Vy'] * 1e3 * t / SUMT / (hp * t); tT = r['T'] * 1e6 * t / J_pl
                     for a in (1, -1):
-                        puntos.setdefault((f'tau{pz}', m, a, 0), []).append((pos, tV + a * tT))
+                        puntos.setdefault((f'tau{pz}', m, a, 0), []).append((pos, tV + a * tT, lc))
                 # alma del riel en los agujeros: estaciones que encierran cada agujero (Supuesto S-PN1)
                 An = A_H - dhw * tw
                 for xh in (-155, -95, -35, 35, 95, 155):
@@ -608,13 +608,15 @@ def fatiga():
                     for (xe, mm, k) in (izq, der):
                         s = d['S'][mm][ix[lc], k] / 1.5
                         sig = -s[0] * 1e3 / An - abs(s[5]) * 1e6 * (dhw / 2) / Iz_H - abs(s[4]) * 1e6 * (tw / 2) / Iy_H
-                        puntos.setdefault(('alma', m, xh, (mm, k)), []).append((pos, sig))
+                        puntos.setdefault(('alma', m, xh, (mm, k)), []).append((pos, sig, lc))
     out = {}
     for k, ser in puntos.items():
         fam = k[0][:-1] if k[0][:2] in ('ch', 'ta') else k[0]
         for excl in (None, RCD):
-            s = np.array([v for p, v in ser if p != excl])
-            smax, sotro, kap, i = B.ciclo(s)
+            s = np.array([v for p, v, _ in ser if p != excl])
+            lcs = [c for p, _, c in ser if p != excl]
+            capf = (lambda kp, sm: verif.tau_D(kp)) if fam == 'tau' else (lambda kp, sm: SD_W1)
+            smax, sotro, kap, i = B.ciclo_lc(s, lcs, capf)   # batch por combinación
             if fam == 'tau':
                 adm = verif.tau_D(kap)
             else:

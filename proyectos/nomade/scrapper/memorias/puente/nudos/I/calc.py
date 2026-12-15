@@ -234,7 +234,8 @@ def fatiga_eval(S, sin40=False):
         keep = np.array([p != POS40 for p, _ in lab]) if sin40 else np.ones(len(lab), bool)
         A2 = A[keep]; lab2 = [l for l, kk in zip(lab, keep) if kk]
         for j in range(A2.shape[1]):
-            smax, sotro, kap, i = B.ciclo(A2[:, j])
+            capf = (lambda kp, sm: V.tau_D(kp)) if k.endswith('.t') else (lambda kp, sm, _d=DET[k]: B.sigma_D('C', _d[1], kp, sm, _d[2]))
+            smax, sotro, kap, i = B.ciclo_lc(A2[:, j], [l[1] for l in lab2], capf)   # batch por combinación
             if abs(smax) < 1e-9:
                 continue
             if k.endswith('.t'):

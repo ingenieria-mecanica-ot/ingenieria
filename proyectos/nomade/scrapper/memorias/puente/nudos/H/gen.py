@@ -1,4 +1,4 @@
-"""Genera la memoria del nudo H con lib/memnudo.py, con los pasos propios de este nudo:
+"""Genera la memoria del nudo NS-8 con lib/memnudo.py, con los pasos propios de este nudo:
 filete perimetral a tope (larguero y columna), corte de pared a los lados de chapas de 12,7 y espesor real de chapa.
 Uso: python3 gen.py   (antes: python3 calc.py)"""
 import sys, subprocess
@@ -53,7 +53,7 @@ def dem_cap(cid, x):
 
 _tikz0 = MN.cartela_tikz
 def _tikz(k, v):
-    """Chapas de este nudo más grandes que las del nudo A: se escala cada dibujo a 7,6 cm de ancho o 5,5 cm de alto."""
+    """Chapas de este nudo más grandes que las del nudo NS-2: se escala cada dibujo a 7,6 cm de ancho o 5,5 cm de alto."""
     import math
     th = math.radians(v['th']); a1 = v['sW'] + v['Lov'] + 60
     xs = [0, a1 * math.sin(th)] + [p[0] for p in v['poli']]
@@ -84,7 +84,7 @@ def _larga(s, cap):
 if __name__ == '__main__':
     rc, err = MN.generar(AQUI)
     print(rc, err[-1500:] if err else '')
-    tex = AQUI / 'salida' / 'memoria-nudo-H.tex'
+    tex = AQUI / 'salida' / 'memoria-nudo-NS-8.tex'
     s = tex.read_text()
     s2 = s.replace('0 & 14 dic 2026 & Emisión.', '0 & 15 dic 2026 & Emisión.').replace('14 de diciembre de 2026', '15 de diciembre de 2026') \
         .replace('\\begin{tabular}{rl}\nNormas', '\\begin{tabular}{rp{12.5cm}}\nNormas')

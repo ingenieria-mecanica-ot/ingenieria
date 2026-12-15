@@ -137,9 +137,9 @@
 \DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
 
 % --- Datos del documento
-\newcommand{\Titulo}{Nudo tipo B: resistencia y fatiga}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Titulo}{Nudo NS-1: superior intermedio sobre el riel HEB 120: resistencia y fatiga}            % p. ej. Testeras y sistema de traslación
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
-\newcommand{\TituloCorto}{Nudo B del riel HEB 120} % para el encabezado
+\newcommand{\TituloCorto}{Nudo NS-1} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
 \newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
@@ -256,9 +256,9 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Resistencia estática (AISC 360-22 rige): Chapa G8 (diagonal Pratt): sección de Whitmore & 0{,}57 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)} & 1{,}06 & \nocumple\\
-Fatiga (ISO 5049-1 §7): Filete transversal--R-ALA -- tensión normal (448, K4) & 0{,}72 & \cumple\\
-Fatiga (ISO 5049-1 §7): Barra de G8 en el fin de la ranura (443, K4) & 0{,}67 & \cumple\\
+\textbf{Fatiga (ISO 5049-1 §7): Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)} & 1{,}03 & \nocumple\\
+Fatiga (ISO 5049-1 §7): Chapa G8: chapa en el extremo de la barra, sección de Whitmore (345, K3) & 0{,}90 & \cumple\\
+Fatiga (ISO 5049-1 §7): Filete transversal--R-ALA -- tensión normal (448, K4) & 0{,}70 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -275,7 +275,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \tableofcontents
 \newpage
 \section{Objeto, alcance y revisiones}
-Se verifica a resistencia estática y a fatiga el nudo tipo B del puente recuperador: nudo del riel HEB 120 (cordón superior) donde llegan la columna 50$\times$50, las dos diagonales Pratt 80$\times$80, la transversal 80$\times$80 y tres cruces 50$\times$50 (una vertical y dos horizontales). El HEB está cerrado del lado interior con la chapa R-ALA (6,35~mm) y lleva el diafragma R-AL en el nudo.
+Se verifica a resistencia estática y a fatiga el nudo NS-1 del puente recuperador: nudo del riel HEB 120 (cordón superior) donde llegan la columna 50$\times$50, las dos diagonales Pratt 80$\times$80, la transversal 80$\times$80 y tres cruces 50$\times$50 (una vertical y dos horizontales). El HEB está cerrado del lado interior con la chapa R-ALA (6,35~mm) y lleva el diafragma R-AL en el nudo.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} dos chapas G8 bajo el ala inferior (una por diagonal), una chapa G4 (cruz vertical), dos chapas G5 sobre R-ALA (cruces horizontales), todas de 6,35~mm, y filetes de 6~mm.
@@ -309,7 +309,7 @@ IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas F-24\\
 \item Estática con las corridas con rozamiento cinta--puente (V19\_Roz); fatiga con V19\_V2 caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
 \item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
 \item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
-\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18; techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto entre todas las posiciones y combinaciones del caso I. \hfill\textit{Decisión interna D-TR9, D-101}
+\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18 (barra en el fin de la ranura, 443; chapa en el extremo de la barra con la tensión nominal en la sección de Whitmore, 345 con el extremo del filete de calidad especial; cordón o riel en el extremo de una chapa, 442); techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto dentro de cada combinación del caso I, recorriendo las 7 posiciones del carro (batch). \hfill\textit{Decisión interna D-TR9, D-101}
 \item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 \item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
@@ -435,31 +435,34 @@ Chapa G4 (cruz vertical): borde junto a la columna & interacción & 1,00 & 0{,}0
 \caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
 \begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4) & -77{,}9 & -22{,}0 & 0{,}28 & 73{,}7 & 1{,}06 & 0{,}97 & \nocumple\\
-Filete transversal--R-ALA -- tensión normal (448, K4) & 47{,}1 & 15{,}6 & 0{,}33 & 65{,}5 & 0{,}72 & 0{,}72 & \cumple\\
-Barra de G8 en el fin de la ranura (443, K4) & 24{,}1 & -6{,}2 & -0{,}26 & 35{,}7 & 0{,}67 & 0{,}67 & \cumple\\
-Barra de G5 en el fin de la ranura (443, K4) & -45{,}7 & -17{,}4 & 0{,}38 & 82{,}5 & 0{,}55 & 0{,}55 & \cumple\\
-Filete G4--transversal -- tensión normal (451, K4) & -28{,}4 & -3{,}8 & 0{,}13 & 62{,}5 & 0{,}45 & 0{,}45 & \cumple\\
-Filetes barra--G8 -- corte & -49{,}3 & -16{,}3 & 0{,}33 & 113{,}0 & 0{,}44 & 0{,}44 & \cumple\\
-Filete columna--ala del HEB -- tensión normal (448, K4) & -17{,}4 & 4{,}7 & -0{,}27 & 43{,}0 & 0{,}40 & 0{,}40 & \cumple\\
-Filete G8--riel -- tensión normal (451, K4) & 13{,}1 & -4{,}4 & -0{,}33 & 33{,}9 & 0{,}39 & 0{,}39 & \cumple\\
-Filetes barra--G5 -- corte & -34{,}6 & -13{,}4 & 0{,}39 & 113{,}0 & 0{,}31 & 0{,}30 & \cumple\\
-Filete G5--riel -- tensión normal (451, K4) & -24{,}6 & -9{,}5 & 0{,}39 & 83{,}3 & 0{,}30 & 0{,}30 & \cumple\\
-Filete G8--riel -- corte & -26{,}6 & -8{,}7 & 0{,}33 & 113{,}0 & 0{,}24 & 0{,}24 & \cumple\\
-Barra de G4 en el fin de la ranura (443, K4) & -13{,}1 & -0{,}9 & 0{,}07 & 57{,}6 & 0{,}23 & 0{,}23 & \cumple\\
-Filete G8--columna -- corte & -22{,}5 & -7{,}3 & 0{,}32 & 113{,}0 & 0{,}20 & 0{,}20 & \cumple\\
-Filete G5--riel -- corte & -15{,}8 & -6{,}0 & 0{,}38 & 113{,}0 & 0{,}14 & 0{,}14 & \cumple\\
-Filetes barra--G5 -- tensión normal (448, K4) & 2{,}8 & -2{,}8 & -0{,}98 & 23{,}9 & 0{,}12 & 0{,}12 & \cumple\\
-Filete G8--columna -- tensión normal (451, K4) & 4{,}1 & -1{,}1 & -0{,}26 & 35{,}7 & 0{,}12 & 0{,}12 & \cumple\\
-Filete G5--transversal -- tensión normal (451, K4) & -9{,}3 & -3{,}5 & 0{,}38 & 82{,}5 & 0{,}11 & 0{,}11 & \cumple\\
-Filete G5--transversal -- corte & -11{,}6 & -4{,}4 & 0{,}38 & 113{,}0 & 0{,}10 & 0{,}10 & \cumple\\
+Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4) & -77{,}8 & -23{,}4 & 0{,}30 & 75{,}3 & 1{,}03 & 0{,}95 & \nocumple\\
+Chapa G8: chapa en el extremo de la barra, sección de Whitmore (345, K3) & 40{,}3 & -33{,}5 & -0{,}83 & 44{,}7 & 0{,}90 & 0{,}90 & \cumple\\
+Filete transversal--R-ALA -- tensión normal (448, K4) & 47{,}1 & 16{,}2 & 0{,}34 & 67{,}0 & 0{,}70 & 0{,}70 & \cumple\\
+Barra de G8 en el fin de la ranura (443, K4) & 23{,}8 & -6{,}0 & -0{,}25 & 35{,}9 & 0{,}66 & 0{,}66 & \cumple\\
+Chapa G5: chapa en el extremo de la barra, sección de Whitmore (345, K3) & -83{,}2 & -34{,}3 & 0{,}41 & 130{,}0 & 0{,}64 & 0{,}64 & \cumple\\
+Barra de G5 en el fin de la ranura (443, K4) & -45{,}7 & -18{,}0 & 0{,}39 & 84{,}3 & 0{,}54 & 0{,}53 & \cumple\\
+Filete G4--transversal -- tensión normal (451, K4) & -28{,}4 & -3{,}8 & 0{,}13 & 62{,}7 & 0{,}45 & 0{,}45 & \cumple\\
+Filetes barra--G8 -- corte & -49{,}3 & -16{,}9 & 0{,}34 & 113{,}0 & 0{,}44 & 0{,}44 & \cumple\\
+Filete columna--ala del HEB -- tensión normal (448, K4) & -16{,}0 & 4{,}7 & -0{,}29 & 41{,}9 & 0{,}38 & 0{,}38 & \cumple\\
+Filete G8--riel -- tensión normal (451, K4) & 13{,}1 & -3{,}9 & -0{,}29 & 34{,}7 & 0{,}38 & 0{,}38 & \cumple\\
+Filetes barra--G5 -- corte & -34{,}6 & -13{,}8 & 0{,}40 & 113{,}0 & 0{,}31 & 0{,}30 & \cumple\\
+Filete G5--riel -- tensión normal (451, K4) & -24{,}6 & -10{,}0 & 0{,}41 & 85{,}7 & 0{,}29 & 0{,}29 & \cumple\\
+Chapa G4: chapa en el extremo de la barra, sección de Whitmore (345, K3) & -19{,}1 & 3{,}3 & -0{,}17 & 78{,}8 & 0{,}24 & 0{,}24 & \cumple\\
+Filete G8--riel -- corte & -26{,}6 & -9{,}0 & 0{,}34 & 113{,}0 & 0{,}24 & 0{,}24 & \cumple\\
+Barra de G4 en el fin de la ranura (443, K4) & -13{,}4 & -1{,}2 & 0{,}09 & 58{,}8 & 0{,}23 & 0{,}23 & \cumple\\
+Filete G8--columna -- corte & -22{,}5 & -7{,}6 & 0{,}34 & 113{,}0 & 0{,}20 & 0{,}20 & \cumple\\
+Filete G5--riel -- corte & -15{,}8 & -6{,}2 & 0{,}40 & 113{,}0 & 0{,}14 & 0{,}14 & \cumple\\
+Filete G8--columna -- tensión normal (451, K4) & 4{,}1 & -1{,}0 & -0{,}25 & 35{,}9 & 0{,}11 & 0{,}11 & \cumple\\
+Filete G5--transversal -- tensión normal (451, K4) & -9{,}3 & -3{,}6 & 0{,}39 & 84{,}3 & 0{,}11 & 0{,}11 & \cumple\\
+Filete G5--transversal -- corte & -11{,}6 & -4{,}6 & 0{,}39 & 113{,}0 & 0{,}10 & 0{,}10 & \cumple\\
 Filete G4--transversal -- corte & -10{,}3 & -0{,}9 & 0{,}09 & 104{,}3 & 0{,}10 & 0{,}10 & \cumple\\
-Filetes barra--G4 -- corte & -9{,}4 & -1{,}0 & 0{,}10 & 105{,}3 & 0{,}09 & 0{,}09 & \cumple\\
-Filetes barra--G8 -- tensión normal (448, K4) & 2{,}7 & -1{,}2 & -0{,}45 & 31{,}0 & 0{,}09 & 0{,}09 & \cumple\\
-Filete G4--columna -- corte & -7{,}3 & -0{,}7 & 0{,}09 & 104{,}5 & 0{,}07 & 0{,}07 & \cumple\\
-Filete G4--columna -- tensión normal (451, K4) & -2{,}8 & -0{,}2 & 0{,}07 & 57{,}6 & 0{,}05 & 0{,}05 & \cumple\\
-Filetes barra--G4 -- tensión normal (448, K4) & -1{,}0 & 0{,}3 & -0{,}24 & 43{,}5 & 0{,}02 & 0{,}02 & \cumple\\
-Filete columna--ala del HEB -- corte & -0{,}5 & -0{,}0 & 0{,}05 & 102{,}0 & 0{,}00 & 0{,}00 & \cumple\\
+Filetes barra--G4 -- corte & -9{,}4 & -1{,}0 & 0{,}11 & 105{,}4 & 0{,}09 & 0{,}09 & \cumple\\
+Filetes barra--G8 -- tensión normal (451, K4) & 2{,}7 & -1{,}2 & -0{,}45 & 31{,}0 & 0{,}09 & 0{,}09 & \cumple\\
+Filetes barra--G5 -- tensión normal (451, K4) & -2{,}8 & 1{,}7 & -0{,}63 & 34{,}2 & 0{,}08 & 0{,}08 & \cumple\\
+Filete G4--columna -- corte & -7{,}3 & -0{,}7 & 0{,}09 & 104{,}6 & 0{,}07 & 0{,}07 & \cumple\\
+Filete G4--columna -- tensión normal (451, K4) & -2{,}9 & -0{,}3 & 0{,}09 & 58{,}8 & 0{,}05 & 0{,}05 & \cumple\\
+Filetes barra--G4 -- tensión normal (451, K4) & -1{,}0 & 0{,}2 & -0{,}25 & 43{,}4 & 0{,}02 & 0{,}02 & \cumple\\
+Filete columna--ala del HEB -- corte & -0{,}5 & -0{,}0 & 0{,}06 & 102{,}6 & 0{,}00 & 0{,}00 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. Para cada chequeo se recorren los 16 nudos, las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación.
@@ -746,82 +749,91 @@ U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\ri
 
 Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
-Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)}{Rueda Izq - Centro Derecho, LC~10, nudo N25}{77{,}9 MPa}{73{,}7 MPa}{1{,}06}{\nobox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -77{,}9\MPa,\quad \sigma_{otro} = -22{,}0\MPa,\quad \kappa = 0{,}282\\[2pt]
-\text{admisible} &= 73{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}057}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete transversal--R-ALA -- tensión normal (448, K4)}{Centrado, LC~8, nudo N369}{47{,}1 MPa}{65{,}5 MPa}{0{,}72}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 47{,}1\MPa,\quad \sigma_{otro} = 15{,}6\MPa,\quad \kappa = 0{,}331\\[2pt]
-\text{admisible} &= 65{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}719}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Barra de G8 en el fin de la ranura (443, K4)}{Rueda Der - Centro Izquierdo, LC~11, nudo N42}{24{,}1 MPa}{35{,}7 MPa}{0{,}67}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 24{,}1\MPa,\quad \sigma_{otro} = -6{,}2\MPa,\quad \kappa = -0{,}259\\[2pt]
-\text{admisible} &= 35{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}674}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Barra de G5 en el fin de la ranura (443, K4)}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{45{,}7 MPa}{82{,}5 MPa}{0{,}55}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -45{,}7\MPa,\quad \sigma_{otro} = -17{,}4\MPa,\quad \kappa = 0{,}380\\[2pt]
-\text{admisible} &= 82{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}554}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete G4--transversal -- tensión normal (451, K4)}{Derecha-Centro, LC~13, nudo N25}{28{,}4 MPa}{62{,}5 MPa}{0{,}45}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -28{,}4\MPa,\quad \sigma_{otro} = -3{,}8\MPa,\quad \kappa = 0{,}133\\[2pt]
-\text{admisible} &= 62{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}454}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+Para cada punto se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
+\chequeo{Riel HEB, ala inferior bajo el alma, en el extremo de G8 (442, K4)}{Rueda Izq - Centro Derecho, LC~13, nudo N25}{77{,}8 MPa}{75{,}3 MPa}{1{,}03}{\nobox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -77{,}8\MPa,\quad \sigma_{otro} = -23{,}4\MPa,\quad \kappa = 0{,}300\\[2pt]
+\text{admisible} &= 75{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}034}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Chapa G8: chapa en el extremo de la barra, sección de Whitmore (345, K3)}{Rueda Der - Centro Izquierdo, LC~9, nudo N25}{40{,}3 MPa}{44{,}7 MPa}{0{,}90}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 40{,}3\MPa,\quad \sigma_{otro} = -33{,}5\MPa,\quad \kappa = -0{,}832\\[2pt]
+\text{admisible} &= 44{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}900}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11}
+\chequeo{Filete transversal--R-ALA -- tensión normal (448, K4)}{Centrado, LC~8, nudo N369}{47{,}1 MPa}{67{,}0 MPa}{0{,}70}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 47{,}1\MPa,\quad \sigma_{otro} = 16{,}2\MPa,\quad \kappa = 0{,}344\\[2pt]
+\text{admisible} &= 67{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}703}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Barra de G8 en el fin de la ranura (443, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N42}{23{,}8 MPa}{35{,}9 MPa}{0{,}66}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 23{,}8\MPa,\quad \sigma_{otro} = -6{,}0\MPa,\quad \kappa = -0{,}252\\[2pt]
+\text{admisible} &= 35{,}9\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}661}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Chapa G5: chapa en el extremo de la barra, sección de Whitmore (345, K3)}{Derecha-Centro, LC~11, nudo N40}{83{,}2 MPa}{130{,}0 MPa}{0{,}64}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -83{,}2\MPa,\quad \sigma_{otro} = -34{,}3\MPa,\quad \kappa = 0{,}413\\[2pt]
+\text{admisible} &= 130{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}640}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11}
+\chequeo{Barra de G5 en el fin de la ranura (443, K4)}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{45{,}7 MPa}{84{,}3 MPa}{0{,}54}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -45{,}7\MPa,\quad \sigma_{otro} = -18{,}0\MPa,\quad \kappa = 0{,}393\\[2pt]
+\text{admisible} &= 84{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}542}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G4--transversal -- tensión normal (451, K4)}{Derecha-Centro, LC~13, nudo N25}{28{,}4 MPa}{62{,}7 MPa}{0{,}45}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -28{,}4\MPa,\quad \sigma_{otro} = -3{,}8\MPa,\quad \kappa = 0{,}135\\[2pt]
+\text{admisible} &= 62{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}453}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filetes barra--G8 -- corte}{Derecha, LC~8, nudo N35}{49{,}3 MPa}{113{,}0 MPa}{0{,}44}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -49{,}3\MPa,\quad \sigma_{otro} = -16{,}3\MPa,\quad \kappa = 0{,}330\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -49{,}3\MPa,\quad \sigma_{otro} = -16{,}9\MPa,\quad \kappa = 0{,}344\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}436}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filete columna--ala del HEB -- tensión normal (448, K4)}{Derecha, LC~11, nudo N40}{17{,}4 MPa}{43{,}0 MPa}{0{,}40}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -17{,}4\MPa,\quad \sigma_{otro} = 4{,}7\MPa,\quad \kappa = -0{,}271\\[2pt]
-\text{admisible} &= 43{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}405}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete G8--riel -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~11, nudo N42}{13{,}1 MPa}{33{,}9 MPa}{0{,}39}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 13{,}1\MPa,\quad \sigma_{otro} = -4{,}4\MPa,\quad \kappa = -0{,}335\\[2pt]
-\text{admisible} &= 33{,}9\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}385}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete columna--ala del HEB -- tensión normal (448, K4)}{Derecha, LC~13, nudo N40}{16{,}0 MPa}{41{,}9 MPa}{0{,}38}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -16{,}0\MPa,\quad \sigma_{otro} = 4{,}7\MPa,\quad \kappa = -0{,}294\\[2pt]
+\text{admisible} &= 41{,}9\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}383}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G8--riel -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~11, nudo N42}{13{,}1 MPa}{34{,}7 MPa}{0{,}38}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 13{,}1\MPa,\quad \sigma_{otro} = -3{,}9\MPa,\quad \kappa = -0{,}295\\[2pt]
+\text{admisible} &= 34{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}376}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filetes barra--G5 -- corte}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{34{,}6 MPa}{113{,}0 MPa}{0{,}31}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -34{,}6\MPa,\quad \sigma_{otro} = -13{,}4\MPa,\quad \kappa = 0{,}387\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -34{,}6\MPa,\quad \sigma_{otro} = -13{,}8\MPa,\quad \kappa = 0{,}399\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}306}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filete G5--riel -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N42}{24{,}6 MPa}{83{,}3 MPa}{0{,}30}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -24{,}6\MPa,\quad \sigma_{otro} = -9{,}5\MPa,\quad \kappa = 0{,}386\\[2pt]
-\text{admisible} &= 83{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}295}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G5--riel -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N42}{24{,}6 MPa}{85{,}7 MPa}{0{,}29}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -24{,}6\MPa,\quad \sigma_{otro} = -10{,}0\MPa,\quad \kappa = 0{,}405\\[2pt]
+\text{admisible} &= 85{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}287}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Chapa G4: chapa en el extremo de la barra, sección de Whitmore (345, K3)}{Izquierda, LC~8, nudo N39}{19{,}1 MPa}{78{,}8 MPa}{0{,}24}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -19{,}1\MPa,\quad \sigma_{otro} = 3{,}3\MPa,\quad \kappa = -0{,}173\\[2pt]
+\text{admisible} &= 78{,}8\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}242}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11}
 \chequeo{Filete G8--riel -- corte}{Derecha, LC~8, nudo N35}{26{,}6 MPa}{113{,}0 MPa}{0{,}24}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -26{,}6\MPa,\quad \sigma_{otro} = -8{,}7\MPa,\quad \kappa = 0{,}325\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -26{,}6\MPa,\quad \sigma_{otro} = -9{,}0\MPa,\quad \kappa = 0{,}339\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}235}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Barra de G4 en el fin de la ranura (443, K4)}{Izquierda-Centro, LC~10, nudo N42}{13{,}1 MPa}{57{,}6 MPa}{0{,}23}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -13{,}1\MPa,\quad \sigma_{otro} = -0{,}9\MPa,\quad \kappa = 0{,}066\\[2pt]
-\text{admisible} &= 57{,}6\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}227}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Barra de G4 en el fin de la ranura (443, K4)}{Derecha-Centro, LC~13, nudo N25}{13{,}4 MPa}{58{,}8 MPa}{0{,}23}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -13{,}4\MPa,\quad \sigma_{otro} = -1{,}2\MPa,\quad \kappa = 0{,}092\\[2pt]
+\text{admisible} &= 58{,}8\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}227}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filete G8--columna -- corte}{Derecha, LC~8, nudo N35}{22{,}5 MPa}{113{,}0 MPa}{0{,}20}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -22{,}5\MPa,\quad \sigma_{otro} = -7{,}3\MPa,\quad \kappa = 0{,}323\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -22{,}5\MPa,\quad \sigma_{otro} = -7{,}6\MPa,\quad \kappa = 0{,}338\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}200}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
 \chequeo{Filete G5--riel -- corte}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{15{,}8 MPa}{113{,}0 MPa}{0{,}14}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -15{,}8\MPa,\quad \sigma_{otro} = -6{,}0\MPa,\quad \kappa = 0{,}382\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -15{,}8\MPa,\quad \sigma_{otro} = -6{,}2\MPa,\quad \kappa = 0{,}395\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}139}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filetes barra--G5 -- tensión normal (448, K4)}{Izquierda, LC~8, nudo N39}{2{,}8 MPa}{23{,}9 MPa}{0{,}12}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 2{,}8\MPa,\quad \sigma_{otro} = -2{,}8\MPa,\quad \kappa = -0{,}984\\[2pt]
-\text{admisible} &= 23{,}9\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}118}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete G8--columna -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~11, nudo N42}{4{,}1 MPa}{35{,}7 MPa}{0{,}12}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 4{,}1\MPa,\quad \sigma_{otro} = -1{,}1\MPa,\quad \kappa = -0{,}259\\[2pt]
-\text{admisible} &= 35{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}115}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete G5--transversal -- tensión normal (451, K4)}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{9{,}3 MPa}{82{,}5 MPa}{0{,}11}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}3\MPa,\quad \sigma_{otro} = -3{,}5\MPa,\quad \kappa = 0{,}380\\[2pt]
-\text{admisible} &= 82{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}112}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G8--columna -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N42}{4{,}1 MPa}{35{,}9 MPa}{0{,}11}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 4{,}1\MPa,\quad \sigma_{otro} = -1{,}0\MPa,\quad \kappa = -0{,}252\\[2pt]
+\text{admisible} &= 35{,}9\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}113}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G5--transversal -- tensión normal (451, K4)}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{9{,}3 MPa}{84{,}3 MPa}{0{,}11}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}3\MPa,\quad \sigma_{otro} = -3{,}6\MPa,\quad \kappa = 0{,}393\\[2pt]
+\text{admisible} &= 84{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}110}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
 \chequeo{Filete G5--transversal -- corte}{Rueda Izq - Centro Derecho, LC~8, nudo N41}{11{,}6 MPa}{113{,}0 MPa}{0{,}10}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -11{,}6\MPa,\quad \sigma_{otro} = -4{,}4\MPa,\quad \kappa = 0{,}380\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -11{,}6\MPa,\quad \sigma_{otro} = -4{,}6\MPa,\quad \kappa = 0{,}393\\[2pt]
 \text{admisible} &= 113{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}103}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
 \chequeo{Filete G4--transversal -- corte}{Derecha-Centro, LC~13, nudo N25}{10{,}3 MPa}{104{,}3 MPa}{0{,}10}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -10{,}3\MPa,\quad \sigma_{otro} = -0{,}9\MPa,\quad \kappa = 0{,}087\\[2pt]
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -10{,}3\MPa,\quad \sigma_{otro} = -0{,}9\MPa,\quad \kappa = 0{,}088\\[2pt]
 \text{admisible} &= 104{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}099}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filetes barra--G4 -- corte}{Derecha-Centro, LC~13, nudo N25}{9{,}4 MPa}{105{,}3 MPa}{0{,}09}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}4\MPa,\quad \sigma_{otro} = -1{,}0\MPa,\quad \kappa = 0{,}104\\[2pt]
-\text{admisible} &= 105{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}090}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filetes barra--G8 -- tensión normal (448, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N369}{2{,}7 MPa}{31{,}0 MPa}{0{,}09}{\okbox}
+\chequeo{Filetes barra--G4 -- corte}{Derecha-Centro, LC~13, nudo N25}{9{,}4 MPa}{105{,}4 MPa}{0{,}09}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}4\MPa,\quad \sigma_{otro} = -1{,}0\MPa,\quad \kappa = 0{,}105\\[2pt]
+\text{admisible} &= 105{,}4\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}090}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
+\chequeo{Filetes barra--G8 -- tensión normal (451, K4)}{Rueda Der - Centro Izquierdo, LC~8, nudo N369}{2{,}7 MPa}{31{,}0 MPa}{0{,}09}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 2{,}7\MPa,\quad \sigma_{otro} = -1{,}2\MPa,\quad \kappa = -0{,}453\\[2pt]
-\text{admisible} &= 31{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}087}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete G4--columna -- corte}{Derecha-Centro, LC~13, nudo N25}{7{,}3 MPa}{104{,}5 MPa}{0{,}07}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -7{,}3\MPa,\quad \sigma_{otro} = -0{,}7\MPa,\quad \kappa = 0{,}090\\[2pt]
-\text{admisible} &= 104{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}070}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
-\chequeo{Filete G4--columna -- tensión normal (451, K4)}{Izquierda-Centro, LC~10, nudo N42}{2{,}8 MPa}{57{,}6 MPa}{0{,}05}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -2{,}8\MPa,\quad \sigma_{otro} = -0{,}2\MPa,\quad \kappa = 0{,}066\\[2pt]
-\text{admisible} &= 57{,}6\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}049}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filetes barra--G4 -- tensión normal (448, K4)}{Izquierda, LC~13, nudo N39}{1{,}0 MPa}{43{,}5 MPa}{0{,}02}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -1{,}0\MPa,\quad \sigma_{otro} = 0{,}3\MPa,\quad \kappa = -0{,}243\\[2pt]
-\text{admisible} &= 43{,}5\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}024}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete columna--ala del HEB -- corte}{Centrado, LC~8, nudo N369}{0{,}5 MPa}{102{,}0 MPa}{0{,}00}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}5\MPa,\quad \sigma_{otro} = -0{,}0\MPa,\quad \kappa = 0{,}053\\[2pt]
-\text{admisible} &= 102{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}005}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
+\text{admisible} &= 31{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}087}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filetes barra--G5 -- tensión normal (451, K4)}{Izquierda, LC~10, nudo N39}{2{,}8 MPa}{34{,}2 MPa}{0{,}08}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -2{,}8\MPa,\quad \sigma_{otro} = 1{,}7\MPa,\quad \kappa = -0{,}630\\[2pt]
+\text{admisible} &= 34{,}2\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}081}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete G4--columna -- corte}{Derecha-Centro, LC~13, nudo N25}{7{,}3 MPa}{104{,}6 MPa}{0{,}07}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -7{,}3\MPa,\quad \sigma_{otro} = -0{,}7\MPa,\quad \kappa = 0{,}092\\[2pt]
+\text{admisible} &= 104{,}6\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}070}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
+\chequeo{Filete G4--columna -- tensión normal (451, K4)}{Derecha-Centro, LC~13, nudo N25}{2{,}9 MPa}{58{,}8 MPa}{0{,}05}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -2{,}9\MPa,\quad \sigma_{otro} = -0{,}3\MPa,\quad \kappa = 0{,}092\\[2pt]
+\text{admisible} &= 58{,}8\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}049}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filetes barra--G4 -- tensión normal (451, K4)}{Izquierda, LC~12, nudo N39}{1{,}0 MPa}{43{,}4 MPa}{0{,}02}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -1{,}0\MPa,\quad \sigma_{otro} = 0{,}2\MPa,\quad \kappa = -0{,}252\\[2pt]
+\text{admisible} &= 43{,}4\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}022}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 451 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete columna--ala del HEB -- corte}{Centrado, LC~8, nudo N369}{0{,}5 MPa}{102{,}6 MPa}{0{,}00}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}5\MPa,\quad \sigma_{otro} = -0{,}0\MPa,\quad \kappa = 0{,}061\\[2pt]
+\text{admisible} &= 102{,}6\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}005}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

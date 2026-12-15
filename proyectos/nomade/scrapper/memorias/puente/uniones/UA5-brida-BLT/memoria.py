@@ -195,7 +195,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} placa del puente BLT-G (½″, F-24), con las cartelas BLT-G-G1 (cruz de piso) y BLT-G-G2 (diagonal Pratt); base BLT-UT (1¼″, F-36) roscada M20 y soldada a la cara de la testera; ocho bulones M20 10.9 pretensados.
 \item \textbf{Modos de falla:} bulones (tracción, corte, interacción y deslizamiento), placa G (aplastamiento, desgarro, corte y flexión), base UT (flexión y barrido de la rosca), filete base--testera y, si corresponde, filetes cartela--placa; fatiga de los filetes. Separaciones y distancias a borde.
-\item \textbf{Fuera del alcance:} filetes barra--chapa, cartela--cordón y cordón--placa G, y los modos de las barras en la unión (memoria del nudo tipo H, NS-8); el alma de la testera (pieza comercial, Fabricante).
+\item \textbf{Fuera del alcance:} filetes barra--chapa, cartela--cordón y cordón--placa G, y los modos de las barras en la unión (memoria del nudo NS-8, NS-8); el alma de la testera (pieza comercial, Fabricante).
 \end{itemize}
 """)
     A(r"\begin{figure}[H]\centering" + esquema_frente() +
@@ -435,7 +435,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
                   rf"\text{{ISO: }}\tau_w &= q/a = {fm(r['tw'],1)}\MPa,\ \tau_{{w,adm}}\nu = {fm(r['iso'],1)}\MPa,\ U_{{ISO}} = {fm(r['Uiso'],3)},\ n = {fm(NU[r['caso']]/r['Uiso'],2)}"),
                'AISC 360-22 J2.4 (J2-4, $k_{ds}=1$); ISO 5049-1 t.~10 (control)'))
     if not K.CARTELAS:
-        A(r"\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo tipo H (NS-8), Rev.~0, con las fuerzas de interfaz de su método (cordón como interfaz rígida): G2--G DCR 0,53 estático y 0,73 a fatiga; G1--G 0,23 y 0,39; borde de G2 sobre G 0,07. Esos valores dependen de la interfaz rígida adoptada allí (interpretación I-H1 de esa memoria): con la placa G como interfaz rígida, el filete G2--G pasa a 1,32 estático y 2,40 a fatiga.")
+        A(r"\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo NS-8, Rev.~0, con las fuerzas de interfaz de su método (cordón como interfaz rígida): G2--G DCR 0,53 estático y 0,73 a fatiga; G1--G 0,23 y 0,39; borde de G2 sobre G 0,07. Esos valores dependen de la interfaz rígida adoptada allí (interpretación I-H1 de esa memoria): con la placa G como interfaz rígida, el filete G2--G pasa a 1,32 estático y 2,40 a fatiga.")
     A(r"""\tema{Geometría de los bulones}
 """ + tabla('Requisito & Valor & Límite & Origen', [
         rf"Separación mínima entre centros & {fm(GEO['s_min'],1)} mm & $\ge 3d$ = 60 mm (preferida; mín. $2\tfrac23 d$) & AISC J3.3",
@@ -447,7 +447,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 
     # ================================================================ 7. fatiga
     A(r"""\section{Verificación a fatiga}
-\textbf{Clase.} Con $N=2{,}19\cdot10^6$ ciclos en la vida (4,88$\cdot10^5$ pasadas y 1,70$\cdot10^6$ arranques del puente) la clase es C (ISO 5049-1 §7.2.1; base común del puente). Cargas: V19\_V2, combinaciones 8--17 (caso I) divididas por 1,5; en cada punto del filete se toma el máximo y el valor extremo opuesto de todas las posiciones y combinaciones, $\kappa=\sigma_{mín}/\sigma_{máx}$.
+\textbf{Clase.} Con $N=2{,}19\cdot10^6$ ciclos en la vida (4,88$\cdot10^5$ pasadas y 1,70$\cdot10^6$ arranques del puente) la clase es C (ISO 5049-1 §7.2.1; base común del puente). Cargas: V19\_V2, combinaciones 8--17 (caso I) divididas por 1,5; en cada punto del filete se toma, dentro de cada combinación, el máximo y el valor extremo opuesto de las 7 posiciones del carro (batch; rige la combinación de mayor DCR), $\kappa=\sigma_{mín}/\sigma_{máx}$.
 
 \textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3). Se cumple §6.3 con la precarga controlada de 155~kN y las verificaciones de deslizamiento y tracción adicional de la sección anterior.
 
@@ -479,11 +479,11 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 \item Confirmar en el CAD los ocho agujeros Ø22 sin rosca en el alma de la testera (S-UA5-03) o un bulón más corto que no la alcance; con el M20$\times$60 actual el STEP muestra interferencia.
 \item Comprar el bulón con rosca hasta 16,8~mm bajo la cabeza como máximo (S-UA5-03): con caña lisa más larga no entra en la base.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
-\item Dependencia con la memoria del nudo H: si su interfaz rígida (I-H1) pasa a la placa G, el filete G2--G no verifica (1,32 estático; 2,40 a fatiga).
+\item Dependencia con la memoria del nudo NS-8: si su interfaz rígida (I-H1) pasa a la placa G, el filete G2--G no verifica (1,32 estático; 2,40 a fatiga).
 \item Revisión independiente (normas de trabajo §15).
 \end{enumerate}
 
-\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-503:2012 y U 500-42:2000. Memoria del nudo tipo H (NS-8) del puente.
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-503:2012 y U 500-42:2000. Memoria del nudo NS-8 del puente.
 """)
     for s in t:
         d.add(s)

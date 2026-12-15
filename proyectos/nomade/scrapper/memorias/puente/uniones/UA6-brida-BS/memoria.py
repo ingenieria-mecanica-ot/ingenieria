@@ -464,7 +464,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
 
     # 7 fatiga
     d.add(r"""\section{Verificación a fatiga}
-Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma el ciclo con todas las posiciones y combinaciones del caso I divididas por 1,5; $\sigma_{\max}$ es el valor de mayor módulo y $\kappa = \sigma_{otro}/\sigma_{\max}$. Componentes del mismo método elástico de la estática: $\sigma_\perp$ normal a la chapa de apoyo y $\tau_\parallel$, $\tau_\perp$ en su plano. Los bulones pretensados según §6.3 no requieren verificación (ISO 5049-1 §7.3).
+Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma el ciclo dentro de cada combinación del caso I, con las 7 posiciones del carro (batch; rige la combinación de mayor DCR) divididas por 1,5; $\sigma_{\max}$ es el valor de mayor módulo y $\kappa = \sigma_{otro}/\sigma_{\max}$. Componentes del mismo método elástico de la estática: $\sigma_\perp$ normal a la chapa de apoyo y $\tau_\parallel$, $\tau_\perp$ en su plano. Los bulones pretensados según §6.3 no requieren verificación (ISO 5049-1 §7.3).
 """)
     for tit, r, r35 in fat_rows[:5]:
         d.add(chequeo(tit, f"{esc(r['pos'].title())}, LC~{r['lc']}, nudo {r['nudo']}", f"{fm(abs(r['smax']),1)} MPa", f"{fm(r['cap'],1)} MPa", r['dcr']))

@@ -262,7 +262,7 @@ Resistencia (AISC 360-22): Pared del tubo a corte & 0{,}38 & \cumple\\
 Resistencia (AISC 360-22): Filetes G1 y N1 -- G & 0{,}35 & \cumple\\
 Resistencia (AISC 360-22): Filetes tubo--G1 & 0{,}34 & \cumple\\
 Control ISO 5049-1 §6.3: deslizamiento & 0{,}16 & \cumple\\
-Fatiga (ISO 5049-1 §7): G1 y N1--G, $\sigma_\perp$ (451, K4) & 0{,}63 & \cumple\\
+Fatiga (ISO 5049-1 §7): G1 y N1--G, $\sigma_\perp$ (451, K4) & 0{,}58 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -520,12 +520,12 @@ Bulón a tracción y corte & J3.8 & Izquierda, LC 55 (III), B & 0{,}008 & 0{,}00
 \caption{Fatiga ISO 5049-1 §7, clase C, tensiones de servicio en MPa.}
 \begin{tabular}{@{}p{4.6cm}ccccccc@{}}\toprule
 Filete (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-\textbf{G1 y N1--G, $\sigma_\perp$ (451, K4)} & -49{,}6 & -17{,}6 & 0{,}35 & 79{,}4 & 0{,}625 & 0{,}625 & \cumple\\
-Tubo--G1, $\tau$ (t.24) & 48{,}8 & 20{,}1 & 0{,}41 & 113{,}0 & 0{,}432 & 0{,}432 & \cumple\\
-UT--testera, $\sigma_\perp$ (444, K4) & -29{,}5 & -11{,}8 & 0{,}40 & 85{,}1 & 0{,}347 & 0{,}347 & \cumple\\
-G1 y N1--G, $\tau$ (t.24) & 15{,}1 & 5{,}9 & 0{,}39 & 113{,}0 & 0{,}134 & 0{,}134 & \cumple\\
-Tubo--G1, $\sigma_\perp$ (448, K4) & 6{,}3 & 0{,}9 & 0{,}15 & 51{,}9 & 0{,}122 & 0{,}122 & \cumple\\
-UT--testera, $\tau$ (t.24) & 8{,}9 & 3{,}5 & 0{,}39 & 113{,}0 & 0{,}079 & 0{,}079 & \cumple\\
+\textbf{G1 y N1--G, $\sigma_\perp$ (451, K4)} & -49{,}6 & -20{,}0 & 0{,}40 & 85{,}6 & 0{,}580 & 0{,}580 & \cumple\\
+Tubo--G1, $\tau$ (t.24) & 48{,}8 & 22{,}5 & 0{,}46 & 113{,}0 & 0{,}432 & 0{,}432 & \cumple\\
+UT--testera, $\sigma_\perp$ (444, K4) & -29{,}4 & -13{,}1 & 0{,}45 & 90{,}4 & 0{,}326 & 0{,}326 & \cumple\\
+G1 y N1--G, $\tau$ (t.24) & 15{,}1 & 6{,}6 & 0{,}44 & 113{,}0 & 0{,}134 & 0{,}134 & \cumple\\
+UT--testera, $\tau$ (t.24) & 8{,}9 & 3{,}9 & 0{,}44 & 113{,}0 & 0{,}079 & 0{,}079 & \cumple\\
+Tubo--G1, $\sigma_\perp$ (448, K4) & 6{,}2 & 3{,}3 & 0{,}53 & 87{,}3 & 0{,}071 & 0{,}071 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 Factores: las combinaciones traen $\nu$; AISC usa $\phi$ de cada cláusula; el factor limpio $n$ de cada paso es la resistencia nominal sobre el esfuerzo sin $\nu$. El análisis del modelo es el Método de Análisis Directo (rigidez 0,8, Supuesto S-U08).
 \section{Demanda}\label{sec:dem}
@@ -661,25 +661,25 @@ U &= \boxed{0{,}214}\quad(\text{sin }\phi:\ 0{,}161);\quad n = \frac{\nu}{U/\phi
 \paso{Tracción adicional admisible}{$\varphi$ de t.15 con $l_g/d = 16{,}7/20$ (Interpretación I-UA7-9).}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}N_a &= \frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi} = \frac{0{,}12\cdot900\cdot245}{1{,}50\cdot0{,}423} = 41{,}7\ \mathrm{kN};\quad U_N = \frac{N/\nu}{N_a} = 0{,}000\\[2pt]
 U &= \max(U_T;U_N) = \boxed{0{,}159}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}
 \section{Verificación a fatiga}
-Clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos: 4{,}88$\cdot10^5$ pasadas y 1{,}70$\cdot10^6$ arranques; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Los bulones de alta resistencia pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
-\chequeo{Fatiga: G1 y N1--G, $\sigma_\perp$ (451, K4)}{Izquierda, LC 11, barra M272, variante B}{$|\sigma_{\max}| = 49{,}6$ MPa}{adm. = 79{,}4 MPa}{0{,}63}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-17{,}6}{-49{,}6} = 0{,}35\\[2pt]
-\sigma_D &= \boxed{79{,}4\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}625}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 451)}
+Clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos: 4{,}88$\cdot10^5$ pasadas y 1{,}70$\cdot10^6$ arranques; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Los bulones de alta resistencia pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3). El ciclo de cada punto se arma dentro de cada combinación del caso~I, recorriendo las 7 posiciones del carro (batch); rige la combinación de mayor DCR.
+\chequeo{Fatiga: G1 y N1--G, $\sigma_\perp$ (451, K4)}{Izquierda, LC 11, barra M272, variante B}{$|\sigma_{\max}| = 49{,}6$ MPa}{adm. = 85{,}6 MPa}{0{,}58}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-20{,}0}{-49{,}6} = 0{,}40\\[2pt]
+\sigma_D &= \boxed{85{,}6\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}580}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 451)}
 \chequeo{Fatiga: Tubo--G1, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 48{,}8$ MPa}{adm. = 113{,}0 MPa}{0{,}43}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{20{,}1}{48{,}8} = 0{,}41\\[2pt]
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{22{,}5}{48{,}8} = 0{,}46\\[2pt]
 \tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}432}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
-\chequeo{Fatiga: UT--testera, $\sigma_\perp$ (444, K4)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 29{,}5$ MPa}{adm. = 85{,}1 MPa}{0{,}35}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-11{,}8}{-29{,}5} = 0{,}40\\[2pt]
-\sigma_D &= \boxed{85{,}1\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}347}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 444)}
+\chequeo{Fatiga: UT--testera, $\sigma_\perp$ (444, K4)}{Izquierda, LC 11, barra M272, variante A}{$|\sigma_{\max}| = 29{,}4$ MPa}{adm. = 90{,}4 MPa}{0{,}33}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{-13{,}1}{-29{,}4} = 0{,}45\\[2pt]
+\sigma_D &= \boxed{90{,}4\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}326}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 444)}
 \chequeo{Fatiga: G1 y N1--G, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 15{,}1$ MPa}{adm. = 113{,}0 MPa}{0{,}13}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{5{,}9}{15{,}1} = 0{,}39\\[2pt]
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{6{,}6}{15{,}1} = 0{,}44\\[2pt]
 \tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}134}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
-\chequeo{Fatiga: Tubo--G1, $\sigma_\perp$ (448, K4)}{Izquierda--centro, LC 10, barra M272, variante A}{$|\sigma_{\max}| = 6{,}3$ MPa}{adm. = 51{,}9 MPa}{0{,}12}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{0{,}9}{6{,}3} = 0{,}15\\[2pt]
-\sigma_D &= \boxed{51{,}9\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}122}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 448)}
 \chequeo{Fatiga: UT--testera, $\tau$ (t.24)}{Izquierda, LC 8, barra M272, variante A}{$|\sigma_{\max}| = 8{,}9$ MPa}{adm. = 113{,}0 MPa}{0{,}08}{\okbox}
-\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{3{,}5}{8{,}9} = 0{,}39\\[2pt]
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{3{,}9}{8{,}9} = 0{,}44\\[2pt]
 \tau_D &= \boxed{113{,}0\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}079}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
+\chequeo{Fatiga: Tubo--G1, $\sigma_\perp$ (448, K4)}{Derecha, LC 8, barra M265, variante A}{$|\sigma_{\max}| = 6{,}2$ MPa}{adm. = 87{,}3 MPa}{0{,}07}{\okbox}
+\paso{Ciclo y resistencia}{Mayor y menor valor del mismo punto del filete en las 7 posiciones $\times$ LC 8--17, $\div1{,}5$.}{\par\vspace{3pt}\hspace*{1.4em}\adjustbox{max width=\dimexpr\linewidth-1.4em\relax}{$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{otro}}{\sigma_{\max}} = \frac{3{,}3}{6{,}2} = 0{,}53\\[2pt]
+\sigma_D &= \boxed{87{,}3\MPa};\quad U = \frac{|\sigma_{\max}|}{\mathrm{adm.}} = \boxed{0{,}071}\end{aligned}$}\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21, K4 (t.18 448)}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

@@ -135,7 +135,7 @@ d.add(r"""\section{Normas y documentos}
 \item[I-UA1-03] La junta física ($|u|\le79$\,mm, entre las bocas de los largueros) está entre los puntos donde llegan las otras barras ($|u|\ge104$\,mm, cartelas G2 y G9 del STEP): le corresponde el tramo de RISA entre los nudos $x=\pm63$ (barras M637--M640), sin cargas intermedias. Los momentos en cada sección salen de ese tramo con su propio corte. El sentido de $u$ (STEP) respecto de $x$ (RISA) no está definido: se evalúan los dos y gobierna el peor.
 \item[I-UA1-04] El momento $M_y$ pasa de EI al par de HI como una cupla de fuerzas en los dos planos de rozamiento (brazo $t^{EI}+t^{HI}$, juego cerrado), repartida por igual entre los 8 bulones. La tracción de cada bulón suma $V_z$, $T$ y $M_y$ en valor absoluto (lado seguro).
 \item[I-UA1-05] Par de HI (sección neta y tramo libre de 28\,mm): $M_y$ como cupla axial entre las dos HI, con sus extremos fijos al larguero H y al paquete apretado; $V_z$ por flexión doble de cada HI en el tramo libre. Se informa además el caso de chapas sueltas. En EI, $M_y$ lo toma EI sola en la sección neta (lado seguro); el paquete EI\,+\,2\,HI se informa como control.
-\item[I-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 y HI caso W21 (t.18). Las curvas W1 y W2 de la t.21 no están relevadas: se usa la K3, que queda por debajo en toda la t.21 (lado seguro); el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101) da la cota superior.
+\item[C-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 (curva W1) y HI caso W21 (curva W2), ISO 5049-1 t.18. Las curvas W1 y W2 de la t.21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}); rige además el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101).
 \item[I-UA1-07] Chapas a tracción y flexión: H2-1 con $F_{cb}=\phi_b M_n/S$ y $M_n=F_yZ\le1{,}6F_yS$ (J4.5 y F11.1). En la sección neta (rotura), $\phi=0{,}75$ y $F_u$ en los tres términos, con módulo resistente neto elástico (lado seguro).
 \item[I-UA1-08] Aplastamiento y desgarro: $l_c$ en la dirección de la fuerza, el menor de los dos sentidos; deformación en servicio considerada (J3-6a, J3-6c).
 \end{enumerate}
@@ -448,7 +448,7 @@ fe = F['EI_neta']
 d.add(r"""\section{Verificación a fatiga}\label{sec:fat}
 \textbf{Clase.} """ + f"Pasadas {fm(clase['pasadas'], 0)} y arranques {fm(clase['arranques'], 0)}: $N={fm(clase['N'], 0)}>6\\cdot10^5$, clase {clase['clase']}" + r""" (ISO 5049-1 §7.2.1; registro D-TR9).
 
-\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de toda la serie (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
+\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de la serie de las 7 posiciones de una misma combinación (batch) (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
 
 \textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3).
 """)
@@ -457,11 +457,6 @@ for k, t in FATK:
     d.add(chequeo(f'Fatiga: {t}', f"{NOMPOS[r['pos']]}, LC\\,{r['lc']} (caso I $\\div1{{,}}5$)", fm(r['smax'], 1) + '\\,MPa', fm(r['sD'], 1) + '\\,MPa', r['dcr']))
     d.add(paso(r['tipo'], al(rf"\kappa &= {fm(r['kappa'], 2)},\quad \sigma_D = {fm(r['sD'], 1)}\MPa,\quad \mathrm{{DCR}} = \frac{{|\sigma_{{max}}|}}{{\sigma_D}} = \boxed{{{fm(r['dcr'], 3)}}}"),
                'ISO 5049-1 §7.3, t.18, ' + ('t.24' if r['grp'] == 'tau' else 't.21'), ''))
-d.add(paso('Cota de las chapas perforadas con la curva real', al(
-    rf"\mathrm{{DCR}}^{{EI}}_{{min}} &= \frac{{|\sigma_{{max}}|}}{{F_y/\nu_I}} = \frac{{{fm(F['EI_neta']['smax'], 1)}}}{{{fm(K.FY / 1.5, 1)}}} = {fm(abs(F['EI_neta']['smax']) / (K.FY / 1.5), 3)},\quad \mathrm{{DCR}}^{{HI}}_{{min}} = {fm(abs(F['HI_neta']['smax']) / (K.FY / 1.5), 3)}",
-    rf"\mathrm{{DCR}}^{{EI}}_{{paquete}} &= {fm(F['EI_neta_paq']['dcr'], 3)}\ (\text{{K3}}),\quad {fm(abs(F['EI_neta_paq']['smax']) / (K.FY / 1.5), 3)}\ (\text{{techo}})"),
-    'ISO 5049-1 t.21; D-101; I-UA1-06',
-    'Ninguna curva W supera el techo: si con él el DCR pasa de 1, no verifica con ninguna curva. Entre la K3 y el techo queda la curva W real, sin relevar.'))
 
 # --------------------------------------------------------------------- 8. supuestos
 d.add(r"""\section{Supuestos vigentes}\label{sec:sup}
@@ -471,7 +466,7 @@ d.add(r"""\section{Supuestos vigentes}\label{sec:sup}
     r'S-PN2 & Corrida «Rueda izq.--centro der.» con contrapeso 40\,kN & Se informa con y sin ella & Todas',
     r'S-U08 & Análisis directo de la AISC en RISA & Rigidez 0,8\,EA y 0,8\,$\tau_b$EI, sin cargas nocionales & Todas'],
     '@{}p{1.6cm}p{5.2cm}p{5.6cm}p{2.8cm}@{}', 'Supuestos vigentes.', size='footnotesize'))
-d.add(r"""\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en EI neta aun con el techo de la t.21. La sección neta del par de HI depende de la curva W2 de la t.21, sin relevar.
+d.add(r"""\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en la sección neta de EI trabajando sola (caso W12, curva W1, en el techo de la t.21); con el paquete EI + 2 HI apretado trabajando junto, la sección neta de EI verifica. La sección neta del par de HI (caso W21, curva W2) verifica.
 
 \section*{Referencias}
 \begin{itemize}[nosep,leftmargin=1.3em]

@@ -276,10 +276,10 @@ Pared de la columna bajo E (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0{,}
 Pared de la columna bajo H (líneas de fluencia) (AISC K1.3, DG 24 t.7-2) & 0{,}38 & \cumple\\
 Punzonamiento de la pared de la columna (AISC J4.2(b)) & 0{,}17 & \cumple\\
 Separaciones y bordes (AISC J3.3--J3.6) & 0{,}95 & \cumple\\
-Fatiga ISO 5049-1: Chapa en el pie del filete (451, K4), chapa E & 1{,}08 & \nocumple\\
-\textbf{Fatiga ISO 5049-1: Filete, $\sigma_\perp$ (451, K4), chapa E} & 1{,}62 & \nocumple\\
+Fatiga ISO 5049-1: Chapa en el pie del filete (451, K4), chapa E & 0{,}99 & \cumple\\
+\textbf{Fatiga ISO 5049-1: Filete, $\sigma_\perp$ (451, K4), chapa E} & 1{,}48 & \nocumple\\
 Fatiga ISO 5049-1: Filete, $\tau_\parallel$ (t.24), chapa E & 0{,}25 & \cumple\\
-Fatiga ISO 5049-1: Chapa en los agujeros (W12; curva K4, I-EH6), chapa E & 0{,}28 & \cumple\\
+Fatiga ISO 5049-1: Chapa en los agujeros (W12, curva W1), chapa E & 0{,}06 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -332,7 +332,6 @@ I-EH2 & Deslizamiento AISC con $T_b = 155$~kN (precarga especificada) en lugar d
 I-EH3 & Bulón ISO 7412 10.9 tomado como Group 150 de la AISC (t.J3.2: $F_{nt}=780$, $F_{nv}=470$~MPa, rosca no excluida), como en la Decisión interna D-93.\\
 I-EH4 & Interacción lineal entre las dos direcciones de carga (bloque de corte, sección neta) y entre axial y flexión de la chapa en la cara del tubo.\\
 I-EH5 & Chapa comprimida en la cara del tubo con $K = 1{,}2$ (empotrada en la columna, giro impedido por la otra chapa en la línea de bulones, con desplazamiento lateral).\\
-I-EH6 & Fatiga de la chapa agujereada (t.18, W12) con la curva K4 de la t.21, menor que la de W1 (lado seguro: la curva W1 no está relevada).\\
 I-EH7 & Barrido de rosca: no hay pieza roscada de F-36; bulón 10.9 con tuerca de clase 10 de altura normalizada, criterio de la Decisión interna D-102.\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
@@ -453,19 +452,19 @@ Pared de la columna bajo E (líneas de fluencia) & Rueda izq.--centro der.$^{\as
 Pared de la columna bajo H (líneas de fluencia) & Rueda izq.--centro der.$^{\ast}$, LC\,18 (caso II, $z = +750$) & 0{,}38 & 0{,}37 & \cumple\\
 Punzonamiento de la pared de la columna & Rueda izq.--centro der.$^{\ast}$, LC\,18 (caso II, $z = +750$) & 0{,}17 & 0{,}17 & \cumple\\
 Separaciones y bordes & geometría & 0{,}95 & 0{,}95 & \cumple\\
-Fatiga: Chapa en el pie del filete (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 1{,}08 & 0{,}93 & \nocumple\\
-Fatiga: Chapa en el pie del filete (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}78 & 0{,}66 & \cumple\\
-\textbf{Fatiga: Filete, $\sigma_\perp$ (451, K4), E} & Rueda izq.--centro der.$^{\ast}$, LC\,8 & \textbf{1{,}62} & 1{,}39 & \nocumple\\
-Fatiga: Filete, $\sigma_\perp$ (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 1{,}16 & 0{,}99 & \nocumple\\
-Fatiga: Filete, $\tau_\parallel$ (t.24), E & Rueda izq.--centro der.$^{\ast}$, LC\,11 & 0{,}25 & 0{,}22 & \cumple\\
-Fatiga: Filete, $\tau_\parallel$ (t.24), H & Rueda izq.--centro der.$^{\ast}$, LC\,11 & 0{,}25 & 0{,}22 & \cumple\\
-Fatiga: Chapa en los agujeros (W12; curva K4, I-EH6), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}28 & 0{,}27 & \cumple\\
-Fatiga: Chapa en los agujeros (W12; curva K4, I-EH6), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}28 & 0{,}27 & \cumple\\
+Fatiga: Chapa en el pie del filete (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}99 & 0{,}87 & \cumple\\
+Fatiga: Chapa en el pie del filete (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}68 & 0{,}59 & \cumple\\
+\textbf{Fatiga: Filete, $\sigma_\perp$ (451, K4), E} & Rueda izq.--centro der.$^{\ast}$, LC\,8 & \textbf{1{,}48} & 1{,}30 & \nocumple\\
+Fatiga: Filete, $\sigma_\perp$ (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 1{,}01 & 0{,}89 & \nocumple\\
+Fatiga: Filete, $\tau_\parallel$ (t.24), E & Rueda izq.--centro der.$^{\ast}$, LC\,12 & 0{,}25 & 0{,}21 & \cumple\\
+Fatiga: Filete, $\tau_\parallel$ (t.24), H & Rueda izq.--centro der.$^{\ast}$, LC\,12 & 0{,}25 & 0{,}21 & \cumple\\
+Fatiga: Chapa en los agujeros (W12, curva W1), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}06 & 0{,}05 & \cumple\\
+Fatiga: Chapa en los agujeros (W12, curva W1), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 0{,}06 & 0{,}05 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Lectura del resumen}
 \begin{enumerate}[nosep]
 \item Con la cota I-EH1, la resistencia estática verifica en todos los modos; la mayor relación estática es 0{,}71 (Pared de la columna bajo E (líneas de fluencia)).
-\item Con la misma cota no verifican a fatiga: Chapa en el pie del filete (451, K4) en E (1{,}08), Filete, $\sigma_\perp$ (451, K4) en E (1{,}62), Filete, $\sigma_\perp$ (451, K4) en H (1{,}16). La cota carga la llave con toda la fuerza del corte y su momento en la cara del tubo; la verificación definitiva depende de P-EH1.
+\item Con la misma cota no verifican a fatiga: Filete, $\sigma_\perp$ (451, K4) en E (1{,}48), Filete, $\sigma_\perp$ (451, K4) en H (1{,}01). La cota carga la llave con toda la fuerza del corte y su momento en la cara del tubo; la verificación definitiva depende de P-EH1.
 \item La unión no se da por cerrada: falta la demanda propia de la llave (P-EH1) y la aprobación de I-EH1 a I-EH7 y de S-EH1 a S-EH3.
 \end{enumerate}
 \section{Demanda}
@@ -578,21 +577,21 @@ Separación máxima $24t \le 300$ (J3.6a) & 152{,}4 & 56{,}0 & \cumple\\
 \paso{Clase de solicitación}{Ciclos de la vida del equipo: pasadas más arranques del puente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 488\,000 + 1\,700\,000 = 2\,188\,000 > 6\cdot10^5\ \Rightarrow\ \text{clase }\boxed{C}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 \begin{itemize}[nosep]
 \item \textbf{Bulones:} los bulones de alta resistencia pretensados según §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
-\item \textbf{Demanda:} cota I-EH1 en servicio (V19\_V2, LC 8--17 $\div\,1{,}5$), un ciclo por punto entre todas las posiciones y combinaciones del caso I; cada signo de $F_z$ y cada fibra por separado.
-\item \textbf{Detalles (t.18):} chapa y filete en la cara del tubo, filete doble entre piezas que se cruzan, 451 (K4); corte en el filete con la t.24; chapa agujereada W12 con la curva K4 (I-EH6). Techo $\sigma_D \le F_y/1{,}5$ (Decisión interna D-101).
+\item \textbf{Demanda:} cota I-EH1 en servicio (V19\_V2, LC 8--17 $\div\,1{,}5$), un ciclo por punto dentro de cada combinación del caso I, recorriendo las 7 posiciones del carro (batch); cada signo de $F_z$ y cada fibra por separado.
+\item \textbf{Detalles (t.18):} chapa y filete en la cara del tubo, filete doble entre piezas que se cruzan, 451 (K4); corte en el filete con la t.24; chapa agujereada W12 con la curva W1, leída del gráfico de la t.21 píxel a píxel (\texttt{lib/curvas\_w.py}). Techo $\sigma_D \le F_y/1{,}5$ (Decisión interna D-101).
 \end{itemize}
 \begin{table}[H]\centering\footnotesize
 \caption{Fatiga, clase C (t.21 y t.24), tensiones de servicio.}
 \begin{tabular}{@{}p{3.9cm}p{3.1cm}rrrrrc@{}}\toprule
 Punto & Ciclo que gobierna & $\sigma_{\max}$ [MPa] & $\kappa$ & $\sigma_D$/$\tau_D$ & DCR & sin $^{\ast}$ & Estado\\\midrule
-Chapa en el pie del filete (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 27{,}9 & $-0{,}81$ & 25{,}7 & 1{,}08 & 0{,}93 & \nocumple\\
-Chapa en el pie del filete (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 20{,}6 & $-0{,}74$ & 26{,}5 & 0{,}78 & 0{,}66 & \cumple\\
-Filete, $\sigma_\perp$ (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 41{,}7 & $-0{,}81$ & 25{,}7 & 1{,}62 & 1{,}39 & \nocumple\\
-Filete, $\sigma_\perp$ (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 30{,}9 & $-0{,}74$ & 26{,}5 & 1{,}16 & 0{,}99 & \nocumple\\
-Filete, $\tau_\parallel$ (t.24), E & Rueda izq.--centro der.$^{\ast}$, LC\,11 & 14{,}6 & $-0{,}98$ & 58{,}6 & 0{,}25 & 0{,}22 & \cumple\\
-Filete, $\tau_\parallel$ (t.24), H & Rueda izq.--centro der.$^{\ast}$, LC\,11 & 14{,}6 & $-0{,}98$ & 58{,}6 & 0{,}25 & 0{,}22 & \cumple\\
-Chapa en los agujeros (W12; curva K4, I-EH6), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 8{,}6 & $-0{,}45$ & 31{,}0 & 0{,}28 & 0{,}27 & \cumple\\
-Chapa en los agujeros (W12; curva K4, I-EH6), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 8{,}6 & $-0{,}45$ & 31{,}0 & 0{,}28 & 0{,}27 & \cumple\\
+Chapa en el pie del filete (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 27{,}9 & $-0{,}62$ & 28{,}1 & 0{,}99 & 0{,}87 & \cumple\\
+Chapa en el pie del filete (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 20{,}6 & $-0{,}48$ & 30{,}5 & 0{,}68 & 0{,}59 & \cumple\\
+Filete, $\sigma_\perp$ (451, K4), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 41{,}7 & $-0{,}62$ & 28{,}1 & 1{,}48 & 1{,}30 & \nocumple\\
+Filete, $\sigma_\perp$ (451, K4), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & 30{,}9 & $-0{,}48$ & 30{,}5 & 1{,}01 & 0{,}89 & \nocumple\\
+Filete, $\tau_\parallel$ (t.24), E & Rueda izq.--centro der.$^{\ast}$, LC\,12 & 14{,}4 & $-0{,}98$ & 58{,}5 & 0{,}25 & 0{,}21 & \cumple\\
+Filete, $\tau_\parallel$ (t.24), H & Rueda izq.--centro der.$^{\ast}$, LC\,12 & 14{,}4 & $-0{,}98$ & 58{,}5 & 0{,}25 & 0{,}21 & \cumple\\
+Chapa en los agujeros (W12, curva W1), E & Rueda izq.--centro der.$^{\ast}$, LC\,8 & -8{,}6 & $0{,}17$ & 156{,}7 & 0{,}06 & 0{,}05 & \cumple\\
+Chapa en los agujeros (W12, curva W1), H & Rueda izq.--centro der.$^{\ast}$, LC\,8 & -8{,}6 & $0{,}17$ & 156{,}7 & 0{,}06 & 0{,}05 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\small\begin{tabular}{@{}lp{9.4cm}p{3.8cm}@{}}\toprule ID & Dato & Estado\\\midrule

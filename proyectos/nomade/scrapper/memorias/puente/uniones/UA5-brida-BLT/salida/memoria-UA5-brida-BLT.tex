@@ -264,7 +264,7 @@ Bulón: tracción con corte (AISC J3.8) & 0{,}11 & \cumple\\
 Bulón: corte (AISC J3.7) & 0{,}09 & \cumple\\
 Deslizamiento G--UT (AISC J3.9, J3.10) & 0{,}22 & \cumple\\
 Placa G: aplastamiento y desgarro (AISC J3.11) & 0{,}11 & \cumple\\
-Fatiga: Filete base UT--testera, $\sigma_\perp$ (451, K4; t.21) & 0{,}30 & \cumple\\
+Fatiga: Filete base UT--testera, $\sigma_\perp$ (451, K4; t.21) & 0{,}29 & \cumple\\
 Fatiga: Filete base UT--testera, $\tau$ (t.24) & 0{,}10 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -286,7 +286,7 @@ Se verifica a resistencia estática y a fatiga la brida lateral BLT: unión abul
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} placa del puente BLT-G (½″, F-24), con las cartelas BLT-G-G1 (cruz de piso) y BLT-G-G2 (diagonal Pratt); base BLT-UT (1¼″, F-36) roscada M20 y soldada a la cara de la testera; ocho bulones M20 10.9 pretensados.
 \item \textbf{Modos de falla:} bulones (tracción, corte, interacción y deslizamiento), placa G (aplastamiento, desgarro, corte y flexión), base UT (flexión y barrido de la rosca), filete base--testera y, si corresponde, filetes cartela--placa; fatiga de los filetes. Separaciones y distancias a borde.
-\item \textbf{Fuera del alcance:} filetes barra--chapa, cartela--cordón y cordón--placa G, y los modos de las barras en la unión (memoria del nudo tipo H, NS-8); el alma de la testera (pieza comercial, Fabricante).
+\item \textbf{Fuera del alcance:} filetes barra--chapa, cartela--cordón y cordón--placa G, y los modos de las barras en la unión (memoria del nudo NS-8, NS-8); el alma de la testera (pieza comercial, Fabricante).
 \end{itemize}
 \begin{figure}[H]\centering
 \begin{tikzpicture}[x=0.36mm,y=0.36mm,font=\footnotesize]
@@ -449,7 +449,7 @@ Base UT: barrido de la rosca & AISC J4.2 & LC 30 (II) & 0{,}06 & 0{,}06 & \cumpl
 Filete base UT--testera (z 8) & AISC J2.4 & LC 31 (II) & 0{,}18 & 0{,}18 & \cumple\\
 ISO: deslizamiento (control) & ISO §6.3.1 & LC 55 (III) & 0{,}26 & 0{,}26 & \cumple\\
 ISO: tracción adicional del bulón (control) & ISO §6.3.2 & LC 30 (II) & 0{,}32 & 0{,}32 & \cumple\\
-Fatiga: Filete base UT--testera, $\sigma_\perp$ (451, K4; t.21) & ISO §7.3 & clase C & 0{,}30 & 0{,}30 & \cumple\\
+Fatiga: Filete base UT--testera, $\sigma_\perp$ (451, K4; t.21) & ISO §7.3 & clase C & 0{,}29 & 0{,}29 & \cumple\\
 Fatiga: Filete base UT--testera, $\tau$ (t.24) & ISO §7.3 & clase C & 0{,}10 & 0{,}10 & \cumple\\
 Fatiga de los bulones & ISO §7.3 & -- & -- & -- & no requiere\\
 Separación mínima / borde mínimo (G y UT) / borde máximo & J3.3, J3.4, J3.5 & -- & 0{,}89 & -- & \cumple\\
@@ -521,7 +521,7 @@ q_{\text{máx}} &= \boxed{221\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Mé
 \phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot5{,}66 = \boxed{1\,222\,\mathrm{N/mm}}\\[2pt]
 U &= \frac{q}{\phi R_n} = \boxed{0{,}181}\quad(\text{sin }\phi:\ 0{,}136)\\[2pt]
 \text{ISO: }\tau_w &= q/a = 39{,}1\MPa,\ \tau_{w,adm}\nu = 168{,}9\MPa,\ U_{ISO} = 0{,}232,\ n = 5{,}74\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4, $k_{ds}=1$); ISO 5049-1 t.~10 (control)}
-\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo tipo H (NS-8), Rev.~0, con las fuerzas de interfaz de su método (cordón como interfaz rígida): G2--G DCR 0,53 estático y 0,73 a fatiga; G1--G 0,23 y 0,39; borde de G2 sobre G 0,07. Esos valores dependen de la interfaz rígida adoptada allí (interpretación I-H1 de esa memoria): con la placa G como interfaz rígida, el filete G2--G pasa a 1,32 estático y 2,40 a fatiga.\tema{Geometría de los bulones}
+\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo NS-8, Rev.~0, con las fuerzas de interfaz de su método (cordón como interfaz rígida): G2--G DCR 0,53 estático y 0,73 a fatiga; G1--G 0,23 y 0,39; borde de G2 sobre G 0,07. Esos valores dependen de la interfaz rígida adoptada allí (interpretación I-H1 de esa memoria): con la placa G como interfaz rígida, el filete G2--G pasa a 1,32 estático y 2,40 a fatiga.\tema{Geometría de los bulones}
 \begin{table}[H]\centering\footnotesize
 \begin{tabular}{@{}p{4.4cm}p{2.2cm}p{5cm}p{3.4cm}@{}}\toprule
 Requisito & Valor & Límite & Origen\\\midrule
@@ -532,16 +532,16 @@ Cateto del filete base--testera & 8 mm & $\ge$ 6 mm (alma 15,9 mm); $\le t-2$ & 
 Largo del bulón detrás de la base & 11{,}45 mm & entra en el agujero sin rosca de la testera & Decisión interna D-21; Supuesto S-UA5-03\\
 \bottomrule\end{tabular}\end{table}
 \section{Verificación a fatiga}
-\textbf{Clase.} Con $N=2{,}19\cdot10^6$ ciclos en la vida (4,88$\cdot10^5$ pasadas y 1,70$\cdot10^6$ arranques del puente) la clase es C (ISO 5049-1 §7.2.1; base común del puente). Cargas: V19\_V2, combinaciones 8--17 (caso I) divididas por 1,5; en cada punto del filete se toma el máximo y el valor extremo opuesto de todas las posiciones y combinaciones, $\kappa=\sigma_{mín}/\sigma_{máx}$.
+\textbf{Clase.} Con $N=2{,}19\cdot10^6$ ciclos en la vida (4,88$\cdot10^5$ pasadas y 1,70$\cdot10^6$ arranques del puente) la clase es C (ISO 5049-1 §7.2.1; base común del puente). Cargas: V19\_V2, combinaciones 8--17 (caso I) divididas por 1,5; en cada punto del filete se toma, dentro de cada combinación, el máximo y el valor extremo opuesto de las 7 posiciones del carro (batch; rige la combinación de mayor DCR), $\kappa=\sigma_{mín}/\sigma_{máx}$.
 
 \textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3). Se cumple §6.3 con la precarga controlada de 155~kN y las verificaciones de deslizamiento y tracción adicional de la sección anterior.
 
 \textbf{Filetes.} Las componentes salen del mismo método elástico que la estática: $\sigma_\perp=q_\perp/a$ (normal a la cara unida) va a la t.~21 con el caso 451 K4 (filete doble entre chapas que se cruzan), y $\tau=q_\parallel/a$ a la t.~24 (Decisión interna D-105). Techo $\sigma_D\le F_y/\nu_I$ (D-101).
-\chequeo{Filete base UT--testera: $\sigma_\perp$}{LC 8 ÷ 1,5 · Derecha · N17}{$19{,}5\MPa$}{$65{,}7\MPa$}{0{,}30}{\okbox}
-\paso{Ciclo y resistencia de fatiga}{Filete de 8 mm, garganta 5{,}66 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}{\sigma_\perp}_{\text{máx}} &= 19{,}5\MPa,\quad {\sigma_\perp}_{\text{otro}} = 6{,}5\MPa,\quad \kappa = 0{,}33\\[2pt]
-{\sigma_\perp}_D &= \boxed{65{,}7\MPa},\qquad U = \frac{|{\sigma_\perp}_{\text{máx}}|}{{\sigma_\perp}_D} = \boxed{0{,}296}\quad(\text{sin la posición con 40 kN: }0{,}296)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 (451, K4), t.~21, clase C}
+\chequeo{Filete base UT--testera: $\sigma_\perp$}{LC 8 ÷ 1,5 · Derecha · N17}{$19{,}5\MPa$}{$66{,}9\MPa$}{0{,}29}{\okbox}
+\paso{Ciclo y resistencia de fatiga}{Filete de 8 mm, garganta 5{,}66 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}{\sigma_\perp}_{\text{máx}} &= 19{,}5\MPa,\quad {\sigma_\perp}_{\text{otro}} = 6{,}7\MPa,\quad \kappa = 0{,}34\\[2pt]
+{\sigma_\perp}_D &= \boxed{66{,}9\MPa},\qquad U = \frac{|{\sigma_\perp}_{\text{máx}}|}{{\sigma_\perp}_D} = \boxed{0{,}291}\quad(\text{sin la posición con 40 kN: }0{,}291)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~18 (451, K4), t.~21, clase C}
 \chequeo{Filete base UT--testera: $\tau$}{LC 8 ÷ 1,5 · Derecha · N17}{$10{,}8\MPa$}{$113{,}0\MPa$}{0{,}10}{\okbox}
-\paso{Ciclo y resistencia de fatiga}{Filete de 8 mm, garganta 5{,}66 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}{\tau}_{\text{máx}} &= 10{,}8\MPa,\quad {\tau}_{\text{otro}} = 3{,}5\MPa,\quad \kappa = 0{,}32\\[2pt]
+\paso{Ciclo y resistencia de fatiga}{Filete de 8 mm, garganta 5{,}66 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}{\tau}_{\text{máx}} &= 10{,}8\MPa,\quad {\tau}_{\text{otro}} = 3{,}7\MPa,\quad \kappa = 0{,}34\\[2pt]
 {\tau}_D &= \boxed{113{,}0\MPa},\qquad U = \frac{|{\tau}_{\text{máx}}|}{{\tau}_D} = \boxed{0{,}096}\quad(\text{sin la posición con 40 kN: }0{,}096)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~24, clase C}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}\begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}
@@ -561,10 +561,10 @@ S-UA5-05 & Material del alma de la testera & no menor que F-24 (Fe 360) para el 
 \item Confirmar en el CAD los ocho agujeros Ø22 sin rosca en el alma de la testera (S-UA5-03) o un bulón más corto que no la alcance; con el M20$\times$60 actual el STEP muestra interferencia.
 \item Comprar el bulón con rosca hasta 16,8~mm bajo la cabeza como máximo (S-UA5-03): con caña lisa más larga no entra en la base.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
-\item Dependencia con la memoria del nudo H: si su interfaz rígida (I-H1) pasa a la placa G, el filete G2--G no verifica (1,32 estático; 2,40 a fatiga).
+\item Dependencia con la memoria del nudo NS-8: si su interfaz rígida (I-H1) pasa a la placa G, el filete G2--G no verifica (1,32 estático; 2,40 a fatiga).
 \item Revisión independiente (normas de trabajo §15).
 \end{enumerate}
 
-\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-503:2012 y U 500-42:2000. Memoria del nudo tipo H (NS-8) del puente.
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-503:2012 y U 500-42:2000. Memoria del nudo NS-8 del puente.
 
 \end{document}

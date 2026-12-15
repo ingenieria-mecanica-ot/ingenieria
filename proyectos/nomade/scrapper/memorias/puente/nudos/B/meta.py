@@ -1,8 +1,8 @@
-"""Textos y nombres propios del nudo tipo A para lib/memnudo.py."""
+"""Textos y nombres propios del nudo NS-2 para lib/memnudo.py."""
 TIPO = 'B'
-TITULO = 'Nudo tipo B: resistencia y fatiga'
-CORTO = 'Nudo B del riel HEB 120'
-ARCHIVO = 'memoria-nudo-B'
+TITULO = 'Nudo NS-1: superior intermedio sobre el riel HEB 120: resistencia y fatiga'
+CORTO = 'Nudo NS-1'
+ARCHIVO = 'memoria-nudo-NS-1'
 
 PIEZA = {'G8': 'chapa G8 (diagonal Pratt)', 'G4': 'chapa G4 (cruz vertical)', 'G5': 'chapa G5 (cruz horizontal)'}
 MODO = {'rotura': 'rotura de la barra en la ranura', 'corte_pared': 'corte de las paredes de la barra junto a la ranura', 'filete_tubo': 'filetes barra--chapa', 'whitmore': 'sección de Whitmore',
@@ -64,7 +64,7 @@ def detalle(k):
     return 'ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$'
 
 
-OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo tipo B del puente recuperador: nudo del riel HEB 120 (cordón superior) donde llegan la columna 50$\times$50, las dos diagonales Pratt 80$\times$80, la transversal 80$\times$80 y tres cruces 50$\times$50 (una vertical y dos horizontales). El HEB está cerrado del lado interior con la chapa R-ALA (6,35~mm) y lleva el diafragma R-AL en el nudo.
+OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-1 del puente recuperador: nudo del riel HEB 120 (cordón superior) donde llegan la columna 50$\times$50, las dos diagonales Pratt 80$\times$80, la transversal 80$\times$80 y tres cruces 50$\times$50 (una vertical y dos horizontales). El HEB está cerrado del lado interior con la chapa R-ALA (6,35~mm) y lleva el diafragma R-AL en el nudo.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} dos chapas G8 bajo el ala inferior (una por diagonal), una chapa G4 (cruz vertical), dos chapas G5 sobre R-ALA (cruces horizontales), todas de 6,35~mm, y filetes de 6~mm.
@@ -111,7 +111,7 @@ SUPUESTOS = [
 
 # ---- filetes: tensión normal σ⊥ (sufijo s) y corte en el plano de la cara (sufijo l), ISO 5049-1 §7.3
 _FIL = ('ft', 'fv', 'fc', 'fk5', 'fcol')
-_DET_S = {'ft': 448, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
+_DET_S = {'ft': 451, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
 _fam0, _det0 = familia_fat, detalle
 
 
@@ -137,3 +137,22 @@ def detalle(k):
     if c == 's':
         return f'ISO 5049-1 §7.3, t.21 con t.18 n.º {_DET_S[p]} (K4), clase C; techo $F_y/1{{,}}5$'
     return 'ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)'
+
+
+# ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
+# (elemento en cuyo extremo se fijan piezas de unión con filete; extremo del cordón de calidad especial, D-11)
+_fam_gw, _det_gw = familia_fat, detalle
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p == 'gw':
+        nom = globals().get('NOMCH', {}).get(q, 'chapa ' + q.rstrip('+-'))
+        return f'{nom[0].upper() + nom[1:]}: chapa en el extremo de la barra, sección de Whitmore (345, K3)'
+    return _fam_gw(k)
+
+
+def detalle(k):
+    if k.split('@')[0] == 'gw':
+        return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
+    return _det_gw(k)

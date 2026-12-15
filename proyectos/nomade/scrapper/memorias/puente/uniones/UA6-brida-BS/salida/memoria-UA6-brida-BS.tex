@@ -263,7 +263,7 @@ Flexión de BS-G por la tracción del bulón (F11) & 0{,}58 & \cumple\\
 Barrido de rosca de BS-UT en servicio (J4.2) & 0{,}46 & \cumple\\
 Filete G1--BS-G (J2.4) & 0{,}44 & \cumple\\
 Chapa G1 en la base (J4, F11) & 0{,}43 & \cumple\\
-Fatiga (ISO 5049-1 §7): BS-G junto al agujero (W12) & 0{,}63 & \cumple\\
+Fatiga (ISO 5049-1 §7): BS-G junto al agujero (W12) & 0{,}60 & \cumple\\
 Fatiga (ISO 5049-1 §7): Filete G1--BS-G, $\sigma_\perp$ & 0{,}42 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -487,16 +487,16 @@ B7 Bloque de corte de BS-G (J4.3) & Izquierda, LC~13 (I), N373 & 0{,}02 & 0{,}02
 \caption{Fatiga (ISO 5049-1 §7, clase C; tensiones de servicio en MPa).}
 \begin{tabular}{@{}p{4.6cm}p{3.2cm}rrrrrc@{}}\toprule
 Punto & Detalle & $\sigma_{\max}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-BS-G junto al agujero (W12) & W12 (W1), cota K3 de t.21 & 69{,}8 & 0{,}43 & 111{,}0 & 0{,}63 & 0{,}63 & \cumple\\
-Filete G1--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -49{,}3 & 0{,}66 & 118{,}2 & 0{,}42 & 0{,}42 & \cumple\\
-Filete G2--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -19{,}5 & 0{,}42 & 87{,}5 & 0{,}22 & 0{,}22 & \cumple\\
-Filete BS-UT--testera, $\sigma_\perp$ & 451 (K4), t.21 & -16{,}3 & 0{,}59 & 112{,}6 & 0{,}14 & 0{,}14 & \cumple\\
-Filete G2--BS-G, $\tau_\parallel$ & t.24 & -9{,}7 & 0{,}42 & 113{,}0 & 0{,}09 & 0{,}09 & \cumple\\
-Filete BS-UT--testera, $\tau_\parallel$ & t.24 & -3{,}7 & 0{,}43 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
-Filete BS-UT--testera, $\tau_\perp$ & t.24 & 3{,}6 & 0{,}43 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
-Filete G1--BS-G, $\tau_\parallel$ & t.24 & -2{,}2 & 0{,}69 & 113{,}0 & 0{,}02 & 0{,}02 & \cumple\\
+BS-G junto al agujero (W12) & W12 (W1), cota K3 de t.21 & 69{,}8 & 0{,}47 & 116{,}0 & 0{,}60 & 0{,}60 & \cumple\\
+Filete G1--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -49{,}3 & 0{,}70 & 118{,}2 & 0{,}42 & 0{,}42 & \cumple\\
+Filete G2--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -19{,}5 & 0{,}47 & 93{,}8 & 0{,}21 & 0{,}21 & \cumple\\
+Filete BS-UT--testera, $\sigma_\perp$ & 451 (K4), t.21 & -16{,}3 & 0{,}64 & 118{,}2 & 0{,}14 & 0{,}14 & \cumple\\
+Filete G2--BS-G, $\tau_\parallel$ & t.24 & -9{,}7 & 0{,}47 & 113{,}0 & 0{,}09 & 0{,}09 & \cumple\\
+Filete BS-UT--testera, $\tau_\parallel$ & t.24 & -3{,}7 & 0{,}48 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
+Filete BS-UT--testera, $\tau_\perp$ & t.24 & 3{,}6 & 0{,}48 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
+Filete G1--BS-G, $\tau_\parallel$ & t.24 & -2{,}2 & 0{,}72 & 113{,}0 & 0{,}02 & 0{,}02 & \cumple\\
 Filete G1--BS-G, $\tau_\perp$ & t.24 & -1{,}7 & 0{,}53 & 113{,}0 & 0{,}01 & 0{,}01 & \cumple\\
-Filete G2--BS-G, $\tau_\perp$ & t.24 & -0{,}4 & 0{,}17 & 109{,}4 & 0{,}00 & 0{,}00 & \cumple\\
+Filete G2--BS-G, $\tau_\perp$ & t.24 & -0{,}4 & 0{,}56 & 113{,}0 & 0{,}00 & 0{,}00 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 Los bulones pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
 \section{Demanda}
@@ -618,21 +618,21 @@ U &= q/\phi R_n = 139/916 = \boxed{0{,}152}\end{aligned}$\par\vspace{2pt}}{AISC 
 \paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 32{,}7\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}193},\quad n = 7{,}76\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}152\cdot0{,}75 = 0{,}114,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}114} = \boxed{13{,}2}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \section{Verificación a fatiga}
-Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma el ciclo con todas las posiciones y combinaciones del caso I divididas por 1,5; $\sigma_{\max}$ es el valor de mayor módulo y $\kappa = \sigma_{otro}/\sigma_{\max}$. Componentes del mismo método elástico de la estática: $\sigma_\perp$ normal a la chapa de apoyo y $\tau_\parallel$, $\tau_\perp$ en su plano. Los bulones pretensados según §6.3 no requieren verificación (ISO 5049-1 §7.3).
-\chequeo{BS-G junto al agujero (W12)}{Derecha, LC~17, nudo N17}{69{,}8 MPa}{111{,}0 MPa}{0{,}63}{\okbox}
-\paso{Ciclo y admisible}{Flexión de la franja de BS-G con la tracción de servicio del bulón (I-UA6-6, I-UA6-7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 69{,}8\MPa,\quad \sigma_{otro} = 29{,}8\MPa,\quad \kappa = 0{,}427\\[2pt]
-\sigma_D &= 111{,}0\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}629}\quad(\text{sin 40 kN: }0{,}629)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, W12 (W1), cota K3 de t.21}
+Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma el ciclo dentro de cada combinación del caso I, con las 7 posiciones del carro (batch; rige la combinación de mayor DCR) divididas por 1,5; $\sigma_{\max}$ es el valor de mayor módulo y $\kappa = \sigma_{otro}/\sigma_{\max}$. Componentes del mismo método elástico de la estática: $\sigma_\perp$ normal a la chapa de apoyo y $\tau_\parallel$, $\tau_\perp$ en su plano. Los bulones pretensados según §6.3 no requieren verificación (ISO 5049-1 §7.3).
+\chequeo{BS-G junto al agujero (W12)}{Derecha, LC~13, nudo N17}{69{,}8 MPa}{116{,}0 MPa}{0{,}60}{\okbox}
+\paso{Ciclo y admisible}{Flexión de la franja de BS-G con la tracción de servicio del bulón (I-UA6-6, I-UA6-7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 69{,}8\MPa,\quad \sigma_{otro} = 32{,}5\MPa,\quad \kappa = 0{,}466\\[2pt]
+\sigma_D &= 116{,}0\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}602}\quad(\text{sin 40 kN: }0{,}602)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, W12 (W1), cota K3 de t.21}
 \chequeo{Filete G1--BS-G, $\sigma_\perp$}{Izquierda, LC~17, nudo N373}{49{,}3 MPa}{118{,}2 MPa}{0{,}42}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -49{,}3\MPa,\quad \sigma_{otro} = -32{,}6\MPa,\quad \kappa = 0{,}660\\[2pt]
+\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -49{,}3\MPa,\quad \sigma_{otro} = -34{,}8\MPa,\quad \kappa = 0{,}705\\[2pt]
 \sigma_D &= 118{,}2\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}417}\quad(\text{sin 40 kN: }0{,}417)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
-\chequeo{Filete G2--BS-G, $\sigma_\perp$}{Izquierda, LC~13, nudo N373}{19{,}5 MPa}{87{,}5 MPa}{0{,}22}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -19{,}5\MPa,\quad \sigma_{otro} = -8{,}3\MPa,\quad \kappa = 0{,}422\\[2pt]
-\sigma_D &= 87{,}5\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}223}\quad(\text{sin 40 kN: }0{,}223)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
-\chequeo{Filete BS-UT--testera, $\sigma_\perp$}{Izquierda, LC~17, nudo N373}{16{,}3 MPa}{112{,}6 MPa}{0{,}14}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -16{,}3\MPa,\quad \sigma_{otro} = -9{,}6\MPa,\quad \kappa = 0{,}592\\[2pt]
-\sigma_D &= 112{,}6\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}145}\quad(\text{sin 40 kN: }0{,}145)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
+\chequeo{Filete G2--BS-G, $\sigma_\perp$}{Izquierda, LC~13, nudo N373}{19{,}5 MPa}{93{,}8 MPa}{0{,}21}{\okbox}
+\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -19{,}5\MPa,\quad \sigma_{otro} = -9{,}2\MPa,\quad \kappa = 0{,}472\\[2pt]
+\sigma_D &= 93{,}8\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}208}\quad(\text{sin 40 kN: }0{,}208)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
+\chequeo{Filete BS-UT--testera, $\sigma_\perp$}{Izquierda, LC~17, nudo N373}{16{,}3 MPa}{118{,}2 MPa}{0{,}14}{\okbox}
+\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -16{,}3\MPa,\quad \sigma_{otro} = -10{,}4\MPa,\quad \kappa = 0{,}640\\[2pt]
+\sigma_D &= 118{,}2\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}138}\quad(\text{sin 40 kN: }0{,}138)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
 \chequeo{Filete G2--BS-G, $\tau_\parallel$}{Izquierda, LC~13, nudo N373}{9{,}7 MPa}{113{,}0 MPa}{0{,}09}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}7\MPa,\quad \sigma_{otro} = -4{,}1\MPa,\quad \kappa = 0{,}423\\[2pt]
+\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}7\MPa,\quad \sigma_{otro} = -4{,}5\MPa,\quad \kappa = 0{,}466\\[2pt]
 \sigma_D &= 113{,}0\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}086}\quad(\text{sin 40 kN: }0{,}086)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
 Las restantes componentes de corte quedan por debajo (tabla de la sección de resumen).
 \section{Supuestos vigentes}\label{sec:sup}

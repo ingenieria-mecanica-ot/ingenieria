@@ -106,7 +106,8 @@ def fatiga():
                 else:
                     ee = e
                 serie = sig[:, :, ee, q].ravel()
-                smax, sotro, kap, k = B.ciclo(serie)
+                smax, sotro, kap, k = B.ciclo_lc(serie, np.arange(serie.size) % sig.shape[1],
+                                                 lambda kp, sm: B.sigma_D(clase, grupo, kp, sm, fy))   # batch por combinación
                 sD = B.sigma_D(clase, grupo, kap, smax, fy)
                 ip, il = divmod(k, 10)
                 cat = {'R': 'E1', 'P': 'D'}.get(tipo)

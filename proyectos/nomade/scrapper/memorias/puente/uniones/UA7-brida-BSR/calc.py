@@ -381,7 +381,7 @@ def fatiga(C):
             SN = np.array([x[0] for x in L]) / a; SV = np.array([x[1] for x in L]) / a    # (combos, puntos)
             for tipo, S in (('sigma', SN), ('tau', SV)):
                 for k in range(S.shape[1]):
-                    smax, sotro, kap, i = B.ciclo(S[:, k])
+                    smax, sotro, kap, i = B.ciclo_lc(S[:, k], [x[3] for x in L], (lambda kp, sm: V.tau_D(kp)) if tipo == 'tau' else (lambda kp, sm: B.sigma_D(cic['clase'], 'K4', kp, sm, g['Fy'])))   # batch por combinación
                     if abs(smax) < 1e-9:
                         continue
                     cap = V.tau_D(kap) if tipo == 'tau' else B.sigma_D(cic['clase'], 'K4', kap, smax, g['Fy'])

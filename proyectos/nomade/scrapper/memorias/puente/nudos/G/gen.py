@@ -1,4 +1,4 @@
-"""Genera la memoria del nudo G con lib/memnudo.py, más los pasos propios de este nudo: filete perimetral de la columna
+"""Genera la memoria del nudo NS-7 con lib/memnudo.py, más los pasos propios de este nudo: filete perimetral de la columna
 80×80, interfaz única de G6 con la columna, borde de G6 con el momento fuera del plano y pared de la columna bajo G6.
 Uso: python3 gen.py  (después de calc.py y de G_RF_SIN_M=1 python3 calc.py)"""
 import sys

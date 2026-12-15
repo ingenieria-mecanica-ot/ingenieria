@@ -257,10 +257,10 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Separación longitudinal entre bulones (AISC J3.6a) & 1{,}46 & \nocumple\\
-\textbf{Fatiga ISO: Chapas HS en el pie del filete (t.18 n.º 451, K4)} & 2{,}87 & \nocumple\\
-Fatiga ISO: Chapa ES en el pie del filete (t.18 n.º 451, K4) & 1{,}44 & \nocumple\\
-Fatiga ISO: Chapas HS perforadas, sección neta (t.18 W12) & 2{,}25 & \nocumple\\
-Fatiga ISO: Chapa ES perforada, sección neta (t.18 W12) & 1{,}13 & \nocumple\\
+\textbf{Fatiga ISO: Chapas HS en el pie del filete (t.18 n.º 451, K4)} & 2{,}81 & \nocumple\\
+Fatiga ISO: Chapa ES en el pie del filete (t.18 n.º 451, K4) & 1{,}41 & \nocumple\\
+Fatiga ISO: Chapas HS perforadas, sección neta (t.18 W12) & 0{,}96 & \cumple\\
+Fatiga ISO: Chapa ES perforada, sección neta (t.18 W12) & 0{,}48 & \cumple\\
 Deslizamiento de los bulones & 0{,}02 & \cumple\\
 Corte del bulón (por plano) & 0{,}01 & \cumple\\
 Aplastamiento y desgarro en los agujeros & 0{,}02 & \cumple\\
@@ -310,7 +310,7 @@ IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
 \begin{enumerate}[nosep,label=\textbf{I-ESHS\arabic*}]
 \item \emph{Demanda de la llave.} El modelo estructural no une las columnas de las dos mitades: arriba, lo único que cruza la junta es el riel HEB 120 (barras M643/M644 y M641/M642). Se asigna a la llave todo lo que cruza arriba (esfuerzo de extremo del riel en $x=0$, tal como lo reporta el modelo), salvo la compresión del riel, que pasa por contacto a tope (Decisión interna D-14). Es una cota del lado seguro; queda pendiente la corrida con la llave modelada.
 \item \emph{Bulón ISO 10.9 en AISC.} Se toma como Grupo 144 de la t.~J3.2 ($F_u$ nominal 993~MPa $\approx$ 1000~MPa del 10.9): $F_{nt}=750$~MPa y $F_{nv}=450$~MPa (rosca en el plano de corte). Precarga $T_b=155$~kN (ISO 5049-1 t.~14, Decisión interna del 9 dic) con $D_u=1{,}0$ (J3.9 admite otro valor de $D_u$ aprobado).
-\item \emph{Fatiga de la chapa perforada.} La t.~18 clasifica la chapa perforada con bulones pretensados como W12 (caso W1). La curva W1 de la t.~21 no está relevada; se usa la curva K3 relevada, que en la t.~21 queda por debajo de W1 (lado seguro).
+\item \emph{Fatiga de la chapa perforada.} La t.~18 clasifica la chapa perforada con bulones pretensados como W12 (caso W1). Se verifica con la curva W1. Las curvas W1 y W2 de la t.~21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}).
 \item \emph{Flexión de las chapas.} En la sección frente a la columna se suman linealmente la flexión en el plano ($M_z$, F11-3) y fuera del plano ($M_y$, F11-1), con $P_r/P_c$ según H1-1b; las dos chapas HS se toman independientes (sin acción compuesta, lado seguro). La sección neta se verifica con el momento de la cara de la columna.
 \end{enumerate}
 
@@ -322,7 +322,7 @@ IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
 \item El modelo no fija qué mitad es la E del CAD: se calculan las dos correspondencias ($s=\pm1$, $x_{\text{modelo}} = s\,z_{\text{CAD}}$) y se informa la peor.
 \item La posición «Rueda izq.\ -- centro der.» está corrida con contrapeso de 40~kN: se informa el DCR sin ella (DCR$_{35}$). \hfill\textit{Supuesto S-PN2}
 \item Superficies sin granallar, Clase A ($\mu=0{,}30$); ISO t.~12 superficie simplemente preparada ($\mu=0{,}3$). \hfill\textit{Decisión interna D-06}
-\item Fatiga: clase C ($N=2{,}19\cdot10^6$ ciclos, §7.2.1). Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3). Filetes: $\sigma_\perp$ con t.~21 y su caso de t.~18, $\tau_\parallel$ con t.~24. \hfill\textit{Decisión interna D-105}
+\item Fatiga: clase C ($N=2{,}19\cdot10^6$ ciclos, §7.2.1). Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3). Filetes: $\sigma_\perp$ con t.~21 y su caso de t.~18, $\tau_\parallel$ con t.~24; el ciclo se arma dentro de cada combinación del caso~I, recorriendo las 7 posiciones del carro (batch). \hfill\textit{Decisión interna D-105}
 \end{enumerate}
 \section{Datos de entrada}
 La geometría se mide en el STEP del CAD (10.03, 7 dic 2026): contornos de ES y HS, centros y diámetros de los agujeros (caras cilíndricas), espesores y posición de las columnas y de las arandelas. Las dos llaves son iguales.
@@ -515,14 +515,14 @@ ISO: chapas HS, tensión ×ν contra $F_y$ & Centrado, LC 18 (II) & 169{,}92 & 2
 \caption{Fatiga ISO 5049-1 §7, clase C, tensiones sin $\nu$ (V19\_V2, caso I $\div1{,}5$) [MPa]. «DCR sin $M_y$»: el mismo cálculo sin el momento del riel alrededor de la vertical (contribución de esa componente; no es una verificación).}
 \begin{tabular}{@{}p{6.0cm}rrrrccl@{}}\toprule
 Detalle & $\sigma_{\max}$ & $\sigma_{\text{otro}}$ & $\kappa$ & $\sigma_D$ & DCR & DCR sin $M_y$ & Estado\\\midrule
-\textbf{Chapas HS en el pie del filete (t.18 n.º 451, K4)} & 86{,}5 & -42{,}8 & -0{,}50 & 30{,}1 & 2{,}87 & 1{,}38 & \nocumple\\
-Chapa ES en el pie del filete (t.18 n.º 451, K4) & 43{,}4 & -21{,}5 & -0{,}50 & 30{,}1 & 1{,}44 & 0{,}70 & \nocumple\\
-Chapas HS perforadas, sección neta (t.18 W12) & 123{,}1 & -61{,}0 & -0{,}50 & 54{,}7 & 2{,}25 & 1{,}12 & \nocumple\\
-Chapa ES perforada, sección neta (t.18 W12) & 61{,}8 & -30{,}6 & -0{,}50 & 54{,}7 & 1{,}13 & 0{,}57 & \nocumple\\
-Filetes de ES, $\sigma_\perp$ (451, K4) & 21{,}8 & -10{,}8 & -0{,}50 & 30{,}0 & 0{,}72 & 0{,}36 & \cumple\\
-Filetes de HS, $\sigma_\perp$ (451, K4) & 10{,}4 & -5{,}2 & -0{,}50 & 30{,}0 & 0{,}35 & 0{,}18 & \cumple\\
-Filetes de ES, $\tau_\parallel$ (t.24) & 3{,}2 & -3{,}1 & -0{,}98 & 58{,}5 & 0{,}05 & 0{,}05 & \cumple\\
-Filetes de HS, $\tau_\parallel$ (t.24) & 3{,}2 & -3{,}1 & -0{,}98 & 58{,}5 & 0{,}05 & 0{,}05 & \cumple\\
+\textbf{Chapas HS en el pie del filete (t.18 n.º 451, K4)} & 86{,}5 & -40{,}3 & -0{,}47 & 30{,}7 & 2{,}81 & 1{,}31 & \nocumple\\
+Chapa ES en el pie del filete (t.18 n.º 451, K4) & 43{,}4 & -20{,}2 & -0{,}47 & 30{,}7 & 1{,}41 & 0{,}67 & \nocumple\\
+Chapas HS perforadas, sección neta (t.18 W12) & 123{,}1 & -57{,}4 & -0{,}47 & 128{,}3 & 0{,}96 & 0{,}44 & \cumple\\
+Chapa ES perforada, sección neta (t.18 W12) & 61{,}8 & -28{,}8 & -0{,}47 & 128{,}3 & 0{,}48 & 0{,}22 & \cumple\\
+Filetes de ES, $\sigma_\perp$ (451, K4) & 21{,}8 & -10{,}1 & -0{,}47 & 30{,}8 & 0{,}71 & 0{,}34 & \cumple\\
+Filetes de HS, $\sigma_\perp$ (451, K4) & 10{,}4 & -4{,}8 & -0{,}46 & 30{,}8 & 0{,}34 & 0{,}17 & \cumple\\
+Filetes de ES, $\tau_\parallel$ (t.24) & 3{,}1 & -3{,}1 & -0{,}98 & 58{,}3 & 0{,}05 & 0{,}05 & \cumple\\
+Filetes de HS, $\tau_\parallel$ (t.24) & 3{,}1 & -3{,}1 & -0{,}98 & 58{,}3 & 0{,}05 & 0{,}05 & \cumple\\
 Bulones pretensados (§6.3) & \multicolumn{6}{l}{No requieren verificación a fatiga (ISO 5049-1 §7.3)} & ---\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Lectura.} La resistencia estática verifica en todos los modos con la demanda de la I-ESHS1. No verifican: la separación de 222~mm entre los dos grupos de bulones (J3.6a, límite $24t$ de la chapa HS) y la fatiga de las chapas (pie de los filetes y sección neta), gobernada por la flexión fuera del plano que la I-ESHS1 carga sobre la llave (momento del riel alrededor de la vertical y fuerza lateral). Ese resultado depende de cómo se repartan en la junta las acciones fuera del plano: queda pendiente la corrida del modelo con la llave modelada (§\ref{sec:sup}).
@@ -616,29 +616,29 @@ R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt})
 \paso{Clase de solicitación}{Ciclos de la vida: pasadas y arranques del puente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 4{,}88\cdot10^5 + 1{,}70\cdot10^6 = 2{,}19\cdot10^6 > 6\cdot10^5\ \Rightarrow\ \text{clase C}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 \paso{Bulones}{Los bulones de alta resistencia pretensados con apriete controlado según §6.3 no requieren verificación a fatiga.}{}{ISO 5049-1 §7.3}
 \paso{Tensiones}{Las mismas secciones y el mismo método de la estática, con las cargas del caso I sin $\nu$; los rangos se arman por llave y por correspondencia $s$, en cada esquina de la sección o punto del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad \text{DCR} = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)},\qquad \sigma_D \le F_y/\nu_I\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.2, §7.3; Decisión interna D-101}
-\chequeo{Fatiga: Chapas HS en el pie del filete (t.18 n.º 451, K4)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{86{,}5 MPa}{30{,}1 MPa}{2{,}87}{\nobox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 86{,}5\MPa,\ \sigma_{\text{otro}} = -42{,}8\MPa,\ \kappa = -0{,}496\qquad \sigma_D = \boxed{30{,}1\MPa}\\[2pt]
-\text{DCR} &= \boxed{2{,}87}\qquad \text{sin }M_y\text{ del riel: }1{,}38\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
-\chequeo{Fatiga: Chapa ES en el pie del filete (t.18 n.º 451, K4)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{43{,}4 MPa}{30{,}1 MPa}{1{,}44}{\nobox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 43{,}4\MPa,\ \sigma_{\text{otro}} = -21{,}5\MPa,\ \kappa = -0{,}496\qquad \sigma_D = \boxed{30{,}1\MPa}\\[2pt]
-\text{DCR} &= \boxed{1{,}44}\qquad \text{sin }M_y\text{ del riel: }0{,}70\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
-\chequeo{Fatiga: Chapas HS perforadas, sección neta (t.18 W12)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{123{,}1 MPa}{54{,}7 MPa}{2{,}25}{\nobox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 123{,}1\MPa,\ \sigma_{\text{otro}} = -61{,}0\MPa,\ \kappa = -0{,}496\qquad \sigma_D = \boxed{54{,}7\MPa}\\[2pt]
-\text{DCR} &= \boxed{2{,}25}\qquad \text{sin }M_y\text{ del riel: }1{,}12\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K3 (I-ESHS3)}
-\chequeo{Fatiga: Chapa ES perforada, sección neta (t.18 W12)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{61{,}8 MPa}{54{,}7 MPa}{1{,}13}{\nobox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 61{,}8\MPa,\ \sigma_{\text{otro}} = -30{,}6\MPa,\ \kappa = -0{,}496\qquad \sigma_D = \boxed{54{,}7\MPa}\\[2pt]
-\text{DCR} &= \boxed{1{,}13}\qquad \text{sin }M_y\text{ del riel: }0{,}57\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K3 (I-ESHS3)}
-\chequeo{Fatiga: Filetes de ES, $\sigma_\perp$ (451, K4)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{21{,}8 MPa}{30{,}0 MPa}{0{,}72}{\okbox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 21{,}8\MPa,\ \sigma_{\text{otro}} = -10{,}8\MPa,\ \kappa = -0{,}498\qquad \sigma_D = \boxed{30{,}0\MPa}\\[2pt]
-\text{DCR} &= \boxed{0{,}72}\qquad \text{sin }M_y\text{ del riel: }0{,}36\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
-\chequeo{Fatiga: Filetes de HS, $\sigma_\perp$ (451, K4)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{10{,}4 MPa}{30{,}0 MPa}{0{,}35}{\okbox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 10{,}4\MPa,\ \sigma_{\text{otro}} = -5{,}2\MPa,\ \kappa = -0{,}502\qquad \sigma_D = \boxed{30{,}0\MPa}\\[2pt]
-\text{DCR} &= \boxed{0{,}35}\qquad \text{sin }M_y\text{ del riel: }0{,}18\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
-\chequeo{Fatiga: Filetes de ES, $\tau_\parallel$ (t.24)}{llave $z=+750$, $s=+1$; V19\_V2 caso I}{3{,}2 MPa}{58{,}5 MPa}{0{,}05}{\okbox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 3{,}2\MPa,\ \sigma_{\text{otro}} = -3{,}1\MPa,\ \kappa = -0{,}979\qquad \tau_D = \boxed{58{,}5\MPa}\\[2pt]
+\chequeo{Fatiga: Chapas HS en el pie del filete (t.18 n.º 451, K4)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{86{,}5 MPa}{30{,}7 MPa}{2{,}81}{\nobox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 86{,}5\MPa,\ \sigma_{\text{otro}} = -40{,}3\MPa,\ \kappa = -0{,}466\qquad \sigma_D = \boxed{30{,}7\MPa}\\[2pt]
+\text{DCR} &= \boxed{2{,}81}\qquad \text{sin }M_y\text{ del riel: }1{,}31\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
+\chequeo{Fatiga: Chapa ES en el pie del filete (t.18 n.º 451, K4)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{43{,}4 MPa}{30{,}7 MPa}{1{,}41}{\nobox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 43{,}4\MPa,\ \sigma_{\text{otro}} = -20{,}2\MPa,\ \kappa = -0{,}466\qquad \sigma_D = \boxed{30{,}7\MPa}\\[2pt]
+\text{DCR} &= \boxed{1{,}41}\qquad \text{sin }M_y\text{ del riel: }0{,}67\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
+\chequeo{Fatiga: Chapas HS perforadas, sección neta (t.18 W12)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{123{,}1 MPa}{128{,}3 MPa}{0{,}96}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 123{,}1\MPa,\ \sigma_{\text{otro}} = -57{,}4\MPa,\ \kappa = -0{,}466\qquad \sigma_D = \boxed{128{,}3\MPa}\\[2pt]
+\text{DCR} &= \boxed{0{,}96}\qquad \text{sin }M_y\text{ del riel: }0{,}44\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, W1}
+\chequeo{Fatiga: Chapa ES perforada, sección neta (t.18 W12)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{61{,}8 MPa}{128{,}3 MPa}{0{,}48}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 61{,}8\MPa,\ \sigma_{\text{otro}} = -28{,}8\MPa,\ \kappa = -0{,}466\qquad \sigma_D = \boxed{128{,}3\MPa}\\[2pt]
+\text{DCR} &= \boxed{0{,}48}\qquad \text{sin }M_y\text{ del riel: }0{,}22\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, W1}
+\chequeo{Fatiga: Filetes de ES, $\sigma_\perp$ (451, K4)}{llave $z=-750$, $s=+1$; V19\_V2 caso I}{21{,}8 MPa}{30{,}8 MPa}{0{,}71}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 21{,}8\MPa,\ \sigma_{\text{otro}} = -10{,}1\MPa,\ \kappa = -0{,}465\qquad \sigma_D = \boxed{30{,}8\MPa}\\[2pt]
+\text{DCR} &= \boxed{0{,}71}\qquad \text{sin }M_y\text{ del riel: }0{,}34\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
+\chequeo{Fatiga: Filetes de HS, $\sigma_\perp$ (451, K4)}{llave $z=-750$, $s=-1$; V19\_V2 caso I}{10{,}4 MPa}{30{,}8 MPa}{0{,}34}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 10{,}4\MPa,\ \sigma_{\text{otro}} = -4{,}8\MPa,\ \kappa = -0{,}465\qquad \sigma_D = \boxed{30{,}8\MPa}\\[2pt]
+\text{DCR} &= \boxed{0{,}34}\qquad \text{sin }M_y\text{ del riel: }0{,}17\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~21, K4}
+\chequeo{Fatiga: Filetes de ES, $\tau_\parallel$ (t.24)}{llave $z=+750$, $s=+1$; V19\_V2 caso I}{3{,}1 MPa}{58{,}3 MPa}{0{,}05}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 3{,}1\MPa,\ \sigma_{\text{otro}} = -3{,}1\MPa,\ \kappa = -0{,}985\qquad \tau_D = \boxed{58{,}3\MPa}\\[2pt]
 \text{DCR} &= \boxed{0{,}05}\qquad \text{sin }M_y\text{ del riel: }0{,}05\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~24}
-\chequeo{Fatiga: Filetes de HS, $\tau_\parallel$ (t.24)}{llave $z=+750$, $s=+1$; V19\_V2 caso I}{3{,}2 MPa}{58{,}5 MPa}{0{,}05}{\okbox}
-\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 3{,}2\MPa,\ \sigma_{\text{otro}} = -3{,}1\MPa,\ \kappa = -0{,}978\qquad \tau_D = \boxed{58{,}5\MPa}\\[2pt]
+\chequeo{Fatiga: Filetes de HS, $\tau_\parallel$ (t.24)}{llave $z=+750$, $s=+1$; V19\_V2 caso I}{3{,}1 MPa}{58{,}3 MPa}{0{,}05}{\okbox}
+\paso{Ciclo y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 3{,}1\MPa,\ \sigma_{\text{otro}} = -3{,}1\MPa,\ \kappa = -0{,}984\qquad \tau_D = \boxed{58{,}3\MPa}\\[2pt]
 \text{DCR} &= \boxed{0{,}05}\qquad \text{sin }M_y\text{ del riel: }0{,}05\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~24}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{@{}lp{9.6cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
@@ -649,7 +649,6 @@ S-U08 & Esfuerzos del modelo con el Método de Análisis Directo de la AISC (0,8
 S-B01 & Precarga real del lote (factor de par $K$); la memoria usa $T_b = F_p = 155$~kN. & A verificar\\
 I-ESHS1 & Demanda de la llave: todo lo que cruza la junta por el riel, salvo su compresión. & Pendiente de aprobación\\
 I-ESHS2 & Bulón 10.9 como Grupo 144; $T_b=155$~kN con $D_u=1{,}0$. & Pendiente de aprobación\\
-I-ESHS3 & Chapa perforada W12 con la curva K3 de t.~21 (cota inferior de W1). & Pendiente de aprobación\\
 I-ESHS4 & Interacción lineal de flexión de chapas; HS sin acción compuesta. & Pendiente de aprobación\\
 \bottomrule\end{tabular}\end{table}
 

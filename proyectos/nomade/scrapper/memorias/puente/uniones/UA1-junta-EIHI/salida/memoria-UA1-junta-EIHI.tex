@@ -262,11 +262,10 @@ Estática (AISC 360-22): EI sola, sección bruta: tracción y flexión & 0{,}70 
 Estática (AISC 360-22): EI, sección neta: tracción y flexión & 0{,}88 & \cumple\\
 Estática (AISC 360-22): Par de HI, sección neta: tracción y flexión & 0{,}71 & \cumple\\
 Estática (AISC 360-22): Par de HI solas (tramo libre): tracción y flexión & 0{,}63 & \cumple\\
-Fatiga (ISO 5049-1 §7): EI, sección neta (agujeros) & 1{,}60 & \nocumple\\
-Fatiga (ISO 5049-1 §7): Par de HI, sección neta (agujeros) & 1{,}17 & \nocumple\\
-Fatiga (ISO 5049-1 §7): EI en la boca del larguero E (fin de los filetes) & 2{,}12 & \nocumple\\
-Fatiga (ISO 5049-1 §7): HI en la boca del larguero H (fin de los filetes) & 1{,}24 & \nocumple\\
-Fatiga (ISO 5049-1 §7): Larguero en el fondo de la ranura & 1{,}11 & \nocumple\\
+Fatiga (ISO 5049-1 §7): EI, sección neta (agujeros) & 1{,}01 & \nocumple\\
+Fatiga (ISO 5049-1 §7): EI en la boca del larguero E (fin de los filetes) & 2{,}10 & \nocumple\\
+Fatiga (ISO 5049-1 §7): HI en la boca del larguero H (fin de los filetes) & 1{,}22 & \nocumple\\
+Fatiga (ISO 5049-1 §7): Larguero en el fondo de la ranura & 1{,}09 & \nocumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -315,7 +314,7 @@ IRAM-IAS U 500-218:2004 & t.2: tubo grado I; espesor de diseño $0{,}93\,t$ (AIS
 \item[I-UA1-03] La junta física ($|u|\le79$\,mm, entre las bocas de los largueros) está entre los puntos donde llegan las otras barras ($|u|\ge104$\,mm, cartelas G2 y G9 del STEP): le corresponde el tramo de RISA entre los nudos $x=\pm63$ (barras M637--M640), sin cargas intermedias. Los momentos en cada sección salen de ese tramo con su propio corte. El sentido de $u$ (STEP) respecto de $x$ (RISA) no está definido: se evalúan los dos y gobierna el peor.
 \item[I-UA1-04] El momento $M_y$ pasa de EI al par de HI como una cupla de fuerzas en los dos planos de rozamiento (brazo $t^{EI}+t^{HI}$, juego cerrado), repartida por igual entre los 8 bulones. La tracción de cada bulón suma $V_z$, $T$ y $M_y$ en valor absoluto (lado seguro).
 \item[I-UA1-05] Par de HI (sección neta y tramo libre de 28\,mm): $M_y$ como cupla axial entre las dos HI, con sus extremos fijos al larguero H y al paquete apretado; $V_z$ por flexión doble de cada HI en el tramo libre. Se informa además el caso de chapas sueltas. En EI, $M_y$ lo toma EI sola en la sección neta (lado seguro); el paquete EI\,+\,2\,HI se informa como control.
-\item[I-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 y HI caso W21 (t.18). Las curvas W1 y W2 de la t.21 no están relevadas: se usa la K3, que queda por debajo en toda la t.21 (lado seguro); el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101) da la cota superior.
+\item[C-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 (curva W1) y HI caso W21 (curva W2), ISO 5049-1 t.18. Las curvas W1 y W2 de la t.21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}); rige además el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101).
 \item[I-UA1-07] Chapas a tracción y flexión: H2-1 con $F_{cb}=\phi_b M_n/S$ y $M_n=F_yZ\le1{,}6F_yS$ (J4.5 y F11.1). En la sección neta (rotura), $\phi=0{,}75$ y $F_u$ en los tres términos, con módulo resistente neto elástico (lado seguro).
 \item[I-UA1-08] Aplastamiento y desgarro: $l_c$ en la dirección de la fuerza, el menor de los dos sentidos; deformación en servicio considerada (J3-6a, J3-6c).
 \end{enumerate}
@@ -467,15 +466,15 @@ Filetes HI (§6.1, t.10) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP
 \caption{Resumen de fatiga (tensiones de servicio, MPa). Los bulones pretensados no requieren verificación (§7.3).}
 \begin{tabular}{@{}p{3.4cm}p{2.3cm}p{2.1cm}rrrrrl@{}}\toprule
 Punto & Caso (t.18) & $\sigma_{max}$ de & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ & DCR & sin CP40 & Estado\\\midrule
-EI, sección neta (agujeros) & W12 (W1; curva K3, I-UA1-06) & Rueda izq.--centro der., LC\,13 & 157{,}8 & 0{,}32 & 98{,}9 & 1{,}60 & 1{,}55 & \nocumple\\
-Par de HI, sección neta (agujeros) & W21 (W2; curva K3, I-UA1-06) & Rueda izq.--centro der., LC\,8 & 128{,}6 & 0{,}42 & 109{,}7 & 1{,}17 & 1{,}13 & \nocumple\\
-EI en la boca del larguero E (fin de los filetes) & 442 (K4) & Rueda der.--centro izq., LC\,12 & 113{,}3 & 0{,}17 & 53{,}5 & 2{,}12 & 2{,}12 & \nocumple\\
-HI en la boca del larguero H (fin de los filetes) & 442 (K4) & Rueda izq.--centro der., LC\,8 & 85{,}0 & 0{,}36 & 68{,}7 & 1{,}24 & 1{,}22 & \nocumple\\
-Larguero en el fondo de la ranura & 443 (K4) & Rueda izq.--centro der., LC\,8 & 79{,}7 & 0{,}39 & 71{,}7 & 1{,}11 & 1{,}03 & \nocumple\\
-Filetes EI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 53{,}9 & 0{,}42 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
-Filetes HI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 54{,}0 & 0{,}42 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
-Filetes EI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}07 & 48{,}1 & 0{,}28 & 0{,}28 & \cumple\\
-Filetes HI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}07 & 48{,}1 & 0{,}28 & 0{,}28 & \cumple\\
+EI, sección neta (agujeros) & W12 (curva W1) & Rueda der.--centro izq., LC\,13 & 158{,}1 & 0{,}35 & 156{,}7 & 1{,}01 & 1{,}01 & \nocumple\\
+Par de HI, sección neta (agujeros) & W21 (curva W2) & Rueda izq.--centro der., LC\,8 & 128{,}6 & 0{,}43 & 156{,}7 & 0{,}82 & 0{,}81 & \cumple\\
+EI en la boca del larguero E (fin de los filetes) & 442 (K4) & Rueda der.--centro izq., LC\,13 & 112{,}7 & 0{,}17 & 53{,}6 & 2{,}10 & 2{,}10 & \nocumple\\
+HI en la boca del larguero H (fin de los filetes) & 442 (K4) & Rueda izq.--centro der., LC\,8 & 82{,}7 & 0{,}35 & 67{,}7 & 1{,}22 & 1{,}19 & \nocumple\\
+Larguero en el fondo de la ranura & 443 (K4) & Rueda izq.--centro der., LC\,8 & 79{,}7 & 0{,}41 & 73{,}2 & 1{,}09 & 1{,}01 & \nocumple\\
+Filetes EI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 53{,}9 & 0{,}44 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
+Filetes HI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 54{,}0 & 0{,}44 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
+Filetes EI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}08 & 48{,}6 & 0{,}27 & 0{,}27 & \cumple\\
+Filetes HI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}08 & 48{,}6 & 0{,}27 & 0{,}27 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 \textbf{Origen.} Modelo estructural RISA-3D, corridas V19\_Roz (7 posiciones del carro, combinaciones 8--68 y 97--132, con $\nu$ incluido) y V19\_V2 para fatiga (combinaciones 8--17 divididas por 1,5). Análisis directo de la AISC con rigidez reducida (S-U08), tal cual (D-46).
@@ -572,29 +571,27 @@ U_{ISO} &= \frac{q/a}{\tau_{w,adm}\,\nu} = 0{,}560\end{aligned}$\par\vspace{2pt}
 \section{Verificación a fatiga}\label{sec:fat}
 \textbf{Clase.} Pasadas 488\,000 y arranques 1\,700\,000: $N=2\,188\,000>6\cdot10^5$, clase C (ISO 5049-1 §7.2.1; registro D-TR9).
 
-\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de toda la serie (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
+\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de la serie de las 7 posiciones de una misma combinación (batch) (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
 
 \textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3).
-\chequeo{Fatiga: EI, sección neta (agujeros)}{Rueda izq.--centro der., LC\,13 (caso I $\div1{,}5$)}{157{,}8\,MPa}{98{,}9\,MPa}{1{,}60}{\nobox}
-\paso{W12 (W1; curva K3, I-UA1-06)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}32,\quad \sigma_D = 98{,}9\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}595}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\chequeo{Fatiga: Par de HI, sección neta (agujeros)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{128{,}6\,MPa}{109{,}7\,MPa}{1{,}17}{\nobox}
-\paso{W21 (W2; curva K3, I-UA1-06)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}42,\quad \sigma_D = 109{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}172}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\chequeo{Fatiga: EI en la boca del larguero E (fin de los filetes)}{Rueda der.--centro izq., LC\,12 (caso I $\div1{,}5$)}{113{,}3\,MPa}{53{,}5\,MPa}{2{,}12}{\nobox}
-\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}17,\quad \sigma_D = 53{,}5\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{2{,}117}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\chequeo{Fatiga: HI en la boca del larguero H (fin de los filetes)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{85{,}0\,MPa}{68{,}7\,MPa}{1{,}24}{\nobox}
-\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}36,\quad \sigma_D = 68{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}238}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\chequeo{Fatiga: Larguero en el fondo de la ranura}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{79{,}7\,MPa}{71{,}7\,MPa}{1{,}11}{\nobox}
-\paso{443 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}39,\quad \sigma_D = 71{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}112}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: EI, sección neta (agujeros)}{Rueda der.--centro izq., LC\,13 (caso I $\div1{,}5$)}{158{,}1\,MPa}{156{,}7\,MPa}{1{,}01}{\nobox}
+\paso{W12 (curva W1)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}35,\quad \sigma_D = 156{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}009}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Par de HI, sección neta (agujeros)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{128{,}6\,MPa}{156{,}7\,MPa}{0{,}82}{\okbox}
+\paso{W21 (curva W2)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}43,\quad \sigma_D = 156{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}821}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: EI en la boca del larguero E (fin de los filetes)}{Rueda der.--centro izq., LC\,13 (caso I $\div1{,}5$)}{112{,}7\,MPa}{53{,}6\,MPa}{2{,}10}{\nobox}
+\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}17,\quad \sigma_D = 53{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{2{,}104}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: HI en la boca del larguero H (fin de los filetes)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{82{,}7\,MPa}{67{,}7\,MPa}{1{,}22}{\nobox}
+\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}35,\quad \sigma_D = 67{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}221}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Larguero en el fondo de la ranura}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{79{,}7\,MPa}{73{,}2\,MPa}{1{,}09}{\nobox}
+\paso{443 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}41,\quad \sigma_D = 73{,}2\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}089}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
 \chequeo{Fatiga: Filetes EI, corte}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{53{,}9\,MPa}{113{,}0\,MPa}{0{,}48}{\okbox}
-\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}42,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}477}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
+\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}44,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}477}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
 \chequeo{Fatiga: Filetes HI, corte}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{54{,}0\,MPa}{113{,}0\,MPa}{0{,}48}{\okbox}
-\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}42,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}478}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
-\chequeo{Fatiga: Filetes EI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}1\,MPa}{0{,}28}{\okbox}
-\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}07,\quad \sigma_D = 48{,}1\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}276}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\chequeo{Fatiga: Filetes HI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}1\,MPa}{0{,}28}{\okbox}
-\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}07,\quad \sigma_D = 48{,}1\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}276}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
-\paso{Cota de las chapas perforadas con la curva real}{Ninguna curva W supera el techo: si con él el DCR pasa de 1, no verifica con ninguna curva. Entre la K3 y el techo queda la curva W real, sin relevar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathrm{DCR}^{EI}_{min} &= \frac{|\sigma_{max}|}{F_y/\nu_I} = \frac{157{,}8}{156{,}7} = 1{,}007,\quad \mathrm{DCR}^{HI}_{min} = 0{,}821\\[2pt]
-\mathrm{DCR}^{EI}_{paquete} &= 1{,}258\ (\text{K3}),\quad 0{,}858\ (\text{techo})\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.21; D-101; I-UA1-06}
+\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}44,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}478}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
+\chequeo{Fatiga: Filetes EI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}6\,MPa}{0{,}27}{\okbox}
+\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}08,\quad \sigma_D = 48{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}273}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Filetes HI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}6\,MPa}{0{,}27}{\okbox}
+\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}08,\quad \sigma_D = 48{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}273}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}
@@ -605,7 +602,7 @@ S-UA1-02 & Superficies de contacto EI--HI & Sin pintura, cascarilla limpia, sin 
 S-PN2 & Corrida «Rueda izq.--centro der.» con contrapeso 40\,kN & Se informa con y sin ella & Todas\\
 S-U08 & Análisis directo de la AISC en RISA & Rigidez 0,8\,EA y 0,8\,$\tau_b$EI, sin cargas nocionales & Todas\\
 \bottomrule\end{tabular}\end{table}
-\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en EI neta aun con el techo de la t.21. La sección neta del par de HI depende de la curva W2 de la t.21, sin relevar.
+\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en la sección neta de EI trabajando sola (caso W12, curva W1, en el techo de la t.21); con el paquete EI + 2 HI apretado trabajando junto, la sección neta de EI verifica. La sección neta del par de HI (caso W21, curva W2) verifica.
 
 \section*{Referencias}
 \begin{itemize}[nosep,leftmargin=1.3em]

@@ -106,9 +106,12 @@ def fatiga_ciclos(C, nudos, roles, magnitudes):
                 ser.setdefault((cid, n), []).append((f(ext) / B.NU['I'], p, lc))
     out = {}
     for (cid, n), L in ser.items():
-        v = np.array([a for a, _, _ in L])
-        smax, sotro, kap, i = B.ciclo(v)
-        out.setdefault(cid, []).append(dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, pos=L[i][1], lc=L[i][2]))
+        for lc_ in sorted({x[2] for x in L}):          # batch: ciclo dentro de una misma combinación, recorriendo las posiciones
+            Ll = [x for x in L if x[2] == lc_]
+            v = np.array([a for a, _, _ in Ll])
+            smax, sotro, kap, i = B.ciclo(v)
+            out.setdefault(cid, []).append(dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, pos=Ll[i][1], lc=lc_,
+                                                pos_otro=Ll[int(np.argmin(np.abs(v - sotro)))][1]))
     return out
 
 

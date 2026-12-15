@@ -163,11 +163,11 @@ def caras(res, ext, fo, cs=None):
 
 
 H_PROP = (8, 10)                            # catetos de propuesta para el filete BLT-G2–larguero (D-108)
-DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'ftl': dict(tipo='corte', iso='t.24'),
+DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'ftl': dict(tipo='corte', iso='t.24'),
             'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fvl': dict(tipo='corte', iso='t.24'),
             'fcs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fcl': dict(tipo='corte', iso='t.24'),
             'fps': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fpl': dict(tipo='corte', iso='t.24'),
-            'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
+            'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO), 'gw': dict(tipo='normal', grupo='K3', det=345, Fy=B.FY_F24),
             'rtub': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_TUBO),
             **{f'P{hp}fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO) for hp in (8, 10)}}
 
@@ -192,6 +192,7 @@ def magnitudes(d, lc, n, R, inst, ext):
                 for hp in H_PROP:
                     yield f'P{hp}fvs@GP', sg * r_['qs'] / (0.707 * hp)
         yield 'tr@' + c['id'], -ac['N'] * 1e3 / cc.rotura_tubo(-1.0)['An']
+        yield 'gw@' + c['id'], (-np.sign(ac['N']) or 1.0) * (abs(ac['N']) * 1e3 / (cc.W['b'] * cc.t) + abs(ac['Mip']) * 1e6 / (cc.t * cc.W['b'] ** 2 / 6) + abs(ac['Mop']) * 1e6 / (cc.W['b'] * cc.t ** 2 / 6))   # chapa en el extremo de la barra, sección de Whitmore (345)
     tp = tope(R, inst, ext, 'I')
     for k in ('L', 'C'):
         sg = -np.sign(tp[k]['F'] @ R[k]['dir']) or 1.0     # fuerza sobre la placa hacia afuera del tubo = tracción

@@ -1,14 +1,14 @@
-"""Textos del nudo tipo D para lib/memnudo.py."""
+"""Textos del nudo NS-4 para lib/memnudo.py."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from meta_simple import *
 
 TIPO = 'D'
-TITULO = 'Nudo D: montante sobre la diagonal Pratt: resistencia y fatiga'
-CORTO = 'Nudo D, montante sobre la diagonal'
-ARCHIVO = 'memoria-nudo-D'
-OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo tipo D del puente recuperador: extremo inferior del montante 50$\times$50, soldado con filete perimetral sobre la cara superior de la diagonal Pratt 80$\times$80 que pasa por el nudo, donde se cruzan las dos diagonales: la otra se interrumpe y se suelda a ambos lados de la pasante (nudo en X). La tensión de la pasante sale de la estación del modelo en el nudo (barra física).
+TITULO = 'Nudo NS-4: montante contra la diagonal Pratt (IDEA «Cruce Pratt-Montante»): resistencia y fatiga'
+CORTO = 'Nudo NS-4'
+ARCHIVO = 'memoria-nudo-NS-4'
+OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-4 del puente recuperador: extremo inferior del montante 50$\times$50, soldado con filete perimetral sobre la cara superior de la diagonal Pratt 80$\times$80 que pasa por el nudo, donde se cruzan las dos diagonales: la otra se interrumpe y se suelda a ambos lados de la pasante (nudo en X). La tensión de la pasante sale de la estación del modelo en el nudo (barra física).
 
 \begin{itemize}[nosep]
 \item \textbf{Modos de falla:} filete de la barra (AISC 360-22 K5 o método elástico), pared o alma que recibe la barra, y fatiga del filete.

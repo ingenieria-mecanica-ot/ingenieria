@@ -135,11 +135,11 @@ def filete_columna(b, v, F, M, caso):
 K5 = [dict(id='TI', rol='T', B=120, t=T_RALA, Fy=B.FY_F24, Bb=80, tb=T_TI, Fyb=B.FY_TUBO, th=90, h=H, off=66,
            eje_ip=lambda R: Y, eje_op=lambda R: X)]
 
-DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO),
+DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO),
             'fcs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
             'fcols': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
             'ftl': dict(tipo='corte'), 'fvl': dict(tipo='corte'), 'fcl': dict(tipo='corte'), 'fcoll': dict(tipo='corte'),
-            'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
+            'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO), 'gw': dict(tipo='normal', grupo='K3', det=345, Fy=B.FY_F24),
             'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_F24)}
 
 
@@ -153,6 +153,7 @@ def magnitudes(d, lc, n, R, inst, ext):
             yield k_ + 's@' + c['id'], sg * r_['qs'] / a        # σ⊥ (ISO 5049-1 §7.3: t.21 con su caso de t.18)
             yield k_ + 'l@' + c['id'], sg * r_['ql'] / a        # τ∥ (t.24)
         yield 'tr@' + c['id'], -ac['N'] * 1e3 / cc.rotura_tubo(-1.0)['An']
+        yield 'gw@' + c['id'], (-np.sign(ac['N']) or 1.0) * (abs(ac['N']) * 1e3 / (cc.W['b'] * cc.t) + abs(ac['Mip']) * 1e6 / (cc.t * cc.W['b'] ** 2 / 6) + abs(ac['Mop']) * 1e6 / (cc.W['b'] * cc.t ** 2 / 6))   # chapa en el extremo de la barra, sección de Whitmore (345)
     for k in K5:
         bb, v, Fg, Mg = ext[k['rol']]
         Mf = Mg - np.cross(k['off'] / 1000 * bb['dir'], Fg)

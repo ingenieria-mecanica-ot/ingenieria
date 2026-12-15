@@ -1,8 +1,8 @@
-"""Textos y nombres propios del nudo tipo J2 (NS-10, abajo) para lib/memnudo.py (con nudos/J1/gen.py)."""
+"""Textos y nombres propios del nudo NS-10 abajo para lib/memnudo.py (con nudos/J1/gen.py)."""
 TIPO = 'J2'
-TITULO = 'Nudo J2: cordón inferior junto a la unión central (NS-10 abajo): resistencia y fatiga'
-CORTO = 'Nudo J2, cordón inferior junto a la unión central'
-ARCHIVO = 'memoria-nudo-J2'
+TITULO = 'Nudo NS-10 abajo: cordón inferior junto a la unión central: resistencia y fatiga'
+CORTO = 'Nudo NS-10 abajo'
+ARCHIVO = 'memoria-nudo-NS-10-inf'
 CUBO = 500
 
 PIEZA = {'G9': 'chapa G9 (diagonal Pratt)', 'G2': 'chapa G2 (cruz vertical)', 'G5': 'chapa G5 (cruz de piso)'}
@@ -29,7 +29,7 @@ def nombre(gid):
     return f"{PIEZA[p][0].upper()}{PIEZA[p][1:]}: {txt}"
 
 
-_DET_S = {'ft': 448, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
+_DET_S = {'ft': 451, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
 
 
 def _base(p, q):
@@ -66,7 +66,7 @@ def detalle(k):
     return 'ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$'
 
 
-OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo tipo J2 del puente recuperador: nudo del cordón inferior 120$\times$120 junto a la unión central, donde llegan la columna 80$\times$80 de la llave, la diagonal Pratt 80$\times$80, la transversal 80$\times$80, la cruz vertical y la cruz de piso 50$\times$50. Son cuatro nudos, uno en cada esquina inferior de la unión central.
+OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-10 abajo del puente recuperador: nudo del cordón inferior 120$\times$120 junto a la unión central, donde llegan la columna 80$\times$80 de la llave, la diagonal Pratt 80$\times$80, la transversal 80$\times$80, la cruz vertical y la cruz de piso 50$\times$50. Son cuatro nudos, uno en cada esquina inferior de la unión central.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} chapa G9 (diagonal, sobre la cara superior del cordón y contra la columna), chapa G2 (cruz vertical, sobre la transversal y contra la columna), chapa G5 (cruz de piso, contra la cara lateral del cordón y la transversal), todas de 6,35~mm, y filetes de 6~mm. La columna y la transversal van soldadas directo sobre el cordón.
@@ -115,3 +115,22 @@ PROPUESTA = r"""
 \item \textbf{Filetes de G9:} las chapas HI de la junta quedan a 4,2~mm de cada cara de G9, menos que el cateto de 6~mm; se requiere confirmar en el taller la soldadura real de G9 contra el cordón y la columna. \hfill\textit{Supuesto S-J3}
 \end{enumerate}
 """
+
+
+# ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
+# (elemento en cuyo extremo se fijan piezas de unión con filete; extremo del cordón de calidad especial, D-11)
+_fam_gw, _det_gw = familia_fat, detalle
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p == 'gw':
+        nom = globals().get('NOMCH', {}).get(q, 'chapa ' + q.rstrip('+-'))
+        return f'{nom[0].upper() + nom[1:]}: chapa en el extremo de la barra, sección de Whitmore (345, K3)'
+    return _fam_gw(k)
+
+
+def detalle(k):
+    if k.split('@')[0] == 'gw':
+        return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
+    return _det_gw(k)

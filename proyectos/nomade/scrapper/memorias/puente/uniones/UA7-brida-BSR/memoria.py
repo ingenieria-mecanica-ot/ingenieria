@@ -554,7 +554,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
             'ISO 5049-1 §7.3, ' + ('t.24' if tipo == 'tau' else 't.21, K4 (t.18 ' + G['grupos'][k[:2]]['caso18'] + ')'),
             'Mayor y menor valor del mismo punto del filete en las 7 posiciones $\\times$ LC 8--17, $\\div1{,}5$.'))
     d.add(r"\section{Verificación a fatiga}" + rf"""
-Clase de solicitación C ($N = {fm(cic['N'] / 1e6, 2)}\cdot10^6$ ciclos: {fm(cic['pasadas'] / 1e5, 2)}$\cdot10^5$ pasadas y {fm(cic['arranques'] / 1e6, 2)}$\cdot10^6$ arranques; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Los bulones de alta resistencia pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
+Clase de solicitación C ($N = {fm(cic['N'] / 1e6, 2)}\cdot10^6$ ciclos: {fm(cic['pasadas'] / 1e5, 2)}$\cdot10^5$ pasadas y {fm(cic['arranques'] / 1e6, 2)}$\cdot10^6$ arranques; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Los bulones de alta resistencia pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3). El ciclo de cada punto se arma dentro de cada combinación del caso~I, recorriendo las 7 posiciones del carro (batch); rige la combinación de mayor DCR.
 """ + ''.join(fs))
     # supuestos
     d.add(r"\section{Supuestos vigentes y pendientes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', SUPUESTOS,

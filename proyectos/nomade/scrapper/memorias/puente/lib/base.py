@@ -98,6 +98,31 @@ ciclo = R9M.ciclo                   # σmax, σotro, κ
 extremos_libres = R9M.extremos_libres
 
 
+def ciclo_lc(v, lcs, capf):
+    """Ciclo en batch: dentro de cada combinación (LC) se recorren las posiciones del carro; se devuelve el de
+    mayor |σmax|/admisible. capf(κ, σmax) -> admisible. Devuelve (σmax, σotro, κ, índice en v)."""
+    v = np.asarray(v, float); lcs = np.asarray(lcs)
+    best = None
+    for lc in dict.fromkeys(lcs.tolist()):
+        idx = np.flatnonzero(lcs == lc)
+        smax, sotro, kap, i = ciclo(v[idx])
+        if abs(smax) < 1e-12:
+            continue
+        u = abs(smax) / capf(kap, smax)
+        if best is None or u > best[0]:
+            best = (u, smax, sotro, kap, int(idx[i]))
+    return best[1:] if best else ciclo(v)
+
+
 def sigma_D(clase, grupo, kappa, smax, Fy):
     """σD de las curvas ISO t.20/t.21 (grupo K3/K4) con el techo Fy/ν_I (D-101)."""
+    if grupo in ('W1', 'W2'):   # metal base perforado: curvas W1 y W2 = K0 de la t.21, leídas con lib/curvas_w.py
+        assert clase == 'C', 'curvas W relevadas solo para la clase C'
+        c = _CURV_W[f"C {'traccion' if smax > 0 else 'compresion'} {grupo}"]
+        ks = sorted(c)
+        return min(abs(float(np.interp(kappa, ks, [c[k] for k in ks]))), Fy / NU['I'])
     return min(R9M.sigma_D(clase, grupo, kappa, smax), Fy / NU['I'])
+
+
+_CURV_W = {n: {float(k): v for k, v in c.items()} for n, c in
+           json.load(open(Path(__file__).resolve().parent / 'curvas_w.json')).items()}

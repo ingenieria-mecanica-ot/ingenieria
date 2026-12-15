@@ -491,9 +491,9 @@ Control ISO: tensión de comparación en las chapas & Rueda Izq. - Centro Derech
 \caption{Resumen de fatiga (servicio, MPa).}
 \begin{tabular}{@{}p{5.6cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Chapas P y R en la junta: tensión normal (W1) & 67{,}8 & -64{,}5 & -0{,}95 & 98{,}0 & 0{,}69 & 0{,}66 & \cumple\\
-Chapas P y R en la junta: corte & 22{,}7 & -22{,}1 & -0{,}98 & 58{,}6 & 0{,}39 & 0{,}29 & \cumple\\
-Alma del riel en los agujeros (W1) & -65{,}1 & -29{,}1 & 0{,}45 & 98{,}0 & 0{,}66 & 0{,}66 & \cumple\\
+Chapas P y R en la junta: tensión normal (W1) & 67{,}8 & -63{,}6 & -0{,}94 & 98{,}0 & 0{,}69 & 0{,}66 & \cumple\\
+Chapas P y R en la junta: corte & 22{,}2 & -21{,}8 & -0{,}98 & 58{,}5 & 0{,}38 & 0{,}29 & \cumple\\
+Alma del riel en los agujeros (W1) & -65{,}1 & -30{,}6 & 0{,}47 & 98{,}0 & 0{,}66 & 0{,}66 & \cumple\\
 Bulones pretensados (§6.3) & \multicolumn{6}{l}{No requieren verificación a fatiga (ISO 5049-1 §7.3)} & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\footnotesize
@@ -700,17 +700,17 @@ U = \frac{N_s}{N_a} = \frac{8{,}48}{47{,}4} = \boxed{0{,}179}\end{aligned}$\par\
 U = \frac{\sigma_{cp}}{R_{p0,2}} = \frac{97{,}0}{235} = \boxed{0{,}413}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3; Decisión interna D-66}
 \needspace{14\baselineskip}
 \section{Verificación a fatiga}
-Clase de solicitación C: 2{,}19$\cdot10^6$ ciclos ($> 6\cdot10^5$; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
+Clase de solicitación C: 2{,}19$\cdot10^6$ ciclos ($> 6\cdot10^5$; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Para cada punto se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
 \paso{Bulones}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{Bulones de alta resistencia pretensados según §6.3: no requieren verificación a fatiga.}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3}
 \paso{Tensión admisible del metal base con agujeros}{Valor mínimo de la curva, usado para cualquier $\kappa$ (las curvas crecen con $\kappa$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{W12 / W11} \rightarrow \text{curva W1, clase C, Fe 360}:\ \sigma_D(\kappa = -1) = \boxed{98\MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 (W11, W12), t.21; Interpretación I-UA4-8}
 \chequeo{Chapas P y R en la junta: tensión normal (W1)}{Caso I de V19\_V2 $\div\,1{,}5$, 7 posiciones}{67{,}8 MPa}{98{,}0 MPa}{0{,}69}{\okbox}
-\paso{Ciclo y relación}{Esquina de la sección en la junta: flexión en el plano (reparto por espesor) más flexión fuera del plano (reparto por $t^3$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma = \pm\frac{V_y e}{S^P + S^R} \pm \frac{M_{op}^{i}}{h (t^i)^2/6}:\ \sigma_{\max} = 67{,}8,\ \sigma_{otro} = -64{,}5\MPa,\ \kappa = -0{,}95\\[2pt]
+\paso{Ciclo y relación}{Esquina de la sección en la junta: flexión en el plano (reparto por espesor) más flexión fuera del plano (reparto por $t^3$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma = \pm\frac{V_y e}{S^P + S^R} \pm \frac{M_{op}^{i}}{h (t^i)^2/6}:\ \sigma_{\max} = 67{,}8,\ \sigma_{otro} = -63{,}6\MPa,\ \kappa = -0{,}94\\[2pt]
 U = \frac{|\sigma_{\max}|}{\sigma_D} = \frac{67{,}8}{98{,}0} = \boxed{0{,}692}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21}
-\chequeo{Chapas P y R en la junta: corte}{Caso I de V19\_V2 $\div\,1{,}5$, 7 posiciones}{22{,}7 MPa}{58{,}6 MPa}{0{,}39}{\okbox}
-\paso{Ciclo y relación}{Corte medio de la chapa en la junta más el corte de la torsión; admisible de t.~24 (curva de filetes, Fe 360).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_{\max} = 22{,}7,\ \tau_{otro} = -22{,}1\MPa,\ \kappa = -0{,}98,\ \tau_D = 58{,}6\MPa\\[2pt]
-U = \frac{|\tau_{\max}|}{\tau_D} = \boxed{0{,}387}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24; Interpretación I-UA4-8}
+\chequeo{Chapas P y R en la junta: corte}{Caso I de V19\_V2 $\div\,1{,}5$, 7 posiciones}{22{,}2 MPa}{58{,}5 MPa}{0{,}38}{\okbox}
+\paso{Ciclo y relación}{Corte medio de la chapa en la junta más el corte de la torsión; admisible de t.~24 (curva de filetes, Fe 360).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_{\max} = 22{,}2,\ \tau_{otro} = -21{,}8\MPa,\ \kappa = -0{,}98,\ \tau_D = 58{,}5\MPa\\[2pt]
+U = \frac{|\tau_{\max}|}{\tau_D} = \boxed{0{,}380}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24; Interpretación I-UA4-8}
 \chequeo{Alma del riel en los agujeros (W1)}{Caso I de V19\_V2 $\div\,1{,}5$, 7 posiciones}{65{,}1 MPa}{98{,}0 MPa}{0{,}66}{\okbox}
-\paso{Ciclo y relación}{Borde del agujero en el eje del alma: axil sobre la sección neta más la flexión de los dos ejes en el borde del agujero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma = -\frac{N}{A - d_h t^w} - \frac{|M_z|\,d_h/2}{I_z} - \frac{|M_y|\,t^w/2}{I_y}:\ \sigma_{\max} = -65{,}1,\ \sigma_{otro} = -29{,}1\MPa,\ \kappa = 0{,}45\\[2pt]
+\paso{Ciclo y relación}{Borde del agujero en el eje del alma: axil sobre la sección neta más la flexión de los dos ejes en el borde del agujero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma = -\frac{N}{A - d_h t^w} - \frac{|M_z|\,d_h/2}{I_z} - \frac{|M_y|\,t^w/2}{I_y}:\ \sigma_{\max} = -65{,}1,\ \sigma_{otro} = -30{,}6\MPa,\ \kappa = 0{,}47\\[2pt]
 U = \frac{|\sigma_{\max}|}{\sigma_D} = \frac{65{,}1}{98{,}0} = \boxed{0{,}664}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21; Supuesto S-PN1}
 \needspace{14\baselineskip}
 \section{Control informativo: riel sin contacto}

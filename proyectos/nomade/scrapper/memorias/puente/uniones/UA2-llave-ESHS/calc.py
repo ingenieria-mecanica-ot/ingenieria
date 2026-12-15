@@ -371,8 +371,7 @@ def estatica():
 # ------------------------------------------------------------------ fatiga (V19_V2, LC 8–17 ÷ 1,5)
 def fatiga(sin_My=False):
     """Rangos por instancia física (reticulado) y por correspondencia s, nunca mezclando llaves distintas.
-    Detalles (ISO 5049-1 t.18): chapa perforada con bulones pretensados W12 en la sección neta (curva K3 como cota
-    inferior, I-ESHS3); chapa en el pie de los filetes contra el tubo, 451 (K4), sección bruta frente al tubo;
+    Detalles (ISO 5049-1 t.18): chapa perforada con bulones pretensados W12 en la sección neta (curva W1 de la t.21); chapa en el pie de los filetes contra el tubo, 451 (K4), sección bruta frente al tubo;
     filete: σ⊥ con 451 (K4, t.21) y τ∥ con t.24 (D-105). sin_My: sensibilidad sin el momento M_y del riel."""
     C = B.ciclos()
     ser = {}
@@ -388,6 +387,7 @@ def fatiga(sin_My=False):
                         dm[k] = dm[k] / 1.5
                     sec = secciones(dm, s)
                     S_ = ser.setdefault((nodo, s), {})
+                    S_.setdefault('lc', []).append(lc_)
                     for ch in (ES, HS):
                         n = ch['nombre']; S = sec[n]; tt = ch['t'] * (1 if n == 'ES' else 2)
                         nch = 1 if n == 'ES' else 2
@@ -407,15 +407,17 @@ def fatiga(sin_My=False):
     out = dict(ciclos=C)
 
     def peor(key, A, grupo, fy, tau=False):
+        capf = (lambda kp, sm: V.tau_D(kp)) if tau else (lambda kp, sm: B.sigma_D(C['clase'], grupo, kp, sm, fy))
         for j in range(A.shape[1]):
-            smax, sotro, kap, _ = B.ciclo(A[:, j])
+            smax, sotro, kap, _ = B.ciclo_lc(A[:, j], LCS, capf)   # batch por combinación
             sD = V.tau_D(kap) if tau else B.sigma_D(C['clase'], grupo, kap, smax, fy)
             dcr = abs(smax) / sD
             if dcr > out.get(key, {}).get('dcr', -1):
                 out[key] = dict(dcr=dcr, smax=smax, smin=sotro, kappa=kap, sD=sD, inst=inst)
     for inst, S_ in ser.items():
+        LCS = S_['lc']
         for n in ('ES', 'HS'):
-            peor('base_' + n, np.array(S_['base_' + n]), 'K3', FY)
+            peor('base_' + n, np.array(S_['base_' + n]), 'W1', FY)
             peor('pie_' + n, np.array(S_['pie_' + n]), 'K4', FY)
             W = np.array(S_['w_' + n])
             peor('sperp_' + n, W[:, :, 0], 'K4', B.FY_TUBO)

@@ -1,8 +1,8 @@
-"""Textos y nombres propios del nudo H (NS-8, nudo inferior de cabecera sobre la testera) para lib/memnudo.py."""
+"""Textos y nombres propios del nudo NS-8 para lib/memnudo.py."""
 TIPO = 'H'
-TITULO = 'Nudo H: nudo inferior de cabecera sobre la testera: soldaduras de las barras'
-CORTO = 'Nudo H, inferior de cabecera'
-ARCHIVO = 'memoria-nudo-H'
+TITULO = 'Nudo NS-8: inferior de cabecera sobre la testera (IDEA «BLT + BS»): soldaduras de las barras'
+CORTO = 'Nudo NS-8'
+ARCHIVO = 'memoria-nudo-NS-8'
 CUBO = 660
 
 PIEZA = {'GP': 'chapa BLT-G2 (diagonal Pratt)', 'GX': 'chapa BLT-G1 (cruz de piso)', 'GS': 'chapa BS-G1 (saliente)',
@@ -32,7 +32,7 @@ def nombre(gid):
     return f"{PIEZA[p][0].upper()}{PIEZA[p][1:]}: {txt}"
 
 
-_DET_S = {'ft': 448, 'fp': 448, 'fv': 451, 'fc': 451}
+_DET_S = {'ft': 451, 'fp': 448, 'fv': 451, 'fc': 451}
 _TUBO = {'L': 'larguero', 'C': 'columna'}
 NOMCH = {'GP': 'BLT-G2', 'GX': 'BLT-G1', 'GS': 'BS-G1', 'GV': 'BS-G2'}
 
@@ -82,7 +82,7 @@ def detalle(k):
     return 'ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)'
 
 
-OBJETO = r"""Se verifican a resistencia estática y a fatiga las soldaduras de las barras del nudo H del puente recuperador: nudo inferior de cabecera, sobre la testera, donde llegan el larguero 120$\times$120, la columna 80$\times$80, la diagonal Pratt 80$\times$80, la cruz vertical 80$\times$80, la cruz de piso 50$\times$50 y el saliente 50$\times$50.
+OBJETO = r"""Se verifican a resistencia estática y a fatiga las soldaduras de las barras del nudo NS-8 del puente recuperador: nudo inferior de cabecera, sobre la testera, donde llegan el larguero 120$\times$120, la columna 80$\times$80, la diagonal Pratt 80$\times$80, la cruz vertical 80$\times$80, la cruz de piso 50$\times$50 y el saliente 50$\times$50.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} larguero a tope contra la placa BLT-G y columna a tope sobre la placa BS-G (filete perimetral); chapas de 12,7~mm BLT-G2 (diagonal), BLT-G1 (cruz de piso), BS-G1 (saliente) y BS-G2 (cruz vertical) con la barra ranurada; filetes de 6~mm.
@@ -104,7 +104,7 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 
 \begin{itemize}[nosep]
 \item \textbf{Barras de alma} (diagonal Pratt, cruz de piso, cruz vertical): axil y cortes del extremo; momentos y torsión nulos. \hfill\textit{Decisión interna D-107}
-\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz «viga»: el larguero en BLT-G1 y BLT-G2 (como el cordón en el nudo A), la placa BS-G en BS-G1 y BS-G2. \hfill\textit{Decisión interna D-91, D-106; Interpretación I-H1}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz «viga»: el larguero en BLT-G1 y BLT-G2 (como el cordón en el nudo NS-2), la placa BS-G en BS-G1 y BS-G2. \hfill\textit{Decisión interna D-91, D-106; Interpretación I-H1}
 \item \textbf{Control de equilibrio:} en cada chapa, la suma de las acciones sobre sus dos apoyos iguala la acción de la barra (error menor que $10^{-6}$).
 \item \textbf{Filetes perimetrales a tope:} esfuerzo de extremo del larguero (o de la columna) en el PT más lo que le descargan sus dos chapas por la interfaz, trasladados al baricentro del filete. Los rigidizadores N1 junto a la columna no se cuentan. \hfill\textit{Interpretación I-H3}
 \item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; larguero y columna con la tensión normal en el eje de sus cuatro caras en las estaciones del modelo vecinas al nudo.
@@ -155,3 +155,22 @@ Queda abierto hasta su definición (Decisión interna D-81): cateto del filete B
 
 
 PROPUESTA = _propuesta()
+
+
+# ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
+# (elemento en cuyo extremo se fijan piezas de unión con filete; extremo del cordón de calidad especial, D-11)
+_fam_gw, _det_gw = familia_fat, detalle
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p == 'gw':
+        nom = globals().get('NOMCH', {}).get(q, 'chapa ' + q.rstrip('+-'))
+        return f'{nom[0].upper() + nom[1:]}: chapa en el extremo de la barra, sección de Whitmore (345, K3)'
+    return _fam_gw(k)
+
+
+def detalle(k):
+    if k.split('@')[0] == 'gw':
+        return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
+    return _det_gw(k)

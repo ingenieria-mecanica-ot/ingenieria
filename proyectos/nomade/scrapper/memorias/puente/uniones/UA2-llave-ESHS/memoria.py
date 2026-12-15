@@ -128,7 +128,7 @@ IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
 \begin{enumerate}[nosep,label=\textbf{I-ESHS\arabic*}]
 \item \emph{Demanda de la llave.} El modelo estructural no une las columnas de las dos mitades: arriba, lo único que cruza la junta es el riel HEB 120 (barras M643/M644 y M641/M642). Se asigna a la llave todo lo que cruza arriba (esfuerzo de extremo del riel en $x=0$, tal como lo reporta el modelo), salvo la compresión del riel, que pasa por contacto a tope (Decisión interna D-14). Es una cota del lado seguro; queda pendiente la corrida con la llave modelada.
 \item \emph{Bulón ISO 10.9 en AISC.} Se toma como Grupo 144 de la t.~J3.2 ($F_u$ nominal 993~MPa $\approx$ 1000~MPa del 10.9): $F_{nt}=750$~MPa y $F_{nv}=450$~MPa (rosca en el plano de corte). Precarga $T_b=155$~kN (ISO 5049-1 t.~14, Decisión interna del 9 dic) con $D_u=1{,}0$ (J3.9 admite otro valor de $D_u$ aprobado).
-\item \emph{Fatiga de la chapa perforada.} La t.~18 clasifica la chapa perforada con bulones pretensados como W12 (caso W1). La curva W1 de la t.~21 no está relevada; se usa la curva K3 relevada, que en la t.~21 queda por debajo de W1 (lado seguro).
+\item \emph{Fatiga de la chapa perforada.} La t.~18 clasifica la chapa perforada con bulones pretensados como W12 (caso W1). Se verifica con la curva W1. Las curvas W1 y W2 de la t.~21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}).
 \item \emph{Flexión de las chapas.} En la sección frente a la columna se suman linealmente la flexión en el plano ($M_z$, F11-3) y fuera del plano ($M_y$, F11-1), con $P_r/P_c$ según H1-1b; las dos chapas HS se toman independientes (sin acción compuesta, lado seguro). La sección neta se verifica con el momento de la cara de la columna.
 \end{enumerate}
 
@@ -140,7 +140,7 @@ IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
 \item El modelo no fija qué mitad es la E del CAD: se calculan las dos correspondencias ($s=\pm1$, $x_{\text{modelo}} = s\,z_{\text{CAD}}$) y se informa la peor.
 \item La posición «Rueda izq.\ -- centro der.» está corrida con contrapeso de 40~kN: se informa el DCR sin ella (DCR$_{35}$). \hfill\textit{Supuesto S-PN2}
 \item Superficies sin granallar, Clase A ($\mu=0{,}30$); ISO t.~12 superficie simplemente preparada ($\mu=0{,}3$). \hfill\textit{Decisión interna D-06}
-\item Fatiga: clase C ($N=2{,}19\cdot10^6$ ciclos, §7.2.1). Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3). Filetes: $\sigma_\perp$ con t.~21 y su caso de t.~18, $\tau_\parallel$ con t.~24. \hfill\textit{Decisión interna D-105}
+\item Fatiga: clase C ($N=2{,}19\cdot10^6$ ciclos, §7.2.1). Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3). Filetes: $\sigma_\perp$ con t.~21 y su caso de t.~18, $\tau_\parallel$ con t.~24; el ciclo se arma dentro de cada combinación del caso~I, recorriendo las 7 posiciones del carro (batch). \hfill\textit{Decisión interna D-105}
 \end{enumerate}
 """)
 
@@ -512,7 +512,7 @@ A(r"""\section{Verificación a fatiga}
     r"\kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad \text{DCR} = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)},\qquad \sigma_D \le F_y/\nu_I") + r"""}{ISO 5049-1 §7.2.2, §7.3; Decisión interna D-101}
 """)
 for c, t in FILAS_F:
-    g = F[c]; grupo = 't.~24' if c.startswith('tpar') else ('t.~21, K3 (I-ESHS3)' if c.startswith('base') else 't.~21, K4')
+    g = F[c]; grupo = 't.~24' if c.startswith('tpar') else ('t.~21, W1' if c.startswith('base') else 't.~21, K4')
     A(chequeo(f'Fatiga: {t}', f'llave {RET[g["inst"][0]]}, $s={"+1" if g["inst"][1] > 0 else "-1"}$; V19\\_V2 caso I', fm(g['smax'], 1) + ' MPa', fm(g['sD'], 1) + ' MPa', g['dcr']))
     A(paso('Ciclo y resistencia', '', al(
         rf"\sigma_{{\max}} &= {fm(g['smax'], 1)}\MPa,\ \sigma_{{\text{{otro}}}} = {fm(g['smin'], 1)}\MPa,\ \kappa = {fm(g['kappa'], 3)}\qquad {'\\tau' if c.startswith('tpar') else '\\sigma'}_D = \boxed{{{fm(g['sD'], 1)}\MPa}}",
@@ -529,7 +529,6 @@ S-U08 & Esfuerzos del modelo con el Método de Análisis Directo de la AISC (0,8
 S-B01 & Precarga real del lote (factor de par $K$); la memoria usa $T_b = F_p = 155$~kN. & A verificar\\
 I-ESHS1 & Demanda de la llave: todo lo que cruza la junta por el riel, salvo su compresión. & Pendiente de aprobación\\
 I-ESHS2 & Bulón 10.9 como Grupo 144; $T_b=155$~kN con $D_u=1{,}0$. & Pendiente de aprobación\\
-I-ESHS3 & Chapa perforada W12 con la curva K3 de t.~21 (cota inferior de W1). & Pendiente de aprobación\\
 I-ESHS4 & Interacción lineal de flexión de chapas; HS sin acción compuesta. & Pendiente de aprobación\\
 \bottomrule\end{tabular}\end{table}
 

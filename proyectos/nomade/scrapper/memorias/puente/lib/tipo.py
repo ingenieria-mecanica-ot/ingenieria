@@ -111,16 +111,19 @@ def fatiga(T, C, nudos):
     out, out_sin = {}, {}
     for (mid, n), L0 in ser.items():
       for L, O in ((L0, out), ([x for x in L0 if x[1] != P40], out_sin)):
-        v = np.array([a for a, _, _ in L])
-        smax, sotro, kap, i = B.ciclo(v)
         det = T['detalles'][mid.split('@')[0]]
-        if det['tipo'] == 'corte':
-            cap = V.tau_D(kap)
-        else:
-            cap = B.sigma_D(cic['clase'], det['grupo'], kap, smax, det['Fy'])
-        r = dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, cap=cap, dcr=abs(smax) / cap, pos=L[i][1], lc=L[i][2])
-        if r['dcr'] > O.get(mid, dict(dcr=-1))['dcr']:
-            O[mid] = r
+        for lc_ in sorted({x[2] for x in L}):          # batch: ciclo dentro de una misma combinación, recorriendo las posiciones
+            Ll = [x for x in L if x[2] == lc_]
+            v = np.array([a for a, _, _ in Ll])
+            smax, sotro, kap, i = B.ciclo(v)
+            if det['tipo'] == 'corte':
+                cap = V.tau_D(kap)
+            else:
+                cap = B.sigma_D(cic['clase'], det['grupo'], kap, smax, det['Fy'])
+            r = dict(nudo=n, smax=smax, sotro=sotro, kappa=kap, cap=cap, dcr=abs(smax) / cap, pos=Ll[i][1], lc=lc_,
+                     pos_otro=Ll[int(np.argmin(np.abs(v - sotro)))][1])
+            if r['dcr'] > O.get(mid, dict(dcr=-1))['dcr']:
+                O[mid] = r
     return cic, out, out_sin
 
 

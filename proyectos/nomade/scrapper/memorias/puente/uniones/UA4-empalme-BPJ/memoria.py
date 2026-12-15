@@ -364,7 +364,7 @@ Los esfuerzos salen del reporte del modelo estructural: fuerzas del extremo J de
         A(pasos(o['pasos']))
     # fatiga
     A(r"\section{Verificación a fatiga}" + "\n")
-    A(r"Clase de solicitación C: " + fm(cic['N'] / 1e6, 2) + r"$\cdot10^6$ ciclos ($> 6\cdot10^5$; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$." + "\n")
+    A(r"Clase de solicitación C: " + fm(cic['N'] / 1e6, 2) + r"$\cdot10^6$ ciclos ($> 6\cdot10^5$; ISO 5049-1 §7.2.1; Decisión interna D-TR9). Para cada punto se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$." + "\n")
     A(paso('Bulones', al(r"\text{Bulones de alta resistencia pretensados según §6.3: no requieren verificación a fatiga.}"), 'ISO 5049-1 §7.3', ''))
     A(paso('Tensión admisible del metal base con agujeros', al(
         f"\\text{{W12 / W11}} \\rightarrow \\text{{curva W1, clase C, Fe 360}}:\\ \\sigma_D(\\kappa = -1) = \\boxed{{{fm(C.SD_W1, 0)}\\MPa}}"),

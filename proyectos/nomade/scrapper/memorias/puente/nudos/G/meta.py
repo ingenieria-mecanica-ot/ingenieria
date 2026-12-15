@@ -1,4 +1,4 @@
-"""Textos y nombres propios del nudo tipo G (NS-7, cabecera sobre la testera) para lib/memnudo.py (vía gen.py)."""
+"""Textos y nombres propios del nudo NS-7 para lib/memnudo.py (vía gen.py)."""
 import sys, json
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
@@ -8,9 +8,9 @@ import esquema
 from doc import fm
 
 TIPO = 'G'
-TITULO = 'Nudo G: cabecera sobre la testera: resistencia y fatiga'
-CORTO = 'Nudo G, cabecera sobre la testera'
-ARCHIVO = 'memoria-nudo-G'
+TITULO = 'Nudo NS-7: superior de cabecera sobre la testera (IDEA «Extremo superior»): resistencia y fatiga'
+CORTO = 'Nudo NS-7'
+ARCHIVO = 'memoria-nudo-NS-7'
 CUBO = 800
 
 PIEZA = {'G9': 'chapa G9 (diagonal Pratt)', 'G7': 'chapa G7 (cruz vertical)', 'G5': 'chapa G5 (cruz horizontal)',
@@ -42,7 +42,7 @@ def nombre(gid):
     return f"{PIEZA[p][0].upper()}{PIEZA[p][1:]}: {txt}"
 
 
-_DET_S = {'ft': 448, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
+_DET_S = {'ft': 451, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
 
 
 def _parte(k):
@@ -85,7 +85,7 @@ def detalle(k):
 g = json.load(open(AQUI / 'datos.json'))['geo']
 _g6 = g['G6']
 
-OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo tipo G del puente recuperador (NS-7): nudo superior de cabecera, sobre la testera, en los cuatro extremos del riel HEB 120 ($x = \pm 10\,313$~mm, $y = 2200$~mm del modelo estructural). El riel pasa por el nudo (2050~mm hacia la luz y un voladizo de 400~mm hacia el extremo), cerrado del lado interior con la chapa R-ALA (6,35~mm) y con el diafragma R-AL en el plano de la columna. Llegan la columna 80$\times$80 (bajo el ala inferior, en línea con el alma), la diagonal Pratt 80$\times$80, la cruz vertical 80$\times$80, la cruz horizontal 50$\times$50, la transversal 80$\times$80 y, en los nudos N43 y N47, el refuerzo 80$\times$80 hacia la testera.
+OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-7 del puente recuperador (NS-7): nudo superior de cabecera, sobre la testera, en los cuatro extremos del riel HEB 120 ($x = \pm 10\,313$~mm, $y = 2200$~mm del modelo estructural). El riel pasa por el nudo (2050~mm hacia la luz y un voladizo de 400~mm hacia el extremo), cerrado del lado interior con la chapa R-ALA (6,35~mm) y con el diafragma R-AL en el plano de la columna. Llegan la columna 80$\times$80 (bajo el ala inferior, en línea con el alma), la diagonal Pratt 80$\times$80, la cruz vertical 80$\times$80, la cruz horizontal 50$\times$50, la transversal 80$\times$80 y, en los nudos N43 y N47, el refuerzo 80$\times$80 hacia la testera.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} chapa G9 bajo el ala inferior (diagonal Pratt), chapa G7 bajo la transversal (cruz vertical), chapa G5 sobre R-ALA (cruz horizontal), chapa G6 en la cara exterior de la columna (refuerzo, solo N43 y N47), todas de 6,35~mm, y filetes de 6~mm.
@@ -144,3 +144,22 @@ def _pend():
 
 
 PROPUESTA = _pend()
+
+
+# ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
+# (elemento en cuyo extremo se fijan piezas de unión con filete; extremo del cordón de calidad especial, D-11)
+_fam_gw, _det_gw = familia_fat, detalle
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p == 'gw':
+        nom = globals().get('NOMCH', {}).get(q, 'chapa ' + q.rstrip('+-'))
+        return f'{nom[0].upper() + nom[1:]}: chapa en el extremo de la barra, sección de Whitmore (345, K3)'
+    return _fam_gw(k)
+
+
+def detalle(k):
+    if k.split('@')[0] == 'gw':
+        return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
+    return _det_gw(k)

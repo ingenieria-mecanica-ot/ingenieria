@@ -337,7 +337,8 @@ def fatiga():
             LL = [x for x in L if not (excl and x[1] == POS40)]
             Ar = np.array([x[0] for x in LL])                          # (combinaciones, puntos)
             for j in range(Ar.shape[1]):
-                smax, sotro, kap, i = B.ciclo(Ar[:, j])
+                capf = {'s': lambda kp, sm: B.sigma_D('C', 'K4', kp, sm, FY_G), 'g': lambda kp, sm: B.sigma_D('C', 'K3', kp, sm, FY_G)}.get(nm_, lambda kp, sm: V.tau_D(kp))
+                smax, sotro, kap, i = B.ciclo_lc(Ar[:, j], [x[2] for x in LL], capf)   # batch por combinación
                 if abs(smax) < 1e-9:
                     continue
                 if nm_ == 's':

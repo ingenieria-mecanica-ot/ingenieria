@@ -290,7 +290,7 @@ FAT = {}
 
 
 def fat_item(nom, fun, det, Fy_):
-    """Un ciclo por punto entre todas las posiciones y LC del caso I; con y sin la posición de 40 kN (S-PN2)."""
+    """Un ciclo por punto dentro de cada LC del caso I, recorriendo las posiciones (batch); con y sin la posición de 40 kN (S-PN2)."""
     for clave, filtro in ((nom, lambda p: True), (nom + '35', lambda p: p != POS_40)):
         best = None
         for lado, L0 in SER.items():
@@ -298,7 +298,7 @@ def fat_item(nom, fun, det, Fy_):
             for s1 in (1, -1):
                 for s2 in (1, -1):
                     v = np.array([fun(F * 1e3, s1, s2) for _, _, F in L])
-                    smax, sotro, kap, i = B.ciclo(v)
+                    smax, sotro, kap, i = B.ciclo_lc(v, [t[1] for t in L], (lambda kp, sm: V.tau_D(kp)) if det == 't24' else (lambda kp, sm: B.sigma_D('C', det, kp, sm, Fy_)))   # batch por combinación
                     sD = V.tau_D(kap) if det == 't24' else B.sigma_D('C', det, kap, smax, Fy_)
                     u = abs(smax) / sD if sD else 0
                     if best is None or u > best['u']:
@@ -311,7 +311,7 @@ for pl in ('E', 'H'):
     fat_item('F1' + pl, lambda F, s1, s2, c=c, e=e: s1 * F[0] / c['A'] + s2 * (F[1] * e + s1 * F[0] * dyc) / c['S'], 'K4', FyP)
     fat_item('F2' + pl, lambda F, s1, s2, e=e: (s1 * F[0] / Lwt + s2 * (F[1] * e + s1 * F[0] * dyc) * (Lw / 2) / Iw) / (0.707 * hw), 'K4', FyT)
     fat_item('F3' + pl, lambda F, s1, s2: F[1] / Lwt / (0.707 * hw), 't24', FyT)
-    fat_item('F4' + pl, lambda F, s1, s2, c=c: s1 * F[0] / c['An'], 'K4', FyP)
+    fat_item('F4' + pl, lambda F, s1, s2, c=c: s1 * F[0] / c['An'], 'W1', FyP)
 for k, v in FAT.items():
     log('fatiga', k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in v.items()})
 
@@ -363,7 +363,7 @@ CLA = {'B1': 'J3.7', 'B2': 'J3.9', 'AE': 'J3.11a', 'AH': 'J3.11a', 'KE': 'J4.3',
        'WE': 'J2.4', 'WH': 'J2.4', 'TE': 'J4.2(b)', 'TH': 'J4.2(b)', 'PE': 'K1.3, DG 24 t.7-2', 'PH': 'K1.3, DG 24 t.7-2', 'PU': 'J4.2(b)'}
 EST = ['B1', 'B2', 'AE', 'AH', 'KE', 'KH', 'VE', 'VH', 'FE', 'FH', 'NE', 'NH', 'WE', 'WH', 'TE', 'TH', 'PE', 'PH', 'PU']
 FATT = {'F1': 'Chapa en el pie del filete (451, K4)', 'F2': 'Filete, $\\sigma_\\perp$ (451, K4)', 'F3': 'Filete, $\\tau_\\parallel$ (t.24)',
-        'F4': 'Chapa en los agujeros (W12; curva K4, I-EH6)'}
+        'F4': 'Chapa en los agujeros (W12, curva W1)'}
 allr = [(k, GOV[k][8][k][0]) for k in EST] + [('GEO', GEO_DCR)] + [(k, v['u']) for k, v in FAT.items() if not k.endswith('35')]
 kgov = max(allr, key=lambda t: t[1])[0]
 log('gobierna', kgov, max(allr, key=lambda t: t[1])[1])
@@ -427,7 +427,6 @@ I-EH2 & Deslizamiento AISC con $T_b = 155$~kN (precarga especificada) en lugar d
 I-EH3 & Bulón ISO 7412 10.9 tomado como Group 150 de la AISC (t.J3.2: $F_{nt}=780$, $F_{nv}=470$~MPa, rosca no excluida), como en la Decisión interna D-93.\\
 I-EH4 & Interacción lineal entre las dos direcciones de carga (bloque de corte, sección neta) y entre axial y flexión de la chapa en la cara del tubo.\\
 I-EH5 & Chapa comprimida en la cara del tubo con $K = 1{,}2$ (empotrada en la columna, giro impedido por la otra chapa en la línea de bulones, con desplazamiento lateral).\\
-I-EH6 & Fatiga de la chapa agujereada (t.18, W12) con la curva K4 de la t.21, menor que la de W1 (lado seguro: la curva W1 no está relevada).\\
 I-EH7 & Barrido de rosca: no hay pieza roscada de F-36; bulón 10.9 con tuerca de clase 10 de altura normalizada, criterio de la Decisión interna D-102.\\
 \bottomrule\end{tabular}\end{table}
 """)
@@ -710,8 +709,8 @@ A(r"""\section{Fatiga (ISO 5049-1 §7)}
            'ISO 5049-1 §7.2.1; Decisión interna D-TR9') +
   r"""\begin{itemize}[nosep]
 \item \textbf{Bulones:} los bulones de alta resistencia pretensados según §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
-\item \textbf{Demanda:} cota I-EH1 en servicio (V19\_V2, LC 8--17 $\div\,1{,}5$), un ciclo por punto entre todas las posiciones y combinaciones del caso I; cada signo de $F_z$ y cada fibra por separado.
-\item \textbf{Detalles (t.18):} chapa y filete en la cara del tubo, filete doble entre piezas que se cruzan, 451 (K4); corte en el filete con la t.24; chapa agujereada W12 con la curva K4 (I-EH6). Techo $\sigma_D \le F_y/1{,}5$ (Decisión interna D-101).
+\item \textbf{Demanda:} cota I-EH1 en servicio (V19\_V2, LC 8--17 $\div\,1{,}5$), un ciclo por punto dentro de cada combinación del caso I, recorriendo las 7 posiciones del carro (batch); cada signo de $F_z$ y cada fibra por separado.
+\item \textbf{Detalles (t.18):} chapa y filete en la cara del tubo, filete doble entre piezas que se cruzan, 451 (K4); corte en el filete con la t.24; chapa agujereada W12 con la curva W1, leída del gráfico de la t.21 píxel a píxel (\texttt{lib/curvas\_w.py}). Techo $\sigma_D \le F_y/1{,}5$ (Decisión interna D-101).
 \end{itemize}
 """ + tabla('Punto & Ciclo que gobierna & $\\sigma_{\\max}$ [MPa] & $\\kappa$ & $\\sigma_D$/$\\tau_D$ & DCR & sin $^{\\ast}$ & Estado', ff,
              '@{}p{3.9cm}p{3.1cm}rrrrrc@{}', 'Fatiga, clase C (t.21 y t.24), tensiones de servicio.', None, 'footnotesize'))

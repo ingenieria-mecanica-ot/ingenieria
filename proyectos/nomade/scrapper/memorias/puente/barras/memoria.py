@@ -83,7 +83,7 @@ d.add(r"""
 \item Cada verificación usa los esfuerzos de una sola combinación y una sola posición del carro, sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Factor de seguridad global limpio: $n = F_y/\sigma_{cp}(\text{sin }\nu) = \nu/U$.
 \item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. No es un factor sobre los resultados. \hfill\textit{Supuesto S-U08}
-\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto con $\sigma_{\max}$ y el extremo opuesto entre todas las posiciones y combinaciones. \hfill\textit{Norma ISO 5049-1 §7.2.2}
+\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto dentro de cada combinación, recorriendo las 7 posiciones del carro, con $\sigma_{\max}$ y el extremo opuesto; rige la combinación de mayor DCR. \hfill\textit{Norma ISO 5049-1 §7.2.2}
 \item Techo de la tensión admisible de fatiga: $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101}
 \end{enumerate}
 """)
@@ -224,7 +224,7 @@ d.add(r"\subsection{Control AISC 360-22: code check del modelo}" + "\n" + paso(
 d.add(r"\subsection{Fatiga}" + "\n" + paso('Ciclo en cada punto',
       al(r"\sigma &= \frac{-N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\quad(\text{cuatro esquinas, tracción }+)",
          r"\kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad U = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)}"),
-      'Norma ISO 5049-1 §7.2.2', 'Con las cargas del caso~I $\\div 1{,}5$: $\\sigma_{\\max}$ es el mayor valor absoluto entre posiciones y combinaciones; $\\sigma_{\\text{otro}}$, el extremo algebraico opuesto.'))
+      'Norma ISO 5049-1 §7.2.2', 'Con las cargas del caso~I $\\div 1{,}5$: $\\sigma_{\\max}$ es el mayor valor absoluto entre las 7 posiciones de una misma combinación (batch; rige la combinación de mayor DCR); $\\sigma_{\\text{otro}}$, el extremo algebraico opuesto.'))
 DET = {347: 'Elemento continuo con piezas soldadas con filete', 348: 'Barra tubular soldada con filete',
        442: 'Extremo a escuadra de una pieza soldada en sentido de la tensión', 342: 'Extremo con esquinas cortadas, radio $>$ 50 mm, cordón en 10\\,$e$'}
 for st in ORDEN:

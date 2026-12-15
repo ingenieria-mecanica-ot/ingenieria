@@ -46,7 +46,7 @@ DATOS = r"""Nudo sin chapas: la barra se suelda con filete perimetral de 6~mm (e
 
 # ---- filetes: tensión normal σ⊥ (sufijo s) y corte en el plano de la cara (sufijo l), ISO 5049-1 §7.3
 _FIL = ('ft', 'fv', 'fc', 'fk5', 'fcol')
-_DET_S = {'ft': 448, 'fk5': 448, 'fcol': 348, 'fv': 451, 'fc': 451}
+_DET_S = {'ft': 451, 'fk5': 448, 'fcol': 348, 'fv': 451, 'fc': 451}
 _GR = lambda p: 'K3, calidad especial t.9' if _DET_S[p] == 348 else 'K4'
 _fam0, _det0 = familia_fat, detalle
 

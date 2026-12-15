@@ -10,7 +10,7 @@ import base as B                                                   # noqa: E402
 import verif as V                                                  # noqa: E402
 from doc import Doc, fm, esc, al, paso, chequeo, estado, tabla     # noqa: E402
 
-ARCHIVO = 'memoria-nudo-I'
+ARCHIVO = 'memoria-nudo-NS-9'
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 
 NOMBRE = {
@@ -478,7 +478,7 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
     d.add(r"\section{Verificación a fatiga}" + "\n" + r"Ciclos de diseño: $N = " + fm(cic['N'] / 1e6, 2) + r"\cdot10^6$ ($" + fm(cic['pasadas'] / 1e5, 2)
           + r"\cdot10^5$ pasadas del carro más $" + fm(cic['arranques'] / 1e6, 2) + r"\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}" + r"""
 
-Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja de la R-ALA y cada punta de ala del riel) se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
+Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja de la R-ALA y cada punta de ala del riel) se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
 \begin{itemize}[nosep]
 \item Filetes: $\sigma_\perp = q_\perp/a$ y $\tau_\parallel = q_\parallel/a$ del mismo campo $\vec q$ de la estática. R-AL con los mismos caminos de la Interpretación I-NS9c.
 \item R-ALA: $\sigma = M(y)/S$ de la franja de la Interpretación I-NS9b, en el pie del filete de la transversal.
