@@ -20,15 +20,14 @@ FY, FU, FNT, FNV, FEXX, Ab, Sb, S_net, M0 = (g(k) for k in ('FY', 'FU', 'FNT', '
 s_lab, s_pie, s_pu = g('s_lab'), g('s_pie'), M0 / S_net
 M_P = F * (A + BS / 2) + H * ZS
 f_v, M_B = F / Ab, F * T; s_b = M_B / Sb
-Z_W, L_W = 6.0, 100.0; E_W = 2 * T                                    # filetes verticales de la oreja y del suplemento; brazo del tiro al frente de la testera
-AW = 2 * 0.707 * Z_W * L_W; SW = 2 * 0.707 * Z_W * L_W**2 / 6
-f_w = math.hypot(F / AW, F * E_W / SW); RN_W = 0.75 * 0.60 * FEXX
+L_C = 30.0 - DH / 2                                                    # distancia libre del agujero alargado al borde inferior de la oreja
+R_AP = 0.75 * min(2.0 * D * T * FU, 1.0 * L_C * T * FU)                # agujero alargado normal a la fuerza (J3-6e, J3-6f)
 CH = [('Labio de la C, flexión (AISC F11)', s_lab, 0.9 * FY, FY),
       ('Pierna de la C, tracción y flexión (AISC D2, F11 y H2)', s_pie, 0.9 * FY, FY),
       ('Puente de la C en el agujero, flexión (AISC F11)', s_pu, 0.9 * FY, FY),
       ('Bulón M20, corte simple (AISC J3.7)', f_v, 0.75 * FNV, FNV),
       ('Bulón M20, flexión (Interpretación I-G1)', s_b, 0.75 * FNT, FNT),
-      ('Filetes de la oreja y del suplemento (AISC J2.4)', f_w, RN_W, 0.60 * FEXX)]
+      ('Oreja en el agujero alargado, aplastamiento y desgarro (AISC J3.11)', F / (D * T), R_AP / (D * T), R_AP / 0.75 / (D * T))]
 U = [d / c for _, d, c, _ in CH]; GOB = max(range(len(CH)), key=lambda i: U[i]); assert max(U) < 1
 MPa = lambda x, d=1: fm(x, d) + r"\,\mathrm{MPa}"
 MPt = lambda x, d=1: "$" + MPa(x, d) + "$"
@@ -45,23 +44,22 @@ Se verifica la garra antivuelco del puente. Impide que una rueda se levante del 
 
 La garra es una chapa cortada en C que abraza la cabeza del riel. Cuelga de una oreja fijada al frente de la testera, con un bulón paralelo al riel. El bulón corre en un agujero alargado de la oreja: así la garra sigue el juego lateral de la rueda.
 
-Fuera del alcance: la pared de la testera detrás de la oreja (Proveedor) y la fatiga, porque la garra no trabaja en servicio (C-2).
+Fuera del alcance: la fijación de la oreja a la testera, que depende del plano del frente de la testera (Proveedor), y la fatiga, porque la garra no trabaja en servicio (C-2).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Rige las cargas: §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42); combinación tal como la reporta el Modelo estructural (Decisión interna D-TR31)\\
-AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J3.7 y tabla J3.2 (bulón), J2.4 (filete) (Decisión interna D-98)\\
+AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J3.7 y tabla J3.2 (bulón), J3.11 (agujero) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24, chapa de 1″ ($16<e\le40$)\\
 DIN 536-1 & Medidas del riel A75\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación.
 \item C-2. El apoyo solo se levanta en las combinaciones """ + " y ".join(N_LEV) + r""" (vuelco con la punta apoyada). En las demás queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
-\item C-3. Todo el tiro se asigna a un solo labio y a su punta (lado seguro).
+\item C-3. Todo el tiro se asigna a un solo labio y a su punta. Es una envolvente: la C cuelga de un bulón y en la realidad gira hasta apoyar los dos labios, con la mitad del tiro en cada uno.
 \item C-4. La cara inferior de la cabeza del riel es inclinada. El labio recibe además un empuje horizontal que lo abre, igual al tiro por la pendiente de esa cara. No se cuenta el rozamiento.
 \item C-5. Flexión de chapas con el módulo elástico (lado seguro respecto de AISC F11).
-\item C-6. Filetes: tensiones elásticas de corte y de flexión compuestas, sin el aumento por dirección.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -80,11 +78,10 @@ $z_s$ & Altura del labio al arranque de la pierna & """ + fm(ZS, 0) + r"""\,mm &
 $h_b$ & Alto del puente de la C & """ + fm(HB, 0) + r"""\,mm & Supuesto S-052\\
 $x_t$ & Distancia de la punta del labio al eje del riel & """ + fm(XT, 0) + r"""\,mm & Supuesto S-052\\
 $d,\ d_h$ & Bulón M20 10.9 y su agujero & """ + fm(D, 0) + " / " + fm(DH, 0) + r"""\,mm & Supuesto S-052; AISC t.J3.3M\\
-$z,\ l_w,\ e_w$ & Filetes: cateto, largo y brazo del tiro al frente de la testera & """ + fm(Z_W, 0) + " / " + fm(L_W, 0) + " / " + fm(E_W, 1) + r"""\,mm & Supuesto S-052\\
-$F_y$ & F-24, $16<e\le40$ & """ + fm(FY, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$l_c$ & Distancia libre del agujero alargado al borde inferior de la oreja & """ + fm(L_C, 0) + r"""\,mm & Supuesto S-052\\
+$F_y,\ F_u$ & F-24, $16<e\le40$ & """ + fm(FY, 0) + " / " + fm(FU, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
 $F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & """ + fm(FNT, 0) + " / " + fm(FNV, 0) + r"""\,MPa & Norma (AISC t.J3.2); Decisión interna D-93\\
-$F_{EXX}$ & Metal de aporte clase 70 & """ + fm(FEXX, 0) + r"""\,MPa & Decisión interna D-94\\
-$\phi$ & Factor de resistencia: chapas 0,90; bulón y filete 0,75 & --- & Norma (AISC)\\
+$\phi$ & Factor de resistencia: chapas 0,90; bulón y agujero 0,75 & --- & Norma (AISC)\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Resumen de verificaciones}
@@ -96,7 +93,7 @@ Verificación & Demanda & Capacidad & DCR & Uso sin $\phi$ & \\\midrule
 \section{Demanda}
 """]
 tx.append(paso('Tiro de la garra', al(r"F=|R_Y|=\boxed{" + kN(F) + "}"), f"Modelo estructural RISA V19\\_Roz: {COMB}, apoyo {NUDO}",
-               'Única reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).'))
+               'Mayor reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).'))
 tx.append(paso('Empuje que abre el labio', al(r"H=F\,\frac{h_2-h_3}{(k-b_3)/2}", "H=" + fm(F, 0) + r"\cdot\frac{" + fm(H2, 1) + "-" + fm(H3, 0) + "}{(" + fm(K, 0) + "-" + fm(B3, 0) + r")/2}=\boxed{" + kN(H) + "}"),
                'Criterio C-4', 'La cara inclinada de la cabeza empuja el labio hacia afuera.'))
 tx.append(r"\section{Verificaciones}" + "\n")
@@ -111,14 +108,14 @@ tx.append(hd(3)); tx.append(paso('Corte del bulón', al(r"f_v=\frac{F}{\pi d^2/4
                'AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte', 'Un plano de corte, entre la oreja y la C.'))
 tx.append(hd(4)); tx.append(paso('Flexión del bulón', al(r"M_b=F\,t\qquad\sigma_b=\frac{32\,M_b}{\pi\,d^3}", r"M_b=" + fm(F, 0) + r"\cdot" + fm(T, 1) + "=" + fm(M_B / 1e3, 0) + r"\,\mathrm{N\,m}", r"\sigma_b=\boxed{" + MPa(s_b) + r"}\le\phi F_{nt}=" + MPa(0.75 * FNT, 0)),
                'Interpretación I-G1; AISC 360-22 t.J3.2', 'El tiro pasa de la C a la oreja con un brazo igual a la distancia entre sus planos medios.'))
-tx.append(hd(5)); tx.append(paso('Filetes de la oreja y del suplemento', al(r"f=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{6\,F\,e_w}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}", r"f=\sqrt{" + fm(F / AW, 1) + "^2+" + fm(F * E_W / SW, 1) + r"^2}=\boxed{" + MPa(f_w) + r"}\le\phi\,0{,}60\,F_{EXX}=" + MPa(RN_W, 0)),
-               'AISC 360-22 J2.4 (J2-4); C-6', 'Dos filetes verticales por pieza. Se verifica la unión del suplemento a la testera, que tiene el brazo mayor.'))
+tx.append(hd(5)); tx.append(paso('Aplastamiento y desgarro de la oreja', al(r"\phi R_n=\phi\,\min(2{,}0\,d\,t\,F_u;\ 1{,}0\,l_c\,t\,F_u)", r"\phi R_n=0{,}75\cdot\min(" + fm(2.0 * D * T * FU / 1e3, 0) + ";\ " + fm(L_C * T * FU / 1e3, 0) + r")\,\mathrm{kN}=\boxed{" + kN(R_AP) + r"}\ge F=" + kN(F)),
+               'AISC 360-22 J3.11a(2), (J3-6e) y (J3-6f)', 'Agujero alargado con el largo normal a la fuerza. Gobierna el desgarro hacia el borde inferior.'))
 tx.append(r"""\section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item Cuatro garras, una en cada extremo de testera.
 \item C: chapa de 1″ F-24 de 140 $\times$ 133\,mm, cortada en una pieza, con un agujero de 22\,mm.
 \item Oreja: chapa de 1″ de 110\,mm de ancho con un agujero alargado de 22 $\times$ 50\,mm, horizontal.
-\item Suplemento: chapa de 1″ entre la testera y la oreja, por encima del bulón. Deja lugar para la cabeza del bulón.
+\item Fijación de la oreja a la testera: sin diseñar. El esquema la muestra con un suplemento solo como referencia.
 \item Bulón M20 10.9 con arandelas y dos tuercas, sin apretar contra las chapas: la C tiene que poder correrse.
 \item La C se enhebra por la punta del riel: su boca mide """ + fm(2 * XT, 0) + r"""\,mm y la cabeza del riel """ + fm(K, 0) + r"""\,mm.
 \end{itemize}
@@ -127,14 +124,14 @@ tx.append(r"""\section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item S-052 (Supuesto): geometría de la garra, de la oreja y del frente de la testera, esquemáticas. Faltan el plano del extremo de la testera (Proveedor) y el cotejo de las medidas del A75 con la DIN 536-1.
 \item I-G1 (Interpretación, sin aprobar): la AISC no trae la flexión de un bulón. Se limita su tensión elástica de flexión a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$.
-\item Aplastamiento y desgarro en el agujero alargado de la oreja (AISC J3.11a(2)): sin verificar; las ecuaciones no son legibles en la copia disponible de la norma. Referencia: la presión del bulón sobre la chapa es """ + fm(F / (D * T), 0) + r"""\,MPa.
+\item Fijación de la oreja a la testera: sin diseñar. Falta el plano del frente de la testera (Proveedor). Debe permitir colocar y cambiar el bulón, y dar el largo de soldadura que pida el brazo del tiro.
 \item Rosca del bulón al barrido y longitud de caña: a definir con el largo comercial del bulón.
 \item Cateto mínimo del filete según el espesor de la pared de la testera (AISC t.J2.4) y esa pared: sin verificar (Proveedor).
 \item Paso de la C sobre las grampas del riel y los topes de fin de vía: a comprobar con el CAD de la vía.
 \end{itemize}
 """)
 porta = portada([(c[0], u) for c, u in zip(CH, U)], GOB, [('Rige', 'ISO 5049-1:1994: cargas'), ('Resistencias', 'AISC 360-22 (LRFD)')],
-                'memorias/garra-puente/rev-0/calc.py', 'S-052 (geometría esquemática; medidas del A75 a cotejar); I-G1 (flexión del bulón, sin aprobar); aplastamiento del agujero alargado sin verificar.')
+                'memorias/garra-puente/rev-0/calc.py', 'S-052 (geometría esquemática; medidas del A75 a cotejar); I-G1 (flexión del bulón, sin aprobar); fijación de la oreja a la testera sin diseñar.')
 vals = dict(titulo='Garra antivuelco del puente', subtitulo='Scrapper · chapa en C sobre la cabeza del riel A75',
             titulo_corto='Garra antivuelco del puente', rev='0', fecha='15 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-garra-puente', vals, porta, "".join(tx))

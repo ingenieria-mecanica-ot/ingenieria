@@ -258,7 +258,7 @@ Labio de la C, flexión (AISC F11) & 0{,}40 & \cumple\\
 Puente de la C en el agujero, flexión (AISC F11) & 0{,}17 & \cumple\\
 Bulón M20, corte simple (AISC J3.7) & 0{,}08 & \cumple\\
 Bulón M20, flexión (Interpretación I-G1) & 0{,}51 & \cumple\\
-Filetes de la oreja y del suplemento (AISC J2.4) & 0{,}16 & \cumple\\
+Oreja en el agujero alargado, aplastamiento y desgarro (AISC J3.11) & 0{,}07 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -270,7 +270,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052 (geometría esquemática; medidas del A75 a cotejar); I-G1 (flexión del bulón, sin aprobar); aplastamiento del agujero alargado sin verificar.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052 (geometría esquemática; medidas del A75 a cotejar); I-G1 (flexión del bulón, sin aprobar); fijación de la oreja a la testera sin diseñar.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -280,23 +280,22 @@ Se verifica la garra antivuelco del puente. Impide que una rueda se levante del 
 
 La garra es una chapa cortada en C que abraza la cabeza del riel. Cuelga de una oreja fijada al frente de la testera, con un bulón paralelo al riel. El bulón corre en un agujero alargado de la oreja: así la garra sigue el juego lateral de la rueda.
 
-Fuera del alcance: la pared de la testera detrás de la oreja (Proveedor) y la fatiga, porque la garra no trabaja en servicio (C-2).
+Fuera del alcance: la fijación de la oreja a la testera, que depende del plano del frente de la testera (Proveedor), y la fatiga, porque la garra no trabaja en servicio (C-2).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Rige las cargas: §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42); combinación tal como la reporta el Modelo estructural (Decisión interna D-TR31)\\
-AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J3.7 y tabla J3.2 (bulón), J2.4 (filete) (Decisión interna D-98)\\
+AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J3.7 y tabla J3.2 (bulón), J3.11 (agujero) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24, chapa de 1″ ($16<e\le40$)\\
 DIN 536-1 & Medidas del riel A75\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación.
 \item C-2. El apoyo solo se levanta en las combinaciones 89 y 90 (vuelco con la punta apoyada). En las demás queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
-\item C-3. Todo el tiro se asigna a un solo labio y a su punta (lado seguro).
+\item C-3. Todo el tiro se asigna a un solo labio y a su punta. Es una envolvente: la C cuelga de un bulón y en la realidad gira hasta apoyar los dos labios, con la mitad del tiro en cada uno.
 \item C-4. La cara inferior de la cabeza del riel es inclinada. El labio recibe además un empuje horizontal que lo abre, igual al tiro por la pendiente de esa cara. No se cuenta el rozamiento.
 \item C-5. Flexión de chapas con el módulo elástico (lado seguro respecto de AISC F11).
-\item C-6. Filetes: tensiones elásticas de corte y de flexión compuestas, sin el aumento por dirección.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -315,11 +314,10 @@ $z_s$ & Altura del labio al arranque de la pierna & 53\,mm & Supuesto S-052\\
 $h_b$ & Alto del puente de la C & 60\,mm & Supuesto S-052\\
 $x_t$ & Distancia de la punta del labio al eje del riel & 28\,mm & Supuesto S-052\\
 $d,\ d_h$ & Bulón M20 10.9 y su agujero & 20 / 22\,mm & Supuesto S-052; AISC t.J3.3M\\
-$z,\ l_w,\ e_w$ & Filetes: cateto, largo y brazo del tiro al frente de la testera & 6 / 100 / 50{,}8\,mm & Supuesto S-052\\
-$F_y$ & F-24, $16<e\le40$ & 225\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$l_c$ & Distancia libre del agujero alargado al borde inferior de la oreja & 19\,mm & Supuesto S-052\\
+$F_y,\ F_u$ & F-24, $16<e\le40$ & 225 / 340\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
 $F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & 780 / 470\,MPa & Norma (AISC t.J3.2); Decisión interna D-93\\
-$F_{EXX}$ & Metal de aporte clase 70 & 480\,MPa & Decisión interna D-94\\
-$\phi$ & Factor de resistencia: chapas 0,90; bulón y filete 0,75 & --- & Norma (AISC)\\
+$\phi$ & Factor de resistencia: chapas 0,90; bulón y agujero 0,75 & --- & Norma (AISC)\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Resumen de verificaciones}
@@ -331,11 +329,11 @@ Labio de la C, flexión (AISC F11) & $81{,}7\,\mathrm{MPa}$ & $202\,\mathrm{MPa}
 Puente de la C en el agujero, flexión (AISC F11) & $33{,}7\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}17 & 0{,}15 & \okbox\\
 Bulón M20, corte simple (AISC J3.7) & $29{,}3\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}08 & 0{,}06 & \okbox\\
 Bulón M20, flexión (Interpretación I-G1) & $298{,}2\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & 0{,}51 & 0{,}38 & \okbox\\
-Filetes de la oreja y del suplemento (AISC J2.4) & $34{,}9\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}16 & 0{,}12 & \okbox\\
+Oreja en el agujero alargado, aplastamiento y desgarro (AISC J3.11) & $18{,}1\,\mathrm{MPa}$ & $242\,\mathrm{MPa}$ & 0{,}07 & 0{,}06 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Demanda}
-\paso{Tiro de la garra}{Única reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=|R_Y|=\boxed{9{,}22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: DERECHA, LC 90, apoyo N1}
+\paso{Tiro de la garra}{Mayor reacción vertical negativa de los cuatro apoyos en las siete posiciones del carro (C-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=|R_Y|=\boxed{9{,}22\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: DERECHA, LC 90, apoyo N1}
 \paso{Empuje que abre el labio}{La cara inclinada de la cabeza empuja el labio hacia afuera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F\,\frac{h_2-h_3}{(k-b_3)/2}\\[2pt]
 H=9\,220\cdot\frac{39{,}5-35}{(75-45)/2}=\boxed{2{,}77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-4}
 \section{Verificaciones}
@@ -357,15 +355,15 @@ f_v=\frac{9\,220}{314}=\boxed{29{,}3\,\mathrm{MPa}}\le\phi F_{nv}=352\,\mathrm{M
 \paso{Flexión del bulón}{El tiro pasa de la C a la oreja con un brazo igual a la distancia entre sus planos medios.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=F\,t\qquad\sigma_b=\frac{32\,M_b}{\pi\,d^3}\\[2pt]
 M_b=9\,220\cdot25{,}4=234\,\mathrm{N\,m}\\[2pt]
 \sigma_b=\boxed{298{,}2\,\mathrm{MPa}}\le\phi F_{nt}=585\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Interpretación I-G1; AISC 360-22 t.J3.2}
-\chequeo{Filetes de la oreja y del suplemento (AISC J2.4)}{DERECHA, LC 90}{$34{,}9\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}16}{\okbox}
-\paso{Filetes de la oreja y del suplemento}{Dos filetes verticales por pieza. Se verifica la unión del suplemento a la testera, que tiene el brazo mayor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{6\,F\,e_w}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}\\[2pt]
-f=\sqrt{10{,}9^2+33{,}1^2}=\boxed{34{,}9\,\mathrm{MPa}}\le\phi\,0{,}60\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4); C-6}
+\chequeo{Oreja en el agujero alargado, aplastamiento y desgarro (AISC J3.11)}{DERECHA, LC 90}{$18{,}1\,\mathrm{MPa}$}{$242\,\mathrm{MPa}$}{0{,}07}{\okbox}
+\paso{Aplastamiento y desgarro de la oreja}{Agujero alargado con el largo normal a la fuerza. Gobierna el desgarro hacia el borde inferior.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,\min(2{,}0\,d\,t\,F_u;\ 1{,}0\,l_c\,t\,F_u)\\[2pt]
+\phi R_n=0{,}75\cdot\min(345;\ 164)\,\mathrm{kN}=\boxed{123{,}06\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11a(2), (J3-6e) y (J3-6f)}
 \section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item Cuatro garras, una en cada extremo de testera.
 \item C: chapa de 1″ F-24 de 140 $\times$ 133\,mm, cortada en una pieza, con un agujero de 22\,mm.
 \item Oreja: chapa de 1″ de 110\,mm de ancho con un agujero alargado de 22 $\times$ 50\,mm, horizontal.
-\item Suplemento: chapa de 1″ entre la testera y la oreja, por encima del bulón. Deja lugar para la cabeza del bulón.
+\item Fijación de la oreja a la testera: sin diseñar. El esquema la muestra con un suplemento solo como referencia.
 \item Bulón M20 10.9 con arandelas y dos tuercas, sin apretar contra las chapas: la C tiene que poder correrse.
 \item La C se enhebra por la punta del riel: su boca mide 56\,mm y la cabeza del riel 75\,mm.
 \end{itemize}
@@ -374,7 +372,7 @@ f=\sqrt{10{,}9^2+33{,}1^2}=\boxed{34{,}9\,\mathrm{MPa}}\le\phi\,0{,}60\,F_{EXX}=
 \begin{itemize}\itemsep0pt
 \item S-052 (Supuesto): geometría de la garra, de la oreja y del frente de la testera, esquemáticas. Faltan el plano del extremo de la testera (Proveedor) y el cotejo de las medidas del A75 con la DIN 536-1.
 \item I-G1 (Interpretación, sin aprobar): la AISC no trae la flexión de un bulón. Se limita su tensión elástica de flexión a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$.
-\item Aplastamiento y desgarro en el agujero alargado de la oreja (AISC J3.11a(2)): sin verificar; las ecuaciones no son legibles en la copia disponible de la norma. Referencia: la presión del bulón sobre la chapa es 18\,MPa.
+\item Fijación de la oreja a la testera: sin diseñar. Falta el plano del frente de la testera (Proveedor). Debe permitir colocar y cambiar el bulón, y dar el largo de soldadura que pida el brazo del tiro.
 \item Rosca del bulón al barrido y longitud de caña: a definir con el largo comercial del bulón.
 \item Cateto mínimo del filete según el espesor de la pared de la testera (AISC t.J2.4) y esa pared: sin verificar (Proveedor).
 \item Paso de la C sobre las grampas del riel y los topes de fin de vía: a comprobar con el CAD de la vía.

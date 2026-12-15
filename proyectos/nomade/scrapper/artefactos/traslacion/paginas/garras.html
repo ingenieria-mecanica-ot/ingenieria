@@ -137,7 +137,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </tbody></table></div>
 
 <h2>Garra del puente: variante A adoptada (D-TR43, 15 dic)</h2>
-<p><b>Se adopta la A, la chapa en C con un bulón.</b> La B queda como segunda opción. Memoria Rev. 0 de la A: gobierna la pierna, 0,57; filetes de la oreja y del suplemento 0,16 contando el brazo hasta la testera.</p>
+<p><b>Se adopta la A, la chapa en C con un bulón.</b> La B queda como segunda opción. Memoria Rev. 0 de la A: gobierna la pierna, 0,57; oreja en el agujero alargado 0,07. <b>La fijación de la oreja a la testera está sin diseñar:</b> la del esquema es solo de referencia (con el solape dibujado los filetes no verifican y el bulón quedaría cautivo); falta el plano del frente de la testera.</p>
 <p>Carga de diseño: 9,22 kN, única reacción negativa de los cuatro apoyos del puente en RISA V19_Roz (apoyo N1, posición DERECHA, LC 90, punta del redler apoyada con el peso completo; D-TR42). Un gancho fijo a la testera no sirve: la rueda deja ±12,5 mm de juego y la cabeza del A75 sobresale solo 15 mm del alma, así que la garra tiene que flotar de costado.</p>
 <p>Las dos variantes llevan el bulón paralelo al riel: el agujero queda perpendicular a la chapa. La garra flota de costado porque el bulón corre en un agujero alargado de la oreja. La oreja va apoyada de plano contra el frente de la testera, con un suplemento que deja lugar para la cabeza del bulón.</p>
 <img src="../planos/garra-puente-variantes.png" alt="Variante A: una chapa en C con un bulón. Variante B: dos chapas en J con dos bulones. Vista de frente y corte por el eje del riel" style="max-width:100%;background:#fff;border-radius:6px">
@@ -155,9 +155,9 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Puente de la C o brazo de la J, flexión</td><td class="mono">0,17</td><td class="mono">0,16</td></tr>
 <tr><td>Bulón, corte</td><td class="mono">0,08</td><td class="mono">0,10</td></tr>
 <tr><td>Bulón, flexión (criterio a aprobar)</td><td class="mono">0,51</td><td class="mono">0,60</td></tr>
-<tr><td>Filetes de la oreja</td><td class="mono">0,05</td><td class="mono">0,05</td></tr>
+<tr><td>Fijación de la oreja a la testera</td><td>Sin diseñar</td><td>Sin diseñar</td></tr>
 </tbody></table></div>
-<p class="small">Cálculo de comparación con AISC 360-22 y todo el tiro en un solo labio, incluido el empuje de 2,8 kN que abre el labio por la pendiente de la cara inferior de la cabeza. Abierto: geometría esquemática (S-052, medidas del A75 y del frente de la testera sin cotejar); aplastamiento en el agujero alargado (la fórmula no se lee en la copia de la AISC); criterio de flexión del bulón sin aprobar; paso sobre las grampas del riel. Fuente: <span class="mono">memorias/garra-puente/alternativas/calc.py</span>.</p>
+<p class="small">Cálculo de comparación con AISC 360-22 y todo el tiro en un solo labio, incluido el empuje de 2,8 kN que abre el labio por la pendiente de la cara inferior de la cabeza. Abierto: geometría esquemática (S-052, medidas del A75 y del frente de la testera sin cotejar); fijación de la oreja a la testera; criterio de flexión del bulón sin aprobar; paso sobre las grampas del riel. Fuente: <span class="mono">memorias/garra-puente/alternativas/calc.py</span>.</p>
 
 <details class="hist"><summary>Fuentes y pendientes</summary><ul class="small">
 <li>Cargas: <code>memorias/antivuelco/cargas_antivuelco_v19.py</code> y <code>heb_v19.py</code> (14 corridas V19). Cálculo: <code>garra_carro.py</code>.</li>
