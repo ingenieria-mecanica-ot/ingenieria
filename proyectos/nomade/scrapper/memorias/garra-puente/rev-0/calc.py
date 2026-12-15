@@ -27,30 +27,42 @@ FYP, FUP = 345.0, 490.0                       # F-36, 16 < e <= 40 (IRAM-IAS U 5
 DS, LS, WS, LSL = 26.7, 26.5, 28.0, 58.0      # buje: diámetro exterior y largo; ranura del puente de la C: alto y largo
 TW, LB, P_R, D2, D3, RM_MAX = 4.0, 60.0, 2.5, 18.376, 16.933, 1200.0
 ZW, LW = 6.0, HP + Y_P - Y_F                  # filetes verticales placa-testera: cateto y largo en contacto
+FZ = C[POS]['R'][NUDO][LC][2] * 1e3          # reacción a lo largo del riel en el mismo apoyo y combinación
+FY_T, FU_T = 235.0, 340.0                     # chapa de la testera, F-24 e <= 16 (Supuesto S-054)
+DI_S, T_A, K_T = 20.9, 60.0, 0.2              # buje: diámetro interior; par de apriete del bulón (N m); coeficiente de par
+Y_PIE = -64.1                                 # acuerdo alma-patín del A75 a 25,5 del eje (CAD), C corrida contra el alma
 YH = g('Y_BR') + HB / 2
 assert HP + Y_P - YH >= 26 and YH - Y_P >= 26 and BP / 2 < Z_WI - T_W and abs(LS - T - 1.1) < 1e-9
 LE = LB - TW - LS; assert 0 < TP - LE < 3     # rosca engranada; el bulón no llega a la tapa de la testera
-S_N2 = T * (HB**3 - WS**3) / (6 * HB); s_pu = M0 / S_N2
+S_N2 = T * (HB**3 - WS**3) / (6 * HB)
+E_S = (LSL - DS) / 2                                                   # recorrido del buje en la ranura, a cada lado
+M0E = M0 + F * E_S; s_pu = M0E / S_N2                                  # buje en el extremo de la ranura, del lado opuesto al labio cargado
+S_LIG = T * ((HB - WS) / 2)**2 / 6; s_lig = F * LSL / 4 / S_LIG + M0 / S_N2   # ligamento sobre la ranura: buje al centro, tramo simple
+s_zp = 6 * FZ * ZS / (BS * T**2); s_pie2 = s_pie + s_zp                # la fuerza a lo largo del riel flexa la pierna en su eje débil
+J_PIE = (g('Y_LIP') - HL - Y_PIE)                                                  # holgura vertical del fondo del labio al acuerdo del patín
+A_BU = math.pi / 4 * (DS**2 - DI_S**2); F_A = T_A * 1e3 / (K_T * D); FY_BU = 205.0
 L_C = (HB - WS) / 2
 R_AP = 0.75 * min(2.0 * DS * T * FU, 1.0 * L_C * T * FU)               # ranura larga normal a la fuerza (J3-6e, J3-6f)
 f_v = F / Ab
-EB = LS - T / 2; M_B = F * EB; S3 = math.pi * D3**3 / 32; s_b = M_B / S3   # la C contra la arandela; sección de fondo de rosca
+EB = LS - T / 2; M_B = F * EB; S3 = math.pi * D3**3 / 32; A3 = math.pi * D3**2 / 4; s_b = M_B / S3 + FZ / A3   # la C contra la arandela; sección de fondo de rosca
 A_SN = math.pi * D * (P_R / 2 + (D - D2) * math.tan(math.radians(30))) / P_R   # área de corte de la rosca hembra por mm (criterio del proyecto, S-T06)
 FU_REQ = Ab * RM_MAX / (0.6 * A_SN * (LE - P_R))                       # la rosca de la placa no se barre antes de romper el bulón
 EW = TP + EB; AW = 0.707 * ZW
 f_w = math.hypot(F / (2 * AW * LW), F * EW / (2 * AW * LW**2 / 6))
 R_W = 0.75 * 0.6 * FEXX
-q_w = f_w * AW; R_MB = 0.75 * 0.6 * FU * T_W                           # metal base de la tapa, por mm de cordón (J4-4)
+q_w = f_w * AW; R_MB = min(1.0 * 0.6 * FY_T, 0.75 * 0.6 * FU_T) * T_W   # metal base de la tapa, por mm de cordón (J4-3, J4-4)
 CH = [('Labio de la C, flexión (AISC F11)', s_lab, 0.9 * FY, FY),
-      ('Pierna de la C, tracción y flexión (AISC D2, F11 y H2)', s_pie, 0.9 * FY, FY),
+      ('Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2)', s_pie2, 0.9 * FY, FY),
       ('Puente de la C en la ranura, flexión (AISC F11)', s_pu, 0.9 * FY, FY),
+      ('Ligamento sobre la ranura, flexión (AISC F11)', s_lig, 0.9 * FY, FY),
       ('Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11)', F / (DS * T), R_AP / (DS * T), R_AP / 0.75 / (DS * T)),
       ('Bulón M20, corte simple (AISC J3.7)', f_v, 0.75 * FNV, FNV),
-      ('Bulón M20, flexión (Interpretación I-G1)', s_b, 0.75 * FNT, FNT),
+      ('Bulón M20, flexión y tracción (Interpretación I-G1)', s_b, 0.75 * FNT, FNT),
+      ('Buje, compresión por el apriete (AISC D2 y E3)', F_A / A_BU, 0.9 * FY_BU, FY_BU),
       ('Rosca de la placa al barrido (criterio del proyecto)', FU_REQ, FUP, FUP),
       ('Filetes de la placa a la testera (AISC J2.4)', f_w, R_W, 0.6 * FEXX),
-      ('Tapa de la testera junto al filete, corte (AISC J4.2)', q_w / T_W, R_MB / T_W, 0.6 * FU)]
-U = [d / c for _, d, c, _ in CH]; GOB = max(range(len(CH)), key=lambda i: U[i]); assert max(U) < 1
+      ('Tapa de la testera junto al filete, corte (AISC J4.2)', q_w / T_W, R_MB / T_W, 0.6 * FY_T)]
+U = [d / c for _, d, c, _ in CH]; GOB = max(range(len(CH)), key=lambda i: U[i]); assert max(U) < 1 and J_PIE > 4
 MPa = lambda x, d=1: fm(x, d) + r"\,\mathrm{MPa}"
 MPt = lambda x, d=1: "$" + MPa(x, d) + "$"
 kN = lambda x: fm(x / 1e3, 2) + r"\,\mathrm{kN}"
@@ -104,8 +116,9 @@ Fuera del alcance: la fatiga, porque la garra no trabaja en servicio (C-2), y lo
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Rige las cargas: §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42); combinación tal como la reporta el Modelo estructural (Decisión interna D-TR31). §6.3.1.3: resistencia máxima del bulón 10.9\\
-AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), J2.4 (filetes), J3.7 y tabla J3.2 (bulón), J3.11 (ranura), J4.2 (metal base) (Decisión interna D-98)\\
-IRAM-IAS U 500-503 & F-24 en la C y F-36 en la placa roscada, $16<e\le40$\\
+AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), D2 y E3 (buje), J2.4 y tabla J2.4 (filetes), J3.3(f) y J3.11 (ranura larga normal a la carga), J3.7 y tabla J3.2 (bulón), J4.2 (metal base) (Decisión interna D-98)\\
+IRAM-IAS U 500-503 & F-24 en la C y en la testera, F-36 en la placa roscada\\
+Shigley, 9.ª ed. & §8-8, ec. (8-27) y criterio $K=0{,}2$: precarga por par de apriete (fuente secundaria)\\
 DIN 536-1 & Riel A75\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. Tiro de la garra: la reacción vertical negativa del apoyo en el Modelo estructural, en una sola combinación.
@@ -116,6 +129,9 @@ DIN 536-1 & Riel A75\\\bottomrule\end{tabularx}\end{center}
 \item C-6. El bulón se calcula como voladizo desde la cara de la placa, sin contar el buje, con la C apoyada contra la arandela y con la sección del fondo de la rosca (lado seguro).
 \item C-7. La rosca de la placa no se barre: debe resistir la rotura del bulón, calculada con su área nominal y su resistencia máxima (criterio del subproyecto; Supuesto S-T06 para el área de corte de la rosca).
 \item C-8. Filetes de la placa: solo los dos verticales, con reparto elástico del momento y sin el aumento por dirección de la carga (lado seguro).
+\item C-9. La reacción a lo largo del riel del mismo apoyo y combinación, $F_z$, entra entera por el labio (lado seguro). Flexiona la pierna en su eje débil y tracciona el bulón.
+\item C-10. Puente de la C: el buje en el extremo de la ranura, del lado opuesto al labio cargado. Ligamento sobre la ranura: el buje al centro, como tramo simplemente apoyado de largo $l_r$, sumado a la flexión del puente.
+\item C-11. El bulón se aprieta con par controlado; la precarga sale de $T=K\,F\,d$ con $K=0{,}2$ (bulón sin condición indicada). No es una unión pretensada.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -124,6 +140,7 @@ DIN 536-1 & Riel A75\\\bottomrule\end{tabularx}\end{center}
 \section{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $F$ & Tiro de la garra & """ + fm(F / 1e3, 2) + r"""\,kN & Modelo estructural\\
+$F_z$ & Reacción a lo largo del riel, mismo apoyo y combinación & """ + fm(FZ / 1e3, 2) + r"""\,kN & Modelo estructural\\
 $H$ & Empuje que abre el labio (C-4) & """ + fm(H / 1e3, 2) + r"""\,kN & Cálculo\\
 $k,\ b_3$ & A75: ancho de la cabeza y del alma & """ + fm(K, 0) + " / " + fm(B3, 0) + r"""\,mm & CAD; Norma (DIN 536-1)\\
 $h_3,\ h_2$ & A75: altura de la cara inferior de la cabeza, en el borde y en el alma & """ + fm(H3, 0) + " / " + fm(H2, 1) + r"""\,mm & CAD; Norma (DIN 536-1)\\
@@ -133,19 +150,26 @@ $b_s$ & Ancho de la pierna & """ + fm(BS, 0) + r"""\,mm & Supuesto S-052\\
 $z_s$ & Altura del labio al arranque de la pierna & """ + fm(ZS, 0) + r"""\,mm & Supuesto S-052\\
 $h_b$ & Alto del puente de la C & """ + fm(HB, 0) + r"""\,mm & Supuesto S-052\\
 $x_t$ & Distancia de la punta del labio al eje del riel & """ + fm(XT, 0) + r"""\,mm & Supuesto S-052\\
+\bottomrule\end{tabularx}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $h_r,\ l_r$ & Ranura del puente de la C: alto y largo & """ + fm(WS, 0) + " / " + fm(LSL, 0) + r"""\,mm & Supuesto S-052\\
 $l_c$ & Distancia libre de la ranura al borde del puente & """ + fm(L_C, 0) + r"""\,mm & Cálculo\\
-$d_s,\ l_s$ & Buje: diámetro exterior y largo & """ + fm(DS, 1) + " / " + fm(LS, 1) + r"""\,mm & Supuesto S-052 (Proveedor)\\
-$d,\ d_3,\ p$ & Bulón M20: diámetro nominal, de fondo de rosca y paso & """ + fm(D, 0) + " / " + fm(D3, 2) + " / " + fm(P_R, 1) + r"""\,mm & Supuesto S-T06\\
+$d_s,\ d_i,\ l_s$ & Buje: diámetros exterior e interior y largo (caño de ¾″) & """ + fm(DS, 1) + " / " + fm(DI_S, 1) + " / " + fm(LS, 1) + r"""\,mm & Supuesto S-052 (Proveedor)\\
+$F_y^{b}$ & Caño del buje, sin costura grado I & """ + fm(FY_BU, 0) + r"""\,MPa & Decisión interna D-94; Supuesto S-052\\
+$T_a,\ K$ & Par de apriete del bulón y coeficiente de par & """ + fm(T_A, 0) + " N m / " + fm(K_T, 1) + r""" & Decisión interna D-TR45; Shigley ec. (8-27)\\
+$d,\ d_3,\ p$ & Bulón M20: diámetro nominal, de fondo de rosca y paso & """ + fm(D, 0) + " / " + fm(D3, 2) + " / " + fm(P_R, 1) + r"""\,mm & Supuesto S-T06 (perfil métrico, fuente secundaria)\\
 $e_b$ & Brazo del tiro sobre el bulón: de la cara de la placa al plano medio de la C & """ + fm(EB, 1) + r"""\,mm & Cálculo (C-6)\\
+\bottomrule\end{tabularx}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $t_p$ & Espesor de la placa roscada (1\textonequarter″) & """ + fm(TP, 2) + r"""\,mm & Supuesto S-052\\
 $l_e$ & Rosca engranada en la placa & """ + fm(LE, 1) + r"""\,mm & Cálculo\\
 $a_r$ & Área de corte de la rosca de la placa por milímetro engranado & """ + fm(A_SN, 1) + r"""\,mm & Supuesto S-T06\\
 $z,\ l_w$ & Filetes verticales de la placa: cateto y largo & """ + fm(ZW, 0) + " / " + fm(LW, 0) + r"""\,mm & Supuesto S-052\\
 $e_w$ & Brazo del tiro sobre los filetes & """ + fm(EW, 1) + r"""\,mm & Cálculo\\
+$F_{y,t},\ F_{u,t}$ & Chapa de la testera, F-24 & """ + fm(FY_T, 0) + " / " + fm(FU_T, 0) + r"""\,MPa & Supuesto S-054\\
 $t_t$ & Espesor de la tapa y del ala inferior de la testera & """ + fm(T_W, 1) + r"""\,mm & CAD\\
-$F_y,\ F_u$ & F-24, $16<e\le40$ & """ + fm(FY, 0) + " / " + fm(FU, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
-$F_{u,p}$ & F-36, $16<e\le40$ & """ + fm(FUP, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$F_y,\ F_u$ & F-24 de 1″: $F_y$ para $16<e\le40$, $F_u$ para $3\le e\le100$ & """ + fm(FY, 0) + " / " + fm(FU, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$F_{u,p}$ & F-36, $3\le e\le100$ & """ + fm(FUP, 0) + r"""\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
 $R_{m,\max}$ & Bulón 10.9: resistencia máxima & """ + fm(RM_MAX, 0) + r"""\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
 $F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & """ + fm(FNT, 0) + " / " + fm(FNV, 0) + r"""\,MPa & Norma (AISC t.J3.2); Decisión interna D-93\\
 $F_{EXX}$ & Electrodo E70 & """ + fm(FEXX, 0) + r"""\,MPa & Decisión interna D-94\\
@@ -168,46 +192,55 @@ tx.append(r"\section{Verificaciones}" + "\n")
 hd = lambda i: chequeo(CH[i][0], COMB, MPt(CH[i][1]), MPt(CH[i][2], 0), U[i])
 tx.append(hd(0)); tx.append(paso('Flexión del labio', al(r"\sigma_l=\frac{6\,(F\,a+H\,h_l/2)}{t\,h_l^{\,2}}", r"\sigma_l=\frac{6\,(" + fm(F, 0) + r"\cdot" + fm(A, 0) + "+" + fm(H, 0) + r"\cdot" + fm(HL / 2, 0) + ")}{" + fm(T, 1) + r"\cdot" + fm(HL, 0) + r"^2}=\boxed{" + MPa(s_lab) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
                'AISC 360-22 F11; C-3, C-5', 'El labio es un voladizo desde la cara de la pierna.'))
-tx.append(hd(1)); tx.append(paso('Tracción y flexión de la pierna', al(r"M_s=F\,(a+b_s/2)+H\,z_s\qquad\sigma_s=\frac{F}{b_s\,t}+\frac{6\,M_s}{t\,b_s^{\,2}}", r"M_s=" + fm(F, 0) + r"\cdot" + fm(A + BS / 2, 0) + "+" + fm(H, 0) + r"\cdot" + fm(ZS, 0) + "=" + fm(M_P / 1e3, 0) + r"\,\mathrm{N\,m}", r"\sigma_s=\boxed{" + MPa(s_pie) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
-               'AISC 360-22 D2, F11 y H2 (H2-1); C-5', 'Sección en el arranque de la pierna, bajo el puente. Tracción y flexión tienen la misma tensión disponible.'))
-tx.append(hd(2)); tx.append(paso('Flexión del puente en la ranura', al(r"M_0=F\,x_t+H\,(z_s+h_b/2)\qquad S_n=\frac{t\,(h_b^{\,3}-h_r^{\,3})}{6\,h_b}", r"M_0=" + fm(M0 / 1e3, 0) + r"\,\mathrm{N\,m}\qquad S_n=" + fm(S_N2, 0) + r"\,\mathrm{mm^3}", r"\sigma_p=\frac{M_0}{S_n}=\boxed{" + MPa(s_pu) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
-               'AISC 360-22 F11; C-3, C-5', 'Momento del tiro de un solo labio respecto del bulón, sobre la sección neta en la ranura.'))
-tx.append(hd(3)); tx.append(paso('Aplastamiento y desgarro del puente', al(r"\phi R_n=\phi\,\min(2{,}0\,d_s\,t\,F_u;\ 1{,}0\,l_c\,t\,F_u)", r"\phi R_n=0{,}75\cdot\min(" + fm(2.0 * DS * T * FU / 1e3, 0) + r";\ " + fm(L_C * T * FU / 1e3, 0) + r")\,\mathrm{kN}=\boxed{" + kN(R_AP) + r"}\ge F=" + kN(F)),
-               'AISC 360-22 J3.11a(2), (J3-6e) y (J3-6f)', 'Ranura larga con el largo normal a la fuerza. El buje apoya en el borde superior de la ranura. Gobierna el desgarro hacia el borde del puente.'))
-tx.append(hd(4)); tx.append(paso('Corte del bulón', al(r"f_v=\frac{F}{\pi d^2/4}", r"f_v=\frac{" + fm(F, 0) + "}{" + fm(Ab, 0) + r"}=\boxed{" + MPa(f_v) + r"}\le\phi F_{nv}=" + MPa(0.75 * FNV, 0)),
+tx.append(hd(1)); tx.append(paso('Tracción y flexión de la pierna en dos ejes', al(r"M_s=F\,(a+b_s/2)+H\,z_s\qquad\sigma_s=\frac{F}{b_s\,t}+\frac{6\,M_s}{t\,b_s^{\,2}}+\frac{6\,F_z\,z_s}{b_s\,t^{2}}", r"M_s=" + fm(F, 0) + r"\cdot" + fm(A + BS / 2, 0) + "+" + fm(H, 0) + r"\cdot" + fm(ZS, 0) + "=" + fm(M_P / 1e3, 0) + r"\,\mathrm{N\,m}", r"\sigma_s=" + fm(s_pie, 1) + "+" + fm(s_zp, 1) + r"=\boxed{" + MPa(s_pie2) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
+               'AISC 360-22 D2, F11 y H2 (H2-1); C-5, C-9', 'Sección en el arranque de la pierna, bajo el puente. Tracción y flexión tienen la misma tensión disponible; se suman en el vértice más cargado.'))
+tx.append(hd(2)); tx.append(paso('Flexión del puente en la ranura', al(r"M_0=F\,(x_t+e_s)+H\,(z_s+h_b/2)\qquad S_n=\frac{t\,(h_b^{\,3}-h_r^{\,3})}{6\,h_b}", r"M_0=" + fm(M0E / 1e3, 0) + r"\,\mathrm{N\,m}\qquad S_n=" + fm(S_N2, 0) + r"\,\mathrm{mm^3}", r"\sigma_p=\frac{M_0}{S_n}=\boxed{" + MPa(s_pu) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
+               'AISC 360-22 F11; C-3, C-5, C-10', r'Momento del tiro de un solo labio respecto del buje corrido $e_s=' + fm(E_S, 1) + r'$\,mm al extremo de la ranura, sobre la sección neta.'))
+tx.append(hd(3)); tx.append(paso('Flexión del ligamento sobre la ranura', al(r"\sigma_g=\frac{F\,l_r/4}{t\,\left(\frac{h_b-h_r}{2}\right)^2/6}+\frac{F\,x_t+H\,(z_s+h_b/2)}{S_n}", r"\sigma_g=" + fm(F * LSL / 4 / S_LIG, 1) + "+" + fm(M0 / S_N2, 1) + r"=\boxed{" + MPa(s_lig) + r"}\le\phi F_y=" + MPa(0.9 * FY, 0)),
+               'AISC 360-22 F11; C-10', 'El buje apoya en el borde superior de la ranura. El ligamento de 16 mm trabaja como viga entre los extremos de la ranura.'))
+tx.append(hd(4)); tx.append(paso('Aplastamiento y desgarro del puente', al(r"\phi R_n=\phi\,\min(2{,}0\,d_s\,t\,F_u;\ 1{,}0\,l_c\,t\,F_u)", r"\phi R_n=0{,}75\cdot\min(" + fm(2.0 * DS * T * FU / 1e3, 0) + r";\ " + fm(L_C * T * FU / 1e3, 0) + r")\,\mathrm{kN}=\boxed{" + kN(R_AP) + r"}\ge F=" + kN(F)),
+               'AISC 360-22 J3.3(f), J3.11a(2), (J3-6e) y (J3-6f); Interpretación I-G2', 'Ranura larga con el largo normal a la fuerza. El buje apoya en el borde superior de la ranura. Gobierna el desgarro hacia el borde del puente.'))
+tx.append(hd(5)); tx.append(paso('Corte del bulón', al(r"f_v=\frac{F}{\pi d^2/4}", r"f_v=\frac{" + fm(F, 0) + "}{" + fm(Ab, 0) + r"}=\boxed{" + MPa(f_v) + r"}\le\phi F_{nv}=" + MPa(0.75 * FNV, 0)),
                'AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte', 'Un plano de corte, en la cara de la placa.'))
-tx.append(hd(5)); tx.append(paso('Flexión del bulón', al(r"M_b=F\,e_b\qquad\sigma_b=\frac{32\,M_b}{\pi\,d_3^{\,3}}", r"M_b=" + fm(F, 0) + r"\cdot" + fm(EB, 1) + "=" + fm(M_B / 1e3, 0) + r"\,\mathrm{N\,m}", r"\sigma_b=\boxed{" + MPa(s_b) + r"}\le\phi F_{nt}=" + MPa(0.75 * FNT, 0)),
-               'Interpretación I-G1; AISC 360-22 t.J3.2; C-6', 'El bulón sale en voladizo de la placa. El buje apretado lo ayuda, pero no se cuenta.'))
-tx.append(hd(6)); tx.append(paso('Resistencia que la rosca le pide a la placa', al(r"F_{u,req}=\frac{(\pi d^2/4)\,R_{m,\max}}{0{,}6\,a_r\,(l_e-p)}", r"F_{u,req}=\frac{" + fm(Ab, 0) + r"\cdot" + fm(RM_MAX, 0) + r"}{0{,}6\cdot" + fm(A_SN, 1) + r"\cdot(" + fm(LE, 1) + "-" + fm(P_R, 1) + r")}=\boxed{" + MPa(FU_REQ, 0) + r"}\le F_{u,p}=" + MPa(FUP, 0)),
+tx.append(hd(6)); tx.append(paso('Flexión y tracción del bulón', al(r"M_b=F\,e_b\qquad\sigma_b=\frac{32\,M_b}{\pi\,d_3^{\,3}}+\frac{4\,F_z}{\pi\,d_3^{\,2}}", r"M_b=" + fm(F, 0) + r"\cdot" + fm(EB, 1) + "=" + fm(M_B / 1e3, 0) + r"\,\mathrm{N\,m}", r"\sigma_b=\boxed{" + MPa(s_b) + r"}\le\phi F_{nt}=" + MPa(0.75 * FNT, 0)),
+               'Interpretación I-G1; AISC 360-22 t.J3.2; C-6, C-9', 'El bulón sale en voladizo de la placa. El buje apretado lo ayuda, pero no se cuenta.'))
+tx.append(hd(7)); tx.append(paso('Compresión del buje por el apriete', al(r"F_a=\frac{T_a}{K\,d}\qquad A_s=\frac{\pi}{4}\,(d_s^{\,2}-d_i^{\,2})", r"F_a=\frac{" + fm(T_A, 0) + r"\,000}{" + fm(K_T, 1) + r"\cdot" + fm(D, 0) + "}=" + kN(F_A) + r"\qquad A_s=" + fm(A_BU, 0) + r"\,\mathrm{mm^2}", r"\frac{F_a}{A_s}=\boxed{" + MPa(F_A / A_BU) + r"}\le\phi F_y^{b}=" + MPa(0.9 * FY_BU, 0)),
+               'Shigley ec. (8-27); AISC 360-22 D2 y E3 (buje corto, sin pandeo); C-11', 'El par de apriete fija la precarga; con ese par el buje queda elástico.'))
+tx.append(hd(8)); tx.append(paso('Resistencia que la rosca le pide a la placa', al(r"F_{u,req}=\frac{(\pi d^2/4)\,R_{m,\max}}{0{,}6\,a_r\,(l_e-p)}", r"F_{u,req}=\frac{" + fm(Ab, 0) + r"\cdot" + fm(RM_MAX, 0) + r"}{0{,}6\cdot" + fm(A_SN, 1) + r"\cdot(" + fm(LE, 1) + "-" + fm(P_R, 1) + r")}=\boxed{" + MPa(FU_REQ, 0) + r"}\le F_{u,p}=" + MPa(FUP, 0)),
                'Criterio C-7; Supuesto S-T06', 'El bulón rompe antes de que se barra la rosca de la placa. Se descuenta un paso de rosca incompleta.'))
-tx.append(hd(7)); tx.append(paso('Tensión en la garganta de los filetes', al(r"f_w=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{6\,F\,e_w}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}", r"f_w=\sqrt{" + fm(F / (2 * AW * LW), 1) + r"^2+" + fm(F * EW / (2 * AW * LW**2 / 6), 1) + r"^2}=\boxed{" + MPa(f_w) + r"}\le\phi\,0{,}6\,F_{EXX}=" + MPa(R_W, 0)),
+tx.append(hd(9)); tx.append(paso('Tensión en la garganta de los filetes', al(r"f_w=\sqrt{\left(\frac{F}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{6\,F\,e_w}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}", r"f_w=\sqrt{" + fm(F / (2 * AW * LW), 1) + r"^2+" + fm(F * EW / (2 * AW * LW**2 / 6), 1) + r"^2}=\boxed{" + MPa(f_w) + r"}\le\phi\,0{,}6\,F_{EXX}=" + MPa(R_W, 0)),
                'AISC 360-22 J2.4 (J2-4), t.J2.5; C-8', 'El tiro baja paralelo a los filetes y los flexiona fuera del plano con el brazo hasta la C.'))
-tx.append(hd(8)); tx.append(paso('Corte de la tapa junto al filete', al(r"\tau_t=\frac{0{,}707\,z\,f_w}{t_t}", r"\tau_t=\frac{" + fm(AW, 2) + r"\cdot" + fm(f_w, 1) + "}{" + fm(T_W, 1) + r"}=\boxed{" + MPa(q_w / T_W) + r"}\le\phi\,0{,}6\,F_u=" + MPa(R_MB / T_W, 0)),
-               'AISC 360-22 J4.2 (J4-4)', 'Rotura por corte del metal base, con el espesor de la tapa.'))
+tx.append(hd(10)); tx.append(paso('Corte de la tapa junto al filete', al(r"\tau_t=\frac{0{,}707\,z\,f_w}{t_t}", r"\tau_t=\frac{" + fm(AW, 2) + r"\cdot" + fm(f_w, 1) + "}{" + fm(T_W, 1) + r"}=\boxed{" + MPa(q_w / T_W) + r"}\le\min(1{,}0\cdot0{,}6\,F_{y,t};\ 0{,}75\cdot0{,}6\,F_{u,t})=" + MPa(R_MB / T_W, 0)),
+               'AISC 360-22 J4.2 (J4-3) y (J4-4); Supuesto S-054', 'Fluencia y rotura por corte del metal base, con el espesor de la tapa; gobierna la fluencia.'))
 tx.append(r"""\section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item Cuatro garras, una en cada extremo de testera.
-\item C: chapa de 1″ F-24 de 140 $\times$ 133\,mm, cortada en una pieza, con una ranura horizontal de 28 $\times$ 58\,mm al centro del puente.
+\item C: chapa de 1″ F-24 de 140 $\times$ """ + fm(YT - YB, 0) + r"""\,mm, cortada en una pieza, con una ranura horizontal de 28 $\times$ 58\,mm al centro del puente.
 \item Placa roscada: chapa de 1\textonequarter″ F-36 de 110 $\times$ 110\,mm, con una rosca M20 pasante a 30\,mm de su borde inferior. Centrada en el eje del riel, con el borde inferior a 10\,mm sobre el riel.
 \item Soldadura de la placa al frente de la testera: filete de 6\,mm en los dos lados verticales y en el lado superior. La placa apoya sobre el canto del ala inferior y sobre la tapa.
 \item Buje: caño de 26,7\,mm de diámetro exterior y 26,5\,mm de largo. Es 1,1\,mm más largo que el espesor de la C: la C queda suelta y se corre """ + fm((LSL - DS) / 2, 0) + r"""\,mm a cada lado.
-\item Bulón M20 $\times$ 60 clase 10.9 con arandela de 37\,mm, colocado desde el frente y apretado contra el buje. Queda a """ + fm(TP - LE, 1) + r"""\,mm de la tapa de la testera: la testera no se agujerea ni se rosca.
+\item Bulón M20 $\times$ 60 clase 10.9 con arandela de 37\,mm, colocado desde el frente y apretado contra el buje con """ + fm(T_A, 0) + r"""\,N\,m de par (llave dinamométrica). Queda a """ + fm(TP - LE, 1) + r"""\,mm de la tapa de la testera: la testera no se agujerea ni se rosca.
 \item El conjunto sobresale """ + fm(X1 + TW + 12.5, 0) + r"""\,mm del frente de la testera.
+\item Holgura vertical del fondo del labio al acuerdo alma--patín del riel: """ + fm(J_PIE, 1) + r"""\,mm (CAD).
 \item La C se enhebra por la punta del riel: su boca mide """ + fm(2 * XT, 0) + r"""\,mm y la cabeza del riel """ + fm(K, 0) + r"""\,mm.
 \end{itemize}
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
 \item S-052 (Supuesto): medidas de la C, de la placa y del buje, a confirmar en el CAD; medidas comerciales del caño del buje, del bulón y de la arandela (Proveedor).
+\item S-053 (Supuesto): posición lateral del riel respecto de la testera (131 / 181\,mm al eje), tomada del CAD; no coincide con el CAD usado para el tope de fin de vía.
+\item S-054 (Supuesto): chapa de la testera F-24 (Proveedor).
 \item S-T06 (Supuesto): geometría de la rosca M20 y área de corte de la rosca, de fuente secundaria.
-\item I-G1 (Interpretación, sin aprobar): la AISC no trae la flexión de un bulón. Se limita su tensión elástica de flexión a la tensión nominal de tracción de la tabla J3.2 con $\phi=0{,}75$.
-\item I-G2 (Interpretación, sin aprobar): la ranura larga del puente se verifica con AISC J3.11 usando el diámetro del buje. AISC J3.2 pide aprobación para las ranuras largas.
-\item Cateto mínimo del filete para la tapa de """ + fm(T_W, 1) + r"""\,mm (AISC t.J2.4): a cotejar con el PDF de la norma.
-\item Paso de la C sobre las grampas del riel: a comprobar con el CAD de la vía, que no las trae.
+\item I-G1 (Interpretación): flexión del bulón limitada a $\phi F_{nt}$ de la tabla J3.2 con $\phi=0{,}75$; AISC F11 trata redondos de acero estructural, no bulones.
+\item I-G2 (Interpretación): ranura larga normal a la carga (J3.3(f)) con medidas fuera de la tabla J3.3M; se verifica con J3.11 usando el diámetro del buje.
+\item Traba del bulón contra el aflojamiento (no es una unión pretensada): a definir.
+\item Control lado a lado con ISO 5049-1 y factor de seguridad limpio: falta el $\nu$ de la combinación """ + LC + r""".
+\item Paso de la C por el tope de fin de vía (holgura lateral de unos 4\,mm) y sobre las grampas y juntas del riel: a comprobar con el CAD de la vía.
+\item Arrancamiento del riel y de los durmientes con el tiro de la garra: fuera de esta memoria (memoria de la vía).
 \end{itemize}
 """)
 porta = portada([(c[0], u) for c, u in zip(CH, U)], GOB, [('Rige', 'ISO 5049-1:1994: cargas'), ('Resistencias', 'AISC 360-22 (LRFD)')],
-                'memorias/garra-puente/rev-0/calc.py', 'S-052 (medidas de la garra y de las piezas comerciales); S-T06 (rosca); I-G1 e I-G2 (sin aprobar); cateto mínimo del filete; paso sobre las grampas.')
+                'memorias/garra-puente/rev-0/calc.py', 'S-052, S-053, S-054, S-T06; I-G1 e I-G2; traba del bulón; control ISO; paso por el tope de fin de vía y las grampas.')
 vals = dict(titulo='Garra antivuelco del puente', subtitulo='Scrapper · chapa en C sobre la cabeza del riel A75',
             titulo_corto='Garra antivuelco del puente', rev='0', fecha='15 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-garra-puente', vals, porta, "".join(tx))

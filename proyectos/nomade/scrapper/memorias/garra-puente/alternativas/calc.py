@@ -9,7 +9,7 @@ C = json.load(open(HERE.parents[1] / 'antivuelco/cargas_antivuelco_roz.json'))
 F = -min(r[1] for d in C.values() for R in d['R'].values() for r in R.values()) * 1e3
 # riel A75 (DIN 536-1, fila del .md a cotejar): cabeza 75, alma 45, cara inferior de la cabeza de 35 a 39,5 bajo el tope
 K, B3, H3, H2 = 75.0, 45.0, 35.0, 39.5
-T, BS, A, HL, JG, HB = 25.4, 30.0, 12.0, 20.0, 2.5, 60.0   # espesor, pierna, vuelo y alto del labio, juego lateral, alto del puente/brazo
+T, BS, A, HL, JG, HB = 25.4, 30.0, 12.0, 16.0, 2.5, 60.0   # espesor, pierna, vuelo y alto del labio, juego lateral, alto del puente/brazo
 Y_LIP, Y_BR, D, DH = -43.0, 10.0, 20.0, 22.0                # tope del labio y cara inferior del puente respecto del tope del riel; bulón y agujero
 FY, FU, FNT, FNV, FEXX = 225.0, 340.0, 780.0, 470.0, 480.0
 XI = K / 2 + JG; XT = XI - A
