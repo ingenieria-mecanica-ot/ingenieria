@@ -256,7 +256,7 @@
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Resistencia estática (AISC 360-22 rige): Filete montante--ala del HEB & 0{,}32 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Filete montante--ala del HEB -- tensión normal (448, K4)} & 1{,}04 & \nocumple\\
+\textbf{Fatiga (ISO 5049-1 §7): Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9)} & 0{,}60 & \cumple\\
 Fatiga (ISO 5049-1 §7): Filete montante--ala del HEB -- corte & 0{,}01 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -353,7 +353,7 @@ Alma del HEB sobre el montante (J10) & 51{,}1 kN & 252{,}0 kN & 0{,}20 & 0{,}20 
 \caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
 \begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Filete montante--ala del HEB -- tensión normal (448, K4) & -46{,}6 & 8{,}9 & -0{,}19 & 45{,}0 & 1{,}04 & 1{,}04 & \nocumple\\
+Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9) & -46{,}6 & 8{,}9 & -0{,}19 & 78{,}1 & 0{,}60 & 0{,}60 & \cumple\\
 Filete montante--ala del HEB -- corte & -0{,}7 & 0{,}3 & -0{,}42 & 77{,}1 & 0{,}01 & 0{,}01 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
@@ -378,9 +378,9 @@ U &= \frac{R}{0{,}75\,R_n} = \boxed{0{,}144}\end{aligned}$\par\vspace{2pt}}{AISC
 Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
 Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Filete montante--ala del HEB -- tensión normal (448, K4)}{Centrado, LC~11, nudo N44}{46{,}6 MPa}{45{,}0 MPa}{1{,}04}{\nobox}
+\chequeo{Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9)}{Centrado, LC~11, nudo N44}{46{,}6 MPa}{78{,}1 MPa}{0{,}60}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -46{,}6\MPa,\quad \sigma_{otro} = 8{,}9\MPa,\quad \kappa = -0{,}191\\[2pt]
-\text{admisible} &= 45{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{1{,}036}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
+\text{admisible} &= 78{,}1\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}597}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 348 (K3, calidad especial t.9), clase C; techo $F_y/1{,}5$}
 \chequeo{Filete montante--ala del HEB -- corte}{Izquierda-Centro, LC~8, nudo N360}{0{,}7 MPa}{77{,}1 MPa}{0{,}01}{\okbox}
 \paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}7\MPa,\quad \sigma_{otro} = 0{,}3\MPa,\quad \kappa = -0{,}424\\[2pt]
 \text{admisible} &= 77{,}1\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}009}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}

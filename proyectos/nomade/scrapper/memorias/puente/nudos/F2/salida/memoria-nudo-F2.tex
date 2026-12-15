@@ -255,8 +255,8 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Resistencia estática (AISC 360-22 rige): Filete de la cruz interrumpida sobre la pasante (K5) & 0{,}25 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Filete barra--tubo pasante -- tensión normal (448, K4)} & 0{,}39 & \cumple\\
+Resistencia estática (AISC 360-22 rige): Filete de la cruz interrumpida sobre la pasante (K5) & 0{,}22 & \cumple\\
+\textbf{Fatiga (ISO 5049-1 §7): Filete barra--tubo pasante -- tensión normal (448, K4)} & 0{,}37 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -344,38 +344,38 @@ $\sigma_{\max}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión máxima de
 \caption{Resumen estático (lados $\pm$ juntos, el peor). DCR$_{35}$: sin la posición corrida con 40~kN (Supuesto S-PN2).}
 \begin{tabular}{@{}p{6.4cm}rrccc@{}}\toprule
 Verificación & Demanda & Capacidad & DCR & DCR$_{35}$ & Estado\\\midrule
-\textbf{Filete de la cruz interrumpida sobre la pasante (K5)} & interacción & 1,00 & 0{,}25 & 0{,}25 & \cumple\\
-Pared de la cruz pasante (nudo en X) & interacción & 1,00 & 0{,}19 & 0{,}19 & \cumple\\
+\textbf{Filete de la cruz interrumpida sobre la pasante (K5)} & interacción & 1,00 & 0{,}22 & 0{,}22 & \cumple\\
+Pared de la cruz pasante (nudo en X) & interacción & 1,00 & 0{,}16 & 0{,}16 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \subsection{Fatiga}
 \begin{table}[H]\centering\footnotesize
 \caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
 \begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
 Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Filete barra--tubo pasante -- tensión normal (448, K4) & -33{,}7 & -14{,}1 & 0{,}42 & 87{,}0 & 0{,}39 & 0{,}39 & \cumple\\
+Filete barra--tubo pasante -- tensión normal (448, K4) & -32{,}2 & -13{,}6 & 0{,}42 & 87{,}7 & 0{,}37 & 0{,}37 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual, trasladados a la cara de apoyo. Para cada chequeo se recorren todos los nudos del tipo, las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación. La fatiga usa el caso~I del modelo V19\_V2 dividido por 1,5.
 \section{Verificaciones de resistencia}
-\chequeo{Filete de la cruz interrumpida sobre la pasante (K5)}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N206}{interacción}{1,00}{0{,}25}{\okbox}
-\paso{Propiedades del filete}{Garganta $t_w = 0{,}707\cdot 6 = 4{,}24$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= 40{,}0\mm,\ l_e = 246{,}2\mm,\ S_{ip} = 23\,866\mm^3,\ S_{op} = 36\,120\mm^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K5-5, K5-6, K5-7}
-\paso{Interacción}{Momentos en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|P|}{\phi F_{nw} t_w l_e} + \frac{|M_{ip}|}{\phi F_{nw} S_{ip}} + \frac{|M_{op}|}{\phi F_{nw} S_{op}} = \frac{48{,}36}{225{,}6} + \frac{0{,}188}{5{,}155} + \frac{0{,}028}{7{,}802} = \boxed{0{,}254}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1, K5-2, K5-3 ($\phi=0{,}75$, $F_{nw}=0{,}60F_{EXX}$)}
-\chequeo{Pared de la cruz pasante (nudo en X)}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N206}{interacción}{1,00}{0{,}19}{\okbox}
-\paso{Parámetros}{Rama: paredes laterales (β > 0,85).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= B_b/B = 1{,}000,\quad \eta = l_b/B = 1{,}039,\quad U = f_{op}/F_y = 0{,}024,\quad Q_f = \boxed{1{,}000}\\[2pt]
+\chequeo{Filete de la cruz interrumpida sobre la pasante (K5)}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N206}{interacción}{1,00}{0{,}22}{\okbox}
+\paso{Propiedades del filete}{Garganta $t_w = 0{,}707\cdot 6 = 4{,}24$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= 40{,}0\mm,\ l_e = 245{,}5\mm,\ S_{ip} = 23\,730\mm^3,\ S_{op} = 36\,006\mm^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K5-5, K5-6, K5-7}
+\paso{Interacción}{Momentos en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|P|}{\phi F_{nw} t_w l_e} + \frac{|M_{ip}|}{\phi F_{nw} S_{ip}} + \frac{|M_{op}|}{\phi F_{nw} S_{op}} = \frac{49{,}21}{225{,}0} + \frac{0{,}021}{5{,}126} + \frac{0{,}005}{7{,}777} = \boxed{0{,}224}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1, K5-2, K5-3 ($\phi=0{,}75$, $F_{nw}=0{,}60F_{EXX}$)}
+\chequeo{Pared de la cruz pasante (nudo en X)}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N206}{interacción}{1,00}{0{,}16}{\okbox}
+\paso{Parámetros}{Rama: paredes laterales (β > 0,85).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= B_b/B = 1{,}000,\quad \eta = l_b/B = 1{,}035,\quad U = f_{op}/F_y = 0{,}000,\quad Q_f = \boxed{1{,}000}\\[2pt]
 B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 59{,}1\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K1-4, K1-6}
-\paso{Axil: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 J10.2, J10.3, J10.5 (dos almas)}: &\ \phi R_n = 320{,}42\cdot1{,}00 = 320{,}418\kN\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
+\paso{Axil: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 J10.2, J10.3, J10.5 (dos almas)}: &\ \phi R_n = 318{,}28\cdot1{,}00 = 318{,}275\kN\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Momento en el plano: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 K4-8}: &\ \phi R_n = 5{,}81\cdot1{,}00 = 5{,}809\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Momento fuera del plano: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 K4-6}: &\ \phi R_n = 7{,}86\cdot1{,}00 = 7{,}860\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
-\paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{48{,}36}{320{,}42} + \frac{0{,}188}{5{,}809} + \frac{0{,}028}{7{,}860} = \boxed{0{,}187}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}187\cdot1{,}00 = 0{,}187,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}187} = \boxed{8{,}03}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{49{,}21}{318{,}28} + \frac{0{,}021}{5{,}809} + \frac{0{,}005}{7{,}860} = \boxed{0{,}159}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}159\cdot1{,}00 = 0{,}159,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}159} = \boxed{9{,}44}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \section{Verificación a fatiga}
 
 Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
 Para cada punto se arma la serie de tensiones de servicio en las 7 posiciones y las 10 combinaciones del caso~I; el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Filete barra--tubo pasante -- tensión normal (448, K4)}{Izquierda, LC~13, nudo N206}{33{,}7 MPa}{87{,}0 MPa}{0{,}39}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -33{,}7\MPa,\quad \sigma_{otro} = -14{,}1\MPa,\quad \kappa = 0{,}417\\[2pt]
-\text{admisible} &= 87{,}0\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}387}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
+\chequeo{Filete barra--tubo pasante -- tensión normal (448, K4)}{Izquierda, LC~13, nudo N206}{32{,}2 MPa}{87{,}7 MPa}{0{,}37}{\okbox}
+\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -32{,}2\MPa,\quad \sigma_{otro} = -13{,}6\MPa,\quad \kappa = 0{,}424\\[2pt]
+\text{admisible} &= 87{,}7\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}367}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 448 (K4), clase C; techo $F_y/1{,}5$}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}

@@ -38,7 +38,7 @@ def caras_C(res, ext, fo, cs):
 def fat_C(d, lc, n, R, inst, ext):
     e = ext['b0']
     pr = TU.perimetral(e, None, 60.0); sg = (-np.sign(e[1][0]) or 1.0)
-    yield 'fcols@MON', sg * pr['qs'] / (0.707 * TU.H)       # σ⊥ (ISO 5049-1 §7.3, t.21, caso 448)
+    yield 'fcols@MON', sg * pr['qs'] / (0.707 * TU.H)       # σ⊥ (ISO 5049-1 §7.3, t.21, caso 348 con calidad especial, D-108)
     yield 'fcoll@MON', sg * pr['ql'] / (0.707 * TU.H)       # τ∥ (t.24)
 
 
@@ -100,7 +100,7 @@ def fat_X(d, lc, n, R, inst, ext):
             yield f'fk5s@op{i}r{j}', TU.rama(ext[k], ext[pas[0]][0], 0.0, 'I', X_=True)[2]
 
 
-DET = {'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fcols': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
+DET = {'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fcols': dict(tipo='normal', grupo='K3', det=348, Fy=B.FY_TUBO),  # fcols: calidad especial, D-108
        'fcoll': dict(tipo='corte')}
 TIPOS = {
     'C': dict(y=2200, firma=[MON], caras=caras_C, fatiga=fat_C),
