@@ -283,7 +283,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-T04 a S-T11.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-T04 a S-T09.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -302,9 +302,9 @@ IRAM-IAS U 500-503:2012 & F-24, tabla 1: $F_y=235$\,MPa ($e\le16$), $225$\,MPa (
 DIN 536-1 & Geometría del riel A75 (tabla 1).\\
 Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\bottomrule
 \end{tabularx}\end{center}
-\textbf{Criterios de cálculo} (decisiones internas D-TR13, D-TR14, D-TR23):
+\textbf{Criterios de cálculo} (decisiones internas D-TR13, D-TR14, D-TR33):
 \begin{itemize}\small
-\item \textbf{C-1}: la llegada al tope con los motores andando es el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$. No hay efecto paragolpes (§3.3.7): la velocidad es menor que 0,5\,m/s (0{,}41\,m/s a 50\,Hz; el variador se limita a 60\,Hz, 0,49\,m/s, supuesto S-T11).
+\item \textbf{C-1}: la llegada al tope con los motores andando es el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$. No hay efecto paragolpes (§3.3.7): la velocidad es menor que 0,5\,m/s (0{,}41\,m/s a 50\,Hz; el variador se limita a 60\,Hz, 0,49\,m/s, decisión interna D-TR33).
 \item \textbf{C-2}: el tope recibe las 2 ruedas de un riel; una testera sola contra el tope no se considera.
 \item \textbf{C-3}: las cargas de rueda son las de RISA divididas por $\nu$; se toma la mayor suma de las 2 ruedas de un riel en todos los casos (I, II, III y servicio).
 \item \textbf{C-4}: $\mu=0{,}30$ de la tabla 12 (superficies simplemente preparadas), con las caras cepilladas y desengrasadas en cada mudanza, extendido al acero del riel A75; en la cara superior, sobre el ala inclinada del riel, se usa la parte útil en la dirección del riel.
@@ -496,7 +496,7 @@ Poste F-24 & 1¼″ × 400 × 165 & 2\\
 Taco F-24 & 1¼″ × 100 × 60 & 2\\
 Bulón ISO 4014 M20 × 120 10.9, tuerca ISO 4775, 2 arandelas ISO 7416 & ---  & 4\\\bottomrule
 \end{tabular}\end{center}
-Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a 781\,mm o más del extremo del riel. Libre bajo el patín: 60\,mm o más (supuesto S-T02, aceptado y cerrado).
+Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más (supuesto S-T02, aceptado y cerrado).
 
 \textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; ese camino de carga se verifica en la memoria de la vía del puente.
 
@@ -508,7 +508,6 @@ S-T06 & Áreas de corte de la rosca para el barrido (VDI 2230, fuente secundaria
 S-T07 & Almas de la testera de F-24 (sin certificado del proveedor).\\
 S-T08 & $N_a$ de la tabla 16 con el hueco bajo la barra (extrapolación).\\
 S-T09 & Arandela ISO 7416 y tuerca ISO 4775 M20: $\varnothing37\times4$, $m=18$.\\
-S-T10 & La rueda de la testera queda a 1000\,mm o más del extremo del riel (ubicación del tope).\\
-S-T11 & Frecuencia máxima del variador del puente: 60\,Hz (velocidad $\le0{,}49$\,m/s).\\\bottomrule
+\bottomrule
 \end{tabularx}\end{center}
 \end{document}
