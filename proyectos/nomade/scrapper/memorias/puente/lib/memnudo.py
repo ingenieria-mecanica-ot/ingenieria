@@ -132,13 +132,18 @@ def p_borde(r, g, cid):
 
 
 def p_cara(r, g, cid):
-    x = r['res']; nu = B.NU[r['caso']]
-    return [paso('Fuerza equivalente sobre la cara', al(rf"R &= |F_n| + \frac{{6\,|M|}}{{N}} = {fm(abs(x['Rk']),2)} + \frac{{6\cdot{fm(abs(x['Mk']),3)}}}{{{fm(x['N'],1)}}}\cdot10^3 = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
-                 'Decisión interna D-91', 'Fuerza normal a la pared del tubo y momento en el plano de la chapa (distribución lineal sobre el largo $N$ de la chapa).'),
-            paso('Plastificación de la pared', al(rf"k_p &= {fm(x['kp'],3)}\quad(f = {fm(x['fop'],1)}\MPa)",
-                                                  rf"R_n &= \frac{{F_y t^2}}{{1 - t_1/B}}\left(\frac{{2N}}{{B}} + 4\sqrt{{1 - t_1/B}}\right)k_p = \boxed{{{fm(x['Rn']/1e3,2)}\kN}}",
-                                                  rf"U &= R/R_n = \boxed{{{fm(x['dcr'],3)}}}\quad(\phi = 1)"),
-                 'CIRSOC 302-2005 §8.2.2 (por AISC 360-22 K2.3 y J10.10)', f"Pared $B = {fm(x['B'],0)}$~mm, $t = {fm(x['t'],2)}$~mm (0,93·$t$), chapa $t_1 = 6{{,}}35$~mm. $k_p=1$ con la pared traccionada.")]
+    x = r['res']
+    pas = [paso('Fuerza normal a la cara', al(rf"R &= |F_n| = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
+                'DG 29 §4.2 (UFM)', 'Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.'),
+           paso('Interacción con el esfuerzo del cordón', al(rf"U &= \frac{{f_{{op}}}}{{F_y}} = \frac{{{fm(x['fop'],1)}}}{{{fm(x['Fy'],0)}}} = {fm(x['U'],3)},\quad Q_f = 1 - 0{{,}}3\,U(1+U) = \boxed{{{fm(x['Qf'],3)}}}"),
+                'AISC 360-22 K1-3 y K1-6 ($F_c = F_y$)', 'Chapa longitudinal; $Q_f = 1$ con la cara traccionada.'),
+           paso('Plastificación de la pared', al(rf"R_n &= \frac{{F_y t^2}}{{1 - t_p/B}}\left(\frac{{2N}}{{B}} + 4\sqrt{{1 - t_p/B}}\,Q_f\right) = \boxed{{{fm(x['Rn']/1e3,2)}\kN}}",
+                                                  rf"U &= R/(\phi R_n) = {fm(x['R']/1e3,2)}/{fm(x['Rn']/1e3,2)} = \boxed{{{fm(x['dcr'],3)}}}\quad(\phi = 1{{,}}00)"),
+                'AISC DG 24 t.7-2, ec.~K1-9; AISC 360-22 J10.10', f"Líneas de fluencia en la pared: $B = {fm(x['B'],0)}$, $t = {fm(x['t'],2)}$ (espesor de diseño), $t_p = 6{{,}}35$, $N = {fm(x['N'],1)}$~mm.")]
+    if 'tp_max' in x:
+        pas.append(paso('Punzonado de la pared', al(rf"t_p &= 6{{,}}35\mm \le \frac{{F_u}}{{F_{{yp}}}}\,t = \boxed{{{fm(x['tp_max'],2)}\mm}}"),
+                        'AISC DG 24 t.7-2, ec.~K1-10', 'La chapa fluye antes de punzonar la pared: verifica.' if x['tp_max'] >= 6.35 else 'No verifica.'))
+    return pas
 
 
 def p_k5(r, g, cid):
@@ -151,22 +156,22 @@ def p_k5(r, g, cid):
 
 def p_pared(r, g, cid):
     x = r['res']
-    return [paso('Parámetros', al(rf"\beta &= {fm(x['beta'],3)},\ \eta = {fm(x['eta'],3)},\ Q_f = {fm(x['Qf'],3)}\ (f = {fm(x['fop'],1)}\MPa)"),
-                 'CIRSOC 302-2005 t.9.4.6 y t.9.4.7', 'Validez de la tabla 9.4.6: se cumple con los tubos del nudo.'),
-            paso('Resistencias y interacción', al(rf"P_{{dn}} &= {fm(x['Pd']/1e3,2)}\kN,\ M_{{dn,ip}} = {fm(x['Mdi']/1e6,3)}\kNm,\ M_{{dn,op}} = {fm(x['Mdo']/1e6,3)}\kNm",
-                                                  rf"U &= \frac{{P}}{{P_{{dn}}}} + \frac{{M_{{ip}}}}{{M_{{dn,ip}}}} + \frac{{M_{{op}}}}{{M_{{dn,op}}}} = \frac{{{fm(abs(x['P'])/1e3,2)}}}{{{fm(x['Pd']/1e3,2)}}} + \frac{{{fm(abs(x['Mip'])/1e6,3)}}}{{{fm(x['Mdi']/1e6,3)}}} + \frac{{{fm(abs(x['Mop'])/1e6,3)}}}{{{fm(x['Mdo']/1e6,3)}}} = \boxed{{{fm(x['u_cirsoc'],3)}}}"),
-                 'CIRSOC 302-2005 ' + ('ec.~9.4.23, 9.4.42, 9.4.45' if x['beta'] <= 0.85 else 'ec.~9.4.24, 9.4.26, 9.4.43, 9.4.44, 9.4.46 y 9.4.47') + ' y 9.4.22',
-                 f"Rama: {x['rama']}. $\\phi = 1$ (tubo sin costura)."),
-            paso('Distorsión del cordón (momento fuera del plano)', al(rf"\phi M_{{n,dist}} &= 0{{,}}95\cdot 2F_y t\left[H_b t + \sqrt{{B H t (B + H)}}\right] = \boxed{{{fm(x['Mdist']/1e6,3)}\kNm}}",
-                                                                   rf"U_{{dist}} &= |M_{{op}}|/\phi M_{{n,dist}} = {fm(abs(x['Mop'])/1e6,3)}/{fm(x['Mdist']/1e6,3)} = \boxed{{{fm(x['u_dist'],3)}}}",
-                                                                   rf"U &= \max(U_{{CIRSOC}};\ U_{{dist}}) = \boxed{{{fm(x['dcr'],3)}}}"),
-                 'AISC 360-22 tabla K4.2, ec.~K4-7', 'Nudo en T o en cruz desbalanceada; cordón cuadrado ($H = B$).')]
+    pas = [paso('Parámetros', al(rf"\beta &= B_b/B = {fm(x['beta'],3)},\quad \eta = l_b/B = {fm(x['eta'],3)},\quad U = f_{{op}}/F_y = {fm(x['U'],3)},\quad Q_f = \boxed{{{fm(x['Qf'],3)}}}",
+                                  rf"B_e &= \frac{{10}}{{B/t}}\frac{{F_y t}}{{F_{{yb}} t_b}}B_b = {fm(x['Be'],1)}\mm"),
+                 'AISC 360-22 K1-1, K1-4, K1-6', f"Rama: {x['rama']}.")]
+    for nom, dic, fac, un in (('Axil', x['lim'], 1e3, r'\kN'), ('Momento en el plano', x['mi'], 1e6, r'\kNm'), ('Momento fuera del plano', x['mo'], 1e6, r'\kNm')):
+        lin = [rf"\text{{{esc(ref)}}}: &\ \phi R_n = {fm(v,2)}\cdot{fm(f_,2)} = {fm(v*f_, 3)}{un}" for k, (v, f_, ref) in ((k, (v[0]/fac, v[1], v[2])) for k, v in dic.items())]
+        if lin:
+            pas.append(paso(nom + ': estados límite', al(*lin), 'AISC 360-22 y AISC DG 24', 'Rige el menor.'))
+    pas.append(paso('Interacción', al(rf"U &= \frac{{P}}{{\phi P_n}} + \frac{{M_{{ip}}}}{{\phi M_{{n,ip}}}} + \frac{{M_{{op}}}}{{\phi M_{{n,op}}}} = \frac{{{fm(abs(x['P'])/1e3,2)}}}{{{fm(x['Pc']/1e3,2)}}} + \frac{{{fm(abs(x['Mip'])/1e6,3)}}}{{{fm(x['Mci']/1e6,3)}}} + \frac{{{fm(abs(x['Mop'])/1e6,3)}}}{{{fm(x['Mco']/1e6,3)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
+                    'AISC 360-22 K4-9', 'Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.'))
+    return pas
 
 
 def p_alma(r, g, cid):
     x = r['res']
-    return [paso('Fuerza equivalente sobre el alma', al(rf"R &= |F_n| + \frac{{6|M|}}{{l_b}} = {fm(abs(x['Rk']),2)} + \frac{{6\cdot{fm(abs(x['Mk']),3)}}}{{{fm(x['lb'],1)}}}\cdot10^3 = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
-                 'Decisión interna D-91', 'Fuerza normal al ala y momento en el plano del alma, con distribución lineal sobre el largo de apoyo $l_b$.'),
+    return [paso('Fuerza concentrada sobre el ala', al(rf"R &= |F_n| = \boxed{{{fm(x['R']/1e3,2)}\kN}}"),
+                 'DG 29 §4.2 (UFM)', 'Componente de la fuerza de interfaz normal al ala, en línea con el alma, sobre el largo de apoyo $l_b$.'),
             paso('Fluencia local del alma', al(rf"R_n &= F_y t_w (5k + l_b) = {fm(B.FY_F24,0)}\cdot6{{,}}5\cdot(5\cdot23 + {fm(x['lb'],1)})/1000 = \boxed{{{fm(x['Ry']/1e3,1)}\kN}}\quad(\phi = 1{{,}}00)",
                                               rf"U &= {fm(x['uy'],3)}"),
                  'AISC 360-22 J10-2', 'HEB 120: $t_w = 6{,}5$, $t_f = 11$, $k = t_f + r = 23$~mm (perfil laminado).'),
@@ -261,7 +266,7 @@ def generar(carpeta):
     fam_ord = sorted(famf.items(), key=lambda kv: -kv[1][1]['dcr'])
     for f, (k, r) in fam_ord[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {f}", r['dcr'], r['dcr'] > Ue and f == fam_ord[0][0]))
-    d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control y fatiga); CIRSOC 302-2005 (paredes de tubos)',
+    d.portada(port, 'AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control y fatiga)',
               'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               f'memorias/puente/nudos/{carpeta.name}/calc.py', meta.SUPUESTOS_PORTADA)
     shutil.copy(carpeta / 'vista.png', carpeta / 'salida' / 'vista.png') if (carpeta / 'salida').exists() else None
@@ -277,10 +282,10 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
-        'ANSI/AISC 360-22 & B4.2, B4.3b, D2, D3, J2.4, J4.1--J4.5, K1-1, K2.3, K5, J10.10 & Rige: resistencias (LRFD)',
+        'ANSI/AISC 360-22 & B4.2, B4.3b, D2, D3, J2.4, J4.1--J4.5, J10.2--J10.5, J10.10, K1.2, K1.3, K2.3, K4.2, K5; Comm. K2 y t.~C-K1.1 & Rige: resistencias (LRFD)',
         'AISC Design Guide 29 (2014) & §4.2, §5.1 & Fuerzas de interfaz (UFM), Whitmore, ductilidad de filetes, borde',
-        'CIRSOC 302-2005 & §8.2.2, t.9.4.6, t.9.4.7, t.9.4.11, ec.~9.4.22 & Paredes de tubos (AISC 360-22 J10.10 remite a líneas de fluencia)',
-        'ISO 5049-1:1994 & §5.3, t.10, §7.2.1, §7.2.2, t.18, t.24 & Control estático y fatiga (rige la fatiga)',
+        'AISC Design Guide 24 (2010) & t.~7-2, 8-2 y 9-2 & Soluciones cerradas de líneas de fluencia de paredes de tubos (AISC 360-22 K2.3 y J10.10)',
+        'ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10, §7.2.1, §7.2.2, §7.3, t.18, t.21, t.24 & Control estático y fatiga (rige la fatiga)',
         'IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas F-24'],
         '@{}p{3.2cm}p{5cm}p{6.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
@@ -288,9 +293,9 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Estática con las corridas con rozamiento cinta--puente (V19\_Roz); fatiga con V19\_V2 caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
-""" + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. \hfill\textit{Decisión interna D-90, D-91}
+""" + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
 """ if g else "") + r"""\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
-\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); filetes por corte (t.24); metal base por su detalle de t.18; techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto entre todas las posiciones y combinaciones del caso I. \hfill\textit{Decisión interna D-TR9, D-101}
+\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18; techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto entre todas las posiciones y combinaciones del caso I. \hfill\textit{Decisión interna D-TR9, D-101}
 """ + (r"""\item Tensión en el cordón junto al extremo de una chapa: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
 """ if g else "") + r"""\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
@@ -340,7 +345,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         r35 = fat35.get(k, r)
         ff.append(f"{f} & {fm(r['smax'],1)} & {fm(r['sotro'],1)} & {fm(r['kappa'],2)} & {fm(r['cap'],1)} & {fm(r['dcr'],2)} & {fm(r35['dcr'],2)} & {estado(r['dcr'])}")
     d.add(r"\subsection{Fatiga}" + "\n" + tabla(r'Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado', ff,
-                                               '@{}p{6.2cm}rrrrccc@{}', 'Resumen de fatiga (servicio, MPa). Filetes: $\\tau$ contra $\\tau_D$ (t.24); metal base: $\\sigma$ contra $\\sigma_D$.', size='footnotesize'))
+                                               '@{}p{6.2cm}rrrrccc@{}', 'Resumen de fatiga (servicio, MPa). Filetes: $\\sigma_\\perp$ contra $\\sigma_D$ (t.21) y $\\tau_\\parallel$ contra $\\tau_D$ (t.24); metal base: $\\sigma$ contra $\\sigma_D$.', size='footnotesize'))
     # 5 demanda
     d.add(r"\section{Demanda}" + "\n" + meta.DEMANDA)
     # 6 verificaciones

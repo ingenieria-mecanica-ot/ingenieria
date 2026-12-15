@@ -130,3 +130,33 @@ Hoy los extremos de G8 (bajo el ala inferior) y de G5 (sobre R-ALA) terminan a e
 \end{tikzpicture}
 \caption{Extremo de la chapa sobre el riel: hoy a escuadra; propuesta con radio tangente y filete amolado. Esquemático.}\end{figure}
 """
+
+
+# ---- filetes: tensión normal σ⊥ (sufijo s) y corte en el plano de la cara (sufijo l), ISO 5049-1 §7.3
+_FIL = ('ft', 'fv', 'fc', 'fk5', 'fcol')
+_DET_S = {'ft': 448, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
+_fam0, _det0 = familia_fat, detalle
+
+
+def _parte(k):
+    p, q = k.split('@')
+    if p[:-1] in _FIL and p[-1] in 'sl':
+        return p[:-1], p[-1], q
+    return p, None, q
+
+
+def familia_fat(k):
+    p, c, q = _parte(k)
+    if c is None:
+        return _fam0(k)
+    base = _fam0(p + '@' + q)
+    return base + (f' -- tensión normal ({_DET_S[p]}, K4)' if c == 's' else ' -- corte')
+
+
+def detalle(k):
+    p, c, q = _parte(k)
+    if c is None:
+        return _det0(k)
+    if c == 's':
+        return f'ISO 5049-1 §7.3, t.21 con t.18 n.º {_DET_S[p]} (K4), clase C; techo $F_y/1{{,}}5$'
+    return 'ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)'

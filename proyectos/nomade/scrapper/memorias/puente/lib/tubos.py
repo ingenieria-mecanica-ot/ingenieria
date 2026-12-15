@@ -38,7 +38,7 @@ def rama(eb, pas, fop, cs, X_=False):
     P = v[0] * 1e3
     Mip, Mop = (Mf @ nrm) * 1e6, (Mf @ eop) * 1e6
     Be = V.k1_Be(Bo, to, B.FY_TUBO, Bb, tb, B.FY_TUBO)
-    w = V.k5(P, Mip, Mop, Bb, Bb, th, H, Be)
+    w = V.k5(P, Mip, Mop, Bb, Bb, th, H, Be, beta=Bb / Bo)
     w.update(P=P, Mip=Mip, Mop=Mop, th=th)
     p = V.pared_T(P, Mip, Mop, Bo, to, B.FY_TUBO, Bb, Bb, tb, B.FY_TUBO, th, fop, X=X_)
     p.update(P=P, Mip=Mip, Mop=Mop, fop=fop, th=th)
@@ -58,8 +58,9 @@ def perimetral(eb, cs, off):
     Fl = np.array([F @ u, F @ e2, F @ e3]) * 1e3
     Ml = np.array([Mf @ u, Mf @ e2, Mf @ e3]) * 1e6
     q, i, L, c = V.grupo(P, W, Fl, Ml)
+    qs, ql = V.grupo_comp(P, W, Fl, Ml, np.array([1.0, 0.0, 0.0]))       # cara unida normal al eje del tubo
     r = V.filete(q, H, cs, Fy_base=B.FY_TUBO) if cs else dict(q=q)
-    r.update(L=L, q=q)
+    r.update(L=L, q=q, qs=qs, ql=ql)
     return r
 
 

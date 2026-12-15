@@ -76,8 +76,9 @@ class Cartela:
         # momento en el baricentro del grupo: M_c = M_extremo − (r_c − r_ext) × F
         Mc = np.array([ac['T'], ac['Mop'], ac['Mip']]) - np.cross(np.array([self.Lov / 2000, 0, 0]), F / 1000)
         q, i, L, c = V.grupo(P, W, F, Mc * 1e6)
+        qs, ql = V.grupo_comp(P, W, F, Mc * 1e6, np.array([0.0, 0.0, 1.0]))      # cara unida: la de la chapa
         r = V.filete(q, h, caso, Fy_base=min(self.Fy, tb['Fy']))
-        r.update(L=L)
+        r.update(L=L, qs=qs, ql=ql)
         return r
 
     def whitmore_seccion(self, ac):
@@ -142,10 +143,11 @@ class Cartela:
             Fq = np.array([U['Hc'], U['Vc'], 0.0]); Mq = np.zeros(3); l = self.lc
         P, W = V.lineas(segs)
         qpk, i, L, c = V.grupo(P, W, Fq * 1000, Mq * 1e6)
+        qs, ql = V.grupo_comp(P, W, Fq * 1000, Mq * 1e6, np.array([0.0, 1.0, 0.0]) if cual == 'b' else np.array([1.0, 0.0, 0.0]))
         qav = np.linalg.norm(Fq) * 1000 / L
         q = max(qpk, 1.25 * qav)
         r = V.filete(q, h, caso, Fy_base=self.Fy)
-        r.update(qpk=qpk, qav=qav, L=L, F=Fq, M=Mq, ufm=U, l=l)
+        r.update(qpk=qpk, qav=qav, L=L, F=Fq, M=Mq, ufm=U, l=l, qs=qs, ql=ql)
         return r
 
     def borde(self, cual, rf):

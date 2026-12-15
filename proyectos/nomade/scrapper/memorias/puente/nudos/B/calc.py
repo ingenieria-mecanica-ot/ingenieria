@@ -75,15 +75,15 @@ def fop(ext):
 
 
 def _long(Rk, Mk, N, B_, t, Fy, fo, t1=6.35):
-    R = abs(Rk) * 1e3 + 6 * abs(Mk) * 1e6 / N
-    r = V.placa_long(R, B_, t, Fy, t1, N, fo)
-    r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo)
+    R = abs(Rk) * 1e3                     # fuerza normal a la cara (DG 24 t.7-2: chapa longitudinal bajo carga axial)
+    r = V.placa_long(R, B_, t, Fy, t1, N, fo, Fu=(B.FU_F24 if Fy > 230 else B.FU_TUBO))
+    r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=Fy)
     return r
 
 
 def alma(Rk, Mk, lb):
     """AISC 360-22 J10.2 (fluencia local del alma, φ = 1,00) y J10.3 (pandeo local, φ = 0,75; Qf = 1)."""
-    R = abs(Rk) * 1e3 + 6 * abs(Mk) * 1e6 / lb
+    R = abs(Rk) * 1e3                     # fuerza concentrada normal al ala (J10.2, J10.3)
     Ry = B.FY_F24 * TW * (5 * K_HEB + lb)
     Rc = 0.80 * TW ** 2 * (1 + 3 * (lb / D_HEB) * (TW / TF) ** 1.5) * np.sqrt(200000 * B.FY_F24 * TF / TW)
     u = max(R / (1.0 * Ry), R / (0.75 * Rc))
@@ -128,14 +128,17 @@ def filete_columna(b, v, F, M, caso):
     Fl = np.array([F @ u, F @ e2, F @ e3]) * 1e3
     Ml = np.array([Mf @ u, Mf @ e2, Mf @ e3]) * 1e6
     q, i, L, c = V.grupo(P, W, Fl, Ml)
-    return dict(q=q, L=L)
+    qs, ql = V.grupo_comp(P, W, Fl, Ml, np.array([1.0, 0.0, 0.0]))       # cara unida normal al eje del tubo
+    return dict(q=q, L=L, qs=qs, ql=ql)
 
 
 K5 = [dict(id='TI', rol='T', B=120, t=T_RALA, Fy=B.FY_F24, Bb=80, tb=T_TI, Fyb=B.FY_TUBO, th=90, h=H, off=66,
            eje_ip=lambda R: Y, eje_op=lambda R: X)]
 
-DETALLES = {'ft': dict(tipo='corte'), 'fv': dict(tipo='corte'), 'fc': dict(tipo='corte'), 'fk5': dict(tipo='corte'),
-            'fcol': dict(tipo='corte'),
+DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO),
+            'fcs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
+            'fcols': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
+            'ftl': dict(tipo='corte'), 'fvl': dict(tipo='corte'), 'fcl': dict(tipo='corte'), 'fcoll': dict(tipo='corte'),
             'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
             'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_F24),
             'pcord': dict(tipo='normal', grupo='K3', det=342, Fy=B.FY_F24)}
@@ -146,9 +149,10 @@ def magnitudes(d, lc, n, R, inst, ext):
         v, Fg, Mg = ext[c['rol']][1:]
         ac = cc.accion(v, Fg, Mg)
         sg = -np.sign(ac['N']) or 1.0
-        yield 'ft@' + c['id'], sg * cc.filetes_tubo(ac, H, 'I')['tw']
-        yield 'fv@' + c['id'], sg * cc.interfaz('b', ac, H, 'I')['tw']
-        yield 'fc@' + c['id'], sg * cc.interfaz('c', ac, H, 'I')['tw']
+        a = 0.707 * H
+        for k_, r_ in (('ft', cc.filetes_tubo(ac, H, 'I')), ('fv', cc.interfaz('b', ac, H, 'I')), ('fc', cc.interfaz('c', ac, H, 'I'))):
+            yield k_ + 's@' + c['id'], sg * r_['qs'] / a        # σ⊥ (ISO 5049-1 §7.3: t.21 con su caso de t.18)
+            yield k_ + 'l@' + c['id'], sg * r_['ql'] / a        # τ∥ (t.24)
         yield 'tr@' + c['id'], -ac['N'] * 1e3 / cc.rotura_tubo(-1.0)['An']
     for k in K5:
         bb, v, Fg, Mg = ext[k['rol']]
@@ -156,9 +160,11 @@ def magnitudes(d, lc, n, R, inst, ext):
         Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb'])
         w = V.k5(1.0, 1.0, 1.0, k['Bb'], k['Bb'], k['th'], k['h'], Be)
         fw = abs(v[0]) * 1e3 / (w['tw'] * w['le']) + abs(Mf @ k['eje_ip'](R)) * 1e6 / w['Sip'] + abs(Mf @ k['eje_op'](R)) * 1e6 / w['Sop']
-        yield 'fk5@' + k['id'], (-np.sign(v[0]) or 1.0) * fw
+        yield 'fk5s@' + k['id'], (-np.sign(v[0]) or 1.0) * fw
     b, v, F, M = ext['C']
-    yield 'fcol@COL', (-np.sign(v[0]) or 1.0) * filete_columna(b, v, F, M, None)['q'] / (0.707 * H)
+    fcq = filete_columna(b, v, F, M, None)
+    yield 'fcols@COL', (-np.sign(v[0]) or 1.0) * fcq['qs'] / (0.707 * H)
+    yield 'fcoll@COL', (-np.sign(v[0]) or 1.0) * fcq['ql'] / (0.707 * H)
     ix = d['LC'].index(lc)
     for s in '+-':
         b = R['L' + s]

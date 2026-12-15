@@ -80,9 +80,9 @@ def fop(ext):
 
 def _long(Rk, Mk, N, B_, t, fo, t1=6.35):
     import verif as V
-    R = abs(Rk) * 1e3 + 6 * abs(Mk) * 1e6 / N
-    r = V.placa_long(R, B_, t, B.FY_TUBO, t1, N, fo)
-    r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo)
+    R = abs(Rk) * 1e3                     # fuerza normal a la cara (DG 24 t.7-2: chapa longitudinal bajo carga axial)
+    r = V.placa_long(R, B_, t, B.FY_TUBO, t1, N, fo, Fu=B.FU_TUBO)
+    r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=B.FY_TUBO)
     return r
 
 
@@ -110,8 +110,9 @@ K5 = [dict(id='TI', rol='T', B=120, t=T_CORD, Fy=B.FY_TUBO, Bb=80, tb=T_TI, Fyb=
       dict(id='COL', rol='C', B=120, t=T_CORD, Fy=B.FY_TUBO, Bb=50, tb=T_COL, Fyb=B.FY_TUBO, th=90, h=H, off=60,
            eje_ip=lambda R: Z, eje_op=lambda R: X)]
 
-DETALLES = {'ft': dict(tipo='corte', iso='t.24'), 'fv': dict(tipo='corte', iso='t.24'), 'fc': dict(tipo='corte', iso='t.24'),
-            'fk5': dict(tipo='corte', iso='t.24'),
+DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO),
+            'fcs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
+            'ftl': dict(tipo='corte', iso='t.24'), 'fvl': dict(tipo='corte', iso='t.24'), 'fcl': dict(tipo='corte', iso='t.24'),
             'tr': dict(tipo='normal', grupo='K4', det=443, Fy=B.FY_TUBO),
             'rcord': dict(tipo='normal', grupo='K4', det=442, Fy=B.FY_TUBO)}
 
@@ -122,9 +123,10 @@ def magnitudes(d, lc, n, R, inst, ext):
         v, Fg, Mg = ext[c['rol']][1:]
         ac = cc.accion(v, Fg, Mg)
         sg = -np.sign(ac['N']) or 1.0                 # tracción +
-        yield 'ft@' + c['id'], sg * cc.filetes_tubo(ac, H, 'I')['tw']
-        yield 'fv@' + c['id'], sg * cc.interfaz('b', ac, H, 'I')['tw']
-        yield 'fc@' + c['id'], sg * cc.interfaz('c', ac, H, 'I')['tw']
+        a = 0.707 * H
+        for k_, r_ in (('ft', cc.filetes_tubo(ac, H, 'I')), ('fv', cc.interfaz('b', ac, H, 'I')), ('fc', cc.interfaz('c', ac, H, 'I'))):
+            yield k_ + 's@' + c['id'], sg * r_['qs'] / a        # σ⊥ (ISO 5049-1 §7.3: t.21 con su caso de t.18)
+            yield k_ + 'l@' + c['id'], sg * r_['ql'] / a        # τ∥ (t.24)
         yield 'tr@' + c['id'], -ac['N'] * 1e3 / cc.rotura_tubo(-1.0)['An']
     for k in K5:
         bb, v, Fg, Mg = ext[k['rol']]
@@ -132,7 +134,7 @@ def magnitudes(d, lc, n, R, inst, ext):
         Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb'])
         w = V.k5(1.0, 1.0, 1.0, k['Bb'], k['Bb'], k['th'], k['h'], Be)
         fw = abs(v[0]) * 1e3 / (w['tw'] * w['le']) + abs(Mf @ k['eje_ip'](R)) * 1e6 / w['Sip'] + abs(Mf @ k['eje_op'](R)) * 1e6 / w['Sop']
-        yield 'fk5@' + k['id'], (-np.sign(v[0]) or 1.0) * fw
+        yield 'fk5s@' + k['id'], (-np.sign(v[0]) or 1.0) * fw
     ix = d['LC'].index(lc)
     for s in '+-':
         b = R['L' + s]

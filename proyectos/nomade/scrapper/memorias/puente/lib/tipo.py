@@ -71,7 +71,7 @@ def eval_nudo(T, d, lc, n, cs):
         Mf = M - np.cross(k.get('off', 0.0) / 1000 * b['dir'], F)       # momento en la cara del tubo
         Mip = (Mf @ k['eje_ip'](R)) * 1e6; Mop = (Mf @ k['eje_op'](R)) * 1e6
         Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb'])
-        w = V.k5(P, Mip, Mop, k['Bb'], k['Bb'], k['th'], k['h'], Be)
+        w = V.k5(P, Mip, Mop, k['Bb'], k['Bb'], k['th'], k['h'], Be, beta=k['Bb'] / k['B'])
         w.update(P=P, Mip=Mip, Mop=Mop)
         res[k['id'] + '.filete'] = w
         if k.get('pared', True):

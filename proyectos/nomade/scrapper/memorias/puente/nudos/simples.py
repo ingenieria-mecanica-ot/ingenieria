@@ -37,7 +37,9 @@ def caras_C(res, ext, fo, cs):
 
 def fat_C(d, lc, n, R, inst, ext):
     e = ext['b0']
-    yield 'fcol@MON', (-np.sign(e[1][0]) or 1.0) * TU.perimetral(e, None, 60.0)['q'] / (0.707 * TU.H)
+    pr = TU.perimetral(e, None, 60.0); sg = (-np.sign(e[1][0]) or 1.0)
+    yield 'fcols@MON', sg * pr['qs'] / (0.707 * TU.H)       # σ⊥ (ISO 5049-1 §7.3, t.21, caso 448)
+    yield 'fcoll@MON', sg * pr['ql'] / (0.707 * TU.H)       # τ∥ (t.24)
 
 
 # ---------------------------------------------------------------- D: montante sobre la diagonal Pratt
@@ -67,9 +69,9 @@ def caras_D(res, ext, fo, cs):
 
 def fat_D(d, lc, n, R, inst, ext):
     m, ps, pas, fop = _D(ext)
-    yield 'fk5@MON', TU.rama(ext[m], pas, 0.0, 'I')[2]
+    yield 'fk5s@MON', TU.rama(ext[m], pas, 0.0, 'I')[2]
     for j, k in enumerate(ps):
-        yield f'fk5@DIAG{j}', TU.rama(ext[k], pas, 0.0, 'I', X_=True)[2]
+        yield f'fk5s@DIAG{j}', TU.rama(ext[k], pas, 0.0, 'I', X_=True)[2]
 
 
 # ---------------------------------------------------------------- E, F, F2: cruce de cuatro barras (X)
@@ -95,10 +97,11 @@ def fat_X(d, lc, n, R, inst, ext):
     for i in (0, 1):
         pas, ram = pares[i], pares[1 - i]
         for j, k in enumerate(ram):
-            yield f'fk5@op{i}r{j}', TU.rama(ext[k], ext[pas[0]][0], 0.0, 'I', X_=True)[2]
+            yield f'fk5s@op{i}r{j}', TU.rama(ext[k], ext[pas[0]][0], 0.0, 'I', X_=True)[2]
 
 
-DET = {'fk5': dict(tipo='corte'), 'fcol': dict(tipo='corte')}
+DET = {'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fcols': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO),
+       'fcoll': dict(tipo='corte')}
 TIPOS = {
     'C': dict(y=2200, firma=[MON], caras=caras_C, fatiga=fat_C),
     'D': dict(y=1225, firma=[MON, P80, P80], caras=caras_D, fatiga=fat_D),
