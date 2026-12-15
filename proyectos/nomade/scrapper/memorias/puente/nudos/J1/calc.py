@@ -180,7 +180,7 @@ def magnitudes(d, lc, n, R, inst, ext):
     ix = d['LC'].index(lc)
     for s in ('Lo', 'Li'):
         b = R[s]
-        for e in ((0, 1) if b['e'] == 'I' else (4, 3)):
+        for e in ((0,) if b['e'] == 'I' else (4,)):   # estación del nudo (D-110)
             f_ = d['S'][b['m']][ix, e]
             # G9 y la columna van bajo el ala inferior, en el eje del alma: fibra inferior sin My (Mz > 0 tracciona la superior)
             yield f'rcord@{s}e{e}', -f_[0] * 1e3 / SH['A'] - f_[5] * 1e6 / SH['Sz']

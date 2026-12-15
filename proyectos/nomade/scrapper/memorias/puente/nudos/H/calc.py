@@ -200,7 +200,7 @@ def magnitudes(d, lc, n, R, inst, ext):
     ix = d['LC'].index(lc)
     for k, s in (('L', SL), ('C', SCO)):
         b = R[k]
-        for e in ((0, 1) if b['e'] == 'I' else (4, 3)):
+        for e in ((0,) if b['e'] == 'I' else (4,)):   # estación del nudo (D-110)
             for q, sig in enumerate(caras_tubo(d['S'][b['m']][ix, e], s)):
                 yield f'rtub@{k}e{e}q{q}', sig
 

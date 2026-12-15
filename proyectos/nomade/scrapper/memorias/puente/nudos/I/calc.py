@@ -209,10 +209,10 @@ def fatiga_series(C, g_por_nudo):
             val['RALAb.s'] = franja(Nn, float(M @ g['ex'])) / (G['Bt'] * G['tr'] ** 2 / 6)   # R-ALA en el pie del filete
             val['RAL.s'] = np.array([Nn / (2 * G['la'] * a), -Fn / (2 * G['lf'] * a)])   # alma (σ⊥ por el axil), ala (σ⊥ por el saliente)
             val['RAL.t'] = np.array([Fn / (2 * G['la'] * a)])
-            # riel: tensión normal en las 4 puntas de ala, estaciones 4 y 5 de la barra del HEB (Supuesto S-PN1)
+            # riel: tensión normal en las 4 puntas de ala, estación del nudo (D-110)
             m = g['R']['HEB']['m']
             sv = []
-            for st in (3, 4):
+            for st in ((0,) if g['R']['HEB']['e'] == 'I' else (4,)):
                 N_, _, _, _, My, Mz = d['S'][m][ix, st]
                 for s1 in (1, -1):
                     for s2 in (1, -1):

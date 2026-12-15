@@ -281,7 +281,7 @@ def magnitudes(d, lc, n, R, inst, ext):
     ix = d['LC'].index(lc)
     for s in '+-':
         b = R['L' + s]
-        for e in ((0, 1) if b['e'] == 'I' else (4, 3)):
+        for e in ((0,) if b['e'] == 'I' else (4,)):   # estación del nudo (D-110)
             f_ = d['S'][b['m']][ix, e]
             # Ala inferior (la única soldada: G9 bajo el alma, columna, R-ALA en las puntas). Mz > 0 tracciona la fibra +y.
             sig = [-f_[0] * 1e3 / SH['A'] + sy * f_[4] * 1e6 / SH['Sy'] - f_[5] * 1e6 / SH['Sz'] for sy in (1, -1)]

@@ -95,14 +95,13 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 \end{itemize}
 """
 
-SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN1 (estación del riel), '
+SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
                      'S-PN2 (una posición corrida con 40~kN), I-J1 (cruz vertical 50 en el CAD y 80 en el modelo), S-J3 (filetes de G9 junto a la llave).')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
-    r'S-PN1 & Tensión del riel en el extremo de una chapa & mayor de las dos estaciones vecinas & Sin interpolar & a definir',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
     r'I-J1 & Cruz vertical del pórtico central & tubo 50$\times$50 (CAD) con esfuerzos del modelo (80$\times$80) & CAD y modelo estructural difieren & a definir',
     r'S-J3 & Filetes de G9 contra la columna & 6~mm en todo el largo & Las chapas HS de la llave quedan a 4,2~mm de cada cara de G9 & a verificar',
