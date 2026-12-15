@@ -9,7 +9,7 @@ shutil.copy(SRC, H / SRC.name)
 DPI = 200
 subprocess.run(['pdftoppm', '-r', str(DPI), '-png', '-singlefile', str(SRC), str(H / '_hoja')], check=True)
 im = Image.open(H / '_hoja.png'); W, Hh = im.size; k = W / 400.0
-CAJAS = dict(corte=(2, 150, 140, 275), conjunto=(135, 155, 398, 275), chapa=(8, 100, 235, 152),
+CAJAS = dict(corte=(2, 150, 140, 275), conjunto=(135, 155, 398, 275), chapa=(8, 105, 235, 152),
              barra=(8, 52, 235, 102), ubicacion=(8, 2, 250, 50))
 for n, (x0, y0, x1, y1) in CAJAS.items():
     im.crop((int(x0 * k), int(Hh - y1 * k), int(x1 * k), int(Hh - y0 * k))).save(H / f'sujecion-{n}.png', optimize=True)

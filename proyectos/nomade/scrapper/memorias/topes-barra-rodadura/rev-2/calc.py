@@ -54,13 +54,14 @@ CORTE = r"""\begin{tikzpicture}[x=1.05mm,y=1.05mm,font=\footnotesize]
 \fill[gray!15] (-60,-11) rectangle (60,0); \draw (-60,-11) rectangle (60,0); \node[below] at (-35,-11) {ala HEB 120, $t_f=11$};
 \fill[gray!35] (-28.6,0) rectangle (28.6,57.15); \draw (-28.6,0) rectangle (28.6,57.15); \node at (0,40) {barra □2¼″};
 \foreach \s in {1,-1}{
- \fill[gray!55] (\s*34.6,0) rectangle (\s*50.5,15.9); \draw (\s*34.6,0) rectangle (\s*50.5,15.9);
- \fill[black] (\s*50.5,0) -- (\s*50.5,15.9) -- (\s*54.5,15.9) -- (\s*54.5,14) -- cycle;}
+ \fill[gray!55] (\s*34.6,0) -- (\s*34.6,15.9) -- (\s*50.5,15.9) -- (\s*36.6,2) -- (\s*36.6,0) -- cycle;
+ \fill[black] (\s*36.6,0) -- (\s*36.6,2) -- (\s*50.5,15.9) -- (\s*51.5,15.9) -- (\s*52.5,0) -- cycle;
+ \draw (\s*34.6,0) rectangle (\s*50.5,15.9);}
 \draw[<->] (28.6,22) -- (34.6,22) node[midway,above] {6};
 \draw[<->] (34.6,-15) -- (50.5,-15) node[midway,below] {15,9};
 \draw[<->] (57,0) -- (57,15.9) node[midway,right] {15,9};
 \draw[->,thick,red] (22,15.9) -- (34.6,15.9) node[pos=0,left] {$H$};
-\node[above] at (52.5,16.5) {HV};
+\node[above] at (52.5,16.5) {HV, talón 2};
 \end{tikzpicture}"""
 PLANTA = r"""\begin{tikzpicture}[x=0.55mm,y=0.55mm,font=\footnotesize]
 \fill[gray!35] (-20,-28.6) rectangle (240,28.6); \draw (-20,-28.6) -- (240,-28.6) (-20,28.6) -- (240,28.6); \node at (230,0) {barra};
@@ -177,7 +178,7 @@ tx.append(r"""\section{Detalle y piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
 Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 500\,mm de riel\\\bottomrule\end{tabular}\end{center}
 \begin{itemize}\itemsep0pt
-\item Bisel HV a 45° en la arista inferior exterior del tope, de penetración total, a lo largo de los 200\,mm; filete 6 en las dos puntas.
+\item Bisel HV a 45° en todo el ancho del tope, desde la cara exterior, con talón de 2\,mm junto a la cara interior; penetración total a lo largo de los 200\,mm; filete 6 en las dos puntas.
 \item Cara interior libre de soldadura; luz de """ + fm(LUZ, 0) + r"""\,mm entre barra y tope, ubicada con un calce y la barra puesta.
 \end{itemize}
 

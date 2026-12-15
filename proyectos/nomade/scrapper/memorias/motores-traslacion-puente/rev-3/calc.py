@@ -308,7 +308,7 @@ S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,0
 \end{itemize}
 """)
 porta = portada([(c[0], c[1]) for c in chk], gob,
-                [('Cargas', 'RISA-3D V19\\_V2 (contrapeso 35\\,kN), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
+                [('Cargas', 'RISA-3D V19\\_Roz (rozamiento cinta--puente), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
                 'memorias/motores-traslacion-puente/rev-3/calc.py', 'S-M03 (inercia del rotor, a confirmar por el Fabricante).')
 vals = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Scrapper · testera comercial de 80\\,t, 4 motores TEM de 5,5\\,kW',
             titulo_corto='Potencia de traslación del puente', rev='0', fecha='14 de diciembre de 2026', clave='')
