@@ -141,3 +141,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Topes ⅝″ con un solo filete exterior (6) | Con AISC J2.2b(c) en las puntas y brazo e = b no verifica (AISC 1,04, fatiga 1,72–2,15). Reemplazado por filete perimetral (D-TR35). | 15 dic 2026 |
 | Tope cuadrado 1″ | No entra sobre el ala del HEB (31,4 mm libres) y suma costo y peso (Fede, 15 dic). | 15 dic 2026 |
 | Topes ⅝″ con filete perimetral (exterior 6, interior 5, luz 6) | El filete interior queda en el camino de la barra: la barra apoya primero sobre la soldadura y la levanta (revisión independiente, 15 dic). Reemplazado por bisel HV exterior (D-TR35). | 15 dic 2026 |
+| D-TR34: fatiga del filete del tope ⅝″ con K3 | Reemplazada por D-TR35/D-TR36: el tope ya no lleva filete longitudinal (bisel HV, caso 451 K4). | 15 dic 2026 |
