@@ -128,7 +128,7 @@ def p_borde(r, g, cid):
     x = r['res']; gg = g[cid.split('.')[0]]; t = gg['t']
     return [paso('Interacción en el borde', al(rf"P_c &= 0{{,}}90F_y l t = {fm(x['Pc'],1)}\kN,\ V_c = 0{{,}}60F_y l t = {fm(x['Vc'],1)}\kN,\ M_c = 0{{,}}90F_y\frac{{t l^2}}{{4}} = {fm(x['Mc'],3)}\kNm",
                                                rf"U &= \frac{{M_r}}{{M_c}} + \left(\frac{{P_r}}{{P_c}}\right)^2 + \left(\frac{{V_r}}{{V_c}}\right)^4 = \frac{{{fm(x['Mr'],3)}}}{{{fm(x['Mc'],3)}}} + \left(\frac{{{fm(x['Pr'],1)}}}{{{fm(x['Pc'],1)}}}\right)^2 + \left(\frac{{{fm(x['Vr'],1)}}}{{{fm(x['Vc'],1)}}}\right)^4 = \boxed{{{fm(x['dcr'],3)}}}"),
-                 'AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)', f"Sección de la chapa junto al filete, de largo $l = {fm(x['l'],1)}$~mm.")]
+                 r'AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)', f"Sección de la chapa junto al filete, de largo $l = {fm(x['l'],1)}$~mm.")]
 
 
 def p_cara(r, g, cid):
