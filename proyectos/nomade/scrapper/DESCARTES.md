@@ -144,3 +144,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | D-TR34: fatiga del filete del tope ⅝″ con K3 | Reemplazada por D-TR35/D-TR36: el tope ya no lleva filete longitudinal (bisel HV, caso 451 K4). | 15 dic 2026 |
 | Topes ⅝″ con bisel HV de 12,9 mm (talón 3) | Verificaba (fatiga del bisel 0,40), pero exige más amolado y soldadura. Reemplazado por bisel de 10 mm (D-TR37, fatiga 0,66). Bisel de 9 mm: 0,81, sin margen. | 15 dic 2026 |
 | Topes ⅝″ con bisel HV de 10 mm de un solo lado (D-TR37) | Verificaba (fatiga 0,66), pero el comentario de AISC 360-22 J2.1b desaconseja el bisel parcial de un lado con giro sobre el pie, y el talón de 5,9 no cumple la «K-weld» de la ISO t.9. Reemplazado por el doble bisel de 6,5 (D-TR39, 15 dic). |
+| Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |

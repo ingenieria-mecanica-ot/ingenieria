@@ -2,6 +2,16 @@
 
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
+## Artefacto único del Puente (desde el 14 dic 2026)
+Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, Carro, Puente) y siempre se actualiza el mismo.
+
+| Artefacto | Link | Fuente | Versión publicada |
+|---|---|---|---|
+| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/construir.py` → `puente/salida/solo-cinta-puente.html` | 1797285284-f7e5 (14 dic) |
+
+Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`, `union-central/`, `brida-blt/`, `caminos-carga/`, `uniones-antiaflojamiento/`, cada una con su `index.html`). El recorte automático a pestañas perdía casi todo su contenido, así que se retiró: se vuelven a sumar enteros, actualizados, cuando se cierre lo que falta (Fede, 14 dic 18:21). Los artefactos borrados son: cuaderno de diseño del puente, Unión central del puente, Brida lateral BLT, Caminos de carga en uniones, Uniones abulonadas antiaflojamiento. «Riel HEB 120 · extremos R-ALA y cartelas» y «Riel HEB del carro» siguen publicados hasta que Fede confirme qué se definió (D-53 y S-047 a S-050 abiertos).
+
+## Registro anterior
 | Artefacto | Link | Carpeta | Versión publicada (9 dic) |
 |---|---|---|---|
 | **Traslación (integral, 14 dic)**: resumen de estado + pestañas Vía del puente, Tope de fin de vía, Riel del carro: sujeción, Garras antivuelco (con recuadro de VIGENCIA en vía y garras). Único artefacto de traslación: se actualiza siempre en este link | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | `traslacion/` (copias en `paginas/`) | 1797282150-e29f |
