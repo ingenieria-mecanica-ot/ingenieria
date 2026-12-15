@@ -138,3 +138,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Tope-grapa con 2 M12 sin tratamiento | Rozamiento 1,19 |
 | Tope-grapa con M16 | Borde mínimo 22 (AISC J3.4M) lleva la chapa a 44 de alto, sobre la pestaña de la rueda (42,75) |
 | Chapas del tope-grapa cortadas del tubo 120×120×6,35 (Fy 205) | Flexión de la chapa 0,99 y fatiga del filete 1,23 |
+| Topes ⅝″ con un solo filete exterior (6) | Con AISC J2.2b(c) en las puntas y brazo e = b no verifica (AISC 1,04, fatiga 1,72–2,15). Reemplazado por filete perimetral (D-TR35). | 15 dic 2026 |
+| Tope cuadrado 1″ | No entra sobre el ala del HEB (31,4 mm libres) y suma costo y peso (Fede, 15 dic). | 15 dic 2026 |

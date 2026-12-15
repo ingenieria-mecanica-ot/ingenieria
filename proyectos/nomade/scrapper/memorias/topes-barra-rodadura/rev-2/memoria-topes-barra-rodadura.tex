@@ -138,10 +138,10 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Topes laterales de la barra del carro}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Scrapper · topes de cuadrado ⅝″ soldados al ala del HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Scrapper · cuadrado ⅝″ soldado en todo el perímetro al ala del HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Topes de la barra del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -253,9 +253,9 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Soldadura del tope, estática (AISC J2.4) & 0{,}42 & \cumple\\
-Soldadura del tope, estática (ISO t.10, control) & 0{,}53 & \cumple\\
-\textbf{Soldadura del tope, fatiga (ISO t.21, K3)} & 0{,}86 & \cumple\\
+Filetes del tope, estática (AISC J2.4) & 0{,}16 & \cumple\\
+Filetes del tope, estática (ISO §6.1, control) & 0{,}21 & \cumple\\
+\textbf{Filetes del tope, fatiga (ISO t.21, K3)} & 0{,}21 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -270,61 +270,111 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{titlepage}
 \tableofcontents
 \newpage
-\section{Objeto}
-Verificar la soldadura de los topes laterales de cuadrado ⅝″ que guían la barra maciza □2¼″ sobre el ala superior del HEB 120 del puente, bajo el empuje lateral de las ruedas del carro del redler.
+\section{Objeto, alcance y revisiones}
+Se verifican los topes laterales que guían la barra maciza □2¼″ del carro del redler sobre el ala superior del HEB 120 del puente: la soldadura de cada tope al ala bajo el empuje lateral de las ruedas, estática y fatiga.
+
+Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (detalle 344 de la ISO 5049-1, tabla 18), que es fatiga del puente y va en su memoria; la sujeción vertical de la barra (memoria de la sujeción).
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 2 dic 2026 & Emisión\\
+1 & 8 dic 2026 & Cargas RISA V19\\
+2 & 15 dic 2026 & Cargas RISA V19\_Roz; soldadura en todo el perímetro\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+ISO 5049-1:1994 & Rige: cargas y combinaciones (tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$; Decisión interna D-65, D-TR31), soldadura §6.1 y tablas 6 y 10, fatiga §7 y tabla 21\\
+AISC 360-22 & Resistencia de los filetes, J2.2b y J2.4 (Decisión interna D-98)\\
+IRAM-IAS U 500-42 & Material F-24 de tope y ala (Decisión interna D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item Cargas: ISO 5049-1:1994, tal como las reporta el modelo estructural RISA V19\_Roz, 7 posiciones, ya multiplicadas por $\nu$ (Decisión interna D-TR31, D-65).
-\item C-1. Empuje lateral $H$ = mayor $|V_Z|$ de las dos ruedas de un riel más el giro de traslación del carro (Decisión interna D-TR22), por combinación.
-\item C-2. Un solo tope toma todo $H$ (lado seguro, sin reparto entre topes ni con las tope-grapas).
-\item C-3. El empuje actúa a media altura del tope; el vuelco lo toman las dos soldaduras de punta, con brazo $b$ respecto del filete exterior (método elástico del grupo).
-\item Estática: AISC 360-22 J2.4 rige (Decisión interna D-98); ISO 5049-1 tabla 10 de control.
-\item Fatiga: ISO 5049-1 tabla 21, clase C, grupo K3, $\kappa=0$: cada tope solo recibe empuje hacia afuera (Decisión interna D-TR34).
-\item La fatiga del ala del HEB en el extremo de cada tope (detalle 344) es fatiga del puente y se verifica en su memoria.
+\item C-1. Empuje lateral $H$ = mayor $|V_Z|$ de las dos ruedas de un riel más el giro de traslación del carro, por combinación (Decisión interna D-TR22).
+\item C-2. Un solo tope toma todo $H$, aplicado en la punta del tope y en su borde superior (lado seguro: sin reparto entre topes ni con las tope-grapas, y con el mayor brazo posible).
+\item C-3. Grupo de cordones por el método elástico: corte directo y torsión en el plano repartidos en toda la garganta; el vuelco lo toman los dos cordones largos con brazo $b$, y gobierna el interior, de menor garganta.
+\item C-4. Fatiga con las fuerzas del caso I (ISO §7), sin $\nu$; cada tope solo recibe empuje hacia afuera, $\kappa=0$; tensión resultante en la garganta contra la curva de tracción K3, la más baja que aplica (Decisión interna D-TR34).
 \end{itemize}
 
-\section{Datos}
-\begin{center}\small\begin{tabular}{@{}llrl@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
-$b$ & Lado del tope □⅝″ & 15{,}88\,mm & Registro del subproyecto (D-22)\\
-$L$ & Largo del tope & 200\,mm & Registro del subproyecto\\
-$a$ & Garganta del filete & 7\,mm & Registro del subproyecto\\
-$e$ & Altura del empuje, $b/2$ & 7{,}94\,mm & Criterio C-3\\
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=1.05mm,y=1.05mm,font=\footnotesize]
+\fill[gray!15] (-60,-11) rectangle (60,0); \draw (-60,-11) rectangle (60,0); \node[below] at (-35,-11) {ala HEB 120, $t_f=11$};
+\fill[gray!35] (-28.6,0) rectangle (28.6,57.15); \draw (-28.6,0) rectangle (28.6,57.15); \node at (0,40) {barra □2¼″};
+\foreach \s in {1,-1}{
+ \fill[gray!55] (\s*34.6,0) rectangle (\s*50.5,15.9); \draw (\s*34.6,0) rectangle (\s*50.5,15.9);
+ \fill[black] (\s*50.5,0) -- (\s*56.5,0) -- (\s*50.5,6) -- cycle;
+ \fill[black] (\s*34.6,0) -- (\s*29.6,0) -- (\s*34.6,5) -- cycle;}
+\draw[<->] (28.6,22) -- (34.6,22) node[midway,above] {6};
+\draw[<->] (34.6,-15) -- (50.5,-15) node[midway,below] {15,9};
+\draw[<->] (54,0) -- (54,15.9) node[midway,right] {15,9};
+\draw[->,thick,red] (20,12) -- (33.6,12) node[pos=0,left] {$H$};
+\node[right] at (57,4) {$z_o=6$}; \node[left] at (25,4) {$z_i=5$};
+\end{tikzpicture}\\[2pt]{\footnotesize Corte transversal en un par de topes (cotas en mm). Filetes ISO 2553: exterior y puntas $z$ 6, interior $z$ 5.}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$b$ & Lado del tope □⅝″ (ancho y alto) & 15{,}88\,mm & Decisión interna D-TR35\\
+$L$ & Largo del tope & 200\,mm & Decisión interna D-TR35\\
+$z_o$ & Cateto del filete exterior y de las puntas & 6\,mm & Decisión interna D-TR35\\
+$z_i$ & Cateto del filete interior & 5\,mm & D-TR35; AISC t.J2.4\\
+$l$ & Luz entre barra y tope, por lado & 6\,mm & Decisión interna D-TR35\\
+$t_f$ & Espesor del ala del HEB 120 & 11\,mm & CAD (STEP 10.03)\\
+$F_y$ & F-24 & 235\,MPa & Norma (IRAM-IAS U 500-42 t.1)\\
 $F_{EXX}$ & Electrodo E70 & 480\,MPa & Decisión interna D-94\\
-$\Delta\sigma_D$ & Fatiga, clase C, K3, $\kappa=0$ & 78{,}2\,MPa & ISO 5049-1 t.21\\
-\bottomrule\end{tabular}\end{center}
+$\sigma_a,\ \sigma_w$ & Admisibles Fe 360, caso II & 180 / 127\,MPa & Norma (ISO t.6 y t.10)\\
+$\sigma_D$ & Fatiga, clase C, Fe 360, K3, $\kappa=0$ & 78{,}2\,MPa & Norma (ISO t.21, pág. 36)\\
+\bottomrule\end{tabularx}\end{center}
 
 \section{Nomenclatura}
-\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Símbolo & Significado & Unidad\\\midrule
-$H$ & Empuje lateral sobre un tope & N\\
-$L_w$ & Largo total de cordón & mm\\
-$S_w$ & Módulo del grupo de cordones por mm de garganta & mm$^2$\\
-$v,\ t,\ q$ & Corte, tracción por vuelco y resultante por mm de cordón & N/mm\\
-$\nu$ & Coeficiente de amplificación ISO (1,5 / 1,33 / 1,2) & ---\\
-$\phi$ & Factor de resistencia AISC & ---\\
-\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Significado & Unidad & Origen\\\midrule
+$H$ & Empuje lateral sobre un tope & N & Modelo estructural; criterio C-1\\
+$V_Z,\ H_g$ & Empuje de la rueda en RISA; empuje por el giro del carro & N & Modelo estructural; D-TR22\\
+$e$ & Altura de aplicación de $H$ sobre el ala ($=b$) & mm & Criterio C-2\\
+$a$ & Garganta de un filete, $0{,}707\,z$ & mm & AISC J2.2a\\
+$z_p$ & Cateto efectivo de las puntas, $\min(z_o;\ b/4)$ & mm & AISC J2.2b(c)\\
+$A_w$ & Área de garganta del grupo & mm$^2$ & Cálculo\\
+$I_p$ & Momento polar del grupo & mm$^4$ & Cálculo\\
+$\tau,\ \sigma$ & Corte y tracción en la garganta del filete interior & MPa & Cálculo\\
+$\nu$ & Coeficiente de amplificación ISO (1,5 / 1,33 / 1,2) & --- & Norma (ISO §5)\\
+$\phi$ & Factor de resistencia AISC & --- & Norma (AISC J2.4)\\
+\bottomrule\end{tabularx}\end{center}
+
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Estado & Demanda & Capacidad & DCR & \\\midrule
+Filetes del tope, estática (AISC J2.4) & IZQUIERDA, LC 122 & $35{,}0\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}16 & \okbox\\
+Filetes del tope, estática (ISO §6.1, control) & IZQUIERDA, LC 122 & $49{,}5\,\mathrm{MPa}$ & $239\,\mathrm{MPa}$ & 0{,}21 & \okbox\\
+\textbf{Filetes del tope, fatiga (ISO t.21, K3)} & IZQUIERDA, LC 8 & $16{,}5\,\mathrm{MPa}$ & $78{,}2\,\mathrm{MPa}$ & \textbf{0{,}21} & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize Factor de seguridad global limpio de la estática ISO: $\nu/\mathrm{DCR}=6{,}4$.}
 
 \section{Demanda}
-\paso{Empuje lateral, estática}{Mayor empuje de una combinación, con $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+\nu\,H_g\\[2pt]
+\paso{Empuje lateral, estática}{Mayor empuje de una sola combinación, con $\nu$ (criterio C-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+\nu\,H_g\\[2pt]
 H=5{,}94\,\mathrm{kN}+1{,}33\cdot5{,}49\,\mathrm{kN}\\[2pt]
-H=\boxed{13{,}25\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural, IZQUIERDA, LC 122, riel z = −750}
-\paso{Empuje lateral, fatiga}{Sin $\nu$, para la fatiga.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_f=\frac{H}{\nu}\\[2pt]
-H_f=\frac{13{,}25\,\mathrm{kN}}{1{,}33}\\[2pt]
-H_f=\boxed{9{,}96\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural, IZQUIERDA, LC 122 (casos I y II)}
-\paso{Grupo de cordones}{Largo y módulo del grupo por mm de garganta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w=L+2b,\quad S_w=\frac{2b^2}{3}\\[2pt]
-L_w=231{,}8\,\mathrm{mm},\quad S_w=\boxed{168{,}0\,\mathrm{mm^2}}\end{aligned}$\par\vspace{2pt}}{Criterio C-3}
+H=\boxed{13{,}25\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: IZQUIERDA, LC 122, caso II, riel z = −750}
+\paso{Empuje lateral, fatiga}{Fuerzas del caso I sin $\nu$ (ISO §7; criterio C-4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_f=\frac{H}{\nu}\\[2pt]
+H_f=\frac{9{,}37\,\mathrm{kN}}{1{,}5}\\[2pt]
+H_f=\boxed{6{,}24\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: IZQUIERDA, LC 8, caso I}
 \section{Verificaciones}
-\chequeo{Soldadura del tope, estática (AISC J2.4)}{IZQUIERDA, LC 122}{629\,N/mm}{1\,512\,N/mm}{0{,}42}{\okbox}
-\paso{Resultante por mm de cordón}{Corte más tracción por el vuelco del tope.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\sqrt{\left(\frac{H}{L_w}\right)^2+\left(\frac{H\,e}{S_w}\right)^2}\\[2pt]
-q=\sqrt{57{,}2^2+625{,}9^2}=\boxed{629\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico del grupo}
-\paso{Resistencia del filete}{Resistencia por mm de cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,0{,}60\,F_{EXX}\,a\\[2pt]
-\phi R_n=0{,}75\cdot0{,}60\cdot480\cdot7=\boxed{1\,512\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
-\chequeo{Soldadura del tope, estática (ISO t.10, control)}{IZQUIERDA, LC 122}{89{,}8\,MPa}{169\,MPa}{0{,}53}{\okbox}
-\paso{Tensión en la garganta contra la admisible}{Esfuerzo con $\nu$ contra la admisible sin dividir.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{q}{a}\ \le\ \nu\,\sigma_w\\[2pt]
-\sigma=\frac{629}{7}=89{,}8\,\mathrm{MPa},\quad \nu\,\sigma_w=1{,}33\cdot127=\boxed{169\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, Fe 360, caso II}
-\chequeo{Soldadura del tope, fatiga (ISO t.21, K3)}{IZQUIERDA, LC 122}{67{,}5\,MPa}{78{,}2\,MPa}{0{,}86}{\okbox}
-\paso{Tensión de fatiga en la garganta}{Rango de 0 al máximo en cada pasada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_f=\frac{q_f}{a}\\[2pt]
-\sigma_f=\frac{473}{7}=\boxed{67{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.21, clase C, K3, κ = 0 (D-TR34)}
-\section{Detalle}
-Topes de cuadrado ⅝″ × 200 de F-24, en pares cada 500\,mm a cada lado de la barra; filete de garganta 7 por afuera y en las dos puntas (ISO 2553, cateto $z$ 10). Soldadura de calidad especial con inspección visual.
+\paso{Grupo de cordones}{Las puntas miden menos que $4z$: su cateto efectivo se limita a $b/4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}z_p=\min\left(z_o;\ \frac{b}{4}\right)=3{,}97\,\mathrm{mm}\\[2pt]
+A_w=L\,(a_o+a_i)+2\,b\,a_p=\boxed{1\,645\,\mathrm{mm^2}},\quad I_p=\boxed{6{,}18\cdot10^{6}\,\mathrm{mm^4}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.2b(c); criterio C-3}
+\chequeo{Filetes del tope, estática (AISC J2.4)}{IZQUIERDA, LC 122}{$35{,}0\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}16}{\okbox}
+\paso{Corte en la garganta}{Corte directo más torsión en el plano por el empuje en la punta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\sqrt{\left(\frac{T\,b/2}{I_p}\right)^2+\left(\frac{H}{A_w}+\frac{T\,L/2}{I_p}\right)^2},\quad T=H\,\frac{L}{2}\\[2pt]
+\tau=\sqrt{1{,}70^2+(8{,}05+21{,}45)^2}=\boxed{29{,}55\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Criterio C-3}
+\paso{Tracción por el vuelco en el filete interior}{Par de los dos cordones largos con brazo $b$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{H\,e}{b\,L\,a_i}\\[2pt]
+\sigma=\frac{13\,248\cdot15{,}88}{15{,}88\cdot200\cdot3{,}54}=\boxed{18{,}74\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Criterio C-3}
+\paso{Resistencia del filete}{Resultante por unidad de garganta. Metal base: la J2.4 no lo exige en filetes (User Note).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f=\sqrt{\tau^2+\sigma^2}\ \le\ \phi\,0{,}60\,F_{EXX}\\[2pt]
+f=35{,}0\,\mathrm{MPa}\ \le\ 0{,}75\cdot0{,}60\cdot480=\boxed{216\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 ($k_{ds}=1$)}
+\chequeo{Filetes del tope, estática (ISO §6.1, control)}{IZQUIERDA, LC 122}{$49{,}5\,\mathrm{MPa}$}{$239\,\mathrm{MPa}$}{0{,}21}{\okbox}
+\paso{Tensión de comparación en la soldadura}{Esfuerzo con $\nu$ contra la admisible sin dividir por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{wcp}=\sqrt{\left(\sigma\,\frac{\sigma_a}{\sigma_w}\right)^2+2\,\tau^2}\ \le\ \nu\,\sigma_a\\[2pt]
+\sigma_{wcp}=\sqrt{\left(18{,}74\cdot\frac{180}{127}\right)^2+2\cdot29{,}55^2}=\boxed{49{,}5\,\mathrm{MPa}}\le239\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.6 y t.10 (Fe 360, caso II)}
+\chequeo{Filetes del tope, fatiga (ISO t.21, K3)}{IZQUIERDA, LC 8}{$16{,}5\,\mathrm{MPa}$}{$78{,}2\,\mathrm{MPa}$}{0{,}21}{\okbox}
+\paso{Tensión de fatiga en la garganta}{De 0 al máximo en cada pasada (criterio C-4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_f=\sqrt{\tau_f^2+\sigma_f^2}\\[2pt]
+f_f=\sqrt{13{,}93^2+8{,}83^2}=\boxed{16{,}5\,\mathrm{MPa}}\le\sigma_D=78{,}2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7 y t.21: clase C, K3, $\kappa=0$ (Decisión interna D-TR34)}
+\section{Detalle y piezas}
+\begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
+Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 500\,mm de riel\\\bottomrule\end{tabular}\end{center}
+\begin{itemize}\itemsep0pt
+\item Luz de 6\,mm entre la barra y cada tope; se ubican con un calce de 6\,mm y la barra puesta.
+\item Filete continuo en todo el perímetro: exterior y puntas $z$ 6, interior $z$ 5, soldado antes de montar la barra definitiva.
+\item Calidad especial con inspección visual (Decisión interna D-TR34).
+\end{itemize}
+
+\section{Pendientes}
+\begin{itemize}\itemsep0pt
+\item Fatiga del ala del HEB en el extremo de cada tope (detalle 344): en la memoria de fatiga del puente, con cargas V19\_Roz.
+\end{itemize}
 \end{document}
