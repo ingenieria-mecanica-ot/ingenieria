@@ -436,6 +436,19 @@ F_E=\boxed{4{,}65\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA, LC~98; decisión
 \node[font=\tiny,anchor=south] at (1.25,1.55) {$z=+750$}; \node[font=\tiny,anchor=north] at (1.25,-0.05) {$z=-750$};
 \draw[-latex,very thick,bad] (2.6,0.75) -- (3.4,0.75) node[right,font=\scriptsize] {$F$};\end{tikzpicture}}
 
+\subsection{Control: la misma fuerza vista desde la estructura y rueda por rueda}
+Las 4 ruedas son motrices e iguales: cada motor da $F/4$, cualquiera sea el corte $V_{X,i}$ que RISA reporta en cada rueda. Ese reparto depende de cómo están restringidas las ruedas en el modelo, no del motor.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Rueda & $P_i$ [kN] & $V_{X,i}$ [kN] & $\mu_t P_i$ [kN] & $F_i=F/4$ [kN] & $M_{r,i}$ [N\,m]\\\midrule
+M508 & 38{,}9 & 0{,}43 & 1{,}17 & 1{,}16 & 115{,}9\\
+M509 & 8{,}2 & -2{,}23 & 0{,}25 & 1{,}16 & 115{,}9\\
+M510 & 12{,}2 & 0{,}00 & 0{,}37 & 1{,}16 & 115{,}9\\
+M511 & 35{,}3 & 0{,}00 & 1{,}06 & 1{,}16 & 115{,}9\\
+\midrule
+Suma & 94{,}6 & -1{,}80 & 2{,}84 & 4{,}64 & 463{,}7\\\bottomrule
+\end{tabular}\end{center}
+\noindent\footnotesize Misma combinación (IZQUIERDA, LC~14). Lecturas que no corresponden: sumar los $V_{X,i}$ en valor absoluto o tomar cada rueda en su peor combinación. La adherencia sí se verifica rueda por rueda, con la menos cargada de la misma combinación.\normalsize
+
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule

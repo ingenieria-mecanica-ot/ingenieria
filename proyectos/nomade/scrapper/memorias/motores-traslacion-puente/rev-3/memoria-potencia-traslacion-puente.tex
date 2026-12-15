@@ -392,6 +392,20 @@ F=\max\left(16{,}64;\ 15{,}58\right)\\[2pt]
 F=\boxed{16{,}64\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA DER - CENTRO IZQUIERDO, LC~11}
 {\small Sin excavación (I-3 con roce, II-3): $F=15{,}58$\,kN (CENTRADO, LC~48). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
 
+
+\subsection{Control: la misma fuerza vista desde la estructura y rueda por rueda}
+Las dos lecturas usan la misma combinación (RUEDA DER - CENTRO IZQUIERDO, LC~11), sin $\nu$. Por rueda: $P_i$ es la reacción vertical de RISA en su nudo, $R_{Z,i}$ la reacción en Z, $\mu_t P_i$ su resistencia a la traslación, y $F_i=F/4$ lo que empuja su motor (C-4). Par y potencia en el eje de cada motor con $\eta=0{,}7$.
+\begin{center}\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
+Rueda & $P_i$ [kN] & $R_{Z,i}$ [kN] & $\mu_t P_i$ [kN] & $F_i$ [kN] & $M_i$ [N\,m] & $P_{eje,i}$ [kW]\\\midrule
+N1 & 50{,}9 & -3{,}75 & 1{,}53 & 4{,}16 & 16{,}23 & 1{,}98\\
+N2 & 65{,}1 & -5{,}52 & 1{,}95 & 4{,}16 & 16{,}23 & 1{,}98\\
+N392 & 72{,}2 & 0{,}00 & 2{,}16 & 4{,}16 & 16{,}23 & 1{,}98\\
+N393 & 57{,}5 & 0{,}00 & 1{,}73 & 4{,}16 & 16{,}23 & 1{,}98\\
+\midrule
+Suma (estructura) & 245{,}7 & -9{,}27 & 7{,}37 & 16{,}64 & 64{,}90 & 7{,}92\\\bottomrule
+\end{tabular}\end{center}
+{\footnotesize Las sumas por rueda dan lo mismo que la estructura: $\sum F_i=F=|\sum R_Z|+\mu_t\sum P$, $\sum M_i$ es el par total y $\sum P_{eje,i}$ la potencia de la sección~6. Tres lecturas dan distinto y no corresponden: (1) tomar $R_{Z,i}$ como la fuerza de cada motor: RISA restringe Z solo en N1 y N2 (condición de borde del modelo, C-4), así que reparte la fuerza entre esas dos ruedas y deja cero en las otras; con 4 motores iguales cada uno empuja $F/4$; (2) tomar en cada rueda su peor combinación y sumarlas: mezcla estados que no ocurren juntos y da más que la estructura; (3) sumar $\mu_t\sum P$ en el caso II: el modelo ya trae la resistencia a la traslación (BLC 35, $0{,}045\sum P$) y se contaría dos veces. La adherencia sí se mira rueda por rueda, porque patina primero la menos cargada (sección~6).}
+
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule

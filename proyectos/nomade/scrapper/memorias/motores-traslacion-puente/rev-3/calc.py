@@ -68,6 +68,7 @@ def env_I_roz():
                 best = dict(F=Fz + MU_T * Py, Fz=Fz, Fy=Py, p=p, lc=lc)
     return best
 EI = env_I_roz()
+RR8 = {n: [x / NU(EI['lc']) for x in R[EI['p']][str(EI['lc'])][n]] for n in RUEDAS}   # reacciones por rueda de la combinación que manda, sin ν
 # desglose de la fuerza Z por carga básica de RISA (pares de combinaciones que solo difieren en el signo de una carga; RISA es lineal: se controla reconstruyendo LC 50)
 def Zs(p, lc): return sum(R[p][str(lc)][n][2] for n in RUEDAS)
 PD = 'RUEDA DER - CENTRO IZQUIERDO'
@@ -247,6 +248,16 @@ Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inerc
    + paso('Fuerza de traslación', al(r"F=\max\left(F_Z+R_t;\ F_{II}\right)", r"F=\max\left(" + fm(EI['F'], 2) + ";\\ " + fm(E['II']['F'], 2) + r"\right)", r"F=\boxed{" + fm(F_DIS, 2) + r"\kN}"),
           lcn(EI['p'], EI['lc']), 'La mayor de los casos I y II del mecanismo.')
    + r"""{\small Sin excavación (I-3 con roce, II-3): $F=""" + fm(ESIN['F'], 2) + r"""$\,kN (""" + lcn(ESIN['p'], ESIN['lc']) + r"""). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
+
+
+\subsection{Control: la misma fuerza vista desde la estructura y rueda por rueda}
+Las dos lecturas usan la misma combinación (""" + lcn(EI['p'], EI['lc']) + r"""), sin $\nu$. Por rueda: $P_i$ es la reacción vertical de RISA en su nudo, $R_{Z,i}$ la reacción en Z, $\mu_t P_i$ su resistencia a la traslación, y $F_i=F/4$ lo que empuja su motor (C-4). Par y potencia en el eje de cada motor con $\eta=0{,}7$.
+\begin{center}\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
+Rueda & $P_i$ [kN] & $R_{Z,i}$ [kN] & $\mu_t P_i$ [kN] & $F_i$ [kN] & $M_i$ [N\,m] & $P_{eje,i}$ [kW]\\\midrule
+""" + "".join(f"{n} & {fm(RR8[n][1], 1)} & {fm(RR8[n][2], 2)} & {fm(MU_T * RR8[n][1], 2)} & {fm(F_DIS / 4, 2)} & {fm(F_DIS / 4 * 1e3 * r / (I_TOT * ETA_REF), 2)} & {fm(F_DIS / 4 * V_MAX / 60 / ETA_REF, 2)}\\\\\n" for n in RUEDAS) + r"""\midrule
+Suma (estructura) & """ + fm(sum(RR8[n][1] for n in RUEDAS), 1) + " & " + fm(sum(RR8[n][2] for n in RUEDAS), 2) + " & " + fm(MU_T * sum(RR8[n][1] for n in RUEDAS), 2) + " & " + fm(F_DIS, 2) + " & " + fm(F_DIS * 1e3 * r / (I_TOT * ETA_REF), 2) + " & " + fm(P_EJE[ETA_REF], 2) + r"""\\\bottomrule
+\end{tabular}\end{center}
+{\footnotesize Las sumas por rueda dan lo mismo que la estructura: $\sum F_i=F=|\sum R_Z|+\mu_t\sum P$, $\sum M_i$ es el par total y $\sum P_{eje,i}$ la potencia de la sección~6. Tres lecturas dan distinto y no corresponden: (1) tomar $R_{Z,i}$ como la fuerza de cada motor: RISA restringe Z solo en N1 y N2 (condición de borde del modelo, C-4), así que reparte la fuerza entre esas dos ruedas y deja cero en las otras; con 4 motores iguales cada uno empuja $F/4$; (2) tomar en cada rueda su peor combinación y sumarlas: mezcla estados que no ocurren juntos y da más que la estructura; (3) sumar $\mu_t\sum P$ en el caso II: el modelo ya trae la resistencia a la traslación (BLC 35, $0{,}045\sum P$) y se contaría dos veces. La adherencia sí se mira rueda por rueda, porque patina primero la menos cargada (sección~6).}
 
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule

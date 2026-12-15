@@ -354,6 +354,15 @@ Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120
 """ + paso('Fuerza a retener con los frenos', al(r"F_E=\frac{\left|\sum V_{X,i}\right|}{\nu}", r"F_E=\boxed{" + fm(F_E, 2) + r"\kN}"),
            lcn(GE) + '; decisión interna D-TR17', 'Sin resistencia a la traslación: el carro no se mueve. La mayor de I-1 y II-1.', picto('F'))
    + r"""
+\subsection{Control: la misma fuerza vista desde la estructura y rueda por rueda}
+Las 4 ruedas son motrices e iguales: cada motor da $F/4$, cualquiera sea el corte $V_{X,i}$ que RISA reporta en cada rueda. Ese reparto depende de cómo están restringidas las ruedas en el modelo, no del motor.
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Rueda & $P_i$ [kN] & $V_{X,i}$ [kN] & $\mu_t P_i$ [kN] & $F_i=F/4$ [kN] & $M_{r,i}$ [N\,m]\\\midrule
+""" + "".join(m + " & " + fm(GT['P'][m], 1) + " & " + fm(GT['Vx'][m], 2) + " & " + fm(MU_T * GT['P'][m], 2) + " & " + fm(F_T / 4, 2) + " & " + fm(F_T / 4 * D_R / 2, 1) + r"\\" + "\n" for m in B) + r"""\midrule
+Suma & """ + fm(GT['SP'], 1) + " & " + fm(sum(GT['Vx'].values()), 2) + " & " + fm(MU_T * GT['SP'], 2) + " & " + fm(F_T, 2) + " & " + fm(F_T * D_R / 2, 1) + r"""\\\bottomrule
+\end{tabular}\end{center}
+\noindent\footnotesize Misma combinación (""" + lcn(GT) + r"""). Lecturas que no corresponden: sumar los $V_{X,i}$ en valor absoluto o tomar cada rueda en su peor combinación. La adherencia sí se verifica rueda por rueda, con la menos cargada de la misma combinación.\normalsize
+
 \subsection{Lo que el modelo no tiene}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
