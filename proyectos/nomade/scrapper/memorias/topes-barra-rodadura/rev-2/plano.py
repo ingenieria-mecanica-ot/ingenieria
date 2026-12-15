@@ -1,17 +1,18 @@
-"""Plano A3 de los topes laterales □⅝″ de la barra del carro (D-TR35): corte, planta, pieza, lista y notas.
+"""Plano A3 de los topes laterales □⅝″ de la barra del carro (D-TR35, D-TR39): corte, planta, pieza, lista y notas.
 Uso: python3 plano.py  ->  plano-topes-barra.pdf (fuente .tex al lado)."""
 import os, subprocess
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
-B, BISEL, LUZ, L = 15.875, 10.0, 6.0, 200.0   # bisel 10 a 45° (D-TR37)
-RAIZ = B - BISEL
+B, BISEL, LUZ, L = 15.875, 6.5, 6.0, 200.0   # doble bisel (K) de 6,5 a 45° por lado (D-TR39)
+RAIZ = B - 2 * BISEL              # talón central
 XB = 57.15 / 2                    # media barra □2¼″ (STEP 10.03)
 XI = XB + LUZ                     # cara interior del tope
 XO = XI + B                       # cara exterior del tope
-XR = XI + RAIZ                    # fin del talón
+XR = XO - BISEL                   # fin del talón, lado exterior
+XQ = XI + BISEL                   # inicio del talón, lado interior
 HB = BISEL                        # altura del bisel a 45°
-assert abs((XO - XR) - HB) < 1e-9 and 60 - XO > 0   # bisel a 45° y tope dentro del ala (120/2)
+assert abs((XO - XR) - HB) < 1e-9 and 60 - XO > 0 and RAIZ < 3   # bisel a 45° y tope dentro del ala (120/2)
 f = lambda v: f"{v:.3f}".rstrip('0').rstrip('.')
 c = lambda v: f"{v:.2f}".rstrip('0').rstrip('.').replace('.', ',')
 TEX = r"""\documentclass[10pt]{article}
@@ -32,22 +33,25 @@ __UNI__
 \draw[sg/visible] (-12,0) .. controls (-13,-4) and (-11,-7) .. (-12,-11);
 \draw[chapa corte inv] (-12,0) -- (__XB__,0) -- (__XB__,30) -- (-12,30);
 \draw[sg/visible] (-12,30) .. controls (-13,26) and (-11,22) .. (-12,0);
-\draw[chapa corte] (__XI__,0) -- (__XR__,0) -- (__XO__,__HB__) -- (__XO__,__B__) -- (__XI__,__B__) -- cycle;
+\draw[chapa corte] (__XI__,__HB__) -- (__XQ__,0) -- (__XR__,0) -- (__XO__,__HB__) -- (__XO__,__B__) -- (__XI__,__B__) -- cycle;
 \fill[soldadura] (__XR__,0) -- (__XO__,__HB__) -- (__XW__,0) -- cycle;
+\fill[soldadura] (__XQ__,0) -- (__XI__,__HB__) -- (__XI__,0) -- cycle;
 \draw[eje] (0,-14) -- (0,33); \node[font=\scriptsize, anchor=south, fill=white, inner sep=1pt] at (0,33) {eje de la barra};
 % cotas desde bordes
 \sgcota{__XB__,__B__}{__XI__,__B__}{1.4}{__LUZt__}
 \sgcota{__XI__,__B__}{__XO__,__B__}{1.4}{__Bt__}
 \sgcota{__XO__,__B__}{__XO__,0}{1.2}{__Bt__}
 \sgcota{__XO__,__HB__}{__XO__,0}{1.7}{__HBt__}
-\sgcota{__XI__,0}{__XR__,0}{-1.6}{__RAt__}
+\sgcota{__XQ__,0}{__XR__,0}{-1.6}{__RAt__}
 \sgcota{__XO__,0}{60,0}{-1.6}{__Rt__}
 \draw[ext] (__XR__,0) ++(0.6,0) arc (0:45:2.4) node[midway, right, font=\scriptsize] {$45^\circ$};
 % símbolo ISO 2553 (sistema A): HV del lado de la flecha, garganta s
 \draw[ext] (__XWm__,2) -- (54,20) -- (70,20);
-\draw[line width=0.5pt] (60.5,20) -- (60.5,23.5) (60.5,20) -- (64,23.5);
+\draw[line width=0.5pt] (60.5,16.5) -- (60.5,23.5) (60.5,20) -- (64,23.5) (60.5,20) -- (64,16.5);
 \node[font=\footnotesize, anchor=south east] at (60.2,20) {s__HBt__};
 \node[font=\footnotesize, anchor=south west] at (64.5,20) {200};
+\node[font=\scriptsize, anchor=north west] at (54,19.4) {s__HBt__};
+\draw[ext] (__XIm__,1.5) -- (20,8) node[rotulo pieza, left] {enrasada};
 \draw[ext] (20,-6) -- (26,-16) node[rotulo pieza, right] {ala HEB 120 ($t_f$ 11)};
 \draw[ext] (8,24) -- (-2,40) node[rotulo pieza, left] {barra □2¼″};
 \draw[ext] (40,12) -- (32,26) node[rotulo pieza, above] {1};
@@ -59,7 +63,7 @@ __UNI__
 \draw[chapa vista, fill=gray!35] (-160,-__XB__) rectangle (160,__XB__);
 \foreach \s in {1,-1}{
  \draw[chapa vista, fill=gray!55] (-100,\s*__XI__) rectangle (100,\s*__XO__);
- \fill[soldadura] (-100,\s*__XO__) rectangle (100,\s*__XO__+2*\s);
+ \fill[soldadura] (-100,\s*__XO__) rectangle (100,\s*__XO__+2*\s); \fill[soldadura] (-100,\s*__XI__) rectangle (100,\s*__XI__+1.5*\s);
  \fill[soldadura] (-106,\s*__XI__) rectangle (-100,\s*__XO__) (100,\s*__XI__) rectangle (106,\s*__XO__);}
 \draw[eje] (-170,0) -- (170,0) (0,-70) -- (0,70);
 \node[font=\footnotesize, fill=gray!35, inner sep=1pt] at (70,10) {barra};
@@ -69,7 +73,7 @@ __UNI__
 \draw[corte] (40,75) -- (40,62); \draw[corte] (40,-75) -- (40,-62);
 \node[font=\bfseries] at (46,72) {B}; \node[font=\bfseries] at (46,-72) {B};
 \draw[ext] (-60,__XOw__) -- (-80,86) -- (-130,86);
-\draw[line width=0.5pt] (-110,86) -- (-110,93) (-110,86) -- (-103,93);
+\draw[line width=0.5pt] (-110,79) -- (-110,93) (-110,86) -- (-103,93) (-110,86) -- (-103,79);
 \node[font=\footnotesize, anchor=south east] at (-111,86) {s__HBt__};
 \node[font=\footnotesize, anchor=south west] at (-102,86) {200};
 \draw[ext] (103,-__XOw__) -- (125,-82) -- (150,-82);
@@ -86,10 +90,10 @@ __UNI__
 \sgcota{0,__B__}{200,__B__}{1.0}{200}
 \sgcota{200,__B__}{200,0}{1.0}{__Bt__}
 \sgcota{0,__HB__}{0,0}{-1.0}{__HBt__}
-\node[font=\footnotesize, anchor=north west] at (0,-3) {vista desde la cara exterior: arista del bisel a 45° en toda la longitud};
+\node[font=\footnotesize, anchor=north west] at (0,-3) {vista lateral: bisel a 45° en las dos aristas inferiores, en toda la longitud};
 \begin{scope}[shift={(218,0)},x=2mm,y=2mm]
-\draw[chapa corte] (0,0) -- (__RA__,0) -- (__B__,__HB__) -- (__B__,__B__) -- (0,__B__) -- cycle;
-\sgcota{0,0}{__RA__,0}{-0.8}{__RAt__}
+\draw[chapa corte] (0,__HB__) -- (__HB__,0) -- (__BR__,0) -- (__B__,__HB__) -- (__B__,__B__) -- (0,__B__) -- cycle;
+\sgcota{__HB__,0}{__BR__,0}{-0.8}{__RAt__}
 \sgcota{0,__B__}{__B__,__B__}{0.8}{__Bt__}
 \node[font=\footnotesize] at (__Bh__,-6) {sección (2:1)};
 \end{scope}
@@ -97,14 +101,14 @@ __UNI__
 % ---------------- LISTA, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (278,128) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x par & Material\\\midrule
-1 & Tope □⅝″ × 200, bisel 45° de 10, talón __RAt__ & 2 & F-24 (U 500-503)\\
-2 & Soldadura HV s__HBt__ × 200, arista exterior & 2 & Alambre clase 70\\
+1 & Tope □⅝″ × 200, doble bisel 45° de __HBt__, talón __RAt__ & 2 & F-24 (U 500-503)\\
+2 & Soldadura K s__HBt__ × 200, una por lado & 4 & Alambre clase 70\\
 3 & Filete z6 en las dos puntas de cada tope & 4 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=118mm, align=left] at (278,92) {\textbf{Notas}\\[1mm]
-1. Bisel a 45° de 10 mm, amolado en la arista exterior del tope; queda un talón de __RAt__ contra el ala.\\
-2. Cara interior del tope sin soldadura: luz __LUZt__ entre barra y tope, libre en toda la longitud.\\
-3. Soldadura HV de penetración parcial: el cálculo toma solo los 10 mm del bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
+1. Bisel a 45° de __HBt__ mm, amolado en las dos aristas inferiores del tope; queda un talón central de __RAt__ (máximo 3).\\
+2. Soldadura interior enrasada con la cara interior del tope: amolar lo que sobresalga hacia la barra. Luz __LUZt__ entre barra y tope. Soldar los topes sin la barra puesta, ubicados con plantilla.\\
+3. Soldadura de doble bisel (K): el cálculo toma los __HBt__ mm de cada bisel (talón sin fundir). Proceso MIG/MAG (GMAW) con mezcla argón–CO\textsubscript{2} y alambre clase 70, solo en posición plana u horizontal (AISC 360-22 t.J2.1): no soldar en vertical ni sobre cabeza, ni con electrodo revestido. Inspección visual (Supuesto S-043). Símbolos ISO 2553, sistema A.\\
 4. Pares cada 500 mm eje a eje a lo largo de la barra; donde va una tope-grapa, la tope-grapa reemplaza al par (ver plano de la sujeción).\\
 5. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
 \draw (245,0) rectangle (400,22);
@@ -115,8 +119,8 @@ __UNI__
 """
 UNI = open(HERE.parents[1] / "sujecion-barra-carro/rev-0/memoria-sujecion-barra-carro.tex", encoding="utf-8").read()
 UNI = "\n".join(l for l in UNI.splitlines() if l.startswith("\\DeclareUnicodeCharacter"))
-rep = {"__UNI__": UNI, "__XB__": f(XB), "__XI__": f(XI), "__XO__": f(XO), "__XR__": f(XR), "__HB__": f(HB), "__B__": f(B),
-       "__XW__": f(XO + 2), "__XWm__": f((XR + XO + 2) / 2 + 1), "__XRm__": f(XI + RAIZ / 2), "__XOw__": f(XO + 2),
+rep = {"__UNI__": UNI, "__XB__": f(XB), "__XI__": f(XI), "__XO__": f(XO), "__XR__": f(XR), "__XQ__": f(XQ), "__XIm__": f(XI + 1.5), "__BR__": f(B - BISEL), "__HB__": f(HB), "__B__": f(B),
+       "__XW__": f(XO + 2), "__XWm__": f(XO + 0.7), "__XRm__": f(XI + RAIZ / 2), "__XOw__": f(XO + 2),
        "__RA__": f(RAIZ), "__RAt__": c(round(RAIZ, 1)), "__Bh__": f(B / 2), "__LUZt__": c(LUZ), "__Bt__": c(B), "__HBt__": c(HB), "__Rt__": c(60 - XO),
        "__LOGO__": str(ROOT / "plantillas/marca/laurus-logo-color.png")}
 tex = TEX
