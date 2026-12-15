@@ -138,7 +138,25 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 
 <h2>Garra del puente (en rediseño, 15 dic)</h2>
 <p>Carga de diseño: 9,22 kN, única reacción negativa de los cuatro apoyos del puente en RISA V19_Roz (apoyo N1, posición DERECHA, LC 90, punta del redler apoyada con el peso completo; D-TR42). Un gancho fijo a la testera no sirve: la rueda deja ±12,5 mm de juego y la cabeza del A75 sobresale solo 15 mm del alma, así que la garra tiene que flotar de costado.</p>
-<p><b>La montura de dos mordazas con bulón atravesado quedó descartada por la revisión independiente:</b> el bulón cruzaba la mordaza por su canto y dejaba 1,7 mm de pared. Se rehace con el agujero perpendicular a la chapa (bulón paralelo al riel). Variante a elegir: una chapa en C con un bulón, o dos chapas en J con dos bulones.</p>
+<p>Las dos variantes llevan el bulón paralelo al riel: el agujero queda perpendicular a la chapa. La garra flota de costado porque el bulón corre en un agujero alargado de la oreja. La oreja va apoyada de plano contra el frente de la testera, con un suplemento que deja lugar para la cabeza del bulón.</p>
+<img src="../planos/garra-puente-variantes.png" alt="Variante A: una chapa en C con un bulón. Variante B: dos chapas en J con dos bulones. Vista de frente y corte por el eje del riel" style="max-width:100%;background:#fff;border-radius:6px">
+<div class="tbl"><table><thead><tr><th>Por garra</th><th>A · una chapa en C</th><th>B · dos chapas en J</th></tr></thead><tbody>
+<tr><td>Chapas de 1″ a cortar</td><td>1 C (140 × 133)</td><td>2 J iguales (140 × 133)</td></tr>
+<tr><td>Agujeros redondos de 22</td><td class="mono">1</td><td class="mono">4</td></tr>
+<tr><td>Oreja</td><td>110 de ancho, 1 agujero alargado 22 × 50</td><td>190 de ancho, 2 agujeros alargados 22 × 50</td></tr>
+<tr><td>Suplementos de 1″ detrás de la oreja</td><td class="mono">1</td><td class="mono">2</td></tr>
+<tr><td>Bulones M20 10.9</td><td class="mono">1</td><td class="mono">2</td></tr>
+<tr><td>Peso de las chapas de la garra</td><td class="mono">2,6 kg</td><td class="mono">4,3 kg</td></tr>
+<tr><td>Montaje</td><td>Se enhebra por la punta del riel (la boca es de 56 y la cabeza de 75)</td><td>Desde arriba, en cualquier punto del riel</td></tr>
+<tr><td>Desmontaje en cada mudanza</td><td>Se saca 1 bulón; la C queda en el riel</td><td>Se sacan 2 bulones y las dos J</td></tr>
+<tr><td>Labio, flexión</td><td class="mono">0,40</td><td class="mono">0,40</td></tr>
+<tr><td>Pierna, tracción y flexión</td><td class="mono">0,57</td><td class="mono">0,57</td></tr>
+<tr><td>Puente de la C o brazo de la J, flexión</td><td class="mono">0,17</td><td class="mono">0,16</td></tr>
+<tr><td>Bulón, corte</td><td class="mono">0,08</td><td class="mono">0,10</td></tr>
+<tr><td>Bulón, flexión (criterio a aprobar)</td><td class="mono">0,51</td><td class="mono">0,60</td></tr>
+<tr><td>Filetes de la oreja</td><td class="mono">0,05</td><td class="mono">0,05</td></tr>
+</tbody></table></div>
+<p class="small">Cálculo de comparación con AISC 360-22 y todo el tiro en un solo labio, incluido el empuje de 2,8 kN que abre el labio por la pendiente de la cara inferior de la cabeza. Abierto: geometría esquemática (S-052, medidas del A75 y del frente de la testera sin cotejar); aplastamiento en el agujero alargado (la fórmula no se lee en la copia de la AISC); criterio de flexión del bulón sin aprobar; paso sobre las grampas del riel. Fuente: <span class="mono">memorias/garra-puente/alternativas/calc.py</span>.</p>
 
 <details class="hist"><summary>Fuentes y pendientes</summary><ul class="small">
 <li>Cargas: <code>memorias/antivuelco/cargas_antivuelco_v19.py</code> y <code>heb_v19.py</code> (14 corridas V19). Cálculo: <code>garra_carro.py</code>.</li>
