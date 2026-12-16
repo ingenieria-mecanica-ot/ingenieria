@@ -1,0 +1,841 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Cartela G8 del nudo NS-2}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Nudo NS-2, cartela G8} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{16 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Pratt: fluencia en el área bruta & 0{,}29 & \cumple\\
+Pratt: rotura en la ranura & 0{,}36 & \cumple\\
+Filetes Pratt--G8 & 0{,}39 & \cumple\\
+G8: fluencia en Whitmore & 0{,}42 & \cumple\\
+G8: pandeo & 0{,}49 & \cumple\\
+G8: bloque de corte & 0{,}38 & \cumple\\
+Filetes G8--cordón y metal base & 0{,}37 & \cumple\\
+Filetes G8--columna y metal base & 0{,}27 & \cumple\\
+G8: borde contra el cordón & 0{,}08 & \cumple\\
+G8: borde contra la columna & 0{,}01 & \cumple\\
+\textbf{Pared del cordón bajo G8} & 0{,}53 & \cumple\\
+Pared de la columna bajo G8 & 0{,}28 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & ISO 5049-1:1994 (RISA-3D V19\_V2, ya $\times\nu$)\\
+Resistencias & ANSI/AISC 360-22 (LRFD)\\
+Complementarias & Manual AISC 15.ª ed., DG 29, AWS D1.1:2020\\
+Geometría & STEP 10.03 Scrapper, 7 dic 2026\\
+Cálculo & \texttt{herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-C5 (grado del tubo sin certificado). Pendiente de revisión independiente.
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Esta memoria verifica la cartela G8 del nudo NS-2 del puente recuperador (Scrapper): la chapa de ¼″ que recibe la diagonal Pratt y la une al cordón inferior y a la columna, con todas sus uniones y con las paredes de los tubos que la reciben. Se presentan los datos y el resumen, la identificación de la unión, la demanda en cada interfaz y cada verificación paso a paso, con un esquema que muestra la magnitud que se calcula.
+
+\textbf{Fuera del alcance:} las demás cartelas del nudo, las uniones directas entre tubos, la fatiga (ISO 5049-1 §7.3) y los cortes y momentos de extremo de la diagonal (menores que $0{,}3\kN$ y $0{,}05\kNm$). Se verifican en la memoria del nudo NS-2.
+
+\begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Cambio\\\midrule
+0 & 16 dic 2026 & Emisión.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Normas y documentos de referencia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Norma o documento & Uso & Estado\\\midrule
+ISO 5049-1:1994 & Cargas, casos y factores $\nu$ (ya aplicados por RISA) & Rige cargas\\
+ANSI/AISC 360-22 & Resistencias: B4, D2, D3, E3, F11, J2, J4, K1.3 & Rige resistencias\\
+AISC Steel Construction Manual, 15.ª ed. & Parte 9: Whitmore, ec.~9-1, 9-2 y 9-3; parte 13: método de fuerza uniforme & Complemento\\
+AISC Design Guide 29 (2014) & Filetes de interfaz: $f_{peak}$ y $1{,}25 f_{avg}$; $K$ de la cartela & Complemento\\
+AISC Design Guide 24 (2010) & Tabla 7-2: chapa longitudinal sobre la pared de un tubo rectangular & Complemento\\
+IRAM-IAS U 500-42:2000 & Chapa F-24 (tabla 1) & Material\\
+IRAM-IAS U 500-218:2004 & Tubo sin costura, grado I (tabla 2) & Material\\
+AWS D1.1/D1.1M:2020 & 4.4.2 (largo y garganta), tabla 7.7 (cateto mínimo) & Rige soldadura\\
+RISA-3D V19 & Esfuerzos por barra, nudo y combinación, ya $\times\nu$ & Modelo estructural\\
+IDEA StatiCa, modelo «NUDO 1» (20 nov 2026) & Control independiente de los filetes & Control\\\bottomrule
+\end{tabularx}\end{center}
+Del Manual AISC se usa la 15.ª edición.
+
+\textbf{Interpretaciones de la norma (decisión interna):}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{I-B2}: pandeo de G8 con $K=1{,}2$ y $L=77\mm$, desde la sección de Whitmore hasta el borde soldado al cordón. La práctica del Manual y de la DG~29 es $K=0{,}5$ con el largo promedio; aquí se adopta $K=1{,}2$ por ser más conservador.
+\item \textbf{I-C1} (D-91): en el método de fuerza uniforme, el borde contra el cordón se toma como el más rígido (más largo y sobre pared más gruesa). Por eso $\beta=\bar\beta$ y el momento por $\alpha\ne\bar\alpha$ queda en esa interfaz (Manual 15.ª, ec.~13-15 a 13-17).
+\item \textbf{I-C2}: en los bordes de G8 no se considera pandeo lateral (F11.2), porque están soldados en todo su largo.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.0215cm,y=0.0215cm,font=\scriptsize,]\clip (-100,-100) rectangle (300,292);
+\draw[black!7,very thin] (-110,-100) grid[step=20] (330,300);
+\fill[acero!14] (-80,-60) rectangle (290,60); \fill[acero!14] (-25,60) rectangle (25,285);
+\fill[nueva!22] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\fill[union!30] (146.7,84.5) -- (277.4,209.0) -- (222.3,266.9) -- (91.5,142.4) -- cycle;
+\draw[thick] (-80,60) -- (290,60) (-80,-60) -- (290,-60);
+\draw[thin] (-80,53.65) -- (290,53.65) (-80,-53.65) -- (290,-53.65);
+\draw[thin] (-80.0,-60.0) -- (-80.0,-9.6) -- (-86.0,-3.6) -- (-74.0,3.6) -- (-80.0,9.6) -- (-80.0,60.0);\draw[thin] (290.0,-60.0) -- (290.0,-9.6) -- (284.0,-3.6) -- (296.0,3.6) -- (290.0,9.6) -- (290.0,60.0);
+\draw[thick] (-25,60) -- (-25,285) (25,60) -- (25,285);
+\draw[thin] (-20.25,60) -- (-20.25,285) (20.25,60) -- (20.25,285);
+\draw[thin] (-25.0,285.0) -- (-4.0,285.0) -- (-1.5,291.0) -- (1.5,279.0) -- (4.0,285.0) -- (25.0,285.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (277.4,209.0) -- (146.7,84.5) -- (91.5,142.4) -- (222.3,266.9);
+\draw[thin,densely dashed] (142.6,88.8) -- (273.4,213.2) (95.6,138.1) -- (226.3,262.6);
+\draw[thin] (277.4,209.0) -- (254.3,233.3) -- (247.1,232.0) -- (252.5,243.8) -- (245.4,242.6) -- (222.3,266.9);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-90,0) -- (300,0) (0,-70) -- (0,295) (0,0) -- (260.7,248.3);
+\fill (0,0) circle (3.2);
+\draw[dim,black] (25.0,-82.0) -- (211.3,-82.0) node[midway,below,sloped,inner sep=1.5pt,fill=white] {$L^{G8}=186{,}3$};
+\draw[very thin,black!60] (25.0,57.0) -- (25.0,-86) (211.33,57.0) -- (211.33,-86);
+\draw[dim,black] (-51.0,60.0) -- (-51.0,204.5) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$H^{G8}=144{,}5$};
+\draw[very thin,black!60] (22.0,60.0) -- (-55,60.0) (22.0,204.47) -- (-55,204.47);
+\node[font=\footnotesize] at (62,182) {\textbf{G8}};
+\node[rotate=43.6,font=\scriptsize,fill=union!30,inner sep=1pt] at (211.5,201.4) {Pratt $80\times80\times6{,}35$};
+\node[font=\scriptsize] at (200,-30) {cordón $120\times120\times6{,}35$};
+\node[rotate=90,font=\scriptsize,fill=acero!14,inner sep=1pt] at (0,185) {columna $50\times50\times4{,}75$};
+\node[anchor=north east,inner sep=2pt] at (-3,-3) {P.T.};
+\end{tikzpicture}\end{center}
+\vspace{-4pt}
+{\footnotesize Esquema del nudo en alzado. Cotas en mm, tomadas del STEP 10.03 del 7 dic 2026. P.T.: punto de trabajo, nudo de RISA donde se cortan los ejes. Contorno de G8, ranura, solape y radios de la Pratt medidos en el STEP.}
+
+\medskip\noindent
+\begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Cartela G8}
+$t^{G8}$ & 6{,}35 & mm\\
+$L^{G8}$ & 186{,}33 & mm\\
+$H^{G8}$ & 144{,}47 & mm\\
+$F_y^{G8}$ & 235 & MPa\\
+$F_u^{G8}$ & 360 & MPa\\
+$E$ & 200\,000 & MPa\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Diagonal Pratt}
+$B^{PR}=H^{PR}$ & 80 & mm\\
+$t^{PR}$ nominal & 6{,}35 & mm\\
+$t^{PR}$ de diseño & 5{,}91 & mm\\
+$\theta^{PR}$ (horiz.) & 43{,}6 & $^\circ$\\
+$L_{ov}^{PR}$ & 79{,}7 & mm\\
+ranura & 8{,}35 & mm\\
+$F_y^{PR}$ / $F_u^{PR}$ & 205 / 310 & MPa\\
+despunte $d$ & 10 & mm\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Soldadura y apoyos}
+$h^{w}$ (cateto) & 6{,}0 & mm\\
+$a^{w}=0{,}707\,h^w$ & 4{,}24 & mm\\
+$F_{EXX}$ (E70) & 480 & MPa\\
+$e_b$ (cordón) & 60{,}0 & mm\\
+$e_c$ (columna) & 25{,}0 & mm\\
+\end{tabular}\end{minipage}
+
+\smallskip{\footnotesize Superíndices: G8 = cartela; PR = diagonal Pratt; w = filete. Materiales (D-94): chapa F-24, IRAM-IAS U~500-42 tabla~1; tubo sin costura grado~I, IRAM-IAS U~500-218 tabla~2; electrodo E70.}
+
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$N_t^{PR}$, $N_c^{PR}$ & Fuerza axial de la Pratt a tracción y a compresión & kN & Modelo estructural: RISA-3D V19 (ya $\times\nu$)\\
+$\nu$ & Factor de amplificación de cargas del caso & -- & ISO 5049-1, caso I: 1,5\\
+$\phi$ & Factor de resistencia de cada modo de falla & -- & AISC 360-22, en cada cláusula\\
+$F_y$, $F_u$ & Tensión de fluencia y de rotura del acero & MPa & IRAM-IAS U 500-42 y U 500-218\\
+$F_{EXX}$ & Resistencia del metal de aporte & MPa & Electrodo E70\\
+$t$, $B$ & Espesor y lado de chapa o tubo & mm & STEP 10.03\\
+$h^w$, $a^w$ & Cateto y garganta efectiva del filete & mm & Decisión interna D-94; AWS D1.1\\
+$A_g$, $A_n$, $A_e$ & Área bruta, neta y efectiva & mm$^2$ & AISC 360-22 B4.3, D3\\
+$U$, $\bar x$ & Factor de retraso de cortante y excentricidad de la unión & --, mm & AISC 360-22 tabla D3.1\\
+$b_W$ & Ancho de la sección de Whitmore & mm & Manual AISC 15.ª, parte 9\\
+$K$, $L$ & Factor de longitud efectiva y longitud de pandeo & --, mm & Interpretación I-B2\\
+$e_b$, $e_c$ & Distancia del punto de trabajo a la cara del cordón y de la columna & mm & STEP 10.03\\
+$\alpha$, $\beta$ & Ubicación de los centroides de las interfaces según el método de fuerza uniforme & mm & Manual AISC 15.ª, parte 13\\
+$\bar\alpha$, $\bar\beta$ & Ubicación real del centro de cada filete de interfaz & mm & STEP 10.03\\
+$V$, $H$, $M$ & Fuerzas vertical, horizontal y momento en una interfaz ($b$: cordón, $c$: columna) & kN, kN·m & Manual AISC 15.ª, ec.~13-2 a 13-5\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
+
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
+Pratt: fluencia en el área bruta & \textit{\footnotesize Derecha · LC 8 · caso I} & 89{,}0 & 304{,}7~{\footnotesize kN} & 0{,}29 & \okbox\\
+Pratt: rotura en la ranura & \textit{\footnotesize Derecha · LC 8 · caso I} & 89{,}0 & 244{,}0~{\footnotesize kN} & 0{,}36 & \okbox\\
+Filetes Pratt--G8 & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 284{,}6 & 726{,}4~{\footnotesize N/mm} & 0{,}39 & \okbox\\
+G8: fluencia en Whitmore & \textit{\footnotesize Derecha · LC 8 · caso I} & 89{,}0 & 210{,}7~{\footnotesize kN} & 0{,}42 & \okbox\\
+G8: pandeo & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 90{,}7 & 185{,}3~{\footnotesize kN} & 0{,}49 & \okbox\\
+G8: bloque de corte & \textit{\footnotesize Derecha · LC 8 · caso I} & 89{,}0 & 234{,}1~{\footnotesize kN} & 0{,}38 & \okbox\\
+Filetes G8--cordón y metal base & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 191{,}9 & 514{,}3~{\footnotesize N/mm} & 0{,}37 & \okbox\\
+Filetes G8--columna y metal base & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 137{,}6 & 514{,}3~{\footnotesize N/mm} & 0{,}27 & \okbox\\
+G8: borde contra el cordón & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 0{,}08 & 1{,}00~{\footnotesize } & 0{,}08 & \okbox\\
+G8: borde contra la columna & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & 0{,}01 & 1{,}00~{\footnotesize } & 0{,}01 & \okbox\\
+\textbf{Pared del cordón bajo G8} & \textit{\footnotesize Izquierda-centro · LC 11 · caso I} & \textbf{27{,}4} & \textbf{51{,}6}~{\footnotesize kN} & \textbf{0{,}53} & \okbox\\
+Pared de la columna bajo G8 & \textit{\footnotesize Derecha · LC 8 · caso I} & 11{,}2 & 40{,}7~{\footnotesize kN} & 0{,}28 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad (\emph{demand-to-capacity ratio}). En negrita, la que gobierna. Demanda de RISA, ya $\times\nu$; capacidad $\phi R_n$ de AISC 360-22 (LRFD). Control ISO 5049-1 del filete G8--cordón: 30\,\%.}
+
+\subsection*{Desglose de factores}
+\begin{center}\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
+Verificación & RISA $\times\nu$ & sin $\nu$ & $R_n$ & $\phi$ & DCR & FS global\\\midrule
+Pratt: fluencia en el área bruta & 89{,}0 & 59{,}4 & 338{,}5 & 0{,}90 & 0{,}29 & 5{,}70\\
+Pratt: rotura en la ranura & 89{,}0 & 59{,}4 & 325{,}3 & 0{,}75 & 0{,}36 & 5{,}48\\
+G8: fluencia en Whitmore & 89{,}0 & 59{,}4 & 234{,}1 & 0{,}90 & 0{,}42 & 3{,}94\\
+G8: pandeo & 90{,}7 & 60{,}5 & 205{,}9 & 0{,}90 & 0{,}49 & 3{,}40\\
+G8: bloque de corte & 89{,}0 & 59{,}4 & 312{,}1 & 0{,}75 & 0{,}38 & 5{,}26\\
+Pared del cordón bajo G8 & 27{,}4 & 18{,}2 & 51{,}6 & 1{,}00 & 0{,}53 & 2{,}83\\
+Pared de la columna bajo G8 & 11{,}2 & 7{,}5 & 40{,}7 & 1{,}00 & 0{,}28 & 5{,}45\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize kN. FS global $=R_n/(\text{RISA}/\nu)$, con $\nu=1{,}5$ (caso I). Cargas de ISO~5049-1 con $\nu$; resistencias de AISC~360-22 con $\phi$ (Decisión interna D-97).}
+
+\section{Cálculo de la demanda}
+\subsection{Identificación de la unión}
+Antes de calcular se identifica qué piezas hay, por dónde se tocan y a qué unión tipo del Manual AISC corresponde. De ahí sale cómo se reparte la fuerza.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Paso & Resultado & Origen\\\midrule
+Barra que pasa & Cordón inferior $120\times120\times6{,}35$: continuo a través del nudo & CAD\\
+Barras que terminan & Diagonal Pratt $80\times80\times6{,}35$, ranurada sobre G8; columna $50\times50\times4{,}75$, soldada sobre el cordón & CAD\\
+Pieza de unión & Cartela G8 de ¼″, en el plano del reticulado & CAD\\
+Interfaz 1 & Diagonal--G8: cuatro filetes longitudinales de largo $L_{ov}$ & CAD\\
+Interfaz 2 & G8--cordón: dos filetes de largo $l_b$, sobre la cara superior del cordón & CAD\\
+Interfaz 3 & G8--columna: dos filetes de largo $l_c$, sobre la cara de la columna & CAD\\
+Unión tipo & Riostra con cartela en el rincón viga--columna (el cordón hace de viga) & Manual AISC 15.ª, parte 13\\
+Reparto de la fuerza & Método de fuerza uniforme: la fuerza axial de la diagonal se divide entre las interfaces 2 y 3 & Manual AISC 15.ª, ec.~13-2 a 13-5\\
+Dónde termina la fuerza & En la pared del cordón (fuerza normal $V_b$) y en la pared de la columna (fuerza normal $H_c$) & DG~24, tabla 7-2\\\bottomrule
+\end{tabularx}\end{center}
+El punto de trabajo es el nudo del modelo estructural: los ejes de la diagonal, del cordón y de la columna se cortan ahí, por lo que la diagonal no aporta momento al nudo.
+
+\subsection{Estados de carga}
+Esfuerzos de RISA tal como salen del reporte, ya multiplicados por $\nu$. Cada verificación usa un solo estado, sin mezclar combinaciones.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l l l l l r X@{}}\toprule
+Estado & Posición & Combinación & Nudo & Barra & $N^{PR}$ [kN] & Gobierna\\\midrule
+Tracción & Derecha & LC 8 (caso I) & N15 & M266 & 89{,}04 & fluencia, rotura, Whitmore, bloque, pared de la columna\\
+Compresión & Izquierda-centro & LC 11 (caso I) & N18 & M455 & 90{,}75 & pandeo, filetes, bordes, pared del cordón\\
+\bottomrule\end{tabularx}\end{center}
+Los filetes y los bordes se verifican con la mayor fuerza en valor absoluto ($P=N_c^{PR}$). Con la Pratt traccionada, las fuerzas son las mismas con el signo cambiado.
+
+\subsection{Geometría del método de fuerza uniforme}
+El método reparte la fuerza de la Pratt entre las dos uniones de la cartela de modo que cada una reciba fuerzas sin momento. Para eso los centroides de las uniones tienen que cumplir la ec.~13-1. Si la geometría real no la cumple, aparece un momento en la interfaz más rígida.
+\pasofig{Excentricidades de las piezas de apoyo}{Mitad de la altura del cordón y mitad del ancho de la columna, desde el punto de trabajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_b &= \tfrac12\,B^{ch} = \tfrac12\,(120\mm) = 60{,}0\mm\\[2pt]
+e_c &= \tfrac12\,b^{col} = \tfrac12\,(50\mm) = 25{,}0\mm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 13, definiciones de la ec.~13-1}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[dim,bad] (-35.0,0.0) -- (-35.0,60.0) node[midway,left,sloped,inner sep=1.5pt,fill=white] {$e_b$};\draw[bad,very thin] (-38,0) -- (-30,0) (-38,60) -- (-30,60);\draw[dim,bad] (0.0,225.0) -- (25.0,225.0) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$e_c$};
+\end{tikzpicture}}
+\paso{Ángulo de la Pratt con la vertical}{El método mide el ángulo desde el eje de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\theta &= 90^\circ-\theta^{PR} = 90^\circ-43{,}6^\circ = 46{,}4^\circ\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, fig.~13-2}
+\pasofig{Centroides reales de las uniones}{$d$: despunte de G8 en el rincón columna--cordón. $\bar\alpha$ se mide desde la cara de la columna y $\bar\beta$ desde la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_b &= L^{G8}-d = 186{,}33-10 = 176{,}33\mm\\[2pt]
+l_c &= H^{G8}-d = 144{,}47-10 = 134{,}47\mm\\[2pt]
+\bar\alpha &= d+\tfrac12\,l_b = 10+\tfrac12\,(176{,}33) = 98{,}17\mm\\[2pt]
+\bar\beta &= d+\tfrac12\,l_c = 10+\tfrac12\,(134{,}47) = 77{,}23\mm\end{aligned}$\par\vspace{2pt}}{Geometría (STEP)}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[dim,bad] (25.0,74.0) -- (123.2,74.0) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$\bar\alpha$};\draw[bad,very thin] (123.165,65.0) -- (123.165,80.0);\draw[dim,bad] (41.0,60.0) -- (41.0,137.2) node[midway,right,sloped,inner sep=1.5pt,fill=white] {$\bar\beta$};\draw[bad,very thin] (33.0,137.235) -- (49.0,137.235);\fill[bad] (123.165,60.0) circle (3.5) (25.0,137.235) circle (3.5);
+\end{tikzpicture}}
+\pasofig{Centroide ideal de la unión con el cordón}{Con $\beta=\bar\beta$ (I-C1). Como $\alpha\ne\bar\alpha$, la unión con el cordón recibe un momento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}K &= e_b\tan\theta-e_c\\[2pt]
+&= (60{,}0\mm)\tan46{,}4^\circ-25{,}0\mm = 38{,}01\mm\\[2pt]
+\alpha &= K+\bar\beta\tan\theta\\[2pt]
+&= 38{,}01\mm+(77{,}23\mm)\tan46{,}4^\circ = 119{,}11\mm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~13-16 y 13-15}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[dim,bad] (25.0,74.0) -- (144.1,74.0) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$\alpha$};\draw[bad,very thin] (144.11094683601908,65.0) -- (144.11094683601908,80.0);\draw[bad,densely dashed,thin] (144.11094683601908,60.0) -- (0,0) -- (25.0,137.235);
+\end{tikzpicture}}
+\paso{Distancia del centroide de la unión al punto de trabajo}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r &= \sqrt{(\alpha+e_c)^2+(\beta+e_b)^2}\\[2pt]
+&= \sqrt{(119{,}11+25{,}0)^2+(77{,}23+60{,}0)^2}\mm = 199{,}00\mm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~13-6}
+\subsection{Fuerzas en las interfaces}
+\paso{Unión con la columna}{$V_c$: corte a lo largo de la columna; $H_c$: fuerza normal a la cara.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_c &= \frac{\beta}{r}\,P = \frac{77{,}23}{199{,}00}\,(90{,}75\kN) = 35{,}22\kN\\[2pt]
+H_c &= \frac{e_c}{r}\,P = \frac{25{,}0}{199{,}00}\,(90{,}75\kN) = 11{,}40\kN\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~13-2 y 13-3}
+\paso{Unión con el cordón}{$H_b$: corte a lo largo del cordón; $V_b$: fuerza normal a la cara.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b &= \frac{e_b}{r}\,P = \frac{60{,}0}{199{,}00}\,(90{,}75\kN) = 27{,}36\kN\\[2pt]
+H_b &= \frac{\alpha}{r}\,P = \frac{119{,}11}{199{,}00}\,(90{,}75\kN) = 54{,}31\kN\\[2pt]
+M_b &= V_b\,(\alpha-\bar\alpha) = (27{,}36\kN)(119{,}11-98{,}17)\mm = 0{,}573\kNm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~13-4, 13-5 y 13-17}
+\begin{center}\begin{tikzpicture}[x=0.026cm,y=0.026cm,font=\scriptsize,]\clip (-130,-25) rectangle (330,262);
+\draw[thick,fill=nueva!10] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[dash dot,very thin,black!55] (0,0) -- (239.0,227.6) (0,0) -- (0,224.47) (-12,0) -- (40,0);
+\fill (0,0) circle (3); \node[anchor=north east,inner sep=2pt] at (0,0) {P.T.};
+\draw[very thin] (0,48) arc (90:43.6:48); \node[inner sep=0pt] at (22.7,53.4) {$\theta$};
+\draw[-{Stealth[length=2.6mm]},very thick,ok] (123.165,8.0) -- (123.165,58.0);\node[anchor=west,inner sep=2pt,ok!60!black] at (126.2,14.0) {$V_b=27{,}4\kN$};
+\draw[-{Stealth[length=2.6mm]},very thick,ok] (163.16500000000002,50.0) -- (215.16500000000002,50.0);\node[anchor=north,inner sep=2pt,ok!60!black] at (189.2,46.0) {$H_b=54{,}3\kN$};
+\draw[momento] (137.16500000000002,92.0) arc (0:270:13);
+\node[union,anchor=west] at (141.16500000000002,96.0) {$M_b=0{,}57\kNm$};
+\draw[-{Stealth[length=2.6mm]},very thick,ok] (-27.0,157.235) -- (23.0,157.235);\node[anchor=south,inner sep=2pt,ok!60!black] at (-1.0,161.2) {$H_c=11{,}4\kN$};
+\draw[-{Stealth[length=2.6mm]},very thick,ok] (13.0,73.23500000000001) -- (13.0,125.23500000000001);\node[anchor=east,inner sep=2pt,ok!60!black] at (9.0,81.2) {$V_c=35{,}2\kN$};
+\fill[ok] (123.165,60.0) circle (2.6) (25.0,137.235) circle (2.6);
+\draw[carga] (239.0,227.6) -- (162.4,154.6); \node[bad,anchor=south west,inner sep=2pt] at (239.0,227.6) {$P=90{,}7\kN$};
+\end{tikzpicture}\end{center}
+\vspace{-6pt}{\footnotesize Diagrama de cuerpo libre de G8, estado Izquierda-centro · LC 11 · caso I. Fuerzas que las uniones ejercen sobre la cartela (verde) y fuerza de la Pratt (rojo).}
+
+\paso{Control de equilibrio}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_b+H_c &= 54{,}31+11{,}40 = 65{,}71\kN = P\sin\theta = 65{,}71\kN\\[2pt]
+V_b+V_c &= 27{,}36+35{,}22 = 62{,}58\kN = P\cos\theta = 62{,}58\kN\\[2pt]
+\textstyle\sum M_{P.T.} &= 0 \quad\text{(verificado por código)}\end{aligned}$\par\vspace{2pt}}{Estática}
+\section{Verificaciones}
+\chequeo{Pratt: fluencia en el área bruta}{Derecha · LC 8 · caso I}{$N_t^{PR}=89{,}0\kN$}{$\phi_t P_n=304{,}7\kN$}{0{,}29}{\okbox}
+\tema{Área bruta del tubo}
+\paso{Espesor de diseño de la pared}{Tubo sin costura IRAM-IAS U 500-218: no es ASTM A1065 ni A1085, por lo que se toma 0,93 veces el espesor nominal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t^{PR} &= 0{,}93\,t_{nom} = 0{,}93\,(6{,}35\mm) = 5{,}91\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.2}
+\paso{Área bruta}{Sección real del STEP: radio exterior de esquina $r_o=2\,t_{nom}=12{,}7\mm$; interior $r_i=r_o-t^{PR}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_g^{PR} &= B^2-(B-2t)^2-(4-\pi)\,(r_o^2-r_i^2)\\[2pt]
+&= 80^2-(80-2\cdot5{,}91)^2-(4-\pi)\,(12{,}7^2-6{,}79^2) = 1\,651\mmc\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.3a}
+\paso{Resistencia de diseño a fluencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi_t P_n &= \phi_t\,F_y\,A_g^{PR}\\[2pt]
+&= 0{,}90\,(205\MPa)\,(1\,651\mmc) = \boxed{304{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2(a), ec.~(D2-1)}
+\chequeo{Pratt: rotura en la ranura}{Derecha · LC 8 · caso I}{$N_t^{PR}=89{,}0\kN$}{$\phi_t P_n=244{,}0\kN$}{0{,}36}{\okbox}
+\tema{Área neta efectiva en la ranura}
+\paso{Área neta}{Se descuenta el material que se saca para la ranura en las dos paredes; $s_r$ = ancho de la ranura (S-C3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n^{PR} &= A_g^{PR}-2\,s_r\,t^{PR}\\[2pt]
+&= 1\,651-2\,(8{,}35)(5{,}91) = 1\,553\mmc\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.3b (tubo ranurado soldado a una cartela)}
+\pasofig{Excentricidad de la unión}{Distancia de la cara de la cartela al centroide de medio tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b &= \tfrac12\,B^{PR}-\tfrac12\,t^{G8} = 40{,}0-3{,}175 = 36{,}83\mm\\[2pt]
+\bar x &= b-\frac{2b^2+t\,H-2t^2}{2H+4b-4t}\\[2pt]
+&= 36{,}83-\frac{2\,712+472-70}{160+147{,}3-23{,}6} = 25{,}84\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 tabla D3.1, caso 5}{\begin{tikzpicture}[x=0.03cm,y=0.03cm,font=\scriptsize,]\clip (-80,-50) rectangle (80,58);
+\draw[thick] (-40.0,-40.0) rectangle (40.0,40.0); \draw[thin] (-34.0945,-34.0945) rectangle (34.0945,34.0945);
+\fill[white] (-41.0,-4.175) rectangle (41.0,4.175);
+\draw[thick,fill=black!8] (-66,-3.175) rectangle (66,3.175);
+\draw[dash dot,very thin,black!55] (-75,0) -- (75,0) (0,-48) -- (0,48);
+\fill[bad] (0,29.01976399474052) circle (2.4);
+\draw[dim,black] (-40.0,50.0) -- (40.0,50.0) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$H$};
+\draw[dim,black] (52.0,3.2) -- (52.0,40.0) node[midway,right,sloped,inner sep=1.5pt,fill=white] {$b$};
+\draw[very thin] (42.0,3.175) -- (56.0,3.175) (42.0,40.0) -- (56.0,40.0);
+\draw[dim,bad] (-52.0,3.2) -- (-52.0,29.0) node[midway,left,sloped,inner sep=1.5pt,fill=white] {$\bar x$};
+\draw[bad,very thin] (-56.0,29.01976399474052) -- (-2,29.01976399474052) (-56.0,3.175) -- (-42.0,3.175);
+\node[anchor=north west,inner sep=1pt] at (44,-8) {$t_p$};
+\node[anchor=north,inner sep=1pt] at (-26.094499999999996,-32.0945) {$t$};
+\end{tikzpicture}}
+\paso{Factor de retraso de cortante y área efectiva}{$l$ = largo de la unión = $L_{ov}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= 1-\frac{\bar x}{l} = 1-\frac{25{,}84}{79{,}7} = 0{,}676\\[2pt]
+A_e &= A_n^{PR}\,U = (1\,553)(0{,}676) = 1\,049\mmc\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec.~(D3-1) y tabla D3.1, caso 5}
+\paso{Resistencia de diseño a rotura}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi_t P_n &= \phi_t\,F_u\,A_e\\[2pt]
+&= 0{,}75\,(310\MPa)\,(1\,049\mmc) = \boxed{244{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2(b), ec.~(D2-2)}
+\chequeo{Filetes Pratt--G8}{Izquierda-centro · LC 11 · caso I}{$q^{PR}=284{,}6\,\mathrm{N/mm}$}{$\phi R_n=726{,}4\,\mathrm{N/mm}$}{0{,}39}{\okbox}
+\tema{Demanda por cordón}
+\pasofig{Fuerza por unidad de largo}{Cuatro cordones longitudinales, dos por cada pared ranurada, todos paralelos a la carga.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q^{PR} &= \frac{P}{n\,L_{ov}} = \frac{90{,}75\cdot10^3\N}{4\,(79{,}7\mm)} = 284{,}6\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Estática}{\begin{tikzpicture}[x=0.0215cm,y=0.0215cm,font=\scriptsize,]\clip (55,30) rectangle (262,232);
+\draw[thick] (-45,60) -- (260,60) (-45,-60) -- (260,-60);
+\draw[thin] (-45,53.65) -- (260,53.65) (-45,-53.65) -- (260,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (260.0,-60.0) -- (260.0,-9.6) -- (254.0,-3.6) -- (266.0,3.6) -- (260.0,9.6) -- (260.0,60.0);
+\draw[thick] (-25,60) -- (-25,260) (25,60) -- (25,260);
+\draw[thin] (-20.25,60) -- (-20.25,260) (20.25,60) -- (20.25,260);
+\draw[thin] (-25.0,260.0) -- (-4.0,260.0) -- (-1.5,266.0) -- (1.5,254.0) -- (4.0,260.0) -- (25.0,260.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (270,0) (0,-70) -- (0,270) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\begin{scope}[rotate=43.6]\draw[bad,line width=2.2pt,densely dotted] (164.5,-40.0) -- (244.2,-40.0) (164.5,40.0) -- (244.2,40.0);\draw[dim,bad] (164.5,18.0) -- (244.2,18.0) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$L_{ov}$};\end{scope}
+\end{tikzpicture}}
+\tema{Requisitos de AWS D1.1}
+\paso{Cateto mínimo y largo}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}h^w &= 6{,}0\mm \ \ge\ 5\mm \quad (T=6{,}35\mm,\ \text{carga cíclica})\\[2pt]
+L_{ov} &= 79{,}7\mm \ \ge\ 4\,h^w = 24\mm; \qquad L_{ov}/h^w = 13{,}3 \le 100 \Rightarrow \beta = 1\end{aligned}$\par\vspace{2pt}}{AWS D1.1:2020 tabla 7.7, 4.4.2.3 y 4.4.2.5}
+\tema{Capacidad por cordón}
+\paso{Metal de soldadura}{$k_{ds}=1$: carga paralela al eje del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nw} &= \phi\,0{,}60\,F_{EXX}\,k_{ds}\,a^w\\[2pt]
+&= 0{,}75\,(0{,}60)(480\MPa)(1{,}0)(4{,}24\mm) = 916{,}3\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~(J2-4), tabla J2.5}
+\paso{Metal base: pared del tubo junto al cordón}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nb} &= \min\left(1{,}00\cdot0{,}60\,F_y^{PR}\,t^{PR};\ 0{,}75\cdot0{,}60\,F_u^{PR}\,t^{PR}\right)\\[2pt]
+&= \min\left(726{,}4;\ 823{,}8\right) = 726{,}4\,\mathrm{N/mm}\\[2pt]
+\phi R_n &= \min(\phi R_{nw};\ \phi R_{nb}) = \boxed{726{,}4\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 y J4.2, ec.~(J4-3) y (J4-4)}
+\chequeo{G8: fluencia en Whitmore}{Derecha · LC 8 · caso I}{$N_t^{PR}=89{,}0\kN$}{$\phi R_n=210{,}7\kN$}{0{,}42}{\okbox}
+\tema{Sección de Whitmore}
+\pasofig{Ancho por difusión a 30°}{La fuerza se abre 30° a cada lado desde el comienzo de la unión hasta su final.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_{W,0} &= (B^{PR}-t^{PR})+2\,L_{ov}\tan30^\circ\\[2pt]
+&= (80-5{,}91)+2\,(79{,}7)\tan30^\circ = 166{,}1\mm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, fig.~9-1}{\begin{tikzpicture}[x=0.0215cm,y=0.0215cm,font=\scriptsize,]\clip (55,30) rectangle (262,232);
+\draw[thick] (-45,60) -- (260,60) (-45,-60) -- (260,-60);
+\draw[thin] (-45,53.65) -- (260,53.65) (-45,-53.65) -- (260,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (260.0,-60.0) -- (260.0,-9.6) -- (254.0,-3.6) -- (266.0,3.6) -- (260.0,9.6) -- (260.0,60.0);
+\draw[thick] (-25,60) -- (-25,260) (25,60) -- (25,260);
+\draw[thin] (-20.25,60) -- (-20.25,260) (20.25,60) -- (20.25,260);
+\draw[thin] (-25.0,260.0) -- (-4.0,260.0) -- (-1.5,266.0) -- (1.5,254.0) -- (4.0,260.0) -- (25.0,260.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (270,0) (0,-70) -- (0,270) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\begin{scope}[rotate=43.6]\draw[bad,line width=1.6pt] (164.5,-73.79797226370476) -- (164.5,83.06206645441317);\draw[bad,thin,densely dashed] (244.2,-37.04725) -- (164.5,-83.06206645441317) (244.2,37.04725) -- (164.5,83.06206645441317);\draw[bad,thin] (218.2,52.1) arc (150:180:26);\node[bad,anchor=south] at (214.2,53.04725) {$30^\circ$};\node[bad,anchor=east,inner sep=2pt] at (164.5,73.06206645441317) {$b_W$};\end{scope}
+\end{tikzpicture}}
+\pasofig{Recorte en el borde de la cartela}{$b_{W,sup}$ y $b_{W,inf}$: mitades a cada lado del eje, hasta el borde de G8 o hasta $\tfrac12 b_{W,0}$. Del lado del cordón la sección de Whitmore saldría de la chapa (punto rojo): se corta en el borde. El cordón es perpendicular a G8, así que no se toma como continuación de la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_W &= b_{W,sup}+b_{W,inf} = 83{,}1+73{,}8 = 156{,}9\mm\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9: la sección no puede pasar un borde libre}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[bad,line width=1.6pt] (170.0,60.0) -- (61.8,173.6);\draw[bad,thin,densely dashed] (202.4,141.6) -- (176.4,53.3) (151.3,195.2) -- (61.8,173.6);\fill[bad] (170.0,60.0) circle (3);\node[bad,anchor=south east,inner sep=1pt] at (61.8,173.6) {$b_W$};
+\end{tikzpicture}}
+\paso{Resistencia de diseño a fluencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \phi\,F_y\,b_W\,t^{G8}\\[2pt]
+&= 0{,}90\,(235\MPa)(156{,}9\mm)(6{,}35\mm) = \boxed{210{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1(a), ec.~(J4-1)}
+\chequeo{G8: pandeo}{Izquierda-centro · LC 11 · caso I}{$N_c^{PR}=90{,}7\kN$}{$\phi_c P_n=185{,}3\kN$}{0{,}49}{\okbox}
+\tema{Esbeltez de la cartela}
+\pasofig{Largo sin arriostrar y radio de giro}{Desde el centro de la sección de Whitmore, por el eje de la Pratt, hasta el borde soldado al cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L &= s_W-\frac{y_0}{\sin\theta^{PR}} = 164{,}5-\frac{60}{\sin43{,}6^\circ} = 77{,}5\mm\\[2pt]
+r &= \frac{t^{G8}}{\sqrt{12}} = \frac{6{,}35\mm}{\sqrt{12}} = 1{,}833\mm\end{aligned}$\par\vspace{2pt}}{Geometría; I-B2}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[bad,line width=1.6pt] (119.1,113.4) -- (63.0,60.0);\draw[very thin,bad!70] (120.5,112.0) -- (131.5,100.4) (64.4,58.6) -- (75.4,47.0);\draw[dim,bad] (130.2,101.9) -- (74.0,48.4) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$L$};\draw[bad,very thin] (170.0,60.0) -- (61.8,173.6);
+\end{tikzpicture}}
+\paso{Esbeltez efectiva}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{K\,L}{r} = \frac{1{,}2\,(77{,}5\mm)}{1{,}833\mm} = 50{,}7 > 25\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4(b): rige el capítulo E}
+\tema{Resistencia a pandeo por flexión}
+\paso{Tensión de pandeo elástico}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_e &= \frac{\pi^2E}{(L_c/r)^2}\\[2pt]
+&= \frac{\pi^2\,(200\,000\MPa)}{(50{,}7)^2} = 767\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3, ec.~(E3-4)}
+\paso{Tensión crítica}{Pandeo inelástico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{F_y}{F_e} &= \frac{235}{767} = 0{,}306 \le 2{,}25\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}\,F_y\\[2pt]
+&= 0{,}658^{0{,}306}\,(235\MPa) = 206{,}7\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3, ec.~(E3-2)}
+\paso{Resistencia de diseño a compresión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi_c P_n &= \phi_c\,F_n\,b_W\,t^{G8}\\[2pt]
+&= 0{,}90\,(206{,}7\MPa)(156{,}9\mm)(6{,}35\mm) = \boxed{185{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E1 y E3, ec.~(E3-1)}
+\chequeo{G8: bloque de corte}{Derecha · LC 8 · caso I}{$N_t^{PR}=89{,}0\kN$}{$\phi R_n=234{,}1\kN$}{0{,}38}{\okbox}
+\tema{Áreas del bloque}
+\pasofig{Corte y tracción}{El bloque se arranca por las dos líneas de soldadura y se corta en el extremo del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= A_{nv} = 2\,L_{ov}\,t^{G8} = 2\,(79{,}7)(6{,}35) = 1\,012\mmc\\[2pt]
+A_{nt} &= (B^{PR}-t^{PR})\,t^{G8} = (80-5{,}91)(6{,}35) = 471\mmc\end{aligned}$\par\vspace{2pt}}{Geometría; unión soldada: área neta = área bruta}{\begin{tikzpicture}[x=0.0215cm,y=0.0215cm,font=\scriptsize,]\clip (55,30) rectangle (262,232);
+\draw[thick] (-45,60) -- (260,60) (-45,-60) -- (260,-60);
+\draw[thin] (-45,53.65) -- (260,53.65) (-45,-53.65) -- (260,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (260.0,-60.0) -- (260.0,-9.6) -- (254.0,-3.6) -- (266.0,3.6) -- (260.0,9.6) -- (260.0,60.0);
+\draw[thick] (-25,60) -- (-25,260) (25,60) -- (25,260);
+\draw[thin] (-20.25,60) -- (-20.25,260) (20.25,60) -- (20.25,260);
+\draw[thin] (-25.0,260.0) -- (-4.0,260.0) -- (-1.5,266.0) -- (1.5,254.0) -- (4.0,260.0) -- (25.0,260.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (270,0) (0,-70) -- (0,270) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\begin{scope}[rotate=43.6]\draw[bad,line width=1.6pt] (244.2,-37.04725) -- (164.5,-37.04725) -- (164.5,37.04725) -- (244.2,37.04725);\node[bad,anchor=east,inner sep=2pt] at (164.5,0) {$A_{nt}$};\node[bad,anchor=south,inner sep=6pt] at (204.35,40.0) {$A_{gv}$};\end{scope}
+\end{tikzpicture}}
+\paso{Resistencia de diseño}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min\left(0{,}60F_uA_{nv}+U_{bs}F_uA_{nt};\ 0{,}60F_yA_{gv}+U_{bs}F_uA_{nt}\right)\\[2pt]
+&= \min\left(388{,}0;\ 312{,}1\right)\kN = 312{,}1\kN \qquad (U_{bs}=1)\\[2pt]
+\phi R_n &= 0{,}75\,(312{,}1\kN) = \boxed{234{,}1\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.3, ec.~(J4-5)}
+\chequeo{Filetes G8--cordón y metal base}{Izquierda-centro · LC 11 · caso I}{$f^{w}_{b}=191{,}9\,\mathrm{N/mm}$}{$\phi R_n=514{,}3\,\mathrm{N/mm}$}{0{,}37}{\okbox}
+\tema{Tensiones en el cordón de filete, por unidad de largo}
+\pasofig{Componentes}{Dos cordones, uno a cada lado de la cartela. $f_a$: normal; $f_v$: corte; $f_b$: flexión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_a &= \frac{V_b}{2\,l_b} = \frac{27\,360\N}{2\,(176{,}33\mm)} = 77{,}6\,\mathrm{N/mm}\\[2pt]
+f_v &= \frac{H_b}{2\,l_b} = \frac{54\,315\N}{2\,(176{,}33\mm)} = 154{,}0\,\mathrm{N/mm}\\[2pt]
+f_b &= \frac{2\,M_b}{l_b^2} = \frac{2\,(573\,084\Nmm)}{(176{,}33\mm)^2} = 36{,}9\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC DG 29, ejemplo 5.4 (Hewitt y Thornton, 2004)}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[bad,line width=2.2pt,densely dotted] (35.0,60.0) -- (211.33,60.0);\draw[bad,line width=2.2pt,densely dotted] (25.0,70.0) -- (25.0,204.47);\node[bad,anchor=north] at (118.165,51.0) {$l_b$};\node[bad,anchor=east] at (-6.0,132.235) {$l_c$};
+\end{tikzpicture}}
+\paso{Tensión de diseño}{El 1,25 permite que la tensión se redistribuya en el cordón antes de que falle.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{peak} &= \sqrt{(f_a+f_b)^2+f_v^2} = 191{,}9\,\mathrm{N/mm}\\[2pt]
+f_{avg} &= \tfrac12\left[\sqrt{(f_a-f_b)^2+f_v^2}+f_{peak}\right] = 175{,}6\,\mathrm{N/mm}\\[2pt]
+f^w &= \max(f_{peak};\ 1{,}25\,f_{avg}) = \max(191{,}9;\ 219{,}5) = 219{,}5\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC DG 29, §4.2 y ejemplo 5.4; factor de ductilidad 1,25 del Manual, parte 13}
+\tema{Capacidad por unidad de largo}
+\paso{Ángulo de la resultante y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\theta_w &= \tan^{-1}\frac{f_a+f_b}{f_v} = 36{,}6^\circ\\[2pt]
+k_{ds} &= 1+0{,}5\sin^{1,5}\theta_w = 1{,}230\\[2pt]
+\phi R_n &= \phi\,0{,}60\,F_{EXX}\,k_{ds}\,a^w\\[2pt]
+&= 0{,}75\,(0{,}60)(480\MPa)(1{,}230)(4{,}24\mm) = \boxed{1\,127{,}3\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~(J2-4) y (J2-5), tabla J2.5}
+\tema{Metal base junto a los filetes}
+\paso{Cartela: rotura por corte entre los dos filetes}{La cartela tiene un filete en cada cara: su espesor se reparte entre los dos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nb}^{G8} &= \tfrac12\,\phi\,0{,}60\,F_u^{G8}\,t^{G8}\\[2pt]
+&= \tfrac12\,(0{,}75)(0{,}60)(360\MPa)(6{,}35\mm) = 514{,}3\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~(J4-4); Manual AISC 15.ª, parte 9, ec.~9-3}
+\paso{Pared del cordón: rotura por corte junto a cada filete}{Cada filete carga su propia franja de pared.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nb}^{p} &= \phi\,0{,}60\,F_u\,(0{,}93\,t^{ch}_{nom})\\[2pt]
+&= 0{,}75\,(0{,}60)(310\MPa)(0{,}93\cdot6{,}35\mm) = 823{,}8\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~(J4-4), y B4.2; Manual AISC 15.ª, parte 9, ec.~9-2}
+\paso{Relación demanda/capacidad}{El factor 1,25 es de ductilidad de la soldadura: el metal base se compara con $f_{peak}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{f^w}{\phi R_n} &= \frac{219{,}5}{1\,127{,}3} = 0{,}19 \qquad \text{(soldadura)}\\[2pt]
+\frac{f_{peak}}{\phi R_{nb}^{G8}} &= \frac{191{,}9}{514{,}3} = 0{,}37 \qquad \text{(cartela)}\\[2pt]
+\frac{f_{peak}}{\phi R_{nb}^{p}} &= \frac{191{,}9}{823{,}8} = 0{,}23 \qquad \text{(pared del cordón)}\\[2pt]
+\mathrm{DCR} &= \boxed{0{,}37}\end{aligned}$\par\vspace{2pt}}{Gobierna la mayor}
+\chequeo{Filetes G8--columna y metal base}{Izquierda-centro · LC 11 · caso I}{$f^{w}_{c}=137{,}6\,\mathrm{N/mm}$}{$\phi R_n=514{,}3\,\mathrm{N/mm}$}{0{,}27}{\okbox}
+\tema{Tensiones en el cordón de filete, por unidad de largo}
+\paso{Componentes}{Dos cordones, uno a cada lado de la cartela. $f_a$: normal; $f_v$: corte; $f_b$: flexión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_a &= \frac{H_c}{2\,l_c} = \frac{11\,400\N}{2\,(134{,}47\mm)} = 42{,}4\,\mathrm{N/mm}\\[2pt]
+f_v &= \frac{V_c}{2\,l_c} = \frac{35\,219\N}{2\,(134{,}47\mm)} = 131{,}0\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC DG 29, ejemplo 5.4 (Hewitt y Thornton, 2004)}
+\paso{Tensión de diseño}{El 1,25 permite que la tensión se redistribuya en el cordón antes de que falle.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{peak} &= \sqrt{(f_a+f_b)^2+f_v^2} = 137{,}6\,\mathrm{N/mm}\\[2pt]
+f_{avg} &= \tfrac12\left[\sqrt{(f_a-f_b)^2+f_v^2}+f_{peak}\right] = 137{,}6\,\mathrm{N/mm}\\[2pt]
+f^w &= \max(f_{peak};\ 1{,}25\,f_{avg}) = \max(137{,}6;\ 172{,}1) = 172{,}1\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC DG 29, §4.2 y ejemplo 5.4; factor de ductilidad 1,25 del Manual, parte 13}
+\tema{Capacidad por unidad de largo}
+\paso{Ángulo de la resultante y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\theta_w &= \tan^{-1}\frac{f_a+f_b}{f_v} = 17{,}9^\circ\\[2pt]
+k_{ds} &= 1+0{,}5\sin^{1,5}\theta_w = 1{,}085\\[2pt]
+\phi R_n &= \phi\,0{,}60\,F_{EXX}\,k_{ds}\,a^w\\[2pt]
+&= 0{,}75\,(0{,}60)(480\MPa)(1{,}085)(4{,}24\mm) = \boxed{994{,}6\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~(J2-4) y (J2-5), tabla J2.5}
+\tema{Metal base junto a los filetes}
+\paso{Cartela: rotura por corte entre los dos filetes}{La cartela tiene un filete en cada cara: su espesor se reparte entre los dos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nb}^{G8} &= \tfrac12\,\phi\,0{,}60\,F_u^{G8}\,t^{G8}\\[2pt]
+&= \tfrac12\,(0{,}75)(0{,}60)(360\MPa)(6{,}35\mm) = 514{,}3\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~(J4-4); Manual AISC 15.ª, parte 9, ec.~9-3}
+\paso{Pared de la columna: rotura por corte junto a cada filete}{Cada filete carga su propia franja de pared.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_{nb}^{p} &= \phi\,0{,}60\,F_u\,(0{,}93\,t^{col}_{nom})\\[2pt]
+&= 0{,}75\,(0{,}60)(310\MPa)(0{,}93\cdot4{,}75\mm) = 616{,}2\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~(J4-4), y B4.2; Manual AISC 15.ª, parte 9, ec.~9-2}
+\paso{Relación demanda/capacidad}{El factor 1,25 es de ductilidad de la soldadura: el metal base se compara con $f_{peak}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{f^w}{\phi R_n} &= \frac{172{,}1}{994{,}6} = 0{,}17 \qquad \text{(soldadura)}\\[2pt]
+\frac{f_{peak}}{\phi R_{nb}^{G8}} &= \frac{137{,}6}{514{,}3} = 0{,}27 \qquad \text{(cartela)}\\[2pt]
+\frac{f_{peak}}{\phi R_{nb}^{p}} &= \frac{137{,}6}{616{,}2} = 0{,}22 \qquad \text{(pared de la columna)}\\[2pt]
+\mathrm{DCR} &= \boxed{0{,}27}\end{aligned}$\par\vspace{2pt}}{Gobierna la mayor}
+\chequeo{G8: borde contra el cordón}{Izquierda-centro · LC 11 · caso I}{$\textstyle\sum=0{,}08$}{$1=1{,}00$}{0{,}08}{\okbox}
+\tema{Resistencias de la sección del borde}
+\paso{Tracción, corte y flexión en el plano}{$M_c$ con el módulo plástico $Z=t\,l^2/4=1{,}5\,S$, en el límite de F11-1. Sin pandeo lateral (I-C2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90\,F_y\,l\,t^{G8} = 0{,}90\,(235)(176{,}33)(6{,}35) = 236{,}8\kN\\[2pt]
+V_c &= 1{,}00\cdot0{,}60\,F_y\,l\,t^{G8} = 157{,}9\kN\\[2pt]
+M_c &= 0{,}90\,F_y\,\frac{t^{G8}\,l^2}{4} = 0{,}90\,(235)\,\frac{(6{,}35)(176{,}33)^2}{4} = 10{,}44\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1(a), J4.2(a), F1 y F11.1, ec.~(J4-1), (J4-3) y (F11-1)}
+\paso{Interacción plástica}{$P_r=V_b$: fuerza normal; $V_r=H_b$: corte; $M_r=M_b$: momento de la interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{M_r}{M_c}+\left(\frac{P_r}{P_c}\right)^2+\left(\frac{V_r}{V_c}\right)^4\\[2pt]
+&= \frac{0{,}573}{10{,}44}+\left(\frac{27{,}36}{236{,}8}\right)^2+\left(\frac{54{,}31}{157{,}9}\right)^4 = \boxed{0{,}082} \le 1\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec.~9-1 (Neal 1961; Astaneh 1998)}
+\chequeo{G8: borde contra la columna}{Izquierda-centro · LC 11 · caso I}{$\textstyle\sum=0{,}01$}{$1=1{,}00$}{0{,}01}{\okbox}
+\tema{Resistencias de la sección del borde}
+\paso{Tracción, corte y flexión en el plano}{$M_c$ con el módulo plástico $Z=t\,l^2/4=1{,}5\,S$, en el límite de F11-1. Sin pandeo lateral (I-C2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90\,F_y\,l\,t^{G8} = 0{,}90\,(235)(134{,}47)(6{,}35) = 180{,}6\kN\\[2pt]
+V_c &= 1{,}00\cdot0{,}60\,F_y\,l\,t^{G8} = 120{,}4\kN\\[2pt]
+M_c &= 0{,}90\,F_y\,\frac{t^{G8}\,l^2}{4} = 0{,}90\,(235)\,\frac{(6{,}35)(134{,}47)^2}{4} = 6{,}07\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1(a), J4.2(a), F1 y F11.1, ec.~(J4-1), (J4-3) y (F11-1)}
+\paso{Interacción plástica}{$P_r=H_c$: fuerza normal; $V_r=V_c$: corte; $M_r=0$: momento de la interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{M_r}{M_c}+\left(\frac{P_r}{P_c}\right)^2+\left(\frac{V_r}{V_c}\right)^4\\[2pt]
+&= \frac{0{,}000}{6{,}07}+\left(\frac{11{,}40}{180{,}6}\right)^2+\left(\frac{35{,}22}{120{,}4}\right)^4 = \boxed{0{,}011} \le 1\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 9, ec.~9-1 (Neal 1961; Astaneh 1998)}
+\chequeo{Pared del cordón bajo G8}{Izquierda-centro · LC 11 · caso I}{$V_b=27{,}4\kN$}{$\phi R_n=51{,}6\kN$}{0{,}53}{\okbox}
+\tema{Fuerza normal a la cara del tubo}
+\pasofig{Demanda}{La cartela empuja o tira de la cara del tubo a lo largo de su filete. Es una chapa longitudinal sobre un tubo rectangular.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b &= 27{,}36\kN\end{aligned}$\par\vspace{2pt}}{Sección de demanda, ec.~13-4}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[bad,line width=2.2pt] (35.0,60.0) -- (211.33,60.0);\draw[bad,-{Latex[length=4pt]},thick] (118.165,62.0) -- (118.165,98.0) node[right,inner sep=2pt] {$V_b$};\draw[dim,bad] (35.0,46.0) -- (211.3,46.0) node[midway,below,sloped,inner sep=1.5pt,fill=white] {$N=l_b$};
+\end{tikzpicture}}
+\tema{Resistencia de la pared a plastificación}
+\paso{Espesor de diseño de la pared}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t &= 0{,}93\,t^{ch}_{nom} = 0{,}93\,(6{,}35\mm) = 5{,}91\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.2}
+\paso{Interacción con el esfuerzo del tubo}{En el estado Izquierda-centro · LC 11 · caso I la cara del tubo donde apoya la cartela está traccionada (Modelo estructural).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q_f &= 1\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3(a)}
+\paso{Resistencia de diseño}{$N$: largo apoyado de la cartela; $B^{ch}$: ancho de la cara del tubo. La fuerza es perpendicular a la cara ($\sin\theta=1$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \phi\,\frac{F_y\,t^2}{1-t^{G8}/B^{ch}}\left(\frac{2N}{B^{ch}}+4\sqrt{1-\frac{t^{G8}}{B^{ch}}}\;Q_f\right)\\[2pt]
+&= 1{,}00\,\frac{(205)(5{,}91)^2}{1-6{,}35/120}\left(\frac{2\,(176{,}3)}{120}+4\sqrt{1-\frac{6{,}35}{120}}\;(1{,}000)\right) = \boxed{51{,}6\kN}\end{aligned}$\par\vspace{2pt}}{AISC DG 24, tabla 7-2, ec.~(K1-9); $\phi=1{,}00$}
+\chequeo{Pared de la columna bajo G8}{Derecha · LC 8 · caso I}{$H_c=11{,}2\kN$}{$\phi R_n=40{,}7\kN$}{0{,}28}{\okbox}
+\tema{Fuerza normal a la cara del tubo}
+\pasofig{Demanda}{La cartela empuja o tira de la cara del tubo a lo largo de su filete. Es una chapa longitudinal sobre un tubo rectangular.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_c &= \frac{e_c}{r}\,N_t^{PR} = \frac{25{,}0}{199{,}00}\,(89{,}04\kN) = 11{,}19\kN\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~13-3}{\begin{tikzpicture}[x=0.0178cm,y=0.0178cm,font=\scriptsize,]\clip (-45,-35) rectangle (240,250);
+\draw[thick] (-45,60) -- (240,60) (-45,-60) -- (240,-60);
+\draw[thin] (-45,53.65) -- (240,53.65) (-45,-53.65) -- (240,-53.65);
+\draw[thin] (-45.0,-60.0) -- (-45.0,-9.6) -- (-51.0,-3.6) -- (-39.0,3.6) -- (-45.0,9.6) -- (-45.0,60.0);\draw[thin] (240.0,-60.0) -- (240.0,-9.6) -- (234.0,-3.6) -- (246.0,3.6) -- (240.0,9.6) -- (240.0,60.0);
+\draw[thick] (-25,60) -- (-25,250) (25,60) -- (25,250);
+\draw[thin] (-20.25,60) -- (-20.25,250) (20.25,60) -- (20.25,250);
+\draw[thin] (-25.0,250.0) -- (-4.0,250.0) -- (-1.5,256.0) -- (1.5,244.0) -- (4.0,250.0) -- (25.0,250.0);
+\draw[thick,fill=white] (35.0,60.0) -- (211.3,60.0) -- (211.3,132.0) -- (142.4,204.5) -- (25.0,204.5) -- (25.0,70.0) -- cycle;
+\draw[thick] (266.6,198.6) -- (146.7,84.5) -- (91.5,142.4) -- (211.4,256.5);
+\draw[thin,densely dashed] (142.6,88.8) -- (262.5,202.9) (95.6,138.1) -- (215.5,252.3);
+\draw[thin] (266.6,198.6) -- (243.4,222.9) -- (236.3,221.7) -- (241.7,233.5) -- (234.6,232.2) -- (211.4,256.5);
+\draw[line width=1.4pt,densely dotted] (35.0,60.0) -- (211.33,60.0) (25.0,70.0) -- (25.0,204.47);
+\draw[line width=1.4pt,densely dotted] (146.7,84.5) -- (204.4,139.4) (91.5,142.4) -- (149.3,197.4);
+\draw[dash dot,very thin,black!55] (-55,0) -- (250,0) (0,-70) -- (0,260) (0,0) -- (249.8,237.9);
+\fill (0,0) circle (3.2);
+\draw[bad,line width=2.2pt] (25.0,70.0) -- (25.0,204.47);\draw[bad,-{Latex[length=4pt]},thick] (27.0,132.235) -- (63.0,132.235) node[above,inner sep=2pt] {$H_c$};\draw[dim,bad] (13.0,70.0) -- (13.0,204.5) node[midway,above,sloped,inner sep=1.5pt,fill=white] {$N=l_c$};
+\end{tikzpicture}}
+\tema{Resistencia de la pared a plastificación}
+\paso{Espesor de diseño de la pared}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t &= 0{,}93\,t^{col}_{nom} = 0{,}93\,(4{,}75\mm) = 4{,}42\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B4.2}
+\paso{Interacción con el esfuerzo del tubo}{$f_{op}$: compresión en la cara del tubo donde apoya la cartela, estado Derecha · LC 8 · caso I (Modelo estructural).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{op}}{F_y} = \frac{37{,}2\MPa}{205\MPa} = 0{,}181\\[2pt]
+Q_f &= 1-0{,}3\,U\,(1+U) = 1-0{,}3\,(0{,}181)(1+0{,}181) = 0{,}936 \le 1\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.3(c)(3), ec.~(K1-3) y (K1-6)}
+\paso{Resistencia de diseño}{$N$: largo apoyado de la cartela; $b^{col}$: ancho de la cara del tubo. La fuerza es perpendicular a la cara ($\sin\theta=1$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \phi\,\frac{F_y\,t^2}{1-t^{G8}/b^{col}}\left(\frac{2N}{b^{col}}+4\sqrt{1-\frac{t^{G8}}{b^{col}}}\;Q_f\right)\\[2pt]
+&= 1{,}00\,\frac{(205)(4{,}42)^2}{1-6{,}35/50}\left(\frac{2\,(134{,}5)}{50}+4\sqrt{1-\frac{6{,}35}{50}}\;(0{,}936)\right) = \boxed{40{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC DG 24, tabla 7-2, ec.~(K1-9); $\phi=1{,}00$}
+
+\newpage
+\section{Control con IDEA StatiCa}
+El modelo «NUDO 1» de IDEA StatiCa resuelve el mismo nudo por elementos finitos. Se compara el uso uniforme de cada filete (columna \emph{Utc} del reporte) con el que da este procedimiento para la misma fuerza y los mismos largos de filete.
+\begin{center}\small\begin{tabular}{@{}l r r r r@{}}\toprule
+Filete & Fuerza de la diagonal & Largo en IDEA [mm] & Uso por este método & Uso en IDEA (\emph{Utc})\\\midrule
+Diagonal--G8 & 84{,}0 kN & 74 a 76 & 0{,}31 & 0,30 a 0,37\\
+G8--cordón & 84{,}0 kN & 154 & 0{,}20 & 0,24 a 0,26\\
+G8--columna & 84{,}0 kN & 124 & 0{,}15 & 0,16\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize Estado LE8 del reporte. Uso uniforme: fuerza resultante de la interfaz dividida por el largo total de filete y por $\phi R_n$ con $k_{ds}=1$. La diferencia es menor que 0,06 en los tres filetes. El pico por elemento del reporte (\emph{Ut}) es un efecto local y no se compara.}
+
+\section{Supuestos, interpretaciones y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+ID & Dato y valor & Estado\\\midrule
+S-C5 & Tubos sin costura grado~I, $F_y=205$, $F_u=310\MPa$ (IRAM-IAS U~500-218, tabla~2): el más bajo de la norma, sin certificado (D-94) & decidido\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Pendientes:} control ISO~5049-1 de cada modo; revisión independiente.
+\end{document}

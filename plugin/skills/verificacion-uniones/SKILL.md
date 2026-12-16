@@ -72,6 +72,7 @@ Cada eslabón del camino, todos sus modos de falla. La lista sale de la norma, n
 
 Reglas:
 - Chapas con axial, corte y momento a la vez: se verifican por resistencia con la interacción plástica del Manual (parte 9, ecuación 9-1), no sumando tensiones elásticas en las esquinas. La suma de tensiones es para fatiga.
+- Todo cordón se verifica tres veces: el metal de aporte y el metal base de cada una de las dos piezas que une (AISC 360-22 J4.2; Manual, parte 9, ecuaciones 9-2 y 9-3). Una chapa con filete en las dos caras reparte su espesor entre los dos. El factor 1,25 de ductilidad es solo para el metal de aporte.
 - Uniones roscadas: siempre el barrido de rosca.
 - Una unión que no verifica no se produce.
 

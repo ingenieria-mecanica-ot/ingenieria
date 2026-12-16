@@ -146,6 +146,15 @@ Fuerza por unidad de largo en cada filete (son 2 por borde). El Manual (13-11) p
 
 Normal: $N/(2l)$. Corte: $V/(2l)$. Momento: $6M/(2l^2)$. Pico: $\sqrt{(q_N + q_M)^2 + q_V^2}$.
 
+Metal base junto a esos filetes (AISC 360-22 J4.2, ecuación J4-4; Manual, parte 9, ecuaciones 9-2 y 9-3). Se compara con el pico, sin el 1,25, que es un factor de ductilidad del metal de aporte:
+
+| Borde | Pico | Cartela: $\tfrac12 \cdot 0{,}75 \cdot 0{,}6 \cdot 360 \cdot 6{,}35$ = 514 N/mm | Pared del tubo: $0{,}75 \cdot 0{,}6 \cdot 310 \cdot 0{,}93\,t$ |
+|---|---|---|---|
+| Cordón | 188,4 N/mm | 0,37 | 824 N/mm, 0,23 |
+| Columna | 127,4 N/mm | 0,25 | 616 N/mm, 0,21 |
+
+La cartela lleva un filete por cara y reparte su espesor entre los dos: por eso su metal base gobierna el borde (0,37), no el cordón de soldadura (0,22).
+
 ### Eslabón 5. Las paredes de los tubos que reciben a la cartela
 
 La fuerza normal de cada borde empuja o tira de la cara de un tubo. Es una chapa longitudinal sobre la cara de un tubo rectangular (Design Guide 24, tabla 7-2): plastificación de la pared por líneas de fluencia.
@@ -170,6 +179,8 @@ La fuerza normal de cada borde empuja o tira de la cara de un tubo. Es una chapa
 | Cartela | Bordes (interacción) | — | — | 0,07 |
 | Filetes cartela–cordón | Pico o 1,25 × promedio | 199,6 N/mm | 916 N/mm | 0,22 |
 | Filetes cartela–columna | Ídem | 159,2 N/mm | 916 N/mm | 0,17 |
+| Metal base de la cartela, borde del cordón | Rotura por corte junto al filete | 188,4 N/mm | 514 N/mm | 0,37 |
+| Metal base de la cartela, borde de la columna | Ídem | 127,4 N/mm | 514 N/mm | 0,25 |
 | **Pared del cordón** | **Plastificación** | **25,3 kN** | **50,8 kN** | **0,50** |
 | Pared de la columna | Plastificación | 10,6 kN | 41,8 kN | 0,25 |
 
@@ -199,6 +210,9 @@ Lectura:
 5. La cadena tiene cinco eslabones y termina en la pared del apoyo, no en el cordón de soldadura.
 6. Lo que gobierna suele ser lo más delgado cargado fuera de su plano.
 7. IDEA confirma el reparto por el uso promedio de cada cordón, no por el pico.
+8. Un cordón son tres chequeos: el metal de aporte y el metal base de las dos piezas. En una chapa fina con filete en las dos caras, gobierna la chapa.
+
+La memoria completa de este ejemplo, en formato C y con los esfuerzos del modelo estructural, se genera con `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py` (repo).
 
 ## Lectura de las cláusulas
 
