@@ -12,6 +12,18 @@ Una unión se verifica mal por dos motivos: se identifican mal las piezas y el c
 ## Qué normas y en qué orden
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
 
+## Archivos de esta skill
+- `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
+- `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
+
+## Las cinco preguntas
+Antes de cualquier fórmula, y por escrito:
+1. ¿Qué barra pasa de largo y cuáles terminan en la unión? La que pasa es el apoyo.
+2. ¿Por qué superficies pasa la fuerza de cada barra que termina, una tras otra, hasta la barra que pasa?
+3. ¿A qué tipo conocido se parece cada tramo de ese camino?
+4. ¿Qué fuerza y qué momento le toca a cada superficie, y cierra el equilibrio?
+5. ¿Cuál es la pieza más delgada cargada fuera de su plano? Suele ser la que gobierna y la que se olvida.
+
 ## Paso 1. Inventario de piezas
 Del CAD o STEP real, con los nombres del CAD. Una tabla con:
 - **Barras**: perfil, material, y si pasa de largo por la unión o termina en ella.
@@ -56,7 +68,7 @@ Cada eslabón del camino, todos sus modos de falla. La lista sale de la norma, n
 2. Conector barra–chapa: bulón (corte, tracción, combinado, deslizamiento si corresponde), agujero (aplastamiento y desgarro) o cordón.
 3. Chapa: fluencia y rotura a tracción (ancho de Whitmore), fluencia y rotura a corte, bloque de corte, compresión y pandeo, flexión.
 4. Conector chapa–apoyo: igual que 2.
-5. Apoyo: ala, alma o pared de tubo con carga concentrada.
+5. Apoyo: ala, alma o pared de tubo con carga concentrada. La cadena no termina en el cordón de soldadura: termina en la pieza que lo recibe.
 
 Reglas:
 - Chapas con axial, corte y momento a la vez: se verifican por resistencia con la interacción plástica del Manual (parte 9, ecuación 9-1), no sumando tensiones elásticas en las esquinas. La suma de tensiones es para fatiga.
@@ -69,7 +81,7 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 ## Paso 7. Controles
 - Norma de control del subproyecto, lado a lado y rotulada, con las mismas fuerzas de interfaz.
 - Fatiga, si el subproyecto la pide: tensión nominal de cada detalle con la categoría leída en la norma, figura por figura.
-- IDEA StatiCa, si existe el modelo (skill `ideastatica:connection-api`): se comparan las fuerzas por grupo de bulones y por cordón contra el reparto del paso 4. Una diferencia grande indica que el camino de carga supuesto no es el real: se revisa la ficha antes de seguir. IDEA es control del analítico, no lo reemplaza.
+- IDEA StatiCa, si existe el modelo (skill `ideastatica:connection-api`): se comparan las fuerzas por grupo de bulones y por cordón contra el reparto del paso 4. En cordones se compara con la «estimación de capacidad» (uso parejo), no con el pico del elemento más cargado. Una diferencia grande indica que el camino de carga supuesto no es el real: se revisa la ficha antes de seguir. IDEA es control del analítico, no lo reemplaza.
 - Orden de magnitud: gobierna lo más delgado, lo más corto o lo más excéntrico.
 
 ## Errores que esta skill evita
