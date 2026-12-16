@@ -1,6 +1,6 @@
-# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.3)
+# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.4)
 
-Marca de verificación: NORMAS-ING-0.3.3-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.4-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
