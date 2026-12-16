@@ -54,7 +54,7 @@ Z_POST = 170.0; L_POST = 400.0; H_POST, B_POST_TOP = 165.0, 120.0
 Y_TACO = (H_RIEL + 20.0, H_RIEL + 80.0)  # taco: 20 sobre el hongo (fondo del cajón, STEP) hasta 80
 Y_C = sum(Y_TACO) / 2                    # resultante del contacto, sobre la cara superior de la placa base
 Z_TACO = (120.0, 220.0)
-Z_PARED, T_PARED = 156.0, 15.875         # almas de la testera (STEP, S-T01)
+Z_PARED, T_PARED = 156.0, 15.875         # almas de la testera (STEP)
 A_FIL, A_FIL_T = 8.0, 10.0              # filetes poste–base y taco–poste
 D_B, P_R, D2, D3 = 20.0, 2.5, 18.376, 16.933
 D_AG = 22.0
@@ -141,7 +141,7 @@ SIG_TACO = V_P * (Z_POST - T_POST / 2 - Z_CONT) / (H_TACO * T_TACO ** 2 / 6); U_
 A_FIL_C = 6.0                                                                # filetes calce–placa base (2 × 400)
 F_CAL = F * MU_SUP / (MU + MU_SUP)                                           # fricción de la cara superior que pasa por el calce
 TAU_CAL = F_CAL / (2 * A_FIL_C / math.sqrt(2) * L_BAR); U_CAL = math.sqrt(2) * TAU_CAL / SW['corte']   # ISO §6.1: sqrt(2·τ²) contra σw
-RN_APL = min(1.2 * (B_EF / 2 - D_AG / 2), 2.4 * D_B) * T_BAR * RA_MIN; U_APL = F * NU_III / (0.75 * RN_APL)   # CIRSOC J.3.10, un solo bulón
+RN_APL = min(1.2 * (B_EF / 2 - D_AG / 2), 2.4 * D_B) * T_BAR * RA_MIN; U_APL = F * NU_III / (0.75 * RN_APL)   # AISC J3.11, un solo bulón
 # ---------------- 10) rosca: rompe antes el bulón (I-6)
 A_SN = math.pi * D_B * (P_R / 2 + (D_B - D2) * math.tan(math.radians(30))) / P_R
 A_SG = math.pi * D3 * (P_R / 2 + (D2 - D3) * math.tan(math.radians(30))) / P_R
@@ -150,12 +150,12 @@ FU_TUERCA_MIN = AS * RM_B_MAX / (0.6 * A_SN * (M_TUERCA - P_R))
 L_REQ_B = F_ROT / (0.6 * RM_B * A_SG) + P_R; U_ROSCA_B = L_REQ_B / M_TUERCA
 U_ROT = (FP + dN) / F_ROT
 L_BUL_MIN = LG + M_TUERCA + 2 * P_R; L_BUL = 120.0
-# ---------------- 11) control CIRSOC 301 (cargas × 1,2 contra φ·Rn)
-DU, TB_C, PHI_D, FEXX, PHI_W = 1.13, 155e3, 1.0, 480.0, 0.75
-FU = F * NU_III
+# ---------------- 11) AISC J3.9/J3.10 deslizamiento (cargas × 1,2 contra φ·Rn); Du = 1,0 con Tb = apriete instalado (D-TR50)
+DU, TB_C, PHI_D, FEXX, PHI_W = 1.0, 155e3, 1.0, 480.0, 0.75
+FU_D = F * NU_III
 KSC = 1 - dN * NU_III / (DU * TB_C)
 RSTR = PHI_D * DU * 1.0 * TB_C * K * (MU + MU_SUP) * (N_BUL - 1 + KSC)
-U_CIR_DESL = FU / (RSTR * K_LO / K)                  # mismo k peor que la ISO
+U_CIR_DESL = FU_D / (RSTR * K_LO / K)                  # mismo k peor que la ISO
 q_u = NU_III * math.hypot(V_P / (2 * L_POST) + TAU_WT * a_g, M_P / (2 * L_POST ** 2 / 6))
 U_CIR_W = q_u / (PHI_W * 0.6 * FEXX * a_g)
 # ---------------- 12) posición en el riel
@@ -194,7 +194,7 @@ T_BU = NU_III * dN
 # (título, DCR, ν de la demanda, φ, control ISO o None)
 CH = [
     ('Deslizamiento sobre el patín (AISC J3.9)', U_CIR_DESL, NU_III, PHI_D, F / sum_ta(K_LO)),
-    ('Tuerca completa sobre la rosca (AISC A3.3)', L_BUL_MIN / L_BUL, 1.0, 1.0, None),
+    ('Tuerca completa sobre la rosca (RCSC §2.3.2)', L_BUL_MIN / L_BUL, 1.0, 1.0, None),
     ('Bulón: corte (AISC J3.6)', V_BU / (PHI_BU * FNV * AB), NU_III, PHI_BU, None),
     ('Bulón: tracción con corte (AISC J3.7)', T_BU / (PHI_BU * FNT_P * AB), NU_III, PHI_BU, None),
     ('Barra: flexión por el apriete (AISC F11)', M_BAR_U / PMN_BAR, NU_I, PHI_B, U_BAR_LO),
@@ -286,8 +286,8 @@ Cada tope tiene una placa base de 1½″ bajo el patín, dos barras de 60 × 1½
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas (§3.3.4 bloqueo de la traslación, caso III, $\nu=1{,}2$, §5.3); bulones pretensados (§6.3, tablas 12 a 16).\\
-AISC 360-22 & Resistencias LRFD de placas, barras y soldaduras: F11, J2.4, J3.6, J3.7, J3.11, J4.2, J4.4 (decisión interna D-98). Control del deslizamiento por J3.9 y J3.10.\\
+ISO 5049-1:1994 & Cargas (§3.3.4 bloqueo de la traslación, caso III, $\nu=1{,}2$, §5.3). Control: bulones pretensados (§6.3, tablas 12 a 16) y resistencias (§6.1).\\
+AISC 360-22 & Resistencias LRFD de placas, barras y soldaduras: F11, J2.4, J3.6, J3.7, J3.11, J4.2, J4.4 (decisión interna D-98); deslizamiento por J3.9 y J3.10. Rige.\\
 IRAM-IAS U 500-503:2012 & F-24, tabla 1: $F_y=""" + fm(FY16, 0) + r"""$\,MPa ($e\le16$), $""" + fm(FY, 0) + r"""$\,MPa ($16<e\le40$); $F_u\ge""" + fm(FU, 0) + r"""$\,MPa.\\
 DIN 536-1 & Geometría del riel A75 (tabla 1).\\
 Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\bottomrule
@@ -299,7 +299,7 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \item \textbf{C-3}: las cargas de rueda son las de RISA divididas por $\nu$; se toma la mayor suma de las 2 ruedas de un riel en todos los casos (I, II, III y servicio).
 \item \textbf{C-4}: $\mu=0{,}30$ de la tabla 12 (superficies simplemente preparadas), con las caras cepilladas y desengrasadas en cada mudanza, extendido al acero del riel A75; en la cara superior, sobre el ala inclinada del riel, se usa la parte útil en la dirección del riel.
 \item \textbf{C-5}: el F-24 lleva los valores de la IRAM-IAS U 500-503 para su espesor.
-\item \textbf{C-6}: el barrido de la rosca no se calcula: lo cubre la norma de producto de la tuerca, compatible con el bulón 10.9 y con certificado del fabricante (AISC 360-22 A3.3). Se verifica que la tuerca quede entera sobre la rosca.
+\item \textbf{C-6}: el barrido de la rosca no se calcula: lo cubre la tuerca de norma de producto, compatible con el bulón 10.9 y con certificado del fabricante (Decisión interna D-TR50, por analogía con AISC 360-22 A3.3, que lista tuercas ASTM). Se verifica la rosca suficiente de la RCSC §2.3.2.
 \item \textbf{C-7}: barra rígida apoyada en la arista interior sobre el ala y en el borde exterior del calce; la fracción $k$ del apriete que llega al patín sale de esa palanca.
 \item \textbf{C-8}: palanqueo de la placa base: placa rígida que gira contra el borde opuesto del patín; control con Kulak.
 \item \textbf{C-9}: en el control ISO, $N_a$ de la tabla 16 (chapas macizas) se aplica al paquete con el hueco bajo la barra (""" + fm(H_AIRE, 1) + r"""\,mm).
@@ -334,15 +334,25 @@ $z_a$, $z_b$, $z_e$, $z_p$ & Arista de la barra, bulón, borde exterior del calc
 $b_n$, $t$ & Ancho neto colaborante y espesor de la barra o placa & Cálculo; Decisión interna D-TR13\\
 $F_y$, $F_u$ & Fluencia y resistencia del F-24 para el espesor & IRAM-IAS U 500-503 t.1\\
 $q_u$ & Fuerza por unidad de largo del filete, con $\nu$ & Cálculo\\
-$l_{min}$, $l$, $m$ & Largo mínimo y largo del bulón; alto de la tuerca & Cálculo; ISO 4775 (Decisión interna D-TR50)\\\bottomrule
+$l_{min}$, $l$, $m$, $p$ & Largo mínimo y largo del bulón; alto de la tuerca; paso de la rosca (2,5\,mm) & Cálculo; ISO 4775 (Decisión interna D-TR50)\\
+$l_g$ & Largo apretado: barra, hueco, placa base y 2 arandelas & CAD; Decisión interna D-TR13\\
+$R_u$ & Fuerza del tope con $\nu$ ($1{,}2F$) & Cálculo\\
+$D_u$, $T_b$, $h_f$, $n_s$ & Multiplicador de pretensión, pretensión, factor de rellenos y planos de deslizamiento & AISC J3.9; Decisión interna D-TR50\\
+$k_{sc}$, $T_u$, $n_b$ & Reducción por tracción, tracción con $\nu$ en el bulón y bulones que la llevan & AISC J3.10\\
+$\Delta N$ & Tracción que el tope agrega al bulón más cargado & Cálculo\\
+$\sum T_a$ & Fuerza transmisible por rozamiento (control ISO) & ISO §6.3.2\\
+$k$, $s$ & Fracción del apriete que llega al patín; tolerancia de posición de la barra ($\pm2$\,mm) & Criterio C-7; Decisión interna D-TR50\\
+$n$ & Cantidad de bulones (4) & CAD\\
+$F_{nt}$, $F_{nv}$, $f_{rv}$, $F_{ub}$, $A_b$ & Tensiones nominales de tracción y corte, corte actuante, resistencia y área nominal del bulón & AISC J3.6, J3.7, tabla J3.2\\
+$a$, $c$, $L_p$, $d_h$ & Garganta del filete, brazo, largo del poste y diámetro del agujero & CAD; Decisión interna D-TR13\\\bottomrule
 \end{tabularx}\end{center}
 
 \section{Resumen}
 \begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Verificación & DCR & Sin $\phi$ & FS limpio & ISO (control)\\\midrule
-""" + "".join((r"\textbf{" + c[0] + "}" if i == GOB else c[0]) + " & " + fm(c[1], 2) + " & " + fm(c[1] * c[3], 2) + " & " + fm(c[2] / (c[1] * c[3]), 1) + " & " + (fm(c[4], 2) if c[4] is not None else "---") + r"\\" + "\n" for i, c in enumerate(CH)) + r"""\bottomrule\end{tabular}\end{center}
-DCR: demanda con $\nu$ de la ISO sobre la capacidad de la norma que rige (con $\phi$ en AISC). Sin $\phi$: DCR por $\phi$. FS limpio: resistencia nominal sobre la demanda sin $\nu$ ($\nu/(\phi\,\mathrm{DCR})$; en el barrido, $m/L_{req}$). ISO (control): la misma pieza por ISO 5049-1 §5.3 y §6.1 ($\sigma_a=R_p/\nu$; filetes con tabla 10 escalada, decisiones internas D-TR13 y D-TR14), lado a lado.
+""" + "".join((r"\textbf{" + c[0] + "}" if i == GOB else c[0]) + " & " + fm(c[1], 2) + " & " + fm(c[1] * c[3], 2) + " & " + (fm(c[2] / (c[1] * c[3]), 1) if 'rosca' not in c[0] else '---') + " & " + (fm(c[4], 2) if c[4] is not None else "---") + r"\\" + "\n" for i, c in enumerate(CH)) + r"""\bottomrule\end{tabular}\end{center}
+DCR: demanda con $\nu$ de la ISO sobre la capacidad de la norma que rige (con $\phi$ en AISC). Sin $\phi$: DCR por $\phi$. FS limpio: resistencia nominal sobre la demanda sin $\nu$ ($\nu/(\phi\,\mathrm{DCR})$). ISO (control): la misma pieza por ISO 5049-1 §5.3 y §6.1 ($\sigma_a=R_p/\nu$; filetes con tabla 10 escalada, decisiones internas D-TR13 y D-TR14), lado a lado.
 
-Verifica: la mayor relación es """ + fm(max(CH[GOB][1], CH[GOB][4] or 0), 2) + r""" (""" + CH[GOB][0].lower() + r""", control ISO). Fuera de la tabla, la tracción total del bulón con el apriete: $(F_p+\Delta N)/(A_s R_m)=""" + fm(U_ROT, 2) + r"""$ (control físico, sin cláusula).
+Verifica: la mayor relación es """ + fm(max(CH[GOB][1], CH[GOB][4] or 0), 2) + r""" (""" + CH[GOB][0] + r"""). Fuera de la tabla, la tracción total del bulón con el apriete: $(F_p+\Delta N)/(A_s R_m)=""" + fm(U_ROT, 2) + r"""$ (control físico, sin cláusula).
 
 \section{Demanda}
 """)
@@ -359,25 +369,26 @@ tx.append(paso('Palanqueo del poste sobre la placa base', al(r"D=\frac{M}{2L_p/3
 tx.append(paso('Tracción adicional del bulón', al(r"\Delta N=\Delta N_x+\Delta N_p", r"\Delta N=\boxed{" + kN(dN) + "}"), 'Los dos efectos en el mismo bulón (lado seguro)', 'Lo que el tope agrega a la tracción del bulón más cargado.'))
 tx.append(r"\section{Verificaciones}" + "\n")
 def H(i, comb, dem, cap): return chequeo(CH[i][0], comb, dem, cap, CH[i][1])
-tx.append(H(0, 'caso III', r"$F_u=" + kN(FU) + "$", r"$\phi R_n=" + kN(RSTR * K_LO / K) + "$"))
-tx.append(paso('Reducción por tracción', al(r"k_{sc}=1-\frac{T_u}{D_u T_b n_b}", r"k_{sc}=1-\frac{1{,}2\cdot" + fm(dN / 1e3, 2) + r"}{1{,}13\cdot155\cdot1}=\boxed{" + fm(KSC, 3) + "}"), 'AISC J3.9 (ec. J3-5b)', 'Solo el bulón más cargado recibe la tracción del tope; los otros tres, $k_{sc}=1$.'))
-tx.append(paso('Resistencia al deslizamiento', al(r"\phi R_n=\phi\,D_u\,h_f\,T_b\,k\,(\mu+\mu')\sum k_{sc}", r"\phi R_n=1{,}0\cdot1{,}13\cdot1\cdot155\cdot" + fm(K_LO, 3) + r"\,(0{,}30+" + fm(MU_SUP, 3) + r")\,(3+" + fm(KSC, 3) + r")=\boxed{" + kN(RSTR * K_LO / K) + "}"), 'AISC J3.9 (ec. J3-4), agujero estándar; $T_b$ = precarga instalada de 155\\,kN', 'Dos caras de rozamiento, con la fracción $k$ del apriete que llega al patín.'))
+tx.append(H(0, 'caso III', r"$R_u=" + kN(FU_D) + "$", r"$\phi R_n=" + kN(RSTR * K_LO / K) + "$"))
+tx.append(paso('Reducción por tracción', al(r"k_{sc}=1-\frac{T_u}{D_u T_b n_b}", r"k_{sc}=1-\frac{1{,}2\cdot" + fm(dN / 1e3, 2) + r"}{1{,}0\cdot155\cdot1}=\boxed{" + fm(KSC, 3) + "}"), 'AISC J3.10 (ec. J3-5a)', 'Solo el bulón más cargado recibe la tracción del tope; los otros tres, $k_{sc}=1$.'))
+tx.append(paso('Resistencia por bulón y plano', al(r"R_n=\mu\,D_u\,h_f\,T_b\,n_s"), 'AISC J3.9 (ec. J3-4)', 'Fórmula de la norma: un coeficiente $\\mu$ por plano de rozamiento.'))
+tx.append(paso('Resistencia al deslizamiento', al(r"\phi R_n=\phi\,D_u\,h_f\,T_b\,k\,(\mu+\mu')\sum k_{sc}", r"\phi R_n=1{,}0\cdot1{,}0\cdot1\cdot155\cdot" + fm(K_LO, 3) + r"\,(0{,}30+" + fm(MU_SUP, 3) + r")\,(3+" + fm(KSC, 3) + r")=\boxed{" + kN(RSTR * K_LO / K) + "}"), 'AISC J3.9 (ec. J3-4), agujero estándar; Decisión interna D-TR50', 'Dos planos con su propio $\\mu$; $T_b$ = apriete instalado de 155\\,kN con $D_u=1{,}0$; fracción $k$ del apriete que llega al patín.'))
 tx.append(r"\noindent\textbf{Control ISO 5049-1 §6.3.2}\par" + "\n")
 tx.append(paso('Fracción del apriete sobre el patín', al(r"k=\frac{z_e-z_b}{z_e-z_a}", r"k=" + fm(K, 3) + r";\ \text{con } s=\pm2\,\mathrm{mm}:\ k_{min}=\boxed{" + fm(K_LO, 3) + "}"), 'Criterio C-7; Decisión interna D-TR50', 'Parte del apriete que comprime el patín; el resto se apoya en el calce.'))
 tx.append(paso('Fuerza transmisible', al(r"\sum T_a=\frac{k\,n\,(F_p-N_a)\,(\mu+\mu')}{\nu_t}", r"\sum T_a=\frac{" + fm(K_LO, 3) + r"\cdot4\,(155-" + fm(NA / 1e3, 1) + r")\,(0{,}30+" + fm(MU_SUP, 3) + r")}{" + fm(NUT_III, 1) + "}", r"\sum T_a=\boxed{" + kN(sum_ta(K_LO)) + "}"),
                'ISO §6.3.2 (se resta $N_a$ de cada bulón), tablas 12 a 16', 'Dos caras de rozamiento: placa base bajo el patín y barras sobre el ala.'))
 tx.append(r"\noindent\small Control ISO: DCR " + fm(F / sum_ta(K_LO), 2) + r".\normalsize" + "\n")
 tx.append(H(1, 'geometría', r"$l_{min}=" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}$", r"$l=" + fm(L_BUL, 0) + r"\,\mathrm{mm}$"))
-tx.append(paso('Largo mínimo del bulón', al(r"l_{min}=l_g+m+2P", r"l_{min}=" + fm(LG, 1) + r"+18+2\cdot2{,}5=\boxed{" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}}"), 'AISC A3.3; criterio C-6', 'La tuerca queda entera sobre la rosca y sobresalen dos hilos. El barrido lo cubre la norma de producto de la tuerca.'))
+tx.append(paso('Largo mínimo del bulón', al(r"l_{min}=l_g+m+2p", r"l_{min}=" + fm(LG, 1) + r"+18+2\cdot2{,}5=\boxed{" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}}"), 'RCSC §2.3.2 (Manual AISC 15.ª); criterio C-6', 'La punta del bulón pasa la cara de la tuerca, con dos hilos de margen: el bulón desarrolla su resistencia.'))
 tx.append(H(2, 'caso III, estado de aplastamiento', r"$V_u=" + kN(V_BU) + "$", r"$\phi R_n=" + kN(PHI_BU * FNV * AB) + "$"))
-tx.append(paso('Corte de un bulón', al(r"V_u=\frac{1{,}2\,F}{n}", r"\phi R_n=0{,}75\cdot0{,}450\,F_u\,A_b", r"V_u=\boxed{" + kN(V_BU) + "}"), 'AISC J3.6, Tabla J3.2; J3.9', 'Toda la fuerza del tope en corte, como si deslizara: estado de aplastamiento de la unión de deslizamiento crítico.'))
+tx.append(paso('Corte de un bulón', al(r"V_u=\frac{1{,}2\,F}{n}", r"\phi R_n=0{,}75\cdot0{,}450\,F_{ub}\,A_b", r"V_u=\boxed{" + kN(V_BU) + "}"), 'AISC J3.6, Tabla J3.2; J3.9', 'Toda la fuerza del tope en corte, como si deslizara: estado de aplastamiento de la unión de deslizamiento crítico.'))
 tx.append(H(3, 'caso III', r"$T_u=" + kN(T_BU) + "$", r"$\phi R_n=" + kN(PHI_BU * FNT_P * AB) + "$"))
 tx.append(paso('Tracción con corte', al(r"F'_{nt}=1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt}", r"F'_{nt}=\boxed{" + MPa(FNT_P, 0) + "}"), 'AISC J3.7 (ec. J3-3a)', 'La tracción del bulón es la adicional del tope, $1{,}2\\,\\Delta N$.'))
 tx.append(H(4, 'apriete ×1,5', r"$M_u=" + fm(M_BAR_U / 1e6, 2) + r"\,\mathrm{kN\,m}$", r"$\phi M_n=" + fm(PMN_BAR / 1e6, 2) + r"\,\mathrm{kN\,m}$"))
 tx.append(paso('Momento en la barra', al(r"M_u=\nu\,F_p\,\frac{a\,c}{a+c}", r"\phi M_n=0{,}9\,F_y\,\frac{b_n t^2}{4}", r"b_n=" + fm(B_NET, 1) + r"\,\mathrm{mm}"),
                'AISC F11; criterio C-10', 'Ancho colaborante: 37 + 2t, menos el agujero de 22.'))
 tx.append(H(5, 'apriete ×1,5', r"$V_u=" + kN(V_BAR_U) + "$", r"$\phi V_n=" + kN(PVN_BAR) + "$"))
-tx.append(H(6, 'caso III', r"$F_u=" + kN(F * NU_III) + "$", r"$\phi R_n=" + kN(0.75 * RN_APL) + "$"))
+tx.append(H(6, 'caso III', r"$R_u=" + kN(F * NU_III) + "$", r"$\phi R_n=" + kN(0.75 * RN_APL) + "$"))
 tx.append(H(7, 'apriete y caso III', r"$\sigma_u=" + MPa(SIG_BASE_U) + "$", r"$\phi F_y Z/S=" + MPa(PF_BASE) + "$"))
 tx.append(paso('Tensión en la línea de bulones', al(r"\sigma_u=1{,}5\,\frac{(1-k)F_p\,c}{b_n t^2/6}+1{,}2\,\frac{D\,(z_p-z_b)}{(L_p/2-d_h)\,t^2/6}", r"\sigma_u=1{,}5\cdot" + fm(SIG_LOC, 1) + r"+1{,}2\cdot" + fm(SIG_VOL_B, 1) + r"=\boxed{" + MPa(SIG_BASE_U) + "}"),
                'AISC F11 ($M_n=F_yZ$, $Z/S=1{,}5$); criterio C-10', 'Flexión local del bulón más el voladizo del poste, sumadas (lado seguro).'))
@@ -401,14 +412,16 @@ Barra F-24 & 1½″ × 60 × 400 & 2\\
 Calce F-24 & ⅜″ × 18 × 400 & 2\\
 Poste F-24 & 1¼″ × 400 × 165 & 2\\
 Taco F-24 & 1¼″ × 100 × 60 & 2\\
-Bulón ISO 4014 M20 × """ + fm(L_BUL, 0) + r""" 10.9, tuerca ISO 4775, 2 arandelas ISO 7416 & ---  & 4\\\bottomrule
+Bulón ISO 4014 M20 × """ + fm(L_BUL, 0) + r""" 10.9 & ---  & 4\\
+Tuerca ISO 4775 M20 clase 10 & ---  & 4\\
+Arandela ISO 7416 M20 & ---  & 8\\\bottomrule
 \end{tabular}\end{center}
 Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 610\,N\,m, bulones nuevos en cada mudanza. La cara del taco queda a """ + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, decisión interna D-TR33). Libre bajo el patín: 60\,mm o más (Decisión interna).
 
 \textbf{Pendiente fuera de esta memoria:} la fuerza del tope pasa al riel y de él a sus fijaciones y a la vía; ese camino de carga se verifica en la memoria de la vía del puente.
 
 """)
-porta = portada([(c[0], max(c[1], c[4] or 0)) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
+porta = portada([(c[0], c[1]) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
                 'memorias/topes-fin-via-puente/rev-3/calc.py', '')
 vals = dict(titulo='Tope de fin de vía del puente', subtitulo='Scrapper · tope abulonado a fricción sobre el patín del riel A75',
             titulo_corto='Tope de fin de vía del puente', rev='0', fecha='16 de diciembre de 2026')
