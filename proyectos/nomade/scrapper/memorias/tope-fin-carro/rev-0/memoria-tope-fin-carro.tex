@@ -1,0 +1,408 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Tope de fin de carrera del carro}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · chapa 1¼″ soldada a la punta del HEB 120 contra el bloque DRS 200}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Tope del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{16 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Chapa: flexión sobre el ala (AISC F11)} & 0{,}83 & \cumple\\
+Chapa: corte (AISC J4.2) & 0{,}09 & \cumple\\
+Filete chapa–HEB (AISC J2.4) & 0{,}36 & \cumple\\
+Metal base: alma del HEB (AISC J4.1) & 0{,}44 & \cumple\\
+HEB 120 en la punta: tracción y flexión (AISC H1.1) & 0{,}20 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & ISO 5049-1:1994: cargas\\
+Resistencias & AISC 360-22 (LRFD)\\
+Cálculo & \texttt{memorias/tope-fin-carro/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-055, S-056
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica el tope de fin de carrera del carro del redler en cada punta del riel del carro: una chapa soldada a la punta del HEB 120 del puente que frena el bloque de rueda Demag DRS 200 por el frente de su carcasa. Hay un tope por riel y por punta (4 por puente).
+
+Fuera del alcance: el bloque DRS 200 (Fabricante) y la testera del carro.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 16 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+ISO 5049-1:1994 & Rige: cargas; bloqueo de la traslación §3.3.4 ($\mu=0{,}25$), caso III con $\nu=1{,}2$ (§5.3); efecto paragolpes §3.3.7. Control lado a lado: $\sigma_a=R_{p0,2}/\nu$ (§5.3) y filetes por la tabla 10 (Decisión interna D-65)\\
+AISC 360-22 & Resistencias LRFD: F11, H1.1, J2.4, J4.1 y J4.2 (Decisión interna D-98)\\
+IRAM-IAS U 500-503 & F-24, tabla 1: chapa $16<e\le40$, HEB $e\le16$\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep0pt
+\item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). No hay efecto paragolpes (§3.3.7): la velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»).
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V19\_Roz dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR31, D-TR33). Gobierna una combinación con la punta del redler apoyada (BLC 25); sin ella, $P=99{,}8$\,kN (LC 66): lado seguro.
+\item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto con la carcasa va de 64 a 120\,mm sobre el ala): mayor brazo.
+\item C-4. Filete en el contorno del HEB por el método elástico, solo con las soldaduras (sin contar el apoyo de la chapa contra la punta del HEB) y sin aumento direccional de J2.4 (carga fuera del plano del grupo).
+\item C-5. Golpe ocasional: sin verificación de fatiga.
+\item C-6. RISA V19\_Roz ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.26mm,y=0.26mm,font=\scriptsize]
+\fill[gray!18] (-300,-120) rectangle (0,0); \draw (-300,-120) -- (0,-120) -- (0,0) -- (-300,0); \draw (-300,-11) -- (0,-11) (-300,-109) -- (0,-109);
+\fill[gray!40] (-300,0) rectangle (-100,57.15); \draw (-300,0) -- (-100,0) -- (-100,57.15) -- (-300,57.15);
+\fill[black!70] (0,-135) rectangle (31.75,120);
+\draw[thick] (-340,63.9) rectangle (0,295.1);
+\draw (-170,157.2) circle (100); \draw[dashed] (-170,157.2) circle (123.6);
+\draw[dash dot,red!70!black] (-170,40) -- (-170,304);
+\draw[-latex,red,thick] (-60,105) -- (-2,105); \node[red,above] at (-30,105) {$F$};
+\node[anchor=west] at (-335,279) {carcasa DRS 200};
+\node at (-210,-60) {HEB 120}; \node at (-205,28) {barra □2¼″};
+\draw[thin] (31.75,-60) -- (95,-60) -- (130,-60); \node[above] at (122,-60) {z8}; \node[anchor=west] at (40,-82) {contorno del HEB};
+\node[anchor=west] at (40,-110) {chapa 1¼″ × 120};
+\foreach \x in {-170,-100,0} \draw[thin] (\x,-140) -- (\x,-200);
+\draw[|<->|,thin] (-170,-170) -- node[below] {170} (0,-170); \draw[|<->|,thin] (-100,-195) -- node[below] {100} (0,-195);
+\draw[|<->|,thin] (60,0) -- node[right] {120} (60,120); \draw[|<->|,thin] (60,-135) -- node[right] {15} (60,-120);
+\draw[|<->|,thin] (0,140) -- node[above] {31,75} (31.75,140);
+\draw[|<->|,thin] (-120,57.15) -- node[left] {6,8} (-120,63.9);
+\end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). Cotas desde la cara interior de la chapa.}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & 104{,}0\,kN & Modelo estructural (Centrado, LC 55)\\
+$n_m$, $i$ & Motor a 50\,Hz y reducción & 1420\,rpm; 49,64 & Fabricante (Lentax F1T3)\\
+$f_{max}$ & Frecuencia máxima del variador del carro & 60\,Hz & Supuesto S-056\\
+$t\times b$ & Chapa del tope & 31{,}75 × 120\,mm & Decisión interna D-TR49\\
+$e$, $e_i$ & Chapa sobre el ala superior y bajo el ala inferior & 120, 15\,mm & Decisión interna D-TR49\\
+$w$ & Filete en el contorno del HEB & 8\,mm & Decisión interna D-TR49\\
+$h_b$ & Barra □2¼″ sobre el ala & 57{,}15\,mm & CAD\\
+$l_l$ & HEB sin barra en la punta & 100\,mm & CAD (Decisión interna D-TR48)\\
+$s_c$ & Luz carcasa DRS–cabeza de la barra & 6{,}8\,mm & Fabricante (STEP DRS 200)\\
+$l_c$, $r_p$ & Eje de la rueda a la cara de la carcasa; radio de la pestaña & 170, 123{,}6\,mm & Fabricante (STEP DRS 200)\\
+$h$, $b_f$, $t_f$, $t_w$ & HEB 120 & 120, 120, 11, 6{,}5\,mm & CAD\\
+$r$, $A$, $Z_x$, $S_x$ & HEB 120 & 12\,mm; 34,0\,cm²; 165,2 y 144,1\,cm³ & Fabricante (catálogo HEB)\\
+$F_y$, $F_u$ & F-24: chapa ($16<e\le40$); HEB ($e\le16$) & 225, 340; 235\,MPa & Norma (U 500-503 t.1)\\
+$F_{EXX}$ & Alambre clase 70 & 480\,MPa & Decisión interna D-94\\
+$\sigma_{w}$ & Filete, tracción, caso III, ISO t.10 escalada & 125{,}2\,MPa & Norma; Interpretación I-7 (D-TR14)\\\bottomrule\end{tabularx}\end{center}
+
+\noindent\textbf{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Símbolo & Significado & Unidad\\\midrule
+$F$, $F_u$ & Fuerza contra el tope, sin y con $\nu$ & kN\\
+$M_u$ & Momento en la línea del ala superior, con $\nu$ & kN\,m\\
+$L_w$, $I_w$ & Largo y momento de inercia del grupo de filetes (por mm de garganta) & mm, mm³\\
+$q_u$ & Fuerza por mm de filete en la fibra más traccionada, con $\nu$ & N/mm\\
+$\phi$ & Factor de resistencia AISC & --\\
+$\sigma_a$ & Tensión admisible ISO, $R_{p0,2}/\nu$ & MPa\\\bottomrule\end{tabularx}\end{center}
+
+\section{Resumen}
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Verificación & DCR & Sin $\phi$ & FS limpio & ISO (control)\\\midrule
+\textbf{Chapa: flexión sobre el ala (AISC F11)} & 0{,}61 & 0{,}55 & 2{,}2 & 0{,}83\\
+Chapa: corte (AISC J4.2) & 0{,}06 & 0{,}06 & 19{,}8 & 0{,}09\\
+Filete chapa–HEB (AISC J2.4) & 0{,}25 & 0{,}19 & 6{,}5 & 0{,}36\\
+Metal base: alma del HEB (AISC J4.1) & 0{,}44 & 0{,}40 & 3{,}0 & 0{,}40\\
+HEB 120 en la punta: tracción y flexión (AISC H1.1) & 0{,}18 & 0{,}16 & 7{,}3 & 0{,}20\\
+\bottomrule\end{tabular}\end{center}
+DCR: demanda con $\nu=1{,}2$ sobre $\phi R_n$. Sin $\phi$: DCR por $\phi$. FS limpio: $R_n$ sobre la demanda sin $\nu$. ISO (control): tensión con la fuerza sin $\nu$ sobre $\sigma_a=R_{p0,2}/\nu$ (en filetes, sobre la tabla 10). Todas las verificaciones con Centrado, LC 55.
+
+\section{Demanda}
+\paso{Fuerza contra el tope}{Las 2 ruedas del riel bloqueadas, con los motores andando.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\mu\,P\\[2pt]
+F=0{,}25\cdot104{,}0\,\mathrm{kN}\\[2pt]
+F=\boxed{26{,}0\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4; C-1, C-2}
+\paso{Fuerza mayorada}{Demanda para las resistencias LRFD.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_u=\nu\,F\\[2pt]
+F_u=1{,}2\cdot26{,}0\,\mathrm{kN}\\[2pt]
+F_u=\boxed{31{,}2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 (caso III); Decisión interna D-65}
+\paso{Velocidad del carro}{Sin efecto paragolpes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}\\[2pt]
+v=\frac{1420}{49{,}64}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{60}{50}\\[2pt]
+v=\boxed{0{,}36\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.7; Supuesto S-056}
+\paso{Posición de la rueda al tocar}{La rueda queda sobre la barra y la pestaña no toca la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c=170\,\mathrm{mm}>l_l=100\,\mathrm{mm}\\[2pt]
+l_c-r_p=\boxed{46{,}4\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{CAD; Fabricante}
+\section{Verificaciones}
+\chequeo{Chapa: flexión sobre el ala (AISC F11)}{Centrado, LC 55}{$3{,}74\,\mathrm{kN\,m}$}{$6{,}12\,\mathrm{kN\,m}$}{0{,}61}{\okbox}
+\paso{Momento en la línea del ala}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=F_u\,e\\[2pt]
+M_u=31\,196\cdot120\\[2pt]
+M_u=\boxed{3{,}74\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{C-3}
+\paso{Resistencia a flexión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_n=\phi\,F_y\,Z\le\phi\,1{,}5\,F_y\,S,\quad Z=\frac{b\,t^2}{4}\\[2pt]
+\phi M_n=0{,}9\cdot225\cdot\frac{120\cdot31{,}75^2}{4}\\[2pt]
+\phi M_n=\boxed{6{,}12\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 (F11-1)}
+\paso{Control ISO}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{6\,F\,e/(b\,t^2)}{\sigma_a}=\frac{154{,}7}{187{,}5}=\boxed{0{,}83}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
+\chequeo{Chapa: corte (AISC J4.2)}{Centrado, LC 55}{$31{,}2\,\mathrm{kN}$}{$514{,}4\,\mathrm{kN}$}{0{,}06}{\okbox}
+\paso{Corte de la chapa}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi V_n=\phi\,0{,}6\,F_y\,b\,t\\[2pt]
+\phi V_n=1{,}0\cdot0{,}6\cdot225\cdot120\cdot31{,}75\\[2pt]
+\phi V_n=\boxed{514{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 (J4-3)}
+\chequeo{Filete chapa–HEB (AISC J2.4)}{Centrado, LC 55}{$303\,\mathrm{N/mm}$}{$1\,222\,\mathrm{N/mm}$}{0{,}25}{\okbox}
+\paso{Grupo de filetes}{Contorno del HEB 120: caras exterior e interior de cada ala y las dos caras del alma. Las puntas de las alas quedan a ras de la chapa: sin filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w=2b_f+4\,\tfrac{b_f-t_w-2r}{2}+2\,(h-2t_f-2r)=\boxed{567\,\mathrm{mm}}\\[2pt]
+I_w=\textstyle\sum l\,y^2+2\,\frac{l_a^3}{12}=\boxed{1{,}361\cdot10^6\,\mathrm{mm^3}}\end{aligned}$\par\vspace{2pt}}{Método elástico; C-4}
+\paso{Fuerza por mm en la fibra superior}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_u=\frac{F_u}{L_w}+\frac{F_u\,(h/2+e)\,h/2}{I_w}\\[2pt]
+q_u=\frac{31\,196}{567}+\frac{31\,196\cdot180\cdot60}{1\,361\,316}\\[2pt]
+q_u=\boxed{303\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
+\paso{Resistencia del filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n=\phi\,0{,}6\,F_{EXX}\,0{,}707\,w\\[2pt]
+\phi r_n=0{,}75\cdot0{,}6\cdot480\cdot0{,}707\cdot8\\[2pt]
+\phi r_n=\boxed{1\,222\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 (J2-4), $k_{ds}=1$}
+\paso{Control ISO}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{q_u/(\nu\,0{,}707\,w)}{\sigma_w}=\frac{44{,}6}{125{,}2}=\boxed{0{,}36}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, tabla 10; I-7}
+\chequeo{Metal base: alma del HEB (AISC J4.1)}{Centrado, LC 55}{$605\,\mathrm{N/mm}$}{$1\,375\,\mathrm{N/mm}$}{0{,}44}{\okbox}
+\paso{Alma con un filete en cada cara}{Lado seguro: la fuerza de la fibra superior en toda el alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_a=2\,q_u=\boxed{605\,\mathrm{N/mm}}\\[2pt]
+\phi R=\min(0{,}9\,F_y\,t_w;\ 0{,}75\,F_u\,t_w)=\min(1\,375;\ 1\,658)=\boxed{1\,375\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 (J4-1), (J4-2)}
+\chequeo{HEB 120 en la punta: tracción y flexión (AISC H1.1)}{Centrado, LC 55}{$5{,}62\,\mathrm{kN\,m}$}{$34{,}9\,\mathrm{kN\,m}$}{0{,}18}{\okbox}
+\paso{Tracción y flexión del HEB}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_u}{\phi P_n}=\frac{31{,}2}{719}=0{,}043\\[2pt]
+\frac{P_u}{2\phi P_n}+\frac{M_u}{\phi M_n}=0{,}022+\frac{31\,196\cdot180}{34\,939\,800}=\boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 (H1-1b); C-6}
+\section{Condiciones para la testera del carro}
+\begin{itemize}\itemsep0pt
+\item Ninguna pieza de la testera ni del motorreductor puede sobresalir del frente de la carcasa del DRS 200 entre 64 y 120\,mm sobre el ala del HEB: el golpe debe darlo la carcasa.
+\end{itemize}
+\section{Supuestos}\label{sec:sup}
+\begin{itemize}\itemsep0pt
+\item S-055: el frente de la carcasa de fundición del DRS 200 admite $F=26{,}0\,\mathrm{kN}$ (sin $\nu$) por contacto directo con acero, sin paragolpes, en la banda de 56\,mm (sin chaflanes que la achiquen). A confirmar con el Fabricante.
+\item S-056: el variador del carro no pasa de 60\,Hz.
+\end{itemize}
+\section{Pendientes}
+\begin{itemize}\itemsep0pt
+\item Confirmación del Fabricante para S-055.
+\item Tope dibujado en el CAD del puente y verificado contra la testera del carro cuando tenga CAD.
+\end{itemize}
+\end{document}
