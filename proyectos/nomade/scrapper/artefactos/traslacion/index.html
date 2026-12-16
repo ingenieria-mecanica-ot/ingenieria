@@ -164,7 +164,7 @@ iframe{width:100%;height:85vh;border:1px solid var(--line);border-radius:6px;bac
 <iframe id="vista" title="Página de la pestaña"></iframe>
 </div>
 <script>
-const SRC={"vias":"paginas/vias.html?v=4425fbbc"};
+const SRC={"vias":"paginas/vias.html?v=3db41ad7"};
 const fr=document.getElementById('vista'), res=document.getElementById('resumen');
 function tema(){try{const d=fr.contentDocument; if(!d) return; const t=document.documentElement.getAttribute('data-theme'); if(t) d.documentElement.setAttribute('data-theme',t); else d.documentElement.removeAttribute('data-theme');}catch(e){}}
 function alto(){try{const y=scrollY; fr.style.height='300px'; const h=fr.contentDocument.documentElement.scrollHeight; fr.style.height=(Math.max(h,300)+20)+'px'; scrollTo(0,y);}catch(e){}}

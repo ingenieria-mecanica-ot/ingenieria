@@ -850,6 +850,8 @@ const BELOW={
  <div class="card" style="grid-column:1/-1"><h2>Topes de fin de carrera del carro</h2>
   <p class="note" style="border-left:3px solid var(--accent,#2e7d32);padding-left:8px"><b>Vigente (16 dic 2026, D-TR49):</b> chapa 1¼″ × 120 soldada a la punta del HEB 120. Memoria <span class="mono">tope-fin-carro/rev-0</span>: verifica; gobierna la flexión de la chapa, 0,61 (AISC) y 0,83 (control ISO).</p>
   <figure style="margin:10px 0"><figcaption class="small"><b>Vista lateral de la punta del riel del carro: la carcasa del DRS 200 golpea la chapa; la rueda queda 70 mm sobre la barra y la pestaña a 46 mm de la chapa (mm)</b></figcaption><img src="../planos/tope-carro-vista.png" alt="Chapa de 1¼ pulgada soldada a la punta del HEB 120, 120 mm sobre el ala y 15 bajo el ala inferior; la carcasa del bloque DRS 200 la toca; eje de la rueda a 170 mm de la chapa; la barra termina 100 mm antes" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+  <p class="small"><b>Plano de diseño A3</b> (fuente <span class="mono">memorias/tope-fin-carro/rev-0/plano.py</span>). <a href="../planos/plano-tope-fin-carro.pdf?v=1" target="_blank">Descargar el PDF</a>. El paragolpe de poliuretano va abulonado a la cara de la chapa: se dimensiona con el fabricante (energía ≥ 563 J por paragolpe a 60 Hz, fuerza final ≤ 26 kN).</p>
+  <figure style="margin:10px 0"><img src="../planos/tope-carro-plano.png?v=1" alt="Plano del tope de fin de carrera del carro: vista lateral de la punta del HEB 120 con la chapa de 1¼ pulgada y el filete z8, corte A-A y pieza" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
   <div class="cols2"><div><h3>Demanda</h3><ul>
    <li><b>Fuerza:</b> bloqueo de la traslación, ISO 5049-1 §3.3.4: F = 0,25 · 104,0 kN = 26,0 kN (2 ruedas de un riel, RISA V19_Roz sin ν; criterios del tope del puente, D-TR33). Con ν = 1,2: 31,2 kN.</li>
    <li><b>Sin amortiguador:</b> el carro va a 0,36 m/s con el variador a 60 Hz, menos de 0,5 m/s (ISO §3.3.7). Supuesto S-056.</li>
@@ -2995,7 +2997,7 @@ $('#tReset').onclick=resetCam;
 
 /* ---------- pestañas con hash ---------- */
 const TABS=['resumen','puente','carro','apoyo','presion'];
-const EXT={sujecion:'sujecion.html?v=b92c4835',garras:'garras.html?v=9e325b17',tope:'tope.html?v=b9efb9ef',via:'via-apoyo.html?v=f9b57b75'};
+const EXT={sujecion:'sujecion.html?v=b92c4835',garras:'garras.html?v=9e325b17',tope:'tope.html?v=76ce4909',via:'via-apoyo.html?v=f9b57b75'};
 function extFit(){const f=document.getElementById('extFrame');try{const d=f.contentDocument;const t=document.documentElement.getAttribute('data-theme');if(t)d.documentElement.setAttribute('data-theme',t);else d.documentElement.removeAttribute('data-theme');f.style.height='300px';const h=d.documentElement.scrollHeight;f.style.height=(Math.max(h,300)+20)+'px';}catch(e){}}
 document.getElementById('extFrame').addEventListener('load',()=>{extFit();setTimeout(extFit,800);try{new ResizeObserver(extFit).observe(document.getElementById('extFrame').contentDocument.body);}catch(e){}});
 new MutationObserver(extFit).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

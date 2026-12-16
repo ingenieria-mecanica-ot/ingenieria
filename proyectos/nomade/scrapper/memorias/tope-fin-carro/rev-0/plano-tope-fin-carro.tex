@@ -1,0 +1,130 @@
+\documentclass[10pt]{article}
+\usepackage[a3paper,landscape,margin=8mm]{geometry}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}\usepackage{amsmath,amssymb}\usepackage[spanish]{babel}\usepackage{graphicx}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+\usepackage{tikz}\usepackage{shigley-tikz}\usepackage{array,tabularx,booktabs}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\simfil}[3]{% filete ISO 2553 sistema A: punta (#1), texto #2 arriba, #3 abajo
+\draw[ext] (#1) -- ++(-14,14) -- ++(-30,0); \draw[line width=0.5pt] ($(#1)+(-24,14)$) -- ++(0,5) -- ++(5,-5) -- cycle;
+\node[font=\footnotesize, anchor=south east] at ($(#1)+(-25,14)$) {#2}; \node[font=\scriptsize, anchor=north east] at ($(#1)+(-25,13.4)$) {#3};}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+\useasboundingbox (0,0) rectangle (400,277);
+\draw[line width=0.8pt] (0,0) rectangle (400,277);
+% ---------------- VISTA LATERAL, 1:2 ----------------
+\begin{scope}[shift={(150,120)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-250,292) {VISTA LATERAL \quad (1:2)};
+\draw[perfil] (-250,0) rectangle (0,120);
+\draw[sg/fina] (-250,11) -- (0,11) (-250,109) -- (0,109);
+\draw[chapa vista] (-250,120) rectangle (-100,177.15);
+\draw[sg/visible] (-250,-6) .. controls (-256,40) and (-244,120) .. (-250,183.15);
+\draw[chapa] (0,-15) rectangle (31.75,240);
+\sgfilete{0,120}{90}{180}{8}
+\sgfilete{0,0}{-90}{180}{8}
+\sgfilete{0,109}{-90}{180}{8}
+\sgfilete{0,11}{90}{180}{8}
+\draw[eje gris] (-260,60) -- (45,60);
+\sgcota{0,240}{31.75,240}{0.6}{31,75 (1¼″)}
+\sgcota{31.75,240}{31.75,120}{0.8}{120}
+\sgcota{31.75,120}{31.75,0}{0.8}{120}
+\sgcota{31.75,0}{31.75,-15}{0.8}{15}
+\sgcota{31.75,240}{31.75,-15}{1.6}{255}
+\sgcota{-100,177.15}{0,177.15}{0.5}{100}
+\draw[ext] (-170,150) -- (-200,205) node[rotulo pieza, above] {barra □2¼″};
+\draw[ext] (-170,40) -- (-215,-12) node[rotulo pieza, left] {HEB 120};
+\draw[ext] (16,225) -- (-25,262) node[rotulo pieza, left] {1};
+\draw[sg/oculta] (31.75,183.95) rectangle (91.75,240);
+\draw[ext] (91.75,211.975) -- (75,265) node[rotulo pieza, above, align=center] {paragolpe de poliuretano\\(a definir, nota 5)};
+\simfil{-2,124}{z8}{z8}
+\node[rotulo, anchor=north west, align=left] at (-250,-28) {Filete z8 en el contorno de la punta del HEB:\\alas por fuera y por dentro y las dos caras del alma.\\Las puntas de las alas quedan a ras, sin soldar.};
+\end{scope}
+% ---------------- CORTE A-A, 1:2 ----------------
+\begin{scope}[shift={(228,120)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-60,292) {CORTE A--A \quad (1:2)};
+\node[font=\scriptsize, anchor=west] at (-60,282) {(junto a la chapa, mirando hacia la punta)};
+\draw[chapa vista] (-60,-15) rectangle (60,240);
+\fill[soldadura] (-60,120) rectangle (60,128);
+\fill[soldadura] (-60,0) rectangle (60,-8);
+\fill[soldadura] (-60,101) rectangle (-3.25,109) (3.25,101) rectangle (60,109);
+\fill[soldadura] (-60,11) rectangle (-3.25,19) (3.25,11) rectangle (60,19);
+\fill[soldadura] (-11.25,11) rectangle (-3.25,109) (3.25,11) rectangle (11.25,109);
+\draw[perfil corte] (-60,0) -- (60,0) -- (60,11) -- (3.25,11) -- (3.25,109) -- (60,109) -- (60,120) -- (-60,120) -- (-60,109) -- (-3.25,109) -- (-3.25,11) -- (-60,11) -- cycle;
+\draw[sg/oculta] (-28.575,120) rectangle (28.575,177.15);
+\draw[eje] (0,-30) -- (0,250);
+\sgcota{-60,240}{60,240}{0.6}{120}
+\sgcota{60,240}{60,-15}{0.8}{255}
+\draw[ext] (28.575,177.15) -- (45,215) node[rotulo pieza, above, align=center] {barra, termina\\100 antes};
+\node[rotulo, anchor=north, align=center] at (0,-28) {Relleno oscuro:\\filete z8 (ítem 2)};
+\end{scope}
+% ---------------- PIEZA 1, 1:2 ----------------
+\begin{scope}[shift={(320,120)},x=0.5mm,y=0.5mm]
+\node[font=\bfseries, anchor=west] at (-60,292) {PIEZA 1 \quad (1:2)};
+\draw[chapa vista] (-60,0) rectangle (60,255);
+\draw[chapa corte] (80,0) rectangle (111.75,255);
+\sgcota{-60,255}{60,255}{0.6}{120}
+\sgcota{-60,0}{-60,255}{0.8}{255}
+\sgcota{80,255}{111.75,255}{0.6}{31,75}
+\node[rotulo, anchor=north] at (0,-8) {Chapa 1¼″ × 120 × 255};
+\node[rotulo, anchor=north, align=center] at (96,-8) {espesor};
+\end{scope}
+% ---------------- LISTA, NOTAS Y RÓTULO ----------------
+\node[anchor=north west, font=\footnotesize] at (10,84) {\begin{tabular}{@{}c l c l@{}}\toprule
+Ítem & Pieza & x tope & Material\\\midrule
+1 & Chapa 1¼″ × 120 × 255 (corte recto, sin mecanizar) & 1 & F-24 (U 500-503)\\
+2 & Filete z8 en el contorno de la punta del HEB 120 & 1 & Alambre clase 70\\\bottomrule
+\end{tabular}};
+\node[anchor=north west, font=\footnotesize] at (10,60) {\begin{tabular}{@{}l c@{}}\toprule
+Ubicación & Cantidad\\\midrule
+Punta de cada riel HEB 120 del carro & 4\\\bottomrule
+\end{tabular}};
+\node[anchor=north west, font=\footnotesize, text width=150mm, align=left] at (150,84) {\textbf{Notas}\\[1mm]
+1. La chapa se suelda a la punta del HEB 120 de cada riel del carro, con el borde inferior 15 mm por debajo del ala inferior y el superior 120 mm por encima del ala superior.\\
+2. Filete z8 en todo el contorno de la punta del HEB, salvo las cuatro puntas de las alas, que quedan a ras de la chapa. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41).\\
+3. La barra □2¼″ termina 100 mm antes de la punta del HEB (D-TR48). El bloque DRS 200 golpea la chapa con la carcasa; la rueda queda 70 mm dentro de la barra.\\
+4. Verificación: memoria tope-fin-carro Rev. 0 (gobierna la flexión de la chapa, DCR 0,61 AISC). Cotas en mm.\\
+5. Paragolpe de poliuretano abulonado a la cara de la chapa, en la franja de contacto de la carcasa del DRS 200 (de 184 a 240 mm sobre el ala inferior): energía $\ge$ 563\,J y fuerza final $\le$ 26\,kN. Medidas, fijación y alto de la chapa se ajustan con el dato del fabricante.};
+\draw (245,0) rectangle (400,22);
+\node[anchor=west] at (247,11) {\includegraphics[height=14mm]{/home/user/ingenieria/plantillas/marca/laurus-logo-color.png}};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 16 dic 2026 · Escalas indicadas · A3};
+\end{tikzpicture}
+\end{document}
