@@ -149,7 +149,8 @@ mjx-container{color:inherit}
 
 <section class="viewer" aria-label="Visor 3D de la estructura V5" style="margin-top:14px">
 <div class="row" id="e5v"><span class="lbl">Vista</span><button data-e5v="gen" class="on">General</button><button data-e5v="fre">Frente (XY)</button><button data-e5v="lat">Lateral (ZY)</button><button data-e5v="pla">Planta (XZ)</button></div>
-<div class="row" id="e5c"><span class="lbl">Color</span><button data-e5c="s" class="on">Perfil</button><button data-e5c="m">Módulo</button><button data-e5c="t">Tipo</button><span class="lbl" style="margin-left:10px">Estado</span><button data-e5e="hoy" class="on">HOY (V5)</button><button data-e5e="pro">PROPUESTA</button><button id="e5lb">Rótulos</button><button id="e5rg" class="on">Redler y vínculos</button></div>
+<div class="row" id="e5c"><span class="lbl">Color</span><button data-e5c="s" class="on">Perfil</button><button data-e5c="m">Módulo</button><button data-e5c="t">Tipo</button><span class="lbl" style="margin-left:10px">Estado</span><button data-e5e="hoy" class="on">HOY (V5)</button><button data-e5e="pro">PROPUESTA</button><button data-e5e="reg">Regulación (cilindros)</button><button id="e5lb">Rótulos</button><button id="e5rg" class="on">Redler y vínculos</button></div>
+<div class="row" id="e5r" style="display:none"><span class="lbl">Giro en J1</span><input type="range" id="e5a" min="-1.5" max="1.5" step="0.05" value="0" style="width:260px" aria-label="Giro del redler alrededor de J1, en grados"><span id="e5ao" class="mono small"></span></div>
 <div id="e5" style="position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none"><div class="msg" id="e5msg">Cargando…</div></div>
 <div id="e5i" class="small" style="font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px">Pasá el mouse sobre una pieza para ver su marca, el largo y las barras de RISA que la forman.</div>
 <div class="legend" id="e5lg"></div>
@@ -218,6 +219,16 @@ mjx-container{color:inherit}
 <div class="box"><b>Orden de magnitud del peso</b><ul><li>Tubos: 1082 kg en total. Sin el canasto quedan 691 kg, dentro del rango de 700 a 1000 kg una vez que se suman cartelas, sillas y testeras.</li><li>Cargas del V5: redler 45 kN en (0; 2759; 1676), que coincide con 4500 kg. Contrapeso 35 kN en (0; 1850; −1500), que es el mínimo.</li></ul></div>
 </div>
 
+<h3 style="margin-top:18px">Regulación de altura de la punta: cilindros de montaje (D-CR1, 16/12)</h3>
+<p class="small">En el visor, el botón «Regulación (cilindros)» muestra la propuesta. Con «Giro en J1» se ve cómo se mueven el redler y los cilindros. Geometría esquemática tomada de los nudos del V5: J1 en (±612,5; 3000; 750), J2 en (±612,5; 4395; 165) y la punta en (±612,5; 447; 3510).</p>
+<div class="tbl"><table><thead><tr><th></th><th>HOY (registrado el 9/12)</th><th>PROPUESTA (16/12)</th></tr></thead><tbody>
+<tr><td>J1 (unión inferior)</td><td>Caja del fabricante con 4 M20 en colisos cortos. Funciona como pivote.</td><td>Buje pivote, que es el eje de giro del redler.</td></tr>
+<tr><td>Cómo se mueve la punta</td><td>Tornillos de empuje en J2, a mano.</td><td>Un cilindro hidráulico de doble efecto por lado, con ojal en los dos extremos. Va de la torre (nudo y = 4100, z = −250) a una oreja de la silla de J2, junto a M104 y M105.</td></tr>
+<tr><td>Qué sostiene la carga en servicio</td><td>Los 4 M20 pretensados en los colisos en arco de J2.</td><td>Igual que hoy. El cilindro solo mueve la punta en el montaje; después se aprietan los M20 y se descarga. No queda aceite en el camino de la carga (decisión del 16/12).</td></tr>
+<tr><td>Carrera</td><td>±13,4 mm en J2, que dan ±35 mm en la punta.</td><td>Para ±65 mm en vertical en la punta (presupuesto de altura) el redler gira ±1,35° alrededor de J1. J2 se mueve ±35,6 mm y el cilindro se estira o se acorta ±34,8 mm. Con una carrera de 100 mm hay margen.</td></tr>
+<tr><td>Fuerza del cilindro</td><td>—</td><td>Orden de magnitud, con J2 suelto en el montaje: el redler pesa 45 kN con un brazo de 926 mm desde J1, o sea 41,7 kN·m. El cilindro trabaja con un brazo de 1476 mm, así que hacen falta 28,2 kN entre los dos, 14,1 kN por cilindro. Con una camisa de 63 mm a 160 bar se llega a 49,9 kN. <b>A confirmar con la corrida de RISA del caso de montaje.</b></td></tr>
+<tr><td>Hay que cerrar</td><td>Colisos en arco: el borde de los colisos superiores de J2 da 142 % (abierto).</td><td>El largo de los colisos en arco (±36 mm en J2). Las orejas del cilindro en la torre y en la silla del fabricante, a consultar con él. Válvula pilotada en el cilindro, para que el redler no baje si se rompe una manguera durante el montaje. Catálogo (Moro o Exapol) para elegir el modelo.</td></tr>
+</tbody></table></div>
 <h3 style="margin-top:18px">Para aplicar en el V5 (lo registrado en este artefacto)</h3>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>V5 hoy</th><th>Registrado</th><th>Acción</th></tr></thead><tbody>
 <tr><td>Marcos laterales</td><td>x = ±612,5 (ejes)</td><td>x = ±640, modificable (sección Contrapeso)</td><td>Definir uno. Con ±612,5 el canasto mide 1225 entre ejes, y las losas son de 1100×640.</td></tr>
@@ -891,9 +902,23 @@ const SC={'12':0xb0372b,'80':0x2f6f9f,'50':0x4f9a4a},MC={A:0x2f6f9f,B:0x0a6836,C
 const codes=[...new Set(E5.P.map(p=>p.c))];const TC=c=>new THREE.Color().setHSL((codes.indexOf(c)*0.137)%1,.55,.5);
 const grp=new THREE.Group(),gr=new THREE.Group();sc.add(grp,gr);let mode='s',est='hoy',labs=[];
 const lnm=new THREE.LineDashedMaterial({color:0x999999,dashSize:.05,gapSize:.03});
-for(const r of E5.R){const g=new THREE.BufferGeometry().setFromPoints([v3(r[0]),v3(r[1])]);const l=new THREE.Line(g,lnm);l.computeLineDistances();gr.add(l)}
-for(const [p,t] of [[[0,2759,1676],'Redler 45 kN'],[[0,1850,-1500],'Contrapeso 35 kN']]){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),new THREE.MeshStandardMaterial({color:0xb0372b}));s.position.copy(v3(p));gr.add(s)}
+const J1v=v3([0,3000,750]),piv=new THREE.Group(),grR=new THREE.Group();piv.position.copy(J1v);grR.position.copy(J1v).multiplyScalar(-1);piv.add(grR);gr.add(piv);
+const isR=r=>!r.some(q=>Math.abs(Math.abs(q[0])-1250)<1||q[2]<-1000);
+for(const r of E5.R){const g=new THREE.BufferGeometry().setFromPoints([v3(r[0]),v3(r[1])]);const l=new THREE.Line(g,lnm);l.computeLineDistances();(isR(r)?grR:gr).add(l)}
+for(const [p,t] of [[[0,2759,1676],'Redler 45 kN'],[[0,1850,-1500],'Contrapeso 35 kN']]){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),new THREE.MeshStandardMaterial({color:0xb0372b}));s.position.copy(v3(p));(p[2]>0?grR:gr).add(s)}
+const gC=new THREE.Group();sc.add(gC);let ang=0;
+const cyl=(a,b,rad,col)=>{const L=a.distanceTo(b),m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,L,20),new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.3}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());return m};
+const regBuild=()=>{gC.clear();piv.rotation.x=0;if(est!='reg')return;const th=ang*Math.PI/180;piv.rotation.x=-th;
+const J2=v3([0,4395,165]).sub(J1v).applyAxisAngle(new THREE.Vector3(1,0,0),-th).add(J1v);
+for(const sx of [1,-1]){const x=sx*.7625,A=v3([0,4100,-250]);A.x=x;const B=J2.clone();B.x=x;const u=B.clone().sub(A).normalize(),C=A.clone().add(u.clone().multiplyScalar(.30));gC.add(cyl(A,C,.045,0xd9a400),cyl(C,B,.02,0xb9c2c8));
+for(const P of [A,B]){const e=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshStandardMaterial({color:0x333333}));e.position.copy(P);gC.add(e)}
+const bu=cyl(new THREE.Vector3(sx*.56,J1v.y,J1v.z),new THREE.Vector3(sx*.68,J1v.y,J1v.z),.06,0xd85a30);gC.add(bu)}
+const tip=v3([0,447,3510]).sub(J1v),dTip=tip.clone().applyAxisAngle(new THREE.Vector3(1,0,0),-th).sub(tip);
+const L0=v3([0,4395,165]).distanceTo(v3([0,4100,-250])),L=J2.distanceTo(v3([0,4100,-250]));
+document.getElementById('e5ao').textContent=`${ang.toFixed(2).replace('.',',')}° · punta ${(dTip.y*1000).toFixed(0)} mm en vertical · cilindro ${((L-L0)*1000).toFixed(1).replace('.',',')} mm`};
+document.getElementById('e5a').oninput=e=>{ang=+e.target.value;regBuild()};
 const build=()=>{grp.clear();labs.forEach(l=>l.d.remove());labs=[];
+regBuild();document.getElementById('e5r').style.display=est=='reg'?'':'none';
 for(const p of E5.P){let s=p.s;const ids=p.r.split('+');let chg=false;if(est=='pro'&&PRO[ids[0]]){s=PRO[ids[0]];chg=true}
 let a=p.a.slice(),b=p.b.slice();if(est=='pro'&&ids[0]=='M165'){if(Math.abs(a[0]+625)<1)a[0]=-612.5;if(Math.abs(b[0]+625)<1)b[0]=-612.5}
 const A=v3(a),B=v3(b),L=A.distanceTo(B),w=(s=='12'?120:+s)/1000;
