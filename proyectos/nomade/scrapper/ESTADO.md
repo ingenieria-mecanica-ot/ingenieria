@@ -11,7 +11,7 @@
 2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31): 7 posiciones del carro × contrapeso 27,5 y 40 kN. El 8 dic a la noche se recalcularon con V19 casi todas las memorias, en tres sesiones en paralelo: la lista con la última revisión de cada una y dónde está es `memorias/INDICE.md`. **Siguen con cargas viejas:** carro, contrapeso, carro–redler, rueda–riel y garra del carro, y nudos en IDEA. Todo sigue "a verificar" (D-30) hasta revisarlo bajo las normas 2.0.
 3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
 4. **Dónde está la última versión de cada memoria:** `memorias/INDICE.md`. Seis están en el repo; las de uniones siguen en el chat «IDEA Statica y RISA 3D».
-5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; un solo bulón en todo el puente (M20×60 10.9); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
+5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; bulones M20 10.9 EN 14399-4 en tres largos: ×45 bridas a la testera, ×50 empalme del riel, ×60 pasantes (D-114); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
 
 ## 1. Puente (estructura)
 
@@ -67,7 +67,13 @@
 - **Definido:** todo lo que está en contacto o a ≤ 2 mm se suelda; cartelas con recorte de 14 mm a 45° sin soldar; cartelas rectas y chapas de cierre del riel ya cortadas, se usan como están.
 - **V19 (nudos soldados Rev. 6, 8 dic, chat «IDEA Statica y RISA 3D», A VERIFICAR):** cordones 68 % por ISO 5049-1, 67 % por CIRSOC 301 y 66 % por Shigley. IDEA StatiCa Rev. 3 (25 nov, 10 nudos, cargas anteriores): soldaduras ≤ 80,5 %.
 - **Pared de los tubos:** los chequeos por el manual CIDECT quedaron fuera (D-29). Ese modo de falla se verifica por CIRSOC 301 / AISC 360-22 o con IDEA: pendiente. Referencia de la Rev. 6 con CIDECT: 150 % bajo la cartela de las diagonales y 112–114 % en los cruces en X.
-- **Falta:** fatiga y verificación completa de todos los nudos con V19, incluidos los de IDEA.
+- **V19_V2/Roz, AISC 360-22 rige (14 dic, memorias Rev. 0 a revisión, `memorias/puente/`):**
+  - Barras (puente entero): estática 0,76 (HEB), UC de control 0,82; fatiga: extremos de R-ALA y cartelas sobre el riel 1,48 hoy, 0,94 con la propuesta D-53 (pendiente de aprobación).
+  - Nudo A (cordón inferior, 16): estática 0,89 (pared superior del cordón bajo G8); fatiga del cordón en el extremo de G8/G5 1,01 hoy (0,97 sin la corrida de 40 kN), 0,68 con D-53.
+  - Nudo B (riel HEB, 16): **G8 no verifica fuera de su plano (Whitmore 1,31)**: propuesta nervio soldado o liberar el giro en RISA (decisión de Fede pendiente); riel en el extremo de G8/G5 1,48 hoy, 0,94 con D-53; filete G4–transversal a fatiga 1,00.
+  - Nudos C, D, E, F, F2 (montantes y cruces, sin chapas): verifican (máx. 0,62 fatiga del filete de la diagonal interrumpida en D).
+  - Supuestos nuevos: S-PN1 (estación del cordón en el extremo de chapa), S-PN2 (corrida «Rueda izq. – centro der.» con 40 kN).
+- **Falta:** nudos de extremo y de la junta central (G9, G6, G7, G1, G2, G5, placas BLT, EI/HI, R/P), uniones abulonadas U1–U7, revisión independiente de cada memoria, OK de D-53 y decisión sobre G8 del nudo B.
 
 ## 7. Vía del puente (piso)
 

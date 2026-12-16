@@ -1,0 +1,614 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Junta del larguero inferior (UA-1)}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) --- unión central}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Junta del larguero inferior UA-1} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\usepackage{shigley-tikz}
+\definecolor{banda}{HTML}{EEF4EF}
+
+\begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\small
+\begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Estática (AISC 360-22): Bloque de corte de EI & 0{,}86 & \cumple\\
+\textbf{Estática (AISC 360-22): Bloque de corte del par de HI} & 0{,}89 & \cumple\\
+Estática (AISC 360-22): EI sola, sección bruta: tracción y flexión & 0{,}70 & \cumple\\
+Estática (AISC 360-22): EI, sección neta: tracción y flexión & 0{,}88 & \cumple\\
+Estática (AISC 360-22): Par de HI, sección neta: tracción y flexión & 0{,}71 & \cumple\\
+Estática (AISC 360-22): Par de HI solas (tramo libre): tracción y flexión & 0{,}63 & \cumple\\
+Fatiga (ISO 5049-1 §7): EI, sección neta (agujeros) & 1{,}01 & \nocumple\\
+Fatiga (ISO 5049-1 §7): EI en la boca del larguero E (fin de los filetes) & 2{,}10 & \nocumple\\
+Fatiga (ISO 5049-1 §7): HI en la boca del larguero H (fin de los filetes) & 1{,}22 & \nocumple\\
+Fatiga (ISO 5049-1 §7): Larguero en el fondo de la ranura & 1{,}09 & \nocumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas, control y fatiga)\\
+Cargas & RISA-3D V19\_Roz (estática) y V19\_V2 (fatiga), contrapeso 35~kN\\
+Geometría & STEP del 7 dic 2026 (\texttt{cad/10.03 - Scrapper.STEP})\\
+Cálculo & \texttt{puente/uniones/UA1-junta-EIHI/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA1-01 (filetes en las ranuras), S-UA1-02 (superficies de contacto), S-PN2 (corrida con contrapeso 40~kN), S-U08 (análisis directo de RISA); interpretaciones I-UA1-01 a I-UA1-08 a aprobar. \textbf{La fatiga no verifica en cinco puntos (sección~\ref{sec:fat}).}\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la junta del larguero inferior en la unión central del puente recuperador (UA-1): la lengüeta EI de ½″ de una mitad entra entre las dos chapas HI de ¼″ (horquilla) de la otra mitad y se une con 8 bulones M20 10.9 pretensados. Hay dos juntas iguales, una por reticulado ($z=\pm750$ en el modelo estructural).
+\begin{itemize}[nosep,leftmargin=1.3em]
+\item \textbf{Piezas:} EI, dos HI, 8 bulones M20 10.9 con tuerca y dos arandelas templadas, y los filetes de cada chapa en las ranuras de su larguero 120$\times$120$\times$6,35.
+\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro en cada chapa, bloque de corte, chapas (tracción, flexión y corte en cada sección crítica), filetes y pared del larguero junto al filete, reglas geométricas, y fatiga de chapas, filetes y larguero.
+\item \textbf{Fuera del alcance:} los largueros como barras (memorias de barras), los nudos soldados junto a la unión central y las llaves de las columnas (memorias propias).
+\end{itemize}
+\begin{table}[H]\centering\small
+\caption{Revisiones.}
+\begin{tabular}{@{}llp{11cm}@{}}\toprule
+Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 15 dic 2026 & Emisión inicial: estática por AISC 360-22 con control ISO 5049-1 y fatiga por ISO 5049-1 §7\\
+\bottomrule\end{tabular}\end{table}
+\section{Normas y documentos}
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.}
+\begin{tabular}{@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}}\toprule
+Norma (edición) & Uso & Rol\\\midrule
+AISC 360-22 & J3.3 (t.J3.3M), J3.4, J3.5 (t.J3.4M), J3.6, J3.7 (t.J3.2), J3.8, J3.9 (t.J3.1M), J3.10, J3.11a, J4.1, J4.2, J4.3, J4.5 con F11.1, H2, J2.4 (t.J2.5) & Rige\\
+ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16); §7.2.1, §7.3 (t.18: W12, W21, 442, 443; t.21; t.24) & Cargas, control y fatiga\\
+IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas\\
+IRAM-IAS U 500-218:2004 & t.2: tubo grado I; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-94) & Material del larguero\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control y fatiga), D-06 (superficies sin granallar), precarga 155\,kN (ISO 5049-1 t.14, decisión del 9 dic) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+
+\textbf{Interpretaciones (a aprobar).}
+\begin{enumerate}[nosep,leftmargin=1.6em]
+\item[I-UA1-01] Deslizamiento (J3.9): $T_b=155$\,kN, la precarga que se aplica (ISO 5049-1 t.14), y $D_u=1{,}00$ (J3.9 admite otro $D_u$ con aprobación): la precarga media instalada es la controlada, no la de la t.J3.1M.
+\item[I-UA1-02] Bulón M20 10.9 en la t.J3.2 como Grupo 144 ($F_{nt}=750$, $F_{nv}=450$\,MPa, rosca en los planos de corte): la clase 10.9 tiene $R_m=1000$\,MPa (ISO 5049-1 §6.3.1.3), menos que los 1040\,MPa del Grupo 150. No depende del largo de rosca.
+\item[I-UA1-03] La junta física ($|u|\le79$\,mm, entre las bocas de los largueros) está entre los puntos donde llegan las otras barras ($|u|\ge104$\,mm, cartelas G2 y G9 del STEP): le corresponde el tramo de RISA entre los nudos $x=\pm63$ (barras M637--M640), sin cargas intermedias. Los momentos en cada sección salen de ese tramo con su propio corte. El sentido de $u$ (STEP) respecto de $x$ (RISA) no está definido: se evalúan los dos y gobierna el peor.
+\item[I-UA1-04] El momento $M_y$ pasa de EI al par de HI como una cupla de fuerzas en los dos planos de rozamiento (brazo $t^{EI}+t^{HI}$, juego cerrado), repartida por igual entre los 8 bulones. La tracción de cada bulón suma $V_z$, $T$ y $M_y$ en valor absoluto (lado seguro).
+\item[I-UA1-05] Par de HI (sección neta y tramo libre de 28\,mm): $M_y$ como cupla axial entre las dos HI, con sus extremos fijos al larguero H y al paquete apretado; $V_z$ por flexión doble de cada HI en el tramo libre. Se informa además el caso de chapas sueltas. En EI, $M_y$ lo toma EI sola en la sección neta (lado seguro); el paquete EI\,+\,2\,HI se informa como control.
+\item[C-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 (curva W1) y HI caso W21 (curva W2), ISO 5049-1 t.18. Las curvas W1 y W2 de la t.21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}); rige además el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101).
+\item[I-UA1-07] Chapas a tracción y flexión: H2-1 con $F_{cb}=\phi_b M_n/S$ y $M_n=F_yZ\le1{,}6F_yS$ (J4.5 y F11.1). En la sección neta (rotura), $\phi=0{,}75$ y $F_u$ en los tres términos, con módulo resistente neto elástico (lado seguro).
+\item[I-UA1-08] Aplastamiento y desgarro: $l_c$ en la dirección de la fuerza, el menor de los dos sentidos; deformación en servicio considerada (J3-6a, J3-6c).
+\end{enumerate}
+\section{Datos de entrada}
+Geometría medida en el STEP (\texttt{medir.py} $\rightarrow$ \texttt{geom.json}); materiales de la Decisión interna D-94; esfuerzos del modelo estructural. Ejes de la junta: $u$ a lo largo del larguero (origen en la unión central, EI del lado $u<0$), $v$ vertical (origen en el eje del larguero), $w$ lateral.
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\fill[perfil] (-7.740,-1.080) rectangle (-1.422,1.080); \fill[perfil] (1.422,-1.080) rectangle (7.740,1.080);
+\draw[sg/visible] (-7.740,-1.080) -- (-1.422,-1.080) -- (-1.422,1.080) -- (-7.740,1.080);
+\draw[sg/visible] (7.740,-1.080) -- (1.422,-1.080) -- (1.422,1.080) -- (7.740,1.080);
+\draw[sg/fina,decorate,decoration={zigzag,amplitude=1pt,segment length=4pt}] (-7.740,-1.080) -- (-7.740,1.080);
+\draw[sg/fina,decorate,decoration={zigzag,amplitude=1pt,segment length=4pt}] (7.740,-1.080) -- (7.740,1.080);
+\draw[chapa vista,fill opacity=0.85] (-2.862,2.070) -- (-2.862,1.080) -- (-6.822,1.080) -- (-6.822,-1.080) -- (-2.142,-1.080) -- (-1.422,-2.070) -- (0.689,-2.070) -- (0.918,-1.841) -- (0.918,1.841) -- (0.689,2.070) -- cycle;
+\draw[sg/oculta] (6.822,-1.080) -- (6.822,1.080) -- (2.862,1.080) -- (2.862,2.070) -- (-1.049,2.070) -- (-1.278,1.841) -- (-1.278,-1.841) -- (-1.049,-2.070) -- (1.422,-2.070) -- (2.142,-1.080) -- cycle;
+\draw[sg/visible,fill=white] (-0.702,-1.512) circle (0.198);
+\draw[sg/visible,fill=white] (-0.702,-0.504) circle (0.198);
+\draw[sg/visible,fill=white] (-0.702,0.504) circle (0.198);
+\draw[sg/visible,fill=white] (-0.702,1.512) circle (0.198);
+\draw[sg/visible,fill=white] (0.288,-1.512) circle (0.198);
+\draw[sg/visible,fill=white] (0.288,-0.504) circle (0.198);
+\draw[sg/visible,fill=white] (0.288,0.504) circle (0.198);
+\draw[sg/visible,fill=white] (0.288,1.512) circle (0.198);
+\draw[eje] (-7.740,0.000) -- (7.740,0.000);
+\node[rotulo pieza] at (-5.400,-0.450) {EI (dentro del larguero E)};
+\node[rotulo pieza] at (5.400,-0.450) {HI (dentro del larguero H)};
+\node[rotulo pieza] at (-6.480,0.540) {larguero E}; \node[rotulo pieza] at (6.480,0.540) {larguero H};
+\sgcota{-0.702,2.070}{0.288,2.070}{0.5}{55}
+\sgcota{0.288,2.070}{0.918,2.070}{0.5}{35}
+\sgcota{-1.278,2.070}{-0.702,2.070}{0.5}{32}
+\sgcota{0.918,-2.070}{1.422,-2.070}{-0.5}{28}
+\sgcota{-1.422,-2.070}{-1.278,-2.070}{-0.5}{8}
+\sgcota{-6.822,-1.080}{-1.422,-1.080}{-1.6}{300}
+\sgcota{1.422,-1.080}{6.822,-1.080}{-1.6}{300}
+\sgcota{1.170,1.512}{1.170,2.070}{0.0}{31}
+\sgcota{-1.080,-2.070}{-1.080,2.070}{0.0}{230}
+\draw[sg/fina] (-4.500,1.080) -- (-4.500,2.610) -- (-2.700,2.610);
+\fill (-3.690,2.610) -- (-3.510,2.610) -- (-3.600,2.754) -- cycle;
+\node[rotulo,anchor=south] at (-4.176,2.628) {z5}; \node[rotulo,anchor=south] at (-3.060,2.628) {300};
+\end{tikzpicture}
+\caption{Junta vista de costado (escala aprox. 1:5,5; cotas en mm, desde bordes de pieza). EI en vista, HI en líneas ocultas (está del lado del observador y se omite para ver EI), agujeros $\varnothing22$. Filas a 56\,mm, columnas a 55\,mm. Filete z5 (Supuesto S-UA1-01) en cada ranura, arriba y abajo, a lo largo de los 300\,mm de chapa dentro de cada larguero (ISO 2553, sistema A).}\label{fig:elev}
+\end{figure}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\draw[chapa corte] (-0.635,-3.500) rectangle (0.635,3.500);
+\draw[chapa corte inv] (-1.370,-3.500) rectangle (-0.735,3.500);
+\draw[chapa corte inv] (0.735,-3.500) rectangle (1.370,3.500);
+\fill[white] (-4.000,-1.100) rectangle (4.000,1.100);
+\draw[bulon] (-1.770,-1.000) rectangle (1.770,1.000);
+\draw[arandela] (-1.770,-2.000) rectangle (-1.370,2.000); \draw[arandela] (1.370,-2.000) rectangle (1.770,2.000);
+\draw[hex] (-3.020,-1.700) rectangle (-1.770,1.700); \draw[hex] (1.770,-1.700) rectangle (3.570,1.700);
+\draw[eje] (-4.500,0.000) -- (4.500,0.000);
+\node[rotulo pieza] at (0.000,4.100) {EI}; \node[rotulo pieza] at (-1.052,4.100) {HI}; \node[rotulo pieza] at (1.052,4.100) {HI};
+\sgcota{-1.370,-3.500}{-0.735,-3.500}{-0.5}{6{,}35}
+\sgcota{-0.635,-3.500}{0.635,-3.500}{-1.1}{12{,}7}
+\sgcota{-0.735,3.000}{-0.635,3.000}{0.4}{1{,}0}
+\end{tikzpicture}
+\caption{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de 1{,}0\,mm por lado (STEP), que el apriete cierra. Bulón M20 ISO 7412, dos arandelas de 4\,mm y tuerca (STEP).}\label{fig:corte}
+\end{figure}
+\begin{table}[H]\centering\footnotesize
+\caption{Datos de entrada por pieza.}
+\begin{tabular}{@{}p{5.0cm}p{2.3cm}p{4.3cm}p{3.6cm}@{}}\toprule
+Dato & Símbolo & Valor & Origen\\\midrule
+Espesor de EI / de cada HI & $t^{EI}$ / $t^{HI}$ & 12{,}70 / 6{,}35 mm & CAD (STEP)\\
+Ancho de las chapas & $b$ & 230 mm & CAD\\
+Agujeros (estándar) & $d_h$ & 22 mm & CAD; AISC t.J3.3M\\
+Filas / columnas de bulones & $v_i$ / $u_i$ & $\pm84$, $\pm28$ / -39 y 16 mm & CAD\\
+Centroide del grupo & $u_c$ & -11{,}5 mm & CAD\\
+EI / HI (extensión en $u$) & — & -379 a 51 / -71 a 379 mm & CAD\\
+Bocas de los largueros E / H & $u_E$ / $u_H$ & -79 / 79 mm & CAD\\
+Juego EI--HI & $g$ & 1{,}00 mm por lado & CAD\\
+Separación entre planos medios de las HI (libre / apretado) & $s_o$ / $s_c$ & 21{,}05 / 19{,}05 mm & CAD / $t^{EI}+t^{HI}$\\
+Agarre (juego cerrado) & $l_g$ & 33{,}4 mm & CAD\\
+Chapas F-24: fluencia / rotura & $F_y$ / $F_u$ & 235 / 360 MPa & D-94 (IRAM-IAS U 500-42 t.1)\\
+Larguero 120$\times$120$\times$6,35 grado I & $F_y^{L}$ / $F_u^{L}$ / $t^{L}_d$ & 205 / 310 MPa / 5{,}91 mm & D-94; AISC B4.2\\
+Bulón M20 10.9: área / sección resistente & $A_b$ / $A_s$ & 314{,}2 / 245 mm$^2$ & $\pi d^2/4$; ISO 5049-1 t.14\\
+Precarga & $F$ ($=T_b$) & 155 kN & ISO 5049-1 t.14; decisión 9 dic\\
+Límite 0,2\,\% del bulón & $R_{p0,2}$ & 900 MPa & ISO 5049-1 §6.3.1.3\\
+Rozamiento (sin granallar) & $\mu$ & 0,30 & AISC J3.9 Clase A; ISO t.12; S-UA1-02\\
+Filete en las ranuras & $h$ & 5 mm, E70 ($F_{EXX}=480$ MPa) & S-UA1-01; D-94\\
+\bottomrule\end{tabular}\end{table}
+\section{Nomenclatura}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}p{3.1cm}p{7.3cm}p{2.0cm}p{2.8cm}@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$N, V_y, V_z, T, M_y, M_z$ & Esfuerzos del larguero en la junta ($N>0$ compresión; $P=-N$ tracción) & kN, kN\,m & Modelo estructural\\
+$\nu$ & Coeficiente de los casos I/II/III (1,5/1,33/1,2), incluido en las combinaciones & — & ISO 5049-1 §4\\
+$\phi$ & Factor de resistencia & — & AISC 360-22\\
+DCR & Demanda ($\times\nu$) / capacidad ($\phi R_n$) & — & D-66\\
+$n_b$ & Bulones del grupo & — & CAD\\
+$J$ & $\sum (u_i-u_c)^2+v_i^2$ del grupo & mm$^2$ & CAD\\
+$c$ & Fuerza de la cupla de $M_y$ por bulón y por plano & kN & I-UA1-04\\
+$V_p$ & Corte del bulón en un plano & kN & Paso de la demanda\\
+$N_t$ & Tracción externa del bulón & kN & I-UA1-04\\
+$k_{sc}$ & Reducción del deslizamiento por tracción & — & AISC J3-5a\\
+$l_c$ & Distancia libre en la dirección de la fuerza & mm & CAD; I-UA1-08\\
+$A_g, A_n, A_e$ & Área bruta, neta, neta efectiva & mm$^2$ & CAD; AISC J4.1\\
+$A_{gv}, A_{nv}, A_{nt}$ & Áreas del bloque de corte & mm$^2$ & AISC J4.3\\
+$S, Z$ & Módulo resistente elástico y plástico & mm$^3$ & CAD\\
+$f_{ra}, f_{rb}$ & Tensión axil y de flexión requerida & MPa & AISC H2\\
+$q$ & Fuerza por unidad de largo en el filete & N/mm & Método elástico\\
+$\sigma_{max}, \kappa, \sigma_D$ & Tensión máxima de servicio, cociente de tensiones, resistencia a fatiga & MPa, —, MPa & ISO 5049-1 §7\\
+$FS$ & Factor de seguridad global limpio = $R_n$ / demanda sin $\nu$ & — & D-66\\
+\bottomrule\end{tabular}\end{table}
+\section{Resumen de verificaciones}
+\subsection{Resistencia estática (AISC 360-22)}
+Una combinación por verificación (la de mayor DCR entre las 7 posiciones del carro, todas las combinaciones de los casos I, II y III y los dos reticulados). La columna «sin CP40» repite la búsqueda sin la corrida con contrapeso de 40\,kN (S-PN2).
+\begin{table}[H]\centering\scriptsize
+\caption{Resumen de la estática; la fila que gobierna, en negrita.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}p{1.0cm}>{\raggedright\arraybackslash}p{3.3cm}p{1.45cm}p{1.45cm}p{0.7cm}p{0.8cm}l@{}}\toprule
+Verificación & AISC & Combinación & Dem. & Cap. & DCR & sin CP40 & Estado\\\midrule
+Bulón a corte (por plano) & J3.7 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 21{,}3\,kN & 106{,}0\,kN & 0{,}20 & 0{,}20 & \cumple\\
+Bulón a tracción & J3.7 & Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & 2{,}1\,kN & 176{,}7\,kN & 0{,}01 & 0{,}01 & \cumple\\
+Bulón: tracción con corte & J3.8 & Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & 2{,}1\,kN & 176{,}7\,kN & 0{,}01 & 0{,}01 & \cumple\\
+Deslizamiento (por plano) & J3.9, J3.10 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 21{,}3\,kN & 46{,}3\,kN & 0{,}46 & 0{,}45 & \cumple\\
+Aplastamiento y desgarro en EI & J3.11a & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 41{,}5\,kN & 98{,}8\,kN & 0{,}42 & 0{,}41 & \cumple\\
+Aplastamiento y desgarro en una HI & J3.11a & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 21{,}3\,kN & 43{,}2\,kN & 0{,}49 & 0{,}48 & \cumple\\
+Bloque de corte de EI & J4.3 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 318{,}6\,kN & 371{,}7\,kN & 0{,}86 & 0{,}83 & \cumple\\
+\textbf{Bloque de corte del par de HI} & J4.3 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 318{,}6\,kN & 359{,}4\,kN & \textbf{0{,}89} & 0{,}86 & \cumple\\
+EI sola, sección bruta: tracción y flexión & J4.1, H2 & Rueda der.--centro izq., LC\,12 (caso I), $z=+750$ & — & 1,00 & 0{,}70 & 0{,}70 & \cumple\\
+EI, sección neta: tracción y flexión & J4.1, H2 & Rueda der.--centro izq., LC\,13 (caso I), $z=+750$ & — & 1,00 & 0{,}88 & 0{,}88 & \cumple\\
+Par de HI, sección neta: tracción y flexión & J4.1, H2 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & — & 1,00 & 0{,}71 & 0{,}70 & \cumple\\
+Par de HI solas (tramo libre): tracción y flexión & J4.1, H2 & Rueda der.--centro izq., LC\,8 (caso I), $z=+750$ & — & 1,00 & 0{,}63 & 0{,}63 & \cumple\\
+Chapas a corte & J4.2 & Derecha--centro, LC\,11 (caso I), $z=+750$ & 19{,}7\,kN & 411{,}9\,kN & 0{,}05 & 0{,}05 & \cumple\\
+Filetes EI–larguero E & J2.4 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 293\,N/mm & 764\,N/mm & 0{,}38 & 0{,}37 & \cumple\\
+Filetes HI–larguero H & J2.4 & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 293\,N/mm & 764\,N/mm & 0{,}38 & 0{,}37 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\paso{Factores de la verificación que gobierna}{Desglose de factores: carga (ν de la ISO), resistencia (φ de la AISC) y factor limpio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\nu &= 1{,}50\ (\text{caso I}),\qquad \phi = 0{,}75,\qquad \mathrm{DCR} = 0{,}887\\[2pt]
+\text{uso sin }\phi &= \mathrm{DCR}\cdot\phi = 0{,}665\\[2pt]
+FS &= \frac{\nu}{\mathrm{DCR}\cdot\phi} = \frac{1{,}50}{0{,}665} = \boxed{2{,}26}\end{aligned}$\par\vspace{2pt}}{D-65, D-66}
+\subsection{Control lado a lado (ISO 5049-1)}
+Esfuerzo $\times\nu$ contra la resistencia sin dividir (chapas y filetes); deslizamiento y tracción del bulón con los coeficientes propios de la §6.3. $FS=\nu/U$.
+\begin{table}[H]\centering\scriptsize
+\caption{Control ISO 5049-1.}
+\begin{tabular}{@{}p{4.6cm}p{5.6cm}ccl@{}}\toprule
+Control & Combinación & $U$ & $FS$ & Estado\\\midrule
+Deslizamiento (§6.3.1) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 0{,}43 & 3{,}50 & \cumple\\
+Tracción adicional del bulón (§6.3.2) & Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & 0{,}03 & 37{,}99 & \cumple\\
+EI sola, bruta (§5.3) & Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & 0{,}73 & 1{,}63 & \cumple\\
+EI neta, EI sola (§5.3) & Rueda der.--centro izq., LC\,13 (caso I), $z=+750$ & 1{,}01 & 1{,}48 & \nocumple\\
+EI neta, paquete (§5.3) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 0{,}86 & 1{,}74 & \cumple\\
+Par de HI neta, cupla (§5.3) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 0{,}83 & 1{,}81 & \cumple\\
+HI solas, cupla (§5.3) & Rueda der.--centro izq., LC\,8 (caso I), $z=+750$ & 0{,}61 & 2{,}46 & \cumple\\
+HI solas, chapas sueltas (§5.3) & Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & 1{,}17 & 1{,}03 & \nocumple\\
+Filetes EI (§6.1, t.10) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 0{,}56 & 2{,}68 & \cumple\\
+Filetes HI (§6.1, t.10) & Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & 0{,}56 & 2{,}68 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\subsection{Fatiga (ISO 5049-1 §7, clase C)}
+\begin{table}[H]\centering\scriptsize
+\caption{Resumen de fatiga (tensiones de servicio, MPa). Los bulones pretensados no requieren verificación (§7.3).}
+\begin{tabular}{@{}p{3.4cm}p{2.3cm}p{2.1cm}rrrrrl@{}}\toprule
+Punto & Caso (t.18) & $\sigma_{max}$ de & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ & DCR & sin CP40 & Estado\\\midrule
+EI, sección neta (agujeros) & W12 (curva W1) & Rueda der.--centro izq., LC\,13 & 158{,}1 & 0{,}35 & 156{,}7 & 1{,}01 & 1{,}01 & \nocumple\\
+Par de HI, sección neta (agujeros) & W21 (curva W2) & Rueda izq.--centro der., LC\,8 & 128{,}6 & 0{,}43 & 156{,}7 & 0{,}82 & 0{,}81 & \cumple\\
+EI en la boca del larguero E (fin de los filetes) & 442 (K4) & Rueda der.--centro izq., LC\,13 & 112{,}7 & 0{,}17 & 53{,}6 & 2{,}10 & 2{,}10 & \nocumple\\
+HI en la boca del larguero H (fin de los filetes) & 442 (K4) & Rueda izq.--centro der., LC\,8 & 82{,}7 & 0{,}35 & 67{,}7 & 1{,}22 & 1{,}19 & \nocumple\\
+Larguero en el fondo de la ranura & 443 (K4) & Rueda izq.--centro der., LC\,8 & 79{,}7 & 0{,}41 & 73{,}2 & 1{,}09 & 1{,}01 & \nocumple\\
+Filetes EI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 53{,}9 & 0{,}44 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
+Filetes HI, corte & t.24, $\tau_\parallel$ & Rueda izq.--centro der., LC\,8 & 54{,}0 & 0{,}44 & 113{,}0 & 0{,}48 & 0{,}46 & \cumple\\
+Filetes EI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}08 & 48{,}6 & 0{,}27 & 0{,}27 & \cumple\\
+Filetes HI, tensión normal & 443 (K4), $\sigma_\perp$ & Derecha--centro, LC\,11 & 13{,}3 & 0{,}08 & 48{,}6 & 0{,}27 & 0{,}27 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\section{Demanda}
+\textbf{Origen.} Modelo estructural RISA-3D, corridas V19\_Roz (7 posiciones del carro, combinaciones 8--68 y 97--132, con $\nu$ incluido) y V19\_V2 para fatiga (combinaciones 8--17 divididas por 1,5). Análisis directo de la AISC con rigidez reducida (S-U08), tal cual (D-46).
+
+\textbf{Barras.} El larguero es continuo a través de la junta: nudos en $x=-63$, 0 y $+63$\,mm (M637/M638 en $z=-750$, M639/M640 en $z=+750$). En $x=0$ no llega ninguna otra barra: se toma el extremo J de M639 y de M637 (ejes locales iguales a los globales). El larguero está siempre traccionado: $P_{min}=103{,}7$\,kN ($\times\nu$); no hay verificación a compresión (J4.4).
+\paso{Esfuerzos en una sección de la junta}{Momentos en la abscisa de cada sección, con el corte del mismo tramo de RISA.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_y(x) &= M_y(0) + V_z\,x,\qquad M_z(x) = M_z(0) - V_y\,x,\qquad x = \pm u\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA1-03}
+\begin{table}[H]\centering\scriptsize
+\caption{Esfuerzos en $x=0$ de las combinaciones que gobiernan (kN, kN\,m, $\times\nu$).}
+\begin{tabular}{@{}p{5.2cm}rrrrrrr@{}}\toprule
+Combinación & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$ & $\nu$\\\midrule
+Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & -318{,}61 & 16{,}76 & 1{,}89 & -0{,}05 & 0{,}06 & -0{,}55 & 1{,}50\\
+Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN) & -318{,}61 & 16{,}76 & 1{,}89 & -0{,}05 & 0{,}06 & -0{,}55 & 1{,}50\\
+Rueda der.--centro izq., LC\,13 (caso I), $z=+750$ & -294{,}83 & -16{,}11 & -2{,}51 & 0{,}05 & 0{,}12 & -0{,}53 & 1{,}50\\
+Rueda der.--centro izq., LC\,8 (caso I), $z=+750$ & -307{,}98 & -16{,}44 & -2{,}53 & 0{,}05 & 0{,}09 & -0{,}54 & 1{,}50\\
+Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & -170{,}91 & 12{,}97 & -5{,}28 & 0{,}09 & -0{,}21 & -0{,}32 & 1{,}20\\
+Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN) & -170{,}91 & 12{,}97 & -5{,}28 & 0{,}09 & -0{,}21 & -0{,}32 & 1{,}20\\
+\bottomrule\end{tabular}\end{table}
+\paso{Corte de cada bulón (grupo rígido, método elástico)}{Combinación Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN): $P=318{,}6$\,kN, $V_y=16{,}76$\,kN, $M_z=-0{,}747$\,kN\,m en el centroide.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}J &= \sum\left[(u_i-u_c)^2+v_i^2\right] = 37\,410\mm^2\\[2pt]
+\vec f_i &= \frac{(P, V_y)}{n_b} + \frac{M_z}{J}\,(-v_i,\ u_i-u_c)\\[2pt]
+c &= \frac{|M_y|}{s_c\,n_b} = \frac{0{,}079\cdot10^6}{19{,}05\cdot8} = 0{,}52\kN\\[2pt]
+V_p &= \max\left|\tfrac12\vec f_i \pm (c,0)\right| = \boxed{21{,}31\kN}\end{aligned}$\par\vspace{2pt}}{Método elástico del grupo; I-UA1-04}
+\paso{Control de equilibrio}{La suma de las fuerzas de los bulones devuelve los esfuerzos de RISA.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sum f_{u,i} &= 318{,}61\kN = |P| = 318{,}61\kN,\qquad \sum f_{v,i} = 16{,}76\kN = V_y\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Tracción externa de cada bulón}{$s_u=55$\,mm entre columnas, $n_f=4$ bulones por columna. Combinación Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_t &= \frac{|V_z|}{n_b} + \frac{|T|\,|v_i|}{\sum v_i^2} + \frac{|M_y|}{s_u\,n_f} = \boxed{2{,}13\kN}\end{aligned}$\par\vspace{2pt}}{I-UA1-04}
+\section{Verificaciones de resistencia}
+\chequeo{Reglas geométricas}{Geometría (CAD)}{55\,mm}{53{,}3\,mm}{0{,}97}{\okbox}
+\paso{Separación mínima}{Distancia entre centros de agujeros (columnas; las filas están a 56 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s &= 55\mm \ \ge\ 2\tfrac23 d = 53{,}3\mm;\qquad s - d_h = 33\mm \ \ge\ d = 20\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4}
+\paso{Distancias al borde}{Mínima y máxima distancia del centro del agujero al borde.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\min(e_{canto},\ e^{EI},\ e^{HI}) &= \min(31,\ 35,\ 32) = 31\mm\ \ge\ 26\mm\\[2pt]
+\max e &= 35\mm\ \le\ \min(12\,t^{HI};\,150) = 76{,}2\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.5 (t.J3.4M), J3.6}
+\paso{Juego EI--HI y precarga}{Fuerza para cerrar el juego, con $L=90{,}5$\,mm hasta el centroide: despreciable; el agarre es $l_g$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_g &= \frac{3EI^{HI}g}{L^3} = \frac{3\cdot200\,000\cdot4\,908\cdot1{,}00}{90{,}5^3} = 3{,}97\kN\ \text{por HI}\\[2pt]
+\frac{F_g}{n_b} &= 0{,}50\kN\ \text{por bulón} = 0{,}3\,\%\ \text{de }F\end{aligned}$\par\vspace{2pt}}{Estática (HI en voladizo desde la boca del larguero H)}
+\paso{Barrido de rosca y apalancamiento}{}{No hay piezas roscadas F-36 en esta junta (tuerca de la misma clase que el bulón, STEP). La tracción externa es menor que el 1\,\% de la precarga: no hay apalancamiento que sumar (J3.7).}{}
+\chequeo{Bulón a corte}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{21{,}3\,kN}{106{,}0\,kN}{0{,}20}{\okbox}
+\paso{Resistencia por plano}{Rosca en el plano de corte (N).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nv}A_b = 0{,}75\cdot450\cdot314{,}2 = \boxed{106{,}0\kN}\\[2pt]
+\mathrm{DCR} &= \frac{V_p}{\phi R_n} = \frac{21{,}31}{106{,}0} = \boxed{0{,}201}\quad FS = 9{,}95\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA1-02}
+\chequeo{Bulón a tracción}{Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN)}{2{,}13\,kN}{176{,}7\,kN}{0{,}01}{\okbox}
+\paso{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nt}A_b = 0{,}75\cdot750\cdot314{,}2 = \boxed{176{,}7\kN};\quad \mathrm{DCR}=\boxed{0{,}012}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2}
+\chequeo{Bulón: tracción con corte}{Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN)}{2{,}13\,kN}{176{,}7\,kN}{0{,}01}{\okbox}
+\paso{Tracción admisible reducida por el corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} = 1{,}3\cdot750 - \frac{750}{0{,}75\cdot450}\cdot41{,}4 = 750\MPa\ \le F_{nt}\\[2pt]
+\mathrm{DCR} &= \frac{N_t}{\phi F'_{nt}A_b} = \boxed{0{,}012}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-2, J3-3a}
+\chequeo{Deslizamiento}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{21{,}31\,kN}{46{,}28\,kN}{0{,}46}{\okbox}
+\paso{Resistencia por plano y por bulón}{Un plano de rozamiento por cara; sin rellenos ($h_f=1$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{N_t}{D_uT_b} = 1 - \frac{0{,}74}{1{,}00\cdot155} = 0{,}9952\\[2pt]
+\phi R_n &= 1{,}00\cdot\mu D_u h_f T_b\,k_{sc} = 0{,}30\cdot1{,}00\cdot1{,}0\cdot155\cdot0{,}9952 = \boxed{46{,}28\kN}\\[2pt]
+\mathrm{DCR} &= \frac{V_p}{\phi R_n} = \frac{21{,}31}{46{,}28} = \boxed{0{,}460}\quad FS = \frac{\nu}{\mathrm{DCR}} = 3{,}26\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-4 ($\phi=1{,}00$, agujero estándar), J3-5a; I-UA1-01}
+\paso{Control ISO 5049-1}{Cargas del caso ($\div\nu$) contra la fuerza transmisible con $\nu_T$ del caso.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a &= \frac{(F-N)\,\mu\,n}{\nu_T} = \frac{(155-0{,}49)\cdot0{,}30\cdot1}{1{,}40} = 33{,}11\kN\\[2pt]
+U &= \frac{T}{T_a} = \frac{14{,}21}{33{,}11} = \boxed{0{,}429}\quad FS = 3{,}26\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, t.12, t.13; §6.3.2}
+\paso{Tracción adicional admisible (ISO)}{Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN)}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\varphi &= 0{,}393\ (l_g/d = 1{,}67),\quad N_a = \frac{0{,}12R_{p0,2}A_s}{\nu_a\varphi} = 56{,}1\kN\\[2pt]
+U &= \frac{N}{N_a} = \frac{1{,}77}{56{,}1} = \boxed{0{,}032}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}
+\chequeo{Aplastamiento y desgarro en EI}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{41{,}53\,kN}{98{,}8\,kN}{0{,}42}{\okbox}
+\paso{Bulón más exigido}{Bulón en $u=16$, $v=84$\,mm. En EI la fuerza total del bulón; $l_c$ con el contorno del STEP.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(219{,}5;\ 1{,}2\cdot24{,}0\cdot12{,}70\cdot360) = 131{,}7\kN\\[2pt]
+\mathrm{DCR} &= \frac{F_i}{0{,}75R_n} = \frac{41{,}53}{98{,}8} = \boxed{0{,}420}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c; I-UA1-08}
+\chequeo{Aplastamiento y desgarro en una HI}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{21{,}28\,kN}{43{,}2\,kN}{0{,}49}{\okbox}
+\paso{Bulón más exigido}{Bulón en $u=-39$, $v=-84$\,mm. En cada HI la mitad más la cupla $c$; $l_c$ con el contorno del STEP.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(109{,}7;\ 1{,}2\cdot21{,}0\cdot6{,}35\cdot360) = 57{,}6\kN\\[2pt]
+\mathrm{DCR} &= \frac{F_i}{0{,}75R_n} = \frac{21{,}28}{43{,}2} = \boxed{0{,}492}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c; I-UA1-08}
+\chequeo{Bloque de corte de EI}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{318{,}6\,kN}{371{,}7\,kN}{0{,}86}{\okbox}
+\paso{Bloque hacia el extremo de EI}{Patrón A: tracción entre las filas extremas (779{,}1\,kN); B: tracción de las filas extremas a los cantos (495{,}6\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot90\cdot12{,}70 = 2\,286\mm^2,\quad A_{nv} = 2(L-1{,}5\,d_h)\,t = 1\,448\mm^2\\[2pt]
+A_{nt} &= 508\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 495{,}6\kN\\[2pt]
+\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{318{,}6}{371{,}7} = \boxed{0{,}857}\quad FS = 2{,}33\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
+\chequeo{Bloque de corte del par de HI}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{318{,}6\,kN}{359{,}4\,kN}{0{,}89}{\okbox}
+\paso{Bloque hacia el extremo de HI}{Patrón A: tracción entre las filas extremas (762{,}6\,kN); B: tracción de las filas extremas a los cantos (479{,}1\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot87\cdot12{,}70 = 2\,210\mm^2,\quad A_{nv} = 2(L-1{,}5\,d_h)\,t = 1\,372\mm^2\\[2pt]
+A_{nt} &= 508\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 479{,}1\kN\\[2pt]
+\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{318{,}6}{359{,}4} = \boxed{0{,}887}\quad FS = 2{,}26\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
+\chequeo{EI sola, sección bruta}{Rueda der.--centro izq., LC\,12 (caso I), $z=+750$}{—}{1,00}{0{,}70}{\okbox}
+\paso{Tracción y flexión (H2)}{Tramo de 8\,mm entre la boca del larguero E y la punta de las HI, sección en $u=-79$: $P=304{,}8$\,kN, $M_y=0{,}305$, $M_z=-1{,}824$\,kN\,m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P}{A_g} = 104{,}3,\quad f_{rbz} = \frac{|M_z|}{S_z} = 16{,}3,\quad f_{rby} = \frac{|M_y|}{S_y} = 49{,}3\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}}{0{,}9F_y} + \frac{f_{rbz}+f_{rby}}{0{,}9\cdot1{,}5F_y} = \boxed{0{,}700}\qquad U_{ISO} = \frac{\sigma_{cp}}{F_y} = 0{,}726\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, H2-1, F11-1; I-UA1-07; ISO 5049-1 §5.3}
+\chequeo{EI, sección neta}{Rueda der.--centro izq., LC\,13 (caso I), $z=+750$}{—}{1,00}{0{,}88}{\okbox}
+\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=-39$; $M_y$ en EI sola. Con el paquete EI\,+\,2\,HI: DCR 0{,}747, $U_{ISO}$ 0{,}864.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_e &= A_n = (b - 4d_h)\,t^{EI} = 1\,803\mm^2\ \le 0{,}85A_g\\[2pt]
+f_{ra} &= 163{,}5,\quad f_{rbz} = 15{,}7,\quad f_{rby} = 57{,}9\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}+f_{rby}}{0{,}75F_u} = \boxed{0{,}878}\qquad U_{ISO} = 1{,}014\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05, I-UA1-07; ISO 5049-1 §5.3}
+\chequeo{Par de HI, sección neta}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{—}{1,00}{0{,}71}{\okbox}
+\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=16$. Con chapas sueltas: DCR 0{,}865.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2 + |M_y|/s_c}{A_n^{HI}} = 181{,}8\MPa,\quad f_{rbz} = \frac{|M_z|}{2S_{z,n}^{HI}} = 11{,}2\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}}{0{,}75F_u} = \boxed{0{,}715}\qquad U_{ISO} = 0{,}827\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05}
+\chequeo{Par de HI solas (tramo de 28\,mm)}{Rueda der.--centro izq., LC\,8 (caso I), $z=+750$}{—}{1,00}{0{,}63}{\okbox}
+\paso{Cupla de $M_y$ y flexión local por $V_z$}{Sección en $u=79$, $L=28$\,mm, $s_o=21{,}05$\,mm: $P=308{,}0$\,kN, $M_y=0{,}292$\,kN\,m, $V_z=-2{,}53$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2 + |M_y|/s_o}{b\,t^{HI}} = 114{,}9\MPa,\quad M_{loc} = \frac{|V_z|}{2}\frac{L}{2} = 17{,}7\,\mathrm{N\,m}\\[2pt]
+f_{rbz} &= 16{,}4,\quad f_{rby} = \frac{M_{loc}}{S_y^{HI}} = 11{,}5\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}}{0{,}9F_y} + \frac{f_{rbz}+f_{rby}}{0{,}9\cdot1{,}5F_y} = \boxed{0{,}631}\qquad U_{ISO} = 0{,}611\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, H2-1, F11-1; I-UA1-05, I-UA1-07}
+\paso{Control: HI sueltas (cada HI flexa sola con $M_y/2$)}{AISC: Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN); ISO: Rueda izq.--centro der., LC\,54 (caso III), $z=-750$ (CP 40\,kN). Sin unión entre las HI en el tramo libre, la AISC verifica y el control ISO no.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2}{b\,t^{HI}} = 58{,}5,\quad f_{rby} = \frac{|M_y|}{2S_y^{HI}} = 203{,}2\MPa\\[2pt]
+\mathrm{DCR} &= \boxed{0{,}955}\qquad U_{ISO} = 1{,}166\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H2-1; ISO 5049-1 §5.3}
+\chequeo{Chapas a corte}{Derecha--centro, LC\,11 (caso I), $z=+750$}{19{,}71\,kN}{411{,}9\,kN}{0{,}05}{\okbox}
+\paso{Fluencia por corte de EI (la sección más chica)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\cdot0{,}6F_yA_g = 411{,}9\kN;\quad \mathrm{DCR} = \boxed{0{,}048}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3}
+\chequeo{Filetes EI--larguero E}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{293\,N/mm}{764\,N/mm}{0{,}38}{\okbox}
+\paso{Fuerza por unidad de largo (método elástico)}{Dos filetes por ranura (las dos caras de EI), arriba y abajo (S-UA1-01). Fuerzas de la junta llevadas al baricentro del grupo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega\times\vec r,\quad \sum q\,ds = \vec F,\quad \sum \vec r\times q\,ds = \vec M\\[2pt]
+L &= 4\cdot300 = 1\,200\mm,\qquad q_{max} = \boxed{293\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Manual AISC, D-105)}
+\paso{Resistencia del filete y metal base}{Electrodo E70 (D-94); $k_{ds}=1$ (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60F_{EXX}\cdot0{,}707h = 764\,\mathrm{N/mm};\quad \mathrm{DCR} = \boxed{0{,}383}\\[2pt]
+\text{pared} &: \min(0{,}6F_y^L;\ 0{,}75\cdot0{,}6F_u^L)\,t_d^L = 726\,\mathrm{N/mm}\ \Rightarrow\ \mathrm{DCR} = 0{,}403\\[2pt]
+\text{chapa} &: \mathrm{DCR} = 0{,}327\\[2pt]
+U_{ISO} &= \frac{q/a}{\tau_{w,adm}\,\nu} = 0{,}560\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, J4-3, J4-4; ISO 5049-1 t.10}
+\chequeo{Filetes HI--larguero H}{Rueda izq.--centro der., LC\,8 (caso I), $z=+750$ (CP 40\,kN)}{293\,N/mm}{764\,N/mm}{0{,}38}{\okbox}
+\paso{Fuerza por unidad de largo (método elástico)}{Un filete por ranura en la cara exterior de cada HI, arriba y abajo (S-UA1-01). Fuerzas de la junta llevadas al baricentro del grupo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega\times\vec r,\quad \sum q\,ds = \vec F,\quad \sum \vec r\times q\,ds = \vec M\\[2pt]
+L &= 4\cdot300 = 1\,200\mm,\qquad q_{max} = \boxed{293\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Manual AISC, D-105)}
+\paso{Resistencia del filete y metal base}{Electrodo E70 (D-94); $k_{ds}=1$ (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60F_{EXX}\cdot0{,}707h = 764\,\mathrm{N/mm};\quad \mathrm{DCR} = \boxed{0{,}384}\\[2pt]
+\text{pared} &: \min(0{,}6F_y^L;\ 0{,}75\cdot0{,}6F_u^L)\,t_d^L = 726\,\mathrm{N/mm}\ \Rightarrow\ \mathrm{DCR} = 0{,}403\\[2pt]
+\text{chapa} &: \mathrm{DCR} = 0{,}327\\[2pt]
+U_{ISO} &= \frac{q/a}{\tau_{w,adm}\,\nu} = 0{,}560\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, J4-3, J4-4; ISO 5049-1 t.10}
+\section{Verificación a fatiga}\label{sec:fat}
+\textbf{Clase.} Pasadas 488\,000 y arranques 1\,700\,000: $N=2\,188\,000>6\cdot10^5$, clase C (ISO 5049-1 §7.2.1; registro D-TR9).
+
+\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de la serie de las 7 posiciones de una misma combinación (batch) (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
+
+\textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3).
+\chequeo{Fatiga: EI, sección neta (agujeros)}{Rueda der.--centro izq., LC\,13 (caso I $\div1{,}5$)}{158{,}1\,MPa}{156{,}7\,MPa}{1{,}01}{\nobox}
+\paso{W12 (curva W1)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}35,\quad \sigma_D = 156{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}009}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Par de HI, sección neta (agujeros)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{128{,}6\,MPa}{156{,}7\,MPa}{0{,}82}{\okbox}
+\paso{W21 (curva W2)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}43,\quad \sigma_D = 156{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}821}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: EI en la boca del larguero E (fin de los filetes)}{Rueda der.--centro izq., LC\,13 (caso I $\div1{,}5$)}{112{,}7\,MPa}{53{,}6\,MPa}{2{,}10}{\nobox}
+\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}17,\quad \sigma_D = 53{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{2{,}104}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: HI en la boca del larguero H (fin de los filetes)}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{82{,}7\,MPa}{67{,}7\,MPa}{1{,}22}{\nobox}
+\paso{442 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}35,\quad \sigma_D = 67{,}7\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}221}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Larguero en el fondo de la ranura}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{79{,}7\,MPa}{73{,}2\,MPa}{1{,}09}{\nobox}
+\paso{443 (K4)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}41,\quad \sigma_D = 73{,}2\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{1{,}089}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Filetes EI, corte}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{53{,}9\,MPa}{113{,}0\,MPa}{0{,}48}{\okbox}
+\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}44,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}477}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
+\chequeo{Fatiga: Filetes HI, corte}{Rueda izq.--centro der., LC\,8 (caso I $\div1{,}5$)}{54{,}0\,MPa}{113{,}0\,MPa}{0{,}48}{\okbox}
+\paso{t.24, $\tau_\parallel$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}44,\quad \sigma_D = 113{,}0\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}478}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.24}
+\chequeo{Fatiga: Filetes EI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}6\,MPa}{0{,}27}{\okbox}
+\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}08,\quad \sigma_D = 48{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}273}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\chequeo{Fatiga: Filetes HI, tensión normal}{Derecha--centro, LC\,11 (caso I $\div1{,}5$)}{13{,}3\,MPa}{48{,}6\,MPa}{0{,}27}{\okbox}
+\paso{443 (K4), $\sigma_\perp$}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}08,\quad \sigma_D = 48{,}6\MPa,\quad \mathrm{DCR} = \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}273}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.18, t.21}
+\section{Supuestos vigentes}\label{sec:sup}
+\begin{table}[H]\centering\footnotesize
+\caption{Supuestos vigentes.}
+\begin{tabular}{@{}p{1.6cm}p{5.2cm}p{5.6cm}p{2.8cm}@{}}\toprule
+ID & Dato & Valor adoptado & Impacto\\\midrule
+S-UA1-01 & Filetes de EI y HI en las ranuras del larguero (el STEP no tiene soldaduras) & Cateto 5\,mm; dos por ranura en EI, uno en la cara exterior de cada HI; L = 300\,mm; extensiones fuera del larguero sin contar & Filetes y su fatiga\\
+S-UA1-02 & Superficies de contacto EI--HI & Sin pintura, cascarilla limpia, sin granallar (D-06): Clase A, $\mu=0{,}30$ & Deslizamiento\\
+S-PN2 & Corrida «Rueda izq.--centro der.» con contrapeso 40\,kN & Se informa con y sin ella & Todas\\
+S-U08 & Análisis directo de la AISC en RISA & Rigidez 0,8\,EA y 0,8\,$\tau_b$EI, sin cargas nocionales & Todas\\
+\bottomrule\end{tabular}\end{table}
+\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en la sección neta de EI trabajando sola (caso W12, curva W1, en el techo de la t.21); con el paquete EI + 2 HI apretado trabajando junto, la sección neta de EI verifica. La sección neta del par de HI (caso W21, curva W2) verifica.
+
+\section*{Referencias}
+\begin{itemize}[nosep,leftmargin=1.3em]
+\item AISC 360-22, \emph{Specification for Structural Steel Buildings}, 2022.
+\item ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}.
+\item IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\end{itemize}
+
+\end{document}

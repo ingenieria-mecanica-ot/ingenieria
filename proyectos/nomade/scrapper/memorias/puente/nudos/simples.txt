@@ -1,0 +1,24 @@
+C 20 ['N370', 'N360', 'N358', 'N361']
+  MON.filete_perim   0.324 0.324 N44 CENTRADO LC11
+  alma_MON           0.203 0.203 N44 CENTRADO LC11
+  FAT fcol@MON       0.533 0.533 smax -46.6 k -0.19 cap 87.4
+D 20 ['N343', 'N341', 'N349', 'N348']
+  MON.pared          0.510 0.510 N9 CENTRADO LC11
+  MON.filete         0.257 0.257 N9 CENTRADO LC11
+  FAT fk5@MON        0.420 0.420 smax -37.0 k -0.18 cap 88.1
+E 10 ['N224', 'N223', 'N219', 'N173']
+  RAMA.pared         0.400 0.400 N175 CENTRADO LC10
+  RAMA.filete        0.394 0.394 N175 CENTRADO LC10
+  FAT fk5@op0r0      0.503 0.503 smax 56.8 k 0.44 cap 113.0
+  FAT fk5@op1r1      0.502 0.502 smax 56.7 k 0.45 cap 113.0
+F 8 ['N204', 'N203', 'N202', 'N201']
+  RAMA.pared         0.144 0.144 N202 IZQUIERDA-CE LC54
+  RAMA.filete        0.137 0.137 N202 IZQUIERDA-CE LC54
+  FAT fk5@op1r1      0.174 0.174 smax -19.7 k 0.24 cap 113.0
+  FAT fk5@op0r1      0.167 0.167 smax -18.9 k 0.23 cap 113.0
+F2 3 ['N206', 'N200', 'N216']
+  RAMA.filete        0.254 0.254 N206 IZQUIERDA LC13
+  RAMA.pared         0.215 0.215 N206 IZQUIERDA LC13
+  FAT fk5@op0r1      0.324 0.324 smax -36.6 k 0.49 cap 113.0
+  FAT fk5@op0r0      0.298 0.298 smax -33.7 k 0.42 cap 113.0
+done

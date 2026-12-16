@@ -1,0 +1,135 @@
+"""Textos y nombres propios del nudo NS-10 arriba para lib/memnudo.py (con nudos/J1/gen.py)."""
+TIPO = 'J1'
+TITULO = 'Nudo NS-10 arriba: riel junto a la unión central: resistencia y fatiga'
+CORTO = 'Nudo NS-10 arriba'
+ARCHIVO = 'memoria-nudo-NS-10-sup'
+CUBO = 500
+
+PIEZA = {'G9': 'chapa G9 (diagonal Pratt)', 'G1': 'chapa G1 (cruz vertical)', 'G5': 'chapa G5 (cruz de techo)'}
+MODO = {'rotura': 'rotura de la barra en la ranura', 'corte_pared': 'corte de las paredes de la barra junto a la ranura', 'filete_tubo': 'filetes barra--chapa',
+        'whitmore': 'sección de Whitmore', 'bloque': 'bloque de corte', 'filete_viga': 'filete con la cara de apoyo «viga»',
+        'filete_col': 'filete con la cara de apoyo «columna»', 'borde_viga': 'borde junto a la «viga»', 'borde_col': 'borde junto a la «columna»'}
+APOYO = {'G9': ('ala inferior del riel', 'columna'), 'G1': ('transversal', 'columna'), 'G5': ('chapa R-ALA del riel', 'transversal')}
+CARAS = {'alma_G9': 'Alma del riel bajo G9', 'rala_G5': 'Chapa R-ALA del riel bajo G5', 'TI_lat_G5': 'Pared lateral de la transversal junto a G5',
+         'col_G9': 'Pared de la columna junto a G9', 'TI_inf_G1': 'Pared inferior de la transversal sobre G1', 'col_G1': 'Pared de la columna junto a G1',
+         'alma_COL': 'Alma del riel sobre la columna', 'COL.filete_perim': 'Filete columna--ala del riel',
+         'TI.filete': 'Filete transversal--R-ALA (K5)', 'TI.pared': 'Chapa R-ALA bajo la transversal'}
+
+
+def nombre(gid):
+    if gid in CARAS:
+        return CARAS[gid]
+    p, m = gid.split('.')
+    txt = MODO[m]
+    if m.endswith('viga'):
+        txt = txt.replace('«viga»', APOYO[p][0])
+    if m.endswith('col'):
+        txt = txt.replace('«columna»', APOYO[p][1])
+    return f"{PIEZA[p][0].upper()}{PIEZA[p][1:]}: {txt}"
+
+
+_DET_S = {'ft': 451, 'fk5': 448, 'fcol': 448, 'fv': 451, 'fc': 451}
+
+
+def _base(p, q):
+    if p == 'rcord':
+        return 'Riel en el ala inferior: extremos de G9 y pie de columna (442, K4)'
+    if p == 'fk5':
+        return 'Filete transversal--R-ALA'
+    if p == 'fcol':
+        return 'Filete columna--ala del riel'
+    if p == 'ft':
+        return f'Filetes barra--{q}'
+    if p == 'fv':
+        return f'Filete {q}--{APOYO[q][0]}'
+    if p == 'fc':
+        return f'Filete {q}--{APOYO[q][1]}'
+    if p == 'tr':
+        return f'Barra de {q} en el fin de la ranura (443, K4)'
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p[:-1] in _DET_S and p[-1] in 'sl':
+        b = _base(p[:-1], q)
+        return b + (f' -- tensión normal ({_DET_S[p[:-1]]}, K4)' if p[-1] == 's' else ' -- corte')
+    return _base(p, q)
+
+
+def detalle(k):
+    p = k.split('@')[0]
+    if p[:-1] in _DET_S and p[-1] == 's':
+        return f'ISO 5049-1 §7.3, t.21 con t.18 n.º {_DET_S[p[:-1]]} (K4), clase C; techo $F_y/1{{,}}5$'
+    if p[:-1] in _DET_S and p[-1] == 'l':
+        return 'ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)'
+    if p == 'rcord':
+        return 'ISO 5049-1 t.18 n.º 442 (K4), clase C; techo $F_y/1{,}5$'
+    return 'ISO 5049-1 t.18 n.º 443 (K4), clase C; techo $F_y/1{,}5$'
+
+
+OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-10 arriba del puente recuperador: nudo del riel HEB 120 (cordón superior) junto a la unión central, donde llegan la columna 80$\times$80 de la llave, la diagonal Pratt 80$\times$80, la transversal 80$\times$80, la cruz vertical y la cruz de techo 50$\times$50. Son cuatro nudos, uno en cada esquina superior de la unión central.
+
+\begin{itemize}[nosep]
+\item \textbf{Piezas:} chapa G9 (diagonal, bajo el ala inferior del riel y contra la columna), chapa G1 (cruz vertical, bajo la transversal y contra la columna), chapa G5 (cruz de techo, contra la chapa R-ALA del riel y la transversal), todas de 6,35~mm, y filetes de 6~mm.
+\item \textbf{Modos de falla:} barra (rotura en la ranura, corte de paredes), filetes barra--chapa, chapa (Whitmore, bloque de corte, bordes), filetes de interfaz, paredes y alma cargadas por chapas y barras, filete perimetral de la columna, y fatiga de filetes y metal base.
+\item \textbf{Fuera del alcance:} la llave abulonada HS/ES, el empalme del riel BPJ (memorias de uniones abulonadas), las barras en su tramo libre (memoria de barras) y la carga de rueda del carro sobre el riel (memoria rueda--riel).
+\end{itemize}
+"""
+
+DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano, solapes y ángulos medidos sobre el sólido, con origen en el punto de trabajo (cruce de los ejes de las barras en el CAD). Los cuatro nudos son iguales salvo simetría.
+
+\begin{itemize}[nosep]
+\item \textbf{Cruz vertical:} en el CAD es un tubo 50$\times$50 (piezas CVCUP y CVL-UP); en el modelo estructural, 80$\times$80. La chapa y sus filetes se verifican con el tubo del CAD y los esfuerzos del modelo tal cual. \hfill\textit{Interpretación I-J1}
+\item \textbf{Columna:} queda a 79~mm del extremo del riel (unión central), menos que la altura del perfil: la fluencia local del alma bajo la columna se calcula con la ec.~J10-3.
+\end{itemize}
+"""
+
+DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. Para cada chequeo se recorren los 4 nudos, las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación.
+
+\begin{itemize}[nosep]
+\item \textbf{Barras de alma} (diagonal, cruces): axil y corte del extremo; sin momentos ni torsión de extremo. \hfill\textit{Decisión interna D-107}
+\item \textbf{Chapas:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM); el corte del extremo, trasladado al extremo del tubo, va a la interfaz más rígida («viga»). \hfill\textit{Decisiones internas D-90, D-91, D-106}
+\item \textbf{Columna y transversal:} todos sus esfuerzos de extremo, trasladados a la cara de apoyo.
+\item \textbf{Barras del modelo:} los roles se asignan por dirección; en $x = +63$ el modelo rotula la transversal (M632) y una cruz vertical (M633) con grupos de otras barras.
+\item \textbf{Fatiga:} las mismas magnitudes con el caso~I del modelo V19\_V2 dividido por 1,5; el riel con la tensión normal en la fibra inferior en las estaciones del modelo vecinas al nudo.
+\end{itemize}
+"""
+
+SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
+                     'S-PN2 (una posición corrida con 40~kN), I-J1 (cruz vertical 50 en el CAD y 80 en el modelo), S-J3 (filetes de G9 junto a la llave).')
+
+SUPUESTOS = [
+    r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
+    r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
+    r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
+    r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
+    r'I-J1 & Cruz vertical del pórtico central & tubo 50$\times$50 (CAD) con esfuerzos del modelo (80$\times$80) & CAD y modelo estructural difieren & a definir',
+    r'S-J3 & Filetes de G9 contra la columna & 6~mm en todo el largo & Las chapas HS de la llave quedan a 4,2~mm de cada cara de G9 & a verificar',
+]
+
+PROPUESTA = r"""
+\section{Pendientes}\label{sec:pend}
+\begin{enumerate}[nosep]
+\item \textbf{Cruz vertical del pórtico central:} el modelo estructural la representa como 80$\times$80 y el CAD como 50$\times$50; se requiere definir cuál es la real y, si es 50$\times$50, una corrida del modelo con esa sección. \hfill\textit{Interpretación I-J1}
+\item \textbf{Filetes de G9 contra la columna:} las chapas HS de la llave llegan a la cara de la columna a 4,2~mm de cada cara de G9, menos que el cateto de 6~mm; se requiere confirmar en el taller la soldadura real. \hfill\textit{Supuesto S-J3}
+\end{enumerate}
+"""
+
+
+# ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
+# (elemento en cuyo extremo se fijan piezas de unión con filete; extremo del cordón de calidad especial, D-11)
+_fam_gw, _det_gw = familia_fat, detalle
+
+
+def familia_fat(k):
+    p, q = k.split('@')
+    if p == 'gw':
+        nom = globals().get('NOMCH', {}).get(q, 'chapa ' + q.rstrip('+-'))
+        return f'{nom[0].upper() + nom[1:]}: chapa en el extremo de la barra, sección de Whitmore (345, K3)'
+    return _fam_gw(k)
+
+
+def detalle(k):
+    if k.split('@')[0] == 'gw':
+        return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
+    return _det_gw(k)

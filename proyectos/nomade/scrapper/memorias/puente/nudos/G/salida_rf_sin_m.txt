@@ -1,0 +1,63 @@
+N43 ['C', 'L+', 'L-', 'P', 'RF', 'RG', 'T', 'X', 'XV']
+N47 ['C', 'L+', 'L-', 'P', 'RF', 'T', 'X', 'XV']
+N356 ['C', 'L+', 'L-', 'P', 'T', 'X', 'XV']
+N362 ['C', 'L+', 'L-', 'P', 'RG', 'T', 'X', 'XV']
+G6.whitmore            0.801 0.801 N43 IZQUIERDA LC97 II
+col_G6                 0.693 0.693 N43 IZQUIERDA LC8 I
+G9.whitmore            0.463 0.463 N43 IZQUIERDA-CENT LC11 I
+TI.pared               0.408 0.408 N362 IZQUIERDA LC22 II
+G9.corte_pared         0.385 0.385 N47 DERECHA LC8 I
+G5.whitmore            0.378 0.378 N47 DERECHA LC22 II
+G9.rotura              0.366 0.366 N47 DERECHA LC8 I
+G9.bloque              0.365 0.365 N47 DERECHA LC8 I
+COL.filete_perim       0.360 0.360 N362 IZQUIERDA LC55 III
+G6.corte_pared         0.321 0.321 N43 IZQUIERDA LC11 I
+col_G9                 0.320 0.320 N47 DERECHA LC8 I
+G7.whitmore            0.315 0.315 N43 IZQUIERDA LC13 I
+G9.filete_tubo         0.311 0.311 N47 DERECHA LC8 I
+TI.filete              0.285 0.285 N362 IZQUIERDA LC22 II
+TI_inf_G7              0.281 0.281 N43 IZQUIERDA LC13 I
+alma_COL               0.280 0.280 N362 IZQUIERDA LC55 III
+G6.filete_tubo         0.262 0.262 N43 IZQUIERDA LC11 I
+G7.filete_viga         0.238 0.238 N43 IZQUIERDA LC13 I
+col_G7                 0.230 0.230 N43 IZQUIERDA LC13 I
+G9.filete_viga         0.227 0.227 N47 DERECHA LC8 I
+G5.corte_pared         0.214 0.214 N47 DERECHA LC22 II
+G7.corte_pared         0.208 0.208 N43 IZQUIERDA LC13 I
+G9.filete_col          0.197 0.197 N47 DERECHA LC8 I
+G6.filete_unico        0.179 0.179 N43 IZQUIERDA LC11 I
+G7.filete_tubo         0.169 0.169 N43 IZQUIERDA LC13 I
+G5.rotura              0.169 0.169 N47 DERECHA LC55 III
+G7.filete_col          0.165 0.165 N43 IZQUIERDA LC13 I
+rala_G5                0.163 0.163 N47 DERECHA LC22 II
+G5.filete_viga         0.134 0.134 N47 DERECHA LC22 II
+TI_lat_G5              0.134 0.134 N47 DERECHA LC22 II
+G7.borde_viga          0.132 0.132 N43 IZQUIERDA LC13 I
+G5.filete_tubo         0.129 0.129 N47 DERECHA LC22 II
+G5.bloque              0.118 0.118 N47 DERECHA LC55 III
+G5.filete_col          0.082 0.082 N47 DERECHA LC22 II
+G6.borde_unico         0.075 0.075 N43 IZQUIERDA LC8 I
+alma_G9                0.064 0.064 N47 DERECHA LC8 I
+G9.borde_viga          0.062 0.062 N47 DERECHA LC8 I
+G5.borde_viga          0.062 0.062 N47 DERECHA LC22 II
+G7.rotura              0.053 0.053 N362 IZQUIERDA LC66 III
+G7.bloque              0.053 0.053 N362 IZQUIERDA LC66 III
+G6.rotura              0.018 0.018 N43 IZQUIERDA LC55 III
+G6.bloque              0.018 0.018 N43 IZQUIERDA LC55 III
+G9.borde_col           0.017 0.017 N47 DERECHA LC8 I
+G7.borde_col           0.009 0.009 N43 IZQUIERDA LC13 I
+G5.borde_col           0.003 0.003 N47 DERECHA LC22 II
+FAT tr@G9            0.548 0.548 smax 38.3 k 0.37 cap 69.9
+FAT tr@G6            0.474 0.474 smax -39.4 k 0.39 cap 83.2
+FAT tr@G5            0.423 0.423 smax -26.1 k 0.12 cap 61.5
+FAT ftl@G9           0.397 0.397 smax 44.8 k 0.38 cap 113.0
+FAT fcols@COL        0.396 0.396 smax -12.3 k -0.99 cap 31.1
+FAT ftl@G6           0.333 0.333 smax -37.7 k 0.40 cap 113.0
+FAT fvs@G7           0.328 0.328 smax -30.4 k 0.46 cap 92.8
+FAT fvs@G9           0.281 0.281 smax 19.3 k 0.36 cap 68.9
+FAT rcord@L+e0q1     0.245 0.245 smax -20.7 k 0.40 cap 84.5
+FAT tr@G7            0.241 0.241 smax -20.7 k 0.41 cap 85.8
+FAT rcord@L+e0q3     0.238 0.238 smax -23.9 k 0.52 cap 100.2
+FAT fvs@G5           0.226 0.226 smax 7.3 k -0.40 cap 32.3
+FAT ftl@G7           0.216 0.216 smax -24.4 k 0.42 cap 113.0
+FAT fvl@G9           0.200 0.200 smax 22.6 k 0.37 cap 113.0

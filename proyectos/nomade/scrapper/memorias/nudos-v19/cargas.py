@@ -8,7 +8,8 @@ import csv, lzma, os, pickle
 from pathlib import Path
 import numpy as np
 
-V19 = Path(__file__).resolve().parents[2] / 'datos-risa' / 'V19'
+DR = Path(__file__).resolve().parents[2] / 'datos-risa'
+V19 = DR / 'V19'
 CACHE = Path(os.environ.get('NUDOS_CACHE', '/tmp/nudos-v19-cache')); CACHE.mkdir(exist_ok=True)
 
 
@@ -25,11 +26,17 @@ def _lee(f):
     return E
 
 
-def extremos():
+def _corridas(datos):
+    """Archivos de una carpeta de datos-risa (V19, V19_V2, V19_Roz); en V19_V2 se excluye la corrida *_Roz_* (está en V19_Roz)."""
+    for f in sorted((DR / datos).glob('Scrapper_V19_Integrado_*.txt.xz')):
+        if '_Roz_' not in f.name:
+            yield f.name.replace('Scrapper_V19_Integrado_', '').replace('.txt.xz', ''), f
+
+
+def extremos(datos='V19'):
     out = {}
-    for f in sorted(V19.glob('Scrapper_V19_Integrado_*.txt.xz')):
-        k = f.name.replace('Scrapper_V19_Integrado_', '').replace('.txt.xz', '')
-        c = CACHE / (k + '.pkl')
+    for k, f in _corridas(datos):
+        c = CACHE / (datos + '_' + k + '.pkl')
         if not c.exists():
             pickle.dump(_lee(f), open(c, 'wb'))
         out[k] = pickle.load(open(c, 'rb'))
@@ -57,23 +64,22 @@ def _lee_sec(f, barras):
     return S
 
 
-def secciones(barras):
+def secciones(barras, datos='V19'):
     """Fuerzas de sección de RISA (5 estaciones: 1 = extremo I ... 5 = extremo J) de las barras pedidas.
     {corrida: {(lc, barra, estación): array(6)}}; mismos ejes y signos que extremos()."""
     out, barras = {}, set(barras)
-    for f in sorted(V19.glob('Scrapper_V19_Integrado_*.txt.xz')):
-        k = f.name.replace('Scrapper_V19_Integrado_', '').replace('.txt.xz', '')
-        c = CACHE / (k + '_sec_' + '_'.join(sorted(barras)) + '.pkl')
+    for k, f in _corridas(datos):
+        c = CACHE / (datos + '_' + k + '_sec_' + '_'.join(sorted(barras)) + '.pkl')
         if not c.exists():
             pickle.dump(_lee_sec(f, barras), open(c, 'wb'))
         out[k] = pickle.load(open(c, 'rb'))
     return out
 
 
-def topologia(corrida='CENTRADO_40'):
+def topologia(corrida='CENTRADO_40', datos='V19'):
     """Nudos {label: (x, y, z)} y barras {label: (I, J, set)} de una corrida (bloques 1 y 3)."""
     N, M = {}, {}
-    with lzma.open(V19 / f'Scrapper_V19_Integrado_{corrida}.txt.xz', 'rt', encoding='latin-1') as h:
+    with lzma.open(DR / datos / f'Scrapper_V19_Integrado_{corrida}.txt.xz', 'rt', encoding='latin-1') as h:
         for i, l in enumerate(h):
             if i > 1500:
                 break

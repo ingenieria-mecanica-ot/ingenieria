@@ -1,6 +1,6 @@
 # Estándar de memoria de cálculo (formato C)
 
-Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-89, D-95 y D-96 del scrapper). Ejemplo de referencia: `herramientas/calcbook/formato-memoria/g8c.py` (cálculo con `herramientas/calcbook/motor/aisc.py`) y su PDF en `/mnt/project-files/herramientas/calcbook/memoria-G8-formatoC.pdf`. Parte de `plantillas/plantilla_memoria.tex` (marca Laurus): no se inventan maquetas propias.
+Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-89, D-95 y D-96 del scrapper). Ejemplo de referencia: `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py` (cálculo con `herramientas/calcbook/motor/aisc.py`) y su PDF en `/mnt/project-files/herramientas/calcbook/memoria-G8-formatoC.pdf`. Parte de `plantillas/plantilla_memoria.tex` (marca Laurus): no se inventan maquetas propias.
 
 ## 1. Estructura
 1. **Portada:** logo, título, tabla de verificaciones con su DCR (la que gobierna en negrita), normas, archivo de cálculo, revisión. Recuadro "CONTIENE SUPUESTOS A VERIFICAR" solo con los supuestos vigentes.
@@ -31,5 +31,17 @@ Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-8
 ## 4. Esquemas
 Dibujos de línea (contornos negros, cortes en zigzag, ejes de trazo y punto), color solo en el esquema del resumen. Sin superposición de flechas, cotas ni rótulos; rótulos dentro de las piezas. Cotas desde bordes de pieza (D-74). Compilación con 0 cajas desbordadas (Overfull).
 
-## 5. Antes de emitir
+## 5. Memorias de uniones (aprobado el 16 dic 2026, D-115)
+Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` (plugin `ingenieria`) y su memoria sigue el ejemplo de referencia. Además de lo anterior lleva:
+1. **Identificación de la unión**, al comienzo de la demanda, en una tabla: barra que pasa, barras que terminan, pieza de unión, interfaces numeradas, unión tipo del Manual AISC, reparto de la fuerza y dónde termina la fuerza. Cada fila con su origen (CAD, Manual, norma).
+2. **Demanda por interfaz** con el reparto de la unión tipo, diagrama de cuerpo libre y control de equilibrio. Cada fuerza va por una sola vía.
+3. **Cadena completa de estados límite**: barra, conector barra–chapa, chapa, conector chapa–apoyo y la pieza que recibe (ala, alma o pared de tubo). La memoria no termina en el cordón.
+4. **Tres chequeos por cordón**: metal de aporte y metal base de las dos piezas que une (AISC 360-22 J4.2; Manual AISC, parte 9, ec. 9-2 y 9-3).
+5. **Esfuerzos leídos por código** del registro del modelo estructural (`datos.json` del nudo o unión), con su estado: posición, combinación, nudo y barra. Sin valores copiados a mano.
+6. **Control con IDEA StatiCa**, si existe el modelo: uso parejo de cada cordón o fuerza por grupo de bulones contra el reparto de la memoria, a igual fuerza. El pico por elemento no se compara.
+7. Fatiga y control ISO 5049-1 van en su propia sección o memoria, con las reglas del subproyecto.
+
+Ejemplos escritos del razonamiento: `plugin/skills/verificacion-uniones/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
+
+## 6. Antes de emitir
 Checklist de las normas de trabajo §15, revisión independiente y control de este estándar punto por punto.
