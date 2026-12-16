@@ -72,7 +72,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.3. Primero la verificación analítica completa por norma. Después, si corresponde, FEA o CFD.
 6.4. Si la norma da curvas o tablas, el entregable incluye el gráfico con los puntos verificados marcados.
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
-6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce.
+6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
 6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
 
@@ -86,7 +86,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 7.6. Criterio de evaluación FEA: tensión nodal promediada, o refinar hasta que elemental y nodal no difieran.
 7.7. Control de revisiones: Rev. 0, 1, 2…, con una línea por revisión emitida (Rev., fecha y alcance de la emisión).
 7.8. **La memoria es el documento definitivo.** No menciona versiones previas, cambios, errores, iteraciones ni el proceso de trabajo (quién dijo qué, en qué sesión). Lista solo los supuestos vigentes; lo cerrado pasa a dato con su fuente. La historia y las lecciones se registran aparte, en el registro del subproyecto (`ITERACIONES.md` o `LECCIONES.md`, `DECISIONES.md`, `DESCARTES.md`).
-7.9. **Anatomía de cada memoria** (formato C). El estándar completo está en `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`; el ejemplo de referencia es `herramientas/calcbook/formato-memoria/g8c.py`. Si este punto y el estándar difieren, manda el estándar:
+7.9. **Anatomía de cada memoria** (formato C). El estándar completo está en `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`; el ejemplo de referencia es `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`. Si este punto y el estándar difieren, manda el estándar:
    1. Resumen arriba: tabla de verificaciones con demanda, capacidad, relación demanda/capacidad (DCR) y estado; la fila que gobierna en negrita.
    2. Datos de entrada con un esquema acotado y columnas de datos por pieza; cada símbolo con superíndice de la pieza.
    3. Primero la demanda (de dónde salen las fuerzas), después las verificaciones.
@@ -185,6 +185,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
 | 2.0 (agregado) | 10 dic 2026 | §15.1 y §4.8: criterio de cierre; nada se cierra sin procedimiento, cálculo, supuestos y resultados verificados al 100 %; las incógnitas las define el responsable. |
 | 2.0 (agregado) | 9 dic 2026 | §12.1–12.4: Context Mode obligatorio en todo entorno, con comprobación al inicio y aviso si falta. |

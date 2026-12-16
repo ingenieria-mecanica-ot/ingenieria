@@ -1,4 +1,7 @@
-"""Propuesta de formato de memoria, iteración C (14/12/2026): cartela G8 del nudo inferior A.
+"""REEMPLAZADO el 16/12/2026 por herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py (ejemplo de referencia vigente).
+Se conserva como antecedente.
+
+Propuesta de formato de memoria, iteración C (14/12/2026): cartela G8 del nudo inferior A.
 
 Qué cambia respecto de B (pedido de Fede del 13/12, 21:31):
 - Estructura completa de la plantilla de la oficina (portada, índice, normas, datos, resumen,
