@@ -50,7 +50,10 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-Sin memoria: sujeción vertical del riel del carro (grapa), topes y paragolpes de fin de vía (puente y carro), testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
+| Traslación | Tope de fin de vía del puente | Rev. 0 (16 dic) | V19_Roz | `topes-fin-via-puente/rev-3/` | 98 % |
+| Traslación | Tope de fin de carrera del carro (chapa ¾″ con cartelas, paragolpes) | Rev. 0 (16 dic) | V19_Roz | `tope-fin-carro/rev-0/` | 66 % |
+
+Sin memoria: sujeción vertical del riel del carro (grapa), testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
 
 Las memorias de `uniones-v19/` compilan (controlado el 9 dic); sus scripts de cálculo no vinieron en el paquete.
 
