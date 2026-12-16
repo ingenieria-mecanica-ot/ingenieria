@@ -83,7 +83,7 @@ def unir(barras):
         for i in range(len(ms)):
             for j in range(i + 1, len(ms)):
                 a, b = ms[i], ms[j]
-                if a["shp"] == b["shp"] and abs(abs(sum(x * y for x, y in zip(u(a), u(b)))) - 1) < 1e-4:
+                if a["shp"] == b["shp"] and abs(abs(sum(x * y for x, y in zip(u(a), u(b)))) - 1) < 1e-6:  # 1e-6 ≈ 0,08°; 1e-4 unía barras con 0,6° de quiebre
                     par[raiz(a["lab"])] = raiz(b["lab"])
     grupos = collections.defaultdict(list)
     for m in acero:
