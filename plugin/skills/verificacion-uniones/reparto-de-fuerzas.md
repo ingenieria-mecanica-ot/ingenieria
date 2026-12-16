@@ -28,6 +28,7 @@ Fuentes: ANSI/AISC 360-22; AISC Steel Construction Manual, 15.ª ed. (2017), cit
 | **Apoyo de reticulado** | Extremo del reticulado sobre columna | Si los ejes no concurren, el momento de excentricidad se reparte por rigidez entre columna, cordón y diagonal; con columna mucho más rígida, columna y unión cartela–columna se diseñan con toda la excentricidad. Fuerzas concentradas en ala y alma: J10 | Manual 13-15 **[L]** |
 | **Unión de momento con chapas en las alas** | Viga a columna con chapas soldadas a la columna | Igual que el empalme con cubrejuntas: corte por el alma sin excentricidad, momento como par en las alas | Manual 12-3 y 12-4 **[L]** |
 | **Unión simple de corte** (chapa simple, doble ángulo, te) | Solo se une el alma | Corte más la excentricidad que corresponda según la rigidez del apoyo | Manual parte 10 **[N]** (notas CB-02 y CB-07) |
+| **Unión sin carga definida por el análisis** | El modelo estructural no hace pasar fuerza por esa unión (piezas de montaje, llaves, uniones redundantes) | Se considera una carga mínima de diseño. Valores históricos: 44 kN en LRFD y 27 kN en ASD; en piezas chicas, una carga acorde a su tamaño y uso. Qué valor se usa lo aprueba el responsable | AISC 360-22, comentario de J1.1 **[L]**; Manual 13-12 **[L]** |
 | **Placa base, apoyos sobre hormigón** | — | Nota CB-04 | Design Guide 1 **[P]** |
 
 ## 2. Elementos de unión (chapas)
@@ -60,6 +61,6 @@ Reporte de IDEA «UP SUPERIOR» (21 nov 2026, AISC 360-22 LRFD). Sirve de ejempl
 1. **Piezas**: dos tramos de riel HEB 120 (LA, LB); cubrejunta del alma BPJ (chapas SP6 y SP7, 6 M20); llave entre columnas (chapa de 12,7 mm entre dos de 6,4 mm, 20 M20); columnas, travesaños y diagonales con sus cartelas.
 2. **Interfaces del riel**: contacto a tope HEB–HEB; BPJ–alma de cada tramo; llave–columnas.
 3. **Tipos**: el riel es un cordón comprimido terminado a tope con empalme solo de alma. La llave une las columnas, no el riel.
-4. **Reparto**: compresión del riel por contacto; cubrejunta con el mínimo de J1.4(b) y con el corte y el momento que cruzan la junta (empalme de corte). La llave lleva lo que traen columnas, travesaños y diagonales.
+4. **Reparto**: compresión del riel por contacto; cubrejunta con el mínimo de J1.4(b) y con el corte y el momento que cruzan la junta (empalme de corte). En el modelo estructural las columnas de las dos mitades no están unidas entre sí: por la llave no pasa ninguna fuerza del análisis. Le corresponde una carga mínima (fila «Unión sin carga definida por el análisis»), a aprobar por el responsable.
 
 Comprobación con IDEA: los 6 bulones de la BPJ llevan entre 25,7 y 46,8 kN de corte cada uno (uso al deslizamiento hasta 79,5 %); los 20 de la llave, entre 0,8 y 9,1 kN (uso hasta 15,1 %). El riel cruza por su cubrejunta, no por la llave. Un cálculo que asigne a la llave los esfuerzos del riel no representa esta unión.
