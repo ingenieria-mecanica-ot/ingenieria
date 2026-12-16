@@ -29,13 +29,13 @@ Y_B = 18.0             # eje de los bulones sobre el ala
 E_MIN = 18.0           # AISC Tabla J3.4M, M12
 W = 6.0                # cateto del filete
 L_SEG, N_SEG = 95.0, 2  # filete exterior: 2 tramos de 95 por chapa (libre ±55 frente a los bulones)
-L_MB = 10900.0         # media barra (dato del proyecto, 14 dic; el STEP 10.03 del 7 dic está desactualizado)
-POS = (L_MB / 2 - 5000.0, L_MB / 2, L_MB / 2 + 5000.0)   # 3 por media barra (D-TR26) en el patrón de 1000 desde la mitad (D-TR46)
+L_MB = 10800.0         # media barra (CAD: STEP 10.03 del 16 dic 2026)
+POS = (250.0, L_MB / 2, L_MB - 250.0)   # 3 por media barra (D-TR26), ejes a 250 de cada punta y en la mitad (D-TR48, CAD)
 S = POS[1] - POS[0]    # paso nominal entre sujeciones
-S_FL = S               # las sujeciones caen en posiciones exactas del patrón (D-TR46)
+S_FL = S               # paso real entre tope-grapas (D-TR48)
 N_MB = 3               # tope-grapas por media barra (D-TR26)
 N_CA = 4 * N_MB        # por carro: 2 rieles × 2 medias barras
-S_LAT = 1000.0         # paso de los apoyos laterales: pares de topes ⅝″ y tope-grapas (D-TR46)
+S_LAT = 1212.5         # mayor paso entre apoyos laterales: pares de topes ⅝″ (D-TR48, CAD)
 L_V = POS[0] - 150.0   # voladizo de la barra desde el borde de la tope-grapa extrema hasta la punta
 H_PEST = 14.4          # altura de la pestaña de la rueda DRS 200: R 114,4 − R 100, STEP del Fabricante (Demag)
 FY_P, FU_P = 235.0, 360.0           # F-24, IRAM-IAS U 500-42 t.1 (D-94)
@@ -265,7 +265,7 @@ Es el mismo detalle y el mismo grupo K3 que los topes laterales ⅝″ soldados 
 """
 
 PLANO = r"""\section{Detalle constructivo y lista de piezas}\label{sec:plano}
-Geometría de diseño, sin CAD (esquemática). Barra y HEB medidos del STEP 10.03.
+Barra, HEB y ubicación medidos del STEP 10.03 (16 dic 2026).
 \begin{center}""" + VISTA + r"""\\[2pt]{\footnotesize Vista lateral de una sujeción, desde el lado exterior (cotas en mm). Filete ISO 2553: cateto $z$ 6, 2 tramos de 95 con 110 libres frente a los bulones; igual del otro lado de la barra.}\end{center}
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}c X c l@{}}\toprule Ítem & Pieza & Cant. & Material\\\midrule
@@ -282,7 +282,7 @@ Cantidades por sujeción. Por carro: """ + str(N_CA) + r""" sujeciones, """ + st
 \item Superficies de contacto chapa--barra: sin pintura, aceite ni cascarilla suelta, cepilladas (ISO 5049-1 §6.3.1 y tabla 12, condición de $\mu=0{,}3$).
 \item Las chapas se presentan apoyadas contra la barra, con los bulones apretados, antes de soldarlas al ala: el apriete no debe cerrar ninguna luz.
 \item Largo del bulón: $l_g$ (""" + fm(LG, 2) + r""", con 2 arandelas de 2,5) + tuerca (12) + 2 hilos libres (2 × 1,75) = """ + fm(L_bul, 1) + r"""\,mm; se adopta 110\,mm.
-\item Las tope-grapas van a 450\,mm, a la mitad (5450\,mm) y a 10\,450\,mm de la punta de la media barra de 10\,900\,mm del lado de la junta central, en el patrón de 1000\,mm que sale de la mitad (D-TR46); ocupa de $-150$ a $+150$\,mm del eje del par reemplazado y los pares vecinos empiezan a 400\,mm.
+\item Las tope-grapas van con su eje a 250\,mm de cada punta de la media barra de 10\,800\,mm y en la mitad (5400\,mm); entre ellas, 4 pares de topes ⅝″ a 1212,5\,mm, el primero con su eje a 300\,mm del eje de la tope-grapa (D-TR48). La chapa ocupa de $-150$ a $+150$\,mm de su eje; entre la chapa y el tope vecino quedan 50\,mm libres.
 \item Agujeros de la barra: a no menos de 18\,mm de su extremo (AISC Tabla J3.4M).
 \end{itemize}
 
@@ -329,8 +329,8 @@ $d$, $d_h$ & Diámetro del bulón y del agujero & 12 / 14\,mm & AISC Tabla J3.3M
 $y_b$ & Altura del eje de los bulones sobre el ala & """ + fm(Y_B, 0) + r"""\,mm & Decisión interna D-TR24\\
 $e_{min}$ & Distancia mínima del centro del agujero al borde & 18\,mm & AISC Tabla J3.4M\\
 $w$, $L_w$ & Cateto y largo del filete por chapa (2 tramos de 95) & 6 / """ + fm(Lw, 0) + r"""\,mm & Decisión interna D-TR24\\
-$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & D-TR26, D-TR46\\
-$l_v$ & Voladizo de la barra en cada punta, desde el borde de la tope-grapa extrema & """ + fm(L_V, 0) + r"""\,mm & Decisión interna D-TR46\\
+$s$, $s_l$ & Paso entre sujeciones y entre apoyos laterales & """ + fm(S, 0) + " / " + fm(S_LAT, 0) + r"""\,mm & D-TR26, D-TR48\\
+$l_v$ & Voladizo de la barra en cada punta, desde el borde de la tope-grapa extrema & """ + fm(L_V, 0) + r"""\,mm & Decisión interna D-TR48\\
 $F_y^p$, $F_u^p$ & Chapa F-24 & 235 / 360\,MPa & Norma (IRAM-IAS U 500-42)\\
 $F_y^b$, $F_u^b$ & Barra SAE 1045 & 310 / 570\,MPa & Shigley Tabla A-20; Supuesto S-040\\
 $F_u^{bu}$, $R_{p0,2}$ & Rotura (mínimo) y límite elástico del bulón 10.9 & 1000 / 900\,MPa & Norma (ISO 5049-1 §6.3.1.3)\\
@@ -377,7 +377,7 @@ paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big
 paso('Levantamiento de diseño', al(r"F_v=\nu_I\,F_{D42}", r"F_v=1{,}5\cdot " + fm(F_D42 / 1e3, 2) + r"\,\mathrm{kN}", r"F_v=\boxed{" + kN(FV) + "}"),
      'Decisión interna D-42; C-5', 'Dos veces el peso de la barra en un paso, con el $\\nu$ del caso I.'),
 paso('Arqueo de la barra bajo D-42 (informativo)', al(r"f=\frac{5\,q_b\,s^4}{384\,E\,I_b},\quad \sigma=\frac{q_b\,s^2}{8\,W_b}", r"f=\frac{5\cdot " + fm(Q_B, 4) + r"\cdot " + fm(S_FL, 0) + r"^4}{384\cdot 200\,000\cdot " + fm(A_B**4/12, 0) + r"}", r"f=\boxed{" + fm(FL_D42, 1) + r"\,\mathrm{mm}},\quad \sigma=\boxed{" + fm(SIG_D42, 1) + r"\,\mathrm{MPa}}"),
-     'Decisión interna D-TR26, D-TR46', 'Paso $s=' + fm(S_FL, 0) + '\\,$mm entre sujeciones. Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el empuje real de la pestaña (0,46\\,kN, C-5) la barra no se levanta: en el centro del paso máximo ese empuje es menor que $5\\,q_b\\,s/8=' + fm(5 * Q_B * S_FL / 8 / 1e3, 2) + '\\,$kN, la fuerza que anula la flecha por peso propio; la barra queda encastrada entre los topes laterales de 15,9\\,mm.'),
+     'Decisión interna D-TR26, D-TR48', 'Paso $s=' + fm(S_FL, 0) + '\\,$mm entre sujeciones. Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el empuje real de la pestaña (0,46\\,kN, C-5) la barra no se levanta: en el centro del paso máximo ese empuje es menor que $5\\,q_b\\,s/8=' + fm(5 * Q_B * S_FL / 8 / 1e3, 2) + '\\,$kN, la fuerza que anula la flecha por peso propio; la barra queda encastrada entre los topes laterales de 15,9\\,mm.'),
 paso('Tirón vertical al volcar la barra', al(r"V_b=H\,\frac{a-y_c}{a/2}"), 'Equilibrio de la barra; C-3',
      '$H$ actúa a la altura $y_c$; la barra gira sobre su arista apoyada y los bulones la sostienen.',
      picto(r"\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);")),

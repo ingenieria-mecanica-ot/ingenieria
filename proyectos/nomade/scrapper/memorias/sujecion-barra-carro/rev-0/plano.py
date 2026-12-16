@@ -7,11 +7,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
 N_MB = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 import re
-L_MB, E_P = 10900, 150          # largo de media barra (dato del proyecto, 14 dic) y distancia de la tope-grapa a la punta
+L_MB, E_P = 10800, 150          # largo de media barra (CAD, STEP 16 dic) y distancia de la tope-grapa a la punta
 N_BU = int(re.search(r'^N_BU, S_BU = (\d+)', (HERE / 'calc.py').read_text(), re.M).group(1))   # una sola fuente: calc.py
 assert N_MB >= 2
 paso = (L_MB - 2 * E_P) / (N_MB - 1)
-pos = [450, 5450, 10450] if N_MB == 3 else [round(E_P + i * paso) for i in range(N_MB)]   # patrón de 1000 desde la mitad de la media barra (D-TR46)
+pos = [250, 5400, 10550] if N_MB == 3 else [round(E_P + i * paso) for i in range(N_MB)]   # ejes a 250 de cada punta y en la mitad (D-TR48)
 n_carro = 4 * N_MB
 fmt = lambda x: f"{x:,.0f}".replace(",", " ")
 
@@ -69,7 +69,7 @@ __UNI__
 \sgcota{150,36}{150,0}{1.0}{36}
 \draw[corte] (0,80) -- (0,66); \node[font=\bfseries] at (-8,78) {A};
 \draw[corte] (0,-25) -- (0,-35); \node[font=\bfseries] at (-8,-32) {A};
-\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos a 400 de cada lado};
+\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos con eje a 300 (luz libre 50)};
 \end{scope}
 % ---------------- VISTA 3: pieza 1 chapa, 1:2 ----------------
 \begin{scope}[shift={(90,110)},x=0.5mm,y=0.5mm]
@@ -125,8 +125,8 @@ __POS__
 3. Agujereado de la barra: con la chapa (ítem 1) como plantilla, fijada contra la barra; taladro magnético o radial, broca HSS-Co Ø14.\\
 4. Las chapas se sueldan apoyadas contra la barra con los bulones apretados: el apriete no cierra ninguna luz.\\
 5. Soldadura calidad K3, electrodo E70, inspección visual. Símbolo ISO 2553 (sistema A).\\
-6. Cada tope-grapa reemplaza un par de topes □⅝″ × 200; los pares vecinos quedan a 400 mm o más.\\
-7. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
+6. Cada tope-grapa reemplaza un par de topes □⅝″ × 200; el par vecino queda con su eje a 300 mm del de la chapa (50 mm libres).\\
+7. Barra, HEB y ubicación medidos del STEP 10.03 (16 dic 2026). Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
 \node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 0\\Rev. 0 · 14 dic 2026 · Escalas indicadas · A3};

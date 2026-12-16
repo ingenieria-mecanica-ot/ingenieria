@@ -131,7 +131,7 @@ IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D
 
 \section{Datos de entrada}
 \begin{center}""" + CORTE + r"""\\[2pt]{\footnotesize Corte transversal en un par de topes (mm). Doble bisel de 6,5 mm por lado; la soldadura interior queda enrasada con la cara del tope.}\\[6pt]
-""" + PLANTA + r"""\\[2pt]{\footnotesize Planta de un tope (mm): empuje repartido y soldaduras. Pares cada 1000\,mm a lo largo del riel (D-TR46).}\end{center}
+""" + PLANTA + r"""\\[2pt]{\footnotesize Planta de un tope (mm): empuje repartido y soldaduras. Pares cada 1212,5\,mm a lo largo del riel (D-TR48).}\end{center}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $b$ & Lado del tope □⅝″ (ancho y alto) & """ + fm(B, 2) + r"""\,mm & Decisión interna D-TR35\\
 $L$ & Largo del tope & """ + fm(L, 0) + r"""\,mm & Decisión interna D-TR35\\
@@ -207,7 +207,7 @@ tx.append(paso('Fatiga del ala en el pie del bisel', al(r"\sigma_{al,f}=\frac{6\
                'ISO 5049-1 §7, t.21 clase C, K4, $\\kappa=0$ (lado seguro; C-5)', 'Flexión local transversal del ala en el pie de la soldadura.'))
 tx.append(r"""\section{Detalle y piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
-Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1000\,mm de riel\\\bottomrule\end{tabular}\end{center}
+Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1212,5\,mm de riel\\\bottomrule\end{tabular}\end{center}
 \begin{itemize}\itemsep0pt
 \item Doble bisel (K) a 45° de 7\,mm por lado (mínimo 6,5), con talón central de 1,9\,mm (máximo 2,9), a lo largo de los 200\,mm; filete 6 en las dos puntas. Proceso MIG/MAG con mezcla argón--CO$_2$, en posición plana u horizontal.
 \item Soldadura interior enrasada con la cara interior del tope (se amola lo que sobresalga); luz de """ + fm(LUZ, 0) + r"""\,mm entre barra y tope. Los topes se sueldan sin la barra puesta, ubicados con plantilla.

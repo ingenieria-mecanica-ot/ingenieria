@@ -92,7 +92,7 @@
 \sgcota{150,36}{150,0}{1.0}{36}
 \draw[corte] (0,80) -- (0,66); \node[font=\bfseries] at (-8,78) {A};
 \draw[corte] (0,-25) -- (0,-35); \node[font=\bfseries] at (-8,-32) {A};
-\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos a 400 de cada lado};
+\node[rotulo pieza, anchor=south east] at (210,62) {pares de topes □⅝″ × 200 vecinos con eje a 300 (luz libre 50)};
 \end{scope}
 % ---------------- VISTA 3: pieza 1 chapa, 1:2 ----------------
 \begin{scope}[shift={(90,110)},x=0.5mm,y=0.5mm]
@@ -126,13 +126,13 @@
 % ---------------- VISTA 5: media barra, ubicación, 1:50 ----------------
 \begin{scope}[shift={(14,8)},x=0.02mm,y=0.5mm]
 \node[font=\bfseries, anchor=west] at (0,58) {UBICACIÓN EN CADA MEDIA BARRA (3 tope-grapas; largo 1:50, alto sin escala)};
-\draw[chapa vista] (0,0) rectangle (10900,14);
+\draw[chapa vista] (0,0) rectangle (10800,14);
 \node[font=\footnotesize, anchor=north west] at (0,-1) {junta central};
-\node[font=\footnotesize, anchor=north east] at (10900,-1) {fin de vía};
-\draw[chapa] (300,14) rectangle (600,20); \draw[ext] (450,20) -- (450,30) node[above, font=\footnotesize] {450};
-\draw[chapa] (5300,14) rectangle (5600,20); \draw[ext] (5450,20) -- (5450,30) node[above, font=\footnotesize] {5 450};
-\draw[chapa] (10300,14) rectangle (10600,20); \draw[ext] (10450,20) -- (10450,30) node[above, font=\footnotesize] {10 450};
-\sgcota{0,14}{10900,14}{1.6}{10 900}
+\node[font=\footnotesize, anchor=north east] at (10800,-1) {fin de vía};
+\draw[chapa] (100,14) rectangle (400,20); \draw[ext] (250,20) -- (250,30) node[above, font=\footnotesize] {250};
+\draw[chapa] (5250,14) rectangle (5550,20); \draw[ext] (5400,20) -- (5400,30) node[above, font=\footnotesize] {5 400};
+\draw[chapa] (10400,14) rectangle (10700,20); \draw[ext] (10550,20) -- (10550,30) node[above, font=\footnotesize] {10 550};
+\sgcota{0,14}{10800,14}{1.6}{10 800}
 \end{scope}
 % ---------------- LISTA DE PIEZAS, NOTAS Y RÓTULO ----------------
 \node[anchor=north west, font=\footnotesize] at (245,62) {\begin{tabular}{@{}c l c c l@{}}\toprule
@@ -150,8 +150,8 @@
 3. Agujereado de la barra: con la chapa (ítem 1) como plantilla, fijada contra la barra; taladro magnético o radial, broca HSS-Co Ø14.\\
 4. Las chapas se sueldan apoyadas contra la barra con los bulones apretados: el apriete no cierra ninguna luz.\\
 5. Soldadura calidad K3, electrodo E70, inspección visual. Símbolo ISO 2553 (sistema A).\\
-6. Cada tope-grapa reemplaza un par de topes □⅝″ × 200; los pares vecinos quedan a 400 mm o más.\\
-7. Geometría de diseño sin CAD (esquemática). Barra y HEB medidos del STEP 10.03. Cotas en mm.};
+6. Cada tope-grapa reemplaza un par de topes □⅝″ × 200; el par vecino queda con su eje a 300 mm del de la chapa (50 mm libres).\\
+7. Barra, HEB y ubicación medidos del STEP 10.03 (16 dic 2026). Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{/home/user/ingenieria/plantillas/marca/laurus-logo-color.png}};
 \node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 0\\Rev. 0 · 14 dic 2026 · Escalas indicadas · A3};
