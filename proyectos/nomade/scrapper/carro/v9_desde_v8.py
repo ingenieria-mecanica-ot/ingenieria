@@ -1,6 +1,6 @@
 """Liberaciones de la regulación de altura sobre Redler_V8.r3d (D-CR1).
 El redler PIVOTA en el agarre inferior J1 (±612,5; 3000; 750) y se REGULA en el superior J2 (±612,5; 4394,9; 164,6).
-Uso: python v8_liberaciones.py Redler_V8.r3d Redler_V8_reg.r3d
+Uso: python v9_desde_v8.py Redler_V8.r3d Redler_V9.r3d
 
 Formato (deducido de Arcos_Reticulados_redler_v1.r3d): en MAIN_DATA, tras la sección, el campo v[10] es la
 máscara de liberaciones de 12 bits: extremo I bits 0–5 y extremo J bits 6–11, en el orden dx dy dz rx ry rz.
