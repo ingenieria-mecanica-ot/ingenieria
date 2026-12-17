@@ -6,10 +6,12 @@ Formato (deducido de Arcos_Reticulados_redler_v1.r3d): en MAIN_DATA, tras la sec
 máscara de liberaciones de 12 bits: extremo I bits 0–5 y extremo J bits 6–11, en el orden dx dy dz rx ry rz.
 - J1, pivote: M111/M113 (rígidos del redler, extremo I en la esquina del carro) con los tres giros liberados en I
   (56). Dos rótulas sobre el mismo eje X (x = ±612,5) = bisagra del redler alrededor de X.
-- J2, vínculos regulables (tensores o cilindros): M104/M105 (a la torre, y = 4400) y M131/M132 (a la torre,
-  y = 3700), articulados en los dos extremos: giros en I y flexión en J (3128). Su axial es la fuerza del tensor o
-  cilindro; si alguno se comprime en una combinación, ahí no sirve un tensor.
-No se agregan ni se borran nudos ni barras; las cargas no cambian.
+- J2, UN vínculo regulable por lado (Fede, 17 dic: un solo cilindro o tensor por lado): M131/M132 (de la torre,
+  y = 3700, z = -350, al agarre superior), articulado en los dos extremos: giros en I y flexión en J (3128). Su axial
+  es la fuerza del cilindro o tensor; si se comprime en alguna combinación, ahí no sirve un tensor.
+- Se borran M104/M105 (de la torre, y = 4400, al agarre superior) en los 6 bloques de barras.
+Simplificación declarada: el vínculo llega al nudo del agarre superior; en la propuesta el ojo va más abajo en la
+placa del fabricante. No se agregan ni se borran nudos; las cargas no cambian.
 """
 import re
 import sys
@@ -58,12 +60,32 @@ def editar(t, cambios):
 ND = nudos(t0)
 ESQ = {ND[(612.5, 3000.0, 750.0)], ND[(-612.5, 3000.0, 750.0)]}
 CAMBIOS = {"M111": (None, 56), "M113": (None, 56),
-           "M104": (None, 3128), "M105": (None, 3128), "M131": (None, 3128), "M132": (None, 3128)}
+           "M131": (None, 3128), "M132": (None, 3128)}
+BORRAR = ("M104", "M105")
+BLOQUES = [".MEMBERS_MAIN_DATA", ".MEMBERS_DESIGN_PARAMETERS", ".MEMBERS_BRB_DATA",
+           ".MEMBERS_SUPPLEMENTARY_DATA", ".MEMBERS_DETAILING_DATA", ".MEMBERS_DESIGN_CALCMODE_PARAMETERS"]
+
+
+def borrar(t, labs):
+    j, k = bloque(t, ".MEMBERS_MAIN_DATA")
+    et = [re.match(r'"(\S+)', l)[1] for l in t[j:k].split("\n") if l.strip()]
+    pos = {et.index(x) for x in labs}
+    for n in BLOQUES:  # los 6 bloques van en el mismo orden de barras; CALCMODE no tiene etiqueta
+        j, k = bloque(t, n)
+        ls = [l for l in t[j:k].split("\n") if l.strip()]
+        assert len(ls) == len(et), n
+        ls = [l for i, l in enumerate(ls) if i not in pos]
+        i = t.index("\n[" + n + "]") + 1
+        cab = re.sub(r"<\d+>", f"<{len(ls)}>", t[i:j])
+        t = t[:i] + cab + "\n".join(ls) + "\n" + t[k + 1:]
+    assert all(f'"{x} ' not in t for x in labs)
+    return t
+
 j, k = bloque(t0, ".MEMBERS_MAIN_DATA")
 for l in t0[j:k].split("\n"):  # el extremo I de M111/M113 tiene que ser la esquina del carro
     lab = re.match(r'"(M11[13])\s', l)
     if lab:
         q = re.findall(r'"[^"]*"', l)
         assert int(l.split(q[2], 1)[1].split(" ")[1]) in ESQ, lab[1]
-open(SAL, "w", encoding="latin-1", newline="\r\n").write(editar(t0, CAMBIOS))  # RISA guarda en CRLF
-print(SAL, "barras cambiadas:", ", ".join(CAMBIOS))
+open(SAL, "w", encoding="latin-1", newline="\r\n").write(borrar(editar(t0, CAMBIOS), BORRAR))  # RISA guarda en CRLF
+print(SAL, "liberaciones:", ", ".join(CAMBIOS), "· borradas:", ", ".join(BORRAR))
