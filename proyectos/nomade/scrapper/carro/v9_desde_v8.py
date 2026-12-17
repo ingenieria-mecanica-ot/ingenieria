@@ -15,7 +15,11 @@ Dos archivos (Fede, 17 dic):
   es la fuerza del cilindro o tensor; si se comprime en alguna combinación, ahí no sirve un tensor.
 - Se borran M104/M105 (de la torre, y = 4400, al agarre superior) en los 6 bloques de barras.
 Simplificación declarada: el vínculo llega al nudo del agarre superior; en la propuesta el ojo va más abajo en la
-placa del fabricante. No se agregan ni se borran nudos; las cargas no cambian.
+placa del fabricante. Secciones (rigidez axial real de los vínculos, Fede 17 dic): barra redonda maciza «BAR Dxx», como el set «Tensor»
+(BAR D22) del modelo de arcos de Fede. Tensor ¾″-10 UNC: área resistente de la rosca At = π/4·(d − 0,9743/n)²
+= 216 mm² → D16.6. Pistón trabado: vástago Ø38,1 → D38.1. Se agrega un set de secciones laminadas y la forma a
+SHAPES_LIST (propiedades en pulgadas, como las escribe RISA). Material: el mismo acero de los tubos (índice 8).
+No se agregan ni se borran nudos; las cargas no cambian.
 """
 import re
 import sys
@@ -93,7 +97,49 @@ for l in t0[j:k].split("\n"):  # el extremo I de M111/M113 tiene que ser la esqu
     if lab:
         q = re.findall(r'"[^"]*"', l)
         assert int(l.split(q[2], 1)[1].split(" ")[1]) in ESQ, lab[1]
-open(TENS, "w", encoding="latin-1", newline="\r\n").write(editar(t0, TENSORES))  # RISA guarda en CRLF
+import math
+
+
+def seccion(t, labs, nombre_set, d_mm):
+    """Agrega el set (BAR Dd) y la forma, y se lo asigna a las barras labs."""
+    forma = f"D{d_mm:g}"
+    A = math.pi / 4 * d_mm ** 2
+    I = math.pi * d_mm ** 4 / 64
+    J = 2 * I
+    q = lambda x: f'"{x:<32}"'
+    j, k = bloque(t, ".HR_STEEL_SECTION_SETS")
+    sets = [l for l in t[j:k].split("\n") if l.strip()]
+    idx = len(sets)
+    sets.append(f"{q(nombre_set)} {q('BAR')} {q(forma)} 1 1 8 0 0 {A:.6f} {I:.6f} {I:.6f} {J:.6f} -1;")
+    i = t.index("\n[.HR_STEEL_SECTION_SETS]") + 1
+    t = t[:i] + re.sub(r"<\d+>", f"<{len(sets)}>", t[i:j]) + "\n".join(sets) + "\n" + t[k + 1:]
+    j, k = bloque(t, "SHAPES_LIST")
+    sh = [l for l in t[j:k].split("\n") if l.strip()]
+    di = d_mm / 25.4
+    sh.append(f"{q(forma)} 10 9 1 {math.pi/4*di**2:.6f} {di:.6f} 0.000000 0.000000 0.000000 0.000000 "
+              f"{math.pi*di**4/64:.6f} {math.pi*di**4/64:.6f} {di**3/6:.6f} {di**3/6:.6f} {math.pi*di**4/32:.6f} "
+              + "0.000000 " * 12 + "0.050000;")
+    i = t.index("\n[SHAPES_LIST]") + 1
+    t = t[:i] + re.sub(r"<\d+>", f"<{len(sh)}>", t[i:j]) + "\n".join(sh) + "\n" + t[k + 1:]
+    j, k = bloque(t, ".MEMBERS_MAIN_DATA")
+    ls = t[j:k].split("\n")
+    hechos = 0
+    for n, l in enumerate(ls):
+        lab = re.match(r'"(\S+)', l)
+        if not lab or lab[1] not in labs:
+            continue
+        qq = re.findall(r'"[^"]*"', l)
+        cola = l.split(qq[2], 1)[1].split(" ")
+        cola[5] = str(idx)
+        ls[n] = qq[0] + " " + q("BAR") + " " + q(forma) + " ".join(cola)
+        hechos += 1
+    assert hechos == len(labs)
+    return t[:j] + "\n".join(ls) + t[k:]
+
+
+TEN_SEC = ("Tensor 3/4 G-6313", 16.6)     # At de ¾″-10 UNC = 216 mm²
+PIS_SEC = ("Piston vastago 38.1", 38.1)  # cilindro trabado: vástago
+open(TENS, "w", encoding="latin-1", newline="\r\n").write(seccion(editar(t0, TENSORES), ("M104", "M105", "M131", "M132"), *TEN_SEC))  # RISA guarda en CRLF
 print(TENS, "liberaciones:", ", ".join(TENSORES))
-open(PIST, "w", encoding="latin-1", newline="\r\n").write(borrar(editar(t0, CAMBIOS), BORRAR))
+open(PIST, "w", encoding="latin-1", newline="\r\n").write(seccion(borrar(editar(t0, CAMBIOS), BORRAR), ("M131", "M132"), *PIS_SEC))
 print(PIST, "liberaciones:", ", ".join(CAMBIOS), "· borradas:", ", ".join(BORRAR))
