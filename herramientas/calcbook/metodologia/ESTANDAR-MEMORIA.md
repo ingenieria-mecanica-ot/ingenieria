@@ -40,6 +40,8 @@ Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` 
 5. **Esfuerzos leídos por código** del registro del modelo estructural (`datos.json` del nudo o unión), con su estado: posición, combinación, nudo y barra. Sin valores copiados a mano.
 6. **Control con IDEA StatiCa**, si existe el modelo: uso parejo de cada cordón o fuerza por grupo de bulones contra el reparto de la memoria, a igual fuerza. El pico por elemento no se compara.
 7. Fatiga y control ISO 5049-1 van en su propia sección o memoria, con las reglas del subproyecto.
+8. **Vistas de conjunto al final** (pedido del 17 dic 2026, D-117), cuando el nudo tiene varias cartelas: los esquemas por cartela no cambian; al final de la memoria van todas las vistas del nudo completo y una vista o tabla con la designación de cada filete (cateto, largo y símbolo ISO 2553).
+9. **Geometría real de la cartela** en los esquemas (contorno del CAD, con sus chaflanes y despuntes), siempre que se pueda.
 
 Ejemplos escritos del razonamiento: `plugin/skills/verificacion-uniones/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
 
