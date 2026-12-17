@@ -1,12 +1,16 @@
 """Liberaciones de la regulación de altura sobre Redler_V8.r3d (D-CR1).
 El redler PIVOTA en el agarre inferior J1 (±612,5; 3000; 750) y se REGULA en el superior J2 (±612,5; 4394,9; 164,6).
-Uso: python v9_desde_v8.py Redler_V8.r3d Redler_V9.r3d
+Uso: python v9_desde_v8.py Redler_V8.r3d "Redler_V9 - Tensores.r3d" "Redler_V9 - Piston.r3d"
 
 Formato (deducido de Arcos_Reticulados_redler_v1.r3d): en MAIN_DATA, tras la sección, el campo v[10] es la
 máscara de liberaciones de 12 bits: extremo I bits 0–5 y extremo J bits 6–11, en el orden dx dy dz rx ry rz.
 - J1, pivote: M111/M113 (rígidos del redler, extremo I en la esquina del carro) con los tres giros liberados en I
   (56). Dos rótulas sobre el mismo eje X (x = ±612,5) = bisagra del redler alrededor de X.
-- J2, UN vínculo regulable por lado (Fede, 17 dic: un solo cilindro o tensor por lado): M131/M132 (de la torre,
+Dos archivos (Fede, 17 dic):
+- Tensores: los DOS vínculos por lado (M104/M105 y M131/M132, 4 tensores) articulados en los dos extremos (3128).
+  Los tensores no toman compresión: revisar el signo del axial en todas las combinaciones. El flag «solo tracción»
+  de RISA no se escribe acá (su campo no se pudo identificar con certeza); se puede activar a mano en RISA.
+- Pistón: UN vínculo regulable por lado (un cilindro por lado): M131/M132 (de la torre,
   y = 3700, z = -350, al agarre superior), articulado en los dos extremos: giros en I y flexión en J (3128). Su axial
   es la fuerza del cilindro o tensor; si se comprime en alguna combinación, ahí no sirve un tensor.
 - Se borran M104/M105 (de la torre, y = 4400, al agarre superior) en los 6 bloques de barras.
@@ -16,7 +20,7 @@ placa del fabricante. No se agregan ni se borran nudos; las cargas no cambian.
 import re
 import sys
 
-V8, SAL = sys.argv[1:3]
+V8, TENS, PIST = sys.argv[1:4]
 t0 = open(V8, encoding="latin-1").read()
 
 
@@ -59,8 +63,10 @@ def editar(t, cambios):
 
 ND = nudos(t0)
 ESQ = {ND[(612.5, 3000.0, 750.0)], ND[(-612.5, 3000.0, 750.0)]}
-CAMBIOS = {"M111": (None, 56), "M113": (None, 56),
-           "M131": (None, 3128), "M132": (None, 3128)}
+PIVOTE = {"M111": (None, 56), "M113": (None, 56)}
+VINC = {"M131": (None, 3128), "M132": (None, 3128)}
+CAMBIOS = {**PIVOTE, **VINC}
+TENSORES = {**CAMBIOS, "M104": (None, 3128), "M105": (None, 3128)}
 BORRAR = ("M104", "M105")
 BLOQUES = [".MEMBERS_MAIN_DATA", ".MEMBERS_DESIGN_PARAMETERS", ".MEMBERS_BRB_DATA",
            ".MEMBERS_SUPPLEMENTARY_DATA", ".MEMBERS_DETAILING_DATA", ".MEMBERS_DESIGN_CALCMODE_PARAMETERS"]
@@ -87,5 +93,7 @@ for l in t0[j:k].split("\n"):  # el extremo I de M111/M113 tiene que ser la esqu
     if lab:
         q = re.findall(r'"[^"]*"', l)
         assert int(l.split(q[2], 1)[1].split(" ")[1]) in ESQ, lab[1]
-open(SAL, "w", encoding="latin-1", newline="\r\n").write(borrar(editar(t0, CAMBIOS), BORRAR))  # RISA guarda en CRLF
-print(SAL, "liberaciones:", ", ".join(CAMBIOS), "· borradas:", ", ".join(BORRAR))
+open(TENS, "w", encoding="latin-1", newline="\r\n").write(editar(t0, TENSORES))  # RISA guarda en CRLF
+print(TENS, "liberaciones:", ", ".join(TENSORES))
+open(PIST, "w", encoding="latin-1", newline="\r\n").write(borrar(editar(t0, CAMBIOS), BORRAR))
+print(PIST, "liberaciones:", ", ".join(CAMBIOS), "· borradas:", ", ".join(BORRAR))
