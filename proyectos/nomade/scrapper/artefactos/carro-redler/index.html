@@ -150,7 +150,7 @@ mjx-container{color:inherit}
 <section class="viewer" aria-label="Visor 3D de la estructura V8" style="margin-top:14px">
 <div class="row" id="e5v"><span class="lbl">Vista</span><button data-e5v="gen" class="on">General</button><button data-e5v="fre">Frente (XY)</button><button data-e5v="lat">Lateral (ZY)</button><button data-e5v="pla">Planta (XZ)</button></div>
 <div class="row" id="e5c"><span class="lbl">Color</span><button data-e5c="s" class="on">Perfil</button><button data-e5c="m">Módulo</button><button data-e5c="t">Tipo</button><span class="lbl" style="margin-left:10px">Estado</span><button data-e5e="hoy" class="on">HOY (V8)</button><button data-e5e="reg">Regulación (cilindros)</button><button id="e5lb">Rótulos</button><button id="e5rg" class="on">Redler y vínculos</button></div>
-<div class="row" id="e5r" style="display:none"><span class="lbl">Giro en J1</span><input type="range" id="e5a" min="-1.5" max="1.5" step="0.05" value="0" style="width:260px" aria-label="Giro del redler alrededor de J1, en grados"><span id="e5ao" class="mono small"></span></div>
+<div class="row" id="e5r" style="display:none"><span class="lbl">Giro en J1</span><input type="range" id="e5a" min="-1.5" max="1.5" step="0.05" value="0" style="width:260px" aria-label="Giro del redler alrededor de J1, en grados"><span id="e5ao" class="mono small"></span><button id="e5opt" style="margin-left:10px">R1 · cilindro de montaje</button></div>
 <div id="e5" style="position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none"><div class="msg" id="e5msg">Cargando…</div></div>
 <div id="e5i" class="small" style="font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px">Pasá el mouse sobre una pieza para ver su marca, el largo y las barras de RISA que la forman.</div>
 <div class="legend" id="e5lg"></div>
@@ -203,12 +203,45 @@ mjx-container{color:inherit}
 <p class="small">En el visor, el botón «Regulación (cilindros)» muestra la propuesta. Con «Giro en J1» se ve cómo se mueven el redler y los cilindros. Geometría esquemática tomada de los nudos del V5: J1 en (±612,5; 3000; 750), J2 en (±612,5; 4395; 165) y la punta en (±612,5; 447; 3510).</p>
 <div class="tbl"><table><thead><tr><th></th><th>HOY (registrado el 9/12)</th><th>PROPUESTA (16/12)</th></tr></thead><tbody>
 <tr><td>J1 (unión inferior)</td><td>Caja del fabricante con 4 M20 en colisos cortos. Funciona como pivote.</td><td>Buje pivote, que es el eje de giro del redler.</td></tr>
-<tr><td>Cómo se mueve la punta</td><td>Tornillos de empuje en J2, a mano.</td><td>Un cilindro hidráulico de doble efecto por lado, con ojal en los dos extremos. Va de la torre (nudo y = 4400, z = −350 en la V8) a una oreja de la silla de J2, junto a M104 y M105, que en la V8 quedan casi horizontales.</td></tr>
+<tr><td>Cómo se mueve la punta</td><td>Tornillos de empuje en J2, a mano.</td><td>Un cilindro hidráulico de doble efecto por lado, con ojal en los dos extremos. Va de la torre a una oreja de la silla de J2, paralelo a M104 y M105 (en la V8: desde el nudo y = 4400, z = −750; ver la opción R1 más abajo).</td></tr>
 <tr><td>Qué sostiene la carga en servicio</td><td>Los 4 M20 pretensados en los colisos en arco de J2.</td><td>Igual que hoy. El cilindro solo mueve la punta en el montaje; después se aprietan los M20 y se descarga. No queda aceite en el camino de la carga (decisión del 16/12).</td></tr>
-<tr><td>Carrera</td><td>±13,4 mm en J2, que dan ±35 mm en la punta.</td><td>Para ±65 mm en vertical en la punta (presupuesto de altura) el redler gira ±1,35° alrededor de J1. J2 se mueve ±35,6 mm y el cilindro se estira o se acorta ±32,3 mm (geometría V8). Con una carrera de 100 mm hay margen.</td></tr>
+<tr><td>Carrera</td><td>±13,4 mm en J2, que dan ±35 mm en la punta.</td><td>Para ±65 mm en vertical en la punta (presupuesto de altura) el redler gira ±1,35° alrededor de J1. J2 se mueve ±35,6 mm y el cilindro se estira o se acorta ±32,3 mm (geometría V8, en la dirección de M104). Con una carrera de 100 mm hay margen.</td></tr>
 <tr><td>Fuerza del cilindro</td><td>—</td><td>Orden de magnitud, con J2 suelto en el montaje: el redler pesa 45 kN con un brazo de 926 mm desde J1, o sea 41,7 kN·m. El cilindro trabaja con un brazo de 1476 mm, así que hacen falta 28,2 kN entre los dos, 14,1 kN por cilindro. Con una camisa de 63 mm a 160 bar se llega a 49,9 kN. <b>A confirmar con la corrida de RISA del caso de montaje.</b></td></tr>
 <tr><td>Hay que cerrar</td><td>Colisos en arco: el borde de los colisos superiores de J2 da 142 % (abierto).</td><td>El largo de los colisos en arco (±36 mm en J2). Las orejas del cilindro en la torre y en la silla del fabricante, a consultar con él. Válvula pilotada en el cilindro, para que el redler no baje si se rompe una manguera durante el montaje. Catálogo (Moro o Exapol) para elegir el modelo.</td></tr>
 </tbody></table></div>
+<h3 style="margin-top:18px">Regulación de altura: opciones con cilindro, tensor o placa (17/12)</h3>
+<p class="averif" role="note"><b>A VERIFICAR</b> · Fuerzas por equilibrio del redler como cuerpo rígido, solo con su peso (45 kN): orden de magnitud para elegir piezas. Las fuerzas de diseño salen de las corridas de RISA con los grados de libertad de la tabla de abajo. Datos del cilindro: solo los que dio Fede (63,5 × 203 × 38,1, código 70008 de Moro); el catálogo no se pudo leer y faltan la presión de trabajo y el largo entre ojos.</p>
+<div class="box"><b>Cómo funciona</b><ul>
+<li>El redler es un cuerpo rígido que gira alrededor de J1. Para regular la punta alcanza con <b>un solo vínculo de largo variable en J2 por lado</b>.</li>
+<li>En la V8, J2 está tomado por dos barras por lado (M104, casi horizontal, y M131). Si una cambia de largo, la otra lo impide: o se regula en la placa de bulones (R1), o una barra pasa a ser la regulable y la otra se saca (R2, R3).</li>
+<li>Con el peso del redler, el vínculo de J2 en la dirección de M104 <b>tira</b> (J2 se aleja de la torre): 41,7 kN·m respecto de J1 con 1389 mm de brazo dan 30,0 kN, <b>15,0 kN por lado</b>. Otros casos (punta apoyada, choque contra la pila) pueden invertirlo: lo dice RISA.</li>
+<li>Carrera: para ±65 mm en la punta, el redler gira ±1,35° y J2 se mueve ±35,6 mm; en la dirección de M104 son ±32,3 mm.</li>
+</ul></div>
+<div class="tbl"><table><thead><tr><th>Opción</th><th>Qué es</th><th>Qué regula</th><th>Qué toma la carga en servicio</th><th>A favor</th><th>En contra / a verificar</th></tr></thead><tbody>
+<tr><td><b>R1 · Placa de bulones + cilindro de montaje</b> (recomendada)</td><td>J1: pasador pivote sobre una placa soldada al carro. J2: la placa de bulones del redler (silla del fabricante) contra una cartela fija del carro, con colisos en arco con centro en J1. M104 y M131 quedan como están.</td><td>Un cilindro por lado, por afuera del marco, del nudo de la torre (±612,5; 4400; −750) a una oreja de la silla de J2 (≈ 915 mm entre ojos, paralelo a M104). Se afloja J2, el cilindro lleva la punta a cota y se aprietan los bulones. También sirve un tensor en el mismo lugar.</td><td>Los bulones pretensados de J2 por rozamiento (ISO 5049-1 §6.3) y el pasador de J1. El cilindro queda descargado o se saca (D-CR1).</td><td>Mismo camino de carga que lo ya estudiado; nada hidráulico ni roscado en servicio; el cilindro se puede llevar de equipo en equipo.</td><td>Sigue abierto el borde de los colisos superiores de J2 (142 %). Con 915 mm entre ojos hay lugar para el 70008 si su largo cerrado es ≤ 880 mm (falta el dato).</td></tr>
+<tr><td><b>R2 · Tensor en lugar de M104</b></td><td>M104 pasa a ser un tensor horquilla–horquilla (como el de Ortiz Fischer), articulado en la torre y en J2. M131 se saca. J1 pivote.</td><td>Girando el cuerpo del tensor.</td><td>El tensor, siempre.</td><td>Lo más barato y simple; regula sin aflojar nada.</td><td>Un tensor solo trabaja a tracción: si alguna combinación lo comprime, no sirve. Queda en el camino de la carga cíclica de excavación: hace falta la fatiga de la rosca (ISO 5049-1) y traba contra el aflojamiento. La carga admisible del catálogo es para izaje, no para estructura.</td></tr>
+<tr><td><b>R3 · Husillo o tensor tubular en lugar de M104</b></td><td>Como R2, con un tensor de cuerpo tubular o un husillo con rótulas, que toma tracción y compresión.</td><td>Girando el cuerpo o la tuerca.</td><td>El husillo, siempre.</td><td>Sirve aunque alguna combinación invierta la fuerza.</td><td>Pandeo de la rosca en compresión, fatiga y aflojamiento como en R2. Pieza a fabricar o a pedir.</td></tr>
+<tr><td><b>R4 · Cilindro en lugar de M104, permanente</b></td><td>El 70008 reemplaza a M104, con válvula de retención pilotada. M131 se saca.</td><td>Con la bomba, incluso en operación.</td><td>El aceite del cilindro.</td><td>Regula en cualquier momento.</td><td>Contradice D-CR1 (sin aceite en el camino de la carga): una pérdida baja la punta. No se recomienda salvo que se reabra esa decisión.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:14px">Cilindro Moro 70008 (63,5 × 203 × 38,1)</h3>
+<div class="tbl"><table><thead><tr><th>Dato</th><th>Valor</th><th>Origen</th></tr></thead><tbody>
+<tr><td>Área de empuje (Ø 63,5)</td><td class="n">3167 mm²</td><td>π/4 · 63,5²</td></tr>
+<tr><td>Área de tiro (anular, vástago Ø 38,1)</td><td class="n">2027 mm²</td><td>3167 − π/4 · 38,1²</td></tr>
+<tr><td>Fuerza por cada 100 bar</td><td class="n">31,7 kN empuje · 20,3 kN tiro</td><td>área × presión</td></tr>
+<tr><td>Fuerza pedida en el montaje (R1)</td><td class="n">15,0 kN por lado, tirando</td><td>equilibrio con el peso del redler; a confirmar con RISA</td></tr>
+<tr><td>Presión necesaria</td><td class="n">≈ 74 bar tirando</td><td>15,0 kN / 2027 mm²</td></tr>
+<tr><td>Carrera</td><td class="n">203 mm contra ±32,3 mm pedidos</td><td>sobra; arrancar a mitad de carrera</td></tr>
+<tr><td>Presión de trabajo, largo cerrado, ojos y pernos</td><td>faltan</td><td>catálogo de Moro (el sitio no deja leerlo desde acá)</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:14px">Grados de libertad a liberar en RISA</h3>
+<div class="tbl"><table><thead><tr><th>Lugar</th><th>R1 servicio</th><th>R1 montaje (caso aparte)</th><th>R2 tensor</th><th>R3 husillo</th></tr></thead><tbody>
+<tr><td>J1 (rígido del redler al carro, los dos lados)</td><td colspan="4">Liberar el giro alrededor del eje X global (eje del pasador) en el extremo del rígido en J1. Los otros 5 grados de libertad quedan fijos.</td></tr>
+<tr><td>J2 (rígido del redler)</td><td>Sin liberar: placa abulonada.</td><td>Liberar el giro alrededor de X y quitar el vínculo con la cartela (bulones flojos).</td><td colspan="2">Sin liberar: el giro lo dan las articulaciones del tensor o del husillo.</td></tr>
+<tr><td>M104 / M105</td><td colspan="2">Sin cambios. En montaje se agrega el cilindro como barra articulada en los dos extremos, del nudo (±612,5; 4400; −750) a J2.</td><td>Articulada en los dos extremos y «solo tracción». Si en alguna combinación queda sin rigidez, el tensor no sirve.</td><td>Articulada en los dos extremos (solo axial). La compresión máxima define el pandeo.</td></tr>
+<tr><td>M131 / M132</td><td colspan="2">Sin cambios.</td><td colspan="2">Se sacan.</td></tr>
+<tr><td>Combinaciones</td><td>Las 75 de hoy.</td><td>Solo PP + peso del redler (y lo que se defina para el montaje).</td><td colspan="2">Las 75 de hoy; mirar el signo del axial de M104 en todas.</td></tr>
+</tbody></table></div>
+<p class="small">En el visor, con «Regulación», el botón «R1 / R2» cambia entre el cilindro de montaje por afuera del marco (R1) y el tensor en lugar de M104, sin M131 (R2 o R3).</p>
 <h3 style="margin-top:18px">Para aplicar en el modelo (lo registrado en este artefacto)</h3>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>V8 hoy</th><th>Registrado</th><th>Acción</th></tr></thead><tbody>
 <tr><td>Marcos laterales</td><td>x = ±612,5 (ejes)</td><td>x = ±640, modificable (sección Contrapeso)</td><td>Definir uno. Con ±612,5 el canasto mide 1225 entre ejes, y las losas son de 1100×640.</td></tr>
@@ -933,20 +966,21 @@ const J1v=v3([0,3000,750]),piv=new THREE.Group(),grR=new THREE.Group();piv.posit
 const isR=r=>!r.some(q=>Math.abs(Math.abs(q[0])-1250)<1||q[2]<-1000);
 for(const r of E5.R){const g=new THREE.BufferGeometry().setFromPoints([v3(r[0]),v3(r[1])]);const l=new THREE.Line(g,lnm);l.computeLineDistances();(isR(r)?grR:gr).add(l)}
 for(const [p,t] of [[[0,2759,1676],'Redler 45 kN'],[[0,1850,-1500],'Contrapeso 35 kN']]){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),new THREE.MeshStandardMaterial({color:0xb0372b}));s.position.copy(v3(p));(p[2]>0?grR:gr).add(s)}
-const gC=new THREE.Group();sc.add(gC);let ang=0;
+const gC=new THREE.Group();sc.add(gC);let ang=0,ropt='r1';
 const cyl=(a,b,rad,col)=>{const L=a.distanceTo(b),m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,L,20),new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.3}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());return m};
 const regBuild=()=>{gC.clear();piv.rotation.x=0;if(est!='reg')return;const th=ang*Math.PI/180;piv.rotation.x=-th;
 const J2=v3([0,4395,165]).sub(J1v).applyAxisAngle(new THREE.Vector3(1,0,0),-th).add(J1v);
-for(const sx of [1,-1]){const x=sx*.7625,A=v3([0,4400,-350]);A.x=x;const B=J2.clone();B.x=x;const u=B.clone().sub(A).normalize(),C=A.clone().add(u.clone().multiplyScalar(.30));gC.add(cyl(A,C,.045,0xd9a400),cyl(C,B,.02,0xb9c2c8));
+for(const sx of [1,-1]){const r2=ropt=='r2',x=sx*(r2?.6125:.7625),A=v3([0,4400,r2?-350:-750]);A.x=x;const B=J2.clone();B.x=x;const u=B.clone().sub(A).normalize(),Lc=A.distanceTo(B);if(r2){const m=A.clone().add(B).multiplyScalar(.5),h=u.clone().multiplyScalar(.12);gC.add(cyl(A,B,.012,0xb9c2c8),cyl(m.clone().sub(h),m.clone().add(h),.03,0x2e7d32))}else{const C=A.clone().add(u.clone().multiplyScalar(Lc*.55));gC.add(cyl(A,C,.045,0xd9a400),cyl(C,B,.02,0xb9c2c8))}
 for(const P of [A,B]){const e=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshStandardMaterial({color:0x333333}));e.position.copy(P);gC.add(e)}
 const bu=cyl(new THREE.Vector3(sx*.56,J1v.y,J1v.z),new THREE.Vector3(sx*.68,J1v.y,J1v.z),.06,0xd85a30);gC.add(bu)}
 const tip=v3([0,447,3510]).sub(J1v),dTip=tip.clone().applyAxisAngle(new THREE.Vector3(1,0,0),-th).sub(tip);
-const L0=v3([0,4395,165]).distanceTo(v3([0,4400,-350])),L=J2.distanceTo(v3([0,4400,-350]));
-document.getElementById('e5ao').textContent=`${ang.toFixed(2).replace('.',',')}° · punta ${(dTip.y*1000).toFixed(0)} mm en vertical · cilindro ${((L-L0)*1000).toFixed(1).replace('.',',')} mm`};
+const An=v3([0,4400,ropt=='r2'?-350:-750]),L0=v3([0,4395,165]).distanceTo(An),L=J2.distanceTo(An);
+document.getElementById('e5ao').textContent=`${ang.toFixed(2).replace('.',',')}° · punta ${(dTip.y*1000).toFixed(0)} mm en vertical · ${ropt=='r2'?'tensor':'cilindro'} ${((L-L0)*1000).toFixed(1).replace('.',',')} mm`};
 document.getElementById('e5a').oninput=e=>{ang=+e.target.value;regBuild()};
+document.getElementById('e5opt').onclick=e=>{ropt=ropt=='r1'?'r2':'r1';e.target.textContent=ropt=='r1'?'R1 · cilindro de montaje':'R2/R3 · tensor en lugar de M104';build()};
 const build=()=>{grp.clear();labs.forEach(l=>l.d.remove());labs=[];
 regBuild();document.getElementById('e5r').style.display=est=='reg'?'':'none';
-for(const p of E5.P){let s=p.s;const ids=p.r.split('+');let chg=false;if(est=='pro'&&PRO[ids[0]]){s=PRO[ids[0]];chg=true}
+for(const p of E5.P){let s=p.s;const ids=p.r.split('+');if(est=='reg'&&ropt=='r2'&&['M104','M105','M131','M132'].includes(p.r))continue;let chg=false;if(est=='pro'&&PRO[ids[0]]){s=PRO[ids[0]];chg=true}
 let a=p.a.slice(),b=p.b.slice();if(est=='pro'&&ids[0]=='M165'){if(Math.abs(a[0]+625)<1)a[0]=-612.5;if(Math.abs(b[0]+625)<1)b[0]=-612.5}
 const A=v3(a),B=v3(b),L=A.distanceTo(B),w=(s=='12'?120:+s)/1000;
 let col=mode=='s'?SC[s]:mode=='m'?MC[p.m]:TC(p.c);
