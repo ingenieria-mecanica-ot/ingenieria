@@ -148,9 +148,9 @@ mjx-container{color:inherit}
 </div>
 
 <section class="viewer" aria-label="Visor 3D de la estructura V8" style="margin-top:14px">
-<div class="row" id="e5v"><span class="lbl">Vista</span><button data-e5v="gen" class="on">General</button><button data-e5v="fre">Frente (XY)</button><button data-e5v="lat">Lateral (ZY)</button><button data-e5v="pla">Planta (XZ)</button><button data-e5v="uni">Unión J1–J2</button></div>
-<div class="row" id="e5c"><span class="lbl">Color</span><button data-e5c="s" class="on">Perfil</button><button data-e5c="m">Módulo</button><button data-e5c="t">Tipo</button><span class="lbl" style="margin-left:10px">Estado</span><button data-e5e="hoy" class="on">HOY (V8)</button><button data-e5e="reg">Unión regulable (P1)</button><button id="e5lb">Rótulos</button><button id="e5rg" class="on">Redler y vínculos</button></div>
-<div class="row" id="e5r" style="display:none"><span class="lbl">Giro del redler</span><input type="range" id="e5a" min="-1.5" max="1.5" step="0.05" value="0" style="width:260px" aria-label="Giro del redler alrededor del pivote, en grados"><span id="e5ao" class="mono small"></span><button id="e5opt" style="margin-left:10px">P1 vigente · pivote en J2, cilindro a J1</button></div>
+<div class="row" id="e5v"><span class="lbl">Vista</span><button data-e5v="gen" class="on">General</button><button data-e5v="fre">Frente (XY)</button><button data-e5v="lat">Lateral (ZY)</button><button data-e5v="pla">Planta (XZ)</button></div>
+<div class="row" id="e5c"><span class="lbl">Color</span><button data-e5c="s" class="on">Perfil</button><button data-e5c="m">Módulo</button><button data-e5c="t">Tipo</button><span class="lbl" style="margin-left:10px">Estado</span><button data-e5e="hoy" class="on">HOY (V8)</button><button id="e5lb">Rótulos</button><button id="e5rg" class="on">Redler y vínculos</button></div>
+<div class="row" id="e5r" style="display:none"><span class="lbl">Giro en J1</span><input type="range" id="e5a" min="-1.5" max="1.5" step="0.05" value="0" style="width:260px" aria-label="Giro del redler alrededor de J1, en grados"><span id="e5ao" class="mono small"></span><button id="e5opt" style="margin-left:10px">R1 · cilindro de montaje</button></div>
 <div id="e5" style="position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none"><div class="msg" id="e5msg">Cargando…</div></div>
 <div id="e5i" class="small" style="font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px">Pasá el mouse sobre una pieza para ver su marca, el largo y las barras de RISA que la forman.</div>
 <div class="legend" id="e5lg"></div>
@@ -200,7 +200,7 @@ mjx-container{color:inherit}
 </tbody></table></div>
 <div class="box"><b>Cómo se llegó a 20 tipos</b><ul><li>V5: 27 tipos y 1082 kg. V6 (cambios de Fede): 22 tipos y 843 kg. V7: simétrica respecto de x = 0 con diagonales en V; 22 tipos y 862 kg.</li><li>V8: paños de la torre de 700 mm como el paño superior del canasto (niveles 3700 y 4400) y arriostramiento horizontal en rombo, simétrico también respecto de z = −750. Las diagonales laterales de la torre comparten tipo con las del canasto (T50-07) y las medias V también (T50-09).</li><li>Las cargas de inercia del contrapeso se corrigieron a 35 kN en la V7 (estaban para 27,5 kN).</li></ul></div>
 <h3 style="margin-top:18px">Regulación de altura de la punta: cilindros de montaje (D-CR1, 16/12)</h3>
-<p class="small">En el visor, el botón «Unión regulable (P1)» muestra la propuesta. Con «Giro del redler» se ve cómo se mueven el redler y los cilindros. Geometría esquemática tomada de los nudos del V5: J1 en (±612,5; 3000; 750), J2 en (±612,5; 4395; 165) y la punta en (±612,5; 447; 3510).</p>
+<p class="small">La unión regulable se ve en sus visores con el CAD, más abajo: «Regulación de altura del redler» (opciones) y «Unión propuesta con regulación (Rev. 1)». Geometría esquemática tomada de los nudos del V5: J1 en (±612,5; 3000; 750), J2 en (±612,5; 4395; 165) y la punta en (±612,5; 447; 3510).</p>
 <div class="tbl"><table><thead><tr><th></th><th>HOY (registrado el 9/12)</th><th>PROPUESTA (16/12)</th></tr></thead><tbody>
 <tr><td>J1 (unión inferior)</td><td>Caja del fabricante con 4 M20 en colisos cortos. Funciona como pivote.</td><td>Buje pivote, que es el eje de giro del redler.</td></tr>
 <tr><td>Cómo se mueve la punta</td><td>Tornillos de empuje en J2, a mano.</td><td>Un cilindro hidráulico de doble efecto por lado, con ojal en los dos extremos. Va de la torre a una oreja de la silla de J2, paralelo a M104 y M105 (en la V8: desde el nudo y = 4400, z = −750; ver la opción R1 más abajo).</td></tr>
@@ -209,39 +209,7 @@ mjx-container{color:inherit}
 <tr><td>Fuerza del cilindro</td><td>—</td><td>Orden de magnitud, con J2 suelto en el montaje: el redler pesa 45 kN con un brazo de 926 mm desde J1, o sea 41,7 kN·m. El cilindro trabaja con un brazo de 1476 mm, así que hacen falta 28,2 kN entre los dos, 14,1 kN por cilindro. Con una camisa de 63 mm a 160 bar se llega a 49,9 kN. <b>A confirmar con la corrida de RISA del caso de montaje.</b></td></tr>
 <tr><td>Hay que cerrar</td><td>Colisos en arco: el borde de los colisos superiores de J2 da 142 % (abierto).</td><td>El largo de los colisos en arco (±36 mm en J2). Las orejas del cilindro en la torre y en la silla del fabricante, a consultar con él. Válvula pilotada en el cilindro, para que el redler no baje si se rompe una manguera durante el montaje. Catálogo (Moro o Exapol) para elegir el modelo.</td></tr>
 </tbody></table></div>
-<h3 style="margin-top:18px">Regulación con pivote en J2: el vínculo de J1 es el que se regula (17/12)</h3>
-<p class="small"><b>Visor único de la unión regulable:</b> sección «Estructura del carro», botón <a href="#e5v">«Unión regulable (P1)»</a>. Ahí el botón de opción muestra P1 (vigente) y, como antecedentes, R1 y R2. Los visores anteriores de la unión se retiraron.</p>
-<p class="averif" role="note"><b>A VERIFICAR</b> · Fuerzas por equilibrio del redler como cuerpo rígido, solo con su peso (45 kN): orden de magnitud para comparar direcciones. Las de diseño salen de RISA con las liberaciones de abajo. Cilindro Moro 70008 (63,5 × 203 × 38,1, dato de Fede): faltan del catálogo la presión de trabajo y el largo entre ojos.</p>
-<div class="box"><b>Cómo funciona</b><ul>
-<li>J2 (arriba, sobre la torre) pasa a ser el <b>pasador pivote</b>, puesto sobre una placa de la estructura del carro. El redler gira alrededor de J2.</li>
-<li>J1 (abajo) deja de ser un nudo fijo del carro: queda tomado por <b>un vínculo por lado</b> que se puede alargar o acortar (cilindro, husillo o tensor). En servicio, la placa de bulones de J1 con colisos en arco (centro en J2, radio 1513 mm) lo sujeta.</li>
-<li>Para ±65 mm en la punta el redler gira ±1,11° alrededor de J2, y J1 se mueve ±29,4 mm, casi horizontal (hacia la torre al bajar la punta).</li>
-<li>Con el peso del redler, el momento respecto de J2 es 45 kN × 1511 mm = 68,0 kN·m. Al bajar la punta, J1 va hacia atrás y abajo: <b>todo vínculo que salga de la estructura del carro (detrás o debajo de J1) trabaja a compresión</b>.</li>
-</ul></div>
-<div class="tbl"><table><thead><tr><th>Dirección del vínculo de J1</th><th>Largo</th><th>Eficiencia</th><th>Fuerza por lado (peso)</th><th>Esfuerzo</th><th>Carrera por lado (±65 en la punta)</th><th>70008 empujando</th></tr></thead><tbody>
-<tr><td><b>L2 · Horizontal hacia la torre</b>, paralelo a M14, del nudo (±612,5; 3000; −350) a J1 (recomendada)</td><td class="n">1100 mm</td><td class="n">0,92</td><td class="n">24,4 kN</td><td>compresión</td><td class="n">±27,1 mm</td><td class="n">≈ 77 bar</td></tr>
-<tr><td>L3 · Diagonal hacia la torre, en la línea de M129 (nudo y = 3700, z = −350)</td><td class="n">1304 mm</td><td class="n">0,57</td><td class="n">39,4 kN</td><td>compresión</td><td class="n">±16,8 mm</td><td class="n">≈ 124 bar</td></tr>
-<tr><td>L4 · Desde arriba atrás (tope de la torre, y = 4400, z = −1150)</td><td class="n">2360 mm</td><td class="n">0,51</td><td class="n">43,8 kN</td><td>compresión</td><td class="n">±15,1 mm</td><td class="n">≈ 138 bar</td></tr>
-<tr><td>L4′ · Desde arriba atrás (y = 4400, z = −350)</td><td class="n">1780 mm</td><td class="n">0,27</td><td class="n">84,7 kN</td><td>compresión</td><td class="n">±7,8 mm</td><td class="n">≈ 267 bar</td></tr>
-<tr><td>L1 · Vertical bajo J1 (gato sobre M21)</td><td class="n">700 mm</td><td class="n">0,39</td><td class="n">58,1 kN</td><td>compresión</td><td class="n">±11,4 mm</td><td class="n">≈ 183 bar</td></tr>
-</tbody></table></div>
-<p class="small">Eficiencia: parte del movimiento de J1 que va en la dirección del vínculo. Fuerza = 68,0 kN·m / (1,513 m × eficiencia) / 2. Presión = fuerza / 3167 mm² (área de empuje del 70008). Cuentas en <span class="mono">carro/regulacion_j2.py</span>.</p>
-<div class="box"><b>Tensores</b><ul><li>Un tensor solo tira. Con el pivote en J2, tira únicamente si sale de un punto <b>delante de J1</b> o casi en la vertical arriba de J1 (a menos de 23° de la vertical, hacia atrás). La torre está 1100 mm detrás: haría falta una ménsula nueva sobre J1, en voladizo desde el tope de la torre.</li><li>Por eso, con la estructura de la V8, el vínculo regulable va a compresión: <b>cilindro</b> (montaje) o <b>husillo</b> (permanente).</li></ul></div>
-<div class="tbl"><table><thead><tr><th>Opción</th><th>J2</th><th>J1</th><th>Elemento regulable</th><th>Carga en servicio</th><th>A verificar</th></tr></thead><tbody>
-<tr><td><b>P1 (recomendada)</b></td><td>Pasador pivote sobre placa del carro</td><td>Placa de bulones con colisos en arco (centro J2), apretada en servicio</td><td>Cilindro 70008 en L2, un poco por afuera del marco, solo en el montaje (D-CR1)</td><td>Bulones de J1 por rozamiento y pasador de J2</td><td>Largo cerrado del 70008 ≤ ≈ 1070 mm para trabajar a mitad de carrera; borde de los colisos; caso de montaje en RISA</td></tr>
-<tr><td>P2</td><td>Pasador pivote</td><td>Sin placa: solo el vínculo</td><td>Husillo con rótulas en L2, permanente</td><td>El husillo (compresión y tracción según el caso)</td><td>Pandeo en compresión, fatiga de la rosca y aflojamiento</td></tr>
-<tr><td>P3</td><td>Pasador pivote</td><td>Sin placa: solo el vínculo</td><td>Cilindro permanente en L2</td><td>El aceite</td><td>Va contra D-CR1</td></tr>
-</tbody></table></div>
-<h3 style="margin-top:14px">Grados de libertad en RISA (pivote en J2)</h3>
-<div class="tbl"><table><thead><tr><th>Lugar</th><th>P1 servicio</th><th>P1 montaje (caso aparte)</th><th>P2 / P3</th></tr></thead><tbody>
-<tr><td>J2 (rígido del redler)</td><td colspan="3">Pasador alrededor del eje X global. En el modelo: M85/M87 (rígidos que bajan a J2) con los tres giros liberados en el extremo J; M86/M88 (rígidos a lo largo de X) con la torsión liberada en el extremo I. Así J2 transmite fuerzas y momentos en Y y Z, y gira libre alrededor de X. Archivos <code>Redler_V8_P1.r3d</code> y <code>Redler_V8_P1_montaje.r3d</code>.</td></tr>
-<tr><td>J1 (rígido del redler)</td><td>Sin liberar: placa abulonada al nudo del carro.</td><td>Montaje: M111/M113 (rígidos del redler en J1) se sueltan del nudo del carro (±612,5; 3000; 750) y su extremo I pasa al nudo de la torre (±612,5; 3000; −350). Quedan articulados en los dos extremos: hacen de vínculo L2 bloqueado, solo axial.</td><td>Igual que el montaje, pero en las 75 combinaciones.</td></tr>
-<tr><td>Vínculo L2</td><td>No va.</td><td colspan="2">No hace falta barra nueva: lo modelan M111/M113 re-apuntados (sin nudos nuevos). Su axial es la fuerza del cilindro o del husillo.</td></tr>
-<tr><td>Combinaciones</td><td>Las 75 de hoy.</td><td>PP + peso del redler.</td><td>Las 75 de hoy; mirar el signo del axial del vínculo en todas.</td></tr>
-</tbody></table></div>
-<p class="small">En el visor, modo «Regulación»: el botón cambia entre P1 (pivote en J2, cilindro a J1) y las opciones anteriores con pivote en J1 (R1, R2), que quedan como antecedente.</p>
-<h3 style="margin-top:18px">Regulación de altura: opciones con cilindro, tensor o placa (17/12, antecedente: pivote en J1)</h3>
-<p class="averif" role="note"><b>VIGENCIA</b> · Estas opciones suponen el pivote en J1. Fede pidió el pivote en J2 (17/12): rige la sección de arriba.</p>
+<h3 style="margin-top:18px">Regulación de altura: opciones con cilindro, tensor o placa (17/12)</h3>
 <p class="averif" role="note"><b>A VERIFICAR</b> · Fuerzas por equilibrio del redler como cuerpo rígido, solo con su peso (45 kN): orden de magnitud para elegir piezas. Las fuerzas de diseño salen de las corridas de RISA con los grados de libertad de la tabla de abajo. Datos del cilindro: solo los que dio Fede (63,5 × 203 × 38,1, código 70008 de Moro); el catálogo no se pudo leer y faltan la presión de trabajo y el largo entre ojos.</p>
 <div class="box"><b>Cómo funciona</b><ul>
 <li>El redler es un cuerpo rígido que gira alrededor de J1. Para regular la punta alcanza con <b>un solo vínculo de largo variable en J2 por lado</b>.</li>
@@ -469,7 +437,18 @@ mjx-container{color:inherit}
 <div class="dcell"><b>Lo que la regulación no arregla</b><span>La regulación es estática: se fija una vez y no sigue al puente ni al carro. Lo que cambia con la posición (la ondulación de los rieles, la planitud del piso, la flecha según dónde esté el carro) y con la carga (S4 − S2) se come la luz de 30 mm. Esas tolerancias hay que pedírselas a obra civil y al taller.</span></div>
 <div class="dcell"><b>Carrera adoptada: ±65 mm en la punta</b><span>Cubre la suma lineal (el peor caso) de lo compensable con los valores por defecto. Pide ±25 mm en J2 (±1,0°). Los colisos de A no alcanzan: AISC limita el coliso largo de M24 a 27 × 60, que da ±43. Por eso pasa a recomendarse la <b>corredera en ventana (E)</b>, que no usa colisos. Para más juego están E+, F y H (más abajo).</span></div>
 </div>
-<div class="box small" style="margin:12px 0"><b>Visor retirado (17/12).</b> Mostraba las opciones E, E+, F, H, A, B y C con pivote en J1. La unión regulable se ve en un solo visor: sección «Estructura del carro», botón <a href="#e5v">«Unión regulable (P1)»</a>. Este apartado queda como antecedente.</div>
+<section class="viewer" aria-label="Visor 3D de la regulación de altura">
+<div class="row"><span class="lbl">Opción</span><button data-rv="E" class="on">E · Corredera (±65)</button><button data-rv="Ep">E+ · Ventana larga (±104)</button><button data-rv="F">F · Gato de husillo (±156)</button><button data-rv="H">H · Traslación con guías (±100)</button><button data-rv="A">A · Colisos + empuje (±43)</button><button data-rv="B">B · Lainas (±43)</button><button data-rv="C">C · Tensor (±43)</button></div>
+<div class="row"><span class="lbl">J1</span><button data-rp="0" class="on">4 M24 en agujeros Ø27 (sin cambios)</button><button data-rp="1">+ perno pivote Ø40 del fabricante</button><span class="small">E+ y F llevan siempre el perno pivote Ø60</span></div>
+<div class="row"><span class="lbl">Punta</span><input type="range" id="rgD" min="-160" max="160" step="1" value="0" style="flex:1;min-width:160px"><b class="mono" id="rgDo" style="min-width:60px">0 mm</b><label>Ampliación de la línea roja <input type="range" id="rgX" min="1" max="20" step="1" value="10"> <b class="mono" id="rgXo">×10</b></label></div>
+<div class="row"><span class="lbl">Vista</span><button data-rw="gen" class="on">Conjunto</button><button data-rw="lat">Lateral</button><button data-rw="j1">J1</button><button data-rw="j2">J2 desde afuera</button><button data-rw="j2i">J2 con cartela transparente</button><button data-rw="pun">Punta</button></div>
+<div class="row"><span class="lbl">Mostrar</span><button data-rs="R" class="on">Redler</button><button data-rs="C" class="on">Carro</button><button data-rs="G" class="on">Eje ampliado y original</button><button data-rs="K">Cartelas transparentes</button><button data-rs="B" class="on">Puente (STEP 10.03)</button><button data-rs="T" class="on">Testeras + DRS 200</button></div>
+<div id="v5"><div class="msg" id="v5msg">Cargando el redler…</div></div>
+<div class="kv" id="rgK"></div>
+<div id="info5"></div>
+<div class="legend"><span><i class="sw" style="background:#b9c2c8"></i>redler (gira de verdad)</span><span><i class="sw" style="background:#e07b18"></i>sillas del fabricante</span><span><i class="sw" style="background:#1d9e75"></i>cartelas con colisos</span><span><i class="sw" style="background:#c98a2b"></i>regulación</span><span><i class="sw" style="background:#9a9890"></i>arandela de placa</span><span><i class="sw" style="background:#2c2c2a"></i>bulones</span><span><i class="sw" style="background:#e24b4a"></i>eje y punta, ampliados</span><span><i class="sw" style="background:#5f5e5a"></i>posición original</span></div>
+<p class="small" style="margin-top:6px">Las piezas se mueven en escala real. Solo la línea roja del eje se amplía, para que el giro se vea en las vistas generales. Para ver los tacos, las lainas o los tornillos, que quedan detrás de la cartela, usar «Cartelas transparentes» o la vista «J2 con cartela transparente».</p>
+</section>
 <h3 style="margin:18px 0 8px">Detalle de la opción E (recomendada)</h3>
 <figure class="fig"><svg viewBox="300 -3460 1120 820" width="100%" style="max-width:800px;display:block;margin:auto" font-family="inherit" font-size="20" role="img" aria-label="Detalle J2, opción E: corredera en ventana. Misma vista que A. En línea de puntos, el ala en los extremos de la carrera."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e24b4a"/></marker></defs><polygon points="595.0,-3040.0 405.0,-3040.0 405.0,-2960.0 595.0,-2960.0" fill="#dfe6ec" stroke="#5f7d95" stroke-width="1.2"/><line x1="595.0" y1="-3000.0" x2="390.0" y2="-3000.0" stroke="#5f7d95" stroke-dasharray="6 3 1 3" stroke-width="0.6"/><text x="375.0" y="-3000.0" text-anchor="middle" style="fill:#5f7d95;font-size:15px;font-weight:400">M16 · corte 155</text><polygon points="710.0,-2830.0 710.0,-2640.0 790.0,-2640.0 790.0,-2830.0" fill="#dfe6ec" stroke="#5f7d95" stroke-width="1.2"/><line x1="750.0" y1="-2830.0" x2="750.0" y2="-2625.0" stroke="#5f7d95" stroke-dasharray="6 3 1 3" stroke-width="0.6"/><text x="750.0" y="-2610.0" text-anchor="middle" style="fill:#5f7d95;font-size:15px;font-weight:400">M21 · corte 170</text><polygon points="710.0,-2830.0 710.0,-2640.0 790.0,-2640.0 790.0,-2830.0" fill="#dfe6ec" stroke="#5f7d95" stroke-width="1.2"/><line x1="750.0" y1="-2830.0" x2="750.0" y2="-2625.0" stroke="#5f7d95" stroke-dasharray="6 3 1 3" stroke-width="0.6"/><text x="750.0" y="-2610.0" text-anchor="middle" style="fill:#5f7d95;font-size:15px;font-weight:400">M65 · corte 170</text><polygon points="646.6,-3102.5 480.1,-3194.1 441.6,-3124.0 608.1,-3032.4" fill="#dfe6ec" stroke="#5f7d95" stroke-width="1.2"/><line x1="627.3" y1="-3067.5" x2="447.7" y2="-3166.3" stroke="#5f7d95" stroke-dasharray="6 3 1 3" stroke-width="0.6"/><text x="434.6" y="-3173.5" text-anchor="middle" style="fill:#5f7d95;font-size:15px;font-weight:400">MN3 · corte 140</text><polygon points="810.0,-2720.0 967.0,-2957.0 955.0,-3029.0 897.0,-3137.0 844.0,-3188.0 560.0,-3173.0 485.0,-3060.0 485.0,-2940.0 690.0,-2720.0" fill="#1d9e75" fill-opacity="0.18" stroke="#1d9e75" stroke-width="1.8"/><polygon points="613.0,-3019.0 817.5,-3128.5 903.5,-2968.0 699.0,-2858.5" fill="#fff" stroke="#1d9e75" stroke-width="1.4"/><polygon points="607.9,-3013.7 740.2,-2842.9 908.6,-2973.3 776.3,-3144.1" fill="none" stroke="#e07b18" stroke-width="1.4" stroke-dasharray="7 4"/><polygon points="617.5,-3065.6 776.2,-3150.6 899.0,-2921.4 740.3,-2836.4" fill="#c98a2b" fill-opacity="0.35" stroke="#c98a2b" stroke-width="1.4"/><polygon points="636.4,-3030.3 795.1,-3115.3 880.1,-2956.7 721.4,-2871.7" fill="none" stroke="var(--ink,#2c2c2a)" stroke-width="1" stroke-dasharray="4 3"/><polygon points="595.5,-3053.8 754.2,-3138.8 876.9,-2909.6 718.2,-2824.6" fill="none" stroke="#c98a2b" stroke-width="0.8" stroke-dasharray="2 3"/><polygon points="639.6,-3077.4 798.3,-3162.4 921.0,-2933.2 762.3,-2848.2" fill="none" stroke="#c98a2b" stroke-width="0.8" stroke-dasharray="2 3"/><circle cx="688.1" cy="-3002.4" r="13.5" fill="#fff" stroke="var(--ink,#2c2c2a)" stroke-width="1.2"/><circle cx="688.1" cy="-3002.4" r="2.5" fill="var(--ink,#2c2c2a)"/><circle cx="767.2" cy="-3063.6" r="13.5" fill="#fff" stroke="var(--ink,#2c2c2a)" stroke-width="1.2"/><circle cx="767.2" cy="-3063.6" r="2.5" fill="var(--ink,#2c2c2a)"/><circle cx="749.3" cy="-2923.4" r="13.5" fill="#fff" stroke="var(--ink,#2c2c2a)" stroke-width="1.2"/><circle cx="749.3" cy="-2923.4" r="2.5" fill="var(--ink,#2c2c2a)"/><circle cx="828.4" cy="-2984.6" r="13.5" fill="#fff" stroke="var(--ink,#2c2c2a)" stroke-width="1.2"/><circle cx="828.4" cy="-2984.6" r="2.5" fill="var(--ink,#2c2c2a)"/><polygon points="851.3,-3088.7 895.4,-3112.3 933.2,-3041.8 889.1,-3018.2" fill="#c98a2b" fill-opacity="0.9" stroke="var(--ink,#2c2c2a)" stroke-width="0.8"/><polygon points="627.4,-2968.8 583.3,-2945.2 621.1,-2874.7 665.2,-2898.3" fill="#c98a2b" fill-opacity="0.9" stroke="var(--ink,#2c2c2a)" stroke-width="0.8"/><line x1="921.3" y1="-3080.8" x2="837.6" y2="-3036.0" stroke="var(--ink,#2c2c2a)" stroke-width="8"/><line x1="921.3" y1="-3080.8" x2="928.4" y2="-3084.6" stroke="var(--ink,#2c2c2a)" stroke-width="14"/><line x1="595.2" y1="-2906.2" x2="678.9" y2="-2951.0" stroke="var(--ink,#2c2c2a)" stroke-width="8"/><line x1="595.2" y1="-2906.2" x2="588.1" y2="-2902.4" stroke="var(--ink,#2c2c2a)" stroke-width="14"/><line x1="758.2" y1="-2993.5" x2="820.0" y2="-3026.5" stroke="#e24b4a" stroke-width="1.6" marker-end="url(#ah)"/><line x1="758.2" y1="-2993.5" x2="696.5" y2="-2960.5" stroke="#e24b4a" stroke-width="1.6" marker-end="url(#ah)"/><text x="747.9" y="-3012.9" text-anchor="middle" style="fill:#e24b4a;font-size:20px;font-weight:600">±25 mm</text><line x1="696.9" y1="-3108.1" x2="616.6" y2="-3258.0" stroke="#888780" stroke-dasharray="8 4" stroke-width="0.8"/><text x="630.2" y="-3253.9" text-anchor="end" style="fill:#888780;font-size:20px;font-weight:400">hacia J1 (pivote)</text><text x="1000.0" y="-3150.0" text-anchor="start" style="fill:#1d9e75;font-size:20px;font-weight:600">Ventana 232 × 182 en la cartela</text><text x="1000.0" y="-3124.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">ligamento mín. 58 mm</text><text x="1000.0" y="-3098.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400"></text><text x="1000.0" y="-3072.0" text-anchor="start" style="fill:#c98a2b;font-size:20px;font-weight:600">Corredera (se mueve con el redler)</text><text x="1000.0" y="-3046.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">lengüeta PL 1⅛″ 180 × 180 en la ventana</text><text x="1000.0" y="-3020.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">+ ala PL 1″ 180 × 260 por afuera</text><text x="1000.0" y="-2994.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">4 agujeros Ø27 estándar (M24)</text><text x="1000.0" y="-2968.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400"></text><text x="1000.0" y="-2942.0" text-anchor="start" style="fill:#e07b18;font-size:20px;font-weight:600">Placa de la silla (fabricante)</text><text x="1000.0" y="-2916.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">apoya en la cara interior de la cartela</text><text x="1000.0" y="-2890.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400"></text><text x="1000.0" y="-2864.0" text-anchor="start" style="fill:#c98a2b;font-size:20px;font-weight:600">2 tacos 50 × 80 × 40 con M30</text><text x="1000.0" y="-2838.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">empujan los extremos del ala</text><text x="1000.0" y="-2812.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400"></text><text x="1000.0" y="-2786.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">Guía recta: con R 1376 la flecha</text><text x="1000.0" y="-2760.0" text-anchor="start" style="fill:#888780;font-size:20px;font-weight:400">del arco en ±25 mm es 0,2 mm</text><text x="700.0" y="-2690.0" text-anchor="middle" style="fill:#1d9e75;font-size:20px;font-weight:600">Cartela J2 · PL 1¼″ con ventana</text></svg><figcaption>Detalle J2, opción E: corredera en ventana. Misma vista que A. En línea de puntos, el ala en los extremos de la carrera.</figcaption></figure><div class="grid2" style="margin-top:12px"><figure class="regfig"><svg viewBox="-144 -416 608 832" width="100%" style="display:block" font-family="inherit" role="img" aria-label="Corte E"><rect x="-64.0" y="-170.4" width="144.0" height="340.8" fill="#f1d3b4" stroke="#e07b18"/><rect x="54.4" y="-170.4" width="25.6" height="340.8" fill="#e07b18" fill-opacity="0.6" stroke="#e07b18"/><rect x="80.0" y="-170.4" width="25.6" height="340.8" fill="#e07b18" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="105.6" y="-368.0" width="50.8" height="222.4" fill="#1d9e75" fill-opacity="0.55" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="105.6" y="145.6" width="50.8" height="222.4" fill="#1d9e75" fill-opacity="0.55" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="105.6" y="-144.0" width="45.8" height="288.0" fill="#c98a2b" fill-opacity="0.8" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="156.4" y="-208.0" width="40.6" height="416.0" fill="#c98a2b" fill-opacity="0.8" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="28.8" y="62.4" width="25.6" height="57.6" fill="var(--ink,#2c2c2a)"/><rect x="54.4" y="72.0" width="201.6" height="38.4" fill="#6b6b66"/><rect x="197.0" y="56.0" width="6.4" height="70.4" fill="#b4b2a9" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="203.4" y="62.4" width="35.2" height="57.6" fill="var(--ink,#2c2c2a)"/><rect x="28.8" y="-120.0" width="25.6" height="57.6" fill="var(--ink,#2c2c2a)"/><rect x="54.4" y="-110.4" width="201.6" height="38.4" fill="#6b6b66"/><rect x="197.0" y="-126.4" width="6.4" height="70.4" fill="#b4b2a9" stroke="var(--ink,#2c2c2a)" stroke-width="0.6"/><rect x="203.4" y="-120.0" width="35.2" height="57.6" fill="var(--ink,#2c2c2a)"/><text x="-144.0" y="-216.0" text-anchor="start" style="fill:#e07b18;font-size:19px">redler (fabricante)</text><text x="115.2" y="-392.0" text-anchor="start" style="fill:#1d9e75;font-size:19px">cartela 1¼″</text><text x="208.0" y="240.0" text-anchor="start" style="fill:#c98a2b;font-size:19px">ala 1″ (apoya afuera)</text><text x="208.0" y="12.8" text-anchor="start" style="fill:#c98a2b;font-size:19px">lengüeta 1⅛″ en la ventana</text><text x="208.0" y="48.0" text-anchor="start" style="fill:#888780;font-size:19px">(3 mm más fina que la cartela)</text><text x="208.0" y="-160.0" text-anchor="start" style="fill:var(--ink,#2c2c2a);font-size:19px">M24 8.8</text></svg><figcaption>Corte por J2 en la dirección radial. La lengüeta (1⅛″) es 3 mm más fina que la cartela: al apretar, los M24 prensan la cartela entre la silla y el ala. Si la fuerza tira hacia adentro, la toma el ala; si empuja hacia afuera, la silla contra la cartela.</figcaption></figure><div></div></div>
 <h3 style="margin:18px 0 8px">Detalle de la opción A (si alcanza con ±43 mm)</h3>
@@ -709,7 +688,14 @@ mjx-container{color:inherit}
 </div>
 <div class="box" style="margin-top:12px"><img src="j_prop.png" alt="HOY (caja 26/11 con M24) y propuesta en J1 y J2 con el contexto del redler" style="width:100%;height:auto;display:block;border-radius:6px;background:#fff"></div>
 <div style="height:12px"></div>
-<div class="box small" style="margin:12px 0"><b>Visor retirado (17/12).</b> Mostraba la unión Rev. 1 (09/12) con pivote en J1. La unión regulable se ve en un solo visor: sección «Estructura del carro», botón <a href="#e5v">«Unión regulable (P1)»</a>. Este apartado queda como antecedente.</div>
+<section class="viewer" aria-label="Visor 3D de la unión propuesta">
+<div class="row"><span class="lbl">Vista</span><button data-jv="gen" class="on">Conjunto</button><button data-jv="j1">J1 pivote</button><button data-jv="j2">J2</button><button data-jv="reg">J2 regulación (de frente)</button><button data-jv="in">J2 desde adentro</button></div>
+<div class="row"><span class="lbl">Mostrar</span><button data-js="redler" class="on">Redler 26/11 (STEP)</button><button data-js="silla" class="on">Cajas 26/11</button><button data-js="fab" class="on">Placa fabricante</button><button data-js="bolt" class="on">Bulones</button><button data-js="cart" class="on">Cartelas carro</button><button data-js="bar" class="on">Barras 10 mm</button><button data-js="tube" class="on">Tubos carro</button><button data-js="tst" class="on">Testeras + DRS</button><button data-js="pte">Puente (STEP 10.03)</button><button data-js="X">Redler transparente</button><button data-lab="v6" class="on">Etiquetas</button></div>
+<div class="row"><span class="lbl">Regulación</span><input type="range" id="jgS" min="-0.56" max="0.56" step="0.01" value="0" style="flex:1;min-width:160px"><span class="mono">J2 en el arco <b id="jgD">0 mm</b> · J2 vertical <b id="jgJ2">0 mm</b> · punta vertical <b id="jgTip">0 mm</b> · giro <b id="jgA">0°</b></span></div>
+<div id="v6"><div class="msg" id="v6msg">Cargando el redler…</div></div>
+<div id="info6"></div>
+<div class="legend"><span><i class="sw" style="background:#b9c2c8"></i>redler (STEP 26/11)</span><span><i class="sw" style="background:#c9a227"></i>cajas 26/11 del fabricante</span><span><i class="sw" style="background:#e07b18"></i>caja/placa ⅝″ en J1 y J2 (agujeros Ø22, M20)</span><span><i class="sw" style="background:#d85a30"></i>cartelas del carro (nuevas; contorno a confirmar en planos)</span><span><i class="sw" style="background:#2b5fa8"></i>bulones y tornillos de empuje M20</span></div>
+</section>
 <h3 style="margin:18px 0 8px">Verificación (memoria Rev. 1)</h3>
 <p>Deslizamiento según la ISO 5049-1, §6.3 (tabla 14: M20 10.9, \(F=155\ \mathrm{kN}\), \(\mu=0{,}3\)), con la reducción por colisos del CIRSOC 301-18, J.3.8. \(N\) entra en el centro de la caja, que es el centro del grupo: \(T=N/4\) por bulón.</p>
 \[T_{a,r}=\phi\,\frac{\sum(F-T)\,\mu}{\nu_T}\qquad\text{J2, caso III:}\quad T_{a,r}=0{,}60\cdot\frac{4\,(155-11{,}25)\cdot0{,}3}{1{,}10}=93{,}9\ \mathrm{kN}\ \ge\ V=65\ \mathrm{kN}\ \Rightarrow\ 69\,\%\]
@@ -794,7 +780,13 @@ mjx-container{color:inherit}
 </div>
 
 <div style="height:12px"></div>
-<div class="box small" style="margin:12px 0"><b>Visor retirado (17/12).</b> Mostraba la cartela nodal del 27/11. La unión regulable se ve en un solo visor: sección «Estructura del carro», botón <a href="#e5v">«Unión regulable (P1)»</a>. Este apartado queda como antecedente.</div>
+<section class="viewer" aria-label="Visor 3D de las uniones">
+<div class="row" id="rv3"><span class="lbl">Vista</span><button data-uv="gen" class="on">Conjunto</button><button data-uv="j1">J1 superior</button><button data-uv="j2">J2 inferior</button><button data-uv="mot">Lado motor (−X)</button></div>
+<div class="row" id="rs3"><span class="lbl">Mostrar</span><button data-us="R" class="on">Redler (STEP)</button><button data-us="C" class="on">Carro</button><button data-us="J" class="on">Ménsulas</button><button data-us="X">Perfiles eliminados</button><button data-us="A">Anclajes R01 (07/12)</button><button data-us="B" class="on">Puente (STEP 10.03)</button><button data-us="P" class="on">Testeras + DRS 200</button><button data-us="T">Redler transparente</button><button data-lab="v3" class="on">Etiquetas</button></div>
+<div id="v3"><div class="msg" id="vmsg3">Cargando…</div></div>
+<div id="info3"></div>
+<div class="legend"><span><i class="sw" style="background:#b9c2c8"></i>redler (STEP 26/11)</span><span><i class="sw" style="background:#e07b18"></i>anclajes del fabricante</span><span><i class="sw" style="background:#5f7d95"></i>carro sin cambios</span><span><i class="sw" style="background:#D85A30"></i>perfiles nuevos del carro</span><span><i class="sw" style="background:#c9a227"></i>ménsula: placa 5/8″ y cuello</span><span><i class="sw" style="background:#3d6b4f"></i>contraplaca roscada 1¼″</span><span><i class="sw" style="background:#2b5fa8"></i>bulones M20</span><span><i class="sw" style="background:#b0372b"></i>perfiles eliminados</span></div>
+</section>
 
 <h3 style="margin:22px 0 8px">Qué encontramos en el STEP</h3>
 <div class="grid2">
@@ -974,19 +966,18 @@ const J1v=v3([0,3000,750]),piv=new THREE.Group(),grR=new THREE.Group();piv.posit
 const isR=r=>!r.some(q=>Math.abs(Math.abs(q[0])-1250)<1||q[2]<-1000);
 for(const r of E5.R){const g=new THREE.BufferGeometry().setFromPoints([v3(r[0]),v3(r[1])]);const l=new THREE.Line(g,lnm);l.computeLineDistances();(isR(r)?grR:gr).add(l)}
 for(const [p,t] of [[[0,2759,1676],'Redler 45 kN'],[[0,1850,-1500],'Contrapeso 35 kN']]){const s=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),new THREE.MeshStandardMaterial({color:0xb0372b}));s.position.copy(v3(p));(p[2]>0?grR:gr).add(s)}
-const gC=new THREE.Group();sc.add(gC);let ang=0,ropt='p2';
+const gC=new THREE.Group();sc.add(gC);let ang=0,ropt='r1';
 const cyl=(a,b,rad,col)=>{const L=a.distanceTo(b),m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,L,20),new THREE.MeshStandardMaterial({color:col,roughness:.4,metalness:.3}));m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());return m};
-const regBuild=()=>{gC.clear();piv.rotation.x=0;if(est!='reg')return;const th=ang*Math.PI/180,X=new THREE.Vector3(1,0,0);
-const p2=ropt=='p2',r2=ropt=='r2',PV=p2?v3([0,4395,165]):J1v.clone();piv.position.copy(PV);grR.position.copy(PV).multiplyScalar(-1);piv.rotation.x=-th;
-const rot=q=>v3(q).sub(PV).applyAxisAngle(X,-th).add(PV),M0=p2?[0,3000,750]:[0,4395,165],Mv=rot(M0),An=v3(p2?[0,3000,-350]:[0,4400,r2?-350:-750]);
-for(const sx of [1,-1]){const x=sx*(r2?.6125:.7625),A=An.clone();A.x=x;const B=Mv.clone();B.x=x;const u=B.clone().sub(A).normalize(),Lc=A.distanceTo(B);
-if(r2){const m=A.clone().add(B).multiplyScalar(.5),h=u.clone().multiplyScalar(.12);gC.add(cyl(A,B,.012,0xb9c2c8),cyl(m.clone().sub(h),m.clone().add(h),.03,0x2e7d32))}else{const C=A.clone().add(u.clone().multiplyScalar(Lc*.55));gC.add(cyl(A,C,.045,0xd9a400),cyl(C,B,.02,0xb9c2c8))}
+const regBuild=()=>{gC.clear();piv.rotation.x=0;if(est!='reg')return;const th=ang*Math.PI/180;piv.rotation.x=-th;
+const J2=v3([0,4395,165]).sub(J1v).applyAxisAngle(new THREE.Vector3(1,0,0),-th).add(J1v);
+for(const sx of [1,-1]){const r2=ropt=='r2',x=sx*(r2?.6125:.7625),A=v3([0,4400,r2?-350:-750]);A.x=x;const B=J2.clone();B.x=x;const u=B.clone().sub(A).normalize(),Lc=A.distanceTo(B);if(r2){const m=A.clone().add(B).multiplyScalar(.5),h=u.clone().multiplyScalar(.12);gC.add(cyl(A,B,.012,0xb9c2c8),cyl(m.clone().sub(h),m.clone().add(h),.03,0x2e7d32))}else{const C=A.clone().add(u.clone().multiplyScalar(Lc*.55));gC.add(cyl(A,C,.045,0xd9a400),cyl(C,B,.02,0xb9c2c8))}
 for(const P of [A,B]){const e=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshStandardMaterial({color:0x333333}));e.position.copy(P);gC.add(e)}
-gC.add(cyl(new THREE.Vector3(sx*.56,PV.y,PV.z),new THREE.Vector3(sx*.68,PV.y,PV.z),.06,0xd85a30))}
-const dTip=rot([0,447,3510]).sub(v3([0,447,3510])),L0=v3(M0).distanceTo(An),L=Mv.distanceTo(An);
-document.getElementById('e5ao').textContent=`${ang.toFixed(2).replace('.',',')}° · punta ${(dTip.y*1000).toFixed(0)} mm en vertical · ${r2?'tensor':'cilindro'} ${((L-L0)*1000).toFixed(1).replace('.',',')} mm`};
+const bu=cyl(new THREE.Vector3(sx*.56,J1v.y,J1v.z),new THREE.Vector3(sx*.68,J1v.y,J1v.z),.06,0xd85a30);gC.add(bu)}
+const tip=v3([0,447,3510]).sub(J1v),dTip=tip.clone().applyAxisAngle(new THREE.Vector3(1,0,0),-th).sub(tip);
+const An=v3([0,4400,ropt=='r2'?-350:-750]),L0=v3([0,4395,165]).distanceTo(An),L=J2.distanceTo(An);
+document.getElementById('e5ao').textContent=`${ang.toFixed(2).replace('.',',')}° · punta ${(dTip.y*1000).toFixed(0)} mm en vertical · ${ropt=='r2'?'tensor':'cilindro'} ${((L-L0)*1000).toFixed(1).replace('.',',')} mm`};
 document.getElementById('e5a').oninput=e=>{ang=+e.target.value;regBuild()};
-document.getElementById('e5opt').onclick=e=>{ropt={p2:'r1',r1:'r2',r2:'p2'}[ropt];e.target.textContent={p2:'P1 vigente · pivote en J2, cilindro a J1',r1:'Antecedente R1 · pivote en J1',r2:'Antecedente R2 · tensor en M104'}[ropt];build()};
+document.getElementById('e5opt').onclick=e=>{ropt=ropt=='r1'?'r2':'r1';e.target.textContent=ropt=='r1'?'R1 · cilindro de montaje':'R2/R3 · tensor en lugar de M104';build()};
 const build=()=>{grp.clear();labs.forEach(l=>l.d.remove());labs=[];
 regBuild();document.getElementById('e5r').style.display=est=='reg'?'':'none';
 for(const p of E5.P){let s=p.s;const ids=p.r.split('+');if(est=='reg'&&ropt=='r2'&&['M104','M105','M131','M132'].includes(p.r))continue;let chg=false;if(est=='pro'&&PRO[ids[0]]){s=PRO[ids[0]];chg=true}
@@ -1005,10 +996,10 @@ lg.innerHTML=mode=='s'?sw(SC['12'],'tubo 120×120×6,35')+sw(SC['80'],'tubo 80×
 lg.innerHTML+=sw(0x999999,'rígidos de RISA (redler, ruedas)')+(est=='pro'?sw(0xd9a400,'cambia en la PROPUESTA (O1, O2) o a revisar (O3, O4)'):'')};
 let lbOn=false;
 document.querySelectorAll('[data-e5c]').forEach(b=>b.onclick=()=>{mode=b.dataset.e5c;document.querySelectorAll('[data-e5c]').forEach(x=>x.classList.toggle('on',x==b));build()});
-document.querySelectorAll('[data-e5e]').forEach(b=>b.onclick=()=>{est=b.dataset.e5e;document.querySelectorAll('[data-e5e]').forEach(x=>x.classList.toggle('on',x==b));build();go(est=='reg'?'uni':'gen')});
+document.querySelectorAll('[data-e5e]').forEach(b=>b.onclick=()=>{est=b.dataset.e5e;document.querySelectorAll('[data-e5e]').forEach(x=>x.classList.toggle('on',x==b));build()});
 const lbB=document.getElementById('e5lb');lbB.onclick=()=>{lbOn=!lbOn;lbB.classList.toggle('on',lbOn);build()};
 const rgB=document.getElementById('e5rg');rgB.onclick=()=>{gr.visible=!gr.visible;rgB.classList.toggle('on',gr.visible)};
-const T=[0,2.6,-.4],V={gen:[[5.2,4.6,4.6],T],fre:[[0,2.6,8.5],T],lat:[[8.5,2.6,-.4],T],pla:[[0,10,-.39],T],uni:[[4.4,4.3,2.8],[0,3.5,.3]]};
+const T=[0,2.6,-.4],V={gen:[[5.2,4.6,4.6],T],fre:[[0,2.6,8.5],T],lat:[[8.5,2.6,-.4],T],pla:[[0,10,-.39],T]};
 const go=v=>{const [p,t]=V[v];cam.position.set(...p);ctl.target.set(...t);ctl.update();document.querySelectorAll('[data-e5v]').forEach(x=>x.classList.toggle('on',x.dataset.e5v==v))};
 document.querySelectorAll('[data-e5v]').forEach(b=>b.onclick=()=>go(b.dataset.e5v));
 const rc=new THREE.Raycaster(),mp=new THREE.Vector2();
@@ -1203,7 +1194,72 @@ PT.add(THREE,{B:G.B,R:G.R,T:G.T,H:G.G,D:G.D,mTst:mT,off:[0,-2.2,-0.75]}).then(()
 }catch(err){vmsg.textContent='No se pudo iniciar el visor 3D: '+err.message}
 }
 </script>
-
+<script>
+{
+const $=id=>document.getElementById(id);
+const box=$('v3'),vmsg=$('vmsg3'),info=$('info3');
+try{
+const D=JSON.parse($('risa').textContent),N=Object.assign({},D.N);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));box.prepend(R.domElement);
+const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(36,1,0.01,60);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+sc.add(new THREE.HemisphereLight(0xffffff,0x667788,1.0));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,6,-4);sc.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,.35);dl2.position.set(-3,2,4);sc.add(dl2);
+const Mt=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6},o));
+const G={R:new THREE.Group(),C:new THREE.Group(),J:new THREE.Group(),X:new THREE.Group(),B:new THREE.Group(),P:new THREE.Group()};Object.values(G).forEach(g=>sc.add(g));G.A=new THREE.Group();sc.add(G.A);PT.add(THREE,{B:G.B,T:G.P}).catch(e=>{vmsg.textContent='No se pudo cargar el puente: '+e.message});fetch('anc_r01_mesh.json').then(r=>r.json()).then(m=>{const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;const vi=new Int16Array(b(m.v)),fi=new Uint32Array(b(m.f));const p=new Float32Array(vi.length);for(let i=0;i<vi.length;i++)p[i]=vi[i]/2000;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setIndex(new THREE.BufferAttribute(fi,1));g.computeVertexNormals();G.A.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xd85a30,roughness:.5,side:THREE.DoubleSide})))});
+const mC=Mt(0x5f7d95,{metalness:.2}),mN=Mt(0xD85A30),mJ=Mt(0xc9a227,{metalness:.2}),mI=Mt(0x3d6b4f),mB=Mt(0x2b5fa8,{metalness:.5,roughness:.35}),mX=Mt(0xb0372b,{transparent:true,opacity:.45,depthWrite:false});
+const V=(p)=>new THREE.Vector3(p[0]/1000,p[1]/1000,p[2]/1000);
+const tube=(g,m,a,b,w)=>{const A=V(a),B=V(b),d=B.clone().sub(A),L=d.length();const k=new THREE.Mesh(new THREE.BoxGeometry(w/1000,w/1000,L),m);k.position.copy(A).add(B).multiplyScalar(.5);
+ const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),d.normalize());k.quaternion.copy(q);
+ /* tubo con caras paralelas a X cuando se puede */
+ const up=new THREE.Vector3(1,0,0).applyQuaternion(q);const want=new THREE.Vector3(1,0,0);const dn=d.clone();const wp=want.clone().sub(dn.clone().multiplyScalar(want.dot(dn)));if(wp.length()>1e-3){wp.normalize();const ang=Math.atan2(up.clone().cross(wp).dot(dn),up.dot(wp));k.rotateZ(ang)}
+ g.add(k);return k};
+/* carro: geometria nueva */
+const del=new Set(['M72','M73','M74','M75','M83','M84','M104','M105','M106','M107']);
+N.J1p=[612.5,4212.8,100.9];N.J1m=[-612.5,4212.8,100.9];
+const w=s=>/80x80|Viga/i.test(s)?80:50;
+for(const m of D.M){if(m[3].startsWith('RIGID'))continue;const a=N[m[1]],b=N[m[2]];if(del.has(m[0]))tube(G.X,mX,a,b,w(m[3]));else tube(G.C,mC,a,b,w(m[3]))}
+for(const [a,b,ww] of [['N5','N6',80],['N61','N62',80],['N14','N5',80],['N60','N61',80],['N5','J1p',50],['N9','J1p',50],['N61','J1m',50],['N65','J1m',50]])tube(G.C,mN,N[a],N[b],ww);
+/* ménsulas */
+const P0=[0,3977.16,776.56],ax=[0,-0.7907,0.61220382],nx=[0,0.61220382,0.7907];
+const ST=(x,s,t)=>[x,P0[1]+s*ax[1]+t*nx[1],P0[2]+s*ax[2]+t*nx[2]];
+const th=Math.atan2(ax[2],ax[1]);
+const jnt=(sg,s,t,xe)=>{const g=new THREE.Group();const c=ST(0,s,t);g.position.set(0,c[1]/1000,c[2]/1000);g.rotation.x=th;G.J.add(g);
+ const bx=(m,x0,x1,sy,sz,cy=0,cz=0)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1-x0)/1000,sy/1000,sz/1000),m);b.position.set((x0+x1)/2000,cy/1000,cz/1000);g.add(b)};
+ bx(mJ,sg*510,sg*525.9,280,280);bx(mI,sg*468.25,sg*500,280,280);bx(mJ,sg*525.9,sg*xe,80,80);
+ for(const dy of [-100,100])for(const dz of [-100,100]){const k=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,.085,16),mB);k.rotation.z=Math.PI/2;k.position.set(sg*.5135,dy/1000,dz/1000);g.add(k);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.013,6),mB);h.rotation.z=Math.PI/2;h.position.set(sg*.5325,dy/1000,dz/1000);g.add(h)}};
+for(const sg of [-1,1]){jnt(sg,-600,-390,652.5);jnt(sg,756,-619,572.5)}
+/* rotulos */
+const labs=[];const mk=(t,p,views,cls='')=>{const d=document.createElement('div');d.className='lb '+cls;d.textContent=t;box.appendChild(d);labs.push({d,p:V(p),views})};
+const J1=ST(526,-600,-390),J2=ST(526,756,-619);
+mk('J1 superior',[J1[0]+40,J1[1]+160,J1[2]],['gen','j1'],'q');mk('J2 inferior',[J2[0]+40,J2[1]+160,J2[2]],['gen','j2'],'q');
+mk('J1',[-J1[0]-40,J1[1]+160,J1[2]],['mot'],'q');mk('J2',[-J2[0]-40,J2[1]+160,J2[2]],['mot'],'q');
+mk('Placa 5/8″ + 4 M20',[J2[0]+20,J2[1]-170,J2[2]],['j2']);mk('Cuello 80×80 a tope',[612,3060,700],['j2'],'s');mk('Columna 80×80',[612,2650,750],['j2'],'s');mk('Diagonal nueva N14–N5',[612,3270,250],['j2','gen']);
+mk('Placa 5/8″ + 4 M20',[J1[0]+20,J1[1]-170,J1[2]],['j1']);mk('Puntal N9–J1c',[612,4100,-80],['j1'],'s');mk('Puntal N5–J1c',[612,3880,-75],['j1'],'s');mk('Cartela brida 3/8″',[515,3700,520],['j1'],'s');
+mk('Base del motorreductor',[-1000,3800,320],['mot']);mk('Contraplaca 1¼″ (dentro)',[-470,4212,100],['mot'],'s');
+const vecs={gen:[[3.1,4.9,-2.6],[0,3.55,0.3]],j1:[[1.75,4.6,-0.55],[0.56,4.15,0.12]],j2:[[1.7,3.35,0.05],[0.56,3.02,0.72]],mot:[[-2.6,4.7,-1.6],[-0.6,3.7,0.4]]};
+const txt={gen:'Las cuatro ménsulas toman el redler por la «Cartela brida» de 3/8″, debajo del ala del canal. En naranja, los perfiles nuevos del carro; con «Perfiles eliminados» se ven en rojo los cuatro que hoy chocan.',
+j1:'J1: la ménsula superior queda en el nudo de dos puntales 50×50 (desde N5 y N9). La contraplaca roscada de 1¼″ va por dentro, entre los UPN internos y el ala del canal.',
+j2:'J2: la ménsula inferior va a tope contra la cara interior de la columna delantera (N14), donde ahora termina la columna. La diagonal nueva N14–N5 reemplaza a la columna y la horizontal que chocaban.',
+mot:'Lado −X: la base del motorreductor ocupa la franja entre las dos ménsulas. Ningún perfil del carro pasa por ahí: la diagonal nueva queda 59 mm por debajo y el puntal N61–J1c, 27 mm por fuera del ángulo de la tolva.'};
+const vis={R:1,C:1,J:1,X:0,T:0,B:1,P:1,A:0};let view='gen';let rm=null;
+const applyVis=()=>{for(const k of ['R','C','J','X','B','P','A'])G[k].visible=!!vis[k];if(rm){rm.transparent=!!vis.T;rm.opacity=vis.T?.3:1;rm.depthWrite=!vis.T;rm.needsUpdate=true}document.querySelectorAll('[data-us]').forEach(b=>b.classList.toggle('on',!!vis[b.dataset.us]))};
+const go=v=>{view=v;const [p,t]=vecs[v];cam.position.set(...p);ctl.target.set(...t);ctl.update();info.textContent=txt[v];document.querySelectorAll('[data-uv]').forEach(b=>b.classList.toggle('on',b.dataset.uv==v))};
+document.querySelectorAll('[data-uv]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.uv)));
+document.querySelectorAll('[data-us]').forEach(b=>b.addEventListener('click',()=>{vis[b.dataset.us]^=1;applyVis()}));
+applyVis();go('gen');
+const rs=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
+const tmp=new THREE.Vector3();
+const loop=()=>{ctl.update();R.render(sc,cam);const w=box.clientWidth,h=box.clientHeight;
+for(const L of labs){tmp.copy(L.p).project(cam);const ok=L.views.includes(view)&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;L.d.style.display=ok?'':'none';if(ok){L.d.style.left=((tmp.x+1)/2*w+8)+'px';L.d.style.top=((1-tmp.y)/2*h-10)+'px'}}
+requestAnimationFrame(loop)};loop();
+vmsg.textContent='Cargando el redler…';
+fetch('mesh.json').then(r=>r.json()).then(mj=>{const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;const vi=new Int16Array(b64(mj.v)),fi=new Uint32Array(b64(mj.f));const pos=new Float32Array(vi.length);for(let i=0;i<vi.length;i++)pos[i]=vi[i]/1000;
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(fi,1));g.computeVertexNormals();
+rm=new THREE.MeshStandardMaterial({color:0xb9c2c8,roughness:.55,metalness:.15,side:THREE.DoubleSide});G.R.add(new THREE.Mesh(g,rm));CW.loadAnc(G.R,THREE);applyVis();vmsg.style.display='none'}).catch(e=>{vmsg.textContent='No se pudo cargar el redler: '+e.message});
+}catch(err){vmsg.textContent='No se pudo iniciar el visor 3D: '+err.message}
+}
+</script>
 
 <script>
 {
@@ -1357,8 +1413,162 @@ CW.on(syncUI);syncUI();
 }
 </script>
 
-
-
+<script id="reggeom" type="application/json">{"J1":[108.5,4206.8],"J2":[758.2,2993.5],"R":1376.3,"t":[0.9,0.5],"TH":0.011988826863935998,"poly2":[[485,2940],[690,2720],[810,2720],[925,2977],[938,3083],[890,3145],[560,3173],[485,3060]],"poly1":[[21,3966],[-58,4008],[-123,4129],[-49,4222],[133,4363],[274,4181]],"H1":[[38.4,4215.7],[117.4,4276.9],[99.6,4136.6],[178.6,4197.8]],"H2":[[688.1,3002.4],[767.2,3063.6],[749.3,2923.4],[828.4,2984.6]],"slots2":[[[679.3,2983.3],[681.2,2984.2],[683.0,2985.0],[684.8,2985.9],[686.7,2986.8],[688.5,2987.6],[690.3,2988.5],[692.1,2989.4],[694.0,2990.3],[695.8,2991.1],[697.6,2992.0],[699.4,2992.9],[701.2,2993.8],[703.1,2994.7],[704.9,2995.6],[706.7,2996.5],[708.5,2997.4],[712.7,3000.6],[715.3,3005.2],[716.0,3010.4],[714.6,3015.5],[711.4,3019.6],[706.8,3022.3],[701.6,3022.9],[696.5,3021.6],[694.7,3020.7],[692.9,3019.8],[691.2,3018.9],[689.4,3018.1],[687.6,3017.2],[685.8,3016.3],[684.0,3015.5],[682.3,3014.6],[680.5,3013.7],[678.7,3012.9],[676.9,3012.0],[675.1,3011.2],[673.3,3010.3],[671.5,3009.5],[669.7,3008.6],[667.9,3007.8],[663.7,3004.7],[660.9,3000.2],[660.1,2995.0],[661.4,2989.9],[664.5,2985.6],[669.0,2982.9],[674.2,2982.1]],[[760.0,3044.1],[761.8,3045.0],[763.5,3046.0],[765.2,3047.0],[767.0,3048.0],[768.7,3049.0],[770.5,3050.0],[772.2,3051.0],[773.9,3051.9],[775.6,3052.9],[777.4,3053.9],[779.1,3055.0],[780.8,3056.0],[782.5,3057.0],[784.3,3058.0],[786.0,3059.0],[787.7,3060.0],[791.6,3063.5],[793.9,3068.3],[794.2,3073.5],[792.4,3078.5],[788.9,3082.4],[784.2,3084.7],[778.9,3085.0],[774.0,3083.2],[772.3,3082.2],[770.6,3081.2],[768.9,3080.3],[767.2,3079.3],[765.5,3078.3],[763.8,3077.3],[762.1,3076.3],[760.4,3075.3],[758.7,3074.4],[757.0,3073.4],[755.3,3072.4],[753.6,3071.5],[751.9,3070.5],[750.2,3069.5],[748.5,3068.6],[746.8,3067.6],[742.8,3064.2],[740.4,3059.5],[740.0,3054.2],[741.6,3049.2],[745.1,3045.2],[749.8,3042.8],[755.0,3042.4]],[[739.8,2903.6],[741.7,2904.6],[743.7,2905.5],[745.6,2906.5],[747.6,2907.4],[749.5,2908.4],[751.5,2909.3],[753.4,2910.3],[755.4,2911.3],[757.3,2912.2],[759.2,2913.2],[761.2,2914.2],[763.1,2915.2],[765.0,2916.2],[767.0,2917.1],[768.9,2918.1],[770.8,2919.1],[775.0,2922.4],[777.5,2927.0],[778.1,2932.2],[776.7,2937.3],[773.4,2941.4],[768.8,2944.0],[763.6,2944.6],[758.5,2943.1],[756.6,2942.2],[754.7,2941.2],[752.8,2940.2],[750.9,2939.3],[749.0,2938.3],[747.1,2937.3],[745.2,2936.4],[743.3,2935.4],[741.4,2934.5],[739.5,2933.5],[737.6,2932.6],[735.7,2931.7],[733.8,2930.7],[731.8,2929.8],[729.9,2928.8],[728.0,2927.9],[723.8,2924.7],[721.1,2920.2],[720.4,2915.0],[721.7,2909.9],[724.9,2905.7],[729.5,2903.0],[734.7,2902.3]],[[820.4,2964.3],[822.3,2965.4],[824.1,2966.5],[826.0,2967.5],[827.8,2968.6],[829.7,2969.7],[831.5,2970.8],[833.4,2971.9],[835.2,2972.9],[837.1,2974.0],[838.9,2975.1],[840.8,2976.2],[842.6,2977.3],[844.5,2978.4],[846.3,2979.5],[848.1,2980.6],[850.0,2981.7],[853.9,2985.3],[856.1,2990.1],[856.3,2995.3],[854.5,3000.3],[851.0,3004.2],[846.2,3006.4],[841.0,3006.6],[836.0,3004.8],[834.2,3003.8],[832.4,3002.7],[830.6,3001.6],[828.8,3000.5],[827.0,2999.4],[825.2,2998.3],[823.4,2997.3],[821.5,2996.2],[819.7,2995.1],[817.9,2994.1],[816.1,2993.0],[814.3,2992.0],[812.5,2990.9],[810.6,2989.8],[808.8,2988.8],[807.0,2987.7],[803.0,2984.3],[800.7,2979.6],[800.3,2974.3],[802.0,2969.3],[805.4,2965.3],[810.2,2963.0],[815.4,2962.6]]],"plate1":[[-41.8,4226.9],[90.4,4056.2],[258.8,4186.6],[126.6,4357.3]],"plate2":[[607.9,3013.7],[740.2,2842.9],[908.6,2973.3],[776.3,3144.1]],"SV":42,"E":{"t":[0.9,0.5],"r":[0.5,-0.9],"TR":25,"TW":180,"RW":180,"FO":40,"win":[[613.0,3019.0],[817.5,3128.5],[903.5,2968.0],[699.0,2858.5]],"poly3":[[810,2720],[967,2957],[955,3029],[897,3137],[844,3188],[560,3173],[485,3060],[485,2940],[690,2720]],"blk":[[[851.3,3088.7],[895.4,3112.3],[933.2,3041.8],[889.1,3018.2]],[[627.4,2968.8],[583.3,2945.2],[621.1,2874.7],[665.2,2898.3]]]},"X":{"Ep":{"win":[[599.81,3011.87],[830.77,3135.57],[916.69,2975.13],[685.73,2851.43]],"poly":[[560,3173],[485,3060],[485,2940],[690,2720],[810,2720],[976,2968],[968,3036],[910,3144],[858,3189]],"blk":[[[864.54,3095.8],[908.62,3119.41],[946.39,3048.88],[902.31,3025.28]],[[614.19,2961.72],[570.11,2938.12],[607.88,2867.59],[651.96,2891.2]]],"TR":40,"TW":180,"RW":180,"FO":40,"t":[0.88,0.47],"r":[0.47,-0.88],"c":[758.25,2993.5],"lig":52},"H1":{"win":[[17.5,4015.75],[17.5,4397.75],[199.5,4397.75],[199.5,4015.75]],"poly":[[-40,4409],[-123,4129],[-58,4008],[-6,3966],[47,3942],[170,3942],[223,3966],[257,4004],[274,4181],[257,4409],[223,4447],[170,4472],[47,4472],[-6,4447]],"blk":[[[68.5,4408.75],[68.5,4458.75],[148.5,4458.75],[148.5,4408.75]],[[68.5,4004.75],[68.5,3954.75],[148.5,3954.75],[148.5,4004.75]]],"TR":100,"TW":180,"RW":180,"FO":40,"t":[0.0,1.0],"r":[1.0,0.0],"c":[108.5,4206.75],"lig":50},"H2":{"win":[[667.25,2802.5],[667.25,3184.5],[849.25,3184.5],[849.25,2802.5]],"poly":[[925,2977],[906,3196],[873,3234],[819,3259],[697,3259],[644,3234],[560,3173],[485,3060],[485,2940],[644,2753],[690,2720],[810,2720],[873,2753],[906,2791]],"blk":[[[718.25,3195.5],[718.25,3245.5],[798.25,3245.5],[798.25,3195.5]],[[718.25,2791.5],[718.25,2741.5],[798.25,2741.5],[798.25,2791.5]]],"TR":100,"TW":180,"RW":180,"FO":40,"t":[0.0,1.0],"r":[1.0,0.0],"c":[758.25,2993.5],"lig":50}}}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const box=$('v5'),msg=$('v5msg'),info=$('info5');
+try{
+const Q=JSON.parse($('reggeom').textContent);
+const T=THREE;const Rn=new T.WebGLRenderer({antialias:true,alpha:true});Rn.setPixelRatio(Math.min(2,devicePixelRatio));box.prepend(Rn.domElement);
+const sc=new T.Scene();const cam=new T.PerspectiveCamera(36,1,0.02,100);const ctl=new T.OrbitControls(cam,Rn.domElement);ctl.enableDamping=true;
+sc.add(new T.HemisphereLight(0xffffff,0x667788,1.0));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(5,8,-4);sc.add(dl);const dl2=new T.DirectionalLight(0xffffff,.35);dl2.position.set(-4,2,5);sc.add(dl2);
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,side:T.DoubleSide},o));
+const mR=M(0xb9c2c8,{metalness:.15}),mA=M(0xe07b18),mG=M(0x1d9e75),mK=M(0xc98a2b),mB=M(0x2c2c2a),mW=M(0x9a9890),mWt=M(0x9a9890,{transparent:true,opacity:.55,depthWrite:false}),mF=M(0x5f7d95),mF2=M(0x8fa6b8),mS=M(0x7a6a4a);
+const ex=new T.Vector3(1,0,0),av=new T.Vector3(0,-0.7907,0.6122),nv=new T.Vector3(0,0.6122,0.7907),nm=nv.clone().negate();
+const J1={z:Q.J1[0],y:Q.J1[1]},J2={z:Q.J2[0],y:Q.J2[1]},TIP={y:30,z:3700},tv={z:Q.t[0],y:Q.t[1]};
+const pt=(c,da,dn,x)=>new T.Vector3(x/1000,(c.y+da*av.y+dn*nv.y)/1000,(c.z+da*av.z+dn*nv.z)/1000);
+const pzy=(p,x)=>new T.Vector3(x/1000,p[1]/1000,p[0]/1000);
+const qAN=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(ex,av,nm));
+function obox(g,c,da,dn,x0,x1,sa,sn,mat){const m=new T.Mesh(new T.BoxGeometry((x1-x0)/1000,sa/1000,sn/1000),mat);m.position.copy(pt(c,da,dn,(x0+x1)/2));m.quaternion.copy(qAN);g.add(m);return m}
+function cylXp(g,P,x0,x1,d,mat,seg){const m=new T.Mesh(new T.CylinderGeometry(d/2000,d/2000,(x1-x0)/1000,seg||18),mat);m.rotation.z=-Math.PI/2;m.position.copy(pzy(P,(x0+x1)/2));g.add(m);return m}
+function cylP(g,A,B,d,mat,seg){const v=B.clone().sub(A);const m=new T.Mesh(new T.CylinderGeometry(d/2000,d/2000,1,seg||16),mat);m.userData.d=d;g.add(m);place(m,A,B);return m}
+function place(m,A,B){const v=B.clone().sub(A);m.position.copy(A).addScaledVector(v,.5);m.scale.set(1,Math.max(v.length(),1e-5),1);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())}
+const zy=(c,da,dn)=>[c.z+da*av.z+dn*nv.z,c.y+da*av.y+dn*nv.y];
+/* placa con agujeros, extruida en x desde x1 hacia x1−t */
+function plate(g,poly,holes,x1,t,mat){const s=new T.Shape(poly.map(p=>new T.Vector2(p[0]/1000,p[1]/1000)));
+for(const h of holes){const pa=new T.Path(h.map(p=>new T.Vector2(p[0]/1000,p[1]/1000)));s.holes.push(pa)}
+const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:t/1000,bevelEnabled:false,curveSegments:16}),mat);m.rotation.y=-Math.PI/2;m.position.x=x1/1000;g.add(m);return m}
+const circ=(p,r,k=24)=>Array.from({length:k},(_,i)=>[p[0]+r*Math.cos(2*Math.PI*i/k),p[1]+r*Math.sin(2*Math.PI*i/k)]);
+const vslot=(p,h,w=26,k=10)=>{const o=[];for(let i=0;i<=k;i++){const q=Math.PI*i/k;o.push([p[0]+w/2*Math.cos(q),p[1]+h+w/2*Math.sin(q)])}for(let i=0;i<=k;i++){const q=Math.PI+Math.PI*i/k;o.push([p[0]+w/2*Math.cos(q),p[1]-h+w/2*Math.sin(q)])}return o};
+/* ---------- carro (fijo) ---------- */
+const GC=new T.Group();sc.add(GC);
+const D=CW.patchRisa(JSON.parse($('risa').textContent));const N=D.N;
+const CUT={N14:{M16:155,M21:170,M65:170,MN3:140},N60:{M14:155,M22:170,M64:170,MN4:140},J1cp:{MN5:145,MN6:125},J1cn:{MN7:145,MN8:125}};
+const sec={'2_Viga Ruedas Redler':100,'2_Refuerzo 80x80 Redler':80,'2_Columna 80x80 Redler':80,'2_Refuerzo 50x50 Redler':50,'2_Columna 50X50 Redler':50,'NUEVO':80};
+for(const m of D.M){const s=sec[m[3]];if(!s)continue;let a=new T.Vector3(...N[m[1]]).multiplyScalar(.001),b=new T.Vector3(...N[m[2]]).multiplyScalar(.001);
+for(const [nd,end] of [[m[1],'a'],[m[2],'b']]){const c=CUT[nd]&&CUT[nd][m[0]];if(!c)continue;const P=end=='a'?a:b,Qq=end=='a'?b:a;const d=Qq.clone().sub(P);P.addScaledVector(d,c/(Math.hypot(d.y,d.z)*1000))}
+const v=b.clone().sub(a);const bx=new T.Mesh(new T.BoxGeometry(s/1000,v.length(),s/1000),s>=80?mF:mF2);bx.position.copy(a).addScaledVector(v,.5);bx.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());GC.add(bx)}
+/* ---------- redler (móvil) ---------- */
+const piv=new T.Group();sc.add(piv);const inner=new T.Group();piv.add(inner);
+const setPiv=(P,c)=>{P.position.set(0,c.y/1000,c.z/1000)};setPiv(piv,J1);inner.position.set(0,-J1.y/1000,-J1.z/1000);
+const GR=new T.Group();inner.add(GR);const GMv=new T.Group();inner.add(GMv);const GFx=new T.Group();sc.add(GFx);const GDy=new T.Group();sc.add(GDy);
+/* eje ampliado y posición original */
+const sH=new T.Vector3(0,3.977,0.777),sT=new T.Vector3(0,TIP.y/1000,TIP.z/1000);
+const ghost=new T.Group();sc.add(ghost);
+const gl=new T.Line(new T.BufferGeometry().setFromPoints([sH,sT]),new T.LineDashedMaterial({color:0x5f5e5a,dashSize:.06,gapSize:.04,depthTest:false}));gl.computeLineDistances();gl.renderOrder=7;ghost.add(gl);
+const tipG=new T.Mesh(new T.SphereGeometry(.045,16,12),M(0x5f5e5a,{transparent:true,opacity:.75,depthTest:false}));tipG.position.copy(sT);tipG.renderOrder=8;ghost.add(tipG);
+const pivX=new T.Group();sc.add(pivX);const innX=new T.Group();pivX.add(innX);setPiv(pivX,J1);innX.position.copy(inner.position);
+const xl=new T.Line(new T.BufferGeometry().setFromPoints([sH,sT]),new T.LineBasicMaterial({color:0xe24b4a,depthTest:false}));xl.renderOrder=9;innX.add(xl);
+const tipS=new T.Mesh(new T.SphereGeometry(.055,16,12),M(0xe24b4a,{depthTest:false}));tipS.position.copy(sT);tipS.renderOrder=9;innX.add(tipS);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const meshFrom=(mj,mat)=>{const vi=new Int16Array(b64(mj.v)),fi=new Uint32Array(b64(mj.f));const pos=new Float32Array(vi.length);for(let i=0;i<vi.length;i++)pos[i]=vi[i]/1000;const ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pos,3));ge.setIndex(new T.BufferAttribute(fi,1));ge.computeVertexNormals();return new T.Mesh(ge,mat)};
+fetch('mesh.json').then(r=>r.json()).then(mj=>{GR.add(meshFrom(mj,mR));msg.style.display='none';return fetch('anc_mesh.json')}).then(r=>r.json()).then(mj=>GR.add(meshFrom(mj,mA))).catch(e=>{msg.textContent='No se pudo cargar el redler: '+e.message});
+/* ---------- piezas por opción (lado +x; el −x es espejo) ---------- */
+let V='E',PIN=0,dyn=[],shimSpec=null;
+const EE=Q.E,tw=new T.Vector3(0,EE.t[1],EE.t[0]),rw=new T.Vector3(0,EE.r[1],EE.r[0]);const qTR=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(ex,tw,rw));
+const pTR=(ct,cr,x)=>new T.Vector3(x/1000,(J2.y+ct*EE.t[1]+cr*EE.r[1])/1000,(J2.z+ct*EE.t[0]+cr*EE.r[0])/1000);
+function tbox(g,ct,cr,x0,x1,st,sr,mat){const m=new T.Mesh(new T.BoxGeometry((x1-x0)/1000,st/1000,sr/1000),mat);m.position.copy(pTR(ct,cr,(x0+x1)/2));m.quaternion.copy(qTR);g.add(m);return m}
+const MAX={A:16.5,B:16.5,C:16.5,D:42,E:25,Ep:40,F:60,H:100};const TRANS={D:1,H:1};const FORCEPIN={Ep:1,F:1};const X=Q.X;
+const mGt=M(0x1d9e75,{transparent:true,opacity:1});
+function nuts(g,H,x0){for(const h of H){cylXp(g,h,x0,x0+22,38,mB,6);cylXp(g,h,x0+22,x0+36,38,mB,6)}}
+function slideJ(S,H,xo,tc,Pf,Pm,Pd){const tw_=new T.Vector3(0,S.t[1],S.t[0]),rw_=new T.Vector3(0,S.r[1],S.r[0]);const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(ex,tw_,rw_));
+const pS=(ct,cr,x)=>new T.Vector3(x/1000,(S.c[1]+ct*S.t[1]+cr*S.r[1])/1000,(S.c[0]+ct*S.t[0]+cr*S.r[0])/1000);
+const bx=(g,ct,cr,x0,x1,st,sr,mat)=>{const m=new T.Mesh(new T.BoxGeometry((x1-x0)/1000,st/1000,sr/1000),mat);m.position.copy(pS(ct,cr,(x0+x1)/2));m.quaternion.copy(q);g.add(m);return m};
+plate(Pf,S.poly,[S.win],xo,tc,mGt);bx(Pm,0,0,xo-tc,xo-3,S.TW,S.RW,mK);bx(Pm,0,0,xo,xo+25.4,S.TW,S.RW+2*S.FO,mK);
+for(const h of H){cylXp(Pm,h,594,xo+64,24,mB);cylXp(Pm,h,594,610,38,mB,6);cylXp(Pm,h,xo+25.4,xo+29.4,46,mW,24)}nuts(Pm,H,xo+29.4);
+for(const bk of S.blk)plate(Pf,bk,[],xo+40,40,mK);
+for(const s of [1,-1]){const F=pS(s*(S.TW/2+S.TR+70),0,xo+12.7),Ef=pS(s*S.TW/2,0,xo+12.7);const sc_=cylP(Pd,F,Ef,30,mB);cylP(Pd,F,pS(s*(S.TW/2+S.TR+80),0,xo+12.7),46,mB,6);dyn.push({m:sc_,A:F,loc:Ef.clone()})}}
+function build(){[GMv,GFx,GDy].forEach(g=>{while(g.children.length)g.remove(g.children[0])});dyn=[];shimSpec=null;
+const Pm=new T.Group(),Pf=new T.Group(),Pd=new T.Group();
+const vert=V=='D';
+/* J1 */
+if(V=='H'){slideJ(X.H1,Q.H1,657.75,31.75,Pf,Pm,Pd)}
+else if(FORCEPIN[V]){plate(Pf,Q.poly1,[circ(Q.J1,31)],657.75,31.75,mGt);cylXp(Pm,Q.J1,540,700,60,mK,24);cylXp(Pf,Q.J1,657.75,675,100,mK,28);cylXp(Pm,Q.J1,675,690,90,mB,6)}
+else{const h1=vert?Q.H1.map(h=>vslot(h,Q.SV)):Q.H1.map(h=>circ(h,13.5));if(PIN&&!vert)h1.push(circ(Q.J1,21));
+plate(Pf,Q.poly1,h1,645,19.05,mGt);
+for(const h of Q.H1){cylXp(Pm,h,594,690,24,mB);cylXp(Pm,h,594,610,38,mB,6);cylXp(Pm,h,645,652,44,mW,24)}nuts(Pm,Q.H1,652);
+if(PIN&&!vert){cylXp(Pm,Q.J1,560,700,40,mK,24);cylXp(Pm,Q.J1,645,660,60,mK,24)}}
+/* J2 */
+if(V=='E'){plate(Pf,EE.poly3,[EE.win],657.75,31.75,mGt);
+tbox(Pm,0,0,626,654.6,EE.TW,EE.RW,mK);tbox(Pm,0,0,657.75,683.15,EE.TW,EE.RW+2*EE.FO,mK);
+for(const h of Q.H2){cylXp(Pm,h,594,722,24,mB);cylXp(Pm,h,594,610,38,mB,6);cylXp(Pm,h,683.15,687.15,46,mW,24)}nuts(Pm,Q.H2,687.15);
+for(const bk of EE.blk)plate(Pf,bk,[],697.75,40,mK);
+for(const s of [1,-1]){const F=pTR(s*(EE.TW/2+EE.TR+80),0,677),Ef=pTR(s*EE.TW/2,0,677);const sc_=cylP(Pd,F,Ef,30,mB);cylP(Pd,F,pTR(s*(EE.TW/2+EE.TR+90),0,677),46,mB,6);dyn.push({m:sc_,A:F,loc:Ef.clone()})}}
+else if(V=='Ep'){slideJ(X.Ep,Q.H2,657.75,31.75,Pf,Pm,Pd)}
+else if(V=='H'){slideJ(X.H2,Q.H2,657.75,31.75,Pf,Pm,Pd)}
+else if(V=='F'){/* guía fija a lo largo de t, patín con la silla, gato de husillo */
+for(const s of [1,-1]){tbox(Pf,0,s*135,626,690,420,40,mF);tbox(Pf,0,s*125,690,706,420,60,mK)}
+for(const s of [1,-1])tbox(Pf,s*225,0,626,690,30,310,mF);
+tbox(Pf,-380,0,640,728,150,130,mB);for(const s of [1,-1])tbox(Pf,-380,s*80,650,718,70,30,mF);
+cylP(Pf,pTR(-430,0,684),new T.Vector3(.684,3.0,.36),60,mF);cylP(Pf,pTR(-430,0,684),new T.Vector3(.684,2.62,.75),60,mF);
+tbox(Pm,0,0,626,657.75,220,220,mK);
+for(const h of Q.H2){cylXp(Pm,h,594,700,24,mB);cylXp(Pm,h,594,610,38,mB,6)}nuts(Pm,Q.H2,657.75);
+tbox(Pm,-125,0,657.75,712,30,70,mK);
+const A=pTR(-305,0,684),Bm=pTR(-125,0,684);dyn.push({m:cylP(Pd,A,Bm,44,M(0x8a8a84,{metalness:.4})),A:A,loc:Bm.clone()})}
+else{const h2=vert?Q.H2.map(h=>vslot(h,Q.SV)):Q.slots2;
+plate(Pf,Q.poly2,h2,657.75,31.75,mGt);
+for(const h of Q.H2){cylXp(Pm,h,594,712,24,mB);cylXp(Pm,h,594,610,38,mB,6)}
+nuts(Pm,Q.H2,665.75);
+obox(Pm,J2,0,0,657.75,665.75,170,170,mWt);} /* arandela de placa continua 8 mm */
+if(V=='A'||V=='B'){for(const s of [1,-1]){obox(Pf,J2,0,s*152,600,626,70,50,mK)}}
+if(V=='A'){for(const s of [1,-1]){const F=pt(J2,0,s*195,618),E=pt(J2,0,s*106.5,618);
+const sc_=cylP(Pd,F,E,30,mB);cylP(Pd,F,pt(J2,0,s*205,618),46,mB,6);cylP(Pd,pt(J2,0,s*177,618),pt(J2,0,s*186,618),46,mB,6);
+dyn.push({m:sc_,A:F,loc:E.clone()})}}
+if(V=='B'){shimSpec=[1,-1]}
+if(V=='C'){const lugF=new T.Vector3(.70,(J2.y-260*tv.y)/1000,(J2.z-260*tv.z)/1000),lugM=new T.Vector3(.70,(J2.y-95*tv.y)/1000,(J2.z-95*tv.z)/1000);
+const lf=new T.Mesh(new T.BoxGeometry(.06,.07,.07),mK);lf.position.set(.687,lugF.y,lugF.z);Pf.add(lf);
+const lm=new T.Mesh(new T.BoxGeometry(.04,.06,.06),mK);lm.position.set(.686,lugM.y,lugM.z);Pm.add(lm);
+cylXp(Pf,[lugF.z*1000,lugF.y*1000],655,725,30,mB);cylXp(Pm,[lugM.z*1000,lugM.y*1000],660,725,30,mB);
+const L=cylP(Pd,lugF.clone().setX(.725),lugM.clone().setX(.725),40,mK);dyn.push({m:L,A:lugF.clone().setX(.725),loc:lugM.clone().setX(.725)});
+const nut=cylP(Pd,lugF.clone().setX(.725).lerp(lugM.clone().setX(.725),.45),lugF.clone().setX(.725).lerp(lugM.clone().setX(.725),.55),58,mB,6);dyn.push({m:nut,mid:true,A:lugF.clone().setX(.725),loc:lugM.clone().setX(.725)})}
+if(V=='D'){for(const [c,P,x0] of [[J1,Q.plate1,645],[J2,Q.plate2,657.75]]){const lo=P.reduce((a,b)=>b[1]<a[1]?b:a);
+const bl=new T.Mesh(new T.BoxGeometry(.026,.05,.07),mK);bl.position.set(.613,(lo[1]-75)/1000,lo[0]/1000);Pf.add(bl);
+const F=new T.Vector3(.613,(lo[1]-75)/1000,lo[0]/1000),E=new T.Vector3(.613,lo[1]/1000,lo[0]/1000);dyn.push({m:cylP(Pd,F,E,30,mB),A:F,loc:E.clone()})}}
+const mir=g=>{const c=g.clone();c.scale.x=-1;return c};
+GMv.add(Pm,mir(Pm));GFx.add(Pf,mir(Pf));GDy.add(Pd);
+dyn.forEach(o=>{o.m2=o.m.clone();o.m2.scale.x=-1;GDy.add(o.m2)})}
+const shimG=new T.Group();sc.add(shimG);
+function shims(){while(shimG.children.length)shimG.remove(shimG.children[0]);if(!shimSpec)return;
+for(const s of shimSpec){const E=inner.localToWorld(pt(J2,0,s*106.5,618)),F=pt(J2,0,s*127,618);const v=F.clone().sub(E);const gap=v.length()*1000;const k=Math.max(1,Math.round(gap/5));
+for(let i=0;i<k;i++){const m=new T.Mesh(new T.BoxGeometry(.016,.06,Math.max(gap/k-0.6,0.2)/1000),i%2?mS:mK);m.quaternion.copy(qAN);m.position.copy(E).addScaledVector(v,(i+.5)/k);shimG.add(m);const m2=m.clone();m2.position.x*=-1;shimG.add(m2)}}}
+const TXT={Ep:'E+ · Ventana larga. La misma corredera que E con ±40 mm en J2 (±104 mm en la punta, ±1,7°). Con ese giro, los 4 M24 de J1 se moverían 2,1 mm y el juego es de 2,5: no queda margen de montaje. Por eso J1 pasa a perno pivote Ø60, que es lo que el fabricante ya ofreció como «pernos pivotantes». La cartela de J2 sigue con 1¼″ y el ligamento baja a 52 mm.',
+F:'F · Gato de husillo comercial. J1 con perno pivote. En J2 la silla queda abulonada a un patín que corre en una guía recta con retenes, y un gato mecánico de husillo trapezoidal (autoblocante, a tracción y a compresión, con extremos de horquilla) lo posiciona: ±60 mm en J2, ±156 mm en la punta (±2,5°). Se puede motorizar después. Pide mover el nudo N14 del carro fuera de J2 (cambia la topología en RISA) y confirmar ±2,5° con el fabricante.',
+H:'H · Traslación con guías. Correderas como la de E, pero verticales, en J1 y en J2 (cartelas de 1¼″ las dos, ventanas de 382 mm de alto). El redler sube y baja sin girar: ±100 mm en la punta, sin cambiar la inclinación ni el alcance hacia la pila. A cambio, hay 4 puntos a mover a la par y el tambor de cabeza también sube o baja 100 mm: revisar la descarga.',E:'E · Corredera en ventana (recomendada). La cartela de J2 tiene una ventana; adentro va una lengüeta de 1⅛″ y por afuera un ala de 1″, abulonadas a la silla con los 4 M24 en agujeros estándar. Al apretar, la cartela queda prensada entre la silla y el ala. Los 2 tornillos M30 empujan el ala a lo largo de la ventana (±25 mm en J2, ±65 mm en la punta). Los bordes de la ventana toman la fuerza radial, los M30 la tangencial y el ala o la silla la fuerza fuera del plano. No hay colisos.',A:'A · Tornillos de empuje. Se aflojan los 8 M24 (J1 y J2) y con los 2 tornillos M30 de cada lado se corre la placa de la silla a lo largo de los colisos en arco: el redler gira alrededor de J1. Al trabar, los tornillos toman la fuerza a lo largo del coliso, y los bulones apoyan contra los costados del coliso en la otra dirección del plano. No hace falta contar con el rozamiento.',
+B:'B · Lainas. Igual que A, pero entre los tacos y los cantos de la placa de la silla van paquetes de lainas ranuradas (1, 2, 5 y 10 mm). Para subir la punta se pasan lainas de un lado al otro. Es lo más simple y no puede desajustarse, pero el ajuste es por pasos (1 mm en J2 ≈ 2,6 mm en la punta) y hay que levantar un poco el redler para cambiar lainas.',
+C:'C · Tensor. Los colisos son los de A. La arandela de placa continua (que hace falta igual sobre colisos largos) lleva una oreja, y un tensor con rosca derecha e izquierda la une a una oreja de la cartela. El tensor arrastra los 4 bulones. Regulación continua y fácil de medir, pero el tensor trabaja a compresión y a tracción: verificarlo a pandeo y hacerlo a medida.',
+D:'D · Traslación vertical (descartada). Colisos verticales de ±42 mm en J1 y J2, con gatos de tornillo debajo de cada silla. El redler no gira (1:1): para mover la punta 40 mm hay que mover 4 puntos 40 mm cada uno, a la par. Con ±42 mm los colisos de J1 se comen el borde de la cartela de ¾″: habría que agrandar las dos cartelas.'};
+const vis={R:1,C:1,G:1,K:0,B:1,T:1};const GPB=new T.Group(),GPT=new T.Group();sc.add(GPB);sc.add(GPT);PT.add(T,{B:GPB,T:GPT}).catch(()=>{});
+function update(){const dq=+$('rgD').value,k=+$('rgX').value;$('rgDo').textContent=(dq>0?'+':'')+dq+' mm';$('rgXo').textContent='×'+k;
+const vert=!!TRANS[V];let th=0,d=0;const lim=vert?MAX[V]:MAX[V]*(TIP.z-J1.z)/Q.R;const dy=Math.max(-lim,Math.min(lim,dq));const over=Math.abs(dq)>lim+1e-6;
+if(!vert){th=-dy/(TIP.z-J1.z);piv.rotation.x=th;piv.position.y=J1.y/1000;pivX.rotation.x=th*k;pivX.position.y=J1.y/1000}
+else{d=dy;piv.rotation.x=0;piv.position.y=(J1.y+d)/1000;pivX.rotation.x=0;pivX.position.y=(J1.y+d*k)/1000}
+inner.updateMatrixWorld(true);
+dyn.forEach(o=>{const B=inner.localToWorld(o.loc.clone());let A=o.A.clone(),Bb=B;
+if(o.mid){const a2=A.clone().lerp(Bb,.45),b2=A.clone().lerp(Bb,.55);A=a2;Bb=b2}
+place(o.m,A,Bb);place(o.m2,A.clone().setX(-A.x),Bb.clone().setX(-Bb.x))});
+shims();
+const dyT=vert?dy:-th*(TIP.z-J1.z),dzT=vert?0:th*(TIP.y-J1.y);const sJ2=vert?d:Q.R*th;
+const use=vert?Math.abs(d)/MAX[V]:Math.abs(sJ2)/MAX[V];
+const f0=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(0)+' mm',f1=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1).replace('.',',')+' mm';
+$('rgK').innerHTML=[[f0(dyT),'punta, vertical'],[f0(dzT),'punta, hacia la pila'],[(th*180/Math.PI).toFixed(2).replace('.',',').replace('-','−')+'°','giro del redler'],
+[vert?f1(d):f1(sJ2),vert?'carrera en J1 y en J2 (a la par)':'carrera en J2'],[Math.round(use*100)+' %','uso de la carrera'],
+(V=='B'?[Math.round(Math.abs(sJ2*Math.cos(0.164)))+' mm','lainas a pasar de lado']:V=='C'?[(Math.abs(sJ2)/8).toFixed(1).replace('.',',')+' vueltas','del tensor M36 (8 mm/vuelta)']:V=='F'?[(Math.abs(sJ2)/7).toFixed(1).replace('.',',')+' vueltas','del husillo Tr40×7 (o motorizado)']:vert?[(Math.abs(d)/3.5).toFixed(1).replace('.',',')+' vueltas','de M30 en 4 puntos']:[(Math.abs(sJ2)/3.5).toFixed(1).replace('.',',')+' vueltas','de tornillo M30 (paso 3,5)'])].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+info.innerHTML=(over?`<b style="color:#e24b4a">Fuera de rango: esta opción llega a ±${Math.round(lim)} mm en la punta; el visor se queda en el tope.</b> `:'')+TXT[V]}
+const VW={gen:[[3.6,5.8,-4.2],[0,2.6,1.2]],lat:[[8.5,2.4,1.6],[0,2.4,1.6]],j1:[[1.55,4.45,-0.55],[0.63,4.21,0.11]],j2:[[1.45,3.2,0.35],[0.64,2.99,0.76]],j2i:[[1.25,3.15,1.05],[0.62,2.99,0.76]],pun:[[1.8,0.7,2.7],[0,0.15,3.6]]};
+const go=v=>{if(v=='j2i'&&!vis.K){vis.K=1;document.querySelector('[data-rs="K"]').classList.add('on');applyVis()}const [p,t]=VW[v];cam.position.set(...p);ctl.target.set(...t);ctl.update();document.querySelectorAll('[data-rw]').forEach(b=>b.classList.toggle('on',b.dataset.rw==v))};
+document.querySelectorAll('[data-rw]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.rw)));
+document.querySelectorAll('[data-rv]').forEach(b=>b.addEventListener('click',()=>{V=b.dataset.rv;document.querySelectorAll('[data-rv]').forEach(x=>x.classList.toggle('on',x===b));build();update()}));
+document.querySelectorAll('[data-rp]').forEach(b=>b.addEventListener('click',()=>{PIN=+b.dataset.rp;document.querySelectorAll('[data-rp]').forEach(x=>x.classList.toggle('on',x===b));build();update()}));
+const applyVis=()=>{GR.visible=!!vis.R;GC.visible=!!vis.C;GPB.visible=!!vis.B;GPT.visible=!!vis.T;ghost.visible=pivX.visible=!!vis.G;mGt.opacity=vis.K?.35:1;mGt.transparent=!!vis.K;mGt.depthWrite=!vis.K;mGt.needsUpdate=true};
+document.querySelectorAll('[data-rs]').forEach(b=>b.addEventListener('click',()=>{vis[b.dataset.rs]^=1;b.classList.toggle('on',!!vis[b.dataset.rs]);applyVis()}));
+$('rgD').addEventListener('input',update);$('rgX').addEventListener('input',update);
+const rs=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;Rn.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
+build();update();applyVis();go('gen');
+const loop=()=>{ctl.update();Rn.render(sc,cam);requestAnimationFrame(loop)};loop();
+}catch(err){msg.textContent='No se pudo iniciar el visor 3D: '+err.message;console.error(err)}
+}
+</script>
 
 <script>
 {
@@ -1395,8 +1605,66 @@ document.querySelectorAll('#bud input').forEach(e=>e.addEventListener('input',ca
 }
 </script>
 
+<script id="jdata" type="application/json">{"PV": [108.5, 4206.75], "TH": 0.00975957122427786, "th1": 0.00975957122427786, "tubes": [["M2", [1250.0, 2300.0, 750.0], [-1250.0, 2300.0, 750.0], 100], ["M3", [-640.0, 3000.0, -750.0], [640.0, 3000.0, -750.0], 50], ["M4", [1250.0, 2300.0, -750.0], [-1250.0, 2300.0, -750.0], 100], ["M5", [-640.0, 3000.0, -750.0], [-640.0, 2300.0, -750.0], 80], ["M6", [640.0, 3000.0, -750.0], [640.0, 2300.0, -750.0], 80], ["M7", [1250.0, 2300.0, -750.0], [640.0, 3000.0, -750.0], 80], ["M8", [-640.0, 3000.0, -750.0], [-1250.0, 2300.0, -750.0], 80], ["M9", [0.0, 3000.0, -750.0], [0.0, 2300.0, -750.0], 50], ["M10", [640.0, 2300.0, -1850.0], [-640.0, 2300.0, -1850.0], 80], ["M11", [640.0, 3000.0, -750.0], [0.0, 2300.0, -750.0], 50], ["M12", [0.0, 2300.0, -750.0], [-640.0, 3000.0, -750.0], 50], ["M13", [-640.0, 2300.0, -1850.0], [-640.0, 2300.0, -750.0], 80], ["M14", [-640.0, 3000.0, 750.0], [-640.0, 3000.0, -750.0], 80], ["M15", [640.0, 2300.0, -1850.0], [640.0, 2300.0, -750.0], 80], ["M16", [640.0, 3000.0, 590.0], [640.0, 3000.0, -750.0], 80], ["M17", [-640.0, 3550.0, -750.0], [-640.0, 3000.0, -750.0], 80], ["M18", [640.0, 3550.0, -750.0], [640.0, 3000.0, -750.0], 80], ["M19", [640.0, 3550.0, -750.0], [-640.0, 3550.0, -750.0], 50], ["M20", [-640.0, 3550.0, -750.0], [640.0, 3000.0, -750.0], 50], ["M21", [640.0, 2830.0, 750.0], [640.0, 2300.0, 750.0], 80], ["M22", [-640.0, 3000.0, 750.0], [-640.0, 2300.0, 750.0], 80], ["M23", [640.0, 3000.0, -250.0], [-640.0, 3000.0, -250.0], 50], ["M24", [640.0, 3000.0, -250.0], [0.0, 3000.0, -750.0], 50], ["M25", [0.0, 3000.0, -750.0], [-640.0, 3000.0, -250.0], 50], ["M64", [-640.0, 3000.0, 750.0], [-1250.0, 2300.0, 750.0], 80], ["M65", [788.1428571428571, 2830.0, 750.0], [1250.0, 2300.0, 750.0], 80], ["M76", [640.0, 3550.0, -250.0], [-640.0, 3550.0, -250.0], 50], ["M77", [-640.0, 3550.0, -250.0], [0.0, 3550.0, -750.0], 50], ["M78", [0.0, 3550.0, -750.0], [640.0, 3550.0, -250.0], 50], ["M79", [-640.0, 3550.0, -250.0], [-640.0, 3000.0, -250.0], 50], ["M80", [640.0, 3550.0, -250.0], [640.0, 3000.0, -250.0], 50], ["M81", [640.0, 3000.0, -250.0], [640.0, 3550.0, -750.0], 50], ["M82", [-640.0, 3550.0, -750.0], [-640.0, 3000.0, -250.0], 50], ["M89", [640.0, 3550.0, -750.0], [640.0, 4000.0, -750.0], 80], ["M90", [-640.0, 4000.0, -750.0], [-640.0, 3550.0, -750.0], 80], ["M91", [-640.0, 4000.0, -250.0], [-640.0, 3550.0, -250.0], 50], ["M92", [640.0, 4000.0, -250.0], [640.0, 3550.0, -250.0], 50], ["M93", [640.0, 4000.0, -750.0], [640.0, 4000.0, -250.0], 50], ["M94", [-640.0, 4000.0, -250.0], [-640.0, 4000.0, -750.0], 50], ["M95", [640.0, 3550.0, -750.0], [640.0, 4000.0, -250.0], 50], ["M96", [-640.0, 3550.0, -750.0], [-640.0, 4000.0, -250.0], 50], ["M97", [-640.0, 3550.0, -750.0], [640.0, 4000.0, -750.0], 50], ["M98", [-640.0, 3550.0, -250.0], [640.0, 3000.0, -250.0], 50], ["M99", [-640.0, 3550.0, -250.0], [640.0, 4000.0, -250.0], 50], ["M100", [640.0, 4000.0, -750.0], [-640.0, 4000.0, -750.0], 50], ["M101", [-640.0, 4000.0, -250.0], [640.0, 4000.0, -250.0], 50], ["M102", [640.0, 4000.0, -250.0], [0.0, 4000.0, -750.0], 50], ["M103", [0.0, 4000.0, -750.0], [-640.0, 4000.0, -250.0], 50], ["M114", [-640.0, 2300.0, -1850.0], [-640.0, 3000.0, -1850.0], 80], ["M115", [640.0, 3000.0, -1850.0], [640.0, 2300.0, -1850.0], 80], ["M116", [640.0, 3000.0, -750.0], [640.0, 3000.0, -1850.0], 80], ["M117", [640.0, 3000.0, -1850.0], [-640.0, 3000.0, -1850.0], 80], ["M118", [-640.0, 3000.0, -1850.0], [-640.0, 3000.0, -750.0], 80], ["M119", [-640.0, 2300.0, -750.0], [-640.0, 3000.0, -1850.0], 50], ["M120", [640.0, 3000.0, -1850.0], [640.0, 3550.0, -750.0], 50], ["M121", [-640.0, 3550.0, -750.0], [-640.0, 3000.0, -1850.0], 50], ["M122", [640.0, 2300.0, -750.0], [640.0, 3000.0, -1850.0], 50], ["MN1", [640.0, 3550.0, -250.0], [640.0, 3550.0, -750.0], 80], ["MN2", [-640.0, 3550.0, -250.0], [-640.0, 3550.0, -750.0], 80], ["MN3", [640.0, 3065.059031219241, 631.7108523286527], [640.0, 3550.0, -250.0], 80], ["MN4", [-640.0, 3000.0, 750.0], [-640.0, 3550.0, -250.0], 80], ["MN5", [640.0, 3550.0, -250.0], [640.0, 4089.070145794816, 35.39486143542692], 50], ["MN6", [640.0, 4000.0, -250.0], [640.0, 4150.575282135728, -1.7064544105867014], 50], ["MN7", [-640.0, 3550.0, -250.0], [-640.0, 4212.8, 100.9], 50], ["MN8", [-640.0, 4000.0, -250.0], [-640.0, 4212.8, 100.9], 50]], "screw": [{"base": [855.1993, 3088.7981999999997], "edge": [838.04111, 3075.5134599999997]}, {"base": [658.6218, 2916.3628], "edge": [678.9427900000001, 2932.09634]}], "xscr": 617.2, "J1": [108.5, 4206.75], "J2": [758.25, 2993.5], "tip": [3700.0, 30.0]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const box=$('v6'),msg=$('v6msg'),info=$('info6');
+try{
+const Q=JSON.parse($('jdata').textContent);const T=THREE;
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));box.prepend(R.domElement);
+const sc=new T.Scene();const cam=new T.PerspectiveCamera(34,1,0.01,80);const ctl=new T.OrbitControls(cam,R.domElement);ctl.enableDamping=true;
+sc.add(new T.HemisphereLight(0xffffff,0x667788,1.0));const dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(6,7,-2);sc.add(dl);const dl2=new T.DirectionalLight(0xffffff,.4);dl2.position.set(4,1,5);sc.add(dl2);
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,side:T.DoubleSide},o));
+const fl={flatShading:true};const mat={redler:M(0xb9c2c8,{metalness:.15}),silla:M(0xc9a227,fl),fab:M(0xe07b18,fl),gus:M(0xe07b18,fl),bolt:M(0x2b5fa8,{metalness:.5,roughness:.35}),bar:M(0x5f5e5a,fl),adapt:M(0xd9a400,fl),cart:M(0xd85a30,fl),blk:M(0x5f7d95,{metalness:.3,flatShading:true})};
+const PV=Q.PV;const V3=(x,zy)=>new T.Vector3(x/1000,zy[1]/1000,zy[0]/1000);
+/* grupos: móvil (gira θ en J1-pivote), mitad (θ/2), fijo */
+const mkPiv=()=>{const p=new T.Group();p.position.set(0,PV[1]/1000,PV[0]/1000);sc.add(p);const i=new T.Group();i.position.set(0,-PV[1]/1000,-PV[0]/1000);p.add(i);return [p,i]};
+const [pM,gM]=mkPiv(),[pH,gH]=mkPiv();const gF=new T.Group();sc.add(gF);
+const G={};for(const k of ['redler','silla','fab','gus','bolt','bar','adapt','cart','blk','tube','scr','pte','tst'])G[k]=new T.Group();
+for(const k of ['redler','silla','fab','gus','bolt','bar'])gM.add(G[k]);gH.add(G.adapt);for(const k of ['cart','blk','tube','scr','pte','tst'])gF.add(G[k]);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const geo=m=>{const vi=new Int16Array(b64(m.v)),fi=new Uint32Array(b64(m.f));const pos=new Float32Array(vi.length);for(let i=0;i<vi.length;i++)pos[i]=vi[i]/2000;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(fi,1));g.computeVertexNormals();return g};
+/* tubos del carro (recortados contra la envolvente de la unión) */
+const mF=M(0x5f7d95,{metalness:.2}),mF2=M(0x8fa6b8);
+for(const [nm,a,b,w] of Q.tubes){const A=new T.Vector3(a[0]/1000,a[1]/1000,a[2]/1000),B=new T.Vector3(b[0]/1000,b[1]/1000,b[2]/1000);const v=B.clone().sub(A);const bx=new T.Mesh(new T.BoxGeometry(w/1000,v.length(),w/1000),w>=80?mF:mF2);bx.position.copy(A).addScaledVector(v,.5);bx.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());G.tube.add(bx)}
+/* tornillos M20 de empuje: base fija en el bloque, punta contra el borde de la placa del fabricante */
+const scr=[];for(const s of Q.screw)for(const sg of [1,-1]){const m=new T.Mesh(new T.CylinderGeometry(.015,.015,1,16),mat.bolt);G.scr.add(m);const h=new T.Mesh(new T.CylinderGeometry(.024,.024,.03,6),mat.bolt);G.scr.add(h);scr.push({m,h,s,sg})}
+const rotZY=(p,th)=>{const vz=p[0]-PV[0],vy=p[1]-PV[1],c=Math.cos(th),s=Math.sin(th);return [PV[0]+c*vz-s*vy,PV[1]+s*vz+c*vy]};
+PT.add(T,{B:G.pte,T:G.tst}).catch(()=>{});
+fetch('jprop_mesh.json').then(r=>r.json()).then(MJ=>{for(const k of ['redler','silla','fab','gus','bolt','bar','cart','blk']){if(!MJ[k])continue;const g=geo(MJ[k]);for(const sg of [1,-1]){const m=new T.Mesh(g,mat[k]);m.scale.x=sg;G[k].add(m)}}msg.style.display='none';applyVis()}).catch(e=>{msg.textContent='No se pudo cargar la unión: '+e.message});
+/* rótulos */
+const labs=[];const mk=(t,p,views,cls='')=>{const d=document.createElement('div');d.className='lb '+cls;d.textContent=t;box.appendChild(d);labs.push({d,p:new T.Vector3(p[0]/1000,p[1]/1000,p[2]/1000),views})};
+const ast=(c,s,t)=>[c[0]+s*0.6122+t*0.7907,c[1]-s*0.7907+t*0.6122];const L=(c,s,t,x)=>{const q=ast(c,s,t);return [x,q[1],q[0]]};
+const J1=Q.J1,J2=Q.J2;
+mk('J1 · pivote',L(J1,0,120,700),['gen','j1']);mk('J2 · regulación',L(J2,0,200,720),['gen','j2']);
+mk('Caja 26/11 · placa ⅝″ (4 Ø22)',L(J2,150,-60,620),['j2','in','reg'],'q');mk('Cartela del carro 1¼″',L(J2,-230,-200,660),['j2','reg']);
+mk('Colisos 22×50 en arco',L(J2,110,-110,670),['reg'],'s');mk('Tornillos de empuje M20 (arriba y abajo)',L(J2,-16,190,650),['j2','reg','in'],'s');mk('Barras 10 mm',L(J2,100,40,690),['j2'],'s');
+mk('Cartela J1 ¾″ · colisos cortos 22×26',L(J1,-160,-150,660),['j1']);mk('Caja 26/11',L(J1,0,40,560),['j1','in'],'s');mk('Tubos recortados y soldados a la cartela',L(J2,260,-260,660),['j2'],'s');
+const ctr=(c)=>{const q=ast(c,0,-110);return q};const c1=ctr(J1),c2=ctr(J2);
+const VW={gen:[[3.4,5.2,-1.6],[0.3,3.6,0.45]],j1:[[2.0,c1[1]/1000+.05,c1[0]/1000+.05],[0.64,c1[1]/1000,c1[0]/1000]],j2:[[2.1,c2[1]/1000+.1,c2[0]/1000+.15],[0.64,c2[1]/1000,c2[0]/1000]],reg:[[1.7,c2[1]/1000,c2[0]/1000],[0.64,c2[1]/1000,c2[0]/1000]],in:[[1.2,c2[1]/1000-.55,c2[0]/1000+.75],[0.62,c2[1]/1000,c2[0]/1000]]};
+const TX={gen:'Unión propuesta con la caja del 26/11 del fabricante (placa ⅝″, 4 M20 en Ø22, igual en J1 y J2). El redler gira alrededor del centro de los bulones de J1. Mové el control de regulación.',j1:'J1, pivote: cartela ¾″ con colisos cortos 22×26 tangentes al giro alrededor del centro de los 4 bulones. Con ±0,56° se corren 0,69 mm; el coliso admite ±3.',j2:'J2: placa del fabricante (naranja) contra la cartela del carro 1¼″ (rojo), que tiene los colisos en arco. Los tubos del carro llegan recortados a la cartela, fuera del recorrido de la placa del fabricante.',reg:'Regulación de frente, sin tubos ni barras y con el redler transparente: al mover el control, los 4 bulones recorren los colisos en arco de la cartela; en los extremos tocan el fin del coliso. Los tornillos de empuje de arriba y abajo siguen el borde de la caja del fabricante.',in:'Desde adentro: la caja del 26/11 (placa ⅝″ y almas) contra la cartela del carro; las cabezas de los M20 quedan entre almas, con lugar para el vaso de la llave.'};
+const vis={redler:1,silla:1,fab:1,gus:1,gus:1,bolt:1,bar:1,adapt:1,cart:1,blk:1,tube:1,scr:1,pte:0,tst:1,X:0};
+const applyVis=()=>{for(const k in G)G[k].visible=!!vis[k];mat.redler.transparent=!!vis.X;mat.redler.opacity=vis.X?.2:1;mat.redler.depthWrite=!vis.X;mat.redler.needsUpdate=true;document.querySelectorAll('[data-js]').forEach(b=>b.classList.toggle('on',!!vis[b.dataset.js]))};
+document.querySelectorAll('[data-js]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.js;if(k=='C'){vis.tube=vis.cart=vis.blk=vis.scr=vis.tube?0:1}else vis[k]^=1;applyVis()}));
+let view='gen';const go=v=>{view=v;mat.cart.transparent=v=='reg';mat.cart.opacity=v=='reg'?.45:1;mat.cart.depthWrite=v!='reg';mat.cart.needsUpdate=true;if(v=='reg'){vis.tube=0;vis.bar=0;vis.X=1;vis.tst=0}else{vis.tube=1;vis.bar=1;vis.X=v=='in'?0:vis.X;vis.tst=1}applyVis();const [p,t]=VW[v];cam.position.set(...p);ctl.target.set(...t);ctl.update();info.textContent=TX[v];document.querySelectorAll('[data-jv]').forEach(b=>b.classList.toggle('on',b.dataset.jv==v))};
+document.querySelectorAll('[data-jv]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jv)));
+const Rj2=Math.hypot(c2[0]-PV[0],c2[1]-PV[1]);const S=$('jgS');S.min=-Q.TH*180/Math.PI;S.max=Q.TH*180/Math.PI;S.step=0.01;S.value=0;
+const setT=deg=>{const th=deg*Math.PI/180;pM.rotation.x=-th;pH.rotation.x=-th/2;
+ for(const o of scr){const tip=rotZY(o.s.edge,th),bs=o.s.base;const A=V3(o.sg*Q.xscr,bs),B=V3(o.sg*Q.xscr,tip);const v=B.clone().sub(A);o.m.position.copy(A).addScaledVector(v,.5);o.m.scale.set(1,v.length(),1);o.m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize());o.h.position.copy(A).addScaledVector(v,-.03/v.length());o.h.quaternion.copy(o.m.quaternion)}
+ const j=rotZY(c2,th),tp=rotZY(Q.tip,th);
+ $('jgD').textContent=(th*Rj2>=0?'+':'')+(th*Rj2).toFixed(1)+' mm';$('jgJ2').textContent=((j[1]-c2[1])>=0?'+':'')+(j[1]-c2[1]).toFixed(1)+' mm';$('jgTip').textContent=((tp[1]-Q.tip[1])>=0?'+':'')+(tp[1]-Q.tip[1]).toFixed(1)+' mm';$('jgA').textContent=deg.toFixed(2)+'° ('+Math.round(Math.abs(th)/Q.TH*100)+' % de la carrera)'};
+S.addEventListener('input',e=>setT(+e.target.value));
+go('gen');setT(0);
+const rs=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w)return;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
+const tmp=new T.Vector3();
+const loop=()=>{ctl.update();R.render(sc,cam);const w=box.clientWidth,h=box.clientHeight;
+for(const L of labs){tmp.copy(L.p).project(cam);const ok=L.views.includes(view)&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;L.d.style.display=ok?'':'none';if(ok){L.d.style.left=((tmp.x+1)/2*w+8)+'px';L.d.style.top=((1-tmp.y)/2*h-10)+'px'}}
+requestAnimationFrame(loop)};loop();
+}catch(err){msg.textContent='No se pudo iniciar el visor 3D: '+err.message}
+}
 
-
+</script>
 <script>document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>{const off=document.getElementById(b.dataset.lab).classList.toggle('nolab');b.classList.toggle('on',!off)}));</script>
 <script>{const r=document.documentElement,b=document.getElementById('tema'),
  osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,

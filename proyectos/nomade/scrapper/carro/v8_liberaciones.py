@@ -1,29 +1,20 @@
-"""Liberaciones de la opción P1 (pivote en J2) sobre Redler_V8.r3d.
+"""Liberaciones de la regulación de altura sobre Redler_V8.r3d (D-CR1).
+El redler PIVOTA en el agarre inferior J1 (±612,5; 3000; 750) y se REGULA en el superior J2 (±612,5; 4394,9; 164,6).
+Uso: python v8_liberaciones.py Redler_V8.r3d Redler_V8_reg.r3d
 
-Uso: python v8_liberaciones.py Redler_V8.r3d Redler_V8_P1.r3d Redler_V8_P1_montaje.r3d
-
-Código de liberaciones de RISA (campo 10 después de los nudos en MEMBERS_MAIN_DATA):
-máscara de 12 bits, extremo I = bits 0-5 y extremo J = bits 6-11, en el orden
-dx, dy, dz, rx, ry, rz. Se dedujo de un modelo del Drive con barras ya liberadas
-(Arcos_Reticulados_redler_v1.r3d): las barras D22 de solo tracción tienen 3120
-(ry y rz liberados en los dos extremos) y las UPN100 articuladas en J tienen 3584.
-
-1. Servicio (P1): pasador en J2 con eje paralelo a X global. En J2 llegan del
-   redler M85/M87 (extremo J) y M86/M88 (extremo I, barras a lo largo de X).
-   - M85, M87: se liberan los tres giros del extremo J (3584).
-   - M86, M88: se libera la torsión (rx) del extremo I (8): como la barra va a lo
-     largo de X, su torsión es el giro alrededor del pasador.
-   Los giros alrededor de Y y Z los sigue tomando M86/M88. J1 queda abulonado.
-2. Montaje (P1): además, J1 queda suelto. Los rígidos M111/M113, que unen el nudo
-   del carro (±612,5; 3000; 750) con la silla del redler (±510; 3029; 946), pasan a
-   salir del nudo de la torre (±612,5; 3000; −350): son el vínculo L2 (cilindro),
-   articulado en los dos extremos y con la torsión liberada en I (3128).
+Formato (deducido de Arcos_Reticulados_redler_v1.r3d): en MAIN_DATA, tras la sección, el campo v[10] es la
+máscara de liberaciones de 12 bits: extremo I bits 0–5 y extremo J bits 6–11, en el orden dx dy dz rx ry rz.
+- J1, pivote: M111/M113 (rígidos del redler, extremo I en la esquina del carro) con los tres giros liberados en I
+  (56). Dos rótulas sobre el mismo eje X (x = ±612,5) = bisagra del redler alrededor de X.
+- J2, vínculos regulables (tensores o cilindros): M104/M105 (a la torre, y = 4400) y M131/M132 (a la torre,
+  y = 3700), articulados en los dos extremos: giros en I y flexión en J (3128). Su axial es la fuerza del tensor o
+  cilindro; si alguno se comprime en una combinación, ahí no sirve un tensor.
 No se agregan ni se borran nudos ni barras; las cargas no cambian.
 """
 import re
 import sys
 
-V8, SERV, MONT = sys.argv[1:4]
+V8, SAL = sys.argv[1:3]
 t0 = open(V8, encoding="latin-1").read()
 
 
@@ -65,9 +56,14 @@ def editar(t, cambios):
 
 
 ND = nudos(t0)
-J2 = {"M85": (None, 3584), "M87": (None, 3584), "M86": (None, 8), "M88": (None, 8)}
-L2 = {"M111": (ND[(612.5, 3000.0, -350.0)], 3128), "M113": (ND[(-612.5, 3000.0, -350.0)], 3128)}
-
-for ruta, cambios in ((SERV, J2), (MONT, {**J2, **L2})):
-    open(ruta, "w", encoding="latin-1", newline="\r\n").write(editar(t0, cambios))  # RISA guarda en CRLF
-    print(ruta, "barras cambiadas:", ", ".join(cambios))
+ESQ = {ND[(612.5, 3000.0, 750.0)], ND[(-612.5, 3000.0, 750.0)]}
+CAMBIOS = {"M111": (None, 56), "M113": (None, 56),
+           "M104": (None, 3128), "M105": (None, 3128), "M131": (None, 3128), "M132": (None, 3128)}
+j, k = bloque(t0, ".MEMBERS_MAIN_DATA")
+for l in t0[j:k].split("\n"):  # el extremo I de M111/M113 tiene que ser la esquina del carro
+    lab = re.match(r'"(M11[13])\s', l)
+    if lab:
+        q = re.findall(r'"[^"]*"', l)
+        assert int(l.split(q[2], 1)[1].split(" ")[1]) in ESQ, lab[1]
+open(SAL, "w", encoding="latin-1", newline="\r\n").write(editar(t0, CAMBIOS))  # RISA guarda en CRLF
+print(SAL, "barras cambiadas:", ", ".join(CAMBIOS))
