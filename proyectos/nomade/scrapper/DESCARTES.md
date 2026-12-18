@@ -127,3 +127,8 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 | M20×60 10.9 en todo el puente, con agujeros sin rosca en la testera (D-21) | D-114 (Fede, 15 dic): M20×45 en las bridas, M20×50 en el empalme del riel y M20×60 en las pasantes, EN 14399-4. El ×60 obligaba a agujerear la testera y su caña lisa hace tope en las chapas roscadas |
+
+## Materiales
+| Descartado | Motivo |
+|---|---|
+| Tubos sin costura IRAM-IAS U 500-218:2004 grado I (Fy 205, Fu 310), parte de tubos de D-94 | D-119 (Fede, 18 dic): los tubos son con costura, desde chapa laminada en caliente; rige IRAM-IAS U 500-2592 TE-20 |

@@ -61,3 +61,8 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 - **Nudos con barra física pasante:** RISA no lista en el nudo la barra física que lo atraviesa (riel en los montantes C, diagonal pasante en D); se busca por geometría (`nudo.pasantes`) y su tensión sale de la estación del modelo en el nudo.
 - **Fatiga del cordón del nudo A (revisión independiente, 15 dic):** se tomaba la peor de las 4 esquinas del tubo (1,01, «no verifica»), donde no hay soldaduras. Se pasa a la tensión en el eje de cada cara soldada: 0,95 (cara lateral, G5), verifica sin la propuesta de radio + amolado (D-53 queda solo para el HEB). Signo de RISA deducido del peso propio: Mz > 0 tracciona la fibra +y (M406, LC 8: M1 + M5 − 2·M3 = +w·L²/4).
 - **Modos agregados tras la revisión:** corte de las paredes del tubo junto a la ranura (AISC J4.2), distorsión del cordón (AISC K4-7) y factor limpio n = ν/(U·φ) en los modos sin control ISO. Corregido Fcr de 9.4.47 (kL/r = 3,46 (H/t − 2)) y la condición β > 0,85 de K5.
+
+## Materiales de tubos (18 dic)
+| Fecha | Qué pasó | Lección |
+|---|---|---|
+| 14 → 18 dic | D-94 fijó tubos sin costura (IRAM-IAS U 500-218 grado I, Fy 205) por un dato mal dicho; Fede lo corrigió el 18 dic: son con costura, desde chapa laminada en caliente (U 500-2592 TE-20, Fy 220). El 0,93·t de AISC B4.2 ya era el de tubo con costura y no se cruzó con la norma elegida. | Cuando la norma del material y un coeficiente de diseño apuntan a procesos distintos (sin costura vs. soldado), preguntar antes de fijar la regla. |

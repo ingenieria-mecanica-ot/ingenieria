@@ -17,9 +17,9 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | ISO 5049-1:1994 | Rige: cargas, combinaciones, soldaduras y fatiga |
 | CIRSOC 301-2018 / AISC 360-22 | Barras y uniones de acero (LRFD), lado a lado con la ISO |
 | CIRSOC 304 | Uniones soldadas |
-| IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles y chapas, F-36 en la pieza roscada |
+| IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles laminados y chapas, F-36 en la pieza roscada (tubos: U 500-2592 TE-20, D-119) |
 | IRAM-IAS U 500-42:2000 | Chapas F-24 (Fy 235 hasta 16 mm, Fu 360) y F-36 roscadas (Fy 355, Fu 490), tabla 1 (D-94) |
-| IRAM-IAS U 500-218:2004 | Tubos sin costura: grado I, Fy 205, Fu 310, tabla 2 (D-94); espesor de diseño 0,93·t por AISC 360-22 B4.2 |
+| IRAM-IAS U 500-2592:2005 | Tubos **con costura** (conformados desde chapa laminada en caliente): **TE-20**, tabla 1: sección cuadrada y rectangular Fy 220, Fu 310 MPa mín.; sección circular Fy 200 (D-119). Espesor de diseño 0,93·t por AISC 360-22 B4.2 (tubo soldado por resistencia eléctrica) |
 | FEM 2.131/2.132 | Rueda–riel y mecanismos de traslación (con Shigley solo como control) |
 | Kulak (2.ª ed.) | Manual de uniones abulonadas. CIDECT 3 y 8: fuera como criterio desde el 8 dic (D-29); nudos de tubos por CIRSOC 301 / AISC 360-22 |
 

@@ -1,6 +1,8 @@
 # Nómade · Scrapper — Handoff maestro
 
-**Actualizado:** 9 dic 2026 · **Responsable:** Federico Allegri
+**Actualizado:** 9 dic 2026 (§0 puntos 2 y 5: 18 dic) · **Responsable:** Federico Allegri
+
+> **Aviso 18 dic:** las secciones 1 a 14 siguen con el estado del 9 dic. El estado del 10 al 18 dic está en los handoffs (`handoffs/2026-12-14_*`, `handoffs/2026-12-18_tubos-y-revision-repo.md`) y en las ramas de los PR abiertos (#34 Traslación, #42 Carro). Lo que falta poner al día está listado en el handoff del 18 dic.
 **Cómo leerlo:** por cada sistema, qué está definido, qué verifica, qué se descartó (detalle en `DESCARTES.md`) y qué falta. El detalle completo, con tablas por memoria, está en `handoffs/2026-12-08_base/` (A puente y testera, B uniones, C vías y carro, D chats).
 
 > **TODO A VERIFICAR (decisión D-30, 8 dic 2026).** Ningún cálculo de este subproyecto está vigente para emitir: fatiga del puente, barras, uniones abulonadas y soldadas, bridas, unión central, rueda–riel, antivuelco, vía, riel del carro, carro, contrapeso, carro–redler y cinta–puente. Cada "verificaba" de abajo es con cargas anteriores a V19. Pasa a "verifica" recién cuando se recalcula con las 14 corridas V19 de Drive › Datos RISA, bajo las normas de trabajo 2.0 (cláusulas leídas, aritmética por código, revisión independiente) y la memoria nueva entra al repo.
@@ -8,10 +10,10 @@
 ## 0. Lo que hay que saber antes de tocar nada
 
 1. **Qué es.** Puente reticulado de 20,5 m de luz y 1,85 m de alto que se traslada sobre dos rieles de piso y lleva la cinta de arena. Arriba rueda el carro del redler (recuperador de cangilones, de un tercero) con su contrapeso. Son dos equipos iguales; primero se arma uno. Se desarma y se muda cada mes.
-2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31): 7 posiciones del carro × contrapeso 27,5 y 40 kN. El 8 dic a la noche se recalcularon con V19 casi todas las memorias, en tres sesiones en paralelo: la lista con la última revisión de cada una y dónde está es `memorias/INDICE.md`. **Siguen con cargas viejas:** carro, contrapeso, carro–redler, rueda–riel y garra del carro, y nudos en IDEA. Todo sigue "a verificar" (D-30) hasta revisarlo bajo las normas 2.0.
+2. **Cargas vigentes.** Corridas RISA **V19_V2** con contrapeso **35 kN** (`datos-risa/V19_V2/`; Fede, 9 dic 20:45): son las finales para todas las verificaciones del puente. V19 (27,5 y 40 kN) y V19_Roz quedan como antecedente. Carro del redler: modelos propios del carro (V10 de Fede, V11 optimizada; rama del PR #42). Todo sigue "a verificar" (D-30, D-81) hasta revisarlo bajo las normas 2.0.
 3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
 4. **Dónde está la última versión de cada memoria:** `memorias/INDICE.md`. Seis están en el repo; las de uniones siguen en el chat «IDEA Statica y RISA 3D».
-5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; bulones M20 10.9 EN 14399-4 en tres largos: ×45 bridas a la testera, ×50 empalme del riel, ×60 pasantes (D-114); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
+5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; bulones M20 10.9 EN 14399-4 en tres largos: ×45 bridas a la testera, ×50 empalme del riel, ×60 pasantes (D-114); toda pieza roscada F-36, chapas y perfiles laminados F-24 (IRAM-IAS U 500-42), tubos con costura TE-20 (IRAM-IAS U 500-2592, Fy 220, D-119); nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
 
 ## 1. Puente (estructura)
 
