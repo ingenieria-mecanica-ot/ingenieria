@@ -464,7 +464,7 @@ def html():
     ]))
     # 5 unión regulable
     o.append('<h3 id="d-union">5. Unión regulable con el redler</h3>')
-    o.append('<p class="small">Una placa de enganche PL 1″ por lado en cada agarre, abulonada a la placa 200×200×⅝″ del fabricante con sus 4 agujeros Ø22 (100 × 100) y 4 M20 10.9 pretensados. '
+    o.append('<p class="small">Una placa de enganche PL 1″ por lado en cada agarre, abulonada a la placa 200×200×⅝″ del fabricante con sus 4 agujeros Ø22 (100 × 100) y 4 M20 10.9 pretensados. <b>Topes (18/12, dimensionamiento con RISA V10):</b> cada placa de enganche lleva 2 topes PL ¾″ × 150 soldados z8, apoyados con laina contra dos cantos opuestos de la placa ⅝″ del fabricante; toman el corte y la torsión del ojo excéntrico, que por rozamiento no verifica en el pivote (ver «Dimensionamiento aproximado con RISA V10»). '
              'Pivota en el agarre inferior y se regula en el superior. Todas las orejas son PL 1″: entran en la horquilla del cilindro (28) y en la del tensor 1″ (31).</p>')
     o.append(img('enganche_piston', 'Agarre superior, variante Pistón: un ojo Ø26 para la horquilla del cilindro Moro 70008.'))
     o.append(img('enganche_tensores', 'Agarre superior, variante Tensores: dos ojos Ø23, uno por tensor.'))

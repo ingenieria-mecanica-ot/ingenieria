@@ -127,3 +127,9 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 | M20×60 10.9 en todo el puente, con agujeros sin rosca en la testera (D-21) | D-114 (Fede, 15 dic): M20×45 en las bridas, M20×50 en el empalme del riel y M20×60 en las pasantes, EN 14399-4. El ×60 obligaba a agujerear la testera y su caña lisa hace tope en las chapas roscadas |
+
+## Carro: regulación de la punta del redler (Fede, 18 dic, D-CR3)
+
+| Descartado | Por qué |
+|---|---|
+| Rev. 1 (pivote arriba, colisos y tornillos abajo), E (corredera ±65), E+ (ventana larga ±104), F (gato de husillo ±156), H (traslación con guías ±100), B (lainas ±43), C (tensor ±43, pivote arriba) | El pivote va en el agarre inferior y se regula en el superior (D-CR1 corregida 17 dic). Quedan pistón y tensores, y A (colisos + empuje) como única mecánica. Siguen en el selector del visor del artefacto como «Descartadas 18/12». |
