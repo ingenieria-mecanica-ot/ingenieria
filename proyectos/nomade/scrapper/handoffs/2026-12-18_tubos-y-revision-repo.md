@@ -13,7 +13,7 @@ Rama: `claude/project-thread-n8l97w`. Pedido de Fede (18 dic 11:11 ART).
 
 - Espesor de diseño 0,93·t (AISC 360-22 B4.2): es justamente el de tubo con costura; sigue bien.
 - Chapas y placas: F-24 (IRAM-IAS U 500-42, D-94), sin cambio. Piezas roscadas: F-36, sin cambio.
-- Lectura adoptada: "TE-20 para perfilería" = tubos estructurales. Los perfiles laminados (HEB, UPN) siguen en F-24 por U 500-503. Si Fede quiso decir otra cosa, se corrige.
+- TE-20 aplica solo a tubos. Los perfiles laminados (HEB, UPN y demás) siguen en F-24 (confirmado por Fede, 18 dic 14:54 ART).
 - Actualizados: `CLAUDE.md` (tabla de normas), `DECISIONES.md` (D-119; D-94 marcada), `DESCARTES.md` (U 500-218 grado I), `supuestos.csv` (S-U05, S-U19), `INTERPRETACIONES-PENDIENTES.md` (I-R6h), `ITERACIONES.md` (lección), `ESTADO.md` §0.
 
 ## 2. Qué queda con la norma vieja (NO recalculado: espera OK)
