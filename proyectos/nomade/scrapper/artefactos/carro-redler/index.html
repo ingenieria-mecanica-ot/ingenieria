@@ -695,6 +695,42 @@ mjx-container{color:inherit}
 <div class="legend"><span><i class="sw" style="background:#b9c2c8"></i>redler (gira de verdad)</span><span><i class="sw" style="background:#e07b18"></i>sillas del fabricante</span><span><i class="sw" style="background:#1d9e75"></i>cartelas con colisos</span><span><i class="sw" style="background:#c98a2b"></i>regulación</span><span><i class="sw" style="background:#9a9890"></i>arandela de placa</span><span><i class="sw" style="background:#2c2c2a"></i>bulones</span><span><i class="sw" style="background:#e24b4a"></i>eje y punta, ampliados</span><span><i class="sw" style="background:#5f5e5a"></i>posición original</span></div>
 <p class="small" style="margin-top:6px">Las piezas se mueven en escala real. Solo la línea roja del eje se amplía, para que el giro se vea en las vistas generales. Para ver los tacos, las lainas o los tornillos, que quedan detrás de la cartela, usar «Cartelas transparentes» o la vista «J2 con cartela transparente».</p>
 </section></div>
+<h3 id="jcad" style="margin:22px 0 8px">Unión regulable: datos para el CAD (cilindro y tensores)</h3>
+<p>Datos de catálogo para modelar en SolidWorks las piezas comerciales que no tienen STEP. Modelo estructural de referencia: RISA V10 (Fede, 17/12), variantes <b>Piston</b> y <b>Tensores</b>. Geometría de orejas esquemática: espesores, agujeros y soldaduras <b>a verificar</b> (unión sin calcular).</p>
+<div class="tbl"><table class="small"><thead><tr><th>Pieza</th><th>Dato</th><th class="n">Valor</th><th>Origen</th></tr></thead><tbody>
+<tr><td rowspan="9"><b>Cilindro Moro 70008</b><br>CIL. HCO. STD COMPENSADO 63,5×203×38,1<br>2 unidades (1 por lado), variante Piston</td><td>Diámetro interno (A)</td><td class="n">63,5 mm</td><td rowspan="9">Fabricante (catálogo Moro, rubro 7)</td></tr>
+<tr><td>Vástago (B)</td><td class="n">Ø38,1 mm</td></tr>
+<tr><td>Carrera</td><td class="n">203 mm</td></tr>
+<tr><td>Largo entre pernos cerrado (C) / abierto (D)</td><td class="n">520 / 723 mm</td></tr>
+<tr><td>Pernos de los dos extremos</td><td class="n">Ø25 mm</td></tr>
+<tr><td>Abertura de la horquilla (E)</td><td class="n">28 mm</td></tr>
+<tr><td>Ancho de la horquilla del vástago</td><td class="n">30 mm</td></tr>
+<tr><td>Largo del perno al cuerpo: lado camisa / lado vástago</td><td class="n">45 / 54 mm</td></tr>
+<tr><td>Conexiones / empuje a presión recomendada / límites de presión</td><td class="n">½″ NPT / 3800 kgf / 120–160–240 bar</td></tr>
+<tr><td rowspan="2"><b>Tensor Green Pin G-6313</b> (JJ, horquilla–horquilla)<br>4 unidades, variante Tensores</td><td>Corto (M104/M105): 1″ × 6″</td><td class="n">447–554 mm entre pernos; perno Ø22; abertura 31; WLL 4,54 t</td><td rowspan="2">Fabricante (catálogo G-6313, ASTM F1145-92; CMR = 5 × WLL)</td></tr>
+<tr><td>Largo (M131/M132): ¾″ × 18″</td><td class="n">670–1096 mm; perno Ø16; abertura 24; WLL 2,36 t</td></tr>
+</tbody></table></div>
+<div class="box small"><b>Por qué cada tamaño.</b>
+<ul>
+<li>Tensor corto: en la V10 M104/M105 tienen uso 0,79 en III-5a (axial ≈ 34 kN ×ν; ≈ 28 kN sin ν), más que la carga de trabajo del ¾″ (23,1 kN). El 1″ × 6″ (44,5 kN) cubre el largo nudo a nudo de la V10 (515 mm, regulación ±27 → 488–542).</li>
+<li>Tensor largo: M131/M132 tienen uso 0,17; el ¾″ × 18″ cubre 865 mm (±27).</li>
+<li>Cilindro: en la V10 Piston el vínculo M131/M132 mide 865 mm nudo a nudo, más que el cilindro abierto (723). La oreja de la torre tiene que salir hacia el agarre superior para que entre pernos queden <b>≈ 620 mm a mitad de regulación (594–648)</b>. RISA modela el vínculo de nudo a nudo (simplificación).</li>
+</ul></div>
+<div class="box small"><b>Orejas (para el CAD, a verificar).</b> Chapa de la oreja = abertura de la horquilla − 2 a 3 mm de juego; agujero = perno + 1 mm.
+<ul><li>Cilindro: oreja 25 mm, agujero Ø26.</li><li>Tensor 1″: oreja 28 mm, agujero Ø23.</li><li>Tensor ¾″: oreja 22 mm, agujero Ø17.</li></ul>
+Cada oreja se verifica (aplastamiento, desgarro, corte del perno y soldadura) con la skill de uniones antes de fabricar.</div>
+<h3 id="tcad" style="margin:22px 0 8px">Testera del carro y accionamiento: datos para el CAD</h3>
+<div class="box small"><b>Estado:</b> propuesta esquemática (17/12), sin calcular. Pasa al CAD para tener geometría; cada pieza se verifica después (eje, estriado, chaveta, brazo de torsión, cajón, bulones). Reparto: Fede, 17/12: la testera, el accionamiento y el antivuelco del carro se desarrollan en este artefacto.</div>
+<div class="tbl"><table class="small"><thead><tr><th>Componente</th><th>Dato para el CAD</th><th>Origen</th></tr></thead><tbody>
+<tr><td><b>Bloque de rueda Demag</b><br>DRS-M-200-A50-A-65-K-H-F</td><td>Caja 159 (eje de la rueda) × 340 (riel) × 231 mm. Rueda Ø200, ancho 101, pestañas Ø247. Unión superior «K»: 4 bulones M16, patrón 65 (según el eje de la rueda) × 275 (según el riel). Agujero de la rueda con estriado interior de 24 dientes, Ø46,2 / Ø50, largo 36.</td><td>Fabricante (STEP y DXF Demag, proyecto 39770820261217, 17/12)</td></tr>
+<tr><td><b>Motorreductor</b> (2 por carro)</td><td>Lentax <b>F2T3</b>, i = 44,23, 32 rpm, par útil 641 N·m, factor de servicio 2,55. Eje hueco de salida Ø50 × 225 mm, chaveta 14×9. Agujeros roscados de la carcasa 4 × M16 (A 140 × B 240). Motor IEC <b>100L</b>, 2,2 kW, 4 polos, con freno.</td><td>Fabricante (catálogo Lentax 622, pág. 48 y 52); motor por memoria de potencia del carro Rev. 0</td></tr>
+<tr><td><b>Ruedas motrices</b></td><td>Las dos ruedas de la testera del lado del redler (z = +750 en RISA). Es la única disposición de 2 motores que verifica la adherencia.</td><td>Memoria de potencia del carro Rev. 0; Fede 17/12: solo 2 motores</td></tr>
+<tr><td><b>Eje estriado</b> (fabricación propia, 2)</td><td>Un extremo con estriado exterior igual al del eje F de Demag: 24 dientes, Ø46,1 / Ø50, largo 88, con asiento Ø50. El otro extremo Ø50 k6 × 225 con chaveta 14×9 (DIN 6885), que entra en el eje hueco del Lentax. Largo libre entre la caja Demag y el reductor: a definir en el CAD (el eje F de Demag sobresale unos 210 mm de la caja).</td><td>Geometría del eje F (STEP Demag); estriado deducido del STEP, probablemente DIN 5480 W 50×2×24: <b>confirmar con Demag</b></td></tr>
+<tr><td><b>Unión motor–testera</b></td><td><b>Recomendado: reductor colgado del eje con brazo de torsión</b>, no abridado. El reductor se monta sobre el eje y el brazo se abulona a los 4 M16 de la carcasa. El otro extremo del brazo apoya en la testera con un bulón y un buje elástico. Así no hace falta mecanizar una brida coaxial con la rueda, porque el taller no fresa. En el configurador de Lentax: forma «eje hueco» (con brazo de torsión), no «con brida».</td><td>Decisión interna (propuesta); restricción de taller (CLAUDE.md del scrapper)</td></tr>
+<tr><td><b>Testera</b></td><td>Propuesta: <b>cajón de 4 chapas de 4,75 mm, 160 × 160 exterior</b>, del ancho del bloque DRS (159). Pesa 23,2 kg/m, lo mismo que el tubo 120×120×6,35 de RISA (22,7 kg/m), con 1,9 veces su inercia. Sin plegado: 4 chapas soldadas. Los bloques DRS van abajo, con 4 M16 y el patrón 65 × 275. Se verifica cambiando la sección en RISA.</td><td>Decisión interna (propuesta); en la V10 de RISA el tubo 120×120×6,35 tiene uso 0,21–0,29</td></tr>
+<tr><td><b>Antivuelco del carro</b></td><td>Garra bajo el ala superior del riel HEB 120, a 260 mm por fuera de cada rueda (|x| 1460–1560). Labio hasta x = 785; juego lateral ±3,9 (pestaña DRS sobre la barra □2¼″). Geometría de la memoria de garras (V19): uso del ala 0,90. Hay que recalcularla con V19_V2 y con la estructura V10.</td><td>memorias/antivuelco/garra_carro.py (main)</td></tr>
+</tbody></table></div>
+<div class="box small"><b>Pendientes antes de fabricar:</b> (1) rehacer el freno y la retención con 2 motores en la memoria de potencia; (2) verificar el eje (torsión, flexión, fatiga), el estriado y la chaveta; (3) dimensionar y verificar el brazo de torsión y su bulón; (4) correr la testera en cajón en RISA; (5) recalcular la garra; (6) revisar el contrapeso con la estructura V10 (reacciones de rueda de la corrida).</div>
 <h3 id="jprop" style="margin:22px 0 8px">Unión propuesta con regulación (Rev. 1, 09/12: caja 26/11 con M20)</h3>
 <div class="decision">
 <div class="dcell"><b>Fabricante</b><span>Caja del 26/11 sin cambios (placa 200×200×⅝″ sobre 3 almas paralelas a 100 mm y un alma transversal). Solo cambian los 4 agujeros (Ø26 → Ø22, en 100×100) y los bulones (M24 → M20 10.9 pretensados). Filetes de 6 en las almas.</span></div>
