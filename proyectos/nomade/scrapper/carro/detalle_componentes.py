@@ -236,9 +236,9 @@ def mensula():
 
 
 def garra():
-    """Corte por la garra (testera z = +750, lado libre del bloque hacia afuera). z del modelo."""
+    """Corte por la garra (testera z = +750, lado motor del bloque hacia afuera). z del modelo."""
     s = S(430, -260, 1020, 230, fs=17, label='Garra antivuelco: corte transversal')
-    zc = Z_RIEL - ZC                               # eje del cajón (lado motor hacia el centro del carro)
+    zc = Z_RIEL + ZC                               # eje del cajón (lado motor hacia afuera del carro)
     ze = zc + BI / 2 + TW                          # cara exterior del alma exterior
     yt, ya = DRS_TOP, DRS_TOP - HW
     y_ala = -(R_RUEDA + BARRA_H + ALA_HEB)          # cara inferior del ala del HEB, desde el eje de la rueda
@@ -425,7 +425,7 @@ def html():
         ['Ala inferior', f'PL 3/16″ × {f(BF, 0)}', '3 tramos', f'Solo donde no hay bloque: entre ruedas (|x| ≤ {f(X_RUEDA - DRS_L / 2 - 10, 0)}) y en las puntas (|x| ≥ {f(X_RUEDA + DRS_L / 2 + 10, 0)}). Abierta sobre los bloques para embutirlos desde abajo. Sobresale 4,25 de cada alma para el filete exterior.'],
         ['Placas de extremo', f'PL ½″ × {f(BF, 0)} × {f(HW + TF + TW, 1)}', '2', f'Cierran en x = ±{f(L_TEST / 2, 0)}; ahí apoyan los topes del carro.'],
         ['Diafragmas', f'PL 3/16″ × {f(BI, 0)} × {f(HW, 0)}', '4', f'A cada lado de cada bloque (x = ±{f(X_RUEDA - DRS_L / 2 - 10, 0)} y ±{f(X_RUEDA + DRS_L / 2 + 10, 0)}): cierran el alojamiento.'],
-        ['Bloques DRS', 'DRS-M-200-A50-A-65-K-H-F (motriz) / sin A50 (libre)', '2', 'Embutidos entre las almas, tapa contra el ala superior. Testera z = +750: 2 motrices, lado motor hacia el centro del carro.'],
+        ['Bloques DRS', 'DRS-M-200-A50-A-65-K-H-F (motriz) / sin A50 (libre)', '2', 'Embutidos entre las almas, tapa contra el ala superior. Testera z = +750: 2 motrices, lado motor hacia afuera del carro.'],
     ]))
     o.append(f'<p class="small"><b>Sección para RISA</b> (reemplaza al tubo 160×160×4,8): cerrada entre ruedas A = {f(Ac / 100, 1)} cm², I = {f(Ic / 1e4, 0)} cm⁴, W = {f(Wc / 1e3, 0)} cm³, {f(Ac * 7.85e-3, 1)} kg/m; '
              f'abierta sobre el bloque I = {f(Ia / 1e4, 0)} cm⁴, W = {f(Wa / 1e3, 0)} cm³. El tubo 160×160×4,8 tiene I = 1197 cm⁴, W = 150 cm³ y 23,4 kg/m. Hay que cargarla en RISA para confirmar.</p>')
@@ -447,7 +447,7 @@ def html():
     import visor_motor
     o.append(visor_motor.html())
     o.append(tabla(['Pieza', 'Medida', 'Nota'], [
-        ['Motorreductor', 'Lentax F2T3, i 44,23 + IEC 90L 1,5 kW 4 polos, con freno, patas y eje hueco Ø50', 'STEP scrapper/carro/cad/Lentax_F2T3_90_PH_HB3_patas.stp (556 × 290 × 437, 72 kg). Motor hacia el centro del carro.'],
+        ['Motorreductor', 'Lentax F2T3, i 44,23 + IEC 90L 1,5 kW 4 polos, con freno, patas y eje hueco Ø50', 'STEP scrapper/carro/cad/Lentax_F2T3_90_PH_HB3_patas.stp (556 × 290 × 437, 72 kg). Montado del lado de afuera de la testera; el motor apunta hacia afuera del carro.'],
         ['Respaldo', 'PL ⅝″ F-24, de 70 sobre a 146,8 bajo el eje, agujero Ø80 para el eje', 'Contra la cara exterior del alma del lado motor; filete z4 en 3 lados.'],
         ['Asiento', 'PL ⅝″ F-24 × 320 × 240, cara superior en el plano de las patas (130,9 bajo el eje)', 'Filete z6 de los dos lados al respaldo. 4 colisos para las patas.'],
         ['Cartelas', '2 × PL ⅜″ triangulares 180 × 100', 'Sobre el asiento, en sus bordes (fuera de las patas), contra el respaldo; filete z6 de los dos lados.'],

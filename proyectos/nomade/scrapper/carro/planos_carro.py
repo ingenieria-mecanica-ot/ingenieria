@@ -61,7 +61,7 @@ def testera_corte():
     p.rotulo('agujero Ø80 en el alma\\\\(paso del eje motriz)', (zi1 + TW, -40), 2.4, -0.6)
     p.rotulo('barra □2¼″ sobre HEB 120', (28, yb - d.BARRA_H / 2), 2.2, -0.5)
     p.texto((ZC, yt + TF + 75), '\\textbf{Corte A-A} (por el eje de la rueda) · esc. 1:2,5', 'south')
-    p.texto((zi0 - 40, -150), 'lado libre', 'east', italic=True); p.texto((zi1 + 40, -150), 'lado motor', 'west', italic=True)
+    p.texto((zi0 - 40, -150), 'adentro (centro del carro)', 'east', italic=True); p.texto((zi1 + 40, -150), 'afuera: lado motor', 'west', italic=True)
     return p
 
 
@@ -121,9 +121,9 @@ def testera_elev():
     p.cota((d.X_GARRA[0], y_lab), (d.X_GARRA[1], y_lab), -0.7, f(d.X_GARRA[1] - d.X_GARRA[0], 0))
     p.cota((L2, yb), (L2, yt + TF), -1.0, f(yt + TF - yb, 1))
     p.rotulo('bloque DRS embutido (oculto) entre 2 diafragmas PL 3/16″;\\\\ala inferior abierta 360 para embutirlo desde abajo', (-xr - 120, -40), -0.4, -2.8)
-    p.rotulo('garra antivuelco (lado libre)', (d.X_GARRA[0] + 10, y_lab + 20), -2.0, -0.7)
+    p.rotulo('garra antivuelco (lado exterior)', (d.X_GARRA[0] + 10, y_lab + 20), -2.0, -0.7)
     p.rotulo('barra □2¼″', (-L2 - 100, -d.R_RUEDA - 15), -0.6, 0.6)
-    p.texto((0, -760), '\\textbf{Elevación de la testera} (vista desde el lado libre) · esc. 1:20', 'north')
+    p.texto((0, -760), '\\textbf{Elevación de la testera} (vista desde afuera; en la testera z = +750 los motorreductores van de este lado y no se dibujan) · esc. 1:20', 'north')
     return p
 
 
@@ -295,7 +295,7 @@ def garra():
     """Corte por la garra (x entre 1440 y 1700). Horizontal: z del carro (testera z = +750); vertical: desde el eje de la rueda."""
     p = P('garra', 40)                           # 1:2,5
     yt, ya = d.DRS_TOP, d.DRS_TOP - HW
-    zc = d.Z_RIEL - ZC
+    zc = d.Z_RIEL + ZC                           # el lado motor (+ZC) queda hacia afuera del carro
     zo0, zo1 = zc + BI / 2, zc + BI / 2 + TW     # alma exterior
     zi0, zi1 = zc - BI / 2 - TW, zc - BI / 2     # alma interior
     y_ala = -(d.R_RUEDA + d.BARRA_H + d.ALA_HEB)
