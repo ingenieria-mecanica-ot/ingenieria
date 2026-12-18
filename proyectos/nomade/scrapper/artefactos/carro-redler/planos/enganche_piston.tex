@@ -1,0 +1,47 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.02500cm,y=0.02500cm]
+\draw[nueva] (-100.00,100.00) -- (100.00,100.00) -- (100.00,-100.00) -- (55.00,-200.00) -- (55.00,-200.00) -- (54.53,-207.18) -- (53.13,-214.24) -- (50.81,-221.05) -- (47.63,-227.50) -- (43.63,-233.48) -- (38.89,-238.89) -- (33.48,-243.63) -- (27.50,-247.63) -- (21.05,-250.81) -- (14.24,-253.13) -- (7.18,-254.53) -- (0.00,-255.00) -- (-7.18,-254.53) -- (-14.24,-253.13) -- (-21.05,-250.81) -- (-27.50,-247.63) -- (-33.48,-243.63) -- (-38.89,-238.89) -- (-43.63,-233.48) -- (-47.63,-227.50) -- (-50.81,-221.05) -- (-53.13,-214.24) -- (-54.53,-207.18) -- (-55.00,-200.00) -- (-55.00,-200.00) -- (-100.00,-100.00) -- cycle;
+\draw[sg/oculta] (-100.00,-100.00) -- (100.00,-100.00) -- (100.00,100.00) -- (-100.00,100.00) -- cycle;
+\draw[sg/visible, fill=white] (-50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-50.00,50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,50.00) circle[radius=11.00];
+\draw[eje] (-125.00,0.00) -- (125.00,0.00);
+\draw[eje] (0.00,125.00) -- (0.00,-40.00);
+\draw[sg/visible, fill=white] (0.00,-200.00) circle[radius=13.00];
+\draw[eje] (0.00,-170.00) -- (0.00,-275.00);
+\draw[eje] (-75.00,-200.00) -- (75.00,-200.00);
+\coordinate (cA) at (-100.00,100.00); \coordinate (cB) at (100.00,100.00); \sgcota[]{cA}{cB}{0.6}{200}
+\coordinate (cA) at (-100.00,100.00); \coordinate (cB) at (-50.00,100.00); \sgcota[]{cA}{cB}{1.2}{50}
+\coordinate (cA) at (-50.00,100.00); \coordinate (cB) at (50.00,100.00); \sgcota[]{cA}{cB}{1.2}{100}
+\draw[ext] ($ (100.00,100.00) + (1*1mm,0) $) -- ($ (160.00,100.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (0.00,-200.00) + (1*1mm,0) $) -- ($ (160.00,-200.00) + (1*1.5mm,0) $);
+\draw[cota] (160.00,100.00) -- node[txtcota,right] {300} (160.00,-200.00);
+\draw[ext] ($ (100.00,100.00) + (1*1mm,0) $) -- ($ (125.00,100.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (100.00,50.00) + (1*1mm,0) $) -- ($ (125.00,50.00) + (1*1.5mm,0) $);
+\draw[cota] (125.00,100.00) -- node[txtcota,left] {50} (125.00,50.00);
+\draw[ext] ($ (100.00,50.00) + (1*1mm,0) $) -- ($ (125.00,50.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (100.00,-50.00) + (1*1mm,0) $) -- ($ (125.00,-50.00) + (1*1.5mm,0) $);
+\draw[cota] (125.00,50.00) -- node[txtcota,left] {100} (125.00,-50.00);
+\draw[cota1] ($ (10.65,-207.46) + (1.15cm,-0.80cm) $) -- (10.65,-207.46);
+\node[txtcota, anchor=west] at ($ (10.65,-207.46) + (1.15cm,-0.80cm) $) {Ø26 (perno Ø25)};
+\draw[cota1] ($ (-45.05,-231.55) + (-0.66cm,-0.46cm) $) -- (-45.05,-231.55);
+\node[txtcota, anchor=east] at ($ (-45.05,-231.55) + (-0.66cm,-0.46cm) $) {R55};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-50.00,-50.00) + (-1.6cm,-1.7cm) $) -- (-50.00,-50.00);
+\node[rotulo pieza, anchor=north east, align=left] at ($ (-50.00,-50.00) + (-1.6cm,-1.7cm) $) {4 × Ø22 · M20 10.9 pretensados\\a la placa ⅝″ del fabricante (oculta)};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-310.00) {\textbf{Placa de enganche superior, variante Pistón} · PL 1″ F-24 · 2 · esc. 1:4};
+\end{tikzpicture}
+\end{document}

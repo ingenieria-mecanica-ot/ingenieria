@@ -1,0 +1,51 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.02500cm,y=0.02500cm]
+\draw[nueva] (-100.00,100.00) -- (100.00,100.00) -- (100.00,-100.00) -- (70.00,-300.00) -- (70.00,-300.00) -- (69.62,-305.87) -- (68.47,-311.65) -- (66.57,-317.22) -- (63.97,-322.50) -- (60.70,-327.39) -- (56.82,-331.82) -- (52.39,-335.70) -- (47.50,-338.97) -- (42.22,-341.57) -- (36.65,-343.47) -- (30.87,-344.62) -- (25.00,-345.00) -- (19.13,-344.62) -- (13.35,-343.47) -- (7.78,-341.57) -- (2.50,-338.97) -- (-2.39,-335.70) -- (-6.82,-331.82) -- (-10.70,-327.39) -- (-13.97,-322.50) -- (-16.57,-317.22) -- (-18.47,-311.65) -- (-19.62,-305.87) -- (-20.00,-300.00) -- (-32.50,-228.97) -- (-35.98,-230.78) -- (-39.61,-232.29) -- (-43.35,-233.47) -- (-47.19,-234.32) -- (-51.08,-234.83) -- (-55.00,-235.00) -- (-58.92,-234.83) -- (-62.81,-234.32) -- (-66.65,-233.47) -- (-70.39,-232.29) -- (-74.02,-230.78) -- (-77.50,-228.97) -- (-80.81,-226.86) -- (-83.93,-224.47) -- (-86.82,-221.82) -- (-89.47,-218.93) -- (-91.86,-215.81) -- (-93.97,-212.50) -- (-95.78,-209.02) -- (-97.29,-205.39) -- (-98.47,-201.65) -- (-99.32,-197.81) -- (-99.83,-193.92) -- (-100.00,-190.00) -- (-100.00,100.00) -- cycle;
+\draw[sg/oculta] (-100.00,-100.00) -- (100.00,-100.00) -- (100.00,100.00) -- (-100.00,100.00) -- cycle;
+\draw[sg/visible, fill=white] (-50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-50.00,50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,50.00) circle[radius=11.00];
+\draw[eje] (-125.00,0.00) -- (125.00,0.00);
+\draw[eje] (0.00,125.00) -- (0.00,-40.00);
+\draw[sg/visible, fill=white] (-55.00,-190.00) circle[radius=11.50];
+\draw[eje] (-110.00,-190.00) -- (0.00,-190.00);
+\draw[eje] (-55.00,-160.00) -- (-55.00,-250.00);
+\draw[sg/visible, fill=white] (25.00,-300.00) circle[radius=11.50];
+\draw[eje] (-30.00,-300.00) -- (80.00,-300.00);
+\draw[eje] (25.00,-270.00) -- (25.00,-360.00);
+\coordinate (cA) at (-100.00,100.00); \coordinate (cB) at (100.00,100.00); \sgcota[]{cA}{cB}{0.6}{200}
+\draw[ext] ($ (100.00,100.00) + (1*1mm,0) $) -- ($ (160.00,100.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (-55.00,-190.00) + (1*1mm,0) $) -- ($ (160.00,-190.00) + (1*1.5mm,0) $);
+\draw[cota] (160.00,100.00) -- node[txtcota,right] {290} (160.00,-190.00);
+\draw[ext] ($ (100.00,100.00) + (1*1mm,0) $) -- ($ (230.00,100.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (25.00,-300.00) + (1*1mm,0) $) -- ($ (230.00,-300.00) + (1*1.5mm,0) $);
+\draw[cota] (230.00,100.00) -- node[txtcota,right] {400} (230.00,-300.00);
+\draw[ext] ($ (-100.00,-100.00) + (0,-1*1mm) $) -- ($ (-100.00,-380.00) + (0,-1*1.5mm) $);
+\draw[ext] ($ (-55.00,-190.00) + (0,-1*1mm) $) -- ($ (-55.00,-380.00) + (0,-1*1.5mm) $);
+\draw[cota] (-100.00,-380.00) -- node[txtcota,below] {45} (-55.00,-380.00);
+\draw[ext] ($ (-55.00,-190.00) + (0,-1*1mm) $) -- ($ (-55.00,-380.00) + (0,-1*1.5mm) $);
+\draw[ext] ($ (25.00,-300.00) + (0,-1*1mm) $) -- ($ (25.00,-380.00) + (0,-1*1.5mm) $);
+\draw[cota] (-55.00,-380.00) -- node[txtcota,below] {80} (25.00,-380.00);
+\draw[cota1] ($ (-64.96,-184.25) + (-1.39cm,0.80cm) $) -- (-64.96,-184.25);
+\node[txtcota, anchor=east] at ($ (-64.96,-184.25) + (-1.39cm,0.80cm) $) {Ø23 · tensor corto 1″ × 6″};
+\draw[cota1] ($ (34.96,-305.75) + (1.21cm,-0.70cm) $) -- (34.96,-305.75);
+\node[txtcota, anchor=west] at ($ (34.96,-305.75) + (1.21cm,-0.70cm) $) {Ø23 · tensor largo 1″ × 18″};
+\draw[cota1] ($ (-3.93,-334.47) + (-0.45cm,-0.54cm) $) -- (-3.93,-334.47);
+\node[txtcota, anchor=east] at ($ (-3.93,-334.47) + (-0.45cm,-0.54cm) $) {R45};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-420.00) {\textbf{Placa de enganche superior, variante Tensores} · PL 1″ F-24 · 2 · esc. 1:4};
+\end{tikzpicture}
+\end{document}

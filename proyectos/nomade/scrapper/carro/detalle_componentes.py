@@ -115,7 +115,7 @@ X_GARRA = (1440.0, 1700.0)                      # garra entre el bloque (termina
 
 def seccion(cerrada=True):
     p = [(BF, TF, HW + TF / 2), (TW, HW, HW / 2), (TW, HW, HW / 2)]
-    if cerrada: p.append((BI + 2 * TW, TW, -TW / 2))
+    if cerrada: p.append((BF, TW, -TW / 2))          # ala inferior PL 3/16″ del ancho del ala superior
     A = sum(b * h for b, h, y in p); yc = sum(b * h * y for b, h, y in p) / A
     I = sum(b * h ** 3 / 12 + b * h * (y - yc) ** 2 for b, h, y in p)
     ym = max(max(y + h / 2 - yc, yc - (y - h / 2)) for b, h, y in p)
@@ -391,23 +391,38 @@ Y_CG = 700 + 40 + 6.35 + N_LOSAS * LH / 2
 assert W_losas >= W_REQ and 700 + 40 + 6.35 + N_LOSAS * LH + 2 * 25.4 < 3000 - 25
 
 
+PLANOS = os.path.join(H, '..', 'artefactos', 'carro-redler', 'planos')
+
+
+def img(nombre, cap):
+    """Plano LaTeX (planos_carro.py) a 200 dpi: se muestra a la mitad de sus píxeles."""
+    from PIL import Image
+    w = Image.open(os.path.join(PLANOS, nombre + '.png')).width
+    return (f'<figure style="margin:14px 0"><a href="planos/{nombre}.pdf" target="_blank"><img src="planos/{nombre}.png" alt="{cap}" '
+            f'style="width:100%;max-width:{w // 2}px;display:block;margin:auto;background:#fff;border-radius:4px"></a>'
+            f'<figcaption class="small" style="text-align:center;margin-top:6px">{cap} <a href="planos/{nombre}.pdf" target="_blank">PDF</a></figcaption></figure>')
+
+
 def html():
-    e_svg, e_tot, e_lib = eje()
-    g_svg, g_h, g_lab, g_z = garra()
+    _, e_tot, e_lib = eje()
+    _, g_h, g_lab, g_z = garra()
     o = []
     o.append('<h2 id="detalle">Detalle de componentes para el CAD (V10 final)</h2>')
     o.append('<div class="averif"><b>Geometría para modelar, sin calcular.</b> Medidas del CAD de los fabricantes (STEP Demag y Lentax), de RISA V10 '
              'final y de catálogo. Lo que no sale de un STEP o de un catálogo es propuesta de diseño y se verifica cuando el CAD esté: '
-             'cada unión con la ficha de uniones, la testera y el canasto en RISA. Cotas en mm, medidas desde caras de pieza.</div>')
+             'cada unión con la ficha de uniones, la testera y el canasto en RISA.</div>'
+             '<p class="small">Planos en LaTeX con <code>shigley-tikz</code> (D-74): cotas en mm desde caras de pieza, soldaduras ISO 2553 sistema A (z = cateto, E70, K3), '
+             'aceros F-24 (roscadas F-36) y tubos IRAM-IAS U 500-218 grado I. Fuente: <code>carro/planos_carro.py</code>. Cada plano abre en PDF.</p>')
     # 1 testera
     o.append('<h3 id="d-testera">1. Testera (2 por carro)</h3>')
-    o.append(fig(testera(), f'Elevación de una testera: cajón armado de {f(L_TEST, 0)} que embute los dos bloques DRS; ala inferior solo fuera de los bloques; garras en las puntas (sombreado).'))
-    o.append(fig(testera_corte(), 'Corte por un bloque DRS: el bloque queda embutido entre las almas y abulona contra el ala superior con la unión «K» (4 M16 y 4 centradores Ø34,6).'))
+    o.append(img('testera_elev', f'Elevación de una testera: cajón armado de {f(L_TEST, 0)} que embute los dos bloques DRS; ala inferior solo fuera de los bloques; garras en las puntas.'))
+    o.append(img('testera_corte_A', 'Corte A-A por un bloque DRS: embutido entre las almas, abulonado contra el ala superior con la unión «K» (4 M16 y 4 centradores Ø34,6).'))
+    o.append(img('testera_corte_B', 'Corte B-B entre ruedas: cajón cerrado.'))
     Ac, Ic, Wc = seccion(True); Aa, Ia, Wa = seccion(False)
     o.append(tabla(['Pieza (por testera)', 'Medida', 'Cant.', 'Nota'], [
         ['Ala superior', f'PL ½″ × {f(BF, 0)} × {f(L_TEST, 0)}', '1', 'Los bloques DRS abulonan contra su cara inferior: 4 agujeros Ø36 en 65 × 275 para los centradores Ø34,6 y 4 M16 10.9 desde arriba (unión «K»). Las columnas del carro (x = ±612,5) se sueldan encima.'],
         ['Almas', f'PL 3/16″ × {f(HW, 0)} × {f(L_TEST, 0)}', '2', f'Separación interior {f(BI, 0)} (bloque 158,5 + 1,75 por lado). El alma del lado motor lleva un agujero Ø80 en cada rueda motriz para el eje.'],
-        ['Ala inferior', f'PL 3/16″ × {f(BI + 2 * TW, 1)}', '3 tramos', f'Solo donde no hay bloque: entre ruedas (|x| ≤ {f(X_RUEDA - DRS_L / 2 - 10, 0)}) y en las puntas (|x| ≥ {f(X_RUEDA + DRS_L / 2 + 10, 0)}). Abierta sobre los bloques para embutirlos desde abajo.'],
+        ['Ala inferior', f'PL 3/16″ × {f(BF, 0)}', '3 tramos', f'Solo donde no hay bloque: entre ruedas (|x| ≤ {f(X_RUEDA - DRS_L / 2 - 10, 0)}) y en las puntas (|x| ≥ {f(X_RUEDA + DRS_L / 2 + 10, 0)}). Abierta sobre los bloques para embutirlos desde abajo. Sobresale 4,25 de cada alma para el filete exterior.'],
         ['Placas de extremo', f'PL ½″ × {f(BF, 0)} × {f(HW + TF + TW, 1)}', '2', f'Cierran en x = ±{f(L_TEST / 2, 0)}; ahí apoyan los topes del carro.'],
         ['Diafragmas', f'PL 3/16″ × {f(BI, 0)} × {f(HW, 0)}', '4', f'A cada lado de cada bloque (x = ±{f(X_RUEDA - DRS_L / 2 - 10, 0)} y ±{f(X_RUEDA + DRS_L / 2 + 10, 0)}): cierran el alojamiento.'],
         ['Bloques DRS', 'DRS-M-200-A50-A-65-K-H-F (motriz) / sin A50 (libre)', '2', 'Embutidos entre las almas, tapa contra el ala superior. Testera z = +750: 2 motrices, lado motor hacia el centro del carro.'],
@@ -416,7 +431,7 @@ def html():
              f'abierta sobre el bloque I = {f(Ia / 1e4, 0)} cm⁴, W = {f(Wa / 1e3, 0)} cm³. El tubo 160×160×4,8 tiene I = 1197 cm⁴, W = 150 cm³ y 23,4 kg/m. Hay que cargarla en RISA para confirmar.</p>')
     # 2 eje
     o.append('<h3 id="d-eje">2. Eje estriado (2, fabricación propia)</h3>')
-    o.append(fig(e_svg, 'Eje de la rueda motriz al reductor. El tramo estriado copia el eje F de Demag (STEP); el tramo Ø50 k6 entra en el eje hueco del Lentax.'))
+    o.append(img('eje', 'Eje de la rueda motriz al reductor. El tramo estriado copia el eje F de Demag (STEP); el tramo Ø50 k6 entra en el eje hueco del Lentax.'))
     o.append(tabla(['Tramo', 'Medida', 'Nota'], [
         ['Estriado', 'Ø50 / Ø46,1 × 88, 24 dientes', 'Igual al eje F de Demag (de −53 a +35 desde el plano de la rueda). Probablemente DIN 5480 W 50×2×24: confirmar con Demag.'],
         ['Cuello', f'Ø50 × {f(e_lib, 1)}', 'Sale del bloque (+93,5), cruza el alma del cajón del lado motor por un agujero Ø80 y deja 20 de luz al reductor.'],
@@ -427,48 +442,53 @@ def html():
     ]))
     # 3 accionamiento
     o.append('<h3 id="d-accion">3. Motorreductor y ménsula de reacción (2)</h3>')
-    o.append(fig(mensula(), 'Ménsula de reacción: las patas del Lentax apoyan con bujes elásticos en colisos; toman solo el par.'))
+    o.append(img('motor_testera_corte', 'Corte por el eje motriz: bloque DRS embutido, eje estriado, Lentax con patas sobre la ménsula soldada al alma del cajón.'))
+    o.append(img('motor_testera_planta', 'Planta del asiento de la ménsula con la pata del Lentax (contorno del STEP).'))
+    import visor_motor
+    o.append(visor_motor.html())
     o.append(tabla(['Pieza', 'Medida', 'Nota'], [
         ['Motorreductor', 'Lentax F2T3, i 44,23 + IEC 90L 1,5 kW 4 polos, con freno, patas y eje hueco Ø50', 'STEP scrapper/carro/cad/Lentax_F2T3_90_PH_HB3_patas.stp (556 × 290 × 437, 72 kg). Motor hacia el centro del carro.'],
-        ['Ménsula', 'PL ⅝″ × 340 × 260, 4 colisos 18 × 40 en 240 × 140', 'Soldada a la cara interior del cajón con 2 cartelas PL ⅜″; colisos en la dirección radial del eje.'],
-        ['Bujes elásticos', 'Ø40 × 20, agujero Ø16, uno por pata', 'Entre la pata y la ménsula; M16 8.8 con tuerca autofrenante.'],
+        ['Respaldo', 'PL ⅝″ F-24, de 70 sobre a 146,8 bajo el eje, agujero Ø80 para el eje', 'Contra la cara exterior del alma del lado motor; filete z4 en 3 lados.'],
+        ['Asiento', 'PL ⅝″ F-24 × 320 × 240, cara superior en el plano de las patas (130,9 bajo el eje)', 'Filete z6 de los dos lados al respaldo. 4 colisos para las patas.'],
+        ['Cartelas', '2 × PL ⅜″ triangulares 180 × 100', 'Sobre el asiento, en sus bordes (fuera de las patas), contra el respaldo; filete z6 de los dos lados.'],
+        ['Bulones de patas', '4 × M12 8.8 en 155 × 160 (agujeros del STEP Ø14,3)', 'Con buje elástico y tuerca autofrenante. El catálogo Lentax dice M16 en 140 × 240: confirmar con Lentax antes de agujerear.'],
     ]))
     # 4 garra
     o.append('<h3 id="d-garra">4. Garra antivuelco (4)</h3>')
-    o.append(fig(g_svg, 'Corte por la garra, en la punta de la testera: pierna abulonada al cajón cerrado, labio bajo el ala del HEB 120 con patín de bronce y 5 de luz.'))
+    o.append(img('garra', 'Corte por la garra, en la punta de la testera: pierna abulonada al cajón cerrado, labio bajo el ala del HEB 120 con patín de bronce y 5 de luz.'))
     o.append(tabla(['Pieza (por garra)', 'Medida', 'Nota'], [
         ['Pierna', f'PL 1″ × {f(X_GARRA[1] - X_GARRA[0], 0)} × {f(g_h, 0)}', f'Contra la cara exterior del alma (z = ±{f(g_z, 1)}), entre x = ±{f(X_GARRA[0], 0)} y ±{f(X_GARRA[1], 0)}: fuera del bloque, donde el cajón está cerrado.'],
         ['Labio', f'PL 1″ × {f(X_GARRA[1] - X_GARRA[0], 0)} × {f(g_lab, 1)}', 'Soldado a tope K3 al pie de la pierna; llega hasta z = 785 (25 de solape con el ala del HEB).'],
         ['Patín', f'Bronce 6 × {f(X_GARRA[1] - X_GARRA[0], 0)} × 35', 'Atornillado al labio con M8 avellanados; luz vertical 5 al ala, juego lateral ±3,9.'],
-        ['Bulones', '4 × M20 10.9 pretensados, pasantes', f'2 filas (40 y 140 bajo la cara superior del ala) × 2 columnas (x = ±{f(X_GARRA[0] + 60, 0)} y ±{f(X_GARRA[1] - 60, 0)}). Buje Ø32 × 4 soldado entre almas en cada agujero.'],
+        ['Bulones', '4 × M20 10.9 pretensados, pasantes', f'2 filas (40 y 140 bajo la cara superior del ala) × 2 columnas (x = ±{f(X_GARRA[0] + 60, 0)} y ±{f(X_GARRA[1] - 60, 0)}). Buje Ø33,7 × 4,5 soldado z4 todo alrededor a las dos almas en cada agujero.'],
     ]))
     # 5 unión regulable
     o.append('<h3 id="d-union">5. Unión regulable con el redler</h3>')
     o.append('<p class="small">Una placa de enganche PL 1″ por lado en cada agarre, abulonada a la placa 200×200×⅝″ del fabricante con sus 4 agujeros Ø22 (100 × 100) y 4 M20 10.9 pretensados. '
              'Pivota en el agarre inferior y se regula en el superior. Todas las orejas son PL 1″: entran en la horquilla del cilindro (28) y en la del tensor 1″ (31).</p>')
-    o.append(fig(enganche('Piston'), 'Agarre superior, variante Pistón: un ojo Ø26 a 200 bajo el centro del patrón para la horquilla del cilindro Moro 70008.'))
-    o.append(fig(enganche('Tensores'), 'Agarre superior, variante Tensores: dos ojos Ø23, uno por tensor (corto hacia atrás, largo hacia la torre).'))
-    o.append(fig(pivote(), 'Agarre inferior (pivote): placa de enganche con ojo Ø41 dentro de la horquilla soldada al carro, perno Ø40.'))
-    o.append(fig(oreja(), 'Oreja de la torre, una por vínculo, en el eje del tensor o del cilindro.'))
+    o.append(img('enganche_piston', 'Agarre superior, variante Pistón: un ojo Ø26 para la horquilla del cilindro Moro 70008.'))
+    o.append(img('enganche_tensores', 'Agarre superior, variante Tensores: dos ojos Ø23, uno por tensor.'))
+    o.append(img('pivote', 'Agarre inferior (pivote): placa de enganche con ojo Ø41 dentro de la horquilla soldada al carro, perno Ø40.'))
+    o.append(img('oreja', 'Oreja de la torre, una por vínculo, en el eje del tensor o del cilindro.'))
     o.append(tabla(['Pieza', 'Medida', 'Cant. Tensores / Pistón', 'Nota'], [
         ['Placa de enganche superior', 'PL 1″ (ver planos)', '2 / 2', 'Recortada por plasma; agujeros Ø22 y ojos taladrados.'],
         ['Placa de enganche inferior', 'PL 1″ 200 × 320, ojo Ø41 a 200 del centro del patrón', '2 / 2', 'Misma placa en las dos variantes.'],
-        ['Horquilla del pivote', '2 × PL 1″ × 120 × 190, separación 27, Ø41', '2 / 2', 'Sobre el tubo del carro bajo el agarre inferior (RISA y = 3000), filete 8 de los dos lados.'],
+        ['Horquilla del pivote', '2 × PL 1″ × 120, eje del perno a 150 de la base, R60, Ø41, separación 27', '2 / 2', 'Sobre base PL ⅝″ × 160 soldada z4 todo alrededor al tubo 80×80 (RISA y = 3000); orejas a la base con ½V de penetración completa desde afuera.'],
         ['Perno del pivote', 'Ø40 × 220, SAE 4140, cabeza Ø60 × 10 y placa de retención con 2 M10', '2 / 2', 'Engrasador en la cabeza.'],
         ['Tensor corto', 'Green Pin G-6313 1″ × 6″ (447–554, perno Ø22)', '2 / —', 'M104/M105, del nudo (±612,5; 4400; −350) al agarre superior.'],
         ['Tensor largo', 'Green Pin G-6313 1″ × 18″ (750–1168, perno Ø22)', '2 / —', 'M131/M132, del nudo (±612,5; 3700; −350). Se propone 1″ en vez de ¾″ × 18″ para una sola oreja y un solo perno; pasar la sección de RISA a D22,3.'],
         ['Cilindro', 'Moro 70008, 63,5 × 203 × 38,1 (520–723, pernos Ø25)', '— / 2', 'M131/M132. La oreja de la torre sale 245 hacia el agarre para que entre pernos queden ≈ 620 a mitad de regulación.'],
         ['Traba del cilindro', '2 planchuelas 2½″ × ½″ con coliso 22 × 80, M20', '— / 2 juegos', 'Una a cada lado del cilindro, de la oreja de la torre a la placa de enganche; se aprietan después de regular (sin aceite en el camino de la carga, D-CR1).'],
-        ['Orejas de la torre', 'PL 1″ 200 × 120 (cilindro: 400 × 120 con 2 cartelas ⅜″)', '4 / 2', 'Filete 8 de los dos lados al nudo; agujero Ø23 (tensor) o Ø26 (cilindro).'],
+        ['Orejas de la torre', 'PL 1″ 160 × 80, R40 (cilindro: 400 de largo)', '4 / 2', 'Filete z6 de los dos lados al nudo; agujero Ø23 (tensor) o Ø26 (cilindro).'],
     ]))
     # 6 canasto
     o.append('<h3 id="d-canasto">6. Canasto y contrapeso (35 kN)</h3>')
-    o.append(fig(canasto(), 'Elevación del canasto de la V10 (marcos x = ±612,5; z −1150 a −1850; de y = 700 a 3000) con 7 losas y 2 chapas de ajuste.'))
-    o.append(fig(canasto_planta(), 'Planta: losa centrada en z = −1500 con guías UHMW contra los postes.'))
+    o.append(img('canasto', 'Elevación del canasto de la V10 con 7 losas y 2 chapas de ajuste.'))
+    o.append(img('canasto_planta', 'Planta: losa centrada en z = −1500 con guías UHMW contra los postes.'))
     o.append(tabla(['Pieza', 'Medida', 'Cant.', 'Nota'], [
         ['Losa', f'H-25 {f(LX, 0)} × {f(LZ, 0)} × {f(LH, 0)}, malla Ø8 c/15 dos caras', f'{N_LOSAS}', f'{f(m_losa, 0)} kg c/u (2500 kg/m³); 2 insertos de izaje. Total {f(W_losas, 1)} kN ≥ 35 kN.'],
         ['Chapa de ajuste', f'PL 1″ {f(LX, 0)} × {f(LZ, 0)}', '0 a 2', f'{f(m_chapa, 0)} kg c/u ({f(m_chapa * G / 1000, 2)} kN); entran arriba de la última losa.'],
-        ['Piso', 'PL ¼″ 1305 × 780', '1', 'Sobre el marco inferior (y = 700); filete 4 intermitente. La losa no apoya en los tubos de borde.'],
+        ['Piso', 'PL ¼″ 1305 × 780', '1', 'Sobre el marco inferior (y = 700); filete z4 intermitente 4 × 50 (150). La losa no apoya en los tubos de borde.'],
         ['Guías', 'UHMW 11 × 60 × 300', '8', 'Atornilladas a los postes, 2 por cara, para que la losa baje centrada.'],
         ['Traba superior', '2 planchuelas 2″ × ½″ × 760, M16', '1 juego', 'Cruzan arriba de la pila apoyadas en el techo (y = 3000) y aprietan contra la última pieza: traban el contrapeso contra levantamiento en vuelco.'],
     ]))

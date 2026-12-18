@@ -1,0 +1,72 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.04000cm,y=0.04000cm]
+\draw[ajena] (-60.00,-142.75) -- (60.00,-142.75) -- (60.00,-131.75) -- (-60.00,-131.75) -- cycle;
+\draw[ajena] (-3.25,-191.75) -- (3.25,-191.75) -- (3.25,-142.75) -- (-3.25,-142.75) -- cycle;
+\draw[ajena] (-28.57,-131.75) -- (28.57,-131.75) -- (28.57,-100.00) -- (-28.57,-100.00) -- cycle;
+\draw[ajena] (-65.00,-93.20) -- (93.50,-93.20) -- (93.50,138.00) -- (-65.00,138.00) -- cycle;
+\draw[sg/oculta] (-50.50,-100.00) -- (50.50,-100.00) -- (50.50,100.00) -- (-50.50,100.00) -- cycle;
+\node[font=\footnotesize\itshape, inner sep=1pt, anchor=west, align=left] at (-55.00,-60.00) {bloque DRS 200};
+\draw[chapa corte] (-75.75,138.00) -- (104.25,138.00) -- (104.25,150.70) -- (-75.75,150.70) -- cycle;
+\draw[chapa corte inv] (-71.51,-82.00) -- (-66.75,-82.00) -- (-66.75,138.00) -- (-71.51,138.00) -- cycle;
+\draw[chapa corte inv] (95.25,-82.00) -- (100.01,-82.00) -- (100.01,138.00) -- (95.25,138.00) -- cycle;
+\draw[sg/oculta] (-49.80,109.00) -- (-15.20,109.00) -- (-15.20,150.70) -- (-49.80,150.70) -- cycle;
+\draw[hex] (-44.50,150.70) -- (-20.50,150.70) -- (-20.50,160.70) -- (-44.50,160.70) -- cycle;
+\draw[eje] (-32.50,93.00) -- (-32.50,172.70);
+\draw[sg/oculta] (15.20,109.00) -- (49.80,109.00) -- (49.80,150.70) -- (15.20,150.70) -- cycle;
+\draw[hex] (20.50,150.70) -- (44.50,150.70) -- (44.50,160.70) -- (20.50,160.70) -- cycle;
+\draw[eje] (32.50,93.00) -- (32.50,172.70);
+\draw[sg/oculta] (93.25,40.00) -- (102.01,40.00);
+\draw[sg/oculta] (93.25,-40.00) -- (102.01,-40.00);
+\draw[eje] (-110.00,0.00) -- (155.25,0.00);
+\draw[eje] (0.00,-170.00) -- (0.00,180.70);
+\fill[soldadura] (-71.51,138.00) -- (-75.51,138.00) -- (-71.51,134.00) -- cycle;
+\fill[soldadura] (100.01,138.00) -- (104.01,138.00) -- (100.01,134.00) -- cycle;
+\coordinate (sK) at ($ (102.01,136.00) + (1.3cm,-0.9cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (102.01,136.00);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z4};
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {E70 · K3};
+\coordinate (sK) at ($ (-73.51,136.00) + (-1.3cm,-0.9cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (-73.51,136.00);
+\draw[sold iso] (sK) -- ++(-1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(-1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(-0.77cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(-0.8cm,0cm)$) {z4};
+\coordinate (cA) at (-75.75,150.70); \coordinate (cB) at (104.25,150.70); \sgcota[]{cA}{cB}{1.4}{180}
+\coordinate (cA) at (-66.75,-82.00); \coordinate (cB) at (95.25,-82.00); \sgcota[]{cA}{cB}{-0.7}{162}
+\coordinate (cA) at (-71.51,-82.00); \coordinate (cB) at (-66.75,-82.00); \sgcota[above left]{cA}{cB}{-1.5}{4,76}
+\coordinate (cA) at (-65.00,109.00); \coordinate (cB) at (-32.50,109.00); \sgcota[]{cA}{cB}{-0.6}{32,5}
+\coordinate (cA) at (-32.50,160.70); \coordinate (cB) at (32.50,160.70); \sgcota[]{cA}{cB}{0.6}{65}
+\coordinate (cA) at (-66.75,-75.00); \coordinate (cB) at (-65.00,-75.00); \sgcota[right=4mm]{cA}{cB}{0.01}{1,75}
+\coordinate (cA) at (100.01,-82.00); \coordinate (cB) at (100.01,138.00); \sgcota[]{cA}{cB}{-0.8}{220}
+\coordinate (cA) at (100.01,138.00); \coordinate (cB) at (100.01,150.70); \sgcota[]{cA}{cB}{-0.8}{12,7}
+\coordinate (cA) at (100.01,0.00); \coordinate (cB) at (100.01,138.00); \sgcota[]{cA}{cB}{-1.9}{138}
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (44.50,155.70) + (1.6cm,0.9cm) $) -- (44.50,155.70);
+\node[rotulo pieza, anchor=west, align=left] at ($ (44.50,155.70) + (1.6cm,0.9cm) $) {4 × M16 10.9 desde arriba\\(unión «K» del bloque)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-49.80,123.00) + (-1.6cm,0.9cm) $) -- (-49.80,123.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-49.80,123.00) + (-1.6cm,0.9cm) $) {centrador Ø34,6 en agujero Ø36\\del ala superior};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (100.01,-40.00) + (2.4cm,-0.6cm) $) -- (100.01,-40.00);
+\node[rotulo pieza, anchor=west, align=left] at ($ (100.01,-40.00) + (2.4cm,-0.6cm) $) {agujero Ø80 en el alma\\(paso del eje motriz)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (28.00,-115.88) + (2.2cm,-0.5cm) $) -- (28.00,-115.88);
+\node[rotulo pieza, anchor=west, align=left] at ($ (28.00,-115.88) + (2.2cm,-0.5cm) $) {barra □2¼″ sobre HEB 120};
+\node[font=\footnotesize, inner sep=1pt, anchor=south, align=left] at (14.25,225.70) {\textbf{Corte A-A} (por el eje de la rueda) · esc. 1:2,5};
+\node[font=\footnotesize\itshape, inner sep=1pt, anchor=east, align=left] at (-106.75,-150.00) {lado libre};
+\node[font=\footnotesize\itshape, inner sep=1pt, anchor=west, align=left] at (135.25,-150.00) {lado motor};
+\end{tikzpicture}
+\end{document}

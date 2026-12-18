@@ -1,0 +1,44 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.01250cm,y=0.01250cm]
+\draw[chapa corte] (-637.50,-375.00) -- (-587.50,-375.00) -- (-587.50,-325.00) -- (-637.50,-325.00) -- cycle;
+\draw[chapa corte] (-637.50,325.00) -- (-587.50,325.00) -- (-587.50,375.00) -- (-637.50,375.00) -- cycle;
+\draw[chapa corte] (587.50,-375.00) -- (637.50,-375.00) -- (637.50,-325.00) -- (587.50,-325.00) -- cycle;
+\draw[chapa corte] (587.50,325.00) -- (637.50,325.00) -- (637.50,375.00) -- (587.50,375.00) -- cycle;
+\draw[sg/oculta] (-637.50,-375.00) -- (637.50,-375.00) -- (637.50,375.00) -- (-637.50,375.00) -- cycle;
+\draw[nueva] (-550.00,-300.00) -- (550.00,-300.00) -- (550.00,300.00) -- (-550.00,300.00) -- cycle;
+\draw[perfil] (-642.50,-325.00) -- (-582.50,-325.00) -- (-582.50,-314.00) -- (-642.50,-314.00) -- cycle;
+\draw[perfil] (-642.50,314.00) -- (-582.50,314.00) -- (-582.50,325.00) -- (-642.50,325.00) -- cycle;
+\draw[perfil] (582.50,-325.00) -- (642.50,-325.00) -- (642.50,-314.00) -- (582.50,-314.00) -- cycle;
+\draw[perfil] (582.50,314.00) -- (642.50,314.00) -- (642.50,325.00) -- (582.50,325.00) -- cycle;
+\draw[ext] ($ (-587.50,375.00) + (0,1*1mm) $) -- ($ (-587.50,440.00) + (0,1*1.5mm) $);
+\draw[ext] ($ (587.50,375.00) + (0,1*1mm) $) -- ($ (587.50,440.00) + (0,1*1.5mm) $);
+\draw[cota] (-587.50,440.00) -- node[txtcota,above] {1175 libre entre postes} (587.50,440.00);
+\draw[ext] ($ (-550.00,-300.00) + (0,-1*1mm) $) -- ($ (-550.00,-440.00) + (0,-1*1.5mm) $);
+\draw[ext] ($ (550.00,-300.00) + (0,-1*1mm) $) -- ($ (550.00,-440.00) + (0,-1*1.5mm) $);
+\draw[cota] (-550.00,-440.00) -- node[txtcota,below] {1100} (550.00,-440.00);
+\draw[ext] ($ (637.50,-325.00) + (1*1mm,0) $) -- ($ (722.50,-325.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (637.50,325.00) + (1*1mm,0) $) -- ($ (722.50,325.00) + (1*1.5mm,0) $);
+\draw[cota] (722.50,-325.00) -- node[txtcota,right] {650 libre} (722.50,325.00);
+\draw[ext] ($ (-550.00,-300.00) + (-1*1mm,0) $) -- ($ (-575.00,-300.00) + (-1*1.5mm,0) $);
+\draw[ext] ($ (-550.00,300.00) + (-1*1mm,0) $) -- ($ (-575.00,300.00) + (-1*1.5mm,0) $);
+\draw[cota] (-575.00,-300.00) -- node[txtcota,left] {600} (-575.00,300.00);
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (582.50,320.00) + (-1.8cm,0.9cm) $) -- (582.50,320.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (582.50,320.00) + (-1.8cm,0.9cm) $) {guía UHMW 11 × 60 × 300, 2 M8 al poste};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-637.50,-350.00) + (-0.9cm,-0.6cm) $) -- (-637.50,-350.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-637.50,-350.00) + (-0.9cm,-0.6cm) $) {poste 50×50 del canasto};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-510.00) {\textbf{Canasto, planta en el nivel de las losas} · esc. 1:8};
+\end{tikzpicture}
+\end{document}

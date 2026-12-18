@@ -1,0 +1,89 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.00500cm,y=0.00500cm]
+\draw[ajena] (-1850.00,-131.75) -- (1850.00,-131.75) -- (1850.00,-100.00) -- (-1850.00,-100.00) -- cycle;
+\draw[fantasma] (-1850.00,-251.75) -- (1850.00,-251.75) -- (1850.00,-131.75) -- (-1850.00,-131.75) -- cycle;
+\draw[nueva] (-1687.30,-82.00) -- (1687.30,-82.00) -- (1687.30,138.00) -- (-1687.30,138.00) -- cycle;
+\draw[nueva] (-1700.00,138.00) -- (1700.00,138.00) -- (1700.00,150.70) -- (-1700.00,150.70) -- cycle;
+\draw[nueva] (-1687.30,-86.76) -- (-1430.00,-86.76) -- (-1430.00,-82.00) -- (-1687.30,-82.00) -- cycle;
+\draw[nueva] (-1070.00,-86.76) -- (1070.00,-86.76) -- (1070.00,-82.00) -- (-1070.00,-82.00) -- cycle;
+\draw[nueva] (1430.00,-86.76) -- (1687.30,-86.76) -- (1687.30,-82.00) -- (1430.00,-82.00) -- cycle;
+\draw[nueva] (-1700.00,-86.76) -- (-1687.30,-86.76) -- (-1687.30,150.70) -- (-1700.00,150.70) -- cycle;
+\draw[nueva] (1687.30,-86.76) -- (1700.00,-86.76) -- (1700.00,150.70) -- (1687.30,150.70) -- cycle;
+\draw[sg/oculta] (-1420.00,-93.20) -- (-1080.00,-93.20) -- (-1080.00,138.00) -- (-1420.00,138.00) -- cycle;
+\draw[sg/oculta] (-1250.00,0.00) circle[radius=100.00];
+\draw[eje] (-1250.00,-153.60) -- (-1250.00,190.70);
+\draw[sg/oculta] (-1430.00,-82.00) -- (-1425.24,-82.00) -- (-1425.24,138.00) -- (-1430.00,138.00) -- cycle;
+\draw[sg/oculta] (-1074.76,-82.00) -- (-1070.00,-82.00) -- (-1070.00,138.00) -- (-1074.76,138.00) -- cycle;
+\draw[sg/oculta] (1080.00,-93.20) -- (1420.00,-93.20) -- (1420.00,138.00) -- (1080.00,138.00) -- cycle;
+\draw[sg/oculta] (1250.00,0.00) circle[radius=100.00];
+\draw[eje] (1250.00,-153.60) -- (1250.00,190.70);
+\draw[sg/oculta] (1070.00,-82.00) -- (1074.76,-82.00) -- (1074.76,138.00) -- (1070.00,138.00) -- cycle;
+\draw[sg/oculta] (1425.24,-82.00) -- (1430.00,-82.00) -- (1430.00,138.00) -- (1425.24,138.00) -- cycle;
+\draw[ajena] (-652.50,150.70) -- (-572.50,150.70) -- (-572.50,310.70) -- (-652.50,310.70) -- cycle;
+\draw[ajena] (-1304.10,150.70) -- (-1195.90,150.70) -- (-1050.18,310.70) -- (-1158.39,310.70) -- cycle;
+\fill[soldadura] (-652.50,150.70) -- (-677.50,150.70) -- (-652.50,175.70) -- cycle;
+\fill[soldadura] (-572.50,150.70) -- (-547.50,150.70) -- (-572.50,175.70) -- cycle;
+\draw[ajena] (572.50,150.70) -- (652.50,150.70) -- (652.50,310.70) -- (572.50,310.70) -- cycle;
+\draw[ajena] (1195.90,150.70) -- (1304.10,150.70) -- (1158.39,310.70) -- (1050.18,310.70) -- cycle;
+\fill[soldadura] (572.50,150.70) -- (547.50,150.70) -- (572.50,175.70) -- cycle;
+\fill[soldadura] (652.50,150.70) -- (677.50,150.70) -- (652.50,175.70) -- cycle;
+\coordinate (sK) at ($ (652.50,155.70) + (1.2cm,0.9cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (652.50,155.70);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z4};
+\draw[sold iso] (sK) circle[radius=0.75mm];
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {columna y diagonal};
+\draw[nueva] (-1700.00,-179.15) -- (-1440.00,-179.15) -- (-1440.00,150.70) -- (-1700.00,150.70) -- cycle;
+\draw[sg/visible, fill=white] (-1640.00,98.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-1640.00,-2.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-1500.00,98.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-1500.00,-2.00) circle[radius=11.00];
+\draw[nueva] (1440.00,-179.15) -- (1700.00,-179.15) -- (1700.00,150.70) -- (1440.00,150.70) -- cycle;
+\draw[sg/visible, fill=white] (1500.00,98.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (1500.00,-2.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (1640.00,98.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (1640.00,-2.00) circle[radius=11.00];
+\fill[soldadura] (1687.30,-86.76) -- (1662.30,-86.76) -- (1687.30,-111.76) -- cycle;
+\coordinate (sK) at ($ (1682.30,-88.76) + (0.9cm,-1.0cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (1682.30,-88.76);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z4};
+\draw[sold iso] (sK) circle[radius=0.75mm];
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {placa de extremo};
+\coordinate (cA) at (-1700.00,150.70); \coordinate (cB) at (1700.00,150.70); \sgcota[]{cA}{cB}{2.4}{3400}
+\coordinate (cA) at (-1700.00,150.70); \coordinate (cB) at (-1250.00,150.70); \sgcota[]{cA}{cB}{1.6}{450}
+\coordinate (cA) at (-1250.00,150.70); \coordinate (cB) at (1250.00,150.70); \sgcota[]{cA}{cB}{1.6}{2500 (ejes de rueda)}
+\coordinate (cA) at (-1250.00,150.70); \coordinate (cB) at (-612.50,150.70); \sgcota[]{cA}{cB}{0.8}{637,5}
+\coordinate (cA) at (-1687.30,-86.76); \coordinate (cB) at (-1430.00,-86.76); \sgcota[]{cA}{cB}{-1.3}{257,3}
+\coordinate (cA) at (-1430.00,-86.76); \coordinate (cB) at (-1070.00,-86.76); \sgcota[]{cA}{cB}{-1.3}{360}
+\coordinate (cA) at (-1070.00,-86.76); \coordinate (cB) at (1070.00,-86.76); \sgcota[]{cA}{cB}{-1.3}{2140}
+\coordinate (cA) at (1440.00,-179.15); \coordinate (cB) at (1700.00,-179.15); \sgcota[]{cA}{cB}{-0.7}{260}
+\coordinate (cA) at (1700.00,-86.76); \coordinate (cB) at (1700.00,150.70); \sgcota[]{cA}{cB}{-1.0}{237,5}
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-1370.00,-40.00) + (-0.4cm,-2.8cm) $) -- (-1370.00,-40.00);
+\node[rotulo pieza, anchor=north east, align=left] at ($ (-1370.00,-40.00) + (-0.4cm,-2.8cm) $) {bloque DRS embutido (oculto) entre 2 diafragmas PL 3/16″;\\ala inferior abierta 360 para embutirlo desde abajo};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (1450.00,-159.15) + (-2.0cm,-0.7cm) $) -- (1450.00,-159.15);
+\node[rotulo pieza, anchor=east, align=left] at ($ (1450.00,-159.15) + (-2.0cm,-0.7cm) $) {garra antivuelco (lado libre)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-1800.00,-115.00) + (-0.6cm,0.6cm) $) -- (-1800.00,-115.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-1800.00,-115.00) + (-0.6cm,0.6cm) $) {barra □2¼″};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-760.00) {\textbf{Elevación de la testera} (vista desde el lado libre) · esc. 1:20};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.04000cm,y=0.04000cm]
+\draw[chapa corte] (-90.00,138.00) -- (90.00,138.00) -- (90.00,150.70) -- (-90.00,150.70) -- cycle;
+\draw[chapa corte inv] (-85.76,-82.00) -- (-81.00,-82.00) -- (-81.00,138.00) -- (-85.76,138.00) -- cycle;
+\draw[chapa corte inv] (81.00,-82.00) -- (85.76,-82.00) -- (85.76,138.00) -- (81.00,138.00) -- cycle;
+\draw[chapa corte] (-90.00,-86.76) -- (90.00,-86.76) -- (90.00,-82.00) -- (-90.00,-82.00) -- cycle;
+\fill[soldadura] (-85.76,138.00) -- (-89.76,138.00) -- (-85.76,134.00) -- cycle;
+\fill[soldadura] (-85.76,-82.00) -- (-89.76,-82.00) -- (-85.76,-78.00) -- cycle;
+\fill[soldadura] (85.76,138.00) -- (89.76,138.00) -- (85.76,134.00) -- cycle;
+\fill[soldadura] (85.76,-82.00) -- (89.76,-82.00) -- (85.76,-78.00) -- cycle;
+\coordinate (sK) at ($ (86.76,137.00) + (1.2cm,-0.8cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (86.76,137.00);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z4};
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {E70 · K3};
+\coordinate (sK) at ($ (86.76,-81.00) + (1.2cm,0.8cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (86.76,-81.00);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z4};
+\draw[eje] (0.00,-122.00) -- (0.00,180.70);
+\coordinate (cA) at (-90.00,150.70); \coordinate (cB) at (90.00,150.70); \sgcota[]{cA}{cB}{0.9}{180}
+\coordinate (cA) at (-90.00,-86.76); \coordinate (cB) at (90.00,-86.76); \sgcota[]{cA}{cB}{-0.8}{180}
+\coordinate (cA) at (-81.00,-52.00); \coordinate (cB) at (81.00,-52.00); \sgcota[]{cA}{cB}{0.01}{162}
+\coordinate (cA) at (-85.76,-86.76); \coordinate (cB) at (-85.76,150.70); \sgcota[]{cA}{cB}{1.0}{237,5}
+\node[font=\footnotesize, inner sep=1pt, anchor=south, align=left] at (0.00,235.70) {\textbf{Corte B-B} (cajón cerrado, entre ruedas y en las puntas) · esc. 1:2,5};
+\node[font=\footnotesize\itshape, inner sep=1pt, anchor=center, align=left] at (0.00,28.00) {sección para RISA:\\A = 52,4 cm², I = 4475 cm⁴\\41,1 kg/m};
+\end{tikzpicture}
+\end{document}
