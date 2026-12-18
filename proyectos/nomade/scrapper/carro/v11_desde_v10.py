@@ -66,10 +66,10 @@ def q32(s):
 formas = lineas("SHAPES_LIST")
 for n, p in PROP.items():
     if n.startswith("D"):
-        v = [10, 9, 1, p["A"] / IN ** 2, p["d"] / IN, 0, 0, 0, 0]
+        v = [10, 9, 1, p["A"] / IN ** 2, p["d"] / IN, 0.0, 0.0, 0.0, 0.0]
     else:
-        v = [5, 2, 1, p["A"] / IN ** 2, p["b"] / IN, p["e"] / IN, p["b"] / IN, 0, 0]
-    v += [p["I"] / IN ** 4] * 2 + [p["Z"] / IN ** 3] * 2 + [p["J"] / IN ** 4] + [0] * 12 + [0.05]
+        v = [5, 2, 1, p["A"] / IN ** 2, p["b"] / IN, p["e"] / IN, p["b"] / IN, 0.0, 0.0]
+    v += [p["I"] / IN ** 4] * 2 + [p["Z"] / IN ** 3] * 2 + [p["J"] / IN ** 4] + [0.0] * 12 + [0.05]
     formas.append(q32(n) + " " + " ".join(str(x) if isinstance(x, int) else f"{x:.6f}" for x in v) + ";")
 
 # 2. barras: perfil nuevo si el uso estimado da <= LIM; si no, set aparte con el perfil viejo
