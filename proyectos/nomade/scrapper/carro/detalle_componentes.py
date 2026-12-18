@@ -96,7 +96,7 @@ R_RUEDA, R_PEST, PAT_A, PAT_B = 100.0, 123.6, 65.0, 275.0      # rueda Ø200, pe
 PASADOR_D, PASADOR_H = 34.6, 46.0                               # centradores Ø34,6 que sobresalen 46 de la tapa
 EJE_F = (-53.0, 35.0, 305.0)                                     # eje F de Demag: estriado de −53 a +35; sale hasta +305
 BARRA_H, ALA_HEB, ANCHO_HEB = 31.75, 11.0, 120.0                # barra 2¼″ × 1¼″; ala HEB 120
-CAJ, CAJ_T, X_RUEDA, X_COL, L_TEST = 160.0, 4.8, 1250.0, 612.5, 3200.0
+X_RUEDA, X_COL, L_TEST = 1250.0, 612.5, 3400.0
 Z_RIEL = 750.0
 LUZ_GARRA, G_LABIO_IN, G_PUNTA_ALA, T1 = 5.0, 785.0, 810.0, 25.4
 
@@ -104,70 +104,94 @@ H_RUEDA_TAPA = DRS_TOP + R_RUEDA                 # 238: tapa del bloque → cont
 Y_ALA_INF = -(H_RUEDA_TAPA + BARRA_H + ALA_HEB)  # cara inferior del ala del HEB, medida desde la tapa del bloque
 
 
+# Cajón armado que EMBUTE el bloque DRS (Fede, 18/12): ala superior PL ½″ donde abulona la unión «K»,
+# 2 almas PL 3/16″ a los costados del bloque y ala inferior PL 3/16″ solo donde no hay bloque.
+TF, TW, HW, BF = 12.7, 4.76, 220.0, 180.0       # ala sup., almas, alto de alma, ancho del ala sup.
+LUZ_B = 1.75                                    # luz bloque–alma por lado
+BI = (DRS_X1 - DRS_X0) + 2 * LUZ_B              # 162: separación interior de almas
+ZC = (DRS_X0 + DRS_X1) / 2                      # +14,25: eje del cajón respecto del plano de la rueda (bloque asimétrico)
+X_GARRA = (1440.0, 1700.0)                      # garra entre el bloque (termina en 1420) y la punta de la testera
+
+
+def seccion(cerrada=True):
+    p = [(BF, TF, HW + TF / 2), (TW, HW, HW / 2), (TW, HW, HW / 2)]
+    if cerrada: p.append((BI + 2 * TW, TW, -TW / 2))
+    A = sum(b * h for b, h, y in p); yc = sum(b * h * y for b, h, y in p) / A
+    I = sum(b * h ** 3 / 12 + b * h * (y - yc) ** 2 for b, h, y in p)
+    ym = max(max(y + h / 2 - yc, yc - (y - h / 2)) for b, h, y in p)
+    return A, I, I / ym
+
+
 def testera():
-    s = S(-1720, -440, 1720, 400, fs=58, label='Testera del carro: elevación y corte')
-    hb = DRS_TOP + R_RUEDA
-    # riel y barra
-    s.rect(-1700, -hb - BARRA_H - 120, 3400, 120, fill='#eef1f4', dash=True)
-    s.rect(-1700, -hb - BARRA_H, 3400, BARRA_H, fill='#eef1f4')
+    s = S(-1880, -470, 1880, 420, fs=60, label='Testera del carro: elevación')
+    yt = DRS_TOP                                   # cara inferior del ala superior = tapa del bloque
+    ya = yt - HW                                   # borde inferior de las almas
+    hb = R_RUEDA
+    s.rect(-1860, -hb - BARRA_H - 120, 3720, 120, fill='#eef1f4', dash=True)
+    s.rect(-1860, -hb - BARRA_H, 3720, BARRA_H, fill='#eef1f4')
+    s.rect(-L_TEST / 2, ya, L_TEST, HW, new=True)                                   # alma (vista)
+    s.rect(-L_TEST / 2, yt, L_TEST, TF, new=True, fill='rgba(29,158,117,.35)')      # ala superior
     for xr in (-X_RUEDA, X_RUEDA):
-        s.rect(xr - DRS_L / 2, 0 - (DRS_TOP + 93.2), DRS_L, DRS_TOP + 93.2)          # caja DRS (−93,2 a +138 respecto del eje)
-        s.circ(xr, -DRS_TOP, R_PEST, fill='none'); s.circ(xr, -DRS_TOP, R_RUEDA, fill='none')
-        s.line(xr, -DRS_TOP - 140, xr, 60)
+        s.rect(xr - DRS_L / 2, -93.2, DRS_L, DRS_TOP + 93.2, dash=True, fill='rgba(223,230,236,.6)')
+        s.circ(xr, 0, R_PEST, fill='none'); s.circ(xr, 0, R_RUEDA, fill='none')
+        s.line(xr, -170, xr, yt + TF + 80)
         for sx in (-PAT_B / 2, PAT_B / 2):
-            s.rect(xr + sx - PASADOR_D / 2, 0, PASADOR_D, 19.05, new=True)
-    # placa de asiento ¾″ y cajón
-    for xr in (-X_RUEDA, X_RUEDA):
-        s.rect(xr - 200, 0, 400, 19.05, new=True)
-    s.rect(-L_TEST / 2, 19.05, L_TEST, CAJ, new=True)
-    for xe in (-L_TEST / 2, L_TEST / 2 - 19.05):
-        s.rect(xe, 19.05, 19.05, CAJ, new=True, fill='rgba(29,158,117,.35)')
+            s.line(xr + sx, yt - 30, xr + sx, yt + TF + 40, DIM, 1.6, None)
+    # ala inferior solo fuera de los bloques
+    tramos = [(-L_TEST / 2, -X_RUEDA - DRS_L / 2 - 10), (-X_RUEDA + DRS_L / 2 + 10, X_RUEDA - DRS_L / 2 - 10), (X_RUEDA + DRS_L / 2 + 10, L_TEST / 2)]
+    for a, b in tramos:
+        s.rect(a, ya - TW, b - a, TW, new=True, fill='rgba(29,158,117,.5)')
+    for xe in (-L_TEST / 2, L_TEST / 2 - 12.7):
+        s.rect(xe, ya - TW, 12.7, HW + TW + TF, new=True, fill='rgba(29,158,117,.5)')
+    for xg in (X_GARRA, (-X_GARRA[1], -X_GARRA[0])):
+        s.rect(xg[0], -180, xg[1] - xg[0], yt + TF + 180, fill='rgba(29,158,117,.12)', dash=True)
     for xc in (-X_COL, X_COL):
-        s.line(xc, 19.05 + CAJ, xc, 19.05 + CAJ + 110, ST, 1.2, None)
-        s.text(xc, 19.05 + CAJ + 125, 'marco ±612,5', k=0.75)
-    for xr in (-X_RUEDA, X_RUEDA):
-        s.rect(xr - 160, 19.05 + CAJ - CAJ_T, 320, CAJ_T, fill='#fff', dash=True)
-    s.dim(-L_TEST / 2, 19.05 + CAJ, L_TEST / 2, 19.05 + CAJ, 150, f'{f(L_TEST, 0)}')
-    s.dim(-X_RUEDA, -DRS_TOP, X_RUEDA, -DRS_TOP, -330, '2500 (eje a eje de ruedas)')
-    s.dim(X_RUEDA - PAT_B / 2, 0, X_RUEDA + PAT_B / 2, 0, -60, '275')
-    s.dim(L_TEST / 2, 19.05, L_TEST / 2, 19.05 + CAJ, -40, '160')
-    s.dim(-L_TEST / 2, -hb, -L_TEST / 2, 0, 60, '238')
-    s.text(0, 19.05 + CAJ / 2 - 10, 'cajón 160×160×4,8 (V10)', k=0.9, c=NEW)
-    s.text(-X_RUEDA, -DRS_TOP - 50, 'DRS 200', k=0.8)
-    s.text(X_RUEDA, 19.05 + CAJ + 30, 'ventana 320×100', k=0.7, c=NEW)
-    s.text(0, -hb - BARRA_H - 70, 'barra □2¼″ sobre HEB 120', k=0.8)
+        s.line(xc, yt + TF, xc, yt + TF + 110, ST, 1.4, None)
+        s.text(xc, yt + TF + 125, 'marco ±612,5', k=0.7)
+    s.dim(-L_TEST / 2, yt + TF, L_TEST / 2, yt + TF, 210, f(L_TEST, 0))
+    s.dim(-X_RUEDA, -R_PEST, X_RUEDA, -R_PEST, -230, '2500 entre ejes de rueda')
+    s.dim(X_RUEDA - PAT_B / 2, yt + TF, X_RUEDA + PAT_B / 2, yt + TF, 60, '275')
+    s.dim(-L_TEST / 2, ya - TW, -L_TEST / 2, yt + TF, 70, f'{f(HW + TF + TW, 1)}')
+    s.dim(X_GARRA[0], -180, X_GARRA[1], -180, -60, f'garra {f(X_GARRA[1] - X_GARRA[0], 0)}')
+    s.dim(X_RUEDA + DRS_L / 2 + 10, ya - TW, L_TEST / 2, ya - TW, -50, f(L_TEST / 2 - X_RUEDA - DRS_L / 2 - 10, 0))
+    s.text(0, (ya + yt) / 2 - 15, 'cajón armado: alas ½″ y 3/16″, almas 3/16″ × 220', k=0.85, c=NEW)
+    s.text(-X_RUEDA, -160, 'DRS embutido', k=0.75)
+    s.text(0, -hb - BARRA_H - 75, 'barra □2¼″ sobre HEB 120', k=0.8)
     return s.svg()
 
 
 def testera_corte():
-    s = S(-250, -360, 300, 230, fs=16, label='Corte de la testera sobre el bloque DRS')
-    hb = DRS_TOP + R_RUEDA
-    s.rect(-ANCHO_HEB / 2, -hb - BARRA_H - ALA_HEB, ANCHO_HEB, ALA_HEB, fill='#eef1f4')
-    s.rect(-3.25, -hb - BARRA_H - 120, 6.5, 120 - ALA_HEB, fill='#eef1f4')
-    s.rect(-57.15 / 2, -hb - BARRA_H, 57.15, BARRA_H, fill='#eef1f4')
-    s.rect(DRS_X0, -(DRS_TOP + 93.2), DRS_X1 - DRS_X0, DRS_TOP + 93.2)
-    s.rect(-50.5, -hb, 101, 2 * R_RUEDA, fill='none')
-    s.rect(-PAT_A / 2 - PASADOR_D / 2, 0, PASADOR_D, 19.05, new=True); s.rect(PAT_A / 2 - PASADOR_D / 2, 0, PASADOR_D, 19.05, new=True)
-    s.rect(-80, 0, 160, 19.05, new=True)
-    s.rect(-80, 19.05, 160, CAJ, new=True, fill='#fff')
-    s.rect(-80 + CAJ_T, 19.05 + CAJ_T, 160 - 2 * CAJ_T, CAJ - 2 * CAJ_T, fill='#fff')
-    s.poly([(-80, 19.05), (80, 19.05), (80, 19.05 + CAJ), (-80, 19.05 + CAJ)], new=True, fill='none', sw=2)
+    s = S(-200, -330, 330, 300, fs=16, label='Corte de la testera por un bloque DRS')
+    yt = DRS_TOP; ya = yt - HW
+    zi0, zi1 = ZC - BI / 2, ZC + BI / 2
+    s.rect(-ANCHO_HEB / 2, -R_RUEDA - BARRA_H - ALA_HEB, ANCHO_HEB, ALA_HEB, fill='#eef1f4')
+    s.rect(-3.25, -R_RUEDA - BARRA_H - 120, 6.5, 120 - ALA_HEB, fill='#eef1f4')
+    s.rect(-57.15 / 2, -R_RUEDA - BARRA_H, 57.15, BARRA_H, fill='#eef1f4')
+    s.rect(DRS_X0, -93.2, DRS_X1 - DRS_X0, DRS_TOP + 93.2)
+    s.rect(-50.5, -R_PEST, 101, 2 * R_PEST, fill='none')
+    s.rect(-50.5, -R_RUEDA, 101, 2 * R_RUEDA, fill='none', dash=True)
+    s.rect(zi0 - TW, ya, TW, HW, new=True); s.rect(zi1, ya, TW, HW, new=True)
+    s.rect(ZC - BF / 2, yt, BF, TF, new=True)
     for xb in (-PAT_A / 2, PAT_A / 2):
-        s.line(xb, -40, xb, 19.05 + 40, DIM, 1.2, None)
-        s.rect(xb - 12, 19.05, 24, 10, fill='#c98a2b')
-    s.dim(-80, 19.05 + CAJ, 80, 19.05 + CAJ, 30, '160')
-    s.dim(-PAT_A / 2, 0, PAT_A / 2, 0, -45, '65')
-    s.dim(80, 0, 80, 19.05, -40, '19,05')
-    s.dim(-80, 19.05, -80, 19.05 + CAJ, 40, '160')
-    s.dim(DRS_X0, -hb, DRS_X0, 0, 40, '238')
-    s.text(150, 100, '4 × M16 10.9', a='start', k=0.8, c=DIM)
-    s.text(150, 70, 'cabeza adentro', a='start', k=0.8, c=DIM)
-    s.text(0, -hb - BARRA_H - 60, 'HEB 120 + barra □2¼″', k=0.8)
+        s.rect(xb - PASADOR_D / 2, yt - 29, PASADOR_D, 29 + TF, fill='rgba(201,138,43,.4)')
+        s.line(xb, yt - 60, xb, yt + TF + 30, DIM, 1.2, None)
+        s.rect(xb - 15, yt + TF, 30, 10, fill='#c98a2b')
+    s.circ(zi1 + TW / 2, 0, 40, new=True, fill='#fff')
+    s.dim(ZC - BF / 2, yt + TF, ZC + BF / 2, yt + TF, 45, f(BF, 0))
+    s.dim(zi0, ya, zi1, ya, -30, f'{f(BI, 0)} interior')
+    s.dim(-PAT_A / 2, yt + TF, PAT_A / 2, yt + TF, 18, '65')
+    s.dim(zi1 + TW, ya, zi1 + TW, yt, -35, f(HW, 0))
+    s.dim(zi1 + TW, yt, zi1 + TW, yt + TF, -75, '12,7')
+    s.text(ZC + BF / 2 + 10, yt + TF + 55, '4 × M16 10.9 desde arriba', a='start', k=0.8, c=DIM)
+    s.text(zi1 + 45, 0, 'Ø80 paso del eje', a='start', k=0.8, c=NEW)
+    s.text(0, -R_RUEDA - BARRA_H - 140, 'HEB 120 + barra □2¼″', k=0.8)
+    s.text(-140, 60, 'lado libre', k=0.7); s.text(250, 60, 'lado motor', k=0.7)
     return s.svg()
 
 
 def eje():
-    x0, x1, x2, x3 = EJE_F[0], EJE_F[1], DRS_X1 + 20, DRS_X1 + 20 + 225
+    x2 = ZC + BI / 2 + TW + 20                     # cara exterior del alma del lado motor + 20 de luz
+    x0, x1, x3 = EJE_F[0], EJE_F[1], x2 + 225
     s = S(-120, -130, x3 + 150, 120, fs=14, label='Eje estriado propio')
     s.rect(x0, -23.05, x1 - x0, 46.1, new=True)
     s.rect(x0, -25, x1 - x0, 50, new=True, fill='none')
@@ -178,6 +202,7 @@ def eje():
     s.rect(x2 + 12, 25 - 5.5, 200, 5.5, fill='#c98a2b')
     s.line(x0 - 30, 0, x3 + 30, 0)
     s.rect(DRS_X0, -60, DRS_X1 - DRS_X0, 120, fill='none', dash=True)
+    s.rect(ZC + BI / 2, -70, TW, 140, fill='rgba(29,158,117,.35)')
     s.rect(x2 + 5, -75, 225 - 10, 150, fill='none', dash=True)
     s.text((DRS_X0 + DRS_X1) / 2, -75, 'caja DRS', k=0.8)
     s.text(x2 + 112, 85, 'eje hueco Lentax Ø50 H7', k=0.8)
@@ -211,35 +236,37 @@ def mensula():
 
 
 def garra():
-    s = S(540, -470, 1000, 260, fs=19, label='Garra antivuelco: corte transversal')
-    yb = 0.0                                  # cara inferior del cajón = tapa del bloque + placa de asiento
-    y_ala = Y_ALA_INF - 19.05                  # cara inferior del ala, medida desde la cara inferior del cajón
-    s.rect(Z_RIEL - 80, 0, 160, CAJ, fill='#fff')
-    s.rect(Z_RIEL - 80, -19.05, 160, 19.05)
-    s.rect(Z_RIEL - 65, -19.05 - DRS_TOP - 93.2, 158.5, DRS_TOP + 93.2, fill='none', dash=True)
+    """Corte por la garra (testera z = +750, lado libre del bloque hacia afuera). z del modelo."""
+    s = S(430, -260, 1020, 230, fs=17, label='Garra antivuelco: corte transversal')
+    zc = Z_RIEL - ZC                               # eje del cajón (lado motor hacia el centro del carro)
+    ze = zc + BI / 2 + TW                          # cara exterior del alma exterior
+    yt, ya = DRS_TOP, DRS_TOP - HW
+    y_ala = -(R_RUEDA + BARRA_H + ALA_HEB)          # cara inferior del ala del HEB, desde el eje de la rueda
+    s.rect(zc - BI / 2 - TW, ya, TW, HW); s.rect(zc + BI / 2, ya, TW, HW)
+    s.rect(zc - BF / 2, yt, BF, TF)
+    s.rect(zc - BI / 2 - TW, ya - TW, BI + 2 * TW, TW)
+    for yy in (yt - 40, yt - 140):
+        s.rect(zc - BI / 2, yy - 16, BI, 32, fill='rgba(201,138,43,.25)', dash=True)
+        s.line(zc - BI / 2 - 30, yy, ze + T1 + 30, yy, DIM, 1.1, None)
     s.rect(Z_RIEL - ANCHO_HEB / 2, y_ala, ANCHO_HEB, ALA_HEB, fill='#eef1f4')
     s.rect(Z_RIEL - 57.15 / 2, y_ala + ALA_HEB, 57.15, BARRA_H, fill='#eef1f4')
-    s.rect(Z_RIEL - 3.25, y_ala - 109, 6.5, 109, fill='#eef1f4')
-    zp = Z_RIEL + 80                          # cara exterior del cajón: pierna apoyada ahí
-    y_lab = y_ala - LUZ_GARRA - 6 - T1        # labio debajo del ala, con patín de bronce de 6 y luz de 5
-    s.rect(zp, y_lab, T1, CAJ - y_lab, new=True)
-    s.rect(G_LABIO_IN, y_lab, zp - G_LABIO_IN, T1, new=True)
+    s.rect(Z_RIEL - 3.25, y_ala - 60, 6.5, 60, fill='#eef1f4')
+    y_lab = y_ala - LUZ_GARRA - 6 - T1
+    s.rect(ze, y_lab, T1, yt + TF - y_lab, new=True)
+    s.rect(G_LABIO_IN, y_lab, ze - G_LABIO_IN, T1, new=True)
     s.rect(G_LABIO_IN, y_lab + T1, G_PUNTA_ALA + 10 - G_LABIO_IN, 6, fill='#c98a2b')
-    for yy in (30.0, 130.0):
-        s.line(Z_RIEL - 100, yy, zp + T1 + 30, yy, DIM, 1.1, None)
-        s.rect(Z_RIEL - 80 + CAJ_T, yy - 16, 160 - 2 * CAJ_T, 32, fill='rgba(201,138,43,.25)', dash=True)
-    s.dim(zp + T1, y_lab, zp + T1, CAJ, -45, f'{f(CAJ - y_lab, 0)}')
-    s.dim(G_LABIO_IN, y_lab, zp, y_lab, -40, f'{f(zp - G_LABIO_IN, 0)}')
-    s.dim(zp + T1, 0, zp + T1, 30, -18, '30')
-    s.dim(zp + T1, 30, zp + T1, 130, -18, '100')
-    s.dim(G_PUNTA_ALA, y_ala, G_PUNTA_ALA, y_lab + T1 + 6, 30, '5')
-    s.text(zp + 40, CAJ + 15, 'pierna PL 1″', a='start', k=0.85, c=NEW)
-    s.text(G_LABIO_IN - 10, y_lab - 25, 'labio PL 1″ + patín bronce 6', a='start', k=0.85, c=NEW)
-    s.text(Z_RIEL - 110, 80, '2 filas M20 10.9', a='end', k=0.8, c=DIM)
-    s.text(Z_RIEL - 110, 60, 'con buje Ø32×4', a='end', k=0.8, c=DIM)
-    s.text(Z_RIEL, y_ala - 140, 'HEB 120', k=0.85)
-    s.text(Z_RIEL - 80, -110, 'DRS', a='end', k=0.8)
-    return s.svg(), CAJ - y_lab, zp - G_LABIO_IN
+    s.dim(ze + T1, y_lab, ze + T1, yt + TF, -40, f(yt + TF - y_lab, 0))
+    s.dim(G_LABIO_IN, y_lab, ze, y_lab, -35, f(ze - G_LABIO_IN, 1))
+    s.dim(ze + T1, yt - 40, ze + T1, yt + TF, -16, f(TF + 40, 1))
+    s.dim(ze + T1, yt - 140, ze + T1, yt - 40, -16, '100')
+    s.text(ze + 40, yt + TF + 18, 'pierna PL 1″', a='start', k=0.85, c=NEW)
+    s.text(G_LABIO_IN - 10, y_lab - 28, 'labio PL 1″ + patín bronce 6', a='start', k=0.85, c=NEW)
+    s.text(zc - BI / 2 - 40, yt - 90, '2 filas M20 pasantes', a='end', k=0.8, c=DIM)
+    s.text(zc - BI / 2 - 40, yt - 110, 'buje Ø32×4 (zona sin bloque)', a='end', k=0.8, c=DIM)
+    s.text(G_PUNTA_ALA + 25, y_ala + 2, '5 de luz', a='start', k=0.75, c=DIM)
+    s.text(Z_RIEL, y_ala - 85, 'HEB 120', k=0.85)
+    s.text(zc, ya + 40, 'testera', k=0.8)
+    return s.svg(), yt + TF - y_lab, ze - G_LABIO_IN, ze
 
 
 def enganche(var):
@@ -366,7 +393,7 @@ assert W_losas >= W_REQ and 700 + 40 + 6.35 + N_LOSAS * LH + 2 * 25.4 < 3000 - 2
 
 def html():
     e_svg, e_tot, e_lib = eje()
-    g_svg, g_h, g_lab = garra()
+    g_svg, g_h, g_lab, g_z = garra()
     o = []
     o.append('<h2 id="detalle">Detalle de componentes para el CAD (V10 final)</h2>')
     o.append('<div class="averif"><b>Geometría para modelar, sin calcular.</b> Medidas del CAD de los fabricantes (STEP Demag y Lentax), de RISA V10 '
@@ -374,22 +401,25 @@ def html():
              'cada unión con la ficha de uniones, la testera y el canasto en RISA. Cotas en mm, medidas desde caras de pieza.</div>')
     # 1 testera
     o.append('<h3 id="d-testera">1. Testera (2 por carro)</h3>')
-    o.append(fig(testera(), 'Elevación de una testera: cajón 160×160×4,8 de 3200, placas de extremo ¾″, placa de asiento ¾″ por bloque y ventana de acceso a los bulones en el ala superior.'))
-    o.append(fig(testera_corte(), 'Corte sobre un bloque DRS: el cajón apoya en la placa de asiento, que encastra en los 4 centradores Ø34,6 del bloque (sobresalen 46).'))
+    o.append(fig(testera(), f'Elevación de una testera: cajón armado de {f(L_TEST, 0)} que embute los dos bloques DRS; ala inferior solo fuera de los bloques; garras en las puntas (sombreado).'))
+    o.append(fig(testera_corte(), 'Corte por un bloque DRS: el bloque queda embutido entre las almas y abulona contra el ala superior con la unión «K» (4 M16 y 4 centradores Ø34,6).'))
+    Ac, Ic, Wc = seccion(True); Aa, Ia, Wa = seccion(False)
     o.append(tabla(['Pieza (por testera)', 'Medida', 'Cant.', 'Nota'], [
-        ['Cajón', '4 chapas 4,8 (ancho 160 × 160) × 3200', '1', 'Sección de RISA V10 final («Viga Ruedas Redler» 160X160X4.8). Filete continuo de 4 en las 4 esquinas.'],
-        ['Placa de asiento', 'PL ¾″ × 160 × 400', '2', 'Centrada en cada rueda (x = ±1250). 4 agujeros Ø35 H11 en 65 × 275 para los centradores; bulones M16 10.9 por adentro.'],
-        ['Ventana de acceso', '320 × 100 en el ala superior, R 30', '2', 'Sobre cada placa de asiento, para colocar los M16 desde arriba. Tapa de chapa 3 mm con 6 tornillos M8.'],
-        ['Placas de extremo', 'PL ¾″ × 160 × 160', '2', 'Cierran el cajón en x = ±1600; ahí apoyan los topes del carro.'],
-        ['Bloques DRS', 'DRS-M-200-A50-A-65-K-H-F (motriz) / sin A50 (libre)', '2', 'Testera z = +750: 2 motrices. Testera z = −750: 2 libres. Unión «K» con 4 M16.'],
-        ['Columnas del carro', 'Tubo 80×80 a x = ±612,5', '2', 'Soldadas sobre el ala superior, filete 6 todo alrededor (RISA V10).'],
+        ['Ala superior', f'PL ½″ × {f(BF, 0)} × {f(L_TEST, 0)}', '1', 'Los bloques DRS abulonan contra su cara inferior: 4 agujeros Ø36 en 65 × 275 para los centradores Ø34,6 y 4 M16 10.9 desde arriba (unión «K»). Las columnas del carro (x = ±612,5) se sueldan encima.'],
+        ['Almas', f'PL 3/16″ × {f(HW, 0)} × {f(L_TEST, 0)}', '2', f'Separación interior {f(BI, 0)} (bloque 158,5 + 1,75 por lado). El alma del lado motor lleva un agujero Ø80 en cada rueda motriz para el eje.'],
+        ['Ala inferior', f'PL 3/16″ × {f(BI + 2 * TW, 1)}', '3 tramos', f'Solo donde no hay bloque: entre ruedas (|x| ≤ {f(X_RUEDA - DRS_L / 2 - 10, 0)}) y en las puntas (|x| ≥ {f(X_RUEDA + DRS_L / 2 + 10, 0)}). Abierta sobre los bloques para embutirlos desde abajo.'],
+        ['Placas de extremo', f'PL ½″ × {f(BF, 0)} × {f(HW + TF + TW, 1)}', '2', f'Cierran en x = ±{f(L_TEST / 2, 0)}; ahí apoyan los topes del carro.'],
+        ['Diafragmas', f'PL 3/16″ × {f(BI, 0)} × {f(HW, 0)}', '4', f'A cada lado de cada bloque (x = ±{f(X_RUEDA - DRS_L / 2 - 10, 0)} y ±{f(X_RUEDA + DRS_L / 2 + 10, 0)}): cierran el alojamiento.'],
+        ['Bloques DRS', 'DRS-M-200-A50-A-65-K-H-F (motriz) / sin A50 (libre)', '2', 'Embutidos entre las almas, tapa contra el ala superior. Testera z = +750: 2 motrices, lado motor hacia el centro del carro.'],
     ]))
+    o.append(f'<p class="small"><b>Sección para RISA</b> (reemplaza al tubo 160×160×4,8): cerrada entre ruedas A = {f(Ac / 100, 1)} cm², I = {f(Ic / 1e4, 0)} cm⁴, W = {f(Wc / 1e3, 0)} cm³, {f(Ac * 7.85e-3, 1)} kg/m; '
+             f'abierta sobre el bloque I = {f(Ia / 1e4, 0)} cm⁴, W = {f(Wa / 1e3, 0)} cm³. El tubo 160×160×4,8 tiene I = 1197 cm⁴, W = 150 cm³ y 23,4 kg/m. Hay que cargarla en RISA para confirmar.</p>')
     # 2 eje
     o.append('<h3 id="d-eje">2. Eje estriado (2, fabricación propia)</h3>')
     o.append(fig(e_svg, 'Eje de la rueda motriz al reductor. El tramo estriado copia el eje F de Demag (STEP); el tramo Ø50 k6 entra en el eje hueco del Lentax.'))
     o.append(tabla(['Tramo', 'Medida', 'Nota'], [
         ['Estriado', 'Ø50 / Ø46,1 × 88, 24 dientes', 'Igual al eje F de Demag (de −53 a +35 desde el plano de la rueda). Probablemente DIN 5480 W 50×2×24: confirmar con Demag.'],
-        ['Cuello', f'Ø50 × {f(e_lib, 1)}', 'Cruza la tapa del bloque (+93,5) y deja 20 de luz al reductor.'],
+        ['Cuello', f'Ø50 × {f(e_lib, 1)}', 'Sale del bloque (+93,5), cruza el alma del cajón del lado motor por un agujero Ø80 y deja 20 de luz al reductor.'],
         ['Asiento del reductor', 'Ø50 k6 × 225, chaveta DIN 6885 A 14×9×200', 'Eje hueco Ø50 H7 del Lentax F2T3.'],
         ['Retención', 'Agujero roscado M16 × 32 en cada punta', 'Arandela de retención del lado del Lentax (kit del fabricante) y tope del lado Demag.'],
         ['Material', 'SAE 4140 bonificado, 28–32 HRC', 'Torneado y chavetero en taller externo (el taller propio no fresa).'],
@@ -405,12 +435,12 @@ def html():
     ]))
     # 4 garra
     o.append('<h3 id="d-garra">4. Garra antivuelco (4)</h3>')
-    o.append(fig(g_svg, 'Corte transversal por la garra: pierna abulonada al cajón, labio bajo el ala del HEB 120 con patín de bronce y 5 de luz.'))
+    o.append(fig(g_svg, 'Corte por la garra, en la punta de la testera: pierna abulonada al cajón cerrado, labio bajo el ala del HEB 120 con patín de bronce y 5 de luz.'))
     o.append(tabla(['Pieza (por garra)', 'Medida', 'Nota'], [
-        ['Pierna', f'PL 1″ × 500 × {f(g_h, 0)}', 'Contra la cara exterior del cajón (z = ±830). Ocupa x = ±1100 a ±1600, por fuera del bloque DRS.'],
-        ['Labio', f'PL 1″ × 500 × {f(g_lab, 0)}', 'Soldado a tope K3 al pie de la pierna; llega hasta z = 785 (25 de solape con el ala).'],
-        ['Patín', 'Bronce 6 × 500 × 35', 'Atornillado al labio con M8 avellanados; luz vertical 5 al ala, juego lateral ±3,9.'],
-        ['Bulones', '4 × M20 10.9 pretensados, pasantes', 'Filas a 30 y 130 sobre la cara inferior del cajón, columnas a 100 de cada punta de la pierna. Buje Ø32 × 4 soldado adentro del cajón en cada agujero.'],
+        ['Pierna', f'PL 1″ × {f(X_GARRA[1] - X_GARRA[0], 0)} × {f(g_h, 0)}', f'Contra la cara exterior del alma (z = ±{f(g_z, 1)}), entre x = ±{f(X_GARRA[0], 0)} y ±{f(X_GARRA[1], 0)}: fuera del bloque, donde el cajón está cerrado.'],
+        ['Labio', f'PL 1″ × {f(X_GARRA[1] - X_GARRA[0], 0)} × {f(g_lab, 1)}', 'Soldado a tope K3 al pie de la pierna; llega hasta z = 785 (25 de solape con el ala del HEB).'],
+        ['Patín', f'Bronce 6 × {f(X_GARRA[1] - X_GARRA[0], 0)} × 35', 'Atornillado al labio con M8 avellanados; luz vertical 5 al ala, juego lateral ±3,9.'],
+        ['Bulones', '4 × M20 10.9 pretensados, pasantes', f'2 filas (40 y 140 bajo la cara superior del ala) × 2 columnas (x = ±{f(X_GARRA[0] + 60, 0)} y ±{f(X_GARRA[1] - 60, 0)}). Buje Ø32 × 4 soldado entre almas en cada agujero.'],
     ]))
     # 5 unión regulable
     o.append('<h3 id="d-union">5. Unión regulable con el redler</h3>')
@@ -449,6 +479,6 @@ def html():
 
 if __name__ == '__main__':
     print('losa kg', round(m_losa, 1), 'W losas kN', round(W_losas, 2), 'chapa kg', round(m_chapa, 1), 'CG y', round(Y_CG, 1))
-    print('garra: pierna', round(garra()[1], 1), 'labio', round(garra()[2], 1), 'eje total', round(eje()[1], 1))
+    g = garra(); print('garra: pierna', round(g[1], 1), 'labio', round(g[2], 1), 'z alma', round(g[3], 1), 'eje total', round(eje()[1], 1)); print('seccion cerrada', [round(v) for v in seccion(True)], 'abierta', [round(v) for v in seccion(False)])
     open(os.path.join(H, 'detalle_componentes.html'), 'w', encoding='utf-8').write(html())
     print('ok')
