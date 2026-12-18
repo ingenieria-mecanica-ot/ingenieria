@@ -468,11 +468,14 @@ def html():
              'Pivota en el agarre inferior y se regula en el superior. Todas las orejas son PL 1″: entran en la horquilla del cilindro (28) y en la del tensor 1″ (31).</p>')
     o.append(img('enganche_piston', 'Agarre superior, variante Pistón: un ojo Ø26 para la horquilla del cilindro Moro 70008.'))
     o.append(img('enganche_tensores', 'Agarre superior, variante Tensores: dos ojos Ø23, uno por tensor.'))
+    o.append(img('enganche_inferior', 'Agarre inferior: placa de enganche con ojo Ø41 y corte C-C por los topes (igual en las placas superiores).'))
     o.append(img('pivote', 'Agarre inferior (pivote): placa de enganche con ojo Ø41 dentro de la horquilla soldada al carro, perno Ø40.'))
     o.append(img('oreja', 'Oreja de la torre, una por vínculo, en el eje del tensor o del cilindro.'))
     o.append(tabla(['Pieza', 'Medida', 'Cant. Tensores / Pistón', 'Nota'], [
         ['Placa de enganche superior', 'PL 1″ (ver planos)', '2 / 2', 'Recortada por plasma; agujeros Ø22 y ojos taladrados.'],
-        ['Placa de enganche inferior', 'PL 1″ 200 × 320, ojo Ø41 a 200 del centro del patrón', '2 / 2', 'Misma placa en las dos variantes.'],
+        ['Placa de enganche inferior', 'PL 1″ 260 × 360, ojo Ø41 a 200 del centro del patrón', '2 / 2', 'Misma placa en las dos variantes.'],
+        ['Topes de contacto', 'PL ¾″ × 25 × 150, filete z8 de los dos lados', '8 / 8', 'Dos por placa de enganche, contra dos cantos opuestos de la placa ⅝″ del fabricante.'],
+        ['Lainas', '10 × 25 × 150 con chaflán 9 × 45°, más suplementos de 0,5 y 1', '8 / 8', 'Entre el tope y el canto; el chaflán libra el filete interior. Se ajustan sin juego al montar.'],
         ['Horquilla del pivote', '2 × PL 1″ × 120, eje del perno a 150 de la base, R60, Ø41, separación 27', '2 / 2', 'Sobre base PL ⅝″ × 160 soldada z4 todo alrededor al tubo 80×80 (RISA y = 3000); orejas a la base con ½V de penetración completa desde afuera.'],
         ['Perno del pivote', 'Ø40 × 220, SAE 4140, cabeza Ø60 × 10 y placa de retención con 2 M10', '2 / 2', 'Engrasador en la cabeza.'],
         ['Tensor corto', 'Green Pin G-6313 1″ × 6″ (447–554, perno Ø22)', '2 / —', 'M104/M105, del nudo (±612,5; 4400; −350) al agarre superior.'],
@@ -481,6 +484,23 @@ def html():
         ['Traba del cilindro', '2 planchuelas 2½″ × ½″ con coliso 22 × 80, M20', '— / 2 juegos', 'Una a cada lado del cilindro, de la oreja de la torre a la placa de enganche; se aprietan después de regular (sin aceite en el camino de la carga, D-CR1).'],
         ['Orejas de la torre', 'PL 1″ 160 × 80, R40 (cilindro: 400 de largo)', '4 / 2', 'Filete z6 de los dos lados al nudo; agujero Ø23 (tensor) o Ø26 (cilindro).'],
     ]))
+    # 5b control de altura y opción mecánica A
+    import json
+    rg = json.load(open(os.path.join(H, 'regulacion_v10.json')))
+    cT, cP = rg['T']['cinematica'], rg['P']['cinematica']
+    o.append('<h4>Control de altura de la punta (geometría V10, cuerpo rígido)</h4>')
+    o.append(tabla(['Vínculo', 'Largo entre nudos', 'Punta por mm de vínculo', 'Carrera para ±65 en la punta'], [
+        ['Tensor corto M104/M105', f(cT['vinculos']['M104']['L_nudos'], 1), f(abs(cT['vinculos']['M104']['punta_por_mm']), 2) + ' mm/mm', '±' + f(cT['vinculos']['M104']['carrera_para_65'], 1)],
+        ['Tensor largo M131/M132', f(cT['vinculos']['M132']['L_nudos'], 1), f(abs(cT['vinculos']['M132']['punta_por_mm']), 2) + ' mm/mm', '±' + f(cT['vinculos']['M132']['carrera_para_65'], 1)],
+        ['Cilindro M131/M132 (Pistón)', f(cP['vinculos']['M132']['L_nudos'], 1), f(abs(cP['vinculos']['M132']['punta_por_mm']), 2) + ' mm/mm', '±' + f(cP['vinculos']['M132']['carrera_para_65'], 1) + ' (carrera del 70008: 203)'],
+    ]))
+    cd = lambda v, g: f(rg[v]['caida'][g]['min'], 1) + ' (' + rg[v]['caida'][g]['lc_min'] + ')'
+    o.append('<p class="small">Giro del redler para ±65 en la punta: ±' + f(cT['giro_para_65_grados'], 2) + '° alrededor del pivote inferior. '
+             'Acortar un vínculo sube la punta. Con tensores, los dos de cada lado se giran en la proporción de la tabla. '
+             'Caída en Y de la punta en las corridas V10 (RISA, ×ν), peor combinación: Tensores ' + cd('T', 'III') + ', Pistón ' + cd('P', 'III') +
+             '. La caída en servicio (sin ν) y la fuerza del cilindro al regular salen de la V12 (S1–S4 y MONT-1/2). '
+             'Cuentas en <code>carro/regulacion_v10.py</code>.</p>')
+    o.append(img('opcion_a', 'Opción mecánica A con el pivote abajo: cartela del carro con colisos en arco con centro en el pivote y 2 tornillos de empuje.'))
     # 6 canasto
     o.append('<h3 id="d-canasto">6. Canasto y contrapeso (35 kN)</h3>')
     o.append(img('canasto', 'Elevación del canasto de la V10 con 7 losas y 2 chapas de ajuste.'))

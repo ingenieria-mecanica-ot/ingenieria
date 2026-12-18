@@ -7,6 +7,7 @@ Uso: python3 planos_carro.py [salida]   (por defecto ../artefactos/carro-redler/
 import os, sys
 from tikz_plano import P
 import detalle_componentes as d
+import v10
 
 H = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '..', 'artefactos', 'carro-redler', 'planos')
@@ -345,20 +346,45 @@ def _agujeros_patron(p):
     for sx in (-50, 50):
         for sy in (-50, 50):
             p.circ((sx, sy), 11)
-    p.eje((-125, 0), (125, 0)); p.eje((0, 125), (0, -40))
+    p.eje((-150, 0), (150, 0)); p.eje((0, 125), (0, -40))
+
+
+# topes de contacto (dim_v10, 18/12): PL ¾″ × 25 × 150 a cada lado de la placa ⅝″ del fabricante,
+# con laina de 10 (chaflán 9 × 45° para librar el filete) entre el tope y el canto
+TOPE_T, TOPE_H, TOPE_L, LAINA = 19.05, 25.0, 150.0, 10.0
+XT0 = 100.0 + LAINA                       # cara interior del tope
+XT1 = XT0 + TOPE_T                        # cara exterior del tope
+W2 = 130.0                                # semiancho de la placa de enganche (260)
+
+
+def _topes(p):
+    """Topes y lainas en vista (del lado del fabricante: ocultos)."""
+    for sx in (-1, 1):
+        x0 = XT0 if sx > 0 else -XT1
+        p.rect(x0, -TOPE_L / 2, TOPE_T, TOPE_L, 'oculta')
+        xl = 100.0 if sx > 0 else -100.0 - LAINA
+        p.rect(xl, -TOPE_L / 2, LAINA, TOPE_L, 'oculta')
+
+
+def _cotas_topes(p, y_cota):
+    p.cotah((-W2, 100), (W2, 100), y_cota + 55, '260')
+    p.cotah((-W2, 100), (-100, 100), y_cota, '30', 'above')
+    p.cotav((W2, TOPE_L / 2), (W2, -TOPE_L / 2), W2 + 45, '150 (tope)', 'right')
 
 
 def enganche_piston():
     p = P('enganche_piston', 25)
-    pts = [(-100, 100), (100, 100), (100, -100), (55, -200)] + arco((0, -200), 55, 0, -180) + [(-55, -200), (-100, -100)]
+    pts = [(-W2, 100), (W2, 100), (W2, -100), (55, -200)] + arco((0, -200), 55, 0, -180) + [(-55, -200), (-W2, -100)]
     p.pieza(pts, 'nueva')
     p.rect(-100, -100, 200, 200, 'sg/oculta')
+    _topes(p)
     _agujeros_patron(p)
     p.circ((0, -200), 13); p.eje((0, -170), (0, -275)); p.eje((-75, -200), (75, -200))
-    p.cota((-100, 100), (100, 100), 0.6, '200')
-    p.cota((-100, 100), (-50, 100), 1.2, '50') ; p.cota((-50, 100), (50, 100), 1.2, '100')
-    p.cotav((100, 100), (0, -200), 160, '300')
-    p.cotav((100, 100), (100, 50), 125, '50', 'left'); p.cotav((100, 50), (100, -50), 125, '100', 'left')
+    _cotas_topes(p, 140)
+    p.cotah((-W2, 100), (-50, 100), 250, '80'); p.cotah((-50, 100), (50, 100), 250, '100')
+    p.cotav((W2, 100), (0, -200), W2 + 100, '300')
+    p.cotav((-W2, 100), (-W2, 50), -W2 - 35, '50', 'left'); p.cotav((-W2, 50), (-W2, -50), -W2 - 35, '100', 'left')
+    p.rotulo('2 topes PL ¾″ × 25 × 150 + laina 10\\\\(lado del fabricante; ver corte C-C\\\\de la placa inferior)', (XT1, -60), 1.6, -1.6)
     p.diam((0, -200), 13, -35, 'Ø26 (perno Ø25)', 1.4)
     p.diam((0, -200), 55, 215, 'R55', 0.8)
     p.rotulo('4 × Ø22 · M20 10.9 pretensados\\\\a la placa ⅝″ del fabricante (oculta)', (-50, -50), -1.6, -1.7)
@@ -369,15 +395,17 @@ def enganche_piston():
 def enganche_tensores():
     p = P('enganche_tensores', 25)
     e1, e2 = (-55, -190), (25, -300)
-    pts = [(-100, 100), (100, 100), (100, -100), (70, -300)] + arco(e2, 45, 0, -180) + arco(e1, 45, -60, -180) + [(-100, 100)]
+    pts = [(-W2, 100), (W2, 100), (W2, -100), (70, -300)] + arco(e2, 45, 0, -180) + arco(e1, 45, -60, -180) + [(-W2, -100), (-W2, 100)]
     p.pieza(pts, 'nueva')
     p.rect(-100, -100, 200, 200, 'sg/oculta')
+    _topes(p)
     _agujeros_patron(p)
     for e in (e1, e2):
         p.circ(e, 11.5); p.eje((e[0] - 55, e[1]), (e[0] + 55, e[1])); p.eje((e[0], e[1] + 30), (e[0], e[1] - 60))
-    p.cota((-100, 100), (100, 100), 0.6, '200')
-    p.cotav((100, 100), e1, 160, '290'); p.cotav((100, 100), e2, 230, '400')
-    p.cotah((-100, -100), e1, -380, '45', 'below'); p.cotah(e1, e2, -380, '80', 'below')
+    _cotas_topes(p, 140)
+    p.cotav((W2, 100), e1, W2 + 70, '290'); p.cotav((W2, 100), e2, W2 + 130, '400')
+    p.cotah((-W2, -100), e1, -380, '75', 'below'); p.cotah(e1, e2, -380, '80', 'below')
+    p.rotulo('2 topes PL ¾″ × 25 × 150 + laina 10\\\\(ver corte C-C de la placa inferior)', (-XT1, 60), -1.4, 1.7)
     p.diam(e1, 11.5, 150, 'Ø23 · tensor corto 1″ × 6″', 1.6)
     p.diam(e2, 11.5, -30, 'Ø23 · tensor largo 1″ × 18″', 1.4)
     p.diam(e2, 45, 230, 'R45', 0.7)
@@ -449,6 +477,109 @@ def oreja():
     return p
 
 
+def enganche_inferior():
+    """Placa de enganche inferior (pivote) en vista y corte C-C por los topes."""
+    p = P('enganche_inferior', 25)
+    pts = [(-W2, 100), (W2, 100), (W2, -100), (60, -200)] + arco((0, -200), 60, 0, -180) + [(-60, -200), (-W2, -100)]
+    p.pieza(pts, 'nueva')
+    p.rect(-100, -100, 200, 200, 'sg/oculta')
+    _topes(p)
+    _agujeros_patron(p)
+    p.circ((0, -200), 20.5); p.eje((0, -160), (0, -285)); p.eje((-80, -200), (80, -200))
+    _cotas_topes(p, 140)
+    p.cotav((W2, 100), (0, -200), W2 + 100, '300')
+    p.cotav((-W2, 100), (-W2, 50), -W2 - 35, '50', 'left'); p.cotav((-W2, 50), (-W2, -50), -W2 - 35, '100', 'left')
+    p.diam((0, -200), 20.5, -35, 'Ø41 (perno Ø40)', 1.3)
+    p.diam((0, -200), 60, 215, 'R60', 0.8)
+    p.linea((-W2 - 20, 0), (-W2 - 5, 0), 'sg/visible'); p.linea((W2 + 5, 0), (W2 + 20, 0), 'sg/visible')
+    p.texto((-W2 - 22, 8), 'C', 'south east'); p.texto((W2 + 22, 8), 'C', 'south west')
+    p.rotulo('4 × Ø22 · M20 10.9 pretensados\\\\a la placa ⅝″ del fabricante (oculta)', (-50, -50), -1.6, -1.9)
+    p.texto((0, -320), 'Vista desde el carro', 'north')
+    # --- corte C-C (plano horizontal por el centro del patrón), desplazado a la derecha
+    ox, t_e, t_f = 520.0, 25.4, 15.875
+    p.rect(ox - W2, 0, 2 * W2, t_e, 'corte')                                  # placa de enganche PL 1″
+    p.rect(ox - 100, t_e, 200, t_f, 'corte inv')                               # placa ⅝″ del fabricante
+    for sx in (-1, 1):
+        xt = ox + (XT0 if sx > 0 else -XT1)
+        p.rect(xt, t_e, TOPE_T, TOPE_H, 'corte')                               # tope
+        xi, xo = (ox + XT0, ox + XT1) if sx > 0 else (ox - XT0, ox - XT1)
+        p.filete((xo, t_e), (sx, 0), (0, 1), 8)                                 # filete exterior
+        p.filete((xi, t_e), (-sx, 0), (0, 1), 8)                                # filete interior (bajo el chaflán)
+        xl0 = ox + 100.0 * sx
+        lam = [(xl0, t_e), (xl0 + sx * 1.0, t_e), (xi, t_e + 9.0), (xi, t_e + TOPE_H), (xl0, t_e + TOPE_H)]
+        p.pieza(lam, 'nueva')                                                   # laina 10 con chaflán 9 × 45°
+        for xb in (ox + sx * 50,):
+            p.rect(xb - 10, -14, 20, t_e + t_f + 28, 'bulon')                   # M20 con cabeza y tuerca
+    p.eje((ox, -30), (ox, t_e + TOPE_H + 30))
+    p.sold((ox + XT1, t_e + 2), 1.3, 1.0, 'b', 'z8', cola='E70 · K3 · 150')
+    p.cotah((ox + XT0, t_e + TOPE_H), (ox + XT1, t_e + TOPE_H), t_e + TOPE_H + 22, '19,05')
+    p.cotah((ox - 100, t_e + t_f), (ox + 100, t_e + t_f), t_e + TOPE_H + 50, '200 (placa del fabricante)')
+    p.cotav((ox - XT1, t_e), (ox - XT1, t_e + TOPE_H), ox - XT1 - 25, '25', 'left')
+    p.cotav((ox - W2, 0), (ox - W2, t_e), ox - W2 - 25, '25,4', 'left')
+    p.rotulo('laina 10 con chaflán 9 × 45° (libra el filete)\\\\+ suplementos de 0,5 y 1 para ajustar sin juego', (ox - 105, t_e + 20), -0.9, 1.9)
+    p.rotulo('placa ⅝″ del fabricante', (ox - 40, t_e + t_f / 2), -0.4, -1.5)
+    p.texto((ox, -60), 'Corte C-C (igual en las placas superiores)', 'north')
+    p.texto((ox / 2, -360), '\\textbf{Placa de enganche inferior (pivote)} · PL 1″ F-24 · 2 · topes PL ¾″ · esc. 1:4', 'north')
+    return p
+
+
+def opcion_a():
+    """Opción mecánica A con el pivote abajo: la placa del fabricante del agarre superior se abulona a una
+    cartela fija del carro con 4 colisos en arco con centro en el pivote; 2 tornillos de empuje M30."""
+    import math, json
+    R = v10.leer('T')
+    nd = R['nodos']
+    piv, sup = nd['N14'], nd['N8']
+    a19, a20 = nd['N19'], nd['N20']
+    # marco de la placa (en el plano y–z): n = eje del redler hacia la punta, m = perpendicular hacia arriba
+    n = (a20[2] - a19[2], a20[1] - a19[1]); ln = math.hypot(*n); n = (n[0] / ln, n[1] / ln)   # (z, y)
+    m = (-n[1], n[0]) if n[0] * 0 - n[1] > 0 else (n[1], -n[0])
+    if m[1] < 0:
+        m = (-m[0], -m[1])
+    r = (piv[2] - sup[2], piv[1] - sup[1]); Rp = math.hypot(*r)
+    cx, cy = r[0] * n[0] + r[1] * n[1], r[0] * m[0] + r[1] * m[1]     # pivote en el marco de la placa
+    sub = json.load(open(os.path.join(H, 'regulacion_v10.json')))['T']['cinematica']
+    k_punta = abs(sub['dy_punta_por_rad']) / Rp                       # mm de punta por mm en el agarre
+    rec = 14.0                                                          # ± recorrido con coliso 22 × 50
+    p = P('opcion_a', 25)
+    Wc, Hc = 300.0, 380.0
+    p.rect(-Wc / 2, -Hc / 2, Wc, Hc, 'nueva')                          # cartela del carro PL 1¼″
+    p.rect(-100, -100, 200, 200, 'fantasma')                           # placa ⅝″ del fabricante (posición media), por delante
+    for sx in (-50, 50):
+        for sy in (-50, 50):
+            dxp, dyp = sx - cx, sy - cy
+            rb = math.hypot(dxp, dyp); a0 = math.atan2(dyp, dxp); da = rec / rb
+            arc = lambda rr, a1, a2: [(cx + rr * math.cos(a1 + (a2 - a1) * i / 12), cy + rr * math.sin(a1 + (a2 - a1) * i / 12)) for i in range(13)]
+            ext = arc(rb + 11, a0 - da, a0 + da)
+            e2 = [(cx + rb * math.cos(a0 + da) + 11 * math.cos(a0 + da + t * math.pi / 12), cy + rb * math.sin(a0 + da) + 11 * math.sin(a0 + da + t * math.pi / 12)) for t in range(13)]
+            inn = arc(rb - 11, a0 + da, a0 - da)
+            e1 = [(cx + rb * math.cos(a0 - da) + 11 * math.cos(a0 - da + math.pi + t * math.pi / 12), cy + rb * math.sin(a0 - da) + 11 * math.sin(a0 - da + math.pi + t * math.pi / 12)) for t in range(13)]
+            p.pieza(ext + e2 + inn + e1, 'sg/visible')
+            p.circ((sx, sy), 10, 'sg/fina')
+    # tacos y tornillos de empuje (arriba y abajo de la placa del fabricante, a lo largo de m)
+    for sy in (-1, 1):
+        yt = sy * (100 + 30)
+        p.rect(-35, yt if sy > 0 else yt - 40, 70, 40, 'nueva')         # taco PL 1½″ × 70 × 40 soldado
+        p.rect(-15, sy * 100, 30, sy * (30 + 40 + 35), 'bulon')         # M30 con contratuerca
+        p.filete((-35, yt), (-1, 0), (0, sy), 10); p.filete((35, yt), (1, 0), (0, sy), 10)
+    p.sold((35, 130), 1.5, 0.9, 'b', 'z10', cola='E70 · K3 · todo el taco')
+    p.eje((-Wc / 2 - 15, 0), (Wc / 2 + 15, 0)); p.eje((0, -Hc / 2 - 15), (0, Hc / 2 + 15))
+    p.cotah((-Wc / 2, Hc / 2), (Wc / 2, Hc / 2), Hc / 2 + 40, '300')
+    p.cotav((-Wc / 2, Hc / 2), (-Wc / 2, -Hc / 2), -Wc / 2 - 85, '380', 'left')
+    p.cotah((-Wc / 2, -Hc / 2), (-50, -Hc / 2), -Hc / 2 - 35, '100', 'below')
+    p.cotah((-50, -Hc / 2), (50, -Hc / 2), -Hc / 2 - 35, '100', 'below')
+    p.cotav((-Wc / 2, Hc / 2), (-Wc / 2, 50), -Wc / 2 - 35, '140', 'left')
+    p.cotav((-Wc / 2, 50), (-Wc / 2, -50), -Wc / 2 - 35, '100', 'left')
+    p.rotulo('4 colisos en arco 22 × 50\\\\centro: eje del pivote inferior\\\\(R = %s, a %s° del eje del redler)' % (f(Rp, 0), f(abs(math.degrees(math.atan2(cy, cx))), 0)), (61, 50), 3.0, 0.4)
+    p.rotulo('tornillo de empuje M30 + contratuerca\\\\en taco PL 1½″ × 70 × 40', (-15, -100 - 30 - 40 - 20), -2.9, -0.4)
+    p.rotulo('placa ⅝″ del fabricante (posición media,\\\\en fantasma) · 4 M20 10.9 pretensados', (100, -80), 3.0, -0.6)
+    p.texto((Wc / 2 + 20, 0), 'eje del redler, hacia la punta', 'west')
+    p.texto((0, -Hc / 2 - 80), '\\textbf{Opción mecánica A, agarre superior} · cartela PL 1¼″ F-24 fija al carro · esc. 1:4\\\\'
+            'Recorrido ±%s en el agarre → ±%s en la punta (×%s). Para ±65 en la punta haría falta un coliso de 22 × %s.' %
+            (f(rec, 0), f(rec * k_punta, 1), f(k_punta, 2), f(2 * 65 / k_punta + 22, 0)), 'north')
+    return p
+
+
 # ----------------------------------------------------------------------------- 6. canasto
 def canasto():
     p = P('canasto', 5)                          # 1:20
@@ -508,7 +639,7 @@ def canasto_planta():
     return p
 
 
-FIGS = [testera_elev, testera_corte, testera_corte_B, eje, motor_corte, motor_planta, garra, enganche_piston, enganche_tensores, pivote, oreja, canasto, canasto_planta]
+FIGS = [testera_elev, testera_corte, testera_corte_B, eje, motor_corte, motor_planta, garra, enganche_piston, enganche_tensores, enganche_inferior, opcion_a, pivote, oreja, canasto, canasto_planta]
 
 if __name__ == '__main__':
     for fn in FIGS:
