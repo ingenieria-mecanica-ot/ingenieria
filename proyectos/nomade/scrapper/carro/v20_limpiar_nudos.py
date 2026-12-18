@@ -20,7 +20,8 @@ def limpiar(t):
     BC = v.bloque(t, 'BOUNDARY_CONDITIONS')[3]
     NL = v.bloque(t, 'NODE_LOADS')[3]
     ML = v.bloque(t, 'MOVING_LOADS')[3]
-    PL = [l for l in v.bloque(t, 'PLATES')[3] if l.strip()]
+    # RISA omite el bloque PLATES al guardar un modelo sin placas
+    PL = [l for l in v.bloque(t, 'PLATES')[3] if l.strip()] if '\n[PLATES] <' in t else []
     assert not PL, 'el modelo tiene placas: este script no las remapea'
     assert all(b['v'][2] == '0' for b in B), 'hay barras con nudo K'
 
