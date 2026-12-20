@@ -1,22 +1,26 @@
-# Control de CAMBIOS-CAD.md (commit 3cc8c21) contra el STEP de la V3 — 20 dic 2026
+# Control de CAMBIOS-CAD.md contra el STEP de la V3 — 20 dic 2026
 
-Estado: **con observaciones**. No pasarlo a SolidWorks hasta resolver 1 a 3. Marco: x a lo largo del riel, y vertical, z transversal (mm).
+Marco: x a lo largo del riel, y vertical, z transversal (mm). Cotas en el marco del CAD.
 
-## Cierra
-- Tabla igual al JSON en las 18 piezas; pesos = t·ancho·largo·7,85; chapas 214,2 kg.
-- Largo entre extremos 2856,0; chapa de extremo a 0,4 mm del lateral del bloque.
-- Garra completa (TT-11, TT-12, TT-13 y TE-01) en x = 780 a 1040: sin choque con los sólidos de la V3 (cajas). El motor es superficie: sin controlar.
-- El bloque DRS variante B del CAD trae los 4 agujeros de arriba, Ø14 (taladro de M16), en x = 1112,5 y 1387,5; z = 717,5 y 782,5.
+## Versión 9846133 (vigente)
 
-## No cierra
-1. **M16 interiores tapados.** Los dos de x = 1112,6 caen debajo del taco de diagonal TT-27 (x 958 a 1198) y de su brida BD-02.
-2. **Escalón bajo el taco TT-27.** El inserto empieza en x = 1070, debajo del taco. Arriba hay 6,35 mm de diferencia (y = 144,35 con 1/4" y 150,7 con 1/2").
-3. **Taco de columna TT-26 en el aire.** Apoya en y = 150,7 y la chapa de 1/4" queda en 144,35.
-4. **Punta sin lugar.** El inserto de 360 centrado en 1250 llega a 1430 y el extremo está en 1428. No hay tramos de punta de TT-18: el central mide 2140 y la tabla dice 2136 en 3 tramos.
+**Geometría: cierra.** Quedaron resueltas las 4 observaciones de la versión 3cc8c21 (M16 interiores tapados, escalón de
+6,35 bajo los tacos, taco de columna en el aire y tramos de punta sin lugar).
 
-## Propuesta (a verificar)
-- Inserto TT-18I de x = 950 a 1428 (478 mm): el taco apoya entero sobre 1/2". Lleva los Ø20 de x = 983,1 y 1173,1.
-- TT-18 en un solo tramo de 1900 mm, de 1/4".
-- TT-26 de 28,6 mm (1 1/8") en lugar de 22,2: compensa los 6,35 mm y la columna no baja.
-- TT-27 con 2 agujeros pasantes Ø28 en x = 1112,6; z = 717,5 y 782,5, para llegar con la llave a los M16 sacando la brida BD-02.
-- Peso: unos 5 kg más por testera.
+- Tabla igual al JSON en las 18 piezas; chapas 219,3 kg; testera z = +750, 458 kg.
+- Tramo central de 1900 + 2 insertos de 478 = 2856, el largo entre chapas de extremo.
+- Garra completa en x = 780 a 1040 sin choque con los sólidos de la V3 (cajas). El motor es superficie: sin controlar.
+
+**Falta agregar al archivo:**
+
+1. Agujeros de las chapas nuevas, por testera y simétricos en ±x; z respecto del eje de la testera (750):
+   - TT-18: 4 Ø20 en x = 537,5 y 687,5; z = ±45 (paso de los M16 del taco de columna).
+   - TT-18I: 4 Ø20 en x = 983,1 y 1173,1; z = ±45 (M16 del taco de diagonal) y 4 pasantes para los M16 del
+     bloque en x = 1112,5 y 1387,5; z = ±32,5.
+   - TT-27: 2 Ø28 en x = 1112,5; z = ±32,5.
+2. Largo máximo del M16 de la brida de diagonal: el perno de la garra TE-01 (Ø33,7) queda en x = 980, y = 110,7, y llega
+   a y = 127,6, debajo del bulón de x = 983,1. Desde la cara de arriba de la brida (y = 188,8) hay 61 mm. Con M16 x 45 la
+   punta queda en y = 144. No pasar de 55 mm. Los bulones no están modelados en la V3.
+
+**Sigue abierto:** 9 piezas con espesor «a verificar», y la sección 3 (eje estriado, contrapeso, enganches, cartelas de
+esquina y nudo del pivote).
