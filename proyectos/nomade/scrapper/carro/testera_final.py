@@ -42,7 +42,7 @@ PIEZAS = [
     ('TT-13', 'Garra, suplemento', 2, 6.0, 35, 260, 'HOY'),
     ('TT-23', 'Soporte motor, base', 2, IN/2, 216.8, 240, 'a verificar'),
     ('TT-15', 'Soporte motor, placa', 2, 3 * IN/8, 240, 320, 'a verificar'),
-    ('TT-30', 'Soporte motor, nervio', 2, IN/4, 100, 240, 'nuevo'),
+    ('TT-30', 'Soporte motor, nervios en los bordes del asiento (triangulares 100 × 240, peso como rectángulo)', 4, IN/4, 100, 240, 'nuevo'),
 ]
 OTROS = [  # kg cada uno, cantidad
     ('TE-01', 'Separador Ø33,8 × 162 (garra)', 8, 9.1 / 8),

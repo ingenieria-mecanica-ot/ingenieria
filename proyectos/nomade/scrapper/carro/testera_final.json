@@ -183,15 +183,15 @@
   },
   {
    "codigo": "TT-30",
-   "pieza": "Soporte motor, nervio",
-   "cant": 2,
+   "pieza": "Soporte motor, nervios en los bordes del asiento (triangulares 100 × 240, peso como rectángulo)",
+   "cant": 4,
    "t": 6.35,
    "ancho": 100,
    "largo": 240,
-   "kg": 2.4,
+   "kg": 4.8,
    "estado": "nuevo"
   }
  ],
- "chapas_kg": 219.3,
- "total_kg": 458.1
+ "chapas_kg": 221.7,
+ "total_kg": 460.5
 }

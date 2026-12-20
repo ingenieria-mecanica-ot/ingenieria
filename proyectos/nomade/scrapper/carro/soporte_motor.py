@@ -5,6 +5,8 @@ renglón «32,0 44,23 F2T3 2,00 3,80 432 … 72», leído 20/12). Patas: 4 × M1
 SUPUESTO S-CR11: par máximo con variador = 2 × M2 nominal; brazo de la carga a la raíz de la ménsula 250 mm;
 la cupla del par se toma como fuerza vertical en un par de patas separado 155 mm.
 Estimación de dimensionamiento, no verificación por norma (la memoria la cierra).
+Los nervios van 2 en los bordes del asiento (el centro lo ocupa la caja del Lentax); se calcula con uno solo
+y ancho 240 en vez de 320: queda del lado seguro.
 """
 M2, K_ARR, SEP, PESO, BRAZO = 432.0, 2.0, 0.155, 72 * 9.81 / 1000, 250.0
 F = K_ARR * M2 / SEP / 1000 + PESO / 2           # kN en el par de patas más cargado
