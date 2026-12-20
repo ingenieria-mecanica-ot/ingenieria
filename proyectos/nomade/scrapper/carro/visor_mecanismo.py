@@ -11,9 +11,11 @@ Cinemática medida en el STEP (plano y-z del carro, mm):
   tensor horizontal (solo Tensores): anclaje fijo (2140,2; -255,0), perno móvil (2113,2; 433,0)
 Uso: python visor_mecanismo.py <index.html>
 """
-import sys, json, re
+import sys, json, re, os
 K = dict(PIV=[800, 750], TIP=[-2608, 3375], DF=[1439.8, -254.8], DM=[1870.2, 269.0], HF=[2140.2, -255.0], HM=[2113.2, 433.0],
          CYL=[520, 723], TEN=[641, 914])
+_C = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos-cad19', 'contornos_nudo.json')))
+K.update(NUEVA=_C['en30_nueva'], AGUJ=_C['en30'][1], G5E=_C['g5_espejo'])   # PROPUESTA de los nudos (planos_nudos.py)
 FRAG = r'''<!--MEC:INI-->
 <h3 id="mec3d">Mecanismo completo con los STEP del 19/12: simulación de la regulación</h3>
 <p class="small">Geometría tal cual los STEP <code>10.04 - Carro Redler - Tensores</code>, <code>10.04 - Carro Redler - Pistones</code> y el puente <code>10.03 - Scrapper 3</code> (riel y cinta, para ver los huelgos). El redler gira alrededor del perno del agarre inferior (EN-P3); la barra que regula (cilindro o tensores) cambia de largo. Las longitudes son entre centros de perno, medidas en el STEP. Límites: cilindro Moro 70008 520–723 mm (Fabricante); tensor Green Pin G-6313 1¼″×12″ 641–914 mm (catálogo, cotas b y c).</p>
@@ -21,9 +23,10 @@ FRAG = r'''<!--MEC:INI-->
 <div class="row"><span class="lbl">Opción</span><button data-mo="T" class="on">Tensores</button><button data-mo="P">Pistones</button></div>
 <div class="row"><span class="lbl">Vista</span><button data-mv="gen" class="on">General</button><button data-mv="lat">De costado</button><button data-mv="reg">Regulación de cerca</button><button data-mv="pie">Agarre inferior</button></div>
 <div class="row"><span class="lbl">Mostrar</span><button id="mePte" class="on">Puente y cinta</button><button id="meRed" class="on">Redler</button><button id="mePlay">▶ Animar</button></div>
+<div class="row"><span class="lbl">Nudos del pórtico</span><button data-mn="hoy" class="on">HOY</button><button data-mn="prop">PROPUESTA (EN-30 agrandada + G5 espejada)</button></div>
 <div class="row"><span class="lbl">Punta</span><input type="range" id="meS" min="-120" max="120" step="1" value="0" style="flex:1"><span id="meSv" style="min-width:9em;text-align:right">0 mm</span></div>
 <div id="vme" style="position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none"><div class="msg" id="vmemsg">Cargando los STEP…</div></div>
-<div class="legend"><span><i class="sw" style="background:#7d8792"></i>estructura del carro</span><span><i class="sw" style="background:#2e7d32"></i>testera</span><span><i class="sw" style="background:#c000c0"></i>placas de enganche</span><span><i class="sw" style="background:#ff8800"></i>tensores</span><span><i class="sw" style="background:#cc0000"></i>cilindro</span><span><i class="sw" style="background:#d6d6d6"></i>redler (gira)</span><span><i class="sw" style="background:#9fb3c8"></i>puente y cinta</span></div>
+<div class="legend"><span><i class="sw" style="background:#7d8792"></i>estructura del carro</span><span><i class="sw" style="background:#2e7d32"></i>testera</span><span><i class="sw" style="background:#c000c0"></i>placas de enganche</span><span><i class="sw" style="background:#ff8800"></i>tensores</span><span><i class="sw" style="background:#cc0000"></i>cilindro</span><span><i class="sw" style="background:#d6d6d6"></i>redler (gira)</span><span><i class="sw" style="background:#9fb3c8"></i>puente y cinta</span><span><i class="sw" style="background:#00b050"></i>propuesta</span></div>
 <table class="tbl small" style="margin-top:8px"><thead><tr><th>Barra (por lado)</th><th>Largo entre pernos (mm)</th><th>Cambio (mm)</th><th>Margen para acortar / alargar (mm)</th></tr></thead><tbody id="meTab"></tbody></table>
 </section>
 <script>
@@ -38,10 +41,10 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const S=new T.Group();S.scale.setScalar(0.001);sc.add(S);
 const piv=new T.Vector3(0,K.PIV[0],K.PIV[1]);
 const G={T:new T.Group(),P:new T.Group(),S:new T.Group()};for(const k in G)S.add(G[k]);G.P.visible=false;
-const rot={T:new T.Group(),P:new T.Group()};const reds=[];const links={T:[],P:[]};
+const rot={T:new T.Group(),P:new T.Group()};const reds=[];const hoyN=[],propN=[];const links={T:[],P:[]};
 fetch('mec_mesh.json').then(r=>r.json()).then(M=>{
  const geo={};const gget=n=>{if(geo[n])return geo[n];const p=M.protos[n];const vi=new Int16Array(b64(p.v)),f=p.w==2?new Uint16Array(b64(p.f)):new Uint32Array(b64(p.f));const a=new Float32Array(vi.length);for(let i=0;i<vi.length;i++)a[i]=vi[i]/2;const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a,3));g.setIndex(new T.BufferAttribute(f,1));g.computeVertexNormals();return geo[n]=g};
- const mk=it=>{const [n,g,m]=it;const e=new T.Mesh(gget(n),mat(C(n,g)));e.matrixAutoUpdate=false;e.matrix.set(m[0],m[1],m[2],m[3],m[4],m[5],m[6],m[7],m[8],m[9],m[10],m[11],0,0,0,1);return e};
+ const mk=it=>{const [n,g,m]=it;const e=new T.Mesh(gget(n),mat(C(n,g)));e.userData.n=n;e.matrixAutoUpdate=false;e.matrix.set(m[0],m[1],m[2],m[3],m[4],m[5],m[6],m[7],m[8],m[9],m[10],m[11],0,0,0,1);return e};
  for(const o of ['T','P']){const rg=rot[o];G[o].add(rg);
   for(const it of M[o]){const e=mk(it);const g=it[1];
    if(g=='red'){rg.add(e);if(!/EN-/.test(it[0]))reds.push(e)}
@@ -50,6 +53,12 @@ fetch('mec_mesh.json').then(r=>r.json()).then(M=>{
  for(const it of M.S)G.S.add(mk(it));
  // clasifica cada barra por su eje (horizontal o diagonal) según el largo en y
  S.updateMatrixWorld(true);for(const o of ['T','P'])for(const L of links[o]){const b=new T.Box3().setFromObject(L.e);L.hor=(b.max.y-b.min.y)<150}
+ // nudos: HOY (EN-30 y G1 de abajo del STEP) / PROPUESTA (chapas extruidas de los contornos de planos_nudos.py)
+ for(const o of ['T','P'])G[o].traverse(e=>{if(e.isMesh&&/EN-30|Cartelas_G1/.test(e.userData.n||'')){const b=new T.Box3().setFromObject(e);if(b.max.y<0.9)hoyN.push(e)}});
+ const ext=(pts,t,x0,hole)=>{const sh=new T.Shape(pts.map(p=>new T.Vector2(p[1],p[0])));if(hole){const h=new T.Path(hole.map(p=>new T.Vector2(p[1],p[0])));sh.holes.push(h)}
+  const g=new T.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false,curveSegments:24});const e=new T.Mesh(g,mat(0x00b050));e.matrixAutoUpdate=false;e.matrix.set(0,0,1,x0,0,1,0,0,1,0,0,0,0,0,0,1);return e};
+ for(const sx of [1,-1]){propN.push(ext(K.NUEVA,22.2,sx>0?600.9:-623.1,K.AGUJ),ext(K.G5E,6.35,sx>0?609.3:-615.7))}
+ for(const e of propN){e.visible=false;S.add(e)}
  msg.style.display='none';set(0);go('gen');
 }).catch(e=>{msg.textContent='No se pudo cargar la geometría: '+e.message});
 const Q=(p,a)=>{const dy=p[0]-K.PIV[0],dz=p[1]-K.PIV[1];return [K.PIV[0]+dy*Math.cos(a)-dz*Math.sin(a),K.PIV[1]+dy*Math.sin(a)+dz*Math.cos(a)]};
@@ -71,6 +80,7 @@ const go=v=>{const [p,t]=VW[v];cam.position.set(...p);ctl.target.set(...t);ctl.u
 document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>go(b.dataset.mv));
 document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{op=b.dataset.mo;G.T.visible=op=='T';G.P.visible=op=='P';document.querySelectorAll('[data-mo]').forEach(x=>x.classList.toggle('on',x==b));set(+$('meS').value)});
 $('mePte').onclick=()=>{const on=!$('mePte').classList.contains('on');$('mePte').classList.toggle('on',on);G.S.visible=on};
+document.querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{const p=b.dataset.mn=='prop';for(const e of hoyN)e.visible=!p;for(const e of propN)e.visible=p;document.querySelectorAll('[data-mn]').forEach(x=>x.classList.toggle('on',x==b));if(p)go('pie')});
 $('meRed').onclick=()=>{const on=!$('meRed').classList.contains('on');$('meRed').classList.toggle('on',on);for(const c of reds)c.visible=on};
 let play=false,t0=0;$('mePlay').onclick=()=>{play=!play;$('mePlay').classList.toggle('on',play);t0=performance.now()};
 const rs=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
