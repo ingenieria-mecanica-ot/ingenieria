@@ -27,7 +27,19 @@ falta ver cómo se exporta el .txt. Si no, los modelos se corren a mano.
 **Al abrir RISA:** puede preguntar si recupera un respaldo («A RISA program appears to have closed unexpectedly»).
 Es de la copia de prueba `prueba.r3d`: contestar **No**.
 
+## Controles geométricos del 20 dic (solo lectura de STEP, sin abrir SolidWorks ni RISA)
+
+Detalle y límites de cada uno en `control_cambios_cad/CONTROL.md`.
+
+- CAMBIOS-CAD.md, versión efabfde: 17 de 17 piezas cierran contra el JSON. Quedan 8 espesores a verificar.
+- Soporte del motor y garra nueva contra el motor: libre; el asiento baja 5,6 mm.
+- Carro V3 con el redler contra el puente, en el recorrido de las 7 posiciones: libre.
+- Contrapeso 200 mm más afuera: entra. Falta RISA.
+- Giro del redler: libre ±20° contra el puente y ±15° contra el carro. Falta la carrera de cilindros y tensores.
+
+No se modificó ningún archivo de Drive en esta tanda.
+
 ## A verificar
 
-- D-119 (tubos U 500-2592, Fy 220 / Fu 310), citada por el hilo, no está en el DECISIONES.md de las ramas bajadas.
-- HEB120 con Fy 235: tomado de D-26 y D-94. Falta la confirmación de Fede o el certificado.
+- V22 y V14 no se abrieron ni se corrieron en RISA.
+- Materiales de V22 y V14: tubos Fy 220 / Fu 310 y HEB120 F-24, por D-119 (leída en la rama n8l97w, todavía fuera de main).
