@@ -17,20 +17,21 @@ IN = 25.4
 
 # x de referencia (mm, desde el centro del carro)
 X_BLOQUE = (1080.0, 1420.0)     # bloque DRS (CAD)
-X_FIN = 1440.0                  # cara exterior de la chapa de extremo (HOY 1700)
+X_INT = 1428.0                  # cara interior de la chapa de extremo = cara exterior del lateral del bloque TT-16/17
+X_FIN = X_INT + 3 * 25.4 / 8    # cara exterior de la chapa de extremo ⅜″ (HOY 1700)
 X_GARRA = (780.0, 1040.0)       # garra entre columna y rueda (HOY 1440–1700)
-X_NERVIOS = (0.0, 612.5, 1070.0, 1428.0)  # 0 y columnas nuevos; 1070/1428 = TT-05 de hoy
+X_NERVIOS = (0.0, 612.5, 1070.0)  # 0 y columnas nuevos; 1070 = TT-05 de hoy; en 1428 hace de diafragma la chapa de extremo
 
 # (código, descripción, cantidad, espesor, ancho, largo, estado)
 PIEZAS = [
-    ('TT-18', 'Ala superior', 1, IN/4, 180, 2 * X_FIN, 'a verificar'),
-    ('TT-18S', 'Suplemento sobre bloque (M16 pasan por las dos)', 2, IN/4, 180, 360, 'a verificar'),
-    ('TT-24', 'Alma interior', 1, 4.8, 220, 2 * X_FIN, 'HOY'),
-    ('TT-25', 'Alma exterior', 1, 4.8, 220, 2 * X_FIN, 'HOY'),
+    ('TT-18', 'Ala superior ¼″ (2 tramos de punta + 1 central)', 1, IN/4, 180, 2 * X_INT - 2 * 360, 'a verificar'),
+    ('TT-18I', 'Inserto ½″ sobre bloque, soldado a tope con TT-18', 2, IN/2, 180, 360, 'a verificar'),
+    ('TT-24', 'Alma interior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
+    ('TT-25', 'Alma exterior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
     ('TT-03', 'Ala inferior entre bloques', 1, 4.8, 180, 2 * 1070, 'HOY'),
-    ('TT-05', 'Diafragma a los lados del bloque', 4, 4.8, 162, 220, 'HOY'),
+    ('TT-05', 'Diafragma, lado interior del bloque', 2, 4.8, 162, 220, 'HOY'),
     ('TT-29', 'Nervio interno (x = 0 y ±612,5)', 3, 4.8, 162, 220, 'nuevo'),
-    ('TT-10', 'Chapa de extremo', 2, 3 * IN/8, 180, 237.5, 'a verificar'),
+    ('TT-10', 'Chapa de extremo (hace de diafragma)', 2, 3 * IN/8, 180, 237.5, 'a verificar'),
     ('TT-16', 'Lateral del bloque, lado exterior', 2, 5 * IN/8, 208, 355.2, 'HOY'),
     ('TT-17', 'Lateral del bloque, lado interior', 2, IN/2, 208, 355.2, 'HOY'),
     ('TT-26', 'Taco de columna (M16 roscado)', 2, 22.2, 150, 200, 'a verificar'),
@@ -75,4 +76,4 @@ def main():
 if __name__ == '__main__':
     ch, tot = main()
     assert abs(kg(10, 100, 1000, 1) - 7.85) < 1e-9   # 10×100×1000 mm de acero = 7,85 kg
-    assert X_GARRA[1] < X_BLOQUE[0] and X_BLOQUE[1] < X_FIN
+    assert X_GARRA[1] < X_BLOQUE[0] and X_BLOQUE[1] < X_INT < X_FIN

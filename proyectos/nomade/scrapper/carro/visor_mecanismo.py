@@ -52,7 +52,7 @@ fetch('mec_mesh.json').then(r=>r.json()).then(M=>{
    else{const cy=new T.Vector3().setFromMatrixPosition(e.matrix).y;const w=new T.Group();w.add(e);G[o].add(w);links[o].push({w,g,e})}}}
  for(const it of M.S)G.S.add(mk(it));
  // clasifica cada barra por su eje (horizontal o diagonal) según el largo en y
- S.updateMatrixWorld(true);for(const o of ['T','P'])for(const L of links[o]){const b=new T.Box3().setFromObject(L.e);L.hor=(b.max.y-b.min.y)<150}
+ S.updateMatrixWorld(true);for(const o of ['T','P'])for(const L of links[o]){const b=new T.Box3().setFromObject(L.e);L.hor=(b.max.y-b.min.y)<0.15}
  // nudos: HOY (EN-30 y G1 de abajo del STEP) / PROPUESTA (chapas extruidas de los contornos de planos_nudos.py)
  for(const o of ['T','P'])G[o].traverse(e=>{if(e.isMesh&&/EN-30|Cartelas_G1/.test(e.userData.n||'')){const b=new T.Box3().setFromObject(e);if(b.max.y<0.9)hoyN.push(e)}});
  const ext=(pts,t,x0,hole)=>{const sh=new T.Shape(pts.map(p=>new T.Vector2(p[1],p[0])));if(hole){const h=new T.Path(hole.map(p=>new T.Vector2(p[1],p[0])));sh.holes.push(h)}

@@ -1,5 +1,5 @@
 {
- "x_fin": 1440.0,
+ "x_fin": 1437.525,
  "x_garra": [
   780.0,
   1040.0
@@ -7,28 +7,27 @@
  "x_nervios": [
   0.0,
   612.5,
-  1070.0,
-  1428.0
+  1070.0
  ],
  "piezas": [
   {
    "codigo": "TT-18",
-   "pieza": "Ala superior",
+   "pieza": "Ala superior ¼″ (2 tramos de punta + 1 central)",
    "cant": 1,
    "t": 6.35,
    "ancho": 180,
-   "largo": 2880.0,
-   "kg": 25.8,
+   "largo": 2136.0,
+   "kg": 19.2,
    "estado": "a verificar"
   },
   {
-   "codigo": "TT-18S",
-   "pieza": "Suplemento sobre bloque (M16 pasan por las dos)",
+   "codigo": "TT-18I",
+   "pieza": "Inserto ½″ sobre bloque, soldado a tope con TT-18",
    "cant": 2,
-   "t": 6.35,
+   "t": 12.7,
    "ancho": 180,
    "largo": 360,
-   "kg": 6.5,
+   "kg": 12.9,
    "estado": "a verificar"
   },
   {
@@ -37,8 +36,8 @@
    "cant": 1,
    "t": 4.8,
    "ancho": 220,
-   "largo": 2880.0,
-   "kg": 23.9,
+   "largo": 2856.0,
+   "kg": 23.7,
    "estado": "HOY"
   },
   {
@@ -47,8 +46,8 @@
    "cant": 1,
    "t": 4.8,
    "ancho": 220,
-   "largo": 2880.0,
-   "kg": 23.9,
+   "largo": 2856.0,
+   "kg": 23.7,
    "estado": "HOY"
   },
   {
@@ -63,12 +62,12 @@
   },
   {
    "codigo": "TT-05",
-   "pieza": "Diafragma a los lados del bloque",
-   "cant": 4,
+   "pieza": "Diafragma, lado interior del bloque",
+   "cant": 2,
    "t": 4.8,
    "ancho": 162,
    "largo": 220,
-   "kg": 5.4,
+   "kg": 2.7,
    "estado": "HOY"
   },
   {
@@ -83,7 +82,7 @@
   },
   {
    "codigo": "TT-10",
-   "pieza": "Chapa de extremo",
+   "pieza": "Chapa de extremo (hace de diafragma)",
    "cant": 2,
    "t": 9.52,
    "ancho": 180,
@@ -192,6 +191,6 @@
    "estado": "nuevo"
   }
  ],
- "chapas_kg": 217.5,
- "total_kg": 456.3
+ "chapas_kg": 214.2,
+ "total_kg": 453.0
 }
