@@ -28,9 +28,9 @@ def leer(f, barras_esf=None):
                 elif n == 9 and c[1].isdigit() and c[2][:1] == 'N':
                     n9 += 1
                     tabla = {1: 'reac', 2: 'desp'}.get(n9)
-                elif n == 10 and c[1].isdigit() and c[3].isdigit():
+                elif n == 10 and c[1].isdigit() and c[3].isdigit() and not R['esf']:   # hay otra tabla igual después
                     tabla = 'esf'
-                elif n == 10 and c[1].isdigit() and c[3] in 'IJ':
+                elif n == 10 and c[1].isdigit() and c[3] in 'IJ' and not R['ext']:
                     tabla = 'ext'
                 elif n == 16 and c[1][:1] == 'M':
                     tabla = 'cc'
@@ -50,7 +50,7 @@ def leer(f, barras_esf=None):
             elif tabla in ('esf', 'ext'):
                 lc, m = int(c[1]) if c[1] else lc, c[2] or m
                 if barras_esf is None or m in barras_esf:
-                    R[tabla].append((lc, m, c[3] if tabla == 'ext' else int(c[3]), *map(float, c[4:10])))
+                    R[tabla].append((lc, m, c[3] if tabla == 'ext' else int(c[3]), *(float('nan') if 'NC' in x else float(x) for x in c[4:10])))   # NC = no calculado: dato faltante, no cero
             elif tabla == 'cc':
                 R['cc'][c[1]] = dict(perfil=c[2], uc=float(c[3]), x=float(c[4]), lc=int(c[5]), ucv=float(c[6]),
                                      xv=float(c[7]), dirv=c[8], lcv=int(c[9]), ec=c[15])
