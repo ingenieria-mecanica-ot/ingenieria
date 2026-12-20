@@ -104,6 +104,10 @@ out = dict(
     en30_nueva=nueva, solape=SOLAPE, medio=MEDIO,
     g5_espejo=[[p[0], -1500.0 - p[1]] for p in contornos(i_g5)[0]],
 )
+# orejas de la regulación (Tensores; en Pistones EN-35 y EN-37 son las mismas)
+out['reg'] = {k: contornos(buscar(nm, bb)) for k, nm, bb in (
+    ('en35_inf', 'EN-35', (637.5, 1300, -375)), ('en35_sup', 'EN-35', (637.5, 2000, -375)),
+    ('en37', 'EN-37', (638.1, 1834, 233)), ('en12', 'EN-12', (625.4, 1843, 341)))}
 json.dump(out, open(sys.argv[3], 'w'), indent=1)
 print('pie de la diagonal', out['diag']['pie'], 'chapa nueva', len(nueva), 'vértices')
 print('nueva', nueva)
