@@ -4,7 +4,7 @@ T = json.load(open('testera_final.json', encoding='utf-8'))
 c = lambda v: str(v).replace('.', ',')
 L = ["# Cambios para el CAD del carro (V3 → V4)", "",
      "Fuente: `testera_final.py` / `testera_final.json` y tolva (Fede, 20 dic). Base: ensambles V3 (19 dic 23:44/23:46). Se trabaja sobre una copia V4; V3 no se toca. El **qué** lo fija este archivo; el **cómo** lo decide el chat de SolidWorks con sus reglas (si algo choca con ellas, se frena y se pregunta).",
-     "", "**Estado: A VERIFICAR** — los espesores marcados «a verificar» esperan su cálculo; no fabricar con este archivo.", "",
+     "", "**Estado:** espesores cerrados con RISA V14 (`testera_cierre.py`, 20 dic) como dimensionamiento; falta la memoria de cálculo y la revisión independiente antes de fabricar.", "",
      "Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z transversal. Testera z = +750 (lado motores, afuera); z = −750 es la simétrica sin motores.", "",
      "## 1. Testera (las dos, salvo indicación)", "",
      f"- Largo total {c(round(2 * T['x_fin'], 1))} mm: chapa de extremo TT-10 (⅜″) apoyada contra el lateral del bloque (cara interior en x = ±1428); hace de diafragma. Hoy ±1700. Bloques DRS sin mover (x 1080–1420, ruedas a 2500).",

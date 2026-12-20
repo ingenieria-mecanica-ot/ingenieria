@@ -7,7 +7,7 @@ z transversal. Bloques DRS 200 B centrados en x = ±1250 (x 1080–1420).
 Cambios (Fede, 19–20 dic): garras entre las ruedas, testera más corta, chapa superior
 fina con suplemento sobre cada bloque (se usan los 4 M16 de arriba Y los pernos
 laterales Ø35), nervios internos, soporte de motor más fino con nervio, motores 55 kg.
-Los espesores marcados «a verificar» esperan su cálculo (no están cerrados).
+Espesores cerrados con RISA V14 en testera_cierre.py (20 dic): estimación de dimensionamiento; la memoria formal la cierra.
 Uso: python testera_final.py  -> imprime tabla y pesos; escribe testera_final.json
 """
 import json, os
@@ -25,22 +25,22 @@ X_NERVIOS = (0.0, 612.5, 1070.0)  # 0 y columnas nuevos; 1070 = TT-05 de hoy; en
 
 # (código, descripción, cantidad, espesor, ancho, largo, estado)
 PIEZAS = [
-    ('TT-18', 'Ala superior ¼″, tramo central', 1, IN/4, 180, 2 * X_INS, 'a verificar'),
-    ('TT-18I', 'Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18', 2, IN/2, 180, X_INT - X_INS, 'a verificar'),
+    ('TT-18', 'Ala superior ¼″, tramo central', 1, IN/4, 180, 2 * X_INS, 'verifica V14 (uso 0,87)'),
+    ('TT-18I', 'Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18', 2, IN/2, 180, X_INT - X_INS, 'verifica V14 (uso 0,93)'),
     ('TT-24', 'Alma interior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
     ('TT-25', 'Alma exterior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
     ('TT-03', 'Ala inferior entre bloques', 1, 4.8, 180, 2 * 1070, 'HOY'),
     ('TT-05', 'Diafragma, lado interior del bloque', 2, 4.8, 162, 220, 'HOY'),
     ('TT-29', 'Nervio interno (x = 0 y ±612,5)', 3, 4.8, 162, 220, 'nuevo'),
-    ('TT-10', 'Chapa de extremo (hace de diafragma)', 2, 3 * IN/8, 180, 237.5, 'a verificar'),
+    ('TT-10', 'Chapa de extremo (hace de diafragma)', 2, 3 * IN/8, 180, 237.5, 'verifica V14 (uso 0,39)'),
     ('TT-16', 'Lateral del bloque, lado exterior', 2, 5 * IN/8, 208, 355.2, 'HOY'),
     ('TT-17', 'Lateral del bloque, lado interior', 2, IN/2, 208, 355.2, 'HOY'),
-    ('TT-26', 'Taco de columna (M16 roscado), compensa el escalón de 6,35', 2, 28.6, 150, 200, 'a verificar'),
-    ('TT-27', 'Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque', 2, 22.2, 150, 240, 'a verificar'),
-    ('TT-11', 'Garra, placa', 2, 5 * IN/8, 260, 317, 'a verificar'),
-    ('TT-12', 'Garra, labio', 2, 5 * IN/8, 82, 260, 'a verificar'),
+    ('TT-26', 'Taco de columna (M16 roscado), compensa el escalón de 6,35', 2, 28.6, 150, 200, 'verifica V14 (M16 0,08; rosca)'),
+    ('TT-27', 'Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque', 2, 22.2, 150, 240, 'verifica V14 (M16 0,47; rosca)'),
+    ('TT-11', 'Garra, placa', 2, 5 * IN/8, 260, 317, 'verifica V14 (uso 0,05)'),
+    ('TT-12', 'Garra, labio', 2, 5 * IN/8, 82, 260, 'verifica V14 (uso 0,05)'),
     ('TT-13', 'Garra, suplemento', 2, 6.0, 35, 260, 'HOY'),
-    ('TT-23', 'Soporte motor, base', 2, IN/2, 216.8, 240, 'a verificar'),
+    ('TT-23', 'Soporte motor, base', 2, IN/2, 216.8, 240, 'verifica (uso 0,98, cota superior)'),
     ('TT-15', 'Soporte motor, asiento (sin nervios: el Lentax ocupa todo el espacio de arriba)', 2, 5 * IN/8, 240, 320, 'HOY'),
 ]
 OTROS = [  # kg cada uno, cantidad
