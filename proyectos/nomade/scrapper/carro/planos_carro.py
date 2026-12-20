@@ -204,11 +204,12 @@ def eje():
 LX = dict(w_cubo=EJE['x2'])                      # el cubo del eje hueco arranca en la punta del asiento del eje
 LX['w_caja0'] = LX['w_cubo'] + 6; LX['w_caja1'] = LX['w_cubo'] + 200; LX['w_motor1'] = LX['w_cubo'] + 562
 V_PATA = -130.9
-TPL, TCA = 15.875, 9.525                         # PL ⅝″ y ⅜″
+TPL, TCA = 12.7, 9.525                           # respaldo TT-23 ½″ (testera_final.py)
+TAS = 15.875                                     # asiento TT-15 ⅝″ (HOY, CAD V3): sin nervios, el Lentax ocupa todo arriba
 W_ALMA = ZC + BI / 2 + TW                        # cara exterior del alma del lado motor
 W_RESP = W_ALMA + TPL                            # cara exterior del respaldo de la ménsula
-V_RESP = (70.0, V_PATA - TPL)                    # respaldo: de +70 a la cara inferior del asiento
-W_ASI = W_ALMA + 240.0                           # punta del asiento
+V_RESP = (70.0, V_PATA - TAS)                    # respaldo TT-23: de +70 a la cara inferior del asiento (216,8, CAD V3)
+W_ASI = W_ALMA + TPL + 320.0                     # punta del asiento TT-15 (320 en voladizo, CAD V3)
 PATAS_W = [LX['w_cubo'] + 222 - 179, LX['w_cubo'] + 222 - 24]   # agujeros de pata (x 179 y 24 del STEP)
 
 
@@ -226,8 +227,7 @@ def motor_corte():
     # ménsula: respaldo (con agujero Ø80), asiento y cartela (vista, detrás del corte)
     p.pieza([(W_ALMA, V_RESP[1]), (W_RESP, V_RESP[1]), (W_RESP, -40), (W_ALMA, -40)], 'corte')
     p.pieza([(W_ALMA, 40), (W_RESP, 40), (W_RESP, V_RESP[0]), (W_ALMA, V_RESP[0])], 'corte')
-    p.pieza([(W_RESP, V_PATA - TPL), (W_ASI, V_PATA - TPL), (W_ASI, V_PATA), (W_RESP, V_PATA)], 'corte')
-    p.pieza([(W_RESP, V_PATA), (W_RESP + 180, V_PATA), (W_RESP, V_PATA + 100)], 'nueva')
+    p.pieza([(W_RESP, V_PATA - TAS), (W_ASI, V_PATA - TAS), (W_ASI, V_PATA), (W_RESP, V_PATA)], 'corte')
     # eje propio y Lentax (contorno del STEP)
     p.rect(EJE['x0'], -25, EJE['x3'] - EJE['x0'], 50, 'chapa vista')
     p.rect(LX['w_cubo'], -50, 230, 100, 'fantasma')
@@ -237,17 +237,16 @@ def motor_corte():
     p.eje((-90, 0), (EJE['x3'] + 40, 0))
     # bulones de pata
     for wb in PATAS_W:
-        p.rect(wb - 6, V_PATA - TPL - 14, 12, TPL + 14 + 12, 'bulon v')
-        p.eje((wb, V_PATA - TPL - 30), (wb, V_PATA + 30))
+        p.rect(wb - 6, V_PATA - TAS - 14, 12, TAS + 14 + 12, 'bulon v')
+        p.eje((wb, V_PATA - TAS - 30), (wb, V_PATA + 30))
     # soldaduras
     p.filete((W_ALMA, V_RESP[0]), (0, 1), (1, 0), 4)
     p.sold((W_ALMA + 2, V_RESP[0] + 2), -2.6, 2.4, 'a', 'z4', cola='3 lados')
-    for v0, dv in ((V_PATA, 1), (V_PATA - TPL, -1)):
+    for v0, dv in ((V_PATA, 1), (V_PATA - TAS, -1)):
         p.filete((W_RESP, v0), (1, 0), (0, dv), 6)
-    p.sold((W_RESP + 3, V_PATA - TPL - 3), 0.6, -2.4, 'b', 'z6', cola='asiento · E70 · K3')
-    p.sold((W_RESP + 1, V_PATA + 60), 5.0, -0.4, 'b', 'z6', cola='cartela')
+    p.sold((W_RESP + 3, V_PATA - TAS - 3), 0.6, -2.4, 'b', 'z6', cola='asiento · E70 · K3')
     # cotas desde caras
-    p.cota((W_ALMA, V_RESP[1]), (W_RESP, V_RESP[1]), -0.6, '15,9')
+    p.cota((W_ALMA, V_RESP[1]), (W_RESP, V_RESP[1]), -0.6, '12,7')
     p.cota((W_RESP, V_RESP[1]), (W_ASI, V_RESP[1]), -0.6, f(W_ASI - W_RESP, 1))
     p.cota((W_RESP, V_RESP[1]), (PATAS_W[0], V_RESP[1]), -1.3, f(PATAS_W[0] - W_RESP, 1))
     p.cota((PATAS_W[0], V_RESP[1]), (PATAS_W[1], V_RESP[1]), -1.3, f(PATAS_W[1] - PATAS_W[0], 0))
@@ -257,9 +256,9 @@ def motor_corte():
     p.cota((W_ALMA + 20, -40), (W_ALMA + 20, 40), 0.01, 'Ø80', 'right=2mm')
     p.rotulo('Lentax F2T3 + IEC 90L\\\\(contorno del STEP)', (LX['w_caja1'] + 150, 259), 0.6, 0.8)
     p.rotulo('eje hueco Ø50 H7\\\\sobre el asiento Ø50 k6', (LX['w_cubo'] + 150, 25), 3.6, 0.2)
-    p.rotulo('respaldo PL ⅝″\\\\(agujero Ø80)', (W_RESP, 55), 1.2, 3.6)
-    p.rotulo('asiento PL ⅝″', (W_ASI - 5, V_PATA - TPL / 2), 1.2, 0.4)
-    p.rotulo('pata: M12 8.8 + buje elástico\\\\(agujeros Ø14,3 del STEP)', (PATAS_W[1] + 6, V_PATA - TPL - 10), 1.6, -1.2)
+    p.rotulo('respaldo TT-23 ½″\\\\(agujero Ø80)', (W_RESP, 55), 1.2, 3.6)
+    p.rotulo('asiento TT-15 ⅝″', (W_ASI - 5, V_PATA - TAS / 2), 1.2, 0.4)
+    p.rotulo('pata: M12 8.8 + buje elástico\\\\(agujeros Ø14,3 del STEP)', (PATAS_W[1] + 6, V_PATA - TAS - 10), 1.6, -1.2)
     p.rotulo('bloque DRS', (-30, -60), -1.8, -0.4)
     p.texto((250, -330), '\\textbf{Unión motor–testera, corte por el eje motriz} (u = 0) · esc. 1:5', 'north')
     return p
@@ -268,11 +267,9 @@ def motor_corte():
 def motor_planta():
     """Planta del asiento de la ménsula (u horizontal a lo largo del riel, w vertical desde la cara del alma)."""
     p = P('motor_testera_planta', 25)
-    B2 = 160.0
+    B2 = 120.0                                                      # asiento 240 a lo largo del riel (CAD V3)
     p.rect(-B2, 0, 2 * B2, TPL, 'nueva')                           # respaldo visto de canto
     p.rect(-B2, TPL, 2 * B2, W_ASI - W_RESP, 'nueva')               # asiento
-    for su in (-1, 1):
-        p.rect(-B2 if su < 0 else B2 - TCA, TPL, TCA, 180, 'corte')
     for wb in PATAS_W:
         for ub in (-80, 80):
             p.circ((ub, wb - W_ALMA), 7.15)
@@ -284,8 +281,6 @@ def motor_planta():
     p.cota((B2, TPL), (B2, PATAS_W[0] - W_ALMA), -0.9, f(PATAS_W[0] - W_RESP, 1))
     p.cota((B2, PATAS_W[0] - W_ALMA), (B2, PATAS_W[1] - W_ALMA), -0.9, f(PATAS_W[1] - PATAS_W[0], 0))
     p.cota((B2, TPL), (B2, W_ASI - W_ALMA), -1.8, f(W_ASI - W_RESP, 1))
-    p.cota((-B2, TPL), (-B2, TPL + 180), 0.6, '180')
-    p.rotulo('cartela PL ⅜″ (2)', (-B2 + TCA / 2, TPL + 120), -0.9, 0.4)
     p.rotulo('4 agujeros Ø14 + buje elástico Ø40', (80 + 20, PATAS_W[1] - W_ALMA), 0.9, 0.9)
     p.texto((0, -40), '\\textbf{Planta del asiento} · esc. 1:4 · alma abajo; pata del Lentax en trazo y punto', 'north')
     return p

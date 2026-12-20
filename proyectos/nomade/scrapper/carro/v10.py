@@ -4,7 +4,9 @@ Unidades del reporte: kN, kN·m, mm. Los esfuerzos ya traen ν de la ISO 5049-1 
 import gzip, os, functools
 
 H = os.path.dirname(os.path.abspath(__file__))
-VAR = {'T': 'Redler_V10_Tensores.txt.gz', 'P': 'Redler_V10_Piston.txt.gz'}
+VAR = {'T': 'Redler_V10_Tensores.txt.gz', 'P': 'Redler_V10_Piston.txt.gz',
+       'T12': '../datos-v12/Redler_V12_Tensores.txt.gz', 'P12': '../datos-v12/Redler_V12_Piston.txt.gz',
+       'T14': '../datos-v14/Redler_V14_Tensores.txt.gz', 'P14': '../datos-v14/Redler_V14_Piston.txt.gz'}  # V14 = testera final (20 dic)  # V12 = V10 + MONT-1/2 (Fede, 19 dic)
 q = lambda s: s.strip("'")
 
 

@@ -1,0 +1,187 @@
+{
+ "x_fin": 1437.525,
+ "x_ins": 950.0,
+ "x_garra": [
+  780.0,
+  1040.0
+ ],
+ "x_nervios": [
+  0.0,
+  612.5,
+  1070.0
+ ],
+ "piezas": [
+  {
+   "codigo": "TT-18",
+   "pieza": "Ala superior ¼″, tramo central",
+   "cant": 1,
+   "t": 6.35,
+   "ancho": 180,
+   "largo": 1900.0,
+   "kg": 17.0,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-18I",
+   "pieza": "Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18",
+   "cant": 2,
+   "t": 12.7,
+   "ancho": 180,
+   "largo": 478.0,
+   "kg": 17.2,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-24",
+   "pieza": "Alma interior",
+   "cant": 1,
+   "t": 4.8,
+   "ancho": 220,
+   "largo": 2856.0,
+   "kg": 23.7,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-25",
+   "pieza": "Alma exterior",
+   "cant": 1,
+   "t": 4.8,
+   "ancho": 220,
+   "largo": 2856.0,
+   "kg": 23.7,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-03",
+   "pieza": "Ala inferior entre bloques",
+   "cant": 1,
+   "t": 4.8,
+   "ancho": 180,
+   "largo": 2140,
+   "kg": 14.5,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-05",
+   "pieza": "Diafragma, lado interior del bloque",
+   "cant": 2,
+   "t": 4.8,
+   "ancho": 162,
+   "largo": 220,
+   "kg": 2.7,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-29",
+   "pieza": "Nervio interno (x = 0 y ±612,5)",
+   "cant": 3,
+   "t": 4.8,
+   "ancho": 162,
+   "largo": 220,
+   "kg": 4.0,
+   "estado": "nuevo"
+  },
+  {
+   "codigo": "TT-10",
+   "pieza": "Chapa de extremo (hace de diafragma)",
+   "cant": 2,
+   "t": 9.52,
+   "ancho": 180,
+   "largo": 237.5,
+   "kg": 6.4,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-16",
+   "pieza": "Lateral del bloque, lado exterior",
+   "cant": 2,
+   "t": 15.88,
+   "ancho": 208,
+   "largo": 355.2,
+   "kg": 18.4,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-17",
+   "pieza": "Lateral del bloque, lado interior",
+   "cant": 2,
+   "t": 12.7,
+   "ancho": 208,
+   "largo": 355.2,
+   "kg": 14.7,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-26",
+   "pieza": "Taco de columna (M16 roscado), compensa el escalón de 6,35",
+   "cant": 2,
+   "t": 28.6,
+   "ancho": 150,
+   "largo": 200,
+   "kg": 13.5,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-27",
+   "pieza": "Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque",
+   "cant": 2,
+   "t": 22.2,
+   "ancho": 150,
+   "largo": 240,
+   "kg": 12.5,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-11",
+   "pieza": "Garra, placa",
+   "cant": 2,
+   "t": 15.88,
+   "ancho": 260,
+   "largo": 317,
+   "kg": 20.5,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-12",
+   "pieza": "Garra, labio",
+   "cant": 2,
+   "t": 15.88,
+   "ancho": 82,
+   "largo": 260,
+   "kg": 5.3,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-13",
+   "pieza": "Garra, suplemento",
+   "cant": 2,
+   "t": 6.0,
+   "ancho": 35,
+   "largo": 260,
+   "kg": 0.9,
+   "estado": "HOY"
+  },
+  {
+   "codigo": "TT-23",
+   "pieza": "Soporte motor, base",
+   "cant": 2,
+   "t": 12.7,
+   "ancho": 216.8,
+   "largo": 240,
+   "kg": 10.4,
+   "estado": "a verificar"
+  },
+  {
+   "codigo": "TT-15",
+   "pieza": "Soporte motor, asiento (sin nervios: el Lentax ocupa todo el espacio de arriba)",
+   "cant": 2,
+   "t": 15.88,
+   "ancho": 240,
+   "largo": 320,
+   "kg": 19.1,
+   "estado": "HOY"
+  }
+ ],
+ "chapas_kg": 224.6,
+ "total_kg": 463.4
+}
