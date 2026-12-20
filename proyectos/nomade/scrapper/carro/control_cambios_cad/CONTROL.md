@@ -22,7 +22,11 @@ corresponde. Los bulones M12 del riel quedan 16 mm por debajo de la caja del blo
 **Regulación del redler contra el puente: libre.** Girando el redler sobre el pivote (z 750, y 800) desde la posición de la
 V3, no toca el puente entre -20° y +20°. Cada 2° la punta se mueve unos 90 mm en altura. Recién a -25° (punta 811 mm más
 abajo) la cartela del cabezal de mando toca el riel. Control positivo: con -30° y más, y con +60°, detecta contactos.
-No se controló el redler contra el propio carro, los tensores ni el cilindro durante el giro: eso limita antes.
+
+**Regulación del redler contra el propio carro: libre entre -15° y +15°**, igual en Tensores y Pistones. A -20° la cartela
+del cabezal de mando (10.06.02.08) toca la testera; a +20° la tolva del redler toca la tolva de descarga (TV3). No hay
+contactos previos a 0°. Es con la testera y la tolva de la V3: la testera nueva es más corta y la tolva, más fina.
+No incluye enganches, pernos, tensores ni cilindros: la carrera de esas piezas es la que fija la regulación real.
 
 **Sin controlar:** la pila y los testeros del puente, que no se identificaron en el STEP.
 
