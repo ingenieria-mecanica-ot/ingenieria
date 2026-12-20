@@ -26,4 +26,4 @@ Igual que V12 salvo la rueda que despega (V12: 3,8 kN). Las vigas 80×80 siguen 
 | Rueda z = −750 que despega | N74 −2,42 kN; N2 −1,98 kN (×ν, la toma la garra) | VU-III5a |
 | Reacción vertical máxima por rueda | 68,3 kN (N73) | I-1e |
 
-Signo RISA: esfuerzo axial negativo = tracción. Presión en el anular del Moro 70008 (Ø63,5/38,1): ver salida de la línea de cálculo en el commit.
+Signo RISA: esfuerzo axial negativo = tracción. Presión en el anular del Moro 70008 (Ø63,5/38,1, 2027 mm²): MONT-2 108 bar, S1 139 bar, III-5a ×ν 289 bar (en servicio la toma la traba, D-CR1).
