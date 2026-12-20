@@ -1,0 +1,7 @@
+{
+  "_nota": "kg. Testera: propuesta final 2880 mm, carro/testera_final.json (commit 1940f6c): z = +750 completa 456 (chapas 217, 2 DRS 114, 2 motores 110, pernos 15); z = -750 322, sin motores ni su soporte. A verificar hasta cerrar el cálculo de la testera. Tolva en 1/8 pulg. soldada. estructura_cad: perfiles, cartelas, bridas y enganches de la V3 medidos en SolidWorks.",
+  "testera_z_mas": 456.0,
+  "testera_z_menos": 322.0,
+  "tolva": 42.0,
+  "estructura_cad": {"Tensores": 740.0, "Piston": 641.0}
+}
