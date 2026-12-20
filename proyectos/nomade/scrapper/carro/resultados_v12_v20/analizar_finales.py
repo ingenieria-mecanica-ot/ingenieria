@@ -48,6 +48,7 @@ def uno(a):
     assert all(y == y for x in sec.values() for y in x), (f, h, 'NC en el HEB más cargado')
     s = min(sec, key=lambda s: abs((s - 1) * L / 4 - c['x']))
     n, _, _, _, my, mz = sec[s]
+    assert len(sec) == 5 and max(abs(x[0]) for x in sec.values()) > 1, (f, h, 'esfuerzos del HEB vacíos o en cero')
     nmax = max(x[0] for x in sec.values())
     pnc, pnt, mny, mnz, cb = cap[h]
     ax = nmax / pnc if nmax > 0 else 0

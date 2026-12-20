@@ -28,9 +28,9 @@ def leer(f, barras_esf=None):
                 elif n == 9 and c[1].isdigit() and c[2][:1] == 'N':
                     n9 += 1
                     tabla = {1: 'reac', 2: 'desp'}.get(n9)
-                elif n == 10 and c[1].isdigit() and c[3].isdigit():
+                elif n == 10 and c[1].isdigit() and c[3].isdigit() and not R['esf']:   # hay otra tabla igual después
                     tabla = 'esf'
-                elif n == 10 and c[1].isdigit() and c[3] in 'IJ':
+                elif n == 10 and c[1].isdigit() and c[3] in 'IJ' and not R['ext']:
                     tabla = 'ext'
                 elif n == 16 and c[1][:1] == 'M':
                     tabla = 'cc'
