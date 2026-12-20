@@ -30,7 +30,7 @@ def solids(rep):
     while s:
         for o in eq[s.pop()]:
             if o not in v and o not in rep_pd: v.add(o); s.append(o)
-    return [x for r in v for x in refs(E[r]) if kind(x)=='MANIFOLD_SOLID_BREP']
+    return [x for r in v for x in refs(E[r]) if kind(x) in ('MANIFOLD_SOLID_BREP','SHELL_BASED_SURFACE_MODEL')]
 def verts(b):
     vis=set(); st=[b]; P=[]; R=[]
     while st:
