@@ -4,6 +4,14 @@ Datos tal como los reporta RISA-3D V23, sin modelos propios. kN, kN·m, mm. N > 
 Los esfuerzos ya traen el ν de las combinaciones (I 1,5 · II 1,33 · III 1,2); VU, S y MONT van con ν = 1.
 UC es el uso del code check AISC de RISA: es control, no la verificación por ISO 5049-1 / CIRSOC.
 
+## ADVERTENCIA: los resultados del V20 (parte B) no son válidos para verificar
+
+Al armar los V20 se perdieron las liberaciones del vínculo rueda-riel que tenía la V19 (3584 en las ruedas del
+lado -X y 3712 en las del lado +X). El carro quedó fijo al riel: en M431, I-1f, cada rueda delantera le pasa
+147 kN horizontales y 7,4 kN·m al HEB120, y la compresión del HEB cae de 248 a 101 kN entre ruedas. Afecta usos,
+flechas, descenso de la punta, testera y piezas de regulación de la parte B. La parte A (carro solo) no cambia:
+sus apoyos ya liberan X en dos ruedas. Reemplazado por los V21 (`carro/v21_desde_v19.py`).
+
 ## Antes de usar los datos
 
 1. **El V20 lleva la geometría del carro V10, no la V12.** En la V12 la punta del redler (N20/N59) está en
