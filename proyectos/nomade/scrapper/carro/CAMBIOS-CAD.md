@@ -40,7 +40,7 @@ Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z tra
 Peso testera z = +750 con bloques y motores de 55 kg: 463 kg (hoy 604 en el CAD). Chapas 225 kg.
 
 - TT-16/TT-17: agujeros laterales Ø35 de los pernos TE-03 con holgura y suplementos, para no forzar el bloque contra los M16 (holgura a definir). Orden de apriete: alinear ruedas, M16 de arriba, después laterales.
-- Soporte del motor: TT-23 pasa de 22,3 a ½″; TT-15 queda en ⅝″ (HOY) y sin nervios: arriba del asiento el Lentax ocupa x 1115–1405 desde z 877 (STEP), no hay lugar para un nervio.
+- Soporte del motor: TT-23 pasa de 22,3 a ½″; TT-15 queda en ⅝″ (HOY) y sin nervios: arriba del asiento el Lentax ocupa x 1115–1405 desde z 877 (STEP), no hay lugar para un nervio. En la V3 el fondo del Lentax (y = −136,9) pisa 5,6 mm la cara del asiento (y = −131,3): bajar TT-15 5,6 mm (TT-23 se alarga lo mismo hacia abajo).
 
 ### Agujeros de las chapas nuevas (por testera, simétricos en ±x; z desde el eje de la testera)
 

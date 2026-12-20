@@ -20,7 +20,7 @@ for p in T['piezas']:
     L.append(f"| {p['codigo']} | {p['pieza']} | {p['cant']} | {c(p['t'])} | {c(p['ancho'])} | {c(p['largo'])} | {c(p['kg'])} | {p['estado']} |")
 L += ["", f"Peso testera z = +750 con bloques y motores de 55 kg: {T['total_kg']:.0f} kg (hoy 604 en el CAD). Chapas {T['chapas_kg']:.0f} kg.", "",
       "- TT-16/TT-17: agujeros laterales Ø35 de los pernos TE-03 con holgura y suplementos, para no forzar el bloque contra los M16 (holgura a definir). Orden de apriete: alinear ruedas, M16 de arriba, después laterales.",
-      "- Soporte del motor: TT-23 pasa de 22,3 a ½″; TT-15 queda en ⅝″ (HOY) y sin nervios: arriba del asiento el Lentax ocupa x 1115–1405 desde z 877 (STEP), no hay lugar para un nervio.", "",
+      "- Soporte del motor: TT-23 pasa de 22,3 a ½″; TT-15 queda en ⅝″ (HOY) y sin nervios: arriba del asiento el Lentax ocupa x 1115–1405 desde z 877 (STEP), no hay lugar para un nervio. En la V3 el fondo del Lentax (y = −136,9) pisa 5,6 mm la cara del asiento (y = −131,3): bajar TT-15 5,6 mm (TT-23 se alarga lo mismo hacia abajo).", "",
       "### Agujeros de las chapas nuevas (por testera, simétricos en ±x; z desde el eje de la testera)", "",
       "- TT-18: 4 × Ø20 en x = 537,5 y 687,5; z = ±45 (paso de las puntas de los M16 del taco de columna).",
       "- TT-18I: 4 × Ø20 en x = 983,1 y 1173,1; z = ±45 (M16 del taco de diagonal) y 4 pasantes para los M16 del bloque en x = 1112,5 y 1387,5; z = ±32,5.",
