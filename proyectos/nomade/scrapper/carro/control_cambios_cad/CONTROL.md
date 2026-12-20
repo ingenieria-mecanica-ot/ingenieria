@@ -2,28 +2,25 @@
 
 Marco: x a lo largo del riel, y vertical, z transversal (mm). Cotas en el marco del CAD.
 
-## Versión 44f4689 (vigente)
+## Versión efabfde (vigente): la geometría cierra
 
-**Cierra:** tabla igual al JSON en las 18 piezas, largos de la testera, agujeros de las chapas nuevas y largo del bulón
-de la brida. Testera z = +750, 460 kg.
+- Tabla igual al JSON y pesos = t·ancho·largo·7,85 en todas las piezas; largos de la testera, agujeros de las chapas nuevas
+  y largo del bulón de la brida, correctos.
+- **Garra nueva contra motor:** libre, 75 mm en x y 11 en z (se leyó la superficie del Lentax).
+- **Soporte del motor:** TT-15 queda en 5/8" sin nervios y baja 5,6 mm, porque en la V3 el fondo del Lentax (y = -136,9)
+  pisa su cara (-131,3). Los nervios en ±157 de la versión 44f4689 quedaban fuera de las chapas de 240.
+  Alternativa controlada, si se quiere más rígido: 2 nervios de 1/4" x 75 debajo del asiento, en x = 1250 ± 110, con TT-23
+  75 mm más larga; libre contra el carro y el puente.
 
-**La garra nueva no toca el motor.** Se leyó la superficie del Lentax (antes sin controlar): faltan 75 mm en x y 11 en z
-entre la garra (x 780 a 1040) y la caja del motor (x 1115 a 1404).
+## Carro V3 completo contra el puente: libre
 
-**No cierra: nervios TT-30 del soporte del motor en ±157.**
-- En la V3, TT-15 y TT-23 miden 240 a lo largo del riel (x 1130 a 1370) y los 320 de TT-15 van hacia afuera. Un nervio
-  en ±157 queda fuera de las dos chapas.
-- Si TT-23 se ensancha a 320, pisa los pernos TE-03 del bloque (x = 1112,5 y 1387,5; y = 75; Ø35; salen hasta z = 847).
-- En los bordes reales (±117) y por arriba, los nervios chocan con la caja del motor, que ocupa ±135.
+Barrido a lo largo de las posiciones de RISA (-9063 a 7013), Tensores y Pistones, contra el STEP `10.03 - Scrapper` del
+19 dic 22:20. Con cajas aparecían la cartela y los laterales del cabezal de mando del redler (10.06.02.01, .02 y .08);
+con su contorno real no cortan ninguna pieza del puente. Garra y rueda solo pisan la caja del riel y del HEB120, como
+corresponde. Los bulones M12 del riel quedan 16 mm por debajo de la caja del bloque DRS.
 
-**Propuesta (a verificar): nervios por debajo del asiento.**
-- 2 nervios de 1/4" x 75, en x = 1250 ± 110, debajo de TT-15.
-- TT-23 75 mm más larga hacia abajo (hasta y = -222), mismo ancho 240.
-- Libre contra el carro y contra el puente en todo el recorrido (cajas de los sólidos, hasta 10 500 mm del centro).
-- Con la estimación de `soporte_motor.py` y el ancho real de 240: 60 MPa, uso 0,26 (TT-15 de 3/8").
-
-**Asiento del motor:** en la V3 el fondo del Lentax está en y = -136,9 y la cara de TT-15 en -131,3: se pisan 5,6 mm.
-Al rehacer el soporte, bajar el asiento esa medida.
+**Sin controlar:** el redler en los extremos de la regulación (se usó la posición de la V3), la pila y los testeros del
+puente, que no se identificaron en el STEP.
 
 ## Contrapeso 200 mm más atrás: entra
 
