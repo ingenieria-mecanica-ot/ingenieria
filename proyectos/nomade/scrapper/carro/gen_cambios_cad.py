@@ -21,11 +21,17 @@ for p in T['piezas']:
 L += ["", f"Peso testera z = +750 con bloques y motores de 55 kg: {T['total_kg']:.0f} kg (hoy 604 en el CAD). Chapas {T['chapas_kg']:.0f} kg.", "",
       "- TT-16/TT-17: agujeros laterales Ø35 de los pernos TE-03 con holgura y suplementos, para no forzar el bloque contra los M16 (holgura a definir). Orden de apriete: alinear ruedas, M16 de arriba, después laterales.",
       "- Soporte del motor: TT-23 de ½″, TT-15 de ⅜″ y nervio TT-30 de ¼″ entre ambas (centrado, perpendicular a las dos).", "",
+      "### Agujeros de las chapas nuevas (por testera, simétricos en ±x; z desde el eje de la testera)", "",
+      "- TT-18: 4 × Ø20 en x = 537,5 y 687,5; z = ±45 (paso de las puntas de los M16 del taco de columna).",
+      "- TT-18I: 4 × Ø20 en x = 983,1 y 1173,1; z = ±45 (M16 del taco de diagonal) y 4 pasantes para los M16 del bloque en x = 1112,5 y 1387,5; z = ±32,5.",
+      "- TT-27: 2 × Ø28 en x = 1112,5; z = ±32,5 (acceso con llave a los M16 interiores del bloque).",
+      "- Bulones de la brida de la diagonal: M16 × 45, nunca más de 55 mm (debajo pasa el separador TE-01 de la garra; queda a 61 mm de la cara de la brida).",
+      "- Fuente de las cotas: `control_cambios_cad/CONTROL.md` (medidas del STEP V3).", "",
       "## 2. Tolva del carro (10.04.01.07)", "",
       "- TV1, TV2 y TV3: de ¼″ a ⅛″ (3,2 mm), mismo contorno. Sin plegados (el taller no tiene plegadora).",
       "- Planchuela 1″ × ⅛″ de canto, soldada por afuera en el borde superior e inferior de cada pared (≈ 6 m).",
       "- TV4 (orejas) sin cambio en ⅜″, con plaquita de ⅛″ entre oreja y pared.",
       "- Peso ≈ 42 kg (hoy 73). Soldado: puntear todo, esquinas por afuera filete 3 mm en tramos salteados; planchuelas salteadas.", "",
       "## 3. Pendiente (no tocar todavía)", "",
-      "- Eje estriado Lentax ↔ DRS (falta la norma del estriado del cubo, a pedir a Demag/Schoss), contrapeso (posición), enganches de la opción elegida (Tensores/Pistón), cartelas de esquina y nudo del pivote (planos P1/P2 del artefacto).", ""]
+      "- Eje estriado Lentax ↔ DRS: cubo medido en el STEP de Demag con 24 dientes, Ø50 / Ø46, ≈ 36 mm de contacto (parece DIN 5480 N50 × 2 × 24, norma no leída: pedir a Schoss designación, ajuste y material), contrapeso (posición), enganches de la opción elegida (Tensores/Pistón), cartelas de esquina y nudo del pivote (planos P1/P2 del artefacto).", ""]
 open('CAMBIOS-CAD.md', 'w', encoding='utf-8').write('\n'.join(L))
