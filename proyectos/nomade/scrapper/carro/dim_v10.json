@@ -162,6 +162,38 @@
   },
   {
    "item": "7",
+   "chequeo": "Agarre superior: tope de contacto contra el canto ⅝″ (150 de largo) · aplastamiento",
+   "var": "Tensores",
+   "comb": "III-5a",
+   "nu": 1.2,
+   "dem_nu": 39.88,
+   "dem": 33.23,
+   "cap": 235,
+   "unidad": "MPa",
+   "uso": 0.17,
+   "fs": 7.07,
+   "estado": "verifica",
+   "ref": "ISO 5049-1 §5.3 (σ ≤ Rp0,2)",
+   "nota": "mismo tope PL ¾″ × 150 con laina que en el agarre inferior"
+  },
+  {
+   "item": "7",
+   "chequeo": "Agarre superior: tope, filete z8 (2 × 150)",
+   "var": "Tensores",
+   "comb": "III-5a",
+   "nu": 1.2,
+   "dem_nu": 56.61,
+   "dem": 47.18,
+   "cap": 169.2,
+   "unidad": "MPa",
+   "uso": 0.335,
+   "fs": 3.59,
+   "estado": "verifica",
+   "ref": "ISO 5049-1 tabla 10 (filete, corte), resultante sobre la garganta",
+   "nota": ""
+  },
+  {
+   "item": "7",
    "chequeo": "Agarre inferior: 4 M20 10.9 de la placa del fabricante · deslizamiento",
    "var": "Pistón",
    "comb": "III-5a",
@@ -318,6 +350,38 @@
    "fs": null,
    "estado": "verifica",
    "ref": "ISO 5049-1 §6.3.2, tabla 16 (lg 40 mm)",
+   "nota": ""
+  },
+  {
+   "item": "7",
+   "chequeo": "Agarre superior: tope de contacto contra el canto ⅝″ (150 de largo) · aplastamiento",
+   "var": "Pistón",
+   "comb": "III-5a",
+   "nu": 1.2,
+   "dem_nu": 36.34,
+   "dem": 30.28,
+   "cap": 235,
+   "unidad": "MPa",
+   "uso": 0.155,
+   "fs": 7.76,
+   "estado": "verifica",
+   "ref": "ISO 5049-1 §5.3 (σ ≤ Rp0,2)",
+   "nota": "mismo tope PL ¾″ × 150 con laina que en el agarre inferior"
+  },
+  {
+   "item": "7",
+   "chequeo": "Agarre superior: tope, filete z8 (2 × 150)",
+   "var": "Pistón",
+   "comb": "III-5a",
+   "nu": 1.2,
+   "dem_nu": 51.59,
+   "dem": 42.99,
+   "cap": 169.2,
+   "unidad": "MPa",
+   "uso": 0.305,
+   "fs": 3.94,
+   "estado": "verifica",
+   "ref": "ISO 5049-1 tabla 10 (filete, corte), resultante sobre la garganta",
    "nota": ""
   },
   {
@@ -914,7 +978,7 @@
   },
   {
    "item": "3",
-   "chequeo": "Garra antivuelco · ¿despega alguna rueda en RISA V10 (carro solo)?",
+   "chequeo": "Garra antivuelco · ¿despega alguna rueda en RISA (carro solo)?",
    "var": "Tensores",
    "comb": "VU-III5a",
    "nu": null,
@@ -926,7 +990,7 @@
    "fs": null,
    "estado": "no despega",
    "ref": "Modelo estructural RISA V10",
-   "nota": "rueda N74: Ry mínima 1.07 kN. La demanda de la garra (44,8 kN) sale del modelo integrado V19_Roz (artefacto Traslación) y gobierna."
+   "nota": "rueda N74: Ry mínima 1.07 kN. Con D-CR7 (punta apoyada = 0, 20 dic) la demanda de la garra es este levantamiento (ver testera_cierre.py)."
   },
   {
    "item": "4",
@@ -1042,7 +1106,7 @@
   },
   {
    "item": "3",
-   "chequeo": "Garra antivuelco · ¿despega alguna rueda en RISA V10 (carro solo)?",
+   "chequeo": "Garra antivuelco · ¿despega alguna rueda en RISA (carro solo)?",
    "var": "Pistón",
    "comb": "VU-III5a",
    "nu": null,
@@ -1054,7 +1118,7 @@
    "fs": null,
    "estado": "no despega",
    "ref": "Modelo estructural RISA V10",
-   "nota": "rueda N74: Ry mínima 0.70 kN. La demanda de la garra (44,8 kN) sale del modelo integrado V19_Roz (artefacto Traslación) y gobierna."
+   "nota": "rueda N74: Ry mínima 0.70 kN. Con D-CR7 (punta apoyada = 0, 20 dic) la demanda de la garra es este levantamiento (ver testera_cierre.py)."
   },
   {
    "item": "4",
@@ -1261,7 +1325,7 @@
    "uso": 0.947,
    "fs": 1.41,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1277,7 +1341,7 @@
    "uso": 0.73,
    "fs": 1.83,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": "la barra del tensor (D16.6) es el tensor comercial: rige su WLL (ítem 8)"
   },
   {
@@ -1293,7 +1357,7 @@
    "uso": 0.551,
    "fs": 2.42,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1309,7 +1373,7 @@
    "uso": 0.232,
    "fs": 6.37,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1405,7 +1469,7 @@
    "uso": 0.241,
    "fs": 6.13,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1421,7 +1485,7 @@
    "uso": 0.96,
    "fs": 1.39,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1437,7 +1501,7 @@
    "uso": 0.636,
    "fs": 2.1,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": ""
   },
   {
@@ -1453,7 +1517,7 @@
    "uso": 0.192,
    "fs": 6.94,
    "estado": "verifica",
-   "ref": "Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
+   "ref": "Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)",
    "nota": "la barra del tensor (D16.6) es el tensor comercial: rige su WLL (ítem 8)"
   }
  ],

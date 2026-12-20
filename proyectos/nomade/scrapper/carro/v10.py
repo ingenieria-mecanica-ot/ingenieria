@@ -17,9 +17,9 @@ def leer(var):
     R = dict(nodos={}, barras={}, lc={}, reac=[], esf=[], cc={})
     for c in L:
         n = len(c)
-        if n == 7 and c[1].startswith("'N"):
+        if n == 7 and c[1].startswith("'") and c[6] in ("'No'", "'Yes'"):   # V14 tiene nudos con rótulo propio (PVD, OJD…)
             R['nodos'][q(c[1])] = tuple(float(x) for x in c[2:5])
-        elif n == 11 and c[1].startswith("'M") and c[2].startswith("'N"):
+        elif n == 11 and c[1].startswith("'") and q(c[2]) in R['nodos'] and q(c[3]) in R['nodos']:   # V14: rígidos ROD, RAD…
             R['barras'][q(c[1])] = dict(i=q(c[2]), j=q(c[3]), set=q(c[6]))
         elif n == 17 and c[1].startswith("'"):
             R['lc'][int(c[0])] = q(c[1])

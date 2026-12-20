@@ -145,19 +145,26 @@ def item7():
         fila('7', 'Ojo de la placa y de la horquilla · tracción en el anillo (R 60)', vn, nom, nu, Fm * 1e3 / (2 * 25.4 * (R - 20.5)), FY(25.4), 'MPa',
              'ISO 5049-1 §5.3 (σ ≤ Rp0,2); método simplificado, sin concentración de tensiones (memoria a desarrollar)')
         # --- agarre superior
-        p = np.array([612.5, 4394.93, 164.63])
-        mem = ['M104', 'M132'] if var == 'T' else ['M131']
-        mem = [m for m in mem if m in v10.leer(var)['barras']] or D.barras_en(var, tuple(p), tol=2)
-        mem = [m for m in D.barras_en(var, tuple(p), tol=2) if not v10.leer(var)['barras'][m]['set'] == 'RIGID']
+        # ojos del lado del redler (x > 0) de los tensores o del cilindro: el extremo de mayor z (la torre queda atrás, z < 0)
+        Rv = v10.leer(var)
+        ojos = [(m, nodo(var, max((Rv['barras'][m]['i'], Rv['barras'][m]['j']), key=lambda n: Rv['nodos'][n][2])))
+                for m, c in Rv['cc'].items() if c['shp'].startswith('D') and nodo(var, Rv['barras'][m]['i'])[0] > 0]
+        mem = [m for m, _ in ojos]
 
         def f_sup(lc, nu):
-            F = sum(fuerza_sobre_nodo(var, m, lc, p) for m in mem)
+            F = sum(fuerza_sobre_nodo(var, m, lc, p) for m, p in ojos)
             V, N = grupo4(F, E_SUP[var], LX)
             T = (F_M20 - N / nu) * MU / NU_T[nu]
             return (V / nu) / T, (F, V, N)
         u, lc, nom, nu, (F, V, N) = peor_lc(var, f_sup)
         fila_hsfg('7', 'Agarre superior: 4 M20 10.9 de la placa del fabricante', vn, nom, nu, V, N,
                   nota=f'|F| = {np.linalg.norm(F):.1f} kN ×ν ({" + ".join(mem)}); ojo a {E_SUP[var]:.0f} del centro')
+        # mismos topes de contacto que en el agarre inferior (los 4 M20 quedan para la tracción)
+        Fp = math.hypot(F[1], F[2]); Ft = Fp + Fp * E_SUP[var] / 200.0
+        fila('7', 'Agarre superior: tope de contacto contra el canto ⅝″ (150 de largo) · aplastamiento', vn, nom, nu, Ft * 1e3 / (15.9 * 150), FY(15.9), 'MPa',
+             'ISO 5049-1 §5.3 (σ ≤ Rp0,2)', 'mismo tope PL ¾″ × 150 con laina que en el agarre inferior')
+        fila('7', 'Agarre superior: tope, filete z8 (2 × 150)', vn, nom, nu, Ft * 1e3 / (2 * 150 * 0.7 * 8), TAU_W[nu] * nu, 'MPa',
+             'ISO 5049-1 tabla 10 (filete, corte), resultante sobre la garganta')
 
 
 def item89():
@@ -247,9 +254,9 @@ def item3_4():
             if nom.startswith('VU'):
                 for n, r in reacciones(var, lc).items():
                     if r[3] < mn[0]: mn = (r[3], nom, n)
-        FILAS.append(dict(item='3', chequeo='Garra antivuelco · ¿despega alguna rueda en RISA V10 (carro solo)?', var=vn, comb=mn[1], nu=None, dem_nu=round(mn[0], 2),
+        FILAS.append(dict(item='3', chequeo='Garra antivuelco · ¿despega alguna rueda en RISA (carro solo)?', var=vn, comb=mn[1], nu=None, dem_nu=round(mn[0], 2),
                           dem=None, cap=0.0, unidad='kN', uso=None, fs=None, estado='no despega' if mn[0] > 0 else 'DESPEGA',
-                          ref='Modelo estructural RISA V10', nota=f'rueda {mn[2]}: Ry mínima {mn[0]:.2f} kN. La demanda de la garra (44,8 kN) sale del modelo integrado V19_Roz (artefacto Traslación) y gobierna.'))
+                          ref='Modelo estructural RISA V10', nota=f'rueda {mn[2]}: Ry mínima {mn[0]:.2f} kN. Con D-CR7 (punta apoyada = 0, 20 dic) la demanda de la garra es este levantamiento (ver testera_cierre.py).'))
         # testera M2 / M4: flexión con la sección cerrada (entre ruedas) y abierta (en el bloque), corte en almas
         for m in ('M2', 'M4'):
             filas = [r for r in v10.esf(var, m) if r[0] in D.LC_TENSION(var)]
@@ -286,7 +293,7 @@ def item5_6_10():
         for shp, p in (('80X80X4.75', 140.0), ('50X50X3.2', 110.0)):
             best = (0, None)
             for m, c in d['cc'].items():
-                if c['shp'] != shp: continue
+                if not c['shp'].startswith(shp[:6]): continue      # 80X80X4.75 (V10) o 80X80X6.35 (V14)
                 for r in v10.esf(var, m):
                     if r[0] not in L or r[1] not in (1, 5): continue
                     nu = D.NU(L[r[0]])
@@ -323,7 +330,7 @@ def item5_6_10():
             nom = d['lc'][lc]; nu = D.NU(nom) or 1.0
             FILAS.append(dict(item='10', chequeo=f'Barras {shp}: code check de RISA (peor: {m}, ec. {ec})', var=vn, comb=nom, nu=nu, dem_nu=None, dem=None,
                               cap=None, unidad='UC', uso=uc, fs=round(nu / (uc * 0.9), 2), estado='verifica' if uc <= 1 else 'NO VERIFICA',
-                              ref='Modelo estructural RISA V10 (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)',
+                              ref='Modelo estructural RISA (AISC 360 con φ = 0,9; FS limpio = ν / (UC·0,9), D-68)',
                               nota='la barra del tensor (D16.6) es el tensor comercial: rige su WLL (ítem 8)' if shp.startswith('D') else ''))
 
 
@@ -344,9 +351,13 @@ def item11():
 
 
 if __name__ == '__main__':
+    import sys
+    V = 'v14' if 'V14' in sys.argv else 'v10'   # V14: mismos chequeos con las corridas del 20 dic
+    if V == 'v14':
+        v10.VAR['T'], v10.VAR['P'] = v10.VAR['T14'], v10.VAR['P14']
     item7(); item89(); item1_2(); item3_4(); item5_6_10()
     pes = item11()
-    json.dump(dict(filas=FILAS, peso=pes, integrado_kg=733), open(os.path.join(H, 'dim_v10.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(dict(filas=FILAS, peso=pes, integrado_kg=733), open(os.path.join(H, f'dim_{V}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for f in FILAS:
         print(f"{f['item']:>2} {f['var'][:4]:4} {f['chequeo'][:70]:70} {str(f['comb'])[:14]:14} {f['uso']!s:6} {f['estado']}")
     print(pes)
