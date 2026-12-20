@@ -19,8 +19,12 @@ Barrido a lo largo de las posiciones de RISA (-9063 a 7013), Tensores y Pistones
 con su contorno real no cortan ninguna pieza del puente. Garra y rueda solo pisan la caja del riel y del HEB120, como
 corresponde. Los bulones M12 del riel quedan 16 mm por debajo de la caja del bloque DRS.
 
-**Sin controlar:** el redler en los extremos de la regulación (se usó la posición de la V3), la pila y los testeros del
-puente, que no se identificaron en el STEP.
+**Regulación del redler contra el puente: libre.** Girando el redler sobre el pivote (z 750, y 800) desde la posición de la
+V3, no toca el puente entre -20° y +20°. Cada 2° la punta se mueve unos 90 mm en altura. Recién a -25° (punta 811 mm más
+abajo) la cartela del cabezal de mando toca el riel. Control positivo: con -30° y más, y con +60°, detecta contactos.
+No se controló el redler contra el propio carro, los tensores ni el cilindro durante el giro: eso limita antes.
+
+**Sin controlar:** la pila y los testeros del puente, que no se identificaron en el STEP.
 
 ## Contrapeso 200 mm más atrás: entra
 
