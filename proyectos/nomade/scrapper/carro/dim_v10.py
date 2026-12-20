@@ -20,7 +20,8 @@ NU_T = {1.5: 1.4, 1.33: 1.25, 1.2: 1.1}          # ISO tabla 13, por caso
 NA_M20 = {1.5: 46.6, 1.33: 52.4, 1.2: 58.2}        # ISO tabla 16, M20, lg = 40 mm
 NA_M16 = {1.5: 31.5, 1.33: 35.5, 1.2: 39.2}        # ISO tabla 16, M16, lg = 40 mm
 F_M20, F_M16, MU = 155.0, 99.0, 0.3                # tabla 16 (F) y tabla 12 (μ, Fe 360 sin tratar)
-TAU_W = {1.5: 113, 1.33: 127, 1.2: 141}            # tabla 10, filete, corte, Fe 360
+TAU_W = {1.5: 113, 1.33: 127, 1.2: 141}
+B_OREJA, B_HORQ, H_HORQ = 240.0, 240.0, 150.0      # base contra el tubo de oreja y horquilla, con contorno tangente al ojo (D-CR8)            # tabla 10, filete, corte, Fe 360
 CASO = {1.5: 'I', 1.33: 'II', 1.2: 'III'}
 FILAS = []
 
@@ -144,6 +145,12 @@ def item7():
         R = 60.0
         fila('7', 'Ojo de la placa y de la horquilla · tracción en el anillo (R 60)', vn, nom, nu, Fm * 1e3 / (2 * 25.4 * (R - 20.5)), FY(25.4), 'MPa',
              'ISO 5049-1 §5.3 (σ ≤ Rp0,2); método simplificado, sin concentración de tensiones (memoria a desarrollar)')
+        # horquilla: cada chapa PL 1″ lleva F/2 a 150 de la base; con F paralela al tubo la base trabaja a flexión.
+        # Unión a la base con ½V de penetración completa: rige el metal base (ISO 5049-1 §5.3).
+        Mh = Fm / 2 * 1e3 * H_HORQ
+        fila('7', f'Horquilla PL 1″ · flexión en la base ({B_HORQ:g} de largo, ½V pen. completa)', vn, nom, nu,
+             Mh / (25.4 * B_HORQ ** 2 / 6) + Fm / 2 * 1e3 / (25.4 * B_HORQ), FY(25.4), 'MPa',
+             'ISO 5049-1 §5.3 (σ ≤ Rp0,2)', f'|F| entera paralela al tubo y además como tracción (conservador); con la base de 120 daba {(Mh / (25.4 * 120 ** 2 / 6) + Fm / 2 * 1e3 / (25.4 * 120)) / FY(25.4):.2f}')
         # --- agarre superior
         # ojos del lado del redler (x > 0) de los tensores o del cilindro: el extremo de mayor z (la torre queda atrás, z < 0)
         Rv = v10.leer(var)
@@ -195,9 +202,13 @@ def item89():
             R = 2 * d
             fila(num, f'Oreja ({m}) · anillo R {R:g}', vn, r['comb'], r['nu'], Tn * 1e3 / (2 * t * (R - d / 2 - 0.5)), FY(t), 'MPa',
                  'ISO 5049-1 §5.3; método simplificado (memoria a desarrollar)')
-            Lw, a = 2 * 120, 0.7 * 8                     # oreja 120 de base, filete 8 a los dos lados
-            fila(num, f'Oreja ({m}) · filete 8 a ambos lados, 120 de largo', vn, r['comb'], r['nu'], Tn * 1e3 / (Lw * a), TAU_W[r['nu']] * r['nu'], 'MPa',
-                 'ISO 5049-1 tabla 10 (filete, corte), resultante sobre la garganta', 'conservador: toda la fuerza como corte en la garganta')
+            Lo = 160.0 if var == 'T' else 400.0     # ojo a 160 de la base (tensor) o 400 (cilindro)
+            Lw, a = 2 * B_OREJA, 0.7 * 8                 # filete 8 a los dos lados de la base
+            fila(num, f'Oreja ({m}) · filete 8 a ambos lados, {B_OREJA:g} de largo', vn, r['comb'], r['nu'], Tn * 1e3 / (Lw * a), TAU_W[r['nu']] * r['nu'], 'MPa',
+                 'ISO 5049-1 tabla 10 (filete, corte), resultante sobre la garganta',
+                 f'conservador: toda la fuerza como corte en la garganta. La fuerza va en el eje de la oreja; una fuerza transversal en el ojo '
+                 f'(a {Lo:g} de la base) se admite hasta {TAU_W[r["nu"]] * r["nu"] * 2 * a * B_OREJA ** 2 / 6 / Lo / 1e3:.0f} kN ×ν '
+                 f'(con base 120: {TAU_W[r["nu"]] * r["nu"] * 2 * a * 120 ** 2 / 6 / Lo / 1e3:.0f} kN)')
         if var == 'P':
             r = D.peor(var, 'M131', lambda x: -x[2])
             FILAS.append(dict(item='9', chequeo='Cilindro Moro 70008 · tiro a 118 bar (solo regulación, sin carga de servicio)', var=vn, comb='montaje', nu=None,

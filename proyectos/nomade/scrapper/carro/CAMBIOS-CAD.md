@@ -63,20 +63,21 @@ Fuente: RISA V14 (20 dic) con `dim_v10.py V14` → `dim_v14.json` y `testera_cie
 
 ### Común a las dos
 
-- Agarre inferior (pivote): perno Ø40 en horquilla 2 × PL 1″ y placa de enganche PL 1″ (usos 0,2–0,7). Los 4 M20 del fabricante no alcanzan por rozamiento (1,9 T / 2,3 P): **2 topes PL ¾″ × 150 con laina**, soldados a la placa de enganche con filete z8 (2 × 150) y apoyados contra dos cantos opuestos de la placa ⅝″ del fabricante (usos 0,31–0,69).
+- Agarre inferior (pivote): perno Ø40 en horquilla 2 × PL 1″ (base 240 con lados tangentes al R60, tipo gusset, sobre base PL ⅝″ 160 × 280; flexión en la base 0,18) y placa de enganche PL 1″ (usos 0,2–0,7). Los 4 M20 del fabricante no alcanzan por rozamiento (1,9 T / 2,3 P): **2 topes PL ¾″ × 150 con laina**, soldados a la placa de enganche con filete z8 (2 × 150) y apoyados contra dos cantos opuestos de la placa ⅝″ del fabricante (usos 0,31–0,69).
 - Agarre superior: **los mismos 2 topes PL ¾″ × 150 con laina** (los 4 M20 dan 1,33 T / 1,12 P por rozamiento; con topes 0,21–0,45). Los M20 quedan para la tracción (0,03).
 - Nudo del pivote y de la diagonal 50×50 (planos P1 del artefacto): oreja EN-30 agrandada en PL 22 (15,7 kg), con el borde inferior en una sola recta que baja por dentro de la columna hasta el pie de la cartela (y 460 del STEP), diagonal ranurada 23 × 140, sin la cartela G1.
+- Orejas de la torre PL 1″ (tensores y cilindro): base 240 contra el tubo con lados tangentes al R50 (tipo gusset), filete z8 a los dos lados (2 × 240, uso ≤ 0,13). Confirmar en el CAD que los 240 entran en el tubo del nudo.
 - Placas de enganche PL 1″ (los tres agarres): contorno continuo, rectas tangentes a los lóbulos de los ojos y esquinas inferiores R30, sin escalones ni rincones entrantes (planos `enganche_*.pdf`).
 - Bridas tipo 4 M16 10.9: 80×80 en cuadrado de 140 (0,64 T / 0,34 P) y 50×50 en cuadrado de 110 (0,58 / 0,56).
 
 ### Opción tensores
 
-- 4 tensores Green Pin G-6313 de 1″ (2 por lado; WLL 0,57 los de arriba, 0,44 los de abajo). Orejas PL 1″ R 44 con filete 8 a ambos lados (0,08–0,14).
+- 4 tensores Green Pin G-6313 de 1″ (2 por lado; WLL 0,57 los de arriba, 0,44 los de abajo). Orejas PL 1″ R 50, base 240, filete 8 a ambos lados (usos ≤ 0,14).
 - Cartelas de esquina viga transversal 80×80 – columna, PL 8 130 × 200 (planos P2: G5 espejada en z = −750; en z = +750 la hace la EN-30). Hacen falta: la viga 80×80 llega a 0,87 en el carro y a 0,905 en el modelo del puente.
 
 ### Opción pistón
 
-- 2 cilindros Moro 70008 (Ø63,5 × 203, vástago Ø38,1), pernos Ø25, orejas PL 1″ R 50 con filete 8 (0,14–0,26). Regulan solo en el montaje: MONT-2 pide 21,8 kN por cilindro (108 bar en el anular).
+- 2 cilindros Moro 70008 (Ø63,5 × 203, vástago Ø38,1), pernos Ø25, orejas PL 1″ R 50, base 240, filete 8 (usos ≤ 0,23). Regulan solo en el montaje: MONT-2 pide 21,8 kN por cilindro (108 bar en el anular).
 - Traba mecánica por cilindro (D-CR1): 2 planchuelas 2½″ × ½″ en paralelo con el cilindro, 1 M20 10.9 pretensado por planchuela y extremo en coliso 22 × 80 (sección neta 0,24; rozamiento 0,58). En servicio la traba toma hasta 58,6 kN ×ν; el cilindro queda sin presión. **A confirmar en la memoria:** la tabla 12 de la ISO 5049-1 no trata agujeros ovalados.
 - Sin cartelas de esquina: la viga 80×80 llega a 0,58.
 

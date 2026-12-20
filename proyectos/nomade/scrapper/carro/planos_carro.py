@@ -462,14 +462,16 @@ def pivote():
     p.texto((0, -150), 'Vista A (corte por el perno)', 'north')
     # --- vista B, desplazada
     ox = 560
-    p.rect(ox - 150, -80, 300, 80, 'ajena')
-    p.rect(ox - 80, 0, 160, RB, 'nueva')
-    pts = [(ox - 60, RB), (ox + 60, RB), (ox + 60, RB + HP)] + arco((ox, RB + HP), HB, 0, 180) + [(ox - 60, RB + HP)]
+    BH = 240.0                                                                  # base de la horquilla (gusset, D-CR8)
+    p.rect(ox - 200, -80, 400, 80, 'ajena')
+    p.rect(ox - BH / 2 - 20, 0, BH + 40, RB, 'nueva')
+    pts = contorno_tangente([(ox - BH / 2, RB, 0), (ox + BH / 2, RB, 0), (ox, RB + HP, HB)])
     p.pieza(pts, 'nueva')
     p.circ((ox, RB + HP), 20.5)
     p.eje((ox - 80, RB + HP), (ox + 80, RB + HP)); p.eje((ox, RB + HP - 80), (ox, RB + HP + HB + 20))
-    p.cotah((ox - 60, RB + 40), (ox + 60, RB + 40), RB + 40, '120')
-    p.cotav((ox + 60, RB), (ox + 60, RB + HP), ox + 120, '150')
+    p.cotah((ox - BH / 2, RB), (ox + BH / 2, RB), RB + 25, f(BH, 0))
+    p.cotah((ox - BH / 2 - 20, 0), (ox + BH / 2 + 20, 0), -100, f(BH + 40, 0) + ' (base PL ⅝″)', 'below')
+    p.cotav((ox + BH / 2, RB), (ox, RB + HP), ox + BH / 2 + 40, '150')
     p.diam((ox, RB + HP), 20.5, -40, 'Ø41', 1.0)
     p.diam((ox, RB + HP), HB, 45, 'R60', 0.8)
     p.texto((ox, -150), 'Vista B (horquilla de costado)', 'north')
@@ -479,20 +481,21 @@ def pivote():
 
 def oreja():
     p = P('oreja', 25)
-    L, R = 160.0, 40.0
-    p.rect(-80, -100, 80, 200, 'ajena')                    # tubo del nudo, vista
-    pts = [(0, -60), (L - R * 0.6, -60)] + arco((L, 0), R, -110, 110) + [(L - R * 0.6, 60), (0, 60)]
+    L, R = 160.0, 50.0                                    # R50: anillo de dim_v10 (2 × perno Ø25)
+    B = 240.0                                              # base contra el tubo (gusset, D-CR8)
+    p.rect(-80, -170, 80, 340, 'ajena')                    # tubo del nudo, vista
+    pts = contorno_tangente([(0, -B / 2, 0), (0, B / 2, 0), (L, 0, R)])
     p.pieza(pts, 'nueva')
     p.circ((L, 0), 11.5)
     p.eje((-95, 0), (L + R + 25, 0)); p.eje((L, -55), (L, 55))
-    p.filete((0, 60), (1, 0), (0, 1), 8); p.filete((0, -60), (1, 0), (0, -1), 8)
-    p.sold((2, -62), 1.4, -0.9, 'b', 'z6', cola='E70 · K3')
-    p.cotah((0, 60), (L, 0), 95, f(L, 0) + ' (cilindro: 400)')
-    p.cotav((L - R * 0.6, -60), (L - R * 0.6, 60), 70, '120', 'left, yshift=5mm')
+    p.filete((0, B / 2), (1, 0), (0, 1), 8); p.filete((0, -B / 2), (1, 0), (0, -1), 8)
+    p.sold((2, -B / 2 - 2), 1.4, -0.9, 'b', 'z8', cola='E70 · K3 (2 × 240)')
+    p.cotah((0, B / 2), (L, 0), B / 2 + 35, f(L, 0) + ' (cilindro: 400)')
+    p.cotav((0, -B / 2), (0, B / 2), -110, f(B, 0), 'left')
     p.diam((L, 0), 11.5, -50, 'Ø23 tensor · Ø26 cilindro', 1.3)
-    p.diam((L, 0), R, 40, 'R40', 0.7)
-    p.rotulo('tubo del nudo de la torre', (-40, -80), -0.8, -0.5)
-    p.texto((40, -140), '\\textbf{Oreja de la torre} · PL 1″ F-24 en el eje del vínculo · esc. 1:4', 'north')
+    p.diam((L, 0), R, 40, 'R50', 0.7)
+    p.rotulo('tubo del nudo de la torre', (-40, -150), -0.8, -0.5)
+    p.texto((40, -210), '\\textbf{Oreja de la torre} · PL 1″ F-24 en el eje del vínculo · esc. 1:4', 'north')
     return p
 
 
