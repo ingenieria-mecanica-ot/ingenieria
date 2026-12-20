@@ -33,5 +33,6 @@ L += ["", f"Peso testera z = +750 con bloques y motores de 55 kg: {T['total_kg']
       "- TV4 (orejas) sin cambio en ⅜″, con plaquita de ⅛″ entre oreja y pared.",
       "- Peso ≈ 42 kg (hoy 73). Soldado: puntear todo, esquinas por afuera filete 3 mm en tramos salteados; planchuelas salteadas.", "",
       "## 3. Pendiente (no tocar todavía)", "",
-      "- Eje estriado Lentax ↔ DRS: cubo medido en el STEP de Demag con 24 dientes, Ø50 / Ø46, ≈ 36 mm de contacto (parece DIN 5480 N50 × 2 × 24, norma no leída: pedir a Schoss designación, ajuste y material), contrapeso (posición), enganches de la opción elegida (Tensores/Pistón), cartelas de esquina y nudo del pivote (planos P1/P2 del artefacto).", ""]
+      "- Eje estriado Lentax ↔ DRS: cubo medido en el STEP de Demag con 24 dientes, Ø50 / Ø46, ≈ 36 mm de contacto (parece DIN 5480 N50 × 2 × 24, norma no leída: pedir a Schoss designación, ajuste y material), enganches de la opción elegida (Tensores/Pistón), cartelas de esquina y nudo del pivote (planos P1/P2 del artefacto).", "",
+      "- Contrapeso: queda en su posición actual (D-CR6). Si la corrida final pide más estabilidad, se agregan chapas de ajuste de 1100 × 600 sobre las losas (hasta 44 mm, ≈ 2,2 kN) sin tocar el canasto.", ""]
 open('CAMBIOS-CAD.md', 'w', encoding='utf-8').write('\n'.join(L))
