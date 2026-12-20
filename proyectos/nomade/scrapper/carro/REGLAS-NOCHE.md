@@ -4,7 +4,7 @@ Pedido de Fede, 20 dic 00:54 ART: que el trabajo siga toda la noche sin su segui
 Aplica a la sesión en la nube (diseño, cálculos, planos, artefacto) y a la sesión en la PC de Fede (SolidWorks y RISA).
 
 ## Reglas
-1. **Nunca se pisa ni se borra nada de Fede.** CAD: se trabaja sobre una copia `V4_Tensores` / `V4_Pistones` dentro de `10.04-Carro Redler`; V3 y anteriores quedan intactas (solo lectura). RISA: carpetas nuevas `Finales_<fecha>`; los .r3d existentes no se tocan.
+1. **SolidWorks no se toca** (Fede, 01:06): los cambios del CAD los hace su chat de Claude Code con `CAMBIOS-CAD.md`. **Nunca se pisa ni se borra nada de Fede.** RISA: carpetas nuevas `Finales_<fecha>`; los .r3d existentes no se tocan.
 2. **Primero una prueba chica** (una pieza, un modelo) y recién después el lote. Si la prueba falla 2 veces, se para ese frente y se anota por qué.
 3. **Respaldo y log**: cada acción en la PC deja una línea en `C:\ingenieria\...\carro\noche_log.md` (hora, archivo, qué se hizo, resultado).
 4. **Solo lo definido**: el CAD se cambia únicamente según el archivo de cambios del repo (`carro/CAMBIOS-CAD.md`). Nada se inventa en el CAD; lo que no esté definido se anota como pendiente.
