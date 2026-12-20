@@ -173,25 +173,15 @@
   },
   {
    "codigo": "TT-15",
-   "pieza": "Soporte motor, placa",
+   "pieza": "Soporte motor, asiento (sin nervios: el Lentax ocupa todo el espacio de arriba)",
    "cant": 2,
-   "t": 9.52,
+   "t": 15.88,
    "ancho": 240,
    "largo": 320,
-   "kg": 11.5,
-   "estado": "a verificar"
-  },
-  {
-   "codigo": "TT-30",
-   "pieza": "Soporte motor, nervios en los bordes del asiento (triangulares 100 × 240, peso como rectángulo)",
-   "cant": 4,
-   "t": 6.35,
-   "ancho": 100,
-   "largo": 240,
-   "kg": 4.8,
-   "estado": "nuevo"
+   "kg": 19.1,
+   "estado": "HOY"
   }
  ],
- "chapas_kg": 221.7,
- "total_kg": 460.5
+ "chapas_kg": 224.6,
+ "total_kg": 463.4
 }
