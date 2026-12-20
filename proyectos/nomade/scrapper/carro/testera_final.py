@@ -19,13 +19,14 @@ IN = 25.4
 X_BLOQUE = (1080.0, 1420.0)     # bloque DRS (CAD)
 X_INT = 1428.0                  # cara interior de la chapa de extremo = cara exterior del lateral del bloque TT-16/17
 X_FIN = X_INT + 3 * 25.4 / 8    # cara exterior de la chapa de extremo ⅜″ (HOY 1700)
+X_INS = 950.0                   # comienzo del inserto ½″: el taco de diagonal TT-27 (x 958–1198) apoya entero
 X_GARRA = (780.0, 1040.0)       # garra entre columna y rueda (HOY 1440–1700)
 X_NERVIOS = (0.0, 612.5, 1070.0)  # 0 y columnas nuevos; 1070 = TT-05 de hoy; en 1428 hace de diafragma la chapa de extremo
 
 # (código, descripción, cantidad, espesor, ancho, largo, estado)
 PIEZAS = [
-    ('TT-18', 'Ala superior ¼″ (2 tramos de punta + 1 central)', 1, IN/4, 180, 2 * X_INT - 2 * 360, 'a verificar'),
-    ('TT-18I', 'Inserto ½″ sobre bloque, soldado a tope con TT-18', 2, IN/2, 180, 360, 'a verificar'),
+    ('TT-18', 'Ala superior ¼″, tramo central', 1, IN/4, 180, 2 * X_INS, 'a verificar'),
+    ('TT-18I', 'Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18', 2, IN/2, 180, X_INT - X_INS, 'a verificar'),
     ('TT-24', 'Alma interior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
     ('TT-25', 'Alma exterior', 1, 4.8, 220, 2 * X_INT, 'HOY'),
     ('TT-03', 'Ala inferior entre bloques', 1, 4.8, 180, 2 * 1070, 'HOY'),
@@ -34,8 +35,8 @@ PIEZAS = [
     ('TT-10', 'Chapa de extremo (hace de diafragma)', 2, 3 * IN/8, 180, 237.5, 'a verificar'),
     ('TT-16', 'Lateral del bloque, lado exterior', 2, 5 * IN/8, 208, 355.2, 'HOY'),
     ('TT-17', 'Lateral del bloque, lado interior', 2, IN/2, 208, 355.2, 'HOY'),
-    ('TT-26', 'Taco de columna (M16 roscado)', 2, 22.2, 150, 200, 'a verificar'),
-    ('TT-27', 'Taco de diagonal (M16 roscado)', 2, 22.2, 150, 240, 'a verificar'),
+    ('TT-26', 'Taco de columna (M16 roscado), compensa el escalón de 6,35', 2, 28.6, 150, 200, 'a verificar'),
+    ('TT-27', 'Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque', 2, 22.2, 150, 240, 'a verificar'),
     ('TT-11', 'Garra, placa', 2, 5 * IN/8, 260, 317, 'a verificar'),
     ('TT-12', 'Garra, labio', 2, 5 * IN/8, 82, 260, 'a verificar'),
     ('TT-13', 'Garra, suplemento', 2, 6.0, 35, 260, 'HOY'),
@@ -67,7 +68,7 @@ def main():
     for f in filas:
         print(f"{f['codigo']:7} {f['pieza'][:42]:42} {f['cant']} × {f['t']:5} × {f['ancho']:5} × {f['largo']:6}  {f['kg']:6} kg  {f['estado']}")
     print(f'chapas {chapas:.0f} kg (HOY {HOY_CHAPAS:.0f})  total con bloques y motores {tot:.0f} kg (HOY {HOY_KG:.0f}, con motores CAD 101 kg)')
-    json.dump(dict(x_fin=X_FIN, x_garra=X_GARRA, x_nervios=X_NERVIOS, piezas=filas,
+    json.dump(dict(x_fin=X_FIN, x_ins=X_INS, x_garra=X_GARRA, x_nervios=X_NERVIOS, piezas=filas,
                    chapas_kg=round(chapas, 1), total_kg=round(tot, 1)),
               open(os.path.join(os.path.dirname(__file__), 'testera_final.json'), 'w'), ensure_ascii=False, indent=1)
     return chapas, tot

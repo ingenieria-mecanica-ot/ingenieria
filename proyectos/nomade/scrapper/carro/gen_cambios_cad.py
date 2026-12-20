@@ -11,7 +11,9 @@ L = ["# Cambios para el CAD del carro (V3 → V4)", "",
      "- Se eliminan TT-04 (ala inferior de punta), los 2 TT-05 exteriores (x = ±1428) y el tramo de almas y ala superior más allá de x = ±1428.",
      f"- Garras antivuelco (TT-11, TT-12, TT-13, 4 × TE-01) se mudan entre la columna y la rueda: x = {T['x_garra'][0]:.0f}–{T['x_garra'][1]:.0f} (hoy 1440–1700), misma altura y misma z, misma disposición de agujeros en el alma. Sin choques con sólidos de la V3 (controlado); el motor del CAD es superficie: controlar.",
      "- Nervios internos TT-29 nuevos en x = 0 y x = ±612,5 (bajo los tacos de columna), mismo contorno que TT-05.",
-     "- Ala superior: ¼″ con un inserto TT-18I de ½″ × 360 sobre cada bloque (centrado en x = ±1250), soldado a tope a penetración completa con la de ¼″. Los 4 M16 del bloque (274,8 × 65) pasan por el inserto. No se usa suplemento suelto: dos chapas sin unir no trabajan como una de ½″.",
+     "- Ala superior: tramo central TT-18 de ¼″ entre x = ±950 (1900 mm) e insertos TT-18I de ½″ desde x = ±950 hasta la chapa de extremo (478 mm), soldados a tope a penetración completa. Los 4 M16 del bloque (274,8 × 65) y el taco de diagonal TT-27 quedan enteros sobre el inserto. No se usa suplemento suelto: dos chapas sin unir no trabajan como una de ½″.",
+     "- Taco de columna TT-26 de 28,6 mm (antes 22,2) para compensar el escalón de 6,35 entre inserto y tramo central: la columna queda a la misma altura.",
+     "- Taco de diagonal TT-27: 2 agujeros Ø28 sobre los M16 interiores del bloque, para llegar con la llave (sacando la brida de la diagonal). Sirve también para cambiar una rueda.",
      "- TT-28 (22 mm, 2 piezas, solo testera z = −750, lado canasto): sin cambio.", "",
      "| Código | Pieza | Cant. | t (mm) | Ancho | Largo | kg | Estado |", "|---|---|---|---|---|---|---|---|"]
 for p in T['piezas']:

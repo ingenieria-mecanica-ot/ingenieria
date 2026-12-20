@@ -12,13 +12,15 @@ Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z tra
 - Se eliminan TT-04 (ala inferior de punta), los 2 TT-05 exteriores (x = ±1428) y el tramo de almas y ala superior más allá de x = ±1428.
 - Garras antivuelco (TT-11, TT-12, TT-13, 4 × TE-01) se mudan entre la columna y la rueda: x = 780–1040 (hoy 1440–1700), misma altura y misma z, misma disposición de agujeros en el alma. Sin choques con sólidos de la V3 (controlado); el motor del CAD es superficie: controlar.
 - Nervios internos TT-29 nuevos en x = 0 y x = ±612,5 (bajo los tacos de columna), mismo contorno que TT-05.
-- Ala superior: ¼″ con un inserto TT-18I de ½″ × 360 sobre cada bloque (centrado en x = ±1250), soldado a tope a penetración completa con la de ¼″. Los 4 M16 del bloque (274,8 × 65) pasan por el inserto. No se usa suplemento suelto: dos chapas sin unir no trabajan como una de ½″.
+- Ala superior: tramo central TT-18 de ¼″ entre x = ±950 (1900 mm) e insertos TT-18I de ½″ desde x = ±950 hasta la chapa de extremo (478 mm), soldados a tope a penetración completa. Los 4 M16 del bloque (274,8 × 65) y el taco de diagonal TT-27 quedan enteros sobre el inserto. No se usa suplemento suelto: dos chapas sin unir no trabajan como una de ½″.
+- Taco de columna TT-26 de 28,6 mm (antes 22,2) para compensar el escalón de 6,35 entre inserto y tramo central: la columna queda a la misma altura.
+- Taco de diagonal TT-27: 2 agujeros Ø28 sobre los M16 interiores del bloque, para llegar con la llave (sacando la brida de la diagonal). Sirve también para cambiar una rueda.
 - TT-28 (22 mm, 2 piezas, solo testera z = −750, lado canasto): sin cambio.
 
 | Código | Pieza | Cant. | t (mm) | Ancho | Largo | kg | Estado |
 |---|---|---|---|---|---|---|---|
-| TT-18 | Ala superior ¼″ (2 tramos de punta + 1 central) | 1 | 6,35 | 180 | 2136,0 | 19,2 | a verificar |
-| TT-18I | Inserto ½″ sobre bloque, soldado a tope con TT-18 | 2 | 12,7 | 180 | 360 | 12,9 | a verificar |
+| TT-18 | Ala superior ¼″, tramo central | 1 | 6,35 | 180 | 1900,0 | 17,0 | a verificar |
+| TT-18I | Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18 | 2 | 12,7 | 180 | 478,0 | 17,2 | a verificar |
 | TT-24 | Alma interior | 1 | 4,8 | 220 | 2856,0 | 23,7 | HOY |
 | TT-25 | Alma exterior | 1 | 4,8 | 220 | 2856,0 | 23,7 | HOY |
 | TT-03 | Ala inferior entre bloques | 1 | 4,8 | 180 | 2140 | 14,5 | HOY |
@@ -27,8 +29,8 @@ Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z tra
 | TT-10 | Chapa de extremo (hace de diafragma) | 2 | 9,52 | 180 | 237,5 | 6,4 | a verificar |
 | TT-16 | Lateral del bloque, lado exterior | 2 | 15,88 | 208 | 355,2 | 18,4 | HOY |
 | TT-17 | Lateral del bloque, lado interior | 2 | 12,7 | 208 | 355,2 | 14,7 | HOY |
-| TT-26 | Taco de columna (M16 roscado) | 2 | 22,2 | 150 | 200 | 10,5 | a verificar |
-| TT-27 | Taco de diagonal (M16 roscado) | 2 | 22,2 | 150 | 240 | 12,5 | a verificar |
+| TT-26 | Taco de columna (M16 roscado), compensa el escalón de 6,35 | 2 | 28,6 | 150 | 200 | 13,5 | a verificar |
+| TT-27 | Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque | 2 | 22,2 | 150 | 240 | 12,5 | a verificar |
 | TT-11 | Garra, placa | 2 | 15,88 | 260 | 317 | 20,5 | a verificar |
 | TT-12 | Garra, labio | 2 | 15,88 | 82 | 260 | 5,3 | a verificar |
 | TT-13 | Garra, suplemento | 2 | 6,0 | 35 | 260 | 0,9 | HOY |
@@ -36,7 +38,7 @@ Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z tra
 | TT-15 | Soporte motor, placa | 2 | 9,52 | 240 | 320 | 11,5 | a verificar |
 | TT-30 | Soporte motor, nervio | 2 | 6,35 | 100 | 240 | 2,4 | nuevo |
 
-Peso testera z = +750 con bloques y motores de 55 kg: 453 kg (hoy 604 en el CAD). Chapas 214 kg.
+Peso testera z = +750 con bloques y motores de 55 kg: 458 kg (hoy 604 en el CAD). Chapas 219 kg.
 
 - TT-16/TT-17: agujeros laterales Ø35 de los pernos TE-03 con holgura y suplementos, para no forzar el bloque contra los M16 (holgura a definir). Orden de apriete: alinear ruedas, M16 de arriba, después laterales.
 - Soporte del motor: TT-23 de ½″, TT-15 de ⅜″ y nervio TT-30 de ¼″ entre ambas (centrado, perpendicular a las dos).
