@@ -1,5 +1,7 @@
 # Resultados de RISA: carro V14 y puente V22 (20 dic 2026)
 
+> **20 dic, D-CR7 (Fede):** la punta del redler apoyada queda en 0. La advertencia 1, el punto 4 de la conclusión y el despegue delantero de la sección D quedan resueltos: los V14/V22 valen como están.
+
 Datos tal como los reporta RISA-3D V23, sin modelos propios. kN, kN·m, mm. N > 0 es compresión.
 Los esfuerzos ya traen el ν de las combinaciones (I 1,5 · II 1,33 · III 1,2); VU, S y MONT van con ν = 1.
 UC es el uso del code check AISC de RISA: es control, no la verificación por ISO 5049-1 / CIRSOC. A VERIFICAR.
