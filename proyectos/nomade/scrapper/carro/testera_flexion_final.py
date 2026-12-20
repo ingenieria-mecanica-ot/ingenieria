@@ -7,7 +7,7 @@ en la rueda (inserto TT-18I ½″ + almas, sin ala inferior; el bloque DRS no se
 asigna My/Mz a vertical/horizontal; se toma el peor de los dos repartos (lado seguro).
 Criterio ISO 5049-1 (D-65): σ ×ν ≤ Rp0,2 = 235 MPa (F-24, U 500-42); corte τ ≤ 235/√3.
 """
-import math
+import math, sys
 import v10, demandas_v10 as D
 
 FY = 235.0
@@ -49,7 +49,7 @@ def peor(var, m, secs):
 if __name__ == '__main__':
     for k, (A, Wv, Wh) in SEC.items():
         print(f'{k}: A = {A:.0f} mm² ; Wv = {Wv / 1e3:.0f} cm³ ; Wh = {Wh / 1e3:.0f} cm³')
-    for var in ('T12', 'P12'):
+    for var in sys.argv[1:] or ('T12', 'P12'):
         for m in ('M2', 'M4'):
             for nombre, secs in (('rueda', (1, 5)), ('tramo', (2, 3, 4))):
                 s, t, c, sec, N, My, Mz = peor(var, m, secs)
