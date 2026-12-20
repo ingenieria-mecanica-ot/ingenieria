@@ -158,6 +158,30 @@ def arco(c, r, a0, a1, n=24):
     return [(c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
 
+def contorno_tangente(circulos, n=72):
+    """Envolvente convexa de círculos (cx, cy, r): rectas tangentes y arcos, sin escalones ni rincones entrantes
+    (Fede, 20 dic: cambios de geometría continuos y tangentes). r = 0 da una esquina viva."""
+    import math
+    pts = sorted({(round(cx + r * math.cos(2 * math.pi * i / n), 3), round(cy + r * math.sin(2 * math.pi * i / n), 3))
+                  for cx, cy, r in circulos for i in range(n if r else 1)})
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    h = []
+    for seq in (pts, pts[::-1]):
+        k = len(h)
+        for q in seq:
+            while len(h) >= k + 2 and cr(h[-2], h[-1], q) <= 0:
+                h.pop()
+            h.append(q)
+        h.pop()
+    return h
+
+
+def placa_enganche(ojos):
+    """Placa de enganche PL 1″: rectángulo 260 de ancho sobre el patrón del fabricante, esquinas inferiores R30
+    y lóbulos de los ojos unidos por tangentes."""
+    return contorno_tangente([(-W2, 100, 0), (W2, 100, 0), (W2 - 30, -100, 30), (-W2 + 30, -100, 30)] + list(ojos))
+
+
 # ----------------------------------------------------------------------------- 2. eje estriado
 EJE = dict(x0=-53.0, x1=35.0)
 EJE['x2'] = ZC + BI / 2 + TW + 20                # cara exterior del alma del lado motor + 20 de luz al reductor
@@ -369,7 +393,7 @@ def _cotas_topes(p, y_cota):
 
 def enganche_piston():
     p = P('enganche_piston', 25)
-    pts = [(-W2, 100), (W2, 100), (W2, -100), (55, -200)] + arco((0, -200), 55, 0, -180) + [(-55, -200), (-W2, -100)]
+    pts = placa_enganche([(0, -200, 55)])
     p.pieza(pts, 'nueva')
     p.rect(-100, -100, 200, 200, 'sg/oculta')
     _topes(p)
@@ -390,7 +414,7 @@ def enganche_piston():
 def enganche_tensores():
     p = P('enganche_tensores', 25)
     e1, e2 = (-55, -190), (25, -300)
-    pts = [(-W2, 100), (W2, 100), (W2, -100), (70, -300)] + arco(e2, 45, 0, -180) + arco(e1, 45, -60, -180) + [(-W2, -100), (-W2, 100)]
+    pts = placa_enganche([(*e1, 45), (*e2, 45)])
     p.pieza(pts, 'nueva')
     p.rect(-100, -100, 200, 200, 'sg/oculta')
     _topes(p)
@@ -475,7 +499,7 @@ def oreja():
 def enganche_inferior():
     """Placa de enganche inferior (pivote) en vista y corte C-C por los topes."""
     p = P('enganche_inferior', 25)
-    pts = [(-W2, 100), (W2, 100), (W2, -100), (60, -200)] + arco((0, -200), 60, 0, -180) + [(-60, -200), (-W2, -100)]
+    pts = placa_enganche([(0, -200, 60)])
     p.pieza(pts, 'nueva')
     p.rect(-100, -100, 200, 200, 'sg/oculta')
     _topes(p)

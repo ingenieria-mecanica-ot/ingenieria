@@ -65,7 +65,8 @@ Fuente: RISA V14 (20 dic) con `dim_v10.py V14` → `dim_v14.json` y `testera_cie
 
 - Agarre inferior (pivote): perno Ø40 en horquilla 2 × PL 1″ y placa de enganche PL 1″ (usos 0,2–0,7). Los 4 M20 del fabricante no alcanzan por rozamiento (1,9 T / 2,3 P): **2 topes PL ¾″ × 150 con laina**, soldados a la placa de enganche con filete z8 (2 × 150) y apoyados contra dos cantos opuestos de la placa ⅝″ del fabricante (usos 0,31–0,69).
 - Agarre superior: **los mismos 2 topes PL ¾″ × 150 con laina** (los 4 M20 dan 1,33 T / 1,12 P por rozamiento; con topes 0,21–0,45). Los M20 quedan para la tracción (0,03).
-- Nudo del pivote y de la diagonal 50×50 (planos P1 del artefacto): oreja EN-30 agrandada en PL 22, diagonal ranurada 23 × 140, sin la cartela G1.
+- Nudo del pivote y de la diagonal 50×50 (planos P1 del artefacto): oreja EN-30 agrandada en PL 22 (15,7 kg), con el borde inferior en una sola recta que baja por dentro de la columna hasta el pie de la cartela (y 460 del STEP), diagonal ranurada 23 × 140, sin la cartela G1.
+- Placas de enganche PL 1″ (los tres agarres): contorno continuo, rectas tangentes a los lóbulos de los ojos y esquinas inferiores R30, sin escalones ni rincones entrantes (planos `enganche_*.pdf`).
 - Bridas tipo 4 M16 10.9: 80×80 en cuadrado de 140 (0,64 T / 0,34 P) y 50×50 en cuadrado de 110 (0,58 / 0,56).
 
 ### Opción tensores

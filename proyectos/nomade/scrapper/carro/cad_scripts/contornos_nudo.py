@@ -92,7 +92,10 @@ lado = min(b, key=lambda p: p[1])                          # vértice más aleja
 arr = max((p for p in b if p != lado), key=lambda p: p[0])  # vértice superior de la banda
 oreja = [p for p in en30[0] if p[1] >= 743.0]
 k = next(j for j, p in enumerate(oreja) if p == [849.5, 743.3]); oreja = oreja[k:] + oreja[:k]
-nueva = [[460.0, 710.0], lado, arr] + oreja + [[540.0, 710.0]]
+# borde inferior recto (Fede, 20 dic): la chapa baja dentro de la columna hasta el pie de la cartela (y 460) en una sola recta,
+# sin escalón entre la oreja y la cartela; el redondeo de la esquina exterior se corre con ella
+oreja = [[p[0] - 80.0, p[1]] if p[0] < 560.0 else p for p in oreja]
+nueva = [[460.0, 710.0], lado, arr] + oreja
 
 out = dict(
     fuente='STEP 10.04 - Carro Redler - Tensores (19 dic), malla de step_malla.py; plano y–z en x = +612,5',
