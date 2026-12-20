@@ -83,6 +83,17 @@ def control(a, b, Q):
     assert abs(sum(float(l.split()[2]) for l in lb_[:len(Q)]) + sum(Q.values())) < 1e-4
 
 
+def corregir_material(t):
+    """IRAM-IAS U 500-2592: en el modelo, Ry = 310 y Fu = 551,58 (el Fu cargado en la columna de Ry). Pasa a
+    Ry = el del A500 Gr.B de la misma lista y Fu = 310 (D-119). Fy 220 no cambia."""
+    MA = v.bloque(t, '.HR_STEEL_MATERIAL')[3]
+    a500 = [l for l in MA if v.q(l)[0].strip('" ') == 'A500 Gr.B'][0].split('"')[2].split()
+    k = [i for i, l in enumerate(MA) if v.q(l)[0].strip('" ') == 'IRAM-IAS U 500-2592']
+    assert len(k) == 1 and MA[k[0]].count(' 220.000000 -1 310.000000 551.580583 ') == 1, MA
+    MA[k[0]] = MA[k[0]].replace(' -1 310.000000 551.580583 ', ' -1 %s 310.000000 ' % a500[7])
+    return v.poner(t, '.HR_STEEL_MATERIAL', MA)
+
+
 def acero_heb(t):
     """Material «F-24 HEB120» al final de la lista; lo toman el set del HEB120 y sus barras."""
     MA = v.bloque(t, '.HR_STEEL_MATERIAL')[3]
@@ -128,6 +139,7 @@ def uno(a):
         t2, cambios = lb.cargar(t)
         lb.control(t, t2, cambios)
         t = acero_heb(t2)
+    t = corregir_material(t)
     Q, res = pesos(t, dx, var, D)
     t2 = cargar(t, Q)
     control(t, t2, Q)
