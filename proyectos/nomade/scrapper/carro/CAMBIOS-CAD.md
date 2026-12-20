@@ -2,7 +2,7 @@
 
 Fuente: `testera_final.py` / `testera_final.json` y tolva (Fede, 20 dic). Base: ensambles V3 (19 dic 23:44/23:46). Se trabaja sobre una copia V4; V3 no se toca. El **qué** lo fija este archivo; el **cómo** lo decide el chat de SolidWorks con sus reglas (si algo choca con ellas, se frena y se pregunta).
 
-**Estado: A VERIFICAR** — los espesores marcados «a verificar» esperan su cálculo; no fabricar con este archivo.
+**Estado:** espesores cerrados con RISA V14 (`testera_cierre.py`, 20 dic) como dimensionamiento; falta la memoria de cálculo y la revisión independiente antes de fabricar.
 
 Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z transversal. Testera z = +750 (lado motores, afuera); z = −750 es la simétrica sin motores.
 
@@ -19,22 +19,22 @@ Marco del carro: x = eje del riel (desde el centro del carro), y vertical, z tra
 
 | Código | Pieza | Cant. | t (mm) | Ancho | Largo | kg | Estado |
 |---|---|---|---|---|---|---|---|
-| TT-18 | Ala superior ¼″, tramo central | 1 | 6,35 | 180 | 1900,0 | 17,0 | a verificar |
-| TT-18I | Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18 | 2 | 12,7 | 180 | 478,0 | 17,2 | a verificar |
+| TT-18 | Ala superior ¼″, tramo central | 1 | 6,35 | 180 | 1900,0 | 17,0 | verifica V14 (uso 0,87) |
+| TT-18I | Inserto ½″ de punta (bloque y taco de diagonal), soldado a tope con TT-18 | 2 | 12,7 | 180 | 478,0 | 17,2 | verifica V14 (uso 0,93) |
 | TT-24 | Alma interior | 1 | 4,8 | 220 | 2856,0 | 23,7 | HOY |
 | TT-25 | Alma exterior | 1 | 4,8 | 220 | 2856,0 | 23,7 | HOY |
 | TT-03 | Ala inferior entre bloques | 1 | 4,8 | 180 | 2140 | 14,5 | HOY |
 | TT-05 | Diafragma, lado interior del bloque | 2 | 4,8 | 162 | 220 | 2,7 | HOY |
 | TT-29 | Nervio interno (x = 0 y ±612,5) | 3 | 4,8 | 162 | 220 | 4,0 | nuevo |
-| TT-10 | Chapa de extremo (hace de diafragma) | 2 | 9,52 | 180 | 237,5 | 6,4 | a verificar |
+| TT-10 | Chapa de extremo (hace de diafragma) | 2 | 9,52 | 180 | 237,5 | 6,4 | verifica V14 (uso 0,39) |
 | TT-16 | Lateral del bloque, lado exterior | 2 | 15,88 | 208 | 355,2 | 18,4 | HOY |
 | TT-17 | Lateral del bloque, lado interior | 2 | 12,7 | 208 | 355,2 | 14,7 | HOY |
-| TT-26 | Taco de columna (M16 roscado), compensa el escalón de 6,35 | 2 | 28,6 | 150 | 200 | 13,5 | a verificar |
-| TT-27 | Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque | 2 | 22,2 | 150 | 240 | 12,5 | a verificar |
-| TT-11 | Garra, placa | 2 | 15,88 | 260 | 317 | 20,5 | a verificar |
-| TT-12 | Garra, labio | 2 | 15,88 | 82 | 260 | 5,3 | a verificar |
+| TT-26 | Taco de columna (M16 roscado), compensa el escalón de 6,35 | 2 | 28,6 | 150 | 200 | 13,5 | verifica V14 (M16 0,08; rosca) |
+| TT-27 | Taco de diagonal (M16 roscado) + 2 Ø28 de acceso a los M16 del bloque | 2 | 22,2 | 150 | 240 | 12,5 | verifica V14 (M16 0,47; rosca) |
+| TT-11 | Garra, placa | 2 | 15,88 | 260 | 317 | 20,5 | verifica V14 (uso 0,05) |
+| TT-12 | Garra, labio | 2 | 15,88 | 82 | 260 | 5,3 | verifica V14 (uso 0,05) |
 | TT-13 | Garra, suplemento | 2 | 6,0 | 35 | 260 | 0,9 | HOY |
-| TT-23 | Soporte motor, base | 2 | 12,7 | 216,8 | 240 | 10,4 | a verificar |
+| TT-23 | Soporte motor, base | 2 | 12,7 | 216,8 | 240 | 10,4 | verifica (uso 0,98, cota superior) |
 | TT-15 | Soporte motor, asiento (sin nervios: el Lentax ocupa todo el espacio de arriba) | 2 | 15,88 | 240 | 320 | 19,1 | HOY |
 
 Peso testera z = +750 con bloques y motores de 55 kg: 463 kg (hoy 604 en el CAD). Chapas 225 kg.
