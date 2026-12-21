@@ -24,7 +24,8 @@ def main():
     for c, (D, d) in CIL.items():
         Ap, Aa = A(D), A(D) - A(d)
         out[c] = dict(Ap=Ap, Aa=Aa, p_mont=Fm * 1e3 / Aa, uso_rec=Fm * 1e3 / Aa / P_REC,
-                      p_serv_sin_nu=Fs / 1.2 * 1e3 / Aa, cc_mm=2 * Aa / 1e3)
+                      p_serv_sin_nu=Fs / 1.2 * 1e3 / Aa, cc_mm=2 * Aa / 1e3,
+                      p_un_solo_cil=2 * Fm * 1e3 / Aa)   # carga descentrada: uno solo toma las dos (Power & Motion, Book 2 cap. 22)
     # par compensado en serie: anular del 70009 alimenta el pistón del 70008; las dos cargas tiran (tracción)
     a9, p8 = out['70009']['Aa'], out['70008']['Ap']
     px = Fm * 1e3 / a9                                           # cámara intermedia (sostiene al 70009)
