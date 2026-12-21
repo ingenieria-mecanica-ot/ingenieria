@@ -52,5 +52,13 @@ Larguero superior igual al inferior (tubo 120×120×6,35) con una planchuela sol
 - A verificar: flexión local de la planchuela entre las paredes del tubo (107 mm) bajo la rueda; fatiga de los filetes bajo la rueda; W inferior −15 % frente al HEB.
 - Alternativa más liviana: el tubo solo, con la barra encima de una pared (el tubo cerrado toma la torsión). Necesita planchuelas laterales aparte para los topes y la garra.
 
+## Ideas V2 para fabricar más simple (Fede, 21 dic)
+Fede: la planchuela complica; las chapas del HEB (R-ALA, R-AL, cartelas G8/G9, 168 topes, grapas, empalme roscado de 1¼″) agregan peso y trabajo de operario. Ideas, en orden de impacto:
+
+1. **Riel comercial con grapas abulonadas en lugar de la barra □2¼″ + topes + grapas.** Riel de puente grúa con patín (por ejemplo DIN 536 A45, ≈ 22 kg/m, contra 25,6 kg/m de la barra; peso de catálogo a confirmar), sujeto con grapas comerciales regulables atornilladas al ala del HEB. Sin soldadura sobre el ala (saca el detalle de fatiga de los topes), alineación por regulación de la grapa, recambio sin amoladora. A verificar: rueda Demag DRS sobre la cabeza del A45 y el agujereado del ala.
+2. **Nudos sin chapas de ala.** Barras que llegan al eje del alma del HEB y un ala que no necesite refuerzo en los nudos. Cerrar el criterio con la corrida de la V2; elimina R-ALA, R-AL y cartelas G8/G9.
+3. **Juntas de tramo como la foto.** 3 tramos de 3-4-3 paneles (6,15 / 8,2 / 6,15 m, entran en el camión de 13 m). Arriba el HEB va a tope (siempre comprimido) con cubrejuntas en el alma; sin chapa roscada de 1¼″.
+4. **Cordón inferior de sección abierta (opcional).** Permite abulonar las cubrejuntas sin chapas roscadas dentro del tubo.
+
 ## Para pasar de idea a diseño
 Modelo de RISA con la nueva geometría; tabla de normas (empalmes por contacto y abulonados); límite del camión; esquemas 3D HOY / PROPUESTA.
