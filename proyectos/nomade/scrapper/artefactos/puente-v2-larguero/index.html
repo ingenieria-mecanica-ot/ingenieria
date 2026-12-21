@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puente V2: larguero superior sin HEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+p{margin:0 0 10px;max-width:72ch}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+header .marca{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#tema{font-size:12px;padding:3px 9px}
+.averif{border:1px solid var(--warn);border-left:4px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel));border-radius:6px;padding:8px 12px;font-size:13.5px;margin:0 0 14px}
+.averif b{font-family:var(--font-display);letter-spacing:.04em}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell.alt{border-left-color:var(--muted)}.dcell.pend{border-left-color:var(--warn)}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95;transform:translate(-50%,-50%)}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card button{align-self:flex-start}
+.small{font-size:13px;color:var(--muted)}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="marca"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg=="><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
+<p class="averif" role="note"><b>IDEA CONCEPTUAL · CONTIENE SUPUESTOS A VERIFICAR</b> · Geometría esquemática (sin CAD). Sin corrida de RISA de la V2. Datos del riel A45 tomados de memoria, a confirmar en catálogo. El puente actual no cambia.</p>
+<h1>Puente V2: larguero superior sin HEB</h1>
+<div class="sub">Scrapper · larguero superior, riel del carro y garra antivuelco · ideas de fabricación para la V2 · 21 dic 2026</div>
+<div class="decision">
+  <div class="dcell"><b>Recomendada</b><span>P1: tubo igual al inferior + riel comercial A45 con grapas de ángulo. Sin topes, sin chapas en el ala.</span></div>
+  <div class="dcell alt"><b>Alternativa</b><span>P2: tubo igual al inferior + la barra □2¼″ y los topes de hoy.</span></div>
+  <div class="dcell pend"><b>Lo que decide</b><span>Rigidez: el tubo 120 tiene 32 % menos inercia que el HEB 120. Si la corrida V2 no alcanza, tubo 140×140×6,35.</span></div>
+</div>
+</header>
+
+<div class="viewer">
+  <div class="row"><span class="lbl">Opción</span>
+    <button data-op="hoy">HOY · HEB 120</button>
+    <button data-op="p1" class="on">P1 · tubo + riel A45</button>
+    <button data-op="p2">P2 · tubo + barra □2¼″</button>
+  </div>
+  <div class="row"><span class="lbl">Vista</span>
+    <button data-vw="iso" class="on">Isométrica</button>
+    <button data-vw="corte">Corte (a lo largo del puente)</button>
+    <button data-vw="abajo">Desde abajo</button>
+    <label><input type="checkbox" id="rueda" checked> Rueda y garra del carro</label>
+  </div>
+  <div id="v" role="img" aria-label="Visor 3D del larguero superior"></div>
+  <div id="info"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:#8f9aa4"></i>Estructura del puente</span>
+    <span><i class="sw" style="background:#3f4a55"></i>Riel o barra de rodadura</span>
+    <span><i class="sw" style="background:#d85a30"></i>Piezas que se sueldan sobre el larguero</span>
+    <span><i class="sw" style="background:#2b5fa8"></i>Carro: rueda y garra</span>
+  </div>
+</div>
+
+<h2>Opciones</h2>
+<div class="cards">
+  <div class="card">
+    <div class="hd"><h3>HOY · HEB 120</h3><span class="pill p-warn">en producción</span></div>
+    <ul>
+      <li>Barra □2¼″ SAE 1045 con 168 topes de ⅝″ soldados al ala y grapas de sujeción.</li>
+      <li>Chapas en el ala en cada nudo (R-ALA, R-AL, cartelas G8/G9): peso, trabajo de operario y detalles K4 a fatiga.</li>
+      <li>Garra bajo el ala inferior exterior.</li>
+    </ul>
+    <button data-op="hoy">Ver en 3D</button>
+  </div>
+  <div class="card rec">
+    <div class="hd"><h3>P1 · tubo + riel A45 con grapas</h3><span class="pill p-ok">recomendada</span></div>
+    <ul>
+      <li>Larguero = tubo 120×120×6,35, el mismo del cordón inferior: nudos tubo–tubo, sin chapas en el ala.</li>
+      <li>Riel comercial A45: el patín de 125 mm apoya sobre las dos paredes del tubo; la carga de rueda baja directo por las paredes.</li>
+      <li>Grapas de ángulo soldadas al costado del tubo cada 1 m, que pisan el patín: sujeción lateral y vertical en una sola pieza (84 por puente en lugar de 168 topes + grapas).</li>
+      <li>Garra bajo el canto inferior exterior del tubo.</li>
+      <li>A verificar: rueda Demag DRS 200 sobre la cabeza de 45 mm; rigidez del tubo (si no alcanza, 140×140×6,35).</li>
+    </ul>
+    <button data-op="p1">Ver en 3D</button>
+  </div>
+  <div class="card">
+    <div class="hd"><h3>P2 · tubo + barra □2¼″</h3><span class="pill p-warn">alternativa</span></div>
+    <ul>
+      <li>Larguero = tubo 120×120×6,35; nudos tubo–tubo, sin chapas en el ala.</li>
+      <li>Se mantiene el sistema de rodadura de hoy: barra □2¼″, 168 topes y grapas.</li>
+      <li>La barra de 57 mm carga en el medio de la pared superior (107 mm entre paredes): flexión local a verificar.</li>
+      <li>Garra bajo el canto inferior exterior del tubo.</li>
+    </ul>
+    <button data-op="p2">Ver en 3D</button>
+  </div>
+</div>
+
+<h2>Números (por puente, dos largueros de 20,5 m)</h2>
+<div class="tbl"><table>
+<thead><tr><th>Concepto</th><th>HOY</th><th>P1</th><th>P2</th></tr></thead>
+<tbody>
+<tr><td>Larguero</td><td>HEB 120</td><td>Tubo 120×120×6,35 (o 140×140×6,35)</td><td>Tubo 120×120×6,35</td></tr>
+<tr><td>Inercia \(I\) del larguero (cm⁴)</td><td class="n">864</td><td class="n">587 (964)</td><td class="n">587</td></tr>
+<tr><td>Larguero + riel (kg/m)</td><td class="n">52,3</td><td class="n">43,9 (47,9)</td><td class="n">47,4</td></tr>
+<tr><td>Larguero + riel por puente (kg)</td><td class="n">2144</td><td class="n">1800 (1964)</td><td class="n">1943</td></tr>
+<tr><td>Piezas soldadas sobre el larguero</td><td>168 topes + grapas + chapas de nudo</td><td class="n">84 grapas</td><td>168 topes + grapas</td></tr>
+<tr><td>Chapas de nudo en el larguero</td><td><span class="pill p-bad">sí</span></td><td><span class="pill p-ok">no</span></td><td><span class="pill p-ok">no</span></td></tr>
+</tbody></table></div>
+<p class="small">Pesos y propiedades por código: HEB 120 26,7 kg/m; tubo 120 21,8 kg/m; tubo 140 25,8 kg/m; barra □2¼″ 25,6 kg/m; A45 22,1 kg/m (SUPUESTO, catálogo a confirmar). No incluye el peso de topes, grapas ni chapas.</p>
+
+<h2>Pendiente para pasar a diseño</h2>
+<ul class="small">
+  <li>Corrida de RISA de la V2 con el larguero nuevo (esfuerzos, fatiga y flecha).</li>
+  <li>Catálogo del riel A45: medidas, peso, material y compatibilidad con la rueda Demag DRS 200.</li>
+  <li>Garra contra el canto del tubo: luz libre entre las diagonales y el borde exterior de la cara inferior.</li>
+  <li>Detalle de las grapas de ángulo (fatiga del filete en la pared del tubo).</li>
+</ul>
+
+<details class="hist"><summary>Ideas descartadas</summary>
+<p class="small">Tubo + planchuela soldada arriba (180×9,5 o 200×12,7): descartada por complicar la fabricación (15–21 dic).</p>
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const host=document.getElementById('v'),info=document.getElementById('info');
+if(!window.THREE){info.textContent='No se pudo cargar three.js: el visor 3D no está disponible.';return;}
+const W=()=>host.clientWidth,H=()=>host.clientHeight;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W(),H());host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,-10000,10000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9099,.95));
+const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(600,900,700);scene.add(dl);
+const M=c=>new THREE.MeshLambertMaterial({color:c});
+const C={est:M(0x8f9aa4),riel:M(0x3f4a55),pz:M(0xd85a30),car:M(0x2b5fa8),rueda:M(0x29425f),elim:M(0xb0372b)};
+const LEN=2050;
+// perfil (z,y) extruido a lo largo de X entre x0 y x1
+function ext(pts,x0,x1,mat,holes){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));
+ (holes||[]).forEach(h=>s.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1])))));
+ const g=new THREE.ExtrudeGeometry(s,{depth:x1-x0,bevelEnabled:false});
+ // rotación −90° en Y: x de la forma -> z global; extrusión -> −x global, por eso arranca en x1
+ const m=new THREE.Mesh(g,mat);m.rotation.y=-Math.PI/2;m.position.x=x1;return m;}
+// caja por mínimo y máximo
+function box(a,b,mat){const g=new THREE.BoxGeometry(b[0]-a[0],b[1]-a[1],b[2]-a[2]);const m=new THREE.Mesh(g,mat);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);return m;}
+function rect(z0,y0,z1,y1){return [[z0,y0],[z1,y0],[z1,y1],[z0,y1]];}
+function tuboSec(B,t){return {o:rect(-B/2,-B,B/2,0),i:rect(-B/2+t,-B+t,B/2-t,-t)};}
+// barra hueca cuadrada entre dos puntos
+function tuboBarra(p,q,B,mat){const d=new THREE.Vector3().subVectors(q,p),L=d.length();
+ const g=new THREE.BoxGeometry(B,L,B);const m=new THREE.Mesh(g,mat);m.position.copy(p).add(q).multiplyScalar(.5);
+ m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;}
+function prisma(pts,x0,x1,mat){ // pts en (z,y) como ext
+ return ext(pts,x0,x1,mat);}
+const grupos={};
+function comunes(g,Bh){ // montante, diagonal y transversal cortados (esquemáticos)
+ g.add(tuboBarra(new THREE.Vector3(0,-Bh,0),new THREE.Vector3(0,-Bh-650,0),50,C.est));
+ g.add(tuboBarra(new THREE.Vector3(40,-Bh,0),new THREE.Vector3(40+560,-Bh-650,0),80,C.est));
+ g.add(tuboBarra(new THREE.Vector3(0,-Bh/2,-Bh/2),new THREE.Vector3(0,-Bh/2,-650),80,C.est));
+}
+function carro(g,yR,zG,yG){ // rueda Ø200 sobre el riel y garra bajo el canto
+ const r=new THREE.Group();
+ const w=new THREE.Mesh(new THREE.CylinderGeometry(100,100,60,40),C.rueda);w.rotation.x=Math.PI/2;w.position.set(1250,yR+100,0);r.add(w);
+ [-36,36].forEach(z=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(112,112,12,40),C.rueda);f.rotation.x=Math.PI/2;f.position.set(1250,yR+100,z);r.add(f);});
+ // garra en C: placa vertical exterior + uña horizontal bajo el canto
+ const xg0=1500,xg1=1700;
+ r.add(box([xg0,yG-20,zG],[xg1,yR+80,zG+20],C.car));
+ r.add(box([xg0,yG-20,zG-45],[xg1,yG,zG+20],C.car));
+ r.userData.garra=true;g.add(r);return r;}
+// ---------- HOY ----------
+(function(){const g=new THREE.Group();
+ const h=120,b=120,tw=6.5,tf=11;
+ g.add(ext([[-b/2,-h],[b/2,-h],[b/2,-h+tf],[tw/2,-h+tf],[tw/2,-tf],[b/2,-tf],[b/2,0],[-b/2,0],[-b/2,-tf],[-tw/2,-tf],[-tw/2,-h+tf],[-b/2,-h+tf]],0,LEN,C.est));
+ const s=57.15; g.add(box([0,0,-s/2],[LEN,s,s/2],C.riel));
+ for(let x=150;x<LEN;x+=500){[1,-1].forEach(k=>g.add(box([x-100,0,k>0?s/2+2:-s/2-2-15.9],[x+100,15.9,k>0?s/2+2+15.9:-s/2-2],C.pz)));}
+ // chapas de nudo (esquemáticas): rigidizadores entre alas y cartela bajo el ala
+ [1,-1].forEach(k=>g.add(box([-3,-h+tf,k>0?tw/2:-b/2+4],[3,-tf,k>0?b/2-4:-tw/2],C.elim)));
+ g.add(ext([[-3,-h],[3,-h],[3,-h-90],[-3,-h-90]].map(p=>[p[0],p[1]]),-140,140,C.elim));
+ comunes(g,h);
+ g.userData={yR:s,zG:b/2+8,yG:-h,lab:[
+  ['Barra □2¼″',[LEN-200,s+10,0]],['168 topes ⅝″',[650,30,-75]],['HEB 120',[350,-60,70]],
+  ['Chapas de nudo (R-ALA, cartelas)',[0,-h-300,0]],['Garra bajo el ala',[1600,-h-40,110]]],
+  txt:'<b>HOY:</b> HEB 120 con la barra □2¼″ y 168 topes soldados al ala. En cada nudo, chapas en el ala (rojo, esquemáticas). La garra engancha bajo el ala inferior exterior.'};
+ carro(g,s,b/2+8,-h);grupos.hoy=g;})();
+// ---------- P1 ----------
+(function(){const g=new THREE.Group();const B=120,t=6.35,T=tuboSec(B,t);
+ g.add(ext(T.o,0,LEN,C.est,[T.i]));
+ // riel A45 esquemático: patín 125×12, alma 24, cabeza 45, alto 55
+ g.add(ext([[-62.5,0],[62.5,0],[62.5,12],[12,20],[12,31],[22.5,33],[22.5,55],[-22.5,55],[-22.5,33],[-12,31],[-12,20],[-62.5,12]],0,LEN,C.riel));
+ // grapas de ángulo cada 1 m: ala vertical soldada al costado del tubo, ala horizontal que pisa el patín
+ for(let x=500;x<LEN;x+=1000){[1,-1].forEach(k=>{
+  g.add(box([x-40,-45,k>0?B/2:-B/2-6.35],[x+40,18.35,k>0?B/2+6.35:-B/2],C.pz));
+  g.add(box([x-40,12,k>0?50:-B/2-6.35],[x+40,18.35,k>0?B/2+6.35:-50],C.pz));});}
+ comunes(g,B);
+ g.userData={yR:55,zG:B/2+20,yG:-B,lab:[
+  ['Riel A45',[LEN-200,62,0]],['Grapa de ángulo (cada 1 m)',[1500,40,120]],['Tubo 120×120×6,35',[350,-60,75]],
+  ['Nudo tubo–tubo, sin chapas',[0,-B-300,0]],['Garra bajo el canto del tubo',[1600,-B-40,115]]],
+  txt:'<b>P1:</b> el mismo tubo del cordón inferior. El patín de 125 mm del riel A45 apoya sobre las dos paredes del tubo. Grapas de ángulo cada 1 m (naranja) lo sujetan de costado y hacia arriba: reemplazan topes y grapas. Nudos tubo–tubo, sin chapas.'};
+ carro(g,55,B/2+20,-B);grupos.p1=g;})();
+// ---------- P2 ----------
+(function(){const g=new THREE.Group();const B=120,t=6.35,T=tuboSec(B,t);
+ g.add(ext(T.o,0,LEN,C.est,[T.i]));
+ const s=57.15; g.add(box([0,0,-s/2],[LEN,s,s/2],C.riel));
+ for(let x=150;x<LEN;x+=500){[1,-1].forEach(k=>g.add(box([x-100,0,k>0?s/2+2:-s/2-2-15.9],[x+100,15.9,k>0?s/2+2+15.9:-s/2-2],C.pz)));}
+ comunes(g,B);
+ g.userData={yR:s,zG:B/2+20,yG:-B,lab:[
+  ['Barra □2¼″',[LEN-200,s+10,0]],['168 topes ⅝″',[650,30,-75]],['Tubo 120×120×6,35',[350,-60,75]],
+  ['Nudo tubo–tubo, sin chapas',[0,-B-300,0]],['Garra bajo el canto del tubo',[1600,-B-40,115]]],
+  txt:'<b>P2:</b> el mismo tubo del cordón inferior, con la barra □2¼″ y los topes de hoy. Nudos tubo–tubo, sin chapas. La barra carga en el medio de la pared superior: hay que verificar la flexión local de esa pared.'};
+ carro(g,s,B/2+20,-B);grupos.p2=g;})();
+Object.values(grupos).forEach(g=>{g.visible=false;scene.add(g);});
+// rótulos
+const labs=[];function setLabs(g){labs.forEach(l=>l.el.remove());labs.length=0;
+ g.userData.lab.forEach(([t,p])=>{const el=document.createElement('div');el.className='lb';el.textContent=t;host.appendChild(el);labs.push({el,p:new THREE.Vector3(...p)});});}
+// cámara orbital simple
+let op='p1',th=0.85,ph=0.42,zoom=1,target=new THREE.Vector3(900,-150,0);
+const vistas={iso:[0.85,0.42,new THREE.Vector3(900,-150,0),1],corte:[0.001,0.02,new THREE.Vector3(2050,-40,0),1.8],abajo:[0.6,-0.55,new THREE.Vector3(700,-200,0),1.1]};
+function place(){const R=4000;cam.position.set(target.x+R*Math.cos(ph)*Math.cos(th),target.y+R*Math.sin(ph),target.z+R*Math.cos(ph)*Math.sin(th));cam.lookAt(target);
+ const a=W()/H(),hh=700/zoom;cam.left=-hh*a;cam.right=hh*a;cam.top=hh;cam.bottom=-hh;cam.updateProjectionMatrix();}
+function draw(){renderer.render(scene,cam);const v=new THREE.Vector3();
+ labs.forEach(l=>{v.copy(l.p).project(cam);l.el.style.left=((v.x+1)/2*W())+'px';l.el.style.top=((1-v.y)/2*H())+'px';l.el.style.display=Math.abs(v.x)>1.05||Math.abs(v.y)>1.05?'none':'';});}
+function show(o){op=o;Object.entries(grupos).forEach(([k,g])=>g.visible=k===o);setLabs(grupos[o]);
+ grupos[o].children.forEach(c=>{if(c.userData.garra)c.visible=document.getElementById('rueda').checked;});
+ info.innerHTML=grupos[o].userData.txt;document.querySelectorAll('[data-op]').forEach(b=>b.classList.toggle('on',b.dataset.op===o));draw();}
+document.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.op);if(b.closest('.card'))host.scrollIntoView({behavior:'smooth',block:'center'});}));
+document.querySelectorAll('[data-vw]').forEach(b=>b.addEventListener('click',()=>{const [a,c,t,z]=vistas[b.dataset.vw];th=a;ph=c;target=t.clone();zoom=z;
+ document.querySelectorAll('[data-vw]').forEach(x=>x.classList.toggle('on',x===b));place();draw();}));
+document.getElementById('rueda').addEventListener('change',()=>show(op));
+let drag=null;host.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId);});
+host.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*0.008;ph=Math.max(-1.4,Math.min(1.4,ph+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];place();draw();});
+host.addEventListener('pointerup',()=>drag=null);
+host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(6,zoom*(e.deltaY<0?1.12:1/1.12)));place();draw();},{passive:false});
+addEventListener('resize',()=>{renderer.setSize(W(),H());place();draw();});
+place();show('p1');
+})();
+</script>
+<script>{const r=document.documentElement,b=document.getElementById('tema'),
+ osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,
+ txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+ b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();});txt();}</script>
+</body>
+</html>
