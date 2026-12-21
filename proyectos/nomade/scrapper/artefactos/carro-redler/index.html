@@ -322,7 +322,7 @@ const rs=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspe
 </script>
 <!--MEC:FIN-->
 <h3 style="margin-top:14px">Cilindros y circuito hidráulico (opción pistón)</h3>
-<div class="box"><b>Recomendación:</b> 2 cilindros <b>iguales Moro 70009</b> (76,2 × 203 × 42) en paralelo, cada uno con su válvula de bloqueo doble pilotada montada en el cilindro, y la bomba de mano 60133. Regulan solo en el montaje; en servicio carga la traba mecánica y los cilindros quedan descomprimidos o se retiran. No se usa el par compensado en serie (70009 + 70008 de la cotización).</div>
+<div class="box"><b>Recomendación:</b> 2 cilindros <b>iguales Moro 70009</b> (76,2 × 203 × 42) alimentados en paralelo por la bomba de mano 60133, cada uno con su válvula de bloqueo doble pilotada y su llave de paso. La altura la fija la traba, con la misma escala grabada en los dos lados. Regulan solo en el montaje; en servicio carga la traba mecánica y los cilindros quedan descomprimidos o se retiran. No se usa el par compensado en serie (70009 + 70008 de la cotización).</div>
 <div class="tbl"><table class="small"><thead><tr><th>Qué se verifica</th><th class="n">70008 (63,5 × 38,1)</th><th class="n">70009 (76,2 × 42)</th><th>Origen</th></tr></thead><tbody>
 <tr><td>Área de pistón / anular</td><td class="n">3167 / 2027 mm²</td><td class="n">4560 / 3175 mm²</td><td>Fabricante (catálogo Moro rubro 7, pág. 7)</td></tr>
 <tr><td>Signo de la fuerza en el vínculo</td><td colspan="2" class="n">siempre tracción: mínimo 21,4 kN en todas las combinaciones (I, II, III y montaje)</td><td>Modelo estructural RISA V14 (M131/M132)</td></tr>
@@ -335,13 +335,21 @@ const rs=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspe
 <tr><td>Carrera: 633,5 ± 30,6 mm</td><td colspan="2" class="n">603–664 dentro de 520–723</td><td>catálogo pág. 7; regulación ±65 en la punta</td></tr>
 <tr><td>Resolución con la bomba (25 cc por bombeada, 2 cilindros)</td><td class="n">≈ 6 mm</td><td class="n">≈ 4 mm</td><td>Fabricante (bombas, pág. 10)</td></tr>
 </tbody></table></div>
-<div class="box small"><b>Cómo se regula y se traba (cada montaje).</b>
-<ol>
-<li>Con la traba floja, bombear de a pocos milímetros, alternando lados con la llave de cada cilindro y midiendo la altura de los dos lados.</li>
-<li>Cerrar las válvulas de bloqueo y apretar los M20 de la traba.</li>
-<li>Abrir los cilindros a tanque, o sacarlos, para que el aceite no comparta la carga. Encerrado en paralelo con la traba, el aceite sube de presión con la carga y con el calor.</li>
-</ol>
-<b>Comprar aparte</b> (no figuran en los catálogos de Moro): 2 válvulas de bloqueo doble pilotadas, 1 manómetro 0–250 bar, mangueras con acoples rápidos, llaves de paso por cilindro y adaptadores de ½″ NPT (cilindro) a ⅜″ BSP (bomba). <b>Cotización:</b> cambiar el 70008 por un segundo 70009.<br>
+<div class="box small"><b>Por qué no el par compensado (en serie).</b> El aceite que sale del primer cilindro entra al segundo, por eso el área anular del primero tiene que ser igual al área de pistón del segundo (70009 → 70008: 3175 ≈ 3167 mm²). Con dos iguales en serie el segundo recorre solo el 70 % del primero. Funciona con cargas que empujan; acá las dos cargas <b>tiran</b>:
+<ul><li>Para acortar, las presiones se suman: la bomba necesita 215 bar, más que los 157 de máximo continuo.</li>
+<li>Para alargar, la carga arrastra y la cámara entre los dos cilindros queda en depresión (−69 bar teóricos): cavita y hace falta una válvula de contrabalance.</li>
+<li>Las fugas internas desfasan los cilindros, y el sistema solo se re-sincroniza llegando a fin de carrera. Acá se regula a mitad de carrera.</li></ul></div>
+<div class="box small"><b>Cómo se sabe que los dos lados quedan a la misma altura.</b> No lo asegura el aceite: lo asegura la traba.
+<ol><li>Las dos cargas son casi iguales (21,4 y 21,8 kN) y el redler une las dos puntas. Con una sola bomba y los dos cilindros en paralelo, se mueven juntos. Si uno se adelanta, el redler se tuerce y frena a ese lado.</li>
+<li>Las dos trabas llevan la misma escala grabada (marca cada 5 mm junto al coliso). Se regula hasta que los dos lados marquen lo mismo y se confirma con un nivel en la punta.</li>
+<li>Si un lado quedó corrido, se cierra la llave del otro cilindro y se corrige solo ese lado.</li></ol></div>
+<div class="box small"><b>Circuito (solo para el montaje, nada queda en servicio).</b>
+<ol><li>Bomba de mano doble efecto Moro 60133 (palanca de inversión, 300 bar, depósito 5 l), con manómetro 0–250 bar a la salida.</li>
+<li>Dos mangueras con acople rápido hasta una T, y de ahí una rama a cada cilindro, con una llave de paso por rama.</li>
+<li>En cada cilindro, una válvula de bloqueo doble pilotada atornillada en los dos puertos: sostiene la carga si se suelta la bomba o se corta una manguera.</li>
+<li>Después de trabar: llaves abiertas y bomba a descarga, o se desacoplan las mangueras y se retiran los cilindros. Si el aceite queda encerrado en paralelo con la traba, comparte la carga y sube de presión con la temperatura.</li></ol>
+No hace falta control eléctrico ni sensores: la operación es manual, lenta, y solo en el montaje.<br>
+<b>Normas que aplican</b> (no están en la bibliografía; sin leer): ISO 4413:2010 (reglas generales y de seguridad de sistemas hidráulicos) e ISO/TS 13725:2021 (pandeo de cilindros; acá no aplica porque el vástago siempre está tirado).<br>
 <b>Abierto:</b> diferencia máxima de altura entre los dos lados al regular (la define el responsable o una corrida de RISA); perno y horquilla del 70009 (el vástago es Ø42: confirmar con Moro que sigue el perno Ø25 y el ojo Ø26 de la lengua).</div>
 <h3 id="jcad" style="margin:22px 0 8px">Unión regulable: datos para el CAD (cilindro y tensores)</h3>
 <p>Datos de catálogo para modelar en SolidWorks las piezas comerciales que no tienen STEP. Modelo estructural de referencia: RISA V10 (Fede, 17/12), variantes <b>Piston</b> y <b>Tensores</b>. Geometría de orejas esquemática: espesores, agujeros y soldaduras <b>a verificar</b> (unión sin calcular).</p>

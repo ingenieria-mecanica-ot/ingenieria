@@ -30,6 +30,10 @@ def main():
     px = Fm * 1e3 / a9                                           # cámara intermedia (sostiene al 70009)
     pB = (Fm * 1e3 + px * p8) / out['70008']['Aa']               # bomba al anular del 70008
     out['serie'] = dict(ratio=a9 / p8, p_intermedia=px, p_bomba=pB)
+    # sacando vástagos en serie con las cargas tirando: la carga arrastra; la cámara intermedia quedaría en depresión
+    out['serie']['p_intermedia_saliendo'] = -Fm * 1e3 / p8          # < 0: cavita, hace falta válvula de contrabalance
+    # dos cilindros iguales en serie: el segundo recorre Aa/Ap del primero
+    out['serie']['recorrido_2do_iguales_9'] = out['70009']['Aa'] / out['70009']['Ap']
     # traba: 2 planchuelas 2½″ × ½″ F-24, articuladas, largo entre pernos L_PROP (si alguna vez se comprimiera)
     b, t, E, Fy = 63.5, 12.7, 200000.0, 235.0
     I, Ag = b * t ** 3 / 12, b * t
