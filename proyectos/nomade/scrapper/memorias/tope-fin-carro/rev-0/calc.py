@@ -118,6 +118,10 @@ T_U = B * qx(0) + (B - TG) * qx(T) + 2 * (MU_P / IW) * (XB - T) ** 2 / 2
 C_U = 2 * (MU_P / IW) * (T + DG - XB) ** 2 / 2 + TG * (-qx(T + DG))
 assert abs(T_U - C_U) / T_U < 1e-6                                # el par no tiene resultante vertical
 LB_C = T + DG - XB                                               # largo de apoyo de la compresión
+TR, BR, CR, WR = 9.525, 55.0, 15.0, 6.0  # rigidizadores de extremo: PL 3/8", ancho, recorte del radio, filete (Decisión interna D-TR55)
+HR = H - 2 * TF                                                  # alto libre entre alas
+assert BR <= (BF - TW) / 2 and CR >= RR
+assert BR + TW / 2 >= B / 3 and TR >= max(T / 2, BR / 16)       # AISC J10.8 (a) y (b)
 K_HEB = TF + RR                                                  # k: cara exterior del ala al pie del radio
 assert X_P < 10 * TF                                             # J10.1: a menos de 10 tf de la punta, Rn al 50 %
 RN1 = 0.5 * 6.25 * FY16 * TF ** 2
@@ -201,10 +205,10 @@ ISO 5049-1:1994 & Cargas: bloqueo de la traslación §3.3.4 ($\mu=0{,}25$), caso
 AISC 360-22 & Rige: resistencias LRFD D2, F9, F11, H1.2, J2.4, J4.2 y J10.1 a J10.3 (Decisión interna D-98, D-TR50)\\
 IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB $e\le16$ ($F_u=340$\,MPa, menor que los 360 de U 500-42: lado seguro)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item I-TC1. La chapa con la cartela central se verifica como una te con el alma comprimida (F9): el ala es la chapa y el alma, la cartela. El pandeo local de la cartela se verifica con $d$ igual al alto total de la te. Interpretación I-TC1, a aprobar (registrada en D-TR53).
-\item I-TC2. Largo sin arriostrar $L_b$: el voladizo desde la línea del ala superior hasta el borde de arriba. Interpretación I-TC2, a aprobar (registrada en D-TR53).
-\item I-TC3. Flexión local de la chapa a cada lado de la cartela: voladizo desde la cara de la cartela, con presión uniforme del paragolpes en una huella simétrica respecto de la cartela, de ancho hasta $b$: media fuerza a $b/4$ del eje como máximo y una faja del alto de la banda de contacto. Requiere la huella del paragolpes simétrica respecto de la cartela (S-057). Interpretación I-TC3, a aprobar (registrada en D-TR53).
-\item I-TC4. Filete sobre el ala por el método elástico de líneas, con el momento fuera del plano del grupo; el par resultante (tracción en la cara de la chapa, compresión al pie de la cartela) se toma como la doble fuerza concentrada de J10 (J10.1, J10.2 con $l_b=\bar x$ para la tracción, J10.3 y J10.6 con el alto del HEB como $d_c$). Interpretación I-TC4, a aprobar (registrada en D-TR53).
+\item I-TC1. La chapa con la cartela central se verifica como una te con el alma comprimida (F9): el ala es la chapa y el alma, la cartela. El pandeo local de la cartela se verifica con $d$ igual al alto total de la te. Interpretación I-TC1 (Decisión interna D-TR55).
+\item I-TC2. Largo sin arriostrar $L_b$: el voladizo desde la línea del ala superior hasta el borde de arriba. Interpretación I-TC2 (Decisión interna D-TR55).
+\item I-TC3. Flexión local de la chapa a cada lado de la cartela: voladizo desde la cara de la cartela, con presión uniforme del paragolpes en una huella simétrica respecto de la cartela, de ancho hasta $b$: media fuerza a $b/4$ del eje como máximo y una faja del alto de la banda de contacto. Requiere la huella del paragolpes simétrica respecto de la cartela (S-057). Interpretación I-TC3 (Decisión interna D-TR55).
+\item I-TC4. Filete sobre el ala por el método elástico de líneas, con el momento fuera del plano del grupo; el par resultante (tracción en la cara de la chapa, compresión al pie de la cartela) se toma como la doble fuerza concentrada de J10 (J10.1, J10.2 con $l_b=\bar x$ para la tracción, J10.3 y J10.6 con el alto del HEB como $d_c$). Interpretación I-TC4 (Decisión interna D-TR55).
 \end{itemize}
 \begin{itemize}\itemsep0pt
 \item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), pero el tope lleva un paragolpes de poliuretano para el caso de falla del control (Decisión interna D-TR51): absorbe la energía cinética del carro a la velocidad máxima y no transmite más que $F$ (Supuesto S-057).
@@ -353,6 +357,13 @@ tx.append(chequeo(CH[9][0], COMB, "$" + fm(MU_H / 1e6, 2) + r"\,\mathrm{kN\,m}$"
 tx.append(paso('Tracción y flexión del HEB', al(r"\frac{P_u}{\phi P_n}=\frac{" + fm(PU_H / 1e3, 1) + "}{" + fm(PN_H / 1e3, 0) + r"}=" + fm(R_H, 3),
                                               r"\frac{P_u}{2\phi P_n}+\frac{M_u}{\phi M_n}=" + fm(R_H / 2, 3) + "+" + r"\frac{" + fm(FU_T, 0) + r"\cdot" + fm(H / 2 + E, 0) + "}{" + fm(MN_H, 0) + r"}=\boxed{" + fm(U_HEB, 2) + "}"),
                     'AISC 360-22 H1.2 con (H1-1b); D2 (D2-1); C-6'))
+tx.append(r"""\section{Rigidizadores de extremo del HEB}
+La punta del HEB no tiene otra restricción al giro alrededor de su eje: se dispone un par de rigidizadores transversales de todo el alto, a ras de la punta (AISC 360-22 J10.7). Pieza: PL ⅜″ F-24 de $b_r=""" + fm(BR, 0) + r"""$\,mm de ancho y $h_r=h-2t_f=""" + fm(HR, 0) + r"""$\,mm de alto, con las esquinas internas recortadas """ + fm(CR, 0) + r"""\,mm por el radio de unión; filete z""" + fm(WR, 0) + r""" al alma y a las dos alas, de los dos lados. Sus dimensiones cumplen J10.8:
+\[ b_r+\frac{t_w}{2}=""" + fm(BR + TW / 2, 1) + r"""\,\mathrm{mm}\ \ge\ \frac{b}{3}=""" + fm(B / 3, 1) + r"""\,\mathrm{mm}\qquad\text{(J10.8 a)}\]
+\[ t_r=""" + fm(TR, 2) + r"""\,\mathrm{mm}\ \ge\ \max\!\left(\frac{t}{2};\ \frac{b_r}{16}\right)=""" + fm(max(T / 2, BR / 16), 2) + r"""\,\mathrm{mm}\qquad\text{(J10.8 b)}\]
+\[ h_r=h-2t_f\quad\text{(todo el alto: J10.7 y J10.8 c)}\]
+Verifica.
+""")
 tx.append(r"""\section{Condiciones para la testera del carro}
 \begin{itemize}\itemsep0pt
 \item Ninguna pieza de la testera ni del motorreductor puede sobresalir del frente de la carcasa del DRS 200 entre """ + fm(YC, 0) + r""" y """ + fm(E, 0) + r"""\,mm sobre el ala del HEB: el golpe debe darlo la carcasa.
@@ -364,16 +375,15 @@ tx.append(r"""\section{Condiciones para la testera del carro}
 \end{itemize}
 \section{Pendientes}
 \begin{itemize}\itemsep0pt
-\item Curva fuerza–compresión, energía, huella y fijación del paragolpes del Proveedor para S-057; con los agujeros de fijación definidos se verifican la faja junto a la cartela con los agujeros descontados y el corte por rotura (AISC J4.2).
-\item Rigidizadores de extremo del HEB (AISC J10.7): la punta del HEB sin rigidizar requiere un par de rigidizadores de todo el alto si no está impedida de girar alrededor de su eje; se confirma con el CAD del puente.
+\item Paragolpes de poliuretano de diseño propio (D-TR55), para S-057: curva fuerza y compresión, energía, huella y fijación; con los agujeros de fijación definidos se verifican la faja junto a la cartela con los agujeros descontados y el corte por rotura (AISC J4.2).
 \item Tope dibujado en el CAD del puente y verificado contra la testera del carro cuando tenga CAD.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994'), ('Rige', 'AISC 360-22 (LRFD)')],
-                'memorias/tope-fin-carro/rev-0/calc.py', 'S-056, S-057; interpretaciones I-TC1 a I-TC4; rigidizadores de extremo (J10.7)')
+                'memorias/tope-fin-carro/rev-0/calc.py', 'S-056, S-057')
 vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con paragolpes, contra el bloque DRS 200',
             titulo_corto='Tope del carro', rev='0', fecha='16 de diciembre de 2026')
-json.dump(dict(E_PG=E_PG, F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, HB=HB, Z_CARC=Z_CARC), open(HERE / 'valores.json', 'w'))
+json.dump(dict(E_PG=E_PG, F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-carro', vals, porta, "".join(tx))
 print('P', round(PR['P'], 1), PR['lc'], 'P2', round(PR2['P'], 1), PR2['lc'], 'F', round(F / 1e3, 1), 'v', round(V_MAX, 3), 'pdflatex', rc, err[:2], 'overfull', ovf,
       [(n[:22], round(u, 2), iso and round(iso, 2)) for n, u, _, iso in CH], 'afin', round(U_AFIN, 2), 'Mcr/My', round(MCR / MY_T))

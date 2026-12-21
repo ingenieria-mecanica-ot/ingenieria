@@ -10,6 +10,7 @@ HB, BB = 57.15, 57.15                        # barra □2¼″: alto y ancho (CA
 V = json.load(open(HERE / 'valores.json'))    # geometría, energía y fuerza: las mismas constantes de calc.py
 L_LIBRE, L_LUZ, T, B, E, W = (V[k] for k in ('L_LIBRE', 'L_LUZ', 'T', 'B', 'E', 'W'))
 TG, DG, DG_T, WG, L_CARC = (V[k] for k in ('TG', 'DG', 'DG_T', 'WG', 'L_CARC'))
+TR, BR, CR, WR = (V[k] for k in ('TR', 'BR', 'CR', 'WR'))
 X_P = L_LIBRE - L_LUZ                        # cara de la chapa a la punta del HEB
 ZC0 = V['HB'] + V['Z_CARC']                  # banda de contacto de la carcasa sobre el ala (Fabricante, STEP DRS 200)
 assert HB == V['HB']
@@ -39,6 +40,9 @@ __UNI__
 \draw[sg/visible] (-250,-6) .. controls (-256,40) and (-244,120) .. (-250,__HHB6__);
 \draw[chapa vista] (__T__,__H__) -- (__TD__,__H__) -- (__TDT__,__HE__) -- (__T__,__HE__) -- cycle;
 \draw[chapa] (0,__H__) rectangle (__T__,__HE__);
+\draw[chapa vista] (__XPR__,__TF__) rectangle (__XP__,__HTF__);
+\draw[ext] (__XPRm__,100) -- (__XP30__,150) node[rotulo pieza, above] {5};
+\sgcota{__XPR__,__H__}{__XP__,__H__}{1.4}{__TRt__}
 \sgfilete{0,__H__}{90}{180}{__W__}
 \sgfilete{__TD__,__H__}{0}{117}{__W__}
 \draw[sg/oculta] (-60,__ZB0__) rectangle (0,__HE__);
@@ -68,6 +72,7 @@ __UNI__
 \fill[soldadura] (__TD__,-__GE__) rectangle (__TDW__,__GE__);
 \draw[chapa] (0,-__Y__) rectangle (__T__,__Y__);
 \draw[chapa vista] (__T__,-__GE__) rectangle (__TD__,__GE__);
+\draw[sg/oculta] (__XPR__,__TW2__) rectangle (__XP__,__TWB__) (__XPR__,-__TW2__) rectangle (__XP__,-__TWB__);
 \draw[eje gris] (-115,0) -- (__XP10__,0);
 \sgcota{-__LUZ__,-__Y__}{0,-__Y__}{0.6}{__LUZt__}
 \sgcota{0,-__Y__}{__XP__,-__Y__}{0.6}{__XPt__}
@@ -110,7 +115,9 @@ __UNI__
 1 & Chapa ¾″ × __Bt__ × __Et__ (corte recto, sin mecanizar) & 1 & F-24 (U 500-503)\\
 2 & Filete z8 al pie de la chapa y de la cartela, sobre el ala & 1 & Alambre clase 70\\
 3 & Cartela ¾″ × __DGt__ × __Et__, punta recortada a __DGTt__ (corte recto) & 1 & F-24 (U 500-503)\\
-4 & Filete z__WGt__ a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\\bottomrule
+4 & Filete z__WGt__ a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\
+5 & Rigidizador ⅜″ × __BRt__ × __HRt__, esquinas internas recortadas __CRt__ & 2 & F-24 (U 500-503)\\
+6 & Filete z__WRt__ del rigidizador al alma y a las dos alas, de los dos lados & 2 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize] at (10,56) {\begin{tabular}{@{}l c@{}}\toprule
 Ubicación & Cantidad\\\midrule
@@ -121,7 +128,8 @@ Punta de cada riel HEB 120 del carro & 4\\\bottomrule
 2. Filete z8 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
 3. La barra □2¼″ termina __LLt__ mm antes de la punta del HEB (D-TR48). El bloque DRS 200 golpea la chapa con la carcasa; el eje de la rueda queda __RUt__ mm antes del final de la barra, más el espesor comprimido del paragolpe.\\
 4. Cartela centrada en la chapa (__INSt__ mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 0 (gobierna __GOVn__, DCR __GOV__ AISC). Cotas en mm.\\
-5. Paragolpe de poliuretano abulonado a la cara de la chapa del lado de la barra, en la franja de contacto de la carcasa del DRS 200 (de __ZC0t__ a __Et__ mm sobre el ala superior), con una huella de por lo menos __BSt__ mm de alto, simétrica respecto de la cartela: energía $\ge$ __EPGt__\,J y fuerza final $\le$ __Ft__\,kN. Medidas y fijación se ajustan con el dato del proveedor; los agujeros de fijación se verifican antes de fabricar.};
+5. Paragolpe de poliuretano abulonado a la cara de la chapa del lado de la barra, en la franja de contacto de la carcasa del DRS 200 (de __ZC0t__ a __Et__ mm sobre el ala superior), con una huella de por lo menos __BSt__ mm de alto, simétrica respecto de la cartela: energía $\ge$ __EPGt__\,J y fuerza final $\le$ __Ft__\,kN. Diseño propio (D-TR55): medidas y fijación a definir; los agujeros de fijación se verifican antes de fabricar.\\
+6. Par de rigidizadores (ítem 5) a ras de la punta del HEB, uno a cada lado del alma, de ala a ala (AISC 360-22 J10.7).};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
 \node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 16 dic 2026 · Escalas indicadas · A3};
@@ -134,7 +142,7 @@ MEM = (HERE / 'memoria-tope-fin-carro.tex').read_text(encoding='utf-8')
 GOVn, GOV = re.search(r'\\textbf\{([^}]*)\} & ([0-9]+\{,\}[0-9]+)', MEM).groups()
 GOV = GOV.replace('{,}', ',')
 GOVn = GOVn[0].lower() + GOVn[1:]
-rep = {"__UNI__": UNI, "__GOVn__": GOVn, "__GOV__": GOV,
+rep = {"__UNI__": UNI, "__XPRm__": f(X_P - TR / 2), "__XPR__": f(X_P - TR), "__XP30__": f(X_P + 30), "__TRt__": "⅜″", "__TW2__": f(TW / 2), "__TWB__": f(TW / 2 + BR), "__BRt__": c(BR), "__HRt__": c(H - 2 * TF), "__CRt__": c(CR), "__WRt__": c(WR), "__GOVn__": GOVn, "__GOV__": GOV,
        "__H4__": f(H + 4), "__HHB6__": f(H + HB + 6), "__HHB__": f(H + HB), "__HTF__": f(H - TF), "__HE__": f(H + E), "__H__": f(H), "__TF__": f(TF),
        "__ZB0__": f(H + ZC0), "__ZBM__": f(H + (ZC0 + E) / 2), "__ZC0t__": c(round(ZC0)), "__BSt__": c(round(E - ZC0)),
        "__XP10__": f(X_P + 10), "__XPt__": c(X_P), "__XP__": f(X_P), "__LUZt__": c(L_LUZ), "__LUZ__": f(L_LUZ), "__LLt__": c(L_LIBRE),

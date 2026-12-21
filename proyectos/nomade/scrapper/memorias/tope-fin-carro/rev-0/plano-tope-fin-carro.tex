@@ -60,6 +60,9 @@
 \draw[sg/visible] (-250,-6) .. controls (-256,40) and (-244,120) .. (-250,183.15);
 \draw[chapa vista] (19.05,120) -- (79.05,120) -- (49.05,240) -- (19.05,240) -- cycle;
 \draw[chapa] (0,120) rectangle (19.05,240);
+\draw[chapa vista] (78.475,11) rectangle (88,109);
+\draw[ext] (83.237,100) -- (118,150) node[rotulo pieza, above] {5};
+\sgcota{78.475,120}{88,120}{1.4}{⅜″}
 \sgfilete{0,120}{90}{180}{8}
 \sgfilete{79.05,120}{0}{117}{8}
 \draw[sg/oculta] (-60,183.95) rectangle (0,240);
@@ -89,6 +92,7 @@
 \fill[soldadura] (79.05,-9.525) rectangle (87.05,9.525);
 \draw[chapa] (0,-60) rectangle (19.05,60);
 \draw[chapa vista] (19.05,-9.525) rectangle (79.05,9.525);
+\draw[sg/oculta] (78.475,3.25) rectangle (88,58.25) (78.475,-3.25) rectangle (88,-58.25);
 \draw[eje gris] (-115,0) -- (98,0);
 \sgcota{-12,-60}{0,-60}{0.6}{12}
 \sgcota{0,-60}{88,-60}{0.6}{88}
@@ -131,7 +135,9 @@
 1 & Chapa ¾″ × 120 × 120 (corte recto, sin mecanizar) & 1 & F-24 (U 500-503)\\
 2 & Filete z8 al pie de la chapa y de la cartela, sobre el ala & 1 & Alambre clase 70\\
 3 & Cartela ¾″ × 60 × 120, punta recortada a 30 (corte recto) & 1 & F-24 (U 500-503)\\
-4 & Filete z8 a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\\bottomrule
+4 & Filete z8 a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\
+5 & Rigidizador ⅜″ × 55 × 98, esquinas internas recortadas 15 & 2 & F-24 (U 500-503)\\
+6 & Filete z6 del rigidizador al alma y a las dos alas, de los dos lados & 2 & Alambre clase 70\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize] at (10,56) {\begin{tabular}{@{}l c@{}}\toprule
 Ubicación & Cantidad\\\midrule
@@ -142,7 +148,8 @@ Punta de cada riel HEB 120 del carro & 4\\\bottomrule
 2. Filete z8 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
 3. La barra □2¼″ termina 100 mm antes de la punta del HEB (D-TR48). El bloque DRS 200 golpea la chapa con la carcasa; el eje de la rueda queda 158 mm antes del final de la barra, más el espesor comprimido del paragolpe.\\
 4. Cartela centrada en la chapa (50,48 mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 0 (gobierna ala del HEB: flexión local (AISC J10.1), DCR 0,75 AISC). Cotas en mm.\\
-5. Paragolpe de poliuretano abulonado a la cara de la chapa del lado de la barra, en la franja de contacto de la carcasa del DRS 200 (de 64 a 120 mm sobre el ala superior), con una huella de por lo menos 56 mm de alto, simétrica respecto de la cartela: energía $\ge$ 563\,J y fuerza final $\le$ 26\,kN. Medidas y fijación se ajustan con el dato del proveedor; los agujeros de fijación se verifican antes de fabricar.};
+5. Paragolpe de poliuretano abulonado a la cara de la chapa del lado de la barra, en la franja de contacto de la carcasa del DRS 200 (de 64 a 120 mm sobre el ala superior), con una huella de por lo menos 56 mm de alto, simétrica respecto de la cartela: energía $\ge$ 563\,J y fuerza final $\le$ 26\,kN. Diseño propio (D-TR55): medidas y fijación a definir; los agujeros de fijación se verifican antes de fabricar.\\
+6. Par de rigidizadores (ítem 5) a ras de la punta del HEB, uno a cada lado del alma, de ala a ala (AISC 360-22 J10.7).};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{/home/user/ingenieria/plantillas/marca/laurus-logo-color.png}};
 \node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 16 dic 2026 · Escalas indicadas · A3};
