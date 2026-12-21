@@ -13,7 +13,7 @@ Plano: `agarre_superior.pdf` (HOY / PROPUESTA). Coordenadas en el marco del STEP
 2. **EN-37 PL 1″:** se apoya directo sobre la placa ⅝″ del redler: x 625,4–650,8. Mismo contorno en y (1834–2149) y mismos agujeros a los 4 M20 del fabricante; borde inferior en z 290 (hoy 233).
 3. **Lengua PL 1″ (pieza nueva):** x 600,0–625,4 (eje 612,7), z 160–330 (queda 4 mm bajo el anclaje del redler, que empieza en z 334), largo en y = el de la EN-37 (1834–2149). Ojo en z 210, mismo diámetro y misma posición en y que el ojo actual (Ø26 pistón; Ø23 tensores). Contorno continuo, rectas tangentes al lóbulo del ojo R50 (D-CR8).
 4. **Chapa interior PL 1″ (pieza nueva):** x 574,6–600,0, z 290–330, largo en y igual a la lengua.
-5. **Soldadura:** filete z8 lengua–EN-37 (rincón en z 290) y lengua–chapa interior, en todo el largo (315). Uso 0,48 con el cilindro M131 de RISA V14.
+5. **Soldadura:** filete z8 lengua–EN-37 (rincón en z 290) y lengua–chapa interior, en todo el largo (315). Uso 0,31 con el cilindro M131 de RISA V14.
 6. **EN-35:** pasa a ser pasante por una ranura del tubo 50×50, centrada en x 612,5 (x 599,8–625,2), igual que la EN-30. Mismo contorno, base 240 y R50; filete z8 a ambos lados contra el tubo.
 7. **Ojo del cilindro / tensor diagonal:** z 269 → 210. Largo entre pernos 677,9 → 633,5 (Moro 70008 520–723 y tensor 1″ entran).
 8. **Solo opción tensores:** el ojo del tensor horizontal (hoy z 433) baja también bajo z 334 (≈ 228). Largo entre pernos ≈ 481, justo dentro del 1″ × 6″: medirlo en el CAD.

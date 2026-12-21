@@ -92,7 +92,7 @@ if __name__ == '__main__':
     print('largos', round(largo(Z_OJO_HOY), 1), round(largo(Z_OJO), 1))
 
 
-def verif_filete_lengua(F_nu=92.22, nu=1.2, L=315.0, a=0.7 * 8, y_ojo=1870.2, y_c=1991.5, z_w=290.0, ex=12.7):
+def verif_filete_lengua(F_nu=58.56, nu=1.2, L=315.0, a=0.7 * 8, y_ojo=1870.2, y_c=1991.5, z_w=290.0, ex=12.7):
     """Filete z8 lengua–EN-37 (línea a lo largo de y, en z 290), cilindro M131 de RISA V14, III-5a (peor caso).
     Largo = el de la EN-37 del STEP (y 1834–2149). Método elástico de la línea de soldadura."""
     dy, dz = MOVIL_Y - FIJO[0], Z_OJO - FIJO[1]           # dirección del cilindro en el plano y–z
@@ -114,4 +114,4 @@ if __name__ == '__main__':
     cap = dim_v10.TAU_W[1.2] * 1.2
     assert 0 < f < 1000 and abs(cap - 169.2) < 1
     print(f'filete lengua: M {M/1e3:.2f} kN·m · f {f:.1f} MPa ×ν · cap {cap:.1f} · uso {f/cap:.2f}')
-    print(f'HOY: momento por excentricidad {92.22 * 0.0383:.2f} kN·m ×ν (M131 pistón)')
+    print(f'HOY: momento por excentricidad {58.56 * 0.0383:.2f} kN·m ×ν (M131 pistón)')
