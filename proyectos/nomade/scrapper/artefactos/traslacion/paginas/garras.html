@@ -136,23 +136,24 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <tr><td>Carga de diseño</td><td>39,1 kN (cargas anteriores)</td><td>46,0 kN (V19)</td><td>+18 %</td></tr>
 </tbody></table></div>
 
-<h2>Garra del puente (D-TR56, 21 dic)</h2>
-<p><b>Una chapa de ¾″ cortada en C abraza la cabeza del riel A75 y cuelga de un bulón M24 paralelo al riel.</b> El bulón se rosca en una placa de 1¾″ F-36 soldada al frente de la testera (la testera no se agujerea) y se traba con una tuerca contra la placa. La C queda suelta entre la tuerca y la cabeza, en una ranura de 26 × 56: flota ±15 mm de costado y sigue el juego de ±12,5 mm de la rueda. Sin buje.</p>
-<p><b>Mudanza:</b> se afloja la tuerca, se saca el bulón y la testera se levanta con grúa. La C queda sobre el riel y sale por su punta al desarmar la vía.</p>
-<img src="../planos/garra-puente-fijacion.png?v=2" alt="Vista desde la punta del riel: frente de la testera con la placa roscada de 110 × 110, la C de ¾″ con su ranura y el riel A75. Corte por el eje del riel: placa de 44,45, tuerca de traba, C de 19,05 y bulón M24×80" style="max-width:100%;background:#fff;border-radius:6px">
-<div class="tbl"><table><thead><tr><th>Verificación (AISC 360-22, tiro 9,22 kN, RISA V19_Roz N1 LC 90)</th><th>Uso</th></tr></thead><tbody>
-<tr><td>Labio de la C, flexión (AISC F11)</td><td class="mono">0,81</td></tr>
+<h2>Garra del puente (D-TR56 y D-TR57, 21 dic)</h2>
+<p><b>Una chapa de ¾″ cortada en C abraza la cabeza del riel A75 y cuelga de un bulón M24 paralelo al riel.</b> El bulón atraviesa una placa de ¾″ F-24 de 312 × 110 y queda trabado con una tuerca a cada lado. La placa va soldada sobre dos planchuelas de 1¼″ × 1″ que se sueldan al frente de la testera justo encima de sus almas: la carga baja por las almas y la testera no se agujerea. No hay roscas hechas en taller ni buje. La C queda suelta entre la tuerca delantera y la cabeza, en una ranura de 26 × 56: se corre ±16 mm y sigue el juego de ±12,5 mm de la rueda.</p>
+<p><b>Mudanza:</b> se aflojan las tuercas, se saca el bulón y la testera se levanta con grúa. La C queda sobre el riel y sale por su punta al desarmar la vía.</p>
+<img src="../planos/garra-puente-fijacion.png?v=3" alt="Vista desde la punta del riel: frente de la testera con la placa de ¾ pulgada entre las almas, la C con su ranura y el riel A75. Corte por el eje del riel: planchuela de 31,75, placa de 19,05, dos tuercas M24, C de 19,05 y bulón M24×90" style="max-width:100%;background:#fff;border-radius:6px">
+<div class="tbl"><table><thead><tr><th>Verificación (AISC 360-22, tiro 9,22 kN y 2,98 kN a lo largo del riel; RISA V19_Roz N1 LC 90)</th><th>Uso</th></tr></thead><tbody>
+<tr><td><b>Labio de la C, flexión y axil (AISC F11 y H2)</b></td><td class="mono"><b>0,85</b></td></tr>
 <tr><td>Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2)</td><td class="mono">0,81</td></tr>
-<tr><td>Puente de la C en la ranura, flexión (AISC F11)</td><td class="mono">0,30</td></tr>
-<tr><td><b>Ligamento sobre la ranura, flexión (AISC F11)</b></td><td class="mono"><b>0,92</b></td></tr>
-<tr><td>Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11)</td><td class="mono">0,11</td></tr>
+<tr><td>Puente de la C en la ranura, flexión en y fuera del plano (AISC F11 y H2)</td><td class="mono">0,35</td></tr>
+<tr><td>Ligamento sobre la ranura, flexión en y fuera del plano (AISC F11 y H2)</td><td class="mono">0,69</td></tr>
+<tr><td>Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11)</td><td class="mono">0,05</td></tr>
 <tr><td>Bulón M24, corte simple (AISC J3.7)</td><td class="mono">0,06</td></tr>
-<tr><td>Bulón M24, flexión y tracción (Interpretación I-G1)</td><td class="mono">0,74</td></tr>
-<tr><td>Rosca de la placa al barrido (criterio del proyecto)</td><td class="mono">0,81</td></tr>
-<tr><td>Filetes de la placa a la testera (AISC J2.4)</td><td class="mono">0,24</td></tr>
-<tr><td>Tapa de la testera junto al filete, corte (AISC J4.2)</td><td class="mono">0,10</td></tr>
+<tr><td>Bulón M24, flexión y tracción (Interpretación I-G1)</td><td class="mono">0,80</td></tr>
+<tr><td>Placa entre planchuelas, flexión (AISC F11)</td><td class="mono">0,08</td></tr>
+<tr><td>Placa entre planchuelas, torsión (AISC H3.3)</td><td class="mono">0,16</td></tr>
+<tr><td>Filetes de la planchuela a la testera (AISC J2.4)</td><td class="mono">0,12</td></tr>
+<tr><td>Tapa de la testera sobre el alma, junto al filete (AISC J4.2)</td><td class="mono">0,05</td></tr>
 </tbody></table></div>
-<p class="small">Piezas por garra: 1 C de PL ¾″ F-24 (160 × 129), 1 placa de PL 1¾″ F-36 (110 × 110) con rosca M24, 1 bulón M24×80 10.9 de rosca total, 1 tuerca M24 clase 10. Abierto: medidas en el CAD y comerciales (S-052); material de la testera (S-054); criterios I-G1 e I-G2; control ISO lado a lado; paso por el tope de fin de vía y sobre las grampas; revisión independiente. Fuente: <span class="mono">memorias/garra-puente/rev-0/calc.py</span>.</p>
+<p class="small">Piezas por garra: 1 C de PL ¾″ F-24 (160 × 169), 1 placa de PL ¾″ F-24 (312 × 110), 2 planchuelas 1¼″ × 1″ × 110, 1 bulón M24×90 10.9 de rosca total, 2 tuercas M24 clase 10. Abierto: medidas en el CAD y comerciales (S-052); material de la testera (S-054); criterios I-G1 e I-G2; control ISO lado a lado; paso por el tope de fin de vía y sobre las grampas. Fuente: <span class="mono">memorias/garra-puente/rev-0/calc.py</span>.</p>
 
 <details class="hist"><summary>Fuentes y pendientes</summary><ul class="small">
 <li>Cargas: <code>memorias/antivuelco/cargas_antivuelco_v19.py</code> y <code>heb_v19.py</code> (14 corridas V19). Cálculo: <code>garra_carro.py</code>.</li>
