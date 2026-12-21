@@ -14,6 +14,7 @@ CARRO = REPO / "proyectos/nomade/scrapper/carro"
 sys.path.insert(0, str(CARRO))
 os.chdir(CARRO)
 import v10, dim_v10, hidraulica_regulacion as H, agarre_superior as AS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent)); from circuito_iso import circuito, tabla_componentes  # símbolos ISO 1219-1
 PLANTILLA = REPO / "plantillas" / "plantilla_memoria.tex"
 SAL = AQUI / "salida"
 
@@ -27,8 +28,8 @@ O = H.main()
 D9, d9 = H.CIL['70009']; D8, d8 = H.CIL['70008']
 Ap9, Aa9, Ap8, Aa8 = O['70009']['Ap'], O['70009']['Aa'], O['70008']['Ap'], O['70008']['Aa']
 P_REC, P_MAX, P_ENS = H.P_REC, H.P_MAX, H.P_ENS              # MPa (catálogo pág. 2 y 7: 120/160/240 kg/cm²)
-P_BOMBA = 300 * 0.1                                          # MPa (bomba 60133: 300 bar, catálogo de bombas pág. 10)
-Lc, La = H.L_HOY                                             # 520 / 723 mm entre pernos (catálogo pág. 7)
+P_BOMBA = 300 * 0.1                                          # MPa (bomba 60133: 300 bar, catálogo de bombas pág. 11)
+Lc, La = H.L_HOY                                             # 520 / 723 mm entre pernos (catálogo pág. 8)
 L0, dL = H.L_PROP, H.CARRERA                                 # 633,5 (agarre superior, D-CR9) y ±30,6 (regulación ±65 en la punta)
 E = [x for m in ('M131', 'M132') for x in v10.esf('P14', m)]
 F1 = max(-x[2] for x in E if x[0] == 76)                     # MONT-1 pesos, sin ν
@@ -113,63 +114,29 @@ TK = r"""
 """
 
 
-def circuito(modo):
-    """modo 'reg': regulando (acortando); 'serv': trabado, bomba desacoplada."""
-    reg = modo == 'reg'
-    A = 'bad!25' if reg else 'black!8'      # cámara anular cargada al regular
-    g = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
-    # bomba de mano + depósito + manómetro
-    if reg:
-        g += [r"\draw[vb] (0,0) circle (0.45); \draw[lin,fill=black] (0,0.42)--(-0.15,0.15)--(0.15,0.15)--cycle;",
-              r"\draw[lin] (-0.6,-1.4) -- (-0.6,-1.8) -- (0.6,-1.8) -- (0.6,-1.4); \draw[lin] (0,-0.45)--(0,-1.6);",
-              r"\node[rot,left] at (-0.55,0) {bomba de mano\\doble efecto\\Moro 60133};",
-              r"\node[rot,below] at (0,-1.8) {depósito 5 l};",
-              r"\draw[lin] (0.45,0) -- (1.6,0); \draw[vb] (1.0,0.55) circle (0.28); \draw[lin] (1.0,0)--(1.0,0.27); \draw[lin,->] (0.85,0.45)--(1.15,0.7);",
-              r"\node[rot,below] at (1.05,-0.1) {manómetro\\0--250 bar};",
-              r"\draw[lin] (0,0.45) -- (0,1.6) -- (1.6,1.6);",
-              r"\acople{1.75}{0}{1} \acople{1.75}{1.6}{1}"]
-    else:
-        g += [r"\node[rot,draw,dashed,inner sep=4pt] at (0.3,0.8) {bomba y mangueras\\retiradas};",
-              r"\acople{1.75}{0}{0} \acople{1.75}{1.6}{0}"]
-    # dos ramas, una por cilindro
-    for k, y in enumerate((3.2, -1.6)):
-        lado = '+x' if k == 0 else '$-$x'
-        gA, gB = ('pres', 'ret') if reg else ('lin', 'lin')
-        g += [rf"\draw[{gB}] (1.9,1.6) -- (3,1.6) -- (3,{y+0.25}) -- (3.6,{y+0.25});",
-              rf"\draw[{gA}] (1.9,0) -- (2.6,0) -- (2.6,{y-0.25}) -- (3.6,{y-0.25});" if True else "",
-              rf"\llave{{3.85}}{{{y+0.25}}}{{1}} \llave{{3.85}}{{{y-0.25}}}{{1}}",
-              rf"\draw[lin] (4.07,{y+0.25}) -- (4.9,{y+0.25}); \draw[lin] (4.07,{y-0.25}) -- (4.9,{y-0.25});",
-              rf"\bloqueo{{5.45}}{{{y}}}",
-              rf"\draw[{gB}] (6.0,{y+0.25}) -- (6.6,{y+0.25}) -- (6.6,{y+0.4});",
-              rf"\draw[{gA}] (6.0,{y-0.25}) -- (8.9,{y-0.25}) -- (8.9,{y+0.4});",
-              rf"\cilindro{{6.4}}{{{y+0.8}}}{{cilindro Moro 70009, lado {lado}}}{{{A}}}",
-              # traba en paralelo
-              rf"\draw[line width=2.2pt,{'black!35' if reg else 'ok'}] (6.28,{y+1.9}) -- (10.62,{y+1.9});",
-              rf"\fill[{'black!35' if reg else 'ok'}] (7.2,{y+1.9}) circle (0.09) (9.7,{y+1.9}) circle (0.09);",
-              rf"\draw[lin] (6.28,{y+0.8}) -- (6.28,{y+1.9}); \draw[lin] (10.62,{y+0.8}) -- (10.62,{y+1.9});",
-              rf"\node[rot,above] at (8.45,{y+1.95}) {{traba 2 PL 2½″×½″ + M20 ({'floja' if reg else 'apretada: toma la carga'})}};"]
-    g += [r"\node[rot,right] at (11.0,4.3) {torre\\del carro};", r"\node[rot,right] at (11.0,-0.8) {};"]
-    if reg:
-        g += [r"\draw[pres] (4.2,-3.0) -- (4.8,-3.0); \node[rot,right] at (4.8,-3.0) {presión (sostiene la carga)};",
-              r"\draw[ret] (9.0,-3.0) -- (9.6,-3.0); \node[rot,right] at (9.6,-3.0) {retorno};"]
-    g.append(r"\end{tikzpicture}")
-    return "\n".join(g)
-
-
 def vinculo():
-    """Vínculo regulable visto de costado: punta del redler, cilindro y traba en paralelo."""
+    """Vínculo regulable visto de costado: cilindro y traba en paralelo entre los mismos dos pernos (esquemático)."""
     return r"""\begin{tikzpicture}[x=0.9cm,y=0.9cm]
-\fill[acero!15] (-0.6,-0.6) rectangle (0.6,4.2); \node[rot] at (0,4.45) {torre del carro (tubo 50$\times$50)};
-\fill[nueva!15] (8.2,2.4) rectangle (11.5,3.4); \node[rot] at (9.85,3.65) {redler (Tercero)};
-\draw[lin] (0,0.6) circle (0.12); \draw[lin] (8.6,2.9) circle (0.12);
-\node[rot,left] at (-0.15,0.35) {oreja EN-35\\perno Ø25};\node[rot,below right] at (8.6,2.7) {lengua PL 1″\\perno Ø25};
-\draw[cil] (0.25,0.72) -- (4.9,1.72) -- (4.75,2.4) -- (0.1,1.4) -- cycle;
-\draw[line width=2.5pt,acero] (4.85,2.05) -- (8.5,2.85);
-\node[rot,rotate=12.5] at (2.6,1.55) {cilindro 70009};
-\draw[line width=2.2pt,ok] (0.05,0.25) -- (8.7,2.45); \fill[ok] (1.2,0.5) circle (0.1) (7.6,2.21) circle (0.1);
-\node[rot,ok!70!black,rotate=14.3,below] at (4.5,1.2) {traba: 2 planchuelas + M20 en colisos con escala grabada};
-\draw[{Stealth}-{Stealth},bad,line width=1pt] (2.0,-0.3) -- (7.0,0.8); \node[rot,bad,below right] at (5.5,0.35) {$L_0=633{,}5\pm30{,}6$ mm entre pernos};
-\draw[-{Stealth},bad,line width=1.2pt] (9.85,2.4) -- (9.85,1.2); \node[rot,bad,right] at (9.9,1.4) {la punta tira:\\el vínculo siempre\\trabaja a tracción};
+\fill[acero!15] (-0.7,-1.4) rectangle (0.5,4.2); \node[rot,anchor=south] at (-0.1,4.25) {torre del carro (tubo 50$\times$50)};
+\fill[nueva!15] (8.3,2.7) rectangle (11.6,3.7); \node[rot,anchor=south] at (9.95,3.75) {redler (Tercero)};
+\begin{scope}[shift={(0,0.6)},rotate=14.98]
+ % cilindro: cuerpo y vástago sobre el eje entre pernos (L = 8,9 en el esquema)
+ \draw[cil] (0.3,-0.32) rectangle (4.9,0.32); \draw[lin] (0,0) -- (0.3,0);
+ \draw[line width=2.6pt,acero] (4.9,0) -- (8.78,0);
+ \node[rot,transform shape] at (2.6,0) {cilindro 70009};
+ % traba: planchuela paralela, unida a los mismos pernos
+ \draw[line width=2.4pt,ok] (0,0) -- (0,-0.75) -- (8.9,-0.75) -- (8.9,0);
+ \fill[ok!70!black] (1.3,-0.75) circle (0.1) (7.6,-0.75) circle (0.1);
+ \node[rot,ok!60!black,below,transform shape] at (4.45,-0.85) {traba: 2 planchuelas + M20 en colisos, escala grabada};
+ % cota entre pernos
+ \draw[lin,thin] (0,0.15) -- (0,1.1); \draw[lin,thin] (8.9,0.15) -- (8.9,1.1);
+ \draw[{Stealth}-{Stealth},bad,line width=0.8pt] (0,0.95) -- (8.9,0.95);
+ \node[rot,bad,above,transform shape] at (4.45,0.95) {$L_0=633{,}5\pm30{,}6$ mm entre pernos};
+ \draw[lin,fill=white] (0,0) circle (0.12); \draw[lin,fill=white] (8.9,0) circle (0.12);
+\end{scope}
+\node[rot,anchor=east] at (-0.8,0.6) {oreja EN-35\\perno Ø25};
+\node[rot,anchor=west] at (11.7,3.2) {lengua PL 1″\\perno Ø25};
+\draw[-{Stealth},bad,line width=1.2pt] (10.6,2.7) -- (10.6,1.4); \node[rot,bad,anchor=west] at (10.7,1.8) {la punta tira:\\el vínculo siempre\\trabaja a tracción};
 \end{tikzpicture}"""
 
 
@@ -189,9 +156,9 @@ tx.append(r"""
 \section{Normas y fuentes}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
 Fuente & Uso\\\midrule
-ISO 5049-1:1994 & Rige: casos de carga y coeficientes $\nu$ (ya aplicados por el Modelo estructural); sección neta (§5.3); bulones pretensados (§6.3, tablas 12 y 16)\\
+ISO 5049-1:1994 & Rige: casos de carga y coeficientes $\nu$ (ya aplicados por el Modelo estructural); sección neta (§5.1); bulones pretensados (§6.3, tablas 12, 13 y 14)\\
 ANSI/AISC 360-22 & Control: pandeo de la traba (E3), solo como control de un caso que no ocurre\\
-Fabricante: Moro Hidráulica & Catálogo rubro 7 Rev.~1 (cilindros; págs.~2 y 7), catálogo de bombas (pág.~10), cotización 0001-00061588 (18/12/2026)\\
+Fabricante: Moro Hidráulica & Catálogo rubro 7 Rev.~1 (cilindros; págs.~2 y 8), catálogo de bombas (pág.~11), cotización 0001-00061588 (18/12/2026)\\
 Power \& Motion, \emph{Fluid Power Basics}, Book~2 cap.~22 & Fuente secundaria: métodos de sincronismo; carga descentrada en paralelo; retenciones pilotadas para paradas a mitad de carrera\\
 hydraulic-cylinders.net & Fuente secundaria (texto de fabricante): cilindros en serie (\emph{rephasing})\\\bottomrule
 \end{tabularx}\end{center}
@@ -201,10 +168,10 @@ tx.append(r"""
 \section{Datos de entrada}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule
 Símbolo & Dato & Valor & Origen\\\midrule
-$D,\ d$ & Diámetro de pistón y de vástago, Moro 70009 & $""" + f"{fm(D9,1)} / {fm(d9,1)}" + r"""\mm$ & Fabricante, pág.~7\\
-$L_c,\ L_a$ & Largo entre pernos cerrado y abierto & $""" + f"{fm(Lc,0)} / {fm(La,0)}" + r"""\mm$ & Fabricante, pág.~7\\
-$p_{rec},\ p_{max}$ & Presión recomendada y máxima para ciclo continuo (120 y 160 kg/cm²) & $""" + f"{fm(P_REC,2)} / {fm(P_MAX,2)}" + r"""\MPa$ & Fabricante, págs.~2 y 7\\
-$p_b$ & Presión máxima de la bomba de mano 60133 (doble efecto, 25 cm³ por bombeada) & $""" + f"{fm(P_BOMBA,1)}" + r"""\MPa$ & Fabricante (bombas, pág.~10)\\
+$D,\ d$ & Diámetro de pistón y de vástago, Moro 70009 & $""" + f"{fm(D9,1)} / {fm(d9,1)}" + r"""\mm$ & Fabricante, pág.~8\\
+$L_c,\ L_a$ & Largo entre pernos cerrado y abierto & $""" + f"{fm(Lc,0)} / {fm(La,0)}" + r"""\mm$ & Fabricante, pág.~8\\
+$p_{rec},\ p_{max}$ & Presión recomendada y máxima para ciclo continuo (120 y 160 kg/cm²) & $""" + f"{fm(P_REC,2)} / {fm(P_MAX,2)}" + r"""\MPa$ & Fabricante, págs.~2 y 8\\
+$p_b$ & Presión máxima de la bomba de mano 60133 (doble efecto, 25 cm³ por bombeada) & $""" + f"{fm(P_BOMBA,1)}" + r"""\MPa$ & Fabricante (bombas, pág.~11)\\
 $L_0$ & Largo entre pernos al medio de la regulación & $""" + f"{fm(L0,1)}" + r"""\mm$ & CAD + D-CR9\\
 $\Delta L$ & Carrera pedida para $\pm65\mm$ en la punta & $""" + f"\\pm{fm(dL,1)}" + r"""\mm$ & \texttt{carro/regulacion\_v10.py}\\
 $F_{M2}$ & Tracción por cilindro al regular (pesos + incrustación) & $""" + f"{fm(F2,1)}" + r"""\kN$ & Modelo estructural V14, MONT-2, sin $\nu$\\
@@ -225,21 +192,23 @@ Todas verifican. La que gobierna es la del cilindro que toma solo las dos cargas
 """)
 tx.append(r"""
 \section{Circuito hidráulico}
-\textbf{Componentes (por carro).} Una bomba de mano doble efecto con palanca de inversión (Moro 60133) y un manómetro de 0 a 250 bar. Dos mangueras con acople rápido hasta una T, con una rama por cilindro y una llave de paso por línea. En cada cilindro, una válvula de bloqueo doble pilotada atornillada en sus dos puertos: si se suelta la bomba o se corta una manguera, el cilindro no se mueve. Las válvulas, el manómetro, las mangueras y los adaptadores de ½″ NPT (cilindro) a ⅜″ BSP (bomba) no figuran en los catálogos de Moro y se compran aparte.
+El circuito se dibuja con los símbolos de ISO 1219-1 y se ordena según ISO 1219-2:1995 §4.3.5: la fuente de energía abajo a la izquierda, los elementos de mando hacia arriba y los actuadores arriba. Cada componente lleva un código; la tabla siguiente los identifica.
+""" + tabla_componentes() + r"""
+\textbf{Cómo trabaja.} La bomba manual (1.2) manda aceite por el distribuidor de palanca (1.5). En la posición A el aceite entra a la cámara anular (línea A) y sale de la cámara del pistón (línea B) al depósito: el vínculo se acorta y la punta sube. En cada cilindro, el bloqueo doble pilotado (5) retiene el aceite cuando no se bombea: si se suelta la palanca o se corta una manguera, el cilindro no se mueve. Cada antirretorno del bloqueo abre solo con presión en la línea opuesta (pilotaje cruzado, línea de trazos). La limitadora (1.4) corta la presión de la bomba (300 bar) a 150 bar, por debajo del máximo continuo del cilindro (157 bar) y por encima de lo que pide un cilindro con las dos cargas (137 bar, C2).
 
-\textbf{Por qué en paralelo y no en serie.} Los dos cilindros reciben aceite de la misma bomba. Las dos cargas son casi iguales y el redler une las dos puntas, así que se mueven juntos; si uno se adelanta, el redler se tuerce y lo frena. La altura final no la asegura el aceite sino la traba: las dos llevan la misma escala grabada, cada 5\,mm junto al coliso, y se confirma con un nivel en la punta. Con la llave de un lado cerrada se corrige el otro.
+\textbf{Por qué en paralelo y no en serie.} Los dos cilindros reciben aceite de la misma bomba. Las dos cargas son casi iguales y el redler une las dos puntas, así que se mueven juntos; si uno se adelanta, el redler se tuerce y lo frena. La altura final no la asegura el aceite sino la traba (7): las dos llevan la misma escala grabada, cada 5\,mm junto al coliso, y se confirma con un nivel en la punta. Con las llaves (4) de un lado cerradas se corrige el otro.
 \begin{figure}[H]\centering""" + circuito('reg') + r"""
-\caption{Montaje: se acorta el vínculo (sube la punta). La carga tira de los vástagos y la presión queda en la cámara anular (rojo). La traba está floja.}\label{fig:montaje}\end{figure}
+\caption{Montaje, regulando: distribuidor en la posición A (casilla resaltada). La carga tira de los vástagos y la presión queda en la cámara anular (rojo). La traba está floja.}\label{fig:montaje}\end{figure}
 \begin{figure}[H]\centering""" + circuito('serv') + r"""
-\caption{Servicio: traba apretada (verde), cilindros descomprimidos y bomba retirada. Las llaves quedan abiertas o se sacan los cilindros (son herramienta de montaje).}\label{fig:servicio}\end{figure}
+\caption{Fin del montaje: traba apretada (verde), cilindros sin presión, grupo de bomba desacoplado. Después se retiran los cilindros.}\label{fig:servicio}\end{figure}
 \textbf{Secuencia en cada montaje.}
 \begin{enumerate}[nosep]
-\item Conectar la bomba, abrir las cuatro llaves y aflojar los M20 de las dos trabas.
-\item Bombear de a poco (\,""" + fm(V_mm / 1e0, 1) + r"""\,cm³ por milímetro de los dos cilindros: una bombeada mueve unos """ + fm(25 / V_mm, 0) + r"""\,mm), mirando las dos escalas.
-\item Si un lado se adelanta, cerrar sus llaves y corregir el otro.
-\item Con las dos escalas iguales y el nivel de la punta controlado, apretar los M20 de las dos trabas.
-\item Invertir la palanca y dar presión del lado opuesto hasta que el manómetro caiga a cero: las válvulas pilotadas abren y la carga pasa a la traba.
-\item Desacoplar la bomba. Si los cilindros se dejan montados, con las llaves abiertas.
+\item Acoplar el grupo de bomba (2), abrir las cuatro llaves (4) y aflojar los M20 de las dos trabas.
+\item Palanca en la posición A y bombear de a poco (""" + fm(V_mm / 1e0, 1) + r"""\,cm³ por milímetro de los dos cilindros: una bombeada mueve unos """ + fm(25 / V_mm, 0) + r"""\,mm), mirando las dos escalas.
+\item Si un lado se adelanta, cerrar sus llaves y seguir con el otro.
+\item Soltar la palanca: vuelve al centro y los bloqueos (5) retienen el aceite. Con las dos escalas iguales y el nivel controlado, apretar los M20 de las dos trabas.
+\item Descargar los cilindros: palanca en la posición B y bombear despacio solo hasta que el manómetro (3) marque cero. La presión en la línea B abre los antirretornos de la línea A, la cámara anular se vacía al depósito y la carga pasa a la traba.
+\item Palanca al centro (A, B y T unidos: todo a cero), desacoplar (2) y retirar los cilindros: en servicio no queda aceite en el camino de la carga (Decisión interna D-CR1).
 \end{enumerate}
 """)
 # --- demanda
@@ -252,21 +221,21 @@ El Modelo estructural representa cada vínculo como una barra articulada (D38,1)
 
 # --- verificaciones
 tx.append(r"\section{Verificaciones}" + "\n")
-tx.append(chequeo('C1') + paso("Área anular del 70009", al(r"A_a=\frac{\pi}{4}\,(D^2-d^2)", rf"=\frac{{\pi}}{{4}}\,({fm(D9,1)}^2-{fm(d9,1)}^2)={fm(Aa9,0)}\mmc"), "Fabricante, pág. 7",
+tx.append(chequeo('C1') + paso("Área anular del 70009", al(r"A_a=\frac{\pi}{4}\,(D^2-d^2)", rf"=\frac{{\pi}}{{4}}\,({fm(D9,1)}^2-{fm(d9,1)}^2)={fm(Aa9,0)}\mmc"), "Fabricante, pág. 8",
       "La carga tira del vástago: la sostiene el aceite de la cámara del lado del vástago.")
       + paso("Presión para regular", al(r"p=\frac{F_{M2}}{A_a}", rf"=\frac{{{fm(F2*1e3,0)}}}{{{fm(Aa9,0)}}}={caja(p_reg,'MPa')}\ ({fm(p_reg*10,0)}\,\mathrm{{bar}})"), "",
              "Se compara con la presión recomendada para ciclo continuo.")
       + paso("Resultado", al(rf"\frac{{p}}{{p_{{rec}}}}=\frac{{{fm(p_reg,2)}}}{{{fm(P_REC,2)}}}={fm(p_reg/P_REC,2)}\ \le 1\quad\text{{\cumple}}",
-             rf"\text{{con el 70008: }}{fm(p_reg8,2)}\MPa\ ({fm(p_reg8/P_REC,2)}\ \text{{de }}p_{{rec}})"), "Fabricante, págs. 2 y 7"))
+             rf"\text{{con el 70008: }}{fm(p_reg8,2)}\MPa\ ({fm(p_reg8/P_REC,2)}\ \text{{de }}p_{{rec}})"), "Fabricante, págs. 2 y 8"))
 tx.append(chequeo('C2') + paso("Carga descentrada", al(r"p_1=\frac{2\,F_{M2}}{A_a}", rf"=\frac{{2\cdot{fm(F2*1e3,0)}}}{{{fm(Aa9,0)}}}={caja(p_desc,'MPa')}\ ({fm(p_desc*10,0)}\,\mathrm{{bar}})"),
       "Power \\& Motion, Book 2 cap. 22 (fuente secundaria)",
       "En paralelo, si un lado se traba o la carga se corre, un solo cilindro puede tomar las dos cargas.")
       + paso("Resultado", al(rf"\frac{{p_1}}{{p_{{max}}}}=\frac{{{fm(p_desc,2)}}}{{{fm(P_MAX,2)}}}={fm(p_desc/P_MAX,2)}\ \le 1\quad\text{{\cumple}}",
-             rf"\text{{con el 70008: }}{fm(p_desc8,2)}\MPa > p_{{max}}\quad\text{{\nocumple}}"), "Fabricante, págs. 2 y 7"))
-tx.append(chequeo('C3') + paso("Presión de la bomba", al(rf"p_1={fm(p_desc,2)}\MPa\ \le\ p_b={fm(P_BOMBA,1)}\MPa\quad\text{{\cumple}}"), "Fabricante (bombas, pág. 10)",
+             rf"\text{{con el 70008: }}{fm(p_desc8,2)}\MPa > p_{{max}}\quad\text{{\nocumple}}"), "Fabricante, págs. 2 y 8"))
+tx.append(chequeo('C3') + paso("Presión de la bomba", al(rf"p_1={fm(p_desc,2)}\MPa\ \le\ p_b={fm(P_BOMBA,1)}\MPa\quad\text{{\cumple}}"), "Fabricante (bombas, pág. 11)",
       "La bomba tiene que poder dar la presión del caso más cargado."))
 tx.append(chequeo('C4') + paso("Recorrido disponible desde el medio", al(rf"\min(L_0-L_c,\ L_a-L_0)=\min({fm(L0-Lc,1)},\ {fm(La-L0,1)})={fm(min(L0-Lc,La-L0),1)}\mm",
-      rf"\Delta L={fm(dL,1)}\mm\ \le\ {fm(min(L0-Lc,La-L0),1)}\mm\quad\text{{\cumple}}"), "Fabricante, pág. 7; CAD",
+      rf"\Delta L={fm(dL,1)}\mm\ \le\ {fm(min(L0-Lc,La-L0),1)}\mm\quad\text{{\cumple}}"), "Fabricante, pág. 8; CAD",
       "La regulación de $\\pm65$ mm en la punta pide $\\pm30{,}6$ mm de cilindro."))
 tx.append(chequeo('C5') + paso("Área neta de las dos planchuelas", al(r"A_n=2\,(b-d_h)\,t", rf"=2\,({fm(bT,1)}-{fm(dh,0)})\cdot{fm(tT,1)}={fm(An,0)}\mmc"), "",
       "La traba toma toda la tracción de servicio.")
@@ -282,7 +251,7 @@ tx.append(chequeo('C7') + paso("Esbeltez de una planchuela", al(r"\frac{L}{r}=\f
 tx.append(r"""
 \section{Alternativa descartada: cilindros compensados en serie}
 La cotización trae un 70009 y un 70008. Son un par para conectar en serie: el aceite que sale de la cámara anular del primero entra en la cámara de pistón del segundo, y por eso esas dos áreas tienen que ser iguales.
-""" + paso("Áreas del par", al(rf"A_{{a}}^{{70009}}={fm(Aa9,0)}\mmc\ \approx\ A_{{p}}^{{70008}}={fm(Ap8,0)}\mmc"), "Fabricante, pág. 7; hydraulic-cylinders.net",
+""" + paso("Áreas del par", al(rf"A_{{a}}^{{70009}}={fm(Aa9,0)}\mmc\ \approx\ A_{{p}}^{{70008}}={fm(Ap8,0)}\mmc"), "Fabricante, pág. 8; hydraulic-cylinders.net",
            "Con dos cilindros iguales en serie, el segundo recorrería solo $A_a/A_p=0{,}70$ del primero.")
 + paso("Acortar con las dos cargas tirando", al(r"p_x=\frac{F_{M2}}{A_a^{70009}}" + rf"={fm(px,2)}\MPa", r"p_B=\frac{F_{M2}+p_x\,A_p^{70008}}{A_a^{70008}}" + rf"={fm(pB,2)}\MPa > p_{{max}}"),
        "equilibrio de cada pistón", "Las presiones se suman: la bomba tendría que superar el máximo continuo.")
@@ -291,13 +260,16 @@ La cotización trae un 70009 y un 70008. Son un par para conectar en serie: el a
 tx.append(r"""
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
-Tema & Qué falta & Estado\\\midrule
-Perno del 70009 & El catálogo da la horquilla (28) pero no el perno; el vástago es Ø42. Se usó el perno Ø25 y el ojo Ø26 del 70008 & a confirmar con el Fabricante\\
-Diferencia entre lados & Diferencia máxima de altura admisible entre los dos lados al regular & a definir (Decisión interna o corrida del Modelo estructural)\\
-Colisos de la traba & ISO 5049-1 tabla 12 no trata agujeros ovalados & a confirmar\\
-Válvulas y accesorios & Bloqueo doble pilotado, manómetro, mangueras, adaptadores ½″ NPT / ⅜″ BSP & a cotizar (Proveedor)\\\bottomrule
+ID & Supuesto & Estado\\\midrule
+S-CR12 & Cilindro Moro 70009 (la Decisión interna D-CR3 fija el 70008; elección pendiente) & a definir\\
+S-CR13 & Perno Ø25 y ojo Ø26 del 70009, tomados del 70008 (el catálogo no los da) & a confirmar con el Fabricante\\
+S-CR14 & Diferencia máxima de altura admisible entre los dos lados al regular & a definir\\
+S-CR15 & Traba: 2 PL 2½″ × ½″ y un M20 10.9 por planchuela y extremo, un plano de rozamiento; geometría de los colisos sin definir (ISO 5049-1 tabla 12 no trata agujeros ovalados) & a definir\\
+S-CR16 & El grupo 60133 incluye la limitadora (1.4) y el distribuidor 4/3 con centro A, B y T unidos; limitadora tarada a 150 bar & a confirmar con el Fabricante\\
+S-CR17 & Relación de pilotaje del bloqueo (5): fija la presión en B para descargar y el empuje transitorio $A_p\,p_B$ sobre la traba & a confirmar con el Proveedor\\
+S-CR18 & Carrera $\pm30{,}6$\,mm y fuerzas del Modelo estructural V14 calculadas con el vínculo de 678\,mm; el agarre superior de 633,5\,mm (D-CR9) pide una corrida nueva & a verificar\\\bottomrule
 \end{tabularx}\end{center}
-\textbf{Pendiente:} revisión independiente.
+Además se compran aparte: bloqueos dobles pilotados, manómetro, mangueras y adaptadores ½″ NPT / ⅜″ BSP (Proveedor).
 """)
 
 # =============================================================== documento
@@ -318,6 +290,7 @@ CAB = r"""
 \newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
   \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
   \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\usepackage{iso1219-tikz}
 """ + TK
 porta = r"""\begin{document}
 \begin{titlepage}\centering
@@ -334,7 +307,7 @@ Cálculo & \texttt{memorias/regulacion-punta-cilindros/rev-0/memoria.py}\\
 Elaboró & \Autor\\ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}\vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE PUNTOS A CONFIRMAR}} (sección~\ref{sec:sup}): perno del 70009, diferencia admisible entre lados, colisos de la traba y accesorios. Pendiente de revisión independiente.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR12 a S-CR18.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents\newpage
