@@ -41,13 +41,19 @@ Cálculo: `placa_nudo_inferior.py` con RISA V14. La PL 1″ **no hace falta**: c
 - Filete z5 en los 4 bordes de la ranura (2 por cara de la oreja), 100 de largo.
 - **Fondo de la ranura:** termina en la oreja (el fondo apoya en el borde de la oreja con 1 mm de luz). La ranura nunca sigue más allá de la chapa.
 
-### 1.5 Perno pivote
-- Perno Ø40 redondo, largo = oreja + placa de enganche EN2 + 2 arandelas + tuerca y contratuerca. Cabeza del lado de la oreja.
+### 1.5 Horquilla del lado del redler y perno a doble corte (plano `nudo_inferior_horquilla`)
+- **Rama exterior:** la placa de enganche EN2 (PL 1″, 4 M20 10.9 al anclaje del redler), con lóbulo R50 concéntrico al ojo.
+- **Rama interior:** PL 1″ nueva, paralela a EN2, del lado del redler; lóbulo R50 concéntrico al ojo, 100 de ancho, hasta el separador.
+- **Separador PL ¾″ × 150** entre las dos ramas, centrado en el ojo, 1 mm (laina) debajo del canto inferior de la placa ⅝″ del redler: hace de tope inferior. Filete z8 a las dos ramas. Queda 10 mm sobre el lóbulo de la lengua.
+- **Tope superior PL ¾″** sobre EN2, 1 mm (laina) sobre el canto superior de la placa ⅝″.
+- La lengua ⅝″ de la estructura (1.2) entra entre las ramas con 1,6 mm por lado. Queda 3,4 mm corrida del plano de la estructura: se declara.
+- Perno Ø40 a doble corte: cabeza del lado de la rama interior; arandela y tuerca con contratuerca del lado de EN2.
+- Los topes EN3 de 1.7 quedan reemplazados por el separador y el tope superior.
 
 ### 1.6 Unión larguero–columna
 - Con la oreja afuera, el larguero apoya sobre la columna sin ranuras: filete z6 todo alrededor, como los demás nudos 80×80.
 
-### 1.7 Topes del agarre inferior (EN3)
+### 1.7 Topes del agarre inferior (EN3): reemplazados por 1.5
 - 2 topes PL ¾″ (19,1) × 150, soldados a la **placa de enganche EN2** (cara del lado del redler), no a la oreja.
 - Cada uno apoya, con laina de 1 mm, contra un canto de la placa ⅝″ del fabricante. Van en dos cantos opuestos, centrados en el largo de cada canto.
 - Filete z8 a los dos lados, 150 de largo.
