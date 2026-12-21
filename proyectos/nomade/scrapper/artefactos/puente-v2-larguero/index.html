@@ -51,9 +51,9 @@ button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line)
 button:hover{border-color:var(--muted)}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
-#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
-#v canvas{display:block}
-#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+#v,#v2{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas,#v2 canvas{display:block}
+#info,#info2{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
 .lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95;transform:translate(-50%,-50%)}
 .lb.s{font-size:11px;font-weight:500;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
@@ -74,7 +74,7 @@ tr:last-child td{border-bottom:none}
 .small{font-size:13px;color:var(--muted)}
 details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
 details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
-@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (max-width:640px){#v,#v2{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
 </style>
 </head>
 <body>
@@ -87,6 +87,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <div class="decision">
   <div class="dcell"><b>Recomendada</b><span>P1: tubo igual al inferior + riel comercial A45 con grapas de ángulo. Sin topes, sin chapas en el ala.</span></div>
   <div class="dcell alt"><b>Alternativa</b><span>P2: tubo igual al inferior + la barra □2¼″ y los topes de hoy.</span></div>
+  <div class="dcell"><b>Juntas (3 tramos)</b><span>J1: espiga suelta con bulones pasantes; módulos cerrados, intercambiables.</span></div>
   <div class="dcell pend"><b>Lo que decide</b><span>Rigidez: el tubo 120 tiene 32 % menos inercia que el HEB 120. Si la corrida V2 no alcanza, tubo 140×140×6,35.</span></div>
 </div>
 </header>
@@ -160,12 +161,69 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </tbody></table></div>
 <p class="small">Pesos y propiedades por código: HEB 120 26,7 kg/m; tubo 120 21,8 kg/m; tubo 140 25,8 kg/m; barra □2¼″ 25,6 kg/m; A45 22,1 kg/m (SUPUESTO, catálogo a confirmar). No incluye el peso de topes, grapas ni chapas.</p>
 
+<h2>Juntas entre tramos (puente en 3 tramos)</h2>
+<p>Tramos de 3-4-3 paneles: 6,15 / 8,2 / 6,15 m, entran en el camión de 13 m. Las dos juntas caen junto al nudo de \(x \approx \pm 4{,}1\ \text{m}\), donde RISA V19_V2 da 252 kN de compresión arriba y 256 kN de tracción abajo (×ν), contra 319 kN en la junta central de hoy.</p>
+<div class="viewer">
+  <div class="row"><span class="lbl">Junta</span>
+    <button data-jop="hoy">HOY · lengüeta y horquilla</button>
+    <button data-jop="j1" class="on">J1 · espiga suelta</button>
+    <button data-jop="j2">J2 · cubrejuntas laterales</button>
+  </div>
+  <div class="row"><span class="lbl">Vista</span>
+    <button data-jvw="iso" class="on">Isométrica</button>
+    <button data-jvw="lado">De costado</button>
+    <button data-jvw="arriba">Desde arriba</button>
+    <label><input type="checkbox" id="jtrans" checked> Tubo transparente</label>
+  </div>
+  <div id="v2" role="img" aria-label="Visor 3D de la junta del cordón inferior"></div>
+  <div id="info2"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:#8f9aa4"></i>Tramo A</span>
+    <span><i class="sw" style="background:#b9c6d2"></i>Tramo B</span>
+    <span><i class="sw" style="background:#d85a30"></i>Piezas de la junta</span>
+    <span><i class="sw" style="background:#2b5fa8"></i>Bulones</span>
+  </div>
+</div>
+<div class="cards" style="margin-top:12px">
+  <div class="card">
+    <div class="hd"><h3>HOY · lengüeta y horquilla</h3><span class="pill p-warn">en producción</span></div>
+    <ul>
+      <li>Chapa de ½″ (lengüeta) en un tramo y dos de ¼″ (horquilla) en el otro, metidas en ranuras hechas a mano y soldadas dentro del tubo; sobresalen 55 mm arriba y abajo.</li>
+      <li>Los tubos terminan 79 mm antes de la junta para dejar lugar a 8 M20.</li>
+      <li>Doble montante en la junta, unido con llaves.</li>
+    </ul>
+    <button data-jop="hoy">Ver en 3D</button>
+  </div>
+  <div class="card rec">
+    <div class="hd"><h3>J1 · espiga suelta</h3><span class="pill p-ok">recomendada</span></div>
+    <ul>
+      <li>Un tubo 100×100 corto (espiga) entra en los dos extremos, como un enchufe: alinea solo al montar.</li>
+      <li>Bulones pasantes horizontales, 4 por lado; los dos tramos llevan los mismos agujeros (CNC de tubos) y nada soldado adentro.</li>
+      <li>Arriba (comprimido) los tubos van a tope; abajo la espiga lleva la tracción.</li>
+      <li>Contorno liso: solo sobresalen cabezas y tuercas, nada arriba (riel) ni abajo (diagonales).</li>
+      <li>A verificar: bulón M20 largo (≈ 150 mm, otro largo que el único de hoy) y el juego de 3,6 mm entre espiga y tubo.</li>
+    </ul>
+    <button data-jop="j1">Ver en 3D</button>
+  </div>
+  <div class="card">
+    <div class="hd"><h3>J2 · cubrejuntas laterales (como la foto)</h3><span class="pill p-warn">alternativa</span></div>
+    <ul>
+      <li>Dos chapas sobre las caras laterales del tubo, con bulones pasantes.</li>
+      <li>Para que el apriete no aplaste el tubo, cada agujero lleva un buje pasante soldado por fuera.</li>
+      <li>La chapa y las cabezas exteriores ocupan el lugar de la garra: en el larguero superior hay que correr la garra.</li>
+    </ul>
+    <button data-jop="j2">Ver en 3D</button>
+  </div>
+</div>
+<p class="small" style="margin-top:10px">Junta en el medio de un panel, sin doble montante (como la pasarela de la foto): obliga a abulonar las barras del panel de junta (diagonal y cruces), porque cruzan el corte. La foto es de un reticulado todo remachado; en uno soldado conviene que cada tramo sea un módulo cerrado. Bridas: ya descartadas, obstruyen el paso del carro y la garra.</p>
+
 <h2>Pendiente para pasar a diseño</h2>
 <ul class="small">
   <li>Corrida de RISA de la V2 con el larguero nuevo (esfuerzos, fatiga y flecha).</li>
   <li>Catálogo del riel A45: medidas, peso, material y compatibilidad con la rueda Demag DRS 200.</li>
   <li>Garra contra el canto del tubo: luz libre entre las diagonales y el borde exterior de la cara inferior.</li>
   <li>Detalle de las grapas de ángulo (fatiga del filete en la pared del tubo).</li>
+  <li>Juntas: cantidad y largo de bulones, juego de la espiga, verificación por AISC 360-22 con los esfuerzos de la corrida V2 (ficha de la unión primero).</li>
 </ul>
 
 <details class="hist"><summary>Ideas descartadas</summary>
@@ -284,6 +342,74 @@ host.addEventListener('pointerup',()=>drag=null);
 host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(6,zoom*(e.deltaY<0?1.12:1/1.12)));place();draw();},{passive:false});
 addEventListener('resize',()=>{renderer.setSize(W(),H());place();draw();});
 place();show('p1');
+})();
+</script>
+
+<script>
+(function(){
+const host=document.getElementById('v2'),info=document.getElementById('info2');
+if(!window.THREE){info.textContent='No se pudo cargar three.js: el visor 3D no está disponible.';return;}
+const W=()=>host.clientWidth,H=()=>host.clientHeight;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(W(),H());host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const cam=new THREE.OrthographicCamera(-1,1,1,-1,-10000,10000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9099,.95));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(500,900,800);scene.add(dl);
+const M=(c,o)=>new THREE.MeshLambertMaterial({color:c,transparent:!!o,opacity:o||1});
+const tA=M(0x8f9aa4),tB=M(0xb9c6d2),pz=M(0xd85a30),bu=M(0x2b5fa8);
+const tubos=[];
+function box(a,b,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(b[0]-a[0],b[1]-a[1],b[2]-a[2]),mat);m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);return m;}
+// tubo cuadrado hueco a lo largo de X: B lado, t espesor, eje en (y0,0)
+function tuboX(x0,x1,B,t,y0,mat,reg){const g=new THREE.Group();const h=B/2;
+ [[[x0,y0+h-t,-h],[x1,y0+h,h]],[[x0,y0-h,-h],[x1,y0-h+t,h]],[[x0,y0-h+t,h-t],[x1,y0+h-t,h]],[[x0,y0-h+t,-h],[x1,y0+h-t,-h+t]]].forEach(([a,b])=>g.add(box(a,b,mat)));
+ if(reg)tubos.push(g);return g;}
+function bulonZ(x,y,z0,z1){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(10,10,z1-z0+16,16),bu);c.rotation.x=Math.PI/2;c.position.set(x,y,(z0+z1)/2);g.add(c);
+ [z0-6.5,z1+8].forEach(z=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(17,17,13,6),bu);h.rotation.x=Math.PI/2;h.position.set(x,y,z);g.add(h);});return g;}
+function montante(x,mat){return box([x-25,0,-25],[x+25,600,25],mat);}
+const B=120,t=6.35,yc=-60;const G={};
+// HOY
+(function(){const g=new THREE.Group();
+ g.add(tuboX(-600,-79,B,t,yc,tA,1));g.add(tuboX(79,600,B,t,yc,tB,1));
+ g.add(montante(-104,tA));g.add(montante(104,tB));
+ g.add(box([-379,yc-115,-6.35],[120,yc+115,6.35],pz));
+ [[6.6,12.95],[-12.95,-6.6]].forEach(([a,b])=>g.add(box([-120,yc-115,a],[379,yc+115,b],pz)));
+ [-27.5,27.5].forEach(x=>[-84,-28,28,84].forEach(v=>g.add(bulonZ(x,yc+v,-13,13))));
+ [[-104,300],[104,300]].forEach(()=>{});g.add(box([-79,300,-30],[79,330,30],pz));g.add(bulonZ(-104,315,-30,30));g.add(bulonZ(104,315,-30,30));
+ g.userData={lab:[['Tramo A',[-450,40,0]],['Tramo B',[450,40,0]],['Lengüeta ½″ + horquilla 2×¼″',[200,yc+150,0]],['8 M20',[0,yc-150,0]],['Doble montante + llave',[0,380,0]]],
+  txt:'<b>HOY (junta central):</b> lengüeta de ½″ en un tramo y horquilla de 2×¼″ en el otro, en ranuras hechas a mano y soldadas dentro del tubo. Sobresalen 55 mm arriba y abajo. Los tubos terminan a 79 mm de la junta para dejar lugar a 8 M20. Doble montante unido con llave.'};G.hoy=g;})();
+// J1 espiga suelta
+(function(){const g=new THREE.Group();
+ g.add(tuboX(-600,-1.5,B,t,yc,tA,1));g.add(tuboX(1.5,600,B,t,yc,tB,1));
+ g.add(montante(-26.5,tA));g.add(montante(26.5,tB));
+ g.add(tuboX(-280,280,100,8,yc,pz));
+ [-200,-110,110,200].forEach(x=>[-30,30].forEach(v=>g.add(bulonZ(x,yc+v,-60,60))));
+ g.userData={lab:[['Tramo A',[-450,40,0]],['Tramo B',[450,40,0]],['Espiga 100×100 (suelta)',[-330,yc-110,0]],['4 M20 pasantes por lado',[155,yc-110,80]],['Tubos a tope',[0,60,120]]],
+  txt:'<b>J1 · espiga suelta:</b> un tubo 100×100 de 560 mm entra en los dos extremos como un enchufe y alinea los tramos al montar. Bulones pasantes horizontales, 4 por lado; los dos tramos llevan los mismos agujeros (CNC de tubos), sin nada soldado adentro. Arriba los tubos van a tope (compresión); abajo la espiga lleva la tracción. Con «Tubo transparente» se ve la espiga adentro.'};G.j1=g;})();
+// J2 cubrejuntas laterales
+(function(){const g=new THREE.Group();
+ g.add(tuboX(-600,-1.5,B,t,yc,tA,1));g.add(tuboX(1.5,600,B,t,yc,tB,1));
+ g.add(montante(-26.5,tA));g.add(montante(26.5,tB));
+ [1,-1].forEach(k=>g.add(box([-260,yc-55,k>0?60:-70],[260,yc+55,k>0?70:-60],pz)));
+ [-200,-110,110,200].forEach(x=>[-25,25].forEach(v=>{g.add(bulonZ(x,yc+v,-70,70));const s=new THREE.Mesh(new THREE.CylinderGeometry(15,15,120,16),pz);s.rotation.x=Math.PI/2;s.position.set(x,yc+v,0);g.add(s);}));
+ g.userData={lab:[['Tramo A',[-450,40,0]],['Tramo B',[450,40,0]],['Cubrejunta lateral (2)',[0,yc-90,100]],['Buje pasante soldado',[110,yc+80,-90]],['Tubos a tope',[0,60,120]]],
+  txt:'<b>J2 · cubrejuntas laterales:</b> dos chapas sobre las caras laterales del tubo, como en la foto, con bulones pasantes. Para que el apriete no aplaste el tubo, cada agujero lleva un buje pasante soldado por fuera. La chapa y las cabezas exteriores ocupan el lugar de la garra en el larguero superior.'};G.j2=g;})();
+Object.values(G).forEach(g=>{g.visible=false;scene.add(g);});
+const vidrio=M(0x8f9aa4,.22),vidrioB=M(0xb9c6d2,.22);
+function trans(){const on=document.getElementById('jtrans').checked;tubos.forEach(g=>g.children.forEach(m=>{if(!m.userData.mat0)m.userData.mat0=m.material;m.material=on?(m.userData.mat0===tA?vidrio:vidrioB):m.userData.mat0;}));}
+const labs=[];function setLabs(g){labs.forEach(l=>l.el.remove());labs.length=0;g.userData.lab.forEach(([t,p])=>{const el=document.createElement('div');el.className='lb';el.textContent=t;host.appendChild(el);labs.push({el,p:new THREE.Vector3(...p)});});}
+let th=0.9,ph=0.45,zoom=1,target=new THREE.Vector3(0,40,0),op='j1';
+const V={iso:[0.9,0.45,new THREE.Vector3(0,40,0),1],lado:[Math.PI/2,0.02,new THREE.Vector3(0,40,0),1.1],arriba:[Math.PI/2,1.45,new THREE.Vector3(0,-60,0),1.3]};
+function place(){const R=4000;cam.position.set(target.x+R*Math.cos(ph)*Math.cos(th),target.y+R*Math.sin(ph),target.z+R*Math.cos(ph)*Math.sin(th));cam.lookAt(target);const a=W()/H(),hh=480/zoom;cam.left=-hh*a;cam.right=hh*a;cam.top=hh;cam.bottom=-hh;cam.updateProjectionMatrix();}
+function draw(){renderer.render(scene,cam);const v=new THREE.Vector3();labs.forEach(l=>{v.copy(l.p).project(cam);l.el.style.left=((v.x+1)/2*W())+'px';l.el.style.top=((1-v.y)/2*H())+'px';l.el.style.display=Math.abs(v.x)>1.05||Math.abs(v.y)>1.05?'none':'';});}
+function show(o){op=o;Object.entries(G).forEach(([k,g])=>g.visible=k===o);setLabs(G[o]);info.innerHTML=G[o].userData.txt;document.querySelectorAll('[data-jop]').forEach(b=>b.classList.toggle('on',b.dataset.jop===o));draw();}
+document.querySelectorAll('[data-jop]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.jop);if(b.closest('.card'))host.scrollIntoView({behavior:'smooth',block:'center'});}));
+document.querySelectorAll('[data-jvw]').forEach(b=>b.addEventListener('click',()=>{const [a,c,tg,z]=V[b.dataset.jvw];th=a;ph=c;target=tg.clone();zoom=z;document.querySelectorAll('[data-jvw]').forEach(x=>x.classList.toggle('on',x===b));place();draw();}));
+document.getElementById('jtrans').addEventListener('change',()=>{trans();draw();});
+let drag=null;host.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId);});
+host.addEventListener('pointermove',e=>{if(!drag)return;th+=(e.clientX-drag[0])*0.008;ph=Math.max(-1.45,Math.min(1.45,ph+(e.clientY-drag[1])*0.008));drag=[e.clientX,e.clientY];place();draw();});
+host.addEventListener('pointerup',()=>drag=null);
+host.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(6,zoom*(e.deltaY<0?1.12:1/1.12)));place();draw();},{passive:false});
+addEventListener('resize',()=>{renderer.setSize(W(),H());place();draw();});
+place();trans();show("j1");
 })();
 </script>
 <script>{const r=document.documentElement,b=document.getElementById('tema'),

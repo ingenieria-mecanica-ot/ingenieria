@@ -42,4 +42,4 @@ Fuera de la carpeta:
 - `buscar_formulas.py` y `revisar.py`: listan lo que queda sin LaTeX y lo que se convirtió, para revisar.
 - Control usado antes de publicar: abrir cada página en Chromium, tocar todos los botones y controles, y comprobar cero errores de JavaScript y cero LaTeX sin renderizar.
 
-| Puente V2: larguero superior sin HEB (idea conceptual, 21 dic) | https://claude.ai/artifact/XdDYJdTTtWqw7xSQLvdT4e | 1797867398-c3d0 | `puente-v2-larguero/index.html` |
+| Puente V2: larguero superior sin HEB (idea conceptual, 21 dic) | https://claude.ai/artifact/XdDYJdTTtWqw7xSQLvdT4e | 1797867989-8544 | `puente-v2-larguero/index.html` (con juntas de 3 tramos) |
