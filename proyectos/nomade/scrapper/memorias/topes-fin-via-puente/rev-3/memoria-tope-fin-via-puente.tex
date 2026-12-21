@@ -253,24 +253,24 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Deslizamiento sobre el patín (AISC J3.9) & 0{,}35 & \cumple\\
+Deslizamiento sobre el patín (AISC J3.9) & 0{,}37 & \cumple\\
 \textbf{Tuerca completa sobre la rosca (RCSC §2.3.2)} & 0{,}98 & \cumple\\
 Bulón: corte (AISC J3.6) & 0{,}13 & \cumple\\
-Bulón: tracción con corte (AISC J3.7) & 0{,}34 & \cumple\\
+Bulón: tracción con corte (AISC J3.7) & 0{,}50 & \cumple\\
 Barra: flexión por el apriete (AISC F11) & 0{,}54 & \cumple\\
 Barra: corte (AISC J4.2) & 0{,}25 & \cumple\\
 Barra: aplastamiento en el agujero (AISC J3.11) & 0{,}12 & \cumple\\
-Placa base en la línea de bulones (AISC F11) & 0{,}63 & \cumple\\
-Placa base en el borde del patín (AISC F11) & 0{,}13 & \cumple\\
+Placa base en la línea de bulones (AISC F11) & 0{,}64 & \cumple\\
+Placa base en el borde del patín (AISC F11) & 0{,}16 & \cumple\\
 Poste: flexión (AISC F11) & 0{,}03 & \cumple\\
-Poste: corte y torsión (AISC J4.2) & 0{,}15 & \cumple\\
-Filete poste–base: aporte (AISC J2.4) & 0{,}14 & \cumple\\
-Filete poste–base: metal base (AISC J2.4) & 0{,}14 & \cumple\\
+Poste: corte y torsión (AISC J4.2) & 0{,}12 & \cumple\\
+Filete poste–base: aporte (AISC J2.4) & 0{,}15 & \cumple\\
+Filete poste–base: metal base (AISC J2.4) & 0{,}15 & \cumple\\
 Filete taco–poste (AISC J2.4) & 0{,}60 & \cumple\\
 Canto del poste: compresión (AISC J4.4) & 0{,}14 & \cumple\\
 Alma de la testera: compresión (AISC J4.4) & 0{,}27 & \cumple\\
 Taco: flexión (AISC F11) & 0{,}29 & \cumple\\
-Filete calce–placa base (AISC J2.4) & 0{,}04 & \cumple\\
+Filete calce–placa base (AISC J2.4) & 0{,}03 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -317,14 +317,14 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \section{Datos de entrada}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.017]
+\begin{tikzpicture}[x=0.17mm,y=0.17mm]
 \draw[thick] (-210,-38.1) rectangle (210,0); \fill[pattern=north east lines] (-210,-38.1) rectangle (210,0);
 \draw[thick] (-100,0) -- (100,0) -- (100,11) -- (45,15.4) -- (22.5,22) -- (22.5,45.5) -- (37.5,50) -- (37.5,85) -- (-37.5,85) -- (-37.5,50) -- (-22.5,45.5) -- (-22.5,22) -- (-45,15.4) -- (-100,11) -- cycle;
 \foreach \s in {-1,1}{
   \draw[thick] (\s*132,0) rectangle (\s*150,9.525);
   \draw[thick,rotate around={\s*-2.17:(\s*90,11.8)}] (\s*90,11.8) rectangle (\s*150,49.9);
   \draw[dashdotted] (\s*120,-60) -- (\s*120,90);
-  \draw[thick] (\s*154,0) rectangle (\s*186,165);
+  \draw[thick] (\s*154,0) rectangle (\s*186,285);
   \draw (\s*120,-38.1) -- (\s*120,-38.1);
 }
 \fill (90,11.8) circle (3); \fill (150,9.5) circle (3);
@@ -333,49 +333,49 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \draw[<->] (-210,-130) -- (210,-130) node[midway,below]{\scriptsize placa base 420 × 1½″};
 \draw[<->] (90,110) -- (120,110) node[midway,above]{\scriptsize 30}; \draw[<->] (120,110) -- (150,110) node[midway,above]{\scriptsize 30};
 \draw[<->] (0,135) -- (90,135) node[midway,above]{\scriptsize 90};
-\draw[<->] (154,190) -- (186,190) node[midway,above]{\scriptsize poste 1¼″}; \draw[<->] (0,225) -- (170,225) node[midway,above]{\scriptsize 170};
+\draw[<->] (154,300) -- (186,300) node[midway,above]{\scriptsize poste 1¼″}; \draw[<->] (0,335) -- (170,335) node[midway,above]{\scriptsize 170};
 \draw[<->] (240,0) -- (240,85) node[midway,right]{\scriptsize 85};
 \end{tikzpicture}
 \caption{Corte transversal por un bulón [mm]. Barra de 60 × 1½″ apoyada en el ala por su arista interior ($z=90$, punto) y en el borde exterior del calce de 18 × ⅜″ ($z=132$ a 150, punto); bulón a 30 de cada borde de la barra. Postes de 1¼″ con eje en $z=170$. Riel según DIN 536-1 (ala de $f_3=11$ a $f_2=15{,}4$).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.016]
-\fill[pattern=north east lines] (0,-38.1) rectangle (400,0); \draw[thick] (0,-38.1) rectangle (400,0);
-\draw[thick] (0,0) -- (400,0) -- (400,165) -- (280,165) -- cycle;
-\draw[thick] (400,105) rectangle (431.75,165);
-\draw[thick,fill=gray!20] (431.75,105) rectangle (520,260) node[pos=0.5]{\scriptsize testera};
-\draw[dashdotted] (340,-80) -- (340,60); \draw[dashdotted] (60,-80) -- (60,60);
-\draw[->,very thick] (470,135) -- (436,135) node[above right]{\scriptsize $F$};
-\draw[->,thick] (340,-95) -- (340,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
-\draw[<->] (60,-130) -- (340,-130) node[midway,below]{\scriptsize $b=280$};
-\draw[<->] (0,-160) -- (400,-160) node[midway,below]{\scriptsize placa base y barra 400};
-\draw[<->] (-30,0) -- (-30,135) node[midway,left]{\scriptsize $y_C=135$};
+\begin{tikzpicture}[x=0.15mm,y=0.15mm]
+\fill[pattern=north east lines] (0,-38.1) rectangle (500,0); \draw[thick] (0,-38.1) rectangle (500,0);
+\draw[thick] (0,0) -- (500,0) -- (500,285) -- (380,285) -- cycle;
+\draw[thick] (500,225) rectangle (531.75,285);
+\draw[thick,fill=gray!20] (531.75,105) rectangle (620,400); \node at (576,330) {\scriptsize testera};
+\draw[dashdotted] (440,-80) -- (440,60); \draw[dashdotted] (60,-80) -- (60,60);
+\draw[->,very thick] (570,255) -- (536,255) node[above right]{\scriptsize $F$};
+\draw[->,thick] (440,-95) -- (440,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
+\draw[<->] (60,-130) -- (440,-130) node[midway,below]{\scriptsize $b=380$};
+\draw[<->] (0,-160) -- (500,-160) node[midway,below]{\scriptsize placa base y barra 500};
+\draw[<->] (-30,0) -- (-30,255) node[midway,left]{\scriptsize $y_C=255$};
 \draw[<->] (0,-100) -- (60,-100) node[midway,below]{\scriptsize 60};
-\draw[dashed] (-10,135) -- (431,135); \draw[<->] (380,0) -- (380,165) node[midway,left]{\scriptsize 165}; \draw[<->] (280,185) -- (400,185) node[midway,above]{\scriptsize 120}; \node[right] at (452,90) {\scriptsize taco 105--165}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
+\draw[dashed] (-10,255) -- (531,255); \draw[<->] (480,0) -- (480,285) node[midway,left]{\scriptsize 285}; \draw[<->] (380,305) -- (500,305) node[midway,above]{\scriptsize 120}; \node[right] at (552,200) {\scriptsize taco 225--285}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
 \end{tikzpicture}
-\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 135 sobre la cara superior de la placa base (20 a 80 sobre el hongo del riel). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
+\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 255 sobre la cara superior de la placa base (140 a 200 sobre el hongo del riel, por encima de la garra antivuelco). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.016]
+\begin{tikzpicture}[x=0.15mm,y=0.15mm]
 \fill[gray!25] (-150,-100) rectangle (560,100);
-\draw[thick] (0,-210) rectangle (400,210); \draw (-150,-100) -- (560,-100); \draw (-150,100) -- (560,100);
-\draw[thick] (0,-37.5) -- (560,-37.5); \draw[thick] (0,37.5) -- (560,37.5);
-\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (400,\s*150); \draw[thick] (0,\s*154) rectangle (400,\s*186); \draw[thick] (400,\s*120) rectangle (431.75,\s*220);
-  \foreach \x in {60,340}{ \draw (\x,\s*120) circle (11); } }
-\draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (340,-250) node[midway,below]{\scriptsize 280}; \draw[<->] (340,-250) -- (400,-250) node[midway,below]{\scriptsize 60};
-\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (560,156); \draw[dashed] (0,-156) -- (560,-156);
+\draw[thick] (0,-210) rectangle (500,210); \draw (-150,-100) -- (660,-100); \draw (-150,100) -- (660,100);
+\draw[thick] (0,-37.5) -- (660,-37.5); \draw[thick] (0,37.5) -- (660,37.5);
+\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (500,\s*150); \draw[thick] (0,\s*154) rectangle (500,\s*186); \draw[thick] (500,\s*120) rectangle (531.75,\s*220);
+  \foreach \x in {60,440}{ \draw (\x,\s*120) circle (11); } }
+\draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (440,-250) node[midway,below]{\scriptsize 380}; \draw[<->] (440,-250) -- (500,-250) node[midway,below]{\scriptsize 60};
+\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (660,156); \draw[dashed] (0,-156) -- (660,-156);
 \node at (-100,0) {\scriptsize \rotatebox{90}{extremo del riel}}; \node at (520,0) {\scriptsize \rotatebox{90}{hacia el puente}};
 \end{tikzpicture}
-\caption{Planta [mm]. Placa base 400 × 420, barras 400 × 60 sobre el patín (gris), postes de 400 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge781$ del extremo del riel; la placa ocupa de 749 a 349\,mm del extremo.}
+\caption{Planta [mm]. Placa base 500 × 420, barras 500 × 60 sobre el patín (gris), postes de 500 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge781$ del extremo del riel; la placa ocupa de 749 a 249\,mm del extremo.}
 \end{figure}
 
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
 Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15{,}4$, $f_3=11$\,mm; pendiente del ala 0{,}080 & DIN 536-1 tabla 1\\
 Testera & almas de 15,875\,mm en $z=\pm156$; cara frontal a 219\,mm del eje de la rueda & CAD (STEP 10.03, medido)\\
-Placa base, barras & 1½″ (38,1\,mm); placa 400 × 420, barras 400 × 60 & Decisión interna D-TR13\\
-Postes, tacos, calce & 1¼″ × 400 × 165; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 400 & Decisión interna D-TR13\\
+Placa base, barras & 1½″ (38,1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
+Postes, tacos, calce & 1¼″ × 500 × 285; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
 Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1000$\,MPa & ISO tabla 14 y §6.3.1.3; Decisión interna D-TR50\\
 Rozamiento & $\mu=0{,}30$; cara superior $\mu'=0{,}289$ & ISO tabla 12; criterio C-4\\
 Filetes & poste--base 8, taco--poste 10, calce 6\,mm; E70 ($F_{EXX}=480$\,MPa) & Decisión interna D-TR13 (catetos); D-94 (electrodo)\\\bottomrule
@@ -412,28 +412,28 @@ $a$, $c$, $L_p$, $d_h$ & Garganta del filete, brazo, largo del poste y diámetro
 
 \section{Resumen}
 \begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule Verificación & DCR & Sin $\phi$ & FS limpio & ISO (control)\\\midrule
-Deslizamiento sobre el patín (AISC J3.9) & 0{,}35 & 0{,}35 & 3{,}4 & 0{,}60\\
+Deslizamiento sobre el patín (AISC J3.9) & 0{,}37 & 0{,}37 & 3{,}2 & 0{,}60\\
 \textbf{Tuerca completa sobre la rosca (RCSC §2.3.2)} & 0{,}98 & 0{,}98 & --- & ---\\
 Bulón: corte (AISC J3.6) & 0{,}13 & 0{,}10 & 12{,}5 & ---\\
-Bulón: tracción con corte (AISC J3.7) & 0{,}34 & 0{,}26 & 4{,}7 & ---\\
+Bulón: tracción con corte (AISC J3.7) & 0{,}50 & 0{,}37 & 3{,}2 & ---\\
 Barra: flexión por el apriete (AISC F11) & 0{,}54 & 0{,}48 & 3{,}1 & 0{,}73\\
 Barra: corte (AISC J4.2) & 0{,}25 & 0{,}25 & 6{,}1 & 0{,}39\\
 Barra: aplastamiento en el agujero (AISC J3.11) & 0{,}12 & 0{,}09 & 13{,}7 & ---\\
-Placa base en la línea de bulones (AISC F11) & 0{,}63 & 0{,}56 & 2{,}1 & 0{,}88\\
-Placa base en el borde del patín (AISC F11) & 0{,}13 & 0{,}12 & 10{,}2 & 0{,}18\\
-Poste: flexión (AISC F11) & 0{,}03 & 0{,}03 & 46{,}6 & 0{,}16\\
-Poste: corte y torsión (AISC J4.2) & 0{,}15 & 0{,}15 & 8{,}1 & 0{,}16\\
-Filete poste–base: aporte (AISC J2.4) & 0{,}14 & 0{,}10 & 11{,}5 & 0{,}23\\
-Filete poste–base: metal base (AISC J2.4) & 0{,}14 & 0{,}10 & 11{,}5 & 0{,}23\\
+Placa base en la línea de bulones (AISC F11) & 0{,}64 & 0{,}58 & 2{,}1 & 0{,}91\\
+Placa base en el borde del patín (AISC F11) & 0{,}16 & 0{,}14 & 8{,}4 & 0{,}21\\
+Poste: flexión (AISC F11) & 0{,}03 & 0{,}03 & 38{,}6 & 0{,}13\\
+Poste: corte y torsión (AISC J4.2) & 0{,}12 & 0{,}12 & 10{,}2 & 0{,}13\\
+Filete poste–base: aporte (AISC J2.4) & 0{,}15 & 0{,}11 & 10{,}7 & 0{,}23\\
+Filete poste–base: metal base (AISC J2.4) & 0{,}15 & 0{,}11 & 10{,}7 & 0{,}23\\
 Filete taco–poste (AISC J2.4) & 0{,}60 & 0{,}45 & 2{,}7 & 0{,}86\\
 Canto del poste: compresión (AISC J4.4) & 0{,}14 & 0{,}13 & 9{,}4 & 0{,}13\\
 Alma de la testera: compresión (AISC J4.4) & 0{,}27 & 0{,}24 & 4{,}9 & 0{,}25\\
 Taco: flexión (AISC F11) & 0{,}29 & 0{,}26 & 4{,}6 & 0{,}39\\
-Filete calce–placa base (AISC J2.4) & 0{,}04 & 0{,}03 & 43{,}9 & 0{,}07\\
+Filete calce–placa base (AISC J2.4) & 0{,}03 & 0{,}02 & 54{,}8 & 0{,}06\\
 \bottomrule\end{tabular}\end{center}
 DCR: demanda con $\nu$ de la ISO sobre la capacidad de la norma que rige (con $\phi$ en AISC). Sin $\phi$: DCR por $\phi$. FS limpio: resistencia nominal sobre la demanda sin $\nu$ ($\nu/(\phi\,\mathrm{DCR})$). ISO (control): la misma pieza por ISO 5049-1 §5.3 y §6.1 ($\sigma_a=R_p/\nu$; filetes con tabla 10 escalada, decisiones internas D-TR13 y D-TR14), lado a lado.
 
-Verifica: la mayor relación es 0{,}98 (Tuerca completa sobre la rosca (RCSC §2.3.2)). Fuera de la tabla, la tracción total del bulón con el apriete: $(F_p+\Delta N)/(A_s R_m)=0{,}84$ (control físico, sin cláusula).
+Verifica: la mayor relación es 0{,}98 (Tuerca completa sobre la rosca (RCSC §2.3.2)). Fuera de la tabla, la tracción total del bulón con el apriete: $(F_p+\Delta N)/(A_s R_m)=0{,}93$ (control físico, sin cláusula).
 
 \section{Demanda}
 \paso{Carga de las 2 ruedas de un riel}{La mayor suma de un riel en todos los casos, sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P=\frac{R_{Y,1}+R_{Y,2}}{\nu}\\[2pt]
@@ -442,23 +442,23 @@ P=\boxed{181{,}5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural
 F=0{,}25\cdot181{,}5\,\mathrm{kN}\\[2pt]
 F=\boxed{45{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4; criterios C-1 y C-2}
 \paso{Vuelco del tope}{$y_C$: centro del taco sobre la cara superior de la placa base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F\,y_C\\[2pt]
-M=45{,}4\,\mathrm{kN}\cdot135\,\mathrm{mm}\\[2pt]
-M=\boxed{6{,}13\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{CAD (altura del taco)}
+M=45{,}4\,\mathrm{kN}\cdot255\,\mathrm{mm}\\[2pt]
+M=\boxed{11{,}57\,\mathrm{kN\,m}}\end{aligned}$\par\vspace{2pt}}{CAD (altura del taco)}
 \paso{Tracción del bulón del frente por el vuelco}{$b$: distancia entre bulones en la dirección del riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N_x=\frac{M}{b}\\[2pt]
-\Delta N_x=\frac{6{,}13\,\mathrm{kN\,m}}{280\,\mathrm{mm}}\\[2pt]
-\Delta N_x=\boxed{21{,}9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio; un solo bulón (lado seguro)}
+\Delta N_x=\frac{11{,}57\,\mathrm{kN\,m}}{380\,\mathrm{mm}}\\[2pt]
+\Delta N_x=\boxed{30{,}5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio; un solo bulón (lado seguro)}
 \paso{Palanqueo del poste sobre la placa base}{$D$: resultante de la mitad comprimida del pie del poste (distribución triangular).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D=\frac{M}{2L_p/3}\\[2pt]
 \Delta N_p=D\,\frac{z_p+b_1/2}{z_b+b_1/2}\\[2pt]
-D=\frac{6{,}13\,\mathrm{kN\,m}}{2\cdot400/3}=23{,}0\,\mathrm{kN},\quad \Delta N_p=23{,}0\,\mathrm{kN}\cdot\frac{170+100}{120+100}=\boxed{28{,}2\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-8; control Kulak §17.5: $q/T=0{,}000$}
+D=\frac{11{,}57\,\mathrm{kN\,m}}{2\cdot500/3}=34{,}7\,\mathrm{kN},\quad \Delta N_p=34{,}7\,\mathrm{kN}\cdot\frac{170+100}{120+100}=\boxed{42{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-8; control Kulak §17.5: $q/T=0{,}000$}
 \paso{Tracción adicional del bulón}{Lo que el tope agrega a la tracción del bulón más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N=\Delta N_x+\Delta N_p\\[2pt]
-\Delta N=\boxed{50{,}1\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Los dos efectos en el mismo bulón (lado seguro)}
+\Delta N=\boxed{73{,}1\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Los dos efectos en el mismo bulón (lado seguro)}
 \section{Verificaciones}
-\chequeo{Deslizamiento sobre el patín (AISC J3.9)}{caso III}{$R_u=54{,}5\,\mathrm{kN}$}{$\phi R_n=153{,}9\,\mathrm{kN}$}{0{,}35}{\okbox}
+\chequeo{Deslizamiento sobre el patín (AISC J3.9)}{caso III}{$R_u=54{,}5\,\mathrm{kN}$}{$\phi R_n=146{,}4\,\mathrm{kN}$}{0{,}37}{\okbox}
 \paso{Reducción por tracción}{Solo el bulón más cargado recibe la tracción del tope; los otros tres, $k_{sc}=1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc}=1-\frac{T_u}{D_u T_b n_b}\\[2pt]
-k_{sc}=1-\frac{1{,}2\cdot50{,}08}{1{,}0\cdot155\cdot1}=\boxed{0{,}612}\end{aligned}$\par\vspace{2pt}}{AISC J3.10 (ec. J3-5a)}
+k_{sc}=1-\frac{1{,}2\cdot73{,}07}{1{,}0\cdot155\cdot1}=\boxed{0{,}434}\end{aligned}$\par\vspace{2pt}}{AISC J3.10 (ec. J3-5a)}
 \paso{Resistencia por bulón y plano}{Fórmula de la norma: un coeficiente $\mu$ por plano de rozamiento.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n=\mu\,D_u\,h_f\,T_b\,n_s\end{aligned}$\par\vspace{2pt}}{AISC J3.9 (ec. J3-4)}
 \paso{Resistencia al deslizamiento}{Dos planos con su propio $\mu$; $T_b$ = apriete instalado de 155\,kN con $D_u=1{,}0$; fracción $k$ del apriete que llega al patín.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,D_u\,h_f\,T_b\,k\,(\mu+\mu')\sum k_{sc}\\[2pt]
-\phi R_n=1{,}0\cdot1{,}0\cdot1\cdot155\cdot0{,}467\,(0{,}30+0{,}289)\,(3+0{,}612)=\boxed{153{,}9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC J3.9 (ec. J3-4), agujero estándar; Decisión interna D-TR50}
+\phi R_n=1{,}0\cdot1{,}0\cdot1\cdot155\cdot0{,}467\,(0{,}30+0{,}289)\,(3+0{,}434)=\boxed{146{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC J3.9 (ec. J3-4), agujero estándar; Decisión interna D-TR50}
 \noindent\textbf{Control ISO 5049-1 §6.3.2}\par
 \paso{Fracción del apriete sobre el patín}{Parte del apriete que comprime el patín; el resto se apoya en el calce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k=\frac{z_e-z_b}{z_e-z_a}\\[2pt]
 k=0{,}500;\ \text{con } s=\pm2\,\mathrm{mm}:\ k_{min}=\boxed{0{,}467}\end{aligned}$\par\vspace{2pt}}{Criterio C-7; Decisión interna D-TR50}
@@ -473,7 +473,7 @@ l_{min}=94{,}9+18+2\cdot2{,}5=\boxed{117{,}9\,\mathrm{mm}}\end{aligned}$\par\vsp
 \paso{Corte de un bulón}{Toda la fuerza del tope en corte, como si deslizara: estado de aplastamiento de la unión de deslizamiento crítico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_u=\frac{1{,}2\,F}{n}\\[2pt]
 \phi R_n=0{,}75\cdot0{,}450\,F_{ub}\,A_b\\[2pt]
 V_u=\boxed{13{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC J3.6, Tabla J3.2; J3.9}
-\chequeo{Bulón: tracción con corte (AISC J3.7)}{caso III}{$T_u=60{,}1\,\mathrm{kN}$}{$\phi R_n=176{,}7\,\mathrm{kN}$}{0{,}34}{\okbox}
+\chequeo{Bulón: tracción con corte (AISC J3.7)}{caso III}{$T_u=87{,}7\,\mathrm{kN}$}{$\phi R_n=176{,}7\,\mathrm{kN}$}{0{,}50}{\okbox}
 \paso{Tracción con corte}{La tracción del bulón es la adicional del tope, $1{,}2\,\Delta N$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt}\\[2pt]
 F'_{nt}=\boxed{750\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC J3.7 (ec. J3-3a)}
 \chequeo{Barra: flexión por el apriete (AISC F11)}{apriete ×1,5}{$M_u=3{,}60\,\mathrm{kN\,m}$}{$\phi M_n=6{,}70\,\mathrm{kN\,m}$}{0{,}54}{\okbox}
@@ -482,27 +482,27 @@ F'_{nt}=\boxed{750\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC J3.7 (ec. 
 b_n=91{,}2\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{AISC F11; criterio C-10}
 \chequeo{Barra: corte (AISC J4.2)}{apriete ×1,5}{$V_u=116{,}2\,\mathrm{kN}$}{$\phi V_n=469{,}1\,\mathrm{kN}$}{0{,}25}{\okbox}
 \chequeo{Barra: aplastamiento en el agujero (AISC J3.11)}{caso III}{$R_u=54{,}5\,\mathrm{kN}$}{$\phi R_n=466{,}3\,\mathrm{kN}$}{0{,}12}{\okbox}
-\chequeo{Placa base en la línea de bulones (AISC F11)}{apriete y caso III}{$\sigma_u=190{,}1\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}63}{\okbox}
+\chequeo{Placa base en la línea de bulones (AISC F11)}{apriete y caso III}{$\sigma_u=195{,}8\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}64}{\okbox}
 \paso{Tensión en la línea de bulones}{Flexión local del bulón más el voladizo del poste, sumadas (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_u=1{,}5\,\frac{(1-k)F_p\,c}{b_n t^2/6}+1{,}2\,\frac{D\,(z_p-z_b)}{(L_p/2-d_h)\,t^2/6}\\[2pt]
-\sigma_u=1{,}5\cdot105{,}4+1{,}2\cdot26{,}7=\boxed{190{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC F11 ($M_n=F_yZ$, $Z/S=1{,}5$); criterio C-10}
-\chequeo{Placa base en el borde del patín (AISC F11)}{caso III}{$\sigma_u=39{,}9\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}13}{\okbox}
-\chequeo{Poste: flexión (AISC F11)}{caso III}{$\sigma_u=8{,}7\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}03}{\okbox}
-\chequeo{Poste: corte y torsión (AISC J4.2)}{caso III}{$\tau_u=20{,}0\,\mathrm{MPa}$}{$\phi\,0{,}6F_y=135{,}0\,\mathrm{MPa}$}{0{,}15}{\okbox}
-\chequeo{Filete poste–base: aporte (AISC J2.4)}{caso III}{$q_u=170\,\mathrm{N/mm}$}{$\phi r_n=1\,222\,\mathrm{N/mm}$}{0{,}14}{\okbox}
-\chequeo{Filete poste–base: metal base (AISC J2.4)}{caso III}{$q_u=170\,\mathrm{N/mm}$}{$\phi r_n=1\,224\,\mathrm{N/mm}$}{0{,}14}{\okbox}
+\sigma_u=1{,}5\cdot105{,}4+1{,}2\cdot31{,}5=\boxed{195{,}8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC F11 ($M_n=F_yZ$, $Z/S=1{,}5$); criterio C-10}
+\chequeo{Placa base en el borde del patín (AISC F11)}{caso III}{$\sigma_u=48{,}2\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}16}{\okbox}
+\chequeo{Poste: flexión (AISC F11)}{caso III}{$\sigma_u=10{,}5\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}03}{\okbox}
+\chequeo{Poste: corte y torsión (AISC J4.2)}{caso III}{$\tau_u=15{,}9\,\mathrm{MPa}$}{$\phi\,0{,}6F_y=135{,}0\,\mathrm{MPa}$}{0{,}12}{\okbox}
+\chequeo{Filete poste–base: aporte (AISC J2.4)}{caso III}{$q_u=183\,\mathrm{N/mm}$}{$\phi r_n=1\,222\,\mathrm{N/mm}$}{0{,}15}{\okbox}
+\chequeo{Filete poste–base: metal base (AISC J2.4)}{caso III}{$q_u=183\,\mathrm{N/mm}$}{$\phi r_n=1\,224\,\mathrm{N/mm}$}{0{,}15}{\okbox}
 \chequeo{Filete taco–poste (AISC J2.4)}{caso III}{$q_u=915\,\mathrm{N/mm}$}{$\phi r_n=1\,527\,\mathrm{N/mm}$}{0{,}60}{\okbox}
 \chequeo{Canto del poste: compresión (AISC J4.4)}{caso III}{$V_u=54{,}5\,\mathrm{kN}$}{$\phi P_n=385{,}8\,\mathrm{kN}$}{0{,}14}{\okbox}
 \chequeo{Alma de la testera: compresión (AISC J4.4)}{caso III}{$V_u=54{,}5\,\mathrm{kN}$}{$\phi P_n=201{,}5\,\mathrm{kN}$}{0{,}27}{\okbox}
 \chequeo{Taco: flexión (AISC F11)}{caso III}{$\sigma_u=87{,}1\,\mathrm{MPa}$}{$\phi F_y Z/S=303{,}8\,\mathrm{MPa}$}{0{,}29}{\okbox}
-\chequeo{Filete calce–placa base (AISC J2.4)}{caso III}{$q_u=33\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}04}{\okbox}
+\chequeo{Filete calce–placa base (AISC J2.4)}{caso III}{$q_u=27\,\mathrm{N/mm}$}{$\phi r_n=916\,\mathrm{N/mm}$}{0{,}03}{\okbox}
 \noindent\small Poste: torsión por la excentricidad del contacto (32{,}0\,mm) con Shigley ec.~(3-40). Alma de la testera con $F_y=235$\,MPa (Decisión interna D-TR50). Taco en voladizo desde la cara del poste. Contacto taco--testera por fluencia a compresión (cantos cortados, sin mecanizar). La capacidad local de la testera más allá del alma la confirma el Proveedor (Decisión interna D-TR50).\normalsize
 
 \section{Detalle constructivo y lista de piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Por tope\\\midrule
-Placa base F-24 & 1½″ × 400 × 420 & 1\\
-Barra F-24 & 1½″ × 60 × 400 & 2\\
-Calce F-24 & ⅜″ × 18 × 400 & 2\\
-Poste F-24 & 1¼″ × 400 × 165 & 2\\
+Placa base F-24 & 1½″ × 500 × 420 & 1\\
+Barra F-24 & 1½″ × 60 × 500 & 2\\
+Calce F-24 & ⅜″ × 18 × 500 & 2\\
+Poste F-24 & 1¼″ × 500 × 285 & 2\\
 Taco F-24 & 1¼″ × 100 × 60 & 2\\
 Bulón ISO 4014 M20 × 120 10.9 & ---  & 4\\
 Tuerca ISO 4775 M20 clase 10 & ---  & 4\\

@@ -40,7 +40,7 @@ SW_ALT = {k: SW_360[k] / 235.0 * RP_40 for k in SW_360}     # sensibilidad: rela
 # ---------------- geometría propuesta A [mm]; z desde el eje del riel, y desde la cara superior de la placa base (= apoyo del patín), x desde el frente
 T_BASE = T_BAR = 38.1                    # 1½″
 T_CAL, T_POST, T_TACO = 9.525, 31.75, 31.75   # ⅜″, 1¼″, 1¼″
-L_BASE, B_BASE = 400.0, 420.0            # placa base: largo × ancho (z de −210 a 210)
+L_BASE, B_BASE = 500.0, 420.0            # placa base: largo × ancho (z de −210 a 210)
 H_RIEL, B_PATIN = 85.0, 200.0            # A75: h1, b1 (DIN 536-1 tabla 1)
 B2, F2, F3 = 90.0, 15.4, 11.0            # A75: b2, f2, f3 (DIN 536-1 tabla 1 y figura 1)
 TAN_ALA = (F2 - F3) / (B_PATIN / 2 - B2 / 2)     # pendiente de la cara superior del ala
@@ -48,10 +48,10 @@ Z_AR, Z_BUL, Z_BAR_EXT = 90.0, 120.0, 150.0      # arista interior de la barra, 
 Z_CAL = (132.0, 150.0)                   # calce, soldado a la placa base; la barra apoya en su borde exterior
 DZ_TOL = 2.0                             # juego del agujero (1) + corte (1)
 H_ALA_AR = F3 + TAN_ALA * (B_PATIN / 2 - Z_AR)   # espesor del ala bajo la arista
-X_BUL = (60.0, 340.0)                    # bulones desde el frente de la placa (lado testera)
-L_BAR = 400.0
-Z_POST = 170.0; L_POST = 400.0; H_POST, B_POST_TOP = 165.0, 120.0
-Y_TACO = (H_RIEL + 20.0, H_RIEL + 80.0)  # taco: 20 sobre el hongo (fondo del cajón, STEP) hasta 80
+X_BUL = (60.0, 440.0)                    # bulones desde el frente de la placa (lado testera)
+L_BAR = 500.0
+Z_POST = 170.0; L_POST = 500.0; H_POST, B_POST_TOP = 285.0, 120.0
+Y_TACO = (H_RIEL + 140.0, H_RIEL + 200.0)  # taco: de 140 a 200 sobre el hongo, por encima de la garra (D-TR59)
 Y_C = sum(Y_TACO) / 2                    # resultante del contacto, sobre la cara superior de la placa base
 Z_TACO = (120.0, 220.0)
 Z_PARED, T_PARED = 156.0, 15.875         # almas de la testera (STEP)
@@ -113,13 +113,13 @@ SIG_VOL_B = D_P * (Z_POST - Z_BUL) / W_VOL_B
 SIG_VOL_E = D_P * (Z_POST - B_PATIN / 2) / ((L_POST / 2) * T_BASE ** 2 / 6)   # en el borde del patín, sin bulón (lado seguro)
 U_BASE = (SIG_LOC + SIG_VOL_B) / SA_I                # suma con σa del caso I: lado seguro
 U_BASE_E = SIG_VOL_E / SA_III
-# ---------------- 6) poste (1¼″ × 400): flexión, corte y torsión por la excentricidad del contacto
+# ---------------- 6) poste (1¼″ × 500): flexión, corte y torsión por la excentricidad del contacto
 Z_CONT = (Z_TACO[0] + Z_PARED) / 2; E_T = Z_POST - Z_CONT
 V_P = F; M_P = M_T
 SIG_P = M_P / (T_POST * L_POST ** 2 / 6); TAU_P = 1.5 * V_P / (T_POST * L_POST)
 TAU_T = V_P * E_T / (L_POST * T_POST ** 2) * (3 + 1.8 / (L_POST / T_POST))    # Shigley ec. (3-40)
 SIG_CP = math.sqrt(SIG_P ** 2 + 3 * (TAU_P + TAU_T) ** 2); U_POST = SIG_CP / SA_III
-# ---------------- 7) filetes poste–base (2 × 400): flexión, corte y torsión (H6); ISO §6.1 con tabla 10 escalada (I-7)
+# ---------------- 7) filetes poste–base (2 × 500): flexión, corte y torsión (H6); ISO §6.1 con tabla 10 escalada (I-7)
 a_g = A_FIL / math.sqrt(2)
 SIG_W = M_P / (2 * a_g * L_POST ** 2 / 6); TAU_WV = V_P / (2 * a_g * L_POST)
 J_U = 2 * (L_POST ** 3 / 12 + L_POST * (T_POST / 2) ** 2)                   # momento polar del grupo de 2 líneas [mm³]
@@ -138,7 +138,7 @@ U_CANTO = V_P / (T_POST * H_TACO) / SA_III
 # ---------------- 9) testera: todo F por el canto de un alma de 5/8″ (lado seguro)
 SIG_ALMA = V_P / (T_PARED * H_TACO); U_ALMA = SIG_ALMA / SA_III
 SIG_TACO = V_P * (Z_POST - T_POST / 2 - Z_CONT) / (H_TACO * T_TACO ** 2 / 6); U_TACO = SIG_TACO / SA_III   # taco en voladizo desde la cara del poste
-A_FIL_C = 6.0                                                                # filetes calce–placa base (2 × 400)
+A_FIL_C = 6.0                                                                # filetes calce–placa base (2 × 500)
 F_CAL = F * MU_SUP / (MU + MU_SUP)                                           # fricción de la cara superior que pasa por el calce
 TAU_CAL = F_CAL / (2 * A_FIL_C / math.sqrt(2) * L_BAR); U_CAL = math.sqrt(2) * TAU_CAL / SW['corte']   # ISO §6.1: sqrt(2·τ²) contra σw
 RN_APL = min(1.2 * (B_EF / 2 - D_AG / 2), 2.4 * D_B) * T_BAR * RA_MIN; U_APL = F * NU_III / (0.75 * RN_APL)   # AISC J3.11, un solo bulón
@@ -221,14 +221,14 @@ def MPa(x, d=1): return fm(x, d) + r"\,\mathrm{MPa}"
 LCN = f"{PR['pos'].title()}, LC~{PR['lc']} (caso {PR['caso']})"
 FIG_CORTE = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.017]
+\begin{tikzpicture}[x=0.17mm,y=0.17mm]
 \draw[thick] (-210,-38.1) rectangle (210,0); \fill[pattern=north east lines] (-210,-38.1) rectangle (210,0);
 \draw[thick] (-100,0) -- (100,0) -- (100,11) -- (45,15.4) -- (22.5,22) -- (22.5,45.5) -- (37.5,50) -- (37.5,85) -- (-37.5,85) -- (-37.5,50) -- (-22.5,45.5) -- (-22.5,22) -- (-45,15.4) -- (-100,11) -- cycle;
 \foreach \s in {-1,1}{
   \draw[thick] (\s*132,0) rectangle (\s*150,9.525);
   \draw[thick,rotate around={\s*-2.17:(\s*90,11.8)}] (\s*90,11.8) rectangle (\s*150,49.9);
   \draw[dashdotted] (\s*120,-60) -- (\s*120,90);
-  \draw[thick] (\s*154,0) rectangle (\s*186,165);
+  \draw[thick] (\s*154,0) rectangle (\s*186,285);
   \draw (\s*120,-38.1) -- (\s*120,-38.1);
 }
 \fill (90,11.8) circle (3); \fill (150,9.5) circle (3);
@@ -237,7 +237,7 @@ FIG_CORTE = r"""
 \draw[<->] (-210,-130) -- (210,-130) node[midway,below]{\scriptsize placa base 420 × 1½″};
 \draw[<->] (90,110) -- (120,110) node[midway,above]{\scriptsize 30}; \draw[<->] (120,110) -- (150,110) node[midway,above]{\scriptsize 30};
 \draw[<->] (0,135) -- (90,135) node[midway,above]{\scriptsize 90};
-\draw[<->] (154,190) -- (186,190) node[midway,above]{\scriptsize poste 1¼″}; \draw[<->] (0,225) -- (170,225) node[midway,above]{\scriptsize 170};
+\draw[<->] (154,300) -- (186,300) node[midway,above]{\scriptsize poste 1¼″}; \draw[<->] (0,335) -- (170,335) node[midway,above]{\scriptsize 170};
 \draw[<->] (240,0) -- (240,85) node[midway,right]{\scriptsize 85};
 \end{tikzpicture}
 \caption{Corte transversal por un bulón [mm]. Barra de 60 × 1½″ apoyada en el ala por su arista interior ($z=90$, punto) y en el borde exterior del calce de 18 × ⅜″ ($z=132$ a 150, punto); bulón a 30 de cada borde de la barra. Postes de 1¼″ con eje en $z=170$. Riel según DIN 536-1 (ala de $f_3=11$ a $f_2=15{,}4$).}
@@ -245,36 +245,36 @@ FIG_CORTE = r"""
 """
 FIG_LADO = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.016]
-\fill[pattern=north east lines] (0,-38.1) rectangle (400,0); \draw[thick] (0,-38.1) rectangle (400,0);
-\draw[thick] (0,0) -- (400,0) -- (400,165) -- (280,165) -- cycle;
-\draw[thick] (400,105) rectangle (431.75,165);
-\draw[thick,fill=gray!20] (431.75,105) rectangle (520,260) node[pos=0.5]{\scriptsize testera};
-\draw[dashdotted] (340,-80) -- (340,60); \draw[dashdotted] (60,-80) -- (60,60);
-\draw[->,very thick] (470,135) -- (436,135) node[above right]{\scriptsize $F$};
-\draw[->,thick] (340,-95) -- (340,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
-\draw[<->] (60,-130) -- (340,-130) node[midway,below]{\scriptsize $b=280$};
-\draw[<->] (0,-160) -- (400,-160) node[midway,below]{\scriptsize placa base y barra 400};
-\draw[<->] (-30,0) -- (-30,135) node[midway,left]{\scriptsize $y_C=135$};
+\begin{tikzpicture}[x=0.15mm,y=0.15mm]
+\fill[pattern=north east lines] (0,-38.1) rectangle (500,0); \draw[thick] (0,-38.1) rectangle (500,0);
+\draw[thick] (0,0) -- (500,0) -- (500,285) -- (380,285) -- cycle;
+\draw[thick] (500,225) rectangle (531.75,285);
+\draw[thick,fill=gray!20] (531.75,105) rectangle (620,400); \node at (576,330) {\scriptsize testera};
+\draw[dashdotted] (440,-80) -- (440,60); \draw[dashdotted] (60,-80) -- (60,60);
+\draw[->,very thick] (570,255) -- (536,255) node[above right]{\scriptsize $F$};
+\draw[->,thick] (440,-95) -- (440,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
+\draw[<->] (60,-130) -- (440,-130) node[midway,below]{\scriptsize $b=380$};
+\draw[<->] (0,-160) -- (500,-160) node[midway,below]{\scriptsize placa base y barra 500};
+\draw[<->] (-30,0) -- (-30,255) node[midway,left]{\scriptsize $y_C=255$};
 \draw[<->] (0,-100) -- (60,-100) node[midway,below]{\scriptsize 60};
-\draw[dashed] (-10,135) -- (431,135); \draw[<->] (380,0) -- (380,165) node[midway,left]{\scriptsize 165}; \draw[<->] (280,185) -- (400,185) node[midway,above]{\scriptsize 120}; \node[right] at (452,90) {\scriptsize taco 105--165}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
+\draw[dashed] (-10,255) -- (531,255); \draw[<->] (480,0) -- (480,285) node[midway,left]{\scriptsize 285}; \draw[<->] (380,305) -- (500,305) node[midway,above]{\scriptsize 120}; \node[right] at (622,255) {\scriptsize taco 225--285}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
 \end{tikzpicture}
-\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 135 sobre la cara superior de la placa base (20 a 80 sobre el hongo del riel). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
+\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 255 sobre la cara superior de la placa base (140 a 200 sobre el hongo del riel, por encima de la garra antivuelco). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
 \end{figure}
 """
 FIG_PLANTA = r"""
 \begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.016]
+\begin{tikzpicture}[x=0.15mm,y=0.15mm]
 \fill[gray!25] (-150,-100) rectangle (560,100);
-\draw[thick] (0,-210) rectangle (400,210); \draw (-150,-100) -- (560,-100); \draw (-150,100) -- (560,100);
-\draw[thick] (0,-37.5) -- (560,-37.5); \draw[thick] (0,37.5) -- (560,37.5);
-\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (400,\s*150); \draw[thick] (0,\s*154) rectangle (400,\s*186); \draw[thick] (400,\s*120) rectangle (431.75,\s*220);
-  \foreach \x in {60,340}{ \draw (\x,\s*120) circle (11); } }
-\draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (340,-250) node[midway,below]{\scriptsize 280}; \draw[<->] (340,-250) -- (400,-250) node[midway,below]{\scriptsize 60};
-\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (560,156); \draw[dashed] (0,-156) -- (560,-156);
+\draw[thick] (0,-210) rectangle (500,210); \draw (-150,-100) -- (660,-100); \draw (-150,100) -- (660,100);
+\draw[thick] (0,-37.5) -- (660,-37.5); \draw[thick] (0,37.5) -- (660,37.5);
+\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (500,\s*150); \draw[thick] (0,\s*154) rectangle (500,\s*186); \draw[thick] (500,\s*120) rectangle (531.75,\s*220);
+  \foreach \x in {60,440}{ \draw (\x,\s*120) circle (11); } }
+\draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (440,-250) node[midway,below]{\scriptsize 380}; \draw[<->] (440,-250) -- (500,-250) node[midway,below]{\scriptsize 60};
+\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (660,156); \draw[dashed] (0,-156) -- (660,-156);
 \node at (-100,0) {\scriptsize \rotatebox{90}{extremo del riel}}; \node at (520,0) {\scriptsize \rotatebox{90}{hacia el puente}};
 \end{tikzpicture}
-\caption{Planta [mm]. Placa base 400 × 420, barras 400 × 60 sobre el patín (gris), postes de 400 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge""" + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""$ del extremo del riel; la placa ocupa de """ + fm(X_MIN_EXTREMO, 0) + r""" a """ + fm(X_MIN_EXTREMO - L_BASE, 0) + r"""\,mm del extremo.}
+\caption{Planta [mm]. Placa base 500 × 420, barras 500 × 60 sobre el patín (gris), postes de 500 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge""" + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""$ del extremo del riel; la placa ocupa de """ + fm(X_MIN_EXTREMO, 0) + r""" a """ + fm(X_MIN_EXTREMO - L_BASE, 0) + r"""\,mm del extremo.}
 \end{figure}
 """
 tx = []
@@ -311,8 +311,8 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
 Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15{,}4$, $f_3=11$\,mm; pendiente del ala """ + fm(TAN_ALA, 3) + r""" & DIN 536-1 tabla 1\\
 Testera & almas de 15,875\,mm en $z=\pm156$; cara frontal a 219\,mm del eje de la rueda & CAD (STEP 10.03, medido)\\
-Placa base, barras & 1½″ (38,1\,mm); placa 400 × 420, barras 400 × 60 & Decisión interna D-TR13\\
-Postes, tacos, calce & 1¼″ × 400 × 165; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 400 & Decisión interna D-TR13\\
+Placa base, barras & 1½″ (38,1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
+Postes, tacos, calce & 1¼″ × 500 × 285; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
 Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1000$\,MPa & ISO tabla 14 y §6.3.1.3; Decisión interna D-TR50\\
 Rozamiento & $\mu=0{,}30$; cara superior $\mu'=""" + fm(MU_SUP, 3) + r"""$ & ISO tabla 12; criterio C-4\\
 Filetes & poste--base 8, taco--poste 10, calce 6\,mm; E70 ($F_{EXX}=480$\,MPa) & Decisión interna D-TR13 (catetos); D-94 (electrodo)\\\bottomrule
@@ -407,10 +407,10 @@ tx.append(r"""\noindent\small Poste: torsión por la excentricidad del contacto 
 
 \section{Detalle constructivo y lista de piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Por tope\\\midrule
-Placa base F-24 & 1½″ × 400 × 420 & 1\\
-Barra F-24 & 1½″ × 60 × 400 & 2\\
-Calce F-24 & ⅜″ × 18 × 400 & 2\\
-Poste F-24 & 1¼″ × 400 × 165 & 2\\
+Placa base F-24 & 1½″ × 500 × 420 & 1\\
+Barra F-24 & 1½″ × 60 × 500 & 2\\
+Calce F-24 & ⅜″ × 18 × 500 & 2\\
+Poste F-24 & 1¼″ × 500 × 285 & 2\\
 Taco F-24 & 1¼″ × 100 × 60 & 2\\
 Bulón ISO 4014 M20 × """ + fm(L_BUL, 0) + r""" 10.9 & ---  & 4\\
 Tuerca ISO 4775 M20 clase 10 & ---  & 4\\
