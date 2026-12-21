@@ -262,12 +262,14 @@ Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11) & 0{,}04 & \c
 Bulón M30, corte simple (AISC J3.7) & 0{,}04 & \cumple\\
 \textbf{Bulón M30, flexión en dos ejes y tracción (Interpretación I-G1)} & 0{,}91 & \cumple\\
 Placa, flexión en y fuera del plano (AISC F11 y H2) & 0{,}49 & \cumple\\
-Placa, corte por torsión (AISC H3.3) & 0{,}79 & \cumple\\
+Placa, corte por torsión (AISC H3.3) & 0{,}82 & \cumple\\
 Placa, aplastamiento y desgarro en el agujero (AISC J3.11) & 0{,}03 & \cumple\\
 Filetes de la planchuela a la testera (AISC J2.4) & 0{,}23 & \cumple\\
 Filetes de la placa a la planchuela (AISC J2.4) & 0{,}15 & \cumple\\
 Diafragma de la testera junto al filete, corte (AISC J4.2) & 0{,}01 & \cumple\\
 Diafragma de la testera bajo el filete interior, flexión local (AISC F11) & 0{,}37 & \cumple\\
+Planchuela, corte por torsión y corte directo (AISC H3.3, G) & 0{,}22 & \cumple\\
+Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2) & 0{,}08 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -311,7 +313,7 @@ Interpretaciones aplicadas: I-G1 (flexión del bulón contra $\phi F_{nt}$), I-G
 \item C-6. El bulón se calcula como voladizo desde la cara de la placa, con la sección del fondo de la rosca (lado seguro). La C no toma momentos: todos los que llegan a ella pasan al conjunto cabeza, bulón y tuerca. La tracción de las tuercas y la de $F_z$ se suman a la flexión.
 \item C-7. Las roscas son solo las del bulón y las tuercas, de norma de producto: el barrido no se calcula (Decisión interna D-TR50).
 \item C-8. Filetes de cada planchuela al diafragma y de la placa a cada planchuela: solo los dos verticales, con reparto elástico del momento y sin el aumento por dirección de la carga (lado seguro). La planchuela del lado corto de la placa toma la parte mayor de las fuerzas.
-\item C-9. La reacción a lo largo del riel del mismo apoyo y combinación, $F_z$, entra entera por la punta de un labio (lado seguro). Flexiona el labio y la pierna fuera de su plano, tuerce la pierna y flexiona el puente fuera de su plano. La C devuelve su momento apoyándose en la cabeza o en la tuerca sobre los ligamentos de la ranura; el bulón lo recibe entero (C-6). $F_z$ puede superar el rozamiento que el riel transmite a la C; igual se toma entera, tal como la reporta el Modelo estructural (Decisión interna D-TR58).
+\item C-9. La reacción a lo largo del riel del mismo apoyo y combinación, $F_z$, entra entera por la punta de un labio (lado seguro). Flexiona el labio y la pierna fuera de su plano, tuerce la pierna y flexiona el puente fuera de su plano. La C devuelve su momento apoyándose en la cabeza o en la tuerca sobre los ligamentos de la ranura; el bulón lo recibe entero (C-6). $F_z$ puede superar el rozamiento $\mu F$ que el riel puede pasar a la C (0,25 por ISO §3.3.4): en ese caso el resto no tiene receptor en la C y lo toman las otras ruedas del puente. Igual se toma entera en la C, tal como la reporta el Modelo estructural, del lado seguro para la garra (Decisión interna D-TR58).
 \item C-10. Puente de la C: el bulón en el extremo de la ranura, del lado opuesto al labio cargado. Ligamento sobre la ranura: el bulón al centro, como tramo simplemente apoyado de largo $l_r$.
 \item C-11. Las tuercas se aprietan con par controlado; la tracción que dejan en el bulón sale de $T=K\,F\,d$ con $K=0{,}2$ (Shigley t.8-15, bulón lubricado: el menor $K$ habitual, que da la mayor tracción). La C no queda apretada.
 \item C-12. La placa es una viga simplemente apoyada en los ejes de las planchuelas. El tiro la flexiona en su plano; $F_z$ y el momento $M_y$ del bulón, fuera de él; el momento $M_x$ del bulón la tuerce, repartido entre los dos tramos en proporción inversa a su largo.
@@ -346,7 +348,7 @@ $d,\ d_3,\ p$ & Bulón M30: diámetro nominal, de fondo de rosca y paso & 30 / 2
 $e_b$ & Brazo del tiro sobre el bulón, $m+1+t/2$ & 39{,}3\,mm & Cálculo (C-6)\\
 $t_p,\ h_p$ & Placa: espesor (¾″) y alto & 19{,}05 / 110\,mm & Supuesto S-052\\
 $p_k,\ b_k,\ e_k$ & Planchuelas: profundidad (2½″), ancho (1″), borde a la cara del alma & 63{,}50 / 25{,}4 / 6\,mm & Supuesto S-052\\
-$L,\ a_p$ & Ancho de la placa entre planchuelas; bulón al apoyo cercano y distancia del bulón al apoyo cercano & 249{,}2 / 99{,}6\,mm & CAD; Cálculo\\
+$L,\ a_p$ & Ancho de la placa entre planchuelas; distancia del bulón al apoyo cercano & 249{,}2 / 99{,}6\,mm & CAD; Cálculo\\
 $y_b-y_l,\ x_i$ & Altura del bulón sobre el labio; brazo del labio al bulón & 103 / 40{,}0\,mm & Cálculo\\
 \bottomrule\end{tabularx}\end{center}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
@@ -374,12 +376,14 @@ Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11) & DER., N1, L
 Bulón M30, corte simple (AISC J3.7) & DER., N1, LC 90 & $13{,}0\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}04 & 0{,}03 & 36{,}0 & \okbox\\
 \textbf{Bulón M30, flexión en dos ejes y tracción (Interpretación I-G1)} & IZQ., N2, LC 90 & $532{,}5\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & \textbf{0{,}91} & 0{,}68 & 1{,}5 & \okbox\\
 Placa, flexión en y fuera del plano (AISC F11 y H2) & IZQ., N2, LC 90 & $98{,}4\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}49 & 0{,}44 & 2{,}3 & \okbox\\
-Placa, corte por torsión (AISC H3.3) & IZQ., N2, LC 90 & $96{,}1\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}79 & 0{,}71 & 1{,}4 & \okbox\\
+Placa, corte por torsión (AISC H3.3) & IZQ., N2, LC 90 & $99{,}5\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}82 & 0{,}74 & 1{,}4 & \okbox\\
 Placa, aplastamiento y desgarro en el agujero (AISC J3.11) & DER., N1, LC 90 & $16{,}1\,\mathrm{MPa}$ & $556\,\mathrm{MPa}$ & 0{,}03 & 0{,}02 & 45{,}9 & \okbox\\
 Filetes de la planchuela a la testera (AISC J2.4) & IZQ., N2, LC 90 & $50{,}4\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}23 & 0{,}17 & 5{,}7 & \okbox\\
 Filetes de la placa a la planchuela (AISC J2.4) & IZQ., N2, LC 90 & $33{,}4\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}15 & 0{,}12 & 8{,}6 & \okbox\\
 Diafragma de la testera junto al filete, corte (AISC J4.2) & DER., N1, LC 90 & $1{,}6\,\mathrm{MPa}$ & $141\,\mathrm{MPa}$ & 0{,}01 & 0{,}01 & 118{,}8 & \okbox\\
 Diafragma de la testera bajo el filete interior, flexión local (AISC F11) & IZQ., N2, LC 90 & $78{,}1\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}37 & 0{,}33 & 3{,}0 & \okbox\\
+Planchuela, corte por torsión y corte directo (AISC H3.3, G) & IZQ., N2, LC 90 & $27{,}0\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}22 & 0{,}20 & 5{,}0 & \okbox\\
+Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2) & IZQ., N2, LC 90 & $16{,}6\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}08 & 0{,}07 & 13{,}5 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Demanda}
@@ -432,10 +436,10 @@ F_a=18{,}52\,\mathrm{kN}\\[2pt]
 M_p=497\,\mathrm{N\,m}\qquad I_p=1\,826\cdot10^3\,\mathrm{mm^4}\qquad c_p=61{,}9\,\mathrm{mm}\\[2pt]
 M_o=380\,\mathrm{N\,m}\\[2pt]
 \sigma_{pl}=16{,}9+81{,}5=\boxed{98{,}4\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y H2; C-12}
-\chequeo{Placa, corte por torsión (AISC H3.3)}{IZQ., N2, LC 90}{$96{,}1\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}79}{\okbox}
-\paso{Torsión de la placa}{El momento $M_x$ del bulón tuerce la placa; la parte del tramo corto, toda en la franja mayor junto al agujero, de ancho $b_f=54{,}5$\,mm (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=\left[F\,\left(\frac{t_p}{2}+e_b\right)+F_z\,(y_b-y_l)\right]\frac{L-a_p}{L}\qquad\alpha_p=\frac{1}{3+1{,}8/(b_f/t_p)}\qquad\tau_{pl}=\frac{T_p}{\alpha_p\,b_f\,t_p^{\,2}}\\[2pt]
+\chequeo{Placa, corte por torsión (AISC H3.3)}{IZQ., N2, LC 90}{$99{,}5\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}82}{\okbox}
+\paso{Torsión de la placa}{El momento $M_x$ del bulón tuerce la placa; la parte del tramo corto, toda en la franja mayor junto al agujero, de ancho $b_f=54{,}5$\,mm (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=\left[F\,\left(\frac{t_p}{2}+e_b\right)+F_z\,(y_b-y_l)\right]\frac{L-a_p}{L}\\ \alpha_p=\frac{1}{3+1{,}8/(b_f/t_p)}\qquad\tau_{pl}=\frac{T_p}{\alpha_p\,b_f\,t_p^{\,2}}+\frac{F\,(L-a_p)/L}{(h_p-d_h)\,t_p}\\[2pt]
 T_p=524\,\mathrm{N\,m}\qquad\alpha_p=0{,}276\\[2pt]
-\tau_{pl}=\boxed{96{,}1\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b); Shigley ec. (3-40); C-12}
+\tau_{pl}=\boxed{99{,}5\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b); Shigley ec. (3-40); C-12}
 \chequeo{Placa, aplastamiento y desgarro en el agujero (AISC J3.11)}{DER., N1, LC 90}{$16{,}1\,\mathrm{MPa}$}{$556\,\mathrm{MPa}$}{0{,}03}{\okbox}
 \paso{Aplastamiento y desgarro del agujero de la placa}{El tiro sube el bulón contra el borde superior del agujero; $l_{c,p}$: distancia libre del agujero al borde superior de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,\min(1{,}2\,l_{c,p}\,t_p\,F_u;\ 2{,}4\,d\,t_p\,F_u)\\[2pt]
 \phi R_n=0{,}75\cdot\min(424;\ 466)\,\mathrm{kN}=\boxed{317{,}70\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11a(1), (J3-6a) y (J3-6b)}
@@ -454,6 +458,12 @@ f_{w2}=\boxed{33{,}4\,\mathrm{MPa}}\le\phi\,0{,}6\,F_{EXX}=216\,\mathrm{MPa}\end
 \chequeo{Diafragma de la testera bajo el filete interior, flexión local (AISC F11)}{IZQ., N2, LC 90}{$78{,}1\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}37}{\okbox}
 \paso{Flexión local del diafragma bajo el filete interior}{El filete interior cae $e_t$ fuera de la cara del alma: el diafragma trabaja como voladizo desde el alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_n=0{,}707\,z\left(\frac{N_s}{2\cdot0{,}707\,z\,l_w}+\frac{6\,M_s}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)\qquad\sigma_t=\frac{6\,q_n\,e_t}{t_t^{\,2}}\\[2pt]
 q_n=212\,\mathrm{N/mm}\qquad\sigma_t=\boxed{78{,}1\,\mathrm{MPa}}\le\phi F_{y,t}=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; C-14}
+\chequeo{Planchuela, corte por torsión y corte directo (AISC H3.3, G)}{IZQ., N2, LC 90}{$27{,}0\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}22}{\okbox}
+\paso{Torsión y corte de la planchuela}{La planchuela es un voladizo de $p_k$ desde el diafragma: recibe la torsión $T_p$ de la placa y el corte $V_s$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\alpha_k=\frac{1}{3+1{,}8/(h_p/b_k)}\qquad\tau_k=\frac{T_p}{\alpha_k\,h_p\,b_k^{\,2}}+\frac{V_s}{h_p\,b_k}\\[2pt]
+\tau_k=\boxed{27{,}0\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b) y G; Shigley ec. (3-40)}
+\chequeo{Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2)}{IZQ., N2, LC 90}{$16{,}6\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}08}{\okbox}
+\paso{Axil y flexión de la planchuela}{Sección en el arranque, junto al diafragma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_k=\frac{N_s}{h_p\,b_k}+\frac{6\,V_s\,p_k}{b_k\,h_p^{\,2}}+\frac{6\,M_y\,(L-a_p)/L}{h_p\,b_k^{\,2}}\\[2pt]
+\sigma_k=\boxed{16{,}6\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2, F11 y H2}
 \section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
 \item Cuatro garras, una en cada extremo de testera.
@@ -477,7 +487,7 @@ q_n=212\,\mathrm{N/mm}\qquad\sigma_t=\boxed{78{,}1\,\mathrm{MPa}}\le\phi F_{y,t}
 \item I-G3 (Interpretación): bulón ISO 4017 clase 10.9 con las resistencias del Group 150 de la tabla J3.2 (equivalente métrico de ASTM F3125 A490M).
 \item I-G1 (Interpretación): flexión del bulón limitada a $\phi F_{nt}$ de la tabla J3.2 con $\phi=0{,}75$; AISC F11 trata redondos de acero estructural, no bulones.
 \item I-G2 (Interpretación): ranura larga normal a la carga (J3.3(f)) con medidas fuera de la tabla J3.3M; se verifica con J3.11 usando el diámetro del bulón.
-\item Paso de la C sobre las grampas y juntas del riel: a comprobar con el CAD de la vía. Los tacos del tope de fin de vía apoyan en la testera por encima de la placa (Decisión interna D-TR59).
+\item Paso de la C sobre las grampas y juntas del riel: a comprobar con el CAD de la vía. Los tacos del tope de fin de vía apoyan en la testera de 140 a 200\,mm sobre el riel, 9\,mm por encima de la placa; el taco de 3″ deja 12,7\,mm entre las planchuelas y el poste del tope (Decisión interna D-TR59).
 \item Arrancamiento del riel y de los durmientes con el tiro de la garra: fuera de esta memoria (memoria de la vía).
 \end{itemize}
 \end{document}

@@ -86,20 +86,20 @@
 \node[font=\bfseries, anchor=west] at (0,420) {VISTA LATERAL \quad (1:5)};
 \draw[chapa vista] (0,-38.1) rectangle (500,0);
 \draw[chapa vista] (0,0) -- (500,0) -- (500,285) -- (380,285) -- cycle;
-\draw[chapa corte] (500,225) rectangle (531.75,285);
-\draw[sg/oculta] (531.75,105) rectangle (620,400); \node[font=\scriptsize] at (576,380) {testera};
+\draw[chapa corte] (500,225) rectangle (576.2,285); \draw[sg/oculta] (512.7,106) rectangle (576.2,216); \node[font=\scriptsize, anchor=north] at (544,104) {garra};
+\draw[sg/oculta] (576.2,105) rectangle (664,400); \node[font=\scriptsize] at (620,380) {testera};
 \draw[eje] (60,-70) -- (60,40); \draw[eje] (440,-70) -- (440,40);
-\sgfilete{500,285}{90}{180}{10}
-\sgfilete{500,225}{-90}{180}{10}
+\sgfilete{500,285}{90}{180}{14}
+\sgfilete{500,225}{-90}{180}{14}
 \sgcota{0,-38.1}{60,-38.1}{-0.9}{60}
 \sgcota{60,-38.1}{440,-38.1}{-0.9}{380}
 \sgcota{440,-38.1}{500,-38.1}{-0.9}{60}
 \sgcota{380,285}{500,285}{0.7}{120}
 \sgcota{500,0}{500,225}{-1.2}{225}
 \sgcota{500,225}{500,285}{-1.2}{60}
-\sgcota{500,285}{531.75,285}{1.5}{31,75}
+\sgcota{500,285}{576.2,285}{1.5}{76,2}
 \draw[ext] (300,60) -- (260,330) node[rotulo pieza, above] {4};
-\draw[ext] (516,255) -- (570,180) node[rotulo pieza, below right] {5};
+\draw[ext] (540,255) -- (570,180) node[rotulo pieza, below right] {5};
 \node[font=\scriptsize, anchor=north west, align=left] at (0,-130) {Extremo del riel a la izquierda; la testera llega desde la derecha.};
 \end{scope}
 % ---------------- PLANTA, 1:6 ----------------
@@ -111,13 +111,13 @@
 \foreach \s in {-1,1}{
   \draw[chapa vista] (0,\s*90) rectangle (500,\s*150);
   \draw[chapa vista] (0,\s*154) rectangle (500,\s*186);
-  \draw[chapa vista] (500,\s*120) rectangle (531.75,\s*220);
+  \draw[chapa vista] (500,\s*110) rectangle (576.2,\s*210);
   \foreach \x in {60,440}{ \draw[sg/visible, fill=white] (\x,\s*120) circle (16); \draw[sg/fina] (\x,\s*120) circle (10); }
 }
 \sgcota{0,210}{500,210}{0.7}{500}
-\sgcota{500,220}{531.75,220}{0.7}{31,75}
-\sgcota{531.75,120}{531.75,220}{-0.7}{100}
-\sgcota{531.75,-210}{531.75,210}{-1.0}{420}
+\sgcota{500,210}{576.2,210}{0.7}{76,2}
+\sgcota{576.2,110}{576.2,210}{-0.7}{100}
+\sgcota{576.2,-210}{576.2,210}{-1.0}{420}
 \node[font=\scriptsize, rotate=90] at (-80,0) {extremo del riel};
 \draw[ext] (200,190) -- (230,260) node[rotulo pieza, above] {4};
 \draw[ext] (200,140) -- (150,260) node[rotulo pieza, above] {2};
@@ -129,7 +129,7 @@
 2 & Barra 1½″ × 60 × 500, 2 agujeros Ø22 & 2 & F-24\\
 3 & Calce ⅜″ × 18 × 500 (filete z6 a la placa base) & 2 & F-24\\
 4 & Poste 1¼″, trapecio 500 / 120 × 285 (filete z8, ambas caras) & 2 & F-24\\
-5 & Taco 1¼″ × 100 × 60 (filete z10 al poste) & 2 & F-24\\
+5 & Taco 3″ × 100 × 60 (filete z14 al poste) & 2 & F-24\\
 6 & Bulón ISO 4014 M20 × 120 10.9 & 4 & ---\\
 7 & Tuerca ISO 4775 M20 clase 10 & 4 & ---\\
 8 & Arandela ISO 7416 M20 & 8 & ---\\\bottomrule
@@ -137,7 +137,7 @@
 \node[anchor=north west, font=\footnotesize, text width=140mm, align=left] at (178,95) {\textbf{Notas}\\[1mm]
 1. El tope abraza el patín del riel A75 entre la placa base (abajo) y las dos barras (arriba), con 4 bulones M20 10.9 apretados con llave dinamométrica a 610\,N\,m (155\,kN). Bulones nuevos en cada mudanza; cabeza abajo, tuerca sobre la barra.\\
 2. La barra apoya en el ala del riel por su arista interior y en el borde exterior del calce. Caras de contacto cepilladas y desengrasadas en cada montaje.\\
-3. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, D-TR33). Libre bajo el patín: 60\,mm o más. El taco apoya de 140 a 200\,mm sobre el riel, por encima de la garra antivuelco (D-TR59).\\
+3. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, D-TR33). Libre bajo el patín: 60\,mm o más. El taco apoya de 140 a 200\,mm sobre el riel, por encima de la garra antivuelco; el taco de 3″ deja 12,7\,mm entre el poste y las planchuelas de la garra (D-TR59).\\
 4. Soldaduras con proceso MIG/MAG, mezcla argón--CO\textsubscript{2} y alambre clase 70; calidad K3 con inspección visual (D-TR41).\\
 5. Perfil del riel según DIN 536-1, dibujado simplificado. Verificación: memoria topes-fin-via-puente Rev. 0 (gobierna la tuerca entera sobre la rosca, 0,98, y el bulón a rotura, 0,93). Cotas en mm.};
 \draw (245,0) rectangle (400,22);

@@ -39,7 +39,7 @@ SW_ALT = {k: SW_360[k] / 235.0 * RP_40 for k in SW_360}     # sensibilidad: rela
 
 # ---------------- geometría propuesta A [mm]; z desde el eje del riel, y desde la cara superior de la placa base (= apoyo del patín), x desde el frente
 T_BASE = T_BAR = 38.1                    # 1½″
-T_CAL, T_POST, T_TACO = 9.525, 31.75, 31.75   # ⅜″, 1¼″, 1¼″
+T_CAL, T_POST, T_TACO = 9.525, 31.75, 76.2    # ⅜″, 1¼″, 3″ (el taco salva las planchuelas de la garra, que sobresalen 63,5)
 L_BASE, B_BASE = 500.0, 420.0            # placa base: largo × ancho (z de −210 a 210)
 H_RIEL, B_PATIN = 85.0, 200.0            # A75: h1, b1 (DIN 536-1 tabla 1)
 B2, F2, F3 = 90.0, 15.4, 11.0            # A75: b2, f2, f3 (DIN 536-1 tabla 1 y figura 1)
@@ -53,9 +53,11 @@ L_BAR = 500.0
 Z_POST = 170.0; L_POST = 500.0; H_POST, B_POST_TOP = 285.0, 120.0
 Y_TACO = (H_RIEL + 140.0, H_RIEL + 200.0)  # taco: de 140 a 200 sobre el hongo, por encima de la garra (D-TR59)
 Y_C = sum(Y_TACO) / 2                    # resultante del contacto, sobre la cara superior de la placa base
-Z_TACO = (120.0, 220.0)
-Z_PARED, T_PARED = 156.0, 15.875         # almas de la testera (STEP)
-A_FIL, A_FIL_T = 8.0, 10.0              # filetes poste–base y taco–poste
+Z_TACO = (110.0, 210.0)
+Z_PAREDES, T_PARED = (131.0, 181.0), 15.875   # caras exteriores de las almas a cada lado del eje del riel (Supuesto S-053, CAD)
+Z_PARED = Z_PAREDES[0]                  # lado más desfavorable: contacto más lejos del poste
+K_GARRA = 63.5                          # planchuelas de la garra antivuelco: salen del frente de la testera (memoria garra-puente)
+A_FIL, A_FIL_T = 8.0, 14.0              # filetes poste–base y taco–poste
 D_B, P_R, D2, D3 = 20.0, 2.5, 18.376, 16.933
 D_AG = 22.0
 N_BUL, FP, AS, RM_B = 4, 155e3, 245.0, 1000.0    # ISO tabla 14; Rm mín. 1000 (ISO §6.3.1.3)
@@ -114,7 +116,8 @@ SIG_VOL_E = D_P * (Z_POST - B_PATIN / 2) / ((L_POST / 2) * T_BASE ** 2 / 6)   # 
 U_BASE = (SIG_LOC + SIG_VOL_B) / SA_I                # suma con σa del caso I: lado seguro
 U_BASE_E = SIG_VOL_E / SA_III
 # ---------------- 6) poste (1¼″ × 500): flexión, corte y torsión por la excentricidad del contacto
-Z_CONT = (Z_TACO[0] + Z_PARED) / 2; E_T = Z_POST - Z_CONT
+Z_CONT = max(Z_TACO[0], Z_PARED - T_PARED) / 2 + min(Z_TACO[1], Z_PARED) / 2; E_T = Z_POST - Z_CONT   # centro del contacto taco–alma
+assert Z_TACO[0] <= Z_PAREDES[0] - T_PARED and Z_TACO[1] >= Z_PAREDES[1] and T_TACO - K_GARRA >= 10   # el taco toma el alma entera de los dos lados; holgura con la garra
 V_P = F; M_P = M_T
 SIG_P = M_P / (T_POST * L_POST ** 2 / 6); TAU_P = 1.5 * V_P / (T_POST * L_POST)
 TAU_T = V_P * E_T / (L_POST * T_POST ** 2) * (3 + 1.8 / (L_POST / T_POST))    # Shigley ec. (3-40)
@@ -194,7 +197,7 @@ T_BU = NU_III * dN
 # (título, DCR, ν de la demanda, φ, control ISO o None)
 CH = [
     ('Deslizamiento sobre el patín (AISC J3.9)', U_CIR_DESL, NU_III, PHI_D, F / sum_ta(K_LO)),
-    ('Tuerca completa sobre la rosca (RCSC §2.3.2)', L_BUL_MIN / L_BUL, 1.0, 1.0, None),
+    ('Largo del bulón, tuerca completa', L_BUL_MIN / L_BUL, 1.0, 1.0, None),
     ('Bulón: corte (AISC J3.6)', V_BU / (PHI_BU * FNV * AB), NU_III, PHI_BU, None),
     ('Bulón: tracción con corte (AISC J3.7)', T_BU / (PHI_BU * FNT_P * AB), NU_III, PHI_BU, None),
     ('Barra: flexión por el apriete (AISC F11)', M_BAR_U / PMN_BAR, NU_I, PHI_B, U_BAR_LO),
@@ -248,8 +251,8 @@ FIG_LADO = r"""
 \begin{tikzpicture}[x=0.15mm,y=0.15mm]
 \fill[pattern=north east lines] (0,-38.1) rectangle (500,0); \draw[thick] (0,-38.1) rectangle (500,0);
 \draw[thick] (0,0) -- (500,0) -- (500,285) -- (380,285) -- cycle;
-\draw[thick] (500,225) rectangle (531.75,285);
-\draw[thick,fill=gray!20] (531.75,105) rectangle (620,400); \node at (576,330) {\scriptsize testera};
+\draw[thick] (500,225) rectangle (576.2,285); \draw[dashed] (512.7,106) rectangle (576.2,216); \node[anchor=east] at (510,160) {\scriptsize garra};
+\draw[thick,fill=gray!20] (576.2,105) rectangle (664,400); \node at (620,330) {\scriptsize testera};
 \draw[dashdotted] (440,-80) -- (440,60); \draw[dashdotted] (60,-80) -- (60,60);
 \draw[->,very thick] (570,255) -- (536,255) node[above right]{\scriptsize $F$};
 \draw[->,thick] (440,-95) -- (440,-60) node[pos=0,below]{\scriptsize $\Delta N_x$};
@@ -268,20 +271,20 @@ FIG_PLANTA = r"""
 \fill[gray!25] (-150,-100) rectangle (560,100);
 \draw[thick] (0,-210) rectangle (500,210); \draw (-150,-100) -- (660,-100); \draw (-150,100) -- (660,100);
 \draw[thick] (0,-37.5) -- (660,-37.5); \draw[thick] (0,37.5) -- (660,37.5);
-\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (500,\s*150); \draw[thick] (0,\s*154) rectangle (500,\s*186); \draw[thick] (500,\s*120) rectangle (531.75,\s*220);
+\foreach \s in {-1,1}{ \draw[thick] (0,\s*90) rectangle (500,\s*150); \draw[thick] (0,\s*154) rectangle (500,\s*186); \draw[thick] (500,\s*110) rectangle (576.2,\s*210);
   \foreach \x in {60,440}{ \draw (\x,\s*120) circle (11); } }
 \draw[<->] (0,-250) -- (60,-250) node[midway,below]{\scriptsize 60}; \draw[<->] (60,-250) -- (440,-250) node[midway,below]{\scriptsize 380}; \draw[<->] (440,-250) -- (500,-250) node[midway,below]{\scriptsize 60};
-\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,156) -- (660,156); \draw[dashed] (0,-156) -- (660,-156);
+\draw[<->] (-40,-120) -- (-40,120); \node[fill=white,inner sep=1pt] at (-75,160) {\scriptsize 240}; \draw[dashed] (0,181) -- (700,181); \draw[dashed] (0,-131) -- (700,-131);
 \node at (-100,0) {\scriptsize \rotatebox{90}{extremo del riel}}; \node at (520,0) {\scriptsize \rotatebox{90}{hacia el puente}};
 \end{tikzpicture}
-\caption{Planta [mm]. Placa base 500 × 420, barras 500 × 60 sobre el patín (gris), postes de 500 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=\pm156$). La cara del taco va a $\ge""" + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""$ del extremo del riel; la placa ocupa de """ + fm(X_MIN_EXTREMO, 0) + r""" a """ + fm(X_MIN_EXTREMO - L_BASE, 0) + r"""\,mm del extremo.}
+\caption{Planta [mm]. Placa base 500 × 420, barras 500 × 60 sobre el patín (gris), postes de 500 en $z=\pm170$ y tacos de 100 contra las almas de la testera ($z=131$ y 181, Supuesto S-053). La cara del taco va a $\ge""" + fm(X_MIN_EXTREMO + T_TACO, 0) + r"""$ del extremo del riel; la placa ocupa de """ + fm(X_MIN_EXTREMO, 0) + r""" a """ + fm(X_MIN_EXTREMO - L_BASE, 0) + r"""\,mm del extremo.}
 \end{figure}
 """
 tx = []
 tx.append(r"""\section{Objeto, alcance y revisiones}
 Se verifica el tope de fin de vía del puente: detiene la testera si el puente llega al extremo del riel A75 con los motores andando. Va abulonado a fricción sobre el patín del riel, sin agujerearlo (concepto A, decisión interna D-TR13). Hay uno por riel, en cada extremo de la vía.
 
-Cada tope tiene una placa base de 1½″ bajo el patín, dos barras de 60 × 1½″ sobre el patín (una a cada lado del hongo), cuatro bulones M20 10.9 pretensados que aprietan barras y placa contra el patín, dos postes de 1¼″ soldados a la placa base y un taco de 1¼″ en cada poste, contra las almas de la testera.
+Cada tope tiene una placa base de 1½″ bajo el patín, dos barras de 60 × 1½″ sobre el patín (una a cada lado del hongo), cuatro bulones M20 10.9 pretensados que aprietan barras y placa contra el patín, dos postes de 1¼″ soldados a la placa base y un taco de 3″ en cada poste, contra las almas de la testera.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 16 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
@@ -299,7 +302,7 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 \item \textbf{C-3}: las cargas de rueda son las de RISA divididas por $\nu$; se toma la mayor suma de las 2 ruedas de un riel en todos los casos (I, II, III y servicio).
 \item \textbf{C-4}: $\mu=0{,}30$ de la tabla 12 (superficies simplemente preparadas), con las caras cepilladas y desengrasadas en cada mudanza, extendido al acero del riel A75; en la cara superior, sobre el ala inclinada del riel, se usa la parte útil en la dirección del riel.
 \item \textbf{C-5}: el F-24 lleva los valores de la IRAM-IAS U 500-503 para su espesor.
-\item \textbf{C-6}: el barrido de la rosca no se calcula: lo cubre la tuerca de norma de producto, compatible con el bulón 10.9 y con certificado del fabricante (Decisión interna D-TR50, por analogía con AISC 360-22 A3.3, que lista tuercas ASTM). Se verifica la rosca suficiente de la RCSC §2.3.2.
+\item \textbf{C-6}: el barrido de la rosca no se calcula: lo cubre la tuerca de norma de producto, compatible con el bulón 10.9 y con certificado del fabricante (Decisión interna D-TR50, por analogía con AISC 360-22 A3.3, que lista tuercas ASTM). Se verifica que la tuerca quede entera sobre la rosca con 2 hilos fuera (Decisión interna D-TR59); no se suman las tolerancias del patín.
 \item \textbf{C-7}: barra rígida apoyada en la arista interior sobre el ala y en el borde exterior del calce; la fracción $k$ del apriete que llega al patín sale de esa palanca.
 \item \textbf{C-8}: palanqueo de la placa base: placa rígida que gira contra el borde opuesto del patín; control con Kulak.
 \item \textbf{C-9}: en el control ISO, $N_a$ de la tabla 16 (chapas macizas) se aplica al paquete con el hueco bajo la barra (""" + fm(H_AIRE, 1) + r"""\,mm).
@@ -310,9 +313,9 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 """ + FIG_CORTE + FIG_LADO + FIG_PLANTA + r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
 Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15{,}4$, $f_3=11$\,mm; pendiente del ala """ + fm(TAN_ALA, 3) + r""" & DIN 536-1 tabla 1\\
-Testera & almas de 15,875\,mm en $z=\pm156$; cara frontal a 219\,mm del eje de la rueda & CAD (STEP 10.03, medido)\\
+Testera & almas de 15,875\,mm con su cara exterior a 131 y 181\,mm del eje del riel; planchuelas de la garra antivuelco que sobresalen 63,5\,mm del frente hasta 131\,mm sobre el riel; cara frontal a 219\,mm del eje de la rueda & Supuesto S-053; CAD (STEP 10.03, medido)\\
 Placa base, barras & 1½″ (38,1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
-Postes, tacos, calce & 1¼″ × 500 × 285; tacos 1¼″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
+Postes, tacos, calce & 1¼″ × 500 × 285; tacos 3″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
 Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1000$\,MPa & ISO tabla 14 y §6.3.1.3; Decisión interna D-TR50\\
 Rozamiento & $\mu=0{,}30$; cara superior $\mu'=""" + fm(MU_SUP, 3) + r"""$ & ISO tabla 12; criterio C-4\\
 Filetes & poste--base 8, taco--poste 10, calce 6\,mm; E70 ($F_{EXX}=480$\,MPa) & Decisión interna D-TR13 (catetos); D-94 (electrodo)\\\bottomrule
@@ -379,7 +382,7 @@ tx.append(paso('Fuerza transmisible', al(r"\sum T_a=\frac{k\,n\,(F_p-N_a)\,(\mu+
                'ISO §6.3.2 (se resta $N_a$ de cada bulón), tablas 12 a 16', 'Dos caras de rozamiento: placa base bajo el patín y barras sobre el ala.'))
 tx.append(r"\noindent\small Control ISO: DCR " + fm(F / sum_ta(K_LO), 2) + r".\normalsize" + "\n")
 tx.append(H(1, 'geometría', r"$l_{min}=" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}$", r"$l=" + fm(L_BUL, 0) + r"\,\mathrm{mm}$"))
-tx.append(paso('Largo mínimo del bulón', al(r"l_{min}=l_g+m+2p", r"l_{min}=" + fm(LG, 1) + r"+18+2\cdot2{,}5=\boxed{" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}}"), 'RCSC §2.3.2 (Manual AISC 15.ª); criterio C-6', 'La punta del bulón pasa la cara de la tuerca, con dos hilos de margen: el bulón desarrolla su resistencia.'))
+tx.append(paso('Largo mínimo del bulón', al(r"l_{min}=l_g+m+2p", r"l_{min}=" + fm(LG, 1) + r"+18+2\cdot2{,}5=\boxed{" + fm(L_BUL_MIN, 1) + r"\,\mathrm{mm}}"), 'Decisión interna D-TR59; criterio C-6', 'La punta del bulón pasa la cara de la tuerca, con dos hilos de margen: el bulón desarrolla su resistencia.'))
 tx.append(H(2, 'caso III, estado de aplastamiento', r"$V_u=" + kN(V_BU) + "$", r"$\phi R_n=" + kN(PHI_BU * FNV * AB) + "$"))
 tx.append(paso('Corte de un bulón', al(r"V_u=\frac{1{,}2\,F}{n}", r"\phi R_n=0{,}75\cdot0{,}450\,F_{ub}\,A_b", r"V_u=\boxed{" + kN(V_BU) + "}"), 'AISC J3.6, Tabla J3.2; J3.9', 'Toda la fuerza del tope en corte, como si deslizara: estado de aplastamiento de la unión de deslizamiento crítico.'))
 tx.append(H(3, 'caso III', r"$T_u=" + kN(T_BU) + "$", r"$\phi R_n=" + kN(PHI_BU * FNT_P * AB) + "$"))
@@ -405,13 +408,17 @@ for i, dem, cap in ((8, r"$\sigma_u=" + MPa(SIG_BASE_EU) + "$", r"$\phi F_y Z/S=
     tx.append(H(i, 'caso III', dem, cap))
 tx.append(r"""\noindent\small Poste: torsión por la excentricidad del contacto (""" + fm(E_T, 1) + r"""\,mm) con Shigley ec.~(3-40). Alma de la testera con $F_y=""" + fm(FY16, 0) + r"""$\,MPa (Decisión interna D-TR50). Taco en voladizo desde la cara del poste. Contacto taco--testera por fluencia a compresión (cantos cortados, sin mecanizar). La capacidad local de la testera más allá del alma la confirma el Proveedor (Decisión interna D-TR50).\normalsize
 
+\section{Supuestos vigentes}\label{sec:sup}
+\begin{itemize}\small
+\item S-053 (Supuesto): las almas de la testera tienen su cara exterior a 131 y 181\,mm del eje del riel (CAD). El taco cubre el alma entera de los dos lados; se verifica el lado de 131, el más lejano al poste.
+\end{itemize}
 \section{Detalle constructivo y lista de piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Por tope\\\midrule
 Placa base F-24 & 1½″ × 500 × 420 & 1\\
 Barra F-24 & 1½″ × 60 × 500 & 2\\
 Calce F-24 & ⅜″ × 18 × 500 & 2\\
 Poste F-24 & 1¼″ × 500 × 285 & 2\\
-Taco F-24 & 1¼″ × 100 × 60 & 2\\
+Taco F-24 & 3″ × 100 × 60 & 2\\
 Bulón ISO 4014 M20 × """ + fm(L_BUL, 0) + r""" 10.9 & ---  & 4\\
 Tuerca ISO 4775 M20 clase 10 & ---  & 4\\
 Arandela ISO 7416 M20 & ---  & 8\\\bottomrule
@@ -422,8 +429,8 @@ Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 
 
 """)
 porta = portada([(c[0], c[1]) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
-                'memorias/topes-fin-via-puente/rev-3/calc.py', '')
+                'memorias/topes-fin-via-puente/rev-3/calc.py', 'S-053 (posición lateral de las almas de la testera).')
 vals = dict(titulo='Tope de fin de vía del puente', subtitulo='Scrapper · tope abulonado a fricción sobre el patín del riel A75',
-            titulo_corto='Tope de fin de vía del puente', rev='0', fecha='16 de diciembre de 2026')
+            titulo_corto='Tope de fin de vía del puente', rev='0', fecha='21 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-via-puente', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)
