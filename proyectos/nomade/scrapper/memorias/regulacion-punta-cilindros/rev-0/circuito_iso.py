@@ -18,7 +18,7 @@ COMPONENTES = [  # (código, componente, dato)
     ('3', 'Manómetro', '0 a 250 bar, en la línea A'),
     ('4', 'Llaves de paso (2 por cilindro)', 'aíslan un lado para corregirlo'),
     ('5', 'Bloqueo doble pilotado (1 por cilindro)', 'atornillado en los puertos del cilindro'),
-    ('6', 'Cilindro de doble efecto Moro 70009 (1 por lado)', '76,2 × 203 × 42'),
+    ('6', 'Cilindro de doble efecto ALECAR CD 6020 H 80/36/220 (1 por lado)', 'ISO 6020/2, horquillas Ø28, G¾'),
     ('7', 'Traba mecánica (no hidráulica)', '2 PL 2½″ × ½″ + M20, entre los mismos pernos'),
 ]
 

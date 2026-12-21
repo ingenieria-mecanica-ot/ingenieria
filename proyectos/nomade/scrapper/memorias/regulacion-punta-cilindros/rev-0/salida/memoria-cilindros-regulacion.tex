@@ -257,17 +257,18 @@
 {\Huge\bfseries \TipoDoc}\\[6pt]{\LARGE \Titulo}\\[4pt]{\large \Subtitulo}\\[8pt]
 {\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
 \small\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule Verificación & DCR & Estado\\\midrule
-C1 · Presión para regular (70009) & 0{,}58 & \cumple\\
-\textbf{C2 · Un cilindro con las dos cargas} & 0{,}88 & \cumple\\
-C3 · Presión de la bomba de mano & 0{,}46 & \cumple\\
-C4 · Carrera del cilindro & 0{,}34 & \cumple\\
+C1 · Presión para regular & 0{,}34 & \cumple\\
+C2 · Un cilindro con las dos cargas & 0{,}68 & \cumple\\
+C3 · Presión de la bomba de mano & 0{,}36 & \cumple\\
+C4 · Carrera del cilindro & 0{,}28 & \cumple\\
 C5 · Traba: sección neta & 0{,}24 & \cumple\\
 C6 · Traba: deslizamiento del M20 & 0{,}58 & \cumple\\
-C7 · Traba a compresión (control) & 0{,}70 & \cumple\\
+\textbf{C7 · Traba a compresión (control)} & 0{,}70 & \cumple\\
+C8 · Pandeo del vástago (control) & 0{,}22 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize\begin{tabular}{rl}
 Cargas & ISO 5049-1:1994 (RISA-3D V14 pistón)\\
-Cilindros y bomba & Moro Hidráulica (catálogos y cotización 0001-00061588)\\
+Cilindros & ALECAR, línea 6020 (ISO 6020/2)\\ Bomba & Moro Hidráulica 60133\\
 Cálculo & \texttt{memorias/regulacion-punta-cilindros/rev-0/memoria.py}\\
 Elaboró & \Autor\\ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}\vfill
@@ -278,7 +279,7 @@ Elaboró & \Autor\\ Revisión & \Rev{} --- \FechaRev\\
 \tableofcontents\newpage
 
 \section{Objeto, alcance y funcionamiento}
-Esta memoria verifica el sistema hidráulico que regula la altura de la punta del redler en la opción pistón del carro: dos cilindros Moro, uno por lado, entre la torre del carro y el agarre superior del redler, y la traba mecánica que queda en paralelo con cada cilindro.
+Esta memoria verifica el sistema hidráulico que regula la altura de la punta del redler en la opción pistón del carro: dos cilindros ALECAR de la línea 6020 (ISO 6020/2), uno por lado, entre la torre del carro y el agarre superior del redler, y la traba mecánica que queda en paralelo con cada cilindro.
 
 \textbf{Cómo funciona.} Los cilindros solo se usan en el montaje. Con la traba floja, la bomba de mano mueve los dos cilindros a la vez; cuando las dos escalas de la traba marcan lo mismo se aprietan los M20 de la traba, se descomprimen los cilindros y la traba toma la carga de servicio (Decisión interna D-CR1). En servicio no queda nada hidráulico cargado.
 
@@ -290,7 +291,7 @@ Esta memoria verifica el sistema hidráulico que regula la altura de la punta de
  % cilindro: cuerpo y vástago sobre el eje entre pernos (L = 8,9 en el esquema)
  \draw[cil] (0.3,-0.32) rectangle (4.9,0.32); \draw[lin] (0,0) -- (0.3,0);
  \draw[line width=2.6pt,acero] (4.9,0) -- (8.78,0);
- \node[rot,transform shape] at (2.6,0) {cilindro 70009};
+ \node[rot,transform shape] at (2.6,0) {cilindro ALECAR 6020 80/36};
  % traba: planchuela paralela, unida a los mismos pernos
  \draw[line width=2.4pt,ok] (0,0) -- (0,-0.75) -- (8.9,-0.75) -- (8.9,0);
  \fill[ok!70!black] (1.3,-0.75) circle (0.1) (7.6,-0.75) circle (0.1);
@@ -301,8 +302,8 @@ Esta memoria verifica el sistema hidráulico que regula la altura de la punta de
  \node[rot,bad,above,transform shape] at (4.45,0.95) {$L_0=633{,}5\pm30{,}6$ mm entre pernos};
  \draw[lin,fill=white] (0,0) circle (0.12); \draw[lin,fill=white] (8.9,0) circle (0.12);
 \end{scope}
-\node[rot,anchor=east] at (-0.8,0.6) {oreja EN-35\\perno Ø25};
-\node[rot,anchor=west] at (11.7,3.2) {lengua PL 1″\\perno Ø25};
+\node[rot,anchor=east] at (-0.8,0.6) {oreja EN-35\\perno Ø28};
+\node[rot,anchor=west] at (11.7,3.2) {lengua PL 1″\\perno Ø28};
 \draw[-{Stealth},bad,line width=1.2pt] (10.6,2.7) -- (10.6,1.4); \node[rot,bad,anchor=west] at (10.7,1.8) {la punta tira:\\el vínculo siempre\\trabaja a tracción};
 \end{tikzpicture}
 \caption{Vínculo regulable de un lado (esquemático, sin escala). El cilindro y la traba unen los mismos dos pernos.}\label{fig:vinculo}\end{figure}
@@ -312,7 +313,8 @@ Esta memoria verifica el sistema hidráulico que regula la altura de la punta de
 Fuente & Uso\\\midrule
 ISO 5049-1:1994 & Rige: casos de carga y coeficientes $\nu$ (ya aplicados por el Modelo estructural); sección neta (§5.1); bulones pretensados (§6.3, tablas 12, 13 y 14)\\
 ANSI/AISC 360-22 & Control: pandeo de la traba (E3), solo como control de un caso que no ocurre\\
-Fabricante: Moro Hidráulica & Catálogo rubro 7 Rev.~1 (cilindros; págs.~2 y 8), catálogo de bombas (pág.~11), cotización 0001-00061588 (18/12/2026)\\
+Fabricante: ALECAR & Catálogo «Alecar Cilindros Normalizados», línea 6020 (ISO 6020/2): págs.~18 a 23; pandeo: retiro de tapa\\
+Fabricante: Moro Hidráulica & Catálogo de bombas (pág.~11); cilindros (rubro 7 Rev.~1, págs.~2 y 8) y cotización 0001-00061588 (18/12/2026), solo para las alternativas\\
 Power \& Motion, \emph{Fluid Power Basics}, Book~2 cap.~22 & Fuente secundaria: métodos de sincronismo; carga descentrada en paralelo; retenciones pilotadas para paradas a mitad de carrera\\
 hydraulic-cylinders.net & Fuente secundaria (texto de fabricante): cilindros en serie (\emph{rephasing})\\\bottomrule
 \end{tabularx}\end{center}
@@ -321,9 +323,13 @@ ISO 4413:2010 (seguridad de sistemas hidráulicos) e ISO/TS 13725:2021 (pandeo d
 \section{Datos de entrada}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule
 Símbolo & Dato & Valor & Origen\\\midrule
-$D,\ d$ & Diámetro de pistón y de vástago, Moro 70009 & $76{,}2 / 42{,}0\mm$ & Fabricante, pág.~8\\
-$L_c,\ L_a$ & Largo entre pernos cerrado y abierto & $520 / 723\mm$ & Fabricante, pág.~8\\
-$p_{rec},\ p_{max}$ & Presión recomendada y máxima para ciclo continuo (120 y 160 kg/cm²) & $11{,}77 / 15{,}69\MPa$ & Fabricante, págs.~2 y 8\\
+$D,\ d$ & Diámetro de pistón y de vástago, ALECAR CD 6020 H 80/36/220 & $80 / 36\mm$ & Fabricante (ALECAR), pág.~19\\
+$s$ & Carrera (de libre elección, centra $L_0$ en el recorrido) & $220\mm$ & Fabricante, pág.~18; Decisión interna\\
+$X_C,\ C_E$ & Perno trasero (montaje H, ISO MP1) a cara del vástago; horquilla EH06 & $229 / 75\mm$ & Fabricante, págs.~22 y 23\\
+$L_c,\ L_a$ & Largo entre pernos cerrado y abierto: $X_C+C_E+s$ y $L_c+s$ & $524 / 744\mm$ & Fabricante, págs.~22 y 23\\
+$\varnothing$ & Pernos de las dos horquillas (CD f8, CK H9); ranura CB = CM & $28\ /\ 40\mm$ & Fabricante, págs.~22 y 23\\
+$p_{nom},\ p_{max}$ & Presión nominal y máxima de trabajo, línea 6020 & $16{,}0 / 21{,}0\MPa$ & Fabricante, pág.~18\\
+$E$ & Módulo del acero para el pandeo del vástago ($2{,}1\cdot10^6$\,kg/cm²) & $205\,940\MPa$ & Fabricante, retiro de tapa\\
 $p_b$ & Presión máxima de la bomba de mano 60133 (doble efecto, 25 cm³ por bombeada) & $30{,}0\MPa$ & Fabricante (bombas, pág.~11)\\
 $L_0$ & Largo entre pernos al medio de la regulación & $633{,}5\mm$ & CAD + D-CR9\\
 $\Delta L$ & Carrera pedida para $\pm65\mm$ en la punta & $\pm30{,}6\mm$ & \texttt{carro/regulacion\_v10.py}\\
@@ -339,15 +345,16 @@ $F_p,\ \mu$ & Pretensado del M20 10.9 y rozamiento & $155\kN\ /\ 0{,}3$ & ISO 50
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabular}{@{}l l r r c@{}}\toprule
 ID & Verificación & Demanda & Capacidad & DCR\\\midrule
-C1 & Presión para regular (70009) & $6{,}87\MPa$ & $11{,}77\MPa$ & 0{,}58\\
-\textbf{C2} & \textbf{Un cilindro con las dos cargas} & $13{,}75\MPa$ & $15{,}69\MPa$ & 0{,}88\\
-C3 & Presión de la bomba de mano & $13{,}75\MPa$ & $30{,}00\MPa$ & 0{,}46\\
-C4 & Carrera del cilindro & $30{,}6\mm$ & $89{,}5\mm$ & 0{,}34\\
+C1 & Presión para regular & $5{,}44\MPa$ & $16{,}00\MPa$ & 0{,}34\\
+C2 & Un cilindro con las dos cargas & $10{,}89\MPa$ & $16{,}00\MPa$ & 0{,}68\\
+C3 & Presión de la bomba de mano & $10{,}89\MPa$ & $30{,}00\MPa$ & 0{,}36\\
+C4 & Carrera del cilindro & $30{,}6\mm$ & $109{,}5\mm$ & 0{,}28\\
 C5 & Traba: sección neta & $55{,}56\MPa$ & $235{,}00\MPa$ & 0{,}24\\
 C6 & Traba: deslizamiento del M20 & $24{,}4\kN$ & $42{,}3\kN$ & 0{,}58\\
-C7 & Traba a compresión (control) & $58{,}6\kN$ & $84{,}2\kN$ & 0{,}70\\
+\textbf{C7} & \textbf{Traba a compresión (control)} & $58{,}6\kN$ & $84{,}2\kN$ & 0{,}70\\
+C8 & Pandeo del vástago (control) & $21{,}8\kN$ & $100{,}9\kN$ & 0{,}22\\
 \bottomrule\end{tabular}\end{center}
-Todas verifican. La que gobierna es la del cilindro que toma solo las dos cargas (C2): por eso se elige el 70009 y no el 70008.
+Todas verifican. La relación más alta es la de la traba a compresión (C7), un control de un caso que no ocurre. En el cilindro gobierna el que toma solo las dos cargas (C2): por eso se elige el pistón de 80 y no el de 63 (sección~\ref{sec:alt}).
 
 \section{Circuito hidráulico}
 El circuito se dibuja con los símbolos de ISO 1219-1 y se ordena según ISO 1219-2:1995 §4.3.5: la fuente de energía abajo a la izquierda, los elementos de mando hacia arriba y los actuadores arriba. Cada componente lleva un código; la tabla siguiente los identifica.
@@ -362,9 +369,9 @@ El circuito se dibuja con los símbolos de ISO 1219-1 y se ordena según ISO 121
 3 & Manómetro & 0 a 250 bar, en la línea A\\
 4 & Llaves de paso (2 por cilindro) & aíslan un lado para corregirlo\\
 5 & Bloqueo doble pilotado (1 por cilindro) & atornillado en los puertos del cilindro\\
-6 & Cilindro de doble efecto Moro 70009 (1 por lado) & 76,2 × 203 × 42\\
+6 & Cilindro de doble efecto ALECAR CD 6020 H 80/36/220 (1 por lado) & ISO 6020/2, horquillas Ø28, G¾\\
 7 & Traba mecánica (no hidráulica) & 2 PL 2½″ × ½″ + M20, entre los mismos pernos\\\bottomrule\end{tabularx}\end{center}
-\textbf{Cómo trabaja.} La bomba manual (1.2) manda aceite por el distribuidor de palanca (1.5). En la posición A el aceite entra a la cámara anular (línea A) y sale de la cámara del pistón (línea B) al depósito: el vínculo se acorta y la punta sube. En cada cilindro, el bloqueo doble pilotado (5) retiene el aceite cuando no se bombea: si se suelta la palanca o se corta una manguera, el cilindro no se mueve. Cada antirretorno del bloqueo abre solo con presión en la línea opuesta (pilotaje cruzado, línea de trazos). La limitadora (1.4) corta la presión de la bomba (300 bar) a 150 bar, por debajo del máximo continuo del cilindro (157 bar) y por encima de lo que pide un cilindro con las dos cargas (137 bar, C2).
+\textbf{Cómo trabaja.} La bomba manual (1.2) manda aceite por el distribuidor de palanca (1.5). En la posición A el aceite entra a la cámara anular (línea A) y sale de la cámara del pistón (línea B) al depósito: el vínculo se acorta y la punta sube. En cada cilindro, el bloqueo doble pilotado (5) retiene el aceite cuando no se bombea: si se suelta la palanca o se corta una manguera, el cilindro no se mueve. Cada antirretorno del bloqueo abre solo con presión en la línea opuesta (pilotaje cruzado, línea de trazos). La limitadora (1.4) corta la presión de la bomba (300 bar) a 150 bar, por debajo de la presión nominal del cilindro (160 bar) y por encima de lo que pide un cilindro con las dos cargas (109 bar, C2).
 
 \textbf{Por qué en paralelo y no en serie.} Los dos cilindros reciben aceite de la misma bomba. Las dos cargas son casi iguales y el redler une las dos puntas, así que se mueven juntos; si uno se adelanta, el redler se tuerce y lo frena. La altura final no la asegura el aceite sino la traba (7): las dos llevan la misma escala grabada, cada 5\,mm junto al coliso, y se confirma con un nivel en la punta. Con las llaves (4) de un lado cerradas se corrige el otro.
 \begin{figure}[H]\centering\begin{tikzpicture}[x=1.0cm,y=1.0cm]
@@ -476,7 +483,7 @@ El circuito se dibuja con los símbolos de ISO 1219-1 y se ordena según ISO 121
 \textbf{Secuencia en cada montaje.}
 \begin{enumerate}[nosep]
 \item Acoplar el grupo de bomba (2), abrir las cuatro llaves (4) y aflojar los M20 de las dos trabas.
-\item Palanca en la posición A y bombear de a poco (6{,}3\,cm³ por milímetro de los dos cilindros: una bombeada mueve unos 4\,mm), mirando las dos escalas.
+\item Palanca en la posición A y bombear de a poco (8{,}0\,cm³ por milímetro de los dos cilindros: una bombeada mueve unos 3\,mm), mirando las dos escalas.
 \item Si un lado se adelanta, cerrar sus llaves y seguir con el otro.
 \item Soltar la palanca: vuelve al centro y los bloqueos (5) retienen el aceite. Con las dos escalas iguales y el nivel controlado, apretar los M20 de las dos trabas.
 \item Descargar los cilindros: palanca en la posición B y bombear despacio solo hasta que el manómetro (3) marque cero. La presión en la línea B abre los antirretornos de la línea A, la cámara anular se vacía al depósito y la carga pasa a la traba.
@@ -489,23 +496,21 @@ El Modelo estructural representa cada vínculo como una barra articulada (D38,1)
 \paso{Tracción al regular}{Pesos propios más incrustación; es la fuerza que sostiene cada cilindro mientras se regula.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{M2}=21{,}8\kN\quad (F_{M1}=21{,}4\kN)\end{aligned}$\par\vspace{2pt}}{Modelo estructural V14, MONT-2 y MONT-1, sin $\nu$}
 \paso{Tracción de servicio}{La toma la traba, no el cilindro (D-CR1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_s=58{,}6\kN\ (\times\nu=1{,}2)\quad\Rightarrow\quad F_s/\nu=48{,}8\kN\end{aligned}$\par\vspace{2pt}}{Modelo estructural V14, III-5a}
 \section{Verificaciones}
-\chequeo{C1 · Presión para regular (70009)}{MONT-2 · sin $\nu$}{$6{,}87\MPa$}{$11{,}77\MPa$}{0{,}58}{\okbox}
-\paso{Área anular del 70009}{La carga tira del vástago: la sostiene el aceite de la cámara del lado del vástago.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_a=\frac{\pi}{4}\,(D^2-d^2)\\[2pt]
-=\frac{\pi}{4}\,(76{,}2^2-42{,}0^2)=3\,175\mmc\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 8}
-\paso{Presión para regular}{Se compara con la presión recomendada para ciclo continuo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p=\frac{F_{M2}}{A_a}\\[2pt]
-=\frac{21\,825}{3\,175}=\boxed{6{,}87\MPa}\ (69\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{}
-\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p}{p_{rec}}=\frac{6{,}87}{11{,}77}=0{,}58\ \le 1\quad\text{\cumple}\\[2pt]
-\text{con el 70008: }10{,}77\MPa\ (0{,}92\ \text{de }p_{rec})\end{aligned}$\par\vspace{2pt}}{Fabricante, págs. 2 y 8}
-\chequeo{C2 · Un cilindro con las dos cargas}{MONT-2 · sin $\nu$}{$13{,}75\MPa$}{$15{,}69\MPa$}{0{,}88}{\okbox}
+\chequeo{C1 · Presión para regular}{MONT-2 · sin $\nu$}{$5{,}44\MPa$}{$16{,}00\MPa$}{0{,}34}{\okbox}
+\paso{Área anular}{La carga tira del vástago: la sostiene el aceite de la cámara del lado del vástago.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_a=\frac{\pi}{4}\,(D^2-d^2)\\[2pt]
+=\frac{\pi}{4}\,(80^2-36^2)=4\,009\mmc\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 19 (A3 = 40,07 cm²)}
+\paso{Presión para regular}{Se compara con la presión nominal de la línea.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p=\frac{F_{M2}}{A_a}\\[2pt]
+=\frac{21\,825}{4\,009}=\boxed{5{,}44\MPa}\ (54\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p}{p_{nom}}=\frac{5{,}44}{16{,}0}=0{,}34\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 18}
+\chequeo{C2 · Un cilindro con las dos cargas}{MONT-2 · sin $\nu$}{$10{,}89\MPa$}{$16{,}00\MPa$}{0{,}68}{\okbox}
 \paso{Carga descentrada}{En paralelo, si un lado se traba o la carga se corre, un solo cilindro puede tomar las dos cargas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_1=\frac{2\,F_{M2}}{A_a}\\[2pt]
-=\frac{2\cdot21\,825}{3\,175}=\boxed{13{,}75\MPa}\ (137\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{Power \& Motion, Book 2 cap. 22 (fuente secundaria)}
-\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p_1}{p_{max}}=\frac{13{,}75}{15{,}69}=0{,}88\ \le 1\quad\text{\cumple}\\[2pt]
-\text{con el 70008: }21{,}54\MPa > p_{max}\quad\text{\nocumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, págs. 2 y 8}
-\chequeo{C3 · Presión de la bomba de mano}{MONT-2 · sin $\nu$}{$13{,}75\MPa$}{$30{,}00\MPa$}{0{,}46}{\okbox}
-\paso{Presión de la bomba}{La bomba tiene que poder dar la presión del caso más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_1=13{,}75\MPa\ \le\ p_b=30{,}0\MPa\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante (bombas, pág. 11)}
-\chequeo{C4 · Carrera del cilindro}{regulación $\pm65$ mm en la punta}{$30{,}6\mm$}{$89{,}5\mm$}{0{,}34}{\okbox}
-\paso{Recorrido disponible desde el medio}{La regulación de $\pm65$ mm en la punta pide $\pm30{,}6$ mm de cilindro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\min(L_0-L_c,\ L_a-L_0)=\min(113{,}5,\ 89{,}5)=89{,}5\mm\\[2pt]
-\Delta L=30{,}6\mm\ \le\ 89{,}5\mm\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 8; CAD}
+=\frac{2\cdot21\,825}{4\,009}=\boxed{10{,}89\MPa}\ (109\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{Power \& Motion, Book 2 cap. 22 (fuente secundaria)}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p_1}{p_{nom}}=\frac{10{,}89}{16{,}0}=0{,}68\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 18}
+\chequeo{C3 · Presión de la bomba de mano}{MONT-2 · sin $\nu$}{$10{,}89\MPa$}{$30{,}00\MPa$}{0{,}36}{\okbox}
+\paso{Presión de la bomba}{La bomba tiene que poder dar la presión del caso más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_1=10{,}89\MPa\ \le\ p_b=30{,}0\MPa\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante (bombas, pág. 11)}
+\chequeo{C4 · Carrera del cilindro}{regulación $\pm65$ mm en la punta}{$30{,}6\mm$}{$109{,}5\mm$}{0{,}28}{\okbox}
+\paso{Recorrido disponible desde el medio}{La regulación de $\pm65$ mm en la punta pide $\pm30{,}6$ mm de cilindro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\min(L_0-L_c,\ L_a-L_0)=\min(109{,}5,\ 110{,}5)=109{,}5\mm\\[2pt]
+\Delta L=30{,}6\mm\ \le\ 109{,}5\mm\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, págs. 22 y 23; CAD}
 \chequeo{C5 · Traba: sección neta}{III-5a · caso III · $\times\nu$}{$55{,}56\MPa$}{$235{,}00\MPa$}{0{,}24}{\okbox}
 \paso{Área neta de las dos planchuelas}{La traba toma toda la tracción de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=2\,(b-d_h)\,t\\[2pt]
 =2\,(63{,}5-22)\cdot12{,}7=1\,054\mmc\end{aligned}$\par\vspace{2pt}}{}
@@ -521,9 +526,24 @@ El Modelo estructural representa cada vínculo como una barra articulada (D38,1)
 \paso{Tensión crítica}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_e=\frac{\pi^2E}{(L/r)^2}=66{,}1\MPa\\[2pt]
 F_{cr}=0{,}877\,F_e=58{,}0\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec. E3-3 ($F_y/F_e>2{,}25$)}
 \paso{Resistencia de las dos planchuelas}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=2\cdot0{,}9\,F_{cr}\,b\,t=\boxed{84{,}2\kN}\ \ge F_s=58{,}6\kN\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E1 y E3 (control)}
+\chequeo{C8 · Pandeo del vástago (control)}{no ocurre; se verifica igual}{$21{,}8\kN$}{$100{,}9\kN$}{0{,}22}{\okbox}
+\paso{Inercia del vástago}{El vínculo nunca se comprime ($N_{min}>0$); si el vástago empujara durante el montaje, no debe pandear. Control de robustez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}J=\frac{\pi\,d^4}{64}\\[2pt]
+=\frac{\pi\cdot36^4}{64}=82\,448\,\mathrm{mm}^4\end{aligned}$\par\vspace{2pt}}{}
+\paso{Carga máxima a compresión}{Dos extremos articulados; se toma el largo abierto, el más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{\pi^2\,E\,J}{S\,S_k^2}\\[2pt]
+=\frac{\pi^2\cdot205\,940\cdot82\,448}{3\cdot744^2}=\boxed{100{,}9\kN}\end{aligned}$\par\vspace{2pt}}{Fabricante, retiro de tapa (caso 2: $S_k=l=L_a$, $S=3$)}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{F_{M2}}{F}=\frac{21{,}8}{100{,}9}=0{,}22\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{}
 
-\section{Alternativa descartada: cilindros compensados en serie}
-La cotización trae un 70009 y un 70008. Son un par para conectar en serie: el aceite que sale de la cámara anular del primero entra en la cámara de pistón del segundo, y por eso esas dos áreas tienen que ser iguales.
+\section{Alternativas evaluadas}\label{sec:alt}
+\begin{center}\small\begin{tabular}{@{}l r r l@{}}\toprule
+Cilindro & $A_a$ [mm²] & $p_1$ (C2) & Resultado\\\midrule
+ALECAR 6020 63/28 & 2\,501 & $17{,}45\MPa$ & 1{,}09 de $p_{nom}$: \nocumple\\
+\textbf{ALECAR 6020 80/36} & 4\,009 & $10{,}89\MPa$ & 0{,}68 de $p_{nom}$: \cumple\\
+Moro 70009 (76,2/42) & 3\,175 & $13{,}75\MPa$ & 0{,}88 del máximo continuo de Moro (157 bar)\\\bottomrule
+\end{tabular}\end{center}
+El Moro 70009 también verifica, pero su catálogo no da el perno ni la conexión del cilindro. La línea ALECAR 6020 trae todas las cotas (ISO 6020/2), los accesorios, la conexión G~¾ y el criterio de pandeo.
+
+\subsection*{Cilindros compensados en serie (descartada)}
+La cotización de Moro trae un 70009 y un 70008. Son un par para conectar en serie: el aceite que sale de la cámara anular del primero entra en la cámara de pistón del segundo, y por eso esas dos áreas tienen que ser iguales.
 \paso{Áreas del par}{Con dos cilindros iguales en serie, el segundo recorrería solo $A_a/A_p=0{,}70$ del primero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{a}^{70009}=3\,175\mmc\ \approx\ A_{p}^{70008}=3\,167\mmc\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 8; hydraulic-cylinders.net}
 \paso{Acortar con las dos cargas tirando}{Las presiones se suman: la bomba tendría que superar el máximo continuo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_x=\frac{F_{M2}}{A_a^{70009}}=6{,}87\MPa\\[2pt]
 p_B=\frac{F_{M2}+p_x\,A_p^{70008}}{A_a^{70008}}=21{,}51\MPa > p_{max}\end{aligned}$\par\vspace{2pt}}{equilibrio de cada pistón}
@@ -532,15 +552,15 @@ Al alargar, la carga arrastra a los dos cilindros y la cámara entre ellos queda
 \section{Supuestos y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 ID & Supuesto & Estado\\\midrule
-S-CR12 & Cilindro Moro 70009 (la Decisión interna D-CR3 fija el 70008; elección pendiente) & a definir\\
-S-CR13 & Perno Ø25 y ojo Ø26 del 70009, tomados del 70008 (el catálogo no los da) & a confirmar con el Fabricante\\
+S-CR12 & Cilindro ALECAR CD 6020 H 80/36/220 con horquilla de vástago EH06 (la Decisión interna D-CR3 fija el Moro 70008; elección pendiente) & a definir\\
+S-CR13 & Largo entre pernos $X_C+C_E+s$ armado con las cotas ISO 6020/2 del catálogo; la oreja de la torre y la lengua pasan a perno Ø28 en ranura de 40\,mm (con suplementos) & a confirmar con plano del Fabricante\\
 S-CR14 & Diferencia máxima de altura admisible entre los dos lados al regular & a definir\\
 S-CR15 & Traba: 2 PL 2½″ × ½″ y un M20 10.9 por planchuela y extremo, un plano de rozamiento; geometría de los colisos sin definir (ISO 5049-1 tabla 12 no trata agujeros ovalados) & a definir\\
 S-CR16 & El grupo 60133 incluye la limitadora (1.4) y el distribuidor 4/3 con centro A, B y T unidos; limitadora tarada a 150 bar & a confirmar con el Fabricante\\
 S-CR17 & Relación de pilotaje del bloqueo (5): fija la presión en B para descargar y el empuje transitorio $A_p\,p_B$ sobre la traba & a confirmar con el Proveedor\\
 S-CR18 & Carrera $\pm30{,}6$\,mm y fuerzas del Modelo estructural V14 calculadas con el vínculo de 678\,mm; el agarre superior de 633,5\,mm (D-CR9) pide una corrida nueva & a verificar\\\bottomrule
 \end{tabularx}\end{center}
-Además se compran aparte: bloqueos dobles pilotados, manómetro, mangueras y adaptadores ½″ NPT / ⅜″ BSP (Proveedor).
+Además se compran aparte: bloqueos dobles pilotados, manómetro, mangueras y adaptadores G~¾ BSPP (cilindro) a ⅜″ BSP (bomba) (Proveedor).
 
 \section{Control de revisiones}
 \begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 21/12/2026 & Emisión\\\bottomrule\end{tabular}
