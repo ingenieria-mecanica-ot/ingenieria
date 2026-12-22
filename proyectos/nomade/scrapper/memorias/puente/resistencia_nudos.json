@@ -2061,8 +2061,8 @@
 }
 },
 "E": {
-"ns": "NS-5 (inf.)",
-"nudos": 10,
+"ns": "NS-5",
+"nudos": 20,
 "chequeos": {
 "RAMA.filete": [
 0.3617961720742806,
@@ -3424,30 +3424,6 @@
 109,
 "II",
 "N15 [8263, 250, 750]",
-""
-]
-}
-},
-"E2": {
-"ns": "NS-5 (sup.)",
-"nudos": 10,
-"chequeos": {
-"RAMA.filete": [
-0.3351681560127962,
-"V22_Tensores",
-"RUEDA IZQ - CENTRO DERECHO",
-8,
-"I",
-"N189 [-1088, 2200, 0]",
-""
-],
-"RAMA.pared": [
-0.2728948906998768,
-"V22_Tensores",
-"RUEDA IZQ - CENTRO DERECHO",
-8,
-"I",
-"N189 [-1088, 2200, 0]",
 ""
 ]
 }

@@ -71,10 +71,10 @@ def p_whitmore(r, g, cid):
                                          rf"b_W &= \boxed{{{fm(x['bW'],1)}\mm}}\quad(\text{{recortado por el contorno de la chapa}})"),
                 'AISC Design Guide 29 §5.1', 'Sección en el extremo del tubo, perpendicular al eje de la barra.')]
     if x.get('pandeo'):
-        p = x['pandeo']
-        pas.append(paso('Pandeo de la chapa', al(rf"\frac{{K L}}{{r}} &= \frac{{0{{,}}5\cdot{fm(gg['Lfree'],1)}}}{{{fm(t,2)}/\sqrt{{12}}}} = {fm(p['esb'],1)} \;\Rightarrow\; F_n = {fm(p['Fn'],0)}\MPa",
+        p = x['pandeo']; K = p['esb'] * t / 12 ** 0.5 / gg['Lfree']
+        pas.append(paso('Pandeo de la chapa', al(rf"\frac{{K L}}{{r}} &= \frac{{{fm(K,1)}\cdot{fm(gg['Lfree'],1)}}}{{{fm(t,2)}/\sqrt{{12}}}} = {fm(p['esb'],1)} \;\Rightarrow\; F_n = {fm(p['Fn'],0)}\MPa",
                                                  rf"\phi P_n &= 0{{,}}90\,F_n\,b_W\,t = \boxed{{{fm(x['Pc'],1)}\kN}}"),
-                        'AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$)', '$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.'))
+                        ('AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)' if K < 1 else 'AISC 360-22 J4.4; DG 29 §5 ($K=1{,}2$, chapa soldada en un solo borde)'), '$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.'))
     else:
         pas.append(paso('Fluencia de la sección', al(rf"\phi P_n &= 0{{,}}90\,F_y\,b_W\,t = 0{{,}}90\cdot{fm(B.FY_F24,0)}\cdot{fm(x['bW'],1)}\cdot{fm(t,2)}/1000 = \boxed{{{fm(x['Pc'],1)}\kN}}"),
                         'AISC 360-22 J4-1', 'La barra tracciona la chapa.'))
@@ -113,7 +113,8 @@ def p_interfaz(r, g, cid):
     pas = [paso('Fuerzas de interfaz (UFM)', al(rf"\alpha &= {fm(u['alpha'],1)}\mm,\ \beta = {fm(u['beta'],1)}\mm,\ r = \sqrt{{(\alpha+e_c)^2+(\beta+e_b)^2}} = {fm(u['r'],1)}\mm",
                                                 rf"V_c &= \tfrac{{\beta}}{{r}}P = {fm(u['Vc'],2)},\ H_c = \tfrac{{e_c}}{{r}}P = {fm(u['Hc'],2)},\ V_b = \tfrac{{e_b}}{{r}}P = {fm(u['Vb'],2)},\ H_b = \tfrac{{\alpha}}{{r}}P = {fm(u['Hb'],2)}\kN",
                                                 rf"M_b &= V_b(\alpha - \bar\alpha) = {fm(u['Mb'],3)},\ M_c = H_c(\beta - \bar\beta) = {fm(u['Mc'],3)}\kNm"),
-                'AISC Design Guide 29 §4.2 (ec.~4-1, 4-2) y §5.1', '$P$: axil de la barra; $\\bar\\alpha$, $\\bar\\beta$: centro de cada filete de interfaz desde la cara opuesta.')]
+                'AISC Design Guide 29 §4.2 (ec.~4-1, 4-2) y §5.1', '$P$: axil de la barra; $\\bar\\alpha$, $\\bar\\beta$: centro de cada filete de interfaz desde la cara opuesta.'
+                + (' El momento de cierre se reparte entre las dos interfaces: $\\beta$ se toma entre $\\bar\\beta$ y el valor de excentricidades mínimas, sobre la recta de equilibrio (Manual AISC 15.ª, parte 13, ec.~13-15 y 13-20 a 13-24).' if abs(u['Mb']) > 1e-6 and abs(u['Mc']) > 1e-6 else ''))]
     if viga:
         pas.append(paso('Esfuerzos sobre el filete', al(rf"F_x &= {fm(F[0],2)},\ F_y = {fm(F[1],2)},\ F_z = {fm(F[2],2)}\kN",
                                                         rf"M_x &= {fm(M[0],3)},\ M_y = {fm(M[1],3)},\ M_z = {fm(M[2],3)}\kNm"),
@@ -154,8 +155,12 @@ def p_cara(r, g, cid):
                                                   rf"U &= R/(\phi R_n) = {fm(x['R']/1e3,2)}/{fm(x['Rn']/1e3,2)} = \boxed{{{fm(x['dcr'],3)}}}\quad(\phi = 1{{,}}00)"),
                 'AISC DG 24 t.7-2, ec.~K1-9; AISC 360-22 J10.10', f"Líneas de fluencia en la pared: $B = {fm(x['B'],0)}$, $t = {fm(x['t'],2)}$ (espesor de diseño), $t_p = 6{{,}}35$, $N = {fm(x['N'],1)}$~mm.")]
     if 'tp_max' in x:
-        pas.append(paso('Punzonado de la pared', al(rf"t_p &= 6{{,}}35\mm \le \frac{{F_u}}{{F_{{yp}}}}\,t = \boxed{{{fm(x['tp_max'],2)}\mm}}"),
-                        'AISC DG 24 t.7-2, ec.~K1-10', 'La chapa fluye antes de punzonar la pared: verifica.' if x['tp_max'] >= 6.35 else 'No verifica.'))
+        ok = x['tp_max'] >= 6.35
+        pas.append(paso('Punzonado de la pared', al(rf"t_p &= 6{{,}}35\mm \;{'\\le' if ok else '>'}\; \frac{{F_u}}{{F_{{yp}}}}\,t = \boxed{{{fm(x['tp_max'],2)}\mm}}"),
+                        'AISC DG 24 §7 (ec.~7-1) y t.7-2, ec.~K1-10',
+                        'La chapa fluye antes de punzonar la pared: verifica.' if ok else
+                        'La condición supone la chapa plastificada en todo su largo y acá no se cumple. El corte de la pared se verifica con la fuerza real del '
+                        'filete, con la misma resistencia, en el chequeo de metal base de esta chapa contra la misma cara.'))
     return pas
 
 
@@ -267,12 +272,13 @@ MODO_BASE = {'base_tubo': 'metal base junto al filete barra--chapa', 'base_viga'
 
 def solo_resistencia(t):
     """Textos de meta.py sin la parte de fatiga (memoria de resistencia; la fatiga se agrega cuando se defina, D-118)."""
+    t = re.sub(r' *La fatiga usa el[^\n]*', '', t)
     t = re.sub(r'\\item \\textbf\{Fatiga:\}[^\n]*\n', '', t)
     for a, b in ((': resistencia y fatiga', ': resistencia'), ('a resistencia estática y a fatiga', 'a resistencia estática'),
-                 (', y fatiga de filetes y metal base', ''), (', S-PN2 (una posición corrida con 40~kN)', ''),
+                 (', y fatiga de filetes y metal base', ''), (', y fatiga del filete', ''), (', S-PN2 (una posición corrida con 40~kN)', ''),
                  ('V19\\_Roz', 'V22'), ('V19\\_V2', 'V22')):
         t = t.replace(a, b)
-    return t
+    return re.sub(r'(Fuera del alcance:\} *)', r'\1la verificación a fatiga; ', t)
 
 
 def generar(carpeta):

@@ -1,4 +1,5 @@
 """Textos y nombres propios del nudo NS-7 para lib/memnudo.py (vía gen.py)."""
+import os
 import sys, json
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
@@ -102,7 +103,7 @@ DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las c
 \end{itemize}
 """ + esquema.figura()
 
-DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. En las diagonales Pratt y las cruces se toman $N$ y $V$, con torsión y momentos nulos (Decisión interna D-107); el refuerzo no está en esa lista y conserva sus momentos de extremo. Para cada chequeo se recorren los cuatro nudos (N43, N47, N356, N362), las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación.
+DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. En las diagonales Pratt y las cruces se toman $N$ y $V$, con torsión y momentos nulos (Decisión interna D-107). Del refuerzo columna--testera se toma solo $N$, con corte y momentos nulos (Decisión interna D-124). Cada chequeo usa los esfuerzos de una sola combinación y posición del carro.
 
 \begin{itemize}[nosep]
 \item \textbf{G9, G7 y G5:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»). \hfill\textit{Decisión interna D-90, D-91, D-106}
@@ -143,7 +144,8 @@ def _pend():
 """
 
 
-PROPUESTA = _pend()
+if os.environ.get('PUENTE_FATIGA') == '1':
+    PROPUESTA = _pend()
 
 
 # ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345

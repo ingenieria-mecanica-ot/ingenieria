@@ -10,6 +10,7 @@ Uso: python3 calc.py   ->  salida/memoria-nudo-I.pdf (y salida.txt con el resume
 Rige AISC 360-22 (D-97, D-103); ISO 5049-1 control estático y fatiga (D-105, D-108, D-109). Esfuerzos de RISA tal
 cual (D-46): estática V19_Roz LC 8–68 y 97–132; fatiga V19_V2 LC 8–17 ÷ 1,5.
 """
+import os
 import sys, json, math, shutil
 from pathlib import Path
 import numpy as np
@@ -262,7 +263,7 @@ def correr():
     for p, d, lc in C.estatica():
         cs = B.caso(lc)
         for n in NUDOS:
-            g = gst[(p, n)]
+            g = gst[(p.split(' (tens')[0].split(' (pist')[0], n)]
             o = estaticos(d, lc, g, cs)
             A = acciones(d, lc, g)
             sF = sum(A[k][1] for k in A); sM = sum(A[k][2] for k in A)
@@ -274,6 +275,8 @@ def correr():
                     est[k] = rec
                 if p != POS40 and r['dcr'] > est35.get(k, dict(dcr=-1))['dcr']:
                     est35[k] = rec
+    if os.environ.get('PUENTE_FATIGA') != '1':                      # fatiga en definición (D-123): memoria de resistencia
+        return est, est35, {}, {}, resid
     S = fatiga_series(C, g_por_nudo)
     fat, fat35 = fatiga_eval(S), fatiga_eval(S, sin40=True)
     return est, est35, fat, fat35, resid

@@ -56,12 +56,12 @@ MN.PHI['borde_unico'] = 0.90
 
 class Doc15(Doc):
     def __init__(self, *a, **k):
-        k.setdefault('fecha', '15 de diciembre de 2026')
+        k.setdefault('fecha', '22 de diciembre de 2026')
         super().__init__(*a, **k)
         self.pre += '\\usepackage{shigley-tikz}\n'          # estilos tipo plano de los esquemas (copiado por compilar)
 
     def compilar(self, carpeta, nombre):
-        self.tx = [t.replace('0 & 14 dic 2026 & Emisión.', '0 & 15 dic 2026 & Emisión.') for t in self.tx]
+        self.tx = [t.replace('0 & 22 dic 2026 & Emisión.', '0 & 22 dic 2026 & Emisión.') for t in self.tx]
         return super().compilar(carpeta, nombre)
 
 

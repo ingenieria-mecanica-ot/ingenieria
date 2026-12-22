@@ -10,7 +10,7 @@
 %  verificaciones, una banda \chequeo por modo de falla y pasos en
 %  bloque (\paso, \pasofig). Estándar completo:
 %  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
-%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
 %
 %  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
 %   - Memoria definitiva: sin versiones previas, cambios, errores ni
@@ -137,12 +137,12 @@
 \DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
 
 % --- Datos del documento
-\newcommand{\Titulo}{Nudo NS-3: montante contra el riel HEB (IDEA «Montante-HEB»): resistencia y fatiga}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Titulo}{Nudo NS-3: montante contra el riel HEB (IDEA «Montante-HEB»): resistencia}            % p. ej. Testeras y sistema de traslación
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Nudo NS-3} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
-\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -255,40 +255,38 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Resistencia estática (AISC 360-22 rige): Filete montante--ala del HEB & 0{,}32 & \cumple\\
-\textbf{Fatiga (ISO 5049-1 §7): Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9)} & 0{,}60 & \cumple\\
-Fatiga (ISO 5049-1 §7): Filete montante--ala del HEB -- corte & 0{,}01 & \cumple\\
+\textbf{Resistencia estática (AISC 360-22 rige): Filete montante--ala del HEB} & 0{,}33 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
-Normas & AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control y fatiga)\\
-Cargas & RISA-3D V19\_Roz (estática) y V19\_V2 (fatiga), contrapeso 35~kN\\
+Normas & AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control)\\
+Cargas & RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN\\
 Geometría & STEP del 7 dic 2026 y modelo estructural\\
 Cálculo & \texttt{memorias/puente/nudos/C/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-U08 (análisis directo), S-PN2 (una posición corrida con 40~kN).\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-U08 (análisis directo).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
 \section{Objeto, alcance y revisiones}
-Se verifica a resistencia estática y a fatiga el nudo NS-3 del puente recuperador: extremo superior del montante 50$\times$50, soldado con filete perimetral bajo el ala inferior del riel HEB 120, en línea con el alma. En el modelo estructural el riel pasa por el nudo como barra física.
+Se verifica a resistencia estática el nudo NS-3 del puente recuperador: extremo superior del montante 50$\times$50, soldado con filete perimetral bajo el ala inferior del riel HEB 120, en línea con el alma. En el modelo estructural el riel pasa por el nudo como barra física.
 
 \begin{itemize}[nosep]
-\item \textbf{Modos de falla:} filete de la barra (AISC 360-22 K5 o método elástico), pared o alma que recibe la barra, y fatiga del filete.
-\item \textbf{Fuera del alcance:} la tensión de las barras en su tramo y en su extremo soldado (memoria de barras del puente, detalles 347 y 348).
+\item \textbf{Modos de falla:} filete de la barra (AISC 360-22 K5 o método elástico), pared o alma que recibe la barra.
+\item \textbf{Fuera del alcance:} la verificación a fatiga; la tensión de las barras en su tramo y en su extremo soldado (memoria de barras del puente, detalles 347 y 348).
 \item \textbf{Barra pasante:} cuando el modelo no la distingue (cuatro barras en el nudo), se evalúan las dos asignaciones posibles y se informa la peor.
 \end{itemize}
 
 \begin{figure}[H]\centering\includegraphics[width=0.72\linewidth]{vista.png}
-\caption{Nudo tipo C: piezas del STEP alrededor del punto de trabajo (cubo de 500~mm).}\end{figure}
+\caption{Piezas del nudo: geometría del STEP alrededor del punto de trabajo (cubo de 500~mm).}\end{figure}
 Nudos del modelo estructural de este tipo (20): N370, N360, N358, N361, N381, N355, N364, N377, N354, N350, N23, N24, N31, N32, N44, N45, N37, N34, N30, N33.
 
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 22 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -297,27 +295,26 @@ Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & B4.2, B4.3b, D2, D3, J2.4, J4.1--J4.5, J10.2--J10.5, J10.10, K1.2, K1.3, K2.3, K4.2, K5; Comm. K2 y t.~C-K1.1 & Rige: resistencias (LRFD)\\
 AISC Design Guide 29 (2014) & §4.2, §5.1 & Fuerzas de interfaz (UFM), Whitmore, ductilidad de filetes, borde\\
 AISC Design Guide 24 (2010) & t.~7-2, 8-2 y 9-2 & Soluciones cerradas de líneas de fluencia de paredes de tubos (AISC 360-22 K2.3 y J10.10)\\
-ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10, §7.2.1, §7.2.2, §7.3, t.18, t.21, t.24 & Control estático y fatiga (rige la fatiga)\\
-IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas F-24\\
+ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10 & Coeficientes $\nu$ de las combinaciones y control estático\\
+IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Estática con las corridas con rozamiento cinta--puente (V19\_Roz); fatiga con V19\_V2 caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
+\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 \item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
-\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18 (barra en el fin de la ranura, 443; chapa en el extremo de la barra con la tensión nominal en la sección de Whitmore, 345 con el extremo del filete de calidad especial; cordón o riel en el extremo de una chapa, 442); techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto dentro de cada combinación del caso I, recorriendo las 7 posiciones del carro (batch). \hfill\textit{Decisión interna D-TR9, D-101}
-\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
+\item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
 \end{enumerate}
 \section{Datos de entrada}
-Nudo sin chapas: la barra se suelda con filete perimetral de 6~mm (electrodo E70) sobre la cara del tubo o del perfil que la recibe. Secciones y ángulos del modelo estructural; disposición de las piezas del STEP del CAD (7 dic 2026). Tubos IRAM-IAS U 500-218 grado I ($F_y = 205$, $F_u = 310$~MPa) con espesor de diseño $0{,}93\,t$.
+Nudo sin chapas: la barra se suelda con filete perimetral de 6~mm (electrodo E70) sobre la cara del tubo o del perfil que la recibe. Secciones y ángulos del modelo estructural; disposición de las piezas del STEP del CAD (7 dic 2026). Tubos IRAM-IAS U 500-2592 TE-20 ($F_y = 220$, $F_u = 310$~MPa) con espesor de diseño $0{,}93\,t$.
 
 \begin{table}[H]\centering\small
 \caption{Materiales.}
 \begin{tabular}{@{}p{4cm}p{4.2cm}ccp{3cm}@{}}\toprule
 Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen\\\midrule
-Tubos (cordón, columna, barras) & IRAM-IAS U 500-218 grado I & 205 & 310 & Decisión interna D-94\\
+Tubos (cordón, columna, barras) & IRAM-IAS U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119\\
 Chapas de nudo & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94\\
 Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94\\
 \bottomrule\end{tabular}\end{table}
@@ -337,53 +334,33 @@ $h$, $a$ & mm & Cateto y garganta del filete ($a = 0{,}707h$) & Decisión intern
 $q$ & N/mm & Fuerza por unidad de largo de filete & Cálculo\\
 $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
 $n$ & --- & Factor de seguridad global limpio $= \nu/U_{ISO}$ & Decisión interna D-66\\
-$\sigma_{\max}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión máxima de servicio, relación del ciclo y admisible de fatiga & ISO 5049-1 §7\\
 \bottomrule\end{tabular}\end{table}
 \section{Resumen de verificaciones}
 \subsection{Resistencia estática}
 \begin{table}[H]\centering\footnotesize
-\caption{Resumen estático (lados $\pm$ juntos, el peor). DCR$_{35}$: sin la posición corrida con 40~kN (Supuesto S-PN2).}
-\begin{tabular}{@{}p{6.4cm}rrccc@{}}\toprule
-Verificación & Demanda & Capacidad & DCR & DCR$_{35}$ & Estado\\\midrule
-\textbf{Filete montante--ala del HEB} & 297 N/mm & 916 N/mm & 0{,}32 & 0{,}32 & \cumple\\
-Alma del HEB sobre el montante (J10) & 51{,}1 kN & 252{,}0 kN & 0{,}20 & 0{,}20 & \cumple\\
-\bottomrule\end{tabular}\end{table}
-\subsection{Fatiga}
-\begin{table}[H]\centering\footnotesize
-\caption{Resumen de fatiga (servicio, MPa). Filetes: $\sigma_\perp$ contra $\sigma_D$ (t.21) y $\tau_\parallel$ contra $\tau_D$ (t.24); metal base: $\sigma$ contra $\sigma_D$.}
-\begin{tabular}{@{}p{6.2cm}rrrrccc@{}}\toprule
-Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9) & -46{,}6 & 8{,}8 & -0{,}19 & 78{,}2 & 0{,}60 & 0{,}60 & \cumple\\
-Filete montante--ala del HEB -- corte & -0{,}7 & 0{,}3 & -0{,}42 & 77{,}3 & 0{,}01 & 0{,}01 & \cumple\\
+\caption{Resumen estático (lados $\pm$ juntos, el peor).}
+\begin{tabular}{@{}p{7.4cm}rrcc@{}}\toprule
+Verificación & Demanda & Capacidad & DCR & Estado\\\midrule
+\textbf{Filete montante--ala del HEB} & 306 N/mm & 916 N/mm & 0{,}33 & \cumple\\
+Alma del HEB sobre el montante (J10) & 52{,}2 kN & 252{,}0 kN & 0{,}21 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
-Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual, trasladados a la cara de apoyo. Para cada chequeo se recorren todos los nudos del tipo, las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación. La fatiga usa el caso~I del modelo V19\_V2 dividido por 1,5.
+Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual, trasladados a la cara de apoyo. Para cada chequeo se recorren todos los nudos del tipo, las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación.
 \section{Verificaciones de resistencia}
-\chequeo{Filete montante--ala del HEB}{Centrado, LC~11 (caso I, $\nu = 1{,}50$), nudo N44}{297 N/mm}{916 N/mm}{0{,}32}{\okbox}
-\paso{Filete perimetral}{Axil, cortes, torsión y momentos de la columna en la cara del ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\cdot 50 = 200\mm,\quad q_{\max} = \boxed{297\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Shigley, cap.~9)}
+\chequeo{Filete montante--ala del HEB}{Centrado (Tensores), LC~12 (caso I, $\nu = 1{,}50$), nudo N44}{306 N/mm}{916 N/mm}{0{,}33}{\okbox}
+\paso{Filete perimetral}{Axil, cortes, torsión y momentos de la columna en la cara del ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\cdot 50 = 200\mm,\quad q_{\max} = \boxed{306\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Shigley, cap.~9)}
 \paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 4{,}24\mm\\[2pt]
 \phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\,\mathrm{N/mm}}\\[2pt]
-U &= \frac{q}{\phi R_n} = \frac{297}{916} = \boxed{0{,}324}\quad(\text{sin }\phi:\ 0{,}243)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
-\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 69{,}9\MPa,\quad \tau_{w,adm}\,\nu = 147{,}9\MPa,\quad U_{ISO} = \boxed{0{,}473}\\[2pt]
-n &= \frac{\nu}{U_{ISO}} = 3{,}17\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
-\chequeo{Alma del HEB sobre el montante (J10)}{Centrado, LC~11 (caso I, $\nu = 1{,}50$), nudo N44}{51{,}1 kN}{252{,}0 kN}{0{,}20}{\okbox}
-\paso{Fuerza concentrada sobre el ala}{Componente de la fuerza de interfaz normal al ala, en línea con el alma, sobre el largo de apoyo $l_b$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{51{,}11\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}
+U &= \frac{q}{\phi R_n} = \frac{306}{916} = \boxed{0{,}334}\quad(\text{sin }\phi:\ 0{,}250)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
+\paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 72{,}1\MPa,\quad \tau_{w,adm}\,\nu = 158{,}7\MPa,\quad U_{ISO} = \boxed{0{,}455}\\[2pt]
+n &= \frac{\nu}{U_{ISO}} = 3{,}30\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso I}
+\chequeo{Alma del HEB sobre el montante (J10)}{Centrado (Pistón), LC~12 (caso I, $\nu = 1{,}50$), nudo N44}{52{,}2 kN}{252{,}0 kN}{0{,}21}{\okbox}
+\paso{Fuerza concentrada sobre el ala}{Componente de la fuerza de interfaz normal al ala, en línea con el alma, sobre el largo de apoyo $l_b$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{52{,}23\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}
 \paso{Fluencia local del alma}{HEB 120: $t_w = 6{,}5$, $t_f = 11$, $k = t_f + r = 23$~mm (perfil laminado).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= F_y t_w (5k + l_b) = 235\cdot6{,}5\cdot(5\cdot23 + 50{,}0)/1000 = \boxed{252{,}0\kN}\quad(\phi = 1{,}00)\\[2pt]
-U &= 0{,}203\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-2}
+U &= 0{,}207\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-2}
 \paso{Pandeo local del alma}{Se aplica con el módulo de la fuerza, sin distinguir su signo (del lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 0{,}80\,t_w^2\left[1 + 3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1{,}5}\right]\sqrt{\frac{E F_y t_f}{t_w}}\,Q_f = \boxed{472{,}6\kN}\\[2pt]
-U &= \frac{R}{0{,}75\,R_n} = \boxed{0{,}144}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-4 ($Q_f = 1$)}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}203\cdot1{,}00 = 0{,}203,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}203} = \boxed{7{,}40}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\section{Verificación a fatiga}
-
-Ciclos de diseño: $N = 2{,}19\cdot10^6$ ($4{,}88\cdot10^5$ pasadas del carro más $1{,}70\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
-
-Para cada punto se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
-\chequeo{Filete montante--ala del HEB -- tensión normal (348, K3, calidad especial t.9)}{Centrado, LC~11, nudo N44}{46{,}6 MPa}{78{,}2 MPa}{0{,}60}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -46{,}6\MPa,\quad \sigma_{otro} = 8{,}8\MPa,\quad \kappa = -0{,}189\\[2pt]
-\text{admisible} &= 78{,}2\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}596}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.21 con t.18 n.º 348 (K3, calidad especial t.9), clase C; techo $F_y/1{,}5$}
-\chequeo{Filete montante--ala del HEB -- corte}{Izquierda-Centro, LC~8, nudo N360}{0{,}7 MPa}{77{,}3 MPa}{0{,}01}{\okbox}
-\paso{Ciclo y admisible}{Tensiones de servicio (caso I $\div\,1{,}5$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -0{,}7\MPa,\quad \sigma_{otro} = 0{,}3\MPa,\quad \kappa = -0{,}419\\[2pt]
-\text{admisible} &= 77{,}3\MPa,\quad U = \frac{|\sigma_{\max}|}{\text{adm}} = \boxed{0{,}009}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24 (corte en filetes, clase C)}
+U &= \frac{R}{0{,}75\,R_n} = \boxed{0{,}147}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10-4 ($Q_f = 1$)}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}207\cdot1{,}00 = 0{,}207,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}207} = \boxed{7{,}24}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}
@@ -391,7 +368,6 @@ Para cada punto se arma, para cada combinación del caso~I, la serie de tensione
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar\\
 S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar\\
-S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

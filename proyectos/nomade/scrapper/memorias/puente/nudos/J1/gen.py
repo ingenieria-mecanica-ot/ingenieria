@@ -50,11 +50,11 @@ _NOMEN = {}
 
 
 class Doc(_Doc):
-    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='15 de diciembre de 2026'):
+    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
         super().__init__(titulo, subtitulo, corto, rev, fecha)
 
     def add(self, s):
-        s = s.replace('0 & 14 dic 2026 & Emisión.', '0 & 15 dic 2026 & Emisión.')
+        s = s.replace('0 & 22 dic 2026 & Emisión.', '0 & 22 dic 2026 & Emisión.')
         if 'Extremo no reforzado' in _NOMEN:            # solo J2: símbolos de K1.4 en la nomenclatura
             s = s.replace(r'$n$ & --- & Factor de seguridad global limpio', _NOMEN['Extremo no reforzado'] + r'$n$ & --- & Factor de seguridad global limpio')
         return super().add(s)

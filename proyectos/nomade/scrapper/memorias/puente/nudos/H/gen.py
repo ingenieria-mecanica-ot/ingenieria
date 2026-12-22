@@ -86,7 +86,7 @@ if __name__ == '__main__':
     print(rc, err[-1500:] if err else '')
     tex = AQUI / 'salida' / 'memoria-nudo-NS-8.tex'
     s = tex.read_text()
-    s2 = s.replace('0 & 14 dic 2026 & Emisión.', '0 & 15 dic 2026 & Emisión.').replace('14 de diciembre de 2026', '15 de diciembre de 2026') \
+    s2 = s.replace('0 & 22 dic 2026 & Emisión.', '0 & 22 dic 2026 & Emisión.').replace('22 de diciembre de 2026', '22 de diciembre de 2026') \
         .replace('\\begin{tabular}{rl}\nNormas', '\\begin{tabular}{rp{12.5cm}}\nNormas')
     s2 = _larga(s2, 'Resumen estático')
     if s2 != s:

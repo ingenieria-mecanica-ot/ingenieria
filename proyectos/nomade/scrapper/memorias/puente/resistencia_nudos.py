@@ -9,18 +9,18 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI / 'lib')); sys.path.insert(0, str(AQUI / 'nudos'))
 import risa, nudo as ND, tipo as TP, base as B
 
-NS = dict(A='NS-2', B='NS-1', C='NS-3', D='NS-4', E='NS-5 (inf.)', E2='NS-5 (sup.)', F='NS-6 (C50)', F2='NS-6 (C80)', G='NS-7', H='NS-8', J1='NS-10 (J1)', J2='NS-10 (J2)', I='NS-9')
+NS = dict(A='NS-2', B='NS-1', C='NS-3', D='NS-4', E='NS-5', F='NS-6 (C50)', F2='NS-6 (C80)', G='NS-7', H='NS-8', J1='NS-10 (J1)', J2='NS-10 (J2)', I='NS-9')
 VAR = ('V22_Tensores', 'V22_Piston')
 
 
 def cargar(t, d):
     """(función de chequeo (d, lc, n, cs) -> {id: dict(dcr)}, nudos)"""
-    if t in ('C', 'D', 'E', 'E2', 'F', 'F2'):
+    if t in ('C', 'D', 'E', 'F', 'F2'):
         import simples as S
         c = S.TIPOS[t]
         d['M']['M633'] = d['M']['M633'][:2] + ('1_Cruces Verticales C80',)    # 4.ª rama del cruce N527: diagonal con nombre de transversal en RISA
         T = dict(id=t, roles=S.roles_simple, cartelas=[], caras=c['caras'], k5=[], fop=lambda e: 0.0)
-        return (lambda d, lc, n, cs: TP.eval_nudo(T, d, lc, n, cs)), ND.nudos_por_firma(d, c['y'], c['firma'])
+        return (lambda d, lc, n, cs: TP.eval_nudo(T, d, lc, n, cs)), [n for y in (c['y'] if isinstance(c['y'], tuple) else (c['y'],)) for n in ND.nudos_por_firma(d, y, c['firma'])]
     sp = importlib.util.spec_from_file_location('nudo_' + t, AQUI / 'nudos' / t / 'calc.py')
     m = importlib.util.module_from_spec(sp); sys.path.insert(0, str(AQUI / 'nudos' / t)); sp.loader.exec_module(m)
     if t == 'I':

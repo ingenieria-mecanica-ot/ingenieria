@@ -1,5 +1,6 @@
 """Memoria (formato C) del nudo NS-9, punta del riel en voladizo, a partir de datos.json de calc.py.
 Uso: python3 calc.py (corre el cálculo y llama a generar())."""
+import os
 import json, math, shutil, sys
 from pathlib import Path
 import numpy as np
@@ -37,7 +38,7 @@ NFAT = {
     'TR.t': 'Filete transversal--R-ALA -- corte',
 }
 SUP_PORTADA = ('S-NS9-1 (cateto efectivo de R-ALA y R-AL), S-048 (corrimiento STEP--modelo), S-U08 (análisis directo), '
-               'S-PN1 (estación del riel), S-PN2 (una posición corrida con 40~kN); interpretaciones I-NS9a a I-NS9e a aprobar.')
+               'S-PN1 (estación del riel); interpretaciones I-NS9a a I-NS9e a aprobar.')
 
 
 def comb(r):
@@ -304,34 +305,37 @@ def dem_cap(k, r):
 
 
 # ---------------------------------------------------------------- documento
+FATIGA = os.environ.get('PUENTE_FATIGA') == '1'
+
+
 def generar(carpeta):
     carpeta = Path(carpeta)
     D = json.load(open(carpeta / 'datos.json'))
     G, est, est35, fat, fat35 = D['G'], D['est'], D['est35'], D['fat'], D['fat35']
     orden = sorted(est.items(), key=lambda kv: -kv[1]['dcr'])
     forden = sorted(fat.items(), key=lambda kv: -kv[1]['dcr'])
-    Ue, Uf = orden[0][1]['dcr'], forden[0][1]['dcr']
+    Ue, Uf = orden[0][1]['dcr'], (forden[0][1]['dcr'] if forden else 0)
     cic = B.ciclos()
 
     d = Doc('Nudo NS-9: punta del riel en voladizo', 'Puente recuperador Scrapper (Nómade)', 'Nudo NS-9, punta del riel',
-            fecha='15 de diciembre de 2026')
+            fecha='22 de diciembre de 2026')
     d.pre += '\\usepackage{shigley-tikz}\n'                     # estilos tipo plano de los esquemas (copiado por compilar)
     port = [(f"Resistencia estática (AISC 360-22 rige): {NOMBRE[orden[0][0]]}", Ue, Ue >= Uf)]
     for k, r in forden[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {NFAT[k]}", r['dcr'], k == forden[0][0] and Uf > Ue))
-    d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control y fatiga)',
-              'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
+    d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control)',
+              'RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               'memorias/puente/nudos/I/calc.py', SUP_PORTADA)
 
     # 1 objeto
     d.add(r"""\section{Objeto, alcance y revisiones}
-Se verifica a resistencia estática y a fatiga el nudo NS-9 del puente recuperador: la punta del riel HEB~120 en voladizo, donde llegan la transversal 80$\times$80$\times$6,35 y el saliente 50$\times$50$\times$4,75.
+Se verifica a resistencia estática el nudo NS-9 del puente recuperador: la punta del riel HEB~120 en voladizo, donde llegan la transversal 80$\times$80$\times$6,35 y el saliente 50$\times$50$\times$4,75.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} chapa de cierre R-ALA L100 (6,35$\times$94$\times$100) entre las puntas de las alas, del lado interior; rigidizador R-AL (6,35) entre alma y alas, en el eje de la transversal; filetes de la transversal sobre la R-ALA y del saliente bajo el ala inferior.
-\item \textbf{Modos de falla:} filetes (transversal--R-ALA, R-ALA--alas, R-AL--alma y ala, saliente--ala), flexión de la R-ALA, ala y alma del riel bajo el saliente (AISC 360-22 J10.1 a J10.4) y fatiga de filetes y metal base.
+\item \textbf{Modos de falla:} filetes (transversal--R-ALA, R-ALA--alas, R-AL--alma y ala, saliente--ala), flexión de la R-ALA, ala y alma del riel bajo el saliente (AISC 360-22 J10.1 a J10.4).
 \item \textbf{No aplican:} el nudo no tiene bulones ni piezas roscadas; no hay corte, tracción, aplastamiento ni deslizamiento de bulones, barrido de rosca, separación ni distancias a borde de agujeros.
-\item \textbf{Fuera del alcance:} las barras en su tramo libre (riel, transversal y saliente: memoria de barras del puente) y la fatiga del riel en los extremos de las chapas R-ALA entre nudos (memoria de fatiga de barras).
+\item \textbf{Fuera del alcance:} las barras en su tramo libre (riel, transversal y saliente: memoria de barras del puente) y la verificación a fatiga.
 \end{itemize}
 
 \begin{figure}[H]\centering\includegraphics[width=0.62\linewidth]{vista.png}
@@ -346,19 +350,17 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, F11.1, F11.2, J2.2b, t.~J2.4, J2.4 (J2-4, t.~J2.5), J10.1--J10.4, J10.7 & Rige: resistencias (LRFD)',
         'Manual AISC (método elástico de grupos de filetes) & --- & Fuerza por unidad de largo en grupos de filetes (Decisión interna D-105)',
-        'ISO 5049-1:1994 & §5.3, §6.1 t.~10, §7.2.1, §7.3, t.~18 (442, 447, 448, 451), t.~21, t.~24 & Control estático y fatiga (rige la fatiga)',
+        'ISO 5049-1:1994 & §5.3, §6.1, t.~10 & Coeficientes $\\nu$ de las combinaciones y control estático',
         'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas y perfil F-24'],
         '@{}p{3.4cm}p{5.2cm}p{6.4cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$, o $n = \nu/(U\phi)$ donde la ISO no tiene control propio. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Esfuerzos de extremo de barra del modelo estructural, tal cual; cada chequeo usa una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-46, D-68}
-\item Estática con las corridas con rozamiento cinta--puente (V19\_Roz, LC 8--68 y 97--132); fatiga con V19\_V2, caso I (LC 8--17) $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
+\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 \item Las tres barras conservan $N$, $V$, $T$ y $M$ de extremo (no son barras de alma). \hfill\textit{Decisión interna D-107}
-\item Grupos de filetes por el método elástico; las mismas componentes $\sigma_\perp$ y $\tau_\parallel$ van a la fatiga. Electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-105}
-\item Fatiga: clase de solicitación C; filetes con su caso de t.~18 (448 tubos, 451 chapas que se cruzan, K4) y t.~21 para $\sigma_\perp$, t.~24 para $\tau_\parallel$; metal base por su caso de t.~18; techo $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101, D-105, D-109}
+\item Grupos de filetes por el método elástico. Electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-105}
 \item Tensión del riel junto al extremo de la R-ALA: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}
-\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición (DCR$_{35}$) al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
 
 \textbf{Interpretaciones de este nudo}
@@ -417,7 +419,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
         r'$R_n$, $\phi$ & kN, --- & Resistencia nominal y factor de resistencia & AISC 360-22',
         r'$U$, DCR & --- & Relación demanda/capacidad & Cálculo',
         r'$n$ & --- & Factor de seguridad global limpio & Decisión interna D-66',
-        r'$\sigma_{\max}$, $\sigma_{otro}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión de servicio de mayor módulo, extremo opuesto del ciclo, relación $\sigma_{otro}/\sigma_{\max}$ y admisibles de fatiga & ISO 5049-1 §7'],
+        ],
         '@{}p{3.2cm}p{1.6cm}p{7.2cm}p{3cm}@{}', 'Nomenclatura.'))
     # resumen
     filas = []
@@ -426,10 +428,10 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
         nm = NOMBRE[k]
         if k == orden[0][0]:
             nm = r'\textbf{' + nm + '}'
-        filas.append(f"{nm} & {de} & {ca} & {fm(r['dcr'],2)} & {fm(est35[k]['dcr'],2)} & {estado(r['dcr'])}")
+        filas.append(f"{nm} & {de} & {ca} & {fm(r['dcr'],2)} & {estado(r['dcr'])}")
     d.add(r"\section{Resumen de verificaciones}" + "\n" + r"\subsection{Resistencia estática}" + "\n" +
-          tabla(r'Verificación & Demanda & Capacidad & DCR & DCR$_{35}$ & Estado', filas, '@{}p{6.4cm}rrccc@{}',
-                'Resumen estático (los 4 nudos juntos, el peor). Demanda $\\times\\nu$ contra $\\phi R_n$. DCR$_{35}$: sin la posición corrida con 40~kN (Supuesto S-PN2).', size='footnotesize')
+          tabla(r'Verificación & Demanda & Capacidad & DCR & Estado', filas, '@{}p{7.4cm}rrcc@{}',
+                'Resumen estático (los 4 nudos juntos, el peor). Demanda $\\times\\nu$ contra $\\phi R_n$.', size='footnotesize')
           + r"Desglose de factores: carga con $\nu$ de la ISO ya incluido en las combinaciones; sin factores LRFD de carga ni cargas nocionales; análisis directo de la AISC en el modelo (Supuesto S-U08); $\phi$ de AISC 360-22 en cada resistencia. \hfill\textit{Decisión interna D-65, D-66}" + "\n")
     ff = []
     for k, r in forden:
@@ -437,7 +439,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
         if k == forden[0][0]:
             nm = r'\textbf{' + nm + '}'
         ff.append(f"{nm} & {fm(r['smax'],1)} & {fm(r['sotro'],1)} & {fm(r['kappa'],2)} & {fm(r['cap'],1)} & {fm(r['dcr'],2)} & {fm(fat35[k]['dcr'],2)} & {estado(r['dcr'])}")
-    d.add(r"\subsection{Fatiga}" + "\n" + tabla(r'Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado', ff,
+    if FATIGA: d.add(r"\subsection{Fatiga}" + "\n" + tabla(r'Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado', ff,
                                                '@{}p{6.2cm}rrrrccc@{}', 'Resumen de fatiga (servicio, MPa). Filetes: $\\sigma_\\perp$ contra $\\sigma_D$ (t.~21) y $\\tau_\\parallel$ contra $\\tau_D$ (t.~24); metal base: $\\sigma$ contra $\\sigma_D$.', size='footnotesize'))
     # demanda
     r0 = orden[0][1]
@@ -475,7 +477,7 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
         for p in ps:
             d.add(p)
     # fatiga
-    d.add(r"\section{Verificación a fatiga}" + "\n" + r"Ciclos de diseño: $N = " + fm(cic['N'] / 1e6, 2) + r"\cdot10^6$ ($" + fm(cic['pasadas'] / 1e5, 2)
+    if FATIGA: d.add(r"\section{Verificación a fatiga}" + "\n" + r"Ciclos de diseño: $N = " + fm(cic['N'] / 1e6, 2) + r"\cdot10^6$ ($" + fm(cic['pasadas'] / 1e5, 2)
           + r"\cdot10^5$ pasadas del carro más $" + fm(cic['arranques'] / 1e6, 2) + r"\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}" + r"""
 
 Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja de la R-ALA y cada punta de ala del riel) se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.
@@ -498,7 +500,7 @@ Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja
         r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
         r'S-U08 & Análisis del modelo & Análisis directo de la AISC (0,8 EA, 0,8 $\tau_b$ EI), sin cargas nocionales & Modelo estructural & a verificar',
         r'S-PN1 & Tensión del riel en el extremo de una chapa & mayor de las dos estaciones vecinas & Sin interpolar & a definir',
-        r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir'],
+        ],
         '@{}lp{4.2cm}p{4cm}p{3.6cm}l@{}', 'Supuestos vigentes.', size='footnotesize') + r"""
 \textbf{Pendientes:} aprobación de las interpretaciones I-NS9a a I-NS9e; confirmación en los planos de taller de los catetos y del huelgo de la R-ALA y el R-AL (Supuesto S-NS9-1); revisión independiente.
 
