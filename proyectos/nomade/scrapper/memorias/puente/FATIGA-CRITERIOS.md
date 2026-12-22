@@ -131,7 +131,7 @@ Reemplaza el conteo del §6. Fede aprobó la metodología en el hilo «Definir c
 - **Ciclos:** $n = 1,05\cdot10^5$. Si el rango de la pasada con el carro quieto supera 0,25 del total, $n = 1,2\cdot10^6$ con el rango total.
 - **Simetría:** cada barra y unión toma máximo y mínimo entre sus posiciones y las de su simétrica. Si una unión de la derecha queda con uso mayor de 0,9, se pide la corrida.
 - **Pasadas en la vida:** $1,0\cdot10^6$. Los 1886 km del §6 quedan reemplazados (862 a 948 km). Falta pasarlo a `lib/base.py` (`ciclos()`) y a la memoria de UA-5 cuando se calcule la fatiga.
-- **Abierto:** pretensado de los M20, 155 o 179 kN. La fatiga de las uniones abulonadas no se cierra hasta la respuesta de Fede.
+- **Pretensado de los M20 en uniones con fatiga:** 179 kN (D-126, PR 48); sin fatiga siguen en 155 kN. Corte con categoría B o C sobre la chapa; tracción con categoría G y el 20 % de la fuerza cíclica. UA-6 cambia de signo: deslizamiento crítico.
 
 ### Uniones abulonadas cuya fuerza cambia de signo en el ciclo
 Servicio (÷ 1,5), por instancia y con su simétrica; `signos_uniones.py`. Tensores; Pistón difiere hasta 1 kN.
