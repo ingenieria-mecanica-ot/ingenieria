@@ -238,7 +238,7 @@ Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
 Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V22. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V22. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) es nula en estas corridas (Decisión interna D-CR7).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
@@ -297,7 +297,7 @@ tx.append(r"""
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
 ID & Dato & Valor adoptado & Estado\\\midrule
-S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,01\,kg\,m² & a confirmar por el Fabricante\\
+S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,01\,kg\,m² & aceptado; a confirmar por el Fabricante\\
 \bottomrule
 \end{tabularx}\end{center}
 \textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=""" + fm(F_DIS, 2) + r"""$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0{,}7$ (verifica con $\eta\ge""" + fm(ETA_MIN, 2) + r"""$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).

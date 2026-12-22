@@ -16,7 +16,7 @@ def CL(s):
     q = lambda *a: " -- ".join(f"({s*x:.1f},{y})" for x, y in a) + " -- cycle"
     return (r"\filldraw[fill=red!25] " + q((60, 0), (98.1, 0), (98.1, -12.7), (60, -12.7)) + r"; \fill[black] " + q((57, 0), (63, 0), (60, -5.5)) + r"; \fill[black] " + q((57, -11), (63, -11), (60, -5.5))
             + r"; \filldraw[fill=red!12] " + q((55.2, 0), (86.7, 0), (86.7, 14), (55.2, 14)) + r"; \filldraw[fill=red!12] " + q((38, 13), (44, 17), (82, 17), (82, 26), (42, 26), (36, 20)) + r"; \filldraw[fill=gray!60] " + q((64, 26), (78, 26), (78, 33), (64, 33)) + ";")
-PRO = (r"\begin{scope}[xshift=88mm]" + HEB + CL(1) + CL(-1) + r"\filldraw[fill=gray!35] " + riel_tikz(P) + r"; \node[font=\tiny] at (0,82) {ASCE 50};"
+PRO = (r"\begin{scope}[xshift=80mm]" + HEB + CL(1) + CL(-1) + r"\filldraw[fill=gray!35] " + riel_tikz(P) + r"; \node[font=\tiny] at (0,82) {ASCE 50};"
        r"\draw[|<->|] (-104,0) -- node[left] {98,4} (-104,98.43); \draw[|<->|] (-98.1,-52) -- node[below] {196,2} (98.1,-52); \draw[|<->|] (-27,102) -- node[above] {54,0} (27,102);"
        r"\draw[stealth-] (73,33) -- (66,56) node[above] {\begin{tabular}{c}clip M12\\soldable\end{tabular}}; \draw[stealth-] (80,-12.7) -- (80,-28) node[below] {aleta 1½″ × ½″}; \node[font=\bfseries] at (0,132) {PROPUESTA}; \end{scope}")
 SEC = r"\begin{tikzpicture}[x=0.42mm,y=0.42mm,font=\scriptsize]" + HOY + PRO + r"\end{tikzpicture}"
@@ -43,6 +43,7 @@ Fuera del alcance: el tope de fin de carrera y la garra antivuelco del carro sob
 \begin{itemize}\itemsep1pt
 \item \textbf{Riel y rueda:} los tres rieles verifican con la Demag DRS 200 y con la FORVIS. El ASCE 60 no hace falta por resistencia; con la Demag deja solo """ + fm(RU['ASCE 60']['juego'], 1) + r"""\,mm de juego. El ASCE 50 deja """ + fm(W50['juego'], 1) + r"""\,mm.
 \item \textbf{Fijación con clip soldable sobre el HEB 120: no verifica.} El clip pide """ + fm(B_AS[RI], 0) + r"""\,mm de asiento y el ala tiene 120: hay que agregar una aleta a cada lado. El filete del clip cae sobre el ala del HEB y la lleva a DCR """ + fm(F5[0], 2) + r""" a fatiga. La punta de la aleta, aun a 45° y amolada, da """ + fm(F3[0], 2) + r""".
+\item \textbf{Riel entre clips:} con clips cada """ + fm(S_MAX, 0) + r"""\,mm la flexión lateral da DCR """ + fm(s_r / PHI_B, 2) + r""" con la fluencia del F-24 (Supuesto S-061): no verifica.
 \item \textbf{Barra □2¼″ con topes ⅝″:} el mismo control de fatiga del ala da """ + fm(FT[0], 2) + r""" (caso 344, K3) y verifica.
 \item \textbf{Conclusión:} se mantiene la barra. Un riel ASCE sobre este HEB necesita una fijación que no suelde sobre el ala (sección~\ref{sec:cambia}).
 \end{itemize}
@@ -59,12 +60,12 @@ FEM 2.131 (1997) & §4-2.4.1: presión de la rueda sobre el riel, carga máxima 
 AISC 360-22 & Resistencias: F11, J2.4, J10.2 y J10.3\\
 ISO 5049-1:1994 & Cargas y factores $\nu$; fatiga: §7, tablas 18 y 21\\
 Tablas Kimes Steel y Harmer Steel & Medidas y peso de los rieles ASCE\\
-Atlantic Track, clip X1-12-H & Clip M12: medidas de asiento y carga lateral\\
+Fichas de clips: Atlantic Track, Gantrail, Gantrex y voestalpine & Clips soldables: ancho de asiento y carga lateral\\
 Catálogo Demag 20872244 & Rueda DRS 200: Ø200, banda de 65\,mm, 10\,t\\
 RISA-3D V22 & Fuerzas de rueda y esfuerzos del HEB: variantes Tensores y Pistón, 7 posiciones del carro cada una (20 dic 2026)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item C-1. En FEM las cargas van sin $\nu$. En AISC se usan ya multiplicadas por $\nu$, como las reporta el Modelo estructural.
-\item C-2. El empuje $H$ se aplica en lo alto del hongo y lo toma entero un clip, sin contar el rozamiento del riel con el ala.
+\item C-2. El empuje $H$ se aplica en lo alto del hongo y lo toma entero un clip, sin contar el rozamiento del riel con el ala. Incluye el giro del carro (memoria de sujeción de la barra), sumado con el mismo signo.
 \item C-3. El riel vuelca sobre el canto de su pie; el clip del lado contrario lo retiene. El tirón de la rueda se carga entero en ese clip.
 \item C-4. Las cargas se reparten a 45° en el ala hasta el pie del radio del alma.
 \item C-5. El riel trabaja entre clips como tramo simplemente apoyado, con la carga en el medio, y en voladizo hasta la junta central: la eclisa no se cuenta para el momento lateral.
@@ -106,6 +107,13 @@ Riel & Peso & Alto & $b$ & Juego & Carga & Desgaste & Desgaste & Asiento del\\
 
 El catálogo de Demag no publica un juego lateral mínimo. El ASCE 55 deja el mismo juego que la barra; el 50 lo aumenta; el 60 lo reduce a """ + fm(RU['ASCE 60']['juego'], 1) + r"""\,mm, que deben absorber la tolerancia de trocha y la de rectitud del riel. La confirmación queda pendiente con Demag (Supuesto S-060).
 
+\subsection*{Ancho de asiento que pide cada clip}
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Clip & Suma sobre el pie & ASCE 50 & ASCE 55 & ASCE 60 & Carga lateral\\
+ & [mm] & [mm] & [mm] & [mm] & [kN]\\\midrule
+""" + "".join(f"{n} & {fm(d, 1)} & " + " & ".join(fm(TAB[k]['B'] + d, 0) for k in ('ASCE 50', 'ASCE 55', 'ASCE 60')) + f" & {q}\\\\\n" for n, d, q in (('Atlantic Track X1-12-H (M12)', 75, 65), ('Gantrail 1112/10 (M12)', 76, 65), ('Gantrex RailLok W10', 88.9, 67), ('voestalpine VA K16 (M16)', 100, 140), ('voestalpine VA 105 (M16)', 118, 120), ('voestalpine VA 206 (2 M20)', 140, 300), ('voestalpine VA 205 (M16)', 180, 165))) + r"""\bottomrule\end{tabular}\end{center}
+El ala del HEB 120 tiene 120\,mm: ningún clip apoya entero. El cálculo sigue con el de menor asiento.
+
 \section{Demanda}
 """ + paso('Carga media de la rueda', al(r"P_{mean}=\frac{P_{min}+2P_{max}}{3}", r"P_{mean,I}=\frac{" + fm(PI[1], 1) + r"+2\cdot" + fm(PI[2], 1) + r"}{3}=\boxed{" + fm(PI[0], 1) + r"\,\mathrm{kN}}", r"P_{mean,II}=\frac{" + fm(PII[1], 1) + r"+2\cdot" + fm(PII[2], 1) + r"}{3}=\boxed{" + fm(PII[0], 1) + r"\,\mathrm{kN}}"), 'FEM 4-2.4.1.1', f"Rueda {RUEDA[PI[3]]}. Mínimo y máximo de la rueda en el caso, sin $\\nu$.")
  + paso('Vuelco del riel', al(r"T=\frac{H\,h_r-N\,b_r/2}{b_r}", r"T=\frac{" + fm(G_T['H'] / 1e3, 2) + r"\cdot" + fm(HR, 1) + ("+" if G_T['N'] < 0 else "-") + fm(abs(G_T['N']) / 1e3, 2) + r"\cdot" + fm(BR / 2, 1) + "}{" + fm(BR, 1) + r"}=\boxed{" + fm(G_T['T'] / 1e3, 1) + r"\,\mathrm{kN}}"), 'Equilibrio; C-2, C-3', f"Peor combinación: {c_(G_T)} (accidental). En el caso I el riel no vuelca: el clip no trabaja a fatiga por tirón.")
@@ -113,7 +121,7 @@ El catálogo de Demag no publica un juego lateral mínimo. El ASCE 55 deja el mi
 \needspace{20\baselineskip}\section{Verificaciones del ASCE 50}
 """ + chequeo(CH[0][0], RUEDA[PII[3]] + ', caso II', dem[0][0], dem[0][1], CH[0][1]) + paso('Presión y límite', al(r"b=l-\tfrac43 r=" + fm(P['HW'], 2) + r"-\tfrac43\cdot" + fm(R_MAX, 2) + "=" + fm(W50['b'], 1) + r"\,\mathrm{mm}", r"q=\frac{P_{mean,II}}{b\,D}=\boxed{" + fm(W50['q1'], 2) + r"\,\mathrm{MPa}}\le1{,}38\,p_L=" + fm(1.38 * PL_D, 2)), 'FEM 4-2.4.1, ec. (1)', 'Hongo convexo.')
  + chequeo(CH[1][0], RUEDA[PI[3]] + ', caso I', dem[1][0], dem[1][1], CH[1][1]) + paso('Presión y límite', al(r"q=\frac{P_{mean,I}}{b\,D}=\boxed{" + fm(W50['q2'], 2) + r"\,\mathrm{MPa}}\le p_L\,C_1\,C_2=" + fm(PL_D * C1 * C2, 2)), 'FEM 4-2.4.1, ec. (2)', f"{fm(T_C, 0)}\\,h de traslación en la vida, clase {clase(T_C)} (Decisión interna D-TR9), 20\\,m/min.")
- + chequeo(CH[2][0], c_(G_H), dem[2][0], dem[2][1], CH[2][1]) + paso('Empuje sobre un clip', al(r"H_{max}=\boxed{" + fm(G_H['H'] / 1e3, 2) + r"\,\mathrm{kN}}\le65\,\mathrm{kN}"), 'Fabricante', 'Soldado con garganta de 5\\,mm en todo el contorno, como pide la ficha. El tirón admisible no figura en la ficha (Supuesto S-062).')
+ + chequeo(CH[2][0], c_(G_H), dem[2][0], dem[2][1], CH[2][1]) + paso('Empuje sobre un clip', al(r"H_{max}=\boxed{" + fm(G_H['H'] / 1e3, 2) + r"\,\mathrm{kN}}\le65\,\mathrm{kN}"), 'Fabricante', 'Soldado con garganta de 5\\,mm en todo el contorno, como pide la ficha. El tirón admisible no figura en las fichas (Supuesto S-062).')
  + chequeo(CH[3][0], c_(G_T), dem[3][0], dem[3][1], CH[3][1]) + paso('Flexión y corte directo en la unión', al(r"\sigma=\frac{T\,e_a+H\,e_h}{L_a t_f^2/6}+\frac{H}{L_a t_f}", r"\sigma=\frac{" + fm(G_T['T'], 0) + r"\cdot" + fm(XT - BF / 2, 1) + "+" + fm(G_T['H'], 0) + r"\cdot" + fm(E_H, 1) + "}{" + fm(S_A, 0) + r"}+\frac{" + fm(G_T['H'], 0) + "}{" + fm(LA * TF, 0) + r"}=\boxed{" + fm(s_a, 1) + r"\,\mathrm{MPa}}\le0{,}9F_y"), 'AISC J2.4 y F11', '$e_a$: del canto del ala al borde exterior del clip. $e_h$: del medio del ala a lo alto del pie del riel. Tope de penetración completa: gobierna el metal base. Se suman tirón y empuje en el mismo clip (lado seguro).')
  + chequeo(CH[4][0], c_(G_T), dem[4][0], dem[4][1], CH[4][1]) + paso('Flexión local del ala', al(r"b_e=L_a+2\,e_1=" + fm(B_F, 0) + r"\,\mathrm{mm}", r"\sigma=\frac{T\,e_f}{b_e t_f^2/6}=\frac{" + fm(G_T['T'], 0) + r"\cdot" + fm(XT - XR, 1) + "}{" + fm(B_F * TF**2 / 6, 0) + r"}=\boxed{" + fm(s_f, 1) + r"\,\mathrm{MPa}}\le0{,}9F_y"), 'AISC F11; C-4', '$e_1=' + fm(BF / 2 - XR, 1) + '$\\,mm: del canto del ala al pie del radio. $e_f=' + fm(XT - XR, 1) + '$\\,mm: del borde del clip al pie del radio. Momento elástico.')
  + chequeo(CH[5][0], c_(G_C), dem[5][0], dem[5][1], CH[5][1]) + paso('Flexión local del ala', al(r"b_e=2h_r+2\,(b_r/2-x_r)=" + fm(B_C, 0) + r"\,\mathrm{mm}", r"\sigma=\frac{(N+T)(b_r/2-x_r)}{b_e t_f^2/6}=\boxed{" + fm(s_c, 1) + r"\,\mathrm{MPa}}\le0{,}9F_y"), 'AISC F11; C-4', '$x_r=' + fm(XR, 2) + '$\\,mm: del eje del alma al pie del radio. El riel reparte la rueda a 45° en su alto.')
@@ -156,7 +164,7 @@ Para usar un riel ASCE sobre este HEB, la fijación no debe soldar sobre el ala.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Dato & Valor adoptado\\\midrule
 S-060 & Juego mínimo de la rueda Demag de banda 65 & Se acepta un juego igual o mayor al de la barra (7,9\,mm)\\
 S-061 & Grado y fluencia del riel ASCE & $F_y\ge235$\,MPa. Falta el certificado del proveedor\\
-S-062 & Tirón admisible del clip M12 & $\ge""" + fm(G_T['T'] / 1e3, 1) + r"""$\,kN por clip. La ficha no lo da\\\bottomrule\end{tabularx}\end{center}
+S-062 & Tirón admisible del clip M12 & $\ge""" + fm(G_T['T'] / 1e3, 1) + r"""$\,kN por clip. Las fichas no lo dan\\\bottomrule\end{tabularx}\end{center}
 """]
 ports = portada([(n, u) for n, u in CH], GOB, [('Cargas', 'RISA-3D V22, Tensores y Pistón'), ('Normas', 'FEM 2.131; AISC 360-22; ISO 5049-1 (fatiga)')], 'memorias/riel-asce-carro/rev-0/calc.py', 'S-060 (juego de la rueda), S-061 (grado del riel), S-062 (tirón del clip).')
 rc, err, ovf = documento(HERE, 'memoria-riel-asce-carro', dict(titulo='Riel ASCE con clip soldable para el carro', subtitulo='Scrapper · reemplazo de la barra □2¼″ sobre el HEB 120', titulo_corto='Riel ASCE del carro', rev='0', fecha='22 de diciembre de 2026', clave=''), ports, "".join(tx))

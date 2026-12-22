@@ -117,7 +117,7 @@ Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 504
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR61); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
 AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt

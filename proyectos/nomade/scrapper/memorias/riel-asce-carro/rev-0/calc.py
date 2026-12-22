@@ -45,17 +45,32 @@ assert all(x + LA / 2 < a - 20 or x - LA / 2 > b + 20 for x in POS for a, b in R
 N_CL = 8 * len(POS); S_MAX = PASO
 CAP_L = 65e3                                                      # clip M12, carga lateral máxima (fabricante)
 XT, XC, XR = B_AS[RI] / 2, BR / 2, TW / 2 + RF                    # borde exterior del clip, canto del pie, pie del radio
+# giro de traslación del carro: misma regla que la memoria de sujeción de la barra (criterio C-6)
+RIEL = {'z = +750': ('M508', 'M511'), 'z = −750': ('M509', 'M510')}
+TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)   # I-2 y II-2: carro en traslación
+MU_T, T_V, B_E = 0.03, 1.5, 2.5                        # ISO 5049-1 §3.2.5 b); trocha y entre ejes del carro [m] (D-TR22)
+EXC = tuple(range(8, 14)) + tuple(range(18, 42)) + tuple(range(97, 121))   # I-1, II-1 y II-1 _Roz: carro quieto excavando
+def giro(p, lc):
+    if lc not in TRAS + EXC: return 0.0
+    e = {m: [x / NU(lc) for x in C[p]['E'][m][str(lc)]['I']] for m in ('M508', 'M509', 'M510', 'M511')}
+    if lc in EXC:   # excavación: lo que el riel −750 pide en X pasa entero como par a las pestañas (criterio C-6)
+        mn = RIEL['z = −750']
+        return abs(sum(e[m][1] for m in mn)) * T_V / B_E * 1e3   # riel sin motores ni frenos (D-TR60): no sostiene nada
+    sg = 1.0 if sum(v[1] for v in e.values()) >= 0 else -1.0
+    mn = RIEL['z = −750']
+    return abs(sum(e[m][1] for m in mn) + sg * MU_T * sum(e[m][0] for m in mn)) * T_V / B_E * 1e3   # N, sin ν
+
 filas = []
 for p in C:
     for w in RUEDA:
         for l, e in C[p]['E'][w].items():
             lc = int(l)
             if 93 < lc < 97: continue
-            N, HL, HT = (x * 1e3 for x in e['I'][:3]); HT = abs(HT)
+            N, HL, HT = (x * 1e3 for x in e['I'][:3]); HT = abs(HT) + NU(lc) * giro(p, lc)
             T = max(0.0, (HT * HR - N * BR / 2) / BR)            # tirón en el canto del pie del lado de donde viene el empuje
             R = N + T if T > 0 else N                            # apoyo del pie
             ex = XC if T > 0 else (HT * HR / N if N > 0 else 0)  # brazo del apoyo al eje del alma
-            filas.append(dict(p=p, w=w, lc=lc, N=N, H=HT, L=abs(HL), T=T, MC=R * max(0.0, ex - XR), nu=NU(lc), R=R, ex=ex))
+            filas.append(dict(p=p, w=w, lc=lc, N=N, H=HT, hg=NU(lc) * giro(p, lc), L=abs(HL), T=T, MC=R * max(0.0, ex - XR), nu=NU(lc), R=R, ex=ex))
 G_H = max(filas, key=lambda f: f['H']); G_T = max(filas, key=lambda f: f['T']); G_C = max(filas, key=lambda f: f['MC']); G_N = max(filas, key=lambda f: f['N'])
 T_I = max(f['T'] for f in filas if f['lc'] < 18)
 G_L = max(((sum(abs(C[p]['E'][w][str(l)]['I'][1]) for w in par) * 1e3, p, l) for p in C for l in [*range(8, 94), *range(97, 133)] for par in (('M508', 'M511'), ('M509', 'M510'))))

@@ -299,16 +299,16 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \end{itemize}
 \begin{itemize}\itemsep0pt
 \item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), pero el tope lleva un paragolpes de poliuretano para el caso de falla del control (Decisión interna D-TR51): absorbe la energía cinética del carro a la velocidad máxima y no transmite más que $F$ (Supuesto S-057).
-\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V22 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR31, D-TR33). Gobierna una combinación con la punta del redler apoyada (BLC 25); sin ella, $P=106{,}3$\,kN (LC 66): lado seguro.
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V22 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR61, D-TR33).
 \item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del paragolpes con la carcasa va de 64 a 120\,mm sobre el ala): mayor brazo.
 \item C-4. Filete sobre el ala: I-TC4. El grupo de líneas (cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela) toma el momento y el corte, sin contar el apoyo de la chapa sobre el ala y sin aumento direccional de J2.4. La compresión entra al ala justo sobre el alma del HEB.
 \item C-5. Golpe ocasional: sin verificación de fatiga.
 \item C-6. RISA V22 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
 \item C-7. Sección de la te: I-TC1; largo sin arriostrar: I-TC2.
 \item C-8. Flexión local de la chapa a cada lado de la cartela: I-TC3.
-\item C-9. La chapa va 13\,mm después del final de la barra, en el tramo de 100\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53). La luz deja lugar al filete z8 de la cara de la chapa sin tocar la barra.
+\item C-9. La chapa va 13\,mm después del final de la barra, en el tramo de 100\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53). La luz deja lugar al filete z9 de la cara de la chapa sin tocar la barra.
 \item C-10. Las verificaciones del ala y el alma del HEB (J10.1, J10.2, J10.3 y J10.6) no llevan control lado a lado: la ISO 5049-1 no tiene una verificación de fuerzas concentradas sobre el perfil.
-\item C-11. Tamaño mínimo de filete, AISC 360-22 tabla J2.4: cartela–chapa, parte más delgada ¾″ = 19,05\,mm $>$ 19\,mm, mínimo 8\,mm; chapa y cartela sobre el ala, parte más delgada $t_f=11$\,mm, mínimo 5\,mm. Se usa z8 en los dos.
+\item C-11. Tamaño mínimo de filete, AISC 360-22 tabla J2.4: cartela–chapa, parte más delgada ¾″ = 19,05\,mm $>$ 19\,mm, mínimo 8\,mm; chapa y cartela sobre el ala, parte más delgada $t_f=11$\,mm, mínimo 5\,mm. Se usa z8 en el primero y z9 en el segundo.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -335,7 +335,7 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \draw[thin] (77.05,0) -- (77.05,-35); \draw[|<->|,thin] (19.05,-25) -- node[below] {58} (77.05,-25);
 \draw[|<->|,thin] (-120,57.15) -- node[left] {6,8} (-120,63.9);
 \end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). La chapa va sobre el ala, en el tramo sin barra; cotas desde la cara interior de la chapa. El paragolpes va entre la carcasa y la chapa, en la banda de contacto (no se dibuja; Supuesto S-057).}\end{center}
-\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & 106{,}3\,kN & Modelo estructural (Rueda Der - Centro Izquierdo · Tensores, LC 66)\\
 $n_m$, $i$ & Motor a 50\,Hz y reducción & 1400\,rpm; 44,23 & Fabricante (Lentax F2T3)\\
 $f_{max}$ & Frecuencia máxima del variador del carro & 60\,Hz & Supuesto S-056\\
@@ -346,7 +346,7 @@ $e$ & Alto de la chapa sobre el ala superior & 120\,mm & Decisión interna D-TR5
 $l_g$, $x_p$ & Luz barra–chapa; cara de la chapa a la punta del HEB & 13, 87\,mm & Decisión interna D-TR53\\
 $w$ & Filete de la chapa y la cartela sobre el ala & 9\,mm & Decisión interna D-TR53\\
 \bottomrule\end{tabularx}\end{center}
-\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $h_b$ & Barra □2¼″ sobre el ala & 57{,}15\,mm & CAD\\
 $l_l$ & HEB sin barra en la punta & 100\,mm & CAD (Decisión interna D-TR48)\\
 $s_c$ & Luz carcasa DRS–cabeza de la barra & 6{,}8\,mm & Fabricante (STEP DRS 200)\\
@@ -359,7 +359,7 @@ $F_{EXX}$ & Alambre clase 70 & 480\,MPa & Decisión interna D-94\\
 $\sigma_{w}$ & Filete, tracción, caso III, ISO t.10 escalada & 125{,}2\,MPa & Norma; I-7 (D-TR14)\\\bottomrule\end{tabularx}\end{center}
 
 \noindent\textbf{Nomenclatura}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Significado & Unidad & Origen\\\midrule
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Significado & Unidad & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & kN & Modelo estructural\\
 $\mu$ & Rozamiento de bloqueo de la traslación & -- & Norma (ISO §3.3.4)\\
 $\nu$ & Coeficiente de mayoración, caso III & -- & Norma (ISO §5.3)\\
@@ -379,7 +379,7 @@ $A$, $Z_x$, $S_x$ & HEB 120: área, módulos plástico y elástico & mm², mm³ 
 $F_y^{ch}$, $F_y^{H}$, $F_u^{m}$ & Fluencia de la chapa y la cartela, fluencia del HEB, rotura del F-24 & MPa & Norma (U 500-503 t.1)\\
 $E$ & Módulo de elasticidad & MPa & Norma (AISC 360-22)\\
 $F_{EXX}$ & Resistencia del alambre & MPa & Decisión interna D-94\\\bottomrule\end{tabularx}\end{center}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Significado & Unidad & Origen\\\midrule
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Significado & Unidad & Origen\\\midrule
 $M_u$ & Momento mayorado en la sección verificada & kN\,m & Cálculo\\
 $\bar y$, $I_x$, $S_c$ & Te chapa + cartela: baricentro desde la cara interior, inercia y módulo a la punta de la cartela & mm, mm$^4$, mm³ & Cálculo\\
 $I_y$, $J$ & Te: inercia lateral y constante de torsión & mm$^4$ & Cálculo\\

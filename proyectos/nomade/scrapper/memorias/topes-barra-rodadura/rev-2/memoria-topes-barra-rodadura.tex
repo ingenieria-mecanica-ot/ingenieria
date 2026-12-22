@@ -258,9 +258,9 @@ Bisel, corte (AISC J2.5) & 0{,}02 & \cumple\\
 Ala del HEB, flexión local (AISC F11) & 0{,}27 & \cumple\\
 Metal base junto al bisel (AISC J4.1) & 0{,}10 & \cumple\\
 Bisel, comparación (ISO §6.1, control) & 0{,}10 & \cumple\\
-Fatiga del bisel, tracción (ISO t.21, K3) & 0{,}09 & \cumple\\
-Fatiga del bisel, corte (ISO t.24) & 0{,}01 & \cumple\\
-\textbf{Fatiga del ala en el pie (ISO t.21, K4)} & 0{,}43 & \cumple\\
+Fatiga del bisel, tracción (ISO t.21, K3) & 0{,}10 & \cumple\\
+Fatiga del bisel, corte (ISO t.24) & 0{,}02 & \cumple\\
+\textbf{Fatiga del ala en el pie (ISO t.21, K4)} & 0{,}49 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -286,7 +286,7 @@ Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 504
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR61); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
 AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
@@ -363,9 +363,9 @@ Bisel, corte (AISC J2.5) & IZQUIERDA · Tensores, LC 123 & $4{,}2\,\mathrm{MPa}$
 Ala del HEB, flexión local (AISC F11) & IZQUIERDA · Tensores, LC 123 & $58{,}0\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}27 & 5{,}4 & \okbox\\
 Metal base junto al bisel (AISC J4.1) & IZQUIERDA · Tensores, LC 123 & $20{,}8\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}10 & 15{,}0 & \okbox\\
 Bisel, comparación (ISO §6.1, control) & IZQUIERDA · Tensores, LC 123 & $24{,}9\,\mathrm{MPa}$ & $239\,\mathrm{MPa}$ & 0{,}10 & 12{,}8 & \okbox\\
-Fatiga del bisel, tracción (ISO t.21, K3) & IZQUIERDA · Piston, LC 8 & $6{,}9\,\mathrm{MPa}$ & $78{,}2\,\mathrm{MPa}$ & 0{,}09 & 11{,}3 & \okbox\\
-Fatiga del bisel, corte (ISO t.24) & IZQUIERDA · Piston, LC 8 & $1{,}4\,\mathrm{MPa}$ & $98\,\mathrm{MPa}$ & 0{,}01 & 69{,}7 & \okbox\\
-\textbf{Fatiga del ala en el pie (ISO t.21, K4)} & IZQUIERDA · Piston, LC 8 & $19{,}4\,\mathrm{MPa}$ & $45{,}3\,\mathrm{MPa}$ & \textbf{0{,}43} & 2{,}3 & \okbox\\
+Fatiga del bisel, tracción (ISO t.21, K3) & IZQUIERDA · Piston, LC 8 & $7{,}9\,\mathrm{MPa}$ & $78{,}2\,\mathrm{MPa}$ & 0{,}10 & 9{,}9 & \okbox\\
+Fatiga del bisel, corte (ISO t.24) & IZQUIERDA · Piston, LC 8 & $1{,}6\,\mathrm{MPa}$ & $98\,\mathrm{MPa}$ & 0{,}02 & 61{,}2 & \okbox\\
+\textbf{Fatiga del ala en el pie (ISO t.21, K4)} & IZQUIERDA · Piston, LC 8 & $22{,}1\,\mathrm{MPa}$ & $45{,}3\,\mathrm{MPa}$ & \textbf{0{,}49} & 2{,}1 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize FS: factor de seguridad global limpio, sin $\nu$ ni $\phi$ que se puedan sacar: AISC: resistencia nominal sin $\phi$ sobre la tensión sin $\nu$; ISO $\nu/\mathrm{DCR}$; fatiga $1/\mathrm{DCR}$ (ya sin $\nu$).}
 
@@ -374,8 +374,8 @@ Fatiga del bisel, corte (ISO t.24) & IZQUIERDA · Piston, LC 8 & $1{,}4\,\mathrm
 H=3{,}93\,\mathrm{kN}+1{,}33\cdot5{,}27\,\mathrm{kN}\\[2pt]
 H=\boxed{10{,}94\,\mathrm{kN}}\quad(H/\nu=8{,}23\,\mathrm{kN})\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V22: IZQUIERDA · Tensores, LC 123, caso II, riel z = −750}
 \paso{Empuje lateral, fatiga}{Fuerzas del caso I sin $\nu$ (ISO §7; C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_f=\frac{H}{\nu}\\[2pt]
-H_f=\frac{5{,}48\,\mathrm{kN}}{1{,}5}\\[2pt]
-H_f=\boxed{3{,}65\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: IZQUIERDA · Piston, LC 8, caso I}
+H_f=\frac{6{,}25\,\mathrm{kN}}{1{,}5}\\[2pt]
+H_f=\boxed{4{,}17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: IZQUIERDA · Piston, LC 8, caso I}
 \paso{Par de vuelco}{El empuje en el borde superior da el mayor brazo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=H\,e\\[2pt]
 M=10\,941\cdot15{,}88=\boxed{173{,}7\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{2pt}}{Equilibrio del tope; C-2}
 \section{Verificaciones}
@@ -394,9 +394,9 @@ M=10\,941\cdot15{,}88=\boxed{173{,}7\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{
 \chequeo{Bisel, comparación (ISO §6.1, control)}{IZQUIERDA · Tensores, LC 123}{$24{,}9\,\mathrm{MPa}$}{$239\,\mathrm{MPa}$}{0{,}10}{\okbox}
 \paso{Tensión de comparación}{Esfuerzo con $\nu$ contra la admisible sin dividir por $\nu$; el corte se lleva a la escala de $\sigma_a$ como la tracción (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{wcp}=\sqrt{\left(\sigma\,\frac{\sigma_a}{\sigma_w}\right)^2+2\left(\tau\,\frac{\sigma_a}{\tau_w}\right)^2}\le\nu\,\sigma_a\\[2pt]
 \sigma_{wcp}=\sqrt{\left(20{,}80\cdot\frac{180}{160}\right)^2+2\left(4{,}21\cdot\frac{180}{127}\right)^2}=\boxed{24{,}9\,\mathrm{MPa}}\le239\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.6 y t.10 (Fe 360, caso II); C-4}
-\chequeo{Fatiga del bisel, tracción (ISO t.21, K3)}{IZQUIERDA · Piston, LC 8}{$6{,}9\,\mathrm{MPa}$}{$78{,}2\,\mathrm{MPa}$}{0{,}09}{\okbox}
+\chequeo{Fatiga del bisel, tracción (ISO t.21, K3)}{IZQUIERDA · Piston, LC 8}{$7{,}9\,\mathrm{MPa}$}{$78{,}2\,\mathrm{MPa}$}{0{,}10}{\okbox}
 \paso{Fatiga del bisel en tracción}{De 0 al máximo en cada pasada (C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_f=\frac{6\,H_f\,e\,b}{L\,(b^3-t^3)}\\[2pt]
-\sigma_f=\frac{6\cdot3\,653\cdot15{,}88\cdot15{,}88}{200\cdot(15{,}88^3-2{,}88^3)}=\boxed{6{,}9\,\mathrm{MPa}}\le\sigma_D=78{,}2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 caso 351 (K3), t.21 clase C, $\kappa=0$; Decisión interna D-TR41}
+\sigma_f=\frac{6\cdot4\,165\cdot15{,}88\cdot15{,}88}{200\cdot(15{,}88^3-2{,}88^3)}=\boxed{7{,}9\,\mathrm{MPa}}\le\sigma_D=78{,}2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 caso 351 (K3), t.21 clase C, $\kappa=0$; Decisión interna D-TR41}
 \begin{center}\begin{tikzpicture}[x=40mm,y=0.4mm,font=\footnotesize]
 \draw[->] (-1,0) -- (1.08,0) node[right] {$\kappa$}; \draw[->] (-1,0) -- (-1,130) node[above] {$\sigma_D$ [MPa]};
 \foreach \k in {-1,-0.5,0,0.5,1}{\draw (\k,0) -- (\k,-2) node[below] {\k};}
@@ -404,15 +404,15 @@ M=10\,941\cdot15{,}88=\boxed{173{,}7\,\mathrm{kN\,mm}}\end{aligned}$\par\vspace{
 \draw[thick] plot coordinates {(-1,23.3) (-0.75,25.9) (-0.5,29.5) (-0.25,36.3) (0,45.3) (0.25,57.6) (0.5,80.8) (0.75,127.2) (0.9,160.0) (1.0,160.0)}; \draw[thick,dashed] plot coordinates {(-1,40.7) (-0.75,46.5) (-0.5,53.7) (-0.25,63.1) (0,78.2) (0.25,93.1) (0.5,118.1) (0.75,160.0) (0.9,160.0) (1.0,160.0)};
 \fill[red] (0,78.2) circle (1.2pt) node[above right] {K3: $\sigma_D=78{,}2$};
 \fill[red] (0,45.3) circle (1.2pt) node[above right] {K4: $\sigma_D=45{,}3$};
-\fill[orange] (0,19.36) circle (1.2pt) node[left] {$\sigma_{al,f}=19{,}4$};
-\fill[blue] (0,6.95) circle (1.2pt) node[right] {$\sigma_f=6{,}9$};
+\fill[orange] (0,22.07) circle (1.2pt) node[left] {$\sigma_{al,f}=22{,}1$};
+\fill[blue] (0,7.92) circle (1.2pt) node[right] {$\sigma_f=7{,}9$};
 \end{tikzpicture}\\[2pt]{\footnotesize ISO 5049-1 t.21, clase C, Fe 360: K3 (trazo) con el punto del bisel (azul) y K4 (línea llena) con el punto del ala (naranja).}\end{center}
-\chequeo{Fatiga del bisel, corte (ISO t.24)}{IZQUIERDA · Piston, LC 8}{$1{,}4\,\mathrm{MPa}$}{$98\,\mathrm{MPa}$}{0{,}01}{\okbox}
+\chequeo{Fatiga del bisel, corte (ISO t.24)}{IZQUIERDA · Piston, LC 8}{$1{,}6\,\mathrm{MPa}$}{$98\,\mathrm{MPa}$}{0{,}02}{\okbox}
 \paso{Fatiga del bisel en corte}{Corte por separado (C-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_f=\frac{H_f}{2\,w\,L}\\[2pt]
-\tau_f=\frac{3\,653}{2\cdot6{,}50\cdot200}=\boxed{1{,}41\,\mathrm{MPa}}\le\tau_D=98\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.24 clase C, $\kappa=0$}
-\chequeo{Fatiga del ala en el pie (ISO t.21, K4)}{IZQUIERDA · Piston, LC 8}{$19{,}4\,\mathrm{MPa}$}{$45{,}3\,\mathrm{MPa}$}{0{,}43}{\okbox}
+\tau_f=\frac{4\,165}{2\cdot6{,}50\cdot200}=\boxed{1{,}60\,\mathrm{MPa}}\le\tau_D=98\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.24 clase C, $\kappa=0$}
+\chequeo{Fatiga del ala en el pie (ISO t.21, K4)}{IZQUIERDA · Piston, LC 8}{$22{,}1\,\mathrm{MPa}$}{$45{,}3\,\mathrm{MPa}$}{0{,}49}{\okbox}
 \paso{Fatiga del ala en el pie del bisel}{Flexión local transversal del ala en el pie de la soldadura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{al,f}=\frac{6\,H_f\,(e+t_f/2)/L}{t_f^{\,2}}\\[2pt]
-\sigma_{al,f}=\frac{6\cdot390}{11^2}=\boxed{19{,}4\,\mathrm{MPa}}\le\sigma_D=45{,}3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.21 clase C, K4, $\kappa=0$ (lado seguro; C-5)}
+\sigma_{al,f}=\frac{6\cdot445}{11^2}=\boxed{22{,}1\,\mathrm{MPa}}\le\sigma_D=45{,}3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.21 clase C, K4, $\kappa=0$ (lado seguro; C-5)}
 \section{Detalle y piezas}
 \begin{center}\small\begin{tabular}{@{}llr@{}}\toprule Pieza & Medidas [mm] & Cantidad\\\midrule
 Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1212,5\,mm de riel\\\bottomrule\end{tabular}\end{center}

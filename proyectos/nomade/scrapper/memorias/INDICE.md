@@ -39,7 +39,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | `rueda-riel-carro/rev-5/` | 2026-12-22 | Rueda del carro sobre la barra □2¼″ con V22: Demag GGG70 carga 0,57 y desgaste 0,77; FORVIS 0,45 y 0,60 | A verificar |
 | `sujecion-barra-carro/rev-0/` | 2026-12-22 | Tope-grapa con V22: chapas ½″ + 3 M12 10.9, 3 por media barra; gobierna el barrido de la rosca 0,75; rozamiento 0,68; fatiga del ala del HEB 0,49 | A verificar: S-SB01 |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
-| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 2 (22 dic) | V22 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0,43 (K4) |
+| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 2 (22 dic) | V22 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0,49 (K4) |
 | Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Sin demanda con V22:** ninguna rueda del puente se levanta (mínimo 23,3 kN hacia abajo). La memoria queda con las cargas anteriores hasta decidir si la garra se elimina |
 | Carro | Garra antivuelco del carro | Rev. 0 (22 dic) | V22 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4,4 kN; 0,57. Abierto: S-042 y fijación a la testera |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |

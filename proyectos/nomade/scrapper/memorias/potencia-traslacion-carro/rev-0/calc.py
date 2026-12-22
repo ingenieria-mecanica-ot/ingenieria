@@ -342,7 +342,7 @@ Excavación, caso I & I-1 (LC 8--13) & Pesos, excavación (BLC 6--8) e inercia Z
 Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120) & Pesos, excavación anormal (BLC 9--14), traslación del puente & Frenos\\
 \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 14 corridas de V22 (7 posiciones, variantes Tensores y Pistón, 20 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) tampoco entra (decisión interna D-TR30).}
+{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 14 corridas de V22 (7 posiciones, variantes Tensores y Pistón, 20 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) es nula en estas corridas (Decisión interna D-CR7).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Suma de cortes en X', al(r"\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}", r"\Sigma V_X=" + r"\boxed{" + fm(GT['SX'], 2) + r"\kN}"),
@@ -391,7 +391,7 @@ Se calculan todos los arreglos de 2 ruedas motrices (las 6 combinaciones de 2 en
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r r r c@{}}\toprule
 Ruedas motrices & Motores & $\mu$ trasl. & $P_{mot}$ [kW] & $H$ trasl. [kN] & $\mu$ excav. & $M_f$ [N\,m] & $H$ excav. [kN] & $\le0{,}25$\\\midrule
 """ + "".join(f"{c} ({', '.join(CONF[c])}) & {a['n']} & {fm(a['muT'], 3)} & {fm(a['Pm'], 2)} $\\to$ {fm(a['Pfre'], 2)} & {fm(a['HT'], 2)} & {fm(min(a['muE'], 9.99), 3)} & {fm(a['Mf'], 0) if a['muE'] <= MU_A else '--'} & {fm(a['HE'], 2)} & {'\\okbox' if a['ok'] else '\\nobox'}\\\\\n" for c, a in ARR.items()) + r"""\bottomrule\end{tabularx}\end{center}
-{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Todo arreglo de 2 que pone una o dos ruedas motrices en el riel $z=-750$ no verifica: esas ruedas llevan poca carga y patinan. De los arreglos de 2, solo verifica el de las 2 ruedas del riel $z=+750$, en una sola testera. El riel $z=+750$ es el cargado por los pesos propios: el redler (45\,kN) cuelga en $z=+1676$, por fuera de ese riel, y el contrapeso (35\,kN) en $z=-1300$; $45\cdot1{,}676=75\,$kN\,m contra $35\cdot1{,}3=46\,$kN\,m (Modelo estructural, cargas nodales de BLC 2 y 3). Con los pesos de servicio (LC 95) las ruedas del riel $z=+750$ llevan """ + f"{fm(min(PS95[0]), 0)} a {fm(max(PS95[0]), 0)}" + r"""\,kN y las del $z=-750$, """ + f"{fm(min(PS95[1]), 0)} a {fm(max(PS95[1]), 0)}" + r"""\,kN.}
+{\footnotesize $\mu$: adherencia necesaria (rige $0{,}25$, ISO 5049-1 §3.3.4). $H$: fuerza lateral sobre las pestañas por eje. Las 2 motrices en el riel $z=-750$ no verifican: esas ruedas llevan poca carga y patinan al excavar. Los arreglos de 2 con una motriz en cada riel verifican, pero con poco margen. Se adoptan las 2 ruedas del riel $z=+750$, en una sola testera, que piden la menor adherencia de los arreglos de 2. El riel $z=+750$ es el cargado por los pesos propios: el redler (45\,kN) cuelga en $z=+1676$, por fuera de ese riel, y el contrapeso (35\,kN) en $z=-1300$; $45\cdot1{,}676=75\,$kN\,m contra $35\cdot1{,}3=46\,$kN\,m (Modelo estructural, cargas nodales de BLC 2 y 3). Con los pesos de servicio (LC 95) las ruedas del riel $z=+750$ llevan """ + f"{fm(min(PS95[0]), 0)} a {fm(max(PS95[0]), 0)}" + r"""\,kN y las del $z=-750$, """ + f"{fm(min(PS95[1]), 0)} a {fm(max(PS95[1]), 0)}" + r"""\,kN.}
 
 \textbf{Motor según cómo se retiene el carro al excavar.} Con freno en el motorreductor, el variador detiene el carro y el freno lo retiene: el motor se elige solo por potencia y el freno da el par $M_{fm}$ en el eje del motor (paso «Par del freno en el eje del motor»). Sin freno, el motor tiene que retener a velocidad cero, con encoder, y se elige también por par.
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X c r r r r@{}}\toprule
@@ -481,7 +481,7 @@ Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & 
 \item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13 y 30.
 \item Fabricante: Demag, bloque de rueda DRS 200 (diámetro de rueda 200\,mm).
 \item Lentax, catálogo 320 (frenos de motor): a consultar para el par del freno (S-C07).
-\item Registro del subproyecto: decisiones internas D-43, D-67, D-TR9, D-TR11, D-TR12, D-TR17, D-TR18, D-TR21, D-TR22, D-TR30, D-TR60.
+\item Registro del subproyecto: decisiones internas D-43, D-67, D-TR9, D-TR11, D-TR12, D-TR17, D-TR18, D-TR21, D-TR22, D-CR7, D-TR60.
 \end{itemize}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule

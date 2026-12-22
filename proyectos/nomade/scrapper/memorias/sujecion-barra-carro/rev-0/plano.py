@@ -129,7 +129,7 @@ __POS__
 7. Barra, HEB y ubicación medidos del STEP 10.03 (16 dic 2026). Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
-\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 0\\Rev. 0 · 14 dic 2026 · Escalas indicadas · A3};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 0\\Rev. 0 · 22 dic 2026 · Escalas indicadas · A3};
 \end{tikzpicture}
 \end{document}
 """
