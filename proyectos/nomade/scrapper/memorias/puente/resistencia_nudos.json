@@ -4,21 +4,21 @@
 "nudos": 20,
 "chequeos": {
 "MON.filete_perim": [
-0.3339776835353874,
-"V22_Tensores",
+0.3339449424045654,
+"V23_Tensores",
 "CENTRADO",
 12,
 "I",
-"N44",
+"N44 [-1088, 2200, 750]",
 ""
 ],
 "alma_MON": [
-0.20722709914199275,
-"V22_Piston",
+0.20720329316073996,
+"V23_Piston",
 "CENTRADO",
 12,
 "I",
-"N44",
+"N44 [-1088, 2200, 750]",
 ""
 ]
 }
@@ -28,39 +28,39 @@
 "nudos": 20,
 "chequeos": {
 "MON.filete": [
-0.2556142443266056,
-"V22_Tensores",
+0.25558657936408813,
+"V23_Tensores",
 "CENTRADO",
 12,
 "I",
-"N9",
+"N9 [-1088, 1225, 750]",
 ""
 ],
 "MON.pared": [
-0.47146446495642175,
-"V22_Tensores",
+0.471413567443151,
+"V23_Tensores",
 "CENTRADO",
 12,
 "I",
-"N9",
+"N9 [-1088, 1225, 750]",
 ""
 ],
 "DIAG.filete": [
-0.4678489175422143,
-"V22_Tensores",
+0.47120765988936364,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
-"N48",
+"N48 [9288, 1225, 750]",
 ""
 ],
 "DIAG.pared": [
-0.3185473625889616,
-"V22_Tensores",
+0.3208362267554734,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
-"N48",
+"N48 [9288, 1225, 750]",
 ""
 ]
 }
@@ -70,21 +70,21 @@
 "nudos": 8,
 "chequeos": {
 "RAMA.filete": [
-0.10809128311418693,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N198",
+0.10361126845325161,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N199 [2113, 1210, 0]",
 ""
 ],
 "RAMA.pared": [
-0.08913486768426444,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N198",
+0.08570612084990123,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N199 [2113, 1210, 0]",
 ""
 ]
 }
@@ -94,19 +94,19 @@
 "nudos": 4,
 "chequeos": {
 "RAMA.filete": [
-0.23248372572587137,
-"V22_Tensores",
+0.15939193509621916,
+"V23_Tensores",
 "IZQUIERDA",
-13,
+17,
 "I",
 "N206 [-10313, 1210, 0]",
 ""
 ],
 "RAMA.pared": [
-0.15401540388259063,
-"V22_Tensores",
+0.10598952277969875,
+"V23_Tensores",
 "IZQUIERDA",
-13,
+17,
 "I",
 "N206 [-10313, 1210, 0]",
 ""
@@ -118,84 +118,84 @@
 "nudos": 4,
 "chequeos": {
 "SA.filete": [
-0.11252378715960316,
-"V22_Tensores",
+0.09943413916208227,
+"V23_Tensores",
 "IZQUIERDA",
 17,
 "I",
-"N397",
+"N397 [-10713, 2200, -750]",
 ""
 ],
 "HEB.wly": [
-0.04781919243252268,
-"V22_Tensores",
+0.042411530293145906,
+"V23_Tensores",
 "IZQUIERDA",
 17,
 "I",
-"N397",
+"N397 [-10713, 2200, -750]",
 ""
 ],
 "HEB.wlc": [
-0.022200276271766597,
-"V22_Tensores",
+0.019689744676153795,
+"V23_Tensores",
 "IZQUIERDA",
 17,
 "I",
-"N397",
+"N397 [-10713, 2200, -750]",
 ""
 ],
 "HEB.flb": [
-0.02755309602667975,
-"V22_Tensores",
+0.0231592807386512,
+"V23_Tensores",
 "DERECHA",
 13,
 "I",
-"N398",
+"N398 [10713, 2200, 750]",
 ""
 ],
 "TR.filete": [
-0.029800315916399586,
-"V22_Tensores",
+0.025691105704118526,
+"V23_Tensores",
 "IZQUIERDA",
-43,
+53,
 "II",
-"N396",
+"N396 [-10713, 2200, 750]",
 ""
 ],
 "RALA.flexion": [
-0.14417814095423975,
-"V22_Piston",
+0.14243514488739148,
+"V23_Tensores",
 "IZQUIERDA",
-102,
+52,
 "II",
-"N396",
+"N396 [-10713, 2200, 750]",
 ""
 ],
 "RALA.filete": [
-0.07022683265623386,
-"V22_Piston",
-"DERECHA",
-22,
+0.05927482334972333,
+"V23_Tensores",
+"IZQUIERDA",
+43,
 "II",
-"N399",
+"N396 [-10713, 2200, 750]",
 ""
 ],
 "RAL.alma": [
-0.09317892421829552,
-"V22_Tensores",
+0.08550710039744637,
+"V23_Tensores",
 "IZQUIERDA",
-48,
+49,
 "II",
-"N397",
+"N397 [-10713, 2200, -750]",
 ""
 ],
 "RAL.ala": [
-0.14833104773263647,
-"V22_Tensores",
+0.1315569419789741,
+"V23_Tensores",
 "IZQUIERDA",
 17,
 "I",
-"N397",
+"N397 [-10713, 2200, -750]",
 ""
 ]
 }
@@ -205,8 +205,8 @@
 "nudos": 4,
 "chequeos": {
 "G9.rotura": [
-0.09203505235808773,
-"V22_Tensores",
+0.09280204530745992,
+"V23_Tensores",
 "DERECHA-CENTRO",
 18,
 "II",
@@ -214,8 +214,8 @@
 ""
 ],
 "G9.filete_tubo": [
-0.14852668461147453,
-"V22_Tensores",
+0.14871138192531724,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -223,8 +223,8 @@
 ""
 ],
 "G9.corte_pared": [
-0.16486632638256904,
-"V22_Tensores",
+0.16508389191591846,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -232,8 +232,8 @@
 "fluencia (J4-3)"
 ],
 "G9.whitmore": [
-0.2063026894821079,
-"V22_Tensores",
+0.20655458299346968,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -241,8 +241,8 @@
 "pandeo (J4.4)"
 ],
 "G9.bloque": [
-0.09193870201432988,
-"V22_Tensores",
+0.09270489200838844,
+"V23_Tensores",
 "DERECHA-CENTRO",
 18,
 "II",
@@ -250,8 +250,8 @@
 ""
 ],
 "G9.filete_viga": [
-0.1051789807988663,
-"V22_Tensores",
+0.10531691199318939,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -259,8 +259,8 @@
 ""
 ],
 "G9.filete_col": [
-0.09065432760976781,
-"V22_Tensores",
+0.09077395942039652,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -268,8 +268,8 @@
 ""
 ],
 "G9.borde_viga": [
-0.032144124083838294,
-"V22_Tensores",
+0.03218049362651278,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -277,8 +277,8 @@
 ""
 ],
 "G9.borde_col": [
-0.002372320785338542,
-"V22_Tensores",
+0.0023793855706500224,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -286,8 +286,8 @@
 ""
 ],
 "G9.base_tubo": [
-0.2645880088700788,
-"V22_Tensores",
+0.26491703186443916,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -295,8 +295,8 @@
 "cartela"
 ],
 "G9.base_viga": [
-0.18309555484183326,
-"V22_Tensores",
+0.1833199739253094,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -304,8 +304,8 @@
 "cartela"
 ],
 "G9.base_col": [
-0.12919455167517396,
-"V22_Tensores",
+0.12936504301902682,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -313,8 +313,8 @@
 "cartela"
 ],
 "G1.rotura": [
-0.047623659663280575,
-"V22_Piston",
+0.04763281982093845,
+"V23_Piston",
 "CENTRADO",
 66,
 "III",
@@ -322,8 +322,8 @@
 ""
 ],
 "G1.filete_tubo": [
-0.07896966065372626,
-"V22_Piston",
+0.07903896730372663,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -331,8 +331,8 @@
 ""
 ],
 "G1.corte_pared": [
-0.10839647872111728,
-"V22_Piston",
+0.10848309196819768,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -340,8 +340,8 @@
 "fluencia (J4-3)"
 ],
 "G1.whitmore": [
-0.2285285133128273,
-"V22_Tensores",
+0.22875207171429707,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 10,
 "I",
@@ -349,8 +349,8 @@
 "pandeo (J4.4)"
 ],
 "G1.bloque": [
-0.03415793808651981,
-"V22_Piston",
+0.03416450818424755,
+"V23_Piston",
 "CENTRADO",
 66,
 "III",
@@ -358,8 +358,8 @@
 ""
 ],
 "G1.filete_viga": [
-0.18299270732259304,
-"V22_Piston",
+0.18312175125896962,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -367,8 +367,8 @@
 ""
 ],
 "G1.filete_col": [
-0.06071798275856504,
-"V22_Piston",
+0.06076649892537172,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -376,8 +376,8 @@
 ""
 ],
 "G1.borde_viga": [
-0.10343495825361336,
-"V22_Piston",
+0.1035178261301966,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -385,8 +385,8 @@
 ""
 ],
 "G1.borde_col": [
-0.0011596978579839449,
-"V22_Piston",
+0.0011616395280392518,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -394,8 +394,8 @@
 ""
 ],
 "G1.base_tubo": [
-0.1406779214669215,
-"V22_Piston",
+0.1408013855338198,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -403,8 +403,8 @@
 "cartela"
 ],
 "G1.base_viga": [
-0.3259863787768776,
-"V22_Piston",
+0.3262162598805456,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -412,8 +412,8 @@
 "cartela"
 ],
 "G1.base_col": [
-0.08653125303494649,
-"V22_Piston",
+0.08660039506693608,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -422,7 +422,7 @@
 ],
 "G5.rotura": [
 0.0,
-"V22_Tensores",
+"V23_Tensores",
 "IZQUIERDA",
 8,
 "I",
@@ -430,8 +430,8 @@
 ""
 ],
 "G5.filete_tubo": [
-0.20760403409088973,
-"V22_Tensores",
+0.20790099738845685,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -439,8 +439,8 @@
 ""
 ],
 "G5.corte_pared": [
-0.32083373396065,
-"V22_Tensores",
+0.3213010760544938,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -448,8 +448,8 @@
 "fluencia (J4-3)"
 ],
 "G5.whitmore": [
-0.5293590664606382,
-"V22_Tensores",
+0.5289521729474986,
+"V23_Tensores",
 "CENTRADO",
 11,
 "I",
@@ -458,7 +458,7 @@
 ],
 "G5.bloque": [
 0.0,
-"V22_Tensores",
+"V23_Tensores",
 "IZQUIERDA",
 8,
 "I",
@@ -466,8 +466,8 @@
 ""
 ],
 "G5.filete_viga": [
-0.20902099400772253,
-"V22_Tensores",
+0.20930800102898367,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -475,8 +475,8 @@
 ""
 ],
 "G5.filete_col": [
-0.1313104524000915,
-"V22_Tensores",
+0.13150172562130383,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -484,8 +484,8 @@
 ""
 ],
 "G5.borde_viga": [
-0.10573515598545434,
-"V22_Tensores",
+0.10590852126445052,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -493,8 +493,8 @@
 ""
 ],
 "G5.borde_col": [
-0.008812341867923765,
-"V22_Tensores",
+0.008840356712317652,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -502,8 +502,8 @@
 ""
 ],
 "G5.base_tubo": [
-0.36982942261986534,
-"V22_Tensores",
+0.3703584381823975,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -511,8 +511,8 @@
 "cartela"
 ],
 "G5.base_viga": [
-0.37235361956147367,
-"V22_Tensores",
+0.3728648988409234,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -520,8 +520,8 @@
 "cartela"
 ],
 "G5.base_col": [
-0.18713497165982176,
-"V22_Tensores",
+0.18740756160355138,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -529,8 +529,8 @@
 "cartela"
 ],
 "alma_G9": [
-0.02818056467678873,
-"V22_Tensores",
+0.028219114686916888,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -538,8 +538,8 @@
 ""
 ],
 "rala_G5": [
-0.28917772587714397,
-"V22_Tensores",
+0.2895852447239598,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -547,8 +547,8 @@
 ""
 ],
 "TI_lat_G5": [
-0.19808392119812615,
-"V22_Tensores",
+0.198377926661945,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -556,8 +556,8 @@
 ""
 ],
 "col_G9": [
-0.13868552437742385,
-"V22_Tensores",
+0.1388674822552663,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -565,8 +565,8 @@
 ""
 ],
 "TI_inf_G1": [
-0.0892959376163714,
-"V22_Piston",
+0.0893649548926446,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -574,8 +574,8 @@
 ""
 ],
 "col_G1": [
-0.0760433319102816,
-"V22_Piston",
+0.07610575872132234,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -583,8 +583,8 @@
 ""
 ],
 "alma_COL": [
-0.09165778901949115,
-"V22_Tensores",
+0.091605415860735,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 11,
 "I",
@@ -592,8 +592,8 @@
 ""
 ],
 "COL.filete_perim": [
-0.11808777984949075,
-"V22_Tensores",
+0.11817049348137569,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 11,
 "I",
@@ -601,8 +601,8 @@
 ""
 ],
 "TI.filete": [
-0.21097103056546482,
-"V22_Tensores",
+0.2111579922926582,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 109,
 "II",
@@ -610,8 +610,8 @@
 ""
 ],
 "TI.pared": [
-0.359191430973974,
-"V22_Tensores",
+0.35938569925269015,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 109,
 "II",
@@ -625,8 +625,8 @@
 "nudos": 4,
 "chequeos": {
 "G9.rotura": [
-0.17956248305114858,
-"V22_Tensores",
+0.17956658461772276,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -634,8 +634,8 @@
 ""
 ],
 "G9.filete_tubo": [
-0.15969783855483366,
-"V22_Tensores",
+0.1597012575492843,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -643,8 +643,8 @@
 ""
 ],
 "G9.corte_pared": [
-0.17638521267601392,
-"V22_Tensores",
+0.17638924166737224,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -652,8 +652,8 @@
 "fluencia (J4-3)"
 ],
 "G9.whitmore": [
-0.23774620352388573,
-"V22_Tensores",
+0.2377508682185406,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -661,8 +661,8 @@
 "fluencia (J4-1)"
 ],
 "G9.bloque": [
-0.17937450133630503,
-"V22_Tensores",
+0.17937859860900052,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -670,8 +670,8 @@
 ""
 ],
 "G9.filete_viga": [
-0.1125771780780705,
-"V22_Tensores",
+0.11257973225411337,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -679,8 +679,8 @@
 ""
 ],
 "G9.filete_col": [
-0.09698816736138866,
-"V22_Tensores",
+0.09699038276528918,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -688,8 +688,8 @@
 ""
 ],
 "G9.borde_viga": [
-0.03542783890720783,
-"V22_Tensores",
+0.035428533987915616,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -697,8 +697,8 @@
 ""
 ],
 "G9.borde_col": [
-0.0027653718323198693,
-"V22_Tensores",
+0.0027655162367693285,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -706,8 +706,8 @@
 ""
 ],
 "G9.base_tubo": [
-0.28448849602083126,
-"V22_Tensores",
+0.2844945866767723,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -715,8 +715,8 @@
 "cartela"
 ],
 "G9.base_viga": [
-0.1995220309281736,
-"V22_Tensores",
+0.19952618206029202,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -724,8 +724,8 @@
 "cartela"
 ],
 "G9.base_col": [
-0.13822112115805085,
-"V22_Tensores",
+0.13822427840515922,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -733,8 +733,8 @@
 "cartela"
 ],
 "G2.rotura": [
-0.03703747151589467,
-"V22_Piston",
+0.03704582081064578,
+"V23_Piston",
 "CENTRADO",
 66,
 "III",
@@ -742,8 +742,8 @@
 ""
 ],
 "G2.filete_tubo": [
-0.05751056740375335,
-"V22_Piston",
+0.057565860724135706,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -751,17 +751,17 @@
 ""
 ],
 "G2.corte_pared": [
-0.08769836784755973,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.08778614048456168,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 "fluencia (J4-3)"
 ],
 "G2.whitmore": [
-0.17045733864791676,
-"V22_Tensores",
+0.1705467496560732,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -769,8 +769,8 @@
 "pandeo (J4.4)"
 ],
 "G2.bloque": [
-0.025940445304642706,
-"V22_Piston",
+0.025946293015486857,
+"V23_Piston",
 "CENTRADO",
 66,
 "III",
@@ -778,8 +778,8 @@
 ""
 ],
 "G2.filete_viga": [
-0.09151864575948983,
-"V22_Piston",
+0.09159333021359232,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -787,17 +787,17 @@
 ""
 ],
 "G2.filete_col": [
-0.05750037180898264,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.05755792087615616,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 ""
 ],
 "G2.borde_viga": [
-0.03439418628817799,
-"V22_Piston",
+0.03446920995179939,
+"V23_Piston",
 "RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
@@ -805,17 +805,17 @@
 ""
 ],
 "G2.borde_col": [
-0.0009618028606632062,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.0009638219695805657,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 ""
 ],
 "G2.base_tubo": [
-0.10245032101909574,
-"V22_Piston",
+0.10254882149786192,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -823,8 +823,8 @@
 "cartela"
 ],
 "G2.base_viga": [
-0.16303290091832268,
-"V22_Piston",
+0.16316594509860732,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 13,
 "I",
@@ -832,17 +832,17 @@
 "cartela"
 ],
 "G2.base_col": [
-0.08194572672796367,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.08202774185210437,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 "cartela"
 ],
 "G5.rotura": [
-0.45260464638079356,
-"V22_Tensores",
+0.45186913613802104,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -850,8 +850,8 @@
 ""
 ],
 "G5.filete_tubo": [
-0.264330882179069,
-"V22_Tensores",
+0.2639088015469184,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -859,8 +859,8 @@
 ""
 ],
 "G5.corte_pared": [
-0.40853860808628567,
-"V22_Tensores",
+0.4078747078519016,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -868,8 +868,8 @@
 "fluencia (J4-3)"
 ],
 "G5.whitmore": [
-0.4864336331152067,
-"V22_Tensores",
+0.4857882347194329,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -877,8 +877,8 @@
 "fluencia (J4-1)"
 ],
 "G5.bloque": [
-0.32385156812638594,
-"V22_Tensores",
+0.3233252895134737,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -886,8 +886,8 @@
 ""
 ],
 "G5.filete_viga": [
-0.19473593257310906,
-"V22_Tensores",
+0.19443272941546505,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -895,8 +895,8 @@
 ""
 ],
 "G5.filete_col": [
-0.1496926531816402,
-"V22_Tensores",
+0.14944939346134503,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -904,8 +904,8 @@
 ""
 ],
 "G5.borde_viga": [
-0.08838590303130157,
-"V22_Tensores",
+0.08821676349155758,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -913,8 +913,8 @@
 ""
 ],
 "G5.borde_col": [
-0.011761660650225872,
-"V22_Tensores",
+0.01171912122734687,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -922,8 +922,8 @@
 ""
 ],
 "G5.base_tubo": [
-0.4708836124739573,
-"V22_Tensores",
+0.4701317107242112,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -931,8 +931,8 @@
 "cartela"
 ],
 "G5.base_viga": [
-0.34690596366409604,
-"V22_Tensores",
+0.34636583230673085,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -940,8 +940,8 @@
 "cartela"
 ],
 "G5.base_col": [
-0.2133320683830821,
-"V22_Tensores",
+0.21298539071933673,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -949,8 +949,8 @@
 "cartela"
 ],
 "cordon_sup_G9": [
-0.47611704081086087,
-"V22_Tensores",
+0.4761283434287613,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -958,8 +958,8 @@
 ""
 ],
 "cordon_lat_G5": [
-0.6486800167769383,
-"V22_Tensores",
+0.6476205186186094,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -967,8 +967,8 @@
 ""
 ],
 "TI_lat_G5": [
-0.22968714959461192,
-"V22_Tensores",
+0.22930055851904985,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -976,8 +976,8 @@
 ""
 ],
 "col_G9": [
-0.14834403677560656,
-"V22_Tensores",
+0.14834629728908982,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -985,26 +985,26 @@
 ""
 ],
 "TI_sup_G2": [
-0.08286562786233558,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.08297212187059355,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 ""
 ],
 "col_G2": [
-0.07229206200113533,
-"V22_Piston",
-"RUEDA IZQ - CENTRO DERECHO",
+0.0723647028654148,
+"V23_Piston",
+"RUEDA DER - CENTRO IZQUIERDO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N375 [-63, 250, -750]",
 ""
 ],
 "TI.pared": [
-0.679729107597384,
-"V22_Tensores",
+0.6787433197074083,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -1012,8 +1012,8 @@
 ""
 ],
 "COL.pared": [
-0.6575525255027248,
-"V22_Tensores",
+0.657759182000333,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 11,
 "I",
@@ -1021,17 +1021,17 @@
 ""
 ],
 "TI.filete": [
-0.13970930093028913,
-"V22_Tensores",
+0.1403212042637424,
+"V23_Tensores",
 "DERECHA-CENTRO",
 13,
 "I",
-"N523 [63, 250, -750]",
+"N524 [63, 250, 750]",
 ""
 ],
 "COL.filete": [
-0.16036489819588542,
-"V22_Tensores",
+0.16050423189463994,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 11,
 "I",
@@ -2065,8 +2065,8 @@
 "nudos": 20,
 "chequeos": {
 "RAMA.filete": [
-0.3617961720742806,
-"V22_Tensores",
+0.3612114495343529,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -2074,8 +2074,8 @@
 ""
 ],
 "RAMA.pared": [
-0.2946280397939059,
-"V22_Tensores",
+0.2941525185853841,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -2089,8 +2089,8 @@
 "nudos": 16,
 "chequeos": {
 "G8+.rotura": [
-0.36150318288401656,
-"V22_Tensores",
+0.35828129514323986,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2098,8 +2098,8 @@
 ""
 ],
 "G8+.filete_tubo": [
-0.3051514458751899,
-"V22_Tensores",
+0.3024876726705036,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2107,8 +2107,8 @@
 ""
 ],
 "G8+.corte_pared": [
-0.35487495407521896,
-"V22_Tensores",
+0.35171214025177755,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2116,8 +2116,8 @@
 "fluencia (J4-3)"
 ],
 "G8+.whitmore": [
-0.4992154993336563,
-"V22_Tensores",
+0.5069802459985208,
+"V23_Tensores",
 "DERECHA-CENTRO",
 31,
 "II",
@@ -2125,8 +2125,8 @@
 "pandeo (J4.4)"
 ],
 "G8+.bloque": [
-0.36114384823113144,
-"V22_Tensores",
+0.35792516305112815,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2134,8 +2134,8 @@
 ""
 ],
 "G8+.filete_viga": [
-0.2285325255960127,
-"V22_Tensores",
+0.2264889878015665,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2143,8 +2143,8 @@
 ""
 ],
 "G8+.filete_col": [
-0.18235862241813514,
-"V22_Tensores",
+0.18073335592585524,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2152,17 +2152,17 @@
 ""
 ],
 "G8+.borde_viga": [
-0.07605454991028023,
-"V22_Tensores",
-"IZQUIERDA-CENTRO",
-11,
-"I",
-"N39 [-8263, 2200, 750]",
+0.07494883927138474,
+"V23_Tensores",
+"DERECHA-CENTRO",
+110,
+"II",
+"N35 [8263, 2200, 750]",
 ""
 ],
 "G8+.borde_col": [
-0.010269871890849602,
-"V22_Tensores",
+0.00997409800190513,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2170,8 +2170,8 @@
 ""
 ],
 "G8+.base_tubo": [
-0.5436020717701021,
-"V22_Tensores",
+0.5388567800391711,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2179,17 +2179,17 @@
 "cartela"
 ],
 "G8+.base_viga": [
-0.382206668069424,
-"V22_Tensores",
-"IZQUIERDA-CENTRO",
-11,
-"I",
-"N39 [-8263, 2200, 750]",
+0.37906697432787634,
+"V23_Tensores",
+"DERECHA-CENTRO",
+31,
+"II",
+"N35 [8263, 2200, 750]",
 "cartela"
 ],
 "G8+.base_col": [
-0.2598854471551426,
-"V22_Tensores",
+0.2575692248482866,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2197,8 +2197,8 @@
 "cartela"
 ],
 "G8-.rotura": [
-0.31344130787052205,
-"V22_Tensores",
+0.31183446309395146,
+"V23_Tensores",
 "DERECHA-CENTRO",
 8,
 "I",
@@ -2206,8 +2206,8 @@
 ""
 ],
 "G8-.filete_tubo": [
-0.3020550137751304,
-"V22_Tensores",
+0.30500180539008903,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2215,8 +2215,8 @@
 ""
 ],
 "G8-.corte_pared": [
-0.35001806312751693,
-"V22_Tensores",
+0.35330159503582254,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2224,17 +2224,17 @@
 "fluencia (J4-3)"
 ],
 "G8-.whitmore": [
-0.4521947863968349,
-"V22_Tensores",
+0.45019534272077844,
+"V23_Piston",
 "IZQUIERDA-CENTRO",
-11,
-"I",
-"N26 [-6213, 2200, 750]",
+113,
+"II",
+"N39 [-8263, 2200, 750]",
 "pandeo (J4.4)"
 ],
 "G8-.bloque": [
-0.31312974678642597,
-"V22_Tensores",
+0.3115244992157373,
+"V23_Tensores",
 "DERECHA-CENTRO",
 8,
 "I",
@@ -2242,8 +2242,8 @@
 ""
 ],
 "G8-.filete_viga": [
-0.22600640439635528,
-"V22_Tensores",
+0.22813247864173025,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2251,8 +2251,8 @@
 ""
 ],
 "G8-.filete_col": [
-0.17986282514563914,
-"V22_Tensores",
+0.18155012471014342,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2260,8 +2260,8 @@
 ""
 ],
 "G8-.borde_viga": [
-0.08101295782881363,
-"V22_Tensores",
+0.08229714302086989,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2269,8 +2269,8 @@
 ""
 ],
 "G8-.borde_col": [
-0.009818434943302298,
-"V22_Tensores",
+0.010121893819820703,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2278,8 +2278,8 @@
 ""
 ],
 "G8-.base_tubo": [
-0.5380860339880748,
-"V22_Tensores",
+0.5433354996177461,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2287,8 +2287,8 @@
 "cartela"
 ],
 "G8-.base_viga": [
-0.38665473534366296,
-"V22_Tensores",
+0.3910316410621292,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2296,8 +2296,8 @@
 "cartela"
 ],
 "G8-.base_col": [
-0.2563286019587364,
-"V22_Tensores",
+0.2587332296971519,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2305,17 +2305,17 @@
 "cartela"
 ],
 "G4.rotura": [
-0.046519443705618356,
-"V22_Piston",
-"IZQUIERDA",
+0.04439279136519864,
+"V23_Piston",
+"DERECHA",
 66,
 "III",
-"N359 [-8263, 2200, -750]",
+"N368 [6213, 2200, -750]",
 ""
 ],
 "G4.filete_tubo": [
-0.06104106195917671,
-"V22_Piston",
+0.0614253665647685,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2323,8 +2323,8 @@
 ""
 ],
 "G4.corte_pared": [
-0.09251506476098961,
-"V22_Piston",
+0.09312225503715427,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2332,8 +2332,8 @@
 "fluencia (J4-3)"
 ],
 "G4.whitmore": [
-0.1461222934905099,
-"V22_Piston",
+0.14635675673903378,
+"V23_Piston",
 "DERECHA",
 66,
 "III",
@@ -2341,17 +2341,17 @@
 "pandeo (J4.4)"
 ],
 "G4.bloque": [
-0.033048671600754434,
-"V22_Piston",
-"IZQUIERDA",
+0.03153784023199887,
+"V23_Piston",
+"DERECHA",
 66,
 "III",
-"N359 [-8263, 2200, -750]",
+"N368 [6213, 2200, -750]",
 ""
 ],
 "G4.filete_viga": [
-0.20665332124722194,
-"V22_Piston",
+0.20782023916116832,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2359,8 +2359,8 @@
 ""
 ],
 "G4.filete_col": [
-0.06308581410515039,
-"V22_Piston",
+0.06349985578568683,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2368,8 +2368,8 @@
 ""
 ],
 "G4.borde_viga": [
-0.12391122227204643,
-"V22_Piston",
+0.12468977648440054,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2377,8 +2377,8 @@
 ""
 ],
 "G4.borde_col": [
-0.0007217495242282768,
-"V22_Piston",
+0.000732393232614287,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2386,8 +2386,8 @@
 ""
 ],
 "G4.base_tubo": [
-0.10873960517830032,
-"V22_Piston",
+0.10942421205994667,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2395,8 +2395,8 @@
 "cartela"
 ],
 "G4.base_viga": [
-0.36813580629111414,
-"V22_Piston",
+0.3702145740773443,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2404,8 +2404,8 @@
 "cartela"
 ],
 "G4.base_col": [
-0.08990572965763291,
-"V22_Piston",
+0.09049579447529946,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2413,8 +2413,8 @@
 "cartela"
 ],
 "G5+.rotura": [
-0.11744237647547053,
-"V22_Piston",
+0.11504089122497232,
+"V23_Piston",
 "DERECHA-CENTRO",
 101,
 "II",
@@ -2422,8 +2422,8 @@
 ""
 ],
 "G5+.filete_tubo": [
-0.2458066210200083,
-"V22_Tensores",
+0.24615721352921657,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2431,8 +2431,8 @@
 ""
 ],
 "G5+.corte_pared": [
-0.37867909513501585,
-"V22_Tensores",
+0.37923101219733507,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2440,8 +2440,8 @@
 "fluencia (J4-3)"
 ],
 "G5+.whitmore": [
-0.55773465622043,
-"V22_Tensores",
+0.5567839145940989,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 8,
 "I",
@@ -2449,8 +2449,8 @@
 "pandeo (J4.4)"
 ],
 "G5+.bloque": [
-0.08403337899909923,
-"V22_Piston",
+0.08231504762441003,
+"V23_Piston",
 "DERECHA-CENTRO",
 101,
 "II",
@@ -2458,8 +2458,8 @@
 ""
 ],
 "G5+.filete_viga": [
-0.20762745010629433,
-"V22_Tensores",
+0.2079136327940896,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2467,8 +2467,8 @@
 ""
 ],
 "G5+.filete_col": [
-0.13157500878724207,
-"V22_Tensores",
+0.13176677668057823,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2476,8 +2476,8 @@
 ""
 ],
 "G5+.borde_viga": [
-0.1049629863885324,
-"V22_Tensores",
+0.10513535772011677,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2485,8 +2485,8 @@
 ""
 ],
 "G5+.borde_col": [
-0.008851104523847953,
-"V22_Tensores",
+0.008879267224752213,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2494,8 +2494,8 @@
 ""
 ],
 "G5+.base_tubo": [
-0.4378841727524936,
-"V22_Tensores",
+0.4385087243216533,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2503,8 +2503,8 @@
 "cartela"
 ],
 "G5+.base_viga": [
-0.36987113631533886,
-"V22_Tensores",
+0.3703809471128727,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2512,8 +2512,8 @@
 "cartela"
 ],
 "G5+.base_col": [
-0.18751199992457104,
-"V22_Tensores",
+0.18778529484229306,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2521,8 +2521,8 @@
 "cartela"
 ],
 "G5-.rotura": [
-0.10545267336135963,
-"V22_Piston",
+0.10072059541388349,
+"V23_Piston",
 "IZQUIERDA-CENTRO",
 18,
 "II",
@@ -2530,8 +2530,8 @@
 ""
 ],
 "G5-.filete_tubo": [
-0.24117732237118986,
-"V22_Tensores",
+0.24212235766928242,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2539,8 +2539,8 @@
 ""
 ],
 "G5-.corte_pared": [
-0.3713761925567921,
-"V22_Tensores",
+0.37286396898565255,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2548,8 +2548,8 @@
 "fluencia (J4-3)"
 ],
 "G5-.whitmore": [
-0.5493214643816372,
-"V22_Tensores",
+0.5493132683331348,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 11,
 "I",
@@ -2557,8 +2557,8 @@
 "pandeo (J4.4)"
 ],
 "G5-.bloque": [
-0.07545440353801258,
-"V22_Piston",
+0.07206846643807151,
+"V23_Piston",
 "IZQUIERDA-CENTRO",
 18,
 "II",
@@ -2566,8 +2566,8 @@
 ""
 ],
 "G5-.filete_viga": [
-0.20378904151646154,
-"V22_Tensores",
+0.20456047819093282,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2575,8 +2575,8 @@
 ""
 ],
 "G5-.filete_col": [
-0.1290375582565769,
-"V22_Tensores",
+0.12955449779513517,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2584,8 +2584,8 @@
 ""
 ],
 "G5-.borde_viga": [
-0.10271161681576134,
-"V22_Tensores",
+0.10317298807604815,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2593,8 +2593,8 @@
 ""
 ],
 "G5-.borde_col": [
-0.008483578904116846,
-"V22_Tensores",
+0.008557683706420162,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2602,8 +2602,8 @@
 ""
 ],
 "G5-.base_tubo": [
-0.4296374599469134,
-"V22_Tensores",
+0.43132096219762567,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2611,8 +2611,8 @@
 "cartela"
 ],
 "G5-.base_viga": [
-0.3630333287612934,
-"V22_Tensores",
+0.3644075794166665,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2620,8 +2620,8 @@
 "cartela"
 ],
 "G5-.base_col": [
-0.1838957932596407,
-"V22_Tensores",
+0.1846325012987174,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2629,8 +2629,8 @@
 "cartela"
 ],
 "alma_G8+": [
-0.06009605433896512,
-"V22_Tensores",
+0.059570344740569034,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2638,8 +2638,8 @@
 ""
 ],
 "rala_G5+": [
-0.2882219493726197,
-"V22_Tensores",
+0.28796180040399766,
+"V23_Tensores",
 "CENTRADO",
 8,
 "I",
@@ -2647,8 +2647,8 @@
 ""
 ],
 "TI_lat_G5+": [
-0.1981348476845847,
-"V22_Tensores",
+0.19842362518638512,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 8,
 "I",
@@ -2656,8 +2656,8 @@
 ""
 ],
 "col_G8+": [
-0.2478438962149202,
-"V22_Tensores",
+0.24560769053898207,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2665,8 +2665,8 @@
 ""
 ],
 "alma_G8-": [
-0.05840270033161186,
-"V22_Tensores",
+0.05894221033108938,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2674,8 +2674,8 @@
 ""
 ],
 "rala_G5-": [
-0.28457949698147245,
-"V22_Tensores",
+0.2850402684209886,
+"V23_Tensores",
 "CENTRADO",
 8,
 "I",
@@ -2683,8 +2683,8 @@
 ""
 ],
 "TI_lat_G5-": [
-0.19431377726221077,
-"V22_Tensores",
+0.1950922209627163,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 11,
 "I",
@@ -2692,8 +2692,8 @@
 ""
 ],
 "col_G8-": [
-0.24445185413884205,
-"V22_Tensores",
+0.24671763891450862,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2701,8 +2701,8 @@
 ""
 ],
 "TI_inf_G4": [
-0.09556389454307754,
-"V22_Piston",
+0.09618399262463923,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2710,8 +2710,8 @@
 ""
 ],
 "col_G4": [
-0.0760862278261784,
-"V22_Piston",
+0.0765914455815823,
+"V23_Piston",
 "DERECHA-CENTRO",
 66,
 "III",
@@ -2719,8 +2719,8 @@
 ""
 ],
 "alma_COL": [
-0.07059663740514804,
-"V22_Piston",
+0.07053712245201607,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 22,
 "II",
@@ -2728,8 +2728,8 @@
 ""
 ],
 "COL.filete_perim": [
-0.1381533600159048,
-"V22_Piston",
+0.13807150694929332,
+"V23_Piston",
 "RUEDA IZQ - CENTRO DERECHO",
 34,
 "II",
@@ -2737,8 +2737,8 @@
 ""
 ],
 "TI.filete": [
-0.3548054886293801,
-"V22_Piston",
+0.35496516588209426,
+"V23_Piston",
 "CENTRADO",
 102,
 "II",
@@ -2746,8 +2746,8 @@
 ""
 ],
 "TI.pared": [
-0.5742350316448213,
-"V22_Tensores",
+0.5739841206520153,
+"V23_Tensores",
 "RUEDA IZQ - CENTRO DERECHO",
 66,
 "III",
@@ -2761,8 +2761,8 @@
 "nudos": 16,
 "chequeos": {
 "G8+.rotura": [
-0.37746505421045984,
-"V22_Tensores",
+0.37441122931621224,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -2770,8 +2770,8 @@
 ""
 ],
 "G8+.filete_tubo": [
-0.323253199583226,
-"V22_Tensores",
+0.3198021068222404,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2779,8 +2779,8 @@
 ""
 ],
 "G8+.corte_pared": [
-0.37685771732898543,
-"V22_Tensores",
+0.3728297572306841,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2788,8 +2788,8 @@
 "fluencia (J4-3)"
 ],
 "G8+.whitmore": [
-0.4937895314294529,
-"V22_Tensores",
+0.4786595322879507,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -2797,8 +2797,8 @@
 "fluencia (J4-1)"
 ],
 "G8+.bloque": [
-0.3770898534358805,
-"V22_Tensores",
+0.3740390640477094,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -2806,8 +2806,8 @@
 ""
 ],
 "G8+.filete_viga": [
-0.24275721445996137,
-"V22_Tensores",
+0.24016817958742076,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2815,8 +2815,8 @@
 ""
 ],
 "G8+.filete_col": [
-0.19365484487020243,
-"V22_Tensores",
+0.1915850080269809,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2824,8 +2824,8 @@
 ""
 ],
 "G8+.borde_viga": [
-0.09043923466286553,
-"V22_Tensores",
+0.08924343919708962,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -2833,8 +2833,8 @@
 ""
 ],
 "G8+.borde_col": [
-0.012519793381445621,
-"V22_Tensores",
+0.012081215483593978,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2842,8 +2842,8 @@
 ""
 ],
 "G8+.base_tubo": [
-0.5758488493992839,
-"V22_Tensores",
+0.569701012972155,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2851,8 +2851,8 @@
 "cartela"
 ],
 "G8+.base_viga": [
-0.41555549733617597,
-"V22_Tensores",
+0.4105646430950323,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -2860,8 +2860,8 @@
 "cartela"
 ],
 "G8+.base_col": [
-0.27598407624210775,
-"V22_Tensores",
+0.27303428167574273,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2869,8 +2869,8 @@
 "cartela"
 ],
 "G8-.rotura": [
-0.37047609925114144,
-"V22_Tensores",
+0.36828308405862803,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2878,8 +2878,8 @@
 ""
 ],
 "G8-.filete_tubo": [
-0.3129883424046455,
-"V22_Tensores",
+0.31100464885495466,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2887,8 +2887,8 @@
 ""
 ],
 "G8-.corte_pared": [
-0.3636833503341417,
-"V22_Tensores",
+0.3615305444873972,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2896,8 +2896,8 @@
 "fluencia (J4-3)"
 ],
 "G8-.whitmore": [
-0.45224588997273024,
-"V22_Piston",
+0.43753323013627454,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2905,8 +2905,8 @@
 "fluencia (J4-1)"
 ],
 "G8-.bloque": [
-0.3701078455072474,
-"V22_Tensores",
+0.36791701017480244,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2914,8 +2914,8 @@
 ""
 ],
 "G8-.filete_viga": [
-0.2347572638304184,
-"V22_Tensores",
+0.23336585714764446,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2923,8 +2923,8 @@
 ""
 ],
 "G8-.filete_col": [
-0.1868849689214438,
-"V22_Tensores",
+0.1857787124667749,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2932,8 +2932,8 @@
 ""
 ],
 "G8-.borde_viga": [
-0.0855995454842314,
-"V22_Tensores",
+0.08473146547062879,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -2941,8 +2941,8 @@
 ""
 ],
 "G8-.borde_col": [
-0.011129814918786288,
-"V22_Tensores",
+0.01091463771190086,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2950,8 +2950,8 @@
 ""
 ],
 "G8-.base_tubo": [
-0.5575628550049371,
-"V22_Tensores",
+0.5540290689523224,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2959,8 +2959,8 @@
 "cartela"
 ],
 "G8-.base_viga": [
-0.4006507710824975,
-"V22_Tensores",
+0.3965352557994093,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2968,8 +2968,8 @@
 "cartela"
 ],
 "G8-.base_col": [
-0.2663360968112595,
-"V22_Tensores",
+0.2647595332817837,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -2977,17 +2977,17 @@
 "cartela"
 ],
 "G3.rotura": [
-0.04260192623642415,
-"V22_Piston",
-"IZQUIERDA",
+0.040113656898848035,
+"V23_Piston",
+"DERECHA",
 66,
 "III",
-"N18 [-8263, 250, 750]",
+"N14 [6213, 250, 750]",
 ""
 ],
 "G3.filete_tubo": [
-0.07115785805355579,
-"V22_Piston",
+0.06803674371971935,
+"V23_Piston",
 "DERECHA",
 40,
 "II",
@@ -2995,17 +2995,17 @@
 ""
 ],
 "G3.corte_pared": [
-0.11087886823523758,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.10625089356934848,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 "fluencia (J4-3)"
 ],
 "G3.whitmore": [
-0.13822254652970972,
-"V22_Piston",
+0.13280799096328216,
+"V23_Piston",
 "DERECHA",
 119,
 "II",
@@ -3013,17 +3013,17 @@
 "pandeo (J4.4)"
 ],
 "G3.bloque": [
-0.03026556118462576,
-"V22_Piston",
-"IZQUIERDA",
+0.028497827315919846,
+"V23_Piston",
+"DERECHA",
 66,
 "III",
-"N18 [-8263, 250, 750]",
+"N14 [6213, 250, 750]",
 ""
 ],
 "G3.filete_viga": [
-0.15306584558037925,
-"V22_Piston",
+0.14617004768161487,
+"V23_Piston",
 "DERECHA",
 40,
 "II",
@@ -3031,35 +3031,35 @@
 ""
 ],
 "G3.filete_col": [
-0.07575776929236237,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.07259571467718096,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 ""
 ],
 "G3.borde_viga": [
-0.07302962487384478,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.07191045948029837,
+"V23_Piston",
+"DERECHA-CENTRO",
+13,
+"I",
+"N379 [2113, 250, -750]",
 ""
 ],
 "G3.borde_col": [
-0.0011083123479765982,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.0010044651614639728,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 ""
 ],
 "G3.base_tubo": [
-0.12676184099241308,
-"V22_Piston",
+0.12120183385156935,
+"V23_Piston",
 "DERECHA",
 40,
 "II",
@@ -3067,8 +3067,8 @@
 "cartela"
 ],
 "G3.base_viga": [
-0.27267414885122054,
-"V22_Piston",
+0.26038985501959494,
+"V23_Piston",
 "DERECHA",
 40,
 "II",
@@ -3076,17 +3076,17 @@
 "cartela"
 ],
 "G3.base_col": [
-0.10796496204537992,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.1034586109515932,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 "cartela"
 ],
 "G5+.rotura": [
-0.45275529305702406,
-"V22_Tensores",
+0.45201092124506154,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3094,8 +3094,8 @@
 ""
 ],
 "G5+.filete_tubo": [
-0.2651790546161141,
-"V22_Tensores",
+0.26475189489517464,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3103,8 +3103,8 @@
 ""
 ],
 "G5+.corte_pared": [
-0.40867458765236425,
-"V22_Tensores",
+0.4080026886199757,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3112,8 +3112,8 @@
 "fluencia (J4-3)"
 ],
 "G5+.whitmore": [
-0.4865070697721983,
-"V22_Tensores",
+0.4858538954921382,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3121,8 +3121,8 @@
 "fluencia (J4-1)"
 ],
 "G5+.bloque": [
-0.3239593601314402,
-"V22_Tensores",
+0.3234267408123484,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3130,8 +3130,8 @@
 ""
 ],
 "G5+.filete_viga": [
-0.19514374165611126,
-"V22_Tensores",
+0.19483689391662176,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3139,8 +3139,8 @@
 ""
 ],
 "G5+.filete_col": [
-0.14974247746170066,
-"V22_Tensores",
+0.14949628690140193,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3148,8 +3148,8 @@
 ""
 ],
 "G5+.borde_viga": [
-0.08898825249218026,
-"V22_Tensores",
+0.08881704335008732,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3157,8 +3157,8 @@
 ""
 ],
 "G5+.borde_col": [
-0.011770385576778144,
-"V22_Tensores",
+0.01172731401396256,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3166,8 +3166,8 @@
 ""
 ],
 "G5+.base_tubo": [
-0.4723945615460603,
-"V22_Tensores",
+0.47163361181956154,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3175,8 +3175,8 @@
 "cartela"
 ],
 "G5+.base_viga": [
-0.34763244182896547,
-"V22_Tensores",
+0.34708581795036625,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3184,8 +3184,8 @@
 "cartela"
 ],
 "G5+.base_col": [
-0.21340307465156005,
-"V22_Tensores",
+0.21305222014849248,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3193,8 +3193,8 @@
 "cartela"
 ],
 "G5-.rotura": [
-0.44958285128699327,
-"V22_Tensores",
+0.4504512850676162,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3202,8 +3202,8 @@
 ""
 ],
 "G5-.filete_tubo": [
-0.26334241470757264,
-"V22_Tensores",
+0.26384077057036054,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3211,8 +3211,8 @@
 ""
 ],
 "G5-.corte_pared": [
-0.4058110179667081,
-"V22_Tensores",
+0.40659490017116146,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3220,17 +3220,17 @@
 "fluencia (J4-3)"
 ],
 "G5-.whitmore": [
-0.4845682011083434,
-"V22_Tensores",
+0.48522700019715853,
+"V23_Tensores",
 "CENTRADO",
-11,
+12,
 "I",
 "N13 [2113, 250, 750]",
 "fluencia (J4-1)"
 ],
 "G5-.bloque": [
-0.3216893873191202,
-"V22_Tensores",
+0.3223107765247274,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3238,17 +3238,17 @@
 ""
 ],
 "G5-.filete_viga": [
-0.1937767795400539,
-"V22_Tensores",
+0.19419584598061249,
+"V23_Tensores",
 "CENTRADO",
-13,
+12,
 "I",
 "N13 [2113, 250, 750]",
 ""
 ],
 "G5-.filete_col": [
-0.1486932367404275,
-"V22_Tensores",
+0.14898045906077603,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3256,8 +3256,8 @@
 ""
 ],
 "G5-.borde_viga": [
-0.0882735029629898,
-"V22_Tensores",
+0.08849087545106321,
+"V23_Tensores",
 "CENTRADO",
 12,
 "I",
@@ -3265,8 +3265,8 @@
 ""
 ],
 "G5-.borde_col": [
-0.011587511697831884,
-"V22_Tensores",
+0.011637392309110301,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3274,8 +3274,8 @@
 ""
 ],
 "G5-.base_tubo": [
-0.4691227393971751,
-"V22_Tensores",
+0.4700105191640817,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3283,17 +3283,17 @@
 "cartela"
 ],
 "G5-.base_viga": [
-0.3451973118357622,
-"V22_Tensores",
+0.3459438440523919,
+"V23_Tensores",
 "CENTRADO",
-13,
+12,
 "I",
 "N13 [2113, 250, 750]",
 "cartela"
 ],
 "G5-.base_col": [
-0.21190776617420048,
-"V22_Tensores",
+0.21231709642777935,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3301,8 +3301,8 @@
 "cartela"
 ],
 "cordon_sup_G8+": [
-0.5123330836339446,
-"V22_Tensores",
+0.5067915035869943,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 11,
 "I",
@@ -3310,8 +3310,8 @@
 ""
 ],
 "cordon_sup_G8-": [
-0.4887600394027189,
-"V22_Tensores",
+0.4858865187531579,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -3319,8 +3319,8 @@
 ""
 ],
 "cordon_lat_G5+": [
-0.3239847502877897,
-"V22_Tensores",
+0.3234486186895992,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3328,8 +3328,8 @@
 ""
 ],
 "TI_lat_G5+": [
-0.2330030442939519,
-"V22_Tensores",
+0.23261244766305952,
+"V23_Tensores",
 "CENTRADO",
 10,
 "I",
@@ -3337,8 +3337,8 @@
 ""
 ],
 "col_G8+": [
-0.2642416099867081,
-"V22_Tensores",
+0.2621391615176233,
+"V23_Tensores",
 "DERECHA",
 8,
 "I",
@@ -3346,8 +3346,8 @@
 ""
 ],
 "cordon_lat_G5-": [
-0.3216998084764541,
-"V22_Tensores",
+0.3223252953410095,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3355,8 +3355,8 @@
 ""
 ],
 "TI_lat_G5-": [
-0.2313748856163891,
-"V22_Tensores",
+0.2318293144931841,
+"V23_Tensores",
 "CENTRADO",
 13,
 "I",
@@ -3364,8 +3364,8 @@
 ""
 ],
 "col_G8-": [
-0.25413136409529763,
-"V22_Tensores",
+0.2526598961660922,
+"V23_Tensores",
 "IZQUIERDA-CENTRO",
 8,
 "I",
@@ -3373,35 +3373,35 @@
 ""
 ],
 "TI_sup_G3": [
-0.11155135356021456,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.1083661388113424,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 ""
 ],
 "col_G3": [
-0.08940571260961988,
-"V22_Piston",
-"DERECHA",
-40,
-"II",
-"N384 [8263, 250, -750]",
+0.08585478071398983,
+"V23_Piston",
+"DERECHA-CENTRO",
+66,
+"III",
+"N379 [2113, 250, -750]",
 ""
 ],
 "TI.filete": [
-0.24571709109397352,
-"V22_Tensores",
+0.2458963602530496,
+"V23_Tensores",
 "CENTRADO",
-13,
+10,
 "I",
-"N376 [-2113, 250, -750]",
+"N379 [2113, 250, -750]",
 ""
 ],
 "TI.pared": [
-0.6068497975737516,
-"V22_Tensores",
+0.6066006184764866,
+"V23_Tensores",
 "RUEDA DER - CENTRO IZQUIERDO",
 10,
 "I",
@@ -3409,8 +3409,8 @@
 ""
 ],
 "COL.filete": [
-0.2024515141392958,
-"V22_Tensores",
+0.20190990851944043,
+"V23_Tensores",
 "DERECHA",
 109,
 "II",
@@ -3418,8 +3418,8 @@
 ""
 ],
 "COL.pared": [
-0.49100363747389747,
-"V22_Tensores",
+0.48756047462054214,
+"V23_Tensores",
 "DERECHA",
 109,
 "II",
