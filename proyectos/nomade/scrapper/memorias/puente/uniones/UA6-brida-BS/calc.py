@@ -288,7 +288,7 @@ def fin(o):
 def estatica():
     best, best35, todo = {}, {}, []
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_Roz')
+        d = risa.corrida(p, risa.VIG)
         for lc in d['LC']:
             cs = B.caso(lc)
             if not cs:
@@ -310,7 +310,7 @@ def estatica():
 def fatiga():
     ser = {}
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_V2')
+        d = risa.corrida(p, risa.VIG)
         for lc in range(8, 18):
             for n in nodos(d):
                 A = acciones(d, lc, n)

@@ -31,7 +31,7 @@ def estatica():
     """[(pos, lc, caso, lado, F_tot, F_cordon, F_riel)] en todas las combinaciones de V19_Roz (LC 8–68, 97–132)."""
     R = []
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_Roz')
+        d = risa.corrida(p, risa.VIG)
         for lc in d['LC']:
             cs = B.caso(lc)
             if cs is None:
@@ -46,7 +46,7 @@ def fatiga():
     """Serie de servicio (V19_V2, LC 8–17 ÷ 1,5) por lado: [(pos, lc, F_tot/1,5)]."""
     S = {l: [] for l in LADOS}
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_V2')
+        d = risa.corrida(p, risa.VIG)
         for lc in range(8, 18):
             for lado in LADOS:
                 S[lado].append((p, lc, corte(d, lc, lado)['tot'] / B.NU['I']))
@@ -63,6 +63,6 @@ if __name__ == '__main__':
     r = max(R, key=lambda t: np.hypot(t[4][0], t[4][1]))
     print('R max', r[:4], np.round(r[4], 2))
     # control: suma de fuerzas sobre el nudo de corte = 0 (con la barra de la derecha)
-    d = risa.corrida('CENTRADO', 'V19_Roz'); lc = 9
+    d = risa.corrida('CENTRADO', risa.VIG); lc = 9
     b2 = dict(m='M640', set=d['M']['M640'][2], e='I', dir=ND.ejes(d, 'M640')[0], ejes=ND.ejes(d, 'M640')[:3], L=0)
     print('equilibrio N529', np.round(ND.extremo(d, lc, barra(d, 'M639'))[1] + ND.extremo(d, lc, b2)[1], 3))

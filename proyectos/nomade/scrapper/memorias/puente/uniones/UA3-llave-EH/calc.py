@@ -259,7 +259,7 @@ def chequeos(Fz, Fy, cs, fop):
 
 rows = []          # (pos, lc, caso, lado, Fz, Fy, res)
 for p in risa.POS:
-    dd = risa.corrida(p, 'V19_Roz')
+    dd = risa.corrida(p, risa.VIG)
     for lc in dd['LC']:
         cs = B.caso(lc)
         if cs is None:

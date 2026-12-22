@@ -42,6 +42,6 @@ La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se c
 Ficha con cuerpos libres que cierran · todos los estados límite con su cláusula leída · comparación con IDEA si hay modelo · supuestos en `supuestos.csv` · revisión independiente · memoria en PDF revisada página por página. Hasta entonces figura «a verificar».
 
 ## Abierto
-1. Fatiga: ciclos por causa (`FATIGA-CRITERIOS.md`). La norma quedó definida: AISC Apéndice 3 rige, ISO de control (D-122).
+1. Fatiga: norma (D-122) y ciclo (D-123) definidos. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
 2. Pretensión de 155 kN frente a los 179 kN de AISC 360-22, tabla J3.1M (M20, grupo 150).
 3. Carga mínima de la llave superior (UA-2).

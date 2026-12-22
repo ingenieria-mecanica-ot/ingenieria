@@ -335,7 +335,7 @@ def estatica():
     G = {}; G35 = {}; ctrl = dict(eq=0.0, n=0)
     cota = dict(dcr=-1)
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_Roz')
+        d = risa.corrida(p, risa.VIG)
         for lc_ in d['LC']:
             caso = B.caso(lc_)
             if not caso:
@@ -376,7 +376,7 @@ def fatiga(sin_My=False):
     C = B.ciclos()
     ser = {}
     for p in risa.POS:
-        d = risa.corrida(p, 'V19_V2')
+        d = risa.corrida(p, risa.VIG)
         for lc_ in range(8, 18):
             for nodo, barra, *_ in NODOS:
                 for s in (1, -1):

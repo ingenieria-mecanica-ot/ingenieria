@@ -37,7 +37,7 @@ def esquinas(f, s):
 def estatica():
     res, porbarra, uc = {}, {}, {}
     for pos in risa.POS:
-        d = risa.corrida(pos, 'V19_Roz')
+        d = risa.corrida(pos, risa.VIG)
         lcs = d['LC']
         for m, (i, j, st) in d['M'].items():
             if st not in B.SHAPE or m not in d['S']:
@@ -75,7 +75,7 @@ def fatiga():
     clase = cic['clase']
     rala, off = B.extremos_libres()
     puntos = []
-    runs = {pos: risa.corrida(pos, 'V19_V2') for pos in risa.POS}
+    runs = {pos: risa.corrida(pos, risa.VIG) for pos in risa.POS}
     d0 = runs[risa.POS[0]]
     ix = [d0['LC'].index(lc) for lc in range(8, 18)]
     for m, (i, j, st) in sorted(d0['M'].items(), key=lambda kv: int(kv[0][1:])):

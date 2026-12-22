@@ -25,10 +25,10 @@ def kN(x, d=1):
 
 
 # ===================================================================== cálculo
-C = K.corridas('V19_Roz')
+C = K.corridas(risa.VIG)
 R = K.estatica(C)
 R6 = K.estatica(C, excluir=(POS40,))
-C2 = K.corridas('V19_V2')
+C2 = K.corridas(risa.VIG)
 F = K.fatiga(C2)
 F6 = K.fatiga({p: v for p, v in C2.items() if p != POS40})
 Pmin = min(-d['E'][(lc, b, 'J')][0] for d in C.values() for lc in d['LC'] if B.caso(lc) for b in K.BARRA.values())

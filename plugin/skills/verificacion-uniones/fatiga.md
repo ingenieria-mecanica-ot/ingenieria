@@ -4,10 +4,12 @@ Rev. 0 · 22 dic 2026. Complemento de la skill `verificacion-uniones`. Se usa **
 
 Qué norma rige la fatiga, y si otra va como control, lo fija el `CLAUDE.md` del subproyecto. Acá está el procedimiento y cómo lo pide cada norma. Lecturas: ANSI/AISC 360-22, Apéndice 3 con las figuras de la tabla A-3.1; ISO 5049-1:1994 §7.
 
-## Paso 1. Causas de variación
-Se escribe una tabla con cada causa que hace variar la tensión: paso de una carga móvil, aplicación y retiro de la carga de trabajo, arranque y frenado. Cada causa tiene **su rango y su cantidad de repeticiones**, con la fuente operativa. No se suman todas las repeticiones sobre el rango más grande: sería otra máquina. Si dos causas ocurren siempre juntas, son un solo ciclo.
-
-Combinar en una sola verificación el daño de causas distintas exige una regla de acumulación. Si la norma que rige no la da, es una interpretación y va al responsable.
+## Paso 1. El ciclo y su cantidad
+1. **El ciclo es la secuencia real de operación de la máquina**, de un estado hasta que ese estado se repite. En un puente con carro: el carro sale de un extremo, llega al otro y vuelve. La estructura nunca se descarga: el carro siempre está encima.
+2. Las cargas de arranque, frenado y trabajo entran **en el valor** de la tensión, dentro de las combinaciones. No agregan ciclos de ese rango.
+3. La cantidad sale de la operación (recorrido total, viajes), con su fuente. No se suman arranques ni maniobras al número de ciclos del rango principal.
+4. **Se lee punto por punto cuántas veces aparece el rango en la secuencia.** Un punto que alcanza su máximo con la carga en un extremo tiene un rango por ida y vuelta. Uno que lo alcanza con la carga en el medio lo ve a la ida y a la vuelta: dos.
+5. Las variaciones que ocurren con la carga quieta se controlan aparte: se comprueba que su rango quede por debajo del umbral $F_{TH}$ del detalle. Si alguna lo supera, se informa al responsable; no se suma por cuenta propia.
 
 ## Paso 2. Máximo y mínimo
 - Los dos salen de la **misma combinación**, recorriendo las posiciones de la carga móvil. No se mezclan combinaciones ni se arma una envolvente.
@@ -24,6 +26,8 @@ Combinar en una sola verificación el daño de causas distintas exige una regla 
 Para cada cordón hay por lo menos tres lugares donde puede empezar la fisura: el metal base en el tramo corrido, el metal base donde el cordón **termina**, y la garganta. Cada uno lleva su caso. Se clasifica con la figura a la vista y se anota: qué dirección tiene la tensión respecto del cordón, si hay bisel o filete, si hay extremo, y el espesor. En la memoria va la figura redibujada con la fisura marcada.
 
 El tramo corrido casi no penaliza; penalizan los extremos.
+
+**Cada detalle lleva su categoría y su tensión.** No se aplica la categoría más desfavorable de la unión a todas las piezas: la categoría E de un extremo de cordón se compara con la tensión que hay en ese extremo, y la garganta con la suya. Tampoco se combina la tensión de un punto con la categoría de otro.
 
 ## Paso 5. Verificar
 
@@ -65,7 +69,8 @@ En AISC, si $\Delta\sigma < F_{TH}$ no hace falta seguir.
 ## Errores que evita
 | Error | Regla |
 |---|---|
-| Un solo número de ciclos para todo | Tabla de causas (paso 1) |
+| Contar arranques y maniobras como ciclos del rango principal | Secuencia real de operación (paso 1) |
+| Aplicar la peor categoría a toda la unión | Cada detalle con la suya (paso 4) |
 | Clasificar solo el cordón corrido | Los tres lugares (paso 4) |
 | Elegir la categoría por la descripción, sin la figura | Figura a la vista (paso 4) |
 | Usar el estado vacío como mínimo | Misma combinación, otra posición (paso 2) |

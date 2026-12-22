@@ -16,7 +16,7 @@ Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige no
 - `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
 - `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
 - `ejemplo-empalme-bulones.md`: un empalme abulonado con cubrejuntas resuelto: una vía por fuerza, grupo de bulones con excentricidad, agujero en la pieza más delgada, mínimos de un empalme a tope y comparación con IDEA StatiCa. **Se lee antes de la primera unión abulonada de una tarea.**
-- `fatiga.md`: procedimiento de fatiga (causas y conteo de ciclos, tensión nominal, clasificación del detalle por figura). Se lee solo cuando la resistencia de la unión está terminada.
+- `fatiga.md`: procedimiento de fatiga (qué es un ciclo y cuántos hay, tensión nominal, clasificación del detalle por figura). Se lee solo cuando la resistencia de la unión está terminada.
 
 ## Forma de pensar
 1. **La unión se elige, no se adivina.** Todo reparto en equilibrio cuyas piezas verifican es seguro (teorema del límite inferior). Entre los repartos admisibles, el que da más capacidad es el más cercano al real. Por eso un reparto que «no da» obliga a revisar el reparto antes de concluir que la unión falla.
@@ -116,7 +116,7 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 | Un camino para el cordón y otro para el apoyo | El camino se sigue hasta la barra que recibe |
 | Dejar un momento de borde sin aplicarlo al apoyo | Par de fuerzas normales también en el apoyo (paso 4) |
 | Aumentar por ángulo el filete en el extremo de un tubo rectangular | $k_{ds} = 1,0$ (paso 5) |
-| Sumar todos los ciclos sobre el rango más grande | Cada causa con su rango y su cantidad (`fatiga.md`) |
+| Sumar arranques y maniobras como ciclos del rango principal | El ciclo es la secuencia real de operación (`fatiga.md`) |
 | Opinar sobre una mejora sin la ficha | Ficha primero, también para responder preguntas |
 
 ## Esquemas

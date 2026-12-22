@@ -112,7 +112,7 @@ def cname(p):
 def registros():
     out = []
     for pos in risa.POS:
-        d = risa.corrida(pos, 'V19_Roz')
+        d = risa.corrida(pos, risa.VIG)
         for lc in lcs_est(d):
             for m in INST:
                 v = d['E'][(lc, m, 'J')]
@@ -582,7 +582,7 @@ def estaciones_riel(d, z):
 def fatiga():
     puntos = {}
     for pos in risa.POS:
-        d = risa.corrida(pos, 'V19_V2')
+        d = risa.corrida(pos, risa.VIG)
         ix = {c: j for j, c in enumerate(d['LC'])}
         for m, zl in (('M641', -750.0), ('M643', 750.0)):
             est = estaciones_riel(d, zl)

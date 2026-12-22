@@ -65,7 +65,7 @@ Rango admisible de AISC según la cantidad de ciclos (ec. A-3-1M y A-3-2M, por c
 
 ## 4. Qué de lo hecho hay que revisar
 
-1. **Cantidad de ciclos, lo más importante.** D-52 cuenta $2{,}43\cdot10^5$ barridas del carro y les suma $4{,}85\cdot10^5$ movimientos del puente: $7{,}28\cdot10^5$, clase C. La auditoría del 15 dic usa $2{,}19\cdot10^6$, otro número. Si el ciclo de una barra es la pasada del carro, quedan $2{,}43\cdot10^5$: **clase B, no C** (tabla 20 en lugar de tabla 21). **Origen del $2{,}19\cdot10^6$ (22 dic):** suma $4{,}88\cdot10^5$ avances del puente contra la pila (en `operacion/REQUISITOS.md` figuran como «pasadas») y $1{,}70\cdot10^6$ arranques del puente, todos sobre el rango mayor. Los recorridos completos del carro según el mismo archivo son 1886 km / 18,04 m = $1{,}05\cdot10^5$. Cada causa produce un rango distinto y corresponde contarla con el suyo (`fatiga.md`, paso 1). Propuesta: rango completo con las barridas de D-52, $2{,}43\cdot10^5$ (clase B), y los rangos menores con su propia cantidad. Es una interpretación: decide el responsable.
+1. **Cantidad de ciclos.** Definida el 22 dic, ver §6. Quedan sin efecto $7{,}28\cdot10^5$ (D-52) y $2{,}19\cdot10^6$ (auditoría del 15 dic).
 2. **Filetes longitudinales barra–cartela.** Se clasificó su componente normal como 451 (K4, unión en cruz). El metal base a lo largo del cordón es 123 (K1) y no estaba verificado como tal. A rehacer con las figuras a la vista.
 3. **Casos de extremo** (345 o 449, 443, 442): gobiernan los resultados actuales. Se mantienen como candidatos, pero cada uno se confirma con el responsable frente a la figura de la tabla 18.
 4. **Cartela sobre el tubo: 452 (K4)** por ser filete. Pasar a 352 (K3) exige bisel doble, que no se hará en lo fabricado.
@@ -76,8 +76,51 @@ Rango admisible de AISC según la cantidad de ciclos (ec. A-3-1M y A-3-2M, por c
 ## 5. Preguntas para el arranque
 
 1. ~~Norma que rige~~: AISC 360-22 Apéndice 3, con ISO 5049-1 §7 de control (D-122, 22 dic).
-2. Ciclos por pieza: ¿se cuentan solo las pasadas del carro? ¿El avance del puente se cuenta?
+2. ~~Ciclos por pieza~~: ida y vuelta del carro (§6).
 3. ¿Se corre o se exporta algo más de RISA para tener el máximo y el mínimo de cada barra, o alcanzan las 7 posiciones?
 4. Casos de extremo de la ISO y casos 4.1 y 7.1 de AISC: revisión conjunta frente a las figuras.
 5. Flujo en IDEA StatiCa: qué estados de carga se cargan y cuál es la referencia.
 6. Pretensión: el proyecto usa 155 kN; la tabla J3.1M pide 179 kN para M20 del grupo 150 (10.9). Con menos pretensión que la de la tabla, el Apéndice 3.4 asigna toda la carga a los bulones traccionados (no el 20 %). Los casos 1.5, 2.1 y 2.2 también suponen junta pretensada: definir cómo se tratan.
+
+
+## 6. Ciclo de fatiga definido por el responsable (22 dic 2026)
+
+**Criterio:** un ciclo es la ida y vuelta del carro. El puente siempre está cargado: con el carro a la izquierda cada barra tiene una tensión, a la derecha otra, y al volver recupera la inicial. Arranques y frenados de carro y puente entran como carga, no como ciclos.
+
+**Cantidad:** recorrido del carro en la vida, 1886 km, y carrera, 18,04 m (`operacion/REQUISITOS.md`).
+
+$$n = \frac{1886\,000}{2 \cdot 18{,}04} = 5{,}2\cdot10^4 \text{ idas y vueltas}$$
+
+Las $2{,}43\cdot10^5$ barridas de D-52 correspondían a excavar mientras el carro barre. Hoy el carro excava quieto, y esa cuenta no representa la operación.
+
+**Lectura en RISA V22** (`ciclos_fatiga.py`, caso I ÷ 1,5, 7 posiciones, tensión nominal en la barra, las dos variantes):
+
+- Los puntos con el máximo cerca del centro ven dos rangos por ida y vuelta. Con dos rangos iguales, $n = 1{,}05\cdot10^5$. Se lee punto por punto.
+- Rango nominal mayor: riel 78 MPa, montantes 68, larguero 58, diagonales 41, cruces 33.
+- **Excavación, arranques y frenados con el carro quieto:** hasta 16, 9 y 4 MPa. Quedan por debajo del umbral de la categoría E (31 MPa) y de la E′ (18 MPa). La norma no pide evaluar un rango menor que el umbral (Apéndice 3.1): confirma que no se cuentan. Es tensión de barra; se repite en cada detalle con su propia sección.
+
+| $n$ | A | B | C | D | E | E′ | F |
+|---|---|---|---|---|---|---|---|
+| $5{,}2\cdot10^4$ | 541 | 424 | 303 | 241 | 191 | 135 | 120 MPa |
+| $1{,}05\cdot10^5$ | 429 | 336 | 241 | 191 | 152 | 107 | 107 MPa |
+
+Tope aparte: tensión máxima cíclica hasta $0{,}66F_y$. Para la ISO de control corresponde la clase A (tabla 19).
+
+**Abierto.** (a) Las 7 posiciones pueden no contener el pico local del riel bajo cada rueda ni la cantidad de ruedas que pasan. (b) En los montantes el máximo aparece en una sola posición: falta saber si entre posiciones hay un valor mayor.
+
+## 7. Qué categoría lleva cada cordón y cada bulón (propuesta)
+
+Cada fila es un punto distinto, con su tensión. No se traslada la categoría de una fila a otra.
+
+| Dónde | Qué tensión se usa | AISC | ISO, control |
+|---|---|---|---|
+| Barra, justo donde terminan los filetes que la unen a la cartela | $N/A + M/W$ de la barra | 4.1, E | 123 (K1) en el tramo corrido; caso del extremo a confirmar |
+| Garganta de esos filetes | Corte: fuerza de la barra sobre el área de garganta | 8.2, F | Corte en la soldadura, tablas 22 a 24 |
+| Cartela, en la sección de Whitmore | Fuerza de la barra sobre esa sección | 4.1, E | Extremo sobre la chapa, a confirmar |
+| Cordón o columna, en los extremos de la cartela | $N/A + M/W$ **de esa barra**, no la fuerza de la cartela | 7.1, E | 442 o 443 |
+| Cartela contra el tubo, donde tracciona | Normal en el borde de la cartela | 5.7, C (pie) y C″ (raíz) | 452 (K4) con filete |
+| Garganta de ese filete | Corte en la garganta | 8.2, F | Tablas 22 a 24 |
+| Chapa con agujeros, junta pretensada | Neta | 1.5, C | W1 o W2 |
+| Chapas de una junta de deslizamiento crítico | Bruta | 2.1, B | W1 o W2 |
+| Bulón a corte en junta de fricción | No se verifica a fatiga | — | §7.3 |
+| Bulón a tracción (bridas) | Tracción más palanca sobre el área neta | 8.5, G | — |

@@ -89,7 +89,7 @@ d.add(r"""
 """)
 
 # ------------------------------------------------------------------ 3 datos
-dd = risa.corrida('CENTRADO', 'V19_V2')
+dd = risa.corrida('CENTRADO', risa.VIG)
 lin = []
 for m, (i, j, st) in dd['M'].items():
     if st not in B.SHAPE:

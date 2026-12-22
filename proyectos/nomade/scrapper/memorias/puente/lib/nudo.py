@@ -4,7 +4,7 @@ Convenciones (verificadas por equilibrio de nudos libres, nudos-v19/ejes.py):
   - Ejes globales de RISA: x = luz, y = vertical, z = lateral (±750).
   - Ejes locales: x de I a J; barra vertical: z = ±Z global; si no, z = x × Y; y = z × x.
   - Fuerza del extremo e de la barra sobre el nudo: sg·(N·x + Vy·y + Vz·z), sg = −1 en I y +1 en J (N > 0 compresión).
-Estática: V19_Roz (LC 8–68 y 97–132). Fatiga: V19_V2, LC 8–17 ÷ 1,5.
+Estática: corrida vigente risa.VIG (LC 8–68 y 97–132). Fatiga: la misma, LC 8–17 ÷ 1,5.
 """
 import numpy as np
 import risa, base as B
@@ -60,8 +60,8 @@ def extremo(d, lc, b):
 
 class Corridas:
     def __init__(self):
-        self.roz = {p: risa.corrida(p, 'V19_Roz') for p in risa.POS}
-        self.v2 = {p: risa.corrida(p, 'V19_V2') for p in risa.POS}
+        self.roz = {p: risa.corrida(p, risa.VIG) for p in risa.POS}
+        self.v2 = self.roz
 
     def estatica(self):
         for p, d in self.roz.items():

@@ -1,4 +1,4 @@
-"""Lectura única de las corridas de RISA (V19_V2 y V19_Roz) para las memorias del puente.
+"""Lectura única de las corridas de RISA (V22 Tensores y Pistón; también V19_V2 y V19_Roz) para las memorias del puente.
 Por corrida devuelve (y guarda en caché, fuera del repo):
   N   {nudo: (x, y, z)} [mm]           M   {barra: (I, J, set)}
   S   {barra: array (LC, 5 estaciones, 6)}   fuerzas de sección (N, Vy, Vz, T, My, Mz) [kN, kN·m]
@@ -11,6 +11,8 @@ from pathlib import Path
 import numpy as np
 
 DR = Path(__file__).resolve().parents[3] / 'datos-risa'
+VIG = os.environ.get('PUENTE_RISA', 'V22_Tensores')      # corrida vigente: V22_Tensores o V22_Piston
+V22 = Path(os.environ.get('PUENTE_V22', '/mnt/project-files/scrapper/datos-risa-V22'))   # .txt.xz, fuera del repo por tamaño
 CACHE = Path(os.environ.get('PUENTE_CACHE', '/tmp/puente-cache')); CACHE.mkdir(exist_ok=True)
 POS = ['IZQUIERDA', 'IZQUIERDA-CENTRO', 'RUEDA DER - CENTRO IZQUIERDO', 'CENTRADO',
        'RUEDA IZQ - CENTRO DERECHO', 'DERECHA-CENTRO', 'DERECHA']          # D-33, de izquierda a derecha
@@ -70,8 +72,9 @@ def _parse(f):
     return dict(N=N, M=M, S=SA, E=E, UC=UC, LC=lcs)
 
 
-def corrida(pos, datos='V19_V2'):
-    f = DR / datos / f'Scrapper_V19_Integrado_{pos}_35.txt.xz'
+def corrida(pos, datos=VIG):
+    f = (V22 / f"{pos} - {datos.replace('_', ' ')}.txt.xz" if datos.startswith('V22')
+         else DR / datos / f'Scrapper_V19_Integrado_{pos}_35.txt.xz')
     c = CACHE / f'{datos}_{pos}.pkl'
     if not c.exists():
         pickle.dump(_parse(f), open(c, 'wb'))
@@ -80,7 +83,7 @@ def corrida(pos, datos='V19_V2'):
 
 if __name__ == '__main__':
     import sys
-    d = corrida(sys.argv[1] if len(sys.argv) > 1 else 'CENTRADO', sys.argv[2] if len(sys.argv) > 2 else 'V19_V2')
+    d = corrida(sys.argv[1] if len(sys.argv) > 1 else 'CENTRADO', sys.argv[2] if len(sys.argv) > 2 else VIG)
     b = 'M408'
     print(len(d['N']), 'nudos', len(d['M']), 'barras', len(d['S']), 'con secciones', len(d['E']), 'extremos', len(d['UC']), 'UC',
           'LC', d['LC'][0], '…', d['LC'][-1], len(d['LC']))
