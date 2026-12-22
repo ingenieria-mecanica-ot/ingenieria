@@ -5,9 +5,9 @@
 
 | | OpenFOAM | Code_Saturne |
 |---|---|---|
-| Un caso es | Carpetas `0/`, `constant/`, `system/` | Un `setup.xml` (y rutinas en C++ si hace falta) |
+| Un caso es | Carpetas `0/`, `constant/`, `system/` | Carpetas `DATA/` (con `setup.xml`), `SRC/` (rutinas en C++, si hace falta) y `RESU/` |
 | Se escribe | Texto, archivo por archivo | GUI o texto XML |
-| GUI | No trae; ParaView para mirar | Sí: `saturne-gui setup.xml` |
+| GUI | No trae; ParaView para mirar | Sí: `saturne-gui setup.xml`, o `salome-cfd` para geometría, malla y caso juntos |
 | Malla | `blockMesh`, `snappyHexMesh`, Gmsh | Gmsh, SALOME (`.med`) o cartesiana propia |
 | Se corre | `blockMesh`, `checkMesh`, `simpleFoam` | `saturne run --param setup.xml` |
 | Resultados | `ver <carpeta>` | `RESU/<id>/postprocessing/` (formato EnSight; abre en ParaView) |
@@ -15,6 +15,10 @@
 | Versión fijada | v2606 (rama ESI, openfoam.com) | 9.0.1 |
 
 **Ojo:** openfoam.com y openfoam.org son dos ramas distintas y sus archivos no siempre son compatibles. Acá se usa la primera.
+
+Resultado del canal (22 dic 2026, 8.000 celdas, un núcleo): los dos dan lo mismo, 0,12 % de diferencia con la teoría en la caída de presión. OpenFOAM tardó 1 s y Code_Saturne 16 s, pero no es una comparación de velocidad: OpenFOAM corta al converger y Code_Saturne hizo 1.000 pasos fijos.
+
+El `setup.xml` también se escribe por código, con los módulos de Python que usa la propia GUI (`code_saturne.model`). Así se hizo el del canal, y la GUI lo abre.
 
 ## Antes de un caso turbulento
 1. Calcular Reynolds y escribirlo en la ficha.

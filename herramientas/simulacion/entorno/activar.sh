@@ -27,10 +27,10 @@ _in() {  # imagen comando...
     apptainer exec --cleanenv --env "DISPLAY=${DISPLAY:-},LIBGL_ALWAYS_SOFTWARE=1" \
         --bind "$PWD" "$image" "$@"
 }
-aster()       { _in "code_aster_$CODE_ASTER_VERSION.sif" run_aster "$@"; }
+aster()       { _in "code_aster_$CODE_ASTER_VERSION.sif" bash -c '. /opt/activate.sh; exec run_aster "$@"' aster "$@"; }
 saturne()     { _in "code_saturne_$CODE_SATURNE_VERSION.sif" code_saturne "$@"; }
 saturne-gui() { saturne gui "$@"; }
-salome-cfd()  { _in "salome_cfd_$SALOME_CFD_VERSION.sif" salome_cfd "$@"; }
+salome-cfd()  { _in "salome_cfd_$SALOME_CFD_VERSION.sif" salome "$@"; }
 salome-meca() {
     [[ -f "$SIM_IMAGES/$SALOME_MECA_FILE" ]] || { echo "sim: falta SALOME_MECA; ver README.md, Instalación, paso 4" >&2; return 1; }
     apptainer run --bind "$PWD" "$SIM_IMAGES/$SALOME_MECA_FILE" "$@"

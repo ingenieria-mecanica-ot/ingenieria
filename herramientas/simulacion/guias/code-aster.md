@@ -1,6 +1,6 @@
 # Code_Aster: guía de uso
 
-Programa de elementos finitos de EDF. Libre. Rama fijada: 17 (estable). La 18 es la de desarrollo y no se usa en memorias.
+Programa de elementos finitos de EDF. Libre. Versión fijada: 17.4.22, una actualización correctiva de la rama estable 17. La 18 es la de desarrollo y no se usa en memorias. Los avisos del `.mess` salen parte en inglés y parte en francés aunque se pida `DEBUT(LANG='EN')`.
 
 ## Un caso son tres archivos
 | Archivo | Qué es |

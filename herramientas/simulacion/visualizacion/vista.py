@@ -49,7 +49,7 @@ def abrir(ruta):
         if "MEDReader" not in globals():
             cargar_medreader()
         return globals()["MEDReader"](FileNames=[ruta]), "estructura"
-    return OpenDataFile(ruta), "estructura"
+    return OpenDataFile(ruta), "fluido" if ext == ".case" else "estructura"
 
 
 def _es_tiempo_positivo(nombre):

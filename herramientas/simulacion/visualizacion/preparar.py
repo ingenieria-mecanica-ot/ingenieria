@@ -12,6 +12,7 @@ Qué hace según lo que encuentra (en carpetas busca recursivamente):
   .frd  (CalculiX)                       -> convierte a .vtu con ccx2paraview
   .rmed / .med  (Code_Aster, Salome)     -> tal cual (ParaView lo lee con MEDReader)
   .msh  (Gmsh)                           -> convierte a .vtu con meshio
+  .case (Code_Saturne, EnSight)           -> tal cual
   .vtu .vtk .vtm .pvd .pvtu (Kratos y otros) -> tal cual
 
 Una conversión ya hecha no se repite si el .vtu es más nuevo que el original.
@@ -20,7 +21,7 @@ import os
 import sys
 from pathlib import Path
 
-DIRECTOS = {".rmed", ".med", ".vtu", ".vtk", ".vtm", ".pvd", ".pvtu"}
+DIRECTOS = {".case", ".rmed", ".med", ".vtu", ".vtk", ".vtm", ".pvd", ".pvtu"}
 # Carpetas que no se recorren: datos internos de solvers o de corridas paralelas.
 IGNORAR = {"processor", "polyMesh", "__pycache__", "precice-profiling", "REPE_OUT", "REPE_IN"}
 
