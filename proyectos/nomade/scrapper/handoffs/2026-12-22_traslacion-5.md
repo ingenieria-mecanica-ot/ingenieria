@@ -9,7 +9,7 @@ Rama `claude/project-thread-wpd2ku`, PR #34. Artefacto único: Traslación (`art
 - Dos revisiones independientes hechas y corregidas. Las últimas correcciones (vía, garra del carro, ASCE, fila que gobierna en la sujeción) no pasaron por otra revisión.
 
 ## Qué falta
-1. Decisión de Fede: barra □2¼″ o ASCE (tarjeta del 22 dic).
+1. Riel del carro: decidido, se mantiene la barra □2¼″ (D-TR64).
 2. Rueda del puente: certificado de material (Rm > 600 MPa) por el desgaste 1,04.
 3. Garra del puente: decidir si se elimina (sin tiro con V22).
 4. Distancia entre ruedas de la testera: 2594 o 3000 mm.

@@ -90,7 +90,7 @@
 ## 8. Riel del carro (sobre el puente)
 
 - **VIGENTE (22 dic, RISA V22; los números de abajo son históricos):**
-  - Riel: barra □2¼″. ASCE 50/55/60 con clip soldable estudiado y no recomendado (D-TR64, `riel-asce-carro/rev-0`): la rueda verifica, pero ninguno de los clips relevados (Gantrail, Gantrex, Atlantic Track, voestalpine) entra en el ala de 120 mm y la soldadura no verifica a fatiga (1,56 y 1,02). **Espera la decisión de Fede.**
+  - Riel: barra □2¼″. ASCE 50/55/60 con clip soldable estudiado y descartado (D-TR64, `riel-asce-carro/rev-0`): la rueda verifica, pero ninguno de los clips relevados (Gantrail, Gantrex, Atlantic Track, voestalpine) entra en el ala de 120 mm y la soldadura no verifica a fatiga (1,56 y 1,02). **Decidido (Fede, 22 dic): se mantiene la barra.**
   - Rueda Demag DRS 200: carga 0,57, desgaste 0,77. FORVIS: 0,45 y 0,60.
   - Tope-grapas (`sujecion-barra-carro/rev-0`): 0,75 (barrido de la rosca). Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0,49.
   - Tope de fin de carrera (`tope-fin-carro/rev-0`): 0,78; falta diseñar el paragolpe (S-057: 722 J o más, 26,6 kN o menos).

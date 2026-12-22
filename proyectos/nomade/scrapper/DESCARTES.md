@@ -158,3 +158,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Carro con 4 motores, 2 por testera (D-TR20, 14 dic) | 4 motorreductores Lentax F1T3 0,75 kW | Reemplazada por D-TR60 (22 dic): el plano eléctrico admite solo 2 motores. |
 | Cargas RISA V19_Roz en traslación (D-TR31) y punta apoyada en las garras (D-TR42) | 7 posiciones, carro anterior, BLC 25 = 22,5 kN por punta | Reemplazadas por D-TR61 (22 dic): RISA V22 con el carro nuevo y la punta sin apoyar (D-CR7). |
 | Garra del carro PL 1″ con patín de 500 (15 dic) | Gancho dimensionado para 44,8 kN | Reemplazada por D-TR63 (22 dic): con V22 el tiro es de 4,4 kN. |
+| Riel ASCE 50, 55 o 60 con clip soldable en el carro (D-TR64, 22 dic) | Reemplazar la barra □2¼″ sobre el HEB 120 | Descartado por Fede (22 dic): ningún clip relevado entra en el ala de 120 mm; con placas soldadas la fatiga da 1,56 y 1,02 y la garra choca. Memoria `riel-asce-carro/rev-0`. |
