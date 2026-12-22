@@ -132,7 +132,7 @@ Punta de cada riel HEB 120 del carro & 4\\\bottomrule
 6. Par de rigidizadores (ítem 5) a ras de la punta del HEB, uno a cada lado del alma, de ala a ala (AISC 360-22 J10.7).};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
-\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 16 dic 2026 · Escalas indicadas · A3};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 22 dic 2026 · Escalas indicadas · A3};
 \end{tikzpicture}
 \end{document}
 """

@@ -25,8 +25,8 @@ MU_BLOQ = 0.25                    # ISO 5049-1 §3.3.4
 F = MU_BLOQ * PR['P'] * 1e3       # N, sin ν
 NU_III = 1.2                      # ISO §5.3, caso III (D-65: la demanda lleva el ν de la ISO)
 FU_T = NU_III * F
-# velocidad: motorreductor Lentax F1T3 (memoria de potencia del carro): 1420 rpm a 50 Hz, i = 49,64, rueda Ø200
-V50 = 1420.0 / 49.64 * math.pi * 0.200 / 60
+# velocidad: motorreductor Lentax F2T3 (memoria de potencia del carro): 1400 rpm a 50 Hz, i = 44,23, rueda Ø200
+V50 = 1400.0 / 44.23 * math.pi * 0.200 / 60
 F_LIM = 60.0                      # Hz, Supuesto S-056 (como el puente, S-T11)
 V_MAX = V50 * F_LIM / 50.0
 assert V_MAX < 0.5
@@ -226,9 +226,9 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 
 \section{Datos de entrada}
 \begin{center}""" + ESQ + r"""\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). La chapa va sobre el ala, en el tramo sin barra; cotas desde la cara interior de la chapa. El paragolpes va entre la carcasa y la chapa, en la banda de contacto (no se dibuja; Supuesto S-057).}\end{center}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & """ + fm(PR['P'], 1) + r"""\,kN & Modelo estructural (""" + COMB + r""")\\
-$n_m$, $i$ & Motor a 50\,Hz y reducción & 1420\,rpm; 49,64 & Fabricante (Lentax F1T3)\\
+$n_m$, $i$ & Motor a 50\,Hz y reducción & 1400\,rpm; 44,23 & Fabricante (Lentax F2T3)\\
 $f_{max}$ & Frecuencia máxima del variador del carro & """ + fm(F_LIM, 0) + r"""\,Hz & Supuesto S-056\\
 $t\times b$ & Chapa del tope & """ + fm(T, 2) + r""" × """ + fm(B, 0) + r"""\,mm & Decisión interna D-TR53\\
 $t_c$; $d_c$, $d_{c,s}$ & Cartela central: espesor; ancho en la línea del ala y en el borde de arriba & """ + fm(TG, 1) + "; " + fm(DG, 0) + ", " + fm(DG_T, 0) + r"""\,mm & Decisión interna D-TR53\\
@@ -237,7 +237,7 @@ $e$ & Alto de la chapa sobre el ala superior & """ + fm(E, 0) + r"""\,mm & Decis
 $l_g$, $x_p$ & Luz barra–chapa; cara de la chapa a la punta del HEB & """ + fm(L_LUZ, 0) + ", " + fm(X_P, 0) + r"""\,mm & Decisión interna D-TR53\\
 $w$ & Filete de la chapa y la cartela sobre el ala & """ + fm(W, 0) + r"""\,mm & Decisión interna D-TR53\\
 \bottomrule\end{tabularx}\end{center}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $h_b$ & Barra □2¼″ sobre el ala & """ + fm(HB, 2) + r"""\,mm & CAD\\
 $l_l$ & HEB sin barra en la punta & """ + fm(L_LIBRE, 0) + r"""\,mm & CAD (Decisión interna D-TR48)\\
 $s_c$ & Luz carcasa DRS–cabeza de la barra & """ + fm(Z_CARC, 1) + r"""\,mm & Fabricante (STEP DRS 200)\\
@@ -300,7 +300,7 @@ DCR: demanda con $\nu=1{,}2$ sobre $\phi R_n$. Sin $\phi$: DCR por $\phi$. FS li
 """]
 tx.append(paso('Fuerza contra el tope', al(r"F=\mu\,P", r"F=0{,}25\cdot" + fm(PR['P'], 1) + r"\,\mathrm{kN}", r"F=\boxed{" + kN(F, 1) + "}"), 'ISO 5049-1 §3.3.4; C-1, C-2', 'Las 2 ruedas del riel bloqueadas, con los motores andando.'))
 tx.append(paso('Fuerza mayorada', al(r"F_u=\nu\,F", r"F_u=1{,}2\cdot" + kN(F, 1), r"F_u=\boxed{" + kN(FU_T, 1) + "}"), 'ISO 5049-1 §5.3 (caso III); Decisión interna D-65', 'Demanda para las resistencias LRFD.'))
-tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1420}{49{,}64}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Supuesto S-056', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
+tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Supuesto S-056', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
 tx.append(paso('Energía a absorber por el paragolpes', al(r"m=\frac{\sum P_{94}}{g}=\frac{" + fm(P_TOT, 1) + r"\,\mathrm{kN}}{9{,}81}=\boxed{" + fm(M_CARRO, 0) + r"\,\mathrm{kg}},\quad f_r=\boxed{" + fm(FR_RIEL * 100, 1) + r"\,\%}",
                                                                 r"E_k=\tfrac12\,m\,f_r\,v^2=\tfrac12\cdot" + fm(M_CARRO, 0) + r"\cdot" + fm(FR_RIEL, 3) + r"\cdot" + fm(V_MAX, 3) + r"^2=\boxed{" + fm(E_PG, 0) + r"\,\mathrm{J}}"),
                     'ISO 5049-1 §3.3.7; Modelo estructural (LC 94, ' + POS_S.title() + '); Decisión interna D-TR51', 'Masa del carro con el redler en servicio y la parte que llega a un riel: dato para el Proveedor del paragolpes (S-057).'))

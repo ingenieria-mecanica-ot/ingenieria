@@ -138,11 +138,11 @@
 
 % --- Datos del documento
 \newcommand{\Titulo}{Garra antivuelco del carro}            % p. ej. Testeras y sistema de traslación
-\newcommand{\Subtitulo}{Scrapper · gancho de chapa de 1″ bajo el ala superior del HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\Subtitulo}{Scrapper · gancho de chapa de ½″ bajo el ala superior del HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Garra antivuelco del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
-\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -253,9 +253,9 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Ala del HEB, flexión local bajo el patín (AISC F11) & 0{,}63 & \cumple\\
-\textbf{Ala del HEB, tensión de comparación (ISO §5.3, control)} & 0{,}87 & \cumple\\
-Labio de la garra, flexión (AISC F11) & 0{,}14 & \cumple\\
+Ala del HEB, flexión local bajo el patín (AISC F11) & 0{,}16 & \cumple\\
+\textbf{Ala del HEB, tensión de comparación (ISO §5.3, control)} & 0{,}57 & \cumple\\
+Labio de la garra, flexión (AISC F11) & 0{,}17 & \cumple\\
 Pierna de la garra, tracción y flexión (AISC F11) & 0{,}21 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
@@ -274,21 +274,21 @@ Revisión & \Rev{} --- \FechaRev\\
 \tableofcontents
 \newpage
 \section{Objeto, alcance y revisiones}
-Se verifica la garra antivuelco del carro del redler y el ala superior del HEB 120 del puente donde la garra engancha. La garra impide que las ruedas de un riel se levanten cuando la punta del redler queda apoyada.
+Se verifica la garra antivuelco del carro del redler y el ala superior del HEB 120 del puente donde la garra engancha. La garra impide que las ruedas de un riel se levanten en las combinaciones de vuelco.
 
-Fuera del alcance: la fijación de la garra a la testera del carro y la testera misma, que no tienen diseño; la fatiga, porque la garra solo trabaja con cargas especiales (C-2).
+Fuera del alcance: la fijación de la garra a la testera del carro y la testera misma, que no tienen diseño; la fatiga (C-2).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 15 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); §3.3.2, punta apoyada; §5.3, tensión de comparación, de control\\
+ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65); §5.3, tensión de comparación, de control\\
 AISC 360-22 & Resistencia: F11 (flexión de chapas) y tabla J2.5 (soldadura de penetración completa: gobierna el metal base) (Decisión interna D-98)\\
-IRAM-IAS U 500-503 & F-24: ala del HEB ($e\le16$) y chapa de 1″ ($16<e\le40$)\\\bottomrule\end{tabularx}\end{center}
+IRAM-IAS U 500-503 & F-24: ala del HEB y chapa de ½″ ($e\le16$)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item C-1. Tiro de cada garra: la tracción del vínculo de su rueda en el Modelo estructural, por combinación. Incluye la carga de punta apoyada con el peso completo (ISO §3.3.2, sin dispositivo limitador; Decisión interna D-TR42).
-\item C-2. En los casos I y II ninguna rueda se levanta con el contrapeso de 35\,kN: la garra no trabaja en servicio y no se verifica a fatiga.
-\item C-3. Las dos garras de cada riel toman cada una su tiro. Para eso el juego vertical se iguala con lainas en las cuatro garras. Si una sola tomara todo el lado, el ala no verifica (DCR 1{,}32).
+\item C-1. Tiro: la tracción del vínculo de cada rueda en el Modelo estructural, por combinación. La punta del redler no apoya sobre la pila (Decisión interna D-CR7).
+\item C-2. En los casos I y II ninguna rueda se levanta: la garra no trabaja en servicio y no se verifica a fatiga.
+\item C-3. Una sola garra toma el tiro de las dos ruedas de su riel, en la misma combinación. No hace falta igualar el juego entre garras.
 \item C-4. El tiro entra al ala en el centro del contacto, con el carro corrido hacia afuera, y se reparte a 45° hasta el pie del radio del alma (Decisión interna D-TR23).
 \item C-5. La tensión longitudinal del HEB en la sección de la garra se toma del Modelo estructural, en la misma combinación, interpolada entre las estaciones del reporte.
 \end{itemize}
@@ -298,27 +298,27 @@ IRAM-IAS U 500-503 & F-24: ala del HEB ($e\le16$) y chapa de 1″ ($16<e\le40$)\
 \fill[gray!25] (-60,-11) rectangle (60,0); \draw (-60,-11) rectangle (60,0);
 \fill[gray!25] (-3.25,-70) rectangle (3.25,-11); \draw (-3.25,-70) -- (-3.25,-11) (3.25,-11) -- (3.25,-70);
 \fill[gray!10] (-28.6,0) rectangle (28.6,57.2); \draw (-28.6,0) rectangle (28.6,57.2); \node at (0,28) {barra □2¼″};
-\fill[green!30!gray!40] (35,-41.4) -- (104.1,-41.4) -- (104.1,60) -- (78.7,60) -- (78.7,-16) -- (35,-16) -- cycle;
-\draw (78.7,60) -- (78.7,-16) -- (35,-16) -- (35,-41.4) -- (104.1,-41.4) -- (104.1,60);
+\fill[green!30!gray!40] (35,-28.7) -- (91.4,-28.7) -- (91.4,60) -- (78.7,60) -- (78.7,-16) -- (35,-16) -- cycle;
+\draw (78.7,60) -- (78.7,-16) -- (35,-16) -- (35,-28.7) -- (91.4,-28.7) -- (91.4,60);
 \draw[red,thick,-stealth] (49.5,-16) -- (49.5,-2) node[midway,left] {$F$};
 \draw[|<->|] (15.25,-76) -- node[below] {$e_f=34{,}2$} (49.5,-76);
 \draw[|<->|] (49.5,-48) -- node[below] {$e_l=33{,}1$} (82.6,-48);
-\draw[|<->|] (110,-41.4) -- node[right] {$t=25{,}4$} (110,-16);
+\draw[|<->|] (98,-28.7) -- node[right] {$t=12{,}7$} (98,-16);
 \draw[|<->|] (-66,-11) -- node[left] {$t_f=11$} (-66,0);
-\node[right] at (104.1,30) {pierna, a la testera}; \node[below] at (60,-52) {labio con patín}; \node[left] at (-10,-45) {HEB 120};
+\node[right] at (91.4,30) {pierna, a la testera}; \node[below] at (60,-52) {labio con patín}; \node[left] at (-10,-45) {HEB 120};
 \end{tikzpicture}\\[2pt]{\footnotesize Corte transversal en la garra (mm). Geometría esquemática de la garra y de la testera: el carro no tiene CAD (Supuesto S-042).}\end{center}
 
 \section{Nomenclatura}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
-$F$ & Tiro de una garra, con $\nu$ & kN & Modelo estructural\\
-$L_p$ & Largo del patín & 500\,mm & Supuesto S-042\\
-$t$ & Espesor de la chapa de la garra (1″) & 25{,}4\,mm & Supuesto S-042\\
+$F$ & Tiro de las dos ruedas de un riel, sobre una garra, con $\nu$ & kN & Modelo estructural\\
+$L_p$ & Largo del patín & 150\,mm & Supuesto S-042\\
+$t$ & Espesor de la chapa de la garra (½″) & 12{,}7\,mm & Supuesto S-042\\
 $t_f$ & Espesor del ala del HEB 120 & 11\,mm & CAD (STEP 10.03)\\
 $e_f$ & Brazo del tiro hasta el pie del radio del alma & 34{,}2\,mm & CAD y C-4\\
-$L_{ef}$ & Largo de ala que colabora, $L_p+2e_f$ & 568\,mm & C-4\\
+$L_{ef}$ & Largo de ala que colabora, $L_p+2e_f$ & 218\,mm & C-4\\
 $e_l$ & Brazo del tiro hasta la cara de la pierna & 33{,}1\,mm & Supuesto S-042\\
-$e_p$ & Brazo del tiro hasta el plano medio de la pierna & 45{,}8\,mm & Supuesto S-042\\
-$F_y$ & Fluencia de F-24: ala / chapa de 1″ & 235 / 225\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$e_p$ & Brazo del tiro hasta el plano medio de la pierna & 39{,}5\,mm & Supuesto S-042\\
+$F_y$ & Fluencia de F-24: ala / chapa de ½″ & 235 / 235\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
 $\sigma_x$ & Tensión longitudinal del HEB en la garra & MPa & Modelo estructural (C-5)\\
 $\sigma_y$ & Flexión local transversal del ala & MPa & AISC F11\\
 $\sigma_{cp}$ & Tensión de comparación & MPa & ISO §5.3\\
@@ -327,36 +327,35 @@ $\phi$ & Factor de resistencia a flexión & 0{,}90 & Norma (AISC F1)\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Resumen de verificaciones}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r r c@{}}\toprule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l r r r r c@{}}\toprule
 Verificación & Combinación & Demanda & Capacidad & DCR & FS & \\\midrule
-Ala del HEB, flexión local bajo el patín (AISC F11) & IZQUIERDA, LC 90 & $133{,}7\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}63 & 2{,}1 & \okbox\\
-\textbf{Ala del HEB, tensión de comparación (ISO §5.3, control)} & CENTRADO, LC 90 & $205{,}4\,\mathrm{MPa}$ & $235\,\mathrm{MPa}$ & \textbf{0{,}87} & 1{,}4 & \okbox\\
-Labio de la garra, flexión (AISC F11) & IZQUIERDA, LC 90 & $27{,}6\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}14 & 9{,}8 & \okbox\\
-Pierna de la garra, tracción y flexión (AISC F11) & IZQUIERDA, LC 90 & $41{,}7\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}21 & 6{,}5 & \okbox\\
+Ala del HEB, flexión local bajo el patín (AISC F11) & RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91 & $34{,}1\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}16 & 8{,}3 & \okbox\\
+\textbf{Ala del HEB, tensión de comparación (ISO §5.3, control)} & CENTRADO, Pistón, LC 91 & $134{,}2\,\mathrm{MPa}$ & $235\,\mathrm{MPa}$ & \textbf{0{,}57} & 2{,}1 & \okbox\\
+Labio de la garra, flexión (AISC F11) & RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91 & $36{,}1\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}17 & 7{,}8 & \okbox\\
+Pierna de la garra, tracción y flexión (AISC F11) & RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91 & $45{,}4\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}21 & 6{,}2 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 {\footnotesize FS: factor de seguridad global limpio: fluencia sin $\phi$ sobre la tensión sin $\nu$.}
 
 \section{Demanda}
-\paso{Tiro máximo de una garra}{Mayor tracción de un vínculo de rueda. Es la que dimensiona el labio y la pierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\boxed{44{,}8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V19\_Roz: IZQUIERDA, LC 90, vínculo M508}
-\paso{Tiro en la combinación que gobierna el ala}{El ala se verifica con el tiro y la tensión longitudinal de una misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\boxed{39{,}0\,\mathrm{kN}}\qquad\sigma_x=\boxed{120{,}9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: CENTRADO, LC 90, vínculo M508}
+\paso{Tiro máximo sobre una garra}{Mayor suma de la tracción de las dos ruedas de un riel. Es la que dimensiona el labio y la pierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\boxed{4{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural RISA V22: RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91, vínculos M510 y M509}
+\paso{Tiro en la combinación que gobierna el ala}{El ala se verifica con el tiro y la tensión longitudinal de una misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\boxed{4{,}4\,\mathrm{kN}}\qquad\sigma_x=\boxed{114{,}1\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural: CENTRADO, Pistón, LC 91, vínculo M510}
 \section{Verificaciones}
-\chequeo{Ala del HEB, flexión local bajo el patín (AISC F11)}{IZQUIERDA, LC 90}{$133{,}7\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}63}{\okbox}
+\chequeo{Ala del HEB, flexión local bajo el patín (AISC F11)}{RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91}{$34{,}1\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}16}{\okbox}
 \paso{Flexión local del ala}{El ala trabaja como voladizo desde el pie del radio del alma. Se usa el tiro máximo de la garra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_y=\frac{6\,F\,e_f}{L_{ef}\,t_f^{\,2}}\\[2pt]
-\sigma_y=\frac{6\cdot44\,811\cdot34{,}2}{568\cdot11^2}=\boxed{133{,}7\,\mathrm{MPa}}\le\phi F_y=0{,}90\cdot235=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 con el módulo elástico; C-4}
-\chequeo{Ala del HEB, tensión de comparación (ISO §5.3, control)}{CENTRADO, LC 90}{$205{,}4\,\mathrm{MPa}$}{$235\,\mathrm{MPa}$}{0{,}87}{\okbox}
+\sigma_y=\frac{6\cdot4\,396\cdot34{,}2}{218\cdot11^2}=\boxed{34{,}1\,\mathrm{MPa}}\le\phi F_y=0{,}90\cdot235=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 con el módulo elástico; C-4}
+\chequeo{Ala del HEB, tensión de comparación (ISO §5.3, control)}{CENTRADO, Pistón, LC 91}{$134{,}2\,\mathrm{MPa}$}{$235\,\mathrm{MPa}$}{0{,}57}{\okbox}
 \paso{Tensión de comparación}{Tensiones con $\nu$ contra la fluencia sin dividir. Se toman con signos opuestos, que es lo más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp}=\sqrt{\sigma_x^2+\sigma_y^2+|\sigma_x\,\sigma_y|}\\[2pt]
-\sigma_{cp}=\sqrt{120{,}9^2+116{,}2^2+120{,}9\cdot116{,}2}=\boxed{205{,}4\,\mathrm{MPa}}\le F_y=235\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3; D-65}
-\chequeo{Labio de la garra, flexión (AISC F11)}{IZQUIERDA, LC 90}{$27{,}6\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}14}{\okbox}
+\sigma_{cp}=\sqrt{114{,}1^2+33{,}8^2+114{,}1\cdot33{,}8}=\boxed{134{,}2\,\mathrm{MPa}}\le F_y=235\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3; D-65}
+\chequeo{Labio de la garra, flexión (AISC F11)}{RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91}{$36{,}1\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}17}{\okbox}
 \paso{Flexión del labio en su raíz}{La unión labio–pierna es de penetración completa: gobierna el metal base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_l=\frac{6\,F\,e_l}{L_p\,t^{2}}\\[2pt]
-\sigma_l=\frac{6\cdot44\,811\cdot33{,}1}{500\cdot25{,}4^2}=\boxed{27{,}6\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; tabla J2.5}
-\chequeo{Pierna de la garra, tracción y flexión (AISC F11)}{IZQUIERDA, LC 90}{$41{,}7\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}21}{\okbox}
+\sigma_l=\frac{6\cdot4\,396\cdot33{,}1}{150\cdot12{,}7^2}=\boxed{36{,}1\,\mathrm{MPa}}\le\phi F_y=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; tabla J2.5}
+\chequeo{Pierna de la garra, tracción y flexión (AISC F11)}{RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91}{$45{,}4\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}21}{\okbox}
 \paso{Tracción y flexión de la pierna}{El tiro es excéntrico respecto del plano medio de la pierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_p=\frac{F}{L_p\,t}+\frac{6\,F\,e_p}{L_p\,t^{2}}\\[2pt]
-\sigma_p=\frac{44\,811}{500\cdot25{,}4}+\frac{6\cdot44\,811\cdot45{,}8}{500\cdot25{,}4^2}=\boxed{41{,}7\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, suma elástica (lado seguro)}
+\sigma_p=\frac{4\,396}{150\cdot12{,}7}+\frac{6\cdot4\,396\cdot39{,}5}{150\cdot12{,}7^2}=\boxed{45{,}4\,\mathrm{MPa}}\le\phi F_y=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11, suma elástica (lado seguro)}
 \section{Detalle y piezas}
 \begin{itemize}\itemsep0pt
-\item Cuatro garras, una por fuera de cada rueda. Gancho de chapa de 1″ F-24 con patín de 500\,mm; unión labio–pierna de penetración completa.
-\item Juego vertical bajo el ala igualado con lainas en las cuatro garras (C-3).
-\item Presión media sobre el patín: 4{,}2\,MPa. Luz del labio a las cabezas del empalme del riel: 2{,}1\,mm; de la pierna a la punta del ala: 14{,}8\,mm.
+\item Cuatro garras, una por fuera de cada rueda. Gancho de chapa de ½″ F-24 con patín de 150\,mm; unión labio–pierna de penetración completa.
+\item Presión media sobre el patín: 1{,}4\,MPa. Luz del labio a las cabezas del empalme del riel: 2{,}1\,mm; de la pierna a la punta del ala: 14{,}8\,mm.
 \end{itemize}
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}

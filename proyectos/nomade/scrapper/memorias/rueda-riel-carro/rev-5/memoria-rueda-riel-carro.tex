@@ -380,10 +380,10 @@ C_1=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b}
 
 \begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
-A (x−, z=+750) & 37{,}8 & 46{,}9 & 43{,}8 & 45{,}4 & 0{,}57 & 0{,}77 & 0{,}60 & 7{,}8 & -36{,}07\\
-B (x−, z=−750) & 7{,}1 & 13{,}3 & 11{,}2 & 10{,}9 & 0{,}14 & 0{,}20 & 0{,}15 & 7{,}3 & 1{,}66\\
-C (x+, z=−750) & 7{,}6 & 13{,}8 & 11{,}7 & 11{,}3 & 0{,}14 & 0{,}20 & 0{,}16 & 7{,}6 & 1{,}59\\
-D (x+, z=+750) & 37{,}3 & 46{,}3 & 43{,}3 & 44{,}8 & 0{,}57 & 0{,}76 & 0{,}59 & 7{,}3 & -35{,}52\\
+A (x−, z=+750) & 37{,}8 & 46{,}9 & 43{,}8 & 45{,}4 & 0{,}57 & 0{,}77 & 0{,}60 & 8{,}0 & -36{,}22\\
+B (x−, z=−750) & 7{,}1 & 13{,}3 & 11{,}2 & 10{,}9 & 0{,}14 & 0{,}20 & 0{,}15 & 7{,}7 & 1{,}66\\
+C (x+, z=−750) & 7{,}6 & 13{,}8 & 11{,}7 & 11{,}3 & 0{,}14 & 0{,}20 & 0{,}16 & 8{,}2 & 1{,}59\\
+D (x+, z=+750) & 37{,}3 & 46{,}3 & 43{,}3 & 44{,}8 & 0{,}57 & 0{,}76 & 0{,}59 & 7{,}4 & -35{,}85\\
 \bottomrule\end{tabular}\end{center}
 {\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y desgaste; D = Demag, F = FORVIS Ø200. Último: empuje hacia arriba con la rueda apoyada (positivo levanta la barra).}
 
@@ -427,8 +427,8 @@ E_{max}=\boxed{1{,}66\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; C-3}{\begi
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[-latex,very thick,bad] (1.2,0.9) -- (1.2,1.6) node[right,font=\scriptsize] {$\mu H-N$};\end{tikzpicture}}
-\pasofig{Giro de traslación sobre las pestañas}{Con 4 ruedas motrices (2 por testera), lo que el riel $z=-750$ pide en X y no le dan sus motores gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+H_g\\[2pt]
-H_g=\boxed{5{,}05\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{Memoria de potencia del carro; criterio C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\pasofig{Giro de traslación sobre las pestañas}{Los 2 motores van en el riel $z=+750$ (Decisión interna D-TR60). Lo que el otro riel pide en X gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+H_g\\[2pt]
+H_g=\boxed{5{,}27\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{Memoria de potencia del carro; criterio C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};

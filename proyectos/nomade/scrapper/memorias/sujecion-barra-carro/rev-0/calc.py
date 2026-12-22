@@ -85,7 +85,7 @@ FU_NUT = AB * RM_MAX / (0.6 * A_SN * (M_T - P_R))
 
 # ---------------- demanda por combinación y por riel (RISA ×ν, tal como sale)
 # giro de traslación del carro (memoria de potencia del carro, criterio C-5 / I-T5, D-TR22): lo que el riel z = −750 pide en X
-# menos lo que le dan sus 2 motores (F/2; 4 motrices, D-TR20) lo toman las pestañas, por eje. Se suma al |V_Z| de RISA (mismo signo, lado seguro).
+# (sin motores propios: los 2 van en el riel z = +750, D-TR60) lo toman las pestañas, por eje. Se suma al |V_Z| de RISA (mismo signo, lado seguro).
 TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)   # I-2 y II-2: carro en traslación
 MU_T, T_V, B_E = 0.03, 1.5, 2.5                        # ISO 5049-1 §3.2.5 b); trocha y entre ejes del carro [m] (D-TR22)
 EXC = tuple(range(8, 14)) + tuple(range(18, 42)) + tuple(range(97, 121))   # I-1, II-1 y II-1 _Roz: carro quieto excavando
@@ -97,9 +97,8 @@ def giro(p, lc):
         mn = RIEL['z = −750']
         return max(0.0, abs(sum(e[m][1] for m in mn)) - MU_A * sum(max(e[m][0], 0.0) for m in mn)) * T_V / B_E * 1e3
     sg = 1.0 if sum(v[1] for v in e.values()) >= 0 else -1.0
-    F = abs(sum(v[1] for v in e.values())) + MU_T * sum(v[0] for v in e.values())
     mn = RIEL['z = −750']
-    return abs(sum(e[m][1] for m in mn) + sg * MU_T * sum(e[m][0] for m in mn) - sg * F / 2) * T_V / B_E * 1e3   # N, sin ν
+    return abs(sum(e[m][1] for m in mn) + sg * MU_T * sum(e[m][0] for m in mn)) * T_V / B_E * 1e3   # N, sin ν
 
 def filas():
     for p in C:
@@ -367,9 +366,9 @@ Geometría: el borde superior de la chapa queda """ + fm(y_pest - H_P, 1) + r"""
 \section{Demanda}
 Las fuerzas salen de los vínculos de rueda de RISA (M508 a M511), tal como las reporta el modelo, para cada combinación de los casos I, II y III y para cada riel. Las combinaciones 69 a 93 son de vuelco (estabilidad) y no entran.
 """,
-paso('Giro de traslación sobre las pestañas', al(r"H_g=\frac{\left|\,\Sigma V_X^{-}+s\,\mu_t\,\Sigma P^{-}-s\,F/2\,\right|\,t}{b_e}\ \text{(traslación)}", r"H_g=\frac{\max\left(0,\ |\Sigma V_X^{-}|-\mu_a\,\Sigma P^{-}\right)t}{b_e}\ \text{(excavación)}", r"H_{g,max}=\boxed{" + kN(HG_MAX) + r"}\ \text{por eje, sin }\nu"),
+paso('Giro de traslación sobre las pestañas', al(r"H_g=\frac{\left|\,\Sigma V_X^{-}+s\,\mu_t\,\Sigma P^{-}\,\right|\,t}{b_e}\ \text{(traslación)}", r"H_g=\frac{\max\left(0,\ |\Sigma V_X^{-}|-\mu_a\,\Sigma P^{-}\right)t}{b_e}\ \text{(excavación)}", r"H_{g,max}=\boxed{" + kN(HG_MAX) + r"}\ \text{por eje, sin }\nu"),
      'Memoria de potencia del carro (criterios C-5 y C-6); Decisión interna D-TR22',
-     'Con 4 ruedas motrices, lo que el riel $z=-750$ pide en X y no le dan sus 2 motores ($F/2$) gira el carro; lo toman las pestañas. $t=1{,}5$\\,m: trocha; $b_e=2{,}5$\\,m: entre ejes. En traslación (LC 14, 15, 42 a 45 y 121 a 124). En excavación (LC 8 a 13, 18 a 41 y 97 a 120) el carro está quieto: lo que el riel $z=-750$ no sostiene por adherencia ($\\mu_a=0{,}25$, ISO §3.3.4) pasa como par a las pestañas (criterio C-6).'),
+     'Los 2 motores van en el riel $z=+750$ (D-TR60). Lo que el otro riel pide en X gira el carro; lo toman las pestañas. $t=1{,}5$\\,m: trocha; $b_e=2{,}5$\\,m: entre ejes. En traslación (LC 14, 15, 42 a 45 y 121 a 124). En excavación (LC 8 a 13, 18 a 41 y 97 a 120) el carro está quieto: lo que el riel $z=-750$ no sostiene por adherencia ($\\mu_a=0{,}25$, ISO §3.3.4) pasa como par a las pestañas (criterio C-6).'),
 paso('Empuje lateral máximo', al(r"H=\max_i |V_{Z,i}|+\nu\,H_g", r"H=" + kN(GH['Hr']) + "+" + fm(GH['nu'], 2) + r"\cdot" + kN(GH['hg']), r"H=\boxed{" + kN(GH['H']) + "}"), 'Modelo estructural: ' + lcn(GH) + '; criterio C-5',
      'Mayor fuerza transversal de una rueda sobre su riel, con el giro sumado con el mismo signo (lado seguro).'),
 paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big|", r"F_x=\boxed{" + kN(GZ['Fx']) + "}"), 'Modelo estructural: ' + lcn(GZ),

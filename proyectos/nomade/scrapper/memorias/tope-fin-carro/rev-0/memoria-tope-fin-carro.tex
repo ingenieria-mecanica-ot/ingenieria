@@ -335,9 +335,9 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \draw[thin] (77.05,0) -- (77.05,-35); \draw[|<->|,thin] (19.05,-25) -- node[below] {58} (77.05,-25);
 \draw[|<->|,thin] (-120,57.15) -- node[left] {6,8} (-120,63.9);
 \end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). La chapa va sobre el ala, en el tramo sin barra; cotas desde la cara interior de la chapa. El paragolpes va entre la carcasa y la chapa, en la banda de contacto (no se dibuja; Supuesto S-057).}\end{center}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & 106{,}3\,kN & Modelo estructural (Rueda Der - Centro Izquierdo · Tensores, LC 66)\\
-$n_m$, $i$ & Motor a 50\,Hz y reducción & 1420\,rpm; 49,64 & Fabricante (Lentax F1T3)\\
+$n_m$, $i$ & Motor a 50\,Hz y reducción & 1400\,rpm; 44,23 & Fabricante (Lentax F2T3)\\
 $f_{max}$ & Frecuencia máxima del variador del carro & 60\,Hz & Supuesto S-056\\
 $t\times b$ & Chapa del tope & 19{,}05 × 120\,mm & Decisión interna D-TR53\\
 $t_c$; $d_c$, $d_{c,s}$ & Cartela central: espesor; ancho en la línea del ala y en el borde de arriba & 19{,}1; 58, 30\,mm & Decisión interna D-TR53\\
@@ -346,7 +346,7 @@ $e$ & Alto de la chapa sobre el ala superior & 120\,mm & Decisión interna D-TR5
 $l_g$, $x_p$ & Luz barra–chapa; cara de la chapa a la punta del HEB & 13, 87\,mm & Decisión interna D-TR53\\
 $w$ & Filete de la chapa y la cartela sobre el ala & 9\,mm & Decisión interna D-TR53\\
 \bottomrule\end{tabularx}\end{center}
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $h_b$ & Barra □2¼″ sobre el ala & 57{,}15\,mm & CAD\\
 $l_l$ & HEB sin barra en la punta & 100\,mm & CAD (Decisión interna D-TR48)\\
 $s_c$ & Luz carcasa DRS–cabeza de la barra & 6{,}8\,mm & Fabricante (STEP DRS 200)\\
@@ -423,10 +423,10 @@ F=\boxed{26{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4;
 F_u=1{,}2\cdot26{,}6\,\mathrm{kN}\\[2pt]
 F_u=\boxed{31{,}9\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 (caso III); Decisión interna D-65}
 \paso{Velocidad del carro}{Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}\\[2pt]
-v=\frac{1420}{49{,}64}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{60}{50}\\[2pt]
-v=\boxed{0{,}36\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.7; Supuesto S-056}
+v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{60}{50}\\[2pt]
+v=\boxed{0{,}40\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.7; Supuesto S-056}
 \paso{Energía a absorber por el paragolpes}{Masa del carro con el redler en servicio y la parte que llega a un riel: dato para el Proveedor del paragolpes (S-057).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}m=\frac{\sum P_{94}}{g}=\frac{107{,}8\,\mathrm{kN}}{9{,}81}=\boxed{10\,984\,\mathrm{kg}},\quad f_r=\boxed{83{,}1\,\%}\\[2pt]
-E_k=\tfrac12\,m\,f_r\,v^2=\tfrac12\cdot10\,984\cdot0{,}831\cdot0{,}359^2=\boxed{590\,\mathrm{J}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.7; Modelo estructural (LC 94, Izquierda · Piston); Decisión interna D-TR51}
+E_k=\tfrac12\,m\,f_r\,v^2=\tfrac12\cdot10\,984\cdot0{,}831\cdot0{,}398^2=\boxed{722\,\mathrm{J}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.7; Modelo estructural (LC 94, Izquierda · Piston); Decisión interna D-TR51}
 \paso{Posición de la rueda al tocar}{Contacto directo carcasa–chapa: el eje de la rueda queda 157 mm antes del final de la barra y la pestaña no toca la chapa. El espesor del paragolpes aleja más la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c-l_g=170-13=\boxed{157\,\mathrm{mm}}\\[2pt]
 l_c-r_p=\boxed{46{,}4\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{CAD; Fabricante; C-9}
 \section{Verificaciones}

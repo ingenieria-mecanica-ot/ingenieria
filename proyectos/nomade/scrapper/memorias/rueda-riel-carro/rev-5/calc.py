@@ -34,7 +34,7 @@ MU = 0.25                     # FEM 2-2.2.5 (I-3, pestaña contra el costado de 
 assert clase(T_C) == 'T6' and c2(T_C) == 1.0 and abs(b - 51.15) < 0.01 and PL['Demag DRS 200 (GGG 70)'] == 5.6 and PL['FORVIS (262 BHN)'] == 7.2 and PL_B == 5.0
 
 # ---------------- giro de traslación (memoria de potencia del carro, criterio C-5 = I-T5): lo que el riel z = −750 pide en X
-# menos lo que le dan sus 2 motores (F/2, 4 motrices, D-TR20) gira el carro y lo toman las pestañas, por eje; se suma al |V_Z| de RISA (lado seguro)
+# (sin motores propios: los 2 van en el riel z = +750, D-TR60) gira el carro y lo toman las pestañas, por eje; se suma al |V_Z| de RISA (lado seguro)
 TRAS = (14, 15, 42, 43, 44, 45)                 # I-2 y II-2: carro en traslación
 MU_T, T_V, B_E, MENOS = 0.03, 1.5, 2.5, ('M509', 'M510')   # ISO §3.2.5 b); trocha y entre ejes (m); ruedas del riel z = −750
 HG = {}
@@ -43,8 +43,7 @@ for p in d:
         if str(lc) not in d[p]['E']['M508']: continue
         e = {m: [x / NU(lc) for x in d[p]['E'][m][str(lc)]['I']] for m in RUEDA}
         sg = 1.0 if sum(v[1] for v in e.values()) >= 0 else -1.0
-        F = abs(sum(v[1] for v in e.values())) + MU_T * sum(v[0] for v in e.values())
-        HG[(p, lc)] = abs(sum(e[m][1] for m in MENOS) + sg * MU_T * sum(e[m][0] for m in MENOS) - sg * F / 2) * T_V / B_E
+        HG[(p, lc)] = abs(sum(e[m][1] for m in MENOS) + sg * MU_T * sum(e[m][0] for m in MENOS)) * T_V / B_E
 HGMAX = max(HG.values())
 
 # ---------------- cargas por rueda (sin ν, D-TR10)
@@ -238,7 +237,7 @@ Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D
    + paso('Roce de la pestaña', al(r"E=\mu\,H-N", r"E_{max}=\boxed{" + fm(up['up'], 2) + r"\kN}"), 'FEM 2-2.2.5; C-3',
           f"Empuje hacia arriba sobre la barra con la rueda apoyada, rueda {RUEDA[up['m']]}. Con $\\mu=0{{,}}3$: {fm(up['upmu'][0.3], 2)}\\,kN; con 0,5: {fm(up['upmu'][0.5], 2)}\\,kN.", picto('up'))
    + paso('Giro de traslación sobre las pestañas', al(r"H=|V_Z|+H_g", r"H_g=\boxed{" + fm(HGMAX, 2) + r"\kN}\ \text{por eje}"), 'Memoria de potencia del carro; criterio C-5',
-          "Con 4 ruedas motrices (2 por testera), lo que el riel $z=-750$ pide en X y no le dan sus motores gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.", picto('up'))
+          "Los 2 motores van en el riel $z=+750$ (Decisión interna D-TR60). Lo que el otro riel pide en X gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.", picto('up'))
    + r"""
 
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
