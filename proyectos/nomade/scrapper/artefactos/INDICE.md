@@ -3,7 +3,7 @@
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
 ## Operación y ciclos de fatiga del puente (22 dic 2026)
-https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797957993-1d3d. Criterio definido (D-125, D-127 y D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
+https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797958440-1df6. Criterio definido (D-125, D-127 y D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
 
 ## Artefacto único del Puente (desde el 14 dic 2026)
 Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, Carro, Puente) y siempre se actualiza el mismo.
