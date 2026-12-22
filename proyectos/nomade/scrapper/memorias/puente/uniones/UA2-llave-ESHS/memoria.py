@@ -121,7 +121,7 @@ A(r"""\section{Normas y criterios de cálculo}
 \begin{tabular}{@{}p{3.6cm}p{6.2cm}p{5.4cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
 AISC 360-22 & J2.4, J3.3--J3.11a, t.~J3.1M, J3.2, J3.3M, J3.4M; J4.1--J4.3; F11 & Rige la resistencia (LRFD)\\
 ISO 5049-1:1994 & §6.3.1, §6.3.2, t.~12--15; §7.2.1, §7.3, t.~18 (W12, 451), t.~21, t.~24 & Cargas (×$\nu$), control lado a lado y fatiga (rige la fatiga)\\
-IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
+IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Interpretaciones (pendientes de aprobación)}
@@ -254,7 +254,7 @@ La geometría se mide en el STEP del CAD (10.03, 7 dic 2026): contornos de ES y 
 
 A(tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen',
         ['Chapas ES y HS & F-24 (IRAM-IAS U 500-42, $e\\le16$~mm) & 235 & 360 & Decisión interna D-94',
-         'Columnas CUP-E, CUP-H & Tubo 80×80×6,35, U 500-218 grado I & 205 & 310 & Decisión interna D-94',
+         'Columnas CUP-E, CUP-H & Tubo 80×80×6,35, U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119',
          'Bulones & ISO 898-1 clase 10.9, M20 & 900 ($R_{p0,2}$) & 1000 & ISO 5049-1 §6.3.1.3',
          'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'],
         '@{}p{3.0cm}p{4.9cm}ccp{2.9cm}@{}', 'Materiales.'))
@@ -543,7 +543,7 @@ I-ESHS4 & Interacción lineal de flexión de chapas; HS sin acción compuesta. &
 \begin{enumerate}[nosep]
 \item AISC 360-22, \emph{Specification for Structural Steel Buildings}, 1 ago 2022.
 \item ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}.
-\item IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\item IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 \item RISA-3D, modelo Scrapper V19 (corridas V19\_Roz y V19\_V2).
 \item CAD 10.03 Scrapper, STEP del 7 dic 2026.
 \end{enumerate}

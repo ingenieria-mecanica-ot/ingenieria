@@ -124,3 +124,6 @@ Cada fila es un punto distinto, con su tensión. No se traslada la categoría de
 | Chapas de una junta de deslizamiento crítico | Bruta | 2.1, B | W1 o W2 |
 | Bulón a corte en junta de fricción | No se verifica a fatiga | — | §7.3 |
 | Bulón a tracción (bridas) | Tracción más palanca sobre el área neta | 8.5, G | — |
+
+## Aviso del hilo «Definir ciclos de fatiga del puente» (22 dic)
+Norma, rango y cantidad de ciclos siguen sin definir por el responsable. Ese hilo informa que las pasadas del carro en la vida son 9,7e5 y no 4,88e5 (el contador del simulador se reinicia al reponer la pila; recuento en PR 48, `operacion/ciclos/`). Afecta a `lib/base.py` (`ciclos()`) y a la memoria de UA-5. No se corrige acá hasta que se cierre la definición.

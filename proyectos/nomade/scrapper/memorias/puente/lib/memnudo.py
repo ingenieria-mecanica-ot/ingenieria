@@ -50,7 +50,7 @@ def p_rotura(r, g, cid):
              'AISC 360-22 t.D3.1, caso 5', '$L_{ov}$: solape del tubo sobre la chapa, medido en el CAD.'),
         paso('Resistencia a la rotura', al(rf"\phi R_n &= 0{{,}}75\,F_u\,U\,A_n = 0{{,}}75\cdot{fm(B.FU_TUBO,0)}\cdot{fm(x['Ae'],0)}/1000 = \boxed{{{fm(x['cap'],1)}\kN}}",
                                            rf"U_{{AISC}} &= {fm(T,1)}/{fm(x['cap'],1)} = \boxed{{{fm(x['dcr'],3)}}}\quad(\text{{sin }}\phi:\ {fm(x['dcr']*0.75,3)})"),
-             'AISC 360-22 D2-2, D3-1', 'Tubo IRAM-IAS U 500-218 grado I (Decisión interna D-94).'),
+             'AISC 360-22 D2-2, D3-1', 'Tubo IRAM-IAS U 500-2592 TE-20 (Decisión interna D-119).'),
         paso('Control ISO', al(rf"\sigma &= T/A_n = {fm(sig,1)}\MPa,\quad U_{{ISO}} = \sigma/F_y = \boxed{{{fm(sig/B.FY_TUBO,3)}}},\quad n = \nu/U_{{ISO}} = {fm(nu/(sig/B.FY_TUBO),2) if sig else '\\infty'}"),
              'ISO 5049-1 §5.3', 'Tensión $\\times\\nu$ contra $F_y$ sin dividir (Decisión interna D-65).')]
 
@@ -101,7 +101,7 @@ def p_corte_pared(r, g, cid):
                  r'CAD; AISC 360-22 B4.2 ($t_d = 0{,}93\,t$)', 'Cuatro planos de corte en las paredes del tubo, uno por filete de la ranura.'),
             paso('Resistencia al corte', al(rf"\phi R_n &= \min(1{{,}}00\cdot 0{{,}}6F_yA_v;\ 0{{,}}75\cdot 0{{,}}6F_uA_v) = \min({fm(x['fl'],1)};\ {fm(x['ro'],1)}) = \boxed{{{fm(x['cap'],1)}\kN}}",
                                             rf"U &= |N|/\phi R_n = {fm(x['dem'],1)}/{fm(x['cap'],1)} = \boxed{{{fm(x['dcr'],3)}}}"),
-                 'AISC 360-22 J4.2 (J4-3, J4-4)', f"Tubo sin costura grado I (IRAM-IAS U 500-218): $F_y$ {fm(x['Fy'],0)}, $F_u$ {fm(x['Fu'],0)} MPa; rige la {x['rige']}.")]
+                 'AISC 360-22 J4.2 (J4-3, J4-4)', f"Tubo con costura TE-20 (IRAM-IAS U 500-2592): $F_y$ {fm(x['Fy'],0)}, $F_u$ {fm(x['Fu'],0)} MPa; rige la {x['rige']}.")]
 
 
 def p_interfaz(r, g, cid):
@@ -286,7 +286,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         'AISC Design Guide 29 (2014) & §4.2, §5.1 & Fuerzas de interfaz (UFM), Whitmore, ductilidad de filetes, borde',
         'AISC Design Guide 24 (2010) & t.~7-2, 8-2 y 9-2 & Soluciones cerradas de líneas de fluencia de paredes de tubos (AISC 360-22 K2.3 y J10.10)',
         'ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10, §7.2.1, §7.2.2, §7.3, t.18, t.21, t.24 & Control estático y fatiga (rige la fatiga)',
-        'IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas F-24'],
+        'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas F-24'],
         '@{}p{3.2cm}p{5cm}p{6.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -302,7 +302,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 """)
     # 3 datos
     mat = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', [
-        'Tubos (cordón, columna, barras) & IRAM-IAS U 500-218 grado I & 205 & 310 & Decisión interna D-94',
+        'Tubos (cordón, columna, barras) & IRAM-IAS U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119',
         'Chapas de nudo & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94',
         'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'], '@{}p{4cm}p{4.2cm}ccp{3cm}@{}', 'Materiales.')
     car = tabla(r'Chapa & Barra & $\theta$ [°] & $e_b$ & $e_c$ & $L_{ov}$ & $l_b$ & $l_c$ & $b_W$', [

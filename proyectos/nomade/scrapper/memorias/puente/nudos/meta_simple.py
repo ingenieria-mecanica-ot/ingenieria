@@ -39,7 +39,7 @@ SUPUESTOS = [
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
 ]
 
-DATOS = r"""Nudo sin chapas: la barra se suelda con filete perimetral de 6~mm (electrodo E70) sobre la cara del tubo o del perfil que la recibe. Secciones y ángulos del modelo estructural; disposición de las piezas del STEP del CAD (7 dic 2026). Tubos IRAM-IAS U 500-218 grado I ($F_y = 205$, $F_u = 310$~MPa) con espesor de diseño $0{,}93\,t$.
+DATOS = r"""Nudo sin chapas: la barra se suelda con filete perimetral de 6~mm (electrodo E70) sobre la cara del tubo o del perfil que la recibe. Secciones y ángulos del modelo estructural; disposición de las piezas del STEP del CAD (7 dic 2026). Tubos IRAM-IAS U 500-2592 TE-20 ($F_y = 220$, $F_u = 310$~MPa) con espesor de diseño $0{,}93\,t$.
 
 """
 

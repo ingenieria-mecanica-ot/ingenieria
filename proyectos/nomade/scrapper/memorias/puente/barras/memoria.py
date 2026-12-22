@@ -74,7 +74,7 @@ d.add(r"""
     'ISO 5049-1:1994 & §5.3; §7.2.1; §7.2.2; t.18; t.20; t.21 & Rige: tensión de comparación y fatiga',
     'ANSI/AISC 360-22 & cap.~C, D, E, F, H; B4.2 & Control: code check del modelo; espesor de diseño de tubos',
     'CIRSOC 301-2018 & Ap.~3, ec.~(3.1), t.~3.1 & Control de fatiga de los extremos libres',
-    'IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfiles F-24'],
+    'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas y perfiles F-24'],
     '@{}p{3.4cm}p{4.6cm}p{7cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -121,7 +121,7 @@ El puente tiene 20,5~m de luz y 1,85~m de alto entre ejes de cordones, en dos mi
 """ + tabla('Perfil & $b$ & $t$ & $t_d=0{,}93\\,t$ & $A$ & $S$ & $W_t$ & $F_y$', sec_f, '@{}lrrrrrrr@{}',
             'Secciones de cálculo (mm, mm², cm³, MPa). Tubos: radio exterior $2t$, interior $t$ (Supuesto S-046); propiedades con $t_d$. HEB: $S$ fuerte / débil (Supuesto S-047).') + r"""
 \begin{itemize}[nosep]
-\item Tubos sin costura IRAM-IAS U 500-218 grado~I: $F_y = 205$~MPa, $F_u = 310$~MPa; espesor de diseño $t_d = 0{,}93\,t$. \hfill\textit{Decisión interna D-94; AISC 360-22 B4.2}
+\item Tubos con costura IRAM-IAS U 500-2592 TE-20: $F_y = 220$~MPa, $F_u = 310$~MPa; espesor de diseño $t_d = 0{,}93\,t$. \hfill\textit{Decisión interna D-119; AISC 360-22 B4.2}
 \item Riel HEB 120 y chapas F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa hasta 16~mm, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
 \item Soldaduras de calidad especial (K3 de la ISO), electrodo E70. \hfill\textit{Decisión interna D-94}
 \end{itemize}
@@ -216,7 +216,7 @@ d.add(r"\subsection{Control AISC 360-22: code check del modelo}" + "\n" + paso(
     'Paso del code check al material del proyecto',
     al(r"UC' &= UC\cdot\max\!\left(1;\ \frac{F_{y,\text{modelo}}}{F_y}\right),\quad U_{\text{sin}\,\phi} = UC'\cdot\phi,\quad n = \frac{\nu}{U_{\text{sin}\,\phi}}"),
     'Modelo estructural (material «IRAM-IAS U 500-2592», $F_y$ 220 MPa); Decisión interna D-68',
-    'El modelo calcula con $F_y = 220$~MPa. Para los tubos ($F_y$ 205) el UC se aumenta en $220/205$; nunca se reduce.') +
+    'El modelo calcula con $F_y = 220$~MPa, igual que el grado TE-20 de los tubos.') +
     tabla('Grupo & Barra & Carro & LC & Ec. & $UC$ & $UC\'$ & sin $\\phi$ & $n$', uc_f, '@{}p{4.2cm}cccccccc@{}',
           'Mayor code check de cada grupo (casos I a III).', size='footnotesize'))
 
@@ -255,7 +255,7 @@ legend pos=north west,legend style={font=\scriptsize},grid=both,grid style={blac
 \addplot[thick,bad,dashed] coordinates {""" + serie('C compresion K4') + r"""}; \addlegendentry{K4 compresión}
 \addplot[only marks,mark=*,mark size=1.6pt,acero] coordinates {""" + pts + r"""}; \addlegendentry{peor punto de cada grupo}
 \addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(""" + f"{R_hoy['kappa']:.3f},{abs(R_hoy['smax']):.2f}" + r""")}; \addlegendentry{extremos R-ALA y cartelas}
-\addplot[black!50,dotted,thick] coordinates {(-1,136.7) (1,136.7)}; \addlegendentry{techo tubos $205/1{,}5$}
+\addplot[black!50,dotted,thick] coordinates {(-1,146.7) (1,146.7)}; \addlegendentry{techo tubos $220/1{,}5$}
 \end{axis}\end{tikzpicture}
 \caption{Curvas de la ISO 5049-1 (clase C, Fe 360) con los puntos verificados.}\end{figure}
 """)

@@ -124,7 +124,7 @@ d.add(r"""\section{Normas y documentos}
     r'AISC 360-22 & J3.3 (t.J3.3M), J3.4, J3.5 (t.J3.4M), J3.6, J3.7 (t.J3.2), J3.8, J3.9 (t.J3.1M), J3.10, J3.11a, J4.1, J4.2, J4.3, J4.5 con F11.1, H2, J2.4 (t.J2.5) & Rige',
     r'ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16); §7.2.1, §7.3 (t.18: W12, W21, 442, 443; t.21; t.24) & Cargas, control y fatiga',
     r'IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas',
-    r'IRAM-IAS U 500-218:2004 & t.2: tubo grado I; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-94) & Material del larguero'],
+    r'IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero'],
     '@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}', 'Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.') + r"""
 \textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control y fatiga), D-06 (superficies sin granallar), precarga 155\,kN (ISO 5049-1 t.14, decisión del 9 dic) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
@@ -218,7 +218,7 @@ d.add(tabla('Dato & Símbolo & Valor & Origen', [
     r'Separación entre planos medios de las HI (libre / apretado) & $s_o$ / $s_c$ & ' + f'{fm(K.S_HI, 2)} / {fm(K.S_HIc, 2)} mm & CAD / $t^{{EI}}+t^{{HI}}$',
     r'Agarre (juego cerrado) & $l_g$ & ' + f'{fm(K.L_G, 1)} mm & CAD',
     r'Chapas F-24: fluencia / rotura & $F_y$ / $F_u$ & ' + f'{fm(K.FY, 0)} / {fm(K.FU, 0)} MPa & D-94 (IRAM-IAS U 500-42 t.1)',
-    r'Larguero 120$\times$120$\times$6,35 grado I & $F_y^{L}$ / $F_u^{L}$ / $t^{L}_d$ & ' + f'{fm(K.FYT, 0)} / {fm(K.FUT, 0)} MPa / {fm(K.T_TUBO_D, 2)} mm & D-94; AISC B4.2',
+    r'Larguero 120$\times$120$\times$6,35 TE-20 & $F_y^{L}$ / $F_u^{L}$ / $t^{L}_d$ & ' + f'{fm(K.FYT, 0)} / {fm(K.FUT, 0)} MPa / {fm(K.T_TUBO_D, 2)} mm & D-119; AISC B4.2',
     r'Bulón M20 10.9: área / sección resistente & $A_b$ / $A_s$ & ' + f'{fm(K.A_B, 1)} / {fm(K.A_S, 0)} mm$^2$ & $\\pi d^2/4$; ISO 5049-1 t.14',
     r'Precarga & $F$ ($=T_b$) & ' + f'{kN(K.F_PRE, 0)} kN & ISO 5049-1 t.14; decisión 9 dic',
     r'Límite 0,2\,\% del bulón & $R_{p0,2}$ & 900 MPa & ISO 5049-1 §6.3.1.3',
@@ -472,7 +472,7 @@ d.add(r"""\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de 
 \begin{itemize}[nosep,leftmargin=1.3em]
 \item AISC 360-22, \emph{Specification for Structural Steel Buildings}, 2022.
 \item ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}.
-\item IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\item IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 \end{itemize}
 """)
 

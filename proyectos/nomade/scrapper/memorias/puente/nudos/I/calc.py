@@ -24,7 +24,7 @@ NUDOS = ['N396', 'N397', 'N398', 'N399']
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 E = 200000.0
 FY_P = B.FY_F24          # chapas y HEB (F-24, e ≤ 16 mm): 235 MPa (D-94)
-FY_T = B.FY_TUBO         # tubos grado I: 205 MPa (D-94)
+FY_T = B.FY_TUBO         # tubos TE-20: 220 MPa (D-119)
 
 # ---------------------------------------------------------------- geometría (STEP del 7 dic 2026, mm)
 G = dict(

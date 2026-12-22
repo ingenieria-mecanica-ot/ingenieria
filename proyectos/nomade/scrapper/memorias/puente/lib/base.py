@@ -7,7 +7,7 @@ Fuentes (registro del subproyecto):
   - Factores D-65/D-66: las combinaciones de RISA ya traen ν (I 1,5; II 1,33; III 1,2). ISO: σ(×ν)
     contra la resistencia sin dividir. AISC: ×ν contra φ·Rn. FS global limpio = ν / U.
   - Fatiga D-52 (clase C), curvas ISO 5049-1 t.20/t.21 leídas en fatiga-barras/rev-9-desde-cero.
-    Techo D-101: σD ≤ Fy/ν_I (tubo grado I 205/1,5 = 136,7 MPa; F-24 235/1,5 = 156,7 MPa).
+    Techo D-101: σD ≤ Fy/ν_I (tubo TE-20 220/1,5 = 146,7 MPa; F-24 235/1,5 = 156,7 MPa).
 """
 import importlib.util, json
 from pathlib import Path

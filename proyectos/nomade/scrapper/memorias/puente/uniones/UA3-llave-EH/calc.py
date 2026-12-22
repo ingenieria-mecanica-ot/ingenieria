@@ -66,7 +66,7 @@ dyc = abs(ycen_b - ycen_p)                                     # 6: bulones resp
 
 # materiales y bulonería (D-94, D-93, t.J3.2, t.J3.1M, ISO t.14)
 FyP, FuP = B.FY_F24, B.FU_F24                                  # chapas E y H F-24 (t ≤ 16)
-FyT, FuT = B.FY_TUBO, B.FU_TUBO                                # columna 80×80×6,35 grado I
+FyT, FuT = B.FY_TUBO, B.FU_TUBO                                # columna 80×80×6,35 TE-20
 tT = B.K_T * 6.35                                              # espesor de diseño 0,93·t
 Ab = math.pi * d ** 2 / 4
 Fnv, Fnt = 470.0, 780.0                                        # Group 150, rosca no excluida (N)
@@ -409,7 +409,7 @@ A(r"""\section{Normas, criterios e interpretaciones}
 ANSI/AISC 360-22 & J2.2, J2.4, J3.1--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.5, D3 (t.D3.1), E3, K1.3 & Rige: resistencias (LRFD)\\
 AISC Design Guide 24 & t.~7-2 & Pared del tubo bajo chapa longitudinal (K1.3)\\
 ISO 5049-1:1994 & §5.3, §6.1 (t.10), §6.3.1 (t.12--t.14), §6.3.2, §7.2.1, §7.3 (t.18, t.21, t.24) & Control estático y fatiga (rige la fatiga)\\
-IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24; tubos grado I\\
+IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -488,7 +488,7 @@ A('\n'.join(cut) + '\n')
 
 A(tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen',
         [f'Chapas E y H & F-24 (IRAM-IAS U 500-42) & {fm(FyP, 0)} & {fm(FuP, 0)} & Decisión interna D-94',
-         f'Columnas 80$\\times$80$\\times$6,35 & U 500-218 grado I, $t_d = 0{{,}}93\\,t = {fm(tT, 2)}$~mm & {fm(FyT, 0)} & {fm(FuT, 0)} & Decisión interna D-94',
+         f'Columnas 80$\\times$80$\\times$6,35 & U 500-2592 TE-20, $t_d = 0{{,}}93\\,t = {fm(tT, 2)}$~mm & {fm(FyT, 0)} & {fm(FuT, 0)} & Decisión interna D-119',
          'Bulones M20 10.9 & ISO 7412 (Group 150, I-EH3) & --- & 1040 & Norma, J3.1 (nota)',
          'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'],
         '@{}p{3.2cm}p{5cm}ccp{2.9cm}@{}', 'Materiales.'))
@@ -727,7 +727,7 @@ S-U08 & Análisis directo de la AISC en el modelo, sin re-correr. & a verificar\
 S-PN2 & Posición «Rueda izq.--centro der.» con contrapeso 40~kN. & a definir\\
 I-EH1--I-EH7 & Interpretaciones de la sección 2. & pendientes de aprobación\\
 \bottomrule\end{tabular}\end{table}
-\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC Design Guide 24 (2010), \emph{Hollow Structural Section Connections}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC Design Guide 24 (2010), \emph{Hollow Structural Section Connections}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials — Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 """)
 
 import shutil

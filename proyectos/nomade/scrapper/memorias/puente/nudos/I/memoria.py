@@ -347,7 +347,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
         'ANSI/AISC 360-22 & B4.2, F11.1, F11.2, J2.2b, t.~J2.4, J2.4 (J2-4, t.~J2.5), J10.1--J10.4, J10.7 & Rige: resistencias (LRFD)',
         'Manual AISC (método elástico de grupos de filetes) & --- & Fuerza por unidad de largo en grupos de filetes (Decisión interna D-105)',
         'ISO 5049-1:1994 & §5.3, §6.1 t.~10, §7.2.1, §7.3, t.~18 (442, 447, 448, 451), t.~21, t.~24 & Control estático y fatiga (rige la fatiga)',
-        'IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfil F-24'],
+        'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas y perfil F-24'],
         '@{}p{3.4cm}p{5.2cm}p{6.4cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -372,7 +372,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
 
     # 3 datos
     mat = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', [
-        'Transversal y saliente (tubos) & IRAM-IAS U 500-218 grado I & 205 & 310 & Decisión interna D-94',
+        'Transversal y saliente (tubos) & IRAM-IAS U 500-2592 TE-20 & 220 & 310 & Decisión interna D-119',
         'Riel HEB 120, R-ALA, R-AL & F-24 (IRAM-IAS U 500-42), $e \\le 16$~mm & 235 & 360 & Decisión interna D-94',
         'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'], '@{}p{3.8cm}p{4.3cm}ccp{2.8cm}@{}', 'Materiales.')
     geo = tabla('Pieza & Dato & Valor & Origen', [
@@ -502,7 +502,7 @@ Para cada punto (cada punto de cada grupo de filetes, cada sección de la franja
         '@{}lp{4.2cm}p{4cm}p{3.6cm}l@{}', 'Supuestos vigentes.', size='footnotesize') + r"""
 \textbf{Pendientes:} aprobación de las interpretaciones I-NS9a a I-NS9e; confirmación en los planos de taller de los catetos y del huelgo de la R-ALA y el R-AL (Supuesto S-NS9-1); revisión independiente.
 
-\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC, \emph{Steel Construction Manual}, parte 8 (grupos de filetes, método elástico). ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. AISC, \emph{Steel Construction Manual}, parte 8 (grupos de filetes, método elástico). ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 """)
     (carpeta / 'salida').mkdir(exist_ok=True)
     shutil.copy(carpeta / 'vista.png', carpeta / 'salida' / 'vista.png')

@@ -44,14 +44,18 @@ def nudos_por_firma(d, y, firma):
 
 # Diagonales de reticulado: momentos y torsión de extremo ignorados (AISC DG 24 §8.4, análisis de pórtico rígido; D-107).
 ALMA = {'1_Pratt C80', '1_Cruces C50', '1_Cruces Verticales C80'}
+# Refuerzo columna-testera: solo el axil, en sus dos extremos (D-124). El corte sale de los momentos de extremo y se anula con ellos.
+AXIL = {'1_Refuerzo Puente C80'}
 
 
 def extremo(d, lc, b):
     """Esfuerzos locales del extremo (N, Vy, Vz, T, My, Mz) y su acción global sobre el nudo (F, M).
-    En las barras de ALMA se toman N y V de RISA y T = My = Mz = 0 (D-107)."""
+    En las barras de ALMA se toman N y V de RISA y T = My = Mz = 0 (D-107); en las de AXIL, solo N (D-124)."""
     v = d['E'][(lc, b['m'], b['e'])]
     if b['set'] in ALMA:
         v = np.concatenate([v[:3], np.zeros(3)])
+    elif b['set'] in AXIL:
+        v = np.concatenate([v[:1], np.zeros(5)])
     x, y, z = b['ejes']; sg = -1 if b['e'] == 'I' else 1
     F = sg * (v[0] * x + v[1] * y + v[2] * z)
     M = sg * (v[3] * x + v[4] * y + v[5] * z)

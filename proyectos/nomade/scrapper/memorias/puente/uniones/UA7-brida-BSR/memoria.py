@@ -413,7 +413,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, D2, t.D3.1, F11, J2.2b (t.J2.4), J2.4 (t.J2.5), J3.3--J3.11, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.4 & Rige: resistencias (LRFD)',
         'ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2, t.12--t.15, §7.2.1, §7.3, t.18 (444, 448, 451), t.21, t.24 & Cargas ($\\nu$), control estático y fatiga',
-        'IRAM-IAS U 500-42 / U 500-218 & t.~1 / t.~2 & Chapas F-24 y F-36; tubos grado I (Decisión interna D-94)'],
+        'IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24 y F-36; tubos TE-20 (Decisión interna D-119)'],
         '@{}p{3.2cm}p{6.6cm}p{5.2cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -443,7 +443,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
     mat = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', [
         'G, G1, N1 ($t \\le 16$) & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94',
         'Base UT (roscada) & F-36 (IRAM-IAS U 500-42) & --- & 490 & Decisión interna D-26, D-94',
-        'Tubo & IRAM-IAS U 500-218 grado I, $t_d = 0{,}93t$ & 205 & 310 & Decisión interna D-94',
+        'Tubo & IRAM-IAS U 500-2592 TE-20, $t_d = 0{,}93t$ & 220 & 310 & Decisión interna D-119',
         'Bulón & ISO 10.9: $R_{p0,2}$ 900, $R_m$ 1000--1200 & 900 & 1000 & ISO 5049-1 §6.3.1.3',
         'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'], '@{}p{3.2cm}p{4.6cm}ccp{3.2cm}@{}', 'Materiales.')
     d.add(r"\section{Datos de entrada}" + "\n" + r"""Ejes locales (los del modelo): $x$ a lo largo de la luz, $y$ vertical hacia arriba, $z$ lateral hacia afuera. Origen: centro del grupo de bulones en el plano de contacto G--UT. Superíndices de pieza: $^{G}$, $^{UT}$, $^{G1}$, $^{t}$ (tubo), $^{b}$ (bulón).
@@ -565,7 +565,7 @@ Clase de solicitación C ($N = {fm(cic['N'] / 1e6, 2)}\cdot10^6$ ciclos: {fm(cic
 \item Aprobar las interpretaciones I-UA7-1 a I-UA7-9 y el filete base--testera (S-UA7-4).
 \end{enumerate}
 
-\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}. IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 """)
     rc, err = d.compilar(sal, 'memoria-UA7-brida-BSR')
     print('pdflatex', rc, err[:5])
