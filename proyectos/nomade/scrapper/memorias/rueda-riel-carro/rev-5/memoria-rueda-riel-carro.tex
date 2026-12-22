@@ -142,7 +142,7 @@
 \newcommand{\TituloCorto}{Rueda--riel del carro} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
-\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -254,13 +254,13 @@
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
 Carga máxima, rueda Demag & 0{,}57 & \cumple\\
-\textbf{Desgaste, rueda Demag} & 0{,}75 & \cumple\\
-Carga máxima, rueda FORVIS & 0{,}44 & \cumple\\
-Desgaste, rueda FORVIS & 0{,}59 & \cumple\\
+\textbf{Desgaste, rueda Demag} & 0{,}77 & \cumple\\
+Carga máxima, rueda FORVIS & 0{,}45 & \cumple\\
+Desgaste, rueda FORVIS & 0{,}60 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
-Cargas & RISA-3D V19\_Roz, dividido por $\nu$\\
+Cargas & RISA-3D V22, dividido por $\nu$\\
 Norma & FEM 2.131/2.132 (1997) §4-2.4\\
 Cálculo & \texttt{memorias/rueda-riel-carro/rev-5/calc.py}\\
 Elaboró & \Autor\\
@@ -280,7 +280,7 @@ Se verifica el contacto entre la rueda del carro del redler y la barra de rodadu
 \textbf{Fuera del alcance:} bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco, sujeción de la barra, topes del carro y HEB 120 bajo la rueda.
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -290,7 +290,7 @@ FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 ($p_L$); T.4-2.4.1
 ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
 Shigley, 9.ª ed. & Ec.~(2-21): $S_u\approx3{,}4\,HB$ para aceros & Complemento\\
 Catálogo Demag 20872244 & DRS 200: Ø200, GGG 70 & Fabricante\\
-RISA-3D V19\_V2 & Fuerzas en los vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN & Modelo estructural\\\bottomrule
+RISA-3D V22 & Fuerzas en los vínculos de rueda M508--M511, 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo (Decisión interna D-TR23):}
@@ -350,18 +350,18 @@ DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
 Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
-Carga máxima, rueda Demag & A & 4{,}38\,MPa & 7{,}73\,MPa & 0{,}57 & \okbox\\
-\textbf{Desgaste, rueda Demag} & A & 4{,}22\,MPa & 5{,}60\,MPa & 0{,}75 & \okbox\\
-Carga máxima, rueda FORVIS & A & 4{,}38\,MPa & 9{,}94\,MPa & 0{,}44 & \okbox\\
-Desgaste, rueda FORVIS & A & 4{,}22\,MPa & 7{,}20\,MPa & 0{,}59 & \okbox\\
+Carga máxima, rueda Demag & A & 4{,}44\,MPa & 7{,}73\,MPa & 0{,}57 & \okbox\\
+\textbf{Desgaste, rueda Demag} & A & 4{,}28\,MPa & 5{,}60\,MPa & 0{,}77 & \okbox\\
+Carga máxima, rueda FORVIS & A & 4{,}44\,MPa & 9{,}94\,MPa & 0{,}45 & \okbox\\
+Desgaste, rueda FORVIS & A & 4{,}28\,MPa & 7{,}20\,MPa & 0{,}60 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR: relación demanda/capacidad. Cargas del modelo divididas por $\nu$ (C-1). Control con $p_L$ de la barra (5,0\,MPa): desgaste 0{,}84. Control con las combinaciones de servicio S1 y S3 sin escalar: desgaste Demag 0{,}74.}
+{\footnotesize DCR: relación demanda/capacidad. Cargas del modelo divididas por $\nu$ (C-1). Control con $p_L$ de la barra (5,0\,MPa): desgaste 0{,}86. Control con las combinaciones de servicio S1 y S3 sin escalar: desgaste Demag 0{,}76.}
 
 \subsection*{Resultado}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item Las dos ruedas verifican sobre la barra con Ø200. De la serie 160 a 315, el Ø mínimo de la FORVIS que verifica es 160\,mm.
-\item Ninguna rueda se despega en los casos I y II (mínimo 1{,}0\,kN). En el caso III la rueda A tira 32{,}0\,kN hacia la garra antivuelco.
-\item Empuje de la pestaña hacia arriba sobre la barra: 0{,}47\,kN como máximo (dato de la sujeción).
+\item Ninguna rueda se despega en los casos I y II (mínimo 5{,}8\,kN). En el caso III la rueda B tira 1{,}1\,kN hacia la garra antivuelco.
+\item Empuje de la pestaña hacia arriba sobre la barra: 1{,}66\,kN como máximo (dato de la sujeción).
 \end{itemize}
 
 \section{Demanda}
@@ -372,7 +372,7 @@ C_2=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{Requisitos R-01 a R-13 (D-TR9)
 C_1=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b}
 
 \subsection{Cargas por rueda}
-\pasofig{Carga media de la rueda}{Por rueda y por caso, con las 7 posiciones del carro del modelo. Caso I para el desgaste; caso II para la carga máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2\,P_{max}}{3}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1; C-1, C-4}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\pasofig{Carga media de la rueda}{Por rueda y por caso, con las 7 posiciones del carro y las 2 variantes del modelo. Caso I para el desgaste; caso II para la carga máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2\,P_{max}}{3}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1; C-1, C-4}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
@@ -380,34 +380,34 @@ C_1=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b}
 
 \begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
-A (x−, z=+750) & 35{,}5 & 47{,}1 & 43{,}2 & 44{,}8 & 0{,}57 & 0{,}75 & 0{,}59 & 8{,}5 & -33{,}51\\
-B (x−, z=−750) & 2{,}7 & 11{,}6 & 8{,}6 & 8{,}7 & 0{,}11 & 0{,}15 & 0{,}12 & 9{,}9 & 0{,}47\\
-C (x+, z=−750) & 3{,}9 & 12{,}8 & 9{,}8 & 9{,}9 & 0{,}13 & 0{,}17 & 0{,}13 & 8{,}8 & -0{,}07\\
-D (x+, z=+750) & 34{,}3 & 45{,}8 & 42{,}0 & 43{,}6 & 0{,}55 & 0{,}73 & 0{,}57 & 9{,}5 & -32{,}14\\
+A (x−, z=+750) & 37{,}8 & 46{,}9 & 43{,}8 & 45{,}4 & 0{,}57 & 0{,}77 & 0{,}60 & 7{,}8 & -36{,}07\\
+B (x−, z=−750) & 7{,}1 & 13{,}3 & 11{,}2 & 10{,}9 & 0{,}14 & 0{,}20 & 0{,}15 & 7{,}3 & 1{,}66\\
+C (x+, z=−750) & 7{,}6 & 13{,}8 & 11{,}7 & 11{,}3 & 0{,}14 & 0{,}20 & 0{,}16 & 7{,}6 & 1{,}59\\
+D (x+, z=+750) & 37{,}3 & 46{,}3 & 43{,}3 & 44{,}8 & 0{,}57 & 0{,}76 & 0{,}59 & 7{,}3 & -35{,}52\\
 \bottomrule\end{tabular}\end{center}
 {\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y desgaste; D = Demag, F = FORVIS Ø200. Último: empuje hacia arriba con la rueda apoyada (positivo levanta la barra).}
 
 \section{Verificaciones}
-\chequeo{Carga máxima, rueda Demag}{A (x−, z=+750), caso II}{4{,}38\,MPa}{7{,}73\,MPa}{0{,}57}{\okbox}
+\chequeo{Carga máxima, rueda Demag}{A (x−, z=+750), caso II}{4{,}44\,MPa}{7{,}73\,MPa}{0{,}57}{\okbox}
 \pasofig{Presión media de contacto, caso II}{Lo que aprieta la rueda contra la barra con la carga más alta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,II}}{b\,D}\\[2pt]
-q=\frac{44\,815\,\mathrm{N}}{51{,}15\cdot200\,\mathrm{mm^2}}\\[2pt]
-q=\boxed{4{,}38\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+q=\frac{45\,372\,\mathrm{N}}{51{,}15\cdot200\,\mathrm{mm^2}}\\[2pt]
+q=\boxed{4{,}44\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[bad,very thick,|-|] (-0.51,1.3) -- (0.51,1.3) node[midway,above,font=\scriptsize] {$b$};\end{tikzpicture}}
 \paso{Límite}{$p_L$ de la GGG 70 ($R_m$ 700\,MPa, supuesto S3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=1{,}38\,p_L=1{,}38\cdot5{,}6\\[2pt]
 q_{lim}=\boxed{7{,}73\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1); T.4-2.4.1.3}
-\chequeo{Desgaste, rueda Demag}{A (x−, z=+750), caso I}{4{,}22\,MPa}{5{,}60\,MPa}{0{,}75}{\okbox}
+\chequeo{Desgaste, rueda Demag}{A (x−, z=+750), caso I}{4{,}28\,MPa}{5{,}60\,MPa}{0{,}77}{\okbox}
 \paso{Presión media de contacto, caso I}{La carga de servicio que gasta la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,I}}{b\,D}\\[2pt]
-q=\frac{43\,214}{51{,}15\cdot200}\\[2pt]
-q=\boxed{4{,}22\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
+q=\frac{43\,829}{51{,}15\cdot200}\\[2pt]
+q=\boxed{4{,}28\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
 \paso{Límite}{Con la velocidad y las horas de la clase T6.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=p_L\,C_1\,C_2=5{,}6\cdot1{,}00\cdot1{,}00\\[2pt]
 q_{lim}=\boxed{5{,}60\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
-\chequeo{Carga máxima, rueda FORVIS}{A (x−, z=+750), caso II}{4{,}38\,MPa}{9{,}94\,MPa}{0{,}44}{\okbox}
+\chequeo{Carga máxima, rueda FORVIS}{A (x−, z=+750), caso II}{4{,}44\,MPa}{9{,}94\,MPa}{0{,}45}{\okbox}
 \paso{Límite}{$p_L$ con $R_m\approx891$\,MPa (supuesto S5). Misma presión que la Demag (Ø200).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=1{,}38\cdot7{,}2\\[2pt]
 q_{lim}=\boxed{9{,}94\MPa}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.3; C-6}
-\chequeo{Desgaste, rueda FORVIS}{A (x−, z=+750), caso I}{4{,}22\,MPa}{7{,}20\,MPa}{0{,}59}{\okbox}
+\chequeo{Desgaste, rueda FORVIS}{A (x−, z=+750), caso I}{4{,}28\,MPa}{7{,}20\,MPa}{0{,}60}{\okbox}
 \paso{Límite}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=7{,}2\cdot1{,}00\cdot1{,}00\\[2pt]
 q_{lim}=\boxed{7{,}20\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2); C-6}
 
@@ -415,20 +415,20 @@ q_{lim}=\boxed{7{,}20\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2); 
 {\footnotesize DCR a desgaste de la rueda que gobierna contra las horas del carro en la vida, para cada $p_L$. El punto marca las 7\,207\,h de los requisitos.}
 
 \section{Empuje sobre la barra}
-\pasofig{Despegue de la rueda}{En los casos I y II ninguna rueda queda traccionada. En el caso III la rueda A (x−, z=+750) tira; lo toma la garra antivuelco bajo el ala del HEB, no la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_{min,I-II}=1{,}0\kN>0\\[2pt]
-N_{min,III}=\boxed{-32{,}0\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural, caso III (LC 54--68)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\pasofig{Despegue de la rueda}{En los casos I y II ninguna rueda queda traccionada. En el caso III la rueda B (x−, z=−750) tira; lo toma la garra antivuelco bajo el ala del HEB, no la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_{min,I-II}=5{,}8\kN>0\\[2pt]
+N_{min,III}=\boxed{-1{,}1\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural, caso III (LC 54--68)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[-latex,very thick,bad] (0,2.9) -- (0,2.25) node[pos=0,above,font=\scriptsize] {$P$};\end{tikzpicture}}
-\pasofig{Roce de la pestaña}{Empuje hacia arriba sobre la barra con la rueda apoyada, rueda B (x−, z=−750). Con $\mu=0{,}3$: 0{,}79\,kN; con 0,5: 2{,}06\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\mu\,H-N\\[2pt]
-E_{max}=\boxed{0{,}47\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; C-3}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+\pasofig{Roce de la pestaña}{Empuje hacia arriba sobre la barra con la rueda apoyada, rueda B (x−, z=−750). Con $\mu=0{,}3$: 2{,}03\,kN; con 0,5: 3{,}48\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}E=\mu\,H-N\\[2pt]
+E_{max}=\boxed{1{,}66\kN}\end{aligned}$\par\vspace{2pt}}{FEM 2-2.2.5; C-3}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};
 \draw[-latex,very thick,bad] (1.2,0.9) -- (1.2,1.6) node[right,font=\scriptsize] {$\mu H-N$};\end{tikzpicture}}
 \pasofig{Giro de traslación sobre las pestañas}{Con 4 ruedas motrices (2 por testera), lo que el riel $z=-750$ pide en X y no le dan sus motores gira el carro; lo toman las pestañas. Se suma al $|V_Z|$ de RISA en las combinaciones de traslación (LC 14, 15 y 42 a 45), con el mismo signo (lado seguro). La rueda sigue apoyada: no cambia $E_{max}$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+H_g\\[2pt]
-H_g=\boxed{5{,}48\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{Memoria de potencia del carro; criterio C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
+H_g=\boxed{5{,}05\kN}\ \text{por eje}\end{aligned}$\par\vspace{2pt}}{Memoria de potencia del carro; criterio C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.57,0) rectangle (0.57,1.14);
 \draw[thick] (-1.2,-0.22) rectangle (1.2,0);
 \draw[thick] (-0.65,1.14) rectangle (0.65,2.2); \draw[thick] (-0.89,0.84) rectangle (-0.65,2.2) (0.65,0.84) rectangle (0.89,2.2);
 \node[font=\tiny] at (0,0.57) {barra}; \node[font=\tiny] at (0,1.7) {rueda};

@@ -1,6 +1,6 @@
-"""Memoria del tope de fin de carrera del carro del redler: chapa 3/4" x 120 con una cartela central 3/4" hacia la punta, sobre el alma del HEB, soldada con z8
+"""Memoria del tope de fin de carrera del carro del redler: chapa 3/4" x 120 con una cartela central 3/4" hacia la punta, sobre el alma del HEB, soldada con z9
 sobre el ala superior del HEB 120 del puente, en el tramo sin barra, 12 mm después del final de la barra (D-TR53), contra el bloque de rueda Demag DRS 200 con paragolpes de poliuretano (D-TR49, D-TR51, D-TR52).
-Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V19_Roz
+Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V22
 dividida por nu (criterios del tope de fin de vía del puente, D-TR13 / D-TR33). Paragolpes de poliuretano por la falla del control (D-TR51); v < 0,5 m/s (§3.3.7).
 Resistencias AISC 360-22 LRFD (D-98, D-TR50): F9, F11, J2.4, J4.2, J10.1 a J10.3, H1.2; control ISO 5049-1 §5.3 y §6.1 lado a lado (D-65).
 Unidades: N, mm, MPa. Uso: python3 calc.py"""
@@ -10,8 +10,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, paso, chequeo, al, portada, documento
 
-# ---------------- demanda: cargas de rueda del carro, RISA V19_Roz (vínculos M508–M511; lectura de la memoria de potencia del carro)
-C = json.load(open(HERE.parents[1] / 'potencia-traslacion-carro/rev-0/cargas_carro_v19v2.json'))
+# ---------------- demanda: cargas de rueda del carro, RISA V22 (vínculos M508–M511; lectura de la memoria de potencia del carro)
+C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
 def NU(lc):
     if 94 <= lc <= 96: return 1.0                      # servicio
     return 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33   # I, II, III, II con rozamiento (97–132)
@@ -45,12 +45,12 @@ Z_CARC = 100.0 - 93.2            # luz carcasa DRS 200–cabeza de la barra (Fab
 L_CARC, R_PEST = 170.0, 123.6    # eje de la rueda a la cara de la carcasa; radio de la pestaña (Fabricante, STEP)
 L_LIBRE = 100.0                  # HEB sin barra en la punta (CAD, D-TR48)
 T, B = 19.05, 120.0              # chapa ¾″ × 120 (D-TR53): ancho del ala, para que el brazo de la garra del carro pase por fuera
-TG, DG, DG_T = 19.05, 60.0, 30.0   # 1 cartela ¾″ central, sobre el alma del HEB, hacia la punta: 60 sobre el ala, 30 en el borde de arriba (D-TR53)
+TG, DG, DG_T = 19.05, 58.0, 30.0   # 1 cartela ¾″ central, sobre el alma del HEB, hacia la punta: 58 sobre el ala, 30 en el borde de arriba (D-TR53)
 WG = 8.0                         # filete z8 a cada lado de la cartela (D-TR53; mínimo de AISC tabla J2.4 para ¾″ = 19,05 > 19 mm)
 E = 120.0                        # alto de la chapa sobre el ala superior (D-TR53)
-L_LUZ = 12.0                     # luz entre el final de la barra y la chapa: cateto del filete z8 + 4 mm (D-TR53)
+L_LUZ = 13.0                     # luz entre el final de la barra y la chapa: cateto del filete z9 + 4 mm (D-TR53)
 X_P = L_LIBRE - L_LUZ            # cara de la chapa a la punta del HEB
-W = 8.0                          # filete z8 de la chapa y la cartela sobre el ala (D-TR53)
+W = 9.0                          # filete z9 de la chapa y la cartela sobre el ala (D-TR53)
 A_G = 0.707 * W
 FY, FU = 225.0, 340.0            # chapa F-24, 16 < e ≤ 40 (IRAM-IAS U 500-503 t.1; C-5 del tope del puente)
 FY16 = 235.0                     # HEB 120, e ≤ 16 (ídem)
@@ -179,7 +179,7 @@ ESQ = r"""\begin{tikzpicture}[x=0.24mm,y=0.24mm,font=\scriptsize]
 \node at (-210,-60) {HEB 120}; \node at (-205,28) {barra □2¼″};
 \node[anchor=west] at (150,90) {chapa ¾″ × 120}; \draw[thin] (10,90) -- (150,90);
 \node[anchor=west] at (150,55) {cartela central ¾″, z8 a cada lado}; \draw[thin] (60,55) -- (150,55);
-\node[anchor=west] at (150,20) {z8 sobre el ala}; \draw[thin] (""" + f"{T + DG:.0f}" + r""",3) -- (150,20);
+\node[anchor=west] at (150,20) {z9 sobre el ala}; \draw[thin] (""" + f"{T + DG:.0f}" + r""",3) -- (150,20);
 \foreach \x in {-170,-""" + f"{L_LUZ:.0f}" + r""",0,""" + f"{X_P:.0f}" + r"""} \draw[thin] (\x,-125) -- (\x,-200);
 \draw[|<->|,thin] (-170,-150) -- node[below] {170} (0,-150); \draw[|<->|,thin] (0,-150) -- node[below] {""" + fm(X_P, 0) + r"""} (""" + f"{X_P:.0f}" + r""",-150);
 \draw[|<->|,thin] (-""" + f"{L_LUZ:.0f}" + r""",-185) -- (0,-185); \node[below left] at (-""" + f"{L_LUZ:.0f}" + r""",-187) {""" + fm(L_LUZ, 0) + r"""};
@@ -197,7 +197,7 @@ Se verifica el tope de fin de carrera del carro del redler en cada punta del rie
 
 Fuera del alcance: el bloque DRS 200 (Fabricante), el paragolpes (Proveedor) y la testera del carro.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 16 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
@@ -212,11 +212,11 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \end{itemize}
 \begin{itemize}\itemsep0pt
 \item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), pero el tope lleva un paragolpes de poliuretano para el caso de falla del control (Decisión interna D-TR51): absorbe la energía cinética del carro a la velocidad máxima y no transmite más que $F$ (Supuesto S-057).
-\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V19\_Roz dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR31, D-TR33). Gobierna una combinación con la punta del redler apoyada (BLC 25); sin ella, $P=""" + fm(PR2['P'], 1) + r"""$\,kN (LC """ + str(PR2['lc']) + r"""): lado seguro.
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V22 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR31, D-TR33). Gobierna una combinación con la punta del redler apoyada (BLC 25); sin ella, $P=""" + fm(PR2['P'], 1) + r"""$\,kN (LC """ + str(PR2['lc']) + r"""): lado seguro.
 \item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del paragolpes con la carcasa va de """ + fm(YC, 0) + r""" a """ + fm(E, 0) + r"""\,mm sobre el ala): mayor brazo.
 \item C-4. Filete sobre el ala: I-TC4. El grupo de líneas (cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela) toma el momento y el corte, sin contar el apoyo de la chapa sobre el ala y sin aumento direccional de J2.4. La compresión entra al ala justo sobre el alma del HEB.
 \item C-5. Golpe ocasional: sin verificación de fatiga.
-\item C-6. RISA V19\_Roz ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
+\item C-6. RISA V22 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
 \item C-7. Sección de la te: I-TC1; largo sin arriostrar: I-TC2.
 \item C-8. Flexión local de la chapa a cada lado de la cartela: I-TC3.
 \item C-9. La chapa va """ + fm(L_LUZ, 0) + r"""\,mm después del final de la barra, en el tramo de """ + fm(L_LIBRE, 0) + r"""\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53). La luz deja lugar al filete z8 de la cara de la chapa sin tocar la barra.
@@ -382,7 +382,7 @@ tx.append(r"""\section{Condiciones para la testera del carro}
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994'), ('Rige', 'AISC 360-22 (LRFD)')],
                 'memorias/tope-fin-carro/rev-0/calc.py', 'S-056, S-057')
 vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con paragolpes, contra el bloque DRS 200',
-            titulo_corto='Tope del carro', rev='0', fecha='16 de diciembre de 2026')
+            titulo_corto='Tope del carro', rev='0', fecha='22 de diciembre de 2026')
 json.dump(dict(E_PG=E_PG, F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-carro', vals, porta, "".join(tx))
 print('P', round(PR['P'], 1), PR['lc'], 'P2', round(PR2['P'], 1), PR2['lc'], 'F', round(F / 1e3, 1), 'v', round(V_MAX, 3), 'pdflatex', rc, err[:2], 'overfull', ovf,

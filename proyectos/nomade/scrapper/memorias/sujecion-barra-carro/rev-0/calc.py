@@ -1,6 +1,6 @@
 """Memoria de la sujeción de la barra de rodadura del carro al HEB 120: tope-grapa con 3 bulones M12 10.9 pretensados
 (D-TR26, D-TR27), formato C (D-89, D-95, D-96). Rige ISO 5049-1 (cargas, uniones pretensadas §6.2-§6.3, fatiga §7);
-AISC 360-22 para resistencias (D-98). Esfuerzos: vínculos de rueda M508-M511 de RISA V19_Roz (cargas_carro_v19v2.json).
+AISC 360-22 para resistencias (D-98). Esfuerzos: vínculos de rueda M508-M511 de RISA V22 (_cargas-v22/carro.json).
 Leído el 14 dic 2026: ISO 5049-1 §6.2.1, §6.2.2, §6.3.1, §6.3.1.2, §6.3.1.3, §6.3.2, tablas 12 a 16, 18 (344, 452), 21;
 AISC 360-22 J2.2b, Tabla J2.4, J2.4, Tabla J2.5, J3.2, Tabla J3.2, Tabla J3.3M, Tabla J3.4M, J3.7, J3.11, J4.2, F11;
 Shigley 9.a ed. Tabla A-20 (SAE 1045 HR), Tabla 8-1 (M12) y Tabla A-31 (tuerca M12).
@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 import fc
 from fc import fm, paso, chequeo, al, portada, documento
 
-C = json.load(open(HERE.parents[1] / 'potencia-traslacion-carro/rev-0/cargas_carro_v19v2.json'))
+C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
 CV = json.load(open(HERE.parents[1] / 'fatiga-barras/rev-9/curvas_iso5049_t20_t21.json'))   # curvas de las tablas 20 y 21
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33
 CASO = lambda lc: 'I' if lc < 18 else 'II' if lc < 54 else 'III' if lc < 69 else 'II'
@@ -162,7 +162,7 @@ KS = ('u_roz', 'u_na', 'u_v', 'u_t', 'u_cp', 'u_cb', 'u_fp', 'u_vp', 'u_w', 'u_b
 G = {k: max(R, key=lambda r: r[k]) for k in KS}
 HG_MAX = max(r['hg'] for r in R); GH = max(R, key=lambda r: r['H']); GZ = max(R, key=lambda r: r['Fx'])
 U_BAR = L_REQ / M_T
-assert max(G[k][k] for k in G) < 1 and abs(max(r['Hr'] for r in R) - 11470) < 5 and U_BAR < 1
+assert max(G[k][k] for k in G) < 1 and abs(max(r['Hr'] for r in R) - 9189) < 5 and U_BAR < 1
 for k in G: print(k, round(G[k][k], 3), G[k]['p'], G[k]['lc'], G[k]['riel'], 'yc', G[k]['yc'], G[k]['ch'])
 print('NA', {k: round(v) for k, v in NA.items()}, 'TA', {k: round(v) for k, v in TA.items()}, 'phi', round(PHI_E, 4))
 print('barrido L_req', round(L_REQ, 2), 'Fu tuerca min', round(FU_NUT), 'sigD', SIG_D)
@@ -297,11 +297,11 @@ Va una sujeción cada """ + fm(S / 1e3, 1) + r"""\,m (Decisión interna D-TR26):
 Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
 El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; las alternativas evaluadas, en la sección~\ref{sec:alt}.
 
-\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V19\_Roz (7 posiciones, Decisión interna D-TR31), ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); fatiga (§7, tablas 18 y 21).\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V22 (7 posiciones, variantes Tensores y Pistón, Decisión interna D-TR31), ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); fatiga (§7, tablas 18 y 21).\\
 AISC 360-22 & Resistencias (LRFD), lado a lado: J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
 IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-94).\\
 Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20), rosca M12 (Tabla 8-1) y tuerca (Tabla A-31).\\\bottomrule
@@ -489,6 +489,6 @@ S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & a verificar\\\bottomrul
 
 fc.CAB = fc.CAB + "\\usepackage{shigley-tikz}\n"
 vals = dict(titulo='Sujeción de la barra del carro al HEB', subtitulo='Scrapper · tope-grapa: chapas ½″ y 3 bulones M12 10.9 pretensados',
-            titulo_corto='Sujeción barra del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
+            titulo_corto='Sujeción barra del carro', rev='0', fecha='22 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-sujecion-barra-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

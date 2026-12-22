@@ -1,7 +1,7 @@
-"""Memoria potencia y motores de traslación del puente, formato C (D-89, D-95, D-96, D-TR16) (cargas RISA V19_Roz): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
-Fuerza de traslación: suma de las reacciones Z (dirección de traslación) de los apoyos en RISA V19_Roz, divididas por ν, tal como salen (reacciones_xyz_v19.py).
+"""Memoria potencia y motores de traslación del puente, formato C (D-89, D-95, D-96, D-TR16) (cargas RISA V22): 4 motores TEM MS112M1-4 de 5,5 kW con caja 1:30 y corona–piñón Z58/Z38 m5 (testera comercial de 80 t).
+Fuerza de traslación: suma de las reacciones Z (dirección de traslación) de los apoyos en RISA V22, divididas por ν, tal como salen (_cargas-v22/puente.json).
 FEM 2.131/2.132 (1997) §2-5 tabla T.2-5.1.3, §2-2.3.4, §2-4.2.1 y §2-2.2.5 leídas el 9 y el 14 dic 2026; ISO 5049-1:1994 §3.1.6.2, §3.1.7, §3.2.5, §3.3.4 y §5.3 leídas el 14 dic 2026.
-Uso: python3 reacciones_xyz_v19.py (una vez) ; python3 calc.py"""
+Uso: python3 ../../_cargas-v22/extraer_v22.py (una vez) ; python3 calc.py"""
 import sys, json, math, shutil
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -9,8 +9,8 @@ REPO = HERE.parents[5]
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, pc, paso, chequeo, al, portada, documento
 
-R = json.load(open(HERE / 'reacciones_xyz_v19.json'))
-NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con el rozamiento cinta–puente invertido (V19_Roz)
+R = {p: {lc: {n: q['R'][n][lc] for n in q['R']} for lc in q['R']['N1']} for p, q in json.load(open(HERE.parents[1] / '_cargas-v22/puente.json')).items()}
+NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con el rozamiento cinta–puente invertido (V22)
 CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(56, 69), 'S': range(94, 97)}   # sin LC 54–55: BLC 25 «punta del redler apoyada» (decisión interna D-TR30)
 RIEL = {'x+': ('N1', 'N393'), 'x−': ('N2', 'N392')}
 
@@ -71,7 +71,7 @@ EI = env_I_roz()
 RR8 = {n: [x / NU(EI['lc']) for x in R[EI['p']][str(EI['lc'])][n]] for n in RUEDAS}   # reacciones por rueda de la combinación que manda, sin ν
 # desglose de la fuerza Z por carga básica de RISA (pares de combinaciones que solo difieren en el signo de una carga; RISA es lineal: se controla reconstruyendo LC 50)
 def Zs(p, lc): return sum(R[p][str(lc)][n][2] for n in RUEDAS)
-PD = 'RUEDA DER - CENTRO IZQUIERDO'
+PD = 'RUEDA DER - CENTRO IZQUIERDO · Tensores'
 DES = dict(L7=(Zs(PD, 16) - Zs(PD, 17)) / 3, B35=(Zs(PD, 46) - Zs(PD, 50)) / 2.66, B33=(Zs(PD, 46) - Zs(PD, 47)) / 2.66,
            EXC=(Zs(PD, 12) - Zs(PD, 16)) / 1.5, BASE=(Zs(PD, 16) + Zs(PD, 17)) / 3,
            B41=(Zs(PD, 50) - Zs(PD, 129)) / 2.66)   # LC 97–132 = LC 18–53 con el rozamiento BLC 41 invertido
@@ -151,7 +151,7 @@ Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el
 \textbf{Fuera del alcance:} dientes de la corona y el piñón, caja reductora, rodamientos y eje (componentes comerciales del Proveedor); variador (sin freno mecánico, decisión interna D-TR21); rueda--riel (memoria propia).
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -159,7 +159,7 @@ Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$; 2-4.2.1: roces del mecanismo & Control\\
-RISA-3D V19\_Roz & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V22 & Reacciones X, Y, Z de los 4 apoyos de rueda, 14 corridas (7 posiciones, variantes Tensores y Pistón), con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo} (decisiones internas D-TR12, D-TR22):
@@ -238,7 +238,7 @@ Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
 Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_Roz. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V22. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Reacción en Z del modelo', al(r"F_Z=\frac{\left|\sum R_Z\right|}{\nu}", r"F_Z=\boxed{" + fm(EI['Fz'], 2) + r"\kN}"),
@@ -290,7 +290,7 @@ tx.append(r"""
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control). La nota (3) de esa tabla (freno de la unidad motriz con la máquina fuera de servicio) no se aplica: el puente no lleva freno y se retiene con variador y encoder (decisión interna D-TR21).
-\item Modelo estructural RISA-3D V19\_Roz (V19\_V2 con rozamiento cinta--puente): reacciones de apoyo de las 7 posiciones.
+\item Modelo estructural RISA-3D V22: reacciones de apoyo de las 7 posiciones, variantes Tensores y Pistón.
 \item Proveedor: motor TEM MS112M1-4 (placa): 5,5\,kW, 1440\,rpm, $\eta_{mot}$ 83,4\,\%; testera comercial de 80\,t, caja 1:30 y corona--piñón Z58/Z38.
 \item Registro del subproyecto: decisiones internas D-39, D-65, D-66, D-TR9, D-TR11, D-TR12, D-TR21, D-TR22.
 \end{itemize}
@@ -308,9 +308,9 @@ S-M03 & Inercia del rotor del motor & """ + fm(F_J01, 3) + r"""\,kN por cada 0,0
 \end{itemize}
 """)
 porta = portada([(c[0], c[1]) for c in chk], gob,
-                [('Cargas', 'RISA-3D V19\\_Roz (rozamiento cinta--puente), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
+                [('Cargas', 'RISA-3D V22 (rozamiento cinta--puente), dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
                 'memorias/motores-traslacion-puente/rev-3/calc.py', 'S-M03 (inercia del rotor, a confirmar por el Fabricante).')
 vals = dict(titulo='Potencia y motores de traslación del puente', subtitulo='Scrapper · testera comercial de 80\\,t, 4 motores TEM de 5,5\\,kW',
-            titulo_corto='Potencia de traslación del puente', rev='0', fecha='14 de diciembre de 2026', clave='')
+            titulo_corto='Potencia de traslación del puente', rev='0', fecha='22 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-potencia-traslacion-puente', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

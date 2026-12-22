@@ -142,7 +142,7 @@
 \newcommand{\TituloCorto}{Potencia de traslación del puente} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
 \newcommand{\Rev}{0}
-\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -253,13 +253,13 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Par de cada motor & 0{,}44 & \cumple\\
+Par de cada motor & 0{,}43 & \cumple\\
 \textbf{Adherencia rueda--riel} & 0{,}61 & \cumple\\
-Potencia en los ejes de los motores & 0{,}36 & \cumple\\
+Potencia en los ejes de los motores & 0{,}35 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
-Cargas & RISA-3D V19\_Roz (rozamiento cinta--puente), dividido por $\nu$\\
+Cargas & RISA-3D V22 (rozamiento cinta--puente), dividido por $\nu$\\
 Norma & ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)\\
 Cálculo & \texttt{memorias/motores-traslacion-puente/rev-3/calc.py}\\
 Elaboró & \Autor\\
@@ -279,7 +279,7 @@ Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el
 \textbf{Fuera del alcance:} dientes de la corona y el piñón, caja reductora, rodamientos y eje (componentes comerciales del Proveedor); variador (sin freno mecánico, decisión interna D-TR21); rueda--riel (memoria propia).
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -287,7 +287,7 @@ Se verifica que los 4 motorreductores de la testera comercial de 80\,t mueven el
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$; 2-4.2.1: roces del mecanismo & Control\\
-RISA-3D V19\_Roz & Reacciones X, Y, Z de los 4 apoyos de rueda, 7 corridas con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V22 & Reacciones X, Y, Z de los 4 apoyos de rueda, 14 corridas (7 posiciones, variantes Tensores y Pistón), con rozamiento cinta--puente (BLC 41), ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo} (decisiones internas D-TR12, D-TR22):
@@ -358,11 +358,11 @@ DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
 Verificación & Estado que gobierna & Demanda & Capacidad & DCR & \\\midrule
-Par de cada motor & \textit{\footnotesize RUEDA DER - CENTRO IZQUIERDO, LC~11} & 16{,}2\,N\,m & 36{,}5\,N\,m & 0{,}44 & \okbox\\
-\textbf{Adherencia rueda--riel} & \textit{\footnotesize IZQUIERDA, LC~127} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
-Potencia en los ejes de los motores & \textit{\footnotesize RUEDA DER - CENTRO IZQUIERDO, LC~11} & 7{,}9\,kW & 22{,}0\,kW & 0{,}36 & \okbox\\
+Par de cada motor & \textit{\footnotesize IZQUIERDA · Tensores, LC~8} & 15{,}8\,N\,m & 36{,}5\,N\,m & 0{,}43 & \okbox\\
+\textbf{Adherencia rueda--riel} & \textit{\footnotesize IZQUIERDA · Tensores, LC~127} & $\mu$ 0{,}153 & 0{,}25 & 0{,}61 & \okbox\\
+Potencia en los ejes de los motores & \textit{\footnotesize IZQUIERDA · Tensores, LC~8} & 7{,}7\,kW & 22{,}0\,kW & 0{,}35 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
-{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR12). El par verifica con cualquier transmisión de rendimiento mayor que 0{,}31.}
+{\footnotesize DCR con $\eta=0{,}7$ (decisión interna D-TR22). Fuerzas del modelo divididas por $\nu$: los motores son un mecanismo y el $\nu$ de la estructura no les corresponde (decisión interna D-TR12). El par verifica con cualquier transmisión de rendimiento mayor que 0{,}30.}
 
 \section{Demanda}
 \subsection{Combinaciones de RISA que se usan}
@@ -371,11 +371,11 @@ Situación & Combinaciones & Cargas básicas & Uso\\\midrule
 Caso I & I-1 (LC 8--13), I-3 (LC 16--17) & Pesos, inercia Z de puente y carro (L7); en I-1, excavación normal & Motor y adherencia\\
 Caso II & II-1 (LC 18--41 y 97--120), II-3 (LC 46--53 y 125--132) & Pesos, inercia, esviaje (BLC 33), resistencia a la traslación (BLC 35) y rozamiento cinta--puente (BLC 41, con los dos signos); en II-1, excavación anormal & Motor y adherencia\\\bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V19\_Roz. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
+{\footnotesize Fuente: tabla de combinaciones de los reportes RISA V22. El caso III (choques y bloqueo, LC 54--68) no es demanda de los motores (C-2); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) no entra (decisión interna D-TR30).}
 
 \subsection{Fuerza de traslación}
 \pasofig{Reacción en Z del modelo}{Lo que las ruedas le pasan a la vía en la dirección de traslación: avance contra la pila e inercia.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_Z=\frac{\left|\sum R_Z\right|}{\nu}\\[2pt]
-F_Z=\boxed{9{,}27\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; C-1}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
+F_Z=\boxed{8{,}57\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; C-1}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
 \draw[thick] (0.2,0) -- (0.2,2) (2.8,0) -- (2.8,2);
 \draw[thick] (0,-0.12) rectangle (3,0.12) (0,1.88) rectangle (3,2.12);
 \draw[fill=black] (0.04000000000000001,-0.08) rectangle (0.36,0.08);
@@ -385,24 +385,24 @@ F_Z=\boxed{9{,}27\kN}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; C-1}{\b
 \node[font=\tiny,anchor=south] at (1.5,2.15) {riel $x+$}; \node[font=\tiny,anchor=north] at (1.5,-0.15) {riel $x-$};
 \draw[-latex,very thick,bad] (3.1,1) -- (3.9,1) node[right,font=\scriptsize] {$F$};\end{tikzpicture}}
 \paso{Resistencia a la traslación del caso I}{El caso I del modelo no la trae. El caso II ya la tiene: BLC 35 del modelo, 0,045$\,\sum P$, mayor que el 0,03 de la ISO (del lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_t=\mu_t\sum P\\[2pt]
-R_t=0{,}03\cdot245{,}7\kN\\[2pt]
-R_t=\boxed{7{,}37\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.2.5 b); C-6}
+R_t=0{,}03\cdot253{,}9\kN\\[2pt]
+R_t=\boxed{7{,}62\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.2.5 b); C-6}
 \paso{Fuerza de traslación}{La mayor de los casos I y II del mecanismo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\max\left(F_Z+R_t;\ F_{II}\right)\\[2pt]
-F=\max\left(16{,}64;\ 15{,}58\right)\\[2pt]
-F=\boxed{16{,}64\kN}\end{aligned}$\par\vspace{2pt}}{RUEDA DER - CENTRO IZQUIERDO, LC~11}
-{\small Sin excavación (I-3 con roce, II-3): $F=15{,}58$\,kN (CENTRADO, LC~48). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
+F=\max\left(16{,}19;\ 15{,}73\right)\\[2pt]
+F=\boxed{16{,}19\kN}\end{aligned}$\par\vspace{2pt}}{IZQUIERDA · Tensores, LC~8}
+{\small Sin excavación (I-3 con roce, II-3): $F=15{,}73$\,kN (CENTRADO · Tensores, LC~51). No rige: el puente avanza mientras el redler excava (decisión interna D-TR22).}
 
 
 \subsection{Control: la misma fuerza vista desde la estructura y rueda por rueda}
-Las dos lecturas usan la misma combinación (RUEDA DER - CENTRO IZQUIERDO, LC~11), sin $\nu$. Por rueda: $P_i$ es la reacción vertical de RISA en su nudo, $R_{Z,i}$ la reacción en Z, $\mu_t P_i$ su resistencia a la traslación, y $F_i=F/4$ lo que empuja su motor (C-4). Par y potencia en el eje de cada motor con $\eta=0{,}7$.
+Las dos lecturas usan la misma combinación (IZQUIERDA · Tensores, LC~8), sin $\nu$. Por rueda: $P_i$ es la reacción vertical de RISA en su nudo, $R_{Z,i}$ la reacción en Z, $\mu_t P_i$ su resistencia a la traslación, y $F_i=F/4$ lo que empuja su motor (C-4). Par y potencia en el eje de cada motor con $\eta=0{,}7$.
 \begin{center}\small\begin{tabular}{@{}l r r r r r r@{}}\toprule
 Rueda & $P_i$ [kN] & $R_{Z,i}$ [kN] & $\mu_t P_i$ [kN] & $F_i$ [kN] & $M_i$ [N\,m] & $P_{eje,i}$ [kW]\\\midrule
-N1 & 50{,}9 & -3{,}75 & 1{,}53 & 4{,}16 & 16{,}23 & 1{,}98\\
-N2 & 65{,}1 & -5{,}52 & 1{,}95 & 4{,}16 & 16{,}23 & 1{,}98\\
-N392 & 72{,}2 & 0{,}00 & 2{,}16 & 4{,}16 & 16{,}23 & 1{,}98\\
-N393 & 57{,}5 & 0{,}00 & 1{,}73 & 4{,}16 & 16{,}23 & 1{,}98\\
+N1 & 29{,}0 & -1{,}21 & 0{,}87 & 4{,}05 & 15{,}79 & 1{,}93\\
+N2 & 89{,}1 & -7{,}37 & 2{,}67 & 4{,}05 & 15{,}79 & 1{,}93\\
+N392 & 93{,}2 & 0{,}00 & 2{,}80 & 4{,}05 & 15{,}79 & 1{,}93\\
+N393 & 42{,}5 & 0{,}00 & 1{,}28 & 4{,}05 & 15{,}79 & 1{,}93\\
 \midrule
-Suma (estructura) & 245{,}7 & -9{,}27 & 7{,}37 & 16{,}64 & 64{,}90 & 7{,}92\\\bottomrule
+Suma (estructura) & 253{,}9 & -8{,}57 & 7{,}62 & 16{,}19 & 63{,}14 & 7{,}71\\\bottomrule
 \end{tabular}\end{center}
 {\footnotesize Las sumas por rueda dan lo mismo que la estructura: $\sum F_i=F=|\sum R_Z|+\mu_t\sum P$, $\sum M_i$ es el par total y $\sum P_{eje,i}$ la potencia de la sección~6. Tres lecturas dan distinto y no corresponden: (1) tomar $R_{Z,i}$ como la fuerza de cada motor: RISA restringe Z solo en N1 y N2 (condición de borde del modelo, C-4), así que reparte la fuerza entre esas dos ruedas y deja cero en las otras; con 4 motores iguales cada uno empuja $F/4$; (2) tomar en cada rueda su peor combinación y sumarlas: mezcla estados que no ocurren juntos y da más que la estructura; (3) sumar $\mu_t\sum P$ en el caso II: el modelo ya trae la resistencia a la traslación (BLC 35, $0{,}045\sum P$) y se contaría dos veces. La adherencia sí se mira rueda por rueda, porque patina primero la menos cargada (sección~6).}
 
@@ -410,18 +410,18 @@ Suma (estructura) & 245{,}7 & -9{,}27 & 7{,}37 & 16{,}64 & 64{,}90 & 7{,}92\\\bo
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
 Efecto & Cómo entra & Origen\\\midrule
 Masas rotantes & 0{,}179\,kN en la llanta por cada 0,01\,kg\,m² de rotor por motor ($N\,J\,a_R\,i^2/r^2$) & Supuesto S-M03; decisión interna D-TR9\\
-Inclinación de la vía & 0{,}288\,kN por cada 1\,‰ de pendiente; vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
+Inclinación de la vía & 0{,}297\,kN por cada 1\,‰ de pendiente; vía nivelada, 0\,‰: no suma & ISO 5049-1 §3.1.7; decisión interna D-TR22\\
 Viento & No hay: todo va bajo la carpa & Decisión interna (criterio de planta)\\\bottomrule
 \end{tabularx}\end{center}
 
 \section{Verificaciones}
-\chequeo{Par de cada motor}{RUEDA DER - CENTRO IZQUIERDO, LC~11}{16{,}2\,N\,m}{36{,}5\,N\,m}{0{,}44}{\okbox}
+\chequeo{Par de cada motor}{IZQUIERDA · Tensores, LC~8}{15{,}8\,N\,m}{36{,}5\,N\,m}{0{,}43}{\okbox}
 \paso{Par nominal del motor}{Par que el motor da en servicio continuo (C-3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_N=\frac{P_M}{2\pi\,n_m/60}\\[2pt]
 M_N=\frac{5\,500\,\mathrm{W}}{2\pi\cdot1\,440/60\,\mathrm{rad/s}}\\[2pt]
 M_N=\boxed{36{,}47\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Proveedor (placa del motor)}
-\pasofig{Par pedido en cada motor}{Rendimiento mínimo que verifica: 0{,}31. Con $\eta=0{,}9$, DCR 0{,}35.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\frac{F\,r}{N\,i\,\eta}\\[2pt]
-M=\frac{16\,642\cdot0{,}125}{4\cdot45{,}79\cdot0{,}7}\\[2pt]
-M=\boxed{16{,}2\,\mathrm{N\,m}}\le36{,}5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-TR22}{\begin{tikzpicture}[scale=0.55]\draw[thick,fill=gray!25] (-1.1,-0.18) rectangle (1.1,0);
+\pasofig{Par pedido en cada motor}{Rendimiento mínimo que verifica: 0{,}30. Con $\eta=0{,}9$, DCR 0{,}34.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\frac{F\,r}{N\,i\,\eta}\\[2pt]
+M=\frac{16\,191\cdot0{,}125}{4\cdot45{,}79\cdot0{,}7}\\[2pt]
+M=\boxed{15{,}8\,\mathrm{N\,m}}\le36{,}5\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; decisión interna D-TR22}{\begin{tikzpicture}[scale=0.55]\draw[thick,fill=gray!25] (-1.1,-0.18) rectangle (1.1,0);
 \draw[thick] (0,0.55) circle (0.55);
 \fill (0,0.55) circle (0.05);
 \node[font=\tiny,anchor=north] at (0,-0.2) {riel};
@@ -429,9 +429,9 @@ M=\boxed{16{,}2\,\mathrm{N\,m}}\le36{,}5\,\mathrm{N\,m}\end{aligned}$\par\vspace
 \paso{Velocidad a la frecuencia nominal}{Mayor que la de trabajo (20\,m/min): el variador trabaja a unos 40{,}5\,Hz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}v_N=\frac{\pi D\,n_m}{i}\\[2pt]
 v_N=\frac{\pi\cdot0{,}250\cdot1\,440}{45{,}79}\\[2pt]
 v_N=\boxed{24{,}7\,\mathrm{m/min}}\end{aligned}$\par\vspace{2pt}}{Proveedor; CAD}
-\chequeo{Adherencia rueda--riel}{IZQUIERDA, LC~127}{$\mu=0{,}153$}{$\mu=0{,}25$}{0{,}61}{\okbox}
+\chequeo{Adherencia rueda--riel}{IZQUIERDA · Tensores, LC~127}{$\mu=0{,}153$}{$\mu=0{,}25$}{0{,}61}{\okbox}
 \pasofig{Fuerza por rueda}{Los 4 motores, iguales y en un variador, se reparten la fuerza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_r=\frac{F}{4}\\[2pt]
-F_r=\boxed{3{,}89\kN}\end{aligned}$\par\vspace{2pt}}{C-4}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
+F_r=\boxed{3{,}93\kN}\end{aligned}$\par\vspace{2pt}}{C-4}{\begin{tikzpicture}[scale=0.55]\draw[dash dot,gray] (-0.4,0) -- (3.4,0) (-0.4,2) -- (3.4,2);
 \draw[thick] (0.2,0) -- (0.2,2) (2.8,0) -- (2.8,2);
 \draw[thick] (0,-0.12) rectangle (3,0.12) (0,1.88) rectangle (3,2.12);
 \draw[fill=black] (0.04000000000000001,-0.08) rectangle (0.36,0.08);
@@ -441,26 +441,26 @@ F_r=\boxed{3{,}89\kN}\end{aligned}$\par\vspace{2pt}}{C-4}{\begin{tikzpicture}[sc
 \node[font=\tiny,anchor=south] at (1.5,2.15) {riel $x+$}; \node[font=\tiny,anchor=north] at (1.5,-0.15) {riel $x-$};
 \draw[-latex,very thick,bad] (2.8,2) -- (3.6,2) node[right,font=\scriptsize] {$F/4$};\end{tikzpicture}}
 \pasofig{Adherencia necesaria}{$P_r$: rueda N1, la menos cargada; se descarga con el carro y el contrapeso en el extremo opuesto. Control FEM ($\mu=0{,}20$): DCR 0{,}76.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mu_{nec}=\frac{F_r}{P_r}\\[2pt]
-\mu_{nec}=\frac{3{,}89}{25{,}5}\\[2pt]
+\mu_{nec}=\frac{3{,}93}{25{,}7}\\[2pt]
 \mu_{nec}=\boxed{0{,}153}\le0{,}25\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §3.3.4 (D-TR11)}{\begin{tikzpicture}[scale=0.55]\draw[thick,fill=gray!25] (-1.1,-0.18) rectangle (1.1,0);
 \draw[thick] (0,0.55) circle (0.55);
 \fill (0,0.55) circle (0.05);
 \node[font=\tiny,anchor=north] at (0,-0.2) {riel};
 \draw[-latex,very thick,bad] (0,1.75) -- (0,1.12) node[pos=0,above,font=\scriptsize] {$P_r$};
 \draw[-latex,very thick,bad] (0,0) -- (0.9,0) node[above right,font=\scriptsize] {$F_r$};\end{tikzpicture}}
-\chequeo{Potencia en los ejes de los motores}{RUEDA DER - CENTRO IZQUIERDO, LC~11}{7{,}9\,kW}{22{,}0\,kW}{0{,}36}{\okbox}
+\chequeo{Potencia en los ejes de los motores}{IZQUIERDA · Tensores, LC~8}{7{,}7\,kW}{22{,}0\,kW}{0{,}35}{\okbox}
 \paso{Potencia en las llantas}{Potencia mecánica que llega a la vía.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{ll}=F\,v\\[2pt]
-P_{ll}=16{,}64\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
-P_{ll}=\boxed{5{,}55\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; requisito R-06}
-\paso{Potencia en los ejes}{En la red, con $\eta_{mot}$: 9{,}50\,kW.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{eje}=\frac{P_{ll}}{\eta}\\[2pt]
-P_{eje}=\frac{5{,}55}{0{,}7}\\[2pt]
-P_{eje}=\boxed{7{,}92\kW}\le22{,}0\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
+P_{ll}=16{,}19\kN\cdot0{,}333\,\mathrm{m/s}\\[2pt]
+P_{ll}=\boxed{5{,}40\kW}\end{aligned}$\par\vspace{2pt}}{Paso 5.2; requisito R-06}
+\paso{Potencia en los ejes}{En la red, con $\eta_{mot}$: 9{,}24\,kW.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{eje}=\frac{P_{ll}}{\eta}\\[2pt]
+P_{eje}=\frac{5{,}40}{0{,}7}\\[2pt]
+P_{eje}=\boxed{7{,}71\kW}\le22{,}0\kW\end{aligned}$\par\vspace{2pt}}{decisión interna D-TR22}
 
 \section{Referencias}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control). La nota (3) de esa tabla (freno de la unidad motriz con la máquina fuera de servicio) no se aplica: el puente no lleva freno y se retiene con variador y encoder (decisión interna D-TR21).
-\item Modelo estructural RISA-3D V19\_Roz (V19\_V2 con rozamiento cinta--puente): reacciones de apoyo de las 7 posiciones.
+\item Modelo estructural RISA-3D V22: reacciones de apoyo de las 7 posiciones, variantes Tensores y Pistón.
 \item Proveedor: motor TEM MS112M1-4 (placa): 5,5\,kW, 1440\,rpm, $\eta_{mot}$ 83,4\,\%; testera comercial de 80\,t, caja 1:30 y corona--piñón Z58/Z38.
 \item Registro del subproyecto: decisiones internas D-39, D-65, D-66, D-TR9, D-TR11, D-TR12, D-TR21, D-TR22.
 \end{itemize}
@@ -470,7 +470,7 @@ ID & Dato & Valor adoptado & Estado\\\midrule
 S-M03 & Inercia del rotor del motor & 0{,}179\,kN por cada 0,01\,kg\,m² & a confirmar por el Fabricante\\
 \bottomrule
 \end{tabularx}\end{center}
-\textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=16{,}64$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0{,}7$ (verifica con $\eta\ge0{,}31$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).
+\textbf{Datos cerrados por decisión interna D-TR22:} el puente avanza mientras el redler excava (rige $F=16{,}19$\,kN; con el puente en marcha los motores no retienen parados); vía nivelada (0\,‰); rendimiento de la transmisión $\eta=0{,}7$ (verifica con $\eta\ge0{,}30$). Sin freno mecánico: variador con encoder (decisión interna D-TR21).
 
 \textbf{Interfaz con el Proveedor:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]

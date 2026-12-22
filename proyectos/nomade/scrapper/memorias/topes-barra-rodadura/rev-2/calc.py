@@ -1,6 +1,6 @@
 """Memoria de los topes laterales de la barra de rodadura del carro: cuadrado 5/8" x 200 soldado al ala del HEB 120 con
 doble bisel (K) de 6,5 mm por lado, enrasado del lado de la barra, y filete en las puntas (D-TR39). Formato C (D-89,
-D-95, D-96). Empuje lateral H = |V_Z| de RISA V19_Roz (D-TR31) + giro de traslación del carro (D-TR22), repartido a lo largo
+D-95, D-96). Empuje lateral H = |V_Z| de RISA V22 (D-TR31) + giro de traslación del carro (D-TR22), repartido a lo largo
 del tope y aplicado en su borde superior (D-TR35). Estática AISC 360-22 J2.5 y J4.1 (rige, D-98) e ISO 5049-1 §6.1 y tablas
 6 y 10 (control); fatiga ISO 5049-1 §7, caso I, tablas 18 (caso 351, K3), 21 y 24. Unidades: N, mm, MPa. Uso: python3 calc.py"""
 import sys, json, math
@@ -112,12 +112,12 @@ Se verifican los topes laterales que guían la barra maciza □2¼″ del carro 
 Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 5049-1 t.18, caso 344), que pertenece a la memoria de fatiga del puente; la sujeción vertical de la barra (memoria de la sujeción).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 2 dic 2026 & Emisión\\
-1 & 8 dic 2026 & Cargas RISA V19\\
-2 & 15 dic 2026 & Emisión con cargas RISA V19\_Roz\\\bottomrule\end{tabular}\end{center}
+1 & 8 dic 2026 & Emisión\\
+2 & 22 dic 2026 & Emisión con cargas RISA V22\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V19\_Roz, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR31); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
 AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
@@ -174,7 +174,7 @@ Verificación & Combinación & Demanda & Capacidad & DCR & FS & \\\midrule
 \section{Demanda}
 """]
 tx.append(paso('Empuje lateral, estática', al(r"H=|V_Z|+\nu\,H_g", r"H=" + kN(ST['Hr']) + "+" + fm(ST['nu'], 2) + r"\cdot" + kN(ST['hg']), r"H=\boxed{" + kN(ST['H']) + r"}\quad(H/\nu=" + kN(ST['H'] / ST['nu']) + ")"),
-               f"Modelo estructural RISA V19\\_Roz: {ST['p']}, LC {ST['lc']}, caso {c}, riel {ST['riel']}", 'Mayor empuje de una sola combinación, con $\\nu$ (C-1).'))
+               f"Modelo estructural RISA V22: {ST['p']}, LC {ST['lc']}, caso {c}, riel {ST['riel']}", 'Mayor empuje de una sola combinación, con $\\nu$ (C-1).'))
 tx.append(paso('Empuje lateral, fatiga', al(r"H_f=\frac{H}{\nu}", r"H_f=\frac{" + kN(FA['H']) + "}{" + fm(FA['nu'], 1) + "}", r"H_f=\boxed{" + kN(FA['H'] / FA['nu']) + "}"),
                f"Modelo estructural: {FA['p']}, LC {FA['lc']}, caso I", 'Fuerzas del caso I sin $\\nu$ (ISO §7; C-5).'))
 tx.append(paso('Par de vuelco', al(r"M=H\,e", r"M=" + fm(ST['H'], 0) + r"\cdot" + fm(E, 2) + r"=\boxed{" + fm(M_S / 1e3, 1) + r"\,\mathrm{kN\,mm}}"), 'Equilibrio del tope; C-2', 'El empuje en el borde superior da el mayor brazo.'))
@@ -217,12 +217,12 @@ Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1212,5\,mm de riel\\\bottomrule\
 \begin{itemize}\itemsep0pt
 \item Sin supuestos abiertos. Los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld» (Decisión interna D-TR41).
 \item Efectos locales en el alma del HEB 120 (flexión transversal bajo el empuje lateral de la rueda): fuera del alcance de esta memoria. El empuje está aplicado sobre el HEB en el Modelo estructural y el HEB lleva rigidizadores; los efectos locales se analizan en una etapa posterior por elementos finitos (Decisión interna D-TR40).
-\item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente, con cargas V19\_Roz.
+\item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente, con cargas V22.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas y fatiga'), ('Resistencias', 'AISC 360-22 (LRFD)')],
                 'memorias/topes-barra-rodadura/rev-2/calc.py', '')
 vals = dict(titulo='Topes laterales de la barra del carro', subtitulo='Scrapper · cuadrado ⅝″ soldado al ala del HEB 120 con doble bisel',
-            titulo_corto='Topes de la barra del carro', rev='2', fecha='15 de diciembre de 2026')
+            titulo_corto='Topes de la barra del carro', rev='2', fecha='22 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-topes-barra-rodadura', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf, [(n[:22], round(u, 2)) for n, u in CH])

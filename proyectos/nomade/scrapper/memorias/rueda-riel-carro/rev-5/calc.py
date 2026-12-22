@@ -1,8 +1,8 @@
-"""Memoria rueda–riel del carro, formato C (D-89, D-95, D-96, D-TR16): RISA V19_Roz, clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
+"""Memoria rueda–riel del carro, formato C (D-89, D-95, D-96, D-TR16): RISA V22, clase T6 (7207 h, D-TR9), combinaciones que pide FEM sin ν (D-TR10),
 dos ruedas posibles: Demag DRS 200 (GGG 70) y cabezal FORVIS (262 BHN), sobre la barra □2¼″ SAE 1045 apoyada en el HEB 120.
 FEM 2.131/2.132 (1997) §4-2.4.1, T.4-2.4.1.3/.4/.5 y §2-1.3.2 (tablas en rueda-riel-puente/rev-7/fem_rueda.py, leídas el 9 y el 14 dic 2026).
 Shigley (9.ª ed. en español) ec. (2-21) S_u = 3,4·HB MPa para aceros, leída el 14 dic 2026.
-Uso: python3 cargas_carro_v19v2.py (una vez) ; python3 calc.py"""
+Uso: python3 _cargas-v22/extraer_v22.py (una vez) ; python3 calc.py"""
 import sys, json, shutil
 from pathlib import Path
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
@@ -13,8 +13,8 @@ sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, pc, paso, chequeo, al, portada, documento
 from fem_rueda import c1, c2, clase, T_LIM
 
-d = json.load(open(HERE / 'cargas_carro_v19v2.json'))
-NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con −BLC 41 (V19_Roz)
+d = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
+NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0   # 97–132: caso II con −BLC 41 (V22)
 CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(54, 69)}
 RUEDA = {'M508': 'A (x−, z=+750)', 'M509': 'B (x−, z=−750)', 'M510': 'C (x+, z=−750)', 'M511': 'D (x+, z=+750)'}
 
@@ -120,7 +120,7 @@ Se verifica el contacto entre la rueda del carro del redler y la barra de rodadu
 \textbf{Fuera del alcance:} bloque de rueda (rodamientos, eje, motorreductor), garra antivuelco, sujeción de la barra, topes del carro y HEB 120 bajo la rueda.
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -130,7 +130,7 @@ FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); T.4-2.4.1.3 ($p_L$); T.4-2.4.1
 ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
 Shigley, 9.ª ed. & Ec.~(2-21): $S_u\approx3{,}4\,HB$ para aceros & Complemento\\
 Catálogo Demag 20872244 & DRS 200: Ø200, GGG 70 & Fabricante\\
-RISA-3D V19\_V2 & Fuerzas en los vínculos de rueda M508--M511, 7 corridas, contrapeso 35\,kN & Modelo estructural\\\bottomrule
+RISA-3D V22 & Fuerzas en los vínculos de rueda M508--M511, 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo (Decisión interna D-TR23):}
@@ -207,7 +207,7 @@ Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
    + r"""
 \subsection{Cargas por rueda}
 """ + paso('Carga media de la rueda', al(r"P_{mean}=\frac{P_{min}+2\,P_{max}}{3}"), 'FEM 4-2.4.1.1; C-1, C-4',
-           'Por rueda y por caso, con las 7 posiciones del carro del modelo. Caso I para el desgaste; caso II para la carga máxima.', picto('P'))
+           'Por rueda y por caso, con las 7 posiciones del carro y las 2 variantes del modelo. Caso I para el desgaste; caso II para la carga máxima.', picto('P'))
    + r"""
 \begin{center}\footnotesize\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
 Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) D & (2) D & (2) F & $H_{max}$ & $\mu H-N$\\\midrule
@@ -255,9 +255,9 @@ S5 (S-C03) & $R_m$ de la rueda FORVIS & """ + fm(RM[FOR], 0) + r"""\,MPa (262 BH
 \item Corrida del carro solo: confirmaría el giro de traslación (criterio C-5); no la hay.
 \end{itemize}
 """]
-porta = portada(chk, gob, [('Cargas', 'RISA-3D V19\\_Roz, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V22, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
                 'memorias/rueda-riel-carro/rev-5/calc.py', 'S2 (canto de la barra), S3 y S5 (material de la rueda), S4 (material de la barra).')
 vals = dict(titulo='Rueda del carro sobre la barra de rodadura', subtitulo='Scrapper · Demag DRS 200 o FORVIS sobre □2¼″ SAE 1045',
-            titulo_corto='Rueda--riel del carro', rev='0', fecha='14 de diciembre de 2026', clave='')
+            titulo_corto='Rueda--riel del carro', rev='0', fecha='22 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-rueda-riel-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

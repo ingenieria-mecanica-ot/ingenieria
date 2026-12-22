@@ -47,7 +47,7 @@ __UNI__
 \sgfilete{__TD__,__H__}{0}{117}{__W__}
 \draw[sg/oculta] (-60,__ZB0__) rectangle (0,__HE__);
 \draw[ext] (-30,__ZBM__) -- (-90,282) node[rotulo pieza, left, align=center] {paragolpe de poliuretano\\(a definir, nota 5)};
-\simfil{-2,__H4__}{z8}{z8}
+\simfil{-2,__H4__}{z9}{z9}
 \sgcota{0,__HE__}{__T__,__HE__}{1.4}{__Tt__ (¾″)}
 \sgcota{__T__,__HE__}{__TDT__,__HE__}{0.6}{__DGTt__}
 \sgcota{__TD__,__H__}{__T__,__H__}{0.5}{__DGt__}
@@ -59,7 +59,7 @@ __UNI__
 \draw[ext] (-170,40) -- (-215,-12) node[rotulo pieza, left] {HEB 120};
 \draw[ext] (10,200) -- (10,262) node[rotulo pieza, above] {1};
 \draw[ext] (40,180) -- (70,262) node[rotulo pieza, above] {3};
-\node[rotulo, anchor=north west, align=left] at (-250,-40) {Filete z8 al pie de la chapa y de la cartela sobre el ala superior:\\cara de la chapa, dorso a cada lado de la cartela, los dos lados y la punta de la cartela.};
+\node[rotulo, anchor=north west, align=left] at (-250,-40) {Filete z9 al pie de la chapa y de la cartela sobre el ala superior:\\cara de la chapa, dorso a cada lado de la cartela, los dos lados y la punta de la cartela.};
 \end{scope}
 % ---------------- PLANTA, 1:2 ----------------
 \begin{scope}[shift={(262,175)},x=0.5mm,y=0.5mm]
@@ -77,7 +77,7 @@ __UNI__
 \sgcota{-__LUZ__,-__Y__}{0,-__Y__}{0.6}{__LUZt__}
 \sgcota{0,-__Y__}{__XP__,-__Y__}{0.6}{__XPt__}
 \sgcota{__XP__,-__Y__}{__XP__,__Y__}{0.6}{__Bt__}
-\node[rotulo, anchor=north west, align=left] at (-110,-80) {Relleno oscuro: filete z8 (ítem 2)};
+\node[rotulo, anchor=north west, align=left] at (-110,-80) {Relleno oscuro: filete z9 (ítem 2)};
 \end{scope}
 % ---------------- CORTE B-B, 1:2 ----------------
 \begin{scope}[shift={(350,205)},x=0.5mm,y=0.5mm]
@@ -113,7 +113,7 @@ __UNI__
 \node[anchor=north west, font=\footnotesize] at (10,84) {\begin{tabular}{@{}c l c l@{}}\toprule
 Ítem & Pieza & x tope & Material\\\midrule
 1 & Chapa ¾″ × __Bt__ × __Et__ (corte recto, sin mecanizar) & 1 & F-24 (U 500-503)\\
-2 & Filete z8 al pie de la chapa y de la cartela, sobre el ala & 1 & Alambre clase 70\\
+2 & Filete z9 al pie de la chapa y de la cartela, sobre el ala & 1 & Alambre clase 70\\
 3 & Cartela ¾″ × __DGt__ × __Et__, punta recortada a __DGTt__ (corte recto) & 1 & F-24 (U 500-503)\\
 4 & Filete z__WGt__ a cada lado de la cartela, todo el alto & 2 & Alambre clase 70\\
 5 & Rigidizador ⅜″ × __BRt__ × __HRt__, esquinas internas recortadas __CRt__ & 2 & F-24 (U 500-503)\\
@@ -125,7 +125,7 @@ Punta de cada riel HEB 120 del carro & 4\\\bottomrule
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=138mm, align=left] at (160,84) {\textbf{Notas}\\[1mm]
 1. La chapa se suelda sobre el ala superior del HEB 120 de cada riel del carro, en el tramo sin barra: __LUZt__ mm después del final de la barra y __XPt__ mm antes de la punta del HEB. La cartela va hacia la punta, centrada sobre el alma del HEB.\\
-2. Filete z8 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
+2. Filete z9 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
 3. La barra □2¼″ termina __LLt__ mm antes de la punta del HEB (D-TR48). El bloque DRS 200 golpea la chapa con la carcasa; el eje de la rueda queda __RUt__ mm antes del final de la barra, más el espesor comprimido del paragolpe.\\
 4. Cartela centrada en la chapa (__INSt__ mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 0 (gobierna __GOVn__, DCR __GOV__ AISC). Cotas en mm.\\
 5. Paragolpe de poliuretano abulonado a la cara de la chapa del lado de la barra, en la franja de contacto de la carcasa del DRS 200 (de __ZC0t__ a __Et__ mm sobre el ala superior), con una huella de por lo menos __BSt__ mm de alto, simétrica respecto de la cartela: energía $\ge$ __EPGt__\,J y fuerza final $\le$ __Ft__\,kN. Diseño propio (D-TR55): medidas y fijación a definir; los agujeros de fijación se verifican antes de fabricar.\\

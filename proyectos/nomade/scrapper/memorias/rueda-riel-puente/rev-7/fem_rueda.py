@@ -4,7 +4,8 @@
 Pmean = (Pmin + 2·Pmax)/3 (4-2.4.1.1), con Pmin y Pmax de la misma rueda en el caso de carga que corresponde.
 Cargas: reacciones de RISA V19_Roz divididas por el ν de cada combinación (ISO 5049-1 método A, como en la Rev. 3)."""
 import json, math, os
-R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reacciones_v19.json')))
+R = {p + '_35': dict(coord=q['coord'], R={n: {lc: f[1] for lc, f in v.items()} for n, v in q['R'].items()})
+     for p, q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../_cargas-v22/puente.json'))).items()}
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2   # 97–132: caso II con −BLC 41 (V19_Roz)
 CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(54, 69)}
 b = 75 - 4 / 3 * 8          # A75 convexo: b = l - 4r/3 (FEM 4-2.4.1.2); l = 75, r = 8 (DIN 536-1, de la Rev. 2: SUPUESTO S4)
