@@ -336,7 +336,7 @@ BLOQUE = bloque()
 
 # ------------------------------------------------------------------ barrido estático + fatiga
 P40 = 'RUEDA IZQ - CENTRO DERECHO'
-INST = (('M265', 'N4'), ('M272', 'N3'))
+INST = (('M265', 'N901'), ('M272', 'N902'))
 
 
 def barra(d, m, n):
@@ -349,7 +349,7 @@ def estatica(C):
         cs = B.caso(lc)
         for m, n in INST:
             b = barra(d, m, n)
-            for var in ('A', 'B'):
+            for var in ('A',):       # eje del modelo = eje del CAD (V23, D-129)
                 F, M, v = accion(d, lc, b, var)
                 R, aux = chequeos(F, M, cs)
                 for cid, r in R.items():
@@ -367,7 +367,7 @@ def fatiga(C):
     for p, d, lc in C.fatiga():
         for m, n in INST:
             b = barra(d, m, n)
-            for var in ('A', 'B'):
+            for var in ('A',):       # eje del modelo = eje del CAD (V23, D-129)
                 F, M, _ = accion(d, lc, b, var)
                 for wid, g in GRUPOS.items():
                     q = campo(g, F, M) / B.NU['I']
@@ -424,12 +424,12 @@ def main():
     best, sin = estatica(C)
     cic, fat, fat_sin = fatiga(C)
     d = C.roz['CENTRADO']
-    b = barra(d, 'M265', 'N4')
+    b = barra(d, 'M265', 'N901')
     geo = geometria()
     x, y, z = b['ejes']
     geo['ang_risa'] = math.degrees(math.acos(abs(x[1])))
     geo['ang_step'] = math.degrees(math.acos(abs(A_TUBO[1])))
-    geo['N_risa'] = {n: d['N'][n] for n in ('N4', 'N47', 'N3', 'N43')}
+    geo['N_risa'] = {n: d['N'][n] for n in ('N901', 'N47', 'N902', 'N43')}
     geo['L_risa'] = b['L']
     out = dict(estatica=best, estatica35=sin, fatiga=fat, fatiga35=fat_sin, ciclos=cic, geo=geo, jer=jerarquia(),
                cte=dict(FNT=FNT, FNV=FNV, AB=AB, AS=AS, TB=TB, MU=MU, FU_UT=FU_UT, FY_UT=FY_UT, H_FIL=H_FIL, H_UT=H_UT,

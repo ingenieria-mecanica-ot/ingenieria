@@ -99,7 +99,7 @@ DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las c
 
 \begin{itemize}[nosep]
 \item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto no se cuenta y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
-\item \textbf{Eje del refuerzo:} en el CAD forma """ + fm(_g6['th'], 1) + r"""° con la vertical; en el modelo estructural, """ + fm(_g6['th_risa'], 1) + r"""°. La chapa G6, el solape y la sección de Whitmore se toman del CAD y los esfuerzos del extremo, tal como los reporta el modelo, se aplican sobre el eje del CAD. \hfill\textit{Supuesto S-NG1}
+\item \textbf{Eje del refuerzo:} forma """ + fm(_g6['th_risa'], 1) + r"""° con la vertical en el modelo estructural y """ + fm(_g6['th'], 1) + r"""° en el CAD. \hfill\textit{Modelo estructural y CAD}
 \end{itemize}
 """ + esquema.figura()
 
@@ -114,14 +114,13 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
-                     'S-PN2 (una posición corrida con 40~kN), S-NG1 (eje del refuerzo); interpretaciones I-NG1 e I-NG2 a confirmar.')
+                     'S-PN2 (una posición corrida con 40~kN); interpretaciones I-NG1 e I-NG2 a confirmar.')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
-    r'S-NG1 & Eje del refuerzo en G6 & CAD ' + fm(_g6['th'], 1) + r'° (modelo ' + fm(_g6['th_risa'], 1) + r'°); esfuerzos del modelo sobre el eje del CAD & CAD y Modelo estructural no coinciden & a definir',
     r'I-NG1 & Interfaz de G6 & solo la columna; contacto de 10~mm con el ala no contado & Interpretación & a confirmar',
     r'I-NG2 & Pared de la columna bajo G6 & $R = 2\,q_{\perp,\max}\,l_c$ con DG 24 t.~7-2 & Interpretación (chapa con momento) & a confirmar',
 ]
@@ -139,7 +138,6 @@ def _pend():
 \section{Pendientes}\label{sec:pend}
 \begin{enumerate}[nosep]
 \item \textbf{G6, sección de Whitmore (no verifica, DCR """ + fm(w['dcr'], 2) + r"""):} gobierna el momento fuera del plano que el refuerzo transmite en su extremo ($M_{op} = """ + fm(abs(x['Mop']), 3) + r"""$~kN·m contra $\phi M_{op} = """ + fm(x['Mco'], 3) + r"""$~kN·m de la chapa de 6,35~mm). El refuerzo no figura entre las barras de alma de la Decisión interna D-107; con sus momentos de extremo nulos, como las diagonales, la misma verificación da DCR """ + fm(w0['dcr'], 2) + r""" (""" + w0['pos'].title() + r""", LC~""" + str(w0['lc']) + r"""). Decisión a tomar: extender D-107 al refuerzo o reforzar G6. \hfill\textit{Decisión pendiente}
-\item \textbf{Eje del refuerzo:} el modelo estructural y el CAD difieren en """ + fm(_g6['th_risa'] - _g6['th'], 1) + r"""° (Supuesto S-NG1). \hfill\textit{Decisión pendiente}
 \end{enumerate}
 """
 

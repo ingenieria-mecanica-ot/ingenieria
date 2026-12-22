@@ -1,6 +1,6 @@
-"""Resistencia (AISC 360-22 LRFD) de los nudos NS-1 a NS-10 con las dos variantes de RISA V22: peor DCR por chequeo.
+"""Resistencia (AISC 360-22 LRFD) de los nudos NS-1 a NS-10 con las dos variantes de RISA V23: peor DCR por chequeo.
 Cada chequeo usa una sola posición y combinación; entre variantes no se mezcla nada, se informa la que gobierna.
-Uso: PUENTE_V22=<carpeta .txt.xz> python3 resistencia_nudos.py [tipos…]   -> resistencia_nudos.json"""
+Uso: PUENTE_V23=<carpeta .txt.xz> python3 resistencia_nudos.py [tipos…]   -> resistencia_nudos.json"""
 import importlib.util, json, sys, os
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
@@ -10,7 +10,7 @@ sys.path.insert(0, str(AQUI / 'lib')); sys.path.insert(0, str(AQUI / 'nudos'))
 import risa, nudo as ND, tipo as TP, base as B
 
 NS = dict(A='NS-2', B='NS-1', C='NS-3', D='NS-4', E='NS-5', F='NS-6 (C50)', F2='NS-6 (C80)', G='NS-7', H='NS-8', J1='NS-10 (J1)', J2='NS-10 (J2)', I='NS-9')
-VAR = ('V22_Tensores', 'V22_Piston')
+VAR = ('V23_Tensores', 'V23_Piston')
 
 
 def cargar(t, d):

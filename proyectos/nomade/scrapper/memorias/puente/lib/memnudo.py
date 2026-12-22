@@ -276,7 +276,7 @@ def solo_resistencia(t):
     t = re.sub(r'\\item \\textbf\{Fatiga:\}[^\n]*\n', '', t)
     for a, b in ((': resistencia y fatiga', ': resistencia'), ('a resistencia estática y a fatiga', 'a resistencia estática'),
                  (', y fatiga de filetes y metal base', ''), (', y fatiga del filete', ''), (', S-PN2 (una posición corrida con 40~kN)', ''),
-                 ('V19\\_Roz', 'V22'), ('V19\\_V2', 'V22')):
+                 ('V19\\_Roz', 'V23'), ('V19\\_V2', 'V23')):
         t = t.replace(a, b)
     return re.sub(r'(Fuera del alcance:\} *)', r'\1la verificación a fatiga; ', t)
 
@@ -303,13 +303,13 @@ def generar(carpeta):
         if f and r['dcr'] > famf.get(f, (None, dict(dcr=-1)))[1]['dcr']:
             famf[f] = (k, r)
     fat_hoy = max((v[1]['dcr'] for f, v in famf.items() if not f.startswith('PROPUESTA')), default=0)
-    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO)
+    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO, rev='1')
     port = [(f"Resistencia estática (AISC 360-22 rige): {meta.nombre(orden[0][0])}", Ue, Ue >= fat_hoy)]
     fam_ord = sorted(famf.items(), key=lambda kv: -kv[1][1]['dcr'])
     for f, (k, r) in fam_ord[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {f}", r['dcr'], r['dcr'] > Ue and f == fam_ord[0][0]))
     d.portada(port, 'AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control)',
-              'RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
+              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               f'memorias/puente/nudos/{carpeta.name}/calc.py', meta.SUPUESTOS_PORTADA)
     shutil.copy(carpeta / 'vista.png', carpeta / 'salida' / 'vista.png') if (carpeta / 'salida').exists() else None
     # 1 objeto
@@ -320,7 +320,8 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 
 \begin{{table}}[H]\centering\small\caption{{Control de revisiones.}}
 \begin{{tabular}}{{@{{}}llp{{10cm}}@{{}}}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 22 dic 2026 & Emisión.\\\bottomrule\end{{tabular}}\end{{table}}
+0 & 22 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{{tabular}}\end{{table}}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
@@ -334,7 +335,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
+\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 """ + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
 """ if g else "") + r"""\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
 """ + (r"""\item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}

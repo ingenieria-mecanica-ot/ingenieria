@@ -318,13 +318,13 @@ def generar(carpeta):
     cic = B.ciclos()
 
     d = Doc('Nudo NS-9: punta del riel en voladizo', 'Puente recuperador Scrapper (Nómade)', 'Nudo NS-9, punta del riel',
-            fecha='22 de diciembre de 2026')
+            rev='1', fecha='22 de diciembre de 2026')
     d.pre += '\\usepackage{shigley-tikz}\n'                     # estilos tipo plano de los esquemas (copiado por compilar)
     port = [(f"Resistencia estática (AISC 360-22 rige): {NOMBRE[orden[0][0]]}", Ue, Ue >= Uf)]
     for k, r in forden[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {NFAT[k]}", r['dcr'], k == forden[0][0] and Uf > Ue))
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control)',
-              'RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
+              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               'memorias/puente/nudos/I/calc.py', SUP_PORTADA)
 
     # 1 objeto
@@ -344,7 +344,8 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
 
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 15 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 22 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
@@ -357,7 +358,7 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$, o $n = \nu/(U\phi)$ donde la ISO no tiene control propio. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Esfuerzos de extremo de barra del modelo estructural, tal cual; cada chequeo usa una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-46, D-68}
-\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
+\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 \item Las tres barras conservan $N$, $V$, $T$ y $M$ de extremo (no son barras de alma). \hfill\textit{Decisión interna D-107}
 \item Grupos de filetes por el método elástico. Electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-105}
 \item Tensión del riel junto al extremo de la R-ALA: la mayor de las dos estaciones del modelo que encierran ese extremo, sin interpolar. \hfill\textit{Supuesto S-PN1}

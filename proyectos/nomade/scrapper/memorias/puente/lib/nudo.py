@@ -68,8 +68,8 @@ class Corridas:
         self.v2 = self.roz
 
     def estatica(self):
-        # las dos variantes de RISA V22: cada chequeo queda con una sola corrida y combinación (nunca se mezclan)
-        for var in ('V22_Tensores', 'V22_Piston'):
+        # las dos variantes de RISA V23: cada chequeo queda con una sola corrida y combinación (nunca se mezclan)
+        for var in ('V23_Tensores', 'V23_Piston'):
             for p in risa.POS:
                 d = self.roz[p] if var == risa.VIG else risa.corrida(p, var)
                 for lc in d['LC']:

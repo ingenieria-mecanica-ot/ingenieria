@@ -50,7 +50,7 @@ _NOMEN = {}
 
 
 class Doc(_Doc):
-    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
+    def __init__(self, titulo, subtitulo, corto, rev='1', fecha='22 de diciembre de 2026'):
         super().__init__(titulo, subtitulo, corto, rev, fecha)
 
     def add(self, s):

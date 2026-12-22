@@ -4,7 +4,7 @@ Un ciclo = el carro sale de un extremo, llega al otro y vuelve. En cada punto se
 7 posiciones, dentro de una misma combinación del caso I (LC 8-17, ya con inercias de arranque y excavación) ÷ 1,5, y se
 recorre la secuencia ida + vuelta. Se separan los rangos que contiene esa secuencia (conteo de flujo de lluvia, secuencia
 cerrada): r1 = rango completo (una vez por ida y vuelta); r2 = segundo rango, si lo hay.
-Uso: PUENTE_V22=<carpeta de .txt.xz> python3 ciclos_fatiga.py
+Uso: PUENTE_V23=<carpeta de .txt.xz> python3 ciclos_fatiga.py
 """
 import sys
 from pathlib import Path

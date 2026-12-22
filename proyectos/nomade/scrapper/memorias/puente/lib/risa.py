@@ -1,4 +1,4 @@
-"""Lectura única de las corridas de RISA (V22 Tensores y Pistón; también V19_V2 y V19_Roz) para las memorias del puente.
+"""Lectura única de las corridas de RISA (V23 Tensores y Pistón; también V22, V19_V2 y V19_Roz) para las memorias del puente.
 Por corrida devuelve (y guarda en caché, fuera del repo):
   N   {nudo: (x, y, z)} [mm]           M   {barra: (I, J, set)}
   S   {barra: array (LC, 5 estaciones, 6)}   fuerzas de sección (N, Vy, Vz, T, My, Mz) [kN, kN·m]
@@ -11,8 +11,7 @@ from pathlib import Path
 import numpy as np
 
 DR = Path(__file__).resolve().parents[3] / 'datos-risa'
-VIG = os.environ.get('PUENTE_RISA', 'V22_Tensores')      # corrida vigente: V22_Tensores o V22_Piston
-V22 = Path(os.environ.get('PUENTE_V22', '/mnt/project-files/scrapper/datos-risa-V22'))   # .txt.xz, fuera del repo por tamaño
+VIG = os.environ.get('PUENTE_RISA', 'V23_Tensores')      # corrida vigente: V23_Tensores o V23_Piston
 CACHE = Path(os.environ.get('PUENTE_CACHE', '/tmp/puente-cache')); CACHE.mkdir(exist_ok=True)
 POS = ['IZQUIERDA', 'IZQUIERDA-CENTRO', 'RUEDA DER - CENTRO IZQUIERDO', 'CENTRADO',
        'RUEDA IZQ - CENTRO DERECHO', 'DERECHA-CENTRO', 'DERECHA']          # D-33, de izquierda a derecha
@@ -73,7 +72,8 @@ def _parse(f):
 
 
 def corrida(pos, datos=VIG):
-    f = (V22 / f"{pos} - {datos.replace('_', ' ')}.txt.xz" if datos.startswith('V22')
+    v = datos[:3]                                        # V22 y V23: .txt.xz fuera del repo por tamaño (carpeta: PUENTE_V22, PUENTE_V23)
+    f = (Path(os.environ.get(f'PUENTE_{v}', f'/mnt/project-files/scrapper/datos-risa-{v}')) / f"{pos} - {datos.replace('_', ' ')}.txt.xz" if v in ('V22', 'V23')
          else DR / datos / f'Scrapper_V19_Integrado_{pos}_35.txt.xz')
     c = CACHE / f'{datos}_{pos}.pkl'
     if not c.exists():

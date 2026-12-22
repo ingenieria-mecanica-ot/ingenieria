@@ -1,7 +1,7 @@
 """Uniones abulonadas UA-1 a UA-7: ¿cambia de signo la fuerza en el ciclo de fatiga? (criterio D-125 y D-127 del PR 48)
-Caso I (LC 8 a 17) ÷ 1,5, 7 posiciones del carro, variantes de V22 por separado; las uniones de los extremos se toman junto con su simétrica.
+Caso I (LC 8 a 17) ÷ 1,5, 7 posiciones del carro, variantes de V23 por separado; las uniones de los extremos se toman junto con su simétrica.
 Inversión: mín(|máx|, |mín|) / máx(|máx|, |mín|), solo si máx y mín tienen signo opuesto. Fuerzas en ejes globales (kN, kN·m).
-Uso: PUENTE_V22=<carpeta> python3 signos_uniones.py -> signos_uniones.json"""
+Uso: PUENTE_V23=<carpeta> python3 signos_uniones.py -> signos_uniones.json"""
 import json
 import sys
 from pathlib import Path
@@ -18,7 +18,7 @@ UN = {'UA-1 y UA-3 larguero inferior': [('J', {'M639'}, 1, 1), ('J', {'M637'}, 1
       'UA-2 y UA-4 riel superior': [('J', {'M643'}, 1, 1), ('J', {'M641'}, 1, -1)],
       'UA-5 brida BLT': [(n, {LARG, PRATT, CRUZ}, sx, sz) for n, (sx, sz) in EXT.items()],
       'UA-6 brida BS': [(n, {COL, '1_Cruces Verticales C80', '1_Saliente C50'}, sx, sz) for n, (sx, sz) in EXT.items()],
-      'UA-7 brida BSR': [('N4', {'1_Refuerzo Puente C80'}, 1, 1), ('N3', {'1_Refuerzo Puente C80'}, -1, 1)]}
+      'UA-7 brida BSR': [('N901', {'1_Refuerzo Puente C80'}, 1, 1), ('N902', {'1_Refuerzo Puente C80'}, -1, 1)]}
 COMP = ('Fx', 'Fy', 'Fz', 'Mx', 'My', 'Mz')
 # reflejo de fuerzas (vector) y momentos (seudovector) en x y en z, para llevar cada instancia al cuadrante x>0, z>0
 RX, RZ = np.array([-1, 1, 1, 1, -1, -1]), np.array([1, 1, -1, -1, -1, 1])
@@ -39,7 +39,7 @@ def accion(d, lc, donde, barras):
 
 if __name__ == '__main__':
     R = {}
-    for var in ('V22_Tensores', 'V22_Piston'):
+    for var in ('V23_Tensores', 'V23_Piston'):
         for p in risa.POS:
             d = risa.corrida(p, var)
             for u, L in UN.items():
