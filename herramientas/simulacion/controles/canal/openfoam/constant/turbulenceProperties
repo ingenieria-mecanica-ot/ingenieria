@@ -1,0 +1,12 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Laminar: sin modelo de turbulencia. En flujo turbulento va RAS (p. ej. kOmegaSST).
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+
+simulationType  laminar;

@@ -82,7 +82,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 7.2. Se escribe para un lector que no conoce el tema: alguien sin la más mínima idea de lo que lee tiene que poder seguirla. Redacción clara, uniforme y precisa, con poco texto corrido; de dónde sale cada valor, aunque quede larga.
 7.3. Contiene todo lo hecho o planteado: alternativas, analítico, simulación y conclusiones. Una memoria por tema o por unión.
 7.4. Se cita todo lo citable con bibliografía confiable. Lleva esquemas de geometría y de mallas, y renders con el mismo estilo.
-7.5. Si hay FEA, se desarrolla: software y versión, geometría y simplificaciones, materiales, tipo y orden de elemento, malla, condiciones de borde y cargas justificadas, contactos, convergencia con gráfico, criterio de evaluación, singularidades y validación contra el analítico.
+7.5. Si hay FEA, se desarrolla: software y versión, geometría y simplificaciones, materiales, tipo y orden de elemento, malla, condiciones de borde y cargas justificadas, contactos, convergencia con gráfico, criterio de evaluación, singularidades y validación contra el analítico. Toda simulación (FEA o CFD) sigue `herramientas/simulacion/PROCEDIMIENTO.md`: ficha aprobada antes de correr, entorno verificado, control con respuesta conocida y caso en texto en el repo (skill `simulacion-fea-cfd`).
 7.6. Criterio de evaluación FEA: tensión nodal promediada, o refinar hasta que elemental y nodal no difieran.
 7.7. Control de revisiones: Rev. 0, 1, 2…, con una línea por revisión emitida (Rev., fecha y alcance de la emisión).
 7.8. **La memoria es el documento definitivo.** No menciona versiones previas, cambios, errores, iteraciones ni el proceso de trabajo (quién dijo qué, en qué sesión). Lista solo los supuestos vigentes; lo cerrado pasa a dato con su fuente. La historia y las lecciones se registran aparte, en el registro del subproyecto (`ITERACIONES.md` o `LECCIONES.md`, `DECISIONES.md`, `DESCARTES.md`).
@@ -133,8 +133,8 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 | CAD | SolidWorks |
 | Estructuras | RISA-3D |
 | Uniones de acero | IDEA StatiCa |
-| FEA | Code_Aster |
-| CFD | OpenFOAM |
+| FEA | Code_Aster (GUI: SALOME_MECA); control cruzado: CalculiX |
+| CFD | OpenFOAM; en evaluación: Code_Saturne (GUI propia y SALOME_CFD) |
 | Cálculo y simulación | Python; MATLAB |
 | Memorias | LaTeX |
 | Referencias | Zotero (gestor de citas; el texto fuente es el .md o PDF de la biblioteca) |
@@ -185,6 +185,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 22 dic 2026 | §7.5 y §12: estándar de simulación FEA y CFD con software libre y procedimiento con IA (`herramientas/simulacion/`); Code_Saturne y SALOME_CFD entran en evaluación. |
 | 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
 | 2.0 (agregado) | 10 dic 2026 | §15.1 y §4.8: criterio de cierre; nada se cierra sin procedimiento, cálculo, supuestos y resultados verificados al 100 %; las incógnitas las define el responsable. |
