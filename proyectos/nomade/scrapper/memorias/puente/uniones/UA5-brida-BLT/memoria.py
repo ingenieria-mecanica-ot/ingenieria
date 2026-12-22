@@ -149,7 +149,7 @@ def pictograma_pernos(T, V, i, que='T'):
 # ------------------------------------------------------------------ texto
 def main():
     d = Doc('Brida lateral BLT a la testera: resistencia', 'Puente recuperador Scrapper (Nómade) · unión UA-5',
-            'Unión UA-5: brida lateral BLT', rev='2')
+            'Unión UA-5: brida lateral BLT', rev='3')
     d.pre = d.pre.replace(r'\begin{document}', '') + '\n\\usepackage{shigley-tikz}\n\\usepackage{needspace}\n'
 
     # --- filas del resumen
@@ -196,7 +196,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
       r"\caption{Brida BLT vista desde el puente: placa G, base UT detrás (oculta), cordón y cartelas en corte. Cotas en mm, del STEP, desde los bordes de G.}\label{fig:esq}\end{figure}")
     A(r"\begin{figure}[H]\centering" + esquema_corte() +
       r"\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$45 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}")
-    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
+    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.', '3 & 22 dic 2026 & Emisión con filete de 8 mm entre la cartela BLT-G2 y la placa G.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
 
     # ================================================================ 2. normas
     A(r"\section{Normas y criterios}")
@@ -233,7 +233,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r'Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)',
         r' & centro del grupo & 12,5 mm sobre el eje del cordón & CAD (STEP)',
         r'Cartelas & G1, G2 & 12,7 mm; borde sobre G: 80 mm (G1), 130 mm (G2) & CAD (STEP)',
-        r'Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Supuesto S-UT-1 / D-94',
+        r'Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 8 (BLT-G2) y $z$ 6 (BLT-G1), a ambos lados & Supuesto S-UT-1 / D-94, D-132',
         r'Electrodo & $F_{EXX}$ & 480 MPa (E70) & Decisión interna D-94',
         r'Testera & espesor del alma & 15,9 mm & CAD (STEP)'],
         '@{}p{2.2cm}p{4cm}p{5.2cm}p{3.4cm}@{}', 'Datos por pieza.', size='footnotesize'))

@@ -74,7 +74,7 @@ GV = dict(poli=[(226.5, 368.3), (40.0, 368.3), (40.0, 254.4), (50.0, 244.4), (29
           eb=244.4, ec=40.0, viga=(50.0, 297.8), columna=(254.4, 368.3), Lov=82.0)
 COM = dict(t=12.7, Fy=B.FY_F24, Fu=B.FU_F24, h=H)
 CARTELAS = [
-    dict(id='GP', rol='P', ejes=lambda R: (R['L']['dir'], Y), viga_n='larguero', col_n='placa BLT-G', lado='b', rigido=0.7, **GP, **COM),
+    dict(id='GP', rol='P', ejes=lambda R: (R['L']['dir'], Y), viga_n='larguero', col_n='placa BLT-G', lado='b', rigido=0.8, h_col=8.0, **GP, **COM),
     dict(id='GX', rol='X', ejes=lambda R: (R['L']['dir'], _perp(R['X']['dir'], R['L']['dir'])), viga_n='larguero',
          col_n='placa BLT-G', lado='b', **GX, **COM),
     dict(id='GS', rol='S', ejes=lambda R: (_h(R['S']['dir']), Y), viga_n='placa BS-G', col_n='columna', lado='c', **GS, **COM),

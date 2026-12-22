@@ -45,12 +45,12 @@ Ficha con cuerpos libres que cierran · todos los estados límite con su cláusu
 1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
 2. Carga mínima de las llaves (UA-2 y UA-3): 44 kN, pendiente de aprobación.
 3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La memoria de barras Rev. 1 todavía no la tuvo.
-4. NS-8: cateto del filete BLT-G2 contra la placa BLT-G, 6 u 8 mm (tarjeta del 22 dic). Con 6 mm, 0,98.
+4. NS-8: filete de 8 mm entre BLT-G2 y la placa BLT-G, decidido (D-132). Pasarlo también al cálculo de fatiga (`nudos/H/calc.py`, `magnitudes`, hoy con 6 mm) y al plano de taller.
 5. Carga de la rueda sobre el alma del riel (AISC 360-22 J10.2 y J10.3): resuelta, 70,3 kN y uso 0,40, en la memoria de barras.
 
 ## Puntos resueltos o abiertos del cálculo (22 dic)
 
-- **NS-8, chapa de la diagonal Pratt contra el larguero.** El Manual AISC 15.ª, parte 13, permite repartir el momento de cierre entre los dos bordes de la chapa (ec. 13-15, 13-20 a 13-24). El momento que queda en el borde del larguero se suma en la pared (Design Guide 24, ec. K3-11). Con el punto a 0,7 de la recta de equilibrio y filete de 6 mm: pared 0,98, filete contra la placa BLT 0,93. Con todo el momento en el larguero (D-91): pared 1,05. Con filete de 8 mm contra la placa y punto a 0,8: 0,89. Pendiente de decisión (I-H4) y de contraste con IDEA («BLT + BS»).
+- **NS-8, chapa de la diagonal Pratt contra el larguero.** El Manual AISC 15.ª, parte 13, permite repartir el momento de cierre entre los dos bordes de la chapa (ec. 13-15, 13-20 a 13-24). El momento que queda en el borde del larguero se suma en la pared (Design Guide 24, ec. K3-11). Con filete de 8 mm contra la placa BLT-G y el punto a 0,8 de la recta de equilibrio (D-132): pared 0,91, metal base de la chapa 0,87, filete 0,73. Con 6 mm el máximo era 0,98. Falta el contraste con IDEA («BLT + BS»).
 - **NS-7, chapa G6 del refuerzo 80×80: nervios perpendiculares (D-130).** Refuerzo solo con axil (D-124), 98 kN con V23. Con el ancho de Whitmore recortado en forma simétrica (92 mm), el uso es 0,97 sin nervios y 0,83 con una planchuela 25×6,35×100 por cara (tramo libre de 169 a 85 mm; K = 0,7, DG 29 tabla C-1). El nervio y su cordón: 0,22 (AISC 360-22 ap. 6.2). Falta la fatiga.
 - **Cobertura.** Se agregaron los 10 cruces superiores de NS-5 (y = 2200) y el cruce N527 de NS-6, cuya cuarta rama (M633) figura en RISA con el nombre de transversal.
 - **Uniones con la variante Pistón.** Calculadas las siete. Mayor diferencia contra Tensores: 0,023, en la llave ES/HS (0,871 contra 0,894). En los máximos gobierna Tensores.
@@ -66,7 +66,7 @@ Máxima relación demanda/capacidad. Todo queda «a verificar» hasta la revisi�
 |---|---|---|
 | NS-1 / NS-2 / NS-3 / NS-4 / NS-5 | 0,73 / 0,61 / 0,33 / 0,47 / 0,36 | Rev. 2 en NS-1 y NS-2 |
 | NS-6 C50 / C80 | 0,10 / 0,16 | |
-| NS-7 / NS-8 / NS-9 | 0,83 / 0,98 / 0,14 | NS-7 con nervios; NS-8 con filete de 6 mm |
+| NS-7 / NS-8 / NS-9 | 0,83 / 0,91 / 0,14 | NS-7 con nervios; NS-8 con filete de 8 mm (D-132) |
 | NS-10 superior / inferior | 0,86 / 0,68 | Whitmore de G5 / extremo no reforzado K1.4 |
 | UA-1, junta del larguero inferior | 0,96 | Sección neta de EI sola, agujero + 2 mm. Control ISO: 0,94 con las tres chapas apretadas. Sin apriete no verifica (1,04 AISC; 1,11 ISO) |
 | UA-2, llave superior | 0,04 | Carga mínima. La separación entre grupos de bulones no cumple J3.6(a) (1,46): apartamiento aceptado, D-131 |

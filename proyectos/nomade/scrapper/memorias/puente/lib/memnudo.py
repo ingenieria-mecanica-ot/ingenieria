@@ -303,7 +303,7 @@ def generar(carpeta):
         if f and r['dcr'] > famf.get(f, (None, dict(dcr=-1)))[1]['dcr']:
             famf[f] = (k, r)
     fat_hoy = max((v[1]['dcr'] for f, v in famf.items() if not f.startswith('PROPUESTA')), default=0)
-    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO, rev='2' if getattr(meta, 'REV2', '') else '1')
+    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO, rev=getattr(meta, 'REV', '2' if getattr(meta, 'REV2', '') else '1'))
     port = [(f"Resistencia estática (AISC 360-22 rige): {meta.nombre(orden[0][0])}", Ue, Ue >= fat_hoy)]
     fam_ord = sorted(famf.items(), key=lambda kv: -kv[1][1]['dcr'])
     for f, (k, r) in fam_ord[:3]:
@@ -337,7 +337,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
 \item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 """ + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
-""" if g else "") + r"""\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
+""" if g else "") + r"""\item """ + getattr(meta, 'FILETES', r'Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}') + r"""
 """ + (r"""\item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
 """ if g else "") + r"""\item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
 \end{enumerate}

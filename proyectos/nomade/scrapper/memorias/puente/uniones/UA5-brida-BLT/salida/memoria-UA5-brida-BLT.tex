@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) · unión UA-5}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Unión UA-5: brida lateral BLT} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{2}
+\newcommand{\Rev}{3}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -372,6 +372,7 @@ Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
 1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
 2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.\\
+3 & 22 dic 2026 & Emisión con filete de 8 mm entre la cartela BLT-G2 y la placa G.\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas y criterios}\begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -408,7 +409,7 @@ Bulones & M20$\times$45 10.9 EN 14399-4 (sistema HV), arandela EN 14399-6 (4,1 m
 Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)\\
  & centro del grupo & 12,5 mm sobre el eje del cordón & CAD (STEP)\\
 Cartelas & G1, G2 & 12,7 mm; borde sobre G: 80 mm (G1), 130 mm (G2) & CAD (STEP)\\
-Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Supuesto S-UT-1 / D-94\\
+Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 8 (BLT-G2) y $z$ 6 (BLT-G1), a ambos lados & Supuesto S-UT-1 / D-94, D-132\\
 Electrodo & $F_{EXX}$ & 480 MPa (E70) & Decisión interna D-94\\
 Testera & espesor del alma & 15,9 mm & CAD (STEP)\\
 \bottomrule\end{tabular}\end{table}

@@ -61,7 +61,7 @@ def eval_nudo(T, d, lc, n, cs):
         res[c['id'] + '.corte_pared'] = cc.corte_pared(ac['N'])
         res[c['id'] + '.whitmore'] = cc.whitmore_seccion(ac)
         res[c['id'] + '.bloque'] = cc.bloque(ac['N'])
-        fb = cc.interfaz('b', ac, h, cs); fc = cc.interfaz('c', ac, h, cs)
+        fb = cc.interfaz('b', ac, h, cs); fc = cc.interfaz('c', ac, c.get('h_col', h), cs)
         res[c['id'] + '.filete_viga'] = fb
         res[c['id'] + '.filete_col'] = fc
         res[c['id'] + '.borde_viga'] = cc.borde('b', fb)
@@ -187,5 +187,5 @@ def geometria(T, d, n):
         g[c['id']] = dict(th=abs(cc.th_deg), sW=cc.sW, Lov=cc.Lov, eb=cc.eb, ec=cc.ec, abar=cc.abar, bbar=cc.bbar,
                           Lfree=cc.Lfree, bW=cc.W['b'], b0=cc.W['b0'], lb=cc.lb, lc=cc.lc, poli=c['poli'], t=c['t'],
                           viga=c['viga'], columna=c['columna'], barra=B.SHAPE[b['set']], viga_n=c['viga_n'],
-                          col_n=c['col_n'], h=c['h'], ranura=cc.ranura)
+                          col_n=c['col_n'], h=c['h'], h_col=c.get('h_col', c['h']), ranura=cc.ranura)
     return g
