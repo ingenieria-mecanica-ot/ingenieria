@@ -33,7 +33,7 @@ Corrida del simulador con R-06 a R-09 y R-11 (`simulador/correr_vaciado.js`, 300
 | Recorrido en la vida | 3 388 km | 1 886 km |
 
 - Tiempo activo del rascador: 285,7 h por locación, de 662 h disponibles.
-- Pasadas en la vida: 4,88 × 10⁵ (S-026 decía 5,2 × 10⁵).
+- Pasadas en la vida: **9,7 × 10⁵** (22 dic). El valor anterior, 4,88 × 10⁵, está mal: el contador `plunges` del simulador vuelve a cero cada vez que se repone la pila. Recuento en `ciclos/`: 9,4 × 10⁵ con 3000 t y 9,7 × 10⁵ con 12 000 t. No cambia horas, arranques ni recorridos, que no usan ese contador.
 - Clases T según FEM 2.131 tabla T.2-1.3.2, leída el 11/12.
 - Falta el espectro de carga (km, clase L) y con él el grupo M.
 
