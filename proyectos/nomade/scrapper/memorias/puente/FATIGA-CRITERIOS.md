@@ -125,5 +125,23 @@ Cada fila es un punto distinto, con su tensión. No se traslada la categoría de
 | Bulón a corte en junta de fricción | No se verifica a fatiga | — | §7.3 |
 | Bulón a tracción (bridas) | Tracción más palanca sobre el área neta | 8.5, G | — |
 
-## Aviso del hilo «Definir ciclos de fatiga del puente» (22 dic)
-Norma, rango y cantidad de ciclos siguen sin definir por el responsable. Ese hilo informa que las pasadas del carro en la vida son 9,7e5 y no 4,88e5 (el contador del simulador se reinicia al reponer la pila; recuento en PR 48, `operacion/ciclos/`). Afecta a `lib/base.py` (`ciclos()`) y a la memoria de UA-5. No se corrige acá hasta que se cierre la definición.
+## Criterio vigente de ciclos y rango (22 dic, D-125, D-127 y D-128 en el PR 48)
+Reemplaza el conteo del §6. Fede aprobó la metodología en el hilo «Definir ciclos de fatiga del puente». Detalle en `operacion/ciclos/README.md` del PR 48.
+- **Rango:** máximo menos mínimo del mismo punto entre las 7 posiciones del carro y todos los estados del caso I (LC 8 a 17), dividido 1,5. Modifica D-111.
+- **Ciclos:** $n = 1,05\cdot10^5$. Si el rango de la pasada con el carro quieto supera 0,25 del total, $n = 1,2\cdot10^6$ con el rango total.
+- **Simetría:** cada barra y unión toma máximo y mínimo entre sus posiciones y las de su simétrica. Si una unión de la derecha queda con uso mayor de 0,9, se pide la corrida.
+- **Pasadas en la vida:** $1,0\cdot10^6$. Los 1886 km del §6 quedan reemplazados (862 a 948 km). Falta pasarlo a `lib/base.py` (`ciclos()`) y a la memoria de UA-5 cuando se calcule la fatiga.
+- **Abierto:** pretensado de los M20, 155 o 179 kN. La fatiga de las uniones abulonadas no se cierra hasta la respuesta de Fede.
+
+### Uniones abulonadas cuya fuerza cambia de signo en el ciclo
+Servicio (÷ 1,5), por instancia y con su simétrica; `signos_uniones.py`. Tensores; Pistón difiere hasta 1 kN.
+
+| Unión | Fuerza principal [kN] | Cambia de signo | Componentes que sí cambian [kN] |
+|---|---|---|---|
+| UA-1 y UA-3, larguero inferior | Tracción 95 a 216 | No | Corte vertical +14 / −12; lateral ±3 |
+| UA-2 y UA-4, riel superior | Compresión 95 a 216 | No | Corte vertical ±20; lateral ±3 |
+| UA-5, brida BLT | Vertical 15 a 48 hacia la testera | No | Longitudinal +8 / −9; lateral +3 / −9 |
+| UA-6, brida BS | Vertical 72 hacia la testera, 16 de arranque | **Sí** | Vertical, lateral +22 / −3 |
+| UA-7, brida BSR | Axil del refuerzo, siempre compresión | No | Ninguna (con el refuerzo solo a axil, D-124; posición por definir) |
+
+Es la fuerza que llega a la unión, no la de cada bulón: en los grupos excéntricos el corte de cada bulón se verifica aparte.
