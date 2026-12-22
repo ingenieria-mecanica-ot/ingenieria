@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Garras antivuelco</title>
-<meta name="claude:search" content="Ficha técnica de las garras antivuelco del carro del redler y del puente recuperador. Visor 3D rotable con la garra de hoy y la propuesta bajo el ala del riel HEB 120, verificación con fórmulas y tabla de piezas. Estilo de ficha de taller con acento verde.">
+<meta name="claude:search" content="Ficha técnica de las garras antivuelco del carro del redler y del puente recuperador. Visor 3D rotable con la garra bajo el ala del riel HEB 120, verificación con fórmulas y tabla de piezas. Estilo de ficha de taller con acento verde.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ficha técnica de taller, sobria.  IDEA: plano de detalle de una garra bajo el ala del riel.
-   PICTURE: visor 3D HOY / PROPUESTA.  COLOUR and TYPE: plantilla de estilo única (verde de marca, IBM Plex).
+   PICTURE: visor 3D.  COLOUR and TYPE: plantilla de estilo única (verde de marca, IBM Plex).
    LAYOUT: encabezado, decisión, visor, cálculo, piezas, pendientes (orden fijo de la plantilla). */
 :root{
   --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
@@ -82,83 +82,57 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <header>
 <img alt="Laurus" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI3LjIuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA0MjUuMiAyOTAuNiIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNDI1LjIgMjkwLjY7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMEE2ODM2O30KCS5zdDF7ZmlsbDojNTA5NjQyO30KCS5zdDJ7ZmlsbDojODBDMzQyO30KCS5zdDN7ZmlsbDpub25lO30KPC9zdHlsZT4KPGc+Cgk8Zz4KCQk8Zz4KCQkJPGc+CgkJCQk8Zz4KCQkJCQk8Zz4KCQkJCQkJPGc+CgkJCQkJCQk8Zz4KCQkJCQkJCQk8Zz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyLjYsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuMy0wLjF2MTQuMmMwLjIsMCwwLjQsMCwwLjYsMAoJCQkJCQkJCQkJYzcuNSwwLjMsMTMuNiw2LjUsMTMuNiwxNC4xbDAsMEg4NWwwLDBDODUsMTMyLDgwLjEsMTIzLjQsNzIuNiwxMTguM3oiLz4KCQkJCQkJCQkJPHBhdGggY2xhc3M9InN0MSIgZD0iTTkyLjEsOTcuNWMtMy44LTMtNy45LTUuNi0xMi40LTcuNmMtNC4zLTEuOS04LjgtMy4zLTEzLjYtNC4xQzYzLDg1LjMsNTkuOSw4NSw1Ni43LDg1djE0LjIKCQkJCQkJCQkJCWMxLjgsMCwzLjUsMC4xLDUuMywwLjNjNC44LDAuNiw5LjQsMiwxMy42LDQuMWM0LjcsMi4zLDguOSw1LjUsMTIuNCw5LjNjNyw3LjYsMTEuMiwxNy43LDExLjIsMjguOGwwLDBoMTQuMmwwLDAKCQkJCQkJCQkJCWMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMxMDAuMiwxMDUsOTYuNCwxMDAuOSw5Mi4xLDk3LjV6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDIiIGQ9Ik0xMjUuMiw5MS4zYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTljLTMuOS0yLjYtOC4xLTQuOS0xMi40LTYuOQoJCQkJCQkJCQkJYy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43djE0LjJjNSwwLDEwLDAuNSwxNC43LDEuNWM0LjcsMSw5LjMsMi41LDEzLjYsNC40CgkJCQkJCQkJCQljNC40LDEuOSw4LjUsNC4zLDEyLjQsN2M0LjEsMi45LDcuOCw2LjIsMTEuMiw5LjhjMy45LDQuMiw3LjMsOC44LDEwLjEsMTMuOGMwLjIsMC4zLDAuMywwLjYsMC41LDAuOQoJCQkJCQkJCQkJYzEuOS01LjQsNC4zLTEwLjYsNy4xLTE1LjVDMTI1LjksOTIuMywxMjUuNiw5MS44LDEyNS4yLDkxLjN6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMjkwLDEwNi40Yy0yLjQtNS4zLTUuNC0xMC40LTguOS0xNS4xYy0zLTQuMS02LjQtNy45LTEwLTExLjRjLTMuNS0zLjMtNy4yLTYuMy0xMS4yLTkKCQkJCQkJCQkJCWMtMy45LTIuNi04LjEtNC45LTEyLjQtNi45Yy00LjMtMi04LjktMy41LTEzLjYtNC44Yy02LjgtMS44LTEzLjktMi43LTIxLjItMi43cy0xNC41LDAuOS0yMS4yLDIuNwoJCQkJCQkJCQkJYy00LjcsMS4yLTkuMiwyLjgtMTMuNiw0LjhjLTQuMywxLjktOC41LDQuMy0xMi40LDYuOWMtNCwyLjctNy44LDUuNy0xMS4yLDljLTMuNywzLjUtNyw3LjMtMTAsMTEuNAoJCQkJCQkJCQkJYy0zLjQsNC43LTYuNCw5LjctOC45LDE1LjFjLTQuOSwxMC44LTcuNywyMi43LTcuNywzNS4zbDAsMGgxNC4ybDAsMGMwLTEyLjUsMy4yLTI0LjIsOC45LTM0LjNjMi44LTUsNi4yLTkuNywxMC4xLTEzLjgKCQkJCQkJCQkJCWMzLjQtMy43LDcuMS02LjksMTEuMi05LjhjMy45LTIuNyw4LTUuMSwxMi40LTdjNC4zLTEuOSw4LjktMy40LDEzLjYtNC40YzQuOC0xLDkuNy0xLjUsMTQuNy0xLjVzMTAsMC41LDE0LjcsMS41CgkJCQkJCQkJCQljNC43LDEsOS4zLDIuNSwxMy42LDQuNGM0LjQsMS45LDguNSw0LjMsMTIuNCw3YzQuMSwyLjksNy44LDYuMiwxMS4yLDkuOGMzLjksNC4yLDcuMyw4LjgsMTAsMTMuOAoJCQkJCQkJCQkJYzUuNiwxMC4yLDguOSwyMS45LDguOSwzNC4zaDE0LjJDMjk3LjYsMTI5LjEsMjk0LjksMTE3LjIsMjkwLDEwNi40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMjI4LjUsMTE4LjNjLTMuOS0yLjctOC42LTQuNC0xMy42LTQuOGMtMC44LTAuMS0xLjYtMC4xLTIuNC0wLjFjLTAuOCwwLTEuNiwwLTIuNCwwLjEKCQkJCQkJCQkJCWMtNSwwLjQtOS42LDIuMS0xMy42LDQuOGMtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41bDAsMGgxNC4ybDAsMGMwLTcuNiw2LTEzLjgsMTMuNi0xNC4xYzAuMiwwLDAuNCwwLDAuNiwwCgkJCQkJCQkJCQlzMC40LDAsMC42LDBjNy42LDAuMywxMy42LDYuNSwxMy42LDE0LjFoMTQuMkMyNDAuOSwxMzIsMjM2LDEyMy40LDIyOC41LDExOC4zeiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjQ4LDk3LjVjLTMuOC0zLTcuOS01LjYtMTIuNC03LjZjLTQuMy0xLjktOC44LTMuMy0xMy42LTQuMWMtMy4xLTAuNS02LjItMC44LTkuNC0wLjgKCQkJCQkJCQkJCXMtNi40LDAuMy05LjQsMC44Yy00LjgsMC44LTkuMywyLjItMTMuNiw0LjFjLTQuNSwyLTguNiw0LjUtMTIuNCw3LjZjLTQuMywzLjQtOC4xLDcuNS0xMS4yLDEyCgkJCQkJCQkJCQljLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMmwwLDBoMTQuMmwwLDBjMC0xMS4xLDQuMy0yMS4yLDExLjItMjguOGMzLjUtMy44LDcuNy03LDEyLjQtOS4zYzQuMi0yLjEsOC44LTMuNSwxMy42LTQuMQoJCQkJCQkJCQkJYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zczMuNiwwLjEsNS4zLDAuM2M0LjgsMC42LDkuNCwyLDEzLjYsNC4xYzQuNywyLjMsOC45LDUuNSwxMi40LDkuM2M3LDcuNiwxMS4yLDE3LjcsMTEuMiwyOC44CgkJCQkJCQkJCQloMTQuMmMwLTEyLTMuNy0yMy4xLTEwLjEtMzIuMkMyNTYuMSwxMDUsMjUyLjMsMTAwLjksMjQ4LDk3LjV6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QyIiBkPSJNMzQ3LjIsNTkuNGMtNC43LDEuMi05LjIsMi44LTEzLjYsNC44Yy00LjMsMS45LTguNSw0LjMtMTIuNCw2LjljLTQsMi43LTcuOCw1LjctMTEuMiw5CgkJCQkJCQkJCQljLTMuNywzLjUtNyw3LjMtMTAsMTEuNGMtMC40LDAuNS0wLjcsMS0xLDEuNGMyLjgsNC45LDUuMiwxMC4xLDcuMSwxNS40YzAuMS0wLjMsMC4zLTAuNiwwLjUtMC44YzIuOC01LDYuMi05LjcsMTAtMTMuOAoJCQkJCQkJCQkJYzMuNC0zLjcsNy4xLTYuOSwxMS4yLTkuOGMzLjktMi43LDgtNS4xLDEyLjQtN2M0LjMtMS45LDguOS0zLjQsMTMuNi00LjRjNC44LTEsOS43LTEuNSwxNC43LTEuNVY1Ni43CgkJCQkJCQkJCQlDMzYxLjIsNTYuNywzNTQsNTcuNiwzNDcuMiw1OS40eiIvPgoJCQkJCQkJCQk8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMzQ1LjUsODkuOWMtNC41LDItOC42LDQuNS0xMi40LDcuNmMtNC4zLDMuNC04LjEsNy41LTExLjIsMTJjLTYuMyw5LjItMTAuMSwyMC4yLTEwLjEsMzIuMkgzMjYKCQkJCQkJCQkJCWMwLTExLjEsNC4zLTIxLjIsMTEuMi0yOC44YzMuNS0zLjgsNy43LTcsMTIuNC05LjNjNC4yLTIuMSw4LjgtMy41LDEzLjYtNC4xYzEuNy0wLjIsMy41LTAuMyw1LjMtMC4zVjg1CgkJCQkJCQkJCQljLTMuMiwwLTYuNCwwLjMtOS40LDAuOEMzNTQuMyw4Ni42LDM0OS44LDg4LDM0NS41LDg5Ljl6Ii8+CgkJCQkJCQkJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNTIuNiwxMTguM2MtNy41LDUuMS0xMi40LDEzLjctMTIuNCwyMy41aDE0LjJjMC03LjYsNi0xMy44LDEzLjYtMTQuMWMwLjIsMCwwLjQsMCwwLjYsMHYtMTQuMgoJCQkJCQkJCQkJYy0wLjgsMC0xLjYsMC0yLjQsMC4xQzM2MS4xLDExMy45LDM1Ni41LDExNS42LDM1Mi42LDExOC4zeiIvPgoJCQkJCQkJCTwvZz4KCQkJCQkJCTwvZz4KCQkJCQkJCTxnPgoJCQkJCQkJCTxnPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik03MC45LDIxOS43aDIwLjZ2MTQuMkg1Ni43di03Ny45aDE0LjJMNzAuOSwyMTkuN0w3MC45LDIxOS43eiIvPgoJCQkJCQkJCQkJCTxwYXRoIGQ9Ik0zNDUuMSwyMzUuMWMtMTMuNiwwLTIxLjgtMTAtMjEuOC0yMmMwLTAuNSwwLDEuMSwwLTIuN2gxNC4yYzAsMCwwLDQuMSwwLDQuNWMwLDMuNyw0LDYuNiw3LjYsNi42CgkJCQkJCQkJCQkJCWM2LjcsMCw4LjUtMi45LDguNS04LjdjMC0xMi41LTMwLjQtMTcuOS0zMC40LTM3LjVjMC0xMS4yLDkuOC0yMC40LDIxLjgtMjAuNGMxNS4zLDAsMjMuNCw5LjIsMjMuNCwyMC40CgkJCQkJCQkJCQkJCWMwLDAuMywwLDIuNywwLDQuNWgtMTQuMmMwLDAsMC00LjIsMC00LjRjMC01LjMtMy4zLTcuNi04LjUtNy42Yy01LjEsMC03LjUsMy4yLTcuNSw4LjVjMCwxMSwzMC4xLDE4LjEsMzAuMSwzNi44CgkJCQkJCQkJCQkJCUMzNjguNSwyMjUuMSwzNjEuMiwyMzUuMSwzNDUuMSwyMzUuMXoiLz4KCQkJCQkJCQkJCTwvZz4KCQkJCQkJCQkJPC9nPgoJCQkJCQkJCQk8Zz4KCQkJCQkJCQkJCTxwYXRoIGQ9Ik0xODQuMiwxNTUuOXY1OC41YzAsMy45LTMuMiw3LjEtNy4xLDcuMWwwLDBjLTMuOSwwLTcuMS0zLjItNy4xLTcuMXYtNTguNWgtMTQuMnY1NS40YzAsMTUuMyw5LjYsMjMuOSwyMS4zLDIzLjkKCQkJCQkJCQkJCQlzMjEuMy04LjYsMjEuMy0yMy45di01NS40SDE4NC4yeiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxnPgoJCQkJCQkJCQkJPHBhdGggZD0iTTI5Ny42LDE1NS45djU4LjVjMCwzLjktMy4yLDcuMS03LjEsNy4xbDAsMGMtMy45LDAtNy4xLTMuMi03LjEtNy4xdi01OC41aC0xNC4ydjU1LjRjMCwxNS4zLDkuNiwyMy45LDIxLjMsMjMuOQoJCQkJCQkJCQkJCWMxMS42LDAsMjEuMy04LjYsMjEuMy0yMy45di01NS40SDI5Ny42eiIvPgoJCQkJCQkJCQk8L2c+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0xMjAuNSwxNTQuOGMtMTEuNiwwLTIxLjMsOC42LTIxLjMsMjMuOXY1NS4yaDE0LjJ2LTIxLjNoMTQuMnYyMS4zaDE0LjJ2LTU1LjIKCQkJCQkJCQkJCUMxNDEuNywxNjMuMywxMzIuMSwxNTQuOCwxMjAuNSwxNTQuOHogTTExMy40LDE5OC40di0yM2MwLTMuOSwzLjItNy4xLDcuMS03LjFjMy45LDAsNy4xLDMuMiw3LjEsNy4xdjIzTDExMy40LDE5OC40CgkJCQkJCQkJCQlMMTEzLjQsMTk4LjR6Ii8+CgkJCQkJCQkJCTxwYXRoIGQ9Ik0yNTkuMiwyMzMuOWgtMTUuNGwtMTEuMi0yMS4zYy0wLjgsMC01LjksMC01LjksMHYyMS4zaC0xNC4ydi03Ny45aDIxLjNjMTMuNCwwLDIxLjMsOS42LDIxLjMsMjYuOAoJCQkJCQkJCQkJYzAsOS44LTAuMiwxOC44LTkuOSwyNS4zTDI1OS4yLDIzMy45eiBNMjQxLjUsMTg0LjJjMC0xNC4yLTYtMTQuMi0xMS4xLTE0LjJjLTAuOCwwLTMuNiwwLTMuNiwwdjI4LjRoMy42CgkJCQkJCQkJCQlDMjM1LjUsMTk4LjUsMjQxLjUsMTk4LjQsMjQxLjUsMTg0LjJ6Ii8+CgkJCQkJCQkJPC9nPgoJCQkJCQkJPC9nPgoJCQkJCQk8L2c+CgkJCQkJPC9nPgoJCQkJPC9nPgoJCQk8L2c+CgkJPC9nPgoJPC9nPgoJPHJlY3QgY2xhc3M9InN0MyIgd2lkdGg9IjQyNS4yIiBoZWlnaHQ9IjI5MC42Ii8+CjwvZz4KPC9zdmc+Cg==">
 <div><h1>Garras antivuelco del carro y del puente</h1>
-<div class="sub">Nómade · Scrapper · ISO 5049-1:1994 · garra del carro con cargas RISA V19_Roz (15 dic 2026); detalle de abajo con RISA V19 (9 dic)</div></div>
+<div class="sub">Nómade · Scrapper · ISO 5049-1:1994 y AISC 360-22 · cargas RISA V22 · 22 dic 2026</div></div>
 </header>
 
-<div style="border:2px solid var(--warn,#9a6200);border-radius:6px;padding:10px 12px;margin:10px 0 14px;background:var(--panel,#fff);font-size:14px;line-height:1.5" role="note"><b>VIGENCIA (15 dic 2026).</b> Garra del carro recalculada con RISA V19_Roz (contrapeso 35 kN, D-TR31): fuerza máxima 44,8 kN (CENTRADO, LC 90, vuelco con la punta del redler apoyada, BLC 25, que la ISO §3.3.2 exige mientras no haya dispositivo limitador). Gobierna el ala del HEB con el patín de 500 mm: 0,87. Bulones de la garra: deslizamiento 0,23, tracción 0,08. El labio pasa bajo el ala con la tope-grapa colocada: luz mínima 2,1 mm a los bulones M12 y 14,8 mm a la punta. Falta la fijación de la garra a la testera, que espera el dato de los bulones del bloque Demag DRS 200 (D-TR32). <b>Antecedente:</b> los valores de más abajo son de RISA V19 con contrapeso 40 kN. La garra del puente contra el A75 sigue sin diseñar.</div><div class="warnbar"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Carro sin CAD: garra y testera con geometría esquemática (S-042). Reparto a 45° en el ala del HEB (interpretación 20). Medidas del A75 de catálogo ArcelorMittal, fuente secundaria (S-043). Garra del puente: concepto en consulta.</div>
+<div class="warnbar"><b>CONTIENE SUPUESTOS A VERIFICAR.</b> Carro sin CAD: garra y testera con geometría esquemática (S-042). La fijación de la garra a la testera está sin diseñar.</div>
 
 <div class="decision">
-<div class="dcell"><b>Garra del carro · propuesta</b><span>Gancho de PL 1″ con patín de 500 mm bajo el ala superior del HEB 120, juego 5 ± 0,5 mm igualado con lainas en las cuatro garras.</span></div>
-<div class="dcell" style="border-left-color:var(--bad)"><b>Lo que gobierna</b><span>El ala del HEB, no la garra: 114 % con el patín de 300 de hoy, 90 % con 500.</span></div>
-<div class="dcell" style="border-left-color:var(--warn)"><b>Condiciones</b><span>Contrapeso de operación ≥ 35 kN. La grapa del riel del carro tiene que dejar libre el hueco del HEB por donde corre el labio.</span></div>
-<div class="dcell" style="border-left-color:var(--muted)"><b>Garra del puente</b><span>Tiro de 9,5 kN solo en vuelco. El juego de ±12,5 mm de la rueda sobre el A75 pide una garra flotante: en consulta.</span></div>
+<div class="dcell"><b>Garra del carro</b><span>Gancho de PL ½″ F-24 con patín de 150 mm bajo el ala superior del HEB 120, uno por fuera de cada rueda (4 por carro).</span></div>
+<div class="dcell"><b>Lo que gobierna</b><span>El ala del HEB: 0,57. El labio y la pierna de la garra trabajan a 0,21 o menos.</span></div>
+<div class="dcell" style="border-left-color:var(--warn)"><b>Falta</b><span>Fijación a la testera del carro (bulones del bloque Demag DRS 200) y paso del labio junto a las tope-grapas en el CAD.</span></div>
+<div class="dcell" style="border-left-color:var(--muted)"><b>Garra del puente</b><span>Sin carga: con RISA V22 ninguna rueda del puente se levanta. A decidir si se elimina.</span></div>
 </div>
 
 <section class="viewer" aria-label="Visor 3D de la garra del carro">
-<div class="row" id="rv"><span class="lbl">Garra</span><button data-o="hoy">HOY (26 nov)</button><button data-o="pro" class="on">PROPUESTA</button></div>
 <div class="row" id="rw"><span class="lbl">Vista</span><button data-w="iso" class="on">General</button><button data-w="cor">Corte transversal</button><button data-w="lat">Lateral</button><button data-w="emp">Paso por el empalme central</button></div>
 <div id="v"></div>
 <div id="info"></div>
-<div class="legend"><span><i class="sw" style="background:#9aa3aa"></i>HEB 120 y barra 2¼″ (STEP 10.03)</span><span><i class="sw" style="background:#5f7d95"></i>testera del carro (esquemática)</span><span><i class="sw" style="background:#d85a30"></i>garra</span><span><i class="sw" style="background:#f1efe8;border:1px solid #888"></i>patín</span><span><i class="sw" style="background:#2b5fa8"></i>bulones y lainas</span><span><i class="sw" style="background:#e24b4a"></i>empalme del riel (cabezas M20)</span><span>arrastrar para rotar · rueda para acercar</span></div>
+<div class="legend"><span><i class="sw" style="background:#9aa3aa"></i>HEB 120 y barra 2¼″ (STEP 10.03)</span><span><i class="sw" style="background:#5f7d95"></i>testera del carro (esquemática)</span><span><i class="sw" style="background:#d85a30"></i>garra</span><span><i class="sw" style="background:#f1efe8;border:1px solid #888"></i>patín</span><span><i class="sw" style="background:#e24b4a"></i>empalme del riel (cabezas M20)</span><span>arrastrar para rotar · rueda para acercar</span></div>
 </section>
 
-<h2>Cargas de diseño (RISA V19)</h2>
+<h2>Cargas de diseño (RISA V22)</h2>
 <div class="grid2">
 <div class="box"><ul>
-<li><b>Carro:</b> tiro máximo por rueda 46,0 kN (combinaciones de vuelco 69–93, contrapeso 40, lado z = +750). Caso III: 39,8 kN. Las combinaciones ya traen ν: se comparan contra \(R_e = 235\ \mathrm{MPa}\).</li>
-<li>Con contrapeso de 35 kN o más no se levanta ninguna rueda en los casos I y II (el umbral es 33,6 kN).</li>
-<li>Juego igualado: cada garra toma su tiro del modelo. Si una sola tomara todo el lado serían 79,4 kN y el ala no verifica.</li>
+<li><b>Carro:</b> tiro máximo de las dos ruedas de un riel 4,4 kN (RUEDA IZQ - CENTRO DERECHO, Pistón, combinación 91, vuelco), tomado entero por una sola garra. No hace falta igualar el juego entre garras.</li>
+<li>En los casos I y II ninguna rueda se levanta: la garra no trabaja en servicio y no se verifica a fatiga.</li>
+<li>La punta del redler no apoya sobre la pila (D-CR7).</li>
 </ul></div>
 <div class="box"><ul>
-<li><b>Puente:</b> tiro de 9,5 kN en el apoyo N1, solo en vuelco (combinación 90, DERECHA / 40). En los casos I a III las ruedas quedan apretadas (mínimo 5,6 kN).</li>
-<li>Rueda con garganta de 100 mm sobre cabeza de 75: ±12,5 mm de juego lateral; la cabeza sobresale 15 mm del alma por lado.</li>
+<li><b>Puente:</b> la rueda menos cargada apoya con 23,3 kN (IZQUIERDA, Pistón, combinación 90). No hay tiro.</li>
 </ul></div>
 </div>
 
 <h2>Verificación de la garra del carro</h2>
 <div class="eqb"><div class="lbl">1 · Ala superior del HEB 120 bajo el patín (gobierna)</div>
-\[\begin{aligned}e_f&=\tfrac{785+3{,}9+810}{2}-765{,}25=34{,}2\ \mathrm{mm}\qquad L_{ef}=L_p+2e_f=500+68{,}4=568\ \mathrm{mm}\\
-\sigma_y&=\frac{6\,F\,e_f}{L_{ef}\,t_f^{2}}=\frac{6\cdot39\,900\cdot34{,}2}{568\cdot11^{2}}=119\ \mathrm{MPa}\qquad \sigma_x=125\ \mathrm{MPa}\ (\text{riel, misma combinación})\\
-\sigma_{cp}&=\sqrt{\sigma_x^2+\sigma_y^2+|\sigma_x\sigma_y|}=\boxed{211\ \mathrm{MPa}}\ \le\ R_e=235\ \Rightarrow\ 90\,\%\end{aligned}\]
-<div class="r"><span class="ref">ISO 5049-1 §5.3 (tensión comparativa) con signos opuestos, del lado seguro. Caso: CENTRADO / 40, combinación 90, rueda M508. \(\sigma_x\) suma axil, flexión fuerte y débil del riel en la garra.</span><span class="pill p-ok">verifica (a verificar)</span></div></div>
-<div class="eqb"><div class="lbl">2 · Labio y pierna (PL 1″, F-24)</div>
-\[\sigma_{labio}=\frac{6\cdot45\,970\cdot33{,}2}{500\cdot25{,}4^{2}}=\boxed{28\ \mathrm{MPa}}\qquad \sigma_{pierna}=\frac{F}{L_p t}+\frac{6F\,e_p}{L_p t^{2}}=\boxed{43\ \mathrm{MPa}}\ \ll 235\]
-<div class="r"><span class="ref">Unión labio–pierna con soldadura de penetración completa calidad especial (K3): ISO 5049-1 tabla 10, fila 1, igual al metal base.</span><span class="pill p-ok">verifica</span></div></div>
-<div class="eqb"><div class="lbl">3 · 4 M20 10.9 pretensados contra el alma de la testera</div>
-\[V_b=\frac{F}{4}=11{,}5\ \mathrm{kN}\quad N_b=\frac{F\,e_l\,h_2}{2(h_1^2+h_2^2)}=5{,}6\ \mathrm{kN}\quad \frac{V_b/\nu}{(155-N_b/\nu)\,0{,}3/1{,}1}=\boxed{23\,\%}\quad \frac{N_b/\nu}{N_a}=\boxed{8\,\%}\]
-<div class="r"><span class="ref">ISO 5049-1 §6.3, tablas 12–14 y 16 (\(\mu=0{,}3\), \(\nu_T=1{,}1\), \(N_a=57{,}7\) kN con \(l_g=38\) mm), caso III.</span><span class="pill p-ok">verifica</span></div></div>
+\[\begin{aligned}L_{ef}&=L_p+2e_f=150+2\cdot34{,}2=218\ \mathrm{mm}\\
+\sigma_y&=\frac{6\,F\,e_f}{L_{ef}\,t_f^{2}}=\frac{6\cdot4\,396\cdot34{,}2}{218\cdot11^{2}}=34{,}1\ \mathrm{MPa}\ \le\ 0{,}90\cdot235=212\ \mathrm{MPa}\ \Rightarrow\ 0{,}16\\
+\sigma_{cp}&=\sqrt{\sigma_x^2+\sigma_y^2+|\sigma_x\sigma_y|}=\sqrt{114{,}1^2+33{,}8^2+114{,}1\cdot33{,}8}=\boxed{134{,}2\ \mathrm{MPa}}\ \le\ 235\ \mathrm{MPa}\ \Rightarrow\ 0{,}57\end{aligned}\]
+<div class="r"><span class="ref">AISC 360-22 F11 y, de control, ISO 5049-1 §5.3 (tensión de comparación). \(\sigma_x\): tensión longitudinal del HEB en la garra, CENTRADO, Pistón, combinación 91.</span><span class="pill p-ok">verifica</span></div></div>
+<div class="eqb"><div class="lbl">2 · Labio y pierna (PL ½″, F-24)</div>
+\[\sigma_{labio}=\frac{6\cdot4\,396\cdot33{,}1}{150\cdot12{,}7^{2}}=\boxed{36{,}1\ \mathrm{MPa}}\qquad \sigma_{pierna}=\frac{F}{L_p t}+\frac{6F\,e_p}{L_p t^{2}}=\boxed{45{,}4\ \mathrm{MPa}}\ \le 212\ \mathrm{MPa}\ \Rightarrow\ 0{,}17\ \text{y}\ 0{,}21\]
+<div class="r"><span class="ref">AISC 360-22 F11. Unión labio–pierna de penetración completa: gobierna el metal base (tabla J2.5).</span><span class="pill p-ok">verifica</span></div></div>
+<p class="small">Luz del labio a las cabezas del empalme del riel: 2,1 mm; de la pierna a la punta del ala: 14,8 mm. Memoria: <span class="mono">memorias/garra-carro/rev-0</span>.</p>
 
-<h2>Qué cambia de HOY a PROPUESTA</h2>
-<div class="tbl"><table><thead><tr><th>Pieza</th><th>HOY (26 nov)</th><th>PROPUESTA</th><th>Por qué</th></tr></thead><tbody>
-<tr><td>Patín bajo el ala</td><td>300 mm</td><td>500 mm, bronce o UHMW</td><td>Ala del HEB: 114 % → 90 %</td></tr>
-<tr><td>Juego vertical</td><td>5 ± 1 mm</td><td>5 ± 0,5 mm, lainas de 0,5 y 1 mm bajo el patín</td><td>Que las dos garras de cada lado tomen su parte</td></tr>
-<tr><td>Labio</td><td>Hasta la mitad del ala</td><td>Hasta 25 mm de la punta, chaflán 10 × 45° abajo</td><td>Pasa a 2 mm de las cabezas M20 del empalme central</td></tr>
-<tr><td>Carga de diseño</td><td>39,1 kN (cargas anteriores)</td><td>46,0 kN (V19)</td><td>+18 %</td></tr>
-</tbody></table></div>
-
-<h2>Garra del puente (D-TR56 y D-TR57, 21 dic)</h2>
-<p><b>Una chapa de ¾″ cortada en C abraza la cabeza del riel A75 y cuelga de un bulón M24 paralelo al riel.</b> El bulón atraviesa una placa de ¾″ F-24 de 312 × 110 y queda trabado con una tuerca a cada lado. La placa va soldada sobre dos planchuelas de 1¼″ × 1″ que se sueldan al frente de la testera justo encima de sus almas: la carga baja por las almas y la testera no se agujerea. No hay roscas hechas en taller ni buje. La C queda suelta entre la tuerca delantera y la cabeza, en una ranura de 26 × 56: se corre ±16 mm y sigue el juego de ±12,5 mm de la rueda.</p>
-<p><b>Mudanza:</b> se aflojan las tuercas, se saca el bulón y la testera se levanta con grúa. La C queda sobre el riel y sale por su punta al desarmar la vía.</p>
-<img src="../planos/garra-puente-fijacion.png?v=3" alt="Vista desde la punta del riel: frente de la testera con la placa de ¾ pulgada entre las almas, la C con su ranura y el riel A75. Corte por el eje del riel: planchuela de 31,75, placa de 19,05, dos tuercas M24, C de 19,05 y bulón M24×90" style="max-width:100%;background:#fff;border-radius:6px">
-<div class="tbl"><table><thead><tr><th>Verificación (AISC 360-22, tiro 9,22 kN y 2,98 kN a lo largo del riel; RISA V19_Roz N1 LC 90)</th><th>Uso</th></tr></thead><tbody>
-<tr><td><b>Labio de la C, flexión y axil (AISC F11 y H2)</b></td><td class="mono"><b>0,85</b></td></tr>
-<tr><td>Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2)</td><td class="mono">0,81</td></tr>
-<tr><td>Puente de la C en la ranura, flexión en y fuera del plano (AISC F11 y H2)</td><td class="mono">0,35</td></tr>
-<tr><td>Ligamento sobre la ranura, flexión en y fuera del plano (AISC F11 y H2)</td><td class="mono">0,69</td></tr>
-<tr><td>Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11)</td><td class="mono">0,05</td></tr>
-<tr><td>Bulón M24, corte simple (AISC J3.7)</td><td class="mono">0,06</td></tr>
-<tr><td>Bulón M24, flexión y tracción (Interpretación I-G1)</td><td class="mono">0,80</td></tr>
-<tr><td>Placa entre planchuelas, flexión (AISC F11)</td><td class="mono">0,08</td></tr>
-<tr><td>Placa entre planchuelas, torsión (AISC H3.3)</td><td class="mono">0,16</td></tr>
-<tr><td>Filetes de la planchuela a la testera (AISC J2.4)</td><td class="mono">0,12</td></tr>
-<tr><td>Tapa de la testera sobre el alma, junto al filete (AISC J4.2)</td><td class="mono">0,05</td></tr>
-</tbody></table></div>
-<p class="small">Piezas por garra: 1 C de PL ¾″ F-24 (160 × 169), 1 placa de PL ¾″ F-24 (312 × 110), 2 planchuelas 1¼″ × 1″ × 110, 1 bulón M24×90 10.9 de rosca total, 2 tuercas M24 clase 10. Abierto: medidas en el CAD y comerciales (S-052); material de la testera (S-054); criterios I-G1 e I-G2; control ISO lado a lado; paso por el tope de fin de vía y sobre las grampas. Fuente: <span class="mono">memorias/garra-puente/rev-0/calc.py</span>.</p>
+<h2>Garra del puente</h2>
+<p><b>Con las corridas V22 no tiene carga que tomar:</b> ninguna rueda del puente se levanta en ninguna combinación; la menos cargada apoya con 23,3 kN. Queda por decidir si se elimina.</p>
+<p class="small">Si se mantiene como resguardo, el diseño disponible es una chapa de ¾″ en C que cuelga de un bulón M24×90 10.9 al frente de la testera (D-TR56 y D-TR57), calculada para un tiro de 9,22 kN en <span class="mono">memorias/garra-puente/rev-0</span>.</p>
+<img src="../planos/garra-puente-fijacion.png?v=3cac2558" alt="Vista desde la punta del riel y corte de la garra del puente: chapa de ¾ pulgada en C bajo la cabeza del A75, colgada de un bulón M24 en una placa soldada sobre dos planchuelas al frente de la testera" style="max-width:100%;background:#fff;border-radius:6px">
 
 <details class="hist"><summary>Fuentes y pendientes</summary><ul class="small">
-<li>Cargas: <code>memorias/antivuelco/cargas_antivuelco_v19.py</code> y <code>heb_v19.py</code> (14 corridas V19). Cálculo: <code>garra_carro.py</code>.</li>
-<li>Geometría del HEB, la barra y el empalme: STEP 10.03 del 7 dic. Garra de hoy: artefacto «Carro del redler» (26 nov).</li>
-<li>Pendiente: control lado a lado por CIRSOC 301 / AISC 360-22; alma de la testera bajo los bulones (hilo Carro); revisión independiente.</li>
+<li>Cargas y cálculo: <code>memorias/_cargas-v22/</code>, <code>memorias/antivuelco/garra_carro_v22.py</code>.</li>
+<li>Geometría del HEB, la barra y el empalme: STEP 10.03 del 7 dic. Garra y testera: esquemáticas (S-042).</li>
+<li>Pendiente: fijación a la testera y testera bajo la garra.</li>
 </ul></details>
 </div>
 
@@ -176,37 +150,32 @@ const ctl=new THREE.OrbitControls(C,R.domElement); ctl.enableDamping=true;
 const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7,metalness:.1});
 // mm; x a lo largo del riel, y vertical (STEP), z transversal (STEP x)
 function box(g,c,x0,x1,y0,y1,z0,z1){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),M(c));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(m);return m}
-const base=new THREE.Group(), hoy=new THREE.Group(), pro=new THREE.Group(); S.add(base,hoy,pro);
+const base=new THREE.Group(), pro=new THREE.Group(); S.add(base,pro);
 const X0=-900,X1=900;
 box(base,0x9aa3aa,X0,X1,1024,1035,690,810); box(base,0x9aa3aa,X0,X1,915,926,690,810); box(base,0x9aa3aa,X0,X1,926,1024,746.75,753.25);
 box(base,0x9aa3aa,X0,X1,1035,1092.2,721.4,778.6);
 for(const x of [-175,-115,-55,15,75,115,175]) box(base,0xe24b4a,x-20+0,x+20,955,995,763,779);   // cabezas M20 del empalme (x de 0 = junta)
 box(base,0x5f7d95,-150,900,1110,1390,828.7,841.4); box(base,0x5f7d95,-150,900,1110,1390,658.6,671.3);
-function garra(g,Lp,xin,lainas){
-  const x0=-Lp/2,x1=Lp/2, yP=lainas?1019-10:1019-10;
-  box(g,0xd85a30,x0,x1,983.6,1260,828.7,854.1);               // pierna PL 1″
-  box(g,0xd85a30,x0,x1,983.6,1009,xin,828.7);                   // labio PL 1″
-  box(g,0xf1efe8,x0,x1,yP,1019-(lainas?1:0),xin,828.7);          // patín
-  if(lainas) box(g,0x2b5fa8,x0,x1,1018,1019,xin,828.7);
-  for(const x of [x0+60,x1-60]) for(const y of [1140,1240]){const b=new THREE.Mesh(new THREE.CylinderGeometry(15,15,60,16),M(0x2b5fa8));b.rotation.x=Math.PI/2;b.position.set(x,y,840);g.add(b)}
+function garra(g,Lp,xin){
+  const x0=-Lp/2,x1=Lp/2,t=12.7;
+  box(g,0xd85a30,x0,x1,1009-t,1110,828.7,828.7+t);   // pierna PL ½″, hasta el borde del alma de la testera
+  box(g,0xd85a30,x0,x1,1009-t,1009,xin,828.7);       // labio PL ½″
+  box(g,0xf1efe8,x0,x1,1009,1019,xin,828.7);         // patín
 }
-garra(hoy,300,765,false); garra(pro,500,785,true);
-hoy.position.x=500; pro.position.x=500;
+garra(pro,150,785);
+pro.position.x=500;
 const labels=[['Ala superior HEB 120',[-700,1035,810]],['Barra 2¼″',[-700,1092,750]],['Alma de la testera',[700,1390,835]],['Patín bajo el ala',[500,1014,800]],['Empalme: cabezas M20',[0,955,771]]];
 const tags=labels.map(([t])=>{const d=document.createElement('div');d.className='lb';d.textContent=t;host.appendChild(d);return d});
 const VIEWS={iso:[[1600,1500,2300],[300,1050,780]],cor:[[1500,1080,800],[500,1080,800]],lat:[[300,1100,2600],[300,1050,780]],emp:[[-500,1010,1150],[0,990,790]]};
 function view(k){const[p,t]=VIEWS[k];C.position.set(...p);ctl.target.set(...t);ctl.update()}
-const TXT={hoy:'HOY (artefacto «Carro del redler», 26 nov): gancho de 1″ con patín de 300 mm y 5 ± 1 mm de juego. Con V19 el ala del HEB da 114 %: no verifica. Además el labio largo choca con las cabezas M20 del empalme central.',
-pro:'PROPUESTA: patín de 500 mm, labio hasta 25 mm de la punta del ala con chaflán abajo, lainas para dejar 5 ± 0,5 mm en las cuatro garras. Ala del HEB 90 %, bulones 23 %, labio 28 MPa. Geometría de la testera esquemática.'};
-function opt(k){hoy.visible=k==='hoy';pro.visible=k==='pro';info.textContent=TXT[k]}
-document.getElementById('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.querySelectorAll('button'))x.classList.toggle('on',x===b);opt(b.dataset.o)};
+info.textContent='Gancho de PL ½″ con patín de 150 mm bajo el ala superior del HEB 120. Tiro 4,4 kN; ala del HEB 0,57, pierna 0,21, labio 0,17. Testera esquemática; la fijación a la testera está sin diseñar.';
 document.getElementById('rw').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.querySelectorAll('button'))x.classList.toggle('on',x===b);view(b.dataset.w)};
 function size(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(host);
 const v3=new THREE.Vector3();
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(S,C);const w=host.clientWidth,h=host.clientHeight;
  labels.forEach(([,p],i)=>{v3.set(...p).project(C);const s=tags[i].style;s.display=v3.z<1?'':'none';s.left=(v3.x+1)/2*w+'px';s.top=(1-v3.y)/2*h+'px'})})();
-size();view('iso');opt('pro');
+size();view('iso');
 }
 </script>
 </body>

@@ -18,7 +18,7 @@ P = lambda c: c[2].replace(' · ', ', ').replace('Piston', 'Pistón') + f", LC {
 un = lambda x, u, d=1: "$" + fm(x, d) + r"\,\mathrm{" + u + "}$"
 cI, cS, cD = R['casos_CI'], R['casos_S'], R['casos_D']
 fil = "".join((r"\textbf{" + n + "}" if i == GOB else n) + f" & {un(a, u)} & {un(b, u)} & {fm(U[i], 2)} & \\okbox\\\\\n" for i, (n, a, b, u) in enumerate(CH))
-par = "".join(f"{t} & {k} & {fm(c[0], 1)} & {fm(c[1], 1)} & {P(c)}\\\\\n" for t, cc in ((r'Caso I sin $\nu$ (tosca)', cI), ('Servicio (tosca)', cS), (r'Con $\nu$ (riel)', cD))
+par = "".join(f"{t} & {k} & {fm(c[0], 1)} & {fm(c[1], 1)} & {P(c)}\\\\\n" for t, cc in ((r'Casos I a III sin $\nu$ (tosca)', cI), ('Servicio (tosca)', cS), (r'Con $\nu$ (riel)', cD))
               for k, c in zip(('mayor suma', 'rueda máxima'), cc))
 g = D1['par_M']; cg = cD[g]
 ESQ = r"""\begin{tikzpicture}[x=0.034mm,y=0.034mm,font=\scriptsize]
@@ -32,7 +32,7 @@ ESQ = r"""\begin{tikzpicture}[x=0.034mm,y=0.034mm,font=\scriptsize]
 \node[right] at (3750,40) {riel A75}; \node[right] at (3750,-130) {durmiente}; \node[right] at (3750,-340) {tosca};
 \end{tikzpicture}"""
 def ver(d, n, i):
-    return (chequeo(CH[i][0], P(cI[1]) if False else 'Caso I sin $\\nu$', un(q(d), 'kPa'), un(CT, 'kPa'), U[i])
+    return (chequeo(CH[i][0], 'Casos I a III, sin $\\nu$', un(q(d), 'kPa'), un(CT, 'kPa'), U[i])
       + paso('Presión bajo el durmiente más cargado', al(r"q=c_t\,\frac{R_d}{B\,L}", "q=" + fm(FT, 3) + r"\cdot\frac{" + fm(d['RI'] / 1e3, 2) + r"}{" + fm(d['dim'][1], 2) + r"\cdot" + fm(d['dim'][0], 2) + r"}=\boxed{" + fm(q(d), 1) + r"\,\mathrm{kPa}}\le" + fm(LIM_T, 2) + r"\cdot" + fm(PADM, 1) + "=" + fm(CT, 1) + r"\,\mathrm{kPa}"),
              'Modelo de vía (C-2); Decisión interna D-41', '$R_d$ incluye el peso del durmiente y del riel. Con las combinaciones de servicio da ' + fm(qs(d), 1) + '\\,kPa.')
       + chequeo(CH[i + 1][0], P(cD[d['par_M']]), un(d['sig'], 'MPa'), un(CR, 'MPa'), U[i + 1])
@@ -41,7 +41,7 @@ def ver(d, n, i):
 tx = [r"""\section{Objeto, alcance y revisiones}
 Se verifica la vía del puente recuperador: el riel A75 de 24\,m y la presión sobre la tosca bajo durmientes cortos de hormigón, con dos separaciones posibles (350 y 300\,mm).
 
-Fuera del alcance: armado y flexión del durmiente (Proveedor), fijación del riel al durmiente, fatiga del riel, costos.
+Fuera del alcance: el empuje lateral de las ruedas sobre el riel, armado y flexión del durmiente (Proveedor), fijación del riel al durmiente, fatiga del riel, costos.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
@@ -50,7 +50,7 @@ DIN 536-1 & Riel A75: $W_x$, $I_x$ y masa (tabla de propiedades); resistencia, t
 \begin{itemize}\itemsep0pt
 \item C-1. Las cargas son los pares de ruedas de un mismo riel, de la misma corrida y combinación. No se mezclan combinaciones.
 \item C-2. El riel se modela como viga continua sobre durmientes rígidos que solo trabajan a compresión sobre la tosca (Decisión interna D-TR8). El par recorre la vía cada 50\,mm, a 1\,m o más de cada punta.
-\item C-3. La tosca se verifica sin $\nu$ contra el 80\,\% de su presión admisible (Decisión interna D-41). El riel, con $\nu$, contra el 70\,\% de la fluencia (Decisión interna).
+\item C-3. La tosca se verifica con las combinaciones de los casos I a III divididas por su $\nu$, contra el 80\,\% de su presión admisible (Decisión interna D-41). El riel, con $\nu$, contra el 70\,\% de la fluencia (Decisión interna).
 \item C-4. La norma da la fluencia como el 60\,\% de la resistencia a tracción. Se parte de 880\,MPa y se descuentan los 20\,MPa que la norma admite de menos.
 \item C-5. La rigidez de la tosca se recorre entre la mitad y el doble del valor de cálculo, porque no hay ensayo de placa.
 \end{itemize}
@@ -64,7 +64,7 @@ $P_1$, $P_2$ & Cargas de las dos ruedas de una testera & kN & Modelo estructural
 $L\times B$ & Apoyo del durmiente & 1080 × 260\,mm & Decisión interna\\
 $H$ & Alto del durmiente: D1 / D2 & 260 / 220\,mm & Decisión interna\\
 $s$ & Separación entre durmientes: D1 / D2 & 350 / 300\,mm & Decisión interna D-41\\
-$k$ & Módulo de balasto de la tosca & 44,8\,MN/m³ & Supuesto S17\\
+$k$ & Módulo de balasto de la tosca & 44,8\,MN/m³ & Supuesto S-009\\
 $c_t$ & Reparto transversal bajo el durmiente & 1,008 & Modelo de vía\\
 $R_d$ & Fuerza del durmiente más cargado & kN & Modelo de vía\\
 $q_{adm}$ & Presión admisible de la tosca (2\,kg/cm²) & 196,2\,kPa & Decisión interna\\
@@ -81,14 +81,14 @@ Las dos separaciones verifican. La mayor (350\,mm) usa menos durmientes. Ninguna
 Con una sola rueda de 100\,kN el modelo da """ + fm(R['val'] / D1['A'] / 1e3, 1) + r"""\,kPa bajo el durmiente, sin contar su peso, contra 130,5\,kPa del análisis por elementos finitos de la vía.
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item S16 (Supuesto): peso del hormigón, 2400\,kg/m³.
-\item S17 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
+\item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
+\item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
 \item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
 \item Distancia entre ruedas de la testera: 3000\,mm en el Modelo estructural y 2594\,mm en el CAD, a confirmar. Con 2594\,mm la vía trabaja apenas menos (riel 321\,MPa, tosca 138\,kPa): el resultado no cambia.
 \end{itemize}
 """]
 porta = portada([(n, u) for (n, *_), u in zip(CH, U)], GOB, [('Cargas', 'ISO 5049-1:1994, RISA V22'), ('Riel', 'DIN 536-1')], 'memorias/via-puente/rev-7/calc.py',
-                'S16 (hormigón), S17 (rigidez de la tosca). Falta confirmar la distancia entre ruedas.')
+                'S-008 (hormigón), S-009 (rigidez de la tosca). Falta confirmar la distancia entre ruedas.')
 vals = dict(titulo='Vía del puente', subtitulo='Scrapper · riel A75 sobre durmientes cortos de hormigón', titulo_corto='Vía del puente', rev='0', fecha='22 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-via-puente', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf, [round(u, 2) for u in U])

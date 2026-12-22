@@ -8,7 +8,8 @@ def pares(f):
     return [(v['R'][a][l][1], v['R'][b][l][1], p, int(l)) for p, v in P.items() for a, b in (('N2', 'N392'), ('N1', 'N393'))
             for l in v['R'][a] if f(int(l))]
 S = pares(lambda l: 94 <= l <= 96); D = pares(lambda l: 8 <= l <= 68 or l >= 97)
-CI = [(a / 1.5, b / 1.5, p, l) for a, b, p, l in pares(lambda l: 8 <= l <= 17)]
+NU = lambda l: 1.5 if l < 18 else 1.33 if l < 54 or l >= 97 else 1.2 if l < 69 else 1.0   # ISO 5049-1 §5; 69 a 93 sin dividir (lado seguro)
+CI = [(a / NU(l), b / NU(l), p, l) for a, b, p, l in pares(lambda l: 8 <= l <= 93 or l >= 97)]   # casos I, II y III sin ν
 dos = lambda c: [max(c, key=lambda t: t[0] + t[1]), max(c, key=lambda t: max(t[:2]))]
 MIN = min((R[1], p, n, int(l)) for p, v in P.items() for n, r in v['R'].items() for l, R in r.items())
 DUR = {'D1': (1.08, 0.26, 0.26, 0.35), 'D2': (1.08, 0.26, 0.22, 0.30)}

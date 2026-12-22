@@ -286,7 +286,7 @@ ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V22, 
 AISC 360-22 & Resistencia: F11 (flexión de chapas) y tabla J2.5 (soldadura de penetración completa: gobierna el metal base) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24: ala del HEB y chapa de ½″ ($e\le16$)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
-\item C-1. Tiro: la tracción del vínculo de cada rueda en el Modelo estructural, por combinación. La punta del redler no apoya sobre la pila (Decisión interna D-CR7).
+\item C-1. Tiro: la tracción del vínculo de cada rueda en el Modelo estructural, por combinación. La punta del redler no apoya sobre la pila (Decisión interna D-CR7). El empuje lateral lo toma la pestaña de la rueda: la luz vertical de la garra debe ser menor que el alto de la pestaña, para que no salga de la barra.
 \item C-2. En los casos I y II ninguna rueda se levanta: la garra no trabaja en servicio y no se verifica a fatiga.
 \item C-3. Una sola garra toma el tiro de las dos ruedas de su riel, en la misma combinación. No hace falta igualar el juego entre garras.
 \item C-4. El tiro entra al ala en el centro del contacto, con el carro corrido hacia afuera, y se reparte a 45° hasta el pie del radio del alma (Decisión interna D-TR23).
@@ -318,6 +318,7 @@ $e_f$ & Brazo del tiro hasta el pie del radio del alma & 34{,}2\,mm & CAD y C-4\
 $L_{ef}$ & Largo de ala que colabora, $L_p+2e_f$ & 218\,mm & C-4\\
 $e_l$ & Brazo del tiro hasta la cara de la pierna & 33{,}1\,mm & Supuesto S-042\\
 $e_p$ & Brazo del tiro hasta el plano medio de la pierna & 39{,}5\,mm & Supuesto S-042\\
+$x_g$ & Distancia de la garra al eje de la rueda, hacia afuera & 260\,mm & Supuesto S-042\\
 $F_y$ & Fluencia de F-24: ala / chapa de ½″ & 235 / 235\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
 $\sigma_x$ & Tensión longitudinal del HEB en la garra & MPa & Modelo estructural (C-5)\\
 $\sigma_y$ & Flexión local transversal del ala & MPa & AISC F11\\
@@ -327,7 +328,7 @@ $\phi$ & Factor de resistencia a flexión & 0{,}90 & Norma (AISC F1)\\
 \bottomrule\end{tabularx}\end{center}
 
 \section{Resumen de verificaciones}
-\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l r r r r c@{}}\toprule
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X >{\raggedright\arraybackslash}p{42mm} r r r r c@{}}\toprule
 Verificación & Combinación & Demanda & Capacidad & DCR & FS & \\\midrule
 Ala del HEB, flexión local bajo el patín (AISC F11) & RUEDA IZQ - CENTRO DERECHO, Pistón, LC 91 & $34{,}1\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}16 & 8{,}3 & \okbox\\
 \textbf{Ala del HEB, tensión de comparación (ISO §5.3, control)} & CENTRADO, Pistón, LC 91 & $134{,}2\,\mathrm{MPa}$ & $235\,\mathrm{MPa}$ & \textbf{0{,}57} & 2{,}1 & \okbox\\

@@ -8,7 +8,7 @@
 ## 0. Lo que hay que saber antes de tocar nada
 
 1. **Qué es.** Puente reticulado de 20,5 m de luz y 1,85 m de alto que se traslada sobre dos rieles de piso y lleva la cinta de arena. Arriba rueda el carro del redler (recuperador de cangilones, de un tercero) con su contrapeso. Son dos equipos iguales; primero se arma uno. Se desarma y se muda cada mes.
-2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31): 7 posiciones del carro × contrapeso 27,5 y 40 kN. El 8 dic a la noche se recalcularon con V19 casi todas las memorias, en tres sesiones en paralelo: la lista con la última revisión de cada una y dónde está es `memorias/INDICE.md`. **Siguen con cargas viejas:** carro, contrapeso, carro–redler, rueda–riel y garra del carro, y nudos en IDEA. Todo sigue "a verificar" (D-30) hasta revisarlo bajo las normas 2.0.
+2. **Cargas vigentes en traslación: RISA V22 (D-TR61, 22 dic).** Lo que sigue describe la etapa anterior. Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31): 7 posiciones del carro × contrapeso 27,5 y 40 kN. El 8 dic a la noche se recalcularon con V19 casi todas las memorias, en tres sesiones en paralelo: la lista con la última revisión de cada una y dónde está es `memorias/INDICE.md`. **Siguen con cargas viejas:** carro, contrapeso, carro–redler, rueda–riel y garra del carro, y nudos en IDEA. Todo sigue "a verificar" (D-30) hasta revisarlo bajo las normas 2.0.
 3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
 4. **Dónde está la última versión de cada memoria:** `memorias/INDICE.md`. Seis están en el repo; las de uniones siguen en el chat «IDEA Statica y RISA 3D».
 5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; un solo bulón en todo el puente (M20×60 10.9); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
@@ -36,6 +36,13 @@
 - **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-049), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9-desde-cero.md`.
 
 ## 3. Testera y traslación del puente
+
+- **VIGENTE (22 dic, RISA V22, D-TR61; lo que sigue debajo con V19, V19_V2 o V19_Roz es histórico):**
+  - Rueda del puente (`rueda-riel-puente/rev-7`): carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570 MPa; verifica si el certificado del proveedor da Rm > 600 MPa (S-029).
+  - Motores (`motores-traslacion-puente/rev-3`): par 0,43, adherencia 0,61.
+  - Tope de fin de vía (`topes-fin-via-puente/rev-3`): 47,3 kN, 0,98 (largo del bulón), tacos de 3″ por encima de la garra (D-TR59).
+  - Garra del puente: ninguna rueda se levanta (mínimo 23,3 kN de apoyo). A decidir si se elimina.
+  - Abierto: distancia entre ruedas de la testera 2594 mm (STEP) contra 3000 mm (RISA).
 
 - **Definido:** testera comercial de 80 t, 4 ruedas de SAE 1045 con banda de rodadura Ø250 × 100 mm y pestañas Ø300 (D-39), garganta de 100 mm, 4 motores de 7,5 HP con caja 1:30, variador y encoder (de otra empresa). Velocidad máxima 25 m/min.
 - **Cargas anteriores:** rueda, eje de 100 mm y arranque con caja 1:30 (memorias del 10–12 nov; rueda–riel Rev. 2).
@@ -71,6 +78,8 @@
 
 ## 7. Vía del puente (piso)
 
+- **VIGENTE (22 dic, RISA V22, `via-puente/rev-7`; lo que sigue debajo es histórico):** durmiente cada 350 mm: tosca 0,90 y riel A75 0,90; cada 300 mm: 0,81 y 0,86. El empuje lateral sobre el durmiente queda fuera del alcance de la memoria.
+
 - **V19_V2 (11 dic):** las cargas de rueda bajan respecto de V19: suma por riel caso I 174,9 kN (antes 179,9), rueda máxima 96,4 kN (antes 101,6), levantamiento 9,2 kN (antes 9,5). La Rev. 6 de la vía queda del lado seguro. Modelo de riel sobre apoyos elásticos aceptado (D-TR8, 11/12): la Rev. 6 queda como base para cotizar durmientes. Lista de compra en `cotizar-traslacion.md`.
 
 - **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
@@ -79,6 +88,14 @@
 - **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel.
 
 ## 8. Riel del carro (sobre el puente)
+
+- **VIGENTE (22 dic, RISA V22; los números de abajo son históricos):**
+  - Riel: barra □2¼″. ASCE 50/55/60 con clip soldable estudiado y no recomendado (D-TR64, `riel-asce-carro/rev-0`): la rueda verifica, pero ninguno de los clips relevados (Gantrail, Gantrex, Atlantic Track, voestalpine) entra en el ala de 120 mm y la soldadura no verifica a fatiga (1,56 y 1,02). **Espera la decisión de Fede.**
+  - Rueda Demag DRS 200: carga 0,57, desgaste 0,77. FORVIS: 0,45 y 0,60.
+  - Tope-grapas (`sujecion-barra-carro/rev-0`): 0,75 (barrido de la rosca). Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0,49.
+  - Tope de fin de carrera (`tope-fin-carro/rev-0`): 0,78; falta diseñar el paragolpe (S-057: 722 J o más, 26,6 kN o menos).
+  - Garra (`garra-carro/rev-0`): PL ½″ con patín de 150, tiro 4,4 kN, 0,57; falta la fijación a la testera (S-042).
+  - Motores (`potencia-traslacion-carro/rev-0`): 2 Lentax F2T3 de 1,5 kW con freno, par 0,80, adherencia 0,26.
 
 - **Definido:** barra maciza □2¼″ SAE 1045 laminada sobre el HEB 120; topes laterales de cuadrado ⅝″. **Desde el 7 dic: el riel tiene que ir sujeto también en vertical.**
 - **Estado:** **Rueda Demag sobre la barra (rueda–riel del carro Rev. 3, 9 dic, V19, A VERIFICAR): desgaste 88 % en T7, carga máxima 59 %**, con 20 m/min máx. (D-43) y 15 088 h (S-037). pL con el material de la rueda, como lo pide FEM T.4-2.4.1.3; con el de la barra (control) da 98 %. Si la velocidad media baja de 11,7 m/min pasa a T8: 99 % (110 % con la barra).

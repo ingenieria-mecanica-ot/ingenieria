@@ -292,7 +292,7 @@ Fuera del alcance: el tope de fin de carrera y la garra antivuelco del carro sob
 \begin{itemize}\itemsep1pt
 \item \textbf{Riel y rueda:} los tres rieles verifican con la Demag DRS 200 y con la FORVIS. El ASCE 60 no hace falta por resistencia; con la Demag deja solo 4{,}7\,mm de juego. El ASCE 50 deja 11{,}0\,mm.
 \item \textbf{Fijación con clip soldable sobre el HEB 120: no verifica.} El clip pide 173\,mm de asiento y el ala tiene 120: hay que agregar una aleta a cada lado. El filete del clip cae sobre el ala del HEB y la lleva a DCR 1{,}56 a fatiga. La punta de la aleta, aun a 45° y amolada, da 1{,}02.
-\item \textbf{Riel entre clips:} con clips cada 1\,025\,mm la flexión lateral da DCR 1{,}17 con la fluencia del F-24 (Supuesto S-061): no verifica.
+\item \textbf{Riel junto a la unión central:} el voladizo de 466\,mm desde el último clip da a flexión lateral DCR 1{,}17 con la fluencia del F-24 (Supuesto S-061): no verifica. El tramo entre clips, cada 1\,025\,mm, da 0{,}64.
 \item \textbf{Barra □2¼″ con topes ⅝″:} el mismo control de fatiga del ala da 0{,}87 (caso 344, K3) y verifica.
 \item \textbf{Conclusión:} se mantiene la barra. Un riel ASCE sobre este HEB necesita una fijación que no suelde sobre el ala (sección~\ref{sec:cambia}).
 \end{itemize}
@@ -386,7 +386,7 @@ Clip & Suma sobre el pie & ASCE 50 & ASCE 55 & ASCE 60 & Carga lateral\\
 Atlantic Track X1-12-H (M12) & 75{,}0 & 173 & 178 & 183 & 65\\
 Gantrail 1112/10 (M12) & 76{,}0 & 174 & 179 & 184 & 65\\
 Gantrex RailLok W10 & 88{,}9 & 187 & 192 & 197 & 67\\
-voestalpine VA K16 (M16) & 100{,}0 & 198 & 203 & 208 & 140\\
+voestalpine VA K16 (M16) & 122{,}0 & 220 & 225 & 230 & 140\\
 voestalpine VA 105 (M16) & 118{,}0 & 216 & 221 & 226 & 120\\
 voestalpine VA 206 (2 M20) & 140{,}0 & 238 & 243 & 248 & 300\\
 voestalpine VA 205 (M16) & 180{,}0 & 278 & 283 & 288 & 165\\
@@ -394,10 +394,12 @@ voestalpine VA 205 (M16) & 180{,}0 & 278 & 283 & 288 & 165\\
 El ala del HEB 120 tiene 120\,mm: ningún clip apoya entero. El cálculo sigue con el de menor asiento.
 
 \section{Demanda}
+\paso{Empuje lateral con el giro del carro}{IZQUIERDA, Tensores, LC 123}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+\nu\,H_g\\[2pt]
+H=3{,}93+1{,}33\cdot5{,}27=\boxed{10{,}94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; giro $H_g$: memoria de sujeción de la barra (Decisión interna D-TR22)}
 \paso{Carga media de la rueda}{Rueda A (x−, z=+750). Mínimo y máximo de la rueda en el caso, sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2P_{max}}{3}\\[2pt]
 P_{mean,I}=\frac{37{,}8+2\cdot46{,}9}{3}=\boxed{43{,}8\,\mathrm{kN}}\\[2pt]
 P_{mean,II}=\frac{37{,}7+2\cdot49{,}2}{3}=\boxed{45{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1}
-\paso{Vuelco del riel}{Peor combinación: IZQUIERDA, Tensores, LC 91 (accidental). En el caso I el riel no vuelca: el clip no trabaja a fatiga por tirón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{H\,h_r-N\,b_r/2}{b_r}\\[2pt]
+\paso{Vuelco del riel}{Peor combinación: IZQUIERDA, Tensores, LC 91 (accidental). En el caso I el mayor tirón es 0{,}13 kN: despreciable para la fatiga del clip.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{H\,h_r-N\,b_r/2}{b_r}\\[2pt]
 T=\frac{8{,}66\cdot98{,}4+3{,}90\cdot49{,}2}{98{,}4}=\boxed{10{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio; C-2, C-3}
 
 \needspace{20\baselineskip}\section{Verificaciones del ASCE 50}
@@ -407,7 +409,7 @@ q=\frac{P_{mean,II}}{b\,D}=\boxed{5{,}23\,\mathrm{MPa}}\le1{,}38\,p_L=7{,}73\end
 \chequeo{Rueda Demag, desgaste (FEM, ec. 2)}{A (x−, z=+750), caso I}{$5{,}05\,\mathrm{MPa}$}{$5{,}60\,\mathrm{MPa}$}{0{,}90}{\okbox}
 \paso{Presión y límite}{7\,207\,h de traslación en la vida, clase T6 (Decisión interna D-TR9), 20\,m/min.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,I}}{b\,D}=\boxed{5{,}05\,\mathrm{MPa}}\le p_L\,C_1\,C_2=5{,}60\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec. (2)}
 \chequeo{Clip M12, empuje lateral (fabricante)}{IZQUIERDA, Tensores, LC 123}{$10{,}9\,\mathrm{kN}$}{$65\,\mathrm{kN}$}{0{,}17}{\okbox}
-\paso{Empuje sobre un clip}{Soldado con garganta de 5\,mm en todo el contorno, como pide la ficha. El tirón admisible no figura en las fichas (Supuesto S-062).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_{max}=\boxed{10{,}94\,\mathrm{kN}}\le65\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Fabricante}
+\paso{Empuje sobre un clip}{La soldadura de la base sigue la ficha del clip adoptado. El tirón admisible no figura en las fichas (Supuesto S-062).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_{max}=\boxed{10{,}94\,\mathrm{kN}}\le65\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Fabricante}
 \chequeo{Soldadura de la aleta al canto del ala (AISC J2.4, F11)}{IZQUIERDA, Tensores, LC 91}{$164{,}6\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{0{,}78}{\okbox}
 \paso{Flexión y corte directo en la unión}{$e_a$: del canto del ala al borde exterior del clip. $e_h$: del medio del ala a lo alto del pie del riel. Tope de penetración completa: gobierna el metal base. Se suman tirón y empuje en el mismo clip (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\,e_a+H\,e_h}{L_a t_f^2/6}+\frac{H}{L_a t_f}\\[2pt]
 \sigma=\frac{10\,608\cdot26{,}7+8\,658\cdot23{,}0}{3\,025}+\frac{8\,658}{1\,650}=\boxed{164{,}6\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{AISC J2.4 y F11}
@@ -460,6 +462,7 @@ Empuje sobre el eje del HEB & 117\,mm & 158\,mm; el Modelo estructural usa 100\\
 Para usar un riel ASCE sobre este HEB, la fijación no debe soldar sobre el ala. La opción a desarrollar es una brida abulonada: una planchuela arriba, que pisa el pie del riel, y otra abajo, que toma el ala, con los bulones por fuera del canto. No suelda ni agujerea el HEB, pero ocupa el lugar de la garra. En ese caso, además:
 \begin{itemize}\itemsep0pt
 \item \textbf{Retén de la punta:} ocupa 31\,mm con sus filetes y no entra en la luz actual entre la barra y el tope (12\,mm).
+\item \textbf{Sin verificar:} la flexión transversal del alma del riel por el empuje en el hongo y la torsión del riel entre clips. La tensión longitudinal del HEB es la del Modelo estructural y no incluye el giro del carro. El rediseño tendría que cubrirlas; la fijación ya no verifica a fatiga sin ellas.
 \item \textbf{Modelo estructural:} el empuje de la rueda sube de 100 a 158\,mm sobre el eje del HEB. Aumenta su torsión en la misma proporción y suma tensión de alabeo, no incluida en esta memoria. Requiere una corrida nueva.
 \item \textbf{Garra del carro:} las aletas ocupan el lugar bajo el ala donde engancha. Pasa a tomar el hongo del riel, con 21{,}4\,mm de vuelo por lado. El tiro máximo de una rueda es 4{,}2\,kN.
 \item \textbf{Tope de fin de carrera del carro:} sube 41\,mm el punto de choque y debe recalcularse.

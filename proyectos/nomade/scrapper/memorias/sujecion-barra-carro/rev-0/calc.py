@@ -192,8 +192,8 @@ VER = [('Rozamiento con apriete (ISO §6.3.2)', 'u_roz', kN(g('u_roz')['Vs']), k
 PHIS = dict(u_v=PHI, u_t=PHI, u_cp=PHI, u_cb=PHI, u_w=PHI, u_bm=PHI, u_fp=0.90, u_ala=0.90, u_bb=0.90)   # φ de AISC por fila
 FILAS_PHI = ''.join(f"{v} & ${dm}$ & ${'--'}$ & $\\phi={fm(PHIS[k], 2)}$ & {fm(G[k][k] * PHIS[k], 2)} & {fm(G[k]['nu'] / (G[k][k] * PHIS[k]), 2)}\\\\\n"
                     for v, k, dm, _ in VER if k in PHIS)   # uso sin φ y FS global limpio (criterios 4 y 5 del subproyecto)
-gob = max(range(len(VER)), key=lambda i: G[VER[i][1]][VER[i][1]])
 FILAS = [(v, G[k][k]) for v, k, _, _ in VER] + [('Barrido de la rosca', U_BAR)]
+gob = max(range(len(FILAS)), key=lambda i: FILAS[i][1])
 
 ESQ = r"""\begin{tikzpicture}[x=0.75mm,y=0.75mm]
 \fill[fijo] (-60,-11) rectangle (60,-14);
@@ -357,8 +357,8 @@ $V_b$, $V$, $T$ & Tirón vertical, corte total y tracción total de los bulones 
 \section{Resumen}
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l l l c c@{}}\toprule Verificación & Combinación & Demanda & Capacidad & DCR & Estado\\\midrule
 """ + "".join((r"\textbf{" + v + "}" if i == gob else v) + " & " + G[k]['p'].replace('_35', '').replace('_', ' ').title()[:16] + f", LC {G[k]['lc']} & ${dm}$ & ${cp}$ & " + fm(G[k][k], 2) + r" & \cumple\\" + "\n"
-              for i, (v, k, dm, cp) in enumerate(VER)) + r"""Barrido de la rosca & -- & $L_{req}=""" + fm(L_REQ, 1) + r"""\,\mathrm{mm}$ & $m=12\,\mathrm{mm}$ & """ + fm(U_BAR, 2) + r""" & \cumple\\\bottomrule\end{tabularx}\end{center}
-Todas las verificaciones cumplen. Gobierna la fila «""" + VER[gob][0] + r"""», con DCR """ + fm(G[VER[gob][1]][VER[gob][1]], 2) + r""". Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
+              for i, (v, k, dm, cp) in enumerate(VER)) + (r"\textbf{Barrido de la rosca}" if gob == len(VER) else "Barrido de la rosca") + r""" & -- & $L_{req}=""" + fm(L_REQ, 1) + r"""\,\mathrm{mm}$ & $m=12\,\mathrm{mm}$ & """ + fm(U_BAR, 2) + r""" & \cumple\\\bottomrule\end{tabularx}\end{center}
+Todas las verificaciones cumplen. Gobierna la fila «""" + FILAS[gob][0] + r"""», con DCR """ + fm(FILAS[gob][1], 2) + r""". Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
 
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X ccccc@{}}\toprule Fila & Demanda $\times\nu$ & Sin $\nu$ & Factor & Uso sin factor & FS limpio\\\midrule
 Rozamiento ISO & $""" + kN(g('u_roz')['V']) + "$ & $" + kN(g('u_roz')['Vs']) + r"""$ & $\nu_T=""" + fm(NU_T[g('u_roz')['caso']], 2) + "$ & " + fm(g('u_roz')['u_roz'] / NU_T[g('u_roz')['caso']], 2) + " & " + fm(NU_T[g('u_roz')['caso']] / g('u_roz')['u_roz'], 2) + r"""\\

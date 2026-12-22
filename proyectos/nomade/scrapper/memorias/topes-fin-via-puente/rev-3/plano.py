@@ -69,7 +69,7 @@ __UNI__
 \node[font=\scriptsize, anchor=north west, align=left] at (0,-130) {Extremo del riel a la izquierda; la testera llega desde la derecha.};
 \end{scope}
 % ---------------- PLANTA, 1:6 ----------------
-\begin{scope}[shift={(292,175)},x=0.1667mm,y=0.1667mm]
+\begin{scope}[shift={(285,175)},x=0.1667mm,y=0.1667mm]
 \node[font=\bfseries, anchor=west] at (-60,375) {PLANTA \quad (1:6)};
 \fill[gray!20] (-60,-100) rectangle (570,100);
 \draw[sg/fina] (-60,-100) -- (570,-100) (-60,100) -- (570,100) (-60,-37.5) -- (570,-37.5) (-60,37.5) -- (570,37.5);

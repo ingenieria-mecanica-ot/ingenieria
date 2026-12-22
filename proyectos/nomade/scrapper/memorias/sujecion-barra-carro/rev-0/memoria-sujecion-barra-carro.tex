@@ -254,7 +254,7 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Rozamiento con apriete (ISO §6.3.2)} & 0{,}68 & \cumple\\
+Rozamiento con apriete (ISO §6.3.2) & 0{,}68 & \cumple\\
 Tracción adicional de un bulón (ISO §6.3.2) & 0{,}17 & \cumple\\
 Corte de los bulones (AISC) & 0{,}24 & \cumple\\
 Tracción con corte de un bulón (AISC) & 0{,}11 & \cumple\\
@@ -268,7 +268,7 @@ Flexión local del ala del HEB & 0{,}43 & \cumple\\
 Fatiga del filete chapa--ala (ISO §7) & 0{,}53 & \cumple\\
 Fatiga del ala del HEB (ISO §7) & 0{,}56 & \cumple\\
 Flexión lateral de la barra & 0{,}38 & \cumple\\
-Barrido de la rosca & 0{,}75 & \cumple\\
+\textbf{Barrido de la rosca} & 0{,}75 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -374,7 +374,7 @@ $V_b$, $V$, $T$ & Tirón vertical, corte total y tracción total de los bulones 
 
 \section{Resumen}
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X l l l c c@{}}\toprule Verificación & Combinación & Demanda & Capacidad & DCR & Estado\\\midrule
-\textbf{Rozamiento con apriete (ISO §6.3.2)} & Izquierda · Tens, LC 123 & $20{,}98\,\mathrm{kN}$ & $30{,}71\,\mathrm{kN}$ & 0{,}68 & \cumple\\
+Rozamiento con apriete (ISO §6.3.2) & Izquierda · Tens, LC 123 & $20{,}98\,\mathrm{kN}$ & $30{,}71\,\mathrm{kN}$ & 0{,}68 & \cumple\\
 Tracción adicional de un bulón (ISO §6.3.2) & Izquierda · Tens, LC 123 & $5{,}48\,\mathrm{kN}$ & $31{,}98\,\mathrm{kN}$ & 0{,}17 & \cumple\\
 Corte de los bulones (AISC) & Izquierda · Tens, LC 123 & $27{,}90\,\mathrm{kN}$ & $114{,}51\,\mathrm{kN}$ & 0{,}24 & \cumple\\
 Tracción con corte de un bulón (AISC) & Izquierda · Tens, LC 123 & $7{,}29\,\mathrm{kN}$ & $63{,}62\,\mathrm{kN}$ & 0{,}11 & \cumple\\
@@ -388,8 +388,8 @@ Flexión local del ala del HEB & Izquierda · Tens, LC 123 & $2\,721\,\mathrm{N\
 Fatiga del filete chapa--ala (ISO §7) & Izquierda · Pist, LC 8 & $24{,}0\,\mathrm{MPa}$ & $45{,}3\,\mathrm{MPa}$ & 0{,}53 & \cumple\\
 Fatiga del ala del HEB (ISO §7) & Izquierda · Pist, LC 8 & $43{,}6\,\mathrm{MPa}$ & $78{,}2\,\mathrm{MPa}$ & 0{,}56 & \cumple\\
 Flexión lateral de la barra & Izquierda · Tens, LC 123 & $107\,\mathrm{MPa}$ & $279\,\mathrm{MPa}$ & 0{,}38 & \cumple\\
-Barrido de la rosca & -- & $L_{req}=9{,}1\,\mathrm{mm}$ & $m=12\,\mathrm{mm}$ & 0{,}75 & \cumple\\\bottomrule\end{tabularx}\end{center}
-Todas las verificaciones cumplen. Gobierna la fila «Rozamiento con apriete (ISO §6.3.2)», con DCR 0{,}68. Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
+\textbf{Barrido de la rosca} & -- & $L_{req}=9{,}1\,\mathrm{mm}$ & $m=12\,\mathrm{mm}$ & 0{,}75 & \cumple\\\bottomrule\end{tabularx}\end{center}
+Todas las verificaciones cumplen. Gobierna la fila «Barrido de la rosca», con DCR 0{,}75. Las verificaciones ISO comparan fuerzas sin $\nu$ contra capacidades que ya contienen $\nu_T$ y $\nu_a$; las AISC comparan fuerzas $\times\nu$ contra $\phi R_n$.
 
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X ccccc@{}}\toprule Fila & Demanda $\times\nu$ & Sin $\nu$ & Factor & Uso sin factor & FS limpio\\\midrule
 Rozamiento ISO & $27{,}90\,\mathrm{kN}$ & $20{,}98\,\mathrm{kN}$ & $\nu_T=1{,}25$ & 0{,}55 & 1{,}83\\

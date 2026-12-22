@@ -253,9 +253,9 @@
 \small
 \begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Tosca bajo el durmiente, cada 350 mm (D1) & 0{,}88 & \cumple\\
-\textbf{Riel A75, flexión, cada 350 mm (D1)} & 0{,}90 & \cumple\\
-Tosca bajo el durmiente, cada 300 mm (D2) & 0{,}79 & \cumple\\
+\textbf{Tosca bajo el durmiente, cada 350 mm (D1)} & 0{,}90 & \cumple\\
+Riel A75, flexión, cada 350 mm (D1) & 0{,}90 & \cumple\\
+Tosca bajo el durmiente, cada 300 mm (D2) & 0{,}81 & \cumple\\
 Riel A75, flexión, cada 300 mm (D2) & 0{,}86 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
@@ -268,7 +268,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
-\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S16 (hormigón), S17 (rigidez de la tosca). Falta confirmar la distancia entre ruedas.
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-008 (hormigón), S-009 (rigidez de la tosca). Falta confirmar la distancia entre ruedas.
 \end{minipage}}
 \end{titlepage}
 \tableofcontents
@@ -276,7 +276,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \section{Objeto, alcance y revisiones}
 Se verifica la vía del puente recuperador: el riel A75 de 24\,m y la presión sobre la tosca bajo durmientes cortos de hormigón, con dos separaciones posibles (350 y 300\,mm).
 
-Fuera del alcance: armado y flexión del durmiente (Proveedor), fijación del riel al durmiente, fatiga del riel, costos.
+Fuera del alcance: el empuje lateral de las ruedas sobre el riel, armado y flexión del durmiente (Proveedor), fijación del riel al durmiente, fatiga del riel, costos.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
@@ -285,7 +285,7 @@ DIN 536-1 & Riel A75: $W_x$, $I_x$ y masa (tabla de propiedades); resistencia, t
 \begin{itemize}\itemsep0pt
 \item C-1. Las cargas son los pares de ruedas de un mismo riel, de la misma corrida y combinación. No se mezclan combinaciones.
 \item C-2. El riel se modela como viga continua sobre durmientes rígidos que solo trabajan a compresión sobre la tosca (Decisión interna D-TR8). El par recorre la vía cada 50\,mm, a 1\,m o más de cada punta.
-\item C-3. La tosca se verifica sin $\nu$ contra el 80\,\% de su presión admisible (Decisión interna D-41). El riel, con $\nu$, contra el 70\,\% de la fluencia (Decisión interna).
+\item C-3. La tosca se verifica con las combinaciones de los casos I a III divididas por su $\nu$, contra el 80\,\% de su presión admisible (Decisión interna D-41). El riel, con $\nu$, contra el 70\,\% de la fluencia (Decisión interna).
 \item C-4. La norma da la fluencia como el 60\,\% de la resistencia a tracción. Se parte de 880\,MPa y se descuentan los 20\,MPa que la norma admite de menos.
 \item C-5. La rigidez de la tosca se recorre entre la mitad y el doble del valor de cálculo, porque no hay ensayo de placa.
 \end{itemize}
@@ -301,8 +301,8 @@ DIN 536-1 & Riel A75: $W_x$, $I_x$ y masa (tabla de propiedades); resistencia, t
 \node[right] at (3750,40) {riel A75}; \node[right] at (3750,-130) {durmiente}; \node[right] at (3750,-340) {tosca};
 \end{tikzpicture}\\[2pt]{\footnotesize Vista lateral de la vía con las dos ruedas de una testera (mm). Separación dibujada: 350.}\end{center}
 \begin{center}\small\begin{tabular}{@{}llrrl@{}}\toprule Uso & Criterio & $P_1$ (kN) & $P_2$ (kN) & Corrida y combinación\\\midrule
-Caso I sin $\nu$ (tosca) & mayor suma & 89{,}0 & 93{,}6 & IZQUIERDA, Tensores, LC 11\\
-Caso I sin $\nu$ (tosca) & rueda máxima & 75{,}2 & 101{,}3 & IZQUIERDA, Tensores, LC 17\\
+Casos I a III sin $\nu$ (tosca) & mayor suma & 86{,}4 & 102{,}8 & IZQUIERDA, Tensores, LC 57\\
+Casos I a III sin $\nu$ (tosca) & rueda máxima & 85{,}5 & 103{,}6 & IZQUIERDA, Tensores, LC 61\\
 Servicio (tosca) & mayor suma & 86{,}6 & 95{,}9 & IZQUIERDA, Tensores, LC 94\\
 Servicio (tosca) & rueda máxima & 77{,}7 & 98{,}8 & IZQUIERDA, Tensores, LC 95\\
 Con $\nu$ (riel) & mayor suma & 133{,}5 & 140{,}4 & IZQUIERDA, Tensores, LC 11\\
@@ -314,7 +314,7 @@ $P_1$, $P_2$ & Cargas de las dos ruedas de una testera & kN & Modelo estructural
 $L\times B$ & Apoyo del durmiente & 1080 × 260\,mm & Decisión interna\\
 $H$ & Alto del durmiente: D1 / D2 & 260 / 220\,mm & Decisión interna\\
 $s$ & Separación entre durmientes: D1 / D2 & 350 / 300\,mm & Decisión interna D-41\\
-$k$ & Módulo de balasto de la tosca & 44,8\,MN/m³ & Supuesto S17\\
+$k$ & Módulo de balasto de la tosca & 44,8\,MN/m³ & Supuesto S-009\\
 $c_t$ & Reparto transversal bajo el durmiente & 1,008 & Modelo de vía\\
 $R_d$ & Fuerza del durmiente más cargado & kN & Modelo de vía\\
 $q_{adm}$ & Presión admisible de la tosca (2\,kg/cm²) & 196,2\,kPa & Decisión interna\\
@@ -324,23 +324,23 @@ $R_e$ & Fluencia del riel, $0{,}6\,(880-20)$ & 516\,MPa & Norma (DIN 536-1 §4.2
 \bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}X r r r c@{}}\toprule Verificación & Demanda & Capacidad & DCR & \\\midrule
-Tosca bajo el durmiente, cada 350 mm (D1) & $138{,}7\,\mathrm{kPa}$ & $157{,}0\,\mathrm{kPa}$ & 0{,}88 & \okbox\\
-\textbf{Riel A75, flexión, cada 350 mm (D1)} & $324{,}9\,\mathrm{MPa}$ & $361{,}2\,\mathrm{MPa}$ & 0{,}90 & \okbox\\
-Tosca bajo el durmiente, cada 300 mm (D2) & $123{,}7\,\mathrm{kPa}$ & $157{,}0\,\mathrm{kPa}$ & 0{,}79 & \okbox\\
+\textbf{Tosca bajo el durmiente, cada 350 mm (D1)} & $141{,}8\,\mathrm{kPa}$ & $157{,}0\,\mathrm{kPa}$ & 0{,}90 & \okbox\\
+Riel A75, flexión, cada 350 mm (D1) & $324{,}9\,\mathrm{MPa}$ & $361{,}2\,\mathrm{MPa}$ & 0{,}90 & \okbox\\
+Tosca bajo el durmiente, cada 300 mm (D2) & $126{,}4\,\mathrm{kPa}$ & $157{,}0\,\mathrm{kPa}$ & 0{,}81 & \okbox\\
 Riel A75, flexión, cada 300 mm (D2) & $310{,}5\,\mathrm{MPa}$ & $361{,}2\,\mathrm{MPa}$ & 0{,}86 & \okbox\\
 \bottomrule\end{tabularx}\end{center}
 Las dos separaciones verifican. La mayor (350\,mm) usa menos durmientes. Ninguna rueda del puente se levanta: la menor reacción es 23{,}3\,kN hacia abajo (IZQUIERDA, Pistón, LC 90), así que no hay tiro sobre la vía.
 \section{Verificaciones con durmientes cada 350 mm (D1)}
-\chequeo{Tosca bajo el durmiente, cada 350 mm (D1)}{Caso I sin $\nu$}{$138{,}7\,\mathrm{kPa}$}{$157{,}0\,\mathrm{kPa}$}{0{,}88}{\okbox}
+\chequeo{Tosca bajo el durmiente, cada 350 mm (D1)}{Casos I a III, sin $\nu$}{$141{,}8\,\mathrm{kPa}$}{$157{,}0\,\mathrm{kPa}$}{0{,}90}{\okbox}
 \paso{Presión bajo el durmiente más cargado}{$R_d$ incluye el peso del durmiente y del riel. Con las combinaciones de servicio da 135{,}4\,kPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=c_t\,\frac{R_d}{B\,L}\\[2pt]
-q=1{,}008\cdot\frac{38{,}65}{0{,}26\cdot1{,}08}=\boxed{138{,}7\,\mathrm{kPa}}\le0{,}80\cdot196{,}2=157{,}0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Modelo de vía (C-2); Decisión interna D-41}
+q=1{,}008\cdot\frac{39{,}49}{0{,}26\cdot1{,}08}=\boxed{141{,}8\,\mathrm{kPa}}\le0{,}80\cdot196{,}2=157{,}0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Modelo de vía (C-2); Decisión interna D-41}
 \chequeo{Riel A75, flexión, cada 350 mm (D1)}{IZQUIERDA, Tensores, LC 17}{$324{,}9\,\mathrm{MPa}$}{$361{,}2\,\mathrm{MPa}$}{0{,}90}{\okbox}
 \paso{Flexión del riel bajo la rueda}{Con $\nu$ contra la fluencia sin dividir. Gobierna la tosca blanda ($0{,}5\,k$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{M}{W_x}\\[2pt]
 \sigma=\frac{28{,}72\cdot10^{6}}{88{,}41\cdot10^{3}}=\boxed{324{,}9\,\mathrm{MPa}}\le0{,}70\,R_e=361{,}2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{DIN 536-1 (sección y material)}
 \section{Verificaciones con durmientes cada 300 mm (D2)}
-\chequeo{Tosca bajo el durmiente, cada 300 mm (D2)}{Caso I sin $\nu$}{$123{,}7\,\mathrm{kPa}$}{$157{,}0\,\mathrm{kPa}$}{0{,}79}{\okbox}
+\chequeo{Tosca bajo el durmiente, cada 300 mm (D2)}{Casos I a III, sin $\nu$}{$126{,}4\,\mathrm{kPa}$}{$157{,}0\,\mathrm{kPa}$}{0{,}81}{\okbox}
 \paso{Presión bajo el durmiente más cargado}{$R_d$ incluye el peso del durmiente y del riel. Con las combinaciones de servicio da 120{,}7\,kPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=c_t\,\frac{R_d}{B\,L}\\[2pt]
-q=1{,}008\cdot\frac{34{,}45}{0{,}26\cdot1{,}08}=\boxed{123{,}7\,\mathrm{kPa}}\le0{,}80\cdot196{,}2=157{,}0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Modelo de vía (C-2); Decisión interna D-41}
+q=1{,}008\cdot\frac{35{,}20}{0{,}26\cdot1{,}08}=\boxed{126{,}4\,\mathrm{kPa}}\le0{,}80\cdot196{,}2=157{,}0\,\mathrm{kPa}\end{aligned}$\par\vspace{2pt}}{Modelo de vía (C-2); Decisión interna D-41}
 \chequeo{Riel A75, flexión, cada 300 mm (D2)}{IZQUIERDA, Tensores, LC 17}{$310{,}5\,\mathrm{MPa}$}{$361{,}2\,\mathrm{MPa}$}{0{,}86}{\okbox}
 \paso{Flexión del riel bajo la rueda}{Con $\nu$ contra la fluencia sin dividir. Gobierna la tosca blanda ($0{,}5\,k$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{M}{W_x}\\[2pt]
 \sigma=\frac{27{,}45\cdot10^{6}}{88{,}41\cdot10^{3}}=\boxed{310{,}5\,\mathrm{MPa}}\le0{,}70\,R_e=361{,}2\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{DIN 536-1 (sección y material)}
@@ -348,8 +348,8 @@ q=1{,}008\cdot\frac{34{,}45}{0{,}26\cdot1{,}08}=\boxed{123{,}7\,\mathrm{kPa}}\le
 Con una sola rueda de 100\,kN el modelo da 129{,}6\,kPa bajo el durmiente, sin contar su peso, contra 130,5\,kPa del análisis por elementos finitos de la vía.
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{itemize}\itemsep0pt
-\item S16 (Supuesto): peso del hormigón, 2400\,kg/m³.
-\item S17 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
+\item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
+\item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
 \item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
 \item Distancia entre ruedas de la testera: 3000\,mm en el Modelo estructural y 2594\,mm en el CAD, a confirmar. Con 2594\,mm la vía trabaja apenas menos (riel 321\,MPa, tosca 138\,kPa): el resultado no cambia.
 \end{itemize}

@@ -179,25 +179,25 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </g>
 </svg>
 <h1>Tope de fin de vía del puente</h1></div>
-  <div class="sub">Scrapper · vía del puente (riel A75) · ISO 5049-1 rige, CIRSOC 301 de control, Shigley de comparación · RISA V19_Roz · 15 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 3</div>
+  <div class="sub">Scrapper · vía del puente (riel A75) · AISC 360-22 rige las resistencias, ISO 5049-1 las cargas y el control · RISA V22 · 22 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 3</div>
 </header>
-<div style="border:2px solid var(--warn,#9a6200);border-radius:6px;padding:10px 12px;margin:10px 0 14px;background:var(--panel,#fff);font-size:14px;line-height:1.5" role="note"><b>VIGENCIA (16 dic 2026).</b> Rige la memoria <span class="mono">topes-fin-via-puente/rev-3</span> (Rev. 0, RISA V19_Roz, D-TR33 y D-TR50): AISC 360-22 rige las resistencias y la ISO 5049-1 queda para cargas y control. F = 0,25 · 181,5 = 45,4 kN por tope. Gobierna la tuerca entera sobre la rosca, 0,98 (RCSC §2.3.2), y la placa base en la línea de bulones, 0,88; deslizamiento AISC J3.9 0,35 (ISO 0,60). Barrido de rosca cubierto por la tuerca de norma (D-TR50). Sin supuestos abiertos. Los porcentajes de más abajo son de la Rev. 2 (V19_V2) y quedan como antecedente.</div>
+
 
 <h2>Plano de diseño (A3)</h2>
-<p class="small">Fuente <span class="mono">memorias/topes-fin-via-puente/rev-3/plano.py</span>. <a href="../planos/plano-tope-fin-via-puente.pdf?v=1" target="_blank">Descargar el PDF</a>.</p>
-<figure style="margin:10px 0"><figcaption class="small"><b>Corte por los bulones, vista lateral y planta</b></figcaption><img src="../planos/tope-puente-plano.png?v=1" alt="Plano del tope de fin de vía del puente: corte transversal por los bulones con el riel A75, la placa base, las barras, los calces, los postes y los bulones M20; vista lateral del poste trapecial con el taco contra la testera; planta" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
+<p class="small">Fuente <span class="mono">memorias/topes-fin-via-puente/rev-3/plano.py</span>. <a href="../planos/plano-tope-fin-via-puente.pdf?v=135f1f12" target="_blank">Descargar el PDF</a>.</p>
+<figure style="margin:10px 0"><figcaption class="small"><b>Corte por los bulones, vista lateral y planta</b></figcaption><img src="../planos/tope-puente-plano.png?v=d40068ec" alt="Plano del tope de fin de vía del puente: corte transversal por los bulones con el riel A75, la placa base, las barras, los calces, los postes y los bulones M20; vista lateral del poste trapecial con el taco contra la testera; planta" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
 
 <div class="decision">
-  <div class="dcell"><b>Recomendada</b><span>A: tope al patín rediseñado</span> · elegido por el responsable (D-TR13): postes de 400, taco bajo, barra y placa base 1½″, M20×120 10.9 a 30 de los bordes</div>
-  <div class="dcell"><b>Fuerza de diseño</b><span>44,2 kN por tope</span> · μ = 0,25 sobre las 2 ruedas del riel (ISO §3.3.4; una testera sola: no, responsable 14/12)</div>
-  <div class="dcell"><b>Uso máximo de A</b><span>88 % (placa base)</span> · barra 73 %, bulón con palanqueo 61 %, deslizamiento 31 % (memoria Rev. 2)</div>
-  <div class="dcell" style="border-left-color:var(--warn)"><b>Para elegir</b><span>Usos de orden de magnitud</span> · la memoria Rev. 2 se hace sobre el concepto elegido</div>
+  <div class="dcell"><b>Adoptado (D-TR13, D-TR33)</b><span>Tope al patín del riel</span> · placa base y barras de 1½″, postes de 500 y tacos de 3″ que apoyan por encima de la garra (D-TR59)</div>
+  <div class="dcell"><b>Fuerza de diseño</b><span>47,3 kN por tope</span> · μ = 0,25 sobre las 2 ruedas del riel, 189,2 kN (ISO §3.3.4)</div>
+  <div class="dcell"><b>Lo que gobierna</b><span>Largo del bulón, 0,98</span> · tuerca completa sobre la rosca; la placa base y el filete del taco dan 0,65</div>
+  <div class="dcell" style="border-left-color:var(--warn)"><b>Supuesto abierto</b><span>S-053</span> · posición de las almas de la testera: 131 y 181 mm del eje del riel (CAD)</div>
 </div>
 
-<h2>Esquema 3D: hoy y las dos propuestas</h2>
+<h2>Esquema 3D</h2>
 <div class="viewer">
   <div class="row"><span class="lbl">Estado</span>
-    <button data-e="sin">Sin tope</button><button data-e="r1">Hoy: Rev. 1</button><button data-e="a" class="on">A: al patín rediseñado</button><button data-e="b">B: bloque de hormigón</button></div>
+    <button data-e="sin">Sin tope</button><button data-e="a" class="on">Con tope</button></div>
   <div class="row"><span class="lbl">Vista</span>
     <button data-v="iso" class="on">Isométrica</button><button data-v="lat">Lateral</button><button data-v="fre">Desde el extremo del riel</button><button data-v="pla">Planta</button></div>
   <div class="row"><span class="lbl">Mostrar</span>
@@ -210,55 +210,60 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
     <span><i class="sw" style="background:#7d9bb5"></i>Testera comercial (en producción)</span>
     <span><i class="sw" style="background:#d85a30"></i>Tope (nuevo)</span>
     <span><i class="sw" style="background:#2b5fa8"></i>Bulones M20 10.9</span>
-    <span><i class="sw" style="background:#b9b3a6"></i>Hormigón</span>
   </div>
 </div>
 
 <h2>Por qué este tope</h2>
 <div class="grid2">
   <div class="box"><h3>No puede frenar la rueda</h3><p class="small">El fondo del cajón de la testera queda a 20 mm sobre el hongo del riel y la chapa frontal está 219 mm delante del eje de la rueda (STEP 10.03). Un taco que frene la rueda tendría que medir más de 20 mm y chocaría antes con el cajón.</p></div>
-  <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15,9 mm) justo delante de las paredes del cajón, en z = ±156 mm. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
+  <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15,9 mm) justo delante de las almas del cajón, por encima de la garra, de 140 a 200 mm sobre el riel. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
   <div class="box"><h3>No agujerea el riel</h3><p class="small">El A75 es acero de 690 a 880 MPa y el taller no agujerea macizos. Dos barras de mordaza aprietan el patín contra la placa base con 4 bulones que pasan por fuera del patín. Se desarma y se mueve en cada mudanza.</p></div>
-  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 44,2 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1,0 m, S-006).</p></div>
+  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 47,3 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1,0 m, S-006).</p></div>
 </div>
 
-<h2>Comparación</h2>
+<h2>Verificaciones</h2>
 <div class="tbl"><table>
-<tr><th>Modo</th><th>Hoy: Rev. 1</th><th>A: al patín rediseñado</th><th>B: bloque de hormigón</th></tr>
-<tr><td>Fuerza por tope</td><td class="n">44,2 kN</td><td class="n">44,2 kN</td><td class="n">44,2 kN</td></tr>
-<tr><td>Barra de mordaza, sección neta (σ<sub>a</sub> caso I, R<sub>p</sub> 225)</td><td class="n">88 % · 101 % con el bulón a 40 del extremo</td><td class="n">73 % (1½″, bulón a 60)</td><td>—</td></tr>
-<tr><td>Bulón: tracción extra por palanqueo de la placa base</td><td class="n">71 kN · 95 % de N<sub>a</sub></td><td class="n">49 kN · 61 %</td><td>—</td></tr>
-<tr><td>Deslizamiento sobre el patín</td><td class="n">33 %</td><td class="n">31 %</td><td>—</td></tr>
-<tr><td>Bulón al borde de la barra (CIRSOC ≥ 26)</td><td class="n">22 mm: no cumple</td><td class="n">30 mm</td><td>—</td></tr>
-<tr><td>Peso que no desliza sobre la tosca</td><td>—</td><td>—</td><td class="n">≈ 13,5 t (5,6 m³) con μ 0,5 y FS 1,5 SUPUESTOS</td></tr>
-<tr><td>Mudanza</td><td>Se desarma: 4 bulones</td><td>Se desarma: 4 bulones</td><td>Bloque de 13 t por tope, 4 por puente: grúa y flete</td></tr>
-<tr><td>Ancla el riel</td><td>No: lo hace la vía</td><td>No: lo hace la vía</td><td>Sí</td></tr>
+<tr><th>Modo de falla (AISC 360-22, caso III con ν = 1,2)</th><th>Uso</th></tr>
+<tr><td>Largo del bulón, tuerca completa</td><td class="n"><b>0,98</b></td></tr>
+<tr><td>Placa base en la línea de bulones (AISC F11)</td><td class="n">0,65</td></tr>
+<tr><td>Filete taco–poste (AISC J2.4)</td><td class="n">0,65</td></tr>
+<tr><td>Barra: flexión por el apriete (AISC F11)</td><td class="n">0,54</td></tr>
+<tr><td>Bulón: tracción con corte (AISC J3.7)</td><td class="n">0,52</td></tr>
+<tr><td>Deslizamiento sobre el patín (AISC J3.9)</td><td class="n">0,39</td></tr>
+<tr><td>Alma de la testera: compresión (AISC J4.4)</td><td class="n">0,28</td></tr>
+<tr><td>Barra: corte (AISC J4.2)</td><td class="n">0,25</td></tr>
+<tr><td>Placa base en el borde del patín (AISC F11)</td><td class="n">0,17</td></tr>
+<tr><td>Filete poste–base (AISC J2.4)</td><td class="n">0,16</td></tr>
+<tr><td>Poste: corte y torsión (AISC J4.2)</td><td class="n">0,16</td></tr>
+<tr><td>Canto del poste: compresión (AISC J4.4)</td><td class="n">0,15</td></tr>
+<tr><td>Bulón: corte (AISC J3.6)</td><td class="n">0,13</td></tr>
+<tr><td>Barra: aplastamiento en el agujero (AISC J3.11)</td><td class="n">0,12</td></tr>
+<tr><td>Taco: flexión (AISC F11)</td><td class="n">0,10</td></tr>
+<tr><td>Poste: flexión (AISC F11)</td><td class="n">0,04</td></tr>
+<tr><td>Filete calce–placa base (AISC J2.4)</td><td class="n">0,03</td></tr>
 </table></div>
-<div class="eqb"><div class="lbl">Qué cambia A frente a hoy</div>
-<p class="small">1. Poste a lo largo de toda la placa (400 en lugar de 250) y taco más bajo (centro a 135 en lugar de 175 sobre la placa): el par del pie del poste baja un 50 %. 2. Barra de 1½″ con el bulón en z = 120, a 30 de cada borde; calce de ⅜″ (z 132–150) más bajo que el ala, así la barra apoya solo en su arista (z 90) y en el borde del calce: k = 0,5. 3. Bulones a 60 del extremo de la barra: colabora todo el ancho. 4. Palanqueo con la placa base rígida que gira contra el patín del lado opuesto: \(\Delta N=D\,(z_{poste}+100)/(z_{bul}+100)\).</p></div>
-<p class="small">Columnas Hoy y B: orden de magnitud para elegir concepto; columna A: memoria Rev. 2 (<span class="mono">memorias/topes-fin-via-puente/rev-2/comparacion.py</span>), no son la memoria. R<sub>p</sub> 225 MPa de ISO tabla 5 para 16 a 40 mm; se coteja con IRAM-IAS U 500-503 en la memoria.</p>
+<p class="small">El barrido de la rosca lo cubre la tuerca de norma de producto (D-TR50). Control por ISO 5049-1 lado a lado en la memoria <span class="mono">topes-fin-via-puente/rev-3</span>.</p>
 
-<h2>Piezas de A</h2>
+<h2>Piezas</h2>
 <div class="tbl"><table>
 <tr><th>Pieza</th><th>Cant. por tope</th><th>Medida</th><th>Material</th></tr>
-<tr><td>Placa base (bajo el patín)</td><td class="n">1</td><td class="n">400 × 420 × 1½″</td><td>F-24</td></tr>
-<tr><td>Barra de mordaza</td><td class="n">2</td><td class="n">400 × 60 × 1½″</td><td>F-24</td></tr>
-<tr><td>Calce</td><td class="n">2</td><td class="n">400 × 18 × ⅜″ (soldado a la placa base, filetes 6)</td><td>F-24</td></tr>
-<tr><td>Poste (trapecio, láser)</td><td class="n">2</td><td class="n">base 400, cabeza 120, alto 165 × 1¼″</td><td>F-24</td></tr>
-<tr><td>Taco de contacto</td><td class="n">2</td><td class="n">100 × 60 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Placa base (bajo el patín)</td><td class="n">1</td><td class="n">500 × 420 × 1½″</td><td>F-24</td></tr>
+<tr><td>Barra de mordaza</td><td class="n">2</td><td class="n">500 × 60 × 1½″</td><td>F-24</td></tr>
+<tr><td>Calce</td><td class="n">2</td><td class="n">500 × 18 × ⅜″ (soldado a la placa base, filetes 6)</td><td>F-24</td></tr>
+<tr><td>Poste (trapecio, láser)</td><td class="n">2</td><td class="n">base 500, cabeza 120, alto 285 × 1¼″</td><td>F-24</td></tr>
+<tr><td>Taco de contacto</td><td class="n">2</td><td class="n">100 × 60 × 3″</td><td>F-24</td></tr>
 <tr><td>Bulón + 2 arandelas templadas + tuerca</td><td class="n">4</td><td class="n">ISO 4014 M20 × 120, 10.9, tuerca ISO 4775 clase 10, cabeza abajo, pretensado 155 kN (610 N·m)</td><td>ISO 10.9</td></tr>
 </table></div>
-<p class="small">Topes por puente: 4 (un tope por riel en cada extremo de la vía). Filetes poste–base 8 mm, taco–poste 10 mm, calce–placa 6 mm; calidad K3, inspección visual. Bordes de la barra cortados con láser o plasma.</p>
+<p class="small">Topes por puente: 4 (un tope por riel en cada extremo de la vía). Filetes poste–base 8 mm, taco–poste 14 mm, calce–placa 6 mm; calidad K3, inspección visual. Bordes de la barra cortados con láser o plasma.</p>
 
 <h2>Pendientes</h2>
 <ul class="small">
-  <li>Aprobar las interpretaciones I-7, I-8 e I-9 de la memoria Rev. 2 (responsable).</li>
   <li>Acceso de la llave a la tuerca junto al poste (CAD).</li>
-  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (44,2 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
+  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (47,3 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
   <li>Asiento de la arista de la barra sobre el ala inclinada del riel: reapretar después de la primera llegada al tope.</li>
   <li>Final de carrera eléctrico antes del tope; variador ≤ 60 Hz (control, terceros).</li>
 </ul>
-<p class="small">Fuente: memorias <span class="mono">memorias/topes-fin-via-puente/rev-2</span> (calc.py y comparacion.py) del repo ingenieria. Geometría del tope: propuesta; riel A75 esquemático (DIN 536-1); testera del STEP «10.03 - Scrapper 2» (almas 5/8″).</p>
+<p class="small">Fuente: memorias <span class="mono">memorias/topes-fin-via-puente/rev-3</span> (calc.py) del repo ingenieria. Geometría del tope: propuesta; riel A75 esquemático (DIN 536-1); testera del STEP «10.03 - Scrapper 2» (almas 5/8″).</p>
 </div>
 
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
@@ -275,7 +280,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,0.9));
 const dl=new THREE.DirectionalLight(0xffffff,0.6); dl.position.set(800,1500,1200); scene.add(dl);
 const M=c=>new THREE.MeshLambertMaterial({color:c});
 const mRail=M(0x8c969e), mTest=M(0x7d9bb5), mTope=M(0xd85a30), mBul=M(0x2b5fa8), mRueda=M(0x5d6670), mHorm=M(0xb9b3a6);
-const G={hoy:new THREE.Group(),tope:new THREE.Group(),a:new THREE.Group(),b:new THREE.Group(),test:new THREE.Group()};
+const G={hoy:new THREE.Group(),a:new THREE.Group(),test:new THREE.Group()};
 Object.values(G).forEach(g=>scene.add(g));
 // caja: x a lo largo del riel (testera hacia +x), y vertical, z transversal [mm]
 function box(g,m,x0,x1,y0,y1,z0,z1){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(b);return b}
@@ -283,49 +288,27 @@ function box(g,m,x0,x1,y0,y1,z0,z1){const b=new THREE.Mesh(new THREE.BoxGeometry
 const XR0=-1300, XR1=3600;
 box(G.hoy,mRail,XR0,XR1,0,13,-100,100); box(G.hoy,mRail,XR0,XR1,13,48,-22.5,22.5); box(G.hoy,mRail,XR0,XR1,48,85,-37.5,37.5);
 // testera: cara frontal en x = XC (contacto con los tacos), cajón 312 × 430, fondo 20 sobre el hongo
-const XC=31.75, YB=85+20;
-box(G.test,mTest,XC,XC+3032,YB,YB+430,-156,156);
+const XC=76.2, YB=85+20;
+box(G.test,mTest,XC,XC+3032,YB,YB+430,-131,181);
 [219,2813].forEach(xw=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(125,125,100,40),mRueda);c.rotation.x=Math.PI/2;c.position.set(XC+xw,85+125,0);G.test.add(c);
   [-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(150,150,46.5,40),mRueda);f.rotation.x=Math.PI/2;f.position.set(XC+xw,85+125,s*(50+23.25));G.test.add(f)})});
-// tope
 const T=31.75;
-box(G.tope,mTope,-400,0,-T,0,-210,210);                          // placa base bajo el patín
-[-1,1].forEach(s=>{
-  box(G.tope,mTope,-400,0,12.7,12.7+T,s>0?80:-140,s>0?140:-80);   // barra de mordaza
-  box(G.tope,mTope,-400,0,0,12.7,s>0?125:-145,s>0?145:-125);       // calce
-  // poste trapecio en el plano x-y, espesor en z
-  const sh=new THREE.Shape(); sh.moveTo(-250,0); sh.lineTo(0,0); sh.lineTo(0,225); sh.lineTo(-80,225); sh.closePath();
-  const pg=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false}); const p=new THREE.Mesh(pg,mTope); p.position.z=s>0?157:-183; G.tope.add(p);
-  box(G.tope,mTope,0,T,125,225,s>0?120:-220,s>0?220:-120);        // taco
-  [-40,-360].forEach(xb=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(10,10,110,16),mBul);b.position.set(xb,5,s*112);G.tope.add(b);
-    const n=new THREE.Mesh(new THREE.CylinderGeometry(17,17,16,6),mBul);n.position.set(xb,12.7+T+8,s*112);G.tope.add(n)});
-});
-// A: al patín rediseñado
+// tope al patín
 const TB=38.1;
-box(G.a,mTope,-400,0,-TB,0,-210,210);
+box(G.a,mTope,-500,0,-TB,0,-210,210);
 [-1,1].forEach(s=>{
-  box(G.a,mTope,-400,0,10.7,10.7+TB,s>0?90:-150,s>0?150:-90);
-  box(G.a,mTope,-400,0,0,9.5,s>0?132:-150,s>0?150:-132);
-  const sh=new THREE.Shape(); sh.moveTo(-400,0); sh.lineTo(0,0); sh.lineTo(0,165); sh.lineTo(-120,165); sh.closePath();
+  box(G.a,mTope,-500,0,10.7,10.7+TB,s>0?90:-150,s>0?150:-90);
+  box(G.a,mTope,-500,0,0,9.5,s>0?132:-150,s>0?150:-132);
+  const sh=new THREE.Shape(); sh.moveTo(-500,0); sh.lineTo(0,0); sh.lineTo(0,285); sh.lineTo(-120,285); sh.closePath();
   const p=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false}),mTope); p.position.z=s>0?154:-186; G.a.add(p);
-  box(G.a,mTope,0,T,105,165,s>0?120:-220,s>0?220:-120);
-  [-60,-340].forEach(xb=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(10,10,110,16),mBul);b.position.set(xb,5,s*120);G.a.add(b);
+  box(G.a,mTope,0,76.2,225,285,s>0?110:-210,s>0?210:-110);
+  [-60,-440].forEach(xb=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(10,10,110,16),mBul);b.position.set(xb,5,s*120);G.a.add(b);
     const n=new THREE.Mesh(new THREE.CylinderGeometry(17,17,18,6),mBul);n.position.set(xb,10.7+TB+13,s*120);G.a.add(n)});
-});
-// B: bloque de hormigón al final de la vía (esquemático)
-box(G.b,mHorm,-1500,0,-600,0,-1200,1200);
-[-1,1].forEach(s=>{
-  const sh=new THREE.Shape(); sh.moveTo(-300,0); sh.lineTo(0,0); sh.lineTo(0,165); sh.lineTo(-100,165); sh.closePath();
-  const p=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:false}),mTope); p.position.z=s>0?154:-186; G.b.add(p);
-  box(G.b,mTope,0,T,105,165,s>0?120:-220,s>0?220:-120);
 });
 // rótulos
 const labs=[{t:'Riel A75',p:[-1100,90,0],g:'hoy'},{t:"Testera (chapa frontal 15,9)",p:[XC+150,YB+430,-156],g:"test"},
- {t:'Taco contra la pared',p:[16,230,170],g:'tope'},{t:'Poste 1¼″',p:[-120,150,-170],g:'tope'},
- {t:'Placa base bajo el patín',p:[-200,-35,-210],g:'tope'},{t:'Barra de mordaza + M20',p:[-360,60,110],g:'tope',s:1},
  {t:'Rueda Ø250',p:[XC+219,85+260,0],g:'test',s:1},
- {t:'Poste de 400 a lo largo del riel',p:[-200,170,200],g:'a'},{t:'Barra 1½″, bulón a 30 de los bordes',p:[-360,70,120],g:'a',s:1},{t:'Taco más bajo',p:[16,170,-170],g:'a',s:1},
- {t:'Bloque ≈ 13,5 t (5,6 m³)',p:[-750,0,-1200],g:'b'},{t:'Postes anclados al bloque',p:[-150,170,200],g:'b',s:1}];
+ {t:'Poste 1¼″ de 500 a lo largo del riel',p:[-250,170,200],g:'a'},{t:'Barra 1½″ y M20 10.9',p:[-440,70,120],g:'a',s:1},{t:'Taco de 3″, por encima de la garra',p:[40,290,-160],g:'a'},{t:'Placa base bajo el patín',p:[-250,-45,-210],g:'a',s:1}];
 labs.forEach(l=>{l.el=document.createElement('div');l.el.className='lb'+(l.s?' s':'');l.el.textContent=l.t;V.appendChild(l.el)});
 // cámara orbital propia
 let tgt=new THREE.Vector3(-100,120,0), rad=1900, th=2.35, ph=1.1;
@@ -345,10 +328,8 @@ R.domElement.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(9000,M
 // estados
 const cTest=document.getElementById('cTest'), cLab=document.getElementById('cLab');
 const TXT={sin:'<b>Sin tope.</b> El riel termina sin tope. Si el puente llega al extremo con los motores andando, nada lo detiene antes de que la rueda salga del riel.',
- r1:'<b>Hoy: Rev. 1.</b> Postes de 250 por fuera del patín (z = 170) y taco a 175 sobre la placa. El par del poste abre la placa base con palanca sobre los bulones: 71 kN extra, 95 % de N<sub>a</sub>. Bulón a 22 mm del borde de la barra. La revisión independiente la bloqueó.',
- a:'<b>A: al patín rediseñado.</b> Mismo concepto, sin agujerear el riel: postes de 400, taco más bajo, barra 1½″, bulones a 60 del extremo y a 30 de los bordes. Memoria Rev. 2: placa base 88 %, barra 73 %, bulón 61 %, deslizamiento 31 %. Se desarma con 4 bulones.',
- b:'<b>B: bloque de hormigón.</b> Postes anclados a un bloque al final de la vía, que también ancla el riel. Para no deslizar sobre la tosca necesita ≈ 13,5 t (5,6 m³) por tope con μ 0,5 y FS 1,5 SUPUESTOS: 4 bloques por puente a mover en cada mudanza.'};
-function estado(k){G.tope.visible=k==='r1';G.a.visible=k==='a';G.b.visible=k==='b';
+ a:'<b>Tope al patín del riel.</b> No agujerea el riel: dos barras aprietan el patín contra la placa base con 4 bulones M20 10.9. Los tacos de 3″ tocan el frente de la testera por encima de la garra. Uso máximo 0,98 (largo del bulón). Se desarma con 4 bulones.'};
+function estado(k){G.a.visible=k==='a';
   document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===k));info.innerHTML=TXT[k]}
 document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>estado(b.dataset.e));
 cTest.onchange=()=>G.test.visible=cTest.checked;
