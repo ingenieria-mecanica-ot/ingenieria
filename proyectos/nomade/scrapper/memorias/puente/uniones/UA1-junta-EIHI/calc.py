@@ -7,7 +7,7 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as K                      # noqa: E402
-import base as B, verif as V            # noqa: E402
+import base as B, risa, verif as V      # noqa: E402
 from doc import Doc, fm, pc, al, paso, chequeo, tabla, estado   # noqa: E402
 
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'

@@ -42,6 +42,12 @@ La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se c
 Ficha con cuerpos libres que cierran · todos los estados límite con su cláusula leída · comparación con IDEA si hay modelo · supuestos en `supuestos.csv` · revisión independiente · memoria en PDF revisada página por página. Hasta entonces figura «a verificar».
 
 ## Abierto
-1. Fatiga: norma (D-122) y ciclo (D-123) definidos. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
+1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
 2. Pretensión de 155 kN frente a los 179 kN de AISC 360-22, tabla J3.1M (M20, grupo 150).
 3. Carga mínima de la llave superior (UA-2).
+
+## Puntos resueltos o abiertos del cálculo con V22 (22 dic)
+
+- **NS-8, chapa de la diagonal Pratt contra el larguero.** Con todo el momento de cierre del método de fuerza uniforme en el borde del larguero (β = β̄), la pared del larguero daba 1,03. El Manual AISC 15.ª, parte 13, permite repartir el momento entre los dos bordes cuando son de rigidez parecida (ec. 13-20 a 13-24). Se adopta un punto intermedio de la recta de equilibrio (ec. 13-15), a 0,4 entre β = β̄ y el de excentricidades mínimas: gobierna el filete contra la placa BLT con 0,74 y la pared queda en 0,71. Interpretación a confirmar por el responsable y a contrastar con IDEA («BLT + BS»).
+- **NS-7, chapa G6 del refuerzo 80×80.** Soldada en un solo borde: K = 1,2 (Design Guide 29). Con los momentos de extremo de RISA da 1,62; el momento fuera del plano (0,20 kN·m) sobre la chapa de 6,35 es lo que gobierna. Solo con el axil, 94 kN contra 97 kN: 0,97. Con dos nervios de 50×6,35 a ambos lados de la chapa, conservando los momentos: 0,38. Abierto, decide el responsable.
+- **Cobertura.** Se agregaron los 10 cruces superiores de NS-5 (y = 2200) y el cruce N527 de NS-6, cuya cuarta rama (M633) figura en RISA con el nombre de transversal.

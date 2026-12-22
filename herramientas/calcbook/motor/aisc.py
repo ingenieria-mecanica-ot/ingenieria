@@ -134,16 +134,33 @@ def borde_interaccion(Fy, t, l, Pr, Vr, Mr):
 
 
 # ---------------------------------------------------------------- demanda
-def ufm(P, theta_deg, eb, ec, beta_bar, alpha_bar):
+def ufm(P, theta_deg, eb, ec, beta_bar, alpha_bar, rigido='b'):
     """Método de fuerza uniforme, AISC Design Guide 29 §4.2 (ec. 4-1 y 4-2), con β = β̄.
+    rigido: interfaz que toma el momento de cierre (Manual 15.ª, parte 13). 'b' = viga (β = β̄, ec. 13-15 a 13-17);
+    'c' = columna (α = ᾱ, ec. 13-18 y 13-19); 'bc' = las dos, igual de rígidas (excentricidades mínimas, ec. 13-20 a 13-24);
+    número entre 0 y 1 = punto intermedio entre 'b' (0) y 'bc' (1), que cumple la ec. 13-15 y cierra con Mb y Mc.
     θ: ángulo de la riostra con la vertical. P en kN. Momento Mb en la interfaz viga (cordón)–cartela, kN·m."""
     th = math.radians(theta_deg)
     K = eb * math.tan(th) - ec                     # 13-16
-    beta = beta_bar
-    alpha = K + beta * math.tan(th)                # 13-15
+    if rigido == 'c':
+        alpha = alpha_bar
+        beta = (alpha - K) / math.tan(th)          # 13-18
+    elif rigido != 'b':
+        ab = alpha_bar / beta_bar
+        D = math.tan(th) ** 2 + ab ** 2                            # 13-24
+        Kp = alpha_bar * (math.tan(th) + ab)                       # 13-23
+        alpha = (Kp * math.tan(th) + K * ab ** 2) / D              # 13-21
+        beta = (Kp - K * math.tan(th)) / D                         # 13-22
+        if rigido != 'bc':                                         # punto intermedio de la recta 13-15: mismo equilibrio
+            beta = beta_bar + float(rigido) * (beta - beta_bar)
+            alpha = K + beta * math.tan(th)
+    else:
+        beta = beta_bar
+        alpha = K + beta * math.tan(th)            # 13-15
     r = math.hypot(alpha + ec, beta + eb)          # 13-6
     Vc, Hc, Vb, Hb = beta * P / r, ec * P / r, eb * P / r, alpha * P / r   # 13-2 a 13-5
     Mb = Vb * (alpha - alpha_bar) / 1000           # 13-17
+    Mc = Hc * (beta - beta_bar) / 1000             # 13-19
     assert abs(Hb + Hc - P * math.sin(th)) < 1e-9 * max(P, 1)
     assert abs(Vb + Vc - P * math.cos(th)) < 1e-9 * max(P, 1)
-    return dict(K=K, alpha=alpha, beta=beta, r=r, Vc=Vc, Hc=Hc, Vb=Vb, Hb=Hb, Mb=Mb)
+    return dict(K=K, alpha=alpha, beta=beta, r=r, Vc=Vc, Hc=Hc, Vb=Vb, Hb=Hb, Mb=Mb, Mc=Mc)

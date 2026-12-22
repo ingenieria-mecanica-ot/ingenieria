@@ -1,7 +1,7 @@
 """Nudos de tubo a tubo sin chapas del puente: tipos C (montante bajo el riel), D (montante sobre la diagonal Pratt),
-E (cruce de cruces horizontales), F (cruce de cruces verticales 50) y F2 (cruce de cruces verticales 80 de extremo).
+E (cruce de cruces horizontales inferiores), E2 (superiores), F (cruce de cruces verticales 50) y F2 (cruce de cruces verticales 80 de extremo).
 
-Uso: python3 simples.py C D E F F2   (escribe nudos/<tipo>/datos.json)
+Uso: python3 simples.py C D E E2 F F2   (escribe nudos/<tipo>/datos.json)
 """
 import sys
 from pathlib import Path
@@ -106,6 +106,7 @@ TIPOS = {
     'C': dict(y=2200, firma=[MON], caras=caras_C, fatiga=fat_C),
     'D': dict(y=1225, firma=[MON, P80, P80], caras=caras_D, fatiga=fat_D),
     'E': dict(y=250, firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
+    'E2': dict(y=2200, firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
     'F': dict(y=1210, firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
     'F2': dict(y=1210, firma=[X80] * 4, caras=caras_X, fatiga=fat_X),
 }

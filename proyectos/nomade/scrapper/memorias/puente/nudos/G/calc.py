@@ -100,7 +100,7 @@ def g6_cartela(R):
     u = np.array([math.sin(math.radians(th)), math.cos(math.radians(th))])
     sW = mt.tramo_en_contorno(P, np.zeros(2), u)[1] - G6['Lov']
     return Cartela('G6', G6['poli'], 6.35, B.FY_F24, B.FU_F24, G6['eb'], G6['ec'], th, sW, G6['Lov'], TUBO80,
-                   G6['viga'], G6['columna'], K=0.5, n_g=np.cross(ex, ey), a_g=a, eje_x=ex)
+                   G6['viga'], G6['columna'], K=1.2, n_g=np.cross(ex, ey), a_g=a, eje_x=ex)
 
 
 def g6_accion(cc, ext):

@@ -35,7 +35,7 @@ def instancias(T, d, n):
         bt = B.PERFIL[B.SHAPE[b['set']]]
         tubo = dict(B=bt[0], t=B.K_T * bt[1], Fy=B.FY_TUBO, Fu=B.FU_TUBO)
         args = (c['id'], c['poli'], c['t'], c['Fy'], c['Fu'], c['eb'], c['ec'], th)
-        kw = dict(K=0.5, n_g=np.cross(ex, ey), a_g=a, eje_x=ex)
+        kw = dict(K=0.5, n_g=np.cross(ex, ey), a_g=a, eje_x=ex, rigido=c.get('rigido', 'b'))
         # el extremo del tubo queda a Lov del borde lejano de la chapa sobre el eje (la ranura llega a ese borde)
         P = [np.array(p, float) for p in c['poli']]
         u = np.array([np.sin(np.radians(th)), np.cos(np.radians(th))])
