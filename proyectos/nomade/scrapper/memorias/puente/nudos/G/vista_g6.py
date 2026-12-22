@@ -38,17 +38,12 @@ for n in nom:
 
 
 def nervio(lado):
-    """Planchuela 25×6,35 sobre el eje, de la cara de la columna a 10 mm del extremo del tubo."""
-    s1 = S_END - 10; q = [P2(s1, -T / 2), P2(s1, T / 2)]
-    for d in (T / 2, -T / 2):                                 # corte contra la cara de la columna, x = 790
-        q.append(P2((40 - d * math.cos(TH)) / math.sin(TH), d))
-    z0 = WP[2] + lado * T / 2; mp = BRepBuilderAPI_MakePolygon()
-    for x, y in q: mp.Add(gp_Pnt(x, y, z0))
-    mp.Close()
-    return BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(mp.Wire()).Face(), gp_Vec(0, 0, lado * HN)).Shape()
+    """Planchuela 25×6,35 horizontal, perpendicular a la columna y apoyada en ella, a la mitad del tramo libre."""
+    y = P2((S_COL + S_END) / 2)[1]; x1 = 790 + 100
+    return BRepPrimAPI_MakeBox(gp_Pnt(790, y - T / 2, min(WP[2] + lado * T / 2, WP[2] + lado * (T / 2 + HN))), gp_Pnt(x1, y + T / 2, max(WP[2] + lado * T / 2, WP[2] + lado * (T / 2 + HN)))).Shape()
 
 
-N = [('NERVIO 25x6.35 (opcional)', nervio(1)), ('NERVIO 25x6.35 (opcional)', nervio(-1))]
+N = [('NERVIO 25x6.35x100', nervio(1)), ('NERVIO 25x6.35x100', nervio(-1))]
 COL = {'G6': (.93, .55, .15), 'R': (.36, .54, .78), 'CT': (.62, .66, .70), 'LS': (.80, .83, .86)}
 
 
@@ -59,6 +54,11 @@ def tri(sh):
         if t is None: continue
         p = np.array([[q.X(), q.Y(), q.Z()] for q in (t.Node(i).Transformed(l.Transformation()) for i in range(1, t.NbNodes() + 1))])
         o += [p[[k - 1 for k in t.Triangle(i).Get()]] for i in range(1, t.NbTriangles() + 1)]
+    q = [x for x in o]; o = []                                 # subdivide: matplotlib ordena por triángulo
+    while q:
+        a = q.pop(); l = [np.linalg.norm(a[i] - a[(i + 1) % 3]) for i in range(3)]; i = int(np.argmax(l))
+        if l[i] < 14: o.append(a); continue
+        m = (a[i] + a[(i + 1) % 3]) / 2; q += [np.array([a[i], m, a[(i + 2) % 3]]), np.array([m, a[(i + 1) % 3], a[(i + 2) % 3]])]
     return np.array(o)
 
 
@@ -88,15 +88,20 @@ def tres(pos, con):
 
 
 tres([-.02, .02, .33, .84], False); tres([.27, .02, .33, .84], True)
-fig.text(.14, .93, 'HOY', ha='center', size=17, weight='bold'); fig.text(.43, .93, 'CON NERVIOS (opcional)', ha='center', size=17, weight='bold', color='#b01515')
+fig.text(.14, .93, 'HOY', ha='center', size=17, weight='bold'); fig.text(.43, .93, 'CON NERVIOS PERPENDICULARES', ha='center', size=17, weight='bold', color='#b01515')
 ax = fig.add_axes([.60, .05, .39, .86]); ax.set_aspect('equal'); ax.axis('off')
-fig.text(.795, .93, 'Qué se verifica en la chapa', ha='center', size=17, weight='bold')
-ax.fill([710, 790, 790, 710], [500, 500, 915, 915], fc='#d5dade', ec='k'); ax.text(750, 740, 'Columna 80×80', rotation=90, ha='center', va='center', size=12)
+fig.text(.795, .93, 'Alzado: el tramo libre se parte en dos', ha='center', size=17, weight='bold')
+ax.fill([710, 790, 790, 710], [500, 500, 915, 915], fc='#d5dade', ec='k'); ax.text(735, 850, 'Columna 80×80', rotation=90, ha='center', va='center', size=12)
 ax.fill([690, 810, 810, 690], [915, 915, 925, 925], fc='#e4e8eb', ec='k'); ax.text(750, 934, 'Riel HEB 120', ha='center', size=12)
 g = np.array([(40, 70), (50, 60), (70, 60), (168.4, 279.4), (168.4, 389.4), (52.7, 421), (40, 421)]); ax.fill(750 + g[:, 0], 975 - g[:, 1], fc='#f4b469', ec='k', lw=1.4)
 b = [P2(S_END, -40), P2(S_END, 40), P2(500, 40), P2(500, -40)]; ax.fill(*zip(*b), fc='#5b8ac7', ec='k', alpha=.55); ax.annotate('Refuerzo 80×80', P2(470, 30), (965, 520), size=12, va='center', arrowprops=dict(arrowstyle='-'))
 a0, a1 = P2(S_COL), P2(S_END); ax.plot(*zip(P2(S_COL), P2(500)), 'k-.', lw=.9)
-ax.annotate('', a0, a1, arrowprops=dict(arrowstyle='<->', color='#b01515', lw=2.2)); ax.annotate(f'L = {S_END - S_COL:.0f} mm\n(extremo del tubo\na la columna, por el eje)', P2(235), (935, 800), color='#b01515', size=12, va='center', arrowprops=dict(arrowstyle='-', color='#b01515'))
+am = P2((S_COL + S_END) / 2); D = (S_END - S_COL) / 2
+ax.fill([790, 890, 890, 790], [am[1] - T / 2] * 2 + [am[1] + T / 2] * 2, fc='#b01515', ec='k', zorder=4)
+for u, v in ((a0, am), (am, a1)): ax.annotate('', u, v, arrowprops=dict(arrowstyle='<->', color='#1f4e9c', lw=2))
+ax.annotate(f'Nervio 25×6,35×100\nuno por cara, horizontal,\nsoldado a columna y chapa', (890, am[1]), (930, 800), color='#b01515', size=12, va='center', arrowprops=dict(arrowstyle='-', color='#b01515'))
+ax.text(700, am[1] + 42, f'{D:.0f} mm', color='#1f4e9c', size=13, ha='right', va='center'); ax.annotate('', P2(S_COL + D / 2), (703, am[1] + 42), arrowprops=dict(arrowstyle='->', color='#1f4e9c'))
+ax.text(700, am[1] - 42, f'{D:.0f} mm', color='#1f4e9c', size=13, ha='right', va='center'); ax.annotate('', P2(S_END - D / 2), (703, am[1] - 42), arrowprops=dict(arrowstyle='->', color='#1f4e9c'))
 ax.plot([790, 790], [554, 905], color='#1b7f3b', lw=5); ax.text(700, 600, 'Único borde\nsoldado', color='#1b7f3b', size=12, ha='right', va='center')
 ax.annotate('', (788, 600), (703, 600), arrowprops=dict(arrowstyle='->', color='#1b7f3b', lw=1.5))
 ax.annotate('Chapa G6\nesp. 6,35 mm', (895, 660), (965, 690), size=12, va='center', arrowprops=dict(arrowstyle='-'))
