@@ -8,13 +8,13 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 ## Alcance
 - Puente recuperador: reticulado de 20,5 m de luz y 1,85 m de alto, en dos mitades con unión central desmontable. Testeras comerciales de 80 t sobre riel A75. La base de la vía sigue en definición: durmiente corto de hormigón recomendado; la memoria de la vía Rev. 5 descarta la integración con la colectora (decisión de Fede pendiente). Riel del carro: HEB con macizo 2¼″ sujeto.
 - Carro del redler: testeras con bloques Demag DRS 200, contrapeso de hormigón en canasto soldado, garra antivuelco y uniones con el redler (J1/J2).
-- Uniones: bridas a la testera, unión central, nudos soldados, unión cinta–puente y uniones carro–redler. Fatiga según ISO 5049-1 con calidad de soldadura K3.
+- Uniones: bridas a la testera, unión central, nudos soldados, unión cinta–puente y uniones carro–redler. Fatiga del puente: AISC 360-22 Apéndice 3 rige, ISO 5049-1 §7 de control (D-122).
 - Fuera del alcance: la cinta móvil y el redler (los diseñan y calculan terceros) y el control de los accionamientos.
 
 ## Normas del proyecto (además de las normas comunes)
 | Norma | Uso |
 |---|---|
-| ISO 5049-1:1994 | Rige: cargas, combinaciones, soldaduras y fatiga |
+| ISO 5049-1:1994 | Rige: cargas y combinaciones. Control lado a lado: resistencias (D-97) y fatiga del puente (D-122). La unión cinta–puente conserva fatiga por ISO (D-92) |
 | CIRSOC 301-2018 / AISC 360-22 | Barras y uniones de acero (LRFD), lado a lado con la ISO |
 | CIRSOC 304 | Uniones soldadas |
 | IRAM-IAS U 500-503:2012 | Aceros: F-24 en perfiles y chapas, F-36 en la pieza roscada |

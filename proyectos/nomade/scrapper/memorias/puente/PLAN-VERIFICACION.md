@@ -10,7 +10,8 @@
 | Tubos | TE-20 con costura: $F_y$ 220 (cuadrados y rectangulares), 200 (circulares), $F_u$ 310 MPa; espesor de diseño $0,93\,t$ | D-119 (PR #45) |
 | Perfiles y chapas / piezas roscadas | F-24 / F-36 | D-119 |
 | Soldadura / bulones | E70, filetes de 6 mm / M20 10.9 EN 14399-4 | Decisiones vigentes, D-114 |
-| Norma | AISC 360-22 LRFD; ISO 5049-1 para cargas y control | D-97 |
+| Norma, resistencia | AISC 360-22 LRFD; ISO 5049-1 para cargas y control | D-97 |
+| Norma, fatiga | AISC 360-22 Apéndice 3; ISO 5049-1 §7 de control | D-122 |
 
 ## Preparación
 1. Leer V22 con el lector común y comprobarlo contra las tablas de PR #42.
@@ -41,6 +42,6 @@ La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se c
 Ficha con cuerpos libres que cierran · todos los estados límite con su cláusula leída · comparación con IDEA si hay modelo · supuestos en `supuestos.csv` · revisión independiente · memoria en PDF revisada página por página. Hasta entonces figura «a verificar».
 
 ## Abierto
-1. Fatiga: norma que rige y ciclos por causa (`FATIGA-CRITERIOS.md`).
+1. Fatiga: ciclos por causa (`FATIGA-CRITERIOS.md`). La norma quedó definida: AISC Apéndice 3 rige, ISO de control (D-122).
 2. Pretensión de 155 kN frente a los 179 kN de AISC 360-22, tabla J3.1M (M20, grupo 150).
 3. Carga mínima de la llave superior (UA-2).

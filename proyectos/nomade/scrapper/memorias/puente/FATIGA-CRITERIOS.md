@@ -70,12 +70,12 @@ Rango admisible de AISC según la cantidad de ciclos (ec. A-3-1M y A-3-2M, por c
 3. **Casos de extremo** (345 o 449, 443, 442): gobiernan los resultados actuales. Se mantienen como candidatos, pero cada uno se confirma con el responsable frente a la figura de la tabla 18.
 4. **Cartela sobre el tubo: 452 (K4)** por ser filete. Pasar a 352 (K3) exige bisel doble, que no se hará en lo fabricado.
 5. **Mínimo del ciclo.** Las memorias ya toman máximo y mínimo entre las 7 posiciones del carro dentro de una misma combinación (D-111), con peso propio en los dos: no usan referencia en cero. Coincide con el planteo. Queda por confirmar que las 7 posiciones contienen el máximo y el mínimo de cada barra.
-6. **AISC no estaba aplicada** a la fatiga: regía solo la ISO (decisión del 15 dic). Falta decidir el papel de cada una.
+6. **AISC no estaba aplicada** a la fatiga: regía solo la ISO (decisión del 15 dic). Resuelto el 22 dic (D-122): AISC Apéndice 3 rige, ISO de control.
 7. **IDEA StatiCa:** el estado de referencia tiene que ser la posición del carro que da el mínimo, con las cargas permanentes, y la tensión tiene que ser nominal (AISC App. 3.2).
 
 ## 5. Preguntas para el arranque
 
-1. ¿Qué norma rige la fatiga y cuál va de control: ISO 5049-1, AISC Apéndice 3, o las dos lado a lado?
+1. ~~Norma que rige~~: AISC 360-22 Apéndice 3, con ISO 5049-1 §7 de control (D-122, 22 dic).
 2. Ciclos por pieza: ¿se cuentan solo las pasadas del carro? ¿El avance del puente se cuenta?
 3. ¿Se corre o se exporta algo más de RISA para tener el máximo y el mínimo de cada barra, o alcanzan las 7 posiciones?
 4. Casos de extremo de la ISO y casos 4.1 y 7.1 de AISC: revisión conjunta frente a las figuras.
