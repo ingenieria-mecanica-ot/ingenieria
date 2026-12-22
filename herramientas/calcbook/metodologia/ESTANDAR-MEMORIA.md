@@ -42,6 +42,7 @@ Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` 
 7. Fatiga y control ISO 5049-1 van en su propia sección o memoria, con las reglas del subproyecto.
 8. **Vistas de conjunto al final** (pedido del 17 dic 2026, D-117), cuando el nudo tiene varias cartelas: los esquemas por cartela no cambian; al final de la memoria van todas las vistas del nudo completo y una vista o tabla con la designación de cada filete (cateto, largo y símbolo ISO 2553).
 9. **Geometría real de la cartela** en los esquemas (contorno del CAD, con sus chaflanes y despuntes), siempre que se pueda.
+10. **Unión desarmada** (22 dic 2026, D-120): un cuerpo libre por barra y por chapa, con el valor de cada fuerza y momento de interfaz, iguales y opuestos en la pieza vecina, y el punto de trabajo marcado. El control de equilibrio se muestra por pieza.
 
 Ejemplos escritos del razonamiento: `plugin/skills/verificacion-uniones/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
 

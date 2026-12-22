@@ -1,0 +1,46 @@
+# Puente: plan de verificación completa
+
+22 dic 2026. Procedimiento: skill `verificacion-uniones`. Orden: resistencia de todo (D-118) y después fatiga. Las 20 memorias del 15 dic **no valen como cierre**: son anteriores a las corridas V22, al cambio de material de los tubos y a la ficha de unión. Se reutilizan sus datos de geometría y sus esquemas.
+
+## Bases
+| Dato | Valor | Origen |
+|---|---|---|
+| Esfuerzos | RISA V22, 7 posiciones del carro, variantes Tensores y Pistón | `RISA\V22_Tensores` y `RISA\V22_Piston` (Drive) |
+| Tratamiento de las variantes | Se verifica con las dos, cada chequeo con una sola corrida y combinación; se informa la que gobierna. Diferencia en el puente: hasta 1 % | Comparación de `resultados_v14_v22` (PR #42) |
+| Tubos | TE-20 con costura: $F_y$ 220 (cuadrados y rectangulares), 200 (circulares), $F_u$ 310 MPa; espesor de diseño $0,93\,t$ | D-119 (PR #45) |
+| Perfiles y chapas / piezas roscadas | F-24 / F-36 | D-119 |
+| Soldadura / bulones | E70, filetes de 6 mm / M20 10.9 EN 14399-4 | Decisiones vigentes, D-114 |
+| Norma | AISC 360-22 LRFD; ISO 5049-1 para cargas y control | D-97 |
+
+## Preparación
+1. Leer V22 con el lector común y comprobarlo contra las tablas de PR #42.
+2. Pasar los materiales de `lib/base.py` a D-119.
+3. Agregar a `lib/` lo que falta: metal base en cada cordón, $k_{ds}$ según J2.4, $K$ de cartela según bordes soldados, par de borde aplicado al apoyo.
+
+## Orden de trabajo
+| Tanda | Unidad | Qué hay que resolver | Modelo de IDEA |
+|---|---|---|---|
+| 1 | NS-2, nudo inferior intermedio | Completar el ejemplo G8 con las otras cartelas y la pared del larguero | Nudo 1: existe |
+| 1 | NS-1, nudo superior intermedio | Igual, con el riel como barra que recibe | Nudo 2: confirmar a qué nudo corresponde |
+| 2 | UA-4, empalme del riel | Rehacer: hoy carga con el total del riel | BUP S: confirmar |
+| 2 | UA-2, llave superior | Rehacer con la ficha; falta la carga mínima | BUP S: confirmar |
+| 2 | UA-1 y UA-3, junta y llave inferiores | Ficha nueva; reparto entre junta y llave | BUP I: confirmar |
+| 2 | NS-10, nudos junto a la unión central | Depende del reparto de UA-1 a UA-4 | Confirmar |
+| 3 | NS-7 y NS-8, nudos de cabecera | Barras de 80 y cartelas G6, G7, G9 | Extremo superior, con y sin refuerzo |
+| 3 | UA-5, UA-6 y UA-7, bridas | Efecto palanca y anclaje en la testera | BLT + BS, BSR |
+| 4 | NS-3, montante contra el riel | Ala del riel como pieza que recibe | Montante-HEB |
+| 4 | NS-4, montante contra la diagonal | Pared de la diagonal | Cruce Pratt-Montante |
+| 4 | NS-5 y NS-6, cruces | Pared de los tubos | Cruces C50 y C80 |
+| 4 | NS-9, punta en voladizo | Chapas y cordones | Punta del voladizo |
+| 5 | Barras | Uso de RISA V22 como control y materiales D-119 | No aplica |
+| 6 | Fatiga de todo | `fatiga.md`, con las decisiones pendientes | No |
+
+La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se confirma al abrir cada uno.
+
+## Puerta de salida de cada unidad
+Ficha con cuerpos libres que cierran · todos los estados límite con su cláusula leída · comparación con IDEA si hay modelo · supuestos en `supuestos.csv` · revisión independiente · memoria en PDF revisada página por página. Hasta entonces figura «a verificar».
+
+## Abierto
+1. Fatiga: norma que rige y ciclos por causa (`FATIGA-CRITERIOS.md`).
+2. Pretensión de 155 kN frente a los 179 kN de AISC 360-22, tabla J3.1M (M20, grupo 150).
+3. Carga mínima de la llave superior (UA-2).

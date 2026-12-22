@@ -22,6 +22,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | IRAM-IAS U 500-218:2004 | Tubos sin costura: grado I, Fy 205, Fu 310, tabla 2 (D-94); espesor de diseño 0,93·t por AISC 360-22 B4.2 |
 | FEM 2.131/2.132 | Rueda–riel y mecanismos de traslación (con Shigley solo como control) |
 | Kulak (2.ª ed.) | Manual de uniones abulonadas. CIDECT 3 y 8: fuera como criterio desde el 8 dic (D-29); nudos de tubos por CIRSOC 301 / AISC 360-22 |
+| Tamboli, *Handbook of Structural Steel Connection Design and Details*, 3.ª ed. (2017) | Manual: reparto de fuerzas, esquemas y cuerpos libres de uniones (D-120). Fuente secundaria, sobre AISC 360-16; la resistencia va por AISC 360-22 |
 
 ## Criterios de diseño propios
 - **Memorias (D-89, D-95, D-96): toda memoria sigue `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md` (formato C).** Redacción impersonal, sin nombres ni "responsable" (vocabulario: Decisión interna, Supuesto, Interpretación, Proveedor, Fabricante, Tercero); fórmulas solo en bloque; tabla de nomenclatura con unidad y origen; ningún número sin origen; párrafos cortos; entendible por alguien ajeno; definitiva, sin historia de iteraciones (eso va a `ITERACIONES.md` del subproyecto o de la memoria y a `herramientas/calcbook/metodologia/LECCIONES.md`); una sola línea por revisión emitida y las memorias nunca emitidas salen como Rev. 0 (D-TR15, D-TR16). Plantilla: `plantillas/plantilla_memoria.tex` Rev. 2, ya en formato C.
