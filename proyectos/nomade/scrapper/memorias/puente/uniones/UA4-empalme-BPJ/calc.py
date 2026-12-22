@@ -344,7 +344,7 @@ def ch_chapa_flex(r, neta=False):
         ref = 'AISC 360-22 F11-1 ($Z = th^2/4 \\le 1{,}5F_yS$), H1-1b ($P_r = 0$)'
         tit = 'Fluencia por flexión'
     else:
-        ref = 'AISC 360-22 J4.5; Interpretación I-UA4-9; H1-1b ($P_r = 0$)'
+        ref = 'AISC 360-22 J4.5; Interpretación I-UA4-8; H1-1b ($P_r = 0$)'
         tit = 'Rotura por flexión en la sección neta del primer agujero'
     p.append((tit, 'Interacción lineal de los dos momentos.',
               [f"Z_{{ip}} = {fm(Zip, 0)}\\,\\mathrm{{mm^3}},\\ Z_{{op}} = {fm(Zop, 0)}\\,\\mathrm{{mm^3}},\\quad \\phi M_{{n,ip}} = {fm(ph * Mn_ip / 1e6, 3)}\\kNm,\\ \\phi M_{{n,op}} = {fm(ph * Mn_op / 1e6, 3)}\\kNm",
@@ -379,7 +379,7 @@ def iso_Na(r):
     p = p_bulon(r) + [('Tracción adicional admisible', f'Largo de apriete $l_g = t^P + t^w + t_{{ar}} = {fm(lg, 1)}$~mm, $l_g/d = {fm(lg / d_b, 2)}$, $\\phi_{{el}} = {fm(phi_el, 3)}$ (t.15).',
                        [f"N_a = \\frac{{0{{,}}12R_{{p0,2}}A_s}}{{\\nu_a\\phi_{{el}}}} = \\frac{{0{{,}}12\\cdot{fm(Rp02, 0)}\\cdot{fm(As, 0)}}}{{{fm(r['nu'], 2)}\\cdot{fm(phi_el, 3)}}} = \\boxed{{{fm(Na / 1e3, 1)}\\kN}}",
                         f"U = \\frac{{N_s}}{{N_a}} = \\frac{{{fm(Ns / 1e3, 2)}}}{{{fm(Na / 1e3, 1)}}} = \\boxed{{{fm(u, 3)}}}"],
-                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-10')]
+                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8')]
     return dict(dcr=u, dem=f"{fm(Ns / 1e3, 1)} kN", cap=f"{fm(Na / 1e3, 1)} kN", pasos=p, n=r['nu'] / u if u else 99)
 
 

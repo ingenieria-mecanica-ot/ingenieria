@@ -64,16 +64,16 @@ FILAS_ISO = [('iso_desliz', 'ISO: deslizamiento (§6.3.1, §6.3.2)'),
 SEP = dict(s_min=8 / 3 * K.D, clear=K.D, e_min=26.0, e_max_HS=min(12 * K.HS['t'], 150), e_max_ES=min(12 * K.ES['t'], 150),
            s_max=min(24 * K.HS['t'], 300.0))
 DCR_SEP = GEO['s_grupos'] / SEP['s_max']
-todas = [(t, G[c]['dcr']) for c, t, *_ in FILAS_E] + [('Separación longitudinal entre bulones (J3.6a)', DCR_SEP)]
+todas = [(t, G[c]['dcr']) for c, t, *_ in FILAS_E] + [('Separación longitudinal entre bulones (J3.6a, apartamiento D-131)', DCR_SEP)]
 gob = max(todas, key=lambda x: x[1])[0]
 
 SUPS = ('S-UA2-1 (filetes), S-UA2-2 (contorno y agujeros sin plano de fabricación), S-B01 (factor de par del lote); '
         'Interpretaciones I-ESHS1 e I-ESHS2 pendientes de aprobación.')
 
 d = Doc('Llave superior de las columnas (ES / HS)', 'Puente recuperador Scrapper (Nómade) · unión central · UA-2',
-        'Llave superior ES/HS (UA-2)', rev='1', fecha='22 de diciembre de 2026')
+        'Llave superior ES/HS (UA-2)', rev='2', fecha='22 de diciembre de 2026')
 d.pre = d.pre.replace(r'\begin{document}', '') + '\\usepackage{shigley-tikz}\n'
-port = [(r'Separación longitudinal entre bulones (AISC J3.6a)', DCR_SEP, gob.startswith('Separación'))]
+port = [(r'Separación longitudinal entre bulones (AISC J3.6a; apartamiento aceptado, D-131)', DCR_SEP, gob.startswith('Separación'))]
 port += [(t, G[c]['dcr'], t == gob) for c, t, *_ in FILAS_E if c in ('neta_HS', 'flex_HS', 'filete_HS', 'base_HS', 'filete_ES', 'bloque', 'desliz', 'aplast', 'corte')]
 port += [(t, G[c]['dcr'], False) for c, t in FILAS_ISO[:1]]
 d.portada(port, 'AISC 360-22 (rige resistencia) · ISO 5049-1:1994 (control)',
@@ -97,7 +97,7 @@ Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de l
 \textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga de la unión. No hay piezas roscadas: no aplica el barrido de rosca.
 
 \begin{table}[H]\centering\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\\bottomrule\end{tabular}\end{table}
 """)
 
 # ======================================================================== 2. normas
@@ -301,7 +301,7 @@ for c, t, phi, u in FILAS_E:
         ds, cs = 'interacción', '1,00'
     nm = f'\\textbf{{{t}}}' if t == gob else t
     fil.append(f'{nm} & {est_corto(g)} & {ds} & {cs} & {fm(g["dcr"], 3)} & {fm(g["dcr"] * phi, 3)} & {fm(fs_aisc(g, phi), 1)} & {estado(g["dcr"])}')
-nm = 'Separación longitudinal entre bulones (J3.6a)'
+nm = 'Separación longitudinal entre bulones (J3.6a, apartamiento D-131)'
 fil.append(f'{chr(92) + "textbf{" + nm + "}" if nm == gob else nm} & geometría & {fm(GEO["s_grupos"], 0)} mm & {fm(SEP["s_max"], 1)} mm & {fm(DCR_SEP, 2)} & --- & --- & {estado(DCR_SEP)}')
 for c, t in FILAS_ISO:
     g = G[c]
@@ -312,7 +312,7 @@ A(r"""\section{Resumen de verificaciones}\label{sec:resumen}
             '@{}p{4.6cm}p{1.7cm}rrcccl@{}',
             'Resistencia estática con la carga mínima de 44~kN. Las filas ISO comparan la fuerza sin $\\nu$ con $T_a$ (deslizamiento) o la tensión con $F_y$. Dirección medida desde la luz. $n=\\nu/U_{\\text{sin }\\phi}$.',
             size='scriptsize'))
-A(r"""\textbf{Lectura.} La llave resiste la carga mínima con margen en todos los modos. No cumple la separación de 222~mm entre los dos grupos de bulones (J3.6a, límite $24t$ de la chapa HS): se corrige con una fila más de dos bulones M20 en el centro (§\ref{sec:prop}).
+A(r"""\textbf{Lectura.} La llave resiste la carga mínima con margen en todos los modos. La separación de 222~mm entre los dos grupos de bulones no cumple J3.6(a) (límite $24t$ de la chapa HS): es un apartamiento de la norma aceptado (Decisión interna D-131). Es un requisito de contacto entre chapas, no de resistencia: no cambia los usos de la tabla.
 """)
 
 # ======================================================================== 5. demanda
@@ -352,6 +352,8 @@ A(paso('Separación longitudinal máxima entre chapas en contacto', 'Chapas no e
     rf"s_{{\max}} &= \min(24t;\ 300) = \min(24\cdot{fm(K.HS['t'], 2)};\ 300) = {fm(SEP['s_max'], 1)}\mm",
     rf"s &= {fm(GEO['s_grupos'], 0)}\mm\ \text{{(entre los dos grupos de 5 filas)}}\qquad \text{{DCR}} = \frac{{{fm(GEO['s_grupos'], 0)}}}{{{fm(SEP['s_max'], 1)}}} = \boxed{{{fm(DCR_SEP, 2)}}}\quad\nocumple"),
     'AISC 360-22 J3.6(a)'))
+A(r'''\textbf{Apartamiento aceptado.} Se mantiene la disposición de bulones del CAD, sin fila intermedia. \hfill\textit{Decisión interna D-131}
+''')
 
 # 6.2 bulón a corte
 g = G['corte']
@@ -442,19 +444,7 @@ for n_ in ('ES', 'HS'):
         rf"\phi R_n &= 0{{,}}75\cdot0{{,}}6\,F_u\,t_{{\text{{línea}}}} = {fm(gb['cap'], 0)}\,\mathrm{{N/mm}}\qquad \text{{DCR}} = \frac{{{fm(gb['dem'], 0)}}}{{{fm(gb['cap'], 0)}}} = \boxed{{{fm(gb['dcr'], 3)}}}"),
         'AISC 360-22 J4-4'))
 
-# ======================================================================== 7. propuesta
-A(r"""\section{Corrección de la separación entre bulones}\label{sec:prop}
-\textbf{Propuesta.} Se agrega en cada llave una fila de dos bulones M20 10.9 a mitad de altura ($y=535$, en las dos columnas de agujeros existentes): dos agujeros Ø22 por chapa. No cambia ninguna otra pieza.
-""")
-A(paso('Separación con la fila agregada', '', al(
-    rf"s &= \frac{{{fm(GEO['s_grupos'], 0)}}}{{2}} = {fm(GEO['s_grupos'] / 2, 0)}\mm\ \le\ {fm(SEP['s_max'], 1)}\mm\qquad \text{{DCR}} = \boxed{{{fm(DCR_SEP / 2, 2)}}}\quad\cumple"),
-    'AISC 360-22 J3.6(a)'))
-_t = K.ES['t']; _An = (K.H_CH - 11 * K.DH) * _t
-A(paso('Sección neta con los dos agujeros nuevos', 'Los agujeros nuevos están en el eje neutro de la chapa: bajan el área, no el módulo de flexión en forma apreciable. Se controla la rotura por corte con 11 agujeros por columna.', al(
-    rf"\phi R_n &= 0{{,}}75\cdot0{{,}}6\cdot360\cdot(740-11\cdot22)\cdot12{{,}}7 = {k(.75 * .6 * 360 * _An, 0)}\kN\ \ge\ 44\kN\qquad \text{{DCR}} = \boxed{{{fm(44e3 / (.75 * .6 * 360 * _An), 3)}}}\quad\cumple"),
-    'AISC 360-22 J4-4'))
-
-# ======================================================================== 8. supuestos
+# ======================================================================== 7. supuestos
 A(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{@{}lp{9.6cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-UA2-1 & Filetes de 6~mm: ES en sus dos caras y HS en su cara exterior, contra la cara de la columna que mira a la junta, en todo el alto (740~mm). No se cuentan los filetes de la cara interior de HS ni los de la cara exterior de la columna (lado seguro). El CAD no tiene cordones modelados. & A verificar con el plano de soldadura\\
@@ -466,7 +456,6 @@ I-ESHS2 & Interacción lineal de flexión y axial en las chapas. & Pendiente de 
 
 \textbf{Pendientes}
 \begin{enumerate}[nosep]
-\item Fila de dos bulones M20 a mitad de altura de cada llave (§\ref{sec:prop}).
 \item Pared de la columna bajo la chapa pasante: memoria del nudo NS-10.
 \end{enumerate}
 

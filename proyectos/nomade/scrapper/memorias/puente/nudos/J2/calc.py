@@ -30,7 +30,7 @@ K_FIN = 0.5             # AISC 360-22 K1.4: conexión a menos de l_end de un ext
 
 def l_end(beta, Bc=120.0):
     """AISC 360-22 K1-7 (β ≤ 0,85): distancia mínima al extremo del cordón."""
-    return Bc * (1 - beta)
+    return Bc * (1 - beta) ** .5
 
 
 G9 = dict(poli=[(50, 60), (211.3, 60), (211.3, 132), (142.4, 204.5), (40, 204.5), (40, 70)], eb=60, ec=40,

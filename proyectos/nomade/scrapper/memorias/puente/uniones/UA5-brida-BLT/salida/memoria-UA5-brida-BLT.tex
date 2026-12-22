@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) · unión UA-5}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Unión UA-5: brida lateral BLT} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -258,7 +258,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Placa G: flexión en la línea de la cara del cordón (AISC F11)} & 0{,}87 & \cumple\\
+\textbf{Placa G: flexión en la línea de la cara del cordón (AISC F11)} & 0{,}85 & \cumple\\
 Bulón: tracción (AISC J3.7) & 0{,}12 & \cumple\\
 Bulón: tracción con corte (AISC J3.8) & 0{,}12 & \cumple\\
 Bulón: corte (AISC J3.7) & 0{,}09 & \cumple\\
@@ -371,6 +371,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
 1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas y criterios}\begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -407,7 +408,7 @@ Bulones & M20$\times$45 10.9 EN 14399-4 (sistema HV), arandela EN 14399-6 (4,1 m
 Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)\\
  & centro del grupo & 12,5 mm sobre el eje del cordón & CAD (STEP)\\
 Cartelas & G1, G2 & 12,7 mm; borde sobre G: 80 mm (G1), 130 mm (G2) & CAD (STEP)\\
-Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Adoptado / D-94\\
+Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Supuesto S-UT-1 / D-94\\
 Electrodo & $F_{EXX}$ & 480 MPa (E70) & Decisión interna D-94\\
 Testera & espesor del alma & 15,9 mm & CAD (STEP)\\
 \bottomrule\end{tabular}\end{table}
@@ -435,7 +436,7 @@ DCR, $U$, $n$ & demanda/capacidad, uso, factor de seguridad global limpio & -- &
 \caption{Resumen (las cuatro bridas juntas, la peor). La fila que gobierna, en negrita.}
 \begin{tabular}{@{}p{7cm}p{2.6cm}p{2.6cm}cc@{}}\toprule
 Verificación & Cláusula & Gobierna & DCR & Estado\\\midrule
-\textbf{Placa G: flexión en la línea de la cara del cordón} & AISC F11 & LC 38 (II) & 0{,}87 & \cumple\\
+\textbf{Placa G: flexión en la línea de la cara del cordón} & AISC F11 & LC 38 (II) & 0{,}85 & \cumple\\
 Bulón: tracción & AISC J3.7 & LC 38 (II) & 0{,}12 & \cumple\\
 Bulón: tracción con corte & AISC J3.8 & LC 38 (II) & 0{,}12 & \cumple\\
 Bulón: corte & AISC J3.7 & LC 12 (I) & 0{,}09 & \cumple\\
@@ -448,7 +449,7 @@ Filete base UT--testera (z 8) & AISC J2.4 & LC 39 (II) & 0{,}19 & \cumple\\
 Alma de la testera junto al filete (metal base) & AISC J4.2 & LC 39 (II) & 0{,}09 & \cumple\\
 ISO: deslizamiento (control) & ISO §6.3.1 & LC 39 (II) & 0{,}27 & \cumple\\
 ISO: tracción adicional del bulón (control) & ISO §6.3.2 & LC 38 (II) & 0{,}33 & \cumple\\
-Separación mínima / borde mínimo (G y UT) / borde máximo & J3.3, J3.4, J3.5 & -- & 0{,}89 & \cumple\\
+Separación mínima / borde mínimo (G y UT) / borde máximo & J3.4, J3.5, J3.6 & -- & 0{,}89 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \noindent La combinación completa de cada fila (posición del carro y nudo) está en la cabecera de su banda.\section{Demanda}
 \textbf{Origen.} Corridas RISA-3D V23 en sus dos variantes, tensores y pistón, siete posiciones del carro, contrapeso 35~kN (Decisión interna D-129). Cada chequeo usa una sola corrida y combinación. Esfuerzos de extremo de barra tal cual (Decisión interna D-46).
@@ -488,17 +489,18 @@ U &= \frac{V_i}{\phi R_n} = \frac{9{,}57}{56{,}6} = \boxed{0{,}169}\end{aligned}
 \paso{Fuerza transmisible por rozamiento}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a &= \frac{(F-N_a)\,\mu\,n}{\nu_T} = \frac{(155-47{,}0)\cdot0{,}30\cdot1}{1{,}25} = \boxed{25{,}9\kN}\\[2pt]
 U_{ISO} &= \frac{V_i/\nu}{T_a} = \frac{9{,}37/1{,}33}{25{,}9} = \boxed{0{,}272}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, §6.3.2, t.~12, t.~13; I-UA5-02}
 \chequeo{Placa G: aplastamiento y desgarro}{LC 8 (caso I, $\nu$ = 1{,}50) · Derecha (tensores) · N17}{$9{,}4\kN$}{$80{,}8\kN$}{0{,}12}{\okbox}
-\paso{Resistencia del agujero más exigido}{En la base UT la fuerza pasa por la rosca (31,75 mm de F-36); la placa G, más delgada y de menor $F_u$, gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= 8{,}0\mm\quad(\text{en la dirección de }V_i)\\[2pt]
+\paso{Resistencia del agujero más exigido}{En la base UT la fuerza pasa por la rosca (31,75 mm de F-36); la placa G, más delgada y de menor $F_u$, gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= 19{,}6\mm\quad(\text{en la dirección de }V_i)\\[2pt]
 R_n &= \min(2{,}4\,d\,t^G F_u^G;\ 1{,}2\,l_c\,t^G F_u^G) = \min(219{,}5\kN;\ 107{,}7\kN)\\[2pt]
 \phi R_n &= 0{,}75\,R_n = \boxed{80{,}8\kN},\qquad U = \frac{9{,}39}{80{,}8} = \boxed{0{,}116}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11 (J3-6a, J3-6c); I-UA5-06}
 \chequeo{Placa G: corte de la sección bruta}{LC 12 (caso I, $\nu$ = 1{,}50) · Derecha (tensores) · N17}{$73{,}0\kN$}{$537{,}2\kN$}{0{,}14}{\okbox}
 \paso{Fluencia por corte}{Fuerza en el plano completa contra el ancho menor de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\cdot0{,}60\,F_y^G\,A_{gv} = 0{,}60\cdot235\cdot(300\cdot12{,}7) = \boxed{537{,}2\kN}\\[2pt]
 U &= \frac{\sqrt{V_u^2+V_v^2}}{\phi R_n} = \frac{73{,}0}{537{,}2} = \boxed{0{,}136}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3)}
-\chequeo{Placa G: flexión}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$1{,}415\kNm$}{$1{,}620\kNm$}{0{,}87}{\okbox}
-\paso{Momento en la línea de la cara del cordón (inferior)}{Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $L$ = lado de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f &= \textstyle\sum T_i\,b_i,\qquad b_{ef} = \min(B + 2\,b_{\text{máx}};\ L) = \min(120 + 2\cdot35;\ L) = 190\mm\\[2pt]
-M_f &= \boxed{1{,}415\kNm}\\[2pt]
-\phi M_n &= 0{,}90\,F_y^G\,\frac{b_{ef}\,(t^G)^2}{4} = 0{,}90\cdot235\cdot\frac{190\cdot12{,}7^2}{4} = \boxed{1{,}620\kNm}\\[2pt]
-U &= \frac{M_f}{\phi M_n} = \boxed{0{,}873}\quad(\text{sin }\phi:\ 0{,}786),\qquad n = 1{,}69\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (F11-1: $Z=1{,}5\,S$); I-UA5-05; Supuesto S-UA5-04}
+\chequeo{Placa G: flexión}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$1{,}010\kNm$}{$1{,}194\kNm$}{0{,}85}{\okbox}
+\paso{Momento en la línea de la cara del cordón (inferior)}{Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\prime}$: AISC DG 24, notación de la palanca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b'_i &= b_i - \tfrac{d}{2} = b_i - 10\mm,\qquad M_f = \textstyle\sum T_i\,b'_i\\[2pt]
+b_{ef} &= \min(2\,b\,n;\ s + 2\,b;\ L) = \min(140;\ 163;\ 300) = 140\mm\\[2pt]
+M_f &= \boxed{1{,}010\kNm}\\[2pt]
+\phi M_n &= 0{,}90\,F_y^G\,\frac{b_{ef}\,(t^G)^2}{4} = 0{,}90\cdot235\cdot\frac{140\cdot12{,}7^2}{4} = \boxed{1{,}194\kNm}\\[2pt]
+U &= \frac{M_f}{\phi M_n} = \boxed{0{,}846}\quad(\text{sin }\phi:\ 0{,}762),\qquad n = 1{,}75\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (F11-1: $Z=1{,}5\,S$); I-UA5-05; Supuesto S-UA5-04}
 \chequeo{Base UT: flexión junto al filete}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$1{,}213\kNm$}{$14{,}594\kNm$}{0{,}08}{\okbox}
 \paso{Franja entre el filete del borde y la fila vecina}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f &= \textstyle\sum T_i\,e = 1{,}213\kNm,\qquad e = 30{,}0\mm,\quad b_{ef} = 4\,e\,n = 186\mm\\[2pt]
 \phi M_n &= 0{,}90\,F_y^{UT}\frac{b_{ef}(t^{UT})^2}{4} = 0{,}90\cdot345\cdot\frac{186\cdot31{,}75^2}{4} = 14{,}59\kNm,\qquad U = \boxed{0{,}083}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; I-UA5-05}
@@ -522,9 +524,9 @@ U &= \frac{q}{\phi R_n} = \boxed{0{,}186}\quad(\text{sin }\phi:\ 0{,}139)\\[2pt]
 \begin{table}[H]\centering\footnotesize
 \begin{tabular}{@{}p{4.4cm}p{2.2cm}p{5cm}p{3.4cm}@{}}\toprule
 Requisito & Valor & Límite & Origen\\\midrule
-Separación mínima entre centros & 60{,}0 mm & $\ge 3d$ = 60 mm (preferida; mín. $2\tfrac23 d$) & AISC J3.3\\
-Distancia a borde mínima (G / UT) & 30{,}0 / 30{,}0 mm & $\ge$ 26 mm & AISC J3.4, t.~J3.4M\\
-Distancia a borde máxima (G) & 80{,}0 mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.5\\
+Separación mínima entre centros & 60{,}0 mm & $\ge 3d$ = 60 mm (preferida; mín. $2\tfrac23 d$) & AISC J3.4\\
+Distancia a borde mínima (G / UT) & 30{,}0 / 30{,}0 mm & $\ge$ 26 mm & AISC J3.5, t.~J3.4M\\
+Distancia a borde máxima (G) & 80{,}0 mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.6\\
 Cateto del filete base--testera & 8 mm & $\ge$ 6 mm (alma 15,9 mm); $\le t-2$ & AISC t.~J2.4, J2.2b\\
 Punta del bulón al fondo de la base & 3{,}55 mm & $>0$: el bulón no sobresale; la testera no se agujerea & Decisión interna D-114\\
 \bottomrule\end{tabular}\end{table}

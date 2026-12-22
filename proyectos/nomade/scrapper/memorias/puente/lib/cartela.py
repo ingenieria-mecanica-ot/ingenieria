@@ -39,7 +39,8 @@ class Cartela:
         self.ranura = ranura or (t + 2.0)
         # Whitmore en el extremo del tubo, recortado por el contorno
         km = mt.tramo_en_contorno(self.P, sW * self.u, self.nn)
-        self.W = mt.whitmore(tubo['B'], Lov, km)
+        k = min(-km[0], km[1])                              # recorte simétrico: la sección queda centrada en el eje de la barra
+        self.W = mt.whitmore(tubo['B'], Lov, (-k, k))       # y el axil no le agrega momento (equilibrio)
         if Lfree is None:   # del centro de Whitmore al borde soldado más cercano, por el eje
             k = mt.tramo_en_contorno(self.P, np.zeros(2), self.u)
             Lfree = sW - max(0.0, k[0])
@@ -152,7 +153,7 @@ class Cartela:
         return r
 
     def metal_base(self, q, rec=None):
-        """Metal base junto a un filete con q [N/mm] (sin el 1,25): AISC 360-22 J4.2(b), ec. J4-4; Manual 15.ª parte 9, ec. 9-3 (chapa
+        """Metal base junto a un filete con q [N/mm] (sin el 1,25): AISC 360-22 J2.4(a), ec. J2-2 (rotura; la fluencia va en borde()); Manual 15.ª parte 9, ec. 9-3 (chapa
         con filete en las dos caras: t/2 por filete) y 9-2 (pared que recibe, rec = dict(t, Fu), un plano por filete)."""
         cap = {'cartela': 0.75 * 0.60 * self.Fu * self.t / 2}
         if rec:

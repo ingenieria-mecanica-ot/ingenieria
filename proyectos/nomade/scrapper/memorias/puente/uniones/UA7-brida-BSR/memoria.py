@@ -55,15 +55,15 @@ def simb(px, py, qx, qy, z, ambos=False, todo=False, txt='', izq=False):
     """Símbolo ISO 2553 (sistema A): flecha desde (px,py) al quiebre (qx,qy), línea de referencia llena + identificación
     de trazos, triángulo del filete del lado de la flecha (abajo) y, si ambos, también del lado opuesto; cateto z."""
     s = -1 if izq else 1
-    L = 34
+    L = 46
     o = [rf"\draw[sg/fina,-{{Stealth[length=3pt]}}] ({qx},{qy}) -- ({px},{py});",
          rf"\draw[line width=0.5pt] ({qx},{qy}) -- ({qx + s * L},{qy});",
          rf"\draw[line width=0.4pt,dash pattern=on 2pt off 1pt] ({qx},{qy + 2.2}) -- ({qx + s * L},{qy + 2.2});"]
-    x0 = qx + s * 12
+    x0 = qx + s * 26
     o.append(rf"\draw[line width=0.5pt] ({x0},{qy}) -- ({x0},{qy - 6}) -- ({x0 + 6},{qy}) ;")
     if ambos:
         o.append(rf"\draw[line width=0.5pt] ({x0},{qy + 2.2}) -- ({x0},{qy + 8.2}) -- ({x0 + 6},{qy + 2.2});")
-    o.append(rf"\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at ({x0 - 0.5},{qy - 3}) {{z{z}}};")
+    o.append(rf"\node[font=\scriptsize,anchor=east,inner sep=0.5pt] at ({x0 - 0.5},{qy - 6}) {{z{z}}};")
     if todo:
         o.append(rf"\draw[line width=0.5pt] ({qx},{qy}) circle (2.2);")
     if txt:
@@ -194,7 +194,7 @@ def b_bulon():
         'Método elástico, placa rígida', 'Reparto del corte entre los seis bulones (bulón ' + str(i + 1) + ', numeración de la figura~\\ref{fig:planta}).'))
     s.append(paso('Resistencia a corte', al(
         rf"\phi R_n &= \phi\,F_{{nv}}\,A_b = 0{{,}}75\cdot{fm(c['FNV'], 0)}\cdot{fm(c['AB'], 1)} = \boxed{{{kn(r['cap'])}\ \mathrm{{kN}}}}",
-        cierre(r, PHI['v'])), 'AISC 360-22 J3.6 (J3-1), t.J3.2', 'Rosca en el plano de corte (Interpretación I-UA7-4).'))
+        cierre(r, PHI['v'])), 'AISC 360-22 J3.7 (J3-1), t.J3.2', 'Rosca en el plano de corte (Interpretación I-UA7-4).'))
     r = E['B2']
     s.append(chequeo('Bulón a tracción', comb(r), f"$t_u = {kn(r['dem'], 2)}$ kN", f"$\\phi R_n = {kn(r['cap'])}$ kN", r['dcr']))
     t = np.array(r['aux']['t']); M0 = np.array(r['aux']['M0']); F = np.array(r['F'])
@@ -204,7 +204,7 @@ def b_bulon():
         'Placa rígida, giro alrededor del baricentro (I-UA7-7)', 'Fuerza externa que suma tracción al bulón (sin la precarga), $M$ en kN$\\cdot$mm.', picto_bulon(False)))
     s.append(paso('Resistencia a tracción', al(
         rf"\phi R_n &= \phi\,F_{{nt}}\,A_b = 0{{,}}75\cdot{fm(c['FNT'], 0)}\cdot{fm(c['AB'], 1)} = \boxed{{{kn(r['cap'])}\ \mathrm{{kN}}}}",
-        cierre(r, PHI['t'])), 'AISC 360-22 J3.6 (J3-1), t.J3.2'))
+        cierre(r, PHI['t'])), 'AISC 360-22 J3.7 (J3-1), t.J3.2'))
     r = E['B3']
     s.append(chequeo('Bulón a tracción y corte', comb(r), f"$t_u = {kn(r['dem'], 2)}$ kN", f"$\\phi R_n = {kn(r['cap'])}$ kN", r['dcr']))
     s.append(paso('Tensión de tracción modificada', al(
@@ -320,7 +320,7 @@ def b_filetes():
         s.append(paso('Grupo de filetes', al(
             rf"L &= {fm(g['L'], 1)}\mm;\quad c = ({fm(c[0], 1)};\ {fm(c[1], 1)};\ {fm(c[2], 1)})\mm"),
             'CAD; filetes del esquema de la figura~\\ref{fig:corte}', {'W1': 'Cuatro filetes de largo $L_w$, a ambos lados de G1 en las dos paredes ranuradas.',
-                                                                     'W2': 'G1 a G (dos filetes de 144,8) y las dos N1 a G (dos filetes de 55 cada una).',
+                                                                     'W2': 'G1 a G: dos filetes de 144,8. Los filetes de las N1 a G no se cuentan (cota inferior de la resistencia).',
                                                                      'W3': 'Cuatro tramos rectos de 156,5~mm (los arcos de las esquinas no se cuentan, lado seguro).'}[wid]))
         s.append(paso('Fuerza máxima por unidad de largo', al(
             r"q(r) &= \frac{F}{L} + \omega \times r,\quad \textstyle\sum q\,ds = F,\ \sum r\times q\,ds = M_c",
@@ -360,20 +360,20 @@ def b_iso():
 NOMBRES = {'B1': 'Bulón a corte', 'B2': 'Bulón a tracción', 'B3': 'Bulón a tracción y corte', 'B4': 'Deslizamiento',
            'B5': 'Aplastamiento y desgarro en G', 'B6': 'Aplastamiento y desgarro en UT', 'B7': 'Barrido de la rosca de UT',
            'B8': 'Bloque de corte en G', 'P1': 'Flexión de la placa G', 'P2': 'Cartela G1 (Whitmore)', 'P3': 'Cartela G1 en su base',
-           'P4': 'Pared del tubo a corte', 'P5': 'Tubo ranurado a tracción', 'W1': 'Filetes tubo--G1', 'W2': 'Filetes G1 y N1 -- G',
-           'W3': 'Filete UT -- testera', 'W1b': 'Metal base de G1, filetes al tubo', 'W2b': 'Metal base de G1 y N1, filetes a G', 'I1': 'ISO: deslizamiento y tracción (control)'}
-REF = {'B1': 'J3.6', 'B2': 'J3.6', 'B3': 'J3.8', 'B4': 'J3.9, J3.10', 'B5': 'J3.11a', 'B6': 'J3.11a', 'B7': 'J4.2', 'B8': 'J4.3',
+           'P4': 'Pared del tubo a corte', 'P5': 'Tubo ranurado a tracción', 'W1': 'Filetes tubo--G1', 'W2': 'Filetes G1 -- G',
+           'W3': 'Filete UT -- testera', 'W1b': 'Metal base de G1, filetes al tubo', 'W2b': 'Metal base de G1, filetes a G', 'I1': 'ISO: deslizamiento y tracción (control)'}
+REF = {'B1': 'J3.7', 'B2': 'J3.7', 'B3': 'J3.8', 'B4': 'J3.9, J3.10', 'B5': 'J3.11a', 'B6': 'J3.11a', 'B7': 'J4.2', 'B8': 'J4.3',
        'P1': 'F11', 'P2': 'J4.1, J4.4', 'P3': 'J4.1, J4.2', 'P4': 'J4.2', 'P5': 'D2, D3', 'W1': 'J2.4', 'W2': 'J2.4', 'W3': 'J2.4', 'W1b': 'J4.2', 'W2b': 'J4.2',
        'I1': 'ISO §6.3'}
 
 SUPUESTOS = [
     r'S-UA7-1 & Caña lisa del bulón & $\le l_g = 16{,}7$~mm; EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45 & Proveedor (certificado del lote) & a verificar',
     r'S-UA7-3 & Ranura del tubo & espesor de G1 + 2~mm & CAD (la ranura no está modelada) & a verificar',
-    r'S-UA7-4 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
+    r'S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
 ]
 INTERP = [
-    r'I-UA7-1 & Acción del refuerzo: N, V y M del extremo J de la barra aplicados en el baricentro de los filetes tubo--G1.',
+    r'I-UA7-1 & Acción del refuerzo: solo la fuerza axial $N$ del extremo de la barra (Decisión interna D-124), aplicada en el baricentro de los filetes tubo--G1.',
     r'I-UA7-3 & El control ISO conserva su propia fuerza de cálculo, $F$ = 155~kN (t.14), con el apriete a 179~kN de AISC. Común a BLT, BS y BSR.',
     r'I-UA7-4 & Bulón ISO 10.9 como «threaded parts» de AISC t.J3.2 con $F_u$ = 1000~MPa: $F_{nt}$ = 750, $F_{nv}$ = 450~MPa (rosca en el plano). Común a BLT, BS y BSR.',
     r'I-UA7-5 & Barrido de la rosca de UT por AISC J4.2 (rotura por corte) sobre el área de corte del perfil básico M20$\times$2,5, y jerarquía nominal contra $A_sR_{m,\max}$. Común a BLT, BS y BSR.',
@@ -389,7 +389,7 @@ def main():
     orden = sorted(E, key=lambda k: -E[k]['dcr'])
     Ue = E[orden[0]]['dcr']
     d = Doc('Brida del refuerzo diagonal a la testera (BSR)', 'Puente recuperador Scrapper (Nómade) --- unión UA-7', 'Brida BSR (UA-7)',
-            rev='1')
+            rev='2')
     d.pre += '\\usepackage{shigley-tikz}\\usepackage{adjustbox}\n'
     port = [(f"Resistencia (AISC 360-22): {NOMBRES[k]}", E[k]['dcr'], k == orden[0]) for k in orden[:5] if k != 'I1']
     port.append(("Control ISO 5049-1 §6.3: deslizamiento", E['I1']['dcr'], False))
@@ -410,13 +410,14 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b y los filetes de G1 sin contar las N1.\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, D2, t.D3.1, F11, J2.2b (t.J2.4), J2.4 (t.J2.5), J3.3--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.4 & Rige: resistencias (LRFD)',
         'ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2, t.12--t.15 & Cargas ($\\nu$) y control estático',
-        'IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24 y F-36; tubos TE-20 (Decisión interna D-119)'],
+        'IRAM-IAS U 500-42 / U 500-503 / U 500-2592 & t.~1 / t.~1 / t.~2 & Chapas F-24; base roscada F-36; tubos TE-20 (Decisión interna D-119)'],
         '@{}p{3.2cm}p{6.6cm}p{5.2cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -443,7 +444,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
         '@{}p{3.6cm}p{8.4cm}p{3.4cm}@{}', 'Geometría (mm).')
     mat = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', [
         'G, G1, N1 ($t \\le 16$) & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94',
-        'Base UT (roscada) & F-36 (IRAM-IAS U 500-42) & --- & 490 & Decisión interna D-26, D-94',
+        'Base UT (roscada) & F-36 (IRAM-IAS U 500-503 t.~1) & --- & 490 & Decisión interna D-26, D-94',
         'Tubo & IRAM-IAS U 500-2592 TE-20, $t_d = 0{,}93t$ & 220 & 310 & Decisión interna D-119',
         'Bulón & ISO 10.9: $R_{p0,2}$ 900, $R_m$ 1000--1200 & 900 & 1000 & ISO 5049-1 §6.3.1.3',
         'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'], '@{}p{3.2cm}p{4.6cm}ccp{3.2cm}@{}', 'Materiales.')
@@ -522,10 +523,10 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
     # verificaciones
     d.add(r"\section{Verificaciones de resistencia}" + "\n" + r"\subsection{Bulones y rosca}" + "\n" + b_bulon()
           + r"\subsection{Separaciones y distancias a borde}" + "\n" + tabla('Dato & Valor & Mínimo / máximo & Norma & Estado', [
-              f"Separación entre bulones & {fm(G['sep'], 0)} & $\\ge 2\\tfrac23 d$ = 53,3 & AISC J3.3 & {estado(53.3 / G['sep'])}",
+              f"Separación entre bulones & {fm(G['sep'], 0)} & $\\ge 2\\tfrac23 d$ = 53,3 & AISC J3.4 & {estado(53.3 / G['sep'])}",
               f"Borde (recto) & {fm(G['borde'], 0)} & $\\ge$ 26 & AISC t.J3.4M & {estado(26 / G['borde'])}",
               f"Borde (esquina R~31,75) & {fm(G['borde_esq'], 1)} & $\\ge$ 26 & AISC t.J3.4M & {estado(26 / G['borde_esq'])}",
-              f"Borde máximo & {fm(G['borde'], 0)} & $\\le \\min(12t;150)$ = 150 & AISC J3.5 & \\cumple",
+              f"Borde máximo & {fm(G['borde'], 0)} & $\\le \\min(12t;150)$ = 150 & AISC J3.6 & \\cumple",
               f"Filete UT--tapa & 8 & $\\ge$ 6 (tapa 15,9) & AISC t.J2.4 & \\cumple",
               f"Filetes de 6 & 6 & $\\ge$ 5 (tubo 6,35) / 6 (12,7 con 12,7) & AISC t.J2.4 & \\cumple",
               f"Filete sobre el borde del tubo & 6 & $\\le t = 6{{,}}35$ & AISC J2.2b & \\cumple"],

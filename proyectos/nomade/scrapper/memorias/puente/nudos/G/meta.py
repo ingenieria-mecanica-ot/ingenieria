@@ -20,7 +20,8 @@ MODO = {'rotura': 'rotura de la barra en la ranura', 'corte_pared': 'corte de la
         'filete_tubo': 'filetes barra--chapa', 'whitmore': 'sección de Whitmore', 'bloque': 'bloque de corte',
         'filete_viga': 'filete con la cara de apoyo «viga»', 'filete_col': 'filete con la cara de apoyo «columna»',
         'borde_viga': 'borde junto a la «viga»', 'borde_col': 'borde junto a la «columna»',
-        'filete_unico': 'filete con la columna (única interfaz)', 'borde_unico': 'borde junto a la columna'}
+        'filete_unico': 'filete con la columna (única interfaz)', 'borde_unico': 'borde junto a la columna',
+        'nervio': 'nervios como apoyo contra el pandeo'}
 APOYO = {'G9': ('riel', 'columna'), 'G7': ('transversal', 'columna'), 'G5': ('riel (R-ALA)', 'transversal'),
          'G6': ('riel', 'columna')}
 CARAS = {'alma_G9': 'Alma del HEB sobre G9 (J10)', 'col_G9': 'Pared de la columna junto a G9',
@@ -164,3 +165,4 @@ def detalle(k):
     if k.split('@')[0] == 'gw':
         return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
     return _det_gw(k)
+REV2 = 'Emisión con la chapa G6 y sus nervios verificados según AISC 360-22 ap. 6.2 y el ancho de Whitmore centrado en el eje de la barra.'

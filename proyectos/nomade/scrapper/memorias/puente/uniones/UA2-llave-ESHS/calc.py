@@ -27,6 +27,7 @@ DY = 1225.0             # riel HEB 120: STEP y 915–1035 (eje 975) ↔ RISA y 2
 FILAS = [200.0, 256.0, 312.0, 368.0, 424.0, 646.0, 702.0, 758.0, 814.0, 870.0]   # y_S de los agujeros
 COLS = [-39.0, 16.0]                                                             # z_S de los agujeros
 DH = 22.0               # agujero Ø22 (radio 11,0 medido) = estándar M20 (AISC t.J3.3M)
+DN = DH + 2.0                                  # ancho del agujero en el área neta (AISC 360-22 B4.3b)
 D = 20.0                # M20
 ES = dict(t=12.70, cont=[(165, -159), (165, 38.3), (177.7, 51), (892.3, 51), (905, 38.3), (905, -159)],
           cara=-79.0, nombre='ES')                          # (y_S, z_S); cara del tubo CUP-E en z_S = −79
@@ -115,7 +116,7 @@ def seccion_neta(t):
     y = np.linspace(165, 905, 74001); dy = y[1] - y[0]
     m = np.ones_like(y, bool)
     for f in FILAS:
-        m &= np.abs(y - f) > DH / 2
+        m &= np.abs(y - f) > DN / 2
     yc = (y[m]).mean()
     A = m.sum() * dy * t
     I = (((y[m] - yc) ** 2).sum() * dy) * t
@@ -252,10 +253,10 @@ def chequeos(dm, s, caso):
                               phiMn=0.9 * Mn, phiMnw=0.9 * Mnw)
         Vr = math.hypot(S['V'], S['Vz']); cap = 1.0 * 0.6 * FY * H_CH * tt
         R[f'cortey_{n}'] = dict(dcr=Vr / cap, dem=Vr, cap=cap)
-        Anv = (H_CH - len(FILAS) * DH) * tt; cap = 0.75 * 0.6 * FU * Anv
+        Anv = (H_CH - len(FILAS) * DN) * tt; cap = 0.75 * 0.6 * FU * Anv
         R[f'corter_{n}'] = dict(dcr=Vr / cap, dem=Vr, cap=cap, Anv=Anv)
         An = Anv; Sn = GEO['Sn'] * tt / ES['t']
-        sig = abs(S['N']) / An + abs(S['Mz']) / Sn + abs(S['My']) / (nch * (H_CH - len(FILAS) * DH) * tch ** 2 / 6)
+        sig = abs(S['N']) / An + abs(S['Mz']) / Sn + abs(S['My']) / (nch * (H_CH - len(FILAS) * DN) * tch ** 2 / 6)
         R[f'neta_{n}'] = dict(dcr=sig / (0.75 * FU), dem=sig, cap=0.75 * FU, Sn=Sn, An=An)
         # control ISO (tensión ×ν contra F_y sin dividir), sección bruta
         sg = abs(S['N']) / (H_CH * tt) + abs(S['Mz']) / (tt * H_CH ** 2 / 6) + abs(S['My']) / (nch * H_CH * tch ** 2 / 6)
@@ -297,8 +298,8 @@ def bloque(v, s):
             Lv = abs(borde - col_lejos)
             if abs(borde) > 100:                            # del lado del tubo: no hay borde libre
                 continue
-            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 1.5 * DH) * tt
-            Ant = ((yt - yb) - (len(FILAS) - 1) * DH) * tt
+            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 1.5 * DN) * tt
+            Ant = ((yt - yb) - (len(FILAS) - 1) * DN) * tt
             dem = frac * np.abs(vx).sum()                  # sentido de la fuerza sobre cada chapa: lado seguro
             casos.append(('luz', sg, Agv, Anv, Ant, dem, Lv))
         # vertical, hacia abajo y hacia arriba: corte por las dos columnas desde el borde hasta la fila más lejana del
@@ -308,8 +309,8 @@ def bloque(v, s):
             grupo = FILAS[5:] if sg > 0 else FILAS[:5]
             lejos = grupo[0] if sg > 0 else grupo[-1]
             Lv = abs(borde - lejos)
-            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 4.5 * DH) * tt
-            Ant = (GEO['s_col'] - DH) * tt
+            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 4.5 * DN) * tt
+            Ant = (GEO['s_col'] - DN) * tt
             idx = [k for k in range(NB) if FILAS[k // 2] in grupo]
             dem = frac * np.abs(vy[idx]).sum()
             casos.append(('vertical', sg, Agv, Anv, Ant, dem, Lv))

@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Unión central del puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Llave inferior E/H (UA-3)} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -260,14 +260,14 @@ Corte de los bulones (AISC J3.7) & 0{,}05 & \cumple\\
 Deslizamiento (AISC J3.9) & 0{,}09 & \cumple\\
 Aplastamiento y desgarro en E (AISC J3.11a) & 0{,}11 & \cumple\\
 Aplastamiento y desgarro en H (AISC J3.11a) & 0{,}11 & \cumple\\
-Bloque de corte en E (AISC J4.3) & 0{,}16 & \cumple\\
-Bloque de corte en H (AISC J4.3) & 0{,}11 & \cumple\\
+Bloque de corte en E (AISC J4.3) & 0{,}17 & \cumple\\
+Bloque de corte en H (AISC J4.3) & 0{,}12 & \cumple\\
 Corte de E en la cara del tubo (AISC J4.2(a)) & 0{,}10 & \cumple\\
 Corte de H en la cara del tubo (AISC J4.2(a)) & 0{,}10 & \cumple\\
 Axial y flexión de E en la cara del tubo (AISC J4.1(a), J4.4, J4.5) & 0{,}12 & \cumple\\
 Axial y flexión de H en la cara del tubo (AISC J4.1(a), J4.4, J4.5) & 0{,}10 & \cumple\\
-Sección neta de E en los agujeros (AISC J4.1(b), J4.2(b)) & 0{,}15 & \cumple\\
-Sección neta de H en los agujeros (AISC J4.1(b), J4.2(b)) & 0{,}15 & \cumple\\
+Sección neta de E en los agujeros (AISC J4.1(b), J4.2(b)) & 0{,}16 & \cumple\\
+Sección neta de H en los agujeros (AISC J4.1(b), J4.2(b)) & 0{,}16 & \cumple\\
 Filetes de E a la columna (AISC J2.4) & 0{,}26 & \cumple\\
 Filetes de H a la columna (AISC J2.4) & 0{,}20 & \cumple\\
 Pared de la columna junto a los filetes de E (AISC J4.2(b)) & 0{,}29 & \cumple\\
@@ -301,7 +301,8 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 \caption{Llave E/H en el STEP (lado $x>0$): columna de la mitad E (azul), columna de la mitad H (naranja), chapas H delante de la chapa E.}\end{figure}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
 \section{Normas, criterios e interpretaciones}
 \begin{table}[H]\centering\small\caption{Normas aplicadas.}
 \begin{tabular}{@{}p{3.3cm}p{5.4cm}p{6.3cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
@@ -423,14 +424,14 @@ Corte de los bulones & 0° & 0{,}050 & \cumple\\
 Deslizamiento & 0° & 0{,}091 & \cumple\\
 Aplastamiento y desgarro en E & 0° & 0{,}111 & \cumple\\
 Aplastamiento y desgarro en H & 90° & 0{,}111 & \cumple\\
-Bloque de corte en E & 50° & 0{,}162 & \cumple\\
-Bloque de corte en H & 50° & 0{,}113 & \cumple\\
+Bloque de corte en E & 55° & 0{,}171 & \cumple\\
+Bloque de corte en H & 50° & 0{,}117 & \cumple\\
 Corte de E en la cara del tubo & 90° & 0{,}098 & \cumple\\
 Corte de H en la cara del tubo & 90° & 0{,}098 & \cumple\\
 Axial y flexión de E en la cara del tubo & 55° & 0{,}125 & \cumple\\
 Axial y flexión de H en la cara del tubo & 40° & 0{,}102 & \cumple\\
-Sección neta de E en los agujeros & 60° & 0{,}154 & \cumple\\
-Sección neta de H en los agujeros & 60° & 0{,}154 & \cumple\\
+Sección neta de E en los agujeros & 60° & 0{,}162 & \cumple\\
+Sección neta de H en los agujeros & 60° & 0{,}162 & \cumple\\
 Filetes de E a la columna & 65° & 0{,}260 & \cumple\\
 Filetes de H a la columna & 60° & 0{,}199 & \cumple\\
 Pared de la columna junto a los filetes de E & 65° & 0{,}289 & \cumple\\
@@ -468,18 +469,18 @@ U_{ISO} &= \frac{f_b/\nu}{2\,T_a} = \frac{7{,}33}{66{,}4} = \boxed{0{,}110}\end{
 \paso{Distancia libre del bulón más exigido}{Bulón 4 (de abajo hacia arriba), en la dirección de la fuerza y en la opuesta, hasta el borde (con chaflán) o el agujero vecino.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= \boxed{24{,}0\mm}\end{aligned}$\par\vspace{2pt}}{CAD; AISC 360-22 J3.11}
 \paso{Resistencia en el agujero}{Deformación del agujero en servicio considerada (lado seguro). Dos chapas H.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(219{,}5;\ 131{,}7) = 131{,}7\kN\\[2pt]
 \mathrm{DCR} &= \frac{f_b}{0{,}75\,R_n} = \frac{11{,}00}{98{,}8} = \boxed{0{,}111}\quad(n = 18{,}0)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c ($t = 12{,}70$~mm)}
-\chequeo{Bloque de corte en E}{44~kN a 50° de la luz}{$33{,}7$ / $28{,}3$\,kN}{$341{,}5$ / $443{,}8$\,kN}{0{,}16}{\okbox}
-\paso{Bloque con carga vertical}{Corte a lo largo de la columna de bulones hasta el borde más cercano y tracción hasta el borde libre; $U_{bs} = 1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,578,\ A_{nv} = 1\,600,\ A_{nt} = 305\mmc\\[2pt]
-R_n &= \min(0{,}6F_uA_{nv}+U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv}+U_{bs}F_uA_{nt}) = \boxed{455{,}4\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
-\paso{Bloque con carga a lo largo de la luz}{Dos planos de corte desde los bulones extremos hasta el borde libre y tracción a lo largo de la columna de bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 889,\ A_{nv} = 610,\ A_{nt} = 1\,295\mmc\\[2pt]
-R_n &= \boxed{591{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
-\paso{Relación}{Interacción lineal de las dos direcciones (I-EH4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathrm{DCR} &= \frac{|F_y|}{0{,}75\,R_{n,v}}+\frac{|F_z|}{0{,}75\,R_{n,z}} = \frac{33{,}7}{341{,}5}+\frac{28{,}3}{443{,}8} = \boxed{0{,}162}\end{aligned}$\par\vspace{2pt}}{}
-\chequeo{Bloque de corte en H}{44~kN a 50° de la luz}{$33{,}7$ / $28{,}3$\,kN}{$519{,}8$ / $583{,}4$\,kN}{0{,}11}{\okbox}
-\paso{Bloque con carga vertical}{Corte a lo largo de la columna de bulones hasta el borde más cercano y tracción hasta el borde libre; $U_{bs} = 1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,578,\ A_{nv} = 1\,600,\ A_{nt} = 965\mmc\\[2pt]
-R_n &= \min(0{,}6F_uA_{nv}+U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv}+U_{bs}F_uA_{nt}) = \boxed{693{,}1\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
-\paso{Bloque con carga a lo largo de la luz}{Dos planos de corte desde los bulones extremos hasta el borde libre y tracción a lo largo de la columna de bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,210,\ A_{nv} = 1\,930,\ A_{nt} = 1\,295\mmc\\[2pt]
-R_n &= \boxed{777{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
-\paso{Relación}{Interacción lineal de las dos direcciones (I-EH4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathrm{DCR} &= \frac{|F_y|}{0{,}75\,R_{n,v}}+\frac{|F_z|}{0{,}75\,R_{n,z}} = \frac{33{,}7}{519{,}8}+\frac{28{,}3}{583{,}4} = \boxed{0{,}113}\end{aligned}$\par\vspace{2pt}}{}
+\chequeo{Bloque de corte en E}{44~kN a 55° de la luz}{$36{,}0$ / $25{,}2$\,kN}{$323{,}7$ / $423{,}2$\,kN}{0{,}17}{\okbox}
+\paso{Bloque con carga vertical}{Corte a lo largo de la columna de bulones hasta el borde más cercano y tracción hasta el borde libre; $U_{bs} = 1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,578,\ A_{nv} = 1\,511,\ A_{nt} = 292\mmc\\[2pt]
+R_n &= \min(0{,}6F_uA_{nv}+U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv}+U_{bs}F_uA_{nt}) = \boxed{431{,}6\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\paso{Bloque con carga a lo largo de la luz}{Dos planos de corte desde los bulones extremos hasta el borde libre y tracción a lo largo de la columna de bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 889,\ A_{nv} = 584,\ A_{nt} = 1\,219\mmc\\[2pt]
+R_n &= \boxed{564{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\paso{Relación}{Interacción lineal de las dos direcciones (I-EH4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathrm{DCR} &= \frac{|F_y|}{0{,}75\,R_{n,v}}+\frac{|F_z|}{0{,}75\,R_{n,z}} = \frac{36{,}0}{323{,}7}+\frac{25{,}2}{423{,}2} = \boxed{0{,}171}\end{aligned}$\par\vspace{2pt}}{}
+\chequeo{Bloque de corte en H}{44~kN a 50° de la luz}{$33{,}7$ / $28{,}3$\,kN}{$502{,}0$ / $562{,}9$\,kN}{0{,}12}{\okbox}
+\paso{Bloque con carga vertical}{Corte a lo largo de la columna de bulones hasta el borde más cercano y tracción hasta el borde libre; $U_{bs} = 1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,578,\ A_{nv} = 1\,511,\ A_{nt} = 952\mmc\\[2pt]
+R_n &= \min(0{,}6F_uA_{nv}+U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv}+U_{bs}F_uA_{nt}) = \boxed{669{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\paso{Bloque con carga a lo largo de la luz}{Dos planos de corte desde los bulones extremos hasta el borde libre y tracción a lo largo de la columna de bulones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,210,\ A_{nv} = 1\,905,\ A_{nt} = 1\,219\mmc\\[2pt]
+R_n &= \boxed{750{,}5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\paso{Relación}{Interacción lineal de las dos direcciones (I-EH4).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathrm{DCR} &= \frac{|F_y|}{0{,}75\,R_{n,v}}+\frac{|F_z|}{0{,}75\,R_{n,z}} = \frac{33{,}7}{502{,}0}+\frac{28{,}3}{562{,}9} = \boxed{0{,}117}\end{aligned}$\par\vspace{2pt}}{}
 \chequeo{Corte de E en la cara del tubo}{44~kN a 90° de la luz}{$44{,}0$\,kN}{$447{,}7$\,kN}{0{,}10}{\okbox}
 \paso{Fluencia por corte de la sección bruta}{Sección vertical de la chapa en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_g &= h\,t = 250\cdot12{,}70 = 3\,175\mmc\\[2pt]
 \phi R_n &= 1{,}00\cdot0{,}60\,F_y\,A_g = \boxed{447{,}7\kN}\qquad \mathrm{DCR} = \boxed{0{,}098}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3}
@@ -489,9 +490,9 @@ R_n &= \boxed{777{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
 \paso{Axial y flexión}{Interacción lineal (I-EH4) entre la fluencia o el pandeo axial y la fluencia por flexión ($Z = t h^2/4$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}90\,\min(F_y; F_n)\,A_g = 639{,}9\kN,\quad \phi M_n = 0{,}90\,F_y\,Z = 41{,}97\kNm\\[2pt]
 \mathrm{DCR} &= \frac{|F_z|}{\phi P_n}+\frac{M}{\phi M_n} = \boxed{0{,}125}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-6/E3, J4.5}
 \paso{Control ISO}{Tensión combinada en la fibra extrema con el corte máximo en el mismo punto (lado seguro), contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \sqrt{34{,}6^2+3\cdot20{,}1^2} = 49{,}1\MPa,\quad U_{ISO} = \boxed{0{,}209}\quad(n = 7{,}2)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, 44~kN a 75° de la luz}
-\chequeo{Sección neta de E en los agujeros}{44~kN a 60° de la luz}{$38{,}1$ / $22{,}0$\,kN}{$333{,}3$ / $555{,}5$\,kN}{0{,}15}{\okbox}
-\paso{Rotura de la sección neta por la columna de bulones}{Corte (carga vertical) y tracción (carga a lo largo de la luz); $U = 1$ porque la chapa entera está abulonada (t.D3.1, caso 1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n &= (h - 4\,d_h)\,t = (250 - 4\cdot22)\cdot12{,}70 = 2\,057\mmc\\[2pt]
-\mathrm{DCR} &= \frac{|F_y|}{0{,}75\cdot0{,}6F_uA_n}+\frac{|F_z|}{0{,}75F_uA_n} = \boxed{0{,}154}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, J4-4, D3 (I-EH4)}
+\chequeo{Sección neta de E en los agujeros}{44~kN a 60° de la luz}{$38{,}1$ / $22{,}0$\,kN}{$316{,}8$ / $528{,}1$\,kN}{0{,}16}{\okbox}
+\paso{Rotura de la sección neta por la columna de bulones}{Corte (carga vertical) y tracción (carga a lo largo de la luz); $U = 1$ porque la chapa entera está abulonada (t.D3.1, caso 1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n &= (h - 4\,(d_h+2))\,t = (250 - 4\cdot24)\cdot12{,}70 = 1\,956\mmc\\[2pt]
+\mathrm{DCR} &= \frac{|F_y|}{0{,}75\cdot0{,}6F_uA_n}+\frac{|F_z|}{0{,}75F_uA_n} = \boxed{0{,}162}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, J4-4, D3 (I-EH4)}
 \chequeo{Corte de H en la cara del tubo}{44~kN a 90° de la luz}{$44{,}0$\,kN}{$447{,}7$\,kN}{0{,}10}{\okbox}
 \paso{Fluencia por corte de la sección bruta}{Sección vertical de la chapa en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_g &= h\,t = 250\cdot12{,}70 = 3\,175\mmc\\[2pt]
 \phi R_n &= 1{,}00\cdot0{,}60\,F_y\,A_g = \boxed{447{,}7\kN}\qquad \mathrm{DCR} = \boxed{0{,}098}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3}
@@ -501,9 +502,9 @@ R_n &= \boxed{777{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
 \paso{Axial y flexión}{Interacción lineal (I-EH4) entre la fluencia o el pandeo axial y la fluencia por flexión ($Z = t h^2/4$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}90\,\min(F_y; F_n)\,A_g = 616{,}9\kN,\quad \phi M_n = 0{,}90\,F_y\,Z = 41{,}97\kNm\\[2pt]
 \mathrm{DCR} &= \frac{|F_z|}{\phi P_n}+\frac{M}{\phi M_n} = \boxed{0{,}102}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-6/E3, J4.5}
 \paso{Control ISO}{Tensión combinada en la fibra extrema con el corte máximo en el mismo punto (lado seguro), contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \sqrt{23{,}4^2+3\cdot20{,}5^2} = 42{,}5\MPa,\quad U_{ISO} = \boxed{0{,}181}\quad(n = 8{,}3)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3, 44~kN a 80° de la luz}
-\chequeo{Sección neta de H en los agujeros}{44~kN a 60° de la luz}{$38{,}1$ / $22{,}0$\,kN}{$333{,}3$ / $555{,}5$\,kN}{0{,}15}{\okbox}
-\paso{Rotura de la sección neta por la columna de bulones}{Corte (carga vertical) y tracción (carga a lo largo de la luz); $U = 1$ porque la chapa entera está abulonada (t.D3.1, caso 1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n &= (h - 4\,d_h)\,t = (250 - 4\cdot22)\cdot12{,}70 = 2\,057\mmc\\[2pt]
-\mathrm{DCR} &= \frac{|F_y|}{0{,}75\cdot0{,}6F_uA_n}+\frac{|F_z|}{0{,}75F_uA_n} = \boxed{0{,}154}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, J4-4, D3 (I-EH4)}
+\chequeo{Sección neta de H en los agujeros}{44~kN a 60° de la luz}{$38{,}1$ / $22{,}0$\,kN}{$316{,}8$ / $528{,}1$\,kN}{0{,}16}{\okbox}
+\paso{Rotura de la sección neta por la columna de bulones}{Corte (carga vertical) y tracción (carga a lo largo de la luz); $U = 1$ porque la chapa entera está abulonada (t.D3.1, caso 1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n &= (h - 4\,(d_h+2))\,t = (250 - 4\cdot24)\cdot12{,}70 = 1\,956\mmc\\[2pt]
+\mathrm{DCR} &= \frac{|F_y|}{0{,}75\cdot0{,}6F_uA_n}+\frac{|F_z|}{0{,}75F_uA_n} = \boxed{0{,}162}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, J4-4, D3 (I-EH4)}
 \chequeo{Filetes de E a la columna}{44~kN a 65° de la luz}{$238$\,N/mm}{$916$\,N/mm}{0{,}26}{\okbox}
 \paso{Fuerza en el extremo más cargado del filete}{Método elástico: dos filetes de largo $L_w$ en la cara del tubo; el momento $M$ los carga normal a la cara, linealmente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}I_w &= 2\,\frac{L_w^3}{12} = 2\,604\,167\,\mathrm{mm^3}\\[2pt]
 q_\perp &= \frac{|F_z|}{2L_w} + \frac{M\,L_w/2}{I_w} = 224,\quad q_\parallel = \frac{|F_y|}{2L_w} = 80\ \mathrm{N/mm}\\[2pt]

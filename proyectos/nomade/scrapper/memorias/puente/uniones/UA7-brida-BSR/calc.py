@@ -90,11 +90,8 @@ def g_tubo():
 
 
 def g_base():
-    segs = [((x, 12.7, -74.8), (x, 12.7, 70.0)) for x in (-X_G1, X_G1)]
-    for sx in (1, -1):
-        for z in N1_Z:
-            segs.append(((sx * N1_X[0], 12.7, z), (sx * N1_X[1], 12.7, z)))
-    return segs
+    """Dos filetes de G1 sobre G; los de las N1 existen pero no se cuentan (lado seguro)."""
+    return [((x, 12.7, -74.8), (x, 12.7, 70.0)) for x in (-X_G1, X_G1)]
 
 
 def g_ut():
@@ -106,7 +103,7 @@ def g_ut():
 GRUPOS = {'W1': dict(segs=g_tubo(), h=H_FIL, nrm=(1.0, 0, 0), caso18='448', Fy=B.FY_TUBO,
                      nombre='Filetes tubo–G1'),
           'W2': dict(segs=g_base(), h=H_FIL, nrm=(0, 1.0, 0), caso18='451', Fy=B.FY_F24,
-                     nombre='Filetes G1 y N1 – G'),
+                     nombre='Filetes G1 – G'),
           'W3': dict(segs=g_ut(), h=H_UT, nrm=(0, 1.0, 0), caso18='444', Fy=B.FY_F24,
                      nombre='Filete UT – tapa de la testera')}
 for g in GRUPOS.values():
@@ -328,11 +325,12 @@ AE_TUBO = AN_TUBO * U_TUBO
 def bloque():
     """Bloque de corte en G (J4.3, Ubs = 1): dos bloques posibles, hacia un borde lateral (z) y hacia un borde de luz (x)."""
     t = T_G; fu, fy = B.FU_F24, B.FY_F24
+    DN = DH + 2.0                         # ancho del agujero en el área neta (AISC 360-22 B4.3b)
     # hacia ±z: planos de corte en las dos filas x = ±80 (borde 30 + 160), 2,5 agujeros; tracción entre filas
-    agv = 2 * (30 + 160) * t; anv = 2 * (190 - 2.5 * DH) * t; ant = (160 - DH) * t
+    agv = 2 * (30 + 160) * t; anv = 2 * (190 - 2.5 * DN) * t; ant = (160 - DN) * t
     rz = min(0.6 * fu * anv + fu * ant, 0.6 * fy * agv + fu * ant)
     # hacia ±x: planos en las columnas extremas z = ±80 (borde 30 + 160), 1,5 agujeros; tracción en la fila, 2 agujeros
-    agv2 = 2 * (30 + 160) * t; anv2 = 2 * (190 - 1.5 * DH) * t; ant2 = (160 - 2 * DH) * t
+    agv2 = 2 * (30 + 160) * t; anv2 = 2 * (190 - 1.5 * DN) * t; ant2 = (160 - 2 * DN) * t
     rx = min(0.6 * fu * anv2 + fu * ant2, 0.6 * fy * agv2 + fu * ant2)
     return dict(rz=rz, rx=rx, cap=PHI['bs'] * min(rz, rx), agv=agv, anv=anv, ant=ant, agv2=agv2, anv2=anv2, ant2=ant2)
 

@@ -258,11 +258,12 @@ def chequeos(d, n, lc):
 # ------------------------------------------------------------------ capacidades fijas
 def bloque():
     t = G['t']
+    DN = G['dh'] + 2.0                    # ancho del agujero en el área neta (AISC 360-22 B4.3b)
     # dirección lateral (x del STEP, z de RISA): dos planos de corte por las filas, hasta el borde; tracción entre filas
-    Agv = 2 * (30 + 360) * t; Anv = 2 * (390 - 2.5 * G['dh']) * t; Ant = (160 - G['dh']) * t
+    Agv = 2 * (30 + 360) * t; Anv = 2 * (390 - 2.5 * DN) * t; Ant = (160 - DN) * t
     Rl = min(0.6 * FU_G * Anv + FU_G * Ant, 0.6 * FY_G * Agv + FU_G * Ant)
     # dirección de la luz (z del STEP, x de RISA): dos planos por las columnas extremas; tracción entre ellas
-    Agv2 = 2 * (30 + 160) * t; Anv2 = 2 * (190 - 1.5 * G['dh']) * t; Ant2 = (360 - 2 * G['dh']) * t
+    Agv2 = 2 * (30 + 160) * t; Anv2 = 2 * (190 - 1.5 * DN) * t; Ant2 = (360 - 2 * DN) * t
     Rs = min(0.6 * FU_G * Anv2 + FU_G * Ant2, 0.6 * FY_G * Agv2 + FU_G * Ant2)
     return dict(lat=dict(Agv=Agv, Anv=Anv, Ant=Ant, Rn=Rl, phiRn=0.75 * Rl),
                 luz=dict(Agv=Agv2, Anv=Anv2, Ant=Ant2, Rn=Rs, phiRn=0.75 * Rs))

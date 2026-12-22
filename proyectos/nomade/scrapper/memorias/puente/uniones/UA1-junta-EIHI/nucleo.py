@@ -46,6 +46,7 @@ S_HI = (HI[1]['caja'][0] + HI[1]['caja'][3]) / 2 - (HI[0]['caja'][0] + HI[0]['ca
 S_HIc = T_EI + T_HI                                       # ídem con el juego cerrado por el apriete
 agu = [c for c in EI['cil'] if abs(c['r'] - 11.0) < 0.05]
 D_H = 2 * agu[0]['r']
+D_NETA = 22.0 + 2.0                          # ancho de agujero para el área neta: nominal + 2 mm (AISC 360-22 B4.3b)
 HOLES = sorted({(round(c['p'][2], 2), round(c['p'][1] - Y0, 2)) for c in agu})   # (u, v)
 COLS = sorted({h[0] for h in HOLES}); ROWS = sorted({h[1] for h in HOLES})
 UC = float(np.mean(COLS))                                 # centroide del grupo (u)
@@ -147,14 +148,14 @@ def sec_rect(b, t):
 
 
 def sec_neta(t):
-    An = (B_PL - len(ROWS) * D_H) * t
-    In = t * B_PL ** 3 / 12 - sum(t * D_H ** 3 / 12 + t * D_H * v ** 2 for v in ROWS)
-    return dict(A=An, Sz=In / (B_PL / 2), Sy=(B_PL - len(ROWS) * D_H) * t ** 2 / 6, I=In)
+    An = (B_PL - len(ROWS) * D_NETA) * t
+    In = t * B_PL ** 3 / 12 - sum(t * D_NETA ** 3 / 12 + t * D_NETA * v ** 2 for v in ROWS)
+    return dict(A=An, Sz=In / (B_PL / 2), Sy=(B_PL - len(ROWS) * D_NETA) * t ** 2 / 6, I=In)
 
 
 SG_EI, SG_HI = sec_rect(B_PL, T_EI), sec_rect(B_PL, T_HI)
 SN_EI, SN_HI = sec_neta(T_EI), sec_neta(T_HI)
-SY_PAQ = (B_PL - len(ROWS) * D_H) * (T_EI + 2 * T_HI) ** 2 / 6
+SY_PAQ = (B_PL - len(ROWS) * D_NETA) * (T_EI + 2 * T_HI) ** 2 / 6
 J_B = sum((u - UC) ** 2 + v ** 2 for u, v in HOLES)
 SY2 = sum(v ** 2 for _, v in HOLES)
 
@@ -242,9 +243,9 @@ def chequeos(v, cs, m, sM):
     P = f0['P']
     for pl, t, utip, ucol in (('EI', T_EI, U_EI[1], COLS[0]), ('HI', 2 * T_HI, U_HI[0], COLS[1])):
         Lg = abs(utip - ucol); nh = len(COLS) - 0.5
-        Agv = 2 * Lg * t; Anv = 2 * (Lg - nh * D_H) * t
-        AntA = ((ROWS[-1] - ROWS[0]) - (len(ROWS) - 1) * D_H) * t
-        AntB = 2 * (B_PL / 2 - ROWS[-1] - D_H / 2) * t
+        Agv = 2 * Lg * t; Anv = 2 * (Lg - nh * D_NETA) * t
+        AntA = ((ROWS[-1] - ROWS[0]) - (len(ROWS) - 1) * D_NETA) * t
+        AntB = 2 * (B_PL / 2 - ROWS[-1] - D_NETA / 2) * t
         Rn = [min(0.6 * FU * Anv, 0.6 * FY * Agv) + FU * a for a in (AntA, AntB)]
         k = int(np.argmin(Rn))
         R['BS_' + pl] = dict(dcr=P / (0.75 * Rn[k]), dem=P, cap=0.75 * Rn[k], Lg=Lg, Agv=Agv, Anv=Anv, Ant=(AntA, AntB)[k],
@@ -280,7 +281,7 @@ def chequeos(v, cs, m, sM):
     fra_s, fby_s = f['P'] / 2 / Ae, abs(f['My']) / (2 * s['Sy'])
     R['HI_neta'] = dict(dcr=h2(fra, fbz, 0, 0.75 * FU, 0.75 * FU), f=f, fra=fra, fbz=fbz, Ae=Ae, Uiso=siso / FY, siso=siso,
                         dcr_s=h2(fra_s, fbz, fby_s, 0.75 * FU, 0.75 * FU), fra_s=fra_s, fby_s=fby_s)
-    best = None
+    best = None; suel = []
     for us in (U_EI[1], U_BH):                               # HI solas (bruta), tramo de L_HISOLA
         f = fuerzas(v, m * us); s = SG_HI
         fra = (f['P'] / 2 + abs(f['My']) / S_HI) / s['A']
@@ -292,11 +293,14 @@ def chequeos(v, cs, m, sM):
         u_s = h2(fra_s, fbz, fby_s, 0.9 * FY, 0.9 * 1.5 * FY)
         siso_s = math.sqrt((fra_s + fbz + fby_s) ** 2 + 3 * (1.5 * abs(f['Vy']) / (2 * s['A'])) ** 2)
         siso = math.sqrt((fra + fbz + fby) ** 2 + 3 * (1.5 * abs(f['Vy']) / (2 * s['A'])) ** 2)
+        suel.append(dict(dcr=u_s, us=us, f=f, fra_s=fra_s, fbz=fbz, fby_s=fby_s, Uiso=siso_s / FY, siso=siso_s))
         if best is None or u > best['dcr']:
             best = dict(dcr=u, us=us, f=f, fra=fra, fbz=fbz, fby=fby, Mloc=Mloc, dcr_s=u_s, fra_s=fra_s, fby_s=fby_s,
                         Uiso=siso / FY, siso=siso, Uiso_s=siso_s / FY, siso_s=siso_s)
     R['HI_sola'] = best
-    R['HI_sueltas'] = dict(dcr=best['dcr_s'], Uiso=best['Uiso_s'], siso=best['siso_s'], **{k: best[k] for k in ('us', 'f', 'fra_s', 'fbz', 'fby_s')})
+    R['HI_sueltas'] = max(suel, key=lambda x: x['dcr'])      # caso límite: su propio máximo
+    n_ = R['HI_neta']
+    R['HI_neta_s'] = dict(dcr=n_['dcr_s'], f=n_['f'], fra_s=n_['fra_s'], fbz=n_['fbz'], fby_s=n_['fby_s'])
     # corte de las chapas (J4.2), Vy en la sección bruta de EI (la menor junto con el par de HI)
     Vy = abs(f0['Vy'])
     R['corte'] = dict(dcr=Vy / (1.0 * 0.6 * FY * SG_EI['A']), dem=Vy, cap=0.6 * FY * SG_EI['A'])

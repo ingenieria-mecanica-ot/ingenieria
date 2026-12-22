@@ -37,6 +37,24 @@ def p_borde_unico(r, g, cid):
         r'AISC 360-22 F11-1 ($Z = l\,t^2/4$); suma lineal', 'Chapa con una sola interfaz: el momento fuera de su plano se suma a la interacción en el plano.')]
 
 
+def p_nervio(r, g, cid):
+    x = r['res']
+    return [paso('Fuerza y rigidez que pide el apoyo', al(
+                rf"P_{{br}} &= 0{{,}}01\,P_r = 0{{,}}01\cdot{fm(x['N'],1)} = \boxed{{{fm(x['Pbr'],2)}\kN}}",
+                rf"\beta_{{br}} &= \frac{{1}}{{\phi}}\,\frac{{8P_r}}{{L_{{br}}}} = \frac{{8\cdot{fm(x['N'],1)}}}{{0{{,}}75\cdot{fm(x['Lbr'],1)}}} = \boxed{{{fm(x['breq'],1)}\,\mathrm{{kN/mm}}}}"),
+                 'AISC 360-22 ap.~6.2.2, ec.~A-6-3 y A-6-4a', '$P_r$: compresión del refuerzo; $L_{br}$: mitad del tramo libre de la chapa.'),
+            paso('Resistencia de los nervios', al(
+                rf"I &= \frac{{t_n(2b_n+t)^3}}{{12}} = \frac{{{fm(x['tn'],2)}\cdot{fm(x['hs'],2)}^3}}{{12}} = {fm(x['I'],0)}\,\mathrm{{mm^4}}",
+                rf"M &= P_{{br}}\,l_n = {fm(x['M'],3)}\kNm,\quad \phi M_n = 0{{,}}90\,F_y S = {fm(x['phiM'],3)}\kNm,\quad U = \boxed{{{fm(x['us']['res'],3)}}}"),
+                 'AISC 360-22 F11 (sin pasar de la fluencia elástica)', 'Los dos nervios y la chapa trabajan como una ménsula de 100~mm soldada a la columna, con flexión fuera del plano de la chapa.'),
+            paso('Rigidez de los nervios', al(
+                rf"\beta &= \frac{{3EI}}{{l_n^3}} = {fm(x['bet'],1)}\,\mathrm{{kN/mm}},\quad U = \frac{{\beta_{{br}}}}{{\beta}} = \boxed{{{fm(x['us']['rig'],3)}}}"),
+                 'Ménsula con carga en la punta', 'No se cuenta la flexibilidad de la pared de la columna.'),
+            paso('Filete contra la columna', al(
+                rf"q &= {fm(x['q'],0)}\,\mathrm{{N/mm}},\quad \phi r_n = 0{{,}}75\cdot0{{,}}60F_{{EXX}}\cdot0{{,}}707\cdot6 = {fm(x['phiq'],0)}\,\mathrm{{N/mm}},\quad U = \boxed{{{fm(x['us']['fil'],3)}}}"),
+                 'Método elástico; AISC 360-22 J2-4', 'Filete de 6~mm arriba y abajo de cada nervio.')]
+
+
 _p_cara = MN.p_cara
 
 
@@ -49,7 +67,7 @@ def p_cara(r, g, cid):
     return pas
 
 
-MN.MODOS.update({'filete_perim': (p_perim, 'N/mm'), 'filete_unico': (p_unico, 'N/mm'), 'borde_unico': (p_borde_unico, '—')})
+MN.MODOS.update({'filete_perim': (p_perim, 'N/mm'), 'filete_unico': (p_unico, 'N/mm'), 'borde_unico': (p_borde_unico, '—'), 'nervio': (p_nervio, '—')})
 MN.p_cara = p_cara
 MN.PHI['borde_unico'] = 0.90
 

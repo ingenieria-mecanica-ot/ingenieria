@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Nudo NS-1} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -255,7 +255,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia estática (AISC 360-22 rige): Chapa G8 (diagonal Pratt): metal base junto al filete barra--chapa} & 0{,}63 & \cumple\\
+\textbf{Resistencia estática (AISC 360-22 rige): Chapa G5 (cruz horizontal): sección de Whitmore} & 0{,}73 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -287,7 +287,8 @@ Nudos del modelo estructural de este tipo (16): N359, N351, N357, N369, N353, N3
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el ancho de Whitmore centrado en el eje de la barra.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -325,9 +326,9 @@ Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94\\
 \caption{Chapas de nudo (CAD, mm). $\theta$: ángulo de la barra con la cara de apoyo «columna»; $e_b$, $e_c$: del punto de trabajo a las caras de apoyo; $l_b$, $l_c$: largo de cada filete de interfaz.}
 \begin{tabular}{@{}lcccccccc@{}}\toprule
 Chapa & Barra & $\theta$ [°] & $e_b$ & $e_c$ & $L_{ov}$ & $l_b$ & $l_c$ & $b_W$\\\midrule
-G8+ & 80$\times$80$\times$6.35 & 46{,}4 & 60 & 25 & 79{,}7 & 176{,}3 & 134{,}5 & 159{,}6\\
-G4 & 50$\times$50$\times$4.75 & 37{,}1 & 40 & 25 & 57{,}9 & 42{,}0 & 71{,}0 & 99{,}9\\
-G5+ & 50$\times$50$\times$4.75 & 53{,}8 & 66 & 40 & 53{,}6 & 140{,}0 & 80{,}0 & 90{,}8\\
+G8+ & 80$\times$80$\times$6.35 & 46{,}4 & 60 & 25 & 79{,}7 & 176{,}3 & 134{,}5 & 147{,}1\\
+G4 & 50$\times$50$\times$4.75 & 37{,}1 & 40 & 25 & 57{,}9 & 42{,}0 & 71{,}0 & 82{,}9\\
+G5+ & 50$\times$50$\times$4.75 & 53{,}8 & 66 & 40 & 53{,}6 & 140{,}0 & 80{,}0 & 69{,}8\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{figure}[H]\centering \begin{minipage}[b]{0.48\linewidth}\centering \begin{tikzpicture}
@@ -344,7 +345,7 @@ G5+ & 50$\times$50$\times$4.75 & 53{,}8 & 66 & 40 & 53{,}6 & 140{,}0 & 80{,}0 & 
 \end{tikzpicture}\\[2pt]{\small G8+}\end{minipage}\hfill\begin{minipage}[b]{0.48\linewidth}\centering \begin{tikzpicture}
 \fill[acero!15] (2.072,1.624) -- (2.072,1.120) -- (3.248,1.120) -- (3.248,2.940) -- (2.016,3.892) -- (0.700,3.892) -- (0.700,1.904) -- (1.792,1.904) -- cycle;
 \draw[line width=0.8pt] (2.072,1.624) -- (2.072,1.120) -- (3.248,1.120) -- (3.248,2.940) -- (2.016,3.892) -- (0.700,3.892) -- (0.700,1.904) -- (1.792,1.904) -- cycle;
-\draw[black!50] (0,1.120) -- (3.648,1.120) node[right,font=\scriptsize]{cara del transversal};
+\draw[black!50] (0,1.120) -- (3.648,1.120) node[right,font=\scriptsize]{cara de la transversal};
 \draw[black!50] (0.700,0) -- (0.700,4.292) node[above,font=\scriptsize]{cara de la columna};
 \draw[grua,line width=2.2pt] (2.072,1.120) -- (3.248,1.120);
 \draw[grua,line width=2.2pt] (0.700,1.904) -- (0.700,3.892);
@@ -387,10 +388,10 @@ $n$ & --- & Factor de seguridad global limpio $= \nu/U_{ISO}$ & Decisión intern
 {\footnotesize\begin{longtable}{@{}p{7.4cm}rrcc@{}}
 \caption{Resumen estático (lados $\pm$ juntos, el peor).}\\
 \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endfirsthead \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endhead \bottomrule\endfoot
-\textbf{Chapa G8 (diagonal Pratt): metal base junto al filete barra--chapa} & 325 N/mm & 514 N/mm & 0{,}63 & \cumple\\
-Chapa G8 (diagonal Pratt): sección de Whitmore & interacción & 1,00 & 0{,}60 & \cumple\\
+\textbf{Chapa G5 (cruz horizontal): sección de Whitmore} & interacción & 1,00 & 0{,}73 & \cumple\\
+Chapa G8 (diagonal Pratt): sección de Whitmore & interacción & 1,00 & 0{,}65 & \cumple\\
+Chapa G8 (diagonal Pratt): metal base junto al filete barra--chapa & 325 N/mm & 514 N/mm & 0{,}63 & \cumple\\
 Chapa R-ALA bajo la transversal & interacción & 1,00 & 0{,}57 & \cumple\\
-Chapa G5 (cruz horizontal): sección de Whitmore & interacción & 1,00 & 0{,}56 & \cumple\\
 Chapa G8 (diagonal Pratt): metal base del filete con la cara de apoyo riel & 239 N/mm & 514 N/mm & 0{,}46 & \cumple\\
 Chapa G5 (cruz horizontal): metal base junto al filete barra--chapa & 226 N/mm & 514 N/mm & 0{,}44 & \cumple\\
 Chapa G8 (diagonal Pratt): corte de las paredes de la barra junto a la ranura & 103{,}0 kN & 248{,}5 kN & 0{,}41 & \cumple\\
@@ -411,16 +412,16 @@ Chapa G8 (diagonal Pratt): filete con la cara de apoyo columna & 195 N/mm & 916 
 Chapa G5 (cruz horizontal): filete con la cara de apoyo riel & 191 N/mm & 916 N/mm & 0{,}21 & \cumple\\
 Pared lateral de la transversal bajo G5 & 9{,}7 kN & 48{,}7 kN & 0{,}20 & \cumple\\
 Chapa G5 (cruz horizontal): metal base del filete con la cara de apoyo transversal & 97 N/mm & 514 N/mm & 0{,}19 & \cumple\\
+Chapa G4 (cruz vertical): sección de Whitmore & interacción & 1,00 & 0{,}18 & \cumple\\
 Filete columna--ala del HEB & 137 N/mm & 916 N/mm & 0{,}15 & \cumple\\
-Chapa G4 (cruz vertical): sección de Whitmore & interacción & 1,00 & 0{,}15 & \cumple\\
 Chapa G4 (cruz vertical): borde junto a la transversal & interacción & 1,00 & 0{,}14 & \cumple\\
 Chapa G5 (cruz horizontal): filete con la cara de apoyo transversal & 121 N/mm & 916 N/mm & 0{,}13 & \cumple\\
 Chapa G5 (cruz horizontal): rotura de la barra en la ranura & 14{,}7 kN & 112{,}8 kN & 0{,}13 & \cumple\\
 Chapa G4 (cruz vertical): metal base junto al filete barra--chapa & 63 N/mm & 514 N/mm & 0{,}12 & \cumple\\
 Pared inferior de la transversal bajo G4 & 4{,}4 kN & 40{,}4 kN & 0{,}11 & \cumple\\
 Chapa G4 (cruz vertical): corte de las paredes de la barra junto a la ranura & 14{,}2 kN & 135{,}0 kN & 0{,}11 & \cumple\\
-Chapa G5 (cruz horizontal): borde junto a la riel & interacción & 1,00 & 0{,}11 & \cumple\\
-Chapa G8 (diagonal Pratt): borde junto a la riel & interacción & 1,00 & 0{,}10 & \cumple\\
+Chapa G5 (cruz horizontal): borde junto al riel & interacción & 1,00 & 0{,}11 & \cumple\\
+Chapa G8 (diagonal Pratt): borde junto al riel & interacción & 1,00 & 0{,}10 & \cumple\\
 Chapa G4 (cruz vertical): metal base del filete con la cara de apoyo columna & 53 N/mm & 514 N/mm & 0{,}10 & \cumple\\
 Chapa G5 (cruz horizontal): bloque de corte & 14{,}7 kN & 157{,}7 kN & 0{,}09 & \cumple\\
 Alma del HEB sobre la columna (J10) & 22{,}5 kN & 252{,}0 kN & 0{,}09 & \cumple\\
@@ -442,19 +443,28 @@ Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte de
 \item \textbf{Barras sobre una cara:} axil y momentos del extremo, trasladados a la cara.
 \end{itemize}
 \section{Verificaciones de resistencia}
+\chequeo{Chapa G5 (cruz horizontal): sección de Whitmore}{Rueda Der - Centro Izquierdo (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N42}{interacción}{1,00}{0{,}73}{\okbox}
+\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra y centrada en él: el lado más ancho se recorta igual que el más angosto, y el axil no produce momento en la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 50 + 2\cdot53{,}6\cdot0{,}577 = 111{,}9\mm\\[2pt]
+b_W &= \boxed{69{,}8\mm}\quad(\text{recorte simétrico en el borde libre más cercano})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
+\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot47{,}7}{6{,}35/\sqrt{12}} = 13{,}0 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
+\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{93{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
+\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 1{,}636\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}1488\kNm\\[2pt]
+U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{45{,}13}{93{,}7} + \frac{0{,}018}{1{,}636} + \frac{0{,}0349}{0{,}1488} = \boxed{0{,}727}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
+\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 179{,}8\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}765},\quad n = 1{,}96\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}727\cdot0{,}90 = 0{,}655,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}655} = \boxed{2{,}29}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Chapa G8 (diagonal Pratt): sección de Whitmore}{Derecha (Tensores), LC~35 (caso II, $\nu = 1{,}33$), nudo N35}{interacción}{1,00}{0{,}65}{\okbox}
+\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra y centrada en él: el lado más ancho se recorta igual que el más angosto, y el axil no produce momento en la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 80 + 2\cdot79{,}7\cdot0{,}577 = 172{,}0\mm\\[2pt]
+b_W &= \boxed{147{,}1\mm}\quad(\text{recorte simétrico en el borde libre más cercano})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
+\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot77{,}3}{6{,}35/\sqrt{12}} = 21{,}1 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
+\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{197{,}6\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
+\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 7{,}269\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}3137\kNm\\[2pt]
+U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{101{,}68}{197{,}6} + \frac{0{,}010}{7{,}269} + \frac{0{,}0426}{0{,}3137} = \boxed{0{,}652}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
+\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 152{,}3\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}648},\quad n = 2{,}05\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}652\cdot0{,}90 = 0{,}586,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}586} = \boxed{2{,}27}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G8 (diagonal Pratt): metal base junto al filete barra--chapa}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N35}{325 N/mm}{514 N/mm}{0{,}63}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: del filete barra--chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{325}{514} = \boxed{0{,}632}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{325}{514} = \boxed{0{,}632}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}632\cdot0{,}75 = 0{,}474,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}474} = \boxed{3{,}17}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Chapa G8 (diagonal Pratt): sección de Whitmore}{Derecha (Tensores), LC~35 (caso II, $\nu = 1{,}33$), nudo N35}{interacción}{1,00}{0{,}60}{\okbox}
-\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 80 + 2\cdot79{,}7\cdot0{,}577 = 172{,}0\mm\\[2pt]
-b_W &= \boxed{159{,}6\mm}\quad(\text{recortado por el contorno de la chapa})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
-\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot77{,}3}{6{,}35/\sqrt{12}} = 21{,}1 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
-\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{214{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
-\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 8{,}551\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}3402\kNm\\[2pt]
-U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{101{,}68}{214{,}3} + \frac{0{,}010}{8{,}551} + \frac{0{,}0426}{0{,}3402} = \boxed{0{,}601}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
-\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 140{,}4\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}597},\quad n = 2{,}23\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}601\cdot0{,}90 = 0{,}541,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}541} = \boxed{2{,}46}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa R-ALA bajo la transversal}{Rueda Izq - Centro Derecho (Tensores), LC~66 (caso III, $\nu = 1{,}20$), nudo N353}{interacción}{1,00}{0{,}57}{\okbox}
 \paso{Parámetros}{Rama: cara del cordón (β ≤ 0,85).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= B_b/B = 0{,}667,\quad \eta = l_b/B = 0{,}667,\quad U = f_{op}/F_y = 0{,}401,\quad Q_f = \boxed{1{,}000}\\[2pt]
 B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 48{,}6\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K1-4, K1-6}
@@ -467,23 +477,14 @@ B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 48{,}6\mm\end{aligned}$\par\v
 \text{AISC 360-22 K4-7}: &\ \phi R_n = 15{,}50\cdot0{,}95 = 14{,}722\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{42{,}23}{103{,}55} + \frac{0{,}577}{4{,}711} + \frac{0{,}211}{4{,}831} = \boxed{0{,}574}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}574\cdot1{,}00 = 0{,}574,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}574} = \boxed{2{,}09}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Chapa G5 (cruz horizontal): sección de Whitmore}{Rueda Der - Centro Izquierdo (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N42}{interacción}{1,00}{0{,}56}{\okbox}
-\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 50 + 2\cdot53{,}6\cdot0{,}577 = 111{,}9\mm\\[2pt]
-b_W &= \boxed{90{,}8\mm}\quad(\text{recortado por el contorno de la chapa})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
-\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot47{,}7}{6{,}35/\sqrt{12}} = 13{,}0 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
-\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{122{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
-\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 2{,}771\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}1937\kNm\\[2pt]
-U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{45{,}13}{122{,}0} + \frac{0{,}018}{2{,}771} + \frac{0{,}0349}{0{,}1937} = \boxed{0{,}557}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
-\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 137{,}5\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}585},\quad n = 2{,}56\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}557\cdot0{,}90 = 0{,}501,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}501} = \boxed{2{,}99}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G8 (diagonal Pratt): metal base del filete con la cara de apoyo riel}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N35}{239 N/mm}{514 N/mm}{0{,}46}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 1\,782\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{239}{514} = \boxed{0{,}464}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{239}{514} = \boxed{0{,}464}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}464\cdot0{,}75 = 0{,}348,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}348} = \boxed{4{,}31}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G5 (cruz horizontal): metal base junto al filete barra--chapa}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{226 N/mm}{514 N/mm}{0{,}44}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: del filete barra--chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{226}{514} = \boxed{0{,}439}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{226}{514} = \boxed{0{,}439}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}439\cdot0{,}75 = 0{,}329,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}329} = \boxed{4{,}56}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G8 (diagonal Pratt): corte de las paredes de la barra junto a la ranura}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N35}{103{,}0 kN}{248{,}5 kN}{0{,}41}{\okbox}
 \paso{Área de corte}{Cuatro planos de corte en las paredes del tubo, uno por filete de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{v} &= 4\,L_{ov}\,t_d = 4\cdot79{,}7\cdot5{,}91 = 1\,883\mm^2\end{aligned}$\par\vspace{2pt}}{CAD; AISC 360-22 B4.2 ($t_d = 0{,}93\,t$)}
@@ -493,7 +494,7 @@ U &= |N|/\phi R_n = 103{,}0/248{,}5 = \boxed{0{,}414}\end{aligned}$\par\vspace{2
 \chequeo{Chapa G4 (cruz vertical): metal base del filete con la cara de apoyo transversal}{Derecha (Pistón), LC~40 (caso II, $\nu = 1{,}33$), nudo N35}{200 N/mm}{514 N/mm}{0{,}39}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 824\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{200}{514} = \boxed{0{,}389}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{200}{514} = \boxed{0{,}389}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}389\cdot0{,}75 = 0{,}292,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}292} = \boxed{4{,}55}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G5 (cruz horizontal): corte de las paredes de la barra junto a la ranura}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{47{,}4 kN}{125{,}0 kN}{0{,}38}{\okbox}
 \paso{Área de corte}{Cuatro planos de corte en las paredes del tubo, uno por filete de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{v} &= 4\,L_{ov}\,t_d = 4\cdot53{,}6\cdot4{,}42 = 947\mm^2\end{aligned}$\par\vspace{2pt}}{CAD; AISC 360-22 B4.2 ($t_d = 0{,}93\,t$)}
@@ -503,7 +504,7 @@ U &= |N|/\phi R_n = 47{,}4/125{,}0 = \boxed{0{,}379}\end{aligned}$\par\vspace{2p
 \chequeo{Chapa G5 (cruz horizontal): metal base del filete con la cara de apoyo riel}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{191 N/mm}{514 N/mm}{0{,}37}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 1\,782\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{191}{514} = \boxed{0{,}370}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{191}{514} = \boxed{0{,}370}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}370\cdot0{,}75 = 0{,}278,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}278} = \boxed{5{,}40}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G8 (diagonal Pratt): rotura de la barra en la ranura}{Izquierda-Centro (Tensores), LC~11 (caso I, $\nu = 1{,}50$), nudo N39}{87{,}4 kN}{244{,}0 kN}{0{,}36}{\okbox}
 \paso{Tracción en la barra}{Axil del extremo de la barra en la combinación que gobierna; $N>0$ es compresión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T &= \max(-N,\,0) = 87{,}41\kN \quad(\times\nu)\end{aligned}$\par\vspace{2pt}}{Modelo estructural}
@@ -532,7 +533,7 @@ n &= \frac{\nu}{U_{ISO}} = 3{,}11\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10
 \chequeo{Chapa G8 (diagonal Pratt): metal base del filete con la cara de apoyo columna}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N35}{156 N/mm}{514 N/mm}{0{,}30}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 616\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{156}{514} = \boxed{0{,}303}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{156}{514} = \boxed{0{,}303}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}303\cdot0{,}75 = 0{,}228,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}228} = \boxed{6{,}59}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Pared de la columna junto a G8}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N35}{12{,}9 kN}{43{,}7 kN}{0{,}30}{\okbox}
 \paso{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{12{,}93\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}
@@ -573,7 +574,7 @@ n &= \frac{\nu}{U_{ISO}} = 4{,}48\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10
 \paso{Fuerzas de interfaz (UFM)}{$P$: axil de la barra; $\bar\alpha$, $\bar\beta$: centro de cada filete de interfaz desde la cara opuesta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\alpha &= 53{,}4\mm,\ \beta = 63{,}5\mm,\ r = \sqrt{(\alpha+e_c)^2+(\beta+e_b)^2} = 129{,}8\mm\\[2pt]
 V_c &= \tfrac{\beta}{r}P = -6{,}93,\ H_c = \tfrac{e_c}{r}P = -2{,}73,\ V_b = \tfrac{e_b}{r}P = -4{,}36,\ H_b = \tfrac{\alpha}{r}P = -5{,}82\kN\\[2pt]
 M_b &= V_b(\alpha - \bar\alpha) = 0{,}072,\ M_c = H_c(\beta - \bar\beta) = -0{,}000\kNm\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §4.2 (ec.~4-1, 4-2) y §5.1}
-\paso{Esfuerzos sobre el filete}{Se suman a la interfaz con el transversal el corte, la torsión y los momentos del extremo de la barra, trasladados al centro del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x &= -5{,}76,\ F_y = -4{,}41,\ F_z = 0{,}03\kN\\[2pt]
+\paso{Esfuerzos sobre el filete}{Se suman a la interfaz con la transversal el corte, la torsión y los momentos del extremo de la barra, trasladados al centro del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x &= -5{,}76,\ F_y = -4{,}41,\ F_z = 0{,}03\kN\\[2pt]
 M_x &= -0{,}001,\ M_y = 0{,}002,\ M_z = 0{,}079\kNm\end{aligned}$\par\vspace{2pt}}{Decisión interna D-91}
 \paso{Fuerza por unidad de largo}{Filete doble, uno por cara de la chapa; reparto elástico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 2\,l = 2\cdot42{,}0 = 84{,}0\mm\\[2pt]
 q &= \max(q_{pico};\ 1{,}25\,q_{medio}) = \max(200;\ 1{,}25\cdot86) = \boxed{200\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1 (factor de ductilidad)}
@@ -616,8 +617,17 @@ U &= R/(\phi R_n) = 9{,}65/48{,}65 = \boxed{0{,}198}\quad(\phi = 1{,}00)\end{ali
 \chequeo{Chapa G5 (cruz horizontal): metal base del filete con la cara de apoyo transversal}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{97 N/mm}{514 N/mm}{0{,}19}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 824\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{97}{514} = \boxed{0{,}188}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{97}{514} = \boxed{0{,}188}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}188\cdot0{,}75 = 0{,}141,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}141} = \boxed{10{,}65}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{Chapa G4 (cruz vertical): sección de Whitmore}{Derecha (Pistón), LC~66 (caso III, $\nu = 1{,}20$), nudo N40}{interacción}{1,00}{0{,}18}{\okbox}
+\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra y centrada en él: el lado más ancho se recorta igual que el más angosto, y el axil no produce momento en la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 50 + 2\cdot57{,}9\cdot0{,}577 = 116{,}9\mm\\[2pt]
+b_W &= \boxed{82{,}9\mm}\quad(\text{recorte simétrico en el borde libre más cercano})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
+\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot10{,}8}{6{,}35/\sqrt{12}} = 2{,}9 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
+\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{111{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
+\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 2{,}308\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}1768\kNm\\[2pt]
+U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{11{,}95}{111{,}3} + \frac{0{,}004}{2{,}308} + \frac{0{,}0119}{0{,}1768} = \boxed{0{,}177}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
+\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 44{,}7\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}190},\quad n = 6{,}31\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}177\cdot0{,}90 = 0{,}159,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}159} = \boxed{7{,}55}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Filete columna--ala del HEB}{Derecha (Tensores), LC~109 (caso II, $\nu = 1{,}33$), nudo N35}{137 N/mm}{916 N/mm}{0{,}15}{\okbox}
 \paso{Filete perimetral}{Axil, cortes, torsión y momentos de la columna en la cara del ala.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\cdot 50 = 200\mm,\quad q_{\max} = \boxed{137\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico (Shigley, cap.~9)}
 \paso{Resistencia del filete}{Electrodo E70 (Decisión interna D-94).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 4{,}24\mm\\[2pt]
@@ -625,15 +635,6 @@ U &= \frac{q}{\phi r} = \frac{97}{514} = \boxed{0{,}188}\end{aligned}$\par\vspac
 U &= \frac{q}{\phi R_n} = \frac{137}{916} = \boxed{0{,}149}\quad(\text{sin }\phi:\ 0{,}112)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds}=1$)}
 \paso{Control ISO}{Tensión ×ν contra la admisible ×ν; con metal base de $F_y<235$ MPa se reduce en $F_y/235$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= \frac{q}{a} = 32{,}3\MPa,\quad \tau_{w,adm}\,\nu = 158{,}1\MPa,\quad U_{ISO} = \boxed{0{,}204}\\[2pt]
 n &= \frac{\nu}{U_{ISO}} = 6{,}52\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.10, caso II}
-\chequeo{Chapa G4 (cruz vertical): sección de Whitmore}{Derecha (Pistón), LC~66 (caso III, $\nu = 1{,}20$), nudo N40}{interacción}{1,00}{0{,}15}{\okbox}
-\paso{Ancho de Whitmore}{Sección en el extremo del tubo, perpendicular al eje de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_0 &= B + 2\,L_{ov}\tan 30^\circ = 50 + 2\cdot57{,}9\cdot0{,}577 = 116{,}9\mm\\[2pt]
-b_W &= \boxed{99{,}9\mm}\quad(\text{recortado por el contorno de la chapa})\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
-\paso{Pandeo de la chapa}{$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{K L}{r} &= \frac{0{,}5\cdot10{,}8}{6{,}35/\sqrt{12}} = 2{,}9 \;\Rightarrow\; F_n = 235\MPa\\[2pt]
-\phi P_n &= 0{,}90\,F_n\,b_W\,t = \boxed{134{,}1\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)}
-\paso{Momentos y interacción}{Momentos en el plano y fuera del plano de la chapa, en el extremo del tubo. La suma lineal queda del lado seguro de H1-1a y H1-1b.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi M_{ip} &= 0{,}90\,F_y\,\frac{t\,b_W^2}{4} = 3{,}350\kNm,\quad \phi M_{op} = 0{,}90\,F_y\,\frac{b_W\,t^2}{4} = 0{,}2130\kNm\\[2pt]
-U &= \frac{|N|}{\phi P_n} + \frac{|M_{ip}|}{\phi M_{ip}} + \frac{|M_{op}|}{\phi M_{op}} = \frac{11{,}95}{134{,}1} + \frac{0{,}004}{3{,}350} + \frac{0{,}0119}{0{,}2130} = \boxed{0{,}146}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (suma lineal, sin el 8/9 de H1-1a)}
-\paso{Control ISO}{Distribución elástica, más exigente que la plástica de la AISC. En compresión, el pandeo se verifica con la norma nacional (§5.4): AISC 360-22 J4.4, arriba.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{b_W t} + \frac{6|M_{ip}|}{t\,b_W^2} + \frac{6|M_{op}|}{b_W t^2} = 37{,}0\MPa,\quad U_{ISO} = \frac{\sigma}{F_y} = \boxed{0{,}158},\quad n = 7{,}62\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3 y §5.4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}146\cdot0{,}90 = 0{,}132,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}132} = \boxed{9{,}11}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G4 (cruz vertical): borde junto a la transversal}{Derecha-Centro (Pistón), LC~13 (caso I, $\nu = 1{,}50$), nudo N25}{interacción}{1,00}{0{,}14}{\okbox}
 \paso{Interacción en el borde}{Sección de la chapa junto al filete, de largo $l = 42{,}0$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90F_y l t = 56{,}4\kN,\ V_c = 0{,}60F_y l t = 37{,}6\kN,\ M_c = 0{,}90F_y\frac{t l^2}{4} = 0{,}592\kNm\\[2pt]
 U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right)^4 = \frac{0{,}081}{0{,}592} + \left(\frac{4{,}4}{56{,}4}\right)^2 + \left(\frac{5{,}6}{37{,}6}\right)^4 = \boxed{0{,}142}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)}
@@ -659,7 +660,7 @@ U_{AISC} &= 14{,}7/112{,}8 = \boxed{0{,}130}\quad(\text{sin }\phi:\ 0{,}097)\end
 \paso{Control ISO}{Tensión $\times\nu$ contra $F_y$ sin dividir (Decisión interna D-65).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= T/A_n = 21{,}7\MPa,\quad U_{ISO} = \sigma/F_y = \boxed{0{,}098},\quad n = \nu/U_{ISO} = 13{,}51\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
 \chequeo{Chapa G4 (cruz vertical): metal base junto al filete barra--chapa}{Derecha-Centro (Pistón), LC~66 (caso III, $\nu = 1{,}20$), nudo N25}{63 N/mm}{514 N/mm}{0{,}12}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: del filete barra--chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{63}{514} = \boxed{0{,}122}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{63}{514} = \boxed{0{,}122}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}122\cdot0{,}75 = 0{,}091,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}091} = \boxed{13{,}13}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Pared inferior de la transversal bajo G4}{Derecha (Pistón), LC~40 (caso II, $\nu = 1{,}33$), nudo N35}{4{,}4 kN}{40{,}4 kN}{0{,}11}{\okbox}
 \paso{Fuerza normal a la cara}{Componente de la fuerza de interfaz normal a la pared del tubo, del mismo filete de interfaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R &= |F_n| = \boxed{4{,}41\kN}\end{aligned}$\par\vspace{2pt}}{DG 29 §4.2 (UFM)}
@@ -673,18 +674,18 @@ U &= R/(\phi R_n) = 4{,}41/40{,}40 = \boxed{0{,}109}\quad(\phi = 1{,}00)\end{ali
 \paso{Resistencia al corte}{Tubo con costura TE-20 (IRAM-IAS U 500-2592): $F_y$ 220, $F_u$ 310 MPa; rige la fluencia (J4-3).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \min(1{,}00\cdot 0{,}6F_yA_v;\ 0{,}75\cdot 0{,}6F_uA_v) = \min(135{,}0;\ 142{,}7) = \boxed{135{,}0\kN}\\[2pt]
 U &= |N|/\phi R_n = 14{,}2/135{,}0 = \boxed{0{,}105}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3, J4-4)}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}105\cdot1{,}00 = 0{,}105,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}105} = \boxed{11{,}40}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Chapa G5 (cruz horizontal): borde junto a la riel}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{interacción}{1,00}{0{,}11}{\okbox}
+\chequeo{Chapa G5 (cruz horizontal): borde junto al riel}{Rueda Izq - Centro Derecho (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N41}{interacción}{1,00}{0{,}11}{\okbox}
 \paso{Interacción en el borde}{Sección de la chapa junto al filete, de largo $l = 140{,}0$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90F_y l t = 188{,}0\kN,\ V_c = 0{,}60F_y l t = 125{,}3\kN,\ M_c = 0{,}90F_y\frac{t l^2}{4} = 6{,}581\kNm\\[2pt]
 U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right)^4 = \frac{0{,}627}{6{,}581} + \left(\frac{15{,}9}{188{,}0}\right)^2 + \left(\frac{28{,}7}{125{,}3}\right)^4 = \boxed{0{,}105}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}105\cdot0{,}90 = 0{,}095,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}095} = \boxed{15{,}85}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{Chapa G8 (diagonal Pratt): borde junto a la riel}{Derecha (Tensores), LC~110 (caso II, $\nu = 1{,}33$), nudo N35}{interacción}{1,00}{0{,}10}{\okbox}
+\chequeo{Chapa G8 (diagonal Pratt): borde junto al riel}{Derecha (Tensores), LC~110 (caso II, $\nu = 1{,}33$), nudo N35}{interacción}{1,00}{0{,}10}{\okbox}
 \paso{Interacción en el borde}{Sección de la chapa junto al filete, de largo $l = 176{,}3$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90F_y l t = 236{,}8\kN,\ V_c = 0{,}60F_y l t = 157{,}9\kN,\ M_c = 0{,}90F_y\frac{t l^2}{4} = 10{,}436\kNm\\[2pt]
 U &= \frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right)^4 = \frac{0{,}671}{10{,}436} + \left(\frac{30{,}8}{236{,}8}\right)^2 + \left(\frac{61{,}5}{157{,}9}\right)^4 = \boxed{0{,}104}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1 (interacción de Astaneh-Asl, 1998); capacidades: AISC 360-22 J4-1, J4-3 y F2-1 ($Z = t\,l^2/4$)}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}104\cdot0{,}90 = 0{,}094,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}094} = \boxed{14{,}17}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G4 (cruz vertical): metal base del filete con la cara de apoyo columna}{Derecha-Centro (Pistón), LC~66 (caso III, $\nu = 1{,}20$), nudo N25}{53 N/mm}{514 N/mm}{0{,}10}{\okbox}
 \paso{Metal base junto al filete}{La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. Rige la chapa. $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot 0{,}60\,F_u\,\tfrac{t}{2} = 514\,\mathrm{N/mm}\\[2pt]
 \phi r_{recibe} &= 0{,}75\cdot 0{,}60\,F_u\,t = 616\,\mathrm{N/mm}\\[2pt]
-U &= \frac{q}{\phi r} = \frac{53}{514} = \boxed{0{,}102}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
+U &= \frac{q}{\phi r} = \frac{53}{514} = \boxed{0{,}102}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}102\cdot0{,}75 = 0{,}077,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}077} = \boxed{15{,}64}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Chapa G5 (cruz horizontal): bloque de corte}{Derecha (Pistón), LC~101 (caso II, $\nu = 1{,}33$), nudo N35}{14{,}7 kN}{157{,}7 kN}{0{,}09}{\okbox}
 \paso{Áreas}{Dos planos de corte a lo largo de las paredes del tubo y tracción en el ancho del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L_{ov}\,t = 681\mm^2,\quad A_{nt} = B\,t = 318\mm^2\end{aligned}$\par\vspace{2pt}}{CAD}

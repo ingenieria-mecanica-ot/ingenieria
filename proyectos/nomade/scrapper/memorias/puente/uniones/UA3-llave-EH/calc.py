@@ -150,15 +150,18 @@ def apl(pl, Fz, Fy):
 
 
 # bloque de corte (J4-5), Ubs = 1
+dn = dh + 2.0                                                     # ancho del agujero en el área neta (AISC 360-22 B4.3b)
+
+
 def bloque(pl):
     t = TPL[pl]; ez = EZ[pl]
     Lg = (nb - 1) * s
     out = {}
     for nom, ey in (('arriba', eb_top), ('abajo', eb_bot)):               # carga vertical hacia el borde ey
-        Agv = (ey + Lg) * t; Anv = (ey + Lg - (nb - 0.5) * dh) * t; Ant = (ez - dh / 2) * t
+        Agv = (ey + Lg) * t; Anv = (ey + Lg - (nb - 0.5) * dn) * t; Ant = (ez - dn / 2) * t
         Rn = min(0.6 * FuP * Anv + FuP * Ant, 0.6 * FyP * Agv + FuP * Ant)
         out['v_' + nom] = dict(Agv=Agv, Anv=Anv, Ant=Ant, Rn=Rn)
-    Agv = 2 * ez * t; Anv = 2 * (ez - dh / 2) * t; Ant = (Lg - (nb - 1) * dh) * t    # carga a lo largo de la luz
+    Agv = 2 * ez * t; Anv = 2 * (ez - dn / 2) * t; Ant = (Lg - (nb - 1) * dn) * t    # carga a lo largo de la luz
     out['h'] = dict(Agv=Agv, Anv=Anv, Ant=Ant, Rn=min(0.6 * FuP * Anv + FuP * Ant, 0.6 * FyP * Agv + FuP * Ant))
     out['Rv'] = min(out['v_arriba']['Rn'], out['v_abajo']['Rn'])
     return out
@@ -178,7 +181,7 @@ def chapa_cara(pl):
         Fe = math.pi ** 2 * E_ac / Lcr ** 2
         Fn = 0.658 ** (FyP / Fe) * FyP if FyP / Fe <= 2.25 else 0.877 * Fe
         ec = 'E3-2' if FyP / Fe <= 2.25 else 'E3-3'
-    An = (hP - nb * dh) * t
+    An = (hP - nb * dn) * t
     return dict(A=A, Z=Z, S=S, r=r, Lcr=Lcr, Fn=Fn, ec=ec, An=An, Fe=(math.pi ** 2 * E_ac / Lcr ** 2))
 
 
@@ -308,7 +311,7 @@ log('gobierna', kgov, max(allr, key=lambda t: t[1])[1])
 Path(AQUI / 'salida.txt').write_text('\n'.join(OUT) + '\n', encoding='utf-8')
 
 D = Doc('Llave inferior de columnas E/H (UA-3)', 'Unión central del puente recuperador Scrapper (Nómade)',
-        'Llave inferior E/H (UA-3)', rev='1', fecha='22 de diciembre de 2026')
+        'Llave inferior E/H (UA-3)', rev='2', fecha='22 de diciembre de 2026')
 D.pre = D.pre.replace(r'\usepackage{needspace}', r'\usepackage{needspace}' + '\n\\usepackage{shigley-tikz}')
 
 port = []
@@ -332,7 +335,8 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 \caption{Llave E/H en el STEP (lado $x>0$): columna de la mitad E (azul), columna de la mitad H (naranja), chapas H delante de la chapa E.}\end{figure}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
 """)
 # ------------------------------------------------------------ 2 normas e interpretaciones
 A(r"""\section{Normas, criterios e interpretaciones}
@@ -565,7 +569,7 @@ for pl in ('E', 'H'):
     k = 'N' + pl; g = GOV[k]
     A(cab(k, f"${kN(abs(g[2]))}$ / ${kN(abs(g[1]))}$\\,kN", f"${kN(0.75 * 0.6 * FuP * c['An'])}$ / ${kN(0.75 * FuP * c['An'])}$\\,kN") +
       paso('Rotura de la sección neta por la columna de bulones', 'Corte (carga vertical) y tracción (carga a lo largo de la luz); $U = 1$ porque la chapa entera está abulonada (t.D3.1, caso 1).',
-           al(rf"A_n &= (h - 4\,d_h)\,t = ({fm(hP, 0)} - 4\cdot{fm(dh, 0)})\cdot{fm(t, 2)} = {fm(c['An'], 0)}\mmc",
+           al(rf"A_n &= (h - 4\,(d_h+2))\,t = ({fm(hP, 0)} - 4\cdot{fm(dn, 0)})\cdot{fm(t, 2)} = {fm(c['An'], 0)}\mmc",
               rf"\mathrm{{DCR}} &= \frac{{|F_y|}}{{0{{,}}75\cdot0{{,}}6F_uA_n}}+\frac{{|F_z|}}{{0{{,}}75F_uA_n}} = \boxed{{{fm(g[3][k][0], 3)}}}"),
            'AISC 360-22 J4-2, J4-4, D3 (I-EH4)'))
 # filetes

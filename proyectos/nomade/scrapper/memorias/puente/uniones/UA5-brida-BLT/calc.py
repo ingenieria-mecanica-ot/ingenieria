@@ -179,7 +179,8 @@ def modulo(beff, t, hr, tr):
 
 def flex_G(T):
     """Cuatro líneas: caras superior, inferior y laterales del cordón. Franja exterior en voladizo cargada por
-    la tracción de los bulones que quedan fuera de la línea (sin palanca, S-UA5-04). Ancho eficaz = B_tubo + 2 b."""
+    la tracción de los bulones que quedan fuera de la línea (sin palanca, S-UA5-04), con el brazo b' = b − d/2 (AISC DG 24).
+    Ancho eficaz: dispersión a 45° desde cada bulón, tope el lado de la placa y la separación de la fila más 2 b."""
     pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])
     Tp = np.maximum(T, 0.0)
     lineas = dict(arriba=(pv, EJE_V + BT / 2, 1), abajo=(pv, EJE_V - BT / 2, -1),
@@ -190,9 +191,13 @@ def flex_G(T):
         m = b > 0
         if not m.any():
             continue
-        Mf = float((Tp[m] * b[m]).sum())
+        bp = b - G['d'] / 2
+        Mf = float((Tp[m] * np.maximum(bp[m], 0)).sum())
         L = G['hG'] if nom in ('adentro', 'afuera') else G['bG']
-        beff = min(L, BT + 2 * b[m].max())
+        otra = pv if nom in ('adentro', 'afuera') else pu
+        lej = m & np.isclose(b, b[m].max())
+        bm = float(b[m].max())
+        beff = min(L, 2 * bm * lej.sum(), float(np.ptp(otra[lej])) + 2 * bm)
         if nom in RIB:
             S = modulo(beff, G['tG'], RIB[nom][1], 12.7)
             cap = 0.9 * FY_G * S; tipo = 'nervio'
@@ -201,7 +206,7 @@ def flex_G(T):
             cap = 0.9 * FY_G * Z; tipo = 'placa'
         dcr = Mf / cap
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Mf, cap=cap, linea=nom, beff=beff, bmax=float(b[m].max()), tipo=tipo)
+            best = dict(dcr=dcr, dem=Mf, cap=cap, linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
     return best
 
 
@@ -271,7 +276,7 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         Rn = min(2.4 * G['d'] * G['tG'] * FU_G, 1.2 * lc * G['tG'] * FU_G)
         dcr = Vb[k] / (PHI * Rn)
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lc=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
+            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
                         Rde=1.2 * lc * G['tG'] * FU_G)
     out['aplast_G'] = best
     # flexión de la placa G en las líneas de las caras del cordón (AISC F11; I-UA5-05)

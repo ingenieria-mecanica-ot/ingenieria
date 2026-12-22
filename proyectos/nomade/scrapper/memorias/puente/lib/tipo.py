@@ -87,6 +87,10 @@ def eval_nudo(T, d, lc, n, cs):
         if k.get('pared', True):
             p = V.pared_T(P, Mip, Mop, k['B'], k['t'], k['Fy'], k['Bb'], k['Bb'], k['tb'], k['Fyb'], k['th'], fop)
             p.update(P=P, Mip=Mip, Mop=Mop, fop=fop)
+            if 'le' in k:                                  # AISC 360-22 K1.4: cerca de un extremo no reforzado, la mitad de la resistencia
+                lr = k['B'] * (1 - k['Bb'] / k['B']) ** .5
+                p.update(dcr0=p['dcr'], lend=k['le'], lreq=lr, kfin=.5 if k['le'] < lr else 1.0)
+                p['dcr'] /= p['kfin']
             res[k['id'] + '.pared'] = p
     return res
 

@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{UA-6 · Brida BS} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -292,7 +292,8 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -424,7 +425,7 @@ Bulón & $T_b$; $F_p$; $l_g$ & 179~kN; 155~kN (ISO); 16,7~mm (arandela 4 + BS-G)
 Unión & $\mu$; $n_s$; $h_f$ & 0,30; 1; 1 & ISO t.12 / AISC J3.9 (clase A)\\
 G1 & base sobre BS-G; alto & 60~mm; 222,9~mm & CAD\\
 G2 & base sobre BS-G; alto & 247,8~mm; 123,9~mm & CAD\\
-Filetes & $h^{UT}$; $h^{G1}$, $h^{G2}$ & 8~mm; 6~mm & Criterio común UT; D-94\\
+Filetes & $h^{UT}$; $h^{G1}$, $h^{G2}$ & 8~mm; 6~mm & Supuesto S-UT-1; D-94\\
 Tapa de la testera & $t$; $F_y$ & 15,9~mm; 235~MPa & CAD; Supuesto S-T07\\
 \bottomrule\end{tabular}\end{table}
 
@@ -537,11 +538,11 @@ R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(219{,}5;\ 100{,}3) = 1
 U &= \frac{v}{0{,}75\,R_n} = \frac{3{,}8}{75{,}2} = \boxed{0{,}051}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}051\cdot0{,}75 = 0{,}038,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}038} = \boxed{39{,}4}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{B7 · Bloque de corte de BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{interacción}{1,00}{0{,}02}{\okbox}
-\paso{Bloque en la dirección lateral}{Dos planos de corte por las filas de bulones hasta el borde y tracción entre filas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\cdot390\cdot12{,}7 = 9\,906\mm^2,\quad A_{nv} = 2\,(390 - 2{,}5\cdot22)\,12{,}7 = 8\,509\mm^2\\[2pt]
-A_{nt} &= (160-22)\,12{,}7 = 1\,753\mm^2\\[2pt]
-\phi R_n &= 0{,}75\min(0{,}6F_uA_{nv};\ 0{,}6F_yA_{gv}) + 0{,}75\,F_uA_{nt} = \boxed{1\,520{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5, $U_{bs} = 1$}
-\paso{Bloque en la dirección de la luz e interacción}{Suma lineal de las dos componentes del corte, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1\,593{,}9\kN \quad(A_{gv} = 4\,826,\ A_{nv} = 3\,988,\ A_{nt} = 4\,013\mm^2)\\[2pt]
-U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{22{,}5}{1\,520{,}8} + \frac{1{,}1}{1\,593{,}9} = \boxed{0{,}015}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\paso{Bloque en la dirección lateral}{Dos planos de corte por las filas de bulones hasta el borde y tracción entre filas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\cdot390\cdot12{,}7 = 9\,906\mm^2,\quad A_{nv} = 2\,(390 - 2{,}5\cdot22)\,12{,}7 = 8\,382\mm^2\\[2pt]
+A_{nt} &= (160-22)\,12{,}7 = 1\,727\mm^2\\[2pt]
+\phi R_n &= 0{,}75\min(0{,}6F_uA_{nv};\ 0{,}6F_yA_{gv}) + 0{,}75\,F_uA_{nt} = \boxed{1\,513{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5, $U_{bs} = 1$}
+\paso{Bloque en la dirección de la luz e interacción}{Suma lineal de las dos componentes del corte, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1\,580{,}2\kN \quad(A_{gv} = 4\,826,\ A_{nv} = 3\,912,\ A_{nt} = 3\,962\mm^2)\\[2pt]
+U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{22{,}5}{1\,513{,}9} + \frac{1{,}1}{1\,580{,}2} = \boxed{0{,}016}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
 \chequeo{B8 · Separación y distancias a borde}{Geometría (CAD)}{26{,}0 mm}{29{,}3 mm}{0{,}89}{\okbox}
 \paso{Separación mínima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s_{\min} &= 160\mm \ge 2\tfrac{2}{3}\,d = 53{,}3\mm;\quad s - d_h = 138\mm \ge d = 20\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4}
 \paso{Distancia mínima al borde}{El mínimo está en las esquinas redondeadas (R\,31,75): agujero a 2,5~mm del centro del radio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 29{,}3\mm \ge 26\mm \Rightarrow U = 26/29{,}3 = \boxed{0{,}888}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.5, t.J3.4M}
@@ -605,6 +606,7 @@ U &= q/\phi R_n = 103/916 = \boxed{0{,}113}\end{aligned}$\par\vspace{2pt}}{AISC 
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}p{1.6cm}p{2.6cm}p{5.0cm}p{4.0cm}p{1.4cm}@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
+S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir\\
 S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45; a confirmar con el certificado del lote & a verificar\\
 S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar\\
 S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar\\

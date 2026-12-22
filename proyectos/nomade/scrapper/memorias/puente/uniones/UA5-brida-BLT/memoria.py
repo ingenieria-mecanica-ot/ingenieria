@@ -149,7 +149,7 @@ def pictograma_pernos(T, V, i, que='T'):
 # ------------------------------------------------------------------ texto
 def main():
     d = Doc('Brida lateral BLT a la testera: resistencia', 'Puente recuperador Scrapper (Nómade) · unión UA-5',
-            'Unión UA-5: brida lateral BLT', rev='1')
+            'Unión UA-5: brida lateral BLT', rev='2')
     d.pre = d.pre.replace(r'\begin{document}', '') + '\n\\usepackage{shigley-tikz}\n\\usepackage{needspace}\n'
 
     # --- filas del resumen
@@ -196,7 +196,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
       r"\caption{Brida BLT vista desde el puente: placa G, base UT detrás (oculta), cordón y cartelas en corte. Cotas en mm, del STEP, desde los bordes de G.}\label{fig:esq}\end{figure}")
     A(r"\begin{figure}[H]\centering" + esquema_corte() +
       r"\caption{Corte por el plano vertical de la fila superior de bulones ($u=46{,}27$~mm del eje): alma de la testera, base UT, placa G, bulón M20$\times$45 y paredes del cordón en corte; la cartela G2 queda detrás, en vista. Cotas en mm, del STEP.}\label{fig:corte}\end{figure}")
-    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
+    A(tabla('Rev. & Fecha & Alcance', ['0 & 15 dic 2026 & Emisión.', '1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el brazo y el ancho eficaz de la placa G según AISC DG 24.'], '@{}llp{10cm}@{}', 'Control de revisiones.'))
 
     # ================================================================ 2. normas
     A(r"\section{Normas y criterios}")
@@ -233,7 +233,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r'Patrón & $(u,v)$ desde el centro & $(\pm95;\pm72{,}5)$, $(\pm46{,}27;\pm107{,}5)$ mm & CAD (STEP)',
         r' & centro del grupo & 12,5 mm sobre el eje del cordón & CAD (STEP)',
         r'Cartelas & G1, G2 & 12,7 mm; borde sobre G: 80 mm (G1), 130 mm (G2) & CAD (STEP)',
-        r'Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Adoptado / D-94',
+        r'Filetes & base--testera / cartelas & $z$ 8 todo alrededor (tramos rectos) / $z$ 6 a ambos lados & Supuesto S-UT-1 / D-94',
         r'Electrodo & $F_{EXX}$ & 480 MPa (E70) & Decisión interna D-94',
         r'Testera & espesor del alma & 15,9 mm & CAD (STEP)'],
         '@{}p{2.2cm}p{4cm}p{5.2cm}p{3.4cm}@{}', 'Datos por pieza.', size='footnotesize'))
@@ -266,7 +266,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         b = tt == gmax
         f = (lambda s: r'\textbf{' + s + '}') if b else (lambda s: s)
         rows.append(f"{f(tt)} & {c} & LC {r['lc']} ({r['caso']}) & {fm(r['dcr'], 2)} & {estado(r['dcr'])}")
-    rows.append(rf"Separación mínima / borde mínimo (G y UT) / borde máximo & J3.3, J3.4, J3.5 & -- & {fm(GEOD,2)} & {estado(GEOD)}")
+    rows.append(rf"Separación mínima / borde mínimo (G y UT) / borde máximo & J3.4, J3.5, J3.6 & -- & {fm(GEOD,2)} & {estado(GEOD)}")
     A(tabla(r'Verificación & Cláusula & Gobierna & DCR & Estado', rows, '@{}p{7cm}p{2.6cm}p{2.6cm}cc@{}',
             r'Resumen (las cuatro bridas juntas, la peor). La fila que gobierna, en negrita.', size='footnotesize'))
     A(r"\noindent La combinación completa de cada fila (posición del carro y nudo) está en la cabecera de su banda.")
@@ -359,7 +359,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     ra = E['aplast_G']['todas']
     A(ch('Placa G: aplastamiento y desgarro', comb(ra), kN(ra['dem']), kN(ra['cap']), ra['dcr']))
     A(paso('Resistencia del agujero más exigido',
-           al(rf"l_c &= {fm(ra['lc'],1)}\mm\quad(\text{{en la dirección de }}V_i)",
+           al(rf"l_c &= {fm(ra['lcb'],1)}\mm\quad(\text{{en la dirección de }}V_i)",
               r"R_n &= \min(2{,}4\,d\,t^G F_u^G;\ 1{,}2\,l_c\,t^G F_u^G) = \min(" + kN(ra['Rap']) + r";\ " + kN(ra['Rde']) + ")",
               rf"\phi R_n &= 0{{,}}75\,R_n = \boxed{{{kN(ra['cap'])}}},\qquad U = \frac{{{fm(ra['dem']/1e3,2)}}}{{{fm(ra['cap']/1e3,1)}}} = \boxed{{{fm(ra['dcr'],3)}}}"),
            'AISC 360-22 J3.11 (J3-6a, J3-6c); I-UA5-06',
@@ -378,11 +378,12 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         (r"\phi M_n &= 0{,}90\,F_y^G\,S_T = \boxed{" + kNm(rf_['cap'], 3) + "}")
     A(ch('Placa G: flexión', comb(rf_), kNm(rf_['dem'], 3), kNm(rf_['cap'], 3), rf_['dcr']))
     A(paso('Momento en la línea de la cara del cordón (' + {'abajo': 'inferior', 'arriba': 'superior', 'adentro': 'interior', 'afuera': 'exterior'}[lin] + ')',
-           al(r"M_f &= \textstyle\sum T_i\,b_i,\qquad b_{ef} = \min(B + 2\,b_{\text{máx}};\ L) = \min(120 + 2\cdot" + fm(rf_['bmax'], 0) + r";\ L) = " + fm(rf_['beff'], 0) + r"\mm",
+           al(r"b'_i &= b_i - \tfrac{d}{2} = b_i - 10\mm,\qquad M_f = \textstyle\sum T_i\,b'_i",
+              r"b_{ef} &= \min(2\,b\,n;\ s + 2\,b;\ L) = \min(" + fm(2 * rf_['bmax'] * rf_['n'], 0) + ";\\ " + fm(rf_['sep'] + 2 * rf_['bmax'], 0) + ";\\ " + fm(rf_['Ll'], 0) + ") = " + fm(rf_['beff'], 0) + r"\mm",
               r"M_f &= \boxed{" + kNm(rf_['dem'], 3) + "}", capeq,
               rf"U &= \frac{{M_f}}{{\phi M_n}} = \boxed{{{fm(rf_['dcr'],3)}}}\quad(\text{{sin }}\phi:\ {fm(rf_['dcr']*0.9,3)}),\qquad n = {fm(NU[rf_['caso']]/(rf_['dcr']*0.9),2)}"),
            'AISC 360-22 F11 (F11-1: $Z=1{,}5\\,S$); I-UA5-05; Supuesto S-UA5-04',
-           'Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $L$ = lado de la placa.'))
+           'Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\\prime}$: AISC DG 24, notación de la palanca.'))
     ru = E['flex_UT']['todas']
     A(ch('Base UT: flexión junto al filete', comb(ru), kNm(ru['dem'], 3), kNm(ru['cap'], 3), ru['dcr']))
     A(paso('Franja entre el filete del borde y la fila vecina',
@@ -433,9 +434,9 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         A(r"\noindent\textbf{Filetes de las cartelas contra la placa G.} Se verifican en la memoria del nudo NS-8, con las fuerzas de interfaz de su método.")
     A(r"""\tema{Geometría de los bulones}
 """ + tabla('Requisito & Valor & Límite & Origen', [
-        rf"Separación mínima entre centros & {fm(GEO['s_min'],1)} mm & $\ge 3d$ = 60 mm (preferida; mín. $2\tfrac23 d$) & AISC J3.3",
-        rf"Distancia a borde mínima (G / UT) & {fm(GEO['e_min_G'],1)} / {fm(GEO['e_min_UT'],1)} mm & $\ge$ 26 mm & AISC J3.4, t.~J3.4M",
-        rf"Distancia a borde máxima (G) & {fm(GEO['e_max_G'],1)} mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.5",
+        rf"Separación mínima entre centros & {fm(GEO['s_min'],1)} mm & $\ge 3d$ = 60 mm (preferida; mín. $2\tfrac23 d$) & AISC J3.4",
+        rf"Distancia a borde mínima (G / UT) & {fm(GEO['e_min_G'],1)} / {fm(GEO['e_min_UT'],1)} mm & $\ge$ 26 mm & AISC J3.5, t.~J3.4M",
+        rf"Distancia a borde máxima (G) & {fm(GEO['e_max_G'],1)} mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.6",
         r"Cateto del filete base--testera & 8 mm & $\ge$ 6 mm (alma 15,9 mm); $\le t-2$ & AISC t.~J2.4, J2.2b",
         r"Punta del bulón al fondo de la base & " + fm(-R['L_ROSCA_LIBRE'], 2) + r" mm & $>0$: el bulón no sobresale; la testera no se agujerea & Decisión interna D-114"],
         '@{}p{4.4cm}p{2.2cm}p{5cm}p{3.4cm}@{}', size='footnotesize'))

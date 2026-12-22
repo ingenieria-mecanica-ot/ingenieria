@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) --- unión central}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Junta del larguero inferior UA-1} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -259,11 +259,11 @@ Verificación & DCR & Estado\\\midrule
 Estática (AISC 360-22): Deslizamiento (por plano) & 0{,}36 & \cumple\\
 Estática (AISC 360-22): Aplastamiento y desgarro en EI & 0{,}43 & \cumple\\
 Estática (AISC 360-22): Aplastamiento y desgarro en una HI & 0{,}50 & \cumple\\
-Estática (AISC 360-22): Bloque de corte de EI & 0{,}87 & \cumple\\
-Estática (AISC 360-22): Bloque de corte del par de HI & 0{,}90 & \cumple\\
+Estática (AISC 360-22): Bloque de corte de EI & 0{,}92 & \cumple\\
+Estática (AISC 360-22): Bloque de corte del par de HI & 0{,}95 & \cumple\\
 Estática (AISC 360-22): EI sola, sección bruta: tracción y flexión & 0{,}72 & \cumple\\
-\textbf{Estática (AISC 360-22): EI, sección neta: tracción y flexión} & 0{,}91 & \cumple\\
-Estática (AISC 360-22): Par de HI, sección neta: tracción y flexión & 0{,}73 & \cumple\\
+\textbf{Estática (AISC 360-22): EI, sección neta: tracción y flexión} & 0{,}96 & \cumple\\
+Estática (AISC 360-22): Par de HI, sección neta: tracción y flexión & 0{,}77 & \cumple\\
 Estática (AISC 360-22): Par de HI solas (tramo libre): tracción y flexión & 0{,}66 & \cumple\\
 Estática (AISC 360-22): Filetes EI–larguero E & 0{,}32 & \cumple\\
 Estática (AISC 360-22): Filetes HI–larguero H & 0{,}33 & \cumple\\
@@ -294,6 +294,7 @@ Se verifica la junta del larguero inferior en la unión central del puente recup
 \begin{tabular}{@{}llp{11cm}@{}}\toprule
 Rev. & Fecha & Alcance de la emisión\\\midrule
 1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas y documentos}
 \begin{table}[H]\centering\small
@@ -429,19 +430,20 @@ Bulón: tracción con corte & J3.8 & Rueda der.--centro izq. (pistón), LC\,66 (
 Deslizamiento (por plano) & J3.9, J3.10 & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 21{,}6\,kN & 60{,}4\,kN & 0{,}36 & \cumple\\
 Aplastamiento y desgarro en EI & J3.11a & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 42{,}1\,kN & 98{,}8\,kN & 0{,}43 & \cumple\\
 Aplastamiento y desgarro en una HI & J3.11a & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 21{,}6\,kN & 43{,}2\,kN & 0{,}50 & \cumple\\
-Bloque de corte de EI & J4.3 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 323{,}2\,kN & 371{,}7\,kN & 0{,}87 & \cumple\\
-Bloque de corte del par de HI & J4.3 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 323{,}2\,kN & 359{,}4\,kN & 0{,}90 & \cumple\\
+Bloque de corte de EI & J4.3 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 323{,}2\,kN & 352{,}5\,kN & 0{,}92 & \cumple\\
+Bloque de corte del par de HI & J4.3 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 323{,}2\,kN & 340{,}2\,kN & 0{,}95 & \cumple\\
 EI sola, sección bruta: tracción y flexión & J4.1, H2 & Rueda der.--centro izq. (tensores), LC\,12 (caso I), $z=+750$ & — & 1,00 & 0{,}72 & \cumple\\
-\textbf{EI, sección neta: tracción y flexión} & J4.1, H2 & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & — & 1,00 & \textbf{0{,}91} & \cumple\\
-Par de HI, sección neta: tracción y flexión & J4.1, H2 & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & — & 1,00 & 0{,}73 & \cumple\\
+\textbf{EI, sección neta: tracción y flexión} & J4.1, H2 & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & — & 1,00 & \textbf{0{,}96} & \cumple\\
+Par de HI, sección neta: tracción y flexión & J4.1, H2 & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & — & 1,00 & 0{,}77 & \cumple\\
 Par de HI solas (tramo libre): tracción y flexión & J4.1, H2 & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & — & 1,00 & 0{,}66 & \cumple\\
 Chapas a corte & J4.2 & Derecha--centro (tensores), LC\,11 (caso I), $z=+750$ & 20{,}5\,kN & 411{,}9\,kN & 0{,}05 & \cumple\\
 Filetes EI–larguero E & J2.4 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 298\,N/mm & 916\,N/mm & 0{,}32 & \cumple\\
 Filetes HI–larguero H & J2.4 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 298\,N/mm & 916\,N/mm & 0{,}33 & \cumple\\
+Pared del larguero junto a los filetes & J4.2 & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 298\,N/mm & 780\,N/mm & 0{,}38 & \cumple\\
 \bottomrule\end{tabular}\end{table}
-\paso{Factores de la verificación que gobierna}{Desglose de factores: carga (ν de la ISO), resistencia (φ de la AISC) y factor limpio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\nu &= 1{,}50\ (\text{caso I}),\qquad \phi = 0{,}75,\qquad \mathrm{DCR} = 0{,}909\\[2pt]
-\text{uso sin }\phi &= \mathrm{DCR}\cdot\phi = 0{,}682\\[2pt]
-FS &= \frac{\nu}{\mathrm{DCR}\cdot\phi} = \frac{1{,}50}{0{,}682} = \boxed{2{,}20}\end{aligned}$\par\vspace{2pt}}{D-65, D-66}
+\paso{Factores de la verificación que gobierna}{Desglose de factores: carga (ν de la ISO), resistencia (φ de la AISC) y factor limpio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\nu &= 1{,}50\ (\text{caso I}),\qquad \phi = 0{,}75,\qquad \mathrm{DCR} = 0{,}963\\[2pt]
+\text{uso sin }\phi &= \mathrm{DCR}\cdot\phi = 0{,}722\\[2pt]
+FS &= \frac{\nu}{\mathrm{DCR}\cdot\phi} = \frac{1{,}50}{0{,}722} = \boxed{2{,}08}\end{aligned}$\par\vspace{2pt}}{D-65, D-66}
 \subsection{Control lado a lado (ISO 5049-1)}
 Esfuerzo $\times\nu$ contra la resistencia sin dividir (chapas y filetes); deslizamiento y tracción del bulón con los coeficientes propios de la §6.3. $FS=\nu/U$.
 \begin{table}[H]\centering\scriptsize
@@ -451,16 +453,27 @@ Control & Combinación & $U$ & $FS$ & Estado\\\midrule
 Deslizamiento (§6.3.1) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}44 & 3{,}44 & \cumple\\
 Tracción adicional del bulón (§6.3.2) & Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$ & 0{,}02 & 51{,}47 & \cumple\\
 EI sola, bruta (§5.3) & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & 0{,}75 & 1{,}99 & \cumple\\
-EI neta, EI sola (§5.3) & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & 1{,}05 & 1{,}43 & \nocumple\\
-EI neta, paquete (§5.3) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}89 & 1{,}69 & \cumple\\
-Par de HI neta, cupla (§5.3) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}84 & 1{,}78 & \cumple\\
+EI neta, paquete (§5.3) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}94 & 1{,}60 & \cumple\\
+Par de HI neta, cupla (§5.3) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}89 & 1{,}68 & \cumple\\
 HI solas, cupla (§5.3) & Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}64 & 2{,}36 & \cumple\\
-HI solas, chapas sueltas (§5.3) & Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$ & 1{,}05 & 1{,}14 & \nocumple\\
 Filetes EI (§6.1, t.10) & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}44 & 3{,}39 & \cumple\\
 Filetes HI (§6.1, t.10) & Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$ & 0{,}44 & 3{,}39 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Lectura.} Con el apriete, EI y las dos HI trabajan juntas: valen las filas «paquete» y «cupla», que verifican. Las filas «EI sola» y «chapas sueltas» suponen que las chapas no colaboran entre sí; son una cota y superan el límite en 5\,\%. La resistencia la rige AISC 360-22, que verifica en los dos supuestos.
+\textbf{Lectura.} Con el apriete, EI y las dos HI trabajan juntas: valen las filas «paquete» y «cupla», que verifican. 
+
+\textbf{Caso límite, no de diseño.} Si las chapas no colaboraran entre sí (bulones sin apriete), los usos serían:
+\begin{table}[H]\centering\footnotesize
+\caption{Caso límite sin apriete (informativo).}
+\begin{tabular}{@{}p{4.2cm}p{3.6cm}p{5.6cm}c@{}}\toprule
+Caso límite & Norma & Combinación & Uso\\\midrule
+EI sola, sección neta & ISO 5049-1 §5.3 & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & 1{,}11\\
+HI sueltas, sección neta & AISC 360-22 H2-1 & Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$ & 1{,}04\\
+HI sueltas, tramo libre & AISC 360-22 H2-1 & Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$ & 0{,}92\\
+HI sueltas, tramo libre & ISO 5049-1 §5.3 & Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$ & 1{,}05\\
+\bottomrule\end{tabular}\end{table}
+
+El apriete controlado de los ocho bulones es condición de la verificación: sin él, el margen se pierde.
 \section{Demanda}
 \textbf{Origen.} Modelo estructural RISA-3D, corridas V23 en sus dos variantes, tensores y pistón, con 7 posiciones del carro (combinaciones 8--68 y 97--132, con $\nu$ incluido). Cada chequeo usa una sola corrida; se informa la que gobierna (D-129). Análisis directo de la AISC con rigidez reducida (S-U08), tal cual (D-46).
 
@@ -515,29 +528,29 @@ U &= \frac{N}{N_a} = \frac{1{,}31}{56{,}1} = \boxed{0{,}023}\end{aligned}$\par\v
 \chequeo{Aplastamiento y desgarro en una HI}{Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$}{21{,}61\,kN}{43{,}2\,kN}{0{,}50}{\okbox}
 \paso{Bulón más exigido}{Bulón en $u=-39$, $v=-84$\,mm. En cada HI la mitad más la cupla $c$; $l_c$ con el contorno del STEP.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(109{,}7;\ 1{,}2\cdot21{,}0\cdot6{,}35\cdot360) = 57{,}6\kN\\[2pt]
 \mathrm{DCR} &= \frac{F_i}{0{,}75R_n} = \frac{21{,}61}{43{,}2} = \boxed{0{,}500}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c; I-UA1-08}
-\chequeo{Bloque de corte de EI}{Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$}{323{,}2\,kN}{371{,}7\,kN}{0{,}87}{\okbox}
-\paso{Bloque hacia el extremo de EI}{Patrón A: tracción entre las filas extremas (779{,}1\,kN); B: tracción de las filas extremas a los cantos (495{,}6\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot90\cdot12{,}70 = 2\,286\mm^2,\quad A_{nv} = 2(L-1{,}5\,d_h)\,t = 1\,448\mm^2\\[2pt]
-A_{nt} &= 508\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 495{,}6\kN\\[2pt]
-\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{323{,}2}{371{,}7} = \boxed{0{,}869}\quad FS = 2{,}30\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
-\chequeo{Bloque de corte del par de HI}{Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$}{323{,}2\,kN}{359{,}4\,kN}{0{,}90}{\okbox}
-\paso{Bloque hacia el extremo de HI}{Patrón A: tracción entre las filas extremas (762{,}6\,kN); B: tracción de las filas extremas a los cantos (479{,}1\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot87\cdot12{,}70 = 2\,210\mm^2,\quad A_{nv} = 2(L-1{,}5\,d_h)\,t = 1\,372\mm^2\\[2pt]
-A_{nt} &= 508\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 479{,}1\kN\\[2pt]
-\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{323{,}2}{359{,}4} = \boxed{0{,}899}\quad FS = 2{,}22\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
+\chequeo{Bloque de corte de EI}{Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$}{323{,}2\,kN}{352{,}5\,kN}{0{,}92}{\okbox}
+\paso{Bloque hacia el extremo de EI}{Patrón A: tracción entre las filas extremas (735{,}2\,kN); B: tracción de las filas extremas a los cantos (470{,}0\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot90\cdot12{,}70 = 2\,286\mm^2,\quad A_{nv} = 2(L-1{,}5(d_h+2))\,t = 1\,372\mm^2\\[2pt]
+A_{nt} &= 483\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 470{,}0\kN\\[2pt]
+\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{323{,}2}{352{,}5} = \boxed{0{,}917}\quad FS = 2{,}18\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
+\chequeo{Bloque de corte del par de HI}{Rueda izq.--centro der. (tensores), LC\,8 (caso I), $z=+750$}{323{,}2\,kN}{340{,}2\,kN}{0{,}95}{\okbox}
+\paso{Bloque hacia el extremo de HI}{Patrón A: tracción entre las filas extremas (718{,}7\,kN); B: tracción de las filas extremas a los cantos (453{,}5\,kN). Gobierna el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\,L\,t = 2\cdot87\cdot12{,}70 = 2\,210\mm^2,\quad A_{nv} = 2(L-1{,}5(d_h+2))\,t = 1\,295\mm^2\\[2pt]
+A_{nt} &= 483\mm^2\ (\text{patrón B}),\qquad R_n = \min(0{,}6F_uA_{nv};\,0{,}6F_yA_{gv}) + F_uA_{nt} = 453{,}5\kN\\[2pt]
+\mathrm{DCR} &= \frac{P}{0{,}75\,R_n} = \frac{323{,}2}{340{,}2} = \boxed{0{,}950}\quad FS = 2{,}11\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5 ($U_{bs}=1$)}
 \chequeo{EI sola, sección bruta}{Rueda der.--centro izq. (tensores), LC\,12 (caso I), $z=+750$}{—}{1,00}{0{,}72}{\okbox}
 \paso{Tracción y flexión (H2)}{Tramo de 8\,mm entre la boca del larguero E y la punta de las HI, sección en $u=-79$: $P=317{,}7$\,kN, $M_y=0{,}307$, $M_z=-1{,}897$\,kN\,m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P}{A_g} = 108{,}8,\quad f_{rbz} = \frac{|M_z|}{S_z} = 16{,}9,\quad f_{rby} = \frac{|M_y|}{S_y} = 49{,}6\MPa\\[2pt]
 \mathrm{DCR} &= \frac{f_{ra}}{0{,}9F_y} + \frac{f_{rbz}+f_{rby}}{0{,}9\cdot1{,}5F_y} = \boxed{0{,}724}\qquad U_{ISO} = \frac{\sigma_{cp}}{F_y} = 0{,}749\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, H2-1, F11-1; I-UA1-07; ISO 5049-1 §5.3}
-\chequeo{EI, sección neta}{Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$}{—}{1,00}{0{,}91}{\okbox}
-\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=-39$; $M_y$ en EI sola. Con el paquete EI\,+\,2\,HI: DCR 0{,}765, $U_{ISO}$ 0{,}885.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_e &= A_n = (b - 4d_h)\,t^{EI} = 1\,803\mm^2\ \le 0{,}85A_g\\[2pt]
-f_{ra} &= 169{,}7,\quad f_{rbz} = 16{,}3,\quad f_{rby} = 59{,}4\MPa\\[2pt]
-\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}+f_{rby}}{0{,}75F_u} = \boxed{0{,}909}\qquad U_{ISO} = 1{,}050\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05, I-UA1-07; ISO 5049-1 §5.3}
-\chequeo{Par de HI, sección neta}{Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$}{—}{1,00}{0{,}73}{\okbox}
-\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=16$. Con chapas sueltas: DCR 0{,}945.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2 + |M_y|/s_c}{A_n^{HI}} = 185{,}1\MPa,\quad f_{rbz} = \frac{|M_z|}{2S_{z,n}^{HI}} = 10{,}9\MPa\\[2pt]
-\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}}{0{,}75F_u} = \boxed{0{,}726}\qquad U_{ISO} = 0{,}841\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05}
+\chequeo{EI, sección neta}{Rueda izq.--centro der. (pistón), LC\,13 (caso I), $z=+750$}{—}{1,00}{0{,}96}{\okbox}
+\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=-39$; $M_y$ en EI sola. Con el paquete EI\,+\,2\,HI: DCR 0{,}810, $U_{ISO}$ 0{,}937.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_e &= A_n = (b - 4(d_h+2))\,t^{EI} = 1\,702\mm^2\ \le 0{,}85A_g\\[2pt]
+f_{ra} &= 179{,}8,\quad f_{rbz} = 17{,}1,\quad f_{rby} = 63{,}0\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}+f_{rby}}{0{,}75F_u} = \boxed{0{,}963}\qquad U_{ISO} = 1{,}112\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05, I-UA1-07; ISO 5049-1 §5.3}
+\chequeo{Par de HI, sección neta}{Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$}{—}{1,00}{0{,}77}{\okbox}
+\paso{Rotura por tracción y flexión en la columna de bulones}{Columna en $u=16$. Con chapas sueltas: DCR 1{,}001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2 + |M_y|/s_c}{A_n^{HI}} = 196{,}2\MPa,\quad f_{rbz} = \frac{|M_z|}{2S_{z,n}^{HI}} = 11{,}4\MPa\\[2pt]
+\mathrm{DCR} &= \frac{f_{ra}+f_{rbz}}{0{,}75F_u} = \boxed{0{,}769}\qquad U_{ISO} = 0{,}891\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2, H2-1; I-UA1-05}
 \chequeo{Par de HI solas (tramo de 28\,mm)}{Rueda der.--centro izq. (tensores), LC\,8 (caso I), $z=+750$}{—}{1,00}{0{,}66}{\okbox}
 \paso{Cupla de $M_y$ y flexión local por $V_z$}{Sección en $u=79$, $L=28$\,mm, $s_o=21{,}05$\,mm: $P=320{,}5$\,kN, $M_y=0{,}297$\,kN\,m, $V_z=-2{,}69$\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2 + |M_y|/s_o}{b\,t^{HI}} = 119{,}4\MPa,\quad M_{loc} = \frac{|V_z|}{2}\frac{L}{2} = 18{,}8\,\mathrm{N\,m}\\[2pt]
 f_{rbz} &= 17{,}0,\quad f_{rby} = \frac{M_{loc}}{S_y^{HI}} = 12{,}2\MPa\\[2pt]
 \mathrm{DCR} &= \frac{f_{ra}}{0{,}9F_y} + \frac{f_{rbz}+f_{rby}}{0{,}9\cdot1{,}5F_y} = \boxed{0{,}656}\qquad U_{ISO} = 0{,}636\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, H2-1, F11-1; I-UA1-05, I-UA1-07}
-\paso{Control: HI sueltas (cada HI flexa sola con $M_y/2$)}{AISC: Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$; ISO: Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$. Sin unión entre las HI en el tramo libre, la AISC verifica y el control ISO no.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2}{b\,t^{HI}} = 85{,}7,\quad f_{rby} = \frac{|M_y|}{2S_y^{HI}} = 154{,}9\MPa\\[2pt]
+\paso{Control: HI sueltas (cada HI flexa sola con $M_y/2$)}{AISC: Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$; ISO: Rueda der.--centro izq. (pistón), LC\,66 (caso III), $z=-750$. Caso límite sin apriete, informativo; no es una condición de diseño.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{ra} &= \frac{P/2}{b\,t^{HI}} = 85{,}7,\quad f_{rby} = \frac{|M_y|}{2S_y^{HI}} = 154{,}9\MPa\\[2pt]
 \mathrm{DCR} &= \boxed{0{,}916}\qquad U_{ISO} = 1{,}054\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H2-1; ISO 5049-1 §5.3}
 \chequeo{Chapas a corte}{Derecha--centro (tensores), LC\,11 (caso I), $z=+750$}{20{,}50\,kN}{411{,}9\,kN}{0{,}05}{\okbox}
 \paso{Fluencia por corte de EI (la sección más chica)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\cdot0{,}6F_yA_g = 411{,}9\kN;\quad \mathrm{DCR} = \boxed{0{,}050}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3}

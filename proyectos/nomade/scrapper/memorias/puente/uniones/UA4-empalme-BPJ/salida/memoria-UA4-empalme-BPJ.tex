@@ -276,7 +276,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA4-1 (extremos del riel aserrados a escuadra), S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-10 a aprobar.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA4-1 (extremos del riel aserrados a escuadra), S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-8 a aprobar.\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -612,7 +612,7 @@ U = \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \boxed{0{,}300
 \chequeo{Chapas: flexión en la sección neta}{Rueda Izq. - Centro Derecho (Tensores), LC~109 (caso II, $\nu = 1{,}33$), barra M643}{interacción}{1,00}{0{,}29}{\okbox}
 \paso{Momentos en la chapa R}{Corte de la junta por la excentricidad $e$ hasta el baricentro del grupo; en el plano se reparte por espesor y fuera del plano por $t^3$ (I-UA4-5).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_{ip}^{R} = |V_y|\,e\,\frac{t^{R}}{\Sigma t} = 2{,}051\kNm,\quad M_{op}^{R} = |V_z|\,e\,\frac{(t^{R})^3}{\Sigma t^3} = 0{,}550\kNm\end{aligned}$\par\vspace{2pt}}{Interpretación I-UA4-5, I-UA4-6}
 \paso{Rotura por flexión en la sección neta del primer agujero}{Interacción lineal de los dos momentos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z_{ip} = 34\,322\,\mathrm{mm^3},\ Z_{op} = 11\,593\,\mathrm{mm^3},\quad \phi M_{n,ip} = 12{,}613\kNm,\ \phi M_{n,op} = 4{,}260\kNm\\[2pt]
-U = \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \boxed{0{,}292}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.5; Interpretación I-UA4-9; H1-1b ($P_r = 0$)}
+U = \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \boxed{0{,}292}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.5; Interpretación I-UA4-8; H1-1b ($P_r = 0$)}
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 = U\,\phi = 0{,}292\cdot0{,}75 = 0{,}219,\quad n = \frac{\nu}{U_0} = \frac{1{,}33}{0{,}219} = \boxed{6{,}08}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \needspace{14\baselineskip}
 \subsection{Exigencias de AISC 360-22 J1.4(b): barra comprimida con junta a tope}
@@ -680,7 +680,7 @@ U = \frac{T_s}{T_a} = \boxed{0{,}360},\quad n = \frac{(F-N_s)\mu n}{T_s} = \boxe
 \paso{Fuerzas del bulón más cargado}{Grupo de 3 bulones por lado, método elástico respecto del baricentro (Sección~\ref{sec:dem}).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_b = k_V|V_y| = 1{,}125\cdot26{,}90 = \boxed{30{,}27\kN}\\[2pt]
 T_b = k_V|V_z| + \frac{|T|}{n_b\,c_T} = 1{,}125\cdot6{,}25 + \frac{0{,}500\cdot10^3}{3\cdot35} = \boxed{11{,}79\kN}\end{aligned}$\par\vspace{2pt}}{Interpretación I-UA4-6}
 \paso{Tracción adicional admisible}{Largo de apriete $l_g = t^P + t^w + t_{ar} = 20{,}0$~mm, $l_g/d = 1{,}00$, $\phi_{el} = 0{,}420$ (t.15).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_a = \frac{0{,}12R_{p0,2}A_s}{\nu_a\phi_{el}} = \frac{0{,}12\cdot900\cdot245}{1{,}33\cdot0{,}420} = \boxed{47{,}4\kN}\\[2pt]
-U = \frac{N_s}{N_a} = \frac{8{,}87}{47{,}4} = \boxed{0{,}187}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-10}
+U = \frac{N_s}{N_a} = \frac{8{,}87}{47{,}4} = \boxed{0{,}187}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8}
 \chequeo{Control ISO: tensión de comparación en las chapas}{Rueda Izq. - Centro Derecho (Tensores), LC~11 (caso I, $\nu = 1{,}50$), barra M643}{103{,}5 MPa}{235 MPa}{0{,}44}{\okbox}
 \paso{Tensión de comparación en la chapa P}{Flexión de los dos ejes en la esquina y corte máximo (1,5 veces el medio) más torsión, en la junta; valores $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma = 95{,}3\MPa,\quad \tau = 23{,}3\MPa,\quad \sigma_{cp} = \sqrt{\sigma^2 + 3\tau^2} = \boxed{103{,}5\MPa}\\[2pt]
 U = \frac{\sigma_{cp}}{R_{p0,2}} = \frac{103{,}5}{235} = \boxed{0{,}440}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3; Decisión interna D-66}

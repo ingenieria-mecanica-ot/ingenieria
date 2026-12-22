@@ -117,7 +117,7 @@ def escribir(L):
     R, J, J2, BR, DI, SC = (L[k] for k in ('R', 'J', 'J2', 'BR', 'DI', 'SC'))
     Pu, rPu = L['Pu'], L['rPu']
     d = Doc('Empalme del riel HEB 120 (UA-4)', 'Unión central del puente recuperador: chapas BPJ-R y BPJ-P, 3 M20 10.9 por lado',
-            'Empalme del riel BPJ (UA-4)', rev='1')
+            'Empalme del riel BPJ (UA-4)', rev='2')
     d.pre = d.pre + '\\usepackage{shigley-tikz}\n'
 
     # ---------- filas del resumen
@@ -142,7 +142,7 @@ def escribir(L):
     port += [('Control ISO 5049-1 (máximo)', max(f[4] for f in iso), False)]
     sup = ('S-UA4-1 (extremos del riel aserrados a escuadra), '
            'S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), '
-           'S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-10 a aprobar.')
+           'S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-8 a aprobar.')
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
               'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN; barras M641 y M643', 'STEP 10.03 del 7 dic 2026',
               'puente/uniones/UA4-empalme-BPJ/calc.py', sup)
@@ -166,7 +166,8 @@ Se verifica a resistencia el empalme del riel HEB 120 en la unión central desmo
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con las interpretaciones de la norma numeradas.\\\bottomrule\end{tabular}\end{table}
 """)
     # ---------- 2. normas
     A(r"""\section{Normas y criterios de cálculo}

@@ -74,7 +74,7 @@ GV = dict(poli=[(226.5, 368.3), (40.0, 368.3), (40.0, 254.4), (50.0, 244.4), (29
           eb=244.4, ec=40.0, viga=(50.0, 297.8), columna=(254.4, 368.3), Lov=82.0)
 COM = dict(t=12.7, Fy=B.FY_F24, Fu=B.FU_F24, h=H)
 CARTELAS = [
-    dict(id='GP', rol='P', ejes=lambda R: (R['L']['dir'], Y), viga_n='larguero', col_n='placa BLT-G', lado='b', rigido=0.4, **GP, **COM),
+    dict(id='GP', rol='P', ejes=lambda R: (R['L']['dir'], Y), viga_n='larguero', col_n='placa BLT-G', lado='b', rigido=0.7, **GP, **COM),
     dict(id='GX', rol='X', ejes=lambda R: (R['L']['dir'], _perp(R['X']['dir'], R['L']['dir'])), viga_n='larguero',
          col_n='placa BLT-G', lado='b', **GX, **COM),
     dict(id='GS', rol='S', ejes=lambda R: (_h(R['S']['dir']), Y), viga_n='placa BS-G', col_n='columna', lado='c', **GS, **COM),
@@ -96,6 +96,10 @@ def _long(Rk, Mk, N, B_, t, fo):
     R = abs(Rk) * 1e3
     r = V.placa_long(R, B_, t, B.FY_TUBO, 12.7, N, fo, Fu=B.FU_TUBO)
     r.update(R=R, Rk=Rk, Mk=Mk, N=N, B=B_, t=t, fop=fo, Fy=B.FY_TUBO)
+    if Mk:                                 # momento de interfaz en el plano de la chapa: líneas de fluencia, DG 24 t.9-2 (K3-11)
+        be, et = 12.7 / B_, N / B_
+        Mn = B.FY_TUBO * t ** 2 * N * (1 / (2 * et) + 2 / (1 - be) ** .5 + et / (1 - be)) * r['Qf'] / 1e6
+        r.update(Mn=Mn, dcr_R=r['dcr'], dcr=r['dcr'] + abs(Mk) / Mn)
     return r
 
 
@@ -152,7 +156,7 @@ def caras(res, ext, fo, cs=None):
     fc = res['GV.filete_col']; out.append(('COL_GV', _long(fc['F'][0], 0.0, GV['columna'][1] - GV['columna'][0], 80, T_COL, fcol)))
     # Punzonado (corte) de la pared a los dos lados de la chapa con la fuerza normal real por unidad de largo de chapa
     # (dos filetes: 2·q⊥ máx.):
-    # DG 24 ec. 7-1 / AISC 360-22 K1-10 escrita con la demanda (la chapa de 12,7 no cumple tp ≤ Fu·t/Fyp). Interpretación I-H2.
+    # DG 24 ec. 7-1 escrita con la demanda (la chapa de 12,7 no cumple tp ≤ Fu·t/Fyp). Interpretación I-H2.
     for cid, rr, t_, nom in (('PGP', res['GP.filete_viga'], T_LAR, 'larguero'), ('PGX', res['GX.filete_viga'], T_LAR, 'larguero'),
                              ('PGS', res['GS.filete_col'], T_COL, 'columna'), ('PGV', res['GV.filete_col'], T_COL, 'columna')):
         cap = 0.75 * 0.6 * B.FU_TUBO * 2 * t_

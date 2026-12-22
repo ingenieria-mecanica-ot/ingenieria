@@ -68,8 +68,8 @@ def p_whitmore(r, g, cid):
     x = r['res']; gg = g[cid.split('.')[0]]; nu = B.NU[r['caso']]
     t = gg['t']
     pas = [paso('Ancho de Whitmore', al(rf"b_0 &= B + 2\,L_{{ov}}\tan 30^\circ = {fm(B.PERFIL[gg['barra']][0],0)} + 2\cdot{fm(gg['Lov'],1)}\cdot0{{,}}577 = {fm(gg['b0'],1)}\mm",
-                                         rf"b_W &= \boxed{{{fm(x['bW'],1)}\mm}}\quad(\text{{recortado por el contorno de la chapa}})"),
-                'AISC Design Guide 29 §5.1', 'Sección en el extremo del tubo, perpendicular al eje de la barra.')]
+                                         rf"b_W &= \boxed{{{fm(x['bW'],1)}\mm}}\quad(\text{{recorte simétrico en el borde libre más cercano}})"),
+                'AISC Design Guide 29 §5.1', 'Sección en el extremo del tubo, perpendicular al eje de la barra y centrada en él: el lado más ancho se recorta igual que el más angosto, y el axil no produce momento en la chapa.')]
     if x.get('pandeo'):
         p = x['pandeo']; K = p['esb'] * t / 12 ** 0.5 / gg['Lfree']
         pas.append(paso('Pandeo de la chapa', al(rf"\frac{{K L}}{{r}} &= \frac{{{fm(K,1)}\cdot{fm(gg['Lfree'],1)}}}{{{fm(t,2)}/\sqrt{{12}}}} = {fm(p['esb'],1)} \;\Rightarrow\; F_n = {fm(p['Fn'],0)}\MPa",
@@ -132,7 +132,7 @@ def p_base(r, g, cid):
     if 'pieza que recibe' in x['caps']:
         c.append(rf"\phi r_{{recibe}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,t = {fm(x['caps']['pieza que recibe'],0)}\,\mathrm{{N/mm}}")
     c.append(rf"U &= \frac{{q}}{{\phi r}} = \frac{{{fm(x['q'],0)}}}{{{fm(x['cap'],0)}}} = \boxed{{{fm(x['dcr'],3)}}}")
-    return [paso('Metal base junto al filete', al(*c), 'AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3',
+    return [paso('Metal base junto al filete', al(*c), 'AISC 360-22 J2.4(a), ec.~J2-2 (rotura por corte); Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3',
                  'La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. '
                  + ('Rige la chapa.' if x['rige'] == 'cartela' else 'Rige la pieza que recibe.')
                  + (' $q$: del filete barra--chapa.' if m == 'base_tubo' else ' $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).'))]
@@ -303,7 +303,7 @@ def generar(carpeta):
         if f and r['dcr'] > famf.get(f, (None, dict(dcr=-1)))[1]['dcr']:
             famf[f] = (k, r)
     fat_hoy = max((v[1]['dcr'] for f, v in famf.items() if not f.startswith('PROPUESTA')), default=0)
-    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO, rev='1')
+    d = Doc(meta.TITULO, 'Puente recuperador Scrapper (Nómade)', meta.CORTO, rev='2' if getattr(meta, 'REV2', '') else '1')
     port = [(f"Resistencia estática (AISC 360-22 rige): {meta.nombre(orden[0][0])}", Ue, Ue >= fat_hoy)]
     fam_ord = sorted(famf.items(), key=lambda kv: -kv[1][1]['dcr'])
     for f, (k, r) in fam_ord[:3]:
@@ -321,7 +321,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
 \begin{{table}}[H]\centering\small\caption{{Control de revisiones.}}
 \begin{{tabular}}{{@{{}}llp{{10cm}}@{{}}}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{{tabular}}\end{{table}}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\{chr(10) + '2 & 22 dic 2026 & ' + meta.REV2 + chr(92)*2 if getattr(meta, 'REV2', '') else ''}\bottomrule\end{{tabular}}\end{{table}}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [

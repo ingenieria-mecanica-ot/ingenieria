@@ -152,6 +152,20 @@ def g6_borde(cc, rf):
     return r
 
 
+def nervio(N, cc, bn=25.0, tn=6.35, ln=100.0):
+    """Nervios de G6 (D-130) como apoyo puntual contra el pandeo, AISC 360-22 ap. 6.2.2 (A-6-3, A-6-4a): resistencia, rigidez y
+    filete contra la columna. Ménsula de largo ln empotrada en la columna: los dos nervios y la chapa, flexión fuera del plano de G6."""
+    Pbr = 0.01 * N; Lbr = cc.Lfree
+    hs = 2 * bn + cc.t; I = tn * hs ** 3 / 12; Sx = 2 * I / hs
+    M = Pbr * ln / 1e3                                                # kN·m
+    phiM = 0.90 * B.FY_F24 * Sx / 1e6
+    breq = 8 * N / Lbr / 0.75; bet = 3 * 200.0 * I / ln ** 3           # kN/mm
+    If = 2 * (hs ** 3 - cc.t ** 3) / 12                               # filetes arriba y abajo de cada nervio, por unidad de garganta
+    q = math.hypot(M * 1e6 * hs / 2 / If, Pbr * 1e3 / (4 * bn)); phiq = 0.75 * 0.6 * 480 * 0.707 * H
+    us = dict(res=M / phiM, rig=breq / bet, fil=q / phiq)
+    return dict(dcr=max(us.values()), us=us, N=N, Pbr=Pbr, Lbr=Lbr, hs=hs, I=I, Sx=Sx, M=M, phiM=phiM, breq=breq, bet=bet, q=q, phiq=phiq, ln=ln, tn=tn, bn=bn)
+
+
 def g6_checks(ext, cs):
     R = {k: v[0] for k, v in ext.items() if not k.startswith('__')}
     cc = g6_cartela(R)
@@ -161,6 +175,9 @@ def g6_checks(ext, cs):
     fu = g6_interfaz(cc, ac, H, cs)
     out['G6.filete_unico'] = fu
     out['G6.borde_unico'] = g6_borde(cc, fu)
+    out['G6.base_tubo'] = cc.metal_base(out['G6.filete_tubo']['q'])
+    out['G6.base_col'] = cc.metal_base(fu['qpk'], dict(t=T_COL, Fu=B.FU_TUBO))
+    out['G6.nervio'] = nervio(max(ac['N'], 0.0), cc)
     # Pared de la columna bajo G6: fuerza normal equivalente = pico de q⊥ (de los dos filetes) en todo el largo (Interpretación I-G02)
     Req = 2 * fu['qs'] * cc.lc / 1e3
     r = _long(Req, 0.0, cc.lc, 80, T_COL, B.FY_TUBO, max(f_comp(ext['C'], SCOL), 0))

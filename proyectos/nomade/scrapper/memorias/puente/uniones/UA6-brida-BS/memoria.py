@@ -158,7 +158,7 @@ def main():
     sal = AQUI / 'salida'; sal.mkdir(exist_ok=True)
     shutil.copy(AQUI / 'vista.png', sal / 'vista.png')
     d = Doc('Unión UA-6: brida superior a la testera (BS)', 'Puente recuperador Scrapper (Nómade)', 'UA-6 · Brida BS',
-            rev='1')
+            rev='2')
     d.pre = d.pre + "\n\\usepackage{shigley-tikz}\n"
 
     # filas del resumen
@@ -208,7 +208,8 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
@@ -255,7 +256,7 @@ La geometría se mide en el STEP del CAD (7 dic 2026): contornos de chapa, aguje
         r'Unión & $\mu$; $n_s$; $h_f$ & 0,30; 1; 1 & ISO t.12 / AISC J3.9 (clase A)',
         r'G1 & base sobre BS-G; alto & 60~mm; 222,9~mm & CAD',
         r'G2 & base sobre BS-G; alto & 247,8~mm; 123,9~mm & CAD',
-        r'Filetes & $h^{UT}$; $h^{G1}$, $h^{G2}$ & 8~mm; 6~mm & Criterio común UT; D-94',
+        r'Filetes & $h^{UT}$; $h^{G1}$, $h^{G2}$ & 8~mm; 6~mm & Supuesto S-UT-1; D-94',
         r'Tapa de la testera & $t$; $F_y$ & 15,9~mm; 235~MPa & CAD; Supuesto S-T07'],
         '@{}p{2.2cm}p{4.2cm}p{4.0cm}p{4.6cm}@{}', 'Datos por pieza (superíndice: pieza).') + r"""
 \textbf{Requisitos de fabricación que esta memoria supone cumplidos}
@@ -447,6 +448,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
 
     # 8 supuestos
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', [
+        r'S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
         r'S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45; a confirmar con el certificado del lote & a verificar',
         r'S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar',
         r'S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar',

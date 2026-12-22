@@ -1,4 +1,4 @@
-"""Memoria de cálculo (formato C): barras del puente a estática y a fatiga. Lee datos.json (calc.py).
+"""Memoria de cálculo (formato C): barras del puente a resistencia. Lee datos.json (calc.py).
 Uso: python3 calc.py && python3 memoria.py  ->  salida/memoria-puente-barras.pdf"""
 import json, sys
 from pathlib import Path
@@ -7,302 +7,265 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / 'lib'))
 import base as B
 import risa
-from doc import Doc, fm, pc, al, paso, chequeo, estado, tabla, esc
+from doc import Doc, fm, al, paso, chequeo, estado, tabla, esc
 
 D = json.load(open(AQUI / 'datos.json'))
-RES, UC, CIC = D['res'], D['uc'], D['ciclos']
-FG = {tuple(k.split('|')): v for k, v in D['fat_grupo'].items()}
-SECN = {k: B.SEC_NOM[k] for k in B.PERFIL}
+RES, ISO, CAP, CT = D['res'], D['iso'], D['cap'], D['ctrl']
 ALIAS = {'IZQUIERDA': 'IZQ', 'IZQUIERDA-CENTRO': 'IZQ-C', 'RUEDA DER - CENTRO IZQUIERDO': 'RD-CI', 'CENTRADO': 'CEN',
          'RUEDA IZQ - CENTRO DERECHO': 'RI-CD', 'DERECHA-CENTRO': 'DER-C', 'DERECHA': 'DER'}
-ESQ = ['(+y, +z)', '(+y, −z)', '(−y, +z)', '(−y, −z)']
-ORDEN = sorted(B.SHAPE, key=lambda s: -max(v['U'] for v in RES[s].values()))
+ORDEN = sorted(RES, key=lambda s: -RES[s]['U']['U'])
+PHI = 0.90
+RD = D['rueda']                                                     # reacción de rueda sobre el riel
+R2 = 235 * 6.5 * 5 * 23 / 1e3; R3 = .80 * 6.5 ** 2 * (200e3 * 235 * 11 / 6.5) ** .5 / 1e3
+assert min(abs(RD['x'] - x) for x in (-10713, 10713)) > 120      # J10.2: lejos del extremo
 
 
-def peor_est(st):
-    return max(RES[st].values(), key=lambda v: v['U'])
+def pos(r):
+    p, v = r['pos'].split(' (')
+    return f"{ALIAS[p]}, {v[:-1]}"
 
 
-def peor_fat(st):
-    c = [v for (s, t), v in FG.items() if s == st and t in 'CE']
-    return max(c, key=lambda v: v['U'])
+def comb(r, barra=True):
+    return (f"{r['barra']} · " if barra else '') + f"LC {r['lc']} ({r['caso']}) · {pos(r)}"
 
 
-# ------------------------------------------------------------------ resumen
-filas = []
-for st in ORDEN:
-    e = peor_est(st); u = UC[st]; f = peor_fat(st)
-    uu = max(u.values(), key=lambda v: v['ucc'])
-    filas.append((st, e, uu, f))
-R_hoy, R_prop = FG[('1_Larguero HEB120', 'R')], FG[('1_Larguero HEB120', 'P')]
-Ue = max(r[1]['U'] for r in filas); Uf = max(r[3]['U'] for r in filas)
+G = RES[ORDEN[0]]['U']
+Uiso = max(ISO[s]['U'] for s in ISO)
+Uv = max(RES[s]['Uv']['Uv'] for s in RES)
+Utub = max((RES[s]['U'] for s in RES if B.SHAPE[s] in B.PERFIL), key=lambda r: r['U'])
 
-d = Doc('Barras del puente recuperador: estática y fatiga', 'Puente recuperador Scrapper (Nómade)',
-        'Barras del puente, estática y fatiga')
-port = [(f"Estática, todas las barras (ISO 5049-1 §5.3)", Ue, False),
-        (f"Control AISC 360-22: code check del modelo", max(r[2]['ucc'] for r in filas), False),
-        (f"Fatiga, barras y nudos soldados (ISO 5049-1 §7)", Uf, False),
-        (f"Fatiga, extremos de R-ALA y cartelas sobre el riel, hoy (442)", R_hoy['U'], True),
-        (f"Fatiga, extremos con la propuesta (342)", R_prop['U'], False)]
-d.portada(port, 'ISO 5049-1:1994 (rige); AISC 360-22 (control); CIRSOC 301-2018 Ap.~3 (control)',
-          'RISA-3D V19\\_V2 y V19\\_Roz, contrapeso 35~kN', 'Modelo estructural y STEP del 7 dic 2026',
-          'memorias/puente/barras/calc.py',
-          'S-046 (radios de los tubos), S-047 (propiedades del HEB 120), S-048 (corrimiento STEP--RISA). '
-          'Los extremos de R-ALA y de las cartelas sobre el riel no verifican hoy: la propuesta de la sección~\\ref{sec:prop} '
-          'requiere la aprobación de la Decisión interna D-53.')
+d = Doc('Barras del puente recuperador: resistencia', 'Puente recuperador Scrapper (Nómade)',
+        'Barras del puente, resistencia', rev='1', fecha='22 de diciembre de 2026')
+d.portada([('Riel HEB 120, compresión y flexión (AISC H1)', G['U'], True),
+           ('Tubos, axil, flexión, corte y torsión (AISC H1, H3)', Utub['U'], False),
+           ('Corte y torsión, todas las barras (AISC G, H3)', Uv, False),
+           ('Alma del riel bajo la rueda (AISC J10.2)', RD['R'] / R2, False),
+           ('Control ISO 5049-1 §5.3, todas las barras', Uiso, False)],
+          'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
+          'RISA-3D V23, variantes tensores y pistón, 7 posiciones del carro, contrapeso 35~kN',
+          'Modelo estructural V23', 'memorias/puente/barras/calc.py',
+          'S-046 (radios de los tubos), S-047 (propiedades del HEB 120), S-U08 (análisis directo del modelo).')
 
 # ------------------------------------------------------------------ 1 objeto
 d.add(r"""
 \section{Objeto, alcance y revisiones}
-Se verifican todas las barras del reticulado del puente recuperador a resistencia estática y a fatiga, con los esfuerzos del modelo estructural.
-
+Se verifican a resistencia todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
-\item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces horizontales y verticales, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
-\item \textbf{Nudos:} en esta memoria se verifica la tensión de la barra en el extremo soldado (fatiga de los casos 347 y 348). Las chapas, cartelas y cordones de cada nudo tienen su propia memoria.
-\item \textbf{Fuera del alcance:} postes de la unión cinta--puente (memoria propia), testeras comerciales, carro del redler, uniones abulonadas.
+\item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
+\item \textbf{Nudos y uniones:} chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
+\item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
-
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 14 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
 """)
 
-# ------------------------------------------------------------------ 2 normas y criterios
+# ------------------------------------------------------------------ 2 normas
 d.add(r"""
 \section{Normas y criterios de cálculo}
 """ + tabla('Norma & Cláusulas & Uso', [
-    'ISO 5049-1:1994 & §5.3; §7.2.1; §7.2.2; t.18; t.20; t.21 & Rige: tensión de comparación y fatiga',
-    'ANSI/AISC 360-22 & cap.~C, D, E, F, H; B4.2 & Control: code check del modelo; espesor de diseño de tubos',
-    'CIRSOC 301-2018 & Ap.~3, ec.~(3.1), t.~3.1 & Control de fatiga de los extremos libres',
-    'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas y perfiles F-24'],
-    '@{}p{3.4cm}p{4.6cm}p{7cm}@{}', 'Normas aplicadas.') + r"""
+    'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1, H3.2; J10.2, J10.3 & Rige: resistencia de las barras (LRFD)',
+    'ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\\nu$; control por tensión de comparación',
+    'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24'],
+    '@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
-\item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). La tensión $\times\nu$ se compara con el límite de fluencia sin dividir: $U = \sigma_{cp}/F_y$. \hfill\textit{Decisión interna D-65, D-66}
-\item El control AISC usa el code check del modelo (capacidad con $\phi$). Se informa también el uso sin $\phi$: $U\cdot\phi$, con $\phi = 0{,}90$. \hfill\textit{Decisión interna D-68}
-\item Cada verificación usa los esfuerzos de una sola combinación y una sola posición del carro, sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Factor de seguridad global limpio: $n = F_y/\sigma_{cp}(\text{sin }\nu) = \nu/U$.
-\item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. No es un factor sobre los resultados. \hfill\textit{Supuesto S-U08}
-\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto dentro de cada combinación, recorriendo las 7 posiciones del carro, con $\sigma_{\max}$ y el extremo opuesto; rige la combinación de mayor DCR. \hfill\textit{Norma ISO 5049-1 §7.2.2}
-\item Techo de la tensión admisible de fatiga: $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101}
+\item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$. ISO: tensión $\times\nu$ contra $F_y$ sin dividir. \hfill\textit{Decisión interna D-65, D-66}
+\item Cada verificación usa los esfuerzos de una sola combinación, una posición del carro y una variante del modelo, tal como salen del reporte. \hfill\textit{Decisión interna D-46, D-68}
+\item Espesor de los tubos con costura: $t_d = 0{,}93\,t$. El verificador del modelo usa el espesor nominal con esquinas vivas; por eso la capacidad de los tubos se recalcula con $t_d$ y los mismos esfuerzos. \hfill\textit{Norma AISC 360-22 B4.2}
+\item Longitud de pandeo: la del modelo, despejada de sus capacidades $\phi P_{nc}$ y $\phi P_{nt}$.
+\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 220~MPa. El acero F-24 tiene 235~MPa, así que quedan del lado seguro.
+\item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. \hfill\textit{Supuesto S-U08}
+\item Factor de seguridad global limpio: $n = \nu/(U\,\phi)$. \hfill\textit{Decisión interna D-66}
 \end{enumerate}
 """)
 
 # ------------------------------------------------------------------ 3 datos
-dd = risa.corrida('CENTRADO', risa.VIG)
+dd = risa.corrida(risa.AMBAS[0])
 lin = []
 for m, (i, j, st) in dd['M'].items():
-    if st not in B.SHAPE:
-        continue
+    if st not in B.SHAPE: continue
     a, b = dd['N'][i], dd['N'][j]
-    if abs(a[2] - 750) > 1 or abs(b[2] - 750) > 1:
-        continue
+    if abs(a[2] - 750) > 1 or abs(b[2] - 750) > 1: continue
     col = {'1_Larguero HEB120': 'grua,line width=1.6pt', '1_Larguero C120': 'acero,line width=1.4pt'}.get(st, 'black!70,line width=0.6pt')
     lin.append(f"\\draw[{col}] ({a[0]/1000:.3f},{a[1]/1000:.3f})--({b[0]/1000:.3f},{b[1]/1000:.3f});")
-elev = (r"\begin{figure}[H]\centering\begin{tikzpicture}[x=0.72cm,y=0.72cm]" + '\n'.join(lin) +
-        r"""
+elev = r"\begin{figure}[H]\centering\begin{tikzpicture}[x=0.72cm,y=0.72cm]" + '\n'.join(lin) + r"""
 \draw[<->] (-10.313,-0.45)--(10.313,-0.45) node[midway,fill=white,font=\scriptsize]{20\,626 (ejes de columnas extremas)};
 \draw[<->] (11.0,0.25)--(11.0,2.2) node[midway,right,font=\scriptsize]{1\,950};
 \node[font=\scriptsize,grua,above] at (-6,2.25) {riel HEB 120};
 \node[font=\scriptsize,acero,below] at (-6,0.2) {cordón inferior 120$\times$120};
 \end{tikzpicture}
 \caption{Elevación de un plano del reticulado (plano $z=+750$ del modelo estructural). Cotas en mm.}\label{fig:elev}\end{figure}
-""")
-sec_f = [f"{esc(k).replace('X', '$\\times$')} & {fm(b,0)} & {fm(t,2)} & {fm(B.K_T*t,2)} & {fm(B.SEC[k]['A'],0)} & {fm(B.SEC[k]['Sy']/1e3,1)} & {fm(B.SEC[k]['Wt']/1e3,1)} & {fm(B.SEC[k]['Fy'],0)}"
-         for k, (b, t) in B.PERFIL.items()]
-sec_f.append(f"HEB 120 & 120 & 11 (ala) & 11 & {fm(B.HEB120['A'],0)} & {fm(B.HEB120['Sz']/1e3,1)} / {fm(B.HEB120['Sy']/1e3,1)} & {fm(B.HEB120['Wt']/1e3,1)} & {fm(B.FY_F24,0)}")
+"""
+per = lambda k: k.replace('X', '$\\times$').replace('.', ',')
+secs = [f"{per(k)} & {fm(c['tn'],2)} & {fm(c['t'],2)} & {fm(c['A'],0)} & {fm(c['r'],1)} & {fm(c['Z']/1e3,1)} & {fm(c['C']/1e3,1)} & {fm(c['ht'],1)}" for k, c in CAP.items()]
+caps = [f"{per(k)} & {fm(c['Pnt'],0)} & {fm(c['Mn'],2)} & {fm(c['Vn'],0)} & {fm(c['Tn'],2)} & {fm(c['Pnt_mod'],0)} & {fm(c['Mn_mod'],2)}" for k, c in CAP.items()]
 d.add(r"""
 \section{Datos de entrada}
 \subsection{Geometría}
 """ + elev + r"""
-El puente tiene 20,5~m de luz y 1,85~m de alto entre ejes de cordones, en dos mitades unidas en $x=0$. Las barras y sus secciones son las del modelo estructural; la geometría de detalle (chapas sobre el riel) sale del STEP del 7 dic 2026.
-
+El puente tiene 20,5~m de luz y 1,95~m entre ejes de cordones, en dos mitades unidas en $x=0$. Las barras y sus secciones son las del modelo estructural.
 \subsection{Materiales y secciones}
-""" + tabla('Perfil & $b$ & $t$ & $t_d=0{,}93\\,t$ & $A$ & $S$ & $W_t$ & $F_y$', sec_f, '@{}lrrrrrrr@{}',
-            'Secciones de cálculo (mm, mm², cm³, MPa). Tubos: radio exterior $2t$, interior $t$ (Supuesto S-046); propiedades con $t_d$. HEB: $S$ fuerte / débil (Supuesto S-047).') + r"""
+""" + tabla('Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$', secs, '@{}lrrrrrrr@{}',
+            'Secciones de cálculo de los tubos (mm, mm², cm³), con radio exterior $2\\,t_d$ e interior $t_d$ (Supuesto S-046).') + r"""
 \begin{itemize}[nosep]
-\item Tubos con costura IRAM-IAS U 500-2592 TE-20: $F_y = 220$~MPa, $F_u = 310$~MPa; espesor de diseño $t_d = 0{,}93\,t$. \hfill\textit{Decisión interna D-119; AISC 360-22 B4.2}
-\item Riel HEB 120 y chapas F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa hasta 16~mm, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
-\item Soldaduras de calidad especial (K3 de la ISO), electrodo E70. \hfill\textit{Decisión interna D-94}
+\item Tubos con costura TE-20 (IRAM-IAS U 500-2592): $F_y = 220$~MPa, $F_u = 310$~MPa. \hfill\textit{Decisión interna D-119}
+\item Riel HEB 120, F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
+\item Propiedades del HEB 120 para el control ISO: $A$ = """ + fm(B.HEB120['A'], 0) + r"""~mm². \hfill\textit{Supuesto S-047}
 \end{itemize}
-
-\subsection{Ciclos de carga}
-""" + paso('Número de ciclos en la vida',
-           al(r"N &= N_{\text{pasadas}} + N_{\text{arranques}} = " + f"{fm(CIC['pasadas']/1e5,2)}\\times10^5 + {fm(CIC['arranques']/1e6,2)}\\times10^6 = " +
-              rf"\boxed{{{fm(CIC['N']/1e6,2)}\times10^6}} > 6\times10^5 \;\Rightarrow\; \text{{clase C}}"),
-           'Decisión interna D-TR9 (requisitos R-01 a R-16); Norma ISO 5049-1 §7.2.1',
-           'Cada pasada (excavación y avance del puente) y cada arranque del puente cuentan como un ciclo. La norma no tiene clase por encima de C.'))
+""")
 
 # ------------------------------------------------------------------ 4 nomenclatura
-nom = [('$N, V_y, V_z$', 'kN', 'Axil (compresión $+$) y cortes de la sección', 'Modelo estructural'),
-       ('$T, M_y, M_z$', 'kN\\,m', 'Torsor y momentos flectores de la sección', 'Modelo estructural'),
-       ('$A, S_y, S_z$', 'mm², mm³', 'Área y módulos resistentes', 'Cálculo (tabla de secciones)'),
-       ('$A_{vy}, A_{vz}, W_t$', 'mm², mm³', 'Áreas de corte y módulo de torsión', 'Cálculo (tabla de secciones)'),
-       ('$\\sigma, \\tau$', 'MPa', 'Tensión normal y tangencial', 'Cálculo'),
-       ('$\\sigma_{cp}$', 'MPa', 'Tensión de comparación', 'ISO 5049-1 §5.3'),
-       ('$F_y$', 'MPa', 'Límite de fluencia', 'Decisión interna D-94'),
-       ('$\\nu$', '--', 'Coeficiente del caso de carga (1,5 / 1,33 / 1,2)', 'ISO 5049-1 §5.3'),
-       ('$U$', '--', 'Relación demanda/capacidad (DCR)', 'Cálculo'),
-       ('$n$', '--', 'Factor de seguridad global sin factores ($\\nu/U$)', 'Cálculo'),
-       ('$UC$', '--', 'Code check AISC 360-22 del modelo (con $\\phi$)', 'Modelo estructural'),
-       ('$\\kappa$', '--', 'Relación de tensiones del ciclo', 'ISO 5049-1 §7.2.2'),
-       ('$\\sigma_D$', 'MPa', 'Tensión admisible de fatiga', 'ISO 5049-1 t.20, t.21'),
-       ('$N$', 'ciclos', 'Ciclos en la vida', 'Decisión interna D-TR9')]
-d.add(r"\subsection{Nomenclatura}" + tabla('Símbolo & Unidad & Significado & Origen', [' & '.join(r) for r in nom],
-                                            '@{}llp{7cm}l@{}'))
+d.add(r"\section{Nomenclatura}" + tabla('Símbolo & Qué es & Unidad & Origen', [
+    '$N$ ($P_r$) & Fuerza axial; compresión positiva & kN & Modelo estructural',
+    '$V_y, V_z, T$ & Cortes y momento torsor & kN; kN\\,m & Modelo estructural',
+    '$M_y, M_z$ & Momentos flectores & kN\\,m & Modelo estructural',
+    '$t_d$ & Espesor de diseño del tubo, $0{,}93\\,t$ & mm & AISC B4.2',
+    '$A, r, Z$ & Área, radio de giro y módulo plástico & mm², mm, mm³ & Cálculo',
+    '$C$ & Constante de torsión del tubo & mm³ & AISC H3.1',
+    '$L_c$ & Longitud de pandeo & mm & Modelo estructural',
+    '$F_e, F_n$ & Tensión de pandeo elástico y nominal & MPa & AISC E3',
+    '$P_c, M_c, V_c, T_c$ & Resistencias de diseño ($\\phi R_n$) & kN; kN\\,m & AISC D2, E3, F7, G4, H3',
+    '$\\sigma, \\tau, \\sigma_{cp}$ & Tensión normal, tangencial y de comparación & MPa & ISO 5049-1 §5.3',
+    '$\\nu$ & Coeficiente del caso de carga & --- & ISO 5049-1',
+    '$R, R_n$ & Reacción de una rueda; resistencia nominal del alma & kN & Modelo estructural; AISC J10',
+    '$t_w, t_f, k, l_b$ & Alma, ala y raíz del HEB; largo de apoyo & mm & Perfil; AISC J10',
+    '$U$ & Relación demanda/capacidad (DCR) & --- & Cálculo',
+    '$n$ & Factor de seguridad global limpio & --- & D-66'],
+    '@{}p{2.7cm}p{7.0cm}p{2.2cm}p{3.2cm}@{}', None, size='footnotesize'))
 
 # ------------------------------------------------------------------ 5 resumen
-rs = []
-for st, e, uu, f in filas:
-    rs.append(f"{B.NOMBRE[st]} & {e['caso']} & {fm(e['U'],2)} & {fm(uu['ucc'],2)} & {f['det']} & {fm(f['U'],2)} & {estado(max(e['U'], uu['ucc'], f['U']))}")
-rs.append(f"\\textbf{{Riel HEB: extremos R-ALA y cartelas, hoy}} & -- & -- & -- & 442 & \\textbf{{{fm(R_hoy['U'],2)}}} & {estado(R_hoy['U'])}")
-rs.append(f"Riel HEB: extremos con la propuesta & -- & -- & -- & 342 & {fm(R_prop['U'],2)} & {estado(R_prop['U'])}")
+fil = []
+for s in ORDEN:
+    r = RES[s]['U']; b = (lambda x: f"\\textbf{{{x}}}") if s == ORDEN[0] else (lambda x: x)
+    n = B.NU[r['caso']] / (r['U'] * PHI)
+    fil.append(f"{b(B.NOMBRE[s])} & {comb(r)} & {r['ec'].strip('*')} & {b(fm(r['U'], 2))} & {fm(RES[s]['Uv']['Uv'], 2)} & {fm(ISO[s]['U'], 2)} & {fm(n, 2)} & {estado(max(r['U'], RES[s]['Uv']['Uv'], ISO[s]['U']))}")
 d.add(r"""
 \section{Resumen de verificaciones}
-""" + tabla('Grupo & Caso & $U$ ISO & $UC$ AISC & Detalle & $U$ fatiga & Estado', rs, '@{}p{5.2cm}cccccc@{}',
-            'Peor punto de cada grupo. Estática: ISO 5049-1 §5.3; control AISC: code check del modelo. Fatiga: ISO 5049-1 §7, clase C.') + r"""
-\textbf{Conclusión.} Todas las barras verifican a estática y a fatiga en su sección corriente y en sus extremos soldados. Los extremos a escuadra de las chapas R-ALA y de las cartelas G8/G9 soldadas al riel HEB no verifican a fatiga (caso 442). Con la terminación de la sección~\ref{sec:prop} (radio y cordones amolados, caso 342) verifican.
-""")
+Una fila por grupo de barras: la barra, la combinación y la posición del carro con mayor uso, buscadas entre las 14 corridas.
+""" + tabla('Grupo & Barra y combinación & Ec. & $U$ & $U_{V,T}$ & $U_{ISO}$ & $n$ & Estado', fil,
+            r'@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.9cm}lccccl@{}',
+            'Resumen: $U$ interacción AISC (H1 o H3); $U_{V,T}$ corte y torsión; $U_{ISO}$ control. La fila en negrita gobierna.', size='footnotesize'))
 
 # ------------------------------------------------------------------ 6 demanda
-corr = ', '.join(ALIAS[p] for p in risa.POS)
+fil = [f"{B.NOMBRE[s]} & {comb(RES[s]['U'])} & {RES[s]['U']['est']} & " + ' & '.join(fm(x, 2) for x in RES[s]['U']['f']) for s in ORDEN]
 d.add(r"""
 \section{Demanda}
-\subsection{Combinaciones y factores}
-""" + tabla('Combinaciones del modelo & Caso ISO & $\\nu$ & Uso', [
-    'LC 8--17 & I & 1,5 & Estática y fatiga ($\\div 1{,}5$)',
-    'LC 18--53 y 97--132 & II & 1,33 & Estática (con rozamiento cinta--puente $\\pm$)',
-    'LC 54--68 & III & 1,2 & Estática'], '@{}lccl@{}') + r"""
-\begin{itemize}[nosep]
-\item Siete posiciones del carro (""" + corr + r"""), contrapeso 35~kN. \hfill\textit{Modelo estructural V19\_V2, Decisión interna D-67}
-\item Estática: corridas V19\_Roz $=$ V19\_V2 $+$ rozamiento cinta--puente (BLC~41). El caso~I es idéntico en ambas. \hfill\textit{Decisión interna D-70}
-\item Esfuerzos de la sección en las cinco estaciones de cada barra, tal como salen del reporte. \hfill\textit{Normas §6.8}
-\end{itemize}
+Esfuerzos $\times\nu$ de la combinación que gobierna cada grupo, en la sección de reporte indicada (1 a 5 a lo largo de la barra).
+""" + tabla('Grupo & Barra y combinación & Sec. & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$', fil,
+            r'@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}crrrrrr@{}',
+            'Esfuerzos de cálculo (kN, kN\\,m; compresión positiva).', size='scriptsize'))
+
+# ------------------------------------------------------------------ 7 resistencia de los tubos
+c = CAP['80X80X6.35']
+d.add(r"\section{Resistencia de las secciones tubulares}" +
+      paso('Clasificación', al(rf"\frac{{h}}{{t_d}} &\le {fm(max(x['ht'] for x in CAP.values()), 1)} \;<\; 1{{,}}12\sqrt{{E/F_y}} = {fm(c['lim_f'], 1)}"),
+           'AISC 360-22 t.~B4.1a, t.~B4.1b', 'La pared más esbelta de los tres tubos cumple el límite más exigente (ala en flexión): sección compacta, sin pandeo local.') +
+      paso('Tracción', al(r"P_c &= \phi\,F_y\,A,\qquad \phi = 0{,}90"), 'AISC 360-22 D2 (D2-1)') +
+      paso('Flexión', al(r"M_c &= \phi\,F_y\,Z,\qquad \phi = 0{,}90"), 'AISC 360-22 F7.1 (F7-1)') +
+      paso('Corte', al(r"V_c &= \phi\cdot0{,}6\,F_y\,(2\,h\,t_d)\,C_{v2},\qquad C_{v2} = 1"), 'AISC 360-22 G4 (G4-1)') +
+      paso('Torsión', al(r"C &= 2(B-t_d)^2t_d - 4{,}5(4-\pi)\,t_d^3,\qquad T_c = \phi\cdot0{,}6\,F_y\,C"), 'AISC 360-22 H3.1 (H3-1, H3-3)') +
+      tabla('Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$ & $P_c$ modelo & $M_c$ modelo', caps, '@{}lrrrrrr@{}',
+            'Resistencias de diseño con $t_d$ (kN, kN\\,m). Las dos últimas columnas son las que usa el verificador del modelo, con espesor nominal.'))
+
+# ------------------------------------------------------------------ 8 verificaciones
+d.add(r"\section{Verificaciones por grupo de barras}" + '\n')
+for s in ORDEN:
+    r = RES[s]['U']; sh = B.SHAPE[s]; N, Vy, Vz, T, My, Mz = r['f']
+    d.add(r'\needspace{17\baselineskip}\subsection{' + B.NOMBRE[s] + '}\n' + chequeo('Interacción de esfuerzos', comb(r), f"$N$ = {fm(N, 1)}~kN", f"$P_c$ = {fm(r['Pc'], 0)}~kN", r['U']))
+    ajuste = f" El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación {fm(r['escala'], 3)}." if r['escala'] > 1.0005 else ''
+    esc_ = rf"\cdot{fm(r['escala'], 3)}" if r['escala'] > 1.0005 else ''
+    H1 = r"\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right)" if r['p'] >= .2 else r"\frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}"
+    nH1 = (f"{fm(r['p'], 3)}+\\tfrac89\\cdot{fm(r['m'], 3)}" if r['p'] >= .2 else f"\\tfrac12\\cdot{fm(r['p'], 3)}+{fm(r['m'], 3)}")
+    fin = rf"n &= \frac{{\nu}}{{U\,\phi}} = \frac{{{fm(B.NU[r['caso']], 2)}}}{{{fm(r['U'], 3)}\cdot0{{,}}90}} = {fm(B.NU[r['caso']]/(r['U']*PHI), 2)}"
+    if sh in CAP:
+        c = CAP[sh]
+        if N > 0:
+            Fe = 9.8696044 * 200e3 / r['lr'] ** 2 if r['lr'] > 0 else 0
+            FnV = r['Pc'] * 1e3 / PHI / c['A']
+            f_ = r"0{,}658^{F_y/F_e}F_y" if 220 / Fe <= 2.25 else r"0{,}877\,F_e"
+            d.add(paso('Compresión con pandeo', al(
+                rf"\frac{{L_c}}{{r}} &= \frac{{{fm(r['Lc'], 0)}}}{{{fm(c['r'], 1)}}} = {fm(r['lr'], 1)},\qquad F_e = \frac{{\pi^2E}}{{(L_c/r)^2}} = {fm(Fe, 0)}\MPa",
+                rf"F_n &= {f_} = {fm(FnV, 1)}\MPa,\qquad P_c = 0{{,}}90\,F_nA = \boxed{{{fm(r['Pc'], 1)}\kN}}"),
+                'AISC 360-22 E3 (E3-1 a E3-4)', 'La longitud de pandeo es la del modelo estructural.'))
+        else:
+            d.add(paso('Tracción', al(rf"P_c &= 0{{,}}90\cdot220\cdot{fm(c['A'], 0)} = \boxed{{{fm(r['Pc'], 1)}\kN}}"), 'AISC 360-22 D2-1'))
+        eq0 = rf"\frac{{P_r}}{{P_c}} &= \frac{{{fm(abs(N), 1)}}}{{{fm(r['Pc'], 1)}}} = {fm(r['p'], 3)},\qquad \frac{{M_{{ry}}}}{{M_{{cy}}}}+\frac{{M_{{rz}}}}{{M_{{cz}}}} = \frac{{{fm(abs(My), 2)}+{fm(abs(Mz), 2)}}}{{{fm(c['Mn'], 2)}}} = {fm(r['m'], 3)},\qquad \frac{{T_r}}{{T_c}} = \frac{{{fm(abs(T), 2)}}}{{{fm(c['Tn'], 2)}}} = {fm(r['kt'], 3)}"
+        if r['ec'] == 'H3-6':
+            eq = rf"U &= \frac{{P_r}}{{P_c}}+\frac{{M_r}}{{M_c}}+\left(\frac{{V_r}}{{V_c}}+\frac{{T_r}}{{T_c}}\right)^2 = {fm(r['p'], 3)}+{fm(r['m'], 3)}+({fm(r['kv'], 3)}+{fm(r['kt'], 3)})^2 = \boxed{{{fm(r['U'], 3)}}}"
+            if esc_: eq = eq.replace(' = \\boxed', f'\\;({esc_[5:]}) = \\boxed')
+            ref, ex = 'AISC 360-22 H3.2 (H3-6)', 'El torsor supera el 20 \\% de su resistencia: rige la interacción con corte y torsión.'
+        else:
+            solo = r['u_est'] <= r['p'] + 1e-9
+            eq = (rf"U &= \frac{{P_r}}{{P_c}} = \boxed{{{fm(r['U'], 3)}}}" if solo else rf"U &= {('(' if esc_ else '')}{H1}{(')' if esc_ else '')}{esc_} = {('(' if esc_ else '')}{nH1}{(')' if esc_ else '')}{esc_} = \boxed{{{fm(r['U'], 3)}}}")
+            ref, ex = f"AISC 360-22 H1.1 ({r['ec']})", 'El torsor no llega al 20 \\% de su resistencia: no entra en la interacción (H3.2).'
+        d.add(paso('Interacción', al(eq0, eq, fin), ref, ex + ajuste))
+    else:
+        d.add(paso('Capacidades del modelo', al(
+            rf"P_c &= {fm(r['Pc'], 1)}\kN,\qquad M_{{cy}} = {fm(r['Mny'], 2)}\kNm,\qquad M_{{cz}} = {fm(r['Mnz'], 2)}\kNm"),
+            'Modelo estructural (verificador AISC 360-22, con $\\phi$)', 'Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 220~MPa.'))
+        d.add(paso('Interacción', al(
+            rf"\frac{{P_r}}{{P_c}} &= \frac{{{fm(abs(N), 1)}}}{{{fm(r['Pc'], 1)}}} = {fm(r['p'], 3)},\qquad \frac{{M_{{ry}}}}{{M_{{cy}}}}+\frac{{M_{{rz}}}}{{M_{{cz}}}} = \frac{{{fm(abs(My), 2)}}}{{{fm(r['Mny'], 2)}}}+\frac{{{fm(abs(Mz), 2)}}}{{{fm(r['Mnz'], 2)}}} = {fm(r['m'], 3)}",
+            rf"U &= {('(' if esc_ else '')}{H1}{(')' if esc_ else '')}{esc_} = {('(' if esc_ else '')}{nH1}{(')' if esc_ else '')}{esc_} = \boxed{{{fm(r['U'], 3)}}}", fin), f"AISC 360-22 H1.1 ({'H1-1a' if r['p'] >= .2 else 'H1-1b'})", 'Riel en compresión y flexión en los dos planos.' + ajuste))
+
+# ------------------------------------------------------------------ alma del riel bajo la rueda
+d.add(r"\section{Alma del riel bajo la rueda del carro}" + chequeo('Fuerza concentrada en el ala del riel', f"{RD['nudo']} · LC {RD['lc']} ({RD['caso']}) · {pos(RD)}",
+      f"{fm(RD['R'], 1)}~kN", f"{fm(R2, 1)}~kN", RD['R'] / R2) +
+      paso('Fluencia local del alma', al(
+          rf"R_n &= F_y\,t_w\,(5k+l_b) = 235\cdot6{{,}}5\cdot(5\cdot23+0) = {fm(R2, 1)}\kN,\qquad \phi = 1{{,}}00",
+          rf"U &= \frac{{R}}{{\phi R_n}} = \frac{{{fm(RD['R'], 1)}}}{{{fm(R2, 1)}}} = \boxed{{{fm(RD['R']/R2, 3)}}}"), 'AISC 360-22 J10.2 (J10-2)',
+          'HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). La rueda está a más de una altura de perfil del extremo del riel.') +
+      paso('Aplastamiento (pandeo local) del alma', al(
+          rf"R_n &= 0{{,}}80\,t_w^2\left[1+3\frac{{l_b}}{{d}}\left(\frac{{t_w}}{{t_f}}\right)^{{1{{,}}5}}\right]\sqrt{{\frac{{E\,F_y\,t_f}}{{t_w}}}} = {fm(R3, 1)}\kN,\qquad \phi = 0{{,}}75",
+          rf"U &= \frac{{{fm(RD['R'], 1)}}}{{0{{,}}75\cdot{fm(R3, 1)}}} = \boxed{{{fm(RD['R']/(.75*R3), 3)}}}"), 'AISC 360-22 J10.3 (J10-4)', '$l_b = 0$, $d = 120$, $t_f = 11$~mm.'))
+
+# ------------------------------------------------------------------ 9 corte y torsión / ISO
+fil = []
+for s in ORDEN:
+    r = RES[s]['Uv']; f = r['f']
+    fil.append(f"{B.NOMBRE[s]} & {comb(r)} & {fm(max(abs(f[1]), abs(f[2])), 1)} & {fm(abs(f[3]), 2)} & {fm(r['Uv'], 2)} & {estado(r['Uv'])}")
+d.add(r"\section{Corte y torsión}" + paso('Uso por corte y torsión', al(
+    r"\text{tubos:}\quad U_{V,T} &= \frac{V_r}{V_c}+\frac{T_r}{T_c}",
+    r"\text{riel HEB:}\quad U_{V,T} &= \frac{\tau}{\phi\cdot0{,}6\,F_y},\qquad \tau = \max\!\left(\frac{V_y}{A_{vy}},\frac{V_z}{A_{vz}}\right)+\frac{T}{W_t}"),
+    'AISC 360-22 G4, H3.2; H3.3 (H3-8)', 'En el riel, la torsión se toma en torsión uniforme.') +
+    tabla('Grupo & Barra y combinación & $V$ [kN] & $T$ [kN\\,m] & $U_{V,T}$ & Estado', fil,
+          r'@{}>{\raggedright\arraybackslash}p{3.8cm}p{5.4cm}rrcl@{}', 'Corte y torsión: el caso más exigido de cada grupo.', size='footnotesize'))
+fil = []
+for s in ORDEN:
+    r = ISO[s]
+    fil.append(f"{B.NOMBRE[s]} & {comb(r)} & {fm(r['sig'], 0)} & {fm(r['tau'], 0)} & {fm(r['scp'], 0)} & {fm(B.SEC[B.SHAPE[s]]['Fy'], 0)} & {fm(r['U'], 2)} & {fm(r['n'], 2)} & {estado(r['U'])}")
+d.add(r"\section{Control lado a lado: ISO 5049-1}" + paso('Tensión de comparación', al(
+    r"\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z},\qquad \sigma_{cp} = \sqrt{\sigma^2+3\tau^2}",
+    r"U_{ISO} &= \frac{\sigma_{cp}}{F_y},\qquad n = \frac{\nu}{U_{ISO}}"), 'ISO 5049-1 §5.3',
+    'Tensión elástica en la esquina más exigida, con los esfuerzos $\\times\\nu$. No incluye el pandeo, que cubre la AISC.') +
+    tabla('Grupo & Barra y combinación & $\\sigma$ & $\\tau$ & $\\sigma_{cp}$ & $F_y$ & $U$ & $n$ & Estado', fil,
+          r'@{}>{\raggedright\arraybackslash}p{3.3cm}p{5.0cm}rrrrccl@{}', 'Control ISO por grupo (MPa).', size='footnotesize'))
+
+# ------------------------------------------------------------------ 10 comparación con el modelo
+fil = [f"{B.NOMBRE[s]} & {comb(RES[s]['uc'])} & {fm(RES[s]['uc']['uc'], 3)} & {fm(RES[s]['U']['U'], 3)}" for s in ORDEN]
+d.add(r"\section{Comparación con el verificador del modelo}" + tabla(
+    'Grupo & Barra y combinación del máximo del modelo & Uso del modelo & Uso de esta memoria', fil,
+    r'@{}p{4.4cm}p{6.0cm}cc@{}', 'Máximo del verificador del modelo y máximo de esta memoria.', size='footnotesize') + rf"""
+\begin{{itemize}}[nosep]
+\item En los tubos, el espesor de diseño $0{{,}}93\,t$ y las esquinas redondeadas bajan la capacidad cerca del 11\,\%. El uso sube en la misma medida.
+\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en {CT['n']} casos; el 99\,\% difiere menos de {fm(CT['p99'], 3)}. Donde el modelo da más, se adopta la relación entre ambos valores.
+\end{{itemize}}
 """)
 
-# ------------------------------------------------------------------ 7 verificaciones
-d.add(r"\section{Verificaciones}" + "\n" + r"\subsection{Resistencia estática}" + "\n")
-for st in ORDEN:
-    e = peor_est(st)
-    p = B.SEC[B.SHAPE[st]]
-    N, Vy, Vz, T, My, Mz = e['f']
-    comb = f"Caso {e['caso']}, LC {e['lc']}, carro {ALIAS[e['pos']]}, barra {e['barra']}, estación {e['est']}"
-    nu = B.NU[e['caso']]
-    d.add(chequeo(f"{B.NOMBRE[st]}: tensión de comparación", comb,
-                  f"$\\sigma_{{cp}}={fm(e['scp'],1)}\\MPa$", f"$F_y={fm(p['Fy'],0)}\\MPa$", e['U']))
-    d.add(paso('Esfuerzos de la sección', al(
-        rf"N &= {fm(N,2)}\kN,\quad V_y = {fm(Vy,2)}\kN,\quad V_z = {fm(Vz,2)}\kN",
-        rf"T &= {fm(T,3)}\kNm,\quad M_y = {fm(My,3)}\kNm,\quad M_z = {fm(Mz,3)}\kNm"),
-        'Modelo estructural (ya $\\times\\nu$)', 'Esfuerzos de la combinación y la estación que gobiernan.'))
-    d.add(paso('Tensión normal', al(
-        r"\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = " +
-        rf"\frac{{{fm(abs(N)*1e3,0)}}}{{{fm(p['A'],0)}}}+\frac{{{fm(abs(My)*1e6,0)}}}{{{fm(p['Sy'],0)}}}+\frac{{{fm(abs(Mz)*1e6,0)}}}{{{fm(p['Sz'],0)}}} = \boxed{{{fm(e['sig'],1)}\MPa}}"),
-        'Suma de valores absolutos: esquina más cargada', 'Las tres tensiones se suman en la esquina más cargada.'))
-    d.add(paso('Tensión tangencial', al(
-        r"\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = " + rf"\boxed{{{fm(e['tau'],1)}\MPa}}"),
-        'Cálculo con la tabla de secciones'))
-    d.add(paso('Tensión de comparación y factores', al(
-        r"\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = " + rf"\boxed{{{fm(e['scp'],1)}\MPa}}",
-        r"U &= \frac{\sigma_{cp}}{F_y} = " + rf"\frac{{{fm(e['scp'],1)}}}{{{fm(p['Fy'],0)}}} = \boxed{{{fm(e['U'],3)}}}",
-        r"n &= \frac{\nu}{U} = " + rf"\frac{{{fm(nu,2)}}}{{{fm(e['U'],3)}}} = \boxed{{{fm(e['n'],2)}}}"),
-        'Norma ISO 5049-1 §5.3; Decisión interna D-66',
-        'Tensión $\\times\\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.'))
-
-uc_f = []
-for st in ORDEN:
-    u = max(UC[st].values(), key=lambda v: v['ucc'])
-    uc_f.append(f"{B.NOMBRE[st]} & {u['barra']} & {ALIAS[u['pos']]} & {u['lc']} & {esc(u['eq'])} & {fm(u['uc'],3)} & {fm(u['ucc'],3)} & {fm(u['usin'],3)} & {fm(u['n'],2)}")
-d.add(r"\subsection{Control AISC 360-22: code check del modelo}" + "\n" + paso(
-    'Paso del code check al material del proyecto',
-    al(r"UC' &= UC\cdot\max\!\left(1;\ \frac{F_{y,\text{modelo}}}{F_y}\right),\quad U_{\text{sin}\,\phi} = UC'\cdot\phi,\quad n = \frac{\nu}{U_{\text{sin}\,\phi}}"),
-    'Modelo estructural (material «IRAM-IAS U 500-2592», $F_y$ 220 MPa); Decisión interna D-68',
-    'El modelo calcula con $F_y = 220$~MPa, igual que el grado TE-20 de los tubos.') +
-    tabla('Grupo & Barra & Carro & LC & Ec. & $UC$ & $UC\'$ & sin $\\phi$ & $n$', uc_f, '@{}p{4.2cm}cccccccc@{}',
-          'Mayor code check de cada grupo (casos I a III).', size='footnotesize'))
-
-# ---- fatiga
-d.add(r"\subsection{Fatiga}" + "\n" + paso('Ciclo en cada punto',
-      al(r"\sigma &= \frac{-N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\quad(\text{cuatro esquinas, tracción }+)",
-         r"\kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad U = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)}"),
-      'Norma ISO 5049-1 §7.2.2', 'Con las cargas del caso~I $\\div 1{,}5$: $\\sigma_{\\max}$ es el mayor valor absoluto entre las 7 posiciones de una misma combinación (batch; rige la combinación de mayor DCR); $\\sigma_{\\text{otro}}$, el extremo algebraico opuesto.'))
-DET = {347: 'Elemento continuo con piezas soldadas con filete', 348: 'Barra tubular soldada con filete',
-       442: 'Extremo a escuadra de una pieza soldada en sentido de la tensión', 342: 'Extremo con esquinas cortadas, radio $>$ 50 mm, cordón en 10\\,$e$'}
-for st in ORDEN:
-    f = peor_fat(st)
-    nomp = 'tracción' if f['smax'] > 0 else 'compresión'
-    comb = f"Caso I $\\div$1,5, LC {f['lc']}, carro {ALIAS[f['pos']]}, barra {f['barra']}, estación {f['est']}, esquina {ESQ[f['esq']]}"
-    d.add(chequeo(f"{B.NOMBRE[st]}: fatiga, caso {f['det']}", comb, f"$|\\sigma_{{\\max}}|={fm(abs(f['smax']),1)}\\MPa$",
-                  f"$\\sigma_D={fm(f['sD'],1)}\\MPa$", f['U']))
-    d.add(paso('Ciclo y tensión admisible', al(
-        rf"\sigma_{{\max}} &= {fm(f['smax'],1)}\MPa,\quad \sigma_{{\text{{otro}}}} = {fm(f['sotro'],1)}\MPa,\quad \kappa = {fm(f['kappa'],3)}",
-        rf"\sigma_D &= \min\!\left(\sigma_{{D,\text{{t.{'20' if f['smax']>0 else '21'}}}}}({fm(f['kappa'],2)});\ \frac{{F_y}}{{1{{,}}5}}\right) = \boxed{{{fm(f['sD'],1)}\MPa}}",
-        rf"U &= \frac{{{fm(abs(f['smax']),1)}}}{{{fm(f['sD'],1)}}} = \boxed{{{fm(f['U'],3)}}}"),
-        f"Norma ISO 5049-1 t.18 n.º {f['det']} ({f['grupo']}), curva de {nomp}, clase C; Decisión interna D-101",
-        DET[f['det']] + '.'))
-
-# gráfico
-def serie(n):
-    c = B.R9M.CURV[n]
-    return ' '.join(f"({float(k):.3f},{abs(v):.2f})" for k, v in sorted(((float(k), v) for k, v in c.items()), key=lambda t: t[0]) if v is not None)
-pts = ' '.join(f"({f['kappa']:.3f},{abs(f['smax']):.2f})" for st in ORDEN for f in [peor_fat(st)])
-d.add(r"""
-\begin{figure}[H]\centering
-\begin{tikzpicture}\begin{axis}[width=0.9\linewidth,height=7cm,xmin=-1,xmax=1,ymin=0,ymax=170,xlabel={$\kappa$},ylabel={$|\sigma|$ [MPa]},
-legend pos=north west,legend style={font=\scriptsize},grid=both,grid style={black!10}]
-\addplot[thick,ok] coordinates {""" + serie('C traccion K3') + r"""}; \addlegendentry{K3 tracción (t.20)}
-\addplot[thick,ok,dashed] coordinates {""" + serie('C compresion K3') + r"""}; \addlegendentry{K3 compresión (t.21)}
-\addplot[thick,bad] coordinates {""" + serie('C traccion K4') + r"""}; \addlegendentry{K4 tracción}
-\addplot[thick,bad,dashed] coordinates {""" + serie('C compresion K4') + r"""}; \addlegendentry{K4 compresión}
-\addplot[only marks,mark=*,mark size=1.6pt,acero] coordinates {""" + pts + r"""}; \addlegendentry{peor punto de cada grupo}
-\addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(""" + f"{R_hoy['kappa']:.3f},{abs(R_hoy['smax']):.2f}" + r""")}; \addlegendentry{extremos R-ALA y cartelas}
-\addplot[black!50,dotted,thick] coordinates {(-1,146.7) (1,146.7)}; \addlegendentry{techo tubos $220/1{,}5$}
-\end{axis}\end{tikzpicture}
-\caption{Curvas de la ISO 5049-1 (clase C, Fe 360) con los puntos verificados.}\end{figure}
+# ------------------------------------------------------------------ 11 cierre
+d.add(r"\section{Conclusiones, supuestos y pendientes}\label{sec:sup}" + rf"""
+\begin{{itemize}}[nosep]
+\item Todas las barras del puente verifican a resistencia. Gobierna el riel HEB 120: $U$ = {fm(G['U'], 2)} (AISC 360-22 H1).
+\item El tubo más exigido es el del grupo «{B.NOMBRE[next(s for s in RES if RES[s]['U'] is Utub)]}»: $U$ = {fm(Utub['U'], 2)}.
+\item El control ISO 5049-1 queda en {fm(Uiso, 2)} como máximo.
+\item Pendiente: verificación a fatiga de las barras.
+\end{{itemize}}
+""" + tabla('ID & Supuesto & Valor & Estado', [
+    'S-046 & Radios de las esquinas de los tubos & exterior $2\\,t_d$, interior $t_d$ & a verificar',
+    'S-047 & Propiedades del HEB 120 (control ISO) & tabla del perfil & a verificar',
+    'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & a verificar'],
+    '@{}lp{6.0cm}p{5.2cm}l@{}', 'Supuestos abiertos.') + r"""
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials}. IRAM-IAS U 500-2592:2005 y U 500-42:2000.
 """)
-
-# ---- extremos y propuesta
-cat = R_hoy['cat']
-d.add(r"""
-\subsection{Extremos de las chapas R-ALA y de las cartelas sobre el riel}\label{sec:prop}
-Las chapas de cierre R-ALA (entre las puntas de las alas del HEB) y las cartelas G8/G9 (bajo el ala inferior) terminan a escuadra. Sus extremos están entre dos estaciones del modelo: se toma la estación de mayor tensión, sin interpolar.
-""" + chequeo('Extremo a escuadra (hoy), caso 442', f"Caso I $\\div$1,5, LC {R_hoy['lc']}, carro {ALIAS[R_hoy['pos']]}, barra {R_hoy['barra']}, $|x|={fm(R_hoy['xe'],0)}$ mm ({esc(R_hoy['fam'])})",
-              f"$|\\sigma_{{\\max}}|={fm(abs(R_hoy['smax']),1)}\\MPa$", f"$\\sigma_D={fm(R_hoy['sD'],1)}\\MPa$", R_hoy['U'])
-    + paso('Tensión admisible K4', al(rf"\kappa &= {fm(R_hoy['kappa'],3)},\quad \sigma_D = \boxed{{{fm(R_hoy['sD'],1)}\MPa}},\quad U = \boxed{{{fm(R_hoy['U'],2)}}}"),
-           'Norma ISO 5049-1 t.18 n.º 442 (K4), t.21', 'Pieza soldada en el sentido de la tensión que termina a escuadra.')
-    + paso('Control CIRSOC 301-2018', al(rf"F_{{SR}} &= \left(\frac{{327\,C_f}}{{N}}\right)^{{0{{,}}333}} = {fm(R_hoy['FSR'],1)}\MPa,\quad \frac{{\Delta\sigma}}{{F_{{SR}}}} = \frac{{{fm(R_hoy['dsig'],1)}}}{{{fm(R_hoy['FSR'],1)}}} = {fm(R_hoy['Uc'],2)}"),
-           f"CIRSOC 301-2018 Ap.~3 ec.~(3.1), categoría E$'$ (Supuesto S-050)")
-    + r"""
-\textbf{Propuesta (sin rediseño).} Cortar los extremos con radio de transición: R~60 en las cartelas G8/G9 y R~100 en las chapas R-ALA, con el cordón llevado hasta $10\,e$ del extremo y los finales amolados. El detalle pasa al caso 342 (K3).
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.05cm,y=0.05cm]
-\begin{scope}
-\fill[black!8] (0,0) rectangle (120,12); \draw[thick] (0,0) rectangle (120,12); \node[font=\scriptsize] at (60,6) {ala del HEB};
-\draw[thick,grua] (20,12) rectangle (100,30); \node[font=\scriptsize] at (60,21) {chapa};
-\draw[bad,very thick] (100,12)--(100,30); \node[font=\scriptsize,bad,right] at (100,24) {escuadra};
-\node[font=\small\bfseries] at (60,42) {HOY (442, K4)};
-\end{scope}
-\begin{scope}[xshift=7.5cm]
-\fill[black!8] (0,0) rectangle (120,12); \draw[thick] (0,0) rectangle (120,12); \node[font=\scriptsize] at (60,6) {ala del HEB};
-\draw[thick,grua] (20,12)--(20,30)--(70,30) arc (90:0:18)--(88,12);
-\draw[ok,very thick] (70,30) arc (90:0:18); \node[font=\scriptsize,ok,right] at (88,22) {R 60 / R 100, amolado};
-\node[font=\small\bfseries] at (60,42) {PROPUESTA (342, K3)};
-\end{scope}
-\end{tikzpicture}
-\caption{Extremo de la chapa soldada sobre el riel: hoy y propuesta (esquema, sin escala).}\end{figure}
-""" + chequeo('Extremo con la propuesta, caso 342', f"Caso I $\\div$1,5, LC {R_prop['lc']}, carro {ALIAS[R_prop['pos']]}, barra {R_prop['barra']}",
-              f"$|\\sigma_{{\\max}}|={fm(abs(R_prop['smax']),1)}\\MPa$", f"$\\sigma_D={fm(R_prop['sD'],1)}\\MPa$", R_prop['U'])
-    + paso('Tensión admisible K3', al(rf"\sigma_D &= \boxed{{{fm(R_prop['sD'],1)}\MPa}},\quad U = \boxed{{{fm(R_prop['U'],2)}}}"),
-           'Norma ISO 5049-1 t.18 n.º 342 (K3), t.21; CIRSOC categoría D: ' + fm(R_prop['Uc'],2)))
-
-# ------------------------------------------------------------------ 8 supuestos
-sup = [('S-046', 'Radios de los tubos', 'ext. $2t$, int. $t$', 'Criterio de proyecto', 'a verificar'),
-       ('S-047', 'Propiedades del HEB 120', 'catálogo', 'Fabricante', 'a verificar'),
-       ('S-048', 'Corrimiento STEP--RISA', '56 mm', 'CAD', 'a verificar'),
-       ('S-050', 'Categoría CIRSOC de los extremos hoy', "E$'$", 'Interpretación', 'a verificar'),
-       ('S-U08', 'Análisis directo AISC en el modelo', 'rigidez 0,8', 'Modelo estructural', 'a verificar')]
-d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado',
-      [' & '.join(s) for s in sup], '@{}llllc@{}'))
-
-rc, err = d.compilar(AQUI / 'salida', 'memoria-puente-barras')
-print('pdflatex', rc, err[:3])
+d.compilar(AQUI / 'salida', 'memoria-puente-barras')

@@ -10,7 +10,7 @@
 %  verificaciones, una banda \chequeo por modo de falla y pasos en
 %  bloque (\paso, \pasofig). Estándar completo:
 %  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
-%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
 %
 %  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
 %   - Memoria definitiva: sin versiones previas, cambios, errores ni
@@ -137,12 +137,12 @@
 \DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
 
 % --- Datos del documento
-\newcommand{\Titulo}{Barras del puente recuperador: estática y fatiga}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Titulo}{Barras del puente recuperador: resistencia}            % p. ej. Testeras y sistema de traslación
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
-\newcommand{\TituloCorto}{Barras del puente, estática y fatiga} % para el encabezado
+\newcommand{\TituloCorto}{Barras del puente, resistencia} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
-\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -255,60 +255,58 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-Estática, todas las barras (ISO 5049-1 §5.3) & 0{,}76 & \cumple\\
-Control AISC 360-22: code check del modelo & 0{,}82 & \cumple\\
-Fatiga, barras y nudos soldados (ISO 5049-1 §7) & 0{,}92 & \cumple\\
-\textbf{Fatiga, extremos de R-ALA y cartelas sobre el riel, hoy (442)} & 1{,}46 & \nocumple\\
-Fatiga, extremos con la propuesta (342) & 0{,}92 & \cumple\\
+\textbf{Riel HEB 120, compresión y flexión (AISC H1)} & 0{,}79 & \cumple\\
+Tubos, axil, flexión, corte y torsión (AISC H1, H3) & 0{,}70 & \cumple\\
+Corte y torsión, todas las barras (AISC G, H3) & 0{,}69 & \cumple\\
+Alma del riel bajo la rueda (AISC J10.2) & 0{,}40 & \cumple\\
+Control ISO 5049-1 §5.3, todas las barras & 0{,}79 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
-Normas & ISO 5049-1:1994 (rige); AISC 360-22 (control); CIRSOC 301-2018 Ap.~3 (control)\\
-Cargas & RISA-3D V19\_V2 y V19\_Roz, contrapeso 35~kN\\
-Geometría & Modelo estructural y STEP del 7 dic 2026\\
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
+Cargas & RISA-3D V23, variantes tensores y pistón, 7 posiciones del carro, contrapeso 35~kN\\
+Geometría & Modelo estructural V23\\
 Cálculo & \texttt{memorias/puente/barras/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-047 (propiedades del HEB 120), S-048 (corrimiento STEP--RISA). Los extremos de R-ALA y de las cartelas sobre el riel no verifican hoy: la propuesta de la sección~\ref{sec:prop} requiere la aprobación de la Decisión interna D-53.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-046 (radios de los tubos), S-047 (propiedades del HEB 120), S-U08 (análisis directo del modelo).\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
 
 \section{Objeto, alcance y revisiones}
-Se verifican todas las barras del reticulado del puente recuperador a resistencia estática y a fatiga, con los esfuerzos del modelo estructural.
-
+Se verifican a resistencia todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
-\item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces horizontales y verticales, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
-\item \textbf{Nudos:} en esta memoria se verifica la tensión de la barra en el extremo soldado (fatiga de los casos 347 y 348). Las chapas, cartelas y cordones de cada nudo tienen su propia memoria.
-\item \textbf{Fuera del alcance:} postes de la unión cinta--puente (memoria propia), testeras comerciales, carro del redler, uniones abulonadas.
+\item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
+\item \textbf{Nudos y uniones:} chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
+\item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
-
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 14 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
 
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
-\begin{tabular}{@{}p{3.4cm}p{4.6cm}p{7cm}@{}}\toprule
+\begin{tabular}{@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
-ISO 5049-1:1994 & §5.3; §7.2.1; §7.2.2; t.18; t.20; t.21 & Rige: tensión de comparación y fatiga\\
-ANSI/AISC 360-22 & cap.~C, D, E, F, H; B4.2 & Control: code check del modelo; espesor de diseño de tubos\\
-CIRSOC 301-2018 & Ap.~3, ec.~(3.1), t.~3.1 & Control de fatiga de los extremos libres\\
-IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfiles F-24\\
+ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1, H3.2; J10.2, J10.3 & Rige: resistencia de las barras (LRFD)\\
+ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\nu$; control por tensión de comparación\\
+IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
-\item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). La tensión $\times\nu$ se compara con el límite de fluencia sin dividir: $U = \sigma_{cp}/F_y$. \hfill\textit{Decisión interna D-65, D-66}
-\item El control AISC usa el code check del modelo (capacidad con $\phi$). Se informa también el uso sin $\phi$: $U\cdot\phi$, con $\phi = 0{,}90$. \hfill\textit{Decisión interna D-68}
-\item Cada verificación usa los esfuerzos de una sola combinación y una sola posición del carro, sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Factor de seguridad global limpio: $n = F_y/\sigma_{cp}(\text{sin }\nu) = \nu/U$.
-\item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. No es un factor sobre los resultados. \hfill\textit{Supuesto S-U08}
-\item Fatiga: cargas de servicio $=$ caso~I $\div\,1{,}5$; un ciclo por punto dentro de cada combinación, recorriendo las 7 posiciones del carro, con $\sigma_{\max}$ y el extremo opuesto; rige la combinación de mayor DCR. \hfill\textit{Norma ISO 5049-1 §7.2.2}
-\item Techo de la tensión admisible de fatiga: $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-101}
+\item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$. ISO: tensión $\times\nu$ contra $F_y$ sin dividir. \hfill\textit{Decisión interna D-65, D-66}
+\item Cada verificación usa los esfuerzos de una sola combinación, una posición del carro y una variante del modelo, tal como salen del reporte. \hfill\textit{Decisión interna D-46, D-68}
+\item Espesor de los tubos con costura: $t_d = 0{,}93\,t$. El verificador del modelo usa el espesor nominal con esquinas vivas; por eso la capacidad de los tubos se recalcula con $t_d$ y los mismos esfuerzos. \hfill\textit{Norma AISC 360-22 B4.2}
+\item Longitud de pandeo: la del modelo, despejada de sus capacidades $\phi P_{nc}$ y $\phi P_{nt}$.
+\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 220~MPa. El acero F-24 tiene 235~MPa, así que quedan del lado seguro.
+\item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. \hfill\textit{Supuesto S-U08}
+\item Factor de seguridad global limpio: $n = \nu/(U\,\phi)$. \hfill\textit{Decisión interna D-66}
 \end{enumerate}
 
 \section{Datos de entrada}
@@ -400,287 +398,246 @@ IRAM-IAS U 500-218 / U 500-42 & t.~2 / t.~1 & Tubos grado I; chapas y perfiles F
 \end{tikzpicture}
 \caption{Elevación de un plano del reticulado (plano $z=+750$ del modelo estructural). Cotas en mm.}\label{fig:elev}\end{figure}
 
-El puente tiene 20,5~m de luz y 1,85~m de alto entre ejes de cordones, en dos mitades unidas en $x=0$. Las barras y sus secciones son las del modelo estructural; la geometría de detalle (chapas sobre el riel) sale del STEP del 7 dic 2026.
-
+El puente tiene 20,5~m de luz y 1,95~m entre ejes de cordones, en dos mitades unidas en $x=0$. Las barras y sus secciones son las del modelo estructural.
 \subsection{Materiales y secciones}
 \begin{table}[H]\centering\small
-\caption{Secciones de cálculo (mm, mm², cm³, MPa). Tubos: radio exterior $2t$, interior $t$ (Supuesto S-046); propiedades con $t_d$. HEB: $S$ fuerte / débil (Supuesto S-047).}
+\caption{Secciones de cálculo de los tubos (mm, mm², cm³), con radio exterior $2\,t_d$ e interior $t_d$ (Supuesto S-046).}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
-Perfil & $b$ & $t$ & $t_d=0{,}93\,t$ & $A$ & $S$ & $W_t$ & $F_y$\\\midrule
-80$\times$80$\times$6.35 & 80 & 6{,}35 & 5{,}91 & 1\,658 & 36{,}9 & 64{,}8 & 205\\
-50$\times$50$\times$4.75 & 50 & 4{,}75 & 4{,}42 & 755 & 10{,}1 & 18{,}4 & 205\\
-120$\times$120$\times$6.35 & 120 & 6{,}35 & 5{,}91 & 2\,611 & 92{,}7 & 153{,}8 & 205\\
-HEB 120 & 120 & 11 (ala) & 11 & 3\,400 & 144{,}0 / 52{,}9 & 12{,}6 & 235\\
+Tubo & $t$ & $t_d$ & $A$ & $r$ & $Z$ & $C$ & $h/t_d$\\\midrule
+80$\times$80$\times$6,35 & 6{,}35 & 5{,}91 & 1\,658 & 29{,}8 & 45{,}9 & 64{,}0 & 10{,}5\\
+50$\times$50$\times$4,75 & 4{,}75 & 4{,}42 & 755 & 18{,}3 & 12{,}9 & 18{,}0 & 8{,}3\\
+120$\times$120$\times$6,35 & 6{,}35 & 5{,}91 & 2\,611 & 46{,}2 & 110{,}8 & 153{,}0 & 17{,}3\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}[nosep]
-\item Tubos sin costura IRAM-IAS U 500-218 grado~I: $F_y = 205$~MPa, $F_u = 310$~MPa; espesor de diseño $t_d = 0{,}93\,t$. \hfill\textit{Decisión interna D-94; AISC 360-22 B4.2}
-\item Riel HEB 120 y chapas F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa hasta 16~mm, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
-\item Soldaduras de calidad especial (K3 de la ISO), electrodo E70. \hfill\textit{Decisión interna D-94}
+\item Tubos con costura TE-20 (IRAM-IAS U 500-2592): $F_y = 220$~MPa, $F_u = 310$~MPa. \hfill\textit{Decisión interna D-119}
+\item Riel HEB 120, F-24 (IRAM-IAS U 500-42): $F_y = 235$~MPa, $F_u = 360$~MPa. \hfill\textit{Decisión interna D-94}
+\item Propiedades del HEB 120 para el control ISO: $A$ = 3\,400~mm². \hfill\textit{Supuesto S-047}
 \end{itemize}
-
-\subsection{Ciclos de carga}
-\paso{Número de ciclos en la vida}{Cada pasada (excavación y avance del puente) y cada arranque del puente cuentan como un ciclo. La norma no tiene clase por encima de C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= N_{\text{pasadas}} + N_{\text{arranques}} = 4{,}88\times10^5 + 1{,}70\times10^6 = \boxed{2{,}19\times10^6} > 6\times10^5 \;\Rightarrow\; \text{clase C}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-TR9 (requisitos R-01 a R-16); Norma ISO 5049-1 §7.2.1}
-\subsection{Nomenclatura}\begin{table}[H]\centering\small
-\begin{tabular}{@{}llp{7cm}l@{}}\toprule
-Símbolo & Unidad & Significado & Origen\\\midrule
-$N, V_y, V_z$ & kN & Axil (compresión $+$) y cortes de la sección & Modelo estructural\\
-$T, M_y, M_z$ & kN\,m & Torsor y momentos flectores de la sección & Modelo estructural\\
-$A, S_y, S_z$ & mm², mm³ & Área y módulos resistentes & Cálculo (tabla de secciones)\\
-$A_{vy}, A_{vz}, W_t$ & mm², mm³ & Áreas de corte y módulo de torsión & Cálculo (tabla de secciones)\\
-$\sigma, \tau$ & MPa & Tensión normal y tangencial & Cálculo\\
-$\sigma_{cp}$ & MPa & Tensión de comparación & ISO 5049-1 §5.3\\
-$F_y$ & MPa & Límite de fluencia & Decisión interna D-94\\
-$\nu$ & -- & Coeficiente del caso de carga (1,5 / 1,33 / 1,2) & ISO 5049-1 §5.3\\
-$U$ & -- & Relación demanda/capacidad (DCR) & Cálculo\\
-$n$ & -- & Factor de seguridad global sin factores ($\nu/U$) & Cálculo\\
-$UC$ & -- & Code check AISC 360-22 del modelo (con $\phi$) & Modelo estructural\\
-$\kappa$ & -- & Relación de tensiones del ciclo & ISO 5049-1 §7.2.2\\
-$\sigma_D$ & MPa & Tensión admisible de fatiga & ISO 5049-1 t.20, t.21\\
-$N$ & ciclos & Ciclos en la vida & Decisión interna D-TR9\\
+\section{Nomenclatura}\begin{table}[H]\centering\footnotesize
+\begin{tabular}{@{}p{2.7cm}p{7.0cm}p{2.2cm}p{3.2cm}@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$N$ ($P_r$) & Fuerza axial; compresión positiva & kN & Modelo estructural\\
+$V_y, V_z, T$ & Cortes y momento torsor & kN; kN\,m & Modelo estructural\\
+$M_y, M_z$ & Momentos flectores & kN\,m & Modelo estructural\\
+$t_d$ & Espesor de diseño del tubo, $0{,}93\,t$ & mm & AISC B4.2\\
+$A, r, Z$ & Área, radio de giro y módulo plástico & mm², mm, mm³ & Cálculo\\
+$C$ & Constante de torsión del tubo & mm³ & AISC H3.1\\
+$L_c$ & Longitud de pandeo & mm & Modelo estructural\\
+$F_e, F_n$ & Tensión de pandeo elástico y nominal & MPa & AISC E3\\
+$P_c, M_c, V_c, T_c$ & Resistencias de diseño ($\phi R_n$) & kN; kN\,m & AISC D2, E3, F7, G4, H3\\
+$\sigma, \tau, \sigma_{cp}$ & Tensión normal, tangencial y de comparación & MPa & ISO 5049-1 §5.3\\
+$\nu$ & Coeficiente del caso de carga & --- & ISO 5049-1\\
+$R, R_n$ & Reacción de una rueda; resistencia nominal del alma & kN & Modelo estructural; AISC J10\\
+$t_w, t_f, k, l_b$ & Alma, ala y raíz del HEB; largo de apoyo & mm & Perfil; AISC J10\\
+$U$ & Relación demanda/capacidad (DCR) & --- & Cálculo\\
+$n$ & Factor de seguridad global limpio & --- & D-66\\
 \bottomrule\end{tabular}\end{table}
 
 \section{Resumen de verificaciones}
-\begin{table}[H]\centering\small
-\caption{Peor punto de cada grupo. Estática: ISO 5049-1 §5.3; control AISC: code check del modelo. Fatiga: ISO 5049-1 §7, clase C.}
-\begin{tabular}{@{}p{5.2cm}cccccc@{}}\toprule
-Grupo & Caso & $U$ ISO & $UC$ AISC & Detalle & $U$ fatiga & Estado\\\midrule
-Riel HEB 120 (cordón superior) & I & 0{,}76 & 0{,}82 & 347 & 0{,}92 & \cumple\\
-Cordón inferior 120×120 & I & 0{,}70 & 0{,}67 & 347 & 0{,}88 & \cumple\\
-Transversales 80×80 & II & 0{,}63 & 0{,}57 & 348 & 0{,}32 & \cumple\\
-Montantes 50×50 & I & 0{,}40 & 0{,}42 & 348 & 0{,}71 & \cumple\\
-Cruces horizontales 50×50 & I & 0{,}39 & 0{,}41 & 348 & 0{,}45 & \cumple\\
-Columnas 80×80 & III & 0{,}34 & 0{,}36 & 348 & 0{,}30 & \cumple\\
-Refuerzo de extremo 80×80 & I & 0{,}33 & 0{,}39 & 348 & 0{,}33 & \cumple\\
-Diagonales Pratt 80×80 & I & 0{,}33 & 0{,}34 & 348 & 0{,}51 & \cumple\\
-Cruces verticales 80×80 & I & 0{,}22 & 0{,}15 & 348 & 0{,}22 & \cumple\\
-Columnas 50×50 & II & 0{,}19 & 0{,}27 & 348 & 0{,}23 & \cumple\\
-Salientes 50×50 & III & 0{,}15 & 0{,}12 & 348 & 0{,}13 & \cumple\\
-\textbf{Riel HEB: extremos R-ALA y cartelas, hoy} & -- & -- & -- & 442 & \textbf{1{,}46} & \nocumple\\
-Riel HEB: extremos con la propuesta & -- & -- & -- & 342 & 0{,}92 & \cumple\\
+Una fila por grupo de barras: la barra, la combinación y la posición del carro con mayor uso, buscadas entre las 14 corridas.
+\begin{table}[H]\centering\footnotesize
+\caption{Resumen: $U$ interacción AISC (H1 o H3); $U_{V,T}$ corte y torsión; $U_{ISO}$ control. La fila en negrita gobierna.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.9cm}lccccl@{}}\toprule
+Grupo & Barra y combinación & Ec. & $U$ & $U_{V,T}$ & $U_{ISO}$ & $n$ & Estado\\\midrule
+\textbf{Riel HEB 120 (cordón superior)} & M428 · LC 13 (I) · RD-CI, tensores & H1-1a & \textbf{0{,}79} & 0{,}69 & 0{,}79 & 2{,}10 & \cumple\\
+Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & H1-1a & 0{,}70 & 0{,}15 & 0{,}66 & 2{,}38 & \cumple\\
+Transversales 80×80 & M42 · LC 34 (II) · RD-CI, pistón & H3-6 & 0{,}60 & 0{,}50 & 0{,}59 & 2{,}47 & \cumple\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, pistón & H1-1a & 0{,}47 & 0{,}02 & 0{,}39 & 3{,}55 & \cumple\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, pistón & H1-1a & 0{,}46 & 0{,}02 & 0{,}39 & 3{,}66 & \cumple\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & H1-1a & 0{,}44 & 0{,}02 & 0{,}36 & 3{,}77 & \cumple\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & H1-1a & 0{,}39 & 0{,}02 & 0{,}33 & 3{,}81 & \cumple\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & H1-1a & 0{,}28 & 0{,}01 & 0{,}18 & 5{,}19 & \cumple\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & H1-1b & 0{,}20 & 0{,}13 & 0{,}25 & 8{,}53 & \cumple\\
+Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & H1-1b & 0{,}13 & 0{,}02 & 0{,}18 & 12{,}84 & \cumple\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & H1-1b & 0{,}11 & 0{,}01 & 0{,}12 & 15{,}47 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Conclusión.} Todas las barras verifican a estática y a fatiga en su sección corriente y en sus extremos soldados. Los extremos a escuadra de las chapas R-ALA y de las cartelas G8/G9 soldadas al riel HEB no verifican a fatiga (caso 442). Con la terminación de la sección~\ref{sec:prop} (radio y cordones amolados, caso 342) verifican.
-
 \section{Demanda}
-\subsection{Combinaciones y factores}
+Esfuerzos $\times\nu$ de la combinación que gobierna cada grupo, en la sección de reporte indicada (1 a 5 a lo largo de la barra).
+\begin{table}[H]\centering\scriptsize
+\caption{Esfuerzos de cálculo (kN, kN\,m; compresión positiva).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}crrrrrr@{}}\toprule
+Grupo & Barra y combinación & Sec. & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$\\\midrule
+Riel HEB 120 (cordón superior) & M428 · LC 13 (I) · RD-CI, tensores & 4 & 254{,}40 & 24{,}82 & -0{,}19 & 0{,}00 & -0{,}20 & -10{,}97\\
+Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & 5 & -323{,}18 & 17{,}52 & 2{,}20 & -0{,}06 & 0{,}20 & -1{,}63\\
+Transversales 80×80 & M42 · LC 34 (II) · RD-CI, pistón & 1 & 6{,}04 & 13{,}78 & 12{,}31 & 2{,}59 & -1{,}63 & 1{,}36\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, pistón & 5 & 98{,}37 & 0{,}61 & 0{,}16 & 0{,}01 & 0{,}21 & -0{,}80\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, pistón & 5 & 52{,}22 & 0{,}23 & -0{,}01 & 0{,}00 & -0{,}01 & -0{,}15\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & 5 & 45{,}13 & 0{,}09 & 0{,}12 & -0{,}01 & 0{,}07 & -0{,}12\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 5 & 102{,}42 & -0{,}17 & 0{,}21 & 0{,}04 & 0{,}37 & 0{,}06\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & 5 & 22{,}55 & -0{,}06 & -0{,}03 & -0{,}01 & -0{,}03 & 0{,}06\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 1 & 52{,}72 & -0{,}22 & 0{,}62 & 0{,}00 & -0{,}65 & -0{,}23\\
+Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & 1 & 33{,}78 & -0{,}51 & -0{,}13 & -0{,}04 & 0{,}14 & -0{,}53\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 5 & 7{,}20 & -0{,}09 & -0{,}08 & -0{,}00 & -0{,}10 & 0{,}07\\
+\bottomrule\end{tabular}\end{table}
+\section{Resistencia de las secciones tubulares}\paso{Clasificación}{La pared más esbelta de los tres tubos cumple el límite más exigente (ala en flexión): sección compacta, sin pandeo local.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{h}{t_d} &\le 17{,}3 \;<\; 1{,}12\sqrt{E/F_y} = 33{,}8\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~B4.1a, t.~B4.1b}
+\paso{Tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= \phi\,F_y\,A,\qquad \phi = 0{,}90\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2 (D2-1)}
+\paso{Flexión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c &= \phi\,F_y\,Z,\qquad \phi = 0{,}90\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F7.1 (F7-1)}
+\paso{Corte}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_c &= \phi\cdot0{,}6\,F_y\,(2\,h\,t_d)\,C_{v2},\qquad C_{v2} = 1\end{aligned}$\par\vspace{2pt}}{AISC 360-22 G4 (G4-1)}
+\paso{Torsión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C &= 2(B-t_d)^2t_d - 4{,}5(4-\pi)\,t_d^3,\qquad T_c = \phi\cdot0{,}6\,F_y\,C\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.1 (H3-1, H3-3)}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}lccl@{}}\toprule
-Combinaciones del modelo & Caso ISO & $\nu$ & Uso\\\midrule
-LC 8--17 & I & 1,5 & Estática y fatiga ($\div 1{,}5$)\\
-LC 18--53 y 97--132 & II & 1,33 & Estática (con rozamiento cinta--puente $\pm$)\\
-LC 54--68 & III & 1,2 & Estática\\
+\caption{Resistencias de diseño con $t_d$ (kN, kN\,m). Las dos últimas columnas son las que usa el verificador del modelo, con espesor nominal.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$ & $P_c$ modelo & $M_c$ modelo\\\midrule
+80$\times$80$\times$6,35 & 328 & 9{,}09 & 87 & 7{,}61 & 370 & 10{,}26\\
+50$\times$50$\times$4,75 & 150 & 2{,}55 & 39 & 2{,}14 & 170 & 2{,}90\\
+120$\times$120$\times$6,35 & 517 & 21{,}94 & 144 & 18{,}17 & 572 & 24{,}38\\
+\bottomrule\end{tabular}\end{table}
+\section{Verificaciones por grupo de barras}
+\needspace{17\baselineskip}\subsection{Riel HEB 120 (cordón superior)}
+\chequeo{Interacción de esfuerzos}{M428 · LC 13 (I) · RD-CI, tensores}{$N$ = 254{,}4~kN}{$P_c$ = 560~kN}{0{,}79}{\okbox}
+\paso{Capacidades del modelo}{Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 220~MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 560{,}2\kN,\qquad M_{cy} = 16{,}97\kNm,\qquad M_{cz} = 33{,}73\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (verificador AISC 360-22, con $\phi$)}
+\paso{Interacción}{Riel en compresión y flexión en los dos planos. El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}054.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{254{,}4}{560{,}2} = 0{,}454,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}20}{16{,}97}+\frac{10{,}97}{33{,}73} = 0{,}337\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}054 = (0{,}454+\tfrac89\cdot0{,}337)\cdot1{,}054 = \boxed{0{,}794}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}794\cdot0{,}90} = 2{,}10\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Cordón inferior 120×120}
+\chequeo{Interacción de esfuerzos}{M640 · LC 8 (I) · RI-CD, tensores}{$N$ = -323{,}2~kN}{$P_c$ = 517~kN}{0{,}70}{\okbox}
+\paso{Tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 0{,}90\cdot220\cdot2\,611 = \boxed{517{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2-1}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{323{,}2}{517{,}0} = 0{,}625,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}20+1{,}63}{21{,}94} = 0{,}084,\qquad \frac{T_r}{T_c} = \frac{0{,}06}{18{,}17} = 0{,}003\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}625+\tfrac89\cdot0{,}084 = \boxed{0{,}699}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}699\cdot0{,}90} = 2{,}38\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Transversales 80×80}
+\chequeo{Interacción de esfuerzos}{M42 · LC 34 (II) · RD-CI, pistón}{$N$ = 6{,}0~kN}{$P_c$ = 292~kN}{0{,}60}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,487}{29{,}8} = 49{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 793\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 195{,}9\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{292{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor supera el 20 \% de su resistencia: rige la interacción con corte y torsión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{6{,}0}{292{,}3} = 0{,}021,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{1{,}63+1{,}36}{9{,}09} = 0{,}329,\qquad \frac{T_r}{T_c} = \frac{2{,}59}{7{,}61} = 0{,}341\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{M_r}{M_c}+\left(\frac{V_r}{V_c}+\frac{T_r}{T_c}\right)^2 = 0{,}021+0{,}329+(0{,}158+0{,}341)^2 = \boxed{0{,}598}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}598\cdot0{,}90} = 2{,}47\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.2 (H3-6)}
+\needspace{17\baselineskip}\subsection{Refuerzo de extremo 80×80}
+\chequeo{Interacción de esfuerzos}{M272 · LC 8 (I) · IZQ, pistón}{$N$ = 98{,}4~kN}{$P_c$ = 266~kN}{0{,}47}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{2\,004}{29{,}8} = 67{,}2,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 437\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 178{,}2\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{265{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{98{,}4}{265{,}9} = 0{,}370,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}21+0{,}80}{9{,}09} = 0{,}111,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{7{,}61} = 0{,}001\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}370+\tfrac89\cdot0{,}111 = \boxed{0{,}469}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}469\cdot0{,}90} = 3{,}55\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Montantes 50×50}
+\chequeo{Interacción de esfuerzos}{M450 · LC 12 (I) · CEN, pistón}{$N$ = 52{,}2~kN}{$P_c$ = 131~kN}{0{,}46}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{967}{18{,}3} = 52{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 705\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 193{,}1\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{131{,}2\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}002.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}2}{131{,}2} = 0{,}398,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}01+0{,}15}{2{,}55} = 0{,}064,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}000\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}002 = (0{,}398+\tfrac89\cdot0{,}064)\cdot1{,}002 = \boxed{0{,}456}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}456\cdot0{,}90} = 3{,}66\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Cruces horizontales 50×50}
+\chequeo{Interacción de esfuerzos}{M317 · LC 8 (I) · RD-CI, tensores}{$N$ = 45{,}1~kN}{$P_c$ = 120~kN}{0{,}44}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,259}{18{,}3} = 68{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 416\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 176{,}3\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{119{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{45{,}1}{119{,}8} = 0{,}377,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}07+0{,}12}{2{,}55} = 0{,}073,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}005\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}001 = (0{,}377+\tfrac89\cdot0{,}073)\cdot1{,}001 = \boxed{0{,}442}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}442\cdot0{,}90} = 3{,}77\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Diagonales Pratt 80×80}
+\chequeo{Interacción de esfuerzos}{M463 · LC 31 (II) · DER, tensores}{$N$ = 102{,}4~kN}{$P_c$ = 296~kN}{0{,}39}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,403}{29{,}8} = 47{,}0,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 892\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 198{,}4\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{296{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{102{,}4}{296{,}0} = 0{,}346,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}37+0{,}06}{9{,}09} = 0{,}048,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}005\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}346+\tfrac89\cdot0{,}048 = \boxed{0{,}388}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}388\cdot0{,}90} = 3{,}81\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Columnas 50×50}
+\chequeo{Interacción de esfuerzos}{M6 · LC 109 (II) · DER, tensores}{$N$ = 22{,}6~kN}{$P_c$ = 89~kN}{0{,}28}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,934}{18{,}3} = 105{,}8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 176\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 130{,}5\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{88{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{22{,}6}{88{,}7} = 0{,}254,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}03+0{,}06}{2{,}55} = 0{,}034,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}003\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}254+\tfrac89\cdot0{,}034 = \boxed{0{,}285}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}285\cdot0{,}90} = 5{,}19\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\needspace{17\baselineskip}\subsection{Columnas 80×80}
+\chequeo{Interacción de esfuerzos}{M24 · LC 17 (I) · IZQ, tensores}{$N$ = 52{,}7~kN}{$P_c$ = 270~kN}{0{,}20}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,934}{29{,}8} = 64{,}8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 469\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 180{,}8\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{269{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}7}{269{,}8} = 0{,}195,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}65+0{,}23}{9{,}09} = 0{,}096,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{7{,}61} = 0{,}000\\[2pt]
+U &= \frac{P_r}{P_c} = \boxed{0{,}195}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}195\cdot0{,}90} = 8{,}53\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\needspace{17\baselineskip}\subsection{Cruces verticales 80×80}
+\chequeo{Interacción de esfuerzos}{M210 · LC 13 (I) · IZQ, tensores}{$N$ = 33{,}8~kN}{$P_c$ = 304~kN}{0{,}13}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,208}{29{,}8} = 40{,}5,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 1\,203\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 203{,}8\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{304{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{33{,}8}{304{,}0} = 0{,}111,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}14+0{,}53}{9{,}09} = 0{,}074,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}006\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0{,}111+0{,}074 = \boxed{0{,}130}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}130\cdot0{,}90} = 12{,}84\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\needspace{17\baselineskip}\subsection{Salientes 50×50}
+\chequeo{Interacción de esfuerzos}{M477 · LC 14 (I) · IZQ, tensores}{$N$ = 7{,}2~kN}{$P_c$ = 87~kN}{0{,}11}{\okbox}
+\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,974}{18{,}3} = 108{,}0,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 169\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 127{,}7\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{86{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{7{,}2}{86{,}8} = 0{,}083,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}10+0{,}07}{2{,}55} = 0{,}066,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}001\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0{,}083+0{,}066 = \boxed{0{,}108}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}108\cdot0{,}90} = 15{,}47\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\section{Alma del riel bajo la rueda del carro}\chequeo{Fuerza concentrada en el ala del riel}{N43 · LC 12 (I) · IZQ, tensores}{70{,}3~kN}{175{,}7~kN}{0{,}40}{\okbox}
+\paso{Fluencia local del alma}{HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). La rueda está a más de una altura de perfil del extremo del riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= F_y\,t_w\,(5k+l_b) = 235\cdot6{,}5\cdot(5\cdot23+0) = 175{,}7\kN,\qquad \phi = 1{,}00\\[2pt]
+U &= \frac{R}{\phi R_n} = \frac{70{,}3}{175{,}7} = \boxed{0{,}400}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2 (J10-2)}
+\paso{Aplastamiento (pandeo local) del alma}{$l_b = 0$, $d = 120$, $t_f = 11$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 0{,}80\,t_w^2\left[1+3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1{,}5}\right]\sqrt{\frac{E\,F_y\,t_f}{t_w}} = 301{,}4\kN,\qquad \phi = 0{,}75\\[2pt]
+U &= \frac{70{,}3}{0{,}75\cdot301{,}4} = \boxed{0{,}311}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.3 (J10-4)}
+\section{Corte y torsión}\paso{Uso por corte y torsión}{En el riel, la torsión se toma en torsión uniforme.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{tubos:}\quad U_{V,T} &= \frac{V_r}{V_c}+\frac{T_r}{T_c}\\[2pt]
+\text{riel HEB:}\quad U_{V,T} &= \frac{\tau}{\phi\cdot0{,}6\,F_y},\qquad \tau = \max\!\left(\frac{V_y}{A_{vy}},\frac{V_z}{A_{vz}}\right)+\frac{T}{W_t}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 G4, H3.2; H3.3 (H3-8)}
+\begin{table}[H]\centering\footnotesize
+\caption{Corte y torsión: el caso más exigido de cada grupo.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}p{5.4cm}rrcl@{}}\toprule
+Grupo & Barra y combinación & $V$ [kN] & $T$ [kN\,m] & $U_{V,T}$ & Estado\\\midrule
+Riel HEB 120 (cordón superior) & M643 · LC 11 (I) · RI-CD, tensores & 30{,}6 & 0{,}60 & 0{,}69 & \cumple\\
+Cordón inferior 120×120 & M639 · LC 11 (I) · DER-C, tensores & 20{,}5 & 0{,}11 & 0{,}15 & \cumple\\
+Transversales 80×80 & M42 · LC 35 (II) · RD-CI, pistón & 13{,}7 & 2{,}60 & 0{,}50 & \cumple\\
+Refuerzo de extremo 80×80 & M272 · LC 101 (II) · IZQ-C, tensores & 0{,}5 & 0{,}06 & 0{,}02 & \cumple\\
+Montantes 50×50 & M372 · LC 12 (I) · IZQ-C, tensores & 0{,}6 & 0{,}01 & 0{,}02 & \cumple\\
+Cruces horizontales 50×50 & M219 · LC 12 (I) · IZQ, tensores & 0{,}1 & 0{,}03 & 0{,}02 & \cumple\\
+Diagonales Pratt 80×80 & M262 · LC 13 (I) · DER-C, tensores & 1{,}2 & 0{,}06 & 0{,}02 & \cumple\\
+Columnas 50×50 & M15 · LC 22 (II) · CEN, tensores & 0{,}0 & 0{,}01 & 0{,}01 & \cumple\\
+Columnas 80×80 & M632 · LC 39 (II) · RD-CI, tensores & 6{,}0 & 0{,}48 & 0{,}13 & \cumple\\
+Cruces verticales 80×80 & M209 · LC 18 (II) · IZQ-C, tensores & 0{,}8 & 0{,}08 & 0{,}02 & \cumple\\
+Salientes 50×50 & M481 · LC 23 (II) · DER, pistón & 0{,}0 & 0{,}01 & 0{,}01 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\section{Control lado a lado: ISO 5049-1}\paso{Tensión de comparación}{Tensión elástica en la esquina más exigida, con los esfuerzos $\times\nu$. No incluye el pandeo, que cubre la AISC.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z},\qquad \sigma_{cp} = \sqrt{\sigma^2+3\tau^2}\\[2pt]
+U_{ISO} &= \frac{\sigma_{cp}}{F_y},\qquad n = \frac{\nu}{U_{ISO}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
+\begin{table}[H]\centering\footnotesize
+\caption{Control ISO por grupo (MPa).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}p{5.0cm}rrrrccl@{}}\toprule
+Grupo & Barra y combinación & $\sigma$ & $\tau$ & $\sigma_{cp}$ & $F_y$ & $U$ & $n$ & Estado\\\midrule
+Riel HEB 120 (cordón superior) & M644 · LC 12 (I) · RI-CD, tensores & 110 & 87 & 187 & 235 & 0{,}79 & 1{,}89 & \cumple\\
+Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & 144 & 14 & 146 & 220 & 0{,}66 & 2{,}27 & \cumple\\
+Transversales 80×80 & M42 · LC 34 (II) · RD-CI, pistón & 85 & 57 & 130 & 220 & 0{,}59 & 2{,}26 & \cumple\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, tensores & 87 & 1 & 87 & 220 & 0{,}39 & 3{,}80 & \cumple\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, tensores & 85 & 1 & 86 & 220 & 0{,}39 & 3{,}86 & \cumple\\
+Cruces horizontales 50×50 & M336 · LC 12 (I) · CEN, tensores & 80 & 1 & 80 & 220 & 0{,}36 & 4{,}15 & \cumple\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 74 & 1 & 74 & 220 & 0{,}33 & 3{,}98 & \cumple\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & 38 & 0 & 39 & 220 & 0{,}18 & 7{,}60 & \cumple\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 56 & 1 & 56 & 220 & 0{,}25 & 5{,}94 & \cumple\\
+Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & 39 & 1 & 39 & 220 & 0{,}18 & 8{,}52 & \cumple\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 26 & 0 & 26 & 220 & 0{,}12 & 12{,}55 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\section{Comparación con el verificador del modelo}\begin{table}[H]\centering\footnotesize
+\caption{Máximo del verificador del modelo y máximo de esta memoria.}
+\begin{tabular}{@{}p{4.4cm}p{6.0cm}cc@{}}\toprule
+Grupo & Barra y combinación del máximo del modelo & Uso del modelo & Uso de esta memoria\\\midrule
+Riel HEB 120 (cordón superior) & M428 · LC 13 (I) · RD-CI, tensores & 0{,}794 & 0{,}794\\
+Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & 0{,}632 & 0{,}699\\
+Transversales 80×80 & M42 · LC 30 (II) · RD-CI, pistón & 0{,}532 & 0{,}598\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, tensores & 0{,}414 & 0{,}469\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, tensores & 0{,}399 & 0{,}456\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & 0{,}386 & 0{,}442\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 0{,}343 & 0{,}388\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & 0{,}246 & 0{,}285\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 0{,}172 & 0{,}195\\
+Cruces verticales 80×80 & M210 · LC 10 (I) · IZQ, tensores & 0{,}115 & 0{,}130\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 0{,}094 & 0{,}108\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}[nosep]
-\item Siete posiciones del carro (IZQ, IZQ-C, RD-CI, CEN, RI-CD, DER-C, DER), contrapeso 35~kN. \hfill\textit{Modelo estructural V19\_V2, Decisión interna D-67}
-\item Estática: corridas V19\_Roz $=$ V19\_V2 $+$ rozamiento cinta--puente (BLC~41). El caso~I es idéntico en ambas. \hfill\textit{Decisión interna D-70}
-\item Esfuerzos de la sección en las cinco estaciones de cada barra, tal como salen del reporte. \hfill\textit{Normas §6.8}
+\item En los tubos, el espesor de diseño $0{,}93\,t$ y las esquinas redondeadas bajan la capacidad cerca del 11\,\%. El uso sube en la misma medida.
+\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en 426412 casos; el 99\,\% difiere menos de 0{,}032. Donde el modelo da más, se adopta la relación entre ambos valores.
 \end{itemize}
-\section{Verificaciones}
-\subsection{Resistencia estática}
-\chequeo{Riel HEB 120 (cordón superior): tensión de comparación}{Caso I, LC 11, carro RI-CD, barra M644, estación 5}{$\sigma_{cp}=178{,}3\MPa$}{$F_y=235\MPa$}{0{,}76}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 297{,}61\kN,\quad V_y = 29{,}53\kN,\quad V_z = -2{,}09\kN\\[2pt]
-T &= -0{,}574\kNm,\quad M_y = -0{,}174\kNm,\quad M_z = -1{,}952\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{297\,605}{3\,400}+\frac{174\,000}{52\,900}+\frac{1\,952\,000}{144\,000} = \boxed{104{,}4\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{83{,}5\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{178{,}3\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{178{,}3}{235} = \boxed{0{,}759}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}759} = \boxed{1{,}98}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Cordón inferior 120×120: tensión de comparación}{Caso I, LC 8, carro RI-CD, barra M640, estación 5}{$\sigma_{cp}=143{,}1\MPa$}{$F_y=205\MPa$}{0{,}70}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= -318{,}61\kN,\quad V_y = 16{,}75\kN,\quad V_z = 1{,}90\kN\\[2pt]
-T &= -0{,}053\kNm,\quad M_y = 0{,}176\kNm,\quad M_z = -1{,}610\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{318\,612}{2\,611}+\frac{176\,000}{92\,702}+\frac{1\,610\,000}{92\,702} = \boxed{141{,}3\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{13{,}2\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{143{,}1\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{143{,}1}{205} = \boxed{0{,}698}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}698} = \boxed{2{,}15}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Transversales 80×80: tensión de comparación}{Caso II, LC 34, carro RD-CI, barra M42, estación 1}{$\sigma_{cp}=128{,}7\MPa$}{$F_y=205\MPa$}{0{,}63}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 11{,}98\kN,\quad V_y = 13{,}71\kN,\quad V_z = 12{,}31\kN\\[2pt]
-T &= 2{,}583\kNm,\quad M_y = -1{,}620\kNm,\quad M_z = 1{,}206\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{11\,978}{1\,658}+\frac{1\,620\,000}{36\,855}+\frac{1\,206\,000}{36\,855} = \boxed{83{,}9\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{56{,}4\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{128{,}7\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{128{,}7}{205} = \boxed{0{,}628}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}33}{0{,}628} = \boxed{2{,}12}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Montantes 50×50: tensión de comparación}{Caso I, LC 11, carro CEN, barra M450, estación 5}{$\sigma_{cp}=82{,}6\MPa$}{$F_y=205\MPa$}{0{,}40}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 51{,}11\kN,\quad V_y = 0{,}23\kN,\quad V_z = 0{,}04\kN\\[2pt]
-T &= 0{,}004\kNm,\quad M_y = 0{,}001\kNm,\quad M_z = -0{,}149\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{51\,114}{755}+\frac{1\,000}{10\,090}+\frac{149\,000}{10\,090} = \boxed{82{,}6\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{0{,}8\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{82{,}6\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{82{,}6}{205} = \boxed{0{,}403}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}403} = \boxed{3{,}72}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Cruces horizontales 50×50: tensión de comparación}{Caso I, LC 10, carro RI-CD, barra M344, estación 5}{$\sigma_{cp}=79{,}7\MPa$}{$F_y=205\MPa$}{0{,}39}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 41{,}58\kN,\quad V_y = -0{,}23\kN,\quad V_z = -0{,}17\kN\\[2pt]
-T &= 0{,}017\kNm,\quad M_y = -0{,}121\kNm,\quad M_z = 0{,}127\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{41\,581}{755}+\frac{121\,000}{10\,090}+\frac{127\,000}{10\,090} = \boxed{79{,}6\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{1{,}5\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{79{,}7\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{79{,}7}{205} = \boxed{0{,}389}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}389} = \boxed{3{,}86}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Columnas 80×80: tensión de comparación}{Caso III, LC 55, carro IZQ, barra M24, estación 1}{$\sigma_{cp}=70{,}0\MPa$}{$F_y=205\MPa$}{0{,}34}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 83{,}68\kN,\quad V_y = -0{,}24\kN,\quad V_z = 0{,}46\kN\\[2pt]
-T &= -0{,}004\kNm,\quad M_y = -0{,}505\kNm,\quad M_z = -0{,}215\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{83\,679}{1\,658}+\frac{505\,000}{36\,855}+\frac{215\,000}{36\,855} = \boxed{70{,}0\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{0{,}6\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{70{,}0\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{70{,}0}{205} = \boxed{0{,}342}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}20}{0{,}342} = \boxed{3{,}51}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Refuerzo de extremo 80×80: tensión de comparación}{Caso I, LC 8, carro IZQ, barra M272, estación 5}{$\sigma_{cp}=68{,}2\MPa$}{$F_y=205\MPa$}{0{,}33}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 92{,}14\kN,\quad V_y = 0{,}15\kN,\quad V_z = 0{,}12\kN\\[2pt]
-T &= 0{,}020\kNm,\quad M_y = 0{,}174\kNm,\quad M_z = -0{,}289\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{92\,144}{1\,658}+\frac{174\,000}{36\,855}+\frac{289\,000}{36\,855} = \boxed{68{,}1\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{0{,}5\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{68{,}2\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{68{,}2}{205} = \boxed{0{,}332}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}332} = \boxed{4{,}51}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Diagonales Pratt 80×80: tensión de comparación}{Caso I, LC 11, carro IZQ-C, barra M373, estación 5}{$\sigma_{cp}=67{,}3\MPa$}{$F_y=205\MPa$}{0{,}33}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 70{,}13\kN,\quad V_y = 0{,}66\kN,\quad V_z = -0{,}14\kN\\[2pt]
-T &= 0{,}047\kNm,\quad M_y = -0{,}113\kNm,\quad M_z = -0{,}806\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{70\,131}{1\,658}+\frac{113\,000}{36\,855}+\frac{806\,000}{36\,855} = \boxed{67{,}2\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{1{,}5\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{67{,}3\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{67{,}3}{205} = \boxed{0{,}328}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}328} = \boxed{4{,}57}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Cruces verticales 80×80: tensión de comparación}{Caso I, LC 13, carro IZQ, barra M210, estación 1}{$\sigma_{cp}=45{,}3\MPa$}{$F_y=205\MPa$}{0{,}22}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 49{,}42\kN,\quad V_y = -0{,}35\kN,\quad V_z = -0{,}12\kN\\[2pt]
-T &= -0{,}041\kNm,\quad M_y = 0{,}141\kNm,\quad M_z = -0{,}429\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{49\,418}{1\,658}+\frac{141\,000}{36\,855}+\frac{429\,000}{36\,855} = \boxed{45{,}3\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{1{,}1\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{45{,}3\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{45{,}3}{205} = \boxed{0{,}221}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}50}{0{,}221} = \boxed{6{,}79}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Columnas 50×50: tensión de comparación}{Caso II, LC 109, carro DER, barra M6, estación 1}{$\sigma_{cp}=38{,}8\MPa$}{$F_y=205\MPa$}{0{,}19}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 23{,}12\kN,\quad V_y = -0{,}06\kN,\quad V_z = -0{,}02\kN\\[2pt]
-T &= -0{,}007\kNm,\quad M_y = 0{,}021\kNm,\quad M_z = -0{,}061\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{23\,118}{755}+\frac{21\,000}{10\,090}+\frac{61\,000}{10\,090} = \boxed{38{,}7\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{0{,}5\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{38{,}8\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{38{,}8}{205} = \boxed{0{,}189}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}33}{0{,}189} = \boxed{7{,}04}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\chequeo{Salientes 50×50: tensión de comparación}{Caso III, LC 55, carro IZQ, barra M477, estación 1}{$\sigma_{cp}=29{,}9\MPa$}{$F_y=205\MPa$}{0{,}15}{\okbox}
-\paso{Esfuerzos de la sección}{Esfuerzos de la combinación y la estación que gobiernan.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 10{,}83\kN,\quad V_y = -0{,}07\kN,\quad V_z = -0{,}07\kN\\[2pt]
-T &= -0{,}003\kNm,\quad M_y = 0{,}063\kNm,\quad M_z = -0{,}094\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (ya $\times\nu$)}
-\paso{Tensión normal}{Las tres tensiones se suman en la esquina más cargada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A}+\frac{|M_y|}{S_y}+\frac{|M_z|}{S_z} = \frac{10\,834}{755}+\frac{63\,000}{10\,090}+\frac{94\,000}{10\,090} = \boxed{29{,}9\MPa}\end{aligned}$\par\vspace{2pt}}{Suma de valores absolutos: esquina más cargada}
-\paso{Tensión tangencial}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau &= \max\!\left(\frac{|V_y|}{A_{vy}},\frac{|V_z|}{A_{vz}}\right)+\frac{|T|}{W_t} = \boxed{0{,}4\MPa}\end{aligned}$\par\vspace{2pt}}{Cálculo con la tabla de secciones}
-\paso{Tensión de comparación y factores}{Tensión $\times\nu$ contra el límite de fluencia sin dividir; $n$: factor de seguridad sin factores.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cp} &= \sqrt{\sigma^2+3\tau^2} = \boxed{29{,}9\MPa}\\[2pt]
-U &= \frac{\sigma_{cp}}{F_y} = \frac{29{,}9}{205} = \boxed{0{,}146}\\[2pt]
-n &= \frac{\nu}{U} = \frac{1{,}20}{0{,}146} = \boxed{8{,}22}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §5.3; Decisión interna D-66}
-\subsection{Control AISC 360-22: code check del modelo}
-\paso{Paso del code check al material del proyecto}{El modelo calcula con $F_y = 220$~MPa. Para los tubos ($F_y$ 205) el UC se aumenta en $220/205$; nunca se reduce.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}UC' &= UC\cdot\max\!\left(1;\ \frac{F_{y,\text{modelo}}}{F_y}\right),\quad U_{\text{sin}\,\phi} = UC'\cdot\phi,\quad n = \frac{\nu}{U_{\text{sin}\,\phi}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural (material «IRAM-IAS U 500-2592», $F_y$ 220 MPa); Decisión interna D-68}
-\begin{table}[H]\centering\footnotesize
-\caption{Mayor code check de cada grupo (casos I a III).}
-\begin{tabular}{@{}p{4.2cm}cccccccc@{}}\toprule
-Grupo & Barra & Carro & LC & Ec. & $UC$ & $UC'$ & sin $\phi$ & $n$\\\midrule
-Riel HEB 120 (cordón superior) & M431 & RI-CD & 10 & H1-1a & 0{,}820 & 0{,}820 & 0{,}738 & 2{,}03\\
-Cordón inferior 120×120 & M640 & RI-CD & 8 & H1-1a & 0{,}623 & 0{,}669 & 0{,}602 & 2{,}49\\
-Transversales 80×80 & M42 & RD-CI & 34 & H3-6 & 0{,}532 & 0{,}571 & 0{,}514 & 2{,}59\\
-Montantes 50×50 & M450 & CEN & 11 & H1-1a & 0{,}387 & 0{,}415 & 0{,}374 & 4{,}01\\
-Cruces horizontales 50×50 & M344 & RI-CD & 10 & H1-1a & 0{,}379 & 0{,}407 & 0{,}366 & 4{,}10\\
-Columnas 80×80 & M24 & IZQ & 55 & H1-1a & 0{,}336 & 0{,}361 & 0{,}325 & 3{,}70\\
-Refuerzo de extremo 80×80 & M272 & IZQ & 8 & H1-1a & 0{,}362 & 0{,}388 & 0{,}350 & 4{,}29\\
-Diagonales Pratt 80×80 & M463 & DER & 31 & H1-1a & 0{,}320 & 0{,}343 & 0{,}309 & 4{,}30\\
-Cruces verticales 80×80 & M210 & IZQ & 13 & H1-1b* & 0{,}144 & 0{,}155 & 0{,}139 & 10{,}78\\
-Columnas 50×50 & M6 & DER & 109 & H1-1a & 0{,}251 & 0{,}269 & 0{,}242 & 5{,}49\\
-Salientes 50×50 & M477 & IZQ & 55 & H1-1b* & 0{,}109 & 0{,}117 & 0{,}105 & 11{,}40\\
-\bottomrule\end{tabular}\end{table}
-\subsection{Fatiga}
-\paso{Ciclo en cada punto}{Con las cargas del caso~I $\div 1{,}5$: $\sigma_{\max}$ es el mayor valor absoluto entre las 7 posiciones de una misma combinación (batch; rige la combinación de mayor DCR); $\sigma_{\text{otro}}$, el extremo algebraico opuesto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{-N}{A}\pm\frac{M_y}{S_y}\pm\frac{M_z}{S_z}\quad(\text{cuatro esquinas, tracción }+)\\[2pt]
-\kappa &= \frac{\sigma_{\text{otro}}}{\sigma_{\max}},\qquad U = \frac{|\sigma_{\max}|}{\sigma_D(\kappa)}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 §7.2.2}
-\chequeo{Riel HEB 120 (cordón superior): fatiga, caso 347}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, estación 4, esquina (+y, +z)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=110{,}5\MPa$}{0{,}92}{\okbox}
-\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -102{,}2\MPa,\quad \sigma_{\text{otro}} = -24{,}1\MPa,\quad \kappa = 0{,}236\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}24);\ \frac{F_y}{1{,}5}\right) = \boxed{110{,}5\MPa}\\[2pt]
-U &= \frac{102{,}2}{110{,}5} = \boxed{0{,}925}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Cordón inferior 120×120: fatiga, caso 347}{Caso I $\div$1,5, LC 8, carro RI-CD, barra M640, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=94{,}2\MPa$}{$\sigma_D=107{,}0\MPa$}{0{,}88}{\okbox}
-\paso{Ciclo y tensión admisible}{Elemento continuo con piezas soldadas con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 94{,}2\MPa,\quad \sigma_{\text{otro}} = 37{,}0\MPa,\quad \kappa = 0{,}392\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}39);\ \frac{F_y}{1{,}5}\right) = \boxed{107{,}0\MPa}\\[2pt]
-U &= \frac{94{,}2}{107{,}0} = \boxed{0{,}880}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 347 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Transversales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro CEN, barra M33, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=35{,}8\MPa$}{$\sigma_D=111{,}9\MPa$}{0{,}32}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 35{,}8\MPa,\quad \sigma_{\text{otro}} = 15{,}5\MPa,\quad \kappa = 0{,}434\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}43);\ \frac{F_y}{1{,}5}\right) = \boxed{111{,}9\MPa}\\[2pt]
-U &= \frac{35{,}8}{111{,}9} = \boxed{0{,}320}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Montantes 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 11, carro CEN, barra M450, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=55{,}0\MPa$}{$\sigma_D=77{,}1\MPa$}{0{,}71}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -55{,}0\MPa,\quad \sigma_{\text{otro}} = 11{,}7\MPa,\quad \kappa = -0{,}213\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(-0{,}21);\ \frac{F_y}{1{,}5}\right) = \boxed{77{,}1\MPa}\\[2pt]
-U &= \frac{55{,}0}{77{,}1} = \boxed{0{,}714}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Cruces horizontales 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 10, carro CEN, barra M289, estación 5, esquina (−y, −z)}{$|\sigma_{\max}|=50{,}9\MPa$}{$\sigma_D=113{,}7\MPa$}{0{,}45}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 50{,}9\MPa,\quad \sigma_{\text{otro}} = 22{,}8\MPa,\quad \kappa = 0{,}449\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}45);\ \frac{F_y}{1{,}5}\right) = \boxed{113{,}7\MPa}\\[2pt]
-U &= \frac{50{,}9}{113{,}7} = \boxed{0{,}448}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Columnas 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro RD-CI, barra M632, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=26{,}0\MPa$}{$\sigma_D=85{,}4\MPa$}{0{,}30}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 26{,}0\MPa,\quad \sigma_{\text{otro}} = 3{,}8\MPa,\quad \kappa = 0{,}146\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(0{,}15);\ \frac{F_y}{1{,}5}\right) = \boxed{85{,}4\MPa}\\[2pt]
-U &= \frac{26{,}0}{85{,}4} = \boxed{0{,}305}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Refuerzo de extremo 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro IZQ, barra M272, estación 5, esquina (−y, +z)}{$|\sigma_{\max}|=45{,}4\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}33}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -45{,}4\MPa,\quad \sigma_{\text{otro}} = -22{,}1\MPa,\quad \kappa = 0{,}486\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}49);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
-U &= \frac{45{,}4}{136{,}7} = \boxed{0{,}332}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Diagonales Pratt 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro IZQ-C, barra M254, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=34{,}5\MPa$}{$\sigma_D=68{,}2\MPa$}{0{,}51}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 34{,}5\MPa,\quad \sigma_{\text{otro}} = -5{,}4\MPa,\quad \kappa = -0{,}156\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.20}}(-0{,}16);\ \frac{F_y}{1{,}5}\right) = \boxed{68{,}2\MPa}\\[2pt]
-U &= \frac{34{,}5}{68{,}2} = \boxed{0{,}505}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de tracción, clase C; Decisión interna D-101}
-\chequeo{Cruces verticales 80×80: fatiga, caso 348}{Caso I $\div$1,5, LC 13, carro IZQ, barra M210, estación 1, esquina (−y, +z)}{$|\sigma_{\max}|=30{,}2\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}22}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -30{,}2\MPa,\quad \sigma_{\text{otro}} = -14{,}9\MPa,\quad \kappa = 0{,}495\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}49);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
-U &= \frac{30{,}2}{136{,}7} = \boxed{0{,}221}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Columnas 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 8, carro DER, barra M6, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=24{,}8\MPa$}{$\sigma_D=109{,}2\MPa$}{0{,}23}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -24{,}8\MPa,\quad \sigma_{\text{otro}} = -5{,}6\MPa,\quad \kappa = 0{,}224\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}22);\ \frac{F_y}{1{,}5}\right) = \boxed{109{,}2\MPa}\\[2pt]
-U &= \frac{24{,}8}{109{,}2} = \boxed{0{,}227}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-\chequeo{Salientes 50×50: fatiga, caso 348}{Caso I $\div$1,5, LC 14, carro IZQ, barra M477, estación 5, esquina (+y, −z)}{$|\sigma_{\max}|=17{,}9\MPa$}{$\sigma_D=136{,}7\MPa$}{0{,}13}{\okbox}
-\paso{Ciclo y tensión admisible}{Barra tubular soldada con filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -17{,}9\MPa,\quad \sigma_{\text{otro}} = -12{,}7\MPa,\quad \kappa = 0{,}710\\[2pt]
-\sigma_D &= \min\!\left(\sigma_{D,\text{t.21}}(0{,}71);\ \frac{F_y}{1{,}5}\right) = \boxed{136{,}7\MPa}\\[2pt]
-U &= \frac{17{,}9}{136{,}7} = \boxed{0{,}131}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 348 (K3), curva de compresión, clase C; Decisión interna D-101}
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}\begin{axis}[width=0.9\linewidth,height=7cm,xmin=-1,xmax=1,ymin=0,ymax=170,xlabel={$\kappa$},ylabel={$|\sigma|$ [MPa]},
-legend pos=north west,legend style={font=\scriptsize},grid=both,grid style={black!10}]
-\addplot[thick,ok] coordinates {(-1.000,41.70) (-0.975,41.80) (-0.950,42.10) (-0.925,42.50) (-0.900,43.10) (-0.875,43.60) (-0.850,44.30) (-0.825,44.90) (-0.800,45.80) (-0.775,46.50) (-0.750,47.30) (-0.725,47.90) (-0.700,48.60) (-0.675,49.00) (-0.650,49.80) (-0.625,50.40) (-0.600,51.20) (-0.575,52.00) (-0.550,52.80) (-0.525,53.70) (-0.500,54.50) (-0.475,55.50) (-0.450,56.20) (-0.425,56.70) (-0.400,57.60) (-0.375,59.00) (-0.350,60.30) (-0.325,61.40) (-0.300,61.80) (-0.275,63.00) (-0.250,63.90) (-0.225,64.90) (-0.200,66.10) (-0.175,67.30) (-0.150,68.50) (-0.125,69.70) (-0.100,70.80) (-0.075,72.40) (-0.050,73.50) (-0.025,75.00) (0.000,76.30) (0.025,77.20) (0.050,78.70) (0.075,81.50) (0.100,82.40) (0.125,83.90) (0.150,85.70) (0.175,87.30) (0.200,89.20) (0.225,91.10) (0.250,92.90) (0.275,95.00) (0.300,97.40) (0.325,99.20) (0.350,102.90) (0.375,105.10) (0.400,107.80) (0.425,110.70) (0.450,113.90) (0.475,117.10) (0.500,120.40) (0.525,123.70) (0.550,127.80) (0.575,132.00) (0.600,135.70) (0.625,142.20) (0.650,146.10) (0.675,151.50) (0.700,157.80) (0.725,160.00) (0.750,160.00) (0.775,160.00) (0.800,160.00) (0.825,160.00) (0.850,160.00) (0.875,160.00) (0.900,160.00) (0.925,160.00) (0.950,160.00) (0.975,160.00) (1.000,160.00)}; \addlegendentry{K3 tracción (t.20)}
-\addplot[thick,ok,dashed] coordinates {(-1.000,48.60) (-0.975,48.60) (-0.950,49.40) (-0.925,50.10) (-0.900,50.80) (-0.875,51.60) (-0.850,52.20) (-0.825,52.90) (-0.800,53.50) (-0.775,54.50) (-0.750,55.10) (-0.725,55.90) (-0.700,56.80) (-0.675,57.60) (-0.650,58.00) (-0.625,58.40) (-0.600,59.40) (-0.575,61.10) (-0.550,62.70) (-0.525,63.20) (-0.500,63.60) (-0.475,64.70) (-0.450,65.70) (-0.425,66.70) (-0.400,67.90) (-0.375,69.10) (-0.350,70.30) (-0.325,71.50) (-0.300,72.70) (-0.275,74.00) (-0.250,75.20) (-0.225,76.50) (-0.200,77.80) (-0.175,78.70) (-0.150,79.90) (-0.125,82.40) (-0.100,84.00) (-0.075,85.30) (-0.050,87.10) (-0.025,88.80) (0.000,90.40) (0.025,92.50) (0.050,94.50) (0.075,96.50) (0.100,98.50) (0.125,99.50) (0.150,103.40) (0.175,104.90) (0.200,107.00) (0.225,109.30) (0.250,112.00) (0.275,114.50) (0.300,117.10) (0.325,119.60) (0.350,121.30) (0.375,125.50) (0.400,128.40) (0.425,131.60) (0.450,134.90) (0.475,138.50) (0.500,141.80) (0.525,146.20) (0.550,150.30) (0.575,154.90) (0.600,157.60) (0.625,160.00) (0.650,160.00) (0.675,160.00) (0.700,160.00) (0.725,160.00) (0.750,160.00) (0.775,160.00) (0.800,159.20) (0.825,160.00) (0.850,160.00) (0.875,160.00) (0.900,160.00) (0.925,160.00) (0.950,160.00) (0.975,160.00) (1.000,160.00)}; \addlegendentry{K3 compresión (t.21)}
-\addplot[thick,bad] coordinates {(-1.000,23.90) (-0.975,23.90) (-0.950,24.30) (-0.925,24.30) (-0.900,24.50) (-0.875,24.90) (-0.850,25.10) (-0.825,25.30) (-0.800,25.90) (-0.775,26.30) (-0.750,26.50) (-0.725,26.70) (-0.700,27.10) (-0.675,27.50) (-0.650,27.50) (-0.625,27.90) (-0.600,28.50) (-0.575,28.70) (-0.550,29.10) (-0.525,29.60) (-0.500,30.00) (-0.475,30.60) (-0.450,31.00) (-0.425,31.40) (-0.400,32.20) (-0.375,32.80) (-0.350,33.50) (-0.325,34.20) (-0.300,34.60) (-0.275,35.20) (-0.250,36.00) (-0.225,36.50) (-0.200,36.70) (-0.175,37.00) (-0.150,38.00) (-0.125,39.10) (-0.100,40.20) (-0.075,41.30) (-0.050,42.40) (-0.025,43.50) (0.000,44.80) (0.025,45.90) (0.050,47.00) (0.075,48.20) (0.100,49.60) (0.125,50.80) (0.150,52.20) (0.175,53.60) (0.200,55.20) (0.225,56.60) (0.250,58.20) (0.275,61.40) (0.300,62.70) (0.325,64.90) (0.350,67.70) (0.375,70.00) (0.400,72.30) (0.425,74.70) (0.450,77.00) (0.475,81.00) (0.500,82.90) (0.525,86.60) (0.550,90.30) (0.575,93.90)}; \addlegendentry{K4 tracción}
-\addplot[thick,bad,dashed] coordinates {(-1.000,31.10) (-0.975,31.10) (-0.950,31.10) (-0.925,31.30) (-0.900,31.70) (-0.875,31.90) (-0.850,32.10) (-0.825,32.40) (-0.800,32.40) (-0.775,32.40) (-0.750,32.80) (-0.725,33.00) (-0.700,33.40) (-0.675,33.60) (-0.650,34.00) (-0.625,34.20) (-0.600,34.60) (-0.575,34.90) (-0.550,35.30) (-0.525,35.90) (-0.500,36.40) (-0.475,36.80) (-0.450,37.40) (-0.425,37.70) (-0.400,38.20) (-0.375,38.60) (-0.350,38.80) (-0.325,40.10) (-0.300,41.50) (-0.275,42.90) (-0.250,43.40) (-0.225,43.80) (-0.200,44.60) (-0.175,45.60) (-0.150,46.50) (-0.125,47.70) (-0.100,49.00) (-0.075,50.30) (-0.050,51.60) (-0.025,52.90) (0.000,54.30) (0.025,55.60) (0.050,57.00) (0.075,58.00) (0.100,59.20) (0.125,62.10) (0.150,63.50) (0.175,65.30) (0.200,67.20) (0.225,69.10) (0.250,71.10) (0.275,73.10) (0.300,75.30) (0.325,77.60) (0.350,78.90) (0.375,81.80) (0.400,85.20) (0.425,87.80) (0.450,90.90) (0.475,94.30) (0.500,97.70) (0.525,100.80) (0.550,105.40) (0.575,109.40) (0.600,114.00) (0.625,118.20)}; \addlegendentry{K4 compresión}
-\addplot[only marks,mark=*,mark size=1.6pt,acero] coordinates {(0.236,102.17) (0.392,94.20) (0.434,35.80) (-0.213,55.04) (0.449,50.91) (0.146,26.04) (0.486,45.43) (-0.156,34.47) (0.495,30.18) (0.224,24.79) (0.710,17.94)}; \addlegendentry{peor punto de cada grupo}
-\addplot[only marks,mark=triangle*,mark size=2.4pt,bad] coordinates {(0.236,102.17)}; \addlegendentry{extremos R-ALA y cartelas}
-\addplot[black!50,dotted,thick] coordinates {(-1,136.7) (1,136.7)}; \addlegendentry{techo tubos $205/1{,}5$}
-\end{axis}\end{tikzpicture}
-\caption{Curvas de la ISO 5049-1 (clase C, Fe 360) con los puntos verificados.}\end{figure}
-
-\subsection{Extremos de las chapas R-ALA y de las cartelas sobre el riel}\label{sec:prop}
-Las chapas de cierre R-ALA (entre las puntas de las alas del HEB) y las cartelas G8/G9 (bajo el ala inferior) terminan a escuadra. Sus extremos están entre dos estaciones del modelo: se toma la estación de mayor tensión, sin interpolar.
-\chequeo{Extremo a escuadra (hoy), caso 442}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431, $|x|=2\,324$ mm (G)}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=70{,}0\MPa$}{1{,}46}{\nobox}
-\paso{Tensión admisible K4}{Pieza soldada en el sentido de la tensión que termina a escuadra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}236,\quad \sigma_D = \boxed{70{,}0\MPa},\quad U = \boxed{1{,}46}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 442 (K4), t.21}
-\paso{Control CIRSOC 301-2018}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= \left(\frac{327\,C_f}{N}\right)^{0{,}333} = 38{,}6\MPa,\quad \frac{\Delta\sigma}{F_{SR}} = \frac{78{,}1}{38{,}6} = 2{,}02\end{aligned}$\par\vspace{2pt}}{CIRSOC 301-2018 Ap.~3 ec.~(3.1), categoría E$'$ (Supuesto S-050)}
-
-\textbf{Propuesta (sin rediseño).} Cortar los extremos con radio de transición: R~60 en las cartelas G8/G9 y R~100 en las chapas R-ALA, con el cordón llevado hasta $10\,e$ del extremo y los finales amolados. El detalle pasa al caso 342 (K3).
-
-\begin{figure}[H]\centering
-\begin{tikzpicture}[x=0.05cm,y=0.05cm]
-\begin{scope}
-\fill[black!8] (0,0) rectangle (120,12); \draw[thick] (0,0) rectangle (120,12); \node[font=\scriptsize] at (60,6) {ala del HEB};
-\draw[thick,grua] (20,12) rectangle (100,30); \node[font=\scriptsize] at (60,21) {chapa};
-\draw[bad,very thick] (100,12)--(100,30); \node[font=\scriptsize,bad,right] at (100,24) {escuadra};
-\node[font=\small\bfseries] at (60,42) {HOY (442, K4)};
-\end{scope}
-\begin{scope}[xshift=7.5cm]
-\fill[black!8] (0,0) rectangle (120,12); \draw[thick] (0,0) rectangle (120,12); \node[font=\scriptsize] at (60,6) {ala del HEB};
-\draw[thick,grua] (20,12)--(20,30)--(70,30) arc (90:0:18)--(88,12);
-\draw[ok,very thick] (70,30) arc (90:0:18); \node[font=\scriptsize,ok,right] at (88,22) {R 60 / R 100, amolado};
-\node[font=\small\bfseries] at (60,42) {PROPUESTA (342, K3)};
-\end{scope}
-\end{tikzpicture}
-\caption{Extremo de la chapa soldada sobre el riel: hoy y propuesta (esquema, sin escala).}\end{figure}
-\chequeo{Extremo con la propuesta, caso 342}{Caso I $\div$1,5, LC 10, carro RI-CD, barra M431}{$|\sigma_{\max}|=102{,}2\MPa$}{$\sigma_D=110{,}5\MPa$}{0{,}92}{\okbox}
-\paso{Tensión admisible K3}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{110{,}5\MPa},\quad U = \boxed{0{,}92}\end{aligned}$\par\vspace{2pt}}{Norma ISO 5049-1 t.18 n.º 342 (K3), t.21; CIRSOC categoría D: 1{,}14}
-\section{Supuestos vigentes}\label{sec:sup}
+\section{Conclusiones, supuestos y pendientes}\label{sec:sup}
+\begin{itemize}[nosep]
+\item Todas las barras del puente verifican a resistencia. Gobierna el riel HEB 120: $U$ = 0{,}79 (AISC 360-22 H1).
+\item El tubo más exigido es el del grupo «Cordón inferior 120×120»: $U$ = 0{,}70.
+\item El control ISO 5049-1 queda en 0{,}79 como máximo.
+\item Pendiente: verificación a fatiga de las barras.
+\end{itemize}
 \begin{table}[H]\centering\small
-\begin{tabular}{@{}llllc@{}}\toprule
-ID & Dato & Valor & Origen & Estado\\\midrule
-S-046 & Radios de los tubos & ext. $2t$, int. $t$ & Criterio de proyecto & a verificar\\
-S-047 & Propiedades del HEB 120 & catálogo & Fabricante & a verificar\\
-S-048 & Corrimiento STEP--RISA & 56 mm & CAD & a verificar\\
-S-050 & Categoría CIRSOC de los extremos hoy & E$'$ & Interpretación & a verificar\\
-S-U08 & Análisis directo AISC en el modelo & rigidez 0,8 & Modelo estructural & a verificar\\
+\caption{Supuestos abiertos.}
+\begin{tabular}{@{}lp{6.0cm}p{5.2cm}l@{}}\toprule
+ID & Supuesto & Valor & Estado\\\midrule
+S-046 & Radios de las esquinas de los tubos & exterior $2\,t_d$, interior $t_d$ & a verificar\\
+S-047 & Propiedades del HEB 120 (control ISO) & tabla del perfil & a verificar\\
+S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & a verificar\\
 \bottomrule\end{tabular}\end{table}
+
+\textbf{Referencias.} ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}. ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials}. IRAM-IAS U 500-2592:2005 y U 500-42:2000.
 
 \end{document}

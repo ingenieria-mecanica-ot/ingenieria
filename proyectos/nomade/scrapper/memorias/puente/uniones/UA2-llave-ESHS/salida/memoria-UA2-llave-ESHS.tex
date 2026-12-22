@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) · unión central · UA-2}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Llave superior ES/HS (UA-2)} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -256,7 +256,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Separación longitudinal entre bulones (AISC J3.6a)} & 1{,}46 & \nocumple\\
+\textbf{Separación longitudinal entre bulones (AISC J3.6a; apartamiento aceptado, D-131)} & 1{,}46 & \nocumple\\
 Deslizamiento de los bulones & 0{,}02 & \cumple\\
 Corte del bulón (por plano) & 0{,}01 & \cumple\\
 Aplastamiento y desgarro en los agujeros & 0{,}03 & \cumple\\
@@ -296,7 +296,7 @@ Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de l
 \textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga de la unión. No hay piezas roscadas: no aplica el barrido de rosca.
 
 \begin{table}[H]\centering\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small\caption{Normas y documentos.}
 \begin{tabular}{@{}p{3.6cm}p{6.2cm}p{5.4cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
@@ -482,23 +482,23 @@ Verificación & Dirección & Demanda & Capacidad & DCR & sin $\phi$ & $n$ & Esta
 Deslizamiento de los bulones & 45° & 2{,}28 & 121{,}4 & 0{,}019 & 0{,}019 & 79{,}8 & \cumple\\
 Corte del bulón (por plano) & 45° & 1{,}14 & 110{,}7 & 0{,}010 & 0{,}008 & 194{,}1 & \cumple\\
 Aplastamiento y desgarro en los agujeros & 0° & 1{,}10 & 43{,}2 & 0{,}025 & 0{,}019 & 78{,}6 & \cumple\\
-Bloque de corte & 90° & 22{,}00 & 771{,}5 & 0{,}029 & 0{,}021 & 70{,}1 & \cumple\\
+Bloque de corte & 90° & 22{,}00 & 727{,}6 & 0{,}030 & 0{,}023 & 66{,}1 & \cumple\\
 Chapa ES: flexión frente al tubo & 45° & interacción & 1,00 & 0{,}015 & 0{,}013 & 114{,}0 & \cumple\\
 Chapas HS: flexión frente al tubo & 45° & interacción & 1,00 & 0{,}016 & 0{,}014 & 103{,}6 & \cumple\\
 Chapas ES y HS: fluencia por corte & 90° & 44{,}00 & 1\,325{,}1 & 0{,}033 & 0{,}033 & 45{,}2 & \cumple\\
-Chapas ES y HS: rotura por corte (sección neta) & 90° & 44{,}00 & 1\,069{,}8 & 0{,}041 & 0{,}031 & 48{,}6 & \cumple\\
-Chapa ES: rotura de la sección neta & 30° & 8{,}1 MPa & 270 MPa & 0{,}030 & 0{,}023 & 66{,}4 & \cumple\\
-Chapas HS: rotura de la sección neta & 30° & 8{,}1 MPa & 270 MPa & 0{,}030 & 0{,}023 & 66{,}4 & \cumple\\
+Chapas ES y HS: rotura por corte (sección neta) & 90° & 44{,}00 & 1\,028{,}7 & 0{,}043 & 0{,}032 & 46{,}8 & \cumple\\
+Chapa ES: rotura de la sección neta & 30° & 8{,}5 MPa & 270 MPa & 0{,}031 & 0{,}024 & 63{,}6 & \cumple\\
+Chapas HS: rotura de la sección neta & 30° & 8{,}5 MPa & 270 MPa & 0{,}031 & 0{,}024 & 63{,}6 & \cumple\\
 Filetes de ES a la columna CUP-E & 60° & 40 N/mm & 916 N/mm & 0{,}044 & 0{,}033 & 45{,}3 & \cumple\\
 Filetes de HS a la columna CUP-H & 60° & 40 N/mm & 916 N/mm & 0{,}044 & 0{,}033 & 45{,}3 & \cumple\\
 Chapa ES junto al filete (corte) & 60° & 40 N/mm & 1\,029 N/mm & 0{,}039 & 0{,}029 & 50{,}9 & \cumple\\
 Chapa HS junto al filete (corte) & 60° & 40 N/mm & 1\,029 N/mm & 0{,}039 & 0{,}029 & 50{,}9 & \cumple\\
-\textbf{Separación longitudinal entre bulones (J3.6a)} & geometría & 222 mm & 152{,}4 mm & 1{,}46 & --- & --- & \nocumple\\
+\textbf{Separación longitudinal entre bulones (J3.6a, apartamiento D-131)} & geometría & 222 mm & 152{,}4 mm & 1{,}46 & --- & --- & \nocumple\\
 ISO: deslizamiento (§6.3.1, §6.3.2) & 45° & 1{,}52 & 47{,}0 & 0{,}032 & 0{,}032 & 46{,}3 & \cumple\\
 ISO: chapa ES, tensión ×ν contra $F_y$ & 30° & 5{,}55 & 235{,}0 & 0{,}024 & 0{,}024 & 63{,}5 & \cumple\\
 ISO: chapas HS, tensión ×ν contra $F_y$ & 30° & 5{,}55 & 235{,}0 & 0{,}024 & 0{,}024 & 63{,}5 & \cumple\\
 \bottomrule\end{tabular}\end{table}
-\textbf{Lectura.} La llave resiste la carga mínima con margen en todos los modos. No cumple la separación de 222~mm entre los dos grupos de bulones (J3.6a, límite $24t$ de la chapa HS): se corrige con una fila más de dos bulones M20 en el centro (§\ref{sec:prop}).
+\textbf{Lectura.} La llave resiste la carga mínima con margen en todos los modos. La separación de 222~mm entre los dos grupos de bulones no cumple J3.6(a) (límite $24t$ de la chapa HS): es un apartamiento de la norma aceptado (Decisión interna D-131). Es un requisito de contacto entre chapas, no de resistencia: no cambia los usos de la tabla.
 \section{Demanda}
 \textbf{Origen.} En el modelo estructural RISA-3D (V23) lo que cruza la junta es el cordón inferior y el riel HEB 120. Las columnas de las dos mitades no están unidas entre sí. La llave no recibe fuerza de análisis y se verifica con la carga mínima de la I-ESHS1.
 
@@ -519,6 +519,7 @@ s_{\text{libre}} &= 55-22 = 33\mm \ge d = 20\mm\quad\cumple\end{aligned}$\par\vs
 \paso{Distancia máxima a borde}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\max} &= \min(12t;\ 150) = 76{,}2\mm\ \text{(HS)}\ \ge\ 35\mm\quad\cumple\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.6}
 \paso{Separación longitudinal máxima entre chapas en contacto}{Chapas no expuestas a corrosión atmosférica (bajo carpa): caso (a), con el espesor de la chapa más delgada (HS).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s_{\max} &= \min(24t;\ 300) = \min(24\cdot6{,}35;\ 300) = 152{,}4\mm\\[2pt]
 s &= 222\mm\ \text{(entre los dos grupos de 5 filas)}\qquad \text{DCR} = \frac{222}{152{,}4} = \boxed{1{,}46}\quad\nocumple\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.6(a)}
+\textbf{Apartamiento aceptado.} Se mantiene la disposición de bulones del CAD, sin fila intermedia. \hfill\textit{Decisión interna D-131}
 \chequeo{Corte del bulón}{44~kN a 45° de la luz}{1{,}14 kN}{110{,}7 kN}{0{,}01}{\okbox}
 \paso{Resistencia por plano}{Rosca en el plano de corte (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \phi F_{nv} A_b = 0{,}75\cdot470\cdot314{,}2 = \boxed{110{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.~J3.2; D-93}
 \paso{Demanda y uso}{Bulón más cargado, dividido en sus dos planos de corte.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V &= 2{,}28/2 = 1{,}14\kN\qquad \text{DCR} = \boxed{0{,}010}\ (\text{sin }\phi:\ 0{,}008;\ n = 194)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7}
@@ -533,9 +534,9 @@ T &= \frac{V}{\nu} = 1{,}52\kN\qquad U = \boxed{0{,}032}\qquad n = \frac{\nu}{U}
 \paso{Distancia libre}{En la dirección de la fuerza del bulón, en los dos sentidos (ES y HS la reciben opuestas), hasta el borde de la chapa o del agujero siguiente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= \boxed{21{,}0\mm}\quad \text{(chapa HS, } t = 6{,}35\mm)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11; CAD}
 \paso{Resistencia}{Deformación del agujero en servicio considerada.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(109{,}7;\ 57{,}6) \kN\qquad \phi R_n = \boxed{43{,}2\kN}\\[2pt]
 \text{DCR} &= \frac{1{,}10}{43{,}2} = \boxed{0{,}025}\ (n = 79)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}
-\chequeo{Bloque de corte}{44~kN a 90° de la luz}{22{,}00 kN}{771{,}5 kN}{0{,}03}{\okbox}
-\paso{Bloque que gobierna}{Chapa ES, arranque vertical de un grupo de 5 filas (corte por las dos columnas); demanda: suma de las componentes de los bulones del bloque (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 6\,579\mmc,\ A_{nv} = 4\,064\mmc,\ A_{nt} = 419\mmc,\ U_{bs} = 1\\[2pt]
-R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt}) = 1\,028{,}7\kN\qquad \phi R_n = \boxed{771{,}5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+\chequeo{Bloque de corte}{44~kN a 90° de la luz}{22{,}00 kN}{727{,}6 kN}{0{,}03}{\okbox}
+\paso{Bloque que gobierna}{Chapa ES, arranque vertical de un grupo de 5 filas (corte por las dos columnas); demanda: suma de las componentes de los bulones del bloque (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 6\,579\mmc,\ A_{nv} = 3\,835\mmc,\ A_{nt} = 394\mmc,\ U_{bs} = 1\\[2pt]
+R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt}) = 970{,}2\kN\qquad \phi R_n = \boxed{727{,}6\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
 \chequeo{Chapa ES: flexión frente a la columna}{44~kN a 45° de la luz}{interacción}{1,00}{0{,}01}{\okbox}
 \paso{Esfuerzos en la sección frente a la columna}{Sección vertical de 740 mm en la cara de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= 2{,}458\kNm,\qquad N = 31{,}1\kN\end{aligned}$\par\vspace{2pt}}{§5}
 \paso{Resistencia a flexión en el plano}{Barra rectangular; $L_b$ de la cara de la columna al primer agujero = 29 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_b d}{t^2} &= 133\ \Rightarrow\ \text{F11-3}:\quad \phi M_n = \boxed{362{,}1\kNm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11}
@@ -546,15 +547,15 @@ R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt})
 \paso{Resistencia a flexión en el plano}{Barra rectangular; $L_b$ de la cara de la columna al primer agujero = 52 mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_b d}{t^2} &= 954\ \Rightarrow\ \text{F11-3}:\quad \phi M_n = \boxed{297{,}3\kNm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11}
 \paso{Interacción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{N}{2\,\phi P_n} + \frac{M}{\phi M_n} = \frac{31{,}1}{2\cdot1\,988} + \frac{2{,}458}{297{,}3} = \boxed{0{,}016}\ (n = 103{,}6)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1-1b; I-ESHS2}
 \paso{Control ISO}{Tensión en la sección bruta contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= 5{,}6\MPa\qquad U_{ISO} = \frac{5{,}6}{235} = \boxed{0{,}024}\ (30°;\ n = 63{,}47)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
-\chequeo{Chapas ES y HS: corte}{44~kN a 90° de la luz}{44{,}00 kN}{1\,069{,}8 kN}{0{,}04}{\okbox}
+\chequeo{Chapas ES y HS: corte}{44~kN a 90° de la luz}{44{,}00 kN}{1\,028{,}7 kN}{0{,}04}{\okbox}
 \paso{Fluencia y rotura por corte}{Corte resultante sobre la sección de 740 mm; ES y el par HS tienen el mismo espesor total.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}0\cdot0{,}6F_yA_{gv} = 1\,325{,}1\kN\qquad \text{DCR} = 0{,}033\\[2pt]
-\phi R_n &= 0{,}75\cdot0{,}6F_uA_{nv} = 0{,}75\cdot0{,}6\cdot360\cdot6\,604 = 1\,069{,}8\kN\qquad \text{DCR} = \boxed{0{,}041}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3, J4-4}
-\chequeo{Chapa ES: rotura de la sección neta}{44~kN a 30° de la luz}{8{,}1 MPa}{270 MPa}{0{,}03}{\okbox}
-\paso{Tensión en la sección neta}{Sección por la columna de agujeros, con el momento de la cara de la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A_n} + \frac{|M|}{S_n} = \boxed{8{,}1\MPa},\qquad A_n = 6\,604\mmc,\ S_n = 735{,}8\cmc\\[2pt]
-\phi F_u &= 0{,}75\cdot360 = 270\MPa\qquad \text{DCR} = \boxed{0{,}030}\ (n = 66{,}40)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2}
-\chequeo{Chapas HS: rotura de la sección neta}{44~kN a 30° de la luz}{8{,}1 MPa}{270 MPa}{0{,}03}{\okbox}
-\paso{Tensión en la sección neta}{Sección por la columna de agujeros, con el momento de la cara de la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A_n} + \frac{|M|}{S_n} = \boxed{8{,}1\MPa},\qquad A_n = 6\,604\mmc,\ S_n = 735{,}8\cmc\\[2pt]
-\phi F_u &= 0{,}75\cdot360 = 270\MPa\qquad \text{DCR} = \boxed{0{,}030}\ (n = 66{,}40)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2}
+\phi R_n &= 0{,}75\cdot0{,}6F_uA_{nv} = 0{,}75\cdot0{,}6\cdot360\cdot6\,350 = 1\,028{,}7\kN\qquad \text{DCR} = \boxed{0{,}043}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-3, J4-4}
+\chequeo{Chapa ES: rotura de la sección neta}{44~kN a 30° de la luz}{8{,}5 MPa}{270 MPa}{0{,}03}{\okbox}
+\paso{Tensión en la sección neta}{Sección por la columna de agujeros, con el momento de la cara de la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A_n} + \frac{|M|}{S_n} = \boxed{8{,}5\MPa},\qquad A_n = 6\,350\mmc,\ S_n = 697{,}2\cmc\\[2pt]
+\phi F_u &= 0{,}75\cdot360 = 270\MPa\qquad \text{DCR} = \boxed{0{,}031}\ (n = 63{,}58)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2}
+\chequeo{Chapas HS: rotura de la sección neta}{44~kN a 30° de la luz}{8{,}5 MPa}{270 MPa}{0{,}03}{\okbox}
+\paso{Tensión en la sección neta}{Sección por la columna de agujeros, con el momento de la cara de la columna (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{|N|}{A_n} + \frac{|M|}{S_n} = \boxed{8{,}5\MPa},\qquad A_n = 6\,350\mmc,\ S_n = 697{,}2\cmc\\[2pt]
+\phi F_u &= 0{,}75\cdot360 = 270\MPa\qquad \text{DCR} = \boxed{0{,}031}\ (n = 63{,}58)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-2}
 \chequeo{Filetes de ES a la columna}{44~kN a 60° de la luz}{40 N/mm}{916 N/mm}{0{,}04}{\okbox}
 \paso{Fuerza por unidad de largo}{Método elástico del grupo de filetes (dos líneas de 740 mm, una por cara de ES; largo total 1\,480 mm) con la fuerza y el momento trasladados a su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\mathbf{r}) &= \frac{\mathbf{F}}{L} + \boldsymbol{\omega}\times\mathbf{r},\qquad \textstyle\sum q\,ds = \mathbf{F},\ \sum \mathbf{r}\times q\,ds = \mathbf{M}_G\qquad q_{\max} = \boxed{40\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{AISC Manual, parte 8 (método elástico)}
 \paso{Resistencia del filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,z = 4{,}24\mm\qquad \phi R_n = 0{,}75\cdot0{,}60\,F_{EXX}\,a = \boxed{916\,\mathrm{N/mm}}\\[2pt]
@@ -567,10 +568,6 @@ R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt})
 \text{DCR} &= \boxed{0{,}044}\ (\text{sin }\phi:\ 0{,}033;\ n = 45{,}3)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.~J2.5 ($k_{ds}=1$); Supuesto S-UA2-1}
 \paso{Control ISO}{Tensión en la garganta contra la admisible ×$\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= 9{,}5\MPa\qquad \tau_{w,adm}\,\nu = 158{,}7\MPa\qquad U_{ISO} = \boxed{0{,}060}\ (n = 25{,}0)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.~10}
 \paso{Chapa junto al filete}{Rotura por corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}6\,F_u\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\qquad \text{DCR} = \frac{40}{1\,029} = \boxed{0{,}039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}
-\section{Corrección de la separación entre bulones}\label{sec:prop}
-\textbf{Propuesta.} Se agrega en cada llave una fila de dos bulones M20 10.9 a mitad de altura ($y=535$, en las dos columnas de agujeros existentes): dos agujeros Ø22 por chapa. No cambia ninguna otra pieza.
-\paso{Separación con la fila agregada}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s &= \frac{222}{2} = 111\mm\ \le\ 152{,}4\mm\qquad \text{DCR} = \boxed{0{,}73}\quad\cumple\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.6(a)}
-\paso{Sección neta con los dos agujeros nuevos}{Los agujeros nuevos están en el eje neutro de la chapa: bajan el área, no el módulo de flexión en forma apreciable. Se controla la rotura por corte con 11 agujeros por columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}6\cdot360\cdot(740-11\cdot22)\cdot12{,}7 = 1\,025\kN\ \ge\ 44\kN\qquad \text{DCR} = \boxed{0{,}043}\quad\cumple\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{@{}lp{9.6cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-UA2-1 & Filetes de 6~mm: ES en sus dos caras y HS en su cara exterior, contra la cara de la columna que mira a la junta, en todo el alto (740~mm). No se cuentan los filetes de la cara interior de HS ni los de la cara exterior de la columna (lado seguro). El CAD no tiene cordones modelados. & A verificar con el plano de soldadura\\
@@ -582,7 +579,6 @@ I-ESHS2 & Interacción lineal de flexión y axial en las chapas. & Pendiente de 
 
 \textbf{Pendientes}
 \begin{enumerate}[nosep]
-\item Fila de dos bulones M20 a mitad de altura de cada llave (§\ref{sec:prop}).
 \item Pared de la columna bajo la chapa pasante: memoria del nudo NS-10.
 \end{enumerate}
 

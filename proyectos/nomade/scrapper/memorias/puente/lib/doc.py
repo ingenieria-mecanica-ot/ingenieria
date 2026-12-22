@@ -4,7 +4,7 @@ Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'
       d.portada(filas, normas, origen_cargas, origen_geom, script, supuestos)
       d.add(texto); d.compilar(carpeta, nombre)
 """
-import os, shutil, subprocess
+import os, re, shutil, subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[6]
@@ -64,6 +64,15 @@ def tabla(cab, filas, spec, caption=None, label=None, size='small'):
     return '\n'.join(t) + '\n'
 
 
+def _genero(s):
+    """Concordancia de los textos armados con el nombre de la pieza («junto a la riel» -> «junto al riel»)."""
+    f, m = '(placa|columna|transversal)', '(riel|cordón|larguero)'
+    for a, b in ((rf'\bdel {f}\b', r'de la \1'), (rf'\bal {f}\b', r'a la \1'), (rf'\bel {f}\b', r'la \1'),
+                 (rf'\bde la {m}\b', r'del \1'), (rf'\ba la {m}\b', r'al \1'), (rf'\bla {m}\b', r'el \1')):
+        s = re.sub(a, b, s)
+    return s
+
+
 class Doc:
     def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
         txt = PLANTILLA.read_text(encoding='utf-8')
@@ -120,7 +129,7 @@ Revisión & \Rev{} --- \FechaRev\\
                 shutil.copy(REPO / 'plantillas' / f, carpeta / f)
         if not (carpeta / 'marca').exists() and (REPO / 'plantillas' / 'marca').exists():
             shutil.copytree(REPO / 'plantillas' / 'marca', carpeta / 'marca')
-        doc = self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n'
+        doc = _genero(self.pre + self.port + ''.join(self.tx)) + '\n\\end{document}\n'
         (carpeta / f'{nombre}.tex').write_text(doc, encoding='utf-8')
         env = {**os.environ, 'TEXINPUTS': f".:{REPO / 'plantillas'}:"}
         for _ in range(2):

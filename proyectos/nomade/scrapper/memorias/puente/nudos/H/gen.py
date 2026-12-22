@@ -26,7 +26,7 @@ def p_tope(r, g, cid):
 def p_punz(r, g, cid):
     x = r['res']
     return [paso('Límite de espesor de la chapa', al(rf"t_p &= {fm(TP_,1)}\mm > \frac{{F_u}}{{F_{{yp}}}}\,t = \frac{{{fm(x['Fu'],0)}}}{{235}}\cdot{fm(x['t'],2)} = {fm(x['tp_max'],2)}\mm"),
-                 'AISC 360-22 K1-10; DG 24 ec.~7-1', 'La chapa no fluye antes de cortar la pared: se verifica el corte de la pared con la fuerza real (Interpretación I-H2).'),
+                 'AISC Design Guide 24, ec.~7-1', 'La chapa no fluye antes de cortar la pared: se verifica el corte de la pared con la fuerza real (Interpretación I-H2).'),
             paso('Corte de la pared a los dos lados de la chapa', al(
                 rf"q_n &= 2\,q_{{\perp,\max}} = \boxed{{{fm(x['q'],0)}\,\mathrm{{N/mm}}}}",
                 rf"\phi R_n &= 0{{,}}75\cdot0{{,}}6\,F_u\cdot 2t = 0{{,}}75\cdot0{{,}}6\cdot{fm(x['Fu'],0)}\cdot2\cdot{fm(x['t'],2)} = \boxed{{{fm(x['phiRn'],0)}\,\mathrm{{N/mm}}}}",
@@ -39,6 +39,12 @@ _cara0 = MN.p_cara
 
 def p_cara(r, g, cid):
     pas = _cara0(r, g, cid)[:3]                       # el paso de punzonado se trata aparte (p_punz)
+    x = r['res']
+    if 'Mn' in x:
+        pas.append(paso('Momento de interfaz sobre la pared', al(
+            rf"\phi M_n &= F_y t^2 N\left[\frac{{1}}{{2\eta}}+\frac{{2}}{{\sqrt{{1-\beta}}}}+\frac{{\eta}}{{1-\beta}}\right]Q_f = \boxed{{{fm(x['Mn'],2)}\kNm}},\quad M = {fm(abs(x['Mk']),2)}\kNm",
+            rf"U &= \frac{{R}}{{\phi R_n}} + \frac{{M}}{{\phi M_n}} = {fm(x['dcr_R'],3)} + \frac{{{fm(abs(x['Mk']),2)}}}{{{fm(x['Mn'],2)}}} = \boxed{{{fm(x['dcr'],3)}}}"),
+            'AISC Design Guide 24, t.~9-2 (plastificación de la cara, $\\phi=1{,}00$), aplicada a la chapa', '$\\beta = t_p/B$, $\\eta = N/B$. Suma lineal, sin contar la rigidez de la placa BLT-G a la que también se suelda la chapa: lado seguro.'))
     return [p.replace('t_p = 6{,}35', 't_p = 12{,}7') for p in pas]
 
 

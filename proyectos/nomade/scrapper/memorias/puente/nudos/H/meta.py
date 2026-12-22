@@ -120,9 +120,9 @@ SUPUESTOS = [
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
     r'I-H1 & Interfaz que recibe el momento (D-91) & larguero en BLT-G1 y BLT-G2; placa BS-G en BS-G1 y BS-G2 & Interpretación de D-91 & a aprobar',
-    r'I-H2 & Chapas de 12,7 sobre paredes de 5,9 & no cumplen K1-10; se verifica el corte de la pared con la fuerza real & Interpretación de DG 24 ec.~7-1 & a aprobar',
+    r'I-H2 & Chapas de 12,7 sobre paredes de 5,9 & superan el límite de DG 24 ec.~7-1; se verifica el corte de la pared con la fuerza real & Interpretación de DG 24 ec.~7-1 & a aprobar',
     r'I-H3 & Rigidizadores N1 de la columna & sin carga en el filete perimetral & Lado seguro & a aprobar',
-    r'I-H4 & Momento de cierre de BLT-G2 & repartido entre larguero y placa BLT-G: 0,4 del camino entre $\bar\beta$ y excentricidades mínimas & Manual AISC 15.ª, parte 13 & a aprobar',
+    r'I-H4 & Momento de cierre de BLT-G2 & repartido entre larguero y placa BLT-G: 0,7 del camino entre $\bar\beta$ y excentricidades mínimas & Manual AISC 15.ª, parte 13 & a aprobar',
 ]
 
 
@@ -176,3 +176,4 @@ def detalle(k):
     if k.split('@')[0] == 'gw':
         return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
     return _det_gw(k)
+REV2 = 'Emisión con el momento de la chapa sobre la pared del larguero según AISC DG 24.'
