@@ -206,7 +206,7 @@ def magnitudes(d, lc, n, R, inst, ext):
                 yield f'rtub@{k}e{e}q{q}', sig
 
 
-TIPO = dict(id='H', roles=roles, cartelas=CARTELAS, caras=caras, k5=[], fop=fop, fatiga=magnitudes, detalles=DETALLES)
+TIPO = dict(id='H', recibe={'columna': dict(t=B.K_T * 6.35, Fu=B.FU_TUBO), 'placa BLT-G': dict(t=12.7, Fu=B.FU_F24), 'placa BS-G': dict(t=12.7, Fu=B.FU_F24)}, roles=roles, cartelas=CARTELAS, caras=caras, k5=[], fop=fop, fatiga=magnitudes, detalles=DETALLES)
 
 # Las interfaces con las placas G de las bridas son frontera: se sacan de la verificación y se guarda su peor demanda.
 _eval0 = TP.eval_nudo

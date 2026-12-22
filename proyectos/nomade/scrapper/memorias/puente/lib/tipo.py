@@ -17,6 +17,11 @@ import verif as V
 from cartela import Cartela, mt
 
 
+# Pared que recibe cada filete de cartela: espesor de diseño y Fu (D-119)
+RECIBE = {'larguero': dict(t=B.K_T * 6.35, Fu=B.FU_TUBO), 'cordón': dict(t=B.K_T * 6.35, Fu=B.FU_TUBO), 'transversal': dict(t=B.K_T * 6.35, Fu=B.FU_TUBO),
+          'columna': dict(t=B.K_T * 4.75, Fu=B.FU_TUBO), 'riel': dict(t=11.0, Fu=B.FU_F24)}
+
+
 def instancias(T, d, n):
     """Cartelas del nudo n con sus ejes globales (dependen del lado del nudo)."""
     R = T['roles'](d, n)
@@ -59,6 +64,9 @@ def eval_nudo(T, d, lc, n, cs):
         res[c['id'] + '.filete_col'] = fc
         res[c['id'] + '.borde_viga'] = cc.borde('b', fb)
         res[c['id'] + '.borde_col'] = cc.borde('c', fc)
+        res[c['id'] + '.base_tubo'] = cc.metal_base(res[c['id'] + '.filete_tubo']['q'])
+        res[c['id'] + '.base_viga'] = cc.metal_base(fb['qpk'], {**RECIBE, **T.get('recibe', {})}[c['viga_n']])
+        res[c['id'] + '.base_col'] = cc.metal_base(fc['qpk'], {**RECIBE, **T.get('recibe', {})}[c['col_n']])
         for r in (fb, fc):
             r['ac'] = ac
     fop = T['fop'](ext)

@@ -291,7 +291,7 @@ def magnitudes(d, lc, n, R, inst, ext):
                 yield f'rcord@L{s}e{e}q{q}', v_
 
 
-TIPO = dict(id='G', roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)
+TIPO = dict(id='G', recibe={'columna': dict(t=B.K_T * 6.35, Fu=B.FU_TUBO)}, roles=roles, cartelas=CARTELAS, caras=caras, k5=K5, fop=fop, fatiga=magnitudes, detalles=DETALLES)
 
 
 def geometria(d, n):

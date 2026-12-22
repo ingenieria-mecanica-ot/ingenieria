@@ -1,0 +1,203 @@
+{
+"C": {
+"ns": "NS-3",
+"nudos": 20,
+"chequeos": {
+"MON.filete_perim": [
+0.3339776835353874,
+"V22_Tensores",
+"CENTRADO",
+12,
+"I",
+"N44",
+""
+],
+"alma_MON": [
+0.20722709914199275,
+"V22_Piston",
+"CENTRADO",
+12,
+"I",
+"N44",
+""
+]
+}
+},
+"D": {
+"ns": "NS-4",
+"nudos": 20,
+"chequeos": {
+"MON.filete": [
+0.2556142443266056,
+"V22_Tensores",
+"CENTRADO",
+12,
+"I",
+"N9",
+""
+],
+"MON.pared": [
+0.47146446495642175,
+"V22_Tensores",
+"CENTRADO",
+12,
+"I",
+"N9",
+""
+],
+"DIAG.filete": [
+0.4678489175422143,
+"V22_Tensores",
+"DERECHA",
+8,
+"I",
+"N48",
+""
+],
+"DIAG.pared": [
+0.3185473625889616,
+"V22_Tensores",
+"DERECHA",
+8,
+"I",
+"N48",
+""
+]
+}
+},
+"F": {
+"ns": "NS-6 (C50)",
+"nudos": 8,
+"chequeos": {
+"RAMA.filete": [
+0.10809128311418693,
+"V22_Piston",
+"DERECHA",
+40,
+"II",
+"N198",
+""
+],
+"RAMA.pared": [
+0.08913486768426444,
+"V22_Piston",
+"DERECHA",
+40,
+"II",
+"N198",
+""
+]
+}
+},
+"F2": {
+"ns": "NS-6 (C80)",
+"nudos": 3,
+"chequeos": {
+"RAMA.filete": [
+0.23248372572587137,
+"V22_Tensores",
+"IZQUIERDA",
+13,
+"I",
+"N206",
+""
+],
+"RAMA.pared": [
+0.15401540388259063,
+"V22_Tensores",
+"IZQUIERDA",
+13,
+"I",
+"N206",
+""
+]
+}
+},
+"I": {
+"ns": "NS-9",
+"nudos": 4,
+"chequeos": {
+"SA.filete": [
+0.11252378715960316,
+"V22_Tensores",
+"IZQUIERDA",
+17,
+"I",
+"N397",
+""
+],
+"HEB.wly": [
+0.04781919243252268,
+"V22_Tensores",
+"IZQUIERDA",
+17,
+"I",
+"N397",
+""
+],
+"HEB.wlc": [
+0.022200276271766597,
+"V22_Tensores",
+"IZQUIERDA",
+17,
+"I",
+"N397",
+""
+],
+"HEB.flb": [
+0.02755309602667975,
+"V22_Tensores",
+"DERECHA",
+13,
+"I",
+"N398",
+""
+],
+"TR.filete": [
+0.029800315916399586,
+"V22_Tensores",
+"IZQUIERDA",
+43,
+"II",
+"N396",
+""
+],
+"RALA.flexion": [
+0.14417814095423975,
+"V22_Piston",
+"IZQUIERDA",
+102,
+"II",
+"N396",
+""
+],
+"RALA.filete": [
+0.07022683265623386,
+"V22_Piston",
+"DERECHA",
+22,
+"II",
+"N399",
+""
+],
+"RAL.alma": [
+0.09317892421829552,
+"V22_Tensores",
+"IZQUIERDA",
+48,
+"II",
+"N397",
+""
+],
+"RAL.ala": [
+0.14833104773263647,
+"V22_Tensores",
+"IZQUIERDA",
+17,
+"I",
+"N397",
+""
+]
+}
+}
+}

@@ -150,6 +150,15 @@ class Cartela:
         r.update(qpk=qpk, qav=qav, L=L, F=Fq, M=Mq, ufm=U, l=l, qs=qs, ql=ql)
         return r
 
+    def metal_base(self, q, rec=None):
+        """Metal base junto a un filete con q [N/mm] (sin el 1,25): AISC 360-22 J4.2(b), ec. J4-4; Manual 15.ª parte 9, ec. 9-3 (chapa
+        con filete en las dos caras: t/2 por filete) y 9-2 (pared que recibe, rec = dict(t, Fu), un plano por filete)."""
+        cap = {'cartela': 0.75 * 0.60 * self.Fu * self.t / 2}
+        if rec:
+            cap['pieza que recibe'] = 0.75 * 0.60 * rec['Fu'] * rec['t']
+        k = min(cap, key=cap.get)
+        return dict(dcr=q / cap[k], q=q, cap=cap[k], rige=k, caps=cap)
+
     def borde(self, cual, rf):
         """Interacción de DG 29 §5.1 en el borde de la cartela: Mr/Mc + (Pr/Pc)² + (Vr/Vc)⁴ ≤ 1."""
         F, M = rf['F'], rf['M']
