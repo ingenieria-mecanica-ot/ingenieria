@@ -71,7 +71,7 @@ SUPS = ('S-UA2-1 (filetes), S-UA2-2 (contorno y agujeros sin plano de fabricaci�
         'Interpretaciones I-ESHS1 e I-ESHS2 pendientes de aprobación.')
 
 d = Doc('Llave superior de las columnas (ES / HS)', 'Puente recuperador Scrapper (Nómade) · unión central · UA-2',
-        'Llave superior ES/HS (UA-2)', rev='2', fecha='22 de diciembre de 2026')
+        'Llave superior ES/HS (UA-2)', rev='3', fecha='22 de diciembre de 2026')
 d.pre = d.pre.replace(r'\begin{document}', '') + '\\usepackage{shigley-tikz}\n'
 port = [(r'Separación longitudinal entre bulones (AISC J3.6a; apartamiento aceptado, D-131)', DCR_SEP, gob.startswith('Separación'))]
 port += [(t, G[c]['dcr'], t == gob) for c, t, *_ in FILAS_E if c in ('neta_HS', 'flex_HS', 'filete_HS', 'base_HS', 'filete_ES', 'bloque', 'desliz', 'aplast', 'corte')]
@@ -97,7 +97,8 @@ Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de l
 \textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga de la unión. No hay piezas roscadas: no aplica el barrido de rosca.
 
 \begin{table}[H]\centering\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\
+3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
 """)
 
 # ======================================================================== 2. normas
@@ -106,7 +107,7 @@ A(r"""\section{Normas y criterios de cálculo}
 \begin{tabular}{@{}p{3.6cm}p{6.2cm}p{5.4cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
 AISC 360-22 & J1.1 (comentario); J2.4, J3.3--J3.11a, t.~J3.1M, J3.2, J3.3M, J3.4M; J4.1--J4.3; F11 & Rige la resistencia (LRFD)\\
 ISO 5049-1:1994 & §6.3.1, §6.3.2, t.~10, t.~12--15 & Control lado a lado\\
-IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24; tubos TE-20\\
+IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
 
 \textbf{Interpretaciones (pendientes de aprobación)}

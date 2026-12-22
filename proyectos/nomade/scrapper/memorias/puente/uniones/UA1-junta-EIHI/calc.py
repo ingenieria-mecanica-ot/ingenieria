@@ -46,7 +46,7 @@ F_gap = 3 * K.E * I_HI * K.JUEGO[0] / L_vol ** 3
 
 # ===================================================================== documento
 d = Doc('Junta del larguero inferior (UA-1)', 'Puente recuperador Scrapper (Nómade) --- unión central',
-        'Junta del larguero inferior UA-1', rev='2', fecha='22 de diciembre de 2026')
+        'Junta del larguero inferior UA-1', rev='3', fecha='22 de diciembre de 2026')
 d.pre = d.pre.replace(r'\usepackage{needspace}', r'\usepackage{needspace}' + '\n' + r'\usepackage{shigley-tikz}')
 
 # --------------------------------------------------------------------- filas del resumen
@@ -64,6 +64,7 @@ EST = [  # (clave, título, unidad de demanda, ref)
     ('HI_neta', 'Par de HI, sección neta: tracción y flexión', '—', 'J4.1, H2'),
     ('HI_sola', 'Par de HI solas (tramo libre): tracción y flexión', '—', 'J4.1, H2'),
     ('corte', 'Chapas a corte', 'kN', 'J4.2'),
+    ('cordon', 'Larguero 120×120 en las ranuras: rotura neta', 'kN', 'D2, t. D3.1'),
     ('W_EI', 'Filetes EI–larguero E', 'N/mm', 'J2.4'),
     ('W_HI', 'Filetes HI–larguero H', 'N/mm', 'J2.4'),
 ]
@@ -100,11 +101,11 @@ d.add(r"""\section{Objeto, alcance y revisiones}
 Se verifica la junta del larguero inferior en la unión central del puente recuperador (UA-1): la lengüeta EI de ½″ de una mitad entra entre las dos chapas HI de ¼″ (horquilla) de la otra mitad y se une con 8 bulones M20 10.9 pretensados. Hay dos juntas iguales, una por reticulado ($z=\pm750$ en el modelo estructural).
 \begin{itemize}[nosep,leftmargin=1.3em]
 \item \textbf{Piezas:} EI, dos HI, 8 bulones M20 10.9 con tuerca y dos arandelas templadas, y los filetes de cada chapa en las ranuras de su larguero 120$\times$120$\times$6,35.
-\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro en cada chapa, bloque de corte, chapas (tracción, flexión y corte en cada sección crítica), filetes y pared del larguero junto al filete, y reglas geométricas.
+\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro en cada chapa, bloque de corte, chapas (tracción, flexión y corte en cada sección crítica), filetes, pared del larguero y rotura del larguero en las ranuras junto al filete, y reglas geométricas.
 \item \textbf{Fuera del alcance:} los largueros como barras (memorias de barras), los nudos soldados junto a la unión central, las llaves de las columnas (memorias propias) y la fatiga de la unión.
 \end{itemize}
 """)
-d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).'],
+d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).', '3 & 22 dic 2026 & Emisión con la rotura de la sección neta del larguero en las ranuras.'],
             '@{}llp{11cm}@{}', 'Revisiones.'))
 
 # --------------------------------------------------------------------- 2. normas
@@ -418,6 +419,16 @@ d.add(paso('Control: HI sueltas (cada HI flexa sola con $M_y/2$)', al(
 r = R['corte']
 d.add(chequeo('Chapas a corte', comb(r), kN(r['dem'], 2) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
 d.add(paso('Fluencia por corte de EI (la sección más chica)', al(rf"\phi R_n &= 1{{,}}00\cdot0{{,}}6F_yA_g = {kN(r['cap'])}\kN;\quad \mathrm{{DCR}} = \boxed{{{fm(r['dcr'], 3)}}}"), 'AISC 360-22 J4-3', ''))
+# larguero en las ranuras
+r = R['cordon']; c_ = K.CORDON
+d.add(chequeo('Larguero en las ranuras: rotura de la sección neta', comb(r), kN(r['dem']) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
+d.add(paso('Área neta efectiva', al(
+    rf"A_n &= A_g-2\,s\,t_d^L = {fm(c_['Ag'], 0)}-2\cdot{fm(c_['s'], 1)}\cdot{fm(K.T_TUBO_D, 2)} = {fm(c_['An'], 0)}\mm^2",
+    rf"\bar x &= {fm(c_['xb'], 1)}\mm,\qquad U_s = 1-\frac{{\bar x}}{{\ell}} = 1-\frac{{{fm(c_['xb'], 1)}}}{{{fm(c_['l'], 0)}}} = {fm(c_['U'], 3)}"),
+    'AISC 360-22 B4.3b, D3-1 y t. D3.1 (caso 5)', f"$s$: ancho total de ranura en cada pared, medido en el CAD, del lado de {'HI (dos ranuras)' if c_['lado'] == 'LI-H' else 'EI'}, que es el de menor resistencia. $\\ell$: largo de los filetes. $\\bar x$ se toma con una sola chapa centrada, del lado seguro."))
+d.add(paso('Resistencia a la rotura', al(
+    rf"\phi R_n &= 0{{,}}75\,F_u^L\,U_s\,A_n = 0{{,}}75\cdot{fm(K.FUT, 0)}\cdot{fm(c_['Ae'], 0)} = {kN(r['cap'])}\kN;\quad \mathrm{{DCR}} = \boxed{{{fm(r['dcr'], 3)}}}"),
+    'AISC 360-22 D2-2', 'Tracción del larguero en la junta.'))
 # soldaduras
 for pl in ('EI', 'HI'):
     r = R['W_' + pl]

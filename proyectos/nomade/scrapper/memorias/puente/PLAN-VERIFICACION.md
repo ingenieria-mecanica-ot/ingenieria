@@ -44,7 +44,7 @@ Ficha con cuerpos libres que cierran · todos los estados límite con su cláusu
 ## Abierto
 1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
 2. Carga mínima de las llaves (UA-2 y UA-3): 44 kN, pendiente de aprobación.
-3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La de barras la tuvo después y salió en Rev. 2 con sus correcciones.
+3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La de barras la tuvo después y salió en Rev. 2 con sus correcciones; de ahí también sale la rotura del cordón inferior en las ranuras de la unión central (UA-1 Rev. 3, uso 0,67).
 4. NS-8: filete de 8 mm entre BLT-G2 y la placa BLT-G, decidido (D-132). Pasarlo también al cálculo de fatiga (`nudos/H/calc.py`, `magnitudes`, hoy con 6 mm) y al plano de taller.
 5. Carga de la rueda sobre el alma del riel (AISC 360-22 J10.2 y J10.3): resuelta en la memoria de barras: 70,3 kN, uso 0,40 lejos de los extremos del HEB y 0,80 en los extremos de cada tramo (J10-3).
 

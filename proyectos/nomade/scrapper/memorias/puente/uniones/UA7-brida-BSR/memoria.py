@@ -389,7 +389,7 @@ def main():
     orden = sorted(E, key=lambda k: -E[k]['dcr'])
     Ue = E[orden[0]]['dcr']
     d = Doc('Brida del refuerzo diagonal a la testera (BSR)', 'Puente recuperador Scrapper (Nómade) --- unión UA-7', 'Brida BSR (UA-7)',
-            rev='2')
+            rev='3')
     d.pre += '\\usepackage{shigley-tikz}\\usepackage{adjustbox}\n'
     port = [(f"Resistencia (AISC 360-22): {NOMBRES[k]}", E[k]['dcr'], k == orden[0]) for k in orden[:5] if k != 'I1']
     port.append(("Control ISO 5049-1 §6.3: deslizamiento", E['I1']['dcr'], False))
@@ -411,13 +411,14 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 15 dic 2026 & Emisión.\\
 1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
-2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b y los filetes de G1 sin contar las N1.\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b y los filetes de G1 sin contar las N1.\\
+3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, D2, t.D3.1, F11, J2.2b (t.J2.4), J2.4 (t.J2.5), J3.3--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.4 & Rige: resistencias (LRFD)',
         'ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2, t.12--t.15 & Cargas ($\\nu$) y control estático',
-        'IRAM-IAS U 500-42 / U 500-503 / U 500-2592 & t.~1 / t.~1 / t.~2 & Chapas F-24; base roscada F-36; tubos TE-20 (Decisión interna D-119)'],
+        'IRAM-IAS U 500-42 / U 500-503 / U 500-2592 & t.~1 / t.~1 / t.~1 & Chapas F-24; base roscada F-36; tubos TE-20 (Decisión interna D-119)'],
         '@{}p{3.2cm}p{6.6cm}p{5.2cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]

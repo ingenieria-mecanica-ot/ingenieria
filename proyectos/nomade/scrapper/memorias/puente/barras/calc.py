@@ -148,7 +148,7 @@ def una(pos):
             else:
                 e = int(un.argmax())
                 tv = np.maximum(np.abs(Vy) * 1e3 / B.HEB120['Avy'], np.abs(Vz) * 1e3 / B.HEB120['Avz']) + np.abs(T) * 1e6 / B.HEB120['Wt']
-                ab = sqrt(E * IW / (E / 2.6 * JT)); sw = np.abs(T) * 1e6 * ab * np.tanh(L / 2 / ab) / IW * B.HEB120['b'] * 109 / 4
+                ab = sqrt(E * IW / (E / 2.6 * JT)); sw = np.abs(T) * 1e6 * ab * np.tanh(L / ab) / IW * B.HEB120['b'] * 109 / 4
                 q = int((sg + sw).argmax()); ua = float((sg + sw)[q] / (PHI * B.FY_F24))
                 if ua > alab.get('U', -1): alab.update(base, U=ua, est=q + 1, sig=float(sg[q]), sw=float(sw[q]), T=float(abs(T[q])), a=ab, L=L)
                 if np.abs(T).max() > alab.get('Tmax', -1):

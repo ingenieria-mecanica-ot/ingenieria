@@ -311,7 +311,7 @@ log('gobierna', kgov, max(allr, key=lambda t: t[1])[1])
 Path(AQUI / 'salida.txt').write_text('\n'.join(OUT) + '\n', encoding='utf-8')
 
 D = Doc('Llave inferior de columnas E/H (UA-3)', 'Unión central del puente recuperador Scrapper (Nómade)',
-        'Llave inferior E/H (UA-3)', rev='2', fecha='22 de diciembre de 2026')
+        'Llave inferior E/H (UA-3)', rev='3', fecha='22 de diciembre de 2026')
 D.pre = D.pre.replace(r'\usepackage{needspace}', r'\usepackage{needspace}' + '\n\\usepackage{shigley-tikz}')
 
 port = []
@@ -336,7 +336,8 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\
-2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
+3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
 """)
 # ------------------------------------------------------------ 2 normas e interpretaciones
 A(r"""\section{Normas, criterios e interpretaciones}
@@ -345,7 +346,7 @@ A(r"""\section{Normas, criterios e interpretaciones}
 ANSI/AISC 360-22 & J1.1 (comentario), J2.2, J2.4, J3.1--J3.11, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1--J4.5, D3 (t.D3.1), E3, K1.3 & Rige: resistencias (LRFD)\\
 AISC Design Guide 24 & t.~7-2 & Pared del tubo bajo chapa longitudinal (K1.3)\\
 ISO 5049-1:1994 & §5.3, §6.1 (t.10), §6.3.1 (t.12--t.14), §6.3.2 & Control\\
-IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~2 & Chapas F-24; tubos TE-20\\
+IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \bottomrule\end{tabular}\end{table}
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]

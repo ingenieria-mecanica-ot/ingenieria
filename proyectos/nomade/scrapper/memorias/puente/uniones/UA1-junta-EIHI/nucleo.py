@@ -304,10 +304,32 @@ def chequeos(v, cs, m, sM):
     # corte de las chapas (J4.2), Vy en la sección bruta de EI (la menor junto con el par de HI)
     Vy = abs(f0['Vy'])
     R['corte'] = dict(dcr=Vy / (1.0 * 0.6 * FY * SG_EI['A']), dem=Vy, cap=0.6 * FY * SG_EI['A'])
+    # larguero en las ranuras: rotura de la sección neta (D2-2), con el lado de menor área
+    c_ = CORDON
+    T_ = max(f0['P'], 0.0)
+    R['cordon'] = dict(dcr=T_ / c_['phiRn'], dem=T_, cap=c_['phiRn'])
     # filetes de las chapas en las ranuras (método elástico, AISC J2.4) y pared del larguero junto al filete
     for pl in ('EI', 'HI'):
         R['W_' + pl] = soldadura(v, cs, m, sM, pl)
     return R
+
+
+def _cordon():
+    """Larguero 120×120 en las ranuras: Ae = U·An (AISC B4.3b, D3-1, t. D3.1 caso 5), φRn = 0,75·Fu·Ae [N]. Anchos de ranura del STEP."""
+    rn = json.load(open(AQUI / 'ranura.json')); tn = B.PERFIL['120X120X6.35'][1]
+    Ag, l = B.SEC['120X120X6.35']['A'], L_SOLD[0]
+    out = {}
+    for lado, tp in (('LI-E', T_EI), ('LI-H', T_HI)):
+        s = (rn[lado]['1000'] - rn[lado]['200']) / (2 * tn)            # ancho total de ranura por pared
+        An = Ag - 2 * s * T_TUBO_D
+        b = H_TUBO / 2 - tp / 2                                        # en HI, dos chapas junto al eje: se toma una sola centrada (lado seguro)
+        xb = b - (2 * b ** 2 + T_TUBO_D * H_TUBO - 2 * T_TUBO_D ** 2) / (2 * H_TUBO + 4 * b - 4 * T_TUBO_D)
+        U = 1 - xb / l
+        out[lado] = dict(lado=lado, s=s, Ag=Ag, An=An, xb=xb, U=U, Ae=U * An, l=l, phiRn=.75 * FUT * U * An)
+    return min(out.values(), key=lambda q: q['phiRn'])
+
+
+CORDON = _cordon()
 
 
 def lineas_sold(pl, m):

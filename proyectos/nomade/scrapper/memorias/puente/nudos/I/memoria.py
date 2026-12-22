@@ -318,7 +318,7 @@ def generar(carpeta):
     cic = B.ciclos()
 
     d = Doc('Nudo NS-9: punta del riel en voladizo', 'Puente recuperador Scrapper (Nómade)', 'Nudo NS-9, punta del riel',
-            rev='1', fecha='22 de diciembre de 2026')
+            rev='2', fecha='22 de diciembre de 2026')
     d.pre += '\\usepackage{shigley-tikz}\n'                     # estilos tipo plano de los esquemas (copiado por compilar)
     port = [(f"Resistencia estática (AISC 360-22 rige): {NOMBRE[orden[0][0]]}", Ue, Ue >= Uf)]
     for k, r in forden[:3]:
@@ -345,14 +345,15 @@ Nudos del modelo estructural de este tipo (4): N396, N397 ($x = -10\,713$) y N39
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 22 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, F11.1, F11.2, J2.2b, t.~J2.4, J2.4 (J2-4, t.~J2.5), J10.1--J10.4, J10.7 & Rige: resistencias (LRFD)',
         'Manual AISC (método elástico de grupos de filetes) & --- & Fuerza por unidad de largo en grupos de filetes (Decisión interna D-105)',
         'ISO 5049-1:1994 & §5.3, §6.1, t.~10 & Coeficientes $\\nu$ de las combinaciones y control estático',
-        'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas y perfil F-24'],
+        'IRAM-IAS U 500-2592 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas y perfil F-24'],
         '@{}p{3.4cm}p{5.2cm}p{6.4cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]

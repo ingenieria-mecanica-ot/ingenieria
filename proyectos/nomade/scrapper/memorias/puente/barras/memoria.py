@@ -55,7 +55,7 @@ Se verifican a resistencia todas las barras del reticulado del puente recuperado
 \begin{itemize}[nosep]
 \item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
 \item \textbf{Combinaciones:} LC 8 a 17 (caso I), 18 a 53 y 97 a 132 (caso II, las últimas con rozamiento de la cinta) y 54 a 68 (caso III). Las LC 69 a 93 (vuelco) y 94 a 96 (servicio) no son de resistencia.
-\item \textbf{Nudos y uniones:} la rotura de la sección neta de los tubos ranurados (D2-2) y las chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
+\item \textbf{Nudos y uniones:} la rotura de la sección neta de los tubos ranurados (D2-2, en las memorias de cada nudo; el cordón inferior, en UA-1) y las chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
 \item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
@@ -71,7 +71,7 @@ d.add(r"""
 """ + tabla('Norma & Cláusulas & Uso', [
     'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4 & Rige: resistencia de las barras (LRFD)',
     'ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\\nu$; control por tensión de comparación',
-    'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24'],
+    'IRAM-IAS U 500-2592 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; perfiles F-24'],
     '@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
@@ -259,8 +259,8 @@ d.add(r"\needspace{30\baselineskip}\section{Tensión normal del riel con torsió
       f"{fm(AL['sig'] + AL['sw'], 0)}~MPa", f"{fm(PHI*235, 0)}~MPa", AL['U']) +
       paso('Tensión de alabeo', al(
           rf"a &= \sqrt{{\frac{{E\,I_w}}{{G\,J}}}} = {fm(AL['a'], 0)}\;\text{{mm}},\qquad I_w = \frac{{t_f b_f^3}}{{12}}\frac{{h_o^2}}{{2}} = 9{{,}}41\cdot10^9\;\text{{mm}}^6,\qquad h_o = 109\;\text{{mm}}",
-          rf"\sigma_w &= \frac{{T\,a\,\tanh(L/2a)}}{{I_w}}\cdot\frac{{b_f h_o}}{{4}} = {fm(AL['sw'], 1)}\MPa"), 'Torsión no uniforme: $GJ\\,\\varphi^{\\prime}-EI_w\\,\\varphi^{\\prime\\prime\\prime} = T$',
-          'Tensión en la punta del ala con el alabeo impedido en los dos extremos del tramo (el mayor valor posible con $T$ constante).') +
+          rf"\sigma_w &= \frac{{T\,a\,\tanh(L/a)}}{{I_w}}\cdot\frac{{b_f h_o}}{{4}} = {fm(AL['sw'], 1)}\MPa"), 'Torsión no uniforme: $GJ\\,\\varphi^{\\prime}-EI_w\\,\\varphi^{\\prime\\prime\\prime} = T$',
+          'Tensión en la punta del ala con el alabeo impedido en un extremo del tramo y libre en el otro, más desfavorable que impedido en los dos.') +
       paso('Verificación', al(
           rf"U &= \frac{{\sigma+\sigma_w}}{{\phi F_y}} = \frac{{{fm(AL['sig'], 1)}+{fm(AL['sw'], 1)}}}{{0{{,}}90\cdot235}} = \boxed{{{fm(AL['U'], 3)}}}"), 'AISC 360-22 H3.3(a) (H3-7)',
           f"$\\sigma$: axil más flexión en los dos planos. Mayor torsor del riel: {fm(AL['Tmax'], 2)}~kN\\,m ({AL['bT']}, LC {AL['lcT']}), con $U$ = {fm(AL['uT'], 2)}."))
