@@ -31,7 +31,7 @@ for m,(i,j,s) in D[0]['M'].items():
     o=rf(list(np.interp(hist,XR,y))); R=y.max()-y.min()
     nA=sum(c*(a/R)**3 for a,c in o)*f; n50=sum(c for a,c in o if a>.5*R)*f
     rb=np.interp(xp,XR,RB[e,:,st]); nB3=(rb**3).sum()*f
-    out.append(dict(m=m,s=s,RT=RT[e,st],RA=R,nA=nA,n50=n50,RB=RB[e,:,st].max(),RBmax=RB.max(),nB3=nB3,comp=bool(T[e,:,:,st].max()<=0),eq=nA+nB3/R**3))
+    out.append(dict(m=m,s=s,RT=RT[e,st],RA=R,nA=nA,n50=n50,RB=RB[e,:,st].max(),RBmax=RB.max(),nB3=nB3,comp=bool(T[e,:,:,st].max()<=0),act=bool(((RT>31)&(T.max((1,2))>0)).any()),eq=nA+nB3/R**3))
 json.dump([{k:(x if isinstance(x,(str,bool)) else float(x)) for k,x in d.items()} for d in out],open(S/f'resultado_{v}.json','w'))
 print(v,len(out),'pasadas vida %.3g'%(len(P)*f))
 for s in sorted({d['s'] for d in out}):

@@ -12,20 +12,20 @@ p{max-width:74ch;margin:8px 0}button,select{font:600 14px var(--b);color:var(--i
 .dec,.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:13px 15px}.box.r{border:2px solid var(--ok)}.box b.n{display:block;font:700 25px/1.15 var(--d)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px}canvas,svg.p{display:block;width:100%;background:var(--canvas);border-radius:5px}#v{height:500px}#g{height:210px;margin-top:8px}
-input[type=range]{flex:1 1 200px;accent-color:var(--accent)}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--d);background:var(--canvas)}
+input[type=range]{flex:1 1 200px;accent-color:var(--accent)}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--d);background:var(--canvas)}
 .ley{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:13.5px;color:var(--muted);margin:8px 0 0}.ley i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:5px;vertical-align:-2px}
 .aviso{border:2px solid var(--warn);border-radius:6px;padding:10px 14px;background:var(--panel);margin:14px 0}.f{overflow-x:auto}svg text{fill:var(--ink);font:600 13px var(--b)}tr.sel{background:var(--canvas)}
 @media(max-width:640px){#v{height:400px}thead{display:none}tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:3px 9px}td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--muted)}}
 </style></head><body><div class="wrap">
 <header>__LOGO__<div><h1>Operación del puente y ciclos de fatiga</h1><div class="sub">Scrapper · puente recuperador y carro del redler · AISC 360-22 e ISO 5049-1 · 22 dic 2026</div></div><button id="tema">Claro / oscuro</button></header>
 
-<div class="aviso"><b>PROPUESTA, CONTIENE SUPUESTOS A VERIFICAR.</b> El criterio de §5 espera la decisión del responsable. El recorrido sale del simulador del rascador, no de una medición en planta.</div>
+<div class="aviso"><b>CRITERIO DEFINIDO (D-125, D-127 y D-128). CONTIENE UN SUPUESTO A VERIFICAR Y UNA DECISIÓN PENDIENTE.</b> Pendiente: el pretensado de los bulones M20 (§7). S-063: el recorrido sale del simulador del rascador. Se confirma con el registro del variador en las primeras semanas de operación.</div>
 
 <div class="dec">
 <div class="box r"><h3>¿Corresponde fatiga?</h3><b class="n">Sí</b>El carro repite su recorrido más de 20 000 veces en 5 años. Pero solo __NTR__ de 314 barras tienen rango y tracción suficientes para calcularla.</div>
-<div class="box r"><h3>Ciclos a usar</h3><b class="n">1,05 × 10⁵</b>Un único número con el rango total. Cubre el ir y venir del carro y también las pasadas contra la pila.</div>
+<div class="box r"><h3>Ciclos a usar</h3><b class="n">1,05 × 10⁵</b>Un único número con el rango total. Cubre el ir y venir del carro y también las pasadas contra la pila, con un margen de 1,6.</div>
 <div class="box"><h3>Norma</h3><b class="n">AISC 360 rige</b>La ISO 5049-1 no se puede dejar afuera: de ella salen las cargas. En fatiga queda de control.</div>
-<div class="box"><h3>Dato a corregir</h3><b class="n">9,7 × 10⁵ pasadas</b>El registro decía 4,88 × 10⁵: el contador del simulador volvía a cero al reponer la pila.</div>
+<div class="box"><h3>Caudal</h3><b class="n">222 t/h</b>Promedio del ciclo cuando cada pasada espera a tener una mordida completa. Raspando apenas aparece arena son 219 t/h.</div>
 </div>
 
 <h2>1. El pizarrón, pasado en limpio</h2>
@@ -36,15 +36,23 @@ input[type=range]{flex:1 1 200px;accent-color:var(--accent)}table{border-collaps
 <h2>2. Recorrido completo visto desde arriba</h2>
 <div class="box"><div class="row"><button id="play">Reproducir</button><select id="vel" aria-label="Velocidad"><option value="30">30×</option><option value="120" selected>120×</option><option value="600">600×</option></select><input type="range" id="t" min="0" max="1000" value="0" step="0.1" aria-label="Tiempo"><span id="fase" style="flex:1 1 100%"></span></div>
 <canvas id="v" role="img" aria-label="Vista en planta del puente, el carro y la pila"></canvas>
-<div class="ley"><span><i style="background:var(--accent)"></i>puente</span><span><i style="background:var(--piece)"></i>carro y redler</span><span><i style="background:var(--arena)"></i>pila Ø 22 m</span><span><i style="background:var(--canvas);border:1px solid var(--muted)"></i>zona ya tomada</span></div>
+<div class="ley"><span><i style="background:var(--accent)"></i>puente</span><span><i style="background:var(--piece)"></i>carro y redler</span><span><i style="background:var(--arena)"></i>arena: más oscuro, más alta</span><span><i style="background:var(--bad)"></i>punta que excava</span></div>
 <div class="row" style="margin-top:14px"><label for="bar"><b>Tensión en</b></label><select id="bar"></select><button id="zoom">Ver solo unas pasadas</button></div>
 <canvas id="g" role="img" aria-label="Tensión de la barra en el tiempo"></canvas>
 <p class="small">La ola grande es el carro que cruza el puente. El rizado chico es cada pasada: la excavación entra y sale. Tensión nominal en la barra, RISA V22 Tensores, caso I ÷ 1,5, combinaciones I-1e (excava) e I-3a (no excava). Entre las 7 posiciones corridas la curva se interpola solo para dibujar y contar.</p></div>
 
+<h3 style="margin-top:18px">Mordida completa en cada pasada</h3>
+<p>Un carril no se toma hasta tener 2,5 t de arena por delante, o 1,5 t si esa arena está trabando el puente. Si es bajo, como en los bordes, la pasada sigue más adentro hasta juntar 4 t o avanzar 2 m. Así los bordes también se rascan, pero más tarde y con carga.</p>
+<div class="tw"><table><thead><tr><th>Forma de operar</th><th>Arena por pasada</th><th>Pasadas de menos de 1 t</th><th>Caudal medio</th><th>Recorrido del carro en 5 años</th><th>Ciclos equivalentes</th></tr></thead><tbody>
+<tr><td>Rascar apenas aparece arena</td><td>3,2 t</td><td>26 %</td><td>219 t/h</td><td>860 km</td><td>6,1 × 10⁴</td></tr>
+<tr><td><b>Esperar la mordida completa (adoptada)</b></td><td>3,4 t</td><td>11 %</td><td><b>222 t/h</b></td><td>840 km</td><td>5,8 × 10⁴</td></tr>
+<tr><td>Ir siempre al carril con más arena, saltando</td><td>3,9 t</td><td>5 %</td><td>187 t/h</td><td>4 170 km</td><td>1,2 × 10⁵</td></tr></tbody></table></div>
+<p class="small">Los ciclos salen de corridas de 3 000 t (la tercera forma, 1 650 t). El resto, de las primeras 1 400 t de una pila. La corrida larga de la forma adoptada, 9 000 t, da 6,3 × 10⁴ ciclos y es la que se usa en §3 y §5. Las puntas que quedan aparecen cuando el frente del puente, que es recto, toca arena de un carril vecino y hay que despejarla. Suman el 2,4 % de la arena. Cuando queda cerca del 15 % de la pila, el puente vuelve al inicio con la pila repuesta. Los 1,5 m de cada costado quedan fuera de la carrera: esa arena se desliza sola o la acerca la pala, unas 20 t cada 3 000 t.</p>
+
 <h2>3. Qué se repite y cuántas veces</h2>
-<table><thead><tr><th>Movimiento</th><th>Veces en 5 años</th><th>Qué rango produce en las barras</th><th>Tratamiento propuesto</th></tr></thead><tbody>
-<tr><td><b>El carro cruza el puente</b></td><td>5,2 × 10⁴ idas y vueltas, contando toda la distancia recorrida. Con el recorrido real, cada barra acumula a lo sumo __NA__ ciclos equivalentes.</td><td>El grande: hasta 78 MPa</td><td>Es el ciclo que manda</td></tr>
-<tr><td><b>Una pasada</b> (el puente avanza, excava y retrocede)</td><td>9,7 × 10⁵</td><td>El chico: hasta 25 MPa en el riel HEB, hasta 14 en el resto</td><td>Incluido en 1,05 × 10⁵, salvo donde es el rango principal (§6)</td></tr>
+<table><thead><tr><th>Movimiento</th><th>Veces en 5 años</th><th>Qué rango produce en las barras</th><th>Tratamiento</th></tr></thead><tbody>
+<tr><td><b>El carro cruza el puente</b></td><td>__IDAS__ idas y vueltas, contando toda la distancia recorrida. Solo por este movimiento, cada barra acumula a lo sumo __NA__ ciclos equivalentes.</td><td>El grande: hasta 78 MPa</td><td>Es el ciclo que manda</td></tr>
+<tr><td><b>Una pasada</b> (el puente avanza, excava y retrocede)</td><td>1,0 × 10⁶ con la forma de operar adoptada; se usa 1,2 × 10⁶, el máximo de las formas de barrer probadas</td><td>El chico: hasta 25 MPa en el riel HEB, hasta 14 en el resto</td><td>Incluido en 1,05 × 10⁵, salvo donde es el rango principal (§6)</td></tr>
 <tr><td><b>Arranque y frenado</b></td><td>Ocurren dentro de cada pasada</td><td>Ya está sumado en los dos rangos anteriores</td><td>Carga, no ciclo aparte (D-123). La ISO §3.1.6.2 permite despreciar la inercia por debajo de 0,2 m/s² en equipos a la intemperie; acá es 0,033 m/s².</td></tr>
 <tr><td><b>Montaje y desmontaje</b></td><td>65</td><td>Todo el peso propio</td><td>Muy por debajo de 20 000: no es fatiga</td></tr>
 <tr><td><b>Viento</b></td><td>No se cuenta</td><td>No es carga del caso I de la ISO 5049-1</td><td>Solo resistencia</td></tr></tbody></table>
@@ -53,49 +61,52 @@ input[type=range]{flex:1 1 200px;accent-color:var(--accent)}table{border-collaps
 <p>Se pregunta punto por punto, en este orden. Con el primer «no», ese punto queda resuelto sin cálculo de fatiga.</p>
 <table><thead><tr><th>Pregunta</th><th>Referencia</th><th>En el puente</th></tr></thead><tbody>
 <tr><td><b>1.</b> ¿La carga variable se repite más de 20 000 veces?</td><td>AISC 360-22, Ap. 3.1. ISO 5049-1 §7.1 fija el mismo límite.</td><td>Sí, por el carro y por las pasadas</td></tr>
-<tr><td><b>2.</b> ¿Hay tracción en algún momento del ciclo?</td><td>AISC, comentario 3.2: un rango totalmente en compresión no necesita investigarse</td><td>Descarta 20 de las 57 barras con rango mayor de 31 MPa</td></tr>
-<tr><td><b>3.</b> ¿El rango supera el umbral del detalle, \(F_{TH}\)?</td><td>AISC, Ap. 3.1 y tabla A-3.1. Extremo de barra soldado con filetes longitudinales: categoría E, 31 MPa</td><td>Quedan __NTR__ barras: 14 del larguero 120×120, 11 diagonales, 6 montantes, 5 del riel HEB y 1 cruz</td></tr>
+<tr><td><b>2.</b> ¿Hay tracción en algún momento del ciclo?</td><td>AISC, comentario 3.2: un rango totalmente en compresión no necesita investigarse</td><td>Descarta __NCOMP__ de las __NRT__ barras con rango mayor de 31 MPa</td></tr>
+<tr><td><b>3.</b> ¿El rango supera el umbral del detalle, \(F_{TH}\)?</td><td>AISC, Ap. 3.1 y tabla A-3.1. Extremo de barra soldado con filetes longitudinales: categoría E, 31 MPa</td><td>Quedan __NTR__ barras: 16 del larguero 120×120, 14 diagonales, 8 montantes, 8 del riel HEB y 2 cruces</td></tr>
 <tr><td><b>4.</b> Entonces se verifica \(\Delta\sigma\le F_{SR}\)</td><td>AISC, Ap. 3.3, ec. A-3-1M y A-3-2M</td><td>Ver §5</td></tr></tbody></table>
 <p>El conteo de barras usa categoría E y tensión nominal de barra. Un detalle de categoría E′ (umbral 18 MPa), una cartela, un cordón o un bulón se filtra con su propia tensión y su propio umbral.</p>
 <div class="g2"><div class="box"><h3>Qué hacen otras normas</h3><p>Eurocódigo EN 1993-6 §9.1(2), vigas carrileras: sin fatiga hasta 10⁴ ciclos con más del 50 % de la carga. La nota AD 352 del instituto británico advierte que esa regla sola puede quedar del lado inseguro.</p><p>Guía canadiense de MacCrimmon, estructuras para grúas: 20 000 ciclos.</p></div><div class="box"><h3>Cuándo conviene aunque no sea obligatorio</h3><p>Cuando el rango pasa el umbral y los ciclos quedan cerca de 20 000, cuando la pieza no se puede inspeccionar, o cuando su rotura deja caer el carro. Es criterio de diseño, no texto de norma.</p></div></div>
 
-<h2>5. Criterio propuesto</h2>
+<h2>5. Criterio</h2>
 <h3>Qué norma y por qué</h3>
 <table><thead><tr><th>Tema</th><th>Lo que dice el texto</th><th>Consecuencia</th></tr></thead><tbody>
 <tr><td>ISO 5049-1, alcance</td><td>Fija cargas y combinaciones para las estructuras de acero de equipos móviles sobre rieles. A los recuperadores con cadena rascadora los pone aparte: valen las cláusulas «adaptadas a cada tipo de equipo».</td><td>Alcanza a la estructura, o sea al puente y al carro, no solo al rascador. Pero permite adaptarla: ahí se apoya usar AISC para el acero.</td></tr>
 <tr><td>AISC 360-22, §A1</td><td>Edificios y otras estructuras similares. No da cargas para recuperadores. El comentario B3.11 cita las vigas carrileras como caso típico de fatiga.</td><td>Sirve para la resistencia y la fatiga del acero, pero las cargas tienen que venir de otro lado.</td></tr>
-<tr><td><b>Propuesta</b></td><td>Cargas: ISO 5049-1, caso I sin mayorar. Resistencia y fatiga: AISC 360-22. Control: ISO §7, clase A (hasta 2 × 10⁵ ciclos).</td><td>Es D-122, con el motivo escrito. Usar AISC es una decisión interna, no una exigencia.</td></tr></tbody></table>
-<div class="g2" style="margin-top:14px"><div class="box"><h3>Rango: todo lo que pasa en el punto</h3><div class="f">\[\Delta\sigma=\sigma_{max}-\sigma_{min}\]</div><p>\(\sigma_{max}\) y \(\sigma_{min}\): mayor y menor tensión del mismo punto entre las 7 posiciones del carro, excavando y sin excavar, arrancando y frenando. Caso I ÷ 1,5. El peso propio está en las dos y se cancela.</p></div>
-<div class="box"><h3>Cantidad: un solo número</h3><div class="f">\[n_{SR}=2\cdot\frac{L_{vida}}{2\,c}=\frac{1\,886\,000}{18{,}04}=1{,}05\cdot10^5\]</div><p>\(L_{vida}\): recorrido del carro en 5 años, en m. \(c\): carrera del carro, en m. El factor 2 cubre las barras del centro, que se cargan a la ida y a la vuelta.</p></div>
-<div class="box"><h3>Por qué alcanza: control con Miner</h3><div class="f">\[n_{eq}=\sum_i n_i\left(\frac{\Delta\sigma_i}{\Delta\sigma}\right)^3\]</div><p>Suma todos los ciclos, grandes y chicos, según su daño. Con el recorrido del simulador da como máximo 5,9 × 10⁴ en los puntos de rango mayor de 31 MPa. Se propone 1,8 veces más.</p></div>
+<tr><td><b>Criterio</b></td><td>Cargas: ISO 5049-1, caso I sin mayorar. Resistencia y fatiga: AISC 360-22. Control: ISO §7, clase A (hasta 2 × 10⁵ ciclos).</td><td>Es D-122, con el motivo escrito. Usar AISC es una decisión interna, no una exigencia.</td></tr></tbody></table>
+<div class="g2" style="margin-top:14px"><div class="box"><h3>Rango: todo lo que pasa en el punto</h3><div class="f">\[\Delta\sigma=\sigma_{max}-\sigma_{min}\]</div><p>\(\sigma_{max}\) y \(\sigma_{min}\): mayor y menor tensión del mismo punto entre las 7 posiciones del carro, excavando y sin excavar, arrancando y frenando. Caso I ÷ 1,5. El peso propio está en las dos y se cancela. Son estados que el punto vive uno detrás del otro, por eso van en un mismo rango (D-125).</p></div>
+<div class="box"><h3>Cuánto daño hace el recorrido: regla de Miner</h3><div class="f">\[\sum_i\frac{n_i}{N_i}=1\quad\Rightarrow\quad n_{eq}=\sum_i n_i\left(\frac{\Delta\sigma_i}{\Delta\sigma}\right)^3\]</div><p>\(n_i\): ciclos de rango \(\Delta\sigma_i\). \(N_i\): los que agotan el detalle con ese rango. La suma es la ecuación 6-69 de Shigley, con daño límite 1. El libro da entre 0,7 y 2,2 según ensayos. El exponente 3 sale de la curva de AISC. Se suman todos los ciclos, sin descontar los que quedan bajo el umbral.</p></div>
+<div class="box"><h3>Cantidad: un solo número</h3><div class="f">\[n_{SR}=1{,}05\cdot10^5\;\ge\;1{,}6\;n_{eq}\]</div><p>\(n_{eq}\) máximo: 6,3 × 10⁴ en la corrida larga (9 000 t), en los puntos con rango mayor de 31 MPa. El margen cubre otras formas de barrer la pila, que llegan a 8,3 × 10⁴. En algunos puntos del riel HEB con rango de 18 a 31 MPa manda la pasada: van con el otro número (§6). No cubre ir saltando de carril en carril: el control del equipo tiene que barrer en orden.</p></div>
 <div class="box"><h3>Verificación</h3><div class="f">\[F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333}\ge F_{TH}\qquad F_{SR}^{(F)}=690\left(\frac{1{,}5}{n_{SR}}\right)^{0{,}167}\ge 55\]</div><p>En MPa. \(C_f\) y \(F_{TH}\): tabla A-3.1, según el detalle. La segunda es para la garganta de filetes (categoría F). Además, la tensión máxima cíclica no pasa de \(0{,}66F_y\).</p></div></div>
-<table style="margin-top:14px"><thead><tr><th>Rango admisible, MPa</th><th>B</th><th>C</th><th>D</th><th>E</th><th>E′</th><th>F (garganta)</th><th>G (bulón a tracción)</th></tr></thead><tbody><tr><td><b>1,05 × 10⁵ ciclos</b></td><td>336</td><td>240</td><td>191</td><td>152</td><td>107</td><td>107</td><td>107</td></tr><tr><td>9,7 × 10⁵ ciclos (solo §6)</td><td>160</td><td>115</td><td>91</td><td>72</td><td>51</td><td>74</td><td>51</td></tr></tbody></table>
-<p><b>Lectura:</b> la barra con más rango llega a 79 MPa. Contra categoría E son 152 (uso 0,52) y contra E′ son 107 (uso 0,74). La barra necesitaría 7,3 × 10⁵ ciclos para agotar la categoría E. La duda sobre el conteo no decide el resultado de las barras; sí puede decidirlo la tensión local de cada unión, que todavía no está calculada.</p>
+<table style="margin-top:14px"><thead><tr><th>Rango admisible, MPa</th><th>B</th><th>C</th><th>D</th><th>E</th><th>E′</th><th>F (garganta)</th><th>G (bulón a tracción)</th></tr></thead><tbody><tr><td><b>1,05 × 10⁵ ciclos</b></td><td>336</td><td>240</td><td>191</td><td>152</td><td>107</td><td>107</td><td>107</td></tr><tr><td>1,2 × 10⁶ ciclos (solo §6)</td><td>149</td><td>107</td><td>85</td><td>67</td><td>48</td><td>71</td><td>48</td></tr></tbody></table>
+<p><b>Lectura:</b> la barra con más rango llega a 79 MPa. Contra categoría E son 152 (uso 0,52) y contra E′ son 107 (uso 0,74). La barra necesitaría 7,3 × 10⁵ ciclos para agotar la categoría E. El conteo no decide el resultado de las barras. Puede decidirlo la tensión de cada unión, que se calcula en su memoria.</p>
+
+<h3>Simetría: cada pieza junta las posiciones de los dos lados</h3>
+<p>RISA lleva el carro hasta la columna izquierda. A la derecha, la última posición deja la rueda 2,05 m antes de la columna. El puente es simétrico, así que cada barra y cada unión toma su máximo y su mínimo entre sus 7 posiciones y las 7 de su simétrica. Ejemplo: el montante de la derecha da 10 MPa solo, el de la izquierda 46, y los dos juntos 53. Vale 53 para ambos.</p><p>El modelo no es simétrico del todo: comparando posiciones espejadas, la diferencia típica es 1 MPa y pasa de 5 MPa en 32 barras. La mayor es de 28 MPa, en dos barras de poco rango propio (M23 y M42). Si una unión de la derecha queda con uso mayor de 0,9, conviene pedir la corrida con el carro en el extremo derecho.</p>
 
 <h2>6. Qué ciclo usa cada pieza</h2>
-<p>Regla para elegir: si el rango de la pasada es menor de 0,4 veces el rango total, vale 1,05 × 10⁵. Si es mayor, manda la pasada y se usa 9,7 × 10⁵ con el rango total.</p>
+<p>Regla para elegir: si el rango de la pasada es menor de 0,25 veces el rango total, vale 1,05 × 10⁵. Si es mayor, manda la pasada y se usa 1,2 × 10⁶ con el rango total. El 0,25 sale de Miner con la forma de barrer más exigente: 8,2 × 10⁴ del carro más 1,2 × 10⁶ · 0,25³ de las pasadas dan 1,01 × 10⁵.</p>
 <table><thead><tr><th>Pieza</th><th>Dónde se mira</th><th>Categoría AISC</th><th>Ciclos</th></tr></thead><tbody>
 <tr><td>Barras del puente</td><td>Donde terminan los filetes contra la cartela</td><td>E (caso 4.1)</td><td>1,05 × 10⁵</td></tr>
 <tr><td>Cordón con cartela soldada encima</td><td>Extremo de la cartela sobre el tubo</td><td>E (caso 7.1)</td><td>1,05 × 10⁵</td></tr>
 <tr><td>Filetes de cartelas</td><td>Garganta, a corte</td><td>F (caso 8.2)</td><td>1,05 × 10⁵</td></tr>
-<tr><td>Bulones a corte en juntas pretensadas</td><td>El bulón no gobierna (comentario 3.4). Se mira la chapa.</td><td>B o C (sección 2 y caso 1.5)</td><td>1,05 × 10⁵</td></tr>
-<tr><td>Bulones a tracción, bridas</td><td>Área neta, con efecto palanca</td><td>G (caso 8.5)</td><td>1,05 × 10⁵</td></tr>
-<tr><td>Riel HEB bajo la rueda del carro</td><td>Flexión local del ala y del alma</td><td>A definir con el detalle</td><td>1,6 × 10⁵: cada rueda cuenta (2 por riel)</td></tr>
-<tr><td>Uniones del redler al carro</td><td>La excavación es su carga principal</td><td>Según detalle</td><td>9,7 × 10⁵</td></tr>
-<tr><td>Vía del puente (riel A75 y su apoyo)</td><td>Punto más pisado de la vía</td><td>Según detalle</td><td>7,2 × 10⁵: 3,6 × 10⁵ cruces por 2 ruedas</td></tr></tbody></table>
+<tr><td>Chapas y barras con agujeros, uniones abulonadas a corte</td><td>Sección bruta o neta de la chapa. Con pretensado de tabla, el bulón a corte no gobierna (comentario 3.4).</td><td>Con 179 kN: B (casos 2.1 y 2.2) o C (caso 1.5). Con 155 kN, AISC no cubre el caso.</td><td>1,05 × 10⁵</td></tr>
+<tr><td>Bulones a tracción, bridas</td><td>Área neta, con efecto palanca. Con 179 kN, el 20 % de la fuerza cíclica; con 155 kN, toda.</td><td>G (caso 8.5)</td><td>1,05 × 10⁵</td></tr>
+<tr><td>Riel HEB, cordones y agujeros sobre el ala</td><td>Tensión a lo largo del riel, de RISA</td><td>Según detalle</td><td>1,05 × 10⁵</td></tr><tr><td>Riel HEB, efecto local de cada rueda</td><td>Debajo de la rueda el alma trabaja a compresión: no se investiga (comentario 3.2). Lo demás, con elementos finitos después del analítico (D-113).</td><td>Según detalle</td><td>1,9 × 10⁵: cada rueda cuenta (2 por riel)</td></tr>
+<tr><td>Uniones del redler al carro</td><td>La excavación es su carga principal</td><td>Según detalle</td><td>1,2 × 10⁶</td></tr>
+<tr><td>Vía del puente (riel A75 y su apoyo)</td><td>Punto más pisado de la vía</td><td>Según detalle</td><td>8,8 × 10⁵: 4,4 × 10⁵ cruces por 2 ruedas</td></tr></tbody></table>
 <p>La guía de MacCrimmon cuenta igual: en efectos locales, los ciclos son los pasos de grúa por la cantidad de ruedas.</p>
 
-<h2>7. Lo que queda abierto</h2>
-<table><thead><tr><th>Tema</th><th>Efecto</th></tr></thead><tbody>
-<tr><td>Carrera del carro: 18,04 m en el simulador, 16,08 m entre las posiciones extremas de RISA V22</td><td>Con 16,08 m serían 1,17 × 10⁵. El margen de 1,8 lo cubre, pero hay que fijar cuál es la real.</td></tr>
-<tr><td>El rango total mezcla excavar, no excavar, arrancar y frenar</td><td>Modifica D-111, que pedía una misma combinación. Sube el rango de 0 a 3 MPa en las barras más cargadas.</td></tr>
-<tr><td>Combinar ciclos grandes y chicos con Miner</td><td>El Apéndice 3 no trae la regla escrita. Se toma de la guía de MacCrimmon (§3.3.4), fuente secundaria.</td></tr>
-<tr><td>Pretensado de 155 kN en los bulones M20; la tabla J3.1M pide 179 kN</td><td>Con menos pretensado, el Apéndice 3.4 carga todo el rango en el bulón, no el 20 %.</td></tr>
-<tr><td>Tensión local del riel HEB bajo la rueda</td><td>Las barras de RISA no la dan.</td></tr></tbody></table>
-<p class="small"><b>Fuentes leídas.</b> AISC 360-22: §A1, §B3.11, Apéndice 3 y comentarios. ISO 5049-1:1994: §1, §3.1.6 y §7. Simulador del rascador (28 oct 2026) con los requisitos R-01 a R-16. RISA V22 Tensores y Pistón, 7 posiciones. Leídas por extracto web, a confirmar con el texto original: SCI/BCSA AD 352, que cita EN 1993-6 §9.1(2), y MacCrimmon, <i>Guide for the Design of Crane-Supporting Steel Structures</i> (CISC), §3.1, §3.3.4 y §3.5.1. Conteo: <code>operacion/ciclos/</code>, con una corrida de 3 000 t y otra de control de 12 000 t (7 pilas).</p>
+<h2>7. Cómo se cerró cada duda</h2>
+<div class="tw"><table><thead><tr><th>Tema</th><th>Definición</th><th>Por qué</th></tr></thead><tbody>
+<tr><td>Carrera del carro</td><td>18,04 m</td><td>Los topes de fin de carrera permiten hasta 18,8 m: quedan 0,37 m de cada lado. Para contar, el recorrido completo se lee contra todo el tramo de RISA.</td></tr>
+<tr><td>Rango que mezcla excavar, no excavar, arrancar y frenar</td><td>Se mezcla (modifica D-111)</td><td>El Apéndice 3 pide el rango que vive el punto. Sube entre 0 y 3 MPa en las barras más cargadas.</td></tr>
+<tr><td>Sumar ciclos grandes y chicos</td><td>Regla de Miner</td><td>El Apéndice 3 no la escribe. Se toma de Shigley, ecuaciones 6-68 y 6-69, y se usa solo como control del número adoptado.</td></tr>
+<tr><td>Pretensado de los bulones M20: 155 kN, y la tabla J3.1M pide 179 kN</td><td><b>Pendiente.</b> Se recomienda 179 kN en toda unión con fatiga</td><td>El comentario 3.4 dice que AISC no trata juntas sin ese pretensado con corte cíclico. Y si la carga se invierte, la nota [a] de la tabla A-3.1 exige deslizamiento crítico. Los 155 kN son el 70 % de la fluencia, límite de la ISO.</td></tr>
+<tr><td>Tensión local del riel HEB bajo la rueda</td><td>Fuera del cálculo por barras</td><td>D-113: los efectos locales que la norma no define van por elementos finitos, después del analítico.</td></tr></tbody></table></div>
+<p class="small"><b>Fuentes leídas.</b> AISC 360-22: §A1, §B3.11, Apéndice 3 y comentarios. ISO 5049-1:1994: §1, §3.1.6 y §7. Simulador del rascador (28 oct 2026) con los requisitos R-01 a R-16. RISA V22 Tensores y Pistón, 7 posiciones. Leídas por extracto web, a confirmar con el texto original: SCI/BCSA AD 352, que cita EN 1993-6 §9.1(2), y MacCrimmon, <i>Guide for the Design of Crane-Supporting Steel Structures</i> (CISC), §3.1, §3.3.4 y §3.5.1. Budynas y Nisbett, <i>Shigley’s Mechanical Engineering Design</i>, 11.ª ed. SI: §6-17, ec. 6-68 y 6-69. Conteo: <code>operacion/ciclos/</code>, con una corrida de 3 000 t y otra de control de 9 000 t.</p>
 </div>
 <script>
-const EV=__EV__,BAR=__BAR__,XR=[0,3650,7750,9063,10376,12426,16076].map(x=>x/16076),$=i=>document.getElementById(i),es=(x,d=2)=>x.toFixed(d).replace('.',','),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const EV=__EV__,PIL=__PIL__,BAR=__BAR__,XR=[0,3650,7750,9063,10376,12426,16076].map(x=>x/16076),$=i=>document.getElementById(i),es=(x,d=2)=>x.toFixed(d).replace('.',','),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 document.querySelectorAll('table').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);[...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]))});
 $('tema').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';dib();pz()};
 /* pizarrón */
@@ -118,7 +129,7 @@ function cv(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c
 const PASS=[];{let n=0;EV.forEach((e,i)=>{if(e[1]=='plunge')n++;PASS[i]=n})}
 function dib(){const s=est(T);$('t').value=T;$('fase').innerHTML=`<b>${NF[s.ph]}</b>. Franja ${s.fr}, pasada ${PASS[s.i]}, ${es(T/3600,1)} h de ${es(T1/3600,1)} h`;
 {const[g,w,h]=cv($('v')),X0=-14.5,X1=12.7,Z0=-3.6,Z1=26.2,e=Math.min(w/(X1-X0),h/(Z1-Z0)),ox=(w-e*(X1-X0))/2,X=x=>ox+(x-X0)*e,Y=z=>(z-Z0)*e,ink=css('--ink'),mu=css('--muted'),R=(x,z,a,b,c)=>{g.fillStyle=c;g.fillRect(X(x),Y(z),a*e,b*e)};
-g.fillStyle=css('--arena');g.beginPath();g.arc(X(-.23),Y(13.9),11*e,0,7);g.fill();g.save();g.clip();for(let i=0;i<=s.i;i++)if(EV[i][1]=='plunge'){const a=EV[i],zf=i==s.i?s.z:EV[i+1][3];R(a[2]-.37,2,.74,zf+1,css('--canvas'))}g.restore();
+let k=0;while(k<PIL.length-1&&PIL[k+1][0]<=s.i)k++;const H=PIL[k][1];for(let c=0;c<2304;c++)if(H[c]!='.'){g.fillStyle=`color-mix(in srgb,#4a2f0a ${8+9*H[c]}%,${css('--arena')})`;g.fillRect(X(-12+c%48*.5),Y(2+(c/48|0)*.5),.5*e+.6,.5*e+.6)}
 g.strokeStyle=mu;g.lineWidth=2;for(const x of[-12.57,10.71]){g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),h);g.stroke()}
 R(-12.9,s.z-1.85,23.95,1.15,css('--accent'));R(-12.9,s.z-.3,23.95,.75,css('--accent'));for(const x of[-13.1,10.2])R(x,s.z-2.3,1,3.2,ink);
 R(s.x-1.1,s.z-2,2.2,2.7,css('--piece'));R(s.x-.36,s.z+.4,.72,2.6,css('--piece'));

@@ -14,4 +14,5 @@ for m,(i,j,s) in D[0]['M'].items():
         mx.append((eq2,m,s,float(RT[e,st]),float(RB[e,:,st].max()),nA))
 mx.sort(reverse=True); print(v,'puntos',c,'>1,05e5:',sum(x[0]>1.05e5 for x in mx),'>5,2e4:',sum(x[0]>5.2e4 for x in mx))
 for x in mx[:6]: print('%.3g %s %s RT %.0f RB %.0f nA %.2g'%x)
-q=[x for x in mx if x[3]>31]; print('RT>31 máx: %.3g %s'%q[0][:2])
+q=[x for x in mx if x[3]>31]; print('RT>31 máx: %.3g %s, solo carro %.3g'%(*q[0][:2],max(x[5] for x in q)))
+no=[x for x in mx if x[0]>1.05e5 and x[4]<=.25*x[3]]; print('puntos > 1,05e5 que la regla 0,25 no atrapa:',len(no),no[:3]); assert not no

@@ -1,15 +1,18 @@
 # Conteo de ciclos de fatiga del puente (22 dic 2026)
 
-Estado: **propuesta, sin aprobar**. Explicada en el artefacto «Operación y ciclos de fatiga del puente».
+Criterio definido en D-125, D-127 y D-128 y explicado en el artefacto «Operación del puente y ciclos de fatiga».
 
-- `traza.js`: corre el simulador `Rascador_ST.html` (con R-06 a R-08) y guarda posición del carro, del puente y fase. `traza_3000t.json` es la corrida usada.
-- `conteo.py`: ciclos por barra con flujo de lluvia, contra las 7 posiciones de RISA V22. `todas.py`: lo mismo en todos los puntos de barra. Usan `memorias/puente/lib` (PR 44).
-- Interpolar entre posiciones se usa solo para contar; las tensiones son las que informa RISA.
+1. `../simulador/correr_vaciado.js` arma `page.html` con los requisitos R-06 a R-08, incluida la ley de frenado acorde a la rampa.
+2. `penetracion.py page.html page_mordida.html`: mordida completa (forma adoptada). `penetracion_saltando.py page.html salida.html 3.5 .999`: variante descartada.
+3. `traza.js`: recorrido y altura de la pila. `traza_3000t.json` es la corrida que usa la página.
+4. `conteo.py` y `todas.py`: ciclos por barra y por punto (flujo de lluvia y Miner, exponente 3) contra las 7 posiciones de RISA V22. `simetria.py`: pares simétricos. Usan `memorias/puente/lib` (PR 44, variable `PUENTE_LIB`).
 
-| Resultado | 3000 t | 12 000 t |
-|---|---|---|
-| Pasadas en la vida | 9,4e5 | 9,7e5 |
-| Ciclos equivalentes máximos, rango > 31 MPa | 5,8e4 | 5,9e4 |
+Interpolar entre posiciones se usa solo para contar; las tensiones son las que informa RISA.
 
-Propuesta: n = 1,05e5 con el rango total del caso I; 9,7e5 donde el rango de la pasada supera 0,4 veces el total.
-Barras con rango mayor de 31 MPa y tracción en el ciclo: 37 de 314, en las dos variantes.
+| Forma de operar | Caudal medio (primeras 1400 t) | Pasadas < 1 t | Pasadas en la vida | n_eq máx, rango > 31 MPa |
+|---|---|---|---|---|
+| Rascar apenas aparece arena, 3000 t | 219 t/h | 26 % | 9,8e5 | 6,1e4 |
+| Mordida completa, 3000 t | 222 t/h | 11 % | 9,6e5 | 5,8e4 |
+| Mordida completa, 9000 t | – | 21 % (toda la corrida) | 1,03e6 | 6,3e4 |
+| Mordida prevista, barriendo (0,6) | 205 t/h | 5 % | 1,2e6 | 8,3e4 |
+| Saltando al carril con más arena | 187 t/h | 5 % | 8,4e5 | 1,24e5 (no cubierta) |
