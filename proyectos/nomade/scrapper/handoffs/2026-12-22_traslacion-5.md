@@ -10,7 +10,7 @@ Rama `claude/project-thread-wpd2ku`, PR #34. Artefacto único: Traslación (`art
 
 ## Qué falta
 1. Riel del carro: decidido, se mantiene la barra □2¼″ (D-TR64).
-2. Rueda del puente: certificado de material (Rm > 600 MPa) por el desgaste 1,04.
+2. Rueda del puente: cerrado, se acepta el desgaste 1,04 con reposición de la rueda (D-TR65).
 3. Garra del puente: decidir si se elimina (sin tiro con V22).
 4. Distancia entre ruedas de la testera: 2594 o 3000 mm.
 5. Paragolpe del carro (S-057): candidato de poliuretano celular Ø95 × 100 (nominal 100). Karl Georg lo lista para sus bloques de rueda RB 200: 2,6 kJ, 70 mm y 27 kN, a velocidades de grúa de 120–240 m/min (karl-georg.de, cellular plastic buffer). A la velocidad del carro absorbe menos: KORO (KPZ 100) da la curva solo en gráfico, con el eje de energía hasta 1,0 kJ, sin leer. Falta esa curva; el Ø95 no entra en la chapa de 120 y obliga a recalcular el tope. El tamaño 70 queda descartado: su gráfico llega a 0,5 kJ, menos que los 722 J y fijación de la garra del carro a la testera (S-042).

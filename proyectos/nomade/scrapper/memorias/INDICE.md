@@ -30,7 +30,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
 | `motores-traslacion-puente/rev-1/` | 2026-12-11 | Motores de traslación del puente con V19_V2 | A verificar |
-| `rueda-riel-puente/rev-7/` | 2026-12-22 | Rueda–riel del puente con V22: carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570; verifica con Rm > 600 | Abierto: S-029 (certificado de la rueda) |
+| `rueda-riel-puente/rev-7/` | 2026-12-22 | Rueda–riel del puente con V22: carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570; verifica hasta 6 300 h (3,1 años) | Aceptado: la rueda se repone por desgaste (D-TR65) |
 | `topes-fin-via-puente/rev-1/` | 2026-12-14 | Tope de fin de vía: F = μΣP 63,2 kN (una testera), M20×110 10.9 + ISO 4775, barra con arista en z = 90; máx. 88 % (barra) | A verificar |
 | `topes-fin-via-puente/rev-2/` | 2026-12-14 | Tope de fin de vía, concepto A (D-TR13): F = 0,25·P_riel 44,2 kN, barra y placa base 1½″, postes 400, M20×120 10.9 + ISO 4775; máx. 88 % (placa base en la línea de bulones) | A verificar: 2.ª revisión independiente sin modos que no verifiquen; I-7, I-8 e I-9 aprobadas (D-TR14); falta la revisión de Fede |
 | `motores-traslacion-puente/rev-2/` | 2026-12-14 | Motores TEM 5,5 kW a 1440 rpm; adherencia rueda por rueda 61 % (ISO μ 0,25), FEM 76 %; par 32–58 % | A verificar |

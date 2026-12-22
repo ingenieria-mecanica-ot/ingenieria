@@ -38,7 +38,7 @@
 ## 3. Testera y traslación del puente
 
 - **VIGENTE (22 dic, RISA V22, D-TR61; lo que sigue debajo con V19, V19_V2 o V19_Roz es histórico):**
-  - Rueda del puente (`rueda-riel-puente/rev-7`): carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570 MPa; verifica si el certificado del proveedor da Rm > 600 MPa (S-029).
+  - Rueda del puente (`rueda-riel-puente/rev-7`): carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570 MPa; aceptado (D-TR65): la rueda se repone por desgaste; verifica hasta 6 300 h, 3,1 de los 5 años.
   - Motores (`motores-traslacion-puente/rev-3`): par 0,43, adherencia 0,61.
   - Tope de fin de vía (`topes-fin-via-puente/rev-3`): 47,3 kN, 0,98 (largo del bulón), tacos de 3″ por encima de la garra (D-TR59).
   - Garra del puente: ninguna rueda se levanta (mínimo 23,3 kN de apoyo). A decidir si se elimina.

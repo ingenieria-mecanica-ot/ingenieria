@@ -173,6 +173,7 @@ Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item La rueda de SAE 1045 con banda Ø250 y $R_m=570$\,MPa verifica la carga máxima y \textbf{no verifica el desgaste} con la clase """ + g['clase'] + r""": DCR """ + fm(g['u2'], 3) + r""".
 \item Con una rueda de $R_m>600$\,MPa ($p_L=5{,}6$) el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
+\item Con $R_m=570$\,MPa el desgaste verifica hasta """ + fm(TM[D_BANDA], 0) + r"""\,h de traslación (""" + fm(TM[D_BANDA] / T_EST * 5, 1) + r""" de los 5 años de vida, FEM T.4-2.4.1.5). Se acepta el reemplazo de la rueda por desgaste antes del fin de la vida (Decisión interna D-TR65).
 \end{itemize}
 """, r"""
 \section{Demanda}
@@ -223,7 +224,7 @@ ID & Dato & Valor adoptado & Estado\\\midrule
 \end{tabularx}\end{center}
 \textbf{Pendientes:}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item Certificado del material de la rueda (Proveedor): se requiere $R_m>600$\,MPa, con lo que el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
+\item Certificado del material de la rueda (Proveedor): no es condición (Decisión interna D-TR65); con $R_m>600$\,MPa el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
 \item Control por Shigley §3-19 (contacto de cilindros): falta cotejar la ec.~(3-73) con el PDF.
 \end{itemize}
 """]
