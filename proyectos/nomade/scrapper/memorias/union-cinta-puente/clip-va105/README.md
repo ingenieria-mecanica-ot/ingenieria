@@ -1,4 +1,4 @@
-# Clip soldable VA 105/36/13 en los 20 deslizantes (22 dic) — A VERIFICAR, no adoptado
+# Clip soldable VA 105/36/13 en los 20 deslizantes (22 dic) — EN PAUSA (D-UC1), a verificar, no adoptado
 
 **CONTIENE SUPUESTOS A VERIFICAR:** medidas leídas a escala del dibujo de la ficha (tapa 24,2 sobre el ala, tramos rectos de cordón de 26, altura del empuje 14, goma 13 aplasta ≈0,4).
 
