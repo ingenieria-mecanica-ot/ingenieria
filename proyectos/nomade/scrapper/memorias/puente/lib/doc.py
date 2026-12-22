@@ -1,6 +1,6 @@
 """Armado de memorias en formato C con plantillas/plantilla_memoria.tex Rev. 2 (ESTANDAR-MEMORIA.md).
 
-Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='14 de diciembre de 2026')
+Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026')
       d.portada(filas, normas, origen_cargas, origen_geom, script, supuestos)
       d.add(texto); d.compilar(carpeta, nombre)
 """
@@ -47,7 +47,13 @@ def estado(u):
 
 
 def tabla(cab, filas, spec, caption=None, label=None, size='small'):
-    """Tabla booktabs; las filas ya vienen con & y sin \\\\ final."""
+    """Tabla booktabs; las filas ya vienen con & y sin \\\\ final. Más de 26 filas: longtable, que se parte entre páginas."""
+    if len(filas) > 26:
+        cab = cab + r'\\\midrule'
+        t = [rf"{{\{size}\begin{{longtable}}{{{spec}}}"]
+        t.append((rf"\caption{{{caption}}}" + (rf"\label{{{label}}}" if label else '') + r'\\') if caption else '')
+        t.append(r'\toprule ' + cab + r'\endfirsthead \toprule ' + cab + r'\endhead \bottomrule\endfoot')
+        return '\n'.join(t + [f + r'\\' for f in filas]) + '\n\\end{longtable}}\n'
     t = [f"\\begin{{table}}[H]\\centering\\{size}"]
     if caption:
         t.append(f"\\caption{{{caption}}}" + (f"\\label{{{label}}}" if label else ''))
@@ -59,7 +65,7 @@ def tabla(cab, filas, spec, caption=None, label=None, size='small'):
 
 
 class Doc:
-    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='14 de diciembre de 2026'):
+    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
         txt = PLANTILLA.read_text(encoding='utf-8')
         pre, resto = txt.split(r'\begin{document}', 1)
         self.mac = resto.split(r'\begin{titlepage}', 1)[0]     # macros del formato C (después de begin{document})

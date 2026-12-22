@@ -2,6 +2,7 @@
 
 Uso: python3 memnudo.py <carpeta del tipo>   (lee meta.py de la carpeta: textos y nombres propios del tipo)
 """
+import os, re
 import json, math, sys, shutil, importlib.util
 from pathlib import Path
 import numpy as np
@@ -11,7 +12,7 @@ from doc import Doc, fm, pc, esc, al, paso, chequeo, estado, tabla
 import base as B
 import verif as V
 
-PHI = {'corte_pared': 0.75, 'rotura': 0.75, 'bloque': 0.75, 'whitmore': 0.90, 'filete': 0.75, 'borde': 0.90, 'cara': 1.0, 'pared': 1.0}
+PHI = {'base': 0.75, 'corte_pared': 0.75, 'rotura': 0.75, 'bloque': 0.75, 'whitmore': 0.90, 'filete': 0.75, 'borde': 0.90, 'cara': 1.0, 'pared': 1.0}
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 
 
@@ -111,7 +112,7 @@ def p_interfaz(r, g, cid):
     F, M = x['F'], x['M']
     pas = [paso('Fuerzas de interfaz (UFM)', al(rf"\alpha &= {fm(u['alpha'],1)}\mm,\ \beta = {fm(u['beta'],1)}\mm,\ r = \sqrt{{(\alpha+e_c)^2+(\beta+e_b)^2}} = {fm(u['r'],1)}\mm",
                                                 rf"V_c &= \tfrac{{\beta}}{{r}}P = {fm(u['Vc'],2)},\ H_c = \tfrac{{e_c}}{{r}}P = {fm(u['Hc'],2)},\ V_b = \tfrac{{e_b}}{{r}}P = {fm(u['Vb'],2)},\ H_b = \tfrac{{\alpha}}{{r}}P = {fm(u['Hb'],2)}\kN",
-                                                rf"M_b &= V_b(\alpha - \bar\alpha) = {fm(u['Mb'],3)}\kNm"),
+                                                rf"M_b &= V_b(\alpha - \bar\alpha) = {fm(u['Mb'],3)},\ M_c = H_c(\beta - \bar\beta) = {fm(u['Mc'],3)}\kNm"),
                 'AISC Design Guide 29 §4.2 (ec.~4-1, 4-2) y §5.1', '$P$: axil de la barra; $\\bar\\alpha$, $\\bar\\beta$: centro de cada filete de interfaz desde la cara opuesta.')]
     if viga:
         pas.append(paso('Esfuerzos sobre el filete', al(rf"F_x &= {fm(F[0],2)},\ F_y = {fm(F[1],2)},\ F_z = {fm(F[2],2)}\kN",
@@ -122,6 +123,18 @@ def p_interfaz(r, g, cid):
                     'AISC Design Guide 29 §5.1 (factor de ductilidad)', 'Filete doble, uno por cara de la chapa; reparto elástico.'))
     pas += [paso(t, al(*e), ref, exp) for t, e, ref, exp in V.pasos_filete(x, '', [], '', r['caso'])[1:]]
     return pas
+
+
+def p_base(r, g, cid):
+    x = r['res']; m = cid.split('.')[-1]
+    c = [rf"\phi r_{{chapa}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,\tfrac{{t}}{{2}} = {fm(x['caps']['cartela'],0)}\,\mathrm{{N/mm}}"]
+    if 'pieza que recibe' in x['caps']:
+        c.append(rf"\phi r_{{recibe}} &= 0{{,}}75\cdot 0{{,}}60\,F_u\,t = {fm(x['caps']['pieza que recibe'],0)}\,\mathrm{{N/mm}}")
+    c.append(rf"U &= \frac{{q}}{{\phi r}} = \frac{{{fm(x['q'],0)}}}{{{fm(x['cap'],0)}}} = \boxed{{{fm(x['dcr'],3)}}}")
+    return [paso('Metal base junto al filete', al(*c), 'AISC 360-22 J4.2(b), ec.~J4-4; Manual AISC 15.ª, parte 9, ec.~9-2 y 9-3',
+                 'La chapa tiene un filete por cara y reparte su espesor entre los dos; la pared que recibe trabaja con un plano por filete. '
+                 + ('Rige la chapa.' if x['rige'] == 'cartela' else 'Rige la pieza que recibe.')
+                 + (' $q$: del filete barra--chapa.' if m == 'base_tubo' else ' $q$: pico elástico del filete de interfaz, sin el factor 1,25 (que es solo del metal de aporte).'))]
 
 
 def p_borde(r, g, cid):
@@ -187,7 +200,7 @@ def p_perim(r, g, cid):
         [paso(t, al(*e), ref, exp) for t, e, ref, exp in V.pasos_filete(x, '', [], '', r['caso'])[1:]]
 
 
-MODOS = {'filete_perim': (p_perim, 'N/mm'), 'rotura': (p_rotura, 'kN'), 'filete_tubo': (p_filete_tubo, 'N/mm'), 'whitmore': (p_whitmore, '—'),
+MODOS = {'base_tubo': (p_base, 'N/mm'), 'base_viga': (p_base, 'N/mm'), 'base_col': (p_base, 'N/mm'), 'filete_perim': (p_perim, 'N/mm'), 'rotura': (p_rotura, 'kN'), 'filete_tubo': (p_filete_tubo, 'N/mm'), 'whitmore': (p_whitmore, '—'),
          'bloque': (p_bloque, 'kN'), 'corte_pared': (p_corte_pared, 'kN'), 'filete_viga': (p_interfaz, 'N/mm'), 'filete_col': (p_interfaz, 'N/mm'),
          'borde_viga': (p_borde, '—'), 'borde_col': (p_borde, '—'), 'filete': (p_k5, '—'), 'pared': (p_pared, '—')}
 
@@ -210,6 +223,8 @@ def dem_cap(cid, x):
     m = cid.split('.')[-1] if '.' in cid else 'cara'
     if m in ('rotura', 'bloque', 'corte_pared'):
         return f"{fm(x['dem'],1)} kN", f"{fm(x['cap'],1)} kN"
+    if m.startswith('base_'):
+        return f"{fm(x['q'],0)} N/mm", f"{fm(x['cap'],0)} N/mm"
     if cid.startswith('alma'):
         return f"{fm(x['R']/1e3,1)} kN", f"{fm(min(x['Ry'], 0.75*x['Rc'])/1e3,1)} kN"
     if m.startswith('filete_') or (m == 'filete_tubo'):
@@ -245,11 +260,32 @@ def cartela_tikz(gid, gg):
     return '\n'.join(x for x in t if x)
 
 
+FATIGA = os.environ.get('PUENTE_FATIGA') == '1'
+MODO_BASE = {'base_tubo': 'metal base junto al filete barra--chapa', 'base_viga': 'metal base del filete con la cara de apoyo «viga»',
+             'base_col': 'metal base del filete con la cara de apoyo «columna»'}
+
+
+def solo_resistencia(t):
+    """Textos de meta.py sin la parte de fatiga (memoria de resistencia; la fatiga se agrega cuando se defina, D-118)."""
+    t = re.sub(r'\\item \\textbf\{Fatiga:\}[^\n]*\n', '', t)
+    for a, b in ((': resistencia y fatiga', ': resistencia'), ('a resistencia estática y a fatiga', 'a resistencia estática'),
+                 (', y fatiga de filetes y metal base', ''), (', S-PN2 (una posición corrida con 40~kN)', ''),
+                 ('V19\\_Roz', 'V22'), ('V19\\_V2', 'V22')):
+        t = t.replace(a, b)
+    return t
+
+
 def generar(carpeta):
     carpeta = Path(carpeta)
     spec = importlib.util.spec_from_file_location('meta', carpeta / 'meta.py')
     meta = importlib.util.module_from_spec(spec); spec.loader.exec_module(meta)
     D = json.load(open(carpeta / 'datos.json'))
+    if not FATIGA:
+        for k in ('TITULO', 'CORTO', 'OBJETO', 'DATOS', 'DEMANDA', 'SUPUESTOS_PORTADA'):
+            setattr(meta, k, solo_resistencia(getattr(meta, k)))
+        meta.SUPUESTOS = [s for s in meta.SUPUESTOS if not s.startswith('S-PN2')]
+        if hasattr(meta, 'PROPUESTA'): del meta.PROPUESTA
+    if hasattr(meta, 'MODO'): meta.MODO.update({k: v for k, v in MODO_BASE.items() if k not in meta.MODO})
     est, est35, fat, fat35, g, cic = D['estatica'], D['estatica35'], D['fatiga'], D['fatiga35'], D['geo'], D['ciclos']
     grp = agrupar(est)
     orden = sorted(grp.items(), key=lambda kv: -kv[1][1]['dcr'])
@@ -266,38 +302,37 @@ def generar(carpeta):
     fam_ord = sorted(famf.items(), key=lambda kv: -kv[1][1]['dcr'])
     for f, (k, r) in fam_ord[:3]:
         port.append((f"Fatiga (ISO 5049-1 §7): {f}", r['dcr'], r['dcr'] > Ue and f == fam_ord[0][0]))
-    d.portada(port, 'AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control y fatiga)',
-              'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
+    d.portada(port, 'AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control)',
+              'RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 y modelo estructural',
               f'memorias/puente/nudos/{carpeta.name}/calc.py', meta.SUPUESTOS_PORTADA)
     shutil.copy(carpeta / 'vista.png', carpeta / 'salida' / 'vista.png') if (carpeta / 'salida').exists() else None
     # 1 objeto
     d.add(r"\section{Objeto, alcance y revisiones}" + "\n" + meta.OBJETO + rf"""
 \begin{{figure}}[H]\centering\includegraphics[width=0.72\linewidth]{{vista.png}}
-\caption{{Nudo tipo {meta.TIPO}: piezas del STEP alrededor del punto de trabajo (cubo de {getattr(meta, 'CUBO', 600)}~mm).}}\end{{figure}}
+\caption{{Piezas del nudo: geometría del STEP alrededor del punto de trabajo (cubo de {getattr(meta, 'CUBO', 600)}~mm).}}\end{{figure}}
 Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nudos'])}.
 
 \begin{{table}}[H]\centering\small\caption{{Control de revisiones.}}
 \begin{{tabular}}{{@{{}}llp{{10cm}}@{{}}}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 14 dic 2026 & Emisión.\\\bottomrule\end{{tabular}}\end{{table}}
+0 & 22 dic 2026 & Emisión.\\\bottomrule\end{{tabular}}\end{{table}}
 """)
     # 2 normas
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', [
         'ANSI/AISC 360-22 & B4.2, B4.3b, D2, D3, J2.4, J4.1--J4.5, J10.2--J10.5, J10.10, K1.2, K1.3, K2.3, K4.2, K5; Comm. K2 y t.~C-K1.1 & Rige: resistencias (LRFD)',
         'AISC Design Guide 29 (2014) & §4.2, §5.1 & Fuerzas de interfaz (UFM), Whitmore, ductilidad de filetes, borde',
         'AISC Design Guide 24 (2010) & t.~7-2, 8-2 y 9-2 & Soluciones cerradas de líneas de fluencia de paredes de tubos (AISC 360-22 K2.3 y J10.10)',
-        'ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10, §7.2.1, §7.2.2, §7.3, t.18, t.21, t.24 & Control estático y fatiga (rige la fatiga)',
-        'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; chapas F-24'],
+        'ISO 5049-1:1994 & §5.3, §5.4, §6.1, t.10 & Coeficientes $\\nu$ de las combinaciones y control estático',
+        'IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24'],
         '@{}p{3.2cm}p{5cm}p{6.8cm}@{}', 'Normas aplicadas.') + r"""
 \textbf{Criterios de cálculo}
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Estática con las corridas con rozamiento cinta--puente (V19\_Roz); fatiga con V19\_V2 caso I $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
+\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 """ + (r"""\item Fuerzas de interfaz de cada chapa por el método de fuerza uniforme; el corte, la torsión y los momentos del extremo de la barra van a la interfaz más rígida. Las paredes de tubo se verifican con la fuerza de interfaz normal a la cara. \hfill\textit{Decisión interna D-90, D-91}
 """ if g else "") + r"""\item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
-\item Fatiga: clase de solicitación C ($N = 2{,}19\cdot10^6$ ciclos); en los filetes, la tensión normal $\sigma_\perp$ con t.21 y su caso de t.18 (448 o 451, K4) y el corte $\tau_\parallel$ con t.24, separados con el mismo método elástico de la estática (ISO 5049-1 §6.1 y §7.3); metal base por su detalle de t.18 (barra en el fin de la ranura, 443; chapa en el extremo de la barra con la tensión nominal en la sección de Whitmore, 345 con el extremo del filete de calidad especial; cordón o riel en el extremo de una chapa, 442); techo $\sigma_D \le F_y/1{,}5$. Un ciclo por punto dentro de cada combinación del caso I, recorriendo las 7 posiciones del carro (batch). \hfill\textit{Decisión interna D-TR9, D-101}
 """ + (r"""\item Tensión en el cordón junto al extremo de una chapa: la del modelo estructural en la estación del nudo (esfuerzos de extremo de la barra), sin interpolar. \hfill\textit{Decisión interna D-110}
-""" if g else "") + r"""\item La posición «Rueda izq. -- centro derecho» del modelo está corrida con contrapeso de 40~kN; se informa el resultado sin esa posición al lado del resultado con todas. \hfill\textit{Supuesto S-PN2}
+""" if g else "") + r"""\item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
 \end{enumerate}
 """)
     # 3 datos
@@ -328,7 +363,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         r'$q$ & N/mm & Fuerza por unidad de largo de filete & Cálculo',
         r'$U$, DCR & --- & Relación demanda/capacidad & Cálculo',
         r'$n$ & --- & Factor de seguridad global limpio $= \nu/U_{ISO}$ & Decisión interna D-66',
-        r'$\sigma_{\max}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión máxima de servicio, relación del ciclo y admisible de fatiga & ISO 5049-1 §7'],
+        ],
         '@{}p{3.2cm}p{1.6cm}p{7.2cm}p{3cm}@{}', 'Nomenclatura.'))
     # 4 resumen
     filas = []
@@ -336,15 +371,15 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         de, ca = dem_cap(k, r['res'])
         b = r is orden[0][1][1]
         nm = meta.nombre(gid)
-        filas.append(f"{('\\textbf{' + nm + '}') if b else nm} & {de} & {ca} & {fm(r['dcr'],2)} & {fm(est35[k]['dcr'],2)} & {estado(r['dcr'])}")
+        filas.append(f"{('\\textbf{' + nm + '}') if b else nm} & {de} & {ca} & {fm(r['dcr'],2)} & {estado(r['dcr'])}")
     d.add(r"\section{Resumen de verificaciones}" + "\n" + r"\subsection{Resistencia estática}" + "\n" +
-          tabla(r'Verificación & Demanda & Capacidad & DCR & DCR$_{35}$ & Estado', filas, '@{}p{6.4cm}rrccc@{}',
-                'Resumen estático (lados $\\pm$ juntos, el peor). DCR$_{35}$: sin la posición corrida con 40~kN (Supuesto S-PN2).', size='footnotesize'))
+          tabla(r'Verificación & Demanda & Capacidad & DCR & Estado', filas, '@{}p{7.4cm}rrcc@{}',
+                'Resumen estático (lados $\\pm$ juntos, el peor).', size='footnotesize'))
     ff = []
     for f, (k, r) in fam_ord:
         r35 = fat35.get(k, r)
         ff.append(f"{f} & {fm(r['smax'],1)} & {fm(r['sotro'],1)} & {fm(r['kappa'],2)} & {fm(r['cap'],1)} & {fm(r['dcr'],2)} & {fm(r35['dcr'],2)} & {estado(r['dcr'])}")
-    d.add(r"\subsection{Fatiga}" + "\n" + tabla(r'Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado', ff,
+    if FATIGA: d.add(r"\subsection{Fatiga}" + "\n" + tabla(r'Punto (detalle) & $\sigma_{\max}$ & $\sigma_{otro}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado', ff,
                                                '@{}p{6.2cm}rrrrccc@{}', 'Resumen de fatiga (servicio, MPa). Filetes: $\\sigma_\\perp$ contra $\\sigma_D$ (t.21) y $\\tau_\\parallel$ contra $\\tau_D$ (t.24); metal base: $\\sigma$ contra $\\sigma_D$.', size='footnotesize'))
     # 5 demanda
     d.add(r"\section{Demanda}" + "\n" + meta.DEMANDA)
@@ -360,7 +395,7 @@ Nudos del modelo estructural de este tipo ({len(D['nudos'])}): {', '.join(D['nud
         if modo != 'rotura' and not modo.startswith('filete'):
             d.add(p_limpio(r, modo))
     # 7 fatiga
-    d.add(r"\section{Verificación a fatiga}" + "\n" + r"""
+    if FATIGA: d.add(r"\section{Verificación a fatiga}" + "\n" + r"""
 Ciclos de diseño: $N = """ + fm(cic['N'] / 1e6, 2) + r"""\cdot10^6$ ($""" + fm(cic['pasadas'] / 1e5, 2) + r"""\cdot10^5$ pasadas del carro más $""" + fm(cic['arranques'] / 1e6, 2) + r"""\cdot10^6$ arranques del puente), clase de solicitación C (más de $6\cdot10^5$ ciclos). \hfill\textit{ISO 5049-1 §7.2.1; Decisión interna D-TR9}
 
 Para cada punto se arma, para cada combinación del caso~I, la serie de tensiones de servicio en las 7 posiciones del carro (batch; rige la combinación de mayor DCR); el ciclo va del valor de mayor módulo al extremo opuesto de la misma serie: $\kappa = \sigma_{otro}/\sigma_{\max}$.

@@ -9,6 +9,8 @@ Un tipo se define con un dict (ver nudos/<tipo>/calc.py):
   fatiga: magnitudes con su detalle ISO
 Toda la búsqueda es por combinación: cada chequeo guarda la combinación que da su mayor DCR (D-68).
 """
+import os
+from multiprocessing import get_context
 import json
 import numpy as np
 import nudo as ND
@@ -92,21 +94,43 @@ def eval_nudo(T, d, lc, n, cs):
 P40 = 'RUEDA IZQ - CENTRO DERECHO'      # corrida hecha con contrapeso de 40 kN (aviso del 14 dic): se informa aparte
 
 
-def estatica(T, C, nudos):
-    """Devuelve (mejor con las 7 posiciones, mejor sin la posición corrida con 40 kN)."""
-    best, sin = {}, {}
+_TRAB = None                     # (T, C, nudos) para los procesos hijos (fork: T lleva funciones que no se serializan)
+
+
+def _estatica_pos(p0):
+    T, C, nudos = _TRAB
+    best = {}
     for p, d, lc in C.estatica():
+        if p != p0:
+            continue
         cs = B.caso(lc)
         for n in nudos:
             for cid, r in eval_nudo(T, d, lc, n, cs).items():
-                for B_, ok in ((best, True), (sin, p != P40)):
+                if r['dcr'] > best.get(cid, dict(dcr=-1))['dcr']:
+                    best[cid] = dict(dcr=r['dcr'], nudo=n, pos=p, lc=lc, caso=cs, res=r)
+    return best
+
+
+def estatica(T, C, nudos):
+    """Devuelve (mejor con todas las corridas, mejor sin la posición P40). Un proceso por corrida."""
+    global _TRAB
+    _TRAB = (T, C, nudos)
+    pos = list(dict.fromkeys(p for p, _, _ in C.estatica()))
+    best, sin = {}, {}
+    with get_context('fork').Pool(os.cpu_count()) as pool:
+        for p, b in zip(pos, pool.map(_estatica_pos, pos, chunksize=1)):
+            for cid, r in b.items():
+                for B_, ok in ((best, True), (sin, not p.startswith(P40))):
                     if ok and r['dcr'] > B_.get(cid, dict(dcr=-1))['dcr']:
-                        B_[cid] = dict(dcr=r['dcr'], nudo=n, pos=p, lc=lc, caso=cs, res=r)
+                        B_[cid] = r
     return best, sin
 
 
 def fatiga(T, C, nudos):
-    """Series de servicio (caso I / 1,5) de cada magnitud de fatiga, por nudo; ciclo ISO §7 con su detalle."""
+    """Series de servicio (caso I / 1,5) de cada magnitud de fatiga, por nudo; ciclo ISO §7 con su detalle.
+    Solo con PUENTE_FATIGA=1: norma y ciclos en definición (D-123); mientras tanto las memorias son de resistencia."""
+    if os.environ.get('PUENTE_FATIGA') != '1':
+        return {}, {}, {}
     cic = B.ciclos()
     ser = {}
     for p, d, lc in C.fatiga():
