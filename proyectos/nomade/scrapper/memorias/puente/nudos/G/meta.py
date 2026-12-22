@@ -98,7 +98,8 @@ OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-7 del pue
 DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano (pieza, normal y espesor de cada chapa), y extremos de los tubos medidos sobre el sólido, con origen en el punto de trabajo PT (eje de la columna en el eje del riel; en el STEP, $(\pm750;\ 975;\ \pm10\,369)$~mm). Los cuatro nudos son iguales salvo simetría; G6 y el refuerzo están solo en N43 y N47. La chapa R-ALA se verifica como la pared de un tubo de 120~mm de lado y 6,35~mm, sin contar el diafragma R-AL (del lado seguro).
 
 \begin{itemize}[nosep]
-\item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto no se cuenta y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
+\item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto va soldado, no se cuenta en la resistencia, y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
+\item \textbf{Nervios de G6:} planchuela de 25$\times$6,35$\times$100~mm por cara, horizontal, soldada a la columna y a la chapa, con el eje a 168~mm bajo el ala inferior del HEB. Parte en dos el tramo de chapa entre el extremo del tubo y la columna. \hfill\textit{Decisión interna D-130}
 \item \textbf{Eje del refuerzo:} forma """ + fm(_g6['th_risa'], 1) + r"""° con la vertical en el modelo estructural y """ + fm(_g6['th'], 1) + r"""° en el CAD. \hfill\textit{Modelo estructural y CAD}
 \end{itemize}
 """ + esquema.figura()
@@ -121,7 +122,7 @@ SUPUESTOS = [
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
-    r'I-NG1 & Interfaz de G6 & solo la columna; contacto de 10~mm con el ala no contado & Interpretación & a confirmar',
+    r'I-NG1 & Interfaz de G6 & solo la columna; cordón de 10~mm con el ala no contado & Interpretación & a confirmar',
     r'I-NG2 & Pared de la columna bajo G6 & $R = 2\,q_{\perp,\max}\,l_c$ con DG 24 t.~7-2 & Interpretación (chapa con momento) & a confirmar',
 ]
 

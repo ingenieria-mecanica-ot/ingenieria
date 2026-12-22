@@ -74,7 +74,7 @@ def p_whitmore(r, g, cid):
         p = x['pandeo']; K = p['esb'] * t / 12 ** 0.5 / gg['Lfree']
         pas.append(paso('Pandeo de la chapa', al(rf"\frac{{K L}}{{r}} &= \frac{{{fm(K,1)}\cdot{fm(gg['Lfree'],1)}}}{{{fm(t,2)}/\sqrt{{12}}}} = {fm(p['esb'],1)} \;\Rightarrow\; F_n = {fm(p['Fn'],0)}\MPa",
                                                  rf"\phi P_n &= 0{{,}}90\,F_n\,b_W\,t = \boxed{{{fm(x['Pc'],1)}\kN}}"),
-                        ('AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)' if K < 1 else 'AISC 360-22 J4.4; DG 29 §5 ($K=1{,}2$, chapa soldada en un solo borde)'), '$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.'))
+                        ('AISC 360-22 J4.4; DG 29 §5.1 ($K=0{,}5$, chapa soldada en dos bordes)' if K < 0.6 else 'AISC 360-22 J4.4; DG 29 t.~C-1 ($K=0{,}7$, un solo borde soldado y una sola barra)'), '$L$: del centro de la sección de Whitmore al borde soldado, sobre el eje.' if K < 0.6 else '$L$: mitad del tramo entre el extremo del tubo y la columna, sobre el eje; el nervio lo divide en dos.'))
     else:
         pas.append(paso('Fluencia de la sección', al(rf"\phi P_n &= 0{{,}}90\,F_y\,b_W\,t = 0{{,}}90\cdot{fm(B.FY_F24,0)}\cdot{fm(x['bW'],1)}\cdot{fm(t,2)}/1000 = \boxed{{{fm(x['Pc'],1)}\kN}}"),
                         'AISC 360-22 J4-1', 'La barra tracciona la chapa.'))

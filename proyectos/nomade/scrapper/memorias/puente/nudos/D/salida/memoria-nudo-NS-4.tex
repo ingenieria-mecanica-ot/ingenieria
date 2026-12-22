@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Nudo NS-4} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
+\newcommand{\Rev}{1}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -260,7 +260,7 @@ Verificación & DCR & Estado\\\midrule
 \normalsize
 \begin{tabular}{rl}
 Normas & AISC 360-22 y AISC Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (control)\\
-Cargas & RISA-3D V22, variantes tensores y pistón, contrapeso 35~kN\\
+Cargas & RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN\\
 Geometría & STEP del 7 dic 2026 y modelo estructural\\
 Cálculo & \texttt{memorias/puente/nudos/D/calc.py}\\
 Elaboró & \Autor\\
@@ -286,7 +286,8 @@ Nudos del modelo estructural de este tipo (20): N343, N341, N349, N348, N386, N3
 
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 22 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 22 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -303,7 +304,7 @@ IRAM-IAS U 500-2592:2005 / U 500-42 & t.~1 / t.~1 & Tubos TE-20; chapas F-24\\
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$; se informa también el uso sin $\phi$. ISO: tensión $\times\nu$ contra la resistencia sin dividir. Factor de seguridad global limpio $n = \nu/U_{ISO}$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item Cada chequeo usa los esfuerzos de una sola combinación y posición del carro (la de mayor relación), sin envolventes. \hfill\textit{Decisión interna D-68}
-\item Corridas V22 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
+\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna.
 \item Filetes de 6~mm en todo el nudo, electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94}
 \item En las diagonales y cruces se toman el axil y el corte del modelo, sin momentos de extremo. \hfill\textit{Decisión interna D-107; AISC Design Guide 24 §8.4}
 \end{enumerate}
@@ -363,15 +364,15 @@ B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 49{,}3\mm\end{aligned}$\par\v
 \paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}471\cdot1{,}00 = 0{,}471,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}471} = \boxed{3{,}18}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Filete de la diagonal interrumpida sobre la pasante (K5)}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N48}{interacción}{1,00}{0{,}47}{\okbox}
 \paso{Propiedades del filete}{Garganta $t_w = 0{,}707\cdot 6 = 4{,}24$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= 40{,}0\mm,\ l_e = 240{,}2\mm,\ S_{ip} = 22\,664\mm^3,\ S_{op} = 35\,101\mm^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K5-5, K5-6, K5-7}
-\paso{Interacción}{Momentos en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|P|}{\phi F_{nw} t_w l_e} + \frac{|M_{ip}|}{\phi F_{nw} S_{ip}} + \frac{|M_{op}|}{\phi F_{nw} S_{op}} = \frac{102{,}44}{220{,}1} + \frac{0{,}006}{4{,}895} + \frac{0{,}008}{7{,}582} = \boxed{0{,}468}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1, K5-2, K5-3 ($\phi=0{,}75$, $F_{nw}=0{,}60F_{EXX}$)}
+\paso{Interacción}{Momentos en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|P|}{\phi F_{nw} t_w l_e} + \frac{|M_{ip}|}{\phi F_{nw} S_{ip}} + \frac{|M_{op}|}{\phi F_{nw} S_{op}} = \frac{103{,}19}{220{,}1} + \frac{0{,}006}{4{,}895} + \frac{0{,}009}{7{,}582} = \boxed{0{,}471}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1, K5-2, K5-3 ($\phi=0{,}75$, $F_{nw}=0{,}60F_{EXX}$)}
 \chequeo{Pared de la diagonal pasante (nudo en X)}{Derecha (Tensores), LC~8 (caso I, $\nu = 1{,}50$), nudo N48}{interacción}{1,00}{0{,}32}{\okbox}
 \paso{Parámetros}{Rama: paredes laterales (β > 0,85).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= B_b/B = 1{,}000,\quad \eta = l_b/B = 1{,}001,\quad U = f_{op}/F_y = 0{,}000,\quad Q_f = \boxed{1{,}000}\\[2pt]
 B_e &= \frac{10}{B/t}\frac{F_y t}{F_{yb} t_b}B_b = 59{,}1\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K1-4, K1-6}
 \paso{Axil: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 J10.2, J10.3, J10.5 (dos almas)}: &\ \phi R_n = 323{,}63\cdot1{,}00 = 323{,}625\kN\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Momento en el plano: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 K4-8}: &\ \phi R_n = 6{,}23\cdot1{,}00 = 6{,}234\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
 \paso{Momento fuera del plano: estados límite}{Rige el menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{AISC 360-22 K4-6}: &\ \phi R_n = 8{,}43\cdot1{,}00 = 8{,}435\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 y AISC DG 24}
-\paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{102{,}44}{323{,}63} + \frac{0{,}006}{6{,}234} + \frac{0{,}008}{8{,}435} = \boxed{0{,}319}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}319\cdot1{,}00 = 0{,}319,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}319} = \boxed{4{,}71}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\paso{Interacción}{Axil, momento en el plano y fuera del plano de la barra en la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{\phi P_n} + \frac{M_{ip}}{\phi M_{n,ip}} + \frac{M_{op}}{\phi M_{n,op}} = \frac{103{,}19}{323{,}63} + \frac{0{,}006}{6{,}234} + \frac{0{,}009}{8{,}435} = \boxed{0{,}321}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4-9}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_{0} &= U\,\phi = 0{,}321\cdot1{,}00 = 0{,}321,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}321} = \boxed{4{,}68}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \chequeo{Filete montante--diagonal (K5)}{Centrado (Tensores), LC~12 (caso I, $\nu = 1{,}50$), nudo N9}{interacción}{1,00}{0{,}26}{\okbox}
 \paso{Propiedades del filete}{Garganta $t_w = 0{,}707\cdot 6 = 4{,}24$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= 49{,}3\mm,\ l_e = 236{,}7\mm,\ S_{ip} = 21\,177\mm^3,\ S_{op} = 18\,172\mm^3\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1-1, K5-5, K5-6, K5-7}
 \paso{Interacción}{Momentos en la cara del tubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|P|}{\phi F_{nw} t_w l_e} + \frac{|M_{ip}|}{\phi F_{nw} S_{ip}} + \frac{|M_{op}|}{\phi F_{nw} S_{op}} = \frac{52{,}31}{216{,}9} + \frac{0{,}060}{4{,}574} + \frac{0{,}005}{3{,}925} = \boxed{0{,}256}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1, K5-2, K5-3 ($\phi=0{,}75$, $F_{nw}=0{,}60F_{EXX}$)}

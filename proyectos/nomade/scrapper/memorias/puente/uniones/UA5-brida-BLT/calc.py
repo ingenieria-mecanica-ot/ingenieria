@@ -46,7 +46,9 @@ FY_UT, FU_UT = 345.0, 490.0                 # IRAM-IAS U 500-503:2012 t.1, F-36,
 RM_B, RM_B_MAX, RP_B = 1000.0, 1200.0, 900.0  # ISO 5049-1 t.16 (nota): clase 10.9
 FNT, FNV = 0.75 * RM_B, 0.450 * RM_B        # AISC t.J3.2, "threaded parts" (I-UA5-01), rosca en el plano de corte
 PHI = 0.75
-F_PRE = 155.0e3                             # precarga ISO 5049-1 t.14/t.16, M20 (Decisión interna, 9 dic)
+TB, DU = 179.0e3, 1.13                      # pretensado mínimo AISC 360-22 t.J3.1M, M20 grupo 150 (D-126); Du de J3.9
+F_PRE = 155.0e3                             # fuerza de cálculo ISO 5049-1 t.14 (solo control)
+T_ALMA = 15.9                               # alma de la testera, CAD
 MU = 0.30                                   # AISC J3.9 clase A; ISO t.12 superficie simplemente preparada (S-UA5-02)
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}   # ISO t.13
 H_W = 8.0                                   # filete base–testera (cateto) adoptado
@@ -244,11 +246,11 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=max(T[k], 0), cap=cap, frv=frv, Fnt2=Fnt2, V=Vb[k], i=k)
     out['interaccion'] = best
-    # J3.9/J3.10 deslizamiento (Du·Tb = precarga, hf = 1, ns = 1) en cada bulón
+    # J3.9/J3.10 deslizamiento (Du = 1,13, Tb = 179 kN, hf = 1, ns = 1) en cada bulón
     best = None
     for k in range(len(T)):
-        ksc = max(1 - max(T[k], 0) / F_PRE, 0.0)
-        cap = 1.0 * MU * F_PRE * 1.0 * 1 * ksc
+        ksc = max(1 - max(T[k], 0) / (DU * TB), 0.0)
+        cap = 1.0 * MU * DU * TB * 1.0 * 1 * ksc
         dcr = Vb[k] / cap if cap > 0 else np.inf
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=Vb[k], cap=cap, ksc=ksc, T=max(T[k], 0), i=k)
@@ -282,7 +284,7 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
     # barrido de rosca de la base (J4.2: rotura por corte en el cilindro de diámetro d)
     Asn = a_sn(LE_UT)
     capb = PHI * 0.60 * FU_UT * Asn
-    out['barrido'] = dict(dcr=Tmax / capb, dem=Tmax, cap=capb, Asn=Asn)
+    out['barrido'] = dict(dcr=(TB + Tmax) / capb, dem=TB + Tmax, cap=capb, Asn=Asn, T=Tmax)   # toda la tracción se suma al pretensado
     # filetes
     for nom, segs, h, FF, MM, rr in (('fil_UT', filete_UT(), H_W, F, M, rN),
                                     ('fil_G1', filete_G1(), H_C, Fb['cruz'], np.zeros(3), rNb),
@@ -294,6 +296,9 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         r = V.filete(qm[k], h, caso, Fy_base=235.0)
         r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc)
         out[nom] = r
+        if nom == 'fil_UT':   # metal base: alma de la testera, el espesor menor (J4.2(b); Manual parte 9, ec. 9-2)
+            cb = 0.75 * 0.60 * FU_G * T_ALMA
+            out['base_UT'] = dict(dcr=qm[k] / cb, dem=qm[k], cap=cb)
     out['_fp'] = fp
     return out
 

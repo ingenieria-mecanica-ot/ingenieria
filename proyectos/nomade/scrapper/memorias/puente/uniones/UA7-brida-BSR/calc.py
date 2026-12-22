@@ -129,7 +129,9 @@ FU_B, RM_MAX = 1000.0, 1200.0              # 10.9: Rm 1000–1200 MPa (ISO 5049-
 RP_B = 900.0                               # Rp0,2 (ISO 5049-1 §6.3.1.3)
 AB = math.pi * D ** 2 / 4; AS = 245.0      # área nominal y resistente (ISO 5049-1 t.14)
 FNT, FNV = 0.75 * FU_B, 0.450 * FU_B       # AISC t.J3.2, «threaded parts», rosca en el plano de corte
-TB = 155.0e3                               # precarga ISO 5049-1 t.14 (Decisión interna, 9 dic): Du·Tb (I-UA7-3)
+TB = 179.0e3                               # pretensado mínimo AISC 360-22 t.J3.1M, M20 grupo 150 (D-126)
+DU = 1.13                                  # AISC 360-22 J3.9
+F_ISO = 155.0e3                            # fuerza de cálculo de la ISO 5049-1 t.14 (solo control)
 MU = 0.30; HF = 1.0; NS = 1
 FY_UT = 345.0; FU_UT = B.FU_F36            # F-36, 16 < e ≤ 40 mm (IRAM-IAS U 500-503 t.1) — dato común de UA-5/UA-6
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}  # ISO t.13
@@ -235,8 +237,8 @@ def chequeos(F, M, cs):
     # B4 deslizamiento (J3.9, J3.10): bulón por bulón
     best = None
     for i in range(N_B):
-        ksc = max(1 - max(t[i], 0.0) / TB, 0.0)
-        cap = PHI['sl'] * MU * HF * TB * NS * ksc
+        ksc = max(1 - max(t[i], 0.0) / (DU * TB), 0.0)
+        cap = PHI['sl'] * MU * DU * HF * TB * NS * ksc
         r = dict(dcr=vm[i] / cap if cap else np.inf, dem=vm[i], cap=cap, i=i, ksc=ksc, tu=max(t[i], 0.0))
         if best is None or r['dcr'] > best['dcr']:
             best = r
@@ -289,12 +291,16 @@ def chequeos(F, M, cs):
         q = campo(g, F, M); qm = float(np.linalg.norm(q, axis=1).max())
         r = V.filete(qm, g['h'], cs, Fy_base=g['Fy'])
         R[wid] = dict(dcr=r['dcr'], dem=qm, cap=r['phiRn'], Uiso=r['Uiso'], tw=r['tw'], iso=r['iso'])
+    # metal base de G1 junto a los filetes: dos filetes enfrentados, cada uno con media chapa (J4.2(b); Manual parte 9, ec. 9-3)
+    cap = PHI['r'] * 0.6 * B.FU_F24 * T_G1 / 2
+    for wid in ('W1', 'W2'):
+        R[wid + 'b'] = dict(dcr=R[wid]['dem'] / cap, dem=R[wid]['dem'], cap=cap)
     # ISO §6.3: deslizamiento y tracción adicional (control)
     best = None
     na = 0.12 * RP_B * AS / (nu * PHI_ISO)        # Na del caso (ISO §6.3.2)
     for i in range(N_B):
         Ni = max(t[i], 0.0) / nu; Vi = vm[i] / nu
-        ta = (TB - Ni) * MU * NS / NU_T[cs]
+        ta = (F_ISO - Ni) * MU * NS / NU_T[cs]
         r = dict(dcr=max(Vi / ta, Ni / na), V=Vi, N=Ni, Ta=ta, Na=na, i=i, us=Vi / ta, un=Ni / na)
         if best is None or r['dcr'] > best['dcr']:
             best = r
@@ -432,7 +438,7 @@ def main():
     geo['N_risa'] = {n: d['N'][n] for n in ('N901', 'N47', 'N902', 'N43')}
     geo['L_risa'] = b['L']
     out = dict(estatica=best, estatica35=sin, fatiga=fat, fatiga35=fat_sin, ciclos=cic, geo=geo, jer=jerarquia(),
-               cte=dict(FNT=FNT, FNV=FNV, AB=AB, AS=AS, TB=TB, MU=MU, FU_UT=FU_UT, FY_UT=FY_UT, H_FIL=H_FIL, H_UT=H_UT,
+               cte=dict(FNT=FNT, FNV=FNV, AB=AB, AS=AS, TB=TB, DU=DU, F_ISO=F_ISO, MU=MU, FU_UT=FU_UT, FY_UT=FY_UT, H_FIL=H_FIL, H_UT=H_UT,
                         NU_T=NU_T, RP_B=RP_B, RM_MAX=RM_MAX))
     json.dump(out, open(AQUI / 'resultados.json', 'w'), indent=1, default=float)
     for k in sorted(best, key=lambda k: -best[k]['dcr']):

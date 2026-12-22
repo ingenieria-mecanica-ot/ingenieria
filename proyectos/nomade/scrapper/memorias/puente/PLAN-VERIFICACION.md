@@ -43,15 +43,32 @@ Ficha con cuerpos libres que cierran · todos los estados límite con su cláusu
 
 ## Abierto
 1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
-2. Pretensión de 155 kN frente a los 179 kN de AISC 360-22, tabla J3.1M (M20, grupo 150).
-3. Carga mínima de la llave superior (UA-2).
+2. Carga mínima de las llaves (UA-2 y UA-3): 44 kN, pendiente de aprobación.
+3. Fila de dos bulones M20 en el centro de la llave superior (separación de 222 mm contra 152 mm, J3.6a): pendiente de aprobación.
+4. Revisión independiente de las 19 memorias Rev. 1.
 
 ## Puntos resueltos o abiertos del cálculo (22 dic)
 
 - **NS-8, chapa de la diagonal Pratt contra el larguero.** Con todo el momento de cierre del método de fuerza uniforme en el borde del larguero (β = β̄), la pared del larguero daba 1,03. El Manual AISC 15.ª, parte 13, permite repartir el momento entre los dos bordes cuando son de rigidez parecida (ec. 13-20 a 13-24). Se adopta un punto intermedio de la recta de equilibrio (ec. 13-15), a 0,4 entre β = β̄ y el de excentricidades mínimas: gobierna el filete contra la placa BLT con 0,74 y la pared queda en 0,71. Interpretación a confirmar por el responsable y a contrastar con IDEA («BLT + BS»).
-- **NS-7, chapa G6 del refuerzo 80×80: nervios perpendiculares (D-130).** Refuerzo solo con axil (D-124), 98 kN con V23. Con una planchuela 25×6,35×100 por cara el tramo libre baja de 169 a 85 mm y el uso de 1,01 a 0,64 (K = 1,2). Pendiente: rehacer la memoria con los nervios, y la fatiga. La brida BSR (UA-7), con el mismo criterio, da 0,55.
+- **NS-7, chapa G6 del refuerzo 80×80: nervios perpendiculares (D-130).** Refuerzo solo con axil (D-124), 98 kN con V23. Con una planchuela 25×6,35×100 por cara el tramo libre baja de 169 a 85 mm y el uso de 0,68 a 0,58 (K = 0,7, DG 29 tabla C-1). Pendiente: rehacer la memoria con los nervios, y la fatiga. La brida BSR (UA-7), con el mismo criterio, da 0,55.
 - **Cobertura.** Se agregaron los 10 cruces superiores de NS-5 (y = 2200) y el cruce N527 de NS-6, cuya cuarta rama (M633) figura en RISA con el nombre de transversal.
 - **Uniones con la variante Pistón.** Calculadas las siete. Mayor diferencia contra Tensores: 0,023, en la llave ES/HS (0,871 contra 0,894). En los máximos gobierna Tensores.
 - **NS-1 y NS-2, pared de la columna 50×50 junto a las chapas.** La condición K1-10 (chapa de 6,35 contra 5,83 mm) no se cumple: con la chapa plastificada, la pared cortaría antes. Se verifica en su lugar el corte de la pared con la fuerza real del filete y la misma resistencia (AISC 360-22 J4.2; Design Guide 24, ec. 7-1), que da por debajo de 1. Interpretación a confirmar por el responsable.
 - **NS-7 y UA-7, eje del refuerzo: resuelto (D-129).** Los 14 modelos V23 llevan el refuerzo a la testera en z = 1282 (15,3° con la vertical), como el CAD, y están corridos. Reemplazan a V22.
 - **Pretensado de los M20 en uniones con fatiga: 179 kN (D-126, PR 48).** Falta verificar el barrido de la rosca F-36 con 179 kN y el par de apriete, y declararlo como apartamiento del 70 % de la ISO 5049-1.
+
+## Estado al 22 dic (resistencia, Rev. 1, corridas V23)
+
+Máxima relación demanda/capacidad. Todo queda «a verificar» hasta la revisión independiente.
+
+| Unidad | DCR | Modo que gobierna o nota |
+|---|---|---|
+| NS-1 / NS-2 / NS-3 / NS-4 / NS-5 | 0,57 / 0,61 / 0,33 / 0,47 / 0,36 | |
+| NS-6 C50 / C80 | 0,10 / 0,16 | |
+| NS-7 / NS-8 / NS-9 | 0,65 / 0,75 / 0,14 | Chapa G6 con nervios: 0,58 |
+| NS-10 superior / inferior | 0,53 / 0,68 | |
+| UA-1, junta del larguero inferior | 0,91 | Sección neta de EI sola; con las tres chapas juntas, 0,77. Control ISO con chapas sueltas: 1,05 |
+| UA-2, llave superior | 0,04 | Carga mínima. La separación entre grupos de bulones no cumple (1,46); con la fila agregada, 0,73 |
+| UA-3, llave inferior | 0,49 | Carga mínima; pared de la columna |
+| UA-4, empalme del riel | 0,77 | Barrido de rosca |
+| UA-5 / UA-6 / UA-7, bridas | 0,87 / 0,78 / 0,63 | UA-6: jerarquía de la rosca |

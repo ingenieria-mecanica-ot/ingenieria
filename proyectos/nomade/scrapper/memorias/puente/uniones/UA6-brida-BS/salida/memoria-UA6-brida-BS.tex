@@ -10,7 +10,7 @@
 %  verificaciones, una banda \chequeo por modo de falla y pasos en
 %  bloque (\paso, \pasofig). Estándar completo:
 %  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
-%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
 %
 %  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
 %   - Memoria definitiva: sin versiones previas, cambios, errores ni
@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{UA-6 · Brida BS} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
-\newcommand{\FechaRev}{15 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -259,48 +259,47 @@
 Verificación & DCR & Estado\\\midrule
 \textbf{Separación y distancias a borde (J3.4--J3.6)} & 0{,}89 & \cumple\\
 Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & 0{,}78 & \cumple\\
-Flexión de BS-G por la tracción del bulón (F11) & 0{,}58 & \cumple\\
-Barrido de rosca de BS-UT en servicio (J4.2) & 0{,}58 & \cumple\\
-Filete G1--BS-G (J2.4) & 0{,}44 & \cumple\\
-Chapa G1 en la base (J4, F11) & 0{,}43 & \cumple\\
-Fatiga (ISO 5049-1 §7): BS-G junto al agujero (W12) & 0{,}60 & \cumple\\
-Fatiga (ISO 5049-1 §7): Filete G1--BS-G, $\sigma_\perp$ & 0{,}42 & \cumple\\
+Barrido de rosca de BS-UT en servicio (J4.2) & 0{,}65 & \cumple\\
+Chapa G1 en la base (J4, F11) & 0{,}37 & \cumple\\
+Filete G1--BS-G (J2.4) & 0{,}33 & \cumple\\
+Flexión de BS-G por la tracción del bulón (F11) & 0{,}32 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
-Normas & AISC 360-22 (rige); ISO 5049-1:1994 (control y fatiga)\\
-Cargas & RISA-3D V19\_Roz (estática) y V19\_V2 (fatiga), contrapeso 35~kN\\
+Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
+Cargas & RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN\\
 Geometría & STEP del 7 dic 2026 (10.03 - Scrapper)\\
 Cálculo & \texttt{memorias/puente/uniones/UA6-brida-BS/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA6-01 (largo de la caña del bulón), S-T07 (material de la testera), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), S-PN2 (contrapeso 40~kN en una posición); interpretaciones I-UA6-1 a I-UA6-8.\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-UA6-01 (largo de la caña del bulón), S-T07 (material de la testera), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo); interpretaciones I-UA6-1 a I-UA6-8.\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
 \section{Objeto, alcance y revisiones}
-Se verifica a resistencia estática y a fatiga la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
+Se verifica a resistencia la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
 
 \begin{itemize}[nosep]
 \item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 EN 14399-4 (sistema HV) con arandela EN 14399-6 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
-\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera, y fatiga.
-\item \textbf{Fuera del alcance:} los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
+\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera con su metal base.
+\item \textbf{Fuera del alcance:} la fatiga de la unión; los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
 \end{itemize}
 \begin{figure}[H]\centering\includegraphics[width=0.66\linewidth]{vista.png}
 \caption{Brida BS sobre la testera y barras que llegan (STEP, radio de 450~mm alrededor de la brida).}\end{figure}
 Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$, $z = \pm750$).
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 15 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+0 & 15 dic 2026 & Emisión.\\
+1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
 \begin{tabular}{@{}p{3.2cm}p{6.4cm}p{5.4cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
 ANSI/AISC 360-22 & J2.2b, J2.4 (J2-4, t.J2.4, t.J2.5), J3.3--J3.11 (t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M), J4.2, J4.3, F11.1 & Rige: resistencias (LRFD)\\
-ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2 (t.12--t.16), §7.2.1, §7.3 (t.18, t.21, t.24) & Control estático y fatiga\\
+ISO 5049-1:1994 & §6.1 t.10, §6.3.1, §6.3.2 (t.12--t.16) & Cargas ($\nu$) y control estático\\
 IRAM-IAS U 500-42 / U 500-503 & t.~1 & Chapas F-24 y pieza roscada F-36\\
 \bottomrule\end{tabular}\end{table}
 
@@ -308,12 +307,10 @@ IRAM-IAS U 500-42 / U 500-503 & t.~1 & Chapas F-24 y pieza roscada F-36\\
 \begin{enumerate}[nosep]
 \item Las combinaciones del modelo llevan el coeficiente $\nu$ de la ISO (caso I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$, con el uso sin $\phi$ y el factor de seguridad global limpio $n$. ISO: esfuerzo $\times\nu$ contra la resistencia sin dividir, salvo en los bulones pretensados, donde §6.3 trae su propio coeficiente $\nu_T$ y se compara la fuerza de servicio. \hfill\textit{Decisión interna D-65, D-66, D-97, D-98}
 \item Esfuerzos de extremo del modelo estructural tal cual, sin modelos propios; en la cruz vertical, N y V con momentos nulos. Cada chequeo usa una sola combinación y posición. \hfill\textit{Decisión interna D-46, D-68, D-107}
-\item Estática con V19\_Roz (LC 8--68 y 97--132); fatiga con V19\_V2, LC 8--17 $\div\,1{,}5$. \hfill\textit{Decisión interna D-67, D-70}
-\item Precarga de los M20 10.9: $F_p = 155$~kN (ISO 5049-1 t.14). \hfill\textit{Decisión interna (9 dic)}
+\item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-129}
+\item Pretensado de los M20 10.9: $T_b$ = 179~kN (AISC 360-22 t.J3.1M). El control ISO conserva su fuerza de cálculo $F_p$ = 155~kN (t.14). \hfill\textit{Decisión interna D-126}
 \item Electrodo E70 ($F_{EXX} = 480$~MPa); filetes de cartela de 6~mm. \hfill\textit{Decisión interna D-94, D-102}
 \item Las roscas de la base no pueden barrerse: el bulón tiene que romper antes que la rosca, con área nominal. \hfill\textit{Decisión interna D-19}
-\item Fatiga: clase C ($N = 2{,}19\cdot10^6$); filetes con $\sigma_\perp$ en t.21 (caso 451, K4) y $\tau$ en t.24; techo $\sigma_D \le F_y/1{,}5$. \hfill\textit{Decisión interna D-105, D-101}
-\item La posición «Rueda izq. -- centro derecho» lleva contrapeso de 40~kN; se informa cada resultado con y sin ella. \hfill\textit{Supuesto S-PN2}
 \end{enumerate}
 \textbf{Interpretaciones (a aprobar)}
 \begin{table}[H]\centering\small
@@ -321,12 +318,10 @@ IRAM-IAS U 500-42 / U 500-503 & t.~1 & Chapas F-24 y pieza roscada F-36\\
 \begin{tabular}{@{}p{1.5cm}p{11.2cm}p{2.2cm}@{}}\toprule
 ID & Interpretación & Efecto\\\midrule
 I-UA6-1 & Bulón ISO 10.9 como «threaded part» de AISC t.J3.2 con $F_u = 1000$~MPa: $F_{nt} = 750$, $F_{nv} = 450$~MPa (rosca en el plano de corte). Criterio común con BLT y BSR. & B1--B3\\
-I-UA6-2 & Deslizamiento AISC J3-4 con $D_u T_b = F_p = 155$~kN (precarga ISO) en lugar de $1{,}13\cdot179$~kN. & B4\\
 I-UA6-3 & Barrido de rosca por rotura a corte J4.2 sobre el cilindro de la rosca interior, con el área del perfil básico M20$\times$2,5 y $L_e$ = espesor $-$ 1 paso de entrada. & R1, R2\\
-I-UA6-4 & Tracción en bulones con giro alrededor del borde comprimido de la placa y sin acción de palanca: la tracción aplicada máxima no llega al 6\,\% de la precarga y la junta no se despega (J3.7). & B2, B3, P1\\
+I-UA6-4 & Tracción en bulones con giro alrededor del borde comprimido de la placa y sin acción de palanca: la tracción aplicada máxima es una fracción chica del pretensado y la junta no se despega (J3.7). & B2, B3, P1\\
 I-UA6-5 & Los filetes G1--BS-G y G2--BS-G toman todo el esfuerzo de su barra (sin descontar G1/G2--columna); los N1 son constructivos, sin carga asignada. & W2, W3, P2, P3\\
 I-UA6-6 & Flexión de BS-G como voladizo desde el rigidizador más próximo ($b = 73{,}6$~mm) en una franja de 120~mm. & P1\\
-I-UA6-7 & Metal base junto al agujero (t.18 W12, caso W1) con la curva K3 de t.21, que queda debajo de W1 en todo $\kappa$. & Fatiga de BS-G\\
 I-UA6-8 & Filete BS-UT--testera calculado solo en los tramos rectos (1026~mm), con la compresión incluida. & W1\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
@@ -415,7 +410,7 @@ La geometría se mide en el STEP del CAD (7 dic 2026): contornos de chapa, aguje
 \draw[line width=0.5pt,fill=white] (15.030,2.577) -- (15.270,2.577) -- (15.030,2.377) -- cycle;
 \node[font=\scriptsize,anchor=west] at (15.290,2.697) {z6};
 \end{tikzpicture}
-\caption{Corte por una fila de bulones; G2 y la columna, detrás del plano de corte. Filete BS-UT--testera z8 todo alrededor; filetes de G1 y G2 sobre BS-G z6 a ambos lados (ISO 2553). La punta del bulón entra 11,5~mm en la tapa de la testera.}\end{figure}
+\caption{Corte por una fila de bulones; G2 y la columna, detrás del plano de corte. Filete BS-UT--testera z8 todo alrededor; filetes de G1 y G2 sobre BS-G z6 a ambos lados (ISO 2553). La punta del bulón queda dentro de BS-UT.}\end{figure}
 \begin{table}[H]\centering\small
 \caption{Datos por pieza (superíndice: pieza).}
 \begin{tabular}{@{}p{2.2cm}p{4.2cm}p{4.0cm}p{4.6cm}@{}}\toprule
@@ -425,7 +420,7 @@ BS-G & agujero $d_h$; borde mínimo $e_{\min}$ & 22~mm; 29{,}3~mm & CAD (esquina
 BS-UT & $t^{UT}$, $F_y^{UT}$, $F_u^{UT}$ & 31,75~mm; 345; 490~MPa & CAD; IRAM-IAS U 500-503 t.1 ($16<e\le40$)\\
 Bulón & $d$, $P$, $A_b$, $A_s$ & 20; 2,5~mm; 314,2; 245~mm$^2$ & ISO 5049-1 t.14\\
 Bulón & $R_{p0,2}$; $R_m$ & 900; 1000--1200~MPa & ISO 5049-1 §6.3.1.3\\
-Bulón & $F_p$; $l_g$ & 155~kN; 16,7~mm (arandela 4 + BS-G) & Decisión interna; CAD\\
+Bulón & $T_b$; $F_p$; $l_g$ & 179~kN; 155~kN (ISO); 16,7~mm (arandela 4 + BS-G) & AISC t.J3.1M (D-126); ISO t.14; CAD\\
 Unión & $\mu$; $n_s$; $h_f$ & 0,30; 1; 1 & ISO t.12 / AISC J3.9 (clase A)\\
 G1 & base sobre BS-G; alto & 60~mm; 222,9~mm & CAD\\
 G2 & base sobre BS-G; alto & 247,8~mm; 123,9~mm & CAD\\
@@ -436,7 +431,7 @@ Tapa de la testera & $t$; $F_y$ & 15,9~mm; 235~MPa & CAD; Supuesto S-T07\\
 \textbf{Requisitos de fabricación que esta memoria supone cumplidos}
 \begin{enumerate}[nosep]
 \item Caras de contacto BS-G/BS-UT sin pintura ni aceite, con laminación limpia (clase A, $\mu = 0{,}30$).
-\item Apriete controlado a 155~kN con llave calibrada y marca de apriete; bulones nuevos en cada mudanza.
+\item Apriete controlado a 179~kN con llave calibrada y marca de apriete; bulones nuevos en cada mudanza.
 \item Bulón con caña lisa de a lo sumo 16,7~mm bajo la cabeza (Supuesto S-UA6-01).
 \end{enumerate}
 \section{Nomenclatura}
@@ -448,7 +443,7 @@ $F$, $M$ & kN, kN\,m & Fuerza y momento de las barras sobre la brida & Modelo es
 $\nu$ & --- & Coeficiente de la ISO incluido en la combinación & ISO 5049-1 §5\\
 $v_i$, $t_i$ & kN & Corte y tracción del bulón $i$ ($\times\nu$) & Este cálculo\\
 $F_{nt}$, $F_{nv}$, $F^{\prime}_{nt}$ & MPa & Tensiones nominales del bulón & AISC t.J3.2, J3-3a\\
-$F_p$, $D_u T_b$ & kN & Precarga & ISO t.14; I-UA6-2\\
+$T_b$, $D_u$, $F_p$ & kN, ---, kN & Pretensado mínimo; relación medio/mínimo (1,13); fuerza del control ISO & AISC t.J3.1M, J3.9; ISO t.14\\
 $k_{sc}$ & --- & Reducción del roce por tracción & AISC J3-5a\\
 $T_a$, $N_a$ & kN & Corte y tracción admisibles del bulón pretensado & ISO §6.3.1, §6.3.2\\
 $\nu_T$, $\varphi$ & --- & Seguridad al deslizamiento; coeficiente de alargamiento & ISO t.13, t.15\\
@@ -457,111 +452,96 @@ $A_{SN}$, $L_e$ & mm$^2$/mm, mm & Área de barrido por mm; largo de engrane & I-
 $b$, $p$ & mm & Brazo y ancho de la franja de BS-G & I-UA6-6; CAD\\
 $q$, $a$, $h$ & N/mm, mm & Fuerza por mm de filete; garganta; cateto & Método elástico; AISC J2.4\\
 $U$, $U_0$, $n$ & --- & DCR con $\phi$, sin $\phi$; factor de seguridad global limpio & Decisión interna D-66\\
-$\sigma_{\max}$, $\kappa$, $\sigma_D$, $\tau_D$ & MPa, --- & Tensión máxima de servicio, relación del ciclo, admisibles de fatiga & ISO 5049-1 §7\\
 \bottomrule\end{tabular}\end{table}
 \section{Resumen de verificaciones}
-\subsection{Resistencia estática}
+
 \begin{table}[H]\centering\small
-\caption{Resistencia estática (AISC 360-22 rige). DCR$_{35}$: sin la posición con contrapeso de 40~kN (S-PN2).}
-\begin{tabular}{@{}p{6.4cm}p{4.6cm}ccc@{}}\toprule
-Verificación & Combinación & DCR & DCR$_{35}$ & Estado\\\midrule
-\textbf{B8 Separación y distancias a borde (J3.4--J3.6)} & --- & \textbf{0{,}89} & 0{,}89 & \cumple\\
-R1 Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & --- & 0{,}78 & 0{,}78 & \cumple\\
-P1 Flexión de BS-G por la tracción del bulón (F11) & Izquierda, LC~55 (III), N373 & 0{,}58 & 0{,}58 & \cumple\\
-R2 Barrido de rosca de BS-UT en servicio (J4.2) & Izquierda, LC~55 (III), N373 & 0{,}58 & 0{,}58 & \cumple\\
-W2 Filete G1--BS-G (J2.4) & Izquierda, LC~55 (III), N373 & 0{,}44 & 0{,}44 & \cumple\\
-P2 Chapa G1 en la base (J4, F11) & Izquierda, LC~55 (III), N373 & 0{,}43 & 0{,}43 & \cumple\\
-W1 Filete BS-UT--testera (J2.4) & Izquierda, LC~55 (III), N373 & 0{,}16 & 0{,}16 & \cumple\\
-W3 Filete G2--BS-G (J2.4) & Izquierda, LC~13 (I), N373 & 0{,}15 & 0{,}15 & \cumple\\
-B5 Bulón pretensado, ISO 5049-1 §6.3 (control) & Izquierda, LC~13 (I), N373 & 0{,}14 & 0{,}14 & \cumple\\
-B4 Deslizamiento (J3.9, J3.10) & Izquierda, LC~13 (I), N373 & 0{,}12 & 0{,}12 & \cumple\\
-P3 Chapa G2 en la base (J4, F11) & Izquierda, LC~10 (I), N373 & 0{,}11 & 0{,}11 & \cumple\\
-B6 Aplastamiento y desgarro en BS-G (J3.11) & Izquierda, LC~13 (I), N373 & 0{,}07 & 0{,}07 & \cumple\\
-B1 Corte del bulón (J3.7) & Izquierda, LC~13 (I), N373 & 0{,}05 & 0{,}05 & \cumple\\
-B2 Tracción del bulón (J3.7) & Izquierda, LC~55 (III), N373 & 0{,}05 & 0{,}05 & \cumple\\
-B3 Tracción y corte del bulón (J3.8) & Izquierda, LC~55 (III), N373 & 0{,}05 & 0{,}05 & \cumple\\
-B7 Bloque de corte de BS-G (J4.3) & Izquierda, LC~13 (I), N373 & 0{,}02 & 0{,}02 & \cumple\\
+\caption{Resistencia estática (AISC 360-22 rige).}
+\begin{tabular}{@{}p{7cm}p{5.2cm}cc@{}}\toprule
+Verificación & Combinación & DCR & Estado\\\midrule
+\textbf{B8 Separación y distancias a borde (J3.4--J3.6)} & --- & \textbf{0{,}89} & \cumple\\
+R1 Barrido de rosca de BS-UT: el bulón rompe antes (J4.2) & --- & 0{,}78 & \cumple\\
+R2 Barrido de rosca de BS-UT en servicio (J4.2) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}65 & \cumple\\
+P2 Chapa G1 en la base (J4, F11) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}37 & \cumple\\
+W2 Filete G1--BS-G (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}33 & \cumple\\
+P1 Flexión de BS-G por la tracción del bulón (F11) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}32 & \cumple\\
+M2 Metal base: G1 junto a los filetes (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}29 & \cumple\\
+W3 Filete G2--BS-G (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}11 & \cumple\\
+W1 Filete BS-UT--testera (J2.4) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}11 & \cumple\\
+B5 Bulón pretensado, ISO 5049-1 §6.3 (control) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}10 & \cumple\\
+M3 Metal base: G2 junto a los filetes (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}10 & \cumple\\
+P3 Chapa G2 en la base (J4, F11) & Izquierda (Tensores), LC~62 (III), N373 & 0{,}09 & \cumple\\
+B4 Deslizamiento (J3.9, J3.10) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}06 & \cumple\\
+M1 Metal base: tapa de la testera junto al filete (J4.2) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}05 & \cumple\\
+B6 Aplastamiento y desgarro en BS-G (J3.11) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}05 & \cumple\\
+B1 Corte del bulón (J3.7) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}04 & \cumple\\
+B2 Tracción del bulón (J3.7) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}02 & \cumple\\
+B3 Tracción y corte del bulón (J3.8) & Izquierda-Centro (Tensores), LC~14 (I), N373 & 0{,}02 & \cumple\\
+B7 Bloque de corte de BS-G (J4.3) & Izquierda (Tensores), LC~17 (I), N373 & 0{,}02 & \cumple\\
 \bottomrule\end{tabular}\end{table}
-\subsection{Fatiga}
-\begin{table}[H]\centering\small
-\caption{Fatiga (ISO 5049-1 §7, clase C; tensiones de servicio en MPa).}
-\begin{tabular}{@{}p{4.6cm}p{3.2cm}rrrrrc@{}}\toprule
-Punto & Detalle & $\sigma_{\max}$ & $\kappa$ & adm. & DCR & DCR$_{35}$ & Estado\\\midrule
-BS-G junto al agujero (W12) & W12 (W1), cota K3 de t.21 & 69{,}8 & 0{,}47 & 116{,}0 & 0{,}60 & 0{,}60 & \cumple\\
-Filete G1--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -49{,}3 & 0{,}70 & 118{,}2 & 0{,}42 & 0{,}42 & \cumple\\
-Filete G2--BS-G, $\sigma_\perp$ & 451 (K4), t.21 & -19{,}5 & 0{,}47 & 93{,}8 & 0{,}21 & 0{,}21 & \cumple\\
-Filete BS-UT--testera, $\sigma_\perp$ & 451 (K4), t.21 & -16{,}3 & 0{,}64 & 118{,}2 & 0{,}14 & 0{,}14 & \cumple\\
-Filete G2--BS-G, $\tau_\parallel$ & t.24 & -9{,}7 & 0{,}47 & 113{,}0 & 0{,}09 & 0{,}09 & \cumple\\
-Filete BS-UT--testera, $\tau_\parallel$ & t.24 & -3{,}7 & 0{,}48 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
-Filete BS-UT--testera, $\tau_\perp$ & t.24 & 3{,}6 & 0{,}48 & 113{,}0 & 0{,}03 & 0{,}03 & \cumple\\
-Filete G1--BS-G, $\tau_\parallel$ & t.24 & -2{,}2 & 0{,}72 & 113{,}0 & 0{,}02 & 0{,}02 & \cumple\\
-Filete G1--BS-G, $\tau_\perp$ & t.24 & -1{,}7 & 0{,}53 & 113{,}0 & 0{,}01 & 0{,}01 & \cumple\\
-Filete G2--BS-G, $\tau_\perp$ & t.24 & -0{,}4 & 0{,}56 & 113{,}0 & 0{,}00 & 0{,}00 & \cumple\\
-\bottomrule\end{tabular}\end{table}
-Los bulones pretensados que cumplen §6.3 no requieren verificación a fatiga (ISO 5049-1 §7.3).
 \section{Demanda}
 Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están soldadas a BS-G, G2 y G1; la brida es un cuerpo libre cargado por esas barras y apoyado en la testera. Su demanda es la suma de los esfuerzos de extremo de las tres barras en el nudo del modelo, trasladada por equilibrio al baricentro de cada grupo resistente.
 \paso{Fuerza de cada barra sobre la brida}{$s_g = -1$ en el extremo I y $+1$ en el J; $N>0$ es compresión. En la cruz vertical $T = M_y = M_z = 0$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_b &= s_g\,(N\,\hat x + V_y\,\hat y + V_z\,\hat z),\quad M_b = s_g\,(T\,\hat x + M_y\,\hat y + M_z\,\hat z)\end{aligned}$\par\vspace{2pt}}{Modelo estructural; Decisión interna D-107}
 \begin{table}[H]\centering\small
-\caption{Esfuerzos sobre la brida en la combinación de mayor tracción en un bulón: Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373 (kN, kN\,m; ejes del modelo).}
+\caption{Esfuerzos sobre la brida en la combinación de mayor tracción en un bulón: Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373 (kN, kN\,m; ejes del modelo).}
 \begin{tabular}{@{}p{4.6cm}rrrrrr@{}}\toprule
 Barra & $F_x$ & $F_y$ & $F_z$ & $M_x$ & $M_y$ & $M_z$\\\midrule
-Columna 80$\times$80 (CT) & -0{,}2 & -83{,}7 & -0{,}5 & -0{,}51 & 0{,}00 & 0{,}21\\
-Cruz vertical 80$\times$80 (CVLT) & -0{,}1 & -21{,}2 & -16{,}6 & -0{,}00 & -0{,}00 & -0{,}00\\
-Saliente 50$\times$50 (S) & 2{,}1 & -10{,}8 & -0{,}1 & -0{,}08 & -0{,}01 & 0{,}07\\
-\textbf{Suma} & 1{,}8 & -115{,}6 & -17{,}1 & \multicolumn{3}{c}{(en el WP)}\\
+Columna 80$\times$80 (CT) & -0{,}3 & -43{,}6 & -0{,}6 & -0{,}57 & 0{,}00 & 0{,}32\\
+Cruz vertical 80$\times$80 (CVLT) & -0{,}2 & -14{,}5 & -11{,}8 & -0{,}00 & -0{,}00 & -0{,}00\\
+Saliente 50$\times$50 (S) & 1{,}1 & -5{,}8 & -0{,}1 & -0{,}08 & -0{,}01 & 0{,}08\\
+\textbf{Suma} & 0{,}6 & -63{,}9 & -12{,}5 & \multicolumn{3}{c}{(en el WP)}\\
 \bottomrule\end{tabular}\end{table}
 \paso{Traslado al baricentro de los bulones}{$\vec r_C$: del WP al baricentro de los bulones en el plano de corte BS-G/BS-UT, medido en el CAD (Supuesto S-048: corrimiento de 56~mm entre CAD y modelo en la dirección de la luz).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_C &= \sum M_b - \vec r_C \times \sum F_b\\[2pt]
-\vec r_C &= (0{,}0;\ 231{,}8;\ \pm 90{,}0)\mm \quad\Rightarrow\quad M_C = (-7{,}02;\ -0{,}17;\ 0{,}69)\kNm\end{aligned}$\par\vspace{2pt}}{Equilibrio del tramo de barra entre el nudo y la placa}
+\vec r_C &= (0{,}0;\ 231{,}8;\ \pm 90{,}0)\mm \quad\Rightarrow\quad M_C = (-3{,}51;\ -0{,}07;\ 0{,}54)\kNm\end{aligned}$\par\vspace{2pt}}{Equilibrio del tramo de barra entre el nudo y la placa}
 \paso{Corte en cada bulón}{Corte directo repartido en partes iguales más el giro alrededor del baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\vec S_i &= -\frac{\vec F_h}{6} - \frac{M_{C,y}}{J}\,\hat y \times \vec r_i,\quad J = \sum |\vec r_i|^2 = 6\cdot80^2 + 4\cdot180^2 = 168\,000\mm^2\end{aligned}$\par\vspace{2pt}}{Método elástico}
 \paso{Tracción en cada bulón}{$d$: distancia del bulón al borde comprimido de la placa (giro alrededor del borde, lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}t_i &= \frac{\max(F_y, 0)}{6} + \frac{|M_{C,x}|\,d_{x,i}}{\sum d_x^2} + \frac{|M_{C,z}|\,d_{z,i}}{\sum d_z^2}\end{aligned}$\par\vspace{2pt}}{Interpretación I-UA6-4}
 \begin{table}[H]\centering\small
 \caption{Fuerzas por bulón ($\times\nu$) en la misma combinación.}
 \begin{tabular}{@{}ccccc@{}}\toprule
 Bulón & $x$ [mm] & $z$ [mm] & $v_i$ [kN] & $t_i$ [kN]\\\midrule
-1 & 80 & -180 & 2{,}8 & 1{,}7\\
-2 & 80 & 0 & 2{,}8 & 4{,}9\\
-3 & 80 & 180 & 2{,}8 & 8{,}1\\
-4 & -80 & -180 & 3{,}0 & 0{,}7\\
-5 & -80 & 0 & 2{,}9 & 3{,}9\\
-6 & -80 & 180 & 2{,}9 & 7{,}1\\
+1 & 80 & -180 & 2{,}1 & 1{,}2\\
+2 & 80 & 0 & 2{,}0 & 2{,}8\\
+3 & 80 & 180 & 2{,}0 & 4{,}4\\
+4 & -80 & -180 & 2{,}1 & 0{,}4\\
+5 & -80 & 0 & 2{,}1 & 2{,}0\\
+6 & -80 & 180 & 2{,}1 & 3{,}6\\
 \bottomrule\end{tabular}\end{table}
 \paso{Control de equilibrio}{Los residuos son nulos: el reparto equilibra la demanda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\left|\sum \vec S_i + \vec F_h\right| &= 0{,}000\N,\quad \left|\sum (\vec r_i \times \vec S_i)_y + M_{C,y}\right| = 0{,}000\Nmm\end{aligned}$\par\vspace{2pt}}{Autocontrol de calc.py (todas las combinaciones que gobiernan)}
 \section{Verificaciones de resistencia}
-\chequeo{B1 · Corte del bulón}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{5{,}3 kN}{106{,}0 kN}{0{,}05}{\okbox}
+\chequeo{B1 · Corte del bulón}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{106{,}0 kN}{0{,}04}{\okbox}
 \paso{Resistencia a corte}{Rosca en el plano de corte (Supuesto S-UA6-01).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nv}\,A_b = 0{,}75\cdot450\cdot314{,}2/1000 = \boxed{106{,}0\kN}\\[2pt]
-U &= v/\phi R_n = 5{,}3/106{,}0 = \boxed{0{,}050}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}050\cdot0{,}75 = 0{,}037,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}037} = \boxed{40{,}0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B2 · Tracción del bulón}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{8{,}1 kN}{176{,}7 kN}{0{,}05}{\okbox}
+U &= v/\phi R_n = 3{,}8/106{,}0 = \boxed{0{,}036}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}036\cdot0{,}75 = 0{,}027,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}027} = \boxed{55{,}6}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B2 · Tracción del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{4{,}4 kN}{176{,}7 kN}{0{,}02}{\okbox}
 \paso{Resistencia a tracción}{Tracción aplicada; la precarga no se suma (J3.7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nt}\,A_b = 0{,}75\cdot750\cdot314{,}2/1000 = \boxed{176{,}7\kN}\\[2pt]
-U &= t/\phi R_n = 8{,}1/176{,}7 = \boxed{0{,}046}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1, I-UA6-4}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}046\cdot0{,}75 = 0{,}035,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}035} = \boxed{34{,}8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B3 · Tracción y corte del bulón}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{8{,}1 kN}{176{,}7 kN}{0{,}05}{\okbox}
-\paso{Tensión de tracción reducida por el corte}{Corte y tracción del mismo bulón en la misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{rv} &= v/A_b = 2\,777/314{,}2 = 8{,}8\MPa\\[2pt]
+U &= t/\phi R_n = 4{,}4/176{,}7 = \boxed{0{,}025}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-1, t.J3.2; I-UA6-1, I-UA6-4}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}025\cdot0{,}75 = 0{,}019,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}019} = \boxed{80{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B3 · Tracción y corte del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{4{,}4 kN}{176{,}7 kN}{0{,}02}{\okbox}
+\paso{Tensión de tracción reducida por el corte}{Corte y tracción del mismo bulón en la misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{rv} &= v/A_b = 2\,043/314{,}2 = 6{,}5\MPa\\[2pt]
 F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt} \;\Rightarrow\; F'_{nt} = \boxed{750\MPa}\\[2pt]
-U &= \frac{t}{0{,}75\,F'_{nt}A_b} = \frac{8{,}1}{176{,}7} = \boxed{0{,}046}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-2, J3-3a}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}046\cdot0{,}75 = 0{,}035,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}035} = \boxed{34{,}8}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B4 · Deslizamiento}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{5{,}3 kN}{45{,}8 kN}{0{,}12}{\okbox}
-\paso{Resistencia al deslizamiento por bulón}{Agujeros estándar ($\phi = 1{,}0$), una superficie de roce, sin rellenos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{t}{D_u T_b n_b} = 1 - \frac{2{,}2}{155{,}0} = 0{,}986\\[2pt]
-\phi R_n &= 1{,}0\cdot\mu\,D_uT_b\,h_f\,n_s\,k_{sc} = 0{,}30\cdot155{,}0\cdot0{,}986 = \boxed{45{,}8\kN}\\[2pt]
-U &= v/\phi R_n = 5{,}3/45{,}8 = \boxed{0{,}115}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-4, J3-5a; I-UA6-2}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}115\cdot1{,}00 = 0{,}115,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}115} = \boxed{13{,}0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B5 · Bulón pretensado (ISO 5049-1, control)}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}5 kN}{24{,}4 kN}{0{,}14}{\okbox}
+U &= \frac{t}{0{,}75\,F'_{nt}A_b} = \frac{4{,}4}{176{,}7} = \boxed{0{,}025}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-2, J3-3a}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}025\cdot0{,}75 = 0{,}019,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}019} = \boxed{80{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B4 · Deslizamiento}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{59{,}6 kN}{0{,}06}{\okbox}
+\paso{Resistencia al deslizamiento por bulón}{Agujeros estándar ($\phi = 1{,}0$), una superficie de roce, sin rellenos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}k_{sc} &= 1 - \frac{t}{D_u T_b n_b} = 1 - \frac{3{,}5}{1{,}13\cdot179} = 0{,}983\\[2pt]
+\phi R_n &= 1{,}0\cdot\mu\,D_uT_b\,h_f\,n_s\,k_{sc} = 0{,}30\cdot1{,}13\cdot179\cdot0{,}983 = \boxed{59{,}6\kN}\\[2pt]
+U &= v/\phi R_n = 3{,}8/59{,}6 = \boxed{0{,}064}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-4, J3-5a; Decisión interna D-126}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}064\cdot1{,}00 = 0{,}064,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}064} = \boxed{23{,}5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B5 · Bulón pretensado (ISO 5049-1, control)}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{2{,}5 kN}{24{,}4 kN}{0{,}10}{\okbox}
 \paso{Tracción adicional admisible}{Entre $l_g/d = 0{,}5$ (0,43) y 1 (0,42) se toma 0,43, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{l_g}{d} &= \frac{16{,}7}{20} = 0{,}84 \Rightarrow \varphi = 0{,}43\\[2pt]
 N_a &= \frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\varphi} = \frac{0{,}12\cdot900\cdot245}{1{,}50\cdot0{,}43} = \boxed{41{,}0\kN}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.15}
 \paso{Corte admisible}{Fuerza de servicio por bulón contra los admisibles de la norma, que ya incluyen $\nu_a$ y $\nu_T$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_a &= \frac{(F_p - N_a)\,\mu\,n}{\nu_T} = \frac{(155{,}0 - 41{,}0)\cdot0{,}30}{1{,}40} = \boxed{24{,}4\kN}\\[2pt]
-U &= \max\left(\frac{v/\nu}{T_a};\ \frac{t/\nu}{N_a}\right) = \max(0{,}145;\ 0{,}005) = \boxed{0{,}145},\quad n = \nu/U = 10{,}4\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, t.12, t.13}
-\chequeo{B6 · Aplastamiento y desgarro en BS-G}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{5{,}3 kN}{75{,}2 kN}{0{,}07}{\okbox}
+U &= \max\left(\frac{v/\nu}{T_a};\ \frac{t/\nu}{N_a}\right) = \max(0{,}104;\ 0{,}007) = \boxed{0{,}104},\quad n = \nu/U = 14{,}4\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.1, t.12, t.13}
+\chequeo{B6 · Aplastamiento y desgarro en BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{3{,}8 kN}{75{,}2 kN}{0{,}05}{\okbox}
 \paso{Resistencia en el agujero}{Se toma la menor $l_c$ de la placa para todos los bulones y direcciones. BS-UT: $t\,F_u = 15\,558$~N/mm contra 4572~N/mm de BS-G: no gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= e_{\min} - d_h/2 = 29{,}3 - 11{,}0 = 18{,}3\mm\\[2pt]
 R_n &= \min(2{,}4\,d\,t\,F_u;\ 1{,}2\,l_c\,t\,F_u) = \min(219{,}5;\ 100{,}3) = 100{,}3\kN\\[2pt]
-U &= \frac{v}{0{,}75\,R_n} = \frac{5{,}3}{75{,}2} = \boxed{0{,}070}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}070\cdot0{,}75 = 0{,}053,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}053} = \boxed{28{,}4}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{B7 · Bloque de corte de BS-G}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{interacción}{1,00}{0{,}02}{\okbox}
+U &= \frac{v}{0{,}75\,R_n} = \frac{3{,}8}{75{,}2} = \boxed{0{,}051}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3-6a, J3-6c}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}051\cdot0{,}75 = 0{,}038,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}038} = \boxed{39{,}4}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{B7 · Bloque de corte de BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{interacción}{1,00}{0{,}02}{\okbox}
 \paso{Bloque en la dirección lateral}{Dos planos de corte por las filas de bulones hasta el borde y tracción entre filas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{gv} &= 2\cdot390\cdot12{,}7 = 9\,906\mm^2,\quad A_{nv} = 2\,(390 - 2{,}5\cdot22)\,12{,}7 = 8\,509\mm^2\\[2pt]
 A_{nt} &= (160-22)\,12{,}7 = 1\,753\mm^2\\[2pt]
 \phi R_n &= 0{,}75\min(0{,}6F_uA_{nv};\ 0{,}6F_yA_{gv}) + 0{,}75\,F_uA_{nt} = \boxed{1\,520{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5, $U_{bs} = 1$}
 \paso{Bloque en la dirección de la luz e interacción}{Suma lineal de las dos componentes del corte, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1\,593{,}9\kN \quad(A_{gv} = 4\,826,\ A_{nv} = 3\,988,\ A_{nt} = 4\,013\mm^2)\\[2pt]
-U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{31{,}4}{1\,520{,}8} + \frac{1{,}0}{1\,593{,}9} = \boxed{0{,}021}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
+U &= \frac{|F_z|}{\phi R_{n,lat}} + \frac{|F_x|}{\phi R_{n,luz}} = \frac{22{,}5}{1\,520{,}8} + \frac{1{,}1}{1\,593{,}9} = \boxed{0{,}015}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-5}
 \chequeo{B8 · Separación y distancias a borde}{Geometría (CAD)}{26{,}0 mm}{29{,}3 mm}{0{,}89}{\okbox}
 \paso{Separación mínima}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}s_{\min} &= 160\mm \ge 2\tfrac{2}{3}\,d = 53{,}3\mm;\quad s - d_h = 138\mm \ge d = 20\mm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.4}
 \paso{Distancia mínima al borde}{El mínimo está en las esquinas redondeadas (R\,31,75): agujero a 2,5~mm del centro del radio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}e_{\min} &= 29{,}3\mm \ge 26\mm \Rightarrow U = 26/29{,}3 = \boxed{0{,}888}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.5, t.J3.4M}
@@ -573,68 +553,53 @@ A_{SN} &= \frac{\pi\,d\,\left[P/2 + (d - D_2)\tan30^\circ\right]}{P} = \boxed{54
 \paso{Rotura del bulón contra barrido de la rosca}{Valores nominales: el bulón más resistente posible rompe antes que la rosca de la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{b} &= A_s\,R_{m,\max} = 245\cdot1200 = 294{,}0\kN\\[2pt]
 R_{n,b} &= 0{,}6\,F_u^{UT}A_{SN}L_e = 0{,}6\cdot490\cdot54{,}98\cdot23{,}30 = 376{,}6\kN\\[2pt]
 U &= R_b/R_{n,b} = \boxed{0{,}781}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; ISO 5049-1 §6.3.1.3; Decisión interna D-19}
-\chequeo{R2 · Barrido de rosca de BS-UT en servicio}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{163{,}1 kN}{282{,}5 kN}{0{,}58}{\okbox}
-\paso{Fuerza máxima en la rosca}{La precarga se suma a la tracción aplicada (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{\max} &= F_p + t = 155{,}0 + 8{,}1 = 163{,}1\kN\\[2pt]
-\phi R_n &= 0{,}75\cdot376{,}6 = 282{,}5\kN,\quad U = \boxed{0{,}578}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; I-UA6-3}
-\paso{Factor de seguridad de la rosca}{Resistencia nominal sobre fuerza de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n &= \frac{R_{n,b}}{F_p + t/\nu} = \frac{376{,}6}{155{,}0 + 6{,}8} = \boxed{2{,}33}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-19, D-66}
-\chequeo{P1 · Flexión de BS-G por la tracción del bulón}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{0{,}599 kN m}{1{,}023 kN m}{0{,}58}{\okbox}
-\paso{Momento en la cara del rigidizador}{$b$: del eje del bulón a la cara de G2, N1 o columna (el menor de los seis bulones).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= t\,b = 8{,}1\cdot73{,}6/1000 = \boxed{0{,}599\kNm}\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-6}
+\chequeo{R2 · Barrido de rosca de BS-UT en servicio}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{183{,}4 kN}{282{,}5 kN}{0{,}65}{\okbox}
+\paso{Fuerza máxima en la rosca}{El pretensado se suma a la tracción aplicada (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{\max} &= T_b + t = 179{,}0 + 4{,}4 = 183{,}4\kN\\[2pt]
+\phi R_n &= 0{,}75\cdot376{,}6 = 282{,}5\kN,\quad U = \boxed{0{,}649}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4; I-UA6-3}
+\paso{Factor de seguridad de la rosca}{Resistencia nominal sobre fuerza de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n &= \frac{R_{n,b}}{T_b + t/\nu} = \frac{376{,}6}{179{,}0 + 2{,}9} = \boxed{2{,}07}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-19, D-66}
+\chequeo{P1 · Flexión de BS-G por la tracción del bulón}{Izquierda-Centro (Tensores), LC~14 (caso I, $\nu = 1{,}50$), nudo N373}{0{,}324 kN m}{1{,}023 kN m}{0{,}32}{\okbox}
+\paso{Momento en la cara del rigidizador}{$b$: del eje del bulón a la cara de G2, N1 o columna (el menor de los seis bulones).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= t\,b = 4{,}4\cdot73{,}6/1000 = \boxed{0{,}324\kNm}\end{aligned}$\par\vspace{2pt}}{CAD; I-UA6-6}
 \paso{Resistencia de la franja}{$p$: 30~mm al borde más media separación de 180~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Z &= p\,t^2/4 = 120\cdot12{,}7^2/4 = 4\,839\mm^3 \;(\le 1{,}5\,S)\\[2pt]
-\phi M_n &= 0{,}9\,F_y\,Z = 0{,}9\cdot235\cdot4\,839/10^6 = 1{,}023\kNm,\quad U = \boxed{0{,}585}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11-1}
-\paso{Control ISO}{Tensión elástica $\times\nu$ contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= M/S = 185{,}6\MPa,\quad U_{ISO} = \sigma/F_y = \boxed{0{,}790},\quad n = \nu/U_{ISO} = 1{,}52\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}585\cdot0{,}90 = 0{,}526,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}526} = \boxed{2{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{P2 · Chapa G1 en la base}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{90{,}8 MPa}{211{,}5 MPa}{0{,}43}{\okbox}
-\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G1 (L = 60{,}0 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 10{,}8\kN,\ V = 2{,}1\kN,\ M_{plano} = 0{,}28\kNm,\ M_{fuera} = 0{,}07\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
-\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{90{,}8\MPa},\quad \tau = \frac{V}{L t} = 2{,}8\MPa\\[2pt]
-U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}429},\quad U_{ISO} = \sigma/F_y = 0{,}386\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}429\cdot0{,}90 = 0{,}386,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}386} = \boxed{3{,}1}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{P3 · Chapa G2 en la base}{Izquierda, LC~10 (caso I, $\nu = 1{,}50$), nudo N373}{23{,}0 MPa}{211{,}5 MPa}{0{,}11}{\okbox}
-\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G2 (L = 247{,}8 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 36{,}6\kN,\ V = 29{,}0\kN,\ M_{plano} = 0{,}73\kNm,\ M_{fuera} = 0{,}04\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
-\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{23{,}0\MPa},\quad \tau = \frac{V}{L t} = 9{,}2\MPa\\[2pt]
-U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}109},\quad U_{ISO} = \sigma/F_y = 0{,}098\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}109\cdot0{,}90 = 0{,}098,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}098} = \boxed{15{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W1 · Filete BS-UT--testera}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{193 N/mm}{1\,222 N/mm}{0{,}16}{\okbox}
+\phi M_n &= 0{,}9\,F_y\,Z = 0{,}9\cdot235\cdot4\,839/10^6 = 1{,}023\kNm,\quad U = \boxed{0{,}317}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11-1}
+\paso{Control ISO}{Tensión elástica $\times\nu$ contra $F_y$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= M/S = 100{,}4\MPa,\quad U_{ISO} = \sigma/F_y = \boxed{0{,}427},\quad n = \nu/U_{ISO} = 3{,}51\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}317\cdot0{,}90 = 0{,}285,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}285} = \boxed{5{,}3}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{P2 · Chapa G1 en la base}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{79{,}1 MPa}{211{,}5 MPa}{0{,}37}{\okbox}
+\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G1 (L = 60{,}0 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 7{,}2\kN,\ V = 1{,}4\kN,\ M_{plano} = 0{,}17\kNm,\ M_{fuera} = 0{,}08\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
+\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{79{,}1\MPa},\quad \tau = \frac{V}{L t} = 1{,}8\MPa\\[2pt]
+U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}374},\quad U_{ISO} = \sigma/F_y = 0{,}337\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}374\cdot0{,}90 = 0{,}337,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}337} = \boxed{4{,}5}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{P3 · Chapa G2 en la base}{Izquierda (Tensores), LC~62 (caso III, $\nu = 1{,}20$), nudo N373}{18{,}8 MPa}{211{,}5 MPa}{0{,}09}{\okbox}
+\paso{Esfuerzos en la sección de la base}{Todo el esfuerzo de la barra trasladado al baricentro de la base de G2 (L = 247{,}8 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N &= 19{,}3\kN,\ V = 15{,}5\kN,\ M_{plano} = 0{,}44\kNm,\ M_{fuera} = 0{,}06\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural; I-UA6-5}
+\paso{Tensión normal y corte}{Suma lineal de las tensiones elásticas, del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma &= \frac{N}{L t} + \frac{6M_{plano}}{t L^2} + \frac{6M_{fuera}}{L t^2} = \boxed{18{,}8\MPa},\quad \tau = \frac{V}{L t} = 4{,}9\MPa\\[2pt]
+U &= \max\left(\frac{\sigma}{0{,}9F_y};\ \frac{\tau}{1{,}0\cdot0{,}6F_y}\right) = \boxed{0{,}089},\quad U_{ISO} = \sigma/F_y = 0{,}080\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-1, J4-3, F11-1; ISO 5049-1 §5.3}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}089\cdot0{,}90 = 0{,}080,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}080} = \boxed{15{,}0}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W1 · Filete BS-UT--testera}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{131 N/mm}{1\,222 N/mm}{0{,}11}{\okbox}
 \pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 1\,026{,}0\mm\\[2pt]
-q_{\max} &= \boxed{193\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-8}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
+q_{\max} &= \boxed{131\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-8}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
 \paso{Resistencia del filete}{Cateto 8 mm (tramos rectos del perímetro, 1026~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot8 = 5{,}66\mm\\[2pt]
 \phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot5{,}66 = \boxed{1\,222\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 193/1\,222 = \boxed{0{,}158}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 34{,}1\MPa,\quad \tau_{w,adm}\,\nu = 169{,}2\MPa,\quad U_{ISO} = \boxed{0{,}202},\quad n = 5{,}95\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso III}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}158\cdot0{,}75 = 0{,}119,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}119} = \boxed{10{,}1}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W2 · Filete G1--BS-G}{Izquierda, LC~55 (caso III, $\nu = 1{,}20$), nudo N373}{400 N/mm}{916 N/mm}{0{,}44}{\okbox}
+U &= q/\phi R_n = 131/1\,222 = \boxed{0{,}107}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
+\paso{Metal base junto al filete}{$t_e$: espesor de la tapa de la testera (un solo filete).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot15{,}9 = \boxed{2\,576\ \mathrm{N/mm}},\quad U = \boxed{0{,}051}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 23{,}2\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}137},\quad n = 10{,}97\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}107\cdot0{,}75 = 0{,}080,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}080} = \boxed{18{,}6}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W2 · Filete G1--BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{300 N/mm}{916 N/mm}{0{,}33}{\okbox}
 \pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 120{,}0\mm\\[2pt]
-q_{\max} &= \boxed{400\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
+q_{\max} &= \boxed{300\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
 \paso{Resistencia del filete}{Cateto 6 mm (dos filetes de 60~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
 \phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 400/916 = \boxed{0{,}437}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 94{,}4\MPa,\quad \tau_{w,adm}\,\nu = 169{,}2\MPa,\quad U_{ISO} = \boxed{0{,}558},\quad n = 2{,}15\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso III}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}437\cdot0{,}75 = 0{,}328,\quad n = \frac{\nu}{U_0} = \frac{1{,}20}{0{,}328} = \boxed{3{,}7}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\chequeo{W3 · Filete G2--BS-G}{Izquierda, LC~13 (caso I, $\nu = 1{,}50$), nudo N373}{139 N/mm}{916 N/mm}{0{,}15}{\okbox}
+U &= q/\phi R_n = 300/916 = \boxed{0{,}327}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
+\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot6{,}35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0{,}292}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 70{,}7\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}417},\quad n = 3{,}60\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}327\cdot0{,}75 = 0{,}246,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}246} = \boxed{6{,}1}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
+\chequeo{W3 · Filete G2--BS-G}{Izquierda (Tensores), LC~17 (caso I, $\nu = 1{,}50$), nudo N373}{103 N/mm}{916 N/mm}{0{,}11}{\okbox}
 \pasofig{Fuerza por mm de filete}{Método elástico: el grupo de filetes, de garganta unitaria, toma la fuerza y el momento respecto de su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q(\vec r) &= \frac{\vec F}{L} + \vec\omega \times \vec r,\quad \vec\omega = K^{-1}\vec M_c,\quad L = 495{,}6\mm\\[2pt]
-q_{\max} &= \boxed{139\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
+q_{\max} &= \boxed{103\ \mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Manual AISC (método elástico); I-UA6-5}{\begin{tikzpicture}[scale=0.55]\draw[chapa corte] (-1.6,-0.35) rectangle (1.6,0);\draw[chapa vista] (-0.12,0) rectangle (0.12,1.4);\fill[red] (0.12,0) -- (0.5,0) -- (0.12,0.38) -- cycle; \fill[red] (-0.12,0) -- (-0.5,0) -- (-0.12,0.38) -- cycle;\end{tikzpicture}}
 \paso{Resistencia del filete}{Cateto 6 mm (dos filetes de 247,8~mm); mínimo de t.J2.4: 6 mm (testera 15,9) y 5 mm (12,7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= 0{,}707\,h = 0{,}707\cdot6 = 4{,}24\mm\\[2pt]
 \phi R_n &= 0{,}75\cdot0{,}60\,F_{EXX}\,a = 0{,}75\cdot0{,}60\cdot480\cdot4{,}24 = \boxed{916\ \mathrm{N/mm}}\\[2pt]
-U &= q/\phi R_n = 139/916 = \boxed{0{,}152}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
-\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 32{,}7\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}193},\quad n = 7{,}76\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
-\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}152\cdot0{,}75 = 0{,}114,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}114} = \boxed{13{,}2}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
-\section{Verificación a fatiga}
-Clase de solicitación C (ISO 5049-1 §7.2.1). En cada punto del filete se arma el ciclo dentro de cada combinación del caso I, con las 7 posiciones del carro (batch; rige la combinación de mayor DCR) divididas por 1,5; $\sigma_{\max}$ es el valor de mayor módulo y $\kappa = \sigma_{otro}/\sigma_{\max}$. Componentes del mismo método elástico de la estática: $\sigma_\perp$ normal a la chapa de apoyo y $\tau_\parallel$, $\tau_\perp$ en su plano. Los bulones pretensados según §6.3 no requieren verificación (ISO 5049-1 §7.3).
-\chequeo{BS-G junto al agujero (W12)}{Derecha, LC~13, nudo N17}{69{,}8 MPa}{116{,}0 MPa}{0{,}60}{\okbox}
-\paso{Ciclo y admisible}{Flexión de la franja de BS-G con la tracción de servicio del bulón (I-UA6-6, I-UA6-7).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= 69{,}8\MPa,\quad \sigma_{otro} = 32{,}5\MPa,\quad \kappa = 0{,}466\\[2pt]
-\sigma_D &= 116{,}0\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}602}\quad(\text{sin 40 kN: }0{,}602)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, W12 (W1), cota K3 de t.21}
-\chequeo{Filete G1--BS-G, $\sigma_\perp$}{Izquierda, LC~17, nudo N373}{49{,}3 MPa}{118{,}2 MPa}{0{,}42}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -49{,}3\MPa,\quad \sigma_{otro} = -34{,}8\MPa,\quad \kappa = 0{,}705\\[2pt]
-\sigma_D &= 118{,}2\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}417}\quad(\text{sin 40 kN: }0{,}417)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
-\chequeo{Filete G2--BS-G, $\sigma_\perp$}{Izquierda, LC~13, nudo N373}{19{,}5 MPa}{93{,}8 MPa}{0{,}21}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -19{,}5\MPa,\quad \sigma_{otro} = -9{,}2\MPa,\quad \kappa = 0{,}472\\[2pt]
-\sigma_D &= 93{,}8\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}208}\quad(\text{sin 40 kN: }0{,}208)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
-\chequeo{Filete BS-UT--testera, $\sigma_\perp$}{Izquierda, LC~17, nudo N373}{16{,}3 MPa}{118{,}2 MPa}{0{,}14}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -16{,}3\MPa,\quad \sigma_{otro} = -10{,}4\MPa,\quad \kappa = 0{,}640\\[2pt]
-\sigma_D &= 118{,}2\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}138}\quad(\text{sin 40 kN: }0{,}138)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, 451 (K4), t.21}
-\chequeo{Filete G2--BS-G, $\tau_\parallel$}{Izquierda, LC~13, nudo N373}{9{,}7 MPa}{113{,}0 MPa}{0{,}09}{\okbox}
-\paso{Ciclo y admisible}{Tensión de servicio en la garganta del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{\max} &= -9{,}7\MPa,\quad \sigma_{otro} = -4{,}5\MPa,\quad \kappa = 0{,}466\\[2pt]
-\sigma_D &= 113{,}0\MPa,\quad U = |\sigma_{\max}|/\sigma_D = \boxed{0{,}086}\quad(\text{sin 40 kN: }0{,}086)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, t.24}
-Las restantes componentes de corte quedan por debajo (tabla de la sección de resumen).
+U &= q/\phi R_n = 103/916 = \boxed{0{,}113}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.J2.5 ($k_{ds} = 1$)}
+\paso{Metal base junto al filete}{$t_e$: medio espesor de la cartela, porque los dos filetes enfrentados comparten la chapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u\,t_e = 0{,}75\cdot0{,}60\cdot360\cdot6{,}35 = \boxed{1\,029\ \mathrm{N/mm}},\quad U = \boxed{0{,}101}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2(b) (J4-4); Manual AISC parte 9, ec. 9-2 y 9-3}
+\paso{Control ISO}{Tensión $\times\nu$ contra el admisible $\times\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= q/a = 24{,}4\MPa,\quad \tau_{w,adm}\,\nu = 169{,}5\MPa,\quad U_{ISO} = \boxed{0{,}144},\quad n = 10{,}43\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1 t.10, caso I}
+\paso{Factor de seguridad global limpio}{Resistencia sin $\phi$ sobre esfuerzo sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U_0 &= U\,\phi = 0{,}113\cdot0{,}75 = 0{,}085,\quad n = \frac{\nu}{U_0} = \frac{1{,}50}{0{,}085} = \boxed{17{,}7}\end{aligned}$\par\vspace{2pt}}{Decisión interna D-66}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\small
 \caption{Supuestos vigentes.}
@@ -644,7 +609,6 @@ S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; pl
 S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar\\
 S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar\\
 S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0,8) & Modelo estructural & a verificar\\
-S-PN2 & Contrapeso en «Rueda izq. -- centro derecho» & 40~kN (no 35) & Modelo estructural & a definir\\
 \bottomrule\end{tabular}\end{table}
 \section*{Referencias}
 \begin{enumerate}[nosep]

@@ -99,8 +99,10 @@ def g6_cartela(R):
     P = [np.array(p, float) for p in G6['poli']]
     u = np.array([math.sin(math.radians(th)), math.cos(math.radians(th))])
     sW = mt.tramo_en_contorno(P, np.zeros(2), u)[1] - G6['Lov']
-    return Cartela('G6', G6['poli'], 6.35, B.FY_F24, B.FU_F24, G6['eb'], G6['ec'], th, sW, G6['Lov'], TUBO80,
-                   G6['viga'], G6['columna'], K=1.2, n_g=np.cross(ex, ey), a_g=a, eje_x=ex)
+    cc = Cartela('G6', G6['poli'], 6.35, B.FY_F24, B.FU_F24, G6['eb'], G6['ec'], th, sW, G6['Lov'], TUBO80,
+                   G6['viga'], G6['columna'], K=0.7, n_g=np.cross(ex, ey), a_g=a, eje_x=ex)     # DG 29 tabla C-1, «single brace»
+    cc.Lfree /= 2                                        # nervio perpendicular a la mitad del tramo libre (D-130)
+    return cc
 
 
 def g6_accion(cc, ext):

@@ -1,13 +1,13 @@
 """UA-1 · Junta del larguero inferior (lengüeta EI 1/2" entre horquilla de dos chapas HI 1/4", 8 M20 10.9).
-Núcleo de cálculo: geometría (STEP), demanda (RISA tal cual), estática AISC 360-22 (rige) con control ISO 5049-1 y
-fatiga ISO 5049-1 §7 (clase C). Unidades internas: N, mm, MPa. Lo usa calc.py, que arma la memoria.
+Núcleo de cálculo: geometría (STEP), demanda (RISA tal cual), resistencia AISC 360-22 (rige) con control ISO
+5049-1. Unidades internas: N, mm, MPa. Lo usa calc.py, que arma la memoria.
 
 Coordenadas:
   - STEP: x lateral, y vertical, z a lo largo de la luz (geom.json, medido con medir.py).
   - Junta: u = z del STEP (EI del lado u < 0), v = y - y0 (y0 = eje del larguero), w lateral.
   - RISA: x = m·u con m = +1 o -1 (el signo entre STEP y RISA no está definido: se evalúan los dos y gobierna el peor).
-Esfuerzos: extremo J de M639 (z = +750) y de M637 (z = -750), x = 0 (nudo sin otras barras), corridas V19_Roz
-(estática, LC 8-68 y 97-132) y V19_V2 (fatiga, LC 8-17 / 1,5). En el tramo -63 < x < 63 de RISA no hay cargas:
+Esfuerzos: extremo J de M639 (z = +750) y de M637 (z = -750), x = 0 (nudo sin otras barras), corridas V23
+en sus dos variantes, tensores y pistón (LC 8-68 y 97-132). En el tramo -63 < x < 63 de RISA no hay cargas:
 M_y(x) = M_y(0) + V_z·x y M_z(x) = M_z(0) - V_y·x (convención de RISA, comprobada con sus extremos en ±63).
 """
 import json, math, sys
@@ -60,7 +60,8 @@ D_B = 20.0
 A_B = math.pi * D_B ** 2 / 4                               # área nominal del vástago (AISC J3.7)
 A_S = 245.0                                                # sección resistente (ISO 5049-1 t.14)
 RP02 = 900.0                                               # ISO 5049-1 §6.3.1.3 (clase 10.9)
-F_PRE = 155.0e3                                            # precarga, ISO 5049-1 t.14 (decisión del 9 dic)
+T_B = 179.0e3                                              # pretensado, AISC 360-22 t.J3.1M (D-126)
+F_PRE = 155.0e3                                            # fuerza de cálculo del control ISO 5049-1 t.14
 H_ARA = 4.0
 L_G = 2 * T_HI + T_EI + 2 * H_ARA                          # agarre con el juego cerrado
 
@@ -68,14 +69,14 @@ L_G = 2 * T_HI + T_EI + 2 * H_ARA                          # agarre con el juego
 FY, FU = B.FY_F24, B.FU_F24
 FYT, FUT = B.FY_TUBO, B.FU_TUBO
 T_TUBO = 6.35; T_TUBO_D = B.K_T * T_TUBO
-# AISC 360-22 t.J3.2: M20 10.9 con Rm mín. 1000 MPa (ISO 5049-1 §6.3.1.3) -> Grupo 144 (I-UA1-02)
-FNT, FNV = 750.0, 450.0
-MU = 0.30; DU = 1.00; HF = 1.0; NS = 2                     # AISC J3.9 (I-UA1-01)
+# AISC 360-22 t.J3.2: M20 10.9 como Grupo 150 (D-93), rosca en el plano de corte
+FNT, FNV = 780.0, 470.0
+MU = 0.30; DU = 1.13; HF = 1.0; NS = 2                     # AISC J3.9
 MU_ISO = 0.30
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}                  # ISO 5049-1 t.13
 PHI_T15 = [(0.5, .43), (1, .42), (1.5, .40), (2, .38), (2.5, .36), (3, .33)]   # ISO 5049-1 t.15
 PHI_ISO = float(np.interp(L_G / D_B, *zip(*PHI_T15)))
-H_W = 5.0                                                  # cateto de los filetes en las ranuras (S-UA1-01)
+H_W = 6.0                                                  # cateto de los filetes en las ranuras (S-UA1-01)
 LEV_COL = COLS[1] - COLS[0]
 
 
@@ -185,11 +186,10 @@ def bulones(v, m, sM):
 
 
 def corridas(datos):
-    return {p: risa.corrida(p, datos) for p in risa.POS}
+    return {p: risa.corrida(p, datos) for p in risa.AMBAS}
 
 
 BARRA = {'z+750': 'M639', 'z-750': 'M637'}
-TUBOS = {'z+750': ('M407', 'M408'), 'z-750': ('M410', 'M409')}   # larguero del lado x<0 y x>0
 
 
 # ------------------------------------------------------------------ chequeos (una combinación cada uno)
@@ -215,8 +215,8 @@ def chequeos(v, cs, m, sM):
     # deslizamiento AISC J3.9 + J3.10 (por plano) y control ISO 5049-1 §6.3.1 / §6.3.2
     best = None
     for r in bl:
-        ksc = max(0.0, 1 - r['Nt'] / (DU * F_PRE * 1))
-        phiRn = 1.0 * MU * DU * HF * F_PRE * 1 * ksc
+        ksc = max(0.0, 1 - r['Nt'] / (DU * T_B * 1))
+        phiRn = 1.0 * MU * DU * HF * T_B * 1 * ksc
         u = r['Vp'] / phiRn
         Tc, Nc = r['Vp'] / nu, r['Nt'] / nu
         Ta = (F_PRE - Nc) * MU_ISO * 1 / NU_T[cs]
@@ -376,68 +376,3 @@ def iso_max(C, clave, campo='Uiso'):
                         if best is None or r[campo] > best[campo]:
                             best = dict(r, pos=p, lc=lc, caso=cs, ins=ins, m=m, v=v)
     return best
-
-
-# ------------------------------------------------------------------ fatiga (ISO 5049-1 §7, clase C)
-def serie_fatiga(C2):
-    """Tensiones de servicio (caso I ÷ 1,5) por punto y esquina, en las 7 posiciones × LC 8-17."""
-    S = {}
-
-    def add(k, val, p, lc):
-        S.setdefault(k, []).append((val, p, lc))
-
-    for p, d in C2.items():
-        ix = {c: j for j, c in enumerate(d['LC'])}
-        for lc in range(8, 18):
-            for ins, bar in BARRA.items():
-                v = np.array(d['E'][(lc, bar, 'J')]) / 1.5
-                for m in (1, -1):
-                    for s1 in (1, -1):
-                        for s2 in (1, -1):
-                            f = fuerzas(v, m * COLS[0]); s = SN_EI; Ae = min(s['A'], 0.85 * SG_EI['A'])
-                            add(('EI_neta', ins, m, s1, s2), f['P'] / Ae + s1 * f['Mz'] / s['Sz'] + s2 * f['My'] / s['Sy'], p, lc)
-                            add(('EI_neta_paq', ins, m, s1, s2), f['P'] / Ae + s1 * f['Mz'] / s['Sz'] + s2 * f['My'] / SY_PAQ, p, lc)
-                            f = fuerzas(v, m * COLS[1]); s = SN_HI; Ae = min(s['A'], 0.85 * SG_HI['A'])
-                            add(('HI_neta', ins, m, s1, s2), (f['P'] / 2 + s2 * f['My'] / S_HIc) / Ae + s1 * f['Mz'] / (2 * s['Sz']), p, lc)
-                            f = fuerzas(v, m * U_BE); s = SG_EI
-                            add(('EI_boca', ins, m, s1, s2), f['P'] / s['A'] + s1 * f['Mz'] / s['Sz'] + s2 * f['My'] / s['Sy'], p, lc)
-                            f = fuerzas(v, m * U_BH); s = SG_HI
-                            add(('HI_boca', ins, m, s1, s2), (f['P'] / 2 + s2 * f['My'] / S_HI) / s['A'] + s1 * f['Mz'] / (2 * s['Sz'])
-                                + abs(f['Vz']) / 2 * L_HISOLA / 2 / s['Sy'] * s1, p, lc)
-                    for pl in ('EI', 'HI'):
-                        qn, qv = soldadura(v, 'I', m, 1, pl, comp=True)
-                        add(('W_' + pl + '_t', ins, m, 1, 1), qv / (0.707 * H_W), p, lc)
-                        add(('W_' + pl + '_s', ins, m, 1, 1), qn / (0.707 * H_W), p, lc)
-                # larguero en el fondo de la ranura (443): estaciones de RISA en x = ±63 y ±575,5, la más cargada
-                for k, tb in enumerate(TUBOS[ins]):
-                    for st in (3, 4):
-                        N, Vy, Vz, T, My, Mz = d['S'][tb][ix[lc], st] / 1.5
-                        sec = B.SEC['120X120X6.35']
-                        for s1 in (1, -1):
-                            for s2 in (1, -1):
-                                add(('tubo', ins, k, st, s1, s2), -N * 1e3 / sec['A'] + s1 * Mz * 1e6 / sec['Sz'] + s2 * My * 1e6 / sec['Sy'], p, lc)
-    return S
-
-
-FAT = {'EI_neta': ('W12 (curva W1)', 'W1', FY), 'EI_neta_paq': ('W12 (curva W1)', 'W1', FY), 'HI_neta': ('W21 (curva W2)', 'W2', FY),
-       'EI_boca': ('442 (K4)', 'K4', FY), 'HI_boca': ('442 (K4)', 'K4', FY), 'tubo': ('443 (K4)', 'K4', FYT),
-       'W_EI_s': ('443 (K4), $\\sigma_\\perp$', 'K4', FYT), 'W_HI_s': ('443 (K4), $\\sigma_\\perp$', 'K4', FYT),
-       'W_EI_t': ('t.24, $\\tau_\\parallel$', 'tau', None), 'W_HI_t': ('t.24, $\\tau_\\parallel$', 'tau', None)}
-
-
-def fatiga(C2):
-    S = serie_fatiga(C2)
-    out = {}
-    for k, L in S.items():
-        v = np.array([a for a, _, _ in L])
-        tipo, grp, fy = FAT[k[0]]
-        capf = (lambda kp, sm: V.tau_D(kp)) if grp == 'tau' else (lambda kp, sm: B.sigma_D('C', grp, kp, sm, fy))
-        smax, sotro, kap, i = B.ciclo_lc(v, [c for _, _, c in L], capf)   # batch por combinación
-        if grp == 'tau':
-            sd = V.tau_D(kap)
-        else:
-            sd = B.sigma_D('C', grp, kap, smax, fy)
-        u = abs(smax) / sd
-        if u > out.get(k[0], dict(dcr=-1))['dcr']:
-            out[k[0]] = dict(dcr=u, smax=smax, sotro=sotro, kappa=kap, sD=sd, pos=L[i][1], lc=L[i][2], ins=k[1], tipo=tipo, grp=grp)
-    return out
