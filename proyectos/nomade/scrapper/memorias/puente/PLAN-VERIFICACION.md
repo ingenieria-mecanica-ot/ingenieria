@@ -44,9 +44,9 @@ Ficha con cuerpos libres que cierran · todos los estados límite con su cláusu
 ## Abierto
 1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
 2. Carga mínima de las llaves (UA-2 y UA-3): 44 kN, pendiente de aprobación.
-3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La memoria de barras Rev. 1 todavía no la tuvo.
+3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La de barras la tuvo después y salió en Rev. 2 con sus correcciones.
 4. NS-8: filete de 8 mm entre BLT-G2 y la placa BLT-G, decidido (D-132). Pasarlo también al cálculo de fatiga (`nudos/H/calc.py`, `magnitudes`, hoy con 6 mm) y al plano de taller.
-5. Carga de la rueda sobre el alma del riel (AISC 360-22 J10.2 y J10.3): resuelta, 70,3 kN y uso 0,40, en la memoria de barras.
+5. Carga de la rueda sobre el alma del riel (AISC 360-22 J10.2 y J10.3): resuelta en la memoria de barras: 70,3 kN, uso 0,40 lejos de los extremos del HEB y 0,80 en los extremos de cada tramo (J10-3).
 
 ## Puntos resueltos o abiertos del cálculo (22 dic)
 
@@ -73,4 +73,4 @@ Máxima relación demanda/capacidad. Todo queda «a verificar» hasta la revisi�
 | UA-3, llave inferior | 0,49 | Carga mínima; pared de la columna |
 | UA-4, empalme del riel | 0,77 | Barrido de rosca |
 | UA-5 / UA-6 / UA-7, bridas | 0,85 / 0,89 / 0,63 | UA-6: distancias a borde; rosca 0,78 |
-| Barras del puente | 0,79 | Riel HEB 120. Tubos hasta 0,70 con 0,93·t |
+| Barras del puente | 0,80 | Alma del riel HEB 120 bajo la rueda, en el extremo de un tramo (0,79 como barra). Tubos hasta 0,70 con 0,93·t |

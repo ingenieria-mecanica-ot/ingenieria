@@ -16,8 +16,10 @@ ALIAS = {'IZQUIERDA': 'IZQ', 'IZQUIERDA-CENTRO': 'IZQ-C', 'RUEDA DER - CENTRO IZ
 ORDEN = sorted(RES, key=lambda s: -RES[s]['U']['U'])
 PHI = 0.90
 RD = D['rueda']                                                     # reacción de rueda sobre el riel
-R2 = 235 * 6.5 * 5 * 23 / 1e3; R3 = .80 * 6.5 ** 2 * (200e3 * 235 * 11 / 6.5) ** .5 / 1e3
-assert min(abs(RD['x'] - x) for x in (-10713, 10713)) > 120      # J10.2: lejos del extremo
+R2 = 235 * 6.5 * 2.5 * 23 / 1e3; R3 = .40 * 6.5 ** 2 * (200e3 * 235 * 11 / 6.5) ** .5 / 1e3
+DB, AL = D['doble'], D['alabeo']
+LB = (74 / 6.5) / (AL['Lmax'] / 120); assert LB <= 1.7 and AL['Mz'] < 235 * 144e3 / 1e6
+R4 = 6.6e6 * 6.5 ** 3 * 11 / 74 ** 2 * .4 * LB ** 3 / 1e3           # J10-7 con αs·Mr < My
 
 
 def pos(r):
@@ -35,11 +37,11 @@ Uv = max(RES[s]['Uv']['Uv'] for s in RES)
 Utub = max((RES[s]['U'] for s in RES if B.SHAPE[s] in B.PERFIL), key=lambda r: r['U'])
 
 d = Doc('Barras del puente recuperador: resistencia', 'Puente recuperador Scrapper (Nómade)',
-        'Barras del puente, resistencia', rev='1', fecha='22 de diciembre de 2026')
-d.portada([('Riel HEB 120, compresión y flexión (AISC H1)', G['U'], True),
+        'Barras del puente, resistencia', rev='2', fecha='22 de diciembre de 2026')
+d.portada([('Riel HEB 120, compresión y flexión (AISC H1)', G['U'], G['U'] >= RD['R'] / R2),
            ('Tubos, axil, flexión, corte y torsión (AISC H1, H3)', Utub['U'], False),
            ('Corte y torsión, todas las barras (AISC G, H3)', Uv, False),
-           ('Alma del riel bajo la rueda (AISC J10.2)', RD['R'] / R2, False),
+           ('Alma del riel bajo la rueda (AISC J10.2)', RD['R'] / R2, G['U'] < RD['R'] / R2),
            ('Control ISO 5049-1 §5.3, todas las barras', Uiso, False)],
           'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
           'RISA-3D V23, variantes tensores y pistón, 7 posiciones del carro, contrapeso 35~kN',
@@ -52,20 +54,22 @@ d.add(r"""
 Se verifican a resistencia todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
 \item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
-\item \textbf{Nudos y uniones:} chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
+\item \textbf{Combinaciones:} LC 8 a 17 (caso I), 18 a 53 y 97 a 132 (caso II, las últimas con rozamiento de la cinta) y 54 a 68 (caso III). Las LC 69 a 93 (vuelco) y 94 a 96 (servicio) no son de resistencia.
+\item \textbf{Nudos y uniones:} la rotura de la sección neta de los tubos ranurados (D2-2) y las chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
 \item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 14 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el alma del riel en los extremos de cada tramo, el alabeo del riel y las diagonales con su largo completo.\\\bottomrule\end{tabular}\end{table}
 """)
 
 # ------------------------------------------------------------------ 2 normas
 d.add(r"""
 \section{Normas y criterios de cálculo}
 """ + tabla('Norma & Cláusulas & Uso', [
-    'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1, H3.2; J10.2, J10.3 & Rige: resistencia de las barras (LRFD)',
+    'ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4 & Rige: resistencia de las barras (LRFD)',
     'ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\\nu$; control por tensión de comparación',
     'IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24'],
     '@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}', 'Normas aplicadas.') + r"""
@@ -74,8 +78,8 @@ d.add(r"""
 \item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$. ISO: tensión $\times\nu$ contra $F_y$ sin dividir. \hfill\textit{Decisión interna D-65, D-66}
 \item Cada verificación usa los esfuerzos de una sola combinación, una posición del carro y una variante del modelo, tal como salen del reporte. \hfill\textit{Decisión interna D-46, D-68}
 \item Espesor de los tubos con costura: $t_d = 0{,}93\,t$. El verificador del modelo usa el espesor nominal con esquinas vivas; por eso la capacidad de los tubos se recalcula con $t_d$ y los mismos esfuerzos. \hfill\textit{Norma AISC 360-22 B4.2}
-\item Longitud de pandeo: la del modelo, despejada de sus capacidades $\phi P_{nc}$ y $\phi P_{nt}$.
-\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 220~MPa. El acero F-24 tiene 235~MPa, así que quedan del lado seguro.
+\item Longitud de pandeo: la del modelo, distancia entre nudos con $K = 1$ (Análisis Directo). Las diagonales Pratt y las cruces están partidas en su cruce soldado, que las arriostra fuera del plano; la sección \ref{sec:doble} repite la verificación con el largo completo. \hfill\textit{Norma AISC 360-22 C3}
+\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 235~MPa (acero F-24).
 \item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. \hfill\textit{Supuesto S-U08}
 \item Factor de seguridad global limpio: $n = \nu/(U\,\phi)$. \hfill\textit{Decisión interna D-66}
 \end{enumerate}
@@ -131,6 +135,9 @@ d.add(r"\section{Nomenclatura}" + tabla('Símbolo & Qué es & Unidad & Origen', 
     '$\\nu$ & Coeficiente del caso de carga & --- & ISO 5049-1',
     '$R, R_n$ & Reacción de una rueda; resistencia nominal del alma & kN & Modelo estructural; AISC J10',
     '$t_w, t_f, k, l_b$ & Alma, ala y raíz del HEB; largo de apoyo & mm & Perfil; AISC J10',
+    '$h, L_b, C_r$ & Alma entre acuerdos; tramo del riel entre nudos; coeficiente del pandeo lateral del alma & mm; mm; MPa & Perfil; modelo; AISC J10.4',
+    '$I_w, J, a$ & Constante de alabeo; de torsión uniforme; longitud característica & mm$^6$; mm$^4$; mm & Perfil (S-047)',
+    '$h_o, \\sigma_w$ & Distancia entre centros de alas; tensión normal de alabeo & mm; MPa & Perfil; cálculo',
     '$U$ & Relación demanda/capacidad (DCR) & --- & Cálculo',
     '$n$ & Factor de seguridad global limpio & --- & D-66'],
     '@{}p{2.7cm}p{7.0cm}p{2.2cm}p{3.2cm}@{}', None, size='footnotesize'))
@@ -188,7 +195,7 @@ for s in ORDEN:
             d.add(paso('Compresión con pandeo', al(
                 rf"\frac{{L_c}}{{r}} &= \frac{{{fm(r['Lc'], 0)}}}{{{fm(c['r'], 1)}}} = {fm(r['lr'], 1)},\qquad F_e = \frac{{\pi^2E}}{{(L_c/r)^2}} = {fm(Fe, 0)}\MPa",
                 rf"F_n &= {f_} = {fm(FnV, 1)}\MPa,\qquad P_c = 0{{,}}90\,F_nA = \boxed{{{fm(r['Pc'], 1)}\kN}}"),
-                'AISC 360-22 E3 (E3-1 a E3-4)', 'La longitud de pandeo es la del modelo estructural.'))
+                'AISC 360-22 E3 (E3-1 a E3-4)', '$K = 1$ y largo entre nudos del modelo estructural.'))
         else:
             d.add(paso('Tracción', al(rf"P_c &= 0{{,}}90\cdot220\cdot{fm(c['A'], 0)} = \boxed{{{fm(r['Pc'], 1)}\kN}}"), 'AISC 360-22 D2-1'))
         eq0 = rf"\frac{{P_r}}{{P_c}} &= \frac{{{fm(abs(N), 1)}}}{{{fm(r['Pc'], 1)}}} = {fm(r['p'], 3)},\qquad \frac{{M_{{ry}}}}{{M_{{cy}}}}+\frac{{M_{{rz}}}}{{M_{{cz}}}} = \frac{{{fm(abs(My), 2)}+{fm(abs(Mz), 2)}}}{{{fm(c['Mn'], 2)}}} = {fm(r['m'], 3)},\qquad \frac{{T_r}}{{T_c}} = \frac{{{fm(abs(T), 2)}}}{{{fm(c['Tn'], 2)}}} = {fm(r['kt'], 3)}"
@@ -204,7 +211,7 @@ for s in ORDEN:
     else:
         d.add(paso('Capacidades del modelo', al(
             rf"P_c &= {fm(r['Pc'], 1)}\kN,\qquad M_{{cy}} = {fm(r['Mny'], 2)}\kNm,\qquad M_{{cz}} = {fm(r['Mnz'], 2)}\kNm"),
-            'Modelo estructural (verificador AISC 360-22, con $\\phi$)', 'Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 220~MPa.'))
+            'Modelo estructural (verificador AISC 360-22, con $\\phi$)', 'Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 235~MPa.'))
         d.add(paso('Interacción', al(
             rf"\frac{{P_r}}{{P_c}} &= \frac{{{fm(abs(N), 1)}}}{{{fm(r['Pc'], 1)}}} = {fm(r['p'], 3)},\qquad \frac{{M_{{ry}}}}{{M_{{cy}}}}+\frac{{M_{{rz}}}}{{M_{{cz}}}} = \frac{{{fm(abs(My), 2)}}}{{{fm(r['Mny'], 2)}}}+\frac{{{fm(abs(Mz), 2)}}}{{{fm(r['Mnz'], 2)}}} = {fm(r['m'], 3)}",
             rf"U &= {('(' if esc_ else '')}{H1}{(')' if esc_ else '')}{esc_} = {('(' if esc_ else '')}{nH1}{(')' if esc_ else '')}{esc_} = \boxed{{{fm(r['U'], 3)}}}", fin), f"AISC 360-22 H1.1 ({'H1-1a' if r['p'] >= .2 else 'H1-1b'})", 'Riel en compresión y flexión en los dos planos.' + ajuste))
@@ -213,12 +220,17 @@ for s in ORDEN:
 d.add(r"\section{Alma del riel bajo la rueda del carro}" + chequeo('Fuerza concentrada en el ala del riel', f"{RD['nudo']} · LC {RD['lc']} ({RD['caso']}) · {pos(RD)}",
       f"{fm(RD['R'], 1)}~kN", f"{fm(R2, 1)}~kN", RD['R'] / R2) +
       paso('Fluencia local del alma', al(
-          rf"R_n &= F_y\,t_w\,(5k+l_b) = 235\cdot6{{,}}5\cdot(5\cdot23+0) = {fm(R2, 1)}\kN,\qquad \phi = 1{{,}}00",
-          rf"U &= \frac{{R}}{{\phi R_n}} = \frac{{{fm(RD['R'], 1)}}}{{{fm(R2, 1)}}} = \boxed{{{fm(RD['R']/R2, 3)}}}"), 'AISC 360-22 J10.2 (J10-2)',
-          'HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). La rueda está a más de una altura de perfil del extremo del riel.') +
+          rf"R_n &= F_y\,t_w\,(2{{,}}5k+l_b) = 235\cdot6{{,}}5\cdot(2{{,}}5\cdot23+0) = {fm(R2, 1)}\kN,\qquad \phi = 1{{,}}00",
+          rf"U &= \frac{{R}}{{\phi R_n}} = \frac{{{fm(RD['R'], 1)}}}{{{fm(R2, 1)}}} = \boxed{{{fm(RD['R']/R2, 3)}}}"), 'AISC 360-22 J10.2 (J10-3)',
+          'HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). El HEB termina en la unión central y en las testeras, y la rueda pasa por esos extremos: la mayor reacción de todas las corridas se compara con la resistencia de extremo, que es la menor. Lejos del extremo (J10-2) la resistencia es el doble.') +
       paso('Aplastamiento (pandeo local) del alma', al(
-          rf"R_n &= 0{{,}}80\,t_w^2\left[1+3\frac{{l_b}}{{d}}\left(\frac{{t_w}}{{t_f}}\right)^{{1{{,}}5}}\right]\sqrt{{\frac{{E\,F_y\,t_f}}{{t_w}}}} = {fm(R3, 1)}\kN,\qquad \phi = 0{{,}}75",
-          rf"U &= \frac{{{fm(RD['R'], 1)}}}{{0{{,}}75\cdot{fm(R3, 1)}}} = \boxed{{{fm(RD['R']/(.75*R3), 3)}}}"), 'AISC 360-22 J10.3 (J10-4)', '$l_b = 0$, $d = 120$, $t_f = 11$~mm.'))
+          rf"R_n &= 0{{,}}40\,t_w^2\left[1+3\frac{{l_b}}{{d}}\left(\frac{{t_w}}{{t_f}}\right)^{{1{{,}}5}}\right]\sqrt{{\frac{{E\,F_y\,t_f}}{{t_w}}}} = {fm(R3, 1)}\kN,\qquad \phi = 0{{,}}75",
+          rf"U &= \frac{{{fm(RD['R'], 1)}}}{{0{{,}}75\cdot{fm(R3, 1)}}} = \boxed{{{fm(RD['R']/(.75*R3), 3)}}}"), 'AISC 360-22 J10.3 (J10-5a)', '$l_b = 0$, $d = 120$, $t_f = 11$~mm. Resistencia a menos de $d/2$ del extremo del riel; lejos del extremo (J10-4) es el doble.') +
+      paso('Pandeo lateral del alma', al(
+          rf"\frac{{h/t_w}}{{L_b/b_f}} &= \frac{{74/6{{,}}5}}{{{fm(AL['Lmax'], 0)}/120}} = {fm(LB, 3)} \le 1{{,}}7,\qquad C_r = 6{{,}}6\cdot10^6\MPa",
+          rf"R_n &= \frac{{C_r\,t_w^3\,t_f}}{{h^2}}\left[0{{,}}4\left(\frac{{h/t_w}}{{L_b/b_f}}\right)^3\right] = {fm(R4, 0)}\kN,\qquad \phi = 0{{,}}85",
+          rf"U &= \frac{{{fm(RD['R'], 1)}}}{{0{{,}}85\cdot{fm(R4, 0)}}} = \boxed{{{fm(RD['R']/(.85*R4), 3)}}}"), 'AISC 360-22 J10.4 (J10-7)',
+          f"$h = 120-2\\cdot23 = 74$~mm; $L_b$: tramo del riel entre nudos. $C_r$ corresponde a $M_r < M_y$: {fm(AL['Mz'], 1)} contra {fm(235*.144, 1)}~kN\\,m."))
 
 # ------------------------------------------------------------------ 9 corte y torsión / ISO
 fil = []
@@ -228,7 +240,7 @@ for s in ORDEN:
 d.add(r"\section{Corte y torsión}" + paso('Uso por corte y torsión', al(
     r"\text{tubos:}\quad U_{V,T} &= \frac{V_r}{V_c}+\frac{T_r}{T_c}",
     r"\text{riel HEB:}\quad U_{V,T} &= \frac{\tau}{\phi\cdot0{,}6\,F_y},\qquad \tau = \max\!\left(\frac{V_y}{A_{vy}},\frac{V_z}{A_{vz}}\right)+\frac{T}{W_t}"),
-    'AISC 360-22 G4, H3.2; H3.3 (H3-8)', 'En el riel, la torsión se toma en torsión uniforme.') +
+    'AISC 360-22 G4, H3.2; H3.3 (H3-8)', 'En el riel, la tensión tangencial se calcula con toda la torsión como uniforme.') +
     tabla('Grupo & Barra y combinación & $V$ [kN] & $T$ [kN\\,m] & $U_{V,T}$ & Estado', fil,
           r'@{}>{\raggedright\arraybackslash}p{3.8cm}p{5.4cm}rrcl@{}', 'Corte y torsión: el caso más exigido de cada grupo.', size='footnotesize'))
 fil = []
@@ -242,6 +254,21 @@ d.add(r"\section{Control lado a lado: ISO 5049-1}" + paso('Tensión de comparaci
     tabla('Grupo & Barra y combinación & $\\sigma$ & $\\tau$ & $\\sigma_{cp}$ & $F_y$ & $U$ & $n$ & Estado', fil,
           r'@{}>{\raggedright\arraybackslash}p{3.3cm}p{5.0cm}rrrrccl@{}', 'Control ISO por grupo (MPa).', size='footnotesize'))
 
+# ------------------------------------------------------------------ alabeo y diagonales completas
+d.add(r"\needspace{30\baselineskip}\section{Tensión normal del riel con torsión}" + chequeo('Fluencia por tensión normal, con alabeo', comb(AL),
+      f"{fm(AL['sig'] + AL['sw'], 0)}~MPa", f"{fm(PHI*235, 0)}~MPa", AL['U']) +
+      paso('Tensión de alabeo', al(
+          rf"a &= \sqrt{{\frac{{E\,I_w}}{{G\,J}}}} = {fm(AL['a'], 0)}\;\text{{mm}},\qquad I_w = \frac{{t_f b_f^3}}{{12}}\frac{{h_o^2}}{{2}} = 9{{,}}41\cdot10^9\;\text{{mm}}^6,\qquad h_o = 109\;\text{{mm}}",
+          rf"\sigma_w &= \frac{{T\,a\,\tanh(L/2a)}}{{I_w}}\cdot\frac{{b_f h_o}}{{4}} = {fm(AL['sw'], 1)}\MPa"), 'Torsión no uniforme: $GJ\\,\\varphi^{\\prime}-EI_w\\,\\varphi^{\\prime\\prime\\prime} = T$',
+          'Tensión en la punta del ala con el alabeo impedido en los dos extremos del tramo (el mayor valor posible con $T$ constante).') +
+      paso('Verificación', al(
+          rf"U &= \frac{{\sigma+\sigma_w}}{{\phi F_y}} = \frac{{{fm(AL['sig'], 1)}+{fm(AL['sw'], 1)}}}{{0{{,}}90\cdot235}} = \boxed{{{fm(AL['U'], 3)}}}"), 'AISC 360-22 H3.3(a) (H3-7)',
+          f"$\\sigma$: axil más flexión en los dos planos. Mayor torsor del riel: {fm(AL['Tmax'], 2)}~kN\\,m ({AL['bT']}, LC {AL['lcT']}), con $U$ = {fm(AL['uT'], 2)}."))
+fil = [f"{B.NOMBRE[s]} & {comb(r)} & {fm(r['L'], 0)} & {fm(r['N'], 1)} & {fm(r['Pc'], 1)} & {fm(RES[s]['U']['U'], 2)} & {fm(r['U'], 2)} & {estado(r['U'])}" for s, r in sorted(DB.items(), key=lambda q: -q[1]['U'])]
+d.add(r"\section{Diagonales con el largo completo}\label{sec:doble}" + '\nControl de sensibilidad: se ignora el arriostramiento del cruce y se toma como longitud de pandeo el largo completo de la diagonal. Todas verifican también así.\n' +
+      tabla('Grupo & Barra y combinación & $L_c$ [mm] & $N$ [kN] & $P_c$ [kN] & $U$ con & $U$ sin & Estado', fil,
+            r'@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}rrrccl@{}', 'Uso con el cruce como apoyo fuera del plano y sin él.', size='footnotesize'))
+
 # ------------------------------------------------------------------ 10 comparación con el modelo
 fil = [f"{B.NOMBRE[s]} & {comb(RES[s]['uc'])} & {fm(RES[s]['uc']['uc'], 3)} & {fm(RES[s]['U']['U'], 3)}" for s in ORDEN]
 d.add(r"\section{Comparación con el verificador del modelo}" + tabla(
@@ -249,14 +276,14 @@ d.add(r"\section{Comparación con el verificador del modelo}" + tabla(
     r'@{}p{4.4cm}p{6.0cm}cc@{}', 'Máximo del verificador del modelo y máximo de esta memoria.', size='footnotesize') + rf"""
 \begin{{itemize}}[nosep]
 \item En los tubos, el espesor de diseño $0{{,}}93\,t$ y las esquinas redondeadas bajan la capacidad cerca del 11\,\%. El uso sube en la misma medida.
-\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en {CT['n']} casos; el 99\,\% difiere menos de {fm(CT['p99'], 3)}. Donde el modelo da más, se adopta la relación entre ambos valores.
+\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en {CT['n']} casos; con uso del modelo de 0,10 o más, el 99\,\% difiere menos de {fm(CT['p99'], 3)} y la mayor diferencia es {fm(max(-CT['dmin'], CT['dmax']), 3)}. Donde el modelo da más, se adopta la relación entre ambos valores.
 \end{{itemize}}
 """)
 
 # ------------------------------------------------------------------ 11 cierre
 d.add(r"\section{Conclusiones, supuestos y pendientes}\label{sec:sup}" + rf"""
 \begin{{itemize}}[nosep]
-\item Todas las barras del puente verifican a resistencia. Gobierna el riel HEB 120: $U$ = {fm(G['U'], 2)} (AISC 360-22 H1).
+\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = {fm(RD['R']/R2, 2)} en el alma bajo la rueda, en el extremo de un tramo (J10.2), y {fm(G['U'], 2)} como barra comprimida y flexionada (H1).
 \item El tubo más exigido es el del grupo «{B.NOMBRE[next(s for s in RES if RES[s]['U'] is Utub)]}»: $U$ = {fm(Utub['U'], 2)}.
 \item El control ISO 5049-1 queda en {fm(Uiso, 2)} como máximo.
 \item Pendiente: verificación a fatiga de las barras.

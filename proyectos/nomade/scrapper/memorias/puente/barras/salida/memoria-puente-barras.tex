@@ -141,7 +141,7 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Barras del puente, resistencia} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{1}
+\newcommand{\Rev}{2}
 \newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
@@ -255,10 +255,10 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Riel HEB 120, compresión y flexión (AISC H1)} & 0{,}79 & \cumple\\
+Riel HEB 120, compresión y flexión (AISC H1) & 0{,}79 & \cumple\\
 Tubos, axil, flexión, corte y torsión (AISC H1, H3) & 0{,}70 & \cumple\\
 Corte y torsión, todas las barras (AISC G, H3) & 0{,}69 & \cumple\\
-Alma del riel bajo la rueda (AISC J10.2) & 0{,}40 & \cumple\\
+\textbf{Alma del riel bajo la rueda (AISC J10.2)} & 0{,}80 & \cumple\\
 Control ISO 5049-1 §5.3, todas las barras & 0{,}79 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -280,20 +280,22 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifican a resistencia todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
 \item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
-\item \textbf{Nudos y uniones:} chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
+\item \textbf{Combinaciones:} LC 8 a 17 (caso I), 18 a 53 y 97 a 132 (caso II, las últimas con rozamiento de la cinta) y 54 a 68 (caso III). Las LC 69 a 93 (vuelco) y 94 a 96 (servicio) no son de resistencia.
+\item \textbf{Nudos y uniones:} la rotura de la sección neta de los tubos ranurados (D2-2) y las chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
 \item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 14 dic 2026 & Emisión.\\
-1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\\bottomrule\end{tabular}\end{table}
+1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\
+2 & 22 dic 2026 & Emisión con el alma del riel en los extremos de cada tramo, el alabeo del riel y las diagonales con su largo completo.\\\bottomrule\end{tabular}\end{table}
 
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
 \begin{tabular}{@{}p{4.2cm}p{5.0cm}p{5.8cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
-ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1, H3.2; J10.2, J10.3 & Rige: resistencia de las barras (LRFD)\\
+ANSI/AISC 360-22 & B4.1, B4.2; D2; E3; F7.1; G4; H1.1; H3.1 a H3.3; J10.2 a J10.4 & Rige: resistencia de las barras (LRFD)\\
 ISO 5049-1:1994 & §5.3 & Combinaciones y coeficiente $\nu$; control por tensión de comparación\\
 IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24\\
 \bottomrule\end{tabular}\end{table}
@@ -303,8 +305,8 @@ IRAM-IAS U 500-2592 / U 500-42 & t.~2 / t.~1 & Tubos TE-20; perfiles F-24\\
 \item Las combinaciones del modelo ya llevan el coeficiente $\nu$ de la ISO (caso~I 1,5; II 1,33; III 1,2). AISC: esfuerzo $\times\nu$ contra $\phi R_n$. ISO: tensión $\times\nu$ contra $F_y$ sin dividir. \hfill\textit{Decisión interna D-65, D-66}
 \item Cada verificación usa los esfuerzos de una sola combinación, una posición del carro y una variante del modelo, tal como salen del reporte. \hfill\textit{Decisión interna D-46, D-68}
 \item Espesor de los tubos con costura: $t_d = 0{,}93\,t$. El verificador del modelo usa el espesor nominal con esquinas vivas; por eso la capacidad de los tubos se recalcula con $t_d$ y los mismos esfuerzos. \hfill\textit{Norma AISC 360-22 B4.2}
-\item Longitud de pandeo: la del modelo, despejada de sus capacidades $\phi P_{nc}$ y $\phi P_{nt}$.
-\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 220~MPa. El acero F-24 tiene 235~MPa, así que quedan del lado seguro.
+\item Longitud de pandeo: la del modelo, distancia entre nudos con $K = 1$ (Análisis Directo). Las diagonales Pratt y las cruces están partidas en su cruce soldado, que las arriostra fuera del plano; la sección \ref{sec:doble} repite la verificación con el largo completo. \hfill\textit{Norma AISC 360-22 C3}
+\item Riel HEB: capacidades del modelo, calculadas con $F_y$ = 235~MPa (acero F-24).
 \item El modelo usa el Método de Análisis Directo (rigidez $0{,}8\,EA$ y $0{,}8\,\tau_b EI$), sin cargas nocionales. \hfill\textit{Supuesto S-U08}
 \item Factor de seguridad global limpio: $n = \nu/(U\,\phi)$. \hfill\textit{Decisión interna D-66}
 \end{enumerate}
@@ -430,6 +432,9 @@ $\sigma, \tau, \sigma_{cp}$ & Tensión normal, tangencial y de comparación & MP
 $\nu$ & Coeficiente del caso de carga & --- & ISO 5049-1\\
 $R, R_n$ & Reacción de una rueda; resistencia nominal del alma & kN & Modelo estructural; AISC J10\\
 $t_w, t_f, k, l_b$ & Alma, ala y raíz del HEB; largo de apoyo & mm & Perfil; AISC J10\\
+$h, L_b, C_r$ & Alma entre acuerdos; tramo del riel entre nudos; coeficiente del pandeo lateral del alma & mm; mm; MPa & Perfil; modelo; AISC J10.4\\
+$I_w, J, a$ & Constante de alabeo; de torsión uniforme; longitud característica & mm$^6$; mm$^4$; mm & Perfil (S-047)\\
+$h_o, \sigma_w$ & Distancia entre centros de alas; tensión normal de alabeo & mm; MPa & Perfil; cálculo\\
 $U$ & Relación demanda/capacidad (DCR) & --- & Cálculo\\
 $n$ & Factor de seguridad global limpio & --- & D-66\\
 \bottomrule\end{tabular}\end{table}
@@ -443,14 +448,14 @@ Grupo & Barra y combinación & Ec. & $U$ & $U_{V,T}$ & $U_{ISO}$ & $n$ & Estado\
 \textbf{Riel HEB 120 (cordón superior)} & M428 · LC 13 (I) · RD-CI, tensores & H1-1a & \textbf{0{,}79} & 0{,}69 & 0{,}79 & 2{,}10 & \cumple\\
 Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & H1-1a & 0{,}70 & 0{,}15 & 0{,}66 & 2{,}38 & \cumple\\
 Transversales 80×80 & M42 · LC 34 (II) · RD-CI, pistón & H3-6 & 0{,}60 & 0{,}50 & 0{,}59 & 2{,}47 & \cumple\\
-Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, pistón & H1-1a & 0{,}47 & 0{,}02 & 0{,}39 & 3{,}55 & \cumple\\
-Montantes 50×50 & M450 · LC 12 (I) · CEN, pistón & H1-1a & 0{,}46 & 0{,}02 & 0{,}39 & 3{,}66 & \cumple\\
-Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & H1-1a & 0{,}44 & 0{,}02 & 0{,}36 & 3{,}77 & \cumple\\
-Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & H1-1a & 0{,}39 & 0{,}02 & 0{,}33 & 3{,}81 & \cumple\\
-Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & H1-1a & 0{,}28 & 0{,}01 & 0{,}18 & 5{,}19 & \cumple\\
-Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & H1-1b & 0{,}20 & 0{,}13 & 0{,}25 & 8{,}53 & \cumple\\
-Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & H1-1b & 0{,}13 & 0{,}02 & 0{,}18 & 12{,}84 & \cumple\\
-Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & H1-1b & 0{,}11 & 0{,}01 & 0{,}12 & 15{,}47 & \cumple\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, pistón & H1-1a & 0{,}47 & 0{,}02 & 0{,}39 & 3{,}54 & \cumple\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, pistón & H1-1a & 0{,}46 & 0{,}02 & 0{,}39 & 3{,}65 & \cumple\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & H1-1a & 0{,}44 & 0{,}02 & 0{,}36 & 3{,}76 & \cumple\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & H1-1a & 0{,}39 & 0{,}02 & 0{,}33 & 3{,}80 & \cumple\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & H1-1a & 0{,}29 & 0{,}01 & 0{,}18 & 5{,}15 & \cumple\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & H1-1b & 0{,}20 & 0{,}13 & 0{,}25 & 8{,}50 & \cumple\\
+Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & H1-1b & 0{,}13 & 0{,}02 & 0{,}18 & 12{,}83 & \cumple\\
+Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & H1-1b & 0{,}11 & 0{,}01 & 0{,}12 & 15{,}41 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 
 \section{Demanda}
@@ -487,7 +492,7 @@ Tubo & $P_c$ tracción & $M_c$ & $V_c$ & $T_c$ & $P_c$ modelo & $M_c$ modelo\\\m
 \section{Verificaciones por grupo de barras}
 \needspace{17\baselineskip}\subsection{Riel HEB 120 (cordón superior)}
 \chequeo{Interacción de esfuerzos}{M428 · LC 13 (I) · RD-CI, tensores}{$N$ = 254{,}4~kN}{$P_c$ = 560~kN}{0{,}79}{\okbox}
-\paso{Capacidades del modelo}{Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 220~MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 560{,}2\kN,\qquad M_{cy} = 16{,}97\kNm,\qquad M_{cz} = 33{,}73\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (verificador AISC 360-22, con $\phi$)}
+\paso{Capacidades del modelo}{Incluyen pandeo por flexión y pandeo lateral, con $F_y$ = 235~MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_c &= 560{,}2\kN,\qquad M_{cy} = 16{,}97\kNm,\qquad M_{cz} = 33{,}73\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural (verificador AISC 360-22, con $\phi$)}
 \paso{Interacción}{Riel en compresión y flexión en los dos planos. El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}054.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{254{,}4}{560{,}2} = 0{,}454,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}20}{16{,}97}+\frac{10{,}97}{33{,}73} = 0{,}337\\[2pt]
 U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}054 = (0{,}454+\tfrac89\cdot0{,}337)\cdot1{,}054 = \boxed{0{,}794}\\[2pt]
 n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}794\cdot0{,}90} = 2{,}10\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
@@ -499,73 +504,76 @@ U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}
 n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}699\cdot0{,}90} = 2{,}38\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Transversales 80×80}
 \chequeo{Interacción de esfuerzos}{M42 · LC 34 (II) · RD-CI, pistón}{$N$ = 6{,}0~kN}{$P_c$ = 292~kN}{0{,}60}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,487}{29{,}8} = 49{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 793\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 195{,}9\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{292{,}3\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor supera el 20 \% de su resistencia: rige la interacción con corte y torsión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{6{,}0}{292{,}3} = 0{,}021,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{1{,}63+1{,}36}{9{,}09} = 0{,}329,\qquad \frac{T_r}{T_c} = \frac{2{,}59}{7{,}61} = 0{,}341\\[2pt]
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,500}{29{,}8} = 50{,}3,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 780\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 195{,}5\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{291{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor supera el 20 \% de su resistencia: rige la interacción con corte y torsión.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{6{,}0}{291{,}7} = 0{,}021,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{1{,}63+1{,}36}{9{,}09} = 0{,}329,\qquad \frac{T_r}{T_c} = \frac{2{,}59}{7{,}61} = 0{,}341\\[2pt]
 U &= \frac{P_r}{P_c}+\frac{M_r}{M_c}+\left(\frac{V_r}{V_c}+\frac{T_r}{T_c}\right)^2 = 0{,}021+0{,}329+(0{,}158+0{,}341)^2 = \boxed{0{,}598}\\[2pt]
 n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}598\cdot0{,}90} = 2{,}47\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.2 (H3-6)}
 \needspace{17\baselineskip}\subsection{Refuerzo de extremo 80×80}
-\chequeo{Interacción de esfuerzos}{M272 · LC 8 (I) · IZQ, pistón}{$N$ = 98{,}4~kN}{$P_c$ = 266~kN}{0{,}47}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{2\,004}{29{,}8} = 67{,}2,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 437\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 178{,}2\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{265{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{98{,}4}{265{,}9} = 0{,}370,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}21+0{,}80}{9{,}09} = 0{,}111,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{7{,}61} = 0{,}001\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}370+\tfrac89\cdot0{,}111 = \boxed{0{,}469}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}469\cdot0{,}90} = 3{,}55\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\chequeo{Interacción de esfuerzos}{M272 · LC 8 (I) · IZQ, pistón}{$N$ = 98{,}4~kN}{$P_c$ = 265~kN}{0{,}47}{\okbox}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{2\,021}{29{,}8} = 67{,}8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 430\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 177{,}6\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{264{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{98{,}4}{264{,}9} = 0{,}371,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}21+0{,}80}{9{,}09} = 0{,}111,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{7{,}61} = 0{,}001\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}371+\tfrac89\cdot0{,}111 = \boxed{0{,}470}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}470\cdot0{,}90} = 3{,}54\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Montantes 50×50}
 \chequeo{Interacción de esfuerzos}{M450 · LC 12 (I) · CEN, pistón}{$N$ = 52{,}2~kN}{$P_c$ = 131~kN}{0{,}46}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{967}{18{,}3} = 52{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 705\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 193{,}1\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{131{,}2\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}002.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}2}{131{,}2} = 0{,}398,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}01+0{,}15}{2{,}55} = 0{,}064,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}000\\[2pt]
-U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}002 = (0{,}398+\tfrac89\cdot0{,}064)\cdot1{,}002 = \boxed{0{,}456}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}456\cdot0{,}90} = 3{,}66\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{975}{18{,}3} = 53{,}3,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 694\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 192{,}7\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{130{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}002.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}2}{130{,}9} = 0{,}399,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}01+0{,}15}{2{,}55} = 0{,}064,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}000\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}002 = (0{,}399+\tfrac89\cdot0{,}064)\cdot1{,}002 = \boxed{0{,}457}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}457\cdot0{,}90} = 3{,}65\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Cruces horizontales 50×50}
-\chequeo{Interacción de esfuerzos}{M317 · LC 8 (I) · RD-CI, tensores}{$N$ = 45{,}1~kN}{$P_c$ = 120~kN}{0{,}44}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,259}{18{,}3} = 68{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 416\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 176{,}3\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{119{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{45{,}1}{119{,}8} = 0{,}377,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}07+0{,}12}{2{,}55} = 0{,}073,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}005\\[2pt]
-U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}001 = (0{,}377+\tfrac89\cdot0{,}073)\cdot1{,}001 = \boxed{0{,}442}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}442\cdot0{,}90} = 3{,}77\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\chequeo{Interacción de esfuerzos}{M317 · LC 8 (I) · RD-CI, tensores}{$N$ = 45{,}1~kN}{$P_c$ = 119~kN}{0{,}44}{\okbox}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,270}{18{,}3} = 69{,}5,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 409\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 175{,}6\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{119{,}4\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2). El modelo reporta un máximo algo mayor entre secciones de reporte: se aplica la relación 1{,}001.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{45{,}1}{119{,}4} = 0{,}378,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}07+0{,}12}{2{,}55} = 0{,}073,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}005\\[2pt]
+U &= (\frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right))\cdot1{,}001 = (0{,}378+\tfrac89\cdot0{,}073)\cdot1{,}001 = \boxed{0{,}443}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}443\cdot0{,}90} = 3{,}76\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Diagonales Pratt 80×80}
 \chequeo{Interacción de esfuerzos}{M463 · LC 31 (II) · DER, tensores}{$N$ = 102{,}4~kN}{$P_c$ = 296~kN}{0{,}39}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,403}{29{,}8} = 47{,}0,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 892\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 198{,}4\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{296{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{102{,}4}{296{,}0} = 0{,}346,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}37+0{,}06}{9{,}09} = 0{,}048,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}005\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}346+\tfrac89\cdot0{,}048 = \boxed{0{,}388}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}388\cdot0{,}90} = 3{,}81\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,415}{29{,}8} = 47{,}4,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 877\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 198{,}1\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{295{,}5\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{102{,}4}{295{,}5} = 0{,}347,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}37+0{,}06}{9{,}09} = 0{,}048,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}005\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}347+\tfrac89\cdot0{,}048 = \boxed{0{,}389}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}389\cdot0{,}90} = 3{,}80\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Columnas 50×50}
-\chequeo{Interacción de esfuerzos}{M6 · LC 109 (II) · DER, tensores}{$N$ = 22{,}6~kN}{$P_c$ = 89~kN}{0{,}28}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,934}{18{,}3} = 105{,}8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 176\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 130{,}5\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{88{,}7\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{22{,}6}{88{,}7} = 0{,}254,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}03+0{,}06}{2{,}55} = 0{,}034,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}003\\[2pt]
-U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}254+\tfrac89\cdot0{,}034 = \boxed{0{,}285}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}285\cdot0{,}90} = 5{,}19\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
+\chequeo{Interacción de esfuerzos}{M6 · LC 109 (II) · DER, tensores}{$N$ = 22{,}6~kN}{$P_c$ = 88~kN}{0{,}29}{\okbox}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,950}{18{,}3} = 106{,}7,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 173\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 129{,}4\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{87{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{22{,}6}{87{,}9} = 0{,}257,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}03+0{,}06}{2{,}55} = 0{,}034,\qquad \frac{T_r}{T_c} = \frac{0{,}01}{2{,}14} = 0{,}003\\[2pt]
+U &= \frac{P_r}{P_c}+\frac{8}{9}\left(\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}}\right) = 0{,}257+\tfrac89\cdot0{,}034 = \boxed{0{,}287}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}33}{0{,}287\cdot0{,}90} = 5{,}15\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1a)}
 \needspace{17\baselineskip}\subsection{Columnas 80×80}
-\chequeo{Interacción de esfuerzos}{M24 · LC 17 (I) · IZQ, tensores}{$N$ = 52{,}7~kN}{$P_c$ = 270~kN}{0{,}20}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,934}{29{,}8} = 64{,}8,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 469\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 180{,}8\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{269{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}7}{269{,}8} = 0{,}195,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}65+0{,}23}{9{,}09} = 0{,}096,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{7{,}61} = 0{,}000\\[2pt]
-U &= \frac{P_r}{P_c} = \boxed{0{,}195}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}195\cdot0{,}90} = 8{,}53\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\chequeo{Interacción de esfuerzos}{M24 · LC 17 (I) · IZQ, tensores}{$N$ = 52{,}7~kN}{$P_c$ = 269~kN}{0{,}20}{\okbox}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,950}{29{,}8} = 65{,}4,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 462\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 180{,}2\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{268{,}9\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{52{,}7}{268{,}9} = 0{,}196,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}65+0{,}23}{9{,}09} = 0{,}096,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{7{,}61} = 0{,}000\\[2pt]
+U &= \frac{P_r}{P_c} = \boxed{0{,}196}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}196\cdot0{,}90} = 8{,}50\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \needspace{17\baselineskip}\subsection{Cruces verticales 80×80}
 \chequeo{Interacción de esfuerzos}{M210 · LC 13 (I) · IZQ, tensores}{$N$ = 33{,}8~kN}{$P_c$ = 304~kN}{0{,}13}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,208}{29{,}8} = 40{,}5,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 1\,203\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 203{,}8\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{304{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{33{,}8}{304{,}0} = 0{,}111,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}14+0{,}53}{9{,}09} = 0{,}074,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}006\\[2pt]
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,218}{29{,}8} = 40{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 1\,183\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 203{,}5\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{303{,}6\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{33{,}8}{303{,}6} = 0{,}111,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}14+0{,}53}{9{,}09} = 0{,}074,\qquad \frac{T_r}{T_c} = \frac{0{,}04}{7{,}61} = 0{,}006\\[2pt]
 U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0{,}111+0{,}074 = \boxed{0{,}130}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}130\cdot0{,}90} = 12{,}84\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}130\cdot0{,}90} = 12{,}83\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
 \needspace{17\baselineskip}\subsection{Salientes 50×50}
-\chequeo{Interacción de esfuerzos}{M477 · LC 14 (I) · IZQ, tensores}{$N$ = 7{,}2~kN}{$P_c$ = 87~kN}{0{,}11}{\okbox}
-\paso{Compresión con pandeo}{La longitud de pandeo es la del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,974}{18{,}3} = 108{,}0,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 169\MPa\\[2pt]
-F_n &= 0{,}658^{F_y/F_e}F_y = 127{,}7\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{86{,}8\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
-\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{7{,}2}{86{,}8} = 0{,}083,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}10+0{,}07}{2{,}55} = 0{,}066,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}001\\[2pt]
-U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0{,}083+0{,}066 = \boxed{0{,}108}\\[2pt]
-n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}108\cdot0{,}90} = 15{,}47\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
-\section{Alma del riel bajo la rueda del carro}\chequeo{Fuerza concentrada en el ala del riel}{N43 · LC 12 (I) · IZQ, tensores}{70{,}3~kN}{175{,}7~kN}{0{,}40}{\okbox}
-\paso{Fluencia local del alma}{HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). La rueda está a más de una altura de perfil del extremo del riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= F_y\,t_w\,(5k+l_b) = 235\cdot6{,}5\cdot(5\cdot23+0) = 175{,}7\kN,\qquad \phi = 1{,}00\\[2pt]
-U &= \frac{R}{\phi R_n} = \frac{70{,}3}{175{,}7} = \boxed{0{,}400}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2 (J10-2)}
-\paso{Aplastamiento (pandeo local) del alma}{$l_b = 0$, $d = 120$, $t_f = 11$~mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 0{,}80\,t_w^2\left[1+3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1{,}5}\right]\sqrt{\frac{E\,F_y\,t_f}{t_w}} = 301{,}4\kN,\qquad \phi = 0{,}75\\[2pt]
-U &= \frac{70{,}3}{0{,}75\cdot301{,}4} = \boxed{0{,}311}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.3 (J10-4)}
-\section{Corte y torsión}\paso{Uso por corte y torsión}{En el riel, la torsión se toma en torsión uniforme.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{tubos:}\quad U_{V,T} &= \frac{V_r}{V_c}+\frac{T_r}{T_c}\\[2pt]
+\chequeo{Interacción de esfuerzos}{M477 · LC 14 (I) · IZQ, tensores}{$N$ = 7{,}2~kN}{$P_c$ = 86~kN}{0{,}11}{\okbox}
+\paso{Compresión con pandeo}{$K = 1$ y largo entre nudos del modelo estructural.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L_c}{r} &= \frac{1\,991}{18{,}3} = 108{,}9,\qquad F_e = \frac{\pi^2E}{(L_c/r)^2} = 166\MPa\\[2pt]
+F_n &= 0{,}658^{F_y/F_e}F_y = 126{,}5\MPa,\qquad P_c = 0{,}90\,F_nA = \boxed{86{,}0\kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E3 (E3-1 a E3-4)}
+\paso{Interacción}{El torsor no llega al 20 \% de su resistencia: no entra en la interacción (H3.2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{P_r}{P_c} &= \frac{7{,}2}{86{,}0} = 0{,}084,\qquad \frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \frac{0{,}10+0{,}07}{2{,}55} = 0{,}066,\qquad \frac{T_r}{T_c} = \frac{0{,}00}{2{,}14} = 0{,}001\\[2pt]
+U &= \frac{P_r}{2P_c}+\frac{M_{ry}}{M_{cy}}+\frac{M_{rz}}{M_{cz}} = \tfrac12\cdot0{,}084+0{,}066 = \boxed{0{,}108}\\[2pt]
+n &= \frac{\nu}{U\,\phi} = \frac{1{,}50}{0{,}108\cdot0{,}90} = 15{,}41\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H1.1 (H1-1b)}
+\section{Alma del riel bajo la rueda del carro}\chequeo{Fuerza concentrada en el ala del riel}{N43 · LC 12 (I) · IZQ, tensores}{70{,}3~kN}{87{,}8~kN}{0{,}80}{\okbox}
+\paso{Fluencia local del alma}{HEB 120: $t_w = 6{,}5$, $k = t_f + r = 23$~mm. Se toma largo de apoyo $l_b = 0$ (del lado seguro). El HEB termina en la unión central y en las testeras, y la rueda pasa por esos extremos: la mayor reacción de todas las corridas se compara con la resistencia de extremo, que es la menor. Lejos del extremo (J10-2) la resistencia es el doble.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= F_y\,t_w\,(2{,}5k+l_b) = 235\cdot6{,}5\cdot(2{,}5\cdot23+0) = 87{,}8\kN,\qquad \phi = 1{,}00\\[2pt]
+U &= \frac{R}{\phi R_n} = \frac{70{,}3}{87{,}8} = \boxed{0{,}800}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2 (J10-3)}
+\paso{Aplastamiento (pandeo local) del alma}{$l_b = 0$, $d = 120$, $t_f = 11$~mm. Resistencia a menos de $d/2$ del extremo del riel; lejos del extremo (J10-4) es el doble.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_n &= 0{,}40\,t_w^2\left[1+3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1{,}5}\right]\sqrt{\frac{E\,F_y\,t_f}{t_w}} = 150{,}7\kN,\qquad \phi = 0{,}75\\[2pt]
+U &= \frac{70{,}3}{0{,}75\cdot150{,}7} = \boxed{0{,}622}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.3 (J10-5a)}
+\paso{Pandeo lateral del alma}{$h = 120-2\cdot23 = 74$~mm; $L_b$: tramo del riel entre nudos. $C_r$ corresponde a $M_r < M_y$: 11{,}0 contra 33{,}8~kN\,m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{h/t_w}{L_b/b_f} &= \frac{74/6{,}5}{2\,050/120} = 0{,}666 \le 1{,}7,\qquad C_r = 6{,}6\cdot10^6\MPa\\[2pt]
+R_n &= \frac{C_r\,t_w^3\,t_f}{h^2}\left[0{,}4\left(\frac{h/t_w}{L_b/b_f}\right)^3\right] = 431\kN,\qquad \phi = 0{,}85\\[2pt]
+U &= \frac{70{,}3}{0{,}85\cdot431} = \boxed{0{,}192}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.4 (J10-7)}
+\section{Corte y torsión}\paso{Uso por corte y torsión}{En el riel, la tensión tangencial se calcula con toda la torsión como uniforme.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{tubos:}\quad U_{V,T} &= \frac{V_r}{V_c}+\frac{T_r}{T_c}\\[2pt]
 \text{riel HEB:}\quad U_{V,T} &= \frac{\tau}{\phi\cdot0{,}6\,F_y},\qquad \tau = \max\!\left(\frac{V_y}{A_{vy}},\frac{V_z}{A_{vz}}\right)+\frac{T}{W_t}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 G4, H3.2; H3.3 (H3-8)}
 \begin{table}[H]\centering\footnotesize
 \caption{Corte y torsión: el caso más exigido de cada grupo.}
@@ -601,6 +609,20 @@ Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 56 & 1 & 56 & 220 & 0{,}25
 Cruces verticales 80×80 & M210 · LC 13 (I) · IZQ, tensores & 39 & 1 & 39 & 220 & 0{,}18 & 8{,}52 & \cumple\\
 Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 26 & 0 & 26 & 220 & 0{,}12 & 12{,}55 & \cumple\\
 \bottomrule\end{tabular}\end{table}
+\needspace{30\baselineskip}\section{Tensión normal del riel con torsión}\chequeo{Fluencia por tensión normal, con alabeo}{M428 · LC 13 (I) · RD-CI, tensores}{155~MPa}{212~MPa}{0{,}73}{\okbox}
+\paso{Tensión de alabeo}{Tensión en la punta del ala con el alabeo impedido en los dos extremos del tramo (el mayor valor posible con $T$ constante).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}a &= \sqrt{\frac{E\,I_w}{G\,J}} = 420\;\text{mm},\qquad I_w = \frac{t_f b_f^3}{12}\frac{h_o^2}{2} = 9{,}41\cdot10^9\;\text{mm}^6,\qquad h_o = 109\;\text{mm}\\[2pt]
+\sigma_w &= \frac{T\,a\,\tanh(L/2a)}{I_w}\cdot\frac{b_f h_o}{4} = 0{,}4\MPa\end{aligned}$\par\vspace{2pt}}{Torsión no uniforme: $GJ\,\varphi^{\prime}-EI_w\,\varphi^{\prime\prime\prime} = T$}
+\paso{Verificación}{$\sigma$: axil más flexión en los dos planos. Mayor torsor del riel: 0{,}60~kN\,m (M643, LC 11), con $U$ = 0{,}53.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{\sigma+\sigma_w}{\phi F_y} = \frac{154{,}7+0{,}4}{0{,}90\cdot235} = \boxed{0{,}733}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(a) (H3-7)}
+\section{Diagonales con el largo completo}\label{sec:doble}
+Control de sensibilidad: se ignora el arriostramiento del cruce y se toma como longitud de pandeo el largo completo de la diagonal. Todas verifican también así.
+\begin{table}[H]\centering\footnotesize
+\caption{Uso con el cruce como apoyo fuera del plano y sin él.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}rrrccl@{}}\toprule
+Grupo & Barra y combinación & $L_c$ [mm] & $N$ [kN] & $P_c$ [kN] & $U$ con & $U$ sin & Estado\\\midrule
+Cruces horizontales 50×50 & M319 · LC 8 (I) · RI-CD, tensores & 2\,540 & 47{,}4 & 60{,}7 & 0{,}44 & 0{,}83 & \cumple\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 2\,829 & 102{,}4 & 215{,}7 & 0{,}39 & 0{,}52 & \cumple\\
+Cruces verticales 80×80 & M210 · LC 17 (I) · IZQ, tensores & 2\,436 & 34{,}8 & 240{,}4 & 0{,}13 & 0{,}14 & \cumple\\
+\bottomrule\end{tabular}\end{table}
 \section{Comparación con el verificador del modelo}\begin{table}[H]\centering\footnotesize
 \caption{Máximo del verificador del modelo y máximo de esta memoria.}
 \begin{tabular}{@{}p{4.4cm}p{6.0cm}cc@{}}\toprule
@@ -608,23 +630,23 @@ Grupo & Barra y combinación del máximo del modelo & Uso del modelo & Uso de es
 Riel HEB 120 (cordón superior) & M428 · LC 13 (I) · RD-CI, tensores & 0{,}794 & 0{,}794\\
 Cordón inferior 120×120 & M640 · LC 8 (I) · RI-CD, tensores & 0{,}632 & 0{,}699\\
 Transversales 80×80 & M42 · LC 30 (II) · RD-CI, pistón & 0{,}532 & 0{,}598\\
-Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, tensores & 0{,}414 & 0{,}469\\
-Montantes 50×50 & M450 · LC 12 (I) · CEN, tensores & 0{,}399 & 0{,}456\\
-Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & 0{,}386 & 0{,}442\\
-Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 0{,}343 & 0{,}388\\
-Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & 0{,}246 & 0{,}285\\
-Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 0{,}172 & 0{,}195\\
+Refuerzo de extremo 80×80 & M272 · LC 8 (I) · IZQ, tensores & 0{,}414 & 0{,}470\\
+Montantes 50×50 & M450 · LC 12 (I) · CEN, tensores & 0{,}399 & 0{,}457\\
+Cruces horizontales 50×50 & M317 · LC 8 (I) · RD-CI, tensores & 0{,}386 & 0{,}443\\
+Diagonales Pratt 80×80 & M463 · LC 31 (II) · DER, tensores & 0{,}343 & 0{,}389\\
+Columnas 50×50 & M6 · LC 109 (II) · DER, tensores & 0{,}246 & 0{,}287\\
+Columnas 80×80 & M24 · LC 17 (I) · IZQ, tensores & 0{,}172 & 0{,}196\\
 Cruces verticales 80×80 & M210 · LC 10 (I) · IZQ, tensores & 0{,}115 & 0{,}130\\
 Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 0{,}094 & 0{,}108\\
 \bottomrule\end{tabular}\end{table}
 
 \begin{itemize}[nosep]
 \item En los tubos, el espesor de diseño $0{,}93\,t$ y las esquinas redondeadas bajan la capacidad cerca del 11\,\%. El uso sube en la misma medida.
-\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en 426412 casos; el 99\,\% difiere menos de 0{,}032. Donde el modelo da más, se adopta la relación entre ambos valores.
+\item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en 426412 casos; con uso del modelo de 0,10 o más, el 99\,\% difiere menos de 0{,}032 y la mayor diferencia es 0{,}145. Donde el modelo da más, se adopta la relación entre ambos valores.
 \end{itemize}
 \section{Conclusiones, supuestos y pendientes}\label{sec:sup}
 \begin{itemize}[nosep]
-\item Todas las barras del puente verifican a resistencia. Gobierna el riel HEB 120: $U$ = 0{,}79 (AISC 360-22 H1).
+\item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = 0{,}80 en el alma bajo la rueda, en el extremo de un tramo (J10.2), y 0{,}79 como barra comprimida y flexionada (H1).
 \item El tubo más exigido es el del grupo «Cordón inferior 120×120»: $U$ = 0{,}70.
 \item El control ISO 5049-1 queda en 0{,}79 como máximo.
 \item Pendiente: verificación a fatiga de las barras.
