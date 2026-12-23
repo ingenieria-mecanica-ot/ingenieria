@@ -94,7 +94,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 header .top{display:flex;justify-content:space-between;align-items:center}
 header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
 #v{height:460px}
-.regla{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.regla{display:grid;grid-template-columns:62px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
 .box .regla:first-child{border-top:none}
 .cod{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
 .regla p{margin:0}
@@ -105,26 +105,31 @@ header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3p
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 12px}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
 figure svg{width:100%;height:auto;display:block}
+.figs figure:only-child{max-width:560px}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 svg text{font-family:var(--font-body);font-size:13px;fill:var(--ink)}
 .per{fill:var(--canvas);stroke:var(--ink);stroke-width:1.5}
 .eje{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:9 3 2 3;fill:none}
 .nudo{fill:var(--bad)}
+.nueva{fill:color-mix(in srgb,var(--piece) 22%,var(--panel));stroke:var(--piece);stroke-width:1.8}
+.hueco{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+svg .ch{font-size:12px}svg .m{text-anchor:middle}svg .g{fill:var(--muted)}
+.regla .pill{justify-self:end}
+.p-line{color:var(--muted)}
 .cota{stroke:var(--piece);stroke-width:1.5;fill:none}
-@media (max-width:640px){.regla{grid-template-columns:40px 1fr}.regla .pill{grid-column:2;justify-self:start}#v{height:340px}}
+@media (max-width:640px){.regla{grid-template-columns:58px 1fr}.regla .pill{grid-column:2;justify-self:start}#v{height:340px}}
 </style></head><body><div class="wrap">
 <header><div class="top"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,%%LOGO%%"><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
 <h1>Plugin solidworks-estructural: reglas</h1>
 <div class="sub">De un modelo de RISA-3D a la estructura en SolidWorks · <span id="fecha"></span></div></header>
 <div class="decision" id="dec"></div>
 
-<h2>Lo que RISA entrega</h2>
-<div class="viewer">
+<template id="visor"><div class="viewer" style="margin-bottom:12px">
 <div class="row"><span class="lbl">Ver</span><span id="bt" class="row"></span></div>
-<div id="v" role="img" aria-label="Modelo de RISA en 3D, con las barras como ejes"></div>
-<div id="info" aria-live="polite">Arrastrá para girar, usá la rueda para acercar y tocá una barra para ver lo que RISA sabe de ella.</div>
-<div class="legend" id="ley"></div></div>
-<p class="small" style="margin-top:8px">Ejemplo de lectura: puente V20 con el carro centrado, variante pistón. No es la corrida vigente (V23); sirve solo para mostrar qué datos trae el archivo.</p>
+<div id="v" role="img" aria-label="Piezas que salen del modelo de RISA, dibujadas por su eje"></div>
+<div id="info" aria-live="polite">Las barras de RISA ya unidas y cortadas con tus reglas: 302 piezas, 35 distintas por perfil y largo entre ejes. Tocá una para ver sus iguales.</div>
+<div class="legend" id="ley"></div>
+<div class="small">Ejemplo: puente V20 con el carro centrado, variante pistón. No es la corrida vigente (V23). Los largos son entre ejes, sin cartelas ni bridas.</div></div></template>
 
 <div id="temas"></div>
 </div>
@@ -132,40 +137,49 @@ svg text{font-family:var(--font-body);font-size:13px;fill:var(--ink)}
 <script>
 const R=%%REGLAS%%,D=%%MODELO%%;
 const $=(e,c,t)=>{const x=document.createElement(e);if(c)x.className=c;if(t!=null)x.textContent=t;return x},id=i=>document.getElementById(i);
-const EST={dictada:['Dictada hoy','p-ok'],norma:['Ya vigente','p-ok'],decidida:['Decidida antes','p-ok']};
+const EST={tuya:['Tu regla','p-ok'],norma:['Ya vigente','p-line'],decidida:['Decidida antes','p-line'],prop:['Propuesta mía','p-warn']},NC={tuya:0,norma:0,decidida:0,prop:0};
 id('fecha').textContent=R.fecha;
-const FIG={barras:`<div class="figs">
-<figure><svg viewBox="0 0 320 170" role="img" aria-label="Tres tramos de RISA se convierten en una sola barra">
-<text x="10" y="20">RISA: tres tramos</text><path class="eje" d="M20 48H300"/><circle class="nudo" cx="20" cy="48" r="4"/><circle class="nudo" cx="113" cy="48" r="4"/><circle class="nudo" cx="207" cy="48" r="4"/><circle class="nudo" cx="300" cy="48" r="4"/>
-<text x="10" y="100">SolidWorks: una barra</text><rect class="per" x="20" y="116" width="280" height="28"/><path class="eje" d="M12 130H308"/></svg><figcaption>Unir tramos alineados</figcaption></figure>
-<figure><svg viewBox="0 0 320 170" role="img" aria-label="El eje de RISA pasa por el centro de gravedad del perfil">
-<rect class="per" x="60" y="42" width="84" height="84" rx="10"/><rect x="69" y="51" width="66" height="66" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
-<path class="eje" d="M44 84H160M102 26V142"/><circle class="nudo" cx="102" cy="84" r="4"/>
-<path class="cota" d="M106 80L186 52"/><text x="190" y="50">línea de RISA</text><text x="190" y="68">en el centro</text><text x="190" y="86">de gravedad</text></svg><figcaption>Dónde cae el perfil respecto de la línea</figcaption></figure>
-<figure><svg viewBox="0 0 320 170" role="img" aria-label="El montante se corta contra la cara del cordón, con una luz para soldar">
-<rect class="per" x="20" y="112" width="280" height="40"/><rect class="per" x="140" y="12" width="40" height="92"/>
-<path class="eje" d="M12 132H308M160 6V132"/><circle class="nudo" cx="160" cy="132" r="4"/>
-<path class="cota" d="M186 104H214M186 112H214M208 86V104"/><text x="220" y="98">luz</text><text x="28" y="127">cordón</text><text x="74" y="50">montante</text></svg><figcaption>Largo de corte: RISA llega al eje; la pieza, a la cara</figcaption></figure></div>`};
-let nr=0,np=0;
-R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig)s.insertAdjacentHTML('beforeend',FIG[t.fig]);
+const F=(vb,al,cu,pie)=>`<figure><svg viewBox="0 0 ${vb}" role="img" aria-label="${al}">${cu}</svg><figcaption>${pie}</figcaption></figure>`,W=(...x)=>`<div class="figs">${x.join('')}</div>`;
+const caja=(x,y,t,s,c)=>`<rect class="${c||'per'}" x="${x}" y="${y}" width="210" height="36" rx="4"/><text x="${x+10}" y="${y+16}">${t}</text><text class="ch g" x="${x+10}" y="${y+30}">${s}</text>`;
+const FIG={
+arbol:W(
+ F('320 206','Jerarquía de cuatro niveles','<path d="M22 44V188M22 74H40M52 90V126H70M82 142V178H100" fill="none" stroke="var(--muted)" stroke-width="1.5"/>'+caja(10,8,'Ensamble maestro','puente')+caja(40,58,'Subensamble soldado','lateral')+caja(70,108,'Pieza soldada','brida con sus nervios')+caja(100,158,'Pieza','C80-01, G1','nueva'),'Cuatro niveles, del conjunto a la pieza').replace('M22 44V188','M22 44V74'),
+ F('320 206','Una barra extruida desde el plano de inicio hasta un vértice del croquis maestro','<path class="eje" d="M30 160H290L160 46Z"/><polygon class="nueva" points="30,146 290,146 290,174 30,174"/><path class="eje" d="M30 160H290"/><path d="M30 122V190" stroke="var(--ink)" stroke-width="2"/><circle class="nudo" cx="30" cy="160" r="4"/><circle class="nudo" cx="290" cy="160" r="5"/><circle class="nudo" cx="160" cy="46" r="4"/><text x="174" y="44">croquis maestro</text><text x="20" y="204">plano de inicio</text><text x="200" y="204">hasta el vértice</text>','La barra termina en el croquis maestro, sin cota')),
+perfiles:W(
+ F('320 206','Un tubo de 50 cortado contra un tubo de 80 que pasa entero','<rect class="per" x="125" y="10" width="70" height="186"/><rect class="nueva" x="14" y="81" width="106" height="44"/><rect class="nueva" x="200" y="81" width="106" height="44"/><path class="eje" d="M6 103H314M160 4V202"/><circle class="nudo" cx="160" cy="103" r="4"/><path class="cota" d="M120 77V56M125 77V56M106 62H120M139 62H125"/><text x="72" y="52">1 mm</text><text x="204" y="26">80×80: pasa</text><text x="204" y="150">50×50: se corta</text>','El perfil más grande es el continuo'),
+ F('320 206','Sección de tubo con radio interno igual al espesor y externo igual al doble','<rect class="per" x="20" y="20" width="150" height="150" rx="28"/><rect class="hueco" x="34" y="34" width="122" height="122" rx="14"/><path class="cota" d="M48 178V196M142 178V196M48 190H142M34 95H20"/><path class="cota" d="M150 40L196 40M162 28L196 20"/><text x="200" y="24">radio externo 2e</text><text x="200" y="45">radio interno e</text><path class="cota" d="M170 95H196"/><text x="200" y="100">espesor e</text><text x="152" y="196">cara plana: b − 4e</text>','Sección de los tubos cuadrados')),
+bulones:W(
+ F('320 206','Distancias mínimas de los bulones','<rect class="nueva" x="30" y="16" width="140" height="140" rx="10"/><g class="hueco"><circle cx="65" cy="51" r="12"/><circle cx="135" cy="51" r="12"/><circle cx="65" cy="121" r="12"/><circle cx="135" cy="121" r="12"/></g><path class="cota" d="M30 162V186M65 139V186M135 139V186M30 180H135M153 51H196M153 121H196M190 51V121M176 156H196M190 121V156"/><text class="m" x="47" y="200">1,5 D</text><text class="m" x="100" y="200">3 D</text><text x="200" y="91">3 D</text><text x="200" y="143">1,5 D</text>','Mínimos al borde y entre bulones')),
+cartelas:W(
+ F('320 216','Cartela apoyada en dos perfiles','<rect class="per" x="20" y="4" width="40" height="166"/><rect class="per" x="20" y="170" width="290" height="40"/><polygon class="nueva" points="72,170 210,170 210,148 82,52 60,52 60,158"/><polygon class="per" fill-opacity=".75" points="113,126 81,102 153,6 185,30"/><path class="eje" d="M40 4V190H310M40 190L172 14"/><circle class="nudo" cx="40" cy="190" r="4"/><path class="cota" d="M66 164L96 150"/><text x="100" y="154">chaflán 10</text><text x="218" y="162">salida a 90°</text><text x="186" y="104">cara paralela al corte</text><text x="186" y="121">del perfil que llega</text>','Apoyo en dos perfiles'),
+ F('320 216','Cartela simétrica apoyada en un solo perfil, con nervio','<rect class="per" x="10" y="170" width="300" height="40"/><polygon class="nueva" points="60,170 260,170 260,148 182,70 138,70 60,148"/><rect class="per" x="156" y="70" width="8" height="100"/><polygon class="per" fill-opacity=".75" points="217,155 195,133 262,66 284,88"/><polygon class="per" fill-opacity=".75" points="103,155 125,133 58,66 36,88"/><path class="eje" d="M10 190H310M160 190L282 68M160 190L38 68"/><circle class="nudo" cx="160" cy="190" r="4"/><path class="cota" d="M160 78V44"/><text class="m" x="160" y="38">nervio perpendicular</text>','Apoyo en un solo perfil: la forma y su espejo')),
+bridas:W(
+ F('400 206','Brida de dos placas','<rect class="per" x="20" y="150" width="250" height="44"/><rect class="nueva" x="45" y="126" width="200" height="24"/><rect class="nueva" x="45" y="101" width="200" height="24"/><rect class="per" x="122" y="8" width="46" height="93"/><path class="nueva" d="M122 40V101H72V92ZM168 40V101H218V92Z"/><g fill="var(--ink)"><rect x="55" y="90" width="16" height="11"/><rect x="59" y="101" width="8" height="46"/><rect x="219" y="90" width="16" height="11"/><rect x="223" y="101" width="8" height="46"/></g><path class="cota" d="M245 113H270M245 138H270M200 74L270 74M168 20H270"/><text x="276" y="25">perfil que llega</text><text x="276" y="79">nervio</text><text x="276" y="111">superior,</text><text x="276" y="126" class="ch">agujero pasante</text><text x="276" y="147">inferior,</text><text x="276" y="162" class="ch">agujero roscado</text>','Las dos placas, iguales en tamaño')),
+grabado:W(
+ F('320 150','Grabado correcto, chico y paralelo a un borde','<path class="nueva" d="M30 20H290V70L200 130H30Z"/><text x="44" y="118" style="font-weight:700;font-size:15px">G1</text><path class="cota" d="M30 138H110"/>','Bien: chico y paralelo a un borde recto'),
+ F('320 150','Grabado incorrecto, grande y en diagonal','<path class="per" d="M30 20H290V70L200 130H30Z"/><text x="96" y="112" transform="rotate(-28 96 112)" style="font-weight:700;font-size:76px;fill:var(--bad)">G1</text>','Mal: en diagonal y llenando la pieza')),
+codigos:`<div class="tbl" style="margin-bottom:12px"><table><thead><tr><th>Pieza</th><th>Código</th></tr></thead><tbody><tr><td>Tubo cuadrado 50×50</td><td class="n">C50-01</td></tr><tr><td>Tubo cuadrado 80×80</td><td class="n">C80-10</td></tr><tr><td>Cartela (gusset)</td><td class="n">G1, G8</td></tr><tr><td>Perfil U</td><td class="n">PU-01</td></tr><tr><td>Brida vertical inferior y superior (nombre de ejemplo)</td><td class="n">BVI-01, BVS-01</td></tr></tbody></table></div>`};
+let np=0;
+R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig=='visor')s.append(id('visor').content.cloneNode(true));else if(t.fig)s.insertAdjacentHTML('beforeend',FIG[t.fig]);
  const b=$('div','box');let k=0;
- t.r.forEach(([e,x])=>{nr++;const f=$('div','regla');f.append($('span','cod',t.id+(++k)),$('p','',x),$('span','pill '+EST[e][1],EST[e][0]));b.append(f)});
+ t.r.forEach(([e,x])=>{NC[e]++;const f=$('div','regla');f.append($('span','cod',t.id+'-'+(++k)),$('p','',x),$('span','pill '+EST[e][1],EST[e][0]));b.append(f)});
  t.p.forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
   d.append($('p','q',q),$('p','por',por),r);f.append($('span','cod','P'+np),d,$('span','pill p-warn','Falta definir'));b.append(f)});
  s.append(b);id('temas').append(s)});
-[['Reglas firmes',nr+': las que ya dictaste y las que rigen en el departamento','ok'],['Por definir',np+' preguntas, numeradas P1 a P'+np,'warn'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+[['Reglas firmes',`${NC.tuya} tuyas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Para tu visto bueno',NC.prop+' propuestas mías, marcadas en cada tema','warn'],['Por definir',np+' preguntas, P1 a P'+np,'warn'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
 
 /* visor */
-const G=[['Puente','1_',0x4f6b80],['Carro','2_',0x2b5fa8],['Cinta','3_',0xa98a45],['Rígidas','',0xe24b4a]];
-const grupo=m=>m[3].startsWith('1_')?0:m[3].startsWith('3_')?2:m[3]?1:3; /* el vástago del pistón no lleva prefijo: va con el carro */
-const v=id('v');let sel=null,ver=-1;
+const G=[['Puente',0x4f6b80],['Carro',0x2b5fa8],['No se modela',0xb4b9bd]];
+const IT=[...D.z.map(z=>({a:z[0],b:z[1],g:z[2].startsWith('1_')?0:1,z})),...D.f.map(f=>({a:f[0],b:f[1],g:2,f}))];
+const clave=q=>q.z[3]+'|'+q.z[4],CU={};IT.forEach(q=>{if(q.z)CU[clave(q)]=(CU[clave(q)]||0)+1});
+const v=id('v');
 if(window.THREE){
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,100,200000),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});
  rd.setPixelRatio(Math.min(devicePixelRatio,2));v.append(rd.domElement);
  sc.add(new THREE.HemisphereLight(0xffffff,0x8a9099,1.05));const L=new THREE.DirectionalLight(0xffffff,.5);L.position.set(1,2,3);sc.add(L);
  const P=D.n.map(p=>new THREE.Vector3(...p)),geo=new THREE.BoxGeometry(1,1,1),B=[];
- D.m.forEach(m=>{const a=P[m[1]],b=P[m[2]],l=a.distanceTo(b),g=grupo(m),q=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:G[g][2]}));
-  const w=g==3?26:44;q.scale.set(w,w,l);q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);q.userData={m,g};sc.add(q);B.push(q)});
+ IT.forEach(o=>{const a=P[o.a],b=P[o.b],l=a.distanceTo(b),q=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:G[o.g][1]}));
+  const w=o.g==2?18:44;q.scale.set(w,w,l);q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);q.userData=o;sc.add(q);B.push(q)});
  const c=new THREE.Vector3();let th,ph,dist;
  const pos=()=>{cam.position.set(c.x+dist*Math.cos(ph)*Math.sin(th),c.y+dist*Math.sin(ph),c.z+dist*Math.cos(ph)*Math.cos(th));cam.lookAt(c);rd.render(sc,cam)};
  const encuadrar=()=>{const x=new THREE.Box3();B.filter(q=>q.visible).forEach(q=>x.expandByObject(q));x.getCenter(c);const e=x.getSize(new THREE.Vector3());
@@ -173,11 +187,12 @@ if(window.THREE){
   dist=e.length()/2;do{dist*=1.04;pos();cam.updateMatrixWorld()}while(q.some(p=>{const n=p.clone().project(cam);return Math.abs(n.x)>.94||Math.abs(n.y)>.94||n.z>1}))};
  const tam=()=>{const w=v.clientWidth,h=v.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();encuadrar()};
  th=.55;ph=.35;
- const elegir=q=>{if(sel)sel.material.color.set(G[sel.userData.g][2]);sel=q;if(!q)return;q.material.color.set(0xd85a30);const m=q.userData.m,n=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1});
-  const i=id('info');i.replaceChildren($('b','',m[0]+' · '+(m[3]||'barra rígida')));
-  i.append($('div','',m[3]?`Perfil ${m[4]} · entre ejes ${n(m[6])} mm · giro ${n(m[5])}° · material en RISA: ${m[7]}`:`No es una pieza: une dos ejes a ${n(m[6])} mm`))};
+ const elegir=q=>{const o=q.userData,k=o.z&&clave(o),n=x=>x.toLocaleString('es-AR');
+  B.forEach(x=>x.material.color.set(x==q||(k&&x.userData.z&&clave(x.userData)==k)?0xd85a30:G[x.userData.g][1]));
+  const i=id('info');i.replaceChildren($('b','',o.z?`${o.z[3]} · ${n(o.z[4])} mm entre ejes`:o.f[2]));
+  i.append($('div','',o.z?`${CU[k]==1?'Única con este perfil y largo':CU[k]+' con el mismo perfil y largo'} · ${o.z[2]} · barras de RISA: ${o.z[5].length>8?o.z[5].slice(0,8).join(', ')+' y '+(o.z[5].length-8)+' más':o.z[5].join(', ')}`:o.f[3]?'Cinta, de un tercero: no se modela':'Barra rígida: se ignora'))};
  const botones=[];[['Todo',-1],...G.map((g,i)=>[g[0],i])].forEach(([t,i])=>{const b=$('button',i==-1?'on':'',t);b.type='button';b.setAttribute('aria-pressed',i==-1);b.onclick=()=>{ver=i;botones.forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});B.forEach(q=>q.visible=i==-1||q.userData.g==i);encuadrar()};botones.push(b);id('bt').append(b)});
- G.forEach(([t,,col],i)=>{const s=$('span'),w=$('span','sw');w.style.background='#'+col.toString(16).padStart(6,'0');s.append(w,`${t} (${D.m.filter(m=>grupo(m)==i).length} barras)`);id('ley').append(s)});
+ G.forEach(([t,col],i)=>{const s=$('span'),w=$('span','sw');w.style.background='#'+col.toString(16).padStart(6,'0');s.append(w,`${t} (${IT.filter(o=>o.g==i).length} ${i==2?'barras':'piezas'})`);id('ley').append(s)});
  const pt=new Map();let mov=0,sep=0;
  v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1)mov=0;sep=0};
  v.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);mov+=Math.abs(dx)+Math.abs(dy);
@@ -190,4 +205,5 @@ if(window.THREE){
 }else v.textContent='No se pudo cargar el visor 3D.';
 {const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
 b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt()});txt()}
-</script></body></html>
+</script>
+<script>MathJax={svg:{fontCache:"local"}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script></body></html>

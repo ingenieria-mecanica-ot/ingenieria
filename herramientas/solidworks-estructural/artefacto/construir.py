@@ -6,12 +6,16 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
-from leer_r3d import leer, unir  # noqa: E402
+from leer_r3d import leer, piezas  # noqa: E402
 
 N, S, M = leer(sys.argv[1])
-assert (len(M), len(unir(N, M))) == (656, 413), 'Cambió el modelo: revisar los números citados en reglas.json'
+en_alcance = lambda m: m['conjunto'] and not m['conjunto'].startswith('3_')
+Z, iguales = piezas(N, [m for m in M if en_alcance(m)])
+tipos = {(z['perfil'], round(z['largo'])) for z in Z}
+assert (len(Z), len(tipos), iguales) == (302, 35, 49), 'Cambió el modelo: revisar los números citados en reglas.json'
 modelo = dict(n=[[round(c, 1) for c in p[1:]] for p in N],
-              m=[[m['id'], m['a'], m['b'], m['conjunto'], m['perfil'], m['giro'], round(m['largo'], 1), m['material']] for m in M])
+              z=[[z['a'], z['b'], z['conjunto'], z['perfil'], round(z['largo']), z['barras']] for z in Z],
+              f=[[m['a'], m['b'], m['id'], m['conjunto']] for m in M if not en_alcance(m)])
 logo = base64.b64encode((AQUI.parents[2] / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_bytes()).decode()
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 h = (AQUI / 'plantilla.html').read_text(encoding='utf-8')

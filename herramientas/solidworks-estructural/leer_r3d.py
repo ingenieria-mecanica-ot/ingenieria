@@ -38,44 +38,66 @@ def leer(ruta):
     return nudos, conjuntos, barras
 
 
-def unir(nudos, barras):
-    """Agrupa tramos alineados, con nudo común y mismo conjunto. Devuelve listas de barras."""
-    F = [m for m in barras if m['conjunto']]
-    padre = list(range(len(F)))
+def lado(perfil):
+    """Lado mayor en mm, para decidir qué perfil pasa entero en un encuentro."""
+    fijos = {'HEB120': 120, 'TESTERA80TON': 400, 'D38.1': 38.1}
+    return fijos[perfil] if perfil in fijos else float(re.match(r'\d+(\.\d+)?', perfil).group())
+
+
+def piezas(nudos, barras):
+    """Une tramos alineados del mismo perfil y los corta donde aparece un perfil más grande.
+
+    Devuelve (piezas, iguales): cada pieza es dict(perfil, a, b, largo, barras) con largos entre
+    ejes, e iguales cuenta los encuentros donde dos barras del mismo tamaño se cruzan de largo.
+    """
+    P = [n[1:] for n in nudos]
+    usados = sorted({i for m in barras for i in (m['a'], m['b'])})
+    tramos, en = [], collections.defaultdict(list)
+    for m in barras:
+        a, b = P[m['a']], P[m['b']]
+        sobre = sorted((math.dist(a, P[i]), i) for i in usados
+                       if abs(math.dist(a, P[i]) + math.dist(P[i], b) - m['largo']) < 1e-2)
+        d = [(q - p) / m['largo'] for p, q in zip(a, b)]
+        for (_, i), (_, j) in zip(sobre, sobre[1:]):
+            for n in (i, j):
+                en[n].append(len(tramos))
+            tramos.append((m, i, j, d))
+    padre = list(range(len(tramos)))
 
     def raiz(i):
         while padre[i] != i:
             i = padre[i]
         return i
 
-    def dirección(m):
-        a, b = nudos[m['a']][1:], nudos[m['b']][1:]
-        return [(q - p) / m['largo'] for p, q in zip(a, b)]
-
-    en = collections.defaultdict(list)
-    for k, m in enumerate(F):
-        en[m['a']].append(k)
-        en[m['b']].append(k)
+    iguales = 0
     for ks in en.values():
-        for i in ks:
-            for j in ks:
-                if i < j and F[i]['conjunto'] == F[j]['conjunto']:
-                    if abs(sum(p * q for p, q in zip(dirección(F[i]), dirección(F[j])))) > 0.99999:
-                        padre[raiz(i)] = raiz(j)
-    g = collections.defaultdict(list)
-    for k, m in enumerate(F):
-        g[raiz(k)].append(m)
-    return list(g.values())
+        mayor = max(lado(tramos[k][0]['perfil']) for k in ks)
+        pasan = [(i, j) for i in ks for j in ks if i < j
+                 and tramos[i][0]['perfil'] == tramos[j][0]['perfil']
+                 and lado(tramos[i][0]['perfil']) == mayor
+                 and abs(sum(p * q for p, q in zip(tramos[i][3], tramos[j][3]))) > 0.99999]
+        iguales += len(pasan) > 1
+        for i, j in pasan:
+            padre[raiz(i)] = raiz(j)
+    grupos = collections.defaultdict(list)
+    for k in range(len(tramos)):
+        grupos[raiz(k)].append(tramos[k])
+    salida = []
+    for g in grupos.values():
+        puntas = {n for _, i, j, _ in g for n in (i, j)}
+        a, b = max(((i, j) for i in puntas for j in puntas), key=lambda x: math.dist(P[x[0]], P[x[1]]))
+        salida.append(dict(perfil=g[0][0]['perfil'], conjunto=g[0][0]['conjunto'], a=a, b=b,
+                           largo=math.dist(P[a], P[b]), barras=sorted({m['id'] for m, *_ in g})))
+    return salida, iguales
 
 
 if __name__ == '__main__':
     N, S, M = leer(sys.argv[1])
-    G = unir(N, M)
-    t = collections.defaultdict(lambda: [0, 0, 0.0])
-    for m in M:
-        t[m['conjunto'] or '(rígidas)'][0] += 1
-        t[m['conjunto'] or '(rígidas)'][2] += m['largo']
-    for g in G:
-        t[g[0]['conjunto']][1] += 1
+    fuera = tuple(sys.argv[2:]) or ('3_',)  # prefijos de conjuntos que no se modelan
+    Z, ig = piezas(N, [m for m in M if m['conjunto'] and not m['conjunto'].startswith(fuera)])
+    t = collections.defaultdict(list)
+    for z in Z:
+        t[z['perfil']].append(round(z['largo']))
     for k in sorted(t):
-        print(f'{k:32s} barras {t[k][0]:4d}  unidas {t[k][1]:4d}  largo {t[k][2] / 1000:8.2f} m')
+        print(f'{k:16s} piezas {len(t[k]):4d}  largos distintos {len(set(t[k])):3d}  mayor {max(t[k])} mm')
+    print(f'{len(Z)} piezas; {ig} encuentros entre perfiles iguales')
