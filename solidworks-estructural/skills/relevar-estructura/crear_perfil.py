@@ -29,6 +29,7 @@ import winreg
 import pythoncom
 import win32com.client as w32
 import win32gui
+import win32net
 import win32process
 from win32com.client import VARIANT, gencache
 
@@ -36,8 +37,8 @@ from win32com.client import VARIANT, gencache
 LADO = ESP = LADO_PASA = LUZ = 0.0      # mm
 ANGULO = 90.0                           # entre la barra y los perfiles que pasan, en grados
 RISA = {}                               # configuración -> medida entre nudos, mm
-PIEZA = NOMBRE = OPERACION = ""
-# PER-8: el grado va en la propiedad; la masa sale con Plain Carbon Steel.
+PIEZA = NOMBRE = OPERACION = DIBUJO = ""
+# Toda pieza de acero lleva este material en SolidWorks; la propiedad Material dice el de PER-8.
 MAT_BASE, MAT_FISICO, MAT_PROP = "SOLIDWORKS Materials", "Plain Carbon Steel", "TE-20"
 
 # Constantes de swconst.tlb (2025)
@@ -265,6 +266,8 @@ def modelar(sw, doc, ruta):
     exigir(sorted(doc.GetConfigurationNames()) == cfgs, f"ARB-12: configuraciones {', '.join(cfgs)}")
     for c in cfgs:
         parte.SetMaterialPropertyName2(c, MAT_BASE, MAT_FISICO)
+        puesto = parte.GetMaterialPropertyName2(c, "")
+        exigir(MAT_FISICO in puesto, f"{c}: material {MAT_FISICO}")
 
     # La ecuación del peso nombra al archivo: se guarda antes de crearla.
     guardar(doc, ruta)
@@ -356,10 +359,10 @@ def modelar(sw, doc, ruta):
             "Description": f"Perfil cuadrado {NOMBRE}", "Perfil": f"Perfil estructural {NOMBRE}",
             "Material": MAT_PROP, "Weight": f'"Weight in Kg@{c}@{archivo}" kg',
             "Revision": "0", "DrawnDate": hoy,
-            "DrawnBy": getpass.getuser(), "Operación Manuf": OPERACION,
-            # Sin dato: quedan vacías y se informan, salvo CheckedBy y CheckedDate, que se completan a mano (COD-3).
+            # Sin dato: quedan vacías y se informan. CheckedBy y CheckedDate se llenan a mano.
             "Project": "", "SubAssembly": "", "Quant": "", "QuantxSubassembly": "",
-            "QuantxProject": "", "CheckedBy": "", "CheckedDate": ""}
+            "QuantxProject": "", "Operación Manuf": OPERACION, "DrawnBy": DIBUJO,
+            "CheckedBy": "", "CheckedDate": ""}
         cpm = ext.CustomPropertyManager(c)
         for n, v in props.items():
             cpm.Add3(n, TEXTO, v, REEMPLAZAR)
@@ -467,7 +470,7 @@ def numero(texto):
 
 
 def leer_argumentos():
-    global LADO, ESP, LADO_PASA, LUZ, ANGULO, PIEZA, NOMBRE, OPERACION
+    global LADO, ESP, LADO_PASA, LUZ, ANGULO, PIEZA, NOMBRE, OPERACION, DIBUJO
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--codigo", required=True, help="código del perfil, por ejemplo C50")
     p.add_argument("--lado", required=True, type=numero, help="mm")
@@ -475,7 +478,8 @@ def leer_argumentos():
     p.add_argument("--lado-pasa", required=True, type=numero, help="lado del perfil que pasa en los nudos, mm")
     p.add_argument("--luz", type=numero, default=1.0, help="luz para soldar, mm (PER-6: 1)")
     p.add_argument("--angulo", type=numero, default=90.0, help="entre la barra y los perfiles que pasan, en grados")
-    p.add_argument("--operacion", default="", help="Operación Manuf: corte láser, plegado u otra (COD-3)")
+    p.add_argument("--operacion", default="", help='propiedad Operación Manuf, por ejemplo "Corte láser"')
+    p.add_argument("--dibujo", default="", help="propiedad DrawnBy; por defecto, el usuario de Windows")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--risa", nargs="+", metavar="CONFIG=MM")
     g.add_argument("--csv")
@@ -513,6 +517,11 @@ def leer_argumentos():
         if risa <= 2 * recorte():
             p.error(f"{c}: la medida de RISA ({risa:g}) no alcanza para los dos recortes ({2 * recorte():.1f})")
     OPERACION = a.operacion
+    usuario = getpass.getuser()
+    try:
+        DIBUJO = a.dibujo or win32net.NetUserGetInfo(None, usuario, 2)["full_name"] or usuario
+    except win32net.error:                                        # cuenta de dominio sin acceso al servidor
+        DIBUJO = usuario
     NOMBRE = f"{LADO:g}x{LADO:g}x{ESP:g}"
     PIEZA = f"{a.codigo} - Perfil cuadrado {NOMBRE}.SLDPRT"
     return os.path.abspath(a.salida)
