@@ -15,6 +15,6 @@
 
 ## Falta
 1. Correr RISA con los 18 nudos en su altura nueva. La testera figura como tubo 160×160×4,8; el cajón real es de 180 × 231 mm.
-2. Calcular con esa corrida: placas de brida, cartelas, nervios y cordones.
+2. En otro hilo, no en el del CAD (Fede, 23 dic 20:50 ART): calcular con esa corrida placas de brida, cartelas, nervios y cordones.
 3. Definir el cordón entre alma y ala de la testera.
 4. Decidir si se colocan las tapas de los tubos.
