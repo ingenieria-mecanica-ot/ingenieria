@@ -1,16 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Tubo cuadrado entre dos perfiles que pasan, una configuración por barra (ARB-12, ARB-15).
+"""Tubo cuadrado entre perfiles que pasan, cada punta con el suyo y su ángulo; una configuración por barra (ARB-12, ARB-15).
 
 python crear_perfil.py --codigo C50 --lado 50 --espesor 3.2 --lado-pasa 80 --risa C50-01=1000 C50-02=1500 --salida carpeta
 python crear_perfil.py --codigo C50 --lado 50 --espesor 3.2 --lado-pasa 80 --csv barras.csv --salida carpeta
 
-El CSV lleva una fila "configuración;medida" por barra (también con coma, si los decimales van con punto).
-La medida es la de RISA, entre nudos, en mm. No hay variable de largo: el largo real sale del croquis
-maestro (RIS-4), con el perfil que pasa en cada nudo (PER-5) y la luz para soldar (PER-6).
+El CSV lleva una fila por barra, con ";" (o con coma, si los decimales van con punto):
+configuración; medida de RISA; lado que pasa en A; ángulo en A; lado que pasa en B; ángulo en B
+Medidas en mm y ángulos en grados, entre la barra y el perfil que pasa. Lado vacío: punta libre, termina en
+el nudo. Ángulo vacío: 90. Con solo dos columnas, las dos puntas usan --lado-pasa y --angulo.
 
-Variables: Lado, Espesor, LadoPasa y Luz, más "Weight in Kg" (COD-4).
-Límites: el mismo lado y el mismo ángulo en los dos nudos y en todas las barras del archivo; perfiles que
-pasan centrados en el nudo; extremos cortados a 90° aunque la barra llegue inclinada; y todo en un plano.
+No hay variable de largo: el largo real sale del croquis maestro (RIS-4), con el perfil que pasa en cada
+nudo (PER-5) y la luz para soldar (PER-6). Por configuración cambian la medida de RISA, los dos ángulos y
+qué relación de cada punta está viva.
+
+Variables: Lado, Espesor, Luz y una LadoPasaNN por tamaño que pasa, más "Weight in Kg" (COD-4).
+Límites: perfiles que pasan cuadrados y centrados en el nudo; puntas cortadas a 90° (PER-11); cada unión en
+el plano de una cara del tubo; un ángulo mayor que 90 se modela como su suplemento, que da el mismo largo.
 Sin agujeros, cartelas ni grabado.
 
 No sobrescribe: si la pieza o el registro existen, frena. No corre si hay un SolidWorks visible o con documentos.
@@ -25,6 +30,7 @@ import os
 import sys
 import time
 import winreg
+from collections import namedtuple
 
 import pythoncom
 import win32com.client as w32
@@ -34,9 +40,10 @@ import win32process
 from win32com.client import VARIANT, gencache
 
 # Datos de la pieza: los carga leer_argumentos()
-LADO = ESP = LADO_PASA = LUZ = 0.0      # mm
-ANGULO = 90.0                           # entre la barra y los perfiles que pasan, en grados
-RISA = {}                               # configuración -> medida entre nudos, mm
+LADO = ESP = LUZ = 0.0                  # mm
+Barra = namedtuple("Barra", "risa pasa_a angulo_a pasa_b angulo_b")    # mm y grados; pasa None: punta libre
+BARRAS = {}                             # configuración -> Barra
+PASAN = []                              # lados de los perfiles que pasan, de menor a mayor
 PIEZA = NOMBRE = OPERACION = DIBUJO = ""
 # Toda pieza de acero lleva este material en SolidWorks; la propiedad Material dice el de PER-8.
 MAT_BASE, MAT_FISICO, MAT_PROP = "SOLIDWORKS Materials", "Plain Carbon Steel", "TE-20"
@@ -51,6 +58,9 @@ DESDE_VERTICE = 2                       # swStartVertex
 PLANTILLA_PIEZA = 8                     # swDefaultTemplatePart
 DEFINIDO, OCULTO = 3, 1                 # swFullyConstrained, swVisibilityStateHide
 VER_CAJA = 684                          # swViewDispGlobalBBox
+SIN_ACTIVAR = 128                       # swConfigOption_DontActivate
+COINCIDENTE = 9                         # swConstraintType_COINCIDENT
+PUNTO, LINEA = 2, 3                     # swSketchRelationEntityType_Point y _Line
 TEXTO, REEMPLAZAR = 30, 2               # swCustomInfoText, swCustomPropertyReplaceValue
 
 
@@ -131,30 +141,69 @@ def nombrar_cotas(op, nombres):
 def ecuacion(doc, texto):
     em = doc.GetEquationMgr()
     # Add3 falla si la pieza tiene una sola configuración
-    n = (em.Add3(em.GetCount(), texto, True, TODAS, None) if len(RISA) > 1
+    n = (em.Add3(em.GetCount(), texto, True, TODAS, None) if doc.GetConfigurationCount() > 1
          else em.Add2(em.GetCount(), texto, True))
     exigir(n >= 0, f"Ecuación {texto}")
 
 
-def recorte():
+def recorte(pasa, angulo):
     """Del nudo a la punta del tubo, en mm: la esquina más cercana queda a LUZ del perfil que pasa."""
-    a = math.radians(ANGULO)
-    medio = LADO / 2 if ANGULO != 90 else 0.0
-    return (LADO_PASA / 2 + LUZ + medio * abs(math.cos(a))) / math.sin(a)
+    if pasa is None:                                              # punta libre: termina en el nudo
+        return 0.0
+    a = math.radians(angulo)
+    return (pasa / 2 + LUZ + LADO / 2 * math.cos(a)) / math.sin(a)
+
+
+def largo_teorico(b):
+    return b.risa - recorte(b.pasa_a, b.angulo_a) - recorte(b.pasa_b, b.angulo_b)
+
+
+def a_escuadra(b):
+    """El croquis se dibuja y se eligen los perfiles a 90°; los ángulos se cargan después."""
+    return b._replace(angulo_a=90.0, angulo_b=90.0)
+
+
+def variable(lado):
+    """ARB-6: una variable por tamaño existente. Si pasa un perfil igual a la barra, es la misma: Lado."""
+    return "Lado" if lado == LADO else f"LadoPasa{lado:g}".replace(".", "_")
+
+
+def firma(relacion):
+    """Identifica una relación por lo que une; el orden de GetRelations no es el de creación."""
+    partes = []
+    for tipo, x in zip(relacion.GetEntitiesType() or (), relacion.GetEntities() or ()):
+        if x is not None and tipo in (PUNTO, LINEA):
+            obj = como("ISketchPoint" if tipo == PUNTO else "ISketchSegment", x)
+            partes.append((tipo, tuple(obj.GetID())))
+    return relacion.GetRelationType(), tuple(sorted(partes))
+
+
+def elegir(doc, firmas, b):
+    """En la configuración activa, deja viva una sola relación por punta: la del perfil que llega."""
+    vivas = {firmas["A", b.pasa_a], firmas["B", b.pasa_b]}
+    como("IFeature", como("IPartDoc", doc).FeatureByName("Croquis maestro")).Select2(False, 0)
+    doc.EditSketch()
+    try:
+        gestor = como("ISketchRelationManager", croquis_activo(doc).RelationManager)
+        todas = {firma(r): r for r in (como("ISketchRelation", r) for r in gestor.GetRelations(0))}
+        propias = {f: todas[f] for f in firmas.values()}
+        for quitar in (True, False):                              # primero suprimir: nunca hay dos vivas por punta
+            for f, r in propias.items():
+                if (f not in vivas) == quitar and r.Suppressed != quitar:
+                    r.Suppressed = quitar
+    finally:
+        doc.SketchManager.InsertSketch(True)
 
 
 def croquis_maestro(doc, plano):
-    """ARB-4: la línea entre nudos y el perfil que pasa en cada uno. Las puntas salen por relaciones.
+    """ARB-4: la línea entre nudos y, en cada nudo, los perfiles que pueden pasar. Las puntas salen por relaciones.
 
-    En cada nudo: un cuadrado de lado LadoPasa centrado en el nudo y un tramo de largo Luz, a escuadra
-    de su cara. Si la barra llega inclinada, ese tramo sale de la esquina del tubo que toca primero.
+    En cada nudo hay un cuadrado centrado por cada tamaño. De la esquina del tubo que toca primero sale un
+    tramo de largo Luz, a escuadra de las caras. Ese tramo tiene una relación con la cara de cada tamaño, y la
+    punta tiene otra con el nudo (punta libre): en cada configuración vive una sola por punta.
     """
     ext, sm = doc.Extension, doc.SketchManager
-    a, largo = math.radians(ANGULO), next(iter(RISA.values()))
-    t, n = (math.cos(a), math.sin(a)), (math.sin(a), -math.cos(a))    # a lo largo de la cara y normal a ella
-    recto = ANGULO == 90
-    punta = recorte()
-    esquina = 0 if recto else math.copysign(LADO / 2, math.cos(a))
+    b = a_escuadra(next(iter(BARRAS.values())))
     plano.Select2(False, 0)
     sm.InsertSketch(True)
 
@@ -180,75 +229,102 @@ def croquis_maestro(doc, plano):
         # Con el croquis abierto, la posición va en coordenadas del modelo: Z = u, Y = v.
         d = como("IDisplayDimension", doc.AddDimension2(0, v / 1000, u / 1000))
         exigir(d is not None, f"Cota {nombre}")
-        como("IDimension", d.GetDimension2(0)).Name = nombre
+        dim = como("IDimension", d.GetDimension2(0))
+        dim.Name = nombre
+        return dim
 
     def mas(p, k, d):
         return p[0] + k * d[0], p[1] + k * d[1]
 
     sm.AddToDB = True
     try:
-        eje = linea((0, 0), (largo, 0))
+        eje = linea((0, 0), (b.risa, 0))
         nudos = extremos(eje)
         relacion("sgHORIZONTAL2D", eje)
         nudos[0].Select4(False, None)
         ext.SelectByID2("Point1@Origin", "EXTSKETCHPOINT", 0, 0, 0, True, 0, None, 0)
         doc.SketchAddConstraints("sgCOINCIDENT")
 
-        caras, luces, testas, puntas, h = [], [], [], [], LADO_PASA / 2
-        for i, s in enumerate((1, -1)):                            # s: hacia dónde mira la barra
-            centro = (i * largo, 0)
-            q = [mas(mas(centro, s * h * y, n), s * h * x, t) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
-            lados = [linea(q[k], q[(k + 1) % 4]) for k in range(4)]
-            for k in range(4):
-                relacion("sgMERGEPOINTS", extremos(lados[k])[1], extremos(lados[(k + 1) % 4])[0])
-            relacion("sgPERPENDICULAR", lados[0], lados[1])
-            relacion("sgPARALLEL", lados[0], lados[2])
-            relacion("sgPARALLEL", lados[1], lados[3])
-            relacion("sgSAMELENGTH", lados[0], lados[1])
-            diagonal = linea(q[0], q[2])
-            relacion("sgMERGEPOINTS", extremos(diagonal)[0], extremos(lados[0])[0])
-            relacion("sgMERGEPOINTS", extremos(diagonal)[1], extremos(lados[2])[0])
-            relacion("sgATMIDDLE", nudos[i], diagonal)
+        caras, luces, testas, guias = {}, [], [], []
+        for i, (s, angulo) in enumerate(((1, b.angulo_a), (-1, b.angulo_b))):
+            a = math.radians(angulo)                               # s: hacia dónde mira la barra
+            t, n = (math.cos(a), math.sin(a)), (math.sin(a), -math.cos(a))    # a lo largo de la cara y normal
+            centro, primera = (i * b.risa, 0), None
+            for lado in PASAN:
+                h = lado / 2
+                q = [mas(mas(centro, s * h * y, n), s * h * x, t) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+                lados = [linea(q[k], q[(k + 1) % 4]) for k in range(4)]
+                for k in range(4):
+                    relacion("sgMERGEPOINTS", extremos(lados[k])[1], extremos(lados[(k + 1) % 4])[0])
+                relacion("sgPERPENDICULAR", lados[0], lados[1])
+                relacion("sgPARALLEL", lados[0], lados[2])
+                relacion("sgPARALLEL", lados[1], lados[3])
+                relacion("sgSAMELENGTH", lados[0], lados[1])
+                diagonal = linea(q[0], q[2])
+                relacion("sgMERGEPOINTS", extremos(diagonal)[0], extremos(lados[0])[0])
+                relacion("sgMERGEPOINTS", extremos(diagonal)[1], extremos(lados[2])[0])
+                relacion("sgATMIDDLE", nudos[i], diagonal)
+                if primera is None:
+                    primera = lados[0]
+                else:
+                    relacion("sgPARALLEL", primera, lados[0])
+                caras[i, lado] = lados[0]
+                if i:
+                    relacion("sgSAMELENGTH", caras[0, lado], lados[0])
 
-            v = (centro[0] + s * punta, 0)
-            c = (v[0], s * esquina)
-            luz = linea(c, mas(c, -s * LUZ, n))
-            relacion("sgPERPENDICULAR", luz, lados[0])
-            relacion("sgCOINCIDENT", extremos(luz)[1], lados[0])
-            if recto:
-                relacion("sgCOINCIDENT", extremos(luz)[0], eje)
-                puntas.append(v)
-            else:
-                testa = linea(v, c)
-                relacion("sgPERPENDICULAR", testa, eje)
-                relacion("sgCOINCIDENT", extremos(testa)[0], eje)
-                relacion("sgMERGEPOINTS", extremos(testa)[1], extremos(luz)[0])
-                testas.append(testa)
-                puntas.append(v)
-            caras.append(lados[0])
+            # Se dibuja lejos de los cuadrados: SolidWorks fusiona los puntos que nacen en el mismo lugar.
+            v = (centro[0] + s * (PASAN[-1] + LADO), 0)
+            c = (v[0], s * LADO / 2)
+            testa, luz = linea(v, c), linea(c, mas(c, -s * LUZ, n))
+            relacion("sgPERPENDICULAR", testa, eje)
+            relacion("sgCOINCIDENT", extremos(testa)[0], eje)
+            relacion("sgMERGEPOINTS", extremos(testa)[1], extremos(luz)[0])
+            relacion("sgPERPENDICULAR", luz, primera)
+            # El ángulo va por tres puntos, con uno del lado de la testa: entre dos líneas también
+            # valdría el suplemento, y SolidWorks puede tomar la esquina lejana.
+            guia = linea(centro, (centro[0] + s * LADO / 2 / math.tan(a), c[1]))
+            relacion("sgCOINCIDENT", extremos(guia)[0], nudos[i])
+            relacion("sgPARALLEL", guia, primera)
+            relacion("sgHORIZONTALPOINTS2D", extremos(guia)[1], extremos(testa)[1])
+            testas.append(testa)
             luces.append(luz)
-        relacion("sgPARALLEL", *caras)
-        relacion("sgSAMELENGTH", *caras)
+            guias.append(guia)
         relacion("sgSAMELENGTH", *luces)
-        if recto:
-            relacion("sgPERPENDICULAR", caras[0], eje)
-        else:
-            relacion("sgSAMELENGTH", *testas)
+        relacion("sgSAMELENGTH", *testas)
     finally:
         sm.AddToDB = False
-    cota("RISA", largo / 2, -2 * h, eje)
-    cota("LadoPasa", h * 3, h * 3, caras[0])
-    cota("Luz", punta, h * 2, luces[0])
-    if not recto:
-        cota("Angulo", h, h / 3, eje, caras[0])
-        cota("MedioLado", punta * 1.2, esquina / 2, testas[0])
-    return cerrar_croquis(doc, "Croquis maestro"), puntas
+    h = PASAN[-1]
+    cota("RISA", b.risa / 2, -2 * h, eje)
+    for k, lado in enumerate(PASAN):
+        cota(f"Pasa{lado:g}".replace(".", "_"), h * (2 + k / 2), h * 2, caras[0, lado])
+    cota("Luz", PASAN[-1] + LADO, h * 2, luces[0])
+    cota("MedioLado", h * 1.2, LADO / 4, testas[0])
+    for i, (nombre, signo) in enumerate((("AnguloA", 1), ("AnguloB", -1))):
+        valor = math.degrees(cota(nombre, i * b.risa + signo * h / 2, signo * h / 6,
+                                  nudos[i], nudos[1 - i], extremos(guias[i])[1]).SystemValue)
+        exigir(abs(valor - 90) < 1e-6, f"{nombre} medido en el nudo: {valor:.3f}°")
+
+    # Se crean y se suprimen de a una: dos vivas en la misma punta se contradicen.
+    gestor = como("ISketchRelationManager", croquis_activo(doc).RelationManager)
+    firmas = {}
+    for i, punta in enumerate("AB"):
+        opciones = [(lado, (extremos(luces[i])[1], caras[i, lado])) for lado in PASAN]
+        opciones.append((None, (extremos(testas[i])[0], nudos[i])))
+        for lado, cosas in opciones:
+            r = como("ISketchRelation", gestor.AddRelation(
+                VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_DISPATCH, [x._oleobj_ for x in cosas]), COINCIDENTE))
+            exigir(r is not None, f"Punta {punta}: relación con {'el nudo' if lado is None else f'el perfil de {lado:g}'}")
+            firmas[punta, lado] = firma(r)
+            r.Suppressed = True
+    exigir(len(set(firmas.values())) == len(firmas), "Relaciones de punta identificadas sin repetir")
+    puntas = [tuple(extremos(testa)[0].GetID()) for testa in testas]
+    cerrar_croquis(doc, "Croquis maestro")
+    return firmas, puntas
 
 
-def vertice(maestro, p):
-    """El punto del croquis maestro que está en p."""
-    return min(puntos(como("ISketch", maestro.GetSpecificFeature2())),
-               key=lambda x: math.hypot(-x.X * 1000 - p[0], x.Y * 1000 - p[1]))
+def vertice(maestro, ident):
+    """El punto del croquis maestro con ese identificador. Por posición no sirve: una punta libre coincide con el nudo."""
+    return next(p for p in puntos(como("ISketch", maestro.GetSpecificFeature2())) if tuple(p.GetID()) == ident)
 
 
 def modelar(sw, doc, ruta):
@@ -257,17 +333,8 @@ def modelar(sw, doc, ruta):
     exigir(ext.SetUserPreferenceInteger(UNIDADES, 0, MMGS)
            and ext.GetUserPreferenceInteger(UNIDADES, 0) == MMGS, "COD-6: documento en MMGS")
 
-    # Configuraciones (COD-8: se llaman como el código)
-    cfgs = list(RISA)
-    doc.ConfigurationManager.ActiveConfiguration.Name = cfgs[0]
-    for c in cfgs[1:]:
-        doc.ConfigurationManager.AddConfiguration2(c, "", "", 0, "", "", True)
-    doc.ShowConfiguration2(cfgs[0])
-    exigir(sorted(doc.GetConfigurationNames()) == cfgs, f"ARB-12: configuraciones {', '.join(cfgs)}")
-    for c in cfgs:
-        parte.SetMaterialPropertyName2(c, MAT_BASE, MAT_FISICO)
-        puesto = parte.GetMaterialPropertyName2(c, "")
-        exigir(MAT_FISICO in puesto, f"{c}: material {MAT_FISICO}")
+    cfgs = list(BARRAS)
+    doc.ConfigurationManager.ActiveConfiguration.Name = cfgs[0]     # COD-8: se llaman como el código
 
     # La ecuación del peso nombra al archivo: se guarda antes de crearla.
     guardar(doc, ruta)
@@ -275,16 +342,43 @@ def modelar(sw, doc, ruta):
     # ARB-6: variables generales al inicio
     ecuacion(doc, f'"Lado" = {LADO}mm')
     ecuacion(doc, f'"Espesor" = {ESP}mm')
-    ecuacion(doc, f'"LadoPasa" = {LADO_PASA}mm')
     ecuacion(doc, f'"Luz" = {LUZ}mm')
+    for lado in PASAN:
+        if lado != LADO:
+            ecuacion(doc, f'"{variable(lado)}" = {lado}mm')
 
     planos = [f for f in operaciones(doc) if f.GetTypeName2() == "RefPlane"][:3]   # Front, Top, Right
 
-    maestro, puntas = croquis_maestro(doc, planos[2])
-    for c in ("LadoPasa", "Luz"):
-        ecuacion(doc, f'"{c}@Croquis maestro" = "{c}"')
-    if ANGULO != 90:
-        ecuacion(doc, '"MedioLado@Croquis maestro" = "Lado" / 2')
+    firmas, puntas = croquis_maestro(doc, planos[2])
+    ecuacion(doc, '"Luz@Croquis maestro" = "Luz"')
+    ecuacion(doc, '"MedioLado@Croquis maestro" = "Lado" / 2')
+    for lado in PASAN:
+        ecuacion(doc, f'"{f"Pasa{lado:g}".replace(".", "_")}@Croquis maestro" = "{variable(lado)}"')
+
+    # Qué perfil llega a cada punta es una supresión de relaciones, que se edita en la configuración activa.
+    # Una configuración nueva copia a la activa: se edita una vez por par de perfiles, no una vez por barra.
+    t0 = time.perf_counter()
+    grupos = {}
+    for c, b in BARRAS.items():
+        grupos.setdefault((b.pasa_a, b.pasa_b), []).append(c)
+    for primera, *otras in grupos.values():
+        if primera != cfgs[0]:
+            doc.ConfigurationManager.AddConfiguration2(primera, "", "", SIN_ACTIVAR, "", "", False)
+            doc.ShowConfiguration2(primera)
+        elegir(doc, firmas, BARRAS[primera])
+        for c in otras:
+            doc.ConfigurationManager.AddConfiguration2(c, "", "", SIN_ACTIVAR, "", "", False)
+    doc.ShowConfiguration2(cfgs[0])
+    exigir(set(doc.GetConfigurationNames()) == set(cfgs), f"ARB-12: configuraciones {', '.join(cfgs)}")
+    for c in cfgs:
+        parte.SetMaterialPropertyName2(c, MAT_BASE, MAT_FISICO)
+        puesto = parte.GetMaterialPropertyName2(c, "")
+        exigir(MAT_FISICO in puesto, f"{c}: material {MAT_FISICO}")
+    LOG.append(f"Crear {len(cfgs)} configuraciones con {len(grupos)} pares de perfiles: {time.perf_counter() - t0:.2f} s")
+
+    # Lo pedido antes de cambiar de configuración queda viejo
+    maestro = como("IFeature", parte.FeatureByName("Croquis maestro"))
+    planos = [f for f in operaciones(doc) if f.GetTypeName2() == "RefPlane"][:3]
 
     # Sección centrada en el eje (RIS-3), radios según PER-2
     planos[0].Select2(False, 0)
@@ -330,20 +424,23 @@ def modelar(sw, doc, ruta):
     # ARB-15: una sola extrusión entre las dos puntas del croquis maestro (marca 32: inicio; marca 1: final)
     doc.ClearSelection2(True)
     seccion.Select2(False, 0)
-    for p, marca in zip(puntas, (32, 1)):
+    for punta, ident, marca in zip("AB", puntas, (32, 1)):
         datos = como("ISelectData", como("ISelectionMgr", doc.SelectionManager).CreateSelectData())
         datos.Mark = marca
-        exigir(vertice(maestro, p).Select4(True, datos), f"Punta del tubo a {p[0]:.3f} mm del primer nudo")
+        exigir(vertice(maestro, ident).Select4(True, datos), f"Punta {punta} del tubo")
     ext_op = como("IFeature", doc.FeatureManager.FeatureExtrusion3(
         True, False, False, HASTA_VERTICE, 0, 0, 0, False, False, False, False, 0, 0,
         False, False, False, False, True, False, True, DESDE_VERTICE, 0, False))
     exigir(ext_op is not None, "ARB-15: extrusión de punta a punta")
     ext_op.Name = "Perfil"
 
-    # La medida de RISA es la única cota que cambia; se pone sin activar cada configuración
-    medida = como("IDimension", doc.Parameter("RISA@Croquis maestro"))
-    for c, risa in RISA.items():
-        exigir(medida.SetSystemValue3(risa / 1000, ELEGIDAS, textos([c])) == 0, f"{c}: RISA = {risa:g} mm")
+    # La medida de RISA y los ángulos son lo único que cambia por configuración; se ponen sin activarlas.
+    # Van después de elegir los perfiles: editar el croquis en una configuración pisa estos valores.
+    for cota, valor in (("RISA", lambda b: b.risa / 1000), ("AnguloA", lambda b: math.radians(b.angulo_a)),
+                        ("AnguloB", lambda b: math.radians(b.angulo_b))):
+        medida = como("IDimension", doc.Parameter(f"{cota}@Croquis maestro"))
+        for c, b in BARRAS.items():
+            exigir(medida.SetSystemValue3(valor(b), ELEGIDAS, textos([c])) == 0, f"{c}: {cota}")
     exigir(doc.Extension.ForceRebuildAll(), "Reconstrucción de todas las configuraciones")
 
     # COD-7: caja envolvente
@@ -406,8 +503,8 @@ def verificar(doc):
     esp, re_, ri = ESP, 2 * ESP, ESP
     area = (LADO**2 - (4 - math.pi) * re_**2) - ((LADO - 2 * esp)**2 - (4 - math.pi) * ri**2)   # mm2
     filas = []
-    for c, risa in RISA.items():
-        largo = risa - 2 * recorte()
+    for c, barra in BARRAS.items():
+        risa, largo, inicio = barra.risa, largo_teorico(barra), recorte(barra.pasa_a, barra.angulo_a)
         doc.ShowConfiguration2(c)
         controlar(doc.ForceRebuild3(False) and ext.GetWhatsWrongCount() == 0,
                   f"{c}: reconstrucción sin errores ni avisos")
@@ -416,8 +513,8 @@ def verificar(doc):
         b = como("IBody2", cuerpos[0])
         zmax, zmin = b.GetExtremePoint(0, 0, 1)[3] * 1000, b.GetExtremePoint(0, 0, -1)[3] * 1000
         medido = zmax - zmin
-        controlar(abs(medido - largo) < 1e-3, f"{c}: largo medido {medido:.3f} mm (RISA {risa:g} - 2 x {recorte():.3f} = {largo:.3f})")
-        controlar(abs(zmin - recorte()) < 1e-3, f"{c}: empieza a {zmin:.3f} mm del primer nudo")
+        controlar(abs(medido - largo) < 1e-3, f"{c}: largo medido {medido:.3f} mm (RISA {risa:g}, esperado {largo:.3f})")
+        controlar(abs(zmin - inicio) < 1e-3, f"{c}: empieza a {zmin:.3f} mm del primer nudo")
         mp = como("IMassProperty2", ext.CreateMassProperty2())
         kg_m, teo = mp.Mass / medido * 1000, area * 1e-6 * mp.Density
         controlar(abs(kg_m / teo - 1) < 1e-4,
@@ -460,7 +557,7 @@ def verificar(doc):
     em = doc.GetEquationMgr()
     ecs = [em.Equation(i) for i in range(em.GetCount())]
     variables = [e.split("=")[0].strip().strip('"') for e in ecs if "@" not in e.split("=")[0]]
-    controlar(variables == ["Lado", "Espesor", "LadoPasa", "Luz", "Weight in Kg"],
+    controlar(variables == ["Lado", "Espesor", "Luz", *(variable(x) for x in PASAN if x != LADO), "Weight in Kg"],
               f"ARB-6: {len(variables)} variables ({', '.join(variables)}) y {len(ecs) - len(variables)} cotas atadas")
     return filas
 
@@ -470,14 +567,14 @@ def numero(texto):
 
 
 def leer_argumentos():
-    global LADO, ESP, LADO_PASA, LUZ, ANGULO, PIEZA, NOMBRE, OPERACION, DIBUJO
+    global LADO, ESP, LUZ, PASAN, PIEZA, NOMBRE, OPERACION, DIBUJO
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--codigo", required=True, help="código del perfil, por ejemplo C50")
     p.add_argument("--lado", required=True, type=numero, help="mm")
     p.add_argument("--espesor", required=True, type=numero, help="mm")
-    p.add_argument("--lado-pasa", required=True, type=numero, help="lado del perfil que pasa en los nudos, mm")
+    p.add_argument("--lado-pasa", type=numero, help="lado del perfil que pasa, si el CSV no lo trae, mm")
     p.add_argument("--luz", type=numero, default=1.0, help="luz para soldar, mm (PER-6: 1)")
-    p.add_argument("--angulo", type=numero, default=90.0, help="entre la barra y los perfiles que pasan, en grados")
+    p.add_argument("--angulo", type=numero, default=90.0, help="lo mismo para el ángulo, en grados")
     p.add_argument("--operacion", default="", help='propiedad Operación Manuf, por ejemplo "Corte láser"')
     p.add_argument("--dibujo", default="", help="propiedad DrawnBy; por defecto, el usuario de Windows")
     g = p.add_mutually_exclusive_group(required=True)
@@ -487,9 +584,14 @@ def leer_argumentos():
     a = p.parse_args()
     if a.csv:
         with open(a.csv, encoding="utf-8-sig") as f:
-            filas = [l.strip().split(";" if ";" in l else ",", 1) for l in f if l.strip()]
+            filas = [l.strip().split(";" if ";" in l else ",") for l in f if l.strip()]
     else:
         filas = [x.split("=", 1) for x in a.risa]
+    if not (a.espesor > 0 and a.lado > 4 * a.espesor):
+        p.error("con radio externo 2e (PER-2), el lado tiene que ser mayor que 4 espesores")
+    if not a.luz > 0:
+        p.error("--luz tiene que ser positiva")
+    LADO, ESP, LUZ = a.lado, a.espesor, a.luz
     for i, fila in enumerate(filas):
         try:
             c, risa = fila[0].strip(), numero(fila[1])
@@ -497,25 +599,35 @@ def leer_argumentos():
             if a.csv and i == 0:                                  # encabezado
                 continue
             p.error(f"fila sin configuración y medida: {fila}")
-        if c in RISA:
+        if len(fila) == 2 and a.lado_pasa is None:
+            p.error(f"{c}: falta --lado-pasa")
+        if len(fila) not in (2, 6):
+            p.error(f"{c}: la fila tiene {len(fila)} columnas; van 2 o 6")
+        if c in BARRAS:
             p.error(f"configuración repetida: {c}")
         if not c.startswith(a.codigo + "-"):
             p.error(f"COD-8: la configuración {c} no empieza con {a.codigo}-")
-        if not math.isfinite(risa):
-            p.error(f"medida no válida en {c}: {risa}")
-        RISA[c] = risa
-    if not RISA:
+        puntas = [a.lado_pasa, a.angulo] * 2
+        if len(fila) == 6:
+            try:
+                puntas = [numero(x) if x.strip() else None for x in fila[2:]]
+            except ValueError:
+                p.error(f"{c}: lado o ángulo no numérico: {fila[2:]}")
+        for k in (0, 2):
+            pasa, angulo = puntas[k], 90.0 if puntas[k + 1] is None or puntas[k] is None else puntas[k + 1]
+            if not 0 < angulo < 180:
+                p.error(f"{c}: el ángulo tiene que estar entre 0 y 180: {angulo:g}")
+            if pasa is not None and not LADO <= pasa < math.inf:
+                p.error(f"{c}: PER-5: pasa el perfil más grande; {pasa:g} es menor que {LADO:g} o no es válido")
+            puntas[k + 1] = min(angulo, 180 - angulo)
+        BARRAS[c] = Barra(risa, *puntas)
+        if not (math.isfinite(risa) and largo_teorico(BARRAS[c]) > 0):
+            p.error(f"{c}: la medida de RISA ({risa:g}) no alcanza para los recortes")
+    if not BARRAS:
         p.error("no hay ninguna barra")
-    if not (a.espesor > 0 and a.lado > 4 * a.espesor):
-        p.error("con radio externo 2e (PER-2), el lado tiene que ser mayor que 4 espesores")
-    if not (a.lado_pasa > 0 and a.luz > 0 and 0 < a.angulo < 180):
-        p.error("--lado-pasa y --luz tienen que ser positivos, y --angulo estar entre 0 y 180")
-    if a.lado_pasa < a.lado:
-        p.error("PER-5: pasa el perfil más grande; --lado-pasa no puede ser menor que --lado")
-    LADO, ESP, LADO_PASA, LUZ, ANGULO = a.lado, a.espesor, a.lado_pasa, a.luz, a.angulo
-    for c, risa in RISA.items():
-        if risa <= 2 * recorte():
-            p.error(f"{c}: la medida de RISA ({risa:g}) no alcanza para los dos recortes ({2 * recorte():.1f})")
+    PASAN = sorted({x for b in BARRAS.values() for x in (b.pasa_a, b.pasa_b) if x is not None})
+    if not PASAN:
+        p.error("ninguna barra llega a un perfil que pasa")
     OPERACION = a.operacion
     usuario = getpass.getuser()
     try:
@@ -572,12 +684,12 @@ def main():
         finally:
             doc.FeatureManager.EnableFeatureTree = True
         LOG.append(f"Modelado: {time.perf_counter() - t0:.2f} s")
-        for c in list(RISA)[::-1]:
+        for c in list(BARRAS)[::-1]:
             doc.ShowConfiguration2(c)
             doc.ForceRebuild3(False)
             ocultar(doc)
         filas = verificar(doc)
-        doc.ShowConfiguration2(next(iter(RISA)))
+        doc.ShowConfiguration2(next(iter(BARRAS)))
         doc.ForceRebuild3(False)
         ok, err, avisos = doc.Save3(1, 0, 0)
         controlar(ok and err == 0, f"Guardado final (error {err}, aviso {avisos})")

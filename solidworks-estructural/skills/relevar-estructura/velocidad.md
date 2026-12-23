@@ -38,6 +38,17 @@ Cota de RISA por configuración y largo por croquis. Los 20 largos fueron correc
 
 Modelar la pieza desde cero, con croquis, propiedades y 20 configuraciones: 8,35 s (una medición, sin el control final).
 
+### Cada punta con su perfil y su ángulo
+Medido en otra PC (DESKTOP-4L9MS8T, SolidWorks 2025 SP1.2), una medición por caso, con archivos en disco local.
+
+| Caso | Crear las configuraciones y elegir perfiles | Modelar todo |
+|---|---|---|
+| 6 barras, 5 pares de perfiles | 4,06 s | 10,92 s |
+| 10 barras, 8 pares de perfiles | 6,27 s | 13,43 s |
+| 20 barras, 6 pares de perfiles | 5,33 s | 13,38 s |
+
+Se edita el croquis una vez por par de perfiles y las demás configuraciones se crean copiando esa. Por eso el tiempo depende más de los pares distintos que de las barras.
+
 ### Métodos comparados antes
 Hechos con una pieza sin perfiles que pasan. Total = crear 20 configuraciones, poner el largo, reconstruir y guardar.
 
@@ -99,6 +110,12 @@ En Python, cada objeto nuevo cuesta cerca de 1 ms por la conversión de interfaz
 - `Add3` devuelve -1 si la pieza tiene una sola configuración, o si la lista de configuraciones no incluye la activa.
 - `EvaluateAll` devuelve -1 aunque funcione: se controla releyendo los valores.
 - Ocultar la caja envolvente con `BlankSketch` en todas las configuraciones la congela. Se oculta con `swViewDispGlobalBBox`.
+- `ISketchRelation.Suppressed` vale solo para la configuración activa y queda guardado. Se cambia con el croquis abierto.
+- Una cota de ángulo entre dos líneas acepta también el suplemento: SolidWorks espejó una punta a 45° y la barra salió 100 mm más larga. El ángulo se acota con tres puntos (nudo, otro nudo y un punto del lado de la testa).
+- Dos puntos de croquis que nacen en el mismo lugar se fusionan. Se dibujan separados y se acercan con relaciones.
+- Un vértice para la extrusión se elige por su identificador (`GetID`), no por posición: una punta libre coincide con el nudo.
+- Editar un croquis en una configuración pisó las cotas cargadas antes con `SetSystemValue3`: primero se edita, después se cargan.
+- `GetRelations` no devuelve las relaciones en el orden de creación: se identifican por las entidades que unen.
 - Al cerrar un ensamble, la pieza insertada también sale de memoria. Hay que volver a abrirla antes de `AddComponent5`, que si no devuelve nulo.
 - Tabla de diseño de Excel: 22,7 s, dejó visible la ventana de SolidWorks y no creó las configuraciones. Un solo intento; el formato de la tabla pudo ser la causa.
 - Si hay un SolidWorks abierto, conectarse por COM puede tomar ese. Antes de empezar se controla que no haya ninguno visible.
