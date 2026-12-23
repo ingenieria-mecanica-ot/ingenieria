@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uniones a corregir del carro</title>
 <style>%%CSS%%
-.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par .v{height:430px;border:1px solid var(--line);border-radius:8px;background:var(--panel);touch-action:none;cursor:grab;overflow:hidden}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par>div{min-width:0}.par .v{height:430px;border:1px solid var(--line);border-radius:8px;background:var(--panel);touch-action:none;cursor:grab;overflow:hidden}
 .par h3{margin:0 0 6px}.v canvas{display:block}#txt{margin-top:12px}
 #op button[aria-pressed=true],#corte[aria-pressed=true]{background:var(--piece);color:var(--panel);border-color:var(--piece)}
 @media (max-width:640px){.par{grid-template-columns:1fr}.par .v{height:300px}}
