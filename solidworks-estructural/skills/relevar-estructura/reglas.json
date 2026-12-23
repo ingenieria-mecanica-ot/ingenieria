@@ -142,7 +142,7 @@
     ],
     [
      "decidida",
-     "Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA."
+     "Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA. En SolidWorks, toda pieza de acero lleva «Plain Carbon Steel»; el grado va escrito en la propiedad Material."
     ],
     [
      "aprobada",
@@ -151,6 +151,10 @@
     [
      "aprobada",
      "Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así."
+    ],
+    [
+     "tuya",
+     "Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm."
     ]
    ]
   },
@@ -309,7 +313,7 @@
     ],
     [
      "tuya",
-     "Se completan solo las propiedades que piden las plantillas A3 y A4: Description, Project, SubAssembly, Quant, QuantxSubassembly, QuantxProject, Perfil, Material, Operación Manuf, Finish, Weight, Revision, DrawnBy, DrawnDate, CheckedBy y CheckedDate."
+     "Se completan solo las propiedades que piden las plantillas A3 y A4: Description, Project, SubAssembly, Quant, QuantxSubassembly, QuantxProject, Perfil, Material, Operación Manuf, Weight, Revision, DrawnBy, DrawnDate, CheckedBy y CheckedDate. Operación Manuf dice cómo se fabrica: corte láser, plegado u otra. DrawnBy es el usuario que está trabajando. CheckedBy y CheckedDate quedan vacías, para completar a mano. Finish no se usa nunca."
     ],
     [
      "tuya",

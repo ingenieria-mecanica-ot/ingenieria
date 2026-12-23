@@ -40,9 +40,10 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-5.** El perfil más grande siempre es el continuo. Si un 50×50 se cruza con un 80×80, se corta el 50×50; si no, no se podría soldar.
 - **PER-6.** La luz para soldar es de 1 mm.
 - **PER-7.** Las barras vienen de 6 m o de 12 m como máximo. El usuario define qué largos hay disponibles.
-- **PER-8.** Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA.
+- **PER-8.** Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA. En SolidWorks, toda pieza de acero lleva «Plain Carbon Steel»; el grado va escrito en la propiedad Material.
 - **PER-9.** Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m).
 - **PER-10.** Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así.
+- **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm.
 
 ## Agujeros, bulones y soldadura
 
@@ -88,7 +89,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 
 - **COD-1.** El código dice qué es la pieza: una mención corta al tipo y un número en orden.
 - **COD-2.** Las dos placas de una misma brida llevan el mismo número.
-- **COD-3.** Se completan solo las propiedades que piden las plantillas A3 y A4: Description, Project, SubAssembly, Quant, QuantxSubassembly, QuantxProject, Perfil, Material, Operación Manuf, Finish, Weight, Revision, DrawnBy, DrawnDate, CheckedBy y CheckedDate.
+- **COD-3.** Se completan solo las propiedades que piden las plantillas A3 y A4: Description, Project, SubAssembly, Quant, QuantxSubassembly, QuantxProject, Perfil, Material, Operación Manuf, Weight, Revision, DrawnBy, DrawnDate, CheckedBy y CheckedDate. Operación Manuf dice cómo se fabrica: corte láser, plegado u otra. DrawnBy es el usuario que está trabajando. CheckedBy y CheckedDate quedan vacías, para completar a mano. Finish no se usa nunca.
 - **COD-4.** Todo en sistema métrico. Se define la variable «Weight in Kg», igual a SW-Mass / 1000. La propiedad de peso llama a esa variable y le agrega «kg».
 - **COD-5.** Los planos no los hace este plugin: irán en otro aparte, más general.
 - **COD-6.** El documento va en milímetros y gramos (MMGS). Si estuviera en kilos, dividir por 1000 daría mal el peso.

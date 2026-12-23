@@ -14,7 +14,7 @@ Primero se lee el registro del proyecto; se pregunta solo lo que falte, en una �
 1. Modelo .r3d vigente y qué grupos se modelan.
 2. Árbol de carpetas y código del proyecto. Guía: el puente (10.03) y el carro del redler (10.04).
 3. Largos de barra disponibles: 6 m, 12 m u otros.
-4. Espesores de placas, bulones y tamaño de filetes.
+4. Espesores de placas, bulones, tamaño de filetes y cómo se fabrica cada pieza (corte láser, plegado u otra).
 5. Tablas de medidas de los perfiles que no son tubos cuadrados (HEB, UPN, etc.).
 6. Piezas compradas o de terceros (testeras, ruedas) y sus modelos.
 7. Idioma y versión de SolidWorks en esa PC.

@@ -19,6 +19,7 @@ Requiere Windows, SolidWorks 2025 y pywin32.
 """
 import argparse
 import datetime
+import getpass
 import math
 import os
 import sys
@@ -35,8 +36,8 @@ from win32com.client import VARIANT, gencache
 LADO = ESP = LADO_PASA = LUZ = 0.0      # mm
 ANGULO = 90.0                           # entre la barra y los perfiles que pasan, en grados
 RISA = {}                               # configuración -> medida entre nudos, mm
-PIEZA = NOMBRE = ""
-# Si el material de PER-8 no está en las bases de SolidWorks, la masa sale con este y queda en [REVISAR].
+PIEZA = NOMBRE = OPERACION = ""
+# PER-8: el grado va en la propiedad; la masa sale con Plain Carbon Steel.
 MAT_BASE, MAT_FISICO, MAT_PROP = "SOLIDWORKS Materials", "Plain Carbon Steel", "TE-20"
 
 # Constantes de swconst.tlb (2025)
@@ -355,17 +356,15 @@ def modelar(sw, doc, ruta):
             "Description": f"Perfil cuadrado {NOMBRE}", "Perfil": f"Perfil estructural {NOMBRE}",
             "Material": MAT_PROP, "Weight": f'"Weight in Kg@{c}@{archivo}" kg',
             "Revision": "0", "DrawnDate": hoy,
-            # Sin dato: quedan vacías y se informan.
+            "DrawnBy": getpass.getuser(), "Operación Manuf": OPERACION,
+            # Sin dato: quedan vacías y se informan, salvo CheckedBy y CheckedDate, que se completan a mano (COD-3).
             "Project": "", "SubAssembly": "", "Quant": "", "QuantxSubassembly": "",
-            "QuantxProject": "", "Operación Manuf": "", "Finish": "", "DrawnBy": "",
-            "CheckedBy": "", "CheckedDate": ""}
+            "QuantxProject": "", "CheckedBy": "", "CheckedDate": ""}
         cpm = ext.CustomPropertyManager(c)
         for n, v in props.items():
             cpm.Add3(n, TEXTO, v, REEMPLAZAR)
     anotar("REVISAR", "COD-3: propiedades vacías por falta de dato: "
-           + ", ".join(n for n, v in props.items() if not v))
-    anotar("REVISAR", f"PER-8: {MAT_PROP} no está en las bases de materiales; "
-           f"masa con '{MAT_FISICO}' ({MAT_BASE})")
+           + ", ".join(n for n, v in props.items() if not v and not n.startswith("Checked")))
 
 
 def con_hijas(op):
@@ -468,7 +467,7 @@ def numero(texto):
 
 
 def leer_argumentos():
-    global LADO, ESP, LADO_PASA, LUZ, ANGULO, PIEZA, NOMBRE
+    global LADO, ESP, LADO_PASA, LUZ, ANGULO, PIEZA, NOMBRE, OPERACION
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--codigo", required=True, help="código del perfil, por ejemplo C50")
     p.add_argument("--lado", required=True, type=numero, help="mm")
@@ -476,6 +475,7 @@ def leer_argumentos():
     p.add_argument("--lado-pasa", required=True, type=numero, help="lado del perfil que pasa en los nudos, mm")
     p.add_argument("--luz", type=numero, default=1.0, help="luz para soldar, mm (PER-6: 1)")
     p.add_argument("--angulo", type=numero, default=90.0, help="entre la barra y los perfiles que pasan, en grados")
+    p.add_argument("--operacion", default="", help="Operación Manuf: corte láser, plegado u otra (COD-3)")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--risa", nargs="+", metavar="CONFIG=MM")
     g.add_argument("--csv")
@@ -512,6 +512,7 @@ def leer_argumentos():
     for c, risa in RISA.items():
         if risa <= 2 * recorte():
             p.error(f"{c}: la medida de RISA ({risa:g}) no alcanza para los dos recortes ({2 * recorte():.1f})")
+    OPERACION = a.operacion
     NOMBRE = f"{LADO:g}x{LADO:g}x{ESP:g}"
     PIEZA = f"{a.codigo} - Perfil cuadrado {NOMBRE}.SLDPRT"
     return os.path.abspath(a.salida)
