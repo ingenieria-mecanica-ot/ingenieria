@@ -1,102 +1,377 @@
 {
  "fecha": "23 dic 2026",
  "temas": [
-  {"id":"RIS","t":"De RISA al modelo","fig":"visor",
-   "r":[
-    ["tuya","Se releva desde RISA-3D, más alguna consulta puntual."],
-    ["tuya","Los centros de los nudos no cambian y los perfiles siempre convergen a ellos. Lo que puede variar es la geometría real del nudo: cartelas, placas de nudo o bridas."],
-    ["tuya","La línea de RISA es el eje del centro de gravedad del perfil. Idealmente todo corre por esos ejes."],
-    ["tuya","RISA fija los croquis y los ejes generales, no los largos de corte. El largo real sale de la geometría del CAD, con sus cartelas, bridas y testera verdadera."],
-    ["tuya","Las barras rígidas se ignoran: representan uniones o cuerpos que no se dimensionan, como el redler."],
-    ["tuya","El alcance se aclara en cada caso. Acá son el puente y el carro del redler; la cinta y el redler son de terceros."],
-    ["tuya","Si cambia el modelo de RISA, se genera otra versión del CAD."],
-    ["prop","Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, puntos de división, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas."]],
-   "p":[
-    ["¿Dónde se parte la estructura?","RISA no lo dice. En el ejemplo, el cordón 120 y el HEB 120 salen enteros, de 20,6 y 21,4 m.","Vos marcás los planos de división y el largo máximo de barra. El plugin avisa si una pieza lo supera."]]},
-  {"id":"ARB","t":"Estructura y árbol de operaciones","fig":"arbol",
-   "r":[
-    ["tuya","Jerarquía: ensamble maestro, subensambles soldados, piezas soldadas con función propia (por ejemplo, bridas) y piezas (perfiles y chapas). Un módulo soldado es un ensamble con sus barras y cartelas adentro."],
-    ["tuya","Las carpetas respetan siempre esa jerarquía. El árbol lo puede dar el ingeniero; la guía es el puente y el carro."],
-    ["tuya","Se repite todo lo posible la misma pieza. No se crean perfiles, cartelas, bridas o nervios distintos por diferencias geométricas menores. Si no se puede, no se puede."],
-    ["tuya","Siempre se parte de un croquis maestro: geometría del módulo soldado, uniones, etc. Las operaciones se apoyan en él."],
-    ["tuya","Se usan relaciones geométricas antes que cotas. Una cota suelta o medida a mano tiene que justificarse. Ejemplo: extruir desde el plano de inicio hasta un vértice del croquis maestro."],
-    ["tuya","Las variables generales se definen al inicio, y las cotas de los croquis se calculan con ellas."],
-    ["tuya","En las piezas, la menor cantidad de operaciones posible y en el orden en que se fabrican."],
-    ["tuya","Los ensambles también se ubican con croquis maestros, con las relaciones de posición justas y pocas cotas."],
-    ["tuya","En los ensambles, la menor cantidad de operaciones posible: se aprovechan patrones y simetrías."],
-    ["tuya","Si el ensamble se llena, se ordena en carpetas por tipo de pieza o de ensamble."],
-    ["tuya","Todos los planos y croquis quedan ocultos, en todas las configuraciones."],
-    ["norma","Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra."],
-    ["prop","Una pieza repetida se dibuja una sola vez, en su primera posición. Las demás se ubican con patrones, simetrías o el croquis maestro."],
-    ["prop","Antes de crear la pieza espejada se prueba si la misma sirve girada. Si no sirve, lleva el mismo código con «-M»."]],
-   "p":[
-    ["¿Un archivo por barra, o un archivo por perfil con una configuración por barra?","En el STEP del carro los nombres indican lo segundo: un 50×50×3,2 con T50-01 a T50-27.","Un archivo por barra: cada una llega a su propio vértice y tiene sus propias ranuras."]]},
-  {"id":"PER","t":"Perfiles","fig":"perfiles",
-   "r":[
-    ["tuya","La barra se hace con el croquis de la sección y una extrusión. No se usa la librería de perfiles."],
-    ["tuya","Tubos cuadrados: radio interno \\(r_i = e\\) y radio externo \\(r_e = 2e\\), con \\(e\\) el espesor."],
-    ["tuya","Para HEB, UPN y demás perfiles se piden las tablas de medidas."],
-    ["tuya","Los tramos alineados del mismo perfil se unen en una sola barra, salvo donde chocan con un perfil más grande."],
-    ["tuya","El perfil más grande siempre es el continuo. Si un 50×50 se cruza con un 80×80, se corta el 50×50; si no, no se podría soldar."],
-    ["tuya","La luz para soldar es de 1 mm."],
-    ["decidida","Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA."],
-    ["prop","Si se cruzan dos perfiles iguales, uno pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así."],
-    ["prop","Donde la barra monta sobre una cartela, se ranura con 1 mm de holgura, como hacen las macros 09 y 13."]],
-   "p":[]},
-  {"id":"BUL","t":"Agujeros, bulones y soldadura","fig":"bulones",
-   "r":[
-    ["tuya","Los agujeros se hacen siempre con el Asistente para taladro, en norma ISO."],
-    ["tuya","Distancia mínima del bulón a cualquier borde: \\(1{,}5\\,D\\). Distancia mínima entre bulones: \\(3\\,D\\)."],
-    ["tuya","Se deja el lugar que necesita el filete elegido, según el tamaño de sus catetos."],
-    ["tuya","Las piezas son uniformes, continuas y suaves: sin puntas ni cantos vivos agresivos."],
-    ["prop","\\(D\\) es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma."],
-    ["prop","También se deja lugar para la llave y para la torcha."],
-    ["norma","Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta."]],
-   "p":[
-    ["¿Qué radio mínimo llevan las esquinas exteriores de las placas?","«Suave» necesita un número para que todas salgan iguales.","Un único valor para todo el proyecto. Lo fijás vos."],
-    ["¿Se modelan los cordones de soldadura y los bulones?","Ocupan lugar y pesan, pero cargan el ensamble.","Bulones sí, en el ensamble donde se montan. Cordones no: solo su espacio libre y su símbolo en el plano."]]},
-  {"id":"CAR","t":"Cartelas","fig":"cartelas",
-   "r":[
-    ["tuya","Forma general: cara recta sobre cada perfil de apoyo, salida a 90° y después una cara en ángulo, paralela a la cara de llegada del perfil que se suelda a la cartela."],
-    ["tuya","Entre los dos perfiles de apoyo va un chaflán de 10 mm."],
-    ["tuya","Si apoya en un solo perfil, se agregan nervios perpendiculares, se la hace simétrica, o las dos cosas. Simétrica: la forma general más su espejo, en una sola pieza."],
-    ["tuya","El espesor se pregunta. También se consultan los perfiles disponibles, por si la cartela puede salir de uno."],
-    ["tuya","Lado máximo que da un tubo: su cara plana, \\(b-4e\\). Un 120×120×6,35 da 94 mm."]],
-   "p":[
-    ["¿De dónde salen el largo de apoyo y el alto de la salida a 90°?","La regla define la forma; faltan las dos medidas.","El largo, del filete que pida la memoria. El alto, un valor fijo para todas, que fijás vos."]]},
-  {"id":"BRI","t":"Bridas","fig":"bridas",
-   "r":[
-    ["tuya","Las dos placas son iguales en tamaño."],
-    ["tuya","Siempre hay una inferior y una superior. La inferior suele llevar los agujeros roscados; la superior, los pasantes del bulón y los nervios o cartelas donde llegan otros perfiles."]],
-   "p":[
-    ["¿«Iguales en tamaño» incluye el espesor?","La inferior necesita espesor para la rosca; la superior, para la flexión.","Mismo contorno y mismo espesor: el mayor de los dos que pida la memoria."]]},
-  {"id":"GRA","t":"Grabado","fig":"grabado",
-   "r":[
-    ["tuya","Se graba el código de la pieza."],
-    ["tuya","Letra Mark Pro Negrita, legible y del tamaño que corresponda a la pieza."],
-    ["tuya","Paralelo a alguna cara recta de la pieza; nunca en diagonal."],
-    ["tuya","Mejor pequeño que grande: no llena la pieza."],
-    ["tuya","Profundidad: 1 mm."],
-    ["prop","No se graba donde lo tape un cordón u otra pieza."]],
-   "p":[
-    ["¿Qué alto de letra? ¿Y 1 mm también en los tubos finos?","En una pared de 3,2 mm, 1 mm es casi un tercio del espesor. La macro 10 usa hoy 0,5 mm y letra de 100 puntos.","1 mm en placas y 0,5 mm en tubos. El alto, en dos o tres tamaños fijos que elijas."]]},
-  {"id":"COD","t":"Códigos y propiedades","fig":"codigos",
-   "r":[
-    ["tuya","El código dice qué es la pieza: una mención corta al tipo y un número en orden."],
-    ["tuya","Las dos placas de una misma brida llevan el mismo número."],
-    ["tuya","Se completan solo las propiedades que piden las plantillas de plano, en cada pieza y en cada ensamble."],
-    ["tuya","Todo en sistema métrico. Se define la variable «Weight in Kg», igual a SW-Mass / 1000. La propiedad de peso llama a esa variable y le agrega «kg»."],
-    ["norma","El documento va en milímetros y gramos (MMGS). Si estuviera en kilos, dividir por 1000 daría mal el peso."]],
-   "p":[
-    ["¿El plugin también hace los planos? ¿Y cómo se llama la propiedad de cantidad por proyecto?","La plantilla dice «CuantxProject»; las macros 01 y 16 escriben «QuantxProject». Así, ese dato puede salir vacío.","Planos en una segunda etapa. El nombre de la propiedad, el que figure en la plantilla."]]},
-  {"id":"EJE","t":"Cómo trabaja y cómo se controla","fig":"",
-   "r":[
-    ["tuya","Claude trabaja directamente en SolidWorks por su interfaz de programación (API) y genera scripts para lo repetitivo."],
-    ["norma","Respaldo antes de escribir. Primero una prueba de 1 a 3 piezas; el resto, después de tu visto bueno. Nunca se borra."],
-    ["norma","Antes de entregar: reconstrucción sin errores, interferencias revisadas y un registro con OK, REVISAR o ERROR."],
-    ["prop","Control de nudos: cada eje pasa por su nudo de RISA, sin diferencia."],
-    ["prop","Control de masa: se compara la masa por metro de cada perfil, no la total. RISA calcula los tubos con esquinas vivas; con tus radios pesan entre 2 y 7 % menos, y eso no es un error."]],
-   "p":[
-    ["¿Cuáles de estas reglas son inviolables?","Hace falta para saber cuándo frenar. En el puente ya aceptaste una excepción: bulones M20 a 55 mm, menos que \\(3\\,D = 60\\) mm.","Todas, salvo donde escribiste «idealmente», «se prefiere» o «lo máximo posible». Si una no se puede cumplir, el plugin frena, pregunta y registra la excepción."]]}
+  {
+   "id": "RIS",
+   "t": "De RISA al modelo",
+   "fig": "visor",
+   "r": [
+    [
+     "tuya",
+     "Se releva desde RISA-3D, más alguna consulta puntual."
+    ],
+    [
+     "tuya",
+     "Los centros de los nudos no cambian y los perfiles siempre convergen a ellos. Lo que puede variar es la geometría real del nudo: cartelas, placas de nudo o bridas."
+    ],
+    [
+     "tuya",
+     "La línea de RISA es el eje del centro de gravedad del perfil. Idealmente todo corre por esos ejes."
+    ],
+    [
+     "tuya",
+     "RISA fija los croquis y los ejes generales, no los largos de corte. El largo real sale de la geometría del CAD, con sus cartelas, bridas y testera verdadera."
+    ],
+    [
+     "tuya",
+     "Las barras rígidas se ignoran: representan uniones o cuerpos que no se dimensionan, como el redler."
+    ],
+    [
+     "tuya",
+     "El alcance se aclara en cada caso. Acá son el puente y el carro del redler; la cinta y el redler son de terceros."
+    ],
+    [
+     "tuya",
+     "Si cambia el modelo de RISA, se genera otra versión del CAD."
+    ],
+    [
+     "prop",
+     "Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "ARB",
+   "t": "Estructura y árbol de operaciones",
+   "fig": "arbol",
+   "r": [
+    [
+     "tuya",
+     "Jerarquía: ensamble maestro, subensambles soldados, piezas soldadas con función propia (por ejemplo, bridas) y piezas (perfiles y chapas). Un módulo soldado es un ensamble con sus barras y cartelas adentro."
+    ],
+    [
+     "tuya",
+     "Las carpetas respetan siempre esa jerarquía. El árbol lo puede dar el ingeniero; la guía es el puente y el carro."
+    ],
+    [
+     "tuya",
+     "Se repite todo lo posible la misma pieza. No se crean perfiles, cartelas, bridas o nervios distintos por diferencias geométricas menores. Si no se puede, no se puede."
+    ],
+    [
+     "tuya",
+     "Siempre se parte de un croquis maestro: geometría del módulo soldado, uniones, etc. Las operaciones se apoyan en él."
+    ],
+    [
+     "tuya",
+     "Se usan relaciones geométricas antes que cotas. Una cota suelta o medida a mano tiene que justificarse. Ejemplo: extruir desde el plano de inicio hasta un vértice del croquis maestro."
+    ],
+    [
+     "tuya",
+     "Las variables generales se definen al inicio, y las cotas de los croquis se calculan con ellas."
+    ],
+    [
+     "tuya",
+     "En las piezas, la menor cantidad de operaciones posible y en el orden en que se fabrican."
+    ],
+    [
+     "tuya",
+     "Los ensambles también se ubican con croquis maestros, con las relaciones de posición justas y pocas cotas."
+    ],
+    [
+     "tuya",
+     "En los ensambles, la menor cantidad de operaciones posible: se aprovechan patrones y simetrías."
+    ],
+    [
+     "tuya",
+     "Si el ensamble se llena, se ordena en carpetas por tipo de pieza o de ensamble."
+    ],
+    [
+     "tuya",
+     "Todos los planos y croquis quedan ocultos, en todas las configuraciones."
+    ],
+    [
+     "tuya",
+     "Un archivo por tipo de perfil, con una configuración por barra."
+    ],
+    [
+     "norma",
+     "Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra."
+    ],
+    [
+     "prop",
+     "Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M»."
+    ],
+    [
+     "prop",
+     "En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "PER",
+   "t": "Perfiles",
+   "fig": "perfiles",
+   "r": [
+    [
+     "tuya",
+     "La barra se hace con el croquis de la sección y una extrusión. No se usa la librería de perfiles."
+    ],
+    [
+     "tuya",
+     "Tubos cuadrados: radio interno \\(r_i = e\\) y radio externo \\(r_e = 2e\\), con \\(e\\) el espesor."
+    ],
+    [
+     "tuya",
+     "Para HEB, UPN y demás perfiles se piden las tablas de medidas."
+    ],
+    [
+     "tuya",
+     "Los tramos alineados del mismo perfil se unen en una sola barra, salvo donde chocan con un perfil más grande."
+    ],
+    [
+     "tuya",
+     "El perfil más grande siempre es el continuo. Si un 50×50 se cruza con un 80×80, se corta el 50×50; si no, no se podría soldar."
+    ],
+    [
+     "tuya",
+     "La luz para soldar es de 1 mm."
+    ],
+    [
+     "tuya",
+     "Las barras vienen de 6 m o de 12 m como máximo. El usuario define qué largos hay disponibles."
+    ],
+    [
+     "decidida",
+     "Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA."
+    ],
+    [
+     "prop",
+     "Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m)."
+    ],
+    [
+     "prop",
+     "Si se cruzan dos perfiles iguales, uno pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "BUL",
+   "t": "Agujeros, bulones y soldadura",
+   "fig": "bulones",
+   "r": [
+    [
+     "tuya",
+     "Los agujeros se hacen siempre con el Asistente para taladro, en norma ISO."
+    ],
+    [
+     "tuya",
+     "Distancia mínima del bulón a cualquier borde: \\(1{,}5\\,D\\). Distancia mínima entre bulones: \\(3\\,D\\)."
+    ],
+    [
+     "tuya",
+     "Se deja el lugar que necesita el filete elegido, según el tamaño de sus catetos."
+    ],
+    [
+     "tuya",
+     "Las piezas son uniformes, continuas y suaves: sin puntas ni cantos vivos agresivos."
+    ],
+    [
+     "tuya",
+     "No se modelan ni los cordones de soldadura ni los bulones."
+    ],
+    [
+     "tuya",
+     "Radio mínimo de las esquinas exteriores: en bridas, el espesor de la placa más fina; en las demás piezas, su propio espesor. Excepción: el contorno tangente de una pieza con agujero, como la del pasador pivotante."
+    ],
+    [
+     "prop",
+     "\\(D\\) es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma."
+    ],
+    [
+     "prop",
+     "También se deja lugar para la llave y para la torcha."
+    ],
+    [
+     "norma",
+     "Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "CAR",
+   "t": "Cartelas",
+   "fig": "cartelas",
+   "r": [
+    [
+     "tuya",
+     "Forma general: cara recta sobre cada perfil de apoyo, salida a 90° y después una cara en ángulo, paralela a la cara de llegada del perfil que se suelda a la cartela."
+    ],
+    [
+     "tuya",
+     "La cara en ángulo sobresale lo mismo a cada lado del perfil que llega: \\(a=b\\), siempre mayor que cero. Puede ser 10, 20 o 30 mm."
+    ],
+    [
+     "tuya",
+     "El valor de \\(a\\) se ajusta para que una misma cartela sirva en varios casos."
+    ],
+    [
+     "tuya",
+     "El largo de apoyo lo fija la norma en uso; suele ser el lado del perfil: 80 mm en un 80×80, 50 mm en un 50×50."
+    ],
+    [
+     "tuya",
+     "Entre los dos perfiles de apoyo va un chaflán de 10 mm."
+    ],
+    [
+     "tuya",
+     "Si apoya en un solo perfil, se agregan nervios perpendiculares, se la hace simétrica, o las dos cosas. Simétrica: la forma general más su espejo, en una sola pieza."
+    ],
+    [
+     "tuya",
+     "El espesor se pregunta. También se consultan los perfiles disponibles, por si la cartela puede salir de uno."
+    ],
+    [
+     "tuya",
+     "Lado máximo que da un tubo: su cara plana, \\(b-4e\\). Un 120×120×6,35 da 94 mm."
+    ],
+    [
+     "prop",
+     "Por defecto, \\(a=20\\) mm. Se cambia solo si así se repite una cartela. Con el mismo ángulo, una cara de 110 mm sirve a un 80×80 con \\(a=15\\) y a un 50×50 con \\(a=30\\)."
+    ],
+    [
+     "prop",
+     "El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "BRI",
+   "t": "Bridas",
+   "fig": "bridas",
+   "r": [
+    [
+     "tuya",
+     "Las dos placas son iguales en contorno. El espesor puede variar: la roscada suele ser más gruesa, para que el bulón tenga más agarre."
+    ],
+    [
+     "tuya",
+     "Siempre hay una inferior y una superior. La inferior suele llevar los agujeros roscados; la superior, los pasantes del bulón y los nervios o cartelas donde llegan otros perfiles."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "GRA",
+   "t": "Grabado",
+   "fig": "grabado",
+   "r": [
+    [
+     "tuya",
+     "Se graba el código de la pieza."
+    ],
+    [
+     "tuya",
+     "Letra Mark Pro Negrita, legible."
+    ],
+    [
+     "tuya",
+     "Alto de letra: en perfiles, la mitad de la cara plana, \\((b-4e)/2\\). En las demás piezas, lo que convenga. Por ejemplo, 18 mm en un 50×50×3,2 y 27 mm en un 80×80×6,35."
+    ],
+    [
+     "tuya",
+     "Paralelo a alguna cara recta de la pieza; nunca en diagonal."
+    ],
+    [
+     "tuya",
+     "Mejor pequeño que grande: no llena la pieza."
+    ],
+    [
+     "tuya",
+     "Profundidad: 1 mm."
+    ],
+    [
+     "prop",
+     "No se graba donde lo tape un cordón u otra pieza."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "COD",
+   "t": "Códigos y propiedades",
+   "fig": "codigos",
+   "r": [
+    [
+     "tuya",
+     "El código dice qué es la pieza: una mención corta al tipo y un número en orden."
+    ],
+    [
+     "tuya",
+     "Las dos placas de una misma brida llevan el mismo número."
+    ],
+    [
+     "tuya",
+     "Se completan solo las propiedades que piden las plantillas A3 y A4: Description, Project, SubAssembly, Quant, QuantxSubassembly, QuantxProject, Perfil, Material, Operación Manuf, Finish, Weight, Revision, DrawnBy, DrawnDate, CheckedBy y CheckedDate."
+    ],
+    [
+     "tuya",
+     "Todo en sistema métrico. Se define la variable «Weight in Kg», igual a SW-Mass / 1000. La propiedad de peso llama a esa variable y le agrega «kg»."
+    ],
+    [
+     "tuya",
+     "Los planos no los hace este plugin: irán en otro aparte, más general."
+    ],
+    [
+     "norma",
+     "El documento va en milímetros y gramos (MMGS). Si estuviera en kilos, dividir por 1000 daría mal el peso."
+    ],
+    [
+     "prop",
+     "Cada pieza lleva la operación «Caja envolvente». La plantilla lee de ahí el largo principal; sin ella, ese dato sale vacío."
+    ],
+    [
+     "prop",
+     "La configuración se llama igual que el código (C50-01), porque la plantilla muestra el nombre de la configuración."
+    ]
+   ],
+   "p": []
+  },
+  {
+   "id": "EJE",
+   "t": "Cómo trabaja y cómo se controla",
+   "fig": "",
+   "r": [
+    [
+     "tuya",
+     "Todas las reglas son inviolables. Si una no se puede cumplir, se pregunta."
+    ],
+    [
+     "tuya",
+     "Claude trabaja directamente en SolidWorks por su interfaz de programación (API) y genera scripts para lo repetitivo."
+    ],
+    [
+     "norma",
+     "Respaldo antes de escribir. Primero una prueba de 1 a 3 piezas; el resto, después de tu visto bueno. Nunca se borra."
+    ],
+    [
+     "norma",
+     "Antes de entregar: reconstrucción sin errores, interferencias revisadas y un registro con OK, REVISAR o ERROR."
+    ],
+    [
+     "prop",
+     "Control de nudos: cada eje pasa por su nudo de RISA, sin diferencia."
+    ],
+    [
+     "prop",
+     "Control de masa: se compara la masa por metro de cada perfil, no la total. RISA calcula los tubos con esquinas vivas; con tus radios pesan entre 2 y 7 % menos, y eso no es un error."
+    ]
+   ],
+   "p": []
+  }
  ]
 }

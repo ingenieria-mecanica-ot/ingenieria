@@ -97,7 +97,10 @@ header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3p
 .regla{display:grid;grid-template-columns:62px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
 .box .regla:first-child{border-top:none}
 .cod{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
-.regla p{margin:0}
+.regla p{margin:0;overflow-wrap:anywhere;min-width:0}.regla>*,.viewer>*{min-width:0}
+.viewer label{flex-wrap:wrap}
+.viewer figure{background:var(--bg)}
+.sim text{font-size:19px}
 .falta p+p{margin-top:4px}
 .falta .q{font-weight:600}
 .falta .por{color:var(--muted);font-size:13.5px}
@@ -150,11 +153,9 @@ perfiles:W(
  F('320 206','Sección de tubo con radio interno igual al espesor y externo igual al doble','<rect class="per" x="20" y="20" width="150" height="150" rx="28"/><rect class="hueco" x="34" y="34" width="122" height="122" rx="14"/><path class="cota" d="M48 178V196M142 178V196M48 190H142M34 95H20"/><path class="cota" d="M150 40L196 40M162 28L196 20"/><text x="200" y="24">radio externo 2e</text><text x="200" y="45">radio interno e</text><path class="cota" d="M170 95H196"/><text x="200" y="100">espesor e</text><text x="152" y="196">cara plana: b − 4e</text>','Sección de los tubos cuadrados')),
 bulones:W(
  F('320 206','Distancias mínimas de los bulones','<rect class="nueva" x="30" y="16" width="140" height="140" rx="10"/><g class="hueco"><circle cx="65" cy="51" r="12"/><circle cx="135" cy="51" r="12"/><circle cx="65" cy="121" r="12"/><circle cx="135" cy="121" r="12"/></g><path class="cota" d="M30 162V186M65 139V186M135 139V186M30 180H135M153 51H196M153 121H196M190 51V121M176 156H196M190 121V156"/><text class="m" x="47" y="200">1,5 D</text><text class="m" x="100" y="200">3 D</text><text x="200" y="91">3 D</text><text x="200" y="143">1,5 D</text>','Mínimos al borde y entre bulones')),
-cartelas:W(
- F('320 216','Cartela apoyada en dos perfiles','<rect class="per" x="20" y="4" width="40" height="166"/><rect class="per" x="20" y="170" width="290" height="40"/><polygon class="nueva" points="72,170 210,170 210,148 82,52 60,52 60,158"/><polygon class="per" fill-opacity=".75" points="113,126 81,102 153,6 185,30"/><path class="eje" d="M40 4V190H310M40 190L172 14"/><circle class="nudo" cx="40" cy="190" r="4"/><path class="cota" d="M66 164L96 150"/><text x="100" y="154">chaflán 10</text><text x="218" y="162">salida a 90°</text><text x="186" y="104">cara paralela al corte</text><text x="186" y="121">del perfil que llega</text>','Apoyo en dos perfiles'),
- F('320 216','Cartela simétrica apoyada en un solo perfil, con nervio','<rect class="per" x="10" y="170" width="300" height="40"/><polygon class="nueva" points="60,170 260,170 260,148 182,70 138,70 60,148"/><rect class="per" x="156" y="70" width="8" height="100"/><polygon class="per" fill-opacity=".75" points="217,155 195,133 262,66 284,88"/><polygon class="per" fill-opacity=".75" points="103,155 125,133 58,66 36,88"/><path class="eje" d="M10 190H310M160 190L282 68M160 190L38 68"/><circle class="nudo" cx="160" cy="190" r="4"/><path class="cota" d="M160 78V44"/><text class="m" x="160" y="38">nervio perpendicular</text>','Apoyo en un solo perfil: la forma y su espejo')),
+cartelas:`<div class="viewer" style="margin-bottom:12px"><div class="row"><span class="lbl">Perfil que llega</span><span class="row" data-op="w" data-v="50,80" data-u="×"></span></div><div class="row"><span class="lbl">a = b</span><span class="row" data-op="a" data-v="10,20,30" data-u="mm"></span></div><div class="row"><label for="ang"><span class="lbl">Ángulo</span><input id="ang" type="range" min="35" max="55" step="5" value="50"><output id="angv"></output></label></div><div class="figs" id="cart" style="margin:0"></div><div id="cinfo" class="small" aria-live="polite"></div></div>`,
 bridas:W(
- F('400 206','Brida de dos placas','<rect class="per" x="20" y="150" width="250" height="44"/><rect class="nueva" x="45" y="126" width="200" height="24"/><rect class="nueva" x="45" y="101" width="200" height="24"/><rect class="per" x="122" y="8" width="46" height="93"/><path class="nueva" d="M122 40V101H72V92ZM168 40V101H218V92Z"/><g fill="var(--ink)"><rect x="55" y="90" width="16" height="11"/><rect x="59" y="101" width="8" height="46"/><rect x="219" y="90" width="16" height="11"/><rect x="223" y="101" width="8" height="46"/></g><path class="cota" d="M245 113H270M245 138H270M200 74L270 74M168 20H270"/><text x="276" y="25">perfil que llega</text><text x="276" y="79">nervio</text><text x="276" y="111">superior,</text><text x="276" y="126" class="ch">agujero pasante</text><text x="276" y="147">inferior,</text><text x="276" y="162" class="ch">agujero roscado</text>','Las dos placas, iguales en tamaño')),
+ F('400 206','Brida de dos placas','<rect class="per" x="20" y="164" width="250" height="36"/><rect class="nueva" x="45" y="126" width="200" height="38"/><rect class="nueva" x="45" y="101" width="200" height="24"/><rect class="per" x="122" y="8" width="46" height="93"/><path class="nueva" d="M122 40V101H72V92ZM168 40V101H218V92Z"/><g fill="var(--ink)"><rect x="55" y="90" width="16" height="11"/><rect x="59" y="101" width="8" height="58"/><rect x="219" y="90" width="16" height="11"/><rect x="223" y="101" width="8" height="58"/></g><path class="cota" d="M245 113H270M245 145H270M200 74L270 74M168 20H270"/><text x="276" y="25">perfil que llega</text><text x="276" y="79">nervio</text><text x="276" y="111">superior,</text><text x="276" y="126" class="ch">agujero pasante</text><text x="276" y="149">inferior,</text><text x="276" y="164" class="ch">agujero roscado</text>','Mismo contorno; la roscada, más gruesa. El bulón va solo como referencia: no se modela')),
 grabado:W(
  F('320 150','Grabado correcto, chico y paralelo a un borde','<path class="nueva" d="M30 20H290V70L200 130H30Z"/><text x="44" y="118" style="font-weight:700;font-size:15px">G1</text><path class="cota" d="M30 138H110"/>','Bien: chico y paralelo a un borde recto'),
  F('320 150','Grabado incorrecto, grande y en diagonal','<path class="per" d="M30 20H290V70L200 130H30Z"/><text x="96" y="112" transform="rotate(-28 96 112)" style="font-weight:700;font-size:76px;fill:var(--bad)">G1</text>','Mal: en diagonal y llenando la pieza')),
@@ -166,7 +167,32 @@ R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig=='vis
  t.p.forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
   d.append($('p','q',q),$('p','por',por),r);f.append($('span','cod','P'+np),d,$('span','pill p-warn','Falta definir'));b.append(f)});
  s.append(b);id('temas').append(s)});
-[['Reglas firmes',`${NC.tuya} tuyas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Para tu visto bueno',NC.prop+' propuestas mías, marcadas en cada tema','warn'],['Por definir',np+' preguntas, P1 a P'+np,'warn'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+[['Reglas firmes',`${NC.tuya} tuyas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Para tu visto bueno',NC.prop+' propuestas mías, marcadas en cada tema','warn'],['Por definir',np?np+' preguntas, P1 a P'+np:'Nada más: contestaste todo','ok'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+
+/* cartela paramétrica, en mm. Nudo en (0,0), y hacia arriba. Apoyos: cordón de 120 y montante de 80 */
+const C={w:80,a:20,th:50};
+function cartela(sim){const {w,a}=C,q=C.th*Math.PI/180,c=Math.cos(q),s=Math.sin(q),hc=60,hm=sim?4:40,g=7,R=8;
+ /* la punta del perfil libra los apoyos en g (filete de 6 mm más 1 mm); desde ahí apoya un largo w */
+ const t0=Math.max((hm+g+w/2*s)/c,(hc+g+w/2*c)/s),t1=t0+w,P=(t,n)=>[t*c-n*s,t*s+n*c],A=P(t1,-w/2-a),B=P(t1,w/2+a);
+ const pt=(o,m=1)=>`${(m*o[0]).toFixed(1)},${(-o[1]).toFixed(1)}`,hacia=(o,d)=>{const l=Math.hypot(d[0]-o[0],d[1]-o[1]);return[o[0]+(d[0]-o[0])*R/l,o[1]+(d[1]-o[1])*R/l]};
+ const red=(o,x,y,m)=>`L${pt(hacia(o,x),m)}Q${pt(o,m)} ${pt(hacia(o,y),m)}`,pie=[A[0],hc],alto=[sim?0:hm,B[1]];
+ let d;if(sim)d=`M${pt(pie)}${red(A,pie,B,1)}${red(B,A,alto,1)}L${pt(alto)}${red(B,alto,A,-1)}${red(A,B,pie,-1)}L${pt(pie,-1)}Z`;
+ else d=`M${pt([hm+10,hc])}L${pt(pie)}${red(A,pie,B,1)}${red(B,A,alto,1)}L${pt(alto)}L${pt([hm,hc+10])}Z`;
+ const barra=m=>`<polygon class="per" fill-opacity=".75" points="${[P(t0,-w/2),P(t0,w/2),P(t1+70,w/2),P(t1+70,-w/2)].map(o=>pt(o,m)).join(' ')}"/><path class="eje" d="M0 0L${pt(P(t1+85,0),m)}"/>`;
+ const cota=(n1,n2)=>{const u=[P(t1+4,n1),P(t1+22,n1),P(t1+16,n1),P(t1+16,n2),P(t1+22,n2),P(t1+4,n2)].map(o=>pt(o)),m=P(t1+34,(n1+n2)/2);return `<path class="cota" d="M${u[0]}L${u[1]}M${u[2]}L${u[3]}M${u[4]}L${u[5]}"/><text class="m" x="${m[0].toFixed(1)}" y="${(-m[1]+5).toFixed(1)}">a</text>`};
+ const x0=sim?-300:-60,W0=sim?600:400,H=390;
+ const svg=`<svg class="${sim?'sim':''}" viewBox="${x0} ${sim?-265:-325} ${W0} ${sim?330:H}" role="img" aria-label="${sim?'Cartela simétrica sobre un solo perfil':'Cartela apoyada en dos perfiles'}">`+
+  `<rect class="per" x="${x0+5}" y="-60" width="${W0-10}" height="120"/>`+(sim?'':'<rect class="per" x="-40" y="-320" width="80" height="260"/>')+
+  `<path class="nueva" d="${d}"/>`+(sim?`<rect class="per" x="-4" y="${-B[1]}" width="8" height="${B[1]-60}"/>`:'')+barra(1)+(sim?barra(-1):'')+
+  `<path class="eje" d="M${x0+5} 0H${x0+W0-5}${sim?'':'M0 0V-320'}"/><circle class="nudo" r="5"/>`+cota(w/2,w/2+a)+cota(-w/2-a,-w/2)+
+  (sim?`<text class="m" x="0" y="${-B[1]-12}">nervio</text>`:`<path class="cota" d="M46 -64L62 -30"/><text x="66" y="-20">chaflán 10</text>`)+'</svg>';
+ return{svg,ap:[A[0]-(sim?-A[0]:hm),B[1]-hc],sal:[A[1]-hc,B[0]-hm]}}
+function verCartela(){const f=x=>Math.round(x).toLocaleString('es-AR'),u=cartela(false),v=cartela(true);
+ id('cart').innerHTML=`<figure>${u.svg}<figcaption>Apoyo en dos perfiles: ${f(u.ap[0])} × ${f(u.ap[1])} mm</figcaption></figure><figure>${v.svg}<figcaption>Apoyo en un solo perfil, forma y espejo: ${f(v.ap[0])} × ${f(v.ap[1])} mm</figcaption></figure>`;
+ id('cinfo').textContent=`A escala, con cordón de 120 y montante de 80. Cara en ángulo: ${C.w+2*C.a} mm. Con el largo de apoyo (${C.w} mm) y a = ${C.a} mm, las salidas a 90° resultan solas: ${f(u.sal[0])} y ${f(u.sal[1])} mm. Ejemplo con filete de 6 mm y radio de 8 mm.`;
+ id('angv').textContent=C.th+'°';document.querySelectorAll('[data-op] button').forEach(b=>{const on=C[b.parentNode.dataset.op]==b.value;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('[data-op]').forEach(e=>e.dataset.v.split(',').forEach(x=>{const b=$('button','',e.dataset.u=='×'?x+'×'+x:x+' mm');b.type='button';b.value=x;b.onclick=()=>{C[e.dataset.op]=+x;verCartela()};e.append(b)}));
+id('ang').oninput=e=>{C.th=+e.target.value;verCartela()};verCartela();
 
 /* visor */
 const G=[['Puente',0x4f6b80],['Carro',0x2b5fa8],['No se modela',0xb4b9bd]];
