@@ -1,0 +1,25 @@
+﻿Brida;Versión;"Bulón (a lo largo; a lo ancho) [mm]";Eje al tubo [mm];Eje a cartela o nervio [mm];Eje al borde de la placa [mm];Entra arandela de 30;Entra cabeza de 24 entre caras
+BC: columna del pórtico;V7;"-82; -38";43,0;33,2;28,0;sí;sí
+BC: columna del pórtico;V7;"-82; +38";43,0;33,2;28,0;sí;sí
+BC: columna del pórtico;V7;"+82; -38";43,0;33,2;28,0;sí;sí
+BC: columna del pórtico;V7;"+82; +38";43,0;33,2;28,0;sí;sí
+BC: columna del pórtico;V8;"-82; -58";50,1;53,2;24,0;sí;sí
+BC: columna del pórtico;V8;"-82; +58";50,0;53,2;24,0;sí;sí
+BC: columna del pórtico;V8;"+82; -58";50,0;53,2;24,0;sí;sí
+BC: columna del pórtico;V8;"+82; +58";50,1;53,2;24,0;sí;sí
+BD: pie de la diagonal T80-05;V7;"-82; -38";0,0;33,2;28,0;no;no
+BD: pie de la diagonal T80-05;V7;"-82; +38";0,0;33,2;28,0;no;no
+BD: pie de la diagonal T80-05;V7;"+82; -38";más de 125;36,3;28,0;sí;sí
+BD: pie de la diagonal T80-05;V7;"+82; +38";más de 125;36,3;28,0;sí;sí
+BD: pie de la diagonal T80-05;V8;"-82; -58";19,0;53,2;24,0;sí;sí
+BD: pie de la diagonal T80-05;V8;"-82; +58";19,1;53,2;24,0;sí;sí
+BD: pie de la diagonal T80-05;V8;"+82; -58";más de 125;53,2;24,0;sí;sí
+BD: pie de la diagonal T80-05;V8;"+82; +58";más de 125;53,2;24,0;sí;sí
+BV: canasto con testera;V7;"-82; -38";43,0;33,2;28,0;sí;sí
+BV: canasto con testera;V7;"-82; +38";43,0;33,2;28,0;sí;sí
+BV: canasto con testera;V7;"+82; -38";43,0;33,2;28,0;sí;sí
+BV: canasto con testera;V7;"+82; +38";43,0;33,2;28,0;sí;sí
+BV: canasto con testera;V8;"-82; -58";50,1;53,2;24,0;sí;sí
+BV: canasto con testera;V8;"-82; +58";50,0;53,2;24,0;sí;sí
+BV: canasto con testera;V8;"+82; -58";50,0;53,2;24,0;sí;sí
+BV: canasto con testera;V8;"+82; +58";50,1;53,2;24,0;sí;sí
