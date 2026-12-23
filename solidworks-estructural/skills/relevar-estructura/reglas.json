@@ -224,7 +224,7 @@
     ],
     [
      "tuya",
-     "Entre los dos perfiles de apoyo va un chaflán de 10 mm."
+     "Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si ahí asoma un perfil transversal más grande y el chaflán no alcanza para esquivarlo, va una muesca. Ejemplo: una columna y un travesaño de 50×50 con un 80×80 que cruza el nudo; el 80 asoma 15 mm y la muesca de 25×25 deja 10 mm libres."
     ],
     [
      "tuya",
@@ -293,8 +293,8 @@
      "Profundidad: 1 mm."
     ],
     [
-     "aprobada",
-     "No se graba donde lo tape un cordón u otra pieza."
+     "tuya",
+     "El grabado sirve para que el operario identifique la pieza suelta contra el plano. No hace falta que se vea una vez armado: puede quedar tapado."
     ]
    ]
   },

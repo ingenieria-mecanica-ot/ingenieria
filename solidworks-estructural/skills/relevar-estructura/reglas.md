@@ -63,7 +63,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **CAR-2.** La cara en ángulo sobresale lo mismo a cada lado del perfil que llega: `a=b`, siempre mayor que cero. Puede ser 10, 20 o 30 mm.
 - **CAR-3.** El valor de `a` se ajusta para que una misma cartela sirva en varios casos.
 - **CAR-4.** El largo de apoyo lo fija la norma en uso; suele ser el lado del perfil: 80 mm en un 80×80, 50 mm en un 50×50.
-- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm.
+- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si ahí asoma un perfil transversal más grande y el chaflán no alcanza para esquivarlo, va una muesca. Ejemplo: una columna y un travesaño de 50×50 con un 80×80 que cruza el nudo; el 80 asoma 15 mm y la muesca de 25×25 deja 10 mm libres.
 - **CAR-6.** Si apoya en un solo perfil, se agregan nervios perpendiculares, se la hace simétrica, o las dos cosas. Simétrica: la forma general más su espejo, en una sola pieza.
 - **CAR-7.** El espesor se pregunta. También se consultan los perfiles disponibles, por si la cartela puede salir de uno.
 - **CAR-8.** Lado máximo que da un tubo: su cara plana, `b-4e`. Un 120×120×6,35 da 94 mm.
@@ -83,7 +83,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **GRA-4.** Paralelo a alguna cara recta de la pieza; nunca en diagonal.
 - **GRA-5.** Mejor pequeño que grande: no llena la pieza.
 - **GRA-6.** Profundidad: 1 mm.
-- **GRA-7.** No se graba donde lo tape un cordón u otra pieza.
+- **GRA-7.** El grabado sirve para que el operario identifique la pieza suelta contra el plano. No hace falta que se vea una vez armado: puede quedar tapado.
 
 ## Códigos y propiedades
 
