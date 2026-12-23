@@ -50,22 +50,24 @@ Cómo escribir los scripts:
 - No borran nada. Dejan un registro con `[OK]`, `[REVISAR]` o `[ERROR]` por pieza.
 - Se entregan completos y se suman al banco (`macros/banco-macros-solidworks.md`).
 
-**Estado (versión 0.1.0):** la lectura de RISA está probada. En SolidWorks 2025 (33.1.2) se probó una sola pieza: un tubo 50×50×3,2 con tres configuraciones. Su script todavía no está en esta carpeta. Falta probar cartelas, bridas, ensambles y el croquis maestro de un ensamble.
+**Estado (versión 0.1.0):** la lectura de RISA está probada. En SolidWorks 2025 (33.1.2) se probaron tubos cuadrados sueltos con `crear_perfil.py`: 50×50×3,2 y 80×80×6,35, entre dos perfiles que pasan, a 90° y en ángulo dentro de un plano. Falta probar cartelas, bridas, ensambles y el croquis maestro de un ensamble.
 
 ### Trabajar rápido
+Tablas de tiempos y trampas: [velocidad.md](velocidad.md). Script de tubos cuadrados con este método: [crear_perfil.py](crear_perfil.py).
+
 Es solo forma de trabajo: no cambia ninguna regla de `reglas.md`. Tiempos medidos el 23 dic 2026 en SolidWorks 2025, mediana de 3 repeticiones.
 
 1. **Una sola sesión de SolidWorks por tarea**, propia y oculta. Abrir y cerrar cuesta 6,6 s; una llamada con la sesión abierta, menos de 1 ms. Si el responsable tiene SolidWorks abierto, no se toca y se avisa.
 2. **Resolver con números antes de abrir SolidWorks:** cortes, cartelas y códigos salen del CSV y un script los modela todos juntos. Nunca una llamada por pieza.
 3. **Sin variables de largo (ARB-6).** El largo sale del croquis maestro: medida entre nudos de RISA, menos los perfiles que pasan y las luces. La medida de RISA cambia por configuración como cota del croquis, cargada sin activar cada una. Tampoco una ecuación por configuración: ahí SolidWorks se cayó dos veces.
-4. **Una sola reconstrucción al final**, con `IModelDocExtension.ForceRebuildAll`. 20 configuraciones: 2,75 s contra 20,1 s, medido con otro método de largos; falta repetirlo con el del punto 3.
+4. **Una sola reconstrucción al final**, con `IModelDocExtension.ForceRebuildAll`. Con el método del punto 3, poner las 20 medidas, reconstruir y guardar tarda 1,98 s, y los 20 largos quedan bien al reabrir.
 5. Durante el modelado, `EnableFeatureTree` y `EnableGraphicsUpdate` en falso, `CommandInProgress` en verdadero y, en croquis con muchas líneas, `AddToDB`. Se restauran siempre en un `finally`. `AddToDB` no crea relaciones automáticas: hay que agregarlas y controlar que el croquis quede totalmente definido.
 6. **Ensambles:** insertar todo junto con `AddComponents3` (50 piezas iguales, 0,41 s), usar patrones y terminar cada módulo antes de pasar al general.
 7. **Controles caros una sola vez, al final:** cerrar, reabrir y releer todas las configuraciones. Un valor correcto antes de guardar no prueba que haya quedado guardado.
 
-Trampas: `EvaluateAll` devuelve -1 aunque ande. `Add3` con `swSpecifyConfiguration` exige incluir la configuración activa. La caja envolvente se oculta con `swViewDispGlobalBBox`; con `BlankSketch` su largo queda congelado.
+Trampas: después de cambiar de configuración se pide de nuevo `GetEquationMgr()`; con el anterior, cambiar una variable y reconstruir hace fallar SolidWorks. `EvaluateAll` devuelve -1 aunque ande. `Add3` con `swSpecifyConfiguration` exige incluir la configuración activa. La caja envolvente se oculta con `swViewDispGlobalBBox`; con `BlankSketch` su largo queda congelado.
 
-Sin medir: ensambles grandes, relaciones de posición, grabado, interferencias y archivos en OneDrive.
+Sin medir: ensambles grandes, relaciones de posición, grabado, interferencias y ensambles en OneDrive.
 
 ## 4. Controlar antes de entregar
 - [ ] Cada eje pasa por su nudo de RISA.
