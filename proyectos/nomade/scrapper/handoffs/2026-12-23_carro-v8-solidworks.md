@@ -1,0 +1,20 @@
+# Handoff 23 dic 2026: carro V8 en SolidWorks y plugin solidworks-estructural
+
+**CONTIENE SUPUESTOS A VERIFICAR:** S-CR1 a S-CR4.
+
+## Estado
+- V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V14 salvo 18 nudos corridos a propósito (D-CR10). Peso: 9155,6 y 9251,1 kg.
+- Los 48 errores de la V7 están resueltos en geometría o definidos (D-CR12). No es una verificación por cálculo: la V8 no sirve todavía para fabricar.
+- Plugin 0.1.0 con las reglas al día: PR 50.
+
+## Dónde está
+- PC DESKTOP: `C:\ingenieria\carro-v8\10.04 - Carro Redler.SLDASM`. Copia en OneDrive `6_Laurus\SOLIDWORKS\carro-v8`, que toma las variables del archivo de esa PC.
+- Medidas, controles y capturas: rama `claude/project-thread-2avns4`, `proyectos/nomade/scrapper/carro/auditoria-v7/`. No fusionar esa rama: duplica las reglas del plugin.
+- Planilla de nudos para RISA: archivos del proyecto, `scrapper/carro/v8/nudos-risa-testera-2336.xlsx`.
+- Visor de uniones: `artefactos/carro-cartelas-v7/`, https://claude.ai/artifact/7ALU4QcismAoj78JRFVcTQ
+
+## Falta
+1. Correr RISA con los 18 nudos en su altura nueva. La testera figura como tubo 160×160×4,8; el cajón real es de 180 × 231 mm.
+2. En otro hilo, no en el del CAD (Fede, 23 dic 20:50 ART): calcular con esa corrida placas de brida, cartelas, nervios y cordones.
+3. Definir el cordón entre alma y ala de la testera.
+4. Decidir si se colocan las tapas de los tubos.
