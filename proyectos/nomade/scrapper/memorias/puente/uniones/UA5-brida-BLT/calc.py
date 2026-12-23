@@ -165,7 +165,12 @@ def lc_borde(px, py, dirx, diry, otros):
 # ------------------------------------------------------------------ flexión de la placa G
 BT = 120.0                                   # cordón 120×120
 EJE_V = G['eje_cordon'][1] - G['C'][1]       # eje del cordón respecto del centro del grupo (−12,5)
-RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54))   # cartela que cruza la línea y su altura en z [mm]
+# Nervio BLT-G3 (D-136): chapa ½″ F-24 de 60 × 120, una bajo el cordón y otra en su cara exterior, en los ejes del cordón. Esquina
+# interior recortada 15 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
+NV = dict(t=12.7, H=60.0, L=120.0, c=15.0, fin=20.0, h=6.0)
+NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'] - (NV['L'] - NV['fin']) / NV['H'] * NV['c'])
+T_CORD = 0.93 * 6.35                        # pared del cordón (AISC B4.2)
+RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']), afuera=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]
 
 
 def modulo(beff, t, hr, tr):
@@ -212,6 +217,19 @@ def flex_G(T):
     return best
 
 
+def nervio(T, lin, fo=0.0):
+    """Nervio G3 bajo la línea `lin`: toma toda la fuerza de los bulones de su franja (camino único, I-UA5-07). Fuerzas por largo [N/mm].
+    qc: filetes contra el cordón (Fz paralela, M normal); qp: filetes contra la placa G; pared: par M en dos medios largos."""
+    pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']]); Tp = np.maximum(T, 0.0)
+    b = EJE_V - BT / 2 - pv if lin == 'abajo' else -BT / 2 - pu; m = b > 1e-6
+    Fz, M = float(Tp[m].sum()), float((Tp[m] * b[m]).sum()); n = NV
+    qv, qm = Fz / (2 * n['Lz']), M / (2 * n['Lz'] ** 2 / 6)
+    qp = Fz / (2 * n['Lp']) + abs(M - Fz * n['ec']) / (2 * n['Lp'] ** 2 / 6)
+    Rk = M / (n['Lz'] / 2)
+    return dict(Fz=Fz, M=M, qv=qv, qm=qm, qc=math.hypot(qv, qm), qp=qp, Rk=Rk, linea=lin,
+                pared=V.placa_long(Rk, BT, T_CORD, B.FY_TUBO, n['t'], n['Lz'] / 2, fo))
+
+
 def flex_UT(T):
     """Base UT: franja entre el filete del borde y la fila de bulones vecina (voladizo de largo e, sin palanca).
     Ancho eficaz = 4 e por bulón (dispersión a 45° a cada lado), tope el tramo recto del borde."""
@@ -236,7 +254,7 @@ def flex_UT(T):
 
 
 # ------------------------------------------------------------------ verificación por combinación
-def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
+def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     nu = B.NU[caso]
     out = {}
     fp = fuerzas_pernos(F, M, rN, sx, sz)
@@ -286,6 +304,12 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
     # flexión de la placa G en las líneas de las caras del cordón (AISC F11; I-UA5-05)
     out['flex_G'] = flex_G(T)
     out['flex_UT'] = flex_UT(T)
+    for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
+        r = nervio(T, lin, fo); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
+                     ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
+                     ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
+            if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])
     # corte de la placa G en su sección bruta (J4.2a), fuerza en el plano completa
     Vtot = math.hypot(*fp['Vt'])
     capg = 1.0 * 0.60 * FY_G * min(G['bG'], G['hG']) * G['tG']
@@ -312,6 +336,13 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
     return out
 
 
+def fop(d, n, lc, bs):
+    """Compresión máxima del cordón en el nudo [MPa] (K1-6), en sus 4 esquinas y con el espesor nominal del modelo."""
+    b = bs['cordon']; e = 0 if b['e'] == 'I' else 4
+    N, _, _, _, My, Mz = d['S'][b['m']][d['LC'].index(lc), e]; x = B.SEC['120X120X6.35']
+    return max(0.0, N * 1e3 / x['A'] + abs(My) * 1e6 / x['Sy'] + abs(Mz) * 1e6 / x['Sz'])
+
+
 def evaluar():
     roz, v2 = D.corridas()
     G_ = {}           # chequeo -> mejor (todas) y mejor sin P40
@@ -327,7 +358,7 @@ def evaluar():
                 F = sum(f for f, m in a.values()) * 1e3
                 M = sum(m for f, m in a.values()) * 1e6
                 Fb = {k: f * 1e3 for k, (f, m) in a.items()}
-                res = chequeos(F, M, rN, Fb, rN, sx, sz, caso)
+                res = chequeos(F, M, rN, Fb, rN, sx, sz, caso, fo=fop(d, n, lc, bs))
                 for k, r in res.items():
                     if k.startswith('_'):
                         continue

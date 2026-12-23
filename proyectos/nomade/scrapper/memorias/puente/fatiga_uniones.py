@@ -78,6 +78,11 @@ def ua5(m, d, lc, n):
     g, u = m.flex_G(T)['sig'], m.flex_UT(T)['sig']                        # una tensión por línea de flexión
     for k in ('arriba', 'abajo', 'adentro', 'afuera'): o[f'Placa BLT-G a flexión, línea {k}'] = (np.array([g.get(k, 0.)]), 'C')
     o['Base BLT-UT a flexión'] = (np.array(list(u.values())), 'C')
+    for lin, w in (('abajo', 'inferior'), ('afuera', 'exterior')):         # nervios G3 (D-136)
+        r = m.nervio(T, lin); n = m.NV; s = np.array([2 * r['qp'] / n['t']])
+        o[f'Filetes nervio {w}–cordón, garganta'] = (np.array([r['qv'], r['qm']])[None] / (.707 * n['h']), 'F')
+        o[f'Filetes nervio {w}–placa, garganta'] = (np.array([r['qp'] / (.707 * n['h'])]), 'F')
+        o[f'Nervio {w} junto a la placa, pie'] = (s, 'C'); o[f'Nervio {w} junto a la placa, raíz'] = (s, 'C2', dict(w=n['h'], tp=n['t']))
     return o
 
 
