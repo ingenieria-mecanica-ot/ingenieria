@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) · unión central · UA-2}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Llave superior ES/HS (UA-2)} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{3}
-\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{4}
+\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -293,11 +293,13 @@ Se verifica la llave superior que une las columnas 80$\times$80$\times$6,35 de l
 
 \textbf{Alcance.} Bulones (corte y deslizamiento), chapas (aplastamiento y desgarro, bloque de corte, flexión, corte, sección neta), filetes chapa--columna (método elástico), separaciones y distancias a borde.
 
-\textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). La fatiga de la unión. No hay piezas roscadas: no aplica el barrido de rosca.
+\textbf{Fuera de alcance.} La pared de la columna bajo la chapa pasante (nudo NS-10, memoria propia) y el empalme del riel (UA-4). No hay piezas roscadas: no aplica el barrido de rosca.
 
 \begin{table}[H]\centering\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
 2 & 22 dic 2026 & Emisión con la carga mínima de diseño y la separación de bulones aceptada (D-131).\\
-3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
+3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\
+4 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small\caption{Normas y documentos.}
 \begin{tabular}{@{}p{3.6cm}p{6.2cm}p{5.4cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
@@ -569,6 +571,8 @@ R_n &= \min(0{,}6F_uA_{nv} + U_{bs}F_uA_{nt};\ 0{,}6F_yA_{gv} + U_{bs}F_uA_{nt})
 \text{DCR} &= \boxed{0{,}044}\ (\text{sin }\phi:\ 0{,}033;\ n = 45{,}3)\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2-4, t.~J2.5 ($k_{ds}=1$); Supuesto S-UA2-1}
 \paso{Control ISO}{Tensión en la garganta contra la admisible ×$\nu$ de t.~10, reducida por $F_y/235$ del tubo (220~MPa).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau_w &= 9{,}5\MPa\qquad \tau_{w,adm}\,\nu = 158{,}7\MPa\qquad U_{ISO} = \boxed{0{,}060}\ (n = 25{,}0)\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.1, t.~10}
 \paso{Chapa junto al filete}{Rotura por corte de la chapa a lo largo de la línea del filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}6\,F_u\,t_{\text{línea}} = 1\,029\,\mathrm{N/mm}\qquad \text{DCR} = \frac{40}{1\,029} = \boxed{0{,}039}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4-4}
+\section{Verificación a fatiga}\label{sec:fat}
+Por el modelo estructural no pasa ninguna fuerza por esta unión: no hay rango de tensión cíclico que verificar (AISC 360-22, apéndice 3, 3.1). La carga mínima usada en la verificación a resistencia es estática.
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize\begin{tabular}{@{}lp{9.6cm}p{3.6cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-UA2-1 & Filetes de 6~mm: ES en sus dos caras y HS en su cara exterior, contra la cara de la columna que mira a la junta, en todo el alto (740~mm). No se cuentan los filetes de la cara interior de HS ni los de la cara exterior de la columna (lado seguro). El CAD no tiene cordones modelados. & A verificar con el plano de soldadura\\

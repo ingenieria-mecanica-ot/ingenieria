@@ -137,12 +137,12 @@
 \DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
 
 % --- Datos del documento
-\newcommand{\Titulo}{Barras del puente recuperador: resistencia}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Titulo}{Barras del puente recuperador: resistencia y fatiga}            % p. ej. Testeras y sistema de traslación
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
-\newcommand{\TituloCorto}{Barras del puente, resistencia} % para el encabezado
+\newcommand{\TituloCorto}{Barras del puente, resistencia y fatiga} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{2}
-\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{3}
+\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -260,6 +260,7 @@ Tubos, axil, flexión, corte y torsión (AISC H1, H3) & 0{,}70 & \cumple\\
 Corte y torsión, todas las barras (AISC G, H3) & 0{,}69 & \cumple\\
 \textbf{Alma del riel bajo la rueda (AISC J10.2)} & 0{,}80 & \cumple\\
 Control ISO 5049-1 §5.3, todas las barras & 0{,}79 & \cumple\\
+Fatiga (AISC 360-22, ap.~3): Riel HEB 120 (cordón superior), metal base & 0{,}77 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -277,18 +278,20 @@ Revisión & \Rev{} --- \FechaRev\\
 \newpage
 
 \section{Objeto, alcance y revisiones}
-Se verifican a resistencia todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
+Se verifican a resistencia y a fatiga todas las barras del reticulado del puente recuperador, con los esfuerzos del modelo estructural.
 \begin{itemize}[nosep]
 \item \textbf{Incluye:} riel HEB 120 (cordón superior), cordón inferior 120$\times$120, diagonales Pratt, montantes, columnas, transversales, cruces, refuerzos de extremo y salientes (grupos \texttt{1\_} del modelo).
 \item \textbf{Combinaciones:} LC 8 a 17 (caso I), 18 a 53 y 97 a 132 (caso II, las últimas con rozamiento de la cinta) y 54 a 68 (caso III). Las LC 69 a 93 (vuelco) y 94 a 96 (servicio) no son de resistencia.
 \item \textbf{Nudos y uniones:} la rotura de la sección neta de los tubos ranurados (D2-2, en las memorias de cada nudo; el cordón inferior, en UA-1) y las chapas, cordones, paredes de tubo en el nudo y bulones tienen su propia memoria (NS-1 a NS-10 y UA-1 a UA-7).
-\item \textbf{Fuera del alcance:} fatiga de las barras; postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
+\item \textbf{Fuera del alcance:} postes de la unión cinta--puente (memoria propia); testeras comerciales; carro del redler; contacto rueda--barra de rodadura y flexión local del ala del riel.
 \end{itemize}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 14 dic 2026 & Emisión.\\
 1 & 22 dic 2026 & Emisión a resistencia según AISC 360-22, con las corridas V23 del modelo estructural.\\
-2 & 22 dic 2026 & Emisión con el alma del riel en los extremos de cada tramo, el alabeo del riel y las diagonales con su largo completo.\\\bottomrule\end{tabular}\end{table}
+2 & 22 dic 2026 & Emisión con el alma del riel en los extremos de cada tramo, el alabeo del riel y las diagonales con su largo completo.\\
+3 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+\bottomrule\end{tabular}\end{table}
 
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
@@ -644,12 +647,89 @@ Salientes 50×50 & M477 · LC 14 (I) · IZQ, tensores & 0{,}094 & 0{,}108\\
 \item En los tubos, el espesor de diseño $0{,}93\,t$ y las esquinas redondeadas bajan la capacidad cerca del 11\,\%. El uso sube en la misma medida.
 \item Control del procedimiento: con las capacidades del modelo, la interacción recalculada reproduce su uso en 426412 casos; con uso del modelo de 0,10 o más, el 99\,\% difiere menos de 0{,}032 y la mayor diferencia es 0{,}145. Donde el modelo da más, se adopta la relación entre ambos valores.
 \end{itemize}
+\section{Verificación a fatiga}\label{sec:fat}
+\textbf{Criterios de cálculo}
+\begin{enumerate}[nosep]
+\item Rige AISC 360-22, apéndice 3; ISO 5049-1 §7 va como control. \hfill\textit{Decisión interna D-122}
+\item Cada punto (barra, chapa, filete o bulón) lleva su propia categoría y su propia tensión. \hfill\textit{Decisión interna D-123}
+\item Cargas de servicio: combinaciones LC~8 a 17 del modelo (caso I) divididas por $\nu = 1{,}5$. \hfill\textit{Decisión interna D-125}
+\item El rango es el máximo menos el mínimo de la tensión en un mismo punto, entre las 7 posiciones del carro, sus simétricas y las diez combinaciones. \hfill\textit{Decisiones internas D-125 y D-127}
+\item Ciclos en la vida útil: $1{,}05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1{,}2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
+\item En las diagonales se toman los esfuerzos normales y de corte del extremo, sin momentos, para las uniones; la tensión de la barra sí incluye los momentos. \hfill\textit{Decisión interna D-107}
+\item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
+\end{enumerate}
+\begin{table}[H]\centering\footnotesize
+\caption{Símbolos de la verificación a fatiga.}
+\begin{tabular}{@{}llp{6.6cm}p{4.6cm}@{}}\toprule
+Símbolo & Unidad & Significado & Origen\\\midrule
+$f_{SR}$ & MPa & Rango de tensión en el punto & Cálculo\\
+$F_{SR}$ & MPa & Rango admisible & AISC 360-22, ap. 3\\
+$F_{TH}$ & MPa & Umbral de la categoría & Tabla A-3.1\\
+$C_f$ & --- & Constante de la categoría & Tabla A-3.1\\
+$n_{SR}$ & --- & Ciclos en la vida útil & Decisión interna D-125\\
+$R_{FIL}$ & --- & Reducción por la raíz del filete (categoría C$''$) & Ec. A-3-6M\\
+$w$, $t_p$ & mm & Cateto del filete y espesor de la chapa & Norma, CAD\\
+$\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering\begin{tikzpicture}[font=\scriptsize]
+\draw[black!40] (-0.01,0) rectangle (11.96,6.24);
+\draw[black!15] (1.56,0)--(1.56,6.24); \node[below] at (1.56,0) {$10^5$};
+\draw[black!15] (6.76,0)--(6.76,6.24); \node[below] at (6.76,0) {$10^6$};
+\draw[black!15] (11.96,0)--(11.96,6.24); \node[below] at (11.96,0) {$10^7$};
+\draw[black!15] (-0.01,0.00)--(11.96,0.00); \node[left] at (-0.01,0.00) {5};
+\draw[black!15] (-0.01,0.90)--(11.96,0.90); \node[left] at (-0.01,0.90) {10};
+\draw[black!15] (-0.01,1.81)--(11.96,1.81); \node[left] at (-0.01,1.81) {20};
+\draw[black!15] (-0.01,3.00)--(11.96,3.00); \node[left] at (-0.01,3.00) {50};
+\draw[black!15] (-0.01,3.90)--(11.96,3.90); \node[left] at (-0.01,3.90) {100};
+\draw[black!15] (-0.01,4.81)--(11.96,4.81); \node[left] at (-0.01,4.81) {200};
+\draw[black!15] (-0.01,6.00)--(11.96,6.00); \node[left] at (-0.01,6.00) {500};
+\draw[thick,black!75] plot coordinates {(0.000,4.766) (0.260,4.716) (0.520,4.666) (0.780,4.616) (1.040,4.566) (1.300,4.516) (1.560,4.466) (1.820,4.416) (2.080,4.366) (2.340,4.316) (2.600,4.266) (2.860,4.216) (3.120,4.166) (3.380,4.116) (3.640,4.066) (3.900,4.016) (4.160,3.966) (4.420,3.917) (4.680,3.867) (4.940,3.817) (5.200,3.767) (5.460,3.717) (5.720,3.667) (5.980,3.617) (6.240,3.567) (6.500,3.517) (6.760,3.467) (7.020,3.417) (7.280,3.367) (7.540,3.317) (7.800,3.267) (8.060,3.217) (8.320,3.167) (8.580,3.117) (8.840,3.067) (9.100,3.017) (9.360,2.967) (9.620,2.918) (9.880,2.868) (10.140,2.818) (10.400,2.768) (10.660,2.718) (10.920,2.668) (11.180,2.618) (11.440,2.568) (11.700,2.518) (11.960,2.468)};
+\node[right] at (11.96,2.47) {E};
+\fill[red!75!black] (7.17,1.87) circle (1.3pt);
+\fill[red!75!black] (7.17,1.82) circle (1.3pt);
+\fill[red!75!black] (7.17,2.05) circle (1.3pt);
+\fill[red!75!black] (7.17,2.05) circle (1.3pt);
+\fill[red!75!black] (7.17,2.40) circle (1.3pt);
+\fill[red!75!black] (7.17,2.38) circle (1.3pt);
+\fill[red!75!black] (7.17,2.54) circle (1.3pt);
+\fill[red!75!black] (1.67,3.41) circle (1.3pt);
+\fill[red!75!black] (1.67,3.24) circle (1.3pt);
+\fill[red!75!black] (7.17,3.05) circle (1.3pt);
+\fill[red!75!black] (7.17,0.58) circle (1.3pt);
+\node[below=9pt] at (5.95,0) {Ciclos $n_{SR}$}; \node[rotate=90] at (-0.96,3.12) {Rango de tensión [MPa]};
+\end{tikzpicture}
+\caption{Rango admisible $F_{SR}$ de cada categoría (AISC 360-22, apéndice 3) y puntos verificados. Los de categoría C$''$ se comparan con su propia ecuación.}\end{figure}
+\begin{table}[H]\centering\footnotesize
+\caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
+\begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
+Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
+\textbf{Riel HEB 120 (cordón superior), metal base} & 4.1 o 7.1 & E & 52 & 17 & $1{,}2\cdot10^6$ & 67 & 0{,}77 & 0{,}99\\
+Refuerzo de extremo 80×80, metal base & 4.1 o 7.1 & E & 35 & 9 & $1{,}2\cdot10^6$ & 67 & 0{,}52 & 0{,}66\\
+Cruces horizontales 50×50, metal base & 4.1 o 7.1 & E & 32 & 13 & $1{,}2\cdot10^6$ & 67 & 0{,}47 & 0{,}61\\
+Diagonales Pratt 80×80, metal base & 4.1 o 7.1 & E & 31 & 9 & $1{,}2\cdot10^6$ & 67 & 0{,}46 & 0{,}59\\
+Montantes 50×50, metal base & 4.1 o 7.1 & E & 68 & 9 & $1{,}05\cdot10^5$ & 152 & 0{,}45 & 0{,}88\\
+Cordón inferior 120×120, metal base & 4.1 o 7.1 & E & 60 & 9 & $1{,}05\cdot10^5$ & 152 & 0{,}40 & 1{,}03\\
+Transversales 80×80, metal base & 4.1 o 7.1 & E & 24 & 10 & $1{,}2\cdot10^6$ & 67 & 0{,}36 & 0{,}49\\
+Cruces verticales 80×80, metal base & 4.1 o 7.1 & E & 24 & 10 & $1{,}2\cdot10^6$ & 67 & 0{,}36 & 0{,}49\\
+Columnas 80×80, metal base & 4.1 o 7.1 & E & 21 & 6 & $1{,}2\cdot10^6$ & 67 & 0{,}31 & 0{,}39\\
+Columnas 50×50, metal base & 4.1 o 7.1 & E & 20 & 5 & $1{,}2\cdot10^6$ & 67 & 0{,}30 & 0{,}37\\
+Salientes 50×50, metal base & 4.1 o 7.1 & E & 8 & 2 & $1{,}2\cdot10^6$ & 67 & 0{,}12 & 0{,}18\\
+\bottomrule\end{tabular}\end{table}
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0{,}66\,F_y} &= 0{,}659 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\chequeo{Riel HEB 120 (cordón superior), metal base}{barra M436, variante tensores}{$51{,}9\MPa$}{$67{,}3\MPa$}{0{,}77}{\okbox}
+\paso{Tensión en los dos estados}{Tensión normal en la misma esquina de la sección, en los dos estados que dan el rango (tracción positiva).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{N}{A} \pm \frac{M_y}{S_y} \pm \frac{M_z}{S_z}\right)\\[2pt]
+f_{máx} &= \frac{1}{1{,}5}\left(-\frac{110\,061}{3\,400} + \frac{0{,}007\cdot10^6}{52\,900} - \frac{0{,}372\cdot10^6}{144\,000}\right) = -23{,}2\MPa\\[2pt]
+f_{mín} &= \frac{1}{1{,}5}\left(-\frac{254\,513}{3\,400} - \frac{0{,}777\cdot10^6}{52\,900} - \frac{3{,}329\cdot10^6}{144\,000}\right) = -75{,}1\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2; esfuerzos: Modelo estructural}
+\paso{Rango y ciclos}{Estados: Izquierda, LC~17; Rueda Izq - Centro Derecho, LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 51{,}9\MPa,\quad f_{SR,quieto} = 17{,}2\MPa = 0{,}33\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango admisible, categoría E (caso 4.1 o 7.1)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{1{,}10}{1{,}2\cdot10^6}\right)^{0{,}333} = \boxed{67{,}3\MPa} \ge F_{TH} = 31\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}
+\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{51{,}9}{67{,}3} = \boxed{0{,}77}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}31,\quad \sigma_D = 76{,}1\MPa,\quad U_{ISO} = \frac{75{,}1}{76{,}1} = 0{,}99\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \section{Conclusiones, supuestos y pendientes}\label{sec:sup}
 \begin{itemize}[nosep]
 \item Todas las barras del puente verifican a resistencia. El riel HEB 120 es el más exigido: $U$ = 0{,}80 en el alma bajo la rueda, en el extremo de un tramo (J10.2), y 0{,}79 como barra comprimida y flexionada (H1).
 \item El tubo más exigido es el del grupo «Cordón inferior 120×120»: $U$ = 0{,}70.
 \item El control ISO 5049-1 queda en 0{,}79 como máximo.
-\item Pendiente: verificación a fatiga de las barras.
+\item A fatiga, el uso mayor es 0{,}77 (Riel HEB 120 (cordón superior), metal base).
 \end{itemize}
 \begin{table}[H]\centering\small
 \caption{Supuestos abiertos.}

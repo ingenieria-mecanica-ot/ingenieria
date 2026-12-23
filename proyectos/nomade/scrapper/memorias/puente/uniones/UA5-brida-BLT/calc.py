@@ -185,7 +185,7 @@ def flex_G(T):
     Tp = np.maximum(T, 0.0)
     lineas = dict(arriba=(pv, EJE_V + BT / 2, 1), abajo=(pv, EJE_V - BT / 2, -1),
                   adentro=(pu, BT / 2, 1), afuera=(pu, -BT / 2, -1))
-    best = None
+    best, todas = None, {}
     for nom, (coord, c0, s) in lineas.items():
         b = s * (coord - c0)
         m = b > 0
@@ -205,8 +205,10 @@ def flex_G(T):
             Z = beff * G['tG'] ** 2 / 4
             cap = 0.9 * FY_G * Z; tipo = 'placa'
         dcr = Mf / cap
+        todas[nom] = Mf / cap * 0.9 * FY_G * (1 if tipo == 'nervio' else 1.5)      # tensión elástica M/S, para fatiga
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=Mf, cap=cap, linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
+    best['sig'] = todas
     return best
 
 
@@ -217,7 +219,7 @@ def flex_UT(T):
     Tp = np.maximum(T, 0.0)
     bordes = dict(abajo=(pv, G['yUT'][0] - G['C'][1]), arriba=(pv, G['yUT'][1] - G['C'][1]),
                   izq=(pu, G['xUT'][0] + 750.0), der=(pu, G['xUT'][1] + 750.0))
-    best = None
+    best, todas = None, {}
     for nom, (coord, c0) in bordes.items():
         e = np.abs(coord - c0)
         m = np.isclose(e, e.min())
@@ -226,8 +228,10 @@ def flex_UT(T):
         Mf = float((Tp[m] * e[m]).sum())
         cap = 0.9 * FY_UT * beff * G['tUT'] ** 2 / 4
         dcr = Mf / cap
+        todas[nom] = dcr * 0.9 * FY_UT * 1.5
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=Mf, cap=cap, borde=nom, e=float(e.min()), beff=beff, n=int(m.sum()))
+    best['sig'] = todas
     return best
 
 

@@ -2,7 +2,7 @@
 La fuerza se refleja como vector y el momento como seudovector, en ejes globales; después se vuelve a los ejes locales de la barra.
 Así, cualquier cálculo de unión o de barra da también las posiciones del carro que el modelo tiene solo del otro lado."""
 import numpy as np
-import nudo as ND
+import nudo as ND, base as B
 
 RF, RM = np.diag([-1.0, 1, 1]), np.diag([1.0, -1, -1])
 TOL = 12.0                                                              # mm entre un nudo y el reflejo de su simétrico
@@ -11,9 +11,9 @@ TOL = 12.0                                                              # mm ent
 def pares(d):
     """{barra: (simétrica, invertida)}; invertida: el extremo I de la barra cae sobre el J de la simétrica."""
     N = {k: np.asarray(v, float)[:3] for k, v in d['N'].items()}
-    por = {}
+    por = {}                                                            # por sección: en el centro el modelo cruza nombres de familia (M7/M630)
     for m, (i, j, s) in d['M'].items():
-        if m in d['S']: por.setdefault(s, []).append((m, N[i], N[j]))
+        if m in d['S']: por.setdefault(B.SHAPE.get(s, s), []).append((m, N[i], N[j]))
     out = {}
     for s, L in por.items():
         A = np.array([[a, b] for _, a, b in L])
@@ -43,7 +43,7 @@ def reflejar(d, P=None):
 
 
 if __name__ == '__main__':
-    import risa, base as B
+    import risa
     for var in (risa.VIG, *[x for x in ('V23_Piston',) if x != risa.VIG]):
         c, i, dd = (risa.corrida(p, var) for p in ('CENTRADO', risa.POS[2], risa.POS[4]))
         P = pares(c); b = [m for m, (_, _, s) in c['M'].items() if s in B.SHAPE and m in c['S']]

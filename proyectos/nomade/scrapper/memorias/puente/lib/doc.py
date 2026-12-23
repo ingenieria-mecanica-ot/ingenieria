@@ -122,20 +122,24 @@ Revisión & \Rev{} --- \FechaRev\\
         self.tx.append(s)
 
     def compilar(self, carpeta, nombre):
-        carpeta = Path(carpeta)
-        carpeta.mkdir(parents=True, exist_ok=True)
-        for f in ('shigley-tikz.sty',):
-            if (REPO / 'plantillas' / f).exists():
-                shutil.copy(REPO / 'plantillas' / f, carpeta / f)
-        if not (carpeta / 'marca').exists() and (REPO / 'plantillas' / 'marca').exists():
-            shutil.copytree(REPO / 'plantillas' / 'marca', carpeta / 'marca')
-        doc = _genero(self.pre + self.port + ''.join(self.tx)) + '\n\\end{document}\n'
-        (carpeta / f'{nombre}.tex').write_text(doc, encoding='utf-8')
-        env = {**os.environ, 'TEXINPUTS': f".:{REPO / 'plantillas'}:"}
-        for _ in range(2):
-            rc = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{nombre}.tex'],
-                                cwd=carpeta, env=env, stdout=subprocess.PIPE, text=True, errors='ignore')
-        err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
-        for ext in ('aux', 'log', 'out', 'toc'):
-            (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
-        return rc.returncode, err
+        import memfatiga
+        return compilar_tex(_genero(memfatiga.insertar(self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n', nombre)), carpeta, nombre)
+
+
+def compilar_tex(doc, carpeta, nombre):
+    carpeta = Path(carpeta)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for f in ('shigley-tikz.sty',):
+        if (REPO / 'plantillas' / f).exists():
+            shutil.copy(REPO / 'plantillas' / f, carpeta / f)
+    if not (carpeta / 'marca').exists() and (REPO / 'plantillas' / 'marca').exists():
+        shutil.copytree(REPO / 'plantillas' / 'marca', carpeta / 'marca')
+    (carpeta / f'{nombre}.tex').write_text(doc, encoding='utf-8')
+    env = {**os.environ, 'TEXINPUTS': f".:{REPO / 'plantillas'}:"}
+    for _ in range(2):
+        rc = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{nombre}.tex'],
+                            cwd=carpeta, env=env, stdout=subprocess.PIPE, text=True, errors='ignore')
+    err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
+    for ext in ('aux', 'log', 'out', 'toc'):
+        (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
+    return rc.returncode, err

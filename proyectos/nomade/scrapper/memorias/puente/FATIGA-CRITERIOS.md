@@ -1,6 +1,6 @@
 # Fatiga del puente: revisión de criterios (17 dic 2026, actualizado el 22 dic)
 
-Estado: **en espera**. No se calcula nada de fatiga hasta que el responsable dé inicio. Antes se termina la resistencia de todo el puente. Este archivo registra lo que planteó el responsable el 17 dic, lo que se leyó ese día y qué cambia respecto de lo hecho. No es una memoria.
+Estado: **criterio aprobado y cálculo hecho** (23 dic 2026), a la espera de dos definiciones: momentos de extremo de las diagonales en fatiga (D-107) y chapas de las juntas de deslizamiento crítico (D-133). Rige la sección «Criterio vigente de ciclos y rango»; las secciones 2 a 6 quedan como antecedente.
 
 Lecturas del 17 dic: ANSI/AISC 360-22, Apéndice 3 completo (3.1 a 3.6) y tabla A-3.1, secciones 1 a 8, en texto. El 22 dic se vieron las figuras de la tabla A-3.1 (páginas impresas 16.1-210 a 16.1-229): los casos de §3 están confirmados contra la figura. ISO 5049-1:1994 §7.1 a §7.3 y textos de la tabla 18 (casos 023, 123, 351 a 354, 451 a 453).
 
@@ -108,7 +108,7 @@ Tope aparte: tensión máxima cíclica hasta $0{,}66F_y$. Para la ISO de control
 
 **Abierto.** (a) Las 7 posiciones pueden no contener el pico local del riel bajo cada rueda ni la cantidad de ruedas que pasan. (b) En los montantes el máximo aparece en una sola posición: falta saber si entre posiciones hay un valor mayor.
 
-## 7. Qué categoría lleva cada cordón y cada bulón (propuesta)
+## 7. Qué categoría lleva cada cordón y cada bulón (aprobada, D-133)
 
 Cada fila es un punto distinto, con su tensión. No se traslada la categoría de una fila a otra.
 
@@ -120,8 +120,8 @@ Cada fila es un punto distinto, con su tensión. No se traslada la categoría de
 | Cordón o columna, en los extremos de la cartela | $N/A + M/W$ **de esa barra**, no la fuerza de la cartela | 7.1, E | 442 o 443 |
 | Cartela contra el tubo, donde tracciona | Normal en el borde de la cartela | 5.7, C (pie) y C″ (raíz) | 452 (K4) con filete |
 | Garganta de ese filete | Corte en la garganta | 8.2, F | Tablas 22 a 24 |
-| Chapa con agujeros, junta pretensada | Neta | 1.5, C | W1 o W2 |
-| Chapas de una junta de deslizamiento crítico | Bruta | 2.1, B | W1 o W2 |
+| Chapa o barra con agujeros, junta pretensada | Neta | 1.5, C | W1 o W2 |
+| Chapas de una junta de deslizamiento crítico | Bruta; de control, neta | 2.1, B; de control 1.5, C | W1 o W2 |
 | Bulón a corte en junta de fricción | No se verifica a fatiga | — | §7.3 |
 | Bulón a tracción (bridas) | Tracción más palanca sobre el área neta | 8.5, G | — |
 

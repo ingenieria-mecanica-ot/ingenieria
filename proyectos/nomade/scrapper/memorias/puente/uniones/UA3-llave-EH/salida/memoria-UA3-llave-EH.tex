@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Unión central del puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Llave inferior E/H (UA-3)} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{3}
-\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{4}
+\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -295,7 +295,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica la llave inferior de las columnas de la unión central del puente (UA-3): una chapa E de 12,7~mm soldada en la columna 80$\times$80 de una mitad entra entre dos chapas H de 6,35~mm soldadas en la columna de la otra mitad; cuatro bulones M20 10.9 pretensados las aprietan en doble corte. Hay dos llaves iguales, una por reticulado.
 \begin{itemize}[nosep]
 \item \textbf{Modos de falla:} bulones (corte, deslizamiento, tracción), chapas (aplastamiento y desgarro, bloque de corte, corte, axial y flexión, sección neta), filetes de las chapas a la columna y pared de la columna.
-\item \textbf{Fuera del alcance:} la junta del cordón (UA-1), la llave superior (UA-2), el empalme del riel (UA-4), las columnas en su tramo libre y la fatiga de la unión.
+\item \textbf{Fuera del alcance:} la junta del cordón (UA-1), la llave superior (UA-2), el empalme del riel (UA-4), las columnas en su tramo libre.
 \end{itemize}
 \begin{figure}[H]\centering\includegraphics[width=0.55\linewidth]{vista.png}
 \caption{Llave E/H en el STEP (lado $x>0$): columna de la mitad E (azul), columna de la mitad H (naranja), chapas H delante de la chapa E.}\end{figure}
@@ -303,7 +303,9 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 \begin{tabular}{@{}llp{10cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 1 & 22 dic 2026 & Emisión con la carga mínima de diseño.\\
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
-3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\\bottomrule\end{tabular}\end{table}
+3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\
+4 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+\bottomrule\end{tabular}\end{table}
 \section{Normas, criterios e interpretaciones}
 \begin{table}[H]\centering\small\caption{Normas aplicadas.}
 \begin{tabular}{@{}p{3.3cm}p{5.4cm}p{6.3cm}@{}}\toprule Norma & Cláusulas & Uso\\\midrule
@@ -545,6 +547,8 @@ Borde máximo E: $12t \le 150$ (J3.6) & 150{,}0 & 35{,}0 & \cumple\\
 Borde máximo H: $12t \le 150$ (J3.6) & 76{,}2 & 35{,}0 & \cumple\\
 Separación máxima $24t \le 300$ (J3.6a) & 152{,}4 & 56{,}0 & \cumple\\
 \bottomrule\end{tabular}\end{table}
+\section{Verificación a fatiga}\label{sec:fat}
+Por el modelo estructural no pasa ninguna fuerza por esta unión: no hay rango de tensión cíclico que verificar (AISC 360-22, apéndice 3, 3.1). La carga mínima usada en la verificación a resistencia es estática.
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{table}[H]\centering\small\begin{tabular}{@{}lp{9.4cm}p{3.8cm}@{}}\toprule ID & Dato & Estado\\\midrule
 S-EH1 & Luz de 1{,}0~mm a cada lado de E en el CAD: se supone que el apriete deja las chapas en contacto firme (AISC J3.11a). & a verificar en el armado\\
