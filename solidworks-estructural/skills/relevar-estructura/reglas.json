@@ -37,6 +37,10 @@
     [
      "aprobada",
      "Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas."
+    ],
+    [
+     "tuya",
+     "En un perfil armado con chapas, como el cajón de la testera, también vale: el centroide real de la sección, calculado con sus chapas, va sobre el eje de RISA. Si una pieza comprada impide moverlo, como la rueda, se avisa y se propone corregir la altura en RISA."
     ]
    ]
   },
@@ -347,6 +351,10 @@
     [
      "tuya",
      "No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano."
+    ],
+    [
+     "tuya",
+     "Sin grabado: piezas de hormigón y bujes redondos."
     ]
    ]
   },

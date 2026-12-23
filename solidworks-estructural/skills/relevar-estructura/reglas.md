@@ -12,6 +12,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **RIS-6.** El alcance se aclara en cada caso. Acá son el puente y el carro del redler; la cinta y el redler son de terceros.
 - **RIS-7.** Si cambia el modelo de RISA, se genera otra versión del CAD.
 - **RIS-8.** Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas.
+- **RIS-9.** En un perfil armado con chapas, como el cajón de la testera, también vale: el centroide real de la sección, calculado con sus chapas, va sobre el eje de RISA. Si una pieza comprada impide moverlo, como la rueda, se avisa y se propone corregir la altura en RISA.
 
 ## Estructura y árbol de operaciones
 
@@ -97,6 +98,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **GRA-5.** Mejor pequeño que grande: no llena la pieza.
 - **GRA-6.** Profundidad: 1 mm.
 - **GRA-7.** No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano.
+- **GRA-8.** Sin grabado: piezas de hormigón y bujes redondos.
 
 ## Códigos y propiedades
 
