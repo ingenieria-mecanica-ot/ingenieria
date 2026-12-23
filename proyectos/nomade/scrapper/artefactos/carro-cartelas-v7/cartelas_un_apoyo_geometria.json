@@ -1,0 +1,3117 @@
+{
+ "unidades": "mm",
+ "sistema": "Origen de cada nudo: el nudo de RISA pasado al CAD (Y del CAD = Y de RISA - 2300). Ejes paralelos a los del CAD: X a lo ancho del carro (perpendicular a los largueros T80-02), Y vertical hacia arriba, Z a lo largo de los largueros.",
+ "tolerancia_de_mallas": "Contornos, ejes, radios y ranuras: de las caras exactas del modelo. Separación de los perfiles: exacta. Separación de otras_piezas y de los perfiles ranurados: medida por muestreo; puede dar hasta 0,5 mm de más.",
+ "nudos": [
+  {
+   "cartela": {
+    "codigo": "G1",
+    "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G1-13",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      0.0,
+      132.0,
+      25.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       -82.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -82.0,
+       0.0
+      ],
+      "hasta": [
+       -92.0,
+       10.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -92.0,
+       10.0
+      ],
+      "hasta": [
+       -92.0,
+       120.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -92.0,
+       120.0
+      ],
+      "hasta": [
+       -54.969,
+       120.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -54.969,
+       120.0
+      ],
+      "hasta": [
+       0.0,
+       65.031
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       65.031
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Pistones",
+   "nudo": "Larguero T80-02, atrás",
+   "origen_en_el_cad": [
+    612.5,
+    700.0,
+    -1850.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T80-02",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       1307.5
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       2640.0
+      ],
+      [
+       0.0,
+       0.0,
+       -25.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-29",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-18",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       357.071,
+       357.071
+      ],
+      "direccion": [
+       0.0,
+       -0.707107,
+       -0.707107
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       636.36,
+       636.36
+      ],
+      [
+       0.0,
+       77.782,
+       77.782
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "punta": [
+      0.0,
+      77.782,
+      77.782
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       0.0,
+       0.707107,
+       -0.707107
+      ],
+      "largo_en_pared_negativa": 56.99,
+      "largo_en_pared_positiva": 54.39
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T50-02",
+     "instancia": "10.04.01.01 - 50x50x3.2-1",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       0.0,
+       0.0
+      ],
+      "direccion": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -40.0,
+       0.0,
+       0.0
+      ],
+      [
+       -1185.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "separacion_a_la_cartela": 42.17
+    },
+    {
+     "codigo": "T50-06",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-3",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -1150.0,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      [
+       0.0,
+       -2260.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 80.62
+    },
+    {
+     "codigo": "T50-12",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-4",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -350.0,
+       350.0
+      ],
+      "direccion": [
+       0.0,
+       -0.707107,
+       0.707107
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -77.782,
+       77.782
+      ],
+      [
+       0.0,
+       -622.218,
+       622.218
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 100.1
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "G1",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G1-8",
+     "caja": [
+      [
+       -3.17,
+       -132.0,
+       25.0
+      ],
+      [
+       3.17,
+       -40.0,
+       145.0
+      ]
+     ],
+     "separacion_a_la_cartela": 80.0
+    },
+    {
+     "codigo": "CP1",
+     "instancia": "10.04.01.04.08 - Contrapeso-1/10.04.01.06 - CP1-7",
+     "caja": [
+      [
+       -1162.5,
+       -393.65,
+       50.0
+      ],
+      [
+       -62.5,
+       -83.65,
+       650.0
+      ]
+     ],
+     "separacion_a_la_cartela": 146.923
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -612.5,
+      86.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -612.5,
+      614.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -612.5,
+      86.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -612.5,
+      614.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      612.5,
+      86.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      612.5,
+      614.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      612.5,
+      86.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      612.5,
+      614.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      86.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      86.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      614.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      614.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      786.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      86.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      86.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      614.0,
+      -1765.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      614.0,
+      -1235.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      786.0,
+      -1765.0
+     ]
+    }
+   ],
+   "copias": "2 copias (Pistones). Iguales en espejo respecto de X."
+  },
+  {
+   "cartela": {
+    "codigo": "G6",
+    "instancia": "10.04.01.04.01 - Portico-2/10.04.01.02 - G6-2",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      40.0,
+      -50.0,
+      0.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       -126.38,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -126.38,
+       0.0
+      ],
+      "hasta": [
+       -126.38,
+       53.01
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -126.38,
+       53.01
+      ],
+      "hasta": [
+       -59.05,
+       126.94
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -59.05,
+       126.94
+      ],
+      "hasta": [
+       80.0,
+       126.94
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       80.0,
+       126.94
+      ],
+      "hasta": [
+       80.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       80.0,
+       0.0
+      ],
+      "hasta": [
+       20.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       20.0,
+       0.0
+      ],
+      "hasta": [
+       10.0,
+       10.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       10.0,
+       10.0
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Tensores",
+   "nudo": "Larguero T80-02 sobre la columna T80-01",
+   "origen_en_el_cad": [
+    612.5,
+    700.0,
+    -750.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T80-01",
+     "instancia": "10.04.01.04.01 - Portico-2/10.04.01.01 - 80x80x6.35-2",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       -275.6,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      [
+       0.0,
+       -511.2,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T80-02",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       207.5
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       1540.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1125.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T80-05",
+     "instancia": "10.04.01.04.01 - Portico-2/10.04.01.01 - 80x80x6.35-4",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       255.682,
+       -280.749,
+       0.0
+      ],
+      "direccion": [
+       -0.67333,
+       0.739342,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       421.791,
+       -463.143,
+       0.0
+      ],
+      [
+       89.574,
+       -98.355,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "punta": [
+      89.574,
+      -98.355,
+      0.0
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       0.739342,
+       0.67333,
+       0.0
+      ],
+      "largo_en_pared_negativa": 65.0,
+      "largo_en_pared_positiva": 65.0
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T50-15",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-9",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -363.241,
+       -207.566
+      ],
+      "direccion": [
+       0.0,
+       -0.868243,
+       -0.496139
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -143.26,
+       -81.863
+      ],
+      [
+       0.0,
+       -583.221,
+       -333.269
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 60.44
+    },
+    {
+     "codigo": "T80-07",
+     "instancia": "10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       -612.5,
+       0.0,
+       0.0
+      ],
+      "direccion": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -40.0,
+       0.0,
+       0.0
+      ],
+      [
+       -1185.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 80.0
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "G11",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G11-1",
+     "caja": [
+      [
+       -3.17,
+       -210.0,
+       -131.0
+      ],
+      [
+       3.17,
+       -40.0,
+       -40.0
+      ]
+     ],
+     "separacion_a_la_cartela": 52.102
+    },
+    {
+     "codigo": "G12",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G12-2",
+     "caja": [
+      [
+       -3.17,
+       -210.0,
+       40.0
+      ],
+      [
+       3.17,
+       -40.0,
+       131.0
+      ]
+     ],
+     "separacion_a_la_cartela": 52.102
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -716.0,
+      626.8,
+      750.0
+     ]
+    }
+   ],
+   "copias": "Nudo de z=-750: 4 copias, 2 por ensamble, en espejo respecto de X. En Pistones falta la cartela G12, que está a 52 mm. El nudo de z=+750 tiene la misma cartela en espejo, pero otros vecinos: va aparte."
+  },
+  {
+   "cartela": {
+    "codigo": "G6",
+    "instancia": "10.04.01.04.01 - Portico-1/10.04.01.02 - G6-1",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      40.0,
+      -50.0,
+      0.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       -126.38,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -126.38,
+       0.0
+      ],
+      "hasta": [
+       -126.38,
+       53.01
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -126.38,
+       53.01
+      ],
+      "hasta": [
+       -59.05,
+       126.94
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       -59.05,
+       126.94
+      ],
+      "hasta": [
+       80.0,
+       126.94
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       80.0,
+       126.94
+      ],
+      "hasta": [
+       80.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       80.0,
+       0.0
+      ],
+      "hasta": [
+       20.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       20.0,
+       0.0
+      ],
+      "hasta": [
+       10.0,
+       10.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       10.0,
+       10.0
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Tensores",
+   "nudo": "Larguero T80-02, el nudo del otro extremo (z = +750)",
+   "origen_en_el_cad": [
+    612.5,
+    700.0,
+    750.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T80-09",
+     "instancia": "10.04.01.04.01 - Portico-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       -275.6,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      [
+       0.0,
+       -511.2,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T80-02",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       -1292.5
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       40.0
+      ],
+      [
+       0.0,
+       0.0,
+       -2625.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T80-05",
+     "instancia": "10.04.01.04.01 - Portico-1/10.04.01.01 - 80x80x6.35-3",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       255.682,
+       -280.749,
+       0.0
+      ],
+      "direccion": [
+       -0.67333,
+       0.739342,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       421.791,
+       -463.143,
+       0.0
+      ],
+      [
+       89.574,
+       -98.355,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "punta": [
+      89.574,
+      -98.355,
+      0.0
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       0.739342,
+       0.67333,
+       0.0
+      ],
+      "largo_en_pared_negativa": 65.0,
+      "largo_en_pared_positiva": 65.0
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T50-07",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-5",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       372.012,
+       -584.59
+      ],
+      "direccion": [
+       0.0,
+       -0.536875,
+       0.843661
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       662.687,
+       -1041.366
+      ],
+      [
+       0.0,
+       81.337,
+       -127.815
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 133.62
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "EN2",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EN2-1",
+     "caja": [
+      [
+       12.9,
+       50.01,
+       -158.13
+      ],
+      [
+       28.78,
+       460.65,
+       158.26
+      ]
+     ],
+     "separacion_a_la_cartela": 23.278
+    },
+    {
+     "codigo": "EN1",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.05 - EN1-1",
+     "caja": [
+      [
+       -7.94,
+       -240.0,
+       -255.67
+      ],
+      [
+       7.94,
+       181.48,
+       75.0
+      ]
+     ],
+     "separacion_a_la_cartela": 32.062
+    },
+    {
+     "codigo": "EP1",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EP1-1",
+     "caja": [
+      [
+       -51.62,
+       80.0,
+       -20.0
+      ],
+      [
+       58.37,
+       120.0,
+       20.0
+      ]
+     ],
+     "separacion_a_la_cartela": 50.0
+    },
+    {
+     "codigo": "EN3",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EN3-1",
+     "caja": [
+      [
+       -31.55,
+       50.0,
+       -50.0
+      ],
+      [
+       -12.5,
+       185.3,
+       50.61
+      ]
+     ],
+     "separacion_a_la_cartela": 56.414
+    },
+    {
+     "codigo": "EN14",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EN14-1",
+     "caja": [
+      [
+       28.77,
+       78.58,
+       -140.68
+      ],
+      [
+       88.77,
+       259.73,
+       -26.93
+      ]
+     ],
+     "separacion_a_la_cartela": 60.83
+    },
+    {
+     "codigo": "EN14",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EN14-2",
+     "caja": [
+      [
+       28.77,
+       116.58,
+       -74.86
+      ],
+      [
+       88.77,
+       297.73,
+       38.89
+      ]
+     ],
+     "separacion_a_la_cartela": 89.343
+    },
+    {
+     "codigo": "EN4",
+     "instancia": "10.04.01.04.09 - Enganches Redler-1/10.04.01.05 - EN4-1",
+     "caja": [
+      [
+       -12.5,
+       169.65,
+       -44.34
+      ],
+      [
+       12.9,
+       185.35,
+       45.7
+      ]
+     ],
+     "separacion_a_la_cartela": 142.62
+    },
+    {
+     "codigo": "10.06.02.08 - Cartela brida mando",
+     "instancia": "10.06 - Redler-1/10.06.02 - Cabezal de mando-1/10.06.02.08 - Cartela brida mando-2",
+     "caja": [
+      [
+       -112.5,
+       -934.99,
+       -576.69
+      ],
+      [
+       -103.0,
+       1453.11,
+       1032.12
+      ]
+     ],
+     "separacion_a_la_cartela": 143.0
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      716.0,
+      626.8,
+      -750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      716.0,
+      626.8,
+      750.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -716.0,
+      626.8,
+      750.0
+     ]
+    }
+   ],
+   "copias": "Nudo de z=+750: 4 copias, 2 por ensamble, en espejo respecto de X. La columna es T80-09 en vez de T80-01, y hay enganches (EN, EP) cerca."
+  },
+  {
+   "cartela": {
+    "codigo": "G10",
+    "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G10-14",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      0.0,
+      -25.0,
+      -117.0
+     ],
+     "u": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "v": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "normal": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       82.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       82.0,
+       0.0
+      ],
+      "hasta": [
+       92.0,
+       -10.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       92.0,
+       -10.0
+      ],
+      "hasta": [
+       92.0,
+       -120.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       92.0,
+       -120.0
+      ],
+      "hasta": [
+       68.253,
+       -120.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       68.253,
+       -120.0
+      ],
+      "hasta": [
+       0.0,
+       -51.747
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       -51.747
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Pistones",
+   "nudo": "Cabeza de la columna T50-24",
+   "origen_en_el_cad": [
+    612.5,
+    1400.0,
+    -1150.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T50-24",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-1",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -342.5,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -25.0,
+       0.0
+      ],
+      [
+       0.0,
+       -660.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-29",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-18",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -342.929,
+       -342.929
+      ],
+      "direccion": [
+       0.0,
+       -0.707107,
+       -0.707107
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -63.64,
+       -63.64
+      ],
+      [
+       0.0,
+       -622.218,
+       -622.218
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "punta": [
+      0.0,
+      -63.64,
+      -63.64
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       0.0,
+       -0.707107,
+       0.707107
+      ],
+      "largo_en_pared_negativa": 53.57,
+      "largo_en_pared_positiva": 67.48
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T50-05",
+     "instancia": "10.04.01.04.06 - Piso Torre-1/10.04.01.01 - 50x50x3.2-2",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       0.0,
+       0.0
+      ],
+      "direccion": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       25.0,
+       0.0,
+       0.0
+      ],
+      [
+       -1250.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "separacion_a_la_cartela": 9.7
+    },
+    {
+     "codigo": "T50-30",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-7",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       425.0
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       825.0
+      ],
+      [
+       0.0,
+       0.0,
+       25.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 50.99
+    },
+    {
+     "codigo": "T50-10",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-6",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -342.427,
+       391.345
+      ],
+      "direccion": [
+       0.0,
+       -0.658505,
+       0.752577
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -63.875,
+       73.0
+      ],
+      [
+       0.0,
+       -620.979,
+       709.691
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 81.54
+    },
+    {
+     "codigo": "T50-23",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-23",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -358.438,
+       -204.822,
+       0.0
+      ],
+      "direccion": [
+       0.868243,
+       0.496139,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -600.097,
+       -342.912,
+       0.0
+      ],
+      [
+       -116.779,
+       -66.731,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      -0.496139,
+      0.868243,
+      0.0
+     ],
+     "separacion_a_la_cartela": 101.38
+    },
+    {
+     "codigo": "T50-22",
+     "instancia": "10.04.01.04.06 - Piso Torre-1/10.04.01.01 - 50x50x3.2-7",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -350.07,
+       0.0,
+       228.617
+      ],
+      "direccion": [
+       0.837271,
+       0.0,
+       -0.546789
+      ]
+     },
+     "extremos": [
+      [
+       -598.83,
+       0.0,
+       391.073
+      ],
+      [
+       -101.31,
+       0.0,
+       66.161
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 132.43
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "G13",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.02 - G13-17",
+     "caja": [
+      [
+       -172.5,
+       -117.0,
+       -3.17
+      ],
+      [
+       -25.0,
+       -25.0,
+       3.17
+      ]
+     ],
+     "separacion_a_la_cartela": 30.912
+    },
+    {
+     "codigo": "G8",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G8-7",
+     "caja": [
+      [
+       -3.17,
+       -117.0,
+       25.0
+      ],
+      [
+       3.17,
+       -25.0,
+       145.0
+      ]
+     ],
+     "separacion_a_la_cartela": 50.0
+    },
+    {
+     "codigo": "G5",
+     "instancia": "10.04.01.04.06 - Piso Torre-1/10.04.01.02 - G5-4",
+     "caja": [
+      [
+       -172.5,
+       -3.17,
+       25.0
+      ],
+      [
+       -25.0,
+       3.17,
+       117.0
+      ]
+     ],
+     "separacion_a_la_cartela": 68.013
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -612.5,
+      1315.0,
+      -1221.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      612.5,
+      1315.0,
+      -1221.0
+     ]
+    }
+   ],
+   "copias": "2 copias (Pistones). La cartela y los perfiles que toca son iguales en espejo respecto de X. T50-22 y T50-23 (a más de 100 mm) están solo del lado X+."
+  },
+  {
+   "cartela": {
+    "codigo": "G2",
+    "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.02 - G2-23",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      -117.0,
+      -25.0,
+      0.0
+     ],
+     "u": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "v": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       67.0,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       67.0,
+       0.0
+      ],
+      "hasta": [
+       67.0,
+       -15.0
+      ]
+     },
+     {
+      "tipo": "arco",
+      "desde": [
+       67.0,
+       -15.0
+      ],
+      "hasta": [
+       77.0,
+       -25.0
+      ],
+      "centro": [
+       77.0,
+       -15.0
+      ],
+      "radio": 10.0
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       77.0,
+       -25.0
+      ],
+      "hasta": [
+       92.0,
+       -25.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       92.0,
+       -25.0
+      ],
+      "hasta": [
+       92.0,
+       -115.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       92.0,
+       -115.0
+      ],
+      "hasta": [
+       46.531,
+       -115.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       46.531,
+       -115.0
+      ],
+      "hasta": [
+       0.0,
+       -79.374
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       -79.374
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Tensores",
+   "nudo": "Fondo del canasto, adelante",
+   "origen_en_el_cad": [
+    612.5,
+    0.0,
+    -1150.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T50-02",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-4",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       0.0,
+       0.0
+      ],
+      "direccion": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -40.0,
+       0.0,
+       0.0
+      ],
+      [
+       -1185.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-16",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-12",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -800.0,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      [
+       0.0,
+       -1560.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-18",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-17",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -332.955,
+       -434.88,
+       0.0
+      ],
+      "direccion": [
+       0.607911,
+       0.794006,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -600.864,
+       -784.802,
+       0.0
+      ],
+      [
+       -65.046,
+       -84.959,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "punta": [
+      -65.046,
+      -84.959,
+      0.0
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       -0.794006,
+       0.607911,
+       0.0
+      ],
+      "largo_en_pared_negativa": 48.1,
+      "largo_en_pared_positiva": 48.1
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T80-03",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       -200.225
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       274.55
+      ],
+      [
+       0.0,
+       0.0,
+       -675.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 10.0
+    },
+    {
+     "codigo": "T50-17",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-13",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       350.0,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       660.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 69.64
+    },
+    {
+     "codigo": "T50-14",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-10",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       350.0,
+       0.0
+      ],
+      "direccion": [
+       -0.868243,
+       0.496139,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -116.779,
+       66.731,
+       0.0
+      ],
+      [
+       -1108.221,
+       633.269,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 71.08
+    },
+    {
+     "codigo": "T50-12",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-4",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       350.0,
+       -350.0
+      ],
+      "direccion": [
+       0.0,
+       -0.707107,
+       0.707107
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       622.218,
+       -622.218
+      ],
+      [
+       0.0,
+       77.782,
+       -77.782
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 127.91
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "CP1",
+     "instancia": "10.04.01.04.08 - Contrapeso-1/10.04.01.06 - CP1-5",
+     "caja": [
+      [
+       -1162.5,
+       -313.65,
+       -650.0
+      ],
+      [
+       -62.5,
+       -3.65,
+       -50.0
+      ]
+     ],
+     "separacion_a_la_cartela": 46.825
+    },
+    {
+     "codigo": "G3",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.02 - G3-23",
+     "caja": [
+      [
+       -173.0,
+       25.0,
+       -3.17
+      ],
+      [
+       -25.0,
+       116.5,
+       3.17
+      ]
+     ],
+     "separacion_a_la_cartela": 50.0
+    },
+    {
+     "codigo": "CP1",
+     "instancia": "10.04.01.04.08 - Contrapeso-1/10.04.01.06 - CP1-6",
+     "caja": [
+      [
+       -1162.5,
+       -3.65,
+       -650.0
+      ],
+      [
+       -62.5,
+       306.35,
+       -50.0
+      ]
+     ],
+     "separacion_a_la_cartela": 62.471
+    },
+    {
+     "codigo": "G14",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G14-3",
+     "caja": [
+      [
+       -3.17,
+       40.0,
+       25.0
+      ],
+      [
+       3.17,
+       187.5,
+       117.0
+      ]
+     ],
+     "separacion_a_la_cartela": 86.881
+    },
+    {
+     "codigo": "G1",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G1-9",
+     "caja": [
+      [
+       -3.17,
+       40.0,
+       -145.0
+      ],
+      [
+       3.17,
+       132.0,
+       -25.0
+      ]
+     ],
+     "separacion_a_la_cartela": 87.108
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -541.5,
+      -82.5,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      541.5,
+      -82.5,
+      -1850.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      541.5,
+      -82.5,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -541.5,
+      -82.5,
+      -1850.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -541.5,
+      -82.5,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      541.5,
+      -82.5,
+      -1850.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      541.5,
+      -82.5,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -541.5,
+      -82.5,
+      -1850.0
+     ]
+    }
+   ],
+   "copias": "Solo este nudo medido. En las copias del fondo de atrás el larguero T80-03 está cortado y no asoma."
+  },
+  {
+   "cartela": {
+    "codigo": "G3",
+    "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.02 - G3-24",
+    "espesor": 6.35,
+    "plano_medio": {
+     "origen": [
+      -173.0,
+      25.0,
+      0.0
+     ],
+     "u": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "v": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "contorno_uv": [
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       0.0
+      ],
+      "hasta": [
+       38.075,
+       0.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       38.075,
+       0.0
+      ],
+      "hasta": [
+       91.5,
+       30.529
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       91.5,
+       30.529
+      ],
+      "hasta": [
+       91.5,
+       148.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       91.5,
+       148.0
+      ],
+      "hasta": [
+       25.0,
+       148.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       25.0,
+       148.0
+      ],
+      "hasta": [
+       25.0,
+       133.0
+      ]
+     },
+     {
+      "tipo": "arco",
+      "desde": [
+       25.0,
+       133.0
+      ],
+      "hasta": [
+       15.0,
+       123.0
+      ],
+      "centro": [
+       15.0,
+       133.0
+      ],
+      "radio": 10.0
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       15.0,
+       123.0
+      ],
+      "hasta": [
+       0.0,
+       123.0
+      ]
+     },
+     {
+      "tipo": "recta",
+      "desde": [
+       0.0,
+       123.0
+      ],
+      "hasta": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "ensamble": "Tensores",
+   "nudo": "Larguero T80-02 con el travesaño T50-02",
+   "origen_en_el_cad": [
+    612.5,
+    700.0,
+    -1150.0
+   ],
+   "perfiles": [
+    {
+     "codigo": "T50-02",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-5",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       0.0,
+       0.0
+      ],
+      "direccion": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -40.0,
+       0.0,
+       0.0
+      ],
+      [
+       -1185.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-03",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-12",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       707.5,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       1375.0,
+       0.0
+      ],
+      [
+       0.0,
+       40.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 0.0
+    },
+    {
+     "codigo": "T50-14",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-11",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -612.5,
+       350.0,
+       0.0
+      ],
+      "direccion": [
+       -0.868243,
+       0.496139,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -116.779,
+       66.731,
+       0.0
+      ],
+      [
+       -1108.221,
+       633.269,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "punta": [
+      -116.779,
+      66.731,
+      0.0
+     ],
+     "ranura": {
+      "ancho": 7.35,
+      "direccion_lateral": [
+       -0.496139,
+       -0.868243,
+       0.0
+      ],
+      "largo_en_pared_negativa": 48.5,
+      "largo_en_pared_positiva": 48.5
+     },
+     "separacion_a_la_cartela": 0.5
+    },
+    {
+     "codigo": "T80-02",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 80x80x6.35-1",
+     "b": 80.0,
+     "espesor": 6.35,
+     "radio_exterior": 12.7,
+     "radio_interior": 6.35,
+     "eje": {
+      "punto": [
+       0.0,
+       0.0,
+       607.5
+      ],
+      "direccion": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       0.0,
+       1940.0
+      ],
+      [
+       0.0,
+       0.0,
+       -725.0
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 10.0
+    },
+    {
+     "codigo": "T50-17",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-13",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -350.0,
+       0.0
+      ],
+      "direccion": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      [
+       0.0,
+       -660.0,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "separacion_a_la_cartela": 69.64
+    },
+    {
+     "codigo": "T50-23",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.01 - 50x50x3.2-21",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       -358.438,
+       -204.822,
+       0.0
+      ],
+      "direccion": [
+       0.868243,
+       0.496139,
+       0.0
+      ]
+     },
+     "extremos": [
+      [
+       -600.097,
+       -342.912,
+       0.0
+      ],
+      [
+       -116.779,
+       -66.731,
+       0.0
+      ]
+     ],
+     "normal_cara": [
+      -0.496139,
+      0.868243,
+      0.0
+     ],
+     "separacion_a_la_cartela": 70.03
+    },
+    {
+     "codigo": "T50-19",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-10",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       207.308,
+       236.923
+      ],
+      "direccion": [
+       0.0,
+       -0.658505,
+       -0.752577
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       335.595,
+       383.537
+      ],
+      [
+       0.0,
+       79.021,
+       90.309
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 70.92
+    },
+    {
+     "codigo": "T50-21",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.01 - 50x50x3.2-14",
+     "b": 50.0,
+     "espesor": 3.175,
+     "radio_exterior": 6.35,
+     "radio_interior": 3.175,
+     "eje": {
+      "punto": [
+       0.0,
+       -204.875,
+       -204.875
+      ],
+      "direccion": [
+       0.0,
+       0.707107,
+       0.707107
+      ]
+     },
+     "extremos": [
+      [
+       0.0,
+       -331.969,
+       -331.969
+      ],
+      [
+       0.0,
+       -77.782,
+       -77.782
+      ]
+     ],
+     "normal_cara": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "separacion_a_la_cartela": 127.9
+    }
+   ],
+   "otras_piezas": [
+    {
+     "codigo": "G9",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G9-11",
+     "caja": [
+      [
+       -3.17,
+       40.0,
+       25.0
+      ],
+      [
+       3.17,
+       132.0,
+       145.0
+      ]
+     ],
+     "separacion_a_la_cartela": 30.912
+    },
+    {
+     "codigo": "G3",
+     "instancia": "10.04.01.04.03 - Canasto-1/10.04.01.02 - G3-25",
+     "caja": [
+      [
+       -173.0,
+       -116.5,
+       -3.17
+      ],
+      [
+       -25.0,
+       -25.0,
+       3.17
+      ]
+     ],
+     "separacion_a_la_cartela": 50.0
+    },
+    {
+     "codigo": "G1",
+     "instancia": "10.04.01.04.05 - Lateral-1/10.04.01.02 - G1-10",
+     "caja": [
+      [
+       -3.17,
+       -132.0,
+       -145.0
+      ],
+      [
+       3.17,
+       -40.0,
+       -25.0
+      ]
+     ],
+     "separacion_a_la_cartela": 87.108
+    },
+    {
+     "codigo": "CP1",
+     "instancia": "10.04.01.04.08 - Contrapeso-1/10.04.01.06 - CP1-7",
+     "caja": [
+      [
+       -1162.5,
+       -393.65,
+       -650.0
+      ],
+      [
+       -62.5,
+       -83.65,
+       -50.0
+      ]
+     ],
+     "separacion_a_la_cartela": 127.564
+    }
+   ],
+   "instancias": [
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -513.5,
+      70.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -513.5,
+      770.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      513.5,
+      70.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -513.5,
+      629.3,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      513.5,
+      770.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      513.5,
+      629.3,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      -513.5,
+      770.7,
+      -350.0
+     ]
+    },
+    {
+     "ensamble": "Tensores",
+     "centro": [
+      513.5,
+      770.7,
+      -350.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -513.5,
+      70.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -513.5,
+      770.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      513.5,
+      70.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -513.5,
+      629.3,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      513.5,
+      770.7,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      513.5,
+      629.3,
+      -1150.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      -513.5,
+      770.7,
+      -350.0
+     ]
+    },
+    {
+     "ensamble": "Pistones",
+     "centro": [
+      513.5,
+      770.7,
+      -350.0
+     ]
+    }
+   ],
+   "copias": "Solo este nudo medido."
+  }
+ ]
+}

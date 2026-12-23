@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartelas G1, G6 y G10 del carro</title>
+<style>%%CSS%%
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par .v{height:430px;border:1px solid var(--line);border-radius:8px;background:var(--panel);touch-action:none;cursor:grab;overflow:hidden}
+.par h3{margin:0 0 6px}.v canvas{display:block}#txt{margin-top:12px}
+#op button[aria-pressed=true]{background:var(--piece);color:var(--panel);border-color:var(--piece)}
+@media (max-width:640px){.par{grid-template-columns:1fr}.par .v{height:300px}}
+</style></head><body><div class="wrap">
+<header><div class="top"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,%%LOGO%%"><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
+<h1>Carro del redler, V7: cartelas en un solo perfil</h1>
+<div class="sub">G1, G6 y G10 · HOY y PROPUESTA con las medidas reales del modelo · 23 dic 2026</div></header>
+<section><div class="row" id="op" style="margin:12px 0"></div>
+<div class="par"><div><h3>HOY</h3><div class="v" id="a" role="img" aria-label="Nudo como está hoy en la V7, en 3D"></div></div><div><h3>PROPUESTA</h3><div class="v" id="b" role="img" aria-label="Nudo con la propuesta, en 3D"></div></div></div>
+<p class="small" style="margin-top:8px">Arrastrá para girar y usá la rueda para acercar; las dos vistas se mueven juntas. En color, la cartela y los nervios. La línea de trazos es el eje de la diagonal. No se dibujan la ranura, los cordones ni las piezas vecinas que no son perfiles.</p>
+<div id="txt"></div></section>
+<section><h2>Falta para cerrar</h2><div class="box" style="padding:12px 16px"><p>Calcular el espesor y la soldadura de las cartelas y de los nervios. Los 6,35 mm son el espesor de hoy, sin verificar. El largo de los nervios y los 10 mm libres en la punta del larguero son propuesta.</p></div></section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D=%%DATOS%%,id=x=>document.getElementById(x);
+const T={
+G1:['G1 · pie de la diagonal',"Pistones, 2 copias en espejo. Une el pie de la diagonal T50-29 con el larguero T80-02.",[
+ ['Forma','a y b distintos: 5 y 23 mm','Simétrica, con a = b = 20 mm'],['Apoyo sobre el larguero','110 mm','163 mm'],['Del eje de la diagonal al centro del apoyo','50 mm','27 mm'],['Nervios','No tiene','Uno de cada lado, de 24 × 50 mm']],
+ 'No se puede centrar del todo: el larguero termina 65 mm después del eje. Entre el nervio y la diagonal quedan 18 mm: hay que confirmar que entre la torcha.'],
+G6:['G6 · diagonal grande',"Tensores y Pistones, 4 copias en cada uno. Une la cabeza de la diagonal T80-05 con el larguero T80-02 y la columna, por la misma cara.",[
+ ['Forma','a = b = 10 mm','Igual: la cartela no cambia'],['Nervios','No tiene','Uno de cada lado, de 80 × 80 mm, sobre el costado del larguero'],['Lugar libre',"—",'53 mm hasta la diagonal; 32 mm hasta la pieza vecina más cercana']],
+ 'El mismo nervio entra en los nudos de los dos extremos. Va 15 mm por debajo del eje del larguero, porque el eje de la diagonal cae justo en la junta entre los dos tubos y ahí no se puede soldar.'],
+G10:['G10 · cabeza de la diagonal',"Pistones, 2 copias en espejo. Une la cabeza de la diagonal T50-29 con la columna T50-24.",[
+ ['Forma','a y b distintos: 3 y 43 mm','a = b = 20 mm; sube sobre el travesaño T50-05'],['Apoyo','110 mm, solo en la columna','149 mm, entre la columna y el travesaño'],['Del eje de la diagonal al centro del apoyo','65 mm, fuera del apoyo','35 mm, dentro del apoyo'],['Nervios','No tiene','Uno de cada lado, sobre el travesaño: 50 × 40 mm hacia adentro y 20 × 40 mm hacia afuera']],
+ 'Los nervios van sobre el travesaño y no sobre la columna, donde entraban solo 15 mm por lado. El de afuera es más corto porque ahí termina el travesaño.']};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let vis=[],act='G1',az=0,el=0,dist=900;
+const V=(a)=>new THREE.Vector3(...a);
+function tubo(p){const A=V(p.x[0]),B=V(p.x[1]),d=B.clone().sub(A),L=d.length();d.normalize();
+ // recorte a 330 mm del nudo
+ const t0=-A.dot(d),a=Math.max(0,t0-330),b=Math.min(L,t0+330);
+ const f=(s,h,r)=>{h-=0;s.moveTo(-h+r,-h);s.lineTo(h-r,-h);s.absarc(h-r,-h+r,r,-Math.PI/2,0);s.lineTo(h,h-r);s.absarc(h-r,h-r,r,0,Math.PI/2);s.lineTo(-h+r,h);s.absarc(-h+r,h-r,r,Math.PI/2,Math.PI);s.lineTo(-h,-h+r);s.absarc(-h+r,-h+r,r,Math.PI,Math.PI*1.5);return s};
+ const s=f(new THREE.Shape(),p.b/2,p.r);s.holes.push(f(new THREE.Path(),p.b/2-p.e,p.r-p.e));
+ const g=new THREE.ExtrudeGeometry(s,{depth:b-a,bevelEnabled:false,curveSegments:6}),n=V(p.n).normalize(),m=new THREE.Matrix4().makeBasis(n,d.clone().cross(n),d);
+ m.setPosition(A.addScaledVector(d,a));return g.applyMatrix4(m)}
+function placa(q){const s=new THREE.Shape(q.p.map(c=>new THREE.Vector2(...c))),g=new THREE.ExtrudeGeometry(s,{depth:q.e,bevelEnabled:false}),u=V(q.u),v=V(q.v),w=u.clone().cross(v);
+ return g.applyMatrix4(new THREE.Matrix4().makeBasis(u,v,w).setPosition(V(q.o).addScaledVector(w,-q.e/2)))}
+function vista(el_){const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,5000),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));el_.append(rd.domElement);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x7a8088,.95));const l=new THREE.DirectionalLight(0xffffff,.55);sc.add(l);const gr=new THREE.Group();sc.add(gr);
+ const o={el:el_,sc,cam,rd,gr,l,ver(){const c=Math.cos(el);cam.position.set(dist*c*Math.sin(az),dist*Math.sin(el),dist*c*Math.cos(az)).add(o.c);cam.lookAt(o.c);l.position.copy(cam.position).add(new THREE.Vector3(200,500,100));rd.render(sc,cam)},
+  tam(){const w=el_.clientWidth,h=el_.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();o.ver()}};o.c=new THREE.Vector3();return o}
+function armar(){const d=D[act];['hoy','pro'].forEach((k,i)=>{const o=vis[i];o.gr.traverse(x=>{x.geometry&&x.geometry.dispose()});o.gr.clear();
+  const mete=(g,col,op)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op}));o.gr.add(m);o.gr.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:css('--ink'),transparent:true,opacity:.55})))};
+  d.pf.forEach(p=>mete(tubo(p),0xaab0ae,1));d[k].forEach(q=>mete(placa(q),css('--piece'),1));
+  const q=d.pf.find(p=>p.c===(act==='G6'?'T80-05':'T50-29')),A=V(q.x[0]),B=V(q.x[1]),e=A.clone().sub(B).normalize(),P=A.length()<B.length()?A:B,s=P.clone().normalize();
+  const g=new THREE.BufferGeometry().setFromPoints([V([0,0,0]),s.multiplyScalar(420)]),ln=new THREE.Line(g,new THREE.LineDashedMaterial({color:css('--bad'),dashSize:14,gapSize:7,depthTest:false}));ln.computeLineDistances();ln.renderOrder=9;o.gr.add(ln);
+  const bx=new THREE.Box3().setFromPoints(d.pro.flatMap(q=>q.p.map(c=>V(q.o).addScaledVector(V(q.u),c[0]).addScaledVector(V(q.v),c[1]))));bx.getCenter(o.c);o.ver()});
+ const t=T[act];id('txt').innerHTML=`<p>${t[1]}</p><div class="tbl"><table><thead><tr><th></th><th>HOY</th><th>PROPUESTA</th></tr></thead><tbody>${t[2].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:10px">${t[3]}</p>`;
+ document.querySelectorAll('#op button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===act))}
+function elegir(k){act=k;const f=D[k].frente;az=Math.atan2(f[0],f[2]);el=Math.atan2(f[1],Math.hypot(f[0],f[2]));dist=720;armar()}
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=T[k][0];b.onclick=()=>elegir(k);id('op').append(b)});
+if(window.THREE){vis=[vista(id('a')),vista(id('b'))];
+ vis.forEach(o=>{let q=null;const e=o.el;e.addEventListener('pointerdown',x=>{q=[x.clientX,x.clientY];e.setPointerCapture(x.pointerId)});
+  e.addEventListener('pointermove',x=>{if(!q)return;az-=(x.clientX-q[0])*.008;el=Math.max(-1.5,Math.min(1.5,el+(x.clientY-q[1])*.008));q=[x.clientX,x.clientY];vis.forEach(v=>v.ver())});
+  ['pointerup','pointercancel'].forEach(t=>e.addEventListener(t,()=>q=null));
+  e.addEventListener('wheel',x=>{x.preventDefault();dist=Math.max(250,Math.min(2500,dist*(1+x.deltaY*.001)));vis.forEach(v=>v.ver())},{passive:false});new ResizeObserver(()=>o.tam()).observe(e)});
+ elegir('G1');vis.forEach(o=>o.tam())}else id('a').textContent='No se pudo cargar el visor 3D.';
+{const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();armar()});txt()}
+</script></body></html>
