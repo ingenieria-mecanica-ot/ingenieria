@@ -137,7 +137,7 @@
 \DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
 
 % --- Datos del documento
-\newcommand{\Titulo}{Nudo NS-8: inferior de cabecera sobre la testera (IDEA «BLT + BS»): soldaduras de las barras}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Titulo}{Nudo NS-8: inferior de cabecera sobre la testera (IDEA «BLT + BS»): resistencia y fatiga}            % p. ej. Testeras y sistema de traslación
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Nudo NS-8} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
@@ -876,7 +876,7 @@ U_{AISC} &= 0{,}0/254{,}9 = \boxed{0{,}000}\quad(\text{sin }\phi:\ 0{,}000)\end{
 \item El rango es el máximo menos el mínimo de la tensión en un mismo punto, entre las 7 posiciones del carro, sus simétricas y las diez combinaciones. \hfill\textit{Decisiones internas D-125 y D-127}
 \item Ciclos en la vida útil: $1{,}05\cdot10^5$. Si el rango con el carro quieto supera el 25\,\% del total, se usan $1{,}2\cdot10^6$ ciclos con el rango total. \hfill\textit{Decisión interna D-125}
 \item En las diagonales se toman los esfuerzos normales y de corte del extremo, sin momentos, para las uniones; la tensión de la barra sí incluye los momentos. \hfill\textit{Decisión interna D-107}
-\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, 3 verificaciones superan 1 y la mayor llega a 1{,}25. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma. \hfill\textit{Interpretación, D-107}
+\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, 3 verificaciones superan 1 y la mayor llega a 1{,}25. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma. \hfill\textit{Decisión interna D-134}
 \item En los filetes perimetrales de tubo, de un solo lado, se verifica la garganta (caso 8.2). El caso 5.7 pide un par de filetes en caras opuestas y no cubre esa raíz. La sección de Whitmore se asimila al caso 4.1. \hfill\textit{Interpretación}
 \end{enumerate}
 \begin{table}[H]\centering\footnotesize

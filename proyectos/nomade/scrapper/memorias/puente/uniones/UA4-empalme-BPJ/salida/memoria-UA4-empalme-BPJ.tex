@@ -265,7 +265,7 @@ Aplastamiento y desgarro: alma del riel & 0{,}43 & \cumple\\
 Contacto a tope: aplastamiento de los extremos & 0{,}35 & \cumple\\
 J1.4(b)(1): tracción de P y R & 0{,}32 & \cumple\\
 Control ISO 5049-1 (máximo) & 0{,}44 & \cumple\\
-Fatiga (AISC 360-22, ap.~3): BPJ-R bruta & 0{,}47 & \cumple\\
+Fatiga (AISC 360-22, ap.~3): Chapa interior roscada BPJ-R, sección bruta & 0{,}47 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -753,16 +753,16 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{BPJ-R bruta} & 2.1 & B & 159 & 21 & $1{,}05\cdot10^5$ & 336 & 0{,}47 & 0{,}98\\
+\textbf{Chapa interior roscada BPJ-R, sección bruta} & 2.1 & B & 159 & 21 & $1{,}05\cdot10^5$ & 336 & 0{,}47 & 0{,}98\\
 Alma del riel en los agujeros, neta & 1.5 & C & 46 & 18 & $1{,}2\cdot10^6$ & 107 & 0{,}43 & 0{,}89\\
-BPJ-P bruta & 2.1 & B & 127 & 12 & $1{,}05\cdot10^5$ & 336 & 0{,}38 & 0{,}79\\
+Chapa exterior BPJ-P, sección bruta & 2.1 & B & 127 & 12 & $1{,}05\cdot10^5$ & 336 & 0{,}38 & 0{,}79\\
 Bulón a tracción & 8.5 & G & 6 & 2 & $1{,}2\cdot10^6$ & 48 & 0{,}12 & ---\\
-BPJ-R neta (control) & 1.5 & C & 116 & 31 & $1{,}2\cdot10^6$ & 107 & 1{,}09 & 2{,}43\\
-BPJ-P neta (control) & 1.5 & C & 138 & 14 & $1{,}05\cdot10^5$ & 240 & 0{,}58 & 1{,}79\\
+Chapa interior roscada BPJ-R, sección neta (control) & 1.5 & C & 116 & 31 & $1{,}2\cdot10^6$ & 107 & 1{,}09 & 2{,}43\\
+Chapa exterior BPJ-P, sección neta (control) & 1.5 & C & 138 & 14 & $1{,}05\cdot10^5$ & 240 & 0{,}58 & 1{,}79\\
 \bottomrule\end{tabular}\end{table}
 \par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0{,}66\,F_y} &= 0{,}492 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
-Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Interpretación D-133}\par
-\chequeo{BPJ-R bruta}{instancia M643, variante tensores}{$158{,}8\MPa$}{$335{,}9\MPa$}{0{,}47}{\okbox}
+Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Decisión interna D-133}\par
+\chequeo{Chapa interior roscada BPJ-R, sección bruta}{instancia M643, variante tensores}{$158{,}8\MPa$}{$335{,}9\MPa$}{0{,}47}{\okbox}
 \paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 79{,}4\MPa,\quad f_{mín} = -79{,}4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
 \paso{Rango y ciclos}{Estados: Rueda Izq - Centro Derecho, LC~8; Rueda Izq - Centro Derecho (posición simétrica), LC~8.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 158{,}8\MPa,\quad f_{SR,quieto} = 20{,}6\MPa = 0{,}13\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}05\cdot10^5\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \paso{Rango admisible, categoría B (caso 2.1)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{12{,}00}{1{,}05\cdot10^5}\right)^{0{,}333} = \boxed{335{,}9\MPa} \ge F_{TH} = 110\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}

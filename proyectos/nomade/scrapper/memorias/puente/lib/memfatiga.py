@@ -41,7 +41,10 @@ def datos(nombre):
     """{lugar: resultado} de la memoria (por nombre de archivo) o None."""
     n = nombre.replace('memoria-', '')
     if n.startswith('nudo-'): return _nudo(NUDO[n[5:]])
-    if n.startswith('UA'): return json.loads((AQUI / 'fatiga_uniones.json').read_text()).get(n[:3], {})
+    if n.startswith('UA'):
+        nom = {'EI ': 'Chapa central EI, sección ', 'HI ': 'Chapas laterales HI, sección ', 'BPJ-R ': 'Chapa interior roscada BPJ-R, sección ', 'BPJ-P ': 'Chapa exterior BPJ-P, sección '}
+        cambia = lambda k: next((v + k[len(a):] for a, v in nom.items() if k.startswith(a)), k)
+        return {cambia(k): r for k, r in json.loads((AQUI / 'fatiga_uniones.json').read_text()).get(n[:3], {}).items()}
     if n == 'puente-barras':
         out = {}
         for r in json.loads((AQUI / 'barras/fatiga.json').read_text()).values():
@@ -126,7 +129,7 @@ def sensibilidad(nombre, fm):
     m = [r for k, r in C.items() if not k.endswith('.metal_base')]; u = max((r['U'] for r in m), default=0); n = sum(r['U'] > 1 for r in m)
     fin = f'{n} verificaciones superan 1 y la mayor llega a {fm(u, 2)}' if n > 1 else f'una verificación supera 1 y llega a {fm(u, 2)}' if n else f'la mayor llega a {fm(u, 2)} y todas verifican'
     return (r"\item Sensibilidad: el modelo supone nudos rígidos y reporta momentos en el extremo de las diagonales. Si las chapas los tomaran completos, " + fin + ('. La mayor parte es flexión fuera del plano de la chapa; por ser delgada, no llega a tomar completo ese momento, y la norma no da la fracción que toma' if n else '') +
-            r". \hfill\textit{Interpretación, D-107}" + '\n')
+            ('. Queda abierto un control por elementos finitos de la chapa G1' if t == 'J1' else '') + r". \hfill\textit{Decisión interna D-134}" + '\n')
 
 
 def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
@@ -152,7 +155,9 @@ def seccion(R, fm, tabla, chequeo, paso, al, extra=''):
         '@{}p{5.6cm}ccrrrrcc@{}', 'Resumen de fatiga (MPa). \\emph{Quieto}: rango con el carro en una misma posición. \\emph{ISO}: uso del control.', size='footnotesize')
     p = max((r.get('pico', 0) for r in R.values()), default=0)
     if p: s += al(rf"\frac{{|f|_{{máx}}}}{{0{{,}}66\,F_y}} &= {fm(p, 3)} {'\\le' if p <= 1 else '>'} 1") + r"\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par" + '\n'
-    if ctl: s += r"Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Interpretación D-133}\par" + '\n'
+    if ctl: s += r"Las filas rotuladas \emph{control} descuentan los agujeros (caso 1.5, categoría C). En una junta de deslizamiento crítico la fuerza pasa por fricción y rige la sección bruta (caso 2.1, categoría B). \hfill\textit{Decisión interna D-133}\par" + '\n'
+    pc = max((r.get('pico', 0) for r in ctl.values()), default=0)
+    if pc > 1: s += rf"En la sección neta, con toda la fuerza en la primera fila de bulones, la tensión máxima de servicio llegaría a {fm(pc, 2)} veces $0{{,}}66\,F_y$.\par" + '\n'
     vistos = set()
     for k, r in L:
         if r['cat'] in vistos or r['U'] < .02 or r.get('control'): continue
@@ -184,7 +189,8 @@ def insertar(tex, nombre):
     tex = tex[:i] + sec + tex[i:]
     for a, b in ((r'\} *la verificación a fatiga; ', '} '), (r', la verificación a fatiga(?=[.;])', ''), (r'(\} *)(la )?fatiga de (la unión|las barras); ', r'\1'), (r'(\} *)la fatiga de la unión, ', r'\1'), (r',? y la (fatiga de la unión|verificación a fatiga)', ''),
                  (r'\\item Pendiente: verificación a fatiga de las barras\.\n', lambda m: rf"\item A fatiga, el uso mayor es {D.fm(max(r['U'] for r in R.values()), 2)} ({max(R.items(), key=lambda z: z[1]['U'])[0]})." + '\n'), (r'a resistencia estática', 'a resistencia y a fatiga'),
-                 (r'(Barras del puente recuperador: resistencia|Barras del puente, resistencia)(?=\})', r'\1 y fatiga'), (r'Se verifican a resistencia todas', 'Se verifican a resistencia y a fatiga todas'),
+                 (r'(\\newcommand\{\\Titulo\}\{Nudo .*?: resistencia)\}', r'\1 y fatiga}'), (r'(\\newcommand\{\\Titulo\}\{Brida lateral BLT a la testera: resistencia)\}', r'\1 y fatiga}'),
+                 (r'(\\newcommand\{\\Titulo\}\{Nudo NS-8.*?): soldaduras de las barras\}', r'\1: resistencia y fatiga}'), (r'(Barras del puente recuperador: resistencia|Barras del puente, resistencia)(?=\})', r'\1 y fatiga'), (r'Se verifican a resistencia todas', 'Se verifican a resistencia y a fatiga todas'),
                  (r'La fatiga de la unión\. ', ''), (r'(Fuera del alcance: )la fatiga de la unión, ', r'\1'), (r'cartela G1, .*?; resistencia\. ', lambda m: m[0].replace('; resistencia.', '; resistencia y fatiga.'))):
         tex = re.sub(a, b, tex)
     n = int(re.search(r'\\newcommand\{\\Rev\}\{(\d+)\}', tex).group(1)) + 1
@@ -194,7 +200,10 @@ def insertar(tex, nombre):
     tex = tex[:m[-1].end()] + '\n' + fila + '\n' + tex[m[-1].end():]
     if R:
         k, r = max(((k, r) for k, r in R.items() if not r.get('control')), key=lambda z: z[1]['U']); j = tex.index(r'\bottomrule', tex.index(r'\begin{titlepage}'))
-        tex = tex[:j] + f"Fatiga (AISC 360-22, ap.~3): {k} & {D.fm(r['U'], 2)} & {D.estado(r['U'])}\\\\\n" + tex[j:]
+        i0 = tex.index(r'\midrule', tex.index(r'\begin{titlepage}')); cab = tex[i0:j]; p = max((x.get('pico', 0) for x in R.values() if not x.get('control')), default=0)
+        u0 = max(float(x.replace('{,}', '.')) for x in re.findall(r'& (?:\\textbf\{)?(\d+\{,\}\d+)', cab)); f = f"Fatiga (AISC 360-22, ap.~3): {k}"
+        if r['U'] > u0: cab = re.sub(r'\\textbf\{((?:[^{}]|\{[^{}]*\})*)\}', r'\1', cab); f = rf'\textbf{{{f}}}'      # la negrita marca la que gobierna
+        tex = tex[:i0] + cab + f"{f} & {D.fm(r['U'], 2)} & {D.estado(r['U'])}\\\\\n" + (f"Fatiga: tensión máxima de servicio (AISC 360-22, ap.~3, 3.1) & {D.fm(p, 3)} & {D.estado(p)}\\\\\n" if p > 1 else '') + tex[j:]
     return tex
 
 
