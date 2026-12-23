@@ -248,11 +248,11 @@
     ],
     [
      "tuya",
-     "Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca con radio, nunca cuadrada: los cambios de forma son suaves. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano."
+     "Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca. Sale recta y a 90° de cada perfil, y las dos rectas se unen con un radio: los cambios de forma son suaves. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano."
     ],
     [
      "aprobada",
-     "Tamaño de la muesca: un cuarto de círculo con centro en el rincón de los apoyos y radio igual a lo que asoma el transversal más 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman \\((80-50)/2=15\\) mm: radio de 25 mm."
+     "Tamaño de la muesca, por lado: lo que asoma el transversal más 10 mm, con radio interior de 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman \\((80-50)/2=15\\) mm: muesca de 25×25, con 15 mm rectos y radio de 10, como la G2 del carro."
     ],
     [
      "aprobada",
