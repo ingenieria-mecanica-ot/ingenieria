@@ -161,12 +161,20 @@
      "Toda punta de tubo que quede abierta lleva una tapa que la sella."
     ],
     [
-     "propuesta",
-     "La tapa va por dentro del tubo, hundida un espesor, con cordón corrido en todo el borde. Así no alarga la barra ni choca con lo que tenga cerca. Lado: \\(b-2e-1\\) mm, esquinas con el radio interno \\(e\\) y el mismo espesor que el tubo. Un 50×50×3,2 lleva 42,6 mm; un 80×80×6,35, 66,3 mm."
+     "tuya",
+     "La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar."
     ],
     [
      "propuesta",
-     "En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado de la cartela, soldadas a ella y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno."
+     "Medidas de la tapa: el mismo espesor que el tubo, lado \\(b-e\\) y radio de esquina \\(1{,}5e\\). El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm."
+    ],
+    [
+     "propuesta",
+     "En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno."
+    ],
+    [
+     "propuesta",
+     "En una punta con tapa, la separación a la pieza vecina se mide desde la cara de afuera de la tapa: el tubo se acorta un espesor."
     ],
     [
      "propuesta",
