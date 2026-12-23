@@ -56,7 +56,7 @@ Ficha con cuerpos libres que cierran · todos los estados límite con su cláusu
 - **Uniones con la variante Pistón.** Calculadas las siete. Mayor diferencia contra Tensores: 0,023, en la llave ES/HS (0,871 contra 0,894). En los máximos gobierna Tensores.
 - **NS-1 y NS-2, pared de la columna 50×50 junto a las chapas.** La condición K1-10 (chapa de 6,35 contra 5,83 mm) no se cumple: con la chapa plastificada, la pared cortaría antes. Se verifica en su lugar el corte de la pared con la fuerza real del filete y la misma resistencia (AISC 360-22 J4.2; Design Guide 24, ec. 7-1), que da por debajo de 1. Interpretación a confirmar por el responsable.
 - **NS-7 y UA-7, eje del refuerzo: resuelto (D-129).** Los 14 modelos V23 llevan el refuerzo a la testera en z = 1282 (15,3° con la vertical), como el CAD, y están corridos. Reemplazan a V22.
-- **Pretensado de los M20 en uniones con fatiga: 179 kN (D-126, PR 48).** Falta verificar el barrido de la rosca F-36 con 179 kN y el par de apriete, y declararlo como apartamiento del 70 % de la ISO 5049-1.
+- **Pretensado de los M20 en uniones con fatiga: 179 kN (D-126, PR 48).** El barrido de la rosca F-36 verifica (0,77 en UA-4 y 0,71 en UA-5). Falta el par de apriete con el factor K del lote (S-B01) y declararlo como apartamiento del 70 % de la ISO 5049-1.
 
 ## Estado al 22 dic (resistencia, Rev. 1, corridas V23)
 
