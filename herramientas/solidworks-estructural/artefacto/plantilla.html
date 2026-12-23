@@ -173,7 +173,7 @@ R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig=='vis
  (t.p||[]).forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
   d.append($('p','q',q),$('p','por',por),r);f.append($('span','cod','P'+np),d,$('span','pill p-warn','Falta definir'));b.append(f)});
  s.append(b);id('temas').append(s)});
-[['Reglas firmes',`${NC.tuya} tuyas, ${NC.aprobada} propuestas aprobadas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Por definir',NC.propuesta?NC.propuesta+' propuestas de tapas, PER-14 a PER-17':'Nada',NC.propuesta?'warn':'ok'],['Plugin','Versión 0.1.0. Primera pieza de prueba hecha en SolidWorks, a revisar','warn']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+[['Reglas firmes',`${NC.tuya} tuyas, ${NC.aprobada} propuestas aprobadas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Por definir',NC.propuesta?NC.propuesta+' propuestas de tapas, PER-14, PER-15 y PER-17':'Nada',NC.propuesta?'warn':'ok'],['Plugin','Versión 0.1.0. Primera pieza de prueba hecha en SolidWorks, a revisar','warn']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
 
 /* cartela paramétrica, en mm. Nudo en (0,0), y hacia arriba. Apoyos: cordón de 120 y montante de 80 */
 const C={w:80,a:20,th:50};

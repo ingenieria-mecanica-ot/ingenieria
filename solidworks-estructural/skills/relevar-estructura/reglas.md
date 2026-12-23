@@ -48,7 +48,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-13.** La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar.
 - **PER-14.** PROPUESTA, sin aprobar: Medidas de la tapa: el mismo espesor que el tubo, lado `b-e` y radio de esquina `1,5e`. El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm.
 - **PER-15.** PROPUESTA, sin aprobar: En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
-- **PER-16.** PROPUESTA, sin aprobar: En una punta con tapa, la separación a la pieza vecina se mide desde la cara de afuera de la tapa: el tubo se acorta un espesor.
+- **PER-16.** La tapa es un agregado posterior: no acorta el tubo. El largo del tubo y las separaciones a las piezas vecinas se definen sin contarla. Si en algún lugar no entra, se pregunta.
 - **PER-17.** PROPUESTA, sin aprobar: Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo.
 
 ## Agujeros, bulones y soldadura
