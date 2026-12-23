@@ -155,6 +155,22 @@
     [
      "tuya",
      "Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm."
+    ],
+    [
+     "tuya",
+     "Toda punta de tubo que quede abierta lleva una tapa que la sella."
+    ],
+    [
+     "propuesta",
+     "La tapa va por dentro del tubo, hundida un espesor, con cordón corrido en todo el borde. Así no alarga la barra ni choca con lo que tenga cerca. Lado: \\(b-2e-1\\) mm, esquinas con el radio interno \\(e\\) y el mismo espesor que el tubo. Un 50×50×3,2 lleva 42,6 mm; un 80×80×6,35, 66,3 mm."
+    ],
+    [
+     "propuesta",
+     "En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado de la cartela, soldadas a ella y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno."
+    ],
+    [
+     "propuesta",
+     "Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo."
     ]
    ]
   },
@@ -267,11 +283,11 @@
      "Los nervios van perpendiculares a la cartela, soldados a ella y al perfil, con su mismo espesor y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil."
     ],
     [
-     "propuesta",
+     "aprobada",
      "El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta."
     ],
     [
-     "propuesta",
+     "aprobada",
      "Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo."
     ]
    ]

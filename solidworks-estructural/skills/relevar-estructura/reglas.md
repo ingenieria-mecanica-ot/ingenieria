@@ -44,6 +44,10 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-9.** Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m).
 - **PER-10.** Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así.
 - **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm.
+- **PER-12.** Toda punta de tubo que quede abierta lleva una tapa que la sella.
+- **PER-13.** PROPUESTA, sin aprobar: La tapa va por dentro del tubo, hundida un espesor, con cordón corrido en todo el borde. Así no alarga la barra ni choca con lo que tenga cerca. Lado: `b-2e-1` mm, esquinas con el radio interno `e` y el mismo espesor que el tubo. Un 50×50×3,2 lleva 42,6 mm; un 80×80×6,35, 66,3 mm.
+- **PER-14.** PROPUESTA, sin aprobar: En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado de la cartela, soldadas a ella y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
+- **PER-15.** PROPUESTA, sin aprobar: Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo.
 
 ## Agujeros, bulones y soldadura
 
@@ -74,8 +78,8 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **CAR-13.** Cartela en un solo perfil, en este orden: 1) si llega a un segundo perfil sin estorbar, se la alarga hasta él; 2) si no llega, se la hace simétrica, centrada donde el eje de la diagonal corta la cara del perfil, y lleva un nervio de cada lado. Si la simétrica no entra, quedan los nervios.
 - **CAR-14.** Nervios: siguen la misma geometría que las cartelas, pero no les llega ningún perfil. Cara recta sobre cada apoyo, que son la cartela y el perfil; salida a 90°; cara en ángulo que une las dos salidas, y chaflán de 10 mm en el rincón.
 - **CAR-15.** Los nervios van perpendiculares a la cartela, soldados a ella y al perfil, con su mismo espesor y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil.
-- **CAR-16.** PROPUESTA, sin aprobar: El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta.
-- **CAR-17.** PROPUESTA, sin aprobar: Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo.
+- **CAR-16.** El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta.
+- **CAR-17.** Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo.
 
 ## Bridas
 
