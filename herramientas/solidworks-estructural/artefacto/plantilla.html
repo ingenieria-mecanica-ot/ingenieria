@@ -130,7 +130,7 @@ svg .ch{font-size:12px}svg .m{text-anchor:middle}svg .g{fill:var(--muted)}
 <template id="visor"><div class="viewer" style="margin-bottom:12px">
 <div class="row"><span class="lbl">Ver</span><span id="bt" class="row"></span></div>
 <div id="v" role="img" aria-label="Piezas que salen del modelo de RISA, dibujadas por su eje"></div>
-<div id="info" aria-live="polite">Las barras de RISA ya unidas y cortadas con tus reglas: 302 piezas, 35 distintas por perfil y largo entre ejes. Tocá una para ver sus iguales.</div>
+<div id="info" aria-live="polite">Las barras de RISA ya unidas y cortadas con tus reglas: 351 piezas, 42 distintas por perfil y largo entre ejes. Tocá una para ver sus iguales.</div>
 <div class="legend" id="ley"></div>
 <div class="small">Ejemplo: puente V20 con el carro centrado, variante pistón. No es la corrida vigente (V23). Los largos son entre ejes, sin cartelas ni bridas.</div></div></template>
 
@@ -140,7 +140,7 @@ svg .ch{font-size:12px}svg .m{text-anchor:middle}svg .g{fill:var(--muted)}
 <script>
 const R=%%REGLAS%%,D=%%MODELO%%;
 const $=(e,c,t)=>{const x=document.createElement(e);if(c)x.className=c;if(t!=null)x.textContent=t;return x},id=i=>document.getElementById(i);
-const EST={tuya:['Tu regla','p-ok'],norma:['Ya vigente','p-line'],decidida:['Decidida antes','p-line'],prop:['Propuesta mía','p-warn']},NC={tuya:0,norma:0,decidida:0,prop:0};
+const EST={tuya:['Tu regla','p-ok'],norma:['Ya vigente','p-line'],decidida:['Decidida antes','p-line'],aprobada:['Aprobada','p-ok']},NC={tuya:0,norma:0,decidida:0,aprobada:0};
 id('fecha').textContent=R.fecha;
 const F=(vb,al,cu,pie)=>`<figure><svg viewBox="0 0 ${vb}" role="img" aria-label="${al}">${cu}</svg><figcaption>${pie}</figcaption></figure>`,W=(...x)=>`<div class="figs">${x.join('')}</div>`;
 const caja=(x,y,t,s,c)=>`<rect class="${c||'per'}" x="${x}" y="${y}" width="210" height="36" rx="4"/><text x="${x+10}" y="${y+16}">${t}</text><text class="ch g" x="${x+10}" y="${y+30}">${s}</text>`;
@@ -164,10 +164,10 @@ let np=0;
 R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig=='visor')s.append(id('visor').content.cloneNode(true));else if(t.fig)s.insertAdjacentHTML('beforeend',FIG[t.fig]);
  const b=$('div','box');let k=0;
  t.r.forEach(([e,x])=>{NC[e]++;const f=$('div','regla');f.append($('span','cod',t.id+'-'+(++k)),$('p','',x),$('span','pill '+EST[e][1],EST[e][0]));b.append(f)});
- t.p.forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
+ (t.p||[]).forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
   d.append($('p','q',q),$('p','por',por),r);f.append($('span','cod','P'+np),d,$('span','pill p-warn','Falta definir'));b.append(f)});
  s.append(b);id('temas').append(s)});
-[['Reglas firmes',`${NC.tuya} tuyas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Para tu visto bueno',NC.prop+' propuestas mías, marcadas en cada tema','warn'],['Por definir',np?np+' preguntas, P1 a P'+np:'Nada más: contestaste todo','ok'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+[['Reglas firmes',`${NC.tuya} tuyas, ${NC.aprobada} propuestas aprobadas y ${NC.norma+NC.decidida} que ya regían`,'ok'],['Por definir',np?np+' preguntas, P1 a P'+np:'Nada','ok'],['Plugin','Versión 0.1.0. Falta la primera prueba en SolidWorks','warn']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
 
 /* cartela paramétrica, en mm. Nudo en (0,0), y hacia arriba. Apoyos: cordón de 120 y montante de 80 */
 const C={w:80,a:20,th:50};

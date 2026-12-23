@@ -35,11 +35,10 @@
      "Si cambia el modelo de RISA, se genera otra versión del CAD."
     ],
     [
-     "prop",
+     "aprobada",
      "Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "ARB",
@@ -99,15 +98,14 @@
      "Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra."
     ],
     [
-     "prop",
+     "aprobada",
      "Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M»."
     ],
     [
-     "prop",
+     "aprobada",
      "En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "PER",
@@ -147,15 +145,14 @@
      "Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA."
     ],
     [
-     "prop",
+     "aprobada",
      "Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m)."
     ],
     [
-     "prop",
-     "Si se cruzan dos perfiles iguales, uno pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así."
+     "aprobada",
+     "Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "BUL",
@@ -187,19 +184,18 @@
      "Radio mínimo de las esquinas exteriores: en bridas, el espesor de la placa más fina; en las demás piezas, su propio espesor. Excepción: el contorno tangente de una pieza con agujero, como la del pasador pivotante."
     ],
     [
-     "prop",
+     "aprobada",
      "\\(D\\) es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma."
     ],
     [
-     "prop",
+     "aprobada",
      "También se deja lugar para la llave y para la torcha."
     ],
     [
      "norma",
      "Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "CAR",
@@ -239,15 +235,14 @@
      "Lado máximo que da un tubo: su cara plana, \\(b-4e\\). Un 120×120×6,35 da 94 mm."
     ],
     [
-     "prop",
+     "aprobada",
      "Por defecto, \\(a=20\\) mm. Se cambia solo si así se repite una cartela. Con el mismo ángulo, una cara de 110 mm sirve a un 80×80 con \\(a=15\\) y a un 50×50 con \\(a=30\\)."
     ],
     [
-     "prop",
+     "aprobada",
      "El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "BRI",
@@ -262,8 +257,7 @@
      "tuya",
      "Siempre hay una inferior y una superior. La inferior suele llevar los agujeros roscados; la superior, los pasantes del bulón y los nervios o cartelas donde llegan otros perfiles."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "GRA",
@@ -295,11 +289,10 @@
      "Profundidad: 1 mm."
     ],
     [
-     "prop",
+     "aprobada",
      "No se graba donde lo tape un cordón u otra pieza."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "COD",
@@ -331,15 +324,14 @@
      "El documento va en milímetros y gramos (MMGS). Si estuviera en kilos, dividir por 1000 daría mal el peso."
     ],
     [
-     "prop",
+     "aprobada",
      "Cada pieza lleva la operación «Caja envolvente». La plantilla lee de ahí el largo principal; sin ella, ese dato sale vacío."
     ],
     [
-     "prop",
+     "aprobada",
      "La configuración se llama igual que el código (C50-01), porque la plantilla muestra el nombre de la configuración."
     ]
-   ],
-   "p": []
+   ]
   },
   {
    "id": "EJE",
@@ -363,15 +355,14 @@
      "Antes de entregar: reconstrucción sin errores, interferencias revisadas y un registro con OK, REVISAR o ERROR."
     ],
     [
-     "prop",
+     "aprobada",
      "Control de nudos: cada eje pasa por su nudo de RISA, sin diferencia."
     ],
     [
-     "prop",
+     "aprobada",
      "Control de masa: se compara la masa por metro de cada perfil, no la total. RISA calcula los tubos con esquinas vivas; con tus radios pesan entre 2 y 7 % menos, y eso no es un error."
     ]
-   ],
-   "p": []
+   ]
   }
  ]
 }

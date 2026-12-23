@@ -1,0 +1,5 @@
+{
+  "name": "solidworks-estructural",
+  "version": "0.1.0",
+  "description": "Releva una estructura completa en SolidWorks a partir de un modelo de RISA-3D, con las reglas de modelado de la oficina técnica."
+}

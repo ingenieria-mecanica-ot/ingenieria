@@ -12,6 +12,7 @@ Repo de trabajo de la organización `ingenieria-mecanica-ot`. Es genérico: sirv
 |---|---|
 | `.claude/rules/normas-de-trabajo.md` | Normas de trabajo (fuente única) |
 | `plugin/` | Plugin `ingenieria`: skills y hook de reglas para chat, Cowork, Claude Code e hilos |
+| `solidworks-estructural/` | Plugin que pasa estructuras de RISA-3D a SolidWorks; su artefacto de reglas, en `herramientas/solidworks-estructural/` |
 | `.claude-plugin/marketplace.json` | Convierte este repo en el marketplace del plugin |
 | `plantillas/` | Memoria de cálculo (`plantilla_memoria.tex` + `calc.py`), `shigley-tikz.sty`, estilo de artefactos, handoff, estado y decisiones |
 | `macros/` | Banco de macros de SolidWorks |
