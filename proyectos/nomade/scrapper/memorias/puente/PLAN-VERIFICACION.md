@@ -34,7 +34,7 @@
 | 4 | NS-5 y NS-6, cruces | Pared de los tubos | Cruces C50 y C80 |
 | 4 | NS-9, punta en voladizo | Chapas y cordones | Punta del voladizo |
 | 5 | Barras | Uso de RISA V23 como control y materiales D-119 | No aplica |
-| 6 | Fatiga de todo | `fatiga.md`, con las decisiones pendientes | No |
+| 6 | Fatiga de todo | `lib/fatiga.py`, `fatiga_nudos.py`, `fatiga_uniones.py`, `barras/fatiga.py` | Hecho (23 dic): 19 memorias emitidas; UA-5 espera el espesor de la placa BLT-G |
 
 La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se confirma al abrir cada uno.
 
@@ -42,10 +42,10 @@ La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se c
 Ficha con cuerpos libres que cierran · todos los estados límite con su cláusula leída · comparación con IDEA si hay modelo · supuestos en `supuestos.csv` · revisión independiente · memoria en PDF revisada página por página. Hasta entonces figura «a verificar».
 
 ## Abierto
-1. Fatiga: norma (D-122) y ciclo (D-123) en revisión en el hilo «Definir ciclos de fatiga del puente»; no se cierra hasta que concluya. Falta aprobar la tabla de categorías (`FATIGA-CRITERIOS.md` §7), pasar `lib/base.py` a los ciclos nuevos y relevar la tabla 19 de la ISO.
+1. Fatiga: calculada, con revisión independiente (23 dic). Abierto: control por FEA de la chapa G1 de NS-10 (D-134) y espesor real de las placas BLT-G, G1 y G2 (12,7 mm en el STEP): con 12,7 la tensión máxima de servicio de BLT-G es 1,001 de 0,66 Fy (AISC 360-22, ap. 3, 3.1).
 2. Carga mínima de las llaves (UA-2 y UA-3): 44 kN, pendiente de aprobación.
 3. Revisión independiente de las 19 memorias: hecha (22 dic); correcciones aplicadas en la Rev. 2. La de barras la tuvo después y salió en Rev. 2 con sus correcciones; de ahí también sale la rotura del cordón inferior en las ranuras de la unión central (UA-1 Rev. 3, uso 0,67).
-4. NS-8: filete de 8 mm entre BLT-G2 y la placa BLT-G, decidido (D-132). Pasarlo también al cálculo de fatiga (`nudos/H/calc.py`, `magnitudes`, hoy con 6 mm) y al plano de taller.
+4. NS-8: filete de 8 mm entre BLT-G2 y la placa BLT-G, decidido (D-132) y usado en resistencia y fatiga. Falta pasarlo al plano de taller.
 5. Carga de la rueda sobre el alma del riel (AISC 360-22 J10.2 y J10.3): resuelta en la memoria de barras: 70,3 kN, uso 0,40 lejos de los extremos del HEB y 0,80 en los extremos de cada tramo (J10-3).
 
 ## Puntos resueltos o abiertos del cálculo (22 dic)

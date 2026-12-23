@@ -15,6 +15,7 @@
 
 ## 1. Puente (estructura)
 
+- **Vigente (23 dic 2026):** resistencia y fatiga calculadas con RISA V23, AISC 360-22 (apéndice 3 en fatiga) e ISO 5049-1 de control. 19 de 20 memorias emitidas (`memorias/puente/`); UA-5 espera el espesor de la placa BLT-G. Mayor uso a fatiga 0,97 (chapa G1 de NS-10). Abierto: FEA de esa chapa (D-134) y los 44 kN de las llaves. Plan y pendientes: `memorias/puente/PLAN-VERIFICACION.md`. Lo que sigue en esta sección es anterior.
 - **Definido:** cordón inferior 120×120×6,35; riel del carro HEB 120; diagonales, transversales y pórticos extremos 80×80×6,35; montantes y cruces 50×50×4,75; cruces en X en las cuatro caras; F-24. Dos mitades de ≈ 3,3 t. Sin contraflecha (las chapas de la unión central ya estaban hechas).
 - **Cargas anteriores** (memoria puente ISO 5049-1 Rev. 0, 25 nov): barras 67 %, pandeo 66 %, soldaduras 79 %. La punta del redler baja 20,7 mm en servicio (luz libre 30 mm).
 - **V19 (memoria puente ISO 5049-1 Rev. 2, 9 dic, A VERIFICAR):** con los esfuerzos de RISA en sus estaciones (D-46), todas las barras verifican la resistencia (§5.3, ν una sola vez): máximo 0,69 en el riel HEB (Shigley n = 2,18 ≥ 1,5), igual que la Rev. 1. El empalme central del riel (U4) lo verifica el hilo de nudos.
