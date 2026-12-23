@@ -52,10 +52,20 @@ Cómo escribir los scripts:
 
 **Estado (versión 0.1.0):** la lectura de RISA está probada. En SolidWorks 2025 (33.1.2) se probó una sola pieza: un tubo 50×50×3,2 con tres configuraciones. Su script todavía no está en esta carpeta. Falta probar cartelas, bridas, ensambles y el croquis maestro de un ensamble.
 
-Lo que dejó esa prueba:
-- Largo por configuración: una variable por barra. Activar cada configuración y usar `Add3` con la opción «esta configuración». `SetEquationAndConfigurationOption` y `Add3` con lista de configuraciones devolvieron -1.
-- Caja envolvente: ocultarla con la opción de documento `swViewDispGlobalBBox`. Con `BlankSketch` su largo queda congelado en el de la primera configuración.
-- SolidWorks se cayó dos veces al usar ecuaciones por configuración; la causa no se conoce. Ponerlas al final del modelado y reconstruir en cada cambio. Antes de un lote grande, probar una pieza con muchas configuraciones.
+### Trabajar rápido
+Es solo forma de trabajo: no cambia ninguna regla de `reglas.md`. Tiempos medidos el 23 dic 2026 en SolidWorks 2025, mediana de 3 repeticiones.
+
+1. **Una sola sesión de SolidWorks por tarea**, propia y oculta. Abrir y cerrar cuesta 6,6 s; una llamada con la sesión abierta, menos de 1 ms. Si el responsable tiene SolidWorks abierto, no se toca y se avisa.
+2. **Resolver con números antes de abrir SolidWorks:** cortes, cartelas y códigos salen del CSV y un script los modela todos juntos. Nunca una llamada por pieza.
+3. **Una sola variable «Largo» con un valor por configuración**, cargada sin activar cada una (0,16 s contra 15,5 s para 20 configuraciones). No usar una ecuación por configuración: ahí SolidWorks se cayó dos veces.
+4. **Una sola reconstrucción al final**, con `IModelDocExtension.ForceRebuildAll`. 20 configuraciones: 2,75 s contra 20,1 s.
+5. Durante el modelado, `EnableFeatureTree` y `EnableGraphicsUpdate` en falso, `CommandInProgress` en verdadero y, en croquis con muchas líneas, `AddToDB`. Se restauran siempre en un `finally`. `AddToDB` no crea relaciones automáticas: hay que agregarlas y controlar que el croquis quede totalmente definido.
+6. **Ensambles:** insertar todo junto con `AddComponents3` (50 piezas iguales, 0,41 s), usar patrones y terminar cada módulo antes de pasar al general.
+7. **Controles caros una sola vez, al final:** cerrar, reabrir y releer todas las configuraciones. Un valor correcto antes de guardar no prueba que haya quedado guardado.
+
+Trampas: `EvaluateAll` devuelve -1 aunque ande. `Add3` con `swSpecifyConfiguration` exige incluir la configuración activa. La caja envolvente se oculta con `swViewDispGlobalBBox`; con `BlankSketch` su largo queda congelado.
+
+Sin medir: ensambles grandes, relaciones de posición, grabado, interferencias y archivos en OneDrive.
 
 ## 4. Controlar antes de entregar
 - [ ] Cada eje pasa por su nudo de RISA.
