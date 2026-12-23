@@ -212,7 +212,7 @@ def flex_G(T):
         dcr = Mf / cap
         todas[nom] = Mf / cap * 0.9 * FY_G * (1 if tipo == 'nervio' else 1.5)      # tensión elástica M/S, para fatiga
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Mf, cap=cap, linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
+            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
     best['sig'] = todas
     return best
 
@@ -307,6 +307,7 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
         r = nervio(T, lin, fo); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
         for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
+                     ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
                      ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
                      ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
             if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])

@@ -138,3 +138,4 @@ S-UA6-01,Rosca del bulón,"Caña lisa de a lo sumo 16,7 mm bajo la cabeza; plano
 S-UA7-1,Caña lisa del bulón,"≤ l_g = 16,7 mm; EN 14399-4: M20 con 33 mm de rosca nominal, caña de 12 mm en el M20×45",Proveedor (certificado del lote),UA7-brida-BSR,a verificar,2026-12-22,,memorias/puente/uniones/UA7-brida-BSR
 S-UA7-3,Ranura del tubo,espesor de G1 + 2 mm,CAD (la ranura no está modelada),UA7-brida-BSR,a verificar,2026-12-22,,memorias/puente/uniones/UA7-brida-BSR
 S-UT-1,Filete UT-tapa de la testera,"8 mm todo alrededor (común a BLT, BS y BSR)",Propuesta de diseño,UA7-brida-BSR,a definir,2026-12-22,,memorias/puente/uniones/UA7-brida-BSR
+S-UA5-06,Medidas del nervio BLT-G3,"60 × 120 × 12,7 mm, recorte 15 × 15, filete 6 a ambos lados","Decisión interna D-136; el CAD definitivo puede cambiarlas levemente",UA5-brida-BLT,a verificar,2026-12-23,,memorias/puente/uniones/UA5-brida-BLT
