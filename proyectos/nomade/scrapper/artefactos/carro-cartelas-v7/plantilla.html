@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cartelas G1, G6 y G10 del carro</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uniones a corregir del carro</title>
 <style>%%CSS%%
 .par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par .v{height:430px;border:1px solid var(--line);border-radius:8px;background:var(--panel);touch-action:none;cursor:grab;overflow:hidden}
 .par h3{margin:0 0 6px}.v canvas{display:block}#txt{margin-top:12px}
-#op button[aria-pressed=true]{background:var(--piece);color:var(--panel);border-color:var(--piece)}
+#op button[aria-pressed=true],#corte[aria-pressed=true]{background:var(--piece);color:var(--panel);border-color:var(--piece)}
 @media (max-width:640px){.par{grid-template-columns:1fr}.par .v{height:300px}}
 </style></head><body><div class="wrap">
 <header><div class="top"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,%%LOGO%%"><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
-<h1>Carro del redler, V7: cartelas en un solo perfil</h1>
-<div class="sub">G1, G6 y G10 · HOY y PROPUESTA con las medidas reales del modelo · 23 dic 2026</div></header>
+<h1>Carro del redler: uniones a corregir</h1>
+<div class="sub">Brida del canasto (V8) y cartelas en un solo perfil (V7) · HOY y PROPUESTA con las medidas reales del modelo · 23 dic 2026</div></header>
 <section><div class="row" id="op" style="margin:12px 0"></div>
-<div class="par"><div><h3>HOY</h3><div class="v" id="a" role="img" aria-label="Nudo como está hoy en la V7, en 3D"></div></div><div><h3>PROPUESTA</h3><div class="v" id="b" role="img" aria-label="Nudo con la propuesta, en 3D"></div></div></div>
-<p class="small" style="margin-top:8px">Arrastrá para girar y usá la rueda para acercar; las dos vistas se mueven juntas. En color, la cartela y los nervios. La línea de trazos es el eje de la diagonal. No se dibujan la ranura, los cordones ni las piezas vecinas que no son perfiles.</p>
+<div class="par"><div><h3>HOY</h3><div class="v" id="a" role="img" aria-label="Unión como está hoy, en 3D"></div></div><div><h3>PROPUESTA</h3><div class="v" id="b" role="img" aria-label="Nudo con la propuesta, en 3D"></div></div></div>
+<div class="row" style="margin-top:10px"><button type="button" id="mas">Acercar</button><button type="button" id="menos">Alejar</button><button type="button" id="corte" aria-pressed="true">Cortar por el medio</button></div><p class="small" style="margin-top:8px">Arrastrá para girar; las dos vistas se mueven juntas. <span id="ley"></span></p>
 <div id="txt"></div></section>
-<section><h2>Falta para cerrar</h2><div class="box" style="padding:12px 16px"><p>Calcular el espesor y la soldadura de las cartelas y de los nervios. Los 6,35 mm son el espesor de hoy, sin verificar. El largo de los nervios y los 10 mm libres en la punta del larguero son propuesta.</p></div></section>
+<section><h2>Falta para cerrar</h2><div class="box" style="padding:12px 16px"><p>Brida del canasto: aprobar la propuesta, definir el cordón entre el costado y el ala de la testera y calcular la soldadura de la placa.</p><p>Cartelas: calcular el espesor y la soldadura de las cartelas y de los nervios. Los 6,35 mm son el espesor de hoy, sin verificar. El largo de los nervios y los 10 mm libres en la punta del larguero son propuesta.</p></div></section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const D=%%DATOS%%,id=x=>document.getElementById(x);
 const T={
+BR:['Brida del canasto','Una por lado del carro. Une el larguero de abajo del canasto del contrapeso (T80-03, tubo de 80×80) con el costado de la testera de atrás.',[
+ ['Lugar para soldar el borde de abajo contra el costado','0 mm: la placa apoya en el ala de la testera','No se usa'],['Cordón de abajo','No entra','Por debajo, entre la placa y el canto del ala'],['Borde de atrás de la placa','Recto: pisa el cordón de la testera','Con chaflán, para dejarle lugar'],['Bulones, tubo y placa del canasto','—','No cambian']],
+ 'El chaflán y los cordones son esquemáticos: el tamaño sale del cálculo, que falta hacer.'],
 G1:['G1 · pie de la diagonal',"Pistones, 2 copias en espejo. Une el pie de la diagonal T50-29 con el larguero T80-02.",[
  ['Forma','a y b distintos: 5 y 23 mm','Simétrica, con a = b = 20 mm'],['Apoyo sobre el larguero','110 mm','163 mm'],['Del eje de la diagonal al centro del apoyo','50 mm','27 mm'],['Nervios','No tiene','Uno de cada lado, de 24 × 50 mm']],
  'No se puede centrar del todo: el larguero termina 65 mm después del eje. Entre el nervio y la diagonal quedan 18 mm: hay que confirmar que entre la torcha.'],
@@ -29,7 +32,7 @@ G10:['G10 · cabeza de la diagonal',"Pistones, 2 copias en espejo. Une la cabeza
  ['Forma','a y b distintos: 3 y 43 mm','a = b = 20 mm; sube sobre el travesaño T50-05'],['Apoyo','110 mm, solo en la columna','149 mm, entre la columna y el travesaño'],['Del eje de la diagonal al centro del apoyo','65 mm, fuera del apoyo','35 mm, dentro del apoyo'],['Nervios','No tiene','Uno de cada lado, sobre el travesaño: 50 × 40 mm hacia adentro y 20 × 40 mm hacia afuera']],
  'Los nervios van sobre el travesaño y no sobre la columna, donde entraban solo 15 mm por lado. El de afuera es más corto porque ahí termina el travesaño.']};
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let vis=[],act='G1',az=0,el=0,dist=900;
+let vis=[],act='BR',corte=true,az=0,el=0,dist=900;
 const V=(a)=>new THREE.Vector3(...a);
 function tubo(p){const A=V(p.x[0]),B=V(p.x[1]),d=B.clone().sub(A),L=d.length();d.normalize();
  // recorte a 330 mm del nudo
@@ -44,7 +47,22 @@ function vista(el_){const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(3
  sc.add(new THREE.HemisphereLight(0xffffff,0x7a8088,.95));const l=new THREE.DirectionalLight(0xffffff,.55);sc.add(l);const gr=new THREE.Group();sc.add(gr);
  const o={el:el_,sc,cam,rd,gr,l,ver(){const c=Math.cos(el);cam.position.set(dist*c*Math.sin(az),dist*Math.sin(el),dist*c*Math.cos(az)).add(o.c);cam.lookAt(o.c);l.position.copy(cam.position).add(new THREE.Vector3(200,500,100));rd.render(sc,cam)},
   tam(){const w=el_.clientWidth,h=el_.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();o.ver()}};o.c=new THREE.Vector3();return o}
-function armar(){const d=D[act];['hoy','pro'].forEach((k,i)=>{const o=vis[i];o.gr.traverse(x=>{x.geometry&&x.geometry.dispose()});o.gr.clear();
+const LEY={BR:'En rojo, el borde que no se puede soldar. En verde, el cordón propuesto; en gris oscuro, el cordón de la testera.',g:'En color, la cartela y los nervios. La línea de trazos es el eje de la diagonal. No se dibujan la ranura, los cordones ni las piezas vecinas que no son perfiles.'};
+// brida del canasto: mallas del CAD (mm). El corte se tapa con la sección maciza de cada pieza.
+function prisma(p,x0,x1){const s=new THREE.Shape(p.map(c=>new THREE.Vector2(-c[1],c[0]))),g=new THREE.ExtrudeGeometry(s,{depth:x1-x0,bevelEnabled:false});
+ return g.applyMatrix4(new THREE.Matrix4().makeBasis(V([0,0,-1]),V([0,1,0]),V([1,0,0])).setPosition(x0,0,0))}
+function brida(){const Y=-82,Z=-841.59,W=-837.35,med=new THREE.Plane(V([1,0,0]),-612.5),cha=new THREE.Plane(V([0,1,-1]),Y*-1+W-4.24);cha.normalize();
+ vis.forEach((o,i)=>{o.gr.traverse(x=>{x.geometry&&x.geometry.dispose()});o.gr.clear();o.rd.localClippingEnabled=true;
+  const mete=(g,col,pl,lin=1)=>{const c=(corte?[med]:[]).concat(pl||[]);[[THREE.MeshLambertMaterial,THREE.FrontSide],[THREE.MeshBasicMaterial,THREE.BackSide]].forEach(([M,side])=>o.gr.add(new THREE.Mesh(g,new M({color:col,side,clippingPlanes:c}))));
+   if(lin)o.gr.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:css('--ink'),transparent:true,opacity:.5,clippingPlanes:c})))};
+  D.BR.forEach(p=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));g.setIndex(p.t);const h=g.toNonIndexed();h.computeVertexNormals();mete(h,p.c,i&&p.n==='BR1-UT3'?[cha]:[],!(corte&&p.n==='BR1-UT3'))});
+  if(i){mete(prisma([[Y,Z],[Y-4,Z],[Y,Z-4]],518.4,706.6),0x2f9e52);mete(prisma([[Y,W],[Y+3,W],[Y,W-3]],262.5,950),0x59636a)}
+  else mete(prisma([[Y+1,W],[Y+1,Z-1.5],[Y-1.5,Z-1.5],[Y-1.5,Z],[Y,Z],[Y,W]],503,722),0xff0000);
+  if(corte){const r=(y0,y1,z0,z1)=>[[y0,z0],[y1,z0],[y1,z1],[y0,z1]],q=i?4.24:0,tapa=(p,c)=>{const g=prisma(p,612.2,612.45);o.gr.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c})));o.gr.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:css('--ink')})))};
+   [r(-82,138,-837.35,-832.59),r(-82,138,-670.59,-665.82),r(-86.76,-82,-841.59,-661.59),r(138,144.35,-841.59,-661.59)].forEach(p=>tapa(p,0xc9b26b));
+   tapa([[Y,-859.57],[82,-859.57],[82,W],[Y+q,W]].concat(i?[[Y,W-q]]:[]),0xb5473c);tapa(r(Y,82,-875.5,-859.62),0xd9796d)}
+  o.c.set(612.5,-76,-852);o.ver()})}
+function armar(){const d=D[act];id('ley').textContent=LEY[act]||LEY.g;id('corte').hidden=act!=='BR';if(act==='BR')brida();else ['hoy','pro'].forEach((k,i)=>{const o=vis[i];o.gr.traverse(x=>{x.geometry&&x.geometry.dispose()});o.gr.clear();
   const mete=(g,col,op)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op}));o.gr.add(m);o.gr.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,25),new THREE.LineBasicMaterial({color:css('--ink'),transparent:true,opacity:.55})))};
   d.pf.forEach(p=>mete(tubo(p),0xaab0ae,1));d[k].forEach(q=>mete(placa(q),css('--piece'),1));
   const q=d.pf.find(p=>p.c===(act==='G6'?'T80-05':'T50-29')),A=V(q.x[0]),B=V(q.x[1]),e=A.clone().sub(B).normalize(),P=A.length()<B.length()?A:B,s=P.clone().normalize();
@@ -52,14 +70,15 @@ function armar(){const d=D[act];['hoy','pro'].forEach((k,i)=>{const o=vis[i];o.g
   const bx=new THREE.Box3().setFromPoints(d.pro.flatMap(q=>q.p.map(c=>V(q.o).addScaledVector(V(q.u),c[0]).addScaledVector(V(q.v),c[1]))));bx.getCenter(o.c);o.ver()});
  const t=T[act];id('txt').innerHTML=`<p>${t[1]}</p><div class="tbl"><table><thead><tr><th></th><th>HOY</th><th>PROPUESTA</th></tr></thead><tbody>${t[2].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:10px">${t[3]}</p>`;
  document.querySelectorAll('#op button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===act))}
-function elegir(k){act=k;const f=D[k].frente;az=Math.atan2(f[0],f[2]);el=Math.atan2(f[1],Math.hypot(f[0],f[2]));dist=720;armar()}
+function elegir(k){act=k;const f=k==='BR'?[-.86,-.3,-.42]:D[k].frente;az=Math.atan2(f[0],f[2]);el=Math.atan2(f[1],Math.hypot(f[0],f[2]));dist=k==='BR'?165:720;armar()}
 Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=T[k][0];b.onclick=()=>elegir(k);id('op').append(b)});
 if(window.THREE){vis=[vista(id('a')),vista(id('b'))];
  vis.forEach(o=>{let q=null;const e=o.el;e.addEventListener('pointerdown',x=>{q=[x.clientX,x.clientY];e.setPointerCapture(x.pointerId)});
   e.addEventListener('pointermove',x=>{if(!q)return;az-=(x.clientX-q[0])*.008;el=Math.max(-1.5,Math.min(1.5,el+(x.clientY-q[1])*.008));q=[x.clientX,x.clientY];vis.forEach(v=>v.ver())});
   ['pointerup','pointercancel'].forEach(t=>e.addEventListener(t,()=>q=null));
-  e.addEventListener('wheel',x=>{x.preventDefault();dist=Math.max(250,Math.min(2500,dist*(1+x.deltaY*.001)));vis.forEach(v=>v.ver())},{passive:false});new ResizeObserver(()=>o.tam()).observe(e)});
- elegir('G1');vis.forEach(o=>o.tam())}else id('a').textContent='No se pudo cargar el visor 3D.';
+  e.addEventListener('wheel',x=>{x.preventDefault();dist=Math.max(70,Math.min(2500,dist*(1+x.deltaY*.001)));vis.forEach(v=>v.ver())},{passive:false});new ResizeObserver(()=>o.tam()).observe(e)});
+ elegir('BR');[['mas',.75],['menos',1.33]].forEach(([b,f])=>id(b).onclick=()=>{dist=Math.max(70,Math.min(2500,dist*f));vis.forEach(v=>v.ver())});id('corte').onclick=e=>{corte=!corte;e.target.setAttribute('aria-pressed',corte);armar()};
+ vis.forEach(o=>o.tam())}else id('a').textContent='No se pudo cargar el visor 3D.';
 {const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
 b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt();armar()});txt()}
 </script></body></html>

@@ -119,6 +119,9 @@ def sal(cod, i, cart, ner, frente):
 
 
 J = dict(G1=sal('G1', 0, g1, n1, [1, .55, .75]), G6=sal('G6', 0, None, n6, [.9, .5, 1]), G10=sal('G10', 0, g10, n10, [-1, .45, -.8]))
+# brida del canasto con la testera: mallas del CAD V8
+J['BR'] = [dict(n=p['nombre'], c=p['color'], v=[round(c, 2) for q in p['vertices'] for c in q], t=[i for q in p['triangulos'] for i in q])
+           for p in json.loads((AQUI / 'brida_canasto_mallas.json').read_text(encoding='utf-8'))['piezas']]
 base = (REPO / 'herramientas/solidworks-estructural/artefacto/plantilla.html').read_text(encoding='utf-8')
 css = re.search(r'<style>(.*?)</style>', base, re.S).group(1)
 logo = base64.b64encode((REPO / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_bytes()).decode()
