@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reglas RISA-3D a SolidWorks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  /* Ficha técnica de taller: neutros acero, verde de marca (franjas) como acento de estructura,
+     naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+/* visor */
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* tablas y fichas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card .nums{display:flex;flex-wrap:wrap;gap:6px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.card .pc{font-size:13px;color:var(--muted)}
+.card .pc b{color:var(--ink)}
+.card button{align-self:flex-start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.eq{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* ---- agregados de la plantilla (24/11/2026) ---- */
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+
+/* ---- selector de tema (9/12/2026) ---- */
+#tema{font-size:12px;padding:3px 9px}
+
+header .top{display:flex;justify-content:space-between;align-items:center}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#v{height:460px}
+.regla{display:grid;grid-template-columns:52px 1fr auto;gap:4px 12px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.box .regla:first-child{border-top:none}
+.cod{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.regla p{margin:0}
+.falta p+p{margin-top:4px}
+.falta .q{font-weight:600}
+.falta .por{color:var(--muted);font-size:13.5px}
+.falta .rec b{color:var(--accent)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 12px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+svg text{font-family:var(--font-body);font-size:13px;fill:var(--ink)}
+.per{fill:var(--canvas);stroke:var(--ink);stroke-width:1.5}
+.eje{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:9 3 2 3;fill:none}
+.nudo{fill:var(--bad)}
+.cota{stroke:var(--piece);stroke-width:1.5;fill:none}
+@media (max-width:640px){.regla{grid-template-columns:40px 1fr}.regla .pill{grid-column:2;justify-self:start}#v{height:340px}}
+</style></head><body><div class="wrap">
+<header><div class="top"><img class="logo" alt="Laurus" src="data:image/svg+xml;base64,%%LOGO%%"><button id="tema" type="button" aria-label="Cambiar tema claro u oscuro">Tema oscuro</button></div>
+<h1>Plugin solidworks-estructural: reglas</h1>
+<div class="sub">De un modelo de RISA-3D a la estructura en SolidWorks · <span id="fecha"></span></div></header>
+<div class="decision" id="dec"></div>
+
+<h2>Lo que RISA entrega</h2>
+<div class="viewer">
+<div class="row"><span class="lbl">Ver</span><span id="bt" class="row"></span></div>
+<div id="v" role="img" aria-label="Modelo de RISA en 3D, con las barras como ejes"></div>
+<div id="info" aria-live="polite">Arrastrá para girar, usá la rueda para acercar y tocá una barra para ver lo que RISA sabe de ella.</div>
+<div class="legend" id="ley"></div></div>
+<p class="small" style="margin-top:8px">Ejemplo de lectura: puente V20 con el carro centrado, variante pistón. No es la corrida vigente (V23); sirve solo para mostrar qué datos trae el archivo.</p>
+
+<div id="temas"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const R=%%REGLAS%%,D=%%MODELO%%;
+const $=(e,c,t)=>{const x=document.createElement(e);if(c)x.className=c;if(t!=null)x.textContent=t;return x},id=i=>document.getElementById(i);
+const EST={dictada:['Dictada hoy','p-ok'],norma:['Ya vigente','p-ok'],decidida:['Decidida antes','p-ok']};
+id('fecha').textContent=R.fecha;
+const FIG={barras:`<div class="figs">
+<figure><svg viewBox="0 0 320 170" role="img" aria-label="Tres tramos de RISA se convierten en una sola barra">
+<text x="10" y="20">RISA: tres tramos</text><path class="eje" d="M20 48H300"/><circle class="nudo" cx="20" cy="48" r="4"/><circle class="nudo" cx="113" cy="48" r="4"/><circle class="nudo" cx="207" cy="48" r="4"/><circle class="nudo" cx="300" cy="48" r="4"/>
+<text x="10" y="100">SolidWorks: una barra</text><rect class="per" x="20" y="116" width="280" height="28"/><path class="eje" d="M12 130H308"/></svg><figcaption>Unir tramos alineados</figcaption></figure>
+<figure><svg viewBox="0 0 320 170" role="img" aria-label="El eje de RISA pasa por el centro de gravedad del perfil">
+<rect class="per" x="60" y="42" width="84" height="84" rx="10"/><rect x="69" y="51" width="66" height="66" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<path class="eje" d="M44 84H160M102 26V142"/><circle class="nudo" cx="102" cy="84" r="4"/>
+<path class="cota" d="M106 80L186 52"/><text x="190" y="50">línea de RISA</text><text x="190" y="68">en el centro</text><text x="190" y="86">de gravedad</text></svg><figcaption>Dónde cae el perfil respecto de la línea</figcaption></figure>
+<figure><svg viewBox="0 0 320 170" role="img" aria-label="El montante se corta contra la cara del cordón, con una luz para soldar">
+<rect class="per" x="20" y="112" width="280" height="40"/><rect class="per" x="140" y="12" width="40" height="92"/>
+<path class="eje" d="M12 132H308M160 6V132"/><circle class="nudo" cx="160" cy="132" r="4"/>
+<path class="cota" d="M186 104H214M186 112H214M208 86V104"/><text x="220" y="98">luz</text><text x="28" y="127">cordón</text><text x="74" y="50">montante</text></svg><figcaption>Largo de corte: RISA llega al eje; la pieza, a la cara</figcaption></figure></div>`};
+let nr=0,np=0;
+R.temas.forEach(t=>{const s=$('section');s.append($('h2','',t.t));if(t.fig)s.insertAdjacentHTML('beforeend',FIG[t.fig]);
+ const b=$('div','box');let k=0;
+ t.r.forEach(([e,x])=>{nr++;const f=$('div','regla');f.append($('span','cod',t.id+(++k)),$('p','',x),$('span','pill '+EST[e][1],EST[e][0]));b.append(f)});
+ t.p.forEach(([q,por,rec])=>{np++;const f=$('div','regla falta'),d=$('div'),r=$('p','rec');r.append($('b','','Propuesta: '),rec);
+  d.append($('p','q',q),$('p','por',por),r);f.append($('span','cod','P'+np),d,$('span','pill p-warn','Falta definir'));b.append(f)});
+ s.append(b);id('temas').append(s)});
+[['Reglas firmes',nr+': las que ya dictaste y las que rigen en el departamento','ok'],['Por definir',np+' preguntas, numeradas P1 a P'+np,'warn'],['Plugin','Se genera cuando apruebes esta página','line']].forEach(([a,b,c])=>{const d=$('div','dcell');d.style.borderLeftColor='var(--'+c+')';d.append($('b','',a),$('span','',b));id('dec').append(d)});
+
+/* visor */
+const G=[['Puente','1_',0x4f6b80],['Carro','2_',0x2b5fa8],['Cinta','3_',0xa98a45],['Rígidas','',0xe24b4a]];
+const grupo=m=>m[3].startsWith('1_')?0:m[3].startsWith('3_')?2:m[3]?1:3; /* el vástago del pistón no lleva prefijo: va con el carro */
+const v=id('v');let sel=null,ver=-1;
+if(window.THREE){
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,100,200000),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ rd.setPixelRatio(Math.min(devicePixelRatio,2));v.append(rd.domElement);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a9099,1.05));const L=new THREE.DirectionalLight(0xffffff,.5);L.position.set(1,2,3);sc.add(L);
+ const P=D.n.map(p=>new THREE.Vector3(...p)),geo=new THREE.BoxGeometry(1,1,1),B=[];
+ D.m.forEach(m=>{const a=P[m[1]],b=P[m[2]],l=a.distanceTo(b),g=grupo(m),q=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:G[g][2]}));
+  const w=g==3?26:44;q.scale.set(w,w,l);q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);q.userData={m,g};sc.add(q);B.push(q)});
+ const c=new THREE.Vector3();let th,ph,dist;
+ const pos=()=>{cam.position.set(c.x+dist*Math.cos(ph)*Math.sin(th),c.y+dist*Math.sin(ph),c.z+dist*Math.cos(ph)*Math.cos(th));cam.lookAt(c);rd.render(sc,cam)};
+ const encuadrar=()=>{const x=new THREE.Box3();B.filter(q=>q.visible).forEach(q=>x.expandByObject(q));x.getCenter(c);const e=x.getSize(new THREE.Vector3());
+  const q=[];for(let i=0;i<8;i++)q.push(new THREE.Vector3(i&1?x.max.x:x.min.x,i&2?x.max.y:x.min.y,i&4?x.max.z:x.min.z));
+  dist=e.length()/2;do{dist*=1.04;pos();cam.updateMatrixWorld()}while(q.some(p=>{const n=p.clone().project(cam);return Math.abs(n.x)>.94||Math.abs(n.y)>.94||n.z>1}))};
+ const tam=()=>{const w=v.clientWidth,h=v.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();encuadrar()};
+ th=.55;ph=.35;
+ const elegir=q=>{if(sel)sel.material.color.set(G[sel.userData.g][2]);sel=q;if(!q)return;q.material.color.set(0xd85a30);const m=q.userData.m,n=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1});
+  const i=id('info');i.replaceChildren($('b','',m[0]+' · '+(m[3]||'barra rígida')));
+  i.append($('div','',m[3]?`Perfil ${m[4]} · entre ejes ${n(m[6])} mm · giro ${n(m[5])}° · material en RISA: ${m[7]}`:`No es una pieza: une dos ejes a ${n(m[6])} mm`))};
+ const botones=[];[['Todo',-1],...G.map((g,i)=>[g[0],i])].forEach(([t,i])=>{const b=$('button',i==-1?'on':'',t);b.type='button';b.setAttribute('aria-pressed',i==-1);b.onclick=()=>{ver=i;botones.forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});B.forEach(q=>q.visible=i==-1||q.userData.g==i);encuadrar()};botones.push(b);id('bt').append(b)});
+ G.forEach(([t,,col],i)=>{const s=$('span'),w=$('span','sw');w.style.background='#'+col.toString(16).padStart(6,'0');s.append(w,`${t} (${D.m.filter(m=>grupo(m)==i).length} barras)`);id('ley').append(s)});
+ const pt=new Map();let mov=0,sep=0;
+ v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1)mov=0;sep=0};
+ v.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);mov+=Math.abs(dx)+Math.abs(dy);
+  if(pt.size==1){th-=dx*.006;ph=Math.max(-1.5,Math.min(1.5,ph+dy*.006))}else{const [a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(sep)dist*=sep/d;sep=d}pos()};
+ v.onpointercancel=e=>pt.delete(e.pointerId);
+ v.onpointerup=e=>{pt.delete(e.pointerId);sep=0;if(mov>5||pt.size)return;const r=v.getBoundingClientRect(),y=new THREE.Raycaster();y.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+  const h=y.intersectObjects(B.filter(q=>q.visible))[0];if(h){elegir(h.object);pos()}};
+ v.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(800,Math.min(120000,dist*Math.exp(e.deltaY*.001)));pos()},{passive:false});
+ new ResizeObserver(tam).observe(v);tam();
+}else v.textContent='No se pudo cargar el visor 3D.';
+{const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';
+b.addEventListener('click',()=>{r.dataset.theme=osc()?'light':'dark';txt()});txt()}
+</script></body></html>

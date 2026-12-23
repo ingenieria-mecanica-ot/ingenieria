@@ -1,0 +1,53 @@
+{
+ "fecha": "23 dic 2026",
+ "temas": [
+  {"id":"A","t":"De dónde salen los datos","fig":"",
+   "r":[
+    ["dictada","La estructura se releva solo desde el modelo de RISA-3D (archivo .r3d), más alguna consulta puntual."],
+    ["norma","Lo que RISA no trae se pregunta. Ninguna cota, código ni material se inventa; lo provisorio se marca SUPUESTO."],
+    ["norma","Se usan milímetros. Las designaciones comerciales conservan su nombre."]],
+   "p":[]},
+  {"id":"B","t":"Qué se modela","fig":"",
+   "r":[["dictada","La estructura se pasa completa a SolidWorks."]],
+   "p":[
+    ["¿«Completa» son solo las barras, o también cartelas, bridas, bulones y soldaduras?","RISA no trae ninguna de esas piezas.","Primero las barras, ya cortadas a su largo real. Las uniones después, con los datos de cada memoria."],
+    ["¿Qué grupos entran?","El nombre del conjunto de sección los separa: 1_ puente, 2_ carro, 3_ cinta.","Un grupo por corrida del plugin. La cinta, que es de un tercero, solo como referencia."],
+    ["¿Qué se hace con las barras rígidas?","En el ejemplo son 88. No son piezas: unen ejes que en la realidad no se tocan.","No se modelan. Su largo se usa como distancia entre ejes."]]},
+  {"id":"C","t":"Cómo se arma el modelo","fig":"",
+   "r":[
+    ["norma","Orden: producto, conjunto, subconjunto soldado, pieza. Cada conjunto tiene un esqueleto, insertado primero y fijo en el origen."],
+    ["norma","Los nudos y las medidas maestras viven solo en el esqueleto. Una pieza nunca toma referencias de otra pieza."],
+    ["norma","Croquis totalmente definidos y árbol de operaciones ordenado, con nombres descriptivos."]],
+   "p":[
+    ["¿Cada módulo soldado es una pieza con varios cuerpos, o una pieza por barra dentro de un ensamble?","El 1 dic se rompió el modelo hecho con Structure System (sistema de estructura de SolidWorks) y se pasó a piezas y ensambles.","Una pieza de varios cuerpos por módulo, con Miembro estructural clásico sobre el esqueleto. Las piezas sueltas se exportan con la macro 01. Sin Structure System."],
+    ["Si cambia el modelo de RISA, ¿se actualiza el mismo SolidWorks o se genera otra versión?","De esto depende cómo se identifican las barras.","Se actualiza el esqueleto en el mismo modelo, con respaldo previo y una lista de lo que cambió."]]},
+  {"id":"D","t":"Las barras","fig":"barras",
+   "r":[],
+   "p":[
+    ["¿Se unen los tramos alineados del mismo perfil?","RISA corta la barra en algunos nudos y en otros la deja pasar. En el ejemplo, 568 tramos forman 413 barras rectas continuas.","Sí, y se cortan solo donde haya un empalme real. RISA no dice dónde están los empalmes: se consulta."],
+    ["¿La línea de RISA es el eje del centro de gravedad del perfil?","De esto depende dónde queda cada perfil; el archivo no lo aclara.","Sí, en todos los perfiles. Las excepciones se cargan en una tabla."],
+    ["En cada encuentro, ¿qué perfil pasa y cuál se corta? ¿Con qué luz para soldar?","RISA llega siempre al eje: el largo de corte no está en el modelo.","Pasa el cordón. Montantes y diagonales se cortan contra su cara. La luz la tenés que fijar vos."]]},
+  {"id":"E","t":"Perfiles y materiales","fig":"",
+   "r":[
+    ["decidida","Material por tipo de pieza: tubos TE-20 (IRAM-IAS U 500-2592); perfiles laminados y placas F-24 (18 dic). No se copia el de RISA: el modelo de ejemplo carga U 500-2592 en todas las barras, también en el HEB 120."],
+    ["norma","El material se elige de la librería propia de SolidWorks y queda vinculado a la propiedad."]],
+   "p":[
+    ["¿Tenés armada la librería de perfiles (.sldlfp)? ¿En qué carpeta?","RISA da alto, ancho y espesor, pero no el radio de esquina de los tubos.","Usar tu librería. Si falta un perfil, se crea con el radio que indique su norma o fabricante."]]},
+  {"id":"F","t":"Nombres y propiedades","fig":"",
+   "r":[
+    ["norma","Propiedades: código, descripción, material, espesor, proceso, proveedor, estado, revisión, cantidad y peso vinculado a la masa."],
+    ["norma","La lista de materiales lee propiedades; nunca texto escrito a mano."]],
+   "p":[
+    ["¿Con qué código sale cada barra?","RISA las llama M1, M2… y ese número no es un código de pieza.","El código del proyecto (10.03.01.01…) y, aparte, una propiedad «RISA» con las barras de origen, para volver al modelo de cálculo."]]},
+  {"id":"G","t":"Control antes de entregar","fig":"",
+   "r":[
+    ["norma","Reconstrucción forzada sin errores, interferencias revisadas y registro de cada paso: OK, REVISAR o ERROR."],
+    ["norma","Respaldo antes de escribir. Primero una prueba de 1 a 3 piezas; el resto, después de tu visto bueno. Nunca se borra."]],
+   "p":[
+    ["¿Qué diferencia se acepta contra RISA en posición de nudos y en masa?","Sin un límite no se puede decir que el relevamiento quedó bien.","Nudos sin diferencia. El límite de masa lo fijás vos: los cortes y las uniones siempre la mueven."]]},
+  {"id":"H","t":"Dónde corre","fig":"",
+   "r":[["norma","Macros y scripts se entregan completos. Cada llamada a SolidWorks se verifica antes en su documentación."]],
+   "p":[
+    ["¿Claude maneja SolidWorks directamente en tu PC, o te entrega macros para correr?","En los dos casos hace falta el idioma de tu instalación, porque cambia los nombres de los planos.","Directo en tu PC, con una macro completa como respaldo."]]}
+ ]
+}
