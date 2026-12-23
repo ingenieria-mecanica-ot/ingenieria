@@ -44,7 +44,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-9.** Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m).
 - **PER-10.** Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así.
 - **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm. Excepción: donde se cruzan dos diagonales, la que se corta sigue el ángulo del cruce, con 1 mm de luz pareja.
-- **PER-12.** Toda punta de tubo que quede abierta lleva una tapa que la sella.
+- **PER-12.** Tapas para las puntas abiertas de los tubos: las piezas se dejan hechas, pero no se colocan en los ensambles. Primero se termina la estructura; después se pregunta si van.
 - **PER-13.** La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar.
 - **PER-14.** PROPUESTA, sin aprobar: Medidas de la tapa: el mismo espesor que el tubo, lado `b-e` y radio de esquina `1,5e`. El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm.
 - **PER-15.** PROPUESTA, sin aprobar: En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
