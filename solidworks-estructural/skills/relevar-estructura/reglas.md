@@ -20,7 +20,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-3.** Se repite todo lo posible la misma pieza. No se crean perfiles, cartelas, bridas o nervios distintos por diferencias geométricas menores. Si no se puede, no se puede.
 - **ARB-4.** Siempre se parte de un croquis maestro: geometría del módulo soldado, uniones, etc. Las operaciones se apoyan en él.
 - **ARB-5.** Se usan relaciones geométricas antes que cotas. Una cota suelta o medida a mano tiene que justificarse. Ejemplo: extruir desde el plano de inicio hasta un vértice del croquis maestro.
-- **ARB-6.** Las variables generales se definen al inicio, y las cotas de los croquis se calculan con ellas.
+- **ARB-6.** La cantidad de variables es mínima: solo las generales de tamaño, definidas al inicio y, a lo sumo, las medidas de RISA. No hay variables de largo. Los largos salen del croquis, con esas variables y fórmulas hechas con ellas.
 - **ARB-7.** En las piezas, la menor cantidad de operaciones posible y en el orden en que se fabrican.
 - **ARB-8.** Los ensambles también se ubican con croquis maestros, con las relaciones de posición justas y pocas cotas.
 - **ARB-9.** En los ensambles, la menor cantidad de operaciones posible: se aprovechan patrones y simetrías.

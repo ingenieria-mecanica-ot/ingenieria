@@ -67,7 +67,7 @@
     ],
     [
      "tuya",
-     "Las variables generales se definen al inicio, y las cotas de los croquis se calculan con ellas."
+     "La cantidad de variables es mínima: solo las generales de tamaño, definidas al inicio y, a lo sumo, las medidas de RISA. No hay variables de largo. Los largos salen del croquis, con esas variables y fórmulas hechas con ellas."
     ],
     [
      "tuya",

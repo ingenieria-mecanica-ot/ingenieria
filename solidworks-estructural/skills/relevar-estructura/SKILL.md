@@ -57,8 +57,8 @@ Es solo forma de trabajo: no cambia ninguna regla de `reglas.md`. Tiempos medido
 
 1. **Una sola sesión de SolidWorks por tarea**, propia y oculta. Abrir y cerrar cuesta 6,6 s; una llamada con la sesión abierta, menos de 1 ms. Si el responsable tiene SolidWorks abierto, no se toca y se avisa.
 2. **Resolver con números antes de abrir SolidWorks:** cortes, cartelas y códigos salen del CSV y un script los modela todos juntos. Nunca una llamada por pieza.
-3. **Una sola variable «Largo» con un valor por configuración**, cargada sin activar cada una (0,16 s contra 15,5 s para 20 configuraciones). No usar una ecuación por configuración: ahí SolidWorks se cayó dos veces.
-4. **Una sola reconstrucción al final**, con `IModelDocExtension.ForceRebuildAll`. 20 configuraciones: 2,75 s contra 20,1 s.
+3. **Sin variables de largo (ARB-6).** El largo sale del croquis maestro: medida entre nudos de RISA, menos los perfiles que pasan y las luces. La medida de RISA cambia por configuración como cota del croquis, cargada sin activar cada una. Tampoco una ecuación por configuración: ahí SolidWorks se cayó dos veces.
+4. **Una sola reconstrucción al final**, con `IModelDocExtension.ForceRebuildAll`. 20 configuraciones: 2,75 s contra 20,1 s, medido con otro método de largos; falta repetirlo con el del punto 3.
 5. Durante el modelado, `EnableFeatureTree` y `EnableGraphicsUpdate` en falso, `CommandInProgress` en verdadero y, en croquis con muchas líneas, `AddToDB`. Se restauran siempre en un `finally`. `AddToDB` no crea relaciones automáticas: hay que agregarlas y controlar que el croquis quede totalmente definido.
 6. **Ensambles:** insertar todo junto con `AddComponents3` (50 piezas iguales, 0,41 s), usar patrones y terminar cada módulo antes de pasar al general.
 7. **Controles caros una sola vez, al final:** cerrar, reabrir y releer todas las configuraciones. Un valor correcto antes de guardar no prueba que haya quedado guardado.
