@@ -1,10 +1,13 @@
-# bomba de mano esquemática sobre el piso del contrapeso; 4 mangueras (A y B a cada cilindro)
-bpy.context.view_layer.update()
-PX,PZ=60.,-1450.
-ok,loc,*_=S.ray_cast(bpy.context.evaluated_depsgraph_get(),W(PX,1150,PZ),Vector((0,0,-1)))
-PY=loc[2]*1000-1216; print('piso bomba y',round(PY)); assert ok and 300<PY<1100
+# bomba de mano esquemática en una plataforma lateral en ménsula del larguero (x +652 = cara exterior, y 740 = cara superior); 4 mangueras
+PX,PY,PZ=845.,746.,-1060.
 def blk(x0,x1,y0,y1,z0,z1,mt): return prisma([(PY+y0,PZ+z0),(PY+y1,PZ+z0),(PY+y1,PZ+z1),(PY+y0,PZ+z1)],PX+x0,PX+x1,mt)
 P_=lambda x,y,z:W(PX+x,PY+y,PZ+z)
+# plataforma 390 x 340: chapa, zócalo y dos ménsulas con pie de amigo
+blk(-193,197,-6,0,-170,170,'carro')
+blk(191,197,0,60,-170,170,'carro'); blk(-193,197,0,60,-170,-164,'carro'); blk(-193,197,0,60,164,170,'carro')
+for z in(-150,150):
+    blk(-193,197,-46,-6,z-20,z+20,'carro'); a,b=P_(180,-30,z),P_(-190,-330,z); cilx(a,b,.016,'carro')
+    blk(-193,-185,-370,-6,z-35,z+35,'carro')
 blk(-190,190,0,12,-120,120,'negro'); blk(-170,60,12,180,-95,95,'cil')
 blk(70,150,12,120,-50,50,'acero'); cilx(P_(110,120,0),P_(110,210,0),.030,'acero')
 cilx(P_(110,190,0),P_(330,620,0),.013,'negro'); cilx(P_(280,522,0),P_(340,640,0),.019,'cil')
@@ -16,4 +19,7 @@ for sg,(pa,pb) in puertos:
         xs=560*sg+d
         c3=lambda x,y,z:W(x,y,z)
         n=(p-W(612.5*sg,*(TOR+u*(215+50*k)))).normalized()
-        cano([P_(-40+d*.6-(0 if sg>0 else 14),215,45),P_(-60+d,240,190),c3(PX-60+d,PY+420,-1240),c3(PX-60+d+0*sg,1440,-1215),c3(PX-60+d,y0+20,-1150),c3((PX+xs)/2,y0,-900),c3(xs,y0,-650),c3(xs,y0+5,-420),p+n*.16+Vector((0,0,.0)),p+n*.07,p],.009,'negro')
+        ini=[P_(-40+d*.6-(0 if sg>0 else 14),215,45),P_(-60+d,240,130)]; xa=690+d+(0 if sg>0 else 60)
+        if sg>0: via=[(xa,1050,-880),(xa,1420,-820),(xa,1510,-700),(640+d,y0+10,-480)]
+        else: via=[(xa,1050,-900),(xa,1430,-880),(620,y0+10,-850+d),(300,y0,-850+d),(-300,y0,-850+d),(xs,y0,-700),(xs,y0+5,-420)]
+        cano(ini+[c3(*q) for q in via]+[p+n*.16,p+n*.07,p],.009,'negro')

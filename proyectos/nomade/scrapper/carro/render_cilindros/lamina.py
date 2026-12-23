@@ -18,7 +18,7 @@ def flecha(d,a,b,c,w=12):
         d.line([a,e],fill=cc,width=ww); d.polygon([(b[0]+(q-32)*math.cos(t),b[1]+(q-32)*math.sin(t)),(e[0]+q*.8*math.sin(t),e[1]-q*.8*math.cos(t)),(e[0]-q*.8*math.sin(t),e[1]+q*.8*math.cos(t))],fill=cc)
 g=Image.open('r/general.png').convert('RGB'); rot(g,'general','cil','Cilindro hidráulico, uno por lado',1,AZ,(1130,90)); g=tit(g,'Dónde va','Los dos cilindros unen el transportador inclinado (gris) con el carro que lo sostiene (amarillo).'); g.save('r/1.png')
 a=Image.open('r/atras.png').convert('RGB')
-rot(a,'atras','cil2','Cilindros, uno por lado',1,AZ,(1180,60)); rot(a,'atras','blo','Bloqueo (opcional)',2,NE,(40,600)); rot(a,'atras','mang','Mangueras',3,NE,(1240,330)); rot(a,'atras','bomba','Bomba de mano',4,VE,(1420,880))
+rot(a,'atras','cil2','Cilindros, uno por lado',1,AZ,(1180,60)); rot(a,'atras','blo','Bloqueo (opcional)',2,NE,(40,600)); rot(a,'atras','mang','Mangueras',3,NE,(1330,400)); rot(a,'atras','bomba','Bomba de mano',4,VE,(330,980))
 a=tit(a,'Cómo se conecta','Una sola bomba de mano mueve los dos cilindros a la vez, en los dos sentidos.'); a.save('r/2.png')
 o=Image.new('RGB',(2040,1200),'white'); d=ImageDraw.Draw(o)
 for i,(n,t,s) in enumerate([('l1','Vástago adentro','La punta del transportador sube'),('l2','Vástago afuera','La punta del transportador baja')]):
