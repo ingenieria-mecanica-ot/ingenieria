@@ -20,9 +20,9 @@ modelo = dict(n=[[round(c, 1) for c in p[1:]] for p in N],
               f=[[m['a'], m['b'], m['id'], m['conjunto']] for m in M if not en_alcance(m)])
 logo = base64.b64encode((REPO / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_bytes()).decode()
 reglas = json.loads((SKILL / 'reglas.json').read_text(encoding='utf-8'))
-md = ['# Reglas de modelado', '', f'Generado desde `reglas.json` ({reglas["fecha"]}). No editar a mano. Todas son inviolables.']
+md = ['# Reglas de modelado', '', f'Generado desde `reglas.json` ({reglas["fecha"]}). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.']
 for t in reglas['temas']:
-    md += ['', f'## {t["t"]}', ''] + [f'- **{t["id"]}-{i}.** {r[1]}' for i, r in enumerate(t['r'], 1)]
+    md += ['', f'## {t["t"]}', ''] + [f'- **{t["id"]}-{i}.** {"PROPUESTA, sin aprobar: " if r[0] == "propuesta" else ""}{r[1]}' for i, r in enumerate(t['r'], 1)]
 (SKILL / 'reglas.md').write_text('\n'.join(md).replace('\\(', '`').replace('\\)', '`').replace('{,}', ',').replace('\\,', ' ') + '\n', encoding='utf-8')
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 h = (AQUI / 'plantilla.html').read_text(encoding='utf-8')

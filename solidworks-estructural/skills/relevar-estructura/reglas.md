@@ -1,6 +1,6 @@
 # Reglas de modelado
 
-Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolables.
+Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
 
 ## De RISA al modelo
 
@@ -63,12 +63,17 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **CAR-2.** La cara en ángulo sobresale lo mismo a cada lado del perfil que llega: `a=b`, siempre mayor que cero. Puede ser 10, 20 o 30 mm.
 - **CAR-3.** El valor de `a` se ajusta para que una misma cartela sirva en varios casos.
 - **CAR-4.** El largo de apoyo lo fija la norma en uso; suele ser el lado del perfil: 80 mm en un 80×80, 50 mm en un 50×50.
-- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm.
+- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si un perfil transversal más grande asoma en ese rincón, rige CAR-11.
 - **CAR-6.** Si apoya en un solo perfil, se agregan nervios perpendiculares, se la hace simétrica, o las dos cosas. Simétrica: la forma general más su espejo, en una sola pieza.
 - **CAR-7.** El espesor se pregunta. También se consultan los perfiles disponibles, por si la cartela puede salir de uno.
 - **CAR-8.** Lado máximo que da un tubo: su cara plana, `b-4e`. Un 120×120×6,35 da 94 mm.
 - **CAR-9.** Por defecto, `a=20` mm. Se cambia solo si así se repite una cartela. Con el mismo ángulo, una cara de 110 mm sirve a un 80×80 con `a=15` y a un 50×50 con `a=30`.
 - **CAR-10.** El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm.
+- **CAR-11.** Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano.
+- **CAR-12.** PROPUESTA, sin aprobar: Tamaño de la muesca: lo que asoma el transversal más 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman `(80-50)/2=15` mm: muesca de 25×25.
+- **CAR-13.** PROPUESTA, sin aprobar: Cartela en un solo perfil, en este orden: 1) si llega a un segundo perfil sin estorbar, se la alarga hasta él; 2) si no llega, se la hace simétrica, centrada donde el eje de la diagonal corta la cara del perfil, y lleva un nervio de cada lado. Si la simétrica no entra, quedan los nervios.
+- **CAR-14.** PROPUESTA, sin aprobar: Nervios: perpendiculares a la cartela, soldados a ella y al perfil, del mismo espesor que la cartela y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil. Chaflán de 10 mm en el rincón, para que pase el cordón de la cartela.
+- **CAR-15.** PROPUESTA, sin aprobar: El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta.
 
 ## Bridas
 
@@ -83,7 +88,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **GRA-4.** Paralelo a alguna cara recta de la pieza; nunca en diagonal.
 - **GRA-5.** Mejor pequeño que grande: no llena la pieza.
 - **GRA-6.** Profundidad: 1 mm.
-- **GRA-7.** No se graba donde lo tape un cordón u otra pieza.
+- **GRA-7.** No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano.
 
 ## Códigos y propiedades
 

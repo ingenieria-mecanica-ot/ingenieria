@@ -224,7 +224,7 @@
     ],
     [
      "tuya",
-     "Entre los dos perfiles de apoyo va un chaflán de 10 mm."
+     "Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si un perfil transversal más grande asoma en ese rincón, rige CAR-11."
     ],
     [
      "tuya",
@@ -245,6 +245,26 @@
     [
      "aprobada",
      "El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm."
+    ],
+    [
+     "tuya",
+     "Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano."
+    ],
+    [
+     "propuesta",
+     "Tamaño de la muesca: lo que asoma el transversal más 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman \\((80-50)/2=15\\) mm: muesca de 25×25."
+    ],
+    [
+     "propuesta",
+     "Cartela en un solo perfil, en este orden: 1) si llega a un segundo perfil sin estorbar, se la alarga hasta él; 2) si no llega, se la hace simétrica, centrada donde el eje de la diagonal corta la cara del perfil, y lleva un nervio de cada lado. Si la simétrica no entra, quedan los nervios."
+    ],
+    [
+     "propuesta",
+     "Nervios: perpendiculares a la cartela, soldados a ella y al perfil, del mismo espesor que la cartela y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil. Chaflán de 10 mm en el rincón, para que pase el cordón de la cartela."
+    ],
+    [
+     "propuesta",
+     "El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta."
     ]
    ]
   },
@@ -293,8 +313,8 @@
      "Profundidad: 1 mm."
     ],
     [
-     "aprobada",
-     "No se graba donde lo tape un cordón u otra pieza."
+     "tuya",
+     "No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano."
     ]
    ]
   },
