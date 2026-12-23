@@ -50,7 +50,12 @@ Cómo escribir los scripts:
 - No borran nada. Dejan un registro con `[OK]`, `[REVISAR]` o `[ERROR]` por pieza.
 - Se entregan completos y se suman al banco (`macros/banco-macros-solidworks.md`).
 
-**Estado (versión 0.1.0):** la lectura de RISA está probada. Todavía no hay scripts de SolidWorks: se escriben y se prueban en el primer uso, y después se guardan en esta carpeta.
+**Estado (versión 0.1.0):** la lectura de RISA está probada. En SolidWorks 2025 (33.1.2) se probó una sola pieza: un tubo 50×50×3,2 con tres configuraciones. Su script todavía no está en esta carpeta. Falta probar cartelas, bridas, ensambles y el croquis maestro de un ensamble.
+
+Lo que dejó esa prueba:
+- Largo por configuración: una variable por barra. Activar cada configuración y usar `Add3` con la opción «esta configuración». `SetEquationAndConfigurationOption` y `Add3` con lista de configuraciones devolvieron -1.
+- Caja envolvente: ocultarla con la opción de documento `swViewDispGlobalBBox`. Con `BlankSketch` su largo queda congelado en el de la primera configuración.
+- SolidWorks se cayó dos veces al usar ecuaciones por configuración; la causa no se conoce. Ponerlas al final del modelado y reconstruir en cada cambio. Antes de un lote grande, probar una pieza con muchas configuraciones.
 
 ## 4. Controlar antes de entregar
 - [ ] Cada eje pasa por su nudo de RISA.
