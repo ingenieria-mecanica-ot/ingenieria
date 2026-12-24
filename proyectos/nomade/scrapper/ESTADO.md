@@ -103,6 +103,7 @@
 - **Diseño de detalle (1–2 dic):** testera del carro en cajón (A = 11 316 mm²), marcos del carro en ±640 mm (modificable), canasto del contrapeso soldado al carro con parantes soldados a los anillos y sin vigas de cuelgue; el canasto pasa al costado del puente con 290 mm de luz; contrapeso 39,2 kN máximo y 37,85 kN nominal. Redler, carro y contrapeso se desmontan cada mes: falta la secuencia. Planos de testera y canasto Rev. 1 (2 dic). El visor 3D del artefacto todavía muestra el canasto colgado viejo.
 - **Ruedas Demag (Fede, 23 dic 22:12 ART): probablemente se dan de baja.** Si se confirma, hay que rediseñar la testera del carro (cajón, bujes, eje, motor). Fede avisa cuando esté definido; hasta entonces no se rediseña.
 - **Árbol del CAD:** `carro/ARBOL-CAD.md` (D-CR13), aplicado en `V_Actual` el 23 dic: 0 errores, 0 choques, 9116,0 kg en Pistones y 9211,5 kg en Tensores (motores y ejes comprados sin material asignado, fuera del peso).
+- **Recorrido del redler (24 dic):** el carro tiene configuraciones con el cilindro cerrado (520 mm entre ojos), actual (633,8) y abierto (723); la punta baja 496 mm y retrocede 585 mm, sin choques. STEP por tipo de nudo (22 del carro, 21 del puente) en `Archivos Exportados\STEP\Nudos`. Detalle en `cad-recorrido-motor-step/LEEME.md` (D-CR15).
 - **Falta:** verificación del carro como se va a construir; peso actualizado del redler (≈ +430 kg); planos del canasto soldado; memoria de la testera del carro; topes y paragolpes.
 
 ## 10. Uniones con terceros
