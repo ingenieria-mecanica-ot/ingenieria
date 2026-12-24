@@ -3,7 +3,7 @@
 **CONTIENE SUPUESTOS A VERIFICAR:** S-CR1 a S-CR4.
 
 ## Estado
-- V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V15 (V14 con los 18 nudos de D-CR10). Peso: 9155,6 y 9251,1 kg.
+- V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V15 (V14 con los 18 nudos de D-CR10). Peso: 9116,0 y 9211,5 kg, sin contar motores ni ejes comprados, que no tienen material asignado. Jerarquía por componentes y 2 motorreductores (D-CR13): árbol en `carro/ARBOL-CAD.md`, nombres anteriores y nuevos en `carro/mapa-nombres-jerarquia.csv`. La testera Libre (z = −750) conserva los agujeros del eje y la rueda DRS 200 - A50, hasta definir las ruedas.
 - Los 48 errores de la V7 están resueltos en geometría o definidos (D-CR12). No es una verificación por cálculo: la V8 no sirve todavía para fabricar.
 - Plugin 0.1.0 con las reglas al día: PR 50.
 

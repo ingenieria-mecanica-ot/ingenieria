@@ -39,7 +39,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **JER-3.** Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Ejemplo: el lateral es un módulo; la testera no.
 - **JER-4.** La estructura es un componente más. Adentro va siempre en este orden: perfiles, gussets, bridas y módulos. Los perfiles y los gussets que usan varios módulos se guardan una sola vez, en su carpeta.
 - **JER-5.** Lo comprado va en «Comerciales». Lo de terceros va aparte, con su propio número, y no se modifica.
-- **JER-6.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos. Cada nivel agrega dos cifras: 10.04, 10.04.02, 10.04.02.01. La carpeta y su ensamble llevan el mismo número y nombre.
+- **JER-6.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos. Cada nivel agrega dos cifras: 10.04, 10.04.02, 10.04.02.01. La carpeta y su ensamble llevan el mismo número.
 - **JER-7.** Si se quita o se mueve un conjunto, los que siguen se renumeran, y las referencias se actualizan desde SolidWorks, nunca solo desde el explorador.
 - **JER-8.** El código de la pieza (T80-05, G1) no depende de la carpeta: si la pieza cambia de lugar, conserva su código y su grabado.
 - **JER-9.** La versión vigente está siempre en la carpeta «V_Actual».

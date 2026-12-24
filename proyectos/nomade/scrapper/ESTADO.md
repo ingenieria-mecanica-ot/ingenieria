@@ -102,7 +102,7 @@
 - **Cargas anteriores (A VERIFICAR):** soporte del contrapeso 50–69 %; garra 54 % (memorias carro Rev. 4 y contrapeso Rev. 0). Rueda del carro sobre la barra: rehecha con V19 (§8). Con V19 la garra sube 22 % (46 kN): sin recalcular. En RISA V19 los tubos 80×80 del carro siguen en 4,763 mm (proyecto: 6,35).
 - **Diseño de detalle (1–2 dic):** testera del carro en cajón (A = 11 316 mm²), marcos del carro en ±640 mm (modificable), canasto del contrapeso soldado al carro con parantes soldados a los anillos y sin vigas de cuelgue; el canasto pasa al costado del puente con 290 mm de luz; contrapeso 39,2 kN máximo y 37,85 kN nominal. Redler, carro y contrapeso se desmontan cada mes: falta la secuencia. Planos de testera y canasto Rev. 1 (2 dic). El visor 3D del artefacto todavía muestra el canasto colgado viejo.
 - **Ruedas Demag (Fede, 23 dic 22:12 ART): probablemente se dan de baja.** Si se confirma, hay que rediseñar la testera del carro (cajón, bujes, eje, motor). Fede avisa cuando esté definido; hasta entonces no se rediseña.
-- **Árbol del CAD:** `carro/ARBOL-CAD.md` (D-CR13).
+- **Árbol del CAD:** `carro/ARBOL-CAD.md` (D-CR13), aplicado en `V_Actual` el 23 dic: 0 errores, 0 choques, 9116,0 kg en Pistones y 9211,5 kg en Tensores (motores y ejes comprados sin material asignado, fuera del peso).
 - **Falta:** verificación del carro como se va a construir; peso actualizado del redler (≈ +430 kg); planos del canasto soldado; memoria de la testera del carro; topes y paragolpes.
 
 ## 10. Uniones con terceros
