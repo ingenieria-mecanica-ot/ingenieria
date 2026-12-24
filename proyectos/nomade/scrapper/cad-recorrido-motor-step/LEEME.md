@@ -25,7 +25,7 @@ Reductor NMRV110 1:30 con brida de salida FA y motor TEM MS112M1-4 de 5,5 kW, br
 - Medidas del reductor: catálogo NMRV, págs. 52 y 53. Del motor: catálogo de un IEC 112M equivalente (SOGA MT3), págs. 22 y 23.
 - Posición: `Testera80t_cotas_deducidas.pdf`, hoja 2 (eje a 457 mm del extremo, motor hacia adentro) y hoja 4 (altura del eje y salientes).
 - El bloque de hoy sobresale 282 mm desde la placa del motor. El plano mide esos 282 mm desde el alma, así que el bloque estaba unos 25 mm salido de más. El nuevo sobresale 256 mm desde la placa.
-- SUPUESTO S-M05: tamaño 110, por coincidir con el plano SLS. Se cierra leyendo la chapa de la caja.
+- SUPUESTO S-M05: tamaño 110, por coincidir con el plano SLS. Aceptado por el responsable el 24 dic 2026; se cierra leyendo la chapa de la caja.
 - SUPUESTO: formas que el catálogo no acota (carcasa, aletas, chaflanes, cuello). Sirve para ver el volumen, no para fabricar.
 - Control: 0 FIX, 0 avisos, 0 choques en el testero y ninguna de las otras 12 080 piezas del puente dentro de la caja de los cuatro motorreductores.
 - La placa de motor del testero no tiene modelados los agujeros de la brida.

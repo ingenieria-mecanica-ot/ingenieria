@@ -107,4 +107,4 @@ S-CR1,Altura del eje de las testeras y del canasto en el CAD del carro V8,2336 m
 S-CR2,Espesor de cartelas y nervios del carro V8,"6,35 mm; cartela del pie de T80-05 9,53 mm","Valor de la V7, sin verificar","Cartelas, nervios y sus cordones",a verificar,2026-12-23,,carro V8 (CAD)
 S-CR3,Sobrante de cartela entre la punta del perfil y el apoyo,20 mm,Propuesta de modelado,Geometría de las cartelas,a verificar,2026-12-23,,carro V8 (CAD)
 S-CR4,Largo de tubo dentro de la cartela,55 mm,Propuesta de modelado,Cordones tubo–cartela,a verificar,2026-12-23,,carro V8 (CAD)
-S-M05,Tamaño del reductor de traslación del puente,"NMRV110, 1:30, brida FA","Coincide con las medidas del plano SLS (Testera80t_cotas_deducidas.pdf, hojas 2 y 4); falta leer la chapa de la caja","Volumen del motorreductor en el CAD",a verificar,2026-12-24,,cad-recorrido-motor-step
+S-M05,Tamaño del reductor de traslación del puente,"NMRV110, 1:30, brida FA","Coincide con las medidas del plano SLS (Testera80t_cotas_deducidas.pdf, hojas 2 y 4); supuesto aceptado por Fede el 24 dic 2026 hasta leer la chapa de la caja","Volumen del motorreductor en el CAD",a verificar,2026-12-24,,cad-recorrido-motor-step
