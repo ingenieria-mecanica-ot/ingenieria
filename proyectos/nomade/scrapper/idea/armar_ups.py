@@ -80,7 +80,8 @@ def modelo():
         q.pop('id'); q['weld']['materialId'] = mw; q['active'] = True
         for f in ('firstMemberOrPlate', 'secondMemberOrPlate'):
             if q[f].get('operationId'): q[f]['operationId'] = ops[nom[str(q[f]['operationId'])]]
-        poner(C, 'weld', q, 'POST')
+        if q['name'] in ops: q['id'] = ops[q['name']]                    # la importacion deja Weld10 y Weld12 sin borde definido
+        poner(C, 'weld', q, 'PUT' if q['name'] in ops else 'POST')
     return pid, C
 
 
