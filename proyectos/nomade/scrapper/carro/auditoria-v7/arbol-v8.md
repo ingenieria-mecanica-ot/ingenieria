@@ -1,4 +1,6 @@
-# Árbol del carro V8 tal como está en disco
+# Árbol del carro V8 antes de la jerarquía por componentes
+
+Reemplazado por `jerarquia-v8.md` (23 dic 2026).
 
 Leído el 23 dic 2026 de `C:\ingenieria\carro-v8` (misma V8 que se copió a `V_Actual` de Drive, sin renumerar). Cantidades contadas en el ensamble armado, en las dos configuraciones. «×» es la cantidad de veces que entra cada conjunto en el general.
 
