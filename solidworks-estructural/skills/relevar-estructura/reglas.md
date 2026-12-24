@@ -79,6 +79,7 @@ Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolab
 - **BUL-7.** `D` es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma.
 - **BUL-8.** También se deja lugar para la llave y para la torcha.
 - **BUL-9.** Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta.
+- **BUL-10.** La bulonería sale de la Toolbox del departamento y queda asociada a «C:\SOLIDWORKS Data»; no se copia a la carpeta del proyecto ni se renombra ahí. La biblioteca maestra está en «REC-Componentes CAD Standard\REC.CAD.BUL-Bulonería\Toolbox Maestra» y se instala en cada PC antes de abrir y guardar un ensamble con bulones.
 
 ## Cartelas
 

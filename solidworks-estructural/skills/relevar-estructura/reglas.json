@@ -70,7 +70,8 @@
   ["tuya", "Radio mínimo de las esquinas exteriores: en bridas, el espesor de la placa más fina; en las demás piezas, su propio espesor. Excepción: el contorno tangente de una pieza con agujero, como la del pasador pivotante."],
   ["aprobada", "\\(D\\) es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma."],
   ["aprobada", "También se deja lugar para la llave y para la torcha."],
-  ["norma", "Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta."]
+  ["norma", "Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta."],
+  ["tuya", "La bulonería sale de la Toolbox del departamento y queda asociada a «C:\\SOLIDWORKS Data»; no se copia a la carpeta del proyecto ni se renombra ahí. La biblioteca maestra está en «REC-Componentes CAD Standard\\REC.CAD.BUL-Bulonería\\Toolbox Maestra» y se instala en cada PC antes de abrir y guardar un ensamble con bulones."]
 ]},
 {"id": "CAR", "t": "Cartelas", "fig": "cartelas", "r": [
   ["tuya", "Forma general: cara recta sobre cada perfil de apoyo, salida a 90° y después una cara en ángulo, paralela a la cara de llegada del perfil que se suelda a la cartela."],
