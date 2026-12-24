@@ -31,6 +31,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-13.** Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra.
 - **ARB-14.** Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M».
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
+- **ARB-16.** La versión vigente está siempre en la carpeta «V_Actual». Al sumar una versión nueva, la carpeta «V_Actual» pasa al número que le corresponde y la nueva se llama «V_Actual». Ejemplo: la que era «V_Actual» pasa a «V7» y la V8 queda en «V_Actual». Después se controla que los vínculos de cada versión apunten a su propia carpeta.
 
 ## Perfiles
 

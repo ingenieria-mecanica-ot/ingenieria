@@ -8,7 +8,7 @@
 - Plugin 0.1.0 con las reglas al día: PR 50.
 
 ## Dónde está
-- **CAD V8, copia de trabajo:** Drive `10.04-Carro Redler\V8\10.04 - Carro Redler.SLDASM` (23 dic), con Pistones y Tensores como configuraciones, y los STEP en la misma carpeta. Las copias de `C:\ingenieria\carro-v8` (DESKTOP) y OneDrive `6_Laurus\SOLIDWORKS\carro-v8` no se actualizan solas.
+- **CAD V8, copia de trabajo:** Drive `10.04-Carro Redler\V_Actual\10.04 - Carro Redler.SLDASM` (23 dic; la anterior quedó en `V7`), con Pistones y Tensores como configuraciones, y los STEP en la misma carpeta. Las copias de `C:\ingenieria\carro-v8` (DESKTOP) y OneDrive `6_Laurus\SOLIDWORKS\carro-v8` no se actualizan solas.
 - Medidas, controles y capturas: rama `claude/project-thread-2avns4`, `proyectos/nomade/scrapper/carro/auditoria-v7/`. No fusionar esa rama: duplica las reglas del plugin.
 - Planilla de nudos para RISA: archivos del proyecto, `scrapper/carro/v8/nudos-risa-testera-2336.xlsx`.
 - Visor de uniones: `artefactos/carro-cartelas-v7/`, https://claude.ai/artifact/7ALU4QcismAoj78JRFVcTQ
