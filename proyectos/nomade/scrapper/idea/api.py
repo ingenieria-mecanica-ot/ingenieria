@@ -13,15 +13,23 @@ def req(m, p, body=None, raw=False, hdr=None, data=None, t=115):
     return b if raw else (json.loads(b) if b else None)
 
 
-def _archivo(p, campo, path):
+def _archivo(p, campo, path, datos=None):
     bd = uuid.uuid4().hex
+    if datos is None: datos = open(path, 'rb').read()
     q = (f'--{bd}\r\nContent-Disposition: form-data; name="{campo}"; filename="{os.path.basename(path)}"\r\n'
-         'Content-Type: application/octet-stream\r\n\r\n').encode() + open(path, 'rb').read() + f'\r\n--{bd}--\r\n'.encode()
+         'Content-Type: application/octet-stream\r\n\r\n').encode() + datos + f'\r\n--{bd}--\r\n'.encode()
     return req('POST', p, data=q, hdr={'Content-Type': 'multipart/form-data; boundary=' + bd})
 
 
 def abrir(path): return _archivo('/projects/open', 'ideaConFile', path)['projectId']
-def importar(path): return _archivo('/projects/import-iom-file', 'containerXmlFile', path)['projectId']
+
+
+def importar(path):
+    b = open(path, 'rb').read()
+    if b[:2] not in (b'\xff\xfe', b'\xfe\xff'): b = b.decode('utf-8-sig').encode('utf-16')      # la importacion exige UTF-16 con BOM
+    return _archivo('/projects/import-iom-file', 'containerXmlFile', path, b)['projectId']
+
+
 def cerrar(pid): req('GET', f'/projects/{pid}/close', raw=True)
 
 

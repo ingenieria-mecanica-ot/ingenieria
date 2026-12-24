@@ -74,7 +74,7 @@ def modelo():
         poner(C, 'stiffening-plate', q)
     for q in api.req('GET', C + '/operations/bolt-grid'):
         if q['name'] == 'Bolts 1': assert len(q['geometry']['userPositions']) == 20; q['coordinateSystem']['origin']['z'] -= .010; poner(C, 'bolt-grid', q)
-    ops = {o['name']: o['id'] for o in api.req('GET', C + '/operations')}; dest = {34: None}
+    ops = {o['name']: o['id'] for o in api.req('GET', C + '/operations')}
     nom = json.load(open(os.path.join(W, 'ops_nombre.json'))); mw = api.req('GET', P + '/materials/welding')[0]['id']
     for q in json.load(open(os.path.join(W, 'soldaduras_orig.json'))):
         q.pop('id'); q['weld']['materialId'] = mw; q['active'] = True
