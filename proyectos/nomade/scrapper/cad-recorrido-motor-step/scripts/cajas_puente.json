@@ -1,0 +1,422 @@
+[
+ {
+  "id": "NS-1",
+  "nombre": "Nudo superior intermedio sobre riel HEB 120",
+  "min": [
+   330.0,
+   525.0,
+   -4639.0
+  ],
+  "max": [
+   1170.0,
+   1275.0,
+   -3799.0
+  ],
+  "centro": [
+   750.0,
+   975.0,
+   -4219.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-2",
+  "nombre": "Nudo inferior intermedio sobre larguero 120x120",
+  "min": [
+   330.0,
+   -1275.0,
+   -4639.0
+  ],
+  "max": [
+   1170.0,
+   -525.0,
+   -3799.0
+  ],
+  "centro": [
+   750.0,
+   -975.0,
+   -4219.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-3",
+  "nombre": "Montante 50x50 contra riel HEB 120",
+  "min": [
+   550.0,
+   625.0,
+   -3388.0
+  ],
+  "max": [
+   950.0,
+   1175.0,
+   -2888.0
+  ],
+  "centro": [
+   750.0,
+   975.0,
+   -3138.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-4",
+  "nombre": "Montante 50x50 con diagonal 80x80",
+  "min": [
+   500.0,
+   -350.0,
+   -3488.0
+  ],
+  "max": [
+   1000.0,
+   350.0,
+   -2788.0
+  ],
+  "centro": [
+   750.0,
+   0.0,
+   -3138.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-5",
+  "nombre": "Cruce en X de cruces 50x50",
+  "min": [
+   -350.0,
+   -1175.0,
+   -3544.0
+  ],
+  "max": [
+   350.0,
+   -775.0,
+   -2844.0
+  ],
+  "centro": [
+   0.0,
+   -975.0,
+   -3194.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-6",
+  "nombre": "Cruce de cruz vertical 80x80",
+  "min": [
+   -350.0,
+   -350.0,
+   -10513.0
+  ],
+  "max": [
+   350.0,
+   350.0,
+   -10113.0
+  ],
+  "centro": [
+   0.0,
+   0.0,
+   -10313.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-7b",
+  "nombre": "Nudo superior de cabecera sin refuerzo",
+  "min": [
+   -1170.0,
+   525.0,
+   -10513.0
+  ],
+  "max": [
+   -330.0,
+   1275.0,
+   -9893.0
+  ],
+  "centro": [
+   -750.0,
+   975.0,
+   -10313.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-7a",
+  "nombre": "Nudo superior de cabecera con refuerzo",
+  "min": [
+   330.0,
+   525.0,
+   -10513.0
+  ],
+  "max": [
+   1170.0,
+   1275.0,
+   -9893.0
+  ],
+  "centro": [
+   750.0,
+   975.0,
+   -10313.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-8",
+  "nombre": "Nudo inferior de cabecera",
+  "min": [
+   330.0,
+   -1275.0,
+   -10613.0
+  ],
+  "max": [
+   1050.0,
+   -525.0,
+   -9893.0
+  ],
+  "centro": [
+   750.0,
+   -975.0,
+   -10313.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)|10\\.03\\.02"
+ },
+ {
+  "id": "NS-9",
+  "nombre": "Punta de riel en voladizo",
+  "min": [
+   330.0,
+   675.0,
+   -10913.0
+  ],
+  "max": [
+   1170.0,
+   1275.0,
+   -10513.0
+  ],
+  "centro": [
+   750.0,
+   975.0,
+   -10713.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "NS-10a",
+  "nombre": "Nudo superior junto a union central",
+  "min": [
+   330.0,
+   525.0,
+   -483.0
+  ],
+  "max": [
+   1170.0,
+   1275.0,
+   0.0
+  ],
+  "centro": [
+   750.0,
+   975.0,
+   -63.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)|^10.03.01 - Medio Scrapper-2|^10\\.03\\.01\\.03|^KB"
+ },
+ {
+  "id": "NS-10b",
+  "nombre": "Nudo inferior junto a union central",
+  "min": [
+   330.0,
+   -1275.0,
+   -483.0
+  ],
+  "max": [
+   1170.0,
+   -525.0,
+   0.0
+  ],
+  "centro": [
+   750.0,
+   -975.0,
+   -63.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)|^10.03.01 - Medio Scrapper-2|^10\\.03\\.01\\.03|^KB"
+ },
+ {
+  "id": "UA-1",
+  "nombre": "Junta del larguero inferior EI-HI",
+  "min": [
+   -913.7,
+   -1240.0,
+   -529.0
+  ],
+  "max": [
+   -586.3,
+   -710.0,
+   529.0
+  ],
+  "centro": [
+   -750.0,
+   -975.0,
+   0.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-2",
+  "nombre": "Llave superior de columnas ES-HS",
+  "min": [
+   -913.7,
+   15.0,
+   -309.0
+  ],
+  "max": [
+   -586.3,
+   1055.0,
+   309.0
+  ],
+  "centro": [
+   -750.0,
+   535.0,
+   0.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-3",
+  "nombre": "Llave inferior de columnas E-H",
+  "min": [
+   -913.7,
+   -575.0,
+   -309.0
+  ],
+  "max": [
+   -586.3,
+   -25.0,
+   309.0
+  ],
+  "centro": [
+   -750.0,
+   -300.0,
+   0.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-4",
+  "nombre": "Empalme del riel HEB 120 BPJ",
+  "min": [
+   565.0,
+   790.0,
+   -350.0
+  ],
+  "max": [
+   912.8,
+   1160.0,
+   350.0
+  ],
+  "centro": [
+   738.9,
+   975.0,
+   0.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-5",
+  "nombre": "Brida lateral a testera BLT",
+  "min": [
+   376.9,
+   -1250.0,
+   -10378.0
+  ],
+  "max": [
+   1050.0,
+   -520.0,
+   -9902.0
+  ],
+  "centro": [
+   713.45,
+   -885.0,
+   -10140.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-6",
+  "nombre": "Brida superior a testera BS",
+  "min": [
+   300.0,
+   -925.0,
+   -10643.0
+  ],
+  "max": [
+   1020.0,
+   -357.7,
+   -10109.0
+  ],
+  "centro": [
+   660.0,
+   -641.35,
+   -10376.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UA-7",
+  "nombre": "Brida del refuerzo a testera BSR",
+  "min": [
+   952.0,
+   -925.0,
+   -10629.0
+  ],
+  "max": [
+   1472.0,
+   -441.6,
+   -10109.0
+  ],
+  "centro": [
+   1212.0,
+   -683.3,
+   -10369.0
+  ],
+  "fuera": "Riel 2\\.25in|Riel Macizo|10\\.03\\.01\\.05|^10\\.03\\.03|Apoyo (Horizontal|Vertical)|Refuerzo UC|KBR M20x50|KBP M12x110|TS80 - (Motorreductor|Rueda|Placa)"
+ },
+ {
+  "id": "UCP-M",
+  "nombre": "Apoyo movil de la cinta colectora sobre transversal",
+  "min": [
+   330,
+   850,
+   -2469
+  ],
+  "max": [
+   730,
+   1420,
+   -1869
+  ],
+  "centro": [
+   530,
+   1100,
+   -2169
+  ],
+  "fuera": "10\\.03\\.03|Riel|^KBP|HEB|R - AL"
+ },
+ {
+  "id": "UCP-F",
+  "nombre": "Apoyo fijo de la cinta colectora sobre transversal",
+  "min": [
+   330,
+   850,
+   10069
+  ],
+  "max": [
+   730,
+   1420,
+   10669
+  ],
+  "centro": [
+   530,
+   1100,
+   10369
+  ],
+  "fuera": "10\\.03\\.03|Riel|^KBP|HEB|R - AL"
+ }
+]
