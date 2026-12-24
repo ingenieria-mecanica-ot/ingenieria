@@ -12,9 +12,10 @@
 - Medidas, controles y capturas: rama `claude/project-thread-2avns4`, `proyectos/nomade/scrapper/carro/auditoria-v7/`. No fusionar esa rama: duplica las reglas del plugin.
 - Planilla de nudos para RISA: archivos del proyecto, `scrapper/carro/v8/nudos-risa-testera-2336.xlsx`.
 - Visor de uniones: `artefactos/carro-cartelas-v7/`, https://claude.ai/artifact/7ALU4QcismAoj78JRFVcTQ
+- RISA V15, corrido el 23 dic con los 18 nudos en su altura nueva: Drive `10.04-Carro Redler\RISA` (`Redler_V15 - Piston` y `- Tensores`, .r3d y .txt) y `carro/datos-v15/`. El uso máximo casi no cambia.
 
 ## Falta
-1. RISA V15 corrido el 23 dic con los 18 nudos en su altura nueva (`carro/datos-v15/`): el uso máximo casi no cambia. En el modelo, la testera figura como tubo 160×160×4,8; el cajón real es de 180 × 231 mm.
+1. Decidir si se corrige el perfil de la testera en RISA. En el modelo, la testera figura como tubo 160×160×4,8; el cajón real es de 180 × 231 mm.
 2. En otro hilo, no en el del CAD (Fede, 23 dic 20:50 ART): calcular con esa corrida placas de brida, cartelas, nervios y cordones.
 3. Definir el cordón entre alma y ala de la testera.
 4. Decidir si se colocan las tapas de los tubos.
