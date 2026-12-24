@@ -313,7 +313,7 @@ Símbolo & Unidad & Significado & Origen\\\midrule
 $N$, $M_{ip}$, $M_{op}$ & kN, kN·m & Axil y momentos en el plano y fuera del plano & Modelo estructural\\
 $t_d$, $B$ & mm & Espesor de cálculo y lado del tubo & AISC 360-22 B4.2; CAD\\
 $L_{ov}$, $b_W$ & mm & Solape del tubo; ancho de Whitmore & CAD; DG 29 §5.1\\
-$h$, $q$ & mm, N/mm & Cateto del filete; fuerza por unidad de largo & Supuesto S-CR5; cálculo\\
+$h$, $q$ & mm, N/mm & Cateto del filete; fuerza por unidad de largo & Supuesto S-CR20; cálculo\\
 $Q_f$, $\beta$ & --- & Factor por tensión del cordón; relación de anchos & AISC 360-22 K1.3\\
 $\Delta\sigma$, $F_{SR}$ & MPa & Rango de tensión de servicio y rango admisible & Cálculo; AISC 360-22 ap.~3\\
 $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
@@ -356,7 +356,8 @@ M223 & N117 & a tubo & $N$ mín. & III-5a & -26{,}33 & -1{,}38 & -1{,}03 & 0{,}0
 \paso{Cara y paredes laterales del tubo pasante}{Interacción de axil y momentos del extremo de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= 1{,}00,\quad Q_f = 1{,}00,\quad \phi P_n = 96{,}1\kN,\ \phi M_{ip} = 1{,}10\kNm,\ \phi M_{op} = 1{,}60\kNm\\[2pt]
 U &= \boxed{0{,}32}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4.2, J10.2, J10.3 y J10.10; Design Guide 24 t.~8-2 y 9-2}
 \section{Verificación a fatiga}
-El rango admisible sale del apéndice 3 de AISC 360-22 con $n = 1{,}2\cdot10^6$ ciclos.\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n}\right)^{1/3} \ge F_{TH}\quad\text{(categorías C y E)},\qquad F_{SR} = 690\left(\frac{1{,}5}{n}\right)^{0{,}167} \ge 55\MPa\quad\text{(categoría F)}\\[2pt]
+El rango admisible sale del apéndice 3 de AISC 360-22 con $n = 1{,}2\cdot10^6$ ciclos.\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n}\right)^{1/3} \ge F_{TH}\quad\text{(categorías C y E)}\\[2pt]
+F_{SR} &= 690\left(\frac{1{,}5}{n}\right)^{0{,}167} \ge 55\MPa\quad\text{(categoría F)}\\[2pt]
 F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = \frac{0{,}103+1{,}24\,h/t}{t^{0{,}167}} \le 1\end{aligned}$\par\vspace{2pt}\chequeo{Tubo 50×50 contra 50×50, garganta del filete}{M223, N117}{8{,}2 MPa}{71 MPa}{0{,}12}{\okbox}
 \paso{Rango y admisible}{Categoría F. Estados extremos: combinaciones I-1f y I-2b. Control ISO 5049-1 §7: uso 0{,}45.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 50{,}6 - (42{,}4) \Rightarrow 8{,}2\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
 \section{Supuestos vigentes}\label{sec:sup}
@@ -364,7 +365,7 @@ F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = 
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
-S-CR5 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
+S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

@@ -86,10 +86,10 @@ def nc14():
     dat = r"""\subsection*{Pivote del redler}
 El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 (15,88 mm) está ranurada en el larguero de la testera y en la columna; las placas EN2 (15,88 mm) y EN3 (19,05 mm) la abrazan y van abulonadas al redler con 4 bulones M20 10.9 por lado. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Placa EN1 en el CAD (HOY) y con los nervios EN1-N (PROPUESTA, en rojo).}\end{figure}
-""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN1 & PL 15,88; agujero $\\varnothing 40{,}5$; borde 29,7 & F-24 & CAD', 'EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24 & CAD', 'EN3 & PL 19,05; no gobierna frente a EN2 & F-24 & CAD', 'EN1-N (4 por pivote) & PL 9,53×32×50; filete 5 a los dos lados & F-24 & Decisión interna D-CR19', 'Pasador & $\\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR01', 'Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR6'], '@{}lp{5.2cm}p{2.6cm}p{4cm}@{}', 'Piezas del pivote.')
+""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN1 & PL 15,88; agujero $\\varnothing 40{,}5$; borde 29,7 & F-24 & CAD', 'EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24 & CAD', 'EN3 & PL 19,05; no gobierna frente a EN2 & F-24 & CAD', 'EN1-N (4 por pivote) & PL 9,53×32×50; filete 5 a los dos lados & F-24 & Decisión interna D-CR19', 'Pasador & $\\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR24', 'Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR21'], '@{}lp{5.2cm}p{2.6cm}p{4cm}@{}', 'Piezas del pivote.')
     ver = r"\subsection*{Pivote del redler}" + '\n' + r"Fuerza sobre la placa EN1 en el pasador, con $P=\sqrt{X^2+Z^2}$. La fuerza lateral $Y$ se transmite por contacto entre EN1 y las placas EN2 y EN3, con arandelas que cierran el juego de 5 mm por lado." + '\n' + bandas(o, '')
     return dict(res=[(f'Pivote: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])], ver=ver, verfat=fs, fat=[(f'Pivote: {n}', u) for n, u in fo], datos=dat, port='material del pasador',
-                sup=['S-CR01 & Material del pasador $\\varnothing 40$ & $F_y \\ge 225$ MPa, $F_u \\ge 360$ MPa & El CAD no lo indica & a definir', 'S-CR6 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar'])
+                sup=['S-CR24 & Material del pasador $\\varnothing 40$ & $F_y \\ge 225$ MPa, $F_u \\ge 360$ MPa & El CAD no lo indica & a definir', 'S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar'])
 
 
 def _ft14(f):
@@ -120,10 +120,10 @@ def nc17():
     fo, fs = fatiga('PT', casos)
     dat = r"""\subsection*{Soporte del pistón}
 El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, y el carro por la placa EN11 (15,88 mm) reforzada en el ojo con el disco EN13 (9,53 mm, $\varnothing 64$). El vástago trabaja solo con fuerza axial. Las horquillas del pistón son del Proveedor; la chapa de $\nicefrac{5}{8}''$ del redler es de un Tercero: ninguna de las dos se verifica en esta memoria.
-""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN11 & PL 15,88; agujero $\\varnothing 26$; borde $a = 16$ & F-24 & CAD', 'EN13 & disco 9,53, $\\varnothing 64$; borde 19 & F-24 & CAD', 'EN7 & PL 15,88; borde $a = 23$; 4 M20 & F-24 & CAD', 'Pasador & $\\varnothing 25$ & piso F-24, $F_y = 225$, $F_u = 360$ & Supuesto S-CR13'], '@{}lp{6.2cm}p{3.6cm}l@{}', 'Piezas del soporte.').replace(r'$\nicefrac{5}{8}\'\'$', '15,88 mm').replace(r"$\nicefrac{5}{8}''$", '15,88 mm')
+""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN11 & PL 15,88; agujero $\\varnothing 26$; borde $a = 16$ & F-24 & CAD', 'EN13 & disco 9,53, $\\varnothing 64$; borde 19 & F-24 & CAD', 'EN7 & PL 15,88; borde $a = 23$; 4 M20 & F-24 & CAD', 'Pasador & $\\varnothing 25$ & piso F-24, $F_y = 225$, $F_u = 360$ & Supuesto S-CR25'], '@{}lp{6.2cm}p{3.6cm}l@{}', 'Piezas del soporte.').replace(r'$\nicefrac{5}{8}\'\'$', '15,88 mm').replace(r"$\nicefrac{5}{8}''$", '15,88 mm')
     ver = r"\subsection*{Soporte del pistón}" + '\n' + bandas(o, '')
     return dict(res=[(f'Soporte del pistón: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])], ver=ver, verfat=fs, fat=[(f'Soporte del pistón: {n}', u) for n, u in fo], datos=dat, port='pasador del pistón',
-                sup=['S-CR13 & Pasador del pistón & $\\varnothing 25$ (CAD); el pistón de catálogo pide $\\varnothing 28$ & CAD y Proveedor & a definir', 'S-CR6 & Clase de los bulones M20 & 10.9 & El CAD no la indica & a verificar'])
+                sup=['S-CR25 & Pasador del pistón & $\\varnothing 25$ (CAD); el pistón de catálogo pide $\\varnothing 28$ & CAD y Proveedor & a definir', 'S-CR21 & Clase de los bulones M20 & 10.9 & El CAD no la indica & a verificar'])
 
 
 EX = {'NC-14': nc14, 'NC-17': nc17}

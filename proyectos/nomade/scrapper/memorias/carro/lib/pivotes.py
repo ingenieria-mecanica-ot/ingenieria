@@ -6,7 +6,7 @@ import numpy as np
 import calc_nudos as C
 B, V = C.B, C.V
 FY, FU = B.FY_F24, B.FU_F24
-FYP, FUP = 225.0, 360.0                                                  # pasadores: piso F-24 de 16 a 40 mm (S-CR01, a definir)
+FYP, FUP = 225.0, 360.0                                                  # pasadores: piso F-24 de 16 a 40 mm (S-CR24, a definir)
 FNT, FNV = 780.0, 469.0                                                  # tabla J3.2, Grupo 150 (10.9), rosca en el plano de corte
 
 

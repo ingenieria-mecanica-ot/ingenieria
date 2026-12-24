@@ -324,8 +324,8 @@ EN1 & PL 15,88; agujero $\varnothing 40{,}5$; borde 29,7 & F-24 & CAD\\
 EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24 & CAD\\
 EN3 & PL 19,05; no gobierna frente a EN2 & F-24 & CAD\\
 EN1-N (4 por pivote) & PL 9,53×32×50; filete 5 a los dos lados & F-24 & Decisión interna D-CR19\\
-Pasador & $\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR01\\
-Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR6\\
+Pasador & $\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR24\\
+Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR21\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}
 \begin{table}[H]\centering\small
@@ -335,7 +335,7 @@ Símbolo & Unidad & Significado & Origen\\\midrule
 $N$, $M_{ip}$, $M_{op}$ & kN, kN·m & Axil y momentos en el plano y fuera del plano & Modelo estructural\\
 $t_d$, $B$ & mm & Espesor de cálculo y lado del tubo & AISC 360-22 B4.2; CAD\\
 $L_{ov}$, $b_W$ & mm & Solape del tubo; ancho de Whitmore & CAD; DG 29 §5.1\\
-$h$, $q$ & mm, N/mm & Cateto del filete; fuerza por unidad de largo & Supuesto S-CR5; cálculo\\
+$h$, $q$ & mm, N/mm & Cateto del filete; fuerza por unidad de largo & Supuesto S-CR20; cálculo\\
 $Q_f$, $\beta$ & --- & Factor por tensión del cordón; relación de anchos & AISC 360-22 K1.3\\
 $\Delta\sigma$, $F_{SR}$ & MPa & Rango de tensión de servicio y rango admisible & Cálculo; AISC 360-22 ap.~3\\
 $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
@@ -555,9 +555,9 @@ F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = 
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
-S-CR5 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
-S-CR01 & Material del pasador $\varnothing 40$ & $F_y \ge 225$ MPa, $F_u \ge 360$ MPa & El CAD no lo indica & a definir\\
-S-CR6 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar\\
+S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
+S-CR24 & Material del pasador $\varnothing 40$ & $F_y \ge 225$ MPa, $F_u \ge 360$ MPa & El CAD no lo indica & a definir\\
+S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}

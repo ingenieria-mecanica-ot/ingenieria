@@ -305,8 +305,8 @@ Metal de aporte & E70 & --- & 480 & Decisión interna D-94\\
 Dato & Valor & Origen\\\midrule
 Placa BR1-G & 220×164×15,88 mm & CAD\\
 Base roscada BR1-UT, espesor & 28{,}58 mm & CAD\\
-Bulones & 4 M16 clase 8.8, a ±58 y ±82 mm del centro & CAD; clase, Supuesto S-CR7\\
-Filetes & 5 mm perimetrales & Supuesto S-CR5\\
+Bulones & 4 M16 clase 8.8, a ±58 y ±82 mm del centro & CAD; clase, Supuesto S-CR22\\
+Filetes & 5 mm perimetrales & Supuesto S-CR20\\
 Chapa de la testera & 4,76 mm & CAD\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}
@@ -318,7 +318,7 @@ $V_x$, $V_y$, $N$ & kN & Corte según los lados corto y largo de la placa; axil 
 $M_x$, $M_y$, $T$ & kN·m & Momentos en el centro de la junta & Modelo estructural\\
 $T_b$, $V_b$ & kN & Tracción y corte en el bulón más cargado & Cálculo\\
 $A_b$, $t$, $L_e$ & mm², mm & Área del bulón; espesor; rosca útil & CAD\\
-$q$, $h$ & N/mm, mm & Fuerza por largo de filete; cateto & Cálculo; S-CR5\\
+$q$, $h$ & N/mm, mm & Fuerza por largo de filete; cateto & Cálculo; S-CR20\\
 $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
 \bottomrule\end{tabular}\end{table}
 \section{Resumen de verificaciones}
@@ -399,8 +399,8 @@ U &= \boxed{0{,}02}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
-S-CR5 & Cateto de los filetes & 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
-S-CR7 & Clase de los bulones M16 & 8.8 & El CAD no la indica & a verificar\\
+S-CR20 & Cateto de los filetes & 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
+S-CR22 & Clase de los bulones M16 & 8.8 & El CAD no la indica & a verificar\\
 \bottomrule\end{tabular}\end{table}
 
 \end{document}
