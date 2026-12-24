@@ -35,5 +35,8 @@ Armar; Correr 'Instalar' '1.2.3.4' 'powershell'; Verificar 'SolidWorks abierto: 
 Armar; Remove-Item "$m\SOLIDWORKS Data\browser\ISO\ISO 1 - Bulón.SLDPRT"; Correr 'Instalar'; Verificar 'Copia incompleta: no toca la biblioteca' ($codigo -eq 2 -and $salida -match 'FALTA' -and (Intacta))
 Armar; $abierto = [IO.File]::Open("$b\browser\local.txt", 'Open', 'Read', 'None'); Correr 'Instalar'; $abierto.Close()
 Verificar 'Archivo en uso: la biblioteca queda como estaba' ($codigo -eq 2 -and (Intacta))
+Armar; Correr 'Instalar'; $abierto = [IO.File]::Open("$b\browser\ISO\ISO 1 - Bulón.SLDPRT", 'Open', 'Read', 'None'); Correr 'Controlar'; $abierto.Close()
+Verificar 'Controlar con un archivo bloqueado falla, no informa diferencia' ($codigo -eq 2 -and $salida -notmatch 'DIFIERE')
+Armar; Correr 'Controlar' '1.2.3.4' 'powershell'; Verificar 'Controlar con SolidWorks abierto se detiene' ($codigo -eq 2)
 Armar; Remove-Item $t -Recurse -Force
 "$fallas fallas"; exit $fallas

@@ -26,7 +26,7 @@ function Comparar([string]$Carpeta, $Lista) {
         $esperados[$f.ruta] = 1
         $archivo = Join-Path $Carpeta $f.ruta
         if (-not (Test-Path -LiteralPath $archivo)) { [pscustomobject]@{ Estado = 'FALTA'; Ruta = $f.ruta } }
-        elseif ((Get-FileHash -LiteralPath $archivo -Algorithm SHA1).Hash -ne $f.sha1) { [pscustomobject]@{ Estado = 'DIFIERE'; Ruta = $f.ruta } }
+        elseif ((Get-FileHash -LiteralPath $archivo -Algorithm SHA1 -ErrorAction Stop).Hash -ne $f.sha1) { [pscustomobject]@{ Estado = 'DIFIERE'; Ruta = $f.ruta } }
     }
     $base = (Get-Item -LiteralPath $Carpeta).FullName.TrimEnd('\').Length + 1
     Get-ChildItem -LiteralPath $Carpeta -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($base) } |
@@ -50,8 +50,9 @@ try {
     $Biblioteca = $Biblioteca.TrimEnd('\')
     $fecha = Get-Date -Format 'yyyyMMdd-HHmmss'
 
+    Exigir-SolidWorksCerrado    # abierto, bloquea las piezas que usa y no se pueden comparar
+
     if ($Accion -eq 'Volver') {
-        Exigir-SolidWorksCerrado
         $respaldo = Get-ChildItem -Directory -Path (Split-Path $Biblioteca) -Filter "$(Split-Path $Biblioteca -Leaf) - respaldo *" |
             Sort-Object Name | Select-Object -Last 1
         if (-not $respaldo) { throw 'No hay ningún respaldo para volver.' }
@@ -75,7 +76,6 @@ try {
         if ($dif.Count) { exit 1 } else { exit 0 }
     }
 
-    Exigir-SolidWorksCerrado
     if (-not $VersionPC) { $VersionPC = (Get-Item (Join-Path (Leer-Registro 'Setup' 'SolidWorks Folder') 'sldworks.exe')).VersionInfo.ProductVersion }
     $versionMaestra = [regex]::Match((Get-Content -Raw -LiteralPath "$Maestra\version.txt"), '\d+\.\d+\.\d+\.\d+').Value
     if ($VersionPC.Trim() -ne $versionMaestra) { throw "Versión distinta: esta PC tiene $VersionPC y la maestra es de $versionMaestra." }
