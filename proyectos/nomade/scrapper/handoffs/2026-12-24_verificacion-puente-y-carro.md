@@ -22,6 +22,10 @@
 3. Variante Tensores del carro: sin calcular.
 4. Cinta: faltan en el CAD los agujeros de los 2 apoyos fijos.
 5. M20×45 y M20×50: fuera de la tabla de ISO 7412, se piden especiales.
+6. Chapa del redler (Tercero) en el pivote: recibe hasta 78 kN de tracción y 68 kN de corte por bulón; sin verificar. Pasar las fuerzas al Tercero.
+7. Pasador del pivote: certificado con Fy 225 y Fu 360 MPa como mínimo, soldable (S-CR24).
+
+Larguero M16 con la ranura de 26 mm, sin contar la placa EN1 que la rellena: le queda 0,77 del módulo, uso cercano a 0,85 (0,65 en la memoria de barras). Es un control de orden de magnitud, no está en la memoria.
 
 ## Cómo se regenera
 `memorias/carro/lib/memorias.py [NC-xx]`, `memorias_uc.py [UC-xx]`, `planos/nervios/planos.py`. Las vistas del pivote salen de `vista_pivote.py` con la región del STEP V8.
