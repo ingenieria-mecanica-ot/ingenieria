@@ -1,4 +1,4 @@
-{"fecha": "23 dic 2026", "temas": [
+{"fecha": "24 dic 2026", "temas": [
 {"id": "RIS", "t": "De RISA al modelo", "fig": "visor", "r": [
   ["tuya", "Se releva desde RISA-3D, más alguna consulta puntual."],
   ["tuya", "Los centros de los nudos no cambian y los perfiles siempre convergen a ellos. Lo que puede variar es la geometría real del nudo: cartelas, placas de nudo o bridas."],
@@ -25,7 +25,8 @@
   ["tuya", "Un archivo por tipo de perfil, con una configuración por barra."],
   ["norma", "Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra."],
   ["aprobada", "Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M»."],
-  ["aprobada", "En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas."]
+  ["aprobada", "En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas."],
+  ["tuya", "En lo que se diseña está prohibido fijar componentes con «Fix» («Fijar»). Todo se ubica con relaciones de posición: el primer componente, contra los planos generales del ensamble; los demás, desde ahí. El componente que SolidWorks fija solo al insertarlo también se libera y se relaciona."]
 ]},
 {"id": "JER", "t": "Carpetas, jerarquía y numeración", "fig": "carpetas", "r": [
   ["tuya", "Esta jerarquía y esta numeración valen para todo proyecto. Cambian los nombres, no la forma."],

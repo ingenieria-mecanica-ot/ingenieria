@@ -1,6 +1,6 @@
 # Reglas de modelado
 
-Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
+Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
 
 ## De RISA al modelo
 
@@ -31,6 +31,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-13.** Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra.
 - **ARB-14.** Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M».
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
+- **ARB-16.** En lo que se diseña está prohibido fijar componentes con «Fix» («Fijar»). Todo se ubica con relaciones de posición: el primer componente, contra los planos generales del ensamble; los demás, desde ahí. El componente que SolidWorks fija solo al insertarlo también se libera y se relaciona.
 
 ## Carpetas, jerarquía y numeración
 
