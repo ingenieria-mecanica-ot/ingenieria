@@ -8,7 +8,7 @@
 | Móvil | `Planos Sur Técnica\ST + FLB\CT Movil FLB V2\CT MOVIL - REAL.SLDASM` |
 | Colectora | `10.00-Planta de Acopio\Sur Técnica\CT Colectora FLB\FLB - REV K - CT Colectora.SLDASM` |
 
-El puente ya usa la Real: ningún STEP cambia por pasar a ella. Los STEP del puente muestran la Real con 208 piezas menos (3 907 de 4 115): faltan 13 de los 14 rodillos de retorno con sus soportes. No se averiguó por qué están ocultos.
+El puente ya usa la Real: ningún STEP cambia por pasar a ella. Los STEP del puente muestran la Real con 208 piezas menos (3 907 de 4 115): faltan 13 de los 14 rodillos de retorno con sus soportes. Están ocultos a propósito dentro de `CT MOVIL - REAL.SLDASM` (196 piezas una por una y 12 por su conjunto), no suprimidos.
 
 ## Real contra la otra versión (REV L)
 | | Real | REV L |
@@ -61,7 +61,7 @@ Medidas en mm: distancia a la punta del bastidor y altura desde la cara de abajo
 ## Propuesta de orden
 Mismo criterio que `10.06 - Redler`: número propio, sin tocar la geometría del fabricante, comprados en `Comerciales`, sin «Fijar» y con relaciones contra los planos generales.
 
-| Código (a confirmar) | Contenido |
+| Código (aprobado por Fede el 24 dic) | Contenido |
 |---|---|
 | `10.07 - CT Móvil` | .01 Bastidores · .02 Estación portante · .03 Rodillo de retorno · .04 Cabezal motriz · .05 Cabezal tensor · .06 Empalmes · Comerciales |
 | `10.08 - CT Colectora` | Igual, más .07 Patas y riendas |
@@ -72,8 +72,10 @@ Mismo criterio que `10.06 - Redler`: número propio, sin tocar la geometría del
 - Nombres viejo → nuevo, pieza por pieza: `nombres-propuestos.csv`.
 
 ## A definir por Fede
-1. Códigos 10.07 y 10.08.
-2. Qué hacer con los 6 corridos y los 14 faltantes del bastidor, y con los soportes de retorno.
+1. Qué hacer con los 6 corridos y los 14 faltantes del bastidor, y con los soportes de retorno.
+2. Si las patas de la Colectora (tramos 6 y 7) se regulan en altura con esos agujeros.
+
+Cintas ordenadas, controles y lista para G:: `CINTAS-ORDENADAS.md`.
 
 ## Límites
 - Agujeros medidos sobre los STEP exportados de SolidWorks. No se revisaron cobertores, tambores ni uniones internas de los cabezales pieza por pieza; los cobertores muestran corridos de 0,4 a 2,5 mm.

@@ -4,12 +4,22 @@ import os
 from ucp_medir import como
 
 
+def resolver(ens) -> int:
+    """Carga enteros los componentes que un ensamble grande abre livianos. Devuelve cuántos quedan."""
+    for hasta in (True, False):                               # primero los conjuntos; después lo que siga liviano adentro
+        for c in ens.GetComponents(hasta):
+            c = como("IComponent2", c)
+            if c.GetSuppression2() in (1, 4):
+                c.SetSuppression2(2)
+    return sum(como("IComponent2", c).GetSuppression2() in (1, 4) for c in ens.GetComponents(False))
+
+
 def foto(m) -> dict:
     r = {}
     for c in como("IAssemblyDoc", m).GetComponents(False):
         c = como("IComponent2", c)
         t = como("IMathTransform", c.Transform2) if c.GetSuppression2() else None
-        r[c.Name2] = (os.path.basename(c.GetPathName()), c.ReferencedConfiguration, c.GetSuppression2() != 0, [round(x, 7) for x in t.ArrayData[:12]] if t else [])
+        r[c.Name2] = (os.path.basename(c.GetPathName()).lower(), c.ReferencedConfiguration, c.GetSuppression2() != 0, [round(x, 7) for x in t.ArrayData[:12]] if t else [])
     return r
 
 

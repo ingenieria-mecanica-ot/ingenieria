@@ -1,4 +1,4 @@
-﻿"""Tabla de nombres viejo -> nuevo de las cintas, desde los inventarios. python nombres.py <inv-movil.json> <inv-colectora.json> <salida.csv>
+"""Tabla de nombres viejo -> nuevo de las cintas, desde los inventarios. python nombres.py <inv-movil.json> <inv-colectora.json> <salida.csv>
 Los códigos 10.07 y 10.08 son propuesta. Falla si alguna pieza queda sin nombre nuevo.
 """
 import collections
@@ -32,28 +32,33 @@ def base(s: str) -> str:
     return re.sub(r"^FLB - ", "", s)
 
 
-filas = []
-for cinta, ruta in (("10.07 - CT Móvil", sys.argv[1]), ("10.08 - CT Colectora", sys.argv[2])):
-    cant, arch, viejos = collections.Counter(), collections.defaultdict(set), collections.defaultdict(set)
-    for n in json.load(open(ruta, encoding="utf-8"))["nodos"]:
-        if not n["ruta"].lower().endswith("prt"):
-            continue
-        v = base(n["nombre"].split("/")[-1])
-        r = next(((g, x) for g, p, x in REGLAS if p.search(v)), None)
-        if r is None:
-            sys.exit(f"Sin nombre nuevo: {v}")
-        cant[r] += 1
-        arch[r].add(n["ruta"].lower())
-        viejos[r].add(v)
-    orden = {(g, x): i for i, (g, _, x) in enumerate(REGLAS)}
-    num = collections.Counter()
-    for r in sorted(cant, key=orden.get):
-        num[r[0]] += 1
-        cod = cinta[:5]
-        nuevo = f"Comerciales\\{r[1]}" if r[0] == "C" else f"{cod}.{r[0]} - {SUB[r[0]]}\\{cod}.{r[0]}.{num[r[0]]:02d} - {r[1]}"
-        filas.append((cinta, " | ".join(sorted(viejos[r])), nuevo + ".SLDPRT", cant[r], len(arch[r])))
-with open(sys.argv[3], "w", newline="", encoding="utf-8-sig") as f:
-    csv.writer(f, delimiter=";").writerows([("cinta", "nombre de hoy", "nombre propuesto", "cantidad", "archivos de hoy"), *filas])
-for c in dict.fromkeys(f[0] for f in filas):
-    v = [f for f in filas if f[0] == c]
-    print(c, "| piezas", len(v), "| cantidad", sum(f[3] for f in v), "| archivos de hoy", sum(f[4] for f in v), "| medida a confirmar", sum(f[3] for f in v if "a confirmar" in f[2]))
+def main() -> None:
+    filas = []
+    for cinta, ruta in (("10.07 - CT Móvil", sys.argv[1]), ("10.08 - CT Colectora", sys.argv[2])):
+        cant, arch, viejos = collections.Counter(), collections.defaultdict(set), collections.defaultdict(set)
+        for n in json.load(open(ruta, encoding="utf-8"))["nodos"]:
+            if not n["ruta"].lower().endswith("prt"):
+                continue
+            v = base(n["nombre"].split("/")[-1])
+            r = next(((g, x) for g, p, x in REGLAS if p.search(v)), None)
+            if r is None:
+                sys.exit(f"Sin nombre nuevo: {v}")
+            cant[r] += 1
+            arch[r].add(n["ruta"].lower())
+            viejos[r].add(v)
+        orden = {(g, x): i for i, (g, _, x) in enumerate(REGLAS)}
+        num = collections.Counter()
+        for r in sorted(cant, key=orden.get):
+            num[r[0]] += 1
+            cod = cinta[:5]
+            nuevo = f"Comerciales\\{r[1]}" if r[0] == "C" else f"{cod}.{r[0]} - {SUB[r[0]]}\\{cod}.{r[0]}.{num[r[0]]:02d} - {r[1]}"
+            filas.append((cinta, " | ".join(sorted(viejos[r])), nuevo + ".SLDPRT", cant[r], len(arch[r])))
+    with open(sys.argv[3], "w", newline="", encoding="utf-8-sig") as f:
+        csv.writer(f, delimiter=";").writerows([("cinta", "nombre de hoy", "nombre propuesto", "cantidad", "archivos de hoy"), *filas])
+    for c in dict.fromkeys(f[0] for f in filas):
+        v = [f for f in filas if f[0] == c]
+        print(c, "| piezas", len(v), "| cantidad", sum(f[3] for f in v), "| archivos de hoy", sum(f[4] for f in v), "| medida a confirmar", sum(f[3] for f in v if "a confirmar" in f[2]))
+
+
+if __name__ == "__main__":
+    main()
