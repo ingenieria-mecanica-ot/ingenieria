@@ -54,7 +54,7 @@
 - **Falta:** las dos columnas de bulones del larguero están a 40–56 mm, menos que lo que pide la norma (chapas ya cortadas: decisión pendiente); confirmar el calce a tope del riel en el CAD (de eso depende el 107 %).
 
 ## Bulonería: criterio antiaflojamiento (10 dic, propuesta)
-- **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Los nombres no coinciden con la norma de D-114 (EN 14399-4 y -6): a definir. Antes de abrir y guardar el puente en otra PC, instalar la Toolbox maestra.
+- **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Norma: ISO 7412, 7414 y 7416 (D-CR17); falta comprobar el largo de rosca en las memorias UA-4 a UA-7. Antes de abrir y guardar el puente en otra PC, instalar la Toolbox maestra.
 - Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
 
 ## 5. Bridas puente–testera
