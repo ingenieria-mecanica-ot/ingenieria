@@ -125,6 +125,8 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 11.3. Tablas de diseño: valores como texto que empieza con `=`, con unidades explícitas; se entrega el .xlsx completo.
 11.4. Antes de modificar archivos: respaldo. Lotes: primero una prueba chica. Nunca se borra: lo que sobra se aparta.
 11.5. Macros: en el banco del departamento (`macros/`), completas, con log, y con la firma de cada llamada de la API verificada en la documentación.
+11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía.
+11.7. **Numeración.** Carpetas y conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos (10.04.02.01, 10.04.02.02…). Al renombrar se actualizan las referencias desde SolidWorks, nunca solo desde el explorador.
 
 ## 12. Software del departamento
 
@@ -185,6 +187,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 23 dic 2026 | §11.6 y §11.7: versión vigente en `V_Actual` y numeración de carpetas y conjuntos corrida, sin saltos. Pedido de Fede (23 dic). |
 | 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
 | 2.0 (agregado) | 10 dic 2026 | §15.1 y §4.8: criterio de cierre; nada se cierra sin procedimiento, cálculo, supuestos y resultados verificados al 100 %; las incógnitas las define el responsable. |
