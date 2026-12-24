@@ -1,6 +1,6 @@
 # Toolbox igual en todas las PC
 
-**Decisión de Fede (24 dic 2026):** los bulones quedan asociados a Toolbox en `C:\SOLIDWORKS Data`. La biblioteca maestra vive en G: y solo Fede la modifica; un script la copia a cada PC, respalda la anterior y avisa si falta alguna pieza propia.
+**Decisión de Fede (24 dic 2026):** los bulones quedan asociados a Toolbox en `C:\SOLIDWORKS Data`. La biblioteca maestra vive en `G:\Unidades compartidas\Ingeniería\Recursos\REC-Componentes CAD Standard\REC.CAD.BUL-Bulonería\Toolbox Maestra` y solo Fede la modifica; un script la copia a cada PC, respalda la anterior y avisa si falta alguna pieza propia.
 
 **Uso, con SolidWorks cerrado** (`toolbox.bat` llama a `toolbox.ps1`):
 

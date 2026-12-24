@@ -23,6 +23,9 @@ try:
         t = como("ITableAnnotation", t)
         print("\n==", n, "| configuración", cfg)
         for f in range(t.RowCount): print("   ", " | ".join(t.DisplayedText2(f, c, True) or "" for c in range(t.ColumnCount)), flush=True)
+        n_col = t.ColumnCount                                 # se fija antes: baja al ocultar columnas
+        for c in reversed(range(n_col)):
+            if c not in (0, 1, 2, 6, n_col - 1): t.SetColumnHidden(c, True)   # solo en el plano temporal, para que la captura sea legible
         d.ForceRebuild3(False); d.ViewZoomtofit2(); d.ClearSelection2(True); d.SaveBMP(b + ".bmp", 1800, 1270)
         Image.open(b + ".bmp").save(b + " - BOM.png"); os.remove(b + ".bmp")
         sw.CloseAllDocuments(True)

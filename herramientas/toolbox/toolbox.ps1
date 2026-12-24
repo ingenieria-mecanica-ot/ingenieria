@@ -1,7 +1,7 @@
 ﻿# Biblioteca Toolbox de esta PC contra la maestra de G:. Uso y pruebas en LEEME.md.
 param(
     [ValidateSet('Controlar', 'Instalar', 'Volver')][string]$Accion = 'Controlar',
-    [string]$Maestra = 'G:\Unidades compartidas\Ingeniería\Toolbox Maestra',
+    [string]$Maestra = 'G:\Unidades compartidas\Ingeniería\Recursos\REC-Componentes CAD Standard\REC.CAD.BUL-Bulonería\Toolbox Maestra',
     [string]$Biblioteca,
     [string]$VersionPC,
     [string]$Proceso = 'SLDWORKS'
