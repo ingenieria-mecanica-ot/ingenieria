@@ -19,7 +19,8 @@ FO = {'bulón a tracción con corte': (r"F'_{nt} &= 1{,}3F_{nt}-\frac{F_{nt}}{\p
       'pie: filetes tubo-cartela': (r"q &= P/(4\cdot55),\quad h = 5\mm", 'AISC 360-22 J2.4, ec.~J2-4'),
       'pie: pared del tubo junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35", 'AISC 360-22 J4.2, ec.~J4-4'),
       'pie: cartela, ancho de Whitmore': (r"\phi R_n &= 0{,}90\,F_y\,l_w\,t,\quad l_w = 80 + 2\cdot55\tan30^\circ = 143{,}5\mm", 'AISC 360-22 J4.1; Manual AISC 15.ª, parte 9'),
-      'pie: filetes cartela-placa BR1-G': (r"q &= P/(2\cdot190),\quad h = 5\mm", 'AISC 360-22 J2.4, ec.~J2-4; no se cuentan los nervios'),
+      'pie: filetes cartela-placa BR1-G': (r"M_w &= |M_x + 0{,}01588\,V_y|,\quad q = \sqrt{\frac{V_x^2+V_y^2}{(2\cdot190)^2} + \left(\frac{|N|}{2\cdot190}+\frac{M_w}{2\cdot190^2/6}\right)^2},\quad h = 5\mm", 'AISC 360-22 J2.4, ec.~J2-4; no se cuentan los nervios, que toman $M_y$'),
+      'pie: cartela a pandeo': (r"\frac{KL}{r} &= \frac{1{,}2\cdot64}{9{,}52/\sqrt{12}} = 28,\quad F_{cr} = 0{,}658^{F_y/F_e}F_y = 226\ \mathrm{MPa},\quad \phi P_n = 0{,}90\,F_{cr}\,l_w\,t", 'AISC 360-22 J4.4(b) y E3; largo libre de 64 mm entre la punta del tubo y la placa (CAD)'),
       'pie: cartela junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t", 'AISC 360-22 J4.2, ec.~J4-4'),
       'chapa de la testera junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\,t", 'AISC 360-22 J4.2, ec.~J4-4')}
 REV = r"\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}" + '\n'

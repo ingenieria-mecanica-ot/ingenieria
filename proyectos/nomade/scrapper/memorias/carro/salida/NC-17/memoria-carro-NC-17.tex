@@ -323,7 +323,8 @@ El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, 
 Pieza & Medidas [mm] & Material & Origen\\\midrule
 EN11 & PL 15,88; agujero $\varnothing 26$; borde $a = 16$ & F-24 & CAD\\
 EN13 & disco 9,53, $\varnothing 64$; borde 19 & F-24 & CAD\\
-EN7 & PL 15,88; borde $a = 23$; 4 M20 & F-24 & CAD\\
+EN7 & PL 15,88; borde $a = 23$; 4 M20; disco de 9,53 en el ojo, no contado en D5 & F-24 & CAD\\
+Eje del cilindro & a 8,5 del plano medio de EN11, a 4,8 del de EN7 y a 3,2 de la cara de apoyo de EN7 & --- & CAD; Decisión interna D-CR21\\
 Pasador & $\varnothing 25$ & piso F-24, $F_y = 225$, $F_u = 360$ & Supuesto S-CR25\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}
@@ -373,19 +374,20 @@ Cartela G5, borde de la chapa (apoyo 2, 50×50) & --- & --- & 0{,}02 & \cumple\\
 Cartela G3, bloque de corte & 2{,}7 kN & 159{,}6 kN & 0{,}02 & \cumple\\
 Cartela G3, metal base junto al filete (apoyo 1, 50×50) & 6 N/mm & 415 N/mm & 0{,}01 & \cumple\\
 Cartela G3, borde de la chapa (apoyo 2, 50×50) & --- & --- & 0{,}01 & \cumple\\
-Soporte del pistón: EN11, tracción y flexión fuera del plano & --- & --- & 0{,}47 & \cumple\\
+Soporte del pistón: EN7, tracción y flexión fuera del plano & --- & --- & 0{,}54 & \cumple\\
 Soporte del pistón: EN7, aplastamiento (J7-1) & --- & --- & 0{,}47 & \cumple\\
+Soporte del pistón: EN11, tracción y flexión fuera del plano & --- & --- & 0{,}46 & \cumple\\
 Soporte del pistón: corte del pasador del cilindro & --- & --- & 0{,}39 & \cumple\\
 Soporte del pistón: EN7, rotura a corte del borde (D5-2) & --- & --- & 0{,}32 & \cumple\\
+Soporte del pistón: EN7, bulones M20 a corte & --- & --- & 0{,}31 & \cumple\\
 Soporte del pistón: EN7, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}30 & \cumple\\
 Soporte del pistón: EN11, aplastamiento (J7-1) & --- & --- & 0{,}29 & \cumple\\
-Soporte del pistón: EN7, bulones M20 a corte & --- & --- & 0{,}28 & \cumple\\
-Soporte del pistón: pared de los tubos junto al filete & --- & --- & 0{,}26 & \cumple\\
 Soporte del pistón: EN11, rotura a corte del borde (D5-2) & --- & --- & 0{,}25 & \cumple\\
 Soporte del pistón: EN11, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}25 & \cumple\\
-Soporte del pistón: filetes z3 de EN11 a los tubos & --- & --- & 0{,}23 & \cumple\\
-Soporte del pistón: EN7, aplastamiento en los bulones & --- & --- & 0{,}15 & \cumple\\
-Soporte del pistón: EN7, bulones M20 a tracción con corte & --- & --- & 0{,}03 & \cumple\\
+Soporte del pistón: EN7, aplastamiento en los bulones & --- & --- & 0{,}17 & \cumple\\
+Soporte del pistón: pared de los tubos junto al filete & --- & --- & 0{,}17 & \cumple\\
+Soporte del pistón: filetes z3 de EN11 a los tubos & --- & --- & 0{,}15 & \cumple\\
+Soporte del pistón: EN7, bulones M20 a tracción con corte & --- & --- & 0{,}01 & \cumple\\
 \end{longtable}}
 \begin{table}[H]\centering\footnotesize
 \caption{Fatiga.}
@@ -404,7 +406,7 @@ Cartela G3, filetes de la cartela al tubo: metal base en el pie del filete trans
 Cartela G5, filetes de la cartela al tubo: metal base en el pie del filete transversal & C & 1{,}0 & 107 & 0{,}01 & \cumple\\
 Soporte del pistón: EN11 con EN13, sección neta en el agujero & --- & --- & --- & 0{,}08 & \cumple\\
 Soporte del pistón: EN7, sección neta en el agujero & --- & --- & --- & 0{,}09 & \cumple\\
-Soporte del pistón: EN11, garganta de los filetes a los tubos & --- & --- & --- & 0{,}05 & \cumple\\
+Soporte del pistón: EN11, garganta de los filetes a los tubos & --- & --- & --- & 0{,}03 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Esfuerzos del extremo de cada barra que se une en el nudo, en las combinaciones de axil extremo ($N>0$ compresión). Cada verificación recorre todas las combinaciones y usa los seis esfuerzos de la que gobierna.
@@ -555,45 +557,48 @@ U &= 6/415 = \boxed{0{,}01}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), 
 \chequeo{Cartela G3, borde de la chapa (apoyo 2, 50×50)}{III-5a, M260, N61}{---}{---}{0{,}01}{\okbox}
 \paso{Borde de la cartela}{Con la fuerza de interfaz del chequeo de los filetes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|N|}{\phi N_n} + \frac{|M|}{\phi M_n} + \left(\frac{V}{\phi V_n}\right)^2 = \boxed{0{,}01}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y J4.2; Design Guide 29 §5.1}
 \subsection*{Soporte del pistón}
-\chequeo{EN11, tracción y flexión fuera del plano}{III-5a, lado izquierdo}{---}{---}{0{,}47}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{0{,}90F_y\,b\,t} + \frac{P\,e}{0{,}90F_y\,b\,t^2/4},\quad b=118,\ e=8{,}7\mm\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}47}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y F11.1}
+\chequeo{EN7, tracción y flexión fuera del plano}{III-5a, lado izquierdo}{---}{---}{0{,}54}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{0{,}90F_y\,b\,t} + \frac{P\,e}{0{,}90F_y\,b\,t^2/4},\quad b=72,\ e=4{,}8\mm\\[2pt]
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}54}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y F11.1; ancho junto al ojo}
 \chequeo{EN7, aplastamiento (J7-1)}{III-5a, lado izquierdo}{58{,}6 kN}{125{,}9 kN}{0{,}47}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}47}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\chequeo{EN11, tracción y flexión fuera del plano}{III-5a, lado izquierdo}{---}{---}{0{,}46}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{P}{0{,}90F_y\,b\,t} + \frac{P\,e}{0{,}90F_y\,b\,t^2/4},\quad b=118,\ e=8{,}5\mm\\[2pt]
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y F11.1}
 \chequeo{Corte del pasador del cilindro}{III-5a, lado izquierdo}{58{,}6 kN}{149{,}2 kN}{0{,}39}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 2\cdot0{,}75\cdot0{,}563\,F_u\,\pi d^2/4\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}39}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y t.~J3.2}
 \chequeo{EN7, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{58{,}6 kN}{182{,}7 kN}{0{,}32}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}32}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{EN7, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}31}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
 \chequeo{EN7, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{58{,}6 kN}{197{,}2 kN}{0{,}30}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}30}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
 \chequeo{EN11, aplastamiento (J7-1)}{III-5a, lado izquierdo}{58{,}6 kN}{201{,}5 kN}{0{,}29}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
-\chequeo{EN7, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}28}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}28}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
-\chequeo{Pared de los tubos junto al filete}{III-5a, lado izquierdo}{---}{---}{0{,}26}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}26}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{EN11, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{58{,}6 kN}{234{,}6 kN}{0{,}25}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}25}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
 \chequeo{EN11, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{58{,}6 kN}{235{,}0 kN}{0{,}25}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}25}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
-\chequeo{Filetes z3 de EN11 a los tubos}{III-5a, lado izquierdo}{---}{---}{0{,}23}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4; Manual AISC 15.ª, parte 8}
-\chequeo{EN7, aplastamiento en los bulones}{III-5a, lado izquierdo}{---}{---}{0{,}15}{\okbox}
+\chequeo{EN7, aplastamiento en los bulones}{III-5a, lado izquierdo}{---}{---}{0{,}17}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
-\chequeo{EN7, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}03}{\okbox}
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
+\chequeo{Pared de los tubos junto al filete}{III-5a, lado izquierdo}{---}{---}{0{,}17}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Filetes z3 de EN11 a los tubos}{III-5a, lado izquierdo}{---}{---}{0{,}15}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4; Manual AISC 15.ª, parte 8}
+\chequeo{EN7, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}01}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa\\[2pt]
-P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
+P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}01}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
 \section{Verificación a fatiga}
 El rango admisible sale del apéndice 3 de AISC 360-22 con $n = 1{,}2\cdot10^6$ ciclos.\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n}\right)^{1/3} \ge F_{TH}\quad\text{(categorías C y E)}\\[2pt]
 F_{SR} &= 690\left(\frac{1{,}5}{n}\right)^{0{,}167} \ge 55\MPa\quad\text{(categoría F)}\\[2pt]
@@ -611,8 +616,8 @@ F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = 
 \paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 5{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
 \chequeo{EN7, sección neta en el agujero}{caso I}{6{,}2 MPa}{67 MPa}{0{,}09}{\okbox}
 \paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 6{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}09}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
-\chequeo{EN11, garganta de los filetes a los tubos}{caso I}{3{,}9 MPa}{71 MPa}{0{,}05}{\okbox}
-\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 3{,}9\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}05}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{EN11, garganta de los filetes a los tubos}{caso I}{2{,}5 MPa}{71 MPa}{0{,}03}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 2{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
 \par Los detalles con uso menor que 0,05 están en el resumen y no se desarrollan.
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize

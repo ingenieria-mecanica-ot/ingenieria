@@ -130,4 +130,6 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Fila intermedia de dos M20 en cada llave superior ES/HS (UA-2) para cumplir la separación de AISC J3.6(a) | D-131 (Fede, 22 dic): se deja la disposición del CAD; apartamiento aceptado |
 | Bulones M20 del puente EN 14399-4 con arandela EN 14399-6 (D-114) | D-CR17 (Fede, 24 dic): se dejan ISO 7412, 7414 y 7416, como en la Toolbox y la lista de materiales. Los largos de D-114 siguen |
 | Nervios EN1-N en el pivote del redler (4 de 9,53 × 32 × 50 por pivote, larguero 40 mm más largo) | 24 dic: caen sobre el radio de esquina del larguero y no resuelven la placa EN2, que tampoco verifica. Reemplazados por EN1 y EN2 de 25,4 mm F-36 (D-CR19) |
-| Nervios AS-N de 6,35 × 50 × 50 bajo el asiento de M646 y M647 | 24 dic: chocan con la arandela y con el filete del poste. Reemplazados por el asiento de 9,53 mm (D-138) |
+| Nervios AS-N de 6,35 × 50 × 50 bajo el asiento de M646 y M647 | 24 dic: chocan con la arandela y con el filete del poste. Reemplazados por el asiento de 12,7 mm (D-138) |
+| Asiento P1B de 9,53 mm en M646 y M647 | 24 dic: con el brazo real de 28 mm da 1,14 a fatiga. Reemplazado por 12,7 mm (D-138) |
+| Pivote del redler con EN3 corrida y taco EN3–EN2 de 15,88 mm | 24 dic: el taco no toma el empuje según el eje (1,28 a 1,42), y limita el giro. Reemplazado por el pasador soldado a EN2 (D-CR19) |

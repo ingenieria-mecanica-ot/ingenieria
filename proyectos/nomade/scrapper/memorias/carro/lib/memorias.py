@@ -112,7 +112,7 @@ def generar(nc, extra=None, rev='0'):
     sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True); d = Memo(f'Nudo {nc}: {tit[0].lower() + tit[1:]}', 'Carro del redler, Scrapper (Nómade)', f'Carro del redler, nudo {nc}', rev=rev, fecha=FECHA)
     todo = [(n, g[0]) for n, g in od] + ex['res']; mx = max(todo, key=lambda z: z[1]); mf = [(n, float(v[0]['U'])) for n, v in fo] + ex['fat']; mxf = max(mf, key=lambda z: z[1])
     sup = [r'S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar'] + ex['sup']
-    if nc == 'NC-14': sup[0] = sup[0].replace('6,35 & 3 y 5 mm', '6,35; 6~mm en la placa EN1 y 8~mm en el taco & 3, 5, 6 y 8 mm')
+    if nc == 'NC-14': sup[0] = sup[0].replace('6,35 & 3 y 5 mm', '6,35; 6~mm en la placa EN1 y 10~mm en el pasador & 3, 5, 6 y 10 mm')
     d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1], True), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1], False)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V15, variante pistones', 'STEP del carro V8, 24 dic 2026', 'memorias/carro/lib/calc\\_nudos.py'.replace('\\', ''), 'catetos de los filetes' + (ex['port'] and '; ' + ex['port']))
     if nc == 'NC-14': shutil.copy(CARRO / 'lib/pivote-hoy-propuesta.png', sal)
     figuras.vista(glob.glob(str(STEP / f'{nc}*'))[0], sal / 'vista.png')

@@ -1,16 +1,16 @@
-"""HOY / PROPUESTA del pivote del redler (NC-14, lado Y+): EN1 y EN2 de 25,4 mm, sin nervios; EN3 corrida hacia adentro y taco nuevo.
+"""HOY / PROPUESTA del pivote del redler (NC-14, lado Y+): EN1 y EN2 de 25,4 mm, sin nervios ni EN3; pasador Ø50 soldado a EN2, con tuerca M42 adentro.
 Uso: vista_pivote.py REGION.brep SALIDA"""
 import sys, math, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import figuras
-from pivotes import T1, T2, YC1, YC3
+from pivotes import T1, T2, YA, YC1, DP, DH
 from OCP.BRep import BRep_Builder
 from OCP.BRepTools import BRepTools
 from OCP.TopoDS import TopoDS_Shape, TopoDS_Iterator, TopoDS_Compound
-from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakePrism
-from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakePrism, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakeCone
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common, BRepAlgoAPI_Cut
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
-from OCP.gp import gp_Pnt, gp_Trsf, gp_Ax1, gp_Dir, gp_Vec
+from OCP.gp import gp_Pnt, gp_Trsf, gp_Ax1, gp_Ax2, gp_Dir, gp_Vec
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 from OCP.GProp import GProp_GProps
 from OCP.BRepGProp import BRepGProp
@@ -40,6 +40,10 @@ def giro(s, a):
     T = gp_Trsf(); T.SetRotation(gp_Ax1(gp_Pnt(0, 800, 750), gp_Dir(1, 0, 0)), math.radians(a)); return BRepBuilderAPI_Transform(s, T, True).Shape()
 
 
+eje = lambda y: gp_Ax2(gp_Pnt(y, 800, 750), gp_Dir(1, 0, 0))              # eje del pasador, X = 750 y Z = 3100
+cil = lambda y0, y1, d: BRepPrimAPI_MakeCylinder(eje(y0), d / 2, y1 - y0).Shape()
+anillo = lambda y0, y1, d, di: BRepAlgoAPI_Cut(cil(y0, y1, d), cil(y0 - 1, y1 + 1, di)).Shape()
+PUNTA = 540.                                                             # punta interior del pasador
 dist = lambda a, b: BRepExtrema_DistShapeShape(a, b).Value()
 
 
@@ -52,27 +56,30 @@ def main(brep, out):
     pick = lambda y, z: next(i for i, (s, lo, hi) in enumerate(S) if es(lo, hi, y, z))
     i1, i2, i3, it_ = pick(604.6, 2760), pick(625.4, 3075), pick(581, 3075), pick(600, 3169.7)
     ribs = [i for i, (s, lo, hi) in enumerate(S) if lo[1] > 640.5 and hi[2] < 3300 and lo[2] > 3040 and hi[1] < 702]
-    e1 = espesor(S[i1][0], YC1 - T1 / 2, YC1 + T1 / 2); y0, y1 = S[i2][1][1], S[i2][2][1]; e2 = espesor(S[i2][0], y0, y0 + T2)
-    y3 = YC3 - 9.525; T = gp_Trsf(); T.SetTranslation(gp_Vec(y3 - S[i3][1][1], 0, 0)); e3 = BRepBuilderAPI_Transform(S[i3][0], T, True).Shape(); e3 = junta(e3, caja((717, 817), (y3, y3 + 19.05), (3150, 3188.6)))
-    taco = caja((717, 817), (y3 + 19.05, y0), (3172.7, 3188.6)); nuevos = [e1, e2, e3, taco]; fijo = [i1, i2, i3, it_] + ribs
-    print('nervios EN2 que salen', len(ribs), '| EN3 Y', round(y3, 1), round(y3 + 19.05, 1), '| taco largo', round(y0 - y3 - 19.05, 1))
-    # luces: el redler gira sobre el pasador; lo fijo es EN1, el larguero y sus vecinos
-    larg = [s for s, lo, hi in S if lo[0] < -300 or (hi[2] < 3035)]
-    for a in (-15, -10, 0, 10, 15): print('giro', a, 'EN1 a EN2/EN3/taco', [round(dist(e1, giro(s, a)), 1) for s in (e2, e3, taco)], 'HOY EN1 a taco', round(dist(S[i1][0], giro(S[it_][0], a)), 1), '| larguero a EN2/EN3', [round(min(dist(l, giro(s, a)) for l in larg), 1) for s in (e2, e3)])
+    yi = YC1 - T1 / 2; ya, yb = YA, YA + T2                              # caras: interior de EN1; de apoyo y exterior de EN2
+    e1 = BRepAlgoAPI_Cut(espesor(S[i1][0], yi, yi + T1), cil(yi - 9, yi + T1 + 9, DH)).Shape(); e2 = BRepAlgoAPI_Cut(espesor(S[i2][0], ya, yb), cil(ya - 9, yb + 9, DH)).Shape()
+    pas = cil(PUNTA, yb + 12, DP); tuerca = anillo(yi - 5 - 34, yi - 5, 72, 42); ar = [anillo(yi - 4.76, yi, 75, DH), anillo(YA - 4.76, YA, 75, DH)]
+    filete = BRepAlgoAPI_Cut(BRepPrimAPI_MakeCone(eje(yb), DP / 2 + 10, DP / 2, 10).Shape(), cil(yb - 1, yb + 11, DP - .01)).Shape()
+    nuevos = [e1, e2, pas, filete, tuerca, *ar]; fijo = [i1, i2, i3, it_] + ribs + [i for i, (s, lo, hi) in enumerate(S) if np.abs(lo - [730, 560.5, 3080]).max() < 2]
+    print('salen', len(ribs), 'nervios, EN3 y taco | pasador Y', PUNTA, round(yb, 1), 'largo', round(yb - PUNTA, 1), '| tuerca Y', round(yi - 39, 1), round(yi - 5, 1))
+    mov = dict(EN2=e2, pasador=pas, tuerca=tuerca, arandela=ar[0])
     for i, (s, lo, hi) in enumerate(S):
         if i in fijo: continue
-        for n, k in (('EN2', e2), ('EN3', e3), ('taco', taco)):
-            v = BRepAlgoAPI_Common(s, k).Shape()
-            if TopoDS_Iterator(v).More() and dist(s, k) == 0:
-                g = GProp_GProps(); BRepGProp.VolumeProperties_s(v, g)
-                if g.Mass() > 5: print('INTERFIERE', n, lo.round(0), hi.round(0), round(g.Mass()), 'mm3')
+        for n, k in mov.items():
+            d = dist(s, k)
+            if d > 12: continue
+            v = BRepAlgoAPI_Common(s, k).Shape(); g = GProp_GProps(); BRepGProp.VolumeProperties_s(v, g)
+            print(n, 'a', lo.round(0), hi.round(0), 'luz', round(d, 1), 'interferencia mm3', round(g.Mass()))
+    print('EN1 a EN2', round(dist(e1, e2), 1), '| EN1 a pasador', round(dist(e1, pas), 1))
+    larg = [s for s, lo, hi in S if hi[2] < 3035]
+    print('giro ±15: EN2 a tubos del carro', [round(min(dist(l, giro(e2, a)) for l in larg), 1) for a in (-15, 0, 15)])
     R = caja((560, 960), (540, 730), (2880, 3480)); fig = plt.figure(figsize=(11, 6))
     rec = lambda s: BRepAlgoAPI_Common(s, R).Shape()
     vec = [rec(s) for i, (s, lo, hi) in enumerate(S) if i not in fijo and not (lo[1] < 509 or hi[1] < 609 and lo[0] > 600)]
     hoy = [S[i][0] for i in fijo]
     for j, piezas in enumerate((hoy, nuevos)):
         ax = fig.add_subplot(1, 2, j + 1, projection='3d', proj_type='ortho'); T = [(figuras.tri(s), '#9aa2a9', .22) for s in vec if TopoDS_Iterator(s).More()]
-        T += [(figuras.tri(rec(s)), ('#2f6b4f' if k == 0 else '#c9a227' if k < 4 else '#6f8f7f') if j == 0 else ('#c8102e' if k < 2 else '#e8a33d'), 1.) for k, s in enumerate(piezas)]
+        T += [(figuras.tri(rec(s)), ('#2f6b4f' if k == 0 else '#c9a227' if k < 4 else '#6f8f7f') if j == 0 else ('#c8102e' if k < 2 else '#8a9299' if k == 2 else '#e8a33d'), 1.) for k, s in enumerate(piezas)]
         OO, CC = [], []
         for t, col, al in T:
             q, o = list(t), []
@@ -89,4 +96,4 @@ def main(brep, out):
     w = STEPControl_Writer(); [w.Transfer(s, STEPControl_AsIs) for s in nuevos + [s for i, (s, lo, hi) in enumerate(S) if i not in fijo]]; w.Write(out + '.step')
 
 
-main(*sys.argv[1:3])
+if __name__ == "__main__": main(*sys.argv[1:3])

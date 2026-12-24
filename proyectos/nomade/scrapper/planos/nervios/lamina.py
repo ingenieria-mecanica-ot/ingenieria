@@ -52,6 +52,11 @@ class Vista:
             c = Q + w * 6 + w * len(t) * .9
         nrm = np.array([-math.sin(math.radians(an)), math.cos(math.radians(an))]); s.a.text(*(c + nrm * 2.2), t, color=AZ, size=8, ha='center', va='center', rotation=an)
     def nota(s, a, dxy, t, c=NE, ha='left'): A = s.p(a); s.a.annotate(t, A, A + np.array(dxy, float), size=8, color=c, ha=ha, va='center', arrowprops=dict(arrowstyle='-|>,head_length=.3,head_width=.1', color=c, lw=.6), zorder=9)
+    def filete(s, a, dxy, z, L=20, todo=True, ha='left', c=NE):             # símbolo ISO 2553 sistema A: filete del lado de la flecha, "z" a la izquierda; círculo = todo alrededor
+        A = s.p(a); B = A + np.array(dxy, float); g = 1 if ha == 'left' else -1; x0 = min(B[0], B[0] + g * L); x1 = x0 + L; y = B[1]
+        s.a.annotate('', A, B, arrowprops=dict(arrowstyle='-|>,head_length=.3,head_width=.15', lw=.7, color=c)); s.a.plot([x0, x1], [y, y], c=c, lw=.8); s.a.plot([x0, x1], [y - 1, y - 1], c=c, lw=.6, ls='--')
+        xt = x0 + L * .62; s.a.add_patch(Polygon([(xt, y), (xt, y + 4), (xt + 4, y)], closed=True, fc='none', ec=c, lw=.9)); s.a.text(xt - 1, y + 2.2, z, size=8, color=c, ha='right', va='center')
+        if todo: s.a.add_patch(Polygon([B + 1.3 * np.array([math.cos(k), math.sin(k)]) for k in np.linspace(0, 2 * math.pi, 30)], closed=True, fc='none', ec=c, lw=.7))
 
 
 def dxf(f, P, agujeros=()):

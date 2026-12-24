@@ -18,17 +18,19 @@ def fuerza(D, i, R):
 
 
 def bulones(F, exc):
-    """Tracción y corte por bulón. exc: del plano de EN1 a la cara de contacto EN2-placa del fabricante."""
+    """Tracción y corte por bulón, método elástico (Manual AISC 15.ª, parte 7). F: fuerza sobre EN2 en el eje del pasador, a la distancia
+    exc (plano de EN1 a la cara de contacto con la placa del fabricante). T > 0: EN2 se despega hacia afuera."""
     N, Ft, Fa = F @ YY, F @ TT, F @ AA; d = -HC; J = (HR ** 2).sum(); M = d[0] * Fa - d[1] * Ft
     v = np.c_[Ft / 4 - M * HR[:, 1] / J, Fa / 4 + M * HR[:, 0] / J]
-    T = N / 4 + (N * d[1] - exc * Fa) * HR[:, 1] / (HR[:, 1] ** 2).sum() + (N * d[0] - exc * Ft) * HR[:, 0] / (HR[:, 0] ** 2).sum()
+    T = N / 4 + (N * d[1] + exc * Fa) * HR[:, 1] / (HR[:, 1] ** 2).sum() + (N * d[0] + exc * Ft) * HR[:, 0] / (HR[:, 0] ** 2).sum()
     return T, np.linalg.norm(v, axis=1)
 
 
-def seccion(th, t, nerv):
+def seccion(th, t, nerv, d=None):
     """Línea con normal a th grados por el bulón más cercano: distancia al pasador, ancho neto, Z y S con los nervios que cruza."""
-    n = np.array([math.cos(th), math.sin(th)]); d = (H @ n).min()
-    if d <= 60: return None
+    n = np.array([math.cos(th), math.sin(th)]); d0 = (H @ n).min()
+    if d is None and d0 <= 60: return None
+    d = d or d0
     s = np.arange(-400, 400, .1); Q = d * n + s[:, None] * np.array([-n[1], n[0]]); x, y = Q.T; ins = np.zeros(len(s), bool)
     for i in range(len(P)):
         (x1, y1), (x2, y2) = P[i], P[(i + 1) % len(P)]

@@ -1,10 +1,10 @@
 """Asiento de los postes deslizantes M646 y M647 (unión cinta-puente): voladizo cara del poste-bulón con chapa de 1/4", 3/8" y 1/2".
-Mismo método que la memoria de la unión (Rev. 6): ISO 5049-1 caso I / 1,5, curva K4, ancho 76 mm, tracción del bulón con brazo 20 mm."""
+Mismo método que la memoria de la unión (Rev. 6): ISO 5049-1 caso I / 1,5, curva K4, ancho 76 mm, tracción del bulón con brazo 28 mm, de la cara del poste al eje del bulón."""
 import json, gzip, pathlib, numpy as np
 D = pathlib.Path(__file__).resolve().parents[2] / 'memorias/union-cinta-puente/rev-4'
 CV = json.loads((D / 'curvas_iso5049_t20_t21.json').read_text()); IF = json.load(gzip.open(D / 'iface_v2.json.gz', 'rt'))
 sD = lambda k: float(np.interp(k, CV['kappa'], CV['C_t_K4']))
-b, h, br = 76., 14., 20.
+b, h, br = 76., 14., 28.
 def uso(p, t):
     o = [0, 0, 0]
     for sg in (1, -1):

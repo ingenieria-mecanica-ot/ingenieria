@@ -49,7 +49,9 @@ def pie(f):
     r['pie: filetes tubo-cartela'] = V.filete(P / (4 * g['Lov']), g['h'], f['cs'], Fy_base=B.FY_TUBO)['dcr']
     r['pie: pared del tubo junto al filete'] = P / (4 * g['Lov']) / (.75 * .6 * B.FU_TUBO * tb)
     w = 80 + 2 * g['Lov'] * math.tan(math.radians(30)); r['pie: cartela, ancho de Whitmore'] = P / (.9 * B.FY_F24 * w * g['t'])
-    q = P / (2 * g['L']); r['pie: filetes cartela-placa BR1-G'] = V.filete(q, g['h'], f['cs'], Fy_base=B.FY_F24)['dcr']
+    Mw = abs(f['Mx'] + f['Vy'] * TP / 1e3) * 1e6                         # momento en el plano de la cartela, llevado de la junta a la cara de arriba de la placa
+    q = math.hypot(math.hypot(F3[0], F3[1]) / (2 * g['L']), abs(F3[2]) / (2 * g['L']) + Mw / (2 * g['L'] ** 2 / 6)); r['pie: filetes cartela-placa BR1-G'] = V.filete(q, g['h'], f['cs'], Fy_base=B.FY_F24)['dcr']
+    fe = math.pi ** 2 * 2e5 / (1.2 * 64 / (g['t'] / 12 ** .5)) ** 2; r['pie: cartela a pandeo'] = P / (.9 * .658 ** (B.FY_F24 / fe) * B.FY_F24 * w * g['t'])
     r['pie: cartela junto al filete'] = 2 * q / (.75 * .6 * B.FU_F24 * g['t'])
     r['_U'], r['_An'] = U_['U'], R['An']; r['_w'] = w
     return r
@@ -59,7 +61,7 @@ def pie_fat(f):
     """Tensiones de servicio [MPa] del pie, con signo del axil (+ tracción: la barra despega la placa)."""
     F3 = np.array([f['Vx'], f['Vy'], f['N']]) * 1e3 / 1.5; P = np.linalg.norm(F3) * np.sign(f['N']); g = PIE; w = 80 + 2 * g['Lov'] * math.tan(math.radians(30))
     return {'pie: cartela en la punta del tubo': ('E', 'caso 4.1', P / (w * g['t'])), 'pie: tubo ranurado': ('E', 'caso 4.1', P / (mt.area_tubo_cuadrado(80, B.K_T * 6.35, 12.7) - 2 * (g['t'] + 1) * B.K_T * 6.35)),
-            'pie: filetes tubo-cartela, garganta': ('F', 'caso 8.2', P / (4 * g['Lov'] * .707 * g['h'])), 'pie: filetes cartela-placa, garganta': ('F', 'caso 8.2', P / (2 * g['L'] * .707 * g['h']))}
+            'pie: filetes tubo-cartela, garganta': ('F', 'caso 8.2', P / (4 * g['Lov'] * .707 * g['h'])), 'pie: filetes cartela-placa, garganta': ('F', 'caso 8.2', np.sign(f['N']) * math.hypot(math.hypot(F3[0], F3[1]) / (2 * g['L']), abs(F3[2]) / (2 * g['L']) + abs(f['Mx'] + f['Vy'] * TP / 1e3) * 1e6 / 1.5 / (2 * g['L'] ** 2 / 6)) / (.707 * g['h']))}
 
 
 def verificar(uc, f):

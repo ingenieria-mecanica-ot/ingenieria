@@ -1,4 +1,4 @@
-"""Pivote del redler (PV, placa EN1) y soporte del pistón (PT, placa EN11), con la horquilla y los bulones del lado del redler (EN2, EN3, EN7).
+"""Pivote del redler (PV, placa EN1) y soporte del pistón (PT, placa EN11), con la horquilla y los bulones del lado del redler (EN2, EN7).
 Geometría: STEP V8 (24 dic 2026). Fuerzas en los pasadores: barras rígidas RPI/RPD y vástagos M131/M132 de RISA V15 Pistones.
 AISC 360-22: D5 (placa con pasador), J7 (aplastamiento), J3 (bulones), J2 (filetes), J4/F11 (chapa). Uso: python3 pivotes.py"""
 import pickle, json, math
@@ -43,25 +43,29 @@ def m20(vb, tb, t):
 
 
 T1, T2, FY1, FU1 = 25.4, 25.4, 345.0, 490.0                                # EN1 y EN2: chapa de 1" F-36 (U 500-42)
-YC1, YC2, YC3 = 625 - 4.6 - T1 / 2, 625 + T2 / 2, 625 - 9.6 - T1 - 9.525   # planos medios según Y; EN2 apoya en la placa del fabricante (Y = 625); juego 4,6 y 5
-GAP = 625 - (YC3 + 9.525); BZ = YC2 - YC1; AZ = YC1 - YC3
+YA, DP = 625.4, 50.0                                                       # cara de la placa del fabricante donde apoya EN2 (STEP, eje Y); pasador
+YC1, YC2 = YA - 5 - T1 / 2, YA + T2 / 2                                    # planos medios de EN1 y EN2; juego de 5 mm
+DH, BO = 51.0, 50 - 25.5                                                   # agujero del pasador y borde (radio 50 del contorno)
+SECP = [s for k in range(15, 166, 5) for d in (35, 45, 55) if (s := Q.seccion(math.radians(k), T2, [], d))]    # líneas entre el cordón del pasador y el primer bulón
+AR42 = 1121.0                                                              # rosca M42 x 4,5, área resistente
 
 
-def union_en3(X, Z):
-    """Taco EN3-EN2 (100 x 15,88 x GAP, F-24, centro 80,6 mm arriba y 17 mm al costado del pasador): filetes z8 arriba y abajo en cada punta. Devuelve los puntos y el vector q."""
-    f = np.array([X, 0, Z]) * 1e3 * BZ / (AZ + BZ)                 # parte de EN3
-    Pw, w = V.lineas([((-50, 0, z), (50, 0, z)) for z in (-7.94, 7.94)]); c = np.zeros(3)
-    M = np.cross(np.array([-17, -GAP / 2, -80.6]), f)                      # respecto del centro del cordón; la fuerza entra a media luz
-    I = sum(k * (np.dot(a, a) * np.eye(3) - np.outer(a, a)) for a, k in zip(Pw, w))
-    return f, M, f / w.sum() + np.cross(np.linalg.solve(I, M), Pw)
+def cordon_pasador(F):
+    """Pasador soldado a EN2: chaflán de 12 mm a 45 grados adentro (garganta 9, t. J2.1) y filete z10 afuera. q por mm de cordón con garganta 7,07."""
+    th = np.arange(0, 360, 4) * math.pi / 180; L = math.pi * DP / len(th)
+    P = np.array([(25 * math.cos(a), y, 25 * math.sin(a)) for y in (YA + 6, YA + T2) for a in th]); w = np.full(len(P), L); c = np.array([0, YA + (6 + T2) / 2, 0])
+    return V.grupo(P, w, F, np.cross(np.array([0, YC1, 0]) - c, F))[0]
 
 
-def pv(X, Y, Z, cs, esp=False, D=None):
-    """X, Y (eje del pasador), Z en kN sobre la placa EN1. esp: lado izquierdo (hacia afuera = -Y)."""
-    P = math.hypot(X, Z); t = T1; r = {'EN1, ' + k: v * FU / FU1 if 'J7' not in k else v * FY / FY1 for k, v in oreja(P, 40, 40.5, [(t, 29.7)], 29.7).items()}
-    r.update({'EN2, ' + k: v * FU / FU1 if 'J7' not in k else v * FY / FY1 for k, v in oreja(P * AZ / (AZ + BZ), 40, 40.5, [(T2, 29.7)], 29.7).items()})
-    r.update({'EN3, ' + k: v for k, v in oreja(P * BZ / (AZ + BZ), 40, 40.5, [(19.05, 29.7)], 29.7).items()})
-    r.update(pasador(P, 40, AZ * BZ / (AZ + BZ)))
+def pv(X, Y, Z, cs, esp=False):
+    """X, Y (eje del pasador), Z en kN: fuerza que el carro le hace al redler a través de EN1 y el pasador (la del redler sobre EN1 es la opuesta).
+    esp: lado izquierdo (hacia afuera = -Y). El pasador va soldado a EN2 y trabaja en voladizo; la tuerca de la punta interior toma Y."""
+    P = math.hypot(X, Z); t = T1; r = {}
+    r.update({'EN1, ' + k: v * (FY / FY1 if 'J7' in k else FU / FU1) for k, v in oreja(P, DP, DH, [(t, BO / 1.33)], BO).items()})
+    m = P * (YA + 6 - YC1); ar = math.pi * DP ** 2 / 4; Mp = .9 * FYP * min(DP ** 3 / 6, 1.6 * math.pi * DP ** 3 / 32)
+    r['corte del pasador'] = P * 1e3 / (.75 * .563 * FUP * ar); r['pasador, flexión con tracción'] = m * 1e3 / Mp + (abs(Y) * 1e3 / (.9 * FYP * ar)) ** 2
+    r['rosca M42 del pasador a tracción'] = abs(Y) * 1e3 / (.75 * .75 * FUP * math.pi * 42 ** 2 / 4)
+    G = np.array([X, Y * (-1 if esp else 1), Z]); q = cordon_pasador(G * 1e3); r['cordones del pasador a EN2'] = V.filete(q, 10, cs)['dcr']
     # EN1 en la cara superior del larguero: ancho de Whitmore, a la derecha cortado por la punta del larguero (40 mm)
     e = 60.0; w = 40 + min(20 + e * math.tan(math.radians(30)), 74)
     n = abs(Z) * 1e3 / (.9 * FY1 * w * t); v = math.hypot(X, Y) * 1e3 / (.6 * FY1 * w * t); mx = abs(X) * e * 1e3 / (.9 * FY1 * t * w ** 2 / 4)
@@ -73,14 +77,12 @@ def pv(X, Y, Z, cs, esp=False, D=None):
     Pw, w_ = V.lineas(sg); c = (Pw * w_[:, None]).sum(0) / w_.sum(); F = np.array([X, Y, Z]) * 1e3; q = V.grupo(Pw, w_, F, np.cross(-c, F))[0]
     f = V.filete(q, 6, cs, Fy_base=B.FY_TUBO); r['filetes z6 de EN1 a los tubos'] = f['dcr']
     r['pared de los tubos junto al filete'] = q / (.75 * .6 * B.FU_TUBO * 6.35 * B.K_T)
-    # taco EN3-EN2
-    f3, M3, qv = union_en3(X, Z); r['filetes z8 del taco EN3-EN2'] = V.filete(np.linalg.norm(qv, axis=1).max(), 8, cs)['dcr']
-    r['taco EN3-EN2, flexión y corte'] = abs(M3[0]) / (.9 * FY * 100 * 15.88 ** 2 / 4) + abs(M3[1]) / (.9 * FY * 15.88 * 100 ** 2 / 4) + (np.linalg.norm(f3) / (.6 * FY * 100 * 15.88)) ** 4
     # lado del redler: EN2 y sus 4 M20 a la placa del fabricante
-    Fe = -np.array([X, Y * (-1 if esp else 1), Z]); Tb, vb = Q.bulones(Fe, 625 - YC1)
+    Tb, vb = Q.bulones(G, YA - YC1)
     for a, b in zip(np.maximum(Tb, 0), vb):
         for k, u in m20(b, a, 15.87).items(): r['EN2, ' + k] = max(r.get('EN2, ' + k, 0), u)
-    r['EN2, flexión en la línea del primer bulón'] = Q.en2(Fe, T2, [], 625 - YC1, SEC)['u'] * Q.FY / FY1
+    r['EN2, flexión en la línea del primer bulón'] = Q.en2(G, T2, [], YA - YC1, SEC)['u'] * Q.FY / FY1
+    r['EN2, flexión junto al pasador'] = Q.en2(G, T2, [], YA - YC1, SECP)['u'] * Q.FY / FY1
     return r
 
 
@@ -88,9 +90,9 @@ def pt(N, cs):
     """N: axil del vástago (+ compresión). Horquilla del cilindro sobre EN11 (15,88) + EN13 (9,53, Ø64)."""
     P = abs(N); r = {'EN11, ' + k: v for k, v in oreja(P, 25, 26, [(15.88, 16.0), (9.53, 19.0)], 16.0).items()}
     r['corte del pasador del cilindro'] = pasador(P, 25, 0)['corte del pasador']
-    ux, uz = .7725, .635; F = P * 1e3 * np.array([ux, 0, uz]); y0 = 38.3      # el eje del vástago en RISA está a 38,3 mm del plano de EN11
+    ux, uz = .7334, .6798; F = P * 1e3 * np.array([ux, 0, uz]); y0 = 8.5       # eje entre pasadores; cilindro centrado en Y = 621 y EN11 en 612,5 (STEP). RISA pone el eje a 38,3 mm (D-CR21)
     # eje a través de la garganta de EN11 entre el ojo y los tubos: ancho 118 mm a 55 mm del ojo
-    r['EN11, tracción y flexión fuera del plano'] = P * 1e3 * y0 / (.9 * FY * 118 * 15.88 ** 2 / 4) if 0 else P * 1e3 / (.9 * FY * 118 * 15.88) + P * 1e3 * 8.7 / (.9 * FY * 118 * 15.88 ** 2 / 4)
+    r['EN11, tracción y flexión fuera del plano'] = P * 1e3 / (.9 * FY * 118 * 15.88) + P * 1e3 * y0 / (.9 * FY * 118 * 15.88 ** 2 / 4)
     sg = []                                                              # ranuras: M80 (110), M129 (101), M207 (85), M183 (40) sobre EN11
     for a, b in (((-350, 3565), (-350, 3674)), ((-292, 3663), (-207, 3609)), ((-487, 3580), (-423, 3636))):
         d = np.subtract(b, a) / np.linalg.norm(np.subtract(b, a)); n = np.array([-d[1], d[0]]) * 25
@@ -98,7 +100,8 @@ def pt(N, cs):
             for y in (-7.94, 7.94): sg.append(((a[0] + s * n[0], y, a[1] + s * n[1]), (b[0] + s * n[0], y, b[1] + s * n[1])))
     Pw, w = V.lineas(sg); c = (Pw * w[:, None]).sum(0) / w.sum(); q = V.grupo(Pw, w, F, np.cross(np.array([-255, y0, 3740]) - c, F))[0]
     r['filetes z3 de EN11 a los tubos'] = V.filete(q, 3, cs, Fy_base=B.FY_TUBO)['dcr']; r['pared de los tubos junto al filete'] = q / (.75 * .6 * B.FU_TUBO * 3.2 * B.K_T)
-    vb, tb = bulones_plano(ux * P, uz * P, (210, 4171), [(409, 4298), (459, 4211), (496, 4348), (546, 4261)], 0, P * 17.8, 100.0)
+    vb, tb = bulones_plano(ux * P, uz * P, (210, 4171), [(409, 4298), (459, 4211), (496, 4348), (546, 4261)], 0, P * 3.2, 100.0)
+    r['EN7, tracción y flexión fuera del plano'] = P * 1e3 / (.9 * FY * 72 * 15.88) + P * 1e3 * 4.8 / (.9 * FY * 72 * 15.88 ** 2 / 4)      # ojo EN7 + disco (615,9 a 641,3), horquilla en 628,6; ancho 72 junto al ojo
     r.update({'EN7, ' + k: v for k, v in m20(vb, tb, 15.88).items()}); r.update({'EN7, ' + k: v for k, v in oreja(P, 25, 26, [(15.88, 23.0)], 23.0).items()})
     return r
 
