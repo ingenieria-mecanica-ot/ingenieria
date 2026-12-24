@@ -1,6 +1,6 @@
 # Reglas de modelado
 
-Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolables.
+Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
 
 ## De RISA al modelo
 
@@ -12,6 +12,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **RIS-6.** El alcance se aclara en cada caso. Acá son el puente y el carro del redler; la cinta y el redler son de terceros.
 - **RIS-7.** Si cambia el modelo de RISA, se genera otra versión del CAD.
 - **RIS-8.** Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas.
+- **RIS-9.** En un perfil armado con chapas, como el cajón de la testera, también vale: el centroide real de la sección, calculado con sus chapas, va sobre el eje de RISA. Si una pieza comprada impide moverlo, como la rueda, se avisa y se propone corregir la altura en RISA.
 
 ## Estructura y árbol de operaciones
 
@@ -43,7 +44,13 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-8.** Materiales (14 y 18 dic): tubos TE-20; perfiles laminados y placas F-24; placas con rosca F-36. El material no se copia de RISA. En SolidWorks, toda pieza de acero lleva «Plain Carbon Steel»; el grado va escrito en la propiedad Material.
 - **PER-9.** Si una barra supera el largo disponible, el plugin frena y pregunta en qué unión va el empalme. En el ejemplo pasa con el cordón 120 (20,6 m) y el HEB 120 (21,4 m).
 - **PER-10.** Si se cruzan dos perfiles iguales, el más largo pasa entero y el otro se corta en dos. Los nombres del puente ya siguen ese criterio: cruz larga y cruz corta. En el ejemplo hay 49 cruces así.
-- **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm.
+- **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm. Excepción: donde se cruzan dos diagonales, la que se corta sigue el ángulo del cruce, con 1 mm de luz pareja.
+- **PER-12.** Tapas para las puntas abiertas de los tubos: las piezas se dejan hechas, pero no se colocan en los ensambles. Primero se termina la estructura; después se pregunta si van.
+- **PER-13.** La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar.
+- **PER-14.** PROPUESTA, sin aprobar: Medidas de la tapa: el mismo espesor que el tubo, lado `b-e` y radio de esquina `1,5e`. El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm.
+- **PER-15.** PROPUESTA, sin aprobar: En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
+- **PER-16.** La tapa es un agregado posterior: no acorta el tubo. El largo del tubo y las separaciones a las piezas vecinas se definen sin contarla. Si en algún lugar no entra, se pregunta.
+- **PER-17.** PROPUESTA, sin aprobar: Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo.
 
 ## Agujeros, bulones y soldadura
 
@@ -63,12 +70,19 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **CAR-2.** La cara en ángulo sobresale lo mismo a cada lado del perfil que llega: `a=b`, siempre mayor que cero. Puede ser 10, 20 o 30 mm.
 - **CAR-3.** El valor de `a` se ajusta para que una misma cartela sirva en varios casos.
 - **CAR-4.** El largo de apoyo lo fija la norma en uso; suele ser el lado del perfil: 80 mm en un 80×80, 50 mm en un 50×50.
-- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si ahí asoma un perfil transversal más grande y el chaflán no alcanza para esquivarlo, va una muesca. Ejemplo: una columna y un travesaño de 50×50 con un 80×80 que cruza el nudo; el 80 asoma 15 mm y la muesca de 25×25 deja 10 mm libres.
+- **CAR-5.** Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si un perfil transversal más grande asoma en ese rincón, rige CAR-11.
 - **CAR-6.** Si apoya en un solo perfil, se agregan nervios perpendiculares, se la hace simétrica, o las dos cosas. Simétrica: la forma general más su espejo, en una sola pieza.
 - **CAR-7.** El espesor se pregunta. También se consultan los perfiles disponibles, por si la cartela puede salir de uno.
 - **CAR-8.** Lado máximo que da un tubo: su cara plana, `b-4e`. Un 120×120×6,35 da 94 mm.
 - **CAR-9.** Por defecto, `a=20` mm. Se cambia solo si así se repite una cartela. Con el mismo ángulo, una cara de 110 mm sirve a un 80×80 con `a=15` y a un 50×50 con `a=30`.
 - **CAR-10.** El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm.
+- **CAR-11.** Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca. Sale recta y a 90° de cada perfil, y las dos rectas se unen con un radio: los cambios de forma son suaves. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano.
+- **CAR-12.** Tamaño de la muesca, por lado: lo que asoma el transversal más 10 mm, con radio interior de 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman `(80-50)/2=15` mm: muesca de 25×25, con 15 mm rectos y radio de 10, como la G2 del carro.
+- **CAR-13.** Cartela en un solo perfil, en este orden: 1) si llega a un segundo perfil sin estorbar, se la alarga hasta él; 2) si no llega, se la hace simétrica, centrada donde el eje de la diagonal corta la cara del perfil, y lleva un nervio de cada lado. Si la simétrica no entra, quedan los nervios.
+- **CAR-14.** Nervios: siguen la misma geometría que las cartelas, pero no les llega ningún perfil. Cara recta sobre cada apoyo, que son la cartela y el perfil; salida a 90°; cara en ángulo que une las dos salidas, y chaflán de 10 mm en el rincón.
+- **CAR-15.** Los nervios van perpendiculares a la cartela, soldados a ella y al perfil, con su mismo espesor y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil.
+- **CAR-16.** El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta.
+- **CAR-17.** Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo.
 
 ## Bridas
 
@@ -83,7 +97,8 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **GRA-4.** Paralelo a alguna cara recta de la pieza; nunca en diagonal.
 - **GRA-5.** Mejor pequeño que grande: no llena la pieza.
 - **GRA-6.** Profundidad: 1 mm.
-- **GRA-7.** El grabado sirve para que el operario identifique la pieza suelta contra el plano. No hace falta que se vea una vez armado: puede quedar tapado.
+- **GRA-7.** No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano.
+- **GRA-8.** Sin grabado: piezas de hormigón y bujes redondos.
 
 ## Códigos y propiedades
 

@@ -5,7 +5,7 @@ description: Pasar una estructura de RISA-3D (.r3d) a SolidWorks con barras, car
 
 # De RISA-3D a SolidWorks
 
-Leer [reglas.md](reglas.md) completo antes de empezar. **Todas las reglas son inviolables: si una no se puede cumplir, se frena y se pregunta.** Rigen además las normas de trabajo del departamento (skill `ingenieria:normas-de-trabajo`).
+Leer [reglas.md](reglas.md) completo antes de empezar. **Todas las reglas son inviolables: si una no se puede cumplir, se frena y se pregunta.** Las marcadas PROPUESTA todavía no están aprobadas: no se aplican sin preguntar. Rigen además las normas de trabajo del departamento (skill `ingenieria:normas-de-trabajo`).
 
 Este plugin modela; no calcula. Espesores, bulones y filetes salen de la memoria de cálculo o de una consulta. No hace planos.
 

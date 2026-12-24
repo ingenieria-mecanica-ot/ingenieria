@@ -37,6 +37,10 @@
     [
      "aprobada",
      "Al empezar, el plugin pide todo junto: modelo .r3d, alcance, árbol de carpetas, largos de barra disponibles, espesores de placas, bulones, filetes, tablas de perfiles y piezas compradas."
+    ],
+    [
+     "tuya",
+     "En un perfil armado con chapas, como el cajón de la testera, también vale: el centroide real de la sección, calculado con sus chapas, va sobre el eje de RISA. Si una pieza comprada impide moverlo, como la rueda, se avisa y se propone corregir la altura en RISA."
     ]
    ]
   },
@@ -154,7 +158,31 @@
     ],
     [
      "tuya",
-     "Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm."
+     "Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm. Excepción: donde se cruzan dos diagonales, la que se corta sigue el ángulo del cruce, con 1 mm de luz pareja."
+    ],
+    [
+     "tuya",
+     "Tapas para las puntas abiertas de los tubos: las piezas se dejan hechas, pero no se colocan en los ensambles. Primero se termina la estructura; después se pregunta si van."
+    ],
+    [
+     "tuya",
+     "La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar."
+    ],
+    [
+     "propuesta",
+     "Medidas de la tapa: el mismo espesor que el tubo, lado \\(b-e\\) y radio de esquina \\(1{,}5e\\). El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm."
+    ],
+    [
+     "propuesta",
+     "En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno."
+    ],
+    [
+     "tuya",
+     "La tapa es un agregado posterior: no acorta el tubo. El largo del tubo y las separaciones a las piezas vecinas se definen sin contarla. Si en algún lugar no entra, se pregunta."
+    ],
+    [
+     "propuesta",
+     "Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo."
     ]
    ]
   },
@@ -224,7 +252,7 @@
     ],
     [
      "tuya",
-     "Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si ahí asoma un perfil transversal más grande y el chaflán no alcanza para esquivarlo, va una muesca. Ejemplo: una columna y un travesaño de 50×50 con un 80×80 que cruza el nudo; el 80 asoma 15 mm y la muesca de 25×25 deja 10 mm libres."
+     "Entre los dos perfiles de apoyo va un chaflán de 10 mm. Si un perfil transversal más grande asoma en ese rincón, rige CAR-11."
     ],
     [
      "tuya",
@@ -245,6 +273,34 @@
     [
      "aprobada",
      "El perfil se ranura y entra en la cartela con 1 mm de holgura, como hacen las macros 09 y 13. Su punta queda separada de los perfiles de apoyo: el cateto del filete más 1 mm."
+    ],
+    [
+     "tuya",
+     "Muesca: cuando en el rincón asoma un perfil transversal más grande que los de apoyo y el chaflán no alcanza, la cartela lo esquiva con una muesca. Sale recta y a 90° de cada perfil, y las dos rectas se unen con un radio: los cambios de forma son suaves. Por ejemplo, una columna y un horizontal de 50×50 con un 80×80 que sale del plano."
+    ],
+    [
+     "aprobada",
+     "Tamaño de la muesca, por lado: lo que asoma el transversal más 10 mm, con radio interior de 10 mm. Con apoyos de 50×50 y un 80×80 centrado asoman \\((80-50)/2=15\\) mm: muesca de 25×25, con 15 mm rectos y radio de 10, como la G2 del carro."
+    ],
+    [
+     "aprobada",
+     "Cartela en un solo perfil, en este orden: 1) si llega a un segundo perfil sin estorbar, se la alarga hasta él; 2) si no llega, se la hace simétrica, centrada donde el eje de la diagonal corta la cara del perfil, y lleva un nervio de cada lado. Si la simétrica no entra, quedan los nervios."
+    ],
+    [
+     "tuya",
+     "Nervios: siguen la misma geometría que las cartelas, pero no les llega ningún perfil. Cara recta sobre cada apoyo, que son la cartela y el perfil; salida a 90°; cara en ángulo que une las dos salidas, y chaflán de 10 mm en el rincón."
+    ],
+    [
+     "aprobada",
+     "Los nervios van perpendiculares a la cartela, soldados a ella y al perfil, con su mismo espesor y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil."
+    ],
+    [
+     "aprobada",
+     "El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta."
+    ],
+    [
+     "aprobada",
+     "Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo."
     ]
    ]
   },
@@ -294,7 +350,11 @@
     ],
     [
      "tuya",
-     "El grabado sirve para que el operario identifique la pieza suelta contra el plano. No hace falta que se vea una vez armado: puede quedar tapado."
+     "No hace falta que se vea con todo armado: sirve para que el operario identifique la pieza con el plano."
+    ],
+    [
+     "tuya",
+     "Sin grabado: piezas de hormigón y bujes redondos."
     ]
    ]
   },
