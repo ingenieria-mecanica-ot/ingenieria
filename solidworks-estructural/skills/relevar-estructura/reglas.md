@@ -31,9 +31,21 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-13.** Las referencias externas van solo hacia el croquis maestro; nunca de una pieza a otra.
 - **ARB-14.** Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M».
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
-- **ARB-16.** La versión vigente está siempre en la carpeta «V_Actual». Al sumar una versión nueva, la carpeta «V_Actual» pasa al número que le corresponde y la nueva se llama «V_Actual». Ejemplo: la que era «V_Actual» pasa a «V7» y la V8 queda en «V_Actual». Después se controla que los vínculos de cada versión apunten a su propia carpeta.
-- **ARB-17.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos: 10.04.02.01, 10.04.02.02, 10.04.02.03. Si se quita un conjunto, los que siguen se renumeran en la versión nueva, con las referencias actualizadas desde SolidWorks.
-- **ARB-18.** Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro. Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Ejemplo: la testera no es un módulo, es el subensamble 10.04.02, y adentro lleva sus propios subensambles: cajón, antivuelco, soporte motor. La jerarquía de la versión anterior no se copia sin controlarla contra esta regla.
+
+## Carpetas, jerarquía y numeración
+
+- **JER-1.** Esta jerarquía y esta numeración valen para todo proyecto. Cambian los nombres, no la forma.
+- **JER-2.** Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro. Ejemplo: la testera es el subensamble 10.04.02 y lleva adentro sus propios subensambles: cajón, antivuelco, soporte motor, y rueda y accionamiento.
+- **JER-3.** Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Ejemplo: el lateral es un módulo; la testera no.
+- **JER-4.** La estructura es un componente más. Adentro va siempre en este orden: perfiles, gussets, bridas y módulos. Los perfiles y los gussets que usan varios módulos se guardan una sola vez, en su carpeta.
+- **JER-5.** Lo comprado va en «Comerciales». Lo de terceros va aparte, con su propio número, y no se modifica.
+- **JER-6.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos. Cada nivel agrega dos cifras: 10.04, 10.04.02, 10.04.02.01. La carpeta y su ensamble llevan el mismo número y nombre.
+- **JER-7.** Si se quita o se mueve un conjunto, los que siguen se renumeran, y las referencias se actualizan desde SolidWorks, nunca solo desde el explorador.
+- **JER-8.** El código de la pieza (T80-05, G1) no depende de la carpeta: si la pieza cambia de lugar, conserva su código y su grabado.
+- **JER-9.** La versión vigente está siempre en la carpeta «V_Actual».
+- **JER-10.** Para pasar una versión nueva, la «V_Actual» se renombra con su número y los cambios se hacen en una «V_Actual» nueva. Ejemplo: la anterior quedó como «V7» y la V8 es «V_Actual». Solo se renombra la carpeta de mayor jerarquía.
+- **JER-11.** Después de renombrar se controla que los vínculos de cada versión, incluido el archivo de variables, apunten a su propia carpeta.
+- **JER-12.** La jerarquía de la versión anterior no se copia sin controlarla contra estas reglas.
 
 ## Perfiles
 
