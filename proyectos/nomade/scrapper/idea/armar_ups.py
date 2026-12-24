@@ -19,10 +19,11 @@ PLANOS = {'DBA': (8, 10), 'DBB': (13, 15), 'DVA': (18, 20), 'DVB': (23, 25), 'DP
 S = lambda a, b, c, d: (a / 1e3, b / 1e3, c / 1e3, d / 1e3)
 MED = {
     'SP1': {2: S(-800, -60, -810, -70)}, 'SP2': {2: S(-800, -60, -810, -70)}, 'SP3': {2: S(-800, -60, -810, -70)},
-    'LATA': {0: S(78.5, 368.5, 69, 369), 1: S(54.8, 61.2, 60, 66.4)}, 'LATB': {0: S(-368.5, -78.5, -369, -69), 1: S(54.8, 61.2, 60, 66.4)},
-    'GUSS3': {1: S(61.2, 151.2, 66.4, 156.4)}, 'GUSS4': {1: S(61.2, 151.2, 66.4, 156.4)},
-    'RIGA': {0: S(340.8, 347.2, 315.8, 322.2), 1: S(3.2, 54.8, 5.2, 60), 2: S(-49, 49, -47, 47)},
-    'RIGB': {0: S(-347.2, -340.8, -322.2, -315.8), 1: S(3.2, 54.8, 5.2, 60), 2: S(-49, 49, -47, 47)}}
+    'LATA': {0: S(78.5, 368.5, 69, 369)}, 'LATB': {0: S(-368.5, -78.5, -369, -69)},
+    'RIGA': {0: S(340.8, 347.2, 315.8, 322.2), 2: S(-49, 49, -47, 47)}, 'RIGB': {0: S(-347.2, -340.8, -322.2, -315.8), 2: S(-49, 49, -47, 47)}}
+# La chapa R-ALA (LATA, LATB) queda 5,2 mm mas adentro que en el CAD (Y 54,8-61,2 en vez de 60-66,4), como en el modelo de
+# noviembre: en el CAD el cordon es de esquina entre su canto y el borde del ala, y con las laminas de IDEA en esa posicion
+# la chapa queda suelta (singularidad). Con ella se corren R-ALA/G5 y el nervio del riel.
 
 
 def mapear(q, med):
@@ -66,6 +67,8 @@ def modelo():
                 for i, c in enumerate(X):
                     q['origin'][c] = (.119 * (1 if b[-1] == 'A' else -1) if i == 0 else 0) + d[i] * INICIO[b]; q['normalVector'][c] = s * d[i]
                 poner(C, 'work-plane', q)
+    for q in api.req('GET', C + '/operations/cut'):                         # segundo corte importado: 20 mm mas corto que el CAD
+        if q['cutBy'].get('operationId') in {v[1] for v in PLANOS.values()}: q['active'] = False; poner(C, 'cut', q)
     acero = {m['name']: m['id'] for m in api.req('GET', P + '/materials/steel')}; print(acero)
     for q in api.req('GET', C + '/operations/stiffening-plate'):
         if q['name'] in MED: mapear(q, MED[q['name']])
