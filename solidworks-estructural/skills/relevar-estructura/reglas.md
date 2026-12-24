@@ -33,6 +33,7 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
 - **ARB-16.** La versión vigente está siempre en la carpeta «V_Actual». Al sumar una versión nueva, la carpeta «V_Actual» pasa al número que le corresponde y la nueva se llama «V_Actual». Ejemplo: la que era «V_Actual» pasa a «V7» y la V8 queda en «V_Actual». Después se controla que los vínculos de cada versión apunten a su propia carpeta.
 - **ARB-17.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos: 10.04.02.01, 10.04.02.02, 10.04.02.03. Si se quita un conjunto, los que siguen se renumeran en la versión nueva, con las referencias actualizadas desde SolidWorks.
+- **ARB-18.** Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro. Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Ejemplo: la testera no es un módulo, es el subensamble 10.04.02, y adentro lleva sus propios subensambles: cajón, antivuelco, soporte motor. La jerarquía de la versión anterior no se copia sin controlarla contra esta regla.
 
 ## Perfiles
 
