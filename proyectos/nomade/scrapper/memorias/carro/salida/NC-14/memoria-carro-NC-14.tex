@@ -255,7 +255,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión en la línea del primer bulón} & 0{,}92 & \cumple\\
+\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión en la línea del primer bulón} & 0{,}96 & \cumple\\
 Fatiga (AISC 360-22, apéndice 3): Pivote: EN1, pie del filete sobre el larguero & 0{,}44 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -320,11 +320,11 @@ El redler gira sobre un pasador de $\varnothing 50$ mm. La placa EN1 va ranurada
 \caption{Piezas del pivote.}
 \begin{tabular}{@{}lp{5.2cm}p{2.6cm}p{4cm}@{}}\toprule
 Pieza & Medidas [mm] & Material & Origen\\\midrule
-EN1 & PL 25,4, contorno del CAD; agujero $\varnothing 51$; borde 24,5 & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19\\
-EN2 & PL 25,4, contorno del CAD, sin nervios & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19\\
+EN1 & PL 25,4, contorno del CAD; agujero $\varnothing 51$; borde 24,5 & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19, a confirmar\\
+EN2 & PL 25,4, contorno del CAD, sin nervios & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19, a confirmar\\
 Pasador & $\varnothing 50$, punta interior con rosca M42×4,5, tuerca y chaveta; en voladizo desde EN2 & redondo soldable, exigido $F_y\ge225$, $F_u\ge360$ & Supuesto S-CR24\\
-Soldadura del pasador & chaflán de 12 mm a 45° al ras, del lado de EN1; filete de 10 mm del lado de afuera & E70 & Decisión interna D-CR19\\
-Arandelas & anillos de 4,76, $\varnothing 51/75$, uno a cada lado de EN1 & F-24 & Decisión interna D-CR19\\
+Soldadura del pasador & chaflán de 12 mm a 45° al ras, del lado de EN1; filete de 10 mm del lado de afuera & E70 & Decisión interna D-CR19, a confirmar\\
+Arandelas & anillos de 4,76, $\varnothing 51/75$, uno a cada lado de EN1 & F-24 & Decisión interna D-CR19, a confirmar\\
 Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}
@@ -358,9 +358,9 @@ Cartela G6, metal base junto al filete (apoyo 1, 80×80) & 345 N/mm & 772 N/mm &
 Tubo 80×80 contra tubo 80×80, cara del tubo pasante & 3{,}3 kN & 323{,}0 kN & 0{,}42 & \cumple\\
 Cartela G6, borde de la chapa (apoyo 2, 80×80) & --- & --- & 0{,}35 & \cumple\\
 Cartela G6, borde de la chapa (apoyo 1, 80×80) & --- & --- & 0{,}35 & \cumple\\
-\textbf{Pivote: EN2, flexión en la línea del primer bulón} & --- & --- & 0{,}92 & \cumple\\
+\textbf{Pivote: EN2, flexión en la línea del primer bulón} & --- & --- & 0{,}96 & \cumple\\
 Pivote: EN1, flexión lateral sobre el larguero & --- & --- & 0{,}81 & \cumple\\
-Pivote: EN2, flexión junto al pasador & --- & --- & 0{,}66 & \cumple\\
+Pivote: EN2, flexión junto al pasador & --- & --- & 0{,}72 & \cumple\\
 Pivote: EN2, bulones M20 a corte & --- & --- & 0{,}62 & \cumple\\
 Pivote: cordones del pasador a EN2 & --- & --- & 0{,}60 & \cumple\\
 Pivote: pasador, flexión con tracción & --- & --- & 0{,}56 & \cumple\\
@@ -463,16 +463,16 @@ U &= \boxed{0{,}42}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4.2, J10.2, J10.
 \chequeo{Cartela G6, borde de la chapa (apoyo 1, 80×80)}{I-1a, M169, N14}{---}{---}{0{,}35}{\okbox}
 \paso{Borde de la cartela}{Con la fuerza de interfaz del chequeo de los filetes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|N|}{\phi N_n} + \frac{|M|}{\phi M_n} + \left(\frac{V}{\phi V_n}\right)^2 = \boxed{0{,}35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y J4.2; Design Guide 29 §5.1}
 \subsection*{Pivote del redler}
-Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera: la tuerca de la punta interior toma ese empuje $Y$ y lo lleva por el pasador a EN2. $P$ pasa por corte y flexión del pasador a su soldadura con EN2, y de ahí a los 4 bulones.
-\chequeo{EN2, flexión en la línea del primer bulón}{I-1c, lado derecho}{---}{---}{0{,}92}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad U = \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2\\[2pt]
-X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}92}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
+Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera: la tuerca de la punta interior toma ese empuje $Y$ y lo lleva por el pasador a EN2. $P$ pasa por corte y flexión del pasador a su soldadura con EN2, y de ahí a los 4 bulones. La chapa del redler, que recibe esos bulones, es de un Tercero y no se verifica en esta memoria: por bulón recibe hasta 78 kN de tracción y 68 kN de corte.
+\chequeo{EN2, flexión en la línea del primer bulón}{III-5a, lado izquierdo}{---}{---}{0{,}96}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}96}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
 \chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{0{,}81}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b &= 40+20+60\tan30^\circ = 94{,}6\mm\\ U &= \frac{60\,|Y|}{0{,}90F_y\,b\,t^2/4} + \frac{60\,|X|}{0{,}90F_y\,t\,b^2/4} + \left(\frac{Z}{0{,}90F_y\,b\,t}\right)^2 + \left(\frac{\sqrt{X^2+Y^2}}{0{,}60F_y\,b\,t}\right)^4\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}81}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1}
-\chequeo{EN2, flexión junto al pasador}{III-5a, lado izquierdo}{---}{---}{0{,}66}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad U = \frac{M}{0{,}90F_y Z}+\frac{M_p}{0{,}90F_y Z_p}+\left(\frac{F_n}{0{,}90F_y A}\right)^2,\quad d = 35\ \mathrm{a}\ 55\mm\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}66}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1. Rectas entre la soldadura del pasador y el primer bulón}
+\chequeo{EN2, flexión junto al pasador}{III-5a, lado izquierdo}{---}{---}{0{,}72}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}d &= 35\ \mathrm{a}\ 55\mm\\ U &= \frac{M}{0{,}90F_y Z}+\frac{M_p}{0{,}90F_y Z_p}+\left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}72}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. Rectas entre la soldadura del pasador y el primer bulón}
 \chequeo{EN2, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}62}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}62}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}

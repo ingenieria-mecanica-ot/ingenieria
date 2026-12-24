@@ -52,6 +52,12 @@ class Vista:
             c = Q + w * 6 + w * len(t) * .9
         nrm = np.array([-math.sin(math.radians(an)), math.cos(math.radians(an))]); s.a.text(*(c + nrm * 2.2), t, color=AZ, size=8, ha='center', va='center', rotation=an)
     def nota(s, a, dxy, t, c=NE, ha='left'): A = s.p(a); s.a.annotate(t, A, A + np.array(dxy, float), size=8, color=c, ha=ha, va='center', arrowprops=dict(arrowstyle='-|>,head_length=.3,head_width=.1', color=c, lw=.6), zorder=9)
+    def chaflan(s, a, dxy, z, L=20, c=NE):                                 # ISO 2553: bisel con talón ancho, al ras, "sX" = garganta; todo alrededor
+        A = s.p(a); B = A + np.array(dxy, float); y = B[1]; x = B[0] + L * .62
+        s.a.annotate('', A, B, arrowprops=dict(arrowstyle='-|>,head_length=.3,head_width=.15', lw=.7, color=c)); s.a.plot([B[0], B[0] + L], [y, y], c=c, lw=.8); s.a.plot([B[0], B[0] + L], [y - 1, y - 1], c=c, lw=.6, ls='--')
+        s.a.plot([x, x], [y, y + 4], c=c, lw=.9); s.a.plot([x, x, x + 2.6], [y, y + 1.6, y + 4], c=c, lw=.9); s.a.plot([x - 1, x + 3.6], [y + 5, y + 5], c=c, lw=.9); s.a.text(x - 1, y + 2.2, z, size=8, color=c, ha='right', va='center')
+        s.a.add_patch(Polygon([B + 1.3 * np.array([math.cos(k), math.sin(k)]) for k in np.linspace(0, 2 * math.pi, 30)], closed=True, fc='none', ec=c, lw=.7))
+
     def filete(s, a, dxy, z, L=20, todo=True, ha='left', c=NE):             # símbolo ISO 2553 sistema A: filete del lado de la flecha, "z" a la izquierda; círculo = todo alrededor
         A = s.p(a); B = A + np.array(dxy, float); g = 1 if ha == 'left' else -1; x0 = min(B[0], B[0] + g * L); x1 = x0 + L; y = B[1]
         s.a.annotate('', A, B, arrowprops=dict(arrowstyle='-|>,head_length=.3,head_width=.15', lw=.7, color=c)); s.a.plot([x0, x1], [y, y], c=c, lw=.8); s.a.plot([x0, x1], [y - 1, y - 1], c=c, lw=.6, ls='--')
@@ -75,3 +81,13 @@ def step(f, P, t, agujeros=()):
     w = BRepBuilderAPI_MakePolygon(); [w.Add(gp_Pnt(x, y, 0)) for x, y in P]; w.Close(); W = STEPControl_Writer(); S = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire()).Face(), gp_Vec(0, 0, t)).Shape()
     for x, y, r in agujeros: S = BRepAlgoAPI_Cut(S, BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, y, -1), gp_Dir(0, 0, 1)), r, t + 2).Shape()).Shape()
     W.Transfer(S, STEPControl_AsIs); W.Write(str(f))
+
+
+def eje(f, tramos, agujero):                                               # pieza de revolución: tramos (largo, diámetro); agujero pasante (posición, diámetro)
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeCylinder
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut, BRepAlgoAPI_Fuse
+    from OCP.gp import gp_Pnt, gp_Ax2, gp_Dir
+    from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs
+    S = None; x = 0
+    for l, d in tramos: c = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, 0, 0), gp_Dir(1, 0, 0)), d / 2, l).Shape(); S = c if S is None else BRepAlgoAPI_Fuse(S, c).Shape(); x += l
+    S = BRepAlgoAPI_Cut(S, BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(agujero[0], 0, -99), gp_Dir(0, 0, 1)), agujero[1] / 2, 198).Shape()).Shape(); W = STEPControl_Writer(); W.Transfer(S, STEPControl_AsIs); W.Write(str(f))

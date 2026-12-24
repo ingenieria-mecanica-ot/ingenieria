@@ -47,14 +47,15 @@ def seccion(th, t, nerv, d=None):
     return dict(th=math.degrees(th), d=d, b=b, A=A, Z=Mn, hn=hh.max(), sc=sc, Zp=Zp)
 
 
-def en2(F, t, nerv, exc0=12.9375, secs=None):
+def en2(F, t, nerv, exc0=12.9375, secs=None, fy=FY):
     """Peor línea: M = Y d + (fuerza normal a la línea en el plano) x (excentricidad de EN1 al centro de EN2)."""
     best = None; e = exc0 + t / 2
     for s in secs or secciones(t, nerv):
         n = math.cos(math.radians(s['th'])) * TT + math.sin(math.radians(s['th'])) * AA; Fn = F @ n; M = abs((F @ YY) * s['d'] - Fn * e)
         tg = -math.sin(math.radians(s['th'])) * TT + math.cos(math.radians(s['th'])) * AA; Mp = abs((F @ tg) * s['d'] - Fn * s['sc'])   # momento en el plano
-        u = M * 1e3 / (.9 * FY * s['Z']) + Mp * 1e3 / (.9 * FY * s['Zp']) + (abs(Fn) * 1e3 / (.9 * FY * s['A'])) ** 2
-        if best is None or u > best['u']: best = dict(s, u=u, M=M, Mp=Mp, Fn=Fn, cap=.9 * FY * s['Z'] / 1e6, e=e)
+        T = abs((F @ tg) * e - (F @ YY) * s['sc']); Vq = math.hypot(F @ tg, F @ YY)                                   # torsión en la línea y corte
+        u = M * 1e3 / (.9 * fy * s['Z']) + Mp * 1e3 / (.9 * fy * s['Zp']) + (abs(Fn) * 1e3 / (.9 * fy * s['A'])) ** 2 + (Vq * 1e3 / (.6 * fy * s['A']) + T * 1e3 / (.9 * .6 * fy * s['b'] * t * t / 2)) ** 2
+        if best is None or u > best['u']: best = dict(s, u=u, M=M, Mp=Mp, Fn=Fn, cap=.9 * fy * s['Z'] / 1e6, e=e)
     return best
 
 

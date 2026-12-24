@@ -3,7 +3,7 @@ import math, json, sys
 from pathlib import Path
 import numpy as np
 from shapely.geometry import Polygon as Poly, box
-from lamina import Lamina, dxf, step, n, NE, RO, AZ
+from lamina import Lamina, dxf, step, eje, n, NE, RO, AZ
 H = Path(__file__).resolve().parent; V = '/mnt/project-files/scrapper'; ROJ, CH, TU, MA = '#e6a3a3', '#f3dcae', '#c3cbd3', '#a9c9b4'
 PZ = {}
 
@@ -34,6 +34,7 @@ PV = json.loads((H.parents[1] / 'memorias/carro/datos/contornos_pivote.json').re
 loc = lambda k: [(a - 750, b - 3100) for a, b in PV[k]['P']]; agj = lambda k: [(a - 750, b - 3100, r if r < 15 else 25.5) for a, b, r in PV[k]['ag']]      # el agujero del pasador pasa a 51
 E1, E2 = loc('EN1'), loc('EN2')
 pieza('EN1', E1, 25.4, agj('EN1')); pieza('EN2', E2, 25.4, agj('EN2')); pieza('ARANDELA-PIVOTE', [(37.5 * math.cos(k * math.pi / 60), 37.5 * math.sin(k * math.pi / 60)) for k in range(120)], 4.76, [(0, 0, 25.5)])
+eje(H / 'PASADOR-PIVOTE.step', ((49.5, 42), (73.3, 50)), (8, 8))
 L = Lamina('SCR-NR-03', 'Pivote del redler: EN1, EN2 y pasador', ('Carro del redler, nudo NC-14: un juego por pivote, 2 pivotes (mano derecha e izquierda)', 'EN1 y EN2: chapa 25,4 (1") F-36. Pasador: redondo 50, Fy 225 mín. Arandelas: 4,76 F-24'))
 def ext(P): q = np.array(P); return q.min(0), q.max(0)
 for cod, P, ox, oy in (('EN1', E1, 97, 214), ('EN2', E2, 180, 176)):
@@ -53,9 +54,9 @@ for s in (1, -1):
     for y0 in (590, 620.5): v.rect(y0, min(25.5 * s, 37.5 * s), y0 + 4.76, max(25.5 * s, 37.5 * s), fc='#f0c98a', z=5)
 for (a, b, d) in ((595, 620.4, -8), (620.4, 625.4, -18), (625.4, 650.8, -8)): v.cota((a, -90), (b, -90), d, eje='x')
 v.nota((605, -75), (-24, 0), 'EN1', RO, ha='right'); v.nota((640, 95), (18, 4), 'EN2', RO); v.nota((612, 104), (-22, 0), 'placa del redler', ha='right'); v.nota((562, 33), (-3, 11), 'tuerca M42', ha='right'); v.nota((592, -34), (-14, -12), 'arandela', ha='right')
-v.filete((655, 30), (14, 13), 'z10', L=22); v.nota((630, -30), (17, -22), 'chaflán 12 a 45°, al ras')
+v.filete((655, 30), (14, 13), 'z10', L=22); v.chaflan((630, -30), (17, -24), 's9', L=22); L.a.text(372, 165, 'chaflán 12 a 45°', size=7.5)
 L.imagen(str(MC / 'pivote-hoy-propuesta.png'), 24, 14, 196)
-L.notas(232, 132, ['1. Contornos: los del CAD (STEP de V8); valen los DXF. Cambian el espesor y el agujero del pasador.', '2. EN1: cara interior a 595 mm del plano medio del carro. Las ranuras de los tubos pasan a 26 mm.', '3. EN1: filete de 6 mm en todo el contacto con los tubos. E70, inspección visual.', '4. EN2 apoya donde apoya hoy y crece hacia afuera. Salen EN3, el taco y los nervios de EN2.', '5. El pasador se suelda a EN2 en banco, a escuadra: primero el chaflán, amolado al ras; después el filete.', '6. Montaje: EN2 con su pasador entra desde afuera por EN1, con una arandela entre las dos chapas.', '    Después se aprietan los bulones de EN2; adentro van la otra arandela, la tuerca y la chaveta.', '7. La tuerca apoya en el escalón del pasador y no aprieta a EN1: el redler gira libre.', '8. Bulones de EN2: 4 M20×70 10.9 por placa, apretados a 179 kN.'])
+L.notas(232, 132, ['1. Contornos: los del CAD (STEP de V8); valen los DXF. Cambian el espesor y el agujero del pasador.', '2. EN1: cara interior a 595 mm del plano medio del carro. Las ranuras de los tubos pasan a 26 mm.', '3. EN1: filete de 6 mm en todo el contacto con los tubos. E70, inspección visual.', '4. EN2 apoya donde apoya hoy y crece hacia afuera. Salen EN3, el taco y los nervios de EN2.', '5. Pasador y chaflán de EN2: mecanizados por un tercero. El DXF de EN2 no trae el chaflán.', '    Se suelda en banco, a escuadra: chaflán con garganta mínima de 9 mm, al ras; después el filete.', '6. Montaje: EN2 con su pasador entra desde afuera por EN1, con una arandela entre las dos chapas.', '    Después se aprietan los bulones de EN2; adentro van la otra arandela, la tuerca y la chaveta.', '7. La tuerca apoya en el escalón del pasador y no aprieta a EN1: el redler gira libre. Engrasar el pasador al montar.', '8. Bulones de EN2: 4 M20×70 10.9 por placa, apretados a 179 kN.'])
 L.guardar(H)
 
 # 4. G6 del carro -------------------------------------------------------------------------------------------------------
