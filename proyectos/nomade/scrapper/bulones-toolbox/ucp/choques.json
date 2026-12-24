@@ -1,0 +1,288 @@
+{
+ "C:\\ingenieria\\ensayo-ucp\\V_Actual": {
+  "pares": 114,
+  "hechos": 114,
+  "choques": [
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-2/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-4/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-2/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-10/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-4/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-2/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-4/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-8/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-5/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-10/10.03.01.05.01 - Apoyo Horizontal-2",
+    20970.2
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-5/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-4/10.03.01.05.01 - Apoyo Horizontal-2",
+    20970.2
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-5/10.03.01.05.01 - Apoyo Horizontal-2",
+    21002.2
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-11/10.03.01.05.01 - Apoyo Horizontal-2",
+    21005.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-1/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-7/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-2/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-7/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-3/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-9/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-8/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-1/10.03.01.05.01 - Apoyo Horizontal-2",
+    45576.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-1/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-9/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-1/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-3/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-1/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-5/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-1/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-11/10.03.01.05.01 - Apoyo Horizontal-2",
+    22788.0
+   ]
+  ],
+  "asientos": [
+   1218.65
+  ],
+  "base cinta": [
+   1218.65
+  ]
+ },
+ "C:\\ingenieria\\ensayo-g7\\V_Actual": {
+  "pares": 114,
+  "hechos": 114,
+  "choques": [
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-1/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-7/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-2/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-3/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-9/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-8/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-7/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M6m.STEP-1/FLB - REV L - CT Movil.STEP.STEP-1/FLB - Bast simple con estaciones_tensor_2.STEP.STEP-1/FLB - Bast simple con placas nodales_Predeterminado.STEP.STEP-1/FLB - Estructura bastidor simple_Predeterminado_Como mecanizada__2.STEP.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-1/10.03.01.05.01 - Apoyo Horizontal-2",
+    22716.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-1/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-5/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-1/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-11/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-1/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-3/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-1/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-9/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-5/10.03.01.05.01 - Apoyo Horizontal-2",
+    10481.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-11/10.03.01.05.01 - Apoyo Horizontal-2",
+    10484.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-2/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-4/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-2/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-1/10.03.01.05 - Apoyos cinta-10/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-4/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-8/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-4/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-2/10.03.01.05.01 - Apoyo Horizontal-2",
+    11358.0
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-5/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-4/10.03.01.05.01 - Apoyo Horizontal-2",
+    10449.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M2m.STEP-5/FLB - REV L - CT Movil R01(2).STEP-1/Bast simple 2m con estaciones-1_1.STEP-1/Bast simple 2m con placas nodales-2_1.STEP-1/Estructura bastidor simple 2m_Predeterminado_Como mecanizada_-4_1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-10/10.03.01.05.01 - Apoyo Horizontal-2",
+    10449.1
+   ]
+  ],
+  "asientos": [
+   1218.65,
+   1221.83
+  ],
+  "base cinta": [
+   1221.82,
+   1221.83
+  ]
+ }
+}
