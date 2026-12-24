@@ -32,6 +32,21 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-14.** Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M».
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
 
+## Carpetas, jerarquía y numeración
+
+- **JER-1.** Esta jerarquía y esta numeración valen para todo proyecto. Cambian los nombres, no la forma.
+- **JER-2.** Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro. Ejemplo: la testera es el subensamble 10.04.02 y lleva adentro sus propios subensambles: cajón, antivuelco, soporte motor, y rueda y accionamiento.
+- **JER-3.** Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Ejemplo: el lateral es un módulo; la testera no.
+- **JER-4.** La estructura es un componente más. Adentro va siempre en este orden: perfiles, gussets, bridas y módulos. Los perfiles y los gussets que usan varios módulos se guardan una sola vez, en su carpeta.
+- **JER-5.** Lo comprado va en «Comerciales». Lo de terceros va aparte, con su propio número, y no se modifica.
+- **JER-6.** Las carpetas y los conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos. Cada nivel agrega dos cifras: 10.04, 10.04.02, 10.04.02.01. La carpeta y su ensamble llevan el mismo número.
+- **JER-7.** Si se quita o se mueve un conjunto, los que siguen se renumeran, y las referencias se actualizan desde SolidWorks, nunca solo desde el explorador.
+- **JER-8.** El código de la pieza (T80-05, G1) no depende de la carpeta: si la pieza cambia de lugar, conserva su código y su grabado.
+- **JER-9.** La versión vigente está siempre en la carpeta «V_Actual».
+- **JER-10.** Para pasar una versión nueva, la «V_Actual» se renombra con su número y los cambios se hacen en una «V_Actual» nueva. Ejemplo: la anterior quedó como «V7» y la V8 es «V_Actual». Solo se renombra la carpeta de mayor jerarquía.
+- **JER-11.** Después de renombrar se controla que los vínculos de cada versión, incluido el archivo de variables, apunten a su propia carpeta.
+- **JER-12.** La jerarquía de la versión anterior no se copia sin controlarla contra estas reglas.
+
 ## Perfiles
 
 - **PER-1.** La barra se hace con el croquis de la sección y una extrusión. No se usa la librería de perfiles.
@@ -47,10 +62,10 @@ Generado desde `reglas.json` (23 dic 2026). No editar a mano. Todas son inviolab
 - **PER-11.** Las barras inclinadas llevan la punta recta, cortada a 90°, con su esquina más cercana a la luz de 1 mm. Excepción: donde se cruzan dos diagonales, la que se corta sigue el ángulo del cruce, con 1 mm de luz pareja.
 - **PER-12.** Tapas para las puntas abiertas de los tubos: las piezas se dejan hechas, pero no se colocan en los ensambles. Primero se termina la estructura; después se pregunta si van.
 - **PER-13.** La tapa va por fuera, apoyada sobre la punta del tubo, y se suelda desde afuera en todo el borde: así es fácil de armar y soldar.
-- **PER-14.** PROPUESTA, sin aprobar: Medidas de la tapa: el mismo espesor que el tubo, lado `b-e` y radio de esquina `1,5e`. El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm.
-- **PER-15.** PROPUESTA, sin aprobar: En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
+- **PER-14.** Medidas de la tapa: el mismo espesor que el tubo, lado `b-e` y radio de esquina `1,5e`. El borde cae en el medio de la pared: queda un escalón para el cordón y la tapa no sobresale del tubo. Un 50×50×3,2 lleva 46,8 mm; un 80×80×6,35, 73,65 mm.
+- **PER-15.** En una punta ranurada sobre una cartela van dos medias tapas, una a cada lado, con 1 mm de luz, soldadas a la cartela y al tubo. No lleva tapa la punta que ya cierra un cordón en todo el contorno.
 - **PER-16.** La tapa es un agregado posterior: no acorta el tubo. El largo del tubo y las separaciones a las piezas vecinas se definen sin contarla. Si en algún lugar no entra, se pregunta.
-- **PER-17.** PROPUESTA, sin aprobar: Si la estructura se galvaniza en caliente, no se sella sin preguntar: un tubo cerrado puede reventar en el baño y necesita agujeros de venteo.
+- **PER-17.** La estructura no se galvaniza: los tubos se cierran con las tapas, sin agujeros de venteo.
 
 ## Agujeros, bulones y soldadura
 

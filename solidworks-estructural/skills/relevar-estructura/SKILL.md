@@ -12,7 +12,7 @@ Este plugin modela; no calcula. Espesores, bulones y filetes salen de la memoria
 ## 1. Pedir todo junto
 Primero se lee el registro del proyecto; se pregunta solo lo que falte, en una única lista numerada:
 1. Modelo .r3d vigente y qué grupos se modelan.
-2. Árbol de carpetas y código del proyecto. Guía: el puente (10.03) y el carro del redler (10.04).
+2. Código del proyecto y sus componentes. Con eso se propone el árbol de carpetas según las reglas JER y se aprueba antes de modelar. Ejemplo: el carro del redler (10.04), `proyectos/nomade/scrapper/carro/ARBOL-CAD.md` del repo de la oficina.
 3. Largos de barra disponibles: 6 m, 12 m u otros.
 4. Espesores de placas, bulones, tamaño de filetes y cómo se fabrica cada pieza (corte láser, plegado u otra).
 5. Tablas de medidas de los perfiles que no son tubos cuadrados (HEB, UPN, etc.).
@@ -35,7 +35,7 @@ Los largos del CSV son entre ejes. Nunca se usan como largo de corte.
 
 ## 3. Modelar en SolidWorks
 Se trabaja por la API, en la PC del responsable, en este orden:
-1. Carpeta de versión nueva. Si ya había un modelo, la versión anterior queda intacta.
+1. Carpetas según las reglas JER: jerarquía por componentes, números corridos y versión nueva en `V_Actual`. La versión anterior queda intacta con su número.
 2. Variables generales.
 3. Croquis maestro de cada módulo, con los nudos de RISA.
 4. Un archivo por tipo de perfil: sección, una sola extrusión hasta un vértice y una configuración por barra.

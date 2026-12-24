@@ -3,12 +3,12 @@
 **CONTIENE SUPUESTOS A VERIFICAR:** S-CR1 a S-CR4.
 
 ## Estado
-- V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V15 (V14 con los 18 nudos de D-CR10). Peso: 9155,6 y 9251,1 kg.
+- V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V15 (V14 con los 18 nudos de D-CR10). Peso: 9116,0 y 9211,5 kg, sin contar motores ni ejes comprados, que no tienen material asignado. Jerarquía por componentes y 2 motorreductores (D-CR13): árbol en `carro/ARBOL-CAD.md`, nombres anteriores y nuevos en `carro/mapa-nombres-jerarquia.csv`. La testera Libre (z = −750) conserva los agujeros del eje y la rueda DRS 200 - A50, hasta definir las ruedas.
 - Los 48 errores de la V7 están resueltos en geometría o definidos (D-CR12). No es una verificación por cálculo: la V8 no sirve todavía para fabricar.
 - Plugin 0.1.0 con las reglas al día: PR 50.
 
 ## Dónde está
-- PC DESKTOP: `C:\ingenieria\carro-v8\10.04 - Carro Redler.SLDASM`. Copia en OneDrive `6_Laurus\SOLIDWORKS\carro-v8`, que abre sin depender de esa carpeta, con los STEP de Pistones y Tensores en `Archivos Exportados\STEP`.
+- **CAD V8, copia de trabajo:** Drive `10.04-Carro Redler\V_Actual\10.04 - Carro Redler.SLDASM` (23 dic; la anterior quedó en `V7`), con Pistones y Tensores como configuraciones, y los STEP en la misma carpeta. Las copias de `C:\ingenieria\carro-v8` (DESKTOP) y OneDrive `6_Laurus\SOLIDWORKS\carro-v8` no se actualizan solas.
 - Medidas, controles y capturas: rama `claude/project-thread-2avns4`, `proyectos/nomade/scrapper/carro/auditoria-v7/`. No fusionar esa rama: duplica las reglas del plugin.
 - Planilla de nudos para RISA: archivos del proyecto, `scrapper/carro/v8/nudos-risa-testera-2336.xlsx`.
 - Visor de uniones: `artefactos/carro-cartelas-v7/`, https://claude.ai/artifact/7ALU4QcismAoj78JRFVcTQ
