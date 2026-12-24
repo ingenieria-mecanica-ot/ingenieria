@@ -1,6 +1,6 @@
 # Para revisar: redler móvil, motorreductor del puente y STEP
 
-24 dic 2026. Todo está en esta PC. En G: no se copió ni se borró nada. Un solo archivo de G: cambió de fecha, `10.04-Carro Redler\V_Actual\Ecuaciones - RISA V14.txt` (24 dic, 00:45): SolidWorks lo reescribió al vincular la copia. El contenido es el mismo.
+24 dic 2026. Aprobado y pasado a `V_Actual` de G: el mismo día. Respaldo de lo que se pisó o se borró: `C:\ingenieria\respaldo-G-20261224`.
 
 **CONTIENE SUPUESTOS A VERIFICAR:** el tamaño del reductor (S-M05) y las formas exteriores del motorreductor.
 
