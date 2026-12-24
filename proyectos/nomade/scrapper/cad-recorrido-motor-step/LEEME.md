@@ -39,8 +39,9 @@ Reductor NMRV110 1:30 con brida de salida FA y motor TEM MS112M1-4 de 5,5 kW, br
 
 ## 4 - Para pasar a G:
 
-- `Conjuntos`: 7 STEP por display state y 16 de conjuntos y subconjuntos. Son del puente como está hoy en G:, con el bloque viejo del motor.
-- `nuevos.csv`: los 66 STEP y su carpeta de destino.
+- `Conjuntos`: 25 STEP del puente con el motorreductor nuevo. Son 7 por display state, 16 de conjuntos y subconjuntos y 2 de los motorreductores.
+- `Conjuntos con el bloque viejo`: los 7 donde se ve la testera, como está hoy en G:. Son para usar si el motorreductor no se aprueba.
+- `nuevos.csv`: los 68 STEP y su carpeta de destino.
 - `viejos-a-borrar.csv`: los 5 de `STEP\Conjuntos`, cada uno con su reemplazo.
 - `viejos-que-quedan.csv`: 76 archivos de piezas, bridas y uniones, que no tienen reemplazo en este lote.
 - El display state «Puente + CT Movil + CT Colectora + Sin Vias» muestra las vías en el modelo. En el STEP se ocultaron; falta corregir el estado en el modelo.
@@ -53,9 +54,13 @@ Reductor NMRV110 1:30 con brida de salida FA y motor TEM MS112M1-4 de 5,5 kW, br
 | Puente | `Comerciales\Testera 80t\Testero motorizado 80 t SLS.SLDASM`: motorreductores en lugar de los dos bloques |
 | Puente | Carpeta nueva `Comerciales\Testera 80t\Motorreductor NMRV110` |
 
-### Orden para pasarlo
+### Cómo se pasa
 
-1. Respaldar con fecha los 5 STEP viejos y los dos ensambles que cambian.
-2. Copiar los ensambles y la carpeta nueva, y vincularlos a los archivos de G:.
-3. Si va el motorreductor, exportar de nuevo los STEP que muestran la testera.
-4. Copiar los STEP nuevos, controlarlos y recién entonces borrar los 5 viejos.
+Con un solo comando, `pasar_a_g.py`, que en este orden:
+
+1. Comprueba con `base.csv` que en G: no cambió ninguno de los 7 archivos que se pisan o se borran. Si alguno cambió, se detiene sin escribir nada.
+2. Respalda esos 7 archivos y comprueba la copia.
+3. Copia el CAD, lo vincula a los archivos de G: y abre carro, testero y puente para controlar errores, avisos nuevos, FIX y referencias.
+4. Recién entonces copia los STEP y borra los 4 viejos que cambian de nombre. El quinto, `10.03 - Scrapper - Puente.STEP`, se reemplaza por el nuevo.
+
+Se ensayó completo sobre una copia local. El puente ya abre hoy con 1 advertencia, en «Medio Scrapper-2»; no viene del motorreductor.
