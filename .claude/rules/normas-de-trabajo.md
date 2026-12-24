@@ -120,7 +120,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 
 ## 11. CAD
 
-11.1. Diseño jerárquico: producto → conjunto → subconjunto → pieza, con esqueleto por conjunto; parámetros maestros en un solo lugar; croquis totalmente definidos; mates contra planos y orígenes; propiedades vinculadas al modelo (skill `solidworks-diseno-jerarquico`).
+11.1. Diseño jerárquico: producto → conjunto → subconjunto → pieza, con esqueleto por conjunto; parámetros maestros en un solo lugar; croquis totalmente definidos; mates contra planos y orígenes, nunca componentes fijados con «Fix»; propiedades vinculadas al modelo (skill `solidworks-diseno-jerarquico`).
 11.2. Archivos de ecuaciones de SolidWorks: .txt UTF-8 con BOM y CRLF, fuente única de la geometría paramétrica.
 11.3. Tablas de diseño: valores como texto que empieza con `=`, con unidades explícitas; se entrega el .xlsx completo.
 11.4. Antes de modificar archivos: respaldo. Lotes: primero una prueba chica. Nunca se borra: lo que sobra se aparta.
@@ -188,6 +188,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |
 | 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
