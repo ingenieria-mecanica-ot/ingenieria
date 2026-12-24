@@ -1,0 +1,39 @@
+{
+ "G:\\Unidades compartidas\\Ingeniería\\Proyectos\\10-Frac-sand Silo\\10.03-Scrapper\\V_Actual": {
+  "pares": 92,
+  "hechos": 92,
+  "choques": [
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-6/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-2/ISO 7412 - M20-1",
+    2199.1
+   ],
+   [
+    "CT MOVIL - REAL-1/M3m.STEP-2/FLB - REV L - CT Movil R01(2)_1.STEP-1/Bast simple 3m con estaciones_extremos_1.STEP-1/Bast simple 3m con placas nodales_1.STEP-1/Estructura bastidor simple 3m_Predeterminado_Como mecanizada__1.STEP-1",
+    "10.03.01 - Medio Scrapper-2/10.03.01.05 - Apoyos cinta-12/KBP M20x50-1/ISO 7412 - M20-1",
+    2199.1
+   ]
+  ],
+  "malos": 0,
+  "componentes": 13616,
+  "asientos": [
+   1218.65
+  ],
+  "calces": [
+   1225.0
+  ],
+  "base cinta": [
+   1225.0
+  ]
+ }
+}

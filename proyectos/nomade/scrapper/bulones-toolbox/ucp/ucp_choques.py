@@ -1,4 +1,4 @@
-﻿"""Choques de la CT Móvil con todo lo demás, solo entre cuerpos vecinos, y altura de apoyo. Compara varias copias del puente en una sesión. No guarda.
+"""Choques de la CT Móvil con todo lo demás, solo entre cuerpos vecinos, y altura de apoyo. Compara varias copias del puente en una sesión. No guarda.
 
 python ucp_choques.py <salida.json> <raíz> [<raíz> ...]
 """
@@ -37,6 +37,10 @@ try:
         d, err, av = sw.OpenDoc6(os.path.join(raiz, "10.03 - Scrapper.SLDASM"), 2, 3, "", 0, 0)
         m, ens = como("IModelDoc2", d), como("IAssemblyDoc", d)
         ens.ResolveAllLightWeightComponents(False)
+        malos, total = m.Extension.GetWhatsWrongCount(), len(ens.GetComponents(False))
+        fijos = [como("IComponent2", c).Name2 for c in ens.GetComponents(True) if como("IComponent2", c).IsFixed()]
+        ajenos = sorted({q for q in (como("IModelDoc2", x).GetPathName() for x in sw.GetDocuments()) if q.lower().startswith("c:\\ingenieria") and not q.lower().startswith(raiz.lower())})
+        di("error", err, "aviso", av, "malos", malos, "| componentes", total, "| fijos en el maestro", fijos, "| cargados de otra copia local", len(ajenos), ajenos[:3])
         for c in (como("IComponent2", c) for c in ens.GetComponents(True)):
             c.Visible = 1                                     # el estado de vista guardado no esconde piezas del control
         P = nudos_step.hojas(ens)
@@ -58,9 +62,10 @@ try:
             if v > 1:
                 r.append((a[0], b[0], round(v, 1)))
         apoyo = sorted({round(float(p[4][1]), 2) for p in B if re.search("Apoyos cinta.*Apoyo Horizontal-1$", p[0])})
+        calce = sorted({round(float(p[4][1]), 2) for p in B if re.search("Apoyos cinta.*Apoyo Horizontal-2$", p[0])})
         cerca = sorted({round(float(a[3][1]), 2) for a, b in pares if "Apoyos cinta" in b[0]})
-        sal[raiz] = {"pares": len(pares), "hechos": hechos, "choques": r, "asientos": apoyo, "base cinta": cerca[:8]}
-        di("cortados", hechos, "| choques", len(r), "| volumen", round(sum(x[2] for x in r), 1), "| cara de arriba de los asientos", apoyo, "| base de las piezas de la cinta sobre los apoyos", cerca[:8])
+        sal[raiz] = {"pares": len(pares), "hechos": hechos, "choques": r, "malos": malos, "componentes": total, "asientos": apoyo, "calces": calce, "base cinta": cerca[:8]}
+        di("cortados", hechos, "| choques", len(r), "| volumen", round(sum(x[2] for x in r), 1), "| cara de arriba de los asientos", apoyo, "de los calces", calce, "| base de las piezas de la cinta sobre los apoyos", cerca[:8])
         for x in sorted(r, key=lambda x: -x[2])[:12]:
             di("   ", x[2], "mm³", x[0][-60:], "×", x[1][-70:])
         json.dump(sal, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
