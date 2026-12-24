@@ -1,0 +1,21 @@
+﻿archivo;piezas o sólidos en G:;en la copia;genéricos en G:;genéricos en la copia
+Conjuntos/10.03 - Scrapper - Completo.STEP;11875;11875;48;30
+Conjuntos/10.03 - Scrapper - Estructural Puente.STEP;1680;1680;18;0
+Conjuntos/10.03 - Scrapper - Puente + CT Movil + CT Colectora + Sin Vias.STEP;11813;11813;48;30
+Conjuntos/10.03 - Scrapper - Puente + CT Movil + Sin Vias.STEP;5639;5639;30;12
+Conjuntos/10.03 - Scrapper - Puente.STEP;1732;1732;18;0
+Conjuntos/10.03 - Scrapper - Testera + Vias + Durmiente.STEP;638;638;18;0
+Conjuntos/10.03 - Scrapper - Union Cinta Puente.STEP;676;676;18;0
+Conjuntos/10.03.01 - Medio Scrapper.STEP;467;467;18;0
+Conjuntos/10.03.01.04 - Sujetador Riel Macizo.STEP;26;26;18;0
+Conjuntos/10.03.01.05 - Apoyos cinta.STEP;16;16;18;0
+Nudos/NS-8 - Nudo inferior de cabecera.STEP;23;23;16;0
+Nudos/UA-1 - Junta del larguero inferior EI-HI.STEP;53;53;32;0
+Nudos/UA-2 - Llave superior de columnas ES-HS.STEP;105;105;80;0
+Nudos/UA-3 - Llave inferior de columnas E-H.STEP;21;21;16;0
+Nudos/UA-4 - Empalme del riel HEB 120 BPJ.STEP;47;43;20;0
+Nudos/UA-5 - Brida lateral a testera BLT.STEP;43;43;22;0
+Nudos/UA-6 - Brida superior a testera BS.STEP;42;42;20;0
+Nudos/UA-7 - Brida del refuerzo a testera BSR.STEP;22;22;12;0
+Nudos/UCP-F - Apoyo fijo de la cinta colectora sobre transversal.STEP;23;23;8;0
+Nudos/UCP-M - Apoyo movil de la cinta colectora sobre transversal.STEP;22;22;4;0
