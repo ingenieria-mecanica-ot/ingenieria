@@ -1,0 +1,7 @@
+piezas 453 {('KBP M20x70', '10.03.01.05 - Apoyos cinta'): 10}
+
+== KBP M20x70 en 10.03.01.05 - Apoyos cinta | medidos 6 de 10
+  arandelas de -19.05 a 19.05 = 38.1 mm | 6 iguales, p. ej. 10.03.01.05 - Apoyos cinta-1/KBP M20x70-1
+       -19.05 a -6.35 = 12.7 mm 10.03.01.05.01 - Apoyo Horizontal | llena 0.58
+       -6.35 a 12.7 = 19.05 mm 10.03.01.05.01 - Apoyo Horizontal | llena 0.58
+       12.7 a 19.05 = 6.35 mm 10.03.01.05.01 - Apoyo Horizontal | llena 0.58

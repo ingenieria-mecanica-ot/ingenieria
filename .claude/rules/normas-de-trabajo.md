@@ -120,11 +120,14 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 
 ## 11. CAD
 
-11.1. Diseño jerárquico: producto → conjunto → subconjunto → pieza, con esqueleto por conjunto; parámetros maestros en un solo lugar; croquis totalmente definidos; mates contra planos y orígenes; propiedades vinculadas al modelo (skill `solidworks-diseno-jerarquico`).
+11.1. Diseño jerárquico: producto → conjunto → subconjunto → pieza, con esqueleto por conjunto; parámetros maestros en un solo lugar; croquis totalmente definidos; mates contra planos y orígenes, nunca componentes fijados con «Fix»; propiedades vinculadas al modelo (skill `solidworks-diseno-jerarquico`).
 11.2. Archivos de ecuaciones de SolidWorks: .txt UTF-8 con BOM y CRLF, fuente única de la geometría paramétrica.
 11.3. Tablas de diseño: valores como texto que empieza con `=`, con unidades explícitas; se entrega el .xlsx completo.
 11.4. Antes de modificar archivos: respaldo. Lotes: primero una prueba chica. Nunca se borra: lo que sobra se aparta.
 11.5. Macros: en el banco del departamento (`macros/`), completas, con log, y con la firma de cada llamada de la API verificada en la documentación.
+11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía.
+11.7. **Numeración.** Carpetas y conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos (10.04.02.01, 10.04.02.02…). Al renombrar se actualizan las referencias desde SolidWorks, nunca solo desde el explorador.
+11.8. **Jerarquía por componentes.** Vale para todo proyecto; cambian los nombres, no la forma. Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro (por ejemplo, una testera con cajón, antivuelco, soporte del motor y accionamiento). Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Lo comprado va en `Comerciales`; lo de terceros, aparte. Ejemplo de referencia: `proyectos/nomade/scrapper/carro/ARBOL-CAD.md`.
 
 ## 12. Software del departamento
 
@@ -186,6 +189,8 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 2.0 (agregado) | 22 dic 2026 | §6.6: cuerpo libre por pieza y reparto único para toda la unión; fatiga después de la resistencia, con `fatiga.md` de la skill `verificacion-uniones`. Pedido de Fede (22 dic). |
+| 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
+| 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |
 | 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |
 | 2.0 (agregado) | 10 dic 2026 | §15.1 y §4.8: criterio de cierre; nada se cierra sin procedimiento, cálculo, supuestos y resultados verificados al 100 %; las incógnitas las define el responsable. |
