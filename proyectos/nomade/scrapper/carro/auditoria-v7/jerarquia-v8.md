@@ -17,6 +17,8 @@ Hecha el 23 dic 2026 a pedido de Fede. Es la estructura vigente; la anterior est
 
 ![Carro por conjuntos](capturas-v8/carro-por-conjuntos.png)
 
+Del redler solo se dibujan los soportes de rodamiento; en el modelo está completo.
+
 Contado en el ensamble armado. Un número: igual en las dos versiones; dos números: Pistones / Tensores. Las cantidades de piezas son totales del carro.
 
 | Ensamble | Veces en el carro | Configuraciones | Piezas que lleva directamente |
