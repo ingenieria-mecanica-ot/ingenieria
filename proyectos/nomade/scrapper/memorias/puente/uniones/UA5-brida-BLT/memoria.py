@@ -258,7 +258,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r' & agujeros & 8 $\times$ Ø22 (estándar para M20) & CAD; AISC t.~J3.3M',
         r'Base UT (BLT-UT) & $b^{UT}\times h^{UT}\times t^{UT}$ & 250 $\times$ 275 $\times$ 31,75 mm, roscada M20 & CAD (STEP)',
         r' & $F_y^{UT}$ / $F_u^{UT}$ & 345 / 490 MPa (F-36, $16<e\le40$) & Norma: IRAM-IAS U 500-503 t.~1',
-        r'Bulones & M20$\times$45 10.9 ISO 7412, arandela ISO 7416 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114, D-CR17; ISO 5049-1 t.~14',
+        r'Bulones & M20$\times$45 10.9 ISO 7412, arandela ISO 7416 (4 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114, D-CR17; ISO 5049-1 t.~14',
         r' & $R_m$ / $R_{p0,2}$ & 1000--1200 / 900 MPa & ISO 5049-1 t.~16 (nota)',
         r' & pretensado $T_b$ & 179 kN & AISC 360-22 t.~J3.1M; Decisión interna D-126',
         r' & fuerza $F$ del control ISO & 155 kN & ISO 5049-1 t.~14',
@@ -397,7 +397,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
            al(rf"l_c &= {fm(ra['lcb'],1)}\mm\quad(\text{{en la dirección de }}V_i)",
               r"R_n &= \min(2{,}4\,d\,t^G F_u^G;\ 1{,}2\,l_c\,t^G F_u^G) = \min(" + kN(ra['Rap']) + r";\ " + kN(ra['Rde']) + ")",
               rf"\phi R_n &= 0{{,}}75\,R_n = \boxed{{{kN(ra['cap'])}}},\qquad U = \frac{{{fm(ra['dem']/1e3,2)}}}{{{fm(ra['cap']/1e3,1)}}} = \boxed{{{fm(ra['dcr'],3)}}}"),
-           'AISC 360-22 J3.11 (J3-6a, J3-6c); I-UA5-07',
+           'AISC 360-22 J3.11 (J3-6a, J3-6c)',
            'En la base UT la fuerza pasa por la rosca (31,75 mm de F-36); la placa G, más delgada y de menor $F_u$, gobierna.'))
     # corte G
     rg = E['corte_G']['todas']
@@ -425,7 +425,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     A(ch(f"Nervio G3 {LN[r['linea']]}: filetes contra la placa G", comb(r), qv(r['dem']), qv(r['cap']), r['dcr']))
     A(paso('Fuerza y momento que toma el nervio',
            al(rf"F_z &= \textstyle\sum T_i = {kN(r['Fz'])},\qquad M = \sum T_i\,b_i = {kNm(r['Mn'], 3)}"),
-           'I-UA5-06', 'Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón.'))
+           'I-UA5-06', 'Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón. Todo el momento se asigna al nervio, del lado seguro para sus filetes y para la pared del cordón. La placa sola, sin contar el nervio, también resiste ese momento: 0,85 en régimen plástico (F11-1).'))
     A(paso('Fuerza por largo en los dos filetes contra G',
            al(rf"L_p &= H - c = {fm(n['Lp'], 0)}\mm,\qquad e_c = \tfrac{{H+c}}{{2}} = {fm(n['ec'], 1)}\mm",
               r"q_p &= \frac{F_z}{2L_p} + \frac{|M - F_z\,e_c|}{2\,L_p^2/6} = \boxed{" + qv(r['dem']).replace('N/mm', r'\mathrm{N/mm}') + "}",
@@ -464,7 +464,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
     A(ch('Base UT: barrido de la rosca', comb(rb), kN(rb['dem']), kN(rb['cap']), rb['dcr']))
     A(paso('Área de barrido de la rosca interior',
            al(r"D_2 &= d - 0{,}6495\,P = 20 - 0{,}6495\cdot2{,}5 = " + fm(R['D2'], 3) + r"\mm",
-              r"L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4{,}1 - 12{,}7 - 2\cdot2{,}5 = " + fm(R['LE_UT'], 2) + r"\mm",
+              r"L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4 - 12{,}7 - 2\cdot2{,}5 = " + fm(R['LE_UT'], 2) + r"\mm",
               r"A_{sn} &= \pi\,d\,L_e\,\frac{P/2 + (d-D_2)\tan30^\circ}{P} = \pi\cdot20\cdot" + fm(R['LE_UT'], 2) + r"\cdot\frac{" + fm(R['ANCHO'], 3) + r"}{2{,}5} = \boxed{" + fm(R['Asn'], 0) + r"\,\mathrm{mm^2}}"),
            'Perfil básico de la rosca métrica (designación M20$\\times$2,5); I-UA5-03; Decisión interna D-114',
            'Superficie cilíndrica de diámetro $d$ por donde se cortarían los filetes de la base.'))
@@ -525,7 +525,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 \begin{enumerate}[nosep]
 \item Agregar al CAD los dos nervios BLT-G3 por brida (8 en total).
 \item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
-\item Compra: la caña lisa del bulón no puede pasar de 16,8~mm bajo la cabeza (arandela más placa G). La ISO 7412:1984 (t.~1) da 36~mm de rosca para M20, o sea 9~mm de caña o menos en el M20$\times$45. La tabla empieza en el largo 55: el largo 45 se pide como especial, con esa rosca.
+\item Compra: la caña lisa del bulón no puede pasar de 16,7~mm bajo la cabeza (arandela más placa G). La ISO 7412:1984 (t.~1) da 36~mm de rosca para M20, o sea 9~mm de caña o menos en el M20$\times$45. La tabla empieza en el largo 55: el largo 45 se pide como especial, con esa rosca.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
 \item Los filetes de las cartelas sobre la placa G dependen del reparto adoptado en la memoria del nudo NS-8 (interpretaciones I-H1 e I-H4).
 \item Revisión independiente (normas de trabajo §15).

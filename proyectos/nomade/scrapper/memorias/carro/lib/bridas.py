@@ -3,7 +3,7 @@ Geometría: STEP V8 del 24 dic 2026. Fuerzas: RISA V15 Pistones en el extremo de
 AISC 360-22 J3 (bulones), J2 (filetes), J4 (placa); reparto elástico del grupo. Uso: python3 bridas.py"""
 import sys, json, pickle, math
 import numpy as np
-import calc_nudos as C
+import calc_nudos as C, aisc as mt
 import fatiga as F
 B, V = C.B, C.V
 BX, BY = 58.0, 82.0                                                      # semidistancias de bulones [mm]
@@ -36,6 +36,32 @@ def bulones(f):
     return np.array(o)
 
 
+# pie de la diagonal (UC-03), medido en el STEP: cartela PL 9,52 en el plano YZ, borde soldado a BR1-G de 190, tubo ranurado con 55 de solape;
+# nervios PL 9,53 × 65 × 80 a los dos lados, que no se cuentan en la resistencia (lado seguro)
+PIE = dict(t=9.52, L=190.0, Lov=55.0, h=HF, cap=6.35)
+TT = {'UC-01': 6.35, 'UC-02': 4.76, 'UC-03': 6.35}                       # chapa de la testera bajo la base; en UC-03 el STEP tiene 12,7: lado seguro
+
+
+def pie(f):
+    F3 = np.array([f['Vx'], f['Vy'], f['N']]) * 1e3; P = np.linalg.norm(F3); g = PIE; r = {}; tb = B.K_T * 6.35
+    Ag = mt.area_tubo_cuadrado(80, tb, 12.7); U_ = mt.U_tubo_ranurado(80, tb, g['t'], g['Lov']); R = mt.traccion_rotura_ranurado(B.FU_TUBO, Ag, tb, g['t'] + 1, U_['U'])
+    r['pie: tubo ranurado, rotura con arrastre de corte'] = P / 1e3 / R['phiRn']
+    r['pie: filetes tubo-cartela'] = V.filete(P / (4 * g['Lov']), g['h'], f['cs'], Fy_base=B.FY_TUBO)['dcr']
+    r['pie: pared del tubo junto al filete'] = P / (4 * g['Lov']) / (.75 * .6 * B.FU_TUBO * tb)
+    w = 80 + 2 * g['Lov'] * math.tan(math.radians(30)); r['pie: cartela, ancho de Whitmore'] = P / (.9 * B.FY_F24 * w * g['t'])
+    q = P / (2 * g['L']); r['pie: filetes cartela-placa BR1-G'] = V.filete(q, g['h'], f['cs'], Fy_base=B.FY_F24)['dcr']
+    r['pie: cartela junto al filete'] = 2 * q / (.75 * .6 * B.FU_F24 * g['t'])
+    r['_U'], r['_An'] = U_['U'], R['An']; r['_w'] = w
+    return r
+
+
+def pie_fat(f):
+    """Tensiones de servicio [MPa] del pie, con signo del axil (+ tracción: la barra despega la placa)."""
+    F3 = np.array([f['Vx'], f['Vy'], f['N']]) * 1e3 / 1.5; P = np.linalg.norm(F3) * np.sign(f['N']); g = PIE; w = 80 + 2 * g['Lov'] * math.tan(math.radians(30))
+    return {'pie: cartela en la punta del tubo': ('E', 'caso 4.1', P / (w * g['t'])), 'pie: tubo ranurado': ('E', 'caso 4.1', P / (mt.area_tubo_cuadrado(80, B.K_T * 6.35, 12.7) - 2 * (g['t'] + 1) * B.K_T * 6.35)),
+            'pie: filetes tubo-cartela, garganta': ('F', 'caso 8.2', P / (4 * g['Lov'] * .707 * g['h'])), 'pie: filetes cartela-placa, garganta': ('F', 'caso 8.2', P / (2 * g['L'] * .707 * g['h']))}
+
+
 def verificar(uc, f):
     q = bulones(f); T, Vb = q[:, 0].max(), q[:, 1].max(); T = max(T, 0.0); r = {}
     frv = Vb * 1e3 / AB; Fnt = min(1.3 * FNT - FNT / (.75 * FNV) * frv, FNT)
@@ -52,7 +78,8 @@ def verificar(uc, f):
         P, w = V.lineas(fs); qf = V.grupo(P, w, F3, M3)[0]; r['filete tubo-placa'] = V.filete(qf, HF, f['cs'], Fy_base=B.FY_TUBO)['dcr']
     P, w = V.lineas([((-82, -110, 0), (82, -110, 0)), ((82, -110, 0), (82, 110, 0)), ((82, 110, 0), (-82, 110, 0)), ((-82, 110, 0), (-82, -110, 0))])
     qb = V.grupo(P, w, F3, M3)[0]; r['filete base-testera'] = V.filete(qb, HF, f['cs'], Fy_base=B.FY_F24)['dcr']
-    r['chapa de 4,76 de la testera junto al filete'] = qb / (.75 * .6 * B.FU_F24 * 4.76)
+    r['chapa de la testera junto al filete'] = qb / (.75 * .6 * B.FU_F24 * TT[uc])
+    if uc == 'UC-03': r.update(pie(f))
     r['_T'], r['_V'] = T, Vb
     return r
 

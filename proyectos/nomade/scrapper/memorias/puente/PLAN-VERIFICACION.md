@@ -34,7 +34,7 @@
 | 4 | NS-5 y NS-6, cruces | Pared de los tubos | Cruces C50 y C80 |
 | 4 | NS-9, punta en voladizo | Chapas y cordones | Punta del voladizo |
 | 5 | Barras | Uso de RISA V23 como control y materiales D-119 | No aplica |
-| 6 | Fatiga de todo | `lib/fatiga.py`, `fatiga_nudos.py`, `fatiga_uniones.py`, `barras/fatiga.py` | Hecho (23 dic): 19 memorias emitidas; UA-5 (Rev. 4 preparada) espera las medidas definitivas de los nervios BLT-G3 (D-136) |
+| 6 | Fatiga de todo | `lib/fatiga.py`, `fatiga_nudos.py`, `fatiga_uniones.py`, `barras/fatiga.py` | Hecho (23 dic): 20 memorias emitidas; UA-5 en Rev. 4 con los nervios BLT-G3 (D-136) |
 
 La correspondencia de los modelos de IDEA se toma del nombre de la carpeta; se confirma al abrir cada uno.
 

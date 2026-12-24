@@ -14,7 +14,7 @@ def barrer(q):
         if not cs: continue
         for lado, r, v in (('izquierdo', 'RPI', 'M131'), ('derecho', 'RPD', 'M132')):
             s = D['S'][r][i, 4]; f = (s[2], -s[1], s[0]) if q == 'PV' else (D['S'][v][i, 0, 0],)
-            for n, u in (P.pv(*f, cs, nerv=True) if q == 'PV' else P.pt(f[0], cs)).items():
+            for n, u in (P.pv(*f, cs, esp=r == 'RPI') if q == 'PV' else P.pt(f[0], cs)).items():
                 if u > o.get(n, (-1,))[0]: o[n] = (float(u), f"{C.LC[l].strip(chr(32) + chr(34))}, lado {lado}", [float(x) for x in f])
     return o
 
@@ -33,18 +33,17 @@ FORM = {
  'corte del pasador': (r"\phi R_n &= 2\cdot0{,}75\cdot0{,}563\,F_u\,\pi d^2/4", 'AISC 360-22 J3.7 y t.~J3.2'),
  'corte del pasador del cilindro': (r"\phi R_n &= 2\cdot0{,}75\cdot0{,}563\,F_u\,\pi d^2/4", 'AISC 360-22 J3.7 y t.~J3.2'),
  'flexión del pasador': (r"M &= P\,b,\quad \phi M_n = 0{,}90\,F_y\,d^3/6", 'AISC 360-22 F11.1; Manual AISC 15.ª, parte 7'),
- 'nervios EN1-N, flexión en la base': (r"M_1 &= |Y|\,e/2,\quad \phi M_n = 0{,}90\,F_y\,t_n (t+2h_n)^2/4,\quad t_n = 9{,}53,\ t+2h_n = 79{,}9\mm", 'AISC 360-22 F11.1'),
- 'EN1 entre nervios, flexión': (r"M &= |Y|\,L/8,\quad L = 140\mm,\quad U = M/\phi M_n + (N/\phi N_n)^2", 'Manual AISC 15.ª, ec.~9-1; AISC 360-22 F11.1'),
- 'filete z5 de los nervios al larguero': (r"F_b &= M_1/(t+42),\quad q = F_b/(2\cdot22),\quad U = q/\phi r_n", 'AISC 360-22 J2.4, ec.~J2-4'),
- 'filete z5 de los nervios a EN1': (r"q &= \sqrt{(Y/4)^2+F_b^2}/(2\cdot40),\quad U = q/\phi r_n", 'AISC 360-22 J2.4, ec.~J2-4'),
- 'pared lateral del larguero bajo los nervios (J10-2)': (r"\phi R_n &= 1{,}00\,F_y t_d (5k + t_n),\quad k = 1{,}5\,t_d,\quad U = F_b/\phi R_n", 'AISC 360-22 J10.2, ec.~J10-2'),
- 'filetes z5 de EN1 a los tubos': (r"q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n", 'AISC 360-22 J2.4; Manual AISC 15.ª, parte 8'),
+ 'EN1, flexión lateral sobre el larguero': (r"b &= 40+20+60\tan30^\circ = 94{,}6\mm,\quad U = \frac{60\,|Y|}{0{,}90F_y\,b\,t^2/4} + \frac{60\,|X|}{0{,}90F_y\,t\,b^2/4} + \left(\frac{Z}{0{,}90F_y\,b\,t}\right)^2 + \left(\frac{\sqrt{X^2+Y^2}}{0{,}60F_y\,b\,t}\right)^4", 'AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1'),
+ 'filetes z6 de EN1 a la cara del larguero, con el empuje lateral': (r"q_Y &= \frac{|Y|\,(1+60/80)}{2\,b},\quad q_P = \frac{P}{4\,b},\quad U = \frac{\sqrt{q_Y^2+q_P^2}}{\phi r_n}", 'AISC 360-22 J2.4, ec.~J2-4; el larguero toma el momento con una cupla entre sus caras de arriba y de abajo (80 mm)'),
+ 'filetes z6 de EN1 a los tubos': (r"q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n", 'AISC 360-22 J2.4, ec.~J2-4'),
+ 'pared de los tubos junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35", 'AISC 360-22 J4.2, ec.~J4-4'),
+ 'filetes z8 del taco EN3-EN2': (r"q &= \left|\mathbf F_3/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2\cdot100\mm,\quad U = q/\phi r_n", 'AISC 360-22 J2.4, ec.~J2-4'),
  'filetes z3 de EN11 a los tubos': (r"q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n", 'AISC 360-22 J2.4; Manual AISC 15.ª, parte 8'),
- 'pared de los tubos junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t_d", 'AISC 360-22 J4.2, ec.~J4-4'),
+ 'taco EN3-EN2, flexión y corte': (r"U &= \frac{M_x}{0{,}90F_y\,l\,t^2/4} + \frac{M_y}{0{,}90F_y\,t\,l^2/4} + \left(\frac{F_3}{0{,}60F_y\,l\,t}\right)^4,\quad l=100,\ t=15{,}88\mm", 'Manual AISC 15.ª, ec.~9-1'),
+ 'EN2, flexión en la línea del primer bulón': (r"M &= |Y\,d - F_n\,e|,\quad U = \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2", 'AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor'),
  'bulones M20 a corte': (r"\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa", 'AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)'),
  'bulones M20 a tracción con corte': (r"F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa", 'AISC 360-22 J3.8, ec.~J3-3a'),
  'aplastamiento en los bulones': (r"\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u", 'AISC 360-22 J3.11'),
- 'EN2 con sus dos nervios, flexión en la primera fila': (r"U &= \frac{|Y|\cdot152}{0{,}90F_yS} + \frac{P}{0{,}90F_yA}", 'AISC 360-22 F11 y J4.1'),
  'EN11, tracción y flexión fuera del plano': (r"U &= \frac{P}{0{,}90F_y\,b\,t} + \frac{P\,e}{0{,}90F_y\,b\,t^2/4},\quad b=118,\ e=8{,}7\mm", 'AISC 360-22 J4.1 y F11.1'),
 }
 
@@ -54,7 +53,7 @@ def bandas(o, pie):
     for n, (u, cb, f) in sorted(o.items(), key=lambda z: -z[1][0]):
         k = n.split(', ', 1)[1] if n not in FORM else n; eq, ref = FORM[k]
         v = rf"X &= {fm(f[0], 1)},\quad Y = {fm(f[1], 1)},\quad Z = {fm(f[2], 1)}\kN" if len(f) == 3 else rf"P &= {fm(abs(f[0]), 1)}\kN"
-        L = [w for w in ('agujero (D5-1)', 'borde (D5-2)', 'aplastamiento (J7-1)', 'corte del pasador') if w in n]; dm = np.hypot(f[0], f[2]) if len(f) == 3 else abs(f[0]); dm = dm / 2 if n.startswith('EN2') else dm
+        L = [w for w in ('agujero (D5-1)', 'borde (D5-2)', 'aplastamiento (J7-1)', 'corte del pasador') if w in n]; dm = np.hypot(f[0], f[2]) if len(f) == 3 else abs(f[0]); dm = dm * P.AZ / (P.AZ + P.BZ) if n.startswith('EN2') else dm * P.BZ / (P.AZ + P.BZ) if n.startswith('EN3') else dm
         dc = (fm(dm, 1) + ' kN', fm(dm / u, 1) + ' kN') if L else ('---', '---')
         s += chequeo(esc(n[0].upper() + n[1:]), cb, *dc, u) + paso('Fórmula, fuerzas y resultado', al(eq, v + rf"\quad\Rightarrow\quad U = \boxed{{{fm(u, 2)}}}"), ref)
     return s
@@ -72,29 +71,37 @@ def fatiga(q, casos):
 F.LCS = list(range(4, 14)); F.QUIETO = list(range(10))
 
 
+def _tb(f, esp):
+    """Tensión por bulón con el 20 % de la carga (junta de acero apretada según t. J3.1M, ap. 3.4(b))."""
+    Tb, _ = P.Q.bulones(-np.array([f[0], f[1] * (-1 if esp else 1), f[2]]), 625 - P.YC1); return .2 * np.abs(Tb) * 1e3 / 245
+
+
 def nc14():
-    o = barrer('PV'); S = 9.53 * 79.88 ** 2 / 6; fb = lambda f: abs(f[1]) * 30e3 / (T + 42)
-    # signo de Y conservado: M = Y·e/2
-    casos = [('Nervio EN1-N, metal base en el pie del filete al larguero', 'C', 'caso 5.7', lambda f: f[1] * 30e3 / S, {}),
-             ('Nervio EN1-N, raíz del filete al larguero', 'C2', 'caso 5.7', lambda f: f[1] * 30e3 / S, dict(w=5, tp=9.53)),
-             ('Nervio EN1-N, garganta del filete al larguero', 'F', 'caso 8.2', lambda f: f[1] * 30e3 / (T + 42) / 44 / (.707 * 5), {}),
-             ('EN1, sección neta en el agujero del pasador', 'E', 'caso 2.4', lambda f: np.hypot(f[0], f[2]) * 1e3 / (2 * 29.7 * T), dict(fmax=.66 * B.FY_F24)),
-             ('EN2, sección neta en el agujero del pasador', 'E', 'caso 2.4', lambda f: np.hypot(f[0], f[2]) * .5e3 / (2 * 29.7 * T), dict(fmax=.66 * B.FY_F24)),
+    o = barrer('PV'); t1, t2 = P.T1, P.T2; w1 = 40 + 20 + 60 * np.tan(np.pi / 6); sec = max(P.SEC, key=lambda s: s['d'] / s['Z'])
+    nn = np.cos(np.radians(sec['th'])) * P.Q.TT + np.sin(np.radians(sec['th'])) * P.Q.AA
+    def en2(f): F2 = -np.array([f[0], abs(f[1]), f[2]]); F2[1] = -F2[1]; m = F2[1] * sec['d'] - (F2 @ nn) * (625 - P.YC1 + t2 / 2); return abs(m) * 1e3 / (sec['b'] * t2 ** 2 / 6) + abs(F2 @ nn) * 1e3 / (sec['b'] * t2)
+    casos = [('EN1, pie del filete sobre el larguero', 'C', 'caso 5.7', lambda f: (abs(f[1]) * 60e3 / (w1 * t1 ** 2 / 6) + abs(f[0]) * 60e3 / (t1 * w1 ** 2 / 6) + f[2] * 1e3 / (w1 * t1)), {}),
              ('EN1, garganta de los filetes a los tubos', 'F', 'caso 8.2', _ft14, {}),
-             ('Bulones M20 de EN2, tracción', 'G', 'caso 8.5', lambda f: f[1] * 202.5e3 / 100 / 2 / 245 + f[1] * 1e3 / 4 / 245, {})]
+             ('EN1, sección neta en el agujero del pasador', 'E', 'caso 2.4', lambda f: np.hypot(f[0], f[2]) * 1e3 / (2 * 29.7 * t1), dict(fmax=.66 * P.FY1)),
+             ('EN2, sección neta en el agujero del pasador', 'E', 'caso 2.4', lambda f: np.hypot(f[0], f[2]) * P.AZ / (P.AZ + P.BZ) * 1e3 / (2 * 29.7 * t2), dict(fmax=.66 * P.FY1)),
+             ('EN2, línea del primer bulón', 'B', 'caso 2.1', en2, dict(fmax=.66 * P.FY1)),
+             ('Taco EN3-EN2, garganta de los filetes', 'F', 'caso 8.2', lambda f: P.union_en3(f[0], f[2])[2] / (.707 * 8), {}),
+             ('Bulones M20 de EN2, tracción (20 % de la carga, con el apriete)', 'G', 'caso 8.5', lambda f: _tb(f, f[1] > 0), {})]
     fo, fs = fatiga('PV', casos)
     dat = r"""\subsection*{Pivote del redler}
-El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 (15,88 mm) está ranurada en el larguero de la testera y en la columna; las placas EN2 (15,88 mm) y EN3 (19,05 mm) la abrazan y van abulonadas al redler con 4 bulones M20 10.9 por lado. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Placa EN1 en el CAD (HOY) y con los nervios EN1-N (PROPUESTA, en rojo).}\end{figure}
-""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN1 & PL 15,88; agujero $\\varnothing 40{,}5$; borde 29,7 & F-24 & CAD', 'EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24 & CAD', 'EN3 & PL 19,05; no gobierna frente a EN2 & F-24 & CAD', 'EN1-N (4 por pivote) & PL 9,53×32×50; filete 5 a los dos lados & F-24 & Decisión interna D-CR19', 'Pasador & $\\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR24', 'Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR21'], '@{}lp{5.2cm}p{2.6cm}p{4cm}@{}', 'Piezas del pivote.')
-    ver = r"\subsection*{Pivote del redler}" + '\n' + r"Fuerza sobre la placa EN1 en el pasador, con $P=\sqrt{X^2+Z^2}$. La fuerza lateral $Y$ se transmite por contacto entre EN1 y las placas EN2 y EN3, con arandelas que cierran el juego de 5 mm por lado." + '\n' + bandas(o, '')
-    return dict(res=[(f'Pivote: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])], ver=ver, verfat=fs, fat=[(f'Pivote: {n}', u) for n, u in fo], datos=dat, port='material del pasador',
+El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. Las placas EN2 (afuera) y EN3 (adentro) la abrazan. EN2 va abulonada a la placa lateral del redler con 4 bulones M20 10.9; EN3 se une a EN2 con un taco soldado. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Pivote en el CAD (HOY) y con las placas EN1 y EN2 de 25,4 mm (PROPUESTA, en rojo).}\end{figure}
+""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN1 & PL 25,4, contorno del CAD; agujero $\\varnothing 40{,}5$; borde 29,7 & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19', 'EN2 & PL 25,4, contorno del CAD, sin nervios & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19', 'EN3 & PL 19,05, corrida 10 mm hacia adentro & F-24 & CAD; Decisión interna D-CR19', 'Taco EN3--EN2 & PL 15,88×100×35,4; filete 8 arriba y abajo en cada punta & F-24 & Decisión interna D-CR19', 'Pasador & $\\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR24', 'Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126'], '@{}lp{5.2cm}p{2.6cm}p{4cm}@{}', 'Piezas del pivote.')
+    nm = max(abs(D['S'][m][i, :, 0]).max() for m in ('M129', 'M130') for i, l in enumerate(D['LC']) if C.caso(l)); um = V.filete(nm * 1e3 / (4 * 100), 3, 'III', Fy_base=B.FY_TUBO)['dcr']
+    o50 = chequeo('Diagonal 50×50 a EN1, filetes de la ranura', 'III-5a', fm(nm, 1) + ' kN', fm(nm / um, 1) + ' kN', um) + paso('Cuatro filetes de cateto 3 y 100 mm de solape', al(rf"q &= {fm(nm, 1)}\cdot10^3/(4\cdot100) = {fm(nm * 2.5, 0)}\ \mathrm{{N/mm}},\quad U = \boxed{{{fm(um, 2)}}}"), 'AISC 360-22 J2.4, ec.~J2-4')
+    ver = r"\subsection*{Pivote del redler}" + '\n' + r"Fuerza sobre la placa EN1 en el pasador, con $P=\sqrt{X^2+Z^2}$. La fuerza lateral $Y$ se transmite por contacto entre EN1 y las placas EN2 y EN3, con arandelas que cierran el juego de 5 mm por lado. $P$ se reparte entre EN2 y EN3 por estática, según la distancia de cada una a EN1; la parte de EN3 llega a EN2 por el taco." + '\n' + bandas(o, '') + o50
+    return dict(res=[(f'Pivote: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])] + [('Diagonal 50×50 a EN1, filetes de la ranura', um)], ver=ver, verfat=fs, fat=[(f'Pivote: {n}', u) for n, u in fo], datos=dat, port='material del pasador',
                 sup=['S-CR24 & Material del pasador $\\varnothing 40$ & $F_y \\ge 225$ MPa, $F_u \\ge 360$ MPa & El CAD no lo indica & a definir', 'S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar'])
 
 
 def _ft14(f):
-    sg = [((x0, y, z), (x1, y, z)) for y in (-T / 2, T / 2) for z in (-60, -140) for x0, x1 in ((-189, 40),)] + [((x, y, -339), (x, y, -141)) for y in (-T / 2, T / 2) for x in (-40, 40)]
-    Pw, w = V.lineas(sg); return _q(Pw, w, np.array(f) * 1e3, np.zeros(3)) / (.707 * 5)
+    sg = [((x0, y, z), (x1, y, z)) for y in (-P.T1 / 2, P.T1 / 2) for z in (-60, -140) for x0, x1 in ((-189, 40),)] + [((x, y, -339), (x, y, -141)) for y in (-P.T1 / 2, P.T1 / 2) for x in (-40, 40)]
+    Pw, w = V.lineas(sg); return _q(Pw, w, np.array(f) * 1e3, np.zeros(3)) / (.707 * 6)
 
 
 def _q(Pw, w, Fv, ref):
@@ -119,8 +126,8 @@ def nc17():
              ('EN11, garganta de los filetes a los tubos', 'F', 'caso 8.2', _ft17, {})]
     fo, fs = fatiga('PT', casos)
     dat = r"""\subsection*{Soporte del pistón}
-El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, y el carro por la placa EN11 (15,88 mm) reforzada en el ojo con el disco EN13 (9,53 mm, $\varnothing 64$). El vástago trabaja solo con fuerza axial. Las horquillas del pistón son del Proveedor; la chapa de $\nicefrac{5}{8}''$ del redler es de un Tercero: ninguna de las dos se verifica en esta memoria.
-""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN11 & PL 15,88; agujero $\\varnothing 26$; borde $a = 16$ & F-24 & CAD', 'EN13 & disco 9,53, $\\varnothing 64$; borde 19 & F-24 & CAD', 'EN7 & PL 15,88; borde $a = 23$; 4 M20 & F-24 & CAD', 'Pasador & $\\varnothing 25$ & piso F-24, $F_y = 225$, $F_u = 360$ & Supuesto S-CR25'], '@{}lp{6.2cm}p{3.6cm}l@{}', 'Piezas del soporte.').replace(r'$\nicefrac{5}{8}\'\'$', '15,88 mm').replace(r"$\nicefrac{5}{8}''$", '15,88 mm')
+El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, y el carro por la placa EN11 (15,88 mm) reforzada en el ojo con el disco EN13 (9,53 mm, $\varnothing 64$). El vástago trabaja solo con fuerza axial. Las horquillas del pistón son del Proveedor; la chapa de $\tfrac{5}{8}''$ del redler es de un Tercero: ninguna de las dos se verifica en esta memoria.
+""" + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN11 & PL 15,88; agujero $\\varnothing 26$; borde $a = 16$ & F-24 & CAD', 'EN13 & disco 9,53, $\\varnothing 64$; borde 19 & F-24 & CAD', 'EN7 & PL 15,88; borde $a = 23$; 4 M20 & F-24 & CAD', 'Pasador & $\\varnothing 25$ & piso F-24, $F_y = 225$, $F_u = 360$ & Supuesto S-CR25'], '@{}lp{6.2cm}p{3.6cm}l@{}', 'Piezas del soporte.').replace(r'$\tfrac{5}{8}\'\'$', '15,88 mm').replace(r"$\tfrac{5}{8}''$", '15,88 mm')
     ver = r"\subsection*{Soporte del pistón}" + '\n' + bandas(o, '')
     return dict(res=[(f'Soporte del pistón: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])], ver=ver, verfat=fs, fat=[(f'Soporte del pistón: {n}', u) for n, u in fo], datos=dat, port='pasador del pistón',
                 sup=['S-CR25 & Pasador del pistón & $\\varnothing 25$ (CAD); el pistón de catálogo pide $\\varnothing 28$ & CAD y Proveedor & a definir', 'S-CR21 & Clase de los bulones M20 & 10.9 & El CAD no la indica & a verificar'])

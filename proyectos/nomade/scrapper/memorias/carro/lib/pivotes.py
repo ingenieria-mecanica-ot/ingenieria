@@ -3,11 +3,14 @@ Geometría: STEP V8 (24 dic 2026). Fuerzas en los pasadores: barras rígidas RPI
 AISC 360-22: D5 (placa con pasador), J7 (aplastamiento), J3 (bulones), J2 (filetes), J4/F11 (chapa). Uso: python3 pivotes.py"""
 import pickle, json, math
 import numpy as np
-import calc_nudos as C
+import calc_nudos as C, horquilla as Q
 B, V = C.B, C.V
 FY, FU = B.FY_F24, B.FU_F24
 FYP, FUP = 225.0, 360.0                                                  # pasadores: piso F-24 de 16 a 40 mm (S-CR24, a definir)
 FNT, FNV = 780.0, 469.0                                                  # tabla J3.2, Grupo 150 (10.9), rosca en el plano de corte
+
+
+SEC = Q.secciones(25.4, [])
 
 
 def interp(m, n, v, p, vv):                                              # Manual AISC 9-1: M + N² + V⁴
@@ -39,33 +42,45 @@ def m20(vb, tb, t):
     return {'bulones M20 a corte': vb / (.75 * FNV * ab / 1e3), 'bulones M20 a tracción con corte': tb / (.75 * Fnt * ab / 1e3), 'aplastamiento en los bulones': vb / (.75 * 2.4 * 20 * t * FU / 1e3)}
 
 
-def pv(X, Y, Z, cs, t=15.88, nerv=False):
-    """X, Y (eje del pasador), Z en kN sobre la placa EN1."""
-    P = math.hypot(X, Z); r = {'EN1, ' + k: v for k, v in oreja(P, 40, 40.5, [(t, 29.7)], 29.7).items()}
-    r.update({'EN2, ' + k: v for k, v in oreja(P / 2, 40, 40.5, [(15.88, 29.7)], 29.7).items()})
-    r.update(pasador(P, 40, (20.5 * 22 / 42.5)))
-    e = 60.0; b = 40 + 2 * e * math.tan(math.radians(30)); w = min(b / 2, 74) + b / 2      # ancho de Whitmore a la cara superior del larguero
-    n = abs(Z) * 1e3 / (.9 * FY * w * t); v = math.hypot(X, Y) * 1e3 / (.6 * FY * w * t); mx = abs(X) * e * 1e3 / (.9 * FY * t * w ** 2 / 4)
-    if not nerv: r['EN1, flexión lateral sobre el larguero'] = interp(abs(Y) * e * 1e3 / (.9 * FY * w * t ** 2 / 4) + mx, n, v, 0, 0)
-    else:                                                                # nervios EN1-N: 2 pares de PL 9,53 × 32 × 50 sobre el larguero, a los costados del pasador
-        L = 140.0; tw = 6.35 * B.K_T; M1 = abs(Y) * e / 2                 # luz entre nervios; momento por par [kN·mm]
-        r['nervios EN1-N, flexión en la base'] = M1 * 1e3 / (.9 * FY * 9.53 * (t + 64) ** 2 / 4)
-        r['EN1 entre nervios, flexión'] = abs(Y) * 1e3 * L / 8 / (.9 * FY * 80 * t ** 2 / 4) + n ** 2
-        fb = M1 / (t + 2 * 21)                                           # cupla entre los dos nervios de un par, en el centro de su cordón de base [kN]
-        r['filete z5 de los nervios al larguero'] = V.filete(fb * 1e3 / (2 * 22), 5, cs, Fy_base=B.FY_TUBO)['dcr']
-        r['filete z5 de los nervios a EN1'] = V.filete(math.hypot(abs(Y) / 4, fb) * 1e3 / (2 * 40), 5, cs)['dcr']
-        r['pared lateral del larguero bajo los nervios (J10-2)'] = fb * 1e3 / (B.FY_TUBO * tw * (5 * 1.5 * tw + 9.53))
+T1, T2, FY1, FU1 = 25.4, 25.4, 345.0, 490.0                                # EN1 y EN2: chapa de 1" F-36 (U 500-42)
+YC1, YC2, YC3 = 625 - 4.6 - T1 / 2, 625 + T2 / 2, 625 - 9.6 - T1 - 9.525   # planos medios según Y; EN2 apoya en la placa del fabricante (Y = 625); juego 4,6 y 5
+GAP = 625 - (YC3 + 9.525); BZ = YC2 - YC1; AZ = YC1 - YC3
+
+
+def union_en3(X, Z):
+    """Taco EN3-EN2 (100 x 15,88 x GAP, F-24, centro 80,6 mm arriba y 17 mm al costado del pasador): filetes z8 arriba y abajo en cada punta. Devuelve los puntos y el vector q."""
+    f = np.array([X, 0, Z]) * 1e3 * BZ / (AZ + BZ)                 # parte de EN3
+    Pw, w = V.lineas([((-50, 0, z), (50, 0, z)) for z in (-7.94, 7.94)]); c = np.zeros(3)
+    M = np.cross(np.array([-17, -GAP / 2, -80.6]), f)                      # respecto del centro del cordón; la fuerza entra a media luz
+    I = sum(k * (np.dot(a, a) * np.eye(3) - np.outer(a, a)) for a, k in zip(Pw, w))
+    return f, M, f / w.sum() + np.cross(np.linalg.solve(I, M), Pw)
+
+
+def pv(X, Y, Z, cs, esp=False, D=None):
+    """X, Y (eje del pasador), Z en kN sobre la placa EN1. esp: lado izquierdo (hacia afuera = -Y)."""
+    P = math.hypot(X, Z); t = T1; r = {'EN1, ' + k: v * FU / FU1 if 'J7' not in k else v * FY / FY1 for k, v in oreja(P, 40, 40.5, [(t, 29.7)], 29.7).items()}
+    r.update({'EN2, ' + k: v * FU / FU1 if 'J7' not in k else v * FY / FY1 for k, v in oreja(P * AZ / (AZ + BZ), 40, 40.5, [(T2, 29.7)], 29.7).items()})
+    r.update({'EN3, ' + k: v for k, v in oreja(P * BZ / (AZ + BZ), 40, 40.5, [(19.05, 29.7)], 29.7).items()})
+    r.update(pasador(P, 40, AZ * BZ / (AZ + BZ)))
+    # EN1 en la cara superior del larguero: ancho de Whitmore, a la derecha cortado por la punta del larguero (40 mm)
+    e = 60.0; w = 40 + min(20 + e * math.tan(math.radians(30)), 74)
+    n = abs(Z) * 1e3 / (.9 * FY1 * w * t); v = math.hypot(X, Y) * 1e3 / (.6 * FY1 * w * t); mx = abs(X) * e * 1e3 / (.9 * FY1 * t * w ** 2 / 4)
+    r['EN1, flexión lateral sobre el larguero'] = interp(abs(Y) * e * 1e3 / (.9 * FY1 * w * t ** 2 / 4) + mx, n, v, 0, 0)
+    # el larguero toma Y y su momento con una cupla entre la cara de arriba y la de abajo (80 mm), en el mismo ancho
+    q = np.hypot((abs(Y) * (1 + e / 80)) * 1e3 / (2 * w), np.hypot(X, Z) * 1e3 / (4 * w)); r['filetes z6 de EN1 a la cara del larguero, con el empuje lateral'] = V.filete(q, 6, cs, Fy_base=B.FY_TUBO)['dcr']
     sg = [((x0, y, z), (x1, y, z)) for y in (-t / 2, t / 2) for z in (-60, -140) for x0, x1 in ((-189, 40),)] + \
          [((x, y, -339), (x, y, -141)) for y in (-t / 2, t / 2) for x in (-40, 40)]         # ranuras en el larguero M16 (230) y en la columna M21 (199)
     Pw, w_ = V.lineas(sg); c = (Pw * w_[:, None]).sum(0) / w_.sum(); F = np.array([X, Y, Z]) * 1e3; q = V.grupo(Pw, w_, F, np.cross(-c, F))[0]
-    f = V.filete(q, 5, cs, Fy_base=B.FY_TUBO); r['filetes z5 de EN1 a los tubos'] = f['dcr']
+    f = V.filete(q, 6, cs, Fy_base=B.FY_TUBO); r['filetes z6 de EN1 a los tubos'] = f['dcr']
     r['pared de los tubos junto al filete'] = q / (.75 * .6 * B.FU_TUBO * 6.35 * B.K_T)
-    # lado del redler: 4 M20 a la placa del fabricante
-    H = [(-16, 166), (70, 216), (-66, 252), (20, 302)]; vb, tb = bulones_plano(X, Z, (0, 0), H, Y, abs(Y) * 202.5, 100.0)
-    r.update({'EN2, ' + k: v for k, v in m20(vb, tb, 15.88).items()})
-    A = [(150 * 15.88, 7.94), (2 * 15.88 * 60, 45.88)]; yg = sum(a * y for a, y in A) / sum(a for a, _ in A)
-    I = 150 * 15.88 ** 3 / 12 + A[0][0] * (yg - 7.94) ** 2 + 2 * 15.88 * 60 ** 3 / 12 + A[1][0] * (45.88 - yg) ** 2
-    r['EN2 con sus dos nervios, flexión en la primera fila'] = abs(Y) * 152e3 / (.9 * FY * I / (75.88 - yg)) + P * 1e3 / (.9 * FY * (A[0][0] + A[1][0]))
+    # taco EN3-EN2
+    f3, M3, qv = union_en3(X, Z); r['filetes z8 del taco EN3-EN2'] = V.filete(np.linalg.norm(qv, axis=1).max(), 8, cs)['dcr']
+    r['taco EN3-EN2, flexión y corte'] = abs(M3[0]) / (.9 * FY * 100 * 15.88 ** 2 / 4) + abs(M3[1]) / (.9 * FY * 15.88 * 100 ** 2 / 4) + (np.linalg.norm(f3) / (.6 * FY * 100 * 15.88)) ** 4
+    # lado del redler: EN2 y sus 4 M20 a la placa del fabricante
+    Fe = -np.array([X, Y * (-1 if esp else 1), Z]); Tb, vb = Q.bulones(Fe, 625 - YC1)
+    for a, b in zip(np.maximum(Tb, 0), vb):
+        for k, u in m20(b, a, 15.87).items(): r['EN2, ' + k] = max(r.get('EN2, ' + k, 0), u)
+    r['EN2, flexión en la línea del primer bulón'] = Q.en2(Fe, T2, [], 625 - YC1, SEC)['u'] * Q.FY / FY1
     return r
 
 
@@ -95,7 +110,7 @@ def correr(D, **k):
         if not cs: continue
         for lado, r, v in (('N60', 'RPI', 'M131'), ('N14', 'RPD', 'M132')):
             s = D['S'][r][i, 4]
-            for q, res in (('PV', pv(s[2], -s[1], s[0], cs, **k)), ('PT', pt(D['S'][v][i, 0, 0], cs))):
+            for q, res in (('PV', pv(s[2], -s[1], s[0], cs, esp=r == 'RPI')), ('PT', pt(D['S'][v][i, 0, 0], cs))):
                 for n, u in res.items():
                     if u > out[q].get(n, (-1,))[0]: out[q][n] = (float(u), lado, C.LC[l].strip(' "'))
     return out
@@ -103,8 +118,6 @@ def correr(D, **k):
 
 if __name__ == '__main__':
     D = pickle.load(open(C.AQ.parent / 'datos/P.pkl', 'rb'))
-    for nom, k in (('CAD', {}), ('EN1 22,2', dict(t=22.23)), ('con nervios', dict(nerv=True))):
-        o = correr(D, **k); print('==', nom)
-        for q in o:
-            for n, u in sorted(o[q].items(), key=lambda z: -z[1][0])[:14 if nom == 'CAD' else 9]:
-                if nom == 'CAD' or q == 'PV': print(q, f'{n:58s} {u[0]:.2f}', u[1:])
+    o = correr(D)
+    for q in o:
+        for n, u in sorted(o[q].items(), key=lambda z: -z[1][0]): print(q, f'{n:62s} {u[0]:.2f}', u[1:])

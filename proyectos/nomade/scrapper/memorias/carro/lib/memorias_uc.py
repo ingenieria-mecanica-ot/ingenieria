@@ -7,7 +7,7 @@ C, B, V, M, D = ME.C, ME.B, ME.V, ME.M, ME.D
 F.LCS = list(range(4, 14)); F.QUIETO = list(range(10))
 TIT = {'UC-01': ('Brida de las columnas sobre la testera', 'La columna de 80×80 termina en la placa BR1-G, abulonada desde arriba a la base BR1-UT soldada a la testera.'),
        'UC-02': ('Brida del larguero al costado de la testera', 'El larguero de 80×80 termina en la placa BR1-G, abulonada al costado de la testera sobre la base BR1-UT.'),
-       'UC-03': ('Brida del pie de la diagonal T80-05 a la testera', 'La diagonal llega a la placa BR1-G por medio de la cartela del nudo NC-01 o NC-12; la placa va abulonada a la base BR1-UT de la testera.')}
+       'UC-03': ('Brida del pie de la diagonal T80-05 a la testera', 'La diagonal llega a la placa BR1-G por medio de una cartela de 9,52 mm soldada sobre la placa, con un nervio a cada lado; la placa va abulonada a la base BR1-UT de la testera.')}
 FO = {'bulón a tracción con corte': (r"F'_{nt} &= 1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt},\quad \phi R_n = 0{,}75F'_{nt}A_b", 'AISC 360-22 J3.8, ec.~J3-3a; $F_{nt}=620$, $F_{nv}=372$ MPa'),
       'bulón a corte': (r"\phi R_n &= 0{,}75\,F_{nv}A_b = 0{,}75\cdot372\cdot201 = 56{,}1\kN", 'AISC 360-22 J3.7, ec.~J3-1'),
       'flexión de la placa en la esquina del tubo': (r"d &= \sqrt{(58-40)^2+(82-40)^2} = 45{,}7\mm,\quad \phi M_n = 0{,}90F_y\,(2d)\,t^2/4,\quad M = T\,d", 'AISC 360-22 F11.1; Manual AISC 15.ª, parte 9'),
@@ -15,7 +15,13 @@ FO = {'bulón a tracción con corte': (r"F'_{nt} &= 1{,}3F_{nt}-\frac{F_{nt}}{\p
       'barrido de la rosca en la base': (r"\phi R_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}875\,\pi\,d\,L_e,\quad L_e \le d = 16\mm,\quad F_u = 490\MPa", 'AISC 360-22 J4.2; Shigley 10.ª, cap.~8'),
       'filete tubo-placa': (r"q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 4\cdot80\mm,\quad h=5\mm", 'AISC 360-22 J2.4, ec.~J2-4'),
       'filete base-testera': (r"q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2(164+220)\mm,\quad h=5\mm", 'AISC 360-22 J2.4, ec.~J2-4'),
-      'chapa de 4,76 de la testera junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\cdot4{,}76 = 771\ \mathrm{N/mm}", 'AISC 360-22 J4.2, ec.~J4-4')}
+      'pie: tubo ranurado, rotura con arrastre de corte': (r"\phi R_n &= 0{,}75\,F_u\,A_n\,U,\quad l = 55\mm", 'AISC 360-22 D2-2, D3-1 y t.~D3.1, caso 5'),
+      'pie: filetes tubo-cartela': (r"q &= P/(4\cdot55),\quad h = 5\mm", 'AISC 360-22 J2.4, ec.~J2-4'),
+      'pie: pared del tubo junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35", 'AISC 360-22 J4.2, ec.~J4-4'),
+      'pie: cartela, ancho de Whitmore': (r"\phi R_n &= 0{,}90\,F_y\,l_w\,t,\quad l_w = 80 + 2\cdot55\tan30^\circ = 143{,}5\mm", 'AISC 360-22 J4.1; Manual AISC 15.ª, parte 9'),
+      'pie: filetes cartela-placa BR1-G': (r"q &= P/(2\cdot190),\quad h = 5\mm", 'AISC 360-22 J2.4, ec.~J2-4; no se cuentan los nervios'),
+      'pie: cartela junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t", 'AISC 360-22 J4.2, ec.~J4-4'),
+      'chapa de la testera junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\,t", 'AISC 360-22 J4.2, ec.~J4-4')}
 REV = r"\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}" + '\n'
 MAT = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', ['Tubos & TE-20 & 220 & 310 & Decisión interna D-119', 'Placas & F-24 & 235 & 360 & Decisión interna D-94', 'Base roscada BR1-UT & F-36 & 355 & 490 & Decisión interna D-94', 'Metal de aporte & E70 & --- & 480 & Decisión interna D-94'], '@{}lcccl@{}', 'Materiales.')
 
@@ -23,11 +29,13 @@ MAT = tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen', ['Tubos & T
 def uc(n):
     best = {}; fat = {}
     for m, nd, c in U.U[n]:
-        S = []; Q = {'filete tubo-placa': [], 'filete base-testera': []}
+        PF = {}; S = []; Q = {'filete tubo-placa': [], 'filete base-testera': []}
         for lc in D['LC']:
             cs = C.caso(lc)
             if not cs: continue
             f = U.fuerzas(M, n, m, nd, c, lc); f['cs'] = cs; r = U.verificar(n, f)
+            if n == 'UC-03' and lc in F.LCS:
+                for k, z in U.pie_fat(f).items(): PF.setdefault(k, (z[0], z[1], []))[2].append([z[2]])
             for k, v in r.items():
                 if v > best.get(k, (-1,))[0]: best[k] = (float(v), m, C.LC[lc].strip(' "'), {a: float(z) for a, z in f.items() if a != 'cs'}, r['_T'], r['_V'])
             if lc in F.LCS:
@@ -35,7 +43,7 @@ def uc(n):
                 for k, (a, b) in {'filete tubo-placa': (40, 40), 'filete base-testera': (82, 110)}.items():
                     P, w = V.lineas([((-a, -b, 0), (a, -b, 0)), ((a, -b, 0), (a, b, 0)), ((a, b, 0), (-a, b, 0)), ((-a, b, 0), (-a, -b, 0))]); cc = (P * w[:, None]).sum(0) / w.sum(); rr = P - cc
                     I = sum(q * (np.dot(z, z) * np.eye(3) - np.outer(z, z)) for z, q in zip(rr, w)); Q[k].append((F3 / w.sum() + np.cross(np.linalg.solve(I, M3), rr)) / 1.5 / (.707 * 5))
-        L = [('Bulón M16, tracción (sin descontar el apriete)', 'G', 'caso 8.5', np.array(S))] + [(k[0].upper() + k[1:] + ', garganta', 'F', 'caso 8.2', np.array(q)) for k, q in Q.items() if not (n == 'UC-03' and 'tubo' in k)]
+        L = [('Bulón M16, tracción (sin descontar el apriete)', 'G', 'caso 8.5', np.array(S))] + [(k[0].upper() + k[1:] + ', garganta', 'F', 'caso 8.2', np.array(q)) for k, q in Q.items() if not (n == 'UC-03' and 'tubo' in k)] + [(k, a, b, np.array(v)) for k, (a, b, v) in PF.items()]
         for k, ca, cl, v in L:
             r = F.evaluar(v[None], ca)
             if r['U'] > fat.get(k, (dict(U=-1),))[0]['U']: fat[k] = (r, ca, cl, m)
@@ -57,8 +65,9 @@ def uc(n):
     d.add(r"\section{Demanda}" + "\n" + tabla('Barra & Combinación & $V_x$ & $V_y$ & $N$ & $M_x$ & $M_y$ & $T$', [f"{a} & {b} & " + ' & '.join(fm(f[z], 2) for z in ('Vx', 'Vy', 'N', 'Mx', 'My', 'T')) for (a, b), f in fz.items()], '@{}llrrrrrr@{}', 'Acción de la barra en el centro de la junta, en las combinaciones que gobiernan, con $\\nu$ [kN, kN·m].') + paso('Fuerza por bulón', al(r"T_b &= \frac{N}{4} + \frac{|M_x|}{4\cdot82} + \frac{|M_y|}{4\cdot58},\qquad V_b = \max\left|\frac{\mathbf V}{4} + \frac{T\,\mathbf r}{\sum r^2}\right|"), 'Manual AISC 15.ª, parte 7 (método elástico)'))
     d.add(r"\section{Verificaciones de resistencia}" + "\n")
     for k, v in R:
-        fq, ref = FO[k]; x = rf"T_b = {fm(v[4], 1)}\kN,\quad V_b = {fm(v[5], 1)}\kN" if 'filete' not in k else rf"N = {fm(v[3]['N'], 1)}\kN,\ V_y = {fm(v[3]['Vy'], 1)}\kN,\ M_x = {fm(v[3]['Mx'], 2)}\kNm,\ M_y = {fm(v[3]['My'], 2)}\kNm"
-        d.add(chequeo(esc(up(k)), f'{v[2]}, {v[1]}', '---', '---', v[0]) + paso('Fórmula, fuerzas y resultado', al(fq, rf"&{x}", rf"U &= \boxed{{{fm(v[0], 2)}}}"), ref))
+        fq, ref = FO[k]; pp = np.sqrt(sum(v[3][z] ** 2 for z in ('Vx', 'Vy', 'N'))); x = rf"T_b = {fm(v[4], 1)}\kN,\quad V_b = {fm(v[5], 1)}\kN" if 'filete' not in k and 'pie' not in k else rf"P = \sqrt{{V_x^2+V_y^2+N^2}} = {fm(pp, 1)}\kN" if 'pie' in k else rf"N = {fm(v[3]['N'], 1)}\kN,\ V_y = {fm(v[3]['Vy'], 1)}\kN,\ M_x = {fm(v[3]['Mx'], 2)}\kNm,\ M_y = {fm(v[3]['My'], 2)}\kNm"
+        if n == 'UC-03' and k.startswith('flexión'): fq, ref = r"M &= T\,d,\quad \phi M_n = 0{,}90F_y\,(2d)\,t^2/4\quad\text{(dispersión a }45^\circ;\ U\text{ no depende de }d)", 'AISC 360-22 F11.1; $d$: del bulón a la cartela'
+        d.add(chequeo(esc(up(k).replace('en la esquina del tubo', 'junto a la cartela') if n == 'UC-03' else up(k)), f'{v[2]}, {v[1]}', '---', '---', v[0]) + paso('Fórmula, fuerzas y resultado', al(fq, rf"&{x}", rf"U &= \boxed{{{fm(v[0], 2)}}}"), ref))
     d.add(r"\section{Verificación a fatiga}" + "\n")
     for k, v in fo: d.add(chequeo(esc(k), f'caso I, {v[3]}', fm(v[0]['dS'], 1) + ' MPa', fm(v[0]['FSR'], 0) + ' MPa', v[0]['U']) + paso('Rango y admisible', al(rf"\Delta\sigma &= {fm(v[0]['dS'], 1)}\MPa,\quad F_{{SR}} = {fm(v[0]['FSR'], 0)}\MPa,\quad U = \boxed{{{fm(v[0]['U'], 2)}}}"), f'AISC 360-22 t.~A-3.1, {v[2]}', f'Categoría {v[1]}, $n = 1{{,}}2\\cdot10^6$ ciclos.'))
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', ['S-CR20 & Cateto de los filetes & 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar', 'S-CR22 & Clase de los bulones M16 & 8.8 & El CAD no la indica & a verificar'], '@{}lp{5cm}p{3cm}p{4cm}l@{}', 'Supuestos vigentes.'))

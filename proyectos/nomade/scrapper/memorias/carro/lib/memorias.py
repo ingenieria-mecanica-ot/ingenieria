@@ -112,6 +112,7 @@ def generar(nc, extra=None, rev='0'):
     sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True); d = Memo(f'Nudo {nc}: {tit[0].lower() + tit[1:]}', 'Carro del redler, Scrapper (Nómade)', f'Carro del redler, nudo {nc}', rev=rev, fecha=FECHA)
     todo = [(n, g[0]) for n, g in od] + ex['res']; mx = max(todo, key=lambda z: z[1]); mf = [(n, float(v[0]['U'])) for n, v in fo] + ex['fat']; mxf = max(mf, key=lambda z: z[1])
     sup = [r'S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar'] + ex['sup']
+    if nc == 'NC-14': sup[0] = sup[0].replace('6,35 & 3 y 5 mm', '6,35; 6~mm en la placa EN1 y 8~mm en el taco & 3, 5, 6 y 8 mm')
     d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1], True), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1], False)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V15, variante pistones', 'STEP del carro V8, 24 dic 2026', 'memorias/carro/lib/calc\\_nudos.py'.replace('\\', ''), 'catetos de los filetes' + (ex['port'] and '; ' + ex['port']))
     if nc == 'NC-14': shutil.copy(CARRO / 'lib/pivote-hoy-propuesta.png', sal)
     figuras.vista(glob.glob(str(STEP / f'{nc}*'))[0], sal / 'vista.png')
@@ -120,7 +121,7 @@ def generar(nc, extra=None, rev='0'):
 Nudos equivalentes del modelo estructural: """ + ', '.join(nd) + r""". Cada resultado es el del nudo más exigido.
 \begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule """ + rev + r""" & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
 """)
-    d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', ['ANSI/AISC 360-22 & D2, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga', 'AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas', 'AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos', 'ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\\nu$ y control', 'IRAM-IAS U 500-2592 / U 500-42 & t.~1 & Tubos TE-20; chapas F-24'], '@{}p{4cm}p{5cm}p{6cm}@{}', 'Normas aplicadas.') + r"""
+    d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', ['ANSI/AISC 360-22 & D2, ' + ('D5, F11.1, J3, J7, ' if nc in ('NC-14', 'NC-17') else '') + 'J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga', 'AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas', 'AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos', 'ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\\nu$ y control', 'IRAM-IAS U 500-2592 / U 500-42 & t.~1 & Tubos TE-20; chapas F-24'], '@{}p{4cm}p{5cm}p{6cm}@{}', 'Normas aplicadas.') + r"""
 \begin{enumerate}[nosep]
 \item Esfuerzos de extremo de barra tal como salen del modelo, combinación por combinación, sin envolventes. Ya incluyen $\nu$ (caso I 1,5; II 1,33; III 1,2).
 \item Diagonales y cruces ranurados en cartelas: axil y corte, sin momentos de extremo. \hfill\textit{Decisión interna D-107}

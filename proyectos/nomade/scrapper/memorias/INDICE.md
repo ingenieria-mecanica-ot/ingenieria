@@ -37,6 +37,8 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | `motores-traslacion-puente/rev-3/` | 2026-12-14 | Potencia y motores del puente: F 16,8 kN (caso I con 0,03·ΣP, interpretación 6 a aprobar), 5,6 kW en llanta, 8,0 kW en el eje (η 0,7) de 22 kW; adherencia 61 % | A verificar: interpretación 6 |
 | `potencia-traslacion-carro/rev-0/` | 2026-12-14 | Potencia del carro: F 7,66 kN, 2,55 kW en llanta; 2 motrices del lado z = +750 (μ 0,10, 40 %), 2 × 2,2 kW, i ≈ 45; giro 5,3 kN por eje en pestañas | A verificar: interpretaciones 1–3 y 6 |
 | `rueda-riel-carro/rev-5/` | 2026-12-14 | Rueda del carro con V19_V2 y T6 (7207 h): Demag GGG70 75 % (carga 57 %), FORVIS 262 BHN 59 %, control con barra 84 %; empuje de pestaña 0,46 kN; caso III 32 kN a la garra | A verificar: I-6 |
+| `carro/salida/NC-01` a `NC-19`, `UC-01` a `UC-03`, `BARRAS` | 2026-12-24 | Carro del redler V8 (Pistones), RISA V15: 17 nudos, 3 bridas y barras, a resistencia y a fatiga. Rev. 0. Con D-CR19 y D-CR20 el uso máximo es 0,92 (pivote, NC-14) | Vigentes |
+| `puente/` (12 nudos NS, 7 uniones UA y barras) | 2026-12-24 | Puente, RISA V23, a resistencia y a fatiga. Las uniones UA-1 y UA-3 a UA-7 se reemitieron el 24 dic con la bulonería ISO 7412 | Vigentes |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes de la barra de rodadura | Rev. 1 (8 dic) | V19 | `topes-barra-rodadura/rev-1/` | Fatiga 0,69 con K3 |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |

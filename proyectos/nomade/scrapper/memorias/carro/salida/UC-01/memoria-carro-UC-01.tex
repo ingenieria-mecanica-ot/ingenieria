@@ -330,9 +330,9 @@ Verificación & Barra & Combinación & DCR & Estado\\\midrule
 Filete tubo-placa & M22 & II-1a5 & 0{,}15 & \cumple\\
 Bulón a tracción con corte & M21 & II-1a1 & 0{,}05 & \cumple\\
 Filete base-testera & M21 & II-1a7 & 0{,}04 & \cumple\\
-Chapa de 4,76 de la testera junto al filete & M21 & II-1a7 & 0{,}04 & \cumple\\
 Barrido de la rosca en la base & M21 & II-1a1 & 0{,}03 & \cumple\\
 Bulón a corte & M22 & I-1a & 0{,}03 & \cumple\\
+Chapa de la testera junto al filete & M21 & II-1a7 & 0{,}03 & \cumple\\
 Aplastamiento y desgarro en la placa & M22 & I-1a & 0{,}02 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\small
@@ -371,10 +371,6 @@ U &= \boxed{0{,}05}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a; 
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2(164+220)\mm,\quad h=5\mm\\[2pt]
 &N = -12{,}2\kN,\ V_y = -5{,}2\kN,\ M_x = 0{,}49\kNm,\ M_y = 0{,}10\kNm\\[2pt]
 U &= \boxed{0{,}04}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
-\chequeo{Chapa de 4,76 de la testera junto al filete}{II-1a7, M21}{---}{---}{0{,}04}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\cdot4{,}76 = 771\ \mathrm{N/mm}\\[2pt]
-&N = -12{,}2\kN,\ V_y = -5{,}2\kN,\ M_x = 0{,}49\kNm,\ M_y = 0{,}10\kNm\\[2pt]
-U &= \boxed{0{,}04}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{Barrido de la rosca en la base}{II-1a1, M21}{---}{---}{0{,}03}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}875\,\pi\,d\,L_e,\quad L_e \le d = 16\mm,\quad F_u = 490\MPa\\[2pt]
 &T_b = 4{,}9\kN,\quad V_b = 1{,}0\kN\\[2pt]
@@ -383,6 +379,10 @@ U &= \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2; Shigley 10.
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nv}A_b = 0{,}75\cdot372\cdot201 = 56{,}1\kN\\[2pt]
 &T_b = 0{,}0\kN,\quad V_b = 1{,}5\kN\\[2pt]
 U &= \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1}
+\chequeo{Chapa de la testera junto al filete}{II-1a7, M21}{---}{---}{0{,}03}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\,t\\[2pt]
+&N = -12{,}2\kN,\ V_y = -5{,}2\kN,\ M_x = 0{,}49\kNm,\ M_y = 0{,}10\kNm\\[2pt]
+U &= \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{Aplastamiento y desgarro en la placa}{I-1a, M22}{---}{---}{0{,}02}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\min(1{,}2\,l_c\,t\,F_u;\ 2{,}4\,d\,t\,F_u)\\[2pt]
 &T_b = 0{,}0\kN,\quad V_b = 1{,}5\kN\\[2pt]

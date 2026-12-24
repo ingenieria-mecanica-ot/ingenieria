@@ -283,7 +283,7 @@ Nudos equivalentes del modelo estructural: N5, N61. Cada resultado es el del nud
 \caption{Normas aplicadas.}
 \begin{tabular}{@{}p{4cm}p{5cm}p{6cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
-ANSI/AISC 360-22 & D2, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga\\
+ANSI/AISC 360-22 & D2, D5, F11.1, J3, J7, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga\\
 AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas\\
 AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos\\
 ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\nu$ y control\\
@@ -316,7 +316,7 @@ G5 & 6{,}35 & M238, 50×50 & 55 & 99 (tubo 50×50) + 137 (tubo 50×50)\\
 \begin{minipage}[b]{0.31\linewidth}\centering\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{G5.pdf}\\{\small G5, PL 6{,}35}\end{minipage}\hfill
 \caption{Cartelas en su plano (CAD). En rojo, los bordes soldados con su largo en mm y la barra de apoyo; en gris, el tubo ranurado.}\end{figure}
 \subsection*{Soporte del pistón}
-El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, y el carro por la placa EN11 (15,88 mm) reforzada en el ojo con el disco EN13 (9,53 mm, $\varnothing 64$). El vástago trabaja solo con fuerza axial. Las horquillas del pistón son del Proveedor; la chapa de $\nicefrac{5}{8}''$ del redler es de un Tercero: ninguna de las dos se verifica en esta memoria.
+El pistón de regulación toma el redler por la placa EN7, abulonada con 4 M20, y el carro por la placa EN11 (15,88 mm) reforzada en el ojo con el disco EN13 (9,53 mm, $\varnothing 64$). El vástago trabaja solo con fuerza axial. Las horquillas del pistón son del Proveedor; la chapa de $\tfrac{5}{8}''$ del redler es de un Tercero: ninguna de las dos se verifica en esta memoria.
 \begin{table}[H]\centering\small
 \caption{Piezas del soporte.}
 \begin{tabular}{@{}lp{6.2cm}p{3.6cm}l@{}}\toprule
@@ -577,7 +577,7 @@ P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}29}\end{aligned}$\par\vspace{
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}28}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
 \chequeo{Pared de los tubos junto al filete}{III-5a, lado izquierdo}{---}{---}{0{,}26}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t_d\\[2pt]
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
 P &= 58{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}26}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{EN11, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{58{,}6 kN}{234{,}6 kN}{0{,}25}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]

@@ -185,6 +185,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \item Esfuerzos del modelo estructural tal cual, en el extremo de la barra del riel que llega a la junta; cada chequeo con una sola combinación y posición del carro (la de mayor relación). \hfill\textit{Decisión interna D-46, D-68}
 \item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-129}
 \item Rieles a tope, sin luz entre extremos (STEP: los dos terminan en el mismo plano). El contacto se garantiza en fabricación. \hfill\textit{Decisión interna D-14, D-116}
+\item Rosca: la ISO 7412:1984 (t.~1) da 36~mm de rosca para M20; en el M20$\times$50 quedan 14~mm de caña o menos contra 21,4~mm de largo apretado, así que la caña no hace tope en la chapa roscada. La tabla empieza en 55~mm de largo: el M20$\times$50 se pide como especial, con esa misma rosca. \hfill\textit{Norma; Decisión interna D-137}
 \item Bulones M20$\times$50 10.9 ISO~7412 con arandela ISO~7416, pretensados a $T_p = 179$~kN (AISC 360-22 t.~J3.1M) con apriete controlado. \hfill\textit{Decisión interna D-114, D-126}
 \item Roscas: el barrido nunca se acepta; se verifica que el bulón rompa antes que la rosca de la chapa, con el área nominal. \hfill\textit{Decisión interna (criterio del subproyecto)}
 \end{enumerate}

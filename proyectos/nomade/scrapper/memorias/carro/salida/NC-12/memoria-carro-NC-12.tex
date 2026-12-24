@@ -334,7 +334,7 @@ $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
 \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endfirsthead \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endhead \bottomrule\endfoot
 \textbf{Cartela G6, sección de Whitmore} & 0{,}5 kN & 272{,}9 kN & 0{,}21 & \cumple\\
 Tubo 80×80 contra tubo 80×80 (cruz), filete perimetral & 1{,}9 kN & 183{,}3 kN & 0{,}16 & \cumple\\
-Cartela G6, cara del tubo (apoyo 1, 80×80) & 8{,}0 kN & 54{,}7 kN & 0{,}15 & \cumple\\
+Cartela G6, cara del tubo (apoyo 1, 80×80) & 8{,}0 kN & 51{,}8 kN & 0{,}15 & \cumple\\
 Cartela G6, filetes tubo-chapa & 107 N/mm & 764 N/mm & 0{,}14 & \cumple\\
 Cartela G6, chapa junto al filete del tubo & 107 N/mm & 772 N/mm & 0{,}14 & \cumple\\
 Cartela G6, filetes al tubo (apoyo 2, 80×80) & 97 N/mm & 764 N/mm & 0{,}13 & \cumple\\
@@ -409,9 +409,9 @@ M168 & N64 & a tubo & $N$ mín. & III-5a & -2{,}30 & -0{,}09 & -0{,}03 & 0{,}00 
 \paso{Largo efectivo y módulos del cordón}{$\theta = 90^\circ$; garganta $t_w = 3{,}53$ mm (cateto 5 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_e &= \frac{2H_b}{\sin\theta} + 2B_e = 240\mm,\quad S_{ip} = 18\,853\mm^3,\quad S_{op} = 29\,223\mm^3\\[2pt]
 \phi P_n &= 183{,}3\kN,\ \phi M_{ip} = 4{,}07\kNm,\ \phi M_{op} = 6{,}31\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5, ec.~K5-5 a K5-7}
 \paso{Interacción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{1{,}9}{183{,}3} + \frac{0{,}55}{4{,}07} + \frac{0{,}08}{6{,}31} = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1 a K5-3}
-\chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-2a, M171, N10}{8{,}0 kN}{54{,}7 kN}{0{,}15}{\okbox}
+\chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-2a, M171, N10}{8{,}0 kN}{51{,}8 kN}{0{,}15}{\okbox}
 \paso{Ancho efectivo de la chapa transversal}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= \frac{10}{B/t_d}\,\frac{F_y t_d}{F_{yp}t}\,b \le b \Rightarrow 25{,}7\mm\\[2pt]
-U &= 8{,}0/54{,}7 = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2, ec.~K1-1}
+U &= 8{,}0/51{,}8 = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2, ec.~K1-1}
 \chequeo{Cartela G6, filetes tubo-chapa}{I-3b, M171, N10}{107 N/mm}{764 N/mm}{0{,}14}{\okbox}
 \paso{Fuerza por unidad de largo}{Cuatro filetes, dos por cara de la cartela, con los esfuerzos del extremo de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\,L_{ov} = 220\mm\\[2pt]
 q &= \left|\frac{\mathbf F}{L_w} + \boldsymbol\omega\times\mathbf r\right|_{\max} = 107\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 8 (método elástico)}

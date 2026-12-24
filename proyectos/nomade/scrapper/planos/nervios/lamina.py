@@ -17,7 +17,7 @@ class Lamina:
         a.plot([x0 + 48] * 2, [y0, y0 + 46], c=NE, lw=.6)
         im = plt.imread(RAIZ / 'plantillas/marca/laurus-logo-color.png'); h, w = im.shape[:2]; b = min(42 / w, 38 / h); a.imshow(im, extent=(x0 + 24 - w * b / 2, x0 + 24 + w * b / 2, y0 + 23 - h * b / 2, y0 + 23 + h * b / 2), zorder=1); a.set_xlim(0, 420); a.set_ylim(0, 297)
         a.text(x0 + 51, y0 + 40, tit, size=10.5, weight='bold', va='center'); a.text(x0 + 51, y0 + 28.5, datos[0], size=8, va='center'); a.text(x0 + 51, y0 + 17.5, datos[1], size=8, va='center')
-        a.text(x0 + 51, y0 + 6, f'{num}   Rev. 0   24/12/2026   A3   medidas en mm   Dibujó: Federico Allegri', size=7.2, va='center')
+        a.text(x0 + 51, y0 + 6, f'{num}   Rev. 0   24/12/2026   A3   medidas en mm   Dibujó: Ingeniería', size=7.2, va='center')
 
     def vista(s, ox, oy, e): return Vista(s, ox, oy, e)
     def titulo(s, x, y, t, sub=''): s.a.text(x, y, t, size=10, weight='bold', ha='center'); s.a.text(x, y - 5, sub, size=7.5, ha='center')
@@ -61,9 +61,12 @@ def dxf(f, P, agujeros=()):
     Path(f).write_text('\n'.join(e + ['0', 'ENDSEC', '0', 'EOF', '']))
 
 
-def step(f, P, t):
+def step(f, P, t, agujeros=()):
     from OCP.BRepBuilderAPI import BRepBuilderAPI_MakePolygon, BRepBuilderAPI_MakeFace
-    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
-    from OCP.gp import gp_Pnt, gp_Vec
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism, BRepPrimAPI_MakeCylinder
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+    from OCP.gp import gp_Pnt, gp_Vec, gp_Ax2, gp_Dir
     from OCP.STEPControl import STEPControl_Writer, STEPControl_AsIs
-    w = BRepBuilderAPI_MakePolygon(); [w.Add(gp_Pnt(x, y, 0)) for x, y in P]; w.Close(); W = STEPControl_Writer(); W.Transfer(BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire()).Face(), gp_Vec(0, 0, t)).Shape(), STEPControl_AsIs); W.Write(str(f))
+    w = BRepBuilderAPI_MakePolygon(); [w.Add(gp_Pnt(x, y, 0)) for x, y in P]; w.Close(); W = STEPControl_Writer(); S = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(w.Wire()).Face(), gp_Vec(0, 0, t)).Shape()
+    for x, y, r in agujeros: S = BRepAlgoAPI_Cut(S, BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x, y, -1), gp_Dir(0, 0, 1)), r, t + 2).Shape()).Shape()
+    W.Transfer(S, STEPControl_AsIs); W.Write(str(f))

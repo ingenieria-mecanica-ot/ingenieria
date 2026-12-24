@@ -255,7 +255,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia (AISC 360-22): bulón a corte} & 0{,}25 & \cumple\\
+\textbf{Resistencia (AISC 360-22): pie: filetes tubo-cartela} & 0{,}50 & \cumple\\
 Fatiga (AISC 360-22, apéndice 3): Bulón M16, tracción (sin descontar el apriete) & 0{,}37 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -273,7 +273,7 @@ Revisión & \Rev{} --- \FechaRev\\
 \tableofcontents
 \newpage
 \section{Objeto y alcance}
-La diagonal llega a la placa BR1-G por medio de la cartela del nudo NC-01 o NC-12; la placa va abulonada a la base BR1-UT de la testera. Se verifican los bulones, la rosca, la placa y los cordones a resistencia y a fatiga.
+La diagonal llega a la placa BR1-G por medio de una cartela de 9,52 mm soldada sobre la placa, con un nervio a cada lado; la placa va abulonada a la base BR1-UT de la testera. Se verifican los bulones, la rosca, la placa y los cordones a resistencia y a fatiga.
 \begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{vista.png}\caption{Unión UC-03 según el CAD, visto desde dos lados.}\end{figure}
 \begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
@@ -326,10 +326,16 @@ $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
 \caption{Resistencia.}
 \begin{tabular}{@{}lllcc@{}}\toprule
 Verificación & Barra & Combinación & DCR & Estado\\\midrule
-\textbf{Bulón a corte} & M169 & I-1a & 0{,}25 & \cumple\\
+\textbf{Pie: filetes tubo-cartela} & M169 & I-1a & 0{,}50 & \cumple\\
+Pie: pared del tubo junto al filete & M169 & I-1a & 0{,}47 & \cumple\\
+Pie: tubo ranurado, rotura con arrastre de corte & M169 & I-1a & 0{,}43 & \cumple\\
+Pie: cartela, ancho de Whitmore & M169 & I-1a & 0{,}29 & \cumple\\
+Pie: filetes cartela-placa BR1-G & M169 & I-1a & 0{,}29 & \cumple\\
+Pie: cartela junto al filete & M169 & I-1a & 0{,}29 & \cumple\\
+Bulón a corte & M169 & I-1a & 0{,}25 & \cumple\\
 Aplastamiento y desgarro en la placa & M169 & I-1a & 0{,}18 & \cumple\\
 Filete base-testera & M170 & I-1d & 0{,}18 & \cumple\\
-Chapa de 4,76 de la testera junto al filete & M170 & I-1d & 0{,}18 & \cumple\\
+Chapa de la testera junto al filete & M170 & I-1d & 0{,}13 & \cumple\\
 Flexión de la placa en la esquina del tubo & M172 & III-5a & 0{,}03 & \cumple\\
 Bulón a tracción con corte & M172 & III-5a & 0{,}01 & \cumple\\
 Barrido de la rosca en la base & M172 & III-5a & 0{,}01 & \cumple\\
@@ -339,6 +345,10 @@ Barrido de la rosca en la base & M172 & III-5a & 0{,}01 & \cumple\\
 \begin{tabular}{@{}lcrrcc@{}}\toprule
 Detalle & Cat. & $\Delta\sigma$ [MPa] & $F_{SR}$ [MPa] & DCR & Estado\\\midrule
 Bulón M16, tracción (sin descontar el apriete) & G & 17{,}5 & 48 & 0{,}37 & \cumple\\
+pie: filetes tubo-cartela, garganta & F & 13{,}6 & 71 & 0{,}19 & \cumple\\
+pie: cartela en la punta del tubo & E & 7{,}7 & 67 & 0{,}11 & \cumple\\
+pie: filetes cartela-placa, garganta & F & 7{,}8 & 71 & 0{,}11 & \cumple\\
+pie: tubo ranurado & E & 6{,}9 & 67 & 0{,}10 & \cumple\\
 Filete base-testera, garganta & F & 5{,}0 & 71 & 0{,}07 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
@@ -352,6 +362,30 @@ M172 & III-5a & -0{,}95 & 0{,}91 & 0{,}74 & 0{,}02 & 0{,}13 & -0{,}14\\
 \bottomrule\end{tabular}\end{table}
 \paso{Fuerza por bulón}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_b &= \frac{N}{4} + \frac{|M_x|}{4\cdot82} + \frac{|M_y|}{4\cdot58},\qquad V_b = \max\left|\frac{\mathbf V}{4} + \frac{T\,\mathbf r}{\sum r^2}\right|\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 7 (método elástico)}
 \section{Verificaciones de resistencia}
+\chequeo{Pie: filetes tubo-cartela}{I-1a, M169}{---}{---}{0{,}50}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= P/(4\cdot55),\quad h = 5\mm\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}50}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\chequeo{Pie: pared del tubo junto al filete}{I-1a, M169}{---}{---}{0{,}47}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}47}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Pie: tubo ranurado, rotura con arrastre de corte}{I-1a, M169}{---}{---}{0{,}43}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_u\,A_n\,U,\quad l = 55\mm\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2-2, D3-1 y t.~D3.1, caso 5}
+\chequeo{Pie: cartela, ancho de Whitmore}{I-1a, M169}{---}{---}{0{,}29}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}90\,F_y\,l_w\,t,\quad l_w = 80 + 2\cdot55\tan30^\circ = 143{,}5\mm\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1; Manual AISC 15.ª, parte 9}
+\chequeo{Pie: filetes cartela-placa BR1-G}{I-1a, M169}{---}{---}{0{,}29}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= P/(2\cdot190),\quad h = 5\mm\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4; no se cuentan los nervios}
+\chequeo{Pie: cartela junto al filete}{I-1a, M169}{---}{---}{0{,}29}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t\\[2pt]
+&P = \sqrt{V_x^2+V_y^2+N^2} = 84{,}7\kN\\[2pt]
+U &= \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{Bulón a corte}{I-1a, M169}{---}{---}{0{,}25}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\,F_{nv}A_b = 0{,}75\cdot372\cdot201 = 56{,}1\kN\\[2pt]
 &T_b = 0{,}0\kN,\quad V_b = 14{,}1\kN\\[2pt]
@@ -364,14 +398,14 @@ U &= \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2(164+220)\mm,\quad h=5\mm\\[2pt]
 &N = -63{,}2\kN,\ V_y = -55{,}8\kN,\ M_x = 1{,}64\kNm,\ M_y = -0{,}10\kNm\\[2pt]
 U &= \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
-\chequeo{Chapa de 4,76 de la testera junto al filete}{I-1d, M170}{---}{---}{0{,}18}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\cdot4{,}76 = 771\ \mathrm{N/mm}\\[2pt]
+\chequeo{Chapa de la testera junto al filete}{I-1d, M170}{---}{---}{0{,}13}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t = 0{,}75\cdot0{,}6\cdot360\,t\\[2pt]
 &N = -63{,}2\kN,\ V_y = -55{,}8\kN,\ M_x = 1{,}64\kNm,\ M_y = -0{,}10\kNm\\[2pt]
-U &= \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
-\chequeo{Flexión de la placa en la esquina del tubo}{III-5a, M172}{---}{---}{0{,}03}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}d &= \sqrt{(58-40)^2+(82-40)^2} = 45{,}7\mm,\quad \phi M_n = 0{,}90F_y\,(2d)\,t^2/4,\quad M = T\,d\\[2pt]
+U &= \boxed{0{,}13}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Flexión de la placa junto a la cartela}{III-5a, M172}{---}{---}{0{,}03}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= T\,d,\quad \phi M_n = 0{,}90F_y\,(2d)\,t^2/4\quad\text{(dispersión a }45^\circ;\ U\text{ no depende de }d)\\[2pt]
 &T_b = 0{,}8\kN,\quad V_b = 0{,}7\kN\\[2pt]
-U &= \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, parte 9}
+U &= \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; $d$: del bulón a la cartela}
 \chequeo{Bulón a tracción con corte}{III-5a, M172}{---}{---}{0{,}01}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt}-\frac{F_{nt}}{\phi F_{nv}}f_{rv}\le F_{nt},\quad \phi R_n = 0{,}75F'_{nt}A_b\\[2pt]
 &T_b = 0{,}8\kN,\quad V_b = 0{,}7\kN\\[2pt]
@@ -383,6 +417,14 @@ U &= \boxed{0{,}01}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2; Shigley 10.
 \section{Verificación a fatiga}
 \chequeo{Bulón M16, tracción (sin descontar el apriete)}{caso I, M169}{17{,}5 MPa}{48 MPa}{0{,}37}{\okbox}
 \paso{Rango y admisible}{Categoría G, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 17{,}5\MPa,\quad F_{SR} = 48\MPa,\quad U = \boxed{0{,}37}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
+\chequeo{pie: filetes tubo-cartela, garganta}{caso I, M169}{13{,}6 MPa}{71 MPa}{0{,}19}{\okbox}
+\paso{Rango y admisible}{Categoría F, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 13{,}6\MPa,\quad F_{SR} = 71\MPa,\quad U = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{pie: cartela en la punta del tubo}{caso I, M169}{7{,}7 MPa}{67 MPa}{0{,}11}{\okbox}
+\paso{Rango y admisible}{Categoría E, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}7\MPa,\quad F_{SR} = 67\MPa,\quad U = \boxed{0{,}11}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 4.1}
+\chequeo{pie: filetes cartela-placa, garganta}{caso I, M169}{7{,}8 MPa}{71 MPa}{0{,}11}{\okbox}
+\paso{Rango y admisible}{Categoría F, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}8\MPa,\quad F_{SR} = 71\MPa,\quad U = \boxed{0{,}11}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{pie: tubo ranurado}{caso I, M169}{6{,}9 MPa}{67 MPa}{0{,}10}{\okbox}
+\paso{Rango y admisible}{Categoría E, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 6{,}9\MPa,\quad F_{SR} = 67\MPa,\quad U = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 4.1}
 \chequeo{Filete base-testera, garganta}{caso I, M169}{5{,}0 MPa}{71 MPa}{0{,}07}{\okbox}
 \paso{Rango y admisible}{Categoría F, $n = 1{,}2\cdot10^6$ ciclos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 5{,}0\MPa,\quad F_{SR} = 71\MPa,\quad U = \boxed{0{,}07}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
 \section{Supuestos vigentes}\label{sec:sup}

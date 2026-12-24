@@ -255,8 +255,8 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia (AISC 360-22): Pivote: EN2 con sus dos nervios, flexión en la primera fila} & 0{,}96 & \cumple\\
-Fatiga (AISC 360-22, apéndice 3): Pivote: Bulones M20 de EN2, tracción & 0{,}70 & \cumple\\
+\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión en la línea del primer bulón} & 0{,}92 & \cumple\\
+Fatiga (AISC 360-22, apéndice 3): Pivote: EN1, pie del filete sobre el larguero & 0{,}44 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -283,7 +283,7 @@ Nudos equivalentes del modelo estructural: N14, N60. Cada resultado es el del nu
 \caption{Normas aplicadas.}
 \begin{tabular}{@{}p{4cm}p{5cm}p{6cm}@{}}\toprule
 Norma & Cláusulas & Uso\\\midrule
-ANSI/AISC 360-22 & D2, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga\\
+ANSI/AISC 360-22 & D2, D5, F11.1, J3, J7, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga\\
 AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas\\
 AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos\\
 ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\nu$ y control\\
@@ -314,18 +314,18 @@ G6 & 9{,}53 & M169, 80×80 & 55 & 60 (tubo 80×80) + 117 (tubo 80×80)\\
 \begin{figure}[H]\centering \begin{minipage}[b]{0.31\linewidth}\centering\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{G6.pdf}\\{\small G6, PL 9{,}53}\end{minipage}\hfill
 \caption{Cartelas en su plano (CAD). En rojo, los bordes soldados con su largo en mm y la barra de apoyo; en gris, el tubo ranurado.}\end{figure}
 \subsection*{Pivote del redler}
-El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 (15,88 mm) está ranurada en el larguero de la testera y en la columna; las placas EN2 (15,88 mm) y EN3 (19,05 mm) la abrazan y van abulonadas al redler con 4 bulones M20 10.9 por lado. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
-\begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Placa EN1 en el CAD (HOY) y con los nervios EN1-N (PROPUESTA, en rojo).}\end{figure}
+El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. Las placas EN2 (afuera) y EN3 (adentro) la abrazan. EN2 va abulonada a la placa lateral del redler con 4 bulones M20 10.9; EN3 se une a EN2 con un taco soldado. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Pivote en el CAD (HOY) y con las placas EN1 y EN2 de 25,4 mm (PROPUESTA, en rojo).}\end{figure}
 \begin{table}[H]\centering\small
 \caption{Piezas del pivote.}
 \begin{tabular}{@{}lp{5.2cm}p{2.6cm}p{4cm}@{}}\toprule
 Pieza & Medidas [mm] & Material & Origen\\\midrule
-EN1 & PL 15,88; agujero $\varnothing 40{,}5$; borde 29,7 & F-24 & CAD\\
-EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24 & CAD\\
-EN3 & PL 19,05; no gobierna frente a EN2 & F-24 & CAD\\
-EN1-N (4 por pivote) & PL 9,53×32×50; filete 5 a los dos lados & F-24 & Decisión interna D-CR19\\
+EN1 & PL 25,4, contorno del CAD; agujero $\varnothing 40{,}5$; borde 29,7 & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19\\
+EN2 & PL 25,4, contorno del CAD, sin nervios & F-36, $F_y=345$, $F_u=490$ & Decisión interna D-CR19\\
+EN3 & PL 19,05, corrida 10 mm hacia adentro & F-24 & CAD; Decisión interna D-CR19\\
+Taco EN3--EN2 & PL 15,88×100×35,4; filete 8 arriba y abajo en cada punta & F-24 & Decisión interna D-CR19\\
 Pasador & $\varnothing 40$, con retención en las dos puntas & piso F-24, $F_y = 225$ & Supuesto S-CR24\\
-Bulones & 4 M20 10.9 por placa & Grupo 150 & Supuesto S-CR21\\
+Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126\\
 \bottomrule\end{tabular}\end{table}
 \section{Nomenclatura}
 \begin{table}[H]\centering\small
@@ -346,8 +346,8 @@ $U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
 \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endfirsthead \toprule Verificación & Demanda & Capacidad & DCR & Estado\\\midrule\endhead \bottomrule\endfoot
 Cartela G6, filetes tubo-chapa & 448 N/mm & 764 N/mm & 0{,}59 & \cumple\\
 Cartela G6, chapa junto al filete del tubo & 448 N/mm & 772 N/mm & 0{,}58 & \cumple\\
+Cartela G6, cara del tubo (apoyo 1, 80×80) & 29{,}4 kN & 51{,}8 kN & 0{,}57 & \cumple\\
 Tubo 80×80 contra tubo 80×80, filete perimetral & 7{,}8 kN & 183{,}3 kN & 0{,}56 & \cumple\\
-Cartela G6, cara del tubo (apoyo 1, 80×80) & 29{,}4 kN & 54{,}7 kN & 0{,}54 & \cumple\\
 Cartela G6, cara del tubo (apoyo 2, 80×80) & 26{,}7 kN & 52{,}9 kN & 0{,}50 & \cumple\\
 Cartela G6, sección de Whitmore & 84{,}1 kN & 272{,}9 kN & 0{,}49 & \cumple\\
 Cartela G6, pared del tubo junto al filete & 84{,}4 kN & 171{,}5 kN & 0{,}49 & \cumple\\
@@ -358,25 +358,28 @@ Cartela G6, metal base junto al filete (apoyo 1, 80×80) & 345 N/mm & 772 N/mm &
 Tubo 80×80 contra tubo 80×80, cara del tubo pasante & 3{,}3 kN & 323{,}0 kN & 0{,}42 & \cumple\\
 Cartela G6, borde de la chapa (apoyo 2, 80×80) & --- & --- & 0{,}35 & \cumple\\
 Cartela G6, borde de la chapa (apoyo 1, 80×80) & --- & --- & 0{,}35 & \cumple\\
-\textbf{Pivote: EN2 con sus dos nervios, flexión en la primera fila} & --- & --- & 0{,}96 & \cumple\\
-Pivote: EN1 entre nervios, flexión & --- & --- & 0{,}87 & \cumple\\
-Pivote: filete z5 de los nervios al larguero & --- & --- & 0{,}79 & \cumple\\
+\textbf{Pivote: EN2, flexión en la línea del primer bulón} & --- & --- & 0{,}92 & \cumple\\
+Pivote: EN1, flexión lateral sobre el larguero & --- & --- & 0{,}81 & \cumple\\
+Pivote: filetes z8 del taco EN3-EN2 & --- & --- & 0{,}72 & \cumple\\
+Pivote: taco EN3-EN2, flexión y corte & --- & --- & 0{,}71 & \cumple\\
 Pivote: EN2, bulones M20 a corte & --- & --- & 0{,}62 & \cumple\\
-Pivote: filete z5 de los nervios a EN1 & --- & --- & 0{,}48 & \cumple\\
-Pivote: EN2, bulones M20 a tracción con corte & --- & --- & 0{,}48 & \cumple\\
-Pivote: nervios EN1-N, flexión en la base & --- & --- & 0{,}48 & \cumple\\
-Pivote: EN1, aplastamiento (J7-1) & --- & --- & 0{,}46 & \cumple\\
-Pivote: flexión del pasador & --- & --- & 0{,}45 & \cumple\\
-Pivote: pared lateral del larguero bajo los nervios (J10-2) & --- & --- & 0{,}38 & \cumple\\
-Pivote: EN1, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}36 & \cumple\\
-Pivote: EN1, rotura a corte del borde (D5-2) & --- & --- & 0{,}36 & \cumple\\
+Pivote: flexión del pasador & --- & --- & 0{,}61 & \cumple\\
+Pivote: filetes z6 de EN1 a la cara del larguero, con el empuje lateral & --- & --- & 0{,}56 & \cumple\\
+Pivote: EN2, bulones M20 a tracción con corte & --- & --- & 0{,}56 & \cumple\\
 Pivote: EN2, aplastamiento en los bulones & --- & --- & 0{,}33 & \cumple\\
-Pivote: filetes z5 de EN1 a los tubos & --- & --- & 0{,}27 & \cumple\\
-Pivote: pared de los tubos junto al filete & --- & --- & 0{,}25 & \cumple\\
+Pivote: pared de los tubos junto al filete & --- & --- & 0{,}24 & \cumple\\
 Pivote: corte del pasador & --- & --- & 0{,}24 & \cumple\\
-Pivote: EN2, aplastamiento (J7-1) & --- & --- & 0{,}23 & \cumple\\
-Pivote: EN2, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}18 & \cumple\\
-Pivote: EN2, rotura a corte del borde (D5-2) & --- & --- & 0{,}18 & \cumple\\
+Pivote: filetes z6 de EN1 a los tubos & --- & --- & 0{,}22 & \cumple\\
+Pivote: EN3, aplastamiento (J7-1) & --- & --- & 0{,}20 & \cumple\\
+Pivote: EN1, aplastamiento (J7-1) & --- & --- & 0{,}19 & \cumple\\
+Pivote: EN1, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}17 & \cumple\\
+Pivote: EN1, rotura a corte del borde (D5-2) & --- & --- & 0{,}16 & \cumple\\
+Pivote: EN3, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}16 & \cumple\\
+Pivote: EN3, rotura a corte del borde (D5-2) & --- & --- & 0{,}16 & \cumple\\
+Pivote: EN2, aplastamiento (J7-1) & --- & --- & 0{,}09 & \cumple\\
+Pivote: EN2, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}08 & \cumple\\
+Pivote: EN2, rotura a corte del borde (D5-2) & --- & --- & 0{,}08 & \cumple\\
+Diagonal 50×50 a EN1, filetes de la ranura & --- & --- & 0{,}07 & \cumple\\
 \end{longtable}}
 \begin{table}[H]\centering\footnotesize
 \caption{Fatiga.}
@@ -388,13 +391,13 @@ Cartela G6, filetes tubo-cartela: garganta del filete & F & 16{,}7 & 71 & 0{,}23
 Cartela G6, filetes de la cartela al tubo: garganta del filete & F & 12{,}4 & 71 & 0{,}17 & \cumple\\
 Cartela G6, filetes de la cartela al tubo: raíz del filete transversal, por la chapa & C'' & 9{,}4 & 55 & 0{,}17 & \cumple\\
 Cartela G6, filetes de la cartela al tubo: metal base en el pie del filete transversal & C & 9{,}4 & 107 & 0{,}09 & \cumple\\
-Pivote: Nervio EN1-N, metal base en el pie del filete al larguero & --- & --- & --- & 0{,}18 & \cumple\\
-Pivote: Nervio EN1-N, raíz del filete al larguero & --- & --- & --- & 0{,}35 & \cumple\\
-Pivote: Nervio EN1-N, garganta del filete al larguero & --- & --- & --- & 0{,}31 & \cumple\\
-Pivote: EN1, sección neta en el agujero del pasador & --- & --- & --- & 0{,}11 & \cumple\\
-Pivote: EN2, sección neta en el agujero del pasador & --- & --- & --- & 0{,}06 & \cumple\\
-Pivote: EN1, garganta de los filetes a los tubos & --- & --- & --- & 0{,}10 & \cumple\\
-Pivote: Bulones M20 de EN2, tracción & --- & --- & --- & 0{,}70 & \cumple\\
+Pivote: EN1, pie del filete sobre el larguero & --- & --- & --- & 0{,}44 & \cumple\\
+Pivote: EN1, garganta de los filetes a los tubos & --- & --- & --- & 0{,}08 & \cumple\\
+Pivote: EN1, sección neta en el agujero del pasador & --- & --- & --- & 0{,}07 & \cumple\\
+Pivote: EN2, sección neta en el agujero del pasador & --- & --- & --- & 0{,}03 & \cumple\\
+Pivote: EN2, línea del primer bulón & --- & --- & --- & 0{,}29 & \cumple\\
+Pivote: Taco EN3-EN2, garganta de los filetes & --- & --- & --- & 0{,}34 & \cumple\\
+Pivote: Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete) & --- & --- & --- & 0{,}20 & \cumple\\
 \bottomrule\end{tabular}\end{table}
 \section{Demanda}
 Esfuerzos del extremo de cada barra que se une en el nudo, en las combinaciones de axil extremo ($N>0$ compresión). Cada verificación recorre todas las combinaciones y usa los seis esfuerzos de la que gobierna.
@@ -420,13 +423,13 @@ U &= q/\phi r_n = \boxed{0{,}59}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4
 \chequeo{Cartela G6, chapa junto al filete del tubo}{I-1d, M170, N60}{448 N/mm}{772 N/mm}{0{,}58}{\okbox}
 \paso{Metal base junto al filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot0{,}60\,F_u\,t/2 = 772\ \mathrm{N/mm}\\[2pt]
 U &= 448/772 = \boxed{0{,}58}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2; Manual AISC 15.ª, ec.~9-2 y 9-3}
+\chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-1a, M169, N14}{29{,}4 kN}{51{,}8 kN}{0{,}57}{\okbox}
+\paso{Ancho efectivo de la chapa transversal}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= \frac{10}{B/t_d}\,\frac{F_y t_d}{F_{yp}t}\,b \le b \Rightarrow 25{,}7\mm\\[2pt]
+U &= 29{,}4/51{,}8 = \boxed{0{,}57}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2, ec.~K1-1}
 \chequeo{Tubo 80×80 contra tubo 80×80, filete perimetral}{II-1a1, M21, N14}{7{,}8 kN}{183{,}3 kN}{0{,}56}{\okbox}
 \paso{Largo efectivo y módulos del cordón}{$\theta = 90^\circ$; garganta $t_w = 3{,}53$ mm (cateto 5 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_e &= \frac{2H_b}{\sin\theta} + 2B_e = 240\mm,\quad S_{ip} = 18\,853\mm^3,\quad S_{op} = 29\,223\mm^3\\[2pt]
 \phi P_n &= 183{,}3\kN,\ \phi M_{ip} = 4{,}07\kNm,\ \phi M_{op} = 6{,}31\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5, ec.~K5-5 a K5-7}
 \paso{Interacción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{7{,}8}{183{,}3} + \frac{0{,}77}{4{,}07} + \frac{2{,}06}{6{,}31} = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1 a K5-3}
-\chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-1a, M169, N14}{29{,}4 kN}{54{,}7 kN}{0{,}54}{\okbox}
-\paso{Ancho efectivo de la chapa transversal}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= \frac{10}{B/t_d}\,\frac{F_y t_d}{F_{yp}t}\,b \le b \Rightarrow 25{,}7\mm\\[2pt]
-U &= 29{,}4/54{,}7 = \boxed{0{,}54}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2, ec.~K1-1}
 \chequeo{Cartela G6, cara del tubo (apoyo 2, 80×80)}{I-1a, M169, N14}{26{,}7 kN}{52{,}9 kN}{0{,}50}{\okbox}
 \paso{Líneas de fluencia de la cara (chapa longitudinal)}{$B = 80$ mm, $t_d = 5{,}91$ mm. El punzonado de la pared queda cubierto por el chequeo del metal base junto al filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q_f &= 0{,}84,\quad R_n = \frac{F_y t_d^2}{1-t/B}\left(\frac{2N}{B} + 4\sqrt{1-t/B}\,Q_f\right) = 52{,}9\kN\\[2pt]
 U &= 26{,}7/52{,}9 = \boxed{0{,}50}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 24 t.~7-2; AISC 360-22 J10.10}
@@ -463,64 +466,72 @@ U &= \boxed{0{,}42}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4.2, J10.2, J10.
 \chequeo{Cartela G6, borde de la chapa (apoyo 1, 80×80)}{I-1a, M169, N14}{---}{---}{0{,}35}{\okbox}
 \paso{Borde de la cartela}{Con la fuerza de interfaz del chequeo de los filetes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|N|}{\phi N_n} + \frac{|M|}{\phi M_n} + \left(\frac{V}{\phi V_n}\right)^2 = \boxed{0{,}35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y J4.2; Design Guide 29 §5.1}
 \subsection*{Pivote del redler}
-Fuerza sobre la placa EN1 en el pasador, con $P=\sqrt{X^2+Z^2}$. La fuerza lateral $Y$ se transmite por contacto entre EN1 y las placas EN2 y EN3, con arandelas que cierran el juego de 5 mm por lado.
-\chequeo{EN2 con sus dos nervios, flexión en la primera fila}{I-1c, lado derecho}{---}{---}{0{,}96}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|Y|\cdot152}{0{,}90F_yS} + \frac{P}{0{,}90F_yA}\\[2pt]
-X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}96}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y J4.1}
-\chequeo{EN1 entre nervios, flexión}{I-1a, lado derecho}{---}{---}{0{,}87}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y|\,L/8,\quad L = 140\mm,\quad U = M/\phi M_n + (N/\phi N_n)^2\\[2pt]
-X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}87}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~9-1; AISC 360-22 F11.1}
-\chequeo{Filete z5 de los nervios al larguero}{I-1a, lado derecho}{---}{---}{0{,}79}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_b &= M_1/(t+42),\quad q = F_b/(2\cdot22),\quad U = q/\phi r_n\\[2pt]
-X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}79}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+Fuerza sobre la placa EN1 en el pasador, con $P=\sqrt{X^2+Z^2}$. La fuerza lateral $Y$ se transmite por contacto entre EN1 y las placas EN2 y EN3, con arandelas que cierran el juego de 5 mm por lado. $P$ se reparte entre EN2 y EN3 por estática, según la distancia de cada una a EN1; la parte de EN3 llega a EN2 por el taco.
+\chequeo{EN2, flexión en la línea del primer bulón}{I-1c, lado derecho}{---}{---}{0{,}92}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad U = \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}92}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
+\chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{0{,}81}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b &= 40+20+60\tan30^\circ = 94{,}6\mm,\quad U = \frac{60\,|Y|}{0{,}90F_y\,b\,t^2/4} + \frac{60\,|X|}{0{,}90F_y\,t\,b^2/4} + \left(\frac{Z}{0{,}90F_y\,b\,t}\right)^2 + \left(\frac{\sqrt{X^2+Y^2}}{0{,}60F_y\,b\,t}\right)^4\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}81}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1}
+\chequeo{Filetes z8 del taco EN3-EN2}{III-5a, lado izquierdo}{---}{---}{0{,}72}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F_3/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2\cdot100\mm,\quad U = q/\phi r_n\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}72}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\chequeo{Taco EN3-EN2, flexión y corte}{III-5a, lado izquierdo}{---}{---}{0{,}71}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{M_x}{0{,}90F_y\,l\,t^2/4} + \frac{M_y}{0{,}90F_y\,t\,l^2/4} + \left(\frac{F_3}{0{,}60F_y\,l\,t}\right)^4,\quad l=100,\ t=15{,}88\mm\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}71}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, ec.~9-1}
 \chequeo{EN2, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}62}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}62}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
-\chequeo{Filete z5 de los nervios a EN1}{I-1a, lado derecho}{---}{---}{0{,}48}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \sqrt{(Y/4)^2+F_b^2}/(2\cdot40),\quad U = q/\phi r_n\\[2pt]
-X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}48}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
-\chequeo{EN2, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}48}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}48}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
-\chequeo{Nervios EN1-N, flexión en la base}{I-1a, lado derecho}{---}{---}{0{,}48}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_1 &= |Y|\,e/2,\quad \phi M_n = 0{,}90\,F_y\,t_n (t+2h_n)^2/4,\quad t_n = 9{,}53,\ t+2h_n = 79{,}9\mm\\[2pt]
-X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}48}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1}
-\chequeo{EN1, aplastamiento (J7-1)}{III-5a, lado izquierdo}{91{,}7 kN}{201{,}5 kN}{0{,}46}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
-\chequeo{Flexión del pasador}{III-5a, lado izquierdo}{---}{---}{0{,}45}{\okbox}
+\chequeo{Flexión del pasador}{III-5a, lado izquierdo}{---}{---}{0{,}61}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= P\,b,\quad \phi M_n = 0{,}90\,F_y\,d^3/6\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}45}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, parte 7}
-\chequeo{Pared lateral del larguero bajo los nervios (J10-2)}{I-1a, lado derecho}{---}{---}{0{,}38}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\,F_y t_d (5k + t_n),\quad k = 1{,}5\,t_d,\quad U = F_b/\phi R_n\\[2pt]
-X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}38}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J10.2, ec.~J10-2}
-\chequeo{EN1, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{91{,}7 kN}{254{,}7 kN}{0{,}36}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}36}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
-\chequeo{EN1, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{91{,}7 kN}{255{,}7 kN}{0{,}36}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}36}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, parte 7}
+\chequeo{Filetes z6 de EN1 a la cara del larguero, con el empuje lateral}{I-1c, lado derecho}{---}{---}{0{,}56}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_Y &= \frac{|Y|\,(1+60/80)}{2\,b},\quad q_P = \frac{P}{4\,b},\quad U = \frac{\sqrt{q_Y^2+q_P^2}}{\phi r_n}\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4; el larguero toma el momento con una cupla entre sus caras de arriba y de abajo (80 mm)}
+\chequeo{EN2, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}56}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
 \chequeo{EN2, aplastamiento en los bulones}{III-5a, lado izquierdo}{---}{---}{0{,}33}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}33}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
-\chequeo{Filetes z5 de EN1 a los tubos}{I-1c, lado derecho}{---}{---}{0{,}27}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
-X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}27}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4; Manual AISC 15.ª, parte 8}
-\chequeo{Pared de los tubos junto al filete}{I-1c, lado derecho}{---}{---}{0{,}25}{\okbox}
-\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\,t_d\\[2pt]
-X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}25}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Pared de los tubos junto al filete}{I-1c, lado derecho}{---}{---}{0{,}24}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}24}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
 \chequeo{Corte del pasador}{III-5a, lado izquierdo}{91{,}7 kN}{382{,}0 kN}{0{,}24}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 2\cdot0{,}75\cdot0{,}563\,F_u\,\pi d^2/4\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}24}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y t.~J3.2}
-\chequeo{EN2, aplastamiento (J7-1)}{III-5a, lado izquierdo}{45{,}9 kN}{201{,}5 kN}{0{,}23}{\okbox}
+\chequeo{Filetes z6 de EN1 a los tubos}{I-1c, lado derecho}{---}{---}{0{,}22}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}22}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\chequeo{EN3, aplastamiento (J7-1)}{III-5a, lado izquierdo}{48{,}1 kN}{241{,}7 kN}{0{,}20}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
-\chequeo{EN2, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{45{,}9 kN}{254{,}7 kN}{0{,}18}{\okbox}
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}20}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\chequeo{EN1, aplastamiento (J7-1)}{III-5a, lado izquierdo}{91{,}7 kN}{473{,}2 kN}{0{,}19}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\chequeo{EN1, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{91{,}7 kN}{554{,}5 kN}{0{,}17}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
-\chequeo{EN2, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{45{,}9 kN}{255{,}7 kN}{0{,}18}{\okbox}
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
+\chequeo{EN1, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{91{,}7 kN}{556{,}7 kN}{0{,}16}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
-X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{EN3, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{48{,}1 kN}{305{,}5 kN}{0{,}16}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
+\chequeo{EN3, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{48{,}1 kN}{306{,}8 kN}{0{,}16}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{EN2, aplastamiento (J7-1)}{III-5a, lado izquierdo}{43{,}6 kN}{473{,}2 kN}{0{,}09}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}09}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\chequeo{EN2, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{43{,}6 kN}{554{,}5 kN}{0{,}08}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
+\chequeo{EN2, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{43{,}6 kN}{556{,}7 kN}{0{,}08}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{Diagonal 50×50 a EN1, filetes de la ranura}{III-5a}{13{,}1 kN}{183{,}3 kN}{0{,}07}{\okbox}
+\paso{Cuatro filetes de cateto 3 y 100 mm de solape}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= 13{,}1\cdot10^3/(4\cdot100) = 33\ \mathrm{N/mm},\quad U = \boxed{0{,}07}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
 \section{Verificación a fatiga}
 El rango admisible sale del apéndice 3 de AISC 360-22 con $n = 1{,}2\cdot10^6$ ciclos.\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n}\right)^{1/3} \ge F_{TH}\quad\text{(categorías C y E)}\\[2pt]
 F_{SR} &= 690\left(\frac{1{,}5}{n}\right)^{0{,}167} \ge 55\MPa\quad\text{(categoría F)}\\[2pt]
@@ -536,26 +547,26 @@ F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = 
 \paso{Rango y admisible}{Categoría C''. Estados extremos: combinaciones I-2b y I-1a. Control ISO 5049-1 §7: uso 0{,}37.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= -34{,}4 - (-43{,}7) \Rightarrow 9{,}4\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
 \chequeo{Cartela G6, filetes de la cartela al tubo: metal base en el pie del filete transversal}{M169, N14}{9{,}4 MPa}{107 MPa}{0{,}09}{\okbox}
 \paso{Rango y admisible}{Categoría C. Estados extremos: combinaciones I-2b y I-1a. Tensión máxima de servicio: 0{,}28 de $0{,}66F_y$. Control ISO 5049-1 §7: uso 0{,}37.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= -34{,}4 - (-43{,}7) \Rightarrow 9{,}4\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}09}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
-\chequeo{Nervio EN1-N, metal base en el pie del filete al larguero}{caso I}{19{,}4 MPa}{107 MPa}{0{,}18}{\okbox}
-\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 19{,}4\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
-\chequeo{Nervio EN1-N, raíz del filete al larguero}{caso I}{19{,}4 MPa}{55 MPa}{0{,}35}{\okbox}
-\paso{Rango y admisible}{Categoría C''.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 19{,}4\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
-\chequeo{Nervio EN1-N, garganta del filete al larguero}{caso I}{21{,}9 MPa}{71 MPa}{0{,}31}{\okbox}
-\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 21{,}9\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
-\chequeo{EN1, sección neta en el agujero del pasador}{caso I}{7{,}5 MPa}{67 MPa}{0{,}11}{\okbox}
-\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}11}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
-\chequeo{EN2, sección neta en el agujero del pasador}{caso I}{3{,}8 MPa}{67 MPa}{0{,}06}{\okbox}
-\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 3{,}8\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}06}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
-\chequeo{EN1, garganta de los filetes a los tubos}{caso I}{7{,}4 MPa}{71 MPa}{0{,}10}{\okbox}
-\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}4\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
-\chequeo{Bulones M20 de EN2, tracción}{caso I}{33{,}8 MPa}{48 MPa}{0{,}70}{\okbox}
-\paso{Rango y admisible}{Categoría G.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 33{,}8\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}70}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
+\chequeo{EN1, pie del filete sobre el larguero}{caso I}{47{,}5 MPa}{107 MPa}{0{,}44}{\okbox}
+\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 47{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}44}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{EN1, garganta de los filetes a los tubos}{caso I}{6{,}0 MPa}{71 MPa}{0{,}08}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 6{,}0\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{EN1, sección neta en el agujero del pasador}{caso I}{4{,}7 MPa}{67 MPa}{0{,}07}{\okbox}
+\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 4{,}7\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}07}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
+\chequeo{EN2, sección neta en el agujero del pasador}{caso I}{2{,}2 MPa}{67 MPa}{0{,}03}{\okbox}
+\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 2{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}03}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
+\chequeo{EN2, línea del primer bulón}{caso I}{43{,}8 MPa}{149 MPa}{0{,}29}{\okbox}
+\paso{Rango y admisible}{Categoría B.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 43{,}8\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.1}
+\chequeo{Taco EN3-EN2, garganta de los filetes}{caso I}{24{,}2 MPa}{71 MPa}{0{,}34}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 24{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}34}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete)}{caso I}{9{,}7 MPa}{48 MPa}{0{,}20}{\okbox}
+\paso{Rango y admisible}{Categoría G.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 9{,}7\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}20}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
 \section{Supuestos vigentes}\label{sec:sup}
 \begin{table}[H]\centering\footnotesize
 \caption{Supuestos vigentes.}
 \begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
-S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
+S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35; 6~mm en la placa EN1 y 8~mm en el taco & 3, 5, 6 y 8 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
 S-CR24 & Material del pasador $\varnothing 40$ & $F_y \ge 225$ MPa, $F_u \ge 360$ MPa & El CAD no lo indica & a definir\\
 S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar\\
 \bottomrule\end{tabular}\end{table}

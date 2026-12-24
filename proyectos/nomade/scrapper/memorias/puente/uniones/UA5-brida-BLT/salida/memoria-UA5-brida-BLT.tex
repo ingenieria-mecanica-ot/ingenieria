@@ -261,11 +261,11 @@ Verificación & DCR & Estado\\\midrule
 \textbf{Base UT: barrido de la rosca (AISC J4.2)} & 0{,}71 & \cumple\\
 Pared del cordón bajo el nervio G3: plastificación (DG 24 t.~7-2) & 0{,}67 & \cumple\\
 Filetes del nervio G3 contra la placa G (z 6) (AISC J2.4) & 0{,}65 & \cumple\\
+Placa G: flexión en la línea de la cara del cordón (AISC F11) & 0{,}60 & \cumple\\
 Nervio G3 junto a sus filetes (metal base) (AISC J4.2) & 0{,}58 & \cumple\\
 Pared del cordón junto al filete del nervio G3 (AISC J4.2) & 0{,}52 & \cumple\\
 Filetes del nervio G3 contra el cordón (z 6) (AISC J2.4) & 0{,}47 & \cumple\\
-Filete base UT--testera (z 8) (AISC J2.4) & 0{,}19 & \cumple\\
-Fatiga (AISC 360-22, ap.~3): Filetes nervio inferior–placa, garganta & 0{,}51 & \cumple\\
+Fatiga (AISC 360-22, ap.~3): Placa BLT-G a flexión, línea afuera & 0{,}65 & \cumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
 \begin{tabular}{rl}
@@ -426,7 +426,7 @@ Placa G (BLT-G) & $b^G\times h^G\times t^G$ & 300 $\times$ 325 $\times$ 12,7 mm,
  & agujeros & 8 $\times$ Ø22 (estándar para M20) & CAD; AISC t.~J3.3M\\
 Base UT (BLT-UT) & $b^{UT}\times h^{UT}\times t^{UT}$ & 250 $\times$ 275 $\times$ 31,75 mm, roscada M20 & CAD (STEP)\\
  & $F_y^{UT}$ / $F_u^{UT}$ & 345 / 490 MPa (F-36, $16<e\le40$) & Norma: IRAM-IAS U 500-503 t.~1\\
-Bulones & M20$\times$45 10.9 ISO 7412, arandela ISO 7416 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114, D-CR17; ISO 5049-1 t.~14\\
+Bulones & M20$\times$45 10.9 ISO 7412, arandela ISO 7416 (4 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114, D-CR17; ISO 5049-1 t.~14\\
  & $R_m$ / $R_{p0,2}$ & 1000--1200 / 900 MPa & ISO 5049-1 t.~16 (nota)\\
  & pretensado $T_b$ & 179 kN & AISC 360-22 t.~J3.1M; Decisión interna D-126\\
  & fuerza $F$ del control ISO & 155 kN & ISO 5049-1 t.~14\\
@@ -464,7 +464,7 @@ DCR, $U$, $n$ & demanda/capacidad, uso, factor de seguridad global limpio & -- &
 \caption{Resumen (las cuatro bridas juntas, la peor). La fila que gobierna, en negrita.}
 \begin{tabular}{@{}p{7cm}p{2.6cm}p{2.6cm}cc@{}}\toprule
 Verificación & Cláusula & Gobierna & DCR & Estado\\\midrule
-Placa G: flexión en la línea de la cara del cordón & AISC F11 & LC 38 (II) & 0{,}13 & \cumple\\
+Placa G: flexión en la línea de la cara del cordón & AISC F11 & LC 40 (II) & 0{,}60 & \cumple\\
 Pared del cordón bajo el nervio G3: plastificación & DG 24 t.~7-2 & LC 38 (II) & 0{,}67 & \cumple\\
 Filetes del nervio G3 contra la placa G (z 6) & AISC J2.4 & LC 38 (II) & 0{,}65 & \cumple\\
 Nervio G3 junto a sus filetes (metal base) & AISC J4.2 & LC 38 (II) & 0{,}58 & \cumple\\
@@ -503,7 +503,7 @@ T_{5} &= \frac{39{,}65}{8} \\ &\quad + \frac{10{,}468\cdot10^3\cdot215{,}0}{159\
 \paso{Resistencia a tracción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= \phi\,F_{nt}\,A_b = 0{,}75\cdot750\cdot314{,}2 = \boxed{176{,}7\kN}\\[2pt]
 U &= \frac{T_i}{\phi R_n} = \boxed{0{,}118}\quad(\text{sin }\phi:\ 0{,}088),\qquad n = \frac{R_n}{T_i/\nu} = 15{,}1\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.~J3.2; I-UA5-01}
 \chequeo{ISO: tracción adicional del bulón}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$15{,}6\kN$ (sin $\nu$)}{$47{,}0\kN$}{0{,}33}{\okbox}
-\paso{Tracción adicional admisible}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_g &= t_{arand} + t^G = 4{,}1 + 12{,}7 = 16{,}8\mm,\quad l_g/d = 0{,}84\ \Rightarrow\ \phi_{el} = 0{,}423\\[2pt]
+\paso{Tracción adicional admisible}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_g &= t_{arand} + t^G = 4{,}1 + 12{,}7 = 16{,}7\mm,\quad l_g/d = 0{,}83\ \Rightarrow\ \phi_{el} = 0{,}423\\[2pt]
 N_a &= \frac{0{,}12\,R_{p0,2}\,A_s}{\nu_a\,\phi_{el}} = \frac{0{,}12\cdot900\cdot245}{1{,}33\cdot0{,}423} = \boxed{47{,}0\kN}\\[2pt]
 U_{ISO} &= \frac{T_i/\nu}{N_a} = \frac{20{,}77/1{,}33}{47{,}0} = \boxed{0{,}332}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3.2, t.~15; I-UA5-04}
 \chequeo{Bulón: corte}{LC 12 (caso I, $\nu$ = 1{,}50) · Derecha (tensores) · N17}{$9{,}6\kN$}{$106{,}0\kN$}{0{,}09}{\okbox}
@@ -524,18 +524,18 @@ U_{ISO} &= \frac{V_i/\nu}{T_a} = \frac{9{,}37/1{,}33}{25{,}9} = \boxed{0{,}272}\
 \chequeo{Placa G: aplastamiento y desgarro}{LC 8 (caso I, $\nu$ = 1{,}50) · Derecha (tensores) · N17}{$9{,}4\kN$}{$80{,}8\kN$}{0{,}12}{\okbox}
 \paso{Resistencia del agujero más exigido}{En la base UT la fuerza pasa por la rosca (31,75 mm de F-36); la placa G, más delgada y de menor $F_u$, gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_c &= 19{,}6\mm\quad(\text{en la dirección de }V_i)\\[2pt]
 R_n &= \min(2{,}4\,d\,t^G F_u^G;\ 1{,}2\,l_c\,t^G F_u^G) = \min(219{,}5\kN;\ 107{,}7\kN)\\[2pt]
-\phi R_n &= 0{,}75\,R_n = \boxed{80{,}8\kN},\qquad U = \frac{9{,}39}{80{,}8} = \boxed{0{,}116}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11 (J3-6a, J3-6c); I-UA5-07}
+\phi R_n &= 0{,}75\,R_n = \boxed{80{,}8\kN},\qquad U = \frac{9{,}39}{80{,}8} = \boxed{0{,}116}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11 (J3-6a, J3-6c)}
 \chequeo{Placa G: corte de la sección bruta}{LC 12 (caso I, $\nu$ = 1{,}50) · Derecha (tensores) · N17}{$73{,}0\kN$}{$537{,}2\kN$}{0{,}14}{\okbox}
 \paso{Fluencia por corte}{Fuerza en el plano completa contra el ancho menor de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 1{,}00\cdot0{,}60\,F_y^G\,A_{gv} = 0{,}60\cdot235\cdot(300\cdot12{,}7) = \boxed{537{,}2\kN}\\[2pt]
 U &= \frac{\sqrt{V_u^2+V_v^2}}{\phi R_n} = \frac{73{,}0}{537{,}2} = \boxed{0{,}136}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3)}
-\chequeo{Placa G: flexión}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$1{,}010\kNm$}{$8{,}014\kNm$}{0{,}13}{\okbox}
-\paso{Momento en la línea de la cara del cordón (inferior)}{Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\prime}$: AISC DG 24, notación de la palanca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b'_i &= b_i - \tfrac{d}{2} = b_i - 10\mm,\qquad M_f = \textstyle\sum T_i\,b'_i\\[2pt]
-b_{ef} &= \min(2\,b\,n;\ s + 2\,b;\ L) = \min(140;\ 163;\ 300) = 140\mm\\[2pt]
-M_f &= \boxed{1{,}010\kNm}\\[2pt]
-\phi M_n &= 0{,}90\,F_y^G\,S_T = 0{,}90\cdot235\cdot37{,}9\cdot10^3 = \boxed{8{,}014\kNm}\\[2pt]
-U &= \frac{M_f}{\phi M_n} = \boxed{0{,}126}\quad(\text{sin }\phi:\ 0{,}113),\qquad n = 11{,}72\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (F11-1: $Z=1{,}5\,S$); I-UA5-05; Supuesto S-UA5-04}
+\chequeo{Placa G: flexión}{LC 40 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$0{,}720\kNm$}{$1{,}194\kNm$}{0{,}60}{\okbox}
+\paso{Momento en la línea de la cara del cordón (exterior)}{Franja de G fuera de la cara del cordón, en voladizo, cargada por los bulones de esa franja; $b$ = distancia de la fila más alejada a la línea, $n$ = bulones de esa fila, $s$ = separación entre ellos, $L$ = lado de la placa. Brazo $b^{\prime}$: AISC DG 24, notación de la palanca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b'_i &= b_i - \tfrac{d}{2} = b_i - 10\mm,\qquad M_f = \textstyle\sum T_i\,b'_i\\[2pt]
+b_{ef} &= \min(2\,b\,n;\ s + 2\,b;\ L) = \min(140;\ 215;\ 325) = 140\mm\\[2pt]
+M_f &= \boxed{0{,}720\kNm}\\[2pt]
+\phi M_n &= 0{,}90\,F_y^G\,\frac{b_{ef}\,(t^G)^2}{4} = 0{,}90\cdot235\cdot\frac{140\cdot12{,}7^2}{4} = \boxed{1{,}194\kNm}\\[2pt]
+U &= \frac{M_f}{\phi M_n} = \boxed{0{,}603}\quad(\text{sin }\phi:\ 0{,}543),\qquad n = 2{,}45\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 (F11-1: $Z=1{,}5\,S$); I-UA5-05; Supuesto S-UA5-04}
 \chequeo{Nervio G3 inferior: filetes contra la placa G}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$599\,N/mm$}{$916\,N/mm$}{0{,}65}{\okbox}
-\paso{Fuerza y momento que toma el nervio}{Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z &= \textstyle\sum T_i = 40{,}4\kN,\qquad M = \sum T_i\,b_i = 1{,}415\kNm\end{aligned}$\par\vspace{2pt}}{I-UA5-06}
+\paso{Fuerza y momento que toma el nervio}{Bulones de la franja del nervio; $b_i$ es la distancia del bulón a la cara del cordón. Todo el momento se asigna al nervio, del lado seguro para sus filetes y para la pared del cordón. La placa sola, sin contar el nervio, también resiste ese momento: 0,85 en régimen plástico (F11-1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_z &= \textstyle\sum T_i = 40{,}4\kN,\qquad M = \sum T_i\,b_i = 1{,}415\kNm\end{aligned}$\par\vspace{2pt}}{I-UA5-06}
 \paso{Fuerza por largo en los dos filetes contra G}{$c$ es el recorte de 15 mm; $e_c$, el centro del filete medido desde el cordón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_p &= H - c = 45\mm,\qquad e_c = \tfrac{H+c}{2} = 37{,}5\mm\\[2pt]
 q_p &= \frac{F_z}{2L_p} + \frac{|M - F_z\,e_c|}{2\,L_p^2/6} = \boxed{599\,\mathrm{N/mm}}\\[2pt]
 \phi R_n &= 0{,}75\cdot0{,}60\cdot480\cdot0{,}707\cdot6 = 916\,\mathrm{N/mm},\qquad U = \boxed{0{,}653}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4)}
@@ -552,13 +552,13 @@ U &= \frac{R}{\phi R_n} = \boxed{0{,}674}\qquad(\phi = 1{,}00)\end{aligned}$\par
 \chequeo{Base UT: flexión junto al filete}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$1{,}213\kNm$}{$14{,}594\kNm$}{0{,}08}{\okbox}
 \paso{Franja entre el filete del borde y la fila vecina}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_f &= \textstyle\sum T_i\,e = 1{,}213\kNm,\qquad e = 30{,}0\mm,\quad b_{ef} = 4\,e\,n = 186\mm\\[2pt]
 \phi M_n &= 0{,}90\,F_y^{UT}\frac{b_{ef}(t^{UT})^2}{4} = 0{,}90\cdot345\cdot\frac{186\cdot31{,}75^2}{4} = 14{,}59\kNm,\qquad U = \boxed{0{,}083}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; I-UA5-05}
-\chequeo{Base UT: barrido de la rosca}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$199{,}8\kN$}{$281{,}2\kN$}{0{,}71}{\okbox}
+\chequeo{Base UT: barrido de la rosca}{LC 38 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$199{,}8\kN$}{$282{,}5\kN$}{0{,}71}{\okbox}
 \paso{Área de barrido de la rosca interior}{Superficie cilíndrica de diámetro $d$ por donde se cortarían los filetes de la base.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}D_2 &= d - 0{,}6495\,P = 20 - 0{,}6495\cdot2{,}5 = 18{,}376\mm\\[2pt]
-L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4{,}1 - 12{,}7 - 2\cdot2{,}5 = 23{,}20\mm\\[2pt]
-A_{sn} &= \pi\,d\,L_e\,\frac{P/2 + (d-D_2)\tan30^\circ}{P} = \pi\cdot20\cdot23{,}20\cdot\frac{2{,}187}{2{,}5} = \boxed{1\,275\,\mathrm{mm^2}}\end{aligned}$\par\vspace{2pt}}{Perfil básico de la rosca métrica (designación M20$\times$2,5); I-UA5-03; Decisión interna D-114}
-\paso{Resistencia al barrido}{Lado seguro: toda la tracción externa se suma al pretensado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u^{UT}A_{sn} = 0{,}75\cdot0{,}60\cdot490\cdot1\,275 = \boxed{281{,}2\kN}\\[2pt]
-U &= \frac{T_b+T_i}{\phi R_n} = \frac{179 + 20{,}77}{281{,}2} = \boxed{0{,}710},\qquad n = 2{,}5\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4)}
-\paso{Jerarquía: el bulón rompe antes que la rosca de la base}{Ni con el apriete máximo ni con la rotura del bulón se barre la rosca de la base; la testera no trabaja como tuerca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_s R_{m,\text{máx}} &= 245\cdot1200 = 294{,}0\kN,\qquad 0{,}60\,F_u^{UT}A_{sn} = 375{,}0\kN\\[2pt]
+L_e &= L - t_{ar} - t^{G} - 2P = 45 - 4 - 12{,}7 - 2\cdot2{,}5 = 23{,}30\mm\\[2pt]
+A_{sn} &= \pi\,d\,L_e\,\frac{P/2 + (d-D_2)\tan30^\circ}{P} = \pi\cdot20\cdot23{,}30\cdot\frac{2{,}187}{2{,}5} = \boxed{1\,281\,\mathrm{mm^2}}\end{aligned}$\par\vspace{2pt}}{Perfil básico de la rosca métrica (designación M20$\times$2,5); I-UA5-03; Decisión interna D-114}
+\paso{Resistencia al barrido}{Lado seguro: toda la tracción externa se suma al pretensado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}60\,F_u^{UT}A_{sn} = 0{,}75\cdot0{,}60\cdot490\cdot1\,281 = \boxed{282{,}5\kN}\\[2pt]
+U &= \frac{T_b+T_i}{\phi R_n} = \frac{179 + 20{,}77}{282{,}5} = \boxed{0{,}707},\qquad n = 2{,}5\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-4)}
+\paso{Jerarquía: el bulón rompe antes que la rosca de la base}{Ni con el apriete máximo ni con la rotura del bulón se barre la rosca de la base; la testera no trabaja como tuerca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_s R_{m,\text{máx}} &= 245\cdot1200 = 294{,}0\kN,\qquad 0{,}60\,F_u^{UT}A_{sn} = 376{,}6\kN\\[2pt]
 \frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}A_{sn}} &= \boxed{0{,}78} < 1,\qquad L_{e,\text{mín}} = \frac{A_sR_{m,\text{máx}}}{0{,}60F_u^{UT}\pi d\,(\ldots)/P} = 18{,}2\mm\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.~16 (nota); criterio del subproyecto: la rosca no se barre}
 \chequeo{Filete base UT--testera}{LC 39 (caso II, $\nu$ = 1{,}33) · Derecha (tensores) · N17}{$227\,N/mm$}{$1\,222\,N/mm$}{0{,}19}{\okbox}
 \paso{Fuerza por unidad de largo (método elástico)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\mathbf{q}(\mathbf{r}) &= \frac{\mathbf{F}}{L} + \mathbf{J}^{-1}\mathbf{M}_c\times\mathbf{r},\qquad L = 796\mm\\[2pt]
@@ -576,7 +576,7 @@ Separación mínima entre centros & 60{,}0 mm & $\ge 3d$ = 60 mm (preferida; mí
 Distancia a borde mínima (G / UT) & 30{,}0 / 30{,}0 mm & $\ge$ 26 mm & AISC J3.5, t.~J3.4M\\
 Distancia a borde máxima (G) & 80{,}0 mm & $\le\min(12t;\,150)$ = 150 mm & AISC J3.6\\
 Cateto del filete base--testera & 8 mm & $\ge$ 6 mm (alma 15,9 mm); $\le t-2$ & AISC t.~J2.4, J2.2b\\
-Punta del bulón al fondo de la base & 3{,}55 mm & $>0$: el bulón no sobresale; la testera no se agujerea & Decisión interna D-114\\
+Punta del bulón al fondo de la base & 3{,}45 mm & $>0$: el bulón no sobresale; la testera no se agujerea & Decisión interna D-114\\
 \bottomrule\end{tabular}\end{table}
 \section{Verificación a fatiga}\label{sec:fat}
 \textbf{Criterios de cálculo}
@@ -625,7 +625,7 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \fill[red!75!black] (7.17,0.00) circle (1.3pt);
 \fill[red!75!black] (7.17,0.22) circle (1.3pt);
 \fill[red!75!black] (7.17,0.00) circle (1.3pt);
-\fill[red!75!black] (7.17,0.41) circle (1.3pt);
+\fill[red!75!black] (7.17,3.42) circle (1.3pt);
 \fill[red!75!black] (7.17,0.73) circle (1.3pt);
 \fill[red!75!black] (1.67,2.69) circle (1.3pt);
 \fill[red!75!black] (1.67,3.12) circle (1.3pt);
@@ -642,7 +642,8 @@ $\kappa$ & --- & Tensión mínima sobre máxima, con signo & ISO 5049-1 §7\\
 \caption{Resumen de fatiga (MPa). \emph{Quieto}: rango con el carro en una misma posición. \emph{ISO}: uso del control.}
 \begin{tabular}{@{}p{5.6cm}ccrrrrcc@{}}\toprule
 Lugar & Caso & Cat. & $f_{SR}$ & Quieto & $n_{SR}$ & $F_{SR}$ & DCR & ISO\\\midrule
-\textbf{Filetes nervio inferior–placa, garganta} & 8.2 & F & 55 & 9 & $1{,}05\cdot10^5$ & 107 & 0{,}51 & 0{,}72\\
+\textbf{Placa BLT-G a flexión, línea afuera} & 5.7 & C & 69 & 19 & $1{,}2\cdot10^6$ & 107 & 0{,}65 & 1{,}57\\
+Filetes nervio inferior–placa, garganta & 8.2 & F & 55 & 9 & $1{,}05\cdot10^5$ & 107 & 0{,}51 & 0{,}72\\
 Filetes nervio exterior–placa, garganta & 8.2 & F & 36 & 10 & $1{,}2\cdot10^6$ & 71 & 0{,}51 & 0{,}45\\
 Nervio exterior junto a la placa, raíz & 5.7 & C$''$ & 24 & 7 & $1{,}2\cdot10^6$ & 48 & 0{,}50 & 0{,}55\\
 Nervio inferior junto a la placa, raíz & 5.7 & C$''$ & 21 & 7 & $1{,}2\cdot10^6$ & 48 & 0{,}43 & 0{,}49\\
@@ -653,12 +654,17 @@ Filete base–testera, garganta & 8.2 & F & 15 & 4 & $1{,}2\cdot10^6$ & 71 & 0{,
 Bulón a tracción & 8.5 & G & 10 & 1 & $1{,}2\cdot10^6$ & 48 & 0{,}21 & ---\\
 Nervio inferior junto a la placa, pie & 5.7 & C & 21 & 7 & $1{,}2\cdot10^6$ & 107 & 0{,}20 & 0{,}49\\
 Base BLT-UT a flexión & 5.7 & C & 9 & 2 & $1{,}2\cdot10^6$ & 107 & 0{,}08 & 0{,}25\\
-Placa BLT-G a flexión, línea afuera & 5.7 & C & 7 & 2 & $1{,}2\cdot10^6$ & 107 & 0{,}06 & 0{,}16\\
 Placa BLT-G a flexión, línea abajo & 5.7 & C & 6 & 2 & $1{,}2\cdot10^6$ & 107 & 0{,}06 & 0{,}14\\
 Placa BLT-G a flexión, línea adentro & 5.7 & C & 5 & 2 & $1{,}2\cdot10^6$ & 107 & 0{,}04 & 0{,}10\\
 Placa BLT-G a flexión, línea arriba & 5.7 & C & 3 & 2 & $1{,}2\cdot10^6$ & 107 & 0{,}02 & 0{,}06\\
 \bottomrule\end{tabular}\end{table}
-\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0{,}66\,F_y} &= 0{,}351 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{|f|_{máx}}{0{,}66\,F_y} &= 0{,}630 \le 1\end{aligned}$\par\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}Tensión pico del metal base: AISC 360-22, ap. 3, 3.1}\par
+\chequeo{Placa BLT-G a flexión, línea afuera}{instancia N17, variante tensores}{$69{,}0\MPa$}{$106{,}8\MPa$}{0{,}65}{\okbox}
+\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 97{,}7\MPa,\quad f_{mín} = 28{,}7\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
+\paso{Rango y ciclos}{Estados: Derecha, LC~13; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 69{,}0\MPa,\quad f_{SR,quieto} = 18{,}6\MPa = 0{,}27\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango admisible, categoría C (caso 5.7)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{4{,}40}{1{,}2\cdot10^6}\right)^{0{,}333} = \boxed{106{,}8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}
+\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{69{,}0}{106{,}8} = \boxed{0{,}65}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
+\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}29,\quad \sigma_D = 62{,}4\MPa,\quad U_{ISO} = \frac{97{,}7}{62{,}4} = 1{,}57\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Filetes nervio inferior–placa, garganta}{instancia N17, variante tensores}{$54{,}7\MPa$}{$107{,}1\MPa$}{0{,}51}{\okbox}
 \paso{Tensión en los dos estados}{Tensión en la garganta del filete, en la esquina más exigida de la sección eficaz.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f &= \frac{1}{\nu}\left(\frac{P}{t_w l_e} \pm \frac{M_{ip}}{S_{ip}} \pm \frac{M_{op}}{S_{op}}\right)\\[2pt]
 f_{máx} &= 81{,}6\MPa,\quad f_{mín} = 26{,}9\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5 y ap. 3, 3.3(b)}
@@ -671,12 +677,6 @@ f_{máx} &= 81{,}6\MPa,\quad f_{mín} = 26{,}9\MPa\end{aligned}$\par\vspace{2pt}
 \paso{Rango y ciclos}{Estados: Derecha, LC~13; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 24{,}2\MPa,\quad f_{SR,quieto} = 6{,}5\MPa = 0{,}27\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
 \paso{Rango admisible, categoría C$''$ (caso 5.7)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{FIL} &= \frac{0{,}103 + 1{,}24\,(w/t_p)}{t_p^{0{,}167}} = \frac{0{,}103 + 1{,}24\cdot6{,}0/12{,}70}{12{,}70^{0{,}167}} = 0{,}451 \le 1\\[2pt]F_{SR} &= 6900\,R_{FIL}\left(\frac{4{,}4}{n_{SR}}\right)^{0{,}333} = \boxed{48{,}1\MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-5M y A-3-6M}
 \paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{24{,}2}{48{,}1} = \boxed{0{,}50}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
-\paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}29,\quad \sigma_D = 62{,}4\MPa,\quad U_{ISO} = \frac{34{,}3}{62{,}4} = 0{,}55\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
-\chequeo{Nervio exterior junto a la placa, pie}{instancia N17, variante tensores}{$24{,}2\MPa$}{$106{,}8\MPa$}{0{,}23}{\okbox}
-\paso{Tensión en los dos estados}{Tensión normal elástica en el mismo punto, con las fuerzas de la sección de demanda divididas por $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{máx} &= 34{,}3\MPa,\quad f_{mín} = 10{,}1\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.2}
-\paso{Rango y ciclos}{Estados: Derecha, LC~13; Derecha (posición simétrica), LC~11.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_{SR} &= 24{,}2\MPa,\quad f_{SR,quieto} = 6{,}5\MPa = 0{,}27\,f_{SR}\ \Rightarrow\ n_{SR} = 1{,}2\cdot10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\paso{Rango admisible, categoría C (caso 5.7)}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} = 6900\left(\frac{4{,}40}{1{,}2\cdot10^6}\right)^{0{,}333} = \boxed{106{,}8\MPa} \ge F_{TH} = 69\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, ec. A-3-1M y tabla A-3.1}
-\paso{Uso}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{f_{SR}}{F_{SR}} = \frac{24{,}2}{106{,}8} = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.3}
 \paso{Control ISO 5049-1}{Informativo: no rige.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\kappa &= 0{,}29,\quad \sigma_D = 62{,}4\MPa,\quad U_{ISO} = \frac{34{,}3}{62{,}4} = 0{,}55\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.3, tablas~20 y 21, clase C}
 \chequeo{Bulón a tracción}{instancia N17, variante tensores}{$9{,}9\MPa$}{$48{,}0\MPa$}{0{,}21}{\okbox}
 \paso{Tensión en los dos estados}{Tracción de cada bulón por la fuerza cíclica, tomada al 20\,\% por ser una junta pretensada; se usa la tracción total, con la carga permanente incluida, como rango; $A_t$ es el área neta de la rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_t &= \frac{\pi}{4}(20 - 0{,}9382\cdot2{,}5)^2 = 245\,\mathrm{mm^2}\\[2pt]
@@ -701,7 +701,7 @@ S-UA5-06 & Medidas del nervio G3 & 60 $\times$ 120 $\times$ 12,7 mm, recorte 15 
 \begin{enumerate}[nosep]
 \item Agregar al CAD los dos nervios BLT-G3 por brida (8 en total).
 \item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
-\item Compra: la caña lisa del bulón no puede pasar de 16,8~mm bajo la cabeza (arandela más placa G). La ISO 7412:1984 (t.~1) da 36~mm de rosca para M20, o sea 9~mm de caña o menos en el M20$\times$45. La tabla empieza en el largo 55: el largo 45 se pide como especial, con esa rosca.
+\item Compra: la caña lisa del bulón no puede pasar de 16,7~mm bajo la cabeza (arandela más placa G). La ISO 7412:1984 (t.~1) da 36~mm de rosca para M20, o sea 9~mm de caña o menos en el M20$\times$45. La tabla empieza en el largo 55: el largo 45 se pide como especial, con esa rosca.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
 \item Los filetes de las cartelas sobre la placa G dependen del reparto adoptado en la memoria del nudo NS-8 (interpretaciones I-H1 e I-H4).
 \item Revisión independiente (normas de trabajo §15).

@@ -32,7 +32,7 @@ G = dict(
     # cordón 120×120: eje y_STEP −975 (12,5 mm debajo del centro del grupo)
     eje_cordon=(-750.0, -975.0),
     # bulón M20×45 10.9 ISO 7412 + arandela ISO 7416 (4,1 mm); cabeza en z −10167,05 (D-114)
-    d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.1, t_web=15.9,
+    d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.0, t_web=15.9,
     # cartelas (½″): G1 horizontal (cruz de piso), G2 vertical (Pratt). Borde soldado a G en z −10183,55
     # tramo del borde de cada cartela que apoya sobre G (G1 sobresale de G hasta x −526,89; G2 hasta y −669,98)
     G1=dict(t=12.7, y=-975.0, x=(-680.0, -600.0), x_fin=-526.89),
@@ -170,7 +170,7 @@ EJE_V = G['eje_cordon'][1] - G['C'][1]       # eje del cordón respecto del cent
 NV = dict(t=12.7, H=60.0, L=120.0, c=15.0, fin=20.0, h=6.0)
 NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'] - (NV['L'] - NV['fin']) / NV['H'] * NV['c'])
 T_CORD = 0.93 * 6.35                        # pared del cordón (AISC B4.2)
-RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']), afuera=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]
+RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]; en la línea exterior los bulones quedan fuera de la franja del nervio y se cuenta la placa sola
 
 
 def modulo(beff, t, hr, tr):
@@ -218,7 +218,7 @@ def flex_G(T):
 
 
 def nervio(T, lin, fo=0.0):
-    """Nervio G3 bajo la línea `lin`: toma toda la fuerza de los bulones de su franja (camino único, I-UA5-07). Fuerzas por largo [N/mm].
+    """Nervio G3 bajo la línea `lin`: toma toda la fuerza de los bulones de su franja (camino único, I-UA5-06). Fuerzas por largo [N/mm].
     qc: filetes contra el cordón (Fz paralela, M normal); qp: filetes contra la placa G; pared: par M en dos medios largos."""
     pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']]); Tp = np.maximum(T, 0.0)
     b = EJE_V - BT / 2 - pv if lin == 'abajo' else -BT / 2 - pu; m = b > 1e-6
