@@ -144,7 +144,7 @@ def escribir(L):
            'S-UA4-2 (superficies de contacto limpias, clase A), S-UA4-3 (perfil básico de la rosca M20), '
            'S-UA4-4 (rosca de R en todo su espesor); interpretaciones I-UA4-1 a I-UA4-8 a aprobar.')
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
-              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN; barras M641 y M643', 'STEP 10.03 del 7 dic 2026',
+              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN; barras M641 y M643', 'STEP 10.03 del 24 dic 2026',
               'puente/uniones/UA4-empalme-BPJ/calc.py', sup)
 
     def A(x):
@@ -156,7 +156,7 @@ def escribir(L):
 Se verifica a resistencia el empalme del riel HEB 120 en la unión central desmontable del puente recuperador (UA-4). Hay dos empalmes iguales, uno por riel (modelo estructural: $x = 0$, $y = 2200$, $z = \pm750$~mm).
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} chapa interior BPJ-R de 1~1/4$''$ (31,75~mm), F-36, roscada M20; chapa exterior BPJ-P de 3/8$''$ (9,53~mm), F-24; alma del HEB 120; 3 bulones M20$\times$50 10.9 EN~14399-4 (sistema HV) por lado.
+\item \textbf{Piezas:} chapa interior BPJ-R de 1~1/4$''$ (31,75~mm), F-36, roscada M20; chapa exterior BPJ-P de 3/8$''$ (9,53~mm), F-24; alma del HEB 120; 3 bulones M20$\times$50 10.9 ISO~7412 por lado.
 \item \textbf{Funcionamiento:} los extremos de los dos rieles quedan a tope (contacto) y transmiten el axil y la flexión; las chapas y los bulones transmiten el corte y la torsión y mantienen los extremos alineados.
 \item \textbf{Modos de falla:} contacto (descompresión y aplastamiento), bulón (corte, tracción, combinados, deslizamiento), aplastamiento y desgarro en cada chapa, chapas (corte, flexión, tracción, bloque de corte), sección neta del riel, barrido de rosca en R, separaciones y bordes, exigencias de AISC J1.4(b).
 \item \textbf{Fuera del alcance:} la fatiga de la unión; el riel fuera de la zona del empalme (memoria de barras), las demás uniones de la unión central (UA-1 a UA-3) y el macizo de 2~1/4$''$.
@@ -185,7 +185,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
 \item Esfuerzos del modelo estructural tal cual, en el extremo de la barra del riel que llega a la junta; cada chequeo con una sola combinación y posición del carro (la de mayor relación). \hfill\textit{Decisión interna D-46, D-68}
 \item Corridas V23 del modelo en sus dos variantes, tensores y pistón, con 7 posiciones del carro. Cada chequeo usa una sola corrida; se informa la que gobierna. \hfill\textit{Decisión interna D-129}
 \item Rieles a tope, sin luz entre extremos (STEP: los dos terminan en el mismo plano). El contacto se garantiza en fabricación. \hfill\textit{Decisión interna D-14, D-116}
-\item Bulones M20$\times$50 10.9 EN~14399-4 con arandela EN~14399-6, pretensados a $T_p = 179$~kN (AISC 360-22 t.~J3.1M) con apriete controlado. \hfill\textit{Decisión interna D-114, D-126}
+\item Bulones M20$\times$50 10.9 ISO~7412 con arandela ISO~7416, pretensados a $T_p = 179$~kN (AISC 360-22 t.~J3.1M) con apriete controlado. \hfill\textit{Decisión interna D-114, D-126}
 \item Roscas: el barrido nunca se acepta; se verifica que el bulón rompa antes que la rosca de la chapa, con el área nominal. \hfill\textit{Decisión interna (criterio del subproyecto)}
 \end{enumerate}
 
@@ -205,7 +205,7 @@ IRAM-IAS U 500-503:2012 & t.~1 & F-36 de 16 a 40~mm\\
     # ---------- 3. datos
     g = C
     A(r"""\section{Datos de entrada}
-La geometría sale del STEP del CAD (7 dic 2026), medida sobre los sólidos (\texttt{step\_bpj.py} $\rightarrow$ \texttt{geometria.json}). Las cotas se dan desde la junta y desde los bordes de las piezas.
+La geometría sale del STEP del CAD (24 dic 2026), medida sobre los sólidos (\texttt{step\_bpj.py} $\rightarrow$ \texttt{geometria.json}). Las cotas se dan desde la junta y desde los bordes de las piezas.
 """)
     A(esquema())
     A(tabla('Pieza & Dato & Valor & Origen', [

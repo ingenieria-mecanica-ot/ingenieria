@@ -6,7 +6,7 @@ Unidades internas: N, mm, MPa (N·mm para momentos). RISA entrega kN y kN·m.
 Fuentes:
   - Geometría: STEP 10.03 (7 dic 2026): contornos de puente/lib/step_chapas.json (BSR-G, BSR-UT, BSR-G-G1, N1),
     caja orientada del tubo «Refuerzo 80x80x6.35» (step_solidos.json) y caras cilíndricas de agujeros y bulones
-    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón M20×60 en el STEP, arandela de 4 mm; bulón adoptado M20×45 EN 14399-4, D-114).
+    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón M20×60 en el STEP, arandela de 4 mm; bulón adoptado M20×45 ISO 7412, D-114).
   - Esfuerzos: RISA V19_Roz (estática, LC 8–68 y 97–132) y V19_V2 (fatiga, LC 8–17 ÷ 1,5); extremo J de las barras
     M265 (nudo N4) y M272 (nudo N3), grupo «1_Refuerzo Puente C80», con puente/lib/nudo.py.
   - Normas leídas en la sesión (15 dic 2026): AISC 360-22 D2, t.D3.1 (caso 5), F11, J2.2b (t.J2.4), J2.4 (J2-4, t.J2.5),
@@ -35,7 +35,7 @@ N_B = len(BUL)
 T_G, T_UT, T_G1, T_N1, T_ARAND = 12.70, 31.75, 12.69, 12.69, 4.0  # espesores medidos (STEP)
 T_TAPA = 15.9                             # tapa de la testera bajo UT (STEP: y −790,9 a −775,0)
 G_HALF, G_R = 110.0, 31.75                # G y UT: 220 × 220 con esquinas R 31,75 (centros de arco a ±78,25)
-LB = 45.0                                 # largo del bulón bajo cabeza: M20×45 EN 14399-4 (D-114)
+LB = 45.0                                 # largo del bulón bajo cabeza: M20×45 ISO 7412 (D-114)
 PROTR = LB - T_ARAND - T_G - T_UT         # negativo: la punta queda dentro de UT y la tapa de la testera no se agujerea
 L_E = LB - T_ARAND - T_G - 2 * P_ROSCA    # engrane: largo dentro de UT menos un paso de entrada y uno de punta
 LG = T_ARAND + T_G                        # largo de apriete: arandela + G (la rosca resiste en UT)

@@ -187,7 +187,7 @@ def main():
     Umax = filas[0][2]
     port = [(f[1], f[2], f[2] == Umax) for f in filas[:6]]
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
-              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 7 dic 2026 (10.03 - Scrapper)',
+              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP del 24 dic 2026 (10.03 - Scrapper)',
               'memorias/puente/uniones/UA6-brida-BS/calc.py',
               'S-UA6-01 (largo de la caña del bulón), '
               'S-T07 (material de la testera), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo); '
@@ -198,7 +198,7 @@ def main():
 Se verifica a resistencia la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 EN 14399-4 (sistema HV) con arandela EN 14399-6 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
+\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 ISO 7412 con arandela ISO 7416 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
 \item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera con su metal base.
 \item \textbf{Fuera del alcance:} la fatiga de la unión; los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
 \end{itemize}
@@ -239,7 +239,7 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 
     # 3 datos de entrada
     d.add(r"""\section{Datos de entrada}
-La geometría se mide en el STEP del CAD (7 dic 2026): contornos de chapa, agujeros (caras cilíndricas) y sólidos de bulones y arandelas. Las cuatro bridas son simétricas; se acota la de $x<0$, $z<0$ del STEP. Los ejes de la columna, la cruz vertical, el saliente y el cordón se cortan en el punto de trabajo (WP), que corresponde al nudo del modelo.
+La geometría se mide en el STEP del CAD (24 dic 2026): contornos de chapa, agujeros (caras cilíndricas) y sólidos de bulones y arandelas. Las cuatro bridas son simétricas; se acota la de $x<0$, $z<0$ del STEP. Los ejes de la columna, la cruz vertical, el saliente y el cordón se cortan en el punto de trabajo (WP), que corresponde al nudo del modelo.
 \begin{figure}[H]\centering
 """ + planta() + r"""
 \caption{BS-G en planta: bulones, columna (CT), cartelas G1 y G2 y rigidizadores N1 en corte. Cotas en mm desde los bordes.}\end{figure}
@@ -449,7 +449,7 @@ Las tres barras que llegan a la brida (columna, cruz vertical y saliente) están
     # 8 supuestos
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', [
         r'S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
-        r'S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45; a confirmar con el certificado del lote & a verificar',
+        r'S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & ISO 7412:1984 t.~1: M20 con 36~mm de rosca, caña de 9~mm o menos en el M20$\times$45; a confirmar con el certificado del lote & a verificar',
         r'S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar',
         r'S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar',
         r'S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0,8) & Modelo estructural & a verificar'],

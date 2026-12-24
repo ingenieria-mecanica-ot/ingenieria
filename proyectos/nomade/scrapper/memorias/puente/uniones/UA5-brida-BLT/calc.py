@@ -2,7 +2,7 @@
 
 Unidades: N, mm, MPa internamente; kN y kN·m en los reportes. Esfuerzos de RISA tal cual (D-46), ×ν (D-65/D-66).
 Rige AISC 360-22 (D-97/D-98) para resistencias; ISO 5049-1:1994 de control (×ν contra resistencia sin dividir) y
-para la fatiga (§7, clase C). Geometría medida del STEP del 7 dic 2026 (ver GEOM).
+para la fatiga (§7, clase C). Geometría medida del STEP del 24 dic 2026 (ver GEOM).
 Uso: python3 calc.py  -> escribe resultados.json (lo lee memoria.py).
 """
 import json, math, sys
@@ -31,7 +31,7 @@ G = dict(
             (-46.27, -107.5), (46.27, -107.5), (-46.27, 107.5), (46.27, 107.5)],
     # cordón 120×120: eje y_STEP −975 (12,5 mm debajo del centro del grupo)
     eje_cordon=(-750.0, -975.0),
-    # bulón M20×45 10.9 EN 14399-4 (HV) + arandela EN 14399-6 (4,1 mm); cabeza en z −10167,05 (D-114)
+    # bulón M20×45 10.9 ISO 7412 + arandela ISO 7416 (4,1 mm); cabeza en z −10167,05 (D-114)
     d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.1, t_web=15.9,
     # cartelas (½″): G1 horizontal (cruz de piso), G2 vertical (Pratt). Borde soldado a G en z −10183,55
     # tramo del borde de cada cartela que apoya sobre G (G1 sobresale de G hasta x −526,89; G2 hasta y −669,98)

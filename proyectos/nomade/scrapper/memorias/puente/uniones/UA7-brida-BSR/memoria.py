@@ -367,7 +367,7 @@ REF = {'B1': 'J3.7', 'B2': 'J3.7', 'B3': 'J3.8', 'B4': 'J3.9, J3.10', 'B5': 'J3.
        'I1': 'ISO §6.3'}
 
 SUPUESTOS = [
-    r'S-UA7-1 & Caña lisa del bulón & $\le l_g = 16{,}7$~mm; EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45 & Proveedor (certificado del lote) & a verificar',
+    r'S-UA7-1 & Caña lisa del bulón & $\le l_g = 16{,}7$~mm; ISO 7412:1984 t.~1: M20 con 36~mm de rosca, caña de 9~mm o menos en el M20$\times$45 & Proveedor (certificado del lote) & a verificar',
     r'S-UA7-3 & Ranura del tubo & espesor de G1 + 2~mm & CAD (la ranura no está modelada) & a verificar',
     r'S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
@@ -394,7 +394,7 @@ def main():
     port = [(f"Resistencia (AISC 360-22): {NOMBRES[k]}", E[k]['dcr'], k == orden[0]) for k in orden[:5] if k != 'I1']
     port.append(("Control ISO 5049-1 §6.3: deslizamiento", E['I1']['dcr'], False))
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
-              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP 10.03 del 7 dic 2026',
+              'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN', 'STEP 10.03 del 24 dic 2026',
               'memorias/puente/uniones/UA7-brida-BSR/calc.py',
               'S-UA7-1 (caña lisa del bulón), S-UA7-3 (ranura del tubo), '
               'S-UA7-4 (filete base--testera), S-U08 (análisis directo).')
@@ -403,7 +403,7 @@ def main():
 Se verifica la unión abulonada entre el refuerzo diagonal de extremo del puente (tubo 80$\times$80$\times$6,35, grupo «1\_Refuerzo Puente C80» del modelo) y la testera.
 Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M272, nudos N901 y N902; STEP: $x$ = 1212, $z = \pm10\,369$).
 
-\textbf{Piezas.} Base UT 1¼″ (31,75~mm) roscada, F-36, soldada a la tapa de la testera. Placa G ½″ con cartela G1 y dos rigidizadores N1, F-24, soldada al tubo. Seis bulones M20$\times$45 10.9 EN~14399-4 (sistema HV) con arandela EN~14399-6, roscados en UT (Decisión interna D-114); la punta queda dentro de UT y la tapa de la testera no se agujerea.
+\textbf{Piezas.} Base UT 1¼″ (31,75~mm) roscada, F-36, soldada a la tapa de la testera. Placa G ½″ con cartela G1 y dos rigidizadores N1, F-24, soldada al tubo. Seis bulones M20$\times$45 10.9 ISO~7412 con arandela ISO~7416, roscados en UT (Decisión interna D-114); la punta queda dentro de UT y la tapa de la testera no se agujerea.
 
 \textbf{Alcance.} Bulones, rosca de la base, placa G, cartela G1, tubo en la ranura, filetes tubo--G1, G1--G, N1--G y base--testera; resistencia. Fuera del alcance: la fatiga de la unión, la testera (Fabricante) y la barra fuera de la unión.
 
@@ -438,7 +438,7 @@ Hay dos uniones iguales, una en cada extremo del puente (modelo: barras M265 y M
         'Rigidizadores N1 & 2 de 65$\\times$65$\\times$12,69 (despunte 10), a 46,3--59,0 del centro & CAD',
         f"Tubo & 80$\\times$80$\\times$6,35, eje a {fm(G['ang_step'], 1)}° de la vertical; ranurado sobre G1 en $L_w$ = {fm(G['LW'], 1)} & CAD",
         'Bulones & 2 filas ($x = \\pm80$) $\\times$ 3 columnas ($z$ = $-80$; 0; 80), bordes 30 & CAD',
-        'Bulón & M20$\\times$45 10.9 EN 14399-4, arandela EN 14399-6 de 4~mm & Decisión interna D-114',
+        'Bulón & M20$\\times$45 10.9 ISO 7412, arandela ISO 7416 de 4~mm & Decisión interna D-114',
         f"Largo de apriete $l_g$ & {fm(G['LG'], 1)}~mm (arandela + G) & CAD; Interpretación I-UA7-9",
         f"Punta del bulón & {fm(-G['PROTR'], 1)}~mm antes de la cara inferior de UT: la tapa de la testera no se agujerea & Decisión interna D-114",
         'Modelo: nudo de la testera & N901 (M265) y N902 (M272): solo refuerzo, testera y enlace rígido & Modelo estructural'],

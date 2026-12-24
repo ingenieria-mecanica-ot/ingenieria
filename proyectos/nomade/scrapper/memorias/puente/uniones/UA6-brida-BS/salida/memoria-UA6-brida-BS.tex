@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{UA-6 · Brida BS} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{3}
-\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{4}
+\newcommand{\FechaRev}{24 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -269,7 +269,7 @@ Fatiga (AISC 360-22, ap.~3): Placa BS-G a flexión & 0{,}39 & \cumple\\
 \begin{tabular}{rl}
 Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
 Cargas & RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN\\
-Geometría & STEP del 7 dic 2026 (10.03 - Scrapper)\\
+Geometría & STEP del 24 dic 2026 (10.03 - Scrapper)\\
 Cálculo & \texttt{memorias/puente/uniones/UA6-brida-BS/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
@@ -283,7 +283,7 @@ Revisión & \Rev{} --- \FechaRev\\
 Se verifica a resistencia la brida superior que une el extremo del puente recuperador con la testera: placa BS-G de ½″ con las cartelas G1 y G2 y los rigidizadores N1, abulonada con 6 M20 10.9 a la base BS-UT de 1¼″, roscada y soldada a la tapa de la testera. Hay cuatro bridas iguales, una por esquina del puente.
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 EN 14399-4 (sistema HV) con arandela EN 14399-6 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
+\item \textbf{Piezas:} BS-G (F-24, 12,7~mm), BS-UT (F-36, 31,75~mm, agujeros roscados M20), G1 y G2 (F-24, 12,7~mm), N1 (F-24, 12,7~mm), 6 bulones M20$\times$45 10.9 ISO 7412 con arandela ISO 7416 (Decisión interna D-114); la punta queda dentro de BS-UT y la tapa de la testera no se agujerea.
 \item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro, bloque de corte, separación y bordes, barrido de la rosca de BS-UT, flexión de BS-G, chapas G1 y G2 en su base, filetes G1--BS-G, G2--BS-G y BS-UT--testera con su metal base.
 \item \textbf{Fuera del alcance:} los filetes de las barras a sus chapas, los filetes G1--columna y G2--columna, el filete perimetral de la columna sobre BS-G y las paredes de las barras (memoria del nudo NS-8); la testera (Proveedor).
 \end{itemize}
@@ -296,6 +296,7 @@ Nudos del modelo estructural: N17, N19, N373, N383 ($x = \pm10\,313$, $y = 250$,
 1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.\\
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
 3 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+4 & 24 dic 2026 & Emisión con bulones ISO 7412, tuercas ISO 7414 y arandelas ISO 7416.\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
@@ -329,7 +330,7 @@ I-UA6-6 & Flexión de BS-G como voladizo desde el rigidizador más próximo ($b 
 I-UA6-8 & Filete BS-UT--testera calculado solo en los tramos rectos (1026~mm), con la compresión incluida. & W1\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
-La geometría se mide en el STEP del CAD (7 dic 2026): contornos de chapa, agujeros (caras cilíndricas) y sólidos de bulones y arandelas. Las cuatro bridas son simétricas; se acota la de $x<0$, $z<0$ del STEP. Los ejes de la columna, la cruz vertical, el saliente y el cordón se cortan en el punto de trabajo (WP), que corresponde al nudo del modelo.
+La geometría se mide en el STEP del CAD (24 dic 2026): contornos de chapa, agujeros (caras cilíndricas) y sólidos de bulones y arandelas. Las cuatro bridas son simétricas; se acota la de $x<0$, $z<0$ del STEP. Los ejes de la columna, la cruz vertical, el saliente y el cordón se cortan en el punto de trabajo (WP), que corresponde al nudo del modelo.
 \begin{figure}[H]\centering
 \begin{tikzpicture}
 \draw[chapa vista] (0.826,0.000) -- (10.095,0.000) arc[start angle=-90,end angle=0,radius=0.826] -- (10.920,4.894) arc[start angle=0,end angle=90,radius=0.826] -- (0.826,5.720) arc[start angle=90,end angle=180,radius=0.826] -- (0.000,0.826) arc[start angle=180,end angle=270,radius=0.826] -- cycle;
@@ -688,7 +689,7 @@ f_{máx} &= 2{,}4\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22, ap. 3, 3.4(b) 
 \begin{tabular}{@{}p{1.6cm}p{2.6cm}p{5.0cm}p{4.0cm}p{1.4cm}@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-UT-1 & Filete UT--tapa de la testera & 8~mm todo alrededor (común a BLT, BS y BSR) & Propuesta de diseño & a definir\\
-S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & EN 14399-4: M20 con 33~mm de rosca nominal, caña de 12~mm en el M20$\times$45; a confirmar con el certificado del lote & a verificar\\
+S-UA6-01 & Rosca del bulón & Caña lisa de a lo sumo 16,7~mm bajo la cabeza; plano de corte por la rosca & ISO 7412:1984 t.~1: M20 con 36~mm de rosca, caña de 9~mm o menos en el M20$\times$45; a confirmar con el certificado del lote & a verificar\\
 S-T07 & Material de la tapa de la testera & F-24 ($F_y$ 235~MPa) & Proveedor, sin certificado & a verificar\\
 S-048 & Corrimiento CAD--modelo & 56~mm en la luz & Alineación de la columna CT con el nudo & a verificar\\
 S-U08 & Análisis del modelo & Método de Análisis Directo (rigidez 0,8) & Modelo estructural & a verificar\\

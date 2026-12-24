@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Puente recuperador Scrapper (Nómade) --- unión central}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Junta del larguero inferior UA-1} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{4}
-\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{5}
+\newcommand{\FechaRev}{24 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -274,7 +274,7 @@ Fatiga (AISC 360-22, ap.~3): Chapa central EI, sección bruta & 0{,}43 & \cumple
 \begin{tabular}{rl}
 Normas & AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)\\
 Cargas & RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN\\
-Geometría & STEP del 7 dic 2026 (\texttt{cad/10.03 - Scrapper.STEP})\\
+Geometría & STEP del 24 dic 2026 (\texttt{cad/10.03 - Scrapper.STEP})\\
 Cálculo & \texttt{puente/uniones/UA1-junta-EIHI/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
@@ -299,6 +299,7 @@ Rev. & Fecha & Alcance de la emisión\\\midrule
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
 3 & 22 dic 2026 & Emisión con la rotura de la sección neta del larguero en las ranuras.\\
 4 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+5 & 24 dic 2026 & Emisión con bulones ISO 7412, tuercas ISO 7414 y arandelas ISO 7416.\\
 
 \bottomrule\end{tabular}\end{table}
 \section{Normas y documentos}
@@ -312,7 +313,7 @@ IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Mate
 IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero\\
 \bottomrule\end{tabular}\end{table}
 
-\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 EN 14399-4 con arandela EN 14399-6), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
 \textbf{Interpretaciones (a aprobar).}
 \begin{enumerate}[nosep,leftmargin=1.6em]
@@ -375,7 +376,7 @@ Geometría medida en el STEP (\texttt{medir.py} $\rightarrow$ \texttt{geom.json}
 \sgcota{-0.635,-3.500}{0.635,-3.500}{-1.1}{12{,}7}
 \sgcota{-0.735,3.000}{-0.635,3.000}{0.4}{1{,}0}
 \end{tikzpicture}
-\caption{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de 1{,}0\,mm por lado (STEP), que el apriete cierra. Bulón M20 10.9 EN 14399-4, dos arandelas de 4\,mm y tuerca (STEP).}\label{fig:corte}
+\caption{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de 1{,}0\,mm por lado (STEP), que el apriete cierra. Bulón M20 10.9 ISO 7412, dos arandelas de 4\,mm y tuerca (STEP).}\label{fig:corte}
 \end{figure}
 \begin{table}[H]\centering\footnotesize
 \caption{Datos de entrada por pieza.}

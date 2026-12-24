@@ -9,7 +9,7 @@
 | Tratamiento de las variantes | Se verifica con las dos, cada chequeo con una sola corrida y combinación; se informa la que gobierna. Diferencia en el puente: hasta 1 % | Comparación de `resultados_v14_v22` (PR #42) |
 | Tubos | TE-20 con costura: $F_y$ 220 (cuadrados y rectangulares), 200 (circulares), $F_u$ 310 MPa; espesor de diseño $0,93\,t$ | D-119 (PR #45) |
 | Perfiles y chapas / piezas roscadas | F-24 / F-36 | D-119 |
-| Soldadura / bulones | E70, filetes de 6 mm / M20 10.9 EN 14399-4 | Decisiones vigentes, D-114 |
+| Soldadura / bulones | E70, filetes de 6 mm / M20 10.9 ISO 7412 | Decisiones vigentes, D-114 |
 | Norma, resistencia | AISC 360-22 LRFD; ISO 5049-1 para cargas y control | D-97 |
 | Norma, fatiga | AISC 360-22 Apéndice 3; ISO 5049-1 §7 de control | D-122 |
 

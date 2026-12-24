@@ -8,7 +8,7 @@ DEMANDA. El modelo estructural no une las columnas de las dos mitades (barras M2
 x = +63): ninguna fuerza de análisis pasa por la llave. Se verifica con la carga mínima de 44 kN (LRFD) del comentario
 J1.1 de AISC 360-22, en el plano de las chapas y en cualquier dirección (I-EH1).
 
-Geometría medida en el STEP del 7 dic 2026 con geom_step.py (geom_step.json) y lib/step_chapas.json.
+Geometría medida en el STEP del 24 dic 2026 con geom_step.py (geom_step.json) y lib/step_chapas.json.
 """
 import json, math, sys
 from pathlib import Path
@@ -320,7 +320,7 @@ for k in EST:
 port.append(('Separaciones y bordes (AISC J3.3--J3.6)', GEO_DCR, kgov == 'GEO'))
 D.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (control)',
           'Carga mínima de 44 kN, AISC 360-22 (comentario J1.1); Interpretación I-EH1',
-          'STEP del 7 dic 2026', 'memorias/puente/uniones/UA3-llave-EH/calc.py',
+          'STEP del 24 dic 2026', 'memorias/puente/uniones/UA3-llave-EH/calc.py',
           'S-EH1 a S-EH3, S-U08, S-B01; interpretaciones I-EH1, I-EH4 e I-EH5 pendientes de aprobación.')
 
 A = D.add
@@ -353,7 +353,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \item AISC: 44~kN (nivel LRFD) contra $\phi R_n$, con el uso sin $\phi$ al lado. ISO: tensión con los 44~kN contra la resistencia sin dividir; en el deslizamiento, la fuerza dividida por $\nu=1{,}5$ (caso I). Factor de seguridad global limpio $n = R_n\,\nu / P$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item La dirección de la carga se recorre cada 5° entre la luz y la vertical; cada chequeo informa la más desfavorable y toma el sentido peor.
 \item La tensión propia de la columna, para la pared, es la mayor de las corridas V23 del modelo en sus dos variantes. \hfill\textit{Decisión interna D-129}
-\item Bulones M20 10.9 EN 14399-4 con arandela EN 14399-6, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
+\item Bulones M20 10.9 ISO 7412 con arandela ISO 7416, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
 \end{enumerate}
 \begin{table}[H]\centering\small\caption{Interpretaciones (todas pendientes de aprobación).}
 \begin{tabular}{@{}lp{13.2cm}@{}}\toprule ID & Interpretación\\\midrule
@@ -399,7 +399,7 @@ fig.append(rf"\node[rotulo, anchor=north west] at ({xr + 0.75:.3f},{yr:.3f}) {{z
 fig.append(r"\end{tikzpicture}")
 fig.append(r"\caption{Vista en el plano del reticulado (cotas en mm, CAD). Filetes $z6$ a ambos lados de E (supuesto S-EH2); en H, filete $z6$ en la cara exterior de cada chapa.}\label{fig:esq}\end{figure}")
 A(r"""\section{Datos de entrada}
-La geometría sale del STEP del CAD (7 dic 2026): contornos, agujeros y cajas de las piezas medidos sobre el sólido. Cotas desde los bordes de cada pieza.
+La geometría sale del STEP del CAD (24 dic 2026): contornos, agujeros y cajas de las piezas medidos sobre el sólido. Cotas desde los bordes de cada pieza.
 """ + '\n'.join(fig) + '\n')
 # corte A-A (horizontal por un bulón): espesores y luces
 xs = 0.11
@@ -421,7 +421,7 @@ A('\n'.join(cut) + '\n')
 A(tabla('Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen',
         [f'Chapas E y H & F-24 (IRAM-IAS U 500-42) & {fm(FyP, 0)} & {fm(FuP, 0)} & Decisión interna D-94',
          f'Columnas 80$\\times$80$\\times$6,35 & U 500-2592 TE-20, $t_d = 0{{,}}93\\,t = {fm(tT, 2)}$~mm & {fm(FyT, 0)} & {fm(FuT, 0)} & Decisión interna D-119',
-         'Bulones M20 10.9 & EN 14399-4 (Group 150, D-93) & --- & 1040 & Norma, J3.1 (nota)',
+         'Bulones M20 10.9 & ISO 7412 (Group 150, D-93) & --- & 1040 & Norma, J3.1 (nota)',
          'Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94'],
         '@{}p{3.2cm}p{5cm}ccp{2.9cm}@{}', 'Materiales.'))
 A(tabla('Dato & E & H & Origen',

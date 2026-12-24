@@ -92,7 +92,7 @@ filas.append(f"Pared del larguero junto a los filetes & J4.2 & {comb(rp_)} & {fm
 port = [(f"Estática (AISC 360-22): {tit}", R[k]['dcr'], k == gob) for k, tit, _, _ in EST if R[k]['dcr'] >= 0.3]
 d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
           'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN',
-          'STEP del 7 dic 2026 (\\texttt{cad/10.03 - Scrapper.STEP})', 'puente/uniones/UA1-junta-EIHI/calc.py',
+          'STEP del 24 dic 2026 (\\texttt{cad/10.03 - Scrapper.STEP})', 'puente/uniones/UA1-junta-EIHI/calc.py',
           'S-UA1-01 (filetes en las ranuras), S-UA1-02 (superficies de contacto), S-B01 (factor de par del lote), '
           'S-U08 (análisis directo de RISA); interpretaciones I-UA1-03 a I-UA1-08 a aprobar.')
 
@@ -116,7 +116,7 @@ d.add(r"""\section{Normas y documentos}
     r'IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas',
     r'IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero'],
     '@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}', 'Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.') + r"""
-\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 EN 14399-4 con arandela EN 14399-6), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
 \textbf{Interpretaciones (a aprobar).}
 \begin{enumerate}[nosep,leftmargin=1.6em]
@@ -187,7 +187,7 @@ fig_corte = rf"""\begin{{figure}}[H]\centering
 \sgcota{{{Q(-tE / 2, -35)[1:-1]}}}{{{Q(tE / 2, -35)[1:-1]}}}{{-1.1}}{{{fm(tE, 1)}}}
 \sgcota{{{Q(xH0 + tH, 30)[1:-1]}}}{{{Q(-tE / 2, 30)[1:-1]}}}{{0.4}}{{{fm(K.JUEGO[0], 1)}}}
 \end{{tikzpicture}}
-\caption{{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de {fm(K.JUEGO[0], 1)}\,mm por lado (STEP), que el apriete cierra. Bulón M20 10.9 EN 14399-4, dos arandelas de {fm(K.H_ARA, 0)}\,mm y tuerca (STEP).}}\label{{fig:corte}}
+\caption{{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de {fm(K.JUEGO[0], 1)}\,mm por lado (STEP), que el apriete cierra. Bulón M20 10.9 ISO 7412, dos arandelas de {fm(K.H_ARA, 0)}\,mm y tuerca (STEP).}}\label{{fig:corte}}
 \end{{figure}}
 """
 d.add(r"""\section{Datos de entrada}

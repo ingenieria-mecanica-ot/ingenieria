@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Unión central del puente recuperador Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Llave inferior E/H (UA-3)} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{4}
-\newcommand{\FechaRev}{23 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{5}
+\newcommand{\FechaRev}{24 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -281,7 +281,7 @@ Punzonamiento de la pared de la columna (AISC J4.2(b)) & 0{,}11 & \cumple\\
 \begin{tabular}{rl}
 Normas & AISC 360-22 (rige); ISO 5049-1:1994 (control)\\
 Cargas & Carga mínima de 44 kN, AISC 360-22 (comentario J1.1); Interpretación I-EH1\\
-Geometría & STEP del 7 dic 2026\\
+Geometría & STEP del 24 dic 2026\\
 Cálculo & \texttt{memorias/puente/uniones/UA3-llave-EH/calc.py}\\
 Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
@@ -305,6 +305,7 @@ Se verifica la llave inferior de las columnas de la unión central del puente (U
 2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).\\
 3 & 22 dic 2026 & Emisión con la referencia de los tubos a la tabla~1 de IRAM-IAS U 500-2592.\\
 4 & 23 dic 2026 & Emisión con la verificación a fatiga.\\
+5 & 24 dic 2026 & Emisión con bulones ISO 7412, tuercas ISO 7414 y arandelas ISO 7416.\\
 \bottomrule\end{tabular}\end{table}
 \section{Normas, criterios e interpretaciones}
 \begin{table}[H]\centering\small\caption{Normas aplicadas.}
@@ -319,7 +320,7 @@ IRAM-IAS U 500-42 / U 500-2592 & t.~1 / t.~1 & Chapas F-24; tubos TE-20\\
 \item AISC: 44~kN (nivel LRFD) contra $\phi R_n$, con el uso sin $\phi$ al lado. ISO: tensión con los 44~kN contra la resistencia sin dividir; en el deslizamiento, la fuerza dividida por $\nu=1{,}5$ (caso I). Factor de seguridad global limpio $n = R_n\,\nu / P$. \hfill\textit{Decisión interna D-65, D-66, D-97}
 \item La dirección de la carga se recorre cada 5° entre la luz y la vertical; cada chequeo informa la más desfavorable y toma el sentido peor.
 \item La tensión propia de la columna, para la pared, es la mayor de las corridas V23 del modelo en sus dos variantes. \hfill\textit{Decisión interna D-129}
-\item Bulones M20 10.9 EN 14399-4 con arandela EN 14399-6, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
+\item Bulones M20 10.9 ISO 7412 con arandela ISO 7416, pretensados a $T_b = 179$~kN (t.J3.1M) con apriete controlado; superficies sin granallar. El control ISO conserva $F = 155$~kN (t.14). Se toman como Grupo 150 de la t.J3.2 (rosca no excluida). \hfill\textit{Decisión interna D-06, D-93, D-114, D-126}
 \end{enumerate}
 \begin{table}[H]\centering\small\caption{Interpretaciones (todas pendientes de aprobación).}
 \begin{tabular}{@{}lp{13.2cm}@{}}\toprule ID & Interpretación\\\midrule
@@ -328,7 +329,7 @@ I-EH4 & Interacción lineal entre las dos direcciones de carga (bloque de corte,
 I-EH5 & Chapa comprimida en la cara del tubo con $K = 1{,}2$ (empotrada en la columna, giro impedido por la otra chapa en la línea de bulones, con desplazamiento lateral).\\
 \bottomrule\end{tabular}\end{table}
 \section{Datos de entrada}
-La geometría sale del STEP del CAD (7 dic 2026): contornos, agujeros y cajas de las piezas medidos sobre el sólido. Cotas desde los bordes de cada pieza.
+La geometría sale del STEP del CAD (24 dic 2026): contornos, agujeros y cajas de las piezas medidos sobre el sólido. Cotas desde los bordes de cada pieza.
 \begin{figure}[H]\centering\begin{tikzpicture}[font=\footnotesize]
 \draw[chapa vista] (-4.452,-3.500) -- (1.072,-3.500) -- (1.428,-3.144) -- (1.428,3.144) -- (1.072,3.500) -- (-4.452,3.500) -- cycle;
 \draw[chapa] (-1.632,-3.500) -- (4.452,-3.500) -- (4.452,3.500) -- (-1.632,3.500) -- (-1.988,3.144) -- (-1.988,-3.144) -- cycle;
@@ -378,7 +379,7 @@ La geometría sale del STEP del CAD (7 dic 2026): contornos, agujeros y cajas de
 Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen\\\midrule
 Chapas E y H & F-24 (IRAM-IAS U 500-42) & 235 & 360 & Decisión interna D-94\\
 Columnas 80$\times$80$\times$6,35 & U 500-2592 TE-20, $t_d = 0{,}93\,t = 5{,}91$~mm & 220 & 310 & Decisión interna D-119\\
-Bulones M20 10.9 & EN 14399-4 (Group 150, D-93) & --- & 1040 & Norma, J3.1 (nota)\\
+Bulones M20 10.9 & ISO 7412 (Group 150, D-93) & --- & 1040 & Norma, J3.1 (nota)\\
 Metal de aporte & E70 & --- & 480 ($F_{EXX}$) & Decisión interna D-94\\
 \bottomrule\end{tabular}\end{table}
 \begin{table}[H]\centering\small

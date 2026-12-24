@@ -37,7 +37,7 @@ TAPA = dict(t=15.9, y_sup=-775.0, y_inf=-790.9)            # TS80 - Tapa (tester
 BUL_X = [-840.0, -660.0, -480.0]                           # bulones (solidos ISO 7412 del STEP)
 BUL_Z = [-10289.0, -10449.0]
 ARANDELA = 4.0                                             # ISO 7416 del STEP
-L_BUL = 45.0                                               # M20×45 EN 14399-4 (D-114); el STEP todavía tiene M20×60
+L_BUL = 45.0                                               # M20×45 ISO 7412 (D-114); el STEP todavía tiene M20×60
 y_cabeza = G['y_sup'] + ARANDELA                           # −726,5
 y_punta = y_cabeza - L_BUL                                 # −786,5
 C_BUL = np.array([np.mean(BUL_X), G['y_inf'], np.mean(BUL_Z)])

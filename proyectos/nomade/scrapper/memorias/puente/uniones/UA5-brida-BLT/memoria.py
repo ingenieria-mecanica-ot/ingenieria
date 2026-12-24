@@ -208,7 +208,7 @@ def main():
            'S-UA5-05 (material de la testera), S-UA5-06 (medidas del nervio G3).')
     d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
               r'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN',
-              'STEP del 7 dic 2026 (10.03 Scrapper)', 'memorias/puente/uniones/UA5-brida-BLT/calc.py', SUP)
+              'STEP del 24 dic 2026 (10.03 Scrapper)', 'memorias/puente/uniones/UA5-brida-BLT/calc.py', SUP)
 
     t = []
     A = t.append
@@ -258,7 +258,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
         r' & agujeros & 8 $\times$ Ø22 (estándar para M20) & CAD; AISC t.~J3.3M',
         r'Base UT (BLT-UT) & $b^{UT}\times h^{UT}\times t^{UT}$ & 250 $\times$ 275 $\times$ 31,75 mm, roscada M20 & CAD (STEP)',
         r' & $F_y^{UT}$ / $F_u^{UT}$ & 345 / 490 MPa (F-36, $16<e\le40$) & Norma: IRAM-IAS U 500-503 t.~1',
-        r'Bulones & M20$\times$45 10.9 EN 14399-4 (sistema HV), arandela EN 14399-6 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114; ISO 5049-1 t.~14',
+        r'Bulones & M20$\times$45 10.9 ISO 7412, arandela ISO 7416 (4,1 mm) & $A_b$ 314,2; $A_s$ 245 mm² & CAD; Decisión interna D-114, D-CR17; ISO 5049-1 t.~14',
         r' & $R_m$ / $R_{p0,2}$ & 1000--1200 / 900 MPa & ISO 5049-1 t.~16 (nota)',
         r' & pretensado $T_b$ & 179 kN & AISC 360-22 t.~J3.1M; Decisión interna D-126',
         r' & fuerza $F$ del control ISO & 155 kN & ISO 5049-1 t.~14',
@@ -525,7 +525,7 @@ Se verifica a resistencia la brida lateral BLT: unión abulonada que fija cada e
 \begin{enumerate}[nosep]
 \item Agregar al CAD los dos nervios BLT-G3 por brida (8 en total).
 \item Actualizar el CAD con el bulón M20$\times$45 (el STEP tiene M20$\times$60).
-\item Compra: la caña lisa del bulón no puede pasar de 16,8~mm bajo la cabeza (arandela más placa G). El M20$\times$45 EN 14399-4 tiene 33~mm de rosca nominal y 12~mm de caña.
+\item Compra: la caña lisa del bulón no puede pasar de 16,8~mm bajo la cabeza (arandela más placa G). La ISO 7412:1984 (t.~1) da 36~mm de rosca para M20, o sea 9~mm de caña o menos en el M20$\times$45. La tabla empieza en el largo 55: el largo 45 se pide como especial, con esa rosca.
 \item Alma de la testera bajo la base (pieza comercial): verificación del Fabricante con las fuerzas de la tabla de demanda.
 \item Los filetes de las cartelas sobre la placa G dependen del reparto adoptado en la memoria del nudo NS-8 (interpretaciones I-H1 e I-H4).
 \item Revisión independiente (normas de trabajo §15).

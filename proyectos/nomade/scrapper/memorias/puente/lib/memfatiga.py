@@ -196,6 +196,12 @@ def insertar(tex, nombre):
     n = int(re.search(r'\\newcommand\{\\Rev\}\{(\d+)\}', tex).group(1)) + 1
     tex = re.sub(r'(\\newcommand\{\\Rev\}\{)\d+', rf'\g<1>{n}', tex, 1).replace('22 de diciembre de 2026', '23 de diciembre de 2026')
     fila = f"{n} & 23 dic 2026 & Emisión con la verificación a fatiga." + r'\\'
+    if re.search('UA[13-7]-', nombre):                     # D-CR17: bulones ISO 7412/7414/7416 y STEP del 24 dic
+        if 'UA5' in nombre: fila = f"{n} & 24 dic 2026 & Emisión con la verificación a fatiga, los nervios BLT-G3 y bulones ISO 7412." + r'\\'
+        else:
+            fila += '\n' + f"{n + 1} & 24 dic 2026 & Emisión con bulones ISO 7412, tuercas ISO 7414 y arandelas ISO 7416." + r'\\'
+            tex = re.sub(r'(\\newcommand\{\\Rev\}\{)\d+', rf'\g<1>{n + 1}', tex, 1)
+        tex = tex.replace('23 de diciembre de 2026', '24 de diciembre de 2026')
     m = list(re.finditer(rf'^{n - 1} & 2\d dic 2026.*?\\\\', tex, re.M)); assert m, nombre
     tex = tex[:m[-1].end()] + '\n' + fila + '\n' + tex[m[-1].end():]
     if R:
