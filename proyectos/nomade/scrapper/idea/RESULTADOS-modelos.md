@@ -1,6 +1,6 @@
 # Modelos de IDEA StatiCa del puente y del carro: resultados y comparación con las memorias
 
-**Estado:** a verificar (falta la revisión independiente). Calculado el 25 dic 2026 con IDEA StatiCa Connection 26.1.1.2809, AISC 360-22 LRFD.
+**Estado:** a verificar. La revisión independiente se hizo el 25 dic; sus correcciones se aplicaron, sin segunda pasada. Calculado el 25 dic 2026 con IDEA StatiCa Connection 26.1.1.2809, AISC 360-22 LRFD.
 **CONTIENE SUPUESTOS A VERIFICAR:** ver «Diferencias con la obra».
 
 ## Qué se compara
@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | UP S | Unión central superior | 70 | 77,2 | 98,6 | — | UA-2 0,04 en resistencia, pero la separación entre bulones no verifica (1,46): queda así por D-131; UA-4 0,77; NS-10 superior 0,86 |
 | UP I | Unión central inferior | 67 | 77,5 | 63,1 | 0,28 | UA-1 0,96; UA-3 0,49; NS-10 inferior 0,68 |
-| BLT + BS | Placa roscada del riel contra la testera | en cálculo | | | | NS-8 0,91; UA-5 0,85; UA-6 0,89 |
+| BLT + BS | Placa roscada del riel contra la testera | 48 | 75,3 | 88,3 | 0,08 | NS-8 0,91; UA-5 0,85; UA-6 0,89 |
 | Base refuerzo | Base del refuerzo sobre la testera | 20 | 65,0 | 29,4 | 0,00 | UA-7 0,63 |
 | Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 49 | 76,2 ¹ | — | 0,08 | NS-7a 0,83 |
 | Extremo superior | Riel y montante del extremo | 44 | 75,7 | — | 0,00 | NS-7b 0,83 |
