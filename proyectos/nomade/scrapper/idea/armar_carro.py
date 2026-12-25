@@ -11,9 +11,9 @@ e = lambda v: dict(zip(X, v)); cruz = armar.cruz
 
 
 def barra(w, sec, primera):
-    x, y = w['x'], w['y']; z = cruz(x, y)
+    x, y = w['x'], w['y']; z = cruz(x, y); ex = sum(a * b for a, b in zip(w['origen'], x))           # la API ignora el origen si offsetEx es 0; la carga actua en ese origen
     return dict(name=w['barra'], crossSectionId=sec[w['B']], isContinuous=w['continua'], connectedBy='begin', mirrorY=False, mirrorZ=False, isBearing=primera, active=True,
-                position=dict(definedBy='lcs', origin=e(w['origen']), axisX=e(x), axisY=e(y), axisZ=e(z), betaDirection=0., gamaPitch=0., alphaRotation=0., offsetEx=0., offsetEy=0., offsetEz=0., align='none'), model=dict(modelTypeEnum='loadedInXYZ', forcesIn='node', x=0.))
+                position=dict(definedBy='lcs', origin=e(w['origen']), axisX=e(x), axisY=e(y), axisZ=e(z), betaDirection=0., gamaPitch=0., alphaRotation=0., offsetEx=0. if w['continua'] else ex, offsetEy=0., offsetEz=0., align='none'), model=dict(modelTypeEnum='loadedInXYZ', forcesIn='node', x=0.))
 
 
 def poner(C, kind, q):
