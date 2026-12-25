@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IDEA StatiCa: forma de trabajo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  /* Ficha técnica de taller: neutros acero, verde de marca (franjas) como acento de estructura,
+     naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+/* visor */
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* tablas y fichas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.card .nums{display:flex;flex-wrap:wrap;gap:6px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.card .pc{font-size:13px;color:var(--muted)}
+.card .pc b{color:var(--ink)}
+.card button{align-self:flex-start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.eq{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* ---- agregados de la plantilla (24/11/2026) ---- */
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+
+/* ---- selector de tema (9/12/2026) ---- */
+#tema{font-size:12px;padding:3px 9px}
+
+header .top{display:flex;justify-content:space-between;align-items:center}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+#v{height:460px}
+
+.regla{display:grid;grid-template-columns:62px 1fr auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.box .regla:first-of-type{border-top:none}
+.cod{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.regla p{margin:0;min-width:0;overflow-wrap:anywhere}.regla .por{font-size:13.5px;color:var(--muted);margin-top:3px}.regla .fu{font-size:12.5px;color:var(--muted);font-style:italic}
+.p-line{color:var(--muted)}
+#logo svg{height:38px;width:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 14px;overflow-x:auto;padding:8px 0;margin-bottom:6px;font-size:13.5px}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--accent)}h2{scroll-margin-top:48px}
+.lema{font-size:17px;border-left:4px solid var(--accent);padding:4px 14px;margin:14px 0;max-width:80ch}
+.paso{display:grid;grid-template-columns:34px 1fr minmax(190px,34%);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.paso:first-child{border-top:none}
+.paso .n{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--accent);line-height:1.2}.paso p{margin:2px 0 0;font-size:14px}
+.puerta{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:6px 10px;font-size:13.5px;align-self:start}.puerta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+figure .im{display:block;width:100%;padding:0;border:none;background:#fff;border-radius:4px;overflow:hidden;cursor:zoom-in}figure .im img{width:100%;height:230px;object-fit:contain;display:block}
+.sinfig{height:230px;display:grid;place-items:center;background:var(--canvas);color:var(--muted);border-radius:4px;font-size:13.5px}
+figcaption{margin-top:9px;font-size:13.5px}figcaption b.t{display:block;font-family:var(--font-display);font-size:16px;margin-bottom:3px}figcaption p{margin:0 0 5px}figcaption span{color:var(--muted)}
+dialog{border:none;border-radius:8px;padding:10px;max-width:96vw;max-height:96vh;background:var(--panel);color:var(--ink)}dialog::backdrop{background:#000a}dialog .z{overflow:auto;max-height:82vh;max-width:92vw;background:#fff}dialog img{display:block;width:min(1500px,90vw)}dialog img.g{width:1600px;max-width:none}
+dialog .row{justify-content:space-between;margin-bottom:8px}
+#v{height:540px}@media (max-width:640px){#v{height:400px}.paso{grid-template-columns:28px 1fr}.puerta{grid-column:2}.regla{grid-template-columns:1fr auto}.regla>div{grid-column:1/3;grid-row:2}}
+.esc{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}.esc i{display:inline-block;width:18px;height:12px}
+input[type=range]{accent-color:var(--accent)}
+.formu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.eqb{margin:0}
+td .pill{white-space:normal}
+</style></head><body><div class="wrap">
+<header><div class="top"><div class="logo" style="display:flex;align-items:center" id="logo"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 425.2 290.6" style="enable-background:new 0 0 425.2 290.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0A6836;}
+	.st1{fill:#509642;}
+	.st2{fill:#80C342;}
+	.st3{fill:none;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<g>
+							<g>
+								<g>
+									<path class="st0" d="M72.6,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.3-0.1v14.2c0.2,0,0.4,0,0.6,0
+										c7.5,0.3,13.6,6.5,13.6,14.1l0,0H85l0,0C85,132,80.1,123.4,72.6,118.3z"/>
+									<path class="st1" d="M92.1,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1C63,85.3,59.9,85,56.7,85v14.2
+										c1.8,0,3.5,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8l0,0h14.2l0,0
+										c0-12-3.7-23.1-10.1-32.2C100.2,105,96.4,100.9,92.1,97.5z"/>
+									<path class="st2" d="M125.2,91.3c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9c-3.9-2.6-8.1-4.9-12.4-6.9
+										c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7v14.2c5,0,10,0.5,14.7,1.5c4.7,1,9.3,2.5,13.6,4.4
+										c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10.1,13.8c0.2,0.3,0.3,0.6,0.5,0.9
+										c1.9-5.4,4.3-10.6,7.1-15.5C125.9,92.3,125.6,91.8,125.2,91.3z"/>
+								</g>
+								<g>
+									<path class="st2" d="M290,106.4c-2.4-5.3-5.4-10.4-8.9-15.1c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9
+										c-3.9-2.6-8.1-4.9-12.4-6.9c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7s-14.5,0.9-21.2,2.7
+										c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9c-3.7,3.5-7,7.3-10,11.4
+										c-3.4,4.7-6.4,9.7-8.9,15.1c-4.9,10.8-7.7,22.7-7.7,35.3l0,0h14.2l0,0c0-12.5,3.2-24.2,8.9-34.3c2.8-5,6.2-9.7,10.1-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5s10,0.5,14.7,1.5
+										c4.7,1,9.3,2.5,13.6,4.4c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10,13.8
+										c5.6,10.2,8.9,21.9,8.9,34.3h14.2C297.6,129.1,294.9,117.2,290,106.4z"/>
+									<path class="st0" d="M228.5,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.4-0.1c-0.8,0-1.6,0-2.4,0.1
+										c-5,0.4-9.6,2.1-13.6,4.8c-7.5,5.1-12.4,13.7-12.4,23.5l0,0h14.2l0,0c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0
+										s0.4,0,0.6,0c7.6,0.3,13.6,6.5,13.6,14.1h14.2C240.9,132,236,123.4,228.5,118.3z"/>
+									<path class="st1" d="M248,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1c-3.1-0.5-6.2-0.8-9.4-0.8
+										s-6.4,0.3-9.4,0.8c-4.8,0.8-9.3,2.2-13.6,4.1c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12
+										c-6.3,9.2-10.1,20.2-10.1,32.2l0,0h14.2l0,0c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1
+										c1.7-0.2,3.5-0.3,5.3-0.3s3.6,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8
+										h14.2c0-12-3.7-23.1-10.1-32.2C256.1,105,252.3,100.9,248,97.5z"/>
+								</g>
+								<g>
+									<path class="st2" d="M347.2,59.4c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9
+										c-3.7,3.5-7,7.3-10,11.4c-0.4,0.5-0.7,1-1,1.4c2.8,4.9,5.2,10.1,7.1,15.4c0.1-0.3,0.3-0.6,0.5-0.8c2.8-5,6.2-9.7,10-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5V56.7
+										C361.2,56.7,354,57.6,347.2,59.4z"/>
+									<path class="st1" d="M345.5,89.9c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12c-6.3,9.2-10.1,20.2-10.1,32.2H326
+										c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1c1.7-0.2,3.5-0.3,5.3-0.3V85
+										c-3.2,0-6.4,0.3-9.4,0.8C354.3,86.6,349.8,88,345.5,89.9z"/>
+									<path class="st0" d="M352.6,118.3c-7.5,5.1-12.4,13.7-12.4,23.5h14.2c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0v-14.2
+										c-0.8,0-1.6,0-2.4,0.1C361.1,113.9,356.5,115.6,352.6,118.3z"/>
+								</g>
+							</g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path d="M70.9,219.7h20.6v14.2H56.7v-77.9h14.2L70.9,219.7L70.9,219.7z"/>
+											<path d="M345.1,235.1c-13.6,0-21.8-10-21.8-22c0-0.5,0,1.1,0-2.7h14.2c0,0,0,4.1,0,4.5c0,3.7,4,6.6,7.6,6.6
+												c6.7,0,8.5-2.9,8.5-8.7c0-12.5-30.4-17.9-30.4-37.5c0-11.2,9.8-20.4,21.8-20.4c15.3,0,23.4,9.2,23.4,20.4
+												c0,0.3,0,2.7,0,4.5h-14.2c0,0,0-4.2,0-4.4c0-5.3-3.3-7.6-8.5-7.6c-5.1,0-7.5,3.2-7.5,8.5c0,11,30.1,18.1,30.1,36.8
+												C368.5,225.1,361.2,235.1,345.1,235.1z"/>
+										</g>
+									</g>
+									<g>
+										<path d="M184.2,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											s21.3-8.6,21.3-23.9v-55.4H184.2z"/>
+									</g>
+									<g>
+										<path d="M297.6,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											c11.6,0,21.3-8.6,21.3-23.9v-55.4H297.6z"/>
+									</g>
+									<path d="M120.5,154.8c-11.6,0-21.3,8.6-21.3,23.9v55.2h14.2v-21.3h14.2v21.3h14.2v-55.2
+										C141.7,163.3,132.1,154.8,120.5,154.8z M113.4,198.4v-23c0-3.9,3.2-7.1,7.1-7.1c3.9,0,7.1,3.2,7.1,7.1v23L113.4,198.4
+										L113.4,198.4z"/>
+									<path d="M259.2,233.9h-15.4l-11.2-21.3c-0.8,0-5.9,0-5.9,0v21.3h-14.2v-77.9h21.3c13.4,0,21.3,9.6,21.3,26.8
+										c0,9.8-0.2,18.8-9.9,25.3L259.2,233.9z M241.5,184.2c0-14.2-6-14.2-11.1-14.2c-0.8,0-3.6,0-3.6,0v28.4h3.6
+										C235.5,198.5,241.5,198.4,241.5,184.2z"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<rect class="st3" width="425.2" height="290.6"/>
+</g>
+</svg>
+</div><button id="tema">Tema</button></div><h1 id="h1"></h1><div class="sub" id="que"></div><div class="decision" id="res"></div></header>
+<p class="lema" id="idea"></p><nav id="nav" aria-label="Secciones"></nav>
+<main id="m"></main></div>
+<dialog id="dlg"><div class="row"><b id="dt"></b><span class="row"><button id="dz">Tamaño real</button><button id="dc">Cerrar</button></span></div><div class="z"><img id="di" alt=""></div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="modelo.js"></script>
+<script>
+const R={"titulo": "IDEA StatiCa: forma de trabajo", "fecha": "25 dic 2026", "que": "Definición de la skill de IDEA StatiCa Connection para uniones de acero, armadas y calculadas por su servicio automático (API). El ejemplo son los 37 modelos del puente recuperador y del carro del redler.", "idea": "IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la unión real: mismas piezas, mismos cordones y una combinación por caso. Un 75 % en soldaduras no significa 25 % de reserva.", "pasos": [["Ficha de la unión", "Piezas, cordones, bulones, barra que pasa de largo y corridas de RISA. Se busca si ya hay un modelo hecho.", "Piezas contadas contra el STEP", "IA"], ["Copia de trabajo", "Se trabaja sobre una copia. Los modelos del responsable no se tocan.", "Copia identificada con unión y versión de RISA", "IA"], ["Materiales y espesores", "Aceros del proyecto y espesor de cálculo de los tubos.", "Materiales leídos de vuelta del modelo", "IA"], ["Geometría", "Barras en su posición real, chapas del CAD, cortes, bulones y cordones.", "Modelo comparado con el CAD y con el original", "IA"], ["Cargas", "Una combinación por caso, llevada al punto donde actúa cada barra.", "Suma de fuerzas y momentos del nudo cerrada", "IA"], ["Auditoría del armado", "Largo de cada cordón contra el borde de su chapa, y una imagen por modelo.", "Controles de armado cumplidos y láminas revisadas", "IA y responsable"], ["Cálculo", "Todos los casos en una sola llamada.", "Todos los casos llegan al 100 % de la carga", "IA"], ["Lectura", "Soldaduras, bulones, placas, avisos de detalle y casos que no llegan al total.", "Controles de resultado cumplidos", "IA"], ["Comparación", "Contra la memoria y, donde exista, contra el FEA, cordón por cordón.", "Toda diferencia grande, con causa o declarada abierta", "IA"], ["Revisión e informe", "Tabla de uniones, imágenes, diferencias con la obra y lo que falta modelar.", "Revisión independiente hecha; los cambios van como propuesta", "Revisor y responsable"]], "temas": [{"id": "ALC", "t": "Alcance: para qué sirve", "r": [["norma", "IDEA es un control lado a lado con la memoria. La verificación que rige es la de la norma del proyecto.", "Si los dos dan distinto, primero se revisa la ficha y el camino de la fuerza.", "Skill de verificación de uniones, paso 7"], ["propuesta", "En fatiga se usa solo la tensión nominal a 1,5 catetos del pie del cordón, que después se compara con la norma.", "IDEA entrega la tensión, no la verificación.", "Documentación de IDEA StatiCa, análisis de fatiga"], ["propuesta", "La tensión pegada al cordón no se lee en IDEA.", "IDEA declara que su modelo no sirve para eso y recomienda uno aparte, más fino.", "Documentación de IDEA StatiCa, límites del punto caliente"], ["fede", "Los hallazgos se informan. Ninguna pieza se cambia desde el modelo de IDEA.", "Lo que está en producción lo decide el responsable.", "D-140 y D-141"]]}, {"id": "ARM", "t": "Armado", "r": [["fede", "Se toman como guía los modelos que el responsable ya hizo.", "Muestran la lógica de armado que se espera.", "Fede, 25 dic"], ["propuesta", "Siempre se trabaja sobre una copia, con la unión y la versión de RISA en el nombre.", "Pisar un modelo ajeno no se puede deshacer.", "Modelos del Scrapper"], ["propuesta", "La geometría sale del CAD: punta de cada tubo, contorno de chapa, luz y despunte.", "El eje de RISA junta en un punto lo que en obra está separado. En la unión central, RISA pone los nudos a 63 mm y el CAD a 119.", "Modelos del Scrapper"], ["propuesta", "La barra que pasa de largo se fija como portante y continua.", "Si se elige otra, el desequilibrio del nudo pasa por la unión y la carga de más.", "Modelos del Scrapper"], ["propuesta", "Tubo contra tubo se corta por la superficie real, no por la caja que lo envuelve.", "Con la caja se pierden cordones sin aviso.", "Modelos del Scrapper"], ["propuesta", "El apoyo entre piezas que en obra se tocan se modela como contacto. Si no se modela, se declara.", "En la unión central los rieles no se tocan en el modelo y los bulones llevan toda la compresión: 98,6 %.", "Modelo UP S"], ["propuesta", "Una pieza auxiliar, como el tubo que representa la rueda, se nombra como auxiliar y no entra en el resultado.", "Al abrir el archivo, su cordón aparece con 89,8 % y no existe en la obra.", "Modelo UP S"]]}, {"id": "MAT", "t": "Materiales", "r": [["propuesta", "Aceros con los valores de la norma del proyecto. En el Scrapper: chapas F-24, placas con rosca F-36 y tubos TE-20.", "La biblioteca de IDEA trae aceros de otros países.", "IRAM-IAS U 500-42 y U 500-2592 (D-119)"], ["propuesta", "Tubos con costura con 0,93 del espesor nominal, si se calcula con AISC.", "Es el espesor de cálculo de la norma. El nominal da de menos.", "AISC 360, B4.2, según el registro del proyecto; releer antes de usar"], ["propuesta", "Después de cambiar un material se vuelve a leer del modelo, uno por uno.", "La importación puede cambiar cordones, orígenes y largos sin avisar.", "Modelos del Scrapper"]]}, {"id": "CAR", "t": "Cargas", "r": [["norma", "Esfuerzos de RISA tal cual, de la corrida vigente, con todas sus combinaciones.", "No se arman cargas propias para completar.", "Normas de trabajo §6.8"], ["fede", "Cada caso es una sola combinación.", "Los máximos mezclados no están en equilibrio.", "Fede, 10 dic"], ["propuesta", "Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento.", "Sin el momento, la unión parece más descargada de lo que está.", "Modelos del Scrapper"], ["propuesta", "El signo y los ejes se prueban con un caso simple antes de cargar todos.", "IDEA toma la fuerza que la barra hace sobre la unión, en los ejes de la barra: tracción positiva.", "Modelos del Scrapper"], ["propuesta", "Si se agrupan casos o se dejan afuera, se escribe cuáles y por qué.", "En la unión central se calcularon 70 de 87: los otros solo cambian momentos que no se aplican.", "Modelo UP S"]]}, {"id": "LEC", "t": "Lectura", "r": [["propuesta", "En soldaduras, cerca de 75 % el cordón ya está plastificando. No se informa como reserva.", "IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,83 en la memoria.", "Documentación de IDEA StatiCa, soldaduras; 37 modelos"], ["propuesta", "En placas se lee la deformación plástica, con límite de 5 %. Todo valor mayor que 1 % se comenta.", "La placa del apoyo del pistón da 4,04 %: pasa, pero cerca del límite.", "Documentación de IDEA StatiCa; el 1 % es propio"], ["propuesta", "Se mira qué porcentaje de la carga llegó a aplicar. Si es menos de 100 %, no verifica.", "En el pivote del redler llegó a 84 %.", "Modelo NC-14"], ["propuesta", "Todo resultado en cero o «no calculado» es un modelo mal armado hasta demostrar lo contrario.", "Es la señal de una pieza suelta.", "Modelos del Scrapper"], ["propuesta", "Los avisos de detalle de soldadura se informan con su causa probable.", "Marcan tamaños mínimos y máximos, no resistencia, y no dicen en qué cordón.", "Tres modelos del Scrapper"]]}, {"id": "GRA", "t": "Gráficos", "r": [["fede", "Una imagen de cada modelo, para revisar el armado.", "Es la forma más rápida de ver una barra suelta o una chapa de más.", "Fede, 25 dic"], ["propuesta", "Barras celestes, chapas azules, cordones y bulones amarillos, con el nombre de cada barra.", "Con los mismos colores siempre, una pieza rara salta a la vista.", "Láminas del Scrapper"], ["propuesta", "Cada unión lleva las cinco figuras del catálogo. El FEA y la memoria se comparan en el mismo gráfico.", "Un porcentaje suelto no dice de qué método sale.", "Catálogo de esta página"]]}, {"id": "AUT", "t": "Uso del programa", "r": [["propuesta", "Todos los casos en una sola llamada de cálculo.", "Cada operación se descuenta del cupo de la cuenta.", "Modelos del Scrapper"], ["propuesta", "El servicio que se abre se cierra al terminar.", "Mientras está abierto ocupa la licencia.", "Skill de la API de IDEA StatiCa"], ["propuesta", "Cada cambio se comprueba en el modelo, no en la respuesta del programa.", "El servicio puede contestar que salió bien y no haber creado la pieza.", "Skill de la API de IDEA StatiCa"], ["propuesta", "Los scripts quedan en el repo y los archivos .ideaCon en la carpeta del proyecto.", "Un modelo tiene que poder rehacerse cuando cambia RISA.", "Normas de trabajo §14.1"]]}], "formulas": [["Traslado de la fuerza al punto donde actúa la barra", "\\mathbf{M}'=\\mathbf{M}+\\mathbf{r}\\times\\mathbf{F}", "r: distancia del punto de carga en IDEA al nudo de RISA. F y M: esfuerzos de la misma combinación."], ["Equilibrio del nudo", "\\sum \\mathbf{F}=\\mathbf{0},\\qquad \\sum\\left(\\mathbf{M}+\\mathbf{r}\\times\\mathbf{F}\\right)=\\mathbf{0}", "Se controla en cada caso, con todas las barras y las cargas propias del nudo."], ["Espesor de cálculo del tubo", "t=0{,}93\\,t_{\\text{nom}}", "Para tubos soldados por resistencia eléctrica, con AISC 360."], ["Deformación plástica en placas", "\\varepsilon_{pl}\\le 5\\,\\%", "Límite que usa IDEA StatiCa por defecto."]], "controles": [{"t": "Armado", "id": "ARM", "f": [["Piezas del modelo contra el STEP", "Todas", "Skill de uniones", "Dos nervios chicos y varias chapas sin ajustar al CAD, declarados", "warn"], ["Largo de cada cordón contra el borde de su chapa", "≥ 80 %, o contacto parcial justificado", "Propio", "37 modelos comparados", "ok"], ["Geometría contra el modelo original", "Sin cambios no buscados", "Propuesta", "Hecho en los modelos importados", "ok"], ["Tipo y perfil de cada barra", "Iguales a RISA y al CAD", "Propuesta", "La cruz vertical está en 80×80 y en obra es 50×50", "bad"], ["Materiales y espesor de cálculo leídos de vuelta", "Iguales a la norma", "Propuesta", "Hecho al armar", "ok"], ["Imagen de cada modelo mirada", "Ninguna barra suelta ni pieza fuera de lugar", "Regla", "37 imágenes", "ok"]]}, {"t": "Cargas", "id": "CGA", "f": [["Corrida de RISA vigente", "La última aprobada", "Normas §6.8", "El puente sigue en V23; la vigente es V24", "bad"], ["Equilibrio del nudo en cada caso", "2 %", "Propuesta", "Sin tabla en el registro", "bad"], ["Caso simple de signos y ejes", "Tracción pura da tracción", "Propuesta", "Sin registrar", "bad"], ["Casos calculados contra casos de RISA", "Todos, o los omitidos con motivo", "Propuesta", "Unión central: 70 de 87, con motivo", "ok"]]}, {"t": "Resultado", "id": "RES", "f": [["Carga aplicada", "100 % en todos los casos", "IDEA StatiCa", "36 de 37; el pivote del redler llega a 84 %", "warn"], ["Deformación plástica en placas", "≤ 5 %", "IDEA StatiCa", "36 de 37", "warn"], ["Soldaduras y bulones", "≤ 100 %", "AISC 360-22 en IDEA StatiCa", "Máximo 98,6 % en bulones", "ok"], ["Avisos de detalle", "Ninguno sin explicar", "Propuesta", "Tres modelos, con causa probable", "warn"], ["Sensibilidad a la malla en la unión que gobierna", "5 %", "Propuesta", "Sin hacer", "bad"], ["Pandeo de cartelas esbeltas", "A fijar leyendo la documentación", "Propuesta", "Sin hacer", "bad"], ["Cordón por cordón contra memoria o FEA", "Causa escrita", "Propuesta", "Hecho en NS-2; un cordón sin explicar", "warn"], ["Revisión independiente", "Hecha, y repetida si hubo cambios", "Normas §15", "Una pasada; falta la segunda", "warn"]]}], "lecturas": [["Cordones", "Uso del elemento más cargado, con el pico repartido", "Resistencia", "φ·Rn de la norma. Cerca de 75 % ya plastifica"], ["Bulones", "Tracción, corte, aplastamiento y combinado", "Resistencia", "φ·Rn. El barrido de rosca va por la memoria"], ["Placas y paredes", "Deformación plástica", "Resistencia", "5 %"], ["Corte a 1,5 catetos del pie", "Tensión nominal", "Fatiga", "Se compara afuera, con la categoría de la norma"], ["Carga aplicada", "Porcentaje alcanzado en el cálculo", "Validez", "100 %"], ["Avisos", "Tamaños mínimos y máximos de cordón, separación de bulones", "Detalle", "Se revisa en el plano"]], "modelo": [["lamina-puente-2", "Puente, segunda lámina", "Que las cruces tengan sus chapas y cortes, y que ninguna barra quede en el aire."], ["lamina-puente-3", "Puente, tercera lámina", "El apoyo de la cinta y la unión central, con sus bulones."], ["lamina-carro-1", "Carro, primera lámina", "Nudos de la estructura del carro, armados desde cero con el CAD."], ["lamina-carro-2", "Carro, segunda lámina", "Lo mismo. Las barras gemelas tienen que verse iguales."], ["lamina-carro-3", "Carro, tercera lámina", "Pivote del redler y apoyo del pistón: la fuerza entra por un tramo macizo que representa el pasador."], ["lamina-carro-4", "Carro, cuarta lámina", "Bridas a la testera, con sus bulones."]], "graficos": [["lamina-puente-1", "Lámina de modelos", "Todos los modelos con la misma vista y los mismos colores.", "Barras sueltas, chapas de más o de menos, cordones que faltan.", "Calcular un modelo mal armado."], ["meseta", "Uso en IDEA contra uso en la memoria", "Un punto por modelo: el mayor uso de la memoria y el de soldaduras en IDEA.", "Los puntos sobre la franja naranja: el cordón plastifica y el porcentaje ya no mide reserva.", "Informar 75 % como si sobrara 25 %."], ["cordones", "El mismo cordón según cada método", "Memoria, FEA e IDEA para cada cordón de una unión.", "Las barras grises largas: ahí los métodos no coinciden y falta una causa.", "Comparar solo el máximo de cada método."], ["", "Deformación plástica y tensión en placas", "La vista de resultados del programa para el caso que gobierna.", "Dónde aparece la primera zona plástica y si avanza hacia un borde.", "Pasar por alto una placa al límite."], ["tabla", "Tabla de resultados por unión", "Casos, soldaduras, bulones, placas, carga aplicada y uso de la memoria.", "Qué gobierna cada unión y si coincide con lo que gobierna la memoria.", "Perder un caso que no llegó al total de la carga."]], "errores": [["Al importar, las barras pasantes volvían cortadas", "Resultados en cero", "El modelo quedaba suelto", "LEC-4"], ["La barra portante era la equivocada", "Al comparar las fuerzas", "El desequilibrio del nudo cargaba la unión", "ARM-4"], ["El cordón tomaba solo los 10 mm del despunte", "Comparación de largos", "Un cordón casi inexistente que igual calculaba", "C-ARM-2"], ["Se perdían cordones en el corte de tubo contra tubo", "Comparación con el modelo original", "La unión perdía soldadura sin aviso", "ARM-5"], ["Los bulones desaparecían al importar", "Lectura del modelo", "Había que crearlos después", "C-ARM-3"], ["La cruz vertical quedó en 80×80", "Respuesta de Fede", "Hay que rehacer ese modelo y las dos uniones centrales", "C-ARM-4"], ["Los rieles no se tocan de punta en la unión central", "Al comparar con la memoria", "Bulones al 98,6 % que en obra no llevan esa fuerza si los extremos apoyan", "ARM-6"]], "parar": ["El CAD y RISA tienen perfiles distintos en la misma barra.", "Un cálculo no llega al 100 % de la carga.", "Falta el detalle de una pieza comercial, como el clip de la cinta.", "IDEA y la memoria difieren mucho y la causa no aparece.", "El cupo de cálculo de la cuenta puede no alcanzar.", "Para que el modelo corra habría que agregar un cordón o un apoyo que no existe."], "entrega": [["Un archivo .ideaCon por unión", "Con el nombre de la unión y la versión de RISA"], ["Láminas del armado", "Todos los modelos, con la misma vista"], ["RESULTADOS.md", "Tabla de uniones, comparación con la memoria y diferencias con la obra"], ["Scripts de armado, cargas, auditoría y cálculo", "Para rehacer todo cuando cambie RISA"], ["Lista de lo que falta modelar", "Con el dato que se espera"], ["Memoria en formato C", "Con el FEA como anexo donde exista"]], "definir": [["Nivel de coincidencia con el CAD", "En el puente quedaron chapas de tus modelos originales sin ajustar.", "Toda chapa sale del CAD vigente. Lo que se conserve del modelo original se declara."], ["Contacto entre rieles en la unión central", "Sin contacto los bulones dan 98,6 %. Con contacto dependen de que los extremos apoyen, que hoy es un supuesto.", "Calcular las dos situaciones y mostrar las dos."], ["Pandeo y malla de IDEA", "No se revisaron en ninguno de los 37 modelos.", "Hacerlo en la unión que gobierna de cada equipo y sumarlo como control fijo."], ["Vista de resultados del programa", "Falta la figura de deformación plástica: con la licencia de prueba no salen reportes.", "Sacarla en pantalla del caso que gobierna, hasta tener la licencia completa."], ["Cupo de cálculo de la cuenta", "No se conoce el saldo.", "Que lo mires en tu cuenta de IDEA StatiCa y me lo pases."]], "img": {"lamina-puente-2": "lamina-puente-2.jpg", "tabla": "tabla.png", "lamina-carro-1": "lamina-carro-1.jpg", "cordones": "cordones.png", "lamina-carro-2": "lamina-carro-2.jpg", "lamina-carro-4": "lamina-carro-4.jpg", "lamina-puente-1": "lamina-puente-1.jpg", "lamina-carro-3": "lamina-carro-3.jpg", "lamina-puente-3": "lamina-puente-3.jpg", "meseta": "meseta.png"}},id=x=>document.getElementById(x),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EST={fede:['Tu regla','p-ok'],aprobada:['Aprobada','p-ok'],norma:['Ya vigente','p-line'],propuesta:['Falta tu OK','p-warn']},RES={ok:['Cumple','p-ok'],warn:['En parte','p-warn'],bad:['Abierto','p-bad']},n={fede:0,aprobada:0,norma:0,propuesta:0};
+R.temas.forEach(t=>t.r.forEach(r=>n[r[0]]++));const nc=R.controles.reduce((a,c)=>a+c.f.length,0),ab=R.controles.reduce((a,c)=>a+c.f.filter(f=>f[4]!='ok').length,0);
+const pill=([t,c])=>`<span class="pill ${c}">${t}</span>`,tabla=(h,f)=>`<div class="tbl"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${f.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+id('h1').textContent=R.titulo;id('que').textContent=R.que;id('idea').textContent=R.idea;
+id('res').innerHTML=[['Reglas firmes',`${n.fede} tuyas, ${n.aprobada} aprobadas y ${n.norma} que ya regían`,'ok'],['Por aprobar',`${n.propuesta} reglas y ${R.definir.length} definiciones`,'warn'],['Controles',`${nc} en total. En el ejemplo, ${ab} no cumplen del todo o están sin hacer`,'warn']].map(([a,b,c])=>`<div class="dcell" style="border-left-color:var(--${c})"><b>${a}</b><span>${b}</span></div>`).join('');
+const im=(k,t)=>R.img[k]?`<button class="im" data-t="${esc(t)}"><img loading="lazy" src="img/${R.img[k]}" alt="${esc(t)}"></button>`:'<div class="sinfig">Falta la figura de referencia</div>';
+const S=[['definir','Por definir',R.definir.map((d,i)=>`<div class="regla"><span class="cod">${i+1}</span><div><p><b>${esc(d[0])}</b></p><p class="por">${esc(d[1])}</p><p style="margin-top:4px"><b style="color:var(--accent)">Propuesta:</b> ${esc(d[2])}</p></div></div>`).join(''),'box'],
+['pasos','Los pasos y sus puertas','<p class="small">No se pasa al paso siguiente sin cumplir la puerta.</p>'+R.pasos.map((p,i)=>`<div class="paso"><span class="n">${i+1}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div><div class="puerta"><b>Puerta: ${esc(p[3].replace(/^(Re)/,"re"))}</b>${esc(p[2])}</div></div>`).join(''),'box'],
+['modelo','El modelo',`<div class="viewer"><div class="row" id="bm"></div><div class="row" id="be"></div><div class="row" id="bg"></div><div class="row"><label><input type="checkbox" id="cm"> Aristas de los elementos</label><label id="ldef">Deformación ×<b id="nd">0</b> <input type="range" id="cd" min="0" max="100" value="0"></label><label id="lsep">Separar piezas <input type="range" id="cs" min="0" max="100" value="0"></label><button id="cv">Vista inicial</button></div><div id="v"></div><div class="esc" id="esc"></div><div id="info">Toca una pieza para ver su nombre. Arrastra para girar y usa la rueda o dos dedos para acercar.</div></div><div class="figs" style="margin-top:14px">${R.modelo.map(g=>`<figure>${im(g[0],g[1])}<figcaption><b class="t">${esc(g[1])}</b><p>${esc(g[2])}</p></figcaption></figure>`).join('')}</div>`],
+['reglas','Las reglas',`<div class="row" id="fil" style="margin-bottom:10px"></div><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">${R.temas.map(t=>`<div class="box"><h3>${esc(t.t)}</h3>${t.r.map((r,i)=>`<div class="regla" data-e="${r[0]}"><span class="cod">${t.id}-${i+1}</span><div><p>${esc(r[1])}</p><p class="por">${esc(r[2])}</p><p class="fu">${esc(r[3])}</p></div>${pill(EST[r[0]])}</div>`).join('')}</div>`).join('')}</div>`],
+['formulas','Las cuentas',`<div class="formu">${R.formulas.map(f=>`<div class="eqb"><div class="lbl">${esc(f[0])}</div>$$${f[1]}$$<div class="small">${esc(f[2])}</div></div>`).join('')}</div>`],
+['lectura','Qué se lee y contra qué',tabla(['Dónde','Qué se lee','Para qué','Contra qué'],R.lecturas.map(l=>[`<b>${esc(l[0])}</b>`,...l.slice(1).map(esc)]))],
+['controles','Los controles',R.controles.map(c=>`<h3 style="margin:14px 0 6px">${esc(c.t)}</h3>`+tabla(['Código','Control','Límite','Origen del límite','En el ejemplo','Estado'],c.f.map((f,i)=>[`<span class="cod">C-${c.id}-${i+1}</span>`,`<b>${esc(f[0])}</b>`,esc(f[1]),esc(f[2]),esc(f[3]),pill(RES[f[4]])]))).join('')],
+['graficos','Los gráficos y cómo leerlos',`<div class="figs">${R.graficos.map((g,i)=>`<figure>${im(g[0],g[1])}<figcaption><b class="t">${i+1}. ${esc(g[1])}</b><p>${esc(g[2])}</p><p><span>Mirar:</span> ${esc(g[3])}</p><p><span>Evita:</span> ${esc(g[4])}</p></figcaption></figure>`).join('')}</div>`],
+['errores','Errores que ya pasaron',tabla(['Qué pasó','Cómo se detectó','Consecuencia','Lo cubre'],R.errores.map(e=>[esc(e[0]),esc(e[1]),esc(e[2]),`<span class="cod">${esc(e[3])}</span>`]))],
+['parar','Cuándo parar y preguntar',`<ul style="margin:0;padding-left:18px">${R.parar.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`,'box'],
+['entrega','Qué se entrega',tabla(['Archivo','Contenido'],R.entrega.map(e=>[`<b>${esc(e[0])}</b>`,esc(e[1])]))]];
+id('m').innerHTML=S.map(([k,t,h,c])=>`<section><h2 id="${k}">${t}</h2>${c?`<div class="${c}">${h}</div>`:h}</section>`).join('');id('nav').innerHTML=S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('');
+[['','Todas'],['fede','Tus reglas'],['aprobada','Aprobadas'],['norma','Ya vigentes'],['propuesta','Falta tu OK']].forEach(([k,t],i)=>{const b=document.createElement('button');b.textContent=t+(k?` (${n[k]})`:'');b.className=i?'':'on';b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.regla[data-e]').forEach(r=>r.style.display=!k||r.dataset.e==k?'':'none');document.querySelectorAll('#reglas~.grid2 .box').forEach(x=>x.style.display=[...x.querySelectorAll('.regla')].some(r=>r.style.display!='none')?'':'none')};id('fil').append(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('.im');if(!b)return;id('di').src=b.querySelector('img').src;id('di').alt=id('dt').textContent=b.dataset.t;id('di').className='';id('dlg').showModal()});id('dc').onclick=()=>id('dlg').close();id('dz').onclick=()=>id('dz').textContent=id('di').classList.toggle('g')?'Ajustar':'Tamaño real';
+{const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';b.onclick=()=>{r.dataset.theme=osc()?'light':'dark';txt()};txt()}
+/* visor */
+if(window.THREE&&window.MODELOS){const v=id('v'),dec=(s,T)=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new T(a.buffer)};
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));v.append(ren.domElement);const esn=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,20000);cam.up.set(0,0,1);
+esn.add(new THREE.AmbientLight(0xffffff,.72));const sol=new THREE.DirectionalLight(0xffffff,.45);esn.add(sol);
+const BAN=['#30123b','#4454c4','#4490fe','#1fc8de','#29efa2','#7dff56','#c1f334','#f1ca3a','#fe922a','#ea4f0d','#be2102'],tx=(()=>{const d=new Uint8Array(256*3);for(let i=0;i<256;i++){const s=i*2,c=new THREE.Color(s>=220?'#ff00ff':BAN[Math.floor(s/20)]);d.set([c.r*255,c.g*255,c.b*255],i*3)}const t=new THREE.DataTexture(d,256,1,THREE.RGBFormat);t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
+const COL=[0x9db8d9,0x3d6fb0,0xe3a51a,0xd85a30];let M,G,L=[],th,ph,dist,foco=new THREE.Vector3(),est=0,sel=-1,vis=new Set(),fila=0;
+const pinta=()=>{if(!fila)fila=requestAnimationFrame(()=>{fila=0;const q=Math.cos(ph);cam.position.set(foco.x+dist*q*Math.cos(th),foco.y+dist*q*Math.sin(th),foco.z+dist*Math.sin(ph));cam.lookAt(foco);sol.position.copy(cam.position);ren.render(esn,cam)})};
+const inicio=()=>{th=-1.05;ph=.5;dist=G.r*3.4;foco.set(0,0,0);pinta()};
+const forma=()=>{const E=M.estados[est],k=E?+id('cd').value:0,s=+id('cs').value/100*.9;id('nd').textContent=k;L.forEach((o,i)=>{const p=o.g.attributes.position.array;for(let j=0;j<o.id.length;j++)for(let a=0;a<3;a++)p[j*3+a]=G.x[o.id[j]*3+a]+(E?G.d[est][o.id[j]*3+a]*k:0);o.g.attributes.position.needsUpdate=true;o.g.computeBoundingSphere();o.n.position.copy(o.c).multiplyScalar(s)});pinta()};
+const color=()=>{const E=M.estados[est];L.forEach(o=>{if(E){const u=o.g.attributes.uv.array,q=G.s[est];for(let j=0;j<o.id.length;j++)u[j*2]=(q[o.id[j]]+.5)/256;o.g.attributes.uv.needsUpdate=true}o.m.map=E?tx:null;o.m.color.set(E?0xffffff:COL[o.p[1]]);o.m.needsUpdate=true});id('esc').innerHTML=E?BAN.map((c,i)=>`<span><i style="background:${c}"></i> ${i*20}</span>`).join('')+'<span><i style="background:#f0f"></i> más de 220 MPa (fluencia)</span>':M.grupos.map((g,i)=>`<span><i style="background:#${COL[i].toString(16)}"></i> ${g}</span>`).join('');pinta()};
+const ver=()=>{L.forEach((o,i)=>{o.n.visible=vis.has(o.p[1])&&(sel<0||sel==i);o.w.visible=id('cm').checked});pinta()};
+const botones=(d,t,xs,f,on)=>{d.innerHTML=xs.length?`<span class="lbl">${t}</span>`:'';xs.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',on(i));b.className=on(i)?'on':'';b.onclick=()=>{f(i);[...d.querySelectorAll('button')].forEach((y,j)=>{y.classList.toggle('on',on(j));y.setAttribute('aria-pressed',on(j))})};d.append(b)})};
+let act=0;const carga=i=>{act=i;M=MODELOS[i];L.forEach(o=>{esn.remove(o.n);o.g.dispose();o.gw.dispose();o.m.dispose()});const q=dec(M.v,Int16Array);G={x:Float32Array.from(q,a=>a*M.u),s:M.estados.map(e=>dec(e.s,Uint8Array)),d:M.estados.map(e=>{const a=dec(e.d,Int16Array);return Float32Array.from(a,b=>b*e.ud)}),r:0};const T=dec(M.tri,Uint32Array),A=dec(M.ari,Uint32Array);for(let j=0;j<G.x.length;j+=3)G.r=Math.max(G.r,Math.hypot(G.x[j],G.x[j+1],G.x[j+2]));
+L=M.piezas.map(p=>{const t=T.subarray(p[2]*3,p[3]*3),mp=new Map(),ids=[],loc=a=>{let k=mp.get(a);if(k===undefined){k=ids.length;mp.set(a,k);ids.push(a)}return k},it=Uint32Array.from(t,loc),ia=Uint32Array.from(A.subarray(p[4]*2,p[5]*2),loc),g=new THREE.BufferGeometry(),pos=new THREE.BufferAttribute(new Float32Array(ids.length*3),3);g.setAttribute('position',pos);g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(ids.length*2).fill(.5),2));g.setIndex(new THREE.BufferAttribute(it,1));
+const m=new THREE.MeshPhongMaterial({shininess:0,side:THREE.DoubleSide,flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),n=new THREE.Group(),ms=new THREE.Mesh(g,m),ga=new THREE.BufferGeometry();ga.setAttribute('position',pos);ga.setIndex(new THREE.BufferAttribute(ia,1));
+const ew=[],ya=new Set();for(let k=0;k<it.length;k+=3)[[0,1],[1,2],[2,0]].forEach(([a,b])=>{a=it[k+a];b=it[k+b];const h=Math.min(a,b)*ids.length+Math.max(a,b);if(!ya.has(h)){ya.add(h);ew.push(a,b)}});const gw=new THREE.BufferGeometry();gw.setAttribute('position',pos);gw.setIndex(new THREE.BufferAttribute(Uint32Array.from(ew),1));
+const w=new THREE.LineSegments(gw,new THREE.LineBasicMaterial({color:0x222222,transparent:true,opacity:.35}));n.add(ms,new THREE.LineSegments(ga,new THREE.LineBasicMaterial({color:0x1d2329})),w);esn.add(n);const c=new THREE.Vector3();ids.forEach(a=>c.add(new THREE.Vector3(G.x[a*3],G.x[a*3+1],G.x[a*3+2])));c.divideScalar(ids.length);return{p,g,gw,m,n,ms,w,id:ids,c}});
+L.forEach(o=>o.n.traverse(q=>q.frustumCulled=false));est=0;sel=-1;vis=new Set(M.grupos.map((_,k)=>k));id('cd').value=id('cs').value=0;id('ldef').style.display=M.estados.length?'':'none';
+botones(id('be'),'Caso de carga',M.estados.map(e=>e.t),k=>{est=k;color();forma()},k=>est==k);botones(id('bg'),'Piezas',M.grupos,k=>{vis.has(k)?vis.delete(k):vis.add(k);sel=-1;ver()},k=>vis.has(k));color();forma();ver();inicio()};
+if(MODELOS.length>1)botones(id('bm'),'Unión',MODELOS.map(m=>m.t),carga,i=>act==i);
+id('cm').onchange=ver;id('cd').oninput=id('cs').oninput=forma;id('cv').onclick=()=>{sel=-1;id('cd').value=id('cs').value=0;forma();ver();inicio();id('info').textContent='Toca una pieza para ver su nombre.'};
+const pt=new Map();let mov=0,sep=0;v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==1)mov=0;sep=0};
+v.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pt.set(e.pointerId,[e.clientX,e.clientY]);mov+=Math.abs(dx)+Math.abs(dy);if(pt.size==1){th-=dx*.006;ph=Math.max(-1.5,Math.min(1.5,ph+dy*.006))}else{const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(sep&&d)dist*=sep/d;sep=d}pinta()};
+v.onpointercancel=e=>pt.delete(e.pointerId);v.onpointerup=e=>{pt.delete(e.pointerId);sep=0;if(mov>5||pt.size)return;const r=v.getBoundingClientRect(),y=new THREE.Raycaster();y.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);esn.updateMatrixWorld();
+const h=y.intersectObjects(L.filter(o=>o.n.visible).map(o=>o.ms))[0];if(!h){if(sel>=0){sel=-1;ver()}id('info').textContent='Toca una pieza para ver su nombre.';return}const i=L.findIndex(o=>o.ms==h.object),o=L[i],E=M.estados[est];let t=o.p[0];if(E){const s=G.s[est][o.id[h.face.a]]*2;t+=`. Tensión en ese punto: ${s>=500?'más de 500':'cerca de '+s} MPa`}
+id('info').innerHTML=`<b>${esc(t)}</b> `;const b=document.createElement('button');b.textContent=sel==i?'Mostrar todo':'Ver sola';b.onclick=()=>{sel=sel==i?-1:i;b.textContent=sel==i?'Mostrar todo':'Ver sola';o.g.computeBoundingSphere();if(sel==i){foco.copy(o.g.boundingSphere.center).add(o.n.position);dist=o.g.boundingSphere.radius*4}else inicio();ver()};id('info').append(b)};
+v.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(G.r*.3,Math.min(G.r*12,dist*Math.exp(e.deltaY*.001)));pinta()},{passive:false});
+new ResizeObserver(()=>{ren.setSize(v.clientWidth,v.clientHeight);cam.aspect=v.clientWidth/v.clientHeight;cam.updateProjectionMatrix();pinta()}).observe(v);carga(0)}else id('v').textContent='No se pudo cargar el visor 3D.';
+</script>
+<script>MathJax={svg:{fontCache:"local"}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script></body></html>
