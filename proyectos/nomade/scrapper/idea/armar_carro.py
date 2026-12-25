@@ -42,8 +42,14 @@ def detalles(P, C, g, I, chs, pco):
                 q['weld'].update(size=.005, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
                 if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
             else: print('   ', n, 'SIN CORDON', r['issues'])
-    for a, b in g.get('contactos', []): q = json.loads(json.dumps(pco)); q.pop('id', None); q.pop('weld'); q.update(name=f'Contacto {a}/{b}', placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[a], plateSubIndex=1), firstPlateEdgeIndex=[3], secondMemberOrPlate=dict(memberId=I[b]['id'], plateSubIndex=0), secondPlateEdgeIndex=1); poner(C, 'contact', q)
-    if g['grupos']: ba = next(a['id'] for a in api.req('GET', P + '/materials/bolt-assemblies') if g['bulon'] in a['name']) if 'bulon' in g else api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName='16 A325M'))['id']
+    for a, b in g.get('contactos', []):
+        for k, cara in [(k, c) for c in (1, 2, 3, 0) for k in (3, 1, 2, 4)]:   # canto de la placa contra una pared del perfil: se prueba hasta que la API lo acepta
+            n = f'Contacto {a}/{b}'; q = json.loads(json.dumps(pco)); q.pop('id', None); q.pop('weld'); q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[a], plateSubIndex=1), firstPlateEdgeIndex=[k], secondMemberOrPlate=dict(memberId=I[b]['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
+            q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/contact', q); bridas.ids[n] = r['operation']['id']
+            if r['addedWithoutIssues']: print('   ', n, 'canto', k, 'pared', cara, 'ok'); break
+        else: print('   ', n, 'SIN CONTACTO', r['issues'])
+        bridas.ids.pop(n)
+    if g['grupos']: ba = api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName=g.get('bulon', '16 A325M')))['id']
     for b in g['grupos']:
         poner(C, 'bolt-grid', dict(name=b['nombre'], active=True, connectedItems=[dict(operationId=chs[p], plateSubIndex=1) for p in b['placas']] + ([dict(memberId=I[b['barra']]['id'], plateSubIndex=b.get('pared', 1))] if 'barra' in b else []), boltAssemblyId=ba, boltShearForceTransfer='tensionShearInteraction', isExploded=True, definedBy='plate',
               geometry=dict(type='orthogonal', shearPlaneInThread=True, rowsGridLayout='regular', userPositions=[dict(x=u + b.get('desde', (.082, .11))[0], y=v + b.get('desde', (.082, .11))[1], gridIndex=0) for u, v in b["pos"]])))
