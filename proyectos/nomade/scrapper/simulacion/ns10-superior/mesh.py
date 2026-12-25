@@ -125,8 +125,6 @@ for k, (p, pl) in C.items():
             b = gmsh.model.getBoundingBox(2, f)
             if abs(b[e] - pl[e]) < .05 and abs(b[e + 3] - pl[e]) < .05: c.append(f)
     assert c, k; gmsh.model.addPhysicalGroup(2, c, name='S_' + k); info[k] = round(sum(o.getMass(2, f) for f in c), 1)
-for k, p in dict(P_A=(-60, 60, -364), P_B=(60, 60, -364), P_C=(-60, -60, -364)).items():      # tres puntos para el vinculo isostatico
-    v = [e for e in gmsh.model.getEntities(0) if np.linalg.norm(np.array(gmsh.model.getValue(0, e[1], [])) - p) < .05]; assert len(v) == 1, k; gmsh.model.addPhysicalGroup(0, [v[0][1]], name=k)
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
 t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
