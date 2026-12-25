@@ -50,7 +50,7 @@ def hacer(nc):
     le = api.req('GET', C + '/load-effects?isPercentage=false'); nom = {m['id']: n for n, m in I.items()}; peor = 0
     for i, l in enumerate(le):
         for q in l['memberLoadings']: peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
-    ac = {m['name']: m['id'] for m in api.req('GET', P + '/materials/steel')}; mw = api.req('GET', P + '/materials/welding')[0]['id']; F24 = next(v for n, v in ac.items() if n.startswith('F-24'))
+    ac = {m['name']: m['id'] for m in api.req('GET', P + '/materials/steel')}; mw = (api.req('GET', P + '/materials/welding') or [api.req('POST', P + '/materials/welding', dict(mprlName='E70xx'))])[0]['id']; F24 = next(v for n, v in ac.items() if n.startswith('F-24'))
     pch = json.loads(json.dumps(next(q for q in PL['stiffening-plate'] if q['name'] == 'GUSS4'))); pch['materialId'] = F24; pco = json.loads(json.dumps(PL['weld'][0])); pco['weld']['materialId'] = mw; PL['cut'][0]['websWeld'].pop('materialId', None); bridas.ids.clear()
     for w in ms:
         if 'contra' in w: corte(C, f"Corte {w['barra']}", I[w['barra']]['id'], dict(kind='member', memberId=I[w['contra']]['id']), w['filete'], cuttingMethod='boundingBox', extendMember=False)
