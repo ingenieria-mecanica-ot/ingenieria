@@ -1,4 +1,5 @@
-# Nudo NS-10 superior completo. 36 cargas unitarias: 3 fuerzas (1 N) y 3 momentos (1 N.mm) en el centro de seis de las siete secciones cortadas.
+# Nudo NS-10 superior completo. 42 cargas unitarias: 3 fuerzas (1 N) y 3 momentos (1 N.mm) en el centro de seis de las siete secciones
+# cortadas y en la huella de la rueda del carro (dos de las siete posiciones de RISA la tienen justo sobre el nudo).
 # Los esfuerzos de RISA de cualquier combinacion son una suma de estas cargas (elastico lineal); se combinan en leer.py. Unidades mm, N, MPa.
 # La septima (riel, lado del puente, a 245 mm de la columna) va fija: como las siete barras de RISA cierran el equilibrio, su reaccion tiene que
 # dar el esfuerzo de RISA de esa barra. leer.py lo controla.
@@ -6,7 +7,7 @@ import json
 import numpy as np
 
 DEBUT(LANG='EN')
-SEC = json.load(open('secciones.json')); NOM = ['RIEL_C', 'COL', 'TRANS', 'PRATT', 'CRUZV', 'CRUZH']
+SEC = json.load(open('secciones.json')); NOM = ['RIEL_C', 'COL', 'TRANS', 'PRATT', 'CRUZV', 'CRUZH', 'RUEDA']
 M0 = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
 MO = AFFE_MODELE(MAILLAGE=M0, AFFE=_F(TOUT='OUI', PHENOMENE='MECANIQUE', MODELISATION='3D'))
 AC = DEFI_MATERIAU(ELAS=_F(E=200000.0, NU=0.3)); CM = AFFE_MATERIAU(MAILLAGE=M0, AFFE=_F(TOUT='OUI', MATER=AC))

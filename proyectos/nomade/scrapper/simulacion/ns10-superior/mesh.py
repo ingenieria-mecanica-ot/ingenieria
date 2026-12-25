@@ -97,7 +97,9 @@ for tubo, chapa, i, B, ej, nor in (('PRATT', G9, 2, 80, (2, 1), 0), ('CRUZV', G1
             filete(f'w_{tubo}_{"p" if l > 0 else "m"}_{q}', tres(a * u + l * n * B / 2, z * m), tres(l * n * W), tres(0 * u, z * W), [*tres(L * u)])
 
 noms = list(P); suma = sum(o.getMass(*P[k]) for k in noms)
-_, mapa = o.fragment([P[noms[0]]], [P[k] for k in noms[1:]]); o.synchronize()
+# huella de la rueda del carro sobre el ala superior: ancho del macizo de 2 1/4" (57,15 mm) y reparto a 45 grados en su altura
+ru = o.addRectangle(-28.575, -57.15, 0, 57.15, 114.3); o.rotate([(2, ru)], 0, 0, 0, 1, 0, 0, np.pi / 2); o.translate([(2, ru)], 0, 60, 0)
+_, mapa = o.fragment([P[noms[0]]], [P[k] for k in noms[1:]] + [(2, ru)]); o.synchronize()
 g = {k: [t for d, t in mapa[i] if d == 3] for i, k in enumerate(noms)}
 _q = {}
 for k, v in g.items():
@@ -125,6 +127,7 @@ for k, (p, pl) in C.items():
             b = gmsh.model.getBoundingBox(2, f)
             if abs(b[e] - pl[e]) < .05 and abs(b[e + 3] - pl[e]) < .05: c.append(f)
     assert c, k; gmsh.model.addPhysicalGroup(2, c, name='S_' + k); info[k] = round(sum(o.getMass(2, f) for f in c), 1)
+c = [f for d_, f in mapa[-1]]; assert all(due.get(f) == ['RIEL'] for f in c); gmsh.model.addPhysicalGroup(2, c, name='S_RUEDA'); C['RUEDA'] = ('RIEL', [0, 60, 0]); info['RUEDA'] = round(sum(o.getMass(2, f) for f in c), 1)
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
 t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
