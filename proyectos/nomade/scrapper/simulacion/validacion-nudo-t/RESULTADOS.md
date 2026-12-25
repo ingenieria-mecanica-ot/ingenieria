@@ -48,3 +48,15 @@ La columna «sin luz» es penetración completa (quinto argumento de `mesh.py` =
 - **Línea B:** la explican el tamaño del cordón y el radio de la esquina. Pasa de 2,2 a 4,2 al achicar los dos; la luz de la raíz no influye. La fórmula no usa ninguno de esos datos.
 - **Línea C:** mejora con lo mismo (de 3,9 a 4,7), pero sigue 21 a 22 % abajo con el cordón de 2,5 mm. **Abierto.** La diferencia está toda en la parte axil.
 - **Consecuencia:** el límite de 10 % se cumple en la barra que llega y no en la pared del tubo que recibe. Ahí el FEA no se usa como verificación; donde el nudo entre en el rango de validez de la guía, se toma el valor de la guía, que es mayor.
+
+## ¿Es el caso que corresponde a nuestros nudos? (25 dic)
+**No, salvo donde un tubo se suelda directo a otro tubo, sin cartelas.**
+- **Alcance de la guía para T y X de tubos cuadrados:** β 0,35 a 1,0; 2γ 12,5 a 25; τ 0,25 a 1,0, y tubo contra tubo. Las cartelas aparecen sólo como refuerzo o reparación, sin fórmula.
+- **NS-1 y NS-10:** el cordón es un perfil HEB 120, no un tubo. Fuera de alcance.
+- **NS-2:** el larguero 120×120×6,35 (2γ 18,9) y la columna 50×50×4,75 (β 0,42, τ 0,75) entran en los números, pero las cartelas toman parte de la fuerza. La fórmula es de un nudo sin cartelas.
+- **Control que sí corresponde:** punta de una chapa soldada a lo largo de otra, que es el caso IIW XIII-2650-16 (`../validacion-iiw/`).
+- **Sin cubrir por ninguno de los dos:** pared de un tubo que flexiona porque una cartela tira de ella. **Abierto.**
+
+Literatura encontrada, leída sólo en el resumen:
+- Matti y Mashiri, 2021, doi 10.1177/13694332211049994: ensayos con galgas de nudos en T de tubos cuadrados a tracción. Acceso pago.
+- Ladendorf y otros, 2024, doi 10.1016/j.prostr.2024.03.065: fatiga de cartelas en nudos en K de tubos rectangulares y circulares. Acceso abierto, pero el sitio no entregó el texto a la lectura automática.
