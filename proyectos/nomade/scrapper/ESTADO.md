@@ -65,6 +65,8 @@
 
 ## Bulonería: criterio antiaflojamiento (10 dic, propuesta)
 - **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Norma: ISO 7412, 7414 y 7416 (D-CR17); falta comprobar el largo de rosca en las memorias UA-4 a UA-7. Toolbox maestra instalada en DESKTOP-4L9MS8T y LaurusFede; en cualquier otra PC, instalarla antes de abrir y guardar el puente.
+- **CAD, apoyos de la cinta (24 dic, D-CR22):** puente y STEP corregidos en G:; el puente queda terminado. Faltan 4 agujeros Ø22 en el alma de la UPN 140 de la CT Móvil, en los 2 apoyos fijos.
+- **CAD, cintas (25 dic, D-CR23):** 10.07 - CT Móvil y 10.08 - CT Colectora rearmadas y controladas en copia; en curso el pase a la carpeta nueva de G:. A definir: agujeros corridos y faltantes de la CT Móvil, patas de los tramos 6 y 7 y medidas de la bulonería de la CT Colectora.
 - Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
 
 ## 5. Bridas puente–testera
