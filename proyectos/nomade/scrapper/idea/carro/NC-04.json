@@ -1,0 +1,71 @@
+{
+"nc": "NC-04",
+"nudo": "N98",
+"titulo": "Larguero central de la base del canasto contra los travesaños de punta",
+"miembros": [
+{
+"barra": "M145",
+"m": "M145",
+"B": 80,
+"origen": [
+0.0,
+0.0,
+0.0
+],
+"x": [
+0.0,
+1.0,
+0.0
+],
+"y": [
+1.0,
+0.0,
+0.0
+],
+"continua": true,
+"ends": [
+[
+"Begin",
+"M145",
+"eq"
+],
+[
+"End",
+"M145",
+"pasa"
+]
+]
+},
+{
+"barra": "M157",
+"m": "M157",
+"B": 80,
+"origen": [
+-0.0,
+0.0,
+0.0
+],
+"x": [
+-1.0,
+0.0,
+0.0
+],
+"y": [
+0.0,
+1.0,
+0.0
+],
+"continua": false,
+"contra": "M145",
+"ends": [
+[
+"End",
+"M157",
+"I"
+]
+],
+"filete": 5
+}
+],
+"chapas": []
+}
