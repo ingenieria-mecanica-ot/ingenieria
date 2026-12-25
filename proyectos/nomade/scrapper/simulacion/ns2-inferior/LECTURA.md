@@ -1,6 +1,6 @@
 # NS-2: hoja de lectura del FEA, escrita antes de correr
 
-**Estado:** propuesta, a aprobar. NS-2 es el nudo inferior intermedio sobre el larguero 120×120. El nudo todavía no se corrió con esta malla.
+**Estado:** aprobada el 25 dic (D-144). NS-2 es el nudo inferior intermedio sobre el larguero 120×120. Resultados: `RESULTADOS.md`.
 **CONTIENE SUPUESTOS A VERIFICAR:** cordones de 6 mm en todos los contactos (el STEP no los trae).
 
 Dibujo de los cortes: `hoja_lectura.png` (posiciones medidas sobre la malla). «Usos» de comparación: memoria NS-2 Rev. 3, con RISA V23. La comparación final usa los mismos esfuerzos en los dos lados.

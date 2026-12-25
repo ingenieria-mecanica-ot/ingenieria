@@ -13,7 +13,7 @@ def nombre(k):
     g, q = k.split('.')[:2]; q = q.replace('~grupo', '')
     if q == 'whitmore': return f'{NOM[g].capitalize()}: sección en la punta de la barra'
     t, d = q.split('_'); d = 'su barra' if d == 'tubo' else PIE[g][d == 'col']
-    return {'filete': 'Cordones', 'base': 'Metal base junto a los cordones', 'borde': 'Borde de la chapa'}[t] + f', {NOM[g]} con {d}'
+    return {'filete': 'Cordones', 'base': 'Metal base (chapa o pared, la menor) junto a los cordones', 'borde': 'Borde de la chapa'}[t] + f', {NOM[g]} con {d}'
 
 
 peor = [0, '']; dif = []
@@ -23,7 +23,7 @@ for m in ('sin M', 'con M'):
     for k in sorted(K, key=lambda k: -M[k][0]):
         g = k + '~grupo'; a = F[g][0] if g in F else F[k][0]
         if max(M[k][0], F[k][0]) >= .1: print(f"| {nombre(k)} | {f2(M[k][0])} | {f2(a)} | {f2(F[k][0]) if g in F else '—'} |")
-        if m == 'sin M' and max(M[k][0], a) > .2 and abs(a - M[k][0]) > .1 * M[k][0]: dif.append((nombre(k), M[k][0], a))
+        if max(M[k][0], a) > .2 and abs(a - M[k][0]) > .1 * M[k][0]: dif.append((m, nombre(k), M[k][0], a))
     for k in F:
         if F[k][0] > .2: peor = max(peor, [abs(C[m]['fea'][k][0] / B[m]['fea'][k][0] - 1), f'{m} {k}'])
 print('\n### Fatiga (AISC 360-22, Apéndice 3)\n\n| Lectura | Categoría | Sin momentos | Con momentos |\n|---|---|---|---|')
@@ -37,4 +37,4 @@ for k in sorted(Fs, key=lambda k: -Fc[k][0]):
         print(f"| {NOM[g].capitalize()}: {t} | {c.replace('C2', 'C″')} | {f2(Fs[k][0])} | {f2(Fc[k][0])} |")
 print('\nMayor uso leído:', *(f"{m}: {max((v[0], k) for k, v in C[m]['fea'].items())}" for m in ('sin M', 'con M')), '| fatiga', *(f"{m}: {max((v[0], k) for k, v in C[m]['fatiga'].items())}" for m in ('sin M', 'con M')))
 print('Cambio máximo entre malla media y fina, usos > 0,2:', f'{100 * peor[0]:.1f} %', peor[1])
-print('Difieren más de 10 % por grupo:', [(n, round(a, 2), round(b, 2)) for n, a, b in dif])
+print('Difieren más de 10 % por grupo:', [(m, n, round(a, 2), round(b, 2)) for m, n, a, b in dif])
