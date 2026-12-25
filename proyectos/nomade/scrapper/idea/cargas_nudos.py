@@ -10,6 +10,7 @@ import itertools, json, os, sys
 import numpy as np
 sys.path.insert(0, sys.argv[1])
 import nudo as ND, risa
+ND.ALMA = ND.ALMA | {'1_Cruces C50 central'}
 
 a, b, c, d = .72, .69, .81, .59            # Pratt (x, z) y cruces de techo y base (x, y)
 e, f = .61, .79                            # cruces verticales (y, z)
@@ -19,7 +20,7 @@ MOD = {
  'Montante-HEB': [('Larguero HEB', 'Begin', H, (-1, 0, 0), 1), ('Larguero HEB', 'End', H, (1, 0, 0), 1), ('Montante', 'End', C5, (0, 0, -1), 1), ('RU', 'End', 'R', (0, 0, 1), 0)],
  'Cruce Pratt-Montante': [('P', 'Begin', C8, (-a, 0, b), 1), ('P', 'End', C8, (a, 0, -b), 1), ('P1', 'End', C8, (-a, 0, -b), 0), ('P2', 'End', C8, (a, 0, b), 0), ('Montante', 'End', C5, (0, 0, 1), 1)],
  'Cruce horizontal C50': [('C', 'Begin', C5, (-c, -d, 0), 1), ('C', 'End', C5, (c, d, 0), 1), ('D1', 'End', C5, (-c, d, 0), 1), ('D2', 'End', C5, (c, -d, 0), 1)],
- 'Cruce transversal C50': [('C', 'Begin', C5, (0, -e, f), 1), ('C', 'End', C5, (0, e, -f), 1), ('D1', 'End', C5, (0, -e, -f), 1), ('D2', 'End', C5, (0, e, f), 1)],
+ 'Cruce transversal C50': [('C', 'Begin', C5, (0, -e, -f), 1), ('C', 'End', C5, (0, e, f), 1), ('D1', 'End', C5, (0, e, -f), 1), ('D2', 'End', C5, (0, -e, f), 1)],
  'Cruce vertical C80': [('C', 'Begin', C8, (0, -e, -f), 1), ('C', 'End', C8, (0, e, f), 1), ('D1', 'End', C8, (0, e, -f), 1), ('D2', 'End', C8, (0, -e, f), 1)],
  'Punta del voladizo': [('Larguero HEB', 'End', H, (1, 0, 0), 1), ('S', 'End', C5, (.2, 0, -.98), 1), ('Trasversal', 'End', C8, (0, -1, 0), 1)],
  'Nudo 1': [('Larguero', 'Begin', L, (-1, 0, 0), 1), ('Larguero', 'End', L, (1, 0, 0), 1), ('Columna', 'Begin', C5, (0, 0, 1), 1), ('Columna', 'End', C5, (0, 0, -1), 0),
@@ -67,6 +68,12 @@ def extremo(r, lc, g):
     finally: r['E'][k] = viejo
 
 
+def central50(r):
+    """La cruz vertical de los porticos centrales (x = +-63 en RISA) es de 50x50 en el CAD: va al modelo de 50x50 (S-ID2)."""
+    for m, (i, j, s) in list(r['M'].items()):
+        if s == '1_Cruces Verticales C80' and abs(r['N'][i][0]) < 100: r['M'][m] = (i, j, '1_Cruces C50 central')
+
+
 def encajar(barras, mod):
     """Mejor giro o espejo: {(barra, extremo): barra de RISA} y las barras de RISA sin lugar en el modelo."""
     mejor = None
@@ -89,7 +96,7 @@ def main():
     for nombre in quien:
         mod = MOD[nombre]; barr = sorted({m[:2] for m in mod}); casos = []; V = []; peor = 0; nodos = {}; sob = {}
         for pos in risa.AMBAS:
-            r = risa.corrida(pos); cand = {}; at = {}
+            r = risa.corrida(pos); central50(r); cand = {}; at = {}
             for m, (i, j, s) in r['M'].items(): at.setdefault(i, []).append(perfil(s)); at.setdefault(j, []).append(perfil(s))
             need = [m[2] for m in mod if m[4]]
             for n, l in at.items():

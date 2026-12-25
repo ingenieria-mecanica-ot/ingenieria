@@ -5,6 +5,7 @@ Signos (medidos sobre 13 modelos exportados): la API da la fuerza y el momento q
 en ejes de la barra. En el IOM las mismas magnitudes son esfuerzos internos: extremo End (+N -Qy -Qz +Mx -My +Mz), Begin al reves.
 Uso: python armar.py <carpeta de trabajo> <carpeta con las cargas .json> <carpeta de salida> [modelo ...]"""
 import json, os, re, subprocess, sys
+import servicio; servicio.arrancar()
 import api
 
 W, CAR, SAL = sys.argv[1:4]
@@ -54,10 +55,19 @@ def resumen(C):
     return q
 
 
+# modelo sin cargas ni resultados en su IOM: se usa otro de igual forma y se le cambia el perfil
+GEMELO = {'Cruce transversal C50': ('Cruce vertical C80', 'Cruce horizontal C50')}
+
+
 def hacer(nombre):
-    D = json.load(open(os.path.join(W, 'origen.json')))[nombre + '__1']; casos = json.load(open(os.path.join(CAR, nombre + '.json'), encoding='utf-8'))
+    base, perf = GEMELO.get(nombre, (nombre, None)); ent = os.path.join(W, 'iom', base + '__1.xml')
+    if perf:
+        cs = r'(<CrossSection xsi:type.*?<Id>)(\d+)(</Id>.*?</CrossSection>)'; t = open(ent, encoding='utf-8-sig').read()
+        a = re.findall(cs, t, re.S); b = re.findall(cs, open(os.path.join(W, 'iom', perf + '__1.xml'), encoding='utf-8-sig').read(), re.S); assert len(a) == len(b) == 1
+        t = t.replace(''.join(a[0]), b[0][0] + a[0][1] + b[0][2]); ent = os.path.join(W, 'iom', nombre + '_gem.xml'); open(ent, 'w', encoding='utf-8').write(t)
+    D = json.load(open(os.path.join(W, 'origen.json')))[base + '__1']; casos = json.load(open(os.path.join(CAR, nombre + '.json'), encoding='utf-8'))
     sal = os.path.join(W, 'iom', nombre + '_mat.xml')
-    subprocess.run([sys.executable, os.path.join(AQUI, 'materiales_iom.py'), os.path.join(W, 'iom', nombre + '__1.xml'), sal, *F36.get(nombre, [])], check=True)
+    subprocess.run([sys.executable, os.path.join(AQUI, 'materiales_iom.py'), ent, sal, *F36.get(nombre, [])], check=True)
     t, espera = cargas_iom(open(sal, encoding='utf-8-sig').read(), D['m'], casos); open(sal, 'w', encoding='utf-8').write(t)
     pid = api.importar(sal); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
     C = f"{P}/connections/{api.req('GET', P + '/connections')[0]['id']}"; M = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
