@@ -34,7 +34,7 @@ for g in NOM:
         T = DEFI_FONCTION(NOM_PARA='INST', VALE=(k - 1.0, 0.0, k, 1.0, k + 1.0, 0.0), PROL_GAUCHE='CONSTANT', PROL_DROITE='CONSTANT')
         EX.append(_F(CHARGE=CH, FONC_MULT=T))
 LI = DEFI_LIST_REEL(VALE=[float(j) for j in range(1, k + 1)])
-R = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=EX, LIST_INST=LI, OPTION='SANS', SOLVEUR=_F(METHODE='MUMPS', RENUM='METIS', GESTION_MEMOIRE='AUTO', RESI_RELA=1e-6))
+R = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=EX, LIST_INST=LI, OPTION='SANS', SOLVEUR=_F(METHODE='MUMPS', RENUM='METIS', GESTION_MEMOIRE='AUTO', POSTTRAITEMENTS='FORCE', RESI_RELA=1e-6))
 # desplazamientos en binario para leer.py: nodos x 42 cargas x 3, en el orden de coordenadas de la malla
 U = np.array([R.getField('DEPL', j).toSimpleFieldOnNodes().getValues()[0] for j in R.getIndexes()], dtype=float)
 np.savez('u.npz', u=U, x=np.array(M0.getCoordinates().toNumpy()))
