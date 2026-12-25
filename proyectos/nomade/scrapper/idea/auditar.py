@@ -10,7 +10,7 @@ def auditar(f):
     d = json.loads(api.req('GET', C + '/export-iom-connection-data', raw=True, hdr={'Accept': 'application/json'})); x = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); api.cerrar(pid); E = []
     for p in d['plates']:
         V = []
-        for a, b in re.findall(r'[ML] (\S+) (\S+)', p['region']):
+        for a, b in re.findall(r'(?:[ML]|A(?: \S+){5}) (\S+) (\S+)', p['region']):
             q = np.array([p['origin'][c] + float(a) * p['axisX'][c] + float(b) * p['axisY'][c] for c in 'xyz']) * 1e3
             if not V or np.linalg.norm(q - V[-1]) > .01: V.append(q)
         if np.linalg.norm(V[0] - V[-1]) < .01: V.pop()

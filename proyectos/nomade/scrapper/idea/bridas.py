@@ -65,10 +65,10 @@ def despues(C, nombre):
     if nombre != 'BLT + BS': return
     # la importacion mezcla los bordes de la base contra la testera: un filete en cada tramo recto (los chaflanes, sin contar, como en UA-5 y UA-6)
     for g in (('Weld1', 'Weld2', 'Weld3', 'Weld4'), ('Weld5', 'Weld6', 'Weld7', 'Weld8')):
-        for ini in (1, 2):
+        for ind in ((1, 3, 5, 7), (2, 4, 6, 8), (1, 2, 3, 4)):               # con las esquinas en arco solo se cuentan los cuatro lados rectos
             for vuelta in (0, 1):                                        # la segunda vuelta limpia los choques pasajeros de la primera
                 for i, n in enumerate(g):
-                    q = next(q for q in W if q['name'] == n); q['firstPlateEdgeIndex'] = [ini + 2 * i]; q['weld'].update(type='filletFront', size=.008); r = api.req('PUT', C + '/operations/weld', q)
+                    q = next(q for q in W if q['name'] == n); q['firstPlateEdgeIndex'] = [ind[i]]; q['weld'].update(type='filletFront', size=.008); r = api.req('PUT', C + '/operations/weld', q)
             L = largos(C, g)
             if len(L) == 4 and min(L.values()) > .1: print('    base-testera', {k: round(v * 1e3) for k, v in L.items()}); break
         else: print('    base-testera SIN CERRAR', L)
