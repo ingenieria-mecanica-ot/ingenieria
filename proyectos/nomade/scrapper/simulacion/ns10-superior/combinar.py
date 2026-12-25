@@ -1,6 +1,6 @@
 """Combina las cargas unitarias (red.json) con los esfuerzos de RISA V23 de las siete barras: 14 corridas, todas las combinaciones, los cuatro nudos NS-10 superiores.
 Cada fila es una sola combinacion. Da la reaccion del tramo fijo contra RISA y la tension media en la garganta de cada cordon contra phi Rn (AISC 360-22 J2.4, sin aumento por direccion).
-Uso: python combinar.py <red.json> <secciones.json> <carpeta con V23_*.pkl> [salida.json]"""
+Uso: python combinar.py <red.json> <secciones.json> <carpeta con V23_*.pkl o V24_*.pkl> [salida.json]"""
 import glob, json, pickle, sys
 import numpy as np
 sys.path[:0] = ['.', '../../memorias/puente/lib']; import nudo as ND, base
@@ -13,7 +13,7 @@ FW = .75 * .6 * 480                                                     # MPa, e
 
 L = {k: next(v for q, v in sorted(L.items(), key=lambda t: -len(t[0])) if k.startswith(q)) for k in {a.split('>')[0] for a in IF}}
 filas = []; peor = {}; mr = 0
-for f in sorted(glob.glob(sys.argv[3] + '/V23_*.pkl')):
+for f in sorted(glob.glob(sys.argv[3] + '/V2[34]_*.pkl')):
     d = pickle.load(open(f, 'rb')); cor = f.split('/')[-1][4:-4]
     for n, p in d['N'].items():
         if not es_nudo(p) or len(ND.barras_en(d, n)) < 4: continue          # fuera los nudos de paso

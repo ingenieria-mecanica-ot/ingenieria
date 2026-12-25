@@ -33,6 +33,14 @@ RECTO = dict(PRATT=(2, 440.), CRUZV=(3, 400.), CRUZH=(4, 400.))
 for k, (i, L_) in RECTO.items():
     u = np.array(D['barras'][i]['eje']); u /= np.linalg.norm(u); a = np.cross(u, [0, 0, 1.] if abs(u[2]) < .5 else [1., 0, 0]); a /= np.linalg.norm(a); b = np.cross(u, a); RECTO[k] = (u, L_)
     P[k] = o.cut([P[k]], [prisma([[*(L_ * u + 200 * (p * a + q * b))] for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [*(400 * u)])])[0][0]
+def alargar(k, n, L0, L1):
+    """Prolonga la barra k (misma seccion) de L0 a L1 en la direccion n, para que el corte cargado quede a 3 anchos del ultimo cordon (CIDECT 8, anexo C)."""
+    n = np.array(n, float); o.synchronize(); c = [s_ for s_ in gmsh.model.getBoundary([P[k]], oriented=False) if abs(np.dot(o.getCenterOfMass(*s_), n) - L0) < .05]
+    assert len(c) == 1, (k, c); e = [v for v in o.extrude(c, *((L1 - L0) * n)) if v[0] == 3]; r = o.fuse([P[k]], e)[0]; assert len(r) == 1; P[k] = r[0]
+
+
+alargar('RIEL', [0, 0, -1], 364, 610)
+for k in [q for q in RECTO if q.startswith('PRATT')]: alargar(k, RECTO[k][0], 440, 490); RECTO[k] = (RECTO[k][0], 490.)
 ch = D['chapas']
 # --- llave entre columnas: del lado del nudo queda al ras de la columna; el cordon a tope de la ranura (1 mm) va incluido en la placa
 P['LLAVE'] = prisma([[x, -70., z] for x, z in ((-7.35, -40), (7.35, -40), (7.35, -33.65), (6.35, -33.65), (6.35, 119), (-6.35, 119), (-6.35, -33.65), (-7.35, -33.65))], (0, -380, 0))
@@ -122,7 +130,7 @@ for f, ks in due.items():
         a, b = sorted(ks, key=lambda k: not k.startswith('w_')); assert a.startswith('w_') or {a, b} == {'COL', 'LLAVE'}, f'pieza contra pieza: {ks}'
         AREA.setdefault(a, {}); AREA[a][b] = round(AREA[a].get(b, 0) + o.getMass(2, f), 1)
 # extremos cortados de los siete tramos
-C = {'RIEL_C': ('RIEL', [0, 0, 1], 119), 'RIEL_L': ('RIEL', [0, 0, -1], 364), 'COL': ('COL', [0, -1, 0], 450), 'TRANS': ('TRANS', [-1, 0, 0], 420), **{k: (k, *v) for k, v in RECTO.items()}}
+C = {'RIEL_C': ('RIEL', [0, 0, 1], 119), 'RIEL_L': ('RIEL', [0, 0, -1], 610), 'COL': ('COL', [0, -1, 0], 450), 'TRANS': ('TRANS', [-1, 0, 0], 420), **{k: (k, *v) for k, v in RECTO.items()}}
 info = {}
 for k, (p, n, L_) in C.items():
     c = [f for f, ks in due.items() if ks == [p] and abs(np.dot(o.getCenterOfMass(2, f), n) - L_) < .02]
@@ -130,7 +138,7 @@ for k, (p, n, L_) in C.items():
 c = [f for d_, f in mapa[-1]]; assert all(due.get(f) == ['RIEL'] for f in c); gmsh.model.addPhysicalGroup(2, c, name='S_RUEDA'); C['RUEDA'] = ('RIEL', [0, 1, 0], 60); info['RUEDA'] = round(sum(o.getMass(2, f) for f in c), 1)
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
-t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
+t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=25).items()]; F.setAsBackgroundMesh(t)
 for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
              'Mesh.SecondOrderLinear': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
 gmsh.model.mesh.generate(3); q = gmsh.model.mesh.getElementQualities(np.concatenate(gmsh.model.mesh.getElements(3)[1]), 'minSICN')
