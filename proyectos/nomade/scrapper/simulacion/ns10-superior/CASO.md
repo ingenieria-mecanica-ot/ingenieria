@@ -28,6 +28,8 @@
 | Malla: uso de los cordones más cargados, 204 000 contra 354 000 nodos | menor que 1 % | 3 % |
 
 ## 3. Resultados
+**Provisorio:** los esfuerzos son de RISA V23, que tiene la cruz central en 80×80 por error (S-ID6); hay que recombinar con la corrida corregida. Las cargas unitarias del FEA no cambian.
+
 **Con las siete barras cargadas, los cordones trabajan como mucho al 0,28 de su resistencia en promedio y al 0,61 en la punta más cargada, y la chapa G1 da 0,40 a fatiga con la cruz del CAD (50×50).** El modelo parcial daba 0,41: las barras que faltaban casi no cambian esa chapa. La cruz de obra es 50×50 (D-142); RISA V23 la tiene como 80×80 y los esfuerzos salen de ese modelo.
 
 **Fuerza por cordón**, tensión media en la garganta contra φ·Rn = 0,75·0,6·480 = 216 MPa (AISC 360-22 J2.4, sin aumento por dirección), peor combinación de RISA con sus momentos:

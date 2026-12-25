@@ -22,5 +22,5 @@ CHAPAS = ('G8P', 'G8M', 'G5P', 'G5M', 'G4')
 # para imagen.py: rotulos (texto, punto en ejes del modelo), titulo y encuadre
 ROT = [('Larguero 120×120', (0, -60, -395)), ('Columna 50×50', (0, 430, 0)), ('Transversal 80×80', (-405, 0, 0)), ('Diagonal Pratt 80×80', (0, 295, -310)), ('Diagonal Pratt 80×80 (2)', (0, 295, 310)),
        ('Cruz vertical 50×50', (-240, 310, 0)), ('Cruz horizontal 50×50', (-232, 0, -315)), ('Cruz horizontal 50×50 (2)', (-232, 0, 315))]
-TITULO = ''
+TITULO = 'Nudo inferior intermedio (NS-2), completo: nueve barras con los esfuerzos de RISA V23'
 CENTRO, ESCALA = (95, 110, 0.), 470
