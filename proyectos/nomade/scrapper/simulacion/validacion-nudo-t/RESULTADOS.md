@@ -26,5 +26,5 @@ La línea B va de 2,25 a 5,12 según esos dos datos y encierra al valor publicad
 
 Elegido: comparación entre participantes del IIW, documento XIII-2650-16 rev. 1a (Nussbaumer y Grigoriou, EPFL), problema 3D: chapa base de 12 mm con otra soldada a lo largo. https://infoscience.epfl.ch/record/225329
 - Referencia (tabla 5, malla fina, método de punto caliente a 0,4 y 1,0 espesores): SCF de 1,36 a 1,39. E = 210 000 MPa. Sus autores lo proponen como caso de validación.
-- **Falta:** las medidas de la figura 1(b). El sitio pide verificación humana y no se puede bajar en forma automática.
+- **Resultado:** 1,363 a 1,367, dentro del 1 % de la media publicada. Ver `../validacion-iiw/RESULTADOS.md`.
 - Descartado: ensayo de cartelas soldadas (koreascience JAKO201004159139870); sus propios modelos sólidos difieren del ensayo entre −17 y +12 % en tracción.
