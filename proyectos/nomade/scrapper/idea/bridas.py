@@ -84,7 +84,7 @@ def despues(C, nombre):
         cordon(C, f'W NERVIO{i + 1}/apoyo', k, ('o', pl[cruz]['id']) if min(abs(v[0]) for v in V) > .1 else ('m', m['CT']), 6, tipo)
     CARA = -.1878 - .00635                                               # cara exterior de BLT-G en el modelo (el cajon de la testera es 9 mm mas alto que el real)
     for n in ('GUSS1', 'GUSS2'):
-        q = pl[n]; P, O, x, y = ajustar_cad.glob(q); P = [[p[0], CARA * 1e3 if p[1] > -200 else p[1], p[2]] for p in P]
+        q = pl[n]; P, O, x, y = ajustar_cad.glob(q); y0 = max(p[1] for p in P); P = [[p[0], CARA * 1e3 - (y0 - p[1] if y0 - p[1] > 1 else 0) if y0 - p[1] < 11 else p[1], p[2]] for p in P]      # la arista contra la placa y su chaflan de 10 se corren juntos: si no, el chaflan queda alineado y el cordon toma solo esos 10 mm
         q['polygonData'] = 'M ' + ' L '.join(f'{dot(sub(p, O), x) / 1e3:.7f} {dot(sub(p, O), y) / 1e3:.7f}' for p in P) + ' Z'; r = api.req('PUT', C + '/operations/stiffening-plate', q); print('   ', n, 'hasta la placa', r['addedWithoutIssues'], r['issues'] or '')
     # nervios BLT-G3 (D-136; todavia no estan en el STEP del 24 dic): 60 x 120, recorte 15, punta 20; bajo el larguero y en su cara exterior
     P = [(75, 0), (120, 0), (120, 20), (60, 120), (60, 15)]; cara = lambda u, w, s: (0, CARA - w / 1e3, -u / 1e3) if s else (-LADO * u / 1e3, CARA - w / 1e3, 0)
