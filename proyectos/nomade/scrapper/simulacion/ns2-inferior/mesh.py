@@ -128,8 +128,8 @@ for k, (p, n, L_) in C.items():
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
 t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=25).items()]; F.setAsBackgroundMesh(t)
-for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
-             'Mesh.SecondOrderLinear': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
+for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 12, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
+             'Mesh.SecondOrderLinear': 0, 'Mesh.HighOrderOptimize': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
 gmsh.model.mesh.generate(3); q = gmsh.model.mesh.getElementQualities(np.concatenate(gmsh.model.mesh.getElements(3)[1]), 'minSICN')
 # propiedades de cada seccion cortada, integradas en la malla (Gauss de 6 puntos): area, centro y momentos de segundo orden
 SEC = {}
@@ -144,6 +144,7 @@ et, _, con = gmsh.model.mesh.getElements(3); assert list(et) == [11]; tag, xyz, 
 eti = {}
 for i_, k in enumerate(noms): eti.update(dict.fromkeys(gmsh.model.mesh.getElements(3, g[k][0])[1][0].tolist(), i_))
 np.savez('malla.npz', x=xyz.reshape(-1, 3), con=pos[np.reshape(con[0], (-1, 10)).astype(int)], pieza=[eti[e] for e in gmsh.model.mesh.getElements(3)[1][0].tolist()], nombres=noms)
+mal = {k: round(v['area'] / info[k], 4) for k, v in SEC.items() if abs(v['area'] / info[k] - 1) > .001}; assert not mal, f'la malla no sigue la geometria: {mal}'      # area de cada barra contra el STEP
 json.dump(SEC, open('secciones.json', 'w'), indent=1)
 gmsh.write(SAL); print(json.dumps(dict(h=h, H=H, nodos=len(gmsh.model.mesh.getNodes()[0]), tetraedros=len(q), calidad_min=round(float(q.min()), 3), malos=int((q < .1).sum()), volumen_chapas_vs_step=VC, largos_tubo_chapa=LARGOS,
                                     secciones=info, area_pegada=AREA)))

@@ -1,6 +1,6 @@
 # FEA de los nudos del puente: criterios y armado, para aprobar antes de correr
 
-**Estado: a aprobar. Nada de esto se corrió todavía.** Los resultados anteriores de NS-10 y NS-1 salen de mallas y largos de barra previos y quedan como antecedente. No se modifica ninguna pieza del puente: el FEA es un control.
+**Estado: a aprobar. Nada de esto se corrió todavía.** Los resultados anteriores de NS-10 y NS-1 salen de mallas y largos de barra previos (con las esquinas de los tubos facetadas) y quedan como antecedente. No se modifica ninguna pieza del puente: el FEA es un control.
 
 CONTIENE SUPUESTOS A VERIFICAR: cordones de 6 mm en todos los contactos (el STEP no trae cordones); esfuerzos V24 sin aprobar como corrida vigente.
 
@@ -17,6 +17,7 @@ Páginas del PDF de la biblioteca. «Propio»: valor fijado para este trabajo, s
 | Cordón | Sólido propio de 6 mm, pegado solo por sus dos catetos, con la raíz abierta | CIDECT 8, ap. C, p. 92 a 97 (modelar la forma del cordón); `guias/uniones.md` |
 | Malla en el cordón | Al menos 3 elementos sobre la cara del filete en la malla fina | Gokhale, p. 74 |
 | Calidad | Altura relativa del tetraedro mayor que 0,1. Los que no llegan se cuentan y se ubican; ninguno dentro de un cordón | Gokhale, p. 129 (la medida usada es equivalente, no idéntica) |
+| Superficies curvas | Elementos de lados curvos, con 12 divisiones por vuelta en los radios. Área de cada barra contra el STEP: hasta 0,1 % de diferencia; si no cumple, la malla no se genera. Jacobiano positivo en todos | Propio |
 | Convergencia | Tres mallas con razón de tamaño constante (1,41) y extrapolación al valor límite | Cook, § 9.7, p. 330 y 331 |
 | Límite de convergencia | Fuerza de cada cordón: hasta 5 % entre las dos mallas más finas | Gokhale, p. 70 (da 5 a 10 %) |
 | Largo de las barras | Corte cargado a 3 anchos o más del último cordón | CIDECT 8, ap. C; Saint-Venant en Cook, p. 128 y 250 |
@@ -34,13 +35,15 @@ Figura: `/mnt/project-files/scrapper/idea/fea-modelos-armados.png`. Naranja: cor
 | Dónde está | Riel HEB 120, junto a la unión central | Riel HEB 120, nudo intermedio | Larguero 120×120, nudo intermedio |
 | Cortes con esfuerzos de RISA | 7 | 9 | 9 |
 | Rueda del carro sobre el nudo | sí | sí | no llega |
-| Nodos, malla gruesa / media / fina | 124 151 / 222 094 / 462 753 | 153 557 / 275 345 / 579 622 | 125 993 / 223 788 / 475 479 |
+| Nodos, malla gruesa / media / fina | 252 552 / 348 347 / 583 041 | 344 949 / 464 797 / 760 456 | 337 950 / 437 347 / 674 675 |
 | Elementos sobre la cara del cordón (8,5 mm) | 2,4 / 3,0 / 3,7 | 2,4 / 3,0 / 3,7 | 2,4 / 3,1 / 3,8 |
-| Elementos con altura relativa menor que 0,1, malla fina | 158 de 268 496 | 262 de 334 841 | 179 de 273 068 |
+| Elementos con altura relativa menor que 0,1, malla fina | 158 de 328 365 | 262 de 424 746 | 180 de 372 169 |
 
 Los elementos de baja calidad de la malla fina están todos en chapas, junto a la luz de 0,5 mm de la raíz. Ninguno está en un cordón.
 
 **Corregido en el armado.** El riel, el larguero y las diagonales Pratt estaban cortados a entre 1,0 y 2,5 anchos del último cordón. Se prolongaron, con la misma sección, hasta 3 anchos.
+
+**Corregido en la malla.** Las esquinas redondeadas de los tubos quedaban recortadas en facetas: los elementos de 16 a 32 mm tenían lados rectos y eran más grandes que el radio. Faltaba entre 1,4 y 2,7 % del área de los tubos, igual en las tres mallas, así que la convergencia no lo detectaba. Con los elementos curvos la diferencia con el STEP es de 0,01 %.
 
 **Excepción.** En NS-10, el riel termina a 69 mm del último cordón (0,6 anchos), porque ahí está el empalme real de la unión central. La fuerza entra repartida como en una barra y no por los bulones del empalme. Cerca de ese extremo no se leen tensiones.
 
@@ -75,4 +78,4 @@ Con las cargas unitarias anteriores, el cordón más cargado de NS-10 pasa de 0,
 Aprobado esto, se corre primero el control de § 5, después estos tres nudos, y con el mismo método se arman los restantes: NS-7a, NS-7b, NS-8, NS-9 y NS-10 inferior.
 
 ## Reproducir
-`python mesh.py <STEP> <contornos.json> <malla.med> <h> <H>` con h/H de 4/32, 2,83/22,6 y 2/16. Figura: `armado.py`.
+`python mesh.py <STEP> <contornos.json> <malla.med> <h> <H>` con h/H de 4/32, 2,83/22,6 y 2/16. En NS-2 la malla media usa 2,8/22,6: con 2,83 un elemento curvo queda invertido y el programa la rechaza. Figura: `armado.py`.
