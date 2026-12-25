@@ -36,6 +36,7 @@ for f in sorted(glob.glob(sys.argv[3] + '/V23_*.pkl')):
                     if g == 'RIEL_L': lib = np.r_[F, M]; continue
                     a = 6 * ORD.index(g); q[a:a + 3] = F; q[a + 3:a + 6] = M - np.cross(SEC[g]['centro'], F)      # la fuerza pasa por el nudo; momento en el centro del corte
                 if modo == 'con M': r = RR @ q; e = np.abs(r - lib) / np.r_[[np.abs(lib[:3]).max()] * 3, [max(np.abs(lib[3:]).max(), 1e6)] * 3]; mr = max(mr, e.max())
+                if [cor, n, str(lc)] == sys.argv[5:8] and modo == 'con M': json.dump(dict(corrida=cor, nudo=n, lc=lc, q=q.tolist(), F={g: [round(float(v), 1) for v in (A @ ND.extremo(d, lc, b)[1] * 1e3)] for g, b in B.items()}), open('/tmp/ns10/estado.json', 'w'))
                 for k, m in IF.items():
                     w, pz = k.split('>'); s = np.linalg.norm(m[:3] @ q) / (.7071 * 6 * L[w]) / FW
                     if s > peor.get((modo, k), (0,))[0]: peor[modo, k] = (s, cor, n, lc)
