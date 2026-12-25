@@ -1,0 +1,69 @@
+# Modelos de IDEA StatiCa del puente y del carro: resultados y comparación con las memorias
+
+**Estado:** a verificar (falta la revisión independiente). Calculado el 25 dic 2026 con IDEA StatiCa Connection 26.1.1.2809, AISC 360-22 LRFD.
+**CONTIENE SUPUESTOS A VERIFICAR:** ver «Diferencias con la obra».
+
+## Qué se compara
+- **IDEA:** porcentaje del límite de la verificación más cargada, con las cargas de RISA ya multiplicadas por ν. Soldaduras y bulones contra φ·Rn; placas, deformación plástica (límite 5 %).
+- **Memoria:** uso máximo a resistencia o a fatiga de la memoria analítica. IDEA no verifica fatiga, así que un uso de fatiga de la memoria no tiene par en IDEA.
+- Los cordones de IDEA redistribuyen: cerca de 75 % el tramo más cargado ya trabaja en su meseta plástica. Por eso muchos nudos dan 75 % con usos muy distintos en la memoria. El número no es una reserva de 25 %.
+
+## Puente (RISA V23, tensores y pistón, 7 posiciones del carro)
+| Modelo | Unión | Casos | Soldaduras % | Bulones % | Placas % | Memoria |
+|---|---|---|---|---|---|---|
+| UP S | Unión central superior | 70 | 77,2 | 98,6 | — | UA-2 0,04; UA-4 0,77; NS-10 superior 0,86 |
+| UP I | Unión central inferior | en cálculo | | | | UA-1 0,96; UA-3 0,49; NS-10 inferior 0,68 |
+| BLT + BS | Placa roscada del riel contra la testera | en cálculo | | | | NS-8 0,91; UA-5 0,85; UA-6 0,89 |
+| Base refuerzo | Base del refuerzo sobre la testera | 20 | 65,0 | 29,4 | 0,00 | UA-7 0,63 |
+| Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 49 | 76,2 | — | 0,08 | NS-7a 0,83 |
+| Extremo superior | Riel y montante del extremo | 44 | 75,7 | — | 0,00 | NS-7b 0,83 |
+| Nudo 1 | Cordón, montante y cartelas (NS-2) | 57 | 62,5 | — | 0,59 | NS-2 0,61 |
+| Nudo 2 | Cordón, montante y diagonales (NS-1) | 60 | 75,3 | — | 0,04 | NS-1 0,73 |
+| Punta del voladizo | Extremo del cordón en voladizo | 19 | 14,1 | — | 0,00 | — |
+| Montante-HEB | Montante contra el riel | 20 | 75,1 | — | 0,02 | — |
+| Cruce Pratt-Montante | Diagonales del lateral con el montante | 18 | 67,1 | — | 0,01 | — |
+| Cruce horizontal C50 | Cruz horizontal 50×50 | 8 | 70,5 | — | 0,00 | — |
+| Cruce transversal C50 | Cruz transversal 50×50 | 13 | 14,9 | — | 0,00 | — |
+| Cruce vertical C80 | Cruz vertical 80×80 | 11 | 23,7 | — | 0,00 | — |
+| UCP-F | Apoyo fijo de la cinta (M306 y M308) | 10 | 75,0 | 21,1 | 0,13 | 0,87 |
+
+## Carro (RISA V15, solo corridas con pistones)
+| Modelo | Casos | Soldaduras % | Bulones % | Placas % | Memoria |
+|---|---|---|---|---|---|
+| NC-01 | 11 | 75,5 | — | 0,00 | 0,32 |
+| NC-01b (gemelo de NC-01 con una diagonal menos) | 8 | 75,1 | — | 0,00 | sin memoria propia |
+| NC-02 | 11 | 8,8 | — | 0,00 | 0,07 |
+| NC-03 | 13 | 26,5 | — | 0,00 | 0,11 |
+| NC-04 | 6 | 23,3 | — | 0,00 | 0,10 |
+| NC-05 (cruce en X del canasto) | 6 | 19,1 | — | 0,00 | sin memoria |
+| NC-06 | 15 | 75,3 | — | 0,00 | 0,24 |
+| NC-07 | 16 | 75,2 | — | 0,00 | 0,28 |
+| NC-09 | 4 | 16,9 | — | 0,00 | 0,13 |
+| NC-10 | 9 | 75,6 | — | 0,13 | 0,37 |
+| NC-11 | 16 | 57,8 | — | 0,00 | 0,33 |
+| NC-12 | 17 | 66,6 | — | 0,00 | 1,01 a fatiga: no verifica |
+| NC-13 | 19 | 55,4 | — | 0,00 | 0,40 |
+| NC-14 (pivote del redler) | en cálculo | | | | 5,43 en el pasador; 2,79; 1,06 a fatiga: no verifica |
+| NC-15 | 5 | 75,0 | — | 0,00 | 0,43 |
+| NC-16 | 12 | 80,2 | — | 2,24 | 0,57 |
+| NC-17 (apoyo del pistón) | 15 | 77,1 | — | 4,04 | 0,78 |
+| NC-18 | 15 | 10,5 | — | 0,00 | 0,05 |
+| NC-19 | 8 | 15,1 | — | 0,00 | 0,10 |
+| UC-01 (columna sobre la testera) | 11 | 20,9 | 5,9 | 0,00 | 0,49 |
+| UC-02 (columna y larguero a la testera; en el STEP, NC-08) | en cálculo | | | | 0,54 |
+| UC-03 (pie de diagonal a la testera) | 4 | 75,9 | 25,4 | 0,01 | 0,50 |
+
+## Qué falta modelar
+- **Los 20 apoyos deslizantes de la cinta:** esperan el detalle del clip comercial (D-UC2).
+- **Carro con tensores:** los modelos llevan solo las corridas con pistones.
+
+## Diferencias con la obra
+- **Costillas de la placa del riel** (dos BLT-G3 de 60×120×12,7, D-136): están en el modelo y no en el STEP del 24 dic.
+- **Unión central superior:** los rieles no se tocan de punta, así que los bulones llevan toda la compresión. En la memoria pasa por contacto (S-UA4-1).
+- **Puente, piezas que quedaron como en el modelo original de IDEA y no se ajustaron al CAD:** STIFF1, SP1 del ala, GUSS5, GUSS2 y RP; en la unión central inferior, GUSS3 y GUSS4.
+- **Testera del carro:** tramo de cajón soldado, empotrado en una punta y sin cargas propias. El control es de la brida, no de la testera. Los bulones a rosca en placa entran como pasantes: el barrido de rosca lo cubre la memoria.
+- **Pivote (NC-14) y apoyo del pistón (NC-17):** la fuerza del redler entra por un tramo macizo soldado a la placa en el eje del pasador. No se modelan el agujero, el pasador ni las placas EN2 y EN3; el aplastamiento y la fatiga los cubre la memoria.
+- **NC-12:** sin los dos nervios chicos de la cartela G6. **NC-10:** cordón G15–M125 de 148,4 mm contra 163,4 del STEP.
+- **NC-05:** RISA no tiene nudo en el cruce; se aplica el axil de cada diagonal.
+- **Apoyo fijo de la cinta:** solo la cabeza del poste; la unión del poste con el larguero no está. El calce apoya por contacto. La memoria no define de qué lado queda la chapa, así que cada caso entra en los dos sentidos. La memoria usa las corridas V19_V2; el modelo, V23.
+- **Diagonales:** sin torsión ni momentos de extremo (D-107 y D-124).

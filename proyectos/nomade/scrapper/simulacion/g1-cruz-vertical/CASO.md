@@ -4,12 +4,12 @@
 |---|---|
 | Proyecto / subproyecto | Nómade / Scrapper, puente recuperador |
 | Responsable | Federico Allegri |
-| Estado | borrador: ficha enviada, sin aprobar. No se corrió nada |
+| Estado | corrido el 25 dic 2026; a verificar: falta la revisión independiente |
 | Tipo y programa | FEA, Code_Aster 17.4.22 |
 
 **CONTIENE SUPUESTOS A VERIFICAR:** I-J1 (cruz vertical del pórtico central: 50×50×4,75 en el CAD, 80×80×6,35 en RISA).
 
-## 1. Ficha (se aprueba antes de correr)
+## 1. Ficha (enviada el 24 dic; corrida pedida por el responsable el 25 dic)
 - **Pregunta que contesta:** de los momentos de extremo que RISA da en la cruz vertical, ¿cuánto toma la chapa G1 y qué rango de tensión deja en su sección crítica?
 - **Verificación por norma previa:** fatiga por AISC 360-22 Apéndice 3 (memoria NS-10 arriba): uso 0,97 sin momentos de extremo (D-107) y 5,28 con los de RISA, casi todo flexión fuera del plano. Gobierna el nudo N372, corrida DERECHA-CENTRO (tensores), combinación 8, barra M232.
 - **Por qué hace falta simular:** RISA supone la barra empotrada en el nudo. La chapa de 6,35 mm es mucho más blanda fuera de su plano que el tubo, así que el momento real tiene que ser menor. Control decidido en D-134.
@@ -31,7 +31,38 @@
 - **Qué se hace con la respuesta:** si el uso con el momento leído queda en 1 o menos, G1 se cierra con D-107. Si no, se propone una modificación simple de la chapa.
 
 ## 2. Resultado
-Sin correr.
+**La chapa G1 verifica a fatiga por AISC 360-22, apéndice 3: uso 0,41 con la cruz del CAD (50×50×4,75) y 0,90 con la de RISA (80×80×6,35).** Con los momentos de extremo de RISA el uso daba 5,28 y sin ellos 0,97. No hace falta cambiar la chapa.
+
+| Sección de la chapa | Uso, cruz 50×50×4,75 | Uso, cruz 80×80×6,35 |
+|---|---|---|
+| Final del tubo (ancho de Whitmore; rango nominal 28 MPa, categoría E) | **0,41** | **0,90** |
+| Interfaz con el transversal | 0,25 | 0,41 |
+| Borde junto a la columna | 0,27 | 0,65 |
+
+| Control | Resultado | Límite | Estado |
+|---|---|---|---|
+| Caso conocido (voladizo): corte / giro / axil / en el plano / torsión | 1,02 / 0,86 / 0,23 / 0,45 / 2,85 % | 3 % | cumple |
+| Equilibrio | 4,3·10⁻⁷ | 0,5 % | cumple |
+| Simetría de la matriz de rigidez | 2,8·10⁻⁷ | — | cumple |
+| Malla (2,8 mm contra 2,0 mm) | mismos usos; rigidez ~1,2 % entre 4,0 y 2,0 mm | 3 % | cumple |
+| Contra RISA, nudo rígido y cruz 80×80: pendiente entre momentos | 1,009 / 1,007 / 0,987 | ± 10 % | cumple |
+
+**Lectura de tensiones** (rango de tensión principal, sin factor de carga, cruz del CAD; informativa, la norma se aplica con la tensión nominal):
+
+| A un espesor del pie del cordón | Máximo (MPa) | Medio (MPa) |
+|---|---|---|
+| Costados del tubo | 18,8 | 4,9 |
+| Delante del tubo | 10,1 | 4,9 |
+| Junto a la columna | 53,8 (un punto, en la esquina donde también termina el cordón del tubo) | 6,9 |
+| Junto al transversal | 6,6 | 4,2 |
+
+**Límites de este resultado**
+- Las puntas lejanas de los tramos de tubo modelados en sólidos van empotradas al resto del pórtico.
+- La integración de tensiones en un corte de la chapa no cierra con la estática (momento 3,18 contra 11,24 N·m y axil 1431 contra 1643 N a 112 mm del nudo). Se atribuye a que parte de la fuerza va por los cordones, fuera del corte; no está comprobado. Los usos no dependen de esa integración: salen de las fuerzas de vínculo, que sí cierran.
+- La diferencia de perfil de la cruz central entre CAD y RISA (I-J1) sigue abierta; por eso se informan las dos.
+- El punto de 53,8 MPa cae a un espesor de dos cordones a la vez y no se compara con ninguna categoría.
+
+Imagen: `resultados/rango-von-mises-g1.png`.
 
 ## 3. Trazabilidad
 Los desplazamientos de RISA están en el bloque de 9 columnas del reporte. Se comprobaron contra los axiles de las 110 barras C80 de la combinación 8: correlación 0,9995 (`desplazamientos_risa.py`).
