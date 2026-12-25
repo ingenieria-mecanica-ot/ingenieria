@@ -1,7 +1,8 @@
-"""Lee los 36 desplazamientos unitarios (u.npz) y los reduce: fuerza y momento que cada cordon entrega a cada pieza, por carga unitaria,
+"""Lee los 36 desplazamientos unitarios (u.rmed) y los reduce: fuerza y momento que cada cordon entrega a cada pieza, por carga unitaria,
 matriz de flexibilidad de las seis secciones cargadas, y reaccion de la septima. Las fuerzas salen de los nodos (integral de B^T sigma en el cordon), no de tensiones promediadas.
 Uso: python reducir.py <carpeta de la corrida> <carpeta de la malla> <salida.json>"""
 import json, sys
+import h5py
 import numpy as np
 from scipy.spatial import cKDTree
 
@@ -27,7 +28,11 @@ def nodales(X, U): return sum(np.einsum('nka,nab,n->nkb', g, s, w) for g, w, s i
 
 
 def cargar(corr, mal):
-    m = np.load(mal + '/malla.npz'); r = np.load(corr + '/u.npz'); x = m['x']
+    m = np.load(mal + '/malla.npz'); x = m['x']; r = {}                  # MED guarda primero todas las X, despues las Y y las Z
+    with h5py.File(corr + '/malla.med') as f:
+        L = []; f.visititems(lambda n, o: L.append(o[()]) if n.endswith('NOE/COO') else None); assert len(L) == 1; r['x'] = L[0].reshape(3, -1).T
+    with h5py.File(corr + '/u.rmed') as f: g = f['CHA/R_______DEPL']; r['u'] = np.array([next(iter(g[p + '/NOE'].values()))['CO'][()].reshape(3, -1).T for p in sorted(g)])
+    assert len(r['u']) == 36
     d, i = cKDTree(r['x']).query(x[np.unique(m['con'])]); assert d.max() < 1e-4, d.max()
     k = np.zeros(len(x), int); k[np.unique(m['con'])] = i; return x, m['con'], m['pieza'], list(m['nombres']), r['u'], k
 
