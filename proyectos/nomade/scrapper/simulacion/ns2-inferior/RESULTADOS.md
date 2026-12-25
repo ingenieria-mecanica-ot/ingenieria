@@ -206,3 +206,11 @@ Memoria / FEA por grupo. Sin momentos: metal base de la chapa de la diagonal con
 ## 7. Cómo se repite
 Imágenes: `estados_post.py`, `post_campos.py` (LaurusFede) y `post_imagenes.py`; están en `imagenes/`.
 `correr.sh` (LaurusFede), `equilibrio.py`, `comparar.py` por malla, `corte_anillos.py`, `informe.py`, `contra_idea.py`; `detalle.py` abre un caso.
+
+## Observaciones de la segunda lectura independiente (25 dic)
+
+- La razón de tamaño entre mallas aprobada es cerca de 1,41. Se usó 1,32 y 1,36 en los cordones, y 1,25 y 1,14 en el resto. El cambio de 1,1 % entre media y fina prueba menos de lo que indica.
+- Falta la extrapolación al valor límite que pide `../CRITERIOS.md` §2.
+- Falta medir el área pegada de cada cordón (`herramientas/simulacion/guias/uniones.md`).
+- Sesgo mayor que 0,7: 13,5 % de los tetraedros de los cordones y 7,2 % del resto.
+- El volumen de las chapas difiere del STEP entre 0,991 y 1,005, sin causa escrita.
