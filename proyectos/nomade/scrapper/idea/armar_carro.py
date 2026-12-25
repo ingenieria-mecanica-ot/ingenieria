@@ -31,7 +31,7 @@ def corte(C, nombre, barra, por, cateto=0, **k):
 def detalles(P, C, g, I, chs, pco):
     """Placas de extremo, cordones, bases soldadas a la testera, contacto y bulones (g: placas, tapas, cordones, grupos)."""
     f = lambda o: ('m', I[o]['id']) if o in I else ('o', chs[o]); aw = pco['weld']['materialId']
-    for m, pl in g['tapas'].items(): corte(C, f'Tapa {m}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), 10 if m == 'Redler' else 5, cuttingMethod='boundingBox', extendMember=False)
+    for m, pl in g['tapas'].items(): corte(C, f'Tapa {m}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), 10 if m == 'Redler' else g.get('w_tapa', 5), cuttingMethod='boundingBox', extendMember=False)
     for m, pl, h in g.get('ranuras', []): corte(C, f'Ranura {m}/{pl}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), h, cuttingMethod='surface', extendMember=False)
     for a, b, h in g['cordones']: bridas.cordon(C, f'W {a}/{b}', chs[a], f(b), h, pco)
     for c in g['placas']:
@@ -42,10 +42,11 @@ def detalles(P, C, g, I, chs, pco):
                 q['weld'].update(size=.005, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
                 if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
             else: print('   ', n, 'SIN CORDON', r['issues'])
-    if g['grupos']: ba = api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName='16 A325M'))['id']
+    for a, b in g.get('contactos', []): q = json.loads(json.dumps(pco)); q.pop('id', None); q.pop('weld'); q.update(name=f'Contacto {a}/{b}', placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[a], plateSubIndex=1), firstPlateEdgeIndex=[3], secondMemberOrPlate=dict(memberId=I[b]['id'], plateSubIndex=0), secondPlateEdgeIndex=1); poner(C, 'contact', q)
+    if g['grupos']: ba = next(a['id'] for a in api.req('GET', P + '/materials/bolt-assemblies') if g['bulon'] in a['name']) if 'bulon' in g else api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName='16 A325M'))['id']
     for b in g['grupos']:
-        poner(C, 'bolt-grid', dict(name=b['nombre'], active=True, connectedItems=[dict(operationId=chs[p], plateSubIndex=1) for p in b['placas']], boltAssemblyId=ba, boltShearForceTransfer='tensionShearInteraction', isExploded=True, definedBy='plate',
-              geometry=dict(type='orthogonal', shearPlaneInThread=True, rowsGridLayout='regular', userPositions=[dict(x=u + .082, y=v + .11, gridIndex=0) for u, v in b["pos"]])))
+        poner(C, 'bolt-grid', dict(name=b['nombre'], active=True, connectedItems=[dict(operationId=chs[p], plateSubIndex=1) for p in b['placas']] + ([dict(memberId=I[b['barra']]['id'], plateSubIndex=b.get('pared', 1))] if 'barra' in b else []), boltAssemblyId=ba, boltShearForceTransfer='tensionShearInteraction', isExploded=True, definedBy='plate',
+              geometry=dict(type='orthogonal', shearPlaneInThread=True, rowsGridLayout='regular', userPositions=[dict(x=u + b.get('desde', (.082, .11))[0], y=v + b.get('desde', (.082, .11))[1], gridIndex=0) for u, v in b["pos"]])))
 
 
 def hacer(nc):
@@ -60,6 +61,7 @@ def hacer(nc):
         d = api.req('GET', PER + '/shapes/BoxFl'); d.update(materialName='F-24 (IRAM U500-42)', name='Testera')
         for x in d['dimensions']: x['value'] = te['seccion'][x['name']]
         sec['testera'] = api.req('POST', PER, d)['id']; z = max(p[a]['z'] for c in api.req('GET', f"{P}/materials/cross-sections/{sec['testera']}/geometry")['components'] for p in c['outline'] for a in ('start', 'end') if a in p); te['corre'] = (-te['centro_x'], te['tapa_z'] - z)
+    if any(w['B'] == 'upn' for w in ms): sec['upn'] = api.req('POST', P + '/materials/cross-sections', dict(mprlName='UPN140', materialName='F-24 (IRAM U500-42)'))['id']
     if any(w['B'] == 'pasador' for w in ms):
         d = json.loads(json.dumps(q['definition'])); d['materialName'] = 'F-36 (IRAM U500-42)'
         for x, v in zip(d['dimensions'], (.04, .04, .008, .008)): x['value'] = v
@@ -101,7 +103,7 @@ def hacer(nc):
         if rp: continue                                                    # su ranura se hace abajo, en la placa propia
         i, c = pid_ch[w['barra']]; corte(C, f"Ranura {w['barra']}", I[w['barra']]['id'], dict(kind='plateOfOperation', operationId=i, plateSubIndex=1), c['filete'], cuttingMethod='surface', extendMember=False)
     if g.get('placas'): detalles(P, C, g, I, chs, pco)
-    os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); api.guardar(pid, os.path.join(SAL, nc + ' - V15.ideaCon'))
+    os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); api.guardar(pid, os.path.join(SAL, f"{nc} - {g.get('corrida', 'V15')}.ideaCon"))
     print(nc, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '| corregidas', av, '|', armar.resumen(C))
     for c in g['chapas']:
         for b, h, l in c['apoyos']:
