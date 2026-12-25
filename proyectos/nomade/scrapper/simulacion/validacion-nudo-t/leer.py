@@ -1,13 +1,13 @@
 """Tension de punto caliente del nudo en T contra CIDECT 8 (p. 71 a 74 y tabla E.1). Tension normal al pie del filete, promediada en nodos por pieza,
 leida entre 0,4 y 1,4 espesores del pie y extrapolada al pie con una parabola (ap. C, p. 94). La tension nominal es 1 MPa: la lectura es el factor (SCF).
 Uso: python leer.py <malla.npz> <u.rmed> [mas pares]"""
-import sys
+import json, sys
 import numpy as np, h5py, pyvista as pv
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ns10-superior')); from reducir import dN, mu, lam
 
 NOD = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, 0, 0], [.5, .5, 0], [0, .5, 0], [0, 0, .5], [0, .5, .5], [.5, 0, .5]])      # orden de gmsh
-W = 5 * 2 ** .5; R0 = 30 - W; PIE = 70 + W; T0, T1 = 12.5, 5.
+D = json.load(open(Path(sys.argv[1]).parent / 'datos.json')); W, R0 = D['W'], D['R0']; PIE = 70 + W; T0, T1 = 12.5, 5.
 CID = dict(A=(10.3, 10.3), E=(10.3, 10.3), B=(4.5, 4.5), C=(7.79, 4.27 + .99 * 1.76), D=(5.59, 2.07 + 1.64 * 1.76))      # publicado, y sin el minimo de 2,0 en la flexion del cordon
 
 
@@ -16,7 +16,7 @@ def linea(k, s, q):
     def piso(x):                                                   # cara superior del cordon, con su esquina redondeada
         a = np.clip((x - (100 - R0)) / R0, 0, 1); return -R0 * (1 - np.sqrt(1 - a ** 2))
     if k in 'AE': p = [70, W, q] if k == 'A' else [q, W, 70]; return np.array(p) + s[:, None] * [0, 1, 0], np.tile([0., 1, 0], (len(s), 1))
-    if k == 'B': a = s / R0; return np.c_[PIE + R0 * np.sin(a), -R0 * (1 - np.cos(a)), 0 * s + q], np.c_[np.cos(a), -np.sin(a), 0 * s]
+    if k == 'B': l = 100 - R0 - PIE; a = np.maximum(s - l, 0) / R0; return np.c_[PIE + np.minimum(s, l) + R0 * np.sin(a), -R0 * (1 - np.cos(a)), 0 * s + q], np.c_[np.cos(a), -np.sin(a), 0 * s]
     if k == 'D': return np.c_[0 * s + q, 0 * s, PIE + s], np.tile([0., 0, 1], (len(s), 1))
     u = np.linspace(0, 30, 3001); f = lambda u: np.c_[62.5 + (7.5 + W + u) / 2 ** .5, piso(62.5 + (7.5 + W + u) / 2 ** .5), 62.5 + (7.5 + W + u) / 2 ** .5]
     p = f(u); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; r = np.array([np.interp(s, L, p[:, i]) for i in range(3)]).T; t = np.gradient(p, u, axis=0); t = np.array([np.interp(s, L, t[:, i]) for i in range(3)]).T

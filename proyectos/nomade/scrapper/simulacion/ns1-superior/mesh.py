@@ -109,6 +109,17 @@ for tubo, chapa, i, B, ej, nor in (('PRATT_P', G8['P'], 2, 80, (2, 1), 0), ('PRA
                 r = np.zeros(3); r[list(ej)] = v2; r[nor] = w; return r
             filete(f'w_{tubo}_{"p" if l > 0 else "m"}_{q}', tres(a * u + l * n * B / 2, z * m), tres(l * n * W), tres(0 * u, z * W), [*tres(L * u)])
 
+# --- cada barra se corta a 0,6 anchos del ultimo cordon que la toca: el tramo recto que sigue se malla barrido (prismas parejos), nodo a nodo con el resto
+FIN = {'RIEL_C': ('RIEL', [0, 0, 1], 610, 120), 'RIEL_L': ('RIEL', [0, 0, -1], 610, 120), 'COL': ('COL', [0, -1, 0], 450, 50), 'TRANS': ('TRANS', [-1, 0, 0], 420, 80), **{k: (k, *v, 80 if k.startswith('PRATT') else 50) for k, v in RECTO.items()}}
+o.synchronize(); BARRIDO = {}
+for k, (p_, n, L_, an) in FIN.items():
+    n = np.array(n, float); a = np.cross(n, [0, 0, 1.] if abs(n[2]) < .5 else [1., 0, 0]); a /= np.linalg.norm(a); b = np.cross(n, a); ult = 0.
+    for w in [w for w in P if w.startswith('w_')]:
+        q = np.array([gmsh.model.getValue(0, v[1], []) for v in gmsh.model.getBoundary([P[w]], recursive=True)]) @ np.c_[n, a, b]
+        if (abs(q[:, 1:]) < an).all() and q[:, 0].min() > 0: ult = max(ult, q[:, 0].max())
+    Lc = float(np.ceil(ult + .6 * an)); assert 0 < ult and Lc < L_ - 20, (k, ult, Lc)
+    P[p_] = o.cut([P[p_]], [prisma([[*(Lc * n + 200 * (s_ * a + t_ * b))] for s_, t_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [*(700 * n)])])[0][0]; BARRIDO[k] = (Lc, L_ - Lc)
+
 noms = list(P); suma = sum(o.getMass(*P[k]) for k in noms)
 # huella de la rueda del carro sobre el ala superior: ancho del macizo de 2 1/4" (57,15 mm) y reparto a 45 grados en su altura
 ru = o.addRectangle(-28.575, -57.15, 0, 57.15, 114.3); o.rotate([(2, ru)], 0, 0, 0, 1, 0, 0, np.pi / 2); o.translate([(2, ru)], 0, 60, 0)
@@ -119,7 +130,7 @@ for k, v in g.items():
     for x in v: _q.setdefault(x, []).append(k)
 PISA = {'+'.join(ks): round(o.getMass(3, x), 1) for x, ks in _q.items() if len(ks) > 1}
 tot = sum(o.getMass(3, t) for _, t in gmsh.model.getEntities(3)); assert abs(tot / suma - 1) < 1e-5, f'se pisan piezas: {PISA}'
-for k, v in g.items(): assert len(v) == 1, (k, [(x, _q[x], [round(c, 1) for c in o.getBoundingBox(3, x)], round(o.getMass(3, x), 1)) for x in v]); gmsh.model.addPhysicalGroup(3, v, name=k)
+for k, v in g.items(): assert len(v) == 1, (k, [(x, _q[x], [round(c, 1) for c in o.getBoundingBox(3, x)], round(o.getMass(3, x), 1)) for x in v])
 # caras compartidas: ninguna entre dos piezas; cada cordon toca sus piezas y se informa su area pegada
 due = {}
 for k, v in g.items():
@@ -131,16 +142,18 @@ for f, ks in due.items():
         AREA.setdefault(a, {}); AREA[a][b] = round(AREA[a].get(b, 0) + o.getMass(2, f), 1)
 # extremos cortados de las nueve barras
 C = {'RIEL_C': ('RIEL', [0, 0, 1], 610), 'RIEL_L': ('RIEL', [0, 0, -1], 610), 'COL': ('COL', [0, -1, 0], 450), 'TRANS': ('TRANS', [-1, 0, 0], 420), **{k: (k, *v) for k, v in RECTO.items()}}
-info = {}
+info = {}; BAR = {}
 for k, (p, n, L_) in C.items():
-    c = [f for f, ks in due.items() if ks == [p] and abs(np.dot(o.getCenterOfMass(2, f), n) - L_) < .02]
+    c = [f for f, ks in due.items() if ks == [p] and abs(np.dot(o.getCenterOfMass(2, f), n) - BARRIDO[k][0]) < .02]; assert len(c) == 1, (k, c)
+    e = o.extrude([(2, c[0])], *(BARRIDO[k][1] * np.array(n, float)), numElements=[max(2, round(BARRIDO[k][1] / (1.5 * H)))], recombine=True); BAR.setdefault(p, []).append([q[1] for q in e if q[0] == 3][0]); c = [e[0][1]]; o.synchronize()
     assert c, k; gmsh.model.addPhysicalGroup(2, c, name='S_' + k); info[k] = round(sum(o.getMass(2, f) for f in c), 1)
 c = [f for d_, f in mapa[-1]]; assert all(due.get(f) == ['RIEL'] for f in c); gmsh.model.addPhysicalGroup(2, c, name='S_RUEDA'); C['RUEDA'] = ('RIEL', [0, 1, 0], 60); info['RUEDA'] = round(sum(o.getMass(2, f) for f in c), 1)
+for k, v in g.items(): gmsh.model.addPhysicalGroup(3, v + BAR.get(k, []), name=k)
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
-t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=25).items()]; F.setAsBackgroundMesh(t)
+t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=30).items()]; F.setAsBackgroundMesh(t)
 for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 12, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
-             'Mesh.SecondOrderLinear': 0, 'Mesh.HighOrderOptimize': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
+             'Mesh.SecondOrderLinear': 0, 'Mesh.SecondOrderIncomplete': 1, 'Mesh.HighOrderOptimize': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0, 'Geometry.MatchMeshTolerance': 1e-2, 'Geometry.Tolerance': 1e-5}.items(): gmsh.option.setNumber(k, v)
 gmsh.model.mesh.generate(3); q = gmsh.model.mesh.getElementQualities(np.concatenate(gmsh.model.mesh.getElements(3)[1]), 'minSICN')
 # propiedades de cada seccion cortada, integradas en la malla (Gauss de 6 puntos): area, centro y momentos de segundo orden
 SEC = {}
@@ -151,12 +164,13 @@ for d_, tg in gmsh.model.getPhysicalGroups(2):
             uvw, w_ = gmsh.model.mesh.getIntegrationPoints(et, 'Gauss4'); _, det, x = gmsh.model.mesh.getJacobians(et, uvw, f)
             dA = det * np.tile(w_, len(det) // len(w_)); x = np.reshape(x, (-1, 3)); A += dA.sum(); S1 += dA @ x; S2 += (x * dA[:, None]).T @ x
     c_ = S1 / A; SEC[gmsh.model.getPhysicalName(2, tg)[2:]] = dict(area=A, centro=c_.tolist(), S=(S2 - A * np.outer(c_, c_)).tolist(), normal=[float(v) for v in C[gmsh.model.getPhysicalName(2, tg)[2:]][1]])
-et, _, con = gmsh.model.mesh.getElements(3); assert list(et) == [11]; tag, xyz, _ = gmsh.model.mesh.getNodes(); pos = np.zeros(int(max(tag)) + 1, int); pos[tag.astype(int)] = np.arange(len(tag))
+et, _, con = gmsh.model.mesh.getElements(3); assert sorted(et) == [11, 18], et; con = [con[list(et).index(11)]]; tag, xyz, _ = gmsh.model.mesh.getNodes(); pos = np.zeros(int(max(tag)) + 1, int); pos[tag.astype(int)] = np.arange(len(tag))
 eti = {}
 for i_, k in enumerate(noms): eti.update(dict.fromkeys(gmsh.model.mesh.getElements(3, g[k][0])[1][0].tolist(), i_))
-np.savez('malla.npz', x=xyz.reshape(-1, 3), con=pos[np.reshape(con[0], (-1, 10)).astype(int)], pieza=[eti[e] for e in gmsh.model.mesh.getElements(3)[1][0].tolist()], nombres=noms)
+np.savez('malla.npz', x=xyz.reshape(-1, 3), con=pos[np.reshape(con[0], (-1, 10)).astype(int)], pieza=[eti[e] for e in gmsh.model.mesh.getElementsByType(11)[0].tolist()], nombres=noms)
 mal = {k: round(v['area'] / info[k], 4) for k, v in SEC.items() if abs(v['area'] / info[k] - 1) > .001}; assert not mal, f'la malla no sigue la geometria: {mal}'      # area de cada barra contra el STEP
 json.dump(SEC, open('secciones.json', 'w'), indent=1)
 gmsh.write(SAL); print(json.dumps(dict(h=h, H=H, nodos=len(gmsh.model.mesh.getNodes()[0]), tetraedros=len(q), calidad_min=round(float(q.min()), 3), malos=int((q < .1).sum()), volumen_chapas_vs_step=VC, largos_tubo_chapa=LARGOS,
                                     secciones=info, area_pegada=AREA)))
+print('barrido', {k: [round(a) for a in v] for k, v in BARRIDO.items()}, 'prismas', len(gmsh.model.mesh.getElementsByType(18)[0]))
 gmsh.finalize()
