@@ -13,8 +13,6 @@ from armador import como, cp, di, exigir, matriz
 from ucp_regenerar_util import resolver
 
 sys.stdout.reconfigure(encoding="utf-8")
-DE, A = (os.path.abspath(a) for a in sys.argv[1:3])
-assert all(x.lower().startswith("c:\\ingenieria\\") for x in (DE, A)), "solo copia local"
 RAICES = ["10.07 - CT Móvil\\10.07 - CT Móvil.SLDASM", "10.08 - CT Colectora\\10.08 - CT Colectora.SLDASM"]
 
 
@@ -75,4 +73,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    DE, A = (os.path.abspath(a) for a in sys.argv[1:3])
+    assert all(x.lower().startswith("c:\\ingenieria\\") for x in (DE, A)), "solo copia local"
     sys.exit(main())
