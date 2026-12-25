@@ -28,7 +28,7 @@ Planos/esqueleto → cuerpo base → forma → cortes y agujeros → patrones y 
 Totalmente definidos. Referencias solo a origen, planos propios o del esqueleto; nunca a aristas de redondeos, chaflanes o cortes. Sin "Fijar" ni relaciones redundantes. Cotas desde bordes de chapa o caras vecinas, nunca en coordenadas globales.
 
 ## 4. Mates
-El esqueleto es el único componente fijo. Mates contra planos y orígenes, no contra caras o aristas que cambian. Sin redundancias, conflictos ni mates en contexto. Carpetas por subconjunto. Subensambles rígidos salvo mecanismo real (registrado). Mate References en comerciales repetidos.
+Carpetas, números y versiones siguen las normas de trabajo §11.6 a §11.8: cada componente con función propia es un subensamble con su carpeta, numeración corrida sin saltos y versión vigente en `V_Actual`. Prohibido «Fix» en todo componente, también en el esqueleto: se ubica con mates contra los planos generales del ensamble. Mates contra planos y orígenes, no contra caras o aristas que cambian. Sin redundancias, conflictos ni mates en contexto. Carpetas por subconjunto. Subensambles rígidos salvo mecanismo real (registrado). Mate References en comerciales repetidos.
 
 ## 5. Propiedades y BOM
 Código, Description (nombre real de la propiedad), Material vinculado al de SolidWorks (solo de la librería propia, leída de la norma), Espesor, Proceso, Proveedor, Estado, Revisión, Cantidad, Peso vinculado a SW-Mass. El BOM lee propiedades; nunca texto a mano.
