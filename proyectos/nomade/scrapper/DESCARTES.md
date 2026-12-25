@@ -146,6 +146,7 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Topes ⅝″ con bisel HV de 10 mm de un solo lado (D-TR37) | Verificaba (fatiga 0,66), pero el comentario de AISC 360-22 J2.1b desaconseja el bisel parcial de un lado con giro sobre el pie, y el talón de 5,9 no cumple la «K-weld» de la ISO t.9. Reemplazado por el doble bisel de 6,5 (D-TR39, 15 dic). |
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 | M20×60 10.9 en todo el puente, con agujeros sin rosca en la testera (D-21) | D-114 (Fede, 15 dic): M20×45 en las bridas, M20×50 en el empalme del riel y M20×60 en las pasantes, EN 14399-4. El ×60 obligaba a agujerear la testera y su caña lisa hace tope en las chapas roscadas |
+| Mantener la grapa y pausar la antivibración de los deslizantes (D-UC1, 22 dic) | D-UC2 (Fede, 25 dic): se usará un clip comercial |
 | Bulones M20 del puente EN 14399-4 con arandela EN 14399-6 (D-114) | D-CR17 (Fede, 24 dic): se dejan ISO 7412, 7414 y 7416, como en la Toolbox y la lista de materiales. Los largos de D-114 siguen |
 
 ## Materiales
