@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'memorias/puente/li
 import nudo as ND
 r = lambda P: [[v / 1e3 for v in p] for p in P]
 hor = lambda a, b, z: r([(-a, -b, z), (a, -b, z), (a, b, z), (-a, b, z)]); ver = lambda a, y, z0, z1: r([(-a, y, z0), (a, y, z0), (a, y, z1), (-a, y, z1)])
-g = dict(nc='UCP-F', corrida='V23', nudo='N144/N250', titulo='Apoyo fijo de la cinta sobre el puente', chapas=[], tapas={'Poste': 'ASIENTO'}, w_tapa=6, bulon='M20 10.9',
+g = dict(nc='UCP-F', corrida='V23', nudo='N144/N250', titulo='Apoyo fijo de la cinta sobre el puente', chapas=[], tapas={'Poste': 'ASIENTO'}, w_tapa=6, bulon='20 A490M',
          miembros=[dict(barra='Poste', m='Poste', B=80, origen=[0, 0, -.0127], x=[0., 0., -1.], y=[1., 0., 0.], continua=False, ends=[]),
                    dict(barra='Cinta', m='Cinta', B='upn', origen=[0, 0, 0], corre=[-.007, -.07635], x=[1., 0., 0.], y=[0., -1., 0.], continua=True, ends=[['End', 'Cinta', 'J']])],
          placas=[dict(nombre='ASIENTO', t=.0127, acero='F-24', V=hor(100, 47, -6.35)), dict(nombre='CHAPA', t=.0127, acero='F-24', V=ver(100, 30.85, 0, 80)), dict(nombre='CALCE', t=.02, acero='F-24', V=ver(90, -.5, 0, 6.35))],

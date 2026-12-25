@@ -61,7 +61,7 @@ def hacer(nc):
         d = api.req('GET', PER + '/shapes/BoxFl'); d.update(materialName='F-24 (IRAM U500-42)', name='Testera')
         for x in d['dimensions']: x['value'] = te['seccion'][x['name']]
         sec['testera'] = api.req('POST', PER, d)['id']; z = max(p[a]['z'] for c in api.req('GET', f"{P}/materials/cross-sections/{sec['testera']}/geometry")['components'] for p in c['outline'] for a in ('start', 'end') if a in p); te['corre'] = (-te['centro_x'], te['tapa_z'] - z)
-    if any(w['B'] == 'upn' for w in ms): sec['upn'] = api.req('POST', P + '/materials/cross-sections', dict(mprlName='UPN140', materialName='F-24 (IRAM U500-42)'))['id']
+    if any(w['B'] == 'upn' for w in ms): sec['upn'] = api.req('POST', P + '/materials/cross-sections', dict(mprlName='UNP140', materialName='F-24 (IRAM U500-42)'))['id']
     if any(w['B'] == 'pasador' for w in ms):
         d = json.loads(json.dumps(q['definition'])); d['materialName'] = 'F-36 (IRAM U500-42)'
         for x, v in zip(d['dimensions'], (.04, .04, .008, .008)): x['value'] = v
