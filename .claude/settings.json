@@ -33,6 +33,7 @@
   },
   "enabledPlugins": {
     "ingenieria@ingenieria-mecanica-ot": true,
+    "solidworks-estructural@ingenieria-mecanica-ot": true,
     "context-mode@context-mode": true,
     "caveman@caveman": true,
     "i-have-adhd@i-have-adhd": true,

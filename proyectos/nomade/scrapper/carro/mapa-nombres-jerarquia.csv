@@ -1,0 +1,95 @@
+﻿Tipo;Archivo anterior;Archivo nuevo;Cambia
+Conjunto;10.04.01\10.04.01.03 - Bridas\10.04.01.03.01 - Brida BR1 con nervios.SLDASM;10.04.01\10.04.01.03 - Bridas\10.04.01.03.01 - Brida BR1 con nervios.SLDASM;no
+Conjunto;10.04.01\10.04.01.03 - Bridas\10.04.01.03.02 - Brida BR1 pie de diagonal.SLDASM;10.04.01\10.04.01.03 - Bridas\10.04.01.03.02 - Brida BR1 pie de diagonal.SLDASM;no
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.01 - Portico.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.01 - Portico.SLDASM;no
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.02 - Cara Frontal Torre.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.02 - Cara Frontal Torre.SLDASM;no
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.03 - Canasto.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.03 - Canasto.SLDASM;no
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.05 - Lateral.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.04 - Lateral.SLDASM;sí
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.06 - Piso Torre.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.05 - Piso Torre.SLDASM;sí
+Conjunto;10.04.01\10.04.01.04 - Módulos\10.04.01.04.07 - Cara Alta Torre.SLDASM;10.04.01\10.04.01.04 - Módulos\10.04.01.04.06 - Cara Alta Torre.SLDASM;sí
+Conjunto;10.04.01\10.04.01.05 - Enganches\10.04.01.05.01 - Enganches Redler.SLDASM;10.04.05\10.04.05 - Enganches Redler.SLDASM;sí
+Conjunto;10.04.01\10.04.01.06 - Contrapeso\10.04.01.06.01 - Contrapeso.SLDASM;10.04.03\10.04.03 - Contrapeso.SLDASM;sí
+Conjunto;10.04.01\10.04.01.07 - Tolva\10.04.01.07.01 - Tolva Descarga.SLDASM;10.04.04\10.04.04 - Tolva Descarga.SLDASM;sí
+Conjunto;10.04.02\10.04.02.08 - Módulos\10.04.02.08.01 - Testera.SLDASM;10.04.02\10.04.02 - Testera.SLDASM;sí
+Conjunto;10.04 - Carro Redler.SLDASM;10.04 - Carro Redler.SLDASM;no
+Conjunto;(no existía);10.04.01\10.04.01 - Estructura.SLDASM;nuevo
+Conjunto;(no existía);10.04.02\10.04.02.01 - Cajón\10.04.02.01 - Cajón.SLDASM;nuevo
+Conjunto;(no existía);10.04.02\10.04.02.02 - Antivuelco\10.04.02.02 - Antivuelco.SLDASM;nuevo
+Conjunto;(no existía);10.04.02\10.04.02.03 - Soporte Motor\10.04.02.03 - Soporte Motor.SLDASM;nuevo
+Conjunto;(no existía);10.04.02\10.04.02.04 - Rueda y Accionamiento\10.04.02.04 - Rueda y Accionamiento.SLDASM;nuevo
+Conjunto;(no existía);10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - Enganche inferior.SLDASM;nuevo
+Conjunto;(no existía);10.04.05\10.04.05.02 - Enganche superior\10.04.05.02 - Enganche superior.SLDASM;nuevo
+Pieza;10.04.01\10.04.01.01 - Perfiles\10.04.01.01 - 50x50x3.2.SLDPRT;10.04.01\10.04.01.01 - Perfiles\10.04.01.01 - 50x50x3.2.SLDPRT;no
+Pieza;10.04.01\10.04.01.01 - Perfiles\10.04.01.01 - 80x80x6.35.SLDPRT;10.04.01\10.04.01.01 - Perfiles\10.04.01.01 - 80x80x6.35.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G1.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G1.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G10.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G10.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G11.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G11.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G14.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G14.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G15.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G15.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G16.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G16.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G17.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G17.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G2.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G2.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G3.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G3.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G4.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G4.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G5.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G5.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G6.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G6.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G7.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G7.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G8.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G8.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G9.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - G9.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N1.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N1.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N2.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N2.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N3.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N3.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N4.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N4.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N5.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N5.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N6.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N6.SLDPRT;no
+Pieza;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N7.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - N7.SLDPRT;no
+Pieza;10.04.01\10.04.01.03 - Bridas\10.04.01.03 - BR1-G.SLDPRT;10.04.01\10.04.01.03 - Bridas\10.04.01.03 - BR1-G.SLDPRT;no
+Pieza;10.04.01\10.04.01.03 - Bridas\10.04.01.03 - BR1-UT1.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - BR1-UT1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.03 - Bridas\10.04.01.03 - BR1-UT2.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - BR1-UT2.SLDPRT;sí
+Pieza;10.04.01\10.04.01.03 - Bridas\10.04.01.03 - BR1-UT3.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - BR1-UT3.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN1.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN10.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN10.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN11.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN11.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN12.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN12.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN13.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN13.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN14.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN14.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN2.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN2.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN3.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN3.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN4.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN4.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN5.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN5.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN6.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EN6.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN7.SLDPRT;10.04.05\10.04.05.02 - Enganche superior\10.04.05.02 - EN7.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN8.SLDPRT;10.04.05\10.04.05.02 - Enganche superior\10.04.05.02 - EN8.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EN9.SLDPRT;10.04.01\10.04.01.02 - Gussets\10.04.01.02 - EN9.SLDPRT;sí
+Pieza;10.04.01\10.04.01.05 - Enganches\10.04.01.05 - EP1.SLDPRT;10.04.05\10.04.05.01 - Enganche inferior\10.04.05.01 - EP1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.06 - Contrapeso\10.04.01.06 - CP1.SLDPRT;10.04.03\10.04.03.01 - Losas\10.04.03.01 - CP1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.06 - Contrapeso\10.04.01.06 - CP2.SLDPRT;10.04.03\10.04.03.02 - Chapas\10.04.03.02 - CP2.SLDPRT;sí
+Pieza;10.04.01\10.04.01.07 - Tolva\10.04.01.07 - TV1.SLDPRT;10.04.04\10.04.04.01 - Chapas\10.04.04.01 - TV1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.07 - Tolva\10.04.01.07 - TV2.SLDPRT;10.04.04\10.04.04.01 - Chapas\10.04.04.01 - TV2.SLDPRT;sí
+Pieza;10.04.01\10.04.01.07 - Tolva\10.04.01.07 - TV3.SLDPRT;10.04.04\10.04.04.01 - Chapas\10.04.04.01 - TV3.SLDPRT;sí
+Pieza;10.04.01\10.04.01.07 - Tolva\10.04.01.07 - TV4.SLDPRT;10.04.04\10.04.04.01 - Chapas\10.04.04.01 - TV4.SLDPRT;sí
+Pieza;10.04.01\10.04.01.07 - Tolva\10.04.01.07 - TV5.SLDPRT;10.04.04\10.04.04.01 - Chapas\10.04.04.01 - TV5.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA1.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA1.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA2.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA2.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA3.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA3.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA4.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA4.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA5.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA5.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA6.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA6.SLDPRT;sí
+Pieza;10.04.01\10.04.01.08 - Tapas\10.04.01.08 - TA7.SLDPRT;10.04.01\10.04.01.05 - Tapas\10.04.01.05 - TA7.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT1.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT1.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT10.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT10.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT11.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT11.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT12.SLDPRT;10.04.02\10.04.02.03 - Soporte Motor\10.04.02.03 - TT12.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT13.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT13.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT14.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT14.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT15.SLDPRT;10.04.02\10.04.02.03 - Soporte Motor\10.04.02.03 - TT15.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT2.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT2.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT3.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT3.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT4.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT4.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT5.SLDPRT;10.04.02\10.04.02.02 - Antivuelco\10.04.02.02 - TT5.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT6.SLDPRT;10.04.02\10.04.02.02 - Antivuelco\10.04.02.02 - TT6.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT7.SLDPRT;10.04.02\10.04.02.02 - Antivuelco\10.04.02.02 - TT7.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT8.SLDPRT;10.04.02\10.04.02.03 - Soporte Motor\10.04.02.03 - TT8.SLDPRT;sí
+Pieza;10.04.02\10.04.02.02 - Chapas\10.04.02.02 - TT9.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TT9.SLDPRT;sí
+Pieza;10.04.02\10.04.02.03 - Ejes y pines\10.04.02.03 - TE1.SLDPRT;10.04.02\10.04.02.01 - Cajón\10.04.02.01 - TE1.SLDPRT;sí
+Pieza;10.04.02\10.04.02.03 - Ejes y pines\10.04.02.03 - TE2.SLDPRT;10.04.02\10.04.02.04 - Rueda y Accionamiento\10.04.02.04 - TE2.SLDPRT;sí

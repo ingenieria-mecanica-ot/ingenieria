@@ -54,6 +54,7 @@
 - **Falta:** las dos columnas de bulones del larguero están a 40–56 mm, menos que lo que pide la norma (chapas ya cortadas: decisión pendiente); confirmar el calce a tope del riel en el CAD (de eso depende el 107 %).
 
 ## Bulonería: criterio antiaflojamiento (10 dic, propuesta)
+- **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Norma: ISO 7412, 7414 y 7416 (D-CR17); falta comprobar el largo de rosca en las memorias UA-4 a UA-7. Toolbox maestra instalada en DESKTOP-4L9MS8T y LaurusFede; en cualquier otra PC, instalarla antes de abrir y guardar el puente.
 - Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
 
 ## 5. Bridas puente–testera
@@ -96,9 +97,14 @@
 
 ## 9. Carro del redler y contrapeso
 
+- **CAD vigente (23 dic): V8, en Pistones y Tensores.** Modelado con las reglas del plugin `solidworks-estructural`; sin choques y con los ejes sobre RISA V15. Los 48 errores hallados en la V7 están resueltos en geometría. Decisiones D-CR10 a D-CR12, supuestos S-CR1 a S-CR4, detalle en `handoffs/2026-12-23_carro-v8-solidworks.md`.
+- **No apto para fabricar:** falta verificar por cálculo placas de brida, cartelas, nervios y soldaduras de la V8 (se hace en otro hilo). **Corrida RISA vigente del carro: V15** (23 dic), igual a V14 salvo los 18 nudos de D-CR10. Uso máximo según RISA: 0,653 en Pistones (M207) y 0,871 en Tensores (M16); antes 0,652 y 0,869. Datos y comparación en `carro/datos-v15/`.
 - **Definido:** 4 bloques de rueda Demag DRS 200 (2 motrices); testera del carro de diseño propio en cajón; garras antivuelco bajo el ala del HEB; contrapeso de losas de hormigón regulable (35–40 kN) en canasto soldado al carro; el carro se adapta a los puntos de unión del fabricante del redler.
 - **Cargas anteriores (A VERIFICAR):** soporte del contrapeso 50–69 %; garra 54 % (memorias carro Rev. 4 y contrapeso Rev. 0). Rueda del carro sobre la barra: rehecha con V19 (§8). Con V19 la garra sube 22 % (46 kN): sin recalcular. En RISA V19 los tubos 80×80 del carro siguen en 4,763 mm (proyecto: 6,35).
 - **Diseño de detalle (1–2 dic):** testera del carro en cajón (A = 11 316 mm²), marcos del carro en ±640 mm (modificable), canasto del contrapeso soldado al carro con parantes soldados a los anillos y sin vigas de cuelgue; el canasto pasa al costado del puente con 290 mm de luz; contrapeso 39,2 kN máximo y 37,85 kN nominal. Redler, carro y contrapeso se desmontan cada mes: falta la secuencia. Planos de testera y canasto Rev. 1 (2 dic). El visor 3D del artefacto todavía muestra el canasto colgado viejo.
+- **Ruedas Demag (Fede, 23 dic 22:12 ART): probablemente se dan de baja.** Si se confirma, hay que rediseñar la testera del carro (cajón, bujes, eje, motor). Fede avisa cuando esté definido; hasta entonces no se rediseña.
+- **Árbol del CAD:** `carro/ARBOL-CAD.md` (D-CR13), aplicado en `V_Actual` el 23 dic: 0 errores, 0 choques, 9116,0 kg en Pistones y 9211,5 kg en Tensores (motores y ejes comprados sin material asignado, fuera del peso).
+- **Recorrido del redler (24 dic):** el carro tiene configuraciones con el cilindro cerrado (520 mm entre ojos), actual (633,8) y abierto (723); la punta baja 496 mm y retrocede 585 mm, sin choques. STEP por tipo de nudo (22 del carro, 21 del puente) en `Archivos Exportados\STEP\Nudos`. Detalle en `cad-recorrido-motor-step/LEEME.md` (D-CR15).
 - **Falta:** verificación del carro como se va a construir; peso actualizado del redler (≈ +430 kg); planos del canasto soldado; memoria de la testera del carro; topes y paragolpes.
 
 ## 10. Uniones con terceros

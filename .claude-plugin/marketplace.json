@@ -11,6 +11,11 @@
       "description": "Normas de trabajo, skills y cierre de sesión con handoff para proyectos de ingeniería"
     },
     {
+      "name": "solidworks-estructural",
+      "source": "./solidworks-estructural",
+      "description": "Releva una estructura en SolidWorks a partir de un modelo de RISA-3D"
+    },
+    {
       "name": "ingenieria-kit",
       "source": "./kit",
       "description": "Paquete de plugins de terceros que se usan siempre: context-mode, caveman, i-have-adhd y ponytail"

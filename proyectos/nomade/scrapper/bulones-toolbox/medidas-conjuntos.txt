@@ -1,0 +1,16 @@
+KBP M12x110.SLDASM | suprimidas original [] copia [] | iguales True
+    paquete 82.55 | arandelas [(-16.7, -12.7), (69.85, 73.85)] | bulón (-24.7, 93.3) | tuerca (73.85, 83.85) | asoma 9.45
+KBP M20x50.SLDASM | suprimidas original ['Coincident6', 'Coincident4'] copia ['Coincident6', 'Coincident4'] | iguales True
+    paquete 19.7 | arandelas [(-11.0, -7.0), (12.7, 16.7)] | bulón (-23.5, 39.0) | tuerca (16.7, 34.7) | asoma 4.3
+KBP M20x60.SLDASM | suprimidas original ['Coincident8', 'Coincident9'] copia ['Coincident8', 'Coincident9'] | iguales True
+    paquete 27.4 | arandelas [(-17.7, -13.7), (13.7, 17.7)] | bulón (-30.2, 42.3) | tuerca (17.7, 35.7) | asoma 6.6
+KBP M20x70.SLDASM | suprimidas original [] copia [] | iguales True
+    paquete 38.1 | arandelas [(-23.05, -19.05), (19.05, 23.05)] | bulón (-35.55, 46.95) | tuerca (23.05, 41.05) | asoma 5.9
+KBP M20x75.SLDASM | suprimidas original [] copia [] | iguales True
+    paquete 38.1 | arandelas [(-26.23, -22.23), (15.87, 19.87)] | bulón (-38.73, 48.77) | tuerca (19.87, 37.87) | asoma 10.9
+KBR M20x45.SLDASM | suprimidas original [] copia [] | iguales True
+    arandela [(-4.0, 0.0)] | bulón (-16.5, 41.0) | pasa la arandela 41.0
+KBR M20x50.SLDASM | suprimidas original [] copia [] | iguales True
+    arandela [(-4.0, 0.0)] | bulón (-16.5, 46.0) | pasa la arandela 46.0
+KBR M20x60.SLDASM | suprimidas original [] copia [] | iguales True
+    arandela [(-4.0, 0.0)] | bulón (-16.5, 56.0) | pasa la arandela 56.0
