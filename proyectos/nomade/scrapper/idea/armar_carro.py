@@ -41,10 +41,12 @@ def hacer(nc):
     t, espera = armar.cargas_iom(t, list(M.values()), casos); f = os.path.join(W, 'iom', nc + '_carro.xml'); open(f, 'w', encoding='utf-8').write(t)
     pid = api.importar(f); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
     C = f"{P}/connections/{api.req('GET', P + '/connections')[0]['id']}"; I = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
+    def lejos(m, i):                                                       # de una barra continua la API da el origen en su punta: se compara solo a traves del eje
+        d = [m['position']['origin'][c] - i['position']['origin'][c] for c in X]; u = [m['position']['axisX'][c] for c in X]; s = sum(p * q for p, q in zip(d, u)) if m['isContinuous'] else 0
+        return max([abs(p - s * q) for p, q in zip(d, u)] + [abs(m['position'][a][c] - i['position'][a][c]) for a in ('axisX', 'axisY') for c in X]) + (m['isContinuous'] != i['isContinuous'])
     for n, m in M.items():
-        dif = max(abs(m['position'][a][c] - I[n]['position'][a][c]) for a in ('origin', 'axisX', 'axisY') for c in X)
-        if dif > 1e-5: I[n]['position'].update(m['position']); api.req('PUT', C + '/members', I[n]); av.append(n)
-    I = {m['name']: m for m in api.req('GET', C + '/members')}; assert max(abs(M[n]['position'][a][c] - I[n]['position'][a][c]) for n in M for a in ('origin', 'axisX', 'axisY') for c in X) < 1e-5, 'barras mal puestas'
+        if lejos(m, I[n]) > 1e-5: I[n].update(position=m['position'], isContinuous=m['isContinuous'], connectedBy='begin'); api.req('PUT', C + '/members', I[n]); av.append(n)
+    I = {m['name']: m for m in api.req('GET', C + '/members')}; assert max(lejos(M[n], I[n]) for n in M) < 1e-5, 'barras mal puestas'
     le = api.req('GET', C + '/load-effects?isPercentage=false'); nom = {m['id']: n for n, m in I.items()}; peor = 0
     for i, l in enumerate(le):
         for q in l['memberLoadings']: peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
