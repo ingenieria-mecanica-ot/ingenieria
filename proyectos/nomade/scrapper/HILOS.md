@@ -2,6 +2,8 @@
 
 **Fecha:** 9 dic 2026. Un hilo por sistema. Cada hilo trabaja en su rama y actualiza el registro al cerrar (skill `handoff`).
 
+> **Aviso 25 dic 2026.** Los primeros mensajes de abajo son del 9 al 14 dic y citan cargas V19, hoy reemplazadas. Antes de usar uno, leer `ESTADO.md` §0: corridas vigentes, puente terminado (D-140) y propuestas al final de cada memoria (D-141).
+
 ## Preámbulo común
 
 Cada primer mensaje empieza con esta línea, que manda al hilo a leer el bloque de abajo:
