@@ -12,6 +12,8 @@ Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-8
 7. **Verificaciones:** una banda por modo de falla (título, combinación, demanda, capacidad, DCR, estado). Dentro, pasos.
 8. **Supuestos vigentes y pendientes.** Referencias.
 
+**Propuestas de cambio (Fede, 25 dic 2026).** Si la memoria recomienda cambiar una pieza, el cuerpo verifica la geometría vigente, también cuando no verifica. La última sección, «Propuestas», reúne las alternativas calculadas (varias si es posible) en una tabla con sus usos, la geometría de hoy como primera fila y una sola recomendada. No se pide confirmación aparte.
+
 ## 2. Cada paso de cálculo
 - Título en negrita y **una línea** que dice qué se calcula y para qué, en lenguaje llano.
 - Ecuación **en bloque**: fórmula general → valores con unidades → resultado (el final, enmarcado).
@@ -40,6 +42,9 @@ Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` 
 5. **Esfuerzos leídos por código** del registro del modelo estructural (`datos.json` del nudo o unión), con su estado: posición, combinación, nudo y barra. Sin valores copiados a mano.
 6. **Control con IDEA StatiCa**, si existe el modelo: uso parejo de cada cordón o fuerza por grupo de bulones contra el reparto de la memoria, a igual fuerza. El pico por elemento no se compara.
 7. Fatiga y control ISO 5049-1 van en su propia sección o memoria, con las reglas del subproyecto.
+8. **Vistas de conjunto al final** (pedido del 17 dic 2026, D-117), cuando el nudo tiene varias cartelas: los esquemas por cartela no cambian; al final de la memoria van todas las vistas del nudo completo y una vista o tabla con la designación de cada filete (cateto, largo y símbolo ISO 2553).
+9. **Geometría real de la cartela** en los esquemas (contorno del CAD, con sus chaflanes y despuntes), siempre que se pueda.
+10. **Unión desarmada** (22 dic 2026, D-120): un cuerpo libre por barra y por chapa, con el valor de cada fuerza y momento de interfaz, iguales y opuestos en la pieza vecina, y el punto de trabajo marcado. El control de equilibrio se muestra por pieza.
 
 Ejemplos escritos del razonamiento: `plugin/skills/verificacion-uniones/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
 

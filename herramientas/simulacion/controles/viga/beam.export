@@ -1,0 +1,11 @@
+P actions make_etude
+P mode interactif
+P mpi_nbcpu 1
+P memory_limit 4096
+P time_limit 600
+F comm beam.comm D 1
+F mmed beam.med D 20
+F nom params.json D 0
+F mess beam.mess R 6
+F resu aster.json R 8
+F rmed beam.rmed R 80

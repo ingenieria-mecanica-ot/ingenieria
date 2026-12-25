@@ -29,6 +29,9 @@ claude plugin install ingenieria-kit --marketplace ingenieria-mecanica-ot/ingeni
 ## Paso 3 — Repo `ingenieria`
 `.claude/settings.json` ya declara los cinco marketplaces y los plugins activos. Quien abra el repo en Claude Code los tiene declarados; si falta alguno, Claude Code avisa que está activado y no instalado.
 
+## Paso 4 — Simulación FEA y CFD (solo quien simula)
+Instalación y verificador en `herramientas/simulacion/README.md`.
+
 ## Límite que no se puede saltear
 El chat de claude.ai (web, escritorio, celular) solo carga **skills**: no corre hooks ni MCP locales. Ahí no hay context-mode ni activación automática por hook. Lo que llega al chat: la skill `normas-de-trabajo` (con la regla de respuestas cortas) y tus preferencias de cuenta.
 

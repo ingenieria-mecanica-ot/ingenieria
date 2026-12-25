@@ -1,148 +1,110 @@
 # Nómade · Scrapper — Handoff maestro
 
-**Actualizado:** 9 dic 2026 · **Responsable:** Federico Allegri
-**Cómo leerlo:** por cada sistema, qué está definido, qué verifica, qué se descartó (detalle en `DESCARTES.md`) y qué falta. El detalle completo, con tablas por memoria, está en `handoffs/2026-12-08_base/` (A puente y testera, B uniones, C vías y carro, D chats).
+**Actualizado:** 25 dic 2026 · **Responsable:** Federico Allegri
 
-> **TODO A VERIFICAR (decisión D-30, 8 dic 2026).** Ningún cálculo de este subproyecto está vigente para emitir: fatiga del puente, barras, uniones abulonadas y soldadas, bridas, unión central, rueda–riel, antivuelco, vía, riel del carro, carro, contrapeso, carro–redler y cinta–puente. Cada "verificaba" de abajo es con cargas anteriores a V19. Pasa a "verifica" recién cuando se recalcula con las 14 corridas V19 de Drive › Datos RISA, bajo las normas de trabajo 2.0 (cláusulas leídas, aritmética por código, revisión independiente) y la memoria nueva entra al repo.
+**Cómo leerlo:** por cada sistema, qué está definido, qué da el cálculo vigente y qué falta. Lo descartado está en `DESCARTES.md`; las decisiones, en `DECISIONES.md`; la última revisión de cada memoria, en `memorias/INDICE.md`. El estado anterior completo, con la historia del 9 al 25 dic, está en `handoffs/2026-12-25_estado-historico.md`.
+
+**Regla de cierre (D-81):** nada se da por cerrado sin procedimiento, cálculo, supuestos y resultados verificados al 100 %. Los supuestos abiertos están en `supuestos.csv`.
+
+> **CONTIENE SUPUESTOS A VERIFICAR.** Lista completa: `supuestos.csv`, estados «a verificar», «a definir», «a aprobar» y «a confirmar».
 
 ## 0. Lo que hay que saber antes de tocar nada
 
 1. **Qué es.** Puente reticulado de 20,5 m de luz y 1,85 m de alto que se traslada sobre dos rieles de piso y lleva la cinta de arena. Arriba rueda el carro del redler (recuperador de cangilones, de un tercero) con su contrapeso. Son dos equipos iguales; primero se arma uno. Se desarma y se muda cada mes.
-2. **Cargas vigentes.** Solo las 14 corridas RISA V19 de `datos-risa/V19/` (copia comprimida del Drive, D-31): 7 posiciones del carro × contrapeso 27,5 y 40 kN. El 8 dic a la noche se recalcularon con V19 casi todas las memorias, en tres sesiones en paralelo: la lista con la última revisión de cada una y dónde está es `memorias/INDICE.md`. **Siguen con cargas viejas:** carro, contrapeso, carro–redler, rueda–riel y garra del carro, y nudos en IDEA. Todo sigue "a verificar" (D-30) hasta revisarlo bajo las normas 2.0.
-3. **No hay más corridas del modelo integrado de RISA.** Solo se puede correr el modelo del carro y el redler solos.
-4. **Dónde está la última versión de cada memoria:** `memorias/INDICE.md`. Seis están en el repo; las de uniones siguen en el chat «IDEA Statica y RISA 3D».
-5. **Restricciones permanentes:** sin ensayos (solo inspección visual); taller sin fresado, sin curvado y sin agujerear macizos; bulones M20 10.9 EN 14399-4 en tres largos: ×45 bridas a la testera, ×50 empalme del riel, ×60 pasantes (D-114); toda pieza roscada F-36, el resto F-24; nunca se acepta barrido de rosca; prohibido excavar; la testera comprada no se modifica.
+2. **El puente está terminado (D-140, 24 dic).** Ningún hilo lo modifica ni le propone cambios nuevos; lo que se encuentre se informa.
+3. **Los cambios de piezas se proponen, no se piden por tarjeta (D-141).** Van al final de cada memoria, con alternativas y una recomendada. El cuerpo de la memoria verifica el CAD vigente.
+4. **Corridas RISA vigentes** (contrapeso 35 kN y punta del redler apoyada en 0, D-CR7):
 
-## 1. Puente (estructura)
+| Uso | Corrida | Dónde |
+|---|---|---|
+| Puente: barras, nudos y uniones | **V23** (22 dic): V22 con el refuerzo 80×80 en la posición del CAD (D-129) | Drive `10.03-Scrapper\RISA\V23_Tensores` y `V23_Piston` |
+| Traslación: vías, ruedas, motores, topes y garras | **V22** (20 dic, D-TR61) | Drive `10.03-Scrapper\RISA\V22_Tensores` y `V22_Piston`; extraídas en `memorias/_cargas-v22/` |
+| Carro del redler solo | **V15** (23 dic): V14 con 18 nudos de la testera a su altura real (D-CR10) | Drive `10.04-Carro Redler\RISA`; `carro/datos-v15/` |
 
-- **Definido:** cordón inferior 120×120×6,35; riel del carro HEB 120; diagonales, transversales y pórticos extremos 80×80×6,35; montantes y cruces 50×50×4,75; cruces en X en las cuatro caras; F-24. Dos mitades de ≈ 3,3 t. Sin contraflecha (las chapas de la unión central ya estaban hechas).
-- **Cargas anteriores** (memoria puente ISO 5049-1 Rev. 0, 25 nov): barras 67 %, pandeo 66 %, soldaduras 79 %. La punta del redler baja 20,7 mm en servicio (luz libre 30 mm).
-- **V19 (memoria puente ISO 5049-1 Rev. 2, 9 dic, A VERIFICAR):** con los esfuerzos de RISA en sus estaciones (D-46), todas las barras verifican la resistencia (§5.3, ν una sola vez): máximo 0,69 en el riel HEB (Shigley n = 2,18 ≥ 1,5), igual que la Rev. 1. El empalme central del riel (U4) lo verifica el hilo de nudos.
-- **Rev. 1 (8 dic):** tensión combinada 69 % (riel HEB 120); estabilidad por CIRSOC 301 87 % (riel HEB 120); en el caso excepcional las ruedas de un riel se levantan: tiro de 9,5 kN por rueda, lo toman las garras. V19 respecto de V18: el puente es 125 mm más largo, la junta central tiene doble columna y el riel HEB toma 60 % más de compresión (319 kN en la junta, nunca tracción).
-- **Falta:** nudos montante–riel, extremo superior con refuerzo y punta en voladizo; el cruce de diagonales está soldado en el CAD y no tiene nudo en RISA.
+   El puente no se volvió a correr con el cambio de la V15.
+5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). En la unión cinta–puente la fatiga sigue con la ISO (D-92).
+6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
+7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).
+8. **Restricciones permanentes:** sin ensayos, solo inspección visual; taller sin fresado, sin curvado y sin agujerear macizos; nunca se acepta el barrido de rosca; prohibido excavar; la testera comprada no se modifica.
+9. **CAD:** la copia buena es la de `V_Actual` en G:. OneDrive y `C:\ingenieria` no se actualizan solas (D-RG6). Antes de abrir y guardar el puente en una PC hay que instalar la Toolbox maestra (`herramientas/toolbox`, D-CR16); hoy está en DESKTOP-4L9MS8T y LaurusFede.
 
-## 2. Fatiga
+## 1. Puente: barras, nudos y uniones
 
-- **Definido:** soldadura de calidad especial (K3) en todo, con inspección visual al 100 %. Los casos de detalle se asignan por geometría, pieza por pieza. Operación (D-52): 5 años, 13 locaciones por año, 210 eventos por locación (HTML de secuencias), 1,6 t/m³.
-- **Cargas anteriores:** con K3, máximo 76–80 % (fatiga Rev. 2).
-- **Fatiga de barras Rev. 9 (9 dic, D-46 y D-48, A VERIFICAR):** con las 14 corridas en las estaciones de RISA todo verifica; gobierna el riel HEB en una estación interior bajo topes, 0,93 (344, K3), igual que la Rev. 8. La rueda móvil propia (ex D-44) y la propuesta de topes sin soldar + R-ALA 341 (ex D-45) quedan descartadas (DESCARTES.md). H-01 (rueda entre posiciones) cerrado por D-48. Abierto: los extremos de R-ALA (441, K4) y los R-AL no caen en estaciones de RISA (decidir si se piden secciones de reporte en las mismas 14 corridas); rozamiento como caso II (corrida pendiente); fatiga por corte del alma (tablas 22–24); empalme del riel modelado continuo (S-044).
-- **V19 (fatiga de barras Rev. 9, 9 dic, A VERIFICAR), clase C con K3, en las 7 posiciones de RISA:** riel HEB 0,99 en el extremo de la ranura R-ALA del L300 (caso 441, K4), 0,98 bajo la rueda del carro y 0,95 en la envolvente de los topes laterales; salientes 0,85, cordón 0,83, montantes 0,70, Pratt 0,48. La Rev. 8 no veía el pico bajo la rueda: RISA da solo 5 estaciones por barra física y la Rev. 9 reconstruye por equilibrio los nudos intermedios.
-- **Apoyos fijos de la cinta en el centro (M646/M648, decisión de Fede 9 dic):** con la fuerza longitudinal de RISA pasada de la punta al centro, poste y saliente del centro verifican a fatiga (≤ 0,35). El rozamiento (μ = 0,25, caso II, en fatiga solo control) con la suma sin compensar mitades da 2,38 en la base del poste: rige la memoria de la unión cinta–puente, criterio de suma a decidir por Fede.
-- **Ciclos:** barrida del carro 5,2 × 10⁵ y entrada a la pila 1,3 × 10⁷ (Rev. 7). La Rev. 9 muestra que la barrida queda en clase C (N > 6 × 10⁵) para cualquier frente de pila menor que 22,4 m, así que el frente de 1 m ya no gobierna la clase (S-026).
-- **Clase:** la Rev. 9 recomienda C en todo según ISO 5049-1 §7.2 (texto leído). Decide Fede (interpretación 3).
-- **Fatiga Rev. 3 (otra sesión, 0,89):** reemplazada por la Rev. 9; la causa de la diferencia no se pudo determinar porque el archivo está en el proyecto clásico.
-- **Falta:** decisión de clase y de rozamiento; topes laterales no modelados en el STEP (S-034, detalle 344, interpretación 10); fatiga local en esquinas de tubo; detalles de nudos (hilo de nudos: G8 da 1,13 en clase C según la Rev. 7 de uniones).
-- **Fatiga de barras Rev. 9 (9 dic, EN PAUSA, sin revisión independiente)** en `memorias/fatiga-barras/rev-9-desde-cero/`: desde cero (D-54). Clase C por §7.2.1 con 7,28e5 ciclos (D-52). Con K3 todo verifica: riel HEB 0,93 (M431), salientes 0,84, cordón inferior 0,83. Hallazgo: los extremos libres a escuadra de las R-ALA y de las cartelas G8/G9 sobre el riel son K4 (D-53) y no verifican en 13 barras (máx. 1,48; CIRSOC 1,42). Arreglo propuesto sin rediseño: cartela con esquina R 60, R-ALA con doble arco R 100 (punta ojival), cordones amolados → ISO 0,93 y CIRSOC 0,80. Falta la aprobación de Fede. Esquema 3D: https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm
-- **Falta (fatiga de barras):** revisión independiente de la Rev. 9 (cortada por la pausa), aprobación del arreglo, topes laterales (S-049), detalles de nudos (hilo de nudos). Ver `handoffs/2026-12-09_fatiga-barras-rev9-desde-cero.md`.
+- **Estado:** terminado (D-140). 20 memorias a resistencia y fatiga con RISA V23, en `memorias/puente/`: 12 nudos soldados (NS), 7 uniones abulonadas (UA) y las barras. Criterio de fatiga: `memorias/puente/FATIGA-CRITERIOS.md`.
+- **Gobierna:** fatiga de la chapa G1 del nudo NS-10 (junto a la unión central), 0,97. Le siguen la G5 de NS-7, 0,88, y la G5 de NS-1, 0,82.
+- **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12,7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`.
+- **Falta:**
+  1. Control por FEA de la chapa G1 (D-134): ficha en `simulacion/g1-cruz-vertical/CASO.md`, sin correr; espera aprobación.
+  2. Pasar los nervios BLT-G3 al CAD. Si cambian sus medidas, se recalcula UA-5.
+  3. Confirmar los 44 kN de diseño de las llaves de la unión central (I-UA-LLAVES).
+- **Control con IDEA StatiCa (a verificar):** unión central superior calculada, 70 casos; falta la revisión independiente. Resto de las uniones, en curso (`idea/`). La cruz vertical del pórtico central es 50×50 en el CAD y 80×80 en RISA: a confirmar.
+
+## 2. Fatiga: operación y ciclos
+
+- **Definido (D-125 a D-128):** un ciclo es una ida y vuelta del carro. 1,05 × 10⁵ ciclos con el rango total; 1,2 × 10⁶ donde el rango de la pasada pasa de 0,25 del total. Se usan las 7 posiciones del carro y sus simétricas. Vida: 5 años.
+- **Horas corregidas:** carro 2 856 h y 862 km. Las memorias de rueda–riel todavía usan 7 207 h en el carro (del lado seguro) y 10 035 h en el puente (hoy 10 429 h, misma clase).
+- **Falta:** actualizar esas horas en la próxima emisión de las memorias de traslación. Supuesto abierto: S-063, recorrido del simulador.
 
 ## 3. Testera y traslación del puente
 
-- **Definido:** testera comercial de 80 t, 4 ruedas de SAE 1045 con banda de rodadura Ø250 × 100 mm y pestañas Ø300 (D-39), garganta de 100 mm, 4 motores de 7,5 HP con caja 1:30, variador y encoder (de otra empresa). Velocidad máxima 25 m/min.
-- **Cargas anteriores:** rueda, eje de 100 mm y arranque con caja 1:30 (memorias del 10–12 nov; rueda–riel Rev. 2).
-- **V19 (rueda–riel del puente Rev. 4, 9 dic, A VERIFICAR, revisión independiente hecha):** FEM 2.131 §4-2.4 leída. Con la banda Ø250 la rueda verifica a desgaste si el mecanismo trabaja ≤ 6300 h en la vida (T5). Con 2 movimientos por barrida (D-38) da 3322 h (T5, S-036): **desgaste 97 %, carga máxima 78 %** (rueda N392, contrapeso 40 kN). T5 alcanza mientras la carrera de cada movimiento sea ≤ 2,37 m. Con Ø300 el límite sería 25 000 h. Los 112 % de la Rev. 3 venían de T8 adoptada y D = 300. Detalle: `handoffs/2026-12-09_traslacion.md`.
-- **Rev. 5 y motores (9 dic, hilo Traslación, A VERIFICAR, sin revisión independiente):** rueda–riel del puente Rev. 5: 97 % sin ν (con ν daría 145 %, no corresponde; control con combinaciones de servicio 96 %); carrera de 1 m confirmada (S-036 cerrado). Motores Rev. 0: relación 30 × 58/38 = 45,8 → 24,9 m/min a 1450 rpm (confirma la banda Ø250); fuerza de traslación 15,6 kN sin ν; par 32 % (η 0,9) a 58 % (η 0,5), verifica con η ≥ 0,29; adherencia 60 % de μ = 0,20 (FEM). Entre ejes de la testera en el STEP: 2594 mm.
-- **V19_V2 (11 dic, hilo Traslación, A VERIFICAR, revisión independiente en curso):** rueda–riel del puente Rev. 6: desgaste 93 % (T5, rueda N392), carga máxima 75 %; con ν daría 139 %, no corresponde; servicio 91 %. Motores Rev. 1: sin cambios (15,6 kN de traslación, par al 32 % con η 0,9).
-- **Potencia de traslación (14 dic, hilo Traslación, A VERIFICAR):** motores del puente Rev. 3: F 16,8 kN (caso I de FEM con 0,03·ΣP, interpretación 6 a aprobar), 5,6 kW en llanta, 8,0 kW en el eje con η 0,7, contra 22 kW instalados. La BLC 35 de RISA (resistencia a la traslación) vale 0,045·ΣP, contra 0,03 de la ISO (lado seguro; preguntar a Fede cómo se definió). Pendientes: η de la caja (S-M02), J del rotor (S-M03), pendiente de la vía (S-M04), transmisión al par de deslizamiento 0,20·P.
-- **Topes de fin de vía (11 dic, Rev. 0, A VERIFICAR):** tope abulonado a fricción al patín del A75 (sin agujerear el riel), 4 M20 10.9 a 155 kN, chapas de 1¼″ y ½″ F-24, tacos contra la chapa frontal de la testera frente a sus paredes. Fuerza 44,2 kN por riel (μ = 0,25, ISO §3.3.4). Uso máximo 66 % (barra de mordaza por el apriete); deslizamiento 27 %. Falta: pared de la testera (S-T01) y tramo libre bajo el riel (S-T02). Artefacto: https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH
-- **Datos medidos del plano del proveedor (1 dic):** bajo las paredes de la testera quedan 31 mm libres sobre la cabeza del riel (45 mm en el ancho interior); eje de rueda a 150 mm; 5 mm de luz por lado entre pestaña y chapa; 4 posiciones posibles de motor.
-- **Falta:** el material de la rueda (S-029); rendimiento de la caja y rpm del motor (supuestos de la memoria de motores); entre ejes real, freno y variador; planos de agujeros para el fabricante; garra antivuelco del puente contra el A75, sin diseñar.
+- **Definido:** testera comercial de 80 t; 4 ruedas SAE 1045 con banda Ø250; 4 motores TEM de 7,5 HP con caja 1:30, variador y encoder, sin freno mecánico (D-TR21). Todo comprado. El puente avanza mientras el redler excava (D-TR22).
+- **Rueda sobre el riel A75** (`rueda-riel-puente/rev-7`): carga máxima 0,78; desgaste 1,04, **no verifica**. Aceptado (D-TR65): la rueda se repone por desgaste, cerca de los 3 años.
+- **Motores** (`motores-traslacion-puente/rev-3`): par 0,43 y adherencia 0,61.
+- **Tope de fin de vía** (`topes-fin-via-puente/rev-3`): 47,3 kN, uso 0,98.
+- **Falta:** decidir si se elimina la garra del puente (con V22 ninguna rueda se levanta); aclarar la distancia entre ruedas de la testera, 2594 mm en el STEP contra 3000 mm en RISA; confirmar el modelo del reductor con la foto de la chapa (S-M05).
 
-## 4. Unión central entre mitades (desarmable)
+## 4. Vía del puente (piso)
 
-- **Definido:** llaves en horquilla (chapa de ½″ de una mitad entre dos de ¼″ de la otra), sin bridas, sin granallar. Larguero inferior: 8 M20 en chapas pasantes soldadas dentro del tubo, en ranuras hechas a mano. Columnas: dos llaves. Riel HEB: empalme con chapa interior roscada de 1¼″, bulones desde afuera, rieles a tope; en cada rearmado se cambian chapa roscada y bulones. Chapas ya fabricadas.
-- **V19 (8 dic, en el chat «IDEA Statica y RISA 3D», A VERIFICAR):** junta del larguero Rev. 5 (deslizamiento 42 %, chapa 80 %); llaves de columnas Rev. 1 (≤ 15 %); empalme del riel Rev. 1 (aplastamiento 98 %). **La cota del empalme del riel sin contacto entre extremos da 107 %: no verifica; con los rieles a tope sí.**
-- **Falta:** las dos columnas de bulones del larguero están a 40–56 mm, menos que lo que pide la norma (chapas ya cortadas: decisión pendiente); confirmar el calce a tope del riel en el CAD (de eso depende el 107 %).
+- **Definido:** riel A75 apoyado sobre la tosca, sin excavar.
+- **Vía** (`via-puente/rev-7`): con durmiente cada 350 mm, tosca 0,90 y riel 0,90; cada 300 mm, 0,81 y 0,86. El empuje lateral sobre el durmiente queda fuera de la memoria.
+- **Falta:** cotizar y elegir el durmiente (`cotizar-traslacion.md`).
 
-## Bulonería: criterio antiaflojamiento (10 dic, propuesta)
-- **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Norma: ISO 7412, 7414 y 7416 (D-CR17); falta comprobar el largo de rosca en las memorias UA-4 a UA-7. Toolbox maestra instalada en DESKTOP-4L9MS8T y LaurusFede; en cualquier otra PC, instalarla antes de abrir y guardar el puente.
-- Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
+## 5. Riel, ruedas y motores del carro (sobre el puente)
 
-### Control con IDEA StatiCa y FEA (24 dic, a verificar)
-- Unión central superior con cargas RISA V23: 70 casos calculados, sin revisión independiente. Resultados y límites del modelo en `idea/RESULTADOS-union-central-superior.md`. Es control: el diseño del puente está terminado y no se modifica.
-- En curso: las demás uniones del puente y las del carro (`idea/`), y el FEA en Code_Aster de la chapa G1 de NS-10 arriba (`simulacion/g1-cruz-vertical/CASO.md`; pedido en D-134, sin correr todavía).
-- Supuestos del control: S-ID1 y S-ID2.
+- **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
+- **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0,57 y desgaste 0,77. Alternativa FORVIS: 0,45 y 0,60. **Las ruedas Demag probablemente se den de baja (D-RG7).** Si se confirma, hay que rediseñar la testera del carro; hasta entonces no se toca.
+- **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0,75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0,49.
+- **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0,78. **Garra antivuelco** (`garra-carro/rev-0`): 0,57.
+- **Motores** (`potencia-traslacion-carro/rev-0`): 2 motorreductores Lentax F2T3 de 1,5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Par 0,80 y adherencia 0,26.
+- **Falta:** paragolpe del tope (S-057), fijación de la garra a la testera (S-042) y quién agujerea la barra (S-SB01).
 
-## 5. Bridas puente–testera
+## 6. Carro del redler y contrapeso
 
-- **Definido:** base roscada de 1¼″ en F-36 soldada a la testera (filete de 10 mm) + placa del puente con agujeros pasantes; M20×60 10.9 pretensado a 155 kN; agujeros sin rosca en la testera. Tres bridas: lateral, superior y de refuerzo.
-- **V19 (8 dic, en el chat «IDEA Statica y RISA 3D», A VERIFICAR):** lateral 20 %, superior 12 %, de refuerzo 16 %; rosca en F-36 58 %. Una memoria por brida, Rev. 1.
-- **Falta:** método de apriete; garganta real de la soldadura base–testera; respuesta del fabricante de la testera.
+- **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
+- **Cálculo** (RISA V15, solo Pistones): 21 memorias en `memorias/carro/salida/` (nudos NC, bridas UC y barras).
+- **No apto para fabricar. Con las piezas del CAD no verifican:**
 
-## 6. Nudos soldados
+| Pieza | Uso hoy | Propuesta recomendada | Uso |
+|---|---|---|---|
+| Pivote del redler: placas EN2 y EN1 (NC-14) | 5,43 y 2,79 | EN1 y EN2 de 25,4 mm F-36 y pasador Ø50 soldado a EN2 (D-CR19) | 0,96 |
+| Cartela G6, fatiga (NC-12) | 1,01 | Espesor 9,53 mm (D-CR20) | 0,46 |
 
-- **Definido:** todo lo que está en contacto o a ≤ 2 mm se suelda; cartelas con recorte de 14 mm a 45° sin soldar; cartelas rectas y chapas de cierre del riel ya cortadas, se usan como están.
-- **V19 (nudos soldados Rev. 6, 8 dic, chat «IDEA Statica y RISA 3D», A VERIFICAR):** cordones 68 % por ISO 5049-1, 67 % por CIRSOC 301 y 66 % por Shigley. IDEA StatiCa Rev. 3 (25 nov, 10 nudos, cargas anteriores): soldaduras ≤ 80,5 %.
-- **Pared de los tubos:** los chequeos por el manual CIDECT quedaron fuera (D-29). Ese modo de falla se verifica por CIRSOC 301 / AISC 360-22 o con IDEA: pendiente. Referencia de la Rev. 6 con CIDECT: 150 % bajo la cartela de las diagonales y 112–114 % en los cruces en X.
-- **V19_V2/Roz, AISC 360-22 rige (14 dic, memorias Rev. 0 a revisión, `memorias/puente/`):**
-  - Barras (puente entero): estática 0,76 (HEB), UC de control 0,82; fatiga: extremos de R-ALA y cartelas sobre el riel 1,48 hoy, 0,94 con la propuesta D-53 (pendiente de aprobación).
-  - Nudo A (cordón inferior, 16): estática 0,89 (pared superior del cordón bajo G8); fatiga del cordón en el extremo de G8/G5 1,01 hoy (0,97 sin la corrida de 40 kN), 0,68 con D-53.
-  - Nudo B (riel HEB, 16): **G8 no verifica fuera de su plano (Whitmore 1,31)**: propuesta nervio soldado o liberar el giro en RISA (decisión de Fede pendiente); riel en el extremo de G8/G5 1,48 hoy, 0,94 con D-53; filete G4–transversal a fatiga 1,00.
-  - Nudos C, D, E, F, F2 (montantes y cruces, sin chapas): verifican (máx. 0,62 fatiga del filete de la diagonal interrumpida en D).
-  - Supuestos nuevos: S-PN1 (estación del cordón en el extremo de chapa), S-PN2 (corrida «Rueda izq. – centro der.» con 40 kN).
-- **Falta:** nudos de extremo y de la junta central (G9, G6, G7, G1, G2, G5, placas BLT, EI/HI, R/P), uniones abulonadas U1–U7, revisión independiente de cada memoria, OK de D-53 y decisión sobre G8 del nudo B.
+- **Falta:**
+  1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
+  2. Definir el material del pasador Ø50 (S-CR24) y el diámetro del pasador del pistón (S-CR25).
+  3. Elegir entre Pistones y Tensores. Tensores no está calculada.
+  4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
+  5. Planos del canasto del contrapeso y memoria de la testera del carro.
+- **Cilindros de regulación** (`regulacion-punta-cilindros/rev-0`): memoria hecha; falta la revisión independiente.
 
-## 7. Vía del puente (piso)
+## 7. Unión cinta–puente
 
-- **V19_V2 (11 dic):** las cargas de rueda bajan respecto de V19: suma por riel caso I 174,9 kN (antes 179,9), rueda máxima 96,4 kN (antes 101,6), levantamiento 9,2 kN (antes 9,5). La Rev. 6 de la vía queda del lado seguro. Modelo de riel sobre apoyos elásticos aceptado (D-TR8, 11/12): la Rev. 6 queda como base para cotizar durmientes. Lista de compra en `cotizar-traslacion.md`.
+- **Definido:** 22 apoyos, 2 fijos en el extremo H (M306 y M308) y 20 deslizantes. La cinta va plana sobre el puente (D-RG4).
+- **Cambio en curso (D-UC2, 25 dic):** los 20 deslizantes llevarán un clip soldable comercial en lugar de la grapa. Recomendado: VA 105/36/13 con asiento de 12,7 mm.
+- **Abierto:** el asiento de 6,35 mm no verifica a fatiga en M646 y M647, y con 12,7 mm sí (D-138). Si los de 6,35 ya están cortados, la alternativa es un nervio.
+- **Memoria:** la Rev. 7 describe la grapa y no se emite; se rehace con el clip.
+- **Falta:** confirmar el modelo de clip y si los asientos ya están cortados; probar una muestra; memoria, planos y artefacto con el clip; 4 agujeros Ø22 en la UPN 140 de la CT Móvil, en los 2 apoyos fijos.
 
-- **Definido:** riel de grúa A75; todo simplemente apoyado sobre la tosca (admisible 2 kg/cm²), sin excavar ni lastre; tope de fin de vía apretado al riel.
-- **Recomendado, sin cerrar:** durmiente corto de hormigón a medida, 1080×260×260 cada 350 mm, sin anclajes: tosca 67 %, ≈ 25 M ARS por sistema (memoria vía Rev. 5).
-- **V19 (vía Rev. 6, 8 dic):** D1 tosca 71 %, riel 74 %; D2 tosca 63 %, riel 71 %. Desde el 9 dic el límite de la tosca es 80 % (D-41): D1 y D2 verifican; la elección es de costo.
-- **Falta:** cotización del durmiente; confirmar que la rueda queda a ≥ 1,0 m del extremo del riel.
+## 8. Cintas (solo CAD)
 
-## 8. Riel del carro (sobre el puente)
+- 10.07 - CT Móvil y 10.08 - CT Colectora (D-CR23): en curso el rearmado y el pase a la carpeta nueva de G:.
+- **A definir:** agujeros corridos y faltantes de la CT Móvil, patas de los tramos 6 y 7 y medidas de la bulonería de la CT Colectora.
 
-- **Definido:** barra maciza □2¼″ SAE 1045 laminada sobre el HEB 120; topes laterales de cuadrado ⅝″. **Desde el 7 dic: el riel tiene que ir sujeto también en vertical.**
-- **Estado:** topes Rev. 1 (8 dic, V19): 0,69 a fatiga con K3. **Rueda Demag sobre la barra (rueda–riel del carro Rev. 3, 9 dic, V19, A VERIFICAR): desgaste 88 % en T7, carga máxima 59 %**, con 20 m/min máx. (D-43) y 15 088 h (S-037). pL con el material de la rueda, como lo pide FEM T.4-2.4.1.3; con el de la barra (control) da 98 %. Si la velocidad media baja de 11,7 m/min pasa a T8: 99 % (110 % con la barra).
-- **14 dic (A VERIFICAR):** rueda–riel del carro Rev. 5 (V19_V2, T6 7207 h): Demag GGG70 75 % a desgaste, FORVIS 262 BHN 59 %, control con la barra 84 %; con CP 35 ninguna rueda se despega en los casos I y II; caso III 32 kN a la garra; empuje de la pestaña 0,46 kN. Potencia del carro Rev. 0: F 7,66 kN, 2,55 kW en llanta; con 4 motrices no alcanza la adherencia (lado z = −750 casi descargado): 2 motrices del lado z = +750, 2 × 2,2 kW; el giro carga las pestañas con 5,3 kN por eje (confirmar con corrida del carro solo con X en M508/M511). Sujeción de la barra: tarjeta a Fede (recomendado bulones M12 desde abajo a la barra roscada).
-- **Puede el carro levantar la barra:** la pestaña empuja hacia arriba hasta 1,43 kN (contrapeso 27,5, μ = 0,25); con 40 kN nunca. Las ruedas del lado z = −750 se despegan con contrapeso 27,5 (−2,8 kN caso I, −4,5 kN caso II); en el caso III las ruedas A y D tiran −30,2 y −33,1 kN (27,5 y 40). Ese tiro va a la garra, no a la barra.
-- **Detalle definido (1–2 dic):** topes de cuadrado ⅝″ × 200 en pares cada 500 mm, filete de 7 mm de garganta por afuera y en las puntas; topes de punta de 300 mm; 168 piezas por puente; luz de 6 ± 2 mm entre barras en la junta central; barra pedida enderezada. Planos del riel del carro Rev. 3 (2 dic). Los topes no pueden salir del tubo 120×120×6,35: no verifican.
-- **Sujeción vertical (7 dic, sin cerrar):** retención positiva también en vertical; no se acepta sumar 1,35 t por puente (riel A55 descartado). Última propuesta, que al responsable le gusta: grapa hecha con recortes del tubo 120×120×6,35 y bulón M12, con una placa del otro lado soldada al HEB; cada grapa se corre hasta 250 mm para caer entre topes. Desde el 7 dic se acepta evaluar agujerear la barra y el ala del HEB.
-- **Falta para pasar a planos:** carga de diseño de la retención: max(2 × peso de la barra ≈ 0,5 kN/m, 1,43 kN por rueda) (D-42); decisión de agujerear la barra (en espera, D-42); confirmar que la barra 1045 se puede agujerear (Ø22, 6 agujeros por media barra); ancho plano real de las paredes del tubo; largo real de cada HEB en el CAD; altura de pestaña de la rueda (supuesta 15 mm); radio del canto de la barra (supuesto 3 mm).
+## 9. Ideas y opciones en pausa
 
-## 9. Carro del redler y contrapeso
+- Puente en 3 tramos: idea conceptual, sin verificar (`ideas/puente-3-tramos/`).
+- Antiaflojamiento de bulones: `handoffs/2026-12-10_uniones-antiaflojamiento.md`. Falta el factor de par del lote (S-B01).
 
-- **CAD vigente (23 dic): V8, en Pistones y Tensores.** Modelado con las reglas del plugin `solidworks-estructural`; sin choques y con los ejes sobre RISA V15. Los 48 errores hallados en la V7 están resueltos en geometría. Decisiones D-CR10 a D-CR12, supuestos S-CR1 a S-CR4, detalle en `handoffs/2026-12-23_carro-v8-solidworks.md`.
-- **No apto para fabricar:** falta verificar por cálculo placas de brida, cartelas, nervios y soldaduras de la V8 (se hace en otro hilo). **Corrida RISA vigente del carro: V15** (23 dic), igual a V14 salvo los 18 nudos de D-CR10. Uso máximo según RISA: 0,653 en Pistones (M207) y 0,871 en Tensores (M16); antes 0,652 y 0,869. Datos y comparación en `carro/datos-v15/`.
-- **Definido:** 4 bloques de rueda Demag DRS 200 (2 motrices); testera del carro de diseño propio en cajón; garras antivuelco bajo el ala del HEB; contrapeso de losas de hormigón regulable (35–40 kN) en canasto soldado al carro; el carro se adapta a los puntos de unión del fabricante del redler.
-- **Cargas anteriores (A VERIFICAR):** soporte del contrapeso 50–69 %; garra 54 % (memorias carro Rev. 4 y contrapeso Rev. 0). Rueda del carro sobre la barra: rehecha con V19 (§8). Con V19 la garra sube 22 % (46 kN): sin recalcular. En RISA V19 los tubos 80×80 del carro siguen en 4,763 mm (proyecto: 6,35).
-- **Diseño de detalle (1–2 dic):** testera del carro en cajón (A = 11 316 mm²), marcos del carro en ±640 mm (modificable), canasto del contrapeso soldado al carro con parantes soldados a los anillos y sin vigas de cuelgue; el canasto pasa al costado del puente con 290 mm de luz; contrapeso 39,2 kN máximo y 37,85 kN nominal. Redler, carro y contrapeso se desmontan cada mes: falta la secuencia. Planos de testera y canasto Rev. 1 (2 dic). El visor 3D del artefacto todavía muestra el canasto colgado viejo.
-- **Ruedas Demag (Fede, 23 dic 22:12 ART): probablemente se dan de baja.** Si se confirma, hay que rediseñar la testera del carro (cajón, bujes, eje, motor). Fede avisa cuando esté definido; hasta entonces no se rediseña.
-- **Árbol del CAD:** `carro/ARBOL-CAD.md` (D-CR13), aplicado en `V_Actual` el 23 dic: 0 errores, 0 choques, 9116,0 kg en Pistones y 9211,5 kg en Tensores (motores y ejes comprados sin material asignado, fuera del peso).
-- **Recorrido del redler (24 dic):** el carro tiene configuraciones con el cilindro cerrado (520 mm entre ojos), actual (633,8) y abierto (723); la punta baja 496 mm y retrocede 585 mm, sin choques. STEP por tipo de nudo (22 del carro, 21 del puente) en `Archivos Exportados\STEP\Nudos`. Detalle en `cad-recorrido-motor-step/LEEME.md` (D-CR15).
-- **Falta:** verificación del carro como se va a construir; peso actualizado del redler (≈ +430 kg); planos del canasto soldado; memoria de la testera del carro; topes y paragolpes.
+## 10. Artefactos
 
-## 10. Uniones con terceros
-
-- **Carro–redler:** la propuesta del fabricante (un M20 por unión) no verifica (desliza, hasta 217 %). Propuesta propia: 4 M20 10.9 y placa de 1″, verifica (72 %) y regula la altura en forma mecánica (memoria Rev. 0, 7 dic). Falta cerrar con el fabricante y el análisis de su cartela.
-- **Cinta–puente (14 dic, tarde): Rev. 6 rehecha con AISC 360-22 LRFD rigiendo la estática (D-92, Fede) e ISO 5049-1 de control y en fatiga** (rev-6/aisc_union.py → aisc.json; build.py). Máximo AISC 0,78 (S10, filete asiento–poste del fijo); S15 bulones del fijo 0,47; G3 roce de la grapa 0,28 (T_b 179 kN, D-93); modos nuevos G13–G15 y S15t/S15bs/S15g ≤ 0,13 (separación y bordes 0,65). Revisión independiente del 14/12 incorporada (F_u 340, J4-3, G9 sin J7, G3 con su propia combinación). Abierto: I-R6a–c, e–g (I-R6d cerrada por D-93), barrido de rosca y método de apriete (RCSC no leída), soportes de retorno en el CAD, S-U21, límite de flecha, IDEA del fijo, revisión de Fede.
-- **Cinta–puente (14 dic): memoria Rev. 6 en formato C (rev-6/, opción B, D-87), a verificar.** Todo verifica: fijo máx. 0,91 (S8b), deslizante G3 0,54 (con la F_x de RISA, I-R6a/b a confirmar), G6 1,00 (borde = 1,5·d), fatiga 0,68 (F12). Orden de módulos adoptado (armado real de Fede 14/12): del tensor 2-2-6 girado-2-3-2-3. Revisión independiente hecha y corregida, salvo los modos que quedan abiertos. Abierto: barrido de rosca, método de apriete, aplastamiento/corte de respaldo y punzonado del bulón B; metal base de W10; I-R6a/b; S-U21; 3 soportes de retorno a correr en el CAD; CAD a 98 y M20×50; límite de flecha; IDEA del fijo; revisión de Fede. Handoff: handoffs/2026-12-11_union-cinta-puente.md (sección 14 dic).
-- **Cinta–puente (11 dic, memoria Rev. 5, a verificar; rama claude/project-thread-faq8ap):** configuración decidida (D-75, D-76, D-77, D-78): 22 apoyos con asiento 94×200 y chapa vertical 80×200 de ½″, calce 20×180×6,35 con doble filete, poste 190,95, bulones a 50; 20 deslizantes con 1 M20 sin pretensar (§6.2.2 aceptada) y 2 fijos (M306/M308) con 2 M20 pretensados. Rozamiento cinta–puente corrido en RISA (BLC 41, LC 18–53 y 97–132) en las 7 posiciones (datos-risa/V19_Roz, 10–11 dic): todo verifica. Máximos: estático 0,88 (S10, fijo M308, LC 115, RUEDA DER – CENTRO IZQUIERDO), S15 bulones del fijo 0,85, S5 torsión del TS 0,28, fatiga 0,68 (F12); deslizante 0,25. S-U12 resuelto por equilibrio; S-U18/S-U19/S-U20 cerrados (D-78). Fijar los 22 descartado (larguero 3,29). **Falta:** confirmar S-U21 (regla de la fuerza de rozamiento por poste); S-U15 (CAD); corte térmico de bordes (confirmar); límite de flecha (dato); IDEA del fijo; revisión del responsable. Memoria rev-5/; detalles y piezas rev-4/detalles/; artefacto VYvm9CEEt2EKNXKhw4MJRD.
-- **Cinta–puente (10 dic, memoria Rev. 4 en borrador, rama claude/project-thread-hl8v0i, PR #28):** cargas RISA V19_V2 35 kN (D-67), geometría STEP UCP del 9 dic. 22 apoyos: 2 fijos M306/M308 en el extremo H (el CAD tenía 4 fijos al centro: pasarlos a deslizantes). Propuesta, pendiente de decisión de Fede (cambia D-62 y D-18): 20 deslizantes con una L de 6,35 cortada de la esquina del tubo 120×120×6,35 (máx. 0,95, cota), 2 fijos con asiento y chapa vertical ½″ (máx. 0,85; filete interior chapa–asiento pasa a 5 por CIRSOC t.J.2.4); cartelas 65×65 y cubrejuntas 50×150 del tubo en todos. Bulones del fijo con M_z del poste: 0,45. Fatiga máx. 0,68 (F12). **No se emite (D-61: rozamiento del fijo).** Falta: calce UPN–L (radio de esquina) y medir el radio de un tubo del taller (S-U10), despeje de la banda de retorno (26 mm a la cartela), Shigley, t.18 (S-U01), columna CIRSOC de bulones, desgarro de la colisa en la L, IDEA cuando vuelva la licencia, contrapeso 40 kN cuando se corra.
-
-## 11. Memorias vigentes y dónde están
-
-La lista única, con la última revisión de cada memoria, sus cargas y dónde está, es `memorias/INDICE.md`.
-
-Uniones cinta–puente en el modelo: 22 apoyos, 2 fijos en la punta del puente (barras M306 y M308) y 20 deslizantes. **El reporte de RISA no exporta las liberaciones de extremo:** no se puede suponer que todo extremo es rígido.
-
-## 12. Aclarado el 8 dic con el responsable
-
-1. **Largo de vía:** 24 m por lado; el riel A75 se compra en barras de 12 m (4 barras por sistema). No hay contradicción.
-2. **Marcos del carro (±640 o ±730 mm):** sin definir; se puede modificar. Se fija con el diseño de detalle del carro.
-3. **Sujeción del riel del carro:** sigue abierta. Para la sujeción se acepta un bulón más chico que M20 (excepción a la regla de un solo bulón: un M20 solo para sujetar no tiene sentido).
-4. **Superficies de las uniones:** no se granalla. La memoria global del 25 nov verificaba bulones con caras granalladas; las memorias de uniones posteriores usan rozamiento sin granallar y verifican. Al recalcular con V19, la memoria global se rehace sin granallado.
-5. **Ensayo de placa en la tosca:** no se hace.
-
-## 13. Decidido el 8 dic (tarde)
-
-- **CIDECT 3 y 8 salen como criterio de verificación** (D-29). Criterios: ISO 5049-1 (rige), CIRSOC 301 / AISC 360-22 y Shigley de control. La pared de los tubos (cara del cordón bajo cartelas, cruces en X) se verifica con el capítulo de uniones de tubos de CIRSOC 301 / AISC 360-22; pendiente de leer y calcular. Los 138 % y 106–110 % de nudos soldados Rev. 5 quedan sin efecto como veredicto: eran con CIDECT y cargas viejas.
-- **Todo lo calculado queda "a verificar"** hasta el recálculo V19 bajo normas (D-30). El recálculo está pedido en los chats del proyecto clásico (8 dic); lo que llegue de ahí se controla antes de entrar al repo.
-- **Las memorias reenviadas desde los chats (8 dic) valen solo como información** (observación del responsable): no cumplen las normas 2.0 — redacción, orden, legibilidad y esquemas tipo plano (`shigley-tikz.sty`). No se emiten ni se copian como vigentes: cada una se rehace con la skill `memoria-calculo` (plantilla del departamento, una por unión) al recalcular con V19.
-- Últimas versiones de cada memoria y en qué chat están: `memorias/INDICE.md` § Últimas versiones en chats.
-
-## 14. Artefactos (9 dic)
-- Los 10 artefactos accesibles pasaron a la plantilla de estilo única: logo y verde Laurus, selector claro/oscuro, fórmulas en LaTeX y leyenda «A VERIFICAR (D-30)» (D-51). Solo estilo: textos y números sin cambios. Detalle y links en `artefactos/INDICE.md`; handoff `handoffs/2026-12-09_marca-artefactos.md`.
-- «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).
-- Criterios confirmados por el responsable (9 dic): los dibujos «en amarillo» siguen en amarillo; los rótulos cortos de visores 3D y SVG quedan en texto; los botones activos de Testera, Mecanismos y Brida BLT conservan su estilo.
-- Aprobado y en pausa: pasar también la redacción (no solo las fórmulas) a tipografía LaTeX. Cambia la plantilla de estilo; se retoma cuando el responsable lo pida (hoy se trabaja un tema a la vez).
+Uno por sistema: Puente recuperador, Traslación y Carro del redler. Links y versiones: `artefactos/INDICE.md`. Reglas para actualizarlos: normas §9.5 y §9.6.

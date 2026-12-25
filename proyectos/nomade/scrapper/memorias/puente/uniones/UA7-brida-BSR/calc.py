@@ -6,7 +6,7 @@ Unidades internas: N, mm, MPa (N·mm para momentos). RISA entrega kN y kN·m.
 Fuentes:
   - Geometría: STEP 10.03 (7 dic 2026): contornos de puente/lib/step_chapas.json (BSR-G, BSR-UT, BSR-G-G1, N1),
     caja orientada del tubo «Refuerzo 80x80x6.35» (step_solidos.json) y caras cilíndricas de agujeros y bulones
-    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón M20×60 en el STEP, arandela de 4 mm; bulón adoptado M20×45 EN 14399-4, D-114).
+    (medidas con OCP en la sesión: G Ø22, UT Ø17,5 roscado, bulón M20×60 en el STEP, arandela de 4 mm; bulón adoptado M20×45 ISO 7412, D-114).
   - Esfuerzos: RISA V19_Roz (estática, LC 8–68 y 97–132) y V19_V2 (fatiga, LC 8–17 ÷ 1,5); extremo J de las barras
     M265 (nudo N4) y M272 (nudo N3), grupo «1_Refuerzo Puente C80», con puente/lib/nudo.py.
   - Normas leídas en la sesión (15 dic 2026): AISC 360-22 D2, t.D3.1 (caso 5), F11, J2.2b (t.J2.4), J2.4 (J2-4, t.J2.5),
@@ -35,7 +35,7 @@ N_B = len(BUL)
 T_G, T_UT, T_G1, T_N1, T_ARAND = 12.70, 31.75, 12.69, 12.69, 4.0  # espesores medidos (STEP)
 T_TAPA = 15.9                             # tapa de la testera bajo UT (STEP: y −790,9 a −775,0)
 G_HALF, G_R = 110.0, 31.75                # G y UT: 220 × 220 con esquinas R 31,75 (centros de arco a ±78,25)
-LB = 45.0                                 # largo del bulón bajo cabeza: M20×45 EN 14399-4 (D-114)
+LB = 45.0                                 # largo del bulón bajo cabeza: M20×45 ISO 7412 (D-114)
 PROTR = LB - T_ARAND - T_G - T_UT         # negativo: la punta queda dentro de UT y la tapa de la testera no se agujerea
 L_E = LB - T_ARAND - T_G - 2 * P_ROSCA    # engrane: largo dentro de UT menos un paso de entrada y uno de punta
 LG = T_ARAND + T_G                        # largo de apriete: arandela + G (la rosca resiste en UT)
@@ -90,11 +90,8 @@ def g_tubo():
 
 
 def g_base():
-    segs = [((x, 12.7, -74.8), (x, 12.7, 70.0)) for x in (-X_G1, X_G1)]
-    for sx in (1, -1):
-        for z in N1_Z:
-            segs.append(((sx * N1_X[0], 12.7, z), (sx * N1_X[1], 12.7, z)))
-    return segs
+    """Dos filetes de G1 sobre G; los de las N1 existen pero no se cuentan (lado seguro)."""
+    return [((x, 12.7, -74.8), (x, 12.7, 70.0)) for x in (-X_G1, X_G1)]
 
 
 def g_ut():
@@ -106,7 +103,7 @@ def g_ut():
 GRUPOS = {'W1': dict(segs=g_tubo(), h=H_FIL, nrm=(1.0, 0, 0), caso18='448', Fy=B.FY_TUBO,
                      nombre='Filetes tubo–G1'),
           'W2': dict(segs=g_base(), h=H_FIL, nrm=(0, 1.0, 0), caso18='451', Fy=B.FY_F24,
-                     nombre='Filetes G1 y N1 – G'),
+                     nombre='Filetes G1 – G'),
           'W3': dict(segs=g_ut(), h=H_UT, nrm=(0, 1.0, 0), caso18='444', Fy=B.FY_F24,
                      nombre='Filete UT – tapa de la testera')}
 for g in GRUPOS.values():
@@ -129,7 +126,9 @@ FU_B, RM_MAX = 1000.0, 1200.0              # 10.9: Rm 1000–1200 MPa (ISO 5049-
 RP_B = 900.0                               # Rp0,2 (ISO 5049-1 §6.3.1.3)
 AB = math.pi * D ** 2 / 4; AS = 245.0      # área nominal y resistente (ISO 5049-1 t.14)
 FNT, FNV = 0.75 * FU_B, 0.450 * FU_B       # AISC t.J3.2, «threaded parts», rosca en el plano de corte
-TB = 155.0e3                               # precarga ISO 5049-1 t.14 (Decisión interna, 9 dic): Du·Tb (I-UA7-3)
+TB = 179.0e3                               # pretensado mínimo AISC 360-22 t.J3.1M, M20 grupo 150 (D-126)
+DU = 1.13                                  # AISC 360-22 J3.9
+F_ISO = 155.0e3                            # fuerza de cálculo de la ISO 5049-1 t.14 (solo control)
 MU = 0.30; HF = 1.0; NS = 1
 FY_UT = 345.0; FU_UT = B.FU_F36            # F-36, 16 < e ≤ 40 mm (IRAM-IAS U 500-503 t.1) — dato común de UA-5/UA-6
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}  # ISO t.13
@@ -235,8 +234,8 @@ def chequeos(F, M, cs):
     # B4 deslizamiento (J3.9, J3.10): bulón por bulón
     best = None
     for i in range(N_B):
-        ksc = max(1 - max(t[i], 0.0) / TB, 0.0)
-        cap = PHI['sl'] * MU * HF * TB * NS * ksc
+        ksc = max(1 - max(t[i], 0.0) / (DU * TB), 0.0)
+        cap = PHI['sl'] * MU * DU * HF * TB * NS * ksc
         r = dict(dcr=vm[i] / cap if cap else np.inf, dem=vm[i], cap=cap, i=i, ksc=ksc, tu=max(t[i], 0.0))
         if best is None or r['dcr'] > best['dcr']:
             best = r
@@ -289,12 +288,16 @@ def chequeos(F, M, cs):
         q = campo(g, F, M); qm = float(np.linalg.norm(q, axis=1).max())
         r = V.filete(qm, g['h'], cs, Fy_base=g['Fy'])
         R[wid] = dict(dcr=r['dcr'], dem=qm, cap=r['phiRn'], Uiso=r['Uiso'], tw=r['tw'], iso=r['iso'])
+    # metal base de G1 junto a los filetes: dos filetes enfrentados, cada uno con media chapa (J4.2(b); Manual parte 9, ec. 9-3)
+    cap = PHI['r'] * 0.6 * B.FU_F24 * T_G1 / 2
+    for wid in ('W1', 'W2'):
+        R[wid + 'b'] = dict(dcr=R[wid]['dem'] / cap, dem=R[wid]['dem'], cap=cap)
     # ISO §6.3: deslizamiento y tracción adicional (control)
     best = None
     na = 0.12 * RP_B * AS / (nu * PHI_ISO)        # Na del caso (ISO §6.3.2)
     for i in range(N_B):
         Ni = max(t[i], 0.0) / nu; Vi = vm[i] / nu
-        ta = (TB - Ni) * MU * NS / NU_T[cs]
+        ta = (F_ISO - Ni) * MU * NS / NU_T[cs]
         r = dict(dcr=max(Vi / ta, Ni / na), V=Vi, N=Ni, Ta=ta, Na=na, i=i, us=Vi / ta, un=Ni / na)
         if best is None or r['dcr'] > best['dcr']:
             best = r
@@ -322,11 +325,12 @@ AE_TUBO = AN_TUBO * U_TUBO
 def bloque():
     """Bloque de corte en G (J4.3, Ubs = 1): dos bloques posibles, hacia un borde lateral (z) y hacia un borde de luz (x)."""
     t = T_G; fu, fy = B.FU_F24, B.FY_F24
+    DN = DH + 2.0                         # ancho del agujero en el área neta (AISC 360-22 B4.3b)
     # hacia ±z: planos de corte en las dos filas x = ±80 (borde 30 + 160), 2,5 agujeros; tracción entre filas
-    agv = 2 * (30 + 160) * t; anv = 2 * (190 - 2.5 * DH) * t; ant = (160 - DH) * t
+    agv = 2 * (30 + 160) * t; anv = 2 * (190 - 2.5 * DN) * t; ant = (160 - DN) * t
     rz = min(0.6 * fu * anv + fu * ant, 0.6 * fy * agv + fu * ant)
     # hacia ±x: planos en las columnas extremas z = ±80 (borde 30 + 160), 1,5 agujeros; tracción en la fila, 2 agujeros
-    agv2 = 2 * (30 + 160) * t; anv2 = 2 * (190 - 1.5 * DH) * t; ant2 = (160 - 2 * DH) * t
+    agv2 = 2 * (30 + 160) * t; anv2 = 2 * (190 - 1.5 * DN) * t; ant2 = (160 - 2 * DN) * t
     rx = min(0.6 * fu * anv2 + fu * ant2, 0.6 * fy * agv2 + fu * ant2)
     return dict(rz=rz, rx=rx, cap=PHI['bs'] * min(rz, rx), agv=agv, anv=anv, ant=ant, agv2=agv2, anv2=anv2, ant2=ant2)
 
@@ -336,7 +340,7 @@ BLOQUE = bloque()
 
 # ------------------------------------------------------------------ barrido estático + fatiga
 P40 = 'RUEDA IZQ - CENTRO DERECHO'
-INST = (('M265', 'N4'), ('M272', 'N3'))
+INST = (('M265', 'N901'), ('M272', 'N902'))
 
 
 def barra(d, m, n):
@@ -349,7 +353,7 @@ def estatica(C):
         cs = B.caso(lc)
         for m, n in INST:
             b = barra(d, m, n)
-            for var in ('A', 'B'):
+            for var in ('A',):       # eje del modelo = eje del CAD (V23, D-129)
                 F, M, v = accion(d, lc, b, var)
                 R, aux = chequeos(F, M, cs)
                 for cid, r in R.items():
@@ -367,7 +371,7 @@ def fatiga(C):
     for p, d, lc in C.fatiga():
         for m, n in INST:
             b = barra(d, m, n)
-            for var in ('A', 'B'):
+            for var in ('A',):       # eje del modelo = eje del CAD (V23, D-129)
                 F, M, _ = accion(d, lc, b, var)
                 for wid, g in GRUPOS.items():
                     q = campo(g, F, M) / B.NU['I']
@@ -424,15 +428,15 @@ def main():
     best, sin = estatica(C)
     cic, fat, fat_sin = fatiga(C)
     d = C.roz['CENTRADO']
-    b = barra(d, 'M265', 'N4')
+    b = barra(d, 'M265', 'N901')
     geo = geometria()
     x, y, z = b['ejes']
     geo['ang_risa'] = math.degrees(math.acos(abs(x[1])))
     geo['ang_step'] = math.degrees(math.acos(abs(A_TUBO[1])))
-    geo['N_risa'] = {n: d['N'][n] for n in ('N4', 'N47', 'N3', 'N43')}
+    geo['N_risa'] = {n: d['N'][n] for n in ('N901', 'N47', 'N902', 'N43')}
     geo['L_risa'] = b['L']
     out = dict(estatica=best, estatica35=sin, fatiga=fat, fatiga35=fat_sin, ciclos=cic, geo=geo, jer=jerarquia(),
-               cte=dict(FNT=FNT, FNV=FNV, AB=AB, AS=AS, TB=TB, MU=MU, FU_UT=FU_UT, FY_UT=FY_UT, H_FIL=H_FIL, H_UT=H_UT,
+               cte=dict(FNT=FNT, FNV=FNV, AB=AB, AS=AS, TB=TB, DU=DU, F_ISO=F_ISO, MU=MU, FU_UT=FU_UT, FY_UT=FY_UT, H_FIL=H_FIL, H_UT=H_UT,
                         NU_T=NU_T, RP_B=RP_B, RM_MAX=RM_MAX))
     json.dump(out, open(AQUI / 'resultados.json', 'w'), indent=1, default=float)
     for k in sorted(best, key=lambda k: -best[k]['dcr']):

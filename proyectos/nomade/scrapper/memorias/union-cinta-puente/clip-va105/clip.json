@@ -1,0 +1,33 @@
+{
+ "cordon_Nmm": 523.1662282713999,
+ "U_aporte": 0.6055164679067129,
+ "U_base": 0.508570261758919,
+ "comb_cordon": [
+  "V2 RUEDA IZQ - CENTRO DERECHO_35",
+  "M649",
+  55,
+  "III"
+ ],
+ "M_asiento": 92147.8,
+ "comb_asiento": [
+  "V19_Roz RUEDA DER - CENTRO IZQUIERDO_35",
+  "M646",
+  110,
+  "II"
+ ],
+ "U_el_b1": 0.7677278870795144,
+ "U_el_b2": 0.2917365970902155,
+ "U_AISC_b1": 0.5686873237626032,
+ "U_AISC_b2": 0.21610118302978923,
+ "comb_fat": [
+  "V2 RUEDA DER - CENTRO IZQUIERDO_35",
+  "M646",
+  8,
+  "I"
+ ],
+ "s_fat_b1": 115.71389879621867,
+ "s_fat_b2": 43.97128154256309,
+ "sD_K4_k0": 45.3,
+ "U_fat_b1": 2.554390701903282,
+ "U_fat_b2": 0.9706684667232471
+}

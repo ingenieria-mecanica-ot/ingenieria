@@ -85,8 +85,8 @@ def detalle(k):
 OBJETO = r"""Se verifican a resistencia estática y a fatiga las soldaduras de las barras del nudo NS-8 del puente recuperador: nudo inferior de cabecera, sobre la testera, donde llegan el larguero 120$\times$120, la columna 80$\times$80, la diagonal Pratt 80$\times$80, la cruz vertical 80$\times$80, la cruz de piso 50$\times$50 y el saliente 50$\times$50.
 
 \begin{itemize}[nosep]
-\item \textbf{Piezas:} larguero a tope contra la placa BLT-G y columna a tope sobre la placa BS-G (filete perimetral); chapas de 12,7~mm BLT-G2 (diagonal), BLT-G1 (cruz de piso), BS-G1 (saliente) y BS-G2 (cruz vertical) con la barra ranurada; filetes de 6~mm.
-\item \textbf{Modos de falla:} barra en la ranura (rotura, corte de paredes), filetes barra--chapa, chapa frente a la barra (Whitmore, bloque de corte, bordes), filetes de cada chapa con sus dos apoyos (larguero o columna, y placa BLT-G o BS-G), paredes de larguero y columna bajo las chapas, filetes perimetrales a tope y fatiga de filetes y metal base.
+\item \textbf{Piezas:} larguero a tope contra la placa BLT-G y columna a tope sobre la placa BS-G (filete perimetral); chapas de 12,7~mm BLT-G2 (diagonal), BLT-G1 (cruz de piso), BS-G1 (saliente) y BS-G2 (cruz vertical) con la barra ranurada; filetes de 6~mm, salvo los dos de BLT-G2 contra la placa BLT-G, de 8~mm (Decisión interna D-132).
+\item \textbf{Modos de falla:} barra en la ranura (rotura, corte de paredes), filetes barra--chapa, chapa frente a la barra (Whitmore, bloque de corte, bordes), filetes de cada chapa con sus dos apoyos (larguero o columna, y placa BLT-G o BS-G), paredes de larguero y columna bajo las chapas, filetes perimetrales a tope.
 \item \textbf{Frontera:} los rigidizadores N1, las placas G y UT, los bulones, las roscas de la base y la soldadura con la testera son de las memorias de la brida lateral BLT y de la brida superior BS. La brida del refuerzo BSR no llega a este nudo.
 \item \textbf{Fuera del alcance:} las barras en su tramo libre (memoria de barras del puente).
 \end{itemize}
@@ -112,7 +112,7 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
-                     'S-PN2 (una posición corrida con 40~kN); interpretaciones I-H1 a I-H3.')
+                     'S-PN2 (una posición corrida con 40~kN); interpretaciones I-H1 a I-H4.')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
@@ -120,8 +120,9 @@ SUPUESTOS = [
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
     r'I-H1 & Interfaz que recibe el momento (D-91) & larguero en BLT-G1 y BLT-G2; placa BS-G en BS-G1 y BS-G2 & Interpretación de D-91 & a aprobar',
-    r'I-H2 & Chapas de 12,7 sobre paredes de 5,9 & no cumplen K1-10; se verifica el corte de la pared con la fuerza real & Interpretación de DG 24 ec.~7-1 & a aprobar',
+    r'I-H2 & Chapas de 12,7 sobre paredes de 5,9 & superan el límite de DG 24 ec.~7-1; se verifica el corte de la pared con la fuerza real & Interpretación de DG 24 ec.~7-1 & a aprobar',
     r'I-H3 & Rigidizadores N1 de la columna & sin carga en el filete perimetral & Lado seguro & a aprobar',
+    r'I-H4 & Momento de cierre de BLT-G2 & repartido entre larguero y placa BLT-G: 0,8 del camino entre $\bar\beta$ y excentricidades mínimas & Manual AISC 15.ª, parte 13 & aprobado (D-132)',
 ]
 
 
@@ -154,7 +155,8 @@ Queda abierto hasta su definición (Decisión interna D-81): cateto del filete B
 """
 
 
-PROPUESTA = _propuesta()
+if __import__("os").environ.get('PUENTE_FATIGA') == '1':
+    PROPUESTA = _propuesta()
 
 
 # ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
@@ -174,3 +176,7 @@ def detalle(k):
     if k.split('@')[0] == 'gw':
         return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
     return _det_gw(k)
+REV2 = 'Emisión con el momento de la chapa sobre la pared del larguero según AISC DG 24.\\\\\n3 & 22 dic 2026 & Emisión con filetes de 8~mm entre BLT-G2 y la placa BLT-G.'
+REV = '3'
+
+FILETES = r'Filetes de 6~mm, salvo el de la chapa BLT-G2 contra la placa BLT-G, de 8~mm; electrodo E70 ($F_{EXX} = 480$~MPa). \hfill\textit{Decisión interna D-94, D-132}'

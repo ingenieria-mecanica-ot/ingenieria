@@ -10,6 +10,7 @@ Uso: python3 calc.py   ->  salida/memoria-nudo-I.pdf (y salida.txt con el resume
 Rige AISC 360-22 (D-97, D-103); ISO 5049-1 control estático y fatiga (D-105, D-108, D-109). Esfuerzos de RISA tal
 cual (D-46): estática V19_Roz LC 8–68 y 97–132; fatiga V19_V2 LC 8–17 ÷ 1,5.
 """
+import os
 import sys, json, math, shutil
 from pathlib import Path
 import numpy as np
@@ -24,7 +25,7 @@ NUDOS = ['N396', 'N397', 'N398', 'N399']
 POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 E = 200000.0
 FY_P = B.FY_F24          # chapas y HEB (F-24, e ≤ 16 mm): 235 MPa (D-94)
-FY_T = B.FY_TUBO         # tubos grado I: 205 MPa (D-94)
+FY_T = B.FY_TUBO         # tubos TE-20: 220 MPa (D-119)
 
 # ---------------------------------------------------------------- geometría (STEP del 7 dic 2026, mm)
 G = dict(
@@ -262,7 +263,7 @@ def correr():
     for p, d, lc in C.estatica():
         cs = B.caso(lc)
         for n in NUDOS:
-            g = gst[(p, n)]
+            g = gst[(p.split(' (tens')[0].split(' (pist')[0], n)]
             o = estaticos(d, lc, g, cs)
             A = acciones(d, lc, g)
             sF = sum(A[k][1] for k in A); sM = sum(A[k][2] for k in A)
@@ -274,6 +275,8 @@ def correr():
                     est[k] = rec
                 if p != POS40 and r['dcr'] > est35.get(k, dict(dcr=-1))['dcr']:
                     est35[k] = rec
+    if os.environ.get('PUENTE_FATIGA') != '1':                      # fatiga en definición (D-123): memoria de resistencia
+        return est, est35, {}, {}, resid
     S = fatiga_series(C, g_por_nudo)
     fat, fat35 = fatiga_eval(S), fatiga_eval(S, sin40=True)
     return est, est35, fat, fat35, resid

@@ -1,0 +1,25 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Control de la corrida: qué solver, cuántas iteraciones, cada cuánto escribe.
+  simpleFoam es estacionario: "time" cuenta iteraciones, no segundos.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+application     simpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         3000;           // tope; residualControl (fvSolution) corta antes
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  10;
+timeFormat      general;
+runTimeModifiable true;         // se puede editar un diccionario con el caso corriendo

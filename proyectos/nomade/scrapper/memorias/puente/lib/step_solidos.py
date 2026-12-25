@@ -1,6 +1,6 @@
 """Inventario de sólidos del STEP del puente (cad/10.03 - Scrapper.STEP, 7 dic 2026) con OCP (OpenCascade).
 Para cada instancia de pieza: nombre, volumen, centroide, caja orientada (OBB: 3 medidas ordenadas y ejes).
-Uso: python3 step_solidos.py <scrapper.step>  ->  step_solidos.json (en esta carpeta)
+Uso: python3 step_solidos.py <scrapper.step> [salida.json]  ->  step_solidos.json (en esta carpeta)
 Ejes del STEP: z = largo del puente, x = transversal, y = vertical."""
 import json, sys
 from pathlib import Path
@@ -63,7 +63,7 @@ def main(f):
     roots = TDF_LabelSequence(); st.GetFreeShapes(roots)
     for i in range(1, roots.Length() + 1):
         walk(roots.Value(i), TopLoc_Location(), [nombre(roots.Value(i))])
-    json.dump(out, open(AQUI / 'step_solidos.json', 'w'))
+    json.dump(out, open(sys.argv[2] if len(sys.argv) > 2 else AQUI / 'step_solidos.json', 'w'))
     print(len(out), 'sólidos')
 
 

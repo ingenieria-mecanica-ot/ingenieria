@@ -32,7 +32,7 @@ def _con_fin(orig):
             return orig(r, g, cid)
         pas = orig(dict(r, res=dict(x, dcr=x['dcr0'])), g, cid)
         pas.append(paso('Extremo no reforzado del cordón',
-                        al(rf"l_{{end}} &= {fm(x['lend'],0)}\mm < B\,(1-\beta) = {fm(x['lreq'],1)}\mm",
+                        al(rf"l_{{end}} &= {fm(x['lend'],0)}\mm < B\sqrt{{1-\beta}} = {fm(x['lreq'],1)}\mm",
                            rf"U &= \frac{{U'}}{{0{{,}}5}} = \frac{{{fm(x['dcr0'],3)}}}{{0{{,}}5}} = \boxed{{{fm(x['dcr'],3)}}}"),
                         'AISC 360-22 K1.4, ec.~K1-7', "$U'$: interacción del paso anterior. La conexión está más cerca del extremo que la distancia mínima: su resistencia se reduce al 50\\,\\%."))
         return pas
@@ -50,12 +50,12 @@ _NOMEN = {}
 
 
 class Doc(_Doc):
-    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='15 de diciembre de 2026'):
+    def __init__(self, titulo, subtitulo, corto, rev='1', fecha='22 de diciembre de 2026'):
         super().__init__(titulo, subtitulo, corto, rev, fecha)
 
     def add(self, s):
-        s = s.replace('0 & 14 dic 2026 & Emisión.', '0 & 15 dic 2026 & Emisión.')
-        if 'Extremo no reforzado' in _NOMEN:            # solo J2: símbolos de K1.4 en la nomenclatura
+        s = s.replace('0 & 22 dic 2026 & Emisión.', '0 & 22 dic 2026 & Emisión.')
+        if 'Extremo no reforzado' in _NOMEN:            # símbolos de K1.4 en la nomenclatura
             s = s.replace(r'$n$ & --- & Factor de seguridad global limpio', _NOMEN['Extremo no reforzado'] + r'$n$ & --- & Factor de seguridad global limpio')
         return super().add(s)
 
@@ -66,7 +66,6 @@ MN.MODOS['filete_perim'] = (p_perim, 'N/mm')
 MN.MODOS['pared'] = (MN.p_pared, '—')
 
 if __name__ == '__main__':
-    if Path(sys.argv[1]).resolve().name == 'J2':
-        _NOMEN['Extremo no reforzado'] = (r"$l_{end}$ & mm & Distancia de la conexión al extremo no reforzado del cordón & CAD; AISC 360-22 K1.4\\" "\n"
-                                          r"$B\,(1-\beta)$ & mm & Distancia mínima al extremo (K1-7) & AISC 360-22 K1.4\\" "\n")
+    _NOMEN['Extremo no reforzado'] = (r"$l_{end}$ & mm & Distancia de la conexión al extremo no reforzado del cordón & CAD; AISC 360-22 K1.4\\" "\n"
+                                      r"$B\sqrt{1-\beta}$ & mm & Distancia mínima al extremo (K1-7) & AISC 360-22 K1.4\\" "\n")
     print(MN.generar(sys.argv[1]))

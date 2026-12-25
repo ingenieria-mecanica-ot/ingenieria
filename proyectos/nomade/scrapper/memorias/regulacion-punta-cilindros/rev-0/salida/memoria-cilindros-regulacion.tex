@@ -1,0 +1,567 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Cilindros de regulación de la punta del redler}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler · opción pistón}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Cilindros de regulación} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{21 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\usepackage{iso1219-tikz}
+
+\tikzset{lin/.style={line width=0.9pt},pil/.style={dashed,line width=0.6pt},
+ cil/.style={draw,line width=0.9pt,fill=acero!12},vb/.style={draw,line width=0.8pt,fill=white},
+ rot/.style={font=\scriptsize,align=center},pres/.style={line width=1.6pt,bad},ret/.style={line width=1.2pt,rueda}}
+% cilindro horizontal: \cilindro{x}{y}{etiqueta}{relleno anular}
+\newcommand{\cilindro}[4]{\begin{scope}[shift={(#1,#2)}]
+ \fill[#4] (0.15,-0.35) rectangle (2.6,0.35);
+ \draw[cil,fill=none] (0,-0.4) rectangle (3,0.4); \fill[acero] (2.6,-0.4) rectangle (2.75,0.4);
+ \draw[line width=2pt,acero] (2.75,0) -- (4.1,0); \draw[lin] (4.1,0) circle (0.12);\draw[lin] (-0.12,0) circle (0.12);
+ \node[rot,above] at (1.5,0.4) {#3};\end{scope}}
+% válvula de bloqueo doble pilotada (dos retenciones con piloto cruzado)
+\newcommand{\bloqueo}[2]{\begin{scope}[shift={(#1,#2)}]
+ \draw[vb] (-0.55,-0.55) rectangle (0.55,0.55);
+ \foreach \x in {-0.25,0.25}{\draw[lin] (\x,-0.55)--(\x,-0.12); \draw[lin] (\x,0.12)--(\x,0.55); \draw[lin] (\x,0.07) circle (0.07); \draw[lin] (\x-0.1,-0.07)--(\x,0.03)--(\x+0.1,-0.07);}
+ \draw[pil] (-0.25,-0.35)--(0.25,-0.05); \draw[pil] (0.25,-0.35)--(-0.25,-0.05);\end{scope}}
+% llave de paso
+\newcommand{\llave}[3]{\begin{scope}[shift={(#1,#2)}]\draw[vb] (-0.22,-0.22) rectangle (0.22,0.22);
+ \ifnum#3=1 \draw[lin] (0,-0.22)--(0,0.22);\else \draw[lin] (-0.12,0)--(0.12,0);\fi\end{scope}}
+% acople rápido
+\newcommand{\acople}[3]{\begin{scope}[shift={(#1,#2)}]\draw[lin] (-0.12,-0.1)--(0,0)--(-0.12,0.1);
+ \ifnum#3=1 \draw[lin] (0.12,-0.1)--(0,0)--(0.12,0.1);\else \draw[lin] (0.3,-0.1)--(0.18,0)--(0.3,0.1);\fi\end{scope}}
+\begin{document}
+\begin{titlepage}\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]{\LARGE \Titulo}\\[4pt]{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small\begin{tabular}{@{}p{7.2cm}cc@{}}\toprule Verificación & DCR & Estado\\\midrule
+C1 · Presión para regular & 0{,}34 & \cumple\\
+C2 · Un cilindro con las dos cargas & 0{,}68 & \cumple\\
+C3 · Presión de la bomba de mano & 0{,}36 & \cumple\\
+C4 · Carrera del cilindro & 0{,}28 & \cumple\\
+C5 · Traba: sección neta & 0{,}24 & \cumple\\
+C6 · Traba: deslizamiento del M20 & 0{,}58 & \cumple\\
+\textbf{C7 · Traba a compresión (control)} & 0{,}70 & \cumple\\
+C8 · Pandeo del vástago (control) & 0{,}22 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize\begin{tabular}{rl}
+Cargas & ISO 5049-1:1994 (RISA-3D V14 pistón)\\
+Cilindros & ALECAR, línea 6020 (ISO 6020/2)\\ Bomba & Moro Hidráulica 60133\\
+Cálculo & \texttt{memorias/regulacion-punta-cilindros/rev-0/memoria.py}\\
+Elaboró & \Autor\\ Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-CR12 a S-CR18.
+\end{minipage}}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Objeto, alcance y funcionamiento}
+Esta memoria verifica el sistema hidráulico que regula la altura de la punta del redler en la opción pistón del carro: dos cilindros ALECAR de la línea 6020 (ISO 6020/2), uno por lado, entre la torre del carro y el agarre superior del redler, y la traba mecánica que queda en paralelo con cada cilindro.
+
+\textbf{Cómo funciona.} Los cilindros solo se usan en el montaje. Con la traba floja, la bomba de mano mueve los dos cilindros a la vez; cuando las dos escalas de la traba marcan lo mismo se aprietan los M20 de la traba, se descomprimen los cilindros y la traba toma la carga de servicio (Decisión interna D-CR1). En servicio no queda nada hidráulico cargado.
+
+\textbf{Fuera del alcance:} la oreja de la torre, la lengua del agarre superior y sus soldaduras (dimensionamiento del carro con RISA V14), el redler (Tercero) y la fatiga.
+\begin{figure}[H]\centering\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\fill[acero!15] (-0.7,-1.4) rectangle (0.5,4.2); \node[rot,anchor=south] at (-0.1,4.25) {torre del carro (tubo 50$\times$50)};
+\fill[nueva!15] (8.3,2.7) rectangle (11.6,3.7); \node[rot,anchor=south] at (9.95,3.75) {redler (Tercero)};
+\begin{scope}[shift={(0,0.6)},rotate=14.98]
+ % cilindro: cuerpo y vástago sobre el eje entre pernos (L = 8,9 en el esquema)
+ \draw[cil] (0.3,-0.32) rectangle (4.9,0.32); \draw[lin] (0,0) -- (0.3,0);
+ \draw[line width=2.6pt,acero] (4.9,0) -- (8.78,0);
+ \node[rot,transform shape] at (2.6,0) {cilindro ALECAR 6020 80/36};
+ % traba: planchuela paralela, unida a los mismos pernos
+ \draw[line width=2.4pt,ok] (0,0) -- (0,-0.75) -- (8.9,-0.75) -- (8.9,0);
+ \fill[ok!70!black] (1.3,-0.75) circle (0.1) (7.6,-0.75) circle (0.1);
+ \node[rot,ok!60!black,below,transform shape] at (4.45,-0.85) {traba: 2 planchuelas + M20 en colisos, escala grabada};
+ % cota entre pernos
+ \draw[lin,thin] (0,0.15) -- (0,1.1); \draw[lin,thin] (8.9,0.15) -- (8.9,1.1);
+ \draw[{Stealth}-{Stealth},bad,line width=0.8pt] (0,0.95) -- (8.9,0.95);
+ \node[rot,bad,above,transform shape] at (4.45,0.95) {$L_0=633{,}5\pm30{,}6$ mm entre pernos};
+ \draw[lin,fill=white] (0,0) circle (0.12); \draw[lin,fill=white] (8.9,0) circle (0.12);
+\end{scope}
+\node[rot,anchor=east] at (-0.8,0.6) {oreja EN-35\\perno Ø28};
+\node[rot,anchor=west] at (11.7,3.2) {lengua PL 1″\\perno Ø28};
+\draw[-{Stealth},bad,line width=1.2pt] (10.6,2.7) -- (10.6,1.4); \node[rot,bad,anchor=west] at (10.7,1.8) {la punta tira:\\el vínculo siempre\\trabaja a tracción};
+\end{tikzpicture}
+\caption{Vínculo regulable de un lado (esquemático, sin escala). El cilindro y la traba unen los mismos dos pernos.}\label{fig:vinculo}\end{figure}
+
+\section{Normas y fuentes}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+Fuente & Uso\\\midrule
+ISO 5049-1:1994 & Rige: casos de carga y coeficientes $\nu$ (ya aplicados por el Modelo estructural); sección neta (§5.1); bulones pretensados (§6.3, tablas 12, 13 y 14)\\
+ANSI/AISC 360-22 & Control: pandeo de la traba (E3), solo como control de un caso que no ocurre\\
+Fabricante: ALECAR & Catálogo «Alecar Cilindros Normalizados», línea 6020 (ISO 6020/2): págs.~18 a 23; pandeo: retiro de tapa\\
+Fabricante: Moro Hidráulica & Catálogo de bombas (pág.~11); cilindros (rubro 7 Rev.~1, págs.~2 y 8) y cotización 0001-00061588 (18/12/2026), solo para las alternativas\\
+Power \& Motion, \emph{Fluid Power Basics}, Book~2 cap.~22 & Fuente secundaria: métodos de sincronismo; carga descentrada en paralelo; retenciones pilotadas para paradas a mitad de carrera\\
+hydraulic-cylinders.net & Fuente secundaria (texto de fabricante): cilindros en serie (\emph{rephasing})\\\bottomrule
+\end{tabularx}\end{center}
+ISO 4413:2010 (seguridad de sistemas hidráulicos) e ISO/TS 13725:2021 (pandeo de cilindros) aplican al tema pero no están en la bibliografía y no se usan en esta memoria.
+
+\section{Datos de entrada}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule
+Símbolo & Dato & Valor & Origen\\\midrule
+$D,\ d$ & Diámetro de pistón y de vástago, ALECAR CD 6020 H 80/36/220 & $80 / 36\mm$ & Fabricante (ALECAR), pág.~19\\
+$s$ & Carrera (de libre elección, centra $L_0$ en el recorrido) & $220\mm$ & Fabricante, pág.~18; Decisión interna\\
+$X_C,\ C_E$ & Perno trasero (montaje H, ISO MP1) a cara del vástago; horquilla EH06 & $229 / 75\mm$ & Fabricante, págs.~22 y 23\\
+$L_c,\ L_a$ & Largo entre pernos cerrado y abierto: $X_C+C_E+s$ y $L_c+s$ & $524 / 744\mm$ & Fabricante, págs.~22 y 23\\
+$\varnothing$ & Pernos de las dos horquillas (CD f8, CK H9); ranura CB = CM & $28\ /\ 40\mm$ & Fabricante, págs.~22 y 23\\
+$p_{nom},\ p_{max}$ & Presión nominal y máxima de trabajo, línea 6020 & $16{,}0 / 21{,}0\MPa$ & Fabricante, pág.~18\\
+$E$ & Módulo del acero para el pandeo del vástago ($2{,}1\cdot10^6$\,kg/cm²) & $205\,940\MPa$ & Fabricante, retiro de tapa\\
+$p_b$ & Presión máxima de la bomba de mano 60133 (doble efecto, 25 cm³ por bombeada) & $30{,}0\MPa$ & Fabricante (bombas, pág.~11)\\
+$L_0$ & Largo entre pernos al medio de la regulación & $633{,}5\mm$ & CAD + D-CR9\\
+$\Delta L$ & Carrera pedida para $\pm65\mm$ en la punta & $\pm30{,}6\mm$ & \texttt{carro/regulacion\_v10.py}\\
+$F_{M2}$ & Tracción por cilindro al regular (pesos + incrustación) & $21{,}8\kN$ & Modelo estructural V14, MONT-2, sin $\nu$\\
+$F_{M1}$ & Ídem, solo pesos & $21{,}4\kN$ & Modelo estructural V14, MONT-1\\
+$N_{min}$ & Esfuerzo mínimo en el vínculo, todas las combinaciones & $21{,}4\kN$\ (tracción) & Modelo estructural V14\\
+$F_s$ & Tracción máxima de servicio en el vínculo & $58{,}6\kN$\ $\times\nu$ & Modelo estructural V14, III-5a\\
+$b,\ t,\ d_h$ & Planchuela de la traba y agujero (M20) & $63{,}5 / 12{,}7 / 22\mm$ & Decisión interna (traba D-CR1)\\
+$F_y$ & Fluencia F-24, $t\le16\mm$ & $235\MPa$ & IRAM-IAS U 500-42, tabla 1\\
+$F_p,\ \mu$ & Pretensado del M20 10.9 y rozamiento & $155\kN\ /\ 0{,}3$ & ISO 5049-1 §6.3\\\bottomrule
+\end{tabularx}\end{center}
+
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabular}{@{}l l r r c@{}}\toprule
+ID & Verificación & Demanda & Capacidad & DCR\\\midrule
+C1 & Presión para regular & $5{,}44\MPa$ & $16{,}00\MPa$ & 0{,}34\\
+C2 & Un cilindro con las dos cargas & $10{,}89\MPa$ & $16{,}00\MPa$ & 0{,}68\\
+C3 & Presión de la bomba de mano & $10{,}89\MPa$ & $30{,}00\MPa$ & 0{,}36\\
+C4 & Carrera del cilindro & $30{,}6\mm$ & $109{,}5\mm$ & 0{,}28\\
+C5 & Traba: sección neta & $55{,}56\MPa$ & $235{,}00\MPa$ & 0{,}24\\
+C6 & Traba: deslizamiento del M20 & $24{,}4\kN$ & $42{,}3\kN$ & 0{,}58\\
+\textbf{C7} & \textbf{Traba a compresión (control)} & $58{,}6\kN$ & $84{,}2\kN$ & 0{,}70\\
+C8 & Pandeo del vástago (control) & $21{,}8\kN$ & $100{,}9\kN$ & 0{,}22\\
+\bottomrule\end{tabular}\end{center}
+Todas verifican. La relación más alta es la de la traba a compresión (C7), un control de un caso que no ocurre. En el cilindro gobierna el que toma solo las dos cargas (C2): por eso se elige el pistón de 80 y no el de 63 (sección~\ref{sec:alt}).
+
+\section{Circuito hidráulico}
+El circuito se dibuja con los símbolos de ISO 1219-1 y se ordena según ISO 1219-2:1995 §4.3.5: la fuente de energía abajo a la izquierda, los elementos de mando hacia arriba y los actuadores arriba. Cada componente lleva un código; la tabla siguiente los identifica.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule Código & Componente & Dato\\\midrule
+1 & Grupo de bomba de mano Moro 60133 & doble efecto, 25 cm³ por bombeada, depósito 5 l\\
+1.1 & Depósito & del grupo de bomba\\
+1.2 & Bomba manual de cilindrada fija & hasta 300 bar\\
+1.3 & Antirretorno de la bomba & del grupo de bomba\\
+1.4 & Limitadora de presión & tarada a 150 bar\\
+1.5 & Distribuidor 4/3 de palanca, centrado por muelles & centro: A, B y T unidos; P bloqueada\\
+2 & Acoples rápidos con antirretorno (2) & se cierran solos al desacoplar\\
+3 & Manómetro & 0 a 250 bar, en la línea A\\
+4 & Llaves de paso (2 por cilindro) & aíslan un lado para corregirlo\\
+5 & Bloqueo doble pilotado (1 por cilindro) & atornillado en los puertos del cilindro\\
+6 & Cilindro de doble efecto ALECAR CD 6020 H 80/36/220 (1 por lado) & ISO 6020/2, horquillas Ø28, G¾\\
+7 & Traba mecánica (no hidráulica) & 2 PL 2½″ × ½″ + M20, entre los mismos pernos\\\bottomrule\end{tabularx}\end{center}
+\textbf{Cómo trabaja.} La bomba manual (1.2) manda aceite por el distribuidor de palanca (1.5). En la posición A el aceite entra a la cámara anular (línea A) y sale de la cámara del pistón (línea B) al depósito: el vínculo se acorta y la punta sube. En cada cilindro, el bloqueo doble pilotado (5) retiene el aceite cuando no se bombea: si se suelta la palanca o se corta una manguera, el cilindro no se mueve. Cada antirretorno del bloqueo abre solo con presión en la línea opuesta (pilotaje cruzado, línea de trazos). La limitadora (1.4) corta la presión de la bomba (300 bar) a 150 bar, por debajo de la presión nominal del cilindro (160 bar) y por encima de lo que pide un cilindro con las dos cargas (109 bar, C2).
+
+\textbf{Por qué en paralelo y no en serie.} Los dos cilindros reciben aceite de la misma bomba. Las dos cargas son casi iguales y el redler une las dos puntas, así que se mueven juntos; si uno se adelanta, el redler se tuerce y lo frena. La altura final no la asegura el aceite sino la traba (7): las dos llevan la misma escala grabada, cada 5\,mm junto al coliso, y se confirma con un nivel en la punta. Con las llaves (4) de un lado cerradas se corrige el otro.
+\begin{figure}[H]\centering\begin{tikzpicture}[x=1.0cm,y=1.0cm]
+\draw[fp conjunto] (-0.6,-0.1) rectangle (5.1,5.8);
+\node[fp etiqueta,right] at (-0.55,5.55) {\textbf{1}};
+\fpdeposito{(0.9,0.3)} \fpbombamano{(0.9,1.3)} \draw[fp trabajo] (0.9,0.55) -- (0.9,0.75);
+\node[fp etiqueta,right] at (1.2,0.2) {\textbf{1.1}};
+\node[fp etiqueta,right] at (1.3,1.3) {\textbf{1.2}};
+\fpantirretorno{(0.9,2.45)}{0}
+\node[fp etiqueta,left] at (0.75,2.45) {\textbf{1.3}};
+\draw[line width=1.5pt,red!75!black] (0.9,1.85) -- (0.9,2.1); \draw[line width=1.5pt,red!75!black] (0.9,2.8) -- (0.9,3.4) -- (2.75,3.4) -- (2.75,4.3);
+\fpunion{2.2,3.4} \draw[fp trabajo] (2.2,3.4) -- (2.2,2.85); \begin{scope}[rotate around={180:(2.2,2.35)}]\fplimitadora{(2.2,2.35)}\end{scope}
+\draw[fp trabajo] (2.2,1.85) -- (2.2,0.55); \fpdeposito{(2.2,0.3)}
+\node[fp etiqueta,right] at (2.3,1.55) {\textbf{1.4}};
+\draw[line width=1.3pt,blue!65!black] (3.25,4.3) -- (3.25,0.55); \fpdeposito{(3.25,0.3)}
+\fpdistcuatrotres{(3.0,4.8)}{1}
+\node[fp etiqueta,above] at (4.5,5.5) {\textbf{1.5}};
+\draw[line width=1.5pt,red!75!black] (2.75,5.3) -- (2.75,6.6); \draw[line width=1.3pt,blue!65!black] (3.25,5.3) -- (3.25,6.6);
+\fpacople{(2.75,7.0)}{1} \fpacople{(3.25,7.0)}{1}
+\node[fp etiqueta,right] at (3.4,7.0) {\textbf{2}};
+\draw[line width=1.5pt,red!75!black] (2.75,7.4) -- (2.75,8.2); \draw[line width=1.3pt,blue!65!black] (3.25,7.4) -- (3.25,8.6);
+\fpunion{2.75,7.8} \draw[fp trabajo] (2.75,7.8) -- (2.0,7.8); \fpmanometro{(1.78,7.8)}
+\node[fp etiqueta,left] at (1.5,7.8) {\textbf{3}};
+\draw[line width=1.5pt,red!75!black] (2.75,8.2) -- (11.0,8.2); \draw[line width=1.3pt,blue!65!black] (3.25,8.6) -- (12.2,8.6);
+\draw[line width=1.5pt,red!75!black] (6.0,8.2) -- (6.0,10.0); \draw[line width=1.3pt,blue!65!black] (7.199999999999999,8.6) -- (7.199999999999999,10.0);
+\fpllave{(6.0,9.1)}{1} \fpllave{(7.199999999999999,9.1)}{1}
+\node[fp etiqueta,right] at (7.35,9.1) {\textbf{4}};
+\draw[fp conjunto] (5.449999999999999,9.5) rectangle (7.75,10.85);
+\fpantirretornopil{(6.0,10.35)}{-1} \fpantirretornopil{(7.199999999999999,10.35)}{1}
+\draw[fp piloto] (7.199999999999999,9.85) -- (5.6,9.85) -- (5.6,10.25) -- (5.6499999999999995,10.25);
+\draw[fp piloto] (6.0,9.6) -- (7.6,9.6) -- (7.6,10.25) -- (7.55,10.25);
+\fpunion{7.199999999999999,9.85} \fpunion{6.0,9.6}
+\node[fp etiqueta,right] at (7.75,10.65) {\textbf{5}};
+\draw[line width=1.5pt,red!75!black] (6.0,10.7) -- (6.0,11.15) -- (5.3,11.15) -- (5.3,14.5) -- (6.1,14.5);
+\draw[line width=1.3pt,blue!65!black] (7.199999999999999,10.7) -- (7.199999999999999,11.450000000000001) -- (5.699999999999999,11.450000000000001) -- (5.699999999999999,12.200000000000001) -- (6.1,12.200000000000001);
+\fpcilindro{(6.6,11.9)}{0.45}{red!18}
+\node[fp etiqueta,above] at (6.55,16.15) {\textbf{6}};
+\draw[line width=2.6pt,black!30] (6.699999999999999,11.700000000000001) -- (7.8,11.700000000000001) -- (7.8,15.9) -- (6.699999999999999,15.9);
+\fill[black!30] (7.8,13.1) circle (2.6pt) (7.8,14.5) circle (2.6pt);
+\node[fp etiqueta,right] at (7.8999999999999995,13.8) {\textbf{7}\\{\mdseries floja}};
+\fpunion{6.0,8.2} \fpunion{7.199999999999999,8.6}
+\draw[line width=1.5pt,red!75!black] (11.0,8.2) -- (11.0,10.0); \draw[line width=1.3pt,blue!65!black] (12.2,8.6) -- (12.2,10.0);
+\fpllave{(11.0,9.1)}{1} \fpllave{(12.2,9.1)}{1}
+\node[fp etiqueta,right] at (12.35,9.1) {\textbf{4}};
+\draw[fp conjunto] (10.45,9.5) rectangle (12.75,10.85);
+\fpantirretornopil{(11.0,10.35)}{-1} \fpantirretornopil{(12.2,10.35)}{1}
+\draw[fp piloto] (12.2,9.85) -- (10.6,9.85) -- (10.6,10.25) -- (10.65,10.25);
+\draw[fp piloto] (11.0,9.6) -- (12.6,9.6) -- (12.6,10.25) -- (12.549999999999999,10.25);
+\fpunion{12.2,9.85} \fpunion{11.0,9.6}
+\node[fp etiqueta,right] at (12.75,10.65) {\textbf{5}};
+\draw[line width=1.5pt,red!75!black] (11.0,10.7) -- (11.0,11.15) -- (10.299999999999999,11.15) -- (10.299999999999999,14.5) -- (11.1,14.5);
+\draw[line width=1.3pt,blue!65!black] (12.2,10.7) -- (12.2,11.450000000000001) -- (10.7,11.450000000000001) -- (10.7,12.200000000000001) -- (11.1,12.200000000000001);
+\fpcilindro{(11.6,11.9)}{0.45}{red!18}
+\node[fp etiqueta,above] at (11.549999999999999,16.15) {\textbf{6}};
+\draw[line width=2.6pt,black!30] (11.7,11.700000000000001) -- (12.799999999999999,11.700000000000001) -- (12.799999999999999,15.9) -- (11.7,15.9);
+\fill[black!30] (12.799999999999999,13.1) circle (2.6pt) (12.799999999999999,14.5) circle (2.6pt);
+\node[fp etiqueta,right] at (12.9,13.8) {\textbf{7}\\{\mdseries floja}};
+\node[fp etiqueta] at (6.6,17.2) {lado $+x$}; \node[fp etiqueta] at (11.6,17.2) {lado $-x$};
+\draw[line width=1.5pt,red!75!black] (6.4,1.4) -- (7.0,1.4); \node[fp etiqueta,right] at (7.0,1.4) {presión (línea A: cámara anular, sostiene la carga)};
+\draw[line width=1.3pt,blue!65!black] (6.4,0.9) -- (7.0,0.9); \node[fp etiqueta,right] at (7.0,0.9) {retorno al depósito (línea B)};
+\draw[fp piloto] (6.4,0.4) -- (7.0,0.4); \node[fp etiqueta,right] at (7.0,0.4) {pilotaje};
+\draw[fp conjunto] (6.4,-0.1) -- (7.0,-0.1); \node[fp etiqueta,right] at (7.0,-0.1) {límite de conjunto};
+\end{tikzpicture}
+\caption{Montaje, regulando: distribuidor en la posición A (casilla resaltada). La carga tira de los vástagos y la presión queda en la cámara anular (rojo). La traba está floja.}\label{fig:montaje}\end{figure}
+\begin{figure}[H]\centering\begin{tikzpicture}[x=1.0cm,y=1.0cm]
+\node[fp etiqueta,draw,fp conjunto,align=center] at (1.3,5.4) {grupo de bomba 1\\y mangueras\\retirados};
+\fpacople{(2.75,7.0)}{0} \fpacople{(3.25,7.0)}{0}
+\node[fp etiqueta,right] at (3.4,7.0) {\textbf{2}};
+\draw[fp trabajo] (2.75,7.4) -- (2.75,8.2); \draw[fp trabajo] (3.25,7.4) -- (3.25,8.6);
+\fpunion{2.75,7.8} \draw[fp trabajo] (2.75,7.8) -- (2.0,7.8); \fpmanometro{(1.78,7.8)}
+\node[fp etiqueta,left] at (1.5,7.8) {\textbf{3}};
+\draw[fp trabajo] (2.75,8.2) -- (11.0,8.2); \draw[fp trabajo] (3.25,8.6) -- (12.2,8.6);
+\draw[fp trabajo] (6.0,8.2) -- (6.0,10.0); \draw[fp trabajo] (7.199999999999999,8.6) -- (7.199999999999999,10.0);
+\fpllave{(6.0,9.1)}{1} \fpllave{(7.199999999999999,9.1)}{1}
+\node[fp etiqueta,right] at (7.35,9.1) {\textbf{4}};
+\draw[fp conjunto] (5.449999999999999,9.5) rectangle (7.75,10.85);
+\fpantirretornopil{(6.0,10.35)}{-1} \fpantirretornopil{(7.199999999999999,10.35)}{1}
+\draw[fp piloto] (7.199999999999999,9.85) -- (5.6,9.85) -- (5.6,10.25) -- (5.6499999999999995,10.25);
+\draw[fp piloto] (6.0,9.6) -- (7.6,9.6) -- (7.6,10.25) -- (7.55,10.25);
+\fpunion{7.199999999999999,9.85} \fpunion{6.0,9.6}
+\node[fp etiqueta,right] at (7.75,10.65) {\textbf{5}};
+\draw[fp trabajo] (6.0,10.7) -- (6.0,11.15) -- (5.3,11.15) -- (5.3,14.5) -- (6.1,14.5);
+\draw[fp trabajo] (7.199999999999999,10.7) -- (7.199999999999999,11.450000000000001) -- (5.699999999999999,11.450000000000001) -- (5.699999999999999,12.200000000000001) -- (6.1,12.200000000000001);
+\fpcilindro{(6.6,11.9)}{0.45}{white}
+\node[fp etiqueta,above] at (6.55,16.15) {\textbf{6}};
+\draw[line width=2.6pt,green!45!black] (6.699999999999999,11.700000000000001) -- (7.8,11.700000000000001) -- (7.8,15.9) -- (6.699999999999999,15.9);
+\fill[green!45!black] (7.8,13.1) circle (2.6pt) (7.8,14.5) circle (2.6pt);
+\node[fp etiqueta,right] at (7.8999999999999995,13.8) {\textbf{7}\\{\mdseries apretada}};
+\fpunion{6.0,8.2} \fpunion{7.199999999999999,8.6}
+\draw[fp trabajo] (11.0,8.2) -- (11.0,10.0); \draw[fp trabajo] (12.2,8.6) -- (12.2,10.0);
+\fpllave{(11.0,9.1)}{1} \fpllave{(12.2,9.1)}{1}
+\node[fp etiqueta,right] at (12.35,9.1) {\textbf{4}};
+\draw[fp conjunto] (10.45,9.5) rectangle (12.75,10.85);
+\fpantirretornopil{(11.0,10.35)}{-1} \fpantirretornopil{(12.2,10.35)}{1}
+\draw[fp piloto] (12.2,9.85) -- (10.6,9.85) -- (10.6,10.25) -- (10.65,10.25);
+\draw[fp piloto] (11.0,9.6) -- (12.6,9.6) -- (12.6,10.25) -- (12.549999999999999,10.25);
+\fpunion{12.2,9.85} \fpunion{11.0,9.6}
+\node[fp etiqueta,right] at (12.75,10.65) {\textbf{5}};
+\draw[fp trabajo] (11.0,10.7) -- (11.0,11.15) -- (10.299999999999999,11.15) -- (10.299999999999999,14.5) -- (11.1,14.5);
+\draw[fp trabajo] (12.2,10.7) -- (12.2,11.450000000000001) -- (10.7,11.450000000000001) -- (10.7,12.200000000000001) -- (11.1,12.200000000000001);
+\fpcilindro{(11.6,11.9)}{0.45}{white}
+\node[fp etiqueta,above] at (11.549999999999999,16.15) {\textbf{6}};
+\draw[line width=2.6pt,green!45!black] (11.7,11.700000000000001) -- (12.799999999999999,11.700000000000001) -- (12.799999999999999,15.9) -- (11.7,15.9);
+\fill[green!45!black] (12.799999999999999,13.1) circle (2.6pt) (12.799999999999999,14.5) circle (2.6pt);
+\node[fp etiqueta,right] at (12.9,13.8) {\textbf{7}\\{\mdseries apretada}};
+\node[fp etiqueta] at (6.6,17.2) {lado $+x$}; \node[fp etiqueta] at (11.6,17.2) {lado $-x$};
+\end{tikzpicture}
+\caption{Fin del montaje: traba apretada (verde), cilindros sin presión, grupo de bomba desacoplado. Después se retiran los cilindros.}\label{fig:servicio}\end{figure}
+\textbf{Secuencia en cada montaje.}
+\begin{enumerate}[nosep]
+\item Acoplar el grupo de bomba (2), abrir las cuatro llaves (4) y aflojar los M20 de las dos trabas.
+\item Palanca en la posición A y bombear de a poco (8{,}0\,cm³ por milímetro de los dos cilindros: una bombeada mueve unos 3\,mm), mirando las dos escalas.
+\item Si un lado se adelanta, cerrar sus llaves y seguir con el otro.
+\item Soltar la palanca: vuelve al centro y los bloqueos (5) retienen el aceite. Con las dos escalas iguales y el nivel controlado, apretar los M20 de las dos trabas.
+\item Descargar los cilindros: palanca en la posición B y bombear despacio solo hasta que el manómetro (3) marque cero. La presión en la línea B abre los antirretornos de la línea A, la cámara anular se vacía al depósito y la carga pasa a la traba.
+\item Palanca al centro (A, B y T unidos: todo a cero), desacoplar (2) y retirar los cilindros: en servicio no queda aceite en el camino de la carga (Decisión interna D-CR1).
+\end{enumerate}
+
+\section{Demanda}
+El Modelo estructural representa cada vínculo como una barra articulada (D38,1). En todas las combinaciones (casos I, II, III y montaje) trabaja a tracción: la punta del redler tira del agarre superior.
+\paso{Tracción mínima}{Si fuera negativa el vástago se comprimiría y habría que verificar su pandeo; no ocurre.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_{min}=21{,}4\kN > 0\end{aligned}$\par\vspace{2pt}}{Modelo estructural V14, M131/M132}
+\paso{Tracción al regular}{Pesos propios más incrustación; es la fuerza que sostiene cada cilindro mientras se regula.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{M2}=21{,}8\kN\quad (F_{M1}=21{,}4\kN)\end{aligned}$\par\vspace{2pt}}{Modelo estructural V14, MONT-2 y MONT-1, sin $\nu$}
+\paso{Tracción de servicio}{La toma la traba, no el cilindro (D-CR1).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_s=58{,}6\kN\ (\times\nu=1{,}2)\quad\Rightarrow\quad F_s/\nu=48{,}8\kN\end{aligned}$\par\vspace{2pt}}{Modelo estructural V14, III-5a}
+\section{Verificaciones}
+\chequeo{C1 · Presión para regular}{MONT-2 · sin $\nu$}{$5{,}44\MPa$}{$16{,}00\MPa$}{0{,}34}{\okbox}
+\paso{Área anular}{La carga tira del vástago: la sostiene el aceite de la cámara del lado del vástago.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_a=\frac{\pi}{4}\,(D^2-d^2)\\[2pt]
+=\frac{\pi}{4}\,(80^2-36^2)=4\,009\mmc\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 19 (A3 = 40,07 cm²)}
+\paso{Presión para regular}{Se compara con la presión nominal de la línea.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p=\frac{F_{M2}}{A_a}\\[2pt]
+=\frac{21\,825}{4\,009}=\boxed{5{,}44\MPa}\ (54\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p}{p_{nom}}=\frac{5{,}44}{16{,}0}=0{,}34\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 18}
+\chequeo{C2 · Un cilindro con las dos cargas}{MONT-2 · sin $\nu$}{$10{,}89\MPa$}{$16{,}00\MPa$}{0{,}68}{\okbox}
+\paso{Carga descentrada}{En paralelo, si un lado se traba o la carga se corre, un solo cilindro puede tomar las dos cargas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_1=\frac{2\,F_{M2}}{A_a}\\[2pt]
+=\frac{2\cdot21\,825}{4\,009}=\boxed{10{,}89\MPa}\ (109\,\mathrm{bar})\end{aligned}$\par\vspace{2pt}}{Power \& Motion, Book 2 cap. 22 (fuente secundaria)}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{p_1}{p_{nom}}=\frac{10{,}89}{16{,}0}=0{,}68\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 18}
+\chequeo{C3 · Presión de la bomba de mano}{MONT-2 · sin $\nu$}{$10{,}89\MPa$}{$30{,}00\MPa$}{0{,}36}{\okbox}
+\paso{Presión de la bomba}{La bomba tiene que poder dar la presión del caso más cargado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_1=10{,}89\MPa\ \le\ p_b=30{,}0\MPa\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante (bombas, pág. 11)}
+\chequeo{C4 · Carrera del cilindro}{regulación $\pm65$ mm en la punta}{$30{,}6\mm$}{$109{,}5\mm$}{0{,}28}{\okbox}
+\paso{Recorrido disponible desde el medio}{La regulación de $\pm65$ mm en la punta pide $\pm30{,}6$ mm de cilindro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\min(L_0-L_c,\ L_a-L_0)=\min(109{,}5,\ 110{,}5)=109{,}5\mm\\[2pt]
+\Delta L=30{,}6\mm\ \le\ 109{,}5\mm\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{Fabricante, págs. 22 y 23; CAD}
+\chequeo{C5 · Traba: sección neta}{III-5a · caso III · $\times\nu$}{$55{,}56\MPa$}{$235{,}00\MPa$}{0{,}24}{\okbox}
+\paso{Área neta de las dos planchuelas}{La traba toma toda la tracción de servicio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_n=2\,(b-d_h)\,t\\[2pt]
+=2\,(63{,}5-22)\cdot12{,}7=1\,054\mmc\end{aligned}$\par\vspace{2pt}}{}
+\paso{Tensión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F_s}{A_n}=\frac{58\,561}{1\,054}=\boxed{55{,}56\MPa}\ \le F_y=235\MPa\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §5.3}
+\chequeo{C6 · Traba: deslizamiento del M20}{III-5a · caso III · sin $\nu$}{$24{,}4\kN$}{$42{,}3\kN$}{0{,}58}{\okbox}
+\paso{Corte por bulón}{Un M20 por planchuela y por extremo, pretensado: la traba no debe deslizar en los colisos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac{F_s}{2\,\nu}\\[2pt]
+=\frac{58{,}6}{2\cdot1{,}2}=24{,}4\kN\end{aligned}$\par\vspace{2pt}}{}
+\paso{Resistencia al deslizamiento}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{F_p\,\mu}{\nu_T}\\[2pt]
+=\frac{155\cdot0{,}3}{1{,}1}=\boxed{42{,}27\kN}\ \ge V\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §6.3, tabla 12 (agujero ovalado: a confirmar)}
+\chequeo{C7 · Traba a compresión (control)}{no ocurre; se verifica igual}{$58{,}6\kN$}{$84{,}2\kN$}{0{,}70}{\okbox}
+\paso{Esbeltez de una planchuela}{Si alguna vez el vínculo se comprimiera, la traba no debe pandear. No ocurre ($N_{min}>0$); es un control de robustez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{L}{r}=\frac{L_0}{t/\sqrt{12}}\\[2pt]
+=\frac{633{,}5}{3{,}67}=173\end{aligned}$\par\vspace{2pt}}{}
+\paso{Tensión crítica}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_e=\frac{\pi^2E}{(L/r)^2}=66{,}1\MPa\\[2pt]
+F_{cr}=0{,}877\,F_e=58{,}0\MPa\end{aligned}$\par\vspace{2pt}}{AISC 360-22 ec. E3-3 ($F_y/F_e>2{,}25$)}
+\paso{Resistencia de las dos planchuelas}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n=2\cdot0{,}9\,F_{cr}\,b\,t=\boxed{84{,}2\kN}\ \ge F_s=58{,}6\kN\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 E1 y E3 (control)}
+\chequeo{C8 · Pandeo del vástago (control)}{no ocurre; se verifica igual}{$21{,}8\kN$}{$100{,}9\kN$}{0{,}22}{\okbox}
+\paso{Inercia del vástago}{El vínculo nunca se comprime ($N_{min}>0$); si el vástago empujara durante el montaje, no debe pandear. Control de robustez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}J=\frac{\pi\,d^4}{64}\\[2pt]
+=\frac{\pi\cdot36^4}{64}=82\,448\,\mathrm{mm}^4\end{aligned}$\par\vspace{2pt}}{}
+\paso{Carga máxima a compresión}{Dos extremos articulados; se toma el largo abierto, el más desfavorable.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\frac{\pi^2\,E\,J}{S\,S_k^2}\\[2pt]
+=\frac{\pi^2\cdot205\,940\cdot82\,448}{3\cdot744^2}=\boxed{100{,}9\kN}\end{aligned}$\par\vspace{2pt}}{Fabricante, retiro de tapa (caso 2: $S_k=l=L_a$, $S=3$)}
+\paso{Resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\frac{F_{M2}}{F}=\frac{21{,}8}{100{,}9}=0{,}22\ \le 1\quad\text{\cumple}\end{aligned}$\par\vspace{2pt}}{}
+
+\section{Alternativas evaluadas}\label{sec:alt}
+\begin{center}\small\begin{tabular}{@{}l r r l@{}}\toprule
+Cilindro & $A_a$ [mm²] & $p_1$ (C2) & Resultado\\\midrule
+ALECAR 6020 63/28 & 2\,501 & $17{,}45\MPa$ & 1{,}09 de $p_{nom}$: \nocumple\\
+\textbf{ALECAR 6020 80/36} & 4\,009 & $10{,}89\MPa$ & 0{,}68 de $p_{nom}$: \cumple\\
+Moro 70009 (76,2/42) & 3\,175 & $13{,}75\MPa$ & 0{,}88 del máximo continuo de Moro (157 bar)\\\bottomrule
+\end{tabular}\end{center}
+El Moro 70009 también verifica, pero su catálogo no da el perno ni la conexión del cilindro. La línea ALECAR 6020 trae todas las cotas (ISO 6020/2), los accesorios, la conexión G~¾ y el criterio de pandeo.
+
+\subsection*{Cilindros compensados en serie (descartada)}
+La cotización de Moro trae un 70009 y un 70008. Son un par para conectar en serie: el aceite que sale de la cámara anular del primero entra en la cámara de pistón del segundo, y por eso esas dos áreas tienen que ser iguales.
+\paso{Áreas del par}{Con dos cilindros iguales en serie, el segundo recorrería solo $A_a/A_p=0{,}70$ del primero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_{a}^{70009}=3\,175\mmc\ \approx\ A_{p}^{70008}=3\,167\mmc\end{aligned}$\par\vspace{2pt}}{Fabricante, pág. 8; hydraulic-cylinders.net}
+\paso{Acortar con las dos cargas tirando}{Las presiones se suman: la bomba tendría que superar el máximo continuo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}p_x=\frac{F_{M2}}{A_a^{70009}}=6{,}87\MPa\\[2pt]
+p_B=\frac{F_{M2}+p_x\,A_p^{70008}}{A_a^{70008}}=21{,}51\MPa > p_{max}\end{aligned}$\par\vspace{2pt}}{equilibrio de cada pistón}
+Al alargar, la carga arrastra a los dos cilindros y la cámara entre ellos queda en depresión: cavita y hace falta una válvula de contrabalance. Además, las fugas internas desfasan los cilindros y el par solo se re-sincroniza llegando a fin de carrera, mientras que acá se regula a mitad de carrera (Power \& Motion, Book 2 cap. 22). \textbf{No verifica.}
+
+\section{Supuestos y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+ID & Supuesto & Estado\\\midrule
+S-CR12 & Cilindro ALECAR CD 6020 H 80/36/220 con horquilla de vástago EH06 (la Decisión interna D-CR3 fija el Moro 70008; elección pendiente) & a definir\\
+S-CR13 & Largo entre pernos $X_C+C_E+s$ armado con las cotas ISO 6020/2 del catálogo; la oreja de la torre y la lengua pasan a perno Ø28 en ranura de 40\,mm (con suplementos) & a confirmar con plano del Fabricante\\
+S-CR14 & Diferencia máxima de altura admisible entre los dos lados al regular & a definir\\
+S-CR15 & Traba: 2 PL 2½″ × ½″ y un M20 10.9 por planchuela y extremo, un plano de rozamiento; geometría de los colisos sin definir (ISO 5049-1 tabla 12 no trata agujeros ovalados) & a definir\\
+S-CR16 & El grupo 60133 incluye la limitadora (1.4) y el distribuidor 4/3 con centro A, B y T unidos; limitadora tarada a 150 bar & a confirmar con el Fabricante\\
+S-CR17 & Relación de pilotaje del bloqueo (5): fija la presión en B para descargar y el empuje transitorio $A_p\,p_B$ sobre la traba & a confirmar con el Proveedor\\
+S-CR18 & Carrera $\pm30{,}6$\,mm y fuerzas del Modelo estructural V14 calculadas con el vínculo de 678\,mm; el agarre superior de 633,5\,mm (D-CR9) pide una corrida nueva & a verificar\\\bottomrule
+\end{tabularx}\end{center}
+Además se compran aparte: bloqueos dobles pilotados, manómetro, mangueras y adaptadores G~¾ BSPP (cilindro) a ⅜″ BSP (bomba) (Proveedor).
+
+\section{Control de revisiones}
+\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 21/12/2026 & Emisión\\\bottomrule\end{tabular}
+\end{document}

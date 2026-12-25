@@ -191,6 +191,21 @@ Siempre guardar una copia del archivo antes de correr macros que modifican.
   su cuerpo coincida en posición y tamaño con el maestro). Informe con la
   lista de qué macro correr. verificacion_E.txt / verificacion_H.txt.
 
+23_PropiedadesPlano  (código en macros/23_PropiedadesPlano.bas, ANSI + CRLF)
+  Con el ensamble ABIERTO: recorre todos los niveles, toma cada pieza y
+  cada configuración y completa las propiedades del formato de hoja
+  "Laurus - a3/a4 - iso" (plantilla Custom Properties template.prtprp):
+  Revision, Material (vínculo SW-Material), Perfil (chapas: espesor),
+  Operación Manuf, Finish, Project, SubAssembly, DrawnBy, DrawnDate,
+  Weight (vínculo SW-Mass de la config), "Código" (grabado láser: lo que
+  va después de " - " en el nombre, + "-<config>", Mirror = SUFIJO_MIRROR),
+  "Configuración" (nombre de la config; vacío si es Default, Mirror o
+  Predeterminado), QuantxSubassembly y CuantxProject (recalculadas).
+  No pisa lo que ya tiene valor (salvo SOBREESCRIBIR). No toca Aprobado,
+  CheckedBy, CheckedDate, Quant ni Description. Saltea suprimidos,
+  excluidos de la lista de materiales y Toolbox. No guarda (GUARDAR).
+  SOLO_PRUEBA_N. Log: log_propiedades_plano.txt junto al ensamble.
+
 ----------------------------------------------------------------------------
 CADENA DESPUÉS DE CAMBIAR PIEZAS DE UNIÓN (numeración de Fede)
   Con una COPIA de los maestros como respaldo. Para cada maestro (E y después H):

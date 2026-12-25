@@ -5,6 +5,8 @@ const TR=+process.argv[8]||0, CR=+process.argv[9]||0, STOP=+process.argv[10]||1e
   let html=fs.readFileSync(SRC,'utf8');
   const n1=html.split('acceleration(this.vX,vXcmd,.08)').length-1, n2=html.split('acceleration(this.vZ,vZcmd,.04)').length-1;
   html=html.replace('acceleration(this.vX,vXcmd,.08)',`acceleration(this.vX,vXcmd,${AX})`).replace('acceleration(this.vZ,vZcmd,.04)',`acceleration(this.vZ,vZcmd,${AZ})`);
+  // La ley de frenado del simulador supone 0,08 y 0,04 m/s2. Con otra rampa hay que cambiarla también: si no, el equipo frena tarde y oscila en cada paso.
+  for(const [v,A] of [['.08',AX],['.04',AZ]]){const q=`Math.sqrt(2*${v}*Math.abs(r))`;if(html.split(q).length!==2)throw Error('ley de frenado '+v);html=html.replace(q,`Math.sqrt(2*${(.8*A).toFixed(4)}*Math.abs(r))`);}
   if(process.env.VZ) html=html.replace("const CHASSIS_VMAX=40/60","const CHASSIS_VMAX="+process.env.VZ); fs.writeFileSync("page.html",html);
   const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
   const pg=await b.newPage(); const errs=[]; pg.on('pageerror',e=>errs.push(String(e).slice(0,200)));

@@ -1,8 +1,8 @@
-"""Fuerzas en los 4 vínculos de rueda del carro (M508–M511, barra redonda de 40 entre testera y riel) en las 7 corridas RISA V19_V2 (contrapeso 35 kN).
+"""Fuerzas en los 4 vínculos de rueda del carro (M508–M511, barra redonda de 40 entre testera y riel) en las 7 corridas RISA V19_Roz.
 Bloque 10 del reporte (esfuerzos en extremos I y J, ejes locales). Salida: cargas_carro_v19v2.json {pos: {barra: {lc: {I: [...6], J: [...6]}}}}
 y coordenadas de sus nudos (bloques 1 y 3) para saber qué eje local es vertical."""
 import lzma, csv, glob, json, os
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_V2')
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_Roz')
 BAR = ('M508', 'M509', 'M510', 'M511')
 out = {}
 for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):

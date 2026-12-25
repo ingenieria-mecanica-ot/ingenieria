@@ -32,4 +32,4 @@ def accion(d, lc, bs):
 
 
 def corridas():
-    return {p: risa.corrida(p, 'V19_Roz') for p in risa.POS}, {p: risa.corrida(p, 'V19_V2') for p in risa.POS}
+    return {p: risa.corrida(p, risa.VIG) for p in risa.AMBAS}, {p: risa.corrida(p, risa.VIG) for p in risa.AMBAS}

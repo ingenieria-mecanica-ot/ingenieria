@@ -10,6 +10,7 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 5. **Datos finales de RISA:** V19_V2 con contrapeso 35 kN. Todo lo hecho con V19 (27,5 y 40 kN) quedó como antecedente.
 6. **El coeficiente de adherencia lo fija la norma** (ISO §3.3.4 μ 0,25 rige; FEM 0,20 control), no el catálogo del motor. FEM 3-7 es contra el arrastre por viento, no de tracción: no aplica (D-TR11).
 7. **El bulón desde abajo para sujetar la barra del carro** se recomendó el 14/12 sin chequear dos reglas permanentes: agujerea el ala del HEB (fatiga 0,93) y rosca el 1045 (lo roscado es F-36). Antes de recomendar, repasar las restricciones de `CLAUDE.md` y `ESTADO.md §5`.
+9. **Preguntar cómo funciona el equipo antes de armar los casos.** La potencia del carro se calculó con la excavación sumada a la traslación (todas las LC 8–53), y el carro está quieto mientras excava (D-TR17). La traslación son solo las combinaciones con la inercia del carro (I-2, II-2); la excavación la toman los frenos. Antes de elegir combinaciones, leer su tabla de cargas básicas en el reporte y confirmar qué se mueve en cada una.
 8. **La revisión independiente encuentra errores de concepto, no solo de cuentas** (tope Rev. 1: postes fuera del patín, bulones mal ubicados). Correrla antes de mostrar resultados como definitivos.
 
 ## Potencia y motores de traslación del puente (`motores-traslacion-puente/`)
@@ -24,6 +25,9 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 | Vuelta | Fecha | Qué se hizo / corrigió |
 |---|---|---|
 | rev-0 | 14 dic | Primera versión. La revisión independiente corrigió el par de giro sobre las pestañas: 2,3 → 5,3 kN por eje (se había tomado F·t/b en lugar de las fuerzas X de RISA en M509 y M510). |
+| rev-0 (rehecha) | 14 dic | Con D-TR17 (carro quieto al excavar): traslación solo con I-2 y II-2, F 7,66 → 4,65 kN; motores 2,2 → 1,5 kW. Se agrega el frenado al excavar (adherencia de las ruedas frenadas). Siguen las 2 motrices del lado z = +750: ahora las decide el frenado (con 4 ruedas, una rueda del lado z = −750 queda con 1,1 kN). Formato C (D-TR16). |
+| rev-0 (4 motores) | 14 dic | Fede pide un motor por testera. Con 1 por testera no verifica la adherencia (la rueda motriz del riel z = −750 lleva 8 kN). Se adoptan 4 motrices, 2 por testera (D-TR20): μ 0,144 en traslación, 4 × 0,75 kW; al excavar se cuentan los 2 frenos del lado cargado (I-T6). Lección: preguntar la disposición de testeras y motores antes de elegir las ruedas motrices. |
+| rev-0 (4 motores, corrección) | 14 dic | Revisión independiente: el giro en traslación sumaba valores absolutos (daba 3,93 kN, correcto 5,49 kN con signo) y los frenos al excavar se dimensionaban con F_E/2 contando solo el riel +750 (232 N·m); riel por riel da 583 N·m. | Sumar fuerzas por riel con su signo; dimensionar frenos riel por riel con la adherencia real de cada riel. |
 
 ## Rueda–riel del carro (`rueda-riel-carro/`)
 | Vuelta | Fecha | Qué se hizo / corrigió |
@@ -53,6 +57,9 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 ## Sujeción de la barra del carro (`sujecion-barra-carro/`)
 - 7 dic: opciones A–E; descartadas M20 vertical y desde abajo (no entran), pasante por la pista, taco soldado (K4, riel 1,12), A55 + chapa + grapas (peso), cuñas y tornillos de presión (fricción). Quedó la grapa en C con bulón transversal (E).
 - 14 dic: se recomendó por error el bulón M12 desde abajo (lección 7); corregido el mismo día. Recomendada E; estudio en `estudio/opciones.py`.
+- 14 dic: memorias por variante (1A M12 10.9, 1B topes + grapa 8.8). Revisión independiente: ISO §6.3.2 al pie de la letra resta N_a admisible → 1 bulón da 1,68 (no verifica). Fede: 2 bulones (D-TR24). La fatiga del filete (K4, 52 MPa > 45,3 con chapa 200) obligó a chapa 300 con filete 2 × 110. 1B no cumple ISO §6.2.2; su cálculo queda en `estudio/variante_1b.py`. Lección: aplicar la cláusula tal como está escrita antes de proponer una interpretación favorable.
+- 14 dic: Fede pidió bajar de 48 a 24 bulones → 3 tope-grapas por media barra (D-TR26). En la tarjeta no se informó el arqueo de la barra bajo D-42 (11 mm con paso 4,95 m contra 0,3 mm con 2 m); se avisó después con tarjeta aparte. LECCIÓN: al cambiar el paso entre apoyos, revisar también la flecha de la pieza apoyada, no solo las uniones. Plano A3 (`rev-0/plano.py`): la primera salida tenía la hoja en blanco (el dibujo pasaba a la hoja 2 y salía del marco); se fijó con \useasboundingbox y margen 8 mm.
+- 14 dic 19:55: la tope-grapa no incluía el giro de traslación del carro (I-T5, 5,49 kN por eje, memoria de potencia del carro). Sumado con ν al |V_Z| de RISA en LC 122 (II-2 _Roz): H 13,2 kN, rozamiento ISO 1,17 → no verifica con 2 M12; con 3 M12 ≈ 0,78 (tarjeta a Fede). LECCIÓN: toda fuerza que otra memoria deriva para una pieza (giro → pestañas → barra) se propaga a las memorias de esa pieza antes de cerrarlas.
 
 ## Puente: barras y nudos (`memorias/puente/`, 14 dic)
 - **Lectura del reporte de RISA:** las tablas de 10 columnas posteriores a las fuerzas de sección (tensiones, deformaciones) pisaban las fuerzas en la primera lectura; los tramos de HEB de la junta central daban un uso de 3,77 imposible (momentos = 2·T y corte nulo). Arreglo: se toma la primera tabla (fuerzas) y se ignoran las siguientes (`lib/risa.py`). Lección: comprobar el equilibrio de un nudo libre y el orden de magnitud antes de confiar en una lectura nueva.
@@ -61,3 +68,8 @@ Registro interno, no entregable (D-TR15). Las memorias de cálculo son el docume
 - **Nudos con barra física pasante:** RISA no lista en el nudo la barra física que lo atraviesa (riel en los montantes C, diagonal pasante en D); se busca por geometría (`nudo.pasantes`) y su tensión sale de la estación del modelo en el nudo.
 - **Fatiga del cordón del nudo A (revisión independiente, 15 dic):** se tomaba la peor de las 4 esquinas del tubo (1,01, «no verifica»), donde no hay soldaduras. Se pasa a la tensión en el eje de cada cara soldada: 0,95 (cara lateral, G5), verifica sin la propuesta de radio + amolado (D-53 queda solo para el HEB). Signo de RISA deducido del peso propio: Mz > 0 tracciona la fibra +y (M406, LC 8: M1 + M5 − 2·M3 = +w·L²/4).
 - **Modos agregados tras la revisión:** corte de las paredes del tubo junto a la ranura (AISC J4.2), distorsión del cordón (AISC K4-7) y factor limpio n = ν/(U·φ) en los modos sin control ISO. Corregido Fcr de 9.4.47 (kL/r = 3,46 (H/t − 2)) y la condición β > 0,85 de K5.
+
+## Materiales de tubos (18 dic)
+| Fecha | Qué pasó | Lección |
+|---|---|---|
+| 14 → 18 dic | D-94 fijó tubos sin costura (IRAM-IAS U 500-218 grado I, Fy 205) por un dato mal dicho; Fede lo corrigió el 18 dic: son con costura, desde chapa laminada en caliente (U 500-2592 TE-20, Fy 220). El 0,93·t de AISC B4.2 ya era el de tubo con costura y no se cruzó con la norma elegida. | Cuando la norma del material y un coeficiente de diseño apuntan a procesos distintos (sin costura vs. soldado), preguntar antes de fijar la regla. |

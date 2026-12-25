@@ -6,11 +6,10 @@ Unidades internas: N, mm, MPa (N·mm para momentos). RISA entrega kN y kN·m.
 Fuentes:
   - Geometría: STEP 10.03 (7 dic 2026), medida con step_agujeros.py (caras cilíndricas de ES y HS, contornos de
     puente/lib/step_chapas.json, cajas de las columnas CUP-E / CUP-H y de los bulones).
-  - Esfuerzos: RISA V19_Roz (estática, LC 8–68 y 97–132) y V19_V2 (fatiga, LC 8–17 ÷ 1,5), extremos de barra
-    con puente/lib/nudo.py. Demanda de la llave por la Interpretación I-ESHS1 (pendiente de aprobación).
-  - Normas leídas en la sesión (15 dic 2026): AISC 360-22 J2.4, J3.3, J3.4, J3.5, J3.6, J3.7, J3.8, J3.9, J3.10,
-    J3.11a, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1–J4.3, F11; ISO 5049-1 §6.3.1, §6.3.2, t.12–t.15, §7.3, t.18
-    (W12, 451), t.21, t.24.
+  - Demanda: carga mínima de diseño de 44 kN (LRFD), AISC 360-22, comentario J1.1. En el modelo estructural las
+    columnas de las dos mitades no están unidas y ninguna fuerza de análisis pasa por la llave (I-ESHS1).
+  - Normas leídas: AISC 360-22 J1.1 (comentario), J2.4, J3.3 a J3.11a, t.J3.1M, t.J3.2, t.J3.3M, t.J3.4M, J4.1 a J4.3,
+    F11; ISO 5049-1 §6.3.1, §6.3.2, t.12 a t.15.
 """
 import json, math, sys
 from pathlib import Path
@@ -18,7 +17,7 @@ import numpy as np
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parents[1] / 'lib'))
-import risa, nudo, base as B, verif as V  # noqa: E402
+import base as B, verif as V  # noqa: E402
 
 # ------------------------------------------------------------------ geometría (STEP, mm)
 # Ejes del STEP: x lateral, y vertical, z a lo largo de la luz; origen en la unión central.
@@ -28,6 +27,7 @@ DY = 1225.0             # riel HEB 120: STEP y 915–1035 (eje 975) ↔ RISA y 2
 FILAS = [200.0, 256.0, 312.0, 368.0, 424.0, 646.0, 702.0, 758.0, 814.0, 870.0]   # y_S de los agujeros
 COLS = [-39.0, 16.0]                                                             # z_S de los agujeros
 DH = 22.0               # agujero Ø22 (radio 11,0 medido) = estándar M20 (AISC t.J3.3M)
+DN = DH + 2.0                                  # ancho del agujero en el área neta (AISC 360-22 B4.3b)
 D = 20.0                # M20
 ES = dict(t=12.70, cont=[(165, -159), (165, 38.3), (177.7, 51), (892.3, 51), (905, 38.3), (905, -159)],
           cara=-79.0, nombre='ES')                          # (y_S, z_S); cara del tubo CUP-E en z_S = −79
@@ -46,16 +46,17 @@ YNODO = 2200.0
 FY, FU = B.FY_F24, B.FU_F24          # chapas F-24 (D-94): 235 / 360 MPa (e ≤ 16 mm)
 AB = math.pi * D ** 2 / 4            # 314,2 mm²
 AS = 245.0                           # ISO 5049-1 t.14 (M20)
-FNT, FNV = 750.0, 450.0              # AISC 360-22 t.J3.2, Group 144 (I-ESHS2), rosca en el plano de corte (N)
-TB = 155.0e3                         # precarga ISO 5049-1 t.14 (Decisión interna, 9 dic)
-DU, HF, MU_A, NS = 1.0, 1.0, 0.30, 2  # J3.9: Du = 1,0 (I-ESHS2), sin rellenos, Clase A (sin granallar, D-06), 2 planos
+FNT, FNV = 780.0, 470.0              # AISC 360-22 t.J3.2, Group 150 (D-93), rosca en el plano de corte (N)
+TB = 179.0e3                         # pretensado, AISC 360-22 t.J3.1M (D-126)
+FP = 155.0e3                         # fuerza de cálculo del control ISO 5049-1 t.14
+P_MIN = 44.0e3                       # carga mínima LRFD, AISC 360-22 comentario J1.1 (I-ESHS1)
+DU, HF, MU_A, NS = 1.13, 1.0, 0.30, 2  # J3.9: Du = 1,13, sin rellenos, Clase A (sin granallar, D-06), 2 planos
 RP02 = 900.0                         # ISO 5049-1 §6.3.1.3 (10.9)
 MU_ISO, NU_T = 0.30, {'I': 1.4, 'II': 1.25, 'III': 1.1}     # t.12 (superficie simplemente preparada) y t.13
 NU_A = B.NU                                                  # §6.3.2: 1,5 / 1,33 / 1,2
 LGD = LG / D
 PHI_ISO = float(np.interp(LGD, [1.5, 2.0], [0.40, 0.38]))   # t.15, interpolación lineal
 H_W = 6.0                                                    # filete (Supuesto S-UA2-1)
-POS40 = 'RUEDA IZQ - CENTRO DERECHO'                         # contrapeso 40 kN (Supuesto S-PN2)
 
 # bulones: coordenadas relativas al baricentro (en STEP; en RISA dx = s·dz)
 BUL = np.array([(z - ZC_S, y - YC_S) for y in FILAS for z in COLS])   # (dz_S, dy)
@@ -115,7 +116,7 @@ def seccion_neta(t):
     y = np.linspace(165, 905, 74001); dy = y[1] - y[0]
     m = np.ones_like(y, bool)
     for f in FILAS:
-        m &= np.abs(y - f) > DH / 2
+        m &= np.abs(y - f) > DN / 2
     yc = (y[m]).mean()
     A = m.sum() * dy * t
     I = (((y[m] - yc) ** 2).sum() * dy) * t
@@ -130,20 +131,15 @@ GEO['s_col'] = COLS[1] - COLS[0]; GEO['s_fila'] = FILAS[1] - FILAS[0]; GEO['s_gr
 
 
 # ------------------------------------------------------------------ demanda de la llave (I-ESHS1)
-def demanda(d, lc_, nodo, barra, s):
-    """Fuerza y momento que cruzan la junta por arriba (extremo J de la barra del riel en x = 0, RISA, ×ν) y su
-    traslado al baricentro del grupo de bulones. La compresión del riel pasa por contacto a tope (D-14)."""
-    b = [x for x in nudo.barras_en(d, nodo) if x['m'] == barra][0]
-    v, F, M = nudo.extremo(d, lc_, b)
-    F = F * 1e3; M = M * 1e6                         # N, N·mm
-    Fl = F.copy()
-    if v[0] > 0:                                     # N > 0: compresión → contacto a tope
-        Fl[0] = 0.0
-    node = np.array(d['N'][nodo])
-    C = np.array([s * ZC_S, YC, node[2]])
+def demanda(ang):
+    """Carga mínima P_MIN en el plano de las chapas, aplicada en el plano de la junta (z_S = 0) a la altura del
+    baricentro de los bulones, con ángulo ang respecto de la luz (grados)."""
+    a = math.radians(ang)
+    Fl = P_MIN * np.array([math.cos(a), math.sin(a), 0.0])
+    node = np.array([0.0, YC, 0.0]); C = np.array([ZC_S, YC, 0.0])
     r = node - C
-    Mc = M + np.cross(r, Fl)
-    return dict(v=v, F=F, M=M, Fl=Fl, Mc=Mc, r=r, node=node, C=C)
+    M = np.zeros(3)
+    return dict(M=M, Fl=Fl, Mc=np.cross(r, Fl), r=r, node=node, C=C)
 
 
 def bulones(dm, s):
@@ -229,7 +225,7 @@ def chequeos(dm, s, caso):
     R['aplast'] = best
     # ISO 5049-1 §6.3: deslizamiento y tracción adicional (fuerzas sin ν)
     Na = 0.12 * RP02 * AS / (NU_A[caso] * PHI_ISO)
-    Ta = (TB - Na) * MU_ISO * NS / NU_T[caso]
+    Ta = (FP - Na) * MU_ISO * NS / NU_T[caso]
     k = int(vm.argmax())
     R['iso_desliz'] = dict(dcr=vm[k] / nu / Ta, dem=vm[k] / nu, cap=Ta, Na=Na, i=k)
     k = int(t.argmax())
@@ -257,10 +253,10 @@ def chequeos(dm, s, caso):
                               phiMn=0.9 * Mn, phiMnw=0.9 * Mnw)
         Vr = math.hypot(S['V'], S['Vz']); cap = 1.0 * 0.6 * FY * H_CH * tt
         R[f'cortey_{n}'] = dict(dcr=Vr / cap, dem=Vr, cap=cap)
-        Anv = (H_CH - len(FILAS) * DH) * tt; cap = 0.75 * 0.6 * FU * Anv
+        Anv = (H_CH - len(FILAS) * DN) * tt; cap = 0.75 * 0.6 * FU * Anv
         R[f'corter_{n}'] = dict(dcr=Vr / cap, dem=Vr, cap=cap, Anv=Anv)
         An = Anv; Sn = GEO['Sn'] * tt / ES['t']
-        sig = abs(S['N']) / An + abs(S['Mz']) / Sn + abs(S['My']) / (nch * (H_CH - len(FILAS) * DH) * tch ** 2 / 6)
+        sig = abs(S['N']) / An + abs(S['Mz']) / Sn + abs(S['My']) / (nch * (H_CH - len(FILAS) * DN) * tch ** 2 / 6)
         R[f'neta_{n}'] = dict(dcr=sig / (0.75 * FU), dem=sig, cap=0.75 * FU, Sn=Sn, An=An)
         # control ISO (tensión ×ν contra F_y sin dividir), sección bruta
         sg = abs(S['N']) / (H_CH * tt) + abs(S['Mz']) / (tt * H_CH ** 2 / 6) + abs(S['My']) / (nch * H_CH * tch ** 2 / 6)
@@ -302,8 +298,8 @@ def bloque(v, s):
             Lv = abs(borde - col_lejos)
             if abs(borde) > 100:                            # del lado del tubo: no hay borde libre
                 continue
-            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 1.5 * DH) * tt
-            Ant = ((yt - yb) - (len(FILAS) - 1) * DH) * tt
+            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 1.5 * DN) * tt
+            Ant = ((yt - yb) - (len(FILAS) - 1) * DN) * tt
             dem = frac * np.abs(vx).sum()                  # sentido de la fuerza sobre cada chapa: lado seguro
             casos.append(('luz', sg, Agv, Anv, Ant, dem, Lv))
         # vertical, hacia abajo y hacia arriba: corte por las dos columnas desde el borde hasta la fila más lejana del
@@ -313,8 +309,8 @@ def bloque(v, s):
             grupo = FILAS[5:] if sg > 0 else FILAS[:5]
             lejos = grupo[0] if sg > 0 else grupo[-1]
             Lv = abs(borde - lejos)
-            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 4.5 * DH) * tt
-            Ant = (GEO['s_col'] - DH) * tt
+            Agv = 2 * Lv * tt; Anv = 2 * (Lv - 4.5 * DN) * tt
+            Ant = (GEO['s_col'] - DN) * tt
             idx = [k for k in range(NB) if FILAS[k // 2] in grupo]
             dem = frac * np.abs(vy[idx]).sum()
             casos.append(('vertical', sg, Agv, Anv, Ant, dem, Lv))
@@ -327,102 +323,18 @@ def bloque(v, s):
     return best
 
 
-# ------------------------------------------------------------------ recorrido de estados
-NODOS = (('N531', 'M643', 'N529', 'M639'), ('N530', 'M641', 'N528', 'M637'))   # reticulado z +750 / −750
+# ------------------------------------------------------------------ recorrido de direcciones
+PASO = 15
 
 
 def estatica():
-    G = {}; G35 = {}; ctrl = dict(eq=0.0, n=0)
-    cota = dict(dcr=-1)
-    for p in risa.POS:
-        d = risa.corrida(p, 'V19_Roz')
-        for lc_ in d['LC']:
-            caso = B.caso(lc_)
-            if not caso:
-                continue
-            for nodo, barra, nodo_i, barra_i in NODOS:
-                # control de equilibrio del nudo de la junta (las dos barras del riel)
-                F = sum(nudo.extremo(d, lc_, b)[1] for b in nudo.barras_en(d, nodo))
-                ctrl['eq'] = max(ctrl['eq'], float(np.abs(F).max())); ctrl['n'] += 1
-                for s in (1, -1):
-                    dm = demanda(d, lc_, nodo, barra, s)
-                    R = chequeos(dm, s, caso)
-                    meta = dict(pos=p, lc=lc_, caso=caso, nodo=nodo, s=s, F=dm['F'].tolist(), M=dm['M'].tolist(),
-                                Fl=dm['Fl'].tolist(), Mc=dm['Mc'].tolist(), Nriel=float(dm['v'][0]))
-                    for k, r in R.items():
-                        if r['dcr'] > G.get(k, {}).get('dcr', -1):
-                            G[k] = dict(r, **meta)
-                        if p != POS40 and r['dcr'] > G35.get(k, {}).get('dcr', -1):
-                            G35[k] = dict(r, **meta)
-                    # cota de control: todo el corte vertical de la junta (arriba + abajo) por esta llave
-                    bi = [x for x in nudo.barras_en(d, nodo_i) if x['m'] == barra_i][0]
-                    Fi = nudo.extremo(d, lc_, bi)[1] * 1e3
-                    dm2 = dict(dm); dm2['Fl'] = dm['Fl'].copy(); dm2['Fl'][1] = dm['Fl'][1] + Fi[1]
-                    dm2['Mc'] = dm['M'] + np.cross(dm['r'], dm2['Fl'])
-                    v, t = bulones(dm2, s); vm = np.linalg.norm(v, axis=1)
-                    ksc = np.maximum(1 - t / (DU * TB), 0); u = vm / (MU_A * DU * HF * TB * NS * ksc)
-                    k = int(u.argmax())
-                    if u[k] > cota['dcr']:
-                        cota = dict(dcr=float(u[k]), dem=float(vm[k]), cap=float(MU_A * DU * HF * TB * NS * ksc[k]),
-                                    Vtot=float(dm2['Fl'][1]), pos=p, lc=lc_, caso=caso, nodo=nodo, s=s)
-    return G, G35, ctrl, cota
-
-
-# ------------------------------------------------------------------ fatiga (V19_V2, LC 8–17 ÷ 1,5)
-def fatiga(sin_My=False):
-    """Rangos por instancia física (reticulado) y por correspondencia s, nunca mezclando llaves distintas.
-    Detalles (ISO 5049-1 t.18): chapa perforada con bulones pretensados W12 en la sección neta (curva W1 de la t.21); chapa en el pie de los filetes contra el tubo, 451 (K4), sección bruta frente al tubo;
-    filete: σ⊥ con 451 (K4, t.21) y τ∥ con t.24 (D-105). sin_My: sensibilidad sin el momento M_y del riel."""
-    C = B.ciclos()
-    ser = {}
-    for p in risa.POS:
-        d = risa.corrida(p, 'V19_V2')
-        for lc_ in range(8, 18):
-            for nodo, barra, *_ in NODOS:
-                for s in (1, -1):
-                    dm = demanda(d, lc_, nodo, barra, s)
-                    if sin_My:
-                        dm['M'][1] = 0.0
-                    for k in ('Fl', 'M', 'F'):
-                        dm[k] = dm[k] / 1.5
-                    sec = secciones(dm, s)
-                    S_ = ser.setdefault((nodo, s), {})
-                    S_.setdefault('lc', []).append(lc_)
-                    for ch in (ES, HS):
-                        n = ch['nombre']; S = sec[n]; tt = ch['t'] * (1 if n == 'ES' else 2)
-                        nch = 1 if n == 'ES' else 2
-                        An = (H_CH - len(FILAS) * DH) * tt; Sn = GEO['Sn'] * tt / ES['t']
-                        Swn = nch * (H_CH - len(FILAS) * DH) * ch['t'] ** 2 / 6
-                        Ag = H_CH * tt; Sg = tt * H_CH ** 2 / 6; Swg = nch * H_CH * ch['t'] ** 2 / 6
-                        # cuatro esquinas de la sección (signos de M_z y M_y)
-                        S_.setdefault('base_' + n, []).append([S['N'] / An + a * S['Mz'] / Sn + b * S['My'] / Swn
-                                                               for a in (1, -1) for b in (1, -1)])
-                        S_.setdefault('pie_' + n, []).append([S['N'] / Ag + a * S['Mz'] / Sg + b * S['My'] / Swg
-                                                              for a in (1, -1) for b in (1, -1)])
-                    L = filetes(s, dm['node'][2])
-                    for n in ('ES', 'HS'):
-                        q, *_ = campo_filete(L[n], dm['Fl'], dm['M'], dm['node'])
-                        a = 0.707 * H_W
-                        S_.setdefault('w_' + n, []).append(np.c_[q[:, 0] / a, q[:, 1] / a])   # σ⊥ (x) y τ∥ (y)
-    out = dict(ciclos=C)
-
-    def peor(key, A, grupo, fy, tau=False):
-        capf = (lambda kp, sm: V.tau_D(kp)) if tau else (lambda kp, sm: B.sigma_D(C['clase'], grupo, kp, sm, fy))
-        for j in range(A.shape[1]):
-            smax, sotro, kap, _ = B.ciclo_lc(A[:, j], LCS, capf)   # batch por combinación
-            sD = V.tau_D(kap) if tau else B.sigma_D(C['clase'], grupo, kap, smax, fy)
-            dcr = abs(smax) / sD
-            if dcr > out.get(key, {}).get('dcr', -1):
-                out[key] = dict(dcr=dcr, smax=smax, smin=sotro, kappa=kap, sD=sD, inst=inst)
-    for inst, S_ in ser.items():
-        LCS = S_['lc']
-        for n in ('ES', 'HS'):
-            peor('base_' + n, np.array(S_['base_' + n]), 'W1', FY)
-            peor('pie_' + n, np.array(S_['pie_' + n]), 'K4', FY)
-            W = np.array(S_['w_' + n])
-            peor('sperp_' + n, W[:, :, 0], 'K4', B.FY_TUBO)
-            peor('tpar_' + n, W[:, :, 1], None, None, tau=True)
-    return out
+    G = {}
+    for ang in range(0, 360, PASO):
+        dm = demanda(ang)
+        for k, r in chequeos(dm, 1, 'I').items():
+            if r['dcr'] > G.get(k, {}).get('dcr', -1) + 1e-9:
+                G[k] = dict(r, ang=ang, F=dm['Fl'].tolist(), Mc=dm['Mc'].tolist())
+    return G
 
 
 def _js(o):
@@ -441,7 +353,7 @@ def _selfcheck():
     # grupo: 20 bulones, Σdy² y baricentro
     assert NB == 20 and abs(YC_S - 535) < 1e-9 and abs(ZC_S + 11.5) < 1e-9
     # ISO t.14: 155·0,3/1,4 = 33,2 kN (un plano)
-    assert abs(TB * 0.3 / 1.4 / 1e3 - 33.2) < 0.05
+    assert abs(FP * 0.3 / 1.4 / 1e3 - 33.2) < 0.05
     # l_c del agujero inferior de la columna z = 16 de ES hacia abajo: 35 − 11 = 24 mm
     assert abs(lc(1, np.array([-1.0, 0.0]), ES) - 24.0) < 1e-6
     # l_c entre filas: 56 − 22 = 34 mm
@@ -450,16 +362,9 @@ def _selfcheck():
 
 if __name__ == '__main__':
     _selfcheck()
-    G, G35, ctrl, cota = estatica()
-    FAT = fatiga(); FAT0 = fatiga(sin_My=True)
-    res = dict(geo=GEO, G=G, G35=G35, ctrl=ctrl, cota=cota, fat=FAT, fat_sinMy=FAT0,
+    G = estatica()
+    res = dict(geo=GEO, G=G,
                datos=dict(LG=LG, LGD=LGD, PHI_ISO=PHI_ISO, YC=YC, ZC_S=ZC_S, SDX2=SDX2, SDY2=SDY2, JP=JP, AB=AB))
     json.dump(_js(res), open(AQUI / 'resultados.json', 'w'), indent=1, ensure_ascii=False)
     for k in G:
-        print(f"{k:16s} DCR {G[k]['dcr']:.4f}  (sin 40 kN {G35[k]['dcr']:.4f})  {G[k]['pos']} LC {G[k]['lc']} {G[k]['nodo']} s={G[k]['s']}")
-    print('cota', {k: cota[k] for k in ('dcr', 'dem', 'Vtot', 'pos', 'lc')})
-    print('equilibrio nudo junta: máx |ΣF| =', ctrl['eq'], 'kN en', ctrl['n'], 'estados')
-    for k, v in FAT.items():
-        if k != 'ciclos':
-            print('fatiga', k, {a: (round(b, 3) if isinstance(b, float) else b) for a, b in v.items()}, 'sin My', round(FAT0[k]['dcr'], 3))
-    print('geo', {k: round(v, 2) for k, v in GEO.items()})
+        print(f"{k:16s} DCR {G[k]['dcr']:.4f}  {G[k]['ang']}°")

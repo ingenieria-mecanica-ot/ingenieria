@@ -1,7 +1,7 @@
-"""Memoria rueda–riel del puente (cargas V19_V2, contrapeso 35 kN): rueda de la testera comercial de 80 t sobre riel A75.
+"""Memoria rueda–riel del puente (cargas RISA V22): rueda de la testera comercial de 80 t sobre riel A75.
 FEM 2.131/2.132 (1997) §4-2.4, leída el 9 dic 2026 (pág. 4-20 a 4-25; clases T: §2-1.3.2, tabla T.2-1.3.2).
-Cargas: reacciones de las 7 corridas RISA V19_V2 (reacciones_v19.py -> reacciones_v19.json), divididas por ν.
-Uso: python3 reacciones_v19.py (una vez) ; python3 calc.py"""
+Cargas: reacciones de las 14 corridas RISA V22 (_cargas-v22/puente.json), divididas por ν.
+Uso: python3 ../../_cargas-v22/extraer_v22.py (una vez) ; python3 calc.py"""
 import sys, shutil
 from pathlib import Path
 import matplotlib; matplotlib.use('Agg')
@@ -9,9 +9,8 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[5]
 sys.path.insert(0, str(HERE.parents[1] / '_cargas-v19'))
-import memlib
-memlib.PLANT = REPO / 'plantillas'
-from memlib import fm, pct, estado, fila, build
+sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
+from fc import fm, pc, paso, chequeo, al, portada, documento
 from fem_rueda import b, pL, c1, c2, clase, cargas, verificar, T_LIM, R as RX, NU
 
 # ---------------- datos
@@ -75,159 +74,164 @@ ax.set_xlabel('Horas de traslación en la vida, T [h] (FEM T.2-1.3.2)'); ax.set_
 ax.grid(True, which='both', lw=0.3); ax.legend(fontsize=7, loc='upper left'); fig.tight_layout()
 fig.savefig(HERE / 'uso_vs_horas.pdf'); plt.close(fig)
 
-# ---------------- memoria
-(HERE / 'marca').mkdir(exist_ok=True)
-shutil.copy(REPO / 'plantillas/marca/laurus-logo-sin-bajada.pdf', HERE / 'marca')
-P = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Puente de la cinta de arena — FEM 2.131/2.132 §4-2.4 con las cargas RISA V19\\_V2',
-         titulo_corto='Rueda–riel del puente (V19\\_V2)', rev='0', fecha='14 de diciembre de 2026', norma_base='FEM 2.131/2.132 (1997) §4-2.4',
-         normas_compl='ISO 5049-1:1994 (cargas); DIN 536-1 (riel A75)', origen_cargas='RISA V19\\_V2 (contrapeso 35\\,kN): ruedas / $\\nu$',
-         origen_geometria='STEP 10.03 (7 dic 2026): rueda «TS80 - Rueda» del proveedor; riel A75', scripts='\\texttt{reacciones\\_v19.py}, \\texttt{fem\\_rueda.py}, \\texttt{calc.py}',
-         objeto=('Verificar el contacto entre la rueda de la testera comercial de 80\\,t y el riel A75 por FEM 2.131/2.132 §4-2.4, con las reacciones de RISA V19\\_V2 (contrapeso de 35\\,kN, datos finales del responsable, 9/12). '
-                 'Las horas de traslación salen de los requisitos de servicio fijados por el responsable el 13/12 (D-TR9).'),
-         fuera_alcance='rueda del carro (DRS 200 sobre □2¼″), eje, rodamientos y motores de la testera, vía (memoria propia).',
-         recomendacion=(f"La carga máxima (1) verifica ({pct(g['u1'])}). El desgaste (2) da {pct(g['u2'])} con {fm(T_EST,0)}\\,h ({g['clase']}) y la rueda supuesta de SAE 1045 ($R_m$ 570\\,MPa, $p_L=5{{,}}0$), con $C_1$ de la tabla T.4-2.4.1.4.b: verifica sin margen. "
-                        f"Recomendación: pedir al proveedor de la testera el material de la rueda; con $R_m>600$\\,MPa ($p_L=5{{,}}6$) el desgaste da {pct(U2_PL[600])}. "
-                        "Los usos son con las cargas de los casos I y II sin el $\\nu$ de ISO, como pide FEM (D-TR10). Las interpretaciones I-2, I-5 e I-6 esperan la aprobación del responsable."))
-B = {}
-B['CASOS'] = [fila('(1) Carga máxima', '$P_{mean,II}/(b\\,D)\\le1{,}38\\,p_L$'), fila('(2) Desgaste', '$P_{mean,I}/(b\\,D)\\le p_L\\,C_1\\,C_2$')]
-B['RESUMEN_PORTADA'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), estado(g['u1'])),
-                        fila(f"(2) Desgaste, Ø{D_BANDA:.0f}, {g['clase']} ({fm(T_EST,0)}\\,h)", pct(g['u2']), estado(g['u2']))]
-B['REVISIONES'] = [fila('0', P['fecha'], 'Emisión.')]
-B['TABLA_NORMAS'] = [fila('FEM 2.131/2.132 (1997)', '§2-1.3.2 y tabla T.2-1.3.2 (clases T); §4-2.4.1 ecuaciones (1) y (2); 4-2.4.1.1 $P_{mean}$; 4-2.4.1.2 $b$; T.4-2.4.1.3 $p_L$; T.4-2.4.1.4.a $C_1$; T.4-2.4.1.5 $C_2$', 'Leída el 9/12 (Drive, .md Docling, págs. PDF 173–178)'),
-                     fila('ISO 5049-1:1994', 'Casos de carga I a III y $\\nu$ de las combinaciones de RISA', 'En el proyecto'),
-                     fila('DIN 536-1:1991', 'Tabla 1, A75: $k=75\\mm$, radio de canto $r_1=8\\mm$, cabeza convexa $r_2=500\\mm$', 'Leída el 9/12 (Drive, .md Docling)')]
-B['INTERPRETACIONES'] = ['\\item ISO 5049-1 da las cargas; el contacto rueda–riel se verifica por FEM 2.131/2.132 §4-2.4, con Shigley solo de control (D-20). — Estado: aprobada (01/12).',
-                         '\\item Las cargas de FEM son sin mayorar: se divide cada combinación de RISA por su $\\nu$ (1,5; 1,33), que es el coeficiente de la estructura de ISO 5049-1 §5.3 y no de FEM. Se muestra también el uso con $\\nu$ y el control con las combinaciones de servicio sin escalar (sección de factores). — Estado: aprobada por el responsable (14/12, D-TR10: «las combinaciones que la norma pida»).',
-                         '\\item $C_1$ sin interpolar: se toma la fila de la tabla T.4-2.4.1.4.a con velocidad de giro igual o mayor (lado seguro). — Estado: \\conf.',
-                         '\\item I-2: $p_L$ con el material de la rueda; en el carro se toma el menor entre rueda y riel. El riel A75 comprado es grado 880 (responsable, 14/12; DIN 536-1 tabla 3), más resistente que la rueda: gobierna la rueda. — Estado: \\conf.',
-                         '\\item I-6: la corrida DERECHA-CENTRO de V19\\_V2 no está en el Drive; se usa la de V19\\_V2\\_Roz, que tiene las mismas combinaciones de casos I y III y suma en las de caso II el rozamiento cinta--puente (BLC 41, $\\pm$). Para la reacción de rueda es una fuerza interna del puente; las combinaciones 97--132 ($-$BLC 41) no se usan: dan las mismas reacciones de rueda con diferencias menores que 0,1\\,kN (revisión independiente, 11/12). — Estado: \\conf.',
-                         '\\item I-5: los casos I y II de FEM se toman iguales a los casos estructurales I y II de RISA. FEM tiene casos propios para mecanismos (§2-5). Sensibilidad en la verificación. — Estado: \\conf.']
+# =============================================================== texto (formato C)
+def picto(rojo, esc=0.9):
+    """Corte de la rueda sobre la cabeza del A75; solo la magnitud del paso en rojo."""
+    g = [r"\draw[thick] (-0.75,-0.6) -- (-0.75,-0.08) arc (180:90:0.08) -- (0.67,0) arc (90:0:0.08) -- (0.75,-0.6);",
+         r"\draw[thick] (-1.0,0) rectangle (1.0,2.5); \draw[thick] (-1.47,-0.25) rectangle (-1.0,2.5) (1.0,-0.25) rectangle (1.47,2.5);",
+         r"\node[font=\tiny] at (0,-0.35) {A75}; \node[font=\tiny] at (0,1.25) {rueda};"]
+    if rojo == 'P': g.append(r"\draw[-latex,very thick,bad] (0,3.2) -- (0,2.55) node[pos=0,above,font=\scriptsize] {$P$};")
+    if rojo == 'b': g.append(r"\draw[bad,very thick,|-|] (-0.64,0.2) -- (0.64,0.2) node[midway,above,font=\scriptsize] {$b$};")
+    return r"\begin{tikzpicture}[scale=%s]" % esc + "\n".join(g) + r"\end{tikzpicture}"
+
 n_b, _ = c1(V_MAX, D_BANDA)
-B['TABLA_DATOS'] = [fila('Rueda: banda / pestañas', f'Ø{D_BANDA:.0f} × 100 / Ø{D_PEST:.0f}\\,mm\\supu{{S2}}', 'STEP 10.03, «TS80 - Rueda» (medido 9/12)'),
-                    fila('Material de la rueda', 'SAE 1045, $R_m=570\\MPa$\\supu{S5}', 'Sin certificado'),
-                    fila('Riel A75', '$l=k=75$, $r=r_1=8\\mm$, cabeza convexa ($r_2=500$)', 'DIN 536-1:1991, tabla 1'),
-                    fila('Ancho útil', f"$b=l-\\tfrac43 r={fm(b,2)}\\mm$", 'FEM 4-2.4.1.2 (convexo)'),
-                    fila('$p_L$', '5,0\\,MPa ($R_m>500$)', 'T.4-2.4.1.3'),
-                    fila('Velocidad', f"{fm(V_MAX,0)}\\,m/min $\\Rightarrow n={fm(n_b,1)}$\\,rpm", 'Requisito R-06 (13/12)'),
-                    fila('$C_1$', f"{fm(g['C1'],2)} (Ø250 y 20\\,m/min)", 'T.4-2.4.1.4.b'),
-                    fila('Horas de traslación', f"$T={fm(T_EST,0)}$\\,h ({g['clase']})", 'Requisitos D-TR9; T.2-1.3.2'),
-                    fila('$C_2$', f"{fm(g['C2'],2)} ({g['clase']})", 'T.4-2.4.1.5'),
-                    fila('Cargas', 'reacción por rueda / $\\nu$', 'RISA V19\\_V2, LC 8–17 (I) y 18–53 (II)')]
-filas = [fila(r['n'], fm(r['cp'], 1), fm(r['I'][0], 1), fm(r['I'][1], 1), fm(r['I'][2], 1), fm(r['II'][2], 1), pct(r['u1']), pct(r['u2'])) for r in g['filas']]
-tabla_T = []
-for k, lo, hi in T_LIM[2:10]:
-    Tm = (lo + min(hi, 1e5)) / 2
-    tabla_T.append(fila(k, f"{fm(lo,0)}–{fm(hi,0) if hi < 1e9 else '…'}", fm(c2(Tm), 2), pct(verificar(D_BANDA, V_MAX, Tm)['u2']), pct(verificar(D_PEST, V_MAX, Tm)['u2'])))
-nI = verificar(D_PEST, V_MAX, T_EST)
-body = r"""
-% =====================================================================
-\section{Geometría de contacto}
-% =====================================================================
-La rueda del proveedor, en el STEP del 7 dic (pieza «TS80 - Rueda»), tiene banda de rodadura cilíndrica de Ø250 y 100\,mm de ancho entre dos pestañas de Ø300 y 46,5\,mm. FEM usa el diámetro de la banda (4-2.4.1: \emph{wheel diameter}).
-\begin{figure}[H]\centering
-\begin{tikzpicture}[scale=0.018]
-% riel A75 (cabeza esquemática)
-\fill[pattern=north east lines] (-37.5,-60) rectangle (37.5,0);
-\draw[thick] (-37.5,-60) -- (-37.5,-8) arc (180:90:8) -- (29.5,0) arc (90:0:8) -- (37.5,-60);
-% rueda: banda y pestañas (corte por el eje)
-\draw[thick] (-50,0) rectangle (50,250);
-\draw[thick] (-96.5,-25) rectangle (-50,250); \draw[thick] (50,-25) rectangle (96.5,250);
-\draw[dashdotted] (-110,125) -- (110,125);
-% cotas
-\draw[<->] (-50,265) -- (50,265) node[midway,above]{\scriptsize 100 (banda)};
-\draw[<->] (-37.5,-75) -- (37.5,-75) node[midway,below]{\scriptsize $l=75$ (A75)};
-\draw[<->] (120,0) -- (120,250) node[midway,right]{\scriptsize Ø250 (banda)};
-\draw[<->] (150,-25) -- (150,250) node[midway,right]{\scriptsize Ø300 (pestaña)};
-\draw (96.5,-25) -- (155,-25); \draw (50,0) -- (125,0); \draw (50,250) -- (155,250);
-\end{tikzpicture}
-\caption{Corte de la rueda por el eje sobre la cabeza del riel A75 (esquemático para el riel, medidas de la rueda del STEP) [mm]. La banda de 100\,mm deja 12,5\,mm de juego por lado contra la cabeza de 75\,mm.}
-\end{figure}
+q1 = gov1['II'][2] * 1e3 / (b * D_BANDA); q2 = gov2['I'][2] * 1e3 / (b * D_BANDA)
+L1, L2 = 1.38 * pL, pL * g['C1'] * g['C2']
+chk = [('Carga máxima, caso II', g['u1']), ('Desgaste, caso I', g['u2'])]
+gob = max(range(2), key=lambda i: chk[i][1])
+tab = "".join(f"{r['n']} & {fm(r['I'][0], 1)} & {fm(r['I'][1], 1)} & {fm(r['I'][2], 1)} & {fm(r['II'][2], 1)} & {fm(r['u1'], 2)} & {fm(r['u2'], 2)}\\\\\n" for r in g['filas'])
+tabT = "".join(f"{k} & {fm(lo, 0)}--{fm(hi, 0) if hi < 1e9 else '…'} & {fm(c2((lo + min(hi, 1e5)) / 2), 2)} & {fm(verificar(D_BANDA, V_MAX, (lo + min(hi, 1e5)) / 2)['u2'], 2)} & {fm(verificar(D_PEST, V_MAX, (lo + min(hi, 1e5)) / 2)['u2'], 2)}\\\\\n" for k, lo, hi in T_LIM[2:10])
+tx = [r"""
+\section{Objeto, alcance y revisiones}
+Se verifica el contacto entre la rueda de la testera comercial de 80\,t del puente y el riel A75, por FEM 2.131/2.132 §4-2.4, con las fuerzas de rueda del modelo estructural.
 
-% =====================================================================
-\section{Clase de utilización del mecanismo de traslación}
-% =====================================================================
-FEM §2-1.3.2: la clase T sale de la duración total de uso, «el tiempo durante el cual el mecanismo está efectivamente en movimiento durante la vida de la máquina», en horas (tabla T.2-1.3.2).
+\textbf{Fuera del alcance:} rueda del carro del redler (memoria propia), eje, rodamientos y motores de la testera, vía del puente.
 
-\textbf{Requisitos de servicio (responsable, 13/12, D-TR9; \texttt{operacion/REQUISITOS.md}).} Vida 5 años (R-01), 13 locaciones por año (R-02), 210 etapas de fractura por locación con 48\,731\,t de arena (R-03), operación de 24\,h (R-04). Por cada pasada el puente avanza 1\,m contra la pila y retrocede; después el carro se corre 0,74\,m (R-09). Velocidad máxima 20\,m/min con rampa de 10\,s (R-06, R-08).
+\begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
+\end{tabular}\end{center}
 
-\textbf{Horas.} El tiempo en movimiento del puente sale del simulador de operación de FLB (Rascador ST, datos finales), corrido con esos requisitos sobre 3000\,t recuperadas (\texttt{operacion/simulador}); se escala por tonelada:
-\[
-T=\frac{t_Z}{m_{sim}}\,M_{loc}\,N_{loc}=\frac{""" + fm(_r['tZ_h'], 2) + r"""\,\text{h}}{""" + fm(_r['rec_t'], 0) + r"""\,\text{t}}\cdot48\,731\,\text{t}\cdot65=\resultado{""" + fm(T_EST, 0) + r"""\,\text{h}}\quad\Rightarrow\quad """ + g['clase'] + r"""
-\]
-El ciclo es el modelo de FLB, no uno propio; sus limitaciones están declaradas en \texttt{REQUISITOS.md}, en la carpeta \texttt{operacion}.
+\section{Normas y documentos de referencia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Norma o documento & Uso & Estado\\\midrule
+FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); 4-2.4.1.1 ($P_{mean}$); 4-2.4.1.2 ($b$); T.4-2.4.1.3 ($p_L$); T.4-2.4.1.4.b ($C_1$); T.4-2.4.1.5 ($C_2$); T.2-1.3.2 (clases T) & Rige\\
+ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
+DIN 536-1:1991 & Tabla 1: A75, $k=75$\,mm, $r_1=8$\,mm; tabla 3: grado 880 & Riel\\
+Shigley, 9.ª ed. & Tabla A-20: SAE 1045 laminado en caliente, $S_{ut}=570$\,MPa & Complemento\\
+RISA-3D V22 & Reacciones de rueda N1, N2, N392, N393; 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
+\end{tabularx}\end{center}
 
-% =====================================================================
-\section{Factores en juego}
-% =====================================================================
-Regla del responsable (9/12): se identifica cada factor, por qué entra y si corresponde en esta verificación.
-\begin{table}[H]\centering\small\caption{Factores de la verificación rueda--riel.}
-\begin{tabular}{@{}p{2.6cm}p{2.2cm}p{5.2cm}p{2.6cm}@{}}\toprule
-Factor & Valor & Origen y función & ¿Entra acá?\\\midrule
-$\nu$ de ISO 5049-1 & I 1,5; II 1,33; III 1,2 & §5.3: $\sigma_a=R_{p0,2}/\nu$. Es la seguridad de la estructura; RISA la lleva multiplicando las cargas de cada combinación & No: se quita (cargas / $\nu$)\\
-Casos I y II de mecanismo & --- & FEM §2-5, tabla T.2-5.1.3: combinaciones de cargas, sin coeficiente & Sí (I-5)\\
-$p_L$ & 5,0\,MPa & T.4-2.4.1.3, por $R_m$ de la rueda & Sí\\
-$C_1$ & """ + fm(g['C1'], 2) + r""" & T.4-2.4.1.4.b, diámetro y velocidad (con la tabla .a y la fila de 28\\,rpm daría 1,02) & Sí\\
-$C_2$ & """ + fm(g['C2'], 2) + r""" & T.4-2.4.1.5, clase """ + g['clase'] + r""" & Sí\\
-$C_{1max}\,C_{2max}$ & 1,38 & 4-2.4.1, ecuación (1) & Sí\\\bottomrule
-\end{tabular}\end{table}
-Con las cargas tal como salen de RISA (con $\nu$) el desgaste (2) daría \resultado{""" + pct(G_NU['u2']) + r"""} y la carga máxima (1) """ + pct(G_NU['u1']) + r""": ese número mezcla el coeficiente de la estructura con los de FEM y no se usa para el veredicto. Sin $\nu$, que es lo que pide FEM, quedan los usos de la sección siguiente. Reserva final a desgaste sobre el límite de FEM: $1/""" + fm(g['u2'], 3) + r"""=""" + fm(1 / g['u2'], 2) + r"""$.
+\textbf{Criterios de cálculo (Decisión interna D-TR23):}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
+\item \textbf{C-2}: $p_L$ con la $R_m$ de la rueda; el riel A75 grado 880 es más resistente y no gobierna.
+\item \textbf{C-3}: $C_1$ sin interpolar, con la fila de velocidad de giro igual o mayor (lado seguro).
+\item \textbf{C-4}: las 14 corridas son las de RISA V22 (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
+\item \textbf{C-5}: los casos I y II de FEM son los casos estructurales I y II del modelo; la sensibilidad a los casos de mecanismo (FEM §2-5) va como control.
+\end{itemize}
+""", r"""
+\section{Datos de entrada}
+\begin{center}""" + picto(None, 1.1) + r"""\end{center}
+{\footnotesize Corte de la rueda por el eje sobre la cabeza del A75. Banda Ø250 × 100 y pestañas Ø300 medidas del STEP 10.03 (pieza «TS80 - Rueda»); riel según DIN 536-1.}
 
-\textbf{Control sin escalar.} Dividir por $\nu$ es exacto en análisis lineal; con P-Delta deja las cargas apenas mayores que las reales (lado seguro). RISA tiene combinaciones de servicio con factor 1: S1 (LC 94) y S3 (LC 95), con cargas de caso I. Con ellas, rueda """ + SERV[1] + r""", contrapeso """ + SERV[2] + r"""\,kN: $P_{mean}=""" + fm(SERV[0], 1) + r"""$\,kN y el desgaste (2) da """ + pct(U2_SERV) + r""", contra """ + pct(g['u2']) + r""" con cargas / $\nu$. Quitar $\nu$ dividiendo queda del lado seguro.
+\medskip\noindent
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Riel A75}
+$l^{A}=k$ & 75 & mm\\
+$r^{A}=r_1$ & 8 & mm\\
+$b$ & """ + fm(b, 2) + r""" & mm\\
+\grupo{Rueda}
+$D^{R}$ (banda) & """ + fm(D_BANDA, 0) + r""" & mm\\
+$R_m^{R}$ & 570 & MPa\\
+$p_L$ & """ + fm(pL, 1) + r""" & MPa\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Servicio}
+$v$ & """ + fm(V_MAX, 0) + r""" & m/min\\
+$n$ & """ + fm(n_b, 1) + r""" & rpm\\
+$T$ & """ + fm(T_EST, 0) + r""" & h\\
+$C_1$ / $C_2$ & """ + fm(g['C1'], 2) + " / " + fm(g['C2'], 2) + r""" & --\\
+\end{tabular}\end{minipage}
 
-% =====================================================================
-\section{Verificación}
-% =====================================================================
-FEM §4-2.4.1 pide dos ecuaciones, con $P_{mean}=(P_{min}+2P_{max})/3$ de la misma rueda en el caso de carga que corresponde (4-2.4.1.1). $P_{min}$ y $P_{max}$ se buscan en las 7 posiciones del carro con el mismo contrapeso (es fijo en operación).
-\begin{gather*}
-(1)\quad \frac{P_{mean,II}}{b\,D}\le p_L\,C_{1max}\,C_{2max}=1{,}38\,p_L\qquad(C_{1max}=1{,}2;\ C_{2max}=1{,}15)\\
-(2)\quad \frac{P_{mean,I}}{b\,D}\le p_L\,C_1\,C_2
-\end{gather*}
-Rueda que gobierna: """ + gov2['n'] + r""" (riel de $x=-10\,313$, extremo $z=-1100$), contrapeso de """ + fm(gov2['cp'], 0) + r"""\,kN.
-\begin{gather*}
-(1)\quad \frac{""" + fm(gov1['II'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot""" + fm(D_BANDA, 0) + r"""}=""" + fm(gov1['II'][2] * 1e3 / (b * D_BANDA), 3) + r"""\MPa\ \le\ 1{,}38\cdot5{,}0=6{,}90\MPa\quad(\resultado{""" + pct(g['u1']) + r"""})\quad""" + estado(g['u1']) + r"""\\
-(2)\quad \frac{""" + fm(gov2['I'][2] * 1e3, 0) + r"""}{""" + fm(b, 2) + r"""\cdot""" + fm(D_BANDA, 0) + r"""}=""" + fm(gov2['I'][2] * 1e3 / (b * D_BANDA), 3) + r"""\MPa\ \le\ 5{,}0\cdot""" + fm(g['C1'], 2) + r"""\cdot""" + fm(g['C2'], 2) + r"""=""" + fm(pL * g['C1'] * g['C2'], 3) + r"""\MPa\quad(\resultado{""" + pct(g['u2']) + r"""})\quad""" + estado(g['u2']) + r"""
-\end{gather*}
-Unidades: N/(mm·mm) = MPa. Para que (2) verifique con Ø250 y $p_L=5{,}0$ hace falta $C_2\ge""" + fm(c2_req, 3) + r"""$, es decir clase T5 o menor ($T\le6300$\,h).
+\smallskip{\footnotesize Superíndices: A = riel A75; R = rueda.}
 
-\textbf{Material de la rueda (T.4-2.4.1.3).} El uso (2) es inversamente proporcional a $p_L$: """ + '; '.join(f"$R_m>{rm}$\\,MPa ($p_L={fm(p,1)}$): {pct(U2_PL[rm])}" for rm, p in PL_SENS) + r""". Con una rueda de más de 600\,MPa la verificación cierra con la clase T6.
-\begin{table}[H]\centering\small\caption{Por rueda y contrapeso, banda Ø""" + f"{D_BANDA:.0f}" + r""" [kN, sin $\nu$]. Uso (2) con """ + g['clase'] + r""".}
-\begin{tabular}{@{}lrrrrrrr@{}}\toprule
-Rueda & CP & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2)\\\midrule
-""" + "\n".join(filas) + r"""
-\bottomrule\end{tabular}\end{table}
-\begin{table}[H]\centering\small\caption{Uso a desgaste (2) según la clase de utilización (FEM T.2-1.3.2 y T.4-2.4.1.5), rueda """ + gov2['n'] + r""", contrapeso de 35\,kN.}
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Clase & $T$ [h] & $C_2$ & Ø250 & Ø300\\\midrule
-""" + "\n".join(tabla_T) + r"""
-\bottomrule\end{tabular}\end{table}
-\begin{figure}[H]\centering\includegraphics[width=0.85\linewidth]{uso_vs_horas.pdf}
-\caption{Uso a desgaste (2) contra las horas de traslación en la vida, con las horas de los requisitos de servicio marcadas.}\end{figure}
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$l^A$, $r^A$ & Ancho de la cabeza y radio de canto del riel & mm & DIN 536-1 tabla 1\\
+$b$ & Ancho útil de contacto, $l-\tfrac43 r$ (cabeza convexa) & mm & FEM 4-2.4.1.2\\
+$D^R$ & Diámetro de la banda de la rueda & mm & CAD (STEP 10.03)\\
+$R_m^R$ & Resistencia a la tracción de la rueda, SAE 1045 & MPa & Decisión interna (material); Shigley t.~A-20\\
+$p_L$ & Presión límite según $R_m^R$ & MPa & FEM T.4-2.4.1.3\\
+$v$, $n$ & Velocidad del puente y de giro de la rueda & m/min, rpm & Requisito R-06 (D-TR9)\\
+$T$ & Horas de traslación del puente en la vida & h & Requisitos R-01 a R-16 (D-TR9)\\
+$C_1$, $C_2$ & Coeficientes por velocidad y diámetro, y por clase de utilización & -- & FEM T.4-2.4.1.4.b y T.4-2.4.1.5\\
+$\nu$ & Factor del caso de carga (I 1,5; II 1,33; III 1,2) & -- & ISO 5049-1 §5.3\\
+$P_{min}$, $P_{max}$ & Reacción mínima y máxima de una rueda en un caso, sin $\nu$ & kN & Modelo estructural\\
+$P_{mean}$ & Carga media, $(P_{min}+2P_{max})/3$ & kN & FEM 4-2.4.1.1\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
+""", r"""
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
+""" + "".join(f"{('\\textbf{'+t+'}') if i == gob else t} & {gm['n']} & {fm(q, 2)}\\,MPa & {fm(c, 2)}\\,MPa & {fm(u, 3)} & {'\\okbox' if u <= 1 else '\\nobox'}\\\\\n"
+              for i, ((t, u), gm, q, c) in enumerate(zip(chk, (gov1, gov2), (q1, q2), (L1, L2)))) + r"""\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad, con las cargas del modelo divididas por $\nu$ (C-1). Con $\nu$ (no corresponde a FEM): desgaste """ + fm(G_NU['u2'], 2) + r""". Combinaciones de servicio S1 y S3 sin escalar: desgaste """ + fm(U2_SERV, 2) + r""".}
 
-\textbf{Control de orden de magnitud.} Presión de Hertz de la nota 2 de FEM 4-2.4.2: $\sigma_{cg}=\sqrt{0{,}35\,E\,P/(b\,D)}=\sqrt{0{,}35\cdot210\,000\cdot""" + fm(gov2['I'][2] * 1e3 / (b * D_BANDA), 2) + r"""}=""" + fm((0.35 * 210000 * gov2['I'][2] * 1e3 / (b * D_BANDA)) ** .5, 0) + r"""\MPa$ con la carga media; razonable para SAE 1045 sobre riel de grúa.
+\subsection*{Resultado}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item La rueda de SAE 1045 con banda Ø250 y $R_m=570$\,MPa verifica la carga máxima y \textbf{no verifica el desgaste} con la clase """ + g['clase'] + r""": DCR """ + fm(g['u2'], 3) + r""".
+\item Con una rueda de $R_m>600$\,MPa ($p_L=5{,}6$) el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
+\item Con $R_m=570$\,MPa el desgaste verifica hasta """ + fm(TM[D_BANDA], 0) + r"""\,h de traslación (""" + fm(TM[D_BANDA] / T_EST * 5, 1) + r""" de los 5 años de vida, FEM T.4-2.4.1.5). Se acepta el reemplazo de la rueda por desgaste antes del fin de la vida (Decisión interna D-TR65).
+\end{itemize}
+""", r"""
+\section{Demanda}
+\subsection{Clase de utilización}
+""" + paso('Horas de traslación', al(r"T=\frac{t_Z}{m_{sim}}\,M_{loc}\,N_{loc}", r"T=\frac{" + fm(_r['tZ_h'], 2) + r"\,\mathrm{h}}{" + fm(_r['rec_t'], 0) + r"\,\mathrm{t}}\cdot 48\,731\,\mathrm{t}\cdot 65", r"T=\boxed{" + fm(T_EST, 0) + r"\,\mathrm{h}}\ \Rightarrow\ \text{" + g['clase'] + "}"),
+           'Requisitos R-01 a R-16 (D-TR9); FEM T.2-1.3.2', 'Tiempo en movimiento del puente, del simulador de operación (Tercero: FLB, Rascador ST) corrido con los requisitos y escalado por tonelada: 5 años, 13 locaciones por año, 48\\,731\\,t por locación.')
+   + paso('Coeficiente de clase', al(r"C_2=\boxed{" + fm(g['C2'], 2) + "}"), 'FEM T.4-2.4.1.5', 'Clase ' + g['clase'] + '.')
+   + paso('Velocidad de la rueda', al(r"n=\frac{v}{\pi D}=\frac{" + fm(V_MAX, 0) + r"}{\pi\cdot" + fm(D_BANDA / 1000, 2) + r"}=" + fm(n_b, 1) + r"\,\mathrm{rpm}", r"C_1=\boxed{" + fm(g['C1'], 2) + "}"), 'FEM T.4-2.4.1.4.b; C-3', 'Con Ø250 y 20\\,m/min.')
+   + r"""
+\subsection{Cargas por rueda}
+""" + paso('Carga media de la rueda', al(r"P_{mean}=\frac{P_{min}+2\,P_{max}}{3}"), 'FEM 4-2.4.1.1; C-1, C-5',
+           'Por rueda y por caso, en las 7 posiciones del carro y las 2 variantes, con el contrapeso de 35\\,kN. Caso I para el desgaste; caso II para la carga máxima.', picto('P'))
+   + r"""
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2)\\\midrule
+""" + tab + r"""\bottomrule\end{tabular}\end{center}
+{\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y de desgaste.}
+""", r"""
+\section{Verificaciones}
+""" + chequeo('Carga máxima', gov1['n'] + ', caso II', f"{fm(q1, 2)}\\,MPa", f"{fm(L1, 2)}\\,MPa", g['u1'])
+   + paso('Presión media de contacto, caso II', al(r"q=\frac{P_{mean,II}}{b\,D}", r"q=\frac{" + fm(gov1['II'][2] * 1e3, 0) + r"\,\mathrm{N}}{" + fm(b, 2) + r"\cdot" + fm(D_BANDA, 0) + r"\,\mathrm{mm^2}}", r"q=\boxed{" + fm(q1, 2) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(1)', 'Lo que aprieta la rueda contra el riel con la carga más alta.', picto('b'))
+   + paso('Límite', al(r"q_{lim}=p_L\,C_{1max}\,C_{2max}=" + fm(pL, 1) + r"\cdot1{,}2\cdot1{,}15", r"q_{lim}=\boxed{" + fm(L1, 2) + r"\MPa}"), 'FEM 4-2.4.1, ec.~(1); T.4-2.4.1.3', '$p_L$ de la rueda SAE 1045 ($R_m$ 570\\,MPa).')
+   + chequeo('Desgaste', gov2['n'] + ', caso I', f"{fm(q2, 2)}\\,MPa", f"{fm(L2, 2)}\\,MPa", g['u2'])
+   + paso('Presión media de contacto, caso I', al(r"q=\frac{P_{mean,I}}{b\,D}", r"q=\frac{" + fm(gov2['I'][2] * 1e3, 0) + "}{" + fm(b, 2) + r"\cdot" + fm(D_BANDA, 0) + "}", r"q=\boxed{" + fm(q2, 2) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(2)', 'La carga de servicio que gasta la rueda.')
+   + paso('Límite', al(r"q_{lim}=p_L\,C_1\,C_2=" + fm(pL, 1) + r"\cdot" + fm(g['C1'], 2) + r"\cdot" + fm(g['C2'], 2), r"q_{lim}=\boxed{" + fm(L2, 3) + r"\MPa}"),
+          'FEM 4-2.4.1, ec.~(2)', 'Con la velocidad y las horas de la clase ' + g['clase'] + '.')
+   + r"""
+\begin{center}\includegraphics[width=0.8\linewidth]{uso_vs_horas.pdf}\end{center}
+{\footnotesize DCR a desgaste contra las horas de traslación en la vida, banda Ø250 y Ø300. El punto marca las """ + fm(T_EST, 0) + r"""\,h de los requisitos.}
 
-\textbf{Sensibilidad a la correspondencia de casos (I-5).} FEM §2-5 define casos propios para los mecanismos: el caso II de mecanismo incluye las cargas especiales (caso III estructural, LC 54--68), y el caso I incluye las reacciones transversales por el movimiento del aparato y el roce. Con LC 54--68 sumadas al caso II, (1) da """ + pct(S_U1) + r""". Con LC 42--53 sumadas al caso I (combinaciones de caso II que, según la revisión independiente, llevan esviaje y resistencia a la traslación; no cotejado), (2) da """ + pct(S_U2) + r""" """ + estado(S_U2) + r""". Con el criterio adoptado (casos estructurales I y II = casos I y II del mecanismo) el desgaste no tiene margen: si el responsable decide sumar LC 42--53 al caso I, hace falta saber el material de la rueda (S-029).
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Clase & $T$ [h] & $C_2$ & DCR Ø250 & DCR Ø300\\\midrule
+""" + tabT + r"""\bottomrule\end{tabular}\end{center}
 
-"""
-B['TABLA_RESUMEN'] = [fila(f"(1) Carga máxima, Ø{D_BANDA:.0f}", pct(g['u1']), estado(g['u1'])),
-                      fila(f"(2) Desgaste, Ø{D_BANDA:.0f}, {g['clase']}", f"{pct(g['u2'])} (rueda {gov2['n']}, CP {fm(gov2['cp'],0)} kN)", estado(g['u2'])),
-                      fila('(2) con $\\nu$ (no corresponde)', pct(G_NU['u2']), '—'), fila('(2) servicio S1/S3', pct(U2_SERV), estado(U2_SERV)),
-                      fila('Horas límite de (2)', f"Ø250: {fm(TM[D_BANDA],0)} h; Ø300: {fm(TM[D_PEST],0)} h", '—'),
-                      fila('(2) con rueda de $R_m>600$ MPa', pct(U2_PL[600]), estado(U2_PL[600]))]
-B['PENDIENTES'] = ['\\item Material o dureza de la rueda (S5): lo pide el responsable al proveedor de la testera. Define el veredicto a desgaste.',
-                   '\\item Control por Shigley §3-19 (contacto de cilindros), lado a lado (D-20): la ecuación (3-73) no se pudo leer en el .md; falta cotejarla con el PDF.',
-                   '\\item Entre ejes de la testera: 2594\\,mm en el STEP (S-023, cerrado) contra 3000\\,mm en el modelo RISA: el reparto entre las dos ruedas de una testera lo da RISA; se declara.',
-                   '\\item Interpretaciones I-2, I-5 e I-6.', '\\item Revisión independiente y revisión del responsable.']
-B['SCRIPTS'] = ['\\item \\texttt{reacciones\\_v19.py}: reacción vertical de cada rueda en las 7 corridas V19\\_V2 (bloque de reacciones).',
-                '\\item \\texttt{fem\\_rueda.py}: tablas de FEM y ecuaciones (1) y (2), con autocontrol (\\texttt{assert}).', '\\item \\texttt{calc.py}: horas, gráfico y memoria.']
-B['CHECKLIST'] = [fila('Datos cotejados', 'RISA V19\\_V2 y STEP sí; riel A75 con DIN 536-1'), fila('Cláusulas', 'FEM y DIN 536-1 leídas en la sesión'),
-                  fila('Unidades', 'Hecho'), fila('Aritmética por código', 'Hecho'), fila('Orden de magnitud', 'Hecho (Hertz, nota 2)'),
-                  fila('Revisión independiente', 'Pendiente'), fila('Supuestos', 'Hecho')]
-SUP = [dict(id='S1', dato='Horas de traslación en la vida', valor=f'{fm(T_EST,0)} h ({g["clase"]})', fuente='Requisitos D-TR9 y simulador de FLB (carpeta operacion)', impacto='Desgaste', estado='cerrado'),
-       dict(id='S2', dato='Diámetro de la banda', valor='Ø250 (pestañas Ø300)', fuente='STEP 10.03; confirmado por el responsable (9/12)', impacto='Desgaste y carga máxima', estado='cerrado'),
-       dict(id='S3', dato='Velocidad para $C_1$', valor='20 m/min', fuente='Requisito R-06 (13/12)', impacto='$C_1$', estado='cerrado'),
-       dict(id='S4', dato='Riel A75', valor='$l=75$, $r=8$ mm; grado 880', fuente='DIN 536-1:1991 tabla 1 y tabla 3; grado: responsable 14/12', impacto='$b$', estado='cerrado'),
-       dict(id='S5 (S-029)', dato='$R_m$ de la rueda', valor='570 MPa (SAE 1045)', fuente='Sin certificado', impacto='$p_L$: define el veredicto a desgaste', estado='a verificar'),
-       dict(id='S-033', dato='Estructura del reporte RISA', valor='leída por formato', fuente='supuestos.csv; la confirma el responsable en RISA', impacto='Lectura de las reacciones', estado='a verificar')]
-build(str(HERE), 'memoria-rueda-riel-puente-rev7', P, B, body, dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP)
-print(f"G_NU u1={G_NU['u1']:.3f} u2={G_NU['u2']:.3f} serv={SERV} u2serv={U2_SERV:.3f} U2_PL={U2_PL}")
-print(f"T_est={T_EST:.0f} h {g['clase']}  u1={g['u1']:.3f} u2={g['u2']:.3f} gov={gov2['n']} cp={gov2['cp']}  Tmax={TM}  c2_req={c2_req:.3f}")
+\section{Controles}
+""" + paso('Orden de magnitud: presión de Hertz', al(r"\sigma_{cg}=\sqrt{0{,}35\,E\,\frac{P}{b\,D}}=\sqrt{0{,}35\cdot210\,000\cdot" + fm(q2, 2) + "}", r"\sigma_{cg}=\boxed{" + fm((0.35 * 210000 * q2) ** .5, 0) + r"\MPa}"),
+           'FEM 4-2.4.2, nota 2', 'Con la carga media de desgaste; valor habitual para una rueda de acero sobre riel de grúa.')
+   + paso('Sensibilidad a los casos de mecanismo', al(r"\text{(1) con LC 54--68}=" + fm(S_U1, 2), r"\text{(2) con LC 42--53}=\boxed{" + fm(S_U2, 2) + "}"),
+          'FEM §2-5; C-5', 'Si los casos de mecanismo de FEM se arman con otras combinaciones del modelo: cargas especiales en el caso II, y esviaje y resistencia a la traslación en el caso I.')
+   + r"""
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
+ID & Dato & Valor adoptado & Estado\\\midrule
+\multicolumn{4}{@{}l}{Sin supuestos abiertos.}\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Certificado del material de la rueda (Proveedor): no es condición (Decisión interna D-TR65); con $R_m>600$\,MPa el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
+\item Control por Shigley §3-19 (contacto de cilindros): falta cotejar la ec.~(3-73) con el PDF.
+\end{itemize}
+"""]
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V22, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+                'memorias/rueda-riel-puente/rev-7/calc.py', '')
+vals = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Scrapper · puente recuperador, testera de 80\\,t',
+            titulo_corto='Rueda--riel del puente', rev='0', fecha='22 de diciembre de 2026', clave='')
+rc, err, ovf = documento(HERE, 'memoria-rueda-riel-puente', vals, porta, "".join(tx))
+print('pdflatex', rc, err[:3], 'overfull', ovf)
+print(f"T_est={T_EST:.0f} h {g['clase']}  u1={g['u1']:.3f} u2={g['u2']:.3f} gov={gov2['n']}  S_U1={S_U1:.3f} S_U2={S_U2:.3f}")
