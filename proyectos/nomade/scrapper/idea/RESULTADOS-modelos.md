@@ -15,7 +15,7 @@
 | UP I | Unión central inferior | 67 | 77,5 | 63,1 | 0,28 | UA-1 0,96; UA-3 0,49; NS-10 inferior 0,68 |
 | BLT + BS | Placa roscada del riel contra la testera | en cálculo | | | | NS-8 0,91; UA-5 0,85; UA-6 0,89 |
 | Base refuerzo | Base del refuerzo sobre la testera | 20 | 65,0 | 29,4 | 0,00 | UA-7 0,63 |
-| Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 49 | 76,2 | — | 0,08 | NS-7a 0,83 |
+| Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 49 | 76,2 ¹ | — | 0,08 | NS-7a 0,83 |
 | Extremo superior | Riel y montante del extremo | 44 | 75,7 | — | 0,00 | NS-7b 0,83 |
 | Nudo 1 | Cordón, montante y cartelas (NS-2) | 57 | 62,5 | — | 0,59 | NS-2 0,61 |
 | Nudo 2 | Cordón, montante y diagonales (NS-1) | 60 | 75,3 | — | 0,04 | NS-1 0,73 |
@@ -49,9 +49,13 @@
 | NC-17 (apoyo del pistón) | 15 | 77,1 | — | 4,04 | 0,78 |
 | NC-18 | 15 | 10,5 | — | 0,00 | 0,05 |
 | NC-19 | 8 | 15,1 | — | 0,00 | 0,10 |
-| UC-01 (columna sobre la testera) | 11 | 20,9 | 5,9 | 0,00 | 0,49 |
-| UC-02 (columna y larguero a la testera; en el STEP, NC-08) | en cálculo | | | | 0,54 |
+| UC-01 (columna sobre la testera) | 11 | 20,9 ¹ | 5,9 | 0,00 | 0,49 |
+| UC-02 (columna y larguero a la testera; en el STEP, NC-08) | 10 | 38,7 ¹ | 9,2 | 0,00 | 0,54 |
 | UC-03 (pie de diagonal a la testera) | 4 | 75,9 | 25,4 | 0,01 | 0,50 |
+
+¹ IDEA marca además un aviso de detalle en las soldaduras (medidas mínimas o máximas), no de resistencia. No informa el cordón. Causas probables, sin confirmar: el filete de 5 mm sobre el diafragma de 4,76 mm en las bridas del carro, y el cordón de 10 mm de largo de la chapa RP en el extremo superior.
+
+**Control de armado:** en los 37 modelos se comparó el largo de cada cordón con el del borde de su chapa (`auditar.py`). Quedan cortos solo los de borde en contacto parcial, varios ya así en los modelos originales.
 
 ## Qué falta modelar
 - **Los 20 apoyos deslizantes de la cinta:** esperan el detalle del clip comercial (D-UC2).

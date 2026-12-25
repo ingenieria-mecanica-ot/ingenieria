@@ -45,7 +45,7 @@
 | Caso conocido (voladizo): corte / giro / axil / en el plano / torsión | 1,02 / 0,86 / 0,23 / 0,45 / 2,85 % | 3 % | cumple |
 | Equilibrio | 4,3·10⁻⁷ | 0,5 % | cumple |
 | Simetría de la matriz de rigidez | 2,8·10⁻⁷ | — | cumple |
-| Malla (2,8 mm contra 2,0 mm) | mismos usos; rigidez ~1,2 % entre 4,0 y 2,0 mm | 3 % | cumple |
+| Malla (4,0, 2,8 y 2,0 mm) | uso 0,42 / 0,41 / 0,41 con 4,0 / 2,8 / 2,0 mm | 3 % | cumple |
 | Contra RISA, nudo rígido y cruz 80×80: pendiente entre momentos | 1,009 / 1,007 / 0,987 | ± 10 % | cumple |
 
 **Lectura de tensiones** (rango de tensión principal, sin factor de carga, cruz del CAD; informativa, la norma se aplica con la tensión nominal):
@@ -58,7 +58,7 @@
 | Junto al transversal | 6,6 | 4,2 |
 
 **Límites de este resultado**
-- Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). PEND_LIBRE
+- Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). Con la cara cercana suelta el uso baja a 0,34 (cruz 50×50) y 0,74 (cruz 80×80): el modelo informado queda del lado seguro.
 - La rigidez de FEA entra solo en el extremo superior de cada barra de la cruz; el inferior queda rígido, como en RISA.
 - La integración de tensiones en un corte de la chapa no cierra con la estática (momento 3,18 contra 11,24 N·m y axil 1431 contra 1643 N a 112 mm del nudo). Se atribuye a que parte de la fuerza va por los cordones, fuera del corte; no está comprobado. Los usos no dependen de esa integración: salen de las fuerzas de vínculo, que sí cierran.
 - La diferencia de perfil de la cruz central entre CAD y RISA (I-J1) sigue abierta; por eso se informan las dos.
