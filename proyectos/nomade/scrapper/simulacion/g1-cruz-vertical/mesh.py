@@ -2,6 +2,8 @@
 cordones de filete con la raiz abierta y tubo ranurado de la cruz vertical. Medidas en mm, del STEP NS-10a del 24 dic 2026 (../../idea/cad/NS-10a.json).
 Ejes: X hacia la transversal, Y hacia abajo por la columna, Z longitudinal del puente (fuera del plano de la chapa). Origen: cruce de ejes.
 Uso: python mesh.py <salida.med> <tamano fino mm> <lado del tubo> <espesor del tubo>"""
+import os
+CERCA = 'G1_LIBRE' not in os.environ                                     # G1_LIBRE=1: suelta las caras de los tramos mas cercanas al nudo (sensibilidad del vinculo)
 import json, sys
 import gmsh, numpy as np
 
@@ -45,8 +47,8 @@ r = o.fuse(V[:1], V[1:])[0]; o.synchronize(); assert len(r) == 1, f'quedaron {le
 vol = o.getMass(*r[0]); g = {'FIJO_COL': [], 'FIJO_TRA': [], 'CORTE': []}
 for _, s in gmsh.model.getEntities(2):
     x, y, z = o.getCenterOfMass(2, s); bb = gmsh.model.getBoundingBox(2, s)
-    if bb[4] - bb[1] < 1e-3 and (abs(y - 61) < 1e-3 or abs(y - 350) < 1e-3): g['FIJO_COL'].append(s)
-    elif bb[3] - bb[0] < 1e-3 and (abs(x - 67.4) < 1e-3 or abs(x - 300) < 1e-3): g['FIJO_TRA'].append(s)
+    if bb[4] - bb[1] < 1e-3 and (CERCA and abs(y - 61) < 1e-3 or abs(y - 350) < 1e-3): g['FIJO_COL'].append(s)
+    elif bb[3] - bb[0] < 1e-3 and (CERCA and abs(x - 67.4) < 1e-3 or abs(x - 300) < 1e-3): g['FIJO_TRA'].append(s)
     elif abs(np.dot([x, y], U) - SC) < 1e-3: g['CORTE'].append(s)
 for k, v in g.items(): assert v, k; gmsh.model.addPhysicalGroup(2, v, name=k)
 gmsh.model.addPhysicalGroup(3, [r[0][1]], name='SOLIDO')

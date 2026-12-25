@@ -22,7 +22,8 @@ T = [(lc, axil(lc, 'M150'), axil(lc, 'M151')) for lc in D['LC'] if CN.caso(lc) i
 sel = {}
 for f, mo in ((lambda t: t[1], 'M150.FX'), (lambda t: t[2], 'M151.FX'), (lambda t: t[2] - t[1], 'M151-M150'), (lambda t: t[2] + t[1], 'M151+M150')):
     for t in (max(T, key=f), min(T, key=f)): sel.setdefault(t, []).append(mo)
-e = lambda q, x, v: dict(barra=q, extremo=x, F=[round(v, 1), 0.0, 0.0], M=[0.0, 0.0, 0.0])
-L = [dict(nombre=f'LC{t[0]} cruce', lc=t[0], nudo='cruce', motivo=mo, barras=[e('M150', 'Begin', -t[1]), e('M150', 'End', t[1]), e('M151a', 'End', t[2]), e('M151b', 'End', t[2])]) for t, mo in sorted(sel.items())]
+e = lambda q, x, v, d: dict(barra=q, extremo=x, F=[round(float(w), 1) for w in v * d], M=[0.0, 0.0, 0.0])      # ejes globales; traccion hacia afuera del cruce
+L = [dict(nombre=f'LC{t[0]} cruce', lc=t[0], nudo='cruce', motivo=mo, barras=[e('M150', 'Begin', t[1], -a), e('M150', 'End', t[1], a), e('M151a', 'End', t[2], -b), e('M151b', 'End', t[2], b)]) for t, mo in sorted(sel.items())]
+assert all(abs(np.sum([q['F'] for q in c['barras']], 0)).max() < .5 for c in L)
 json.dump(g, open(sal / 'NC-05.json', 'w'), ensure_ascii=False, indent=0); json.dump(L, open(sal / 'cargas/NC-05.json', 'w'), ensure_ascii=False, indent=0)
 print('cruce en', c.round(1), 'angulo', round(float(np.degrees(np.arccos(abs(a @ b)))), 1), 'casos', len(L), 'axil maximo (N)', max(max(abs(t[1]), abs(t[2])) for t in T))

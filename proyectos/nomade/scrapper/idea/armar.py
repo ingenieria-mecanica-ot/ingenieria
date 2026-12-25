@@ -20,7 +20,8 @@ cruz = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] 
 def locales(m, b, nudo=(0, 0, 0)):
     """(n, vy, vz, mx, my, mz) de la API para la barra m del modelo con la accion global b sobre el nudo."""
     p = m['position']; r = [nudo[k] - p['origin'][c] for k, c in enumerate(X)]; F = b['F']; T = b['M']
-    if any(T) or m['isContinuous']: T = [u + v for u, v in zip(T, cruz(r, F))] if not m['isContinuous'] else T
+    if m['isContinuous']: s = sum(u * p['axisX'][c] for u, c in zip(r, X)); r = [u - s * p['axisX'][c] for u, c in zip(r, X)]      # la API da el origen en la punta: solo vale el corrimiento transversal
+    if any(T) or m['isContinuous']: T = [u + v for u, v in zip(T, cruz(r, F))]
     ej = [[p[a][c] for c in X] for a in ('axisX', 'axisY', 'axisZ')]
     return [sum(x * y for x, y in zip(v, u)) for v in (F, T) for u in ej]
 
