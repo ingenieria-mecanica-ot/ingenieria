@@ -38,6 +38,8 @@ def hacer(nc):
     M = {m['name']: m for m in api.req('GET', C + '/members')}; cero = dict(n=1000., vy=0., vz=0., mx=0., my=0., mz=0.)
     api.req('POST', C + '/load-effects', dict(name='prueba', active=True, isPercentage=False, memberLoadings=[dict(memberId=M[w['barra']]['id'], position=x[0], sectionLoad=cero) for w in ms for x in w['ends']]))
     t = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); api.cerrar(pid)
+    b = open(os.path.join(W, 'iom', 'Extremo superior_mat.xml'), encoding='utf-8').read(); mats = re.findall(r'<MatSteel xsi:type.*?</MatSteel>', b, re.S); u = re.findall(r'<MatSteel xsi:type.*?</MatSteel>', t, re.S)
+    hay = {re.search('<Name>(.*?)<', m)[1] for m in u}; t = t.replace(u[-1], u[-1] + ''.join(re.sub(r'<Id>\d+</Id>', f'<Id>{80 + i}</Id>', m, count=1) for i, m in enumerate(mats) if re.search('<Name>(.*?)<', m)[1] not in hay), 1)      # F-24 y F-36 para las placas
     t, espera = armar.cargas_iom(t, list(M.values()), casos); f = os.path.join(W, 'iom', nc + '_carro.xml'); open(f, 'w', encoding='utf-8').write(t)
     pid = api.importar(f); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
     C = f"{P}/connections/{api.req('GET', P + '/connections')[0]['id']}"; I = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
