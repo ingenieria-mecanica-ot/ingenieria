@@ -12,8 +12,10 @@ src, out, v23 = sys.argv[1:4]
 def uno(f):
     pos, var = re.match(r'(.+) - V24 (\w+)\.txt', os.path.basename(f)).groups()
     d = risa._parse(f); g = f'V24_{var}_{pos}.pkl'
-    pickle.dump(d, lzma.open(f'{out}/{g}.xz', 'wb', preset=2))
     a = risa._parse(f'{v23}/{pos} - V23 {var}.txt.xz')
+    # el .r3d V23 «CENTRADO Piston» quedó guardado con los ejes globales girados (z, x, y): mismo modelo y ejes locales
+    if d['N'] != a['N']: d['N'] = {k: (y, z, x) for k, (x, y, z) in d['N'].items()}; print('coordenadas giradas:', g)
+    pickle.dump(d, lzma.open(f'{out}/{g}.xz', 'wb', preset=2))
     assert a['LC'] == d['LC'] and a['N'] == d['N'] and set(a['S']) == set(d['S']), g
     assert {b: m[:2] for b, m in a['M'].items()} == {b: m[:2] for b, m in d['M'].items()}, g
     dif = {b for b in a['M'] if a['M'][b] != d['M'][b]}
