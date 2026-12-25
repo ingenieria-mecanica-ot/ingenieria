@@ -9,6 +9,7 @@ sal, h, B, tb = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), float(sys.a
 T, W, LUZ = 6.35, 6.0, .5                                              # chapa, cateto, luz de raiz que deja la chapa sin tocar el tubo
 S0, S1, SC = 118.5, 168.2, 400.0                                        # punta del tubo, borde de la chapa sobre el eje de la barra, corte
 U = np.array([.60971, .79262]); U /= np.linalg.norm(U); N = np.array([U[1], -U[0]])
+LT = json.load(open('caso.json'))['largo_cordon_tubo'][str(int(B))]
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); o = gmsh.model.occ
 
 
@@ -39,7 +40,7 @@ for z in (-1, 1):
     a, b = z * T / 2, z * (T / 2 + W)
     V += prisma([(74.3, 40, a), (74.3, 40, b), (74.3, 40 + W, a)], (50, 0, 0)) + prisma([(40, 68, a), (40, 68, b), (40 + W, 68, a)], (0, 82, 0))
     # sobre el tubo, solo donde la chapa asoma el cateto completo a los dos lados
-    for n in (-1, 1): V += prisma([barra(S0, n * B / 2, a), barra(S0, n * B / 2, b), barra(S0, n * (B / 2 + W), a)], [*((LT := json.load(open('caso.json'))['largo_cordon_tubo']) * U), 0])
+    for n in (-1, 1): V += prisma([barra(S0, n * B / 2, a), barra(S0, n * B / 2, b), barra(S0, n * (B / 2 + W), a)], [*(LT * U), 0])
 r = o.fuse(V[:1], V[1:])[0]; o.synchronize(); assert len(r) == 1, f'quedaron {len(r)} solidos sueltos'
 vol = o.getMass(*r[0]); g = {'FIJO_COL': [], 'FIJO_TRA': [], 'CORTE': []}
 for _, s in gmsh.model.getEntities(2):
