@@ -79,3 +79,17 @@ Aprobado esto, se corre primero el control de § 5, después estos tres nudos, y
 
 ## Reproducir
 `python mesh.py <STEP> <contornos.json> <malla.med> <h> <H>` con h/H de 4/32, 2,83/22,6 y 2/16. En NS-2 la malla media usa 2,8/22,6: con 2,83 un elemento curvo queda invertido y el programa la rechaza. Figura: `armado.py`.
+
+## Lectura de tensiones como IDEA StatiCa (Fede, 25 dic: investigar IDEA en lugar de CIDECT)
+
+Documentación de IDEA StatiCa leída el 25 dic 2026:
+| Tema | IDEA StatiCa | Estos modelos | Página |
+|---|---|---|---|
+| Chapas | Cáscara de 4 nodos, elementos de 10 a 50 mm | Sólidos, 3 mm en cordones y 6 mm en el resto | [malla](https://www.ideastatica.com/support-center/plate-model-and-mesh-convergence) |
+| Material | Elastoplástico, límite de 5 % de deformación plástica | Elástico lineal | [fundamentos](https://www.ideastatica.com/support-center/theoretical-background/general-theoretical-background) |
+| Cordón | Elemento elastoplástico en la garganta, unido por ecuaciones; controla el elemento más cargado, con los picos redistribuidos | Sólido propio; se lee la fuerza del cordón | [soldaduras](https://www.ideastatica.com/support-center/welds) |
+| Fatiga | Tensión nominal en una sección a 1,5 catetos del pie del cordón; el usuario la compara con la norma | Se adopta la misma sección | [fatiga](https://www.ideastatica.com/support-center/fatigue-analysis-type) |
+| Punto caliente | Declara que su modelo no sirve para eso y recomienda un submodelo aparte, de cáscara o sólidos | No se informa como verificación | [límites](https://www.ideastatica.com/support-center/limitations-for-hot-spot-stress-hss-fatigue-analysis) |
+
+Consecuencia: en fatiga se lee la tensión nominal a 1,5 catetos del pie, que es la que pide AISC 360-22 Apéndice 3. El método de punto caliente (CIDECT 8) deja de ser criterio de lectura y su diferencia en paredes de tubo queda registrada, sin resolver, en `validacion-nudo-t/`.
+A verificar: el control directo es comparar, en los tres nudos, fuerza por cordón y tensión nominal contra el modelo de IDEA con las mismas cargas.
