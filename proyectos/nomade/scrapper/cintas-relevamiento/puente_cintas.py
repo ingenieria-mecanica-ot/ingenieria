@@ -5,7 +5,6 @@ Guarda solo el ensamble general de la copia y la vista «Retorno oculto» de la 
 """
 import collections
 import hashlib
-import json
 import os
 import sys
 
@@ -14,6 +13,7 @@ import pythoncom
 from win32com.client import VARIANT
 
 from armador import arreglo, como, cp, di, exigir, matriz, planos_de
+from retorno import VISTA, ocultar_retorno
 from ucp_regenerar_util import foto, movidos, resolver
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -22,7 +22,6 @@ assert all(x.lower().startswith("c:\\ingenieria\\") for x in (PUENTE, NUEVO)), "
 MAESTRO = os.path.join(PUENTE, "10.03 - Scrapper.SLDASM")
 CINTAS = {"CT MOVIL - REAL-1": os.path.join(NUEVO, "10.07 - CT Móvil", "10.07 - CT Móvil.SLDASM"), "FLB - REV K - CT Colectora-1": os.path.join(NUEVO, "10.08 - CT Colectora", "10.08 - CT Colectora.SLDASM")}
 MOVIL, COLECTORA = CINTAS
-VISTA = "Retorno oculto"
 # relación nueva: (nombre, cinta, plano de la cinta 0 frontal 1 superior 2 lateral, relación de hoy que da la cara del puente, o plano de la otra cinta)
 RELACIONES = [("CT Colectora - altura sobre durmientes", COLECTORA, 1, "Coincident38"), ("CT Colectora - a lo largo del puente", COLECTORA, 0, "Distance1"), ("CT Colectora - a lo largo de la vía", COLECTORA, 2, "Coincident40"),
               ("CT Móvil - lateral contra el apoyo fijo", MOVIL, 0, "Coincident36"), ("CT Móvil - altura sobre el calce", MOVIL, 1, "Coincident37"), ("CT Móvil - punta contra la CT Colectora", MOVIL, 2, 0)]
@@ -46,39 +45,6 @@ def piezas(ens, raices) -> list:
 
 def lugar(c) -> tuple:
     return tuple((np.round(matriz(como("IMathTransform", c.Transform2).ArrayData)[:3], 2) + 0.0).ravel())
-
-
-def ocultar_retorno(sw) -> None:
-    """La cinta de hoy trae 208 piezas ocultas, algunas por su conjunto; la nueva las guarda en una vista aparte y deja todo visible en la principal."""
-    ruta = CINTAS[MOVIL]
-    m = como("IModelDoc2", sw.OpenDoc6(ruta, 2, 1, "", 0, 0)[0])
-    ens, cfg = como("IAssemblyDoc", m), como("IConfiguration", m.GetActiveConfiguration())
-    exigir(not resolver(ens), "livianos")
-    principal = next(v for v in cfg.GetDisplayStates() if v != VISTA)
-    if VISTA not in cfg.GetDisplayStates():
-        exigir(cfg.CreateDisplayState(VISTA), "vista nueva")
-    exigir(cfg.ApplyDisplayState(VISTA), "vista")
-    faltan = collections.defaultdict(list)
-    for r, t, visible, _ in json.load(open(MEDIDAS, encoding="utf-8"))[1]:
-        if not visible:
-            faltan[os.path.basename(r).lower()].append(np.array(t))
-    total, n, cambios = sum(map(len, faltan.values())), 0, 0
-    todas = [como("IComponent2", x) for x in ens.GetComponents(False)]
-    for c in todas:
-        L = faltan.get(os.path.basename(c.GetPathName()).lower())
-        if L:
-            t = matriz(como("IMathTransform", c.Transform2).ArrayData)
-            i = next((i for i, u in enumerate(L) if np.abs(u - t).max() < 0.01), None)
-            if i is not None:
-                L.pop(i)
-                n += 1
-                if c.Visible:
-                    c.Visible = 0
-                    cambios += 1
-    exigir(n == total == sum(c.IsHidden(False) for c in todas), f"ocultas {n} de {total}")
-    cfg.ApplyDisplayState(principal)
-    di("vista", VISTA, "| ocultas", n, "| en la principal", sum(c.IsHidden(False) for c in todas), "| guardado", m.Save3(1, 0, 0) if cambios else "sin cambios")
-    sw.CloseAllDocuments(True)
 
 
 def es_movil(nombre: str) -> bool:
@@ -115,7 +81,7 @@ def vistas(m, ens, raices) -> dict:
 
 sw, propio = cp.conectar()
 try:
-    ocultar_retorno(sw)
+    ocultar_retorno(sw, CINTAS[MOVIL], MEDIDAS)
     d, err, av = sw.OpenDoc6(MAESTRO, 2, 1, "", 0, 0)
     m, ens = como("IModelDoc2", d), como("IAssemblyDoc", d)
     exigir(err == 0 and not resolver(ens), f"abrir el puente ({err})")
