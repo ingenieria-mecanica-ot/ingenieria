@@ -86,7 +86,7 @@ def corregir(d, pos, var, Kf, sec, hist):
                 if N[k][1] < N[c][1]: continue
                 e = 0 if d['M'][m][0] == k else 4; s = 1 if e == 0 else -1; x, y, z, L = ND.ejes(d, m); B = np.array([x, y, z]); il = d['LC'].index(lc)
                 f = {q: s * np.r_[B @ v[k][:3] / 1e3, B @ v[k][3:] / 1e6] for q, v in sal.items()}; r = np.array(d['S'][m][il, e], float)
-                hist.append((pos, k, lc, r.copy(), f['ref'], f['fea'])); dv = f['fea'] - f['ref']; dv[0] = 0; d['S'][m] = np.array(d['S'][m], float); d['S'][m][il, e] = r + dv; d['E'][lc, m, 'IJ'[e // 4]] = np.array(d['E'][lc, m, 'IJ'[e // 4]], float) + dv
+                g = f['fea'].copy(); g[0] = r[0]; hist.append((pos, k, lc, r.copy(), f['ref'], f['fea'], np.r_[B.T @ g[:3] * s * 1e3, B.T @ g[3:] * s * 1e6])); dv = f['fea'] - f['ref']; dv[0] = 0; d['S'][m] = np.array(d['S'][m], float); d['S'][m][il, e] = r + dv; d['E'][lc, m, 'IJ'[e // 4]] = np.array(d['E'][lc, m, 'IJ'[e // 4]], float) + dv
     return d
 
 
@@ -105,12 +105,17 @@ if __name__ == '__main__':
     Kf, eq, sim = K_fea(sys.argv[1]); sec = {'80': (80, 6.35), '50': (50, 4.75)}[sys.argv[2]]; H = []; R = {}
     print(f'equilibrio {eq:.1e}  simetria de K {sim:.1e}'); kv = viga(SC, *sec)[6:, 6:]; print('K FEA / K del tubo solo en el mismo largo, diagonal:', np.round(np.diag(Kf) / np.diag(kv), 3))
     with ProcessPoolExecutor(2) as ex:
-        for q, h in ex.map(variante, [(v, Kf, sec, 'solo-control' in sys.argv) for v in ('V23_Tensores', 'V23_Piston')]):
-            H += h
+        for v, (q, h) in zip(('V23_Tensores', 'V23_Piston'), ex.map(variante, [(v, Kf, sec, 'solo-control' in sys.argv) for v in ('V23_Tensores', 'V23_Piston')])):
+            H += [(*x, v) for x in h]
             for k, r in q.items():
                 if k not in R or r['U'] > R[k]['U']: R[k] = r
     if R:
         base_ = json.load(open(PU / 'fatiga_nudos_con_M.json'))['J1']['chequeos']; sinM = json.load(open(PU / 'fatiga_nudos.json'))['J1']['chequeos']
         for k, r in R.items(): print(f"{k:28s} con M de RISA {base_[k]['U']:.2f}  con FEA {r['U']:.2f} (rango {r['dS']:.0f} MPa, {r['cat']}, {r['nudo']})  sin M {sinM[k]['U']:.2f}")
+    if R:                                                                  # los dos estados que dan el rango en el final del tubo, para la imagen de tensiones: fuerza y momento en el corte, ejes de FEA
+        w = max((r for k, r in R.items() if 'whitmore' in k), key=lambda r: r['U']); est = []
+        for q in (w['hi'], w['lo']):
+            c = [h for h in H if h[0] == q['pos'] and h[2] == q['lc'] and h[7] == w['var']]; est.append((q, [(h[1], h[6]) for h in c]))
+        json.dump(dict(nudo=w['nudo'], var=w['var'], U=w['U'], dS=w['dS'], estados=[dict(q, barras=[(n, list(v)) for n, v in b]) for q, b in est]), open(AQUI / f'resultados/estados_{Path(sys.argv[1]).stem[11:]}.json', 'w'), indent=0)
     a = np.array([h[3] for h in H]); r = np.array([h[4] for h in H]); f = np.array([h[5] for h in H])
     for i, n in ((3, 'T'), (4, 'My'), (5, 'Mz')): print(n, 'RISA contra marco de referencia: pendiente', round(np.polyfit(r[:, i], a[:, i], 1)[0], 3), 'corr', round(np.corrcoef(r[:, i], a[:, i])[0, 1], 4), ' FEA/referencia', round(np.polyfit(r[:, i], f[:, i], 1)[0], 3), ' max |RISA|', round(abs(a[:, i]).max(), 3), 'kN m', ' nudos', len({h[1] for h in H}))
