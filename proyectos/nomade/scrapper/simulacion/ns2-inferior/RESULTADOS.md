@@ -201,7 +201,8 @@ Memoria / FEA por grupo. Sin momentos: metal base de la chapa de la diagonal con
 - Causas de § 5.3.
 - Si la fuerza interna entre los dos cordones debe contarse en la verificación: decide el responsable.
 - Diferencia con IDEA en el cordón de la transversal.
-- Flexión de la pared del tubo junto a la punta de la chapa (`LECTURA.md` § 4).
+- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico por norma (0,48). A fatiga no está verificada.
 
 ## 7. Cómo se repite
+Imágenes: `estados_post.py`, `post_campos.py` (LaurusFede) y `post_imagenes.py`; están en `imagenes/`.
 `correr.sh` (LaurusFede), `equilibrio.py`, `comparar.py` por malla, `corte_anillos.py`, `informe.py`, `contra_idea.py`; `detalle.py` abre un caso.
