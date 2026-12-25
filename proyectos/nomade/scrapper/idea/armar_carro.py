@@ -55,7 +55,7 @@ def hacer(nc):
     mw = (api.req('GET', P + '/materials/welding') or [api.req('POST', P + '/materials/welding', dict(mprlName='E70xx'))])[0]['id']
     pco = json.loads(json.dumps(PL['weld'][0])); pco['weld']['materialId'] = mw; PL['cut'][0]['websWeld'].pop('materialId', None); bridas.ids.clear()
     for w in ms:
-        if 'contra' in w: corte(C, f"Corte {w['barra']}", I[w['barra']]['id'], dict(kind='member', memberId=I[w['contra']]['id']), w['filete'], cuttingMethod='boundingBox', extendMember=False)
+        if 'contra' in w: corte(C, f"Corte {w['barra']}", I[w['barra']]['id'], dict(kind='member', memberId=I[w['contra']]['id']), w['filete'], cuttingMethod='surface', extendMember=False)
     pid_ch = {}; chs = {q['name']: q['id'] for q in api.req('GET', C + '/operations/stiffening-plate')}
     for c in g['chapas']:
         pid_ch[c['ranura']] = i = chs[f"{c['nombre']} {c['ranura']}"], c
