@@ -142,6 +142,10 @@ for d_, tg in gmsh.model.getPhysicalGroups(2):
             uvw, w_ = gmsh.model.mesh.getIntegrationPoints(et, 'Gauss4'); _, det, x = gmsh.model.mesh.getJacobians(et, uvw, f)
             dA = det * np.tile(w_, len(det) // len(w_)); x = np.reshape(x, (-1, 3)); A += dA.sum(); S1 += dA @ x; S2 += (x * dA[:, None]).T @ x
     c_ = S1 / A; SEC[gmsh.model.getPhysicalName(2, tg)[2:]] = dict(area=A, centro=c_.tolist(), S=(S2 - A * np.outer(c_, c_)).tolist(), plano=int(np.argmax(np.abs(C[gmsh.model.getPhysicalName(2, tg)[2:]][1]))))
+et, _, con = gmsh.model.mesh.getElements(3); assert list(et) == [11]; tag, xyz, _ = gmsh.model.mesh.getNodes(); pos = np.zeros(int(max(tag)) + 1, int); pos[tag.astype(int)] = np.arange(len(tag))
+eti = {}
+for i_, k in enumerate(noms): eti.update(dict.fromkeys(gmsh.model.mesh.getElements(3, g[k][0])[1][0].tolist(), i_))
+np.savez('malla.npz', x=xyz.reshape(-1, 3), con=pos[np.reshape(con[0], (-1, 10)).astype(int)], pieza=[eti[e] for e in gmsh.model.mesh.getElements(3)[1][0].tolist()], nombres=noms)
 json.dump(SEC, open('secciones.json', 'w'), indent=1)
 gmsh.write(SAL); print(json.dumps(dict(h=h, H=H, nodos=len(gmsh.model.mesh.getNodes()[0]), tetraedros=len(q), calidad_min=round(float(q.min()), 3), malos=int((q < .1).sum()), volumen_chapas_vs_step=VC, largos_tubo_chapa=LARGOS,
                                     secciones=info, area_pegada=AREA)))
