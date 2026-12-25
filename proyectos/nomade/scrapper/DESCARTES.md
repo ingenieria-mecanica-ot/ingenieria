@@ -128,22 +128,12 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Carro: 1 motor por testera, misma X y Z opuestas | No verifica la adherencia: rueda motriz del riel z = −750 con 8 kN, μ 0,253–0,288 > 0,25 en traslación; frenos al excavar 0,96–1,91 (14 dic). |
 | Carro: frenos al excavar contando solo los 2 del lado +750 con F_E/2 (232 N·m) y giro sumando valores absolutos (3,93 kN) | Revisión independiente (14 dic): no es conservador; riel por riel da 584 N·m y el giro con signo 5,49 kN (D-TR20 actualizada). |
 
-## Unión cinta–puente: espesores
+## Unión cinta–puente y bulones del puente
 | Descartado | Motivo |
 |---|---|
 | Asiento y chapa vertical ½″ en los 20 deslizantes (D-75) | Sobrados con la grapa: pasan a ¼″ y ⅜″ (D-99, costo) |
 | Chapa vertical ¼″ en los deslizantes | Fatiga del pie de los filetes G8 = 1,25 |
 | Grapa ⅜″ | El filete de 8 (mín. por el suplemento ¾″) no entra en el borde de 9,5 (máx. t − 2) |
-| Tope-grapa con 2 M12 y caras granalladas (μ 0,5, ISO t.12; 24 agujeros, rozamiento 0,72) | Verificaba, pero suma el granallado: se mantienen 3 M12 sin tratamiento (Fede, 15 dic) |
-| Tope-grapa con 2 M12 sin tratamiento | Rozamiento 1,19 |
-| Tope-grapa con M16 | Borde mínimo 22 (AISC J3.4M) lleva la chapa a 44 de alto, sobre la pestaña de la rueda (42,75) |
-| Chapas del tope-grapa cortadas del tubo 120×120×6,35 (Fy 205) | Flexión de la chapa 0,99 y fatiga del filete 1,23 |
-| Topes ⅝″ con un solo filete exterior (6) | Con AISC J2.2b(c) en las puntas y brazo e = b no verifica (AISC 1,04, fatiga 1,72–2,15). Reemplazado por filete perimetral (D-TR35). | 15 dic 2026 |
-| Tope cuadrado 1″ | No entra sobre el ala del HEB (31,4 mm libres) y suma costo y peso (Fede, 15 dic). | 15 dic 2026 |
-| Topes ⅝″ con filete perimetral (exterior 6, interior 5, luz 6) | El filete interior queda en el camino de la barra: la barra apoya primero sobre la soldadura y la levanta (revisión independiente, 15 dic). Reemplazado por bisel HV exterior (D-TR35). | 15 dic 2026 |
-| D-TR34: fatiga del filete del tope ⅝″ con K3 | Reemplazada por D-TR35/D-TR36: el tope ya no lleva filete longitudinal (bisel HV, caso 451 K4). | 15 dic 2026 |
-| Topes ⅝″ con bisel HV de 12,9 mm (talón 3) | Verificaba (fatiga del bisel 0,40), pero exige más amolado y soldadura. Reemplazado por bisel de 10 mm (D-TR37, fatiga 0,66). Bisel de 9 mm: 0,81, sin margen. | 15 dic 2026 |
-| Topes ⅝″ con bisel HV de 10 mm de un solo lado (D-TR37) | Verificaba (fatiga 0,66), pero el comentario de AISC 360-22 J2.1b desaconseja el bisel parcial de un lado con giro sobre el pie, y el talón de 5,9 no cumple la «K-weld» de la ISO t.9. Reemplazado por el doble bisel de 6,5 (D-TR39, 15 dic). |
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 | M20×60 10.9 en todo el puente, con agujeros sin rosca en la testera (D-21) | D-114 (Fede, 15 dic): M20×45 en las bridas, M20×50 en el empalme del riel y M20×60 en las pasantes, EN 14399-4. El ×60 obligaba a agujerear la testera y su caña lisa hace tope en las chapas roscadas |
 | Mantener la grapa y pausar la antivibración de los deslizantes (D-UC1, 22 dic) | D-UC2 (Fede, 25 dic): se usará un clip comercial |
@@ -153,9 +143,28 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Descartado | Motivo |
 |---|---|
 | Tubos sin costura IRAM-IAS U 500-218:2004 grado I (Fy 205, Fu 310), parte de tubos de D-94 | D-119 (Fede, 18 dic): los tubos son con costura, desde chapa laminada en caliente; rige IRAM-IAS U 500-2592 TE-20 |
+
 ## Carro: regulación de la punta del redler (Fede, 18 dic, D-CR3)
+| Descartado | Motivo |
+|---|---|
 | Rev. 1 (pivote arriba, colisos y tornillos abajo), E (corredera ±65), E+ (ventana larga ±104), F (gato de husillo ±156), H (traslación con guías ±100), B (lainas ±43), C (tensor ±43, pivote arriba) | El pivote va en el agarre inferior y se regula en el superior (D-CR1 corregida 17 dic). Quedan pistón y tensores, y A (colisos + empuje) como única mecánica. Siguen en el selector del visor del artefacto como «Descartadas 18/12». |
-- **Garra del puente: montura de dos mordazas en J con bulón M20 transversal al riel (15 dic).** Descartada por la revisión independiente: el bulón atraviesa la mordaza por el canto (agujero de 22 en chapa de 25,4: 1,7 mm de pared), no es fabricable; además faltaba el equilibrio del momento de cada mordaza. Se rehace con el agujero perpendicular a la chapa (bulón paralelo al riel).
+
+## Traslación, riel y topes del carro (14–22 dic)
+| Descartado | Motivo |
+|---|---|
+| Tope-grapa con 2 M12 y caras granalladas (μ 0,5, ISO t.12; 24 agujeros, rozamiento 0,72) | Verificaba, pero suma el granallado: se mantienen 3 M12 sin tratamiento (Fede, 15 dic) |
+| Tope-grapa con 2 M12 sin tratamiento | Rozamiento 1,19 |
+| Tope-grapa con M16 | Borde mínimo 22 (AISC J3.4M) lleva la chapa a 44 de alto, sobre la pestaña de la rueda (42,75) |
+| Chapas del tope-grapa cortadas del tubo 120×120×6,35 (Fy 205) | Flexión de la chapa 0,99 y fatiga del filete 1,23 |
+| Topes ⅝″ con bisel HV de 10 mm de un solo lado (D-TR37) | Verificaba (fatiga 0,66), pero el comentario de AISC 360-22 J2.1b desaconseja el bisel parcial de un lado con giro sobre el pie, y el talón de 5,9 no cumple la «K-weld» de la ISO t.9. Reemplazado por el doble bisel de 6,5 (D-TR39, 15 dic). |
+
+| Decisión reemplazada | Qué era | Motivo |
+|---|---|---|
+| Topes ⅝″ con un solo filete exterior (6) | Con AISC J2.2b(c) en las puntas y brazo e = b no verifica (AISC 1,04, fatiga 1,72–2,15). Reemplazado por filete perimetral (D-TR35). | 15 dic 2026 |
+| Tope cuadrado 1″ | No entra sobre el ala del HEB (31,4 mm libres) y suma costo y peso (Fede, 15 dic). | 15 dic 2026 |
+| Topes ⅝″ con filete perimetral (exterior 6, interior 5, luz 6) | El filete interior queda en el camino de la barra: la barra apoya primero sobre la soldadura y la levanta (revisión independiente, 15 dic). Reemplazado por bisel HV exterior (D-TR35). | 15 dic 2026 |
+| D-TR34: fatiga del filete del tope ⅝″ con K3 | Reemplazada por D-TR35/D-TR36: el tope ya no lleva filete longitudinal (bisel HV, caso 451 K4). | 15 dic 2026 |
+| Topes ⅝″ con bisel HV de 12,9 mm (talón 3) | Verificaba (fatiga del bisel 0,40), pero exige más amolado y soldadura. Reemplazado por bisel de 10 mm (D-TR37, fatiga 0,66). Bisel de 9 mm: 0,81, sin margen. | 15 dic 2026 |
 | D-TR44 (15 dic) | Topes ⅝″ en pares cada 500 mm desde 150 mm de la junta central, tope-grapas en 150, 5150 y 10 650 | Reemplazada por D-TR46 (15 dic): cotas distintas en cada punta rompían el patrón; Fede pidió un solo patrón desde la mitad y paso de 1000 mm. El paso de 500 no salía de ningún cálculo. |
 | D-TR45 (15 dic) | Garra del puente colgada de un bulón M20 con buje en ranura, roscado en placa F-36 de 1¼″ soldada al frente de la testera; C de PL 1″ 140 × 129 | Rechazada por Fede (15 dic): demasiado grande y «no se permiten bujes». La garra se mueve con la testera, guiada por las pestañas: no necesita flotar. Reemplazada por D-TR47. |
 | D-TR46 (15 dic) | Patrón de 1000 mm desde la mitad (5450) de una media barra de 10 900; tope-grapas en 450, 5450 y 10 450 | Reemplazada por D-TR48 (16 dic): el CAD del responsable fija la media barra en 10 800 y el patrón en 1212,5 mm con tope-grapas en 250, 5400 y 10 550. |
@@ -168,3 +177,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Cargas RISA V19_Roz en traslación (D-TR31) y punta apoyada en las garras (D-TR42) | 7 posiciones, carro anterior, BLC 25 = 22,5 kN por punta | Reemplazadas por D-TR61 (22 dic): RISA V22 con el carro nuevo y la punta sin apoyar (D-CR7). |
 | Garra del carro PL 1″ con patín de 500 (15 dic) | Gancho dimensionado para 44,8 kN | Reemplazada por D-TR63 (22 dic): con V22 el tiro es de 4,4 kN. |
 | Riel ASCE 50, 55 o 60 con clip soldable en el carro (D-TR64, 22 dic) | Reemplazar la barra □2¼″ sobre el HEB 120 | Descartado por Fede (22 dic): ningún clip relevado entra en el ala de 120 mm; con placas soldadas la fatiga da 1,56 y 1,02 y la garra choca. Memoria `riel-asce-carro/rev-0`. |
+
+- **Garra del puente: montura de dos mordazas en J con bulón M20 transversal al riel (15 dic).** Descartada por la revisión independiente: el bulón atraviesa la mordaza por el canto (agujero de 22 en chapa de 25,4: 1,7 mm de pared), no es fabricable; además faltaba el equilibrio del momento de cada mordaza. Se rehace con el agujero perpendicular a la chapa (bulón paralelo al riel).
