@@ -43,7 +43,7 @@
 | NC-11 | 16 | 57,8 | — | 0,00 | 0,33 |
 | NC-12 | 17 | 66,6 | — | 0,00 | 1,01 a fatiga: no verifica |
 | NC-13 | 19 | 55,4 | — | 0,00 | 0,40 |
-| NC-14 (pivote del redler) | en cálculo | | | | 5,43 en el pasador; 2,79; 1,06 a fatiga: no verifica |
+| NC-14 (pivote del redler) | **18: no verifica.** IDEA llega a aplicar el 84,0 % de la carga (LC14) | 86,6 | — | 86,5, límite 5 | 5,43 en la placa EN2 (no modelada), 2,79 en la placa EN1 y 1,06 a fatiga: no verifica |
 | NC-15 | 5 | 75,0 | — | 0,00 | 0,43 |
 | NC-16 | 12 | 80,2 | — | 2,24 | 0,57 |
 | NC-17 (apoyo del pistón) | 15 | 77,1 | — | 4,04 | 0,78 |
