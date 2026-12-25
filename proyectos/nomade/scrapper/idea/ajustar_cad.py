@@ -35,7 +35,7 @@ def glob(q):
     return P, O, x, y
 
 
-def ajustar(C, archivo, omitir=(), inicio=None):
+def ajustar(C, archivo, omitir=(), inicio=None, rala=False):
     """inicio: {barra: (distancia mm, x del nudo m)} cuando el modelo tiene dos nudos y las puntas no se leen por direccion."""
     cad = json.load(open(archivo)); M = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
     err, Qs = giro(cad, M)
@@ -63,6 +63,8 @@ def ajustar(C, archivo, omitir=(), inicio=None):
         op = [(dist(med(P), med(v)), v, c) for c in cad['chapas'] for v in [[ap(Q, p) for p in c['v']]] if abs(dot(ap(Q, c['normal']), n)) > .999 and abs(c['t'] - q['thickness'] * 1e3) < .1]
         if not op or min(op, key=lambda o: o[0])[0] > 60: av.append(q['name'] + ': sin chapa en el CAD'); continue
         k = len(P); d0, V, c = min(op, key=lambda o: (len(o[1]) != k and o[0] > 0, o[0]))
+        # la chapa lateral del riel (R-ALA) esta en el modelo entre las alas, 5,2 mm mas adentro que en el CAD (S-ID1): el borde de la cartela la sigue
+        V = [[p[0], p[1] * 61.18 / 66.35 if abs(abs(p[1]) - 66.35) < .6 else p[1], p[2]] for p in V] if rala else V
         if len(V) != k: av.append(f"{q['name']}: {k} vertices, en el CAD {len(V)}"); continue
         sep = dot([a - b for a, b in zip(V[0], O)], n); fuera = min(abs(sep - c['t'] / 2), abs(sep + c['t'] / 2))
         W = min(([V[(s * i + j) % k] for i in range(k)] for s in (1, -1) for j in range(k)), key=lambda W: sum(dist(a, b) for a, b in zip(P, W)))
