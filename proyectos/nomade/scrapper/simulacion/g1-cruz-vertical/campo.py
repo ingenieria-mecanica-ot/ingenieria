@@ -35,5 +35,7 @@ for n, c in (('costados del tubo', (abs(abs(w) - B2 - d) < 1.5) & (s > 118.5) & 
 print('nominal en el final del tubo (ancho de Whitmore):', round(E['dS'], 1), 'MPa')
 import pyvista as pv
 pv.OFF_SCREEN = True; g = pv.from_meshio(m); g.point_data.clear(); g['Rango de von Mises [MPa]'] = vm; f = g.extract_surface(nonlinear_subdivision=0, algorithm='dataset_surface')
-p = pv.Plotter(off_screen=True, window_size=(1600, 1100)); p.set_background('white'); p.add_mesh(f, scalars='Rango de von Mises [MPa]', clim=(0, 60), cmap='viridis', scalar_bar_args=dict(color='black', title_font_size=26, label_font_size=22, vertical=False)); C = U * 90
-p.camera.position = tuple(C + np.array([-120, 160, 430])); p.camera.focal_point = tuple(C); p.camera.up = (0, -1, 0); p.camera.zoom(1.25); p.screenshot(sys.argv[2])
+p = pv.Plotter(off_screen=True, window_size=(1600, 1200)); p.set_background('white'); C = U * 100
+p.add_mesh(f, scalars='Rango de von Mises [MPa]', clim=(0, 30), cmap='turbo', n_colors=12, lighting=False, show_scalar_bar=False); p.add_mesh(f.extract_feature_edges(25), color='black', line_width=1.5)
+p.add_scalar_bar('Rango de von Mises [MPa], sin factor de carga (rojo: 30 o mas)', color='black', title_font_size=26, label_font_size=24, vertical=False, width=.7, height=.07, position_x=.15, position_y=.02, n_labels=7, fmt='%.0f')
+p.camera.position = tuple(C + np.array([-120, 160, 430])); p.camera.focal_point = tuple(C); p.camera.up = (0, -1, 0); p.camera.zoom(1.0); p.screenshot(sys.argv[2])
