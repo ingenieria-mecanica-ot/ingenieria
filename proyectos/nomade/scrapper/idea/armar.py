@@ -42,7 +42,7 @@ def cargas_iom(t, miembros, casos):
             L = []
             for c in casos:
                 b = [b for b in c['barras'] if b['barra'] == m['name'] and b['extremo'] == ex]
-                L.append(locales(m, b[0]) if b else [0] * 6)
+                L.append(locales(m, b[0], (b[0].get('xn', 0), 0, 0)) if b else [0] * 6)
             v[ex] = [[(s if ex == 'End' else -s) * q for s, q in zip(SG, l)] for l in L]; espera[m['name'], ex] = L
         ps = (('0.4999999', 'Begin'), ('0.5000001', 'End')) if m['isContinuous'] else (('0', 'End'), ('1', 'End'))
         bl += f"<ResultOnMember><Member><MemberType>Member1D</MemberType><Id>{ids[m['name']]}</Id></Member><ResultType>InternalForces</ResultType><LocalSystemType>Principle</LocalSystemType><Results>" + ''.join(seccion(p, v[e]) for p, e in ps) + '</Results></ResultOnMember>'
