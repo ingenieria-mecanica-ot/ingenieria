@@ -55,8 +55,8 @@ La columna «sin luz» es penetración completa (quinto argumento de `mesh.py` =
 - **NS-1 y NS-10:** el cordón es un perfil HEB 120, no un tubo. Fuera de alcance.
 - **NS-2:** el larguero 120×120×6,35 (2γ 18,9) y la columna 50×50×4,75 (β 0,42, τ 0,75) entran en los números, pero las cartelas toman parte de la fuerza. La fórmula es de un nudo sin cartelas.
 - **Control que sí corresponde:** punta de una chapa soldada a lo largo de otra, que es el caso IIW XIII-2650-16 (`../validacion-iiw/`).
-- **Sin cubrir por ninguno de los dos:** pared de un tubo que flexiona porque una cartela tira de ella. **Abierto.**
+- **Pared de un tubo de la que tira una cartela:** comparada en `../validacion-nudo-k/`. **Abierto** a 10 %.
 
-Literatura encontrada, leída sólo en el resumen:
-- Matti y Mashiri, 2021, doi 10.1177/13694332211049994: ensayos con galgas de nudos en T de tubos cuadrados a tracción. Acceso pago.
-- Ladendorf y otros, 2024, doi 10.1016/j.prostr.2024.03.065: fatiga de cartelas en nudos en K de tubos rectangulares y circulares. Acceso abierto, pero el sitio no entregó el texto a la lectura automática.
+Literatura encontrada, estado de lectura en cada una:
+- Matti y Mashiri, 2021, doi 10.1177/13694332211049994: ensayos con galgas de nudos en T de tubos cuadrados a tracción. Acceso pago; leído sólo el resumen.
+- Ladendorf y otros, 2024, doi 10.1016/j.prostr.2024.03.065: fatiga de cartelas en nudos en K de tubos rectangulares y circulares. Leído completo; ver `../validacion-nudo-k/`.
