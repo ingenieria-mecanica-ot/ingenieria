@@ -60,4 +60,4 @@ Los límites marcados «propio» no tienen fuente: se proponen acá.
 1. La fuerza leída entra en la misma fórmula de la memoria y da un uso nuevo.
 2. Se muestran lado a lado: memoria, FEA estado 1, FEA estado 2 e IDEA StatiCa.
 3. Diferencia de más de 10 % (límite propio) en un cordón o chapa con uso mayor que 0,2: se busca la causa antes de seguir con otro nudo.
-4. Uso mayor que 1: se informa como «No verifica», con alternativas. El puente no se cambia (D-140).
+4. Uso mayor que 1: se informa como «No verifica» y decide el responsable. El puente no se cambia (D-140).
