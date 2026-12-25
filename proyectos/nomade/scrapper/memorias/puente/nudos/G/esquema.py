@@ -128,6 +128,8 @@ def vista_trans():
     o.append(lbl((-30, 10), (110, 30), 'R-AL'))
     o.append(lbl((-230, 20), (-300, 60), 'transversal 80'))
     o.append(lbl((-140, -60), (-300, -40), 'G7'))
+    o.append(poly([(40, -225.5), (140, -225.5), (140, -231.9), (40, -231.9)], 'chapa vista'))      # nervio D-130
+    o.append(lbl((130, -228.7), (260, -185), 'nervios 25$\\times$6,35'))
     o.append(lbl((60, -300), (260, -300), 'G6 (N43, N47)'))
     o.append(lbl((-20, -440), (-160, -470), 'columna 80'))
     o.append(lbl((-230, -300), (-330, -300), 'cruz vertical 80'))
@@ -166,9 +168,9 @@ def figura():
     fig = lambda body, cap, lab: (r"\begin{figure}[H]\centering" + "\n" + body + "\n" + rf"\caption{{{cap}}}\label{{{lab}}}\end{{figure}}" + "\n")
     nota = (r' Cotas en mm desde bordes de pieza; geometría del STEP. Soldaduras: símbolo ISO 2553, sistema A ($z$ = cateto; a la '
             r'derecha, largo del filete; doble triángulo: filete en las dos caras de la chapa; círculo: todo alrededor).')
-    return (fig(vista_long(), 'Nudo G, elevación en el plano del alma del riel (chapa G9).' + nota, 'fig:esqG1') +
-            fig(vista_trans(), 'Nudo G, corte transversal por el eje de la columna (chapas G7 y G6; G6 y el refuerzo solo en N43 y N47).' + nota, 'fig:esqG2') +
-            fig(vista_planta(), 'Nudo G, planta por el eje del riel (chapa G5).' + nota, 'fig:esqG3'))
+    return (fig(vista_long(), 'Nudo NS-7, elevación en el plano del alma del riel (chapa G9).' + nota, 'fig:esqG1') +
+            fig(vista_trans(), 'Nudo NS-7, corte transversal por el eje de la columna (chapas G7 y G6; G6 y el refuerzo solo en N43 y N47).' + nota, 'fig:esqG2') +
+            fig(vista_planta(), 'Nudo NS-7, planta por el eje del riel (chapa G5).' + nota, 'fig:esqG3'))
 
 
 if __name__ == '__main__':

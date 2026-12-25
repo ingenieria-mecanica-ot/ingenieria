@@ -72,7 +72,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.3. Primero la verificación analítica completa por norma. Después, si corresponde, FEA o CFD.
 6.4. Si la norma da curvas o tablas, el entregable incluye el gráfico con los puntos verificados marcados.
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
-6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector.
+6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
 6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
 
@@ -188,6 +188,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 22 dic 2026 | §6.6: cuerpo libre por pieza y reparto único para toda la unión; fatiga después de la resistencia, con `fatiga.md` de la skill `verificacion-uniones`. Pedido de Fede (22 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |
 | 2.0 (agregado) | 22 dic 2026 | §7.5 y §12: estándar de simulación FEA y CFD con software libre y procedimiento con IA (`herramientas/simulacion/`); Code_Saturne y SALOME_CFD entran en evaluación. |

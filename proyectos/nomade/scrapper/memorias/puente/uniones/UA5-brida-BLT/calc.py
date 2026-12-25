@@ -2,7 +2,7 @@
 
 Unidades: N, mm, MPa internamente; kN y kN·m en los reportes. Esfuerzos de RISA tal cual (D-46), ×ν (D-65/D-66).
 Rige AISC 360-22 (D-97/D-98) para resistencias; ISO 5049-1:1994 de control (×ν contra resistencia sin dividir) y
-para la fatiga (§7, clase C). Geometría medida del STEP del 7 dic 2026 (ver GEOM).
+para la fatiga (§7, clase C). Geometría medida del STEP del 24 dic 2026 (ver GEOM).
 Uso: python3 calc.py  -> escribe resultados.json (lo lee memoria.py).
 """
 import json, math, sys
@@ -31,8 +31,8 @@ G = dict(
             (-46.27, -107.5), (46.27, -107.5), (-46.27, 107.5), (46.27, 107.5)],
     # cordón 120×120: eje y_STEP −975 (12,5 mm debajo del centro del grupo)
     eje_cordon=(-750.0, -975.0),
-    # bulón M20×45 10.9 EN 14399-4 (HV) + arandela EN 14399-6 (4,1 mm); cabeza en z −10167,05 (D-114)
-    d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.1, t_web=15.9,
+    # bulón M20×45 10.9 ISO 7412 + arandela ISO 7416 (4,1 mm); cabeza en z −10167,05 (D-114)
+    d=20.0, P=2.5, As=245.0, L_bulon=45.0, t_arand=4.0, t_web=15.9,
     # cartelas (½″): G1 horizontal (cruz de piso), G2 vertical (Pratt). Borde soldado a G en z −10183,55
     # tramo del borde de cada cartela que apoya sobre G (G1 sobresale de G hasta x −526,89; G2 hasta y −669,98)
     G1=dict(t=12.7, y=-975.0, x=(-680.0, -600.0), x_fin=-526.89),
@@ -46,7 +46,9 @@ FY_UT, FU_UT = 345.0, 490.0                 # IRAM-IAS U 500-503:2012 t.1, F-36,
 RM_B, RM_B_MAX, RP_B = 1000.0, 1200.0, 900.0  # ISO 5049-1 t.16 (nota): clase 10.9
 FNT, FNV = 0.75 * RM_B, 0.450 * RM_B        # AISC t.J3.2, "threaded parts" (I-UA5-01), rosca en el plano de corte
 PHI = 0.75
-F_PRE = 155.0e3                             # precarga ISO 5049-1 t.14/t.16, M20 (Decisión interna, 9 dic)
+TB, DU = 179.0e3, 1.13                      # pretensado mínimo AISC 360-22 t.J3.1M, M20 grupo 150 (D-126); Du de J3.9
+F_PRE = 155.0e3                             # fuerza de cálculo ISO 5049-1 t.14 (solo control)
+T_ALMA = 15.9                               # alma de la testera, CAD
 MU = 0.30                                   # AISC J3.9 clase A; ISO t.12 superficie simplemente preparada (S-UA5-02)
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}   # ISO t.13
 H_W = 8.0                                   # filete base–testera (cateto) adoptado
@@ -163,7 +165,12 @@ def lc_borde(px, py, dirx, diry, otros):
 # ------------------------------------------------------------------ flexión de la placa G
 BT = 120.0                                   # cordón 120×120
 EJE_V = G['eje_cordon'][1] - G['C'][1]       # eje del cordón respecto del centro del grupo (−12,5)
-RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54))   # cartela que cruza la línea y su altura en z [mm]
+# Nervio BLT-G3 (D-136): chapa ½″ F-24 de 60 × 120, una bajo el cordón y otra en su cara exterior, en los ejes del cordón. Esquina
+# interior recortada 15 mm para librar el filete cordón–placa; filetes de 6 a ambos lados contra la placa G y contra el cordón.
+NV = dict(t=12.7, H=60.0, L=120.0, c=15.0, fin=20.0, h=6.0)
+NV.update(Lp=NV['H'] - NV['c'], Lz=NV['L'] - NV['c'], ec=(NV['H'] + NV['c']) / 2, hr=NV['L'] - (NV['L'] - NV['fin']) / NV['H'] * NV['c'])
+T_CORD = 0.93 * 6.35                        # pared del cordón (AISC B4.2)
+RIB = dict(arriba=('G2', 131.59), adentro=('G1', 101.54), abajo=('G3', NV['hr']))   # cartela que cruza la línea y su altura en z [mm]; en la línea exterior los bulones quedan fuera de la franja del nervio y se cuenta la placa sola
 
 
 def modulo(beff, t, hr, tr):
@@ -177,20 +184,25 @@ def modulo(beff, t, hr, tr):
 
 def flex_G(T):
     """Cuatro líneas: caras superior, inferior y laterales del cordón. Franja exterior en voladizo cargada por
-    la tracción de los bulones que quedan fuera de la línea (sin palanca, S-UA5-04). Ancho eficaz = B_tubo + 2 b."""
+    la tracción de los bulones que quedan fuera de la línea (sin palanca, S-UA5-04), con el brazo b' = b − d/2 (AISC DG 24).
+    Ancho eficaz: dispersión a 45° desde cada bulón, tope el lado de la placa y la separación de la fila más 2 b."""
     pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']])
     Tp = np.maximum(T, 0.0)
     lineas = dict(arriba=(pv, EJE_V + BT / 2, 1), abajo=(pv, EJE_V - BT / 2, -1),
                   adentro=(pu, BT / 2, 1), afuera=(pu, -BT / 2, -1))
-    best = None
+    best, todas = None, {}
     for nom, (coord, c0, s) in lineas.items():
         b = s * (coord - c0)
         m = b > 0
         if not m.any():
             continue
-        Mf = float((Tp[m] * b[m]).sum())
+        bp = b - G['d'] / 2
+        Mf = float((Tp[m] * np.maximum(bp[m], 0)).sum())
         L = G['hG'] if nom in ('adentro', 'afuera') else G['bG']
-        beff = min(L, BT + 2 * b[m].max())
+        otra = pv if nom in ('adentro', 'afuera') else pu
+        lej = m & np.isclose(b, b[m].max())
+        bm = float(b[m].max())
+        beff = min(L, 2 * bm * lej.sum(), float(np.ptp(otra[lej])) + 2 * bm)
         if nom in RIB:
             S = modulo(beff, G['tG'], RIB[nom][1], 12.7)
             cap = 0.9 * FY_G * S; tipo = 'nervio'
@@ -198,9 +210,24 @@ def flex_G(T):
             Z = beff * G['tG'] ** 2 / 4
             cap = 0.9 * FY_G * Z; tipo = 'placa'
         dcr = Mf / cap
+        todas[nom] = Mf / cap * 0.9 * FY_G * (1 if tipo == 'nervio' else 1.5)      # tensión elástica M/S, para fatiga
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Mf, cap=cap, linea=nom, beff=beff, bmax=float(b[m].max()), tipo=tipo)
+            best = dict(dcr=dcr, dem=Mf, cap=cap, ST=cap / (0.9 * 235.0), linea=nom, beff=beff, bmax=bm, n=int(lej.sum()), sep=float(np.ptp(otra[lej])), Ll=L, tipo=tipo)
+    best['sig'] = todas
     return best
+
+
+def nervio(T, lin, fo=0.0):
+    """Nervio G3 bajo la línea `lin`: toma toda la fuerza de los bulones de su franja (camino único, I-UA5-06). Fuerzas por largo [N/mm].
+    qc: filetes contra el cordón (Fz paralela, M normal); qp: filetes contra la placa G; pared: par M en dos medios largos."""
+    pu = np.array([p[0] for p in G['pernos']]); pv = np.array([p[1] for p in G['pernos']]); Tp = np.maximum(T, 0.0)
+    b = EJE_V - BT / 2 - pv if lin == 'abajo' else -BT / 2 - pu; m = b > 1e-6
+    Fz, M = float(Tp[m].sum()), float((Tp[m] * b[m]).sum()); n = NV
+    qv, qm = Fz / (2 * n['Lz']), M / (2 * n['Lz'] ** 2 / 6)
+    qp = Fz / (2 * n['Lp']) + abs(M - Fz * n['ec']) / (2 * n['Lp'] ** 2 / 6)
+    Rk = M / (n['Lz'] / 2)
+    return dict(Fz=Fz, M=M, qv=qv, qm=qm, qc=math.hypot(qv, qm), qp=qp, Rk=Rk, linea=lin,
+                pared=V.placa_long(Rk, BT, T_CORD, B.FY_TUBO, n['t'], n['Lz'] / 2, fo))
 
 
 def flex_UT(T):
@@ -210,7 +237,7 @@ def flex_UT(T):
     Tp = np.maximum(T, 0.0)
     bordes = dict(abajo=(pv, G['yUT'][0] - G['C'][1]), arriba=(pv, G['yUT'][1] - G['C'][1]),
                   izq=(pu, G['xUT'][0] + 750.0), der=(pu, G['xUT'][1] + 750.0))
-    best = None
+    best, todas = None, {}
     for nom, (coord, c0) in bordes.items():
         e = np.abs(coord - c0)
         m = np.isclose(e, e.min())
@@ -219,13 +246,15 @@ def flex_UT(T):
         Mf = float((Tp[m] * e[m]).sum())
         cap = 0.9 * FY_UT * beff * G['tUT'] ** 2 / 4
         dcr = Mf / cap
+        todas[nom] = dcr * 0.9 * FY_UT * 1.5
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=Mf, cap=cap, borde=nom, e=float(e.min()), beff=beff, n=int(m.sum()))
+    best['sig'] = todas
     return best
 
 
 # ------------------------------------------------------------------ verificación por combinación
-def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
+def chequeos(F, M, rN, Fb, rNb, sx, sz, caso, fo=0.0):
     nu = B.NU[caso]
     out = {}
     fp = fuerzas_pernos(F, M, rN, sx, sz)
@@ -244,11 +273,11 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=max(T[k], 0), cap=cap, frv=frv, Fnt2=Fnt2, V=Vb[k], i=k)
     out['interaccion'] = best
-    # J3.9/J3.10 deslizamiento (Du·Tb = precarga, hf = 1, ns = 1) en cada bulón
+    # J3.9/J3.10 deslizamiento (Du = 1,13, Tb = 179 kN, hf = 1, ns = 1) en cada bulón
     best = None
     for k in range(len(T)):
-        ksc = max(1 - max(T[k], 0) / F_PRE, 0.0)
-        cap = 1.0 * MU * F_PRE * 1.0 * 1 * ksc
+        ksc = max(1 - max(T[k], 0) / (DU * TB), 0.0)
+        cap = 1.0 * MU * DU * TB * 1.0 * 1 * ksc
         dcr = Vb[k] / cap if cap > 0 else np.inf
         if best is None or dcr > best['dcr']:
             best = dict(dcr=dcr, dem=Vb[k], cap=cap, ksc=ksc, T=max(T[k], 0), i=k)
@@ -269,12 +298,19 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         Rn = min(2.4 * G['d'] * G['tG'] * FU_G, 1.2 * lc * G['tG'] * FU_G)
         dcr = Vb[k] / (PHI * Rn)
         if best is None or dcr > best['dcr']:
-            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lc=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
+            best = dict(dcr=dcr, dem=Vb[k], cap=PHI * Rn, lcb=lc, i=k, Rap=2.4 * G['d'] * G['tG'] * FU_G,
                         Rde=1.2 * lc * G['tG'] * FU_G)
     out['aplast_G'] = best
     # flexión de la placa G en las líneas de las caras del cordón (AISC F11; I-UA5-05)
     out['flex_G'] = flex_G(T)
     out['flex_UT'] = flex_UT(T)
+    for lin in ('abajo', 'afuera'):                                # nervios G3: se guarda el más exigido de los dos
+        r = nervio(T, lin, fo); cw = 0.75 * 0.60 * 480.0 * 0.707 * NV['h']; ct = 0.75 * 0.60 * B.FU_TUBO * T_CORD
+        for k, x in (('nerv_cordon', dict(dcr=r['qc'] / cw, dem=r['qc'], cap=cw)), ('nerv_placa', dict(dcr=r['qp'] / cw, dem=r['qp'], cap=cw)),
+                     ('nerv_metal', dict(dcr=2 * r['qp'] / (0.75 * 0.60 * 360.0 * NV['t']), dem=2 * r['qp'], cap=0.75 * 0.60 * 360.0 * NV['t'])),
+                     ('nerv_corte_pared', dict(dcr=r['qc'] / ct, dem=r['qc'], cap=ct)),
+                     ('nerv_pared', dict(dcr=r['pared']['dcr'], dem=r['Rk'], cap=r['pared']['Rn'], Qf=r['pared']['Qf'], fo=fo))):
+            if x['dcr'] >= out.get(k, dict(dcr=-1))['dcr']: out[k] = dict(x, linea=lin, Fz=r['Fz'], Mn=r['M'], qv=r['qv'], qm=r['qm'])
     # corte de la placa G en su sección bruta (J4.2a), fuerza en el plano completa
     Vtot = math.hypot(*fp['Vt'])
     capg = 1.0 * 0.60 * FY_G * min(G['bG'], G['hG']) * G['tG']
@@ -282,7 +318,7 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
     # barrido de rosca de la base (J4.2: rotura por corte en el cilindro de diámetro d)
     Asn = a_sn(LE_UT)
     capb = PHI * 0.60 * FU_UT * Asn
-    out['barrido'] = dict(dcr=Tmax / capb, dem=Tmax, cap=capb, Asn=Asn)
+    out['barrido'] = dict(dcr=(TB + Tmax) / capb, dem=TB + Tmax, cap=capb, Asn=Asn, T=Tmax)   # toda la tracción se suma al pretensado
     # filetes
     for nom, segs, h, FF, MM, rr in (('fil_UT', filete_UT(), H_W, F, M, rN),
                                     ('fil_G1', filete_G1(), H_C, Fb['cruz'], np.zeros(3), rNb),
@@ -294,8 +330,18 @@ def chequeos(F, M, rN, Fb, rNb, sx, sz, caso):
         r = V.filete(qm[k], h, caso, Fy_base=235.0)
         r.update(dem=qm[k], cap=r['phiRn'], L=W.sum(), F=FF, Mc=Mc)
         out[nom] = r
+        if nom == 'fil_UT':   # metal base: alma de la testera, el espesor menor (J4.2(b); Manual parte 9, ec. 9-2)
+            cb = 0.75 * 0.60 * FU_G * T_ALMA
+            out['base_UT'] = dict(dcr=qm[k] / cb, dem=qm[k], cap=cb)
     out['_fp'] = fp
     return out
+
+
+def fop(d, n, lc, bs):
+    """Compresión máxima del cordón en el nudo [MPa] (K1-6), en sus 4 esquinas y con el espesor nominal del modelo."""
+    b = bs['cordon']; e = 0 if b['e'] == 'I' else 4
+    N, _, _, _, My, Mz = d['S'][b['m']][d['LC'].index(lc), e]; x = B.SEC['120X120X6.35']
+    return max(0.0, N * 1e3 / x['A'] + abs(My) * 1e6 / x['Sy'] + abs(Mz) * 1e6 / x['Sz'])
 
 
 def evaluar():
@@ -313,7 +359,7 @@ def evaluar():
                 F = sum(f for f, m in a.values()) * 1e3
                 M = sum(m for f, m in a.values()) * 1e6
                 Fb = {k: f * 1e3 for k, (f, m) in a.items()}
-                res = chequeos(F, M, rN, Fb, rN, sx, sz, caso)
+                res = chequeos(F, M, rN, Fb, rN, sx, sz, caso, fo=fop(d, n, lc, bs))
                 for k, r in res.items():
                     if k.startswith('_'):
                         continue

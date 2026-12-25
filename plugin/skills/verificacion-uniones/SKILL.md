@@ -16,6 +16,17 @@ Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige no
 - `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
 - `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
 - `ejemplo-empalme-bulones.md`: un empalme abulonado con cubrejuntas resuelto: una vía por fuerza, grupo de bulones con excentricidad, agujero en la pieza más delgada, mínimos de un empalme a tope y comparación con IDEA StatiCa. **Se lee antes de la primera unión abulonada de una tarea.**
+- `fatiga.md`: procedimiento de fatiga (qué es un ciclo y cuántos hay, tensión nominal, clasificación del detalle por figura). Se lee solo cuando la resistencia de la unión está terminada.
+
+## Forma de pensar
+1. **La unión se elige, no se adivina.** Todo reparto en equilibrio cuyas piezas verifican es seguro (teorema del límite inferior). Entre los repartos admisibles, el que da más capacidad es el más cercano al real. Por eso un reparto que «no da» obliga a revisar el reparto antes de concluir que la unión falla.
+2. **El teorema vale para lo dúctil.** Fluencia, sí. Rotura de cordones y bulones, pandeo y fatiga se verifican aparte, con cuidado de que ninguna pieza frágil dependa de una redistribución.
+3. **El camino elegido se sigue hasta el final y obliga a todos.** Si para el cordón se supuso una fuerza en una cara, esa misma fuerza llega a la chapa, al alma o pared que la recibe **y a la barra**. No se elige un camino cómodo para el cordón y otro para el apoyo.
+4. **La fuerza busca lo rígido.** No se manda fuerza normal contra una pared delgada o un alma sin respaldo si hay un camino en el plano de una chapa.
+5. **Un cuerpo libre por pieza.** Se dibuja la unión desarmada: cada barra y cada chapa con las fuerzas y los momentos de sus interfaces, iguales y opuestos en la pieza vecina. Cada cuerpo cierra solo. Si uno no cierra, no se calcula.
+6. **Primero la barra con su chapa, después la chapa con el apoyo.** La primera unión fija el tamaño de la chapa.
+
+Fuente: Tamboli (ed.), *Handbook of Structural Steel Connection Design and Details*, 3.ª ed., 2017, §2.1.1, §2.1.2, §2.2.1.2, §2.2.1.6 y §2.2.2 (manual, fuente secundaria: está escrito sobre AISC 360-16 y no reemplaza la cláusula vigente).
 
 ## Las cinco preguntas
 Antes de cualquier fórmula, y por escrito:
@@ -52,13 +63,15 @@ Cada unión, o cada parte de una unión compuesta, se asigna a un tipo del Manua
 1. Esfuerzos de extremo de barra del modelo estructural, tal cual, de **una sola combinación** por chequeo.
 2. Control de equilibrio del nudo con esos esfuerzos.
 3. Reparto a las interfaces con la regla del tipo (paso 3). El resultado son fuerzas y momentos en cada interfaz.
-4. Control: la suma de las fuerzas de las interfaces devuelve la carga aplicada.
+4. Control: la suma de las fuerzas de las interfaces devuelve la carga aplicada, en cada pieza por separado (cuerpo libre de cada barra y de cada chapa).
+5. El momento que queda en un borde se convierte en un par de fuerzas normales sobre ese borde, y ese par se le aplica también al apoyo (ver `reparto-de-fuerzas.md` §1.1).
 
 Reglas del reparto:
 - **Cada fuerza va por un solo camino o se reparte; nunca entera por dos caminos a la vez.** Si dos piezas pueden llevar la misma fuerza (cubrejunta y llave, alma y alas), se asigna con la regla del tipo. Cargar las dos con el total no es conservador: es un cálculo de otra unión.
 - El reparto tiene que estar en equilibrio y cada pieza tiene que verificar con su parte (teorema del límite inferior, base de todo el diseño de uniones: AISC Design Guide 29 §1.2). Vale para estados límite dúctiles de resistencia.
 - **Para fatiga el reparto no es libre**: la tensión real depende de las rigideces. Se usa el reparto del tipo, se declara, y si hay caminos en paralelo lo decide el responsable (elementos finitos o criterio aceptado).
 - La compresión entre piezas terminadas a tope pasa por contacto, y la cubrejunta se dimensiona con el mínimo de la norma.
+- **Bulones y cordones no comparten la misma fuerza** en una misma superficie, salvo lo que permite AISC 360-22 J1.8.
 - Las excentricidades se cuentan: entre el eje de la barra y el baricentro del grupo, y entre ejes de barras que no concurren.
 
 **Ficha de la unión** (se escribe antes de calcular y abre la memoria): inventario, interfaces, tipo de cada parte con su cita, combinación, fuerzas por interfaz y control de equilibrio. Si el reparto no sale de un tipo del Manual, la ficha va al responsable.
@@ -73,7 +86,12 @@ Cada eslabón del camino, todos sus modos de falla. La lista sale de la norma, n
 
 Reglas:
 - Chapas con axial, corte y momento a la vez: se verifican por resistencia con la interacción plástica del Manual (parte 9, ecuación 9-1), no sumando tensiones elásticas en las esquinas. La suma de tensiones es para fatiga.
-- Todo cordón se verifica tres veces: el metal de aporte y el metal base de cada una de las dos piezas que une (AISC 360-22 J4.2; Manual, parte 9, ecuaciones 9-2 y 9-3). Una chapa con filete en las dos caras reparte su espesor entre los dos. El factor 1,25 de ductilidad es solo para el metal de aporte.
+- Todo cordón se verifica tres veces: el metal de aporte y el metal base de cada una de las dos piezas que une (AISC 360-22 J4.2; Manual, parte 9, ecuaciones 9-2 y 9-3). Una chapa con filete en las dos caras reparte su espesor entre los dos. El factor 1,25 de ductilidad es solo para el metal de aporte: se usa el mayor entre el pico y 1,25 veces el promedio. No hace falta si el apoyo es flexible.
+- El aumento de resistencia del filete por ángulo de carga ($k_{ds}$) **vale 1,0 en los extremos de tubos rectangulares a tracción** (AISC 360-22 J2.4). En los demás casos exige compatibilidad de deformaciones entre los cordones del grupo.
+- Cartelas: no se juzgan por el pico elástico $P/A + Mc/I$. Se verifica la sección de Whitmore, el bloque de corte y la interacción plástica en cada borde.
+- Pandeo de cartela: $K$ según cómo está sostenida. Con dos bordes soldados, $K = 0,50$; con un solo borde y una sola barra, la tabla C-1 de la Design Guide 29 da $K = 0,7$ con $l_1$ («single brace», figura C-2(d)), calibrado con ensayos y citado por el comentario J4.4 de AISC 360-22: es el que se usa. El $K = 1,2$ del ejemplo 5.4 de la guía es el valor general de columna con extremo desplazable, más conservador. Usar 1,2 con dos bordes es conservador y se declara.
+- Bulones: resistencia de cada bulón = la menor entre corte, aplastamiento y desgarro de **ese** agujero; después se suma el grupo.
+- Efecto palanca: se evalúa en toda placa traccionada por bulones. Si la placa de apoyo es la que se dobla, el mecanismo es el de sus líneas de fluencia.
 - Uniones roscadas: siempre el barrido de rosca.
 - Una unión que no verifica no se produce.
 
@@ -82,8 +100,9 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 
 ## Paso 7. Controles
 - Norma de control del subproyecto, lado a lado y rotulada, con las mismas fuerzas de interfaz.
-- Fatiga, si el subproyecto la pide: tensión nominal de cada detalle con la categoría leída en la norma, figura por figura.
+- Fatiga, si el subproyecto la pide: con `fatiga.md`, después de cerrar la resistencia.
 - IDEA StatiCa, si existe el modelo (skill `ideastatica:connection-api`): se comparan las fuerzas por grupo de bulones y por cordón contra el reparto del paso 4. En cordones se compara con la «estimación de capacidad» (uso parejo), no con el pico del elemento más cargado. Una diferencia grande indica que el camino de carga supuesto no es el real: se revisa la ficha antes de seguir. IDEA es control del analítico, no lo reemplaza.
+- **Cuándo se arma un modelo de IDEA nuevo**: si el reparto no sale de un tipo del Manual; si hay dos caminos en paralelo; si la pieza que gobierna es una pared o un alma cargada fuera de su plano; o si el uso analítico pasa de 0,90 (umbral de trabajo de esta skill, no de norma). En las demás uniones alcanza el analítico.
 - Orden de magnitud: gobierna lo más delgado, lo más corto o lo más excéntrico.
 
 ## Errores que esta skill evita
@@ -94,10 +113,14 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 | Inventar un reparto sin tipo de referencia | Tipo del Manual con cita, o interpretación al responsable (paso 3) |
 | Verificar chapas a resistencia sumando tensiones elásticas | Interacción plástica (paso 5) |
 | Omitir un modo de falla | Lista de la norma, "no aplica" con motivo (paso 5) |
+| Un camino para el cordón y otro para el apoyo | El camino se sigue hasta la barra que recibe |
+| Dejar un momento de borde sin aplicarlo al apoyo | Par de fuerzas normales también en el apoyo (paso 4) |
+| Aumentar por ángulo el filete en el extremo de un tubo rectangular | $k_{ds} = 1,0$ (paso 5) |
+| Sumar arranques y maniobras como ciclos del rango principal | El ciclo es la secuencia real de operación (`fatiga.md`) |
 | Opinar sobre una mejora sin la ficha | Ficha primero, también para responder preguntas |
 
 ## Esquemas
-Vista del plano de la junta con las piezas de atrás en relleno suave, zonas libres rayadas y bulones con su arandela; cotas desde bordes de chapa. Diagrama de fuerzas por interfaz en la ficha. Toda propuesta de cambio, con "HOY" al lado de "PROPUESTA".
+Vista del plano de la junta con las piezas de atrás en relleno suave, zonas libres rayadas y bulones con su arandela; cotas desde bordes de chapa. En la ficha, la unión desarmada: un cuerpo libre por barra y por chapa, con el valor de cada fuerza y momento, el mismo signo de referencia en todos y el punto de trabajo marcado. Toda propuesta de cambio, con "HOY" al lado de "PROPUESTA".
 
 ## Citas
 Antes de aplicar una cláusula se abre y se lee (skill `lectura-normas`). Las citas de `reparto-de-fuerzas.md` dicen dónde leer; no reemplazan la lectura.

@@ -137,7 +137,10 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Filete 5 en los deslizantes y 6 solo en los fijos (D-69) | D-102: filete mínimo 6 en toda la unión donde el espesor lo permite (Fede, 14 dic) |
 | M20×60 10.9 en todo el puente, con agujeros sin rosca en la testera (D-21) | D-114 (Fede, 15 dic): M20×45 en las bridas, M20×50 en el empalme del riel y M20×60 en las pasantes, EN 14399-4. El ×60 obligaba a agujerear la testera y su caña lisa hace tope en las chapas roscadas |
 | Mantener la grapa y pausar la antivibración de los deslizantes (D-UC1, 22 dic) | D-UC2 (Fede, 25 dic): se usará un clip comercial |
+| Fila intermedia de dos M20 en cada llave superior ES/HS (UA-2) para cumplir la separación de AISC J3.6(a) | D-131 (Fede, 22 dic): se deja la disposición del CAD; apartamiento aceptado |
 | Bulones M20 del puente EN 14399-4 con arandela EN 14399-6 (D-114) | D-CR17 (Fede, 24 dic): se dejan ISO 7412, 7414 y 7416, como en la Toolbox y la lista de materiales. Los largos de D-114 siguen |
+| Nervios AS-N de 6,35 × 50 × 50 bajo el asiento de M646 y M647 | 24 dic: chocan con la arandela y con el filete del poste. Reemplazados por el asiento de 12,7 mm (D-138) |
+| Asiento P1B de 9,53 mm en M646 y M647 | 24 dic: con el brazo real de 28 mm da 1,14 a fatiga. Reemplazado por 12,7 mm (D-138) |
 
 ## Materiales
 | Descartado | Motivo |
@@ -148,6 +151,8 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Descartado | Motivo |
 |---|---|
 | Rev. 1 (pivote arriba, colisos y tornillos abajo), E (corredera ±65), E+ (ventana larga ±104), F (gato de husillo ±156), H (traslación con guías ±100), B (lainas ±43), C (tensor ±43, pivote arriba) | El pivote va en el agarre inferior y se regula en el superior (D-CR1 corregida 17 dic). Quedan pistón y tensores, y A (colisos + empuje) como única mecánica. Siguen en el selector del visor del artefacto como «Descartadas 18/12». |
+| Nervios EN1-N en el pivote del redler (4 de 9,53 × 32 × 50 por pivote, larguero 40 mm más largo) | 24 dic: caen sobre el radio de esquina del larguero y no resuelven la placa EN2, que tampoco verifica. Reemplazados por EN1 y EN2 de 25,4 mm F-36 (D-CR19) |
+| Pivote del redler con EN3 corrida y taco EN3–EN2 de 15,88 mm | 24 dic: el taco no toma el empuje según el eje (1,28 a 1,42), y limita el giro. Reemplazado por el pasador soldado a EN2 (D-CR19) |
 
 ## Traslación, riel y topes del carro (14–22 dic)
 | Descartado | Motivo |
