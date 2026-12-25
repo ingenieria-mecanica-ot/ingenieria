@@ -28,6 +28,11 @@ s = o.importShapes(STEP); o.translate(s, *(-O)); V = [e for e in s if e[0] == 3]
 VOL = [o.getMass(*e) for e in V]
 for k, i in dict(COL=0, RIEL=1, PRATT=2, CRUZV=5, CRUZH=6, TRANS=11).items(): P[k] = V[i]
 o.remove([V[i] for i in (3, 4, 7, 8, 9, 10)], recursive=True)
+# las diagonales vienen cortadas al sesgo en el STEP: se cortan a escuadra, para cargar una seccion recta
+RECTO = dict(PRATT=(2, 440.), CRUZV=(3, 400.), CRUZH=(4, 400.))
+for k, (i, L_) in RECTO.items():
+    u = np.array(D['barras'][i]['eje']); u /= np.linalg.norm(u); a = np.cross(u, [0, 0, 1.] if abs(u[2]) < .5 else [1., 0, 0]); a /= np.linalg.norm(a); b = np.cross(u, a); RECTO[k] = (u, L_)
+    P[k] = o.cut([P[k]], [prisma([[*(L_ * u + 200 * (p * a + q * b))] for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [*(400 * u)])])[0][0]
 ch = D['chapas']
 # --- llave entre columnas: del lado del nudo queda al ras de la columna; el cordon a tope de la ranura (1 mm) va incluido en la placa
 P['LLAVE'] = prisma([[x, -70., z] for x, z in ((-7.35, -40), (7.35, -40), (7.35, -33.65), (6.35, -33.65), (6.35, 119), (-6.35, 119), (-6.35, -33.65), (-7.35, -33.65))], (0, -380, 0))
@@ -117,17 +122,12 @@ for f, ks in due.items():
         a, b = sorted(ks, key=lambda k: not k.startswith('w_')); assert a.startswith('w_') or {a, b} == {'COL', 'LLAVE'}, f'pieza contra pieza: {ks}'
         AREA.setdefault(a, {}); AREA[a][b] = round(AREA[a].get(b, 0) + o.getMass(2, f), 1)
 # extremos cortados de los siete tramos
-C = {'RIEL_C': ('RIEL', [0, 0, 119]), 'RIEL_L': ('RIEL', [0, 0, -364]), 'COL': ('COL', [0, -450, 0]), 'TRANS': ('TRANS', [-420, 0, 0]), 'PRATT': ('PRATT', [0, 0, -364]),
-     'CRUZV': ('CRUZV', [0, -450, 0]), 'CRUZH': ('CRUZH', [0, 0, -364])}
+C = {'RIEL_C': ('RIEL', [0, 0, 1], 119), 'RIEL_L': ('RIEL', [0, 0, -1], 364), 'COL': ('COL', [0, -1, 0], 450), 'TRANS': ('TRANS', [-1, 0, 0], 420), **{k: (k, *v) for k, v in RECTO.items()}}
 info = {}
-for k, (p, pl) in C.items():
-    e = int(np.argmax(np.abs(pl))); c = []
-    for f, ks in due.items():
-        if ks == [p]:
-            b = gmsh.model.getBoundingBox(2, f)
-            if abs(b[e] - pl[e]) < .05 and abs(b[e + 3] - pl[e]) < .05: c.append(f)
+for k, (p, n, L_) in C.items():
+    c = [f for f, ks in due.items() if ks == [p] and abs(np.dot(o.getCenterOfMass(2, f), n) - L_) < .02]
     assert c, k; gmsh.model.addPhysicalGroup(2, c, name='S_' + k); info[k] = round(sum(o.getMass(2, f) for f in c), 1)
-c = [f for d_, f in mapa[-1]]; assert all(due.get(f) == ['RIEL'] for f in c); gmsh.model.addPhysicalGroup(2, c, name='S_RUEDA'); C['RUEDA'] = ('RIEL', [0, 60, 0]); info['RUEDA'] = round(sum(o.getMass(2, f) for f in c), 1)
+c = [f for d_, f in mapa[-1]]; assert all(due.get(f) == ['RIEL'] for f in c); gmsh.model.addPhysicalGroup(2, c, name='S_RUEDA'); C['RUEDA'] = ('RIEL', [0, 1, 0], 60); info['RUEDA'] = round(sum(o.getMass(2, f) for f in c), 1)
 F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
 t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
@@ -142,7 +142,7 @@ for d_, tg in gmsh.model.getPhysicalGroups(2):
         for et in gmsh.model.mesh.getElementTypes(2, f):
             uvw, w_ = gmsh.model.mesh.getIntegrationPoints(et, 'Gauss4'); _, det, x = gmsh.model.mesh.getJacobians(et, uvw, f)
             dA = det * np.tile(w_, len(det) // len(w_)); x = np.reshape(x, (-1, 3)); A += dA.sum(); S1 += dA @ x; S2 += (x * dA[:, None]).T @ x
-    c_ = S1 / A; SEC[gmsh.model.getPhysicalName(2, tg)[2:]] = dict(area=A, centro=c_.tolist(), S=(S2 - A * np.outer(c_, c_)).tolist(), plano=int(np.argmax(np.abs(C[gmsh.model.getPhysicalName(2, tg)[2:]][1]))))
+    c_ = S1 / A; SEC[gmsh.model.getPhysicalName(2, tg)[2:]] = dict(area=A, centro=c_.tolist(), S=(S2 - A * np.outer(c_, c_)).tolist(), normal=[float(v) for v in C[gmsh.model.getPhysicalName(2, tg)[2:]][1]])
 et, _, con = gmsh.model.mesh.getElements(3); assert list(et) == [11]; tag, xyz, _ = gmsh.model.mesh.getNodes(); pos = np.zeros(int(max(tag)) + 1, int); pos[tag.astype(int)] = np.arange(len(tag))
 eti = {}
 for i_, k in enumerate(noms): eti.update(dict.fromkeys(gmsh.model.mesh.getElements(3, g[k][0])[1][0].tolist(), i_))

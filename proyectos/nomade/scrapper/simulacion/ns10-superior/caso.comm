@@ -16,12 +16,11 @@ FI = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_MA='S_RIEL_L', DX=0.0, DY=0.0, 
 
 def traccion(s, i):
     """Coeficientes de la traccion lineal t(x) = a + B (x - c) que da la resultante unitaria i en el centro de la seccion."""
-    n = np.zeros(3); n[s['plano']] = 1.0; S = np.array(s['S']); a = np.zeros(3); B = np.zeros((3, 3))
+    n = np.array(s['normal']); S = np.array(s['S']); a = np.zeros(3); B = np.zeros((3, 3))
     if i < 3: a[i] = 1 / s['area']
     else:
         m = np.zeros(3); m[i - 3] = 1.0
-        if i - 3 == s['plano']: B = np.cross(n, np.eye(3)).T / np.trace(S)
-        else: B = np.outer(n, np.linalg.pinv(S, rcond=1e-9) @ np.cross(n, m))
+        B = (m @ n) * np.cross(n, np.eye(3)).T / np.trace(S) + np.outer(n, np.linalg.pinv(S, rcond=1e-6) @ np.cross(n, m))      # torsion + flexion
     return a, B
 
 

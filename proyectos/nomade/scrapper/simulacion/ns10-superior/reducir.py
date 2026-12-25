@@ -42,7 +42,7 @@ if __name__ == '__main__':
     ORD = ['RIEL_C', 'COL', 'TRANS', 'PRATT', 'CRUZV', 'CRUZH', 'RUEDA']; pie = {n: np.unique(con[pz == i]) for i, n in enumerate(nom)}; vol = [i for i, n in enumerate(nom) if n.startswith('w_')]
     nodos = {}
     for g, s in SEC.items():
-        t = np.unique(con); nodos[g] = t[np.abs(x[t, s['plano']] - s['centro'][s['plano']]) < 1e-3]; nodos[g] = np.intersect1d(nodos[g], pie['RIEL' if g[:4] == 'RIEL' or g == 'RUEDA' else g])
+        t = np.unique(con); nodos[g] = t[np.abs((x[t] - s['centro']) @ s['normal']) < 1e-3]; nodos[g] = np.intersect1d(nodos[g], pie['RIEL' if g[:4] == 'RIEL' or g == 'RUEDA' else g])
     IF = {}; F = np.zeros((42, 42)); R = np.zeros((6, 42)); FN = []
     for c in range(42):
         f = nodales(x[con], u[c][k][con]); tot = np.zeros_like(x); np.add.at(tot, con, f); FN.append(tot)
