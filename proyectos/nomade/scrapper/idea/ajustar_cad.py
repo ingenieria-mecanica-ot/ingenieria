@@ -58,6 +58,11 @@ def ajustar(C, archivo, omitir=(), inicio=None, rala=False):
         for i, c in enumerate(X): p['origin'][c] = d[i] * b['punta'] / 1e3 + (xn if i == 0 else 0); p['normalVector'][c] = s * d[i]
         r = api.req('PUT', C + '/operations/work-plane', p); hechos.add((m['name'], b['punta']))
         if q['offset']: q['active'] = False; api.req('PUT', C + '/operations/cut', q)
+    # recortes contra otra barra, sin cordon: con la punta ya fijada por el plano sobran, y al importarlos el tubo pierde los cordones de su ranura
+    for q in api.req('GET', C + '/operations/cut'):
+        n = next(n for n, m in M.items() if m['id'] == q['member']['memberId']); w = q.get('websWeld') or {}
+        if q['active'] and q['cutBy']['kind'] == 'member' and n in {h[0] for h in hechos} and (w.get('type') in (None, 'noWeld') or not w.get('size')):
+            q['active'] = False; api.req('PUT', C + '/operations/cut', q); av.append(f"{q['name']} ({n}) sin uso")
     for q in ch:
         P, O, x, y = G[q['name']]; n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
         op = [(dist(med(P), med(v)), v, c) for c in cad['chapas'] for v in [[ap(Q, p) for p in c['v']]] if abs(dot(ap(Q, c['normal']), n)) > .999 and abs(c['t'] - q['thickness'] * 1e3) < .1]
