@@ -28,6 +28,10 @@ for a in (100, 106, 112):
     for v in q: r = K @ v; f.append((r[:3] @ U, (r[3:] - np.cross(U * a, r[:3])) @ V))       # axil y momento fuera del plano en la seccion, por estatica
     n0, m0 = np.subtract(*f); print(f's = {a} mm, ancho {o[0, 0] - 2.5:.0f} a {o[-1, 0] + 2.5:.0f}: maxima en la cara {max(abs(o[:, 1]) + abs(o[:, 2])):.1f} MPa; momento por integracion {m1 / 1e3:.2f} contra {m0 / 1e3:.2f} N·m por estatica; axil {n1:.0f} contra {n0:.0f} N')
     print('   w:', *(f'{x:.0f}:{y:.1f}/{k:.1f}' for x, y, k in o[::2]))
+pr = np.abs(np.linalg.eigvalsh(D)).max(1); cara = CA[0] | CA[1]; x, y = X[:, 0], X[:, 1]; B2 = float(sys.argv[3]) / 2; d = 6 + 6.35          # lectura a un espesor del pie de cada cordon de 6 mm (informativa)
+for n, c in (('costados del tubo', (abs(abs(w) - B2 - d) < 1.5) & (s > 118.5) & (s < 165)), ('delante del tubo', (abs(w) < B2) & (abs(s - 118.5 + 6.35) < 1.5)),
+             ('junto a la columna', (abs(x - 40 - d) < 1.5) & (y > 40 + d)), ('junto al transversal', (abs(y - 40 - d) < 1.5) & (x > 40 + d))):
+    c &= cara; i = np.flatnonzero(c)[np.argmax(pr[c])]; print(f'{n}: {c.sum()} nodos, rango de tension principal maximo {pr[i]:.1f} MPa en s = {s[i]:.0f}, w = {w[i]:.0f}; medio {pr[c].mean():.1f}')
 print('nominal en el final del tubo (ancho de Whitmore):', round(E['dS'], 1), 'MPa')
 import pyvista as pv
 pv.OFF_SCREEN = True; g = pv.from_meshio(m); g.point_data.clear(); g['Rango de von Mises [MPa]'] = vm; f = g.extract_surface(nonlinear_subdivision=0, algorithm='dataset_surface')
