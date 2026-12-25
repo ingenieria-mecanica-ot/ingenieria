@@ -1,10 +1,10 @@
 """Validacion: un cuarto del nudo en T de CIDECT 8, p. 71 a 74 (barra 140x140x5 sobre cordon 200x200x12,5, filete con garganta 5 mm, luz 1500 mm).
 Mismo elemento, cordon propio con raiz abierta y reglas de malla que los nudos del puente. x: ancho del cordon, y: hacia la barra, z: a lo largo del cordon.
-Los radios no figuran en el manual: salen de su area (8973 y 2661 mm2) con pared constante. Uso: python mesh.py <h> <H> [cateto] [radio del cordon]: los dos ultimos, solo para ver cuanto influyen"""
+Los radios no figuran en el manual: salen de su area (8973 y 2661 mm2) con pared constante. Uso: python mesh.py <h> <H> [cateto] [radio del cordon] [luz de raiz]: los tres ultimos, solo para ver cuanto influyen. Luz 0 = penetracion completa"""
 import json, sys
 import gmsh, numpy as np
 
-h, H = map(float, sys.argv[1:3]); W = float(sys.argv[3]) if len(sys.argv) > 3 else 5 * 2 ** .5; LUZ = .5; R0 = float(sys.argv[4]) if len(sys.argv) > 4 else 100 - 70 - W; LB = W + 3 * 140      # R0: el pie del filete cae justo donde empieza la esquina
+h, H = map(float, sys.argv[1:3]); W = float(sys.argv[3]) if len(sys.argv) > 3 else 5 * 2 ** .5; LUZ = float(sys.argv[5]) if len(sys.argv) > 5 else .5; R0 = float(sys.argv[4]) if len(sys.argv) > 4 else 100 - 70 - W; LB = W + 3 * 140      # R0: el pie del filete cae justo donde empieza la esquina
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); o = gmsh.model.occ
 
 
@@ -32,7 +32,7 @@ noms = list(P); _, mapa = o.fragment([P[noms[0]]], [P[k] for k in noms[1:]]); o.
 for k, m in zip(noms, mapa):
     assert len(m) == 1, k; gmsh.model.addPhysicalGroup(3, [m[0][1]], name=k)
     for q in gmsh.model.getBoundary(m, oriented=False): due.setdefault(q[1], []).append(k)
-assert all('w' in k for k in due.values() if len(k) == 2), due                      # la barra toca el cordon solo a traves del filete
+assert not LUZ or all('w' in k for k in due.values() if len(k) == 2), due                      # la barra toca el cordon solo a traves del filete
 wf = [q for q, k in due.items() if 'w' in k]; cm = {q: np.array(o.getCenterOfMass(2, q)) for q in due}
 bb = {q: np.array(gmsh.model.getBoundingBox(2, q)) for q in due}; plano = lambda i, v: [q for q, b in bb.items() if abs(b[i] - v) < 1e-3 and abs(b[i + 3] - v) < 1e-3]
 G = dict(SIM_X=plano(0, 0), SIM_Z=plano(2, 0), APOYO=plano(2, 750), CARGA=plano(1, LB)); area = {}
