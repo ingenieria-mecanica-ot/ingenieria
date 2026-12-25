@@ -11,7 +11,7 @@ for e in E['estados']:
     q.append(np.linalg.solve(K, -np.r_[A @ F, A @ M]) / 1.5)                                        # sin nu: rango de servicio
 S = 0; m = None
 for i in range(6):
-    m = meshio.read(f'u{i}.rmed'); k = next(k for k in m.point_data if 'SIGM' in k); S = S + np.array([a[i] for a in q])[:, None, None] * np.nan_to_num(m.point_data[k])[None]
+    m = meshio.read(f'u{i}.rmed', file_format='med'); k = next(k for k in m.point_data if 'SIGM' in k); S = S + np.array([a[i] for a in q])[:, None, None] * np.nan_to_num(m.point_data[k])[None]
 X = m.points; s = X @ U; w = X @ V; z = X[:, 2]; T = np.zeros((2, len(X), 3, 3))
 for j, (a, b) in enumerate(((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))): T[:, :, a, b] = T[:, :, b, a] = S[:, :, j]
 sn = np.einsum('i,enij,j->en', U, T, U); D = T[0] - T[1]; vm = np.sqrt(((D[:, 0, 0] - D[:, 1, 1]) ** 2 + (D[:, 1, 1] - D[:, 2, 2]) ** 2 + (D[:, 2, 2] - D[:, 0, 0]) ** 2) / 2 + 3 * (D[:, 0, 1] ** 2 + D[:, 0, 2] ** 2 + D[:, 1, 2] ** 2))
