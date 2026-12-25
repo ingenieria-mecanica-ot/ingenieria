@@ -35,7 +35,8 @@ def glob(q):
     return P, O, x, y
 
 
-def ajustar(C, archivo, omitir=()):
+def ajustar(C, archivo, omitir=(), inicio=None):
+    """inicio: {barra: (distancia mm, x del nudo m)} cuando el modelo tiene dos nudos y las puntas no se leen por direccion."""
     cad = json.load(open(archivo)); M = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
     err, Qs = giro(cad, M)
     if err > .02: av.append(f'ejes del CAD y del modelo difieren {err:.3f}')
@@ -50,10 +51,11 @@ def ajustar(C, archivo, omitir=()):
         w = q['cutBy'].get('operationId')
         if w not in pl: continue
         m = next(m for m in M.values() if m['id'] == q['member']['memberId']); d = [m['position']['axisX'][c] for c in X]
-        b = max(cad['barras'], key=lambda b: dot(ap(Q, b['eje']), d))
-        if dot(ap(Q, b['eje']), d) < .995: av.append(f"{m['name']}: sin barra en el CAD"); continue
+        b = max(cad['barras'], key=lambda b: dot(ap(Q, b['eje']), d)); xn = 0
+        if inicio: b = dict(b, punta=inicio[m['name']][0]); xn = inicio[m['name']][1]
+        elif dot(ap(Q, b['eje']), d) < .995: av.append(f"{m['name']}: sin barra en el CAD"); continue
         p = pl[w]; s = 1 if dot([p['normalVector'][c] for c in X], d) > 0 else -1
-        for i, c in enumerate(X): p['origin'][c] = d[i] * b['punta'] / 1e3; p['normalVector'][c] = s * d[i]
+        for i, c in enumerate(X): p['origin'][c] = d[i] * b['punta'] / 1e3 + (xn if i == 0 else 0); p['normalVector'][c] = s * d[i]
         r = api.req('PUT', C + '/operations/work-plane', p); hechos.add((m['name'], b['punta']))
         if q['offset']: q['active'] = False; api.req('PUT', C + '/operations/cut', q)
     for q in ch:

@@ -11,7 +11,8 @@ import api, ajustar_cad
 W, CAR, SAL = sys.argv[1:4]
 AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
 F36 = {'BLT + BS': ['SP1', 'SP3'], 'Base refuerzo': ['SP1'], 'UP I': []}
-CAD = {'Nudo 1': 'NS-2', 'Nudo 2': 'NS-1', 'Extremo superior': 'NS-7b', 'Extremo superior con refuerzo': 'NS-7a', 'Punta del voladizo': 'NS-9'}
+CAD = {'Nudo 1': 'NS-2', 'Nudo 2': 'NS-1', 'Extremo superior': 'NS-7b', 'Extremo superior con refuerzo': 'NS-7a', 'Punta del voladizo': 'NS-9', 'Base refuerzo': 'UA-7', 'BLT + BS': 'BLT', 'UP I': 'UP-I'}
+INICIO = {'UP I': {b + l: (d, s * .119) for b, d in (('DP', 164.5), ('DB', 156.0), ('DV', 114.0)) for l, s in (('A', 1), ('B', -1))}}      # NS-10b
 SG = (1, -1, -1, 1, -1, 1); CMP = ('N', 'Qy', 'Qz', 'Mx', 'My', 'Mz')
 cruz = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
@@ -95,7 +96,7 @@ def hacer(nombre):
     for i, l in enumerate(le):
         for q in l['memberLoadings']:
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
-    if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json')), sep='\n     ')
+    if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json'), inicio=INICIO.get(nombre)), sep='\n     ')
     reponer(C, P, D, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
     print(nombre, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '|', av, '| faltan', falt, '| ops', len(ops), 'de', len(D['ops']), resumen(C)); api.cerrar(pid)
 
