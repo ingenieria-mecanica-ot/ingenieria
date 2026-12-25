@@ -4,8 +4,8 @@ Hilo «Modelar el proyecto en IDEA y Code_Aster». Rama `claude/project-thread-6
 
 **Hecho**
 - 15 modelos del puente (RISA V23) y 22 del carro (RISA V15, pistones), armados y calculados. Resultados y límites: `idea/RESULTADOS-modelos.md`.
-- FEA de la chapa G1 (NS-10 superior): 0,41 con la cruz del CAD y 0,90 con la de RISA. `simulacion/g1-cruz-vertical/CASO.md`.
-- FEA del nudo NS-10 superior completo, con las siete barras de RISA (pedido de Fede, 25 dic): `simulacion/ns10-superior/CASO.md`. G1 da 0,41 a fatiga con la cruz 50×50.
+- FEA de la chapa G1 (NS-10 superior): 0,41 con la cruz del CAD; 1,10 con la de RISA, no verifica (corregido el 25 dic; antes figuraba 0,90 por un signo invertido en `marco.py`). `simulacion/g1-cruz-vertical/CASO.md`.
+- FEA del nudo NS-10 superior completo, con las siete barras de RISA (pedido de Fede, 25 dic): `simulacion/ns10-superior/CASO.md`. G1 da 0,40 a fatiga con la cruz 50×50.
 - Regla para los próximos FEA (Fede, 25 dic): cada nudo lleva todas las barras que RISA junta en él.
 - STEP de nudos contra RISA: completos NS-1, NS-2, NS-7a, NS-7b, NS-9 y NS-10. NS-8 trae tres de las seis barras del puente; la columna, la cruz vertical y el saliente están en los STEP UA-5 y UA-6.
 - Revisión independiente, con sus correcciones aplicadas: cargas de NC-05 en ejes globales, momento del apoyo de la cinta (UCP-F), tabla de comparación, vínculo del FEA.

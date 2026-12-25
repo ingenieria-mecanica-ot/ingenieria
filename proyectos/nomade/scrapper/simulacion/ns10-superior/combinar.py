@@ -14,7 +14,7 @@ DIAG = {'PRATT', 'CRUZV', 'CRUZH'}
 
 # largo de cada cordon, de mesh.py (mm)
 L = dict(w_G9_riel=160.5, w_G9_col=133.5, w_G1_trans=49, w_G1_col=81, w_G5_rala1=80.5, w_G5_rala2=37.5, w_G5_trans=79, w_RALA_riel=300, w_LLAVE_col=380, w_RP_alma=80, w_RP_rala=82, w_RP_ala=47, w_COL_riel=298, w_TRANS_RALA=298,
-         w_PRATT=79.5, w_CRUZV=45, w_CRUZH=57.25)
+         w_PRATT=79.5, w_CRUZV=45, w_CRUZV_p=46.75, w_CRUZH=57.25, w_CRUZH_m=63.25)
 L = {k: next(v for q, v in sorted(L.items(), key=lambda t: -len(t[0])) if k.startswith(q)) for k in {a.split('>')[0] for a in IF}}
 filas = []; peor = {}; mr = 0
 for f in sorted(glob.glob(sys.argv[3] + '/V23_*.pkl')):

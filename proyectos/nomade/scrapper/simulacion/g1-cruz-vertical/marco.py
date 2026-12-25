@@ -65,6 +65,15 @@ def desplaz(pos, var, N):
     return D
 
 
+def Kloc(Kf, a, c):
+    """Kf en los ejes de `base(a, c)`. En z = +750 el tercer eje queda espejado: sin este cambio el acople entre axil y flexion en el plano entra con el signo invertido."""
+    # Kf esta en base (U, Zcad, UxZcad); se pasa a CAD, de CAD a RISA (con det para momentos) y a base(a, c)
+    U = np.array([*P['eje'], 0]); Z = np.array([0, 0, 1.]); Bc = np.array([U, Z, np.cross(U, Z)])
+    A = np.array([[0, 0, -np.sign(a[2])], [0, -1, 0], [-np.sign(a[0]), 0, 0]]); det = round(np.linalg.det(A))
+    M = np.round(base(a, c) @ A.T @ Bc.T); assert abs(np.abs(M) - np.eye(3)).max() < 1e-9; T = np.zeros((6, 6)); T[:3, :3] = M; T[3:, 3:] = det * M
+    return T @ Kf @ T.T
+
+
 def cruces(d):
     """[(cruce, {extremo: barra})] de las cruces verticales junto a la union central (x = +-63)."""
     at = {}
@@ -79,7 +88,7 @@ def corregir(d, pos, var, Kf, sec, hist):
         for lc in LCS:
             U = {k: D[lc, k] for k in ex}; sal = {}
             for modo in ('ref', 'fea'):
-                KK = {k: rigidez(N[k], N[c], sec if modo == 'fea' else (80, 6.35), Kf if modo == 'fea' and N[k][1] > N[c][1] else None) for k in ex}
+                KK = {k: rigidez(N[k], N[c], sec if modo == 'fea' else (80, 6.35), Kloc(Kf, N[k], N[c]) if modo == 'fea' and N[k][1] > N[c][1] else None) for k in ex}
                 uc = np.linalg.solve(sum(q[6:, 6:] for q in KK.values()), -sum(q[6:, :6] @ U[k] for k, q in KK.items()))
                 sal[modo] = {k: q[:6, :6] @ U[k] + q[:6, 6:] @ uc for k, q in KK.items()}                     # accion exterior sobre la barra en el extremo k
             for k, m in ex.items():

@@ -33,13 +33,13 @@
 - **Qué se hace con la respuesta:** si el uso con el momento leído queda en 1 o menos, G1 se cierra con D-107. Si no, se propone una modificación simple de la chapa.
 
 ## 2. Resultado
-**La chapa G1 verifica a fatiga por AISC 360-22, apéndice 3: uso 0,41 con la cruz del CAD (50×50×4,75) y 0,90 con la de RISA (80×80×6,35).** Con los momentos de extremo de RISA el uso daba 5,28 y sin ellos 0,97. No hace falta cambiar la chapa.
+**La chapa G1 verifica a fatiga por AISC 360-22, apéndice 3, con la cruz del CAD (50×50×4,75): uso 0,41. Con la de RISA (80×80×6,35) no verifica: uso 1,10 en el borde junto al transversal.** Con los momentos de extremo de RISA el uso daba 5,28 y sin ellos 0,97. Con la cruz del CAD no hace falta cambiar la chapa.
 
 | Sección de la chapa | Uso, cruz 50×50×4,75 | Uso, cruz 80×80×6,35 |
 |---|---|---|
-| Final del tubo (ancho de Whitmore; rango nominal 28 MPa, categoría E) | **0,41** | **0,90** |
-| Cordón con el transversal | 0,25 | 0,41 |
-| Borde de la chapa en el transversal | 0,29 | 0,69 |
+| Final del tubo (ancho de Whitmore; rango nominal 28 MPa, categoría E) | **0,41** | 0,89 |
+| Cordón con el transversal | 0,29 | 0,64 |
+| Borde de la chapa en el transversal (categoría C2) | 0,38 | **1,10** |
 | Cordón y borde con la columna | ≤ 0,06 | ≤ 0,06 |
 
 | Control | Resultado | Límite | Estado |
@@ -60,7 +60,7 @@
 | Junto al transversal | 6,6 | 4,2 |
 
 **Límites de este resultado**
-- Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). Con la cara cercana suelta el uso baja a 0,34 (cruz 50×50) y 0,74 (cruz 80×80): el modelo informado queda del lado seguro.
+- Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). Con la cara cercana suelta el uso que gobierna baja a 0,37 (cruz 50×50) y 1,02 (cruz 80×80): el modelo informado queda del lado seguro y la conclusión no cambia.
 - La rigidez de FEA entra solo en el extremo superior de cada barra de la cruz; el inferior queda rígido, como en RISA.
 - La integración de tensiones en un corte de la chapa no cierra con la estática (momento 3,18 contra 11,24 N·m y axil 1431 contra 1643 N a 112 mm del nudo). Se atribuye a que parte de la fuerza va por los cordones, fuera del corte; no está comprobado. Los usos no dependen de esa integración: salen de las fuerzas de vínculo, que sí cierran.
 - La diferencia de perfil de la cruz central entre CAD y RISA (I-J1) sigue abierta; por eso se informan las dos.
