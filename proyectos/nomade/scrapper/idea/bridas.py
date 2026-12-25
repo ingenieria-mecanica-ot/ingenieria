@@ -59,6 +59,9 @@ def despues(C, nombre):
     ids.clear(); W = api.req('GET', C + '/operations/weld')
     for q in W:                                                          # base roscada contra la testera: 8 mm en las tres bridas
         if q['weld']['size'] == .012: q['weld']['size'] = .008; api.req('PUT', C + '/operations/weld', q)
+    if nombre == 'Extremo superior con refuerzo':                        # la importacion pierde el corte con filete de la chapa del refuerzo contra el ala del riel
+        pl = {q['name']: q['id'] for q in api.req('GET', C + '/operations/stiffening-plate')}; m = {q['name']: q['id'] for q in api.req('GET', C + '/members')}
+        cordon(C, 'W RP/Larguero HEB', pl['RP'], ('m', m['Larguero HEB']), 6, next(q for q in W if 'GussetP' in q['name']))
     if nombre != 'BLT + BS': return
     # la importacion mezcla los bordes de la base contra la testera: un filete en cada tramo recto (los chaflanes, sin contar, como en UA-5 y UA-6)
     for g in (('Weld1', 'Weld2', 'Weld3', 'Weld4'), ('Weld5', 'Weld6', 'Weld7', 'Weld8')):
