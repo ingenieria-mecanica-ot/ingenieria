@@ -21,7 +21,7 @@ for i, d in enumerate(D):
     for g in ('FIJO_COL', 'FIJO_TRA', 'CORTE'):
         t = POST_RELEVE_T(ACTION=_F(OPERATION='EXTRACTION', INTITULE='T', RESULTAT=R, NOM_CHAM='REAC_NODA', GROUP_NO=g,
                                     RESULTANTE=('DX', 'DY', 'DZ'), MOMENT=('DRX', 'DRY', 'DRZ'), POINT=(0.0, 0.0, 0.0)))
-        v = t.EXTR_TABLE().values(); fila[g] = [v[k][0] for k in ('DX', 'DY', 'DZ', 'MOMENT_X', 'MOMENT_Y', 'MOMENT_Z') if k in v]; fila['columnas'] = sorted(v)
+        v = t.EXTR_TABLE().values(); fila[g] = [v[k][0] for k in ('RESULT_X', 'RESULT_Y', 'RESULT_Z', 'MOMENT_X', 'MOMENT_Y', 'MOMENT_Z')]
         DETRUIRE(CONCEPT=_F(NOM=t))
     sal.append(fila)
     IMPR_RESU(FORMAT='MED', UNITE=80 + i, RESU=_F(RESULTAT=R, NOM_CHAM=('DEPL', 'SIGM_NOEU')))
