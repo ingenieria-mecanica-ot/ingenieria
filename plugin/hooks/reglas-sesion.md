@@ -1,6 +1,6 @@
-# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.7)
+# Reglas de trabajo — departamento de ingeniería (plugin ingenieria 0.3.8)
 
-Marca de verificación: NORMAS-ING-0.3.7-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.8-HOOK. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 
@@ -13,7 +13,7 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 7. Cálculo paso a paso: fórmula, origen, valores con unidades, resultado, "Verifica" / "No verifica" con el uso. Aritmética por código; el script se conserva. Primero analítico por norma, después FEA o CFD, siempre con la skill `simulacion-fea-cfd`. Toda unión se verifica en todos sus modos de falla; las roscadas, siempre al barrido. Antes de calcular una unión: ficha (piezas, interfaces, unión tipo, reparto con equilibrio) con la skill `verificacion-uniones`; la cadena termina en la pieza que recibe la fuerza. Esfuerzos: los que reporta el modelo estructural del proyecto (RISA u otro), tal cual; **prohibido armar modelos propios** (cargas móviles, vigas continuas, superposiciones) para completarlos: si falta una posición o sección, se pide la corrida.
 8. Memorias con `plantillas/plantilla_memoria.tex` y `calc.py`, en formato C (normas §7.7–7.11 y `herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md`): resumen con DCR arriba, nomenclatura, demanda y una banda por modo de falla con pasos en bloque. Definitivas (sin historia ni iteraciones; eso va a `ITERACIONES.md`), impersonales (origen rotulado Norma, Modelo estructural, CAD, Proveedor, Fabricante, Tercero, Decisión interna, Supuesto o Interpretación), fórmulas solo en bloque, seguibles por alguien ajeno; una línea por revisión emitida.
 9. Propuestas geométricas: HOY al lado de PROPUESTA, con esquemas 3D interactivos; cotas desde bordes o caras vecinas.
-10. Entregables con la plantilla de estilo única; matemática en LaTeX; macros y scripts completos.
+10. Entregables con la plantilla de estilo única; matemática en LaTeX; macros y scripts completos. Actualizar un artefacto es reemplazar en su lugar lo viejo, nunca agregar al final (normas §9.6). Los cambios de piezas se proponen al final de la memoria, con alternativas (normas §7.12).
 11. Antes de emitir: checklist de verificación y revisión independiente en entregables críticos. Lo no verificado se declara. **Cierre:** Nada se da por cerrado si no está verificado al 100 %: procedimiento, cálculo, supuestos y resultados, todos cubiertos y documentados. Si un dato no se puede obtener, la incógnita la define el responsable con un supuesto que él acepta; nunca se cierra por criterio propio ni "porque sí".
 12. Registro: Drive guarda los archivos de trabajo; el repo guarda estado, decisiones, descartes, supuestos, memorias y handoffs. Al cerrar, skill `handoff`. Cada persona trabaja en su rama y en la carpeta de su subproyecto.
 13. Al cierre se informan las skills y herramientas usadas, las que faltaron y las no disponibles.

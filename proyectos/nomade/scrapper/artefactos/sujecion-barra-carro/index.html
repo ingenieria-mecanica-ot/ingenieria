@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sujeción de la barra del carro al HEB</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#f0c33c; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+#v{position:relative;height:560px;border-radius:6px;background:var(--canvas);overflow:hidden;touch-action:none}
+#v canvas{display:block}
+#info{font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:56px}
+.lb{position:absolute;font-size:12px;font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--muted);border-radius:4px;padding:1px 6px;white-space:nowrap;pointer-events:none;opacity:.95}
+.lb.s{font-size:11px;font-weight:500;color:var(--muted)}
+#ov{position:absolute;left:0;top:0;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+svg.dcl{width:100%;max-width:300px;height:auto;align-self:center;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card.rec{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card ul{margin:0;padding-left:18px;font-size:13.5px}
+.num{font-family:var(--font-mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+details.hist{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:12px 0}
+details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{height:44px;width:auto;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"> <svg role="img" aria-label="Laurus" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 425.2 290.6" style="enable-background:new 0 0 425.2 290.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#0A6836;}
+	.st1{fill:#509642;}
+	.st2{fill:#80C342;}
+	.st3{fill:none;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<g>
+							<g>
+								<g>
+									<path class="st0" d="M72.6,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.3-0.1v14.2c0.2,0,0.4,0,0.6,0
+										c7.5,0.3,13.6,6.5,13.6,14.1l0,0H85l0,0C85,132,80.1,123.4,72.6,118.3z"/>
+									<path class="st1" d="M92.1,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1C63,85.3,59.9,85,56.7,85v14.2
+										c1.8,0,3.5,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8l0,0h14.2l0,0
+										c0-12-3.7-23.1-10.1-32.2C100.2,105,96.4,100.9,92.1,97.5z"/>
+									<path class="st2" d="M125.2,91.3c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9c-3.9-2.6-8.1-4.9-12.4-6.9
+										c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7v14.2c5,0,10,0.5,14.7,1.5c4.7,1,9.3,2.5,13.6,4.4
+										c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10.1,13.8c0.2,0.3,0.3,0.6,0.5,0.9
+										c1.9-5.4,4.3-10.6,7.1-15.5C125.9,92.3,125.6,91.8,125.2,91.3z"/>
+								</g>
+								<g>
+									<path class="st2" d="M290,106.4c-2.4-5.3-5.4-10.4-8.9-15.1c-3-4.1-6.4-7.9-10-11.4c-3.5-3.3-7.2-6.3-11.2-9
+										c-3.9-2.6-8.1-4.9-12.4-6.9c-4.3-2-8.9-3.5-13.6-4.8c-6.8-1.8-13.9-2.7-21.2-2.7s-14.5,0.9-21.2,2.7
+										c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9c-3.7,3.5-7,7.3-10,11.4
+										c-3.4,4.7-6.4,9.7-8.9,15.1c-4.9,10.8-7.7,22.7-7.7,35.3l0,0h14.2l0,0c0-12.5,3.2-24.2,8.9-34.3c2.8-5,6.2-9.7,10.1-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5s10,0.5,14.7,1.5
+										c4.7,1,9.3,2.5,13.6,4.4c4.4,1.9,8.5,4.3,12.4,7c4.1,2.9,7.8,6.2,11.2,9.8c3.9,4.2,7.3,8.8,10,13.8
+										c5.6,10.2,8.9,21.9,8.9,34.3h14.2C297.6,129.1,294.9,117.2,290,106.4z"/>
+									<path class="st0" d="M228.5,118.3c-3.9-2.7-8.6-4.4-13.6-4.8c-0.8-0.1-1.6-0.1-2.4-0.1c-0.8,0-1.6,0-2.4,0.1
+										c-5,0.4-9.6,2.1-13.6,4.8c-7.5,5.1-12.4,13.7-12.4,23.5l0,0h14.2l0,0c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0
+										s0.4,0,0.6,0c7.6,0.3,13.6,6.5,13.6,14.1h14.2C240.9,132,236,123.4,228.5,118.3z"/>
+									<path class="st1" d="M248,97.5c-3.8-3-7.9-5.6-12.4-7.6c-4.3-1.9-8.8-3.3-13.6-4.1c-3.1-0.5-6.2-0.8-9.4-0.8
+										s-6.4,0.3-9.4,0.8c-4.8,0.8-9.3,2.2-13.6,4.1c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12
+										c-6.3,9.2-10.1,20.2-10.1,32.2l0,0h14.2l0,0c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1
+										c1.7-0.2,3.5-0.3,5.3-0.3s3.6,0.1,5.3,0.3c4.8,0.6,9.4,2,13.6,4.1c4.7,2.3,8.9,5.5,12.4,9.3c7,7.6,11.2,17.7,11.2,28.8
+										h14.2c0-12-3.7-23.1-10.1-32.2C256.1,105,252.3,100.9,248,97.5z"/>
+								</g>
+								<g>
+									<path class="st2" d="M347.2,59.4c-4.7,1.2-9.2,2.8-13.6,4.8c-4.3,1.9-8.5,4.3-12.4,6.9c-4,2.7-7.8,5.7-11.2,9
+										c-3.7,3.5-7,7.3-10,11.4c-0.4,0.5-0.7,1-1,1.4c2.8,4.9,5.2,10.1,7.1,15.4c0.1-0.3,0.3-0.6,0.5-0.8c2.8-5,6.2-9.7,10-13.8
+										c3.4-3.7,7.1-6.9,11.2-9.8c3.9-2.7,8-5.1,12.4-7c4.3-1.9,8.9-3.4,13.6-4.4c4.8-1,9.7-1.5,14.7-1.5V56.7
+										C361.2,56.7,354,57.6,347.2,59.4z"/>
+									<path class="st1" d="M345.5,89.9c-4.5,2-8.6,4.5-12.4,7.6c-4.3,3.4-8.1,7.5-11.2,12c-6.3,9.2-10.1,20.2-10.1,32.2H326
+										c0-11.1,4.3-21.2,11.2-28.8c3.5-3.8,7.7-7,12.4-9.3c4.2-2.1,8.8-3.5,13.6-4.1c1.7-0.2,3.5-0.3,5.3-0.3V85
+										c-3.2,0-6.4,0.3-9.4,0.8C354.3,86.6,349.8,88,345.5,89.9z"/>
+									<path class="st0" d="M352.6,118.3c-7.5,5.1-12.4,13.7-12.4,23.5h14.2c0-7.6,6-13.8,13.6-14.1c0.2,0,0.4,0,0.6,0v-14.2
+										c-0.8,0-1.6,0-2.4,0.1C361.1,113.9,356.5,115.6,352.6,118.3z"/>
+								</g>
+							</g>
+							<g>
+								<g>
+									<g>
+										<g>
+											<path d="M70.9,219.7h20.6v14.2H56.7v-77.9h14.2L70.9,219.7L70.9,219.7z"/>
+											<path d="M345.1,235.1c-13.6,0-21.8-10-21.8-22c0-0.5,0,1.1,0-2.7h14.2c0,0,0,4.1,0,4.5c0,3.7,4,6.6,7.6,6.6
+												c6.7,0,8.5-2.9,8.5-8.7c0-12.5-30.4-17.9-30.4-37.5c0-11.2,9.8-20.4,21.8-20.4c15.3,0,23.4,9.2,23.4,20.4
+												c0,0.3,0,2.7,0,4.5h-14.2c0,0,0-4.2,0-4.4c0-5.3-3.3-7.6-8.5-7.6c-5.1,0-7.5,3.2-7.5,8.5c0,11,30.1,18.1,30.1,36.8
+												C368.5,225.1,361.2,235.1,345.1,235.1z"/>
+										</g>
+									</g>
+									<g>
+										<path d="M184.2,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											s21.3-8.6,21.3-23.9v-55.4H184.2z"/>
+									</g>
+									<g>
+										<path d="M297.6,155.9v58.5c0,3.9-3.2,7.1-7.1,7.1l0,0c-3.9,0-7.1-3.2-7.1-7.1v-58.5h-14.2v55.4c0,15.3,9.6,23.9,21.3,23.9
+											c11.6,0,21.3-8.6,21.3-23.9v-55.4H297.6z"/>
+									</g>
+									<path d="M120.5,154.8c-11.6,0-21.3,8.6-21.3,23.9v55.2h14.2v-21.3h14.2v21.3h14.2v-55.2
+										C141.7,163.3,132.1,154.8,120.5,154.8z M113.4,198.4v-23c0-3.9,3.2-7.1,7.1-7.1c3.9,0,7.1,3.2,7.1,7.1v23L113.4,198.4
+										L113.4,198.4z"/>
+									<path d="M259.2,233.9h-15.4l-11.2-21.3c-0.8,0-5.9,0-5.9,0v21.3h-14.2v-77.9h21.3c13.4,0,21.3,9.6,21.3,26.8
+										c0,9.8-0.2,18.8-9.9,25.3L259.2,233.9z M241.5,184.2c0-14.2-6-14.2-11.1-14.2c-0.8,0-3.6,0-3.6,0v28.4h3.6
+										C235.5,198.5,241.5,198.4,241.5,184.2z"/>
+								</g>
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<rect class="st3" width="425.2" height="290.6"/>
+</g>
+</svg>
+<h1>Sujeción de la barra de rodadura del carro al HEB 120</h1></div>
+  <div class="sub">Scrapper · vía del carro del redler (macizo SAE 1045 □2¼″ sobre HEB 120) · geometría medida en el STEP 10.03 · 14 dic 2026 · estudio de opciones · a verificar</div>
+</header>
+
+<div class="decision">
+  <div class="dcell"><b>Recomendada</b><span>Opción 1: tope-grapa abulonado</span> · 2 chapas ½″ × 36 × 200 soldadas al ala + 1 M12×110 pasante por la barra, cada 2 m. Bulón: variante 1A (10.9 pretensado) recomendada, a elegir</div>
+  <div class="dcell"><b>Por qué hace falta</b><span>La pestaña levanta 0,46 kN</span> · sin sujeción la barra sube 0,07 mm en el medio y 10,6 mm en la junta central; D-42 pide tomar 2 × el peso propio</div>
+  <div class="dcell" style="border-left-color:var(--bad)"><b>Descartadas</b><span>Opción 2 y opción 3</span> · el bulón desde abajo no entra; la soldadura al SAE 1045 exige ensayos (CIRSOC 304 §3.4)</div>
+  <div class="dcell" style="border-left-color:var(--warn)"><b>Abierto</b><span>Agujeros Ø14 en la barra</span> · 24 por carro, los hace un Tercero (el taller no agujerea macizos): S-SB01</div>
+</div>
+
+<h2>Esquema 3D: hoy y las tres opciones</h2>
+<div class="viewer">
+  <div class="row"><span class="lbl">Estado</span>
+    <button data-e="hoy">Hoy: sin sujeción</button><button data-e="o1" class="on">Opción 1: tope-grapa</button><button data-e="o1b">1B: topes + grapa aparte</button><button data-e="o2">Opción 2: bulón desde abajo</button><button data-e="o3">Opción 3: soldadura</button></div>
+  <div class="row"><span class="lbl">Vista</span>
+    <button data-v="iso" class="on">Isométrica</button><button data-v="cor">Corte por el bulón</button><button data-v="lat">Lateral</button><button data-v="aba">Desde abajo</button></div>
+  <div class="row"><span class="lbl">Mostrar</span>
+    <label><input type="checkbox" id="cRue" checked> Rueda DRS 200</label>
+    <label><input type="checkbox" id="cGar" checked> Garra antivuelco</label>
+    <label><input type="checkbox" id="cLab" checked> Rótulos</label></div>
+  <div id="v"></div>
+  <div id="info"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:#8c969e"></i>HEB 120 y chapas laterales (en producción)</span>
+    <span><i class="sw" style="background:#5d6670"></i>Barra □2¼″ SAE 1045</span>
+    <span><i class="sw" style="background:#c9a227"></i>Topes ⅝″ × 200 (existentes)</span>
+    <span><i class="sw" style="background:#d85a30"></i>Pieza nueva</span>
+    <span><i class="sw" style="background:#2b5fa8"></i>Bulonería</span>
+    <span><i class="sw" style="background:#e23b2e"></i>Interferencia o soldadura no admitida</span>
+    <span><i class="sw" style="background:#7d9bb5"></i>Rueda y garra (esquemáticas)</span>
+  </div>
+</div>
+
+<h2>Las tres opciones</h2>
+<div class="cards">
+  <div class="card rec"><div class="hd"><h3>1 · Tope-grapa abulonado</h3><span class="pill p-ok">Recomendada</span></div>
+    <ul>
+      <li>Cada 2 m, un par de topes ⅝″ se reemplaza por dos chapas ½″ × 36 × 200 cortadas con láser, una a cada lado de la barra.</li>
+      <li>Un M12×110 atraviesa chapa, barra y chapa a 18 mm del ala. El grado y el apriete del bulón tienen tres variantes, que se comparan abajo.</li>
+      <li>Las chapas van soldadas al ala del HEB por fuera, igual que los topes; el filete se corta 60 mm alrededor del bulón para dejar lugar a la arandela.</li>
+      <li>No agujerea el HEB y no suelda el 1045. La barra se cambia sacando 24 bulones.</li>
+      <li>Queda 6,1 mm debajo de la pestaña de la rueda; no toca la garra ni las chapas laterales.</li>
+    </ul></div>
+  <div class="card"><div class="hd"><h3>2 · Bulón vertical desde abajo</h3><span class="pill p-bad">No se puede construir</span></div>
+    <ul>
+      <li>El bulón tendría que subir por el ala del HEB y roscar en la barra.</li>
+      <li>Del lado exterior del alma pasa la garra antivuelco: queda solo el lado interior.</li>
+      <li>Con la cabeza fuera del radio de acuerdo (r 12), el eje queda a 25,6 mm del centro. La rosca M12 sale 3,1 mm por el costado de la barra; M10, 0,9 mm. M8 deja 1,8 mm de pared.</li>
+      <li>Además agujerea el ala del HEB (fatiga 0,93) y rosca el 1045, cuando toda pieza roscada debe ser F-36.</li>
+    </ul></div>
+  <div class="card"><div class="hd"><h3>3 · Soldadura barra–HEB</h3><span class="pill p-bad">No admitida</span></div>
+    <ul>
+      <li>Filetes intermitentes de la barra al ala, a los dos lados.</li>
+      <li>El SAE 1045 no figura en la tabla 3.1 de CIRSOC 304 (nota 1: el metal base debe cumplir su norma IRAM). Sin precalificación, el procedimiento se califica con ensayos (cap. 4).</li>
+      <li>El proyecto no admite ensayos: solo inspección visual.</li>
+      <li>Además pide precalentamiento y la barra, que se gasta, deja de poder cambiarse.</li>
+    </ul></div>
+</div>
+
+
+<h2>Bulón de la opción 1: tres variantes en detalle</h2>
+<p class="small">La rueda empuja la barra de costado en cada pasada. En el tope-grapa ese empuje tira del bulón (la chapa empujada gira en su base y el bulón la retiene) y lo corta (la barra tiende a volcar sobre su arista). Son cargas que suben y bajan con cada pasada, y las dos normas del proyecto ponen condiciones al bulón en ese caso:</p>
+<ul class="small">
+<li><b>AISC 360-22 J3.1(a)</b>: el bulón sin pretensar (ajuste firme) se admite a corte. A tracción, o tracción con corte, solo con bulones Group 120 y cuando el aflojamiento o la fatiga por cargas variables no son tema de diseño.</li>
+<li><b>ISO 5049-1 §6.2.2</b>: los bulones comunes (no calibrados) se toleran solo en uniones secundarias de poca carga y <b>no se toleran en uniones sometidas a fatiga</b>. Los calibrados de §6.2.1 piden agujero escariado (descartado por el taller). Queda §6.3: bulón 10.9 de alta resistencia con apriete controlado, que la norma recomienda para cargas dinámicas.</li>
+</ul>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e23b2e"/></marker></defs></svg>
+<div class="cards">
+  <div class="card rec"><div class="hd"><h3>1A · Tope-grapa con M12 10.9 pretensado</h3><span class="pill p-ok">Recomendada</span></div>
+    <svg viewBox="0 0 260 150" class="dcl"><rect x="10" y="118" width="240" height="14" fill="#c8ced3" stroke="currentColor"/>
+<rect x="105" y="42" width="50" height="76" fill="#9aa3ab" stroke="currentColor"/><rect x="94" y="70" width="11" height="48" fill="#d85a30" stroke="currentColor"/><rect x="155" y="70" width="11" height="48" fill="#d85a30" stroke="currentColor"/>
+<rect x="76" y="91" width="108" height="6" fill="#2b5fa8"/><line x1="60" y1="50" x2="100" y2="50" stroke="#e23b2e" stroke-width="3" marker-end="url(#ar)"/><text x="58" y="44" font-size="11" fill="currentColor">H</text>
+<line x1="190" y1="94" x2="225" y2="94" stroke="#e23b2e" stroke-width="2.5" marker-end="url(#ar)"/><text x="200" y="88" font-size="11" fill="currentColor">T ≤ 2H</text>
+<line x1="130" y1="104" x2="130" y2="132" stroke="#e23b2e" stroke-width="2.5" marker-end="url(#ar)"/><text x="134" y="142" font-size="11" fill="currentColor">V ≤ 2H + F<tspan font-size="8" dy="2">v</tspan></text>
+<text x="96" y="64" font-size="9" fill="currentColor">A</text><text x="157" y="64" font-size="9" fill="currentColor">B</text></svg>
+    <ul>
+      <li><b>Piezas por estación:</b> 2 chapas ½″ × 36 × 200 (reemplazan un par de topes), 1 M12×110 10.9 de alta resistencia, tuerca y 2 arandelas templadas (ISO 5049-1 §6.3.1.2: sin arandela elástica).</li>
+      <li><b>Apriete:</b> 53,3 kN con llave dinamométrica, 126 N·m (ISO 5049-1 tabla 14, M12 10.9, σ = 0,7 R<sub>p0,2</sub>). Las caras chapa–barra van sin pintura ni aceite y cepilladas (§6.3.1, μ = 0,3 de la tabla 12).</li>
+      <li><b>AISC 360-22 (rige):</b> corte 0,62 · aplastamiento chapa 0,54 · tracción con corte 0,35 · filete 0,38. Gobierna el corte del bulón (Izquierda, LC 18, riel −750).</li>
+      <li><b>ISO 5049-1 (control):</b> rozamiento en 2 caras, con el apriete reducido por la tracción: 0,72 (§6.3.1 y §6.3.2, ν<sub>T</sub> de la tabla 13).</li>
+      <li><b>A cerrar:</b> la tracción adicional admisible N<sub>a</sub> de §6.3.2 para M12 (la tabla 16 empieza en M16 y la fórmula no se lee en la copia de la biblioteca: hace falta el PDF). La demanda es 17,2 kN sin ν.</li>
+      <li><b>Montaje:</b> una llave dinamométrica y lugar libre al costado del ala para la llave. Si la barra se desarma en cada mudanza, el bulón se cambia por uno nuevo (a definir).</li>
+    </ul></div>
+  <div class="card"><div class="hd"><h3>1B · Topes ⅝″ + grapa aparte con M12 8.8</h3><span class="pill p-bad">Fuera de ISO</span></div>
+    <svg viewBox="0 0 260 150" class="dcl"><rect x="10" y="118" width="240" height="14" fill="#c8ced3" stroke="currentColor"/>
+<rect x="105" y="42" width="50" height="76" fill="#9aa3ab" stroke="currentColor"/><rect x="91" y="70" width="11" height="48" fill="#d85a30" stroke="currentColor"/><rect x="158" y="70" width="11" height="48" fill="#d85a30" stroke="currentColor"/>
+<rect x="90" y="104" width="14" height="14" fill="#c9a227" stroke="currentColor" opacity=".55"/><rect x="156" y="104" width="14" height="14" fill="#c9a227" stroke="currentColor" opacity=".55"/>
+<rect x="74" y="91" width="112" height="6" fill="#2b5fa8"/><line x1="60" y1="50" x2="100" y2="50" stroke="#e23b2e" stroke-width="3" marker-end="url(#ar)"/><text x="58" y="44" font-size="11" fill="currentColor">H</text>
+<text x="176" y="112" font-size="9" fill="currentColor">tope ⅝″ (otra z)</text><text x="174" y="66" font-size="9" fill="currentColor">luz 2 mm</text>
+<line x1="130" y1="104" x2="130" y2="132" stroke="#e23b2e" stroke-width="2.5" marker-end="url(#ar)"/><text x="134" y="142" font-size="11" fill="currentColor">V ≈ 0,8H + F<tspan font-size="8" dy="2">v</tspan>, T = 0</text></svg>
+    <ul>
+      <li><b>Piezas por estación:</b> se dejan los 4 pares de topes ⅝″ cada 2 m y se agregan 2 chapas ½″ × 36 × 100 entre dos topes (z = 250), con 2 mm de luz a la barra, más 1 M12×110 8.8 con tuerca ISO 7042.</li>
+      <li><b>Camino de fuerzas:</b> el empuje lateral lo toman solo los topes, porque la barra se corre a lo largo del bulón. El bulón trabaja solo a corte: el levantamiento, la fuerza longitudinal y el par que vuelca la barra sobre el tope.</li>
+      <li><b>AISC 360-22:</b> cumple J3.1(a)(1), sin pretensar. Corte 0,53 · aplastamiento chapa 0,36 · filete 0,13. Gobierna Izquierda, LC 63, riel +750.</li>
+      <li><b>ISO 5049-1:</b> <b>no cumple §6.2.2</b>, porque el bulón común se fatiga con cada pasada. Sería un apartamiento de norma, como el que se rechazó en la unión cinta–puente.</li>
+      <li>Más piezas: las 2 chapas de la grapa se suman a los topes, mientras que en 1A reemplazan un par de topes.</li>
+    </ul></div>
+  <div class="card"><div class="hd"><h3>1-0 · Tope-grapa con M12 8.8 sin pretensar</h3><span class="pill p-bad">No cumple</span></div>
+    <ul>
+      <li>Es la versión de la primera memoria: corte 0,80 y tracción con corte 0,46. Los números dan, pero la norma no admite el bulón.</li>
+      <li><b>AISC J3.1(a)(2):</b> la tracción varía con cada pasada y el 8.8 ISO no es Group 120.</li>
+      <li><b>ISO §6.2.2:</b> bulón común en una unión con fatiga.</li>
+    </ul></div>
+</div>
+<p class="small">Variante descartada: la grapa aparte (1B) con el bulón 10.9 pretensado. El apriete cierra la luz y la grapa vuelve a tomar empuje, así que queda igual que 1A pero con más piezas. Las tres variantes dejan pendiente la fatiga del ala del HEB y del filete en los extremos de las chapas (ISO 5049-1, calidad K3), con el mismo detalle que los topes actuales.</p>
+
+<h2>Comparación</h2>
+<div class="tbl"><table>
+<tr><th>Criterio</th><th>Opción 1: tope-grapa</th><th>Opción 2: bulón desde abajo</th><th>Opción 3: soldadura</th></tr>
+<tr><td>Entra en el espacio</td><td><span class="pill p-ok">Sí</span> 6,1 mm bajo la pestaña</td><td><span class="pill p-bad">No</span> rosca M12 3,1 mm fuera de la barra</td><td><span class="pill p-ok">Sí</span></td></tr>
+<tr><td>Agujero en el HEB</td><td>No</td><td>Sí, en el ala (fatiga 0,93)</td><td>No</td></tr>
+<tr><td>Soldadura sobre el SAE 1045</td><td>No</td><td>No</td><td>Sí: EPS calificada con ensayos</td></tr>
+<tr><td>Rosca en pieza que no es F-36</td><td>No (rosca en la tuerca)</td><td>Sí, en la barra 1045</td><td>No</td></tr>
+<tr><td>Trabajo de un Tercero</td><td>24 agujeros Ø14 en la barra</td><td>Agujero y rosca en la barra</td><td>Calificación del procedimiento</td></tr>
+<tr><td>Barra reemplazable</td><td>Sí, 24 bulones</td><td>Sí</td><td>No</td></tr>
+<tr><td>Bulón (variante 1A, M12 10.9): corte / tracción con corte (gobierna el corte)</td><td class="n">DCR 0,62 / 0,35 (AISC 360-22)</td><td>—</td><td>—</td></tr>
+<tr><td>Rozamiento del bulón pretensado (variante 1A)</td><td class="n">0,72 (ISO 5049-1 §6.3, control)</td><td>—</td><td>—</td></tr>
+<tr><td>Chapa, agujeros, filete y barra (topes cada 500)</td><td class="n">DCR ≤ 0,54</td><td>—</td><td>—</td></tr>
+<tr><td>Peso agregado por carro</td><td class="n">+15,4 kg</td><td>—</td><td>—</td></tr>
+</table></div>
+<p class="small">Valores de orden de magnitud para elegir (script <span class="mono">memorias/sujecion-barra-carro/estudio/opciones.py</span>). La verificación completa, con todos los modos de falla y el barrido de rosca, va en la memoria de la opción elegida.</p>
+
+<h2>Cómo se calculó</h2>
+<div class="grid2">
+  <div class="eqb"><div class="lbl">Fuerza por sujeción (D-42)</div>
+    <p class="small">Cada sujeción toma 2 veces el peso de la barra entre sujeciones, con \(q = 251{,}5\ \text{N/m}\) y \(s = 2\ \text{m}\):</p>
+    <p>\(F = 2\,q\,s = 1{,}01\ \text{kN}\)</p>
+    <p class="small">Con una sujeción cada 2 m la barra sube 0,29 mm entre sujeciones. Para 1 mm, el paso máximo sería 2,71 m.</p></div>
+  <div class="eqb"><div class="lbl">Chapa: flexión en la base</div>
+    <p class="small">La verificación completa por AISC 360-22, con las fuerzas de RISA combinación por combinación (empuje lateral \(H = 11{,}45\ \text{kN}\), fuerza longitudinal \(F_z = 15{,}87\ \text{kN}\), ambas \(\times\nu\)), está en la memoria de cálculo de la sujeción. Con el bulón 10.9 pretensado (variante 1A) gobierna el corte del bulón, con DCR 0,62.</p>
+<p>\(e_{min} = 18\ \text{mm} \ (\text{AISC Tabla J3.4M}) \Rightarrow y_b = 18,\ h = 36\ \text{mm}\)</p></div>
+  <div class="eqb"><div class="lbl">Opción 2: pared de la barra</div>
+    <p class="small">Eje del bulón lo más cerca posible del alma sin que la cabeza (entrecaras \(s\)) toque el radio de acuerdo:</p>
+    <p>\(x = \tfrac{t_w}{2} + r + \tfrac{s}{\sqrt3} = 3{,}25 + 12 + 10{,}4 = 25{,}6\ \text{mm}\)</p>
+    <p>\(e = \tfrac{a}{2} - x - \tfrac{d}{2} = 28{,}6 - 25{,}6 - 6 = -3{,}1\ \text{mm}\)</p></div>
+  <div class="eqb"><div class="lbl">Opción 1: largo del bulón</div>
+    <p class="small">Agarre de dos chapas y la barra, 2 arandelas, tuerca (m 12) y 2 hilos fuera:</p>
+    <p>\(L = 2 \cdot 12{,}7 + 57{,}15 + 2 \cdot 2{,}5 + 12 + 2 \cdot 1{,}75 = 103\ \text{mm} \Rightarrow \text{M12×110}\)</p></div>
+</div>
+
+<h2>Piezas de la opción 1</h2>
+<div class="tbl"><table>
+<tr><th>Pieza</th><th>Por estación</th><th>Por carro</th><th>Medida</th><th>Material</th></tr>
+<tr><td>Chapa tope-grapa (láser, agujero Ø14 a 18 del canto inferior)</td><td class="n">2</td><td class="n">48</td><td class="n">200 × 36 × ½″</td><td>F-24</td></tr>
+<tr><td>Bulón</td><td class="n">1</td><td class="n">24</td><td class="n">M12 × 110, 10.9 alta resistencia (variante 1A)</td><td>ISO 898-1</td></tr>
+<tr><td>Tuerca de alta resistencia y 2 arandelas templadas</td><td class="n">1 + 2</td><td class="n">24 + 48</td><td class="n">M12, clase 10</td><td>ISO 5049-1 §6.3.1.2</td></tr>
+<tr><td>Arandela</td><td class="n">2</td><td class="n">48</td><td class="n">M12 (Ø24)</td><td>—</td></tr>
+<tr><td>Agujero en la barra (Tercero)</td><td class="n">1</td><td class="n">24</td><td class="n">Ø14 pasante, a 18 del apoyo</td><td>en la barra SAE 1045</td></tr>
+<tr><td>Topes ⅝″ × 200 que se quitan</td><td class="n">−2</td><td class="n">−48</td><td class="n">⅝″ × ⅝″ × 200</td><td>F-24</td></tr>
+</table></div>
+<p class="small">6 estaciones por media barra (cada 2 m, las de los extremos a unos 150 mm de la punta), 4 medias barras por carro: 24 estaciones. Filete exterior chapa–ala igual al de los topes, en dos tramos de 70 mm por chapa con 60 mm libres en el medio. Calidad K3, inspección visual.</p>
+
+<h2>Pendientes</h2>
+<ul class="small">
+  <li>Elegir la opción (recomendada: 1).</li>
+  <li>S-SB01: un Tercero hace los 24 agujeros Ø14 en la barra, o el Proveedor la entrega agujereada.</li>
+  <li>S-031: altura de pestaña 15 mm de la DRS 200 (gálibo de 6,1 mm).</li>
+  <li>Fatiga del ala del HEB en los extremos de las chapas: mismo detalle que los topes ⅝″ × 200 (0,69 con V19); se rehace con V19_V2 en la memoria.</li>
+  <li>Memoria de la opción elegida en formato C, con todos los modos de falla, barrido de rosca y revisión independiente.</li>
+</ul>
+<p class="small">Fuente: STEP «10.03 - Scrapper» (HEB 120: b = h = 120, t<sub>w</sub> 6,5, t<sub>f</sub> 11, r 12; barra 57,15 centrada en el alma; chapas laterales 6,35 en las puntas del ala interior), medido con <span class="mono">estudio/medir_step.py</span>. Rueda DRS 200 (banda 65) y garra antivuelco (patín de bronce bajo el ala exterior, luz 5 mm): esquemáticas; el carro 10.04 no está en el STEP. CIRSOC 304 (2007) §3.4 y tabla 3.1, leídas.</p>
+</div>
+
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const V=document.getElementById('v'), info=document.getElementById('info');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,2,20000);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2)); V.appendChild(R.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,0.9));
+const dl=new THREE.DirectionalLight(0xffffff,0.6); dl.position.set(800,1500,-1200); scene.add(dl);
+const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c,side:THREE.DoubleSide},o||{}));
+const CUT=[new THREE.Plane(new THREE.Vector3(0,0,-1),0)];
+const mHeb=M(0x8c969e), mBar=M(0x5d6670), mTope=M(0xc9a227), mNew=M(0xd85a30), mWeld=M(0x9c3a18), mBul=M(0x2b5fa8), mBad=M(0xe23b2e), mEsq=M(0x7d9bb5,{transparent:true,opacity:0.75}), mBron=M(0xb08d57);
+const G={base:new THREE.Group(),t0:new THREE.Group(),o1:new THREE.Group(),o1b:new THREE.Group(),o2:new THREE.Group(),o3:new THREE.Group(),rue:new THREE.Group(),gar:new THREE.Group()};
+Object.values(G).forEach(g=>scene.add(g));
+// x transversal (+ = lado exterior, garra), y vertical (cara superior del ala = 0), z a lo largo de la vía [mm]
+function box(g,m,x0,x1,y0,y1,z0,z1){const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(b);return b}
+function cyl(g,m,r,len,ax,x,y,z,seg){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,seg||24),m);if(ax==='x')c.rotation.z=Math.PI/2;if(ax==='z')c.rotation.x=Math.PI/2;c.position.set(x,y,z);g.add(c);return c}
+const Z0=-600,Z1=1250, A=57.15/2;
+// HEB 120 medido: b = h = 120, tw 6,5, tf 11
+box(G.base,mHeb,-60,60,-11,0,Z0,Z1); box(G.base,mHeb,-3.25,3.25,-109,-11,Z0,Z1); box(G.base,mHeb,-60,60,-120,-109,Z0,Z1);
+box(G.base,mHeb,-66.35,-60,-107,-13,Z0,Z0+500);                 // chapa lateral R-ALA (6,35) en la punta del ala interior
+box(G.base,mHeb,-56,-3.25,-109,-11,880,886.35);                 // rigidizador R-AL del lado interior del alma
+box(G.base,mBar,-A,A,0,57.15,Z0,Z1);                            // barra □2¼″ centrada en el alma
+// topes ⅝″ × 200 en pares cada 500
+function par(g,z){[-1,1].forEach(s=>box(g,mTope,s>0?A:-A-15.875,s>0?A+15.875:-A,0,15.875,z-100,z+100))}
+[-500,500,1000].forEach(z=>par(G.base,z)); par(G.t0,0);
+// Variante 1B: topes intactos + grapa ½″ × 36 × 100 en z = 250 con luz 2 mm, M12×110 8.8
+[-1,1].forEach(s=>{const x0=s>0?A+2:-A-2-12.7;box(G.o1b,mNew,x0,x0+12.7,0,36,200,300);
+  const xw=s>0?A+2+12.7:-A-2-12.7-6.4; box(G.o1b,mWeld,xw,xw+6.4,0,6.4,200,225); box(G.o1b,mWeld,xw,xw+6.4,0,6.4,275,300);
+  cyl(G.o1b,mBul,12,2.5,'x',s*(A+2+12.7+1.25),18,250); });
+cyl(G.o1b,mBul,6,110,'x',2,18,250); cyl(G.o1b,mBul,10.4,7.5,'x',-(A+2+12.7+2.5+3.75),18,250,6); cyl(G.o1b,mBul,10.4,12,'x',A+2+12.7+2.5+6,18,250,6);
+// rueda DRS 200 (esquemática): banda 65, pestaña 15 (S-031)
+const YC=57.15+100, ZR=-160;
+cyl(G.rue,mEsq,100,65,'x',0,YC,ZR,40); [-1,1].forEach(s=>cyl(G.rue,mEsq,115,12,'x',s*38.5,YC,ZR,40));
+// garra antivuelco (esquemática): patín de bronce 300 bajo el ala exterior, luz 5
+box(G.gar,mBron,18,58,-36,-16,ZR-150,ZR+150); box(G.gar,mEsq,18,92,-50,-36,ZR-150,ZR+150); box(G.gar,mEsq,72,92,-36,190,ZR-150,ZR+150);
+// Opción 1: tope-grapa ½″ × 36 × 200 + M12×110
+[-1,1].forEach(s=>{const x0=s>0?A:-A-12.7,x1=s>0?A+12.7:-A;box(G.o1,mNew,x0,x1,0,36,-100,100);
+  const xw=s>0?A+12.7:-A-12.7-6.4; [[-100,-30],[30,100]].forEach(zz=>box(G.o1,mWeld,s>0?xw:xw,s>0?xw+6.4:xw+6.4,0,6.4,zz[0],zz[1]));
+  cyl(G.o1,mBul,12,2.5,'x',s*(A+12.7+1.25),18,0); });
+cyl(G.o1,mBul,6,110,'x',2,18,0); cyl(G.o1,mBul,10.4,7.5,'x',-(A+12.7+2.5+3.75),18,0,6); cyl(G.o1,mBul,10.4,12,'x',A+12.7+2.5+6,18,0,6);
+// Opción 2: bulón vertical desde abajo, lado interior, eje a 25,6 del centro
+const XB=-25.64;
+cyl(G.o2,mBul,6,60,'y',XB,0,0); cyl(G.o2,mBul,10.4,7.5,'y',XB,-11-3.75,0,6);
+box(G.o2,mBad,-A-3.1,-A,0,30,-6,6);                              // rosca fuera de la barra: 3,1 mm
+cyl(G.o2,mBad,6.6,11.2,'y',XB,-5.5,0);                           // agujero en el ala del HEB
+// Opción 3: filetes intermitentes barra–ala
+for(let z=Z0+75;z<Z1-60;z+=300)[-1,1].forEach(s=>box(G.o3,mBad,s>0?A:-A-6.4,s>0?A+6.4:-A,0,6.4,z,z+50));
+// rótulos
+const labs=[{t:'HEB 120',p:[60,-60,Z0],g:'base'},{t:'Barra □2¼″ SAE 1045',p:[0,60,Z1-100],g:'base'},{t:'Topes ⅝″ × 200 cada 500',p:[A+16,16,1000],g:'base',s:1},
+ {t:'Chapa lateral 6,35',p:[-66,-60,-150],g:'base',s:1},{t:'Rueda DRS 200 (pestaña 15)',p:[0,YC+115,ZR],g:'rue'},{t:'Garra: patín de bronce bajo el ala exterior',p:[92,190,ZR],g:'gar',s:1},
+ {t:'Chapa ½″ × 36 × 200',p:[A+13,36,-100],g:'o1'},{t:'M12×110 10.9 pretensado (1A)',p:[-A-30,18,0],g:'o1'},{t:'Filete cortado 60 alrededor del bulón',p:[A+19,6,0],g:'o1',s:1},
+ {t:'Rosca M12 fuera de la barra: 3,1 mm',p:[-A-3,30,0],g:'o2'},{t:'Agujero en el ala (fatiga 0,93)',p:[XB,-11,0],g:'o2',s:1},
+ {t:'Filetes barra 1045 – ala: EPS con ensayos',p:[-A-6,6,Z0+375],g:'o3'}];
+labs.forEach(l=>{l.el=document.createElement('div');l.el.className='lb'+(l.s?' s':'');l.el.textContent=l.t;V.appendChild(l.el)});
+// cámara orbital propia
+let tgt=new THREE.Vector3(0,10,250), rad=1300, th=-2.5, ph=1.1;
+function place(){cam.position.set(tgt.x+rad*Math.sin(ph)*Math.cos(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.sin(th));cam.lookAt(tgt)}
+const VIEWS={iso:[-2.5,1.05,1300,[0,10,250]],cor:[Math.PI/2,Math.PI/2-0.0001,2400,[0,30,0]],lat:[0.0001,Math.PI/2-0.0001,1700,[0,20,300]],aba:[-2.2,2.3,750,[0,-60,0]]};
+function view(k){const v=VIEWS[k];R.clippingPlanes=k==='cor'?CUT:[];cam.fov=k==='cor'?7:35;cam.updateProjectionMatrix();th=v[0];ph=v[1];rad=v[2];tgt.set(...v[3]);place();
+  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k))}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+let drag=null;
+R.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,e.button];R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointerup',()=>drag=null);
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;
+  if(drag[2]===2||e.shiftKey){const r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*rad/800).addScaledVector(u,dy*rad/800)}
+  else{th+=dx*0.006;ph=Math.min(Math.PI-0.02,Math.max(0.02,ph-dy*0.006))}place()});
+R.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+R.domElement.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(6000,Math.max(120,rad*(1+Math.sign(e.deltaY)*0.1)));place()},{passive:false});
+// estados
+const cRue=document.getElementById('cRue'), cGar=document.getElementById('cGar'), cLab=document.getElementById('cLab');
+const TXT={hoy:'<b>Hoy: sin sujeción.</b> La barra apoya sobre el ala y la guían los topes ⅝″ × 200 cada 500 mm. Nada la retiene hacia arriba: el empuje de la pestaña (0,46 kN) la levanta 0,07 mm en el medio y 10,6 mm en la junta central.',
+ o1:'<b>Opción 1: tope-grapa abulonado (recomendada).</b> Cada 2 m, dos chapas ½″ × 36 × 200 reemplazan un par de topes y un M12×110 pasante sujeta la barra; con la variante 1A (10.9 pretensado) gobierna el corte del bulón, DCR 0,62. Sin agujeros en el HEB, sin soldar el 1045, barra reemplazable.',
+ o1b:'<b>Variante 1B: topes ⅝″ + grapa aparte.</b> Quedan todos los topes; entre dos de ellos (z = 250) van dos chapas ½″ × 36 × 100 con 2 mm de luz a la barra y un M12×110 8.8 a corte solo. Cumple AISC 360-22, no cumple ISO 5049-1 §6.2.2 (bulón común con fatiga).',
+ o2:'<b>Opción 2: bulón desde abajo (no se puede construir).</b> Solo cabe del lado interior; con la cabeza fuera del radio de acuerdo, la rosca M12 sale 3,1 mm por el costado de la barra (en rojo). Agujerea el ala del HEB y rosca el 1045.',
+ o3:'<b>Opción 3: soldadura (no admitida).</b> SAE 1045 fuera de la tabla 3.1 de CIRSOC 304: el procedimiento se califica con ensayos, que el proyecto no admite. Precalentamiento y barra no reemplazable.'};
+function estado(k){G.t0.visible=k!=='o1';G.o1.visible=k==='o1';G.o1b.visible=k==='o1b';G.o2.visible=k==='o2';G.o3.visible=k==='o3';
+  document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===k));info.innerHTML=TXT[k]}
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>estado(b.dataset.e));
+cRue.onchange=()=>G.rue.visible=cRue.checked; cGar.onchange=()=>G.gar.visible=cGar.checked;
+function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size); size(); view('iso'); estado('o1');
+const v3=new THREE.Vector3();
+(function loop(){R.render(scene,cam);
+  labs.forEach(l=>{const vis=cLab.checked&&G[l.g].visible&&!(l.s&&R.clippingPlanes.length);if(!vis){l.el.style.display='none';return}
+    v3.set(...l.p).project(cam);if(v3.z>1){l.el.style.display='none';return}
+    l.el.style.display='';l.el.style.left=((v3.x+1)/2*V.clientWidth+6)+'px';l.el.style.top=((1-v3.y)/2*V.clientHeight-10)+'px'});
+  requestAnimationFrame(loop)})();
+})();
+</script>
+</body>
+</html>

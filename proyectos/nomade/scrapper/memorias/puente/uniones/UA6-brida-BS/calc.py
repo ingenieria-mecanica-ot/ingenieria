@@ -37,7 +37,7 @@ TAPA = dict(t=15.9, y_sup=-775.0, y_inf=-790.9)            # TS80 - Tapa (tester
 BUL_X = [-840.0, -660.0, -480.0]                           # bulones (solidos ISO 7412 del STEP)
 BUL_Z = [-10289.0, -10449.0]
 ARANDELA = 4.0                                             # ISO 7416 del STEP
-L_BUL = 45.0                                               # M20×45 EN 14399-4 (D-114); el STEP todavía tiene M20×60
+L_BUL = 45.0                                               # M20×45 ISO 7412 (D-114); el STEP todavía tiene M20×60
 y_cabeza = G['y_sup'] + ARANDELA                           # −726,5
 y_punta = y_cabeza - L_BUL                                 # −786,5
 C_BUL = np.array([np.mean(BUL_X), G['y_inf'], np.mean(BUL_Z)])
@@ -72,7 +72,8 @@ d_b = 20.0; P_ROS = 2.5; A_b = math.pi / 4 * d_b ** 2; A_s = 245.0
 FU_B = 1000.0       # 10.9 (ISO 5049-1 §6.3.1.3: Rm 1000–1200); fila «threaded parts» de AISC t.J3.2
 FNT, FNV = 0.75 * FU_B, 0.450 * FU_B                       # rosca en el plano de corte
 RP02 = 900.0
-F_P = 155.0e3       # precarga ISO 5049-1 t.14 (0,7·Rp0,2·As), decisión del 9 dic; AISC: Du·Tb = 155 kN
+TB, DU = 179.0e3, 1.13   # pretensado mínimo AISC 360-22 t.J3.1M, M20 grupo 150 (D-126); Du de J3.9
+F_P = 155.0e3            # fuerza de cálculo ISO 5049-1 t.14 (solo control)
 MU = 0.30
 FY_G, FU_G = B.FY_F24, B.FU_F24                            # 235 / 360 (e ≤ 16)
 FY_UT, FU_UT = 345.0, B.FU_F36                             # F-36, 16 < e ≤ 40 (IRAM-IAS U 500-503 t.1): 345 / 490
@@ -204,8 +205,8 @@ def chequeos(d, n, lc):
     Fp = np.minimum(1.3 * FNT - FNT / (0.75 * FNV) * frv, FNT)
     u = t / (0.75 * Fp * A_b); i = int(u.argmax())
     out['B3'] = dict(dcr=u[i], v=v[i], t=t[i], frv=frv[i], Fp=Fp[i], cap=0.75 * Fp[i] * A_b)
-    # B4 deslizamiento AISC J3.9 / J3.10 (Du·Tb = 155 kN, nb = 1 por bulón)
-    ks = np.maximum(1 - t / F_P, 0); cap = 1.0 * MU * F_P * 1 * ks
+    # B4 deslizamiento AISC J3.9 / J3.10 (Du = 1,13, Tb = 179 kN, nb = 1 por bulón)
+    ks = np.maximum(1 - t / (DU * TB), 0); cap = 1.0 * MU * DU * TB * 1 * ks
     u = v / np.maximum(cap, 1e-9); i = int(u.argmax())
     out['B4'] = dict(dcr=u[i], v=v[i], t=t[i], ks=ks[i], cap=cap[i])
     # B5 ISO 5049-1 §6.3.1–6.3.2 (control): fuerza de servicio por bulón contra Ta y Na
@@ -257,11 +258,12 @@ def chequeos(d, n, lc):
 # ------------------------------------------------------------------ capacidades fijas
 def bloque():
     t = G['t']
+    DN = G['dh'] + 2.0                    # ancho del agujero en el área neta (AISC 360-22 B4.3b)
     # dirección lateral (x del STEP, z de RISA): dos planos de corte por las filas, hasta el borde; tracción entre filas
-    Agv = 2 * (30 + 360) * t; Anv = 2 * (390 - 2.5 * G['dh']) * t; Ant = (160 - G['dh']) * t
+    Agv = 2 * (30 + 360) * t; Anv = 2 * (390 - 2.5 * DN) * t; Ant = (160 - DN) * t
     Rl = min(0.6 * FU_G * Anv + FU_G * Ant, 0.6 * FY_G * Agv + FU_G * Ant)
     # dirección de la luz (z del STEP, x de RISA): dos planos por las columnas extremas; tracción entre ellas
-    Agv2 = 2 * (30 + 160) * t; Anv2 = 2 * (190 - 1.5 * G['dh']) * t; Ant2 = (360 - 2 * G['dh']) * t
+    Agv2 = 2 * (30 + 160) * t; Anv2 = 2 * (190 - 1.5 * DN) * t; Ant2 = (360 - 2 * DN) * t
     Rs = min(0.6 * FU_G * Anv2 + FU_G * Ant2, 0.6 * FY_G * Agv2 + FU_G * Ant2)
     return dict(lat=dict(Agv=Agv, Anv=Anv, Ant=Ant, Rn=Rl, phiRn=0.75 * Rl),
                 luz=dict(Agv=Agv2, Anv=Anv2, Ant=Ant2, Rn=Rs, phiRn=0.75 * Rs))
@@ -276,10 +278,13 @@ def fin(o):
     b['dcr'] = b['Fz'] / BLQ['lat']['phiRn'] + b['Fx'] / BLQ['luz']['phiRn']
     # barrido: (Fp + t) contra φ·0,6·Fu·A_SN·Le (M20×45, D-114)
     Rs = 0.6 * FU_UT * A_SN * LE['M20x45']
-    o['R2'].update(dcr=(F_P + o['R2']['t']) / (0.75 * Rs), Rn=Rs, cap=0.75 * Rs)
+    o['R2'].update(dcr=(TB + o['R2']['t']) / (0.75 * Rs), Rn=Rs, cap=0.75 * Rs)
     # flexión de G (F11-1) y control ISO
     M = o['P1']['t'] * B_FLEX; Z = P_FLEX * G['t'] ** 2 / 4; S = P_FLEX * G['t'] ** 2 / 6
     o['P1'].update(M=M, Z=Z, S=S, cap=0.9 * FY_G * min(Z, 1.5 * S), dcr=M / (0.9 * FY_G * min(Z, 1.5 * S)), sig=M / S)
+    # metal base (J4.2(b); Manual parte 9, ec. 9-2 y 9-3): tapa de la testera (un filete) y chapas G1 y G2 (dos filetes enfrentados)
+    for k, w, cb in (('M1', 'W1', .45 * 360 * TAPA['t']), ('M2', 'W2', .45 * 360 * 12.7 / 2), ('M3', 'W3', .45 * 360 * 12.7 / 2)):
+        o[k] = dict(o[w], dcr=o[w]['q'] / cb, cap=cb)
     for k, h in (('W1', H_UT), ('W2', H_GG), ('W3', H_GG)):
         o[k].update(V.filete(o[k]['q'], h, o['_caso'], FY_G))
     return o
@@ -287,8 +292,8 @@ def fin(o):
 
 def estatica():
     best, best35, todo = {}, {}, []
-    for p in risa.POS:
-        d = risa.corrida(p, 'V19_Roz')
+    for p in risa.AMBAS:
+        d = risa.corrida(p, risa.VIG)
         for lc in d['LC']:
             cs = B.caso(lc)
             if not cs:
@@ -309,8 +314,8 @@ def estatica():
 # ------------------------------------------------------------------ fatiga (ISO 5049-1 §7, clase C)
 def fatiga():
     ser = {}
-    for p in risa.POS:
-        d = risa.corrida(p, 'V19_V2')
+    for p in risa.AMBAS:
+        d = risa.corrida(p, risa.VIG)
         for lc in range(8, 18):
             for n in nodos(d):
                 A = acciones(d, lc, n)

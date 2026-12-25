@@ -1,12 +1,12 @@
-"""Reacciones de los 4 apoyos de la testera (nudos N1, N2, N392, N393) en las 7 corridas RISA V19_V2 (contrapeso 35 kN; DERECHA-CENTRO de V19_V2_Roz), las tres componentes globales.
+"""Reacciones de los 4 apoyos de la testera (nudos N1, N2, N392, N393) en las 7 corridas RISA V19_Roz (V19_V2 + rozamiento cinta–puente, BLC 41), las tres componentes globales.
 Bloque 7 del reporte (reacciones por combinación), primera aparición. Columnas X, Y, Z [kN] (README de datos-risa/V19, S-033).
 Y = vertical (carga de rueda); Z = dirección de traslación del puente (los nudos de cada testera están en z = +1900 y −1100).
 Salida: reacciones_xyz_v19.json {pos: {lc: {nudo: [X, Y, Z]}}}"""
 import lzma, csv, glob, json, os
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_V2')
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_Roz')
 out = {}
 for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):
-    pos = os.path.basename(f)[len('Scrapper_V19_Integrado_'):-len('.txt.xz')]
+    pos = os.path.basename(f)[len('Scrapper_V19_Integrado_'):-len('_35.txt.xz')]
     apoyos, R = [], {}
     with lzma.open(f, 'rt', encoding='latin-1') as h:
         for r in csv.reader(h, quotechar="'"):

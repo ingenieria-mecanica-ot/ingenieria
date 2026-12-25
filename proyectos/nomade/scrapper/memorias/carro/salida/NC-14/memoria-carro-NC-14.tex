@@ -1,0 +1,639 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada \VAR{clave} por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Nudo NC-14: pivote del redler: columna delantera, larguero y placa EN1}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler, Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Carro del redler, nudo NC-14} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{25 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+\begin{document}
+% --- bloques del formato C (se definen acá y no en el preámbulo para que
+%     los scripts que solo toman el preámbulo puedan definir los suyos)
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{combinación que gobierna}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{qué se calcula y para qué, una línea}{ecuación en bloque}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{pictograma con la magnitud del paso en rojo}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[0.8cm]
+\small
+\begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión y torsión en la línea del primer bulón} & 5{,}43 & \nocumple\\
+Fatiga (AISC 360-22, apéndice 3): Pivote: EN1, pie del filete sobre el larguero & 1{,}06 & \nocumple\\
+\bottomrule\end{tabular}\\[0.6cm]
+\normalsize
+\begin{tabular}{rl}
+Normas & AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)\\
+Cargas & RISA-3D V15, variante pistones\\
+Geometría & STEP del carro V8, 24 dic 2026\\
+Cálculo & \texttt{memorias/carro/lib/calc\_nudos.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; clase de los bulones\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto y alcance}
+Se verifican a resistencia y a fatiga las piezas y los cordones del nudo NC-14 del carro del redler (pivote del redler: columna delantera, larguero y placa EN1), con todas las combinaciones del modelo estructural.
+
+\begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{vista.png}\caption{Nudo NC-14 según el CAD, visto desde dos lados. Tubos en gris, chapas en verde.}\end{figure}
+Nudos equivalentes del modelo estructural: N14, N60. Cada resultado es el del nudo más exigido.
+\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\1 & 25 dic 2026 & Verificación del CAD vigente, con las propuestas al final.\\\bottomrule\end{tabular}\end{table}
+\section{Normas y criterios de cálculo}
+\begin{table}[H]\centering\small
+\caption{Normas aplicadas.}
+\begin{tabular}{@{}p{4cm}p{5cm}p{6cm}@{}}\toprule
+Norma & Cláusulas & Uso\\\midrule
+ANSI/AISC 360-22 & D2, D5, F11.1, J3, J7, J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga\\
+AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas\\
+AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos\\
+ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\nu$ y control\\
+IRAM-IAS U 500-2592 / U 500-42 & t.~1 & Tubos TE-20; chapas F-24\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{enumerate}[nosep]
+\item Esfuerzos de extremo de barra tal como salen del modelo, combinación por combinación, sin envolventes. Ya incluyen $\nu$ (caso I 1,5; II 1,33; III 1,2).
+\item Diagonales y cruces ranurados en cartelas: axil y corte, sin momentos de extremo. \hfill\textit{Decisión interna D-107}
+\item Tubos con espesor de cálculo $t_d = 0{,}93\,t$. \hfill\textit{Norma, AISC 360-22 B4.2}
+\item Fatiga: cada chapa y cada cordón con su categoría y su tensión; rango entre todos los estados del caso I divididos por 1,5. Todos los estados son con el carro quieto: $n = 1{,}2\cdot10^6$ ciclos. \hfill\textit{Decisiones internas D-122 a D-125}
+\end{enumerate}
+\section{Datos de entrada}
+\begin{table}[H]\centering\small
+\caption{Materiales.}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Pieza & Material & $F_y$ [MPa] & $F_u$ [MPa] & Origen\\\midrule
+Tubos 80×80×6,35 y 50×50×3,2 & TE-20 & 220 & 310 & Decisión interna D-119\\
+Cartelas y chapas & F-24 & 235 & 360 & Decisión interna D-94\\
+Metal de aporte & E70 & --- & 480 & Decisión interna D-94\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Cartelas del nudo, medidas en el CAD.}
+\begin{tabular}{@{}lcccl@{}}\toprule
+Cartela & $t$ [mm] & Barra que recibe & Solape $L_{ov}$ [mm] & Bordes soldados [mm]\\\midrule
+G6 & 6{,}35 & M169, 80×80 & 55 & 60 (tubo 80×80) + 117 (tubo 80×80)\\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering \begin{minipage}[b]{0.31\linewidth}\centering\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{G6.pdf}\\{\small G6, PL 6{,}35}\end{minipage}\hfill
+\caption{Cartelas en su plano (CAD). En rojo, los bordes soldados con su largo en mm y la barra de apoyo; en gris, el tubo ranurado.}\end{figure}
+\subsection*{Pivote del redler}
+El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. La placa EN2 (afuera) se abulona a la placa lateral del redler con 4 bulones M20 10.9; la placa EN3 (adentro) se une a EN2 con un taco de 80×25,4×15,6 mm, que toca a las dos placas. El CAD no indica la soldadura del taco: por eso toda la fuerza se lleva por EN2, y el pasador, EN3 y el taco quedan sin verificar. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+\begin{table}[H]\centering\small
+\caption{Pivote del CAD vigente.}
+\begin{tabular}{@{}lp{5.6cm}p{3.6cm}p{4cm}@{}}\toprule
+Pieza & Medidas [mm] & Material & Origen\\\midrule
+EN1 & PL 15,88; agujero $\varnothing 40{,}5$; borde 29,7 & F-24, $F_y=235$, $F_u=360$ & CAD\\
+EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24, $F_y=235$, $F_u=360$ & CAD\\
+Pasador & $\varnothing 40$ & sin definir & CAD\\
+Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126\\
+\bottomrule\end{tabular}\end{table}
+\section{Nomenclatura}
+\begin{table}[H]\centering\small
+\caption{Nomenclatura.}
+\begin{tabular}{@{}p{3cm}p{2cm}p{6.4cm}p{3.8cm}@{}}\toprule
+Símbolo & Unidad & Significado & Origen\\\midrule
+$N$, $M_{ip}$, $M_{op}$ & kN, kN·m & Axil y momentos en el plano y fuera del plano & Modelo estructural\\
+$t_d$, $B$ & mm & Espesor de cálculo y lado del tubo & AISC 360-22 B4.2; CAD\\
+$L_{ov}$, $b_W$ & mm & Solape del tubo; ancho de Whitmore & CAD; DG 29 §5.1\\
+$h$, $q$ & mm, N/mm & Cateto del filete; fuerza por unidad de largo & Supuesto S-CR20; cálculo\\
+$Q_f$, $\beta$ & --- & Factor por tensión del cordón; relación de anchos & AISC 360-22 K1.3\\
+$\Delta\sigma$, $F_{SR}$ & MPa & Rango de tensión de servicio y rango admisible & Cálculo; AISC 360-22 ap.~3\\
+$U$, DCR & --- & Relación demanda/capacidad & Cálculo\\
+\bottomrule\end{tabular}\end{table}
+\section{Resumen de verificaciones}
+\begin{table}[H]\centering\footnotesize
+\caption{Resistencia. Una fila por tipo de pieza y modo de falla.}
+\begin{tabular}{@{}p{8.4cm}rrcc@{}}\toprule
+Verificación & Demanda & Capacidad & DCR & Estado\\\midrule
+Cartela G6, chapa junto al filete del tubo & 446 N/mm & 514 N/mm & 0{,}87 & \cumple\\
+Cartela G6, sección de Whitmore & 84{,}1 kN & 181{,}8 kN & 0{,}84 & \cumple\\
+Cartela G6, metal base junto al filete (apoyo 2, 80×80) & 352 N/mm & 514 N/mm & 0{,}68 & \cumple\\
+Cartela G6, metal base junto al filete (apoyo 1, 80×80) & 352 N/mm & 514 N/mm & 0{,}68 & \cumple\\
+Cartela G6, filetes tubo-chapa & 446 N/mm & 764 N/mm & 0{,}58 & \cumple\\
+Cartela G6, borde de la chapa (apoyo 2, 80×80) & --- & --- & 0{,}58 & \cumple\\
+Cartela G6, borde de la chapa (apoyo 1, 80×80) & --- & --- & 0{,}58 & \cumple\\
+Cartela G6, cara del tubo (apoyo 1, 80×80) & 29{,}4 kN & 51{,}8 kN & 0{,}57 & \cumple\\
+Tubo 80×80 contra tubo 80×80, filete perimetral & 7{,}8 kN & 183{,}3 kN & 0{,}56 & \cumple\\
+Cartela G6, cara del tubo (apoyo 2, 80×80) & 26{,}7 kN & 51{,}2 kN & 0{,}52 & \cumple\\
+Cartela G6, pared del tubo junto al filete & 84{,}4 kN & 171{,}5 kN & 0{,}49 & \cumple\\
+Cartela G6, filetes al tubo (apoyo 2, 80×80) & 352 N/mm & 764 N/mm & 0{,}46 & \cumple\\
+Cartela G6, filetes al tubo (apoyo 1, 80×80) & 352 N/mm & 764 N/mm & 0{,}46 & \cumple\\
+Tubo 80×80 contra tubo 80×80, cara del tubo pasante & 3{,}3 kN & 323{,}0 kN & 0{,}42 & \cumple\\
+\textbf{Pivote: EN2, flexión y torsión en la línea del primer bulón} & --- & --- & 5{,}43 & \nocumple\\
+Pivote: EN1, flexión lateral sobre el larguero & --- & --- & 2{,}79 & \nocumple\\
+Pivote: filetes z5 de EN1 a la cara del larguero, con el empuje lateral & --- & --- & 0{,}67 & \cumple\\
+Pivote: EN2, bulones M20 a corte & --- & --- & 0{,}62 & \cumple\\
+Pivote: EN1, aplastamiento (J7-1) & --- & --- & 0{,}46 & \cumple\\
+Pivote: EN2, bulones M20 a tracción con corte & --- & --- & 0{,}43 & \cumple\\
+Pivote: EN1, rotura a tracción en el agujero (D5-1) & --- & --- & 0{,}36 & \cumple\\
+Pivote: EN1, rotura a corte del borde (D5-2) & --- & --- & 0{,}36 & \cumple\\
+Pivote: EN2, aplastamiento en los bulones & --- & --- & 0{,}33 & \cumple\\
+Pivote: filetes z5 de EN1 a los tubos & --- & --- & 0{,}27 & \cumple\\
+Pivote: pared de los tubos junto al filete & --- & --- & 0{,}25 & \cumple\\
+Diagonal 50×50 a EN1, filetes de la ranura & --- & --- & 0{,}07 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Fatiga.}
+\begin{tabular}{@{}p{8.2cm}crrcc@{}}\toprule
+Detalle & Cat. & $\Delta\sigma$ [MPa] & $F_{SR}$ [MPa] & DCR & Estado\\\midrule
+Cartela G6, sección de Whitmore en la punta del tubo & E & 41{,}2 & 67 & 0{,}61 & \cumple\\
+Tubo 80×80 contra 80×80, garganta del filete & F & 27{,}7 & 71 & 0{,}39 & \cumple\\
+Cartela G6, filetes tubo-cartela: garganta del filete & F & 16{,}6 & 71 & 0{,}23 & \cumple\\
+Cartela G6, filetes de la cartela al tubo: raíz del filete transversal, por la chapa & C'' & 15{,}9 & 85 & 0{,}19 & \cumple\\
+Cartela G6, filetes de la cartela al tubo: garganta del filete & F & 12{,}8 & 71 & 0{,}18 & \cumple\\
+Cartela G6, filetes de la cartela al tubo: metal base en el pie del filete transversal & C & 15{,}9 & 107 & 0{,}15 & \cumple\\
+Pivote: EN1, pie del filete sobre el larguero & --- & --- & --- & 1{,}06 & \nocumple\\
+Pivote: EN1, garganta de los filetes a los tubos & --- & --- & --- & 0{,}10 & \cumple\\
+Pivote: EN1, sección neta en el agujero del pasador & --- & --- & --- & 0{,}11 & \cumple\\
+Pivote: Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete) & --- & --- & --- & 0{,}21 & \cumple\\
+\bottomrule\end{tabular}\end{table}
+\par El pasador de $\varnothing 40$, la placa EN3 y el taco EN3--EN2 del CAD no están verificados: el CAD no indica la soldadura del taco ni el material del pasador.
+\section{Demanda}
+Esfuerzos del extremo de cada barra que se une en el nudo, en las combinaciones de axil extremo ($N>0$ compresión). Cada verificación recorre todas las combinaciones y usa los seis esfuerzos de la que gobierna.
+\begin{table}[H]\centering\scriptsize
+\caption{Esfuerzos de extremo, con $\nu$ [kN, kN·m]. Origen: Modelo estructural.}
+\begin{tabular}{@{}lllllrrrrrr@{}}\toprule
+Barra & Nudo & Unión & Caso & Comb. & $N$ & $V_y$ & $V_z$ & $T$ & $M_y$ & $M_z$\\\midrule
+M169 & N14 & G6 & $N$ máx. & I-1a & 84{,}45 & -3{,}29 & 0{,}45 & 0{,}00 & 0{,}00 & 0{,}00\\
+M169 & N14 & G6 & $N$ mín. & III-4b & 53{,}71 & -1{,}90 & 0{,}22 & 0{,}00 & 0{,}00 & 0{,}00\\
+M170 & N60 & G6 & $N$ máx. & I-1d & 84{,}11 & -3{,}36 & -0{,}70 & 0{,}00 & 0{,}00 & 0{,}00\\
+M170 & N60 & G6 & $N$ mín. & III-4b & 55{,}50 & -2{,}42 & -0{,}32 & 0{,}00 & 0{,}00 & 0{,}00\\
+M21 & N14 & a tubo & $N$ máx. & II-1a5 & 12{,}06 & 5{,}17 & -0{,}88 & 0{,}00 & 0{,}39 & 2{,}24\\
+M21 & N14 & a tubo & $N$ mín. & III-5c & -7{,}95 & 3{,}14 & -0{,}40 & 0{,}03 & 0{,}63 & 1{,}97\\
+M22 & N60 & a tubo & $N$ máx. & II-1a1 & 10{,}81 & -5{,}36 & -0{,}81 & -0{,}08 & 0{,}36 & -2{,}32\\
+M22 & N60 & a tubo & $N$ mín. & III-5b & -6{,}87 & -2{,}95 & -0{,}35 & -0{,}10 & 0{,}60 & -1{,}89\\
+\bottomrule\end{tabular}\end{table}
+\section{Verificaciones de resistencia}
+\chequeo{Cartela G6, chapa junto al filete del tubo}{I-1d, M170, N60}{446 N/mm}{514 N/mm}{0{,}87}{\okbox}
+\paso{Metal base junto al filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot0{,}60\,F_u\,t/2 = 514\ \mathrm{N/mm}\\[2pt]
+U &= 446/514 = \boxed{0{,}87}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2; Manual AISC 15.ª, ec.~9-2 y 9-3}
+\chequeo{Cartela G6, sección de Whitmore}{I-1d, M170, N60}{84{,}1 kN}{181{,}8 kN}{0{,}84}{\okbox}
+\paso{Ancho y resistencia de la sección}{Ancho recortado al borde libre más cercano. $K = 0{,}7$: un solo borde soldado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_W &= B + 2\,L_{ov}\tan30^\circ \Rightarrow 135{,}4\mm,\quad t = 6{,}35\mm\\[2pt]
+\phi P_n &= 181{,}8\kN \quad\text{(pandeo (J4.4))}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1; AISC 360-22 J4.1 y J4.4}
+\paso{Interacción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{N}{\phi P_n} + \frac{M_{ip}}{\phi M_{ip}} + \frac{M_{op}}{\phi M_{op}} = \frac{84{,}1}{181{,}8} + \frac{0{,}431}{6{,}16} + \frac{0{,}090}{0{,}29} \Rightarrow \boxed{0{,}84}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 cap.~H; Manual AISC 15.ª, parte 9}
+\chequeo{Cartela G6, metal base junto al filete (apoyo 2, 80×80)}{I-1d, M170, N60}{352 N/mm}{514 N/mm}{0{,}68}{\okbox}
+\paso{Metal base junto al filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot0{,}60\,F_u\,t/2 = 514\ \mathrm{N/mm}\\[2pt]
+\phi r_{tubo} &= 0{,}75\cdot0{,}60\,F_u\,t_d = 824\ \mathrm{N/mm}\\[2pt]
+U &= 352/514 = \boxed{0{,}68}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2; Manual AISC 15.ª, ec.~9-2 y 9-3}
+\chequeo{Cartela G6, metal base junto al filete (apoyo 1, 80×80)}{I-1d, M170, N60}{352 N/mm}{514 N/mm}{0{,}68}{\okbox}
+\paso{Metal base junto al filete}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{chapa} &= 0{,}75\cdot0{,}60\,F_u\,t/2 = 514\ \mathrm{N/mm}\\[2pt]
+\phi r_{tubo} &= 0{,}75\cdot0{,}60\,F_u\,t_d = 824\ \mathrm{N/mm}\\[2pt]
+U &= 352/514 = \boxed{0{,}68}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4(a), ec.~J2-2; Manual AISC 15.ª, ec.~9-2 y 9-3}
+\chequeo{Cartela G6, filetes tubo-chapa}{I-1d, M170, N60}{446 N/mm}{764 N/mm}{0{,}58}{\okbox}
+\paso{Fuerza por unidad de largo}{Cuatro filetes, dos por cara de la cartela, con los esfuerzos del extremo de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 4\,L_{ov} = 220\mm\\[2pt]
+q &= \left|\frac{\mathbf F}{L_w} + \boldsymbol\omega\times\mathbf r\right|_{\max} = 446\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Manual AISC 15.ª, parte 8 (método elástico)}
+\paso{Resistencia del filete}{Cateto $h = 5$ mm. Control ISO 5049-1 t.~10: uso 0{,}79.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}60\,F_{EXX}\cdot0{,}707\,h = 0{,}75\cdot0{,}60\cdot480\cdot0{,}707\cdot5 = 764\ \mathrm{N/mm}\\[2pt]
+U &= q/\phi r_n = \boxed{0{,}58}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4 y t.~J2.5}
+\chequeo{Cartela G6, borde de la chapa (apoyo 2, 80×80)}{I-1a, M169, N14}{---}{---}{0{,}58}{\okbox}
+\paso{Borde de la cartela}{Con la fuerza de interfaz del chequeo de los filetes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|N|}{\phi N_n} + \frac{|M|}{\phi M_n} + \left(\frac{V}{\phi V_n}\right)^2 = \boxed{0{,}58}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y J4.2; Design Guide 29 §5.1}
+\chequeo{Cartela G6, borde de la chapa (apoyo 1, 80×80)}{I-1a, M169, N14}{---}{---}{0{,}58}{\okbox}
+\paso{Borde de la cartela}{Con la fuerza de interfaz del chequeo de los filetes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{|N|}{\phi N_n} + \frac{|M|}{\phi M_n} + \left(\frac{V}{\phi V_n}\right)^2 = \boxed{0{,}58}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.1 y J4.2; Design Guide 29 §5.1}
+\chequeo{Cartela G6, cara del tubo (apoyo 1, 80×80)}{I-1a, M169, N14}{29{,}4 kN}{51{,}8 kN}{0{,}57}{\okbox}
+\paso{Ancho efectivo de la chapa transversal}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}B_e &= \frac{10}{B/t_d}\,\frac{F_y t_d}{F_{yp}t}\,b \le b \Rightarrow 38{,}6\mm\\[2pt]
+U &= 29{,}4/51{,}8 = \boxed{0{,}57}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K1.2, ec.~K1-1}
+\chequeo{Tubo 80×80 contra tubo 80×80, filete perimetral}{II-1a1, M21, N14}{7{,}8 kN}{183{,}3 kN}{0{,}56}{\okbox}
+\paso{Largo efectivo y módulos del cordón}{$\theta = 90^\circ$; garganta $t_w = 3{,}53$ mm (cateto 5 mm).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_e &= \frac{2H_b}{\sin\theta} + 2B_e = 240\mm,\quad S_{ip} = 18\,853\mm^3,\quad S_{op} = 29\,223\mm^3\\[2pt]
+\phi P_n &= 183{,}3\kN,\ \phi M_{ip} = 4{,}07\kNm,\ \phi M_{op} = 6{,}31\kNm\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5, ec.~K5-5 a K5-7}
+\paso{Interacción}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U &= \frac{7{,}8}{183{,}3} + \frac{0{,}77}{4{,}07} + \frac{2{,}06}{6{,}31} = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K5-1 a K5-3}
+\chequeo{Cartela G6, cara del tubo (apoyo 2, 80×80)}{I-1a, M169, N14}{26{,}7 kN}{51{,}2 kN}{0{,}52}{\okbox}
+\paso{Líneas de fluencia de la cara (chapa longitudinal)}{$B = 80$ mm, $t_d = 5{,}91$ mm. El punzonado de la pared queda cubierto por el chequeo del metal base junto al filete.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}Q_f &= 0{,}84,\quad R_n = \frac{F_y t_d^2}{1-t/B}\left(\frac{2N}{B} + 4\sqrt{1-t/B}\,Q_f\right) = 51{,}2\kN\\[2pt]
+U &= 26{,}7/51{,}2 = \boxed{0{,}52}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 24 t.~7-2; AISC 360-22 J10.10}
+\chequeo{Cartela G6, pared del tubo junto al filete}{I-1a, M169, N14}{84{,}4 kN}{171{,}5 kN}{0{,}49}{\okbox}
+\paso{Corte de la pared del tubo}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_v &= 4\,L_{ov}\,t_d = 4\cdot55\cdot5{,}91 = 1\,299\mm^2\\[2pt]
+\phi R_n &= \min(1{,}00\cdot0{,}6F_yA_v;\ 0{,}75\cdot0{,}6F_uA_v) = 171{,}5\kN,\quad U = \boxed{0{,}49}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2}
+\chequeo{Cartela G6, filetes al tubo (apoyo 2, 80×80)}{I-1d, M170, N60}{352 N/mm}{764 N/mm}{0{,}46}{\okbox}
+\paso{Fuerzas en la interfaz}{Los dos apoyos están sobre el mismo borde recto: el borde toma toda la fuerza de la barra, trasladada a su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x &= -63{,}0,\ F_y = -55{,}8,\ F_z = 0{,}7\kN;\quad M_z = 1{,}48\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural y CAD}
+\paso{Fuerza por unidad de largo}{Filete doble, uno por cara; reparto elástico con factor de ductilidad 1,25.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 354\mm,\quad q = \max(q_{pico};\,1{,}25\,q_{medio}) = 352\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
+\paso{Resistencia del filete}{Cateto $h = 5$ mm. Control ISO 5049-1 t.~10: uso 0{,}63.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}60\,F_{EXX}\cdot0{,}707\,h = 0{,}75\cdot0{,}60\cdot480\cdot0{,}707\cdot5 = 764\ \mathrm{N/mm}\\[2pt]
+U &= q/\phi r_n = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4 y t.~J2.5}
+\chequeo{Cartela G6, filetes al tubo (apoyo 1, 80×80)}{I-1d, M170, N60}{352 N/mm}{764 N/mm}{0{,}46}{\okbox}
+\paso{Fuerzas en la interfaz}{Los dos apoyos están sobre el mismo borde recto: el borde toma toda la fuerza de la barra, trasladada a su baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_x &= -63{,}0,\ F_y = -55{,}8,\ F_z = 0{,}7\kN;\quad M_z = 1{,}48\kNm\end{aligned}$\par\vspace{2pt}}{Modelo estructural y CAD}
+\paso{Fuerza por unidad de largo}{Filete doble, uno por cara; reparto elástico con factor de ductilidad 1,25.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w &= 354\mm,\quad q = \max(q_{pico};\,1{,}25\,q_{medio}) = 352\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC Design Guide 29 §5.1}
+\paso{Resistencia del filete}{Cateto $h = 5$ mm. Control ISO 5049-1 t.~10: uso 0{,}63.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}60\,F_{EXX}\cdot0{,}707\,h = 0{,}75\cdot0{,}60\cdot480\cdot0{,}707\cdot5 = 764\ \mathrm{N/mm}\\[2pt]
+U &= q/\phi r_n = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4 y t.~J2.5}
+\chequeo{Tubo 80×80 contra tubo 80×80, cara del tubo pasante}{I-1a, M21, N14}{3{,}3 kN}{323{,}0 kN}{0{,}42}{\okbox}
+\paso{Cara y paredes laterales del tubo pasante}{Interacción de axil y momentos del extremo de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\beta &= 1{,}00,\quad Q_f = 1{,}00,\quad \phi P_n = 323{,}0\kN,\ \phi M_{ip} = 7{,}79\kNm,\ \phi M_{op} = 7{,}24\kNm\\[2pt]
+U &= \boxed{0{,}42}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4.2, J10.2, J10.3 y J10.10; Design Guide 24 t.~8-2 y 9-2}
+\subsection*{Pivote del redler}
+Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera. Donde el uso pasa de 1, la solución está en la sección de propuestas, al final.
+\chequeo{EN2, flexión y torsión en la línea del primer bulón}{I-1a, lado derecho}{---}{---}{5{,}43}{\nobox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
+X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{5{,}43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
+\chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{2{,}79}{\nobox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b &= 40+20+60\tan30^\circ = 94{,}6\mm\\ U &= \frac{60\,|Y|}{0{,}90F_y\,b\,t^2/4} + \frac{60\,|X|}{0{,}90F_y\,t\,b^2/4} + \left(\frac{Z}{0{,}90F_y\,b\,t}\right)^2 + \left(\frac{\sqrt{X^2+Y^2}}{0{,}60F_y\,b\,t}\right)^4\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{2{,}79}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1}
+\chequeo{Filetes z5 de EN1 a la cara del larguero, con el empuje lateral}{I-1c, lado derecho}{---}{---}{0{,}67}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_Y &= \frac{|Y|\,(1+60/80)}{2\,b},\quad q_P = \frac{P}{4\,b},\quad U = \frac{\sqrt{q_Y^2+q_P^2}}{\phi r_n}\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}67}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4; el larguero toma el momento con una cupla entre sus caras de arriba y de abajo (80 mm)}
+\chequeo{EN2, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}62}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}62}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
+\chequeo{EN1, aplastamiento (J7-1)}{III-5a, lado izquierdo}{91{,}7 kN}{201{,}5 kN}{0{,}46}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\chequeo{EN2, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}43}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
+\chequeo{EN1, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{91{,}7 kN}{254{,}7 kN}{0{,}36}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}36}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
+\chequeo{EN1, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{91{,}7 kN}{255{,}7 kN}{0{,}36}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}36}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{EN2, aplastamiento en los bulones}{III-5a, lado izquierdo}{---}{---}{0{,}33}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}33}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
+\chequeo{Filetes z5 de EN1 a los tubos}{I-1c, lado derecho}{---}{---}{0{,}27}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}27}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\chequeo{Pared de los tubos junto al filete}{I-1c, lado derecho}{---}{---}{0{,}25}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}25}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Diagonal 50×50 a EN1, filetes de la ranura}{III-5a}{13{,}1 kN}{183{,}3 kN}{0{,}07}{\okbox}
+\paso{Cuatro filetes de cateto 3 y 100 mm de solape}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= 13{,}1\cdot10^3/(4\cdot100) = 33\ \mathrm{N/mm},\quad U = \boxed{0{,}07}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\section{Verificación a fatiga}
+El rango admisible sale del apéndice 3 de AISC 360-22 con $n = 1{,}2\cdot10^6$ ciclos.\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR} &= 6900\left(\frac{C_f}{n}\right)^{1/3} \ge F_{TH}\quad\text{(categorías C y E)}\\[2pt]
+F_{SR} &= 690\left(\frac{1{,}5}{n}\right)^{0{,}167} \ge 55\MPa\quad\text{(categoría F)}\\[2pt]
+F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = \frac{0{,}103+1{,}24\,h/t}{t^{0{,}167}} \le 1\end{aligned}$\par\vspace{2pt}\chequeo{Cartela G6, sección de Whitmore en la punta del tubo}{M170, N60}{41{,}2 MPa}{67 MPa}{0{,}61}{\okbox}
+\paso{Rango y admisible}{Categoría E. Estados extremos: combinaciones I-2a y I-1d. Tensión máxima de servicio: 0{,}94 de $0{,}66F_y$. Control ISO 5049-1 §7: uso 1{,}23.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= -104{,}7 - (-145{,}9) \Rightarrow 41{,}2\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}61}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 4.1}
+\chequeo{Tubo 80×80 contra 80×80, garganta del filete}{M21, N14}{27{,}7 MPa}{71 MPa}{0{,}39}{\okbox}
+\paso{Rango y admisible}{Categoría F. Estados extremos: combinaciones I-1a y I-2b. Control ISO 5049-1 §7: uso 0{,}70.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 79{,}4 - (51{,}7) \Rightarrow 27{,}7\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}39}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{Cartela G6, filetes tubo-cartela: garganta del filete}{M169, N14}{16{,}6 MPa}{71 MPa}{0{,}23}{\okbox}
+\paso{Rango y admisible}{Categoría F. Estados extremos: combinaciones I-1a y I-2b. Control ISO 5049-1 §7: uso 0{,}74.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 83{,}4 - (66{,}9) \Rightarrow 16{,}6\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}23}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{Cartela G6, filetes de la cartela al tubo: raíz del filete transversal, por la chapa}{M170, N60}{15{,}9 MPa}{85 MPa}{0{,}19}{\okbox}
+\paso{Rango y admisible}{Categoría C''. Estados extremos: combinaciones I-2a y I-1d. Control ISO 5049-1 §7: uso 0{,}63.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= -58{,}4 - (-74{,}3) \Rightarrow 15{,}9\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{Cartela G6, filetes de la cartela al tubo: garganta del filete}{M169, N14}{12{,}8 MPa}{71 MPa}{0{,}18}{\okbox}
+\paso{Rango y admisible}{Categoría F. Estados extremos: combinaciones I-1a y I-2b. Control ISO 5049-1 §7: uso 0{,}58.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 65{,}3 - (52{,}5) \Rightarrow 12{,}8\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{Cartela G6, filetes de la cartela al tubo: metal base en el pie del filete transversal}{M170, N60}{15{,}9 MPa}{107 MPa}{0{,}15}{\okbox}
+\paso{Rango y admisible}{Categoría C. Estados extremos: combinaciones I-2a y I-1d. Tensión máxima de servicio: 0{,}48 de $0{,}66F_y$. Control ISO 5049-1 §7: uso 0{,}63.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= -58{,}4 - (-74{,}3) \Rightarrow 15{,}9\MPa,\quad U = \Delta\sigma/F_{SR} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{EN1, pie del filete sobre el larguero}{caso I}{112{,}8 MPa}{107 MPa}{1{,}06}{\nobox}
+\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 112{,}8\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{1{,}06}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{EN1, garganta de los filetes a los tubos}{caso I}{7{,}4 MPa}{71 MPa}{0{,}10}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}4\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{EN1, sección neta en el agujero del pasador}{caso I}{7{,}5 MPa}{67 MPa}{0{,}11}{\okbox}
+\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 7{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}11}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
+\chequeo{Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete)}{caso I}{10{,}1 MPa}{48 MPa}{0{,}21}{\okbox}
+\paso{Rango y admisible}{Categoría G.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 10{,}1\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}21}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
+\section{Supuestos vigentes}\label{sec:sup}
+\begin{table}[H]\centering\footnotesize
+\caption{Supuestos vigentes.}
+\begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
+ID & Dato & Valor & Origen & Estado\\\midrule
+S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 y en la placa EN1 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
+S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar\\
+\bottomrule\end{tabular}\end{table}
+\section{Propuestas}
+Las secciones anteriores verifican las piezas del CAD vigente. Esta sección reúne los cambios que se proponen; ninguno está aplicado. Los usos salen del mismo procedimiento y de las mismas combinaciones.
+\subsection*{Pivote del redler: placas más gruesas y pasador soldado}
+Con las placas del CAD, el empuje $Y$ (hasta 51,3 kN) dobla a EN1 sobre el larguero, y dobla y tuerce a EN2 en la línea del primer bulón. Todas las alternativas usan el pasador $\varnothing 50$ soldado a EN2, con tuerca M42 y chaveta en la punta interior; salen EN3, el taco y los dos nervios de EN2.
+\begin{table}[H]\centering\footnotesize
+\caption{Pivote del redler: alternativas.}
+\begin{tabular}{@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}}\toprule
+Alt. & Cambio & Resistencia & Gobierna & Fatiga & Estado\\\midrule
+HOY & EN1 y EN2 de 15,88 en F-24, pasador $\varnothing$40 & 5{,}43 & EN2, flexión y torsión en la línea del primer bulón & 1{,}06 & No verifica\\
+A (recomendada) & EN1 y EN2 de 25,4 ($1''$), F-36; pasador $\varnothing$50 soldado a EN2 & 0{,}96 & EN2, flexión y torsión en la línea del primer bulón & 0{,}44 & Verifica\\
+B & Como A, con EN2 de 28,58 ($1\tfrac18''$) & 0{,}81 & EN1, flexión lateral sobre el larguero & 0{,}44 & Verifica\\
+C & Como A, con EN2 de 31,75 ($1\tfrac14''$) & 0{,}81 & EN1, flexión lateral sobre el larguero & 0{,}44 & Verifica\\
+--- & Como A, con EN1 y EN2 de 38,1 ($1\tfrac12''$) en F-24 & 0{,}72 & EN2, flexión y torsión en la línea del primer bulón & 0{,}22 & No entra\\
+--- & Como A, con EN1 de 22,23 ($\tfrac78''$) & 1{,}02 & EN1, flexión lateral sobre el larguero & 0{,}57 & No verifica\\
+--- & Como A, con EN1 de 19,05 ($\tfrac34''$) & 1{,}35 & EN1, flexión lateral sobre el larguero & 0{,}75 & No verifica\\
+--- & Como A, con EN2 de 22,23 ($\tfrac78''$) & 1{,}32 & EN2, flexión y torsión en la línea del primer bulón & 0{,}44 & No verifica\\
+--- & Como A, con EN1 y EN2 de 31,75 ($1\tfrac14''$) en F-24 & 1{,}03 & EN2, flexión y torsión en la línea del primer bulón & 0{,}30 & No verifica\\
+\bottomrule\end{tabular}\end{table}
+\par Se recomienda la alternativa A: EN1 y EN2 salen de la misma chapa y su plano está hecho (SCR-NR-03). La B deja más margen en EN2 a cambio de un segundo espesor; desde ahí gobierna EN1, y por eso la C no baja el uso. Con A, EN2 queda con 4~\% de margen: si se busca holgura, conviene la B. En acero F-24 no hay solución con estas piezas: 31,75~mm no alcanza y con 38,1~mm EN1 invade la diagonal de 50×50 y los radios de los tubos. El pasador y el chaflán los mecaniza un Tercero. No se recomiendan nervios en EN1: caen sobre el radio del tubo y no resuelven EN2.
+\subsection*{Cartela G6: más espesor}
+La cartela G6 de 6,35 mm no cierra a fatiga en el nudo N64, en la sección de Whitmore. Gobierna la flexión fuera de su plano, que da el corte de la barra M172: por eso el uso baja casi con el cuadrado del espesor. Alargar el solape no ayuda, porque el ancho ya está limitado por el borde de la chapa. En este nudo la cartela verifica, con 0,61; el cambio se propone para que las cuatro sean iguales. Los cordones y el contorno no cambian; la ranura del tubo se ensancha con la chapa. Son 4 cartelas en el carro (nudos N10, N14, N60 y N64), y los usos son los de la más exigida.
+\begin{table}[H]\centering\footnotesize
+\caption{Cartela G6: alternativas.}
+\begin{tabular}{@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}}\toprule
+Alt. & Cambio & Resistencia & Gobierna & Fatiga & Estado\\\midrule
+HOY & PL 6,35 ($\tfrac14''$) & 0{,}87 & chapa junto al filete del tubo & 1{,}01 & No verifica\\
+A (recomendada) & PL 9,53 ($\tfrac38''$) & 0{,}59 & filetes tubo-chapa & 0{,}46 & Verifica\\
+B & PL 7,94 & 0{,}69 & chapa junto al filete del tubo & 0{,}66 & Verifica\\
+C & PL 12,7 ($\tfrac12''$) & 0{,}59 & filetes tubo-chapa & 0{,}27 & Verifica\\
+--- & PL 6,35 con 25 mm más de solape del tubo & 0{,}84 & sección de Whitmore & 1{,}01 & No verifica\\
+\bottomrule\end{tabular}\end{table}
+\par Se recomienda la alternativa A: deja margen a fatiga y desde ese espesor gobiernan los filetes, así que una chapa más gruesa no baja el uso a resistencia. Plano SCR-NR-04.
+\subsection{Desarrollo de la alternativa A del pivote}
+\subsubsection*{Piezas de la alternativa A}
+El redler gira sobre un pasador de $\varnothing 50$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. El pasador va soldado a la placa EN2, que se abulona a la placa lateral del redler con 4 bulones M20 10.9; entra en el agujero de EN1 desde afuera y lleva una tuerca M42 con chaveta en la punta interior. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{pivote-hoy-propuesta.png}\caption{Pivote en el CAD (HOY) y con EN1 y EN2 de 25,4 mm y el pasador soldado (PROPUESTA, en rojo).}\end{figure}
+\begin{table}[H]\centering\small
+\caption{Piezas del pivote.}
+\begin{tabular}{@{}lp{5.2cm}p{2.6cm}p{4cm}@{}}\toprule
+Pieza & Medidas [mm] & Material & Origen\\\midrule
+EN1 & PL 25,4, contorno del CAD; agujero $\varnothing 51$; borde 24,5 & F-36, $F_y=345$, $F_u=490$ & Propuesta D-CR19\\
+EN2 & PL 25,4, contorno del CAD, sin nervios & F-36, $F_y=345$, $F_u=490$ & Propuesta D-CR19\\
+Pasador & $\varnothing 50$, punta interior con rosca M42×4,5, tuerca y chaveta; en voladizo desde EN2 & redondo soldable, exigido $F_y\ge225$, $F_u\ge360$ & Supuesto S-CR24\\
+Soldadura del pasador & chaflán de 12 mm a 45° al ras, del lado de EN1; filete de 10 mm del lado de afuera & E70 & Propuesta D-CR19\\
+Arandelas & anillos de 4,76, $\varnothing 51/75$, uno a cada lado de EN1 & F-24 & Propuesta D-CR19\\
+Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126\\
+\bottomrule\end{tabular}\end{table}
+\subsubsection*{Verificación de la alternativa A}
+Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera: la tuerca de la punta interior toma ese empuje $Y$ y lo lleva por el pasador a EN2. $P$ pasa por corte y flexión del pasador a su soldadura con EN2, y de ahí a los 4 bulones. La chapa del redler, que recibe esos bulones, es de un Tercero y no se verifica en esta memoria: por bulón recibe hasta 78 kN de tracción y 68 kN de corte.
+\chequeo{EN2, flexión y torsión en la línea del primer bulón}{III-5a, lado izquierdo}{---}{---}{0{,}96}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}96}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
+\chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{0{,}81}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b &= 40+20+60\tan30^\circ = 94{,}6\mm\\ U &= \frac{60\,|Y|}{0{,}90F_y\,b\,t^2/4} + \frac{60\,|X|}{0{,}90F_y\,t\,b^2/4} + \left(\frac{Z}{0{,}90F_y\,b\,t}\right)^2 + \left(\frac{\sqrt{X^2+Y^2}}{0{,}60F_y\,b\,t}\right)^4\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}81}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1}
+\chequeo{EN2, flexión junto al pasador}{III-5a, lado izquierdo}{---}{---}{0{,}72}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}d &= 35\ \mathrm{a}\ 55\mm\\ U &= \frac{M}{0{,}90F_y Z}+\frac{M_p}{0{,}90F_y Z_p}+\left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}72}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. Rectas entre la soldadura del pasador y el primer bulón}
+\chequeo{EN2, bulones M20 a corte}{III-5a, lado izquierdo}{---}{---}{0{,}62}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}62}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)}
+\chequeo{Cordones del pasador a EN2}{III-5a, lado izquierdo}{---}{---}{0{,}60}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad L_w = 2\,\pi\cdot50\mm,\quad U = q/\phi r_n\ (h = 10\mm)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}60}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4, y t. J2.1: el chaflán de 12 mm a 45° da garganta de 9 mm y se toma la del filete, 7,07}
+\chequeo{Pasador, flexión con tracción}{III-5a, lado izquierdo}{---}{---}{0{,}56}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= P\cdot23{,}7,\quad \phi M_n = 0{,}90\,F_y\min\left(\frac{d^3}{6},\ 1{,}6\frac{\pi d^3}{32}\right),\quad U = \frac{M}{\phi M_n}+\left(\frac{Y}{0{,}90F_y\,\pi d^2/4}\right)^2\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1; Manual AISC 15.ª, ec.~9-1; brazo del plano medio de EN1 a la mitad de la soldadura interior}
+\chequeo{Filetes z6 de EN1 a la cara del larguero, con el empuje lateral}{I-1c, lado derecho}{---}{---}{0{,}56}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_Y &= \frac{|Y|\,(1+60/80)}{2\,b},\quad q_P = \frac{P}{4\,b},\quad U = \frac{\sqrt{q_Y^2+q_P^2}}{\phi r_n}\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}56}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4; el larguero toma el momento con una cupla entre sus caras de arriba y de abajo (80 mm)}
+\chequeo{EN2, bulones M20 a tracción con corte}{III-5a, lado izquierdo}{---}{---}{0{,}45}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}45}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.8, ec.~J3-3a}
+\chequeo{EN2, aplastamiento en los bulones}{III-5a, lado izquierdo}{---}{---}{0{,}33}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}33}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11}
+\chequeo{Corte del pasador}{III-5a, lado izquierdo}{91{,}7 kN}{298{,}5 kN}{0{,}31}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}563\,F_u\,\pi d^2/4,\quad d=50\mm\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}31}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y t. J3.2; un plano de corte}
+\chequeo{EN1, rotura a tracción en el agujero (D5-1)}{III-5a, lado izquierdo}{91{,}7 kN}{343{,}9 kN}{0{,}27}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\,F_u\,\textstyle\sum 2\,t\,b_e,\qquad b_e = \min(2t+16;\ b)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}27}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(a), ec.~D5-1}
+\chequeo{Pared de los tubos junto al filete}{I-1c, lado derecho}{---}{---}{0{,}24}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}24}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2, ec.~J4-4}
+\chequeo{Filetes z6 de EN1 a los tubos}{I-1c, lado derecho}{---}{---}{0{,}22}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n\\[2pt]
+X &= 36{,}5,\quad Y = -51{,}2,\quad Z = 66{,}6\kN\quad\Rightarrow\quad U = \boxed{0{,}22}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4, ec.~J2-4}
+\chequeo{EN1, rotura a corte del borde (D5-2)}{III-5a, lado izquierdo}{91{,}7 kN}{486{,}4 kN}{0{,}19}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi P_n &= 0{,}75\cdot0{,}6\,F_u\,\textstyle\sum 2\,t\,(a + d/2)\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(b), ec.~D5-2}
+\chequeo{Rosca M42 del pasador a tracción}{I-1a, lado derecho}{---}{---}{0{,}18}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot0{,}75\,F_u\,\pi\,42^2/4\\[2pt]
+X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{0{,}18}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 y t. J3.2; toma el empuje $Y$}
+\chequeo{EN1, aplastamiento (J7-1)}{III-5a, lado izquierdo}{91{,}7 kN}{591{,}5 kN}{0{,}16}{\okbox}
+\paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n &= 0{,}75\cdot1{,}8\,F_y\,d\,\textstyle\sum t\\[2pt]
+X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}16}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D5.1(c) y J7, ec.~J7-1}
+\subsection*{Fatiga de la alternativa A}
+\chequeo{EN1, pie del filete sobre el larguero}{caso I}{47{,}5 MPa}{107 MPa}{0{,}44}{\okbox}
+\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 47{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}44}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{EN1, garganta de los filetes a los tubos}{caso I}{6{,}0 MPa}{71 MPa}{0{,}08}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 6{,}0\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{EN1, sección neta en el agujero del pasador}{caso I}{5{,}7 MPa}{67 MPa}{0{,}08}{\okbox}
+\paso{Rango y admisible}{Categoría E.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 5{,}7\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}08}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.4}
+\chequeo{EN2, línea del primer bulón}{caso I}{43{,}5 MPa}{149 MPa}{0{,}29}{\okbox}
+\paso{Rango y admisible}{Categoría B.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 43{,}5\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}29}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 2.2}
+\chequeo{EN2, pie de la soldadura del pasador}{caso I}{25{,}6 MPa}{107 MPa}{0{,}24}{\okbox}
+\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 25{,}6\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}24}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{Pasador, pie de la soldadura}{caso I}{18{,}2 MPa}{107 MPa}{0{,}17}{\okbox}
+\paso{Rango y admisible}{Categoría C.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 18{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 5.7}
+\chequeo{Pasador, garganta de la soldadura}{caso I}{13{,}3 MPa}{71 MPa}{0{,}19}{\okbox}
+\paso{Rango y admisible}{Categoría F.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 13{,}3\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}19}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.2}
+\chequeo{Pasador, rosca M42}{caso I}{5{,}9 MPa}{48 MPa}{0{,}12}{\okbox}
+\paso{Rango y admisible}{Categoría G.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 5{,}9\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}12}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
+\chequeo{Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete)}{caso I}{10{,}2 MPa}{48 MPa}{0{,}21}{\okbox}
+\paso{Rango y admisible}{Categoría G.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta\sigma &= 10{,}2\MPa,\quad n = 12{,}00\cdot10^5,\quad U = \boxed{0{,}21}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 t.~A-3.1, caso 8.5}
+
+\end{document}

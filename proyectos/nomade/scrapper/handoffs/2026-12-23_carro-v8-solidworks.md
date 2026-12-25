@@ -5,7 +5,9 @@
 ## Estado
 - V8 armada en Pistones y Tensores. Sin choques; ejes sobre RISA V15 (V14 con los 18 nudos de D-CR10). Peso: 9116,0 y 9211,5 kg, sin contar motores ni ejes comprados, que no tienen material asignado. Jerarquía por componentes y 2 motorreductores (D-CR13): árbol en `carro/ARBOL-CAD.md`, nombres anteriores y nuevos en `carro/mapa-nombres-jerarquia.csv`. La testera Libre (z = −750) conserva los agujeros del eje y la rueda DRS 200 - A50, hasta definir las ruedas.
 - Los 48 errores de la V7 están resueltos en geometría o definidos (D-CR12). No es una verificación por cálculo: la V8 no sirve todavía para fabricar.
-- Plugin 0.1.0 con las reglas al día: PR 50.
+- Plugin 0.1.0 con las reglas al día: en la rama principal (PR 50).
+- Propiedades cargadas en piezas y conjuntos: proyecto, subconjunto y cantidades. Donde la cantidad cambia entre versiones, la propiedad dice las dos ("Pistones: 1 / Tensores: 3").
+- RISA V15 (V14 con los 18 nudos nuevos): uso máximo 0,653 en Pistones y 0,871 en Tensores; ninguna barra pasa de 1. El V14 vuelto a correr reproduce los reportes de Drive.
 
 ## Dónde está
 - **CAD V8, copia de trabajo:** Drive `10.04-Carro Redler\V_Actual\10.04 - Carro Redler.SLDASM` (23 dic; la anterior quedó en `V7`), con Pistones y Tensores como configuraciones, y los STEP en la misma carpeta. Las copias de `C:\ingenieria\carro-v8` (DESKTOP) y OneDrive `6_Laurus\SOLIDWORKS\carro-v8` no se actualizan solas.

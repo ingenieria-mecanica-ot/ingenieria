@@ -1,13 +1,13 @@
 """Datos comunes de las memorias del puente: materiales, secciones, factores y fatiga.
 
 Fuentes (registro del subproyecto):
-  - Materiales D-94: tubos sin costura IRAM-IAS U 500-218 grado I (Fy 205, Fu 310 MPa), espesor de
+  - Materiales D-119: tubos con costura IRAM-IAS U 500-2592:2005 TE-20 (Fy 220, Fu 310 MPa), espesor de
     diseño 0,93·t (AISC 360-22 B4.2); chapas y perfiles F-24 IRAM-IAS U 500-42 (Fy 235 hasta 16 mm,
     225 de 16 a 40 mm; Fu 360); piezas roscadas F-36 (Fy 355, Fu 490); electrodo E70 (FEXX 480).
   - Factores D-65/D-66: las combinaciones de RISA ya traen ν (I 1,5; II 1,33; III 1,2). ISO: σ(×ν)
     contra la resistencia sin dividir. AISC: ×ν contra φ·Rn. FS global limpio = ν / U.
   - Fatiga D-52 (clase C), curvas ISO 5049-1 t.20/t.21 leídas en fatiga-barras/rev-9-desde-cero.
-    Techo D-101: σD ≤ Fy/ν_I (tubo grado I 205/1,5 = 136,7 MPa; F-24 235/1,5 = 156,7 MPa).
+    Techo D-101: σD ≤ Fy/ν_I (tubo TE-20 220/1,5 = 146,7 MPa; F-24 235/1,5 = 156,7 MPa).
 """
 import importlib.util, json
 from pathlib import Path
@@ -18,7 +18,7 @@ MEM = AQUI.parents[1]
 R9 = MEM / 'fatiga-barras' / 'rev-9-desde-cero'
 
 NU = {'I': 1.5, 'II': 1.33, 'III': 1.2}
-FY_TUBO, FU_TUBO = 205.0, 310.0
+FY_TUBO, FU_TUBO = 220.0, 310.0   # TE-20, cuadrados y rectangulares
 FY_F24, FU_F24 = 235.0, 360.0
 FY_F36, FU_F36 = 355.0, 490.0
 FEXX = 480.0

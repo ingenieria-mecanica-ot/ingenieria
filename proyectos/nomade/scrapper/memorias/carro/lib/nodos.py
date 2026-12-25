@@ -1,0 +1,20 @@
+"""Nudos del carro (STEP NC-xx) y nudos equivalentes del modelo RISA V15."""
+NC = {
+    'NC-01': (['N91', 'N92', 'N89', 'N90'], 'Esquinas inferiores del canasto de contrapeso', '80×80 y 50×50'),
+    'NC-02': (['N126', 'N124', 'N123'], 'Cruces en X de los planos transversales', '50×50'),
+    'NC-03': (['N97', 'N96'], 'Travesaño de la base del canasto contra el larguero inferior', '80×80'),
+    'NC-04': (['N98', 'N100'], 'Larguero central de la base del canasto contra los travesaños de punta', '80×80'),
+    'NC-06': (['N15', 'N70'], 'Nudo inferior trasero del canasto con la torre', '80×80 y 50×50'),
+    'NC-07': (['N82', 'N83'], 'Nudo inferior del larguero con las diagonales laterales', '80×80 y 50×50'),
+    'NC-09': (['N116', 'N120'], 'Cruces en X inferiores de los laterales', '50×50'),
+    'NC-10': (['N79', 'N81'], 'Nudo superior trasero', '80×80 y 50×50'),
+    'NC-11': (['N93', 'N94'], 'Nudo del larguero superior con las diagonales laterales', '80×80 y 50×50'),
+    'NC-12': (['N10', 'N64'], 'Cabeza de la columna trasera de la testera', '80×80 y 50×50'),
+    'NC-13': (['N12', 'N66'], 'Pie de la columna de la torre sobre el larguero superior', '80×80 y 50×50'),
+    'NC-14': (['N14', 'N60'], 'Pivote del redler: columna delantera, larguero y placa EN1', '80×80 y 50×50'),
+    'NC-15': (['N113', 'N117'], 'Cruces en X superiores de los laterales', '50×50'),
+    'NC-16': (['N102', 'N103'], 'Cabeza trasera de la torre', '50×50'),
+    'NC-17': (['N5', 'N61'], 'Cabeza delantera de la torre: soporte del pistón, placa EN11', '50×50'),
+    'NC-18': (['N99'], 'Cruce central de la base del canasto', '80×80'),
+    'NC-19': (['N121'], 'Cruce en X del techo de la torre', '50×50'),
+}

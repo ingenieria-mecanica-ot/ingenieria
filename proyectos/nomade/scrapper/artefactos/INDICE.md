@@ -2,6 +2,9 @@
 
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
+## Operación y ciclos de fatiga del puente (22 dic 2026)
+https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797958642-f0b9. Criterio definido (D-125 a D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
+
 ## Artefacto único del Puente (desde el 14 dic 2026)
 Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, Carro, Puente) y siempre se actualiza el mismo.
 
@@ -16,19 +19,19 @@ Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`
 |---|---|---|---|
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
-| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 |
-| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (solo index.html; mallas, imágenes y `lib/` quedan en el artefacto) | 1796841595-2467 |
+| Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
+| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (solo index.html; mallas, imágenes y `lib/` quedan en el artefacto) | 1797858738-a21f (17 dic: opciones de regulación R1–R4 con cilindro Moro 70008, tensor y placa) |
 | Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `cinta-puente/` | Ahora es «Puente recuperador» (mismo link) |
-| Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 |
+| Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | `caminos-carga/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Brida lateral BLT: conceptos | https://claude.ai/artifact/QZA9g9pTpruW4shnMJh9jm | `brida-blt/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
-| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b |
-| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 |
+| Testera del puente 3D | https://claude.ai/artifact/BbSh5NLZLniSNaoG5n6t8h | `testera-puente/` | 1796841602-9f2b — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
+| Mecanismos de traslación 3D | https://claude.ai/artifact/599mCwtv77joCsTyYeenaE | `mecanismos-traslacion/` | 1796841603-1c37 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Unión superior: soluciones (23 nov) | https://claude.ai/artifact/YQDMXZ3F4EWwk2JaU4tbq9 | — | Borrado por obsoleto (responsable, 9 dic) |
 | Testera del carro del redler (24 nov) | https://claude.ai/artifact/MFtD67FVuc4PJ5MCt8L1eX | — | Borrado por obsoleto (responsable, 9 dic) |
-| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) |
+| Garras antivuelco (carro y puente) | https://claude.ai/artifact/PtV98sip8DDeLGeNf5iSGk | — | 9 dic 2026 (v. 1796835887-70fc) — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Uniones abulonadas antiaflojamiento | https://claude.ai/artifact/B7q5fwPrhtqQpLA18rWrVy | — | Absorbido por «Puente recuperador» y borrado (14 dic) |
-| Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 |
+| Tope de fin de vía del puente (fuente `tope-fin-via-puente/`) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | — | 11 dic 2026 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Riel HEB 120 · extremos R-ALA y cartelas · HOY / PROPUESTA (fatiga Rev. 9) | https://claude.ai/artifact/5xEiaAGdZ4BJjyZKQVpJbm | `fatiga-extremos-heb/` | 9 dic 2026 (v. 1796842723-27c6; fuente `artefactos/fatiga-extremos-heb/index.html`) |
 
 Fuera de la carpeta:
@@ -41,3 +44,7 @@ Fuera de la carpeta:
 - `latex_auto.py`: conversión automática de fórmulas escritas como texto; las que no reconoce van a mano en `MANUAL` de `aplicar.py`.
 - `buscar_formulas.py` y `revisar.py`: listan lo que queda sin LaTeX y lo que se convirtió, para revisar.
 - Control usado antes de publicar: abrir cada página en Chromium, tocar todos los botones y controles, y comprobar cero errores de JavaScript y cero LaTeX sin renderizar.
+
+| Puente V2: larguero superior sin HEB (idea conceptual, 21 dic) | https://claude.ai/artifact/XdDYJdTTtWqw7xSQLvdT4e | 1797867989-8544 | `puente-v2-larguero/index.html` (con juntas de 3 tramos) |
+| **Traslación (integral, 14 dic)**: resumen de estado + pestañas Vía del puente, Tope de fin de vía, Riel del carro: sujeción, Garras antivuelco (con recuadro de VIGENCIA en vía y garras). Único artefacto de traslación: se actualiza siempre en este link | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH | `traslacion/` (copias en `paginas/`) | 1797282150-e29f |
+| Sujeción de la barra del carro al HEB: 3 opciones | https://claude.ai/artifact/1cxLFXqvFb7L6q786kxV4L | `sujecion-barra-carro/` | 1797273696-3a7e (14 dic 2026) — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |

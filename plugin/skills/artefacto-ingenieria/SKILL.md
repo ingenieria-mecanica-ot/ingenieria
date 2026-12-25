@@ -10,6 +10,8 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §8 y §9; estilo en `plantillas/pl
 ## 1. ¿Nuevo o existente?
 Leer `proyectos/<proyecto>/artefactos/INDICE.md`. Si ya hay un artefacto para lo mismo, **se actualiza en el mismo link** (no se crea otro). Su fuente está en `proyectos/<proyecto>/artefactos/<nombre>/index.html`.
 
+**Actualizar** es reemplazar en su mismo lugar lo que quedó viejo, nunca agregar al final (normas §9.6). Leer primero el artefacto entero. Cada tema aparece una sola vez, sin remisiones ni visores repetidos. Probar cada visor y cada simulación antes de publicar.
+
 ## 2. Estilo (no se cambia salvo pedido explícito)
 Leer `plantilla-estilo-artefactos.md` antes de escribir. Ficha técnica de taller, neutros acero, IBM Plex, acento verde de marca #0a6836 (logo y paleta en `plantillas/marca/`), piezas nuevas #d85a30. Limpio y legible, sin páginas "manchadas". Toda matemática en LaTeX renderizado (MathJax), nunca en texto plano.
 

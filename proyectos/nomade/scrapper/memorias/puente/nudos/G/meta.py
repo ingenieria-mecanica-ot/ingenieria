@@ -1,4 +1,5 @@
 """Textos y nombres propios del nudo NS-7 para lib/memnudo.py (vía gen.py)."""
+import os
 import sys, json
 from pathlib import Path
 AQUI = Path(__file__).resolve().parent
@@ -19,7 +20,8 @@ MODO = {'rotura': 'rotura de la barra en la ranura', 'corte_pared': 'corte de la
         'filete_tubo': 'filetes barra--chapa', 'whitmore': 'sección de Whitmore', 'bloque': 'bloque de corte',
         'filete_viga': 'filete con la cara de apoyo «viga»', 'filete_col': 'filete con la cara de apoyo «columna»',
         'borde_viga': 'borde junto a la «viga»', 'borde_col': 'borde junto a la «columna»',
-        'filete_unico': 'filete con la columna (única interfaz)', 'borde_unico': 'borde junto a la columna'}
+        'filete_unico': 'filete con la columna (única interfaz)', 'borde_unico': 'borde junto a la columna',
+        'nervio': 'nervios como apoyo contra el pandeo'}
 APOYO = {'G9': ('riel', 'columna'), 'G7': ('transversal', 'columna'), 'G5': ('riel (R-ALA)', 'transversal'),
          'G6': ('riel', 'columna')}
 CARAS = {'alma_G9': 'Alma del HEB sobre G9 (J10)', 'col_G9': 'Pared de la columna junto a G9',
@@ -97,12 +99,13 @@ OBJETO = r"""Se verifica a resistencia estática y a fatiga el nudo NS-7 del pue
 DATOS = r"""La geometría sale del STEP del CAD (7 dic 2026): contornos de las chapas en su plano (pieza, normal y espesor de cada chapa), y extremos de los tubos medidos sobre el sólido, con origen en el punto de trabajo PT (eje de la columna en el eje del riel; en el STEP, $(\pm750;\ 975;\ \pm10\,369)$~mm). Los cuatro nudos son iguales salvo simetría; G6 y el refuerzo están solo en N43 y N47. La chapa R-ALA se verifica como la pared de un tubo de 120~mm de lado y 6,35~mm, sin contar el diafragma R-AL (del lado seguro).
 
 \begin{itemize}[nosep]
-\item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto no se cuenta y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
-\item \textbf{Eje del refuerzo:} en el CAD forma """ + fm(_g6['th'], 1) + r"""° con la vertical; en el modelo estructural, """ + fm(_g6['th_risa'], 1) + r"""°. La chapa G6, el solape y la sección de Whitmore se toman del CAD y los esfuerzos del extremo, tal como los reporta el modelo, se aplican sobre el eje del CAD. \hfill\textit{Supuesto S-NG1}
+\item \textbf{G6:} toca el ala inferior del HEB en 10~mm (entre el chaflán de la esquina y la punta del ala); ese contacto va soldado, no se cuenta en la resistencia, y toda la acción del refuerzo pasa por el filete doble con la cara exterior de la columna, de """ + fm(_g6['lc'], 0) + r"""~mm. \hfill\textit{Interpretación I-NG1}
+\item \textbf{Nervios de G6:} planchuela de 25$\times$6,35$\times$100~mm por cara, horizontal, soldada a la columna y a la chapa, con el eje a 168~mm bajo el ala inferior del HEB. Parte en dos el tramo de chapa entre el extremo del tubo y la columna. \hfill\textit{Decisión interna D-130}
+\item \textbf{Eje del refuerzo:} forma """ + fm(_g6['th_risa'], 1) + r"""° con la vertical en el modelo estructural y """ + fm(_g6['th'], 1) + r"""° en el CAD. \hfill\textit{Modelo estructural y CAD}
 \end{itemize}
 """ + esquema.figura()
 
-DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. En las diagonales Pratt y las cruces se toman $N$ y $V$, con torsión y momentos nulos (Decisión interna D-107); el refuerzo no está en esa lista y conserva sus momentos de extremo. Para cada chequeo se recorren los cuatro nudos (N43, N47, N356, N362), las 7 posiciones del carro y todas las combinaciones de la estática (casos I, II con $\pm$ rozamiento y III); se informa la combinación de mayor relación.
+DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen del reporte del modelo estructural (fuerzas de extremo I/J, ejes locales), tal cual. En las diagonales Pratt y las cruces se toman $N$ y $V$, con torsión y momentos nulos (Decisión interna D-107). Del refuerzo columna--testera se toma solo $N$, con corte y momentos nulos (Decisión interna D-124). Cada chequeo usa los esfuerzos de una sola combinación y posición del carro.
 
 \begin{itemize}[nosep]
 \item \textbf{G9, G7 y G5:} el axil de la barra se reparte entre las dos caras de apoyo por el método de fuerza uniforme (UFM). El corte, la torsión y los momentos del extremo, trasladados al extremo del tubo, van a la interfaz más rígida («viga»). \hfill\textit{Decisión interna D-90, D-91, D-106}
@@ -113,15 +116,14 @@ DEMANDA = r"""Los esfuerzos de cada barra en el extremo que llega al nudo salen 
 """
 
 SUPUESTOS_PORTADA = ('S-046 (radios de los tubos), S-048 (corrimiento STEP--RISA), S-U08 (análisis directo), '
-                     'S-PN2 (una posición corrida con 40~kN), S-NG1 (eje del refuerzo); interpretaciones I-NG1 e I-NG2 a confirmar.')
+                     'S-PN2 (una posición corrida con 40~kN); interpretaciones I-NG1 e I-NG2 a confirmar.')
 
 SUPUESTOS = [
     r'S-046 & Radios de los tubos & exterior $2t$, interior $t$ & Criterio de cálculo & a verificar',
     r'S-048 & Corrimiento STEP--modelo & 56~mm & Alineación de la columna extrema & a verificar',
     r'S-U08 & Análisis del modelo & Análisis Directo, rigidez 0,8 & Modelo estructural & a verificar',
     r'S-PN2 & Posición «Rueda izq. -- centro der.» & corrida con 40~kN & Tercero: control de reacciones & a definir',
-    r'S-NG1 & Eje del refuerzo en G6 & CAD ' + fm(_g6['th'], 1) + r'° (modelo ' + fm(_g6['th_risa'], 1) + r'°); esfuerzos del modelo sobre el eje del CAD & CAD y Modelo estructural no coinciden & a definir',
-    r'I-NG1 & Interfaz de G6 & solo la columna; contacto de 10~mm con el ala no contado & Interpretación & a confirmar',
+    r'I-NG1 & Interfaz de G6 & solo la columna; cordón de 10~mm con el ala no contado & Interpretación & a confirmar',
     r'I-NG2 & Pared de la columna bajo G6 & $R = 2\,q_{\perp,\max}\,l_c$ con DG 24 t.~7-2 & Interpretación (chapa con momento) & a confirmar',
 ]
 
@@ -138,12 +140,12 @@ def _pend():
 \section{Pendientes}\label{sec:pend}
 \begin{enumerate}[nosep]
 \item \textbf{G6, sección de Whitmore (no verifica, DCR """ + fm(w['dcr'], 2) + r"""):} gobierna el momento fuera del plano que el refuerzo transmite en su extremo ($M_{op} = """ + fm(abs(x['Mop']), 3) + r"""$~kN·m contra $\phi M_{op} = """ + fm(x['Mco'], 3) + r"""$~kN·m de la chapa de 6,35~mm). El refuerzo no figura entre las barras de alma de la Decisión interna D-107; con sus momentos de extremo nulos, como las diagonales, la misma verificación da DCR """ + fm(w0['dcr'], 2) + r""" (""" + w0['pos'].title() + r""", LC~""" + str(w0['lc']) + r"""). Decisión a tomar: extender D-107 al refuerzo o reforzar G6. \hfill\textit{Decisión pendiente}
-\item \textbf{Eje del refuerzo:} el modelo estructural y el CAD difieren en """ + fm(_g6['th_risa'] - _g6['th'], 1) + r"""° (Supuesto S-NG1). \hfill\textit{Decisión pendiente}
 \end{enumerate}
 """
 
 
-PROPUESTA = _pend()
+if os.environ.get('PUENTE_FATIGA') == '1':
+    PROPUESTA = _pend()
 
 
 # ---- chapa en el extremo de la barra soldada (sección de Whitmore): ISO 5049-1 t.18 n.º 345
@@ -163,3 +165,4 @@ def detalle(k):
     if k.split('@')[0] == 'gw':
         return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
     return _det_gw(k)
+REV2 = 'Emisión con la chapa G6 y sus nervios verificados según AISC 360-22 ap. 6.2 y el ancho de Whitmore centrado en el eje de la barra.'

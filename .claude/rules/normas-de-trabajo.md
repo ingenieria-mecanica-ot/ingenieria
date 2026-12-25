@@ -72,7 +72,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.3. Primero la verificación analítica completa por norma. Después, si corresponde, FEA o CFD.
 6.4. Si la norma da curvas o tablas, el entregable incluye el gráfico con los puntos verificados marcados.
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
-6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector.
+6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
 6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
 
@@ -94,6 +94,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
    5. Cada paso en bloque propio: título corto, una línea de qué se calcula y por qué, fórmula general, valores con unidades, resultado enmarcado y referencia en cursiva a la derecha (norma y cláusula, o fuente del dato). Pictograma chico con la magnitud del paso en rojo cuando ayuda a entenderla.
 7.10. **Fórmulas y nomenclatura.** No hay fórmulas dentro de los párrafos: van en bloque, paso por paso. Todo símbolo se define donde aparece por primera vez y en una tabla de nomenclatura, con su unidad y su origen. Ningún valor queda sin justificar: cálculo, norma, plano, modelo o supuesto. Párrafos de hasta tres renglones; lo que no entra va a una tabla o a un esquema.
 7.11. **Redacción impersonal.** Siempre en forma impersonal ("se verifica", "se adopta"), sin primera persona. No se nombran personas ni roles: el origen de cada dato o criterio se rotula con una categoría fija: **Norma**, **Modelo estructural** (RISA u otro), **CAD**, **Proveedor**, **Fabricante**, **Tercero**, **Decisión interna** (con su ID), **Supuesto** (con su ID) o **Interpretación** (con su ID).
+7.12. **Recomendaciones y cambios de piezas.** Se proponen, no se piden confirmar uno por uno. Van en la última sección de la memoria («Propuestas»), solo donde corresponda, con varias alternativas calculadas si es posible y una recomendada. El cuerpo de la memoria verifica el diseño vigente, aunque no verifique. El responsable las revisa después y decide.
 
 ## 8. Esquemas y dibujos
 
@@ -111,6 +112,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 9.3. Entregables limpios y legibles, sin páginas sobrecargadas.
 9.4. Macros y scripts se entregan siempre completos, nunca el fragmento modificado.
 9.5. Cada artefacto guarda su fuente en el repo (`<subproyecto>/artefactos/<nombre>/index.html`) y se actualiza en el mismo link.
+9.6. **Actualizar un artefacto** es reemplazar en su mismo lugar lo que quedó viejo; nunca agregar lo nuevo al final. Cada tema aparece una sola vez, sin remisiones a otras secciones ni visores repetidos, con texto corto. Antes de publicar se lee el artefacto entero y se prueba cada visor y cada simulación. Lo histórico va al registro del subproyecto, no al artefacto.
 
 ## 10. Planos
 
@@ -188,8 +190,10 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 25 dic 2026 | §7.12: los cambios de piezas se proponen al final de la memoria, con alternativas (Fede, 25 dic). §9.6: qué es actualizar un artefacto (Fede, 20 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |
+| 2.0 (agregado) | 22 dic 2026 | §6.6: cuerpo libre por pieza y reparto único para toda la unión; fatiga después de la resistencia, con `fatiga.md` de la skill `verificacion-uniones`. Pedido de Fede (22 dic). |
 | 2.0 (agregado) | 22 dic 2026 | §7.5 y §12: estándar de simulación FEA y CFD con software libre y procedimiento con IA (`herramientas/simulacion/`); Code_Saturne y SALOME_CFD entran en evaluación. |
 | 2.0 (agregado) | 16 dic 2026 | §6.6: ficha de la unión antes de calcular (skill `verificacion-uniones`); §7.9: el ejemplo de referencia pasa a `herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py`, con la sección de memorias de uniones del estándar. Aprobado por Fede (16 dic). |
 | 2.0 (agregado) | 14 dic 2026 | §7.2 y §7.7–7.11: la memoria es definitiva (sin historia); anatomía del formato C para toda memoria; fórmulas en bloque y nomenclatura definida con su origen; redacción impersonal con categorías de fuente en lugar de personas. Pedido de Fede (14 dic). |

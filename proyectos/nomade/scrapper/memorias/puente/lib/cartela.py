@@ -22,10 +22,11 @@ E = 200000.0
 
 class Cartela:
     def __init__(self, nombre, poli, t, Fy, Fu, eb, ec, th_deg, sW, Lov, tubo, viga, columna, K=1.2,
-                 Lfree=None, ranura=None, n_g=None, a_g=None, eje_x=None):
+                 Lfree=None, ranura=None, n_g=None, a_g=None, eje_x=None, rigido='b'):
         """poli: contorno [(x, y)]; viga = (x0, x1) del filete sobre y = eb; columna = (y0, y1) sobre x = ec;
         tubo = dict(B, t, Fy, Fu) (t de diseño); th_deg: ángulo de la barra con el eje y (columna);
         sW: distancia del PT al extremo del tubo por el eje; Lov: solape tubo–cartela.
+        rigido: interfaz que toma el momento de cierre del UFM ('b' viga, 'c' columna, 'bc' las dos).
         n_g, a_g, eje_x: vectores globales (normal de la cartela, eje de la barra saliente, eje x de la cartela)."""
         self.__dict__.update(locals()); del self.__dict__['self']
         th = math.radians(th_deg)
@@ -38,7 +39,8 @@ class Cartela:
         self.ranura = ranura or (t + 2.0)
         # Whitmore en el extremo del tubo, recortado por el contorno
         km = mt.tramo_en_contorno(self.P, sW * self.u, self.nn)
-        self.W = mt.whitmore(tubo['B'], Lov, km)
+        k = min(-km[0], km[1])                              # recorte simétrico: la sección queda centrada en el eje de la barra
+        self.W = mt.whitmore(tubo['B'], Lov, (-k, k))       # y el axil no le agrega momento (equilibrio)
         if Lfree is None:   # del centro de Whitmore al borde soldado más cercano, por el eje
             k = mt.tramo_en_contorno(self.P, np.zeros(2), self.u)
             Lfree = sW - max(0.0, k[0])
@@ -114,9 +116,9 @@ class Cartela:
     def ufm(self, N):
         """Fuerzas de interfaz por UFM con el axil de la barra (P > 0 en tracción hacia afuera; el signo se aplica al final)."""
         P = abs(N)
-        F = mt.ufm(P, self.th_deg, self.eb, self.ec, self.bbar, self.abar)
+        F = mt.ufm(P, self.th_deg, self.eb, self.ec, self.bbar, self.abar, self.rigido)
         sg = 1.0 if N < 0 else -1.0                                  # tracción: la barra tira hacia afuera
-        return {k: (sg * v if k in ('Vc', 'Hc', 'Vb', 'Hb', 'Mb') else v) for k, v in F.items()}
+        return {k: (sg * v if k in ('Vc', 'Hc', 'Vb', 'Hb', 'Mb', 'Mc') else v) for k, v in F.items()}
 
     def interfaz(self, cual, ac, h, caso):
         """Filete doble de la interfaz con la viga ('b') o la columna ('c'). Fuerzas sobre la cartela en el plano
@@ -140,7 +142,7 @@ class Cartela:
         else:
             y0, y1 = self.columna; x = self.ec
             segs = [((x, y0, -self.t / 2), (x, y1, -self.t / 2)), ((x, y0, self.t / 2), (x, y1, self.t / 2))]
-            Fq = np.array([U['Hc'], U['Vc'], 0.0]); Mq = np.zeros(3); l = self.lc
+            Fq = np.array([U['Hc'], U['Vc'], 0.0]); Mq = np.array([0.0, 0.0, -U['Mc']]); l = self.lc
         P, W = V.lineas(segs)
         qpk, i, L, c = V.grupo(P, W, Fq * 1000, Mq * 1e6)
         qs, ql = V.grupo_comp(P, W, Fq * 1000, Mq * 1e6, np.array([0.0, 1.0, 0.0]) if cual == 'b' else np.array([1.0, 0.0, 0.0]))
@@ -149,6 +151,15 @@ class Cartela:
         r = V.filete(q, h, caso, Fy_base=self.Fy)
         r.update(qpk=qpk, qav=qav, L=L, F=Fq, M=Mq, ufm=U, l=l, qs=qs, ql=ql)
         return r
+
+    def metal_base(self, q, rec=None):
+        """Metal base junto a un filete con q [N/mm] (sin el 1,25): AISC 360-22 J2.4(a), ec. J2-2 (rotura; la fluencia va en borde()); Manual 15.ª parte 9, ec. 9-3 (chapa
+        con filete en las dos caras: t/2 por filete) y 9-2 (pared que recibe, rec = dict(t, Fu), un plano por filete)."""
+        cap = {'cartela': 0.75 * 0.60 * self.Fu * self.t / 2}
+        if rec:
+            cap['pieza que recibe'] = 0.75 * 0.60 * rec['Fu'] * rec['t']
+        k = min(cap, key=cap.get)
+        return dict(dcr=q / cap[k], q=q, cap=cap[k], rige=k, caps=cap)
 
     def borde(self, cual, rf):
         """Interacción de DG 29 §5.1 en el borde de la cartela: Mr/Mc + (Pr/Pc)² + (Vr/Vc)⁴ ≤ 1."""

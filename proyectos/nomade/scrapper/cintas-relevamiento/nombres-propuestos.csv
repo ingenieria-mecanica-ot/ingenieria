@@ -1,0 +1,145 @@
+﻿cinta;nombre de hoy;nombre propuesto;cantidad;archivos de hoy
+10.07 - CT Móvil;Estructura bastidor simple 2m;10.07.01 - Bastidores\10.07.01.01 - Bastidor UPN 140 - 2 m.SLDPRT;4;1
+10.07 - CT Móvil;Estructura bastidor simple 3m;10.07.01 - Bastidores\10.07.01.02 - Bastidor UPN 140 - 3 m.SLDPRT;2;1
+10.07 - CT Móvil;Estructura bastidor simple;10.07.01 - Bastidores\10.07.01.03 - Bastidor UPN 140 - 6 m.SLDPRT;1;1
+10.07 - CT Móvil;Diagonal bas t simple 2m;10.07.01 - Bastidores\10.07.01.04 - Diagonal - 2 m.SLDPRT;8;1
+10.07 - CT Móvil;Diagonal bas t simple;10.07.01 - Bastidores\10.07.01.05 - Diagonal.SLDPRT;8;2
+10.07 - CT Móvil;bast simple placa nodal;10.07.01 - Bastidores\10.07.01.06 - Placa nodal.SLDPRT;32;2
+10.07 - CT Móvil;ANGULO BASE AB800;10.07.02 - Estación portante\10.07.02.01 - Ángulo base.SLDPRT;65;3
+10.07 - CT Móvil;APOYO BASE;10.07.02 - Estación portante\10.07.02.02 - Apoyo base.SLDPRT;130;3
+10.07 - CT Móvil;SOPORTE CENTRAL _25- 30 | SOPORTE CENTRAL Ø25- 30°;10.07.02 - Estación portante\10.07.02.03 - Soporte central 30°.SLDPRT;130;3
+10.07 - CT Móvil;SOPORTE LATERAL _25- 30 | SOPORTE LATERAL Ø25- 30°;10.07.02 - Estación portante\10.07.02.04 - Soporte lateral 30°.SLDPRT;130;3
+10.07 - CT Móvil;Refuerzo lateral R01;10.07.02 - Estación portante\10.07.02.05 - Refuerzo lateral.SLDPRT;130;3
+10.07 - CT Móvil;Seguro lateral exterior  | Seguro lateral exterior Ø25;10.07.02 - Estación portante\10.07.02.06 - Seguro lateral exterior.SLDPRT;158;3
+10.07 - CT Móvil;Ca_o _88,9 x 286 | Caño Ø88,9 x 286;10.07.02 - Estación portante\10.07.02.07 - Rodillo de carga - Caño Ø88,9x286.SLDPRT;195;3
+10.07 - CT Móvil;Eje _25 x 320 | Eje Ø25 x 320;10.07.02 - Estación portante\10.07.02.08 - Rodillo de carga - Eje Ø25x320.SLDPRT;195;3
+10.07 - CT Móvil;GUARDAPOLVO EJE _25 TAPA METALICA | GUARDAPOLVO EJE Ø25 TAPA METALICA;10.07.02 - Estación portante\10.07.02.09 - Guardapolvo eje Ø25.SLDPRT;418;3
+10.07 - CT Móvil;Tapa metalica _84x | Tapa metalica Ø84xØ25;10.07.02 - Estación portante\10.07.02.10 - Tapa metálica Ø84xØ25.SLDPRT;390;3
+10.07 - CT Móvil;4362000;10.07.02 - Estación portante\10.07.02.11 - 4362000 (origen a confirmar).SLDPRT;260;3
+10.07 - CT Móvil;Soporte retorno _25R01 | Soporte retorno Ø25R01;10.07.03 - Rodillo de retorno\10.07.03.01 - Soporte de retorno.SLDPRT;28;3
+10.07 - CT Móvil;Rod Ret STD AB800 _127 _25 - Tapa | Rod Ret STD AB800 Ø127 Ø25 - Tapa;10.07.03 - Rodillo de retorno\10.07.03.02 - Rodillo de retorno - Tapa.SLDPRT;28;3
+10.07 - CT Móvil;Rod Ret STD AB800 _127 _25 - Eje | Rod Ret STD AB800 Ø127 Ø25 - Eje;10.07.03 - Rodillo de retorno\10.07.03.03 - Rodillo de retorno - Eje.SLDPRT;14;3
+10.07 - CT Móvil;Rod Ret STD AB800 _127 _25 - Ca_o | Rod Ret STD AB800 Ø127 Ø25 - Caño;10.07.03 - Rodillo de retorno\10.07.03.04 - Rodillo de retorno - Caño Ø127.SLDPRT;14;3
+10.07 - CT Móvil;est cab mando bast simple Ø100;10.07.04 - Cabezal motriz\10.07.04.01 - Estructura cabezal motriz.SLDPRT;1;1
+10.07 - CT Móvil;Cobertor mando 20hp;10.07.04 - Cabezal motriz\10.07.04.02 - Cobertor motriz.SLDPRT;1;1
+10.07 - CT Móvil;Cab mando - poncho UPN motores;10.07.04 - Cabezal motriz\10.07.04.03 - Poncho UPN motores.SLDPRT;4;4
+10.07 - CT Móvil;Travesño UPNs;10.07.04 - Cabezal motriz\10.07.04.04 - Travesaño UPN.SLDPRT;2;1
+10.07 - CT Móvil;Plegado sop motor;10.07.04 - Cabezal motriz\10.07.04.05 - Soporte motor plegado.SLDPRT;2;1
+10.07 - CT Móvil;UPN 100 - eje 100;10.07.04 - Cabezal motriz\10.07.04.06 - UPN 100 soporte motores.SLDPRT;2;2
+10.07 - CT Móvil;Tambor de mando eje 100 - Platina + maza;10.07.04 - Cabezal motriz\10.07.04.07 - Tambor motriz - Platina y maza.SLDPRT;2;1
+10.07 - CT Móvil;Tambor de mando eje 100 - Caño;10.07.04 - Cabezal motriz\10.07.04.08 - Tambor motriz - Caño.SLDPRT;1;1
+10.07 - CT Móvil;Tambor de mando eje 100 - eje;10.07.04 - Cabezal motriz\10.07.04.09 - Tambor motriz - Eje Ø100.SLDPRT;1;1
+10.07 - CT Móvil;Soporte rienda pata 8 - cabezal;10.07.04 - Cabezal motriz\10.07.04.10 - Soporte rienda pata 8 - cabezal.SLDPRT;2;1
+10.07 - CT Móvil;est cab tensor bast simple;10.07.05 - Cabezal tensor\10.07.05.01 - Estructura cabezal tensor.SLDPRT;1;1
+10.07 - CT Móvil;Cobertor tensor bast simple;10.07.05 - Cabezal tensor\10.07.05.02 - Cobertor tensor.SLDPRT;1;1
+10.07 - CT Móvil;Tambor tensor - Planchuela;10.07.05 - Cabezal tensor\10.07.05.03 - Tambor tensor - Planchuela.SLDPRT;15;1
+10.07 - CT Móvil;Tambor tensor - Maza ;10.07.05 - Cabezal tensor\10.07.05.04 - Tambor tensor - Maza.SLDPRT;2;1
+10.07 - CT Móvil;Tambor tensor -  plat lat;10.07.05 - Cabezal tensor\10.07.05.05 - Tambor tensor - Platina lateral.SLDPRT;2;1
+10.07 - CT Móvil;Tambor tensor - plat central;10.07.05 - Cabezal tensor\10.07.05.06 - Tambor tensor - Platina central.SLDPRT;1;1
+10.07 - CT Móvil;Tambor tensor - Cono;10.07.05 - Cabezal tensor\10.07.05.07 - Tambor tensor - Cono.SLDPRT;2;1
+10.07 - CT Móvil;Tambor tensor -  caño;10.07.05 - Cabezal tensor\10.07.05.08 - Tambor tensor - Caño.SLDPRT;1;1
+10.07 - CT Móvil;Tambor de tensor - Eje;10.07.05 - Cabezal tensor\10.07.05.09 - Tambor tensor - Eje.SLDPRT;1;1
+10.07 - CT Móvil;varilla tensor;10.07.05 - Cabezal tensor\10.07.05.10 - Varilla tensora.SLDPRT;2;1
+10.07 - CT Móvil;PlacaUnion2 -2.3;10.07.06 - Empalmes\10.07.06.01 - Placa de empalme 45-45.SLDPRT;2;1
+10.07 - CT Móvil;PlacaUnion6 -2.3;10.07.06 - Empalmes\10.07.06.02 - Placa de empalme 45-40.SLDPRT;10;1
+10.07 - CT Móvil;Placa refuerzo empalme cab;10.07.06 - Empalmes\10.07.06.03 - Refuerzo empalme cabezal.SLDPRT;4;2
+10.07 - CT Móvil;SimetríaPlegado empalme cab;10.07.06 - Empalmes\10.07.06.04 - Plegado empalme cabezal simétrico.SLDPRT;2;2
+10.07 - CT Móvil;Plegado empalme cab;10.07.06 - Empalmes\10.07.06.05 - Plegado empalme cabezal.SLDPRT;2;2
+10.07 - CT Móvil;SimetríaUPN empalme cabezal;10.07.06 - Empalmes\10.07.06.06 - UPN empalme cabezal simétrica.SLDPRT;2;2
+10.07 - CT Móvil;UPN empalme cabezal;10.07.06 - Empalmes\10.07.06.07 - UPN empalme cabezal.SLDPRT;2;2
+10.07 - CT Móvil;varilla alineacion;10.07.06 - Empalmes\10.07.06.08 - Varilla de alineación.SLDPRT;2;1
+10.07 - CT Móvil;Placa mov cajas Ø100;10.07.06 - Empalmes\10.07.06.09 - Placa móvil de cajas.SLDPRT;4;2
+10.07 - CT Móvil;radial ball bearing_68_skf_SKF - 6205 - 12,SI,NC,12;Comerciales\SKF 6205.SLDPRT;300;2
+10.07 - CT Móvil;radial ball bearing_68_skf_SKF - 6000 - 8,SI,NC,8;Comerciales\Rodamiento importado como 6000 (medida a confirmar).SLDPRT;118;1
+10.07 - CT Móvil;circlip for shafts normal_din_Circlip DIN 471 - 25 x 1.2;Comerciales\Circlip DIN 471 25x1,2.SLDPRT;600;2
+10.07 - CT Móvil;circlip for shafts normal_din_Circlip DIN 471 - 20 x 1.2;Comerciales\Circlip importado como 20x1,2 (medida a confirmar).SLDPRT;236;1
+10.07 - CT Móvil;plain washer grade a_din_Washer DIN 125 - A 10.5;Comerciales\Arandela DIN 125 A10,5.SLDPRT;15;2
+10.07 - CT Móvil;plain washer grade a_din_Washer DIN 125 - A 6.4;Comerciales\Arandela importada como A6,4 (medida a confirmar).SLDPRT;130;3
+10.07 - CT Móvil;spring lock washer 2_din_DIN 6905-5.5-FSt;Comerciales\Arandela elástica importada como 5,5 (medida a confirmar).SLDPRT;92;2
+10.07 - CT Móvil;spring lock washer 2_din_PreviewCfg;Comerciales\Arandela elástica sin medida (a confirmar).SLDPRT;38;1
+10.07 - CT Móvil;hex screw gradec_din_DIN EN 24018 - M12 x 80-WN;Comerciales\Bulón DIN EN 24018 M12x80.SLDPRT;92;2
+10.07 - CT Móvil;hex screw gradec_din_PreviewCfg;Comerciales\Bulón sin medida (a confirmar).SLDPRT;38;1
+10.07 - CT Móvil;hex nut gradec_din_PreviewCfg;Comerciales\Tuerca sin medida (a confirmar).SLDPRT;16;2
+10.07 - CT Móvil;M20x100-20x100;Comerciales\Bulón M20x100.SLDPRT;8;2
+10.07 - CT Móvil;SNL 520-617_b;Comerciales\SKF SNL 520-617 - b.SLDPRT;4;2
+10.07 - CT Móvil;SNL 520-617_c;Comerciales\SKF SNL 520-617 - c.SLDPRT;4;2
+10.07 - CT Móvil;TEK 130 - 95x135;Comerciales\TEK 130 95x135.SLDPRT;4;2
+10.07 - CT Móvil;Acople BR 110 20hp;Comerciales\Acople BR 110 20HP.SLDPRT;2;1
+10.07 - CT Móvil;SimetríaWEG 20HP M1.stp;Comerciales\Motor WEG 20HP M1 simétrico.SLDPRT;1;1
+10.07 - CT Móvil;WEG 20HP M1.stp;Comerciales\Motor WEG 20HP M1.SLDPRT;1;1
+10.08 - CT Colectora;Estructura bastidor simple 2m;10.08.01 - Bastidores\10.08.01.01 - Bastidor UPN 140 - 2 m.SLDPRT;5;1
+10.08 - CT Colectora;Estructura bastidor simple;10.08.01 - Bastidores\10.08.01.02 - Bastidor UPN 140 - 6 m.SLDPRT;4;1
+10.08 - CT Colectora;Diagonal bas t simple 2m;10.08.01 - Bastidores\10.08.01.03 - Diagonal - 2 m.SLDPRT;10;1
+10.08 - CT Colectora;Diagonal bas t simple;10.08.01 - Bastidores\10.08.01.04 - Diagonal.SLDPRT;16;1
+10.08 - CT Colectora;diagonal p plano;10.08.01 - Bastidores\10.08.01.05 - Diagonal para plano.SLDPRT;4;1
+10.08 - CT Colectora;bast simple placa nodal;10.08.01 - Bastidores\10.08.01.06 - Placa nodal.SLDPRT;52;1
+10.08 - CT Colectora;ANGULO BASE AB800;10.08.02 - Estación portante\10.08.02.01 - Ángulo base.SLDPRT;99;1
+10.08 - CT Colectora;APOYO BASE;10.08.02 - Estación portante\10.08.02.02 - Apoyo base.SLDPRT;198;1
+10.08 - CT Colectora;SOPORTE CENTRAL Ø25- 30°;10.08.02 - Estación portante\10.08.02.03 - Soporte central 30°.SLDPRT;198;1
+10.08 - CT Colectora;SOPORTE LATERAL Ø25- 30°;10.08.02 - Estación portante\10.08.02.04 - Soporte lateral 30°.SLDPRT;198;1
+10.08 - CT Colectora;Refuerzo lateral R01;10.08.02 - Estación portante\10.08.02.05 - Refuerzo lateral.SLDPRT;198;1
+10.08 - CT Colectora;Seguro lateral exterior Ø25;10.08.02 - Estación portante\10.08.02.06 - Seguro lateral exterior.SLDPRT;234;1
+10.08 - CT Colectora;Caño Ø88,9 x 286;10.08.02 - Estación portante\10.08.02.07 - Rodillo de carga - Caño Ø88,9x286.SLDPRT;297;1
+10.08 - CT Colectora;Eje Ø25 x 320;10.08.02 - Estación portante\10.08.02.08 - Rodillo de carga - Eje Ø25x320.SLDPRT;297;1
+10.08 - CT Colectora;GUARDAPOLVO EJE Ø25 TAPA METALICA;10.08.02 - Estación portante\10.08.02.09 - Guardapolvo eje Ø25.SLDPRT;630;1
+10.08 - CT Colectora;Tapa metalica Ø84xØ25;10.08.02 - Estación portante\10.08.02.10 - Tapa metálica Ø84xØ25.SLDPRT;594;1
+10.08 - CT Colectora;4362000;10.08.02 - Estación portante\10.08.02.11 - 4362000 (origen a confirmar).SLDPRT;396;1
+10.08 - CT Colectora;Soporte retorno Ø25R01;10.08.03 - Rodillo de retorno\10.08.03.01 - Soporte de retorno.SLDPRT;36;1
+10.08 - CT Colectora;Rod Ret STD AB800 Ø127 Ø25 - Tapa;10.08.03 - Rodillo de retorno\10.08.03.02 - Rodillo de retorno - Tapa.SLDPRT;36;1
+10.08 - CT Colectora;Rod Ret STD AB800 Ø127 Ø25 - Eje;10.08.03 - Rodillo de retorno\10.08.03.03 - Rodillo de retorno - Eje.SLDPRT;18;1
+10.08 - CT Colectora;Rod Ret STD AB800 Ø127 Ø25 - Caño;10.08.03 - Rodillo de retorno\10.08.03.04 - Rodillo de retorno - Caño Ø127.SLDPRT;18;1
+10.08 - CT Colectora;est cab mando bast simple Ø100;10.08.04 - Cabezal motriz\10.08.04.01 - Estructura cabezal motriz.SLDPRT;1;1
+10.08 - CT Colectora;Cobertor mando 20hp;10.08.04 - Cabezal motriz\10.08.04.02 - Cobertor motriz.SLDPRT;1;1
+10.08 - CT Colectora;Cab mando - poncho UPN motores;10.08.04 - Cabezal motriz\10.08.04.03 - Poncho UPN motores.SLDPRT;4;1
+10.08 - CT Colectora;Travesño UPNs;10.08.04 - Cabezal motriz\10.08.04.04 - Travesaño UPN.SLDPRT;2;1
+10.08 - CT Colectora;Plegado sop motor;10.08.04 - Cabezal motriz\10.08.04.05 - Soporte motor plegado.SLDPRT;2;1
+10.08 - CT Colectora;UPN 100 - eje 100;10.08.04 - Cabezal motriz\10.08.04.06 - UPN 100 soporte motores.SLDPRT;2;1
+10.08 - CT Colectora;Tambor de mando eje 100 - Platina + maza;10.08.04 - Cabezal motriz\10.08.04.07 - Tambor motriz - Platina y maza.SLDPRT;2;1
+10.08 - CT Colectora;Tambor de mando eje 100 - Caño;10.08.04 - Cabezal motriz\10.08.04.08 - Tambor motriz - Caño.SLDPRT;1;1
+10.08 - CT Colectora;Tambor de mando eje 100 - eje;10.08.04 - Cabezal motriz\10.08.04.09 - Tambor motriz - Eje Ø100.SLDPRT;1;1
+10.08 - CT Colectora;SimetríaCobertor acople GUMMI;10.08.04 - Cabezal motriz\10.08.04.10 - Cobertor acople simétrico.SLDPRT;1;1
+10.08 - CT Colectora;Cobertor acople GUMMI;10.08.04 - Cabezal motriz\10.08.04.11 - Cobertor acople.SLDPRT;1;1
+10.08 - CT Colectora;Soporte rienda pata 8 - cabezal;10.08.04 - Cabezal motriz\10.08.04.12 - Soporte rienda pata 8 - cabezal.SLDPRT;2;1
+10.08 - CT Colectora;est cab tensor bast simple;10.08.05 - Cabezal tensor\10.08.05.01 - Estructura cabezal tensor.SLDPRT;1;1
+10.08 - CT Colectora;Cobertor tensor bast simple;10.08.05 - Cabezal tensor\10.08.05.02 - Cobertor tensor.SLDPRT;1;1
+10.08 - CT Colectora;Tambor tensor - Planchuela;10.08.05 - Cabezal tensor\10.08.05.03 - Tambor tensor - Planchuela.SLDPRT;15;1
+10.08 - CT Colectora;Tambor tensor - Maza ;10.08.05 - Cabezal tensor\10.08.05.04 - Tambor tensor - Maza.SLDPRT;2;1
+10.08 - CT Colectora;Tambor tensor -  plat lat;10.08.05 - Cabezal tensor\10.08.05.05 - Tambor tensor - Platina lateral.SLDPRT;2;1
+10.08 - CT Colectora;Tambor tensor - plat central;10.08.05 - Cabezal tensor\10.08.05.06 - Tambor tensor - Platina central.SLDPRT;1;1
+10.08 - CT Colectora;Tambor tensor - Cono;10.08.05 - Cabezal tensor\10.08.05.07 - Tambor tensor - Cono.SLDPRT;2;1
+10.08 - CT Colectora;Tambor tensor -  caño;10.08.05 - Cabezal tensor\10.08.05.08 - Tambor tensor - Caño.SLDPRT;1;1
+10.08 - CT Colectora;Tambor de tensor - Eje;10.08.05 - Cabezal tensor\10.08.05.09 - Tambor tensor - Eje.SLDPRT;1;1
+10.08 - CT Colectora;varilla tensor;10.08.05 - Cabezal tensor\10.08.05.10 - Varilla tensora.SLDPRT;2;1
+10.08 - CT Colectora;placa empalme recto mod simple;10.08.06 - Empalmes\10.08.06.01 - Placa de empalme recto.SLDPRT;8;1
+10.08 - CT Colectora;Placa emplame quiebre 2 -  CT 7;10.08.06 - Empalmes\10.08.06.02 - Placa de empalme quiebre 2.SLDPRT;8;1
+10.08 - CT Colectora;Placa refuerzo empalme cab;10.08.06 - Empalmes\10.08.06.03 - Refuerzo empalme cabezal.SLDPRT;26;1
+10.08 - CT Colectora;SimetríaPlegado empalme cab;10.08.06 - Empalmes\10.08.06.04 - Plegado empalme cabezal simétrico.SLDPRT;2;1
+10.08 - CT Colectora;Plegado empalme cab;10.08.06 - Empalmes\10.08.06.05 - Plegado empalme cabezal.SLDPRT;2;1
+10.08 - CT Colectora;SimetríaUPN empalme cabezal;10.08.06 - Empalmes\10.08.06.06 - UPN empalme cabezal simétrica.SLDPRT;13;1
+10.08 - CT Colectora;UPN empalme cabezal;10.08.06 - Empalmes\10.08.06.07 - UPN empalme cabezal.SLDPRT;13;1
+10.08 - CT Colectora;varilla alineacion;10.08.06 - Empalmes\10.08.06.08 - Varilla de alineación.SLDPRT;2;1
+10.08 - CT Colectora;Placa mov cajas Ø100;10.08.06 - Empalmes\10.08.06.09 - Placa móvil de cajas.SLDPRT;4;1
+10.08 - CT Colectora;SimetríaSoporte Pata bast simple;10.08.07 - Patas y riendas\10.08.07.01 - Soporte de pata simétrico.SLDPRT;4;1
+10.08 - CT Colectora;Soporte Pata bast simple;10.08.07 - Patas y riendas\10.08.07.02 - Soporte de pata.SLDPRT;4;1
+10.08 - CT Colectora;CT 6 - PATA 1;10.08.07 - Patas y riendas\10.08.07.03 - Pata tramo 6 - 1.SLDPRT;1;1
+10.08 - CT Colectora;CT 6 - PATA 2;10.08.07 - Patas y riendas\10.08.07.04 - Pata tramo 6 - 2.SLDPRT;1;1
+10.08 - CT Colectora;CT 7 - PATA 1;10.08.07 - Patas y riendas\10.08.07.05 - Pata tramo 7 - 1.SLDPRT;14;1
+10.08 - CT Colectora;CT 7 - PATA 4;10.08.07 - Patas y riendas\10.08.07.06 - Pata tramo 7 - 4.SLDPRT;1;1
+10.08 - CT Colectora;CT 7 - PATA 5;10.08.07 - Patas y riendas\10.08.07.07 - Pata tramo 7 - 5.SLDPRT;1;1
+10.08 - CT Colectora;CT 7 - Rienda 1;10.08.07 - Patas y riendas\10.08.07.08 - Rienda 1.SLDPRT;2;1
+10.08 - CT Colectora;CT 7 - Rienda 2;10.08.07 - Patas y riendas\10.08.07.09 - Rienda 2.SLDPRT;2;1
+10.08 - CT Colectora;Soporte rienda pata 8;10.08.07 - Patas y riendas\10.08.07.10 - Soporte rienda pata 8.SLDPRT;2;1
+10.08 - CT Colectora;radial ball bearing_68_skf;Comerciales\Rodamiento sin medida (a confirmar).SLDPRT;630;1
+10.08 - CT Colectora;circlip for shafts normal_din;Comerciales\Circlip sin medida (a confirmar).SLDPRT;1260;1
+10.08 - CT Colectora;plain washer grade a_din;Comerciales\Arandela sin medida (a confirmar).SLDPRT;213;1
+10.08 - CT Colectora;spring lock washer 2_din;Comerciales\Arandela elástica sin medida (a confirmar).SLDPRT;198;1
+10.08 - CT Colectora;hex screw gradec_din;Comerciales\Bulón sin medida (a confirmar).SLDPRT;198;1
+10.08 - CT Colectora;hex nut gradec_din;Comerciales\Tuerca sin medida (a confirmar).SLDPRT;16;1
+10.08 - CT Colectora;M20x100-20x100;Comerciales\Bulón M20x100.SLDPRT;8;1
+10.08 - CT Colectora;SNL 520-617_b;Comerciales\SKF SNL 520-617 - b.SLDPRT;4;1
+10.08 - CT Colectora;SNL 520-617_c;Comerciales\SKF SNL 520-617 - c.SLDPRT;4;1
+10.08 - CT Colectora;TEK 130 - 95x135;Comerciales\TEK 130 95x135.SLDPRT;4;1
+10.08 - CT Colectora;Acople BR 110 20hp;Comerciales\Acople BR 110 20HP.SLDPRT;2;1
+10.08 - CT Colectora;SimetríaWEG 20HP M1.stp;Comerciales\Motor WEG 20HP M1 simétrico.SLDPRT;1;1
+10.08 - CT Colectora;WEG 20HP M1.stp;Comerciales\Motor WEG 20HP M1.SLDPRT;1;1
+10.08 - CT Colectora;FAS NG 7;Comerciales\FAS NG 7.SLDPRT;1;1

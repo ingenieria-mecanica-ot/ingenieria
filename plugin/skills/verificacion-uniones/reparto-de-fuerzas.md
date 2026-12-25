@@ -1,10 +1,12 @@
 # Reparto de fuerzas por tipo de unión
 
-Rev. 0 · 16 dic 2026. Complemento de la skill `verificacion-uniones` (paso 3 y paso 4).
+Rev. 1 · 22 dic 2026. Complemento de la skill `verificacion-uniones` (paso 3 y paso 4).
 
 Cómo leer esta tabla: cada tipo dice **quién lleva qué**. Las citas indican dónde está escrito; antes de aplicar la regla en una memoria se abre el texto y se lee (skill `lectura-normas`).
 
 Fuentes: ANSI/AISC 360-22; AISC Steel Construction Manual, 15.ª ed. (2017), citado por su página impresa (parte-página); AISC Design Guide 29 (2014) y Design Guide 24 (2010). Estado de lectura al 16 dic 2026: **[L]** leído ese día en el texto; **[N]** tomado de las notas `herramientas/calcbook/metodologia/CB-xx` (lectura del 13–14 dic); **[P]** pendiente de lectura.
+
+**[T]**: Tamboli (ed.), *Handbook of Structural Steel Connection Design and Details*, 3.ª ed., McGraw-Hill, 2017, leído el 22 dic 2026. Es un manual (fuente secundaria), escrito sobre AISC 360-16 y con ejemplos en unidades de EE. UU.: de ahí se toma el reparto; la resistencia se verifica con la cláusula de la edición vigente.
 
 ## 0. Principio común
 
@@ -30,6 +32,27 @@ Fuentes: ANSI/AISC 360-22; AISC Steel Construction Manual, 15.ª ed. (2017), cit
 | **Unión simple de corte** (chapa simple, doble ángulo, te) | Solo se une el alma | Corte más la excentricidad que corresponda según la rigidez del apoyo | Manual parte 10 **[N]** (notas CB-02 y CB-07) |
 | **Unión sin carga definida por el análisis** | El modelo estructural no hace pasar fuerza por esa unión (piezas de montaje, llaves, uniones redundantes) | Se considera una carga mínima de diseño. Valores históricos: 44 kN en LRFD y 27 kN en ASD; en piezas chicas, una carga acorde a su tamaño y uso. Qué valor se usa lo aprueba el responsable | AISC 360-22, comentario de J1.1 **[L]**; Manual 13-12 **[L]** |
 | **Placa base, apoyos sobre hormigón** | — | Nota CB-04 | Design Guide 1 **[P]** |
+
+### 1.1 Casos que completan la tabla
+
+| Tipo | Cómo se reconoce | Reparto | Dónde está |
+|---|---|---|---|
+| **Riostra o diagonal con barras que no son perpendiculares** (reticulado inclinado) | El cordón y el montante forman un ángulo distinto de 90° | Método de la fuerza uniforme generalizado, fórmulas debajo de la tabla. Con $\gamma = 0$ devuelve el caso común. Programado y comprobado contra el ejemplo del libro en `herramientas/calcbook/metodologia/comprobaciones/ufm_general.py` | §2.2.2, fig. 2.20 **[T]** |
+| **Borde que no puede tomar fuerza normal** | El apoyo es una pared o un alma flexible, o la unión simple del extremo no admite más corte | Caso especial 2: se lleva a cero $V_b$ y el momento que aparece lo toma el borde de la viga | §2.2.1.4 **[T]**; Manual 13-3 a 13-11 **[L]** |
+| **Momento en un borde de cartela** | Queda $M$ en la interfaz después del reparto | Par de fuerzas normales $V_s = M/(L/2)$, una en cada mitad del borde. Fuerza normal equivalente para fluencia y abolladura local del alma: $N_{eq} = N + 2V_s$. El par también produce corte en la barra que recibe: se verifica | §2.2.1.4 **[T]** |
+| **Ejes que no concurren en el punto de trabajo** | Desvío $e$ entre el eje de la diagonal y el cruce de los otros dos | Momento adicional $M = P\,e$. Va al lado más rígido, o se reparte por rigidez entre las barras. Llega también a las barras, no solo a la cartela | §2.2.1.8 **[T]** |
+| **Empalme de cordón traccionado** | La barra se corta y trabaja a tracción | La fuerza se reparte entre alas y alma en proporción a sus áreas; en cada ala, mitad a la cubrejunta exterior y mitad a las interiores | §2.2.5 **[T]** |
+| **Placa traccionada por bulones** (colgante, brida) | El bulón trabaja a tracción y la placa a flexión | Tracción por bulón más efecto palanca, con el ancho tributario de cada bulón. Si el apoyo se dobla, líneas de fluencia en el apoyo | §2.2.3 **[T]** |
+
+$$\alpha - \beta(\cos\gamma\tan\theta - \sin\gamma) = e_b(\tan\theta - \tan\gamma) - \frac{e_c}{\cos\gamma}$$
+
+$$r = \sqrt{\left(\alpha + e_b\tan\gamma + \beta\sin\gamma + \frac{e_c}{\cos\gamma}\right)^2 + (e_b + \beta\cos\gamma)^2}$$
+
+$$V_b = \frac{e_b}{r}P \qquad H_b = \frac{\alpha + e_b\tan\gamma}{r}P \qquad V_c = \frac{\beta\cos\gamma}{r}P \qquad H_c = \frac{\beta\sin\gamma + e_c/\cos\gamma}{r}P$$
+
+$\theta$: ángulo de la diagonal; $\gamma$: inclinación del montante respecto de la perpendicular al cordón; $\alpha$, $\beta$: distancias al centro de cada borde soldado; $e_b$, $e_c$: semialturas de cordón y montante; $P$: axial de la diagonal.
+
+**Momentos de pórtico.** El manual no los suma en el diseño habitual de la cartela (§2.2.1.5 **[T]**). Si el modelo estructural da momento en el extremo de la barra, se declara cómo se trata.
 
 ## 2. Elementos de unión (chapas)
 

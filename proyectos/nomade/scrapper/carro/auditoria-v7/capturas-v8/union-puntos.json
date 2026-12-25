@@ -1,0 +1,146 @@
+{
+ "ubicacion.png": {
+  "ancho": 2400,
+  "alto": 2100,
+  "puntos": {
+   "union_derecha": [
+    1125,
+    1177
+   ],
+   "union_izquierda": [
+    1493,
+    1061
+   ]
+  }
+ },
+ "union.png": {
+  "ancho": 2400,
+  "alto": 1800,
+  "puntos": {
+   "alma": [
+    522,
+    665
+   ],
+   "ala_inferior": [
+    384,
+    1099
+   ],
+   "placa_testera_BR1-UT3": [
+    873,
+    838
+   ],
+   "placa_canasto_BR1-G": [
+    954,
+    781
+   ],
+   "larguero_T80-03": [
+    1389,
+    703
+   ],
+   "nervio_de_abajo_N6": [
+    1204,
+    1051
+   ],
+   "borde_inferior_de_la_placa": [
+    978,
+    1129
+   ]
+  }
+ },
+ "union-corte.png": {
+  "ancho": 2400,
+  "alto": 1800,
+  "puntos": {
+   "alma": [
+    747,
+    501
+   ],
+   "ala_inferior": [
+    578,
+    1247
+   ],
+   "placa_testera_BR1-UT3": [
+    751,
+    802
+   ],
+   "placa_canasto_BR1-G": [
+    790,
+    774
+   ],
+   "larguero_T80-03": [
+    1124,
+    419
+   ],
+   "nervio_de_abajo_N6": [
+    834,
+    991
+   ],
+   "borde_inferior_de_la_placa": [
+    715,
+    1156
+   ]
+  }
+ },
+ "borde.png": {
+  "ancho": 2400,
+  "alto": 1800,
+  "puntos": {
+   "alma": [
+    790,
+    778
+   ],
+   "ala_inferior": [
+    632,
+    1205
+   ],
+   "placa_testera_BR1-UT3": [
+    1093,
+    768
+   ],
+   "placa_canasto_BR1-G": [
+    1566,
+    889
+   ],
+   "nervio_de_abajo_N6": [
+    1866,
+    409
+   ],
+   "borde_inferior_de_la_placa": [
+    881,
+    1106
+   ],
+   "rincon_placa_y_canto_del_ala": [
+    930,
+    1099
+   ],
+   "rincon_fin_de_la_placa": [
+    1363,
+    1030
+   ],
+   "rincon_abajo_del_canto_del_ala": [
+    927,
+    1222
+   ],
+   "rincon_cuarta_esquina": [
+    1365,
+    1158
+   ]
+  },
+  "sin_punto": {
+   "larguero_T80-03": "queda fuera del encuadre de 60 mm"
+  }
+ },
+ "notas": {
+  "origen_de_pixeles": "arriba a la izquierda",
+  "ocultas_en_ubicacion": [
+   "CP1",
+   "CP2",
+   "redler (no está en las mallas)"
+  ],
+  "ocultas_en_la_union": [
+   "TT3, rigidizador adentro de la testera, justo en el eje del larguero",
+   "TT5, chapa de la garra",
+   "resto del carro"
+  ]
+ }
+}
