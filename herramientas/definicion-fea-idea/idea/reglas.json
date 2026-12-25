@@ -174,8 +174,8 @@
    "r": [
     [
      "norma",
-     "Esfuerzos de RISA tal cual, de la corrida vigente, con todas sus combinaciones.",
-     "No se arman cargas propias para completar.",
+     "Los esfuerzos salen de la corrida vigente de RISA, sin cargas propias agregadas.",
+     "Un modelo propio para completar cargas no está en equilibrio con la estructura.",
      "Normas de trabajo §6.8"
     ],
     [
@@ -186,8 +186,8 @@
     ],
     [
      "propuesta",
-     "Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento.",
-     "Sin el momento, la unión parece más descargada de lo que está.",
+     "Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento. En una articulación, el punto de carga va en el eje del pasador.",
+     "Sin el momento la unión parece menos cargada. En un pasador libre aparece un momento que no existe: 1387 N·m en el apoyo del pistón.",
      "Modelos del Scrapper"
     ],
     [
@@ -201,6 +201,12 @@
      "Si se agrupan casos o se dejan afuera, se escribe cuáles y por qué.",
      "En la unión central se calcularon 70 de 87: los otros solo cambian momentos que no se aplican.",
      "Modelo UP S"
+    ],
+    [
+     "propuesta",
+     "Si la memoria anula momentos de extremo, se calculan los dos juegos: sin esos momentos y con todos los de RISA.",
+     "Hoy los modelos del Scrapper tienen solo el juego sin momentos.",
+     "D-107 y D-124, que son decisiones del puente"
     ]
    ]
   },
@@ -211,8 +217,14 @@
     [
      "propuesta",
      "En soldaduras, cerca de 75 % el cordón ya está plastificando. No se informa como reserva.",
-     "IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,83 en la memoria.",
+     "IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,91 en la memoria.",
      "Documentación de IDEA StatiCa, soldaduras; 37 modelos"
+    ],
+    [
+     "norma",
+     "Para comparar con la memoria o el FEA se usa la estimación de capacidad del cordón (uso parejo). El elemento más cargado queda para la verificación propia de IDEA.",
+     "El pico y el uso medio no son la misma magnitud.",
+     "Skill de verificación de uniones, paso 7"
     ],
     [
      "propuesta",
@@ -327,7 +339,7 @@
      "Todas",
      "Skill de uniones",
      "Dos nervios chicos y varias chapas sin ajustar al CAD, declarados",
-     "warn"
+     "bad"
     ],
     [
      "Largo de cada cordón contra el borde de su chapa",
@@ -340,8 +352,8 @@
      "Geometría contra el modelo original",
      "Sin cambios no buscados",
      "Propuesta",
-     "Hecho en los modelos importados",
-     "ok"
+     "Hecho al armar, sin tabla en el registro",
+     "warn"
     ],
     [
      "Tipo y perfil de cada barra",
@@ -354,15 +366,15 @@
      "Materiales y espesor de cálculo leídos de vuelta",
      "Iguales a la norma",
      "Propuesta",
-     "Hecho al armar",
-     "ok"
+     "Hecho al armar, sin tabla en el registro",
+     "warn"
     ],
     [
      "Imagen de cada modelo mirada",
      "Ninguna barra suelta ni pieza fuera de lugar",
      "Regla",
-     "37 imágenes",
-     "ok"
+     "37 imágenes enviadas; falta tu revisión",
+     "warn"
     ]
    ]
   },
@@ -378,8 +390,8 @@
      "bad"
     ],
     [
-     "Equilibrio del nudo en cada caso",
-     "2 %",
+     "Equilibrio del nudo en cada caso, con esfuerzos completos",
+     "2 %. Sin momentos, se informa lo que falta",
      "Propuesta",
      "Sin tabla en el registro",
      "bad"
@@ -397,6 +409,13 @@
      "Propuesta",
      "Unión central: 70 de 87, con motivo",
      "ok"
+    ],
+    [
+     "Juego con todos los momentos de RISA",
+     "Calculado e informado",
+     "Propuesta",
+     "Sin hacer",
+     "bad"
     ]
    ]
   },
@@ -408,15 +427,15 @@
      "Carga aplicada",
      "100 % en todos los casos",
      "IDEA StatiCa",
-     "36 de 37; el pivote del redler llega a 84 %",
-     "warn"
+     "36 de 37. El pivote del redler no verifica: llega a 84 %",
+     "bad"
     ],
     [
      "Deformación plástica en placas",
      "≤ 5 %",
      "IDEA StatiCa",
-     "36 de 37",
-     "warn"
+     "36 de 37. El pivote del redler no verifica: 86,5 %",
+     "bad"
     ],
     [
      "Soldaduras y bulones",
@@ -447,11 +466,18 @@
      "bad"
     ],
     [
-     "Cordón por cordón contra memoria o FEA",
+     "Cordón por cordón contra memoria o FEA, con la estimación de capacidad",
      "Causa escrita",
-     "Propuesta",
-     "Hecho en NS-2; un cordón sin explicar",
-     "warn"
+     "Skill de verificación de uniones",
+     "Hecho en NS-2 con el elemento más cargado; falta con la estimación",
+     "bad"
+    ],
+    [
+     "Versión del programa en el informe",
+     "Una sola, escrita",
+     "Normas §7.5",
+     "Los informes citan dos: 26.1.1.2809 y 26.1.2",
+     "bad"
     ],
     [
      "Revisión independiente",
@@ -466,9 +492,9 @@
  "lecturas": [
   [
    "Cordones",
-   "Uso del elemento más cargado, con el pico repartido",
-   "Resistencia",
-   "φ·Rn de la norma. Cerca de 75 % ya plastifica"
+   "Uso del elemento más cargado y estimación de capacidad",
+   "Resistencia y comparación",
+   "φ·Rn de la norma. La estimación, contra memoria y FEA"
   ],
   [
    "Bulones",
@@ -552,7 +578,7 @@
    "cordones",
    "El mismo cordón según cada método",
    "Memoria, FEA e IDEA para cada cordón de una unión.",
-   "Las barras grises largas: ahí los métodos no coinciden y falta una causa.",
+   "Las barras grises largas: ahí los métodos no coinciden y falta una causa. En este ejemplo IDEA entra con el elemento más cargado.",
    "Comparar solo el máximo de cada método."
   ],
   [
@@ -575,7 +601,7 @@
    "Al importar, las barras pasantes volvían cortadas",
    "Resultados en cero",
    "El modelo quedaba suelto",
-   "LEC-4"
+   "LEC-5"
   ],
   [
    "La barra portante era la equivocada",
@@ -649,6 +675,11 @@
   ]
  ],
  "definir": [
+  [
+   "Momentos de extremo de las diagonales",
+   "Los 37 modelos se calcularon sin torsión ni momentos de extremo en las diagonales, por decisión del puente.",
+   "Sumar el juego con todos los momentos como control."
+  ],
   [
    "Nivel de coincidencia con el CAD",
    "En el puente quedaron chapas de tus modelos originales sin ajustar.",

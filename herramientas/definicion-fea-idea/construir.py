@@ -2,10 +2,10 @@
 import json, re
 from pathlib import Path
 A = Path(__file__).resolve().parent; svg = (A.parents[1] / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_text(); svg = svg[svg.index('<svg'):]
-E = dict(fede='Tu regla', aprobada='Aprobada', norma='Ya vigente', propuesta='PROPUESTA, sin aprobar')
+E = dict(fede='Tu regla', aprobada='Aprobada solo para el puente', norma='Ya vigente', propuesta='PROPUESTA, sin aprobar')
 for d in ('fea', 'idea'):
     j = json.loads((A / d / 'reglas.json').read_text()); ids = {f"{t['id']}-{i}" for t in j['temas'] for i, _ in enumerate(t['r'], 1)} | {f"C-{c['id']}-{i}" for c in j['controles'] for i, _ in enumerate(c['f'], 1)}
-    for r in re.findall(r'\b(?:C-)?[A-Z]{3}-\d\b', json.dumps(j['errores'] + j['definir'], ensure_ascii=False)): assert r in ids, (d, r)
+    for r in re.findall(r'\b(?:C-)?[A-Z]{3}-\d+\b', json.dumps(j['errores'] + j['definir'], ensure_ascii=False)): assert r in ids, (d, r)
     for t in j['temas']: assert all(len(r) == 4 and r[0] in E for r in t['r']), (d, t['id'])
     for g in j['graficos'] + j['modelo']: assert not g[0] or list((A / d / 'img').glob(g[0] + '.*')), (d, g[0])
     j['img'] = {p.stem: p.name for p in (A / d / 'img').iterdir()}

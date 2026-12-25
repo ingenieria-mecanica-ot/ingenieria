@@ -18,8 +18,8 @@
   ],
   [
    "Criterios y control del método",
-   "Se fija elemento, malla, vínculos y límites, cada uno con su fuente. Se corre un caso publicado parecido al detalle.",
-   "Criterios aprobados y caso conocido dentro del límite",
+   "Se fija elemento, malla, vínculos y límites, cada uno con su fuente. Se corre un caso conocido por cada tipo de lectura que se va a usar.",
+   "Criterios aprobados y un caso conocido dentro del límite para cada tipo de lectura",
    "Responsable"
   ],
   [
@@ -92,7 +92,7 @@
      "propuesta",
      "El alcance se escribe en cada informe. Hoy es acero elástico, sin contacto ni pretensado de bulones. Las uniones abulonadas quedan fuera hasta tener su propio control.",
      "Contacto, pretensado y plasticidad todavía no se probaron en este entorno.",
-     "Aprobado para el puente (D-143); acá se propone como regla general"
+     "Alcance aprobado para el puente (D-143)"
     ]
    ]
   },
@@ -107,10 +107,10 @@
      "Fede, 25 dic"
     ],
     [
-     "aprobada",
+     "propuesta",
      "La geometría sale del STEP real. Si al STEP le falta una barra, se toma del STEP vecino y se anota.",
      "El eje de RISA no tiene espesores, luces ni despuntes.",
-     "Criterios del puente (D-143)"
+     "Normas de trabajo §4.5; el STEP vecino es propuesta"
     ],
     [
      "aprobada",
@@ -119,16 +119,22 @@
      "CIDECT 8, apéndice C; Saint-Venant en Cook, p. 128 y 250"
     ],
     [
-     "aprobada",
-     "Cada cordón es un sólido propio, pegado solo por sus dos catetos. La raíz queda abierta.",
-     "Si la raíz se pega, la fuerza pasa de chapa a barra sin usar la garganta y el cordón parece descargado.",
-     "CIDECT 8, apéndice C, p. 92 a 97"
+     "propuesta",
+     "Cada cordón de filete es un sólido propio, pegado solo por sus dos catetos, con la raíz abierta. Una soldadura de penetración completa se modela continua.",
+     "Si la raíz de un filete se pega, la fuerza pasa de chapa a barra sin usar la garganta y el cordón parece descargado.",
+     "Guía de uniones del repo; la forma del cordón, CIDECT 8, apéndice C, p. 92 a 97"
     ],
     [
      "propuesta",
      "El cateto sale del plano. Si el STEP no trae cordones, el tamaño es un supuesto y va arriba del informe.",
      "En el puente se usaron 6 mm en todos los contactos como supuesto.",
      "D-143"
+    ],
+    [
+     "propuesta",
+     "El espesor de los tubos se declara: nominal, como el STEP, o de cálculo, como la norma. Al comparar con otro método se dice cuál usa cada uno.",
+     "NS-2 usa el nominal del STEP. La memoria y IDEA usan 0,93 del nominal con AISC.",
+     "D-119"
     ]
    ]
   },
@@ -152,7 +158,7 @@
      "propuesta",
      "Barras en malla barrida. Encuentro en tetraedros parejos de 10 nodos. Las dos zonas comparten nodos.",
      "La malla barrida da estable desde la gruesa. En el encuentro la geometría no se deja mapear.",
-     "Comparación propia, misma unión con las dos mallas; Cook, p. 273 (el de 4 nodos se traba)"
+     "Comparación propia con hexaedros; los nudos usan prismas, sin probar por separado. Cook, p. 273 (el de 4 nodos se traba)"
     ],
     [
      "aprobada",
@@ -162,15 +168,15 @@
     ],
     [
      "aprobada",
-     "Tres mallas con razón de tamaño constante, cerca de 1,41.",
-     "Con dos mallas no se sabe si el resultado se acerca a un valor o sigue subiendo.",
+     "Tres mallas con razón de tamaño constante, cerca de 1,41, en los cordones y también en el resto. Con las tres se extrapola al valor límite.",
+     "Con dos mallas no se sabe si el resultado se acerca a un valor o sigue subiendo. Si solo se refina el cordón, la prueba es incompleta.",
      "Cook, § 9.7, p. 330 y 331"
     ],
     [
-     "propuesta",
-     "El tamaño en los cordones es 3 mm o menos, y 6 mm en el resto del encuentro. La malla fina lleva tres elementos sobre la cara del cordón.",
-     "Con menos, la fuerza del cordón todavía cambia al refinar.",
-     "Gokhale, p. 74 (tres elementos); los tamaños son propios"
+     "aprobada",
+     "La malla fina lleva tres elementos o más sobre la cara del cordón.",
+     "Con menos, la fuerza del cordón todavía puede cambiar al refinar.",
+     "Gokhale, p. 74"
     ]
    ]
   },
@@ -186,19 +192,19 @@
     ],
     [
      "fede",
-     "Cada lectura usa una sola combinación. Nunca se mezclan máximos.",
+     "Cada lectura de resistencia usa una sola combinación. Nunca se mezclan máximos. El rango de fatiga compara el mismo punto en dos combinaciones completas.",
      "Los máximos de combinaciones distintas no ocurren juntos y no están en equilibrio.",
-     "Fede, 10 dic"
+     "Fede, 10 dic; la aclaración de fatiga sale de D-125 y D-127"
     ],
     [
      "aprobada",
      "Se corren seis cargas unitarias por extremo: tres fuerzas y tres momentos. Después se combinan.",
-     "En elástico lineal una corrida sirve para todas las posiciones del carro y para una nueva versión de RISA.",
+     "En elástico lineal una corrida sirve para todas las posiciones del carro. Sirve para una nueva versión de RISA solo si en el nudo no cambió ninguna sección, espesor ni posición.",
      "Superposición lineal"
     ],
     [
      "aprobada",
-     "Un solo extremo fijo. Su reacción tiene que dar el esfuerzo de RISA de esa barra.",
+     "Un solo extremo fijo. Con los esfuerzos completos de RISA, su reacción tiene que dar el esfuerzo de RISA de esa barra.",
      "Es el control de equilibrio más barato. Con dos extremos fijos se pierde.",
      "Equilibrio"
     ],
@@ -207,6 +213,12 @@
      "La reacción de una rueda u otra carga aplicada en el nudo se incluye como una carga más.",
      "En los nudos del riel la rueda del carro cae sobre el nudo en dos posiciones.",
      "Puente, NS-1 y NS-10"
+    ],
+    [
+     "propuesta",
+     "Si la memoria anula momentos de extremo, el nudo se combina dos veces: sin esos momentos y con todos los de RISA. Se informan los dos y el momento que queda sin equilibrar.",
+     "Es lo que más cambia el resultado. En NS-2 la chapa de la diagonal pasa de 0,32 a 0,58 a fatiga.",
+     "D-107 y D-134, que son decisiones del puente"
     ]
    ]
   },
@@ -218,7 +230,7 @@
      "fede",
      "Antes de correr se escribe qué tensión se lee, dónde y contra qué límite.",
      "Así el criterio no se acomoda al resultado.",
-     "D-144"
+     "Fede, 25 dic (D-144)"
     ],
     [
      "aprobada",
@@ -234,8 +246,8 @@
     ],
     [
      "aprobada",
-     "En fatiga se lee la tensión nominal a 1,5 catetos del pie del cordón. No se le suma concentración.",
-     "La categoría de la norma ya incluye el efecto del detalle.",
+     "En fatiga la tensión no se aumenta por concentración. Junto a un cordón se lee la nominal a 1,5 catetos del pie. La garganta y la punta de la barra tienen su propia lectura.",
+     "La categoría de la norma ya incluye el efecto del detalle, pero solo si ese detalle está en la tabla. Si no está, se para y se pregunta.",
      "AISC 360-22, Apéndice 3, § 3.2; la distancia es la de IDEA StatiCa"
     ],
     [
@@ -245,10 +257,16 @@
      "D-144"
     ],
     [
+     "aprobada",
+     "Los dos cordones de una chapa se leen por separado, que es lo aprobado. La lectura en grupo, como la memoria, se informa al lado.",
+     "Por separado aparece una fuerza interna entre los dos cordones, que se anula al sumarlos. Su causa no está comprobada.",
+     "NS-2: 0,95 por separado y 0,42 en grupo"
+    ],
+    [
      "propuesta",
-     "Los dos cordones de una chapa se verifican juntos. Leídos por separado se informan aparte.",
-     "Se empujan entre sí a través de la chapa y esa fuerza se anula al sumarlos.",
-     "NS-2: 0,42 en grupo y 0,95 por separado"
+     "En cada corte de chapa se controla que pase toda la fuerza de la barra. Si pasa menos, se declara cuánto y por dónde va el resto.",
+     "En NS-2 por el corte pasan 73 de los 91 kN. El uso que sale de ahí es menor que el real si no se aclara.",
+     "NS-2, chapa de la diagonal"
     ]
    ]
   },
@@ -294,9 +312,15 @@
    "r": [
     [
      "norma",
-     "Todo queda «a verificar» hasta la revisión independiente. Si se corrige algo, se vuelve a revisar.",
+     "Todo queda «a verificar» hasta la revisión independiente.",
      "Quien arma el modelo no ve sus propios errores.",
      "Normas de trabajo §15"
+    ],
+    [
+     "propuesta",
+     "Si la revisión obliga a corregir algo, se vuelve a revisar.",
+     "Una corrección también puede traer un error.",
+     "NS-2 está en esa situación"
     ],
     [
      "fede",
@@ -312,9 +336,15 @@
     ],
     [
      "propuesta",
-     "El FEA va como anexo de la memoria del nudo, con la hoja de lectura, los controles y las nueve figuras.",
-     "El número solo, sin su control, no se puede defender.",
-     "A definir con la memoria de IDEA StatiCa"
+     "El FEA va como anexo de la memoria del nudo, con la hoja de lectura, los controles y las nueve figuras. Recién cuando cierre la comparación con IDEA StatiCa.",
+     "La guía del repo no permite usarlo en una memoria hasta cerrar ese piloto.",
+     "Guía de uniones del repo"
+    ],
+    [
+     "propuesta",
+     "El informe dice programa y versión. Si cambia la versión, se repite el control del método.",
+     "El mismo caso puede dar distinto con otra versión.",
+     "Procedimiento de simulación, regla 5; repetir el control es propuesta"
     ]
    ]
   }
@@ -349,70 +379,98 @@
     [
      "Área de cada barra contra el STEP",
      "0,1 %",
-     "Propio, aprobado",
+     "Aprobado en el puente",
      "0,01 %",
      "ok"
     ],
     [
+     "Volumen de cada chapa contra el STEP",
+     "0,5 %",
+     "Propuesta",
+     "Entre 0,991 y 1,005; sin causa escrita",
+     "bad"
+    ],
+    [
      "Nodos coincidentes",
      "0",
-     "Regla",
+     "Tu regla",
      "0",
      "ok"
     ],
     [
      "Caras en más de dos elementos",
      "0",
-     "Regla",
+     "Tu regla",
      "0",
      "ok"
     ],
     [
      "Volumen por elementos contra el encerrado por la superficie",
      "Iguales",
-     "Regla",
+     "Propio",
      "1,000000",
+     "ok"
+    ],
+    [
+     "Razón de tamaño entre mallas",
+     "Cerca de 1,41 en cordones y en el resto",
+     "Aprobado en el puente",
+     "1,32 y 1,36 en cordones; 1,25 y 1,14 en el resto",
+     "bad"
+    ],
+    [
+     "Elementos sobre la cara del cordón, malla fina",
+     "3 o más",
+     "Gokhale, p. 74",
+     "3,4 (cara de 8,5 mm, elementos de 2,5 mm)",
      "ok"
     ],
     [
      "Jacobiano, mínimo sobre máximo",
      "≥ 0,5",
      "Propio",
-     "7 de 309 031 fuera; peor 0,48; ninguno en cordones",
+     "7 de 309 031 fuera, ninguno en cordones; peor 0,48",
      "warn"
     ],
     [
      "Colapso (altura relativa del tetraedro)",
      "≥ 0,1",
      "Gokhale, p. 129",
-     "164 fuera; ninguno en cordones",
+     "164 fuera, ninguno en cordones; peor 0,02",
      "warn"
     ],
     [
-     "Sesgo volumétrico",
+     "Sesgo volumétrico en los cordones",
      "≤ 0,7",
      "Gokhale, p. 130",
-     "8,2 % fuera; la cuarta parte, en cordones",
+     "13,5 % fuera",
+     "bad"
+    ],
+    [
+     "Sesgo volumétrico en el resto",
+     "≤ 0,7",
+     "Gokhale, p. 130",
+     "7,2 % fuera",
      "bad"
     ],
     [
      "Ángulo entre caras",
      "10° a 160°",
      "Propio",
-     "170 fuera; ninguno en cordones",
+     "170 fuera, ninguno en cordones; peor 1,6°",
      "warn"
     ],
     [
      "Calidad de los prismas de las barras",
      "Igual que tetraedros",
      "Propuesta",
-     "Sin medir",
+     "Medidos partidos en tetraedros, no como prismas",
      "bad"
     ],
     [
-     "Contacto pegado de cada cateto",
+     "Área pegada de cada cordón. Bloquea la corrida",
      "Cateto × largo",
-     "Guía de uniones",
+     "Guía de uniones del repo",
      "Sin medir",
      "bad"
     ]
@@ -425,30 +483,44 @@
     [
      "Reacción contra la carga unitaria",
      "2 %",
-     "Propio, aprobado",
+     "Propuesta",
      "0,01 %",
      "ok"
     ],
     [
      "Fuerza de los cordones de cada pieza contra su carga",
      "2 %",
-     "Propio, aprobado",
+     "Aprobado en NS-2",
      "0,10 %",
      "ok"
     ],
     [
-     "Reacción contra RISA, por combinación",
+     "Reacción contra RISA, por combinación, con esfuerzos completos",
      "2 %",
-     "Propio, aprobado",
-     "Cumple salvo 13 casos, con fuerzas de 0,2 kN",
-     "ok"
+     "Aprobado en el puente",
+     "13 casos entre 2 y 3,6 %, con fuerzas de 0,2 kN",
+     "warn"
     ],
     [
      "Malla media contra fina, usos mayores que 0,2",
      "5 %",
      "Gokhale, p. 70 (5 a 10 %)",
-     "1,1 %",
-     "ok"
+     "1,1 %, pero con un refinamiento menor que el pedido",
+     "warn"
+    ],
+    [
+     "Extrapolación al valor límite con las tres mallas",
+     "Diferencia informada",
+     "Aprobado en el puente",
+     "Sin hacer",
+     "bad"
+    ],
+    [
+     "Fuerza que pasa por cada corte contra la fuerza de la barra",
+     "Total, o diferencia explicada",
+     "Propuesta",
+     "73 de 91 kN en la chapa de la diagonal, explicado en parte",
+     "warn"
     ],
     [
      "Simetría: carga simétrica, respuesta simétrica",
@@ -464,17 +536,31 @@
    "id": "RES",
    "f": [
     [
-     "Caso publicado parecido al detalle",
+     "Caso publicado: tensión junto a una punta de chapa",
      "10 %",
-     "Propio, aprobado",
-     "Punta de cartela: 1 %. Pared de tubo: no cumple",
-     "warn"
+     "Aprobado en el puente",
+     "Dentro del 1 %, con penetración completa",
+     "ok"
     ],
     [
-     "Uso contra la memoria",
+     "Caso publicado: pared de tubo junto a una chapa",
+     "10 %",
+     "Aprobado en el puente",
+     "No cumple: 15 a 30 % de más",
+     "bad"
+    ],
+    [
+     "Caso conocido: filete con raíz abierta y fuerza por cordón",
+     "10 %",
+     "Propuesta",
+     "Sin hacer. Es la lectura que más se usa",
+     "bad"
+    ],
+    [
+     "Uso contra la memoria, usos mayores que 0,2",
      "10 %, o causa escrita",
-     "Propio, aprobado",
-     "Causas principales comprobadas; quedan ocho diferencias sin causa",
+     "Aprobado en NS-2",
+     "Causas principales comprobadas; quedan diferencias sin causa",
      "warn"
     ],
     [
@@ -482,6 +568,13 @@
      "Causa escrita",
      "Propuesta",
      "Transversal con larguero: 0,12 contra 0,43, sin explicar",
+     "bad"
+    ],
+    [
+     "Segundo programa, en casos críticos",
+     "A fijar en la ficha",
+     "Procedimiento de simulación",
+     "Sin hacer",
      "bad"
     ],
     [
@@ -565,7 +658,7 @@
   [
    "iiw",
    "Caso de control publicado",
-   "Que el método reproduzca un valor conocido antes de usarlo. Acá, dentro del 1 %."
+   "Que el método reproduzca un valor conocido antes de usarlo. Este da dentro del 1 %, pero valida la punta de una chapa con penetración completa, no un filete con raíz abierta."
   ],
   [
    "lectura",
@@ -667,7 +760,7 @@
    "Se validó con un caso que no se parecía al nudo",
    "Al revisar el alcance de CIDECT 8: tubo contra tubo, sin cartelas",
    "El control no decía nada de este nudo",
-   "C-RES-1"
+   "C-RES-3"
   ],
   [
    "Las barras estaban cortadas muy cerca de los cordones",
@@ -679,16 +772,23 @@
    "Se informó «verifica en todo» y faltaba la pared a fatiga",
    "Al hacer las figuras",
    "Se corrigió el mensaje",
-   "C-RES-5"
+   "C-RES-8"
+  ],
+  [
+   "Las mallas de NS-2 no respetaron la razón aprobada",
+   "Revisión independiente de esta página",
+   "La convergencia de 1,1 % vale menos de lo que se informó",
+   "C-MAL-6"
   ]
  ],
  "parar": [
   "Falta un dato o dos fuentes se contradicen.",
   "Un control falla y la única salida es aflojar el límite.",
   "Una pieza queda suelta y habría que inventar una unión para que corra.",
-  "La malla no entra en la memoria de la PC. Con 16 GB el límite probado es de unos 730 000 nodos.",
+  "La malla no entra en la memoria de la PC. Con 16 GB, la mayor que corrió tiene 669 962 nodos.",
   "El FEA contradice a la memoria y la causa no aparece.",
-  "Aparece tensión sobre la fluencia donde la hoja de lectura no preveía leer."
+  "Aparece tensión sobre la fluencia donde la hoja de lectura no preveía leer.",
+  "El detalle no está en la tabla de fatiga de la norma."
  ],
  "entrega": [
   [
@@ -702,6 +802,10 @@
   [
    "datos.py y mesh.py",
    "Geometría del STEP, cordones y las tres mallas"
+  ],
+  [
+   "params.json y check.py",
+   "Datos del caso en un solo lugar y controles que cortan si algo falla"
   ],
   [
    "calidad.py",
@@ -726,24 +830,39 @@
  ],
  "definir": [
   [
-   "Límite de sesgo en el encuentro",
-   "El 0,7 de Gokhale no se cumple en 8,2 % de los tetraedros de NS-2, y la cuarta parte de esos está en cordones. No se logró bajar más. Las lecturas cambian 1,1 % entre mallas.",
-   "Mantener 0,7 como meta. Aceptar hasta 10 % fuera si las lecturas cambian menos de 5 % entre las dos mallas más finas y el resto de los controles de malla cumple en los cordones."
+   "Extender a todo proyecto lo aprobado para el puente",
+   "Los criterios aprobados el 25 dic valen para el puente (D-143) y para NS-2 (D-144).",
+   "Tomarlos como regla del departamento."
+  ],
+  [
+   "Qué hacer con las mallas de NS-2",
+   "No cumplen la razón de tamaño aprobada, falta medir el área pegada de los cordones y falta la extrapolación.",
+   "Medir el área pegada, rehacer las tres mallas y volver a correr antes de seguir con otro nudo."
+  ],
+  [
+   "Límite de sesgo",
+   "El 0,7 de Gokhale no se cumple en 13,5 % de los tetraedros de los cordones ni en 7,2 % del resto.",
+   "Mantener 0,7 sin aflojarlo. Correr el mismo nudo con otra malla y medir cuánto cambian las lecturas; el límite sale de ahí."
   ],
   [
    "Cordones de una chapa: juntos o por separado",
-   "En NS-2 cambia el uso de 0,42 a 0,95. AISC verifica la suma.",
-   "Verificar juntos e informar el valor por separado (LEC-6)."
+   "Por separado NS-2 da 0,95 y en grupo 0,42. Lo aprobado es por separado.",
+   "Seguir por separado hasta encontrar la causa de la fuerza interna."
+  ],
+  [
+   "Caso conocido para el filete con raíz abierta",
+   "Ningún control hecho hasta hoy prueba la fuerza por cordón.",
+   "Una unión simple con reparto exacto por equilibrio, corrida con el mismo tipo de cordón, antes del próximo nudo."
   ],
   [
    "Pared del tubo junto a una chapa, a fatiga",
-   "En NS-2 la pared del larguero se flexiona y no hay verificación que la cubra. El caso publicado parecido no cumplió el 10 %.",
+   "En NS-2 la pared del larguero se flexiona y no hay verificación que la cubra.",
    "Primero la hoja de lectura de esa pared en NS-2. Lo que salga se agrega como regla."
   ],
   [
-   "Unidades dentro del caso",
-   "El procedimiento pide metros y pascales. NS-2 se corrió en milímetros, newtons y MPa.",
-   "Aceptar mm, N y MPa, que es como están el STEP y la memoria."
+   "Archivos y unidades del caso",
+   "El procedimiento pide metros, un params.json y un check.py que corte si algo falla. NS-2 usó mm, N y MPa, y no tiene esos archivos ni CASO.md.",
+   "Aceptar mm, N y MPa, y sumar los tres archivos a cada caso."
   ],
   [
    "Qué pasa con la skill actual de simulación",

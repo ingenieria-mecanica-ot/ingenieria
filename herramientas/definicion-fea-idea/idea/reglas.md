@@ -37,18 +37,20 @@ IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la un
 - **MAT-3** (PROPUESTA, sin aprobar) Después de cambiar un material se vuelve a leer del modelo, uno por uno. Motivo: La importación puede cambiar cordones, orígenes y largos sin avisar. Fuente: Modelos del Scrapper.
 
 ## Cargas
-- **CAR-1** (Ya vigente) Esfuerzos de RISA tal cual, de la corrida vigente, con todas sus combinaciones. Motivo: No se arman cargas propias para completar. Fuente: Normas de trabajo §6.8.
+- **CAR-1** (Ya vigente) Los esfuerzos salen de la corrida vigente de RISA, sin cargas propias agregadas. Motivo: Un modelo propio para completar cargas no está en equilibrio con la estructura. Fuente: Normas de trabajo §6.8.
 - **CAR-2** (Tu regla) Cada caso es una sola combinación. Motivo: Los máximos mezclados no están en equilibrio. Fuente: Fede, 10 dic.
-- **CAR-3** (PROPUESTA, sin aprobar) Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento. Motivo: Sin el momento, la unión parece más descargada de lo que está. Fuente: Modelos del Scrapper.
+- **CAR-3** (PROPUESTA, sin aprobar) Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento. En una articulación, el punto de carga va en el eje del pasador. Motivo: Sin el momento la unión parece menos cargada. En un pasador libre aparece un momento que no existe: 1387 N·m en el apoyo del pistón. Fuente: Modelos del Scrapper.
 - **CAR-4** (PROPUESTA, sin aprobar) El signo y los ejes se prueban con un caso simple antes de cargar todos. Motivo: IDEA toma la fuerza que la barra hace sobre la unión, en los ejes de la barra: tracción positiva. Fuente: Modelos del Scrapper.
 - **CAR-5** (PROPUESTA, sin aprobar) Si se agrupan casos o se dejan afuera, se escribe cuáles y por qué. Motivo: En la unión central se calcularon 70 de 87: los otros solo cambian momentos que no se aplican. Fuente: Modelo UP S.
+- **CAR-6** (PROPUESTA, sin aprobar) Si la memoria anula momentos de extremo, se calculan los dos juegos: sin esos momentos y con todos los de RISA. Motivo: Hoy los modelos del Scrapper tienen solo el juego sin momentos. Fuente: D-107 y D-124, que son decisiones del puente.
 
 ## Lectura
-- **LEC-1** (PROPUESTA, sin aprobar) En soldaduras, cerca de 75 % el cordón ya está plastificando. No se informa como reserva. Motivo: IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,83 en la memoria. Fuente: Documentación de IDEA StatiCa, soldaduras; 37 modelos.
-- **LEC-2** (PROPUESTA, sin aprobar) En placas se lee la deformación plástica, con límite de 5 %. Todo valor mayor que 1 % se comenta. Motivo: La placa del apoyo del pistón da 4,04 %: pasa, pero cerca del límite. Fuente: Documentación de IDEA StatiCa; el 1 % es propio.
-- **LEC-3** (PROPUESTA, sin aprobar) Se mira qué porcentaje de la carga llegó a aplicar. Si es menos de 100 %, no verifica. Motivo: En el pivote del redler llegó a 84 %. Fuente: Modelo NC-14.
-- **LEC-4** (PROPUESTA, sin aprobar) Todo resultado en cero o «no calculado» es un modelo mal armado hasta demostrar lo contrario. Motivo: Es la señal de una pieza suelta. Fuente: Modelos del Scrapper.
-- **LEC-5** (PROPUESTA, sin aprobar) Los avisos de detalle de soldadura se informan con su causa probable. Motivo: Marcan tamaños mínimos y máximos, no resistencia, y no dicen en qué cordón. Fuente: Tres modelos del Scrapper.
+- **LEC-1** (PROPUESTA, sin aprobar) En soldaduras, cerca de 75 % el cordón ya está plastificando. No se informa como reserva. Motivo: IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,91 en la memoria. Fuente: Documentación de IDEA StatiCa, soldaduras; 37 modelos.
+- **LEC-2** (Ya vigente) Para comparar con la memoria o el FEA se usa la estimación de capacidad del cordón (uso parejo). El elemento más cargado queda para la verificación propia de IDEA. Motivo: El pico y el uso medio no son la misma magnitud. Fuente: Skill de verificación de uniones, paso 7.
+- **LEC-3** (PROPUESTA, sin aprobar) En placas se lee la deformación plástica, con límite de 5 %. Todo valor mayor que 1 % se comenta. Motivo: La placa del apoyo del pistón da 4,04 %: pasa, pero cerca del límite. Fuente: Documentación de IDEA StatiCa; el 1 % es propio.
+- **LEC-4** (PROPUESTA, sin aprobar) Se mira qué porcentaje de la carga llegó a aplicar. Si es menos de 100 %, no verifica. Motivo: En el pivote del redler llegó a 84 %. Fuente: Modelo NC-14.
+- **LEC-5** (PROPUESTA, sin aprobar) Todo resultado en cero o «no calculado» es un modelo mal armado hasta demostrar lo contrario. Motivo: Es la señal de una pieza suelta. Fuente: Modelos del Scrapper.
+- **LEC-6** (PROPUESTA, sin aprobar) Los avisos de detalle de soldadura se informan con su causa probable. Motivo: Marcan tamaños mínimos y máximos, no resistencia, y no dicen en qué cordón. Fuente: Tres modelos del Scrapper.
 
 ## Gráficos
 - **GRA-1** (Tu regla) Una imagen de cada modelo, para revisar el armado. Motivo: Es la forma más rápida de ver una barra suelta o una chapa de más. Fuente: Fede, 25 dic.
@@ -69,20 +71,22 @@ IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la un
 - **C-ARM-5** Materiales y espesor de cálculo leídos de vuelta. Límite: Iguales a la norma (Propuesta).
 - **C-ARM-6** Imagen de cada modelo mirada. Límite: Ninguna barra suelta ni pieza fuera de lugar (Regla).
 - **C-CGA-1** Corrida de RISA vigente. Límite: La última aprobada (Normas §6.8).
-- **C-CGA-2** Equilibrio del nudo en cada caso. Límite: 2 % (Propuesta).
+- **C-CGA-2** Equilibrio del nudo en cada caso, con esfuerzos completos. Límite: 2 %. Sin momentos, se informa lo que falta (Propuesta).
 - **C-CGA-3** Caso simple de signos y ejes. Límite: Tracción pura da tracción (Propuesta).
 - **C-CGA-4** Casos calculados contra casos de RISA. Límite: Todos, o los omitidos con motivo (Propuesta).
+- **C-CGA-5** Juego con todos los momentos de RISA. Límite: Calculado e informado (Propuesta).
 - **C-RES-1** Carga aplicada. Límite: 100 % en todos los casos (IDEA StatiCa).
 - **C-RES-2** Deformación plástica en placas. Límite: ≤ 5 % (IDEA StatiCa).
 - **C-RES-3** Soldaduras y bulones. Límite: ≤ 100 % (AISC 360-22 en IDEA StatiCa).
 - **C-RES-4** Avisos de detalle. Límite: Ninguno sin explicar (Propuesta).
 - **C-RES-5** Sensibilidad a la malla en la unión que gobierna. Límite: 5 % (Propuesta).
 - **C-RES-6** Pandeo de cartelas esbeltas. Límite: A fijar leyendo la documentación (Propuesta).
-- **C-RES-7** Cordón por cordón contra memoria o FEA. Límite: Causa escrita (Propuesta).
-- **C-RES-8** Revisión independiente. Límite: Hecha, y repetida si hubo cambios (Normas §15).
+- **C-RES-7** Cordón por cordón contra memoria o FEA, con la estimación de capacidad. Límite: Causa escrita (Skill de verificación de uniones).
+- **C-RES-8** Versión del programa en el informe. Límite: Una sola, escrita (Normas §7.5).
+- **C-RES-9** Revisión independiente. Límite: Hecha, y repetida si hubo cambios (Normas §15).
 
 ## Qué se lee
-- **Cordones:** Uso del elemento más cargado, con el pico repartido. Para: Resistencia. Contra: φ·Rn de la norma. Cerca de 75 % ya plastifica.
+- **Cordones:** Uso del elemento más cargado y estimación de capacidad. Para: Resistencia y comparación. Contra: φ·Rn de la norma. La estimación, contra memoria y FEA.
 - **Bulones:** Tracción, corte, aplastamiento y combinado. Para: Resistencia. Contra: φ·Rn. El barrido de rosca va por la memoria.
 - **Placas y paredes:** Deformación plástica. Para: Resistencia. Contra: 5 %.
 - **Corte a 1,5 catetos del pie:** Tensión nominal. Para: Fatiga. Contra: Se compara afuera, con la categoría de la norma.
@@ -92,7 +96,7 @@ IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la un
 ## Gráficos
 - **Lámina de modelos.** Todos los modelos con la misma vista y los mismos colores. Mirar: Barras sueltas, chapas de más o de menos, cordones que faltan. Evita: Calcular un modelo mal armado.
 - **Uso en IDEA contra uso en la memoria.** Un punto por modelo: el mayor uso de la memoria y el de soldaduras en IDEA. Mirar: Los puntos sobre la franja naranja: el cordón plastifica y el porcentaje ya no mide reserva. Evita: Informar 75 % como si sobrara 25 %.
-- **El mismo cordón según cada método.** Memoria, FEA e IDEA para cada cordón de una unión. Mirar: Las barras grises largas: ahí los métodos no coinciden y falta una causa. Evita: Comparar solo el máximo de cada método.
+- **El mismo cordón según cada método.** Memoria, FEA e IDEA para cada cordón de una unión. Mirar: Las barras grises largas: ahí los métodos no coinciden y falta una causa. En este ejemplo IDEA entra con el elemento más cargado. Evita: Comparar solo el máximo de cada método.
 - **Deformación plástica y tensión en placas.** La vista de resultados del programa para el caso que gobierna. Mirar: Dónde aparece la primera zona plástica y si avanza hacia un borde. Evita: Pasar por alto una placa al límite.
 - **Tabla de resultados por unión.** Casos, soldaduras, bulones, placas, carga aplicada y uso de la memoria. Mirar: Qué gobierna cada unión y si coincide con lo que gobierna la memoria. Evita: Perder un caso que no llegó al total de la carga.
 
@@ -113,6 +117,7 @@ IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la un
 - **Memoria en formato C:** Con el FEA como anexo donde exista
 
 ## Por definir
+- **Momentos de extremo de las diagonales.** Los 37 modelos se calcularon sin torsión ni momentos de extremo en las diagonales, por decisión del puente. Propuesta: Sumar el juego con todos los momentos como control.
 - **Nivel de coincidencia con el CAD.** En el puente quedaron chapas de tus modelos originales sin ajustar. Propuesta: Toda chapa sale del CAD vigente. Lo que se conserve del modelo original se declara.
 - **Contacto entre rieles en la unión central.** Sin contacto los bulones dan 98,6 %. Con contacto dependen de que los extremos apoyen, que hoy es un supuesto. Propuesta: Calcular las dos situaciones y mostrar las dos.
 - **Pandeo y malla de IDEA.** No se revisaron en ninguno de los 37 modelos. Propuesta: Hacerlo en la unión que gobierna de cada equipo y sumarlo como control fijo.
