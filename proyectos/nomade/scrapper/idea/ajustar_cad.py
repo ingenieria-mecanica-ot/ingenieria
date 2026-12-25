@@ -29,7 +29,7 @@ def glob(q):
     while j < len(t):
         n = {'M': 0, 'L': 0, 'A': 5, 'Z': None}[t[j]]; j += 1
         if n is None: continue
-        if n: return None
+        j += n                                                       # un arco se toma como chaflan entre sus extremos, como en el CAD
         u, v = float(t[j]) * 1e3, float(t[j + 1]) * 1e3; j += 2; P.append([O[i] + u * x[i] + v * y[i] for i in range(3)])
     if max(abs(a - b) for a, b in zip(P[0], P[-1])) < .01: P.pop()
     return P, O, x, y
@@ -57,7 +57,6 @@ def ajustar(C, archivo, omitir=()):
         r = api.req('PUT', C + '/operations/work-plane', p); hechos.add((m['name'], b['punta']))
         if q['offset']: q['active'] = False; api.req('PUT', C + '/operations/cut', q)
     for q in ch:
-        if not G[q['name']]: av.append(q['name'] + ': contorno con arcos, sin ajustar'); continue
         P, O, x, y = G[q['name']]; n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
         op = [(dist(med(P), med(v)), v, c) for c in cad['chapas'] for v in [[ap(Q, p) for p in c['v']]] if abs(dot(ap(Q, c['normal']), n)) > .999 and abs(c['t'] - q['thickness'] * 1e3) < .1]
         if not op or min(op, key=lambda o: o[0])[0] > 60: av.append(q['name'] + ': sin chapa en el CAD'); continue
@@ -67,6 +66,6 @@ def ajustar(C, archivo, omitir=()):
         W = min(([V[(s * i + j) % k] for i in range(k)] for s in (1, -1) for j in range(k)), key=lambda W: sum(dist(a, b) for a, b in zip(P, W)))
         L = [(dot([a - b for a, b in zip(w, O)], x) / 1e3, dot([a - b for a, b in zip(w, O)], y) / 1e3) for w in W]
         cor = max(dist(a, [O[i] + 1e3 * (u * x[i] + v * y[i]) for i in range(3)]) for a, (u, v) in zip(P, L))
-        q['polygonData'] = 'M ' + ' L '.join(f'{u:.7f} {v:.7f}' for u, v in L + L[:1])
+        q['polygonData'] = 'M ' + ' L '.join(f'{u:.7f} {v:.7f}' for u, v in L) + ' Z'
         r = api.req('PUT', C + '/operations/stiffening-plate', q); av.append(f"{q['name']} ajustada, vertice hasta {cor:.1f} mm" + (f', plano corrido {fuera:.1f}' if fuera > 1 else '') + ('' if r['addedWithoutIssues'] else ' CON AVISOS ' + str(r['issues'])[:120]))
     return sorted(hechos), av
