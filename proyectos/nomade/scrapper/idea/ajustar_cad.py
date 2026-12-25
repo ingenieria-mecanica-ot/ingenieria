@@ -31,7 +31,7 @@ def glob(q):
         if n is None: continue
         j += n                                                       # un arco se toma como chaflan entre sus extremos, como en el CAD
         u, v = float(t[j]) * 1e3, float(t[j + 1]) * 1e3; j += 2; P.append([O[i] + u * x[i] + v * y[i] for i in range(3)])
-    if max(abs(a - b) for a, b in zip(P[0], P[-1])) < .01: P.pop()
+    P = [p for i, p in enumerate(P) if max(abs(a - b) for a, b in zip(p, P[i - 1])) > 4]      # el importador parte esquinas en dos vertices casi iguales
     return P, O, x, y
 
 
