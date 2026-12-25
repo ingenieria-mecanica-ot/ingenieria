@@ -6,14 +6,15 @@ import json, os, re, sys, traceback
 W, DAT, SAL = sys.argv[1:4]; QUIEN = sys.argv[4:]; sys.argv = [sys.argv[0], W, os.path.join(DAT, 'cargas'), SAL]
 import servicio; servicio.arrancar()
 import api, armar, bridas
-X = 'xyz'; DONANTE = os.path.join(W, 'V23n', 'Extremo superior - V23.ideaCon'); PL = json.load(open(os.path.join(W, 'plantillas_ops.json')))
+X = 'xyz'; DONANTE = lambda g: os.path.join(W, 'V23n', ('Base refuerzo' if g.get('placas') else 'Extremo superior') + ' - V23.ideaCon'); PL = json.load(open(os.path.join(W, 'plantillas_ops.json')))
 e = lambda v: dict(zip(X, v)); cruz = armar.cruz
 
 
 def barra(w, sec, primera):
     x, y = w['x'], w['y']; z = cruz(x, y); ex = sum(a * b for a, b in zip(w['origen'], x))           # la API ignora el origen si offsetEx es 0; la carga actua en ese origen
+    ey, ez = w.get('corre', (0., 0.)); O = [o + ey * b + ez * c for o, b, c in zip(w['origen'], y, z)]
     return dict(name=w['barra'], crossSectionId=sec[w['B']], isContinuous=w['continua'], connectedBy='begin', mirrorY=False, mirrorZ=False, isBearing=primera, active=True,
-                position=dict(definedBy='lcs', origin=e(w['origen']), axisX=e(x), axisY=e(y), axisZ=e(z), betaDirection=0., gamaPitch=0., alphaRotation=0., offsetEx=0. if w['continua'] else ex, offsetEy=0., offsetEz=0., align='none'), model=dict(modelTypeEnum='loadedInXYZ', forcesIn='node', x=0.))
+                position=dict(definedBy='lcs', origin=e(O), axisX=e(x), axisY=e(y), axisZ=e(z), betaDirection=0., gamaPitch=0., alphaRotation=0., offsetEx=0. if w['continua'] else ex, offsetEy=ey, offsetEz=ez, align='none'), model=dict(modelTypeEnum='loadedInXYZ', forcesIn='node', x=0.))
 
 
 def poner(C, kind, q):
@@ -27,18 +28,45 @@ def corte(C, nombre, barra, por, cateto=0, **k):
     return poner(C, 'cut', q)
 
 
+def detalles(P, C, g, I, chs, pco):
+    """Placas de extremo, cordones, bases soldadas a la testera, contacto y bulones (g: placas, tapas, cordones, grupos)."""
+    f = lambda o: ('m', I[o]['id']) if o in I else ('o', chs[o]); aw = pco['weld']['materialId']
+    for m, pl in g['tapas'].items(): corte(C, f'Tapa {m}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), 5, cuttingMethod='boundingBox', extendMember=False)
+    for a, b, h in g['cordones']: bridas.cordon(C, f'W {a}/{b}', chs[a], f(b), h, pco)
+    for c in g['placas']:
+        if not c.get('aporte'): continue
+        for k in range(1, 5):
+            for cara in (1, 2, 3, 4, 0):
+                q = json.loads(json.dumps(pco)); q.pop('id', None); n = f"W {c['nombre']}/Testera {k}"; q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[c['nombre']], plateSubIndex=1), firstPlateEdgeIndex=[k], secondMemberOrPlate=dict(memberId=I['Testera']['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
+                q['weld'].update(size=.005, type='filletFront'); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
+                if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
+            else: print('   ', n, 'SIN CORDON', r['issues'])
+    if g['grupos']: ba = api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName='16 A325M'))['id']
+    for b in g['grupos']:
+        poner(C, 'bolt-grid', dict(name=b['nombre'], active=True, connectedItems=[dict(operationId=chs[p], plateSubIndex=1) for p in b['placas']], boltAssemblyId=ba, boltShearForceTransfer='tensionShearInteraction', isExploded=True, definedBy='plate',
+              geometry=dict(type='orthogonal', shearPlaneInThread=True, rowsGridLayout='regular', userPositions=[dict(x=u + .082, y=v + .11, gridIndex=0) for u, v in b["pos"]])))
+
+
 def hacer(nc):
     g = json.load(open(os.path.join(DAT, nc + '.json'), encoding='utf-8')); casos = json.load(open(os.path.join(DAT, 'cargas', nc + '.json'), encoding='utf-8'))
     ms = sorted(g['miembros'], key=lambda w: ('contra' in w) + 2 * ('punta' in w))                      # primero la que pasa, despues las que apoyan, al final las diagonales
-    pid = api.abrir(DONANTE); P = f'/projects/{pid}'; viejas = [c['id'] for c in api.req('GET', P + '/connections')]
-    q = next(c for c in api.req('GET', P + '/materials/cross-sections') if c['name'].startswith('50x50')); d = json.loads(json.dumps(q['definition'])); d['dimensions'][2]['value'] = d['dimensions'][3]['value'] = .93 * .0032
+    pid = api.abrir(DONANTE(g)); P = f'/projects/{pid}'; viejas = [c['id'] for c in api.req('GET', P + '/connections')]
+    PER = P + '/materials/cross-sections/parametric'; q = next(c for c in api.req('GET', P + '/materials/cross-sections') if c['name'].startswith('80x80')); d = json.loads(json.dumps(q['definition']))
+    for x, v in zip(d['dimensions'], (.05, .05, .93 * .0032, .93 * .0032)): x['value'] = v
     s50 = api.req('POST', P + '/materials/cross-sections/parametric', dict(d, name='50x50x3.2 (t dis. 2.98)')); sec = {50: s50['id'], 80: next(c['id'] for c in api.req('GET', P + '/materials/cross-sections') if c['name'].startswith('80x80'))}
+    te = next((w for w in ms if w['B'] == 'testera'), None)
+    if te:
+        d = api.req('GET', PER + '/shapes/BoxFl'); d.update(materialName='F-24 (IRAM U500-42)', name='Testera')
+        for x in d['dimensions']: x['value'] = te['seccion'][x['name']]
+        sec['testera'] = api.req('POST', PER, d)['id']; z = max(p[a]['z'] for c in api.req('GET', f"{P}/materials/cross-sections/{sec['testera']}/geometry")['components'] for p in c['outline'] for a in ('start', 'end') if a in p); te['corre'] = (-te['centro_x'], te['tapa_z'] - z)
     k = api.req('POST', P + '/connections', dict(name=nc)); C = f"{P}/connections/{k['id']}"; [api.req('DELETE', f'{P}/connections/{v}', raw=True) for v in viejas]
     for i, w in enumerate(ms): api.req('POST', C + '/members', barra(w, sec, i == 0))
     M = {m['name']: m for m in api.req('GET', C + '/members')}; cero = dict(n=1000., vy=0., vz=0., mx=0., my=0., mz=0.)
     api.req('POST', C + '/load-effects', dict(name='prueba', active=True, isPercentage=False, memberLoadings=[dict(memberId=M[w['barra']]['id'], position=x[0], sectionLoad=cero) for w in ms for x in w['ends']]))
     pch = json.loads(json.dumps(next(q for q in PL['stiffening-plate'] if q['name'] == 'GUSS4'))); pch['materialId'] = next(m['id'] for m in api.req('GET', P + '/materials/steel') if m['name'].startswith('F-24'))
     for c in g['chapas']: bridas.chapa(C, f"{c['nombre']} {c['ranura']}", c['V'], c['t'], pch)          # aca, porque la importacion solo conserva los aceros en uso
+    AC = {m['name'][:4]: m['id'] for m in api.req('GET', P + '/materials/steel')}
+    for c in g.get('placas', []): bridas.chapa(C, c['nombre'], c['V'], c['t'], dict(pch, materialId=AC[c['acero']]))
     t = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); api.cerrar(pid)
     t, espera = armar.cargas_iom(t, list(M.values()), casos); f = os.path.join(W, 'iom', nc + '_carro.xml'); open(f, 'w', encoding='utf-8').write(t)
     pid = api.importar(f); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
@@ -65,6 +93,7 @@ def hacer(nc):
         q = json.loads(json.dumps(PL['work-plane'][0])); q.pop('id'); q['name'] = f"Plano {w['barra']}"; q['origin'] = dict(e([v * w['punta'] for v in w['x']]), id=0); q['normalVector'] = e(w['x']); wp = poner(C, 'work-plane', q)
         corte(C, f"Punta {w['barra']}", I[w['barra']]['id'], dict(kind='workPlane', operationId=wp), cuttingMethod='boundingBox', extendMember=True)
         i, c = pid_ch[w['barra']]; corte(C, f"Ranura {w['barra']}", I[w['barra']]['id'], dict(kind='plateOfOperation', operationId=i, plateSubIndex=1), c['filete'], cuttingMethod='surface', extendMember=False)
+    if g.get('placas'): detalles(P, C, g, I, chs, pco)
     os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); api.guardar(pid, os.path.join(SAL, nc + ' - V15.ideaCon'))
     print(nc, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '| corregidas', av, '|', armar.resumen(C))
     for c in g['chapas']:
