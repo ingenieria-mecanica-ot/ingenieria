@@ -131,7 +131,7 @@ F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.star
 d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
 t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
 for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
-             'Mesh.HighOrderOptimize': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
+             'Mesh.SecondOrderLinear': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
 gmsh.model.mesh.generate(3); q = gmsh.model.mesh.getElementQualities(np.concatenate(gmsh.model.mesh.getElements(3)[1]), 'minSICN')
 # propiedades de cada seccion cortada, integradas en la malla (Gauss de 6 puntos): area, centro y momentos de segundo orden
 SEC = {}
