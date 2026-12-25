@@ -1,6 +1,6 @@
 """Detalles de las bridas del puente a la testera que el modelo de noviembre no trae o trae con otra medida: posicion de los bulones,
 espesor de la chapa de la cruz vertical, nervios y catetos. Medidas: CAD (cad/BLT.json), memorias UA-5, UA-6, UA-7, NS-8 y D-132, D-136."""
-import json, os
+import json, os, re
 import api, ajustar_cad
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
@@ -34,7 +34,7 @@ def chapa(C, nombre, V, t, plantilla):
 
 def cordon(C, nombre, a, contra, cateto, plantilla):
     """Filete doble del borde de la chapa a contra la chapa ('o', id) o contra la pared de la barra ('m', id) que toque."""
-    for cara in ([1] if contra[0] == 'o' else [0, 1, 2, 3]):
+    for cara in ([1] if contra[0] == 'o' else [0, 1, 2, 3, 4]):
         q = json.loads(json.dumps(plantilla)); q.pop('id', None); q['name'] = nombre; q['placement'] = 'edgeToSurface'; q['firstMemberOrPlate'] = dict(operationId=a, plateSubIndex=1); q['firstPlateEdgeIndex'] = [1]
         q['secondMemberOrPlate'] = dict(operationId=contra[1], plateSubIndex=1) if contra[0] == 'o' else dict(memberId=contra[1], plateSubIndex=cara)
         q['weld'].update(size=cateto / 1e3, type='doubleFillet')
@@ -47,11 +47,28 @@ def cordon(C, nombre, a, contra, cateto, plantilla):
 ids = {}
 
 
+def largos(C, nombres):
+    t = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); L = {}
+    for w in re.findall(r'<WeldData>.*?</WeldData>', t, re.S):
+        n = re.search('<Name>(.*?)</Name>', w); p = [[float(c) for c in q] for q in re.findall(r'<X>(.*?)</X>\s*<Y>(.*?)</Y>\s*<Z>(.*?)</Z>', w)][:2]
+        if n and n[1] in nombres: L[n[1]] = dot(sub(*p), sub(*p)) ** .5
+    return L
+
+
 def despues(C, nombre):
     ids.clear(); W = api.req('GET', C + '/operations/weld')
     for q in W:                                                          # base roscada contra la testera: 8 mm en las tres bridas
         if q['weld']['size'] == .012: q['weld']['size'] = .008; api.req('PUT', C + '/operations/weld', q)
     if nombre != 'BLT + BS': return
+    # la importacion mezcla los bordes de la base contra la testera: un filete en cada tramo recto (los chaflanes, sin contar, como en UA-5 y UA-6)
+    for g in (('Weld1', 'Weld2', 'Weld3', 'Weld4'), ('Weld5', 'Weld6', 'Weld7', 'Weld8')):
+        for ini in (1, 2):
+            for vuelta in (0, 1):                                        # la segunda vuelta limpia los choques pasajeros de la primera
+                for i, n in enumerate(g):
+                    q = next(q for q in W if q['name'] == n); q['firstPlateEdgeIndex'] = [ini + 2 * i]; q['weld'].update(type='filletFront', size=.008); r = api.req('PUT', C + '/operations/weld', q)
+            L = largos(C, g)
+            if len(L) == 4 and min(L.values()) > .1: print('    base-testera', {k: round(v * 1e3) for k, v in L.items()}); break
+        else: print('    base-testera SIN CERRAR', L)
     pl = {q['name']: q for q in api.req('GET', C + '/operations/stiffening-plate')}; m = {q['name']: q['id'] for q in api.req('GET', C + '/members')}
     pratt = next(n for n in ('GUSS1', 'GUSS2') if abs(pl[n]['positioning']['coordinateSystem']['zAxis']['x']) > .99)
     q = next(q for q in W if q['name'].startswith(pratt) and 'GeneralPlate' in q['name']); q['weld']['size'] = .008; api.req('PUT', C + '/operations/weld', q)
@@ -62,8 +79,12 @@ def despues(C, nombre):
         V = [MOD([a + n * c['t'] / 2 for a, n in zip(p, c['normal'])]) for p in c['v']]; k = chapa(C, f'NERVIO{i + 1}', V, .0127, pl['GUSS4'])
         cordon(C, f'W NERVIO{i + 1}/BS-G', k, ('o', pl['SP4']['id']), 6, tipo)
         cordon(C, f'W NERVIO{i + 1}/apoyo', k, ('o', pl[cruz]['id']) if abs(V[0][0]) > .1 else ('m', m['CT']), 6, tipo)
+    CARA = -.1878 - .00635                                               # cara exterior de BLT-G en el modelo (el cajon de la testera es 9 mm mas alto que el real)
+    for n in ('GUSS1', 'GUSS2'):
+        q = pl[n]; P, O, x, y = ajustar_cad.glob(q); P = [[p[0], CARA * 1e3 if p[1] > -200 else p[1], p[2]] for p in P]
+        q['polygonData'] = 'M ' + ' L '.join(f'{dot(sub(p, O), x) / 1e3:.7f} {dot(sub(p, O), y) / 1e3:.7f}' for p in P) + ' Z'; r = api.req('PUT', C + '/operations/stiffening-plate', q); print('   ', n, 'hasta la placa', r['addedWithoutIssues'], r['issues'] or '')
     # nervios BLT-G3 (D-136; todavia no estan en el STEP del 24 dic): 60 x 120, recorte 15, punta 20; bajo el larguero y en su cara exterior
-    P = [(75, 0), (120, 0), (120, 20), (60, 120), (60, 15)]; cara = lambda u, w, s: (0, -.1853 - w / 1e3, -u / 1e3) if s else (-LADO * u / 1e3, -.1853 - w / 1e3, 0)
+    P = [(75, 0), (120, 0), (120, 20), (60, 120), (60, 15)]; cara = lambda u, w, s: (0, CARA - w / 1e3, -u / 1e3) if s else (-LADO * u / 1e3, CARA - w / 1e3, 0)
     g = pl['GUSS2' if pratt == 'GUSS1' else 'GUSS1']; LADO = 1 if sum(p[0] for p in ajustar_cad.glob(g)[0]) > 0 else -1
     for n, s in (('BLT-G3 abajo', 1), ('BLT-G3 afuera', 0)):
         k = chapa(C, n, [cara(u, w, s) for u, w in P], .0127, pl['GUSS4']); cordon(C, f'W {n}/BLT-G', k, ('o', pl['SP2']['id']), 6, tipo); cordon(C, f'W {n}/larguero', k, ('m', m['Larguero']), 6, tipo)
