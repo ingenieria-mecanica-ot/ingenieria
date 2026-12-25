@@ -1,0 +1,79 @@
+"""Arma un .ideaCon por union a partir del modelo de noviembre exportado a IOM: materiales IRAM (materiales_iom.py) y cargas
+RISA V23 (cargas_nudos.py) escritas dentro del IOM, para no gastar una llamada de la API por caso.
+
+Signos (medidos sobre 13 modelos exportados): la API da la fuerza y el momento que el resto de la barra aplica sobre la union,
+en ejes de la barra. En el IOM las mismas magnitudes son esfuerzos internos: extremo End (+N -Qy -Qz +Mx -My +Mz), Begin al reves.
+Uso: python armar.py <carpeta de trabajo> <carpeta con las cargas .json> <carpeta de salida> [modelo ...]"""
+import json, os, re, subprocess, sys
+import api
+
+W, CAR, SAL = sys.argv[1:4]
+AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
+F36 = {'BLT + BS': ['SP1', 'SP3'], 'Base refuerzo': ['SP1'], 'UP I': []}
+SG = (1, -1, -1, 1, -1, 1); CMP = ('N', 'Qy', 'Qz', 'Mx', 'My', 'Mz')
+cruz = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def locales(m, b, nudo=(0, 0, 0)):
+    """(n, vy, vz, mx, my, mz) de la API para la barra m del modelo con la accion global b sobre el nudo."""
+    p = m['position']; r = [nudo[k] - p['origin'][c] for k, c in enumerate(X)]; F = b['F']; T = b['M']
+    if any(T) or m['isContinuous']: T = [u + v for u, v in zip(T, cruz(r, F))] if not m['isContinuous'] else T
+    ej = [[p[a][c] for c in X] for a in ('axisX', 'axisY', 'axisZ')]
+    return [sum(x * y for x, y in zip(v, u)) for v in (F, T) for u in ej]
+
+
+def seccion(pos, casos):
+    s = ''.join('<SectionResultBase xsi:type="ResultOfInternalForces"><Loading><LoadingType>LoadCase</LoadingType><Id>%d</Id><Items><ResultOfLoadingItem>'
+                '<Coefficient>1</Coefficient></ResultOfLoadingItem></Items></Loading>%s</SectionResultBase>' % (i + 1, ''.join(f'<{k}>{v:.2f}</{k}>' for k, v in zip(CMP, c))) for i, c in enumerate(casos))
+    return f'<ResultBase xsi:type="ResultOnSection"><AbsoluteRelative>Relative</AbsoluteRelative><Position>{pos}</Position><Results>{s}</Results></ResultBase>'
+
+
+def cargas_iom(t, miembros, casos):
+    ids = {n: i for i, n in re.findall(r'<Member1D>\s*<Id>(\d+)</Id>\s*<Name>(.*?)</Name>', t)}; espera = {}
+    lc = re.search(r'<LoadCase>\s*(<LoadCase>.*?</LoadCase>)', t, re.S)[1]
+    t = re.sub(r'(<LoadCase>\s*)<LoadCase>.*</LoadCase>(\s*</LoadCase>)', lambda q: q[1] + ''.join(re.sub(r'<Name>.*?</Name>', f"<Name>{c['nombre']}</Name>", re.sub(r'<Id>\d+</Id>', f'<Id>{i + 1}</Id>', lc, count=1), count=1) for i, c in enumerate(casos)) + q[2], t, count=1, flags=re.S)
+    bl = ''
+    for m in miembros:
+        v = {}
+        for ex in ('Begin', 'End'):
+            L = []
+            for c in casos:
+                b = [b for b in c['barras'] if b['barra'] == m['name'] and b['extremo'] == ex]
+                L.append(locales(m, b[0]) if b else [0] * 6)
+            v[ex] = [[(s if ex == 'End' else -s) * q for s, q in zip(SG, l)] for l in L]; espera[m['name'], ex] = L
+        ps = (('0.4999999', 'Begin'), ('0.5000001', 'End')) if m['isContinuous'] else (('0', 'End'), ('1', 'End'))
+        bl += f"<ResultOnMember><Member><MemberType>Member1D</MemberType><Id>{ids[m['name']]}</Id></Member><ResultType>InternalForces</ResultType><LocalSystemType>Principle</LocalSystemType><Results>" + ''.join(seccion(p, v[e]) for p, e in ps) + '</Results></ResultOnMember>'
+    t, n = re.subn(r'<ResultOnMember>.*</ResultOnMember>', lambda q: bl, t, count=1, flags=re.S); assert n == 1, 'el IOM no trae resultados'
+    return t, espera
+
+
+def resumen(C):
+    d = json.loads(api.req('GET', C + '/export-iom-connection-data', raw=True, hdr={'Accept': 'application/json'}))
+    q = {'soldaduras': len(d.get('welds') or []), 'grupos de bulones': len(d.get('boltGrids') or [])}
+    q['placas'] = {p['name']: round(p['thickness'] * 1e3, 2) for p in d.get('plates') or []}; q['barras'] = len(d.get('beams') or [])
+    return q
+
+
+def hacer(nombre):
+    D = json.load(open(os.path.join(W, 'origen.json')))[nombre + '__1']; casos = json.load(open(os.path.join(CAR, nombre + '.json'), encoding='utf-8'))
+    sal = os.path.join(W, 'iom', nombre + '_mat.xml')
+    subprocess.run([sys.executable, os.path.join(AQUI, 'materiales_iom.py'), os.path.join(W, 'iom', nombre + '__1.xml'), sal, *F36.get(nombre, [])], check=True)
+    t, espera = cargas_iom(open(sal, encoding='utf-8-sig').read(), D['m'], casos); open(sal, 'w', encoding='utf-8').write(t)
+    pid = api.importar(sal); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
+    C = f"{P}/connections/{api.req('GET', P + '/connections')[0]['id']}"; M = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
+    for m in D['m']:
+        k = M[m['name']]; dif = max(abs(m['position'][a][c] - k['position'][a][c]) for a in ('origin', 'axisX', 'axisZ') for c in X)
+        if dif > 1e-4: av.append(f"{m['name']} corrida {dif * 1e3:.1f}"); 
+    ops = {o['name'] for o in api.req('GET', C + '/operations')}; falt = [o['name'] for o in D['ops'] if o['name'] not in ops]
+    le = api.req('GET', C + '/load-effects?isPercentage=false'); peor = 0; nom = {m['id']: n for n, m in M.items()}
+    for i, l in enumerate(le):
+        for q in l['memberLoadings']:
+            peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
+    os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
+    print(nombre, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '|', av, '| faltan', falt, '| ops', len(ops), 'de', len(D['ops']), resumen(C)); api.cerrar(pid)
+
+
+if __name__ == '__main__':
+    for n in sys.argv[4:]:
+        try: hacer(n)
+        except Exception as e: print(n, 'ERROR', type(e).__name__, str(e)[:300])

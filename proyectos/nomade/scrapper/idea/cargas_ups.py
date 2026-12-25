@@ -1,4 +1,4 @@
-"""Cargas de la union central superior (modelo de IDEA «UP S») desde las 14 corridas RISA V23.
+"""Cargas de la union central superior (S, modelo de IDEA «UP S») o inferior (I, «UP I») desde las 14 corridas RISA V23.
 
 Ejes de IDEA en el nudo: X a lo largo del puente, Y hacia la otra viga del puente, Z arriba. Para z = -750 es
 (X, Y, Z) = (-x, z, y) de RISA; para z = +750, (x, -z, y). Lado A = X > 0.
@@ -8,21 +8,21 @@ Las fuerzas de cada barra se aplican en el nudo del CAD (X = +-119 mm); el nudo 
 RA y RB son la rueda del carro cuando la corrida la apoya justo en el nudo (barra rigida articulada de RISA).
 Seleccion: por cada barra y componente, las combinaciones con el maximo y el minimo; cada caso lleva los esfuerzos
 de UNA combinacion y UNA posicion del carro (sin envolventes).
-Uso: python3 cargas_ups.py <carpeta memorias/puente/lib> <salida.json>"""
+Uso: python3 cargas_ups.py <carpeta memorias/puente/lib> <salida.json> [S|I]"""
 import json, sys
 import numpy as np
 sys.path.insert(0, sys.argv[1])
 import nudo as ND, risa
 
 DIAG = set(ND.ALMA); ND.ALMA = set(); ND.AXIL = set()      # aca se leen completas; D-107 se aplica abajo
-COMP = 'n vy vz mx my mz'.split()
+ALTO, CORDON, SUBE = {'S': (2200, '1_Larguero HEB', -1), 'I': (250, '1_Larguero C120', 1)}[(sys.argv[3:] or 'S')[0]]
 
 
 def rol(dir_, s):
     """dir_ = direccion saliente en ejes de IDEA."""
     x, y, z = dir_
-    if s.startswith('1_Larguero HEB'): return 'L'
-    if z < -0.99: return 'C'
+    if s.startswith(CORDON): return 'L'
+    if z * SUBE > 0.99: return 'C'
     if y > 0.99: return 'T'
     if abs(x) < 0.01: return 'DV'
     if abs(z) < 0.01: return 'DB'
@@ -38,11 +38,11 @@ def main():
             Q = np.array([[-1., 0, 0], [0, 0, 1], [0, 1, 0]]) if z < 0 else np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])
             B = {}
             for n, p in d['N'].items():
-                if abs(abs(p[0]) - 63) < 1 and abs(p[1] - 2200) < 1 and abs(p[2] - z) < 1:
+                if abs(abs(p[0]) - 63) < 1 and abs(p[1] - ALTO) < 1 and abs(p[2] - z) < 1:
                     lado = 'A' if (Q @ np.array(p))[0] > 0 else 'B'
                     for b in ND.barras_en(d, n):
                         u = Q @ b['dir']
-                        if b['set'].startswith('1_Larguero HEB') and b['L'] < 64: continue
+                        if b['set'].startswith(CORDON) and b['L'] < 64: continue
                         k = ('R' if b['set'].startswith('RIGID') else rol(u, b['set'])) + lado
                         assert k not in B, (pos, z, k)
                         B[k] = b
