@@ -15,12 +15,21 @@ for i in range(6):
 X = m.points; s = X @ U; w = X @ V; z = X[:, 2]; T = np.zeros((2, len(X), 3, 3))
 for j, (a, b) in enumerate(((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))): T[:, :, a, b] = T[:, :, b, a] = S[:, :, j]
 sn = np.einsum('i,enij,j->en', U, T, U); D = T[0] - T[1]; vm = np.sqrt(((D[:, 0, 0] - D[:, 1, 1]) ** 2 + (D[:, 1, 1] - D[:, 2, 2]) ** 2 + (D[:, 2, 2] - D[:, 0, 0]) ** 2) / 2 + 3 * (D[:, 0, 1] ** 2 + D[:, 0, 2] ** 2 + D[:, 1, 2] ** 2))
-print('rango de tension normal al eje de la diagonal en las caras de la chapa, sobre su eje (|w| < 6 mm), MPa:')
-for a in range(66, 120, 6):
-    o = [(abs(s - a) < 3) & (abs(w) < 6) & (abs(z - c * 3.175) < .05) for c in (1, -1)]
-    if min(x.sum() for x in o) > 2: g = [np.mean((sn[0] - sn[1])[x]) for x in o]; print(f'  s = {a:3d} mm   cara +z {g[0]:7.1f}   cara -z {g[1]:7.1f}   flexion {(g[0] - g[1]) / 2:7.1f}   membrana {(g[0] + g[1]) / 2:6.1f}')
+CA = [abs(z - c * 3.175) < .05 for c in (1, -1)]; ds = sn[0] - sn[1]
+def perfil(a, paso=5, b=90):
+    """Flexion y membrana (rango, MPa) a lo ancho de la chapa en la seccion s = a, promedio en franjas de paso mm."""
+    o = []
+    for c in np.arange(-b, b, paso):
+        g = [(abs(s - a) < 2.5) & (w >= c) & (w < c + paso) & k for k in CA]
+        if min(x.sum() for x in g) > 1: u, v = (np.mean(ds[x]) for x in g); o.append((c + paso / 2, (u - v) / 2, (u + v) / 2))
+    return np.array(o)
+for a in (100, 106, 112):
+    o = perfil(a); m1, n1 = (o[:, 1] * 5 * 6.35 ** 2 / 6).sum(), (o[:, 2] * 5 * 6.35).sum(); f = []
+    for v in q: r = K @ v; f.append((r[:3] @ U, (r[3:] - np.cross(U * a, r[:3])) @ V))       # axil y momento fuera del plano en la seccion, por estatica
+    n0, m0 = np.subtract(*f); print(f's = {a} mm, ancho {o[0, 0] - 2.5:.0f} a {o[-1, 0] + 2.5:.0f}: maxima en la cara {max(abs(o[:, 1]) + abs(o[:, 2])):.1f} MPa; momento por integracion {m1 / 1e3:.2f} contra {m0 / 1e3:.2f} N·m por estatica; axil {n1:.0f} contra {n0:.0f} N')
+    print('   w:', *(f'{x:.0f}:{y:.1f}/{k:.1f}' for x, y, k in o[::2]))
 print('nominal en el final del tubo (ancho de Whitmore):', round(E['dS'], 1), 'MPa')
 import pyvista as pv
-pv.OFF_SCREEN = True; g = pv.from_meshio(m); g.point_data.clear(); g['Rango de von Mises [MPa]'] = vm; f = g.extract_surface(nonlinear_subdivision=0) if hasattr(g, 'extract_surface') else g
+pv.OFF_SCREEN = True; g = pv.from_meshio(m); g.point_data.clear(); g['Rango de von Mises [MPa]'] = vm; f = g.extract_surface(nonlinear_subdivision=0, algorithm='dataset_surface')
 p = pv.Plotter(off_screen=True, window_size=(1600, 1100)); p.set_background('white'); p.add_mesh(f, scalars='Rango de von Mises [MPa]', clim=(0, 60), cmap='viridis', scalar_bar_args=dict(color='black', title_font_size=26, label_font_size=22, vertical=False)); C = U * 90
 p.camera.position = tuple(C + np.array([-120, 160, 430])); p.camera.focal_point = tuple(C); p.camera.up = (0, -1, 0); p.camera.zoom(1.25); p.screenshot(sys.argv[2])
