@@ -89,6 +89,20 @@ def enderezar(miembros, casos):
         return m
 
 
+def restituir(C, orig, nombre):
+    """La importacion convierte barras pasantes en barras de un solo lado con el origen en la punta. Las devuelve a como estan en el modelo de origen y pone la testera, no el refuerzo, como barra de apoyo."""
+    n = 0
+    for k in api.req('GET', C + '/members'):
+        o = next(m for m in orig if m['name'] == k['name'])
+        if o['isContinuous'] == k['isContinuous']: continue
+        a = sum(o['position']['origin'][c] * o['position']['axisX'][c] for c in X); k['position']['origin'].update({c: a * o['position']['axisX'][c] for c in X}) if k['name'] == 'R' or o['isContinuous'] else None
+        k['isContinuous'] = o['isContinuous']; k['connectedBy'] = o['connectedBy']; api.req('PUT', C + '/members', k); n += 1
+    ms = {m['name']: m for m in api.req('GET', C + '/members')}
+    for m in orig: assert ms[m['name']]['isContinuous'] == m['isContinuous'], m['name']
+    if nombre == 'Base refuerzo': api.req('PUT', C + f"/members/{ms['Testera']['id']}/set-bearing-member")
+    return n
+
+
 def hacer(nombre):
     base, perf = GEMELO.get(nombre, (nombre, None)); ent = os.path.join(W, 'iom', base + '__1.xml')
     if perf:
@@ -106,13 +120,14 @@ def hacer(nombre):
         k = M[m['name']]; dif = max(abs(m['position'][a][c] - k['position'][a][c]) for a in ('origin', 'axisX', 'axisZ') for c in X)
         if dif > 1e-4: av.append(f"{m['name']} corrida {dif * 1e3:.1f}"); 
     ops = {o['name'] for o in api.req('GET', C + '/operations')}; falt = [o['name'] for o in D['ops'] if o['name'] not in ops]
+    if eje:
+        k = M[eje['name']]; av.append(f"{eje['name']} girada {max(abs(k['position']['axisX'][c] - eje['position']['axisX'][c]) for c in X):.4f}"); k['position'].update({a: eje['position'][a] for a in ('axisX', 'axisY', 'axisZ')}); api.req('PUT', C + '/members', k)
+        q = next(m for m in api.req('GET', C + '/members') if m['id'] == k['id']); assert max(abs(q['position'][a][c] - eje['position'][a][c]) for a in ('axisX', 'axisZ') for c in X) < 1e-4, 'la barra no giro'
+    av.append(f"{restituir(C, D['m'], nombre)} barras restituidas")
     le = api.req('GET', C + '/load-effects?isPercentage=false'); peor = 0; nom = {m['id']: n for n, m in M.items()}
     for i, l in enumerate(le):
         for q in l['memberLoadings']:
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
-    if eje:
-        k = M[eje['name']]; av.append(f"{eje['name']} girada {max(abs(k['position']['axisX'][c] - eje['position']['axisX'][c]) for c in X):.4f}"); k['position'].update({a: eje['position'][a] for a in ('axisX', 'axisY', 'axisZ')}); api.req('PUT', C + '/members', k)
-        q = next(m for m in api.req('GET', C + '/members') if m['id'] == k['id']); assert max(abs(q['position'][a][c] - eje['position'][a][c]) for a in ('axisX', 'axisZ') for c in X) < 1e-4, 'la barra no giro'
     bridas.antes(C, nombre)
     if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json'), inicio=INICIO.get(nombre), rala=nombre in ('Nudo 2', 'Extremo superior', 'Extremo superior con refuerzo')), sep='\n     ')
     reponer(C, P, D, nombre); bridas.despues(C, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
