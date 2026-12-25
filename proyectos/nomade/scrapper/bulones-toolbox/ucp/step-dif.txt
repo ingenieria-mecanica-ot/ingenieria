@@ -1,0 +1,36 @@
+﻿10.03 - Scrapper - Puente.STEP | relaciones 871 871 | salen 2 | entran 2
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
+10.03 - Scrapper - Estructural Puente.STEP | relaciones 840 840 | salen 2 | entran 2
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
+10.03 - Scrapper - Union Cinta Puente.STEP | relaciones 226 226 | salen 2 | entran 2
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
+10.03 - Scrapper - Completo.STEP | relaciones 2636 2636 | salen 3 | entran 3
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   - 1 × CT MOVIL - REAL en 10.03 - Scrapper - Completo [(0.0, 0.0, 0.0), (0.0, 953.83, -9095.5)]
+   + 1 × CT MOVIL - REAL en 10.03 - Scrapper - Completo [(0.0, 0.0, 0.0), (0.0, 950.65, -9095.5)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+10.03 - Scrapper - Puente + CT Movil + Sin Vias.STEP | relaciones 2135 2135 | salen 3 | entran 3
+   - 1 × CT MOVIL - REAL en 10.03 - Scrapper - Puente + CT Movil + Sin Vias [(0.0, 0.0, 0.0), (0.0, 953.83, -9095.5)]
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+   + 1 × CT MOVIL - REAL en 10.03 - Scrapper - Puente + CT Movil + Sin Vias [(0.0, 0.0, 0.0), (0.0, 950.65, -9095.5)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
+10.03 - Scrapper - Puente + CT Movil + CT Colectora + Sin Vias.STEP | relaciones 2603 2603 | salen 3 | entran 3
+   - 1 × CT MOVIL - REAL en 10.03 - Scrapper - Puente + CT Movil + CT Colectora + Sin Vias [(0.0, 0.0, 0.0), (0.0, 953.83, -9095.5)]
+   - 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 240.47, 0.0)]
+   - 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 138.65, 0.0)]
+   + 1 × CT MOVIL - REAL en 10.03 - Scrapper - Puente + CT Movil + CT Colectora + Sin Vias [(0.0, 0.0, 0.0), (0.0, 950.65, -9095.5)]
+   + 1 × 10.03.01.05.01 - Apoyo Horizontal_AHF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 237.3, 0.0)]
+   + 1 × 10.03.01.05.02 - Columna 80x80x6.35_CUCF en 10.03.01.05 - Apoyos cinta_Fijo [(0.0, 0.0, 0.0), (0.0, 135.47, 0.0)]
