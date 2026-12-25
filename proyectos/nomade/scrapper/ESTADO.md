@@ -34,7 +34,7 @@
 - **Gobierna:** fatiga de la chapa G1 del nudo NS-10 (junto a la unión central), 0,97. Le siguen la G5 de NS-7, 0,88, y la G5 de NS-1, 0,82.
 - **Nervios aprobados:** dos BLT-G3 de 60 × 120 × 12,7 por brida lateral a la testera (D-136) y NS7-G6-N en la chapa del refuerzo (D-130). Planos: `planos/nervios/`.
 - **Falta:**
-  1. Chapa G1 (D-134): el FEA del nudo completo, con las siete barras de RISA, da 0,40 a fatiga con la cruz del CAD (`simulacion/ns10-superior/CASO.md`). Con la cruz de RISA, 80×80, el modelo parcial da 1,10 y no verifica (`simulacion/g1-cruz-vertical/CASO.md`). Queda confirmar cuál es la cruz de obra (I-J1).
+  1. Chapa G1 (D-134): resuelta. El FEA del nudo completo, con las siete barras de RISA, da 0,40 a fatiga con la cruz de obra, 50×50 (D-142; `simulacion/ns10-superior/CASO.md`).
   2. Pasar los nervios BLT-G3 al CAD. Si cambian sus medidas, se recalcula UA-5.
   3. Confirmar los 44 kN de diseño de las llaves de la unión central (I-UA-LLAVES).
 - **Control con IDEA StatiCa (25 dic):** 15 modelos del puente y 22 del carro, con resultados y comparación en `idea/RESULTADOS-modelos.md`. En el carro no verifica la placa EN1 del pivote del redler, igual que en la memoria (D-CR19). Faltan los 20 apoyos deslizantes de la cinta, que esperan el detalle del clip (D-UC2), y el carro con tensores. La cruz vertical del pórtico central es 50×50 en el CAD y 80×80 en RISA: a confirmar.

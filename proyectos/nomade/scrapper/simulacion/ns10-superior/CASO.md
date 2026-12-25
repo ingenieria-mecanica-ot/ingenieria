@@ -7,7 +7,7 @@
 | Estado | corrido el 25 dic 2026; a verificar: falta la revisión independiente |
 | Tipo y programa | FEA elástico lineal, Code_Aster 17.4.22 |
 
-**CONTIENE SUPUESTOS A VERIFICAR:** I-J1 y S-ID2 (cruz vertical 50×50×4,75 del CAD; RISA tiene 80×80×6,35), S-ID4 (cordones que el STEP no trae) y S-ID5 (huella de la rueda).
+**CONTIENE SUPUESTOS A VERIFICAR:** S-ID4 (cordones que el STEP no trae) y S-ID5 (huella de la rueda).
 
 ## 1. Ficha
 - **Pregunta:** tensiones y fuerza en cada cordón del nudo, con las siete barras que RISA une en él cargadas a la vez.
@@ -28,7 +28,7 @@
 | Malla: uso de los cordones más cargados, 204 000 contra 354 000 nodos | menor que 1 % | 3 % |
 
 ## 3. Resultados
-**Con las siete barras cargadas, los cordones trabajan como mucho al 0,28 de su resistencia en promedio y al 0,61 en la punta más cargada, y la chapa G1 da 0,40 a fatiga con la cruz del CAD (50×50).** El modelo parcial daba 0,41: las barras que faltaban casi no cambian esa chapa. Con la cruz de RISA (80×80) el modelo parcial da 1,10 en el borde de G1 junto a la transversal: no verifica. Ese caso no se corre en el nudo completo porque no hay geometría: con la punta del tubo donde la pone el CAD (118,5 mm del cruce de ejes), un tubo de 80 mm queda a 0,5 mm de la columna y pisa el cordón de 6 mm de G1 contra ella. El CAD dibuja ahí una pieza propia de 50×50×4,8 («Cruces Verticales 50x50x4.8»). Con 80×80 harían falta otra chapa G1 u otro corte del tubo (I-J1).
+**Con las siete barras cargadas, los cordones trabajan como mucho al 0,28 de su resistencia en promedio y al 0,61 en la punta más cargada, y la chapa G1 da 0,40 a fatiga con la cruz del CAD (50×50).** El modelo parcial daba 0,41: las barras que faltaban casi no cambian esa chapa. La cruz de obra es 50×50 (D-142); RISA V23 la tiene como 80×80 y los esfuerzos salen de ese modelo.
 
 **Fuerza por cordón**, tensión media en la garganta contra φ·Rn = 0,75·0,6·480 = 216 MPa (AISC 360-22 J2.4, sin aumento por dirección), peor combinación de RISA con sus momentos:
 

@@ -7,7 +7,7 @@
 | Estado | corrido el 25 dic 2026; a verificar: falta la revisión independiente |
 | Tipo y programa | FEA, Code_Aster 17.4.22 |
 
-**CONTIENE SUPUESTOS A VERIFICAR:** I-J1 (cruz vertical del pórtico central: 50×50×4,75 en el CAD, 80×80×6,35 en RISA).
+**Cruz de obra: 50×50×4,75 (D-142).** La variante de 80×80 queda como antecedente.
 
 **Reemplazado por el nudo completo:** `../ns10-superior/CASO.md`. Este modelo lleva tres de las siete barras del nudo; se conserva por la cruz de 80×80, que todavía no se corrió en el completo.
 
@@ -63,7 +63,7 @@
 - Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). Con la cara cercana suelta el uso que gobierna baja a 0,37 (cruz 50×50) y 1,02 (cruz 80×80): el modelo informado queda del lado seguro y la conclusión no cambia.
 - La rigidez de FEA entra solo en el extremo superior de cada barra de la cruz; el inferior queda rígido, como en RISA.
 - La integración de tensiones en un corte de la chapa no cierra con la estática (momento 3,18 contra 11,24 N·m y axil 1431 contra 1643 N a 112 mm del nudo). Se atribuye a que parte de la fuerza va por los cordones, fuera del corte; no está comprobado. Los usos no dependen de esa integración: salen de las fuerzas de vínculo, que sí cierran.
-- La diferencia de perfil de la cruz central entre CAD y RISA (I-J1) sigue abierta; por eso se informan las dos.
+- Los esfuerzos salen de RISA V23, que tiene la cruz central como 80×80×6,35 (D-142).
 - El punto de 53,8 MPa cae a un espesor de dos cordones a la vez y no se compara con ninguna categoría.
 
 Imagen: `resultados/rango-von-mises-g1.png`.

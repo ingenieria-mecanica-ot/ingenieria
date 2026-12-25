@@ -13,7 +13,7 @@ Hilo «Modelar el proyecto en IDEA y Code_Aster». Rama `claude/project-thread-6
 **Cómo se rehace:** `spec_*.py` escribe geometría y cargas; `armar.py` (puente) y `armar_carro.py` (carro) arman; `calcular_todo.py` calcula; `auditar.py` controla cordones. Trabajo en LaurusFede, `C:\Users\fedea\build-ideacon`. No se tocaron los modelos de `RISA\IDEAStatica`.
 
 **Abierto**
-- Cruz vertical del pórtico central: 50×50 en el CAD y 80×80 en RISA (I-J1, S-ID2).
+- Memoria NS-10 superior: falta pasar I-J1 a dato (la cruz es 50×50, D-142).
 - 20 apoyos deslizantes de la cinta: esperan el clip (D-UC2). Carro con tensores.
 - Pivote del redler (NC-14): no verifica en IDEA ni en la memoria; propuesta D-CR19.
 - Nervios BLT-G3 (D-136): en el modelo, no en el STEP del 24 dic.
