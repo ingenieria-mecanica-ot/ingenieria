@@ -6,12 +6,11 @@ P = json.load(open('caso.json')); L, b, t = P['corte'], 25.0, 6.35; U = np.array
 if sys.argv[1] == 'malla':
     import gmsh
     h = float(sys.argv[3]); gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); o = gmsh.model.occ
-    c = [(3, o.addBox(0, y, -t / 2, L, b / 2, t)) for y in (-b / 2, 0)]; o.fragment(c[:1], c[1:]); o.synchronize(); g = {'FIJO_COL': [], 'FIJO_TRA': [], 'CORTE': []}
+    c = [(3, o.addBox(0, y, -t / 2, L, b / 2, t)) for y in (-b / 2, 0)]; o.fragment(c[:1], c[1:]); a = np.arctan2(U[1], U[0]); o.rotate(o.getEntities(3), 0, 0, 0, 0, 0, 1, a); o.synchronize(); g = {'FIJO_COL': [], 'FIJO_TRA': [], 'CORTE': []}
     for _, s in gmsh.model.getEntities(2):
-        x, y, _ = o.getCenterOfMass(2, s)
+        q = np.array(o.getCenterOfMass(2, s)); x, y = q @ U, q @ V
         if x < 1e-6: g['FIJO_COL' if y < 0 else 'FIJO_TRA'].append(s)
         elif x > L - 1e-6: g['CORTE'].append(s)
-    a = np.arctan2(U[1], U[0]); o.rotate(o.getEntities(3), 0, 0, 0, 0, 0, 1, a); o.synchronize()
     for k, v in g.items(): gmsh.model.addPhysicalGroup(2, v, name=k)
     gmsh.model.addPhysicalGroup(3, [q for _, q in gmsh.model.getEntities(3)], name='SOLIDO')
     for k, v in {'Mesh.MeshSizeMin': h, 'Mesh.MeshSizeMax': h, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
