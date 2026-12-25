@@ -31,13 +31,14 @@ def corte(C, nombre, barra, por, cateto=0, **k):
 def detalles(P, C, g, I, chs, pco):
     """Placas de extremo, cordones, bases soldadas a la testera, contacto y bulones (g: placas, tapas, cordones, grupos)."""
     f = lambda o: ('m', I[o]['id']) if o in I else ('o', chs[o]); aw = pco['weld']['materialId']
-    for m, pl in g['tapas'].items(): corte(C, f'Tapa {m}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), 5, cuttingMethod='boundingBox', extendMember=False)
+    for m, pl in g['tapas'].items(): corte(C, f'Tapa {m}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), 10 if m == 'Redler' else 5, cuttingMethod='boundingBox', extendMember=False)
+    for m, pl, h in g.get('ranuras', []): corte(C, f'Ranura {m}/{pl}', I[m]['id'], dict(kind='plateOfOperation', operationId=chs[pl], plateSubIndex=1), h, cuttingMethod='surface', extendMember=False)
     for a, b, h in g['cordones']: bridas.cordon(C, f'W {a}/{b}', chs[a], f(b), h, pco)
     for c in g['placas']:
         if not c.get('aporte'): continue
-        for k in range(1, 5):
-            for cara in (1, 2, 3, 4, 0):
-                q = json.loads(json.dumps(pco)); q.pop('id', None); n = f"W {c['nombre']}/Testera {k}"; q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[c['nombre']], plateSubIndex=1), firstPlateEdgeIndex=[k], secondMemberOrPlate=dict(memberId=I['Testera']['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
+        for k in range(1, 5):                                                # el indice de borde se cuenta entre los que pueden tocar la pared elegida: la base da 4 sobre el ala; el diafragma, 1 por pared
+            for cara in ((1, 2, 3, 4, 0) if c['aporte'] == 'filletFront' else (k - 1,)):
+                q = json.loads(json.dumps(pco)); q.pop('id', None); n = f"W {c['nombre']}/Testera {k}"; q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[c['nombre']], plateSubIndex=1), firstPlateEdgeIndex=[k if c['aporte'] == 'filletFront' else 1], secondMemberOrPlate=dict(memberId=I['Testera']['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
                 q['weld'].update(size=.005, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
                 if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
             else: print('   ', n, 'SIN CORDON', r['issues'])
@@ -59,6 +60,10 @@ def hacer(nc):
         d = api.req('GET', PER + '/shapes/BoxFl'); d.update(materialName='F-24 (IRAM U500-42)', name='Testera')
         for x in d['dimensions']: x['value'] = te['seccion'][x['name']]
         sec['testera'] = api.req('POST', PER, d)['id']; z = max(p[a]['z'] for c in api.req('GET', f"{P}/materials/cross-sections/{sec['testera']}/geometry")['components'] for p in c['outline'] for a in ('start', 'end') if a in p); te['corre'] = (-te['centro_x'], te['tapa_z'] - z)
+    if any(w['B'] == 'pasador' for w in ms):
+        d = json.loads(json.dumps(q['definition'])); d['materialName'] = 'F-36 (IRAM U500-42)'
+        for x, v in zip(d['dimensions'], (.04, .04, .008, .008)): x['value'] = v
+        sec['pasador'] = api.req('POST', PER, dict(d, name='Pasador 40'))['id']
     k = api.req('POST', P + '/connections', dict(name=nc)); C = f"{P}/connections/{k['id']}"; [api.req('DELETE', f'{P}/connections/{v}', raw=True) for v in viejas]
     for i, w in enumerate(ms): api.req('POST', C + '/members', barra(w, sec, i == 0))
     M = {m['name']: m for m in api.req('GET', C + '/members')}; cero = dict(n=1000., vy=0., vz=0., mx=0., my=0., mz=0.)
@@ -90,8 +95,10 @@ def hacer(nc):
         for b, h, L in c['apoyos']: bridas.cordon(C, f"W {c['nombre']} {c['ranura']}/{b}", i[0], ('m', I[b]['id']), h, pco)
     for w in ms:
         if 'punta' not in w: continue
+        rp = next((r for r in g.get('ranuras', []) if r[0] == w['barra']), None)
         q = json.loads(json.dumps(PL['work-plane'][0])); q.pop('id'); q['name'] = f"Plano {w['barra']}"; q['origin'] = dict(e([v * w['punta'] for v in w['x']]), id=0); q['normalVector'] = e(w['x']); wp = poner(C, 'work-plane', q)
         corte(C, f"Punta {w['barra']}", I[w['barra']]['id'], dict(kind='workPlane', operationId=wp), cuttingMethod='boundingBox', extendMember=True)
+        if rp: continue                                                    # su ranura se hace abajo, en la placa propia
         i, c = pid_ch[w['barra']]; corte(C, f"Ranura {w['barra']}", I[w['barra']]['id'], dict(kind='plateOfOperation', operationId=i, plateSubIndex=1), c['filete'], cuttingMethod='surface', extendMember=False)
     if g.get('placas'): detalles(P, C, g, I, chs, pco)
     os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); api.guardar(pid, os.path.join(SAL, nc + ' - V15.ideaCon'))
