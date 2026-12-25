@@ -13,5 +13,5 @@ Rama `claude/project-thread-hl8v0i`, PR 47. Reemplaza la pausa del handoff del 2
 ## Pendiente
 1. Confirmación del modelo y del asiento; muestra del 105/36/13 (contacto de la goma y arrastre < 45 kg).
 2. Verificación completa del detalle: cordones del nervio, pared del poste, medidas reales del clip; revisión independiente.
-3. La memoria se lleva en `rev-6/build.py`: el hilo «Verificación estática y fatiga del puente» (PR 44) la pasó a Rev. 7 con la fatiga del asiento volado y la grapa. Falta pasarla al clip con el detalle cerrado.
+3. Memoria con el clip: la hace el hilo de la unión cinta–puente a partir de la Rev. 7 (rama `claude/project-thread-qa0yor`, a0ed752; describe la grapa, no se emite). Resolver ahí el momento del asiento con la grapa: 2,64 con brazo de 30 al bulón contra 1,86 por equilibrio de la parte volada. Las propuestas van al final de la memoria, con alternativas y sin tarjetas (D-141).
 4. Planos, artefacto «Puente recuperador» y CAD con el clip.
