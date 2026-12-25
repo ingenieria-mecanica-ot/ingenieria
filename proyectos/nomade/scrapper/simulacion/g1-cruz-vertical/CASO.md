@@ -36,8 +36,9 @@
 | Sección de la chapa | Uso, cruz 50×50×4,75 | Uso, cruz 80×80×6,35 |
 |---|---|---|
 | Final del tubo (ancho de Whitmore; rango nominal 28 MPa, categoría E) | **0,41** | **0,90** |
-| Interfaz con el transversal | 0,25 | 0,41 |
-| Borde junto a la columna | 0,27 | 0,65 |
+| Cordón con el transversal | 0,25 | 0,41 |
+| Borde de la chapa en el transversal | 0,29 | 0,69 |
+| Cordón y borde con la columna | ≤ 0,06 | ≤ 0,06 |
 
 | Control | Resultado | Límite | Estado |
 |---|---|---|---|
@@ -57,7 +58,8 @@
 | Junto al transversal | 6,6 | 4,2 |
 
 **Límites de este resultado**
-- Las puntas lejanas de los tramos de tubo modelados en sólidos van empotradas al resto del pórtico.
+- Los tramos de columna y transversal van empotrados en sus dos caras, la lejana y la cercana al nudo (a unos 7 mm del inicio de los cordones). PEND_LIBRE
+- La rigidez de FEA entra solo en el extremo superior de cada barra de la cruz; el inferior queda rígido, como en RISA.
 - La integración de tensiones en un corte de la chapa no cierra con la estática (momento 3,18 contra 11,24 N·m y axil 1431 contra 1643 N a 112 mm del nudo). Se atribuye a que parte de la fuerza va por los cordones, fuera del corte; no está comprobado. Los usos no dependen de esa integración: salen de las fuerzas de vínculo, que sí cierran.
 - La diferencia de perfil de la cruz central entre CAD y RISA (I-J1) sigue abierta; por eso se informan las dos.
 - El punto de 53,8 MPa cae a un espesor de dos cordones a la vez y no se compara con ninguna categoría.
