@@ -44,7 +44,7 @@ FORM = {
  'filetes z5 de EN1 a los tubos': (r"q &= \left|\mathbf F/L_w+\boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n", 'AISC 360-22 J2.4, ec.~J2-4'),
  'pared de los tubos junto al filete': (r"\phi r_n &= 0{,}75\cdot0{,}6\,F_u\cdot0{,}93\cdot6{,}35", 'AISC 360-22 J4.2, ec.~J4-4'),
  'filetes z3 de EN11 a los tubos': (r"q &= \left|\mathbf F/L_w + \boldsymbol\omega\times\mathbf r\right|_{\max},\quad U = q/\phi r_n", 'AISC 360-22 J2.4; Manual AISC 15.ª, parte 8'),
- 'EN2, flexión en la línea del primer bulón': (r"M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2", 'AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor'),
+ 'EN2, flexión y torsión en la línea del primer bulón': (r"M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2", 'AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor'),
  'bulones M20 a corte': (r"\phi r_{nv} &= 0{,}75\,F_{nv}A_b,\quad F_{nv} = 469\MPa", 'AISC 360-22 J3.7, ec.~J3-1; Manual AISC 15.ª, parte 7 (grupo excéntrico, elástico)'),
  'bulones M20 a tracción con corte': (r"F'_{nt} &= 1{,}3F_{nt} - \frac{F_{nt}}{\phi F_{nv}}f_{rv} \le F_{nt},\quad F_{nt} = 780\MPa", 'AISC 360-22 J3.8, ec.~J3-3a'),
  'aplastamiento en los bulones': (r"\phi r_n &= 0{,}75\cdot2{,}4\,d\,t\,F_u", 'AISC 360-22 J3.11'),
@@ -119,7 +119,8 @@ El redler gira sobre un pasador de $\varnothing 50$ mm. La placa EN1 va ranurada
                 sup=['S-CR24 & Material del pasador $\\varnothing 50$, soldable & $F_y \\ge 225$ MPa, $F_u \\ge 360$ MPa & El CAD no lo indica & a definir', 'S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar'])
 
 
-A14 = [('A (recomendada)', 'EN1 y EN2 de 25,4 (1″), F-36; pasador Ø50 soldado a EN2', 0), ('B', 'Como A, con EN2 de 28,58 (1⅛″)', 1), ('C', 'Como A, con EN2 de 31,75 (1¼″)', 2), ('D', 'Como A, con EN1 y EN2 de 38,1 (1½″) en F-24', 7),
+NOE = 'Como A, con EN1 y EN2 de 38,1 (1½″) en F-24'
+A14 = [('A (recomendada)', 'EN1 y EN2 de 25,4 (1″), F-36; pasador Ø50 soldado a EN2', 0), ('B', 'Como A, con EN2 de 28,58 (1⅛″)', 1), ('C', 'Como A, con EN2 de 31,75 (1¼″)', 2), ('---', NOE, 7),
        ('---', 'Como A, con EN1 de 22,23 (⅞″)', 3), ('---', 'Como A, con EN1 de 19,05 (¾″)', 4), ('---', 'Como A, con EN2 de 22,23 (⅞″)', 5), ('---', 'Como A, con EN1 y EN2 de 31,75 (1¼″) en F-24', 6)]
 
 
@@ -128,10 +129,10 @@ def tex(s):
     return s
 
 
-def alternativas(filas, pie):
+def alternativas(filas, pie, noentra=()):
     """filas: (letra, cambio, uso de resistencia, qué gobierna, uso de fatiga)."""
     ok = lambda a, b: 'Verifica' if max(a, b) <= 1 else 'No verifica'
-    return tabla('Alt. & Cambio & Resistencia & Gobierna & Fatiga & Estado', [f"{l} & {tex(c)} & {fm(a, 2)} & {esc(g)} & {fm(b, 2)} & {ok(a, b)}" for l, c, a, g, b in filas], '@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}', pie, size='footnotesize')
+    return tabla('Alt. & Cambio & Resistencia & Gobierna & Fatiga & Estado', [f"{l} & {tex(c)} & {fm(a, 2)} & {esc(g)} & {fm(b, 2)} & {'No entra' if c in noentra else ok(a, b)}" for l, c, a, g, b in filas], '@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}', pie, size='footnotesize')
 
 
 def alt(): return json.loads((C.AQ.parent / 'datos/alternativas.json').read_text())
@@ -142,14 +143,14 @@ Las secciones anteriores verifican las piezas del CAD vigente. Esta sección re�
 """
 
 
-def prop_g6():
+def prop_g6(nota=''):
     A = alt()['g6']; N = {0: ('HOY', 'PL 6,35 (¼″)'), 1: ('---', 'PL 6,35 con 25 mm más de solape del tubo'), 3: ('B', 'PL 7,94'), 4: ('A (recomendada)', 'PL 9,53 (⅜″)'), 5: ('C', 'PL 12,7 (½″)')}
-    return r"\subsection*{Cartela G6: más espesor}" + "\n" + r"La cartela G6 de 6,35 mm no cierra a fatiga en la sección de Whitmore. Alargar el solape no ayuda, porque el ancho ya está limitado por el borde de la chapa. Los cordones y el contorno no cambian; la ranura del tubo se ensancha con la chapa. Son 4 cartelas en el carro (nudos N10, N14, N60 y N64), y los usos son los de la más exigida." + "\n" + \
+    return r"\subsection*{Cartela G6: más espesor}" + "\n" + r"La cartela G6 de 6,35 mm no cierra a fatiga en el nudo N64, en la sección de Whitmore. Gobierna la flexión fuera de su plano, que da el corte de la barra M172: por eso el uso baja casi con el cuadrado del espesor. Alargar el solape no ayuda, porque el ancho ya está limitado por el borde de la chapa." + nota + r" Los cordones y el contorno no cambian; la ranura del tubo se ensancha con la chapa. Son 4 cartelas en el carro (nudos N10, N14, N60 y N64), y los usos son los de la más exigida." + "\n" + \
         alternativas([(*N[k], A[k][2][1], A[k][2][0][1].replace('#1', ''), A[k][3][1]) for k in (0, 4, 3, 5, 1)], 'Cartela G6: alternativas.') + r"\par Se recomienda la alternativa A: deja margen a fatiga y desde ese espesor gobiernan los filetes, así que una chapa más gruesa no baja el uso a resistencia. Plano SCR-NR-04." + "\n"
 
 
 def pv_hoy(X, Y, Z, cs, esp=False):
-    """Pivote del CAD V8: EN1 y EN2 de 15,88 F-24, pasador de 40, filetes z5. EN3 no tiene unión a EN2 en el CAD: toda la fuerza va por EN2."""
+    """Pivote del CAD V8: EN1 y EN2 de 15,88 F-24, pasador de 40, filetes z5. El taco EN3-EN2 está en contacto, sin soldadura indicada: toda la fuerza va por EN2."""
     p = np.hypot(X, Z); t = T; r = {'EN1, ' + k: v for k, v in P.oreja(p, 40, 40.5, [(t, 29.7)], 29.7).items()}; Fy = P.FY; e, w = 60., 94.6
     r['EN1, flexión lateral sobre el larguero'] = P.interp(abs(Y) * e * 1e3 / (.9 * Fy * w * t ** 2 / 4) + abs(X) * e * 1e3 / (.9 * Fy * t * w ** 2 / 4), abs(Z) * 1e3 / (.9 * Fy * w * t), np.hypot(X, Y) * 1e3 / (.6 * Fy * w * t), 0, 0)
     q = np.hypot(abs(Y) * (1 + e / 80) * 1e3 / (2 * w), p * 1e3 / (4 * w)); r['filetes z5 de EN1 a la cara del larguero, con el empuje lateral'] = V.filete(q, 5, cs, Fy_base=B.FY_TUBO)['dcr']
@@ -158,7 +159,7 @@ def pv_hoy(X, Y, Z, cs, esp=False):
     G = np.array([X, Y * (-1 if esp else 1), Z]); Tb, vb = P.Q.bulones(G, EXC)
     for a, b in zip(np.maximum(Tb, 0), vb):
         for k, u in P.m20(b, a, t).items(): r['EN2, ' + k] = max(r.get('EN2, ' + k, 0), u)
-    r['EN2, flexión en la línea del primer bulón'] = P.Q.en2(G, t, P.Q.CAD, EXC, SHOY)['u']; return r
+    r['EN2, flexión y torsión en la línea del primer bulón'] = P.Q.en2(G, t, P.Q.CAD, EXC, SHOY)['u']; return r
 
 
 EXC = 5 + T / 2; SHOY = P.Q.secciones(T, P.Q.CAD)
@@ -172,15 +173,15 @@ def nc14():
              ('Bulones M20 de EN2, tracción (20 % de la carga, con el apriete)', 'G', 'caso 8.5', lambda f: .2 * P.Q.bulones(_g(f), EXC)[0] * 1e3 / 245, {})]
     fo, fs = fatiga('PV', casos); A = alt()['pivote']
     dat = r"""\subsection*{Pivote del redler}
-El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. La placa EN2 (afuera) se abulona a la placa lateral del redler con 4 bulones M20 10.9; la placa EN3 (adentro) no tiene unión a EN2 en el CAD. Por eso toda la fuerza se lleva por EN2, y el pasador entre EN2 y EN3 queda sin verificar. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. La placa EN2 (afuera) se abulona a la placa lateral del redler con 4 bulones M20 10.9; la placa EN3 (adentro) se une a EN2 con un taco de 80×25,4×15,6 mm, que toca a las dos placas. El CAD no indica la soldadura del taco: por eso toda la fuerza se lleva por EN2, y el pasador, EN3 y el taco quedan sin verificar. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
 """ + tabla('Pieza & Medidas [mm] & Material & Origen', ['EN1 & PL 15,88; agujero $\\varnothing 40{,}5$; borde 29,7 & F-24, $F_y=235$, $F_u=360$ & CAD', 'EN2 & PL 15,88 con dos nervios de 60×15,88 & F-24, $F_y=235$, $F_u=360$ & CAD', 'Pasador & $\\varnothing 40$ & sin definir & CAD', 'Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21; Decisión interna D-126'], '@{}lp{5.6cm}p{3.6cm}p{4cm}@{}', 'Pivote del CAD vigente.')
     ver = r"\subsection*{Pivote del redler}" + '\n' + r"Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera. Donde el uso pasa de 1, la solución está en la sección de propuestas, al final." + '\n' + bandas(o, '') + pr['o50']
     R = max(((n, u[0]) for n, u in o.items()), key=lambda z: z[1]); fm_ = max(u for _, u in fo)
-    prop = CAB + r"\subsection*{Pivote del redler: placas más gruesas y pasador soldado}" + '\n' + r"Con las placas del CAD, el empuje $Y$ (hasta 51,3 kN) dobla a EN1 sobre el larguero y a EN2 en la línea del primer bulón. Todas las alternativas usan el pasador $\varnothing 50$ soldado a EN2, con tuerca M42 y chaveta en la punta interior; salen EN3 y los dos nervios de EN2." + '\n' + \
-        alternativas([('HOY', 'EN1 y EN2 de 15,88 en F-24, pasador Ø40', R[1], R[0], fm_)] + [(l, c, A[k][3][1], A[k][3][0].replace('Pivote: ', ''), A[k][4][1]) for l, c, k in A14], 'Pivote del redler: alternativas.') + \
-        r"\par Se recomienda la alternativa A: EN1 y EN2 salen de la misma chapa y su plano está hecho (SCR-NR-03). La B deja más margen en EN2 a cambio de un segundo espesor; desde ahí gobierna EN1, y por eso la C no baja el uso. La D evita el acero F-36, con más peso. El pasador y el chaflán los mecaniza un Tercero. No se recomiendan nervios en EN1: caen sobre el radio del tubo y no resuelven EN2." + '\n' + prop_g6() + \
+    prop = CAB + r"\subsection*{Pivote del redler: placas más gruesas y pasador soldado}" + '\n' + r"Con las placas del CAD, el empuje $Y$ (hasta 51,3 kN) dobla a EN1 sobre el larguero, y dobla y tuerce a EN2 en la línea del primer bulón. Todas las alternativas usan el pasador $\varnothing 50$ soldado a EN2, con tuerca M42 y chaveta en la punta interior; salen EN3, el taco y los dos nervios de EN2." + '\n' + \
+        alternativas([('HOY', 'EN1 y EN2 de 15,88 en F-24, pasador Ø40', R[1], R[0], fm_)] + [(l, c, A[k][3][1], A[k][3][0].replace('Pivote: ', ''), A[k][4][1]) for l, c, k in A14], 'Pivote del redler: alternativas.', (NOE,)) + \
+        r"\par Se recomienda la alternativa A: EN1 y EN2 salen de la misma chapa y su plano está hecho (SCR-NR-03). La B deja más margen en EN2 a cambio de un segundo espesor; desde ahí gobierna EN1, y por eso la C no baja el uso. Con A, EN2 queda con 4~\% de margen: si se busca holgura, conviene la B. En acero F-24 no hay solución con estas piezas: 31,75~mm no alcanza y con 38,1~mm EN1 invade la diagonal de 50×50 y los radios de los tubos. El pasador y el chaflán los mecaniza un Tercero. No se recomiendan nervios en EN1: caen sobre el radio del tubo y no resuelven EN2." + '\n' + prop_g6(' En este nudo la cartela verifica, con 0,61; el cambio se propone para que las cuatro sean iguales.') + \
         r"\subsection{Desarrollo de la alternativa A del pivote}" + '\n' + pr['datos'] + pr['ver'] + r"\subsection*{Fatiga de la alternativa A}" + '\n' + pr['verfat']
-    return dict(res=[(f'Pivote: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])] + [pr['res'][-1]], ver=ver, verfat=fs, fat=[(f'Pivote: {n}', u) for n, u in fo], datos=dat, port='material del pasador', sup=pr['sup'], prop=prop)
+    return dict(res=[(f'Pivote: {n}', u[0]) for n, u in sorted(o.items(), key=lambda z: -z[1][0])] + [pr['res'][-1]], ver=ver, verfat=fs, fat=[(f'Pivote: {n}', u) for n, u in fo], datos=dat, port='clase de los bulones', sup=pr['sup'][1:], prop=prop, nota=r'\par El pasador de $\varnothing 40$, la placa EN3 y el taco EN3--EN2 del CAD no están verificados: el CAD no indica la soldadura del taco ni el material del pasador.' + '\n')
 
 
 def prop17():

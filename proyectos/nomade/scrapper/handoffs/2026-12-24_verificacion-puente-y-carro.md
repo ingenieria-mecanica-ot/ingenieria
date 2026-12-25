@@ -36,3 +36,6 @@ Larguero M16 con la ranura de 26 mm, sin contar la placa EN1 que la rellena: le 
 - Alternativas: `memorias/carro/lib/alternativas.py`, resultado en `datos/alternativas.json`.
 - El espesor de G6 vuelve a 6,35 mm en `datos/uniones.json`, que es el del CAD.
 - El pivote del CAD da 2,79 en EN1 y 5,43 en EN2, con el ancho y la torsión que corresponden; reemplazan a 2,36 y «1,8 o más».
+- Revisión independiente de las cuatro hecha y corregida. Pivote: la alternativa A tiene poco margen (0,96; el recálculo independiente da 0,99); la B, 0,81. En F-24 de 38,1 mm EN1 no entra entre los tubos.
+- El pasador Ø40, EN3 y el taco del CAD quedan declarados sin verificar en NC-14.
+- **Unión cinta–puente Rev. 7: no emitida.** La grapa de los deslizantes se reemplaza por un clip soldable (D-UC2, rama claude/project-thread-hl8v0i), así que esa memoria hay que rehacerla con el clip. Dos datos a resolver ahí: el agujero del asiento está en x = 70 en el STEP del 24 dic (brazo de 30 mm a la cara del poste, no 28), y el hilo de la unión calcula el momento por equilibrio (1,86 con la grapa contra 2,51 con el brazo hasta el bulón). Con los dos caminos, 6,35 mm no verifica y 12,7 mm sí.

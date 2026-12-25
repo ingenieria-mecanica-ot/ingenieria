@@ -141,6 +141,7 @@ Nudos equivalentes del modelo estructural: """ + ', '.join(nd) + r""". Cada resu
     b1 = [f"{esc(n) if n != mx[0] else chr(92) + 'textbf{' + esc(n) + '}'} & {' & '.join(dem_cap(g[2], g[5]))} & {fm(g[0], 2)} & {estado(g[0])}" for n, g in od] + [f"{esc(n) if n != mx[0] else chr(92) + 'textbf{' + esc(n) + '}'} & --- & --- & {fm(u, 2)} & {estado(u)}" for n, u in ex['res']]
     d.add(r"\section{Resumen de verificaciones}" + "\n" + tabla('Verificación & Demanda & Capacidad & DCR & Estado', b1, '@{}p{8.4cm}rrcc@{}', 'Resistencia. Una fila por tipo de pieza y modo de falla.', size='footnotesize') +
           tabla(r'Detalle & Cat. & $\Delta\sigma$ [MPa] & $F_{SR}$ [MPa] & DCR & Estado', [f"{esc(n)} & {v[3].replace(chr(39), chr(39))} & {fm(v[0]['dS'], 1)} & {fm(v[0]['FSR'], 0)} & {fm(v[0]['U'], 2)} & {estado(v[0]['U'])}" for n, v in fo] + [f"{esc(n)} & --- & --- & --- & {fm(u, 2)} & {estado(u)}" for n, u in ex['fat']], '@{}p{8.2cm}crrcc@{}', 'Fatiga.', size='footnotesize'))
+    d.add(ex.get('nota', ''))
     fd = []
     for i in ids:
         for j, t in (('Nmax', '$N$ máx.'), ('Nmin', '$N$ mín.')):

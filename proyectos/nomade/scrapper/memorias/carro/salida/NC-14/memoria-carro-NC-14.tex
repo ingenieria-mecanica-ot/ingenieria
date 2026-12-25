@@ -255,7 +255,7 @@
 \small
 \begin{tabular}{@{}p{8.6cm}cc@{}}\toprule
 Verificación & DCR & Estado\\\midrule
-\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión en la línea del primer bulón} & 5{,}43 & \nocumple\\
+\textbf{Resistencia (AISC 360-22): Pivote: EN2, flexión y torsión en la línea del primer bulón} & 5{,}43 & \nocumple\\
 Fatiga (AISC 360-22, apéndice 3): Pivote: EN1, pie del filete sobre el larguero & 1{,}06 & \nocumple\\
 \bottomrule\end{tabular}\\[0.6cm]
 \normalsize
@@ -268,7 +268,7 @@ Elaboró & \Autor\\
 Revisión & \Rev{} --- \FechaRev\\
 \end{tabular}
 \vfill
-\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; material del pasador\end{minipage}}
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): catetos de los filetes; clase de los bulones\end{minipage}}
 \end{titlepage}
 \tableofcontents
 \newpage
@@ -314,7 +314,7 @@ G6 & 6{,}35 & M169, 80×80 & 55 & 60 (tubo 80×80) + 117 (tubo 80×80)\\
 \begin{figure}[H]\centering \begin{minipage}[b]{0.31\linewidth}\centering\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{G6.pdf}\\{\small G6, PL 6{,}35}\end{minipage}\hfill
 \caption{Cartelas en su plano (CAD). En rojo, los bordes soldados con su largo en mm y la barra de apoyo; en gris, el tubo ranurado.}\end{figure}
 \subsection*{Pivote del redler}
-El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. La placa EN2 (afuera) se abulona a la placa lateral del redler con 4 bulones M20 10.9; la placa EN3 (adentro) no tiene unión a EN2 en el CAD. Por eso toda la fuerza se lleva por EN2, y el pasador entre EN2 y EN3 queda sin verificar. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
+El redler gira sobre un pasador de $\varnothing 40$ mm. La placa EN1 va ranurada en el larguero y en la columna de la testera. La placa EN2 (afuera) se abulona a la placa lateral del redler con 4 bulones M20 10.9; la placa EN3 (adentro) se une a EN2 con un taco de 80×25,4×15,6 mm, que toca a las dos placas. El CAD no indica la soldadura del taco: por eso toda la fuerza se lleva por EN2, y el pasador, EN3 y el taco quedan sin verificar. Ejes: $X$ a lo largo del puente, $Y$ según el eje del pasador, $Z$ vertical.
 \begin{table}[H]\centering\small
 \caption{Pivote del CAD vigente.}
 \begin{tabular}{@{}lp{5.6cm}p{3.6cm}p{4cm}@{}}\toprule
@@ -356,7 +356,7 @@ Cartela G6, pared del tubo junto al filete & 84{,}4 kN & 171{,}5 kN & 0{,}49 & \
 Cartela G6, filetes al tubo (apoyo 2, 80×80) & 352 N/mm & 764 N/mm & 0{,}46 & \cumple\\
 Cartela G6, filetes al tubo (apoyo 1, 80×80) & 352 N/mm & 764 N/mm & 0{,}46 & \cumple\\
 Tubo 80×80 contra tubo 80×80, cara del tubo pasante & 3{,}3 kN & 323{,}0 kN & 0{,}42 & \cumple\\
-\textbf{Pivote: EN2, flexión en la línea del primer bulón} & --- & --- & 5{,}43 & \nocumple\\
+\textbf{Pivote: EN2, flexión y torsión en la línea del primer bulón} & --- & --- & 5{,}43 & \nocumple\\
 Pivote: EN1, flexión lateral sobre el larguero & --- & --- & 2{,}79 & \nocumple\\
 Pivote: filetes z5 de EN1 a la cara del larguero, con el empuje lateral & --- & --- & 0{,}67 & \cumple\\
 Pivote: EN2, bulones M20 a corte & --- & --- & 0{,}62 & \cumple\\
@@ -384,6 +384,7 @@ Pivote: EN1, garganta de los filetes a los tubos & --- & --- & --- & 0{,}10 & \c
 Pivote: EN1, sección neta en el agujero del pasador & --- & --- & --- & 0{,}11 & \cumple\\
 Pivote: Bulones M20 de EN2, tracción (20 \% de la carga, con el apriete) & --- & --- & --- & 0{,}21 & \cumple\\
 \bottomrule\end{tabular}\end{table}
+\par El pasador de $\varnothing 40$, la placa EN3 y el taco EN3--EN2 del CAD no están verificados: el CAD no indica la soldadura del taco ni el material del pasador.
 \section{Demanda}
 Esfuerzos del extremo de cada barra que se une en el nudo, en las combinaciones de axil extremo ($N>0$ compresión). Cada verificación recorre todas las combinaciones y usa los seis esfuerzos de la que gobierna.
 \begin{table}[H]\centering\scriptsize
@@ -452,7 +453,7 @@ U &= q/\phi r_n = \boxed{0{,}46}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4
 U &= \boxed{0{,}42}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 K4.2, J10.2, J10.3 y J10.10; Design Guide 24 t.~8-2 y 9-2}
 \subsection*{Pivote del redler}
 Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera. Donde el uso pasa de 1, la solución está en la sección de propuestas, al final.
-\chequeo{EN2, flexión en la línea del primer bulón}{I-1a, lado derecho}{---}{---}{5{,}43}{\nobox}
+\chequeo{EN2, flexión y torsión en la línea del primer bulón}{I-1a, lado derecho}{---}{---}{5{,}43}{\nobox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
 X &= 34{,}3,\quad Y = -51{,}3,\quad Z = 66{,}1\kN\quad\Rightarrow\quad U = \boxed{5{,}43}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
 \chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{2{,}79}{\nobox}
@@ -516,30 +517,29 @@ F_{SR}(C'') &= 6900\,R_{FIL}\left(\frac{4{,}4}{n}\right)^{1/3},\qquad R_{FIL} = 
 \begin{tabular}{@{}lp{5cm}p{3cm}p{4cm}l@{}}\toprule
 ID & Dato & Valor & Origen & Estado\\\midrule
 S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 y en la placa EN1 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar\\
-S-CR24 & Material del pasador $\varnothing 50$, soldable & $F_y \ge 225$ MPa, $F_u \ge 360$ MPa & El CAD no lo indica & a definir\\
 S-CR21 & Clase de los bulones M20 del pivote y del soporte del pistón & 10.9 & El CAD no la indica & a verificar\\
 \bottomrule\end{tabular}\end{table}
 \section{Propuestas}
 Las secciones anteriores verifican las piezas del CAD vigente. Esta sección reúne los cambios que se proponen; ninguno está aplicado. Los usos salen del mismo procedimiento y de las mismas combinaciones.
 \subsection*{Pivote del redler: placas más gruesas y pasador soldado}
-Con las placas del CAD, el empuje $Y$ (hasta 51,3 kN) dobla a EN1 sobre el larguero y a EN2 en la línea del primer bulón. Todas las alternativas usan el pasador $\varnothing 50$ soldado a EN2, con tuerca M42 y chaveta en la punta interior; salen EN3 y los dos nervios de EN2.
+Con las placas del CAD, el empuje $Y$ (hasta 51,3 kN) dobla a EN1 sobre el larguero, y dobla y tuerce a EN2 en la línea del primer bulón. Todas las alternativas usan el pasador $\varnothing 50$ soldado a EN2, con tuerca M42 y chaveta en la punta interior; salen EN3, el taco y los dos nervios de EN2.
 \begin{table}[H]\centering\footnotesize
 \caption{Pivote del redler: alternativas.}
 \begin{tabular}{@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}}\toprule
 Alt. & Cambio & Resistencia & Gobierna & Fatiga & Estado\\\midrule
-HOY & EN1 y EN2 de 15,88 en F-24, pasador $\varnothing$40 & 5{,}43 & EN2, flexión en la línea del primer bulón & 1{,}06 & No verifica\\
-A (recomendada) & EN1 y EN2 de 25,4 ($1''$), F-36; pasador $\varnothing$50 soldado a EN2 & 0{,}96 & EN2, flexión en la línea del primer bulón & 0{,}44 & Verifica\\
+HOY & EN1 y EN2 de 15,88 en F-24, pasador $\varnothing$40 & 5{,}43 & EN2, flexión y torsión en la línea del primer bulón & 1{,}06 & No verifica\\
+A (recomendada) & EN1 y EN2 de 25,4 ($1''$), F-36; pasador $\varnothing$50 soldado a EN2 & 0{,}96 & EN2, flexión y torsión en la línea del primer bulón & 0{,}44 & Verifica\\
 B & Como A, con EN2 de 28,58 ($1\tfrac18''$) & 0{,}81 & EN1, flexión lateral sobre el larguero & 0{,}44 & Verifica\\
 C & Como A, con EN2 de 31,75 ($1\tfrac14''$) & 0{,}81 & EN1, flexión lateral sobre el larguero & 0{,}44 & Verifica\\
-D & Como A, con EN1 y EN2 de 38,1 ($1\tfrac12''$) en F-24 & 0{,}72 & EN2, flexión en la línea del primer bulón & 0{,}22 & Verifica\\
+--- & Como A, con EN1 y EN2 de 38,1 ($1\tfrac12''$) en F-24 & 0{,}72 & EN2, flexión y torsión en la línea del primer bulón & 0{,}22 & No entra\\
 --- & Como A, con EN1 de 22,23 ($\tfrac78''$) & 1{,}02 & EN1, flexión lateral sobre el larguero & 0{,}57 & No verifica\\
 --- & Como A, con EN1 de 19,05 ($\tfrac34''$) & 1{,}35 & EN1, flexión lateral sobre el larguero & 0{,}75 & No verifica\\
---- & Como A, con EN2 de 22,23 ($\tfrac78''$) & 1{,}32 & EN2, flexión en la línea del primer bulón & 0{,}44 & No verifica\\
---- & Como A, con EN1 y EN2 de 31,75 ($1\tfrac14''$) en F-24 & 1{,}03 & EN2, flexión en la línea del primer bulón & 0{,}30 & No verifica\\
+--- & Como A, con EN2 de 22,23 ($\tfrac78''$) & 1{,}32 & EN2, flexión y torsión en la línea del primer bulón & 0{,}44 & No verifica\\
+--- & Como A, con EN1 y EN2 de 31,75 ($1\tfrac14''$) en F-24 & 1{,}03 & EN2, flexión y torsión en la línea del primer bulón & 0{,}30 & No verifica\\
 \bottomrule\end{tabular}\end{table}
-\par Se recomienda la alternativa A: EN1 y EN2 salen de la misma chapa y su plano está hecho (SCR-NR-03). La B deja más margen en EN2 a cambio de un segundo espesor; desde ahí gobierna EN1, y por eso la C no baja el uso. La D evita el acero F-36, con más peso. El pasador y el chaflán los mecaniza un Tercero. No se recomiendan nervios en EN1: caen sobre el radio del tubo y no resuelven EN2.
+\par Se recomienda la alternativa A: EN1 y EN2 salen de la misma chapa y su plano está hecho (SCR-NR-03). La B deja más margen en EN2 a cambio de un segundo espesor; desde ahí gobierna EN1, y por eso la C no baja el uso. Con A, EN2 queda con 4~\% de margen: si se busca holgura, conviene la B. En acero F-24 no hay solución con estas piezas: 31,75~mm no alcanza y con 38,1~mm EN1 invade la diagonal de 50×50 y los radios de los tubos. El pasador y el chaflán los mecaniza un Tercero. No se recomiendan nervios en EN1: caen sobre el radio del tubo y no resuelven EN2.
 \subsection*{Cartela G6: más espesor}
-La cartela G6 de 6,35 mm no cierra a fatiga en la sección de Whitmore. Alargar el solape no ayuda, porque el ancho ya está limitado por el borde de la chapa. Los cordones y el contorno no cambian; la ranura del tubo se ensancha con la chapa. Son 4 cartelas en el carro (nudos N10, N14, N60 y N64), y los usos son los de la más exigida.
+La cartela G6 de 6,35 mm no cierra a fatiga en el nudo N64, en la sección de Whitmore. Gobierna la flexión fuera de su plano, que da el corte de la barra M172: por eso el uso baja casi con el cuadrado del espesor. Alargar el solape no ayuda, porque el ancho ya está limitado por el borde de la chapa. En este nudo la cartela verifica, con 0,61; el cambio se propone para que las cuatro sean iguales. Los cordones y el contorno no cambian; la ranura del tubo se ensancha con la chapa. Son 4 cartelas en el carro (nudos N10, N14, N60 y N64), y los usos son los de la más exigida.
 \begin{table}[H]\centering\footnotesize
 \caption{Cartela G6: alternativas.}
 \begin{tabular}{@{}p{2.8cm}p{4.3cm}cp{3.3cm}cl@{}}\toprule
@@ -568,7 +568,7 @@ Bulones & 4 M20 10.9 por placa, apretados a 179 kN & Grupo 150 & Supuesto S-CR21
 \bottomrule\end{tabular}\end{table}
 \subsubsection*{Verificación de la alternativa A}
 Fuerza del carro sobre el redler en el pasador, con $P=\sqrt{X^2+Z^2}$; la del redler sobre EN1 es la opuesta. El redler empuja a EN1 siempre hacia afuera: la tuerca de la punta interior toma ese empuje $Y$ y lo lleva por el pasador a EN2. $P$ pasa por corte y flexión del pasador a su soldadura con EN2, y de ahí a los 4 bulones. La chapa del redler, que recibe esos bulones, es de un Tercero y no se verifica en esta memoria: por bulón recibe hasta 78 kN de tracción y 68 kN de corte.
-\chequeo{EN2, flexión en la línea del primer bulón}{III-5a, lado izquierdo}{---}{---}{0{,}96}{\okbox}
+\chequeo{EN2, flexión y torsión en la línea del primer bulón}{III-5a, lado izquierdo}{---}{---}{0{,}96}{\okbox}
 \paso{Fórmula, fuerzas y resultado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M &= |Y\,d - F_n\,e|,\quad T = |F_t\,e - Y\,s|\\ U &= \frac{M}{0{,}90F_y Z} + \frac{M_p}{0{,}90F_y Z_p} + \left(\frac{F_n}{0{,}90F_y A}\right)^2 + \left(\frac{\sqrt{F_t^2+Y^2}}{0{,}60F_y A} + \frac{T}{0{,}90\cdot0{,}60F_y\,b t^2/2}\right)^2\\[2pt]
 X &= 56{,}6,\quad Y = 47{,}7,\quad Z = 72{,}2\kN\quad\Rightarrow\quad U = \boxed{0{,}96}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1, J4.2 y H3.3; Manual AISC 15.ª, ec.~9-1. $s$: distancia del pasador al centro de la línea. Se recorren las rectas que pasan por el primer bulón, de 15° a 165°, y queda la peor}
 \chequeo{EN1, flexión lateral sobre el larguero}{III-5a, lado izquierdo}{---}{---}{0{,}81}{\okbox}

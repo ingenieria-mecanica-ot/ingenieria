@@ -9,7 +9,7 @@ P, U0 = 'M646', None
 E = {t: max((A.uso(p, t) for p in ('M646', 'M647')), key=lambda z: z[0]) for t in (6.35, 9.525, 12.7, 15.875)}
 OTROS = max(A.uso(p, 6.35)[0] for p in next(iter(A.IF.values())) if p not in ('M306', 'M308', 'M646', 'M647'))
 U0, S0, R0 = E[6.35]
-FILA_DCR = r"\textbf{Asiento ¼″: fatiga del voladizo en los postes M646 y M647} & \textbf{" + fm(U0, 2) + r"} & \nobox\\"
+FILA_DCR = r"\textbf{Asiento ¼″: fatiga del voladizo en los postes M646 y M647} & \textbf{" + fm(U0, 2) + r"} & \nobox\\" + "\n" + r"Asiento ¼″: fatiga del voladizo en los otros deslizantes & " + fm(OTROS, 2) + r" & \okbox\\"
 CUERPO = (r"\chequeo{Asiento ¼″: fatiga del voladizo en los postes M646 y M647}{caso I / 1,5}{" + fm(S0, 1) + r" MPa}{" + fm(S0 / U0, 1) + r" MPa}{" + fm(U0, 2) + r"}{\nobox}" + "\n"
   + r"\paso{Momento en el voladizo}{El asiento trabaja en voladizo desde la cara del poste hasta el eje del bulón, a 28 mm. Lo cargan la tracción del bulón $T$ y la fuerza transversal $H$ a 14 mm sobre el asiento.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}M &= T\cdot28 + H\left(14+\tfrac t2\right),\qquad b = 76\,\mathrm{mm},\quad t = 6{,}35\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{CAD; RISA-3D V19\_V2}" + "\n"
   + r"\paso{Tensión máxima y admisible a fatiga}{Entre las 7 posiciones del carro, con las cargas de servicio. La admisible sale de la curva K4, según la relación entre la tensión mínima y la máxima.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{M}{b\,t^2/6} = \boxed{" + fm(S0, 1) + r"\,\mathrm{MPa}},\qquad \sigma_D = " + fm(S0 / U0, 1) + r"\,\mathrm{MPa},\qquad U = \boxed{" + fm(U0, 2) + r"}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7 y t.~21}" + "\n"

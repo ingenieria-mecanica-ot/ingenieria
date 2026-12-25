@@ -81,7 +81,7 @@ def pv(X, Y, Z, cs, esp=False):
     Tb, vb = Q.bulones(G, YA - YC1)
     for a, b in zip(np.maximum(Tb, 0), vb):
         for k, u in m20(b, a, 15.87).items(): r['EN2, ' + k] = max(r.get('EN2, ' + k, 0), u)
-    r['EN2, flexión en la línea del primer bulón'] = Q.en2(G, T2, [], YA - YC1, SEC, FY1)['u']
+    r['EN2, flexión y torsión en la línea del primer bulón'] = Q.en2(G, T2, [], YA - YC1, SEC, FY1)['u']
     r['EN2, flexión junto al pasador'] = Q.en2(G, T2, [], YA - YC1, SECP, FY1)['u']
     return r
 

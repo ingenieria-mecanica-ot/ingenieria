@@ -348,13 +348,14 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          fuera_alcance='la cinta y su bastidor (Tercero).',
          recomendacion=(f"20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento {PA} y chapa vertical {PC}. "
                         f"Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. "
-                        f"DCR máximo de resistencia {fm(UsA, 2)}; uso máximo a fatiga {fm(Uf, 2)}. "
+                        f"DCR máximo de resistencia {fm(UsA, 2)}; uso máximo a fatiga {fm(PR.OTROS, 2)}, sin contar los asientos de M646 y M647. "
                         "\\textbf{Estado: verifica, salvo el asiento de los postes M646 y M647 a fatiga (" + fm(PR.U0, 2) + "); la solución está en la sección de propuestas.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo."))
+assert PR.OTROS >= Uf
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', f'asiento {PA}, chapa {PC}, grapa ½″, suplemento ¾″, 1 M20×70'),
               fila('Fijos (2)', 'asiento y chapa ½″, 2 M20×50'),
               fila('Común', 'poste 80×80×6,35; bulones ISO 7412 10.9 pretensados')]
-B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila(f'Fatiga, ISO 5049-1: uso máximo ({tx(cf["titulo"])})', fm(Uf, 2), estado(Uf)),
+B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila('Fatiga, ISO 5049-1: uso máximo del resto (asiento ¼″ de los otros deslizantes)', fm(PR.OTROS, 2), estado(PR.OTROS)),
                         fila('Fatiga, ISO 5049-1: asiento ¼″ de los postes M646 y M647', fm(PR.U0, 2), estado(PR.U0))]
 B['REVISIONES'] = [fila('6', '14 de diciembre de 2026', 'Emisión.'), fila('7', P['fecha'], 'Asiento de M646 y M647, y propuestas al final.')]
 B['TABLA_NORMAS'] = [fila('ANSI/AISC 360-22 (LRFD)', 'B4.2, E3, F1, F11, H3.1, J2.4 (t.J2.4, t.J2.5), J3.3, J3.5 (t.J3.4M), J3.7–J3.11 (t.J3.1M, t.J3.2), J4.1–J4.4, J10.2, J10.10', 'Rige la resistencia'),
