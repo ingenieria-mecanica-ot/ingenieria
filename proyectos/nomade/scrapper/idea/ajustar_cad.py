@@ -62,7 +62,7 @@ def ajustar(C, archivo, omitir=(), inicio=None, rala=False):
         P, O, x, y = G[q['name']]; n = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
         op = [(dist(med(P), med(v)), v, c) for c in cad['chapas'] for v in [[ap(Q, p) for p in c['v']]] if abs(dot(ap(Q, c['normal']), n)) > .999 and abs(c['t'] - q['thickness'] * 1e3) < .1]
         if not op or min(op, key=lambda o: o[0])[0] > 60: av.append(q['name'] + ': sin chapa en el CAD'); continue
-        k = len(P); d0, V, c = min(op, key=lambda o: (len(o[1]) != k and o[0] > 0, o[0]))
+        k = len(P); d0, V, c = min((o for o in op if o[0] <= 60), key=lambda o: (len(o[1]) != k, o[0]))
         # la chapa lateral del riel (R-ALA) esta en el modelo entre las alas, 5,2 mm mas adentro que en el CAD (S-ID1): el borde de la cartela la sigue
         V = [[p[0], p[1] * 61.18 / 66.35 if abs(abs(p[1]) - 66.35) < .6 else p[1], p[2]] for p in V] if rala else V
         if len(V) != k: av.append(f"{q['name']}: {k} vertices, en el CAD {len(V)}"); continue
