@@ -1,0 +1,113 @@
+% iso1219-tikz.sty — símbolos hidráulicos ISO 1219-1 para TikZ (oficina técnica)
+% Uso: \usepackage{iso1219-tikz}. Unidad: 1 = módulo l de la ISO 1219-1 (1 cm por defecto).
+% Fuentes: ISO 1219-1 (formas básicas: cuadrado l, círculo, líneas) e ISO 1219-2:1995 §4.3.5 (disposición).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{iso1219-tikz}[2026/12/21 simbolos hidraulicos ISO 1219-1]
+\RequirePackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,calc,arrows.meta}
+
+\tikzset{
+  fp/.style={line width=0.7pt},                         % contorno de símbolos
+  fp trabajo/.style={line width=0.8pt},                 % línea de trabajo (continua)
+  fp piloto/.style={line width=0.6pt,dash pattern=on 3pt off 2pt},  % pilotaje (trazos)
+  fp drenaje/.style={line width=0.5pt,dash pattern=on 1pt off 1pt}, % drenaje (trazos finos)
+  fp conjunto/.style={line width=0.5pt,dash pattern=on 6pt off 2pt on 1pt off 2pt}, % límite de conjunto (trazo y punto)
+  fp flecha/.style={-{Triangle[length=4pt,width=3.4pt]},line width=0.6pt},
+  fp etiqueta/.style={font=\scriptsize,align=center,inner sep=1.5pt},
+}
+
+% punto de unión
+\newcommand{\fpunion}[1]{\fill (#1) circle (1.6pt);}
+
+% depósito abierto a la atmósfera, línea por debajo del nivel: \fpdeposito{(x,y)} (y = boca de la línea)
+\newcommand{\fpdeposito}[1]{\begin{scope}[shift={#1}]
+  \draw[fp] (-0.3,0.1) -- (-0.3,-0.2) -- (0.3,-0.2) -- (0.3,0.1);
+  \draw[fp trabajo] (0,0.25) -- (0,-0.12);\end{scope}}
+
+% bomba manual de cilindrada fija, unidireccional; centro en #1, salida arriba
+\newcommand{\fpbombamano}[1]{\begin{scope}[shift={#1}]
+  \draw[fp] (0,0) circle (0.4);
+  \fill (0,0.4) -- (-0.12,0.2) -- (0.12,0.2) -- cycle;
+  \draw[fp] (-0.4,0) -- (-0.75,0) -- (-0.95,0.25); \draw[fp] (-0.95,0.32) circle (0.07);
+  \draw[fp trabajo] (0,0.4) -- (0,0.55); \draw[fp trabajo] (0,-0.4) -- (0,-0.55);\end{scope}}
+
+% antirretorno sin muelle; centro en #1, rotación #2 (0 = paso libre hacia arriba: del vértice de la V hacia la bola)
+\newcommand{\fpantirretorno}[2]{\begin{scope}[shift={#1},rotate=#2]
+  \draw[fp] (-0.15,0.08) -- (0,-0.12) -- (0.15,0.08);    % asiento en V, abierto hacia la bola
+  \draw[fp] (0,0.06) circle (0.08);                       % bola
+  \draw[fp trabajo] (0,-0.35) -- (0,-0.12); \draw[fp trabajo] (0,0.14) -- (0,0.35);\end{scope}}
+
+% antirretorno pilotado (en cuadrado l=0,7): centro #1, paso libre hacia arriba;
+% #2 = lado del pilotaje (1 derecha, -1 izquierda); el piloto entra en (#1)+(#2*0.35,-0.1)
+\newcommand{\fpantirretornopil}[2]{\begin{scope}[shift={#1}]
+  \draw[fp] (-0.35,-0.35) rectangle (0.35,0.35);
+  \draw[fp] (-0.15,0.08) -- (0,-0.12) -- (0.15,0.08);
+  \draw[fp] (0,0.06) circle (0.08);
+  \draw[fp trabajo] (0,-0.35) -- (0,-0.12); \draw[fp trabajo] (0,0.14) -- (0,0.35);
+  \draw[fp piloto] (#2*0.35,-0.1) -- (#2*0.08,-0.1);\end{scope}}
+
+% llave de paso (válvula de cierre) en línea vertical: centro #1, 1 = abierta, 0 = cerrada
+\newcommand{\fpllave}[2]{\begin{scope}[shift={#1}]
+  \draw[fp,fill=white] (-0.13,-0.18) -- (0.13,-0.18) -- (-0.13,0.18) -- (0.13,0.18) -- cycle;
+  \ifnum#2=0 \draw[fp] (-0.22,0) -- (0.22,0);\fi\end{scope}}
+
+% acoplamiento rápido con antirretornos en línea vertical: centro #1, 1 = acoplado, 0 = desacoplado
+\newcommand{\fpacople}[2]{\begin{scope}[shift={#1}]
+  \ifnum#2=1
+    \draw[fp] (-0.12,-0.04) -- (0.12,-0.04); \draw[fp] (-0.12,0.04) -- (0.12,0.04);
+    \draw[fp] (0,-0.12) circle (0.06); \draw[fp] (0,0.12) circle (0.06);
+    \draw[fp] (-0.1,-0.26) -- (0,-0.18) -- (0.1,-0.26); \draw[fp] (-0.1,0.26) -- (0,0.18) -- (0.1,0.26);
+    \draw[fp trabajo] (0,-0.4) -- (0,-0.18); \draw[fp trabajo] (0,0.18) -- (0,0.4);
+  \else
+    \draw[fp] (-0.12,-0.12) -- (0.12,-0.12); \draw[fp] (-0.12,0.12) -- (0.12,0.12);
+    \draw[fp] (0,-0.2) circle (0.06); \draw[fp] (0,0.2) circle (0.06);
+    \draw[fp] (-0.1,-0.34) -- (0,-0.26) -- (0.1,-0.34); \draw[fp] (-0.1,0.34) -- (0,0.26) -- (0.1,0.34);
+    \draw[fp trabajo] (0,-0.45) -- (0,-0.26); \draw[fp trabajo] (0,0.26) -- (0,0.45);
+  \fi\end{scope}}
+
+% manómetro: centro #1
+\newcommand{\fpmanometro}[1]{\begin{scope}[shift={#1}]
+  \draw[fp,fill=white] (0,0) circle (0.22); \draw[fp,-{Stealth[length=3pt]}] (-0.12,-0.12) -- (0.13,0.13);\end{scope}}
+
+% limitadora de presión de acción directa, normalmente cerrada; P abajo en #1+(0,-0.5), T arriba
+\newcommand{\fplimitadora}[1]{\begin{scope}[shift={#1}]
+  \draw[fp] (-0.5,-0.5) rectangle (0.5,0.5);
+  \draw[fp flecha] (0.2,-0.4) -- (0.2,0.4);
+  \draw[fp] (0,-0.5) -- (0,-0.32) -- (0.12,-0.32); \draw[fp] (0,0.5) -- (0,0.32) -- (0.12,0.32);
+  \draw[fp,decorate,decoration={zigzag,segment length=3pt,amplitude=2.5pt}] (0.5,0) -- (0.95,0);
+  \draw[fp] (0.72,-0.2) -- (0.82,0.2);
+  \draw[fp piloto] (0,-0.6) -- (-0.7,-0.6) -- (-0.7,0) -- (-0.5,0);\end{scope}}
+
+% distribuidor 4/3 de palanca, centrado por muelles, centro A,B,T unidos y P bloqueada.
+% #1 = centro de la casilla central; puertos en la casilla central: P (-0.25,-0.5), T (0.25,-0.5), A (-0.25,0.5), B (0.25,0.5)
+% #2: casilla activa resaltada (0 central, 1 izquierda P->A, 2 derecha P->B)
+\newcommand{\fpdistcuatrotres}[2]{\begin{scope}[shift={#1}]
+  \draw[fp] (-1.5,-0.5) rectangle (1.5,0.5); \draw[fp] (-0.5,-0.5) -- (-0.5,0.5); \draw[fp] (0.5,-0.5) -- (0.5,0.5);
+  % casilla izquierda: P->A, B->T (paralelas)
+  \draw[fp flecha] (-1.25,-0.42) -- (-1.25,0.42); \draw[fp flecha] (-0.75,0.42) -- (-0.75,-0.42);
+  % casilla central: P bloqueada; A, B y T unidos
+  \draw[fp] (-0.33,-0.28) -- (-0.17,-0.28); \draw[fp] (-0.25,-0.5) -- (-0.25,-0.28);
+  \draw[fp] (-0.25,0.5) -- (-0.25,0.12) -- (0.25,0.12); \draw[fp] (0.25,0.5) -- (0.25,-0.5); \fill (0.25,0.12) circle (1.2pt);
+  % casilla derecha: P->B, A->T (cruzadas)
+  \draw[fp flecha] (0.75,-0.42) -- (1.25,0.42); \draw[fp flecha] (0.75,0.42) -- (1.25,-0.42);
+  % accionamientos: palanca a la izquierda, muelles de centrado a ambos lados
+  \draw[fp] (-1.5,0) -- (-1.75,0) -- (-1.95,0.3); \draw[fp] (-1.95,0.37) circle (0.07);
+  \draw[fp,decorate,decoration={zigzag,segment length=3pt,amplitude=2.5pt}] (-1.5,-0.3) -- (-1.9,-0.3);
+  \draw[fp,decorate,decoration={zigzag,segment length=3pt,amplitude=2.5pt}] (1.5,0) -- (1.95,0);
+  \ifnum#2=1 \draw[line width=1.6pt,red!70!black,opacity=0.5] (-1.5,-0.5) rectangle (-0.5,0.5);\fi
+  \ifnum#2=2 \draw[line width=1.6pt,red!70!black,opacity=0.5] (0.5,-0.5) rectangle (1.5,0.5);\fi
+  \node[fp etiqueta,below] at (-0.25,-0.5) {\tiny P}; \node[fp etiqueta,below] at (0.25,-0.5) {\tiny T};
+  \node[fp etiqueta,above left] at (-0.25,0.5) {\tiny A}; \node[fp etiqueta,above right] at (0.25,0.5) {\tiny B};\end{scope}}
+
+% cilindro de doble efecto, vertical, vástago hacia arriba (l = 1). #1 = centro de la base.
+% puertos a la izquierda: cámara del pistón en (#1)+(-0.5,0.3); cámara anular en (#1)+(-0.5,2.6)
+% ojos: base en (#1)+(0,-0.2); vástago en (#1)+(0,4.0). #2 = posición del émbolo (0..1); #3 = relleno de la cámara anular
+\newcommand{\fpcilindro}[3]{\begin{scope}[shift={#1}]
+  \pgfmathsetmacro{\ye}{0.6+1.6*#2}
+  \fill[#3] (-0.5,\ye+0.1) rectangle (0.5,3.0);
+  \draw[fp] (-0.5,0) rectangle (0.5,3.0);
+  \fill (-0.5,\ye-0.1) rectangle (0.5,\ye+0.1);
+  \draw[line width=2.6pt] (0,\ye) -- (0,3.9);
+  \draw[fp,fill=white] (0,4.0) circle (0.1); \draw[fp,fill=white] (0,-0.2) circle (0.1);
+  \draw[fp] (0,-0.1) -- (0,0);\end{scope}}
+\endinput

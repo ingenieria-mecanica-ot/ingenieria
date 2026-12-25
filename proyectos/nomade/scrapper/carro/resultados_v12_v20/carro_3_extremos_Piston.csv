@@ -1,0 +1,67 @@
+grupo;barra;set;criterio;UC;LC;nu;extremo;nudo;X;Y;Z;N;Vy;Vz;T;My;Mz
+pivote (rigido);M111;RIGID;resultante max;;III-5a;1.2;I;PVD;612.5;3100.0;750.0;101.681;3.836;9.804;0.000;0.000;0.000
+pivote (rigido);M111;RIGID;resultante max;;III-5a;1.2;J;N31;510.0;3285.8;918.6;101.681;3.836;9.804;0.000;2.657;-1.040
+pivote (rigido);M113;RIGID;resultante max;;III-5a;1.2;I;PVI;-612.5;3100.0;750.0;101.747;3.888;-9.832;0.000;0.000;0.000
+pivote (rigido);M113;RIGID;resultante max;;III-5a;1.2;J;N77;-510.0;3285.8;918.6;101.747;3.888;-9.832;0.000;-2.665;-1.054
+llega a enganche inferior PVD (nudo N14);M16;2_Refuerzo 80x80 Redler;UC max;0.576;III-5a;1.2;I;N14;612.5;3000.0;750.0;66.296;5.033;0.311;0.138;-0.216;4.112
+llega a enganche inferior PVD (nudo N14);M16;2_Refuerzo 80x80 Redler;UC max;0.576;III-5a;1.2;J;N10;612.5;3000.0;-750.0;53.842;2.426;-2.303;0.187;-0.569;-2.052
+llega a enganche inferior PVD (nudo N14) + pie de columna sobre la testera;M21;2_Columna 80x80 Redler;UC max;0.304;I-1a;1.5;I;N14;612.5;3000.0;750.0;-3.519;4.044;-0.687;0.034;0.703;2.366
+llega a enganche inferior PVD (nudo N14) + pie de columna sobre la testera;M21;2_Columna 80x80 Redler;UC max;0.304;I-1a;1.5;J;N13;612.5;2300.0;750.0;-3.367;4.044;-0.690;0.034;0.221;-0.465
+llega a enganche inferior PVD (nudo N14) + llega a enganche superior PTD (nudo N5);M129;2_Refuerzo 50x50 Redler;UC max;0.402;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-10.953;0.932;0.181;0.082;-0.130;0.544
+llega a enganche inferior PVD (nudo N14) + llega a enganche superior PTD (nudo N5);M129;2_Refuerzo 50x50 Redler;UC max;0.402;III-5a;1.2;J;N14;612.5;3000.0;750.0;-10.905;0.877;0.181;0.082;0.107;-0.635
+llega a enganche inferior PVD (nudo N14);M169;2_Refuerzo 80x80 Redler;UC max;0.473;I-1a;1.5;I;N14;612.5;3000.0;750.0;82.903;-3.056;0.482;-0.131;-0.521;-2.239
+llega a enganche inferior PVD (nudo N14);M169;2_Refuerzo 80x80 Redler;UC max;0.473;I-1a;1.5;J;N4;1250.0;2300.0;750.0;83.054;-3.193;0.486;-0.131;-0.063;0.719
+llega a enganche superior PTD (nudo N5) + llega a enganche superior PTI (nudo N61);M76;2_Refuerzo 50x50 Redler;UC max;0.175;III-5a;1.2;I;N5;612.5;3700.0;-350.0;8.455;0.041;-0.014;0.000;-0.138;-0.113
+llega a enganche superior PTD (nudo N5) + llega a enganche superior PTI (nudo N61);M76;2_Refuerzo 50x50 Redler;UC max;0.175;III-5a;1.2;J;N61;-612.5;3700.0;-350.0;8.455;-0.045;-0.003;0.000;-0.149;-0.110
+llega a enganche superior PTD (nudo N5);M80;2_Columna 50X50 Redler;UC max;0.384;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-14.920;-0.630;-0.426;0.089;0.320;-0.350
+llega a enganche superior PTD (nudo N5);M80;2_Columna 50X50 Redler;UC max;0.384;III-5a;1.2;J;N12;612.5;3000.0;-350.0;-14.881;-0.630;-0.432;0.089;0.019;0.092
+llega a enganche superior PTD (nudo N5);M183;2_Refuerzo 50x50 Redler;UC max;0.506;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-30.241;-0.319;0.644;-0.056;-0.384;-0.206
+llega a enganche superior PTD (nudo N5);M183;2_Refuerzo 50x50 Redler;UC max;0.506;III-5a;1.2;J;N102;612.5;3700.0;-1150.0;-30.248;-0.338;0.601;-0.056;0.114;0.057
+llega a enganche superior PTD (nudo N5);M207;2_Refuerzo 50x50 Redler;UC max;0.652;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-26.328;-1.348;1.036;-0.002;-0.532;-0.477
+llega a enganche superior PTD (nudo N5);M207;2_Refuerzo 50x50 Redler;UC max;0.652;III-5a;1.2;J;N113;612.5;3350.0;-750.0;-26.312;-1.373;1.036;-0.002;0.018;0.246
+llega a enganche superior PTD (nudo N5);M238;2_Refuerzo 50x50 Redler;UC max;0.328;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-6.244;-0.218;0.782;0.018;-0.406;-0.223
+llega a enganche superior PTD (nudo N5);M238;2_Refuerzo 50x50 Redler;UC max;0.328;III-5a;1.2;J;N121;0.0;3700.0;-750.0;-6.248;-0.258;0.777;0.018;0.164;-0.049
+llega a enganche superior PTD (nudo N5);M261;2_Refuerzo 50x50 Redler;UC max;0.234;III-5a;1.2;I;N5;612.5;3700.0;-350.0;-0.431;-0.712;0.136;0.084;-0.123;-0.360
+llega a enganche superior PTD (nudo N5);M261;2_Refuerzo 50x50 Redler;UC max;0.234;III-5a;1.2;J;N126;0.0;3350.0;-350.0;-0.412;-0.746;0.131;0.084;-0.028;0.154
+llega a enganche inferior PVI (nudo N60);M14;2_Refuerzo 80x80 Redler;UC max;0.535;III-5a;1.2;I;N60;-612.5;3000.0;750.0;66.036;4.961;-0.663;-0.141;0.406;4.055
+llega a enganche inferior PVI (nudo N60);M14;2_Refuerzo 80x80 Redler;UC max;0.535;III-5a;1.2;J;N64;-612.5;3000.0;-750.0;53.454;2.304;2.144;-0.187;0.399;-2.005
+llega a enganche inferior PVI (nudo N60) + pie de columna sobre la testera;M22;2_Columna 80x80 Redler;UC max;0.298;I-1d;1.5;I;N60;-612.5;3000.0;750.0;-3.064;-3.965;-0.635;-0.096;0.676;-2.337
+llega a enganche inferior PVI (nudo N60) + pie de columna sobre la testera;M22;2_Columna 80x80 Redler;UC max;0.298;I-1d;1.5;J;N68;-612.5;2300.0;750.0;-2.913;-3.965;-0.638;-0.096;0.231;0.439
+llega a enganche inferior PVI (nudo N60) + llega a enganche superior PTI (nudo N61);M130;2_Refuerzo 50x50 Redler;UC max;0.385;III-5a;1.2;I;N60;-612.5;3000.0;750.0;-10.403;-0.869;-0.140;-0.080;0.083;-0.628
+llega a enganche inferior PVI (nudo N60) + llega a enganche superior PTI (nudo N61);M130;2_Refuerzo 50x50 Redler;UC max;0.385;III-5a;1.2;J;N61;-612.5;3700.0;-350.0;-10.451;-0.924;-0.140;-0.080;-0.099;0.541
+llega a enganche inferior PVI (nudo N60);M170;2_Refuerzo 80x80 Redler;UC max;0.485;I-1d;1.5;I;N60;-612.5;3000.0;750.0;82.739;-3.103;-0.678;0.098;0.661;-2.239
+llega a enganche inferior PVI (nudo N60);M170;2_Refuerzo 80x80 Redler;UC max;0.485;I-1d;1.5;J;N72;-1250.0;2300.0;750.0;82.890;-3.240;-0.682;0.098;0.017;0.764
+llega a enganche superior PTI (nudo N61);M79;2_Columna 50X50 Redler;UC max;0.386;III-5a;1.2;I;N61;-612.5;3700.0;-350.0;-15.055;0.632;-0.439;-0.084;0.323;0.349
+llega a enganche superior PTI (nudo N61);M79;2_Columna 50X50 Redler;UC max;0.386;III-5a;1.2;J;N66;-612.5;3000.0;-350.0;-15.017;0.632;-0.445;-0.084;0.014;-0.093
+llega a enganche superior PTI (nudo N61);M184;2_Refuerzo 50x50 Redler;UC max;0.508;III-5a;1.2;I;N61;-612.5;3700.0;-350.0;-30.018;-0.322;-0.655;0.055;0.391;-0.208
+llega a enganche superior PTI (nudo N61);M184;2_Refuerzo 50x50 Redler;UC max;0.508;III-5a;1.2;J;N103;-612.5;3700.0;-1150.0;-30.025;-0.341;-0.611;0.055;-0.115;0.058
+llega a enganche superior PTI (nudo N61);M223;2_Refuerzo 50x50 Redler;UC max;0.652;III-5a;1.2;I;N61;-612.5;3700.0;-350.0;-26.384;-1.349;-1.028;-0.001;0.530;-0.478
+llega a enganche superior PTI (nudo N61);M223;2_Refuerzo 50x50 Redler;UC max;0.652;III-5a;1.2;J;N117;-612.5;3350.0;-750.0;-26.368;-1.374;-1.028;-0.001;-0.016;0.245
+llega a enganche superior PTI (nudo N61);M239;2_Refuerzo 50x50 Redler;UC max;0.330;III-5a;1.2;I;N61;-612.5;3700.0;-350.0;-5.895;-0.215;-0.801;-0.019;0.416;-0.221
+llega a enganche superior PTI (nudo N61);M239;2_Refuerzo 50x50 Redler;UC max;0.330;III-5a;1.2;J;N121;0.0;3700.0;-750.0;-5.898;-0.255;-0.796;-0.019;-0.168;-0.049
+llega a enganche superior PTI (nudo N61);M260;2_Refuerzo 50x50 Redler;UC max;0.236;III-5a;1.2;I;N61;-612.5;3700.0;-350.0;-0.667;-0.706;-0.137;-0.086;0.128;-0.358
+llega a enganche superior PTI (nudo N61);M260;2_Refuerzo 50x50 Redler;UC max;0.236;III-5a;1.2;J;N126;0.0;3350.0;-350.0;-0.648;-0.740;-0.131;-0.086;0.034;0.152
+testera;M2;2_Viga Ruedas Redler;UC max;0.224;II-1a1;1.33;I;N4;1250.0;2300.0;750.0;-49.076;-2.225;0.670;0.058;0.052;-0.716
+testera;M2;2_Viga Ruedas Redler;UC max;0.224;II-1a1;1.33;J;N72;-1250.0;2300.0;750.0;-50.650;-6.036;-0.728;0.210;0.069;-1.013
+testera;M4;2_Viga Ruedas Redler;UC max;0.180;II-1a1;1.33;I;N3;1250.0;2300.0;-750.0;-8.509;-0.545;1.287;-0.039;-0.116;0.020
+testera;M4;2_Viga Ruedas Redler;UC max;0.180;II-1a1;1.33;J;N71;-1250.0;2300.0;-750.0;-7.324;-1.922;-8.100;1.015;-0.180;0.043
+pie de columna sobre la testera;M5;2_Columna 80x80 Redler;UC max;0.066;III-5a;1.2;I;N64;-612.5;3000.0;-750.0;1.582;-0.744;-0.183;0.186;0.082;-0.578
+pie de columna sobre la testera;M5;2_Columna 80x80 Redler;UC max;0.066;III-5a;1.2;J;N67;-612.5;2300.0;-750.0;1.703;-0.726;-0.183;0.186;-0.047;-0.063
+pie de columna sobre la testera;M6;2_Columna 80x80 Redler;UC max;0.066;III-5a;1.2;I;N10;612.5;3000.0;-750.0;1.456;0.759;-0.137;-0.200;0.067;0.584
+pie de columna sobre la testera;M6;2_Columna 80x80 Redler;UC max;0.066;III-5a;1.2;J;N11;612.5;2300.0;-750.0;1.577;0.741;-0.137;-0.200;-0.028;0.059
+pie de columna sobre la testera;M114;2_Columna 50X50 Redler;UC max;0.125;III-5a;1.2;I;N70;-612.5;2300.0;-1850.0;-14.803;-0.007;0.042;0.000;-0.007;-0.001
+pie de columna sobre la testera;M114;2_Columna 50X50 Redler;UC max;0.125;III-5a;1.2;J;N81;-612.5;3000.0;-1850.0;-14.842;-0.007;0.048;0.000;0.024;0.004
+pie de columna sobre la testera;M115;2_Columna 50X50 Redler;UC max;0.124;III-5a;1.2;I;N79;612.5;3000.0;-1850.0;-14.724;0.004;0.053;-0.001;-0.026;0.000
+pie de columna sobre la testera;M115;2_Columna 50X50 Redler;UC max;0.124;III-5a;1.2;J;N15;612.5;2300.0;-1850.0;-14.685;0.004;0.047;-0.001;0.009;-0.003
+pie de columna sobre la testera;M122;2_Columna 50X50 Redler;UC max;0.068;II-1a3;1.33;I;N93;612.5;3000.0;-1150.0;-8.043;-0.006;0.017;-0.009;-0.008;0.000
+pie de columna sobre la testera;M122;2_Columna 50X50 Redler;UC max;0.068;II-1a3;1.33;J;N82;612.5;2300.0;-1150.0;-8.000;-0.006;0.017;-0.009;0.004;0.004
+pie de columna sobre la testera;M140;2_Columna 50X50 Redler;UC max;0.068;II-1a7;1.33;I;N94;-612.5;3000.0;-1150.0;-8.065;0.005;0.017;0.009;-0.008;0.000
+pie de columna sobre la testera;M140;2_Columna 50X50 Redler;UC max;0.068;II-1a7;1.33;J;N83;-612.5;2300.0;-1150.0;-8.022;0.005;0.017;0.009;0.004;-0.004
+pie de columna sobre la testera;M142;2_Columna 50X50 Redler;UC max;0.130;I-1b;1.5;I;N15;612.5;2300.0;-1850.0;-10.267;-0.068;0.090;0.000;-0.041;-0.032
+pie de columna sobre la testera;M142;2_Columna 50X50 Redler;UC max;0.130;I-1b;1.5;J;N89;612.5;700.0;-1850.0;-10.156;-0.068;0.092;0.000;0.105;0.077
+pie de columna sobre la testera;M147;2_Columna 50X50 Redler;UC max;0.130;I-1c;1.5;I;N90;-612.5;700.0;-1850.0;-10.247;-0.067;0.093;0.000;-0.105;-0.076
+pie de columna sobre la testera;M147;2_Columna 50X50 Redler;UC max;0.130;I-1c;1.5;J;N70;-612.5;2300.0;-1850.0;-10.357;-0.067;0.091;0.000;0.041;0.031
+pie de columna sobre la testera;M148;2_Columna 50X50 Redler;UC max;0.153;I-1d;1.5;I;N83;-612.5;2300.0;-1150.0;-10.171;0.073;-0.153;0.000;0.094;0.040
+pie de columna sobre la testera;M148;2_Columna 50X50 Redler;UC max;0.153;I-1d;1.5;J;N92;-612.5;700.0;-1150.0;-10.060;0.073;-0.155;0.000;-0.153;-0.077
+pie de columna sobre la testera;M149;2_Columna 50X50 Redler;UC max;0.154;I-1a;1.5;I;N91;612.5;700.0;-1150.0;-10.268;0.074;-0.157;0.000;0.154;0.077
+pie de columna sobre la testera;M149;2_Columna 50X50 Redler;UC max;0.154;I-1a;1.5;J;N82;612.5;2300.0;-1150.0;-10.379;0.074;-0.154;0.000;-0.095;-0.041

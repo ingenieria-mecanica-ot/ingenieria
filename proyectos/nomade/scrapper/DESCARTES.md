@@ -133,3 +133,5 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 | Descartado | Motivo |
 |---|---|
 | Tubos sin costura IRAM-IAS U 500-218:2004 grado I (Fy 205, Fu 310), parte de tubos de D-94 | D-119 (Fede, 18 dic): los tubos son con costura, desde chapa laminada en caliente; rige IRAM-IAS U 500-2592 TE-20 |
+## Carro: regulación de la punta del redler (Fede, 18 dic, D-CR3)
+| Rev. 1 (pivote arriba, colisos y tornillos abajo), E (corredera ±65), E+ (ventana larga ±104), F (gato de husillo ±156), H (traslación con guías ±100), B (lainas ±43), C (tensor ±43, pivote arriba) | El pivote va en el agarre inferior y se regula en el superior (D-CR1 corregida 17 dic). Quedan pistón y tensores, y A (colisos + empuje) como única mecánica. Siguen en el selector del visor del artefacto como «Descartadas 18/12». |
