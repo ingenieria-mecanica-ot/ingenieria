@@ -57,6 +57,11 @@
 - **CAD (24 dic, D-CR16):** los conjuntos de bulones del puente tienen las piezas ISO 7412, 7414 y 7416 de Fede; los largos coinciden con D-114 y D-99. Norma: ISO 7412, 7414 y 7416 (D-CR17); falta comprobar el largo de rosca en las memorias UA-4 a UA-7. Toolbox maestra instalada en DESKTOP-4L9MS8T y LaurusFede; en cualquier otra PC, instalarla antes de abrir y guardar el puente.
 - Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
 
+### Control con IDEA StatiCa y FEA (24 dic, a verificar)
+- Unión central superior con cargas RISA V23: 70 casos calculados, sin revisión independiente. Resultados y límites del modelo en `idea/RESULTADOS-union-central-superior.md`. Es control: el diseño del puente está terminado y no se modifica.
+- En curso: las demás uniones del puente y las del carro (`idea/`), y el FEA en Code_Aster de la chapa G1 de NS-10 arriba (`simulacion/g1-cruz-vertical/CASO.md`; pedido en D-134, sin correr todavía).
+- Supuestos del control: S-ID1 y S-ID2.
+
 ## 5. Bridas puente–testera
 
 - **Definido:** base roscada de 1¼″ en F-36 soldada a la testera (filete de 10 mm) + placa del puente con agujeros pasantes; M20×60 10.9 pretensado a 155 kN; agujeros sin rosca en la testera. Tres bridas: lateral, superior y de refuerzo.
