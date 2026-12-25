@@ -20,7 +20,7 @@ def hacer(nc):
             q = next(t for t in S.G[nc]['tubos'] if any(b[0] == w['barra'] for b in t['barras'])); a = np.array(q['a']); s0 = (c - np.array(q['c'])) @ a; w['punta'] = float(min((v - s0) * np.sign(a @ np.array(w['x'])) for v in q['s'])) / 1e3; w['origen'] = [0., 0., 0.]
     P = [dict(nombre=d['nombre'], t=.01588, acero='F-24', V=[[float(v) for v in (p - c) / 1e3] for p in cen(S.G[nc]['chapas'][d['chapa']])])]
     o = [(d['pin'][0] - c[0]) / 1e3, 0., (d['pin'][1] - c[2]) / 1e3]
-    g['miembros'].append(dict(barra=PIN, m=PIN, B='pasador', origen=[0., 0., 0.], corre=[o[0], -o[2]], x=[0., 1., 0.], y=[1., 0., 0.], continua=False, ends=[('End', PIN, 'eq')]))
+    g['miembros'].append(dict(barra=PIN, m=PIN, B='pasador', origen=[0., 0., 0.], corre=[-o[0], o[2]], x=[0., 1., 0.], y=[-1., 0., 0.], continua=False, ends=[('End', PIN, 'eq')]))
     g.update(placas=P, cordones=[], grupos=[], tapas={PIN: d['nombre']}, ranuras=[[b, d['nombre'], S.W[next(w['B'] for w in g['miembros'] if w['barra'] == b)]] for b in d['ranuras']])
     ks = [w['barra'] for w in g['miembros']]; F, I = [], []
     for m in d['nudos']:
