@@ -5,7 +5,7 @@
 
 Fuente: P. Ladendorf, S. Herion, M. Winkler y A. Dürr, Procedia Structural Integrity 57 (2024) 589–597, doi 10.1016/j.prostr.2024.03.065.
 Geometría 3: cordón 100×100×6, diagonales 80×80×4 a 45°, luz 25, cartela de 6 (variante 2, pasante por las diagonales). El trabajo no modela los cordones de soldadura; acá tampoco.
-Se eligió por ser la más parecida al nudo inferior NS-2 (larguero 120×120×6,35, diagonales 80×80×6,35, cartelas de 6,35).
+Es la geometría que el trabajo además ensayó. En proporciones, la más parecida al nudo inferior NS-2 (larguero 120×120×6,35, diagonales 80×80×6,35: β 0,67, τ 1,0, 2γ 18,9) es la geometría 5 (β 0,67, τ 1,0, 2γ 15), que no se corrió.
 
 ## Factor de concentración, malla de 2 mm
 

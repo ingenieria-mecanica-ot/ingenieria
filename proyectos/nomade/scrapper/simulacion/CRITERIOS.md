@@ -93,3 +93,5 @@ Documentación de IDEA StatiCa leída el 25 dic 2026:
 
 Consecuencia: en fatiga se lee la tensión nominal a 1,5 catetos del pie, que es la que pide AISC 360-22 Apéndice 3. El método de punto caliente (CIDECT 8) deja de ser criterio de lectura y su diferencia en paredes de tubo queda registrada, sin resolver, en `validacion-nudo-t/`.
 A verificar: el control directo es comparar, en los tres nudos, fuerza por cordón y tensión nominal contra el modelo de IDEA con las mismas cargas.
+
+**Controles según el detalle (25 dic):** punta de cartela, caso IIW (`validacion-iiw/`, dentro del 1 %). Pared de tubo con cartela, nudo en K de Ladendorf 2024 (`validacion-nudo-k/`): reproduce la tendencia, no cumple el límite de 10 %. Por eso la tensión pegada a la unión en la pared de un tubo se informa como abierta y no se usa para verificar. CIDECT 8 no cubre los nudos del puente.
