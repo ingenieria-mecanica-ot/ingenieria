@@ -3,7 +3,7 @@ Cada fila es una sola combinacion. Da la reaccion del tramo fijo contra RISA y l
 Uso: python combinar.py <red.json> <secciones.json> <carpeta con V23_*.pkl> [salida.json]"""
 import glob, json, pickle, sys
 import numpy as np
-sys.path.insert(0, '../../memorias/puente/lib'); import nudo as ND
+sys.path.insert(0, '../../memorias/puente/lib'); import nudo as ND, base
 
 RED = json.load(open(sys.argv[1])); SEC = json.load(open(sys.argv[2])); ORD = RED['orden']; IF = {k: np.array(v) for k, v in RED['IF'].items()}; RR = np.array(RED['R'])
 ND.ALMA = ND.AXIL = ()                                                  # esfuerzos de RISA tal cual, con sus momentos
@@ -26,12 +26,12 @@ for f in sorted(glob.glob(sys.argv[3] + '/V23_*.pkl')):
             u = A @ b['dir']; g = SETS.get(b['set']) or ('RIEL_C' if u[2] > 0 else 'RIEL_L'); assert g not in B, (n, g); B[g] = b
         assert set(B) == {*ORD, 'RIEL_L'}, (n, sorted(B))
         for lc in d['LC']:
-            if 'E' in d and (lc, B['COL']['m'], B['COL']['e']) not in d['E']: continue
+            if not base.caso(lc): continue                              # vuelco y servicio, fuera
             for modo in ('con M', 'sin M'):
                 q = np.zeros(36); lib = None
                 for g, b in B.items():
                     _, F, M = ND.extremo(d, lc, b); F = A @ F * 1e3; M = det * A @ M * 1e6
-                    if modo == 'sin M' and g in DIAG: v = A @ b['dir']; F = v * (F @ v); M = 0 * M      # diagonales biarticuladas (D-107), solo axil
+                    if modo == 'sin M' and g in DIAG: M = 0 * M      # diagonales sin momentos de extremo (D-107)
                     if g == 'RIEL_L': lib = np.r_[F, M]; continue
                     a = 6 * ORD.index(g); q[a:a + 3] = F; q[a + 3:a + 6] = M - np.cross(SEC[g]['centro'], F)      # la fuerza pasa por el nudo; momento en el centro del corte
                 if modo == 'con M': r = RR @ q; e = np.abs(r - lib) / np.r_[[np.abs(lib[:3]).max()] * 3, [max(np.abs(lib[3:]).max(), 1e6)] * 3]; mr = max(mr, e.max())
