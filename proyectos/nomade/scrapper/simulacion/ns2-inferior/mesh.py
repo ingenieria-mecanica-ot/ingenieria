@@ -1,0 +1,141 @@
+"""Malla del nudo NS-2 completo (nudo inferior intermedio, larguero 120x120 pasante), con las nueve barras que RISA une en ese nudo.
+Perfiles: solidos del STEP NS-2 del 24 dic 2026. Chapas: contornos del mismo STEP (../../idea/cad/NS-2.json). Mismo metodo que ../ns10-superior/mesh.py.
+Ejes del STEP con origen en el cruce de ejes: X hacia afuera del puente, Y arriba, Z a lo largo del larguero. P y M: lado de Z positivo y negativo.
+RIEL es el larguero: conserva el nombre de los nudos superiores porque lo usan los scripts comunes.
+Uso: python mesh.py <STEP> <NS-2.json> <salida.med> <tamano en cordones> <tamano general>"""
+import json, sys
+import gmsh, numpy as np
+
+STEP, CAD, SAL, h, H = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5])
+LUZ, W, T = .5, 6.0, 6.35
+D = json.load(open(CAD)); O = np.array(D['nudo'])
+gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); gmsh.option.setNumber('Geometry.ToleranceBoolean', 5e-3); o = gmsh.model.occ
+P = {}                                                                  # nombre -> volumen
+
+
+def prisma(pts, v):
+    p = [o.addPoint(*q) for q in pts]; s = o.addPlaneSurface([o.addCurveLoop([o.addLine(a, b) for a, b in zip(p, p[1:] + p[:1])])])
+    r = [e for e in o.extrude([(2, s)], *v) if e[0] == 3]; assert len(r) == 1; return r[0]
+
+
+def filete(nom, raiz, a, b, v):
+    """Prisma triangular: raiz, catetos segun a y b (vectores ya con su largo) y largo v."""
+    raiz, a, b = map(np.array, (raiz, a, b)); P[nom] = prisma([[*raiz], [*(raiz + a)], [*(raiz + b)]], v)
+
+
+# --- perfiles y llave, del STEP
+s = o.importShapes(STEP); o.translate(s, *(-O)); V = [e for e in s if e[0] == 3]; assert len(V) == 13
+VOL = [o.getMass(*e) for e in V]
+for k, i in dict(RIEL=0, COL=3, PRATT_P=4, PRATT_M=5, CRUZV=6, CRUZH_M=7, CRUZH_P=8, TRANS=11).items(): P[k] = V[i]
+o.remove([V[i] for i in (1, 2, 9, 10, 12)], recursive=True)
+# las diagonales vienen cortadas al sesgo en el STEP: se cortan a escuadra, para cargar una seccion recta
+RECTO = dict(PRATT_P=(2, 440.), PRATT_M=(3, 440.), CRUZV=(4, 400.), CRUZH_M=(5, 400.), CRUZH_P=(6, 400.))
+for k, (i, L_) in RECTO.items():
+    u = np.array(D['barras'][i]['eje']); u /= np.linalg.norm(u); a = np.cross(u, [0, 0, 1.] if abs(u[2]) < .5 else [1., 0, 0]); a /= np.linalg.norm(a); b = np.cross(u, a); RECTO[k] = (u, L_)
+    P[k] = o.cut([P[k]], [prisma([[*(L_ * u + 200 * (p * a + q * b))] for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [*(400 * u)])])[0][0]
+ch = D['chapas']
+# --- chapas, con LUZ en los bordes que apoyan
+G8 = {}; G5 = {}
+for n, s_, i in (('P', 1, 1), ('M', -1, 0)): G8[n] = [[-T / 2, max(y, 60 + LUZ), s_ * max(s_ * z, 25 + LUZ)] for _, y, z in ch[i]['v']]; P['G8' + n] = prisma(G8[n], (T, 0, 0))
+for n, s_, i in (('P', 1, 3), ('M', -1, 4)): G5[n] = [[min(x, -60 - LUZ), -T / 2, s_ * max(s_ * z, 40 + LUZ)] for x, _, z in ch[i]['v']]; P['G5' + n] = prisma(G5[n], (0, T, 0))
+G4 = [[min(x, -25 - LUZ), max(y, 40 + LUZ), -T / 2] for x, y, _ in ch[2]['v']]; P['G4'] = prisma(G4, (0, 0, T))
+# control de volumen de cada chapa contra el STEP (la luz quita poco; RP pierde el grabado)
+VC = {k: (round(o.getMass(*P[k]) / VOL[i], 3)) for k, i in dict(G8M=1, G8P=2, G4=9, G5M=12, G5P=10).items()}
+
+
+# --- anillos: columna contra el ala inferior del riel y transversal contra R-ALA
+def anillo(nom, tubo_, base, eje, sent, d0, r0):   # d0, r0: medio lado y radio exterior del tubo
+    def lazo(d, r, c):
+        r_ = o.addRectangle(-d, -d, 0, 2 * d, 2 * d, roundedRadius=r)
+        if eje == 'Y': o.rotate([(2, r_)], 0, 0, 0, 1, 0, 0, np.pi / 2); o.translate([(2, r_)], 0, c, 0)
+        else: o.rotate([(2, r_)], 0, 0, 0, 0, 1, 0, np.pi / 2); o.translate([(2, r_)], c, 0, 0)
+        o.synchronize(); w = o.addCurveLoop([abs(c_[1]) for c_ in gmsh.model.getBoundary([(2, r_)], oriented=False)]); return w, r_
+    a, sa = lazo(d0 + W, r0 + W, base); b, sb = lazo(d0, r0, base + sent * W)
+    t = [e for e in o.addThruSections([a, b], makeSolid=True, makeRuled=True) if e[0] == 3]
+    # nucleo que se quita: el contorno exterior del tubo
+    c, sc = lazo(d0, r0, base); n = [e for e in o.extrude([(2, sc)], *((0, sent * W, 0) if eje == 'Y' else (sent * W, 0, 0))) if e[0] == 3]
+    P[nom] = o.cut(t, n)[0][0]; o.remove([(2, sa), (2, sb)], recursive=True)
+
+
+anillo('w_COL_riel', 'COL', 60., 'Y', 1, 25, 9.525)
+anillo('w_TRANS_riel', 'TRANS', -60., 'X', -1, 40, 12.7)
+# --- filetes rectos, a los dos lados de cada chapa
+m = T / 2
+for q, z in (('a', 1), ('b', -1)):
+    for n, s_ in (('P', 1), ('M', -1)):
+        filete(f'w_G8{n}_riel_{q}', (z * m, 60, s_ * 35.5), (z * W, 0, 0), (0, W, 0), (0, 0, s_ * 175.5))
+        filete(f'w_G8{n}_col_{q}', (z * m, 70.5, s_ * 25), (z * W, 0, 0), (0, 0, s_ * W), (0, 133.5, 0))
+        filete(f'w_G5{n}_riel_{q}', (-60, z * m, s_ * 50.5), (0, z * W, 0), (-W, 0, 0), (0, 0, s_ * 139))
+        filete(f'w_G5{n}_trans_{q}', (-70.5, z * m, s_ * 40), (0, z * W, 0), (0, 0, s_ * W), (-79, 0, 0))
+    filete(f'w_G4_trans_{q}', (-68.5, 40, z * m), (0, 0, z * W), (0, W, 0), (-46, 0, 0))
+    filete(f'w_G4_col_{q}', (-25, 68.5, z * m), (0, 0, z * W), (-W, 0, 0), (0, 69, 0))
+
+
+# --- filetes tubo-chapa de las tres diagonales: solo donde la chapa asoma el cateto completo
+def dentro(p, pol):
+    """Punto en poligono, por cruces (las chapas pueden ser concavas)."""
+    return sum((a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(pol, pol[1:] + pol[:1])) % 2 == 1
+
+
+LARGOS = {}
+for tubo, chapa, i, B, ej, nor in (('PRATT_P', G8['P'], 2, 80, (2, 1), 0), ('PRATT_M', G8['M'], 3, 80, (2, 1), 0), ('CRUZV', G4, 4, 50, (0, 1), 2),
+                                  ('CRUZH_M', G5['M'], 5, 50, (0, 2), 1), ('CRUZH_P', G5['P'], 6, 50, (0, 2), 1)):
+    u = np.array(D['barras'][i]['eje'])[list(ej)]; u /= np.linalg.norm(u); n = np.array([-u[1], u[0]]); pol = [[p[ej[0]], p[ej[1]]] for p in chapa]
+    s0 = D['barras'][i]['punta']
+    for l in (1, -1):
+        S = np.arange(0, 400, .25)
+        # rango sobre el eje donde estan la pared del tubo y el borde del cateto
+        ok = [s for s in S if s >= s0 and dentro(s * u + l * n * B / 2, pol) and dentro(s * u + l * n * (B / 2 + W), pol)]
+        assert ok, tubo; a, L = ok[0], ok[-1] - ok[0]; LARGOS[f'{tubo}{l:+d}'] = [a, L]
+        for q, z in (('a', 1), ('b', -1)):
+            def tres(v2, w=0.):
+                r = np.zeros(3); r[list(ej)] = v2; r[nor] = w; return r
+            filete(f'w_{tubo}_{"p" if l > 0 else "m"}_{q}', tres(a * u + l * n * B / 2, z * m), tres(l * n * W), tres(0 * u, z * W), [*tres(L * u)])
+
+noms = list(P); suma = sum(o.getMass(*P[k]) for k in noms)
+_, mapa = o.fragment([P[noms[0]]], [P[k] for k in noms[1:]]); o.synchronize()
+g = {k: [t for d, t in mapa[i] if d == 3] for i, k in enumerate(noms)}
+_q = {}
+for k, v in g.items():
+    for x in v: _q.setdefault(x, []).append(k)
+PISA = {'+'.join(ks): round(o.getMass(3, x), 1) for x, ks in _q.items() if len(ks) > 1}
+tot = sum(o.getMass(3, t) for _, t in gmsh.model.getEntities(3)); assert abs(tot / suma - 1) < 1e-5, f'se pisan piezas: {PISA}'
+for k, v in g.items(): assert len(v) == 1, (k, [(x, _q[x], [round(c, 1) for c in o.getBoundingBox(3, x)], round(o.getMass(3, x), 1)) for x in v]); gmsh.model.addPhysicalGroup(3, v, name=k)
+# caras compartidas: ninguna entre dos piezas; cada cordon toca sus piezas y se informa su area pegada
+due = {}
+for k, v in g.items():
+    for _, f in gmsh.model.getBoundary([(3, v[0])], oriented=False): due.setdefault(f, []).append(k)
+AREA = {}
+for f, ks in due.items():
+    if len(ks) == 2:
+        a, b = sorted(ks, key=lambda k: not k.startswith('w_')); assert a.startswith('w_'), f'pieza contra pieza: {ks}'
+        AREA.setdefault(a, {}); AREA[a][b] = round(AREA[a].get(b, 0) + o.getMass(2, f), 1)
+# extremos cortados de las nueve barras
+C = {'RIEL_C': ('RIEL', [0, 0, 1], 420), 'RIEL_L': ('RIEL', [0, 0, -1], 420), 'COL': ('COL', [0, 1, 0], 450), 'TRANS': ('TRANS', [-1, 0, 0], 420), **{k: (k, *v) for k, v in RECTO.items()}}
+info = {}
+for k, (p, n, L_) in C.items():
+    c = [f for f, ks in due.items() if ks == [p] and abs(np.dot(o.getCenterOfMass(2, f), n) - L_) < .02]
+    assert c, k; gmsh.model.addPhysicalGroup(2, c, name='S_' + k); info[k] = round(sum(o.getMass(2, f) for f in c), 1)
+F = gmsh.model.mesh.field; wf = sorted({f for f, ks in due.items() if any(k.startswith('w_') for k in ks)})
+d = F.add('Distance'); F.setNumbers(d, 'SurfacesList', wf); F.setNumber(d, 'Sampling', 25)
+t = F.add('Threshold'); [F.setNumber(t, a, b) for a, b in dict(InField=d, SizeMin=h, SizeMax=H, DistMin=2, DistMax=45).items()]; F.setAsBackgroundMesh(t)
+for k, v in {'Mesh.MeshSizeExtendFromBoundary': 0, 'Mesh.MeshSizeFromPoints': 0, 'Mesh.MeshSizeFromCurvature': 0, 'Mesh.ElementOrder': 2, 'Mesh.Algorithm3D': 10, 'Mesh.OptimizeNetgen': 0,
+             'Mesh.SecondOrderLinear': 1, 'General.NumThreads': 8, 'Mesh.SaveAll': 0}.items(): gmsh.option.setNumber(k, v)
+gmsh.model.mesh.generate(3); q = gmsh.model.mesh.getElementQualities(np.concatenate(gmsh.model.mesh.getElements(3)[1]), 'minSICN')
+# propiedades de cada seccion cortada, integradas en la malla (Gauss de 6 puntos): area, centro y momentos de segundo orden
+SEC = {}
+for d_, tg in gmsh.model.getPhysicalGroups(2):
+    A, S1, S2 = 0., np.zeros(3), np.zeros((3, 3))
+    for f in gmsh.model.getEntitiesForPhysicalGroup(2, tg):
+        for et in gmsh.model.mesh.getElementTypes(2, f):
+            uvw, w_ = gmsh.model.mesh.getIntegrationPoints(et, 'Gauss4'); _, det, x = gmsh.model.mesh.getJacobians(et, uvw, f)
+            dA = det * np.tile(w_, len(det) // len(w_)); x = np.reshape(x, (-1, 3)); A += dA.sum(); S1 += dA @ x; S2 += (x * dA[:, None]).T @ x
+    c_ = S1 / A; SEC[gmsh.model.getPhysicalName(2, tg)[2:]] = dict(area=A, centro=c_.tolist(), S=(S2 - A * np.outer(c_, c_)).tolist(), normal=[float(v) for v in C[gmsh.model.getPhysicalName(2, tg)[2:]][1]])
+et, _, con = gmsh.model.mesh.getElements(3); assert list(et) == [11]; tag, xyz, _ = gmsh.model.mesh.getNodes(); pos = np.zeros(int(max(tag)) + 1, int); pos[tag.astype(int)] = np.arange(len(tag))
+eti = {}
+for i_, k in enumerate(noms): eti.update(dict.fromkeys(gmsh.model.mesh.getElements(3, g[k][0])[1][0].tolist(), i_))
+np.savez('malla.npz', x=xyz.reshape(-1, 3), con=pos[np.reshape(con[0], (-1, 10)).astype(int)], pieza=[eti[e] for e in gmsh.model.mesh.getElements(3)[1][0].tolist()], nombres=noms)
+json.dump(SEC, open('secciones.json', 'w'), indent=1)
+gmsh.write(SAL); print(json.dumps(dict(h=h, H=H, nodos=len(gmsh.model.mesh.getNodes()[0]), tetraedros=len(q), calidad_min=round(float(q.min()), 3), malos=int((q < .1).sum()), volumen_chapas_vs_step=VC, largos_tubo_chapa=LARGOS,
+                                    secciones=info, area_pegada=AREA)))
+gmsh.finalize()

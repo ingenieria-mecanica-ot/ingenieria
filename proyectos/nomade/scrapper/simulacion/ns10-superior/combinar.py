@@ -21,7 +21,7 @@ for f in sorted(glob.glob(sys.argv[3] + '/V23_*.pkl')):
         for b in ND.barras_en(d, n):
             if b['set'].startswith('RIGID'): B['RUEDA'] = b; continue          # rueda del carro sobre el nudo
             u = A @ b['dir']; g = max(DIR, key=lambda k: np.dot(DIR[k], u)); assert g not in B and np.dot(DIR[g], u) > .995, (n, g, u); B[g] = b
-        assert set(B) | {'RUEDA'} == {*ORD, 'RIEL_L'}, (n, sorted(B))
+        assert set(B) - {'RUEDA'} == {*ORD, 'RIEL_L'} - {'RUEDA'} and ('RUEDA' in ORD or 'RUEDA' not in B), (n, sorted(B))
         for lc in d['LC']:
             if not base.caso(lc): continue                              # vuelco y servicio, fuera
             for modo in ('con M', 'sin M'):
