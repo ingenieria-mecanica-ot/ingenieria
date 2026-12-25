@@ -6,11 +6,12 @@ en ejes de la barra. En el IOM las mismas magnitudes son esfuerzos internos: ext
 Uso: python armar.py <carpeta de trabajo> <carpeta con las cargas .json> <carpeta de salida> [modelo ...]"""
 import json, os, re, subprocess, sys
 import servicio; servicio.arrancar()
-import api
+import api, ajustar_cad
 
 W, CAR, SAL = sys.argv[1:4]
 AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
 F36 = {'BLT + BS': ['SP1', 'SP3'], 'Base refuerzo': ['SP1'], 'UP I': []}
+CAD = {'Nudo 1': 'NS-2', 'Nudo 2': 'NS-1', 'Extremo superior': 'NS-7b', 'Extremo superior con refuerzo': 'NS-7a', 'Punta del voladizo': 'NS-9'}
 SG = (1, -1, -1, 1, -1, 1); CMP = ('N', 'Qy', 'Qz', 'Mx', 'My', 'Mz')
 cruz = lambda a, b: [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
@@ -59,6 +60,21 @@ def resumen(C):
 GEMELO = {'Cruce transversal C50': ('Cruce vertical C80', 'Cruce horizontal C50')}
 
 
+def reponer(C, P, D, nombre):
+    """Vuelve a poner los cordones que la importacion pierde o deja sin borde, tomados del modelo original."""
+    ops = {o['name']: o['id'] for o in api.req('GET', C + '/operations')}; nom = {o['id']: o['name'] for o in D['ops']}; mw = api.req('GET', P + '/materials/welding')[0]['id']
+    mi = {m['name']: m['id'] for m in api.req('GET', C + '/members')}; mo = {m['id']: m['name'] for m in D['m']}
+    hay = set(re.findall(r'<WeldData>.*?<Name>(.*?)</Name>', api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'), re.S))
+    for q in D['weld']:
+        if q['name'] in hay: continue
+        q = json.loads(json.dumps(q)); q.pop('id'); q['weld']['materialId'] = mw
+        for f in ('firstMemberOrPlate', 'secondMemberOrPlate'):
+            if q[f].get('operationId'): q[f]['operationId'] = ops[nom[q[f]['operationId']]]
+            if q[f].get('memberId'): q[f]['memberId'] = mi[mo[q[f]['memberId']]]
+        if q['name'] in ops: q['id'] = ops[q['name']]
+        r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); print('   repuesto', q['name'], q['weld']['size'], r['addedWithoutIssues'], str(r['issues'])[:150] if r['issues'] else '')
+
+
 def hacer(nombre):
     base, perf = GEMELO.get(nombre, (nombre, None)); ent = os.path.join(W, 'iom', base + '__1.xml')
     if perf:
@@ -79,7 +95,8 @@ def hacer(nombre):
     for i, l in enumerate(le):
         for q in l['memberLoadings']:
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
-    os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
+    if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json')), sep='\n     ')
+    reponer(C, P, D, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
     print(nombre, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '|', av, '| faltan', falt, '| ops', len(ops), 'de', len(D['ops']), resumen(C)); api.cerrar(pid)
 
 
