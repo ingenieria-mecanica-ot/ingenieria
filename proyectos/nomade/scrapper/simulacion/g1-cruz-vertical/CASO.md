@@ -9,6 +9,8 @@
 
 **CONTIENE SUPUESTOS A VERIFICAR:** I-J1 (cruz vertical del pórtico central: 50×50×4,75 en el CAD, 80×80×6,35 en RISA).
 
+**Reemplazado por el nudo completo:** `../ns10-superior/CASO.md`. Este modelo lleva tres de las siete barras del nudo; se conserva por la cruz de 80×80, que todavía no se corrió en el completo.
+
 ## 1. Ficha (enviada el 24 dic; corrida pedida por el responsable el 25 dic)
 - **Pregunta que contesta:** de los momentos de extremo que RISA da en la cruz vertical, ¿cuánto toma la chapa G1 y qué rango de tensión deja en su sección crítica?
 - **Verificación por norma previa:** fatiga por AISC 360-22 Apéndice 3 (memoria NS-10 arriba): uso 0,97 sin momentos de extremo (D-107) y 5,28 con los de RISA, casi todo flexión fuera del plano. Gobierna el nudo N372, corrida DERECHA-CENTRO (tensores), combinación 8, barra M232.
