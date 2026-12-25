@@ -2,11 +2,12 @@
 (1) Pmean,II/(b·D) <= pL·C1max·C2max = 1,38·pL   (C1max = 1,2; C2max = 1,15)
 (2) Pmean,I /(b·D) <= pL·C1·C2
 Pmean = (Pmin + 2·Pmax)/3 (4-2.4.1.1), con Pmin y Pmax de la misma rueda en el caso de carga que corresponde.
-Cargas: reacciones de RISA V19_V2 (contrapeso 35 kN) divididas por el ν de cada combinación (ISO 5049-1 método A, como en la Rev. 3)."""
+Cargas: reacciones de RISA V19_Roz divididas por el ν de cada combinación (ISO 5049-1 método A, como en la Rev. 3)."""
 import json, math, os
-R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reacciones_v19.json')))
-NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2
-CASO = {'I': range(8, 18), 'II': range(18, 54), 'III': range(54, 69)}
+R = {p + '_35': dict(coord=q['coord'], R={n: {lc: f[1] for lc, f in v.items()} for n, v in q['R'].items()})
+     for p, q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../_cargas-v22/puente.json'))).items()}
+NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2   # 97–132: caso II con −BLC 41 (V19_Roz)
+CASO = {'I': range(8, 18), 'II': [*range(18, 54), *range(97, 133)], 'III': range(54, 69)}
 b = 75 - 4 / 3 * 8          # A75 convexo: b = l - 4r/3 (FEM 4-2.4.1.2); l = 75, r = 8 (DIN 536-1, de la Rev. 2: SUPUESTO S4)
 pL = 5.0                     # T.4-2.4.1.3: σR > 500 MPa (rueda SAE 1045, Rm 570 MPa SUPUESTO S5)
 C2 = {'T0-T2': 1.25, 'T3-T5': 1.12, 'T6': 1.0, 'T7': 0.9, 'T8-T9': 0.8}   # T.4-2.4.1.5

@@ -1,8 +1,8 @@
-r"""Reacciones verticales por rueda de la testera del puente, de las 7 corridas RISA V19_V2 (contrapeso 35 kN, Drive RISA\Reportes\V19_V2; DERECHA-CENTRO solo existe en V19_V2_Roz) (bloque 7: reacciones de nudos).
+r"""Reacciones verticales por rueda de la testera del puente, de las 7 corridas RISA V19_Roz (Drive RISA\Reportes\V19_V2_Roz; Roz) (bloque 7: reacciones de nudos).
 Salida: reacciones_v19.json  {pos: {nudo: {lc: Fy[kN]}}} y coordenadas de los nudos de apoyo.
 Columna de la reacción vertical: Y global (README de datos-risa/V19, S-033). Nudos de apoyo: bloque 2."""
 import lzma, csv, glob, json, os
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_V2')
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../datos-risa/V19_Roz')
 out = {}
 for f in sorted(glob.glob(f'{D}/Scrapper_V19_Integrado_*.txt.xz')):
     pos = os.path.basename(f)[len('Scrapper_V19_Integrado_'):-len('.txt.xz')]

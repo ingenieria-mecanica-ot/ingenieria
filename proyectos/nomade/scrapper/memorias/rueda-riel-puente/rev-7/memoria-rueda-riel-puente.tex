@@ -1,0 +1,433 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Rueda de la testera sobre el riel A75}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · puente recuperador, testera de 80\,t}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Rueda--riel del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Carga máxima, caso II & 0{,}78 & \cumple\\
+\textbf{Desgaste, caso I} & 1{,}04 & \nocumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & RISA-3D V22, dividido por $\nu$\\
+Norma & FEM 2.131/2.132 (1997) §4-2.4\\
+Cálculo & \texttt{memorias/rueda-riel-puente/rev-7/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Objeto, alcance y revisiones}
+Se verifica el contacto entre la rueda de la testera comercial de 80\,t del puente y el riel A75, por FEM 2.131/2.132 §4-2.4, con las fuerzas de rueda del modelo estructural.
+
+\textbf{Fuera del alcance:} rueda del carro del redler (memoria propia), eje, rodamientos y motores de la testera, vía del puente.
+
+\begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
+0 & 22 dic 2026 & Emisión.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Normas y documentos de referencia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule
+Norma o documento & Uso & Estado\\\midrule
+FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); 4-2.4.1.1 ($P_{mean}$); 4-2.4.1.2 ($b$); T.4-2.4.1.3 ($p_L$); T.4-2.4.1.4.b ($C_1$); T.4-2.4.1.5 ($C_2$); T.2-1.3.2 (clases T) & Rige\\
+ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
+DIN 536-1:1991 & Tabla 1: A75, $k=75$\,mm, $r_1=8$\,mm; tabla 3: grado 880 & Riel\\
+Shigley, 9.ª ed. & Tabla A-20: SAE 1045 laminado en caliente, $S_{ut}=570$\,MPa & Complemento\\
+RISA-3D V22 & Reacciones de rueda N1, N2, N392, N393; 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Criterios de cálculo (Decisión interna D-TR23):}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
+\item \textbf{C-2}: $p_L$ con la $R_m$ de la rueda; el riel A75 grado 880 es más resistente y no gobierna.
+\item \textbf{C-3}: $C_1$ sin interpolar, con la fila de velocidad de giro igual o mayor (lado seguro).
+\item \textbf{C-4}: las 14 corridas son las de RISA V22 (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
+\item \textbf{C-5}: los casos I y II de FEM son los casos estructurales I y II del modelo; la sensibilidad a los casos de mecanismo (FEM §2-5) va como control.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[scale=1.1]\draw[thick] (-0.75,-0.6) -- (-0.75,-0.08) arc (180:90:0.08) -- (0.67,0) arc (90:0:0.08) -- (0.75,-0.6);
+\draw[thick] (-1.0,0) rectangle (1.0,2.5); \draw[thick] (-1.47,-0.25) rectangle (-1.0,2.5) (1.0,-0.25) rectangle (1.47,2.5);
+\node[font=\tiny] at (0,-0.35) {A75}; \node[font=\tiny] at (0,1.25) {rueda};\end{tikzpicture}\end{center}
+{\footnotesize Corte de la rueda por el eje sobre la cabeza del A75. Banda Ø250 × 100 y pestañas Ø300 medidas del STEP 10.03 (pieza «TS80 - Rueda»); riel según DIN 536-1.}
+
+\medskip\noindent
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Riel A75}
+$l^{A}=k$ & 75 & mm\\
+$r^{A}=r_1$ & 8 & mm\\
+$b$ & 64{,}33 & mm\\
+\grupo{Rueda}
+$D^{R}$ (banda) & 250 & mm\\
+$R_m^{R}$ & 570 & MPa\\
+$p_L$ & 5{,}0 & MPa\\
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\small\begin{tabular}{@{}l r l@{}}
+\grupo{Servicio}
+$v$ & 20 & m/min\\
+$n$ & 25{,}5 & rpm\\
+$T$ & 10\,035 & h\\
+$C_1$ / $C_2$ & 1{,}03 / 1{,}00 & --\\
+\end{tabular}\end{minipage}
+
+\smallskip{\footnotesize Superíndices: A = riel A75; R = rueda.}
+
+\subsection*{Nomenclatura}
+{\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule
+Símbolo & Qué es & Unidad & Origen\\\midrule
+$l^A$, $r^A$ & Ancho de la cabeza y radio de canto del riel & mm & DIN 536-1 tabla 1\\
+$b$ & Ancho útil de contacto, $l-\tfrac43 r$ (cabeza convexa) & mm & FEM 4-2.4.1.2\\
+$D^R$ & Diámetro de la banda de la rueda & mm & CAD (STEP 10.03)\\
+$R_m^R$ & Resistencia a la tracción de la rueda, SAE 1045 & MPa & Decisión interna (material); Shigley t.~A-20\\
+$p_L$ & Presión límite según $R_m^R$ & MPa & FEM T.4-2.4.1.3\\
+$v$, $n$ & Velocidad del puente y de giro de la rueda & m/min, rpm & Requisito R-06 (D-TR9)\\
+$T$ & Horas de traslación del puente en la vida & h & Requisitos R-01 a R-16 (D-TR9)\\
+$C_1$, $C_2$ & Coeficientes por velocidad y diámetro, y por clase de utilización & -- & FEM T.4-2.4.1.4.b y T.4-2.4.1.5\\
+$\nu$ & Factor del caso de carga (I 1,5; II 1,33; III 1,2) & -- & ISO 5049-1 §5.3\\
+$P_{min}$, $P_{max}$ & Reacción mínima y máxima de una rueda en un caso, sin $\nu$ & kN & Modelo estructural\\
+$P_{mean}$ & Carga media, $(P_{min}+2P_{max})/3$ & kN & FEM 4-2.4.1.1\\
+DCR & Relación demanda/capacidad; verifica si es $\le 1$ & -- & --\\\bottomrule
+\end{tabularx}}
+
+\section{Resumen de verificaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}X l r r r c@{}}\toprule
+Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
+Carga máxima, caso II & N392 & 5{,}36\,MPa & 6{,}90\,MPa & 0{,}777 & \okbox\\
+\textbf{Desgaste, caso I} & N392 & 5{,}36\,MPa & 5{,}15\,MPa & 1{,}040 & \nobox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad, con las cargas del modelo divididas por $\nu$ (C-1). Con $\nu$ (no corresponde a FEM): desgaste 1{,}56. Combinaciones de servicio S1 y S3 sin escalar: desgaste 1{,}03.}
+
+\subsection*{Resultado}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item La rueda de SAE 1045 con banda Ø250 y $R_m=570$\,MPa verifica la carga máxima y \textbf{no verifica el desgaste} con la clase T6: DCR 1{,}040.
+\item Con una rueda de $R_m>600$\,MPa ($p_L=5{,}6$) el desgaste verifica: DCR 0{,}93.
+\item Con $R_m=570$\,MPa el desgaste verifica hasta 6\,300\,h de traslación (3{,}1 de los 5 años de vida, FEM T.4-2.4.1.5). Se acepta el reemplazo de la rueda por desgaste antes del fin de la vida (Decisión interna D-TR65).
+\end{itemize}
+
+\section{Demanda}
+\subsection{Clase de utilización}
+\paso{Horas de traslación}{Tiempo en movimiento del puente, del simulador de operación (Tercero: FLB, Rascador ST) corrido con los requisitos y escalado por tonelada: 5 años, 13 locaciones por año, 48\,731\,t por locación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{t_Z}{m_{sim}}\,M_{loc}\,N_{loc}\\[2pt]
+T=\frac{9{,}50\,\mathrm{h}}{3\,000\,\mathrm{t}}\cdot 48\,731\,\mathrm{t}\cdot 65\\[2pt]
+T=\boxed{10\,035\,\mathrm{h}}\ \Rightarrow\ \text{T6}\end{aligned}$\par\vspace{2pt}}{Requisitos R-01 a R-16 (D-TR9); FEM T.2-1.3.2}
+\paso{Coeficiente de clase}{Clase T6.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_2=\boxed{1{,}00}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.5}
+\paso{Velocidad de la rueda}{Con Ø250 y 20\,m/min.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}n=\frac{v}{\pi D}=\frac{20}{\pi\cdot0{,}25}=25{,}5\,\mathrm{rpm}\\[2pt]
+C_1=\boxed{1{,}03}\end{aligned}$\par\vspace{2pt}}{FEM T.4-2.4.1.4.b; C-3}
+
+\subsection{Cargas por rueda}
+\pasofig{Carga media de la rueda}{Por rueda y por caso, en las 7 posiciones del carro y las 2 variantes, con el contrapeso de 35\,kN. Caso I para el desgaste; caso II para la carga máxima.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2\,P_{max}}{3}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1; C-1, C-5}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.75,-0.6) -- (-0.75,-0.08) arc (180:90:0.08) -- (0.67,0) arc (90:0:0.08) -- (0.75,-0.6);
+\draw[thick] (-1.0,0) rectangle (1.0,2.5); \draw[thick] (-1.47,-0.25) rectangle (-1.0,2.5) (1.0,-0.25) rectangle (1.47,2.5);
+\node[font=\tiny] at (0,-0.35) {A75}; \node[font=\tiny] at (0,1.25) {rueda};
+\draw[-latex,very thick,bad] (0,3.2) -- (0,2.55) node[pos=0,above,font=\scriptsize] {$P$};\end{tikzpicture}}
+
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Rueda & $P_{min,I}$ & $P_{max,I}$ & $P_{mean,I}$ & $P_{mean,II}$ & (1) & (2)\\\midrule
+N1 & 26{,}8 & 76{,}8 & 60{,}2 & 62{,}4 & 0{,}56 & 0{,}73\\
+N2 & 37{,}0 & 89{,}1 & 71{,}8 & 74{,}1 & 0{,}67 & 0{,}87\\
+N392 & 55{,}9 & 101{,}3 & 86{,}2 & 86{,}2 & 0{,}78 & 1{,}04\\
+N393 & 42{,}1 & 85{,}7 & 71{,}2 & 71{,}5 & 0{,}64 & 0{,}86\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize Cargas en kN, sin $\nu$. (1) y (2): DCR de carga máxima y de desgaste.}
+
+\section{Verificaciones}
+\chequeo{Carga máxima}{N392, caso II}{5{,}36\,MPa}{6{,}90\,MPa}{0{,}78}{\okbox}
+\pasofig{Presión media de contacto, caso II}{Lo que aprieta la rueda contra el riel con la carga más alta.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,II}}{b\,D}\\[2pt]
+q=\frac{86\,197\,\mathrm{N}}{64{,}33\cdot250\,\mathrm{mm^2}}\\[2pt]
+q=\boxed{5{,}36\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1)}{\begin{tikzpicture}[scale=0.9]\draw[thick] (-0.75,-0.6) -- (-0.75,-0.08) arc (180:90:0.08) -- (0.67,0) arc (90:0:0.08) -- (0.75,-0.6);
+\draw[thick] (-1.0,0) rectangle (1.0,2.5); \draw[thick] (-1.47,-0.25) rectangle (-1.0,2.5) (1.0,-0.25) rectangle (1.47,2.5);
+\node[font=\tiny] at (0,-0.35) {A75}; \node[font=\tiny] at (0,1.25) {rueda};
+\draw[bad,very thick,|-|] (-0.64,0.2) -- (0.64,0.2) node[midway,above,font=\scriptsize] {$b$};\end{tikzpicture}}
+\paso{Límite}{$p_L$ de la rueda SAE 1045 ($R_m$ 570\,MPa).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=p_L\,C_{1max}\,C_{2max}=5{,}0\cdot1{,}2\cdot1{,}15\\[2pt]
+q_{lim}=\boxed{6{,}90\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(1); T.4-2.4.1.3}
+\chequeo{Desgaste}{N392, caso I}{5{,}36\,MPa}{5{,}15\,MPa}{1{,}04}{\nobox}
+\paso{Presión media de contacto, caso I}{La carga de servicio que gasta la rueda.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,I}}{b\,D}\\[2pt]
+q=\frac{86\,182}{64{,}33\cdot250}\\[2pt]
+q=\boxed{5{,}36\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
+\paso{Límite}{Con la velocidad y las horas de la clase T6.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_{lim}=p_L\,C_1\,C_2=5{,}0\cdot1{,}03\cdot1{,}00\\[2pt]
+q_{lim}=\boxed{5{,}150\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec.~(2)}
+
+\begin{center}\includegraphics[width=0.8\linewidth]{uso_vs_horas.pdf}\end{center}
+{\footnotesize DCR a desgaste contra las horas de traslación en la vida, banda Ø250 y Ø300. El punto marca las 10\,035\,h de los requisitos.}
+
+\begin{center}\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Clase & $T$ [h] & $C_2$ & DCR Ø250 & DCR Ø300\\\midrule
+T2 & 400--800 & 1{,}25 & 0{,}83 & 0{,}69\\
+T3 & 800--1\,600 & 1{,}12 & 0{,}93 & 0{,}77\\
+T4 & 1\,600--3\,200 & 1{,}12 & 0{,}93 & 0{,}77\\
+T5 & 3\,200--6\,300 & 1{,}12 & 0{,}93 & 0{,}77\\
+T6 & 6\,300--12\,500 & 1{,}00 & 1{,}04 & 0{,}86\\
+T7 & 12\,500--25\,000 & 0{,}90 & 1{,}16 & 0{,}95\\
+T8 & 25\,000--50\,000 & 0{,}80 & 1{,}30 & 1{,}07\\
+T9 & 50\,000--… & 0{,}80 & 1{,}30 & 1{,}07\\
+\bottomrule\end{tabular}\end{center}
+
+\section{Controles}
+\paso{Orden de magnitud: presión de Hertz}{Con la carga media de desgaste; valor habitual para una rueda de acero sobre riel de grúa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{cg}=\sqrt{0{,}35\,E\,\frac{P}{b\,D}}=\sqrt{0{,}35\cdot210\,000\cdot5{,}36}\\[2pt]
+\sigma_{cg}=\boxed{628\MPa}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.2, nota 2}
+\paso{Sensibilidad a los casos de mecanismo}{Si los casos de mecanismo de FEM se arman con otras combinaciones del modelo: cargas especiales en el caso II, y esviaje y resistencia a la traslación en el caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\text{(1) con LC 54--68}=0{,}78\\[2pt]
+\text{(2) con LC 42--53}=\boxed{1{,}05}\end{aligned}$\par\vspace{2pt}}{FEM §2-5; C-5}
+
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X l@{}}\toprule
+ID & Dato & Valor adoptado & Estado\\\midrule
+\multicolumn{4}{@{}l}{Sin supuestos abiertos.}\\\bottomrule
+\end{tabularx}\end{center}
+\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+\item Certificado del material de la rueda (Proveedor): no es condición (Decisión interna D-TR65); con $R_m>600$\,MPa el desgaste verifica: DCR 0{,}93.
+\item Control por Shigley §3-19 (contacto de cilindros): falta cotejar la ec.~(3-73) con el PDF.
+\end{itemize}
+\end{document}
