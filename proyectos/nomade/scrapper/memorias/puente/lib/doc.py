@@ -1,10 +1,10 @@
 """Armado de memorias en formato C con plantillas/plantilla_memoria.tex Rev. 2 (ESTANDAR-MEMORIA.md).
 
-Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='14 de diciembre de 2026')
+Uso:  d = Doc(titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026')
       d.portada(filas, normas, origen_cargas, origen_geom, script, supuestos)
       d.add(texto); d.compilar(carpeta, nombre)
 """
-import os, shutil, subprocess
+import os, re, shutil, subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[6]
@@ -47,7 +47,13 @@ def estado(u):
 
 
 def tabla(cab, filas, spec, caption=None, label=None, size='small'):
-    """Tabla booktabs; las filas ya vienen con & y sin \\\\ final."""
+    """Tabla booktabs; las filas ya vienen con & y sin \\\\ final. Más de 26 filas: longtable, que se parte entre páginas."""
+    if len(filas) > 26:
+        cab = cab + r'\\\midrule'
+        t = [rf"{{\{size}\begin{{longtable}}{{{spec}}}"]
+        t.append((rf"\caption{{{caption}}}" + (rf"\label{{{label}}}" if label else '') + r'\\') if caption else '')
+        t.append(r'\toprule ' + cab + r'\endfirsthead \toprule ' + cab + r'\endhead \bottomrule\endfoot')
+        return '\n'.join(t + [f + r'\\' for f in filas]) + '\n\\end{longtable}}\n'
     t = [f"\\begin{{table}}[H]\\centering\\{size}"]
     if caption:
         t.append(f"\\caption{{{caption}}}" + (f"\\label{{{label}}}" if label else ''))
@@ -58,8 +64,17 @@ def tabla(cab, filas, spec, caption=None, label=None, size='small'):
     return '\n'.join(t) + '\n'
 
 
+def _genero(s):
+    """Concordancia de los textos armados con el nombre de la pieza («junto a la riel» -> «junto al riel»)."""
+    f, m = '(placa|columna|transversal)', '(riel|cordón|larguero)'
+    for a, b in ((rf'\bdel {f}\b', r'de la \1'), (rf'\bal {f}\b', r'a la \1'), (rf'\bel {f}\b', r'la \1'),
+                 (rf'\bde la {m}\b', r'del \1'), (rf'\ba la {m}\b', r'al \1'), (rf'\bla {m}\b', r'el \1')):
+        s = re.sub(a, b, s)
+    return s
+
+
 class Doc:
-    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='14 de diciembre de 2026'):
+    def __init__(self, titulo, subtitulo, corto, rev='0', fecha='22 de diciembre de 2026'):
         txt = PLANTILLA.read_text(encoding='utf-8')
         pre, resto = txt.split(r'\begin{document}', 1)
         self.mac = resto.split(r'\begin{titlepage}', 1)[0]     # macros del formato C (después de begin{document})
@@ -107,20 +122,24 @@ Revisión & \Rev{} --- \FechaRev\\
         self.tx.append(s)
 
     def compilar(self, carpeta, nombre):
-        carpeta = Path(carpeta)
-        carpeta.mkdir(parents=True, exist_ok=True)
-        for f in ('shigley-tikz.sty',):
-            if (REPO / 'plantillas' / f).exists():
-                shutil.copy(REPO / 'plantillas' / f, carpeta / f)
-        if not (carpeta / 'marca').exists() and (REPO / 'plantillas' / 'marca').exists():
-            shutil.copytree(REPO / 'plantillas' / 'marca', carpeta / 'marca')
-        doc = self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n'
-        (carpeta / f'{nombre}.tex').write_text(doc, encoding='utf-8')
-        env = {**os.environ, 'TEXINPUTS': f".:{REPO / 'plantillas'}:"}
-        for _ in range(2):
-            rc = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{nombre}.tex'],
-                                cwd=carpeta, env=env, stdout=subprocess.PIPE, text=True, errors='ignore')
-        err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
-        for ext in ('aux', 'log', 'out', 'toc'):
-            (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
-        return rc.returncode, err
+        import memfatiga
+        return compilar_tex(_genero(memfatiga.insertar(self.pre + self.port + ''.join(self.tx) + '\n\\end{document}\n', nombre)), carpeta, nombre)
+
+
+def compilar_tex(doc, carpeta, nombre):
+    carpeta = Path(carpeta)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for f in ('shigley-tikz.sty',):
+        if (REPO / 'plantillas' / f).exists():
+            shutil.copy(REPO / 'plantillas' / f, carpeta / f)
+    if not (carpeta / 'marca').exists() and (REPO / 'plantillas' / 'marca').exists():
+        shutil.copytree(REPO / 'plantillas' / 'marca', carpeta / 'marca')
+    (carpeta / f'{nombre}.tex').write_text(doc, encoding='utf-8')
+    env = {**os.environ, 'TEXINPUTS': f".:{REPO / 'plantillas'}:"}
+    for _ in range(2):
+        rc = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', f'{nombre}.tex'],
+                            cwd=carpeta, env=env, stdout=subprocess.PIPE, text=True, errors='ignore')
+    err = [l for l in rc.stdout.splitlines() if l.startswith('!')]
+    for ext in ('aux', 'log', 'out', 'toc'):
+        (carpeta / f'{nombre}.{ext}').unlink(missing_ok=True)
+    return rc.returncode, err

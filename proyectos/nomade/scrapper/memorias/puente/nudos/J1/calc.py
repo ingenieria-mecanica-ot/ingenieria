@@ -145,7 +145,7 @@ def caras(res, ext, fo, cs):
     return out
 
 
-K5 = [dict(id='TI', rol='T', B=120, t=T_RALA, Fy=B.FY_F24, Bb=80, tb=T_TI, Fyb=B.FY_TUBO, th=90, h=H, off=66,
+K5 = [dict(id='TI', rol='T', B=120, t=T_RALA, Fy=B.FY_F24, Bb=80, tb=T_TI, Fyb=B.FY_TUBO, th=90, h=H, off=66, le=79.0 - 40.0,
            eje_ip=lambda R: Y, eje_op=lambda R: X)]
 
 DETALLES = {'fts': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO), 'fvs': dict(tipo='normal', grupo='K4', det=451, Fy=B.FY_TUBO),

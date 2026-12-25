@@ -5,10 +5,10 @@ Uso: python3 calc.py            -> salida/memoria-UA4-empalme-BPJ.tex y .pdf, da
 Unidades internas: N, mm, MPa (se informan kN y kN·m donde corresponde).
 
 Fuentes:
-  - Geometría: geometria.json (step_bpj.py sobre el STEP del 7 dic 2026).
-  - Esfuerzos: RISA V19_Roz (estática, LC 8–68 y 97–132) y V19_V2 (fatiga, LC 8–17 ÷ 1,5), extremo J de las
+  - Geometría: geometria.json (step_bpj.py sobre el STEP del 24 dic 2026).
+  - Esfuerzos: RISA V23, variantes Tensores y Pistón, 7 posiciones cada una, extremo J de las
     barras del riel que llegan a la junta (M641 en z = −750, M643 en z = +750), tal cual (D-46).
-  - Normas: AISC 360-22 (rige resistencias, D-97/D-98), ISO 5049-1:1994 (control y fatiga), IRAM-IAS U 500-503:2012 t.1.
+  - Normas: AISC 360-22 (rige resistencias, D-97/D-98), ISO 5049-1:1994 (control), IRAM-IAS U 500-503:2012 t.1.
 """
 import json, math, shutil, sys
 from pathlib import Path
@@ -20,7 +20,6 @@ sys.path.insert(0, str(LIB))
 import risa, base as B, verif                          # noqa: E402
 from doc import Doc, fm, al, paso, chequeo, tabla, estado, esc   # noqa: E402
 
-RCD = 'RUEDA IZQ - CENTRO DERECHO'                      # corrida con contrapeso 40 kN (Supuesto S-PN2)
 INST = {'M641': 'z = -750', 'M643': 'z = +750'}         # barra del riel que termina en la junta (extremo J, x = 0)
 
 # ------------------------------------------------------------------ geometría (STEP)
@@ -55,7 +54,7 @@ s_b = sorted({round(abs((b['caja'][2] + b['caja'][5]) / 2)) for b in _bul})     
 shank = [c for b in _bul for c in b['cilindros'] if c['r'] == 10.0][0]
 x_punta = shank['caja'][0]                                         # 708,15
 x_R_int = _R['caja'][0]                                            # 715
-L_BUL = 50.0                                                       # M20×50 EN 14399-4 (D-114); el STEP tiene M20×60
+L_BUL = 50.0                                                       # M20×50 ISO 7412 (D-114); el STEP tiene M20×60
 L_fuera = round(x_R_int - x_punta - (60.0 - L_BUL), 2)             # negativo: la punta queda dentro de R
 lim_web = (hH / 2 - tf)                                            # del eje del alma a la cara interior del ala (49)
 assert s_b == [35, 95, 155] and abs(Lp - 400) < 0.5 and abs(hp - 70) < 0.5
@@ -80,17 +79,16 @@ A_H, Sz_H, Sy_H = B.HEB120['A'], B.HEB120['Sz'], B.HEB120['Sy']     # catálogo 
 Iz_H, Iy_H = Sz_H * hH / 2, Sy_H * bf / 2
 d_b = 20.0; Ab = math.pi * d_b ** 2 / 4; As = 245.0                 # ISO 5049-1 t.14
 Fnt, Fnv = 780.0, 470.0                                             # AISC t.J3.2, Group 150, roscas incluidas (N)
-F_pre = 155.0e3                                                     # ISO 5049-1 t.14 (M20 10.9, 610 N·m)
-Tb_aisc = 179.0e3                                                   # AISC t.J3.1M, Group 150, M20 (referencia)
+F_pre = 155.0e3                                                     # fuerza de cálculo ISO 5049-1 t.14 (solo control)
+Tp = 179.0e3                                                        # pretensado: AISC t.J3.1M, Group 150, M20 (D-126)
 Rp02, Rm_min, Rm_max = 900.0, 1000.0, 1200.0                        # ISO 5049-1 §6.3.1.3
-mu, ns, hf, Du = 0.30, 2, 1.0, 1.00
+mu, ns, hf, Du = 0.30, 2, 1.0, 1.13
 P_rosca = 2.5
 phi_v = phi_t = 0.75
 NU_T = {'I': 1.4, 'II': 1.25, 'III': 1.1}                           # ISO 5049-1 t.13
 lg = tP + tw + t_ar                                                 # largo de apriete (I-UA4-10)
 PHI_EL = [(0.5, 0.43), (1.0, 0.42), (1.5, 0.40), (2.0, 0.38)]       # ISO 5049-1 t.15
 phi_el = float(np.interp(lg / d_b, *zip(*PHI_EL)))
-SD_W1 = 98.0     # ISO 5049-1 t.21, clase C, W1, Fe 360, κ = −1 (mínimo de la curva, leído del PDF; I-UA4-8)
 
 T_SH = (tP, tR)
 SUMT = tP + tR
@@ -111,8 +109,8 @@ def cname(p):
 # ------------------------------------------------------------------ demanda (estática)
 def registros():
     out = []
-    for pos in risa.POS:
-        d = risa.corrida(pos, 'V19_Roz')
+    for pos in risa.AMBAS:
+        d = risa.corrida(pos, risa.VIG)
         for lc in lcs_est(d):
             for m in INST:
                 v = d['E'][(lc, m, 'J')]
@@ -241,14 +239,14 @@ def ch_inter(r):
 
 def ch_desliz(r):
     Vb, Tb = fuerzas_bulon(r)[:2]
-    ksc = max(1 - Tb / (Du * F_pre * 1), 0)
-    cap = 1.0 * mu * Du * hf * F_pre * ns * ksc
+    ksc = max(1 - Tb / (Du * Tp * 1), 0)
+    cap = 1.0 * mu * Du * hf * Tp * ns * ksc
     u = Vb / cap
     p = p_bulon(r) + [('Reducción por tracción', 'La tracción externa descomprime las chapas.',
-                       [f"k_{{sc}} = 1 - \\frac{{T_b}}{{D_u F_p n_b}} = 1 - \\frac{{{fm(Tb / 1e3, 2)}}}{{{fm(Du, 2)}\\cdot{fm(F_pre / 1e3, 0)}\\cdot1}} = \\boxed{{{fm(ksc, 3)}}}"],
-                       'AISC 360-22 J3.10, J3-5a; Interpretación I-UA4-4'),
+                       [f"k_{{sc}} = 1 - \\frac{{T_b}}{{D_u T_p n_b}} = 1 - \\frac{{{fm(Tb / 1e3, 2)}}}{{{fm(Du, 2)}\\cdot{fm(Tp / 1e3, 0)}\\cdot1}} = \\boxed{{{fm(ksc, 3)}}}"],
+                       'AISC 360-22 J3.10, J3-5a, t.~J3.1M'),
                       ('Resistencia al deslizamiento', 'Agujero normal, superficies clase A, dos planos de rozamiento.',
-                       [f"\\phi R_n = \\phi\\,\\mu D_u h_f F_p n_s k_{{sc}} = 1{{,}}00\\cdot{fm(mu, 2)}\\cdot{fm(Du, 2)}\\cdot1{{,}}0\\cdot{fm(F_pre / 1e3, 0)}\\cdot2\\cdot{fm(ksc, 3)} = \\boxed{{{fm(cap / 1e3, 1)}\\kN}}",
+                       [f"\\phi R_n = \\phi\\,\\mu D_u h_f T_p n_s k_{{sc}} = 1{{,}}00\\cdot{fm(mu, 2)}\\cdot{fm(Du, 2)}\\cdot1{{,}}0\\cdot{fm(Tp / 1e3, 0)}\\cdot2\\cdot{fm(ksc, 3)} = \\boxed{{{fm(cap / 1e3, 1)}\\kN}}",
                         f"U = \\frac{{V_b}}{{\\phi R_n}} = \\frac{{{fm(Vb / 1e3, 2)}}}{{{fm(cap / 1e3, 1)}}} = \\boxed{{{fm(u, 3)}}}"],
                        'AISC 360-22 J3.9, J3-4; Supuesto S-UA4-2')]
     o = res(u, f"{fm(Vb / 1e3, 1)} kN", f"{fm(cap / 1e3, 1)} kN", p, 1.0, r)
@@ -346,7 +344,7 @@ def ch_chapa_flex(r, neta=False):
         ref = 'AISC 360-22 F11-1 ($Z = th^2/4 \\le 1{,}5F_yS$), H1-1b ($P_r = 0$)'
         tit = 'Fluencia por flexión'
     else:
-        ref = 'AISC 360-22 J4.5; Interpretación I-UA4-9; H1-1b ($P_r = 0$)'
+        ref = 'AISC 360-22 J4.5; Interpretación I-UA4-8; H1-1b ($P_r = 0$)'
         tit = 'Rotura por flexión en la sección neta del primer agujero'
     p.append((tit, 'Interacción lineal de los dos momentos.',
               [f"Z_{{ip}} = {fm(Zip, 0)}\\,\\mathrm{{mm^3}},\\ Z_{{op}} = {fm(Zop, 0)}\\,\\mathrm{{mm^3}},\\quad \\phi M_{{n,ip}} = {fm(ph * Mn_ip / 1e6, 3)}\\kNm,\\ \\phi M_{{n,op}} = {fm(ph * Mn_op / 1e6, 3)}\\kNm",
@@ -381,7 +379,7 @@ def iso_Na(r):
     p = p_bulon(r) + [('Tracción adicional admisible', f'Largo de apriete $l_g = t^P + t^w + t_{{ar}} = {fm(lg, 1)}$~mm, $l_g/d = {fm(lg / d_b, 2)}$, $\\phi_{{el}} = {fm(phi_el, 3)}$ (t.15).',
                        [f"N_a = \\frac{{0{{,}}12R_{{p0,2}}A_s}}{{\\nu_a\\phi_{{el}}}} = \\frac{{0{{,}}12\\cdot{fm(Rp02, 0)}\\cdot{fm(As, 0)}}}{{{fm(r['nu'], 2)}\\cdot{fm(phi_el, 3)}}} = \\boxed{{{fm(Na / 1e3, 1)}\\kN}}",
                         f"U = \\frac{{N_s}}{{N_a}} = \\frac{{{fm(Ns / 1e3, 2)}}}{{{fm(Na / 1e3, 1)}}} = \\boxed{{{fm(u, 3)}}}"],
-                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-10')]
+                       'ISO 5049-1 §6.3.2, t.15; Interpretación I-UA4-8')]
     return dict(dcr=u, dem=f"{fm(Ns / 1e3, 1)} kN", cap=f"{fm(Na / 1e3, 1)} kN", pasos=p, n=r['nu'] / u if u else 99)
 
 
@@ -521,7 +519,7 @@ def barrido():
     Rstr = 0.6 * FuR * ASN * Le
     Fb = As * Rm_max
     u = Fb / Rstr
-    u_ap = (F_pre) / (0.75 * Rstr)
+    u_ap = Tp / (0.75 * Rstr)
     return dict(ASN=ASN, Le=Le, Rstr=Rstr, Fb=Fb, dcr=u, u_ap=u_ap)
 
 
@@ -559,74 +557,9 @@ def sin_contacto(recs, excl=None):
     lcw = [s_b[1] - s_b[0] - dhw, s_b[2] - s_b[1] - dhw, 1e9]
     Rw = sum(min(0.75 * aplast(tw, FuW, l), cap_b) for l in lcw)
     ksc = 1.0
-    Rs = mu * Du * hf * F_pre * ns
+    Rs = mu * Du * hf * Tp * ns
     Ta = F_pre * mu * ns / NU_T[r['caso']]
     return dict(r=r, N=N, corte=Vb / cap_b, apl=N / Rw, desl=Vb / Rs, iso=(Vb / r['nu']) / Ta, Rw=Rw)
-
-
-# ------------------------------------------------------------------ fatiga (V19_V2, caso I ÷ 1,5)
-def estaciones_riel(d, z):
-    out = []
-    for m, (i, j, s) in d['M'].items():
-        if s != '1_Larguero HEB120':
-            continue
-        pi, pj = np.array(d['N'][i]), np.array(d['N'][j])
-        if abs(pi[2] - z) > 1 or abs(pi[1] - 2200) > 1 or max(abs(pi[0]), abs(pj[0])) > 3000:
-            continue
-        for k in range(5):
-            x = pi[0] + (pj[0] - pi[0]) * k / 4
-            out.append((x, m, k))
-    return sorted(out)
-
-
-def fatiga():
-    puntos = {}
-    for pos in risa.POS:
-        d = risa.corrida(pos, 'V19_V2')
-        ix = {c: j for j, c in enumerate(d['LC'])}
-        for m, zl in (('M641', -750.0), ('M643', 750.0)):
-            est = estaciones_riel(d, zl)
-            for lc in range(8, 18):
-                v = d['E'][(lc, m, 'J')] / 1.5
-                r = dict(N=v[0], Vy=v[1], Vz=v[2], T=v[3], My=v[4], Mz=v[5], nu=1.0)
-                for pz in ('P', 'R'):
-                    c = CH[pz]; t = c['t']
-                    V, Mip, Mop, tauT = chapa_esf(r, pz)
-                    sip = r['Vy'] * 1e3 * sc * t / SUMT / (t * hp ** 2 / 6)
-                    sop = r['Vz'] * 1e3 * sc * t ** 3 / SUMT3 / (hp * t ** 2 / 6)
-                    for a in (1, -1):
-                        for b in (1, -1):
-                            puntos.setdefault((f'ch{pz}', m, a, b), []).append((pos, a * sip + b * sop, lc))
-                    tV = r['Vy'] * 1e3 * t / SUMT / (hp * t); tT = r['T'] * 1e6 * t / J_pl
-                    for a in (1, -1):
-                        puntos.setdefault((f'tau{pz}', m, a, 0), []).append((pos, tV + a * tT, lc))
-                # alma del riel en los agujeros: estaciones que encierran cada agujero (Supuesto S-PN1)
-                An = A_H - dhw * tw
-                for xh in (-155, -95, -35, 35, 95, 155):
-                    xs = [e for e in est]
-                    izq = max([e for e in xs if e[0] <= xh], key=lambda e: e[0])
-                    der = min([e for e in xs if e[0] >= xh], key=lambda e: e[0])
-                    for (xe, mm, k) in (izq, der):
-                        s = d['S'][mm][ix[lc], k] / 1.5
-                        sig = -s[0] * 1e3 / An - abs(s[5]) * 1e6 * (dhw / 2) / Iz_H - abs(s[4]) * 1e6 * (tw / 2) / Iy_H
-                        puntos.setdefault(('alma', m, xh, (mm, k)), []).append((pos, sig, lc))
-    out = {}
-    for k, ser in puntos.items():
-        fam = k[0][:-1] if k[0][:2] in ('ch', 'ta') else k[0]
-        for excl in (None, RCD):
-            s = np.array([v for p, v, _ in ser if p != excl])
-            lcs = [c for p, _, c in ser if p != excl]
-            capf = (lambda kp, sm: verif.tau_D(kp)) if fam == 'tau' else (lambda kp, sm: SD_W1)
-            smax, sotro, kap, i = B.ciclo_lc(s, lcs, capf)   # batch por combinación
-            if fam == 'tau':
-                adm = verif.tau_D(kap)
-            else:
-                adm = SD_W1
-            u = abs(smax) / adm
-            key = (fam, excl)
-            if key not in out or u > out[key]['dcr']:
-                out[key] = dict(dcr=u, smax=smax, sotro=sotro, kap=kap, adm=adm, punto=k)
-    return out
 
 
 # ------------------------------------------------------------------ main
@@ -635,30 +568,26 @@ def main():
     R = {}
     for k, tit, f, norma in ESTATICOS:
         o, r = gobierna(recs, f)
-        o35, r35 = gobierna(recs, f, RCD)
-        R[k] = dict(tit=tit, o=o, r=r, dcr35=o35['dcr'], norma=norma)
+        R[k] = dict(tit=tit, o=o, r=r, norma=norma)
     Pu = max(r['N'] for r in recs) * 1e3
-    Pu35 = max(r['N'] for r in recs if r['pos'] != RCD) * 1e3
     rPu = max(recs, key=lambda r: r['N'])
-    J = j14(recs, Pu); J35 = j14(recs, Pu35)
-    J2 = j14b2(Pu); J2_35 = j14b2(Pu35)
+    J = j14(recs, Pu)
+    J2 = j14b2(Pu)
     BR = barrido()
     DI = distancias()
-    SC = sin_contacto(recs); SC35 = sin_contacto(recs, RCD)
-    FA = fatiga()
+    SC = sin_contacto(recs)
     # equilibrio del grupo (control)
     fv = [1 / n_b + sc * r_ / Sr2 for r_ in ri]
     eq_F = sum(fv); eq_M = sum(f_ * r_ for f_, r_ in zip(fv, ri))
     assert abs(eq_F - 1) < 1e-9 and abs(eq_M - sc) < 1e-9
     datos = dict(geom=dict(tR=tR, tP=tP, hp=hp, Lp=Lp, dhP=dhP, dhR=dhR, dhw=dhw, tw=tw, bf=bf, hH=hH, tf=tf, r=r_f,
                            s_b=s_b, L_fuera=L_fuera, rcP=rcP),
-                 estatica={k: dict(dcr=v['o']['dcr'], dcr35=v['dcr35'], pos=v['r']['pos'], lc=v['r']['lc'], m=v['r']['m'])
+                 estatica={k: dict(dcr=v['o']['dcr'], pos=v['r']['pos'], lc=v['r']['lc'], m=v['r']['m'])
                            for k, v in R.items()},
-                 J14={k: dict(dcr=v['dcr'], dcr35=J35[k]['dcr']) for k, v in J.items()},
+                 J14={k: dict(dcr=v['dcr']) for k, v in J.items()},
                  J14b2=dict(dcr_v=J2['dcr_v'], dcr_t=J2['dcr_t']), barrido=BR,
                  sin_contacto={k: SC[k] for k in ('corte', 'apl', 'desl', 'iso')},
-                 fatiga={f"{k[0]}|{k[1]}": dict(dcr=v['dcr'], smax=v['smax'], sotro=v['sotro'], kap=v['kap'], adm=v['adm'])
-                         for k, v in FA.items()}, Pu=Pu, Pu35=Pu35)
+                 Pu=Pu)
     json.dump(datos, open(AQUI / 'datos.json', 'w'), indent=1, ensure_ascii=False, default=float)
     if '--sin-memoria' not in sys.argv:
         import memoria

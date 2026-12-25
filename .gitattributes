@@ -1,2 +1,6 @@
 *.bat -text
 *.vbs -text
+# Corren en Linux (WSL): con CRLF fallan
+herramientas/simulacion/** text eol=lf
+herramientas/simulacion/**/*.cmd text eol=crlf
+herramientas/simulacion/**/*.ps1 text eol=crlf

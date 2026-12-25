@@ -1,0 +1,477 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Riel ASCE con clip soldable para el carro}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · reemplazo de la barra □2¼″ sobre el HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Riel ASCE del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{22 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Rueda Demag, carga máxima (FEM, ec. 1) & 0{,}68 & \cumple\\
+Rueda Demag, desgaste (FEM, ec. 2) & 0{,}90 & \cumple\\
+Clip M12, empuje lateral (fabricante) & 0{,}17 & \cumple\\
+Soldadura de la aleta al canto del ala (AISC J2.4, F11) & 0{,}78 & \cumple\\
+Ala del HEB, tirón del clip (AISC F11) & 0{,}74 & \cumple\\
+Ala del HEB, apoyo del canto del pie (AISC F11) & 0{,}60 & \cumple\\
+Ala del HEB, transversal más longitudinal (von Mises) & 0{,}88 & \cumple\\
+Alma del HEB bajo la rueda, fluencia (AISC J10.2) & 0{,}80 & \cumple\\
+Alma del HEB bajo la rueda, aplastamiento (AISC J10.3) & 0{,}62 & \cumple\\
+Riel entre clips, flexión lateral & 1{,}17 & \nocumple\\
+Retén de la punta, filete (AISC J2.4) & 0{,}27 & \cumple\\
+Fatiga del ala en la punta de la aleta (ISO t.21, K3) & 1{,}02 & \nocumple\\
+\textbf{Fatiga del ala bajo el filete del clip (ISO t.21, K4)} & 1{,}56 & \nocumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Cargas & RISA-3D V22, Tensores y Pistón\\
+Normas & FEM 2.131; AISC 360-22; ISO 5049-1 (fatiga)\\
+Cálculo & \texttt{memorias/riel-asce-carro/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-060 (juego de la rueda), S-061 (grado del riel), S-062 (tirón del clip).
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se evalúa cambiar la barra maciza □2¼″ que guía las ruedas del carro del redler por un riel ASCE de 50, 55 o 60\,lb/yd, sujeto al HEB 120 del puente con clips de base soldada y tapa abulonada. El riel ASCE figura como posibilidad en la Decisión interna D-TR6; la solución vigente es la barra (D-TR7, D-TR48). Se verifica la rueda sobre cada riel y, para el riel elegido, el clip, su asiento y el HEB.
+
+Fuera del alcance: el tope de fin de carrera y la garra antivuelco del carro sobre el riel nuevo, que se rediseñan si se adopta el cambio (sección~\ref{sec:cambia}).
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Resultado}
+\begin{itemize}\itemsep1pt
+\item \textbf{Riel y rueda:} los tres rieles verifican con la Demag DRS 200 y con la FORVIS. El ASCE 60 no hace falta por resistencia; con la Demag deja solo 4{,}7\,mm de juego. El ASCE 50 deja 11{,}0\,mm.
+\item \textbf{Fijación con clip soldable sobre el HEB 120: no verifica.} El clip pide 173\,mm de asiento y el ala tiene 120: hay que agregar una aleta a cada lado. El filete del clip cae sobre el ala del HEB y la lleva a DCR 1{,}56 a fatiga. La punta de la aleta, aun a 45° y amolada, da 1{,}02.
+\item \textbf{Riel junto a la unión central:} el voladizo de 466\,mm desde el último clip da a flexión lateral DCR 1{,}17 con la fluencia del F-24 (Supuesto S-061): no verifica. El tramo entre clips, cada 1\,025\,mm, da 0{,}64.
+\item \textbf{Barra □2¼″ con topes ⅝″:} el mismo control de fatiga del ala da 0{,}87 (caso 344, K3) y verifica.
+\item \textbf{Conclusión:} se mantiene la barra. Un riel ASCE sobre este HEB necesita una fijación que no suelde sobre el ala (sección~\ref{sec:cambia}).
+\end{itemize}
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}X >{\raggedright\arraybackslash}p{37mm} r r r c@{}}\toprule Verificación (ASCE 50) & Combinación & Demanda & Capacidad & DCR & \\\midrule
+Rueda Demag, carga máxima (FEM, ec. 1) & caso II & $5{,}23\,\mathrm{MPa}$ & $7{,}73\,\mathrm{MPa}$ & 0{,}68 & \okbox\\
+Rueda Demag, desgaste (FEM, ec. 2) & caso I & $5{,}05\,\mathrm{MPa}$ & $5{,}60\,\mathrm{MPa}$ & 0{,}90 & \okbox\\
+Clip M12, empuje lateral (fabricante) & IZQUIERDA, Tensores, LC 123 & $10{,}9\,\mathrm{kN}$ & $65\,\mathrm{kN}$ & 0{,}17 & \okbox\\
+Soldadura de la aleta al canto del ala (AISC J2.4, F11) & IZQUIERDA, Tensores, LC 91 & $164{,}6\,\mathrm{MPa}$ & $211{,}5\,\mathrm{MPa}$ & 0{,}78 & \okbox\\
+Ala del HEB, tirón del clip (AISC F11) & IZQUIERDA, Tensores, LC 91 & $157{,}0\,\mathrm{MPa}$ & $211{,}5\,\mathrm{MPa}$ & 0{,}74 & \okbox\\
+Ala del HEB, apoyo del canto del pie (AISC F11) & IZQUIERDA, Tensores, LC 123 & $126{,}3\,\mathrm{MPa}$ & $211{,}5\,\mathrm{MPa}$ & 0{,}60 & \okbox\\
+Ala del HEB, transversal más longitudinal (von Mises) & RUEDA IZQ - CENTRO DERECHO, Tensores, LC 123 & $185{,}9\,\mathrm{MPa}$ & $211{,}5\,\mathrm{MPa}$ & 0{,}88 & \okbox\\
+Alma del HEB bajo la rueda, fluencia (AISC J10.2) & IZQUIERDA, Tensores, LC 12 & $70{,}3\,\mathrm{kN}$ & $88\,\mathrm{kN}$ & 0{,}80 & \okbox\\
+Alma del HEB bajo la rueda, aplastamiento (AISC J10.3) & IZQUIERDA, Tensores, LC 12 & $70{,}3\,\mathrm{kN}$ & $113\,\mathrm{kN}$ & 0{,}62 & \okbox\\
+Riel entre clips, flexión lateral & IZQUIERDA, Tensores, LC 123 & $247{,}8\,\mathrm{MPa}$ & $211{,}5\,\mathrm{MPa}$ & 1{,}17 & \nobox\\
+Retén de la punta, filete (AISC J2.4) & IZQUIERDA, Piston, LC 63 & $57{,}3\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}27 & \okbox\\
+Fatiga del ala en la punta de la aleta (ISO t.21, K3) & caso I, Tensores, $x=2\,550$ & $110{,}8\,\mathrm{MPa}$ & $108{,}7\,\mathrm{MPa}$ & 1{,}02 & \nobox\\
+\textbf{Fatiga del ala bajo el filete del clip (ISO t.21, K4)} & caso I, Tensores, $x=2\,606$ & $108{,}3\,\mathrm{MPa}$ & $69{,}4\,\mathrm{MPa}$ & \textbf{1{,}56} & \nobox\\
+\bottomrule\end{tabularx}\end{center}
+{\footnotesize DCR: relación demanda/capacidad; verifica si es $\le1$. LC: número de combinación del Modelo estructural.}
+
+\needspace{12\baselineskip}\section{Esquemas}
+\begin{center}\begin{tikzpicture}[x=0.42mm,y=0.42mm,font=\scriptsize]\begin{scope}\filldraw[fill=gray!15] (-60,-11) rectangle (60,0); \filldraw[fill=gray!15] (-3.25,-45) rectangle (3.25,-11);\filldraw[fill=gray!35] (-28.6,0) rectangle (28.6,57.15); \foreach \s in {1,-1}{\filldraw[fill=gray!60] (\s*34.6,0) rectangle (\s*50.5,15.9);}\node at (0,30) {\begin{tabular}{c}barra\\□2¼″\end{tabular}}; \draw[|<->|] (-70,0) -- node[left] {57,2} (-70,57.15); \draw[|<->|] (-60,-52) -- node[below] {120} (60,-52);\draw[stealth-] (45,16) -- (62,34) node[above] {tope ⅝″}; \node[font=\bfseries] at (0,132) {HOY}; \end{scope}\begin{scope}[xshift=80mm]\filldraw[fill=gray!15] (-60,-11) rectangle (60,0); \filldraw[fill=gray!15] (-3.25,-45) rectangle (3.25,-11);\filldraw[fill=red!25] (60.0,0) -- (98.1,0) -- (98.1,-12.7) -- (60.0,-12.7) -- cycle; \fill[black] (57.0,0) -- (63.0,0) -- (60.0,-5.5) -- cycle; \fill[black] (57.0,-11) -- (63.0,-11) -- (60.0,-5.5) -- cycle; \filldraw[fill=red!12] (55.2,0) -- (86.7,0) -- (86.7,14) -- (55.2,14) -- cycle; \filldraw[fill=red!12] (38.0,13) -- (44.0,17) -- (82.0,17) -- (82.0,26) -- (42.0,26) -- (36.0,20) -- cycle; \filldraw[fill=gray!60] (64.0,26) -- (78.0,26) -- (78.0,33) -- (64.0,33) -- cycle;\filldraw[fill=red!25] (-60.0,0) -- (-98.1,0) -- (-98.1,-12.7) -- (-60.0,-12.7) -- cycle; \fill[black] (-57.0,0) -- (-63.0,0) -- (-60.0,-5.5) -- cycle; \fill[black] (-57.0,-11) -- (-63.0,-11) -- (-60.0,-5.5) -- cycle; \filldraw[fill=red!12] (-55.2,0) -- (-86.7,0) -- (-86.7,14) -- (-55.2,14) -- cycle; \filldraw[fill=red!12] (-38.0,13) -- (-44.0,17) -- (-82.0,17) -- (-82.0,26) -- (-42.0,26) -- (-36.0,20) -- cycle; \filldraw[fill=gray!60] (-64.0,26) -- (-78.0,26) -- (-78.0,33) -- (-64.0,33) -- cycle;\filldraw[fill=gray!35] (49.22,0.00) -- (49.22,0.70) -- (49.22,1.41) -- (49.22,2.11) -- (49.22,2.81) -- (49.22,3.52) -- (49.22,4.22) -- (49.22,4.92) -- (49.22,5.62) -- (48.22,6.33) -- (45.17,7.03) -- (42.13,7.73) -- (39.08,8.44) -- (36.04,9.14) -- (32.99,9.84) -- (29.95,10.55) -- (26.90,11.25) -- (23.86,11.95) -- (20.81,12.66) -- (17.77,13.36) -- (14.72,14.06) -- (11.68,14.76) -- (8.63,15.47) -- (5.58,16.17) -- (5.55,16.87) -- (5.55,17.58) -- (5.55,18.28) -- (5.55,18.98) -- (5.55,19.69) -- (5.55,20.39) -- (5.55,21.09) -- (5.55,21.80) -- (5.55,22.50) -- (5.55,23.20) -- (5.55,23.90) -- (5.55,24.61) -- (5.55,25.31) -- (5.55,26.01) -- (5.55,26.72) -- (5.55,27.42) -- (5.55,28.12) -- (5.55,28.83) -- (5.55,29.53) -- (5.55,30.23) -- (5.55,30.94) -- (5.55,31.64) -- (5.55,32.34) -- (5.55,33.04) -- (5.55,33.75) -- (5.55,34.45) -- (5.55,35.15) -- (5.55,35.86) -- (5.55,36.56) -- (5.55,37.26) -- (5.55,37.97) -- (5.55,38.67) -- (5.55,39.37) -- (5.55,40.08) -- (5.55,40.78) -- (5.55,41.48) -- (5.55,42.18) -- (5.55,42.89) -- (5.55,43.59) -- (5.55,44.29) -- (5.55,45.00) -- (5.55,45.70) -- (5.55,46.40) -- (5.55,47.11) -- (5.55,47.81) -- (5.55,48.51) -- (5.55,49.22) -- (5.55,49.92) -- (5.55,50.62) -- (5.55,51.32) -- (5.55,52.03) -- (5.55,52.73) -- (5.55,53.43) -- (5.55,54.14) -- (5.55,54.84) -- (5.55,55.54) -- (5.55,56.25) -- (5.55,56.95) -- (5.55,57.65) -- (5.55,58.35) -- (5.55,59.06) -- (5.55,59.76) -- (5.55,60.46) -- (5.55,61.17) -- (5.55,61.87) -- (5.55,62.57) -- (5.55,63.28) -- (5.55,63.98) -- (5.55,64.68) -- (5.55,65.39) -- (5.55,66.09) -- (5.55,66.79) -- (5.55,67.49) -- (5.55,68.20) -- (5.55,68.90) -- (5.55,69.60) -- (5.55,70.31) -- (5.55,71.01) -- (8.03,71.71) -- (11.07,72.42) -- (14.12,73.12) -- (17.16,73.82) -- (20.21,74.53) -- (23.25,75.23) -- (26.30,75.93) -- (26.99,76.63) -- (26.99,77.34) -- (26.99,78.04) -- (26.99,78.74) -- (26.99,79.45) -- (26.99,80.15) -- (26.99,80.85) -- (26.99,81.56) -- (26.99,82.26) -- (26.99,82.96) -- (26.99,83.67) -- (26.99,84.37) -- (26.99,85.07) -- (26.99,85.77) -- (26.99,86.48) -- (26.99,87.18) -- (26.99,87.88) -- (26.99,88.59) -- (26.99,89.29) -- (26.99,89.99) -- (26.99,90.70) -- (26.94,91.40) -- (26.82,92.10) -- (26.64,92.81) -- (26.39,93.51) -- (26.06,94.21) -- (25.64,94.91) -- (25.11,95.62) -- (24.44,96.32) -- (23.56,97.02) -- (22.32,97.73) -- (19.45,98.43) -- (-19.45,98.43) -- (-22.32,97.73) -- (-23.56,97.02) -- (-24.44,96.32) -- (-25.11,95.62) -- (-25.64,94.91) -- (-26.06,94.21) -- (-26.39,93.51) -- (-26.64,92.81) -- (-26.82,92.10) -- (-26.94,91.40) -- (-26.99,90.70) -- (-26.99,89.99) -- (-26.99,89.29) -- (-26.99,88.59) -- (-26.99,87.88) -- (-26.99,87.18) -- (-26.99,86.48) -- (-26.99,85.77) -- (-26.99,85.07) -- (-26.99,84.37) -- (-26.99,83.67) -- (-26.99,82.96) -- (-26.99,82.26) -- (-26.99,81.56) -- (-26.99,80.85) -- (-26.99,80.15) -- (-26.99,79.45) -- (-26.99,78.74) -- (-26.99,78.04) -- (-26.99,77.34) -- (-26.99,76.63) -- (-26.30,75.93) -- (-23.25,75.23) -- (-20.21,74.53) -- (-17.16,73.82) -- (-14.12,73.12) -- (-11.07,72.42) -- (-8.03,71.71) -- (-5.55,71.01) -- (-5.55,70.31) -- (-5.55,69.60) -- (-5.55,68.90) -- (-5.55,68.20) -- (-5.55,67.49) -- (-5.55,66.79) -- (-5.55,66.09) -- (-5.55,65.39) -- (-5.55,64.68) -- (-5.55,63.98) -- (-5.55,63.28) -- (-5.55,62.57) -- (-5.55,61.87) -- (-5.55,61.17) -- (-5.55,60.46) -- (-5.55,59.76) -- (-5.55,59.06) -- (-5.55,58.35) -- (-5.55,57.65) -- (-5.55,56.95) -- (-5.55,56.25) -- (-5.55,55.54) -- (-5.55,54.84) -- (-5.55,54.14) -- (-5.55,53.43) -- (-5.55,52.73) -- (-5.55,52.03) -- (-5.55,51.32) -- (-5.55,50.62) -- (-5.55,49.92) -- (-5.55,49.22) -- (-5.55,48.51) -- (-5.55,47.81) -- (-5.55,47.11) -- (-5.55,46.40) -- (-5.55,45.70) -- (-5.55,45.00) -- (-5.55,44.29) -- (-5.55,43.59) -- (-5.55,42.89) -- (-5.55,42.18) -- (-5.55,41.48) -- (-5.55,40.78) -- (-5.55,40.08) -- (-5.55,39.37) -- (-5.55,38.67) -- (-5.55,37.97) -- (-5.55,37.26) -- (-5.55,36.56) -- (-5.55,35.86) -- (-5.55,35.15) -- (-5.55,34.45) -- (-5.55,33.75) -- (-5.55,33.04) -- (-5.55,32.34) -- (-5.55,31.64) -- (-5.55,30.94) -- (-5.55,30.23) -- (-5.55,29.53) -- (-5.55,28.83) -- (-5.55,28.12) -- (-5.55,27.42) -- (-5.55,26.72) -- (-5.55,26.01) -- (-5.55,25.31) -- (-5.55,24.61) -- (-5.55,23.90) -- (-5.55,23.20) -- (-5.55,22.50) -- (-5.55,21.80) -- (-5.55,21.09) -- (-5.55,20.39) -- (-5.55,19.69) -- (-5.55,18.98) -- (-5.55,18.28) -- (-5.55,17.58) -- (-5.55,16.87) -- (-5.58,16.17) -- (-8.63,15.47) -- (-11.68,14.76) -- (-14.72,14.06) -- (-17.77,13.36) -- (-20.81,12.66) -- (-23.86,11.95) -- (-26.90,11.25) -- (-29.95,10.55) -- (-32.99,9.84) -- (-36.04,9.14) -- (-39.08,8.44) -- (-42.13,7.73) -- (-45.17,7.03) -- (-48.22,6.33) -- (-49.22,5.62) -- (-49.22,4.92) -- (-49.22,4.22) -- (-49.22,3.52) -- (-49.22,2.81) -- (-49.22,2.11) -- (-49.22,1.41) -- (-49.22,0.70) -- (-49.22,0.00) -- cycle; \node[font=\tiny] at (0,82) {ASCE 50};\draw[|<->|] (-104,0) -- node[left] {98,4} (-104,98.43); \draw[|<->|] (-98.1,-52) -- node[below] {196,2} (98.1,-52); \draw[|<->|] (-27,102) -- node[above] {54,0} (27,102);\draw[stealth-] (73,33) -- (66,56) node[above] {\begin{tabular}{c}clip M12\\soldable\end{tabular}}; \draw[stealth-] (80,-12.7) -- (80,-28) node[below] {aleta 1½″ × ½″}; \node[font=\bfseries] at (0,132) {PROPUESTA}; \end{scope}\end{tikzpicture}\\{\footnotesize Corte transversal [mm]. En rojo, lo que se agrega. La forma del clip es esquemática.}\\[8pt]\begin{tikzpicture}[x=0.42mm,y=0.42mm,font=\scriptsize]
+\fill[gray!12] (-130,-60) rectangle (130,60); \draw (-130,-60) -- (130,-60) (-130,60) -- (130,60);
+\fill[gray!35] (-130,-49.2) rectangle (130,49.2); \draw (-130,-49.2) -- (130,-49.2) (-130,49.2) -- (130,49.2); \draw (-130,-27) -- (130,-27) (-130,27) -- (130,27); \node at (-80,0) {ASCE 50};
+\foreach \s in {1,-1}{\filldraw[fill=red!25] (-75,\s*60) -- (75,\s*60) -- (36.9,\s*98.1) -- (-36.9,\s*98.1) -- cycle; \draw[line width=1.6pt] (-75,\s*60) -- (75,\s*60);
+ \filldraw[fill=red!12] (-20,\s*38) rectangle (20,\s*86.7); \draw (0,\s*70) circle (6);}
+\draw[|<->|] (-75,103) -- node[above] {150} (75,103); \draw[|<->|] (140,60) -- node[right] {38,1} (140,98.1); \draw[stealth-] (60,75) -- (95,100) node[right] {45°, puntas amoladas};
+\end{tikzpicture}\\{\footnotesize Planta de una estación con sus dos aletas [mm]. Línea gruesa: soldadura a tope de la aleta con el canto del ala.}\end{center}
+
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso\\\midrule
+FEM 2.131 (1997) & §4-2.4.1: presión de la rueda sobre el riel, carga máxima y desgaste\\
+AISC 360-22 & Resistencias: F11, J2.4, J10.2 y J10.3\\
+ISO 5049-1:1994 & Cargas y factores $\nu$; fatiga: §7, tablas 18 y 21\\
+Tablas Kimes Steel y Harmer Steel & Medidas y peso de los rieles ASCE\\
+Fichas de clips: Atlantic Track, Gantrail, Gantrex y voestalpine & Clips soldables: ancho de asiento y carga lateral\\
+Catálogo Demag 20872244 & Rueda DRS 200: Ø200, banda de 65\,mm, 10\,t\\
+RISA-3D V22 & Fuerzas de rueda y esfuerzos del HEB: variantes Tensores y Pistón, 7 posiciones del carro cada una (20 dic 2026)\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep0pt
+\item C-1. En FEM las cargas van sin $\nu$. En AISC se usan ya multiplicadas por $\nu$, como las reporta el Modelo estructural.
+\item C-2. El empuje $H$ se aplica en lo alto del hongo y lo toma entero un clip, sin contar el rozamiento del riel con el ala. Incluye el giro del carro (memoria de sujeción de la barra), sumado con el mismo signo.
+\item C-3. El riel vuelca sobre el canto de su pie; el clip del lado contrario lo retiene. El tirón de la rueda se carga entero en ese clip.
+\item C-4. Las cargas se reparten a 45° en el ala hasta el pie del radio del alma.
+\item C-5. El riel trabaja entre clips como tramo simplemente apoyado, con la carga en el medio, y en voladizo hasta la junta central: la eclisa no se cuenta para el momento lateral.
+\item C-6. Para el riel se usa la fluencia del F-24, porque su grado no está definido (Supuesto S-061).
+\item C-7. La fatiga del ala usa el recorrido de tensión de la misma sección entre las 7 posiciones del carro y las combinaciones de caso I.
+\item C-8. Los casos de fatiga con «special quality» se aplican con inspección visual (Decisión interna D-TR41).
+\item C-10. La tensión en el borde de cada soldadura se obtiene del esfuerzo de la estación más cercana del Modelo estructural y del corte que reporta en ella ($dM/dx=-V$), sin pasar por la rueda.
+\item C-11. El filete del clip sobre el ala es el caso 444 (parte plana con filete, K4). La unión de la aleta, a tope y con puntas a 45°, se asimila al caso 341 (K3), cuyo texto habla de filete (Interpretación).
+\item C-12. La curva de la tabla 21 está leída del gráfico: un DCR a menos de 2\,\% de 1 no se distingue del límite.
+\item C-9. El canto del hongo es de 5/16″ en el catálogo Harmer y de 5/32″ en el plano del riel. Se usa el mayor, que deja menos ancho útil.
+\end{itemize}
+
+\section{Nomenclatura y datos}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$h_r$, $b_r$ & Alto y ancho del pie del ASCE 50 & 98{,}43\,mm & Tabla del riel\\
+$l$ & Ancho del hongo del ASCE 50 & 53{,}98\,mm & Tabla del riel\\
+$r$ & Radio del canto del hongo & 7{,}94\,mm & Harmer, 5/16″ (C-9)\\
+$S_y$ & Módulo lateral del ASCE 50 & 20{,}6\,cm³ & Cálculo con las cotas (seccion\_asce.py)\\
+$b_f$, $t_f$, $t_w$ & Ala y alma del HEB 120 & 120 / 11 / 6,5\,mm & CAD\\
+$k$ & Cara del ala al pie del radio & 23\,mm & CAD\\
+$L_a$ & Largo de la aleta contra el ala & 150\,mm & Diseño\\
+$A$, $W_z$, $W_y$ & Área y módulos del HEB 120 & 32,8\,cm²; 139,6 y 52,8\,cm³ & Modelo estructural\\
+$s$ & Mayor distancia entre clips & 1\,025\,mm & Diseño\\
+$b$ & Ancho útil del riel & 43{,}4\,mm & FEM 4-2.4.1.2\\
+$D$ & Diámetro de la rueda & 200\,mm & Fabricante\\
+$p_L$ & Presión límite, rueda Demag / FORVIS & 5,6 / 7,2\,MPa & FEM T.4-2.4.1.3\\
+$C_1$, $C_2$ & Coeficientes de velocidad y de horas & 1{,}00 / 1{,}00 & FEM T.4-2.4.1.4 y .5\\
+$P_{mean}$ & Carga media de la rueda, sin $\nu$ & kN & Modelo estructural\\
+$N$, $H$ & Carga vertical (positiva aprieta) y empuje lateral de una rueda & kN & Modelo estructural\\
+$T$ & Tirón en el clip por el vuelco del riel & kN & Cálculo\\
+$F_y$, $F_{EXX}$ & Fluencia del F-24 y resistencia del electrodo & 235 / 480\,MPa & Norma; Decisión interna\\\bottomrule\end{tabularx}\end{center}
+
+\section{Comparación de rieles}
+\begin{center}\small\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Riel & Peso & Alto & $b$ & Juego & Carga & Desgaste & Desgaste & Asiento del\\
+ & [kg/m] & [mm] & [mm] & [mm] & Demag & Demag & FORVIS & clip [mm]\\\midrule
+□2¼″ & 25{,}6 & 57{,}1 & 51{,}1 & 7{,}9 & 0{,}57 & 0{,}77 & 0{,}60 & --\\
+ASCE 50 & 24{,}8 & 98{,}4 & 43{,}4 & 11{,}0 & 0{,}68 & 0{,}90 & 0{,}70 & 173\\
+ASCE 55 & 27{,}3 & 103{,}2 & 46{,}6 & 7{,}9 & 0{,}63 & 0{,}84 & 0{,}65 & 178\\
+ASCE 60 & 29{,}8 & 108{,}0 & 49{,}7 & 4{,}7 & 0{,}59 & 0{,}79 & 0{,}61 & 183\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize Carga y desgaste: DCR. Juego: 65\,mm de banda menos el hongo, total de los dos lados. Con el canto de 5/32″ del plano del riel el desgaste Demag baja a 0{,}80 (ASCE 50), 0{,}75 (ASCE 55), 0{,}71 (ASCE 60).}
+
+El catálogo de Demag no publica un juego lateral mínimo. El ASCE 55 deja el mismo juego que la barra; el 50 lo aumenta; el 60 lo reduce a 4{,}7\,mm, que deben absorber la tolerancia de trocha y la de rectitud del riel. La confirmación queda pendiente con Demag (Supuesto S-060).
+
+\subsection*{Ancho de asiento que pide cada clip}
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Clip & Suma sobre el pie & ASCE 50 & ASCE 55 & ASCE 60 & Carga lateral\\
+ & [mm] & [mm] & [mm] & [mm] & [kN]\\\midrule
+Atlantic Track X1-12-H (M12) & 75{,}0 & 173 & 178 & 183 & 65\\
+Gantrail 1112/10 (M12) & 76{,}0 & 174 & 179 & 184 & 65\\
+Gantrex RailLok W10 & 88{,}9 & 187 & 192 & 197 & 67\\
+voestalpine VA K16 (M16) & 122{,}0 & 220 & 225 & 230 & 140\\
+voestalpine VA 105 (M16) & 118{,}0 & 216 & 221 & 226 & 120\\
+voestalpine VA 206 (2 M20) & 140{,}0 & 238 & 243 & 248 & 300\\
+voestalpine VA 205 (M16) & 180{,}0 & 278 & 283 & 288 & 165\\
+\bottomrule\end{tabular}\end{center}
+El ala del HEB 120 tiene 120\,mm: ningún clip apoya entero. El cálculo sigue con el de menor asiento.
+
+\section{Demanda}
+\paso{Empuje lateral con el giro del carro}{IZQUIERDA, Tensores, LC 123}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=|V_Z|+\nu\,H_g\\[2pt]
+H=3{,}93+1{,}33\cdot5{,}27=\boxed{10{,}94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Modelo estructural; giro $H_g$: memoria de sujeción de la barra (Decisión interna D-TR22)}
+\paso{Carga media de la rueda}{Rueda A (x−, z=+750). Mínimo y máximo de la rueda en el caso, sin $\nu$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}P_{mean}=\frac{P_{min}+2P_{max}}{3}\\[2pt]
+P_{mean,I}=\frac{37{,}8+2\cdot46{,}9}{3}=\boxed{43{,}8\,\mathrm{kN}}\\[2pt]
+P_{mean,II}=\frac{37{,}7+2\cdot49{,}2}{3}=\boxed{45{,}4\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1.1}
+\paso{Vuelco del riel}{Peor combinación: IZQUIERDA, Tensores, LC 91 (accidental). En el caso I el mayor tirón es 0{,}13 kN: despreciable para la fatiga del clip.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{H\,h_r-N\,b_r/2}{b_r}\\[2pt]
+T=\frac{8{,}66\cdot98{,}4+3{,}90\cdot49{,}2}{98{,}4}=\boxed{10{,}6\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio; C-2, C-3}
+
+\needspace{20\baselineskip}\section{Verificaciones del ASCE 50}
+\chequeo{Rueda Demag, carga máxima (FEM, ec. 1)}{A (x−, z=+750), caso II}{$5{,}23\,\mathrm{MPa}$}{$7{,}73\,\mathrm{MPa}$}{0{,}68}{\okbox}
+\paso{Presión y límite}{Hongo convexo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b=l-\tfrac43 r=53{,}98-\tfrac43\cdot7{,}94=43{,}4\,\mathrm{mm}\\[2pt]
+q=\frac{P_{mean,II}}{b\,D}=\boxed{5{,}23\,\mathrm{MPa}}\le1{,}38\,p_L=7{,}73\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec. (1)}
+\chequeo{Rueda Demag, desgaste (FEM, ec. 2)}{A (x−, z=+750), caso I}{$5{,}05\,\mathrm{MPa}$}{$5{,}60\,\mathrm{MPa}$}{0{,}90}{\okbox}
+\paso{Presión y límite}{7\,207\,h de traslación en la vida, clase T6 (Decisión interna D-TR9), 20\,m/min.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{P_{mean,I}}{b\,D}=\boxed{5{,}05\,\mathrm{MPa}}\le p_L\,C_1\,C_2=5{,}60\end{aligned}$\par\vspace{2pt}}{FEM 4-2.4.1, ec. (2)}
+\chequeo{Clip M12, empuje lateral (fabricante)}{IZQUIERDA, Tensores, LC 123}{$10{,}9\,\mathrm{kN}$}{$65\,\mathrm{kN}$}{0{,}17}{\okbox}
+\paso{Empuje sobre un clip}{La soldadura de la base sigue la ficha del clip adoptado. El tirón admisible no figura en las fichas (Supuesto S-062).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H_{max}=\boxed{10{,}94\,\mathrm{kN}}\le65\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Fabricante}
+\chequeo{Soldadura de la aleta al canto del ala (AISC J2.4, F11)}{IZQUIERDA, Tensores, LC 91}{$164{,}6\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{0{,}78}{\okbox}
+\paso{Flexión y corte directo en la unión}{$e_a$: del canto del ala al borde exterior del clip. $e_h$: del medio del ala a lo alto del pie del riel. Tope de penetración completa: gobierna el metal base. Se suman tirón y empuje en el mismo clip (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\,e_a+H\,e_h}{L_a t_f^2/6}+\frac{H}{L_a t_f}\\[2pt]
+\sigma=\frac{10\,608\cdot26{,}7+8\,658\cdot23{,}0}{3\,025}+\frac{8\,658}{1\,650}=\boxed{164{,}6\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{AISC J2.4 y F11}
+\chequeo{Ala del HEB, tirón del clip (AISC F11)}{IZQUIERDA, Tensores, LC 91}{$157{,}0\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{0{,}74}{\okbox}
+\paso{Flexión local del ala}{$e_1=44{,}8$\,mm: del canto del ala al pie del radio. $e_f=71{,}5$\,mm: del borde del clip al pie del radio. Momento elástico.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_e=L_a+2\,e_1=240\,\mathrm{mm}\\[2pt]
+\sigma=\frac{T\,e_f}{b_e t_f^2/6}=\frac{10\,608\cdot71{,}5}{4\,830}=\boxed{157{,}0\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{AISC F11; C-4}
+\chequeo{Ala del HEB, apoyo del canto del pie (AISC F11)}{IZQUIERDA, Tensores, LC 123}{$126{,}3\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{0{,}60}{\okbox}
+\paso{Flexión local del ala}{$x_r=15{,}25$\,mm: del eje del alma al pie del radio. El riel reparte la rueda a 45° en su alto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}b_e=2h_r+2\,(b_r/2-x_r)=265\,\mathrm{mm}\\[2pt]
+\sigma=\frac{(N+T)(b_r/2-x_r)}{b_e t_f^2/6}=\boxed{126{,}3\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{AISC F11; C-4}
+\chequeo{Ala del HEB, transversal más longitudinal (von Mises)}{RUEDA IZQ - CENTRO DERECHO, Tensores, LC 123}{$185{,}9\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{0{,}88}{\okbox}
+\paso{Tensión combinada en el pie del radio}{$\sigma_t$: flexión transversal del ala. $\sigma_x$: tensión a lo largo del HEB en la rueda, misma combinación. Peor signo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_e=\sqrt{\sigma_x^2-\sigma_x\sigma_t+\sigma_t^2}=\sqrt{(-92{,}8)^2-(-92{,}8)(121{,}3)+(121{,}3)^2}\\[2pt]
+\sigma_e=\boxed{185{,}9\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{Von Mises; AISC F11}
+\chequeo{Alma del HEB bajo la rueda, fluencia (AISC J10.2)}{IZQUIERDA, Tensores, LC 12}{$70{,}3\,\mathrm{kN}$}{$88\,\mathrm{kN}$}{0{,}80}{\okbox}
+\paso{Fluencia local del alma}{Rueda junto a la junta central o a la punta del HEB, con $l_b=0$. Lejos de las puntas la capacidad es el doble (J10-2).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=1{,}0\,F_y t_w(2{,}5k+l_b)=235\cdot6{,}5\cdot2{,}5\cdot23=\boxed{87{,}8\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC ec. J10-3}
+\chequeo{Alma del HEB bajo la rueda, aplastamiento (AISC J10.3)}{IZQUIERDA, Tensores, LC 12}{$70{,}3\,\mathrm{kN}$}{$113\,\mathrm{kN}$}{0{,}62}{\okbox}
+\paso{Aplastamiento del alma}{Junto a la punta, con $l_b=0$ y $Q_f=1$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0{,}75\cdot0{,}40\,t_w^2\sqrt{\frac{E F_y t_f}{t_w}}=\boxed{113{,}0\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC ec. J10-5a}
+\chequeo{Riel entre clips, flexión lateral}{IZQUIERDA, Tensores, LC 123}{$247{,}8\,\mathrm{MPa}$}{$211{,}5\,\mathrm{MPa}$}{1{,}17}{\nobox}
+\paso{Flexión lateral del riel}{$c=466$\,mm: del primer clip a la junta central.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=\max\left(\tfrac{H\,s}{4};\ H\,c\right)=\max\left(2{,}80;\ 5{,}10\right)\,\mathrm{kN\,m}\\[2pt]
+\sigma=\frac{M}{S_y}=\frac{5\,098\,322}{20\,573}=\boxed{247{,}8\,\mathrm{MPa}}\le0{,}9F_y\end{aligned}$\par\vspace{2pt}}{C-5, C-6}
+\chequeo{Retén de la punta, filete (AISC J2.4)}{IZQUIERDA, Piston, LC 63}{$57{,}3\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}27}{\okbox}
+\paso{Retén contra el corrimiento a lo largo}{El clip deja correr el riel a lo largo. En la punta de cada riel se suelda al ala una planchuela de ¾″ ($t$) y 60\,mm de ancho ($l$), con filete 6 en las dos caras ($a=0{,}707\cdot6$). Toma la fuerza de las dos ruedas del riel, $F_L=14{,}7$\,kN, a $y=20$\,mm del ala. No se suelda al riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\sqrt{\left(\frac{F_L}{2\,l\,a}\right)^2+\left(\frac{F_L\,y}{(t+a)\,l\,a}\right)^2}\\[2pt]
+\tau=\boxed{57{,}3\,\mathrm{MPa}}\le0{,}75\cdot0{,}6\,F_{EXX}\end{aligned}$\par\vspace{2pt}}{AISC J2.4}
+\chequeo{Fatiga del ala en la punta de la aleta (ISO t.21, K3)}{caso I, Tensores, $x=2\,550$}{$110{,}8\,\mathrm{MPa}$}{$108{,}7\,\mathrm{MPa}$}{1{,}02}{\nobox}
+\paso{Recorrido de tensión en el canto del ala}{Barra M431, riel $z=+750$, en la punta de la aleta (C-10), caso I sin $\nu$; negativo es compresión. Con puntas a 45° y amoladas, caso 341 (K3). Con puntas rectas, caso 441 (K4): DCR 1{,}61.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{N_x}{A}+\frac{M_z}{W_z}+\frac{M_y}{W_y}\\[2pt]
+\sigma_{max}=\boxed{-110{,}8\,\mathrm{MPa}},\quad\kappa=\frac{\sigma_{min}}{\sigma_{max}}=0{,}22\\[2pt]
+\sigma_D(K_3)=108{,}7\,\mathrm{MPa},\qquad\sigma_D(K_4)=68{,}9\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18 y t.21, clase C}
+\chequeo{Fatiga del ala bajo el filete del clip (ISO t.21, K4)}{caso I, Tensores, $x=2\,606$}{$108{,}3\,\mathrm{MPa}$}{$69{,}4\,\mathrm{MPa}$}{1{,}56}{\nobox}
+\paso{Tensión en el ala bajo el filete del clip}{El filete interior del clip queda sobre el ala. No verifica en 6 de las 48 estaciones de clips. Aun con calidad K3 daría 0{,}99, sin margen.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_{max}=\boxed{-108{,}3\,\mathrm{MPa}},\quad\kappa=0{,}22\\[2pt]
+\sigma_D(K_4)=69{,}4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 t.18, caso 444; t.21, clase C; C-11}
+
+\section{Disposición}
+\begin{itemize}\itemsep0pt
+\item 12 pares de clips por media vía de 10\,800\,mm: 96 clips y 96 aletas en total.
+\item Eje de cada par, desde la junta central [mm]: 466{,}0; 631{,}5; 1\,656{,}5; 2\,681{,}5; 3\,706{,}5; 4\,731{,}5; 5\,756{,}5; 6\,781{,}5; 7\,806{,}5; 8\,831{,}5; 9\,856{,}5; 10\,569{,}0. Paso de 1025 entre 631,5 y 9856,5.
+\item Las aletas quedan a más de 20\,mm de las chapas de cierre del canto del HEB (CAD, 16 dic 2026).
+\item Soldadura de la aleta: tope en doble V con el canto del ala. La cara de arriba se amola al ras, porque el clip apoya encima.
+\item El clip apoya sobre el ala y la aleta, con 11{,}4\,mm por lado para su filete.
+\item Los largos de riel de catálogo son 33 y 40 pies en el ASCE 60. En el ASCE 50 y el 55 la tabla no da largo estándar. Una media vía de 10,8\,m pide riel de 40 pies o una junta con eclisas.
+\end{itemize}
+
+\section{Comparación con la barra y consecuencias}\label{sec:cambia}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule & Barra □2¼″ & ASCE 50 con clip\\\midrule
+Fatiga del ala del HEB & 0{,}87, extremo del tope ⅝″ (caso 344, K3) & 1{,}56, filete del clip (caso 444, K4)\\
+Fijación & 64 topes ⅝″ con doble bisel, 12 tope-grapas & 96 aletas y 96 clips comprados\\
+Agujeros en el riel & 36, Ø para M12, a través del macizo & solo los de la eclisa\\
+Peso del riel (43,2\,m) & 1\,108\,kg & 1\,071\,kg, más 72\,kg de aletas y clips\\
+Cambio del riel gastado & abulonado, entre topes soldados & se aflojan los clips\\
+Altura de rodadura & 57\,mm & 98\,mm (+41)\\
+Empuje sobre el eje del HEB & 117\,mm & 158\,mm; el Modelo estructural usa 100\\\bottomrule\end{tabularx}\end{center}
+Para usar un riel ASCE sobre este HEB, la fijación no debe soldar sobre el ala. La opción a desarrollar es una brida abulonada: una planchuela arriba, que pisa el pie del riel, y otra abajo, que toma el ala, con los bulones por fuera del canto. No suelda ni agujerea el HEB, pero ocupa el lugar de la garra. En ese caso, además:
+\begin{itemize}\itemsep0pt
+\item \textbf{Retén de la punta:} ocupa 31\,mm con sus filetes y no entra en la luz actual entre la barra y el tope (12\,mm).
+\item \textbf{Sin verificar:} la flexión transversal del alma del riel por el empuje en el hongo y la torsión del riel entre clips. La tensión longitudinal del HEB es la del Modelo estructural y no incluye el giro del carro. El rediseño tendría que cubrirlas; la fijación ya no verifica a fatiga sin ellas.
+\item \textbf{Modelo estructural:} el empuje de la rueda sube de 100 a 158\,mm sobre el eje del HEB. Aumenta su torsión en la misma proporción y suma tensión de alabeo, no incluida en esta memoria. Requiere una corrida nueva.
+\item \textbf{Garra del carro:} las aletas ocupan el lugar bajo el ala donde engancha. Pasa a tomar el hongo del riel, con 21{,}4\,mm de vuelo por lado. El tiro máximo de una rueda es 4{,}2\,kN.
+\item \textbf{Tope de fin de carrera del carro:} sube 41\,mm el punto de choque y debe recalcularse.
+\item \textbf{Regulación de altura del redler:} absorbe la subida o se baja el carro.
+\end{itemize}
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Dato & Valor adoptado\\\midrule
+S-060 & Juego mínimo de la rueda Demag de banda 65 & Se acepta un juego igual o mayor al de la barra (7,9\,mm)\\
+S-061 & Grado y fluencia del riel ASCE & $F_y\ge235$\,MPa. Falta el certificado del proveedor\\
+S-062 & Tirón admisible del clip M12 & $\ge10{,}6$\,kN por clip. Las fichas no lo dan\\\bottomrule\end{tabularx}\end{center}
+\end{document}

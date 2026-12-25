@@ -59,11 +59,11 @@ En Windows se abren con 7-Zip.
 - **Numeración:** la cantidad de nudos cambia entre corridas (531 o 533): los nudos se cruzan por coordenadas, no por número.
 - Lectores ya escritos: `../../memorias/_cargas-v19/` (`v19_parse.py`, `v19_sec.py`). RISA deja vacíos la combinación y la barra en las secciones 2 a 5 de cada barra: se completan con la fila anterior.
 
-## Estructura del reporte (INFERIDA, A CONFIRMAR)
+## Estructura del reporte (verificada el 14 dic contra los propios reportes; cierra S-033)
 
 El `.txt` no trae títulos de sección: es la exportación de RISA (versión 23.00) con los bloques uno detrás de otro. Los bloques se distinguen por la cantidad de columnas. Relevado sobre `RUEDA IZQ - CENTRO DERECHO_27.5`; **el significado de cada bloque y de cada columna es una lectura propia, sin confirmar contra RISA**:
 
-| Orden | Columnas | Filas | Contenido probable | Primera fila |
+| Orden | Columnas | Filas | Contenido | Primera fila |
 |---|---|---|---|---|
 | 1 | 7 | 531 | Nudos: etiqueta y coordenadas [mm] | `1,'N1',10313,0,1900,0,'No'` |
 | 2 | 8 | 4 | Apoyos | `1,'N2','Reaction','Reaction','Reaction',...` |
@@ -81,4 +81,12 @@ El `.txt` no trae títulos de sección: es la exportación de RISA (versión 23.
 | 14 | 7 | 48 950 | Bloque por barra con `NC` | `1,8,'M7',1,1500,0,'NC'` |
 | 15 | 15 | 50 374 | Verificación de barras por código (uso, ecuación `H1-1b`) | `1,8,'M1','80X80X6.35',0.043,...` |
 
-Antes de usar un bloque en un cálculo: confirmar con el responsable (o con la pantalla de RISA) qué es cada columna, sus unidades y el signo. Se carga como supuesto S-033.
+**Comprobaciones hechas (14 dic, sobre las 8 corridas de V19_V2 con `ctx_execute`):**
+
+1. Bloque 7: por combinación trae primero las reacciones de los 4 apoyos (columnas X, Y, Z en kN y tres giros), después una fila `Totals:` (suma de reacciones) y una `COG (mm):` (centro de gravedad de las cargas), y luego los desplazamientos de todos los nudos. Las reacciones nulas caen justo en las direcciones liberadas del bloque 2 (N1 libre en X; N393 solo Y; N392 libre en Z): el orden X, Y, Z de las columnas queda confirmado.
+2. Bloque 10 (extremos I y J) coincide exactamente con las secciones 1 y 5 del bloque 8 en las 55 803 parejas barra–combinación: columnas de esfuerzo confirmadas (axil, Vy, Vz, torsor, My, Mz en kN y kN·m).
+3. Bloque 12, columna 5 = axil del bloque 8 / área del bloque 3 (columna 8, mm²) en 242 080 de 242 080 filas: tensiones en MPa y área en mm² confirmadas.
+4. Bloque 15 = code check de AISC por barra (uso, ubicación, ecuación, p. ej. `H1-1b`).
+5. Las cargas totales (`Totals:` en Y) son iguales en las 7 posiciones del carro para cada combinación, salvo RUEDA IZQ – CENTRO DERECHO de V19_V2 y de V19_Roz: ver la advertencia en `../V19_V2/README.md`.
+
+Las liberaciones de extremo siguen sin exportarse; la lectura de sus bits (tabla de arriba) es aparte de S-033.

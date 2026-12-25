@@ -12,7 +12,7 @@ Fijados por el responsable (Federico Allegri) el 13 dic 2026, en el hilo «Trasl
 | R-06 | Velocidad máxima del puente (Z) | 20 m/min | Fede 13/12 (el simulador admitía 40; la tabla de motores, 14) |
 | R-07 | Velocidad máxima del carro (X) | 20 m/min | D-43; Fede 13/12 (el simulador usaba 7,2) |
 | R-08 | Rampa del variador | 10 s de 0 a la velocidad máxima (a = 0,0333 m/s²) | Fede 13/12 («curva típica» del proveedor) |
-| R-09 | Pasada | El puente avanza 1 m contra la pila y retrocede hasta liberar los costados; después el carro se corre 0,74 m (ancho de la huella de las 3 hileras); pausa 3 s. Movimientos no simultáneos | Simulador (plunge 1,0 m, indexStep 0,74 m, pause 3 s); carrera 1 m confirmada el 9/12 |
+| R-09 | Pasada | El puente avanza 1 m contra la pila (hasta 2 m donde es baja, D-128) y retrocede hasta liberar los costados; después el carro se corre 0,74 m (ancho de la huella de las 3 hileras); pausa 3 s. Movimientos no simultáneos | Simulador (plunge 1,0 m, indexStep 0,74 m, pause 3 s); carrera 1 m confirmada el 9/12 |
 | R-10 | Caudal del rascador | 449 t/h nominal; 231 t/h medio del ciclo de vaciado | Opción 4 «datos finales» (ST6 3 hileras, KL45 i 22,19, 1,65 m/s, 6 bulones) |
 | R-11 | Pila | Cónica Ø 22 m, talud 42°, altura 9,90 m, ≈ 1 880 t, centrada en la carrera del carro; reposición casi continua | Simulador (memoria REV06 de arena húmeda) |
 | R-12 | Densidad de la arena | 1,5 t/m³ para volúmenes y pasadas; 1,6 t/m³ para cargas | Fede 13/12 (simulador 1,5; D-52 1,6) |
@@ -21,19 +21,22 @@ Fijados por el responsable (Federico Allegri) el 13 dic 2026, en el hilo «Trasl
 | R-15 | Recorrido del puente | Piloto: 24 m de playón; con dos puentes, la mitad cada uno | Fede 13/12 (S-010, S-012) |
 | R-16 | Electrodo | E70 (FEXX 480 MPa) | Fede 13/12 (cierra S-T03) |
 
-## Resultado (corrida del 13/12, `horas_traslacion.py`)
+## Resultado (corrida del 22/12, `horas_traslacion.py`)
+
+La tabla es de rascar apenas aparece arena. Con mordida completa el carro recorre 948 km (corrida de 9000 t) y el puente un recorrido similar.
 
 Corrida del simulador con R-06 a R-09 y R-11 (`simulador/correr_vaciado.js`, 3000 t recuperadas). Las horas se escalan por tonelada recuperada.
 
 | Magnitud | Puente (Z) | Carro (X) |
 |---|---|---|
-| Horas por locación | 154,4 h | 110,9 h |
-| Horas en la vida (65 locaciones) | 10 035 h → **T6** | 7 207 h → **T6** |
-| Arranques en la vida | 1,70 × 10⁶ | 1,23 × 10⁶ |
-| Recorrido en la vida | 3 388 km | 1 886 km |
+| Horas por locación | 160,4 h | 43,9 h |
+| Horas en la vida (65 locaciones) | 10 429 h → **T6** | 2 856 h → **T4** |
+| Arranques en la vida | 1,71 × 10⁶ | 1,15 × 10⁶ |
+| Recorrido en la vida | 3 280 km | 862 km |
 
-- Tiempo activo del rascador: 285,7 h por locación, de 662 h disponibles.
-- Pasadas en la vida: 4,88 × 10⁵ (S-026 decía 5,2 × 10⁵).
+- Tiempo activo del rascador: 224,0 h por locación, de 662 h disponibles.
+- Pasadas en la vida: **1,0 × 10⁶** con mordida completa (`ciclos/`, 9000 t); para fatiga se usa 1,2 × 10⁶ (D-125). El contador `plunges` del simulador no sirve: vuelve a cero al reponer la pila.
+- La corrida del 13/12 daba 7 207 h y 1 886 km para el carro. Estaba mal: se había bajado la rampa a 0,0333 m/s² sin cambiar la ley de frenado del simulador, y el carro oscilaba en cada paso. Corregido en `correr_vaciado.js`. Lo calculado con T6 queda del lado seguro.
 - Clases T según FEM 2.131 tabla T.2-1.3.2, leída el 11/12.
 - Falta el espectro de carga (km, clase L) y con él el grupo M.
 

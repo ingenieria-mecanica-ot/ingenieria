@@ -1,5 +1,5 @@
 """Nudos de tubo a tubo sin chapas del puente: tipos C (montante bajo el riel), D (montante sobre la diagonal Pratt),
-E (cruce de cruces horizontales), F (cruce de cruces verticales 50) y F2 (cruce de cruces verticales 80 de extremo).
+E (cruce de cruces horizontales, inferiores y superiores), F (cruce de cruces verticales 50) y F2 (cruce de cruces verticales 80 de extremo).
 
 Uso: python3 simples.py C D E F F2   (escribe nudos/<tipo>/datos.json)
 """
@@ -105,7 +105,7 @@ DET = {'fk5s': dict(tipo='normal', grupo='K4', det=448, Fy=B.FY_TUBO), 'fcols': 
 TIPOS = {
     'C': dict(y=2200, firma=[MON], caras=caras_C, fatiga=fat_C),
     'D': dict(y=1225, firma=[MON, P80, P80], caras=caras_D, fatiga=fat_D),
-    'E': dict(y=250, firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
+    'E': dict(y=(250, 2200), firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
     'F': dict(y=1210, firma=[X50] * 4, caras=caras_X, fatiga=fat_X),
     'F2': dict(y=1210, firma=[X80] * 4, caras=caras_X, fatiga=fat_X),
 }
@@ -116,7 +116,7 @@ def correr(t):
     T = dict(id=t, roles=roles_simple, cartelas=[], caras=cfg['caras'], k5=[], fop=lambda ext: 0.0,
              fatiga=cfg['fatiga'], detalles=DET)
     C = ND.Corridas()
-    nudos = ND.nudos_por_firma(C.roz[risa.POS[0]], cfg['y'], cfg['firma'])
+    nudos = [n for y in np.atleast_1d(cfg['y']) for n in ND.nudos_por_firma(C.roz[risa.POS[0]], y, cfg['firma'])]
     est, est35 = TP.estatica(T, C, nudos)
     cic, fat, fat35 = TP.fatiga(T, C, nudos)
     out = AQUI / t

@@ -133,3 +133,4 @@ def detalle(k):
     if k.split('@')[0] == 'gw':
         return 'ISO 5049-1 t.18 n.º 345 (K3, extremo del filete de calidad especial), clase C; techo $F_y/1{,}5$; Decisión interna D-11'
     return _det_gw(k)
+REV2 = 'Emisión con el extremo no reforzado de AISC 360-22 K1.4 y el ancho de Whitmore centrado en el eje de la barra.'

@@ -14,8 +14,8 @@ memlib.PLANT = REPO / 'plantillas'
 from memlib import fm, pct, estado, fila, build
 
 # ---------------- cargas: ruedas sin ν (casos I, II y servicio)
-RX = json.load(open(HERE.parents[1] / 'motores-traslacion-puente/rev-2/reacciones_xyz_v19.json'))
-CASO = {**{lc: ('I', 1.5) for lc in range(8, 18)}, **{lc: ('II', 1.33) for lc in range(18, 54)}, **{lc: ('S', 1.0) for lc in (94, 95, 96)}}
+RX = json.load(open(HERE.parents[1] / 'motores-traslacion-puente/rev-3/reacciones_xyz_v19.json'))
+CASO = {**{lc: ('I', 1.5) for lc in range(8, 18)}, **{lc: ('II', 1.33) for lc in (*range(18, 54), *range(97, 133))}, **{lc: ('S', 1.0) for lc in (94, 95, 96)}}
 RIEL = {'x+': ('N1', 'N393'), 'x−': ('N2', 'N392')}
 PR = None
 for pos, Rp in RX.items():

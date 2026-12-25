@@ -1,0 +1,68 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}\newunicodechar{ν}{\ensuremath{\nu}}\newunicodechar{−}{\ensuremath{-}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.01250cm,y=0.01250cm]
+\draw[chapa corte] (-25.00,-375.00) -- (25.00,-375.00) -- (25.00,-325.00) -- (-25.00,-325.00) -- cycle;
+\draw[ajena] (-21.80,-371.80) -- (21.80,-371.80) -- (21.80,-328.20) -- (-21.80,-328.20) -- cycle;
+\draw[ajena] (-3.00,334.00) -- (12.90,334.00) -- (12.90,628.00) -- (-3.00,628.00) -- cycle;
+\draw[ajena] (-103.00,334.00) -- (-3.00,334.00) -- (-3.00,628.00) -- (-103.00,628.00) -- cycle;
+\draw[eje] (0.00,-430.00) -- (0.00,660.00);
+\draw[nueva] (-12.70,-395.00) -- (12.70,-395.00) -- (12.70,-219.00) -- (-12.70,-219.00) -- cycle;
+\draw[nueva] (12.90,290.00) -- (38.30,290.00) -- (38.30,603.00) -- (12.90,603.00) -- cycle;
+\draw[nueva] (-37.90,290.00) -- (-12.50,290.00) -- (-12.50,330.00) -- (-37.90,330.00) -- cycle;
+\draw[nueva] (-12.50,160.00) -- (12.90,160.00) -- (12.90,330.00) -- (-12.50,330.00) -- cycle;
+\draw[sg/oculta] (0.00,-300.00) -- (0.00,210.00);
+\draw[sg/visible, fill=black] (0.00,210.00) circle[radius=1.50];
+\fill[soldadura] (12.90,290.00) -- (20.90,290.00) -- (12.90,282.00) -- cycle;
+\fill[soldadura] (-12.50,290.00) -- (-20.50,290.00) -- (-12.50,282.00) -- cycle;
+\coordinate (sK) at ($ (14.90,288.00) + (1.6cm,-0.8cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (14.90,288.00);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[ref, dash pattern=on 1.8pt off 1pt] ($(sK)+(0,-0.9mm)$) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z8};
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {lengua a EN8 y a EN15, todo el largo};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (12.70,-260.00) + (1.8cm,-0.2cm) $) -- (12.70,-260.00);
+\node[rotulo pieza, anchor=west, align=left] at ($ (12.70,-260.00) + (1.8cm,-0.2cm) $) {oreja de la torre EN9 PL 1″ pasante\\(ranura 25,4 + 2 en el tubo 50×50)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (12.90,180.00) + (1.8cm,-1.2cm) $) -- (12.90,180.00);
+\node[rotulo pieza, anchor=west, align=left] at ($ (12.90,180.00) + (1.8cm,-1.2cm) $) {LENGUA EN13 PL 1″ con el ojo\\eje en x 612,7};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-37.90,310.00) + (-2.0cm,-2.4cm) $) -- (-37.90,310.00);
+\node[rotulo pieza, anchor=north east, align=left] at ($ (-37.90,310.00) + (-2.0cm,-2.4cm) $) {chapa interior EN15 PL 1″\\(debajo del anclaje)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (38.30,500.00) + (1.6cm,0.6cm) $) -- (38.30,500.00);
+\node[rotulo pieza, anchor=west, align=left] at ($ (38.30,500.00) + (1.6cm,0.6cm) $) {EN8 PL 1″ sobre la placa ⅝″ del redler\\4 M20 10.9 al anclaje};
+\draw[ext] ($ (38.30,290.00) + (1*1mm,0) $) -- ($ (78.30,290.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (38.30,330.00) + (1*1mm,0) $) -- ($ (78.30,330.00) + (1*1.5mm,0) $);
+\draw[cota] (78.30,290.00) -- node[txtcota,right] {40} (78.30,330.00);
+\draw[ext] ($ (12.90,210.00) + (1*1mm,0) $) -- ($ (118.30,210.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (12.90,290.00) + (1*1mm,0) $) -- ($ (118.30,290.00) + (1*1.5mm,0) $);
+\draw[cota] (118.30,210.00) -- node[txtcota,right] {80} (118.30,290.00);
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-470.00) {\textbf{PROPUESTA}: carga en el plano de la estructura};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-83.00,600.00) + (-1.0cm,0.6cm) $) -- (-83.00,600.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-83.00,600.00) + (-1.0cm,0.6cm) $) {placa ⅝″ y anclaje\\del redler (Tercero)};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-25.00,-350.00) + (-1.4cm,-0.6cm) $) -- (-25.00,-350.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-25.00,-350.00) + (-1.4cm,-0.6cm) $) {tubo 50×50×3,2\\del nudo};
+\draw[ajena] (-25.70,165.00) -- (-13.70,165.00) -- (-13.70,255.00) -- (-25.70,255.00) -- cycle;
+\draw[ajena] (13.70,165.00) -- (25.70,165.00) -- (25.70,255.00) -- (13.70,255.00) -- cycle;
+\draw[nueva] (-32.70,199.00) -- (32.70,199.00) -- (32.70,221.00) -- (-32.70,221.00) -- cycle;
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-25.70,170.00) + (-2.6cm,-2.4cm) $) -- (-25.70,170.00);
+\node[rotulo pieza, anchor=east, align=left] at ($ (-25.70,170.00) + (-2.6cm,-2.4cm) $) {horquilla del tensor o del cilindro\\(Fabricante), perno a doble corte};
+\draw[ajena] (-25.70,-299.80) -- (-13.70,-299.80) -- (-13.70,-209.80) -- (-25.70,-209.80) -- cycle;
+\draw[ajena] (13.70,-299.80) -- (25.70,-299.80) -- (25.70,-209.80) -- (13.70,-209.80) -- cycle;
+\draw[nueva] (-32.70,-265.80) -- (32.70,-265.80) -- (32.70,-243.80) -- (-32.70,-243.80) -- cycle;
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (25.70,-214.80) + (2.0cm,0.8cm) $) -- (25.70,-214.80);
+\node[rotulo pieza, anchor=west, align=left] at ($ (25.70,-214.80) + (2.0cm,0.8cm) $) {horquilla del otro extremo};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-560.00) {\textbf{C. Nudo superior: corte horizontal por los ojos, visto desde arriba}\\lengua del redler (arriba) y oreja de la torre (abajo); las horquillas son las del tensor o del cilindro};
+\end{tikzpicture}
+\end{document}

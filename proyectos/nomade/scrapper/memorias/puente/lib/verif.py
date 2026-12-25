@@ -217,5 +217,5 @@ def pared_T(P, Mip, Mop, B, t, Fyo, Bb, Hb, tb, Fyb, th_deg, fop, X=False):
 def placa_trans(Rn_dem, B, t, Fyo, b1, t1, Fy1):
     """Chapa transversal: AISC 360-22 K1-1 (ancho efectivo) con J4-1: Rn = Fy1 t1 Be, Be = 10/(B/t)·(Fy t)/(Fy1 t1)·b1 ≤ b1."""
     Be = min(10.0 / (B / t) * (Fyo * t) / (Fy1 * t1) * b1, b1)
-    Rn = 0.95 * Fy1 * t1 * Be
+    Rn = 0.90 * Fy1 * t1 * Be
     return dict(dcr=abs(Rn_dem) / Rn, Rn=Rn, Be=Be)

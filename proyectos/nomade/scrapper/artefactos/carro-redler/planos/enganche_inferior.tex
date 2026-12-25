@@ -1,0 +1,101 @@
+\documentclass[border=3mm]{standalone}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{shigley-tikz}\usepackage{newunicodechar}\usepackage{textcomp}\usepackage{amssymb}
+\newunicodechar{□}{\ensuremath{\square}}\newunicodechar{″}{\ensuremath{''}}\newunicodechar{¼}{\textonequarter}
+\newunicodechar{½}{\textonehalf}\newunicodechar{¾}{\textthreequarters}\newunicodechar{⅝}{\ensuremath{^5\!/\!_8}}
+\newunicodechar{⅜}{\ensuremath{^3\!/\!_8}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{≥}{\ensuremath{\geq}}\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{²}{\ensuremath{^2}}\newunicodechar{³}{\ensuremath{^3}}\newunicodechar{⁴}{\ensuremath{^4}}\newunicodechar{°}{\ensuremath{^\circ}}\newunicodechar{Δ}{\ensuremath{\Delta}}\newunicodechar{ν}{\ensuremath{\nu}}\newunicodechar{−}{\ensuremath{-}}
+\tikzset{sold iso/.style={line width=0.45pt, draw=black},
+  ref/.style={line width=0.35pt, draw=black},
+  nueva/.style={sg/visible, fill=sgChapa!70},
+  ajena/.style={sg/fina, fill=black!6},
+  fantasma/.style={line width=0.4pt, draw=black!55, dash pattern=on 6pt off 1.5pt on 1.5pt off 1.5pt on 1.5pt off 1.5pt}}
+\begin{document}
+\begin{tikzpicture}[x=0.02500cm,y=0.02500cm]
+\draw[nueva] (-130.00,-100.00) -- (-129.89,-102.61) -- (-129.54,-105.21) -- (-128.98,-107.77) -- (-128.19,-110.26) -- (-127.19,-112.68) -- (-125.98,-115.00) -- (-124.58,-117.21) -- (-49.15,-234.41) -- (-45.96,-238.57) -- (-42.43,-242.43) -- (-38.57,-245.96) -- (-34.41,-249.15) -- (-30.00,-251.96) -- (-25.36,-254.38) -- (-20.52,-256.38) -- (-15.53,-257.96) -- (-10.42,-259.09) -- (-5.23,-259.77) -- (-0.00,-260.00) -- (5.23,-259.77) -- (10.42,-259.09) -- (15.53,-257.96) -- (20.52,-256.38) -- (25.36,-254.38) -- (30.00,-251.96) -- (34.41,-249.15) -- (38.57,-245.96) -- (42.43,-242.43) -- (45.96,-238.57) -- (49.15,-234.41) -- (124.58,-117.21) -- (125.98,-115.00) -- (127.19,-112.68) -- (128.19,-110.26) -- (128.98,-107.77) -- (129.54,-105.21) -- (129.89,-102.61) -- (130.00,-100.00) -- (130.00,100.00) -- (-130.00,100.00) -- cycle;
+\draw[sg/oculta] (-100.00,-100.00) -- (100.00,-100.00) -- (100.00,100.00) -- (-100.00,100.00) -- cycle;
+\draw[sg/oculta] (-129.05,-75.00) -- (-110.00,-75.00) -- (-110.00,75.00) -- (-129.05,75.00) -- cycle;
+\draw[sg/oculta] (-110.00,-75.00) -- (-100.00,-75.00) -- (-100.00,75.00) -- (-110.00,75.00) -- cycle;
+\draw[sg/oculta] (110.00,-75.00) -- (129.05,-75.00) -- (129.05,75.00) -- (110.00,75.00) -- cycle;
+\draw[sg/oculta] (100.00,-75.00) -- (110.00,-75.00) -- (110.00,75.00) -- (100.00,75.00) -- cycle;
+\draw[sg/visible, fill=white] (-50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (-50.00,50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,-50.00) circle[radius=11.00];
+\draw[sg/visible, fill=white] (50.00,50.00) circle[radius=11.00];
+\draw[eje] (-150.00,0.00) -- (150.00,0.00);
+\draw[eje] (0.00,125.00) -- (0.00,-40.00);
+\draw[sg/visible, fill=white] (0.00,-200.00) circle[radius=20.50];
+\draw[eje] (0.00,-160.00) -- (0.00,-285.00);
+\draw[eje] (-80.00,-200.00) -- (80.00,-200.00);
+\draw[ext] ($ (-130.00,100.00) + (0,1*1mm) $) -- ($ (-130.00,195.00) + (0,1*1.5mm) $);
+\draw[ext] ($ (130.00,100.00) + (0,1*1mm) $) -- ($ (130.00,195.00) + (0,1*1.5mm) $);
+\draw[cota] (-130.00,195.00) -- node[txtcota,above] {260} (130.00,195.00);
+\draw[ext] ($ (-130.00,100.00) + (0,1*1mm) $) -- ($ (-130.00,140.00) + (0,1*1.5mm) $);
+\draw[ext] ($ (-100.00,100.00) + (0,1*1mm) $) -- ($ (-100.00,140.00) + (0,1*1.5mm) $);
+\draw[cota] (-130.00,140.00) -- node[txtcota,above] {30} (-100.00,140.00);
+\draw[ext] ($ (130.00,75.00) + (1*1mm,0) $) -- ($ (175.00,75.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (130.00,-75.00) + (1*1mm,0) $) -- ($ (175.00,-75.00) + (1*1.5mm,0) $);
+\draw[cota] (175.00,75.00) -- node[txtcota,right] {150 (tope)} (175.00,-75.00);
+\draw[ext] ($ (130.00,100.00) + (1*1mm,0) $) -- ($ (230.00,100.00) + (1*1.5mm,0) $);
+\draw[ext] ($ (0.00,-200.00) + (1*1mm,0) $) -- ($ (230.00,-200.00) + (1*1.5mm,0) $);
+\draw[cota] (230.00,100.00) -- node[txtcota,right] {300} (230.00,-200.00);
+\draw[ext] ($ (-130.00,100.00) + (-1*1mm,0) $) -- ($ (-165.00,100.00) + (-1*1.5mm,0) $);
+\draw[ext] ($ (-130.00,50.00) + (-1*1mm,0) $) -- ($ (-165.00,50.00) + (-1*1.5mm,0) $);
+\draw[cota] (-165.00,100.00) -- node[txtcota,left] {50} (-165.00,50.00);
+\draw[ext] ($ (-130.00,50.00) + (-1*1mm,0) $) -- ($ (-165.00,50.00) + (-1*1.5mm,0) $);
+\draw[ext] ($ (-130.00,-50.00) + (-1*1mm,0) $) -- ($ (-165.00,-50.00) + (-1*1.5mm,0) $);
+\draw[cota] (-165.00,50.00) -- node[txtcota,left] {100} (-165.00,-50.00);
+\draw[cota1] ($ (16.79,-211.76) + (1.06cm,-0.75cm) $) -- (16.79,-211.76);
+\node[txtcota, anchor=west] at ($ (16.79,-211.76) + (1.06cm,-0.75cm) $) {Ø41 (perno Ø40)};
+\draw[cota1] ($ (-49.15,-234.41) + (-0.66cm,-0.46cm) $) -- (-49.15,-234.41);
+\node[txtcota, anchor=east] at ($ (-49.15,-234.41) + (-0.66cm,-0.46cm) $) {R60};
+\draw[sg/visible] (-150.00,0.00) -- (-135.00,0.00);
+\draw[sg/visible] (135.00,0.00) -- (150.00,0.00);
+\node[font=\footnotesize, inner sep=1pt, anchor=south east, align=left] at (-152.00,8.00) {C};
+\node[font=\footnotesize, inner sep=1pt, anchor=south west, align=left] at (152.00,8.00) {C};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (-50.00,-50.00) + (-1.6cm,-1.9cm) $) -- (-50.00,-50.00);
+\node[rotulo pieza, anchor=north east, align=left] at ($ (-50.00,-50.00) + (-1.6cm,-1.9cm) $) {4 × Ø22 · M20 10.9 pretensados\\a la placa ⅝″ del fabricante (oculta)};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (0.00,-320.00) {Vista desde el carro};
+\draw[chapa corte] (390.00,0.00) -- (650.00,0.00) -- (650.00,25.40) -- (390.00,25.40) -- cycle;
+\draw[chapa corte inv] (420.00,25.40) -- (620.00,25.40) -- (620.00,41.27) -- (420.00,41.27) -- cycle;
+\draw[chapa corte] (390.95,25.40) -- (410.00,25.40) -- (410.00,50.40) -- (390.95,50.40) -- cycle;
+\fill[soldadura] (390.95,25.40) -- (382.95,25.40) -- (390.95,33.40) -- cycle;
+\fill[soldadura] (410.00,25.40) -- (418.00,25.40) -- (410.00,33.40) -- cycle;
+\draw[nueva] (420.00,25.40) -- (419.00,25.40) -- (410.00,34.40) -- (410.00,50.40) -- (420.00,50.40) -- cycle;
+\draw[bulon] (460.00,-14.00) -- (480.00,-14.00) -- (480.00,55.28) -- (460.00,55.28) -- cycle;
+\draw[chapa corte] (630.00,25.40) -- (649.05,25.40) -- (649.05,50.40) -- (630.00,50.40) -- cycle;
+\fill[soldadura] (649.05,25.40) -- (657.05,25.40) -- (649.05,33.40) -- cycle;
+\fill[soldadura] (630.00,25.40) -- (622.00,25.40) -- (630.00,33.40) -- cycle;
+\draw[nueva] (620.00,25.40) -- (621.00,25.40) -- (630.00,34.40) -- (630.00,50.40) -- (620.00,50.40) -- cycle;
+\draw[bulon] (560.00,-14.00) -- (580.00,-14.00) -- (580.00,55.28) -- (560.00,55.28) -- cycle;
+\draw[eje] (520.00,-30.00) -- (520.00,80.40);
+\coordinate (sK) at ($ (649.05,27.40) + (1.3cm,1.0cm) $);
+\draw[sold iso,-{Stealth[length=3.2pt,width=2.2pt]}] (sK) -- (649.05,27.40);
+\draw[sold iso] (sK) -- ++(1.5cm,0);
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,0.22cm) -- ++(0.22cm,-0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=south east] at ($(sK)+(0.52cm,0cm)$) {z8};
+\draw[sold iso, fill=white] ($(sK)+(0.55cm,0cm)$) -- ++(0,-0.22cm) -- ++(0.22cm,0.22cm) -- cycle;
+\node[font=\scriptsize, inner sep=0.6pt, anchor=north east] at ($(sK)+(0.52cm,0cm)$) {z8};
+\draw[sold iso] ($(sK)+(1.5cm,0)$) -- ++(0.18cm,0.18cm) ($(sK)+(1.5cm,0)$) -- ++(0.18cm,-0.18cm);
+\node[font=\scriptsize, inner sep=1pt, anchor=west] at ($(sK)+(1.7cm,0)$) {E70 · K3 · 150};
+\draw[ext] ($ (630.00,50.40) + (0,1*1mm) $) -- ($ (630.00,72.40) + (0,1*1.5mm) $);
+\draw[ext] ($ (649.05,50.40) + (0,1*1mm) $) -- ($ (649.05,72.40) + (0,1*1.5mm) $);
+\draw[cota] (630.00,72.40) -- node[txtcota,above] {19,05} (649.05,72.40);
+\draw[ext] ($ (420.00,41.27) + (0,1*1mm) $) -- ($ (420.00,100.40) + (0,1*1.5mm) $);
+\draw[ext] ($ (620.00,41.27) + (0,1*1mm) $) -- ($ (620.00,100.40) + (0,1*1.5mm) $);
+\draw[cota] (420.00,100.40) -- node[txtcota,above] {200 (placa del fabricante)} (620.00,100.40);
+\draw[ext] ($ (390.95,25.40) + (-1*1mm,0) $) -- ($ (365.95,25.40) + (-1*1.5mm,0) $);
+\draw[ext] ($ (390.95,50.40) + (-1*1mm,0) $) -- ($ (365.95,50.40) + (-1*1.5mm,0) $);
+\draw[cota] (365.95,25.40) -- node[txtcota,left] {25} (365.95,50.40);
+\draw[ext] ($ (390.00,0.00) + (-1*1mm,0) $) -- ($ (365.00,0.00) + (-1*1.5mm,0) $);
+\draw[ext] ($ (390.00,25.40) + (-1*1mm,0) $) -- ($ (365.00,25.40) + (-1*1.5mm,0) $);
+\draw[cota] (365.00,0.00) -- node[txtcota,left] {25,4} (365.00,25.40);
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (415.00,45.40) + (-0.9cm,1.9cm) $) -- (415.00,45.40);
+\node[rotulo pieza, anchor=south east, align=left] at ($ (415.00,45.40) + (-0.9cm,1.9cm) $) {laina 10 con chaflán 9 × 45° (libra el filete)\\+ suplementos de 0,5 y 1 para ajustar sin juego};
+\draw[sg/fina,-{Stealth[length=3pt,width=2pt]}] ($ (480.00,33.34) + (-0.4cm,-1.5cm) $) -- (480.00,33.34);
+\node[rotulo pieza, anchor=north east, align=left] at ($ (480.00,33.34) + (-0.4cm,-1.5cm) $) {placa ⅝″ del fabricante};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (520.00,-60.00) {Corte C-C (igual en las placas superiores)};
+\node[font=\footnotesize, inner sep=1pt, anchor=north, align=left] at (260.00,-360.00) {\textbf{Placa de enganche inferior (pivote)} · PL 1″ F-24 · 2 · topes PL ¾″ · esc. 1:4};
+\end{tikzpicture}
+\end{document}

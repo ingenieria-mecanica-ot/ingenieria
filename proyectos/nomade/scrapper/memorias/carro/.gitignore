@@ -1,0 +1,5 @@
+salida/*/marca/
+salida/*/*.png
+salida/*/*.sty
+salida/*/G*.pdf
+lib/__pycache__/

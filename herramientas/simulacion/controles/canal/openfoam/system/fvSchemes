@@ -1,0 +1,22 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Esquemas de discretización: cómo se aproxima cada término de las ecuaciones.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+ddtSchemes      { default steadyState; }            // sin término temporal
+gradSchemes     { default Gauss linear; }
+divSchemes
+{
+    default         none;                           // obliga a declarar cada término
+    div(phi,U)      bounded Gauss linearUpwind grad(U);   // convección
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;     // parte del término viscoso
+}
+laplacianSchemes        { default Gauss linear corrected; }
+interpolationSchemes    { default linear; }
+snGradSchemes           { default corrected; }

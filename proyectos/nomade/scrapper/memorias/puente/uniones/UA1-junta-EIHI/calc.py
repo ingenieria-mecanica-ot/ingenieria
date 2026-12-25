@@ -7,17 +7,17 @@ import numpy as np
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 import nucleo as K                      # noqa: E402
-import base as B, verif as V            # noqa: E402
+import base as B, risa, verif as V      # noqa: E402
 from doc import Doc, fm, pc, al, paso, chequeo, tabla, estado   # noqa: E402
 
-POS40 = 'RUEDA IZQ - CENTRO DERECHO'
 NOMPOS = {'IZQUIERDA': 'Izquierda', 'IZQUIERDA-CENTRO': 'Izquierda--centro', 'RUEDA DER - CENTRO IZQUIERDO': 'Rueda der.--centro izq.',
-          'CENTRADO': 'Centrado', POS40: 'Rueda izq.--centro der.', 'DERECHA-CENTRO': 'Derecha--centro', 'DERECHA': 'Derecha'}
+          'CENTRADO': 'Centrado', 'RUEDA IZQ - CENTRO DERECHO': 'Rueda izq.--centro der.', 'DERECHA-CENTRO': 'Derecha--centro', 'DERECHA': 'Derecha'}
+
+NOMPOS = {f'{k} ({v})': f'{n} ({v})' for k, n in NOMPOS.items() for v in ('tensores', 'pistón')}
 
 
 def comb(r):
-    s = f"{NOMPOS[r['pos']]}, LC\\,{r['lc']} (caso {r['caso']}), $z={'+' if r['ins'] == 'z+750' else '-'}750$"
-    return s + (' (CP 40\\,kN)' if r['pos'] == POS40 else '')
+    return f"{NOMPOS[r['pos']]}, LC\\,{r['lc']} (caso {r['caso']}), $z={'+' if r['ins'] == 'z+750' else '-'}750$"
 
 
 def kN(x, d=1):
@@ -25,14 +25,9 @@ def kN(x, d=1):
 
 
 # ===================================================================== cálculo
-C = K.corridas('V19_Roz')
+C = K.corridas(risa.VIG)
 R = K.estatica(C)
-R6 = K.estatica(C, excluir=(POS40,))
-C2 = K.corridas('V19_V2')
-F = K.fatiga(C2)
-F6 = K.fatiga({p: v for p, v in C2.items() if p != POS40})
 Pmin = min(-d['E'][(lc, b, 'J')][0] for d in C.values() for lc in d['LC'] if B.caso(lc) for b in K.BARRA.values())
-clase = B.ciclos()
 
 # geometría (todas medidas en el STEP, geom.json)
 tE, tH, b, dh = K.T_EI, K.T_HI, K.B_PL, K.D_H
@@ -51,7 +46,7 @@ F_gap = 3 * K.E * I_HI * K.JUEGO[0] / L_vol ** 3
 
 # ===================================================================== documento
 d = Doc('Junta del larguero inferior (UA-1)', 'Puente recuperador Scrapper (Nómade) --- unión central',
-        'Junta del larguero inferior UA-1', rev='0', fecha='15 de diciembre de 2026')
+        'Junta del larguero inferior UA-1', rev='3', fecha='22 de diciembre de 2026')
 d.pre = d.pre.replace(r'\usepackage{needspace}', r'\usepackage{needspace}' + '\n' + r'\usepackage{shigley-tikz}')
 
 # --------------------------------------------------------------------- filas del resumen
@@ -69,6 +64,7 @@ EST = [  # (clave, título, unidad de demanda, ref)
     ('HI_neta', 'Par de HI, sección neta: tracción y flexión', '—', 'J4.1, H2'),
     ('HI_sola', 'Par de HI solas (tramo libre): tracción y flexión', '—', 'J4.1, H2'),
     ('corte', 'Chapas a corte', 'kN', 'J4.2'),
+    ('cordon', 'Larguero 120×120 en las ranuras: rotura neta', 'kN', 'D2, t. D3.1'),
     ('W_EI', 'Filetes EI–larguero E', 'N/mm', 'J2.4'),
     ('W_HI', 'Filetes HI–larguero H', 'N/mm', 'J2.4'),
 ]
@@ -88,54 +84,45 @@ for k, tit, _, ref in EST:
     r = R[k]; dm, cp = demcap(k, r)
     t = f"\\textbf{{{tit}}}" if k == gob else tit
     u = f"\\textbf{{{fm(r['dcr'], 2)}}}" if k == gob else fm(r['dcr'], 2)
-    filas.append(f"{t} & {ref} & {comb(r)} & {dm} & {cp} & {u} & {fm(R6[k]['dcr'], 2)} & {estado(r['dcr'])}")
-
-FATK = [('EI_neta', 'EI, sección neta (agujeros)'), ('HI_neta', 'Par de HI, sección neta (agujeros)'),
-        ('EI_boca', 'EI en la boca del larguero E (fin de los filetes)'), ('HI_boca', 'HI en la boca del larguero H (fin de los filetes)'),
-        ('tubo', 'Larguero en el fondo de la ranura'), ('W_EI_t', 'Filetes EI, corte'), ('W_HI_t', 'Filetes HI, corte'),
-        ('W_EI_s', 'Filetes EI, tensión normal'), ('W_HI_s', 'Filetes HI, tensión normal')]
-cap_fat = {k: min(160.0, (K.FY if 'neta' in k else K.FY) / 1.5) for k in ('EI_neta', 'HI_neta')}
+    filas.append(f"{t} & {ref} & {comb(r)} & {dm} & {cp} & {u} & {estado(r['dcr'])}")
+rp_ = max((R['W_EI'], R['W_HI']), key=lambda x: x['dcr_pared'])
+filas.append(f"Pared del larguero junto a los filetes & J4.2 & {comb(rp_)} & {fm(rp_['q'], 0)}\\,N/mm & {fm(rp_['cap_pared'], 0)}\\,N/mm & {fm(rp_['dcr_pared'], 2)} & {estado(rp_['dcr_pared'])}")
 
 # portada
-port = [(f"Estática (AISC 360-22): {tit}", R[k]['dcr'], k == gob) for k, tit, _, _ in EST if R[k]['dcr'] >= 0.5]
-port += [(f"Fatiga (ISO 5049-1 §7): {tit}", F[k]['dcr'], False) for k, tit in FATK if F[k]['dcr'] >= 0.9]
-d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas, control y fatiga)',
-          'RISA-3D V19\\_Roz (estática) y V19\\_V2 (fatiga), contrapeso 35~kN',
-          'STEP del 7 dic 2026 (\\texttt{cad/10.03 - Scrapper.STEP})', 'puente/uniones/UA1-junta-EIHI/calc.py',
-          'S-UA1-01 (filetes en las ranuras), S-UA1-02 (superficies de contacto), S-PN2 (corrida con contrapeso 40~kN), '
-          'S-U08 (análisis directo de RISA); interpretaciones I-UA1-01 a I-UA1-08 a aprobar. '
-          '\\textbf{La fatiga no verifica en cinco puntos (sección~\\ref{sec:fat}).}')
+port = [(f"Estática (AISC 360-22): {tit}", R[k]['dcr'], k == gob) for k, tit, _, _ in EST if R[k]['dcr'] >= 0.3]
+d.portada(port, 'AISC 360-22 (rige); ISO 5049-1:1994 (cargas y control)',
+          'RISA-3D V23, variantes tensores y pistón, contrapeso 35~kN',
+          'STEP del 24 dic 2026 (\\texttt{cad/10.03 - Scrapper.STEP})', 'puente/uniones/UA1-junta-EIHI/calc.py',
+          'S-UA1-01 (filetes en las ranuras), S-UA1-02 (superficies de contacto), S-B01 (factor de par del lote), '
+          'S-U08 (análisis directo de RISA); interpretaciones I-UA1-03 a I-UA1-08 a aprobar.')
 
 # --------------------------------------------------------------------- 1. objeto
 d.add(r"""\section{Objeto, alcance y revisiones}
 Se verifica la junta del larguero inferior en la unión central del puente recuperador (UA-1): la lengüeta EI de ½″ de una mitad entra entre las dos chapas HI de ¼″ (horquilla) de la otra mitad y se une con 8 bulones M20 10.9 pretensados. Hay dos juntas iguales, una por reticulado ($z=\pm750$ en el modelo estructural).
 \begin{itemize}[nosep,leftmargin=1.3em]
 \item \textbf{Piezas:} EI, dos HI, 8 bulones M20 10.9 con tuerca y dos arandelas templadas, y los filetes de cada chapa en las ranuras de su larguero 120$\times$120$\times$6,35.
-\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro en cada chapa, bloque de corte, chapas (tracción, flexión y corte en cada sección crítica), filetes y pared del larguero junto al filete, reglas geométricas, y fatiga de chapas, filetes y larguero.
-\item \textbf{Fuera del alcance:} los largueros como barras (memorias de barras), los nudos soldados junto a la unión central y las llaves de las columnas (memorias propias).
+\item \textbf{Modos de falla:} bulón (corte, tracción, interacción), deslizamiento, aplastamiento y desgarro en cada chapa, bloque de corte, chapas (tracción, flexión y corte en cada sección crítica), filetes, pared del larguero y rotura del larguero en las ranuras junto al filete, y reglas geométricas.
+\item \textbf{Fuera del alcance:} los largueros como barras (memorias de barras), los nudos soldados junto a la unión central, las llaves de las columnas (memorias propias) y la fatiga de la unión.
 \end{itemize}
 """)
-d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['0 & 15 dic 2026 & Emisión inicial: estática por AISC 360-22 con control ISO 5049-1 y fatiga por ISO 5049-1 §7'],
+d.add(tabla('Rev. & Fecha & Alcance de la emisión', ['1 & 22 dic 2026 & Emisión con las corridas V23 del modelo estructural.', '2 & 22 dic 2026 & Emisión con el área neta de AISC 360-22 B4.3b (agujero + 2~mm).', '3 & 22 dic 2026 & Emisión con la rotura de la sección neta del larguero en las ranuras.'],
             '@{}llp{11cm}@{}', 'Revisiones.'))
 
 # --------------------------------------------------------------------- 2. normas
 d.add(r"""\section{Normas y documentos}
 """ + tabla('Norma (edición) & Uso & Rol', [
     r'AISC 360-22 & J3.3 (t.J3.3M), J3.4, J3.5 (t.J3.4M), J3.6, J3.7 (t.J3.2), J3.8, J3.9 (t.J3.1M), J3.10, J3.11a, J4.1, J4.2, J4.3, J4.5 con F11.1, H2, J2.4 (t.J2.5) & Rige',
-    r'ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16); §7.2.1, §7.3 (t.18: W12, W21, 442, 443; t.21; t.24) & Cargas, control y fatiga',
+    r'ISO 5049-1:1994 & Casos y $\nu$ (§4); §5.3; §6.1 (t.10); §6.3 (t.12 a t.16) & Cargas y control',
     r'IRAM-IAS U 500-42:2000 & t.1: F-24, $e\le16$\,mm (Decisión interna D-94) & Material de chapas',
-    r'IRAM-IAS U 500-218:2004 & t.2: tubo grado I; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-94) & Material del larguero'],
+    r'IRAM-IAS U 500-2592:2005 & t.2: tubo TE-20; espesor de diseño $0{,}93\,t$ (AISC 360-22 B4.2; D-119) & Material del larguero'],
     '@{}p{3.4cm}p{9.6cm}p{2.6cm}@{}', 'Normas aplicadas. Toda cláusula citada se leyó en el texto de la norma.') + r"""
-\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control y fatiga), D-06 (superficies sin granallar), precarga 155\,kN (ISO 5049-1 t.14, decisión del 9 dic) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
+\textbf{Decisiones internas que se aplican.} D-46 (esfuerzos de RISA tal cual), D-65/D-66 (factores), D-94 (materiales), D-97/D-98 (AISC rige, ISO de control), D-06 (superficies sin granallar), D-93 (bulón 10.9 como Grupo 150 de la t.J3.2), D-114 (bulón M20 10.9 ISO 7412 con arandela ISO 7416), D-126 (pretensado de 179\,kN, t.J3.1M; el control ISO conserva 155\,kN), D-129 (corridas V23) y separación de 55--56\,mm entre columnas de bulones (desvío aceptado).
 
 \textbf{Interpretaciones (a aprobar).}
 \begin{enumerate}[nosep,leftmargin=1.6em]
-\item[I-UA1-01] Deslizamiento (J3.9): $T_b=155$\,kN, la precarga que se aplica (ISO 5049-1 t.14), y $D_u=1{,}00$ (J3.9 admite otro $D_u$ con aprobación): la precarga media instalada es la controlada, no la de la t.J3.1M.
-\item[I-UA1-02] Bulón M20 10.9 en la t.J3.2 como Grupo 144 ($F_{nt}=750$, $F_{nv}=450$\,MPa, rosca en los planos de corte): la clase 10.9 tiene $R_m=1000$\,MPa (ISO 5049-1 §6.3.1.3), menos que los 1040\,MPa del Grupo 150. No depende del largo de rosca.
 \item[I-UA1-03] La junta física ($|u|\le79$\,mm, entre las bocas de los largueros) está entre los puntos donde llegan las otras barras ($|u|\ge104$\,mm, cartelas G2 y G9 del STEP): le corresponde el tramo de RISA entre los nudos $x=\pm63$ (barras M637--M640), sin cargas intermedias. Los momentos en cada sección salen de ese tramo con su propio corte. El sentido de $u$ (STEP) respecto de $x$ (RISA) no está definido: se evalúan los dos y gobierna el peor.
 \item[I-UA1-04] El momento $M_y$ pasa de EI al par de HI como una cupla de fuerzas en los dos planos de rozamiento (brazo $t^{EI}+t^{HI}$, juego cerrado), repartida por igual entre los 8 bulones. La tracción de cada bulón suma $V_z$, $T$ y $M_y$ en valor absoluto (lado seguro).
 \item[I-UA1-05] Par de HI (sección neta y tramo libre de 28\,mm): $M_y$ como cupla axial entre las dos HI, con sus extremos fijos al larguero H y al paquete apretado; $V_z$ por flexión doble de cada HI en el tramo libre. Se informa además el caso de chapas sueltas. En EI, $M_y$ lo toma EI sola en la sección neta (lado seguro); el paquete EI\,+\,2\,HI se informa como control.
-\item[C-UA1-06] Fatiga de chapas perforadas con bulones pretensados: EI caso W12 (curva W1) y HI caso W21 (curva W2), ISO 5049-1 t.18. Las curvas W1 y W2 de la t.21 (clase C, Fe 360) se leen del gráfico de la norma píxel a píxel (\texttt{lib/curvas\_w.py}); rige además el techo $\sigma_D\le F_y/\nu_I$ (Decisión interna D-101).
 \item[I-UA1-07] Chapas a tracción y flexión: H2-1 con $F_{cb}=\phi_b M_n/S$ y $M_n=F_yZ\le1{,}6F_yS$ (J4.5 y F11.1). En la sección neta (rotura), $\phi=0{,}75$ y $F_u$ en los tres términos, con módulo resistente neto elástico (lado seguro).
 \item[I-UA1-08] Aplastamiento y desgarro: $l_c$ en la dirección de la fuerza, el menor de los dos sentidos; deformación en servicio considerada (J3-6a, J3-6c).
 \end{enumerate}
@@ -175,9 +162,9 @@ fig_elev = rf"""\begin{{figure}}[H]\centering
 \sgcota{{{P(-60, -b / 2)[1:-1]}}}{{{P(-60, b / 2)[1:-1]}}}{{0.0}}{{{fm(b, 0)}}}
 \draw[sg/fina] {P(-250, 60)} -- {P(-250, 145)} -- {P(-150, 145)};
 \fill {P(-205, 145)} -- {P(-195, 145)} -- {P(-200, 153)} -- cycle;
-\node[rotulo,anchor=south] at {P(-232, 146)} {{z5}}; \node[rotulo,anchor=south] at {P(-170, 146)} {{300}};
+\node[rotulo,anchor=south] at {P(-232, 146)} {{z6}}; \node[rotulo,anchor=south] at {P(-170, 146)} {{300}};
 \end{{tikzpicture}}
-\caption{{Junta vista de costado (escala aprox. 1:5,5; cotas en mm, desde bordes de pieza). EI en vista, HI en líneas ocultas (está del lado del observador y se omite para ver EI), agujeros $\varnothing{fm(dh, 0)}$. Filas a {fm(s_fil, 0)}\,mm, columnas a {fm(s_col, 0)}\,mm. Filete z5 (Supuesto S-UA1-01) en cada ranura, arriba y abajo, a lo largo de los {fm(K.L_SOLD[0], 0)}\,mm de chapa dentro de cada larguero (ISO 2553, sistema A).}}\label{{fig:elev}}
+\caption{{Junta vista de costado (escala aprox. 1:5,5; cotas en mm, desde bordes de pieza). EI en vista, HI en líneas ocultas (está del lado del observador y se omite para ver EI), agujeros $\varnothing{fm(dh, 0)}$. Filas a {fm(s_fil, 0)}\,mm, columnas a {fm(s_col, 0)}\,mm. Filete z6 (Supuesto S-UA1-01) en cada ranura, arriba y abajo, a lo largo de los {fm(K.L_SOLD[0], 0)}\,mm de chapa dentro de cada larguero (ISO 2553, sistema A).}}\label{{fig:elev}}
 \end{{figure}}
 """
 # corte por una fila de bulones (w horizontal, escala 1:1 en cm/mm*0.1)
@@ -200,7 +187,7 @@ fig_corte = rf"""\begin{{figure}}[H]\centering
 \sgcota{{{Q(-tE / 2, -35)[1:-1]}}}{{{Q(tE / 2, -35)[1:-1]}}}{{-1.1}}{{{fm(tE, 1)}}}
 \sgcota{{{Q(xH0 + tH, 30)[1:-1]}}}{{{Q(-tE / 2, 30)[1:-1]}}}{{0.4}}{{{fm(K.JUEGO[0], 1)}}}
 \end{{tikzpicture}}
-\caption{{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de {fm(K.JUEGO[0], 1)}\,mm por lado (STEP), que el apriete cierra. Bulón M20 ISO 7412, dos arandelas de {fm(K.H_ARA, 0)}\,mm y tuerca (STEP).}}\label{{fig:corte}}
+\caption{{Corte por una fila de bulones (escala 1:1; cotas en mm). Juego EI--HI de {fm(K.JUEGO[0], 1)}\,mm por lado (STEP), que el apriete cierra. Bulón M20 10.9 ISO 7412, dos arandelas de {fm(K.H_ARA, 0)}\,mm y tuerca (STEP).}}\label{{fig:corte}}
 \end{{figure}}
 """
 d.add(r"""\section{Datos de entrada}
@@ -218,9 +205,10 @@ d.add(tabla('Dato & Símbolo & Valor & Origen', [
     r'Separación entre planos medios de las HI (libre / apretado) & $s_o$ / $s_c$ & ' + f'{fm(K.S_HI, 2)} / {fm(K.S_HIc, 2)} mm & CAD / $t^{{EI}}+t^{{HI}}$',
     r'Agarre (juego cerrado) & $l_g$ & ' + f'{fm(K.L_G, 1)} mm & CAD',
     r'Chapas F-24: fluencia / rotura & $F_y$ / $F_u$ & ' + f'{fm(K.FY, 0)} / {fm(K.FU, 0)} MPa & D-94 (IRAM-IAS U 500-42 t.1)',
-    r'Larguero 120$\times$120$\times$6,35 grado I & $F_y^{L}$ / $F_u^{L}$ / $t^{L}_d$ & ' + f'{fm(K.FYT, 0)} / {fm(K.FUT, 0)} MPa / {fm(K.T_TUBO_D, 2)} mm & D-94; AISC B4.2',
+    r'Larguero 120$\times$120$\times$6,35 TE-20 & $F_y^{L}$ / $F_u^{L}$ / $t^{L}_d$ & ' + f'{fm(K.FYT, 0)} / {fm(K.FUT, 0)} MPa / {fm(K.T_TUBO_D, 2)} mm & D-119; AISC B4.2',
     r'Bulón M20 10.9: área / sección resistente & $A_b$ / $A_s$ & ' + f'{fm(K.A_B, 1)} / {fm(K.A_S, 0)} mm$^2$ & $\\pi d^2/4$; ISO 5049-1 t.14',
-    r'Precarga & $F$ ($=T_b$) & ' + f'{kN(K.F_PRE, 0)} kN & ISO 5049-1 t.14; decisión 9 dic',
+    r'Pretensado & $T_b$ & ' + f'{kN(K.T_B, 0)} kN & AISC t.J3.1M; D-126',
+    r'Fuerza de cálculo del control ISO & $F$ & ' + f'{kN(K.F_PRE, 0)} kN & ISO 5049-1 t.14',
     r'Límite 0,2\,\% del bulón & $R_{p0,2}$ & 900 MPa & ISO 5049-1 §6.3.1.3',
     r'Rozamiento (sin granallar) & $\mu$ & 0,30 & AISC J3.9 Clase A; ISO t.12; S-UA1-02',
     r'Filete en las ranuras & $h$ & ' + f'{fm(K.H_W, 0)} mm, E70 ($F_{{EXX}}=480$ MPa) & S-UA1-01; D-94'],
@@ -244,17 +232,16 @@ d.add(r"""\section{Nomenclatura}
     r'$S, Z$ & Módulo resistente elástico y plástico & mm$^3$ & CAD',
     r'$f_{ra}, f_{rb}$ & Tensión axil y de flexión requerida & MPa & AISC H2',
     r'$q$ & Fuerza por unidad de largo en el filete & N/mm & Método elástico',
-    r'$\sigma_{max}, \kappa, \sigma_D$ & Tensión máxima de servicio, cociente de tensiones, resistencia a fatiga & MPa, —, MPa & ISO 5049-1 §7',
     r'$FS$ & Factor de seguridad global limpio = $R_n$ / demanda sin $\nu$ & — & D-66'],
     '@{}p{3.1cm}p{7.3cm}p{2.0cm}p{2.8cm}@{}', None, size='footnotesize'))
 
 # --------------------------------------------------------------------- 4. resumen
 d.add(r"""\section{Resumen de verificaciones}
 \subsection{Resistencia estática (AISC 360-22)}
-Una combinación por verificación (la de mayor DCR entre las 7 posiciones del carro, todas las combinaciones de los casos I, II y III y los dos reticulados). La columna «sin CP40» repite la búsqueda sin la corrida con contrapeso de 40\,kN (S-PN2).
+Una combinación por verificación (la de mayor DCR entre las 7 posiciones del carro, las dos variantes del modelo, todas las combinaciones de los casos I, II y III y los dos reticulados).
 """)
-d.add(tabla('Verificación & AISC & Combinación & Dem. & Cap. & DCR & sin CP40 & Estado', filas,
-            r'@{}>{\raggedright\arraybackslash}p{3.4cm}p{1.0cm}>{\raggedright\arraybackslash}p{3.3cm}p{1.45cm}p{1.45cm}p{0.7cm}p{0.8cm}l@{}', 'Resumen de la estática; la fila que gobierna, en negrita.', size='scriptsize'))
+d.add(tabla('Verificación & AISC & Combinación & Dem. & Cap. & DCR & Estado', filas,
+            r'@{}>{\raggedright\arraybackslash}p{3.6cm}p{1.0cm}>{\raggedright\arraybackslash}p{3.9cm}p{1.45cm}p{1.45cm}p{0.7cm}l@{}', 'Resumen de la estática; la fila que gobierna, en negrita.', size='scriptsize'))
 g = R[gob]
 nu = B.NU[g['caso']]
 d.add(paso('Factores de la verificación que gobierna', al(
@@ -265,10 +252,9 @@ d.add(paso('Factores de la verificación que gobierna', al(
 
 isof = [('B_desl', 'Deslizamiento (§6.3.1)', R['B_desl#iso'] if 'B_desl#iso' in R else R['B_desl']),
         ('B_Na', 'Tracción adicional del bulón (§6.3.2)', R['B_Na']),
-        ('EI_bruta', 'EI sola, bruta (§5.3)', R['EI_bruta#iso']), ('EI_neta', 'EI neta, EI sola (§5.3)', R['EI_neta#iso']),
+        ('EI_bruta', 'EI sola, bruta (§5.3)', R['EI_bruta#iso']), 
         ('EI_neta_paq', 'EI neta, paquete (§5.3)', R['EI_neta_paq#iso']),
         ('HI_neta', 'Par de HI neta, cupla (§5.3)', R['HI_neta#iso']), ('HI_sola', 'HI solas, cupla (§5.3)', R['HI_sola#iso']),
-        ('HI_sueltas', 'HI solas, chapas sueltas (§5.3)', R['HI_sueltas#iso']),
         ('W_EI', 'Filetes EI (§6.1, t.10)', R['W_EI#iso']), ('W_HI', 'Filetes HI (§6.1, t.10)', R['W_HI#iso'])]
 fil_iso = []
 for k, t, r in isof:
@@ -276,15 +262,18 @@ for k, t, r in isof:
     fil_iso.append(f"{t} & {comb(r)} & {fm(u, 2)} & {fm(B.NU[r['caso']] / u, 2)} & {estado(u)}")
 d.add(r"""\subsection{Control lado a lado (ISO 5049-1)}
 Esfuerzo $\times\nu$ contra la resistencia sin dividir (chapas y filetes); deslizamiento y tracción del bulón con los coeficientes propios de la §6.3. $FS=\nu/U$.
-""" + tabla('Control & Combinación & $U$ & $FS$ & Estado', fil_iso, '@{}p{4.6cm}p{5.6cm}ccl@{}', 'Control ISO 5049-1.', size='scriptsize'))
+""" + tabla('Control & Combinación & $U$ & $FS$ & Estado', fil_iso, '@{}p{4.6cm}p{5.6cm}ccl@{}', 'Control ISO 5049-1.', size='scriptsize') + r'''
+\textbf{Lectura.} Con el apriete, EI y las dos HI trabajan juntas: valen las filas «paquete» y «cupla», que verifican. 
 
-fil_f = []
-for k, t in FATK:
-    r = F[k]
-    fil_f.append(f"{t} & {r['tipo']} & {NOMPOS[r['pos']]}, LC\\,{r['lc']} & {fm(r['smax'], 1)} & {fm(r['kappa'], 2)} & {fm(r['sD'], 1)} & {fm(r['dcr'], 2)} & {fm(F6[k]['dcr'], 2)} & {estado(r['dcr'])}")
-d.add(r"""\subsection{Fatiga (ISO 5049-1 §7, clase """ + clase['clase'] + r""")}
-""" + tabla(r'Punto & Caso (t.18) & $\sigma_{max}$ de & $\sigma_{max}$ & $\kappa$ & $\sigma_D$ & DCR & sin CP40 & Estado', fil_f,
-            '@{}p{3.4cm}p{2.3cm}p{2.1cm}rrrrrl@{}', 'Resumen de fatiga (tensiones de servicio, MPa). Los bulones pretensados no requieren verificación (§7.3).', size='scriptsize'))
+\textbf{Caso límite, no de diseño.} Si las chapas no colaboraran entre sí (bulones sin apriete), los usos serían:
+''' + tabla('Caso límite & Norma & Combinación & Uso', [
+    f"EI sola, sección neta & ISO 5049-1 §5.3 & {comb(R['EI_neta#iso'])} & {fm(R['EI_neta#iso']['Uiso'], 2)}",
+    f"HI sueltas, sección neta & AISC 360-22 H2-1 & {comb(R['HI_neta_s'])} & {fm(R['HI_neta_s']['dcr'], 2)}",
+    f"HI sueltas, tramo libre & AISC 360-22 H2-1 & {comb(R['HI_sueltas'])} & {fm(R['HI_sueltas']['dcr'], 2)}",
+    f"HI sueltas, tramo libre & ISO 5049-1 §5.3 & {comb(R['HI_sueltas#iso'])} & {fm(R['HI_sueltas#iso']['Uiso'], 2)}"],
+    '@{}p{4.2cm}p{3.6cm}p{5.6cm}c@{}', 'Caso límite sin apriete (informativo).', size='footnotesize') + r'''
+El apriete controlado de los ocho bulones es condición de la verificación: sin él, el margen se pierde.
+''')
 
 # --------------------------------------------------------------------- 5. demanda
 gd = R['B_desl']
@@ -295,9 +284,11 @@ for k in ('B_desl', 'BS_HI', 'EI_neta', 'HI_sola', 'HI_sueltas', 'B_trac'):
     r = R[k]; v = r['v']; n_ = B.NU[r['caso']]
     filas_d.append(f"{comb(r)} & " + ' & '.join(fm(x, 2) for x in v) + f" & {fm(n_, 2)}")
 d.add(r"""\section{Demanda}
-\textbf{Origen.} Modelo estructural RISA-3D, corridas V19\_Roz (7 posiciones del carro, combinaciones 8--68 y 97--132, con $\nu$ incluido) y V19\_V2 para fatiga (combinaciones 8--17 divididas por 1,5). Análisis directo de la AISC con rigidez reducida (S-U08), tal cual (D-46).
+\textbf{Origen.} Modelo estructural RISA-3D, corridas V23 en sus dos variantes, tensores y pistón, con 7 posiciones del carro (combinaciones 8--68 y 97--132, con $\nu$ incluido). Cada chequeo usa una sola corrida; se informa la que gobierna (D-129). Análisis directo de la AISC con rigidez reducida (S-U08), tal cual (D-46).
 
 \textbf{Barras.} El larguero es continuo a través de la junta: nudos en $x=-63$, 0 y $+63$\,mm (M637/M638 en $z=-750$, M639/M640 en $z=+750$). En $x=0$ no llega ninguna otra barra: se toma el extremo J de M639 y de M637 (ejes locales iguales a los globales). El larguero está siempre traccionado: """ + f"$P_{{min}}={fm(Pmin, 1)}$\\,kN" + r""" ($\times\nu$); no hay verificación a compresión (J4.4).
+
+\textbf{Reparto con las llaves.} En el modelo las columnas de las dos mitades no están unidas: toda la fuerza del cordón inferior pasa por esta junta. La llave inferior (UA-3) se verifica aparte, con la carga mínima de norma.
 """)
 d.add(paso('Esfuerzos en una sección de la junta', 'Se trasladan los momentos de RISA a la abscisa de cada sección con el corte del mismo tramo (I-UA1-03; la convención se comprueba con los extremos de RISA en $\\pm63$).' and al(
     r"M_y(x) &= M_y(0) + V_z\,x,\qquad M_z(x) = M_z(0) - V_y\,x,\qquad x = \pm u"),
@@ -334,7 +325,7 @@ d.add(paso('Distancias al borde', al(
     'AISC 360-22 J3.5 (t.J3.4M), J3.6', 'Mínima y máxima distancia del centro del agujero al borde.'))
 d.add(paso('Juego EI--HI y precarga', al(
     rf"F_g &= \frac{{3EI^{{HI}}g}}{{L^3}} = \frac{{3\cdot{fm(K.E, 0)}\cdot{fm(I_HI, 0)}\cdot{fm(K.JUEGO[0], 2)}}}{{{fm(L_vol, 1)}^3}} = {kN(F_gap, 2)}\kN\ \text{{por HI}}",
-    rf"\frac{{F_g}}{{n_b}} &= {kN(F_gap / K.NB, 2)}\kN\ \text{{por bulón}} = {pc(F_gap / K.NB / K.F_PRE, 1)}\ \text{{de }}F"),
+    rf"\frac{{F_g}}{{n_b}} &= {kN(F_gap / K.NB, 2)}\kN\ \text{{por bulón}} = {pc(F_gap / K.NB / K.T_B, 1)}\ \text{{de }}T_b"),
     'Estática (HI en voladizo desde la boca del larguero H)', f"Fuerza para cerrar el juego, con $L={fm(L_vol, 1)}$\\,mm hasta el centroide: despreciable; el agarre es $l_g$."))
 d.add(paso('Barrido de rosca y apalancamiento', 'No hay piezas roscadas F-36 en esta junta (tuerca de la misma clase que el bulón, STEP). La tracción externa es menor que el 1\\,\\% de la precarga: no hay apalancamiento que sumar (J3.7).', '', ''))
 
@@ -342,26 +333,26 @@ d.add(paso('Barrido de rosca y apalancamiento', 'No hay piezas roscadas F-36 en 
 r = R['B_corte']
 d.add(chequeo('Bulón a corte', comb(r), kN(r['dem']) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
 d.add(paso('Resistencia por plano', al(
-    rf"\phi R_n &= 0{{,}}75\,F_{{nv}}A_b = 0{{,}}75\cdot450\cdot{fm(K.A_B, 1)} = \boxed{{{kN(r['cap'])}\kN}}",
+    rf"\phi R_n &= 0{{,}}75\,F_{{nv}}A_b = 0{{,}}75\cdot470\cdot{fm(K.A_B, 1)} = \boxed{{{kN(r['cap'])}\kN}}",
     rf"\mathrm{{DCR}} &= \frac{{V_p}}{{\phi R_n}} = \frac{{{kN(r['dem'], 2)}}}{{{kN(r['cap'])}}} = \boxed{{{fm(r['dcr'], 3)}}}\quad FS = {fm(B.NU[r['caso']] / (r['dcr'] * 0.75), 2)}"),
-    'AISC 360-22 J3-1, t.J3.2; I-UA1-02', 'Rosca en el plano de corte (N).'))
+    'AISC 360-22 J3-1, t.J3.2; D-93', 'Rosca en el plano de corte (N).'))
 r = R['B_trac']
 d.add(chequeo('Bulón a tracción', comb(r), kN(r['dem'], 2) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
-d.add(paso('Resistencia', al(rf"\phi R_n &= 0{{,}}75\,F_{{nt}}A_b = 0{{,}}75\cdot750\cdot{fm(K.A_B, 1)} = \boxed{{{kN(r['cap'])}\kN}};\quad \mathrm{{DCR}}=\boxed{{{fm(r['dcr'], 3)}}}"),
+d.add(paso('Resistencia', al(rf"\phi R_n &= 0{{,}}75\,F_{{nt}}A_b = 0{{,}}75\cdot780\cdot{fm(K.A_B, 1)} = \boxed{{{kN(r['cap'])}\kN}};\quad \mathrm{{DCR}}=\boxed{{{fm(r['dcr'], 3)}}}"),
            'AISC 360-22 J3-1, t.J3.2', ''))
 r = R['B_int']
 d.add(chequeo('Bulón: tracción con corte', comb(r), kN(r['dem'], 2) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
 d.add(paso('Tracción admisible reducida por el corte', al(
-    rf"F'_{{nt}} &= 1{{,}}3F_{{nt}} - \frac{{F_{{nt}}}}{{\phi F_{{nv}}}}f_{{rv}} = 1{{,}}3\cdot750 - \frac{{750}}{{0{{,}}75\cdot450}}\cdot{fm(r['frv'], 1)} = {fm(r['Fnt_'], 0)}\MPa\ \le F_{{nt}}",
+    rf"F'_{{nt}} &= 1{{,}}3F_{{nt}} - \frac{{F_{{nt}}}}{{\phi F_{{nv}}}}f_{{rv}} = 1{{,}}3\cdot780 - \frac{{780}}{{0{{,}}75\cdot470}}\cdot{fm(r['frv'], 1)} = {fm(r['Fnt_'], 0)}\MPa\ \le F_{{nt}}",
     rf"\mathrm{{DCR}} &= \frac{{N_t}}{{\phi F'_{{nt}}A_b}} = \boxed{{{fm(r['dcr'], 3)}}}"), 'AISC 360-22 J3-2, J3-3a', ''))
 # deslizamiento
 r = R['B_desl']; n_ = B.NU[r['caso']]
 d.add(chequeo('Deslizamiento', comb(r), kN(r['dem'], 2) + '\\,kN', kN(r['cap'], 2) + '\\,kN', r['dcr']))
 d.add(paso('Resistencia por plano y por bulón', al(
-    rf"k_{{sc}} &= 1 - \frac{{N_t}}{{D_uT_b}} = 1 - \frac{{{kN(r['b']['Nt'], 2)}}}{{1{{,}}00\cdot155}} = {fm(r['ksc'], 4)}",
-    rf"\phi R_n &= 1{{,}}00\cdot\mu D_u h_f T_b\,k_{{sc}} = 0{{,}}30\cdot1{{,}}00\cdot1{{,}}0\cdot155\cdot{fm(r['ksc'], 4)} = \boxed{{{kN(r['cap'], 2)}\kN}}",
+    rf"k_{{sc}} &= 1 - \frac{{N_t}}{{D_uT_b}} = 1 - \frac{{{kN(r['b']['Nt'], 2)}}}{{1{{,}}13\cdot179}} = {fm(r['ksc'], 4)}",
+    rf"\phi R_n &= 1{{,}}00\cdot\mu D_u h_f T_b\,k_{{sc}} = 0{{,}}30\cdot1{{,}}13\cdot1{{,}}0\cdot179\cdot{fm(r['ksc'], 4)} = \boxed{{{kN(r['cap'], 2)}\kN}}",
     rf"\mathrm{{DCR}} &= \frac{{V_p}}{{\phi R_n}} = \frac{{{kN(r['dem'], 2)}}}{{{kN(r['cap'], 2)}}} = \boxed{{{fm(r['dcr'], 3)}}}\quad FS = \frac{{\nu}}{{\mathrm{{DCR}}}} = {fm(n_ / r['dcr'], 2)}"),
-    'AISC 360-22 J3-4 ($\\phi=1{,}00$, agujero estándar), J3-5a; I-UA1-01', 'Un plano de rozamiento por cara; sin rellenos ($h_f=1$).'))
+    'AISC 360-22 J3-4 ($\\phi=1{,}00$, agujero estándar), J3-5a; D-126', 'Un plano de rozamiento por cara; sin rellenos ($h_f=1$).'))
 d.add(paso('Control ISO 5049-1', al(
     rf"T_a &= \frac{{(F-N)\,\mu\,n}}{{\nu_T}} = \frac{{(155-{kN(r['Nc'] * 1e3 / 1e3, 2)})\cdot0{{,}}30\cdot1}}{{{fm(K.NU_T[r['caso']], 2)}}} = {kN(r['Ta'], 2)}\kN",
     rf"U &= \frac{{T}}{{T_a}} = \frac{{{kN(r['Tc'], 2)}}}{{{kN(r['Ta'], 2)}}} = \boxed{{{fm(r['Uiso'], 3)}}}\quad FS = {fm(r['FSiso'], 2)}"),
@@ -386,7 +377,7 @@ for pl in ('EI', 'HI'):
     d.add(chequeo(f'Bloque de corte {"de EI" if pl == "EI" else "del par de HI"}', comb(r), kN(r['dem']) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
     t_ = tE if pl == 'EI' else 2 * tH
     d.add(paso(f'Bloque hacia el extremo de {pl}', al(
-        rf"A_{{gv}} &= 2\,L\,t = 2\cdot{fm(r['Lg'], 0)}\cdot{fm(t_, 2)} = {fm(r['Agv'], 0)}\mm^2,\quad A_{{nv}} = 2(L-1{{,}}5\,d_h)\,t = {fm(r['Anv'], 0)}\mm^2",
+        rf"A_{{gv}} &= 2\,L\,t = 2\cdot{fm(r['Lg'], 0)}\cdot{fm(t_, 2)} = {fm(r['Agv'], 0)}\mm^2,\quad A_{{nv}} = 2(L-1{{,}}5(d_h+2))\,t = {fm(r['Anv'], 0)}\mm^2",
         rf"A_{{nt}} &= {fm(r['Ant'], 0)}\mm^2\ (\text{{patrón {r['patron']}}}),\qquad R_n = \min(0{{,}}6F_uA_{{nv}};\,0{{,}}6F_yA_{{gv}}) + F_uA_{{nt}} = {kN(min(r['RnA'], r['RnB']))}\kN",
         rf"\mathrm{{DCR}} &= \frac{{P}}{{0{{,}}75\,R_n}} = \frac{{{kN(r['dem'])}}}{{{kN(r['cap'])}}} = \boxed{{{fm(r['dcr'], 3)}}}\quad FS = {fm(B.NU[r['caso']] / (r['dcr'] * 0.75), 2)}"),
         'AISC 360-22 J4-5 ($U_{bs}=1$)', f"Patrón A: tracción entre las filas extremas ({kN(r['RnA'])}\\,kN); B: tracción de las filas extremas a los cantos ({kN(r['RnB'])}\\,kN). Gobierna el menor."))
@@ -401,7 +392,7 @@ d.add(paso('Tracción y flexión (H2)', al(
 r = R['EI_neta']; ff = r['f']; rp = R['EI_neta_paq']
 d.add(chequeo('EI, sección neta', comb(r), '—', '1,00', r['dcr']))
 d.add(paso('Rotura por tracción y flexión en la columna de bulones', al(
-    rf"A_e &= A_n = (b - 4d_h)\,t^{{EI}} = {fm(r['Ae'], 0)}\mm^2\ \le 0{{,}}85A_g",
+    rf"A_e &= A_n = (b - 4(d_h+2))\,t^{{EI}} = {fm(r['Ae'], 0)}\mm^2\ \le 0{{,}}85A_g",
     rf"f_{{ra}} &= {fm(r['fra'], 1)},\quad f_{{rbz}} = {fm(r['fbz'], 1)},\quad f_{{rby}} = {fm(r['fby'], 1)}\MPa",
     rf"\mathrm{{DCR}} &= \frac{{f_{{ra}}+f_{{rbz}}+f_{{rby}}}}{{0{{,}}75F_u}} = \boxed{{{fm(r['dcr'], 3)}}}\qquad U_{{ISO}} = {fm(r['Uiso'], 3)}"),
     'AISC 360-22 J4-2, H2-1; I-UA1-05, I-UA1-07; ISO 5049-1 §5.3',
@@ -424,10 +415,20 @@ ffs = rs['f']
 d.add(paso('Control: HI sueltas (cada HI flexa sola con $M_y/2$)', al(
     rf"f_{{ra}} &= \frac{{P/2}}{{b\,t^{{HI}}}} = {fm(rs['fra_s'], 1)},\quad f_{{rby}} = \frac{{|M_y|}}{{2S_y^{{HI}}}} = {fm(rs['fby_s'], 1)}\MPa",
     rf"\mathrm{{DCR}} &= \boxed{{{fm(rs['dcr'], 3)}}}\qquad U_{{ISO}} = {fm(R['HI_sueltas#iso']['Uiso'], 3)}"),
-    'AISC 360-22 H2-1; ISO 5049-1 §5.3', f"AISC: {comb(rs)}; ISO: {comb(R['HI_sueltas#iso'])}. Sin unión entre las HI en el tramo libre, la AISC verifica y el control ISO no."))
+    'AISC 360-22 H2-1; ISO 5049-1 §5.3', f"AISC: {comb(rs)}; ISO: {comb(R['HI_sueltas#iso'])}. Caso límite sin apriete, informativo; no es una condición de diseño."))
 r = R['corte']
 d.add(chequeo('Chapas a corte', comb(r), kN(r['dem'], 2) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
 d.add(paso('Fluencia por corte de EI (la sección más chica)', al(rf"\phi R_n &= 1{{,}}00\cdot0{{,}}6F_yA_g = {kN(r['cap'])}\kN;\quad \mathrm{{DCR}} = \boxed{{{fm(r['dcr'], 3)}}}"), 'AISC 360-22 J4-3', ''))
+# larguero en las ranuras
+r = R['cordon']; c_ = K.CORDON
+d.add(chequeo('Larguero en las ranuras: rotura de la sección neta', comb(r), kN(r['dem']) + '\\,kN', kN(r['cap']) + '\\,kN', r['dcr']))
+d.add(paso('Área neta efectiva', al(
+    rf"A_n &= A_g-2\,s\,t_d^L = {fm(c_['Ag'], 0)}-2\cdot{fm(c_['s'], 1)}\cdot{fm(K.T_TUBO_D, 2)} = {fm(c_['An'], 0)}\mm^2",
+    rf"\bar x &= {fm(c_['xb'], 1)}\mm,\qquad U_s = 1-\frac{{\bar x}}{{\ell}} = 1-\frac{{{fm(c_['xb'], 1)}}}{{{fm(c_['l'], 0)}}} = {fm(c_['U'], 3)}"),
+    'AISC 360-22 B4.3b, D3-1 y t. D3.1 (caso 5)', f"$s$: ancho total de ranura en cada pared, medido en el CAD, del lado de {'HI (dos ranuras)' if c_['lado'] == 'LI-H' else 'EI'}, que es el de menor resistencia. $\\ell$: largo de los filetes. $\\bar x$ se toma con una sola chapa centrada, del lado seguro."))
+d.add(paso('Resistencia a la rotura', al(
+    rf"\phi R_n &= 0{{,}}75\,F_u^L\,U_s\,A_n = 0{{,}}75\cdot{fm(K.FUT, 0)}\cdot{fm(c_['Ae'], 0)} = {kN(r['cap'])}\kN;\quad \mathrm{{DCR}} = \boxed{{{fm(r['dcr'], 3)}}}"),
+    'AISC 360-22 D2-2', 'Tracción del larguero en la junta.'))
 # soldaduras
 for pl in ('EI', 'HI'):
     r = R['W_' + pl]
@@ -443,36 +444,19 @@ for pl in ('EI', 'HI'):
         rf"U_{{ISO}} &= \frac{{q/a}}{{\tau_{{w,adm}}\,\nu}} = {fm(r['Uiso'], 3)}"),
         'AISC 360-22 J2-4, J4-3, J4-4; ISO 5049-1 t.10', 'Electrodo E70 (D-94); $k_{ds}=1$ (lado seguro).'))
 
-# --------------------------------------------------------------------- 7. fatiga
-fe = F['EI_neta']
-d.add(r"""\section{Verificación a fatiga}\label{sec:fat}
-\textbf{Clase.} """ + f"Pasadas {fm(clase['pasadas'], 0)} y arranques {fm(clase['arranques'], 0)}: $N={fm(clase['N'], 0)}>6\\cdot10^5$, clase {clase['clase']}" + r""" (ISO 5049-1 §7.2.1; registro D-TR9).
-
-\textbf{Método.} Cargas del caso I (V19\_V2, LC 8--17 $\div1{,}5$) en las 7 posiciones del carro. En cada punto y esquina, $\sigma_{max}$ es la de mayor valor absoluto y $\kappa=\sigma_{otro}/\sigma_{max}$ con el extremo opuesto de la serie de las 7 posiciones de una misma combinación (batch) (§7.2.2, método de fatiga de barras Rev.~9). Curvas t.21 y t.24 relevadas (S-025) con el techo $F_y/\nu_I$ (D-101).
-
-\textbf{Bulones.} Los bulones pretensados según §6.3 no requieren verificación a fatiga (§7.3).
-""")
-for k, t in FATK:
-    r = F[k]
-    d.add(chequeo(f'Fatiga: {t}', f"{NOMPOS[r['pos']]}, LC\\,{r['lc']} (caso I $\\div1{{,}}5$)", fm(r['smax'], 1) + '\\,MPa', fm(r['sD'], 1) + '\\,MPa', r['dcr']))
-    d.add(paso(r['tipo'], al(rf"\kappa &= {fm(r['kappa'], 2)},\quad \sigma_D = {fm(r['sD'], 1)}\MPa,\quad \mathrm{{DCR}} = \frac{{|\sigma_{{max}}|}}{{\sigma_D}} = \boxed{{{fm(r['dcr'], 3)}}}"),
-               'ISO 5049-1 §7.3, t.18, ' + ('t.24' if r['grp'] == 'tau' else 't.21'), ''))
-
 # --------------------------------------------------------------------- 8. supuestos
 d.add(r"""\section{Supuestos vigentes}\label{sec:sup}
 """ + tabla('ID & Dato & Valor adoptado & Impacto', [
-    r'S-UA1-01 & Filetes de EI y HI en las ranuras del larguero (el STEP no tiene soldaduras) & Cateto 5\,mm; dos por ranura en EI, uno en la cara exterior de cada HI; L = 300\,mm; extensiones fuera del larguero sin contar & Filetes y su fatiga',
+    r'S-UA1-01 & Filetes de EI y HI en las ranuras del larguero (el STEP no tiene soldaduras) & Cateto 6\,mm; dos por ranura en EI, uno en la cara exterior de cada HI; L = 300\,mm; extensiones fuera del larguero sin contar & Filetes',
     r'S-UA1-02 & Superficies de contacto EI--HI & Sin pintura, cascarilla limpia, sin granallar (D-06): Clase A, $\mu=0{,}30$ & Deslizamiento',
-    r'S-PN2 & Corrida «Rueda izq.--centro der.» con contrapeso 40\,kN & Se informa con y sin ella & Todas',
+    r'S-B01 & Factor de par $K$ del lote & El necesario para $T_b=179$\,kN & Deslizamiento',
     r'S-U08 & Análisis directo de la AISC en RISA & Rigidez 0,8\,EA y 0,8\,$\tau_b$EI, sin cargas nocionales & Todas'],
     '@{}p{1.6cm}p{5.2cm}p{5.6cm}p{2.8cm}@{}', 'Supuestos vigentes.', size='footnotesize'))
-d.add(r"""\textbf{Pendiente.} La fatiga no verifica en las chapas en la boca de cada larguero y en el larguero en el fondo de la ranura (casos 442 y 443, K4), ni en la sección neta de EI trabajando sola (caso W12, curva W1, en el techo de la t.21); con el paquete EI + 2 HI apretado trabajando junto, la sección neta de EI verifica. La sección neta del par de HI (caso W21, curva W2) verifica.
-
-\section*{Referencias}
+d.add(r"""\section*{Referencias}
 \begin{itemize}[nosep,leftmargin=1.3em]
 \item AISC 360-22, \emph{Specification for Structural Steel Buildings}, 2022.
 \item ISO 5049-1:1994, \emph{Mobile equipment for continuous handling of bulk materials --- Part 1: Rules for the design of steel structures}.
-\item IRAM-IAS U 500-42:2000 y U 500-218:2004.
+\item IRAM-IAS U 500-42:2000 y U 500-2592:2005.
 \end{itemize}
 """)
 
@@ -492,9 +476,6 @@ def limpio(o):
     return o
 
 
-json.dump(limpio(dict(estatica=R, sin_cp40={k: v['dcr'] for k, v in R6.items()}, fatiga=F, fatiga_sin_cp40={k: v['dcr'] for k, v in F6.items()})),
-          open(AQUI / 'resultados.json', 'w'), indent=1)
+json.dump(limpio(dict(estatica=R)), open(AQUI / 'resultados.json', 'w'), indent=1)
 for k, *_ in EST:
-    print(f"{k:12s} {R[k]['dcr']:.3f}  sinCP40 {R6[k]['dcr']:.3f}  {R[k]['pos']} LC{R[k]['lc']}")
-for k, _ in FATK:
-    print(f"FAT {k:10s} {F[k]['dcr']:.3f}  sinCP40 {F6[k]['dcr']:.3f}")
+    print(f"{k:12s} {R[k]['dcr']:.3f}  {R[k]['pos']} LC{R[k]['lc']}")

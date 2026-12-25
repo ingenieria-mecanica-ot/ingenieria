@@ -1,0 +1,309 @@
+{
+ "modelo": "Carro V8, igual en Pistones y en Tensores",
+ "unidad": "mm",
+ "origen": "alto y ancho desde el eje del larguero T80-03 (eje de RISA); fondo desde la cara de afuera del alma TT14, hacia el canasto",
+ "piezas": {
+  "TT14#1": {
+   "ancho": [
+    -2040.5,
+    815.5
+   ],
+   "alto": [
+    -82.0,
+    138.0
+   ],
+   "fondo": [
+    -4.76,
+    0.0
+   ]
+  },
+  "TT1#1": {
+   "ancho": [
+    -1682.5,
+    457.5
+   ],
+   "alto": [
+    -86.76,
+    -82.0
+   ],
+   "fondo": [
+    -175.76,
+    4.24
+   ]
+  },
+  "TT11#1": {
+   "ancho": [
+    -1562.5,
+    337.5
+   ],
+   "alto": [
+    138.0,
+    144.35
+   ],
+   "fondo": [
+    -175.76,
+    4.24
+   ]
+  },
+  "TT3#1": {
+   "ancho": [
+    -2.38,
+    2.38
+   ],
+   "alto": [
+    -82.0,
+    138.0
+   ],
+   "fondo": [
+    -166.76,
+    -4.76
+   ]
+  },
+  "TT5#1": {
+   "ancho": [
+    167.5,
+    427.5
+   ],
+   "alto": [
+    -179.0,
+    138.0
+   ],
+   "fondo": [
+    4.24,
+    20.11
+   ]
+  },
+  "BR1-UT3#1": {
+   "ancho": [
+    -110.0,
+    110.0
+   ],
+   "alto": [
+    -82.0,
+    82.0
+   ],
+   "fondo": [
+    -0.0,
+    22.22
+   ]
+  },
+  "BR1-G#1": {
+   "ancho": [
+    -110.0,
+    110.0
+   ],
+   "alto": [
+    -82.0,
+    82.0
+   ],
+   "fondo": [
+    22.27,
+    38.15
+   ]
+  },
+  "N5#1": {
+   "ancho": [
+    -95.0,
+    -40.0
+   ],
+   "alto": [
+    -4.76,
+    4.76
+   ],
+   "fondo": [
+    38.15,
+    138.15
+   ]
+  },
+  "N5#2": {
+   "ancho": [
+    40.0,
+    95.0
+   ],
+   "alto": [
+    -4.76,
+    4.76
+   ],
+   "fondo": [
+    38.15,
+    138.15
+   ]
+  },
+  "N6#1": {
+   "ancho": [
+    -4.76,
+    4.76
+   ],
+   "alto": [
+    -70.0,
+    -40.0
+   ],
+   "fondo": [
+    38.15,
+    138.15
+   ]
+  },
+  "N6#2": {
+   "ancho": [
+    -4.76,
+    4.76
+   ],
+   "alto": [
+    40.0,
+    70.0
+   ],
+   "fondo": [
+    38.15,
+    138.15
+   ]
+  },
+  "T80-03#1": {
+   "ancho": [
+    -40.0,
+    40.0
+   ],
+   "alto": [
+    -40.0,
+    40.0
+   ],
+   "fondo": [
+    39.15,
+    1037.65
+   ]
+  }
+ },
+ "placas": {
+  "testera_BR1-UT3_espesor": 22.22,
+  "canasto_BR1-G_espesor": 15.88,
+  "contorno": [
+   220,
+   164
+  ],
+  "radio_de_esquinas": 15.88
+ },
+ "testera": {
+  "alto_total": 231.11,
+  "alto_del_alma": 220.0,
+  "ala_inferior_espesor": 4.76,
+  "alma_espesor": 4.76,
+  "ala_inferior_sobresale_del_alma": 4.24
+ },
+ "borde_de_abajo": {
+  "altura_borde_de_placa": -82.0,
+  "altura_cara_de_arriba_del_ala_inferior": -82.0,
+  "libre": 0.0,
+  "placa_pasa_el_canto_del_ala": 17.98,
+  "alto_del_canto_del_ala": 4.76
+ },
+ "bulones": {
+  "rosca": "M16",
+  "centros_ancho_alto": [
+   [
+    -82.0,
+    -58.0
+   ],
+   [
+    -82.0,
+    58.0
+   ],
+   [
+    82.0,
+    -58.0
+   ],
+   [
+    82.0,
+    58.0
+   ]
+  ],
+  "a_borde_de_placa": {
+   "abajo": 24.0,
+   "arriba": 24.0,
+   "costados": 28.0
+  },
+  "agujero_BR1-G": 18.0,
+  "agujero_BR1-UT3": 14.0
+ },
+ "tubo_T80-03": {
+  "a_borde_de_abajo": 42.0,
+  "a_borde_de_arriba": 42.0,
+  "a_borde_del_costado": 70.0
+ },
+ "topes_para_subir_el_borde_de_abajo": {
+  "arandela_de_30_apoyada_entera_en_BR1-G": 9.0,
+  "nervio_N6_sobre_BR1-G": 12.0,
+  "BR1-UT3_pared_a_la_rosca": 17.0,
+  "grabado_a_borde_de_abajo": {
+   "BR1-G": 7.85,
+   "BR1-UT3": 8.0
+  }
+ },
+ "variantes": [
+  {
+   "sube_el_borde_de_abajo": 0,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 0.0,
+   "bulon_a_borde_de_abajo": 24.0,
+   "arandela_a_borde_de_abajo": 9.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 12.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 56.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 4,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 4.0,
+   "bulon_a_borde_de_abajo": 20.0,
+   "arandela_a_borde_de_abajo": 5.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 8.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 52.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 6,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 6.0,
+   "bulon_a_borde_de_abajo": 18.0,
+   "arandela_a_borde_de_abajo": 3.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 6.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 50.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 8,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 8.0,
+   "bulon_a_borde_de_abajo": 16.0,
+   "arandela_a_borde_de_abajo": 1.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 4.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 48.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 9,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 9.0,
+   "bulon_a_borde_de_abajo": 15.0,
+   "arandela_a_borde_de_abajo": 0.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 3.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 47.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 10,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 10.0,
+   "bulon_a_borde_de_abajo": 14.0,
+   "arandela_a_borde_de_abajo": -1.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 2.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 46.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  },
+  {
+   "sube_el_borde_de_abajo": 12,
+   "libre_entre_borde_de_abajo_y_ala_inferior": 12.0,
+   "bulon_a_borde_de_abajo": 12.0,
+   "arandela_a_borde_de_abajo": -3.0,
+   "nervio_N6_a_borde_de_abajo_placa_del_canasto": 0.0,
+   "borde_de_arriba_a_ala_superior_si_se_sube": 44.0,
+   "borde_de_arriba_a_ala_superior_si_se_achica": 56.0
+  }
+ ],
+ "no_medido": [
+  "Soldaduras: la V8 no las modela, ni el cordón entre alma y ala inferior ni los de placas y nervios",
+  "Largo y punta de los bulones: no están en el modelo"
+ ]
+}

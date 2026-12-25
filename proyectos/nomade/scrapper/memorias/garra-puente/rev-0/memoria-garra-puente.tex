@@ -1,0 +1,493 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/formato-memoria/g8c.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Garra antivuelco del puente}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Scrapper · chapa 1″ en C sobre la cabeza del riel A75, colgada de un bulón M30}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Garra antivuelco del puente} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{21 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Labio de la C, flexión y axil en dos ejes (AISC F11 y H2) & 0{,}74 & \cumple\\
+Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2) & 0{,}61 & \cumple\\
+Pierna de la C, corte por torsión (AISC H3.3) & 0{,}19 & \cumple\\
+Puente de la C en la ranura, flexión en y fuera del plano (AISC F11 y H2) & 0{,}29 & \cumple\\
+Ligamento sobre la ranura, flexión en y fuera del plano (AISC F11 y H2) & 0{,}69 & \cumple\\
+Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11) & 0{,}04 & \cumple\\
+Bulón M30, corte simple (AISC J3.7) & 0{,}04 & \cumple\\
+\textbf{Bulón M30, flexión en dos ejes y tracción (Interpretación I-G1)} & 0{,}91 & \cumple\\
+Placa, flexión en y fuera del plano (AISC F11 y H2) & 0{,}49 & \cumple\\
+Placa, corte por torsión (AISC H3.3) & 0{,}82 & \cumple\\
+Placa, aplastamiento y desgarro en el agujero (AISC J3.11) & 0{,}03 & \cumple\\
+Filetes de la planchuela a la testera (AISC J2.4) & 0{,}23 & \cumple\\
+Filetes de la placa a la planchuela (AISC J2.4) & 0{,}15 & \cumple\\
+Diafragma de la testera junto al filete, corte (AISC J4.2) & 0{,}01 & \cumple\\
+Diafragma de la testera bajo el filete interior, flexión local (AISC F11) & 0{,}37 & \cumple\\
+Planchuela, corte por torsión y corte directo (AISC H3.3, G) & 0{,}22 & \cumple\\
+Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2) & 0{,}08 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & ISO 5049-1:1994: cargas\\
+Resistencias & AISC 360-22 (LRFD)\\
+Cálculo & \texttt{memorias/garra-puente/rev-0/calc.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): S-052, S-053, S-054, S-058, S-059; I-G1, I-G2 e I-G3; paso por las grampas.
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la garra antivuelco del puente. Impide que una rueda se levante del riel A75 cuando la punta del redler queda apoyada.
+
+La garra es una chapa cortada en C que abraza la cabeza del riel. Cuelga de un bulón paralelo al riel que atraviesa una placa y queda trabado con una tuerca a cada lado de ella. La placa se apoya en dos planchuelas soldadas al frente de la testera, sobre sus almas. La C corre suelta sobre el bulón por una ranura horizontal: así sigue el juego lateral de la rueda. En la mudanza se saca el bulón y la testera se levanta con grúa.
+
+Fuera del alcance: la fatiga, porque la garra no trabaja en servicio (C-2).
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
+0 & 21 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas y criterios de cálculo}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
+ISO 5049-1:1994 & Rige las cargas: §3.3.2, punta apoyada con el peso completo (Decisión interna D-TR42); combinación tal como la reporta el Modelo estructural (Decisión interna D-TR31)\\
+AISC 360-22 & Resistencia: D2 (tracción), F11 (flexión de chapas), H2 (suma de tensiones), H3.3(b) (corte por torsión), J2.4 y tabla J2.4 (filetes), J3.3(f) y J3.11 (ranura larga normal a la carga), J3.7 y tabla J3.2 (bulón), J4.2 (metal base) (Decisión interna D-98)\\
+IRAM-IAS U 500-503 & F-24 en la C, la placa, las planchuelas y la testera (tabla 1, con el espesor de cada chapa)\\
+Shigley, 9.ª ed. & §8-8, ec. (8-27) y tabla 8-15: tracción por par de apriete (fuente secundaria)\\
+Shigley, 9.ª ed. & §3-12, ec. (3-40): tensión de corte por torsión en una sección rectangular (fuente secundaria)\\
+DIN 536-1 & Riel A75\\\bottomrule\end{tabularx}\end{center}
+Interpretaciones aplicadas: I-G1 (flexión del bulón contra $\phi F_{nt}$), I-G2 (ranura larga fuera de la tabla J3.3M) e I-G3 (bulón ISO 10.9 como Group 150). Su texto, en la sección de supuestos.
+\begin{itemize}\itemsep0pt
+\item C-1. Tiro de la garra: la reacción vertical negativa de cada apoyo que se levanta en el Modelo estructural, con las otras reacciones del mismo apoyo y la misma combinación. Cada verificación se hace con todos esos casos y se informa el que la gobierna, sin mezclar combinaciones.
+\item C-2. El apoyo solo se levanta en las combinaciones 89 y 90 (vuelco con la punta apoyada). En las demás queda comprimido: la garra no trabaja en servicio y no se verifica a fatiga.
+\item C-3. Todo el tiro se asigna a un solo labio y a su punta. Es una envolvente, no un estado en equilibrio: la C cuelga de un bulón y en la realidad gira hasta apoyar los dos labios, con la mitad del tiro en cada uno y los empujes $H$ opuestos y equilibrados entre sí. Para el bulón y la fijación solo cuentan las resultantes, que son las mismas: $F$ vertical, $F_z$ a lo largo del riel y sus momentos.
+\item C-4. La cara inferior de la cabeza del riel es inclinada. El labio recibe además un empuje horizontal que lo abre, igual al tiro por la pendiente de esa cara. No se cuenta el rozamiento.
+\item C-5. Flexión de chapas con el módulo elástico (lado seguro respecto de AISC F11). Tensiones normales de distinto origen se suman en la fibra más cargada (H2).
+\item C-6. El bulón se calcula como voladizo desde la cara de la placa, con la sección del fondo de la rosca (lado seguro). La C no toma momentos: todos los que llegan a ella pasan al conjunto cabeza, bulón y tuerca. La tracción de las tuercas y la de $F_z$ se suman a la flexión.
+\item C-7. Las roscas son solo las del bulón y las tuercas, de norma de producto: el barrido no se calcula (Decisión interna D-TR50).
+\item C-8. Filetes de cada planchuela al diafragma y de la placa a cada planchuela: solo los dos verticales, con reparto elástico del momento y sin el aumento por dirección de la carga (lado seguro). La planchuela del lado corto de la placa toma la parte mayor de las fuerzas.
+\item C-9. La reacción a lo largo del riel del mismo apoyo y combinación, $F_z$, entra entera por la punta de un labio (lado seguro). Flexiona el labio y la pierna fuera de su plano, tuerce la pierna y flexiona el puente fuera de su plano. La C devuelve su momento apoyándose en la cabeza o en la tuerca sobre los ligamentos de la ranura; el bulón lo recibe entero (C-6). $F_z$ puede superar el rozamiento $\mu F$ que el riel puede pasar a la C (0,25 por ISO §3.3.4): en ese caso el resto no tiene receptor en la C y lo toman las otras ruedas del puente. Igual se toma entera en la C, tal como la reporta el Modelo estructural, del lado seguro para la garra (Decisión interna D-TR58).
+\item C-10. Puente de la C: el bulón en el extremo de la ranura, del lado opuesto al labio cargado. Ligamento sobre la ranura: el bulón al centro, como tramo simplemente apoyado de largo $l_r$.
+\item C-11. Las tuercas se aprietan con par controlado; la tracción que dejan en el bulón sale de $T=K\,F\,d$ con $K=0{,}2$ (Shigley t.8-15, bulón lubricado: el menor $K$ habitual, que da la mayor tracción). La C no queda apretada.
+\item C-12. La placa es una viga simplemente apoyada en los ejes de las planchuelas. El tiro la flexiona en su plano; $F_z$ y el momento $M_y$ del bulón, fuera de él; el momento $M_x$ del bulón la tuerce, repartido entre los dos tramos en proporción inversa a su largo.
+\item C-13. La reacción transversal $R_x$ del apoyo la toman las pestañas de la rueda: la C flota $e_s$ a cada lado, más que el juego de la rueda, y no la recibe. Con la garra puesta la rueda sube a lo sumo 5{,}1\,mm y su pestaña baja 24\,mm bajo el tope del riel (CAD): sigue enganchada.
+\item C-14. El diafragma de la testera (chapa frontal entre almas), bajo el filete interior de la planchuela, se toma como voladizo desde la cara interior del alma. La placa y las planchuelas arrancan a la altura del ala inferior: debajo no hay diafragma.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\begin{tikzpicture}[x=0.205mm,y=0.205mm,font=\scriptsize]\begin{scope}\fill[gray!15] (-131.0,6.9) rectangle (-115.1,170.0); \fill[gray!15] (165.1,6.9) rectangle (181.0,170.0); \fill[gray!15] (-115.1,20.9) rectangle (165.1,170.0);\draw (-131.0,170.0) -- (-131.0,6.9) -- (-115.1,6.9) -- (-115.1,20.9) -- (165.1,20.9) -- (165.1,6.9) -- (181.0,6.9) -- (181.0,170.0);\node[anchor=north] at (25.0,166.0) {frente de la testera};\fill[gray!25] (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-39.5) -- (22.5,-85) -- (-22.5,-85) -- (-22.5,-39.5) -- (-37.5,-35) -- cycle;\draw (-22.5,-85) -- (-22.5,-39.5) -- (-37.5,-35) -- (-37.5,0) -- (37.5,0) -- (37.5,-35) -- (22.5,-39.5) -- (22.5,-85); \node at (0,-18) {A75};\fill[gray!35] (-99.6,21.0) rectangle (149.6,131.0); \draw (-99.6,21.0) rectangle (149.6,131.0); \node at (99.6,121.0) {placa ¾''};\draw[dashed] (-125.0,21.0) rectangle (-99.6,131.0) (149.6,21.0) rectangle (175.0,131.0);\fill[gray!55,fill opacity=.85] (-80.0,110.0) -- (80.0,110.0) -- (80.0,-59.0) -- (28.0,-59.0) -- (28.0,-43.0) -- (40.0,-43.0) -- (40.0,10.0) -- (-40.0,10.0) -- (-40.0,-43.0) -- (-28.0,-43.0) -- (-28.0,-59.0) -- (-80.0,-59.0) -- cycle; \draw[thick] (-80.0,110.0) -- (80.0,110.0) -- (80.0,-59.0) -- (28.0,-59.0) -- (28.0,-43.0) -- (40.0,-43.0) -- (40.0,10.0) -- (-40.0,10.0) -- (-40.0,-43.0) -- (-28.0,-43.0) -- (-28.0,-59.0) -- (-80.0,-59.0) -- cycle; \node[anchor=east] at (-83.0,-47.0) {C, PL 1''};\draw[fill=white] (-14.5,43.5) -- (14.5,43.5) arc(-90:90:16.5) -- (-14.5,76.5) arc(90:270:16.5) -- cycle;\draw[fill=black!70] (0,60.0) +(0:26.56) \foreach \a in {60,120,...,300} { -- +(\a:26.56) } -- cycle;\draw[dash dot,gray] (0,170.0) -- (0,-90);\draw[stealth-stealth] (-80.0,-67.0) -- node[below,inner sep=1.5pt] {160} (80.0,-67.0);\draw[stealth-stealth] (-28.0,-83.0) -- node[below,inner sep=1.5pt] {56} (28.0,-83.0);\draw[stealth-stealth] (88.0,-59.0) -- node[right,inner sep=1.5pt] {169} (88.0,110.0);\draw[stealth-stealth] (-131.0,178.0) -- node[above,inner sep=1.5pt] {131} (0,178.0);\draw[stealth-stealth] (0,178.0) -- node[above,inner sep=1.5pt] {181} (181.0,178.0);\draw[stealth-stealth] (-141.0,0) -- node[left,inner sep=1.5pt] {21} (-141.0,21.0);\draw[stealth-stealth] (-141.0,21.0) -- node[left,inner sep=1.5pt] {110} (-141.0,131.0);\draw[stealth-stealth] (-131.0,13.0) -- node[below,inner sep=1.5pt] {6} (-125.0,13.0);\draw[stealth-stealth] (-125.0,13.0) -- node[below,inner sep=1.5pt] {25{,}4} (-99.6,13.0);\end{scope}\begin{scope}[xshift=78mm]\fill[gray!25] (-60,-85) rectangle (155.2,0); \draw (-60,0) -- (155.2,0); \node[anchor=west] at (159.2,-60) {riel A75};\fill[gray!15] (-60,20.9) rectangle (0,36.8); \fill[gray!15] (-15.9,36.8) rectangle (0,170.0); \draw (-60,20.9) -- (0,20.9) -- (0,170.0); \draw (-60,36.8) -- (-15.9,36.8) -- (-15.9,170.0); \node[anchor=east] at (-19.9,158.0) {testera};\draw[dashed] (0,21.0) rectangle (63.5,131.0); \node[anchor=east,align=right] at (-19.9,61.0) {planchuela\\(atrás)}; \draw (-18.9,61.0) -- (31.75,71.0);\fill[gray!35] (44.45,21.0) rectangle (63.5,131.0); \draw (44.45,21.0) rectangle (63.5,131.0);\fill[gray!55] (90.1,-59.0) rectangle (115.5,110.0); \draw[thick] (90.1,-59.0) rectangle (115.5,110.0);\fill[black!70] (6.500000000000007,45.0) rectangle (116.5,75.0); \fill[black!70] (116.5,37.0) rectangle (135.2,83.0);\fill[black!45] (18.85,37.0) rectangle (44.45,83.0); \fill[black!45] (63.5,37.0) rectangle (89.1,83.0);\node[anchor=west] at (139.2,90.0) {M30$\times$110 10.9};\node[anchor=west] at (139.2,66.0) {2 tuercas M30};\draw[stealth-stealth] (0,-67.0) -- node[below,inner sep=1.5pt] {63{,}50} (63.5,-67.0);\draw[stealth-stealth] (44.45,139.0) -- node[above,inner sep=1.5pt] {19{,}05} (63.5,139.0);\draw (44.45,125.0) -- (33.5,171.0) -- (-11.5,171.0); \fill (11.5,171.0) -- (17.5,171.0) -- (11.5,165.0) -- cycle; \fill (11.5,171.0) -- (17.5,171.0) -- (11.5,177.0) -- cycle; \node[anchor=south] at (-2.5,171.0) {6};\draw (0,29.0) -- (-35,-4.0) -- (-80,-4.0); \fill (-57,-4.0) -- (-51,-4.0) -- (-57,-10.0) -- cycle; \fill (-57,-4.0) -- (-51,-4.0) -- (-57,2.0) -- cycle; \node[anchor=south] at (-71,-4.0) {6};\draw[stealth-stealth] (90.1,118.0) -- node[above,inner sep=1.5pt] {25{,}40} (115.5,118.0);\draw[stealth-stealth] (0,-85.0) -- node[below,inner sep=1.5pt] {135} (135.2,-85.0);\end{scope}\end{tikzpicture}\\[2pt]{\footnotesize Vista desde la punta del riel y corte por el eje del riel (mm). Testera y riel: CAD. Enganche del labio bajo la cabeza: 7 a 12\,mm. Luz mínima del labio al alma: 3\,mm.}\end{center}
+
+\section{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$F,\ F_z,\ R_x$ & Tiro de la garra; reacciones a lo largo del riel y transversal del mismo apoyo y combinación & tabla & Modelo estructural\\
+$H$ & Empuje que abre el labio (C-4) & tabla & Cálculo\\
+$k,\ b_3$ & A75: ancho de la cabeza y del alma & 75 / 45\,mm & CAD; Norma (DIN 536-1)\\
+$h_3,\ h_2$ & A75: altura de la cara inferior de la cabeza, en el borde y en el alma & 35 / 39{,}5\,mm & CAD; Norma (DIN 536-1)\\
+$j_r$ & Juego lateral de la rueda a cada lado (garganta 100 sobre cabeza 75) & 12{,}5\,mm & Decisión interna D-03; Norma (DIN 536-1)\\
+$t$ & Espesor de la C (1″) & 25{,}40\,mm & Supuesto S-052\\
+$a,\ h_l$ & Labio: vuelo y alto & 12 / 16\,mm & Supuesto S-052\\
+$b_s$ & Ancho de la pierna & 40\,mm & Supuesto S-052\\
+$z_s$ & Altura del labio al arranque de la pierna & 53\,mm & Supuesto S-052\\
+$h_b$ & Alto del puente de la C & 100\,mm & Supuesto S-052\\
+$x_t$ & Distancia de la punta del labio al eje del riel & 28\,mm & Supuesto S-052\\
+\bottomrule\end{tabularx}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$h_r,\ l_r$ & Ranura del puente de la C: alto y largo & 33 / 62\,mm & Supuesto S-052\\
+$e_s$ & Recorrido del bulón en la ranura, $(l_r-d)/2$ & 16\,mm & Cálculo\\
+$l_c$ & Distancia libre de la ranura al borde del puente & 34\,mm & Cálculo\\
+$m,\ s,\ d_w$ & Tuerca M30: alto, entrecaras y diámetro de la cara de apoyo & 25{,}6 / 46 / 42{,}75\,mm & Supuesto S-052 (Proveedor)\\
+$T_a,\ K$ & Par de apriete y coeficiente de par & 100 N m / 0{,}2 & Supuesto S-052; Shigley ec. (8-27)\\
+$d,\ d_3,\ p$ & Bulón M30: diámetro nominal, de fondo de rosca y paso & 30 / 25{,}71 / 3{,}5\,mm & Supuesto S-058\\
+$e_b$ & Brazo del tiro sobre el bulón, $m+1+t/2$ & 39{,}3\,mm & Cálculo (C-6)\\
+$t_p,\ h_p$ & Placa: espesor (¾″) y alto & 19{,}05 / 110\,mm & Supuesto S-052\\
+$p_k,\ b_k,\ e_k$ & Planchuelas: profundidad (2½″), ancho (1″), borde a la cara del alma & 63{,}50 / 25{,}4 / 6\,mm & Supuesto S-052\\
+$L,\ a_p$ & Ancho de la placa entre planchuelas; distancia del bulón al apoyo cercano & 249{,}2 / 99{,}6\,mm & CAD; Cálculo\\
+$y_b-y_l,\ x_i$ & Altura del bulón sobre el labio; brazo del labio al bulón & 103 / 40{,}0\,mm & Cálculo\\
+\bottomrule\end{tabularx}\end{center}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X r l@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
+$z,\ l_w$ & Filetes verticales de cada planchuela: cateto y largo & 6 / 110\,mm & Supuesto S-052\\
+$e_t$ & Distancia del filete interior de la planchuela a la cara interior del alma, $e_k+b_k-t_t$ & 15{,}5\,mm & Cálculo; CAD\\
+$F_{y,t},\ F_{u,t}$ & Chapa de la testera, F-24 & 235 / 340\,MPa & Supuesto S-054\\
+$t_t$ & Espesor del diafragma y de las almas de la testera & 15{,}9\,mm & CAD\\
+$F_y,\ F_u$ & F-24 de la C (1″) y de la placa (¾″): $F_y$ para $16<e\le40$, $F_u$ para $3\le e\le100$ & 225 / 340\,MPa & Norma (IRAM-IAS U 500-503 t.1)\\
+$F_{nt},\ F_{nv}$ & Bulón Group 150: tracción y corte nominales & 780 / 470\,MPa & Norma (AISC t.J3.2); Interpretación I-G3\\
+$F_{EXX}$ & Electrodo E70 & 480\,MPa & Decisión interna D-94\\
+$\phi$ & Factor de resistencia: chapas 0,90; bulón, ranura, filete y metal base 0,75 & --- & Norma (AISC)\\
+\bottomrule\end{tabularx}\end{center}
+
+\clearpage
+\section{Resumen de verificaciones}
+Cada verificación con la combinación que la gobierna entre los apoyos que se levantan (C-1). Control con ISO 5049-1, lado a lado: las combinaciones LC 89 y 90 (VU-III2a y VU-III2b) del Modelo estructural llevan $\nu=1{,}2$ en todas las cargas salvo L6, con $\nu=1{,}0$. El uso ISO es la demanda contra la resistencia nominal sin $\phi$ (columna «Uso sin $\phi$»); el factor de seguridad limpio queda entre $1/\text{uso}$ y $1{,}2/\text{uso}$ y se informa la cota inferior.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}X l r r r r r c@{}}\toprule
+Verificación & Combinación & Demanda & Capacidad & DCR & Uso sin $\phi$ & FS $\ge$ & \\\midrule
+Labio de la C, flexión y axil en dos ejes (AISC F11 y H2) & DER., N1, LC 90 & $150{,}1\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}74 & 0{,}67 & 1{,}5 & \okbox\\
+Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2) & IZQ., N2, LC 90 & $122{,}8\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}61 & 0{,}55 & 1{,}8 & \okbox\\
+Pierna de la C, corte por torsión (AISC H3.3) & IZQ., N2, LC 90 & $23{,}3\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}19 & 0{,}17 & 5{,}8 & \okbox\\
+Puente de la C en la ranura, flexión en y fuera del plano (AISC F11 y H2) & IZQ., N2, LC 90 & $59{,}5\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}29 & 0{,}26 & 3{,}8 & \okbox\\
+Ligamento sobre la ranura, flexión en y fuera del plano (AISC F11 y H2) & IZQ., N2, LC 90 & $140{,}3\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}69 & 0{,}62 & 1{,}6 & \okbox\\
+Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11) & DER., N1, LC 90 & $12{,}1\,\mathrm{MPa}$ & $285\,\mathrm{MPa}$ & 0{,}04 & 0{,}03 & 31{,}4 & \okbox\\
+Bulón M30, corte simple (AISC J3.7) & DER., N1, LC 90 & $13{,}0\,\mathrm{MPa}$ & $352\,\mathrm{MPa}$ & 0{,}04 & 0{,}03 & 36{,}0 & \okbox\\
+\textbf{Bulón M30, flexión en dos ejes y tracción (Interpretación I-G1)} & IZQ., N2, LC 90 & $532{,}5\,\mathrm{MPa}$ & $585\,\mathrm{MPa}$ & \textbf{0{,}91} & 0{,}68 & 1{,}5 & \okbox\\
+Placa, flexión en y fuera del plano (AISC F11 y H2) & IZQ., N2, LC 90 & $98{,}4\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}49 & 0{,}44 & 2{,}3 & \okbox\\
+Placa, corte por torsión (AISC H3.3) & IZQ., N2, LC 90 & $99{,}5\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}82 & 0{,}74 & 1{,}4 & \okbox\\
+Placa, aplastamiento y desgarro en el agujero (AISC J3.11) & DER., N1, LC 90 & $16{,}1\,\mathrm{MPa}$ & $556\,\mathrm{MPa}$ & 0{,}03 & 0{,}02 & 45{,}9 & \okbox\\
+Filetes de la planchuela a la testera (AISC J2.4) & IZQ., N2, LC 90 & $50{,}4\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}23 & 0{,}17 & 5{,}7 & \okbox\\
+Filetes de la placa a la planchuela (AISC J2.4) & IZQ., N2, LC 90 & $33{,}4\,\mathrm{MPa}$ & $216\,\mathrm{MPa}$ & 0{,}15 & 0{,}12 & 8{,}6 & \okbox\\
+Diafragma de la testera junto al filete, corte (AISC J4.2) & DER., N1, LC 90 & $1{,}6\,\mathrm{MPa}$ & $141\,\mathrm{MPa}$ & 0{,}01 & 0{,}01 & 118{,}8 & \okbox\\
+Diafragma de la testera bajo el filete interior, flexión local (AISC F11) & IZQ., N2, LC 90 & $78{,}1\,\mathrm{MPa}$ & $212\,\mathrm{MPa}$ & 0{,}37 & 0{,}33 & 3{,}0 & \okbox\\
+Planchuela, corte por torsión y corte directo (AISC H3.3, G) & IZQ., N2, LC 90 & $27{,}0\,\mathrm{MPa}$ & $122\,\mathrm{MPa}$ & 0{,}22 & 0{,}20 & 5{,}0 & \okbox\\
+Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2) & IZQ., N2, LC 90 & $16{,}6\,\mathrm{MPa}$ & $202\,\mathrm{MPa}$ & 0{,}08 & 0{,}07 & 13{,}5 & \okbox\\
+\bottomrule\end{tabularx}\end{center}
+
+\section{Demanda}
+\begin{center}\small\begin{tabular}{@{}l l l r r r r@{}}\toprule
+Posición del carro & Apoyo & LC & $F$ (kN) & $|F_z|$ (kN) & $|R_x|$ (kN) & $H$ (kN)\\\midrule
+DERECHA & N1 & 90 & 9{,}22 & 2{,}98 & 0{,}00 & 2{,}77\\
+IZQUIERDA & N2 & 90 & 8{,}32 & 4{,}53 & 3{,}56 & 2{,}50\\
+DERECHA & N1 & 89 & 4{,}46 & 3{,}32 & 0{,}00 & 1{,}34\\
+DERECHA-CENTRO & N1 & 90 & 2{,}61 & 2{,}44 & 0{,}00 & 0{,}78\\
+IZQUIERDA-CENTRO & N2 & 90 & 2{,}24 & 4{,}42 & 5{,}39 & 0{,}67\\
+IZQUIERDA & N2 & 89 & 2{,}14 & 3{,}91 & 0{,}67 & 0{,}64\\
+\bottomrule\end{tabular}\\[2pt]{\footnotesize Modelo estructural RISA V19\_Roz: todos los apoyos con reacción vertical negativa (C-1). $F=|R_y|$; $F_z$, $R_x$: reacciones del mismo apoyo y combinación.}\end{center}
+\paso{Empuje que abre el labio}{La cara inclinada de la cabeza empuja el labio hacia afuera. Valor para el mayor tiro; las demás filas de la tabla, en proporción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}H=F\,\frac{h_2-h_3}{(k-b_3)/2}\\[2pt]
+H=9\,220\cdot\frac{39{,}5-35}{(75-45)/2}=\boxed{2{,}77\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-4}
+\section{Verificaciones}
+\chequeo{Labio de la C, flexión y axil en dos ejes (AISC F11 y H2)}{DER., N1, LC 90}{$150{,}1\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}74}{\okbox}
+\paso{Flexión y axil del labio}{El labio es un voladizo desde la cara de la pierna: el tiro y el empuje lo flexionan en su plano y $F_z$, en su punta, fuera de él.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_l=\frac{6\,(F\,a+H\,h_l/2)}{t\,h_l^{\,2}}+\frac{H}{t\,h_l}+\frac{6\,F_z\,a}{h_l\,t^{2}}\\[2pt]
+\sigma_l=129{,}3+20{,}8=\boxed{150{,}1\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y H2; C-3, C-5, C-9}
+\chequeo{Pierna de la C, tracción y flexión en dos ejes (AISC D2, F11 y H2)}{IZQ., N2, LC 90}{$122{,}8\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}61}{\okbox}
+\paso{Tracción y flexión de la pierna en dos ejes}{Sección en el arranque de la pierna, bajo el puente.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_s=F\,(a+b_s/2)+H\,z_s\qquad\sigma_s=\frac{F}{b_s\,t}+\frac{6\,M_s}{t\,b_s^{\,2}}+\frac{6\,F_z\,z_s}{b_s\,t^{2}}\\[2pt]
+M_s=398\,\mathrm{N\,m}\qquad\sigma_s=67{,}0+55{,}8=\boxed{122{,}8\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2, F11 y H2 (H2-1); C-5, C-9}
+\chequeo{Pierna de la C, corte por torsión (AISC H3.3)}{IZQ., N2, LC 90}{$23{,}3\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}19}{\okbox}
+\paso{Torsión de la pierna}{$F_z$ en la punta del labio tuerce la pierna con el brazo hasta su eje.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_s=F_z\,(a+b_s/2)\qquad\alpha_s=\frac{1}{3+1{,}8/(b_s/t)}\qquad\tau_s=\frac{T_s}{\alpha_s\,b_s\,t^{2}}\\[2pt]
+T_s=4\,530\cdot32=145\,\mathrm{N\,m}\qquad\alpha_s=0{,}241\\[2pt]
+\tau_s=\boxed{23{,}3\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b); Shigley ec. (3-40); C-9}
+\chequeo{Puente de la C en la ranura, flexión en y fuera del plano (AISC F11 y H2)}{IZQ., N2, LC 90}{$59{,}5\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}29}{\okbox}
+\paso{Flexión del puente en la ranura}{Tiro de un solo labio con el bulón corrido $e_s$ al extremo de la ranura, más la flexión fuera del plano por $F_z$ sobre la sección neta ($2x_o$: ancho de la C).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_0=F\,(x_t+e_s)+H\,(z_s+h_b/2)\qquad S_n=\frac{t\,(h_b^{\,3}-h_r^{\,3})}{6\,h_b}\qquad \sigma_p=\frac{M_0}{S_n}+\frac{F_z\,(y_b-y_l)}{(2x_o-l_r)\,t^2/6}\\[2pt]
+M_0=623\,\mathrm{N\,m}\qquad S_n=40\,812\,\mathrm{mm^3}\\[2pt]
+\sigma_p=15{,}3+44{,}3=\boxed{59{,}5\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y H2; C-3, C-5, C-9, C-10}
+\chequeo{Ligamento sobre la ranura, flexión en y fuera del plano (AISC F11 y H2)}{IZQ., N2, LC 90}{$140{,}3\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}69}{\okbox}
+\paso{Apoyo de la cabeza o de la tuerca sobre los ligamentos}{La C devuelve el momento de $F_z$ apoyándose en la cabeza o en la tuerca, sobre los ligamentos de arriba y abajo de la ranura.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}l_z=\frac{h_r+d_w}{2}\qquad l_y=2\sqrt{(d_w/2)^2-(h_r/2)^2}\qquad R_z=\frac{F_z\,(y_b-y_l)}{l_z}+\frac{F_z\,x_i}{l_y}\\[2pt]
+R_z=\frac{4\,530\cdot103}{37{,}9}+\frac{4\,530\cdot40{,}0}{27{,}2}=\boxed{18{,}99\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Criterio C-9}
+\paso{Flexión del ligamento sobre la ranura}{El bulón al centro de la ranura (C-10): $M_c$ es el momento del puente sin el corrimiento $e_s$. La tuerca o la cabeza apoyan sobre el ligamento fuera del plano.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_c=F\,x_t+H\,(z_s+h_b/2)\qquad\sigma_g=\frac{F\,l_r/4}{t\,l_c^{\,2}/6}+\frac{M_c}{S_n}+\frac{(R_z+F_z)\,l_r/4}{l_c\,t^2/6}\\[2pt]
+M_c=490\,\mathrm{N\,m}\qquad\sigma_g=27{,}1+12{,}0+101{,}2=\boxed{140{,}3\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y H2; C-9, C-10}
+\chequeo{Puente de la C, aplastamiento y desgarro en la ranura (AISC J3.11)}{DER., N1, LC 90}{$12{,}1\,\mathrm{MPa}$}{$285\,\mathrm{MPa}$}{0{,}04}{\okbox}
+\paso{Aplastamiento y desgarro del puente}{Ranura larga con el largo normal a la fuerza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,\min(2{,}0\,d\,t\,F_u;\ 1{,}0\,l_c\,t\,F_u)\\[2pt]
+\phi R_n=0{,}75\cdot\min(518;\ 289)\,\mathrm{kN}=\boxed{216{,}98\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.3(f), J3.11a(2), (J3-6e) y (J3-6f); Interpretación I-G2}
+\chequeo{Bulón M30, corte simple (AISC J3.7)}{DER., N1, LC 90}{$13{,}0\,\mathrm{MPa}$}{$352\,\mathrm{MPa}$}{0{,}04}{\okbox}
+\paso{Corte del bulón}{Un plano de corte, en la cara de la tuerca delantera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_v=\frac{F}{\pi d^2/4}\\[2pt]
+f_v=\frac{9\,220}{707}=\boxed{13{,}0\,\mathrm{MPa}}\le\phi F_{nv}=352\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.J3.2, rosca en el plano de corte; Interpretación I-G3}
+\chequeo{Bulón M30, flexión en dos ejes y tracción (Interpretación I-G1)}{IZQ., N2, LC 90}{$532{,}5\,\mathrm{MPa}$}{$585\,\mathrm{MPa}$}{0{,}91}{\okbox}
+\paso{Momentos sobre el bulón en la cara de la placa}{La C no toma momentos alrededor de ejes horizontales ni del vertical: todos pasan al conjunto cabeza, bulón y tuerca. Los dos términos de $M_x$ se suman (el signo de $F_z$ cambia entre combinaciones).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_x=F\,e_b+F_z\,(y_b-y_l)\qquad M_y=F_z\,x_i\qquad M_b=\sqrt{M_x^2+M_y^2}\\[2pt]
+M_x=8\,319\cdot39{,}3+4\,530\cdot103=794\,\mathrm{N\,m}\qquad M_y=181\,\mathrm{N\,m}\qquad M_b=\boxed{814\,\mathrm{N\,m}}\end{aligned}$\par\vspace{2pt}}{Criterios C-6 y C-9}
+\paso{Flexión y tracción del bulón}{Sección del fondo de la rosca; el apriete de las tuercas y $F_z$ traccionan el bulón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_a=\frac{T_a}{K\,d}\qquad\sigma_b=\frac{32\,M_b}{\pi\,d_3^{\,3}}+\frac{4\,(F_a+F_z)}{\pi\,d_3^{\,2}}\\[2pt]
+F_a=18{,}52\,\mathrm{kN}\\[2pt]
+\sigma_b=488{,}1+44{,}4=\boxed{532{,}5\,\mathrm{MPa}}\le\phi F_{nt}=585\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Interpretación I-G1; AISC 360-22 t.J3.2; Shigley ec. (8-27); C-6, C-11}
+\chequeo{Placa, flexión en y fuera del plano (AISC F11 y H2)}{IZQ., N2, LC 90}{$98{,}4\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}49}{\okbox}
+\paso{Flexión de la placa en y fuera de su plano}{Sección neta en el agujero ($I_p$, $c_p$: inercia y fibra más alejada de la sección neta). El tiro flexiona la placa en su plano; $F_z$ y $M_y$, fuera de él.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_p=F\,\frac{a_p\,(L-a_p)}{L}\qquad M_o=F_z\,\frac{a_p\,(L-a_p)}{L}+M_y\,\frac{\max(a_p;\,L-a_p)}{L}\\[2pt]
+\sigma_{pl}=\frac{M_p\,c_p}{I_p}+\frac{6\,M_o}{(h_p-d_h)\,t_p^{\,2}}\\[2pt]
+M_p=497\,\mathrm{N\,m}\qquad I_p=1\,826\cdot10^3\,\mathrm{mm^4}\qquad c_p=61{,}9\,\mathrm{mm}\\[2pt]
+M_o=380\,\mathrm{N\,m}\\[2pt]
+\sigma_{pl}=16{,}9+81{,}5=\boxed{98{,}4\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11 y H2; C-12}
+\chequeo{Placa, corte por torsión (AISC H3.3)}{IZQ., N2, LC 90}{$99{,}5\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}82}{\okbox}
+\paso{Torsión de la placa}{El momento $M_x$ del bulón tuerce la placa; la parte del tramo corto, toda en la franja mayor junto al agujero, de ancho $b_f=54{,}5$\,mm (lado seguro).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_p=\left[F\,\left(\frac{t_p}{2}+e_b\right)+F_z\,(y_b-y_l)\right]\frac{L-a_p}{L}\\ \alpha_p=\frac{1}{3+1{,}8/(b_f/t_p)}\qquad\tau_{pl}=\frac{T_p}{\alpha_p\,b_f\,t_p^{\,2}}+\frac{F\,(L-a_p)/L}{(h_p-d_h)\,t_p}\\[2pt]
+T_p=524\,\mathrm{N\,m}\qquad\alpha_p=0{,}276\\[2pt]
+\tau_{pl}=\boxed{99{,}5\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b); Shigley ec. (3-40); C-12}
+\chequeo{Placa, aplastamiento y desgarro en el agujero (AISC J3.11)}{DER., N1, LC 90}{$16{,}1\,\mathrm{MPa}$}{$556\,\mathrm{MPa}$}{0{,}03}{\okbox}
+\paso{Aplastamiento y desgarro del agujero de la placa}{El tiro sube el bulón contra el borde superior del agujero; $l_{c,p}$: distancia libre del agujero al borde superior de la placa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=\phi\,\min(1{,}2\,l_{c,p}\,t_p\,F_u;\ 2{,}4\,d\,t_p\,F_u)\\[2pt]
+\phi R_n=0{,}75\cdot\min(424;\ 466)\,\mathrm{kN}=\boxed{317{,}70\,\mathrm{kN}}\ge F=9{,}22\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.11a(1), (J3-6a) y (J3-6b)}
+\chequeo{Filetes de la planchuela a la testera (AISC J2.4)}{IZQ., N2, LC 90}{$50{,}4\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}23}{\okbox}
+\paso{Fuerzas en la planchuela del lado corto}{$V_s$ baja paralelo a los filetes; $N_s$ es normal al diafragma; $M_s$ tracciona los filetes arriba y los comprime abajo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V_s=F\,\frac{L-a_p}{L}\qquad N_s=F_z\,\frac{L-a_p}{L}+\frac{M_y}{L}\qquad M_s=V_s\left(p_k-\frac{t_p}{2}\right)+T_p\\[2pt]
+V_s=4{,}99\,\mathrm{kN}\qquad N_s=3{,}45\,\mathrm{kN}\qquad M_s=793\,\mathrm{N\,m}\end{aligned}$\par\vspace{2pt}}{Criterios C-8 y C-12}
+\paso{Tensión en la garganta de los filetes de la planchuela al diafragma}{Dos filetes verticales por planchuela, sin el aumento por dirección de la carga.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_w=\sqrt{\left(\frac{V_s}{2\cdot0{,}707\,z\,l_w}\right)^2+\left(\frac{N_s}{2\cdot0{,}707\,z\,l_w}+\frac{6\,M_s}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)^2}\\[2pt]
+f_w=\sqrt{5{,}4^2+50{,}1^2}=\boxed{50{,}4\,\mathrm{MPa}}\le\phi\,0{,}6\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5; C-8}
+\chequeo{Filetes de la placa a la planchuela (AISC J2.4)}{IZQ., N2, LC 90}{$33{,}4\,\mathrm{MPa}$}{$216\,\mathrm{MPa}$}{0{,}15}{\okbox}
+\paso{Tensión en la garganta de los filetes de la placa}{La placa va en T entre las planchuelas, con un filete en cada cara. Reparto elástico polar del par $T_p$, en el punto más alejado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}I_w=2\cdot0{,}707\,z\left(\frac{h_p^{\,3}}{12}+h_p\,\frac{t_p^{\,2}}{4}\right)\\[2pt]
+f_{w2}=\sqrt{\left(\frac{V_s}{2\cdot0{,}707\,z\,h_p}+\frac{T_p\,t_p/2}{I_w}\right)^2+\left(\frac{N_s}{2\cdot0{,}707\,z\,h_p}+\frac{T_p\,h_p/2}{I_w}\right)^2}\\[2pt]
+f_{w2}=\boxed{33{,}4\,\mathrm{MPa}}\le\phi\,0{,}6\,F_{EXX}=216\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4 (J2-4), t.J2.5; C-8}
+\chequeo{Diafragma de la testera junto al filete, corte (AISC J4.2)}{DER., N1, LC 90}{$1{,}6\,\mathrm{MPa}$}{$141\,\mathrm{MPa}$}{0{,}01}{\okbox}
+\paso{Corte del diafragma junto al filete}{Corte del metal base del diafragma a lo largo del filete; la componente normal se verifica como flexión local.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}f_v=\frac{V_s}{2\cdot0{,}707\,z\,l_w}\qquad\tau_t=\frac{0{,}707\,z\,f_v}{t_t}\\[2pt]
+\tau_t=\frac{4{,}24\cdot5{,}9}{15{,}9}=\boxed{1{,}6\,\mathrm{MPa}}\le\min(1{,}0\cdot0{,}6\,F_{y,t};\ 0{,}75\cdot0{,}6\,F_{u,t})=141\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.2 (J4-3) y (J4-4); Supuesto S-054}
+\chequeo{Diafragma de la testera bajo el filete interior, flexión local (AISC F11)}{IZQ., N2, LC 90}{$78{,}1\,\mathrm{MPa}$}{$212\,\mathrm{MPa}$}{0{,}37}{\okbox}
+\paso{Flexión local del diafragma bajo el filete interior}{El filete interior cae $e_t$ fuera de la cara del alma: el diafragma trabaja como voladizo desde el alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q_n=0{,}707\,z\left(\frac{N_s}{2\cdot0{,}707\,z\,l_w}+\frac{6\,M_s}{2\cdot0{,}707\,z\,l_w^{\,2}}\right)\qquad\sigma_t=\frac{6\,q_n\,e_t}{t_t^{\,2}}\\[2pt]
+q_n=212\,\mathrm{N/mm}\qquad\sigma_t=\boxed{78{,}1\,\mathrm{MPa}}\le\phi F_{y,t}=212\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11; C-14}
+\chequeo{Planchuela, corte por torsión y corte directo (AISC H3.3, G)}{IZQ., N2, LC 90}{$27{,}0\,\mathrm{MPa}$}{$122\,\mathrm{MPa}$}{0{,}22}{\okbox}
+\paso{Torsión y corte de la planchuela}{La planchuela es un voladizo de $p_k$ desde el diafragma: recibe la torsión $T_p$ de la placa y el corte $V_s$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\alpha_k=\frac{1}{3+1{,}8/(h_p/b_k)}\qquad\tau_k=\frac{T_p}{\alpha_k\,h_p\,b_k^{\,2}}+\frac{V_s}{h_p\,b_k}\\[2pt]
+\tau_k=\boxed{27{,}0\,\mathrm{MPa}}\le\phi\,0{,}6\,F_y=122\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 H3.3(b) y G; Shigley ec. (3-40)}
+\chequeo{Planchuela, axil y flexión en dos ejes (AISC D2, F11 y H2)}{IZQ., N2, LC 90}{$16{,}6\,\mathrm{MPa}$}{$202\,\mathrm{MPa}$}{0{,}08}{\okbox}
+\paso{Axil y flexión de la planchuela}{Sección en el arranque, junto al diafragma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_k=\frac{N_s}{h_p\,b_k}+\frac{6\,V_s\,p_k}{b_k\,h_p^{\,2}}+\frac{6\,M_y\,(L-a_p)/L}{h_p\,b_k^{\,2}}\\[2pt]
+\sigma_k=\boxed{16{,}6\,\mathrm{MPa}}\le\phi F_y=202\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 D2, F11 y H2}
+\section{Detalle y piezas}
+\begin{itemize}\itemsep0pt
+\item Cuatro garras, una en cada extremo de testera.
+\item C: chapa de 1″ F-24 de 160 $\times$ 169\,mm, cortada en una pieza, con una ranura horizontal de 33 $\times$ 62\,mm al centro del puente.
+\item Placa: chapa de ¾″ F-24 de 249 $\times$ 110\,mm (de eje a eje de las planchuelas) con un agujero de 33\,mm en el eje del riel, a 39\,mm de su borde inferior; el borde inferior a 21\,mm sobre el riel.
+\item Dos planchuelas de 2½″ $\times$ 1″ $\times$ 110\,mm F-24, verticales, soldadas al frente de la testera sobre cada alma, con su borde exterior a 6\,mm de la cara exterior del alma, con filete de 6\,mm en los dos lados. Las planchuelas y la placa arrancan 21\,mm sobre el riel, a la altura del ala inferior. La placa va en T entre las caras interiores de las planchuelas, a ras de su frente, con filete del mismo cateto en sus dos caras. El hueco entre planchuelas queda abierto arriba y abajo para la llave de la tuerca trasera.
+\item Bulón M30 $\times$ 110 clase 10.9 de rosca total (ISO 4017) y dos tuercas M30 clase 10 (ISO 4032), una a cada lado de la placa, apretadas con 100\,N\,m. La punta sale 12{,}3\,mm de la tuerca trasera y queda a 6{,}5\,mm de la testera: la testera no se agujerea.
+\item Montaje, en este orden: (1) se pasa el bulón por la ranura de la C; (2) se pone una laina de 2\,mm contra la C y se enrosca la tuerca delantera hasta apretar la C y la laina contra la cabeza; (3) se pasa la punta por la placa, hasta que la tuerca delantera apoye en ella, y se pone la tuerca trasera; (4) con llaves fijas se sostienen la cabeza y la tuerca delantera y se aprieta la tuerca trasera con 100\,N\,m (llave fija de 46\,mm o pie de cuervo, desde arriba o abajo del hueco entre planchuelas); (5) se retira la laina. Queda 1\,mm de luz a cada lado y la C se corre 16\,mm a cada lado.
+\item Mudanza: se aflojan las tuercas, se saca el bulón y la testera se levanta con grúa. La C queda sobre el riel y sale por su punta al desarmar la vía.
+\item El conjunto sobresale 135\,mm del frente de la testera.
+\item Holgura vertical del fondo del labio al acuerdo alma--patín del riel: 5{,}1\,mm (CAD).
+\end{itemize}
+
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{itemize}\itemsep0pt
+\item S-052 (Supuesto): medidas de la C, de la placa y de las planchuelas, a confirmar en el CAD; medidas comerciales del bulón y de las tuercas y par de apriete (Proveedor).
+\item S-053 (Supuesto): posición lateral del riel respecto de la testera (131 / 181\,mm al eje), tomada del CAD.
+\item S-054 (Supuesto): chapa de la testera F-24 (Proveedor).
+\item S-059 (Supuesto): soldaduras del diafragma a las almas de la testera capaces de llevar las fuerzas de la garra (Fabricante).
+\item S-058 (Supuesto): geometría de la rosca M30 (fondo de rosca) y medidas de la cabeza y la tuerca, de fuente secundaria.
+\item I-G3 (Interpretación): bulón ISO 4017 clase 10.9 con las resistencias del Group 150 de la tabla J3.2 (equivalente métrico de ASTM F3125 A490M).
+\item I-G1 (Interpretación): flexión del bulón limitada a $\phi F_{nt}$ de la tabla J3.2 con $\phi=0{,}75$; AISC F11 trata redondos de acero estructural, no bulones.
+\item I-G2 (Interpretación): ranura larga normal a la carga (J3.3(f)) con medidas fuera de la tabla J3.3M; se verifica con J3.11 usando el diámetro del bulón.
+\item Paso de la C sobre las grampas y juntas del riel: a comprobar con el CAD de la vía. Los tacos del tope de fin de vía apoyan en la testera de 140 a 200\,mm sobre el riel, 9\,mm por encima de la placa; el taco de 3″ deja 12,7\,mm entre las planchuelas y el poste del tope (Decisión interna D-TR59).
+\item Arrancamiento del riel y de los durmientes con el tiro de la garra: fuera de esta memoria (memoria de la vía).
+\end{itemize}
+\end{document}

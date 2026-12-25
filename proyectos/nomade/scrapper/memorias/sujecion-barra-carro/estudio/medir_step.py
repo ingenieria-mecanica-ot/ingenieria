@@ -46,3 +46,33 @@ top = TDF_LabelSequence(); st.GetFreeShapes(top)
 for i in range(1, top.Length() + 1): walk(top.Value(i), TopLoc_Location(), [])
 json.dump(OUT, open(sys.argv[2], 'w'), indent=0)
 print(len(OUT))
+
+# ---- sección del HEB 120 (riel del carro): corte a z = -5000 y medidas del contorno
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Section
+from OCP.gp import gp_Pln, gp_Pnt, gp_Dir
+from OCP.TopAbs import TopAbs_EDGE
+from OCP.BRepAdaptor import BRepAdaptor_Curve
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Line
+from OCP.TopoDS import TopoDS
+SOLHEB = []
+def walk2(lab, loc):
+    if st.IsReference_s(lab):
+        ref = TDF_Label(); st.GetReferredShape_s(lab, ref); walk2(ref, loc.Multiplied(st.GetLocation_s(lab))); return
+    if st.IsAssembly_s(lab):
+        ch = TDF_LabelSequence(); st.GetComponents_s(lab, ch)
+        for i in range(1, ch.Length() + 1): walk2(ch.Value(i), loc)
+        return
+    if 'HEB120' in name(lab): SOLHEB.append(st.GetShape_s(lab).Moved(loc))
+for i in range(1, top.Length() + 1): walk2(top.Value(i), TopLoc_Location())
+heb = [s for s in SOLHEB if True][0]
+sec = BRepAlgoAPI_Section(heb, gp_Pln(gp_Pnt(0, 0, -5000), gp_Dir(0, 0, 1))); sec.Build()
+ex = TopExp_Explorer(sec.Shape(), TopAbs_EDGE); xs, ys, radios = set(), set(), set()
+while ex.More():
+    c = BRepAdaptor_Curve(TopoDS.Edge(ex.Current()))
+    if c.GetType() == GeomAbs_Circle: radios.add(round(c.Circle().Radius(), 2))
+    elif c.GetType() == GeomAbs_Line:
+        p0, p1 = c.Value(c.FirstParameter()), c.Value(c.LastParameter())
+        if abs(p0.X() - p1.X()) < 1e-6: xs.add(round(p0.X(), 2))
+        if abs(p0.Y() - p1.Y()) < 1e-6: ys.add(round(p0.Y(), 2))
+    ex.Next()
+print('x verticales', sorted(xs)); print('y horizontales', sorted(ys)); print('radios', sorted(radios))
