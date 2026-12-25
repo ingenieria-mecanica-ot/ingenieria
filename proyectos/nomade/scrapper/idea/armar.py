@@ -79,6 +79,16 @@ def reponer(C, P, D, nombre):
         r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); print('   repuesto', q['name'], q['weld']['size'], r['addedWithoutIssues'], str(r['issues'])[:150] if r['issues'] else '')
 
 
+def enderezar(miembros, casos):
+    """El refuerzo R lleva solo axil (D-124): su eje es la direccion de esa fuerza en RISA, que es la del CAD. En los modelos de origen estaba girado 3 grados y el axil dejaba corte."""
+    for m in miembros:
+        if m['name'] != 'R': continue
+        F = max((b['F'] for c in casos for b in c['barras'] if b['barra'] == 'R'), key=lambda f: sum(v * v for v in f)); n = sum(v * v for v in F) ** .5; p = m['position']
+        u = [v / n for v in F]; s = 1 if sum(a * p['axisX'][c] for a, c in zip(u, X)) > 0 else -1; u = [s * v for v in u]; z = cruz(u, [p['axisY'][c] for c in X]); n = sum(v * v for v in z) ** .5; z = [v / n for v in z]
+        for a, v in (('axisX', u), ('axisZ', z), ('axisY', cruz(z, u))): p[a] = dict(zip(X, v))
+        return m
+
+
 def hacer(nombre):
     base, perf = GEMELO.get(nombre, (nombre, None)); ent = os.path.join(W, 'iom', base + '__1.xml')
     if perf:
@@ -86,6 +96,7 @@ def hacer(nombre):
         a = re.findall(cs, t, re.S); b = re.findall(cs, open(os.path.join(W, 'iom', perf + '__1.xml'), encoding='utf-8-sig').read(), re.S); assert len(a) == len(b) == 1
         t = t.replace(''.join(a[0]), b[0][0] + a[0][1] + b[0][2]); ent = os.path.join(W, 'iom', nombre + '_gem.xml'); open(ent, 'w', encoding='utf-8').write(t)
     D = json.load(open(os.path.join(W, 'origen.json')))[base + '__1']; casos = json.load(open(os.path.join(CAR, nombre + '.json'), encoding='utf-8'))
+    eje = enderezar(D['m'], casos)
     sal = os.path.join(W, 'iom', nombre + '_mat.xml')
     subprocess.run([sys.executable, os.path.join(AQUI, 'materiales_iom.py'), ent, sal, *F36.get(nombre, [])], check=True)
     t, espera = cargas_iom(open(sal, encoding='utf-8-sig').read(), D['m'], casos); open(sal, 'w', encoding='utf-8').write(t)
@@ -99,6 +110,9 @@ def hacer(nombre):
     for i, l in enumerate(le):
         for q in l['memberLoadings']:
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
+    if eje:
+        k = M[eje['name']]; av.append(f"{eje['name']} girada {max(abs(k['position']['axisX'][c] - eje['position']['axisX'][c]) for c in X):.4f}"); k['position'].update({a: eje['position'][a] for a in ('axisX', 'axisY', 'axisZ')}); api.req('PUT', C + '/members', k)
+        q = next(m for m in api.req('GET', C + '/members') if m['id'] == k['id']); assert max(abs(q['position'][a][c] - eje['position'][a][c]) for a in ('axisX', 'axisZ') for c in X) < 1e-4, 'la barra no giro'
     bridas.antes(C, nombre)
     if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json'), inicio=INICIO.get(nombre), rala=nombre in ('Nudo 2', 'Extremo superior', 'Extremo superior con refuerzo')), sep='\n     ')
     reponer(C, P, D, nombre); bridas.despues(C, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
