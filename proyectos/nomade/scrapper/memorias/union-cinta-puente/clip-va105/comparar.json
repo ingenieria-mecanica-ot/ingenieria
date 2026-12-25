@@ -17,6 +17,7 @@
   "U_cordon": 0.61,
   "U_asiento_est": 0.54,
   "U_fat_sin_nervio": 2.43,
+  "U_fat_asiento_12_7": 0.61,
   "U_fat_con_nervio": 0.25,
   "eur_20": 289.8,
   "eur_22": 318.78
@@ -41,6 +42,7 @@
   "U_cordon": 0.73,
   "U_asiento_est": 0.59,
   "U_fat_sin_nervio": 2.64,
+  "U_fat_asiento_12_7": 0.66,
   "U_fat_con_nervio": 0.27,
   "eur_20": 289.8,
   "eur_22": 318.78
@@ -58,6 +60,7 @@
   "U_cordon": 0.63,
   "U_asiento_est": 0.63,
   "U_fat_sin_nervio": 2.8,
+  "U_fat_asiento_12_7": 0.7,
   "U_fat_con_nervio": 0.29,
   "eur_20": 457.8,
   "eur_22": 503.58

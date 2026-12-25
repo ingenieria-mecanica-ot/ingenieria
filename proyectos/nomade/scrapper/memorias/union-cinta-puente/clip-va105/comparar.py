@@ -29,7 +29,7 @@ for n, k in K.items():
     out[n] = dict(ancho_libre=XE - XT, ancho=k['L'], entra=k['L'] <= XE - XT, tapa_agujero=xf <= HOLE[0] and xb >= HOLE[1],
         base=(xf, xb), goma={f'{N}': round(np.mean([f_ala(XT - r) for r in k['r']]) - (u - N), 1) for N, u in k['N']} if k['r'] else 'sin dato en ficha',
         U_cordon=round(max(map(fw, COMB))/(.75*.6*480*k['g']), 2), U_asiento_est=round(Mu/(.9*235*BP*t**2/4), 2),
-        U_fat_sin_nervio=round(Mf/W0/sD, 2), U_fat_con_nervio=round(Mf*max(y, t + hn - y)/I2/sD, 2), eur_20=round(20*k['eur'], 2), eur_22=round(22*k['eur'], 2))
+        U_fat_sin_nervio=round(Mf/W0/sD, 2), U_fat_asiento_12_7=round(Mf/(BP*12.7**2/6)/sD, 2), U_fat_con_nervio=round(Mf*max(y, t + hn - y)/I2/sD, 2), eur_20=round(20*k['eur'], 2), eur_22=round(22*k['eur'], 2))
 Fg = max((q for q in COMB if q[0].startswith('V2') and q[3] == 'I'), key=lambda q: q[4]*20 + q[5]*(h + t/2))
 out['grapa actual'] = dict(U_fat_sin_nervio=round((Fg[4]*20 + Fg[5]*(h + t/2))/1.5/(BP*t**2/6)/sD, 2))
 (AQ/'comparar.json').write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float), encoding='utf-8')

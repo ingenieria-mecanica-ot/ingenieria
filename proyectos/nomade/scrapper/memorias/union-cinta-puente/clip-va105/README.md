@@ -27,6 +27,9 @@ El STEP confirma asiento 150×200×6,35, poste 80×80 y 64,5 libres de la punta 
 | Cordón de la base | 0,61 | 0,73 | 0,63 |
 | Asiento a resistencia, ancho 80 | 0,54 | 0,59 | 0,63 |
 | Asiento a fatiga (K4, ancho 80) sin / con nervio | 2,43 / 0,25 | 2,64 / 0,27 | 2,80 / 0,29 |
+| Asiento a fatiga con 12,7 de espesor, sin nervio | 0,61 | 0,66 | 0,70 |
 | Precio unitario / 22 unidades, sin IVA (cotización 25 dic) | 14,49 € / 318,78 € | 14,49 € / 318,78 € | 22,89 € / 503,58 € |
+
+**Recomendado:** VA 105/36/13 con asiento de 12,7 sin agujero; el poste pasa a 190,95, igual que en los fijos (una medida menos). El nervio queda para el caso de que los asientos de 6,35 ya estén cortados.
 
 Ancho 80 = cara del poste, el único borde donde el asiento volado tiene apoyo: con los 200 enteros se sobrestima. Nervio supuesto: 6,35 × 50 de alto. Faltan: cordones del nervio y pared del poste, sección del nervio a lo largo, medidas del clip con la muestra, revisión independiente.
