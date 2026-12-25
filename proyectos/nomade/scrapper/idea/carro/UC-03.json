@@ -135,7 +135,7 @@
 0.1258149999999996
 ]
 ],
-"aporte": true
+"aporte": "filletFront"
 },
 {
 "nombre": "G",
@@ -263,7 +263,8 @@
 -0.18,
 0.102
 ]
-]
+],
+"aporte": "doubleFillet"
 }
 ],
 "cordones": [
@@ -290,11 +291,6 @@
 [
 "N2",
 "CART M169",
-5
-],
-[
-"DIAF",
-"Testera",
 5
 ]
 ],

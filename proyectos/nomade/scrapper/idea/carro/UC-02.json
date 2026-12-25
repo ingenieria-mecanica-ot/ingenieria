@@ -121,7 +121,7 @@
 0.12263999999999987
 ]
 ],
-"aporte": true
+"aporte": "filletFront"
 },
 {
 "nombre": "G",
@@ -323,7 +323,8 @@
 0.0,
 0.102
 ]
-]
+],
+"aporte": "doubleFillet"
 },
 {
 "nombre": "LUT",
@@ -351,7 +352,7 @@
 -0.082
 ]
 ],
-"aporte": true
+"aporte": "filletFront"
 },
 {
 "nombre": "LG",
@@ -568,11 +569,6 @@
 [
 "N4",
 "M6",
-5
-],
-[
-"DIAF",
-"Testera",
 5
 ],
 [

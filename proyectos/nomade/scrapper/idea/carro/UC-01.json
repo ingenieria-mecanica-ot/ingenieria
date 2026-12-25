@@ -93,7 +93,7 @@
 0.12263999999999987
 ]
 ],
-"aporte": true
+"aporte": "filletFront"
 },
 {
 "nombre": "G",
@@ -295,7 +295,8 @@
 0.0,
 0.102
 ]
-]
+],
+"aporte": "doubleFillet"
 }
 ],
 "cordones": [
@@ -337,11 +338,6 @@
 [
 "N4",
 "M21",
-5
-],
-[
-"DIAF",
-"Testera",
 5
 ]
 ],

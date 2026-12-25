@@ -38,7 +38,7 @@ def detalles(P, C, g, I, chs, pco):
         for k in range(1, 5):
             for cara in (1, 2, 3, 4, 0):
                 q = json.loads(json.dumps(pco)); q.pop('id', None); n = f"W {c['nombre']}/Testera {k}"; q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[c['nombre']], plateSubIndex=1), firstPlateEdgeIndex=[k], secondMemberOrPlate=dict(memberId=I['Testera']['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
-                q['weld'].update(size=.005, type='filletFront'); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
+                q['weld'].update(size=.005, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
                 if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
             else: print('   ', n, 'SIN CORDON', r['issues'])
     if g['grupos']: ba = api.req('POST', P + '/materials/bolt-assemblies', dict(mprlName='16 A325M'))['id']
@@ -53,7 +53,7 @@ def hacer(nc):
     pid = api.abrir(DONANTE(g)); P = f'/projects/{pid}'; viejas = [c['id'] for c in api.req('GET', P + '/connections')]
     PER = P + '/materials/cross-sections/parametric'; q = next(c for c in api.req('GET', P + '/materials/cross-sections') if c['name'].startswith('80x80')); d = json.loads(json.dumps(q['definition']))
     for x, v in zip(d['dimensions'], (.05, .05, .93 * .0032, .93 * .0032)): x['value'] = v
-    s50 = api.req('POST', P + '/materials/cross-sections/parametric', dict(d, name='50x50x3.2 (t dis. 2.98)')); sec = {50: s50['id'], 80: next(c['id'] for c in api.req('GET', P + '/materials/cross-sections') if c['name'].startswith('80x80'))}
+    s50 = api.req('POST', P + '/materials/cross-sections/parametric', dict(d, name='50x50x3.2 (t dis. 2.98)')); sec = {50: s50['id'], 80: next(c['id'] for c in api.req('GET', P + '/materials/cross-sections') if c['id'] and c['name'].startswith('80x80'))}
     te = next((w for w in ms if w['B'] == 'testera'), None)
     if te:
         d = api.req('GET', PER + '/shapes/BoxFl'); d.update(materialName='F-24 (IRAM U500-42)', name='Testera')

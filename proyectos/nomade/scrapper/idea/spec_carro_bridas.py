@@ -33,7 +33,7 @@ def brida(x0, y0, sup, tg, tut, eje, pre):
     if eje == 'z': u, d, c0 = (1, 0, 0), np.array([0, 0, 1.]), np.array([x0, y0, sup])
     else: u, d, c0 = (0, 0, 1), np.array([-1., 0, 0]), np.array([sup, y0, x0])
     ut, g = c0 + d * tut / 2, c0 + d * (tut + tg / 2)
-    P = [dict(nombre=pre + 'UT', t=tut / 1e3, acero='F-36', V=rect(ut, u, y, 82, 110), aporte=True), dict(nombre=pre + 'G', t=tg / 1e3, acero='F-24', V=rect(g, u, y, 82, 110))]
+    P = [dict(nombre=pre + 'UT', t=tut / 1e3, acero='F-36', V=rect(ut, u, y, 82, 110), aporte='filletFront'), dict(nombre=pre + 'G', t=tg / 1e3, acero='F-24', V=rect(g, u, y, 82, 110))]
     return P, dict(nombre=pre + 'M16', placas=[pre + 'G', pre + 'UT'], centro=list(c0 + d * tut), x=list(u), y=list(y), pos=[(a * .058, b * .082) for a in (-1, 1) for b in (-1, 1)]), float((d * (tut + tg / 2))[2 if eje == 'z' else 0])
 
 
@@ -63,7 +63,7 @@ def casos(g, nudos, refl):
 def nudo_columna(nc, n, cols, k, side):
     c = S.N[n]; s = np.sign(c[0]); P, gr, ini = brida(c[0], 612.5, 2444.35, 15.88, 28.58, 'z', ''); ini += 2444.35 - c[2]; G = [gr]; tapas = {cols[0]: 'G'}; e = lambda m: 'I' if S.D['M'][m][0] == n else 'J'
     P += nervios(k, (5, 7, 8, 9) if k == 'UC-01' else (12, 14, 15, 16), ''); W = [(f'N{i}', o, HF) for i in range(1, 5) for o in ('G', cols[0])]
-    P.append(dict(nombre='DIAF', t=.00476, acero='F-24', V=rect([c[0], 612.5, 2328], (1, 0, 0), (0, 0, 1), 81., 110))); W += [('DIAF', T, HF)]
+    P.append(dict(nombre='DIAF', t=.00476, acero='F-24', V=rect([c[0], 612.5, 2328], (1, 0, 0), (0, 0, 1), 81., 110), aporte='doubleFillet'))
     M = [barra(cols[0], (0., 0., 1.), (1., 0., 0.), ini, e=e(cols[0]))]
     if side:
         Q, g2, i2 = brida(2336., 612.5, c[0] - 87.35, 15.88, 22.23, 'x', 'L'); P += Q + nervios(k, (7, 9, 10, 11), 'L'); G.append(g2); tapas[cols[1]] = 'LG'; W += [(f'LN{i}', o, HF) for i in range(1, 5) for o in ('LG', cols[1])]
@@ -74,10 +74,10 @@ def nudo_columna(nc, n, cols, k, side):
 def pie(nc):
     n = 'N4'; c = S.N[n]; m = 'M169'; d = S.N[S.D['M'][m][1] if S.D['M'][m][0] == n else S.D['M'][m][0]] - c; d /= np.linalg.norm(d); q = S.G['UC-03']; t = q['tubos'][0]; a = np.array(t['a'])
     s0 = (c - np.array(t['c'])) @ a; punta = min((v - s0) * np.sign(a @ d) for v in t['s']); P, gr, _ = brida(750., 1103.33, 2450.7, 15.88, 22.23, 'z', '')
-    P += [dict(p, nombre=x) for p, x in zip(nervios('UC-03', (0, 3), ''), ('N1', 'N2'))] + [dict(nombre='DIAF', t=.00476, acero='F-24', V=rect([750., 1070., 2328], (1, 0, 0), (0, 0, 1), 68.2, 110))]
+    P += [dict(p, nombre=x) for p, x in zip(nervios('UC-03', (0, 3), ''), ('N1', 'N2'))] + [dict(nombre='DIAF', t=.00476, acero='F-24', V=rect([750., 1070., 2328], (1, 0, 0), (0, 0, 1), 68.2, 110), aporte='doubleFillet')]
     w = dict(barra(m, d, (1., 0., 0.), 0, e='I' if S.D['M'][m][0] == n else 'J'), punta=float(punta) / 1e3, cartela='CART')
     ch = [dict(nombre='CART', t=.00952, V=cen(q['chapas'][2]), ranura=m, filete=HF, apoyos=[])]
-    return armar(nc, n, q['titulo'], 12.7, 17.46, P, [('CART ' + m, 'G', HF), ('N1', 'G', HF), ('N2', 'G', HF), ('N1', 'CART ' + m, HF), ('N2', 'CART ' + m, HF), ('DIAF', T, HF)], [gr], {}, [w], ch)
+    return armar(nc, n, q['titulo'], 12.7, 17.46, P, [('CART ' + m, 'G', HF), ('N1', 'G', HF), ('N2', 'G', HF), ('N1', 'CART ' + m, HF), ('N2', 'CART ' + m, HF)], [gr], {}, [w], ch)
 
 
 if __name__ == '__main__':
