@@ -1,4 +1,4 @@
-"""Lee los 42 desplazamientos unitarios (u.rmed) y los reduce: fuerza y momento que cada cordon entrega a cada pieza, por carga unitaria,
+"""Lee los desplazamientos unitarios (u.rmed) y los reduce: fuerza y momento que cada cordon entrega a cada pieza, por carga unitaria,
 matriz de flexibilidad de las seis secciones cargadas, y reaccion de la septima. Las fuerzas salen de los nodos (integral de B^T sigma en el cordon), no de tensiones promediadas.
 Uso: python reducir.py <carpeta de la corrida> <carpeta de la malla> <salida.json>"""
 import json, sys
@@ -32,19 +32,18 @@ def cargar(corr, mal):
     with h5py.File(corr + '/malla.med') as f:
         L = []; f.visititems(lambda n, o: L.append(o[()]) if n.endswith('NOE/COO') else None); assert len(L) == 1; r['x'] = L[0].reshape(3, -1).T
     with h5py.File(corr + '/u.rmed') as f: g = f['CHA/R_______DEPL']; r['u'] = np.array([next(iter(g[p + '/NOE'].values()))['CO'][()].reshape(3, -1).T for p in sorted(g)])
-    assert len(r['u']) == 42
     d, i = cKDTree(r['x']).query(x[np.unique(m['con'])]); assert d.max() < 1e-4, d.max()
     k = np.zeros(len(x), int); k[np.unique(m['con'])] = i; return x, m['con'], m['pieza'], list(m['nombres']), r['u'], k
 
 
 if __name__ == '__main__':
     x, con, pz, nom, u, k = cargar(sys.argv[1], sys.argv[2]); SEC = json.load(open(sys.argv[2] + '/secciones.json'))
-    ORD = ['RIEL_C', 'COL', 'TRANS', 'PRATT', 'CRUZV', 'CRUZH', 'RUEDA']; pie = {n: np.unique(con[pz == i]) for i, n in enumerate(nom)}; vol = [i for i, n in enumerate(nom) if n.startswith('w_')]
+    ORD = [g for g in SEC if g != 'RIEL_L']; N = 6 * len(ORD); pie = {n: np.unique(con[pz == i]) for i, n in enumerate(nom)}; vol = [i for i, n in enumerate(nom) if n.startswith('w_')]
     nodos = {}
     for g, s in SEC.items():
         t = np.unique(con); nodos[g] = t[np.abs((x[t] - s['centro']) @ s['normal']) < 1e-3]; nodos[g] = np.intersect1d(nodos[g], pie['RIEL' if g[:4] == 'RIEL' or g == 'RUEDA' else g])
-    IF = {}; F = np.zeros((42, 42)); R = np.zeros((6, 42)); FN = []
-    for c in range(42):
+    IF = {}; F = np.zeros((N, N)); R = np.zeros((6, N)); FN = []
+    for c in range(N):
         f = nodales(x[con], u[c][k][con]); tot = np.zeros_like(x); np.add.at(tot, con, f); FN.append(tot)
         q = np.setdiff1d(np.unique(con), nodos['RIEL_L']); libre = np.setdiff1d(q, np.concatenate([nodos[g] for g in ORD]))
         if c == 0: print('residuo en nodos libres', np.abs(tot[libre]).max())
@@ -54,10 +53,10 @@ if __name__ == '__main__':
             for j, n in enumerate(nom):
                 if j == i or n.startswith('w_'): continue
                 t = np.intersect1d(pie[nom[i]], pie[n], assume_unique=True)
-                if len(t) > 6: IF.setdefault(nom[i] + '>' + n, np.zeros((6, 42)))[:, c] = [*-fw[t].sum(0), *-np.cross(x[t], fw[t]).sum(0)]    # accion del cordon sobre la pieza, momento respecto del origen
-    C = np.array([[(FN[i] * u[j][k]).sum() - (FN[i][nodos['RIEL_L']] * u[j][k][nodos['RIEL_L']]).sum() for j in range(42)] for i in range(42)])
+                if len(t) > 6: IF.setdefault(nom[i] + '>' + n, np.zeros((6, N)))[:, c] = [*-fw[t].sum(0), *-np.cross(x[t], fw[t]).sum(0)]    # accion del cordon sobre la pieza, momento respecto del origen
+    C = np.array([[(FN[i] * u[j][k]).sum() - (FN[i][nodos['RIEL_L']] * u[j][k][nodos['RIEL_L']]).sum() for j in range(N)] for i in range(N)])
     # equilibrio de cada carga unitaria con la reaccion
-    P = np.zeros((6, 42))
+    P = np.zeros((6, N))
     for a, g in enumerate(ORD):
         c = np.array(SEC[g]['centro']); P[:3, 6 * a:6 * a + 3] = np.eye(3); P[3:, 6 * a + 3:6 * a + 6] = np.eye(3); P[3:, 6 * a:6 * a + 3] = np.cross(c, np.eye(3)).T
     print('equilibrio (fuerza, momento/1000 mm)', np.abs(P + R)[:3].max(), np.abs(P + R)[3:].max() / 1e3, 'simetria', np.abs(C - C.T).max() / np.abs(C).max())
