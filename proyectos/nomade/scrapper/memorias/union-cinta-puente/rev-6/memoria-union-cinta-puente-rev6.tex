@@ -124,8 +124,8 @@
 \newcommand{\Subtitulo}{Apoyos fijos y deslizantes de la cinta sobre el puente recuperador · AISC 360-22 (resistencia) e ISO 5049-1 (cargas y fatiga)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Unión cinta–puente} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{6}
-\newcommand{\FechaRev}{14 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{7}
+\newcommand{\FechaRev}{25 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -250,6 +250,7 @@ Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
 Resistencia, AISC 360-22: DCR máximo (Fijo: separación y bordes de los agujeros) & 0{,}87 & \cumple\\
 Fatiga, ISO 5049-1: uso máximo (Filete asiento–poste (6, fijo)) & 0{,}66 & \cumple\\
+Fatiga, ISO 5049-1: asiento ¼″ de los postes M646 y M647 & 2{,}51 & \nocumple\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -290,6 +291,7 @@ Verificar la unión entre la cinta (UPN 140) y el puente (TS 80×80×6,35) en lo
 Rev. & Fecha & Alcance de la emisión\\\midrule
 %% BEGIN:REVISIONES
 6 & 14 de diciembre de 2026 & Emisión.\\
+7 & 25 de diciembre de 2026 & Asiento de M646 y M647, y propuestas al final.\\
 %% END:REVISIONES
 \bottomrule\end{tabularx}\end{table}
 
@@ -451,6 +453,7 @@ Bulón de la grapa: corte si desliza (respaldo) & 0{,}03 & \okbox\\
 Filetes grapa–suplemento (2 × 8, longitudinales): corte & 0{,}01 & \okbox\\
 L asiento + chapa (deslizante): voladizo de 60 a flexión vertical & 0{,}01 & \okbox\\
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos deslizantes (20): fatiga, ISO 5049-1}\\\cmidrule(r){1-3}
+\textbf{Asiento ¼″: fatiga del voladizo en los postes M646 y M647} & \textbf{2{,}51} & \nobox\\
 \textbf{Fatiga: pie de los filetes de la chapa vertical (452, K4), solo empuje} & \textbf{0{,}56} & \okbox\\
 Asiento: pie de los filetes de la chapa vertical (deslizante, chapa ⅜″, asiento ¼″) & 0{,}42 & \okbox\\
 Fatiga: grapa en el extremo de los filetes (flexión de la nariz) & 0{,}33 & \okbox\\
@@ -652,6 +655,10 @@ S_L &= \frac{I_L}{h-y_c} = \frac{1\,135\,600}{80-23{,}04} = \boxed{19\,937\,\mat
 \paso{Tensión límite de fatiga}{Clase de carga C (más de $6\times10^5$ ciclos, Decisión interna D-60); caso constructivo 331, grupo K3; curva de tracción de la t.21 para Fe 360.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma_D &= \boxed{99{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7.2.1, t.18, t.21}
 \paso{Uso}{Tensión de servicio sobre la tensión límite de fatiga.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{|\sigma_{max}|}{\sigma_D} = \boxed{0{,}42}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7, t.18 (331, K3), t.21}
 
+\chequeo{Asiento ¼″: fatiga del voladizo en los postes M646 y M647}{caso I / 1,5}{113{,}6 MPa}{45{,}3 MPa}{2{,}51}{\nobox}
+\paso{Momento en el voladizo}{El asiento trabaja en voladizo desde la cara del poste hasta el eje del bulón, a 28 mm. Lo cargan la tracción del bulón $T$ y la fuerza transversal $H$ a 14 mm sobre el asiento.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}M &= T\cdot28 + H\left(14+\tfrac t2\right),\qquad b = 76\,\mathrm{mm},\quad t = 6{,}35\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{CAD; RISA-3D V19\_V2}
+\paso{Tensión máxima y admisible a fatiga}{Entre las 7 posiciones del carro, con las cargas de servicio. La admisible sale de la curva K4, según la relación entre la tensión mínima y la máxima.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{M}{b\,t^2/6} = \boxed{113{,}6\,\mathrm{MPa}},\qquad \sigma_D = 45{,}3\,\mathrm{MPa},\qquad U = \boxed{2{,}51}\end{aligned}$\par\vspace{2pt}}{ISO 5049-1 §7 y t.~21}
+\par A resistencia el voladizo queda en 0{,}54 (AISC 360-22 F11.1). En los otros deslizantes el uso máximo a fatiga es 0{,}77. La solución para M646 y M647 está en la sección~\ref{sec:prop}.
 % =====================================================================
 \section{Soldaduras de la cabeza}
 % =====================================================================
@@ -1066,7 +1073,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ¼″ y chapa vertical ⅜″. Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}66. \textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
+\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ¼″ y chapa vertical ⅜″. Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}66. \textbf{Estado: verifica, salvo el asiento de los postes M646 y M647 a fatiga (2{,}51); la solución está en la sección de propuestas.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -1131,6 +1138,21 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 \end{enumerate}
 
 % =====================================================================
+%% BEGIN:PROPUESTAS
+
+\section{Propuestas}\label{sec:prop}
+Las secciones anteriores verifican las piezas del CAD vigente. Esta sección reúne los cambios que se proponen; ninguno está aplicado.
+\subsection*{Asiento de los postes M646 y M647: más espesor}
+Son los dos únicos asientos que no verifican. El asiento es una pieza de la cinta: el puente no cambia.
+\begin{center}\small\begin{tabular}{@{}p{2.8cm}p{4.6cm}ccl@{}}\toprule Alternativa & Asiento & Fatiga & Resistencia & Estado\\\midrule
+HOY & 6,35 (¼″) & 2{,}51 & 0{,}54 & No verifica\\
+A (recomendada) & 12,7 (½″) & 0{,}65 & 0{,}14 & Verifica\\
+B & 15,88 (⅝″) & 0{,}43 & 0{,}09 & Verifica\\
+--- & 9,53 (⅜″) & 1{,}14 & 0{,}24 & No verifica\\
+\bottomrule\end{tabular}\end{center}
+Se recomienda la alternativa A, que usa la misma chapa de ½″ que los apoyos fijos. El poste se corta 6,35~mm más corto, para mantener el nivel de la cinta, y el bulón pasa de M20×70 a M20×75. La B deja más margen, con un espesor más en el taller. Un nervio bajo el asiento no se recomienda: choca con la arandela del bulón. Plano SCR-NR-05.
+
+%% END:PROPUESTAS
 \appendix
 \section{Scripts de cálculo}
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]

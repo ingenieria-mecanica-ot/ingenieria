@@ -324,12 +324,20 @@ Las curvas K3 y K4 de la t.21 que usa el cálculo se cotejaron contra la página
 """ + FIGS('fig_relev.pdf', 'Curvas usadas en el cálculo y puntos leídos del escaneo de la t.21.', 'relev') + r"""
 """
 
+import propuestas as PR
+_m = r"\multicolumn{3}{@{}l}{\small\bfseries Apoyos deslizantes (20): fatiga"
+assert _m in body
+_k = body.index("\\cmidrule(r){1-3}", body.index(_m)) + len("\\cmidrule(r){1-3}")
+body = body[:_k] + "\n" + PR.FILA_DCR + body[_k:]
+_s = "% =====================================================================\n\\section{Soldaduras de la cabeza}"
+assert _s in body
+body = body.replace(_s, PR.CUERPO + _s, 1)
 # ---------------------------------------------------------------- portada, tablas, supuestos
 _EA = [i for i in FIJO + DESL if i in K and K[i]['tipo'] != 'fatiga' and K[i]['U'] and i in AI]
 csA = max(_EA, key=_dcr); UsA = _dcr(csA)
 P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          subtitulo='Apoyos fijos y deslizantes de la cinta sobre el puente recuperador · AISC 360-22 (resistencia) e ISO 5049-1 (cargas y fatiga)',
-         titulo_corto='Unión cinta–puente', rev='6', fecha='14 de diciembre de 2026',
+         titulo_corto='Unión cinta–puente', rev='7', fecha='25 de diciembre de 2026',
          norma_base='AISC 360-22 LRFD (resistencia); ISO 5049-1:1994 (cargas y fatiga)',
          normas_compl='CIRSOC 302-2005; Shigley 9.ª ed. (control)',
          origen_cargas='RISA-3D V19\\_V2 y V19\\_Roz',
@@ -341,13 +349,14 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          recomendacion=(f"20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento {PA} y chapa vertical {PC}. "
                         f"Deslizantes: grapa ½″ soldada a un suplemento ¾″, con 1 M20×70 ISO 7412 10.9 pretensado. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. "
                         f"DCR máximo de resistencia {fm(UsA, 2)}; uso máximo a fatiga {fm(Uf, 2)}. "
-                        "\\textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo."))
+                        "\\textbf{Estado: verifica, salvo el asiento de los postes M646 y M647 a fatiga (" + fm(PR.U0, 2) + "); la solución está en la sección de propuestas.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo."))
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', f'asiento {PA}, chapa {PC}, grapa ½″, suplemento ¾″, 1 M20×70'),
               fila('Fijos (2)', 'asiento y chapa ½″, 2 M20×50'),
               fila('Común', 'poste 80×80×6,35; bulones ISO 7412 10.9 pretensados')]
-B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila(f'Fatiga, ISO 5049-1: uso máximo ({tx(cf["titulo"])})', fm(Uf, 2), estado(Uf))]
-B['REVISIONES'] = [fila('6', P['fecha'], 'Emisión.')]
+B['RESUMEN_PORTADA'] = [fila(f'Resistencia, AISC 360-22: DCR máximo ({tx(K[csA]["titulo"])})', fm(UsA, 2), estado(UsA)), fila(f'Fatiga, ISO 5049-1: uso máximo ({tx(cf["titulo"])})', fm(Uf, 2), estado(Uf)),
+                        fila('Fatiga, ISO 5049-1: asiento ¼″ de los postes M646 y M647', fm(PR.U0, 2), estado(PR.U0))]
+B['REVISIONES'] = [fila('6', '14 de diciembre de 2026', 'Emisión.'), fila('7', P['fecha'], 'Asiento de M646 y M647, y propuestas al final.')]
 B['TABLA_NORMAS'] = [fila('ANSI/AISC 360-22 (LRFD)', 'B4.2, E3, F1, F11, H3.1, J2.4 (t.J2.4, t.J2.5), J3.3, J3.5 (t.J3.4M), J3.7–J3.11 (t.J3.1M, t.J3.2), J4.1–J4.4, J10.2, J10.10', 'Rige la resistencia'),
                      fila('ISO 5049-1:1994', '§3.2.5; §4 t.4; §5.3; §6.1 t.10; §6.3; §7.1–7.3, t.18, t.21, t.24 (clase C)', 'Rige cargas y fatiga; control de resistencia'),
                      fila('CIRSOC 302-2005', '§8.1 (b) ec. 8.1.3 y 8.1.4; §8.2 (b) ec. 8.2.2', 'Resistencia de las paredes de la TS'),
@@ -417,6 +426,7 @@ SUP = [
        dict(id='S-U31', dato='Presión de la arandela sobre el asiento ¼″', valor='arandela endurecida ISO 7416 bajo la cabeza y bajo la tuerca; presión 258 MPa a 179 kN; la AISC no tiene chequeo y el punzonado (G15) da 0,06', fuente='Supuesto; Decisión interna D-102', impacto='asiento de los deslizantes', estado='cerrado'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='suplemento–asiento y alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='G3, S15', estado='cerrado')]
 
+B['PROPUESTAS'] = [PR.SECCION]
 build(str(_H), 'memoria-union-cinta-puente-rev6', P, B, body,
       dict(RESUMEN_PORTADA=True, FATIGA=False, FEA=False, COSTOS=False, DESCARTES=False, REFERENCIAS=False), SUP, extra_preamble=UNI + CAB)
 print('AISC', UsA, csA, '| estática', Us, cs['id'], '| fatiga', Uf, cf['id'], '| fijo', uF, '| desl', uD, '| no verifican', [c_['id'] for c_ in NOV])

@@ -141,8 +141,8 @@
 \newcommand{\Subtitulo}{Carro del redler, Scrapper (Nómade)}      % p. ej. Puente de la cinta de arena con carro de redler
 \newcommand{\TituloCorto}{Carro del redler, nudo NC-17} % para el encabezado
 \newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
-\newcommand{\Rev}{0}
-\newcommand{\FechaRev}{24 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Rev}{1}
+\newcommand{\FechaRev}{25 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
 \newcommand{\Autor}{Federico Allegri}
 \newcommand{\AutorCorto}{F. Allegri}
 
@@ -277,7 +277,7 @@ Se verifican a resistencia y a fatiga las piezas y los cordones del nudo NC-17 d
 
 \begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{vista.png}\caption{Nudo NC-17 según el CAD, visto desde dos lados. Tubos en gris, chapas en verde.}\end{figure}
 Nudos equivalentes del modelo estructural: N5, N61. Cada resultado es el del nudo más exigido.
-\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\1 & 25 dic 2026 & Verificación del CAD vigente, con las propuestas al final.\\\bottomrule\end{tabular}\end{table}
 \section{Normas y criterios de cálculo}
 \begin{table}[H]\centering\small
 \caption{Normas aplicadas.}
@@ -628,5 +628,17 @@ S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80
 S-CR25 & Pasador del pistón & $\varnothing 25$ (CAD); el pistón de catálogo pide $\varnothing 28$ & CAD y Proveedor & a definir\\
 S-CR21 & Clase de los bulones M20 & 10.9 & El CAD no la indica & a verificar\\
 \bottomrule\end{tabular}\end{table}
+\section{Propuestas}
+Las secciones anteriores verifican las piezas del CAD vigente. Esta sección reúne los cambios que se proponen; ninguno está aplicado. Los usos salen del mismo procedimiento y de las mismas combinaciones.
+\subsection*{Pasador del pistón}
+La unión verifica con el pasador de 25 mm del CAD. El pistón de catálogo pide 28 mm; si se compra ese, los agujeros de EN11, EN13 y EN7 pasan de 26 a 29 mm, con el mismo contorno.
+\begin{table}[H]\centering\footnotesize
+\caption{Pasador del pistón con $58{,}6$ kN: corte del pasador y verificaciones D5 y J7 de las orejas.}
+\begin{tabular}{@{}p{2.8cm}p{5cm}cccl@{}}\toprule
+Alt. & Cambio & Pasador & EN11 & EN7 & Estado\\\midrule
+HOY & Pasador $\varnothing$25, agujeros de 26 mm & 0{,}39 & 0{,}29 & 0{,}47 & Verifica\\
+A (recomendada) & Pasador $\varnothing$28, agujeros de 29 mm & 0{,}31 & 0{,}27 & 0{,}42 & Verifica\\
+\bottomrule\end{tabular}\end{table}
+\par Se recomienda la alternativa A, que evita bujes o un pistón especial. Antes de agujerear se confirma el diámetro con el Proveedor.
 
 \end{document}

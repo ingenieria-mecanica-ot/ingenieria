@@ -12,6 +12,8 @@ Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-8
 7. **Verificaciones:** una banda por modo de falla (título, combinación, demanda, capacidad, DCR, estado). Dentro, pasos.
 8. **Supuestos vigentes y pendientes.** Referencias.
 
+**Propuestas de cambio (Fede, 25 dic 2026).** Si la memoria recomienda cambiar una pieza, el cuerpo verifica la geometría vigente, también cuando no verifica. La última sección, «Propuestas», reúne las alternativas calculadas (varias si es posible) en una tabla con sus usos, la geometría de hoy como primera fila y una sola recomendada. No se pide confirmación aparte.
+
 ## 2. Cada paso de cálculo
 - Título en negrita y **una línea** que dice qué se calcula y para qué, en lenguaje llano.
 - Ecuación **en bloque**: fórmula general → valores con unidades → resultado (el final, enmarcado).

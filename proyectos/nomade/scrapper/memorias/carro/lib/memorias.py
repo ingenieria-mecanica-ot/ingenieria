@@ -96,7 +96,8 @@ def fila_fat(i, k):
     return f"Cartela {CAR[i]['pieza']}, {p}: {n.lower()}", c, s
 
 
-def generar(nc, extra=None, rev='0'):
+def generar(nc, extra=None):
+    rev, fecha = ('1', '25 de diciembre de 2026') if nc in ('NC-12', 'NC-14', 'NC-17') else ('0', FECHA)
     nd, tit, secs = nodos.NC[nc]; ids = [i for i in RES['dem'] if i.split('|')[1] in nd]
     grp = {}
     for (i, k), (u, comb, lc, r) in RES['R'].items():
@@ -109,17 +110,17 @@ def generar(nc, extra=None, rev='0'):
             n, c, s = fila_fat(i, k)
             if r['U'] > fat.get(n, (dict(U=-1),))[0]['U']: fat[n] = (r, i, k, c, s)
     fo = sorted(fat.items(), key=lambda z: -z[1][0]['U']); ex = extra() if extra else dict(res=[], ver='', fat=[], sup=[], datos='', port='')
-    sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True); d = Memo(f'Nudo {nc}: {tit[0].lower() + tit[1:]}', 'Carro del redler, Scrapper (Nómade)', f'Carro del redler, nudo {nc}', rev=rev, fecha=FECHA)
+    sal = CARRO / 'salida' / nc; sal.mkdir(parents=True, exist_ok=True); d = Memo(f'Nudo {nc}: {tit[0].lower() + tit[1:]}', 'Carro del redler, Scrapper (Nómade)', f'Carro del redler, nudo {nc}', rev=rev, fecha=fecha)
     todo = [(n, g[0]) for n, g in od] + ex['res']; mx = max(todo, key=lambda z: z[1]); mf = [(n, float(v[0]['U'])) for n, v in fo] + ex['fat']; mxf = max(mf, key=lambda z: z[1])
     sup = [r'S-CR20 & Cateto de los filetes: 3~mm en tubo de 50×50×3,2 y 5~mm en tubo de 80×80×6,35 & 3 y 5 mm & Decisión interna; el CAD no trae la soldadura & a verificar'] + ex['sup']
-    if nc == 'NC-14': sup[0] = sup[0].replace('6,35 & 3 y 5 mm', '6,35; 6~mm en la placa EN1 y 10~mm en el pasador & 3, 5, 6 y 10 mm')
+    if nc == 'NC-14': sup[0] = sup[0].replace('6,35 & 3 y 5 mm', '6,35 y en la placa EN1 & 3 y 5 mm')
     d.portada([(f'Resistencia (AISC 360-22): {mx[0]}', mx[1], True), (f'Fatiga (AISC 360-22, apéndice 3): {mxf[0]}', mxf[1], False)], 'AISC 360-22 y Design Guides 24 y 29 (rigen); ISO 5049-1:1994 (cargas y control)', 'RISA-3D V15, variante pistones', 'STEP del carro V8, 24 dic 2026', 'memorias/carro/lib/calc\\_nudos.py'.replace('\\', ''), 'catetos de los filetes' + (ex['port'] and '; ' + ex['port']))
     if nc == 'NC-14': shutil.copy(CARRO / 'lib/pivote-hoy-propuesta.png', sal)
     figuras.vista(glob.glob(str(STEP / f'{nc}*'))[0], sal / 'vista.png')
     d.add(r"\section{Objeto y alcance}" + f"\nSe verifican a resistencia y a fatiga las piezas y los cordones del nudo {nc} del carro del redler ({tit[0].lower() + tit[1:]}), con todas las combinaciones del modelo estructural.\n" + r"""
 \begin{figure}[H]\centering\includegraphics[width=0.98\linewidth]{vista.png}\caption{Nudo """ + nc + r""" según el CAD, visto desde dos lados. Tubos en gris, chapas en verde.}\end{figure}
 Nudos equivalentes del modelo estructural: """ + ', '.join(nd) + r""". Cada resultado es el del nudo más exigido.
-\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule """ + rev + r""" & 24 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small\caption{Control de revisiones.}\begin{tabular}{@{}llp{9cm}@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 24 dic 2026 & Emisión.\\""" + (r"1 & 25 dic 2026 & Verificación del CAD vigente, con las propuestas al final.\\" if rev == '1' else '') + r"""\bottomrule\end{tabular}\end{table}
 """)
     d.add(r"\section{Normas y criterios de cálculo}" + "\n" + tabla('Norma & Cláusulas & Uso', ['ANSI/AISC 360-22 & D2, ' + ('D5, F11.1, J3, J7, ' if nc in ('NC-14', 'NC-17') else '') + 'J2.4, J4, J10, K1, K4.2, K5 y apéndice 3 & Rige: resistencias (LRFD) y fatiga', 'AISC Design Guide 29 & §4.2, §5.1 & Fuerzas de interfaz y Whitmore en las cartelas', 'AISC Design Guide 24 & t.~7-2, 8-2, 9-2 & Líneas de fluencia de las paredes de tubos', 'ISO 5049-1:1994 & casos I, II y III; t.~10, §7 & Combinaciones con su coeficiente $\\nu$ y control', 'IRAM-IAS U 500-2592 / U 500-42 & t.~1 & Tubos TE-20; chapas F-24'], '@{}p{4cm}p{5cm}p{6cm}@{}', 'Normas aplicadas.') + r"""
 \begin{enumerate}[nosep]
@@ -157,6 +158,7 @@ Nudos equivalentes del modelo estructural: """ + ', '.join(nd) + r""". Cada resu
     d.add(ex.get('verfat', ''))
     if any(v[0]['U'] < .05 for v in dict(fo).values()): d.add(r"\par Los detalles con uso menor que 0,05 están en el resumen y no se desarrollan." + '\n')
     d.add(r"\section{Supuestos vigentes}\label{sec:sup}" + "\n" + tabla('ID & Dato & Valor & Origen & Estado', sup, '@{}lp{5cm}p{3cm}p{4cm}l@{}', 'Supuestos vigentes.', size='footnotesize'))
+    d.add(ex.get('prop', ''))
     return d.compilar(sal, f'memoria-carro-{nc}'), mx, mxf
 
 

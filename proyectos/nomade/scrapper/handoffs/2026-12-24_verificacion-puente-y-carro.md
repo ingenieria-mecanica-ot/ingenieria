@@ -29,3 +29,10 @@ Larguero M16 con la ranura de 26 mm, sin contar la placa EN1 que la rellena: le 
 
 ## Cómo se regenera
 `memorias/carro/lib/memorias.py [NC-xx]`, `memorias_uc.py [UC-xx]`, `planos/nervios/planos.py`. Las vistas del pivote salen de `vista_pivote.py` con la región del STEP V8.
+
+## Actualización del 25 dic
+- Regla nueva D-141: los cambios se proponen al final de cada memoria, con alternativas, sin tarjetas. El cuerpo verifica el CAD vigente.
+- NC-12, NC-14 y NC-17 pasan a Rev. 1; la unión cinta–puente, a Rev. 7 (se genera en `rev-6/build.py`, con `propuestas.py`).
+- Alternativas: `memorias/carro/lib/alternativas.py`, resultado en `datos/alternativas.json`.
+- El espesor de G6 vuelve a 6,35 mm en `datos/uniones.json`, que es el del CAD.
+- El pivote del CAD da 2,79 en EN1 y 5,43 en EN2, con el ancho y la torsión que corresponden; reemplazan a 2,36 y «1,8 o más».

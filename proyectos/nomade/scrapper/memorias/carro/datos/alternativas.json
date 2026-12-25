@@ -1,0 +1,241 @@
+{
+ "pivote": [
+  [
+   25.4,
+   25.4,
+   345.0,
+   [
+    "Pivote: EN2, flexi\u00f3n en la l\u00ednea del primer bul\u00f3n",
+    0.9611108175111043
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.4443030180793736
+   ]
+  ],
+  [
+   25.4,
+   28.58,
+   345.0,
+   [
+    "Pivote: EN1, flexi\u00f3n lateral sobre el larguero",
+    0.8059324702459474
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.4443030180793736
+   ]
+  ],
+  [
+   25.4,
+   31.75,
+   345.0,
+   [
+    "Pivote: EN1, flexi\u00f3n lateral sobre el larguero",
+    0.8059324702459474
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.4443030180793736
+   ]
+  ],
+  [
+   22.23,
+   25.4,
+   345.0,
+   [
+    "Pivote: EN1, flexi\u00f3n lateral sobre el larguero",
+    1.0210330455174121
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.5662054483754227
+   ]
+  ],
+  [
+   19.05,
+   25.4,
+   345.0,
+   [
+    "Pivote: EN1, flexi\u00f3n lateral sobre el larguero",
+    1.347971268719386
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.7520991298798856
+   ]
+  ],
+  [
+   25.4,
+   22.23,
+   345.0,
+   [
+    "Pivote: EN2, flexi\u00f3n en la l\u00ednea del primer bul\u00f3n",
+    1.324700517031094
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.4443030180793736
+   ]
+  ],
+  [
+   31.75,
+   31.75,
+   225.0,
+   [
+    "Pivote: EN2, flexi\u00f3n en la l\u00ednea del primer bul\u00f3n",
+    1.0287911096849
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.29795217638483973
+   ]
+  ],
+  [
+   38.1,
+   38.1,
+   225.0,
+   [
+    "Pivote: EN2, flexi\u00f3n en la l\u00ednea del primer bul\u00f3n",
+    0.7229320530372859
+   ],
+   [
+    "Pivote: EN1, pie del filete sobre el larguero",
+    0.21635445916588877
+   ]
+  ]
+ ],
+ "g6": [
+  [
+   6.35,
+   0,
+   [
+    [
+     "G6|N60|M170",
+     "chapa junto al filete del tubo"
+    ],
+    0.8666836035124775
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    1.0077372630078185
+   ]
+  ],
+  [
+   6.35,
+   25,
+   [
+    [
+     "G6|N60|M170",
+     "secci\u00f3n de Whitmore"
+    ],
+    0.8440327472158232
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    1.0077372630078185
+   ]
+  ],
+  [
+   6.35,
+   50,
+   [
+    [
+     "G6|N60|M170",
+     "secci\u00f3n de Whitmore"
+    ],
+    0.8440327472158232
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    1.0077372630078185
+   ]
+  ],
+  [
+   7.94,
+   0,
+   [
+    [
+     "G6|N60|M170",
+     "chapa junto al filete del tubo"
+    ],
+    0.6949932983130226
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    0.6561858764064465
+   ]
+  ],
+  [
+   9.53,
+   0,
+   [
+    [
+     "G6|N60|M170",
+     "filetes tubo-chapa"
+    ],
+    0.5868110687025658
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    0.463573407090242
+   ]
+  ],
+  [
+   12.7,
+   0,
+   [
+    [
+     "G6|N60|M170",
+     "filetes tubo-chapa"
+    ],
+    0.5891935403193084
+   ],
+   [
+    [
+     "G6|N64|M172",
+     "whitmore#1"
+    ],
+    0.2701048236057826
+   ]
+  ]
+ ],
+ "piston": [
+  58.566,
+  {
+   "25": {
+    "EN7, rotura a tracci\u00f3n en el agujero (D5-1)": 0.2969432580099539,
+    "EN7, rotura a corte del borde (D5-2)": 0.3206429546586357,
+    "EN7, aplastamiento (J7-1)": 0.4650005061602682,
+    "EN11, rotura a tracci\u00f3n en el agujero (D5-1)": 0.24923717236712759,
+    "EN11, rotura a corte del borde (D5-2)": 0.24960370521242398,
+    "EN11, aplastamiento (J7-1)": 0.2906024414728477,
+    "corte del pasador": 0.3924402193379885
+   },
+   "28": {
+    "EN7, rotura a tracci\u00f3n en el agujero (D5-1)": 0.3176602294990204,
+    "EN7, rotura a corte del borde (D5-2)": 0.3206429546586357,
+    "EN7, aplastamiento (J7-1)": 0.4151790233573824,
+    "EN11, rotura a tracci\u00f3n en el agujero (D5-1)": 0.27316371492577624,
+    "EN11, rotura a corte del borde (D5-2)": 0.24960370521242398,
+    "EN11, aplastamiento (J7-1)": 0.25946646560075687,
+    "corte del pasador": 0.31285094016102405
+   }
+  }
+ ]
+}
