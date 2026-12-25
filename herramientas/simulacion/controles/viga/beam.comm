@@ -1,0 +1,36 @@
+# Viga en voladizo bajo peso propio. Los comandos van en francés (no hay otra
+# opción; ver guias/glosario-code-aster.md); los nombres propios, en inglés.
+import json
+
+DEBUT(LANG='EN')
+p = json.load(open('params.json'))
+
+# 1. Malla y grupos de nodos
+mesh = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
+mesh = DEFI_GROUP(reuse=mesh, MAILLAGE=mesh,
+                  CREA_GROUP_NO=(_F(GROUP_MA='FIXED'), _F(GROUP_MA='TIP')))
+# 2. Modelo: sólido 3D
+model = AFFE_MODELE(MAILLAGE=mesh,
+                    AFFE=_F(TOUT='OUI', PHENOMENE='MECANIQUE', MODELISATION='3D'))
+# 3. Material
+steel = DEFI_MATERIAU(ELAS=_F(E=p['E_Pa'], NU=p['nu'], RHO=p['density_kg_m3']))
+matfield = AFFE_MATERIAU(MAILLAGE=mesh, AFFE=_F(TOUT='OUI', MATER=steel))
+# 4. Vínculos y cargas
+fixed = AFFE_CHAR_MECA(MODELE=model, DDL_IMPO=_F(GROUP_NO='FIXED', DX=0.0, DY=0.0, DZ=0.0))
+weight = AFFE_CHAR_MECA(MODELE=model,
+                        PESANTEUR=_F(GRAVITE=p['g_m_s2'], DIRECTION=(0.0, 0.0, -1.0)))
+# 5. Resolver
+result = MECA_STATIQUE(MODELE=model, CHAM_MATER=matfield,
+                       EXCIT=(_F(CHARGE=fixed), _F(CHARGE=weight)))
+# 6. Post-proceso
+result = CALC_CHAMP(reuse=result, RESULTAT=result, CRITERES='SIEQ_NOEU', FORCE='REAC_NODA')
+IMPR_RESU(FORMAT='MED', UNITE=80, RESU=_F(RESULTAT=result))
+tip = POST_RELEVE_T(ACTION=_F(OPERATION='MOYENNE', INTITULE='TIP', RESULTAT=result,
+                              NOM_CHAM='DEPL', GROUP_NO='TIP', NOM_CMP='DZ'))
+reac = POST_RELEVE_T(ACTION=_F(OPERATION='EXTRACTION', INTITULE='REAC', RESULTAT=result,
+                               NOM_CHAM='REAC_NODA', GROUP_NO='FIXED', RESULTANTE='DZ'))
+t = tip.EXTR_TABLE().values()
+out = {'tip_uz_m': t['DZ'][t['QUANTITE'].index('MOMENT_0')],   # MOMENT_0 = promedio
+       'reaction_z_N': reac.EXTR_TABLE().values()['DZ'][0]}
+json.dump(out, open('fort.8', 'w'))
+FIN()

@@ -1,0 +1,46 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Canal 2D entre placas: largo 1 m (x), separación h = 0,1 m (y).
+  2D en OpenFOAM = una sola celda de espesor en z con caras 'empty'.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+scale   1;          // las coordenadas ya están en metros
+
+L   1.0;            // largo del canal
+h   0.1;            // separación entre placas
+e   0.01;           // espesor en z (irrelevante en 2D, pero no puede ser 0)
+
+// Los 8 vértices del bloque: primero la cara z = 0, después la z = e,
+// en sentido antihorario visto desde +z.
+vertices
+(
+    (0  0  0)   // 0
+    ($L 0  0)   // 1
+    ($L $h 0)   // 2
+    (0  $h 0)   // 3
+    (0  0  $e)  // 4
+    ($L 0  $e)  // 5
+    ($L $h $e)  // 6
+    (0  $h $e)  // 7
+);
+
+// Un bloque hexaédrico: 200 celdas en x, 40 en y, 1 en z, sin graduar.
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (200 40 1) simpleGrading (1 1 1)
+);
+
+// Bordes (patches): cada cara se da por sus 4 vértices.
+boundary
+(
+    inlet  { type patch; faces ((0 4 7 3)); }
+    outlet   { type patch; faces ((1 2 6 5)); }
+    walls  { type wall;  faces ((0 1 5 4) (3 7 6 2)); }
+    frontAndBack { type empty; faces ((0 3 2 1) (4 5 6 7)); }
+);
