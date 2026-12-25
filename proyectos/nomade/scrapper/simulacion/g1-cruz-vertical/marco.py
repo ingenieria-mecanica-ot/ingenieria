@@ -69,7 +69,7 @@ def cruces(d):
     """[(cruce, {extremo: barra})] de las cruces verticales junto a la union central (x = +-63)."""
     at = {}
     for m, (i, j, s) in d['M'].items():
-        if CRUZ in s and abs(abs(d['N'][i][0]) - 63) < 1 and abs(d['N'][i][0] - d['N'][j][0]) < 1: at.setdefault(i, {})[j] = m; at.setdefault(j, {})[i] = m
+        if abs(abs(d['N'][i][0]) - 63) < 1 and d['N'][i][1] != d['N'][j][1] and d['N'][i][2] != d['N'][j][2] and abs(d['N'][i][0] - d['N'][j][0]) < 1: at.setdefault(i, {})[j] = m; at.setdefault(j, {})[i] = m
     return [(n, v) for n, v in at.items() if len(v) == 4]
 
 
@@ -86,24 +86,31 @@ def corregir(d, pos, var, Kf, sec, hist):
                 if N[k][1] < N[c][1]: continue
                 e = 0 if d['M'][m][0] == k else 4; s = 1 if e == 0 else -1; x, y, z, L = ND.ejes(d, m); B = np.array([x, y, z]); il = d['LC'].index(lc)
                 f = {q: s * np.r_[B @ v[k][:3] / 1e3, B @ v[k][3:] / 1e6] for q, v in sal.items()}; r = np.array(d['S'][m][il, e], float)
-                hist.append((pos, k, lc, r.copy(), f['ref'], f['fea'])); dv = f['fea'] - f['ref']; dv[0] = 0; d['S'][m] = np.array(d['S'][m], float); d['S'][m][il, e] = r + dv
+                hist.append((pos, k, lc, r.copy(), f['ref'], f['fea'])); dv = f['fea'] - f['ref']; dv[0] = 0; d['S'][m] = np.array(d['S'][m], float); d['S'][m][il, e] = r + dv; d['E'][lc, m, 'IJ'[e // 4]] = np.array(d['E'][lc, m, 'IJ'[e // 4]], float) + dv
     return d
 
 
-if __name__ == '__main__':
-    Kf, eq, sim = K_fea(sys.argv[1]); sec = {'80': (80, 6.35), '50': (50, 4.75)}[sys.argv[2]]; H = []
-    print(f'equilibrio {eq:.1e}  simetria de K {sim:.1e}'); kv = viga(SC, *sec)[6:, 6:]; print('K FEA / K tubo macizo de igual largo, diagonal:', np.round(np.diag(Kf) / np.diag(kv), 3))
-    orig = risa.corrida
-    def corrida(p, var=risa.VIG):
-        import copy; return corregir(copy.deepcopy(orig(p, var)), p, var, Kf, sec, H)
-    if 'solo-control' in sys.argv:
-        for p in risa.POS: corrida(p, 'V23_Tensores')
+def variante(a):
+    """Una variante de RISA (tensores o piston) completa: chequeos de G1 con la rigidez de FEA y los esfuerzos usados."""
+    var, Kf, sec, solo = a; import copy; H = []; orig = risa.corrida; R = {}
+    f = lambda p, v=None: corregir(copy.deepcopy(orig(p, var)), p, var, Kf, sec, H)
+    if solo: [f(p) for p in risa.POS]
     else:
-        import fatiga as F, fatiga_nudos as FN; F.risa.corrida = corrida; R = {}
-        for var in F.VARS:
-            for k, r in FN.tarea(('J1', var))[2].items():
-                if k.startswith('G1') and (k not in R or r['U'] > R[k]['U']): R[k] = r
+        import fatiga as F, fatiga_nudos as FN; F.risa.corrida = f; R = {k: r for k, r in FN.tarea(('J1', var))[2].items() if k.startswith('G1')}
+    return R, H
+
+
+if __name__ == '__main__':
+    from concurrent.futures import ProcessPoolExecutor
+    Kf, eq, sim = K_fea(sys.argv[1]); sec = {'80': (80, 6.35), '50': (50, 4.75)}[sys.argv[2]]; H = []; R = {}
+    print(f'equilibrio {eq:.1e}  simetria de K {sim:.1e}'); kv = viga(SC, *sec)[6:, 6:]; print('K FEA / K del tubo solo en el mismo largo, diagonal:', np.round(np.diag(Kf) / np.diag(kv), 3))
+    with ProcessPoolExecutor(2) as ex:
+        for q, h in ex.map(variante, [(v, Kf, sec, 'solo-control' in sys.argv) for v in ('V23_Tensores', 'V23_Piston')]):
+            H += h
+            for k, r in q.items():
+                if k not in R or r['U'] > R[k]['U']: R[k] = r
+    if R:
         base_ = json.load(open(PU / 'fatiga_nudos_con_M.json'))['J1']['chequeos']; sinM = json.load(open(PU / 'fatiga_nudos.json'))['J1']['chequeos']
-        for k in R: print(f"{k:34s} con M RISA {base_[k]['U']:.2f}  con FEA {R[k]['U']:.2f} (rango {R[k]['dS']:.0f} MPa)  sin M {sinM[k]['U']:.2f}")
+        for k, r in R.items(): print(f"{k:28s} con M de RISA {base_[k]['U']:.2f}  con FEA {r['U']:.2f} (rango {r['dS']:.0f} MPa, {r['cat']}, {r['nudo']})  sin M {sinM[k]['U']:.2f}")
     a = np.array([h[3] for h in H]); r = np.array([h[4] for h in H]); f = np.array([h[5] for h in H])
-    for i, n in ((3, 'T'), (4, 'My'), (5, 'Mz')): print(n, 'RISA contra marco de referencia: pendiente', round(np.polyfit(r[:, i], a[:, i], 1)[0], 3), 'corr', round(np.corrcoef(r[:, i], a[:, i])[0, 1], 4), ' FEA/referencia', round(np.polyfit(r[:, i], f[:, i], 1)[0], 3), ' max |RISA|', round(abs(a[:, i]).max(), 3))
+    for i, n in ((3, 'T'), (4, 'My'), (5, 'Mz')): print(n, 'RISA contra marco de referencia: pendiente', round(np.polyfit(r[:, i], a[:, i], 1)[0], 3), 'corr', round(np.corrcoef(r[:, i], a[:, i])[0, 1], 4), ' FEA/referencia', round(np.polyfit(r[:, i], f[:, i], 1)[0], 3), ' max |RISA|', round(abs(a[:, i]).max(), 3), 'kN m', ' nudos', len({h[1] for h in H}))
