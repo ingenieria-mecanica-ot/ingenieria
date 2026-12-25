@@ -1,0 +1,14 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Fluido newtoniano. En los solvers incompresibles nu es la viscosidad
+  CINEMÁTICA [m²/s] y la presión p es cinemática [m²/s²] = p/rho.
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+
+transportModel  Newtonian;
+nu              1e-04;      // Re = U·h/nu = 0,01 · 0,1 / 1e-4 = 10: laminar
