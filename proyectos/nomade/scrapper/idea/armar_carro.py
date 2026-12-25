@@ -2,7 +2,7 @@
 Los materiales IRAM y el tubo 80x80 salen de un modelo del puente ya armado (la API no crea materiales propios). Cada modelo se hace en dos pasos: barras y un caso de prueba por la API;
 exportar a IOM, poner ahi todos los casos (la API descuenta de un cupo por operacion) e importar; despues placas, cortes y cordones.
 Uso: python armar_carro.py <carpeta de trabajo> <carpeta de datos> <carpeta de salida> <NC-xx> [...]"""
-import json, os, re, sys
+import json, os, re, sys, traceback
 W, DAT, SAL = sys.argv[1:4]; QUIEN = sys.argv[4:]; sys.argv = [sys.argv[0], W, os.path.join(DAT, 'cargas'), SAL]
 import servicio; servicio.arrancar()
 import api, armar, bridas
@@ -37,9 +37,9 @@ def hacer(nc):
     for i, w in enumerate(ms): api.req('POST', C + '/members', barra(w, sec, i == 0))
     M = {m['name']: m for m in api.req('GET', C + '/members')}; cero = dict(n=1000., vy=0., vz=0., mx=0., my=0., mz=0.)
     api.req('POST', C + '/load-effects', dict(name='prueba', active=True, isPercentage=False, memberLoadings=[dict(memberId=M[w['barra']]['id'], position=x[0], sectionLoad=cero) for w in ms for x in w['ends']]))
+    pch = json.loads(json.dumps(next(q for q in PL['stiffening-plate'] if q['name'] == 'GUSS4'))); pch['materialId'] = next(m['id'] for m in api.req('GET', P + '/materials/steel') if m['name'].startswith('F-24'))
+    for c in g['chapas']: bridas.chapa(C, f"{c['nombre']} {c['ranura']}", c['V'], c['t'], pch)          # aca, porque la importacion solo conserva los aceros en uso
     t = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); api.cerrar(pid)
-    b = open(os.path.join(W, 'iom', 'Extremo superior_mat.xml'), encoding='utf-8').read(); mats = re.findall(r'<MatSteel xsi:type.*?</MatSteel>', b, re.S); u = re.findall(r'<MatSteel xsi:type.*?</MatSteel>', t, re.S)
-    hay = {re.search('<Name>(.*?)<', m)[1] for m in u}; t = t.replace(u[-1], u[-1] + ''.join(re.sub(r'<Id>\d+</Id>', f'<Id>{80 + i}</Id>', m, count=1) for i, m in enumerate(mats) if re.search('<Name>(.*?)<', m)[1] not in hay), 1)      # F-24 y F-36 para las placas
     t, espera = armar.cargas_iom(t, list(M.values()), casos); f = os.path.join(W, 'iom', nc + '_carro.xml'); open(f, 'w', encoding='utf-8').write(t)
     pid = api.importar(f); P = f'/projects/{pid}'; pr = api.req('GET', P)['projectInfo']; pr['steelEdition'] = 'AISC_360_22_LRFD'; api.req('PUT', P, pr)
     C = f"{P}/connections/{api.req('GET', P + '/connections')[0]['id']}"; I = {m['name']: m for m in api.req('GET', C + '/members')}; av = []
@@ -52,13 +52,13 @@ def hacer(nc):
     le = api.req('GET', C + '/load-effects?isPercentage=false'); nom = {m['id']: n for n, m in I.items()}; peor = 0
     for i, l in enumerate(le):
         for q in l['memberLoadings']: peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
-    ac = {m['name']: m['id'] for m in api.req('GET', P + '/materials/steel')}; mw = (api.req('GET', P + '/materials/welding') or [api.req('POST', P + '/materials/welding', dict(mprlName='E70xx'))])[0]['id']; F24 = next(v for n, v in ac.items() if n.startswith('F-24'))
-    pch = json.loads(json.dumps(next(q for q in PL['stiffening-plate'] if q['name'] == 'GUSS4'))); pch['materialId'] = F24; pco = json.loads(json.dumps(PL['weld'][0])); pco['weld']['materialId'] = mw; PL['cut'][0]['websWeld'].pop('materialId', None); bridas.ids.clear()
+    mw = (api.req('GET', P + '/materials/welding') or [api.req('POST', P + '/materials/welding', dict(mprlName='E70xx'))])[0]['id']
+    pco = json.loads(json.dumps(PL['weld'][0])); pco['weld']['materialId'] = mw; PL['cut'][0]['websWeld'].pop('materialId', None); bridas.ids.clear()
     for w in ms:
         if 'contra' in w: corte(C, f"Corte {w['barra']}", I[w['barra']]['id'], dict(kind='member', memberId=I[w['contra']]['id']), w['filete'], cuttingMethod='boundingBox', extendMember=False)
-    pid_ch = {}
+    pid_ch = {}; chs = {q['name']: q['id'] for q in api.req('GET', C + '/operations/stiffening-plate')}
     for c in g['chapas']:
-        pid_ch[c['ranura']] = i = bridas.chapa(C, f"{c['nombre']} {c['ranura']}", c['V'], c['t'], pch), c
+        pid_ch[c['ranura']] = i = chs[f"{c['nombre']} {c['ranura']}"], c
         for b, h, L in c['apoyos']: bridas.cordon(C, f"W {c['nombre']} {c['ranura']}/{b}", i[0], ('m', I[b]['id']), h, pco)
     for w in ms:
         if 'punta' not in w: continue
@@ -76,5 +76,5 @@ def hacer(nc):
 
 for n in QUIEN:
     try: hacer(n)
-    except Exception as x: print(n, 'ERROR', type(x).__name__, str(x)[:400])
+    except Exception as x: traceback.print_exc(limit=-1); print(n, 'ERROR', type(x).__name__, str(x)[:400])
     sys.stdout.flush()
