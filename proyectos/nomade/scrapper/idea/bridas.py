@@ -1,7 +1,7 @@
 """Detalles de las bridas del puente a la testera que el modelo de noviembre no trae o trae con otra medida: posicion de los bulones,
 espesor de la chapa de la cruz vertical, nervios y catetos. Medidas: CAD (cad/BLT.json), memorias UA-5, UA-6, UA-7, NS-8 y D-132, D-136."""
 import json, os
-import api
+import api, ajustar_cad
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
 MOD = lambda p: (-p[0] / 1e3, -p[2] / 1e3, p[1] / 1e3)                  # ejes del CAD (nudo NS-8) -> ejes del modelo
@@ -64,6 +64,6 @@ def despues(C, nombre):
         cordon(C, f'W NERVIO{i + 1}/apoyo', k, ('o', pl[cruz]['id']) if abs(V[0][0]) > .1 else ('m', m['CT']), 6, tipo)
     # nervios BLT-G3 (D-136; todavia no estan en el STEP del 24 dic): 60 x 120, recorte 15, punta 20; bajo el larguero y en su cara exterior
     P = [(75, 0), (120, 0), (120, 20), (60, 120), (60, 15)]; cara = lambda u, w, s: (0, -.1853 - w / 1e3, -u / 1e3) if s else (-LADO * u / 1e3, -.1853 - w / 1e3, 0)
-    g = pl['GUSS2' if pratt == 'GUSS1' else 'GUSS1']; LADO = 1 if g['positioning']['coordinateSystem']['origin']['x'] + g['positioning']['coordinateSystem']['xAxis']['x'] * .1 + g['positioning']['coordinateSystem']['yAxis']['x'] * .1 > 0 else -1
+    g = pl['GUSS2' if pratt == 'GUSS1' else 'GUSS1']; LADO = 1 if sum(p[0] for p in ajustar_cad.glob(g)[0]) > 0 else -1
     for n, s in (('BLT-G3 abajo', 1), ('BLT-G3 afuera', 0)):
         k = chapa(C, n, [cara(u, w, s) for u, w in P], .0127, pl['GUSS4']); cordon(C, f'W {n}/BLT-G', k, ('o', pl['SP2']['id']), 6, tipo); cordon(C, f'W {n}/larguero', k, ('m', m['Larguero']), 6, tipo)
