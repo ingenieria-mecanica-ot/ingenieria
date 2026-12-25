@@ -70,6 +70,7 @@ def ajustar(C, archivo, omitir=(), inicio=None, rala=False):
         W = min(([V[(s * i + j) % k] for i in range(k)] for s in (1, -1) for j in range(k)), key=lambda W: sum(dist(a, b) for a, b in zip(P, W)))
         L = [(dot([a - b for a, b in zip(w, O)], x) / 1e3, dot([a - b for a, b in zip(w, O)], y) / 1e3) for w in W]
         cor = max(dist(a, [O[i] + 1e3 * (u * x[i] + v * y[i]) for i in range(3)]) for a, (u, v) in zip(P, L))
+        if cor < 1: continue                                             # ya coincide; se conservan las esquinas redondeadas
         q['polygonData'] = 'M ' + ' L '.join(f'{u:.7f} {v:.7f}' for u, v in L) + ' Z'
         r = api.req('PUT', C + '/operations/stiffening-plate', q); av.append(f"{q['name']} ajustada, vertice hasta {cor:.1f} mm" + (f', plano corrido {fuera:.1f}' if fuera > 1 else '') + ('' if r['addedWithoutIssues'] else ' CON AVISOS ' + str(r['issues'])[:120]))
     return sorted(hechos), av
