@@ -53,6 +53,8 @@ def cargas_iom(t, miembros, casos):
 def resumen(C):
     d = json.loads(api.req('GET', C + '/export-iom-connection-data', raw=True, hdr={'Accept': 'application/json'}))
     q = {'soldaduras': len(d.get('welds') or []), 'grupos de bulones': len(d.get('boltGrids') or [])}
+    hay = set(re.findall(r'<WeldData>.*?<Name>(.*?)</Name>', api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'), re.S))
+    q['CORDONES SIN MATERIAL'] = [w['name'] for w in api.req('GET', C + '/operations/weld') if w['active'] and w['name'] not in hay]
     q['placas'] = {p['name']: round(p['thickness'] * 1e3, 2) for p in d.get('plates') or []}; q['barras'] = len(d.get('beams') or [])
     return q
 

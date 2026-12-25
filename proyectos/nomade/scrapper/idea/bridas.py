@@ -78,7 +78,7 @@ def despues(C, nombre):
     for i, c in enumerate([c for c in json.load(open(os.path.join(AQUI, 'cad', 'BLT.json')))['chapas'] if len(c['v']) == 6 and max(p[1] for p in c['v']) < 310 and min(p[1] for p in c['v']) > 240 and max(p[2] for p in c['v']) - min(p[2] for p in c['v']) < 70 and max(p[0] for p in c['v']) - min(p[0] for p in c['v']) < 70]):
         V = [MOD([a + n * c['t'] / 2 for a, n in zip(p, c['normal'])]) for p in c['v']]; k = chapa(C, f'NERVIO{i + 1}', V, .0127, pl['GUSS4'])
         cordon(C, f'W NERVIO{i + 1}/BS-G', k, ('o', pl['SP4']['id']), 6, tipo)
-        cordon(C, f'W NERVIO{i + 1}/apoyo', k, ('o', pl[cruz]['id']) if abs(V[0][0]) > .1 else ('m', m['CT']), 6, tipo)
+        cordon(C, f'W NERVIO{i + 1}/apoyo', k, ('o', pl[cruz]['id']) if min(abs(v[0]) for v in V) > .1 else ('m', m['CT']), 6, tipo)
     CARA = -.1878 - .00635                                               # cara exterior de BLT-G en el modelo (el cajon de la testera es 9 mm mas alto que el real)
     for n in ('GUSS1', 'GUSS2'):
         q = pl[n]; P, O, x, y = ajustar_cad.glob(q); P = [[p[0], CARA * 1e3 if p[1] > -200 else p[1], p[2]] for p in P]
