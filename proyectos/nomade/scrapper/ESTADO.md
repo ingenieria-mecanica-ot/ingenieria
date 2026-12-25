@@ -70,6 +70,11 @@
 - **CAD, cintas (25 dic, D-CR23):** 10.07 - CT Móvil y 10.08 - CT Colectora rearmadas y controladas en copia; en curso el pase a la carpeta nueva de G:. A definir: agujeros corridos y faltantes de la CT Móvil, patas de los tramos 6 y 7 y medidas de la bulonería de la CT Colectora.
 - Propuesta en `handoffs/2026-12-10_uniones-antiaflojamiento.md` y artefacto "Uniones abulonadas antiaflojamiento": todo pretensado a 155 kN con K del lote certificado, sin Grower ni trabarroscas, bulonería nueva por mudanza, buje en los deslizantes cinta–puente. Supuestos S-B01 a S-B03. Esperan respuesta de Fede.
 
+### Control con IDEA StatiCa y FEA (24 dic, a verificar)
+- Unión central superior con cargas RISA V23: 70 casos calculados, sin revisión independiente. Resultados y límites del modelo en `idea/RESULTADOS-union-central-superior.md`. Es control: el diseño del puente está terminado y no se modifica.
+- En curso: las demás uniones del puente y las del carro (`idea/`), y el FEA en Code_Aster de la chapa G1 de NS-10 arriba (`simulacion/g1-cruz-vertical/CASO.md`; pedido en D-134, sin correr todavía).
+- Supuestos del control: S-ID1 y S-ID2.
+
 ## 5. Bridas puente–testera
 
 - **Definido:** base roscada de 1¼″ en F-36 soldada a la testera (filete de 10 mm) + placa del puente con agujeros pasantes; M20×60 10.9 pretensado a 155 kN; agujeros sin rosca en la testera. Tres bridas: lateral, superior y de refuerzo.
