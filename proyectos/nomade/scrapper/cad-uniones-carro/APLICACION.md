@@ -26,7 +26,7 @@ Cotas del croquis del contorno y de los croquis de posición de agujeros, antes 
 | TT15 | 9 / 1 | — | + las 2 esquinas | vivas |
 | EN1 | 15 / 3 | 1 / 0 | +2 | igual |
 | EN2 | 20 / 9 | 6 / 0 | 0 | igual |
-| EN3 | 8 / 1 | — | −1 | igual |
+| EN3 | 8 / 1 | 2 / 0 | −1 | igual |
 | EN4 | 5 / 0 | — | 0 | igual |
 | EN5 | 5 / 1 | — | 0 | igual |
 | EN6 | 5 / 1 | — | 0 | igual |
@@ -69,8 +69,29 @@ Las medidas que quedan en las piezas son radios de esquinas libres, el paso del 
 
 ## Controles
 
-**EN CURSO, no cerrado.** Primera pasada en las seis configuraciones contra la copia previa (15:33):
+Carro completo, seis configuraciones, comparado con la copia previa al cambio (`scripts/control_final.py`).
 
-- Choques: los mismos 188 en cinco configuraciones. En «Recorrido máximo» aparecen 6 nuevos: el cilindro pisa EN7 y EN13.
-- La carpeta «Mates» del carro tiene un error que antes no estaba. En reparación; después se repite el control entero.
-- Ningún componente fijo. Peso: +0,3 kg (+0,5 en Tensores), por las esquinas vivas.
+| Configuración | Peso antes / ahora (kg) | Choques antes / ahora | Errores nuevos | Fijos |
+|---|---|---|---|---|
+| Pistones | 9115,76 / 9116,05 | 188 / 188 | 0 | 0 |
+| Tensores | 9211,22 / 9211,55 | 188 / 188 | 0 | 0 |
+| Recorrido | 9115,76 / 9116,05 | 188 / 188 | 0 | 0 |
+| Recorrido mínimo | 9115,76 / 9116,05 | 188 / 188 | 0 | 0 |
+| Recorrido actual | 9115,76 / 9116,05 | 188 / 188 | 0 | 0 |
+| Recorrido máximo | 9115,76 / 9116,05 | 188 / 188 | 0 | 0 |
+
+- Los choques son los mismos de antes, uno por uno (casi todos son tornillería y piezas comerciales). No hay ninguno nuevo.
+- Quedan los 6 avisos que ya estaban, de la superficie importada del motorreductor Lentax y de los conjuntos que lo contienen.
+- La diferencia de peso viene de las esquinas que ahora son vivas.
+- Prueba de arrastre: al cambiar una medida de cada maestro, las chapas la siguieron y al volver quedaron igual.
+
+### Errores míos que encontró el control, ya corregidos
+
+1. **Seis mates sueltos.** Dos cilindros y cuatro tensores se apoyaban en el borde redondeado de EN7, EN8 y EN9, que cambió al redibujar la chapa. En «Recorrido máximo» los cilindros quedaban fuera de lugar y pisaban EN7 y EN13. Ahora se apoyan en el agujero del pasador, que tiene el mismo eje. Al rehacerlos no se movió ninguna pieza.
+2. **N3 y N4 en «Tensores».** Al armar las configuraciones del lateral izquierdo quedaron activados también en «Tensores», donde el modelo original no los lleva. Se volvieron a suprimir.
+
+## Pendiente
+
+- Llevar los cambios a G:, cuando Fede lo indique. Al guardar, los ensambles también regrabaron piezas que no cambiaron: antes de copiar hay que separar las realmente modificadas.
+- N4 y N1: quitarlos o no, a la espera de Fede.
+- Tapa superior única, antivuelco y las 5 chapas TT sin convertir: van con la testera nueva, en otro hilo.
