@@ -3,7 +3,7 @@
 # Funciona en repositorios privados desde el plan GitHub Team.
 # Cuando exista el equipo, reemplazar @FedeAllegri79 por @ingenieria-mecanica-ot/normas en la zona protegida.
 
-# Zona protegida: la aprobación de varias personas la exige la regla «zona-protegida» (CONTRIBUTING.md, «Reglas de main»).
+# Zona protegida: la aprobación la exige la regla «zona-protegida» (CONTRIBUTING.md, «Reglas de main»).
 /.github/                                 @FedeAllegri79
 /.claude/                                 @FedeAllegri79
 /.claude-plugin/                          @FedeAllegri79

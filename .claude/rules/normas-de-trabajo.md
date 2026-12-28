@@ -176,7 +176,7 @@ La lista se actualiza cuando se suma una herramienta. El stack específico de ca
 
 14.3. Al arrancar se lee el registro (skill `inicio-tarea`). Al cerrar una tarea o sesión se actualiza (skill `handoff`). Lo que no está en el repo no existe para la próxima sesión.
 14.4. Una decisión que cambia no se borra: la anterior pasa a `DESCARTES.md` con su motivo.
-14.5. Cada persona trabaja en su rama y en la carpeta de su subproyecto; los cambios entran a `main` por PR. Los cambios a estas normas, al plugin o a las plantillas los aprueban al menos dos personas del equipo `normas`, distintas del autor (una mientras el equipo tenga dos personas; hasta que se forme, quien administra el departamento). El uso del repositorio está en `CONTRIBUTING.md`.
+14.5. Cada persona trabaja en su rama y en la carpeta de su subproyecto; los cambios entran a `main` por PR. Los cambios a estas normas, al plugin o a las plantillas los aprueba una persona del equipo `normas` distinta del autor (hasta que el equipo tenga dos personas, quien administra el departamento). El uso del repositorio está en `CONTRIBUTING.md`.
 
 ## 15. Verificación antes de emitir
 
@@ -190,7 +190,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
-| 2.0 (agregado) | 28 dic 2026 | §14.5: los cambios a normas, plugin y plantillas los aprueban varias personas; manual de uso del repositorio en `CONTRIBUTING.md`. Propuesto a pedido de Fede (28 dic). |
+| 2.0 (agregado) | 28 dic 2026 | §14.5: los cambios a normas, plugin y plantillas los aprueba una persona del equipo `normas` distinta del autor; manual de uso del repositorio en `CONTRIBUTING.md`. Propuesto a pedido de Fede (28 dic). |
 | 2.0 (agregado) | 25 dic 2026 | §7.12: los cambios de piezas se proponen al final de la memoria, con alternativas (Fede, 25 dic). §9.6: qué es actualizar un artefacto (Fede, 20 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |

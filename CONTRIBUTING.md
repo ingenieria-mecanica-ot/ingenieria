@@ -18,6 +18,21 @@ Para toda persona del departamento, y para el Claude que use. Cómo se calcula y
 | Subproyecto | `proyectos/<proyecto>/<subproyecto>/` | Su responsable |
 | Tarea | Una rama y un pull request | Quien la hace |
 
+## Muchas personas en el mismo proyecto
+Un subproyecto es **una parte de lo que se construye** (Scrapper, Arcos, Cintas), no una persona ni una especialidad. Lleva el mismo código y nombre que su carpeta de Drive.
+
+1. Cada subproyecto tiene **un** responsable y todos los participantes que haga falta. Una persona puede estar en muchos.
+2. La especialidad (mecánica, electrónica, compras) no crea carpetas: es un dato de la tarea en Notion.
+3. Si dos o más personas trabajan a la vez en un subproyecto, se divide por **sistema** (por ejemplo, `traslacion/`). Cada sistema tiene su `ESTADO.md`, sus decisiones y su prefijo de códigos. Así nadie edita el mismo archivo que otro.
+4. Lo que une dos subproyectos (cargas, medidas, bulones compartidos) se escribe una sola vez, en el `CLAUDE.md` del proyecto, y lo acuerdan los dos responsables.
+5. Dos personas no trabajan en la misma rama. Si una tarea es de dos, se parte en dos tareas.
+
+| Dato | Lugar único |
+|---|---|
+| Quién hace qué y para cuándo; reuniones | Notion |
+| Qué se decidió, con qué supuestos y cómo se calculó | Este repositorio |
+| CAD, modelos, reportes y PDF finales | Google Drive |
+
 ## El ciclo de una tarea
 1. Traer lo último de `main`.
 2. Crear la rama: `usuario/subproyecto-tema` (por ejemplo, `juan/carpa-anclajes`). Las de Claude empiezan con `claude/`.
@@ -31,7 +46,7 @@ Los códigos de decisiones y supuestos llevan el prefijo de su subproyecto y sig
 ## Zonas
 | Zona | Carpetas | Qué exige |
 |---|---|---|
-| Protegida | `.github/`, `.claude/`, `.claude-plugin/`, `CLAUDE.md` de la raíz, `CONTRIBUTING.md`, `kit/`, `plugin/`, `solidworks-estructural/`, `plantillas/`, `herramientas/calcbook/metodologia/`, `herramientas/simulacion/` | Pull request con 2 aprobaciones del equipo `normas`, distintas del autor (1 mientras el equipo tenga dos personas) |
+| Protegida | `.github/`, `.claude/`, `.claude-plugin/`, `CLAUDE.md` de la raíz, `CONTRIBUTING.md`, `kit/`, `plugin/`, `solidworks-estructural/`, `plantillas/`, `herramientas/calcbook/metodologia/`, `herramientas/simulacion/` | Pull request con 1 aprobación del equipo `normas`, distinta del autor. Con dos personas en el equipo, ninguna cambia una norma sin la otra |
 | Subproyecto | `proyectos/` | Pull request. GitHub avisa al responsable, que integra |
 | Común | `macros/` y el resto de `herramientas/` | Pull request |
 
@@ -45,7 +60,7 @@ Los códigos de decisiones y supuestos llevan el prefijo de su subproyecto y sig
 | Rol | Permiso | Quiénes |
 |---|---|---|
 | Dueño de la organización | Owner | Dos personas |
-| Equipo `normas` | Write | Tres o más |
+| Equipo `normas` | Write | Dos: quien administra el departamento y la persona que designe |
 | Equipo `ingenieria` | Write | Quienes producen |
 | Equipo `consulta` | Read | Quienes solo leen |
 
@@ -72,8 +87,9 @@ Las configura un dueño en Settings → Rules → Rulesets. En repositorios priv
 - Require conversation resolution before merging: sí.
 - Require review from Code Owners: **no**. Un responsable único no puede aprobar su propio pedido y quedaría trabado.
 
-**Ruleset de rama `zona-protegida`** (mismo destino, sin excepciones)
-- Require a pull request before merging → Required reviewers: equipo `normas`, 2 aprobaciones, con estos patrones:
+**Ruleset de rama `zona-protegida`** (mismo destino)
+- **Hasta designar a la segunda persona:** en la lista de excepciones va el equipo `normas`, con «For pull requests only». Nadie más puede cambiar la zona, y quien administra no queda trabado con sus propios pedidos. Al designarla, se quita la excepción.
+- Require a pull request before merging → Required reviewers: equipo `normas`, 1 aprobación, con estos patrones:
 ```
 /.github/**
 /.claude/**
