@@ -5,7 +5,7 @@ Uso: python armar_carro.py <carpeta de trabajo> <carpeta de datos> <carpeta de s
 import json, os, re, sys, traceback
 W, DAT, SAL = sys.argv[1:4]; QUIEN = sys.argv[4:]; sys.argv = [sys.argv[0], W, os.path.join(DAT, 'cargas'), SAL]
 import servicio; servicio.arrancar()
-import api, armar, bridas
+import api, armar, bridas, cordones
 X = 'xyz'; DONANTE = lambda g: os.path.join(W, 'V23n', ('Base refuerzo' if g.get('placas') else 'Extremo superior') + ' - V23.ideaCon'); PL = json.load(open(os.path.join(W, 'plantillas_ops.json')))
 e = lambda v: dict(zip(X, v)); cruz = armar.cruz
 
@@ -109,7 +109,7 @@ def hacer(nc):
         if rp: continue                                                    # su ranura se hace abajo, en la placa propia
         i, c = pid_ch[w['barra']]; corte(C, f"Ranura {w['barra']}", I[w['barra']]['id'], dict(kind='plateOfOperation', operationId=i, plateSubIndex=1), c['filete'], cuttingMethod='surface', extendMember=False)
     if g.get('placas'): detalles(P, C, g, I, chs, pco)
-    os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); api.guardar(pid, os.path.join(SAL, f"{nc} - {g.get('corrida', 'V15')}.ideaCon"))
+    os.makedirs(SAL, exist_ok=True); L = bridas.largos(C, list(bridas.ids)); print('   catetos', cordones.aplicar(P, C)); api.guardar(pid, os.path.join(SAL, f"{nc} - {g.get('corrida', 'V15')}.ideaCon"))
     print(nc, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '| corregidas', av, '|', armar.resumen(C))
     for c in g['chapas']:
         for b, h, l in c['apoyos']:
