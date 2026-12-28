@@ -2,8 +2,8 @@
 DIR = {'RIEL_C': (0, 0, 1), 'RIEL_L': (0, 0, -1), 'COL': (0, -1, 0), 'TRANS': (-1, 0, 0), 'PRATT': (0, -.689, -.725), 'CRUZV': (-.604, -.797, 0), 'CRUZH': (-.59, 0, -.807)}      # por direccion: en RISA hay barras con el rotulo de otro grupo (M632, M633)
 DIAG = {'PRATT', 'CRUZV', 'CRUZH'}
 # largo de cada cordon, de mesh.py (mm)
-L = dict(w_G9_riel=160.5, w_G9_col=133.5, w_G1_trans=49, w_G1_col=81, w_G5_rala1=80.5, w_G5_rala2=37.5, w_G5_trans=79, w_RALA_riel=300, w_LLAVE_col=380, w_RP_alma=80, w_RP_rala=82, w_RP_ala=47, w_COL_riel=298, w_TRANS_RALA=298,
-         w_PRATT=79.5, w_CRUZV=45, w_CRUZV_p=46.75, w_CRUZH=57.25, w_CRUZH_m=63.25)
+L = dict(w_G9_riel=160.5, w_G9_col=133.5, w_G1_trans=49, w_G1_col=81, w_G5_rala1=80.5, w_G5_rala2=37.5, w_G5_trans=79, w_RALA_riel=300, w_LLAVE_col=380, w_RP_alma=80, w_RP_rala=81, w_RP_ala=47, w_COL_riel=298, w_TRANS_RALA=298,
+         w_PRATT=79.5, w_CRUZV=46.5, w_CRUZV_p=47.75, w_CRUZH=59.25, w_CRUZH_m=63.25)
 
 
 def es_nudo(p): return abs(abs(p[0]) - 63) < 1 and abs(p[1] - 2200) < 1 and abs(abs(p[2]) - 750) < 1
@@ -14,7 +14,7 @@ RECTOS = {}
 T = 3.175
 for z, q in ((1, "a"), (-1, "b")):
     RECTOS[f'w_G5_rala1_{q}']=((-66.35,z*T,-90.75),2,80.5); RECTOS[f'w_G5_rala2_{q}']=((-66.35,z*T,-170.75),2,37.5); RECTOS[f'w_G5_trans_{q}']=((-116.35,z*T,-40),0,79)
-    RECTOS[f'w_G1_trans_{q}']=((-99.35,-40,z*T),0,49); RECTOS[f'w_G1_col_{q}']=((-40,-109,z*T),1,81); RECTOS[f'w_G9_riel_{q}']=((z*T,-60,-130.75),2,160.5); RECTOS[f'w_G9_col_{q}']=((z*T,-137.25,-40),1,133.5); RECTOS[f'w_RP_rala_{q}']=((-60,0,-200),1,82)
+    RECTOS[f'w_G1_trans_{q}']=((-99.35,-40,z*T),0,49); RECTOS[f'w_G1_col_{q}']=((-40,-109,z*T),1,81); RECTOS[f'w_G9_riel_{q}']=((z*T,-60,-130.75),2,160.5); RECTOS[f'w_G9_col_{q}']=((z*T,-137.25,-40),1,133.5); RECTOS[f'w_RP_rala_{q}']=((-60,0,-200),1,81)
 ANILLOS = {'w_COL_riel>RIEL': ((0, -63, 0), 1, 43, 298), 'w_TRANS_RALA>RALA': ((-69.35, 0, 0), 0, 43, 298)}
 CHAPAS = ('G5', 'G1', 'G9', 'RP')
 

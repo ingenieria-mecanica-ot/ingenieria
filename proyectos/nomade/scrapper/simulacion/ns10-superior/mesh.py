@@ -1,13 +1,14 @@
 """Malla del nudo NS-10 superior completo (riel HEB 120 junto a la union central), con los siete tramos que RISA une en ese nudo.
 Perfiles y placa de la llave: solidos del STEP NS-10a del 24 dic 2026. Chapas: contornos del mismo STEP (../../idea/cad/NS-10a.json).
-Cordones de filete de 6 mm con la raiz abierta: las chapas se recortan LUZ en los bordes que tocan otra pieza, asi la fuerza pasa solo por el cordon.
+Cordones de filete de 6,35 y 4,75 mm (D-146) con la raiz abierta: las chapas se recortan LUZ en los bordes que tocan otra pieza, asi la fuerza pasa solo por el cordon.
 Cada pieza y cada cordon queda como volumen propio (fragment). Ejes del STEP con origen en el cruce de ejes: X hacia afuera del puente, Y arriba, Z hacia la union central.
 Uso: python mesh.py <STEP> <NS-10a.json> <salida.med> <tamano en cordones> <tamano general>"""
 import json, sys
 import gmsh, numpy as np
 
 STEP, CAD, SAL, h, H = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5])
-LUZ, W, T = .5, 6.0, 6.35
+LUZ, W, T = .5, 6.35, 6.35                                              # W: cateto igual al espesor de la pieza mas delgada (D-146)
+WB = dict(PRATT=6.35, CRUZV=4.75, CRUZH=4.75)                             # cateto de cada barra con su chapa
 D = json.load(open(CAD)); O = np.array(D['nudo'])
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); gmsh.option.setNumber('Geometry.ToleranceBoolean', 5e-3); o = gmsh.model.occ
 P = {}                                                                  # nombre -> volumen
@@ -85,7 +86,7 @@ for q, z in (('a', 1), ('b', -1)):
     filete(f'w_LLAVE_col_{q}', (z * 6.35, -70, 40), (z * (W + 1), 0, 0), (0, 0, W), (0, -380, 0))
     zc = -196.83 if z > 0 else -203.17
     filete(f'w_RP_alma_{q}', (-3.25, -40, zc), (-W - 2, 0, 0), (0, 0, z * W), (0, 80, 0))
-    filete(f'w_RP_rala_{q}', (-60, -41, zc), (W, 0, 0), (0, 0, z * W), (0, 82, 0))
+    filete(f'w_RP_rala_{q}', (-60, -40.5, zc), (W, 0, 0), (0, 0, z * W), (0, 81, 0))
     for r, y in (('s', 1), ('i', -1)): filete(f'w_RP_ala_{r}_{q}', (-12, y * 49, zc), (0, -y * (W + 2), 0), (0, 0, z * W), (-47, 0, 0))
 
 
@@ -98,7 +99,7 @@ def dentro(p, pol):
 LARGOS = {}
 for tubo, chapa, i, B, ej, nor in (('PRATT', G9, 2, 80, (2, 1), 0), ('CRUZV', G1, 3, 50, (0, 1), 2), ('CRUZH', G5, 4, 50, (0, 2), 1)):
     u = np.array(D['barras'][i]['eje'])[list(ej)]; u /= np.linalg.norm(u); n = np.array([-u[1], u[0]]); pol = [[p[ej[0]], p[ej[1]]] for p in chapa]
-    s0 = D['barras'][i]['punta']
+    s0 = D['barras'][i]['punta']; W = WB[tubo]
     for l in (1, -1):
         S = np.arange(0, 400, .25)
         # rango sobre el eje donde estan la pared del tubo y el borde del cateto

@@ -89,13 +89,16 @@ def a_norma(k, v, n, sx, tipo):
 PARED = {'cordon_sup_G8': 'G8.filete_viga', 'cordon_lat_G5': 'G5.filete_viga', 'TI_lat_G5': 'G5.filete_col', 'col_G8': 'G8.filete_col', 'TI_sup_G3': 'G3.filete_viga', 'col_G3': 'G3.filete_col'}
 
 
-def pared_nm(res):
-    """Pared del tubo bajo chapa longitudinal con fuerza normal y momento en el plano de la chapa: interaccion lineal N/Rn + M/(Rn*L/4).
-    Rn*L/4 es el momento plastico de una linea de largo L con resistencia uniforme Rn/L. La norma no da el momento: es una interpretacion conservadora."""
+def pared_nm(res, t1=6.35):
+    """Pared del tubo bajo chapa longitudinal con fuerza normal y momento en el plano de la chapa: N/Rn + M/Mn (D-153).
+    Mn: AISC 360-22 K2.3 y J10.10, Manual AISC 15.a parte 9, ec. 9-32 (cara empotrada en sus bordes), phi = 1,00. Suma lineal: DG 24, ec. K3-20, por analogia."""
     out = {}
     for k, r in res.items():
         b = k.rstrip('+-')
-        if b in PARED: i, f = PARED[b].split('.'); M = abs(res[f'{i}{k[len(b):]}.{f}']['M'][2]) * 1e6; out[k + '.NM'] = dict(dcr=r['dcr'] + 4 * M / (r['N'] * r['Rn']), R=r['R'], M=M, N=r['N'])
+        if b in PARED:
+            i, f = PARED[b].split('.'); M = abs(res[f'{i}{k[len(b):]}.{f}']['M'][2]) * 1e6; W, L = r['B'], r['N']
+            Mn = r['t'] ** 2 * r['Fy'] / 4 * (2 * W / L + 4 * L / (W - t1) + 8 * (W / (W - t1)) ** .5) * L * r['Qf']
+            out[k + '.NM'] = dict(dcr=r['dcr'] + M / Mn, R=r['R'], M=M, N=L, Mn=Mn)
     return out
 
 

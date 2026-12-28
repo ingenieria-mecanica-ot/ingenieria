@@ -3,7 +3,7 @@
 **A VERIFICAR.** Cordones según D-146: cateto igual al espesor de la pieza más delgada, 6.35 mm entre piezas de 6.35 y 4.75 mm donde llega un tubo de 4.75. Alcance: acero elástico, sin contacto ni pretensado. Revisión independiente hecha el 28 dic; lo que marcó está corregido.
 
 **Conclusión, sólo a resistencia.** Ninguna lectura pasa de 1, con o sin momentos en las diagonales. Las lecturas de fatiga hechas tampoco (0.57 o menos), pero **la fatiga de la pared del larguero junto a la chapa de la diagonal no está verificada** (§ 6): el nudo no se puede dar por cerrado a fatiga.
-- **El mayor uso es 0.81: pared superior del larguero bajo la chapa de la diagonal,** con su fuerza y su momento. La memoria la verifica sólo con la fuerza (0.51); con el momento daría 0.75.
+- **El mayor uso es 0.63: pared superior del larguero bajo la chapa de la diagonal,** con su fuerza y su momento. La memoria la verifica sólo con la fuerza (0.51); con el momento daría 0.61.
 - **En los cordones y su metal base, con los dos cordones de cada chapa juntos (D-147), el mayor es 0.57:** chapa de la diagonal con su barra. La memoria da lo mismo.
 - **Leído cordón por cordón, el mayor es 0.96** (0.98 con momentos), en el metal base de la chapa de la diagonal contra el larguero. Se informa sólo como dato.
 - **La columna llega al larguero con un corte de 22 kN que la memoria no verifica.** Uso 0.31 en su cordón y 0.57 en la pared de la columna: verifica (§ 5.1).
@@ -41,14 +41,14 @@ El tamaño baja 1.41 veces entre una malla y la siguiente.
 
 En las filas «Cordones», la memoria toma el mayor entre el pico y 1.25 veces la media (factor de ductilidad); el FEA no aplica ese factor.
 
-La norma no da la resistencia de la pared con momento de una chapa longitudinal. Las filas «con el momento» usan una interacción lineal: fuerza entre Rn, más momento en el plano entre Rn·L/4 (momento plástico de una línea de largo L con resistencia uniforme). **Interpretación conservadora, aprobada (D-153):** entre dos estados resistentes la recta queda del lado seguro, y Rn·L/4 no cuenta la mayor resistencia de las puntas. No incluye el corte a lo largo de la cara ni la acción simultánea de las chapas vecinas. La memoria no hace esta verificación: toma el momento como nulo en la cara de la columna y en la de la transversal bajo la cruz horizontal (método de fuerza uniforme); bajo la cruz vertical sí lo tiene.
+Las filas «con el momento» suman la fuerza sobre su resistencia y el momento en el plano de la chapa sobre la suya (D-153). La resistencia a momento es la ec. 9-32 del Manual AISC 15.ª, parte 9 (pared de tubo rectangular con los bordes empotrados, φ = 1.00), a la que remite la AISC 360-22 en K2.3 y J10.10. La suma lineal es la ec. K3-20 de la AISC Design Guide 24, escrita para tubo contra tubo: **aplicarla a una chapa es una analogía.** No incluye el corte a lo largo de la cara ni la acción simultánea de las chapas vecinas. La memoria no hace esta verificación: toma el momento como nulo en la cara de la columna y en la de la transversal bajo la cruz horizontal (método de fuerza uniforme); bajo la cruz vertical sí lo tiene.
 
 ### Resistencia, diagonales y cruces sin momento (criterio de la memoria, D-107)
 
 | Verificación | Memoria | FEA, por grupo | FEA, cordón por separado |
 |---|---|---|---|
-| Pared del larguero bajo la chapa de la diagonal, con el momento | 0.75 | 0.81 | — |
-| Pared lateral del larguero bajo la chapa de la cruz horizontal, con el momento | 0.61 | 0.41 | — |
+| Pared del larguero bajo la chapa de la diagonal, con el momento | 0.61 | 0.63 | — |
+| Pared lateral del larguero bajo la chapa de la cruz horizontal, con el momento | 0.45 | 0.32 | — |
 | Pared del larguero bajo la transversal | 0.60 | 0.28 | — |
 | Chapa de la cruz horizontal: sección en la punta de la barra | 0.58 | 0.54 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la diagonal con su barra | 0.57 | 0.57 | 0.86 |
@@ -63,15 +63,15 @@ La norma no da la resistencia de la pared con momento de una chapa longitudinal.
 | Cordones, chapa de la diagonal con su barra | 0.30 | 0.30 | 0.46 |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la diagonal con la columna | 0.27 | 0.31 | 0.37 |
 | Pared de la columna bajo la chapa de la diagonal | 0.26 | 0.31 | — |
-| Pared de la columna bajo la chapa de la diagonal, con el momento | 0.26 | 0.44 | — |
+| Pared de la columna bajo la chapa de la diagonal, con el momento | 0.26 | 0.36 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la cruz vertical con la transversal | 0.26 | 0.24 | 0.39 |
 | Cordón de la columna con el larguero | 0.25 | 0.11 | — |
 | Cordones, chapa de la diagonal con la columna | 0.24 | 0.22 | 0.26 |
 | Cordón de la transversal con el larguero | 0.23 | 0.12 | — |
 | Pared de la transversal bajo la chapa de la cruz horizontal | 0.23 | 0.13 | — |
-| Pared de la transversal bajo la chapa de la cruz horizontal, con el momento | 0.23 | 0.39 | — |
+| Pared de la transversal bajo la chapa de la cruz horizontal, con el momento | 0.23 | 0.24 | — |
 | Cordones, chapa de la diagonal con el larguero | 0.23 | 0.23 | 0.51 |
-| Pared de la transversal bajo la chapa de la cruz vertical, con el momento | 0.21 | 0.19 | — |
+| Pared de la transversal bajo la chapa de la cruz vertical, con el momento | 0.15 | 0.15 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la cruz horizontal con la transversal | 0.21 | 0.38 | 0.46 |
 | Cordones, chapa de la cruz horizontal con el larguero | 0.18 | 0.17 | 0.31 |
 | Chapa de la cruz vertical: sección en la punta de la barra | 0.15 | 0.08 | — |
@@ -83,7 +83,7 @@ La norma no da la resistencia de la pared con momento de una chapa longitudinal.
 | Cordones, chapa de la cruz vertical con la columna | 0.09 | 0.14 | 0.19 |
 | Borde de la chapa, chapa de la diagonal con el larguero | 0.09 | 0.10 | — |
 | Pared de la columna bajo la chapa de la cruz vertical | 0.09 | 0.20 | — |
-| Pared de la columna bajo la chapa de la cruz vertical, con el momento | 0.09 | 0.33 | — |
+| Pared de la columna bajo la chapa de la cruz vertical, con el momento | 0.09 | 0.26 | — |
 | Cordones, chapa de la cruz vertical con su barra | 0.09 | 0.09 | 0.14 |
 | Borde de la chapa, chapa de la cruz horizontal con la transversal | 0.01 | 0.12 | — |
 
@@ -92,11 +92,11 @@ La norma no da la resistencia de la pared con momento de una chapa longitudinal.
 | Verificación | Memoria | FEA, por grupo | FEA, cordón por separado |
 |---|---|---|---|
 | Chapa de la diagonal: sección en la punta de la barra | 0.85 | 0.48 | — |
-| Pared del larguero bajo la chapa de la diagonal, con el momento | 0.73 | 0.78 | — |
+| Pared del larguero bajo la chapa de la diagonal, con el momento | 0.61 | 0.61 | — |
 | Pared del larguero bajo la transversal | 0.60 | 0.26 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la diagonal con su barra | 0.58 | 0.58 | 0.90 |
 | Chapa de la cruz horizontal: sección en la punta de la barra | 0.57 | 0.50 | — |
-| Pared lateral del larguero bajo la chapa de la cruz horizontal, con el momento | 0.56 | 0.40 | — |
+| Pared lateral del larguero bajo la chapa de la cruz horizontal, con el momento | 0.43 | 0.31 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la cruz vertical con la transversal | 0.54 | 0.18 | 0.31 |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la diagonal con el larguero | 0.53 | 0.49 | 0.98 |
 | Pared del larguero bajo la chapa de la diagonal | 0.51 | 0.47 | — |
@@ -111,13 +111,13 @@ La norma no da la resistencia de la pared con momento de una chapa longitudinal.
 | Cordones, chapa de la diagonal con el larguero | 0.28 | 0.26 | 0.52 |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la diagonal con la columna | 0.27 | 0.32 | 0.41 |
 | Pared de la columna bajo la chapa de la diagonal | 0.26 | 0.33 | — |
-| Pared de la columna bajo la chapa de la diagonal, con el momento | 0.26 | 0.45 | — |
+| Pared de la columna bajo la chapa de la diagonal, con el momento | 0.26 | 0.38 | — |
 | Cordón de la columna con el larguero | 0.25 | 0.11 | — |
-| Pared de la transversal bajo la chapa de la cruz vertical, con el momento | 0.25 | 0.14 | — |
+| Pared de la transversal bajo la chapa de la cruz vertical, con el momento | 0.16 | 0.13 | — |
 | Cordones, chapa de la diagonal con la columna | 0.24 | 0.23 | 0.29 |
 | Cordón de la transversal con el larguero | 0.23 | 0.11 | — |
 | Pared de la transversal bajo la chapa de la cruz horizontal | 0.23 | 0.14 | — |
-| Pared de la transversal bajo la chapa de la cruz horizontal, con el momento | 0.23 | 0.40 | — |
+| Pared de la transversal bajo la chapa de la cruz horizontal, con el momento | 0.23 | 0.25 | — |
 | Metal base (chapa o pared, la menor) junto a los cordones, chapa de la cruz horizontal con la transversal | 0.21 | 0.40 | 0.46 |
 | Cordones, chapa de la cruz horizontal con el larguero | 0.18 | 0.16 | 0.31 |
 | Cordones, chapa de la cruz horizontal con la transversal | 0.14 | 0.21 | 0.24 |
@@ -127,7 +127,7 @@ La norma no da la resistencia de la pared con momento de una chapa longitudinal.
 | Cordones, chapa de la cruz vertical con su barra | 0.09 | 0.10 | 0.17 |
 | Cordones, chapa de la cruz vertical con la columna | 0.09 | 0.19 | 0.22 |
 | Pared de la columna bajo la chapa de la cruz vertical | 0.09 | 0.18 | — |
-| Pared de la columna bajo la chapa de la cruz vertical, con el momento | 0.09 | 0.37 | — |
+| Pared de la columna bajo la chapa de la cruz vertical, con el momento | 0.09 | 0.27 | — |
 | Borde de la chapa, chapa de la cruz horizontal con la transversal | 0.01 | 0.12 | — |
 
 ### Fatiga (AISC 360-22, Apéndice 3)
@@ -259,7 +259,7 @@ En las caras de la columna hay una diferencia de criterio conocida: la memoria n
 - Segunda pasada de la revisión independiente, sobre lo corregido.
 - Causas de § 5.3.
 - Fuerza total por cordón, IDEA contra FEA (§ 4).
-- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico: 0.48 sólo con la fuerza, por norma, y 0.81 con el momento (D-153). A fatiga no está verificada.
+- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico: 0.48 sólo con la fuerza, por norma, y 0.63 con el momento (D-153). A fatiga no está verificada.
 
 ## 7. Cómo se repite
 Imágenes: `estados_post.py`, `post_campos.py` (LaurusFede) y `post_imagenes.py`; están en `imagenes/`.

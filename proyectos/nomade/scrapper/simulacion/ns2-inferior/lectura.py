@@ -20,9 +20,9 @@ CH['G4'] = ((0, 1), (-1, 1), (.61, .793), 25, 'w_CRUZV', ('w_G4_trans_a', 'w_G4_
 
 def cortes(x, con, pz, nom):
     """Cortes: {(chapa, corte): (s a lo largo, puntos 3D (n,3 en espesor), normal 3D, tangente 3D, espesor 3D)}."""
-    c = lambda n, ij, sg: x[np.unique(con[pz == nom.index(n)])][:, list(ij)] * sg; R = {}
+    c = lambda n, ij, sg: np.vstack([x[np.unique(con[pz == nom.index(k)])] for k in ([n] if isinstance(n, str) else n)])[:, list(ij)] * sg; R = {}      # n: un cordon o la lista de sus tramos
     for g, (ij, sg, u, mb, barra, bor, (eb, ec)) in CH.items():
-        u = np.array(u) / np.hypot(*u); SA, SV, SC = (1.5 * cateto(k) for k in (barra, *bor)); v = np.array([-u[1], u[0]]); e3 = np.setdiff1d(range(3), ij)[0]
+        u = np.array(u) / np.hypot(*u); SA, SV, SC = (1.5 * cateto(k if isinstance(k, str) else k[0]) for k in (barra, *bor)); v = np.array([-u[1], u[0]]); e3 = np.setdiff1d(range(3), ij)[0]
         a3 = lambda q: np.stack([(q[..., 0] * sg[0]) if k == ij[0] else (q[..., 1] * sg[1]) if k == ij[1] else np.zeros(q.shape[:-1]) for k in range(3)], -1)
         w = [c(f'{barra}_{k}_a', ij, sg) for k in 'pm']; s = np.vstack(w) @ u; s0, L = s.min(), np.ptp(s); esp = np.eye(3)[e3]
         cr, cc = c(bor[0], ij, sg), c(bor[1], ij, sg); med = lambda a, b, n: a + (np.arange(n) + .5) * (b - a) / n
@@ -45,7 +45,7 @@ def ubicar(P, X):
     assert m[r, j].min() > -.02, m[r, j].min(); return I[r, j], l[r, j]
 
 
-if __name__ == '__main__':
+def main():
     x, con, pz, nom, u, k = cargar(sys.argv[1], sys.argv[2]); nom = [str(n) for n in nom]; SEC = json.load(open(sys.argv[2] + '/secciones.json')); ORD = [g for g in SEC if g != 'RIEL_L']; N = 6 * len(ORD); assert len(u) == N
     pie = {n: np.unique(con[pz == i]) for i, n in enumerate(nom)}; vol = [i for i, n in enumerate(nom) if n.startswith('w_')]; X = x[con]
     zr = x[pie['RIEL']][:, 2].min(); fijo = pie['RIEL'][np.abs(x[pie['RIEL']][:, 2] - zr) < 1e-3]      # plano donde empieza la malla barrida del extremo fijo: ahi se lee la reaccion
@@ -64,3 +64,6 @@ if __name__ == '__main__':
     print('equilibrio con la reaccion: fuerza', np.abs(P + RE)[:3].max(), 'momento/1000 mm', np.abs(P + RE)[3:].max() / 1e3, '| cordones', len(IF), '| puntos', len(PT))
     np.savez_compressed(sys.argv[3], orden=ORD, R=RE, ifn=list(IF), IF=np.array(list(IF.values())), S=SG.astype('f4'), cortes=[f'{g}|{q}' for g, q in C], n=[len(c[0]) for c in C.values()],
                         s=np.concatenate([c[0] for c in C.values()]), ejes=np.array([c[2:] for c in C.values()]), PT=PT)
+
+
+if __name__ == '__main__': main()
