@@ -71,7 +71,7 @@ R['Fondo'] = caja((950, 1070), (-87, -82), (662, 842)); R['Diafragma'] = caja((1
 f = caja((1427.6, 1440.3), (-105, 144.35), (662, 842)).cut(caja((1427, 1441), (-106, 130), (683.3, 816.7)))
 R['Marco de punta'] = f
 R['Puerta de punta'] = caja((1440.3, 1459.35), (-95, 144.35), (662, 842))
-pu = [(z, y) for z in (672.65, 829.35) for y in (-60, 40, 125)]; bp = None
+pu = [(z, y) for z in (672.65, 829.35) for y in (-18, 50, 125)]; bp = None      # fila baja a más de 130 mm sobre el ala: deja libre la banda del taco del tope (64 a 120)
 for z, y in pu:
     q = cq.Workplane('YZ').circle(5).extrude(31.75).translate((1427.6, y, z)).union(cq.Workplane('YZ').circle(8).extrude(6.4).translate((1459.35, y, z))); bp = q if bp is None else bp.union(q)
     for k in ('Marco de punta', 'Puerta de punta'): R[k] = R[k].cut(cq.Workplane('YZ').circle(5).extrude(31.75).translate((1427.6, y, z)))

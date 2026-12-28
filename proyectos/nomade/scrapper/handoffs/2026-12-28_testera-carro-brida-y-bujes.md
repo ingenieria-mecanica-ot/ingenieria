@@ -16,6 +16,7 @@ Fede pasó el DXF `3D_F2T3_90_BH_HB5` (cargas del proyecto, `b161d792-6107-45cd-
 Revisión independiente de este ajuste: corregidos el origen del peso, los asientos del eje, la arandela de punta (Ø70) y las llaves (27 de chapa de 6 mm para el perno, 24 de boca abierta para la tuerca). Lo corregido no se volvió a revisar.
 Separador decimal del artefacto: punto (Fede, 28 dic). Lo convierte `construir.py`; las fuentes siguen con coma.
 Pasado al hilo de verificación del puente para la serie RISA final: lo aprobado no cambia el modelo V15; la tapa única de 6,35 y el peso del motor siguen en propuesta.
+Tope de fin de carrera (hilo Traslación, D-TR69): del eje de la rueda al frente hay 209,35 mm; la fila baja de M10 de la puerta subió a más de 130 mm sobre el ala para dejar libre el taco. Si Fede aprueba esta testera, avisar a Traslación: la rueda queda a 221 mm del final de la barra y se pierden 39 mm de recorrido por punta.
 ## Falta
 1. Visto bueno de Fede.
 2. Lentax por escrito: eje hueco con brida, carga y momento por agujero, lugar para las tuercas, arandela de la punta, peso y centro de gravedad (S-CR28, S-CR29).
