@@ -3,7 +3,7 @@
 **Hecho.** En G:, el redler frena en 520 y 723 mm al arrastrarlo en «Recorrido» y la tolva apoya en los largueros. Cambios, controles y respaldo: `cad-limites-carro/LEEME.md`.
 
 **Abierto.**
-1. «Tensores» abre con el error 2, de antes: rutas viejas a `C:\ingenieria\carro-v8`.
+1. Las 20 rutas viejas a `C:\ingenieria\carro-v8` se corrigieron en G:. Quedan 2 advertencias de superficies importadas en los dos modelos Lentax, y un código 2 en «Tensores» que sale solo por API.
 2. El tope es un ángulo fijo: si se mueven el bulón o los ojos del cilindro, se recalcula con `scripts/limite.py`.
 3. No se determinó por qué trababa el límite de distancia anterior.
 
