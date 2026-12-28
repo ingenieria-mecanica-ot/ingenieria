@@ -8,7 +8,7 @@ BREP, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(exist_ok=True)
 X0, Z0 = 1250., 750.
 def caja(x, y, z): return cq.Workplane('XY').box(x[1]-x[0], y[1]-y[0], z[1]-z[0], centered=False).translate((x[0], y[0], z[0]))
 def cil(d, z, x=X0, y=0.): return cq.Workplane('XY').circle(d/2).extrude(z[1]-z[0]).translate((x, y, z[0]))
-def agu(ws, r, z, n=6, d=13.5, a0=30):
+def agu(ws, r, z, n=6, d=13.5, a0=0):
     from math import cos, sin, radians
     for i in range(n): ws = ws.cut(cil(d, z, X0 + r*cos(radians(a0+i*360/n)), r*sin(radians(a0+i*360/n))))
     return ws
@@ -36,18 +36,18 @@ R['Lateral interior'] = lateral((670.6, 683.3)); R['Lateral exterior'] = lateral
 # caja, tapa, rodamiento y retén: mismas medidas desde la cara exterior de la pared; s = sentido hacia afuera
 def conjunto(n, s, p, paso):
     zz = lambda a, b: tuple(sorted((p + s*a, p + s*b)))
-    c = cil(200, zz(0, 14)).union(cil(149.8, zz(-29.9, 0))).cut(cil(120, zz(-15.9, 20))).cut(cil(108, zz(-17.9, 0))).cut(cil(95, zz(-40, 0)))
+    c = cil(200, zz(0, 14)).union(cil(149.8, zz(-29.9, 0))).cut(cil(120, zz(-16.9, 20))).cut(cil(108, zz(-18.9, 0))).cut(cil(95, zz(-40, 0)))
     R['Caja ' + n] = agu(c, 88, zz(0, 14))
     R['Rodamiento 22213 ' + n] = cil(120, zz(-15.9, 15.1)).cut(cil(65, zz(-40, 40)))
     R['Reten rueda ' + n] = cil(95, zz(-29.9, -19.9)).cut(cil(75, zz(-40, 40)))
-    t = cil(200, zz(14, 30)).cut(cil(120.4, zz(13, 15.6))).cut(cil(108, zz(13, 23 if not paso else 17)))
+    t = cil(200, zz(14, 30)).cut(cil(120.4, zz(13, 15.6))).cut(cil(108, zz(13, 26 if not paso else 17)))
     if paso: t = t.cut(cil(68, zz(0, 40))).cut(cil(90, zz(20, 30)))
     R['Tapa ' + n] = agu(t, 88, zz(14, 30))
     if paso: R['Reten del reductor'] = cil(90, zz(20, 30)).cut(cil(65, zz(0, 40)))
     b = None
     from math import cos, sin, radians
     for i in range(6):
-        x, y = X0 + 88*cos(radians(30 + 60*i)), 88*sin(radians(30 + 60*i)); q = cil(12, zz(-15, 30), x, y).union(cil(19, zz(30, 37.5), x, y)); b = q if b is None else b.union(q)
+        x, y = X0 + 88*cos(radians(60*i)), 88*sin(radians(60*i)); q = cil(12, zz(-15, 30), x, y).union(cil(19, zz(30, 37.5), x, y)); b = q if b is None else b.union(q)
     R['Bulones M12 ' + n] = b
 conjunto('interior', -1, 670.6, False); conjunto('exterior', 1, 832.6, True)
 # cajon
@@ -58,12 +58,17 @@ R['Tapa superior'] = caja((950, 1427.6), (138, 144.35), (662, 842))
 R['Fondo'] = caja((950, 1070), (-87, -82), (662, 842)); R['Diafragma'] = caja((1067, 1071.8), (-82, 138), (670.6, 832.6))
 f = caja((1427.6, 1440.3), (-105, 144.35), (662, 842)).cut(caja((1427, 1441), (-106, 130), (683.3, 816.7)))
 R['Marco de punta'] = f
-R['Puerta de punta'] = caja((1440.3, 1456.2), (-95, 144.35), (662, 842))
+R['Puerta de punta'] = caja((1440.3, 1459.35), (-95, 144.35), (662, 842))
+pu = [(z, y) for z in (672.65, 829.35) for y in (-60, 40, 125)]; bp = None
+for z, y in pu:
+    q = cq.Workplane('YZ').circle(5).extrude(31.75).translate((1427.6, y, z)).union(cq.Workplane('YZ').circle(8).extrude(6.4).translate((1459.35, y, z))); bp = q if bp is None else bp.union(q)
+    for k in ('Marco de punta', 'Puerta de punta'): R[k] = R[k].cut(cq.Workplane('YZ').circle(5).extrude(31.75).translate((1427.6, y, z)))
+R['Bulones de la puerta'] = bp
 R['Barrevias'] = caja((1433.9, 1440.3), (-125, -45), (690, 810)).cut(caja((1433, 1441), (-126, -97), (719, 781)))
 # antivuelco: placa roscada interior, suplemento, garra
 R['Placa roscada antivuelco'] = caja((790, 1030), (-75, 115), (807.2, 832.6)); 
 R['Suplemento antivuelco'] = caja((790, 1030), (-75, 115), (837.4, 842.2))
-R['Garra'] = caja((780, 1040), (-179, 130), (842.2, 858)).union(caja((780, 1040), (-195, -179), (785, 858)))
+R['Garra'] = caja((780, 1040), (-179, 130), (842.2, 858)).union(caja((780, 1040), (-195, -179), (785, 866)))
 bol = None
 for x, y in itertools.product((830, 990), (-45, 85)):
     b = cil(20, (809, 858), x, y).union(cil(33, (858, 871), x, y)); bol = b if bol is None else bol.union(b)
@@ -78,7 +83,7 @@ R['Tapa superior'] = R['Tapa superior'].union(caja((700, 950), (138, 144.35), (6
 R['Brida de la diagonal'] = caja((993, 1213), (144.35, 172.95), (668, 832))
 # reductor colgado del eje y brazo de reacción
 R['Motorreductor'] = [s for s in col('LENTAX') if s.BoundingBox().xmin > 0]
-R['Brazo de reaccion'] = caja((1070, 1380), (-153, -137.2), (880, 1075)); R['Oreja del brazo'] = caja((1060, 1072.7), (-82, 60), (842, 925)).union(caja((1060, 1110), (-94.7, -82), (842, 925)))
+R['Brazo de reaccion'] = caja((1070, 1380), (-153, -137.2), (880, 1075)); R['Oreja del brazo'] = caja((1060, 1072.7), (-82, 60), (837.4, 925)).union(caja((1050, 1110), (-94.7, -82), (837.4, 925)))
 # vía: barra 2 1/4 y HEB 120
 via = {'Barra': caja((700, 1500), (-157.15, -100), (Z0-28.575, Z0+28.575)),
        'HEB 120': caja((700, 1500), (-168.15, -157.15), (690, 810)).union(caja((700, 1500), (-266.15, -168.15), (746.75, 753.25))).union(caja((700, 1500), (-277.15, -266.15), (690, 810)))}
