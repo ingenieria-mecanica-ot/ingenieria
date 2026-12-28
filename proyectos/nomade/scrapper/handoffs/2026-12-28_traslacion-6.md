@@ -13,3 +13,7 @@ Con las reacciones de V22 y equilibrio de cada testera al mover los apoyos, la r
 2. Tope del carro: taco de poliuretano 120 × 56 × 25 con 2 M10, solo almohadilla (D-TR69, S-057 cerrado). Memoria y plano reemitidos con punto decimal. Las corridas de RISA las hace siempre Claude, con permiso de Fede. Las V25 no se corren por separado: el hilo de verificación del puente corre una sola serie V26 = V25 + tubos a 0.93.
 3. Garra del carro: la fijación depende de la testera propia del carro (PR 60).
 4. En «Vías de rodadura» del artefacto, la comparación vieja de opciones de vía todavía menciona 10,6 kN de levantamiento.
+
+## Al aprobarse la testera propia del carro (PR 60)
+- El eje de la rueda queda a 209.35 mm de la cara de la puerta de punta (hoy 170, DRS 200). En `tope-fin-carro/rev-0`: L_CARC, posición de la rueda (182 pasa a 221 mm), figura, textos «carcasa DRS 200», plano y artefacto. La fuerza no cambia.
+- Se pidió subir la fila baja de bulones M10 de la puerta por encima de 130 mm sobre el ala, fuera de la banda del taco (64 a 120 mm).
