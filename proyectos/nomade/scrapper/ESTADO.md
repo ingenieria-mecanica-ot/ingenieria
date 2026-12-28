@@ -97,7 +97,7 @@
 
 ## 8. Cintas (solo CAD)
 
-- 10.07 - CT Móvil y 10.08 - CT Colectora (D-CR23): en curso el rearmado y el pase a la carpeta nueva de G:.
+- 10.07 - CT Móvil y 10.08 - CT Colectora (D-CR23): **en G:** desde el 25 dic, en `10.07 y 10.08 - Cintas\V_Actual`, controladas (`cintas-relevamiento/CINTAS-ORDENADAS.md`). El puente no se tocó: sigue cargando las cintas de Sur Técnica.
 - **A definir:** agujeros corridos y faltantes de la CT Móvil, patas de los tramos 6 y 7 y medidas de la bulonería de la CT Colectora.
 
 ## 9. Ideas y opciones en pausa
