@@ -1,6 +1,7 @@
 # Modelos de IDEA StatiCa del puente y del carro: resultados y comparación con las memorias
 
 **Estado:** a verificar. La revisión independiente se hizo el 25 dic; sus correcciones se aplicaron, sin segunda pasada. Calculado el 25 dic 2026 con IDEA StatiCa Connection 26.1.1.2809, AISC 360-22 LRFD.
+**CORDONES A REHACER (28 dic 2026):** IDEA guarda la garganta y estos modelos llevan el cateto cargado en ese campo: el cordón calculado es 1,41 veces más grande que el pedido y los usos de soldadura salen bajos, del lado inseguro. En el puente viene de los modelos de partida (garganta de 6 = cateto de 8,5, confirmado con los reportes). En el carro viene de `armar_carro.py` y `bridas.py`, ya corregidos. No usar los porcentajes de soldadura hasta recalcular con V24.
 **CONTIENE SUPUESTOS A VERIFICAR:** ver «Diferencias con la obra».
 
 ## Qué se compara

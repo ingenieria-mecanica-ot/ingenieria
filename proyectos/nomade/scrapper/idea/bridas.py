@@ -37,7 +37,7 @@ def cordon(C, nombre, a, contra, cateto, plantilla):
     for cara in ([1] if contra[0] == 'o' else [0, 1, 2, 3, 4]):
         q = json.loads(json.dumps(plantilla)); q.pop('id', None); q['name'] = nombre; q['placement'] = 'edgeToSurface'; q['firstMemberOrPlate'] = dict(operationId=a, plateSubIndex=1); q['firstPlateEdgeIndex'] = [1]
         q['secondMemberOrPlate'] = dict(operationId=contra[1], plateSubIndex=1) if contra[0] == 'o' else dict(memberId=contra[1], plateSubIndex=cara)
-        q['weld'].update(size=cateto / 1e3, type='doubleFillet')
+        q['weld'].update(size=cateto / 1e3 * api.GARG, type='doubleFillet')
         if ids.get(nombre): q['id'] = ids[nombre]
         r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); ids[nombre] = r['operation']['id']
         if r['addedWithoutIssues']: print('   ', nombre, 'cara', cara, 'ok'); return
@@ -58,7 +58,7 @@ def largos(C, nombres):
 def despues(C, nombre):
     ids.clear(); W = api.req('GET', C + '/operations/weld')
     for q in W:                                                          # base roscada contra la testera: 8 mm en las tres bridas
-        if q['weld']['size'] == .012: q['weld']['size'] = .008; api.req('PUT', C + '/operations/weld', q)
+        if q['weld']['size'] == .012: q['weld']['size'] = .008 * api.GARG; api.req('PUT', C + '/operations/weld', q)
     if nombre == 'Extremo superior con refuerzo':                        # la importacion pierde el corte con filete de la chapa del refuerzo contra el ala del riel
         pl = {q['name']: q['id'] for q in api.req('GET', C + '/operations/stiffening-plate')}; m = {q['name']: q['id'] for q in api.req('GET', C + '/members')}
         cordon(C, 'W RP/Larguero HEB', pl['RP'], ('m', m['Larguero HEB']), 6, next(q for q in W if 'GussetP' in q['name']))
@@ -68,13 +68,13 @@ def despues(C, nombre):
         for ind in ((1, 3, 5, 7), (2, 4, 6, 8), (1, 2, 3, 4)):               # con las esquinas en arco solo se cuentan los cuatro lados rectos
             for vuelta in (0, 1):                                        # la segunda vuelta limpia los choques pasajeros de la primera
                 for i, n in enumerate(g):
-                    q = next(q for q in W if q['name'] == n); q['firstPlateEdgeIndex'] = [ind[i]]; q['weld'].update(type='filletFront', size=.008); r = api.req('PUT', C + '/operations/weld', q)
+                    q = next(q for q in W if q['name'] == n); q['firstPlateEdgeIndex'] = [ind[i]]; q['weld'].update(type='filletFront', size=.008 * api.GARG); r = api.req('PUT', C + '/operations/weld', q)
             L = largos(C, g)
             if len(L) == 4 and min(L.values()) > .1: print('    base-testera', {k: round(v * 1e3) for k, v in L.items()}); break
         else: print('    base-testera SIN CERRAR', L)
     pl = {q['name']: q for q in api.req('GET', C + '/operations/stiffening-plate')}; m = {q['name']: q['id'] for q in api.req('GET', C + '/members')}
     pratt = next(n for n in ('GUSS1', 'GUSS2') if abs(pl[n]['positioning']['coordinateSystem']['zAxis']['x']) > .99)
-    q = next(q for q in W if q['name'].startswith(pratt) and 'GeneralPlate' in q['name']); q['weld']['size'] = .008; api.req('PUT', C + '/operations/weld', q)
+    q = next(q for q in W if q['name'].startswith(pratt) and 'GeneralPlate' in q['name']); q['weld']['size'] = .008 * api.GARG; api.req('PUT', C + '/operations/weld', q)
     tipo = next(q for q in W if q['name'].startswith('GUSS1') and 'GeneralPlate' in q['name'])
     # nervios del CAD bajo la columna de la cruz vertical y la chapa del saliente (65 x 65 x 12,7)
     cruz = next(n for n in ('GUSS3', 'GUSS4') if abs(pl[n]['positioning']['coordinateSystem']['zAxis']['z']) < .01 and abs(pl[n]['positioning']['coordinateSystem']['zAxis']['y']) > .99)

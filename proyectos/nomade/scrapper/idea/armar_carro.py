@@ -24,7 +24,7 @@ def poner(C, kind, q):
 
 
 def corte(C, nombre, barra, por, cateto=0, **k):
-    q = json.loads(json.dumps(PL['cut'][0])); q.pop('id'); wd = dict(q['websWeld'], size=cateto / 1e3, type='filletFront'); q.update(name=nombre, member=dict(kind='member', memberId=barra), cutBy=por, websWeld=wd, flangesWeld=dict(wd), **k)
+    q = json.loads(json.dumps(PL['cut'][0])); q.pop('id'); wd = dict(q['websWeld'], size=cateto / 1e3 * api.GARG, type='filletFront'); q.update(name=nombre, member=dict(kind='member', memberId=barra), cutBy=por, websWeld=wd, flangesWeld=dict(wd), **k)
     return poner(C, 'cut', q)
 
 
@@ -39,7 +39,7 @@ def detalles(P, C, g, I, chs, pco):
         for k in range(1, 5):                                                # el indice de borde se cuenta entre los que pueden tocar la pared elegida: la base da 4 sobre el ala; el diafragma, 1 por pared
             for cara in ((1, 2, 3, 4, 0) if c['aporte'] == 'filletFront' else (k - 1,)):
                 q = json.loads(json.dumps(pco)); q.pop('id', None); n = f"W {c['nombre']}/Testera {k}"; q.update(name=n, placement='edgeToSurface', firstMemberOrPlate=dict(operationId=chs[c['nombre']], plateSubIndex=1), firstPlateEdgeIndex=[k if c['aporte'] == 'filletFront' else 1], secondMemberOrPlate=dict(memberId=I['Testera']['id'], plateSubIndex=cara), secondPlateEdgeIndex=1)
-                q['weld'].update(size=.005, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
+                q['weld'].update(size=.005 * api.GARG, type=c['aporte']); q.update({'id': bridas.ids[n]} if n in bridas.ids else {}); r = api.req('PUT' if 'id' in q else 'POST', C + '/operations/weld', q); bridas.ids[n] = r['operation']['id']
                 if r['addedWithoutIssues']: print('   ', n, 'cara', cara, 'ok'); break
             else: print('   ', n, 'SIN CORDON', r['issues'])
     for a, b in g.get('contactos', []):

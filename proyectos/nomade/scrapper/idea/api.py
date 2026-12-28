@@ -4,6 +4,8 @@ import json, os, urllib.error, urllib.request, uuid
 B = os.environ.get('IDEA_URL', 'http://localhost:5055') + '/api/5'
 CID = urllib.request.urlopen(B + '/clients/connect-client', timeout=60).read().decode().strip().strip('"')
 
+GARG = 2 ** -.5      # IDEA guarda la garganta en 'size', no el cateto: size = cateto * GARG
+
 
 def req(m, p, body=None, raw=False, hdr=None, data=None, t=115):
     h = {'ClientId': CID, **(hdr or {})}
