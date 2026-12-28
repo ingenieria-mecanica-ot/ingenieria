@@ -1,3 +1,4 @@
+# NO VIGENTE: esta memoria y su PDF son del montaje anterior; rige numeros.py hasta rehacerla.
 """Memoria en formato C del cabezal de la testera del carro. Números: numeros.py. Uso: python3 calc.py"""
 import sys
 from pathlib import Path

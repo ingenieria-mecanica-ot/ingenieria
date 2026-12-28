@@ -15,9 +15,10 @@ D, L, D_CUB, D_ROD, D_PUN = 200., 161.2, 80., 65., 50.
 Z_INT, Z_RUE, Z_EXT = 671., 750., 832.2                          # centros de rodamientos y de rueda
 D_ESP, L_ESP, PCD, N_M12 = 150., 12.5, 176., 4                    # espiga y bulones de la caja: 0°, 60°, 120° y 180°; abajo está la ranura en U
 T_LAT, Y_TAPA, D_CORTE, T_ALMA = 12.7, 138., 220., 4.8            # lateral más fino, borde superior, recorte del alma
-P_MOT = 101 * 9.81e-3                                             # peso del motorreductor, kN
+M_RED, M_BRI = 101., 10.4                                        # kg: masa del motorreductor en el CAD V3 (carro/testera_final.py); el catálogo 622 da 55 + 23,5 = 78,5. Brida: volumen del DXF en fundición. El brazo 320,2 es el del CAD V8 corrido 8 mm, no del DXF
+P_MOT = (M_RED + M_BRI) * 9.81e-3                                             # peso del motorreductor, kN
 # motorreductor: peso en voladizo sobre el eje y fuerza de los bujes por la desalineación que queda (la cupla no carga al eje)
-G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, 266.8 + 45.4, 150., 8.9, 15., 871.9 - 832.2, .15   # buje 32 x 56 x 55/50 (Mädler 685325650P): 15 kN y 8,9 kN/mm, +-20 %
+G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, (M_RED * 320.2 + M_BRI * 88.8) / (M_RED + M_BRI), 150., 8.9, 15., 871.9 - 832.2, .15   # buje 32 x 56 x 55/50 (Mädler 685325650P): 15 kN y 8,9 kN/mm, +-20 %
 MU = .25                                                          # ISO 5049-1 3.3.4
 T_PLACA = 9550 * 1.5 / 1420 * 44.23 * 1e-3 * 1e3                  # kN·mm
 TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)
@@ -150,7 +151,7 @@ gT = mx(lambda f: f['T'] / f['nu']); T_PAT = gT['T'] / gT['nu']
 FY41 = 600.                                                     # SAE 4140 bonificado (S-CR27); largo útil sin las puntas redondas
 S_CHR = T_PAT / (D_CUB / 2) * 1e3 / (6. * 55.); chk('Chaveta de la rueda 20 × 12 × 75: aplastamiento', gT, S_CHR, .5 * FY41, 'MPa', FY41, 1.)
 F_CH0 = T_PAT / (D_PUN / 2)
-S_CH = F_CH0 * 1e3 / (3.5 * 91.); chk('Chaveta del reductor 14 × 9 × 200: aplastamiento', gT, S_CH, .5 * FY41, 'MPa', FY41, 1.)   # solo donde la parte recta cae en los dos asientos de 65 del eje hueco: 46 + 45
+S_CH = F_CH0 * 1e3 / (3.5 * 96.); chk('Chaveta del reductor 14 × 9 × 200: aplastamiento', gT, S_CH, .5 * FY41, 'MPa', FY41, 1.)   # solo donde la parte recta cae en los dos asientos de 68 del eje hueco (DXF): 51 + 45
 # --- tapa: empuje lateral sobre el aro exterior, anillo en voladizo de Ø120 a Ø176
 M_TA = gH['H'] / (pi * 120.) * 28. * 1e3; MN_TA = FY * 16.**2 / 4; chk('Tapa de la caja: empuje lateral', gH, M_TA, .9 * MN_TA, 'N·mm/mm', MN_TA)
 C_, C0, HV = 221., 230., 40000.

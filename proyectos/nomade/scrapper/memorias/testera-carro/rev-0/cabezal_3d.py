@@ -5,7 +5,7 @@ Uso: python3 cabezal_3d.py <carpeta con los .brep de la testera V8> <carpeta de 
 import sys, glob, itertools
 from math import cos, sin, radians
 from pathlib import Path
-import cadquery as cq
+import numpy as np, cadquery as cq
 BREP, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(exist_ok=True)
 X0, Z0 = 1250., 750.
 def caja(x, y, z): return cq.Workplane('XY').box(x[1]-x[0], y[1]-y[0], z[1]-z[0], centered=False).translate((x[0], y[0], z[0]))
@@ -26,10 +26,10 @@ def chav(x, y, z): return caja((X0 - x/2, X0 + x/2), y, z)
 CH_R = chav(20, (34, 46), (712.5, 787.5))
 def redonda(b, y, z):                                            # chaveta de puntas redondas, eje z
     return caja((X0 - b/2, X0 + b/2), y, (z[0] + b/2, z[1] - b/2)).union(cq.Workplane('XZ').circle(b/2).extrude(y[0] - y[1]).translate((X0, y[0], z[0] + b/2))).union(cq.Workplane('XZ').circle(b/2).extrude(y[0] - y[1]).translate((X0, y[0], z[1] - b/2)))
-CH_A = redonda(14, (19.5, 28.5), (935, 1135))
+CH_A = redonda(14, (19.5, 28.5), (938, 1138))
 base = cil(65, (648, 708.5)).union(cil(80, (708.5, 792.5))).union(cil(88, (792.5, 797.5))).union(cil(75, (797.5, 816.7)))
 base = base.cut(cil(70, (652.85, 655.5)).cut(cil(62, (652, 656)))).cut(CH_R)
-R['Eje'] = base.union(cil(65, (816.7, 923))).union(cil(50, (923, 1143))).cut(cil(14, (1107, 1147))).cut(CH_A)
+R['Eje'] = base.union(cil(65, (816.7, 926))).union(cil(50, (926, 1146))).cut(cil(14, (1110, 1150))).cut(CH_A)
 R['Chaveta de la rueda'] = CH_R; R['Chaveta del reductor'] = CH_A
 R['Seeger'] = cil(76, (652.9, 655.4)).cut(cil(62, (652, 656)))
 R['Separador interior'] = cil(75, (686.5, 707.5)).cut(cil(65, (680, 710)))
@@ -100,24 +100,24 @@ u_ = lambda a, b: b if a is None else a.union(b)
 for x, y in PF:
     pl = pl.cut(cil(70, (830, 870), X0+x, y)); ca = u_(ca, cil(70, (843.75, 897), X0+x, y).cut(cil(56, (830, 900), X0+x, y)))
     bg = u_(bg, cil(56, (846.9, 896.9), X0+x, y).union(cil(40, (844.4, 899.4), X0+x, y)).cut(cil(32, (830, 910), X0+x, y)))
-    pe = u_(pe, cil(32, (846, 912), X0+x, y).cut(caja((X0+x-20, X0+x+20), (y+13.5, y+20), (901, 911))).cut(caja((X0+x-20, X0+x+20), (y-20, y-13.5), (901, 911))).union(cil(16, (912, 948), X0+x, y))); tb = u_(tb, cil(30, (928, 931), X0+x, y).union(cil(26, (931, 945.8), X0+x, y)).cut(cil(16, (927, 947), X0+x, y)))
+    pe = u_(pe, cil(32, (846, 912), X0+x, y).cut(caja((X0+x-20, X0+x+20), (y+13.5, y+20), (900, 911))).cut(caja((X0+x-20, X0+x+20), (y-20, y-13.5), (900, 911))).union(cil(16, (912, 950), X0+x, y))); tb = u_(tb, cil(30, (930, 933), X0+x, y).union(cil(26, (933, 947.8), X0+x, y)).cut(cil(16, (929, 949), X0+x, y)))
 for x, y in PB:
     pl = pl.cut(cil(17.5, (830, 870), X0+x, y)); bb = u_(bb, cil(16, (819, 859.65), X0+x, y).union(cil(30, (859.65, 862.65), X0+x, y)).union(cil(24, (862.65, 872.65), X0+x, y)))
     R['Lateral exterior'] = R['Lateral exterior'].cut(cil(14, (810, 840), X0+x, y)); R['Alma exterior'] = R['Alma exterior'].cut(cil(17.5, (830, 840), X0+x, y))
 su = caja((X0+130, X0+177.6), (-68, 48), (837.4, 843.75)).union(caja((X0-177.6, X0-130), (-68, 48), (837.4, 843.75)))
 for x, y in PB: su = su.cut(cil(17.5, (830, 860), X0+x, y))
 R['Suplementos de la placa'] = su; R['Placa porta-bujes'] = pl; R['Casquillos'] = ca; R['Bujes de goma'] = bg; R['Pernos'] = pe; R['Tuercas M16 de los pernos'] = tb; R['Bulones M16 de la placa'] = bb
-# brida: disco macizo atornillado al resalte de la carcasa; forma del DXF 3D_F3T2_90_BH_HB5 de Lentax con las medidas del F2T (622 pág. 48: a1 350, B1 250, R1 300, c1 16, Y 16)
-br = cil(350, (912, 928)).union(cil(249.8, (907, 912))).union(cil(200, (928, 929))).cut(cil(232, (900, 917))).cut(cil(90, (890, 930)))
+# brida: sólido simple con las medidas del DXF 3D_F2T3_90_BH_HB5 de Lentax (para el STEP y las interferencias; la malla real está en MOTOR)
+br = cil(350, (912, 930)).union(cil(250, (907, 932))).cut(cil(235, (900, 917))).cut(cil(90, (890, 940)))
+for a in range(30, 390, 60): br = br.union(cil(19, (912.3, 924), X0 + 70*cos(radians(a)), 70*sin(radians(a))))
 for x, y in PF: br = br.cut(cil(18, (890, 930), X0+x, y))
 R['Brida del reductor'] = br
-R['Tornillo M16 de la punta'] = cil(60, (1153, 1161)).union(cil(16, (1111, 1161))).union(cil(24, (1161, 1171)))
-DZ = 907 + 16 - 877.6                                            # corrimiento de la carcasa: Lentax 622 pág. 48, Y 16 entre la punta del centraje y el eje hueco; así el resalte (z 883,6 en el CAD) apoya en la brida
+R['Tornillo M16 de la punta'] = cil(70, (1156, 1164)).union(cil(16, (1114, 1164))).union(cil(24, (1164, 1174)))
 # vía: barra 2 1/4 y HEB 120
 via = {'Barra': caja((700, 1500), (-157.15, -100), (Z0-28.575, Z0+28.575)),
        'HEB 120': caja((700, 1500), (-168.15, -157.15), (690, 810)).union(caja((700, 1500), (-266.15, -168.15), (746.75, 753.25))).union(caja((700, 1500), (-277.15, -266.15), (690, 810)))}
 sh = {k: (v if isinstance(v, list) else [v.val()]) for k, v in {**R, **via}.items()}
-MOTOR = [s for s in col('LENTAX') if s.BoundingBox().xmin > 0]    # malla de Lentax: se controla con vértices, abajo
+MOTOR = np.load(BREP / 'lentax.npz')                             # malla del DXF del F2T3 con brida, ya en posición: dxf_a_malla.py
 def vol(a, b):
     ba, bb = a.BoundingBox(), b.BoundingBox()
     if ba.xmin >= bb.xmax or bb.xmin >= ba.xmax or ba.ymin >= bb.ymax or bb.ymin >= ba.ymax or ba.zmin >= bb.zmax or bb.zmin >= ba.zmax: return 0.
@@ -135,14 +135,14 @@ if __name__ == '__main__':
         ch = {(k, c) for dx in range(0, 420, 10) for k in RUE for c in CAJ if c != 'Barrevias' and sum(vol(p.translate((dx, -alza, 0)), q) for p in sh[k] for q in sh[c]) > 1}
         print('sale por la punta con', alza, ch or 'libre')
     # carcasa del reductor contra las piezas del montaje y del cajón
-    V = [v for m in MOTOR for v in m.tessellate(1., .5)[0]]; n = {}
+    V = np.vstack([MOTOR['v'], MOTOR['v'][MOTOR['f']].mean(1)]); n = {}     # vértices y centros de triángulo
     for k in sh:
-        if k in ('Eje', 'Chaveta del reductor', 'Brida del reductor'): continue
+        if k == 'Brida del reductor': continue
         for s_ in sh[k]:
-            b_ = s_.BoundingBox(); P = [v for v in V if b_.xmin+.3 < v.x < b_.xmax-.3 and b_.ymin+.3 < v.y < b_.ymax-.3 and b_.zmin+.3 < v.z+DZ < b_.zmax-.3]
-            c_ = sum(s_.isInside(cq.Vector(v.x, v.y, v.z+DZ), .2) for v in P[::max(1, len(P)//200)])
+            b_ = s_.BoundingBox(); P = V[((V > [b_.xmin+.3, b_.ymin+.3, b_.zmin+.3]) & (V < [b_.xmax-.3, b_.ymax-.3, b_.zmax-.3])).all(1)]
+            c_ = sum(s_.isInside(cq.Vector(*map(float, v)), .3) for v in P[::max(1, len(P)//400)])
             if c_: n[k] = c_
-    print('vértices de la carcasa dentro de piezas', n, '| carcasa detrás de la brida: z mín a menos de 20 mm de cada tornillo', [round(min((v.z+DZ for v in V if (v.x-X0-x)**2+(v.y-y)**2 < 400 and v.z+DZ > 928), default=0)-928) for x, y in PF], '| z máx', round(max(v.z for v in V)+DZ))
+    print('puntos de la malla de Lentax dentro de piezas', n, '| detrás de la brida, primera cara de la carcasa a menos de 15 mm de cada perno', [round(float(V[(np.hypot(V[:, 0]-X0-x, V[:, 1]-y) < 15) & (V[:, 2] > 932)][:, 2].min()), 1) for x, y in PF], '| z máx', V[:, 2].max())
     print('pesos', {k: round(sum(s.Volume() for s in v)*7.85e-6, 1) for k, v in sh.items() if k not in via})
 if __name__ == '__main__':
     asm = cq.Assembly(name='Cabezal de la testera del carro')     # sin el motorreductor: está en el CAD y pesa 50 MB
@@ -152,6 +152,7 @@ if __name__ == '__main__':
     import json
     M = {}
     for k, v in sh.items():
+        if k == 'Brida del reductor': continue                   # en el visor va la malla real
         vs, ts = [], []
         for q in v:
             p, t = q.tessellate(.25, .25); o = len(vs) // 3
