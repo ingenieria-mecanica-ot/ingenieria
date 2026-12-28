@@ -41,7 +41,7 @@ El tamaño baja 1.41 veces entre una malla y la siguiente.
 
 En las filas «Cordones», la memoria toma el mayor entre el pico y 1.25 veces la media (factor de ductilidad); el FEA no aplica ese factor.
 
-La norma no da la resistencia de la pared con momento de una chapa longitudinal. Las filas «con el momento» usan una interacción lineal: fuerza entre Rn, más momento en el plano entre Rn·L/4 (momento plástico de una línea de largo L con resistencia uniforme). **Interpretación conservadora, a confirmar (S-ID7):** entre dos estados resistentes la recta queda del lado seguro, y Rn·L/4 no cuenta la mayor resistencia de las puntas. No incluye el corte a lo largo de la cara ni la acción simultánea de las chapas vecinas. La memoria no hace esta verificación: toma el momento como nulo en la cara de la columna y en la de la transversal bajo la cruz horizontal (método de fuerza uniforme); bajo la cruz vertical sí lo tiene.
+La norma no da la resistencia de la pared con momento de una chapa longitudinal. Las filas «con el momento» usan una interacción lineal: fuerza entre Rn, más momento en el plano entre Rn·L/4 (momento plástico de una línea de largo L con resistencia uniforme). **Interpretación conservadora, aprobada (D-153):** entre dos estados resistentes la recta queda del lado seguro, y Rn·L/4 no cuenta la mayor resistencia de las puntas. No incluye el corte a lo largo de la cara ni la acción simultánea de las chapas vecinas. La memoria no hace esta verificación: toma el momento como nulo en la cara de la columna y en la de la transversal bajo la cruz horizontal (método de fuerza uniforme); bajo la cruz vertical sí lo tiene.
 
 ### Resistencia, diagonales y cruces sin momento (criterio de la memoria, D-107)
 
@@ -259,7 +259,7 @@ En las caras de la columna hay una diferencia de criterio conocida: la memoria n
 - Segunda pasada de la revisión independiente, sobre lo corregido.
 - Causas de § 5.3.
 - Fuerza total por cordón, IDEA contra FEA (§ 4).
-- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico: 0.48 sólo con la fuerza, por norma, y 0.81 con el momento, por interpretación. A fatiga no está verificada.
+- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico: 0.48 sólo con la fuerza, por norma, y 0.81 con el momento (D-153). A fatiga no está verificada.
 
 ## 7. Cómo se repite
 Imágenes: `estados_post.py`, `post_campos.py` (LaurusFede) y `post_imagenes.py`; están en `imagenes/`.

@@ -45,7 +45,7 @@
 | NC-11 | 16 | 75.0 | — | 0.00 | 0.33 |
 | NC-12 | 17 | 53.0 | — | 0.00 | 1.01 a fatiga: no verifica |
 | NC-13 | 19 | 74.2 | — | 0.00 | 0.40 |
-| NC-14 (pivote del redler) | **18: no verifica.** IDEA llega a aplicar el 84.0 % de la carga (LC14) | 86.6 | — | 86.5, límite 5 | 5.43 en la placa EN2 (no modelada), 2.79 en la placa EN1 y 1.06 a fatiga: no verifica |
+| NC-14 (pivote del redler) ² | **18: no verifica.** IDEA llega a aplicar el 86.7 % de la carga | 81.2 | — | No verifica | 5.43 en la placa EN2 (no modelada), 2.79 en la placa EN1 y 1.06 a fatiga: no verifica |
 | NC-15 | 5 | 75.2 | — | 0.00 | 0.43 |
 | NC-16 | 12 | 87.9 | — | 2.95 | 0.57 |
 | NC-17 (apoyo del pistón) ² | 15 | 76.3 | — | 4.85 | 0.78 |
@@ -57,7 +57,7 @@
 
 ¹ IDEA marca además un aviso de detalle en las soldaduras (medidas mínimas o máximas), no de resistencia. No informa el cordón. Causas probables, sin confirmar: el filete de 5 mm sobre el diafragma de 4.76 mm en las bridas del carro, y el cordón de 10 mm de largo de la chapa RP en el extremo superior.
 
-² La deformación plástica es del tramo macizo auxiliar que mete la fuerza del pasador, no de una pieza real. El cordón de ese tramo llega a 82.6 % y tampoco existe en la obra. Se informa el mayor cordón real.
+² La fuerza entra por un tramo macizo auxiliar, que no existe en la obra. Ahí están la mayor deformación plástica (4.85 % en NC-17 y 94.9 % en NC-14) y el cordón más cargado (82.6 % y 118.6 %). Se informa el mayor cordón real.
 
 **Control de armado:** en los 37 modelos se comparó el largo de cada cordón con el del borde de su chapa (`auditar.py`). Quedan cortos solo los de borde en contacto parcial, varios ya así en los modelos originales.
 
