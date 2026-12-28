@@ -1,4 +1,5 @@
-"""Artefacto único del Puente recuperador (pedido de Fede, 14 dic 2026): una página por tema, con solo lo vigente.
+"""ANTECEDENTE (hasta el 14 dic): la página vigente es salida/index-puente.html, editada directo; no volver a correr este script.
+Artefacto único del Puente recuperador (pedido de Fede, 14 dic 2026): una página por tema, con solo lo vigente.
 
 Fuentes (repo): artefactos/<tema>/index.html. Se copian las secciones vigentes según la auditoría del 14 dic
 (contra ESTADO, DECISIONES y DESCARTES) y se dejan afuera las obsoletas, que quedan en el historial del repo.
