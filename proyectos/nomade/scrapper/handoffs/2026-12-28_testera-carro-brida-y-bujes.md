@@ -26,7 +26,10 @@ A Fede no lo convencen tres cosas del F2T3 con brida: el motor cargado sobre el 
 - Otras dos que sirven, al mismo nivel: F2T3 sin brida, acostado y tomado de su oreja (rodamiento 0,89; reductor 0,91; el apoyo lleva 31 % del peso; sobresale 587 mm); sinfín BLOC2 B2-150, catálogo 423 (0,88; 0,93; 46 %; 276 mm; pide motor IEC 112 o mayor, pág. 7; cuerpo de aluminio; 137,5 kg).
 - No sirven: B2-130 (936 N·m contra 1490 con la rueda patinando), F1T3 y F0T3 (menos par), coaxial 222 (sin eje hueco), P y PB (desde 10 000 y 3 000 N·m). Línea U (sinfín, hasta 2200 N·m, eje hueco): falta el catálogo 122.
 - Archivos: `cabezal_opciones.py`, `numeros_opciones.py`, `lamina_opciones.py` en `memorias/testera-carro/rev-0/`. Lámina y STEP en `/mnt/project-files/scrapper/carro/testera-nueva/opciones-lentax/` (el STEP del F2T3 va sin el motorreductor).
-- Preliminar: rodamiento 0,87; reductor 0,90 con la rueda patinando; repisa 105 y placa de apoyo 151 MPa contra 202,5; pared sobre la ranura 80, labio 88 y planos de la caja 87 MPa contra 211,5.
+- Sujeción simplificada (28 dic, 20:25, pedido de Fede): planchuela recta de 25,4 × 100 en las dos patas del lado del cajón (2 M16 en lugar de 4), taco a 91 mm del rodamiento en lugar de 146. Repisa 57 MPa, planchuela 173 MPa contra 202,5; M16 16,5 kN de 90,5. Lentax tiene que admitir la carga en dos patas.
+- Lo investigado: SEW (download.sew-eurodrive.com, 31981496, «Mounting of hollow-shaft gear units» y «Torque arm /T»): con dos rodamientos en el eje, el reductor va solo sobre el eje con brazo de reacción, sin patas ni brida fijas; el brazo, del lado de la máquina. Demag RS y DRS: eje hueco y soporte de par abulonado al bloque de rueda (D1) o a la estructura (D2). Con un solo rodamiento el reductor hace de segundo apoyo: carga estimada 10,9 kN en el KL2 (admite 18,8), pero el otro rodamiento sube a 38,3 kN; no conviene.
+- DXF pedidos a Fede: KL2 con patas y sin brida, H1, 90 L con freno; F2T3 sin brida.
+- Preliminar: rodamiento 0,87; reductor 0,90 con la rueda patinando; pared sobre la ranura 80, labio 88 y planos de la caja 87 MPa contra 211,5.
 - Falta: cordón de la repisa, placa y bulones de la garra con la carga sumada, bulones de las cajas en su posición nueva, puerta, tacos, fatiga, DXF del KL2 y revisión independiente.
 ## Falta
 1. Visto bueno de Fede.

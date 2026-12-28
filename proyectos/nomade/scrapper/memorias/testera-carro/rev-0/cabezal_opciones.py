@@ -34,29 +34,31 @@ R['Tornillo M16 de la punta'] = cil(70, (Z1 + LH, Z1 + LH + 8)).union(cil(16, (Z
 def cx(d, x, y, z): return cq.Workplane('YZ').circle(d / 2).extrude(x[1] - x[0]).translate((x[0], y, z))
 def vy(d, y, x, z): return cq.Workplane('XZ').circle(d / 2).extrude(y[0] - y[1]).translate((x, y[0], z))
 hueco = lambda k: k.cut(cil(50, (Z1 - 1, Z1 + LH + 1))).cut(caja((X0 - 7, X0 + 7), (0, 28.8), (Z1 - 1, Z1 + LH + 1)))
-def apoyo(yb, pat, dx, dz, medio):
-    """placa de 25,4 bajo las patas y un perno M20 con dos tacos sobre una repisa soldada a la placa de la garra; yb: base del reductor"""
+def apoyo(yb, pat, dx, dz, medio, ZA, semi):
+    """placa de 25,4 bajo las patas y un perno M20 con dos tacos sobre una repisa soldada a la placa de la garra; yb: base del reductor; ZA y semi: eje y medio ancho de la placa; medio: ensanche bajo las patas"""
     XA = X0 - 350.; y1 = yb - 25.4; F = [(X0 + x, ZC + z) for x in dx for z in dz]
-    a = caja((XA - 50, X0 + max(dx) + 42), (y1, yb), (ZC - 60, ZC + 60)).union(caja((X0 + min(dx) - 30, X0 + max(dx) + 42), (y1, yb), (ZC - medio, ZC + medio))).cut(vy(26, (y1 - 1, yb + 1), XA, ZC))
+    a = caja((XA - 50, X0 + max(dx) + 42), (y1, yb), (ZA - semi, ZA + semi))
+    if medio: a = a.union(caja((X0 + min(dx) - 30, X0 + max(dx) + 42), (y1, yb), (ZC - medio, ZC + medio)))
+    a = a.cut(vy(26, (y1 - 1, yb + 1), XA, ZA))
     t = None
     for x, z in F:
         a = a.cut(vy(18, (y1 - 1, yb + 1), x, z)); R['Reductor'] = R['Reductor'].cut(vy(18, (yb - 2, yb + pat + 5), x, z))
         q = vy(16, (y1 - 13, yb + pat + 15), x, z).union(vy(26, (y1 - 13, y1), x, z)).union(vy(26, (yb + pat, yb + pat + 14), x, z)); t = q if t is None else t.union(q)
     R['Placa de apoyo'] = a; R['Bulones de las patas'] = t
-    R['Repisa'] = caja((XA - 60, XA + 60), (yb + 25, yb + 44), (858, ZC + 45)).cut(vy(21, (yb + 24, yb + 45), XA, ZC))
-    R['Tacos de goma'] = vy(70, (yb, yb + 25), XA, ZC).union(vy(70, (y1 - 25, y1), XA, ZC)).cut(vy(21, (y1 - 26, yb + 26), XA, ZC))
-    R['Perno M20 del apoyo'] = vy(20, (y1 - 51, yb + 57), XA, ZC).union(vy(70, (y1 - 33, y1 - 25), XA, ZC)).union(vy(33, (y1 - 46, y1 - 33), XA, ZC)).union(vy(33, (yb + 44, yb + 57), XA, ZC))
+    R['Repisa'] = caja((XA - 60, XA + 60), (yb + 25, yb + 44), (858, ZA + 45)).cut(vy(21, (yb + 24, yb + 45), XA, ZA))
+    R['Tacos de goma'] = vy(70, (yb, yb + 25), XA, ZA).union(vy(70, (y1 - 25, y1), XA, ZA)).cut(vy(21, (y1 - 26, yb + 26), XA, ZA))
+    R['Perno M20 del apoyo'] = vy(20, (y1 - 51, yb + 57), XA, ZA).union(vy(70, (y1 - 33, y1 - 25), XA, ZA)).union(vy(33, (y1 - 46, y1 - 33), XA, ZA)).union(vy(33, (yb + 44, yb + 57), XA, ZA))
 MALLA = None
 if OP == 'kl2':
     k = caja((X0 - 278, X0 + 112), (-150, 108), (ZC - 78, ZC + 78)).union(caja((X0 - 136, X0 + 82), (-180, -155), (ZC - 100, ZC + 100))).union(caja((X0 + 87, X0 + 112), (-180, 108), (ZC - 100, ZC + 100)))
     R['Reductor'] = hueco(k.union(cil(150, (ZC - 100, ZC + 100))).union(cil(70, (Z1, Z1 + LH))))
     R['Motor'] = cx(200, (X0 - 310, X0 - 278), -21.5, ZC).union(cx(178, (X0 - 600, X0 - 310), -21.5, ZC)).union(cx(190, (X0 - 649, X0 - 600), -21.5, ZC)).union(caja((X0 - 460, X0 - 340), (60, 133), (ZC - 55, ZC + 55)))
-    apoyo(-180., 25, (40, -110), (-82.5, 82.5), 100)
+    apoyo(-180., 25, (40, -110), (-82.5,), 0, 923., 50.)     # solo las dos patas del lado del cajón: planchuela recta de 25,4 x 100
 elif OP == 'b2':
     k = caja((X0 - 170, X0 + 170), (-170, 170), (ZC - 72, ZC + 72)).union(caja((X0 - 170, X0 + 120), (140, 230), (ZC - 72, ZC + 72))).union(cil(215, (ZC - 96, ZC + 96))).union(cil(70, (Z1, Z1 + LH))).union(caja((X0 - 170, X0 + 170), (-170, -152), (ZC - 92.5, ZC + 92.5)))
     R['Reductor'] = hueco(k.union(cx(150, (X0 - 210, X0 - 100), 150, ZC)))
     R['Motor'] = cx(250, (X0 - 226, X0 - 210), 150, ZC).union(cx(223, (X0 - 623, X0 - 226), 150, ZC)).union(caja((X0 - 420, X0 - 290), (250, 340), (ZC - 60, ZC + 60)))
-    apoyo(-170., 18, (120, -120), (-72.5, 72.5), 92.5)
+    apoyo(-170., 18, (120, -120), (-72.5, 72.5), 92.5, ZC, 60.)
 else:
     import numpy as np
     V, F = c.MOTOR['v'].astype(float), c.MOTOR['f']; r_ = np.hypot(V[:, 0] - X0, V[:, 1]); F = F[(V[F][:, :, 2] > 927).all(1) & ~((V[F][:, :, 2] < 947) & (r_[F] > 150)).any(1)]                  # sin el disco de la brida
