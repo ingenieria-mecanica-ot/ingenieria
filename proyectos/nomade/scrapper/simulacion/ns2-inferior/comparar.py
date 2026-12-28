@@ -48,7 +48,7 @@ def grupo(cor, q, puntas=False):
     Descarta la fuerza que un cordon le hace al otro a traves de la chapa (se anula entre los dos)."""
     k = tuple(c[0] for c in cor)
     if k not in LIN:
-        P = np.concatenate([c[1] + np.linspace(-.5, .5, 21)[:, None] * c[3] * c[2] for c in cor]); w = np.concatenate([np.full(21, c[3] / 21) for c in cor])
+        P = np.concatenate([c[1] + np.linspace(-.5, .5, 21)[:, None] * c[3] * c[2] for c in cor]); w = np.concatenate([np.r_[1, np.tile((4, 2), 9), 4, 1] * c[3] / 60 for c in cor])      # Simpson: inercia exacta de cada cordon
         X = sum(IF[c[0]] for c in cor); r = P - (P * w[:, None]).sum(0) / w.sum(); M = X[3:] - np.cross((P * w[:, None]).sum(0) / w.sum(), X[:3].T).T
         om = np.linalg.pinv(sum(wi * (ri @ ri * np.eye(3) - np.outer(ri, ri)) for ri, wi in zip(r, w))) @ M; LIN[k] = X[:3] / w.sum() + np.cross(om.T[None], r[:, None]).transpose(0, 2, 1)
         a = np.arange(N) % 7 - 3.; F0 = X @ a; assert abs(np.linalg.norm(LIN[k] @ a, axis=1).max() / V.grupo(P, w, F0[:3], M @ a)[0] - 1) < 1e-9
@@ -86,6 +86,19 @@ def a_norma(k, v, n, sx, tipo):
     return v['dcr'] * 6 / (HK[tipo[i]] if f == 'filete' else CAT_[chapa(dict(id=i), sx)][dict(filete_tubo='barra', filete_viga='viga', filete_col='col')[f]])
 
 
+PARED = {'cordon_sup_G8': 'G8.filete_viga', 'cordon_lat_G5': 'G5.filete_viga', 'TI_lat_G5': 'G5.filete_col', 'col_G8': 'G8.filete_col', 'TI_sup_G3': 'G3.filete_viga', 'col_G3': 'G3.filete_col'}
+
+
+def pared_nm(res):
+    """Pared del tubo bajo chapa longitudinal con fuerza normal y momento en el plano de la chapa: interaccion lineal N/Rn + M/(Rn*L/4).
+    Rn*L/4 es el momento plastico de una linea de largo L con resistencia uniforme Rn/L. La norma no da el momento: es una interpretacion conservadora."""
+    out = {}
+    for k, r in res.items():
+        b = k.rstrip('+-')
+        if b in PARED: i, f = PARED[b].split('.'); M = abs(res[f'{i}{k[len(b):]}.{f}']['M'][2]) * 1e6; out[k + '.NM'] = dict(dcr=r['dcr'] + 4 * M / (r['N'] * r['Rn']), R=r['R'], M=M, N=r['N'])
+    return out
+
+
 def eval_fea(d, lc, n, cs, q, sx):
     """Mismos chequeos que tipo.eval_nudo, con las fuerzas del FEA."""
     R, inst = TP.instancias(CA.TIPO, d, n); ext = {k: (b, *ND.extremo(d, lc, b)) for k, b in R.items()}; res = {}
@@ -107,7 +120,7 @@ def eval_fea(d, lc, n, cs, q, sx):
         Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb']); P_ = P_ * np.sign(ext[k['rol']][1][0] or 1)
         res[k['id'] + '.filete'] = V.k5(P_, Mip, Mop, k['Bb'], k['Bb'], k['th'], HK[k['rol']], Be, beta=k['Bb'] / k['B']); res[k['id'] + '.filete'].update(P=P_, Mip=Mip, Mop=Mop)
         res[k['id'] + '.pared'] = dict(V.pared_T(P_, Mip, Mop, k['B'], k['t'], k['Fy'], k['Bb'], k['Bb'], k['tb'], k['Fyb'], k['th'], fop), P=P_, Mip=Mip, Mop=Mop)
-    return res
+    return res | pared_nm(res)
 
 
 def serie(q):
@@ -139,6 +152,7 @@ def tarea(a):
             if modo == 'con M': r = z['R'] @ q; mr = max(mr, (np.abs(r - lib) / np.r_[[np.abs(lib[:3]).max()] * 3, [max(np.abs(lib[3:]).max(), 1e6)] * 3]).max())
             if not refl:
                 x, y = TP.eval_nudo(CA.TIPO, d, lc, n, cs), eval_fea(d, lc, n, cs, q, sx)
+                x.update(pared_nm(x))
                 for k, v in y.items():
                     x[k] = x[k.split('~')[0]]; um = a_norma(k, x[k], n, sx, ROL); f = k.replace('+', '').replace('-', '')              # los lados + y -, juntos
                     for D_, u, o_ in ((mem, um, v['dcr']), (fea, v['dcr'], um)):

@@ -20,7 +20,7 @@ def tarea(a):
                 X = C.IF[w] @ q; M = X[3:] - np.cross(cen, X[:3]); V = np.delete(X[:3], ax); t = g['tb']; b = g['Bb']; vs = V / (2 * b * GT[k])      # N/mm2, cada componente por sus dos lados
                 if lc in C.F.LCS: S.setdefault((n, k), []).append(vs / 1.5)
                 if refl: continue
-                Mip, Mop = (M[1], M[2]) if ax == 0 else (M[0], M[2]); u5 = C.V.k5(abs(X[ax]), Mip, Mop, b, b, 90, 6., C.V.k1_Be(g['B'], g['t'], g['Fy'], b, t, g['Fyb']), beta=b / g['B'])['dcr']
+                Mip, Mop = (M[1], M[2]) if ax == 0 else (M[0], M[2]); u5 = C.V.k5(abs(X[ax]), Mip, Mop, b, b, 90, GT[k] / .7071, C.V.k1_Be(g['B'], g['t'], g['Fy'], b, t, g['Fyb']), beta=b / g['B'])['dcr']
                 Vm = np.abs(V).max(); uv = np.abs(vs).max() / (.75 * .6 * C.V.FEXX); r = dict(cordon=(float(np.hypot(u5, uv)), float(u5), float(uv)), tubo=(float(Vm / (.9 * .6 * g['Fyb'] * 2 * (b - 3 * t) * t)),))
                 for c, u in r.items():
                     if u[0] > R.get((k, c), ((-1,),))[0][0]: R[k, c] = (u, float(Vm / 1e3), float(X[ax] / 1e3), pos, var, n, int(lc))

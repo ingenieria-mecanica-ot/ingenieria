@@ -68,12 +68,15 @@ def aplicar(P, C):
         assert r['addedWithoutIssues'], (q['name'], r['issues'])
         W[q['name']]['c'] = c
     sec = {c['id']: c['name'] for c in api.req('GET', P + '/materials/cross-sections')}; bar = {m['id']: sec[m['crossSectionId']] for m in api.req('GET', C + '/members')}
-    fino = min([float(t) * 1e3 for t in re.findall(r'<PlateData>.*?<Thickness>(.*?)</Thickness>', api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'), re.S)] + [99])
+    x = api.req('GET', C + '/export-iom', raw=True).decode('utf-8-sig'); esp = {}; ops_ = {o['id']: o['name'] for o in api.req('GET', C + '/operations')}
+    for d in re.findall(r'<PlateData>.*?</PlateData>', x, re.S): k = re.search(r'<Name>(.*?)</Name>', d)[1]; esp[k] = min(esp.get(k, 99), float(re.search(r'<Thickness>(.*?)</Thickness>', d)[1]) * 1e3)
     for q in api.req('GET', C + '/operations/cut'):                       # extremos de barra soldados: el cordon va en el recorte, no en una operacion propia
         B = [q[k] for k in ('websWeld', 'flangesWeld') if q.get(k) and q[k].get('type') not in (None, 'noWeld') and q[k].get('size')]
         if not q['active'] or not B: continue
         e = [pared(bar[q[k]['memberId']], 'Web') for k in ('member', 'cutBy') if q[k]['kind'] == 'member']; assert None not in e and e, (q['name'], e)
-        c = min(e + [6.35]); assert q['cutBy']['kind'] == 'member' or fino >= c or 'HEB' in bar[q['member']['memberId']], (q['name'], 'chapa mas fina que la barra', fino)
+        if q['cutBy']['kind'] != 'member':                                  # chapa que recibe el extremo
+            k = ops_.get(q['cutBy'].get('operationId')); assert k in esp, (q['name'], 'no se encuentra la chapa del recorte', q['cutBy'], k); e.append(esp[k])
+        c = round(min(e + [6.35]), 2)
         for b in B: b['size'] = c / 1e3 * api.GARG
         r = api.req('PUT', C + '/operations/cut', q); n['extremo', c] += 1; assert r['addedWithoutIssues'], (q['name'], r['issues'])
         z = next(o for o in api.req('GET', C + '/operations/cut') if o['id'] == q['id']); assert all(abs(z[k]['size'] - c / 1e3 * api.GARG) < 1e-5 for k in ('websWeld', 'flangesWeld') if q.get(k) and q[k].get('size'))

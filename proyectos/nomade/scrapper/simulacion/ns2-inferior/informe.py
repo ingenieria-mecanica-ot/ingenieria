@@ -1,6 +1,6 @@
 """Tablas de RESULTADOS.md a partir de los tres comparar.py. Uso: python informe.py cmp_a.json cmp_b.json cmp_c.json > tablas.md"""
 import json, sys
-A, B, C = (json.load(open(f)) for f in sys.argv[1:4]); f2 = lambda v: f'{v:.2f}'.replace('.', ',')
+A, B, C = (json.load(open(f)) for f in sys.argv[1:4]); f2 = lambda v: f'{v:.2f}'
 NOM = {'G8': 'chapa de la diagonal', 'G5': 'chapa de la cruz horizontal', 'G3': 'chapa de la cruz vertical', 'G4': 'chapa de la cruz vertical'}
 PIE = {'G8': ('el larguero', 'la columna'), 'G5': ('el larguero', 'la transversal'), 'G3': ('la transversal', 'la columna'), 'G4': ('la transversal', 'la columna')}
 FIJ = {'TI.pared': 'Pared del larguero bajo la transversal', 'COL.pared': 'Pared del larguero bajo la columna', 'TI.filete': 'Cordón de la transversal con el larguero', 'COL.filete': 'Cordón de la columna con el larguero',
@@ -9,6 +9,7 @@ FIJ = {'TI.pared': 'Pared del larguero bajo la transversal', 'COL.pared': 'Pared
 
 
 def nombre(k):
+    if k.endswith('.NM'): return FIJ[k[:-3]] + ', con el momento'
     if k in FIJ: return FIJ[k]
     g, q = k.split('.')[:2]; q = q.replace('~grupo', '')
     if q == 'whitmore': return f'{NOM[g].capitalize()}: sección en la punta de la barra'
@@ -35,6 +36,4 @@ for k in sorted(Fs, key=lambda k: -Fc[k][0]):
         p, c = k.split('|'); g, *r = p.split('.'); r = '.'.join(r); d = 'su barra' if r.startswith('barra') else PIE[g][r.startswith('col')]
         t = 'Corte A, punta de la barra' if r == 'A' else f"garganta del cordón con {d}" + (', por grupo' if 'grupo' in r else ', cordón por separado') if 'garganta' in r else f"corte B junto al cordón con {d}" + (', con la flexión de la chapa' if 'flexion' in r else ', promedio en el espesor')
         print(f"| {NOM[g].capitalize()}: {t} | {c.replace('C2', 'C″')} | {f2(Fs[k][0])} | {f2(Fc[k][0])} |")
-print('\nMayor uso leído:', *(f"{m}: {max((v[0], k) for k, v in C[m]['fea'].items())}" for m in ('sin M', 'con M')), '| fatiga', *(f"{m}: {max((v[0], k) for k, v in C[m]['fatiga'].items())}" for m in ('sin M', 'con M')))
-print('Cambio máximo entre malla media y fina, usos > 0,2:', f'{100 * peor[0]:.1f} %', peor[1])
-print('Difieren más de 10 % por grupo:', [(m, n, round(a, 2), round(b, 2)) for m, n, a, b in dif])
+sys.stderr.write(json.dumps(dict(mayor={m: {s: max((v[0], k) for k, v in C[m][s].items()) for s in ('fea', 'fatiga')} for m in ('sin M', 'con M')}, cambio=peor, difieren=dif), ensure_ascii=False, indent=0))

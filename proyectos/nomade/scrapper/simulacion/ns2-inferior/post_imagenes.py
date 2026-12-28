@@ -1,6 +1,6 @@
 """Imagenes del post proceso de NS-2 a partir de los desplazamientos de post_campos.py.
 Tension: von Mises del tensor promediado por nodo dentro de cada pieza (nunca entre piezas distintas). Escala fija hasta 220 MPa; lo que la pasa se pinta de magenta.
-Uso: xvfb-run -a python post_imagenes.py <carpeta de mallas con {t}/malla.npz> <carpeta con post_{t}.npz> <estados.json> <carpeta de salida> [imagenes]"""
+Uso: xvfb-run -a python post_imagenes.py "<carpeta de mallas>/{}" (a, b y c, cada una con malla.npz) <carpeta con post_{t}.npz> <estados.json> <carpeta de salida> [imagenes]"""
 import json, sys
 from functools import lru_cache
 from pathlib import Path
@@ -61,7 +61,7 @@ def hoja(ims, tit, sub, sal, tits=None, barra=('Tensión de von Mises (MPa)', 0,
     f.text(.012, 1 - .38 / H, tit, fontsize=18, weight='bold'); f.text(.012, 1 - .74 / H, sub, fontsize=12.5, color='#444')
     if barra:
         cm = plt.get_cmap('turbo', 11); cm.set_over('magenta'); c = f.colorbar(plt.cm.ScalarMappable(plt.Normalize(barra[1], barra[2]), cm), cax=f.add_axes((.25, .52 / H, .5, .17 / H)), orientation='horizontal', extend='max' if barra[3] else 'neither')
-        c.set_label(barra[0] + ('   |   magenta: pasa 220 MPa en cálculo elástico' if barra[3] else ''), fontsize=11.5); c.set_ticks(np.linspace(barra[1], barra[2], 12)); c.ax.set_xticklabels([f'{v:.0f}' if barra[2] > 20 else f'{v:.2f}'.replace('.', ',') for v in np.linspace(barra[1], barra[2], 12)])
+        c.set_label(barra[0] + ('   |   magenta: pasa 220 MPa en cálculo elástico' if barra[3] else ''), fontsize=11.5); c.set_ticks(np.linspace(barra[1], barra[2], 12)); c.ax.set_xticklabels([f'{v:.0f}' if barra[2] > 20 else f'{v:.2f}' for v in np.linspace(barra[1], barra[2], 12)])
     f.savefig(OUT / sal); plt.close(f); print(sal)
 
 
@@ -70,9 +70,9 @@ def todo(R): return list(R)
 def i01():
     R = campo('c', 'diagonal'); m = max(np.linalg.norm(P[2], axis=1).max() for P in R.values()); amp = 60
     ori = lambda p: [p.add_mesh(solido(R[n]).extract_surface(nonlinear_subdivision=1).extract_feature_edges(45), color='#888888', line_width=1.5) for n in R if not n.startswith('w_')]
-    hoja([dibujar(R, todo(R), ISO, 'u', amp, lim=(0, m), extra=ori)], '1. Deformada del nudo NS-2, ampliada 60 veces', CAR['diagonal'] + f'. Gris: forma sin carga. Máximo ' + f'{m:.2f}'.replace('.', ',') + ' mm, respecto del extremo fijo del larguero.', '01-deformada.png', barra=('Desplazamiento total (mm)', 0, m, False))
+    hoja([dibujar(R, todo(R), ISO, 'u', amp, lim=(0, m), extra=ori)], '1. Deformada del nudo NS-2, ampliada 60 veces', CAR['diagonal'] + f'. Gris: forma sin carga. Máximo ' + f'{m:.2f}' + ' mm, respecto del extremo fijo del larguero.', '01-deformada.png', barra=('Desplazamiento total (mm)', 0, m, False))
 def i02():
-    hoja([dibujar(campo('c', e), todo(campo('c', e)), ISO) for e in ('diagonal', 'cruz')], '2. Tensión en el nudo completo', 'Una sola combinación en cada figura. Malla fina, 669 962 nodos.', '02-tension-nudo.png', ['A) ' + CAR['diagonal'][:-15], 'B) ' + CAR['cruz'][:-15]], ancho=20)
+    hoja([dibujar(campo('c', e), todo(campo('c', e)), ISO) for e in ('diagonal', 'cruz')], '2. Tensión en el nudo completo', 'Una sola combinación en cada figura. Malla fina, 732 068 nodos.', '02-tension-nudo.png', ['A) ' + CAR['diagonal'][:-15], 'B) ' + CAR['cruz'][:-15]], ancho=20)
 
 def lineas(gs):
     from lectura import cortes
@@ -83,7 +83,7 @@ def lineas(gs):
                 q = W(c[1][:, 1]); d = W(np.array([6., 0, 0]) if g[:2] == 'G8' else np.array([0, 6., 0]))
                 p.add_mesh(pv.lines_from_points(q + d), color='white', line_width=6); p.add_mesh(pv.lines_from_points(q + 1.05 * d), color='black', line_width=2.5)
     return f
-TB = '. Blanco y negro: cortes donde se lee (A en la punta de la barra, B a 9 mm del cordón).'
+TB = '. Blanco y negro: cortes donde se lee (A en la punta de la barra, B a 1.5 catetos del cordón).'
 def i03():
     R = campo('c', 'diagonal'); g = [n for n in R if n[:2] == 'G8' or 'G8' in n]
     hoja([dibujar(R, g, ((-1, 0, 0), (0, 0, 1)), extra=lineas(('G8P', 'G8M')), tam=(2000, 1000), zoom=1.3)], '3. Chapas de las diagonales, solas con sus cordones', CAR['diagonal'] + TB, '03-chapas-diagonales.png')
@@ -96,7 +96,7 @@ def i05():
 def i06():
     R = campo('c', 'diagonal'); g = [n for n in R if n in ('RIEL', 'G8M') or n.startswith('w_G8M_riel')]; c = (W([0, 0, 1.]), W([0, 0, -195.]))
     im = [dibujar(R, g, (W([0, 0, 1.]), (0, 0, 1)), corte=(c[0], c[1]), zoom=1.2, tam=(1400, 1400)), dibujar(R, g, (W([0, 0, 1.]), (0, 0, 1)), corte=(c[0], c[1]), zoom=11, foco=[0, 62, -195.], tam=(1400, 1400))]
-    hoja(im, '6. Corte del larguero a 88 mm de su extremo, por la chapa de la diagonal traccionada', CAR['diagonal'] + '. Se ve la luz de raíz: la fuerza pasa sólo por los cordones.', '06-corte-larguero.png', ['Sección completa', 'Acercamiento a los dos cordones de 6 mm'], ancho=18)
+    hoja(im, '6. Corte del larguero a 88 mm de su extremo, por la chapa de la diagonal traccionada', CAR['diagonal'] + '. Se ve la luz de raíz: la fuerza pasa sólo por los cordones.', '06-corte-larguero.png', ['Sección completa', 'Acercamiento a los dos cordones de 6.35 mm'], ancho=18)
 def i07():
     im = [dibujar(campo(t, 'diagonal'), ['RIEL'] + [n for n in campo(t, 'diagonal') if 'G8M_riel' in n], (W([.35, 1, -.5]), (0, 0, 1)), foco=[0, 60, -205.], zoom=5.5, malla_=True, tam=(1300, 1100)) for t in 'abc']
     m = [max(P[4].max() for n, P in campo(t, 'diagonal').items() if n == 'RIEL') for t in 'abc']
@@ -107,14 +107,14 @@ def i08():
     for t, c, l in zip('abc', ('#9aa5b1', '#3b7dd8', '#0b2e59'), ('gruesa', 'media', 'fina')):
         x, _, _, T, _ = campo(t, 'diagonal')['RIEL']; yi = np.unique(x[(abs(x[:, 0]) < 30) & (x[:, 1] > 45), 1].round(2))[0]
         for y, est, n in ((60., '-', 'exterior'), (yi, '--', 'interior')):
-            m = (abs(x[:, 1] - y) < .03) & (abs(x[:, 0]) < 52) & (x[:, 2] < -170) & (x[:, 2] > -220); s = griddata(x[m][:, [0, 2]], T[m, 0, 0], np.c_[9.175 + d, np.full(81, -195.)]); ax[0].plot(d, s, est, color=c, lw=2, label=f'cara {n}, malla {l}')
+            m = (abs(x[:, 1] - y) < .03) & (abs(x[:, 0]) < 52) & (x[:, 2] < -170) & (x[:, 2] > -220); s = griddata(x[m][:, [0, 2]], T[m, 0, 0], np.c_[9.525 + d, np.full(81, -195.)]); ax[0].plot(d, s, est, color=c, lw=2, label=f'cara {n}, malla {l}')
     ax[0].axhspan(-220, 220, color='#2f9e44', alpha=.08); ax[0].axhline(0, color='#888', lw=.8); ax[0].set(xlabel='Distancia al pie del cordón (mm)', ylabel='Tensión transversal a la chapa (MPa)', title='Pared superior del larguero, a 195 mm del centro del nudo (N18, LC 8)'); ax[0].text(39.5, 205, 'fluencia del tubo, 220 MPa', ha='right', va='top', color='#2f9e44'); ax[0].legend(frameon=False, fontsize=9.5)
     J = [json.load(open(Path(__file__).parent / f'resultados/cmp_{t}.json'))['sin M']['fea'] for t in 'abc']
     K = {'G8.filete_viga': 'Cordón chapa diagonal–larguero', 'G8.filete_tubo': 'Cordón diagonal–chapa', 'G5.whitmore': 'Chapa cruz horizontal, corte A', 'G8.whitmore': 'Chapa diagonal, corte A', 'cordon_sup_G8': 'Pared del larguero bajo la chapa', 'G8.filete_tubo~grupo': 'Cordones diagonal–chapa, juntos', 'G5.filete_viga': 'Cordón chapa cruz horizontal–larguero'}
-    for i, (k, n) in enumerate(K.items()): v = [j[k][0] for j in J]; ax[1].plot((1, 2, 3), v, 'o-', lw=2, color=plt.cm.tab10(i)); ax[1].text(3.06, v[2] + {'G8.filete_tubo': .012, 'cordon_sup_G8': -.008, 'G5.filete_viga': .01, 'G8.filete_tubo~grupo': -.01, 'G5.whitmore': -.01, 'G8.filete_viga': .008}.get(k, 0), f'{n}: ' + f'{v[2]:.2f}'.replace('.', ','), va='center', fontsize=10.5, color=plt.cm.tab10(i))
+    for i, (k, n) in enumerate(K.items()): v = [j[k][0] for j in J]; ax[1].plot((1, 2, 3), v, 'o-', lw=2, color=plt.cm.tab10(i)); ax[1].text(3.06, v[2] + {'G8.filete_tubo': .012, 'cordon_sup_G8': -.008, 'G5.filete_viga': .01, 'G8.filete_tubo~grupo': -.01, 'G5.whitmore': -.01, 'G8.filete_viga': .008}.get(k, 0), f'{n}: ' + f'{v[2]:.2f}', va='center', fontsize=10.5, color=plt.cm.tab10(i))
     ax[1].set(xlim=(.85, 5.1), ylim=(.2, .6), title='Usos que se verifican: no cambian con la malla', ylabel='Uso', yticks=(.2, .3, .4, .5, .6), xticks=(1, 2, 3), xticklabels=('gruesa\n334 mil nodos', 'media\n457 mil', 'fina\n670 mil'))
     for a in ax: a.spines[['top', 'right']].set_visible(False)
-    ax[1].yaxis.set_major_formatter(lambda v, p: f'{v:.1f}'.replace('.', ',')); f.suptitle('8. Convergencia de malla y flexión de la pared', x=.012, ha='left', fontsize=18, weight='bold'); f.tight_layout(); f.savefig(OUT / '08-convergencia.png'); print('08')
+    ax[1].yaxis.set_major_formatter(lambda v, p: f'{v:.1f}'); f.suptitle('8. Convergencia de malla y flexión de la pared', x=.012, ha='left', fontsize=18, weight='bold'); f.tight_layout(); f.savefig(OUT / '08-convergencia.png'); print('08')
 def i09():
     L = [l.strip('| \n').split(' | ') for l in open(Path(__file__).parent / 'RESULTADOS.md', encoding='utf-8')]; i = next(k for k, l in enumerate(L) if l[0] == 'Verificación'); F = []
     for l in L[i + 2:]:
@@ -125,7 +125,7 @@ def i09():
     for k, (n, m, g, s) in enumerate(F):
         y = -k; ax.plot((m, g), (y, y), color='#b8c0c8', lw=3, zorder=1); ax.plot(m, y, 'o', color='#0b2e59', ms=10, label='Memoria' if not k else None); ax.plot(g, y, 'D', color='#e8590c', ms=8, label='FEA' if not k else None)
         if s: ax.plot(s, y, 'o', mfc='none', color='#e8590c', ms=9, label='FEA, cada cordón por separado' if n == next(q[0] for q in F if q[3]) else None)
-    ax.axvline(1, color='#c92a2a', lw=2); ax.text(.99, .6, 'límite', color='#c92a2a', ha='right'); ax.set(yticks=[-k for k in range(len(F))], yticklabels=[q[0] for q in F], xlim=(0, 1.05), xlabel='Uso', ylim=(-len(F) + .4, 1)); ax.xaxis.set_major_formatter(lambda v, p: f'{v:.1f}'.replace('.', ',')); ax.grid(axis='x', alpha=.3); ax.spines[['top', 'right', 'left']].set_visible(False); ax.legend(frameon=False, loc='lower right', bbox_to_anchor=(.93, 0), fontsize=11.5)
+    ax.axvline(1, color='#c92a2a', lw=2); ax.text(.99, .6, 'límite', color='#c92a2a', ha='right'); ax.set(yticks=[-k for k in range(len(F))], yticklabels=[q[0] for q in F], xlim=(0, 1.05), xlabel='Uso', ylim=(-len(F) + .4, 1)); ax.xaxis.set_major_formatter(lambda v, p: f'{v:.1f}'); ax.grid(axis='x', alpha=.3); ax.spines[['top', 'right', 'left']].set_visible(False); ax.legend(frameon=False, loc='lower right', bbox_to_anchor=(.93, 0), fontsize=11.5)
     f.suptitle('9. FEA contra la memoria, a resistencia (el mayor de las 14 corridas RISA V24)', x=.012, ha='left', fontsize=17, weight='bold'); f.tight_layout(); f.savefig(OUT / '09-fea-contra-memoria.png'); print('09')
 if __name__ == '__main__':
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 else sorted(n for n in globals() if n[0] == 'i' and n[1:].isdigit())): globals()[k]()
