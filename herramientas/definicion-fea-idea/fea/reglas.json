@@ -93,6 +93,12 @@
      "El alcance se escribe en cada informe: acero elástico, con contacto y pretensado de bulones en las uniones abulonadas. Cada unión abulonada cierra con su propio control.",
      "Un modelo sin contacto ni pretensado no representa a una unión abulonada.",
      "Responsable, 28 dic 2026"
+    ],
+    [
+     "fede",
+     "El FEA se hace en la unión más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieran más de 10 % sin causa. No se hace en todas las uniones.",
+     "El FEA de todas las uniones puede llevar demasiado tiempo. IDEA StatiCa se corre en todas y alcanza para las demás.",
+     "Responsable, 28 dic 2026 (D-152)"
     ]
    ]
   },

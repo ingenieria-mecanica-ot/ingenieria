@@ -93,6 +93,12 @@
      "Los hallazgos se informan. Ninguna pieza se cambia desde el modelo de IDEA.",
      "Lo que está en producción lo decide el responsable.",
      "D-140 y D-141"
+    ],
+    [
+     "fede",
+     "IDEA StatiCa se corre en todas las uniones.",
+     "Es rápido, y con la verificación por norma alcanza. El FEA queda para las uniones que elige la regla de alcance del FEA.",
+     "Responsable, 28 dic 2026 (D-152)"
     ]
    ]
   },
@@ -147,6 +153,12 @@
      "El cateto es el espesor de la pieza más delgada de las dos, salvo que quede muy sobredimensionado. Una chapa apoyada de plano sobre otra pieza y soldada por su borde tiene además un máximo: AISC 360-22, J2.2b, borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
      "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real. El tamaño del filete se mide por cateto: AISC 360-22, tabla J2.4, nota [a]. La resistencia se calcula con la garganta, 0,707 del cateto si los dos catetos son iguales (J2.2a). El máximo existe porque el soldador puede fundir la esquina del borde y el cordón parece más grande de lo que es (comentario de AISC 360-22, J2.2b). Una pieza apoyada de canto no tiene ese borde: con 6,35 mm de espesor, el cateto puede ser 6,35 mm. IDEA StatiCa controla el máximo sólo en chapas de plano, soldadas por el borde.",
      "AISC 360-22, J2.2b y su comentario; IDEA StatiCa, control de componentes AISC; Responsable, 28 dic 2026"
+    ],
+    [
+     "aprobada",
+     "IDEA StatiCa guarda el tamaño del cordón como garganta. Se carga el cateto por 0,707: 4,49 mm para un cateto de 6,35 y 3,36 mm para uno de 4,75. Después se lee en el reporte que el cateto sea el pedido.",
+     "Si se carga el cateto en ese campo, el cordón queda 1,41 veces más grande y su uso sale menor que el real.",
+     "Reportes de IDEA StatiCa del 21 nov 2026: garganta 6,0 mm, cateto 8,5 mm"
     ]
    ]
   },

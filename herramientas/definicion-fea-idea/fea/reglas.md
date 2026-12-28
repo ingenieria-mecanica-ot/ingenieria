@@ -21,6 +21,7 @@ El color no verifica nada. Una simulación vale cuando está escrito antes de co
 - **ALC-2** (Regla del responsable) No alcanza con leer números o ver colores. El modelo, los criterios y la lectura se justifican por escrito. Motivo: El FEA siempre da un resultado, también cuando el modelo está mal. Fuente: Fede, 25 dic.
 - **ALC-3** (Regla del responsable) El armado se revisa conceptualmente antes de tomar resultados. Motivo: Un error de armado no se ve en el mapa de tensiones. Fuente: Fede, 25 dic.
 - **ALC-4** (Regla del responsable) El alcance se escribe en cada informe: acero elástico, con contacto y pretensado de bulones en las uniones abulonadas. Cada unión abulonada cierra con su propio control. Motivo: Un modelo sin contacto ni pretensado no representa a una unión abulonada. Fuente: Responsable, 28 dic 2026.
+- **ALC-5** (Regla del responsable) El FEA se hace en la unión más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieran más de 10 % sin causa. No se hace en todas las uniones. Motivo: El FEA de todas las uniones puede llevar demasiado tiempo. IDEA StatiCa se corre en todas y alcanza para las demás. Fuente: Responsable, 28 dic 2026 (D-152).
 
 ## Geometría
 - **GEO-1** (Regla del responsable) El modelo lleva todas las barras que RISA junta en el nudo. Motivo: Si falta una, sus esfuerzos no se pueden cargar y el nudo no está en equilibrio. Fuente: Fede, 25 dic.
