@@ -2,10 +2,11 @@
 
 Repo de trabajo de la oficina técnica (`ingenieria-mecanica-ot`).
 
+- **Manual de uso (empezar acá):** `CONTRIBUTING.md`
 - **Normas de trabajo:** `.claude/rules/normas-de-trabajo.md`
 - **Plugin `ingenieria`:** `plugin/` (skills y reglas para usar Claude igual en todos lados)
 - **Plantillas:** `plantillas/`
-- **Proyectos:** `proyectos/laurus`, `proyectos/nomade`, `proyectos/silo`
+- **Proyectos:** `proyectos/laurus`, `proyectos/nomade`, `proyectos/arien`
 
 ## Instalar el plugin en claude.ai
 1. claude.ai → Customize → Plugins → Add → Add marketplace.

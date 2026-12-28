@@ -1,0 +1,96 @@
+# Manual de uso del repositorio
+
+Para toda persona del departamento, y para el Claude que use. Cómo se calcula y se documenta está en `.claude/rules/normas-de-trabajo.md`; acá está cómo se trabaja en GitHub.
+
+## Reglas básicas
+1. `main` es la versión oficial. Nadie escribe directo ahí: todo entra por pull request (pedido de cambio).
+2. Una tarea = una rama = un pull request. Las ramas duran días, no meses.
+3. Cada persona trabaja en la carpeta de su subproyecto. Para tocar la de otro, se lo pide al responsable o le abre un pull request.
+4. Cada persona usa su propia cuenta de GitHub y de Claude. No se comparten cuentas ni claves.
+5. Una contraseña o clave nunca entra al repositorio. Si entró, se cambia en el momento: borrar el archivo no alcanza, porque queda en la historia.
+6. CAD, STEP, modelos y reportes nuevos de RISA, y bibliografía van a Google Drive. Ningún archivo de más de 50 MB entra al repositorio.
+
+## Niveles
+| Nivel | Dónde vive | Quién decide |
+|---|---|---|
+| Departamento | `.claude/rules/`, `plantillas/`, `plugin/` | Equipo `normas` |
+| Proyecto | `proyectos/<proyecto>/CLAUDE.md` | Responsables de sus subproyectos |
+| Subproyecto | `proyectos/<proyecto>/<subproyecto>/` | Su responsable |
+| Tarea | Una rama y un pull request | Quien la hace |
+
+## El ciclo de una tarea
+1. Traer lo último de `main`.
+2. Crear la rama: `usuario/subproyecto-tema` (por ejemplo, `juan/carpa-anclajes`). Las de Claude empiezan con `claude/`.
+3. Trabajar y guardar en commits chicos, con un mensaje que diga qué cambió.
+4. Cerrar con la skill `handoff`: actualiza el registro del subproyecto.
+5. Abrir el pull request y completar la plantilla.
+6. Quien corresponda lo lee y aprueba. Se integra a `main` y la rama se borra.
+
+Los códigos de decisiones y supuestos llevan el prefijo de su subproyecto y siguen al último número de `main`.
+
+## Zonas
+| Zona | Carpetas | Qué exige |
+|---|---|---|
+| Protegida | `.github/`, `.claude/`, `.claude-plugin/`, `CLAUDE.md` de la raíz, `CONTRIBUTING.md`, `kit/`, `plugin/`, `solidworks-estructural/`, `plantillas/`, `herramientas/calcbook/metodologia/`, `herramientas/simulacion/` | Pull request con 2 aprobaciones del equipo `normas`, distintas del autor (1 mientras el equipo tenga dos personas) |
+| Subproyecto | `proyectos/` | Pull request. GitHub avisa al responsable, que integra |
+| Común | `macros/` y el resto de `herramientas/` | Pull request |
+
+## Uso de Claude
+1. Claude actúa con la cuenta y los permisos de quien lo usa. Esa persona responde por lo que integra.
+2. Claude no aprueba pull requests ni cambia permisos, reglas o miembros. Eso lo hace una persona en github.com.
+3. Los proyectos de Claude y su memoria no se comparten entre personas. Lo que vale para todos se escribe en este repositorio.
+4. Cada persona crea su proyecto con los bloques de `herramientas/proyectos-claude.md` e instala el entorno con `herramientas/instalar-entorno.md`.
+
+## Roles
+| Rol | Permiso | Quiénes |
+|---|---|---|
+| Dueño de la organización | Owner | Dos personas |
+| Equipo `normas` | Write | Tres o más |
+| Equipo `ingenieria` | Write | Quienes producen |
+| Equipo `consulta` | Read | Quienes solo leen |
+
+Quien entra al repositorio ve todas las carpetas. Clientes y proveedores no entran: reciben los PDF por Drive.
+
+## Alta
+1. Cuenta de GitHub con el correo de trabajo y verificación en dos pasos con una aplicación, no por SMS.
+2. Un dueño la invita a la organización y la suma a su equipo.
+3. Conecta GitHub en Claude e instala el entorno.
+4. Hace un pull request de práctica.
+5. Si es responsable de un subproyecto, se agrega en `.github/CODEOWNERS` y en el `CLAUDE.md` del proyecto.
+
+## Baja
+Un dueño la quita de la organización el mismo día. Su subproyecto pasa a otro responsable con un handoff.
+
+## Reglas de `main`
+Las configura un dueño en Settings → Rules → Rulesets. En repositorios privados requieren el plan GitHub Team. **Hasta que se activen, estas reglas son un acuerdo: GitHub no las hace cumplir.**
+
+**Ruleset de rama `main`** (destino: rama por defecto; lista de excepciones vacía; estado: Active)
+- Restrict deletions: sí.
+- Block force pushes: sí.
+- Require a pull request before merging: sí, con 0 aprobaciones generales.
+- Dismiss stale pull request approvals when new commits are pushed: sí.
+- Require conversation resolution before merging: sí.
+- Require review from Code Owners: **no**. Un responsable único no puede aprobar su propio pedido y quedaría trabado.
+
+**Ruleset de rama `zona-protegida`** (mismo destino, sin excepciones)
+- Require a pull request before merging → Required reviewers: equipo `normas`, 2 aprobaciones, con estos patrones:
+```
+/.github/**
+/.claude/**
+/.claude-plugin/**
+/CLAUDE.md
+/CONTRIBUTING.md
+/kit/**
+/plugin/**
+/solidworks-estructural/**
+/plantillas/**
+/herramientas/calcbook/metodologia/**
+/herramientas/simulacion/**
+```
+
+**Ruleset de envío `archivos`**
+- Restrict file size: 50 MB.
+
+**Ajustes generales** (Settings → General): Automatically delete head branches, sí.
+
+**Prueba después de activar:** un pull request que toca las normas tiene que quedar bloqueado hasta las aprobaciones, y un envío directo a `main` tiene que ser rechazado.
