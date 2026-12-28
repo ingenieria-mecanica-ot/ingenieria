@@ -10,6 +10,6 @@ Con las reacciones de V22 y equilibrio de cada testera al mover los apoyos, la r
 
 ## Qué falta
 1. Correr V25 (14 modelos), extraer las reacciones y pasar a esas cargas: rueda–riel del puente, motores del puente, tope de fin de vía y vía. En esa emisión, actualizar también las horas del PR 48.
-2. Paragolpe del carro (S-057): el proveedor no tiene curva y no se consigue. Decisión pedida a Fede (28 dic): almohadilla sin exigencia de energía (recomendada, ISO 5049-1 §3.3.7: menos de 0,5 m/s), curva medida en prensa, o sin paragolpe.
+2. Tope del carro: taco de poliuretano 120 × 56 × 25 con 2 M10, solo almohadilla (D-TR69, S-057 cerrado). Memoria y plano reemitidos con punto decimal. Las corridas de RISA las hace siempre Claude, con permiso de Fede. Las V25 no se corren por separado: el hilo de verificación del puente corre una sola serie V26 = V25 + tubos a 0.93.
 3. Garra del carro: la fijación depende de la testera propia del carro (PR 60).
 4. En «Vías de rodadura» del artefacto, la comparación vieja de opciones de vía todavía menciona 10,6 kN de levantamiento.

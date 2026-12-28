@@ -54,7 +54,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 
 | Traslación | Tope de fin de vía del puente | Rev. 0 (22 dic) | V22 | `topes-fin-via-puente/rev-3/` | F 47,3 kN; 0,98 (largo del bulón); tacos 3″ a 140–200 sobre el riel (D-TR59). Abierto: S-053 |
 | Traslación | Riel ASCE 50/55/60 con clip soldable en el carro | Rev. 0 (22 dic) | V22 | `riel-asce-carro/rev-0/` | La rueda verifica; la fijación no: 1,56 a fatiga bajo el clip (D-TR64) |
-| Traslación | Tope de fin de carrera del carro (chapa ¾″, cartela central, paragolpes) | Rev. 0 (22 dic) | V22 | `tope-fin-carro/rev-0/` | 0,78 (ala del HEB); control ISO 0,93 (D-TR62). Abierto: S-057 |
+| Traslación | Tope de fin de carrera del carro (chapa ¾″, cartela central, taco de poliuretano) | Rev. 0 (28 dic) | V22 | `tope-fin-carro/rev-0/` | 0,78 (ala del HEB); control ISO 0,93 (D-TR62, D-TR69) |
 
 Sin memoria: sujeción vertical del riel del carro (grapa), testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
 

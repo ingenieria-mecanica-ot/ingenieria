@@ -68,7 +68,7 @@
 - **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0,75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0,49.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0,78. **Garra antivuelco** (`garra-carro/rev-0`): 0,57.
 - **Motores** (`potencia-traslacion-carro/rev-0`): 2 motorreductores Lentax F2T3 de 1,5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Par 0,80 y adherencia 0,26.
-- **Falta:** paragolpe del tope (S-057), fijación de la garra a la testera (S-042) y quién agujerea la barra (S-SB01).
+- **Falta:** fijación de la garra a la testera (S-042) y quién agujerea la barra (S-SB01).
 
 ## 6. Carro del redler y contrapeso
 
