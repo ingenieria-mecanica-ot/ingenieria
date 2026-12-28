@@ -97,3 +97,4 @@ Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle a
 - La tapa del clip se había verificado en el borde de la base (110 MPa); gobierna el agujero del bulón (213 MPa).
 - Cargas V24 en lugar de V19: el levantamiento sube de 2,56 a 2,84 kN (×ν); los fijos casi no cambian.
 - El code check de RISA usa el espesor nominal y esquinas vivas: se escala por 1,152 (nominal sobre diseño) y, en H3-6, por su cuadrado.
+- Se avisó que con 5 mm de diferencia en el clip el asiento no verificaba (1,05). Estaba mal planteado: sumaba la base 5 mm hacia afuera y la nariz 5 mm hacia adentro, un clip 10 mm más largo que la cota 74 de la ficha. Cada corrimiento por separado da 0,96. Lección: la sensibilidad se hace con variaciones compatibles con las cotas que sí están.

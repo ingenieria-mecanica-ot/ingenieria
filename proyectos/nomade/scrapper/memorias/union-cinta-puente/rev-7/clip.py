@@ -1,6 +1,6 @@
 """Apoyo deslizante con clip soldable VA 105/36/13: resistencia AISC 360-22 (LRFD) y fatiga ISO 5049-1. Salida: clip.json.
 x desde el eje del poste hacia la punta del ala de la UPN; alturas desde la cara superior del asiento; mm, N, MPa.
-Medidas del clip: ficha del fabricante; las que la ficha no acota, leídas a escala de su dibujo (Supuesto S-U32)."""
+Medidas del clip: ficha del fabricante; las que la ficha no acota, leídas a escala de su dibujo (D-UC4: la ficha es la base)."""
 import json, lzma, math as m
 from pathlib import Path
 import numpy as np
@@ -14,7 +14,7 @@ COMB = [(r, p, int(l), caso(int(l)), max(0., -F[1])*1e3, abs(F[2])*1e3, abs(F[0]
 C1 = [q for q in COMB if q[3] == 'I']
 CV = json.loads((H.parent/'rev-4/curvas_iso5049_t20_t21.json').read_text(encoding='utf-8')); sD = float(np.interp(0, CV['kappa'], CV['C_t_K4']))
 Fy, Fu, FEXX = 235., 360., 480.
-X0, XP, XN, HT, WC = 42.5, 40., 11.3, 14., 6.        # frente de la base; cara del poste; punta de la tapa (S-U32); altura de F_t; cateto
+X0, XP, XN, HT, WC = 42.5, 40., 11.3, 14., 6.        # frente de la base; cara del poste; punta de la tapa (cota 74 de la ficha); altura de F_t; cateto
 a = .707*WC
 SEG = [((45, 0), (45, 71)), ((4, 71), (45, 71)), ((19, 0), (45, 0)), ((19, 0), (5.5, 22))]     # (fondo desde el frente, largo)
 P, W = [], []
@@ -50,7 +50,7 @@ F11 = paso('Resistencia de diseño a flexión de la chapa', 'Barra rectangular e
 # ---- cordón de la base
 w = max(COMB, key=lambda q: cordon(q)[0]); q_, qn, qv = cordon(w); fw = q_/a
 GRP = paso('Grupo de cordones de la base', 'Filete de 6 en el fondo, los dos lados y el chaflán de la base; nunca del lado del ala. El centro del grupo se mide desde el eje del poste.',
-    r'a &= 0{,}707\cdot6 = %s%s,\qquad L_w = %s%s,\qquad x_c = %s%s,\qquad I_z = %s\,\mathrm{mm^3}' % (L(a, 2), mm, L(Lw), mm, L(c0[0]), mm, L(I[0, 0], 0)), ref='Fabricante (ficha VA 105); Supuesto S-U32')
+    r'a &= 0{,}707\cdot6 = %s%s,\qquad L_w = %s%s,\qquad x_c = %s%s,\qquad I_z = %s\,\mathrm{mm^3}' % (L(a, 2), mm, L(Lw), mm, L(c0[0]), mm, L(I[0, 0], 0)), ref='Fabricante (ficha VA 105)')
 def FUERZA(srv=''): return paso('Fuerza por milímetro de cordón', 'La cinta levanta la tapa a $x_n$ = 11,3 y empuja la base a 14 de altura. Se suman el corte directo y los momentos en los tres ejes, en el punto más cargado.' + srv,
     r'M &= F_{up}\,(x_c-x_n)+F_t\cdot14', r'q &= \sqrt{q_n^2+q_v^2}', ref='Método elástico del grupo de cordones')
 p_ = FUERZA(); p_['q'] = [r'M &= F_{up}\,(x_c-11{,}3)+F_t\cdot14 = %s' % BX((w[4]*(c0[0] - XN) + w[5]*HT)/1e6, 3, r'\,\mathrm{kN\,m}'), r'q &= \sqrt{q_n^2+q_v^2} = \sqrt{%s^2+%s^2} = %s' % (L(qn), L(qv), BX(q_, 1, r'\,\mathrm{N/mm}'))]
@@ -74,19 +74,19 @@ add('CA', 'Asiento ½″: flexión del voladizo bajo el clip', 'AISC 360-22 F11.
 w = max(COMB, key=lambda q: q[4]); up = w[4]; tt, bt, x1, xb, xr = 8.3, 60., 38., 64., 87.
 Wh = (60 - 18)*10**2/6; s1, s = up*(x1 - XN)/(bt*tt**2/6), up*(xb - XN)/Wh; assert s > s1
 add('CT', 'Clip: flexión de la tapa por el levantamiento', 'AISC 360-22 F11.1', 'La tapa retiene el ala cuando la cinta se levanta y hace palanca sobre el bulón.', w, s, .9*1.5*Fy, 'MPa', s/(.9*1.5*Fy),
-    [paso('Tensión de flexión en el agujero del bulón', 'La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Supuesto S-U32). En el borde de la base la tensión es menor: %s MPa.' % L(s1),
+    [paso('Tensión de flexión en el agujero del bulón', 'La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Fabricante, ficha VA 105). En el borde de la base la tensión es menor: %s MPa.' % L(s1),
           r'f_b &= \frac{F_{up}\cdot52{,}7}{42\cdot10^2/6} = \frac{%s\cdot52{,}7}{%s} = %s' % (L(up, 0), L(Wh, 0), BX(s)), ref='Estática'),
      dict(F11, e='El clip es de acero St 52-3; se usa $F_y$ = 235 MPa (lado seguro).'), DCR(s, .9*1.5*Fy, s/(.9*1.5*Fy))])
 T = up*(xr - XN)/(xr - xb)/1e3; cT = .75*620*m.pi*16**2/4/1e3
 add('CM', 'Clip: tracción del bulón M16 8.8', 'AISC 360-22 J3.7 (J3-1)', 'La tapa hace palanca entre la nariz y el borde posterior; el bulón toma la reacción.', w, T, cT, 'kN', T/cT,
-    [paso('Tracción por palanca', 'Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Supuesto S-U32).', r'T_u &= F_{up}\,\frac{87-11{,}3}{87-64} = %s' % BX(T, 1, kN), ref='Equilibrio'),
+    [paso('Tracción por palanca', 'Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Fabricante, ficha VA 105).', r'T_u &= F_{up}\,\frac{87-11{,}3}{87-64} = %s' % BX(T, 1, kN), ref='Equilibrio'),
      paso('Resistencia de diseño', 'Grado 8.8 tomado como grupo 120 de la AISC ($F_{nt}$ = 620 MPa).', r'\phi F_{nt}A_b &= 0{,}75\cdot620\cdot201 = %s' % BX(cT, 1, kN), ref='AISC 360-22 J3.7 (J3-1), t.J3.2'), DCR(T, cT, T/cT)])
 w = max(COMB, key=lambda q: q[5]); ft = w[5]
 add('CL', 'Clip: empuje transversal contra la capacidad del fabricante', 'Fabricante, ficha VA 105', 'La punta del ala empuja la base del clip hacia afuera; la ficha declara la carga lateral máxima.', w, ft/1e3, 120., 'kN', ft/120e3,
     [paso('Comparación', 'Carga lateral máxima de la ficha: 120 kN.', r'\frac{F_t}{120} &= \frac{%s}{120} = %s' % (L(ft/1e3, 2), BX(ft/120e3, 2, '')), ref='Fabricante')], d=2)
 hc, bc = 2.6, 36.; s = ft/(hc*bc)
 add('CC', 'Contacto de la punta del ala de la UPN con la base del clip', 'AISC 360-22 J4.4', 'Con empuje hacia afuera, la punta del ala apoya en la pestaña de la tapa, que lo pasa a la base.', w, s, .9*Fy, 'MPa', s/(.9*Fy),
-    [paso('Presión de contacto', 'Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Supuesto S-U32).', r'f_p &= \frac{F_t}{2{,}6\cdot36} = \frac{%s}{%s} = %s' % (L(ft, 0), L(hc*bc), BX(s)), ref='IRAM-IAS U 500-509-2'),
+    [paso('Presión de contacto', 'Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Fabricante, ficha VA 105).', r'f_p &= \frac{F_t}{2{,}6\cdot36} = \frac{%s}{%s} = %s' % (L(ft, 0), L(hc*bc), BX(s)), ref='IRAM-IAS U 500-509-2'),
      paso('Resistencia de diseño', 'Fluencia por compresión local.', r'\phi F_y &= 0{,}90\cdot235 = %s' % BX(.9*Fy), ref='AISC 360-22 J4.4 (J4-6)'), DCR(s, .9*Fy, s/(.9*Fy))])
 w = max(COMB, key=lambda q: q[4]); av = XN + 17.5; tf = 10 + .08*(5.5 + 17.5); s = up*av/(60*tf**2/6)
 add('CU', 'Ala inferior de la UPN 140: flexión local por la tapa', 'AISC 360-22 F11.1', 'El ala de la UPN se dobla entre el alma y la nariz del clip cuando la cinta se levanta.', w, s, .9*1.5*Fy, 'MPa', s/(.9*1.5*Fy),

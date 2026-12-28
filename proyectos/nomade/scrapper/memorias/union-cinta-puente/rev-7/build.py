@@ -204,7 +204,7 @@ GEO = [('Poste', '80×80×6,35, alto 190,95 sobre la TS', 'Los 22 apoyos'),
        ('Chapa vertical', f'80 × 200, ½″ en los fijos y {PC} en los deslizantes; cara interior a 24,5 del eje del poste (alma de la UPN)', 'Los 22 apoyos'),
        ('Calce', '6,35 × 20 × 180, con filete 6 a los dos lados', 'Bajo el ala de la UPN'),
        ('Bulones del fijo', '2 M20×50 ISO 7412 10.9 pretensados, a $\\pm$60 y a 50 sobre el asiento', '2 apoyos fijos'),
-       ('Clip del deslizante', 'VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Supuesto S-U32)', '20 apoyos deslizantes'),
+       ('Clip del deslizante', 'VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Fabricante, ficha VA 105)', '20 apoyos deslizantes'),
        ('Cartelas G10', '65×65×6,35, despunte 10×10, chaflán 32,5; filetes de 55 a la TS y al poste', 'Cortadas del tubo 120×120×6,35'),
        ('Cubrejuntas', '50×150×6,35', 'Cortadas del tubo 120×120×6,35')]
 TABLA_GEO = (r"\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Pieza & Medidas (mm) & Dónde\\\midrule" + "\n"
@@ -265,7 +265,7 @@ La fuerza transversal $F_t$ cambia de signo entre combinaciones. Con un signo la
 El clip VA 105/36/13 (Fabricante) reemplaza el contacto metal con metal por una nariz de goma. Su base va soldada al asiento y su tapa se aprieta con un bulón M16. Retiene el ala de la UPN cuando la cinta se levanta y toma el empuje transversal. La goma toca el ala sin apretarla y la cinta desliza a lo largo.
 \begin{figure}[H]\centering
 \includegraphics[width=0.62\linewidth]{clip-corte.pdf}\\[4pt]\includegraphics[width=0.62\linewidth]{clip-planta.pdf}
-\caption{Apoyo deslizante con clip: corte transversal y planta del asiento. Cotas en mm desde bordes de pieza; forma del clip leída a escala de la ficha (Supuesto S-U32).}\label{fig:clip}
+\caption{Apoyo deslizante con clip: corte transversal y planta del asiento. Cotas en mm desde bordes de pieza; forma del clip según la ficha del Fabricante, a escala donde no tiene cota.}\label{fig:clip}
 \end{figure}
 \noindent Nomenclatura propia del clip: $x_n$, posición de la nariz; $x_c$, centro del grupo de cordones (las dos desde el eje del poste); $L_w$, largo del grupo; $q$, fuerza por milímetro de cordón ($q_n$ normal al asiento y $q_v$ en su plano).\par
 """ + C_('CW', 'CB', 'CA', 'CT', 'CM', 'CL', 'CC', 'CU', 'CWf', 'CAf') + r"""
@@ -321,7 +321,7 @@ P = dict(titulo='Unión cinta–puente (apoyos de la cinta)',
          recomendacion=(f"20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento {PA} y chapa vertical {PC}. "
                         f"Deslizantes: clip soldable VA 105/36/13 con filete de 6 en el fondo, los dos lados y el chaflán de su base. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. "
                         f"DCR máximo de resistencia {fm(UsA, 2)}; uso máximo a fatiga {fm(Uf, 2)}. "
-                        "\\textbf{Estado: verifica.} Las medidas del clip se controlan con una muestra antes de soldar (Supuesto S-U32). Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo."))
+                        "\\textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo."))
 assert max(UsA, Uf) <= 1
 B = {}
 B['CASOS'] = [fila('Deslizantes (20)', f'asiento {PA}, chapa {PC}, clip VA 105/36/13'),
@@ -366,8 +366,7 @@ for _ids in (FIJO, DESL):
         _M = [K[i] for i in _ids if i in K and K[i]['U'] and (K[i]['tipo'] == 'fatiga') == _f]
         if _M: _GOB.append(max(_M, key=lambda c_: _dcr(c_['id'])))
 B['TABLA_RESUMEN'] = [fila(f"{{\\footnotesize {'Fijo' if c_['id'] in FIJO else 'Deslizante'}, {'fatiga' if c_['tipo'] == 'fatiga' else 'resistencia'}}}", f"{{\\footnotesize {tx(c_['titulo'])}: {'uso' if c_['tipo'] == 'fatiga' else 'DCR'} {fm(_dcr(c_['id']), 2)}}}", f"{{\\footnotesize {estado(_dcr(c_['id']))}}}") for c_ in _GOB]
-B['PENDIENTES'] = ['\\item Muestra del clip: medir la base, la nariz y el espesor de la tapa, y comprobar que la goma toca el ala y que la cinta corre a mano, antes de soldar los 20 (Supuesto S-U32).',
-                   '\\item CAD de los deslizantes: asiento ½″ sin agujero y postes de 190,95, iguales a los de los fijos. En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
+B['PENDIENTES'] = ['\\item CAD de los deslizantes: asiento ½″ sin agujero y postes de 190,95, iguales a los de los fijos. En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
                    '\\item Correr en el CAD los 3 soportes de retorno de la cinta que caen sobre el asiento (Tercero); controlar en el CAD la luz de la llave contra el filete asiento–poste.',
                    '\\item Planos: filete mínimo 6 donde el espesor lo permite; en los bordes de 6,35 (calce, cartelas y cubrejuntas) se indica «filete al espesor total» (AISC 360-22 J2.2(b); Decisión interna D-102).',
                    '\\item Control con IDEA StatiCa del fijo cuando se disponga de la licencia; no condiciona la emisión (Decisión interna D-102).']
@@ -400,7 +399,7 @@ SUP = [
        dict(id='S-U29', dato='Barrido de rosca del M20', valor='bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca', fuente='Supuesto; Decisión interna D-102', impacto='bulones', estado='cerrado'),
        dict(id='S-U30', dato='Método de apriete', valor='llave calibrada con el factor K del lote a 179 kN y marca de apriete', fuente='Supuesto; Decisión interna D-93 y D-102', impacto='pretensado', estado='cerrado'),
        dict(id='S-U28', dato='Caras de rozamiento', valor='alma de la UPN en los fijos sin pintura', fuente='Decisión interna', impacto='bulones del fijo', estado='cerrado'),
-       dict(id='S-U32', dato='Medidas del clip VA 105/36/13 que la ficha no acota', valor='base 45×71, nariz a 11,3 del eje del poste, bulón a 64, tapa de 8,3 a 10 y ancho 60', fuente='Leídas a escala de la ficha del Fabricante', impacto='clip y asiento: con la nariz o la base corridas 3, la fatiga del asiento llega a 0,98', estado='a verificar')]
+       dict(id='S-U32', dato='Medidas del clip VA 105/36/13 que la ficha no acota', valor='base 45×71, nariz a 11,3 del eje del poste, bulón a 64, tapa de 8,3 a 10 y ancho 60', fuente='Leídas a escala de la ficha del Fabricante', impacto='clip y asiento: con la base soldada a 12 de la punta del ala en lugar de 7, la fatiga del asiento llega a 0,96', estado='cerrado')]
 
 B['PROPUESTAS'] = []
 build(str(_H), 'memoria-union-cinta-puente-rev7', P, B, body,

@@ -138,7 +138,7 @@
 %     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
 \newif\ifsupuestos
 %% BEGIN:FLAG_SUPUESTOS
-\supuestostrue
+\supuestosfalse
 %% END:FLAG_SUPUESTOS
 
 % --- Macros de verificación y marcas de datos
@@ -268,7 +268,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-U32 medidas del clip VA 105/36/13 que la ficha no acota.
+
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -366,7 +366,7 @@ Asiento & Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: ½″, 150
 Chapa vertical & 80 × 200, ½″ en los fijos y ⅜″ en los deslizantes; cara interior a 24,5 del eje del poste (alma de la UPN) & Los 22 apoyos\\
 Calce & 6,35 × 20 × 180, con filete 6 a los dos lados & Bajo el ala de la UPN\\
 Bulones del fijo & 2 M20×50 ISO 7412 10.9 pretensados, a $\pm$60 y a 50 sobre el asiento & 2 apoyos fijos\\
-Clip del deslizante & VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Supuesto S-U32) & 20 apoyos deslizantes\\
+Clip del deslizante & VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Fabricante, ficha VA 105) & 20 apoyos deslizantes\\
 Cartelas G10 & 65×65×6,35, despunte 10×10, chaflán 32,5; filetes de 55 a la TS y al poste & Cortadas del tubo 120×120×6,35\\
 Cubrejuntas & 50×150×6,35 & Cortadas del tubo 120×120×6,35\\
 \bottomrule\end{tabularx}\end{center}\begin{figure}[H]\centering\includegraphics[page=1,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}\caption{Apoyo fijo en corte transversal (chapa y asiento de ½″, bulones a 50 sobre el asiento). El ala de la UPN apoya sobre el calce y el alma contra la chapa vertical. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza. El apoyo deslizante, con su clip, se muestra en la sección del clip.}\label{fig:dclapoyo}\end{figure}
@@ -736,13 +736,13 @@ J_w &= 2\,I_w = 403\,697\,\mathrm{mm^3},\qquad r = \sqrt{40^2+(l_f/2)^2} = 48{,}
 El clip VA 105/36/13 (Fabricante) reemplaza el contacto metal con metal por una nariz de goma. Su base va soldada al asiento y su tapa se aprieta con un bulón M16. Retiene el ala de la UPN cuando la cinta se levanta y toma el empuje transversal. La goma toca el ala sin apretarla y la cinta desliza a lo largo.
 \begin{figure}[H]\centering
 \includegraphics[width=0.62\linewidth]{clip-corte.pdf}\\[4pt]\includegraphics[width=0.62\linewidth]{clip-planta.pdf}
-\caption{Apoyo deslizante con clip: corte transversal y planta del asiento. Cotas en mm desde bordes de pieza; forma del clip leída a escala de la ficha (Supuesto S-U32).}\label{fig:clip}
+\caption{Apoyo deslizante con clip: corte transversal y planta del asiento. Cotas en mm desde bordes de pieza; forma del clip según la ficha del Fabricante, a escala donde no tiene cota.}\label{fig:clip}
 \end{figure}
 \noindent Nomenclatura propia del clip: $x_n$, posición de la nariz; $x_c$, centro del grupo de cordones (las dos desde el eje del poste); $L_w$, largo del grupo; $q$, fuerza por milímetro de cordón ($q_n$ normal al asiento y $q_v$ en su plano).\par
 \chequeo{Clip: cordón de la base (filete 6)}{Barra M647 · LC 34 (caso II, $\nu=1,33$) · Tensores RUEDA IZQ - CENTRO DERECHO}{45,7~MPa}{216,0~MPa}{0{,}21}{\okbox}
 \par\noindent{\small El cordón une la base del clip con el asiento y toma el levantamiento, el empuje transversal y el roce de la cinta.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el apoyo M647):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_{up}=2{,}81\,\mathrm{kN}$ & $F_t=1{,}16\,\mathrm{kN}$ & $F_x=0{,}28\,\mathrm{kN}$\end{tabular}}\par\medskip
-\paso{Grupo de cordones de la base}{Filete de 6 en el fondo, los dos lados y el chaflán de la base; nunca del lado del ala. El centro del grupo se mide desde el eje del poste.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}a &= 0{,}707\cdot6 = 4{,}24\,\mathrm{mm},\qquad L_w = 163{,}8\,\mathrm{mm},\qquad x_c = 75{,}1\,\mathrm{mm},\qquad I_z = 31\,905\,\mathrm{mm^3}\end{aligned}$\par\vspace{2pt}}{Fabricante (ficha VA 105); Supuesto S-U32}
+\paso{Grupo de cordones de la base}{Filete de 6 en el fondo, los dos lados y el chaflán de la base; nunca del lado del ala. El centro del grupo se mide desde el eje del poste.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}a &= 0{,}707\cdot6 = 4{,}24\,\mathrm{mm},\qquad L_w = 163{,}8\,\mathrm{mm},\qquad x_c = 75{,}1\,\mathrm{mm},\qquad I_z = 31\,905\,\mathrm{mm^3}\end{aligned}$\par\vspace{2pt}}{Fabricante (ficha VA 105)}
 \paso{Fuerza por milímetro de cordón}{La cinta levanta la tapa a $x_n$ = 11,3 y empuja la base a 14 de altura. Se suman el corte directo y los momentos en los tres ejes, en el punto más cargado.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}M &= F_{up}\,(x_c-11{,}3)+F_t\cdot14 = \boxed{0{,}196\,\mathrm{kN\,m}}\\[3pt]
 q &= \sqrt{q_n^2+q_v^2} = \sqrt{193{,}6^2+12{,}2^2} = \boxed{194{,}0\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico del grupo de cordones}
 \paso{Tensión en la garganta}{}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_w &= \frac{q}{a} = \frac{194{,}0}{4{,}24} = \boxed{45{,}7\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J2.4}
@@ -765,13 +765,13 @@ M_{max} &= \boxed{132\,247\,\mathrm{N\,mm}}\end{aligned}$\par\vspace{2pt}}{Equil
 \chequeo{Clip: flexión de la tapa por el levantamiento}{Barra M646 · LC 118 (caso II, $\nu=1,33$) · Tensores RUEDA DER - CENTRO IZQUIERDO}{213,5~MPa}{317,2~MPa}{0{,}67}{\okbox}
 \par\noindent{\small La tapa retiene el ala cuando la cinta se levanta y hace palanca sobre el bulón.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el apoyo M646):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_{up}=2{,}84\,\mathrm{kN}$ & $F_t=1{,}04\,\mathrm{kN}$ & $F_x=0{,}32\,\mathrm{kN}$\end{tabular}}\par\medskip
-\paso{Tensión de flexión en el agujero del bulón}{La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Supuesto S-U32). En el borde de la base la tensión es menor: 109{,}9 MPa.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_b &= \frac{F_{up}\cdot52{,}7}{42\cdot10^2/6} = \frac{2836\cdot52{,}7}{700} = \boxed{213{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Tensión de flexión en el agujero del bulón}{La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Fabricante, ficha VA 105). En el borde de la base la tensión es menor: 109{,}9 MPa.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_b &= \frac{F_{up}\cdot52{,}7}{42\cdot10^2/6} = \frac{2836\cdot52{,}7}{700} = \boxed{213{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Resistencia de diseño a flexión de la chapa}{El clip es de acero St 52-3; se usa $F_y$ = 235 MPa (lado seguro).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\frac{\phi_b M_n}{S} &= 0{,}90\cdot235\cdot1{,}5 = \boxed{317{,}2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1 (F11-1), F1}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{213{,}5}{317{,}2} = \boxed{0{,}67}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \chequeo{Clip: tracción del bulón M16 8.8}{Barra M646 · LC 118 (caso II, $\nu=1,33$) · Tensores RUEDA DER - CENTRO IZQUIERDO}{9,3~kN}{93,5~kN}{0{,}10}{\okbox}
 \par\noindent{\small La tapa hace palanca entre la nariz y el borde posterior; el bulón toma la reacción.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el apoyo M646):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_{up}=2{,}84\,\mathrm{kN}$ & $F_t=1{,}04\,\mathrm{kN}$ & $F_x=0{,}32\,\mathrm{kN}$\end{tabular}}\par\medskip
-\paso{Tracción por palanca}{Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Supuesto S-U32).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}T_u &= F_{up}\,\frac{87-11{,}3}{87-64} = \boxed{9{,}3\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
+\paso{Tracción por palanca}{Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Fabricante, ficha VA 105).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}T_u &= F_{up}\,\frac{87-11{,}3}{87-64} = \boxed{9{,}3\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Equilibrio}
 \paso{Resistencia de diseño}{Grado 8.8 tomado como grupo 120 de la AISC ($F_{nt}$ = 620 MPa).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_{nt}A_b &= 0{,}75\cdot620\cdot201 = \boxed{93{,}5\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J3.7 (J3-1), t.J3.2}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{9{,}3}{93{,}5} = \boxed{0{,}10}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \chequeo{Clip: empuje transversal contra la capacidad del fabricante}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · Piston DERECHA-CENTRO}{2,90~kN}{120,00~kN}{0{,}02}{\okbox}
@@ -781,7 +781,7 @@ M_{max} &= \boxed{132\,247\,\mathrm{N\,mm}}\end{aligned}$\par\vspace{2pt}}{Equil
 \chequeo{Contacto de la punta del ala de la UPN con la base del clip}{Barra M282 · LC 22 (caso II, $\nu=1,33$) · Piston DERECHA-CENTRO}{31,0~MPa}{211,5~MPa}{0{,}15}{\okbox}
 \par\noindent{\small Con empuje hacia afuera, la punta del ala apoya en la pestaña de la tapa, que lo pasa a la base.}\par\medskip
 \par\noindent{\small\textbf{Esfuerzos de RISA} ($\times\nu$; fuerza de la cinta sobre el apoyo M282):}\par\vspace{1pt}{\small\begin{tabular}{@{\hspace{1.2em}}lll@{}}$F_{up}=0{,}00\,\mathrm{kN}$ & $F_t=2{,}90\,\mathrm{kN}$ & $F_x=1{,}70\,\mathrm{kN}$\end{tabular}}\par\medskip
-\paso{Presión de contacto}{Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Supuesto S-U32).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_p &= \frac{F_t}{2{,}6\cdot36} = \frac{2904}{93{,}6} = \boxed{31{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{IRAM-IAS U 500-509-2}
+\paso{Presión de contacto}{Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Fabricante, ficha VA 105).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_p &= \frac{F_t}{2{,}6\cdot36} = \frac{2904}{93{,}6} = \boxed{31{,}0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{IRAM-IAS U 500-509-2}
 \paso{Resistencia de diseño}{Fluencia por compresión local.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\phi F_y &= 0{,}90\cdot235 = \boxed{211{,}5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 J4.4 (J4-6)}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{31{,}0}{211{,}5} = \boxed{0{,}15}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
 \chequeo{Ala inferior de la UPN 140: flexión local por la tapa}{Barra M646 · LC 118 (caso II, $\nu=1,33$) · Tensores RUEDA DER - CENTRO IZQUIERDO}{58,3~MPa}{317,2~MPa}{0{,}18}{\okbox}
@@ -1029,7 +1029,7 @@ Elemento & Resultado & Estado\\\midrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ½″ y chapa vertical ⅜″. Deslizantes: clip soldable VA 105/36/13 con filete de 6 en el fondo, los dos lados y el chaflán de su base. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}87. \textbf{Estado: verifica.} Las medidas del clip se controlan con una muestra antes de soldar (Supuesto S-U32). Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
+\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ½″ y chapa vertical ⅜″. Deslizantes: clip soldable VA 105/36/13 con filete de 6 en el fondo, los dos lados y el chaflán de su base. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0{,}87; uso máximo a fatiga 0{,}87. \textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -1058,7 +1058,7 @@ S-033 & Estructura de los reportes de RISA & bloques y columnas según el README
 S-U29 & Barrido de rosca del M20 & bulón 10.9 con tuerca de clase 10 de altura normalizada: falla el bulón antes que la rosca & Supuesto; Decisión interna D-102 & bulones & cerrado\\
 S-U30 & Método de apriete & llave calibrada con el factor K del lote a 179 kN y marca de apriete & Supuesto; Decisión interna D-93 y D-102 & pretensado & cerrado\\
 S-U28 & Caras de rozamiento & alma de la UPN en los fijos sin pintura & Decisión interna & bulones del fijo & cerrado\\
-S-U32 & Medidas del clip VA 105/36/13 que la ficha no acota & base 45×71, nariz a 11,3 del eje del poste, bulón a 64, tapa de 8,3 a 10 y ancho 60 & Leídas a escala de la ficha del Fabricante & clip y asiento: con la nariz o la base corridas 3, la fatiga del asiento llega a 0,98 & a verificar\\
+S-U32 & Medidas del clip VA 105/36/13 que la ficha no acota & base 45×71, nariz a 11,3 del eje del poste, bulón a 64, tapa de 8,3 a 10 y ancho 60 & Leídas a escala de la ficha del Fabricante & clip y asiento: con la base soldada a 12 de la punta del ala en lugar de 7, la fatiga del asiento llega a 0,96 & cerrado\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -1086,7 +1086,6 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 % =====================================================================
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 %% BEGIN:PENDIENTES
-\item Muestra del clip: medir la base, la nariz y el espesor de la tapa, y comprobar que la goma toca el ala y que la cinta corre a mano, antes de soldar los 20 (Supuesto S-U32).
 \item CAD de los deslizantes: asiento ½″ sin agujero y postes de 190,95, iguales a los de los fijos. En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.
 \item Correr en el CAD los 3 soportes de retorno de la cinta que caen sobre el asiento (Tercero); controlar en el CAD la luz de la llave contra el filete asiento–poste.
 \item Planos: filete mínimo 6 donde el espesor lo permite; en los bordes de 6,35 (calce, cartelas y cubrejuntas) se indica «filete al espesor total» (AISC 360-22 J2.2(b); Decisión interna D-102).

@@ -7,8 +7,8 @@
 
 **Falta**
 1. Fede: cambios en el CAD.
-2. Pedir al Proveedor el modelo 105/36/13 por escrito y una muestra; medir la base, la nariz y el espesor de la tapa (S-U32); probar que la goma toca el ala y que la cinta corre.
-3. Con las medidas reales, volver a correr `rev-7/clip.py` y cerrar S-U32 antes de soldar.
+2. Comprar 22 clips VA 105/36/13, con el modelo por escrito.
+3. (Cerrado: sin muestra, la ficha es la base, D-UC4.)
 4. Confirmar I-R7b (ancho de 80 del asiento), I-R7c (par que toma la UPN) e I-R7d (fatiga de la tapa del clip sin verificar).
 5. Correr 3 soportes de retorno de la cinta y controlar el acceso de la llave al M16 en +4219.
 

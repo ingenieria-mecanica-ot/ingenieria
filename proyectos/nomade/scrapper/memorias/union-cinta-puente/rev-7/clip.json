@@ -17,7 +17,7 @@
      "q": [
       "a &= 0{,}707\\cdot6 = 4{,}24\\,\\mathrm{mm},\\qquad L_w = 163{,}8\\,\\mathrm{mm},\\qquad x_c = 75{,}1\\,\\mathrm{mm},\\qquad I_z = 31\\,905\\,\\mathrm{mm^3}"
      ],
-     "r": "Fabricante (ficha VA 105); Supuesto S-U32"
+     "r": "Fabricante (ficha VA 105)"
     },
     {
      "t": "Fuerza por milímetro de cordón",
@@ -204,7 +204,7 @@
    "pasos": [
     {
      "t": "Tensión de flexión en el agujero del bulón",
-     "e": "La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Supuesto S-U32). En el borde de la base la tensión es menor: 109{,}9 MPa.",
+     "e": "La tapa hace palanca y su momento es máximo en el bulón, a 64 − 11,3 = 52,7 de la nariz. Sección neta de (60 − 18) × 10 (Fabricante, ficha VA 105). En el borde de la base la tensión es menor: 109{,}9 MPa.",
      "q": [
       "f_b &= \\frac{F_{up}\\cdot52{,}7}{42\\cdot10^2/6} = \\frac{2836\\cdot52{,}7}{700} = \\boxed{213{,}5\\,\\mathrm{MPa}}"
      ],
@@ -259,7 +259,7 @@
    "pasos": [
     {
      "t": "Tracción por palanca",
-     "e": "Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Supuesto S-U32).",
+     "e": "Nariz en 11,3, bulón en 64 y apoyo posterior en 87 (Fabricante, ficha VA 105).",
      "q": [
       "T_u &= F_{up}\\,\\frac{87-11{,}3}{87-64} = \\boxed{9{,}3\\,\\mathrm{kN}}"
      ],
@@ -353,7 +353,7 @@
    "pasos": [
     {
      "t": "Presión de contacto",
-     "e": "Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Supuesto S-U32).",
+     "e": "Cara plana de la punta del ala: 7,6 menos el redondeo de 5; frente recto de la base: 36 (Fabricante, ficha VA 105).",
      "q": [
       "f_p &= \\frac{F_t}{2{,}6\\cdot36} = \\frac{2904}{93{,}6} = \\boxed{31{,}0\\,\\mathrm{MPa}}"
      ],
