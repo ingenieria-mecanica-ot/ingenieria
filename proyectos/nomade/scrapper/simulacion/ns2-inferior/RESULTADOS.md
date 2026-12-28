@@ -27,7 +27,7 @@ El tamaño baja 1.41 veces entre una malla y la siguiente.
 | Reacción contra la carga unitaria | — | 0.01 % |
 | Fuerza de los cordones de cada pieza contra su carga unitaria | 2 % | 0.07 % o menos |
 | Reacción contra RISA | 2 % | Cumple salvo 12 casos (8 de Tensores y 4 de Pistón, sobre unos 10 900 por variante), de 2 a 3.5 %. Son fuerzas de 0.2 kN con error de 5 a 7 N. La reacción depende del equilibrio, no de la malla ni del cateto |
-| Malla media contra fina, usos mayores que 0.2 | 5 % | 0.9 % en el mayor uso de resistencia; 3.2 % en el peor, que es de fatiga con momentos (0.223 a 0.230) |
+| Malla media contra fina, usos mayores que 0.2 | 5 % | 0.1 % en el mayor uso de resistencia (pared, 0.814); 1.2 % en el peor de resistencia (pared de la columna con momento); 3.2 % en el peor de fatiga con momentos (0.223 a 0.230) |
 | Extrapolación al tamaño cero | — | No se puede ajustar el orden. El mayor uso (pared, 0.814) y el mayor por grupo en cordones (0.571) no cambian al refinar. El mayor por separado da 0.967, 0.966 y 0.957: el cambio crece al refinar, así que ese valor no está convergido; con orden 1 iría a 0.94, sólo indicativo |
 | Superposiciones y uniones repetidas | 0 | 0 caras con más de dos elementos; volumen encerrado igual a la suma de elementos |
 | Área pegada de cada cordón | Igual en las tres mallas | Cumple (lista en la salida de `mesh.py`) |
@@ -41,7 +41,7 @@ El tamaño baja 1.41 veces entre una malla y la siguiente.
 
 En las filas «Cordones», la memoria toma el mayor entre el pico y 1.25 veces la media (factor de ductilidad); el FEA no aplica ese factor.
 
-La norma no da la resistencia de la pared con momento de una chapa longitudinal. Las filas «con el momento» usan una interacción lineal: fuerza entre Rn, más momento en el plano entre Rn·L/4 (momento plástico de una línea de largo L con resistencia uniforme). **Interpretación conservadora, a confirmar;** la memoria no hace esta verificación. En las caras de la columna y de la transversal, la memoria toma el momento como nulo (método de fuerza uniforme).
+La norma no da la resistencia de la pared con momento de una chapa longitudinal. Las filas «con el momento» usan una interacción lineal: fuerza entre Rn, más momento en el plano entre Rn·L/4 (momento plástico de una línea de largo L con resistencia uniforme). **Interpretación conservadora, a confirmar (S-ID7):** entre dos estados resistentes la recta queda del lado seguro, y Rn·L/4 no cuenta la mayor resistencia de las puntas. No incluye el corte a lo largo de la cara ni la acción simultánea de las chapas vecinas. La memoria no hace esta verificación: toma el momento como nulo en la cara de la columna y en la de la transversal bajo la cruz horizontal (método de fuerza uniforme); bajo la cruz vertical sí lo tiene.
 
 ### Resistencia, diagonales y cruces sin momento (criterio de la memoria, D-107)
 
@@ -183,7 +183,7 @@ Memoria: `fatiga_nudos.py` corrido con V24 (`resultados/fatiga_memoria_v24.json`
 - El corte de la columna suma 0.31 en su cordón (F, 33 MPa).
 
 ## 4. Contra IDEA StatiCa
-Modelo «Nudo 1», RISA V24, los mismos 54 casos en los tres (diagonales y cruces sin momento). **IDEA también verifica:** cordones 75 %, deformación plástica 0.68 % en el larguero (límite 5 %).
+Modelo «Nudo 1», RISA V24, los mismos 54 casos en los tres (diagonales y cruces sin momento). **IDEA también verifica:** cordones 75 %, deformación plástica 0.68 % en el larguero (límite 5 %). Usos por cordón: `resultados/idea_v24.json`.
 
 | Cordones | Memoria | FEA, por grupo | FEA, por separado | IDEA, elemento más cargado |
 |---|---|---|---|---|
@@ -196,11 +196,13 @@ Modelo «Nudo 1», RISA V24, los mismos 54 casos en los tres (diagonales y cruce
 | Chapa de la cruz horizontal con la transversal | 0.14 | 0.20 | 0.24 | 0.39 |
 | Chapa de la cruz vertical con la transversal | 0.13 | 0.11 | 0.19 | 0.21 |
 | Chapa de la cruz vertical con la columna | 0.09 | 0.13 | 0.18 | 0.46 |
-| Columna con el larguero | 0.25 | 0.11 | 0.11 | 0.60 |
-| Transversal con el larguero | 0.23 | 0.12 | 0.12 | 0.54 |
+| Columna con el larguero ² | 0.25 | 0.11 | 0.11 | 0.60 |
+| Transversal con el larguero ² | 0.23 | 0.12 | 0.12 | 0.54 |
 
-- **Las columnas no miden lo mismo.** IDEA informa el elemento más cargado, con las piezas en régimen plástico; la memoria y el FEA «por grupo» dan una fuerza repartida. Por eso IDEA da más en todos. No es una diferencia de cargas.
-- Las barras de las diagonales y de la cruz horizontal dan casi lo mismo en IDEA (74 a 75 %) con fuerzas distintas. **Interpretación:** el metal de aporte ya reparte en plástico; ese número no se puede escalar con la carga.
+² Sin el corte en la base. Con el corte de 22.1 kN, el cordón de la columna llega a 0.31 (§ 5.1). El de la transversal, con 5.3 kN, a 0.06 (§ 5.1).
+
+- **Las columnas no miden lo mismo.** IDEA informa el elemento más cargado, con las piezas en régimen plástico; la memoria y el FEA «por grupo» dan una fuerza repartida. IDEA da más en todos; la causa no está comprobada, porque las fuerzas por cordón no se compararon.
+- Las barras de las diagonales y de la cruz horizontal dan casi lo mismo en IDEA (74 a 75 %). **Interpretación:** el metal de aporte ya reparte en plástico; ese número no se puede escalar con la carga.
 - La fuerza total de cada cordón en IDEA contra la del FEA no está comparada todavía.
 
 ## 5. Diferencias con la memoria
@@ -247,6 +249,8 @@ Usos mayores que 0.2 en la memoria o en el FEA.
 | Con momentos | Pared de la columna bajo la chapa de la cruz vertical, con el momento | 0.09 | 0.37 |
 | Las dos | Fatiga, borde de la chapa de la diagonal contra la columna (C″) | 0.04 | 0.13 / 0.36 |
 | Las dos | Fatiga, borde de la chapa de la cruz vertical contra la columna (C″) | 0.02 | 0.15 / 0.27 |
+| Con momentos | Fatiga, borde de la chapa de la diagonal contra el larguero (C″) | 0.44 | 0.53 |
+| Con momentos | Fatiga, borde de la chapa de la cruz vertical contra la transversal (C″) | 0.90 | 0.23 |
 
 En las caras de la columna hay una diferencia de criterio conocida: la memoria no pone momento ahí y el FEA sí lo encuentra. No se separó cuánto explica.
 
@@ -255,7 +259,7 @@ En las caras de la columna hay una diferencia de criterio conocida: la memoria n
 - Segunda pasada de la revisión independiente, sobre lo corregido.
 - Causas de § 5.3.
 - Fuerza total por cordón, IDEA contra FEA (§ 4).
-- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico por norma (0.48). A fatiga no está verificada.
+- Flexión de la pared del larguero junto a la punta de la chapa de la diagonal (`LECTURA.md` § 4). N18, IZQUIERDA-CENTRO, LC 8, a 195 mm del centro: la tensión elástica transversal pasa los 220 MPa hasta unos 11 mm del pie del cordón (300 MPa a 5 mm, ×ν; 200 MPa sin ν), con signo contrario en la cara interior. Coincide en las tres mallas, así que no es un pico numérico. A resistencia, la pared se verifica en plástico: 0.48 sólo con la fuerza, por norma, y 0.81 con el momento, por interpretación. A fatiga no está verificada.
 
 ## 7. Cómo se repite
 Imágenes: `estados_post.py`, `post_campos.py` (LaurusFede) y `post_imagenes.py`; están en `imagenes/`.
