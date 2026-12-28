@@ -88,3 +88,12 @@ Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle a
 - La torsión por H3-6 es cuadrática: el code check de RISA se escala por (220/205)², no lineal (K3 0,57 → 0,61).
 - Faltaba el metal base de la cartela G10 en la línea de soldadura (S8c). Primer cálculo dio ISO 1,01 por usar 0,93·t en el control ISO; el resto de los chequeos ISO usa t nominal, y con t nominal da 0,94. AISC: F11 y J4.2 por separado (0,69); la suma lineal daba 1,06 y no es criterio de la norma.
 - Lección: al cambiar un filete, revisar también el metal base de cada chapa que lo recibe.
+
+## Rev. 7 (28 dic): clip en lugar de grapa, cargas V24
+
+- La Rev. 7 anterior (grapa, propuesta del asiento de M646 y M647) no se emitió; se rehízo con el clip.
+- La revisión independiente encontró que el plano pedía cordón solo en el fondo y los lados y el cálculo contaba también el chaflán: sin él la fatiga del cordón da 1,31. Lección: el plano y el cálculo se cotejan tramo por tramo.
+- El asiento se había verificado en la cara del poste (0,69). El momento sigue creciendo hasta donde empiezan los cordones: máximo a x = 53, uso 0,87. Lección: en un voladizo con la carga entrando por cordones, se recorre toda la longitud.
+- La tapa del clip se había verificado en el borde de la base (110 MPa); gobierna el agujero del bulón (213 MPa).
+- Cargas V24 en lugar de V19: el levantamiento sube de 2,56 a 2,84 kN (×ν); los fijos casi no cambian.
+- El code check de RISA usa el espesor nominal y esquinas vivas: se escala por 1,152 (nominal sobre diseño) y, en H3-6, por su cuadrado.
