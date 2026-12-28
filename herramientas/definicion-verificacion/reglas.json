@@ -66,11 +66,11 @@
   [
    "F05",
    "El flujo",
-   "Qué uniones van a FEA",
-   "Elegiste IDEA StatiCa en todas. FEA lleva mucho más trabajo por unión.",
+   "Qué uniones van a FEA en un proyecto nuevo",
+   "En el Scrapper ya lo definiste: primero NS-2, después los demás nudos del puente y del carro, soldados y abulonados. Falta el criterio general. FEA lleva mucho más trabajo por unión que IDEA StatiCa.",
    "FEA en la unión más exigida de cada tipo, en lo que la norma no cubre y donde memoria e IDEA StatiCa difieran más de 10 % sin causa.",
    [
-    "FEA en todas",
+    "FEA en todas, como en el Scrapper",
     "FEA solo cuando yo lo pida"
    ]
   ],
