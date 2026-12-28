@@ -1,6 +1,6 @@
 # Carro del redler: tope del cilindro y altura de la tolva
 
-28 dic 2026. Pasado a `V_Actual` de G:. Solo cambió `10.04 - Carro Redler.SLDASM`; no se tocó ninguna pieza ni medida.
+28 dic 2026. Pasado a `V_Actual` de G:. El tope y la tolva solo cambiaron `10.04 - Carro Redler.SLDASM`; las rutas, otros 5 ensambles. No se tocó ninguna pieza ni medida.
 
 ## Qué estaba mal
 
@@ -35,10 +35,26 @@ La causa por la que trababa el límite de distancia no quedó determinada: al ac
 - Arrastre con mouse simulado: no pasa de 520 ni de 723. Si el mouse cruza al otro lado del bulón, el redler salta al otro extremo, siempre dentro del rango.
 - Saltos de 60°, 180° y −90° por API: al reconstruir vuelve al rango.
 
-## Lo que ya estaba y sigue
+## Rutas viejas (mismo día, más tarde)
 
-- «Tensores» abre con el error 2 (archivo no encontrado). El archivo anterior da lo mismo. En la copia local, 9 rutas apuntaban a `C:\ingenieria\carro-v8`, que ya no existe. No se corrigió.
-- Al forzar la reconstrucción aparecen 2 advertencias, en Testera-1 y en el redler 10.06. El archivo anterior da las mismas. Al abrir hay 0.
+20 rutas guardadas a `C:\ingenieria\carro-v8`, carpeta que ya no existe, pasaron a `V_Actual` de G: (`scripts/pase_rutas.py`). No cambió geometría ni medidas.
+
+| Ensamble | Rutas | A qué apuntaban |
+|---|---|---|
+| 10.04.01 - Estructura | 8 | Las 2 bridas y los 6 módulos |
+| 10.04.01.04.04 - Lateral | 5 | G10, G15, N1, N3, N4 |
+| 10.04.01.04.05 - Piso Torre | 3 | EN10, EN11, EN13 |
+| 10.04.05 - Enganches Redler | 2 | Enganche inferior y superior |
+| 10.04.05.02 - Enganche superior | 2 | EN7, EN13 |
+
+- **Por qué no se vieron antes:** `GetDocumentDependencies2`, que usa `auditar_rutas.py`, no las lista. Salieron de dos lugares: la ruta de los componentes suprimidos y el evento `ReferencedFilePreNotify` al abrir. SolidWorks igual cargaba el archivo correcto.
+- **Control desde G:, seis configuraciones:** 0 archivos inexistentes pedidos, 0 avisos al abrir, 0 FIX, 0 choques, mismas piezas y peso.
+- **Respaldo:** `C:\ingenieria\respaldo-G-20261228-rutas`, con `sha1.txt`.
+
+## Lo que sigue
+
+- **Código 2 (archivo no encontrado) en «Tensores».** Sale solo si `OpenDoc6` pide esa configuración por nombre. Continúa con las rutas corregidas y no falta ningún archivo. Abriendo normalmente y pasando a «Tensores» no hay error ni avisos. Causa no determinada.
+- **2 advertencias al forzar la reconstrucción.** Son de la operación «Surface-Imported1» de `LENTAX F2T3 90 PH HB3` y `Lentax KL45-180 30HP`. Sacarlas exige reparar o reimportar esas piezas.
 
 ## Volver atrás
 
