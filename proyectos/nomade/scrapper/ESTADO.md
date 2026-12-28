@@ -71,6 +71,8 @@
 ## 6. Carro del redler y contrapeso
 
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
+- **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos quedaron viejos. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
+- **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
 - **Cálculo** (RISA V15, solo Pistones): 21 memorias en `memorias/carro/salida/` (nudos NC, bridas UC y barras).
 - **No apto para fabricar. Con las piezas del CAD no verifican:**
 
@@ -90,10 +92,10 @@
 ## 7. Unión cinta–puente
 
 - **Definido:** 22 apoyos, 2 fijos en el extremo H (M306 y M308) y 20 deslizantes. La cinta va plana sobre el puente (D-RG4).
-- **Cambio en curso (D-UC2, 25 dic):** los 20 deslizantes llevarán un clip soldable comercial en lugar de la grapa. Recomendado: VA 105/36/13 con asiento de 12,7 mm.
-- **Abierto:** el asiento de 6,35 mm no verifica a fatiga en M646 y M647, y con 12,7 mm sí (D-138). Si los de 6,35 ya están cortados, la alternativa es un nervio.
-- **Memoria:** la Rev. 7 describe la grapa y no se emite; se rehace con el clip.
-- **Falta:** confirmar el modelo de clip y si los asientos ya están cortados; probar una muestra; memoria, planos y artefacto con el clip; 4 agujeros Ø22 en la UPN 140 de la CT Móvil, en los 2 apoyos fijos.
+- **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12,7 mm sin agujero y poste de 190,95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
+- **Memoria:** Rev. 7 (`union-cinta-puente/rev-7`), cargas RISA V24. Verifica: resistencia 0,87 (fijo) y 0,67 (deslizante); fatiga 0,63 (fijo) y 0,87 (asiento del deslizante).
+- **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
+- **Falta:** cambios en el CAD; comprar 22 clips; 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
 
 ## 8. Cintas (solo CAD)
 

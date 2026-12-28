@@ -1,6 +1,6 @@
 # Reglas de modelado
 
-Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
+Generado desde `reglas.json` (28 dic 2026). No editar a mano. Todas son inviolables, salvo las marcadas PROPUESTA: esas no se aplican sin preguntar.
 
 ## De RISA al modelo
 
@@ -32,6 +32,10 @@ Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolab
 - **ARB-14.** Una pieza repetida se dibuja una sola vez; las demás se ubican con patrones, simetrías o el croquis maestro. Si solo sirve espejada, lleva el mismo código con «-M».
 - **ARB-15.** En el archivo de cada perfil hay una sola extrusión, hasta un vértice. Cada configuración mueve ese vértice al largo que resulta del croquis maestro. Así se cumplen las dos reglas: una configuración por barra y sin cotas sueltas.
 - **ARB-16.** En lo que se diseña está prohibido fijar componentes con «Fix» («Fijar»). Todo se ubica con relaciones de posición: el primer componente, contra los planos generales del ensamble; los demás, desde ahí. El componente que SolidWorks fija solo al insertarlo también se libera y se relaciona.
+- **ARB-17.** El contorno de toda chapa se dibuja atado al croquis maestro de su unión, con relaciones (coincidente, colineal, paralela, tangente, igual). Están prohibidas las cotas sueltas a coordenadas, al origen o a centros de arco. Solo se acotan medidas propias de la chapa: radios, chaflanes y vuelos.
+- **ARB-18.** El croquis maestro de una unión dibuja la unión, no solo puntos: caras de apoyo, largo de los cordones, agujeros y topes. La posición de la chapa en el ensamble también sale de ese maestro. Control: al cambiar una medida del maestro la chapa lo sigue, sin errores.
+- **ARB-19.** PROPUESTA, sin aprobar: Una relación de posición se apoya en planos, ejes o agujeros, nunca en un borde redondeado o un chaflán: esos bordes cambian al redibujar la pieza y la relación se suelta.
+- **ARB-20.** Una tapa o platabanda va en una sola chapa en todo su largo. Si un tramo pide más espesor, se agrega un suplemento ahí o se usa una brida más gruesa; no se parte la chapa.
 
 ## Carpetas, jerarquía y numeración
 
@@ -75,7 +79,7 @@ Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolab
 - **BUL-3.** Se deja el lugar que necesita el filete elegido, según el tamaño de sus catetos.
 - **BUL-4.** Las piezas son uniformes, continuas y suaves: sin puntas ni cantos vivos agresivos.
 - **BUL-5.** No se modelan ni los cordones de soldadura ni los bulones.
-- **BUL-6.** Radio mínimo de las esquinas exteriores: en bridas, el espesor de la placa más fina; en las demás piezas, su propio espesor. Excepción: el contorno tangente de una pieza con agujero, como la del pasador pivotante.
+- **BUL-6.** Radio mínimo de las esquinas exteriores libres: en bridas, el espesor de la placa más fina; en las demás piezas, su propio espesor. El redondeo no va en un borde que lleva cordón de soldadura ni donde topa otra pieza: ahí la esquina queda viva. Los nervios y las cartelas que trabajan como nervio no llevan esquinas redondeadas. Excepción: el contorno tangente de una pieza con agujero, como la del pasador pivotante.
 - **BUL-7.** `D` es el diámetro nominal del bulón y se mide desde el centro del agujero. Agujero pasante normal: M20 con Ø22, como en el puente. Si la norma del proyecto pide más distancia, rige la norma.
 - **BUL-8.** También se deja lugar para la llave y para la torcha.
 - **BUL-9.** Una unión que no verifica no se fabrica. El plugin modela; los espesores, bulones y filetes salen de la memoria o de una consulta.
@@ -100,6 +104,8 @@ Generado desde `reglas.json` (24 dic 2026). No editar a mano. Todas son inviolab
 - **CAR-15.** Los nervios van perpendiculares a la cartela, soldados a ella y al perfil, con su mismo espesor y uno enfrente del otro, donde el eje de la diagonal corta la cara del perfil.
 - **CAR-16.** El nervio llega hasta el borde de la cara plana del perfil y deja lugar para el cordón de la diagonal, la llave y la torcha. Si no entra, se pregunta.
 - **CAR-17.** Dos perfiles con sus caras de apoyo en un mismo plano cuentan como uno solo.
+- **CAR-18.** Un nervio va solo donde todo su borde apoya en la cara plana del perfil. Si apoya en un tramo corto de cordón, se cambia por una forma que entre bien o se deja el nervio de un solo lado.
+- **CAR-19.** Un módulo que se repite por simetría se coloca espejado, no dos veces igual. Después se controla, pieza por pieza, que nervios y cartelas caigan del mismo lado respecto de la estructura.
 
 ## Bridas
 

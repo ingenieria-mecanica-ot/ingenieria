@@ -348,7 +348,7 @@ Magnitud & Valor & Origen\\\midrule
 Acero de la estructura (F-24) & \(f_y=235\MPa\), \(f_u=370\MPa\) & Norma: IRAM-IAS U 500-503 tabla 1\\
 Luz de cálculo & \(L=\VAR{L}\m\) & Modelo estructural (RISA)\\
 Carga de diseño & \(P=\VAR{P}\kN\) & \VAR{origen}\\
-Coeficiente supuesto & \(\mu=0{,}14\)\supu{S1} & Supuesto S1\\
+Coeficiente supuesto & \(\mu=0.14\)\supu{S1} & Supuesto S1\\
 %% END:TABLA_DATOS
 \bottomrule
 \end{tabularx}
@@ -433,7 +433,7 @@ Elemento & Servicio & Caso I & Caso II & Caso III\\\midrule
   xmin=0,xmax=6,enlarge y limits={upper,value=0.15}]
 %% BEGIN:PLOT_MOMENTO
 \addplot[thick,union,fill=union!15] coordinates {(0,0) (2.4,43.2) (6,0)} \closedcycle;
-\node[font=\scriptsize,anchor=north west] at (axis cs:2.4,43.2) {\(M_{max}=43{,}2\)};
+\node[font=\scriptsize,anchor=north west] at (axis cs:2.4,43.2) {\(M_{max}=43.2\)};
 %% END:PLOT_MOMENTO
 \end{axis}
 \end{tikzpicture}
@@ -492,9 +492,9 @@ Elemento & Servicio & Caso I & Caso II & Caso III\\\midrule
 \toprule
 Alternativa & kg/m & Solicitación máx & Uso & \\\midrule
 %% BEGIN:TABLA_ALTERNATIVAS
-$150\times150\times8$ & 34{,}4 & 187 MPa & 85\,\% & \\
-$200\times200\times8$ & 46{,}9 & 103 MPa & 47\,\% & \textbf{adoptado}\\
-$250\times250\times8$ & 59{,}5 & 70 MPa & 32\,\% & \\
+$150\times150\times8$ & 34.4 & 187 MPa & 85\,\% & \\
+$200\times200\times8$ & 46.9 & 103 MPa & 47\,\% & \textbf{adoptado}\\
+$250\times250\times8$ & 59.5 & 70 MPa & 32\,\% & \\
 %% END:TABLA_ALTERNATIVAS
 \bottomrule
 \end{tabular}

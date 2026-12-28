@@ -6,7 +6,7 @@ Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del de
 
 1. Español, técnico y directo. Conclusión primero, bloques cortos, una sola recomendación. Los errores se corrigen explícitamente. Piezas nombradas por lo que son y dónde están; toda sigla explicada.
 2. Antes de una tarea compleja se lee el registro del subproyecto (estado, decisiones, descartes, supuestos, último handoff) y se cierran todas las dudas con el responsable, juntas y numeradas.
-3. Unidades SI. Las no SI se convierten mostrando el valor original. Toda ecuación se verifica dimensionalmente. Coma decimal en entregables.
+3. Unidades SI. Las no SI se convierten mostrando el valor original. Toda ecuación se verifica dimensionalmente. Punto decimal en todo.
 4. Normas técnicas: las de la tabla de normas del subproyecto. Pocas, sin mezclar en una verificación (una rige, otra de control). Cada valor se cita con norma, edición y cláusula. Conflictos e interpretaciones: los decide el responsable.
 5. Cero supuestos no declarados. Lo que falta se pide. Lo provisorio se marca SUPUESTO y va a `supuestos.csv`; el entregable lleva "CONTIENE SUPUESTOS A VERIFICAR".
 6. Geometría del CAD o STEP real; material de la norma para el grado y el espesor. Nunca se cita algo no leído en la sesión.
