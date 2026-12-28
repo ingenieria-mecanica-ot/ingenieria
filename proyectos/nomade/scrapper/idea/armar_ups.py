@@ -8,7 +8,7 @@ original no se toca. Correcciones sobre lo importado:
   4. placa roscada en F-36 y edicion AISC 360-22 LRFD.
 Uso: python armar_ups.py <carpeta de trabajo> <cargas_ups.json> <carpeta de salida>"""
 import json, os, re, sys
-import api
+import api, cordones
 
 W, CARGAS, SAL = sys.argv[1:4]
 X = 'xyz'
@@ -111,4 +111,4 @@ if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True)
     for mom, suf in ((False, 'sin momentos en diagonales (D-107)'), (True, 'con momentos de RISA')):
         pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - V24 - {suf}.ideaCon')
-        api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)
+        print('   catetos', cordones.aplicar(f'/projects/{pid}', C)); api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)

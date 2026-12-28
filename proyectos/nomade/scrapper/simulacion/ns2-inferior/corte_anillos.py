@@ -5,6 +5,7 @@ import json, sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 import comparar as C, numpy as np
+GT = {'columna': .707 * C.HK['C'], 'transversal': .707 * C.HK['T']}      # garganta de cada cordon (D-146)
 AN = {'columna': ('w_COL_riel>RIEL', 1, (0, 60, 0), C.CA.K5[1]), 'transversal': ('w_TRANS_riel>RIEL', 0, (-60, 0, 0), C.CA.K5[0])}
 
 
@@ -16,7 +17,7 @@ def tarea(a):
         for n in ns:
             q = C.cargas(d, lc, n, modo)[0]
             for k, (w, ax, cen, g) in AN.items():
-                X = C.IF[w] @ q; M = X[3:] - np.cross(cen, X[:3]); V = np.delete(X[:3], ax); t = g['tb']; b = g['Bb']; vs = V / (2 * b * C.G)      # N/mm2, cada componente por sus dos lados
+                X = C.IF[w] @ q; M = X[3:] - np.cross(cen, X[:3]); V = np.delete(X[:3], ax); t = g['tb']; b = g['Bb']; vs = V / (2 * b * GT[k])      # N/mm2, cada componente por sus dos lados
                 if lc in C.F.LCS: S.setdefault((n, k), []).append(vs / 1.5)
                 if refl: continue
                 Mip, Mop = (M[1], M[2]) if ax == 0 else (M[0], M[2]); u5 = C.V.k5(abs(X[ax]), Mip, Mop, b, b, 90, 6., C.V.k1_Be(g['B'], g['t'], g['Fy'], b, t, g['Fyb']), beta=b / g['B'])['dcr']

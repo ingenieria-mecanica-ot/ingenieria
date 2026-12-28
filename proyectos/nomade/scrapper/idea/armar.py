@@ -6,7 +6,7 @@ en ejes de la barra. En el IOM las mismas magnitudes son esfuerzos internos: ext
 Uso: python armar.py <carpeta de trabajo> <carpeta con las cargas .json> <carpeta de salida> [modelo ...]"""
 import json, os, re, subprocess, sys
 import servicio; servicio.arrancar()
-import api, ajustar_cad, bridas
+import api, ajustar_cad, bridas, cordones
 
 W, CAR, SAL = sys.argv[1:4]
 VER = os.environ.get('IDEA_VERSION', 'V24')                        # rotulo de los archivos: V24, V24 con momentos...
@@ -132,7 +132,7 @@ def hacer(nombre):
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
     bridas.antes(C, nombre)
     if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json'), inicio=INICIO.get(nombre), rala=nombre in ('Nudo 2', 'Extremo superior', 'Extremo superior con refuerzo')), sep='\n     ')
-    reponer(C, P, D, nombre); bridas.despues(C, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, f'{nombre} - {VER}.ideaCon'))
+    reponer(C, P, D, nombre); bridas.despues(C, nombre); print('   catetos', cordones.aplicar(P, C)); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, f'{nombre} - {VER}.ideaCon'))
     print(nombre, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '|', av, '| faltan', falt, '| ops', len(ops), 'de', len(D['ops']), resumen(C)); api.cerrar(pid)
 
 

@@ -1,7 +1,7 @@
 # NS-2: hoja de lectura del FEA, escrita antes de correr
 
 **Estado:** aprobada el 25 dic (D-144). NS-2 es el nudo inferior intermedio sobre el larguero 120×120. Resultados: `RESULTADOS.md`.
-**CONTIENE SUPUESTOS A VERIFICAR:** cordones de 6 mm en todos los contactos (el STEP no los trae).
+**Cordones (D-146):** cateto igual al espesor de la pieza más delgada: 6,35 mm entre piezas de 6,35 y 4,75 mm donde llega un tubo de 4,75.
 
 Dibujo de los cortes: `hoja_lectura.png` (posiciones medidas sobre la malla). «Usos» de comparación: memoria NS-2 Rev. 3, con RISA V23. La comparación final usa los mismos esfuerzos en los dos lados.
 
@@ -33,9 +33,9 @@ AISC 360-22, Apéndice 3, § 3.2 (p. 16.1-205): la tensión sale de un análisis
 | Dónde | Qué se lee | Categoría | Uso en la memoria |
 |---|---|---|---|
 | **Corte A**, chapas | Axil y flexión del corte, sobre el ancho de Whitmore | E | 0,43 diagonal; 0,44 cruz horizontal; 0,23 cruz vertical |
-| **Corte B**, chapas, a 9 mm del pie (1,5 catetos) | Tensión perpendicular al cordón, promedio en el espesor, ajustada a una recta a lo largo del cordón | C (pie) y C″ (raíz) | 0,18 o menos |
+| **Corte B**, chapas, a 1,5 catetos del pie (9,5 o 7,1 mm) | Tensión perpendicular al cordón, promedio en el espesor, ajustada a una recta a lo largo del cordón | C (pie) y C″ (raíz) | 0,18 o menos |
 | Garganta de cada cordón | Fuerza por mm sobre la garganta | F | 0,32 o menos |
-| **Corte C**, tubos, a 9 mm de la punta de la chapa | Axil y flexión de la sección completa | E | 0,29 larguero; 0,30 columna |
+| **Corte C**, tubos, a 1,5 catetos de la punta de la chapa | Axil y flexión de la sección completa | E | 0,29 larguero; 0,30 columna |
 
 - La distancia de 1,5 catetos es la que usa IDEA StatiCa; no es de AISC.
 - **Corte B junto a la columna, chapa de la cruz vertical:** cruza un cordón de la barra. Se lee sólo la parte libre.
