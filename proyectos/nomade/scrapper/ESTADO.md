@@ -71,7 +71,7 @@
 ## 6. Carro del redler y contrapeso
 
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
-- **Uniones del carro (28 dic, solo en copia local, sin pasar a G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md`.
+- **Uniones del carro (28 dic, solo en copia local, sin pasar a G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, sin configuraciones de posición. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** la configuración «Recorrido», la que abre, frena al arrastrar en 520 y 723 mm entre ojos del cilindro (tope de giro de 25,54° a 35,62°). La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-limites-carro/LEEME.md`.
 - **Cálculo** (RISA V15, solo Pistones): 21 memorias en `memorias/carro/salida/` (nudos NC, bridas UC y barras).
 - **No apto para fabricar. Con las piezas del CAD no verifican:**

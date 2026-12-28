@@ -92,6 +92,6 @@ Carro completo, seis configuraciones, comparado con la copia previa al cambio (`
 
 ## Pendiente
 
-- Llevar los cambios a G:, cuando Fede lo indique. Al guardar, los ensambles también regrabaron piezas que no cambiaron: antes de copiar hay que separar las realmente modificadas.
+- Pasar a G:. Aprobado por Fede; falta resolver antes la configuración que usa el puente: `MECANISMO.md`.
 - N4 y N1: quitarlos o no, a la espera de Fede.
 - Tapa superior única, antivuelco y las 5 chapas TT sin convertir: van con la testera nueva, en otro hilo.
