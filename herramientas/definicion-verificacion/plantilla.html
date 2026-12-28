@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%TITULO%%</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  /* Ficha técnica de taller: neutros acero, verde de marca (franjas) como acento de estructura,
+     naranja = piezas del empalme (igual que en el 3D). Columna de lectura + visor ancho. */
+  --bg:#f4f5f3; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#d8dcd9;
+  --accent:#0a6836; --brand-claro:#80c342; --brand-medio:#509642; --brand-oscuro:#0a6836; --piece:#d85a30; --ok:#2c7a4b; --warn:#9a6200; --bad:#b0372b; --canvas:#e9ebe7;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15191d; --panel:#1d2329; --ink:#e7eaec; --muted:#9aa4ad; --line:#323a42;
+  --accent:#80c342; --piece:#ef7a4f; --ok:#5cc28a; --warn:#e3aa4a; --bad:#ef7d70; --canvas:#252c33; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:.2px}
+h2{font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px;margin:34px 0 12px}
+h2::before{content:"";width:6px;height:22px;background:var(--accent);border-radius:1px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 10px;max-width:72ch}
+.mono,td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{border-top:4px solid var(--accent);border-bottom:4px solid var(--accent);padding:14px 0;margin-bottom:16px;display:grid;gap:6px}
+header .sub{color:var(--muted)}
+.decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:6px}
+.dcell{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:6px;padding:10px 12px}
+.dcell b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.dcell span{font-weight:600}
+/* visor */
+.viewer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row .lbl{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);min-width:118px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{border-color:var(--piece);background:color-mix(in srgb,var(--piece) 14%,var(--panel));font-weight:600}
+button.nv{text-decoration:line-through;color:var(--muted)}
+label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+/* tablas y fichas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);font-weight:600;font-size:13px;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.p-ok{color:var(--ok)}.p-warn{color:var(--warn)}.p-bad{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.box ul{margin:0;padding-left:18px}
+.eq{font-family:var(--font-mono);font-size:13.5px;background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;margin:6px 0;overflow-x:auto}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:640px){#v{height:420px}.row .lbl{min-width:100%}h1{font-size:25px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* ---- agregados de la plantilla (24/11/2026) ---- */
+.eqb{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;overflow-x:auto}
+.eqb .lbl{font-family:var(--font-display);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.eqb mjx-container{margin:.35em 0!important}
+.res-box{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 8px}
+
+/* ---- selector de tema (9/12/2026) ---- */
+#tema{font-size:12px;padding:3px 9px}
+
+header .top{display:flex;justify-content:space-between;align-items:center}
+header .logo{height:46px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
+
+.regla{display:grid;grid-template-columns:62px 1fr auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.box .regla:first-of-type{border-top:none}
+.cod{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);padding-top:2px;white-space:nowrap}
+.regla p{margin:0;min-width:0;overflow-wrap:anywhere}.regla .por{font-size:13.5px;color:var(--muted);margin-top:3px}.regla .fu{font-size:12.5px;color:var(--muted);font-style:italic}
+.p-line{color:var(--muted)}
+#logo svg{height:38px;width:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 14px;overflow-x:auto;padding:8px 0;margin-bottom:6px;font-size:13.5px}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--accent)}h2{scroll-margin-top:48px}
+.lema{font-size:17px;border-left:4px solid var(--accent);padding:4px 14px;margin:14px 0;max-width:80ch}
+.paso{display:grid;grid-template-columns:34px 1fr minmax(190px,34%);gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}.paso:first-child{border-top:none}
+.paso .n{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--accent);line-height:1.2}.paso p{margin:2px 0 0;font-size:14px}
+.puerta{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:6px 10px;font-size:13.5px;align-self:start}.puerta b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.formu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.eqb{margin:0}
+td .pill{white-space:normal}
+
+.def{padding:14px 0;border-top:1px solid var(--line)}.def:first-of-type{border-top:none}.def h3{margin-bottom:4px}.def p{margin:0 0 6px}.def .por{font-size:13.5px;color:var(--muted)}
+.def.ok h3::after{content:" ✓";color:var(--ok)}
+.ops{display:flex;flex-direction:column;gap:5px;margin-top:6px}.ops label{font-size:14px;align-items:flex-start;padding:3px 0;cursor:pointer}.ops input{margin-top:4px}
+textarea{width:100%;font:inherit;font-size:14px;min-height:62px;padding:8px;margin-top:6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink)}textarea[hidden]{display:none}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+.barra{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px;font-size:13.5px}progress{accent-color:var(--accent);width:160px}
+.caso{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}@media (max-width:860px){.caso{grid-template-columns:minmax(0,1fr)}}
+.caso svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:block}
+.caso .ref{display:grid;gap:8px;margin-top:10px;font-size:14px}.caso .ref b{display:block;font-family:var(--font-display);font-size:13px;color:var(--muted)}
+.bn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);font-family:var(--font-display);font-weight:700;font-size:13px}
+.sel{display:grid;gap:8px;margin-bottom:14px}.sel button{min-height:34px}
+svg .m{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}svg .p{fill:color-mix(in srgb,var(--piece) 26%,var(--panel));stroke:var(--piece);stroke-width:1.8}svg .w{stroke:var(--ink);stroke-width:5;stroke-linecap:butt;fill:none}svg .l{stroke:var(--ink);stroke-width:1.4;fill:none}svg .d{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:7 5;fill:none}svg .f{stroke:var(--bad);stroke-width:3;fill:none}svg .fh{fill:var(--bad)}svg .b{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}svg text{font-family:var(--font-body);font-size:13px;fill:var(--ink)}svg .t{font-family:var(--font-display);font-weight:700;font-size:14px;text-anchor:middle}svg .r{fill:var(--bad);font-weight:600}
+@media (max-width:640px){.tbl.api thead{display:none}.tbl.api tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.tbl.api td{display:block;border:none;padding:2px 10px}.tbl.api td:empty{display:none}.tbl.api td[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";color:var(--muted);font-size:12.5px}}
+
+</style></head><body><div class="wrap">
+<header><div class="top"><div class="logo" style="display:flex;align-items:center" id="logo">%%LOGO%%</div><button id="tema">Tema</button></div><h1 id="h1"></h1><div class="sub" id="que"></div><div class="decision" id="res"></div></header>
+<p class="lema" id="idea"></p><nav id="nav" aria-label="Secciones"></nav><main id="m"></main></div>
+<script>
+%%ESQUEMAS%%
+const R=%%DATOS%%,id=x=>document.getElementById(x),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EST={fede:['Tu regla','p-ok'],norma:['Ya vigente','p-line']},RES={ok:['Cumple','p-ok'],warn:['En parte','p-warn'],bad:['Falta','p-bad']},CAS={ok:['Resuelto','p-ok'],parcial:['Resuelto en parte','p-warn'],falta:['Por definir','p-bad']};
+const n={fede:0,norma:0};R.temas.forEach(t=>t.r.forEach(r=>n[r[0]]++));
+const pill=([t,c])=>`<span class="pill ${c}">${t}</span>`,tabla=(h,f)=>`<div class="tbl api"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${f.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${i?h[i]:''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+id('h1').textContent=R.titulo;id('que').textContent=R.que;id('idea').textContent=R.idea;
+id('res').innerHTML=R.celdas.map(([a,b,c])=>`<div class="dcell" style="border-left-color:var(--${c})"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+const OK='OK con la propuesta',OTRA='Otra cosa',D=R.definir.map((d,i)=>({id:d[0],g:d[1],t:d[2],q:d[3],p:d[4],alt:d[5],n:i+1}));
+const defs=['Cálculo','Memoria y esquemas'].map(g=>`<div class="box" style="margin-bottom:12px"><h3>${g}</h3>${D.filter(x=>x.g==g).map(x=>`<fieldset class="def" id="f-${x.id}"><h3 id="t-${x.id}">${x.n}. ${esc(x.t)}</h3><p class="por">${esc(x.q)}</p><p><b style="color:var(--accent)">Propuesta:</b> ${esc(x.p)}</p><div class="ops" role="radiogroup" aria-labelledby="t-${x.id}">${[OK,...x.alt,OTRA].map(o=>`<label><input type="radio" name="${x.id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div><textarea hidden placeholder="Escribí el cambio" aria-label="Tu respuesta al punto ${x.n}"></textarea></fieldset>`).join('')}</div>`).join('');
+const S=[['definir','Por definir',`<p>Elegí una opción en cada punto. Con «Otra cosa» escribís el cambio. Mientras tanto se sigue como hoy.</p><div class="barra"><b id="cuenta"></b><progress id="prog" max="${D.length}" value="0" aria-label="Puntos respondidos"></progress><button id="todo">OK a lo que falta</button><button id="copiar">Copiar respuestas</button><span id="estado" role="status">Conectando…</span></div>${defs}`],
+['pasos','Los pasos, siempre en este orden','<p class="small">No se pasa al paso siguiente sin cumplir la puerta.</p>'+R.pasos.map((p,i)=>`<div class="paso"><span class="n">${i+1}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div><div class="puerta"><b>Puerta</b>${esc(p[2])}</div></div>`).join(''),'box'],
+['casos','Qué se verifica en cada caso',`<div class="sel">${['Unión','Pieza'].map(g=>`<div class="row"><span class="lbl">${g=='Unión'?'Uniones':'Piezas'}</span>${R.casos.filter(c=>c.g==g).map(c=>`<button data-caso="${c.id}" aria-pressed="false">${esc(c.t)}</button>`).join('')}</div>`).join('')}</div><div id="caso" aria-live="polite"></div>`],
+['cuentas','Las cuentas que más se usan',`<div class="formu">${R.formulas.map(f=>`<div class="eqb"><div class="lbl">${esc(f[0])}</div>\\[${f[1]}\\]<div class="small">${esc(f[2])}</div></div>`).join('')}</div>`],
+['reglas','Las reglas vigentes',`<div class="row" id="fil" style="margin-bottom:10px"></div><div class="grid2" id="gr" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">${R.temas.map(t=>`<div class="box"><h3>${esc(t.t)}</h3>${t.r.map((r,i)=>`<div class="regla" data-e="${r[0]}"><span class="cod">${t.id}-${i+1}</span><div><p>${esc(r[1])}</p><p class="por">${esc(r[2])}</p><p class="fu">${esc(r[3])}</p></div>${pill(EST[r[0]])}</div>`).join('')}</div>`).join('')}</div>`],
+['memoria','La memoria',`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))"><div><h3 style="margin-bottom:6px">Qué lleva, en orden</h3>${tabla(['Parte','Contenido'],R.memoria.map((e,i)=>[`<b>${i+1}. ${esc(e[0])}</b>`,esc(e[1])]))}</div><div><h3 style="margin-bottom:6px">Qué cumplen las 41 ya emitidas</h3>${tabla(['Requisito','Cuántas','Estado'],R.cumple.map(e=>[`<b>${esc(e[0])}</b>`,esc(e[1]),pill(RES[e[2]])]))}<p class="small" style="margin-top:8px">Son 20 del puente y 21 del carro. Se buscó cada requisito en el texto de todas; los dibujos se miraron solo en NS-10.</p></div></div>`],
+['hilos','Qué se definió en otros hilos',tabla(['Tema','Dónde','Qué pasa','Acá'],R.superpone.map(e=>[`<b>${esc(e[0])}</b>`,...e.slice(1).map(esc)]))],
+['errores','Errores que ya pasaron',tabla(['Qué pasó','Cómo se detectó','Consecuencia','Lo cubre'],R.errores.map(e=>[esc(e[0]),esc(e[1]),esc(e[2]),`<span class="cod">${esc(e[3])}</span>`]))],
+['cierre','Cuándo parar y qué se entrega',`<div class="grid2"><div class="box"><h3 style="margin-bottom:6px">Se para y se pregunta</h3><ul>${R.parar.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div>${tabla(['Se entrega','Contenido'],R.entrega.map(e=>[`<b>${esc(e[0])}</b>`,esc(e[1])]))}</div></div>`]];
+id('m').innerHTML=S.map(([k,t,h,c])=>`<section><h2 id="${k}">${t}</h2>${c?`<div class="${c}">${h}</div>`:h}</section>`).join('');id('nav').innerHTML=S.map(s=>`<a href="#${s[0]}">${({pasos:'Pasos',casos:'Casos',cuentas:'Cuentas',reglas:'Reglas',memoria:'Memoria',hilos:'Otros hilos',errores:'Errores',cierre:'Cierre'})[s[0]]||s[1]}</a>`).join('');
+/* casos */
+const ver=k=>{const c=R.casos.find(x=>x.id==k);document.querySelectorAll('[data-caso]').forEach(b=>{const s=b.dataset.caso==k;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});
+let a=0;id('caso').innerHTML=`<div class="caso"><div><svg viewBox="0 0 460 300" role="img" aria-label="Esquema: ${esc(c.t)}">${ESQ[k]}</svg><div class="ref"><div><b>Cómo se reconoce</b>${esc(c.rec)}</div><div><b>Cómo se reparte la fuerza</b>${esc(c.rep)}</div></div></div><div><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${esc(c.t)}</h3>${pill(CAS[c.e])}</div>${tabla(['','Pieza','Qué se verifica','Dónde está','φ'],c.c.map(x=>{const r=[a==x[0]?'':`<span class="bn">${x[0]}</span>`,a==x[0]?'':`<b>${esc(x[1])}</b>`,esc(x[2]),esc(x[3]),esc(x[4])];a=x[0];return r}))}<div class="ref"><div><b>Fatiga</b>${esc(c.fat)}</div><div><b>Ejemplo</b>${esc(c.ej)}</div><div><b>Cuidado</b>${esc(c.ojo)}</div></div></div></div>`};
+document.querySelectorAll('[data-caso]').forEach(b=>b.onclick=()=>ver(b.dataset.caso));ver('cartela');
+/* filtro de reglas */
+[['','Todas'],['fede','Tus reglas'],['norma','Ya vigentes']].forEach(([k,t],i)=>{const b=document.createElement('button');b.textContent=t+(k?` (${n[k]})`:'');b.className=i?'':'on';b.onclick=()=>{document.querySelectorAll('#fil button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.regla[data-e]').forEach(r=>r.style.display=!k||r.dataset.e==k?'':'none');document.querySelectorAll('#gr .box').forEach(x=>x.style.display=[...x.querySelectorAll('.regla')].some(r=>r.style.display!='none')?'':'none')};id('fil').append(b)});
+{const r=document.documentElement,b=id('tema'),osc=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,txt=()=>b.textContent=osc()?'Tema claro':'Tema oscuro';b.onclick=()=>{r.dataset.theme=osc()?'light':'dark';txt()};txt()}
+/* respuestas: una por punto, coleccion «respuestas» */
+{const A={},T={},pend=new Set();let db=null,andando=false;const est=t=>id('estado').textContent=t;
+const listo=x=>{const r=A[x.id];return !!r&&(r.op===OTRA?!!(r.texto||'').trim():!!r.op)};
+const resumen=()=>{const k=D.filter(listo).length;id('cuenta').textContent=`${k} de ${D.length} respondidos`;id('prog').value=k};
+const pintar=x=>{const r=A[x.id]||{},f=id('f-'+x.id),ta=f.querySelector('textarea');f.querySelectorAll('input').forEach(i=>i.checked=i.value===r.op);ta.hidden=r.op!==OTRA;if(document.activeElement!==ta)ta.value=r.texto||'';f.classList.toggle('ok',listo(x));resumen()};
+const guardar=async i=>{pend.add(i);if(!db){est('Todavía sin guardar');return}if(andando)return;andando=true;let mal=false;est('Guardando…');for(const k of pend){pend.delete(k);try{await db.doc('respuestas/'+k).set({...A[k]})}catch(e){mal=true;pend.add(k);break}}andando=false;est(mal?'No se pudo guardar. Usá «Copiar respuestas».':'Guardado')};
+const poner=(x,c,ms)=>{A[x.id]={op:'',texto:'',...A[x.id],...c,n:x.n,punto:x.t};pintar(x);clearTimeout(T[x.id]);T[x.id]=setTimeout(()=>{T[x.id]=0;guardar(x.id)},ms)};
+D.forEach(x=>{const f=id('f-'+x.id),ta=f.querySelector('textarea');f.querySelectorAll('input').forEach(i=>i.onchange=()=>{poner(x,{op:i.value},0);if(i.value===OTRA)ta.focus()});ta.oninput=()=>poner(x,{texto:ta.value},700);pintar(x)});
+id('todo').onclick=()=>D.forEach(x=>{if(!(A[x.id]||{}).op)poner(x,{op:OK},0)});
+id('copiar').onclick=async()=>{const t=D.filter(listo).map(x=>x.n+'. '+(A[x.id].op===OTRA?A[x.id].texto:A[x.id].op)).join('\n');if(!t){est('Todavía no hay respuestas');return}try{await navigator.clipboard.writeText(t);est('Copiado: pegalo en el chat')}catch(e){let c=id('salida');if(!c){c=document.createElement('textarea');c.id='salida';c.readOnly=true;c.setAttribute('aria-label','Respuestas para copiar');id('estado').after(c)}c.value=t;c.select();est('Copiá el texto del recuadro')}};
+(async()=>{const no='Acá no se guarda. Usá «Copiar respuestas».';let v=false;const t=setTimeout(()=>{if(!v)est(no)},10000);let d=null;try{d=window.claude&&await claude.use('db')}catch(e){}
+if(!d){v=true;clearTimeout(t);est(no);return}d.collection('respuestas').limit(200).onSnapshot(q=>{v=true;clearTimeout(t);for(const s of q.docs){const x=D.find(i=>i.id===s.id);if(x&&!T[x.id]&&!pend.has(x.id)){A[x.id]={...s.data()};pintar(x)}}if(!db){db=d;est('Se guarda solo');for(const i of pend){guardar(i);break}}},()=>{v=true;clearTimeout(t);est(no)})})()}
+</script>
+<script>MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+</body></html>

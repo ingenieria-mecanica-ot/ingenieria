@@ -1,0 +1,1378 @@
+{
+ "titulo": "Verificación analítica de uniones y piezas: forma de trabajo",
+ "fecha": "28 dic 2026",
+ "que": "Cómo se calcula a mano y por norma cada unión y cada pieza, y cómo se escribe la memoria. Los ejemplos salen del puente recuperador y del carro del redler.",
+ "idea": "Las cuentas casi nunca fallan. Falla el camino de la fuerza o la elección del caso. Por eso no se calcula nada sin la ficha: piezas, superficies de paso, caso conocido y equilibrio.",
+ "celdas": [
+  [
+   "¿Ya existe?",
+   "En parte. La skill verificacion-uniones cubre uniones y fatiga; memoria-calculo cubre el formato.",
+   "ok"
+  ],
+  [
+   "¿Qué falta?",
+   "Piezas sueltas, ejes y mecanismos, placas base y varios criterios de salida.",
+   "warn"
+  ],
+  [
+   "Recomendación",
+   "Ampliar la skill que ya existe. Otro plugin dejaría dos versiones de las mismas reglas.",
+   "ok"
+  ]
+ ],
+ "definir": [
+  [
+   "V01",
+   "Cálculo",
+   "Dónde viven estas reglas",
+   "FEA e IDEA StatiCa tienen plugin propio porque traen programas y scripts. La verificación analítica ya está en el plugin ingenieria, que cargan todos los hilos.",
+   "Ampliar verificacion-uniones con piezas y cambiarle el nombre a verificacion-analitica.",
+   [
+    "Plugin aparte, como FEA e IDEA StatiCa"
+   ]
+  ],
+  [
+   "V02",
+   "Cálculo",
+   "Cateto de los filetes en las memorias",
+   "Las memorias usan 6 mm en general (D-94). FEA e IDEA StatiCa usan el espesor de la pieza más delgada (D-146). En un borde de 4,75 mm, pasar de 6 a 4,75 sube 26 % el uso del cordón.",
+   "Vale el cateto del plano. Si el plano no lo dice, el espesor de la pieza más delgada, igual que en FEA e IDEA StatiCa.",
+   [
+    "Mantener 6 mm en todas"
+   ]
+  ],
+  [
+   "V03",
+   "Cálculo",
+   "Hasta qué uso se acepta",
+   "Hoy verifica todo uso hasta 1,00. En el pivote del redler, el cálculo dio 0,96 y la revisión independiente 0,99.",
+   "Verifica hasta 1,00. Entre 0,90 y 1,00 la memoria lo marca como «justa» y pide un segundo cálculo independiente.",
+   [
+    "Límite de 0,95",
+    "Límite de 0,90"
+   ]
+  ],
+  [
+   "V04",
+   "Cálculo",
+   "Momentos de las diagonales, como control",
+   "La memoria trata las diagonales como bielas, sin momento (D-107 y D-149). FEA e IDEA StatiCa calculan los dos juegos. A fatiga la diferencia es grande: la chapa G1 de NS-10 pasa de 0,97 a más de 5.",
+   "Agregar en la fatiga de cada memoria una fila de control con los momentos de RISA. Se informa y no decide.",
+   [
+    "No mostrarla en la memoria"
+   ]
+  ],
+  [
+   "V05",
+   "Cálculo",
+   "Pretensado de los bulones M20 10.9",
+   "El puente usa 155 kN en general y 179 kN donde hay fatiga (D-126). AISC 360-22, tabla J3.1M, da 179 kN para su grupo 150.",
+   "En proyectos nuevos, 179 kN en toda unión pretensada. El puente no cambia.",
+   [
+    "155 kN sin fatiga y 179 kN con fatiga, como en el puente"
+   ]
+  ],
+  [
+   "V06",
+   "Cálculo",
+   "Carga mínima de una unión sin fuerza en el modelo",
+   "Pasa en las llaves de la unión central. El comentario J1.1 de AISC 360-22 menciona 44 kN como valor razonable y admite menos en piezas chicas. Esa consulta sigue sin respuesta.",
+   "44 kN en uniones de barras principales. En piezas chicas, una carga acorde a la pieza, escrita como supuesto.",
+   [
+    "Sin carga mínima, solo detalles constructivos"
+   ]
+  ],
+  [
+   "V07",
+   "Cálculo",
+   "Ejes, chavetas, rodamientos y ruedas",
+   "No hay procedimiento escrito. En la testera del carro se eligió CMAA 70 para rueda, eje y rodamientos, con Shigley como guía de detalle (D-CR24 y D-CR25).",
+   "Cada subproyecto fija la norma del equipo. Shigley queda como guía común de ejes, chavetas y ajustes. La testera del carro, cuando cierre su revisión, pasa a ser el ejemplo.",
+   [
+    "CMAA 70 para todos los mecanismos"
+   ]
+  ],
+  [
+   "V08",
+   "Cálculo",
+   "Flecha y rigidez",
+   "Hoy se verifica resistencia y fatiga. No hay regla de flecha para barras ni para conjuntos.",
+   "Informar siempre la flecha en servicio. El límite lo fija cada subproyecto; sin límite, se informa sin veredicto.",
+   [
+    "Fijar un límite general para todos"
+   ]
+  ],
+  [
+   "V09",
+   "Cálculo",
+   "Cuando la ISO de control pasa de 1",
+   "AISC decide e ISO 5049-1 va al lado. En la placa BLT-G, antes de los nervios, el control llegó a 1,57.",
+   "Se informa con su causa y no cambia el veredicto.",
+   [
+    "Si pasa de 1, la memoria lleva una propuesta de mejora"
+   ]
+  ],
+  [
+   "V10",
+   "Cálculo",
+   "Pared del tubo junto a una chapa, a fatiga",
+   "El FEA de NS-2 mostró que la pared se flexiona. La tabla de categorías aprobada no tiene un detalle para eso. El hilo de FEA dejó la misma duda abierta.",
+   "Buscar el detalle en AISC 360-22, Apéndice 3. Mientras tanto, cada memoria lo declara como no cubierto.",
+   [
+    "Verificarlo siempre por FEA"
+   ]
+  ],
+  [
+   "V11",
+   "Cálculo",
+   "Cuándo pasar a IDEA StatiCa o a FEA",
+   "Para IDEA StatiCa hay cuatro disparadores escritos. Para FEA la regla dice solo «si hace falta».",
+   "FEA cuando la norma no cubre la pieza, o cuando la memoria e IDEA StatiCa difieren más de 10 % y no aparece la causa.",
+   [
+    "IDEA StatiCa en todas las uniones",
+    "FEA solo cuando yo lo pida"
+   ]
+  ],
+  [
+   "V12",
+   "Cálculo",
+   "Un solo programa de cálculo",
+   "Las fórmulas de AISC están en tres lugares: el motor común, las memorias del puente y las del carro. Una corrección puede quedar en uno solo.",
+   "Una biblioteca común en herramientas, con una prueba por fórmula contra un ejemplo publicado. Las memorias ya emitidas no se tocan.",
+   [
+    "Seguir con uno por proyecto"
+   ]
+  ],
+  [
+   "V13",
+   "Cálculo",
+   "Placas base y anclajes",
+   "Hay una ficha sacada de CalcBook. La AISC Design Guide 1 no se leyó y no hay norma de hormigón fijada.",
+   "Dejarlo fuera de la skill hasta la primera placa base real. Ahí se lee la guía y el subproyecto fija la norma de hormigón.",
+   [
+    "Desarrollarlo ahora"
+   ]
+  ],
+  [
+   "S01",
+   "Memoria y esquemas",
+   "Lo que les falta a las 41 memorias emitidas",
+   "No siguen todo el estándar: falta la tabla de identificación de la unión, la unión desarmada, las vistas con cada filete y la figura de la fisura.",
+   "Agregarlo a la plantilla automática y reemitirlas una sola vez, junto con RISA V24 y el cateto que definas en el punto 2.",
+   [
+    "Aplicarlo solo a memorias nuevas"
+   ]
+  ],
+  [
+   "S02",
+   "Memoria y esquemas",
+   "Dibujo de la unión desarmada",
+   "La regla la pide (D-120), pero no dice cómo se dibuja.",
+   "Una vista 3D separada, sacada del STEP, para reconocer las piezas. Al lado, un cuerpo libre en 2D por pieza con sus fuerzas.",
+   [
+    "Solo cuerpos libres en 2D",
+    "Solo la vista 3D con las fuerzas"
+   ]
+  ],
+  [
+   "S03",
+   "Memoria y esquemas",
+   "Verificaciones repetidas",
+   "Un nudo con varias cartelas repite las mismas cuentas y la memoria crece. NS-10 tiene 43 páginas.",
+   "Desarrollo completo del caso que gobierna cada modo de falla. Los demás, en una tabla con demanda, capacidad y uso.",
+   [
+    "Desarrollar todos los casos"
+   ]
+  ],
+  [
+   "S04",
+   "Memoria y esquemas",
+   "FEA e IDEA StatiCa dentro de la memoria",
+   "El FEA ya va como anexo de la memoria del nudo (INF-5). Para IDEA StatiCa no está escrito.",
+   "Los dos como anexos, y una sola tabla que compare memoria, IDEA StatiCa y FEA pieza por pieza.",
+   [
+    "Documentos aparte"
+   ]
+  ],
+  [
+   "S05",
+   "Memoria y esquemas",
+   "Resumen del equipo",
+   "Cada unión y cada grupo de piezas tiene su memoria. No hay una hoja que muestre todo junto.",
+   "Una hoja por equipo con todas las memorias, su revisión, su uso máximo y qué lo gobierna. La arma el programa.",
+   [
+    "No hace falta"
+   ]
+  ],
+  [
+   "S06",
+   "Memoria y esquemas",
+   "Elaboró, revisó y aprobó",
+   "La redacción es impersonal y no nombra personas. Tampoco queda escrito quién aprobó.",
+   "Tres casillas en la portada, con nombre y fecha. Es el único lugar con nombres.",
+   [
+    "Sin casillas"
+   ]
+  ]
+ ],
+ "pasos": [
+  [
+   "Alcance y normas",
+   "Qué se verifica, qué queda afuera, qué norma decide y cuál va de control. Lo fija el subproyecto.",
+   "Tabla de normas y registro leídos"
+  ],
+  [
+   "Inventario",
+   "Todas las piezas que tocan la unión, medidas del STEP: barras, chapas, bulones y cordones, con material y espesor.",
+   "Piezas contadas contra el STEP"
+  ],
+  [
+   "Superficies de paso",
+   "Por dónde pasa la fuerza de una pieza a otra: bulones, cordón o contacto. Se dibuja el camino hasta la barra que sigue de largo.",
+   "Ningún eslabón salteado"
+  ],
+  [
+   "Caso conocido",
+   "Cada parte de la unión se asigna a un caso de la norma o del Manual AISC. El caso dice cómo se reparte la fuerza.",
+   "Caso con su cita, o interpretación aprobada"
+  ],
+  [
+   "Fuerzas",
+   "Esfuerzos de RISA, de una sola combinación por chequeo. Se reparten a cada superficie de paso.",
+   "Cada barra y cada chapa cierran su equilibrio"
+  ],
+  [
+   "Resistencia",
+   "Todos los modos de falla de cada eslabón, hasta la pieza que recibe la fuerza.",
+   "Un modo que no aplica lleva su motivo"
+  ],
+  [
+   "Detalle constructivo",
+   "Separaciones, bordes, cateto mínimo y máximo, largo de bulón, entrada de la llave.",
+   "Tabla de detalle cumplida, o apartamiento aceptado"
+  ],
+  [
+   "Fatiga",
+   "Solo después de cerrar la resistencia. Cada punto con su tensión y su categoría.",
+   "Ciclos y rango con su fuente"
+  ],
+  [
+   "Controles",
+   "Norma de control, orden de magnitud y, si corresponde, IDEA StatiCa o FEA.",
+   "Toda diferencia grande, con causa o declarada abierta"
+  ],
+  [
+   "Memoria y revisión",
+   "Se escribe con el estándar. Otro revisor rehace lo que gobierna. Los cambios van como propuesta al final.",
+   "Revisión independiente hecha"
+  ]
+ ],
+ "casos": [
+  {
+   "id": "cartela",
+   "g": "Unión",
+   "t": "Cartela entre barras",
+   "e": "ok",
+   "rec": "La diagonal termina ranurada en una chapa. La chapa va soldada de canto a una o dos barras.",
+   "rep": "Dos bordes soldados: método de la fuerza uniforme (Manual AISC, parte 13). Si la geometría no lo cumple, el momento va al borde más rígido. Un solo borde: toda la fuerza por ese borde.",
+   "c": [
+    [
+     1,
+     "Diagonal",
+     "Fluencia del tubo",
+     "D2-1",
+     "0,90"
+    ],
+    [
+     1,
+     "Diagonal",
+     "Rotura del tubo en la ranura",
+     "D2-2, tabla D3.1",
+     "0,75"
+    ],
+    [
+     2,
+     "Filetes diagonal–chapa",
+     "Metal de aporte",
+     "J2.4",
+     "0,75"
+    ],
+    [
+     2,
+     "Filetes diagonal–chapa",
+     "Metal base de tubo y chapa",
+     "J4.2",
+     "1,00 y 0,75"
+    ],
+    [
+     3,
+     "Chapa",
+     "Fluencia en el ancho de Whitmore",
+     "J4-1",
+     "0,90"
+    ],
+    [
+     3,
+     "Chapa",
+     "Bloque de corte",
+     "J4-5",
+     "0,75"
+    ],
+    [
+     3,
+     "Chapa",
+     "Pandeo: K = 0,50 con dos bordes, 0,7 con uno",
+     "J4.4, capítulo E",
+     "0,90"
+    ],
+    [
+     3,
+     "Chapa",
+     "Borde: normal, corte y momento juntos",
+     "Manual 9-1",
+     "—"
+    ],
+    [
+     4,
+     "Filetes chapa–barra",
+     "Metal de aporte y metal base",
+     "J2.4 y J4.2",
+     "0,75 y 1,00"
+    ],
+    [
+     5,
+     "Barra que recibe",
+     "Flexión de la cara y paredes laterales",
+     "DG 24, tabla 7-2; J10",
+     "según modo"
+    ]
+   ],
+   "fat": "Punta de la barra: 4.1, E. Chapa en Whitmore: 4.1, E. Barra en la punta de la chapa: 7.1, E. Pie y raíz del filete transversal: 5.7, C y C″. Garganta: 8.2, F.",
+   "ej": "NS-10, unión central arriba, chapa G1 de la cruz vertical: 0,97 a fatiga.",
+   "ojo": "La cadena no termina en el cordón. Termina en la pared del tubo."
+  },
+  {
+   "id": "tubo",
+   "g": "Unión",
+   "t": "Tubo contra tubo",
+   "e": "ok",
+   "rec": "Un tubo termina soldado sobre la cara de otro, sin chapa.",
+   "rep": "La fuerza entra por la cara del tubo que sigue. Según los anchos, la toman la cara o las paredes laterales.",
+   "c": [
+    [
+     1,
+     "Tubo que llega",
+     "Fluencia",
+     "D2-1",
+     "0,90"
+    ],
+    [
+     2,
+     "Filete perimetral",
+     "Largo efectivo: no trabaja todo el perímetro",
+     "K5",
+     "0,75"
+    ],
+    [
+     3,
+     "Cara del tubo que sigue",
+     "Flexión de la cara, líneas de fluencia",
+     "K4.2; DG 24, tablas 8-2 y 9-2",
+     "según modo"
+    ],
+    [
+     4,
+     "Paredes laterales",
+     "Fluencia y abolladura local",
+     "J10.2 y J10.3",
+     "1,00 y 0,75"
+    ]
+   ],
+   "fat": "Garganta del filete: 8.2, F. El borde de la pared del tubo está sin cubrir.",
+   "ej": "Carro, nudo NC-02: tubo 50×50 sobre tubo 50×50.",
+   "ojo": "El aumento por ángulo del filete vale 1,0 en puntas de tubo rectangular a tracción (J2.4)."
+  },
+  {
+   "id": "empalme",
+   "g": "Unión",
+   "t": "Empalme abulonado",
+   "e": "ok",
+   "rec": "La barra se corta y sigue. Hay chapas sobre el alma, sobre las alas o las dos.",
+   "rep": "Corte por el alma, momento como par en las alas y normal repartida. Si solo hay chapa en el alma, cada grupo toma el corte y la mitad del momento de excentricidad. La compresión a tope pasa por contacto.",
+   "c": [
+    [
+     1,
+     "Bulones",
+     "Corte",
+     "J3-1",
+     "0,75"
+    ],
+    [
+     1,
+     "Bulones",
+     "Deslizamiento, si la junta es de fricción",
+     "J3-4",
+     "1,00 con agujero común"
+    ],
+    [
+     2,
+     "Agujeros",
+     "Aplastamiento y desgarro, bulón por bulón",
+     "J3-6",
+     "0,75"
+    ],
+    [
+     3,
+     "Chapas",
+     "Sección bruta y sección neta",
+     "J4-1 y J4-2",
+     "0,90 y 0,75"
+    ],
+    [
+     3,
+     "Chapas",
+     "Bloque de corte",
+     "J4-5",
+     "0,75"
+    ],
+    [
+     4,
+     "Barra",
+     "Rotura en la sección con agujeros",
+     "D2-2",
+     "0,75"
+    ],
+    [
+     5,
+     "Contacto a tope",
+     "Mínimo: tracción del 50 % o carga transversal del 2 % de la compresión, la menor",
+     "J1.4(b)",
+     "—"
+    ],
+    [
+     5,
+     "Contacto a tope",
+     "Aplastamiento de las puntas",
+     "J7",
+     "0,75"
+    ]
+   ],
+   "fat": "Junta de fricción: 2.1, B, sección bruta. Junta pretensada común: 1.5, C, sección neta.",
+   "ej": "Junta del larguero inferior, UA-1: 0,96 en la sección neta de la chapa central.",
+   "ojo": "Bulones y cordones no se reparten la misma fuerza, salvo J1.8."
+  },
+  {
+   "id": "brida",
+   "g": "Unión",
+   "t": "Brida con bulones a tracción",
+   "e": "parcial",
+   "rec": "La fuerza separa la placa de su apoyo. El bulón trabaja a tracción y la placa se dobla.",
+   "rep": "Tracción por bulón, más el efecto palanca de la placa. El momento da un par entre bulones y contacto.",
+   "c": [
+    [
+     1,
+     "Bulones",
+     "Tracción más palanca",
+     "J3-1 y J3.7",
+     "0,75"
+    ],
+    [
+     1,
+     "Bulones",
+     "Tracción y corte juntos",
+     "J3-3",
+     "0,75"
+    ],
+    [
+     2,
+     "Placa",
+     "Flexión en la línea del cordón o del nervio",
+     "F11; Manual 9-10",
+     "0,90"
+    ],
+    [
+     3,
+     "Nervios",
+     "Corte, flexión y sus filetes",
+     "J4 y J2.4",
+     "según modo"
+    ],
+    [
+     4,
+     "Filetes barra–placa",
+     "Metal de aporte y metal base",
+     "J2.4 y J4.2",
+     "0,75 y 1,00"
+    ],
+    [
+     5,
+     "Apoyo",
+     "Rosca o flexión de la pieza que recibe",
+     "Caso «Unión roscada»",
+     "0,75"
+    ]
+   ],
+   "fat": "Bulón a tracción: 8.5, G. Con el pretensado de la tabla J3.1M se toma el 20 % de la carga cíclica.",
+   "ej": "Brida BLT a la testera, UA-5: la placa sin nervios llegó a 0,73 y con dos nervios baja a 0,13.",
+   "ojo": "Las páginas 9-10 a 9-19 del Manual AISC (palanca) figuran como pendientes de lectura."
+  },
+  {
+   "id": "rosca",
+   "g": "Unión",
+   "t": "Unión roscada en chapa",
+   "e": "ok",
+   "rec": "El bulón entra en una rosca hecha en la chapa, sin tuerca.",
+   "rep": "Todo el tiro pasa por los filetes de la chapa. Corta el largo de engrane, menos dos pasos.",
+   "c": [
+    [
+     1,
+     "Bulón",
+     "Tracción, corte y los dos juntos",
+     "J3-1 y J3-3",
+     "0,75"
+    ],
+    [
+     2,
+     "Rosca de la chapa",
+     "Barrido: el bulón debe romper antes",
+     "J4-4 sobre el área nominal de corte",
+     "0,75"
+    ],
+    [
+     3,
+     "Chapa pasante",
+     "Aplastamiento y desgarro",
+     "J3-6",
+     "0,75"
+    ],
+    [
+     4,
+     "Largo",
+     "La punta entra sin que la caña haga tope",
+     "CAD y norma del bulón",
+     "—"
+    ]
+   ],
+   "fat": "La chapa roscada: 2.1, B, si la junta no desliza (D-133).",
+   "ej": "Empalme del riel, UA-4: barrido de la rosca en 0,77.",
+   "ojo": "La pieza roscada es siempre F-36. El barrido no se acepta nunca."
+  },
+  {
+   "id": "pasador",
+   "g": "Unión",
+   "t": "Pasador y oreja",
+   "e": "parcial",
+   "rec": "Una pieza gira alrededor de un perno. La fuerza pasa por el borde de un agujero.",
+   "rep": "Corte en el pasador, simple o doble. El brazo entre orejas lo dobla. Un empuje a lo largo del eje dobla también la oreja.",
+   "c": [
+    [
+     1,
+     "Oreja",
+     "Rotura a tracción junto al agujero",
+     "D5-1",
+     "0,75"
+    ],
+    [
+     1,
+     "Oreja",
+     "Rotura a corte hacia el borde",
+     "D5-2",
+     "0,75"
+    ],
+    [
+     1,
+     "Oreja",
+     "Aplastamiento",
+     "J7-1",
+     "0,75"
+    ],
+    [
+     1,
+     "Oreja",
+     "Flexión fuera del plano",
+     "F11",
+     "0,90"
+    ],
+    [
+     2,
+     "Pasador",
+     "Corte",
+     "J3-1",
+     "0,75"
+    ],
+    [
+     2,
+     "Pasador",
+     "Flexión",
+     "F11",
+     "0,90"
+    ],
+    [
+     3,
+     "Geometría",
+     "Agujero centrado, juego y borde mínimos",
+     "D5.2",
+     "—"
+    ]
+   ],
+   "fat": "Cada oreja y su cordón, con su propio detalle.",
+   "ej": "Pivote del redler, NC-14: placa EN1 en 2,79 con el CAD actual.",
+   "ojo": "El corte del pasador se toma con la tabla de bulones. Es una interpretación: AISC no trae un caso propio."
+  },
+  {
+   "id": "sincarga",
+   "g": "Unión",
+   "t": "Unión sin fuerza en el modelo",
+   "e": "falta",
+   "rec": "La pieza existe, pero en RISA ninguna barra le pasa fuerza: llaves, topes, piezas de montaje.",
+   "rep": "Carga mínima de diseño. El valor todavía no está fijado.",
+   "c": [
+    [
+     1,
+     "Unión",
+     "Los modos del caso que corresponda, con la carga mínima",
+     "Comentario J1.1",
+     "según modo"
+    ],
+    [
+     2,
+     "Detalle",
+     "Separaciones y bordes",
+     "J3.4 a J3.6",
+     "—"
+    ]
+   ],
+   "fat": "No aplica: sin fuerza no hay rango.",
+   "ej": "Llave superior de la unión central, UA-2: 0,04 con 44 kN.",
+   "ojo": "No se le asigna la fuerza de la pieza vecina."
+  },
+  {
+   "id": "barra",
+   "g": "Pieza",
+   "t": "Barra completa",
+   "e": "ok",
+   "rec": "Tubo o perfil entre dos nudos del modelo.",
+   "rep": "Todos los esfuerzos de RISA en cada sección y en cada combinación, sin mezclar máximos.",
+   "c": [
+    [
+     1,
+     "Sección",
+     "Paredes esbeltas",
+     "B4.1 y B4.2",
+     "—"
+    ],
+    [
+     2,
+     "Barra",
+     "Tracción o compresión con pandeo",
+     "D2 y E3",
+     "0,90"
+    ],
+    [
+     2,
+     "Barra",
+     "Flexión",
+     "F2, F6 o F7",
+     "0,90"
+    ],
+    [
+     2,
+     "Barra",
+     "Corte",
+     "G2 o G4",
+     "0,90"
+    ],
+    [
+     2,
+     "Barra",
+     "Normal y flexión juntas",
+     "H1-1",
+     "—"
+    ],
+    [
+     2,
+     "Barra",
+     "Con torsión en tubos",
+     "H3-6",
+     "—"
+    ],
+    [
+     3,
+     "Punta",
+     "Zona de nudo",
+     "Caso de la unión",
+     "—"
+    ]
+   ],
+   "fat": "Metal base sin soldar: 1.1, A. Las puntas y los accesorios soldados van con la unión.",
+   "ej": "Riel HEB 120 del puente: 0,80 en el alma, bajo la rueda del carro.",
+   "ojo": "RISA usa el espesor nominal del tubo. La norma pide 0,93 del nominal en tubos soldados por resistencia eléctrica (B4.2)."
+  },
+  {
+   "id": "chapa",
+   "g": "Pieza",
+   "t": "Chapa, nervio o asiento",
+   "e": "parcial",
+   "rec": "Pieza plana que lleva la fuerza de un lugar a otro.",
+   "rep": "En su plano es rígida. Fuera de su plano se dobla y casi siempre gobierna.",
+   "c": [
+    [
+     1,
+     "En su plano",
+     "Fluencia y rotura a tracción",
+     "J4-1 y J4-2",
+     "0,90 y 0,75"
+    ],
+    [
+     1,
+     "En su plano",
+     "Fluencia y rotura a corte",
+     "J4-3 y J4-4",
+     "1,00 y 0,75"
+    ],
+    [
+     1,
+     "En su plano",
+     "Compresión y pandeo",
+     "J4.4",
+     "0,90"
+    ],
+    [
+     1,
+     "En su plano",
+     "Normal, corte y momento juntos",
+     "Manual 9-1",
+     "—"
+    ],
+    [
+     2,
+     "Fuera del plano",
+     "Flexión",
+     "F11",
+     "0,90"
+    ],
+    [
+     3,
+     "Bordes soldados",
+     "Aporte y metal base",
+     "J2.4 y J4.2",
+     "0,75 y 1,00"
+    ]
+   ],
+   "fat": "Según lo que tenga soldado: 5.7 en filetes transversales, 7.1 en accesorios largos.",
+   "ej": "Asiento de los postes M646 y M647 de la cinta: 1/4″ no verifica a fatiga y 1/2″ sí.",
+   "ojo": "A resistencia no se suman tensiones elásticas en las esquinas. Esa suma es solo para fatiga."
+  },
+  {
+   "id": "concentrada",
+   "g": "Pieza",
+   "t": "Carga puntual sobre una barra",
+   "e": "ok",
+   "rec": "Una rueda, un asiento o una chapa empuja el ala, el alma o la pared de un tubo.",
+   "rep": "La carga se abre desde la superficie de apoyo hacia el alma.",
+   "c": [
+    [
+     1,
+     "Ala",
+     "Flexión local, si la carga tira",
+     "J10-1",
+     "0,90"
+    ],
+    [
+     2,
+     "Alma",
+     "Fluencia local",
+     "J10-2 y J10-3",
+     "1,00"
+    ],
+    [
+     2,
+     "Alma",
+     "Abolladura local",
+     "J10-4 y J10-5",
+     "0,75"
+    ],
+    [
+     2,
+     "Alma",
+     "Pandeo lateral",
+     "J10-6 y J10-7",
+     "0,85"
+    ],
+    [
+     3,
+     "Cara de tubo",
+     "Líneas de fluencia",
+     "J10.10; DG 24, tabla 7-2",
+     "según modo"
+    ]
+   ],
+   "fat": "El efecto local de la rueda no se inventa: se declara y queda para FEA.",
+   "ej": "Riel HEB 120 bajo la rueda del carro: 0,80 (J10.2).",
+   "ojo": "Cerca de la punta de la barra la norma da menos capacidad."
+  },
+  {
+   "id": "mecanica",
+   "g": "Pieza",
+   "t": "Eje, chaveta, rodamiento y rueda",
+   "e": "falta",
+   "rec": "Pieza que gira o transmite par.",
+   "rep": "Diagrama de momentos y par del eje. El par pasa por la chaveta; la carga radial, por los rodamientos.",
+   "c": [
+    [
+     1,
+     "Eje",
+     "Resistencia en cada escalón y en el chavetero",
+     "Por definir",
+     "—"
+    ],
+    [
+     1,
+     "Eje",
+     "Fatiga con flexión giratoria",
+     "Por definir",
+     "—"
+    ],
+    [
+     2,
+     "Chaveta",
+     "Corte y aplastamiento en eje y cubo",
+     "Por definir",
+     "—"
+    ],
+    [
+     3,
+     "Rodamiento",
+     "Vida y carga estática",
+     "Catálogo del fabricante",
+     "—"
+    ],
+    [
+     4,
+     "Rueda",
+     "Presión sobre el riel",
+     "Norma del equipo",
+     "—"
+    ]
+   ],
+   "fat": "Con otra lógica: cada vuelta del eje es un ciclo.",
+   "ej": "Testera del carro del redler, en revisión.",
+   "ojo": "Todavía no hay procedimiento escrito."
+  },
+  {
+   "id": "base",
+   "g": "Pieza",
+   "t": "Placa base y anclajes",
+   "e": "falta",
+   "rec": "Una columna apoya en hormigón.",
+   "rep": "Compresión al hormigón y tracción a los anclajes.",
+   "c": [
+    [
+     1,
+     "Hormigón",
+     "Aplastamiento",
+     "J8",
+     "0,65"
+    ],
+    [
+     2,
+     "Placa",
+     "Flexión",
+     "Design Guide 1, sin leer",
+     "—"
+    ],
+    [
+     3,
+     "Anclajes",
+     "Tracción, corte y arrancamiento",
+     "J9 y norma de hormigón",
+     "—"
+    ]
+   ],
+   "fat": "Por definir.",
+   "ej": "Sin ejemplo todavía.",
+   "ojo": "Se desarrolla con la primera placa base real."
+  }
+ ],
+ "temas": [
+  {
+   "id": "FUE",
+   "t": "Fuerzas",
+   "r": [
+    [
+     "fede",
+     "Los esfuerzos salen de RISA, tal cual. No se arman modelos propios para completarlos.",
+     "Si falta una posición o una sección, se pide la corrida.",
+     "Normas §6.8, D-46"
+    ],
+    [
+     "fede",
+     "Cada chequeo usa una sola combinación. No se mezclan máximos de combinaciones distintas.",
+     "Un máximo mezclado no ocurre nunca en la máquina.",
+     "Normas del Scrapper, 10 dic"
+    ],
+    [
+     "fede",
+     "Las diagonales trabajan como bielas, sin momento en las puntas.",
+     "Todo converge al nudo. Los momentos de RISA quedan como control.",
+     "D-107, D-149"
+    ],
+    [
+     "fede",
+     "Cada factor se muestra: esfuerzo con y sin el factor de la ISO, resistencia con y sin φ, y factor global limpio.",
+     "Así se ve cuánto margen hay de verdad.",
+     "D-65, D-66"
+    ]
+   ]
+  },
+  {
+   "id": "REP",
+   "t": "Reparto",
+   "r": [
+    [
+     "norma",
+     "Cada fuerza va por un camino o se reparte. Nunca entera por dos caminos a la vez.",
+     "Dar el total a dos piezas calcula otra unión.",
+     "Skill de uniones, paso 4"
+    ],
+    [
+     "norma",
+     "El camino elegido vale para todas las piezas, hasta la barra que sigue de largo.",
+     "No se elige un camino cómodo para el cordón y otro para el tubo.",
+     "Skill de uniones; Tamboli, §2.1 y §2.2"
+    ],
+    [
+     "norma",
+     "Cada barra y cada chapa cierra su propio equilibrio.",
+     "Si una pieza no cierra, no se calcula.",
+     "Normas §6.6, D-120"
+    ],
+    [
+     "norma",
+     "Un reparto sin caso conocido es una interpretación y se aprueba antes de calcular.",
+     "Es donde más errores hubo.",
+     "Normas §4.1"
+    ]
+   ]
+  },
+  {
+   "id": "RES",
+   "t": "Resistencia",
+   "r": [
+    [
+     "fede",
+     "AISC 360-22 decide en el Scrapper. ISO 5049-1 da las cargas y va de control.",
+     "Una sola norma decide en cada chequeo.",
+     "D-97, D-122"
+    ],
+    [
+     "norma",
+     "Se verifican todos los modos de cada eslabón. El que no aplica se escribe con su motivo.",
+     "Un modo omitido no se nota en el resultado.",
+     "Normas §6.6, L-03"
+    ],
+    [
+     "norma",
+     "El espesor de cálculo de los tubos soldados por resistencia eléctrica es 0,93 del nominal.",
+     "RISA usa el nominal y da un uso más bajo.",
+     "AISC 360-22, B4.2"
+    ],
+    [
+     "norma",
+     "Las chapas se verifican con interacción plástica, no por el pico elástico de una esquina.",
+     "El pico elástico subestima la resistencia.",
+     "Manual AISC 15.ª, 9-3 y 9-4"
+    ]
+   ]
+  },
+  {
+   "id": "SOL",
+   "t": "Cordones",
+   "r": [
+    [
+     "norma",
+     "Todo cordón son tres chequeos: el aporte y el metal base de cada pieza.",
+     "En la cartela del ejemplo, el borde pasó de 0,19 a 0,37 al contar el metal base.",
+     "AISC 360-22, J4.2; Manual, parte 9"
+    ],
+    [
+     "fede",
+     "Los dos cordones de una chapa se verifican juntos. Por separado, solo como dato.",
+     "«Lo que diga la norma o la estática».",
+     "D-147"
+    ],
+    [
+     "norma",
+     "El filete se mide por el cateto. La resistencia se calcula con la garganta.",
+     "Con catetos iguales, la garganta es 0,707 del cateto.",
+     "AISC 360-22, J2.2 y tabla J2.4"
+    ],
+    [
+     "norma",
+     "Todos los largos se miden en el STEP, con despuntes, chaflanes y ranuras.",
+     "Un largo tomado entero dio de más.",
+     "L-04"
+    ]
+   ]
+  },
+  {
+   "id": "BUL",
+   "t": "Bulones",
+   "r": [
+    [
+     "norma",
+     "La resistencia de cada bulón es la menor entre su corte y la de su propio agujero. Después se suma el grupo.",
+     "Los bulones del borde suelen valer menos.",
+     "Manual AISC 15.ª, 7-6"
+    ],
+    [
+     "fede",
+     "En toda unión roscada se verifica el barrido de la rosca.",
+     "El bulón tiene que romper antes que la chapa.",
+     "Normas §6.6"
+    ],
+    [
+     "norma",
+     "Si la fuerza cambia de signo en el ciclo, la junta es de fricción.",
+     "Una junta que se mueve gasta el agujero y el bulón.",
+     "AISC 360-22, tabla A-3.1, nota"
+    ]
+   ]
+  },
+  {
+   "id": "FAT",
+   "t": "Fatiga",
+   "r": [
+    [
+     "fede",
+     "Primero se cierra la resistencia de todo.",
+     "El orden evita rehacer la fatiga.",
+     "D-118"
+    ],
+    [
+     "fede",
+     "El ciclo es la secuencia real de operación. En el puente, ida y vuelta del carro.",
+     "Arranques y frenadas entran en el valor, no suman ciclos.",
+     "D-123"
+    ],
+    [
+     "fede",
+     "Cada barra, chapa, filete y bulón lleva su categoría y su tensión.",
+     "No se aplica la peor categoría a toda la unión.",
+     "D-133"
+    ],
+    [
+     "norma",
+     "Se usa la tensión nominal, sin factor de concentración.",
+     "La categoría ya incluye el efecto del detalle.",
+     "AISC 360-22, Apéndice 3, §3.2"
+    ],
+    [
+     "fede",
+     "Los efectos locales que la norma no define se declaran y quedan para FEA.",
+     "No se inventan análisis.",
+     "D-113"
+    ]
+   ]
+  },
+  {
+   "id": "MEM",
+   "t": "Memoria",
+   "r": [
+    [
+     "fede",
+     "Una memoria por unión, nudo, sistema o pieza. Resistencia y fatiga van en la misma.",
+     "Se corrige una sin tocar las demás.",
+     "Scrapper, 9 y 22 dic"
+    ],
+    [
+     "fede",
+     "Es el documento definitivo: sin historia, errores ni versiones anteriores.",
+     "La historia queda en el registro del repo.",
+     "D-95, normas §7.8"
+    ],
+    [
+     "fede",
+     "La entiende alguien ajeno: poco texto, impersonal, y cada símbolo definido con su unidad y su origen.",
+     "Cada número es un dato o sale de un paso anterior.",
+     "D-96, normas §7.9 a §7.11"
+    ],
+    [
+     "fede",
+     "Los cambios van en la última sección, «Propuestas», con alternativas calculadas y una recomendada.",
+     "El cuerpo verifica la pieza actual, aunque no dé.",
+     "D-141, normas §7.12"
+    ],
+    [
+     "norma",
+     "Cada paso: título, una línea de qué se calcula, fórmula, valores, resultado y cita.",
+     "Se puede seguir y rehacer a mano.",
+     "Estándar de memoria, §2"
+    ],
+    [
+     "fede",
+     "El PDF se guarda en la carpeta del proyecto en Drive, con el mismo nombre. La revisión cambia adentro.",
+     "Hay un solo archivo vigente.",
+     "D-TR66"
+    ]
+   ]
+  },
+  {
+   "id": "ESQ",
+   "t": "Esquemas",
+   "r": [
+    [
+     "fede",
+     "Dibujos 2D tipo plano, con la geometría real del CAD y cotas desde bordes de pieza.",
+     "No se usan coordenadas del modelo.",
+     "D-74, normas §8"
+    ],
+    [
+     "norma",
+     "Un esquema chico por paso, con solo la magnitud de ese paso en rojo.",
+     "El ojo va directo a lo que se calcula.",
+     "Estándar de memoria, §2"
+    ],
+    [
+     "fede",
+     "Nada superpuesto: ni flechas, ni cotas, ni textos.",
+     "Un esquema tapado no se puede revisar.",
+     "L-02, estándar §4"
+    ],
+    [
+     "fede",
+     "Todo cambio de geometría muestra HOY al lado de PROPUESTA.",
+     "Se ve qué cambia sin leer el texto.",
+     "Normas §8.3"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  [
+   "Uso",
+   "U=\\dfrac{R_u}{\\phi R_n}\\le 1{,}0",
+   "\\(R_u\\): fuerza que recibe la pieza. \\(\\phi R_n\\): resistencia de la norma. Es el «DCR» de las memorias."
+  ],
+  [
+   "Fuerza uniforme en la cartela",
+   "\\alpha-\\beta\\tan\\theta=e_b\\tan\\theta-e_c",
+   "Si se cumple, no queda momento en los bordes. \\(\\alpha\\) y \\(\\beta\\): distancias al centro de cada borde soldado. \\(e_b\\) y \\(e_c\\): semialturas de las barras."
+  ],
+  [
+   "Chapa con normal, corte y momento",
+   "\\dfrac{M_r}{M_c}+\\left(\\dfrac{P_r}{P_c}\\right)^2+\\left(\\dfrac{V_r}{V_c}\\right)^4\\le 1{,}0",
+   "Manual AISC 15.ª, ecuación 9-1. Subíndice \\(r\\): lo que pide la carga. Subíndice \\(c\\): lo que resiste."
+  ],
+  [
+   "Rango admisible a fatiga",
+   "F_{SR}=6900\\left(\\dfrac{C_f}{n_{SR}}\\right)^{0{,}333}\\ge F_{TH}",
+   "AISC 360-22, ec. A-3-1M, en MPa. \\(C_f\\) y \\(F_{TH}\\) salen de la categoría. \\(n_{SR}\\): cantidad de ciclos. La categoría F tiene su propia ecuación."
+  ]
+ ],
+ "memoria": [
+  [
+   "Portada",
+   "Tabla de verificaciones con su uso. La que gobierna, en negrita. Aviso si hay supuestos abiertos."
+  ],
+  [
+   "Objeto y normas",
+   "Qué se verifica, qué queda afuera, qué norma decide y cuál es de control."
+  ],
+  [
+   "Datos",
+   "Vista del conjunto, medidas del STEP, materiales y tabla de símbolos."
+  ],
+  [
+   "Resumen",
+   "Verificación, combinación, demanda, capacidad, uso y estado."
+  ],
+  [
+   "Fuerzas",
+   "Identificación de la unión, unión desarmada y control de equilibrio."
+  ],
+  [
+   "Verificaciones",
+   "Una banda por modo de falla, con sus pasos."
+  ],
+  [
+   "Fatiga y control ISO",
+   "Cada detalle con su figura, su rango y su categoría."
+  ],
+  [
+   "Supuestos",
+   "Solo los vigentes."
+  ],
+  [
+   "Propuestas",
+   "Solo si hacen falta."
+  ]
+ ],
+ "cumple": [
+  [
+   "Resumen, símbolos, normas, supuestos y fatiga",
+   "41 de 41",
+   "ok"
+  ],
+  [
+   "Metal base junto a los filetes",
+   "28 de 41. De las otras 13, siete son tubo contra tubo, una es de barras y cinco son uniones abulonadas, a revisar",
+   "warn"
+  ],
+  [
+   "Símbolo de soldadura ISO 2553",
+   "7 de 41",
+   "bad"
+  ],
+  [
+   "Tabla de identificación de la unión (D-115)",
+   "Ninguna",
+   "bad"
+  ],
+  [
+   "Unión desarmada, con un cuerpo libre por pieza (D-120)",
+   "Ninguna completa. Tres mencionan un cuerpo libre",
+   "bad"
+  ],
+  [
+   "Vistas finales con cada filete designado (D-117)",
+   "Ninguna. Hay una vista general al principio",
+   "bad"
+  ],
+  [
+   "Figura de fatiga con la fisura marcada",
+   "Ninguna",
+   "bad"
+  ],
+  [
+   "Comparación con IDEA StatiCa",
+   "Ninguna tiene esa sección",
+   "bad"
+  ]
+ ],
+ "superpone": [
+  [
+   "Cateto de los filetes",
+   "FEA e IDEA StatiCa (D-146)",
+   "Se contradice con los 6 mm de las memorias",
+   "Punto 2"
+  ],
+  [
+   "Diagonales sin momento",
+   "FEA e IDEA StatiCa (CAR-6)",
+   "Coincide. Ellos calculan además el juego con momentos",
+   "Punto 4"
+  ],
+  [
+   "Los dos cordones de una chapa, juntos",
+   "FEA (D-147)",
+   "Coincide. Sirve y ya está incorporada",
+   "SOL-2"
+  ],
+  [
+   "Espesor de los tubos",
+   "FEA (GEO-6)",
+   "El FEA usa el nominal del STEP; memoria e IDEA StatiCa, 0,93. Al comparar hay que decirlo",
+   "RES-3"
+  ],
+  [
+   "Corrida de RISA",
+   "FEA e IDEA StatiCa (D-142 y D-143)",
+   "Ellos ya usan V24, con la cruz central de 50×50. Las memorias del puente siguen en V23",
+   "Punto 14"
+  ],
+  [
+   "FEA como anexo de la memoria",
+   "FEA (INF-5)",
+   "Coincide. Falta escribirlo para IDEA StatiCa",
+   "Punto 17"
+  ],
+  [
+   "Pared del tubo a fatiga",
+   "FEA, por definir",
+   "La misma duda en los dos lados. Conviene una sola respuesta",
+   "Punto 10"
+  ],
+  [
+   "Cuándo se usa IDEA StatiCa",
+   "Plugin de IDEA StatiCa y skill de uniones",
+   "La comparación está escrita en los dos. Queda la del plugin, y acá solo el disparador",
+   "Punto 11"
+  ],
+  [
+   "Rueda, eje y rodamientos",
+   "Testera del carro (D-CR24 y D-CR25)",
+   "Ya eligió normas para ese equipo. Sirve de primer ejemplo",
+   "Punto 7"
+  ],
+  [
+   "Croquis de chapas y nervios",
+   "Plugin de SolidWorks",
+   "No se superpone: dibuja, no calcula. Las medidas salen de ahí",
+   "REP-3"
+  ]
+ ],
+ "errores": [
+  [
+   "Una unión se calculó sin contar una de sus piezas",
+   "Al comparar con IDEA StatiCa",
+   "La llave y la cubrejunta del riel tenían las dos la fuerza completa",
+   "REP-1"
+  ],
+  [
+   "Faltaba la rotura del tubo en la ranura",
+   "En la revisión del nudo",
+   "El primer nudo salió con un modo de falla menos",
+   "RES-2"
+  ],
+  [
+   "Los largos de filete se tomaron enteros",
+   "Al medir el STEP",
+   "Había un despunte de 10 mm y un chaflán",
+   "SOL-4"
+  ],
+  [
+   "El material se tomó sin leer la norma",
+   "Al abrir la IRAM",
+   "La rotura del F-24 es 360 MPa y se había usado 370",
+   "RES-1"
+  ],
+  [
+   "El momento sobre la pared del larguero no se contaba",
+   "En la revisión independiente de NS-8",
+   "El uso pasó de 0,75 a 0,98",
+   "REP-2"
+  ],
+  [
+   "En fatiga se tomaba la peor categoría para todo",
+   "Lo marcaste vos",
+   "Usos que no eran reales",
+   "FAT-3"
+  ]
+ ],
+ "parar": [
+  "Falta un dato o dos fuentes se contradicen.",
+  "La unión no encaja en ningún caso conocido.",
+  "Una pieza no cierra el equilibrio.",
+  "Hay que apartarse de una cláusula de la norma.",
+  "Hace falta un esfuerzo que RISA no entrega."
+ ],
+ "entrega": [
+  [
+   "Memoria en PDF",
+   "En la carpeta del proyecto en Drive y en el repo"
+  ],
+  [
+   "Programa de cálculo y resultados",
+   "Lee los esfuerzos de RISA y arma la memoria. Nada copiado a mano"
+  ],
+  [
+   "Registro al día",
+   "Decisiones, supuestos abiertos y estado"
+  ],
+  [
+   "Propuestas",
+   "Al final de la memoria. Si cambian geometría, con plano y STEP"
+  ]
+ ]
+}
