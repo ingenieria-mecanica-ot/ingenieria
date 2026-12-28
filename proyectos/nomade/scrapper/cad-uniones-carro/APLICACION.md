@@ -92,6 +92,5 @@ Carro completo, seis configuraciones, comparado con la copia previa al cambio (`
 
 ## Pendiente
 
-- STEP viejos: los vuelve a sacar Fede. Lista en `MECANISMO.md`.
 - N4 y N1: los resuelve Fede.
 - Tapa superior única, antivuelco y las 5 chapas TT sin convertir: van con la testera nueva, en otro hilo.
