@@ -27,7 +27,7 @@ Todos los artefactos web existentes y futuros usan este estilo; no se cambia sal
 ## 4. Cálculos (formato tipo memoria)
 - MathJax 3 SVG desde cdnjs (`https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js`). No KaTeX: su hoja de estilos no puede cargarse desde otro host en los artefactos.
 - Cada verificación en un bloque `.eqb`: título corto → fórmula simbólica → valores sustituidos → resultado enmarcado (`\boxed{}`) → píldora Verifica / No verifica, con la referencia normativa (p. ej. CIRSOC 301-18, ISO 5049-1 tabla 14).
-- Unidades siempre; coma decimal; datos de entrada en tabla antes de las ecuaciones.
+- Unidades siempre; punto decimal; datos de entrada en tabla antes de las ecuaciones.
 
 ## 5. Visor 3D
 - three.js r128 desde cdnjs (`three.min.js`), mismo esquema que la Unión central: OrbitControls propio o de r128, botones de vista predefinida, rótulos HTML (`.lb`, `.lb.s`) proyectados sobre el lienzo, sin texto dentro del 3D salvo cotas.

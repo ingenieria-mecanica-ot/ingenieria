@@ -35,7 +35,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 2.2. Las unidades no SI no se usan en el cálculo. Si la fuente las trae, se convierten mostrando el valor original.
 2.3. Las designaciones comerciales (roscas, bulones en pulgadas, caños, perfiles) conservan su nombre; sus propiedades se pasan a SI.
 2.4. Toda ecuación se verifica dimensionalmente; todo resultado lleva unidad.
-2.5. Separador decimal: coma en memorias y entregables. Las planillas que se pegan en otros programas permiten elegir el separador.
+2.5. Separador decimal: **punto**, en todo (memorias, artefactos, planos, planillas y respuestas). Los miles se separan con espacio fino, nunca con coma ni punto. Las memorias ya emitidas con coma pasan a punto en su próxima revisión. Las planillas que se pegan en otros programas permiten elegir el separador, porque hay PC configuradas con coma.
 
 ## 3. Marco normativo
 
@@ -192,6 +192,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 2.0 (agregado) | 28 dic 2026 | §6.9: orden del diseño, el cálculo dimensiona antes del CAD (Fede, 28 dic). La skill `verificacion-uniones` pasa a llamarse `verificacion-analitica` y suma piezas, dimensionado y factores. |
+| 2.0 (agregado) | 28 dic 2026 | §2.5: el separador decimal es el punto, en todo; reemplaza la coma (Fede, 28 dic). |
 | 2.0 (agregado) | 25 dic 2026 | §7.12: los cambios de piezas se proponen al final de la memoria, con alternativas (Fede, 25 dic). §9.6: qué es actualizar un artefacto (Fede, 20 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |

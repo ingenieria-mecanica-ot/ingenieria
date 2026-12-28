@@ -11,7 +11,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 4. **IDEA StatiCa y FEA: control.** IDEA StatiCa en todas las uniones. FEA solo donde haga falta. Con la geometría del STEP y las mismas cargas. Para pasar: Controles de cada método cumplidos. Vuelve atrás si: El modelo no representa la unión.
 5. **Conclusiones: comparación.** Una tabla por unión: cálculo, IDEA StatiCa y FEA. Memoria, propuestas y hoja resumen. Para pasar: Diferencias mayores de 10 %, con causa. Revisión independiente. Vuelve atrás si: —.
 
-## Quién verifica (propuesta, ver «Por definir»)
+## Quién verifica
 - **Perfil: tracción, pandeo, flexión, corte y torsión**: RISA. Da el uso por combinación, con φ incluido. La memoria copia el resultado y no rehace la cuenta.
 - **Flecha**: RISA. Se informa siempre.
 - **Punta de la barra: ranura, agujeros y pared bajo la chapa**: Cálculo. RISA ve la barra como una línea: no sabe que tiene una ranura.
@@ -198,6 +198,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **FLU-7** Si el equipo ya está construido, se entra por el STEP: se verifica lo que hay y los cambios se proponen. Motivo: Es el caso del puente. Fuente: D-140, D-141.
 - **FLU-8** FEA va solo en la unión más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieren más de 10 % sin causa. Motivo: Un FEA de todas las uniones lleva demasiado tiempo. Con IDEA StatiCa alcanza en las demás. Fuente: 28 dic, tus respuestas.
 - **FLU-9** Se vuelve a RISA si cambia un perfil, un eje, un apoyo, una carga o la forma de unir. Si solo cambia una chapa, un bulón o un cordón, se rehace esa unión. Motivo: Los esfuerzos dependen de la rigidez y de los ejes, no de una chapa. Fuente: 28 dic, tus respuestas.
+- **FLU-10** RISA cierra los perfiles hasta uso 0.80 y el cálculo cierra uniones, puntas de barra y fatiga. Los tubos con costura se cargan en la biblioteca de RISA con 0.93 del espesor, una sola vez, y con la densidad corregida para que el peso no cambie. Motivo: Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya quedó en las corridas V26 y V16. Fuente: Fede, 28 dic (D-154).
 
 ## Fuerzas
 - **FUE-1** Los esfuerzos salen de RISA, tal cual. No se arman modelos propios para completarlos. Motivo: Si falta una posición o una sección, se pide la corrida. Fuente: Normas §6.8, D-46.
@@ -289,6 +290,3 @@ Sí aplica, y solo a los tubos. Rige porque la resistencia se verifica con AISC 
 - Resistencia: × φ = 0.90: 265.3 kN. AISC 360-22, capítulo E. Cubre el acero y la fórmula.
 - Uso: 0.37 por la fuerza + 0.10 por los momentos = 0.47. Límite: 0.80 en diseño nuevo, 1.00 en lo que ya existe.
 - Seguridad global: 1.50 / 0.90 / 0.47 = 3.6. Contra la carga de servicio, con el espesor ya reducido.
-
-## Por definir
-- **F08. Los tubos van con 0.93 del espesor, cargado una sola vez en RISA.** La norma que usamos para resistencia, AISC 360-22, lo pide para tubos como los nuestros. El reglamento argentino de tubos, CIRSOC 302, usa el nominal. Abajo está el desglose. Propuesta: Mantener 0.93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0.80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.

@@ -1,10 +1,10 @@
-"""Serie V26 del puente y V16 del carro (F08 y D-153): arma copias nuevas, nunca pisa un modelo existente.
+"""Serie V26 del puente y V16 del carro (D-154): arma copias nuevas, nunca pisa un modelo existente.
 
 Parte de V25 (puente, 14 modelos) y V15 (carro, 2 modelos) y aplica:
  a) testera del carro a su altura real en el puente (D-CR10: y 2300 -> 2336 y 2650 -> 2668), que solo estaba en el carro;
  b) tubos con costura con 0.93 del espesor nominal y esquinas redondeadas (AISC 360-22 B4.2); radio exterior 2t, interior t;
  c) material propio para esos tubos, con la densidad corregida para que el peso siga siendo el del espesor nominal.
-Con --sin-momento, ademas: puntas de diagonales y refuerzos sin momento flector (D-107, D-124, D-152).
+Ademas arma la serie SM (control): puntas de diagonales y refuerzos sin momento flector (D-107, D-124, D-152).
 
 uso: v26_final.py <V25_Tensores> <V25_Piston> <carro V15 Tensores.r3d> <carro V15 Piston.r3d> <uniones.json> <salida>
 """

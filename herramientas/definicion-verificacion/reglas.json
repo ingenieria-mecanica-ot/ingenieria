@@ -6,13 +6,13 @@
  "celdas": [
   [
    "Reglas cerradas",
-   "61 vigentes. Tus respuestas ya están adentro.",
+   "62 vigentes. Tus respuestas ya están adentro.",
    "ok"
   ],
   [
    "Falta definir",
-   "1 punto: qué verifica RISA y qué verifica el cálculo.",
-   "warn"
+   "Nada por ahora.",
+   "ok"
   ],
   [
    "Dónde viven",
@@ -20,19 +20,7 @@
    "ok"
   ]
  ],
- "definir": [
-  [
-   "F08",
-   "El flujo",
-   "Los tubos van con 0.93 del espesor, cargado una sola vez en RISA",
-   "La norma que usamos para resistencia, AISC 360-22, lo pide para tubos como los nuestros. El reglamento argentino de tubos, CIRSOC 302, usa el nominal. Abajo está el desglose.",
-   "Mantener 0.93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0.80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.",
-   [
-    "Usar el espesor nominal, como CIRSOC 302, y dejarlo escrito como apartamiento de AISC",
-    "Mantener 0.93, pero corregirlo en la memoria y no en RISA"
-   ]
-  ]
- ],
+ "definir": [],
  "pasos": [
   [
    "Datos de entrada",
@@ -772,6 +760,12 @@
      "Se vuelve a RISA si cambia un perfil, un eje, un apoyo, una carga o la forma de unir. Si solo cambia una chapa, un bulón o un cordón, se rehace esa unión.",
      "Los esfuerzos dependen de la rigidez y de los ejes, no de una chapa.",
      "28 dic, tus respuestas"
+    ],
+    [
+     "fede",
+     "RISA cierra los perfiles hasta uso 0.80 y el cálculo cierra uniones, puntas de barra y fatiga. Los tubos con costura se cargan en la biblioteca de RISA con 0.93 del espesor, una sola vez, y con la densidad corregida para que el peso no cambie.",
+     "Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya quedó en las corridas V26 y V16.",
+     "Fede, 28 dic (D-154)"
     ]
    ]
   },
