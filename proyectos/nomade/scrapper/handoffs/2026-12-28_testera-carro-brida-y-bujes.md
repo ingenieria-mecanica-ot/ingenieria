@@ -22,7 +22,10 @@ A Fede no lo convencen tres cosas del F2T3 con brida: el motor cargado sobre el 
 - Candidato: Lentax 722, KL2 de eje hueco Ø50, 2 HP, 33 rpm, i 42,72 (pág. 20 y 32). Motor paralelo al riel.
 - Agarre: placa de 25,4 en las patas y un solo perno M20 con dos tacos de goma sobre una repisa soldada a la placa de la garra antivuelco. El apoyo lleva cerca del 48 % del peso; el resto queda en el eje.
 - Cambio de rueda: ranura abierta hacia la punta; el conjunto sale rodando con el cajón 3 mm más alto.
-- Archivos: `cabezal_kl2.py`, `numeros_kl2.py`, `lamina_kl2.py` en `memorias/testera-carro/rev-0/`. Lámina y STEP en `/mnt/project-files/scrapper/carro/testera-nueva/kl2-concepto/`.
+- Fede, 19:58: «Okey, me gusta, desarrolla varias opciones igual»; 20:00: solo Lentax.
+- Otras dos que sirven, al mismo nivel: F2T3 sin brida, acostado y tomado de su oreja (rodamiento 0,89; reductor 0,91; el apoyo lleva 31 % del peso; sobresale 587 mm); sinfín BLOC2 B2-150, catálogo 423 (0,88; 0,93; 46 %; 276 mm; pide motor IEC 112 o mayor, pág. 7; cuerpo de aluminio; 137,5 kg).
+- No sirven: B2-130 (936 N·m contra 1490 con la rueda patinando), F1T3 y F0T3 (menos par), coaxial 222 (sin eje hueco), P y PB (desde 10 000 y 3 000 N·m). Línea U (sinfín, hasta 2200 N·m, eje hueco): falta el catálogo 122.
+- Archivos: `cabezal_opciones.py`, `numeros_opciones.py`, `lamina_opciones.py` en `memorias/testera-carro/rev-0/`. Lámina y STEP en `/mnt/project-files/scrapper/carro/testera-nueva/opciones-lentax/` (el STEP del F2T3 va sin el motorreductor).
 - Preliminar: rodamiento 0,87; reductor 0,90 con la rueda patinando; repisa 105 y placa de apoyo 151 MPa contra 202,5; pared sobre la ranura 80, labio 88 y planos de la caja 87 MPa contra 211,5.
 - Falta: cordón de la repisa, placa y bulones de la garra con la carga sumada, bulones de las cajas en su posición nueva, puerta, tacos, fatiga, DXF del KL2 y revisión independiente.
 ## Falta

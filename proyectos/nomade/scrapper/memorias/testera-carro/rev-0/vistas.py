@@ -12,7 +12,7 @@ def color(k):
     if 'goma' in k: return (.2, .22, .24)
     if k == 'Brida del reductor': return AZUL
     if k in ('Barra', 'HEB 120'): return GRIS
-    if k in ('Motorreductor', 'LENTAX', 'Reductor KL2', 'Motor 90 L'): return AZUL
+    if k in ('Motorreductor', 'LENTAX', 'Reductor', 'Motor'): return AZUL
     if k in ('Alma interior', 'Alma exterior', 'Fondo', 'Diafragma') or k.startswith('TT') or k.startswith('TE') or k.startswith('BR'): return VERDE
     if k == 'DRS-200': return ACERO
     return {'Rueda': ACERO, 'Eje': NARJ, 'Rodamiento 22213 interior': NARJ, 'Rodamiento 22213 exterior': NARJ, 'Separador interior': ACERO, 'Pernos': NARJ, 'Brida de la diagonal': VERDE}.get(k, NUEVO)
