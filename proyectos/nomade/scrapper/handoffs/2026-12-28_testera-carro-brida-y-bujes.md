@@ -17,6 +17,14 @@ Revisión independiente de este ajuste: corregidos el origen del peso, los asien
 Separador decimal del artefacto: punto (Fede, 28 dic). Lo convierte `construir.py`; las fuentes siguen con coma.
 Pasado al hilo de verificación del puente para la serie RISA final: lo aprobado no cambia el modelo V15; la tapa única de 6,35 y el peso del motor siguen en propuesta.
 Tope de fin de carrera (hilo Traslación, D-TR69): del eje de la rueda al frente hay 209,35 mm; la fila baja de M10 de la puerta subió a más de 130 mm sobre el ala para dejar libre el taco. Si Fede aprueba esta testera, avisar a Traslación: la rueda queda a 221 mm del final de la barra y se pierden 39 mm de recorrido por punta.
+## Propuesta KL2 (28 dic, noche): espera a Fede
+A Fede no lo convencen tres cosas del F2T3 con brida: el motor cargado sobre el eje, la brida con bujes y el cambio de rueda. Pidió explorar otros tipos de Lentax. El artefacto sigue mostrando el F2T3.
+- Candidato: Lentax 722, KL2 de eje hueco Ø50, 2 HP, 33 rpm, i 42,72 (pág. 20 y 32). Motor paralelo al riel.
+- Agarre: placa de 25,4 en las patas y un solo perno M20 con dos tacos de goma sobre una repisa soldada a la placa de la garra antivuelco. El apoyo lleva cerca del 48 % del peso; el resto queda en el eje.
+- Cambio de rueda: ranura abierta hacia la punta; el conjunto sale rodando con el cajón 3 mm más alto.
+- Archivos: `cabezal_kl2.py`, `numeros_kl2.py`, `lamina_kl2.py` en `memorias/testera-carro/rev-0/`. Lámina y STEP en `/mnt/project-files/scrapper/carro/testera-nueva/kl2-concepto/`.
+- Preliminar: rodamiento 0,87; reductor 0,90 con la rueda patinando; repisa 105 y placa de apoyo 151 MPa contra 202,5; pared sobre la ranura 80, labio 88 y planos de la caja 87 MPa contra 211,5.
+- Falta: cordón de la repisa, placa y bulones de la garra con la carga sumada, bulones de las cajas en su posición nueva, puerta, tacos, fatiga, DXF del KL2 y revisión independiente.
 ## Falta
 1. Visto bueno de Fede.
 2. Lentax por escrito: eje hueco con brida, carga y momento por agujero, lugar para las tuercas, arandela de la punta, peso y centro de gravedad (S-CR28, S-CR29).
