@@ -70,6 +70,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 | Puente recuperador (artefacto único del puente; por ahora solo la unión cinta–puente) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD |
 | Traslación (vías, rieles, ruedas, testeras, motores, topes y garras) | https://claude.ai/artifact/GR5REVVaoha6VRBC8yt4hH |
 | Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 |
+| Testera del carro del redler (pedido de Fede, 28 dic, D-CR25) | https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV |
 
 - Un solo artefacto por sistema (Fede, 14 dic): se actualiza siempre el mismo, sin mezclar información superada. El del puente se arma con `artefactos/puente/construir.py`. Historia: `artefactos/INDICE.md`.
 - Desde el 9 dic los 10 artefactos accesibles están en la plantilla de estilo única (marca Laurus, tema claro/oscuro, fórmulas en LaTeX, D-51); fuentes y herramienta en `artefactos/`. «Unión superior: soluciones (23 nov)» y «Testera del carro del redler (24 nov)» se borraron por obsoletos (responsable, 9 dic).

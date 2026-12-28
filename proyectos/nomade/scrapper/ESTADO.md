@@ -62,7 +62,7 @@
 ## 5. Riel, ruedas y motores del carro (sobre el puente)
 
 - **Riel:** barra maciza □2¼″ SAE 1045 sobre el HEB 120. El riel ASCE con clip quedó descartado (D-TR64).
-- **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0,57 y desgaste 0,77. Alternativa FORVIS: 0,45 y 0,60. **Las ruedas Demag salen del diseño (D-RG7).** Desde el 28 dic la testera se diseña completa en el departamento (D-CR24): concepto y predimensionado en `memorias/testera-carro/predim/NOTA.md`.
+- **Rueda Demag DRS 200** (`rueda-riel-carro/rev-5`): carga 0,57 y desgaste 0,77. Alternativa FORVIS: 0,45 y 0,60. **Las ruedas Demag salen del diseño (D-RG7).** Desde el 28 dic la testera se diseña completa en el departamento (D-CR24): cabezal integrado, rueda Ø200, chaveta (D-CR25). Memoria `memorias/testera-carro/rev-0/`, usos hasta 0,91, **en revisión independiente**; faltan la fatiga de los cordones y la confirmación de Lentax (S-CR28, S-CR32).
 - **Sujeción de la barra** (`sujecion-barra-carro/rev-0`): tope-grapa con 3 M12, uso 0,75. Topes ⅝″ (`topes-barra-rodadura/rev-2`): 0,49.
 - **Tope de fin de carrera** (`tope-fin-carro/rev-0`): 0,78. **Garra antivuelco** (`garra-carro/rev-0`): 0,57.
 - **Motores** (`potencia-traslacion-carro/rev-0`): 2 motorreductores Lentax F2T3 de 1,5 kW con freno, los dos en la testera del riel z = +750 (D-TR60). Par 0,80 y adherencia 0,26.

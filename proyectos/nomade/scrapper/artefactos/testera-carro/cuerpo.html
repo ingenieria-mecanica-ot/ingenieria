@@ -1,0 +1,98 @@
+<div class="wrap">
+<header>
+<div class="marca">@@LOGO@@<button id="tema" type="button">Tema</button></div>
+<h1>Testera del carro del redler: diseño propio</h1>
+<div class="sub">Rueda, eje, alojamientos, garra y puerta · AISC 360-22, CMAA 70-2015, Shigley 11.ª ed. · 28/12/2026</div>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · No apto para fabricar: falta la fatiga de los cordones y la lista de «Por definir».</p>
+</header>
+<div class="decision">
+<div class="dcell"><b>Diseño</b><span>Cabezal integrado al cajón, rueda Ø200, todo con chaveta</span></div>
+<div class="dcell"><b>Torno</b><span>8 piezas distintas; ninguna lleva estriado</span></div>
+<div class="dcell"><b>Uso más alto</b><span>0,91 en el rodamiento 22213, con 40 000 h</span></div>
+<div class="dcell aten"><b>Confirmar con Lentax</b><span>Que el F2T3 admite ir colgado del eje</span></div>
+</div>
+
+<h2 id="modelo">Modelo 3D</h2>
+<section class="viewer">
+<div class="row"><span class="lbl">Vista</span><button data-v="iso" class="on">General</button><button data-v="lado">De costado</button><button data-v="punta">De punta</button><button data-v="abajo">Desde abajo</button></div>
+<div class="row"><span class="lbl">Mostrar</span><label><input type="checkbox" id="corte"> corte por el eje</label><label><input type="checkbox" id="motor" checked> motorreductor</label><label><input type="checkbox" id="caj" checked> cajón</label><label><input type="checkbox" id="via" checked> vía</label></div>
+<div class="row"><span class="lbl"><label for="exp">Desarmar</label></span><input id="exp" type="range" min="0" max="100" value="0" aria-label="Desarmar el conjunto"></div>
+<div class="row"><span class="lbl">Montaje</span><button id="ant" type="button">Anterior</button><button id="sig" type="button">Siguiente</button><span id="paso">Conjunto armado</span></div>
+<div id="v"></div>
+<div id="info" aria-live="polite">Tocá una pieza para ver su nombre, material y peso.</div>
+</section>
+
+<h2 id="hoy">HOY y PROPUESTA</h2>
+<figure><img src="hoy-propuesta.jpg" alt="Extremo de la testera hoy, con bloque Demag, y propuesto, con rueda, eje y cajas propias"></figure>
+
+<h2 id="corte-eje">Corte por el eje de la rueda</h2>
+<div class="plano panel">@@CONJ@@</div>
+<div class="tbl"><table><thead><tr><th>N.º</th><th>Pieza</th><th>Material</th><th>Función</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Rueda Ø200, doble pestaña</td><td>Acero de 262 BHN</td><td>Rueda sobre la barra □2¼″</td></tr>
+<tr><td class="n">2</td><td>Eje</td><td>SAE 4140 bonificado</td><td>Gira con la rueda; una sola pieza</td></tr>
+<tr><td class="n">3</td><td>Caja de rodamiento</td><td>F-24, torneada</td><td>Aloja el rodamiento y pasa la carga a la pared</td></tr>
+<tr><td class="n">4</td><td>Rodamiento 22213</td><td>Comercial</td><td>De rodillos a rótula: admite pared mal alineada</td></tr>
+<tr><td class="n">5</td><td>Retén 75 × 95 × 10</td><td>Comercial</td><td>Frena la arena del lado de la rueda</td></tr>
+<tr><td class="n">6</td><td>Separador Ø75 × 21</td><td>SAE 1045</td><td>Entre rueda y rodamiento; pista del retén</td></tr>
+<tr><td class="n">7</td><td>Tapa ciega</td><td>F-24, torneada</td><td>Cierra y toma el empuje lateral</td></tr>
+<tr><td class="n">8</td><td>Tapa con paso</td><td>F-24, torneada</td><td>Igual, con salida para el eje del reductor</td></tr>
+<tr><td class="n">9</td><td>Retén 65 × 90 × 10</td><td>Comercial</td><td>Cierra la salida del eje</td></tr>
+<tr><td class="n">10</td><td>Separador Ø65 × 31,9</td><td>SAE 1045</td><td>Entre rodamiento y reductor; pista del retén</td></tr>
+<tr><td class="n">11</td><td>Chaveta 20 × 12 × 75</td><td>SAE 1045</td><td>Pasa el par del eje a la rueda</td></tr>
+<tr><td class="n">12</td><td>Dos chavetas 14 × 9, de 65 y 60,5 de largo</td><td>SAE 1045</td><td>Pasan el par del reductor al eje</td></tr>
+<tr><td class="n">13</td><td>Anillo de retención para Ø65</td><td>Comercial</td><td>Sostiene el rodamiento interior</td></tr>
+<tr><td class="n">14</td><td>Pared lateral, con agujero Ø150</td><td>F-36</td><td>Roscada para los 6 M12 de cada caja</td></tr>
+<tr><td class="n">15</td><td>Eje hueco del Lentax F2T3</td><td>Comercial</td><td>Va enchufado y colgado del eje</td></tr>
+</tbody></table></div>
+
+<h2 id="alojamiento">Cómo se arma el alojamiento del rodamiento</h2>
+<div class="grid2">
+<div class="box"><h3>Empuje lateral</h3><p>Cada rodamiento toma el empuje hacia su lado y lo pasa a su tapa. Queda un juego axial total de 0,5 a 1 mm, así el eje no se traba si se dilata (Shigley, sección 11-12, figura 11-21).</p></div>
+<div class="box"><h3>Escalones del eje</h3><p>La rueda y el rodamiento exterior apoyan contra un escalón. Del otro lado los sostiene un separador, sin tuerca ni rosca en la zona cargada (Shigley, sección 7-3).</p></div>
+<div class="box"><h3>Arena</h3><p>Tres retenes con labio y grasa. La carga vertical apoya en la espiga Ø150, no en los bulones.</p></div>
+<div class="box"><h3>Misma caja en los dos lados</h3><p>El rodamiento queda a la misma distancia de la cara exterior de cada pared. Con eso la caja es una sola pieza que se repite 8 veces en el carro.</p></div>
+</div>
+
+<h2 id="piezas">Piezas de torno</h2>
+<div class="ficha"><h3>Eje motriz · 2 por carro · 10,3 kg</h3><div class="plano panel">@@EJE@@</div>
+<p>Barra Ø90. Radio de acuerdo de 1,3 mm en los escalones de Ø65 y Ø75. El eje de la testera sin motor es igual hasta el segundo Ø65 y termina ahí, con tapa ciega.</p></div>
+<div class="grid2 pz">
+<div class="ficha"><h3>Rueda · 4 por carro · 19,6 kg</h3><div class="plano panel">@@RUEDA@@</div><p>Maciza, de torno. El rebaje de 25 mm deja entrar el borde de la caja y acorta el eje.</p></div>
+<div class="ficha"><h3>Caja de rodamiento · 8 por carro · 4,0 kg</h3><div class="plano panel">@@CAJA@@</div><p>Rebaje de Ø108 × 2 detrás del rodamiento, para que el borde no roce la jaula.</p></div>
+<div class="ficha"><h3>Tapas · 6 ciegas y 2 con paso</h3><div class="plano panel">@@TAPAS@@</div><p>Se ajustan con los mismos 6 M12 × 45 de la caja. Van con sellador en la cara.</p></div>
+<div class="ficha"><h3>Tolerancias</h3><div class="tbl"><table><thead><tr><th>Asiento</th><th>Ajuste</th></tr></thead><tbody>
+<tr><td>Rodamiento en el eje, Ø65</td><td class="n">k6</td></tr><tr><td>Rodamiento en la caja, Ø120</td><td class="n">H7</td></tr><tr><td>Rueda en el eje, Ø80</td><td class="n">H7 / k6</td></tr><tr><td>Caja en la pared, Ø150</td><td class="n">H8 / g6</td></tr><tr><td>Reductor en el eje, Ø50</td><td class="n">h6</td></tr><tr><td>Pista de retén, Ø75 y Ø65</td><td class="n">h9, pulido</td></tr></tbody></table></div><p>Todos SUPUESTO (S-CR33), hasta leer el catálogo del rodamiento y el del reductor.</p></div>
+</div>
+
+<h2 id="soldado">Extremo soldado, garra y brazo</h2>
+<div class="tbl"><table><thead><tr><th>Pieza</th><th>Medida</th><th>Material</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Paredes laterales</td><td class="n">355 × 243 × 12,7 y 15,9</td><td>F-36</td><td>Agujero Ø150 y 6 M12 roscados. Filete de 5 al alma, en el borde del recorte Ø220</td></tr>
+<tr><td>Tapa superior del cajón</td><td class="n">180 × 6,35</td><td>F-24</td><td>Una sola chapa en todo el largo</td></tr>
+<tr><td>Puerta de punta</td><td class="n">180 × 239 × 15,9</td><td>F-24</td><td>Abulonada. Recibe el golpe del paragolpe y lleva el barrevía por dentro</td></tr>
+<tr><td>Garra antivuelco</td><td class="n">260 × 15,9</td><td>F-24</td><td>4 M20 cortos, roscados en una placa interior F-36 de 25,4</td></tr>
+<tr><td>Brazo del reductor</td><td class="n">195 × 15,9</td><td>F-24</td><td>Une las patas del Lentax con la oreja del alma, con un M16 a 165 mm del eje</td></tr>
+</tbody></table></div>
+<p class="nota">Para que los dos agujeros Ø150 queden alineados, las paredes se sueldan con un eje falso Ø150 pasado por las dos. El desalineado que quede lo absorbe el rodamiento a rótula.</p>
+
+<h2 id="calculo">Verificaciones</h2>
+<div class="grid2">
+<div class="eqb"><h3>Rueda</h3><p>\[P_{eq}=N\,C_s\,S_m=@@PN@@\cdot@@CS@@\cdot1{,}45=@@PEQ@@\,\mathrm{kN}\le D\,W\,K=\boxed{@@PAD@@\,\mathrm{kN}}\]</p><small>CMAA 70-2015, 4.13.3, clase F</small></div>
+<div class="eqb"><h3>Eje, fatiga bajo la rueda</h3><p>\[\sqrt{(3{,}9\cdot@@SB@@)^2+3(3{,}9\cdot@@TT@@)^2}=@@SF@@\le\frac{0{,}36\cdot850}{1{,}25}=\boxed{244{,}8\,\mathrm{MPa}}\]</p><small>CMAA 4.11.4.2; factor 3,9: Peterson 3.ª ed., 5.5</small></div>
+<div class="eqb"><h3>Rodamiento</h3><p>\[C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{0{,}3}=@@CR@@\le\boxed{221\,\mathrm{kN}}\]</p><small>CMAA 4.8.2, 40 000 h; vida calculada: @@L10@@ h</small></div>
+<div class="eqb"><h3>Chaveta de la rueda</h3><p>\[\sigma=\frac{T/40}{6\cdot55}=@@SCH@@\le0{,}5\,F_y=\boxed{155\,\mathrm{MPa}}\]</p><small>Largo útil 55: descuenta las puntas redondas. SAE 1045, \(F_y\) 310 MPa. Par con la rueda patinando, \(\mu=0{,}25\) (ISO 5049-1, 3.3.4)</small></div>
+</div>
+<div class="tbl"><table><thead><tr><th>Verificación</th><th>Demanda</th><th>Capacidad</th><th>Uso</th><th></th></tr></thead><tbody>@@FILAS@@</tbody></table></div>
+<p class="nota">Chapas, cordones y bulones: AISC 360-22 con las cargas de RISA V22 y V15 multiplicadas por ν. Rueda, eje y rodamientos: CMAA con las cargas sin ν, porque la norma excluye el impacto.</p>
+
+<h2 id="pend">Por definir</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>Qué falta</th></tr></thead><tbody>
+<tr><td>Lentax F2T3</td><td>Que admita ir colgado del eje, fuerza admisible, medida del chavetero y fijación de la punta (S-CR28, S-CR32)</td></tr>
+<tr><td>Material del eje</td><td>Barra SAE 4140 bonificada con \(\sigma_u\) de 850 MPa y certificado (S-CR27)</td></tr>
+<tr><td>Rueda</td><td>Proveedor de la barra o forja con 262 BHN</td></tr>
+<tr><td>Concentrador del eje</td><td>El factor 3,9 cubre el ajuste y la chaveta por separado; la suma de los dos no tiene ensayo (S-CR31)</td></tr>
+<tr><td>Fatiga de los cordones</td><td>Calcular con los ciclos del carro</td></tr>
+<tr><td>Brida de la diagonal</td><td>Repetir la memoria con la base de 28,6 mm</td></tr>
+<tr><td>Clase de servicio</td><td>Se usó F, la más exigente de la CMAA (S-CR26)</td></tr>
+</tbody></table></div>
+<p class="nota">Geometría de hoy: STEP del carro V8 (24/12/2026). Motorreductor: malla del CAD de Lentax.</p>
+</div>
