@@ -2,7 +2,7 @@
 
 **CONTIENE SUPUESTOS A VERIFICAR:** S-ID4 (el STEP no trae los cordones) y S-ID5 (huella de la rueda del carro sobre el riel).
 
-**Estado:** a aprobar. NS-10 superior es el nudo del riel HEB 120 junto a la unión central. Llegan siete tramos: riel a los dos lados, columna 80×80, transversal 80×80, diagonal 80×80, cruz vertical 50×50 y cruz horizontal 50×50.
+**Estado:** aprobada por Fede el 28 dic 2026 (tarjeta, 20:28 ART). NS-10 superior es el nudo del riel HEB 120 junto a la unión central. Llegan siete tramos: riel a los dos lados, columna 80×80, transversal 80×80, diagonal 80×80, cruz vertical 50×50 y cruz horizontal 50×50.
 **Cordones (D-146):** cateto de 6.35 mm, salvo 4.75 mm en las dos cruces con su chapa.
 **Dibujo de los cortes:** `hoja_lectura.png`, medido sobre la malla.
 
