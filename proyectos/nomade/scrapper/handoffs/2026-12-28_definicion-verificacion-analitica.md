@@ -1,9 +1,9 @@
 # Definición de la verificación analítica (28 dic 2026)
 
 **Hecho.**
-- Fede respondió los 18 puntos y definió el orden del diseño (D-150 y D-151).
+- Fede respondió los 18 puntos y definió el orden del diseño (D-150 a D-152).
 - La skill `verificacion-uniones` pasó a `verificacion-analitica` (plugin 0.3.9): suma flujo, dimensionado, factores y piezas. Lee `reglas.md`, generado desde `herramientas/definicion-verificacion/reglas.json`.
-- Página al día, con 57 reglas, 12 casos con esquemas en el estilo de SolidWorks y 6 puntos por definir: https://claude.ai/artifact/JaUmXCqeLKVMDqCs8zyK4R.
+- Página al día, con 61 reglas, 12 casos con esquemas en el estilo de SolidWorks y 1 punto por definir: https://claude.ai/artifact/JaUmXCqeLKVMDqCs8zyK4R.
 - Normas §6.9.
 
 **Hallazgos, sin corregir todavía.**
@@ -12,7 +12,7 @@
 - Ninguna de las 41 memorias tiene la tabla de identificación de la unión (D-115), la unión desarmada completa (D-120) ni las vistas finales (D-117). Control hecho buscando en el texto de los `.tex`.
 
 **Sigue.**
-1. Fede responde F01 a F06 en la página (colección `respuestas`).
+1. Fede responde F07 en la página (colección `respuestas`): tubos con 0,93 del espesor en la biblioteca de RISA, RISA cierra los perfiles. Falta probar esa carga en RISA. Con 0,93 y esquinas vivas, la sección de RISA queda 2 a 7 % mayor en área y 3 a 13 % en módulo que la real (radio exterior de dos espesores, seis tubos calculados).
 2. Biblioteca única de fórmulas, con una prueba por fórmula.
 3. Corregir la plantilla automática y reemitir las 41 memorias una sola vez.
 

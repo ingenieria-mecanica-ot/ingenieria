@@ -5,28 +5,36 @@ Generado por `construir.py` desde `reglas.json` (28 dic 2026). No editar a mano.
 El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni cordón llega a SolidWorks sin su cuenta.
 
 ## Flujo
-1. **RISA-3D: modelo estructural.** Ejes, cargas, combinaciones y perfiles. Entrega los esfuerzos de cada barra. Para pasar: Perfiles dentro del uso fijado, equilibrio y cargas revisados. Vuelve atrás si: Cambia un perfil, un eje, un apoyo o una carga.
-2. **Cálculo: dimensionado por norma.** Chapas, espesores, bulones y cordones, a resistencia y a fatiga. Para pasar: Todas las uniones verifican. Lista de medidas emitida. Vuelve atrás si: Una medida no entra en el CAD, o IDEA StatiCa o FEA muestran una fuerza no contada.
+1. **RISA-3D: modelo estructural.** Ejes, cargas, combinaciones y perfiles. Verifica la resistencia y la flecha de cada barra y entrega sus esfuerzos. Para pasar: Perfiles hasta 0,80, largos de pandeo y equilibrio revisados. Vuelve atrás si: Cambia un perfil, un eje, un apoyo o una carga.
+2. **Cálculo: dimensionado por norma.** Puntas de barra, chapas, bulones y cordones, a resistencia. Después, la fatiga de todo, también de los perfiles. Para pasar: Todo hasta 0,80. Lista de medidas emitida. Vuelve atrás si: Una medida no entra en el CAD, o IDEA StatiCa o FEA muestran una fuerza no contada.
 3. **SolidWorks: modelo y planos.** Se dibuja con la lista de medidas. Se controla que las piezas entren, se suelden y se ajusten. Para pasar: STEP medido contra la lista: sin diferencias. Vuelve atrás si: El CAD no respeta la lista.
-4. **IDEA StatiCa y FEA: control.** IDEA StatiCa en todas las uniones. FEA donde corresponda. Con la geometría del STEP y las mismas cargas. Para pasar: Controles de cada método cumplidos. Vuelve atrás si: El modelo no representa la unión.
+4. **IDEA StatiCa y FEA: control.** IDEA StatiCa en todas las uniones. FEA solo donde haga falta. Con la geometría del STEP y las mismas cargas. Para pasar: Controles de cada método cumplidos. Vuelve atrás si: El modelo no representa la unión.
 5. **Conclusiones: comparación.** Una tabla por unión: cálculo, IDEA StatiCa y FEA. Memoria, propuestas y hoja resumen. Para pasar: Diferencias mayores de 10 %, con causa. Revisión independiente. Vuelve atrás si: —.
 
+## Quién verifica (propuesta, ver «Por definir»)
+- **Perfil: tracción, pandeo, flexión, corte y torsión**: RISA. Da el uso por combinación, con φ incluido. La memoria copia el resultado y no rehace la cuenta.
+- **Flecha**: RISA. Se informa siempre.
+- **Punta de la barra: ranura, agujeros y pared bajo la chapa**: Cálculo. RISA ve la barra como una línea: no sabe que tiene una ranura.
+- **Ala y alma bajo una rueda o un apoyo**: Cálculo. RISA no calcula el aplastamiento ni la flexión local del ala.
+- **Chapas, cordones, bulones, roscas y pasadores**: Cálculo. No están en el modelo.
+- **Fatiga de perfiles, chapas, cordones y bulones**: Cálculo. Con los esfuerzos de RISA de cada posición, sin ν.
+- **Ejes, chavetas, rodamientos y ruedas**: Cálculo. Con las reacciones de RISA.
+
 ## Factores
-- **Carga** (RISA): ν de ISO 5049-1: 1,50 en operación normal, 1,33 con viento de servicio y 1,20 en casos excepcionales. Los esfuerzos ya salen multiplicados. No se vuelven a multiplicar.
-- **Análisis** (RISA): Rigidez reducida: 0,8. No es un factor de seguridad. Se declara.
-- **Espesor de tubos** (Memoria e IDEA StatiCa): 0,93 del nominal. RISA no lo descuenta. El FEA usa el del STEP y lo declara.
-- **Resistencia** (Memoria e IDEA StatiCa): φ de AISC 360-22: 0,90 a fluencia y 0,75 a rotura, bulones y cordones. IDEA StatiCa ya lo aplica. No se vuelve a aplicar.
-- **Fatiga** (Memoria): Sin ν y sin φ: esfuerzo de RISA dividido por ν. La categoría de la norma ya trae su margen.
-- **Resultado** (Memoria): Uso y factor de seguridad global. Se informan los dos en cada verificación.
+- **Carga: ν de ISO 5049-1**: 1,50, 1,33 o 1,20 según el caso. Lo pone: RISA, en las combinaciones. Se aplica: Resistencia de perfiles y uniones. No se aplica: Fatiga y flecha.
+- **Rigidez: 0,8**: 0,8 en la rigidez. Lo pone: RISA, en el análisis. Se aplica: Esfuerzos de segundo orden. No se aplica: No es un margen de seguridad.
+- **Espesor: 0,93**: 0,93 del nominal. Lo pone: RISA, en la biblioteca de perfiles. El cálculo, en la pared. Se aplica: Solo tubos con costura. No se aplica: Perfiles HEB y UPN, chapas y bulones.
+- **Resistencia: φ de AISC 360-22**: 0,90 a fluencia y 0,75 a rotura. Lo pone: RISA en perfiles. El cálculo en uniones. IDEA StatiCa ya lo trae. Se aplica: Resistencia. No se aplica: Fatiga.
+- **Margen propio**: Uso hasta 0,80. Lo pone: Quien elige la medida. Se aplica: Todo diseño nuevo, a resistencia y a fatiga. No se aplica: No multiplica nada: es el tope del uso.
 
 ## Cálculo, paso a paso
 1. **Datos de entrada.** Esfuerzos de RISA, perfiles y materiales. Norma que decide y norma de control, fijadas por el subproyecto. Puerta: Corrida vigente y tabla de normas leídas.
 2. **Elegir la unión.** Se elige el caso conocido que mejor lleva la fuerza. Se dibuja el camino hasta la barra que sigue de largo. Puerta: Caso con su cita, o interpretación aprobada.
 3. **Repartir la fuerza.** Una sola combinación por chequeo. La fuerza se reparte a cada superficie de paso. Puerta: Cada barra y cada chapa cierran su equilibrio.
 4. **Primera medida.** Cordones y bulones primero: su largo o su cantidad fija el tamaño de la chapa. Después, el espesor. Puerta: Medidas comerciales y repetidas entre uniones.
-5. **Resistencia.** Todos los modos de falla de cada eslabón, hasta la pieza que recibe la fuerza. Se ajusta la medida hasta entrar en el margen. Puerta: Un modo que no aplica lleva su motivo.
+5. **Resistencia.** Todos los modos de falla de cada eslabón, hasta la pieza que recibe la fuerza. Se ajusta la medida hasta un uso de 0,80. Puerta: Un modo que no aplica lleva su motivo.
 6. **Detalle constructivo.** Separaciones, bordes, cateto, largo de bulón, lugar para la llave y la torcha. Puerta: Tabla de detalle cumplida.
-7. **Fatiga.** Con la resistencia cerrada. Cada punto con su tensión, su categoría y sus ciclos. Puerta: Ciclos y rango con su fuente.
+7. **Fatiga.** Con la resistencia cerrada. Cada punto con su tensión, su categoría y sus ciclos, hasta 0,80 del rango admisible. Puerta: Ciclos y rango con su fuente.
 8. **Lista de medidas.** Cada pieza con material, espesor, medidas, bulones y cordones. Es lo que recibe SolidWorks. Puerta: Cada medida apunta a su cuenta.
 
 ## Caso: Cartela entre barras (unión, ok)
@@ -121,8 +129,8 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 
 ## Caso: Barra completa (pieza, ok)
 - Reconocer: Tubo o perfil entre dos nudos del modelo.
-- Reparto: Todos los esfuerzos de RISA en cada sección y en cada combinación, sin mezclar máximos.
-- Dimensionar: El perfil se elige en RISA. Antes de cerrarlo se mira la punta: el ancho tiene que dejar lugar a la chapa y a sus cordones.
+- Reparto: Todos los esfuerzos de RISA en cada sección y en cada combinación, sin mezclar máximos. RISA verifica estas filas; el cálculo toma la punta y la fatiga.
+- Dimensionar: El perfil se elige en RISA, hasta 0,80. Antes de cerrarlo se mira la punta: el ancho tiene que dejar lugar a la chapa y a sus cordones.
 - 1. Sección: Paredes esbeltas (B4.1 y B4.2; φ —)
 - 2. Barra: Tracción o compresión con pandeo (D2 y E3; φ 0,90)
 - 2. Barra: Flexión (F2, F6 o F7; φ 0,90)
@@ -131,7 +139,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - 2. Barra: Con torsión en tubos (H3-6; φ —)
 - 3. Punta: Zona de nudo (Caso de la unión; φ —)
 - Fatiga: Metal base sin soldar: 1.1, A. Las puntas y los accesorios soldados van con la unión.
-- Cuidado: RISA usa el espesor nominal del tubo. La norma pide 0,93 del nominal en tubos soldados por resistencia eléctrica (B4.2).
+- Cuidado: El uso de RISA vale si los largos de pandeo están bien cargados y el tubo entró con 0,93 del espesor. Queda una diferencia chica, porque RISA toma las esquinas vivas.
 
 ## Caso: Chapa, nervio o asiento (pieza, parcial)
 - Reconocer: Pieza plana que lleva la fuerza de un lugar a otro.
@@ -188,6 +196,8 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **FLU-5** Después del CAD se mide el STEP y se compara con la lista de medidas. Motivo: La memoria se emite con la geometría real. Fuente: Normas §4.5.
 - **FLU-6** Hay una sola biblioteca de fórmulas, con una prueba por fórmula contra un ejemplo publicado. Motivo: Hoy están en tres lugares y una corrección puede quedar en uno solo. Fuente: 28 dic, tus respuestas.
 - **FLU-7** Si el equipo ya está construido, se entra por el STEP: se verifica lo que hay y los cambios se proponen. Motivo: Es el caso del puente. Fuente: D-140, D-141.
+- **FLU-8** FEA va solo en la unión más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieren más de 10 % sin causa. Motivo: Un FEA de todas las uniones lleva demasiado tiempo. Con IDEA StatiCa alcanza en las demás. Fuente: 28 dic, tus respuestas.
+- **FLU-9** Se vuelve a RISA si cambia un perfil, un eje, un apoyo, una carga o la forma de unir. Si solo cambia una chapa, un bulón o un cordón, se rehace esa unión. Motivo: Los esfuerzos dependen de la rigidez y de los ejes, no de una chapa. Fuente: 28 dic, tus respuestas.
 
 ## Fuerzas
 - **FUE-1** Los esfuerzos salen de RISA, tal cual. No se arman modelos propios para completarlos. Motivo: Si falta una posición o una sección, se pide la corrida. Fuente: Normas §6.8, D-46.
@@ -195,6 +205,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **FUE-3** Las diagonales trabajan como bielas, sin momento en las puntas. Motivo: Todo converge al nudo. Los momentos de RISA quedan como control. Fuente: D-107, D-149.
 - **FUE-4** Cada factor se muestra: esfuerzo con y sin el factor de la ISO, resistencia con y sin φ, y factor global limpio. Motivo: Así se ve cuánto margen hay de verdad. Fuente: D-65, D-66.
 - **FUE-5** Una unión principal sin fuerza en RISA se calcula con 44 kN. En piezas chicas, con una carga acorde y escrita como supuesto. Motivo: La norma lo sugiere como valor razonable. Fuente: 28 dic; AISC 360-22, comentario J1.1.
+- **FUE-6** En un proyecto nuevo, la diagonal va articulada en RISA si su unión se calcula sin momento. Una segunda corrida, con nudos rígidos, controla la fatiga. Motivo: En el puente, RISA usó nudos rígidos y la memoria tomó la diagonal sin momento. Fuente: 28 dic, tus respuestas.
 
 ## Reparto
 - **REP-1** Cada fuerza va por un camino o se reparte. Nunca entera por dos caminos a la vez. Motivo: Dar el total a dos piezas calcula otra unión. Fuente: Skill de uniones, paso 4.
@@ -205,9 +216,9 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 ## Resistencia
 - **RES-1** AISC 360-22 decide en el Scrapper. ISO 5049-1 da las cargas y va de control. Motivo: Una sola norma decide en cada chequeo. Fuente: D-97, D-122.
 - **RES-2** Se verifican todos los modos de cada eslabón. El que no aplica se escribe con su motivo. Motivo: Un modo omitido no se nota en el resultado. Fuente: Normas §6.6, L-03.
-- **RES-3** El espesor de cálculo de los tubos soldados por resistencia eléctrica es 0,93 del nominal. Motivo: RISA usa el nominal y da un uso más bajo. Fuente: AISC 360-22, B4.2.
+- **RES-3** El espesor de cálculo de los tubos con costura es 0,93 del nominal. En perfiles laminados y chapas no se aplica. Motivo: Con el nominal, RISA da un uso entre 11 y 13 % más bajo. Fuente: AISC 360-22, B4.2.
 - **RES-4** Las chapas se verifican con interacción plástica, no por el pico elástico de una esquina. Motivo: El pico elástico subestima la resistencia. Fuente: Manual AISC 15.ª, 9-3 y 9-4.
-- **RES-5** Verifica hasta uso 1,00. Entre 0,90 y 1,00 la memoria lo marca como «justa» y lleva un segundo cálculo independiente. Motivo: En el pivote del redler, el cálculo dio 0,96 y la revisión 0,99. Fuente: 28 dic, tus respuestas.
+- **RES-5** Un diseño nuevo se dimensiona hasta uso 0,80. Una pieza que ya existe verifica hasta 1,00; entre 0,90 y 1,00 se marca como «justa» y lleva un segundo cálculo independiente. Motivo: Con 0,80, la seguridad en operación normal es 2,08 a fluencia y 2,50 a rotura. Fuente: 28 dic, tus respuestas.
 - **RES-6** Si la ISO de control pasa de 1, la memoria lleva una propuesta de mejora. Motivo: AISC sigue decidiendo si verifica. Fuente: 28 dic, tus respuestas.
 - **RES-7** La flecha en servicio se informa siempre. El límite lo fija cada subproyecto. Motivo: Sin límite fijado, se informa sin veredicto. Fuente: 28 dic, tus respuestas.
 - **RES-8** Cada equipo fija la norma de sus ejes y mecanismos. Shigley es la guía común. Motivo: La testera del carro será el primer ejemplo. Fuente: 28 dic; D-CR24 y D-CR25.
@@ -231,9 +242,10 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **FAT-2** El ciclo es la secuencia real de operación. En el puente, ida y vuelta del carro. Motivo: Arranques y frenadas entran en el valor, no suman ciclos. Fuente: D-123.
 - **FAT-3** Cada barra, chapa, filete y bulón lleva su categoría y su tensión. Motivo: No se aplica la peor categoría a toda la unión. Fuente: D-133.
 - **FAT-4** Se usa la tensión nominal, sin factor de concentración. Motivo: La categoría ya incluye el efecto del detalle. Fuente: AISC 360-22, Apéndice 3, §3.2.
-- **FAT-5** Los efectos locales que la norma no define se declaran y quedan para FEA. Motivo: No se inventan análisis. Fuente: D-113.
+- **FAT-5** Los efectos locales que la norma no define se declaran. Van a FEA si deciden la unión. Motivo: No se inventan análisis. Fuente: D-113.
 - **FAT-6** La memoria muestra una fila de control con los momentos de las diagonales. Informa, no decide. Motivo: En la chapa G1 de NS-10 el uso pasa de 0,97 a 5,28. Fuente: 28 dic; D-134.
 - **FAT-7** La pared del tubo junto a una chapa se declara no cubierta hasta encontrar su detalle en el Apéndice 3. Motivo: El FEA de NS-2 mostró que esa pared se flexiona. Fuente: 28 dic, tus respuestas.
+- **FAT-8** Un diseño nuevo se dimensiona hasta 0,80 del rango admisible de fatiga. Motivo: Donde la vida va con el cubo de la tensión, da cerca del doble de ciclos. Fuente: 28 dic, tus respuestas.
 
 ## Memoria
 - **MEM-1** Una memoria por unión, nudo, sistema o pieza. Resistencia y fatiga van en la misma. Motivo: Se corrige una sin tocar las demás. Fuente: Scrapper, 9 y 22 dic.
@@ -256,9 +268,4 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **ESQ-5** La unión desarmada lleva una vista 3D separada, sacada del STEP, y al lado un cuerpo libre en 2D por pieza. Motivo: La 3D sirve para reconocer; la 2D, para controlar fuerzas. Fuente: 28 dic, tus respuestas.
 
 ## Por definir
-- **F01. Factor de seguridad global propio.** RISA ya trae el factor de carga ν y la norma pone φ. Con uso 1,00 en operación normal quedan 1,67 a fluencia y 2,00 a rotura. Un factor más, puesto aparte, se puede contar dos veces. Propuesta: Fijar el margen propio con el uso: dimensionar hasta 0,90. En operación normal da 1,85 a fluencia y 2,22 a rotura.
-- **F02. Margen a fatiga.** En fatiga no hay ν ni φ. La norma compara el rango de tensión en servicio con un rango admisible. Propuesta: Dimensionar también hasta 0,90 del rango admisible. En la mayoría de los detalles eso da un 37 % más de ciclos.
-- **F03. Uso de los perfiles en RISA.** RISA calcula los tubos con el espesor nominal. La norma pide 0,93 del nominal. Por eso su uso sale entre 11 y 13 % más bajo que el real. Propuesta: En RISA, elegir perfiles hasta 0,80. La memoria recalcula cada tubo con 0,93.
-- **F04. Puntas de las diagonales en RISA.** En el puente, RISA usó nudos rígidos y la memoria tomó las diagonales sin momento. Son dos supuestos distintos. Propuesta: Desde el inicio, la diagonal va articulada en RISA si su unión se calcula sin momento. Una segunda corrida, con nudos rígidos, queda de control a fatiga.
-- **F05. Qué uniones van a FEA en un proyecto nuevo.** En el Scrapper ya lo definiste: primero NS-2, después los demás nudos del puente y del carro, soldados y abulonados. Falta el criterio general. FEA lleva mucho más trabajo por unión que IDEA StatiCa. Propuesta: FEA en la unión más exigida de cada tipo, en lo que la norma no cubre y donde memoria e IDEA StatiCa difieran más de 10 % sin causa.
-- **F06. Qué cambio obliga a volver a RISA.** Al dimensionar, una unión puede pedir otro perfil o correr un eje. Propuesta: Se vuelve a RISA si cambia un perfil, un eje, un apoyo, una carga o la forma de unir. Si solo cambia una chapa, un bulón o un cordón, se rehace esa unión.
+- **F07. RISA verifica los perfiles y el cálculo verifica todo lo demás.** Hoy la memoria de barras rehace la resistencia de cada tubo, porque en RISA se cargó el espesor nominal. Es trabajo doble y suma un factor aparte. Propuesta: Cargar los tubos en RISA con 0,93 del espesor, una sola vez, en la biblioteca de perfiles. RISA cierra la resistencia de los perfiles, hasta 0,80. El cálculo cierra puntas, chapas, cordones, bulones y toda la fatiga.

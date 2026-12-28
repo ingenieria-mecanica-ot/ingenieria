@@ -14,14 +14,14 @@ Orden de todo proyecto nuevo (Fede, 28 dic 2026):
 1. **RISA-3D**: ejes, cargas, combinaciones y perfiles.
 2. **Cálculo analítico (esta skill)**: con esos esfuerzos se dimensionan chapas, espesores, bulones y cordones, a resistencia y a fatiga.
 3. **SolidWorks**: se dibuja con la lista de medidas del paso 2. Ninguna chapa, bulón ni cordón llega al CAD sin su cuenta.
-4. **IDEA StatiCa y FEA**: control, con la geometría del STEP y las mismas cargas.
+4. **IDEA StatiCa y FEA**: control, con la geometría del STEP y las mismas cargas. IDEA StatiCa en todas las uniones; FEA solo en la más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieran más de 10 % sin causa.
 5. **Comparación y conclusiones**: una tabla por unión con los tres métodos.
 
 Qué hay que cumplir para pasar de etapa y cuándo se vuelve atrás: `reglas.md`, «Flujo». Si la unión ya está dibujada, se verifica igual con los pasos de abajo y se declara que el orden fue otro.
 
 **Dimensionar** es recorrer los pasos 3 a 7 con la medida como incógnita: primero cordones y bulones, porque su largo o su cantidad fija el tamaño de la chapa; después el espesor; después todos los modos de falla con la medida comercial elegida. Cómo empezar en cada caso: `reglas.md`, línea «Dimensionar».
 
-**Factores: cada uno se aplica una sola vez.** Los esfuerzos de RISA ya traen el factor de carga ν; la resistencia lleva φ de la norma; IDEA StatiCa ya aplica φ; a fatiga no va ninguno de los dos. En cada verificación se informan el uso U y el factor de seguridad global, FS = ν/(φ·U). El detalle y la tabla están en `reglas.md`, «Factores». El margen propio y los demás puntos sin cerrar figuran ahí como «Por definir»: no se toman como regla hasta que el responsable los apruebe.
+**Factores: cada uno se aplica una sola vez.** Los esfuerzos de RISA ya traen el factor de carga ν; la resistencia lleva φ de la norma; IDEA StatiCa ya aplica φ; a fatiga no va ninguno de los dos. En cada verificación se informan el uso U y el factor de seguridad global, FS = ν/(φ·U). El detalle y la tabla están en `reglas.md`, «Factores». **Margen propio: un diseño nuevo se dimensiona hasta uso 0,80**, a resistencia y a fatiga; una pieza que ya existe verifica hasta 1,00. Lo que figura en `reglas.md` como «Por definir» no se toma como regla hasta que el responsable lo apruebe.
 
 ## Qué normas y en qué orden
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
