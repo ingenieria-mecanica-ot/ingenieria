@@ -9,7 +9,7 @@
 1. Fede: cambios en el CAD.
 2. Comprar 22 clips VA 105/36/13, con el modelo por escrito.
 3. (Cerrado: sin muestra, la ficha es la base, D-UC4.)
-4. Confirmar I-R7b (ancho de 80 del asiento), I-R7c (par que toma la UPN) e I-R7d (fatiga de la tapa del clip sin verificar).
+4. (Cerrado: I-R7b, I-R7c e I-R7d aceptadas, D-UC5.) Próxima revisión de la memoria y del artefacto: separador decimal punto.
 5. Correr 3 soportes de retorno de la cinta y controlar el acceso de la llave al M16 en +4219.
 
 **Skills:** verificacion-uniones, memoria-calculo, artefacto-ingenieria, handoff; agente revisor-independiente. Context Mode activo.
