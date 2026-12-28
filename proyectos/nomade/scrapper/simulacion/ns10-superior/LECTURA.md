@@ -6,10 +6,10 @@
 **Cordones (D-146):** cateto de 6.35 mm, salvo 4.75 mm en las dos cruces con su chapa.
 **Dibujo de los cortes:** `hoja_lectura.png`, medido sobre la malla.
 
-Sigue el método ya aprobado para NS-2 (D-144). **Lo que cambia está marcado con «Nuevo».** Los usos de comparación son de la memoria NS-10 arriba, Rev. 3 (RISA V23, cateto 6 mm). La comparación final rehace esa cuenta con RISA V24 y los catetos nuevos, para usar los mismos datos en los dos lados.
+Sigue el método ya aprobado para NS-2 (D-144). **Lo que cambia está marcado con «Nuevo».** Los usos de comparación son de la memoria NS-10 arriba, Rev. 3 (RISA V23, cateto 6 mm). La comparación final rehace esa cuenta con RISA V26 y los catetos nuevos, para usar los mismos datos en los dos lados.
 
 ## 1. Con qué cargas
-- RISA V24: las 14 corridas y todas las combinaciones, en los cuatro nudos del tipo. Cada lectura usa una sola combinación.
+- RISA V26 (D-154): las 14 corridas y todas las combinaciones, en los cuatro nudos del tipo. Cada lectura usa una sola combinación.
 - Dos estados: diagonal y cruces sin momento de extremo, que es el que vale (D-107, D-149); y con los momentos de RISA, sólo como control.
 - **Nuevo:** en dos posiciones la rueda del carro cae sobre el nudo. Su carga entra por el ala superior del riel, en la huella de S-ID5.
 - Fatiga: LC 8 a 17 divididas por 1.5; rango entre posiciones del carro (D-125, D-127).
@@ -39,7 +39,7 @@ AISC 360-22, Apéndice 3: tensión elástica nominal, sin aumento por concentrac
 | Garganta de cada cordón | Fuerza por mm sobre la garganta | F | 0.29 o menos |
 | **Corte C**, riel y tubos, a 1.5 catetos de la punta de la chapa | Axil y flexión de la sección completa | E | 0.68 riel; 0.19 columna y transversal |
 
-- **El 0.97 de la cruz vertical** se calculó con RISA V23, que la tenía de 80×80. En la V24 es de 50×50, como en obra. Es la lectura que más interesa.
+- **El 0.97 de la cruz vertical** se calculó con RISA V23, que la tenía de 80×80. En la V26 es de 50×50, como en obra, y la misma cuenta da 0.17 (`resultados/fatiga_memoria_v26.json`). Es la lectura que más interesa.
 - La línea B de las chapas de la cruz horizontal y de la vertical cruza un cordón de la barra. Se lee sólo la parte libre.
 
 ## 4. Qué se muestra y no verifica nada
