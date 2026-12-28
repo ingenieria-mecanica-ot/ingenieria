@@ -20,12 +20,12 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 MARCA = HERE.parent.parent / "plantillas" / "marca" / "laurus-logo-sin-bajada.svg"
-SEP_DECIMAL = ","  # coma en memorias (normas §2.5)
+SEP_DECIMAL = "."  # normas §2.5
 
 
 # ------------------------------------------------------------------ formato
 def fm(x, d=2):
-    """Número con separador de miles fino y coma decimal, en LaTeX."""
+    """Número con separador de miles fino y SEP_DECIMAL, en LaTeX."""
     if isinstance(x, str):
         return x
     s = f"{x:,.{d}f}".replace(",", "\\,")
