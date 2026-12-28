@@ -144,9 +144,9 @@
     ],
     [
      "fede",
-     "El cateto es el máximo que admite la norma para el borde más delgado de los dos, salvo que quede muy sobredimensionado. AISC 360-22, J2.2b: borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
-     "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real. El tamaño del filete se mide por cateto: AISC 360-22, tabla J2.4, nota [a]. La resistencia se calcula con la garganta, 0,707 del cateto si los dos catetos son iguales (J2.2a).",
-     "AISC 360-22, J2.2b; Responsable, 28 dic 2026"
+     "El cateto es el espesor de la pieza más delgada de las dos, salvo que quede muy sobredimensionado. Una chapa apoyada de plano sobre otra pieza y soldada por su borde tiene además un máximo: AISC 360-22, J2.2b, borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
+     "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real. El tamaño del filete se mide por cateto: AISC 360-22, tabla J2.4, nota [a]. La resistencia se calcula con la garganta, 0,707 del cateto si los dos catetos son iguales (J2.2a). El máximo existe porque el soldador puede fundir la esquina del borde y el cordón parece más grande de lo que es (comentario de AISC 360-22, J2.2b). Una pieza apoyada de canto no tiene ese borde: con 6,35 mm de espesor, el cateto puede ser 6,35 mm. IDEA StatiCa controla el máximo sólo en chapas de plano, soldadas por el borde.",
+     "AISC 360-22, J2.2b y su comentario; IDEA StatiCa, control de componentes AISC; Responsable, 28 dic 2026"
     ]
    ]
   },
