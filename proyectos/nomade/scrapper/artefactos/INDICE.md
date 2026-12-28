@@ -3,7 +3,7 @@
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
 ## Testera del carro del redler (28 dic 2026)
-https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV · fuente `testera-carro/construir.py` → `index.html` · versión 1798484225-3e91. Diseño propio (D-CR25): 3D con corte, despiece y montaje, planos de torno y cálculo.
+https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV · fuente `testera-carro/construir.py` → `index.html` · versión 1798487052-c5d2. Diseño propio (D-CR25), con las opciones A y B del motorreductor (D-CR26): 3D con corte, despiece y montaje, planos de torno y cálculo.
 
 ## Operación y ciclos de fatiga del puente (22 dic 2026)
 https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797958642-f0b9. Criterio definido (D-125 a D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
