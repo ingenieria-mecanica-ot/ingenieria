@@ -121,7 +121,7 @@
     [
      "aprobada",
      "Cada cordón de filete es un sólido propio, pegado solo por sus dos catetos, con la raíz abierta. Una soldadura de penetración completa se modela continua.",
-     "Si la raíz de un filete se pega, la fuerza pasa de chapa a barra sin usar la garganta y el cordón parece descargado.",
+     "Si la raíz de un filete se pega, parte de la fuerza pasa por la raíz y el cordón informa otra: en el control dio 1,44 y 0,66 veces la real, con las reacciones bien.",
      "Guía de uniones del repo; la forma del cordón, CIDECT 8, apéndice C, p. 92 a 97"
     ],
     [
@@ -265,7 +265,7 @@
     [
      "fede",
      "Los dos cordones de una chapa se verifican juntos, como grupo. La lectura por separado se informa al lado.",
-     "En NS-2 se empujan entre sí con 40 kN y al sumarlos queda 0,2 kN: 0,42 juntos y 0,95 por separado. La causa de ese empuje no está comprobada.",
+     "En NS-2 se empujan entre sí con 40 kN y al sumarlos queda 0,2 kN: 0,42 juntos y 0,95 por separado. En el control de filete el empuje baja de 1,37 a 0,23 veces el tiro si la pared del tubo no puede flexionar: lo produce esa flexión.",
      "AISC 360-22, J2.4; NS-2"
     ],
     [
@@ -559,8 +559,8 @@
      "Caso conocido: filete con raíz abierta y fuerza por cordón",
      "10 %",
      "Aprobado",
-     "Sin hacer. Es la lectura que más se usa",
-     "bad"
+     "Cumple: 0,2 % o menos en las tres mallas",
+     "ok"
     ],
     [
      "Uso contra la memoria, usos mayores que 0,2",
@@ -843,12 +843,7 @@
    "El 0,7 de Gokhale no se cumple en 13,5 % de los tetraedros de los cordones de NS-2 ni en 7,2 % del resto.",
    "Mantener 0,7. Donde no se cumpla se prueba otra malla: si las lecturas cambian más de 5 %, no se acepta."
   ],
-  [
-   "Control del cordón de filete",
-   "Ningún control hecho hasta hoy prueba la fuerza por cordón.",
-   "Una unión simple con reparto exacto por equilibrio, antes de rehacer NS-2."
-  ],
-  [
+   [
    "Control de contacto y pretensado",
    "Todavía no se probaron en este entorno.",
    "Un caso abulonado simple con respuesta conocida, antes de la primera unión abulonada."
