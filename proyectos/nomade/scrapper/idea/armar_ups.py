@@ -10,7 +10,7 @@ Uso: python armar_ups.py <carpeta de trabajo> <cargas_ups.json> <carpeta de sali
 import json, os, re, sys
 import api, cordones
 
-W, CARGAS, SAL = sys.argv[1:4]
+W, CARGAS, SAL = sys.argv[1:4]; VER = os.environ.get('IDEA_VERSION', 'V24')                        # rotulo de los archivos
 X = 'xyz'
 # extremo del tubo sobre su eje, desde el nudo X = +-119 mm (NS-10a: DBA 150.0, DPA 164.5, DVA 118.5)
 INICIO = {'DBA': .150, 'DBB': .150, 'DPA': .1645, 'DPB': .1645, 'DVA': .1185, 'DVB': .1185}
@@ -110,5 +110,5 @@ def cargar(C, momentos):
 if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True)
     for mom, suf in ((False, 'sin momentos en diagonales (D-107)'), (True, 'con momentos de RISA')):
-        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - V24 - {suf}.ideaCon')
+        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - {VER} - {suf}.ideaCon')
         print('   catetos', cordones.aplicar(f'/projects/{pid}', C)); api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)

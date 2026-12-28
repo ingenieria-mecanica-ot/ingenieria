@@ -1,7 +1,7 @@
-"""Compara la lectura del FEA (lectura.py) con la memoria de NS-2, con los mismos esfuerzos de RISA V24 y las mismas formulas (LECTURA.md).
+"""Compara la lectura del FEA (lectura.py) con la memoria de NS-2, con los mismos esfuerzos de RISA V26 y las mismas formulas (LECTURA.md).
 La fuerza y el momento de cada cordon y del corte A salen del FEA; las resistencias, las paredes, K5, Whitmore y fatiga son las funciones de memorias/puente/lib.
 Dos estados: 'sin M' (diagonales y cruces sin momento de extremo, D-107) y 'con M' (momentos de RISA).
-Uso: python comparar.py <r_malla.npz> <secciones.json> <malla.npz> <salida.json>   (V24_*.pkl en PUENTE_CACHE)"""
+Uso: python comparar.py <r_malla.npz> <secciones.json> <malla.npz> <salida.json>   (V26_*.pkl en PUENTE_CACHE)"""
 import importlib.util as iu, json, os, sys
 os.environ['OPENBLAS_NUM_THREADS'] = '1'                               # matrices chicas: con varios hilos tarda veinte veces mas
 from concurrent.futures import ProcessPoolExecutor
@@ -13,9 +13,9 @@ sys.path[:0] = [str(AQ), str(PU / 'lib')]
 import base as B, fatiga as F, nudo as ND, risa, tipo as TP, verif as V
 from datos import DIR, DIAG, RECTOS, es_nudo
 from lectura import CH, T, cateto
-sp = iu.spec_from_file_location('calc_A', PU / 'nudos/A/calc.py'); CA = iu.module_from_spec(sp); sp.loader.exec_module(CA)
+sp = iu.spec_from_file_location('calc_A', PU / 'nudos' / os.environ.get('NUDO', 'A') / 'calc.py'); CA = iu.module_from_spec(sp); sp.loader.exec_module(CA)
 
-VARS = ('V24_Tensores', 'V24_Piston'); ALMA = set(ND.ALMA); MODOS = ('sin M', 'con M')
+VARS = ('V26_Tensores', 'V26_Piston'); ALMA = set(ND.ALMA); MODOS = ('sin M', 'con M')
 z = np.load(sys.argv[1]); SEC = json.load(open(sys.argv[2])); ORD = list(z['orden']); IF = dict(zip(z['ifn'], z['IF'])); N = 6 * len(ORD)
 m = np.load(sys.argv[3]); _x, _c, _p, _n = m['x'], m['con'], m['pieza'], [str(n) for n in m['nombres']]
 CAT_ = {g: dict(barra=cateto(c[4]), viga=cateto(c[5][0]), col=cateto(c[5][1])) for g, c in CH.items()}   # cateto de cada interfaz (D-146)
@@ -26,7 +26,7 @@ for g, (ij, sg, u, mb, barra, bor, (eb, ec)) in CH.items():
         for q in 'ab':
             n = f'{barra}_{k}_{q}'; X = _x[np.unique(_c[_p == _n.index(n)])]; s = X @ u3; w = np.cross(np.cross(ex, ey), u3); v = np.sign((X @ w).mean()) * mb
             zz = np.sign((X @ np.cross(ex, ey)).mean()) * T / 2; fb.append((n + '>' + g, (s.max() + s.min()) / 2 * u3 + v * w + zz * np.cross(ex, ey), u3, np.ptp(s)))
-    e = [[(b[:-1] + q, np.array(RECTOS[b[:-1] + q][0]), np.eye(3)[RECTOS[b[:-1] + q][1]], RECTOS[b[:-1] + q][2]) for q in 'ab'] for b in bor]
+    e = [[(b[:-1] + q, np.array(RECTOS[b[:-1] + q][0]), np.eye(3)[RECTOS[b[:-1] + q][1]], RECTOS[b[:-1] + q][2]) for b in ([bb] if isinstance(bb, str) else bb) for q in 'ab'] for bb in bor]
     e = [[(n + '>' + next(k.split('>')[1] for k in IF if k.startswith(n + '>') and k.split('>')[1] != g), c, a, L) for n, c, a, L in par] for par in e]
     PLACA[g] = dict(B=np.stack([ex, ey, np.cross(ex, ey)]), barra=fb, viga=e[0], col=e[1])
 LIN = {}; COR = {}; o = 0
@@ -64,7 +64,7 @@ def corte(k, q):
 def cargas(d, lc, n, modo):
     p = d['N'][n]; A = np.array([[0, 0, np.sign(p[2])], [0, 1, 0], [-np.sign(p[0]), 0, 0]]); det = round(np.linalg.det(A)); q = np.zeros(N); lib = None; P = {}
     for b in ND.barras_en(d, n):
-        g = max(DIR, key=lambda k: np.dot(DIR[k], A @ b['dir'])); assert np.dot(DIR[g], A @ b['dir']) > .995 and g not in P; P[g] = 1
+        g = 'RUEDA' if b['set'].startswith('RIGID') else max(DIR, key=lambda k: np.dot(DIR[k], A @ b['dir'])); assert (g == 'RUEDA' or np.dot(DIR[g], A @ b['dir']) > .995) and g not in P; P[g] = 1      # RUEDA: carro sobre el nudo
         v = d['E'][(lc, b['m'], b['e'])]; x, y, zz = b['ejes']; s = -1 if b['e'] == 'I' else 1; f = s * (v[0] * x + v[1] * y + v[2] * zz); M = s * (v[3] * x + v[4] * y + v[5] * zz)
         f = A @ f * 1e3; M = det * A @ M * 1e6 * (0 if modo == 'sin M' and g in DIAG else 1)
         if g == 'RIEL_L': lib = np.r_[f, M]; continue
@@ -111,7 +111,7 @@ def eval_fea(d, lc, n, cs, q, sx):
         res[i + '.filete_tubo~grupo'] = V.filete(grupo(P['barra'], q), HH['barra'], cs); res[i + '.base_tubo~grupo'] = cc.metal_base(res[i + '.filete_tubo~grupo']['q'])
         Nn, Mi, Mo, _, _ = corte((g, 'A'), q); res[i + '.whitmore'] = cc.whitmore_seccion(dict(N=-Nn / 1e3, Mip=Mi / 1e6, Mop=Mo / 1e6))
         for cual, par, l, nom in (('b', P['viga'], cc.lb, 'viga'), ('c', P['col'], cc.lc, 'col')):
-            X = sum(np.r_[IF[k[0]][:3] @ q, IF[k[0]][3:] @ q - np.cross((par[0][1] + par[1][1]) / 2, IF[k[0]][:3] @ q)] for k in par)
+            X = sum(np.r_[IF[k[0]][:3] @ q, IF[k[0]][3:] @ q - np.cross(sum(p[3] * p[1] for p in par) / sum(p[3] for p in par), IF[k[0]][:3] @ q)] for k in par)
             r = V.filete(mx(par), HH[nom], cs); r.update(F=P['B'] @ X[:3] / 1e3, M=P['B'] @ X[3:] / 1e6, l=l); res[f'{i}.filete_{nom}'] = r
             rg = res[f'{i}.filete_{nom}~grupo'] = V.filete(grupo(par, q), HH[nom], cs); res[f'{i}.base_{nom}~grupo'] = cc.metal_base(rg['q'], TP.RECIBE[c['viga_n' if cual == 'b' else 'col_n']])
             res[f'{i}.borde_{nom}'] = cc.borde(cual, r); res[f'{i}.base_{nom}'] = cc.metal_base(r['q'], TP.RECIBE[c['viga_n' if cual == 'b' else 'col_n']])
@@ -143,10 +143,15 @@ def serie(q):
 CATS = lambda k: ('E',) if k.endswith('.A') else ('F',) if 'garganta' in k else ('C', 'C2')
 
 
+def nudos(E):
+    ns = [n for n, p in E[0][2]['N'].items() if es_nudo(p) and len(ND.barras_en(E[0][2], n)) == 9]; assert len(ns) == 16, len(ns)
+    return ns
+
+
 def tarea(a):
     """Un estado del carro (posicion, directa o reflejada) de una variante y un modo."""
     var, modo, i = a; E = F.estados(var); ND.ALMA = ALMA if modo == 'sin M' else set(); mem, fea, S = {}, {}, {}; mr = 0; pos, refl, d = E[i]
-    ns = [n for n, p in E[0][2]['N'].items() if es_nudo(p) and len(ND.barras_en(E[0][2], n)) == 9]; assert len(ns) == 16, len(ns)
+    ns = nudos(E)
     for lc in d['LC']:
         cs = B.caso(lc)
         if not cs or (refl and lc not in F.LCS): continue            # los estados reflejados solo cuentan para fatiga
@@ -176,7 +181,7 @@ def fatiga(S, var):
     return fat
 
 
-if __name__ == '__main__':
+def main():
     R = {m_: dict(memoria={}, fea={}, fatiga={}) for m_ in MODOS}; mr = 0; SS = {}
     for v in VARS: F.estados(v)                                          # leidos antes de abrir los procesos: los comparten
     with ProcessPoolExecutor(4, mp_context=get_context('fork')) as ex:
@@ -190,3 +195,6 @@ if __name__ == '__main__':
         for k, v in fatiga(S, var).items():
             if v[0] > R[modo]['fatiga'].get(k, (-1,))[0]: R[modo]['fatiga'][k] = v
     R['reaccion_vs_RISA'] = float(mr); json.dump(R, open(sys.argv[4], 'w'), indent=0, ensure_ascii=False); print('reaccion contra RISA %.2e' % mr)
+
+
+if __name__ == '__main__': main()

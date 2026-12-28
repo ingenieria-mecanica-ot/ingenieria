@@ -1,10 +1,10 @@
-"""Estados de carga de las imagenes del post proceso (post_campos.py, post_imagenes.py): una sola combinacion de RISA V24 en cada uno.
+"""Estados de carga de las imagenes del post proceso (post_campos.py, post_imagenes.py): una sola combinacion de RISA V26 en cada uno.
 Uso: python estados_post.py <r.npz> <secciones.json> <malla.npz> <salida.json>"""
 import json, sys
 SAL = sys.argv[4]
 import comparar as C
-E = dict(diagonal=('V24_Tensores', 'IZQUIERDA-CENTRO', 'N18', 8, 'sin M'), diagonal_conM=('V24_Tensores', 'IZQUIERDA-CENTRO', 'N18', 8, 'con M'),
-         cruz=('V24_Tensores', 'CENTRADO', 'N13', 11, 'sin M'))
+E = dict(diagonal=('V26_Tensores', 'IZQUIERDA-CENTRO', 'N18', 8, 'sin M'), diagonal_conM=('V26_Tensores', 'IZQUIERDA-CENTRO', 'N18', 8, 'con M'),
+         cruz=('V26_Tensores', 'CENTRADO', 'N13', 11, 'sin M'))
 R = {}
 for k, (var, pos, n, lc, modo) in E.items():
     q, lib, A, sx = C.cargas(C.risa.corrida(pos, var), lc, n, modo)

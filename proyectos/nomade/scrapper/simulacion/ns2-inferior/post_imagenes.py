@@ -11,7 +11,7 @@ from reducir import dN, D
 MA, CA, EST, OUT = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])), Path(sys.argv[4]); OUT.mkdir(exist_ok=True)
 W = lambda a: np.asarray(a)[..., [0, 2, 1]] * [-1, 1, 1]                                    # ejes de RISA (y vertical) a la vista, con z vertical
 FY = 220.; VTK = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]; ESQ = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1.]]); LADO = ((0, 1), (1, 2), (0, 2), (0, 3), (2, 3), (1, 3))
-CAR = {'diagonal': 'Carro IZQUIERDA-CENTRO, nudo N18, LC 8, tensores (RISA V24, x\u03bd)', 'cruz': 'Carro CENTRADO, nudo N13, LC 11, tensores (RISA V24, x\u03bd)'}
+CAR = {'diagonal': 'Carro IZQUIERDA-CENTRO, nudo N18, LC 8, tensores (RISA V26, x\u03bd)', 'cruz': 'Carro CENTRADO, nudo N13, LC 11, tensores (RISA V26, x\u03bd)'}
 
 
 @lru_cache(None)
@@ -126,6 +126,6 @@ def i09():
         y = -k; ax.plot((m, g), (y, y), color='#b8c0c8', lw=3, zorder=1); ax.plot(m, y, 'o', color='#0b2e59', ms=10, label='Memoria' if not k else None); ax.plot(g, y, 'D', color='#e8590c', ms=8, label='FEA' if not k else None)
         if s: ax.plot(s, y, 'o', mfc='none', color='#e8590c', ms=9, label='FEA, cada cordón por separado' if n == next(q[0] for q in F if q[3]) else None)
     ax.axvline(1, color='#c92a2a', lw=2); ax.text(.99, .6, 'límite', color='#c92a2a', ha='right'); ax.set(yticks=[-k for k in range(len(F))], yticklabels=[q[0] for q in F], xlim=(0, 1.05), xlabel='Uso', ylim=(-len(F) + .4, 1)); ax.xaxis.set_major_formatter(lambda v, p: f'{v:.1f}'); ax.grid(axis='x', alpha=.3); ax.spines[['top', 'right', 'left']].set_visible(False); ax.legend(frameon=False, loc='lower right', bbox_to_anchor=(.93, 0), fontsize=11.5)
-    f.suptitle('9. FEA contra la memoria, a resistencia (el mayor de las 14 corridas RISA V24)', x=.012, ha='left', fontsize=17, weight='bold'); f.tight_layout(); f.savefig(OUT / '09-fea-contra-memoria.png'); print('09')
+    f.suptitle('9. FEA contra la memoria, a resistencia (el mayor de las 14 corridas RISA V26)', x=.012, ha='left', fontsize=17, weight='bold'); f.tight_layout(); f.savefig(OUT / '09-fea-contra-memoria.png'); print('09')
 if __name__ == '__main__':
     for k in (sys.argv[5].split(',') if len(sys.argv) > 5 else sorted(n for n in globals() if n[0] == 'i' and n[1:].isdigit())): globals()[k]()
