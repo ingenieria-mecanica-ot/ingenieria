@@ -1,5 +1,6 @@
-"""Lista numerada de todo lo que falta aprobar. Uso: python cierre.py <salida.md>. Sale de reglas.json; las definiciones, de D."""
+"""Página para responder todo lo que falta aprobar. Uso: python cierre.py <salida.html>. Sale de reglas.json; las definiciones, de D."""
 import json, sys
+from pathlib import Path
 D = [
 ('Para los dos', [
  ('Alcance del FEA', 'Primero el método y NS-2; después los demás nudos soldados del puente y los del carro. Carro con pistones y con tensores.', 'Es lo que pediste el 24 dic. Los modelos de IDEA del carro hoy tienen solo pistones.'),
@@ -28,25 +29,58 @@ D = [
  ('DATO: apoyos deslizantes de la cinta', '¿Qué clip o grapa va, y tenés plano o catálogo? Sin eso, los 20 apoyos quedan sin modelar.', 'Es la única unión del puente que falta en IDEA.'),
 ]),
 ]
+# Alternativas de cada definición, además de «OK con la propuesta» y «Otra cosa».
+ALT = {
+ 1: ['Solo el puente por ahora', 'Solo los nudos que gobiernan de cada equipo'],
+ 2: ['No hacer FEA de uniones abulonadas', 'Hacerlas primero'],
+ 3: ['Sumar algún título que voy a pasar'],
+ 4: ['Que sigan valiendo solo para el puente'],
+ 5: ['Un solo plugin con las dos skills', 'Ampliar la skill actual, sin plugins nuevos'],
+ 6: ['Dejar las mallas actuales y declarar lo que no cumplen'],
+ 7: ['Aceptar hasta 0,85, declarado'],
+ 8: ['Que mande la lectura en grupo, como la memoria', 'Que mande la peor de las dos'],
+ 9: ['No hace falta otro control'],
+ 10: ['Dejarla abierta y declarada, sin leerla'],
+ 11: ['Pasar todo a metros, como pide el procedimiento'],
+ 12: ['No usar segundo programa', 'Usarlo en todos los nudos'],
+ 13: ['Sí, todos de 6 mm', 'No sé, dejarlo como supuesto'],
+ 14: ['Solo sin momentos, como la memoria', 'Solo con todos los momentos'],
+ 15: ['Dejar mis modelos originales como están'],
+ 16: ['Solo con contacto', 'Solo sin contacto'],
+ 17: ['Revisarlos en todos los modelos', 'No revisarlos'],
+ 18: ['No hace falta esa figura'],
+ 19: ['Calculá sin límite de cupo', 'Lo averiguo y te aviso'],
+ 20: ['La grapa actual', 'Todavía no está definido'],
+}
+DATO = {13, 19, 20}
+
+S = []
 n = 0
-L = ['# Todo lo que falta cerrar: FEA e IDEA StatiCa', '', '28 de diciembre de 2026', '',
-     'Respondé con los números que cambiarías. Lo que no nombres queda como está propuesto si contestás «ok al resto».', '']
-def tabla(cab, filas):
-    global n
-    L.extend(['| N.º | ' + ' | '.join(cab) + ' |', '|---' * (len(cab) + 1) + '|'])
-    for f in filas:
-        n += 1
-        L.append(f'| {n} | ' + ' | '.join(str(x).replace('|', '/') for x in f) + ' |')
-    L.append('')
-L += ['# Parte 1. Definiciones', '']
 for t, f in D:
-    L += ['## ' + t, '']; tabla(['Punto', 'Propuesta', 'Por qué'], f)
-fin1 = n
+    it = []
+    for p, q, w in f:
+        n += 1
+        it.append(dict(id=f'def-{n}', n=n, t=p, q=q, w=w, alt=ALT[n], dato=n in DATO))
+    S.append(dict(t='Definiciones: ' + t.replace('Para', 'para'), it=it))
 for a, nom in (('fea', 'FEA'), ('idea', 'IDEA StatiCa')):
     d = json.load(open(a + '/reglas.json'))
-    r = [(f"{t['id']} {i}", x[1], x[2]) for t in d['temas'] for i, x in enumerate(t['r'], 1) if x[0] == 'propuesta']
-    L += [f'# {nom}: reglas propuestas', '']; i0 = n + 1; tabla(['Código', 'Regla', 'Por qué'], r); print(nom, 'reglas', i0, n)
-    c = [(x[0], x[1], x[2]) for g in d['controles'] for x in g['f'] if x[2] in ('Propuesta', 'Propio')]
-    L += [f'# {nom}: límites de los controles', '']; i0 = n + 1; tabla(['Control', 'Límite', 'Origen'], c); print(nom, 'limites', i0, n)
-assert fin1 == 20
-open(sys.argv[1], 'w').write('\n'.join(L)); print(fin1, n)
+    r, c = [], []
+    for g in d['temas']:
+        for i, x in enumerate(g['r'], 1):
+            if x[0] == 'propuesta':
+                n += 1
+                r.append(dict(id=f"{a}-{g['id']}-{i}", n=n, t=f"{g['t'].split(':')[0]} ({g['id']} {i})", q=x[1], w=x[2], alt=['Sacar esta regla'], dato=False))
+    for g in d['controles']:
+        for i, x in enumerate(g['f'], 1):
+            if x[2] in ('Propuesta', 'Propio'):
+                n += 1
+                c.append(dict(id=f"{a}-lim-{g['id']}-{i}", n=n, t=x[0], q='Límite: ' + x[1], w='', alt=['Sacar este control'], dato=False))
+    S += [dict(t=nom + ': reglas propuestas', it=r), dict(t=nom + ': límites de los controles', it=c)]
+ids = [x['id'] for s in S for x in s['it']]
+assert len(set(ids)) == n == 85, n  # las respuestas guardadas se enganchan por id: no renumerar
+
+head = open('plantilla.html').read().split('</style>')[0].replace('%%TITULO%%', 'Definiciones de FEA e IDEA StatiCa')
+svg = (Path(__file__).resolve().parents[2] / 'plantillas/marca/laurus-logo-sin-bajada.svg').read_text()
+svg = svg[svg.index('<svg'):]
+datos = json.dumps(S, ensure_ascii=False).replace('<', '\\u003c')
+open(sys.argv[1], 'w').write(head + open('cierre.html').read().replace('%%LOGO%%', svg).replace('%%DATOS%%', datos))
