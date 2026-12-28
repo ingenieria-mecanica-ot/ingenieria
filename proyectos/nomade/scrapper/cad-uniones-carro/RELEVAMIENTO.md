@@ -98,3 +98,19 @@ N4 apoya solo 7 mm en el tubo: el tubo termina ahí.
 | Correrlo a lo largo del tubo | 14 | No gana nada: el ancho del tubo es el mismo |
 | Forma tipo N4 | 7 a 14 | No gana nada: limita el tubo, no la forma |
 | Sin chaflán | 24 | Pisa el cordón de la cartela (regla CAR-14) |
+
+## Prueba del método en 3 piezas (solo en la copia local)
+
+Un croquis maestro por unión en el ensamble, y el contorno de la chapa atado a él con relaciones. Antes a la izquierda y después a la derecha: `par_EN2.png`, `par_TT15.png`, `par_TT3.png`.
+
+| Pieza | Maestro nuevo (cotas) | Cotas del contorno, antes / después | Volumen |
+|---|---|---|---|
+| EN2 | `Maestro union pivote` (6): lóbulo, anclaje, bulones, tope | 20 / 9; más 6 / 0 en las posiciones de los agujeros | igual |
+| TT15 | `Maestro union TT15` (4): caras de apoyo y largo de los 2 cordones | 9 / 1 (salida de 15), esquinas vivas | +el material de las 2 esquinas |
+| TT3 | `Maestro seccion cajon` (4): las 4 caras interiores del cajón | 8 / 2 (paso del cordón 10 × 10) | igual |
+
+- Los tres contornos quedan totalmente definidos, sin «Fijar» y con las mismas operaciones.
+- Se movieron 9 medidas de los maestros: la chapa siguió en todas, sin errores, y volvió exacta a su forma.
+- Carro completo, configuración Pistones: 113 interferencias distintas antes y las mismas después; ninguna toca EN2, TT15 ni TT3. Las otras 5 configuraciones no se controlaron en la prueba.
+- Aviso previo, igual en el modelo sin tocar: «Rueda y Accionamiento» 1 y 2 y la matriz «Rueda del otro lado», en la testera Motriz.
+- Pendiente al aplicar: las posiciones de las chapas todavía salen de sus propias cotas de montaje, no de estos maestros.
