@@ -23,7 +23,7 @@ def pared(seccion, cordon):
     s = seccion.replace(' ', '')
     if s in HEB: return HEB[s]['lange' in cordon]
     if s.startswith('RHS50x50'): return 3.2                                             # tubo 50 del carro
-    if s.startswith(('BoxFl', 'RHS40x40', 'Pasador', 'UNP140')): return 99.              # testera, macizo y UPN: nunca son la pieza fina
+    if s.startswith(('BoxFl', 'RHS400x300', 'RHS40x40', 'Pasador', 'UNP140')): return 99.              # testeras (12 mm o mas), macizo y UPN: nunca son la pieza fina
     m = re.search(r'x([\d.]+)(?:\(tdis|$)', s)
     return float(m[1]) if m and s.count('x') == 2 else None
 
