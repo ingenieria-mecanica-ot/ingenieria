@@ -26,10 +26,10 @@ def chav(x, y, z): return caja((X0 - x/2, X0 + x/2), y, z)
 CH_R = chav(20, (34, 46), (712.5, 787.5))
 def redonda(b, y, z):                                            # chaveta de puntas redondas, eje z
     return caja((X0 - b/2, X0 + b/2), y, (z[0] + b/2, z[1] - b/2)).union(cq.Workplane('XZ').circle(b/2).extrude(y[0] - y[1]).translate((X0, y[0], z[0] + b/2))).union(cq.Workplane('XZ').circle(b/2).extrude(y[0] - y[1]).translate((X0, y[0], z[1] - b/2)))
-CH_A = redonda(14, (19.5, 28.5), (940, 1140))
+CH_A = redonda(14, (19.5, 28.5), (935, 1135))
 base = cil(65, (648, 708.5)).union(cil(80, (708.5, 792.5))).union(cil(88, (792.5, 797.5))).union(cil(75, (797.5, 816.7)))
 base = base.cut(cil(70, (652.85, 655.5)).cut(cil(62, (652, 656)))).cut(CH_R)
-R['Eje'] = base.union(cil(65, (816.7, 928))).union(cil(50, (928, 1148))).cut(cil(14, (1112, 1152))).cut(CH_A)
+R['Eje'] = base.union(cil(65, (816.7, 923))).union(cil(50, (923, 1143))).cut(cil(14, (1107, 1147))).cut(CH_A)
 R['Chaveta de la rueda'] = CH_R; R['Chaveta del reductor'] = CH_A
 R['Seeger'] = cil(76, (652.9, 655.4)).cut(cil(62, (652, 656)))
 R['Separador interior'] = cil(75, (686.5, 707.5)).cut(cil(65, (680, 710)))
@@ -100,18 +100,19 @@ u_ = lambda a, b: b if a is None else a.union(b)
 for x, y in PF:
     pl = pl.cut(cil(70, (830, 870), X0+x, y)); ca = u_(ca, cil(70, (843.75, 897), X0+x, y).cut(cil(56, (830, 900), X0+x, y)))
     bg = u_(bg, cil(56, (846.9, 896.9), X0+x, y).union(cil(40, (844.4, 899.4), X0+x, y)).cut(cil(32, (830, 910), X0+x, y)))
-    pe = u_(pe, cil(32, (846, 912), X0+x, y).cut(caja((X0+x-20, X0+x+20), (y+13.5, y+20), (901, 911))).cut(caja((X0+x-20, X0+x+20), (y-20, y-13.5), (901, 911))).union(cil(16, (912, 950), X0+x, y))); tb = u_(tb, cil(30, (928, 931), X0+x, y).union(cil(26, (931, 945.8), X0+x, y)).cut(cil(16, (927, 947), X0+x, y)))
+    pe = u_(pe, cil(32, (846, 912), X0+x, y).cut(caja((X0+x-20, X0+x+20), (y+13.5, y+20), (901, 911))).cut(caja((X0+x-20, X0+x+20), (y-20, y-13.5), (901, 911))).union(cil(16, (912, 948), X0+x, y))); tb = u_(tb, cil(30, (928, 931), X0+x, y).union(cil(26, (931, 945.8), X0+x, y)).cut(cil(16, (927, 947), X0+x, y)))
 for x, y in PB:
     pl = pl.cut(cil(17.5, (830, 870), X0+x, y)); bb = u_(bb, cil(16, (819, 859.65), X0+x, y).union(cil(30, (859.65, 862.65), X0+x, y)).union(cil(24, (862.65, 872.65), X0+x, y)))
     R['Lateral exterior'] = R['Lateral exterior'].cut(cil(14, (810, 840), X0+x, y)); R['Alma exterior'] = R['Alma exterior'].cut(cil(17.5, (830, 840), X0+x, y))
 su = caja((X0+130, X0+177.6), (-68, 48), (837.4, 843.75)).union(caja((X0-177.6, X0-130), (-68, 48), (837.4, 843.75)))
 for x, y in PB: su = su.cut(cil(17.5, (830, 860), X0+x, y))
 R['Suplementos de la placa'] = su; R['Placa porta-bujes'] = pl; R['Casquillos'] = ca; R['Bujes de goma'] = bg; R['Pernos'] = pe; R['Tuercas M16 de los pernos'] = tb; R['Bulones M16 de la placa'] = bb
-br = cil(350, (912, 928)).union(cil(249.8, (907, 912))).cut(cil(170, (890, 928.1)))
+# brida: disco macizo atornillado al resalte de la carcasa; forma del DXF 3D_F3T2_90_BH_HB5 de Lentax con las medidas del F2T (622 pág. 48: a1 350, B1 250, R1 300, c1 16, Y 16)
+br = cil(350, (912, 928)).union(cil(249.8, (907, 912))).union(cil(200, (928, 929))).cut(cil(232, (900, 917))).cut(cil(90, (890, 930)))
 for x, y in PF: br = br.cut(cil(18, (890, 930), X0+x, y))
 R['Brida del reductor'] = br
-R['Tornillo M16 de la punta'] = cil(60, (1158, 1166)).union(cil(16, (1116, 1166))).union(cil(24, (1166, 1176)))
-DZ = 912 + 16 - 877.6                                            # corrimiento de la carcasa: Lentax 622 pág. 48, Y 16 entre el frente de la brida y el eje hueco
+R['Tornillo M16 de la punta'] = cil(60, (1153, 1161)).union(cil(16, (1111, 1161))).union(cil(24, (1161, 1171)))
+DZ = 907 + 16 - 877.6                                            # corrimiento de la carcasa: Lentax 622 pág. 48, Y 16 entre la punta del centraje y el eje hueco; así el resalte (z 883,6 en el CAD) apoya en la brida
 # vía: barra 2 1/4 y HEB 120
 via = {'Barra': caja((700, 1500), (-157.15, -100), (Z0-28.575, Z0+28.575)),
        'HEB 120': caja((700, 1500), (-168.15, -157.15), (690, 810)).union(caja((700, 1500), (-266.15, -168.15), (746.75, 753.25))).union(caja((700, 1500), (-277.15, -266.15), (690, 810)))}

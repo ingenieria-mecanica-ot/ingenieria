@@ -17,7 +17,7 @@ D_ESP, L_ESP, PCD, N_M12 = 150., 12.5, 176., 4                    # espiga y bul
 T_LAT, Y_TAPA, D_CORTE, T_ALMA = 12.7, 138., 220., 4.8            # lateral más fino, borde superior, recorte del alma
 P_MOT = 101 * 9.81e-3                                             # peso del motorreductor, kN
 # motorreductor: peso en voladizo sobre el eje y fuerza de los bujes por la desalineación que queda (la cupla no carga al eje)
-G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, 266.8 + 50.4, 150., 8.9, 15., 871.9 - 832.2, .15   # buje 32 x 56 x 55/50 (Mädler 685325650P): 15 kN y 8,9 kN/mm, +-20 %
+G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, 266.8 + 45.4, 150., 8.9, 15., 871.9 - 832.2, .15   # buje 32 x 56 x 55/50 (Mädler 685325650P): 15 kN y 8,9 kN/mm, +-20 %
 MU = .25                                                          # ISO 5049-1 3.3.4
 T_PLACA = 9550 * 1.5 / 1420 * 44.23 * 1e-3 * 1e3                  # kN·mm
 TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)
