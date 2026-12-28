@@ -117,8 +117,8 @@ V20 = FG / 4; T20 = M_G / (2 * 130.); AB20 = 314.16; FV, FTt = .45 * 800 * AB20 
 INT20 = V20 / (.75 * FV) + T20 / (.75 * FTt); chk('Garra, M20 8.8: corte más tracción (suma lineal)', gG, INT20, 1., '–')
 BAR20 = .6 * FU36 * .875 * pi * 20 * 20 / 1e3; chk('Garra, M20: barrido de rosca en la placa interior', gG, T20, .75 * BAR20, 'kN', BAR20)
 L_PL = 2 * 190.; q_g = hypot(FG / L_PL, M_G * 6 / (2 * 190.**2)) * 1e3; chk('Garra: cordón placa interior–alma, alma F-24', gG, q_g, .75 * QA, 'N/mm', QA)
-# --- puerta de punta: paragolpe del tope (S-057), 26 kN sin nu, caso III
-F_T, T_PU, B_PU, L_PU = 26. * 1.2, 19.05, 56., 133.4; M_T = F_T * (L_PU / 4 - 56. / 8); MN_T = FY20 * B_PU * T_PU**2 / 4 / 1e3
+# --- puerta de punta: paragolpe del tope (tope-fin-carro Rev. 0, D-TR69), 26,6 kN sin nu; taco de 120 x 56, se carga solo en 56 de ancho (lado seguro), caso III
+F_T, T_PU, B_PU, L_PU = 26.6 * 1.2, 19.05, 56., 133.4; M_T = F_T * (L_PU / 4 - 56. / 8); MN_T = FY20 * B_PU * T_PU**2 / 4 / 1e3
 chk('Puerta de punta: golpe del paragolpe', None, M_T, .9 * MN_T, 'kN·mm', MN_T, 1.2)
 # --- rueda, eje y rodamientos: CMAA, sin nu
 gN = mx(lambda f: f['N'] / f['nu'], C12); PN = gN['N'] / gN['nu']; IN, KN = 25.4, 4.4482216e-3
