@@ -1,0 +1,5 @@
+{
+  "name": "fea-uniones",
+  "version": "0.1.0",
+  "description": "Análisis por elementos finitos de nudos y uniones de acero con Code_Aster: armado, malla, lectura, controles, figuras e informe."
+}

@@ -1,6 +1,6 @@
 {
  "titulo": "IDEA StatiCa: forma de trabajo",
- "fecha": "25 dic 2026",
+ "fecha": "28 dic 2026",
  "que": "Definición de la skill de IDEA StatiCa Connection para uniones de acero, armadas y calculadas por su servicio automático (API). El ejemplo son los 37 modelos del puente recuperador y del carro del redler.",
  "idea": "IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la unión real: mismas piezas, mismos cordones y una combinación por caso. Un 75 % en soldaduras no significa 25 % de reserva.",
  "pasos": [
@@ -77,13 +77,13 @@
      "Skill de verificación de uniones, paso 7"
     ],
     [
-     "propuesta",
+     "aprobada",
      "En fatiga se usa solo la tensión nominal a 1,5 catetos del pie del cordón, que después se compara con la norma.",
      "IDEA entrega la tensión, no la verificación.",
      "Documentación de IDEA StatiCa, análisis de fatiga"
     ],
     [
-     "propuesta",
+     "aprobada",
      "La tensión pegada al cordón no se lee en IDEA.",
      "IDEA declara que su modelo no sirve para eso y recomienda uno aparte, más fino.",
      "Documentación de IDEA StatiCa, límites del punto caliente"
@@ -107,40 +107,46 @@
      "Fede, 25 dic"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Siempre se trabaja sobre una copia, con la unión y la versión de RISA en el nombre.",
      "Pisar un modelo ajeno no se puede deshacer.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "La geometría sale del CAD: punta de cada tubo, contorno de chapa, luz y despunte.",
      "El eje de RISA junta en un punto lo que en obra está separado. En la unión central, RISA pone los nudos a 63 mm y el CAD a 119.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "La barra que pasa de largo se fija como portante y continua.",
      "Si se elige otra, el desequilibrio del nudo pasa por la unión y la carga de más.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
-     "Tubo contra tubo se corta por la superficie real, no por la caja que lo envuelve.",
-     "Con la caja se pierden cordones sin aviso.",
-     "Modelos del Scrapper"
+     "fede",
+     "Toda barra se corta recta, por la caja que envuelve a la otra pieza. Después se cuenta cada cordón y se repone el que falte. Excepción: donde se cruzan dos diagonales, la punta sigue el ángulo del cruce con 1 mm de luz.",
+     "Así sale el tubo de la cortadora. Con este corte IDEA puede perder cordones sin avisar.",
+     "Responsable, 28 dic 2026"
     ],
     [
-     "propuesta",
+     "aprobada",
      "El apoyo entre piezas que en obra se tocan se modela como contacto. Si no se modela, se declara.",
      "En la unión central los rieles no se tocan en el modelo y los bulones llevan toda la compresión: 98,6 %.",
      "Modelo UP S"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Una pieza auxiliar, como el tubo que representa la rueda, se nombra como auxiliar y no entra en el resultado.",
      "Al abrir el archivo, su cordón aparece con 89,8 % y no existe en la obra.",
      "Modelo UP S"
+    ],
+    [
+     "fede",
+     "El cateto es el máximo que admite la norma para el borde más delgado de los dos, salvo que quede muy sobredimensionado. AISC 360-22, J2.2b: borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
+     "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real.",
+     "AISC 360-22, J2.2b; Responsable, 28 dic 2026"
     ]
    ]
   },
@@ -149,19 +155,19 @@
    "t": "Materiales",
    "r": [
     [
-     "propuesta",
+     "aprobada",
      "Aceros con los valores de la norma del proyecto. En el Scrapper: chapas F-24, placas con rosca F-36 y tubos TE-20.",
      "La biblioteca de IDEA trae aceros de otros países.",
      "IRAM-IAS U 500-42 y U 500-2592 (D-119)"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Tubos con costura con 0,93 del espesor nominal, si se calcula con AISC.",
      "Es el espesor de cálculo de la norma. El nominal da de menos.",
      "AISC 360, B4.2, según el registro del proyecto; releer antes de usar"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Después de cambiar un material se vuelve a leer del modelo, uno por uno.",
      "La importación puede cambiar cordones, orígenes y largos sin avisar.",
      "Modelos del Scrapper"
@@ -185,25 +191,25 @@
      "Fede, 10 dic"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Si el eje de la barra está corrido del nudo, la fuerza se lleva con su momento. En una articulación, el punto de carga va en el eje del pasador.",
      "Sin el momento la unión parece menos cargada. En un pasador libre aparece un momento que no existe: 1387 N·m en el apoyo del pistón.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "El signo y los ejes se prueban con un caso simple antes de cargar todos.",
      "IDEA toma la fuerza que la barra hace sobre la unión, en los ejes de la barra: tracción positiva.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Si se agrupan casos o se dejan afuera, se escribe cuáles y por qué.",
      "En la unión central se calcularon 70 de 87: los otros solo cambian momentos que no se aplican.",
      "Modelo UP S"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Si la memoria anula momentos de extremo, se calculan los dos juegos: sin esos momentos y con todos los de RISA.",
      "Hoy los modelos del Scrapper tienen solo el juego sin momentos.",
      "D-107 y D-124, que son decisiones del puente"
@@ -215,7 +221,7 @@
    "t": "Lectura",
    "r": [
     [
-     "propuesta",
+     "aprobada",
      "En soldaduras, cerca de 75 % el cordón ya está plastificando. No se informa como reserva.",
      "IDEA reparte el pico a lo largo del cordón. Muchos nudos dan 75 % con usos de 0,24 a 0,91 en la memoria.",
      "Documentación de IDEA StatiCa, soldaduras; 37 modelos"
@@ -227,25 +233,25 @@
      "Skill de verificación de uniones, paso 7"
     ],
     [
-     "propuesta",
+     "aprobada",
      "En placas se lee la deformación plástica, con límite de 5 %. Todo valor mayor que 1 % se comenta.",
      "La placa del apoyo del pistón da 4,04 %: pasa, pero cerca del límite.",
      "Documentación de IDEA StatiCa; el 1 % es propio"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Se mira qué porcentaje de la carga llegó a aplicar. Si es menos de 100 %, no verifica.",
      "En el pivote del redler llegó a 84 %.",
      "Modelo NC-14"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Todo resultado en cero o «no calculado» es un modelo mal armado hasta demostrar lo contrario.",
      "Es la señal de una pieza suelta.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Los avisos de detalle de soldadura se informan con su causa probable.",
      "Marcan tamaños mínimos y máximos, no resistencia, y no dicen en qué cordón.",
      "Tres modelos del Scrapper"
@@ -263,14 +269,14 @@
      "Fede, 25 dic"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Barras celestes, chapas azules, cordones y bulones amarillos, con el nombre de cada barra.",
      "Con los mismos colores siempre, una pieza rara salta a la vista.",
      "Láminas del Scrapper"
     ],
     [
-     "propuesta",
-     "Cada unión lleva las cinco figuras del catálogo. El FEA y la memoria se comparan en el mismo gráfico.",
+     "fede",
+     "Cada unión lleva las cuatro figuras del catálogo. El FEA y la memoria se comparan en el mismo gráfico.",
      "Un porcentaje suelto no dice de qué método sale.",
      "Catálogo de esta página"
     ]
@@ -281,25 +287,25 @@
    "t": "Uso del programa",
    "r": [
     [
-     "propuesta",
+     "aprobada",
      "Todos los casos en una sola llamada de cálculo.",
      "Cada operación se descuenta del cupo de la cuenta.",
      "Modelos del Scrapper"
     ],
     [
-     "propuesta",
+     "aprobada",
      "El servicio que se abre se cierra al terminar.",
      "Mientras está abierto ocupa la licencia.",
      "Skill de la API de IDEA StatiCa"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Cada cambio se comprueba en el modelo, no en la respuesta del programa.",
      "El servicio puede contestar que salió bien y no haber creado la pieza.",
      "Skill de la API de IDEA StatiCa"
     ],
     [
-     "propuesta",
+     "aprobada",
      "Los scripts quedan en el repo y los archivos .ideaCon en la carpeta del proyecto.",
      "Un modelo tiene que poder rehacerse cuando cambia RISA.",
      "Normas de trabajo §14.1"
@@ -351,21 +357,21 @@
     [
      "Geometría contra el modelo original",
      "Sin cambios no buscados",
-     "Propuesta",
+     "Aprobado",
      "Hecho al armar, sin tabla en el registro",
      "warn"
     ],
     [
      "Tipo y perfil de cada barra",
      "Iguales a RISA y al CAD",
-     "Propuesta",
+     "Aprobado",
      "La cruz vertical está en 80×80 y en obra es 50×50",
      "bad"
     ],
     [
      "Materiales y espesor de cálculo leídos de vuelta",
      "Iguales a la norma",
-     "Propuesta",
+     "Aprobado",
      "Hecho al armar, sin tabla en el registro",
      "warn"
     ],
@@ -392,28 +398,28 @@
     [
      "Equilibrio del nudo en cada caso, con esfuerzos completos",
      "2 %. Sin momentos, se informa lo que falta",
-     "Propuesta",
+     "Aprobado",
      "Sin tabla en el registro",
      "bad"
     ],
     [
      "Caso simple de signos y ejes",
      "Tracción pura da tracción",
-     "Propuesta",
+     "Aprobado",
      "Sin registrar",
      "bad"
     ],
     [
      "Casos calculados contra casos de RISA",
      "Todos, o los omitidos con motivo",
-     "Propuesta",
+     "Aprobado",
      "Unión central: 70 de 87, con motivo",
      "ok"
     ],
     [
      "Juego con todos los momentos de RISA",
      "Calculado e informado",
-     "Propuesta",
+     "Aprobado",
      "Sin hacer",
      "bad"
     ]
@@ -447,21 +453,21 @@
     [
      "Avisos de detalle",
      "Ninguno sin explicar",
-     "Propuesta",
+     "Aprobado",
      "Tres modelos, con causa probable",
      "warn"
     ],
     [
      "Sensibilidad a la malla en la unión que gobierna",
      "5 %",
-     "Propuesta",
+     "Aprobado",
      "Sin hacer",
      "bad"
     ],
     [
      "Pandeo de cartelas esbeltas",
      "A fijar leyendo la documentación",
-     "Propuesta",
+     "Aprobado",
      "Sin hacer",
      "bad"
     ],
@@ -582,13 +588,6 @@
    "Comparar solo el máximo de cada método."
   ],
   [
-   "",
-   "Deformación plástica y tensión en placas",
-   "La vista de resultados del programa para el caso que gobierna.",
-   "Dónde aparece la primera zona plástica y si avanza hacia un borde.",
-   "Pasar por alto una placa al límite."
-  ],
-  [
    "tabla",
    "Tabla de resultados por unión",
    "Casos, soldaduras, bulones, placas, carga aplicada y uso de la memoria.",
@@ -676,34 +675,19 @@
  ],
  "definir": [
   [
-   "Momentos de extremo de las diagonales",
-   "Los 37 modelos se calcularon sin torsión ni momentos de extremo en las diagonales, por decisión del puente.",
-   "Sumar el juego con todos los momentos como control."
-  ],
-  [
-   "Nivel de coincidencia con el CAD",
-   "En el puente quedaron chapas de tus modelos originales sin ajustar.",
-   "Toda chapa sale del CAD vigente. Lo que se conserve del modelo original se declara."
-  ],
-  [
-   "Contacto entre rieles en la unión central",
-   "Sin contacto los bulones dan 98,6 %. Con contacto dependen de que los extremos apoyen, que hoy es un supuesto.",
-   "Calcular las dos situaciones y mostrar las dos."
-  ],
-  [
-   "Pandeo y malla de IDEA",
-   "No se revisaron en ninguno de los 37 modelos.",
-   "Hacerlo en la unión que gobierna de cada equipo y sumarlo como control fijo."
-  ],
-  [
-   "Vista de resultados del programa",
-   "Falta la figura de deformación plástica: con la licencia de prueba no salen reportes.",
-   "Sacarla en pantalla del caso que gobierna, hasta tener la licencia completa."
+   "Clip de los apoyos deslizantes de la cinta",
+   "Los 20 apoyos no tienen modelo. El clip probable es el VA 105, sin confirmar.",
+   "No modelarlos hasta tener el clip definido y su plano o catálogo."
   ],
   [
    "Cupo de cálculo de la cuenta",
-   "No se conoce el saldo.",
-   "Que lo mires en tu cuenta de IDEA StatiCa y me lo pases."
+   "La licencia está activa hasta diciembre de 2027. El saldo de cálculos no se conoce.",
+   "Buscarlo en el portal de usuario de IDEA StatiCa. Mientras tanto, todos los casos en una sola llamada."
+  ],
+  [
+   "Modelos ya hechos",
+   "Los 15 del puente usan RISA V23. En los 37 falta comparar cada cordón con el máximo de la norma. Faltan los momentos de RISA como control, el contacto entre rieles y el carro con tensores.",
+   "Recalcularlos con estas reglas."
   ]
  ]
 }

@@ -2,8 +2,10 @@
 
 Complementa la skill `verificacion-uniones`: primero la norma, después esto. **Estado: a verificar.** Falta el piloto contra una unión ya resuelta con IDEA StatiCa (ver `README.md`, Pendientes). Hasta entonces no se usa en una memoria.
 
+Las reglas, los límites y las figuras de una unión están en el plugin `fea-uniones`. Esta guía queda para el modelado en Code_Aster.
+
 ## Soldadura de filete
-1. El cordón es un sólido aparte, con su cateto real.
+1. El cordón es un sólido aparte, con el cateto del plano o, si no figura, el máximo de la norma (AISC 360-22, J2.2b).
 2. Se pegan solo las dos caras de cateto a sus piezas (`LIAISON_MAIL`). La raíz queda abierta: pieza contra pieza no se pega. Si se pega, el modelo esconde la garganta.
 3. Tetraedros de 10 nodos; al menos tres elementos sobre la cara del filete.
 4. Se leen las **fuerzas** del cordón y con ellas se verifica por norma. Nunca el pico de tensión en el pie: crece al refinar.
