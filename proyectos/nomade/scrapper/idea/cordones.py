@@ -72,7 +72,7 @@ def aplicar(P, C):
     for d in re.findall(r'<PlateData>.*?</PlateData>', x, re.S): k = re.search(r'<Name>(.*?)</Name>', d)[1]; esp[k] = min(esp.get(k, 99), float(re.search(r'<Thickness>(.*?)</Thickness>', d)[1]) * 1e3)
     for q in api.req('GET', C + '/operations/cut'):                       # extremos de barra soldados: el cordon va en el recorte, no en una operacion propia
         B = [q[k] for k in ('websWeld', 'flangesWeld') if q.get(k) and q[k].get('type') not in (None, 'noWeld') and q[k].get('size')]
-        if not q['active'] or not B: continue
+        if not q['active'] or not B or q['name'] == 'Tapa Redler': continue      # tramo macizo auxiliar que mete la fuerza del pasador: no es un cordon real
         e = [pared(bar[q[k]['memberId']], 'Web') for k in ('member', 'cutBy') if q[k]['kind'] == 'member']; assert None not in e and e, (q['name'], e)
         if q['cutBy']['kind'] != 'member':                                  # chapa que recibe el extremo
             k = ops_.get(q['cutBy'].get('operationId')); assert k in esp, (q['name'], 'no se encuentra la chapa del recorte', q['cutBy'], k); e.append(esp[k])
