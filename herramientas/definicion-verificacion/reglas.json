@@ -32,16 +32,6 @@
    ]
   ],
   [
-   "V02",
-   "Cálculo",
-   "Cateto de los filetes en las memorias",
-   "Las memorias usan 6 mm en general (D-94). FEA e IDEA StatiCa usan el espesor de la pieza más delgada (D-146). En un borde de 4,75 mm, pasar de 6 a 4,75 sube 26 % el uso del cordón.",
-   "Vale el cateto del plano. Si el plano no lo dice, el espesor de la pieza más delgada, igual que en FEA e IDEA StatiCa.",
-   [
-    "Mantener 6 mm en todas"
-   ]
-  ],
-  [
    "V03",
    "Cálculo",
    "Hasta qué uso se acepta",
@@ -158,7 +148,7 @@
    "Memoria y esquemas",
    "Lo que les falta a las 41 memorias emitidas",
    "No siguen todo el estándar: falta la tabla de identificación de la unión, la unión desarmada, las vistas con cada filete y la figura de la fisura.",
-   "Agregarlo a la plantilla automática y reemitirlas una sola vez, junto con RISA V24 y el cateto que definas en el punto 2.",
+   "Agregarlo a la plantilla automática y reemitirlas una sola vez, junto con RISA V24 y el cateto nuevo.",
    [
     "Aplicarlo solo a memorias nuevas"
    ]
@@ -1012,6 +1002,12 @@
      "Todos los largos se miden en el STEP, con despuntes, chaflanes y ranuras.",
      "Un largo tomado entero dio de más.",
      "L-04"
+    ],
+    [
+     "fede",
+     "El cateto lo define ingeniería y el taller suelda lo que se le pide: el espesor de la pieza más delgada. En una chapa de plano soldada por su borde, de 6 mm o más, espesor menos 2 mm.",
+     "En un borde de 4,75 mm, pasar de 6 a 4,75 sube 26 % el uso del cordón. Las memorias emitidas todavía usan 6 mm.",
+     "28 dic, D-146; AISC 360-22, J2.2b"
     ]
    ]
   },
@@ -1254,14 +1250,14 @@
   [
    "Cateto de los filetes",
    "FEA e IDEA StatiCa (D-146)",
-   "Se contradice con los 6 mm de las memorias",
-   "Punto 2"
+   "Las memorias emitidas usan 6 mm. Vale el criterio nuevo y se corrigen al reemitirlas",
+   "SOL-5"
   ],
   [
    "Diagonales sin momento",
    "FEA e IDEA StatiCa (CAR-6)",
    "Coincide. Ellos calculan además el juego con momentos",
-   "Punto 4"
+   "Punto 3"
   ],
   [
    "Los dos cordones de una chapa, juntos",
@@ -1279,31 +1275,31 @@
    "Corrida de RISA",
    "FEA e IDEA StatiCa (D-142 y D-143)",
    "Ellos ya usan V24, con la cruz central de 50×50. Las memorias del puente siguen en V23",
-   "Punto 14"
+   "Punto 13"
   ],
   [
    "FEA como anexo de la memoria",
    "FEA (INF-5)",
    "Coincide. Falta escribirlo para IDEA StatiCa",
-   "Punto 17"
+   "Punto 16"
   ],
   [
    "Pared del tubo a fatiga",
    "FEA, por definir",
    "La misma duda en los dos lados. Conviene una sola respuesta",
-   "Punto 10"
+   "Punto 9"
   ],
   [
    "Cuándo se usa IDEA StatiCa",
    "Plugin de IDEA StatiCa y skill de uniones",
    "La comparación está escrita en los dos. Queda la del plugin, y acá solo el disparador",
-   "Punto 11"
+   "Punto 10"
   ],
   [
    "Rueda, eje y rodamientos",
    "Testera del carro (D-CR24 y D-CR25)",
    "Ya eligió normas para ese equipo. Sirve de primer ejemplo",
-   "Punto 7"
+   "Punto 6"
   ],
   [
    "Croquis de chapas y nervios",

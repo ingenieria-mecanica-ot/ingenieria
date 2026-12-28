@@ -1,11 +1,11 @@
 # Definición de la verificación analítica (28 dic 2026)
 
-**Hecho.** Relevamiento de reglas, decisiones y otros hilos. Página con 34 reglas vigentes, 12 casos y 19 puntos por definir: https://claude.ai/artifact/JaUmXCqeLKVMDqCs8zyK4R. Fuente en `herramientas/definicion-verificacion/`.
+**Hecho.** Relevamiento de reglas, decisiones y otros hilos. Página con 35 reglas vigentes, 12 casos y 18 puntos por definir: https://claude.ai/artifact/JaUmXCqeLKVMDqCs8zyK4R. Fuente en `herramientas/definicion-verificacion/`.
 
 **Conclusión.** La base ya existe en `verificacion-uniones` y `memoria-calculo`. Se propone ampliar la primera, sin crear otro plugin.
 
 **Hallazgos.**
-- Las memorias usan 6 mm de cateto (D-94); FEA e IDEA StatiCa, el espesor de la pieza más delgada (D-146).
+- Las memorias usan 6 mm de cateto (D-94); rige el espesor de la pieza más delgada (D-146, Fede 28 dic). Falta recalcularlas.
 - Las memorias del puente están con RISA V23; la vigente es V24.
 - Ninguna de las 41 memorias tiene la tabla de identificación de la unión (D-115), la unión desarmada completa (D-120) ni las vistas finales (D-117). Control hecho buscando en el texto de los `.tex`.
 
