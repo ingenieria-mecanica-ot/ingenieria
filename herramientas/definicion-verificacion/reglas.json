@@ -22,14 +22,14 @@
  ],
  "definir": [
   [
-   "F07",
+   "F08",
    "El flujo",
-   "RISA verifica los perfiles y el cálculo verifica todo lo demás",
-   "Hoy la memoria de barras rehace la resistencia de cada tubo, porque en RISA se cargó el espesor nominal. Es trabajo doble y suma un factor aparte.",
-   "Cargar los tubos en RISA con 0,93 del espesor, una sola vez, en la biblioteca de perfiles. RISA cierra la resistencia de los perfiles, hasta 0,80. El cálculo cierra puntas, chapas, cordones, bulones y toda la fatiga.",
+   "Los tubos van con 0,93 del espesor, cargado una sola vez en RISA",
+   "La norma que usamos para resistencia, AISC 360-22, lo pide para tubos como los nuestros. El reglamento argentino de tubos, CIRSOC 302, usa el nominal. Abajo está el desglose.",
+   "Mantener 0,93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0,80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.",
    [
-    "Igual, pero los perfiles hasta 0,90 en RISA",
-    "Dejar el nominal en RISA y corregir en la memoria, como hoy"
+    "Usar el espesor nominal, como CIRSOC 302, y dejarlo escrito como apartamiento de AISC",
+    "Mantener 0,93, pero corregirlo en la memoria y no en RISA"
    ]
   ]
  ],
@@ -865,7 +865,7 @@
     ],
     [
      "norma",
-     "El espesor de cálculo de los tubos con costura es 0,93 del nominal. En perfiles laminados y chapas no se aplica.",
+     "El espesor de cálculo de los tubos con costura es 0,93 del nominal: en su resistencia, en la pared de las uniones y en la fatiga. No va en perfiles laminados, chapas, peso ni planos.",
      "Con el nominal, RISA da un uso entre 11 y 13 % más bajo.",
      "AISC 360-22, B4.2"
     ],
@@ -1444,8 +1444,8 @@
    "Espesor: 0,93",
    "0,93 del nominal",
    "RISA, en la biblioteca de perfiles. El cálculo, en la pared",
-   "Solo tubos con costura",
-   "Perfiles HEB y UPN, chapas y bulones"
+   "Todo cálculo con la pared de un tubo: resistencia, uniones y fatiga",
+   "HEB, UPN, chapas y bulones. Tampoco el peso ni los planos"
   ],
   [
    "Resistencia: φ de AISC 360-22",
@@ -1521,5 +1521,118 @@
    "Cálculo",
    "Con las reacciones de RISA"
   ]
- ]
+ ],
+ "cadena": [
+  [
+   "Fuerza de servicio",
+   "65,6 kN",
+   "Lo que lleva la barra en operación normal, sin factores"
+  ],
+  [
+   "Carga: × ν = 1,50",
+   "98,4 kN",
+   "ISO 5049-1, §5.3, caso I. Cubre lo que la carga puede pasarse. La norma divide la fluencia por ν; en RISA se multiplica la carga, que es equivalente"
+  ],
+  [
+   "Rigidez: 0,8",
+   "Ya está en los 98,4 kN",
+   "AISC 360-22, C2.3. RISA ablanda la estructura para sacar los esfuerzos de segundo orden. No agrega margen"
+  ],
+  [
+   "Espesor: 6,35 × 0,93",
+   "5,91 mm",
+   "AISC 360-22, B4.2. Cubre que la pared venga más fina"
+  ],
+  [
+   "Resistencia a pandeo con 5,91 mm",
+   "294,8 kN",
+   "AISC 360-22, capítulo E, con fluencia de 220 MPa"
+  ],
+  [
+   "Resistencia: × φ = 0,90",
+   "265,3 kN",
+   "AISC 360-22, capítulo E. Cubre el acero y la fórmula"
+  ],
+  [
+   "Uso",
+   "0,37 por la fuerza + 0,10 por los momentos = 0,47",
+   "Límite: 0,80 en diseño nuevo, 1,00 en lo que ya existe"
+  ],
+  [
+   "Seguridad global",
+   "1,50 / 0,90 / 0,47 = 3,6",
+   "Contra la carga de servicio, con el espesor ya reducido"
+  ]
+ ],
+ "espesor": {
+  "lead": "Sí aplica, y solo a los tubos. Rige porque la resistencia se verifica con AISC 360-22. No es una ley física: el reglamento argentino de tubos usa el espesor nominal.",
+  "normas": [
+   [
+    "AISC 360-22, B4.2",
+    "0,93 del nominal en todo tubo que no sea ASTM A1065 o A1085",
+    "Es la que rige nuestra resistencia"
+   ],
+   [
+    "Comentario de AISC, B4.2",
+    "El tubo ASTM A500 admite ±10 % de pared y en Estados Unidos se fabrica cerca del mínimo",
+    "Explica el motivo. Nuestros tubos no son A500"
+   ],
+   [
+    "IRAM-IAS U 500-2592, 4.10.3",
+    "La pared del tubo tiene la tolerancia de la chapa con que se hizo",
+    "Es la norma de nuestros tubos"
+   ],
+   [
+    "IRAM-IAS U 500-42, tablas 6 y 7",
+    "La chapa de 3,2 mm admite 0,20 mm menos; la de 4,75, hasta 0,30; la de 6,35, hasta 0,38",
+    "La pared puede venir hasta 6 % más fina: casi lo que descuenta el 0,93"
+   ],
+   [
+    "CIRSOC 302-2005, 1.4",
+    "Dimensiones nominales, si el tubo cumple las tolerancias IRAM",
+    "Usarlo sería mezclar dos normas en una misma cuenta"
+   ]
+  ],
+  "donde": [
+   [
+    "Resistencia del tubo: área, módulos, esbeltez y corte",
+    "Sí"
+   ],
+   [
+    "Pared del tubo en una unión: bajo la chapa, en la ranura y junto al cordón",
+    "Sí"
+   ],
+   [
+    "Fatiga del tubo",
+    "Sí"
+   ],
+   [
+    "Perfiles HEB y UPN, chapas, cartelas, bulones y ejes",
+    "No"
+   ],
+   [
+    "Peso propio, planos y compra",
+    "No: va el nominal"
+   ]
+  ],
+  "ej": [
+   [
+    "Como está hoy en RISA: nominal y esquinas vivas",
+    "0,41"
+   ],
+   [
+    "Nominal con las esquinas redondeadas",
+    "0,44"
+   ],
+   [
+    "0,93 con esquinas vivas: lo que daría RISA con la propuesta",
+    "0,44"
+   ],
+   [
+    "0,93 con esquinas redondeadas: lo que usa la memoria",
+    "0,47"
+   ]
+  ],
+  "cierre": "Con la propuesta, RISA queda entre 2 y 8 % por debajo de la memoria, por las esquinas vivas: un 0,80 de RISA es cerca de 0,86 real. El peso propio de los tubos baja hasta 5 %, y se compensa en la densidad del material."
+ }
 }

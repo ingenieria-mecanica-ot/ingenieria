@@ -23,7 +23,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 ## Factores
 - **Carga: ν de ISO 5049-1**: 1,50, 1,33 o 1,20 según el caso. Lo pone: RISA, en las combinaciones. Se aplica: Resistencia de perfiles y uniones. No se aplica: Fatiga y flecha.
 - **Rigidez: 0,8**: 0,8 en la rigidez. Lo pone: RISA, en el análisis. Se aplica: Esfuerzos de segundo orden. No se aplica: No es un margen de seguridad.
-- **Espesor: 0,93**: 0,93 del nominal. Lo pone: RISA, en la biblioteca de perfiles. El cálculo, en la pared. Se aplica: Solo tubos con costura. No se aplica: Perfiles HEB y UPN, chapas y bulones.
+- **Espesor: 0,93**: 0,93 del nominal. Lo pone: RISA, en la biblioteca de perfiles. El cálculo, en la pared. Se aplica: Todo cálculo con la pared de un tubo: resistencia, uniones y fatiga. No se aplica: HEB, UPN, chapas y bulones. Tampoco el peso ni los planos.
 - **Resistencia: φ de AISC 360-22**: 0,90 a fluencia y 0,75 a rotura. Lo pone: RISA en perfiles. El cálculo en uniones. IDEA StatiCa ya lo trae. Se aplica: Resistencia. No se aplica: Fatiga.
 - **Margen propio**: Uso hasta 0,80. Lo pone: Quien elige la medida. Se aplica: Todo diseño nuevo, a resistencia y a fatiga. No se aplica: No multiplica nada: es el tope del uso.
 
@@ -216,7 +216,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 ## Resistencia
 - **RES-1** AISC 360-22 decide en el Scrapper. ISO 5049-1 da las cargas y va de control. Motivo: Una sola norma decide en cada chequeo. Fuente: D-97, D-122.
 - **RES-2** Se verifican todos los modos de cada eslabón. El que no aplica se escribe con su motivo. Motivo: Un modo omitido no se nota en el resultado. Fuente: Normas §6.6, L-03.
-- **RES-3** El espesor de cálculo de los tubos con costura es 0,93 del nominal. En perfiles laminados y chapas no se aplica. Motivo: Con el nominal, RISA da un uso entre 11 y 13 % más bajo. Fuente: AISC 360-22, B4.2.
+- **RES-3** El espesor de cálculo de los tubos con costura es 0,93 del nominal: en su resistencia, en la pared de las uniones y en la fatiga. No va en perfiles laminados, chapas, peso ni planos. Motivo: Con el nominal, RISA da un uso entre 11 y 13 % más bajo. Fuente: AISC 360-22, B4.2.
 - **RES-4** Las chapas se verifican con interacción plástica, no por el pico elástico de una esquina. Motivo: El pico elástico subestima la resistencia. Fuente: Manual AISC 15.ª, 9-3 y 9-4.
 - **RES-5** Un diseño nuevo se dimensiona hasta uso 0,80. Una pieza que ya existe verifica hasta 1,00; entre 0,90 y 1,00 se marca como «justa» y lleva un segundo cálculo independiente. Motivo: Con 0,80, la seguridad en operación normal es 2,08 a fluencia y 2,50 a rotura. Fuente: 28 dic, tus respuestas.
 - **RES-6** Si la ISO de control pasa de 1, la memoria lleva una propuesta de mejora. Motivo: AISC sigue decidiendo si verifica. Fuente: 28 dic, tus respuestas.
@@ -267,5 +267,28 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **ESQ-4** Todo cambio de geometría muestra HOY al lado de PROPUESTA. Motivo: Se ve qué cambia sin leer el texto. Fuente: Normas §8.3.
 - **ESQ-5** La unión desarmada lleva una vista 3D separada, sacada del STEP, y al lado un cuerpo libre en 2D por pieza. Motivo: La 3D sirve para reconocer; la 2D, para controlar fuerzas. Fuente: 28 dic, tus respuestas.
 
+## El 0,93 del espesor
+Sí aplica, y solo a los tubos. Rige porque la resistencia se verifica con AISC 360-22. No es una ley física: el reglamento argentino de tubos usa el espesor nominal.
+- AISC 360-22, B4.2: 0,93 del nominal en todo tubo que no sea ASTM A1065 o A1085. Es la que rige nuestra resistencia.
+- Comentario de AISC, B4.2: El tubo ASTM A500 admite ±10 % de pared y en Estados Unidos se fabrica cerca del mínimo. Explica el motivo. Nuestros tubos no son A500.
+- IRAM-IAS U 500-2592, 4.10.3: La pared del tubo tiene la tolerancia de la chapa con que se hizo. Es la norma de nuestros tubos.
+- IRAM-IAS U 500-42, tablas 6 y 7: La chapa de 3,2 mm admite 0,20 mm menos; la de 4,75, hasta 0,30; la de 6,35, hasta 0,38. La pared puede venir hasta 6 % más fina: casi lo que descuenta el 0,93.
+- CIRSOC 302-2005, 1.4: Dimensiones nominales, si el tubo cumple las tolerancias IRAM. Usarlo sería mezclar dos normas en una misma cuenta.
+- Resistencia del tubo: área, módulos, esbeltez y corte: Sí.
+- Pared del tubo en una unión: bajo la chapa, en la ranura y junto al cordón: Sí.
+- Fatiga del tubo: Sí.
+- Perfiles HEB y UPN, chapas, cartelas, bulones y ejes: No.
+- Peso propio, planos y compra: No: va el nominal.
+
+## Factores en una barra (M272 del puente)
+- Fuerza de servicio: 65,6 kN. Lo que lleva la barra en operación normal, sin factores.
+- Carga: × ν = 1,50: 98,4 kN. ISO 5049-1, §5.3, caso I. Cubre lo que la carga puede pasarse. La norma divide la fluencia por ν; en RISA se multiplica la carga, que es equivalente.
+- Rigidez: 0,8: Ya está en los 98,4 kN. AISC 360-22, C2.3. RISA ablanda la estructura para sacar los esfuerzos de segundo orden. No agrega margen.
+- Espesor: 6,35 × 0,93: 5,91 mm. AISC 360-22, B4.2. Cubre que la pared venga más fina.
+- Resistencia a pandeo con 5,91 mm: 294,8 kN. AISC 360-22, capítulo E, con fluencia de 220 MPa.
+- Resistencia: × φ = 0,90: 265,3 kN. AISC 360-22, capítulo E. Cubre el acero y la fórmula.
+- Uso: 0,37 por la fuerza + 0,10 por los momentos = 0,47. Límite: 0,80 en diseño nuevo, 1,00 en lo que ya existe.
+- Seguridad global: 1,50 / 0,90 / 0,47 = 3,6. Contra la carga de servicio, con el espesor ya reducido.
+
 ## Por definir
-- **F07. RISA verifica los perfiles y el cálculo verifica todo lo demás.** Hoy la memoria de barras rehace la resistencia de cada tubo, porque en RISA se cargó el espesor nominal. Es trabajo doble y suma un factor aparte. Propuesta: Cargar los tubos en RISA con 0,93 del espesor, una sola vez, en la biblioteca de perfiles. RISA cierra la resistencia de los perfiles, hasta 0,80. El cálculo cierra puntas, chapas, cordones, bulones y toda la fatiga.
+- **F08. Los tubos van con 0,93 del espesor, cargado una sola vez en RISA.** La norma que usamos para resistencia, AISC 360-22, lo pide para tubos como los nuestros. El reglamento argentino de tubos, CIRSOC 302, usa el nominal. Abajo está el desglose. Propuesta: Mantener 0,93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0,80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.
