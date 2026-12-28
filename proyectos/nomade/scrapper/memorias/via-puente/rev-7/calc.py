@@ -84,7 +84,7 @@ Con una sola rueda de 100\,kN el modelo da """ + fm(R['val'] / D1['A'] / 1e3, 1)
 \item S-008 (Supuesto): peso del hormigón, 2400\,kg/m³.
 \item S-009 (Supuesto): módulo de balasto de la tosca, sin ensayo de placa; cubierto con el rango de C-5.
 \item Certificado del riel A75 con resistencia de 880\,MPa (Proveedor).
-\item Distancia entre ruedas de la testera: 3000\,mm en el Modelo estructural y 2594\,mm en el CAD, a confirmar. Con 2594\,mm la vía trabaja apenas menos (riel 321\,MPa, tosca 138\,kPa): el resultado no cambia.
+\item Distancia entre ruedas de la testera: 2594\,mm en el CAD, que es la que vale (Decisión interna D-TR67); las cargas de rueda salen del Modelo estructural con 3000\,mm. Con 2594\,mm la vía trabaja apenas menos (riel 321\,MPa, tosca 138\,kPa): el resultado no cambia.
 \end{itemize}
 """]
 porta = portada([(n, u) for (n, *_), u in zip(CH, U)], GOB, [('Cargas', 'ISO 5049-1:1994, RISA V22'), ('Riel', 'DIN 536-1')], 'memorias/via-puente/rev-7/calc.py',

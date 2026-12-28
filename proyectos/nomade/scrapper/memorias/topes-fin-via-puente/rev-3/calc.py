@@ -39,7 +39,7 @@ SW_ALT = {k: SW_360[k] / 235.0 * RP_40 for k in SW_360}     # sensibilidad: rela
 
 # ---------------- geometría propuesta A [mm]; z desde el eje del riel, y desde la cara superior de la placa base (= apoyo del patín), x desde el frente
 T_BASE = T_BAR = 38.1                    # 1½″
-T_CAL, T_POST, T_TACO = 9.525, 31.75, 76.2    # ⅜″, 1¼″, 3″ (el taco salva las planchuelas de la garra, que sobresalen 63,5)
+T_CAL, T_POST, T_TACO = 9.525, 31.75, 76.2    # ⅜″, 1¼″, 3″
 L_BASE, B_BASE = 500.0, 420.0            # placa base: largo × ancho (z de −210 a 210)
 H_RIEL, B_PATIN = 85.0, 200.0            # A75: h1, b1 (DIN 536-1 tabla 1)
 B2, F2, F3 = 90.0, 15.4, 11.0            # A75: b2, f2, f3 (DIN 536-1 tabla 1 y figura 1)
@@ -51,12 +51,11 @@ H_ALA_AR = F3 + TAN_ALA * (B_PATIN / 2 - Z_AR)   # espesor del ala bajo la arist
 X_BUL = (60.0, 440.0)                    # bulones desde el frente de la placa (lado testera)
 L_BAR = 500.0
 Z_POST = 170.0; L_POST = 500.0; H_POST, B_POST_TOP = 285.0, 120.0
-Y_TACO = (H_RIEL + 140.0, H_RIEL + 200.0)  # taco: de 140 a 200 sobre el hongo, por encima de la garra (D-TR59)
+Y_TACO = (H_RIEL + 140.0, H_RIEL + 200.0)  # taco: de 140 a 200 sobre el hongo (D-TR59)
 Y_C = sum(Y_TACO) / 2                    # resultante del contacto, sobre la cara superior de la placa base
 Z_TACO = (110.0, 210.0)
 Z_PAREDES, T_PARED = (131.0, 181.0), 15.875   # caras exteriores de las almas a cada lado del eje del riel (Supuesto S-053, CAD)
 Z_PARED = Z_PAREDES[0]                  # lado más desfavorable: contacto más lejos del poste
-K_GARRA = 63.5                          # planchuelas de la garra antivuelco: salen del frente de la testera (memoria garra-puente)
 A_FIL, A_FIL_T = 8.0, 14.0              # filetes poste–base y taco–poste
 D_B, P_R, D2, D3 = 20.0, 2.5, 18.376, 16.933
 D_AG = 22.0
@@ -117,7 +116,7 @@ U_BASE = (SIG_LOC + SIG_VOL_B) / SA_I                # suma con σa del caso I: 
 U_BASE_E = SIG_VOL_E / SA_III
 # ---------------- 6) poste (1¼″ × 500): flexión, corte y torsión por la excentricidad del contacto
 Z_CONT = max(Z_TACO[0], Z_PARED - T_PARED) / 2 + min(Z_TACO[1], Z_PARED) / 2; E_T = Z_POST - Z_CONT   # centro del contacto taco–alma
-assert Z_TACO[0] <= Z_PAREDES[0] - T_PARED and Z_TACO[1] >= Z_PAREDES[1] and T_TACO - K_GARRA >= 10   # el taco toma el alma entera de los dos lados; holgura con la garra
+assert Z_TACO[0] <= Z_PAREDES[0] - T_PARED and Z_TACO[1] >= Z_PAREDES[1]   # el taco toma el alma entera de los dos lados
 V_P = F; M_P = M_T
 SIG_P = M_P / (T_POST * L_POST ** 2 / 6); TAU_P = 1.5 * V_P / (T_POST * L_POST)
 TAU_T = V_P * E_T / (L_POST * T_POST ** 2) * (3 + 1.8 / (L_POST / T_POST))    # Shigley ec. (3-40)
@@ -251,7 +250,7 @@ FIG_LADO = r"""
 \begin{tikzpicture}[x=0.15mm,y=0.15mm]
 \fill[pattern=north east lines] (0,-38.1) rectangle (500,0); \draw[thick] (0,-38.1) rectangle (500,0);
 \draw[thick] (0,0) -- (500,0) -- (500,285) -- (380,285) -- cycle;
-\draw[thick] (500,225) rectangle (576.2,285); \draw[dashed] (512.7,106) rectangle (576.2,216); \node[anchor=east] at (510,160) {\scriptsize garra};
+\draw[thick] (500,225) rectangle (576.2,285);
 \draw[thick,fill=gray!20] (576.2,105) rectangle (664,400); \node at (620,330) {\scriptsize testera};
 \draw[dashdotted] (440,-80) -- (440,60); \draw[dashdotted] (60,-80) -- (60,60);
 \draw[->,very thick] (570,255) -- (536,255) node[above right]{\scriptsize $F$};
@@ -262,7 +261,7 @@ FIG_LADO = r"""
 \draw[<->] (0,-100) -- (60,-100) node[midway,below]{\scriptsize 60};
 \draw[dashed] (-10,255) -- (531,255); \draw[<->] (480,0) -- (480,285) node[midway,left]{\scriptsize 285}; \draw[<->] (380,305) -- (500,305) node[midway,above]{\scriptsize 120}; \node[right] at (622,255) {\scriptsize taco 225--285}; \draw[->,thick] (20,40) -- (20,5) node[pos=0,above]{\scriptsize $D$};
 \end{tikzpicture}
-\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 255 sobre la cara superior de la placa base (140 a 200 sobre el hongo del riel, por encima de la garra antivuelco). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
+\caption{Vista lateral y cuerpo libre [mm]. La testera empuja el taco con $F$ a 255 sobre la cara superior de la placa base (140 a 200 sobre el hongo del riel). El vuelco $M=F\,y_C$ tracciona el bulón del frente ($\Delta N_x=M/b$) y comprime el patín atrás; $D$ es la resultante de la mitad comprimida del pie del poste, que hace palanca sobre la placa base (criterio C-8). La placa base va desde la cara del taco hacia el extremo del riel.}
 \end{figure}
 """
 FIG_PLANTA = r"""
@@ -313,7 +312,7 @@ Kulak (2.ª ed.) & Control del palanqueo de la placa base (§17.5, ec. 17.5).\\\
 """ + FIG_CORTE + FIG_LADO + FIG_PLANTA + r"""
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l@{}}\toprule Dato & Valor & Origen\\\midrule
 Riel A75 & $h_1=85$, $b_1=200$, $b_2=90$, $f_2=15{,}4$, $f_3=11$\,mm; pendiente del ala """ + fm(TAN_ALA, 3) + r""" & DIN 536-1 tabla 1\\
-Testera & almas de 15,875\,mm con su cara exterior a 131 y 181\,mm del eje del riel; planchuelas de la garra antivuelco que sobresalen 63,5\,mm del frente hasta 131\,mm sobre el riel; cara frontal a 219\,mm del eje de la rueda & Supuesto S-053; CAD (STEP 10.03, medido)\\
+Testera & almas de 15,875\,mm con su cara exterior a 131 y 181\,mm del eje del riel; cara frontal a 219\,mm del eje de la rueda & Supuesto S-053; CAD (STEP 10.03, medido)\\
 Placa base, barras & 1½″ (38,1\,mm); placa 500 × 420, barras 500 × 60 & Decisión interna D-TR13\\
 Postes, tacos, calce & 1¼″ × 500 × 285; tacos 3″ × 100 × 60; calce ⅜″ × 18 × 500 & Decisión interna D-TR13\\
 Bulones & 4 × M20 10.9, $F_p=155$\,kN, $M_a=610$\,N\,m, $A_s=245\,\mathrm{mm^2}$, $R_m\ge1000$\,MPa & ISO tabla 14 y §6.3.1.3; Decisión interna D-TR50\\

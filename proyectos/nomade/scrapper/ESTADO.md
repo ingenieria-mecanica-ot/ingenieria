@@ -51,7 +51,9 @@
 - **Rueda sobre el riel A75** (`rueda-riel-puente/rev-7`): carga máxima 0,78; desgaste 1,04, **no verifica**. Aceptado (D-TR65): la rueda se repone por desgaste, cerca de los 3 años.
 - **Motores** (`motores-traslacion-puente/rev-3`): par 0,43 y adherencia 0,61.
 - **Tope de fin de vía** (`topes-fin-via-puente/rev-3`): 47,3 kN, uso 0,98.
-- **Falta:** decidir si se elimina la garra del puente (con V22 ninguna rueda se levanta); aclarar la distancia entre ruedas de la testera, 2594 mm en el STEP contra 3000 mm en RISA; confirmar el modelo del reductor con la foto de la chapa (S-M05).
+- **Distancia entre ruedas:** 2594 mm, como el CAD (D-TR67). RISA tenía 3000 mm; los modelos V25 ya están corregidos, sin correr.
+- **Garra antivuelco:** eliminada (D-TR68).
+- **Falta:** correr RISA V25 y pasar las cargas de rueda a las memorias; confirmar el modelo del reductor con la foto de la chapa (S-M05).
 
 ## 4. Vía del puente (piso)
 
