@@ -24,12 +24,12 @@
   [
    "F08",
    "El flujo",
-   "Los tubos van con 0,93 del espesor, cargado una sola vez en RISA",
+   "Los tubos van con 0.93 del espesor, cargado una sola vez en RISA",
    "La norma que usamos para resistencia, AISC 360-22, lo pide para tubos como los nuestros. El reglamento argentino de tubos, CIRSOC 302, usa el nominal. Abajo está el desglose.",
-   "Mantener 0,93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0,80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.",
+   "Mantener 0.93, solo en tubos. En proyectos nuevos se carga una vez en la biblioteca de RISA, y RISA cierra los perfiles hasta 0.80. El cálculo lo usa solo en la pared del tubo, en las uniones y en la fatiga. Las memorias emitidas ya lo tienen.",
    [
     "Usar el espesor nominal, como CIRSOC 302, y dejarlo escrito como apartamiento de AISC",
-    "Mantener 0,93, pero corregirlo en la memoria y no en RISA"
+    "Mantener 0.93, pero corregirlo en la memoria y no en RISA"
    ]
   ]
  ],
@@ -56,7 +56,7 @@
   ],
   [
    "Resistencia",
-   "Todos los modos de falla de cada eslabón, hasta la pieza que recibe la fuerza. Se ajusta la medida hasta un uso de 0,80.",
+   "Todos los modos de falla de cada eslabón, hasta la pieza que recibe la fuerza. Se ajusta la medida hasta un uso de 0.80.",
    "Un modo que no aplica lleva su motivo"
   ],
   [
@@ -66,7 +66,7 @@
   ],
   [
    "Fatiga",
-   "Con la resistencia cerrada. Cada punto con su tensión, su categoría y sus ciclos, hasta 0,80 del rango admisible.",
+   "Con la resistencia cerrada. Cada punto con su tensión, su categoría y sus ciclos, hasta 0.80 del rango admisible.",
    "Ciclos y rango con su fuente"
   ],
   [
@@ -89,49 +89,49 @@
      "Diagonal",
      "Fluencia del tubo",
      "D2-1",
-     "0,90"
+     "0.90"
     ],
     [
      1,
      "Diagonal",
      "Rotura del tubo en la ranura",
      "D2-2, tabla D3.1",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Filetes diagonal–chapa",
      "Metal de aporte",
      "J2.4",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Filetes diagonal–chapa",
      "Metal base de tubo y chapa",
      "J4.2",
-     "1,00 y 0,75"
+     "1.00 y 0.75"
     ],
     [
      3,
      "Chapa",
      "Fluencia en el ancho de Whitmore",
      "J4-1",
-     "0,90"
+     "0.90"
     ],
     [
      3,
      "Chapa",
      "Bloque de corte",
      "J4-5",
-     "0,75"
+     "0.75"
     ],
     [
      3,
      "Chapa",
-     "Pandeo: K = 0,50 con dos bordes, 0,7 con uno",
+     "Pandeo: K = 0.50 con dos bordes, 0.7 con uno",
      "J4.4, capítulo E",
-     "0,90"
+     "0.90"
     ],
     [
      3,
@@ -145,7 +145,7 @@
      "Filetes chapa–barra",
      "Metal de aporte y metal base",
      "J2.4 y J4.2",
-     "0,75 y 1,00"
+     "0.75 y 1.00"
     ],
     [
      5,
@@ -156,7 +156,7 @@
     ]
    ],
    "fat": "Punta de la barra: 4.1, E. Chapa en Whitmore: 4.1, E. Barra en la punta de la chapa: 7.1, E. Pie y raíz del filete transversal: 5.7, C y C″. Garganta: 8.2, F.",
-   "ej": "NS-10, unión central arriba, chapa G1 de la cruz vertical: 0,97 a fatiga.",
+   "ej": "NS-10, unión central arriba, chapa G1 de la cruz vertical: 0.97 a fatiga.",
    "ojo": "La cadena no termina en el cordón. Termina en la pared del tubo.",
    "dim": "El filete toma el espesor más chico y su largo sale de la fuerza. Ese largo fija el ancho de Whitmore y el tamaño de la chapa. El espesor sale de fluencia, bloque de corte y pandeo. Si falla la pared del tubo, conviene una chapa más larga antes que más gruesa."
   },
@@ -173,14 +173,14 @@
      "Tubo que llega",
      "Fluencia",
      "D2-1",
-     "0,90"
+     "0.90"
     ],
     [
      2,
      "Filete perimetral",
      "Largo efectivo: no trabaja todo el perímetro",
      "K5",
-     "0,75"
+     "0.75"
     ],
     [
      3,
@@ -194,12 +194,12 @@
      "Paredes laterales",
      "Fluencia y abolladura local",
      "J10.2 y J10.3",
-     "1,00 y 0,75"
+     "1.00 y 0.75"
     ]
    ],
    "fat": "Garganta del filete: 8.2, F. El borde de la pared del tubo está sin cubrir.",
    "ej": "Carro, nudo NC-02: tubo 50×50 sobre tubo 50×50.",
-   "ojo": "El aumento por ángulo del filete vale 1,0 en puntas de tubo rectangular a tracción (J2.4).",
+   "ojo": "El aumento por ángulo del filete vale 1.0 en puntas de tubo rectangular a tracción (J2.4).",
    "dim": "No hay chapa para agrandar. Se eligen anchos parecidos y más espesor en el tubo que sigue de largo. Si no alcanza, se pasa a cartela."
   },
   {
@@ -215,42 +215,42 @@
      "Bulones",
      "Corte",
      "J3-1",
-     "0,75"
+     "0.75"
     ],
     [
      1,
      "Bulones",
      "Deslizamiento, si la junta es de fricción",
      "J3-4",
-     "1,00 con agujero común"
+     "1.00 con agujero común"
     ],
     [
      2,
      "Agujeros",
      "Aplastamiento y desgarro, bulón por bulón",
      "J3-6",
-     "0,75"
+     "0.75"
     ],
     [
      3,
      "Chapas",
      "Sección bruta y sección neta",
      "J4-1 y J4-2",
-     "0,90 y 0,75"
+     "0.90 y 0.75"
     ],
     [
      3,
      "Chapas",
      "Bloque de corte",
      "J4-5",
-     "0,75"
+     "0.75"
     ],
     [
      4,
      "Barra",
      "Rotura en la sección con agujeros",
      "D2-2",
-     "0,75"
+     "0.75"
     ],
     [
      5,
@@ -264,11 +264,11 @@
      "Contacto a tope",
      "Aplastamiento de las puntas",
      "J7",
-     "0,75"
+     "0.75"
     ]
    ],
    "fat": "Junta de fricción: 2.1, B, sección bruta. Junta pretensada común: 1.5, C, sección neta.",
-   "ej": "Junta del larguero inferior, UA-1: 0,96 en la sección neta de la chapa central.",
+   "ej": "Junta del larguero inferior, UA-1: 0.96 en la sección neta de la chapa central.",
    "ojo": "Bulones y cordones no se reparten la misma fuerza, salvo J1.8.",
    "dim": "La cantidad de bulones sale del corte o del deslizamiento. Con las separaciones mínimas queda el largo de la chapa. El espesor sale de la sección neta y del bloque de corte."
   },
@@ -285,21 +285,21 @@
      "Bulones",
      "Tracción más palanca",
      "J3-1 y J3.7",
-     "0,75"
+     "0.75"
     ],
     [
      1,
      "Bulones",
      "Tracción y corte juntos",
      "J3-3",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Placa",
      "Flexión en la línea del cordón o del nervio",
      "F11; Manual 9-10",
-     "0,90"
+     "0.90"
     ],
     [
      3,
@@ -313,18 +313,18 @@
      "Filetes barra–placa",
      "Metal de aporte y metal base",
      "J2.4 y J4.2",
-     "0,75 y 1,00"
+     "0.75 y 1.00"
     ],
     [
      5,
      "Apoyo",
      "Rosca o flexión de la pieza que recibe",
      "Caso «Unión roscada»",
-     "0,75"
+     "0.75"
     ]
    ],
    "fat": "Bulón a tracción: 8.5, G. Con el pretensado de la tabla J3.1M se toma el 20 % de la carga cíclica.",
-   "ej": "Brida BLT a la testera, UA-5: la placa sin nervios llegó a 0,73 y con dos nervios baja a 0,13.",
+   "ej": "Brida BLT a la testera, UA-5: la placa sin nervios llegó a 0.73 y con dos nervios baja a 0.13.",
    "ojo": "Las páginas 9-10 a 9-19 del Manual AISC (palanca) figuran como pendientes de lectura.",
    "dim": "Bulones tan cerca de la barra como deje la llave. Su cantidad sale de la tracción. El espesor de la placa sale de la flexión; si queda muy gruesa, se agregan nervios."
   },
@@ -341,21 +341,21 @@
      "Bulón",
      "Tracción, corte y los dos juntos",
      "J3-1 y J3-3",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Rosca de la chapa",
      "Barrido: el bulón debe romper antes",
      "J4-4 sobre el área nominal de corte",
-     "0,75"
+     "0.75"
     ],
     [
      3,
      "Chapa pasante",
      "Aplastamiento y desgarro",
      "J3-6",
-     "0,75"
+     "0.75"
     ],
     [
      4,
@@ -366,7 +366,7 @@
     ]
    ],
    "fat": "La chapa roscada: 2.1, B, si la junta no desliza (D-133).",
-   "ej": "Empalme del riel, UA-4: barrido de la rosca en 0,77.",
+   "ej": "Empalme del riel, UA-4: barrido de la rosca en 0.77.",
    "ojo": "La pieza roscada es siempre F-36. El barrido no se acepta nunca.",
    "dim": "El espesor de la chapa roscada es el engrane que hace romper antes al bulón, más dos pasos."
   },
@@ -383,42 +383,42 @@
      "Oreja",
      "Rotura a tracción junto al agujero",
      "D5-1",
-     "0,75"
+     "0.75"
     ],
     [
      1,
      "Oreja",
      "Rotura a corte hacia el borde",
      "D5-2",
-     "0,75"
+     "0.75"
     ],
     [
      1,
      "Oreja",
      "Aplastamiento",
      "J7-1",
-     "0,75"
+     "0.75"
     ],
     [
      1,
      "Oreja",
      "Flexión fuera del plano",
      "F11",
-     "0,90"
+     "0.90"
     ],
     [
      2,
      "Pasador",
      "Corte",
      "J3-1",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Pasador",
      "Flexión",
      "F11",
-     "0,90"
+     "0.90"
     ],
     [
      3,
@@ -429,7 +429,7 @@
     ]
    ],
    "fat": "Cada oreja y su cordón, con su propio detalle.",
-   "ej": "Pivote del redler, NC-14: placa EN1 en 2,79 con el CAD actual.",
+   "ej": "Pivote del redler, NC-14: placa EN1 en 2.79 con el CAD actual.",
    "ojo": "El corte del pasador se toma con la tabla de bulones. Es una interpretación: AISC no trae un caso propio.",
    "dim": "El diámetro sale de corte y flexión, con las orejas lo más juntas posible. El ancho y el borde de la oreja salen de D5. El espesor, del aplastamiento y del empuje lateral."
   },
@@ -457,7 +457,7 @@
     ]
    ],
    "fat": "No aplica: sin fuerza no hay rango.",
-   "ej": "Llave superior de la unión central, UA-2: 0,04 con 44 kN.",
+   "ej": "Llave superior de la unión central, UA-2: 0.04 con 44 kN.",
    "ojo": "No se le asigna la fuerza de la pieza vecina.",
    "dim": "Con la carga mínima y los mínimos de detalle constructivo."
   },
@@ -481,21 +481,21 @@
      "Barra",
      "Tracción o compresión con pandeo",
      "D2 y E3",
-     "0,90"
+     "0.90"
     ],
     [
      2,
      "Barra",
      "Flexión",
      "F2, F6 o F7",
-     "0,90"
+     "0.90"
     ],
     [
      2,
      "Barra",
      "Corte",
      "G2 o G4",
-     "0,90"
+     "0.90"
     ],
     [
      2,
@@ -520,9 +520,9 @@
     ]
    ],
    "fat": "Metal base sin soldar: 1.1, A. Las puntas y los accesorios soldados van con la unión.",
-   "ej": "Riel HEB 120 del puente: 0,80 en el alma, bajo la rueda del carro.",
-   "ojo": "El uso de RISA vale si los largos de pandeo están bien cargados y el tubo entró con 0,93 del espesor. Queda una diferencia chica, porque RISA toma las esquinas vivas.",
-   "dim": "El perfil se elige en RISA, hasta 0,80. Antes de cerrarlo se mira la punta: el ancho tiene que dejar lugar a la chapa y a sus cordones."
+   "ej": "Riel HEB 120 del puente: 0.80 en el alma, bajo la rueda del carro.",
+   "ojo": "El uso de RISA vale si los largos de pandeo están bien cargados y el tubo entró con 0.93 del espesor. Queda una diferencia chica, porque RISA toma las esquinas vivas.",
+   "dim": "El perfil se elige en RISA, hasta 0.80. Antes de cerrarlo se mira la punta: el ancho tiene que dejar lugar a la chapa y a sus cordones."
   },
   {
    "id": "chapa",
@@ -537,21 +537,21 @@
      "En su plano",
      "Fluencia y rotura a tracción",
      "J4-1 y J4-2",
-     "0,90 y 0,75"
+     "0.90 y 0.75"
     ],
     [
      1,
      "En su plano",
      "Fluencia y rotura a corte",
      "J4-3 y J4-4",
-     "1,00 y 0,75"
+     "1.00 y 0.75"
     ],
     [
      1,
      "En su plano",
      "Compresión y pandeo",
      "J4.4",
-     "0,90"
+     "0.90"
     ],
     [
      1,
@@ -565,14 +565,14 @@
      "Fuera del plano",
      "Flexión",
      "F11",
-     "0,90"
+     "0.90"
     ],
     [
      3,
      "Bordes soldados",
      "Aporte y metal base",
      "J2.4 y J4.2",
-     "0,75 y 1,00"
+     "0.75 y 1.00"
     ]
    ],
    "fat": "Según lo que tenga soldado: 5.7 en filetes transversales, 7.1 en accesorios largos.",
@@ -593,28 +593,28 @@
      "Ala",
      "Flexión local, si la carga tira",
      "J10-1",
-     "0,90"
+     "0.90"
     ],
     [
      2,
      "Alma",
      "Fluencia local",
      "J10-2 y J10-3",
-     "1,00"
+     "1.00"
     ],
     [
      2,
      "Alma",
      "Abolladura local",
      "J10-4 y J10-5",
-     "0,75"
+     "0.75"
     ],
     [
      2,
      "Alma",
      "Pandeo lateral",
      "J10-6 y J10-7",
-     "0,85"
+     "0.85"
     ],
     [
      3,
@@ -625,7 +625,7 @@
     ]
    ],
    "fat": "El efecto local de la rueda no se inventa: se declara y queda para FEA.",
-   "ej": "Riel HEB 120 bajo la rueda del carro: 0,80 (J10.2).",
+   "ej": "Riel HEB 120 bajo la rueda del carro: 0.80 (J10.2).",
    "ojo": "Cerca de la punta de la barra la norma da menos capacidad.",
    "dim": "Primero se alarga el apoyo. Si no alcanza, nervio en el alma. Lo último es cambiar el perfil."
   },
@@ -691,7 +691,7 @@
      "Hormigón",
      "Aplastamiento",
      "J8",
-     "0,65"
+     "0.65"
     ],
     [
      2,
@@ -865,7 +865,7 @@
     ],
     [
      "norma",
-     "El espesor de cálculo de los tubos con costura es 0,93 del nominal: en su resistencia, en la pared de las uniones y en la fatiga. No va en perfiles laminados, chapas, peso ni planos.",
+     "El espesor de cálculo de los tubos con costura es 0.93 del nominal: en su resistencia, en la pared de las uniones y en la fatiga. No va en perfiles laminados, chapas, peso ni planos.",
      "Con el nominal, RISA da un uso entre 11 y 13 % más bajo.",
      "AISC 360-22, B4.2"
     ],
@@ -877,8 +877,8 @@
     ],
     [
      "ok",
-     "Un diseño nuevo se dimensiona hasta uso 0,80. Una pieza que ya existe verifica hasta 1,00; entre 0,90 y 1,00 se marca como «justa» y lleva un segundo cálculo independiente.",
-     "Con 0,80, la seguridad en operación normal es 2,08 a fluencia y 2,50 a rotura.",
+     "Un diseño nuevo se dimensiona hasta uso 0.80. Una pieza que ya existe verifica hasta 1.00; entre 0.90 y 1.00 se marca como «justa» y lleva un segundo cálculo independiente.",
+     "Con 0.80, la seguridad en operación normal es 2.08 a fluencia y 2.50 a rotura.",
      "28 dic, tus respuestas"
     ],
     [
@@ -914,7 +914,7 @@
     [
      "norma",
      "Todo cordón son tres chequeos: el aporte y el metal base de cada pieza.",
-     "En la cartela del ejemplo, el borde pasó de 0,19 a 0,37 al contar el metal base.",
+     "En la cartela del ejemplo, el borde pasó de 0.19 a 0.37 al contar el metal base.",
      "AISC 360-22, J4.2; Manual, parte 9"
     ],
     [
@@ -926,7 +926,7 @@
     [
      "norma",
      "El filete se mide por el cateto. La resistencia se calcula con la garganta.",
-     "Con catetos iguales, la garganta es 0,707 del cateto.",
+     "Con catetos iguales, la garganta es 0.707 del cateto.",
      "AISC 360-22, J2.2 y tabla J2.4"
     ],
     [
@@ -938,7 +938,7 @@
     [
      "fede",
      "El cateto lo define ingeniería y el taller suelda lo que se le pide: el espesor de la pieza más delgada. En una chapa de plano soldada por su borde, de 6 mm o más, espesor menos 2 mm.",
-     "En un borde de 4,75 mm, pasar de 6 a 4,75 sube 26 % el uso del cordón. Las memorias emitidas todavía usan 6 mm.",
+     "En un borde de 4.75 mm, pasar de 6 a 4.75 sube 26 % el uso del cordón. Las memorias emitidas todavía usan 6 mm.",
      "28 dic, D-146; AISC 360-22, J2.2b"
     ]
    ]
@@ -1010,7 +1010,7 @@
     [
      "ok",
      "La memoria muestra una fila de control con los momentos de las diagonales. Informa, no decide.",
-     "En la chapa G1 de NS-10 el uso pasa de 0,97 a 5,28.",
+     "En la chapa G1 de NS-10 el uso pasa de 0.97 a 5.28.",
      "28 dic; D-134"
     ],
     [
@@ -1021,7 +1021,7 @@
     ],
     [
      "ok",
-     "Un diseño nuevo se dimensiona hasta 0,80 del rango admisible de fatiga.",
+     "Un diseño nuevo se dimensiona hasta 0.80 del rango admisible de fatiga.",
      "Donde la vida va con el cubo de la tensión, da cerca del doble de ciclos.",
      "28 dic, tus respuestas"
     ]
@@ -1139,7 +1139,7 @@
  "formulas": [
   [
    "Uso",
-   "U=\\dfrac{R_u}{\\phi R_n}\\le 1{,}0",
+   "U=\\dfrac{R_u}{\\phi R_n}\\le 1.0",
    "\\(R_u\\): fuerza que recibe la pieza. \\(\\phi R_n\\): resistencia de la norma. Es el «DCR» de las memorias."
   ],
   [
@@ -1149,13 +1149,13 @@
   ],
   [
    "Largo de cada filete",
-   "L\\ge\\dfrac{N_u}{\\phi\\,0{,}6F_{EXX}\\,0{,}707\\,w\\,n}",
-   "\\(w\\): cateto. \\(n\\): cantidad de filetes iguales. \\(\\phi\\) = 0,75. AISC 360-22, J2.4. Primera medida: después se controla el metal base."
+   "L\\ge\\dfrac{N_u}{\\phi\\,0.6F_{EXX}\\,0.707\\,w\\,n}",
+   "\\(w\\): cateto. \\(n\\): cantidad de filetes iguales. \\(\\phi\\) = 0.75. AISC 360-22, J2.4. Primera medida: después se controla el metal base."
   ],
   [
    "Espesor de la chapa",
    "t\\ge\\dfrac{N_u}{\\phi F_y b_w}",
-   "\\(b_w\\): ancho de Whitmore, que se abre 30° a cada lado del cordón. \\(\\phi\\) = 0,90. Falta controlar bloque de corte y pandeo."
+   "\\(b_w\\): ancho de Whitmore, que se abre 30° a cada lado del cordón. \\(\\phi\\) = 0.90. Falta controlar bloque de corte y pandeo."
   ],
   [
    "Fuerza uniforme en la cartela",
@@ -1164,12 +1164,12 @@
   ],
   [
    "Chapa con normal, corte y momento",
-   "\\dfrac{M_r}{M_c}+\\left(\\dfrac{P_r}{P_c}\\right)^2+\\left(\\dfrac{V_r}{V_c}\\right)^4\\le 1{,}0",
+   "\\dfrac{M_r}{M_c}+\\left(\\dfrac{P_r}{P_c}\\right)^2+\\left(\\dfrac{V_r}{V_c}\\right)^4\\le 1.0",
    "Manual AISC 15.ª, ecuación 9-1. Subíndice \\(r\\): lo que pide la carga. Subíndice \\(c\\): lo que resiste."
   ],
   [
    "Rango admisible a fatiga",
-   "F_{SR}=6900\\left(\\dfrac{C_f}{n_{SR}}\\right)^{0{,}333}\\ge F_{TH}",
+   "F_{SR}=6900\\left(\\dfrac{C_f}{n_{SR}}\\right)^{0.333}\\ge F_{TH}",
    "AISC 360-22, ec. A-3-1M, en MPa. \\(C_f\\) y \\(F_{TH}\\) salen de la categoría. \\(n_{SR}\\): cantidad de ciclos. La categoría F tiene su propia ecuación."
   ]
  ],
@@ -1275,7 +1275,7 @@
   [
    "Espesor de los tubos",
    "FEA (GEO-6)",
-   "El FEA usa el nominal del STEP; memoria e IDEA StatiCa, 0,93. Al comparar hay que decirlo",
+   "El FEA usa el nominal del STEP; memoria e IDEA StatiCa, 0.93. Al comparar hay que decirlo",
    "RES-3"
   ],
   [
@@ -1349,7 +1349,7 @@
   [
    "El momento sobre la pared del larguero no se contaba",
    "En la revisión independiente de NS-8",
-   "El uso pasó de 0,75 a 0,98",
+   "El uso pasó de 0.75 a 0.98",
    "REP-2"
   ],
   [
@@ -1393,14 +1393,14 @@
    "RISA-3D",
    "Modelo estructural",
    "Ejes, cargas, combinaciones y perfiles. Verifica la resistencia y la flecha de cada barra y entrega sus esfuerzos.",
-   "Perfiles hasta 0,80, largos de pandeo y equilibrio revisados",
+   "Perfiles hasta 0.80, largos de pandeo y equilibrio revisados",
    "Cambia un perfil, un eje, un apoyo o una carga"
   ],
   [
    "Cálculo",
    "Dimensionado por norma",
    "Puntas de barra, chapas, bulones y cordones, a resistencia. Después, la fatiga de todo, también de los perfiles.",
-   "Todo hasta 0,80. Lista de medidas emitida",
+   "Todo hasta 0.80. Lista de medidas emitida",
    "Una medida no entra en el CAD, o IDEA StatiCa o FEA muestran una fuerza no contada"
   ],
   [
@@ -1428,35 +1428,35 @@
  "factores": [
   [
    "Carga: ν de ISO 5049-1",
-   "1,50, 1,33 o 1,20 según el caso",
+   "1.50, 1.33 o 1.20 según el caso",
    "RISA, en las combinaciones",
    "Resistencia de perfiles y uniones",
    "Fatiga y flecha"
   ],
   [
-   "Rigidez: 0,8",
-   "0,8 en la rigidez",
+   "Rigidez: 0.8",
+   "0.8 en la rigidez",
    "RISA, en el análisis",
    "Esfuerzos de segundo orden",
    "No es un margen de seguridad"
   ],
   [
-   "Espesor: 0,93",
-   "0,93 del nominal",
+   "Espesor: 0.93",
+   "0.93 del nominal",
    "RISA, en la biblioteca de perfiles. El cálculo, en la pared",
    "Todo cálculo con la pared de un tubo: resistencia, uniones y fatiga",
    "HEB, UPN, chapas y bulones. Tampoco el peso ni los planos"
   ],
   [
    "Resistencia: φ de AISC 360-22",
-   "0,90 a fluencia y 0,75 a rotura",
+   "0.90 a fluencia y 0.75 a rotura",
    "RISA en perfiles. El cálculo en uniones. IDEA StatiCa ya lo trae",
    "Resistencia",
    "Fatiga"
   ],
   [
    "Margen propio",
-   "Uso hasta 0,80",
+   "Uso hasta 0.80",
    "Quien elige la medida",
    "Todo diseño nuevo, a resistencia y a fatiga",
    "No multiplica nada: es el tope del uso"
@@ -1465,24 +1465,24 @@
  "fs": [
   [
    "Operación normal (caso I)",
-   "1,50",
-   "1,67 y 2,00",
-   "1,85 y 2,22",
-   "2,08 y 2,50"
+   "1.50",
+   "1.67 y 2.00",
+   "1.85 y 2.22",
+   "2.08 y 2.50"
   ],
   [
    "Con viento de servicio (caso II)",
-   "1,33",
-   "1,48 y 1,77",
-   "1,64 y 1,97",
-   "1,85 y 2,22"
+   "1.33",
+   "1.48 y 1.77",
+   "1.64 y 1.97",
+   "1.85 y 2.22"
   ],
   [
    "Excepcional (caso III)",
-   "1,20",
-   "1,33 y 1,60",
-   "1,48 y 1,78",
-   "1,67 y 2,00"
+   "1.20",
+   "1.33 y 1.60",
+   "1.48 y 1.78",
+   "1.67 y 2.00"
   ]
  ],
  "quien": [
@@ -1525,42 +1525,42 @@
  "cadena": [
   [
    "Fuerza de servicio",
-   "65,6 kN",
+   "65.6 kN",
    "Lo que lleva la barra en operación normal, sin factores"
   ],
   [
-   "Carga: × ν = 1,50",
-   "98,4 kN",
+   "Carga: × ν = 1.50",
+   "98.4 kN",
    "ISO 5049-1, §5.3, caso I. Cubre lo que la carga puede pasarse. La norma divide la fluencia por ν; en RISA se multiplica la carga, que es equivalente"
   ],
   [
-   "Rigidez: 0,8",
-   "Ya está en los 98,4 kN",
+   "Rigidez: 0.8",
+   "Ya está en los 98.4 kN",
    "AISC 360-22, C2.3. RISA ablanda la estructura para sacar los esfuerzos de segundo orden. No agrega margen"
   ],
   [
-   "Espesor: 6,35 × 0,93",
-   "5,91 mm",
+   "Espesor: 6.35 × 0.93",
+   "5.91 mm",
    "AISC 360-22, B4.2. Cubre que la pared venga más fina"
   ],
   [
-   "Resistencia a pandeo con 5,91 mm",
-   "294,8 kN",
+   "Resistencia a pandeo con 5.91 mm",
+   "294.8 kN",
    "AISC 360-22, capítulo E, con fluencia de 220 MPa"
   ],
   [
-   "Resistencia: × φ = 0,90",
-   "265,3 kN",
+   "Resistencia: × φ = 0.90",
+   "265.3 kN",
    "AISC 360-22, capítulo E. Cubre el acero y la fórmula"
   ],
   [
    "Uso",
-   "0,37 por la fuerza + 0,10 por los momentos = 0,47",
-   "Límite: 0,80 en diseño nuevo, 1,00 en lo que ya existe"
+   "0.37 por la fuerza + 0.10 por los momentos = 0.47",
+   "Límite: 0.80 en diseño nuevo, 1.00 en lo que ya existe"
   ],
   [
    "Seguridad global",
-   "1,50 / 0,90 / 0,47 = 3,6",
+   "1.50 / 0.90 / 0.47 = 3.6",
    "Contra la carga de servicio, con el espesor ya reducido"
   ]
  ],
@@ -1569,7 +1569,7 @@
   "normas": [
    [
     "AISC 360-22, B4.2",
-    "0,93 del nominal en todo tubo que no sea ASTM A1065 o A1085",
+    "0.93 del nominal en todo tubo que no sea ASTM A1065 o A1085",
     "Es la que rige nuestra resistencia"
    ],
    [
@@ -1584,8 +1584,8 @@
    ],
    [
     "IRAM-IAS U 500-42, tablas 6 y 7",
-    "La chapa de 3,2 mm admite 0,20 mm menos; la de 4,75, hasta 0,30; la de 6,35, hasta 0,38",
-    "La pared puede venir hasta 6 % más fina: casi lo que descuenta el 0,93"
+    "La chapa de 3.2 mm admite 0.20 mm menos; la de 4.75, hasta 0.30; la de 6.35, hasta 0.38",
+    "La pared puede venir hasta 6 % más fina: casi lo que descuenta el 0.93"
    ],
    [
     "CIRSOC 302-2005, 1.4",
@@ -1618,21 +1618,21 @@
   "ej": [
    [
     "Como está hoy en RISA: nominal y esquinas vivas",
-    "0,41"
+    "0.41"
    ],
    [
     "Nominal con las esquinas redondeadas",
-    "0,44"
+    "0.44"
    ],
    [
-    "0,93 con esquinas vivas: lo que daría RISA con la propuesta",
-    "0,44"
+    "0.93 con esquinas vivas: lo que daría RISA con la propuesta",
+    "0.44"
    ],
    [
-    "0,93 con esquinas redondeadas: lo que usa la memoria",
-    "0,47"
+    "0.93 con esquinas redondeadas: lo que usa la memoria",
+    "0.47"
    ]
   ],
-  "cierre": "Con la propuesta, RISA queda entre 2 y 8 % por debajo de la memoria, por las esquinas vivas: un 0,80 de RISA es cerca de 0,86 real. El peso propio de los tubos baja hasta 5 %, y se compensa en la densidad del material."
+  "cierre": "Con la propuesta, RISA queda entre 2 y 8 % por debajo de la memoria, por las esquinas vivas: un 0.80 de RISA es cerca de 0.86 real. El peso propio de los tubos baja hasta 5 %, y se compensa en la densidad del material."
  }
 }

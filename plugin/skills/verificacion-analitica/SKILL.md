@@ -21,7 +21,7 @@ Qué hay que cumplir para pasar de etapa y cuándo se vuelve atrás: `reglas.md`
 
 **Dimensionar** es recorrer los pasos 3 a 7 con la medida como incógnita: primero cordones y bulones, porque su largo o su cantidad fija el tamaño de la chapa; después el espesor; después todos los modos de falla con la medida comercial elegida. Cómo empezar en cada caso: `reglas.md`, línea «Dimensionar».
 
-**Factores: cada uno se aplica una sola vez.** Los esfuerzos de RISA ya traen el factor de carga ν; la resistencia lleva φ de la norma; IDEA StatiCa ya aplica φ; a fatiga no va ninguno de los dos. En cada verificación se informan el uso U y el factor de seguridad global, FS = ν/(φ·U). El detalle y la tabla están en `reglas.md`, «Factores». **Margen propio: un diseño nuevo se dimensiona hasta uso 0,80**, a resistencia y a fatiga; una pieza que ya existe verifica hasta 1,00. Lo que figura en `reglas.md` como «Por definir» no se toma como regla hasta que el responsable lo apruebe.
+**Factores: cada uno se aplica una sola vez.** Los esfuerzos de RISA ya traen el factor de carga ν; la resistencia lleva φ de la norma; IDEA StatiCa ya aplica φ; a fatiga no va ninguno de los dos. En cada verificación se informan el uso U y el factor de seguridad global, FS = ν/(φ·U). El detalle y la tabla están en `reglas.md`, «Factores». **Margen propio: un diseño nuevo se dimensiona hasta uso 0.80**, a resistencia y a fatiga; una pieza que ya existe verifica hasta 1.00. Lo que figura en `reglas.md` como «Por definir» no se toma como regla hasta que el responsable lo apruebe.
 
 ## Qué normas y en qué orden
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
@@ -101,10 +101,10 @@ Cada eslabón del camino, todos sus modos de falla. La lista sale de la norma, n
 
 Reglas:
 - Chapas con axial, corte y momento a la vez: se verifican por resistencia con la interacción plástica del Manual (parte 9, ecuación 9-1), no sumando tensiones elásticas en las esquinas. La suma de tensiones es para fatiga.
-- Todo cordón se verifica tres veces: el metal de aporte y el metal base de cada una de las dos piezas que une (AISC 360-22 J4.2; Manual, parte 9, ecuaciones 9-2 y 9-3). Una chapa con filete en las dos caras reparte su espesor entre los dos. El factor 1,25 de ductilidad es solo para el metal de aporte: se usa el mayor entre el pico y 1,25 veces el promedio. No hace falta si el apoyo es flexible.
-- El aumento de resistencia del filete por ángulo de carga ($k_{ds}$) **vale 1,0 en los extremos de tubos rectangulares a tracción** (AISC 360-22 J2.4). En los demás casos exige compatibilidad de deformaciones entre los cordones del grupo.
+- Todo cordón se verifica tres veces: el metal de aporte y el metal base de cada una de las dos piezas que une (AISC 360-22 J4.2; Manual, parte 9, ecuaciones 9-2 y 9-3). Una chapa con filete en las dos caras reparte su espesor entre los dos. El factor 1.25 de ductilidad es solo para el metal de aporte: se usa el mayor entre el pico y 1.25 veces el promedio. No hace falta si el apoyo es flexible.
+- El aumento de resistencia del filete por ángulo de carga ($k_{ds}$) **vale 1.0 en los extremos de tubos rectangulares a tracción** (AISC 360-22 J2.4). En los demás casos exige compatibilidad de deformaciones entre los cordones del grupo.
 - Cartelas: no se juzgan por el pico elástico $P/A + Mc/I$. Se verifica la sección de Whitmore, el bloque de corte y la interacción plástica en cada borde.
-- Pandeo de cartela: $K$ según cómo está sostenida. Con dos bordes soldados, $K = 0,50$; con un solo borde y una sola barra, la tabla C-1 de la Design Guide 29 da $K = 0,7$ con $l_1$ («single brace», figura C-2(d)), calibrado con ensayos y citado por el comentario J4.4 de AISC 360-22: es el que se usa. El $K = 1,2$ del ejemplo 5.4 de la guía es el valor general de columna con extremo desplazable, más conservador. Usar 1,2 con dos bordes es conservador y se declara.
+- Pandeo de cartela: $K$ según cómo está sostenida. Con dos bordes soldados, $K = 0.50$; con un solo borde y una sola barra, la tabla C-1 de la Design Guide 29 da $K = 0.7$ con $l_1$ («single brace», figura C-2(d)), calibrado con ensayos y citado por el comentario J4.4 de AISC 360-22: es el que se usa. El $K = 1.2$ del ejemplo 5.4 de la guía es el valor general de columna con extremo desplazable, más conservador. Usar 1.2 con dos bordes es conservador y se declara.
 - Bulones: resistencia de cada bulón = la menor entre corte, aplastamiento y desgarro de **ese** agujero; después se suma el grupo.
 - Efecto palanca: se evalúa en toda placa traccionada por bulones. Si la placa de apoyo es la que se dobla, el mecanismo es el de sus líneas de fluencia.
 - Uniones roscadas: siempre el barrido de rosca.
@@ -117,7 +117,7 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 - Norma de control del subproyecto, lado a lado y rotulada, con las mismas fuerzas de interfaz.
 - Fatiga, si el subproyecto la pide: con `fatiga.md`, después de cerrar la resistencia.
 - IDEA StatiCa, si existe el modelo (skill `ideastatica:connection-api`): se comparan las fuerzas por grupo de bulones y por cordón contra el reparto del paso 4. En cordones se compara con la «estimación de capacidad» (uso parejo), no con el pico del elemento más cargado. Una diferencia grande indica que el camino de carga supuesto no es el real: se revisa la ficha antes de seguir. IDEA es control del analítico, no lo reemplaza.
-- **IDEA StatiCa se corre en todas las uniones** (Fede, 28 dic 2026). Se revisan primero las que no salen de un tipo del Manual, las que tienen dos caminos en paralelo, las que gobierna una pared o un alma cargada fuera de su plano y las de uso analítico mayor que 0,90.
+- **IDEA StatiCa se corre en todas las uniones** (Fede, 28 dic 2026). Se revisan primero las que no salen de un tipo del Manual, las que tienen dos caminos en paralelo, las que gobierna una pared o un alma cargada fuera de su plano y las de uso analítico mayor que 0.90.
 - Orden de magnitud: gobierna lo más delgado, lo más corto o lo más excéntrico.
 
 ## Errores que esta skill evita
@@ -130,7 +130,7 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 | Omitir un modo de falla | Lista de la norma, "no aplica" con motivo (paso 5) |
 | Un camino para el cordón y otro para el apoyo | El camino se sigue hasta la barra que recibe |
 | Dejar un momento de borde sin aplicarlo al apoyo | Par de fuerzas normales también en el apoyo (paso 4) |
-| Aumentar por ángulo el filete en el extremo de un tubo rectangular | $k_{ds} = 1,0$ (paso 5) |
+| Aumentar por ángulo el filete en el extremo de un tubo rectangular | $k_{ds} = 1.0$ (paso 5) |
 | Sumar arranques y maniobras como ciclos del rango principal | El ciclo es la secuencia real de operación (`fatiga.md`) |
 | Opinar sobre una mejora sin la ficha | Ficha primero, también para responder preguntas |
 
