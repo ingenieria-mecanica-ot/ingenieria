@@ -145,7 +145,7 @@
     [
      "fede",
      "El cateto es el máximo que admite la norma para el borde más delgado de los dos, salvo que quede muy sobredimensionado. AISC 360-22, J2.2b: borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
-     "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real.",
+     "Un borde de 4,75 mm admite 4,75 mm. Un cateto mayor da un uso menor que el real. El tamaño del filete se mide por cateto: AISC 360-22, tabla J2.4, nota [a]. La resistencia se calcula con la garganta, 0,707 del cateto si los dos catetos son iguales (J2.2a).",
      "AISC 360-22, J2.2b; Responsable, 28 dic 2026"
     ]
    ]
@@ -209,10 +209,10 @@
      "Modelo UP S"
     ],
     [
-     "aprobada",
+     "fede",
      "Si la memoria anula momentos de extremo, se calculan los dos juegos: sin esos momentos y con todos los de RISA.",
-     "Hoy los modelos del Scrapper tienen solo el juego sin momentos.",
-     "D-107 y D-124, que son decisiones del puente"
+     "Las diagonales trabajan como bielas: CIDECT 3 no recomienda el análisis con uniones rígidas porque exagera sus momentos. A fatiga no se pueden descartar sin mirar: AISC 360-22, Apéndice 3, §3.2 pide sumar las tensiones por excentricidad y CIDECT 8, tabla 2.2 las amplifica. Por eso el juego con momentos queda como control.",
+     "Decisión interna (D-149, D-107 y D-124); CIDECT 3; AISC 360-22, Apéndice 3"
     ]
    ]
   },

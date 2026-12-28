@@ -127,7 +127,7 @@
     [
      "fede",
      "El cateto es el máximo que admite la norma para el borde más delgado de los dos, salvo que quede muy sobredimensionado. AISC 360-22, J2.2b: borde de menos de 6 mm, hasta el espesor; desde 6 mm, el espesor menos 2 mm.",
-     "El STEP no trae cordones. En un borde de 4,75 mm el máximo es 4,75 mm; con más cateto el modelo da un uso menor que el real.",
+     "El STEP no trae cordones. En un borde de 4,75 mm el máximo es 4,75 mm; con más cateto el modelo da un uso menor que el real. El tamaño del filete se mide por cateto: AISC 360-22, tabla J2.4, nota [a]. La resistencia se calcula con la garganta, 0,707 del cateto si los dos catetos son iguales (J2.2a).",
      "AISC 360-22, J2.2b; Responsable, 28 dic 2026"
     ],
     [
@@ -269,10 +269,10 @@
      "AISC 360-22, J2.4; NS-2"
     ],
     [
-     "aprobada",
-     "En cada corte de chapa se controla que pase toda la fuerza de la barra. Si pasa menos, se declara cuánto y por dónde va el resto.",
-     "En NS-2 por el corte pasan 73 de los 91 kN. El uso que sale de ahí es menor que el real si no se aclara.",
-     "NS-2, chapa de la diagonal"
+     "fede",
+     "La fuerza de cada pieza se cierra por equilibrio: los cordones de la barra suman la fuerza de la barra y los de borde la devuelven. La chapa se verifica con la fuerza completa; lo que pasa por el corte leído es solo un dato.",
+     "En NS-2 el equilibrio cierra con 0,04 % de diferencia. Por el corte leído pasan 73 de los 91 kN y el resto llega a los bordes sin cruzarlo: con 73 el uso parecería menor que el real.",
+     "Equilibrio; Decisión interna (D-149)"
     ]
    ]
   },
@@ -525,7 +525,7 @@
      "Fuerza que pasa por cada corte contra la fuerza de la barra",
      "Total, o diferencia explicada",
      "Aprobado",
-     "73 de 91 kN en la chapa de la diagonal, explicado en parte",
+     "Por equilibrio cierra (0,04 %). Por el corte pasan 73 de 91 kN: se verifica con 91",
      "warn"
     ],
     [
@@ -829,11 +829,6 @@
  ],
  "definir": [
   [
-   "Filete en un borde de 6,35 mm",
-   "La norma da 4,35 mm. Admite 6,35 mm si el plano indica que el cordón se rellena hasta la garganta completa.",
-   "4,35 mm. Si algún cordón no verifica, 6,35 mm con nota solo ahí."
-  ],
-  [
    "Mallas de NS-2",
    "No cumplen la razón de tamaño, falta medir el área pegada de los cordones y se corrieron con cordones de 6 mm.",
    "Rehacer las tres con el cateto de la norma y volver a correr antes de otro nudo."
@@ -843,7 +838,7 @@
    "El 0,7 de Gokhale no se cumple en 13,5 % de los tetraedros de los cordones de NS-2 ni en 7,2 % del resto.",
    "Mantener 0,7. Donde no se cumpla se prueba otra malla: si las lecturas cambian más de 5 %, no se acepta."
   ],
-   [
+  [
    "Control de contacto y pretensado",
    "Todavía no se probaron en este entorno.",
    "Un caso abulonado simple con respuesta conocida, antes de la primera unión abulonada."
