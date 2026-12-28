@@ -7,7 +7,9 @@ import json, sys
 import gmsh, numpy as np
 
 STEP, CAD, SAL, h, H = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), float(sys.argv[5])
-LUZ, W, T = .5, 6.0, 6.35
+LUZ, T = .5, 6.35
+TC = dict(RIEL=6.35, TRANS=6.35, PRATT=6.35, COL=4.75, CRUZV=4.75, CRUZH=4.75)     # paredes de los tubos, STEP
+wt = lambda k: min(T, TC[k])                                            # cateto: el espesor menor de las dos piezas (D-146)
 D = json.load(open(CAD)); O = np.array(D['nudo'])
 gmsh.initialize(); gmsh.option.setNumber('General.Terminal', 0); gmsh.option.setNumber('Geometry.ToleranceBoolean', 5e-3); o = gmsh.model.occ
 P = {}                                                                  # nombre -> volumen
@@ -54,6 +56,7 @@ VC = {k: (round(o.getMass(*P[k]) / VOL[i], 3)) for k, i in dict(G8M=1, G8P=2, G4
 
 # --- anillos: columna contra el ala inferior del riel y transversal contra R-ALA
 def anillo(nom, tubo_, base, eje, sent, d0, r0):   # d0, r0: medio lado y radio exterior del tubo
+    W = min(TC[tubo_], TC['RIEL'])
     def lazo(d, r, c):
         r_ = o.addRectangle(-d, -d, 0, 2 * d, 2 * d, roundedRadius=r)
         if eje == 'Y': o.rotate([(2, r_)], 0, 0, 0, 1, 0, 0, np.pi / 2); o.translate([(2, r_)], 0, c, 0)
@@ -69,15 +72,15 @@ def anillo(nom, tubo_, base, eje, sent, d0, r0):   # d0, r0: medio lado y radio 
 anillo('w_COL_riel', 'COL', 60., 'Y', 1, 25, 9.525)
 anillo('w_TRANS_riel', 'TRANS', -60., 'X', -1, 40, 12.7)
 # --- filetes rectos, a los dos lados de cada chapa
-m = T / 2
+m = T / 2; wr, wc, wn = wt('RIEL'), wt('COL'), wt('TRANS')
 for q, z in (('a', 1), ('b', -1)):
     for n, s_ in (('P', 1), ('M', -1)):
-        filete(f'w_G8{n}_riel_{q}', (z * m, 60, s_ * 35.5), (z * W, 0, 0), (0, W, 0), (0, 0, s_ * 175.5))
-        filete(f'w_G8{n}_col_{q}', (z * m, 70.5, s_ * 25), (z * W, 0, 0), (0, 0, s_ * W), (0, 133.5, 0))
-        filete(f'w_G5{n}_riel_{q}', (-60, z * m, s_ * 50.5), (0, z * W, 0), (-W, 0, 0), (0, 0, s_ * 139))
-        filete(f'w_G5{n}_trans_{q}', (-70.5, z * m, s_ * 40), (0, z * W, 0), (0, 0, s_ * W), (-79, 0, 0))
-    filete(f'w_G4_trans_{q}', (-68.5, 40, z * m), (0, 0, z * W), (0, W, 0), (-46, 0, 0))
-    filete(f'w_G4_col_{q}', (-25, 68.5, z * m), (0, 0, z * W), (-W, 0, 0), (0, 69, 0))
+        filete(f'w_G8{n}_riel_{q}', (z * m, 60, s_ * 35.5), (z * wr, 0, 0), (0, wr, 0), (0, 0, s_ * 175.5))
+        filete(f'w_G8{n}_col_{q}', (z * m, 70.5, s_ * 25), (z * wc, 0, 0), (0, 0, s_ * wc), (0, 133.5, 0))
+        filete(f'w_G5{n}_riel_{q}', (-60, z * m, s_ * 50.5), (0, z * wr, 0), (-wr, 0, 0), (0, 0, s_ * 139))
+        filete(f'w_G5{n}_trans_{q}', (-70.5, z * m, s_ * 40), (0, z * wn, 0), (0, 0, s_ * wn), (-79, 0, 0))
+    filete(f'w_G4_trans_{q}', (-68.5, 40, z * m), (0, 0, z * wn), (0, wn, 0), (-46, 0, 0))
+    filete(f'w_G4_col_{q}', (-25, 68.5, z * m), (0, 0, z * wc), (-wc, 0, 0), (0, 69, 0))
 
 
 # --- filetes tubo-chapa de las tres diagonales: solo donde la chapa asoma el cateto completo
@@ -90,7 +93,7 @@ LARGOS = {}
 for tubo, chapa, i, B, ej, nor in (('PRATT_P', G8['P'], 2, 80, (2, 1), 0), ('PRATT_M', G8['M'], 3, 80, (2, 1), 0), ('CRUZV', G4, 4, 50, (0, 1), 2),
                                   ('CRUZH_M', G5['M'], 5, 50, (0, 2), 1), ('CRUZH_P', G5['P'], 6, 50, (0, 2), 1)):
     u = np.array(D['barras'][i]['eje'])[list(ej)]; u /= np.linalg.norm(u); n = np.array([-u[1], u[0]]); pol = [[p[ej[0]], p[ej[1]]] for p in chapa]
-    s0 = D['barras'][i]['punta']
+    s0 = D['barras'][i]['punta']; W = wt(tubo.split('_')[0])
     for l in (1, -1):
         S = np.arange(0, 400, .25)
         # rango sobre el eje donde estan la pared del tubo y el borde del cateto

@@ -12,12 +12,13 @@ AQ = Path(__file__).resolve().parent; PU = AQ.parents[1] / 'memorias/puente'
 sys.path[:0] = [str(AQ), str(PU / 'lib')]
 import base as B, fatiga as F, nudo as ND, risa, tipo as TP, verif as V
 from datos import DIR, DIAG, RECTOS, es_nudo
-from lectura import CH, T
+from lectura import CH, T, cateto
 sp = iu.spec_from_file_location('calc_A', PU / 'nudos/A/calc.py'); CA = iu.module_from_spec(sp); sp.loader.exec_module(CA)
 
-VARS = ('V24_Tensores', 'V24_Piston'); ALMA = set(ND.ALMA); H = 6.; G = .707 * H; MODOS = ('sin M', 'con M')
+VARS = ('V24_Tensores', 'V24_Piston'); ALMA = set(ND.ALMA); MODOS = ('sin M', 'con M')
 z = np.load(sys.argv[1]); SEC = json.load(open(sys.argv[2])); ORD = list(z['orden']); IF = dict(zip(z['ifn'], z['IF'])); N = 6 * len(ORD)
 m = np.load(sys.argv[3]); _x, _c, _p, _n = m['x'], m['con'], m['pieza'], [str(n) for n in m['nombres']]
+CAT_ = {g: dict(barra=cateto(c[4]), viga=cateto(c[5][0]), col=cateto(c[5][1])) for g, c in CH.items()}   # cateto de cada interfaz (D-146)
 PLACA = {}                                                              # por chapa: base (x, y, normal), cordones de barra (centro, eje, largo) y de borde
 for g, (ij, sg, u, mb, barra, bor, (eb, ec)) in CH.items():
     ex, ey = np.eye(3)[ij[0]] * sg[0], np.eye(3)[ij[1]] * sg[1]; u3 = (u[0] * ex + u[1] * ey) / np.hypot(*u); fb = []
@@ -74,18 +75,29 @@ def cargas(d, lc, n, modo):
 def chapa(c, sx): return 'G4' if c['id'] == 'G3' else c['id'][:2] + ('P' if (1 if c['id'][2] == '+' else -1) * sx > 0 else 'M')
 
 
+ROL = {k['id']: k['rol'] for k in CA.K5}; HK = {'T': cateto('w_x_trans'), 'C': cateto('w_x_col')}
+
+
+def a_norma(k, v, n, sx, tipo):
+    """La memoria usa filetes de 6 mm: su uso se pasa al cateto por norma (la resistencia es proporcional al cateto)."""
+    k = k.split('~')[0]
+    if '.filete' not in k: return v['dcr']
+    i, f = k.split('.')
+    return v['dcr'] * 6 / (HK[tipo[i]] if f == 'filete' else CAT_[chapa(dict(id=i), sx)][dict(filete_tubo='barra', filete_viga='viga', filete_col='col')[f]])
+
+
 def eval_fea(d, lc, n, cs, q, sx):
     """Mismos chequeos que tipo.eval_nudo, con las fuerzas del FEA."""
     R, inst = TP.instancias(CA.TIPO, d, n); ext = {k: (b, *ND.extremo(d, lc, b)) for k, b in R.items()}; res = {}
     for c, cc, b in inst:
-        g = chapa(c, sx); P = PLACA[g]; i = c['id']; mx = lambda L: max(np.linalg.norm(linea(k, q), axis=1).max() for k in L)
-        res[i + '.filete_tubo'] = V.filete(mx(P['barra']), H, cs); res[i + '.base_tubo'] = cc.metal_base(res[i + '.filete_tubo']['q'])
-        res[i + '.filete_tubo~grupo'] = V.filete(grupo(P['barra'], q), H, cs); res[i + '.base_tubo~grupo'] = cc.metal_base(res[i + '.filete_tubo~grupo']['q'])
+        g = chapa(c, sx); HH = CAT_[g]; P = PLACA[g]; i = c['id']; mx = lambda L: max(np.linalg.norm(linea(k, q), axis=1).max() for k in L)
+        res[i + '.filete_tubo'] = V.filete(mx(P['barra']), HH['barra'], cs); res[i + '.base_tubo'] = cc.metal_base(res[i + '.filete_tubo']['q'])
+        res[i + '.filete_tubo~grupo'] = V.filete(grupo(P['barra'], q), HH['barra'], cs); res[i + '.base_tubo~grupo'] = cc.metal_base(res[i + '.filete_tubo~grupo']['q'])
         Nn, Mi, Mo, _, _ = corte((g, 'A'), q); res[i + '.whitmore'] = cc.whitmore_seccion(dict(N=-Nn / 1e3, Mip=Mi / 1e6, Mop=Mo / 1e6))
         for cual, par, l, nom in (('b', P['viga'], cc.lb, 'viga'), ('c', P['col'], cc.lc, 'col')):
             X = sum(np.r_[IF[k[0]][:3] @ q, IF[k[0]][3:] @ q - np.cross((par[0][1] + par[1][1]) / 2, IF[k[0]][:3] @ q)] for k in par)
-            r = V.filete(mx(par), H, cs); r.update(F=P['B'] @ X[:3] / 1e3, M=P['B'] @ X[3:] / 1e6, l=l); res[f'{i}.filete_{nom}'] = r
-            rg = res[f'{i}.filete_{nom}~grupo'] = V.filete(grupo(par, q), H, cs); res[f'{i}.base_{nom}~grupo'] = cc.metal_base(rg['q'], TP.RECIBE[c['viga_n' if cual == 'b' else 'col_n']])
+            r = V.filete(mx(par), HH[nom], cs); r.update(F=P['B'] @ X[:3] / 1e3, M=P['B'] @ X[3:] / 1e6, l=l); res[f'{i}.filete_{nom}'] = r
+            rg = res[f'{i}.filete_{nom}~grupo'] = V.filete(grupo(par, q), HH[nom], cs); res[f'{i}.base_{nom}~grupo'] = cc.metal_base(rg['q'], TP.RECIBE[c['viga_n' if cual == 'b' else 'col_n']])
             res[f'{i}.borde_{nom}'] = cc.borde(cual, r); res[f'{i}.base_{nom}'] = cc.metal_base(r['q'], TP.RECIBE[c['viga_n' if cual == 'b' else 'col_n']])
     fop = CA.fop(ext)
     for k, r in CA.caras(res, ext, fop, cs): res[k] = r
@@ -93,7 +105,7 @@ def eval_fea(d, lc, n, cs, q, sx):
         w = 'w_TRANS_riel>RIEL' if k['rol'] == 'T' else 'w_COL_riel>RIEL'; X = IF[w] @ q; cen = np.array((-60, 0, 0) if k['rol'] == 'T' else (0, 60, 0)); M = X[3:] - np.cross(cen, X[:3])
         P_ = abs(X[0 if k['rol'] == 'T' else 1]); Mip = M[1] if k['rol'] == 'T' else M[0]; Mop = M[2]      # en el plano del larguero: gira alrededor de la normal al plano larguero-barra
         Be = V.k1_Be(k['B'], k['t'], k['Fy'], k['Bb'], k['tb'], k['Fyb']); P_ = P_ * np.sign(ext[k['rol']][1][0] or 1)
-        res[k['id'] + '.filete'] = V.k5(P_, Mip, Mop, k['Bb'], k['Bb'], k['th'], k['h'], Be, beta=k['Bb'] / k['B']); res[k['id'] + '.filete'].update(P=P_, Mip=Mip, Mop=Mop)
+        res[k['id'] + '.filete'] = V.k5(P_, Mip, Mop, k['Bb'], k['Bb'], k['th'], HK[k['rol']], Be, beta=k['Bb'] / k['B']); res[k['id'] + '.filete'].update(P=P_, Mip=Mip, Mop=Mop)
         res[k['id'] + '.pared'] = dict(V.pared_T(P_, Mip, Mop, k['B'], k['t'], k['Fy'], k['Bb'], k['Bb'], k['tb'], k['Fyb'], k['th'], fop), P=P_, Mip=Mip, Mop=Mop)
     return res
 
@@ -102,10 +114,11 @@ def serie(q):
     """Tensiones de servicio (dividido 1,5) para fatiga: {punto de lectura: (categoria, vector)}."""
     r = {}
     for g, P in PLACA.items():
+        G = {k: .707 * v for k, v in CAT_[g].items()}
         Nn, Mi, Mo, _, s = corte((g, 'A'), q); b = np.ptp(s) * len(s) / (len(s) - 1); r[g + '.A'] = [Nn / (b * T) + i * Mi / (T * b * b / 6) + j * Mo / (b * T * T / 6) for i in (1, -1) for j in (1, -1)]
-        r[g + '.barra.garganta~grupo'] = grupo(P['barra'], q, True) / G; r[g + '.barra.garganta'] = np.concatenate([linea(k, q) for k in P['barra']]) / G
+        r[g + '.barra.garganta~grupo'] = grupo(P['barra'], q, True) / G['barra']; r[g + '.barra.garganta'] = np.concatenate([linea(k, q) for k in P['barra']]) / G['barra']
         for k, c in (('viga', 'Bviga'), ('col', 'Bcol')):
-            r[f'{g}.{k}.garganta~grupo'] = grupo(P[k], q, True) / G; r[f'{g}.{k}.garganta'] = np.concatenate([linea(x, q) for x in P[k]]) / G
+            r[f'{g}.{k}.garganta~grupo'] = grupo(P[k], q, True) / G[k]; r[f'{g}.{k}.garganta'] = np.concatenate([linea(x, q) for x in P[k]]) / G[k]
             _, _, _, sn, s = corte((g, c), q); m, f = sn @ W3, 12 * (sn @ (W3 * Z3)) / T * .5; po = [np.polyval(np.polyfit(s, y, 1), [s[0], s[-1]]) for y in (m, f)]
             r[f'{g}.{k}.B'] = po[0]; r[f'{g}.{k}.B+flexion'] = np.r_[po[0] + po[1], po[0] - po[1]]
     return {k: np.array(v) / 1.5 for k, v in r.items()}
@@ -127,8 +140,8 @@ def tarea(a):
             if not refl:
                 x, y = TP.eval_nudo(CA.TIPO, d, lc, n, cs), eval_fea(d, lc, n, cs, q, sx)
                 for k, v in y.items():
-                    x[k] = x[k.split('~')[0]]; f = k.replace('+', '').replace('-', '')              # los lados + y -, juntos
-                    for D_, u, o_ in ((mem, x[k]['dcr'], v['dcr']), (fea, v['dcr'], x[k]['dcr'])):
+                    x[k] = x[k.split('~')[0]]; um = a_norma(k, x[k], n, sx, ROL); f = k.replace('+', '').replace('-', '')              # los lados + y -, juntos
+                    for D_, u, o_ in ((mem, um, v['dcr']), (fea, v['dcr'], um)):
                         if u > D_.get(f, (-1,))[0]: D_[f] = (float(u), float(o_), pos, var, n, int(lc))
             if lc in F.LCS:
                 for k, v in serie(q).items(): S.setdefault((n, k), []).append(v)
@@ -141,7 +154,7 @@ def fatiga(S, var):
     for (n, k), v in S.items():
         f = k.replace('P.', '.').replace('M.', '.')
         for c in CATS(k):
-            r = F.evaluar(np.array(v), c, w=H, tp=T); t = (r['U'], r['dS'], r['dQ'], r['n'], n, var)
+            r = F.evaluar(np.array(v), c, w=CAT_[k.split('.')[0]].get(k.split('.')[1], 6.35), tp=T); t = (r['U'], r['dS'], r['dQ'], r['n'], n, var)
             if t[0] > fat.get(f'{f}|{c}', (-1,))[0]: fat[f'{f}|{c}'] = t
     return fat
 

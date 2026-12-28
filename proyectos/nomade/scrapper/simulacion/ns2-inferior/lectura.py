@@ -8,7 +8,8 @@ from scipy.spatial import cKDTree
 for p in (Path(__file__).parent, Path(__file__).resolve().parents[1] / 'ns10-superior'): sys.path.insert(0, str(p))
 from reducir import cargar, nodales, dN, D
 
-T = 6.35; S9 = 9.0                                                      # espesor de chapa; 1,5 catetos de 6 mm
+T = 6.35; CAT = {'PRATT': 6.35, 'CRUZH': 4.75, 'CRUZV': 4.75, 'riel': 6.35, 'trans': 6.35, 'col': 4.75}   # espesor de chapa; cateto por cordon, igual que en mesh.py (D-146)
+cateto = lambda w: next(v for k, v in CAT.items() if k in w.split('_', 1)[1] and (k.isupper() or w.split('_')[2] == k))
 # chapa: (ejes del plano, signos, direccion de la barra, medio ancho de barra, cordones de barra, cordones de borde, caras de los tubos que reciben)
 CH = {}
 for q, s in (('P', 1), ('M', -1)):
@@ -21,15 +22,15 @@ def cortes(x, con, pz, nom):
     """Cortes: {(chapa, corte): (s a lo largo, puntos 3D (n,3 en espesor), normal 3D, tangente 3D, espesor 3D)}."""
     c = lambda n, ij, sg: x[np.unique(con[pz == nom.index(n)])][:, list(ij)] * sg; R = {}
     for g, (ij, sg, u, mb, barra, bor, (eb, ec)) in CH.items():
-        u = np.array(u) / np.hypot(*u); v = np.array([-u[1], u[0]]); e3 = np.setdiff1d(range(3), ij)[0]
+        u = np.array(u) / np.hypot(*u); SA, SV, SC = (1.5 * cateto(k) for k in (barra, *bor)); v = np.array([-u[1], u[0]]); e3 = np.setdiff1d(range(3), ij)[0]
         a3 = lambda q: np.stack([(q[..., 0] * sg[0]) if k == ij[0] else (q[..., 1] * sg[1]) if k == ij[1] else np.zeros(q.shape[:-1]) for k in range(3)], -1)
         w = [c(f'{barra}_{k}_a', ij, sg) for k in 'pm']; s = np.vstack(w) @ u; s0, L = s.min(), np.ptp(s); esp = np.eye(3)[e3]
         cr, cc = c(bor[0], ij, sg), c(bor[1], ij, sg); med = lambda a, b, n: a + (np.arange(n) + .5) * (b - a) / n
         # A: ancho de Whitmore recortado por los tubos que reciben
-        b = np.linspace(-mb - L * np.tan(np.pi / 6), mb + L * np.tan(np.pi / 6), 4001); p = (s0 - S9) * u + b[:, None] * v; b = b[(p[:, 1] > eb + 1) & (p[:, 0] > ec + 1)]; b = med(b[0], b[-1], 60)
-        lin = {'A': (b, (s0 - S9) * u + b[:, None] * v, u, v)}
-        t = med(cr[:, 0].min(), cr[:, 0].max(), 50); lin['Bviga'] = (t, np.c_[t, np.full(50, cr[:, 1].max() + S9)], np.array([0, 1.]), np.array([1., 0]))
-        t = med(cc[:, 1].min(), cc[:, 1].max(), 50); lin['Bcol'] = (t, np.c_[np.full(50, cc[:, 0].max() + S9), t], np.array([1., 0]), np.array([0, 1.]))
+        b = np.linspace(-mb - L * np.tan(np.pi / 6), mb + L * np.tan(np.pi / 6), 4001); p = (s0 - SA) * u + b[:, None] * v; b = b[(p[:, 1] > eb + 1) & (p[:, 0] > ec + 1)]; b = med(b[0], b[-1], 60)
+        lin = {'A': (b, (s0 - SA) * u + b[:, None] * v, u, v)}
+        t = med(cr[:, 0].min(), cr[:, 0].max(), 50); lin['Bviga'] = (t, np.c_[t, np.full(50, cr[:, 1].max() + SV)], np.array([0, 1.]), np.array([1., 0]))
+        t = med(cc[:, 1].min(), cc[:, 1].max(), 50); lin['Bcol'] = (t, np.c_[np.full(50, cc[:, 0].max() + SC), t], np.array([1., 0]), np.array([0, 1.]))
         for k, (t, q, n, tg) in lin.items():
             if k != 'A':                                                # fuera los puntos bajo un cordon de la barra (mas 1,5 catetos)
                 lib = ~np.any([(np.abs((q @ u) - (r @ u).mean()) < np.ptp(r @ u) / 2 + 1) & (np.abs((q @ v) - (r @ v).mean()) < np.ptp(r @ v) / 2 + 1) for r in w], 0); t, q = t[lib], q[lib]
