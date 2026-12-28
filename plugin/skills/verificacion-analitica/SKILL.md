@@ -1,18 +1,33 @@
 ---
-name: verificacion-uniones
-description: Verificar una unión (abulonada, soldada, empalme, cartela, nudo de reticulado o de tubos, brida, unión roscada) por norma. Usar SIEMPRE antes de calcular o revisar bulones, cordones, chapas de unión, cartelas, cubrejuntas, nudos o roscas, y antes de opinar sobre cómo trabaja o cómo mejorar una unión.
+name: verificacion-analitica
+description: Dimensionar y verificar por norma, con cálculo analítico, uniones (abulonada, soldada, empalme, cartela, nudo, brida, rosca, pasador) y piezas (barra, chapa, nervio, asiento, eje, chaveta). Usar SIEMPRE antes de definir un espesor, un bulón o un cordón, antes de pasar una unión de RISA a SolidWorks, antes de calcular o revisar cualquiera de esas piezas y antes de opinar sobre cómo trabajan o cómo mejorarlas.
 ---
 
-# Verificación de uniones
+# Verificación analítica de uniones y piezas
 
 Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`.
 
 Una unión se verifica mal por dos motivos: se identifican mal las piezas y el camino de la carga, o se aplica una fórmula que no corresponde al caso. Las cuentas casi nunca son el problema. Por eso **no se calcula nada hasta tener escrita la ficha de la unión** (pasos 1 a 4).
 
+## Dónde entra en el flujo
+Orden de todo proyecto nuevo (Fede, 28 dic 2026):
+1. **RISA-3D**: ejes, cargas, combinaciones y perfiles.
+2. **Cálculo analítico (esta skill)**: con esos esfuerzos se dimensionan chapas, espesores, bulones y cordones, a resistencia y a fatiga.
+3. **SolidWorks**: se dibuja con la lista de medidas del paso 2. Ninguna chapa, bulón ni cordón llega al CAD sin su cuenta.
+4. **IDEA StatiCa y FEA**: control, con la geometría del STEP y las mismas cargas.
+5. **Comparación y conclusiones**: una tabla por unión con los tres métodos.
+
+Qué hay que cumplir para pasar de etapa y cuándo se vuelve atrás: `reglas.md`, «Flujo». Si la unión ya está dibujada, se verifica igual con los pasos de abajo y se declara que el orden fue otro.
+
+**Dimensionar** es recorrer los pasos 3 a 7 con la medida como incógnita: primero cordones y bulones, porque su largo o su cantidad fija el tamaño de la chapa; después el espesor; después todos los modos de falla con la medida comercial elegida. Cómo empezar en cada caso: `reglas.md`, línea «Dimensionar».
+
+**Factores: cada uno se aplica una sola vez.** Los esfuerzos de RISA ya traen el factor de carga ν; la resistencia lleva φ de la norma; IDEA StatiCa ya aplica φ; a fatiga no va ninguno de los dos. En cada verificación se informan el uso U y el factor de seguridad global, FS = ν/(φ·U). El detalle y la tabla están en `reglas.md`, «Factores». El margen propio y los demás puntos sin cerrar figuran ahí como «Por definir»: no se toman como regla hasta que el responsable los apruebe.
+
 ## Qué normas y en qué orden
 Lo fija el `CLAUDE.md` del subproyecto (tabla de normas). Esta skill no elige normas. Si el subproyecto no lo definió, se pregunta al responsable. Una norma rige; otra puede ir como control, lado a lado y rotulada. El procedimiento que sigue está escrito con la lógica de AISC 360 y del Steel Construction Manual, que es la que usan IDEA StatiCa y CalcBook; con otra norma cambian las cláusulas, no los pasos.
 
 ## Archivos de esta skill
+- `reglas.md`: flujo, factores, reglas vigentes, los 12 casos con lo que se dimensiona y se verifica, y lo que falta definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-verificacion/reglas.json`: no se edita a mano.
 - `reparto-de-fuerzas.md`: tabla de tipos de unión con el reparto de fuerzas y su cita. Se lee en el paso 3.
 - `ejemplo-nudo-cartelas.md`: un nudo de reticulado con cartelas resuelto completo, con las cuentas, el porqué de cada paso, los errores típicos y la comparación con IDEA StatiCa. **Se lee antes de la primera unión de una tarea**: muestra el nivel de detalle y el razonamiento que se espera.
 - `ejemplo-empalme-bulones.md`: un empalme abulonado con cubrejuntas resuelto: una vía por fuerza, grupo de bulones con excentricidad, agujero en la pieza más delgada, mínimos de un empalme a tope y comparación con IDEA StatiCa. **Se lee antes de la primera unión abulonada de una tarea.**
@@ -102,7 +117,7 @@ Separaciones y distancias a bordes por la norma. Largo del bulón: la punta al r
 - Norma de control del subproyecto, lado a lado y rotulada, con las mismas fuerzas de interfaz.
 - Fatiga, si el subproyecto la pide: con `fatiga.md`, después de cerrar la resistencia.
 - IDEA StatiCa, si existe el modelo (skill `ideastatica:connection-api`): se comparan las fuerzas por grupo de bulones y por cordón contra el reparto del paso 4. En cordones se compara con la «estimación de capacidad» (uso parejo), no con el pico del elemento más cargado. Una diferencia grande indica que el camino de carga supuesto no es el real: se revisa la ficha antes de seguir. IDEA es control del analítico, no lo reemplaza.
-- **Cuándo se arma un modelo de IDEA nuevo**: si el reparto no sale de un tipo del Manual; si hay dos caminos en paralelo; si la pieza que gobierna es una pared o un alma cargada fuera de su plano; o si el uso analítico pasa de 0,90 (umbral de trabajo de esta skill, no de norma). En las demás uniones alcanza el analítico.
+- **IDEA StatiCa se corre en todas las uniones** (Fede, 28 dic 2026). Se revisan primero las que no salen de un tipo del Manual, las que tienen dos caminos en paralelo, las que gobierna una pared o un alma cargada fuera de su plano y las de uso analítico mayor que 0,90.
 - Orden de magnitud: gobierna lo más delgado, lo más corto o lo más excéntrico.
 
 ## Errores que esta skill evita

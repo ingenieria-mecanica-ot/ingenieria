@@ -7,11 +7,11 @@ ids = {f"{t['id']}-{i}" for t in j['temas'] for i, _ in enumerate(t['r'], 1)}; n
 for e in j['errores']: assert e[3] in ids, e
 for s in j['superpone']: assert s[3] in ids or 1 <= int(s[3].split()[-1]) <= npt, s
 for c in j['casos']: assert re.search(rf'^{c["id"]}:', esq, re.M) and all(len(x) == 5 for x in c['c']), c['id']
-for t in j['temas']: assert all(len(r) == 4 and r[0] in ('fede', 'norma') for r in t['r']), t['id']
+for t in j['temas']: assert all(len(r) == 4 and r[0] in ('fede', 'ok', 'norma') for r in t['r']), t['id']
 h = (A / 'plantilla.html').read_text().replace('%%LOGO%%', svg).replace('%%TITULO%%', j['titulo'].split(':')[0]).replace('%%ESQUEMAS%%', esq).replace('%%DATOS%%', json.dumps(j, ensure_ascii=False).replace('</', '<\\/'))
 assert '%%' not in h; (A / 'index.html').write_text(h)
-m = [f"# {j['titulo']}", f"\nGenerado por `construir.py` desde `reglas.json` ({j['fecha']}). No editar a mano.\n", j['idea'], '\n## Pasos'] + [f'{i}. **{p[0]}.** {p[1]} Puerta: {p[2]}.' for i, p in enumerate(j['pasos'], 1)]
-for c in j['casos']: m += [f"\n## Caso: {c['t']} ({c['g'].lower()}, {c['e']})", f"- Reconocer: {c['rec']}", f"- Reparto: {c['rep']}"] + [f'- {x[0]}. {x[1]}: {x[2]} ({x[3]}; φ {x[4]})' for x in c['c']] + [f"- Fatiga: {c['fat']}", f"- Cuidado: {c['ojo']}"]
+m = [f"# {j['titulo']}", f"\nGenerado por `construir.py` desde `reglas.json` ({j['fecha']}). No editar a mano.\n", j['idea'], '\n## Flujo'] + [f'{i}. **{e[0]}: {e[1].lower()}.** {e[2]} Para pasar: {e[3]}. Vuelve atrás si: {e[4]}.' for i, e in enumerate(j['flujo'], 1)] + ['\n## Factores'] + [f'- **{e[0]}** ({e[1]}): {e[2]}. {e[3]}.' for e in j['factores']] + ['\n## Cálculo, paso a paso'] + [f'{i}. **{p[0]}.** {p[1]} Puerta: {p[2]}.' for i, p in enumerate(j['pasos'], 1)]
+for c in j['casos']: m += [f"\n## Caso: {c['t']} ({c['g'].lower()}, {c['e']})", f"- Reconocer: {c['rec']}", f"- Reparto: {c['rep']}", f"- Dimensionar: {c['dim']}"] + [f'- {x[0]}. {x[1]}: {x[2]} ({x[3]}; φ {x[4]})' for x in c['c']] + [f"- Fatiga: {c['fat']}", f"- Cuidado: {c['ojo']}"]
 for t in j['temas']: m += [f"\n## {t['t']}"] + [f"- **{t['id']}-{i}** {r[1]} Motivo: {r[2]} Fuente: {r[3]}." for i, r in enumerate(t['r'], 1)]
 m += ['\n## Por definir'] + [f'- **{d[0]}. {d[2]}.** {d[3]} Propuesta: {d[4]}' for d in j['definir']]
-(A / 'reglas.md').write_text('\n'.join(m) + '\n'); print(len(ids), 'reglas,', len(j['casos']), 'casos,', npt, 'por definir,', len(h) // 1024, 'KB')
+(A.parents[1] / 'plugin/skills/verificacion-analitica/reglas.md').write_text('\n'.join(m) + '\n'); print(len(ids), 'reglas,', len(j['casos']), 'casos,', npt, 'por definir,', len(h) // 1024, 'KB')

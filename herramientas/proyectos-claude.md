@@ -23,7 +23,7 @@ Niveles: departamento (normas) > proyecto > subproyecto (un responsable) > perso
 
 Al empezar cualquier tarea: identificá el subproyecto y leé su CLAUDE.md, ESTADO.md (handoff maestro), DECISIONES.md, DESCARTES.md, supuestos.csv y el último handoff; después la skill inicio-tarea (todas las preguntas juntas y numeradas). No propongas nada que figure en DESCARTES.md sin un dato nuevo. Al cerrar: skill handoff (actualiza el registro, commit en la rama del hilo y PR).
 
-Skills del plugin: memoria-calculo, verificacion-uniones, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
+Skills del plugin: memoria-calculo, verificacion-analitica, solidworks-diseno-jerarquico, solidworks-macros-tablas, estudio-alternativas, lectura-normas, artefacto-ingenieria. Revisión independiente: agente revisor-independiente.
 
 Archivos de trabajo (CAD, RISA, IDEA, STEP, PDF, bibliografía): Google Drive. El repo guarda el registro, las memorias y la fuente de los artefactos.
 

@@ -1,4 +1,4 @@
-"""Ejemplo de la skill verificacion-uniones: grupo de bulones del empalme del riel HEB 120 (cubrejunta del alma).
+"""Ejemplo de la skill verificacion-analitica: grupo de bulones del empalme del riel HEB 120 (cubrejunta del alma).
 
 Datos: geometría y esfuerzos de la memoria UA-4 (proyectos/nomade/scrapper/memorias/puente/uniones/UA4-empalme-BPJ).
 Un solo estado de carga (el de mayor corte en la junta). Unidades: kN, mm, MPa.
