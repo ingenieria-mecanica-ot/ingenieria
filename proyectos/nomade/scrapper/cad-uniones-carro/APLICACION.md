@@ -1,6 +1,6 @@
 # Carro del redler: método de croquis aplicado a las chapas de unión
 
-28 dic 2026. Solo en la copia local `C:\ingenieria\carro-uniones-20261228\V_Actual`. La versión de producción en G: no se tocó.
+28 dic 2026. Pasado a `V_Actual` de G: el mismo día a las 17:23. Pase y controles: `MECANISMO.md`.
 
 ## Qué cambió
 
@@ -92,6 +92,6 @@ Carro completo, seis configuraciones, comparado con la copia previa al cambio (`
 
 ## Pendiente
 
-- Pasar a G:. Aprobado por Fede; falta resolver antes la configuración que usa el puente: `MECANISMO.md`.
+- Rehacer los STEP viejos: lista en `MECANISMO.md`.
 - N4 y N1: quitarlos o no, a la espera de Fede.
 - Tapa superior única, antivuelco y las 5 chapas TT sin convertir: van con la testera nueva, en otro hilo.

@@ -2,6 +2,8 @@
 
 28 dic 2026. Pasado a `V_Actual` de G:. El tope y la tolva solo cambiaron `10.04 - Carro Redler.SLDASM`; las rutas, otros 5 ensambles. No se tocó ninguna pieza ni medida.
 
+**Actualización, 28 dic a la tarde.** Se quitaron las configuraciones de posición. El tope de 25,54° a 35,62° pasó a «Pistones» y «Tensores» tiene el suyo: `../cad-uniones-carro/MECANISMO.md`. Lo que sigue describe el archivo de la mañana. Sus «0 choques» son entre subensambles.
+
 ## Qué estaba mal
 
 - **Redler.** El archivo abre en «Recorrido». Ahí la relación «Cilindro - límites de carrera» estaba suprimida, así que giraba sin tope.
