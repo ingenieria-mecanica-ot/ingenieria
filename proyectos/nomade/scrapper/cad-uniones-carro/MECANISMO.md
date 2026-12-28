@@ -55,16 +55,16 @@ Apertura de «Pistones» en solo lectura, 28 dic a la tarde, alternando los arch
 | Carro de ahora, desde G: (2 pasadas) | 59,1 y 48,0 | 4,6 y 4,5 |
 
 - Quitar las configuraciones de posición casi no cambia la apertura: 1,8 s.
-- El carro abre más lento que a la mañana, entre 11 y 23 s más en disco local (39 a 49 s en todas las pasadas). La causa probable son los croquis maestros y las relaciones en contexto de las chapas. **Sin comprobar.**
+- El carro abre más lento que a la mañana, entre 11 y 23 s más en disco local (39 a 49 s en todas las pasadas). La causa probable son los croquis maestros y las relaciones en contexto de las chapas. **Sin comprobar:** Fede aceptó estos tiempos el 28 dic y la búsqueda se frenó.
 
 ## STEP
 
 Ninguno salía de una configuración de posición. Los dos del conjunto son «Pistones V8» y «Tensores V8», y los demás son nudos sueltos. Para sacar un STEP en otra posición: arrastrar hasta ahí y exportar. Para la nominal, activar «Redler - ángulo fijo 30°».
 
-**Quedaron viejos (no se rehicieron):**
+**Quedaron viejos (los vuelve a sacar Fede):**
 - Conjuntos «10.04 - Carro Redler - Pistones V8» y «10.04 - Carro Redler - Tensores V8».
 - Nudos con chapas de forma distinta: NC-08 y UC-01 y UC-02 (TT14), NC-17 (EN11) y UC-03 (TT9, TT10 y TT14). También `Nudos Carro.zip`, que los contiene.
-- NC-16 incluye N3: si se sacó del lateral izquierdo, también es viejo. Sin comprobar.
+- NC-16 incluye N3, pero es el del lateral de x = +612,5, que no cambió: sigue vigente (posición leída del STEP).
 - NC-14 lleva EN1, EN2, EN3, EN4, EN6 y EN14, con la misma forma. Los demás nudos no tienen chapas cambiadas.
 
 ## Puente
