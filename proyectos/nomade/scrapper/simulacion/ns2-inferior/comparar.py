@@ -64,7 +64,7 @@ def corte(k, q):
 def cargas(d, lc, n, modo):
     p = d['N'][n]; A = np.array([[0, 0, np.sign(p[2])], [0, 1, 0], [-np.sign(p[0]), 0, 0]]); det = round(np.linalg.det(A)); q = np.zeros(N); lib = None; P = {}
     for b in ND.barras_en(d, n):
-        g = 'RUEDA' if b['set'].startswith('RIGID') else max(DIR, key=lambda k: np.dot(DIR[k], A @ b['dir'])); assert (g == 'RUEDA' or np.dot(DIR[g], A @ b['dir']) > .995) and g not in P; P[g] = 1      # RUEDA: carro sobre el nudo
+        g = max(DIR, key=lambda k: np.dot(DIR[k], A @ b['dir'])); assert np.dot(DIR[g], A @ b['dir']) > .995 and g not in P; P[g] = 1
         v = d['E'][(lc, b['m'], b['e'])]; x, y, zz = b['ejes']; s = -1 if b['e'] == 'I' else 1; f = s * (v[0] * x + v[1] * y + v[2] * zz); M = s * (v[3] * x + v[4] * y + v[5] * zz)
         f = A @ f * 1e3; M = det * A @ M * 1e6 * (0 if modo == 'sin M' and g in DIAG else 1)
         if g == 'RIEL_L': lib = np.r_[f, M]; continue

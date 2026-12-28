@@ -16,7 +16,26 @@ VB = .75 * .60 * B.FU_F24 * 6.35                                         # N/mm:
 
 def nudos(E):
     ns = [n for n, p in E[0][2]['N'].items() if datos.es_nudo(p) and len(C.ND.barras_en(E[0][2], n)) >= 7]; assert len(ns) == 4, len(ns)
-    CA.POS_N.update({n: E[0][2]['N'][n] for n in ns}); return ns
+    DIRECTOS.update(id(e[2]) for e in E if not e[1]); CA.POS_N.update({n: E[0][2]['N'][n] for n in ns}); return ns
+
+
+car = C.cargas; DIRECTOS = set()
+
+
+def cargas(d, lc, n, modo):
+    """La rueda del carro sobre el nudo (barra RIGID) sale del equilibrio con las siete barras de RISA: vale tambien en los estados reflejados. Sin rueda queda la carga nodal del modelo (menos de 0.6 kN: peso de chapas)."""
+    bs = C.ND.barras_en; C.ND.barras_en = lambda d, n: [b for b in bs(d, n) if not b['set'].startswith('RIGID')]
+    try: q, lib, A, sx = car(d, lc, n, modo); qm, lm = (q, lib) if modo == 'con M' else car(d, lc, n, 'con M')[:2]
+    finally: C.ND.barras_en = bs
+    f, m = lm[:3].copy(), lm[3:].copy(); a = 6 * C.ORD.index('RUEDA')
+    for i, g in enumerate(C.ORD):
+        if i != a // 6: f += qm[6 * i:6 * i + 3]; m += qm[6 * i + 3:6 * i + 6] + np.cross(C.SEC[g]['centro'], qm[6 * i:6 * i + 3])
+    q[a:a + 3] = -f; q[a + 3:a + 6] = -m + np.cross(C.SEC['RUEDA']['centro'], f)
+    r = [b for b in bs(d, n) if b['set'].startswith('RIGID')]
+    if r and (lc, r[0]['m'], r[0]['e']) in d['E']:                       # estado directo: contra la barra de RISA
+        F = A @ C.ND.extremo(d, lc, r[0])[1] * 1e3; assert abs(F + f).max() < 600, (n, lc, F, f)
+    elif id(d) in DIRECTOS: assert not r and abs(f).max() < 600, (n, lc, f)      # en los reflejados la rueda no figura como barra: se la ve aca
+    return q, lib, A, sx
 
 
 def recto(n):
@@ -55,5 +74,5 @@ def eval_mem(T, d, lc, n, cs):
     r = ev(T, d, lc, n, cs); r.update({w[2:] + e: dict(dcr=0.) for w in OTROS for e in ('.filete', '.base')}); return r      # 0: la memoria no los verifica
 
 
-C.TP.eval_nudo = eval_mem; C.nudos, C.eval_fea, C.a_norma = nudos, eval_fea, a_norma
+C.TP.eval_nudo = eval_mem; C.nudos, C.eval_fea, C.a_norma, C.cargas = nudos, eval_fea, a_norma, cargas
 if __name__ == '__main__': C.main()

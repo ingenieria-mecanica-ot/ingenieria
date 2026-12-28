@@ -10,6 +10,16 @@
 
 El puente no se cambia (D-140): esto solo informa.
 
+**Con las corridas vigentes, RISA V26 (D-154), la conclusión no cambia.** Las tablas de abajo son con V24. La misma cuenta con las 14 corridas V26 (`resultados/cmp_c_v26.json`, malla fina) da, sin momentos en las diagonales:
+
+| | V24 | V26 |
+|---|---|---|
+| Mayor uso: pared del larguero bajo la chapa de la diagonal, con el momento | 0.63 | 0.62 |
+| Ídem, con las fuerzas de la memoria | 0.61 | 0.60 |
+| Mayor uso de fatiga leído, cordón por separado | 0.51 | 0.51 |
+
+De los usos mayores que 0.2, el FEA sube como máximo 0.01 y baja como máximo 0.024.
+
 ## 1. Corrida
 Criterio de lectura fijado antes de correr: `LECTURA.md`. Code_Aster 17.4.22, tetraedros de 10 nodos y prismas en las barras, 48 cargas unitarias por malla. Esfuerzos: las 14 corridas de RISA V24, 16 nudos, todas las combinaciones con caso de carga de la memoria. Cada uso sale de una sola combinación.
 
@@ -27,8 +37,8 @@ El tamaño baja 1.41 veces entre una malla y la siguiente.
 | Reacción contra la carga unitaria | — | 0.01 % |
 | Fuerza de los cordones de cada pieza contra su carga unitaria | 2 % | 0.07 % o menos |
 | Reacción contra RISA | 2 % | Cumple salvo 12 casos (8 de Tensores y 4 de Pistón, sobre unos 10 900 por variante), de 2 a 3.5 %. Son fuerzas de 0.2 kN con error de 5 a 7 N. La reacción depende del equilibrio, no de la malla ni del cateto |
-| Malla media contra fina, usos mayores que 0.2 | 5 % | 0.1 % en el mayor uso de resistencia (pared, 0.814); 1.2 % en el peor de resistencia (pared de la columna con momento); 3.2 % en el peor de fatiga con momentos (0.223 a 0.230) |
-| Extrapolación al tamaño cero | — | No se puede ajustar el orden. El mayor uso (pared, 0.814) y el mayor por grupo en cordones (0.571) no cambian al refinar. El mayor por separado da 0.967, 0.966 y 0.957: el cambio crece al refinar, así que ese valor no está convergido; con orden 1 iría a 0.94, sólo indicativo |
+| Malla media contra fina, usos mayores que 0.2 | 5 % | 0.1 % en el mayor uso de resistencia (pared con el momento, 0.633); 1.0 % en el peor de resistencia (cordones de la chapa de la cruz horizontal con la transversal); 3.2 % en el peor de fatiga con momentos (0.223 a 0.230) |
+| Extrapolación al tamaño cero | — | No se puede ajustar el orden. El mayor uso (pared con el momento, 0.633) y el mayor por grupo en cordones (0.571) no cambian al refinar. El mayor por separado da 0.967, 0.966 y 0.957: el cambio crece al refinar, así que ese valor no está convergido; con orden 1 iría a 0.94, sólo indicativo |
 | Superposiciones y uniones repetidas | 0 | 0 caras con más de dos elementos; volumen encerrado igual a la suma de elementos |
 | Área pegada de cada cordón | Igual en las tres mallas | Cumple (lista en la salida de `mesh.py`) |
 | Forma: jacobiano, colapso, estiramiento y diedros en los cordones de la malla fina | Límites de `../CRITERIOS.md` | Cumple |
