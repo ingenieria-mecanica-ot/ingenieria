@@ -1,7 +1,7 @@
 """Cargas del puente integrado RISA V26 (Tensores y Pistón, 7 posiciones del carro cada una).
 Lee los .txt de RISA tal como salen (Drive 10.03-Scrapper/RISA/V26_Tensores y V26_Piston) y deja, con el mismo formato que las tablas de V19:
 - carro.json   {corrida: {mem, coord, E: {M508..M511: {lc: {I: [V, H_long, H_trans, ...], J: [...]}}}}}
-  Los rígidos de rueda se reconocen por geometría (Y 2300 -> 2200, Z ±750) y se guardan con el nombre de V19:
+  Los rígidos de rueda se reconocen por geometría (Y 2336 -> 2200, Z ±750) y se guardan con el nombre de V19:
   M508 = X−1250 Z+750 · M509 = X−1250 Z−750 · M510 = X+1250 Z−750 · M511 = X+1250 Z+750.
 - puente.json  {corrida: {coord, R: {nudo: {lc: [X, Y, Z]}}}}   reacciones de los 4 apoyos
 - heb.json     {corrida: {barra: {xyzI, xyzJ, F: {lc: [[N, Vy, Vz, T, My, Mz] x5]}}}}  set 1_Larguero HEB120
@@ -11,10 +11,10 @@ from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__))
 
 def leer(f):
-    pos, var = os.path.basename(f)[:-4].split(' - V26 ')
+    pos, var = os.path.basename(f).removesuffix('.txt.xz').split(' - V26 ')
     coord, mem, apo, R, E, heb, F = {}, {}, [], {}, {}, {}, {}
     lc = m = wh = None
-    with open(f, encoding='latin-1') as h:
+    with lzma.open(f, 'rt', encoding='latin-1') as h:
         for r in csv.reader(h, quotechar="'"):
             n = len(r)
             if n == 7 and r[1].startswith('N'):
@@ -31,7 +31,7 @@ def leer(f):
                     for b, (i, j, s) in mem.items():
                         if s.startswith('RIGID') and i in coord and j in coord:
                             p, q = coord[i], coord[j]
-                            if abs(p[1] - 2300) < .1 and abs(q[1] - 2200) < .1 and p[0] == q[0] and p[2] == q[2] and abs(abs(p[2]) - 750) < .1: wh[b] = p
+                            if abs(p[1] - 2336) < .5 and abs(q[1] - 2200) < .1 and p[0] == q[0] and p[2] == q[2] and abs(abs(p[2]) - 750) < .1: wh[b] = p
                     xm = sum(p[0] for p in wh.values()) / 4
                     assert len(wh) == 4, (f, wh)
                     wh = {b: {(-1, 1): 'M508', (-1, -1): 'M509', (1, -1): 'M510', (1, 1): 'M511'}[(1 if p[0] > xm else -1, 1 if p[2] > 0 else -1)] for b, p in wh.items()}
@@ -46,7 +46,7 @@ def leer(f):
             {b: dict(xyzI=coord[mem[b][0]], xyzJ=coord[mem[b][1]], F={l: [v[x] for x in '12345'] for l, v in F[b].items()}) for b in F})
 
 if __name__ == '__main__':
-    fs = sorted(glob.glob(os.path.join(sys.argv[1], 'V26_*', '*.txt')))
+    fs = sorted(glob.glob(os.path.join(sys.argv[1], 'V26_[TP]*', '*.txt.xz')))
     assert len(fs) == 14, len(fs)
     with Pool(7) as p: res = p.map(leer, fs, chunksize=1)
     for i, nom in ((1, 'carro'), (2, 'puente')): json.dump({r[0]: r[i] for r in res}, open(f'{H}/{nom}.json', 'w'), ensure_ascii=False)

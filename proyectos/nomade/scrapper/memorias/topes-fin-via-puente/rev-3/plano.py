@@ -37,10 +37,10 @@ __UNI__
 \sgcota{-120,-38.1}{120,-38.1}{-1.7}{240}
 \sgcota{-210,-38.1}{210,-38.1}{-2.5}{420}
 \sgcota{90,49.9}{150,49.9}{0.9}{60}
-\sgcota{154,285}{186,285}{0.6}{31,75}
+\sgcota{154,285}{186,285}{0.6}{31.75}
 \sgcota{0,285}{154,285}{1.4}{154}
 \sgcota{186,285}{186,0}{0.6}{285}
-\sgcota{210,0}{210,-38.1}{0.5}{38,1}
+\sgcota{210,0}{210,-38.1}{0.5}{38.1}
 \draw[ext] (141,5) -- (175,-60) node[rotulo pieza, below] {3};
 \draw[ext] (130,40) -- (120,120) node[rotulo pieza, above] {2};
 \draw[ext] (-170,-20) -- (-200,-70) node[rotulo pieza, below] {1};
@@ -63,7 +63,7 @@ __UNI__
 \sgcota{380,285}{500,285}{0.7}{120}
 \sgcota{500,0}{500,225}{-1.2}{225}
 \sgcota{500,225}{500,285}{-1.2}{60}
-\sgcota{500,285}{576.2,285}{1.5}{76,2}
+\sgcota{500,285}{576.2,285}{1.5}{76.2}
 \draw[ext] (300,60) -- (260,330) node[rotulo pieza, above] {4};
 \draw[ext] (540,255) -- (570,180) node[rotulo pieza, below right] {5};
 \node[font=\scriptsize, anchor=north west, align=left] at (0,-130) {Extremo del riel a la izquierda; la testera llega desde la derecha.};
@@ -81,7 +81,7 @@ __UNI__
   \foreach \x in {60,440}{ \draw[sg/visible, fill=white] (\x,\s*120) circle (16); \draw[sg/fina] (\x,\s*120) circle (10); }
 }
 \sgcota{0,210}{500,210}{0.7}{500}
-\sgcota{500,210}{576.2,210}{0.7}{76,2}
+\sgcota{500,210}{576.2,210}{0.7}{76.2}
 \sgcota{576.2,110}{576.2,210}{-0.7}{100}
 \sgcota{576.2,-210}{576.2,210}{-1.0}{420}
 \node[font=\scriptsize, rotate=90] at (-80,0) {extremo del riel};
@@ -105,10 +105,10 @@ __UNI__
 2. La barra apoya en el ala del riel por su arista interior y en el borde exterior del calce. Caras de contacto cepilladas y desengrasadas en cada montaje.\\
 3. La cara del taco queda a 781\,mm o más del extremo del riel (la rueda a 1000\,mm o más del extremo, D-TR33). Libre bajo el patín: 60\,mm o más. El taco apoya de 140 a 200\,mm sobre el riel (D-TR59).\\
 4. Soldaduras con proceso MIG/MAG, mezcla argón--CO\textsubscript{2} y alambre clase 70; calidad K3 con inspección visual (D-TR41).\\
-5. Perfil del riel según DIN 536-1, dibujado simplificado. Verificación: memoria topes-fin-via-puente Rev. 0 (gobierna la tuerca entera sobre la rosca, 0,98, y el bulón a rotura, 0,94). Cotas en mm.};
+5. Perfil del riel según DIN 536-1, dibujado simplificado. Verificación: memoria topes-fin-via-puente Rev. 1 (gobierna la tuerca entera sobre la rosca, 0.98, y el bulón a rotura, 0.94). Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
-\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de vía del puente}\\Scrapper · vía del puente · Memoria topes-fin-via-puente Rev. 0\\Rev. 0 · 22 dic 2026 · Escalas indicadas · A3};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de vía del puente}\\Scrapper · vía del puente · Memoria topes-fin-via-puente Rev. 1\\Rev. 1 · 28 dic 2026 · Escalas indicadas · A3};
 \end{tikzpicture}
 \end{document}
 """

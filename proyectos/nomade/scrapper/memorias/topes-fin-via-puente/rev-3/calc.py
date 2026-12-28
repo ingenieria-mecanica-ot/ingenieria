@@ -1,7 +1,7 @@
 """Memoria del tope de fin de vía del puente, formato C (D-89, D-95, D-96): tope abulonado a fricción sobre el patín del
 riel A75, sin agujerear el riel (concepto A, D-TR13). Cargas ISO 5049-1 (§3.3.4 bloqueo, caso III); bulones pretensados ISO §6.3
 (tablas 12 a 16); resistencias AISC 360-22 LRFD (D-98): F11, J2.4, J3.10, J4.2, J7. Material IRAM-IAS U 500-503 tabla 1.
-Cargas: reacciones Y de RISA V22 (D-TR31) de _cargas-v22/puente.json, divididas por ν.
+Cargas: reacciones Y de RISA V26 (D-TR31) de _cargas-v26/puente.json, divididas por ν.
 Unidades: N, mm, MPa. Uso: python3 calc.py"""
 import sys, json, math
 from pathlib import Path
@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 import fc
 from fc import fm, paso, chequeo, al, portada, documento
 # ---------------- cargas: ruedas sin ν (casos I, II y servicio)
-RX = {p: {lc: {n: q['R'][n][lc] for n in q['R']} for lc in q['R']['N1']} for p, q in json.load(open(HERE.parents[1] / '_cargas-v22/puente.json')).items()}
+RX = {p: {lc: {n: q['R'][n][lc] for n in q['R']} for lc in q['R']['N1']} for p, q in json.load(open(HERE.parents[1] / '_cargas-v26/puente.json')).items()}
 CASO = {**{lc: ('I', 1.5) for lc in range(8, 18)}, **{lc: ('II', 1.33) for lc in (*range(18, 54), *range(97, 133))}, **{lc: ('III', 1.2) for lc in range(54, 69)}, **{lc: ('S', 1.0) for lc in (94, 95, 96)}}
 RIEL = {'x+': ('N1', 'N393'), 'x−': ('N2', 'N392')}
 PR = None
@@ -284,7 +284,8 @@ tx.append(r"""\section{Objeto, alcance y revisiones}
 Se verifica el tope de fin de vía del puente: detiene la testera si el puente llega al extremo del riel A75 con los motores andando. Va abulonado a fricción sobre el patín del riel, sin agujerearlo (concepto A, decisión interna D-TR13). Hay uno por riel, en cada extremo de la vía.
 
 Cada tope tiene una placa base de 1½″ bajo el patín, dos barras de 60 × 1½″ sobre el patín (una a cada lado del hongo), cuatro bulones M20 10.9 pretensados que aprietan barras y placa contra el patín, dos postes de 1¼″ soldados a la placa base y un taco de 3″ en cada poste, contra las almas de la testera.
-\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
@@ -359,7 +360,7 @@ Verifica: la mayor relación es """ + fm(max(CH[GOB][1], CH[GOB][4] or 0), 2) + 
 \section{Demanda}
 """)
 tx.append(paso('Carga de las 2 ruedas de un riel', al(r"P=\frac{R_{Y,1}+R_{Y,2}}{\nu}", r"P=\boxed{" + kN(PR['P'] * 1e3) + "}"),
-               'Modelo estructural RISA V22; ' + LCN + '; criterio C-3', 'La mayor suma de un riel en todos los casos, sin $\\nu$.'))
+               'Modelo estructural RISA V26; ' + LCN + '; criterio C-3', 'La mayor suma de un riel en todos los casos, sin $\\nu$.'))
 tx.append(paso('Fuerza del tope', al(r"F=\mu\,P", r"F=0{,}25\cdot" + kN(PR['P'] * 1e3), r"F=\boxed{" + kN(F) + "}"),
                'ISO 5049-1 §3.3.4; criterios C-1 y C-2', 'Las 2 ruedas del riel patinan contra el tope.'))
 tx.append(paso('Vuelco del tope', al(r"M=F\,y_C", r"M=" + kN(F) + r"\cdot" + fm(Y_C, 0) + r"\,\mathrm{mm}", r"M=\boxed{" + fm(M_T / 1e6, 2) + r"\,\mathrm{kN\,m}}"),
@@ -430,6 +431,6 @@ Bulones cabeza abajo, tuerca sobre la barra; apriete con llave dinamométrica a 
 porta = portada([(c[0], c[1]) for c in CH], GOB, [('Cargas', 'ISO 5049-1:1994: cargas y combinaciones'), ('Rige', 'AISC 360-22 (LRFD)'), ('Control', 'ISO 5049-1:1994 §6.3')],
                 'memorias/topes-fin-via-puente/rev-3/calc.py', 'S-053 (posición lateral de las almas de la testera).')
 vals = dict(titulo='Tope de fin de vía del puente', subtitulo='Scrapper · tope abulonado a fricción sobre el patín del riel A75',
-            titulo_corto='Tope de fin de vía del puente', rev='0', fecha='22 de diciembre de 2026')
+            titulo_corto='Tope de fin de vía del puente', rev='1', fecha='28 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-via-puente', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

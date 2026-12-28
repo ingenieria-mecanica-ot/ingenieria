@@ -1,17 +1,17 @@
 """Memoria de potencia de traslación del carro del redler, formato C (D-89, D-95, D-96, D-TR16).
-Cargas: RISA V22, 4 vínculos de rueda M508–M511 (_cargas-v22), divididas por ν.
+Cargas: RISA V26, 4 vínculos de rueda M508–M511 (_cargas-v26), divididas por ν.
 Criterio D-TR17: el carro está quieto mientras el redler excava. La traslación son las combinaciones de RISA con la
 inercia del carro (BLC 15): I-2 (LC 14–15) y II-2 (LC 42–45). La excavación (I-1, LC 8–13; II-1, LC 18–41) la toman
 los frenos con el carro quieto.
 Normas leídas el 14 dic 2026: ISO 5049-1:1994 §3.1.7, §3.2.5 b), §3.3.4, §5.3; FEM 2.131/2.132 (1997) §2-2.3.4, T.2-5.1.3.
-Uso: python3 ../../_cargas-v22/extraer_v22.py (una vez) ; python3 calc.py"""
+Uso: python3 ../../_cargas-v26/extraer_v26.py (una vez) ; python3 calc.py"""
 import sys, json, math
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, pc, paso, chequeo, al, portada, documento
 
-C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
+C = json.load(open(HERE.parents[1] / '_cargas-v26/carro.json'))
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33   # 97–132: casos II con rozamiento (−BLC 41)
 B = ('M508', 'M509', 'M510', 'M511')
 LADO_MAS, LADO_MENOS = ('M508', 'M511'), ('M509', 'M510')       # z = +750 y z = −750 en RISA
@@ -226,7 +226,8 @@ El carro está quieto mientras el redler excava (decisión interna D-TR17). Por 
 \textbf{Fuera del alcance:} diseño interno de la caja reductora (solo se controla su selección en el catálogo), rodamientos y eje (comerciales); variador; rueda--riel y pestañas (memoria propia); topes del carro.
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 22 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -234,7 +235,7 @@ El carro está quieto mientras el redler excava (decisión interna D-TR17). Por 
 Norma o documento & Uso & Estado\\\midrule
 ISO 5049-1:1994 & §3.2.5 b): resistencia a la traslación $\mu_t=0{,}03$; §3.3.4: adherencia rueda--riel $\mu=0{,}25$; §3.1.7: inclinación; §5.3: factores $\nu$ & Rige\\
 FEM 2.131/2.132 (1997) & T.2-5.1.3: casos de carga del mecanismo de traslación; 2-2.3.4: adherencia $\mu=0{,}20$ & Control\\
-RISA-3D V22 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (7 posiciones, variantes Tensores y Pistón), ya $\times\nu$ & Modelo estructural\\\bottomrule
+RISA-3D V26 & Fuerzas en los 4 vínculos de rueda M508--M511, 14 corridas (7 posiciones, variantes Tensores y Pistón), ya $\times\nu$ & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo} (decisiones internas D-TR18 y D-TR22):
@@ -342,7 +343,7 @@ Excavación, caso I & I-1 (LC 8--13) & Pesos, excavación (BLC 6--8) e inercia Z
 Excavación, caso II & II-1 (LC 18--41; con rozamiento cinta--puente, LC 97--120) & Pesos, excavación anormal (BLC 9--14), traslación del puente & Frenos\\
 \bottomrule
 \end{tabularx}\end{center}
-{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 14 corridas de V22 (7 posiciones, variantes Tensores y Pistón, 20 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) es nula en estas corridas (Decisión interna D-CR7).}
+{\footnotesize Fuente: tablas de combinaciones de los reportes RISA. Se leen las 14 corridas de V26 (7 posiciones, variantes Tensores y Pistón, 28 dic 2026). LC 18--53 ya incluyen $+1{,}33\cdot$BLC 41 y LC 97--132 son las mismas combinaciones con $-1{,}33\cdot$BLC 41. Las combinaciones del caso III (choques, LC 54--68) no son demanda del motor (decisión interna D-TR11); la punta del redler apoyada (BLC 25, LC 54, 55, 89 y 90) es nula en estas corridas (Decisión interna D-CR7).}
 
 \subsection{Fuerza de traslación}
 """ + paso('Suma de cortes en X', al(r"\Sigma V_X=\frac{\left|\sum V_{X,i}\right|}{\nu}", r"\Sigma V_X=" + r"\boxed{" + fm(GT['SX'], 2) + r"\kN}"),
@@ -477,7 +478,7 @@ Modelo & $i$ & $n_2$ [rpm] & $v_{50}$ [m/min] & Hz a 20\,m/min & $M_2$ [N\,m] & 
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
 \item ISO 5049-1:1994. Mobile equipment for continuous handling of bulk materials. Part 1: Rules for the design of steel structures. §3.1.7, §3.2.5 b), §3.3.4, §5.3.
 \item FEM 2.131/2.132 (1997). Rules for the design of mobile equipment for continuous handling of bulk materials. §2-2.3.4, tabla T.2-5.1.3 (control).
-\item Modelo estructural RISA-3D V22: reportes de las 7 posiciones, variantes Tensores y Pistón, vínculos M508--M511.
+\item Modelo estructural RISA-3D V26: reportes de las 7 posiciones, variantes Tensores y Pistón, vínculos M508--M511.
 \item Lentax, catálogo 622 (motorreductores compactos a engranajes, eje hueco), edición 28-10-2022: págs. 10, 13 y 30.
 \item Fabricante: Demag, bloque de rueda DRS 200 (diámetro de rueda 200\,mm).
 \item Lentax, catálogo 320 (frenos de motor): a consultar para el par del freno (S-C07).
@@ -497,9 +498,9 @@ S-C07 & Par del freno ($\ge$""" + fm(L2['mb'], 1) + r"""\,N\,m en el motor) y pa
 """)
 
 porta = portada([(c[0], c[1]) for c in chk], gob,
-                [('Cargas', 'RISA-3D V22, dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
+                [('Cargas', 'RISA-3D V26, dividido por $\\nu$'), ('Norma', 'ISO 5049-1:1994 (rige); FEM 2.131/2.132 (control)')],
                 'memorias/potencia-traslacion-carro/rev-0/calc.py', SUPS)
 vals = dict(titulo='Potencia de traslación del carro del redler', subtitulo='Scrapper · ruedas motrices, retención y motor',
-            titulo_corto='Potencia de traslación del carro', rev='0', fecha='22 de diciembre de 2026', clave='')
+            titulo_corto='Potencia de traslación del carro', rev='1', fecha='28 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-potencia-traslacion-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

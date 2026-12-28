@@ -1,6 +1,6 @@
 """Memoria de los topes laterales de la barra de rodadura del carro: cuadrado 5/8" x 200 soldado al ala del HEB 120 con
 doble bisel (K) de 6,5 mm por lado, enrasado del lado de la barra, y filete en las puntas (D-TR39). Formato C (D-89,
-D-95, D-96). Empuje lateral H = |V_Z| de RISA V22 (D-TR31) + giro de traslación del carro (D-TR22), repartido a lo largo
+D-95, D-96). Empuje lateral H = |V_Z| de RISA V26 (D-TR31) + giro de traslación del carro (D-TR22), repartido a lo largo
 del tope y aplicado en su borde superior (D-TR35). Estática AISC 360-22 J2.5 y J4.1 (rige, D-98) e ISO 5049-1 §6.1 y tablas
 6 y 10 (control); fatiga ISO 5049-1 §7, caso I, tablas 18 (caso 351, K3), 21 y 24. Unidades: N, mm, MPa. Uso: python3 calc.py"""
 import sys, json, math
@@ -72,10 +72,10 @@ CORTE = r"""\begin{tikzpicture}[x=1.05mm,y=1.05mm,font=\footnotesize]
  \fill[black] (\s*44,0) -- (\s*50.5,6.5) -- (\s*52.5,0) -- cycle; \fill[black] (\s*41.1,0) -- (\s*34.6,6.5) -- (\s*34.6,0) -- cycle;
  \draw (\s*34.6,0) -- (\s*34.6,15.9) -- (\s*50.5,15.9) -- (\s*50.5,6.5);}
 \draw[<->] (28.6,22) -- (34.6,22) node[midway,above] {6};
-\draw[<->] (34.6,-15) -- (50.5,-15) node[midway,below] {15,9};
-\draw[<->] (57,0) -- (57,15.9) node[midway,right] {15,9};
+\draw[<->] (34.6,-15) -- (50.5,-15) node[midway,below] {15.9};
+\draw[<->] (57,0) -- (57,15.9) node[midway,right] {15.9};
 \draw[->,thick,red] (22,15.9) -- (34.6,15.9) node[pos=0,left] {$H$};
-\node[above] at (52.5,16.5) {K 2 × 6,5; talón 2,9};
+\node[above] at (52.5,16.5) {K 2 × 6.5; talón 2.9};
 \end{tikzpicture}"""
 PLANTA = r"""\begin{tikzpicture}[x=0.55mm,y=0.55mm,font=\footnotesize]
 \fill[gray!35] (-20,-28.6) rectangle (240,28.6); \draw (-20,-28.6) -- (240,-28.6) (-20,28.6) -- (240,28.6); \node at (230,0) {barra};
@@ -113,11 +113,12 @@ Fuera del alcance: la fatiga del ala del HEB en el extremo de cada tope (ISO 504
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
 0 & 2 dic 2026 & Emisión\\
 1 & 8 dic 2026 & Emisión\\
-2 & 22 dic 2026 & Emisión con cargas RISA V22\\\bottomrule\end{tabular}\end{center}
+2 & 22 dic 2026 & Emisión con cargas RISA V22\\
+3 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR61); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones tal como las reporta RISA V26, ya multiplicadas por $\nu$ (Decisión interna D-65, D-TR70); soldadura §6.1, tablas 6 y 10; fatiga §7, tablas 18, 21 y 24\\
 AISC 360-22 & Resistencia: J2.5 (bisel de penetración parcial), t.J2.1 (garganta efectiva), t.J2.3 (garganta mínima), J4.1 (metal base) y F11 (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24 laminado del tope y del ala (Decisión interna D-78, D-94)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
@@ -174,7 +175,7 @@ Verificación & Combinación & Demanda & Capacidad & DCR & FS & \\\midrule
 \section{Demanda}
 """]
 tx.append(paso('Empuje lateral, estática', al(r"H=|V_Z|+\nu\,H_g", r"H=" + kN(ST['Hr']) + "+" + fm(ST['nu'], 2) + r"\cdot" + kN(ST['hg']), r"H=\boxed{" + kN(ST['H']) + r"}\quad(H/\nu=" + kN(ST['H'] / ST['nu']) + ")"),
-               f"Modelo estructural RISA V22: {ST['p']}, LC {ST['lc']}, caso {c}, riel {ST['riel']}", 'Mayor empuje de una sola combinación, con $\\nu$ (C-1).'))
+               f"Modelo estructural RISA V26: {ST['p']}, LC {ST['lc']}, caso {c}, riel {ST['riel']}", 'Mayor empuje de una sola combinación, con $\\nu$ (C-1).'))
 tx.append(paso('Empuje lateral, fatiga', al(r"H_f=\frac{H}{\nu}", r"H_f=\frac{" + kN(FA['H']) + "}{" + fm(FA['nu'], 1) + "}", r"H_f=\boxed{" + kN(FA['H'] / FA['nu']) + "}"),
                f"Modelo estructural: {FA['p']}, LC {FA['lc']}, caso I", 'Fuerzas del caso I sin $\\nu$ (ISO §7; C-5).'))
 tx.append(paso('Par de vuelco', al(r"M=H\,e", r"M=" + fm(ST['H'], 0) + r"\cdot" + fm(E, 2) + r"=\boxed{" + fm(M_S / 1e3, 1) + r"\,\mathrm{kN\,mm}}"), 'Equilibrio del tope; C-2', 'El empuje en el borde superior da el mayor brazo.'))
@@ -217,12 +218,12 @@ Tope, cuadrado F-24 & □⅝″ × 200 & 2 cada 1212,5\,mm de riel\\\bottomrule\
 \begin{itemize}\itemsep0pt
 \item Sin supuestos abiertos. Los casos 351 y 352 de la tabla 18 y la fila «K-weld» de la tabla 10 se aplican con solo inspección visual, sin el ensayo no destructivo de laminación del ala que la tabla 9 pide para la «K-weld» (Decisión interna D-TR41).
 \item Efectos locales en el alma del HEB 120 (flexión transversal bajo el empuje lateral de la rueda): fuera del alcance de esta memoria. El empuje está aplicado sobre el HEB en el Modelo estructural y el HEB lleva rigidizadores; los efectos locales se analizan en una etapa posterior por elementos finitos (Decisión interna D-TR40).
-\item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente, con cargas V22.
+\item Combinar la flexión local del ala con la tensión longitudinal global del HEB 120 (RISA) y la fatiga del ala en el extremo de cada tope (caso 344): memoria de fatiga del puente.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas y fatiga'), ('Resistencias', 'AISC 360-22 (LRFD)')],
                 'memorias/topes-barra-rodadura/rev-2/calc.py', '')
 vals = dict(titulo='Topes laterales de la barra del carro', subtitulo='Scrapper · cuadrado ⅝″ soldado al ala del HEB 120 con doble bisel',
-            titulo_corto='Topes de la barra del carro', rev='2', fecha='22 de diciembre de 2026')
+            titulo_corto='Topes de la barra del carro', rev='3', fecha='28 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-topes-barra-rodadura', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf, [(n[:22], round(u, 2)) for n, u in CH])

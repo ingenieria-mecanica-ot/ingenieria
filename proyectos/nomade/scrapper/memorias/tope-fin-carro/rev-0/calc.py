@@ -1,6 +1,6 @@
 """Memoria del tope de fin de carrera del carro del redler: chapa 3/4" x 120 con una cartela central 3/4" hacia la punta, sobre el alma del HEB, soldada con z9
 sobre el ala superior del HEB 120 del puente, en el tramo sin barra, 13 mm después del final de la barra (D-TR53, D-TR62), contra el bloque de rueda Demag DRS 200 con un taco de poliuretano como almohadilla (D-TR69).
-Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V22
+Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V26
 dividida por nu (criterios del tope de fin de vía del puente, D-TR13 / D-TR33). Sin efecto de paragolpes: v < 0,5 m/s (§3.3.7).
 Resistencias AISC 360-22 LRFD (D-98, D-TR50): F9, F11, J2.4, J4.2, J10.1 a J10.3, H1.2; control ISO 5049-1 §5.3 y §6.1 lado a lado (D-65).
 Unidades: N, mm, MPa. Uso: python3 calc.py"""
@@ -10,8 +10,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, paso, chequeo, al, portada, documento
 
-# ---------------- demanda: cargas de rueda del carro, RISA V22 (vínculos M508–M511; lectura de la memoria de potencia del carro)
-C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
+# ---------------- demanda: cargas de rueda del carro, RISA V26 (vínculos M508–M511; lectura de la memoria de potencia del carro)
+C = json.load(open(HERE.parents[1] / '_cargas-v26/carro.json'))
 def NU(lc):
     if 94 <= lc <= 96: return 1.0                      # servicio
     return 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33   # I, II, III, II con rozamiento (97–132)
@@ -27,7 +27,7 @@ NU_III = 1.2                      # ISO §5.3, caso III (D-65: la demanda lleva 
 FU_T = NU_III * F
 # velocidad: motorreductor Lentax F2T3 (memoria de potencia del carro): 1400 rpm a 50 Hz, i = 44,23, rueda Ø200
 V50 = 1400.0 / 44.23 * math.pi * 0.200 / 60
-F_LIM = 60.0                      # Hz, Supuesto S-056 (como el puente, S-T11)
+F_LIM = 60.0                      # Hz, Decisión interna D-TR56 (como el puente, S-T11)
 V_MAX = V50 * F_LIM / 50.0
 assert V_MAX < 0.5
 
@@ -196,9 +196,9 @@ ESQ = r"""\begin{tikzpicture}[x=0.225mm,y=0.225mm,font=\scriptsize]
 \draw[|<->|,thin] (-""" + f"{L_LUZ:.0f}" + r""",-185) -- (0,-185); \node[below left] at (-""" + f"{L_LUZ:.0f}" + r""",-187) {""" + fm(L_LUZ, 0) + r"""};
 \draw[|<->|,thin] (112,0) -- (112,120); \node[anchor=east] at (110,108) {120}; \draw[thin] (""" + f"{T + DG_T:.2f}" + r""",120) -- (117,120);
 \draw[thin] (0,120) -- (0,175) (19.05,120) -- (19.05,175) (""" + f"{T + DG_T:.2f}" + r""",120) -- (""" + f"{T + DG_T:.2f}" + r""",150);
-\draw[|<->|,thin] (19.05,145) -- node[above] {30} (""" + f"{T + DG_T:.2f}" + r""",145); \draw[|<->|,thin] (0,165) -- (19.05,165); \node[anchor=west] at (22,167) {19,05};
+\draw[|<->|,thin] (19.05,145) -- node[above] {30} (""" + f"{T + DG_T:.2f}" + r""",145); \draw[|<->|,thin] (0,165) -- (19.05,165); \node[anchor=west] at (22,167) {19.05};
 \draw[thin] (""" + f"{T + DG:.2f}" + r""",0) -- (""" + f"{T + DG:.2f}" + r""",-35); \draw[|<->|,thin] (19.05,-25) -- node[below] {""" + fm(DG, 0) + r"""} (""" + f"{T + DG:.2f}" + r""",-25);
-\draw[|<->|,thin] (-120,57.15) -- node[left] {6,8} (-120,""" + f"{YC:.1f}" + r""");
+\draw[|<->|,thin] (-120,57.15) -- node[left] {6.8} (-120,""" + f"{YC:.1f}" + r""");
 \end{tikzpicture}"""
 
 FSL = [NU_III / (c[1] * c[2]) for c in CH]
@@ -208,7 +208,8 @@ Se verifica el tope de fin de carrera del carro del redler en cada punta del rie
 
 Fuera del alcance: el bloque DRS 200 (Fabricante) y la testera del carro.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 28 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+0 & 28 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
@@ -223,11 +224,11 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \end{itemize}
 \begin{itemize}\itemsep0pt
 \item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), por lo que la ISO 5049-1 §3.3.7 no pide considerar paragolpes. El taco de poliuretano solo ablanda el contacto (Decisión interna D-TR69): no se le atribuye energía ni reducción de la fuerza, y el tope verifica con $F$ aunque el taco falte o se aplaste.
-\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V22 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR61, D-TR33).
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V26 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR70, D-TR33).
 \item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del taco con la carcasa va de """ + fm(YC, 0) + r""" a """ + fm(E, 0) + r"""\,mm sobre el ala): mayor brazo.
 \item C-4. Filete sobre el ala: I-TC4. El grupo de líneas (cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela) toma el momento y el corte, sin contar el apoyo de la chapa sobre el ala y sin aumento direccional de J2.4. La compresión entra al ala justo sobre el alma del HEB.
 \item C-5. Golpe ocasional: sin verificación de fatiga.
-\item C-6. RISA V22 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
+\item C-6. RISA V26 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
 \item C-7. Sección de la te: I-TC1; largo sin arriostrar: I-TC2.
 \item C-8. Flexión local de la chapa a cada lado de la cartela: I-TC3.
 \item C-9. La chapa va """ + fm(L_LUZ, 0) + r"""\,mm después del final de la barra, en el tramo de """ + fm(L_LIBRE, 0) + r"""\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53, D-TR62). La luz deja lugar al filete z9 de la cara de la chapa sin tocar la barra.
@@ -240,7 +241,7 @@ IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & """ + fm(PR['P'], 1) + r"""\,kN & Modelo estructural (""" + COMB + r""")\\
 $n_m$, $i$ & Motor a 50\,Hz y reducción & 1400\,rpm; 44,23 & Fabricante (Lentax F2T3)\\
-$f_{max}$ & Frecuencia máxima del variador del carro & """ + fm(F_LIM, 0) + r"""\,Hz & Supuesto S-056\\
+$f_{max}$ & Frecuencia máxima del variador del carro & """ + fm(F_LIM, 0) + r"""\,Hz & Decisión interna D-TR56\\
 $t\times b$ & Chapa del tope & """ + fm(T, 2) + r""" × """ + fm(B, 0) + r"""\,mm & Decisión interna D-TR53\\
 $t_c$; $d_c$, $d_{c,s}$ & Cartela central: espesor; ancho en la línea del ala y en el borde de arriba & """ + fm(TG, 1) + "; " + fm(DG, 0) + ", " + fm(DG_T, 0) + r"""\,mm & Decisión interna D-TR53, D-TR62\\
 $w_c$ & Filete cartela–chapa, a cada lado & """ + fm(WG, 0) + r"""\,mm & Decisión interna D-TR53\\
@@ -268,7 +269,7 @@ $\mu$ & Rozamiento de bloqueo de la traslación & -- & Norma (ISO §3.3.4)\\
 $\nu$ & Coeficiente de mayoración, caso III & -- & Norma (ISO §5.3)\\
 $F$, $F_u$ & Fuerza contra el tope, sin y con $\nu$ & kN & Cálculo\\
 $n_m$, $i$, $D$ & Motor a 50\,Hz, reducción y diámetro de rodadura & rpm, --, mm & Fabricante (Lentax, Demag)\\
-$f_{max}$, $v$ & Frecuencia máxima del variador y velocidad del carro & Hz, m/s & Supuesto S-056; cálculo\\
+$f_{max}$, $v$ & Frecuencia máxima del variador y velocidad del carro & Hz, m/s & Decisión interna D-TR56; cálculo\\
 $e_t$, $y_b$, $d_h$ & Espesor del taco; bulón del taco al eje de la cartela; agujero & mm & Decisión interna D-TR69\\
 $b_n$ & Alto neto de la faja en los agujeros & mm & Norma (AISC B4.3b)\\
 $A_{fg}$, $A_{fn}$; $Y_t$ & Área bruta y neta de la chapa como ala de la te; coeficiente de F13.1 & mm², -- & Norma (AISC F13.1)\\
@@ -314,7 +315,7 @@ DCR: demanda con $\nu=1{,}2$ sobre $\phi R_n$. Sin $\phi$: DCR por $\phi$. FS li
 """]
 tx.append(paso('Fuerza contra el tope', al(r"F=\mu\,P", r"F=0{,}25\cdot" + fm(PR['P'], 1) + r"\,\mathrm{kN}", r"F=\boxed{" + kN(F, 1) + "}"), 'ISO 5049-1 §3.3.4; C-1, C-2', 'Las 2 ruedas del riel bloqueadas, con los motores andando.'))
 tx.append(paso('Fuerza mayorada', al(r"F_u=\nu\,F", r"F_u=1{,}2\cdot" + kN(F, 1), r"F_u=\boxed{" + kN(FU_T, 1) + "}"), 'ISO 5049-1 §5.3 (caso III); Decisión interna D-65', 'Demanda para las resistencias LRFD.'))
-tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Supuesto S-056', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
+tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Decisión interna D-TR56', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
 tx.append(paso('Posición de la rueda al tocar', al(r"l_c+e_t-l_g=" + fm(L_CARC, 0) + "+" + fm(E_TP, 0) + "-" + fm(L_LUZ, 0) + r"=\boxed{" + fm(L_CARC + E_TP - L_LUZ, 0) + r"\,\mathrm{mm}}", r"l_c-r_p=\boxed{" + fm(L_CARC - R_PEST, 1) + r"\,\mathrm{mm}}"), 'CAD; Fabricante; C-9', 'Con el taco sin comprimir, el eje de la rueda queda ' + fm(L_CARC + E_TP - L_LUZ, 0) + ' mm antes del final de la barra; sin taco, a ' + fm(L_CARC - L_LUZ, 0) + ' mm. Aun sin taco, la pestaña no toca la chapa.'))
 tx.append(r"\section{Verificaciones}" + "\n")
 tx.append(chequeo(CH[0][0], COMB, r"$" + fm(MU_P / 1e6, 2) + r"\,\mathrm{kN\,m}$", r"$" + fm(PHI_B * MN / 1e6, 2) + r"\,\mathrm{kN\,m}$", U_FLEX))
@@ -391,23 +392,16 @@ tx.append(r"""\section{Condiciones para la testera del carro}
 \begin{itemize}\itemsep0pt
 \item Ninguna pieza de la testera ni del motorreductor puede sobresalir del frente de la carcasa del DRS 200 entre """ + fm(YC, 0) + r""" y """ + fm(E, 0) + r"""\,mm sobre el ala del HEB: el golpe debe darlo la carcasa.
 \end{itemize}
-\section{Supuestos}\label{sec:sup}
-\begin{itemize}\itemsep0pt
-\item S-056: el variador del carro no pasa de """ + fm(F_LIM, 0) + r"""\,Hz.
-\end{itemize}
 \section{Pendientes}
 \begin{itemize}\itemsep0pt
 \item Tope dibujado en el CAD del puente y verificado contra la testera del carro cuando tenga CAD.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994'), ('Rige', 'AISC 360-22 (LRFD)')],
-                'memorias/tope-fin-carro/rev-0/calc.py', 'S-056')
+                'memorias/tope-fin-carro/rev-0/calc.py', '')
 vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con taco de poliuretano, contra el bloque DRS 200',
-            titulo_corto='Tope del carro', rev='0', fecha='28 de diciembre de 2026')
+            titulo_corto='Tope del carro', rev='1', fecha='28 de diciembre de 2026')
 json.dump(dict(F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, E_TP=E_TP, Y_B=Y_B, Z_B=Z_B, D_H=D_H, D_REC=D_REC, H_REC=H_REC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))
-PT = lambda t: re.sub(r'(?<=\d),(?=\d)', '.', t.replace('{,}', '.'))          # separador decimal: punto
-ESQ_P = ESQ.replace('{,}', '.').replace('19,05', '19.05').replace('{6,8}', '{6.8}')
-tx, porta = [PT(ESQ_P.join(PT(q) for q in x.split(ESQ))) if ESQ not in x else ESQ_P.join(PT(q) for q in x.split(ESQ)) for x in tx], PT(porta)
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-carro', vals, porta, "".join(tx))
 print('P', round(PR['P'], 1), PR['lc'], 'P2', round(PR2['P'], 1), PR2['lc'], 'F', round(F / 1e3, 1), 'v', round(V_MAX, 3), 'pdflatex', rc, err[:2], 'overfull', ovf,
       [(n[:22], round(u, 2), iso and round(iso, 2)) for n, u, _, iso in CH], 'afin', round(U_AFIN, 2), 'Mcr/My', round(MCR / MY_T))

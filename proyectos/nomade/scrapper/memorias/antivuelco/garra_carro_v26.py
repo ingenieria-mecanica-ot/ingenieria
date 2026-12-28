@@ -1,9 +1,9 @@
 """Garra antivuelco del carro bajo el ala superior del HEB 120 (HILOS §8). Aritmética de la memoria.
-Cargas: RISA V22 (_cargas-v22/carro.json, vínculos de rueda M508-M511; heb.json.xz, esfuerzos del riel HEB), 14 corridas.
+Cargas: RISA V26 (_cargas-v26/carro.json, vínculos de rueda M508-M511; heb.json.xz, esfuerzos del riel HEB), 14 corridas.
 Todas las fuerzas de RISA ya traen ν (casos I-III) o ν_k (vuelco 69-93): se comparan contra Re = 235 MPa (ISO: σ/ν ≤ σa = Re/ν)."""
 import json, lzma, math, os
 H = os.path.dirname(os.path.abspath(__file__))
-V = f'{H}/../_cargas-v22'
+V = f'{H}/../_cargas-v26'
 C = {p: {'carro': {b: {'xyz': [v['coord'][b]] * 2, 'E': v['E'][b]} for b in v['E']}} for p, v in json.load(open(f'{V}/carro.json')).items()}
 HEB = json.load(lzma.open(f'{V}/heb.json.xz'))
 grp = lambda lc: 'I' if lc <= 17 else 'II' if lc <= 53 or lc >= 97 else 'III' if lc <= 68 else 'VU'

@@ -39,8 +39,8 @@ __UNI__
 \draw[arandela] (-43.775,6) rectangle (-41.275,30); \draw[arandela] (41.275,6) rectangle (43.775,30);
 \sgfilete{-41.275,0}{180}{90}{6}\sgfilete{41.275,0}{0}{90}{6}
 \draw[eje] (-66,18) -- (66,18); \draw[eje] (0,-18) -- (0,64);
-\sgcota{-28.575,57.15}{28.575,57.15}{0.8}{57,15}
-\sgcota{-41.275,36}{-28.575,36}{0.6}{12,7}
+\sgcota{-28.575,57.15}{28.575,57.15}{0.8}{57.15}
+\sgcota{-41.275,36}{-28.575,36}{0.6}{12.7}
 \sgcota{41.275,36}{41.275,0}{3.8}{36}
 \sgcota{66.225,18}{66.225,0}{0.6}{18}
 \draw[ext] (-40,0) -- (-62,-24) -- (-30,-24); \fill (-55,-24) -- (-52,-21) -- (-49,-24) -- cycle;
@@ -82,7 +82,7 @@ __UNI__
 \node[font=\footnotesize] at (75,28) {3 $\times$ Ø14};
 \begin{scope}[shift={(185,0)}]
 \draw[chapa corte] (0,0) rectangle (12.7,36);
-\sgcota{0,36}{12.7,36}{0.6}{12,7}
+\sgcota{0,36}{12.7,36}{0.6}{12.7}
 \end{scope}
 \end{scope}
 % ---------------- VISTA 4: pieza 5 barra, agujereado, 1:2 ----------------
@@ -92,7 +92,7 @@ __UNI__
 \draw[sg/visible] (-160,0) -- (-160,57.15); \draw[sg/fina, decorate] (160,0) -- (160,57.15);
 \foreach \z in {-40,0,40}{\draw[sg/visible, fill=white] (\z,18) circle (7); \sgcentro{\z,18}{11}}
 \sgcota{0,0}{-40,0}{0.7}{40}\sgcota{40,0}{0,0}{0.7}{40}
-\sgcota{140,18}{140,0}{0.5}{18}\sgcota{160,57.15}{160,0}{0.8}{57,15}
+\sgcota{140,18}{140,0}{0.5}{18}\sgcota{160,57.15}{160,0}{0.8}{57.15}
 \node[font=\footnotesize, align=left, anchor=west] at (-155,30) {3 $\times$ Ø14 pasantes, perpendiculares\\a la cara lateral; desde la cara de apoyo};
 \begin{scope}[shift={(205,0)}]
 \draw[chapa corte inv] (0,0) rectangle (57.15,57.15);
@@ -121,7 +121,7 @@ __POS__
 \end{tabular}};
 \node[anchor=north west, font=\footnotesize, text width=150mm, align=left] at (245,112) {\textbf{Notas}\\[1mm]
 1. Apriete 126 N\,m con llave dinamométrica (ISO 5049-1 tabla 14). Bulón y tuerca nuevos en cada montaje; sin arandela elástica.\\
-2. Caras chapa--barra sin pintura, aceite ni cascarilla suelta, cepilladas ($\mu$ 0,3).\\
+2. Caras chapa--barra sin pintura, aceite ni cascarilla suelta, cepilladas ($\mu$ 0.3).\\
 3. Agujereado de la barra: con la chapa (ítem 1) como plantilla, fijada contra la barra; taladro magnético o radial, broca HSS-Co Ø14.\\
 4. Las chapas se sueldan apoyadas contra la barra con los bulones apretados: el apriete no cierra ninguna luz.\\
 5. Soldadura calidad K3, electrodo E70, inspección visual. Símbolo ISO 2553 (sistema A).\\
@@ -129,7 +129,7 @@ __POS__
 7. Barra, HEB y ubicación medidos del STEP 10.03 (16 dic 2026). Cotas en mm.};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
-\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 0\\Rev. 0 · 22 dic 2026 · Escalas indicadas · A3};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Sujeción de la barra del carro al HEB 120: tope-grapa}\\Scrapper · carro del redler (10.04) · Memoria sujecion-barra-carro Rev. 1\\Rev. 1 · 28 dic 2026 · Escalas indicadas · A3};
 \end{tikzpicture}
 \end{document}
 """

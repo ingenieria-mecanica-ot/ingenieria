@@ -1,7 +1,7 @@
-"""Memoria rueda–riel del puente (cargas RISA V22): rueda de la testera comercial de 80 t sobre riel A75.
+"""Memoria rueda–riel del puente (cargas RISA V26): rueda de la testera comercial de 80 t sobre riel A75.
 FEM 2.131/2.132 (1997) §4-2.4, leída el 9 dic 2026 (pág. 4-20 a 4-25; clases T: §2-1.3.2, tabla T.2-1.3.2).
-Cargas: reacciones de las 14 corridas RISA V22 (_cargas-v22/puente.json), divididas por ν.
-Uso: python3 ../../_cargas-v22/extraer_v22.py (una vez) ; python3 calc.py"""
+Cargas: reacciones de las 14 corridas RISA V26 (_cargas-v26/puente.json), divididas por ν.
+Uso: python3 ../../_cargas-v26/extraer_v26.py (una vez) ; python3 calc.py"""
 import sys, shutil
 from pathlib import Path
 import matplotlib; matplotlib.use('Agg')
@@ -27,6 +27,7 @@ assert 9000 < T_EST < 11000 and clase(T_EST) == 'T6'
 R = {D: verificar(D, V_MAX, T_EST) for D in (D_BANDA, D_PEST)}
 g = R[D_BANDA]
 gov2 = max(g['filas'], key=lambda r: r['u2']); gov1 = max(g['filas'], key=lambda r: r['u1'])
+assert g['u2'] <= 1                                 # el texto del resultado dice que el desgaste verifica
 # horas máximas que admite cada diámetro
 def t_max(D):
     ok = [hi for k, lo, hi in T_LIM if verificar(D, V_MAX, (lo + min(hi, 1e6)) / 2)['u2'] <= 1]
@@ -66,7 +67,7 @@ for D, col in ((D_BANDA, '#00695c'), (D_PEST, '#8a8a8a')):
 ax.axhline(100, color='#b71c1c', lw=1, ls='--')
 for T, lab, off in ((T_EST, 'Requisitos de servicio (D-TR9)', (-150, 8)),):
     u = verificar(D_BANDA, V_MAX, T)['u2'] * 100
-    ax.plot([T], [u], 'o', color='#00695c' if u <= 100 else '#b71c1c'); ax.annotate(f'{lab}\n{T:,.0f} h → {u:.0f} %'.replace(',', '.'), (T, u), textcoords='offset points', xytext=off, fontsize=7)
+    ax.plot([T], [u], 'o', color='#00695c' if u <= 100 else '#b71c1c'); ax.annotate(f'{lab}\n{T:,.0f} h → {u:.0f} %'.replace(',', ' '), (T, u), textcoords='offset points', xytext=off, fontsize=7)
 for k, lo, hi in T_LIM[3:9]:
     ax.text((lo * hi) ** .5, 63, k, ha='center', fontsize=7, color='#555')
 ax.set_xscale('log'); ax.set_xlim(500, 80000); ax.set_ylim(60, 145)
@@ -98,7 +99,8 @@ Se verifica el contacto entre la rueda de la testera comercial de 80\,t del puen
 \textbf{Fuera del alcance:} rueda del carro del redler (memoria propia), eje, rodamientos y motores de la testera, vía del puente.
 
 \begin{center}\small\begin{tabular}{@{}l l p{10cm}@{}}\toprule Rev. & Fecha & Alcance de la emisión\\\midrule
-0 & 22 dic 2026 & Emisión.\\\bottomrule
+0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule
 \end{tabular}\end{center}
 
 \section{Normas y documentos de referencia}
@@ -108,7 +110,7 @@ FEM 2.131/2.132 (1997) & §4-2.4.1 ec.~(1) y (2); 4-2.4.1.1 ($P_{mean}$); 4-2.4.
 ISO 5049-1:1994 & Casos I a III y factores $\nu$ de las combinaciones del modelo & Cargas\\
 DIN 536-1:1991 & Tabla 1: A75, $k=75$\,mm, $r_1=8$\,mm; tabla 3: grado 880 & Riel\\
 Shigley, 9.ª ed. & Tabla A-20: SAE 1045 laminado en caliente, $S_{ut}=570$\,MPa & Complemento\\
-RISA-3D V22 & Reacciones de rueda N1, N2, N392, N393; 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
+RISA-3D V26 & Reacciones de rueda N1, N2, N392, N393; 14 corridas (7 posiciones, variantes Tensores y Pistón), contrapeso 35\,kN & Modelo estructural\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Criterios de cálculo (Decisión interna D-TR23):}
@@ -116,7 +118,7 @@ RISA-3D V22 & Reacciones de rueda N1, N2, N392, N393; 14 corridas (7 posiciones,
 \item \textbf{C-1} (D-TR10): las cargas de FEM van sin mayorar: cada combinación del modelo se divide por su $\nu$.
 \item \textbf{C-2}: $p_L$ con la $R_m$ de la rueda; el riel A75 grado 880 es más resistente y no gobierna.
 \item \textbf{C-3}: $C_1$ sin interpolar, con la fila de velocidad de giro igual o mayor (lado seguro).
-\item \textbf{C-4}: las 14 corridas son las de RISA V22 (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
+\item \textbf{C-4}: las 14 corridas son las de RISA V26 (con el rozamiento cinta--puente, BLC 41); las combinaciones 97 a 132 son las del caso II con $-$BLC 41.
 \item \textbf{C-5}: los casos I y II de FEM son los casos estructurales I y II del modelo; la sensibilidad a los casos de mecanismo (FEM §2-5) va como control.
 \end{itemize}
 """, r"""
@@ -171,9 +173,9 @@ Verificación & Rueda que gobierna & Demanda & Capacidad & DCR & \\\midrule
 
 \subsection*{Resultado}
 \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
-\item La rueda de SAE 1045 con banda Ø250 y $R_m=570$\,MPa verifica la carga máxima y \textbf{no verifica el desgaste} con la clase """ + g['clase'] + r""": DCR """ + fm(g['u2'], 3) + r""".
+\item La rueda de SAE 1045 con banda Ø250 y $R_m=570$\,MPa verifica la carga máxima y el desgaste con la clase """ + g['clase'] + r""": DCR """ + fm(g['u2'], 3) + r""".
 \item Con una rueda de $R_m>600$\,MPa ($p_L=5{,}6$) el desgaste verifica: DCR """ + fm(U2_PL[600], 2) + r""".
-\item Con $R_m=570$\,MPa el desgaste verifica hasta """ + fm(TM[D_BANDA], 0) + r"""\,h de traslación (""" + fm(TM[D_BANDA] / T_EST * 5, 1) + r""" de los 5 años de vida, FEM T.4-2.4.1.5). Se acepta el reemplazo de la rueda por desgaste antes del fin de la vida (Decisión interna D-TR65).
+\item El desgaste verifica hasta """ + fm(TM[D_BANDA], 0) + r"""\,h de traslación, el fin de la clase T6 (FEM T.4-2.4.1.5); los 5 años de vida piden """ + fm(T_EST, 0) + r"""\,h.
 \end{itemize}
 """, r"""
 \section{Demanda}
@@ -228,10 +230,10 @@ ID & Dato & Valor adoptado & Estado\\\midrule
 \item Control por Shigley §3-19 (contacto de cilindros): falta cotejar la ec.~(3-73) con el PDF.
 \end{itemize}
 """]
-porta = portada(chk, gob, [('Cargas', 'RISA-3D V22, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
+porta = portada(chk, gob, [('Cargas', 'RISA-3D V26, dividido por $\\nu$'), ('Norma', 'FEM 2.131/2.132 (1997) §4-2.4')],
                 'memorias/rueda-riel-puente/rev-7/calc.py', '')
 vals = dict(titulo='Rueda de la testera sobre el riel A75', subtitulo='Scrapper · puente recuperador, testera de 80\\,t',
-            titulo_corto='Rueda--riel del puente', rev='0', fecha='22 de diciembre de 2026', clave='')
+            titulo_corto='Rueda--riel del puente', rev='1', fecha='28 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-rueda-riel-puente', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)
 print(f"T_est={T_EST:.0f} h {g['clase']}  u1={g['u1']:.3f} u2={g['u2']:.3f} gov={gov2['n']}  S_U1={S_U1:.3f} S_U2={S_U2:.3f}")

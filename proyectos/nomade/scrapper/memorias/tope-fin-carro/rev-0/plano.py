@@ -154,12 +154,12 @@ Punta de cada riel HEB 120 del carro & 4\\\bottomrule
 1. La chapa se suelda sobre el ala superior del HEB 120 de cada riel del carro, en el tramo sin barra: __LUZt__ mm después del final de la barra y __XPt__ mm antes de la punta del HEB. La cartela va hacia la punta, centrada sobre el alma del HEB.\\
 2. Filete z9 al pie de la chapa y de la cartela (ítem 2): no es todo alrededor, los bordes laterales de la chapa quedan a ras del ala sin soldar. Proceso MIG/MAG con mezcla argón--CO\textsubscript{2} y alambre clase 70. Calidad K3 con inspección visual (D-TR41). La chapa no se suelda a la barra.\\
 3. La barra □2¼″ termina __LLt__ mm antes de la punta del HEB (D-TR48). El frente de la testera (carcasa del bloque de rueda) toca el taco; el eje de la rueda queda __RUt__ mm antes del final de la barra.\\
-4. Cartela centrada en la chapa (__INSt__ mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 0 (gobierna __GOVn__, DCR __GOV__ AISC). Cotas en mm.\\
+4. Cartela centrada en la chapa (__INSt__ mm a cada borde lateral) y a ras del borde superior. Verificación: memoria tope-fin-carro Rev. 1 (gobierna __GOVn__, DCR __GOV__ AISC). Cotas en mm.\\
 5. Taco de poliuretano (ítem 7) en la cara de la chapa del lado de la barra, a ras de sus bordes superior y laterales. Bulones (ítem 8) a __YBt__ mm del eje de la cartela, con la cabeza hundida en el taco y la tuerca del lado de la cartela, apretada a tope sin aplastar el taco. Solo ablanda el contacto: el tope verifica sin él. Pieza de desgaste (D-TR69).\\
 6. Par de rigidizadores (ítem 5) a ras de la punta del HEB, uno a cada lado del alma, de ala a ala (AISC 360-22 J10.7).};
 \draw (245,0) rectangle (400,22);
 \node[anchor=west] at (247,11) {\includegraphics[height=14mm]{__LOGO__}};
-\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 0\\Rev. 0 · 28 dic 2026 · Escalas indicadas · A3};
+\node[anchor=west, font=\small, align=left] at (290,11) {\textbf{Tope de fin de carrera del carro}\\Scrapper · vía del carro del redler · Memoria tope-fin-carro Rev. 1\\Rev. 1 · 28 dic 2026 · Escalas indicadas · A3};
 \end{tikzpicture}
 \end{document}
 """
