@@ -1,5 +1,5 @@
 """Arma un .ideaCon por union a partir del modelo de noviembre exportado a IOM: materiales IRAM (materiales_iom.py) y cargas
-RISA V23 (cargas_nudos.py) escritas dentro del IOM, para no gastar una llamada de la API por caso.
+de RISA (cargas_nudos.py) escritas dentro del IOM, para no gastar una llamada de la API por caso.
 
 Signos (medidos sobre 13 modelos exportados): la API da la fuerza y el momento que el resto de la barra aplica sobre la union,
 en ejes de la barra. En el IOM las mismas magnitudes son esfuerzos internos: extremo End (+N -Qy -Qz +Mx -My +Mz), Begin al reves.
@@ -9,6 +9,7 @@ import servicio; servicio.arrancar()
 import api, ajustar_cad, bridas
 
 W, CAR, SAL = sys.argv[1:4]
+VER = os.environ.get('IDEA_VERSION', 'V24')                        # rotulo de los archivos: V24, V24 con momentos...
 AQUI = os.path.dirname(os.path.abspath(__file__)); X = 'xyz'
 F36 = {'BLT + BS': ['SP1', 'SP3'], 'Base refuerzo': ['SP1'], 'UP I': []}
 CAD = {'Nudo 1': 'NS-2', 'Nudo 2': 'NS-1', 'Extremo superior': 'NS-7b', 'Extremo superior con refuerzo': 'NS-7a', 'Punta del voladizo': 'NS-9', 'Base refuerzo': 'UA-7', 'BLT + BS': 'BLT', 'UP I': 'UP-I'}
@@ -131,7 +132,7 @@ def hacer(nombre):
             peor = max(peor, max(abs(a - b) for a, b in zip([q['sectionLoad'][c] for c in ('n', 'vy', 'vz', 'mx', 'my', 'mz')], espera[nom[q['memberId']], q['position']][i])))
     bridas.antes(C, nombre)
     if nombre in CAD: print('   CAD', *ajustar_cad.ajustar(C, os.path.join(AQUI, 'cad', CAD[nombre] + '.json'), inicio=INICIO.get(nombre), rala=nombre in ('Nudo 2', 'Extremo superior', 'Extremo superior con refuerzo')), sep='\n     ')
-    reponer(C, P, D, nombre); bridas.despues(C, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, nombre + ' - V23.ideaCon'))
+    reponer(C, P, D, nombre); bridas.despues(C, nombre); os.makedirs(SAL, exist_ok=True); api.guardar(pid, os.path.join(SAL, f'{nombre} - {VER}.ideaCon'))
     print(nombre, '|', len(le), 'de', len(casos), 'casos, dif. de carga', round(peor, 2), '|', av, '| faltan', falt, '| ops', len(ops), 'de', len(D['ops']), resumen(C)); api.cerrar(pid)
 
 

@@ -1,4 +1,4 @@
-"""Cargas de cada union del puente para IDEA StatiCa, desde las 14 corridas RISA V23.
+"""Cargas de cada union del puente para IDEA StatiCa, desde las 14 corridas de RISA (PUENTE_VERSION=V24, PUENTE_CACHE con sus .pkl).
 
 Cada modelo se describe por sus barras: nombre en IDEA, perfil y direccion saliente del nudo. El script busca solo los
 nudos de RISA que tienen esas barras, girando o espejando el nudo, y pasa fuerzas y momentos a los ejes del modelo.
@@ -10,7 +10,7 @@ import itertools, json, os, sys
 import numpy as np
 sys.path.insert(0, sys.argv[1])
 import nudo as ND, risa
-ND.ALMA = ND.ALMA | {'1_Cruces C50 central'}
+ND.ALMA = set() if os.environ.get('CON_MOMENTOS') else ND.ALMA | {'1_Cruces C50 central'}      # CON_MOMENTOS=1: control con los momentos de RISA en diagonales y cruces
 
 a, b, c, d = .72, .69, .81, .59            # Pratt (x, z) y cruces de techo y base (x, y)
 e, f = .61, .79                            # cruces verticales (y, z)

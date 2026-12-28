@@ -1,4 +1,4 @@
-"""Arma los dos archivos de IDEA de la union central superior con cargas RISA V23, geometria del CAD y materiales IRAM.
+"""Arma los dos archivos de IDEA de la union central superior con cargas RISA V24, geometria del CAD y materiales IRAM.
 
 Parte del modelo «UP S» de noviembre exportado a IOM con los materiales y las secciones cambiados (ups_mat.xml); el
 original no se toca. Correcciones sobre lo importado:
@@ -110,5 +110,5 @@ def cargar(C, momentos):
 if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True)
     for mom, suf in ((False, 'sin momentos en diagonales (D-107)'), (True, 'con momentos de RISA')):
-        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - V23 - {suf}.ideaCon')
+        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - V24 - {suf}.ideaCon')
         api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)
