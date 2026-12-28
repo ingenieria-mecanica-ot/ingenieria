@@ -1,6 +1,6 @@
 """Vistas HOY / PROPUESTA del cabezal. Uso: python3 vistas.py <brep> <salida>"""
 import vtk, cadquery as cq
-from cabezal_3d import sh, col, der, OUT, MOTOR, DZ_B, de
+from cabezal_3d import sh, col, der, OUT, MOTOR, DZ
 VERDE, NUEVO, GRIS, ACERO, AZUL, NARJ = (.04,.41,.21), (.85,.35,.19), (.62,.64,.66), (.78,.8,.82), (.16,.24,.36), (.93,.65,.2)
 hoy = {}
 for k in ('TT9', 'TT10', 'TT2-', 'TT4', 'BR1-UT2', 'TT12', 'TT8', 'TT15', 'DRS-200', 'LENTAX', 'TE2', 'TE1', 'TT5', 'TT6', 'TT7'): hoy[k] = der(k)
@@ -8,15 +8,13 @@ corte = cq.Workplane('XY').box(738, 700, 1400, centered=False).translate((700, -
 for k in ('TT1-', 'TT11', 'TT13', 'TT14'): hoy[k] = [s.intersect(corte) for s in col(k)]
 hoy['Barra'], hoy['HEB 120'] = sh['Barra'], sh['HEB 120']
 def color(k):
-    k = k[2:] if k[1] == '·' else k
-    if 'goma' in k or k == 'Estrella': return (.2, .22, .24)
-    if k in ('Eje del reductor', 'Brida del reductor'): return AZUL
-    if k.startswith('Cubo'): return ACERO
+    if 'goma' in k: return (.2, .22, .24)
+    if k == 'Brida del reductor': return AZUL
     if k in ('Barra', 'HEB 120'): return GRIS
     if k in ('Motorreductor', 'LENTAX'): return AZUL
     if k in ('Alma interior', 'Alma exterior', 'Fondo', 'Diafragma') or k.startswith('TT') or k.startswith('TE') or k.startswith('BR'): return VERDE
     if k == 'DRS-200': return ACERO
-    return {'Rueda': ACERO, 'Eje': NARJ, 'Rodamiento 22213 interior': NARJ, 'Rodamiento 22213 exterior': NARJ, 'Separador interior': ACERO, 'Separador del reductor': ACERO, 'Brida de la diagonal': VERDE}.get(k, NUEVO)
+    return {'Rueda': ACERO, 'Eje': NARJ, 'Rodamiento 22213 interior': NARJ, 'Rodamiento 22213 exterior': NARJ, 'Separador interior': ACERO, 'Pernos': NARJ, 'Brida de la diagonal': VERDE}.get(k, NUEVO)
 def actores(d, plano=None):
     for k, v in d.items():
         for s in v:
@@ -32,8 +30,10 @@ def foto(d, n, pos, foco, esc, plano=None, excl=()):
     w = vtk.vtkRenderWindow(); w.SetOffScreenRendering(1); w.SetSize(1400, 1100); w.SetMultiSamples(8); w.AddRenderer(ren)
     c = ren.GetActiveCamera(); c.SetFocalPoint(*foco); c.SetPosition(*[f + p for f, p in zip(foco, pos)]); c.SetViewUp(0, 1, 0); c.ParallelProjectionOn(); c.SetParallelScale(esc); ren.ResetCameraClippingRange()
     w.Render(); g = vtk.vtkWindowToImageFilter(); g.SetInput(w); g.Update(); o = vtk.vtkPNGWriter(); o.SetFileName(str(OUT / n)); o.SetInputConnection(g.GetOutputPort()); o.Write()
-A, B = {k: sh[k] for k in de('A')}, {k: sh[k] for k in de('B')}
-A['Motorreductor'] = MOTOR; B['Motorreductor'] = [m.translate((0, 0, DZ_B)) for m in MOTOR]
+prop = {k: v for k, v in sh.items()}; prop['Motorreductor'] = [m.translate((0, 0, DZ)) for m in MOTOR]
+abajo = {k: v if not (k in ('Rueda', 'Eje', 'Chaveta de la rueda', 'Seeger', 'Separador interior', 'Tapa interior', 'Tapa exterior') or k.startswith(('Caja ', 'Rodamiento', 'Reten'))) else [q.translate((0, -260, 0)) for q in v] for k, v in sh.items() if k not in ('Barra', 'HEB 120', 'Brida del reductor', 'Pernos', 'Chaveta del reductor', 'Placa porta-bujes', 'Casquillos', 'Bujes de goma', 'Garra', 'Suplemento antivuelco') and 'ulones M12' not in k and 'antivuelco' not in k and 'M16' not in k and 'Suplementos' not in k and 'uerta' not in k and k != 'Barrevias'}
 iso = (900, 600, 1500); p = vtk.vtkPlane(); p.SetOrigin(1250, 0, 0); p.SetNormal(-1, 0, 0)
-for d, n in ((hoy, 'hoy'), (A, 'A'), (B, 'B')):
+for d, n in ((hoy, 'hoy'), (prop, 'P')):
     foto(d, n + '.png', iso, (1130, 0, 930), 480); foto(d, n + '_corte.png', (2000, 0, 0), (1250, 30, 1130), 400, p)
+foto(abajo, 'entra.png', (900, 350, 1500), (1130, -100, 760), 330)
+foto({k: v for k, v in prop.items() if k != 'Motorreductor' and 'M16 de la punta' not in k}, 'agarre.png', (900, 500, 1500), (1200, 0, 880), 330)

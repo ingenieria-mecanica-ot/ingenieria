@@ -1,8 +1,8 @@
 """Números de la memoria del cabezal de la testera del carro del redler (integrado al cajón, rueda Ø200).
 Cargas: RISA V22 (rueda por rueda) y RISA V15 (cajón, misma combinación que su reacción). kN y mm salvo aclaración.
-Resistencias AISC 360-22 (LRFD) contra esfuerzos xnu; rueda, eje y rodamientos CMAA 70-2015 sin nu. Uso: OPC=A|B python3 numeros.py
-Opción A: reductor de eje hueco con brazo y tacos. Opción B: reductor de eje macizo con soporte y acople elástico."""
-import csv, json, os
+Resistencias AISC 360-22 (LRFD) contra esfuerzos xnu; rueda, eje y rodamientos CMAA 70-2015 sin nu. Uso: python3 numeros.py
+Motorreductor de eje hueco con brida; cuatro pernos de la brida entran en bujes de goma de una placa abulonada al cajón."""
+import csv, json
 from math import pi, sqrt, hypot
 from pathlib import Path
 H0 = Path(__file__).resolve().parent; SC = H0.parents[2]
@@ -11,14 +11,13 @@ nu = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc <
 WH = ('M508', 'M509', 'M510', 'M511'); MOT = ('M508', 'M511')
 FY, FY20, FU, FY36, FU36, FEXX = 235., 225., 360., 355., 490., 480.    # F-24 hasta 16 y de 16 a 40 (D-94), F-36 (IRAM-IAS U 500-42), E70
 # geometría (mm)
-OPC = os.environ.get('OPC', 'A'); assert OPC in 'AB'
-D, L, D_CUB, D_ROD, D_PUN = 200., 161.2, 80., 65., 50. if OPC == 'A' else 60.
+D, L, D_CUB, D_ROD, D_PUN = 200., 161.2, 80., 65., 50.
 Z_INT, Z_RUE, Z_EXT = 671., 750., 832.2                          # centros de rodamientos y de rueda
-D_ESP, L_ESP, PCD, N_M12 = 150., 12.5, 176., 6                    # espiga y bulones de la caja
+D_ESP, L_ESP, PCD, N_M12 = 150., 12.5, 176., 4                    # espiga y bulones de la caja: 0°, 60°, 120° y 180°; abajo está la ranura en U
 T_LAT, Y_TAPA, D_CORTE, T_ALMA = 12.7, 138., 220., 4.8            # lateral más fino, borde superior, recorte del alma
 P_MOT = 101 * 9.81e-3                                             # peso del motorreductor, kN
-# lo que el motorreductor le carga al eje: A, reacción del brazo a 278 del eje y peso en voladizo; B, nada (solo par, por el acople)
-A_BRA, X_BRA, G_MOT, X_MOT = (278., 100.4, P_MOT, 266.8) if OPC == 'A' else (float('inf'), 0., 0., 0.)
+# motorreductor: peso en voladizo sobre el eje y fuerza de los bujes por la desalineación que queda (la cupla no carga al eje)
+G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = P_MOT, 266.8 + 50.4, 150., 8.9, 15., 871.9 - 832.2, .15   # buje 32 x 56 x 55/50 (Mädler 685325650P): 15 kN y 8,9 kN/mm, +-20 %
 MU = .25                                                          # ISO 5049-1 3.3.4
 T_PLACA = 9550 * 1.5 / 1420 * 44.23 * 1e-3 * 1e3                  # kN·mm
 TRAS = (14, 15, 42, 43, 44, 45, 121, 122, 123, 124)
@@ -35,10 +34,10 @@ for p in d:
             T = MU * max(N, 0) * D / 2 if mot else 0.                 # par que patina la rueda: tope físico, kN·mm
             def reac(N, H, T, Lo):
                 N = hypot(N, max(Lo, 2 * T / D))                      # con la fuerza a lo largo del riel (RISA o rueda patinando)
-                fb = T / A_BRA; mov = (G_MOT * X_MOT + fb * X_BRA) if mot else 0.
-                R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BRA / L)) if mot else 0.)
+                fb = 4 * K_BUJ * (E_RES + N * 1e3 * L**2 / (16 * 200e3 * pi * D_ROD**4 / 64) * X_BUJ) if mot else 0.; mov = (G_MOT * X_MOT + fb * X_BUJ) if mot else 0.
+                R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)
                 return R, N * L / 4 + H * D / 4 + mov / 2, mov, fb, N
-            f = dict(p=p, lc=lc, m=m, N=N, H=H, nu=nu(lc), T=T, mot=mot)
+            f = dict(p=p, lc=lc, m=m, N=N, H=H, nu=nu(lc), T=T, mot=mot, Lo=Lo)
             f['R'], f['Mc'], f['Mov'], f['fb'], f['Nr'] = reac(N, H, T, Lo)
             n = nu(lc); f['r'] = reac(N / n, H / n, T_PLACA if mot else 0., Lo / n)      # sin nu, par de placa
             F.append(f)
@@ -61,7 +60,7 @@ QW = .6 * FEXX * .707 * A5; QA = .6 * FU * T_ALMA; QL = .6 * FU36 * T_LAT
 chk('Cordón lateral–alma: metal de aporte', gR, q, .75 * QW45, 'N/mm', QW45); chk('Cordón lateral–alma: alma F-24', gR, q, .75 * QA, 'N/mm', QA); chk('Cordón lateral–alma: lateral F-36', gR, q, .75 * QL, 'N/mm', QL)
 VA = .6 * FY * T_ALMA * 220 / 1e3; chk('Alma: fluencia por corte', gR, R, 1.0 * VA, 'kN', VA)
 # --- caja de rodamiento: bulones M12 8.8 roscados en el lateral
-E_CAJ = 7.55; AB = pi * 144 / 4; tb = lambda f: f['H'] / N_M12 + 2 * f['R'] * E_CAJ / (N_M12 * PCD / 2)
+E_CAJ = 7.55; AB = pi * 144 / 4; tb = lambda f: (f['R'] * E_CAJ + f['H'] * 100.) * 100. / (2 * 100.**2 + 2 * 23.8**2)   # vuelco sobre el borde superior de la caja, brazos 100 y 23,8
 gB = mx(tb); TB = tb(gB)
 FT = .75 * 800 * AB / 1e3; chk('Bulones M12 de la caja: tracción', gB, TB, .75 * FT, 'kN', FT)
 LE = min(T_LAT, 12.); BAR = .6 * FU36 * .875 * pi * 12 * LE / 1e3; chk('Bulones M12 de la caja: barrido de rosca', gB, TB, .75 * BAR, 'kN', BAR)
@@ -88,32 +87,22 @@ gC = max(CJ, key=lambda c: c['sig']); chk('Cajón junto a la rueda: axial, flexi
 # --- montaje del motorreductor
 gTn = mx(lambda f: f['T']); TN = gTn['T']                               # par con la rueda patinando, xnu, kN·mm
 AB16 = pi * 256 / 4; FT16 = .75 * 800 * AB16 / 1e3; FV16 = .45 * 800 * AB16 / 1e3
-if OPC == 'A':
-    FB = TN / A_BRA; H_MA, B_MA, T_MA = 278. - 144.35, 180., 12.7; E_MA = 932.6 - 828.35     # mástil sobre la tapa; fuerza a lo largo del riel en el eje de la oreja
-    LV = 932.6 - 834.7                                                    # voladizo del brazo en C: alma 12,7 x 90 y dos alas 9,5 x 60
-    PC = [(12.7, 90., 6.35), (60., 9.5, 42.7), (60., 9.5, 42.7)]; A_C = sum(a * b for a, b, _ in PC); XC = sum(a * b * x for a, b, x in PC) / A_C
-    I_C = sum(b * a**3 / 12 + a * b * (x - XC)**2 for a, b, x in PC); W_C = I_C / max(XC, 72.7 - XC)
-    S_C = FB * LV * 1e3 / W_C; chk('Brazo en C: flexión', gTn, S_C, .9 * FY, 'MPa', FY)
-    Q_BC = (FB * LV / (72.7 * 90.) + FB / (2 * 90.)) * 1e3; chk('Cordón brazo–mástil: metal de aporte', gTn, Q_BC, .75 * QW, 'N/mm', QW)
-    S_MA = FB * H_MA * 1e3 / (T_MA * B_MA**2 / 6); TAU_MA = FB * E_MA * 1e3 * T_MA / (B_MA * T_MA**3 / 3) + 1.5 * FB * 1e3 / (T_MA * B_MA)
-    U_MA = sqrt((S_MA / FY)**2 + (TAU_MA / (.6 * FY))**2); chk('Mástil: flexión y torsión', gTn, U_MA, .9, '–', 1.)
-    Q_MA = hypot(FB / (2 * B_MA) + 0., FB * H_MA * 6 / (2 * B_MA**2), FB * E_MA * 6 / (2 * B_MA**2)) * 1e3
-    chk('Cordón mástil–tapa superior: metal de aporte', gTn, Q_MA, .75 * QW, 'N/mm', QW); chk('Cordón mástil–tapa superior: tapa de 6,35', gTn, 2 * Q_MA, .75 * .6 * FU * 6.35, 'N/mm', .6 * FU * 6.35)
-    AB18 = pi * 324 / 4; FT18 = .75 * 800 * AB18 / 1e3; chk('Bulón M18 de la oreja: tracción', gTn, FB, .75 * FT18, 'kN', FT18)
-    P_TAC = FB * 1e3 / (pi / 4 * (73.**2 - 22.**2))                 # MPa, informativa
-else:
-    ZG = 832.2 + 266.8 + 241.4                                               # centro de gravedad del motorreductor, corrido con la brida
-    X_CH, LS, H_CH, T_CH = 163.35, 1087.1 - 853.3, 205., 12.7               # placas laterales: distancia al eje, largo, alto y espesor
-    VS = TN / (2 * X_CH) + 1.5 * P_MOT / 2; M_S = TN / (2 * X_CH) * LS + 1.5 * P_MOT / 2 * (ZG - 853.3)
-    S_S = M_S * 1e3 / (T_CH * H_CH**2 / 6); chk('Soporte: flexión de cada placa lateral', gTn, S_S, .9 * FY, 'MPa', FY)
-    Q_S = hypot(VS / (2 * H_CH), M_S * 6 / (2 * H_CH**2)) * 1e3; chk('Cordón placa lateral–base: metal de aporte', gTn, Q_S, .75 * QW, 'N/mm', QW)
-    M_F = 1.5 * P_MOT / 2 * (ZG - 1087.1); Q_F = hypot(VS / (2 * 260.), M_F * 6 / (2 * 260.**2)) * 1e3; chk('Cordón placa lateral–frente: metal de aporte', gTn, Q_F, .75 * QW, 'N/mm', QW)
-    T16 = M_S / 165.; V16 = hypot(VS / 2, 0.); INT16 = V16 / (.75 * FV16) + T16 / (.75 * FT16); chk('Bulones M16 de la base: corte más tracción (suma lineal)', gTn, INT16, 1., '–')
-    M_PB = T16 * (157. - 135. - 5.); MN_PB = FY * 60. * 15.9**2 / 4 / 1e3; chk('Placa base: flexión junto al bulón', gTn, M_PB, .9 * MN_PB, 'kN·mm', MN_PB)
-    BAR16 = .6 * FU36 * .875 * pi * 16 * 15.9 / 1e3; chk('Bulones M16 de la base: barrido de rosca en el lateral', gTn, T16, .75 * BAR16, 'kN', BAR16)
-    M_LA = T16 * 43.; MN_LA = FY36 * 60. * 15.9**2 / 4 / 1e3; chk('Lateral: flexión junto al bulón de la base', gTn, M_LA, .9 * MN_LA, 'kN·mm', MN_LA)
-    V_BR = TN / 150. / 4 + 1.5 * P_MOT / 4; T_BR = 1.5 * P_MOT * (ZG - 1103.) / (2 * 212.); INTB = V_BR / (.75 * FV16) + T_BR / (.75 * FT16)
-    chk('Bulones M16 de la brida del reductor: corte más tracción', gTn, INTB, 1., '–')
+F_BUJ = TN / (4 * R_BUJ); gBu = mx(lambda f: f['T'] / f['nu']); F_BU = gBu['T'] / gBu['nu'] / (4 * R_BUJ) + mx(lambda f: f['r'][3])['r'][3] / 4
+chk('Buje de goma: carga radial, rueda patinando', gBu, F_BU, .8 * P_BUJ, 'kN', n=1.)
+F_BUJ += max(f['fb'] for f in F) / 4                                    # más lo que empuja la desalineación
+chk('Buje de goma: si trabajan solo dos', gBu, 2 * F_BU, .8 * P_BUJ, 'kN', n=1.)
+M_PE = F_BUJ * (912. - 871.9); W32 = pi * 32**3 / 32; FP16 = .7 * 800 * 157 / 1e3
+chk('Perno Ø32: flexión en la brida', gTn, M_PE * 1e3 / W32, .9 * 600, 'MPa', 600.); chk('Perno Ø32: despegue de la brida, M16 pretensado', gTn, M_PE, FP16 * (32**2 + 18**2) / (8 * 32), 'kN·mm')
+Q_CA = hypot(F_BUJ / (pi * 70.), F_BUJ * (871.9 - 859.65) * 4 / (pi * 70.**2)) * 1e3; chk('Casquillo–placa: cordón, metal de aporte', gTn, Q_CA, .75 * QW, 'N/mm', QW)
+V_PL = TN / (2 * hypot(155., 25.) + 2 * hypot(155., 45.)) + max(f['fb'] for f in F) / 4; chk('Bulones M16 de la placa: corte', gTn, V_PL, .75 * FV16, 'kN', FV16)
+chk('Bulones M16 de la placa: aplastamiento del lateral roscado', gTn, V_PL, .75 * 2.4 * 16 * 14.9 * FU36 / 1e3, 'kN', 2.4 * 16 * 14.9 * FU36 / 1e3)      # M16 x 45 con arandela: 14,9 de rosca
+M_PP, MN_PP = F_BUJ * (106.07 - 25.), FY * 15.9 * 60.2**2 / 4 / 1e3; chk('Placa porta-bujes: flexión en su plano', gTn, M_PP, .9 * MN_PP, 'kN·mm', MN_PP)       # en y = 25: 77,7 entre el Ø206 y el borde, menos el agujero de 17,5
+M_PL, MN_PL = F_BUJ * (871.9 - 851.7), FY * 35. * 15.9**2 / 4 / 1e3; chk('Placa porta-bujes: flexión junto al casquillo', gTn, M_PL, .9 * MN_PL, 'kN·mm', MN_PL)        # solo un radio de casquillo de ancho
+# --- pata de la U: la fuerza a lo largo del riel empuja la espiga contra una sola pata, empotrada donde empieza el arco soldado
+gU = mx(lambda f: max(f['Lo'], 2 * f['T'] / D)); F_U = max(gU['Lo'], 2 * gU['T'] / D) / 2; M_U = F_U * D_ESP / 2; MN_U = FY36 * T_LAT * 102.6**2 / 4 / 1e3
+chk('Lateral: pata de la ranura en U', gU, M_U, .9 * MN_U, 'kN·mm', MN_U)
+V_CO = 1.5 * (P_MOT * (1 + X_MOT / L) + .35) / 4; chk('Bulones M12 de la caja: corte con la rueda en el aire', None, V_CO, .75 * .45 * 800 * AB / 1e3, 'kN', .45 * 800 * AB / 1e3, 1.5)
+RN_B = 1.2 * (12. - 13.5 / 2) * 14. * FU / 1e3; chk('Caja: desgarro del M12 hacia el borde', None, V_CO, .75 * RN_B, 'kN', RN_B, 1.5)          # borde 12 < 18 de la tabla J3.4M: nota [a], se verifica J3.11
 # --- garra: tiro de las dos ruedas de una testera sobre una garra (lado seguro)
 G = []
 for p in d:
@@ -161,11 +150,7 @@ gT = mx(lambda f: f['T'] / f['nu']); T_PAT = gT['T'] / gT['nu']
 FY41 = 600.                                                     # SAE 4140 bonificado (S-CR27); largo útil sin las puntas redondas
 S_CHR = T_PAT / (D_CUB / 2) * 1e3 / (6. * 55.); chk('Chaveta de la rueda 20 × 12 × 75: aplastamiento', gT, S_CHR, .5 * FY41, 'MPa', FY41, 1.)
 F_CH0 = T_PAT / (D_PUN / 2)
-if OPC == 'A': S_CH = F_CH0 * 1e3 / (3.5 * 91.); chk('Chaveta del reductor 14 × 9 × 200: aplastamiento', gT, S_CH, .5 * FY41, 'MPa', FY41, 1.)   # solo donde la parte recta cae en los dos asientos de 65 del eje hueco: 46 + 45
-else:
-    S_CH = F_CH0 * 1e3 / (4. * 62.); chk('Chaveta y cubo del acople, lado eje, 18 × 11 × 80: aplastamiento', gT, S_CH, .5 * FY41, 'MPa', FY41, 1.)
-    F_CH2 = T_PAT / 25.; S_CH2 = F_CH2 * 1e3 / (3.5 * 70.); chk('Chaveta y cubo del acople, lado reductor, 14 × 9: aplastamiento', gT, S_CH2, .5 * FY41, 'MPa', FY41, 1.)
-    chk('Acople ROTEX 75 T-PUR 98 Shore A: rueda patinando, a 50 °C', gT, T_PAT * 1.2, 1920., 'N·m', n=1.)      # contra el par nominal: sin límite de repeticiones
+S_CH = F_CH0 * 1e3 / (3.5 * 91.); chk('Chaveta del reductor 14 × 9 × 200: aplastamiento', gT, S_CH, .5 * FY41, 'MPa', FY41, 1.)   # solo donde la parte recta cae en los dos asientos de 65 del eje hueco: 46 + 45
 # --- tapa: empuje lateral sobre el aro exterior, anillo en voladizo de Ø120 a Ø176
 M_TA = gH['H'] / (pi * 120.) * 28. * 1e3; MN_TA = FY * 16.**2 / 4; chk('Tapa de la caja: empuje lateral', gH, M_TA, .9 * MN_TA, 'N·mm/mm', MN_TA)
 C_, C0, HV = 221., 230., 40000.
