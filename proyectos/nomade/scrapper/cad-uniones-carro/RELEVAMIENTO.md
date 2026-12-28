@@ -17,7 +17,7 @@ El nervio que quitó no figura quitado en ningún ensamble guardado: N3 y N4 sig
 
 ## B. Croquis de contorno
 
-72 piezas; todos los contornos están totalmente definidos. Ninguna de las 9 piezas de la testera que se consultaron tiene referencias externas.
+72 piezas; todos los contornos están totalmente definidos. Ninguna tiene referencias externas: nada las ata a un croquis maestro.
 
 | Grupo | Piezas | Cómo está |
 |---|---|---|
@@ -46,9 +46,20 @@ EN1 (placa pasante ranurada en los tubos) queda sin clasificar.
 
 - Hoy: TT11 central, 1900 × 180 × 6,35, y dos TT2 de punta, 478 × 180 × 12,7. A tope en x = ±950. La cara de abajo está a la misma altura; la de arriba tiene un escalón de 6,35.
 - Ese escalón obliga a dos bridas distintas: BR1-UT1 de 28,6 en el centro y BR1-UT2 de 22,2 en las puntas. Las dos terminan a la misma altura (172,9).
-- Nada en la geometría impide una chapa única de 12,7 × 180 × 2856. BR1-UT1 pasa a 22,2 y se eliminan las 2 uniones a tope por testera.
-- Peso: +17,0 kg de chapa y −3,6 kg de bridas por testera.
-- Falta calcular: el centroide de la sección central sube unos 24 mm (de 36 a 60 sobre el eje del modelo), y RIS-9 pide compararlo con RISA. TT11 usaba 0,87 y TT2 0,93 con V14.
+- Motivo del tramo grueso: la flexión de la chapa bajo el bloque de la rueda (uso 0,93 con 12,7, V14; `carro/testera_cierre.py`, `inserto`). También apoya entera ahí la brida de la diagonal. No es la rosca: los M16 de las bridas roscan en las bridas.
+
+Por testera. Altura del centroide de la sección sin bridas, contra el eje de RISA en y = 2336; áreas en mm²; pesos nominales, sin descontar agujeros.
+
+| Opción | Tramo central: área / centroide | Bloque de rueda: área / centroide | Tapa (kg) | Tapa y bridas (kg) | Contra hoy |
+|---|---|---|---|---|---|
+| (a) Hoy | 4096 / 2336,1 (0) | 10 325 / 2357,2 (+21) | 34,2 | 61,9 | — |
+| (b) Única de 12,7; BR1-UT1 de 28,6 a 22,2 | 5239 / 2360,4 (+24) | 10 325 / 2357,2 (+21) | 51,3 | 75,4 | +13,5 kg |
+| (c) Única de 6,35; BR1-UT2 de 22,2 a 28,6 | 4096 / 2336,1 (0) | 9182 / 2346,0 (+10) | 25,6 | 56,7 | −5,2 kg |
+
+- La brida más gruesa de (c) no cubre la rueda: BR1-UT2 va de x = 993 a 1213 y el bloque de 1080 a 1420. Bajo la rueda, 6,35 solo daría 0,93 × 4 = 3,7: no verifica.
+- (c) necesita además un refuerzo sobre cada rueda. Una chapa de 12,7 × 180 × 340 por rueda suma 12,2 kg por testera y choca con BR1-UT2: habría que rediseñar esa zona.
+- Entre x = 950 y 1070 el centroide ya está hoy a 2360,4: los tramos con tapa de 12,7 ya están fuera del eje de RISA.
+- Falta calcular (b) con el centroide corrido 24 mm en el tramo central.
 
 ## E. Antivuelco
 
@@ -77,4 +88,13 @@ Se buscó lo mismo en todas las cartelas G y nervios N: es el único caso.
 | N7 | 8 | 55 (brida) | 70 (G16) |
 | TT15 | 4 | 100 (TT8) | 80 (TT12) |
 
-N4 apoya solo 7 mm en el tubo: el tubo termina ahí. N1 está en el mismo caso, con 14 mm en el 80 × 80.
+N4 apoya solo 7 mm en el tubo: el tubo termina ahí.
+
+**N1** (4 piezas, a los dos lados de G15, en los dos laterales; `n1-apoyo.png`). La cara plana del 80 × 80 termina a 24,1 mm de la cartela; con el chaflán de 10 quedan 14.
+
+| Alternativa | Apoyo en el tubo | Observación |
+|---|---|---|
+| Quitarlo | — | Recomendada; falta verificar G15 sola |
+| Correrlo a lo largo del tubo | 14 | No gana nada: el ancho del tubo es el mismo |
+| Forma tipo N4 | 7 a 14 | No gana nada: limita el tubo, no la forma |
+| Sin chaflán | 24 | Pisa el cordón de la cartela (regla CAR-14) |
