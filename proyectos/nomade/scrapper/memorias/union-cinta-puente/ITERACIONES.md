@@ -98,3 +98,12 @@ Lección: el detalle cambió (bulón → grapa) y quedaron modelos del detalle a
 - Cargas V24 en lugar de V19: el levantamiento sube de 2,56 a 2,84 kN (×ν); los fijos casi no cambian.
 - El code check de RISA usa el espesor nominal y esquinas vivas: se escala por 1,152 (nominal sobre diseño) y, en H3-6, por su cuadrado.
 - Se avisó que con 5 mm de diferencia en el clip el asiento no verificaba (1,05). Estaba mal planteado: sumaba la base 5 mm hacia afuera y la nariz 5 mm hacia adentro, un clip 10 mm más largo que la cota 74 de la ficha. Cada corrimiento por separado da 0,96. Lección: la sensibilidad se hace con variaciones compatibles con las cotas que sí están.
+
+## Rev. 8 (29 dic): fatiga por AISC 360-22, cargas V26
+
+- La Rev. 7 decidía la fatiga con la ISO 5049-1. Fede: decide AISC y la ISO queda de control (D-UC6). El uso máximo a fatiga pasa de 0.87 (ISO, asiento) a 0.48 (AISC, filete cartela–poste del deslizante).
+- V26 ya trae los tubos con 0.93·t: se quitó la escala del code check de la Rev. 7.
+- La revisión independiente agregó tres lugares que la primera lista no tenía: grupo de filetes poste–TS, filete cartela–poste y cartela G10. El segundo gobierna. También el asiento en la cara del poste (categoría E). Lección: la lista de fatiga se arma recorriendo todos los cordones de la resistencia, no solo los que gobernaban con la otra norma.
+- La fórmula impresa del rango admisible llevaba Cf×10⁶ (el resultado estaba bien). En las ecuaciones en SI de la AISC 360-22 (A-3-1M y siguientes), Cf entra como está y n en ciclos.
+- Tapa del clip a fatiga: se informó 1.18 y 1.49 en M646 y M647, y se llegaron a dibujar dos clips en esos apoyos. Estaba mal: la regla simplificada de D-125 aplica 1.2×10⁶ ciclos al rango total cuando el rango con el carro quieto pasa de 0.25 (acá 0.278). El rango total ocurre 1.05×10⁵ veces. Con cada rango y sus ciclos (Palmgren–Miner) da 0.71 con un clip. Fede lo objetó porque el resultado no tenía sentido físico. Lección: cuando la regla simplificada hace fallar algo, se cuenta el daño real antes de proponer un cambio de piezas; el daño ya estaba calculado (0.37) y contradecía el 1.49.
+- El levantamiento de M646 y M647 está exagerado en RISA: los postes centrales están a ±63 en el modelo y a ±119 en el CAD. Queda del lado seguro.
