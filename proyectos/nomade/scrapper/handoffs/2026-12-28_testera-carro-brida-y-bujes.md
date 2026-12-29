@@ -41,3 +41,14 @@ A Fede no lo convencen tres cosas del F2T3 con brida: el motor cargado sobre el 
 7. Reemplazar la testera en el artefacto «Carro del redler».
 ## Skills
 Usadas: inicio-tarea, verificacion-uniones, artefacto-ingenieria, memoria-calculo. Agente revisor-independiente. Context Mode: 31,7 % retenido.
+
+## Selección por catálogo Lentax (28 dic, 21:44 ART; preliminar, sin revisión independiente)
+
+Pedido de Fede: calcular cada línea con el método de su catálogo y dar el modelo exacto para bajar el CAD. Script: `memorias/testera-carro/rev-0/seleccion_lentax.py`. Catálogos leídos: C 222, F 622, KL 723, U 122, BLOC2 423.
+
+- Demanda por rueda motriz: 251 N·m a 31.8 rpm (0.84 kW). Factor de servicio 1.8: grúas, mecanismo de traslación, 16 y 24 h (KL y F pág. 13, C pág. 11; D-TR22). El catálogo U no trae esa tabla: usa un gráfico y pone los puentes grúa en la clase II (pág. 7 y 8); se mantiene 1.8.
+- Qué cambia: antes se exigía además que el par nominal cubriera la rueda patinando (1490 N·m). KL, F y C admiten sobrecargas instantáneas de 2.5 veces la potencia nominal (pág. 6; C pág. 5). Con eso alcanza el F1T3, que se había descartado. U y BLOC2 no dan factor de sobrecarga: lo tiene que informar Lentax.
+- Modelos para el CAD: KL2 (H1a), F1T3 (HB3), U 25 (PN1a, Hu), BLOC2 B2-110 i 50 (H1A), todos con motor 90 L, 2 HP, 4 polos, con freno y eje hueco. C2T3 solo como referencia: la línea C trae eje macizo.
+- El B2-150 deja de hacer falta: sale el B2-110, que admite motor 90 con i 50, 60 u 80 (pág. 7).
+- Rueda directa sobre eje macizo: solo el C5T la soporta (5840 contra unos 4920 daN), con 385 kg y 10 HP.
+- Los nombres de los DXF siguen el catálogo F, pág. 62: HB5 es la posición con brida; HB3, la misma sin brida.
