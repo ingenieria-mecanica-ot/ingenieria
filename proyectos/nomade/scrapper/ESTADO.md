@@ -17,11 +17,12 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v26/RESULTADOS.md` |
-| Traslación: vías, ruedas, motores, topes y garras | **V26** (D-TR70); memorias ya emitidas con V26 | Igual que la anterior |
-| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
+| Puente completo | **V27** (29 dic, D-156): V26 con el carro igual a la V18 (travesaño, 50×50 de 4.75 mm, G5 y G6 articuladas de costado). El puente no cambia: usos dentro de ±0.02. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v27/RESULTADOS.md` |
+| Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V26** (D-TR70). Con V27 la reacción máxima en rueda pasa de 149.2 a 149.3 kN | V26 en `RISA\_Archivo\V26` |
+| Carro del redler solo | **V18 Articulada**, variante pistones (29 dic, D-156); la rígida es control. La variante con tensores quedó descartada por ahora (D-CR35); su última corrida propia es la V16. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
-   Pendiente: reemitir las memorias con V26 y V16. El refuerzo 80×80 del carro de tensores (M490) da 1.03; el de pistones verifica.
+   Pendiente: reemitir las memorias del puente con V27 y las del carro con V18. Largueros del carro (M490): 0.85 con pistones.
+   Uniones de las diagonales del carro con momentos, RISA V18: `memorias/carro/DIAGONALES-CON-MOMENTO.md`. G6 de 9.53 mm da 0.84 articulada de costado (S-CR43, aceptado) y con tapa en la punta delantera de los dos largueros. G15 da 0.94, o 0.47 con tapa. Pivote, travesaño y placas nuevas: hilo del carro, PR 72.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
 7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).
@@ -72,6 +73,7 @@
 
 ## 6. Carro del redler y contrapeso
 
+- **Revisión del V8, Pistones (28 dic):** 0 choques entre piezas propias; no liberado para fabricar. Pivote: travesaño aceptado (D-CR31); con espesores optimizados verifica a resistencia (0.80) y fatiga (0.81) con la peor de RISA V18 y V27; largueros 0.85 dentro del puente (V27). Las puntas del travesaño llevan una placa de 75×60×9.53 contra el larguero (0.79, con el filete del tubo en 5 mm; sin ella la pared da 1.30). G6 en 9.53 da 0.84 con tapa en la punta delantera de los dos largueros. Bridas, bases y fondo del canasto se afinan. Pasó la revisión independiente y un segundo control (29 dic). **Para cerrar:** cilindro (propuesto Rexroth CDT3 80/36/200, `carro/cilindro_rexroth.py`; define EN7, EN11, EN13 y la traba), corrida de RISA con la traba separada del cilindro (propuesta), testera nueva aprobada por Fede (PR 71), memoria, IDEA StatiCa y CAD de Fede. Los tubos 80×80 quedan en 6.35 (D-CR32) y los 50×50 son de 4.75, no de 3.2 (D-CR33): RISA V18 (`carro/v18_desde_v17.py`) corrida rígida y articulada; pivote, travesaño y placas usan la envolvente de las dos. El puente ya se corrió con este carro: V27, 14 modelos (PR 75). La testera y los motores nuevos no están en ese modelo. G6, traba, rodillos y esperar el plano del cilindro: aceptados. Detalle: `handoffs/2026-12-28_revision-carro-pistones-v8.md`.
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
 - **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos se rehicieron el 28 dic. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
@@ -86,7 +88,7 @@
 - **Falta:**
   1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
   2. Definir el material del pasador Ø50 (S-CR24) y el diámetro del pasador del pistón (S-CR25).
-  3. Elegir entre Pistones y Tensores. Tensores no está calculada.
+  3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora.
   4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
   5. Planos del canasto del contrapeso y memoria de la testera del carro.
 - **Cilindros de regulación** (`regulacion-punta-cilindros/rev-0`): memoria hecha; falta la revisión independiente.
