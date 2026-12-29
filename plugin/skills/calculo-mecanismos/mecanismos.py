@@ -21,8 +21,8 @@ def rueda(P, Pmin, D, W, bhn, v, clase):
 # --- eje: Shigley cap. 6 y 7
 KA = {'rectificado': (1.38, -.067), 'mecanizado': (3.04, -.217), 'laminado': (38.6, -.650), 'forjado': (54.9, -.758)}   # tabla 6-2
 KE = {50: 1., 90: .897, 95: .868, 99: .814, 99.9: .753}                                                                 # tabla 6-4
-def limite_fatiga(Sut, d, acabado='mecanizado', conf=99):
-    """Se = ka kb ke Se' (ec. 6-10, 6-17 a 6-19). Eje que gira, a flexion."""
+def limite_fatiga(Sut, d, acabado='mecanizado', conf=99.9):
+    """Se = ka kb ke Se' (ec. 6-10, 6-17 a 6-19). Eje que gira, a flexion. Confiabilidad del departamento: 99.9 %."""
     a, b = KA[acabado]; ka = min(a * Sut**b, 1.)                          # la curva no se usa por encima de 1
     if not 7.62 <= d <= 254: raise ValueError('d fuera de la ec. 6-19: 7.62 a 254 mm')
     kb = 1.24 * d**-.107 if d <= 51 else 1.51 * d**-.157
@@ -55,6 +55,12 @@ def cmaa_fatiga(Sum, Sy, clase, Ksc, KT, KS, sR, tR, sav=0., tav=0.):
 def cmaa_fatiga_corte(Sum, clase, Ksc, KST, KSV, tT, tV):
     """Uso a fatiga de torsion mas corte transversal (4.11.4.2 b)."""
     return (KST * tT + KSV * tV) * CLASE[clase][1] * sqrt(3) / (.36 * Sum * Ksc)
+
+def cmaa_diametro(Su, Sum, clase, Ksc, KT, KS, M, T, uso=.8):
+    """Diametro minimo de un eje macizo, el que decide: (estatico 4.11.4.1 e, fatiga 4.11.4.2 c con todo alternado). M y T en N mm.
+    Falta controlar despues el corte (cmaa_estatico y cmaa_fatiga_corte) y las demas secciones."""
+    f = lambda a, b, adm: (16 / pi * sqrt(4 * (a * M)**2 + 3 * (b * T)**2) / (adm * uso))**(1 / 3)
+    return f(1, 1, Su / 5), f(KT, KS, .36 * Sum * Ksc / CLASE[clase][1])
 
 # --- rodamiento (SKF, cap. B.3)
 def vida(C, P, rpm, rodillos=True):
@@ -90,7 +96,7 @@ def motor_viento(m, v, f, Ks, area, p=239.4, E=.9):
 
 if __name__ == '__main__':
     ok = lambda x, y, tol=.01: abs(x / y - 1) <= tol or exit(f'No coincide: {x} contra {y}')
-    Se = limite_fatiga(724, 27.94); ok(Se, 186.75)                                                             # Shigley, ej. 7-1
+    Se = limite_fatiga(724, 27.94, conf=99); ok(Se, 186.75)                                                             # Shigley, ej. 7-1
     ok(goodman(27.94, 724, Se, 1.58, 1.37, Ma=142354.8, Tm=124278.), 1.52)
     ok(diametro(1.52, 724, Se, 1.58, 1.37, Ma=142354.8, Tm=124278.), 27.94)
     ok(Kf(1.68, 2.79, 724), 1.58, .02); ok(Kf(1.42, 2.79, 724, True), 1.37, .02)                               # q se lee de un grafico
@@ -101,6 +107,8 @@ if __name__ == '__main__':
     ok(ajuste(.05, 85, 130, 0, 50, .1)[3] / ajuste(.05, 85, 130, 0, 50, .1)[0], 3.117)
     ok(fluencia(27.94, 565.39, 1.58, 1.37, 142354.8, 124278.), 4.50)                                          # ej. 7-1
     ok(cmaa_estatico(500, 0, 100, 50, 0)[2], 1.3229); ok(cmaa_fatiga_corte(500, 'A', 1., 1., 1., 180 / sqrt(3), 0), 1.)
+    de, df = cmaa_diametro(600, 570, 'F', .75, 1.8, 1.5, 3e6, 1e6); s = lambda d: (32 * 3e6 / pi / d**3, 16 * 1e6 / pi / d**3)
+    ok(cmaa_estatico(600, 0, *s(de), 0)[2], .8); ok(cmaa_fatiga(570, 310, 'F', .75, 1.8, 1.5, *s(df)), .8)
     F = 20000 * (9.80665 * 15 / 2000 + .1 * (1.05 + .1 / .3048 / 7.5) / .9)                                   # la misma cuenta, con fuerzas en N
     ok(motor(20000, 20, .1, 15, 1.5, 1.), F * 20 / 60 / 1.5 / 1000)
     ok(motor_viento(20000, 20, 15, 1., 10), .75 * (20000 * 9.80665 * 15 / 2000 + 2394 / .9) * 20 / 60 / 1000)

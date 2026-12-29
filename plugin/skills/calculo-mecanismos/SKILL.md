@@ -1,10 +1,10 @@
 ---
 name: calculo-mecanismos
-description: Dimensionar y verificar mecanismos con cálculo analítico, es decir rueda y riel, ejes (resistencia, fatiga, diagramas), chavetas, ajustes con apriete, rodamientos, retenes, motores y motorreductores. Usar SIEMPRE antes de definir un diámetro de eje, un radio, un rodamiento, un retén, una chaveta o un motor, y antes de revisar o corregir uno existente.
+description: Dimensionar y verificar mecanismos de transmisión de potencia con cálculo analítico, es decir rueda y riel, ejes (resistencia, fatiga, diagramas, tensiones y círculo de Mohr), chavetas, ajustes con apriete, rodamientos, retenes, motores y motorreductores. Usar SIEMPRE antes de definir un diámetro de eje, un radio, un rodamiento, un retén, una chaveta o un motor, y antes de revisar o corregir uno existente.
 ---
 # Cálculo de mecanismos
 
-Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`. Las uniones de acero que sostienen el mecanismo (soporte, bridas, cordones, bulones) van con la skill `verificacion-analitica`.
+Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`. Las uniones de acero que sostienen el mecanismo (soporte, bridas, cordones, bulones) van con la skill `verificacion-uniones`; una chapa o un nervio suelto, con `verificacion-piezas`.
 
 ## Archivos
 - `reglas.md`: orden de trabajo, con qué se calcula cada pieza, los 8 casos y los puntos por definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-mecanismos/reglas.json`: no se edita a mano.
@@ -13,7 +13,8 @@ Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es un
 ## Con qué se calcula
 Lo fijó Fede el 29 dic 2026. Un subproyecto puede cambiarlo en su `CLAUDE.md`.
 1. **Rueda y riel:** CMAA 70, al pie de la letra.
-2. **Eje, chaveta y ajuste:** Shigley. El eje se controla además con la CMAA 70, 4.11.
+2. **Eje:** decide la CMAA 70, 4.11. Shigley se informa al lado, con 99.9 % de confiabilidad y como referencia 2.0 a fatiga y 1.5 a fluencia. Si queda por debajo de esa referencia, la memoria lo marca; no cambia el diámetro por sí solo.
+   **Chaveta y ajuste:** Shigley, porque la CMAA no da la cuenta.
 3. **Rodamientos y retenes:** catálogo SKF. Las horas las da la clase de servicio de la CMAA 70, 4.8.2.
 4. **Motorreductor:** siempre Lentax. La potencia sale de la CMAA 70, 5.2.9.
 
@@ -39,4 +40,4 @@ Lo fijó Fede el 29 dic 2026. Un subproyecto puede cambiarlo en su `CLAUDE.md`.
 Formato plano. Rojo, fuerza de afuera. Azul, esfuerzo interno en una cara cortada o presión entre dos piezas. Rayado, cortado. Las primitivas están en `herramientas/definicion-verificacion/esquemas.js`; los ejemplos, en `herramientas/definicion-mecanismos/esquemas.js`.
 
 ## Antes de emitir
-Revisión independiente con el agente `revisor-independiente`. Los puntos por definir de `reglas.md` que sigan abiertos se declaran como SUPUESTO en la memoria.
+Revisión independiente con el agente `revisor-independiente`. Un diseño nuevo se dimensiona hasta uso 0.80; lo que ya existe verifica hasta 1.00.
