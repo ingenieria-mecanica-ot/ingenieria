@@ -95,5 +95,6 @@ Reemplaza el soporte de brazo a 760 del centro. Es una sola chapa F-24 de 12.7 p
 - **Arrastra:** KL2 30 mm más afuera y eje motriz 30 más largo (450.8), fondo de 6.35 × 2300, pared lateral de 372, diafragmas de punta corridos y, en el alma de afuera de la motriz, 4 agujeros Ø18 por rueda, a ±140 y ±55 del eje, en lugar de los de 660 y 860.
 - **Fuerza sobre el eje hueco:** 8.8 kN en servicio y 11.9 kN patinando, contra 18.8 del catálogo.
 - **Revisión independiente:** no bloquea. Se corrigieron el par repartido entre las filas de patas, el corrimiento horizontal del eje por la tracción, la chapa horizontal corrida 25 mm, el par sobre la pared y la flexión de la pared fuera de su plano. Ninguna fila pasa de 0.80; soporte, 0.73.
+- **RISA V19 del carro:** cuentas repetidas con `carro/datos-v19`; el mayor cambio es de +0.02 (cajón junto a las bridas, 0.71) y ninguna fila pasa de 0.80.
 - **Peso:** testera motriz de 363.8 a 327.4 kg.
-- **Pendiente:** repetir `calculo.py` con RISA V19 del carro (vigente desde el 29 dic 12:32 ART; las cuentas usan V18); S-CR58, S-CR59, S-CR61 y S-CR62; acceso de llave (27 mm) a los 2 bulones del lado del motor.
+- **Pendiente:** S-CR58, S-CR59, S-CR61 y S-CR62; acceso de llave (27 mm) a los 2 bulones del lado del motor.
