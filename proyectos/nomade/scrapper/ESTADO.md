@@ -17,11 +17,12 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v26/RESULTADOS.md` |
-| Traslación: vías, ruedas, motores, topes y garras | **V26** (D-TR70); memorias ya emitidas con V26 | Igual que la anterior |
-| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
+| Puente completo | **V27** (29 dic, D-156): V26 con el carro igual a la V18 (travesaño, 50×50 de 4.75 mm, G5 y G6 articuladas de costado). El puente no cambia: usos dentro de ±0.02. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v27/RESULTADOS.md` |
+| Traslación: vías, ruedas, motores, topes y garras | Memorias emitidas con **V26** (D-TR70). Con V27 la reacción máxima en rueda pasa de 149.2 a 149.3 kN | V26 en `RISA\_Archivo\V26` |
+| Carro del redler solo | **V18 Articulada**, variante pistones (29 dic, D-156); la rígida es control. La variante con tensores quedó descartada por ahora (D-CR35); su última corrida propia es la V16. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
-   Pendiente: reemitir las memorias con V26 y V16. El refuerzo 80×80 del carro de tensores (M490) da 1.03; el de pistones verifica.
+   Pendiente: reemitir las memorias del puente con V27 y las del carro con V18. Largueros del carro (M490): 0.85 con pistones.
+   Uniones de las diagonales del carro con momentos, RISA V18: `memorias/carro/DIAGONALES-CON-MOMENTO.md`. G6 de 9.53 mm da 0.84 articulada de costado (S-CR43, aceptado) y con tapa en la punta delantera de los dos largueros. G15 da 0.94, o 0.47 con tapa. Pivote, travesaño y placas nuevas: hilo del carro, PR 72.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
 7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).
