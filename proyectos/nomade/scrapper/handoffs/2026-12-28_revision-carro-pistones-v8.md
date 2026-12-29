@@ -27,7 +27,7 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 - **RISA V17 Piston** (V16 más el travesaño TP1; `carro/v17_desde_v16.py`; corrida en DESKTOP-4L9MS8T con permiso de Fede, 0 errores, 74 combinaciones; la V16 no se tocó). El empuje sobre los pivotes baja de 51 a 6.1 kN; TP1 toma 26.8 a 59.1 kN de compresión.
 - **Usos de barra V17:** M14 0.805 (era 0.664), M16 0.788 (0.649), TP1 0.788, M207 y M223 0.745. M14 supera por 0.005 el 0.80 de los diseños nuevos; verifica hasta 1.00.
 - **Pivote con la V17** (`memorias/carro/pivote-v17/pivote_v17.py`): resistencia: bulones 0.62, EN2 0.78, EN1 0.66, perno 0.78, cordón del perno 0.59. Fatiga (AISC 360-22 ap. 3): EN1 0.80, EN2 0.49, perno 0.28, bulones 0.07. El empuje lateral va por contacto en un solo sentido por pivote; con tuerca en los dos sentidos EN1 no daría a fatiga (0.88 en 15.88, 1.30 en 12.7). EN2 en F-24 da 1.33.
-- **Otros espesores revisados:** cartelas G de 6.35 a 4.76 ahorra unos 10 kg y agrega un espesor: no conviene. Tubos 80×80: RISA V18 (`carro/v18_desde_v17.py`), 24 tubos de 6.35 a 4.75, los largueros M14 y M16 quedan; 55 de 246 kg. Sin correr.
+- **Otros espesores revisados:** cartelas G de 6.35 a 4.76 ahorra unos 10 kg y agrega un espesor: no conviene. Tubos 80×80 de 6.35 a 4.75 (24 tubos, 55 de 246 kg): Fede no lo quiso, quedan en 6.35 (D-CR32); la V18 no se corrió.
 - **Falta:** soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
