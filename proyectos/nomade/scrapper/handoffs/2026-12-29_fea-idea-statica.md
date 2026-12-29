@@ -12,7 +12,8 @@ Hilo «Modelar el proyecto en IDEA y Code_Aster». Rama `claude/project-thread-6
 1. Apoyo deslizante de la cinta con el clip en IDEA StatiCa (D-UC3 a D-UC7).
 2. FEA de NS-8 y de la unión central inferior: hoja de lectura aprobada antes de correr (`simulacion/UNIONES-FEA.md`).
 3. Comparar la fuerza de cada cordón entre memoria e IDEA (tercera condición de D-152). Conviene con las memorias ya reemitidas con V26.
-4. Carro: rehacer los modelos cuando el CAD tenga D-CR19 y D-CR20; modelo del carro con tensores; elegir qué va a FEA.
+4. Carro: los 22 modelos son con V16 y el carro ya va por la V18 (hilo del carro, PR 72 y 75). Se rehacen una sola vez, con el cilindro y la testera definidos; empezar por el travesaño contra el larguero. Después, elegir qué va a FEA.
+   Puente: se prepara la V27 (la V26 con el carro nuevo). Al terminar, comparar y recalcular en IDEA solo lo que cambie.
 5. Testera propia del carro: IDEA cuando esté definida.
 6. Memoria de IDEA StatiCa en formato C, con el FEA como anexo.
 
