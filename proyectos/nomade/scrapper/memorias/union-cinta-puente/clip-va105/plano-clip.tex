@@ -1,6 +1,6 @@
 \documentclass[10pt]{article}\usepackage[a4paper,landscape,margin=1cm]{geometry}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-noshorthands]{babel}
 \usepackage{newunicodechar}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\usepackage{shigley-tikz,booktabs}\usetikzlibrary{decorations.pathmorphing}\pagestyle{empty}\parindent0pt
-\begin{document}\textbf{\large Unión cinta--puente: apoyo deslizante con clip VA 105/36/13} \hfill 28 dic 2026 · 20 apoyos por puente · medidas en mm\par\smallskip
+\begin{document}\textbf{\large Unión cinta--puente: apoyo deslizante con clip VA 105/36/13} \hfill 29 dic 2026 · 20 apoyos por puente, 22 clips · medidas en mm\par\smallskip
 \begin{minipage}[t]{.49\linewidth}\textbf{HOY} (grapa), corte\par \begin{tikzpicture}[x=0.05cm,y=0.05cm]\draw[chapa corte] (-50,-6.35) rectangle (100,0);
 \draw[chapa corte] (-40,-81.35) rectangle (-33.65,-6.35);
 \draw[chapa corte] (33.65,-81.35) rectangle (40,-6.35);
@@ -42,7 +42,7 @@
 \draw[thin,->,>=latex] (26,56)--(20,21); \node[font=\scriptsize,anchor=south,align=left] at (26,56) {goma 13};
 \draw[thin,->,>=latex] (108,12)--(91,1.5); \node[font=\scriptsize,anchor=west,align=left] at (108,12) {filete 6: fondo, dos\\lados y chaflán};
 \draw[thin,->,>=latex] (3,38)--(5,4); \node[font=\scriptsize,anchor=south,align=left] at (3,38) {calce AHC\\(sin cambio)};\end{tikzpicture}\end{minipage}\hfill
-\begin{minipage}[t]{.5\linewidth}\textbf{NUEVO}, planta del asiento\par \begin{tikzpicture}[x=0.042cm,y=0.042cm]\draw[chapa vista] (-50,-100) rectangle (100,100);
+\begin{minipage}[t]{.5\linewidth}\begin{minipage}[t]{.55\linewidth}\textbf{NUEVO}, planta: 18 apoyos\par \begin{tikzpicture}[x=0.036cm,y=0.036cm]\draw[chapa vista] (-50,-100) rectangle (100,100);
 \draw[dashed] (-40,-40) rectangle (40,40);
 \draw[chapa corte] (-34,-100) rectangle (-24.5,100);
 \draw[chapa vista] (-9.5,-90) rectangle (10.5,90);
@@ -60,10 +60,29 @@
 \draw[thin] (87.5,-35.5)--(113.0,-35.5) (87.5,35.5)--(113.0,35.5);\draw[<->,>=latex] (111.5,-35.5)--(111.5,35.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {71};
 \draw[thin] (87.5,-100)--(113.0,-100) (87.5,-35.5)--(113.0,-35.5);\draw[<->,>=latex] (111.5,-100)--(111.5,-35.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {64.5};
 \node[font=\scriptsize,anchor=south] at (35.5,108) {punta del ala de la UPN 140};
-\draw[thin,->,>=latex] (122,112)--(75,35.5); \node[font=\scriptsize,anchor=west,align=left] at (122,112) {filete de cateto 6 (línea gruesa):\\fondo, dos lados y chaflán;\\sin cordón hacia el ala};
 \draw[thin,->,>=latex] (-10,118)--(5,80); \node[font=\scriptsize,anchor=south,align=left] at (-10,118) {calce 20×180};
-\draw[thin,->,>=latex] (-58,112)--(-30,95); \node[font=\scriptsize,anchor=south,align=left] at (-58,112) {chapa vertical};\end{tikzpicture}\par\medskip\footnotesize
+\draw[thin,->,>=latex] (-58,112)--(-30,95); \node[font=\scriptsize,anchor=south,align=left] at (-58,112) {chapa vertical};\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{.43\linewidth}\textbf{NUEVO}, planta: M646 y M647\par \begin{tikzpicture}[x=0.036cm,y=0.036cm]\draw[chapa vista] (-50,-100) rectangle (100,100);
+\draw[dashed] (-40,-40) rectangle (40,40);
+\draw[chapa corte] (-34,-100) rectangle (-24.5,100);
+\draw[chapa vista] (-9.5,-90) rectangle (10.5,90);
+\draw[dash dot] (35.5,-108)--(35.5,108);
+\draw[line width=2pt] (46.5,87.5)--(87.5,87.5)--(87.5,16.5)--(61.5,16.5)--(48,38.5);
+\draw[chapa vista,fill=gray!25] (42.5,47.5)--(42.5,82)--(46.5,87.5)--(87.5,87.5)--(87.5,16.5)--(61.5,16.5)--cycle;
+\draw (67,52) circle (8);
+\draw[dashed] (11.3,22) rectangle (46,82);
+\draw[line width=2pt] (46.5,-16.5)--(87.5,-16.5)--(87.5,-87.5)--(61.5,-87.5)--(48,-65.5);
+\draw[chapa vista,fill=gray!25] (42.5,-56.5)--(42.5,-22)--(46.5,-16.5)--(87.5,-16.5)--(87.5,-87.5)--(61.5,-87.5)--cycle;
+\draw (67,-52) circle (8);
+\draw[dashed] (11.3,-82) rectangle (46,-22);
+\draw[thin] (35.5,-87.5)--(35.5,-113.0) (42.5,-87.5)--(42.5,-113.0);\draw[<->,>=latex] (35.5,-111.5)--(42.5,-111.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {7};
+\draw[thin] (87.5,-87.5)--(87.5,-113.0) (100,-87.5)--(100,-113.0);\draw[<->,>=latex] (87.5,-111.5)--(100,-111.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {12.5};
+\draw[thin] (87.5,87.5)--(113.0,87.5) (87.5,100)--(113.0,100);\draw[<->,>=latex] (111.5,87.5)--(111.5,100) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {12.5};
+\draw[thin] (87.5,16.5)--(113.0,16.5) (87.5,87.5)--(113.0,87.5);\draw[<->,>=latex] (111.5,16.5)--(111.5,87.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {71};
+\draw[thin] (87.5,-16.5)--(113.0,-16.5) (87.5,16.5)--(113.0,16.5);\draw[<->,>=latex] (111.5,-16.5)--(111.5,16.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {33};
+\draw[thin] (87.5,-87.5)--(113.0,-87.5) (87.5,-16.5)--(113.0,-16.5);\draw[<->,>=latex] (111.5,-87.5)--(111.5,-16.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {71};
+\draw[thin] (87.5,-100)--(113.0,-100) (87.5,-87.5)--(113.0,-87.5);\draw[<->,>=latex] (111.5,-100)--(111.5,-87.5) node[midway,fill=white,inner sep=1pt,font=\scriptsize,rotate=90] {12.5};
+\node[font=\scriptsize,anchor=south] at (35.5,108) {punta del ala};\end{tikzpicture}\end{minipage}\par\medskip\footnotesize
 \begin{tabular}{@{}lll@{}}\toprule Pieza & Hoy & Nuevo\\\midrule
 Asiento AHM & 150×200×6.35 con Ø22 & 150×200×12.7 sin agujero\\ Poste CUCM & largo 197.3 & largo 190.95 (igual al CUCF)\\ Grapa AHG & 80×64×12.7 & se elimina\\ Suplemento AHS & 63.5×80×19.05 & se elimina\\
-M20×70, tuerca, 2 arandelas & 1 juego & se elimina\\ Clip VA 105/36/13 & --- & 1, con M16 8.8 a 175 N·m\\\bottomrule\end{tabular}\par\smallskip
-Sin cambio: calce AHC, chapa vertical, cartelas, refuerzos y los 2 apoyos fijos. Chapas F-24. Clip según la ficha del fabricante: luz de 7, goma 13 y garganta 4 como mínimo; la forma sin cota, a escala de la ficha.\end{minipage}\end{document}
+M20×70, tuerca, 2 arandelas & 1 juego & se elimina\\ Clip VA 105/36/13 & --- & 1 (2 en M646 y M647), con M16 8.8 a 175 N·m\\\bottomrule\end{tabular}\par\smallskip
+Línea gruesa: filete de cateto 6 en el fondo, los dos lados y el chaflán, sin cordón hacia el ala.\par M646 y M647: los dos apoyos centrales del lado del redler, a 119 a cada lado del medio del puente. Los dos clips van con la misma orientación.\par Sin cambio: calce AHC, chapa vertical, cartelas, refuerzos y los 2 apoyos fijos. Chapas F-24. Clip según la ficha del fabricante: luz de 7, goma 13 y garganta 4 como mínimo; la forma sin cota, a escala de la ficha.\end{minipage}\end{document}

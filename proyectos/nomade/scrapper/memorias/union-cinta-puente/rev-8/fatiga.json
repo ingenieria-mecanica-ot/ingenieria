@@ -1160,6 +1160,128 @@
    "n": 1200000.0
   },
   {
+   "id": "CTf",
+   "titulo": "Fatiga: tapa del clip, borde del agujero del bulón",
+   "ref": "AISC 360-22 Ap. 3, t.A-3.1 caso 1.5",
+   "que": "El levantamiento de la cinta flexiona la tapa, que pierde sección en el agujero del bulón.",
+   "U": 0.745,
+   "dem": "63.2~MPa",
+   "cap": "84.8~MPa",
+   "tipo": "fatiga",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³. En M646 y M647, la mitad del levantamiento por clip. Cargas del caso I divididas por 1.5.",
+     "q": [
+      "\\sigma &= \\frac{F_{up}}{n_{clip}}\\cdot\\frac{64-11.3}{700}\\cdot\\frac{1}{1.5}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.2; Decisión interna D-UC7"
+    },
+    {
+     "t": "Rango de tensión",
+     "e": "Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.",
+     "q": [
+      "\\Delta\\sigma &= 63.2-(0.0) = \\boxed{63.2\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.1; Decisión interna D-127"
+    },
+    {
+     "t": "Cantidad de ciclos",
+     "e": "Rango con el carro quieto, que se repite en cada pasada del puente: 17.6 MPa, más de 0.25 veces el total.",
+     "q": [
+      "n &= 1.2\\times10^6"
+     ],
+     "r": "Decisión interna D-125"
+    },
+    {
+     "t": "Rango admisible",
+     "e": "Caso 1.5 de la t.A-3.1 (pieza con agujeros, en la sección neta), categoría D. El par de 175 N·m no llega al pretensado de la norma: se toma como agujero abierto.",
+     "q": [
+      "F_{SR} &= 6900\\Big(\\frac{2.2}{n}\\Big)^{0.333} = 6900\\Big(\\frac{2.2}{1.2\\times10^6}\\Big)^{0.333} \\ge F_{TH} = 48,\\qquad F_{SR} = \\boxed{84.8\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.3 (A-3-1M)"
+    },
+    {
+     "t": "Uso",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "U &= \\frac{\\Delta\\sigma}{F_{SR}} = \\frac{63.2}{84.8} = \\boxed{0.74}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.3"
+    }
+   ],
+   "eq": "",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "comb": "Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro",
+   "fuente": "V26",
+   "cat": "D",
+   "n": 1200000.0
+  },
+  {
+   "id": "CMf",
+   "titulo": "Fatiga: bulón M16 del clip",
+   "ref": "AISC 360-22 Ap. 3, t.A-3.1 caso 8.5",
+   "que": "La tapa hace palanca sobre el bulón cada vez que la cinta se levanta.",
+   "U": 0.3674,
+   "dem": "17.6~MPa",
+   "cap": "48.0~MPa",
+   "tipo": "fatiga",
+   "pasos": [
+    {
+     "t": "Tensión de servicio",
+     "e": "Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado. Cargas del caso I divididas por 1.5.",
+     "q": [
+      "f_t &= \\frac{F_{up}}{n_{clip}}\\cdot\\frac{87-11.3}{87-64}\\cdot\\frac{1}{A_t}\\cdot\\frac{1}{1.5},\\qquad A_t = \\frac{\\pi}{4}(16-0.9382\\cdot2)^2 = 157\\,\\mathrm{mm^2}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.4, (A-3-7M)"
+    },
+    {
+     "t": "Rango de tensión",
+     "e": "Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.",
+     "q": [
+      "\\Delta\\sigma &= 17.6-(0.0) = \\boxed{17.6\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.1; Decisión interna D-127"
+    },
+    {
+     "t": "Cantidad de ciclos",
+     "e": "Rango con el carro quieto, que se repite en cada pasada del puente: 4.9 MPa, más de 0.25 veces el total.",
+     "q": [
+      "n &= 1.2\\times10^6"
+     ],
+     "r": "Decisión interna D-125"
+    },
+    {
+     "t": "Rango admisible",
+     "e": "Caso 8.5 de la t.A-3.1 (bulones a tracción), categoría G.",
+     "q": [
+      "F_{SR} &= 6900\\Big(\\frac{0.39}{n}\\Big)^{0.333} = 6900\\Big(\\frac{0.39}{1.2\\times10^6}\\Big)^{0.333} \\ge F_{TH} = 48,\\qquad F_{SR} = \\boxed{48.0\\,\\mathrm{MPa}}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.4, (A-3-1M)"
+    },
+    {
+     "t": "Uso",
+     "e": "Verifica si es menor o igual que 1.",
+     "q": [
+      "U &= \\frac{\\Delta\\sigma}{F_{SR}} = \\frac{17.6}{48.0} = \\boxed{0.37}"
+     ],
+     "r": "AISC 360-22 Ap. 3 §3.3"
+    }
+   ],
+   "eq": "",
+   "Uc": null,
+   "FS": null,
+   "nu_cota": false,
+   "nota": "",
+   "comb": "Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro",
+   "fuente": "V26",
+   "cat": "G",
+   "n": 1200000.0
+  },
+  {
    "id": "CWf",
    "titulo": "Fatiga: cordón de la base del clip",
    "ref": "AISC 360-22 Ap. 3, t.A-3.1 caso 8.2",
@@ -1344,59 +1466,7 @@
   }
  ],
  "info": {
-  "CTf": {
-   "donde": [
-    [
-     11,
-     "RUEDA IZQ - CENTRO DERECHO",
-     true
-    ],
-    [
-     8,
-     "IZQUIERDA",
-     false
-    ]
-   ],
-   "U": 1.1828388077194147,
-   "dS": 126.37961904761906,
-   "dQ": 35.133333333333326,
-   "n": 1200000.0,
-   "FSR": 106.84432927195436,
-   "hi": 126.37961904761906,
-   "lo": 0.0,
-   "barra": "M646",
-   "est": null,
-   "cat": "C",
-   "vec": false,
-   "miner": 0.18263225970787972
-  },
-  "CMf": {
-   "donde": [
-    [
-     11,
-     "RUEDA IZQ - CENTRO DERECHO",
-     true
-    ],
-    [
-     8,
-     "IZQUIERDA",
-     false
-    ]
-   ],
-   "U": 0.7347009019012387,
-   "dS": 35.26564329125946,
-   "dQ": 9.803792813296909,
-   "n": 1200000.0,
-   "FSR": 48.0,
-   "hi": 35.26564329125946,
-   "lo": 0.0,
-   "barra": "M646",
-   "est": null,
-   "cat": "G",
-   "vec": false,
-   "miner": 0.044770285865900476
-  },
-  "CTd": {
+  "uno": {
    "donde": [
     [
      11,
@@ -1419,8 +1489,8 @@
    "barra": "M646",
    "est": null,
    "cat": "D",
-   "vec": false,
-   "miner": 0.36526451941575944
-  }
+   "vec": false
+  },
+  "Fup": 1678.6666666666667
  }
 }

@@ -1,4 +1,4 @@
-"""Esquema HOY / PROPUESTA: dos clips en M646 y M647. Uso: python propuesta.py -> propuesta-clips.pdf. Planta del asiento, mm desde bordes de pieza."""
+"""Planta del asiento: un clip en 18 apoyos y dos en M646 y M647 (D-UC7). Uso: python dos_clips.py -> dos-clips.pdf. Planta del asiento, mm desde bordes de pieza."""
 import subprocess
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -13,8 +13,8 @@ def planta(ox, tit, ys, cotas):
     o.append(f'\\draw[<->,>=stealth,line width=.3pt] {P(0, -14)}--{P(150, -14)} node[midway,below,font=\\scriptsize] {{150}};')
     return ''.join(o)
 tex = r'\documentclass[tikz,border=4pt]{standalone}\usepackage[utf8]{inputenc}\begin{document}\begin{tikzpicture}' + \
-    planta(0, 'HOY: 1 clip', [64.5], [(0, 64.5), (64.5, 135.5), (135.5, 200)]) + \
-    planta(7.6, 'PROPUESTA: 2 clips', [19, 110], [(0, 19), (19, 90), (90, 110), (110, 181), (181, 200)]) + \
+    planta(0, '18 apoyos: 1 clip', [64.5], [(0, 64.5), (64.5, 135.5), (135.5, 200)]) + \
+    planta(7.6, 'M646 y M647: 2 clips', [12.5, 116.5], [(0, 12.5), (12.5, 83.5), (83.5, 116.5), (116.5, 187.5), (187.5, 200)]) + \
     r'\end{tikzpicture}\end{document}'
-(H/'propuesta-clips.tex').write_text(tex, encoding='utf-8')
-subprocess.run(['pdflatex', '-interaction=nonstopmode', 'propuesta-clips.tex'], cwd=H, check=True, capture_output=True)
+(H/'dos-clips.tex').write_text(tex, encoding='utf-8')
+subprocess.run(['pdflatex', '-interaction=nonstopmode', 'dos-clips.tex'], cwd=H, check=True, capture_output=True)

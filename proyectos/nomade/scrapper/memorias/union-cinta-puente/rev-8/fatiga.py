@@ -87,18 +87,16 @@ R['CWf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.cordon(q)[0]/CL.a] for 
 R['CAf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.Mo(q)/CL.SA] for q in q7(v)])), 'C')
 R['CEf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.voladizo(q, True)/CL.SA] for q in q7(v)])), 'E')      # cara del poste (x = 40)
 up = lambda v: np.maximum(0, -v[:, 1:2])
-R['CTf'] = peor(todos(DESL, ifz, lambda v: up(v)*(64 - 11.3)/700), 'C')
-R['CMf'] = peor(todos(DESL, ifz, lambda v: up(v)*(87 - 11.3)/(87 - 64)/A16), 'G')
-
-# Tapa y bulón del clip: cuenta informativa (I-R7d) y daño acumulado con los dos niveles de rango (total de la pasada y carro quieto)
-Cf = dict(C=4.4, D=2.2, G=.39)
-R['CTd'] = peor(todos(DESL, ifz, lambda v: up(v)*(64 - 11.3)/700), 'D')
-for k in ('CTf', 'CMf', 'CTd'):
-    x = R[k]; x['miner'] = sum(n/(Cf[x['cat']]*(6900/s_)**3) for n, s_ in ((N1, x['dS']), (N2, x['dQ'])))
+# Tapa y bulón del clip: M646 y M647 llevan dos clips y cada uno toma la mitad del levantamiento (D-UC7)
+DOS = ('M646', 'M647')
+def clip_(g, cat): return max((peor(todos(P, ifz, lambda v, k=k: up(v)*g/k), cat) for P, k in ((DOS, 2), ([p for p in DESL if p not in DOS], 1))), key=lambda x: x['U'])
+R['CTf'] = clip_((64 - 11.3)/700, 'D')
+R['CMf'] = clip_((87 - 11.3)/(87 - 64)/A16, 'G')
+UNO = peor(todos(DESL, ifz, lambda v: up(v)*(64 - 11.3)/700), 'D'); FUP = UNO['dS']*700/(64 - 11.3)     # con un solo clip, y rango de levantamiento en N
 
 # ================================================================== chequeos para la memoria
 from pasos_tex import paso, L, B, MPa
-CFT = dict(C=(4.4, 69, 'C'), E=(1.1, 31, 'E'), G=(.39, 48, 'G'))
+CFT = dict(C=(4.4, 69, 'C'), D=(2.2, 48, 'D'), E=(1.1, 31, 'E'), G=(.39, 48, 'G'))
 T = {  # id: título, caso de la t.A-3.1, qué se verifica, texto y fórmula de la tensión
  'F1': ('Fatiga: poste fijo, pies de filete de cartelas y cubrejuntas', '7.1', 'Las cartelas y cubrejuntas soldadas al poste cortan el flujo de tensiones; ahí empieza la fisura.', 'esq'),
  'F2': ('Fatiga: poste deslizante, pies de filete de cartelas y cubrejuntas', '7.1', 'Las cartelas y cubrejuntas soldadas al poste cortan el flujo de tensiones; ahí empieza la fisura.', 'esq'),
@@ -117,6 +115,8 @@ T = {  # id: título, caso de la t.A-3.1, qué se verifica, texto y fórmula de 
    ('FI', 'cartela G10, pie y raíz de los filetes', '5.7', 'La cartela G10 se flexiona en la línea de soldadura.', 'gc'))},
  'F5bC': ('Fatiga: garganta del filete chapa vertical–asiento del deslizante', '8.2', 'El filete lleva al asiento el momento y el corte de la chapa vertical.', 'fil'),
  'FB': ('Fatiga: bulones M20 del fijo', '8.5', 'La tracción de los bulones cambia cuando la cinta tira de la chapa vertical.', 'bul'),
+ 'CTf': ('Fatiga: tapa del clip, borde del agujero del bulón', '1.5', 'El levantamiento de la cinta flexiona la tapa, que pierde sección en el agujero del bulón.', 'tap'),
+ 'CMf': ('Fatiga: bulón M16 del clip', '8.5', 'La tapa hace palanca sobre el bulón cada vez que la cinta se levanta.', 'm16'),
  'CWf': ('Fatiga: cordón de la base del clip', '8.2', 'El cordón cambia de tensión cada vez que la cinta se levanta y vuelve a apoyar.', 'clw'),
  'CEf': ('Fatiga: asiento ½″ del deslizante, pie del filete del poste', '7.1', 'El levantamiento dobla el asiento junto al filete que lo une al poste.', 'cle'),
  'CAf': ('Fatiga: asiento ½″ en el voladizo bajo el clip', '7.1', 'El voladizo del asiento se dobla con cada levantamiento, junto a los cordones del clip y del poste.', 'cla')}
@@ -128,14 +128,16 @@ FORM = {
  'fil': ('Resultante del momento, del corte transversal y del corte a lo largo en los dos filetes de 6 (200 mm cada uno). Rango vectorial.', r'f &= \frac{1}{1.5}\sqrt{\Big(\frac{F_t\,e}{200\,(t+4)\,a}\Big)^2+\frac{F_t^2+F_x^2}{(400\,a)^2}},\qquad a = 0.707\cdot6', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
  'bul': ('Bulones pretensados con el apriete de la t.J3.1M: se cuenta el 20 % de la tracción de servicio. La palanca se cubre tomando el doble de la tracción.', r'f_t &= \frac{0.20\cdot2}{A_t}\Big(\frac{V_z}{2}+\frac{M_y}{2\cdot50}\Big)\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(20-0.9382\cdot2.5)^2 = %.0f\,\mathrm{mm^2}' % A20, 'AISC 360-22 Ap. 3 §3.4(b), (A-3-7M)'),
  'clw': ('Fuerza por milímetro del mismo grupo de cordones de la resistencia.', r'f &= \frac{q}{a}\cdot\frac{1}{1.5},\qquad a = 0.707\cdot6', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
+ 'tap': ('Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³. En M646 y M647, la mitad del levantamiento por clip.', r'\sigma &= \frac{F_{up}}{n_{clip}}\cdot\frac{64-11.3}{700}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2; Decisión interna D-UC7'),
+ 'm16': ('Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado.', r'f_t &= \frac{F_{up}}{n_{clip}}\cdot\frac{87-11.3}{87-64}\cdot\frac{1}{A_t}\cdot\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(16-0.9382\cdot2)^2 = %.0f\,\mathrm{mm^2}' % A16, 'AISC 360-22 Ap. 3 §3.4, (A-3-7M)'),
  'cle': ('Mismo voladizo, en la cara del poste ($x$ = 40), donde termina el filete asiento–poste.', r'\sigma &= \frac{M_{x=40}}{80\cdot12.7^2/6}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2'),
  'gb': ('Mismo grupo de la resistencia ($A_w$, $I_w$). Se evalúan el extremo de la cartela, a 105 del eje, y el frente, a 40. Rango vectorial.', r'f &= \frac{1}{1.5}\sqrt{\Big(-\frac{N}{A_w}\pm\frac{M_y\,y}{I_w}\Big)^2+f_v^2},\qquad f_v = \frac{V_z}{4\,a\,55}\ \text{o}\ \frac{V_y}{2\,a\,40}', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
  'fcp': ('Fuerza de la cartela en el centro de su filete (77.5 del eje), con brazo 37.5. Rango vectorial.', r'F_c &= \Big(-\frac{N}{A_w}\pm\frac{77.5\,M_y}{I_w}\Big)\frac{2\,a\,55}{1.5},\qquad f = \sqrt{\Big(\frac{6\,F_c\,37.5}{2\,a\,55^2}\Big)^2+\Big(\frac{F_c}{2\,a\,55}\Big)^2}', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
  'gc': ('Flexión de la cartela en la línea de soldadura, con espesor de diseño 0.93·6.35 = 5.91.', r'\sigma &= \frac{6\,F_c\,37.5}{t_d\,55^2},\qquad F_c = \Big(-\frac{N}{A_w}\pm\frac{77.5\,M_y}{I_w}\Big)\frac{2\,a\,55}{1.5}', 'AISC 360-22 Ap. 3 §3.2'),
  'cla': ('Flexión del voladizo, con el mismo momento y la misma sección de 80 × 12.7 de la resistencia.', r'\sigma &= \frac{M}{80\cdot12.7^2/6}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2')}
-CASO_T = {'7.1': 'placa soldada con filetes a un elemento cargado', '8.2': 'corte en la garganta de cualquier filete', '5.7': 'chapa cargada con un par de filetes transversales', '5.8': 'metal base en el pie de filetes transversales de una chapa traccionada o flexionada', '8.5': 'bulones a tracción'}
+CASO_T = {'1.5': 'pieza con agujeros, en la sección neta', '7.1': 'placa soldada con filetes a un elemento cargado', '8.2': 'corte en la garganta de cualquier filete', '5.7': 'chapa cargada con un par de filetes transversales', '5.8': 'metal base en el pie de filetes transversales de una chapa traccionada o flexionada', '8.5': 'bulones a tracción'}
 OBS = {'F1': ' El accesorio mide más de 12 veces su espesor a lo largo de la tensión: categoría E.', 'F2': ' El accesorio mide más de 12 veces su espesor a lo largo de la tensión: categoría E.', 'F11': ' El poste mide 80 a lo largo de la TS, más de 12 veces la pared: categoría E.',
-       'CEf': ' El poste mide 80 a lo largo de la tensión, más de 12 veces su pared: categoría E.', 'CAf': ' La base del clip mide 45 en la dirección de la tensión, menos de 50: categoría C.'}
+       'CTf': ' El par de 175 N·m no llega al pretensado de la norma: se toma como agujero abierto.', 'CEf': ' El poste mide 80 a lo largo de la tensión, más de 12 veces su pared: categoría E.', 'CAf': ' La base del clip mide 45 en la dirección de la tensión, menos de 50: categoría C.'}
 def fsr_tex(x, tp):
     n = f"{x['n']/1e6:.1f}\\times10^6" if x['n'] > 1e6 else f"{x['n']/1e5:.2f}\\times10^5"; r = B(x['FSR'], 1)
     if x['cat'] == 'F': return r'F_{SR} &= 690\Big(\frac{1.5}{n}\Big)^{0.167} = 690\Big(\frac{1.5}{%s}\Big)^{0.167} = %s \ge 55' % (n, r), '(A-3-2M)'
@@ -148,7 +150,7 @@ OUT = []
 for i, (tit, cs, que, f) in T.items():
     x = R[i]; tp = 12.7 if i == 'F6A' else TG if i[:2] == 'FI' else 9.525; e, q, r = FORM[f]
     pk = max(abs(x['hi']), abs(x['lo'])); lim = .66*(220 if f in ('esq', 'gc') else 235)
-    if pk > lim and f not in ('gar', 'fil', 'clw', 'cub', 'bul', 'gb', 'fcp'): raise SystemExit(f'{i}: pico sobre 0.66 Fy')
+    if pk > lim and f not in ('gar', 'fil', 'clw', 'cub', 'bul', 'gb', 'fcp', 'm16'): raise SystemExit(f'{i}: pico sobre 0.66 Fy')
     en = f"Barra {x['barra']}" + (f", estación {x['est']}" if f != 'esq' and x['est'] or f == 'esq' and i != 'F11' else '') if i != 'F11' else f"Barra M42 al pie del poste {x['barra']}"
     rg = (r'\Delta\sigma &= %s-(%s) = %s' % (L(x['hi']), L(x['lo']), B(x['dS']))) if not x['vec'] else r'\Delta f &= \max\,|\vec f_i-\vec f_j| = %s' % B(x['dS'])
     don = f" Máximo: {lugar(x['donde'][0])}; mínimo: {lugar(x['donde'][1])}." if x['donde'][0] else ''
@@ -161,7 +163,7 @@ for i, (tit, cs, que, f) in T.items():
          paso('Uso', 'Verifica si es menor o igual que 1.', r'U &= \frac{%s}{F_{SR}} = \frac{%s}{%s} = %s' % (r'\Delta\sigma' if not x['vec'] else r'\Delta f', L(x['dS']), L(x['FSR']), B(x['U'], 2, '')), ref='AISC 360-22 Ap. 3 §3.3')]
     OUT.append(dict(id=i, titulo=tit, ref=f'AISC 360-22 Ap. 3, t.A-3.1 caso {cs}', que=que, U=round(x['U'], 4), dem=f"{x['dS']:.1f}~MPa", cap=f"{x['FSR']:.1f}~MPa", tipo='fatiga', pasos=P, eq='', Uc=None, FS=None, nu_cota=False, nota='',
                     comb=f"{en} · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro", fuente='V26', cat=x['cat'], n=x['n']))
-json.dump(dict(checks=OUT, info={k: R[k] for k in ('CTf', 'CMf', 'CTd')}), open(H/'fatiga.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: o.item())
+json.dump(dict(checks=OUT, info=dict(uno=UNO, Fup=FUP)), open(H/'fatiga.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: o.item())
 if __name__ == '__main__':
     print('A, S diseño', round(AT), round(ST))
     for k, x in R.items(): print(k, x['cat'], f"U={x['U']:.3f} dS={x['dS']:.1f} dQ={x['dQ']:.1f} n={x['n']:.3g} FSR={x['FSR']:.1f} hi={x['hi']:.1f} lo={x['lo']:.1f}", x['barra'], x['est'], x.get('miner', ''))
