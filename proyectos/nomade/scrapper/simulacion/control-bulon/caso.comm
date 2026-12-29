@@ -19,9 +19,10 @@ CORTE = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=(_F(GROUP_NO='I_BORDE', DX=0.0), _F(G
 ZS = (('I_JUNTA', 'S_JUNTA'), ('C_APOYO', 'S_APOYO'), ('T_APOYO', 'I_APOYO'))
 CON = DEFI_CONTACT(MODELE=MO, FORMULATION='CONTINUE', ALGO_RESO_CONT='NEWTON', ALGO_RESO_GEOM='NEWTON', ZONE=[_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=e, CONTACT_INIT='OUI') for m, e in ZS])
 # La friccion entra recien en el corte: en el pretensado y la traccion no hay deslizamiento de conjunto, y con friccion el calculo oscila entre pegado y deslizando.
-# Friccion penalizada: 1e5 N/mm3 cede 0.001 mm con 100 MPa de roce
+# Friccion con multiplicadores de Lagrange. La penalizada (ALGO_FROT='PENALISATION') no sirve: con pasos chicos da 0.17 en vez de 0.30 y COEF_PENA_FROT no cambia nada (ver bloque.comm).
+# En el plano de simetria se quita la friccion en y, que ya esta impedida: si no, el sistema queda singular
 FRI = DEFI_CONTACT(MODELE=MO, FORMULATION='CONTINUE', FROTTEMENT='COULOMB', ALGO_RESO_CONT='NEWTON', ALGO_RESO_GEOM='NEWTON', ALGO_RESO_FROT='NEWTON', RESI_FROT=1e-3,
-                   ZONE=[_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=e, CONTACT_INIT='INTERPENETRE', COULOMB=MU, SEUIL_INIT=50.0, ALGO_FROT='PENALISATION', COEF_PENA_FROT=1.0e5) for m, e in ZS])
+                   ZONE=[_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=e, CONTACT_INIT='OUI', COULOMB=MU, SEUIL_INIT=70.0, ALGO_FROT='STANDARD', COEF_FROT=100.0, SANS_GROUP_NO_FR='SIM', DIRE_EXCL_FROT=(0.0, 1.0, 0.0)) for m, e in ZS])
 def material(dT):
     ev = CREA_RESU(OPERATION='AFFE', TYPE_RESU='EVOL_THER', AFFE=(_F(NOM_CHAM='TEMP', CHAM_GD=CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=M0, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=0.0)), INST=0.0),
                                                                  _F(NOM_CHAM='TEMP', CHAM_GD=CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=M0, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=-dT)), INST=1.0)))

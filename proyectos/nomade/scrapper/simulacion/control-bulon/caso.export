@@ -3,7 +3,7 @@ P mode interactif
 P mpi_nbcpu 1
 P ncpus 6
 P memory_limit 13000
-P time_limit 3400
+P time_limit 14000
 F comm caso.comm D 1
 F mmed malla.med D 20
 F mess caso.mess R 6
