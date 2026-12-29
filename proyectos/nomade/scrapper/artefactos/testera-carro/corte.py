@@ -6,6 +6,7 @@ H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[1] / 'memo
 import testera as t
 G = {**t.testera(True, sys.argv[1]), **t.riel()}; G['KL2'] = t.kl2(sys.argv[2])[0]; O = {}
 P = cq.Face.makePlane(1200, 1200, cq.Vector(t.X0, 0, t.Z0 + 100), cq.Vector(1, 0, 0))
+for k, z in (('Rodamiento interior', t.Z_SEE), ('Rodamiento exterior', t.Z_RE)): G[k] = t.rodam_skf(z).val()
 for k, s in G.items():
     if k.endswith('·2'): continue
     b = s.BoundingBox()

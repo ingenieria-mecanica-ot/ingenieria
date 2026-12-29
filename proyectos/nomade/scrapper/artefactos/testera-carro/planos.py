@@ -89,6 +89,8 @@ def pared():
     p = P(1040, 640, 1.9, 130, 320 + 30); a = lambda x: x - t.XL; H = t.X1 - t.XL
     e = a(t.XE); p.pol([(e, t.YLB), (H, t.YLB), (H, t.YS), (0, t.YS), (0, t.YI)] + [(e - 25 + 25 * sin(radians(q)), t.YI - 25 + 25 * cos(radians(q))) for q in range(0, 91, 10) if t.YI - 25 + 25 * cos(radians(q)) > t.YLB]); c = a(t.X0); p.cir(c, 0, 160, 'vacio'); circ(p, c, 0, 93, 10.2, t.ANG); p.cir(c, 0, 186, 'aux n').cir(c, 0, t.D_AL, 'fina n').lin((c - 125, 0), (c + 125, 0), 'ej').lin((c, -112), (c, 148), 'ej')
     for y in (-91, 125): p.pol([(H - 30, y - 3.4), (H, y - 3.4), (H, y + 3.4), (H - 30, y + 3.4)], 'hueco')
+    
+    pass
     p.dh(0, c, 598, n(c), (t.YLB, 0)).dh(c, H, 598, n(H - c), (0, t.YLB)).dh(0, H, 626, n(H), (t.YI, t.YLB)).dh(0, e, 572, n(e), (t.YI, t.YLB)).dv(62, t.YLB, t.YS, n(t.YS - t.YLB), 0).dv(90, t.YI, t.YS, n(t.YS - t.YI), 0).dv(118, 0, t.YS, n(t.YS), 0)
     p.dv(p.X(H) + 34, -91, t.YS, '229', H).dv(p.X(H) + 62, 125, t.YS, '13', H); p.ref(c - 56.6, 56.6, 150, 26, 'Ø160 H7, mecanizado con las dos paredes ya soldadas', 'start').ref(c + 46.5, 80.5, 560, 48, '6 M12 pasantes en Ø186', 'start').ref(H - 15, 125, 860, 26, '2 M8 × 25, centrados en el canto', 'middle').ref(e - 7, t.YI - 7, 250, 470, 'R25 amolado', 'middle').ref(c - 83.4, -83.4, 330, 16 + 600 - 60, 'borde del alma, Ø236', 'middle')
     return p.svg('Pared lateral')
@@ -96,16 +98,13 @@ def alma():
     p = P(1040, 300, .335, 520, 160); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)])
     for s in (1, -1):
         p.cir(s * t.X0, 0, t.D_AL, 'vacio')
-        m_, y_ = s * (t.RA_X[0] + t.RA_X[1]) / 2, t.RA_Y; p.pol([(m_ + q * 15 + 10 * sin(radians(w)) * q, y_ + 10 * cos(radians(w)) * q) for q in (1, -1) for w in range(0, 181, 15)], 'vacio')
         for d in (-100, 100):
             for y in t.G_Y: p.cir(s * t.XG + d, y, 18, 'vacio')
     p.dh(-X, X, 288, n(2 * X), (t.YI, t.YI)).dh(-t.X0, t.X0, 262, n(2 * t.X0), (0, 0)).dh(t.X0, X, 236, n(X - t.X0), (0, t.YI)).dh(0, t.XG - 100, 236, n(t.XG - 100), (t.YS, t.G_Y[0])).dh(t.XG - 100, t.XG + 100, 212, '200', (t.G_Y[0], t.G_Y[0]))
-    p.dv(26, t.YI, t.YS, '220', -X); p.ref(-(t.RA_X[0] + t.RA_X[1]) / 2, t.RA_Y, 240, 20, 'ranura 50 × 20, R10: a 332 de la punta y 32 del borde inferior', 'start'); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG - 100, 85, 600, 60, '8 Ø18, solo en el alma del lado de la garra: a 53 y 183 del borde superior', 'middle'); return p.svg('Alma')
+    p.dv(26, t.YI, t.YS, '220', -X); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG - 100, 85, 600, 60, '8 Ø18, solo en el alma del lado de la garra: a 53 y 183 del borde superior', 'middle'); return p.svg('Alma')
 def cajon():
-    p = P(1040, 330, .335, 520, 190); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)], 'mat liso').pol([(-X, t.YS), (X, t.YS), (X, t.YT), (-X, t.YT)]).pol([(-t.XF, t.YI - 4.8), (t.XF, t.YI - 4.8), (t.XF, t.YI), (-t.XF, t.YI)])
+    p = P(1040, 330, .335, 520, 190); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)], 'mat liso').pol([(-X, t.YS), (X, t.YS), (X, t.YT), (-X, t.YT)]).pol([(-t.XF, t.YI - t.T_FON), (t.XF, t.YI - t.T_FON), (t.XF, t.YI), (-t.XF, t.YI)])
     for x in (-t.XL + 2.4, -612.5, 0, 612.5, t.XL - 2.4): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)])
-    for x in (-t.X_DG, t.X_DG): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)], 'mat nuevo')
-    p.ref(-t.X_DG, 60, 330, 52, 'diafragma extra, solo en la motriz', 'start')
     for s in (1, -1):
         a, b = sorted((s * t.XL, s * X)); m = s * t.XE; p.pol([(m, t.YLB), (s * X, t.YLB), (s * X, t.YS), (s * t.XL, t.YS), (s * t.XL, t.YI), (m, t.YI)], 'mat nuevo'); p.cir(s * t.X0, 0, 160, 'vacio')
         for x in (612.5, 1103.3): p.pol([(s * x - 110, t.YT), (s * x + 110, t.YT), (s * x + 110, t.YT + 28.6), (s * x - 110, t.YT + 28.6)])
@@ -117,19 +116,19 @@ def base_larguero():
     for x in (-82, 82):
         for y in t.BL_Y: p.cir(x, y, 14, 'vacio').cir(x, y, 16, 'fina n')
     p.dh(-110, 110, 20, '220', (t.YS, t.YS)).dh(-82, 82, 384, '164', (t.BL_Y[0], t.BL_Y[0])).dv(110, t.YI, t.YS, '220', -110).dv(500, 94, t.YS, '44', 110).dv(500, t.BL_Y[0], 94, '116', 82).lin((0, -100), (0, 155), 'ej').ref(82, t.BL_Y[0], 560, 330, '4 M16 pasantes', 'start')
-    q = P(1040, 420, 1.3, 760, 215); b = t.T_BL; q.pol([(0, t.YI + 4), (4, t.YI), (b, t.YI), (b, t.YS), (4, t.YS), (0, t.YS - 4)], 'mat nuevo').pol([(-60, t.YS), (4.2, t.YS), (4.2, t.YT), (-60, t.YT)]).pol([(-60, t.YI - 4.8), (4.2, t.YI - 4.8), (4.2, t.YI), (-60, t.YI)]).pol([(-4.8, t.YI), (0, t.YI), (0, t.YS), (-4.8, t.YS)])
-    q.dh(0, b, 384, '22.23', (t.YI, t.YI)).ref(4.2, 141, 815, 24, 'filete de 4 contra la tapa', 'start').ref(4.2, t.YI - 2.4, 815, 350, 'filete de 4 contra el fondo', 'start').ref(-2.4, 30, 700, 215, 'alma', 'end').ref(2, t.YS - 2, 815, 90, 'chaflán de 4', 'start')
+    q = P(1040, 420, 1.3, 760, 215); b = t.T_BL; q.pol([(0, t.YI + 4), (4, t.YI), (b, t.YI), (b, t.YS), (4, t.YS), (0, t.YS - 4)], 'mat nuevo').pol([(-60, t.YS), (4.2, t.YS), (4.2, t.YT), (-60, t.YT)]).pol([(-60, t.YI - t.T_FON), (4.2, t.YI - t.T_FON), (4.2, t.YI), (-60, t.YI)]).pol([(-4.8, t.YI), (0, t.YI), (0, t.YS), (-4.8, t.YS)])
+    q.dh(0, b, 384, '22.23', (t.YI, t.YI)).ref(4.2, 141, 815, 24, 'filete de 4 contra la tapa', 'start').ref(4.2, t.YI - 3, 815, 350, 'filete de 4 contra el fondo', 'start').ref(-2.4, 30, 700, 215, 'alma', 'end').ref(2, t.YS - 2, 815, 90, 'chaflán de 4', 'start')
     p.o += q.o; return p.svg('Base roscada del larguero, solo en la testera conducida')
 def seccion():
     p = P(600, 420, 1.45, 290, 235); f = lambda z: z - t.Z0
-    p.pol([(-90, t.YS), (90, t.YS), (90, t.YT), (-90, t.YT)]).pol([(-90, t.YI - 4.8), (90, t.YI - 4.8), (90, t.YI), (-90, t.YI)])
+    p.pol([(-90, t.YS), (90, t.YS), (90, t.YT), (-90, t.YT)]).pol([(-90, t.YI - t.T_FON), (90, t.YI - t.T_FON), (90, t.YI), (-90, t.YI)])
     for s in (1, -1): p.pol([(s * 81, t.YI), (s * 85.8, t.YI), (s * 85.8, t.YS), (s * 81, t.YS)])
     p.pol([(81 - 19.05, 59.6), (81, 59.6), (81, 110.4), (81 - 19.05, 110.4)], 'mat nuevo').pol([(81 - 19.05, -70.4), (81, -70.4), (81, -19.6), (81 - 19.05, -19.6)], 'mat nuevo')
     p.dh(-90, 90, 22, '180', (t.YT, t.YT)).dh(-81, 81, 400, '162', (t.YI, t.YI)).dv(100, t.YI, t.YS, '220', -86).dv(460, -45, 85, '130', 81).dv(500, 85, t.YS, '53', 86); p.ref(-83, 40, 60, 60, 'alma 4.8', 'middle').ref(0, t.YT - 3, 240, 74, 'tapa superior 6.35', 'start').ref(0, t.YI - 2, 230, 326, 'fondo 4.8', 'middle').ref(71, -45, 270, 276, 'barra 50.8 × 19.05', 'middle'); return p.svg('Sección del cajón en la garra')
 def diafragma():
     p = P(600, 420, 1.35, 290, 215); b = t.YI + 6.35; p.pol([(-81, b), (81, b), (81, t.YS), (-81, t.YS)], 'mat nuevo').pol([(-30, t.YI), (30, t.YI), (30, b), (-30, b)], 'mat nuevo')
-    p.pol([(-90, t.YI - 4.8), (-21, t.YI - 4.8), (-21, t.YI), (-90, t.YI)]).pol([(21, t.YI - 4.8), (90, t.YI - 4.8), (90, t.YI), (21, t.YI)])
-    p.dh(-81, 81, 14, '162', (t.YS, t.YS)).dv(110, b, t.YS, '213.65', -81).dh(-21, 21, 372, '42', (t.YI - 4.8, t.YI - 4.8)); p.ref(-26, t.YI + 3, 170, 395, 'platina 6.35 × 40 × 60', 'end').ref(60, t.YI - 2.4, 370, 400, 'fondo, agujero de 42 × 20', 'start').lin((0, -92), (0, 150), 'ej'); return p.svg('Diafragma con platina')
+    p.pol([(-90, t.YI - t.T_FON), (-21, t.YI - t.T_FON), (-21, t.YI), (-90, t.YI)]).pol([(21, t.YI - t.T_FON), (90, t.YI - t.T_FON), (90, t.YI), (21, t.YI)])
+    p.dh(-81, 81, 14, '162', (t.YS, t.YS)).dv(110, b, t.YS, '213.65', -81).dh(-21, 21, 372, '42', (t.YI - t.T_FON, t.YI - t.T_FON)); p.ref(-26, t.YI + 3, 170, 395, 'platina 6.35 × 40 × 60', 'end').ref(60, t.YI - 3, 370, 400, 'fondo, agujero de 42 × 20', 'start').lin((0, -92), (0, 150), 'ej'); return p.svg('Diafragma con platina')
 def cabecera():
     p = P(560, 490, 1.6, 270, 280); p.pol([(-90, t.YLB), (-50, t.YLB), (-50, -95), (50, -95), (50, t.YLB), (90, t.YLB), (90, t.YT), (-90, t.YT)])
     for z, y in t.TB: p.cir(z - t.Z0, y, 9, 'vacio')
@@ -139,18 +138,35 @@ def cabecera():
     p.ref(-71.5, -91, 56, 470, '4 Ø9', 'start').ref(30, 116.35, 270, 170, '2 M10 a 60, a 28 del borde', 'middle').ref(0, -60, 270, 310, 'barrevías de 6.35, soldado atrás', 'middle'); return p.svg('Tapa de cabecera')
 def garra():
     p = P(1040, 560, 1.5, 250, 210); b, H = 130, 115 - t.YG; f = lambda y: y
-    p.pol([(-b, t.YG), (b, t.YG), (b, 115), (-b, 115)]).pol([(-b, t.YLAB - 12.7), (b, t.YLAB - 12.7), (b, t.YLAB), (-b, t.YLAB)], 'oculta').pol([(-60, t.YP), (60, t.YP), (60, t.YP + 19.05), (-60, t.YP + 19.05)], 'mat nuevo')
+    p.pol([(-b, t.YG), (b, t.YG), (b, 115), (-b, 115)]).pol([(-b, t.YLAB - 12.7), (b, t.YLAB - 12.7), (b, t.YLAB), (-b, t.YLAB)], 'oculta')
     for d in (-100, 100):
         for y in t.G_Y: p.cir(d, y, 18, 'vacio')
-    p.dh(-b, b, 20, '260', (115, 115)).dh(-100, 100, 60 - 6, '200', (85, 85)).dv(16, t.YG, 115, n(H), -b).dv(p.X(b) + 24, -45, 85, '130', 100).dv(p.X(b) + 24, 85, 115, '30', 100).dh(-60, 60, 530, '120', (t.YP, t.YP))
+    p.dh(-b, b, 20, '260', (115, 115)).dh(-100, 100, 60 - 6, '200', (85, 85)).dv(16, t.YG, 115, n(H), -b).dv(p.X(b) + 24, -45, 85, '130', 100).dv(p.X(b) + 24, 85, 115, '30', 100)
     z = lambda q: 290 + q - t.ZG; g = lambda a, c, lo, hi, k='mat': p.pol([(z(a), lo), (z(c), lo), (z(c), hi), (z(a), hi)], k)
-    g(t.ZG, t.ZGE, t.YG, 115); g(t.Z0 + 35, t.ZG, t.YLAB - 12.7, t.YLAB); g(t.ZGE, t.ZP + 25.4, t.YP, t.YP + 19.05, 'mat nuevo'); g(t.ZG - 4.8, t.ZG, 59.6, 110.4, 'mat nuevo'); g(t.ZG - 4.8, t.ZG, -70.4, -19.6, 'mat nuevo'); g(t.LE[1], t.LE[1] + 4.8, t.YI, t.YS, 'mat liso'); g(t.LE[1] - 19.05, t.LE[1], 59.6, 110.4, 'mat nuevo'); g(t.LE[1] - 19.05, t.LE[1], -70.4, -19.6, 'mat nuevo')
-    p.dh(z(t.ZG), z(t.ZGE), 28, '12.7', (115, 115)).dv(p.X(z(t.Z0 + 35)) - 22, t.YG, t.YLAB, n(t.YLAB - t.YG), z(t.Z0 + 35)).dh(z(t.Z0 + 35), z(t.ZG), 530, n(t.ZG - t.Z0 - 35), (t.YLAB - 12.7,) * 2).dh(z(t.ZGE), z(t.ZP), 440, n(t.ZP - t.ZGE), (t.YP, t.YP + 19)).dh(z(t.ZP), z(t.ZP + 25.4), 440, '25.4', (t.YP + 19, t.YP + 19))
-    p.ref(z(t.ZP), t.YP + 10, 860, 520, 'oreja de 19.05: Ø18 centrado', 'middle').ref(z(t.ZG - 2.4), 85, 640, 56, 'suplemento 50.8 × 4.8', 'end').ref(z(t.LE[1] - 10), -45, 600, 330, 'barra roscada M16', 'end').ref(z(t.LE[1] + 2), 20, 590, 180, 'alma', 'end').ref(z(t.ZGE), t.YP + 19.05, 830, 380, 'filete de 5', 'start').ref(-100, -45, 120, 330, '4 Ø18', 'start'); return p.svg('Garra antivuelco')
-def planch():
-    L = t.XP - t.XG; p = P(700, 230, 1.7, 100, 100); p.pol([(-35, -25.4), (L + 35, -25.4), (L + 35, 25.4), (-35, 25.4)])
-    for x in (0, L): p.cir(x, 0, 18, 'vacio')
-    p.dh(-35, 0, 172, '35', (-25.4, 0)).dh(0, L, 172, n(L), (0, 0)).dh(L, L + 35, 172, '35', (0, -25.4)).dh(-35, L + 35, 204, n(L + 70), (-25.4, -25.4)).dv(26, -25.4, 25.4, '50.8', -35); p.ref(L, 9, 600, 24, '2 Ø18, espesor 12.7', 'end'); return p.svg('Planchuela')
+    g(t.ZG, t.ZGE, t.YG, 115); g(t.Z0 + 35, t.ZG, t.YLAB - 12.7, t.YLAB); g(t.ZG - 4.8, t.ZG, 59.6, 110.4, 'mat nuevo'); g(t.ZG - 4.8, t.ZG, -70.4, -19.6, 'mat nuevo'); g(t.LE[1], t.LE[1] + 4.8, t.YI, t.YS, 'mat liso'); g(t.LE[1] - 19.05, t.LE[1], 59.6, 110.4, 'mat nuevo'); g(t.LE[1] - 19.05, t.LE[1], -70.4, -19.6, 'mat nuevo')
+    p.dh(z(t.ZG), z(t.ZGE), 28, '12.7', (115, 115)).dv(p.X(z(t.Z0 + 35)) - 22, t.YG, t.YLAB, n(t.YLAB - t.YG), z(t.Z0 + 35)).dh(z(t.Z0 + 35), z(t.ZG), 530, n(t.ZG - t.Z0 - 35), (t.YLAB - 12.7,) * 2)
+    p.ref(z(t.ZG - 2.4), 85, 640, 56, 'suplemento 50.8 × 4.8', 'end').ref(z(t.LE[1] - 10), -45, 600, 330, 'barra roscada M16', 'end').ref(z(t.LE[1] + 2), 20, 590, 180, 'alma', 'end').ref(z(t.ZG), t.YLAB, 830, 380, 'filete de 5', 'start').ref(-100, -45, 120, 330, '4 Ø18', 'start'); return p.svg('Garra antivuelco')
+def soporte():                                       # la pierna de la garra con su brazo, vista desde el motor, y corte por el medio de las patas
+    p = P(1040, 560, .95, 540, 170); x = lambda q: q - t.X0; xm = x(sum(t.PX) / 2); y1 = t.YQ - t.S_T; y2 = y1 - t.N_H; x0, xv, x1 = x(t.XG - t.G_L / 2), x(t.V_X), x(t.S_X[1])
+    ar = [(xv + 25 - 25 * cos(radians(w)), t.V_Y1 + 25 - 25 * sin(radians(w))) for w in range(0, 91, 10)]
+    p.pol([(x0, t.V_Y0), (x1, t.V_Y0), (x1, t.V_Y1)] + ar[::-1] + [(xv, 115), (x0, 115)])
+    p.pol([(x(t.S_X[0]), y1), (x1, y1), (x1, t.YQ), (x(t.S_X[0]), t.YQ)], 'mat nuevo')
+    for q in (1, -1): a, b = sorted((xm + q * 50, xm + q * (50 - t.N_T))); p.pol([(a, y2), (b, y2), (b, y1), (a, y1)], 'mat nuevo')
+    p.pol([(xm - 58, y2 - t.C_T), (xm + 58, y2 - t.C_T), (xm + 58, y2), (xm - 58, y2)], 'mat nuevo')
+    for d in (-t.G_DX, t.G_DX):
+        for y in t.G_Y: p.cir(x(t.XG) + d, y, 18, 'vacio')
+    p.dh(x0, xv, 22, n(xv - x0), (115, 115)).dh(x(t.XG) - t.G_DX, x(t.XG) + t.G_DX, 46, n(2 * t.G_DX), (85, 85)).dv(56, t.V_Y0, 115, n(115 - t.V_Y0), x0).dv(26, -45, 85, '130', x(t.XG) - t.G_DX).dv(p.X(x1) + 26, t.V_Y0, t.V_Y1, n(t.V_Y1 - t.V_Y0), x1).dv(p.X(x1) + 58, t.V_Y0, t.YQ, n(t.YQ - t.V_Y0), x1)
+    p.dh(x0, x1, 500, n(x1 - x0), (t.V_Y0, t.V_Y0)).dh(x0, x(t.S_X[0]), 470, n(x(t.S_X[0]) - x0), (t.V_Y0, t.V_Y0)).dh(xm - 50, xm + 50, 442, '100', (y2, y2)).ref(xv + 8, t.V_Y1 + 8, 560, 230, 'R25 amolado', 'start').ref(x(t.XG) + t.G_DX, 85, 560, 110, '4 Ø18', 'start')
+    z = lambda q: 260 + q - t.ZV0; g = lambda a, c, lo, hi, k='mat': p.pol([(z(a), lo), (z(c), lo), (z(c), hi), (z(a), hi)], k); ze = t.S_Z - 5
+    g(t.ZV0, t.ZV1, t.V_Y0, t.V_Y1); g(t.ZV1, t.S_Z, y1, t.YQ, 'mat nuevo'); g(t.ZV1, ze, y2, y1, 'mat nuevo'); g(t.ZV1, ze, y2 - t.C_T, y2, 'mat nuevo')
+    p.dh(z(t.ZV0), z(t.ZV1), 270, '12.7', (t.V_Y1, t.V_Y1)).dh(z(t.ZV1), z(t.S_Z), 500, n(t.S_Z - t.ZV1), (y2 - t.C_T, y1)).dh(z(t.ZV1), z(ze), 470, n(ze - t.ZV1), (y2 - t.C_T, y2)).ref(z(t.ZV1 + 170), t.YQ - 5, 990, 310, 'placa de 19.05', 'end').ref(z(t.ZV1 + 60), y2 + 15, 830, 280, 'nervio de 9.5', 'start').ref(z(t.ZV1 + 90), y2 - 3, 880, 442, 'cierre de 6.35', 'start')
+    return p.svg('Pierna de la garra con el soporte del reductor')
+def placa_patas():
+    a0, b0 = t.S_X[0], t.ZV1; A, B = t.S_X[1] - a0, t.S_Z - b0; p = P(1040, 460, 1.5, 330, 390); p.pol([(0, 0), (A, 0), (A, B), (0, B)])
+    for x in t.PX:
+        for z in t.PZ: p.cir(x - a0, z - b0, 18, 'vacio')
+    xs = [t.PX[0] - a0, t.PX[1] - a0]; zs = [t.PZ[0] - b0, t.PZ[1] - b0]
+    p.dh(0, xs[0], 420, n(xs[0]), (0, zs[0])).dh(xs[0], xs[1], 420, n(xs[1] - xs[0]), (zs[0], zs[0])).dh(xs[1], A, 420, n(A - xs[1]), (zs[0], 0)).dh(0, A, 448, n(A), (0, 0)).dv(300, 0, zs[0], n(zs[0]), 0).dv(300, zs[0], zs[1], n(zs[1] - zs[0]), 0).dv(268, 0, B, n(B), 0).ref(xs[1], zs[1], 800, 60, '4 Ø18, espesor 19.05', 'start').ref(A / 2, 0, 740, 380, 'borde soldado al brazo de la garra', 'start'); return p.svg('Placa bajo las patas del reductor')
 def anillos():
     p = P(760, 300, 1.7, 90, 150); x = 0
     for D, d, L, tx in ((90, 80, t.Z0 - 35 - t.Z_RI, 'Casquillo de la rueda'), (90, 60, t.Z1 - t.Z_RE - 33, 'Casquillo del reductor'), (70, 17, 8, 'Arandela de la punta')):
@@ -167,4 +183,4 @@ def barras():
     for x0, L, b, tx, red in ((-60, 56, 22, 'Chaveta de la rueda, 22 × 14, extremos redondos', 1), (270, 75, 14, 'Chaveta del reductor, 14 × 9, extremos rectos', 0)):
         y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}')
     return p.svg('Barra roscada, suplemento y chavetas')
-LAM = dict(DIAF=diafragma, BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, PLAN=planch)
+LAM = dict(DIAF=diafragma, BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, SOPO=soporte, SOPH=placa_patas)
