@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | Pivote inferior: EN1, EN2, EN3, EN4, EN14, EP1 | EN2 5.43 y EN1 2.79 (NC-14, RISA V15) | D-CR19. Alternativa B: EN2 de 28.58, uso 0.81 |
 | 2 | Cartela G6 (4) | 6.35 mm, 1.01 a fatiga | 9.53 mm, 0.46 (D-CR20) |
-| 3 | Unión superior | Sin la traba mecánica de D-CR1 | Diseñarla |
+| 3 | Unión superior | Sin la traba mecánica de D-CR1 | Dibujar la de `memorias/regulacion-punta-cilindros/rev-0`: 2 planchuelas 2½″ × ½″ por lado con M20 en coliso, uso 0.58 por ISO. Falta acotar los colisos y el control por AISC (S-CR15); depende del plano del cilindro |
 | 4 | Cilindro, EN7, EN11, EN13 | Moro 70008, pernos Ø25 | No cortar hasta tener el plano del cilindro |
 | 5 | Nervio EN14 | 4.7 mm entre la arandela del M20 y el nervio | Sale con el cambio 1 |
 | 6 | Bastidor central del redler | Rodillos 04 a 07 repetidos con 08 a 11, unos 51 kg | Quitar los repetidos |
