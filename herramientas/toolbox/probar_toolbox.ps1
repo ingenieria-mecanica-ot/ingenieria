@@ -14,7 +14,7 @@ function Armar {
     [pscustomobject]@{ grupo = '1-propia'; carpeta = 'browser\ISO'; archivo = 'ISO 1 - Bulón.SLDPRT' } | Export-Csv "$m\piezas-propias.csv" -NoTypeInformation -Encoding UTF8
 }
 function Correr([string]$Accion, [string]$Version = '1.2.3.4', [string]$Proceso = 'no-existe') {
-    $script:salida = (powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\toolbox.ps1" -Accion $Accion -Maestra $m -Biblioteca $b -VersionPC $Version -Proceso $Proceso) -join "`n"
+    $script:salida = (powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\toolbox.ps1" -Accion $Accion -Maestra $m -Biblioteca $b -VersionPC $Version -Proceso $Proceso -Registro "$t\log") -join "`n"
     $script:codigo = $LASTEXITCODE
 }
 function Verificar([string]$Nombre, [bool]$Bien) {
@@ -38,5 +38,20 @@ Verificar 'Archivo en uso: la biblioteca queda como estaba' ($codigo -eq 2 -and 
 Armar; Correr 'Instalar'; $abierto = [IO.File]::Open("$b\browser\ISO\ISO 1 - Bulón.SLDPRT", 'Open', 'Read', 'None'); Correr 'Controlar'; $abierto.Close()
 Verificar 'Controlar con un archivo bloqueado falla, no informa diferencia' ($codigo -eq 2 -and $salida -notmatch 'DIFIERE')
 Armar; Correr 'Controlar' '1.2.3.4' 'powershell'; Verificar 'Controlar con SolidWorks abierto se detiene' ($codigo -eq 2)
+
+$propia = 'browser\ISO\ISO 1 - Bulón.SLDPRT'
+function Lineas { @(Get-Content "$t\log\toolbox.log" -Encoding UTF8).Count }
+Armar; Correr 'Actualizar'
+Verificar 'Actualizar copia la que falta; no pisa la que no es propia ni borra la que sobra' ($codigo -eq 0 -and $salida -match '1 copiadas: ISO 1 - Bulón' -and $salida -match 'no es propia, no se toca: b.sldprt' -and (Get-Content "$b\$propia") -eq 'bulon' -and (Intacta))
+Correr 'Actualizar'; Verificar 'Actualizar otra vez: 0 copiadas y una línea por corrida' ($salida -match ' 0 copiadas' -and (Lineas) -eq 2)
+'anterior' | Set-Content "$b\$propia"; (Get-Item "$b\$propia").LastWriteTime = (Get-Date).AddDays(-9); Correr 'Actualizar'
+Verificar 'Propia cambiada en la maestra: la respalda y la reemplaza' ((Get-Content "$b\$propia") -eq 'bulon' -and (Get-Content (Get-ChildItem "$t\log\respaldo-*\$propia").FullName) -eq 'anterior')
+'medida nueva' | Set-Content "$b\$propia"; (Get-Item "$b\$propia").LastWriteTime = (Get-Date).AddDays(1); Correr 'Actualizar'
+Verificar 'Propia más nueva en esta PC: no se toca' ($salida -match 'más nueva en esta PC' -and (Get-Content "$b\$propia") -eq 'medida nueva')
+Armar; 'otra cosa' | Set-Content "$m\SOLIDWORKS Data\$propia"; Correr 'Actualizar'
+Verificar 'Maestra a medio sincronizar: no copia ni deja restos' ($salida -match 'no coincide con su lista' -and -not (Get-ChildItem "$b\browser\ISO" -Filter 'ISO 1*'))
+Armar; Correr 'Actualizar' '1.2.3.4' 'powershell'; Verificar 'Actualizar con SolidWorks abierto: solo anota' ($salida -match 'SolidWorks está abierto' -and (Lineas) -eq 1 -and -not (Test-Path "$b\$propia"))
+Armar; Correr 'Actualizar' '9.9.9.9'; Verificar 'Actualizar con otra versión: solo anota' ($salida -match 'Versión distinta' -and -not (Test-Path "$b\$propia"))
+Armar; Rename-Item $m 'desmontada'; Correr 'Actualizar'; Verificar 'Actualizar sin G: solo anota' ($salida -match 'sin cambios' -and (Lineas) -eq 1 -and (Intacta))
 Armar; Remove-Item $t -Recurse -Force
 "$fallas fallas"; exit $fallas
