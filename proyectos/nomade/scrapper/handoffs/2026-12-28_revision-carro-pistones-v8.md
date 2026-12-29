@@ -32,13 +32,17 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
 ## Travesaño y placas con la RISA V18 (29 dic)
-Se verifica con las dos versiones, rígida y articulada, y vale la peor. Falta la revisión independiente.
-- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.25 y no verifica (208 MPa de compresión junto al travesaño, por equilibrio del tramo). Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.67, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de la placa 0.38; fatiga de la garganta 0.34. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
+Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revisión independiente se hizo el 29 dic; corregido lo que marcó:
+- **Corte horizontal del larguero en los 70 mm entre el travesaño y el pivote** (`memorias/carro/pivote-v18/corte_larguero.py`): hasta 58.2 kN, por las caras ranuradas para EN1. Tubo 0.67 (G4), filetes z6 de EN1 0.75 sumando lo del pivote, pared junto a la ranura 0.71; fatiga 0.19 en el filete y 0.31 en el larguero al pie de la placa.
+- **La placa de 60 mm pasa 2.7 mm sobre cada esquina redondeada del 80×80** (cara plana 54.6): filete de 6 mm, con la garganta calculada sobre la curva. La pared usa β = 60/80; con solo la parte plana daría 0.85.
+- EN1 en F-24 y EN2 en F-36 con Fy 355; línea de flexión de EN2 al borde del cordón del perno.
+- Sigue abierto: EN7 y EN11 a 12.7 (ancho efectivo del ojo, flexión fuera del plano, fatiga) hasta elegir el cilindro.
+- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.25 y no verifica (208 MPa de compresión junto al travesaño, por equilibrio del tramo). Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.67, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de 6 mm de la placa 0.37; fatiga, con signo: placa 0.40, tubo 0.37, garganta del tubo 0.35, garganta de la placa 0.21. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
 - **Diagonales 50×50 M129 y M130 en EN1** (`memorias/carro/pivote-v18/punta_m129.py`): con axil y momentos, solape de 130 mm y filetes de 4.75. Gobierna el tubo ranurado, 0.67; EN1 0.23; fatiga 0.26.
 - **Bridas y placas** (`memorias/carro/optimizacion-placas/bridas_y_cilindro.py`), con los momentos de extremo:
-  - BR1-G de 15.88 a 12.7: flexión 0.49, fatiga de la placa 0.72, rosca del bulón a fatiga 0.32. Ahorra 8.7 kg.
+  - BR1-G de 15.88 a 12.7: flexión 0.49, fatiga de la placa 0.72, rosca del bulón a fatiga 0.32, garganta del filete 0.44, tubo 0.37, pie de las diagonales 0.19. Ahorra 8.7 kg.
   - Bases BR1-UT: UT1 a 22.23, UT2 y UT3 a 15.88. Barrido de rosca 0.07. Ahorra 18 kg; se define con la testera nueva.
-  - Fondo CP2 de 6.35 a 4.76: flexión 0.40. Ahorra 9.6 kg; el contrapeso queda en 35.1 kN (mínimo 35).
+  - Fondo CP2 de 6.35 a 4.76: flexión 0.45. Ahorra 9.6 kg; el contrapeso queda en 35.1 kN (mínimo 35).
   - EN7 y EN11 a 12.7: 0.52 y 0.34 a resistencia, sin fatiga ni bulones. Ahorra 5.7 kg; esperan el plano del cilindro.
   - Pivote, contando EN3, EN4 y EN14 que salen: 13 kg.
 - **Cartelas G: quedan en 6.35**, y G6 en 9.53 con tapa en la punta delantera de los largueros M14 y M16. Cálculo en la rama `claude/project-thread-qa0yor` (PR 75, `DIAGONALES-CON-MOMENTO.md`): máximo 0.94, en la G9.

@@ -8,8 +8,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / 'lib'))
 import horquilla as Q, pivotes as P, extras as X
 
-ACERO = {'F-24': (235., 360.), 'F-36': (345., 490.)}
-ELEGIDA = (12.7, 15.88, 'F-36', 40.)                                     # EN1, EN2, acero, perno
+ACERO = {'F-24': (235., 360.), 'F-36': (355., 490.)}                    # IRAM-IAS U 500-42 tabla 1, hasta 16 mm (D-94)
+ELEGIDA = (12.7, 15.88, 'F-36', 40.)                                     # EN1, EN2, acero de EN2 y perno, perno. EN1 va en F-24
 
 D = {}
 J = json.load(open(AQUI / 'esfuerzos_v18.json'))
@@ -37,7 +37,7 @@ P.cordon_pasador = cordon_pasador
 
 def fijar(t1, t2, ac, dp):
     P.T1, P.T2 = t1, t2; P.FY1, P.FU1 = ACERO[ac]; P.YC1 = P.YA - 5 - t1 / 2; P.YC2 = P.YA + t2 / 2; P.DP = dp; P.DH = dp + 1; P.BO = 50 - P.DH / 2
-    P.SEC = Q.secciones(t2, []); P.SECP = [s for k in range(15, 166, 5) for d in (35, 45, 55) if (s := Q.seccion(math.radians(k), t2, [], d))]
+    P.SEC = Q.secciones(t2, []); P.SECP = [s for k in range(15, 166, 5) for d in (30, 35, 45, 55) if (s := Q.seccion(math.radians(k), t2, [], d))]
 
 
 def corre(t1, t2, ac, dp=50.):
@@ -51,7 +51,7 @@ def corre(t1, t2, ac, dp=50.):
 
 
 def fatiga(t1, t2, ac, dp=50.):
-    """AISC 360-22 ap. 3, caso I ÷ 1.5, n = 1.2e6 (D-125). El lateral va de cero al máximo en cada pivote."""
+    """AISC 360-22 ap. 3, caso I ÷ 1.5, n = 1.2e6 (D-CR18). El lateral va de cero al máximo en cada pivote."""
     fijar(t1, t2, ac, dp); VS = [[c for c in D if c.startswith('I-') and c[-1] == q] for q in 'RA']; assert all(len(I) == 10 for I in VS)
     w1 = 60 + 60 * math.tan(math.pi / 6); ex = P.YA - P.YC1 + t2 / 2; r = dp / 2; W = math.pi * dp ** 3 / 32; A = math.pi * r ** 2
     def lin(SS):
@@ -95,7 +95,9 @@ if __name__ == '__main__':
                     a = corre(t1, t2, ac, dp); b = fatiga(t1, t2, ac, dp); bul = max(v[0] for k, v in a.items() if 'bulones M20' in k)
                     e2 = max(v[0] for k, v in a.items() if k.startswith('EN2') and 'bulones M20' not in k); pas = max(v[0] for k, v in a.items() if 'del pasador' in k and not k.startswith('EN') or k.startswith('pasador'))
                     print(f"{dp:.0f} {t1:5} {t2:5} {ac} | {peor(a, 'EN1')[0]:.2f} {e2:.2f} {pas:.2f} {bul:.2f} | {peor(b, 'EN1')[0]:.2f} {peor(b, 'EN2')[0]:.2f} {peor(b, 'perno')[0]:.2f} {peor(b, 'bulones')[0]:.2f}")
-    for t in (corre(*ELEGIDA), fatiga(*ELEGIDA)):
+    F24 = (*ELEGIDA[:2], 'F-24', ELEGIDA[3])
+    for g in (corre, fatiga):
+        t = {k: v for k, v in g(*ELEGIDA).items() if not k.startswith('EN1')} | {k: v for k, v in g(*F24).items() if k.startswith('EN1')}
         print(ELEGIDA)
         for k, v in sorted(t.items(), key=lambda x: -x[1][0]): print(f'  {v[0]:.2f}  {k}  {v[1:]}')
         assert max(v[0] for v in t.values()) <= 0.80
