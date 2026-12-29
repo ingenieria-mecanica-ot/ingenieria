@@ -6,6 +6,10 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 | Tema | Resultado |
 |---|---|
 | Testera propia | Motriz y conducida. Collar del eje de 4, Ø90 h8, rodamiento NSK 22216EAE4 C3, chavetas SAE 1045 |
+| Garra antivuelco (D-CR51) | Centro a 990 en las dos testeras y de los dos lados, con TT20, TT30, TT31, TT32, los M16 y los Ø18 de TT22 y TT23. Quedan 15.0 hasta el soporte del motor |
+| Soporte del motor (D-CR51) | TT33 con R12 en las dos puntas del Ø230; TT36 de 154 de alto, agujeros en el mismo lugar |
+| Punta del eje motriz | M16 × 45 8.8 (ISO 4017) y arandela AR1 Ø70 / Ø17 × 8, 2 de cada uno. Entra 27.0 en el eje. Solo en la Motriz |
+| Lentax KL2 | 108.5 kg asignados por unidad (reductor 85 + motor 23.5; dato del fabricante que pasó el cálculo del carro, no cotejado acá). El STEP daba 22.0 kg con densidad de agua. El centro de gravedad es el de la forma |
 | Tubos 50×50 | 4.75 de pared; el archivo pasó de `50x50x3.2` a `50x50x4.75` con sus referencias |
 | Cartela G6, nervios N2 y fondo CP2 | G6 a 9.53; los 6 N2 corridos 1.59 hacia afuera; el fondo del canasto y las losas bajan 1.59 |
 | Pivote inferior del redler | EN1 a 12.7; EN2 en F-36, dos piezas (EN2 derecha, EN2-I izquierda); perno EP1 Ø40×64 en F-24; arandela EN15 y disco EN16 |
@@ -15,22 +19,27 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 | Bridas BR1-G (10) | 12.7. Columnas +3.175, largueros del canasto +4.725, nervios N5 a N7 y cartela G16 alargados. La diagonal y sus soldaduras no cambian |
 | Nervios nuevos | N8 y N9: N5 y N6 de la brida del larguero, 1.55 más largos |
 | Redler | Salen los rodillos 04 a 07, repetidos de 08 a 11. −51.07 kg. Los archivos quedan |
-| Bulones y anillos | 128 bulones, 128 arandelas, 8 tuercas y 6 anillos: `TOOLBOX-NUEVOS.md` |
+| Bulones y anillos | 130 bulones, 128 arandelas ISO, 8 tuercas y 6 anillos: `TOOLBOX-NUEVOS.md` |
 
 ## Controles
-- Abierto desde G: en solo lectura: 1180 componentes, 0 errores, ninguna pieza fija fuera del redler, 9305 kg.
+- Abierto desde G: en solo lectura: 1188 componentes, 0 errores, ninguna pieza fija fuera del redler, 9478.5 kg.
+- Pesos del CAD: testera motriz 533.8 kg, conducida 292.3 kg, carro 9478.5 kg. Rodamientos, retenes y bulones llegan con densidad de agua (1000): con 7850, la motriz da unos 546 y la conducida unos 302.
+- Testera contra el paquete (rama hy9xd7, c1541752): las 130 posiciones coinciden dentro de 0.3, salvo retenes (0.55) y anillos (6.34), donde el paquete usa un cuerpo simple, y BR1-UT2 de −x (0.66 en el centro de gravedad: el paquete no la da vuelta y el CAD sí). Volúmenes dentro de 0.5 %, salvo TT18, TT19, TT31 y TT36 (−0.52 a −0.96 %, por radios y grabado) y el retén.
 - Recorrido: 0 errores en 539 (redler a 34.68°), 633.7 (30.00°) y 639 (29.74°).
-- Choques a 539, 633.7 y 639, con los bulones puestos. Quedan solo tres clases de solape:
+- Choques a 539, 633.7 y 639, con los bulones puestos. Ninguno nuevo, salvo la rosca del M16 × 45 (1230 mm³). Quedan solo tres clases de solape:
   - roscas, con el mismo volumen en cada grupo;
   - perno superior contra el ojo del vástago, 36 a 43 mm³: Ø40 en Ø40 con 0.32° de inclinación, que toma la rótula;
   - vástago dentro del cuerpo del cilindro: el STEP de Rexroth trae el cuerpo macizo y perforado solo para la posición abierta.
-- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`.
+- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos con estos cambios:
+  - 539: 90 358 132 bytes, MD5 `f7006ddcebf29cd0ebd15b64397be3a5`;
+  - 639: 90 358 461 bytes, MD5 `6e2de6e42fe980e7c41c07781f902f8c`; en `_partes`, el mismo en 2 trozos .xz con su MD5.
+- Archivos que aparecieron en `Comerciales`, sin usar: el retén SKF nuevo es la misma geometría que el colocado (20 932.99 mm³, 22 caras de igual área); los STEP de Rexroth 539 y 639 son byte a byte los que ya se usaron.
 
 ## Abierto
-1. Tornillo M16 de la punta del reductor y su arandela Ø70 × 8 (2 de cada uno): el paquete no da el largo ni la pieza. Sin dibujar.
+1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
 3. Toolbox: los 8 archivos nuevos están solo en LaurusFede. En otra PC faltan hasta que Fede los pase a la maestra (D-CR16).
-4. Bulones M20 de EN7 (6.35 más largos), de las grapas y del resto de las uniones del carro: no están en el CAD.
+4. Bulones M20 de EN7 (6.35 más largos) y demás agarres, de las grapas y del resto de las uniones del carro: no están en el CAD.
 5. Cordones de soldadura: no se modelan. Valen los de `CAMBIOS-CAD.md` §7.
 6. Radio R1.5 del eje (S-CR48): sigue como supuesto. Con el chaflán de RU1 y CQ2 ya no pisa la rueda ni el casquillo.
 7. Esquinas vivas por falta de lugar o por llevar soldadura: TT18, TT30, TT33 y TT34.
@@ -45,8 +54,10 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 - Rodamiento NSK 22216EAE4 C3, 8.
 
 ## Volver atrás
+- `C:\ingenieria\respaldo-G-20261229-antes-garra-990`: los 13 archivos de G: reemplazados por los cambios de la D-CR51, STEP incluidos. Lo único nuevo es `10.04.02.04 - AR1.SLDPRT`.
+- `C:\ingenieria\carro-v9-20261229\apartado-STEP-_partes-20261229-anterior`: los 2 trozos .xz y el MD5 que estaban en `_partes`.
 - `C:\ingenieria\respaldo-G-20261229-antes-cambios-carro`: los archivos reemplazados; en `retiradas-de-V_Actual`, los 6 que salieron (50x50x3.2, EN3, EN4, EN14, Moro 70008, SKF 22216 E).
 - `C:\ingenieria\respaldos-toolbox\LaurusFede-20261229-antes-bulones-testera`: la Toolbox antes de agregar los bulones.
 
 ## Scripts
-`arranque.py` prepara la sesión oculta; `toolbox_bulones.py` genera los bulones; `bulones_colocar.py` los coloca. Los demás dibujan la testera.
+`arranque.py` prepara la sesión oculta; `toolbox_bulones.py` genera los bulones; `bulones_colocar.py` los coloca. `cambios_990.py` lleva la testera a la D-CR51 (reúne los pasos corridos; como archivo único no se corrió). Los demás dibujan la testera anterior a esos cambios.
