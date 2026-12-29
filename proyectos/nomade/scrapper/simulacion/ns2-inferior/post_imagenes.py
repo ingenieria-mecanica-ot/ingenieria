@@ -58,7 +58,7 @@ def hoja(ims, tit, sub, sal, tits=None, barra=('Tensión de von Mises (MPa)', 0,
     n = len(ims); f, ax = plt.subplots(1, n, figsize=(ancho, ancho * ims[0].shape[0] / ims[0].shape[1] / n + 2.1), dpi=130, squeeze=False)
     for a, im, t in zip(ax[0], ims, tits or [''] * n): a.imshow(im); a.axis('off'); a.set_title(t, fontsize=13)
     H = f.get_figheight(); f.subplots_adjust(left=.01, right=.99, top=1 - (1.05 if not tits else 1.35) / H, bottom=.95 / H, wspace=.02)
-    f.text(.012, 1 - .38 / H, tit, fontsize=18, weight='bold'); f.text(.012, 1 - .74 / H, sub, fontsize=12.5, color='#444')
+    f.text(.012, 1 - .38 / H, tit, fontsize=18, weight='bold'); f.text(.012, 1 - .54 / H, sub, fontsize=12.5, color='#444', va='top')
     if barra:
         cm = plt.get_cmap('turbo', 11); cm.set_over('magenta'); c = f.colorbar(plt.cm.ScalarMappable(plt.Normalize(barra[1], barra[2]), cm), cax=f.add_axes((.25, .52 / H, .5, .17 / H)), orientation='horizontal', extend='max' if barra[3] else 'neither')
         c.set_label(barra[0] + ('   |   magenta: pasa 220 MPa en cálculo elástico' if barra[3] else ''), fontsize=11.5); c.set_ticks(np.linspace(barra[1], barra[2], 12)); c.ax.set_xticklabels([f'{v:.0f}' if barra[2] > 20 else f'{v:.2f}' for v in np.linspace(barra[1], barra[2], 12)])
