@@ -26,6 +26,8 @@ STEP a 639 rehecho (29 dic 17:59 ART, MD5 6e2de6e42fe980e7c41c07781f902f8c), 991
 - Cilindro Rexroth candidato: 19.3 kg cada uno, sin aceite: 14 + 2.2 por 100 mm de carrera (RE 17051, «Weight for cylinder», MP1, 80/36), 0.8 por los 105 mm de vástago prolongado (calculado) y 2.3 de la rótula CGKA 40.
 - Brida BR1-UT2 del lado -x: queda como está en el modelo, simétrica con la del lado +x. Los 4 M16 caen igual en los dos sentidos; solo cambian de lugar los dos accesos de 28 mm.
 
+**STEP posterior (29 dic 20:41 ART), sin controlar en este hilo:** según el hilo de SolidWorks cambian solo las chavetas y los chaveteros de la testera y la tapa TT18, que pierde los 2 M10. MD5 en la rama `claude/project-thread-yvcnnf`, `cad-puente-clip/pasado-a-G-20261229.csv`. Se controla junto con la bulonería, cuando esté dibujada.
+
 ## Abierto
 1. Anillos elásticos del perno superior: propuesta, falta el visto de Fede.
 2. Bulones M20 de los agarres, grapas y demás uniones: sin dibujar.
