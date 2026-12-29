@@ -50,7 +50,19 @@ RT = DEFI_FONCTION(NOM_PARA='INST', VALE=(1.0, 0.0, 2.0, 0.5, 3.0, 1.0, 4.0, 1.7
 TR = STAT_NON_LINE(CONTACT=CON, CHAM_MATER=CM, ETAT_INIT=_F(EVOL_NOLI=PRE), EXCIT=(_F(CHARGE=SIM), _F(CHARGE=EJE), _F(CHARGE=PIE), _F(CHARGE=TIRA, FONC_MULT=RT)), INCREMENT=_F(LIST_INST=lista(1.0, 4.0, 6)), **COM)
 TR, SAL['traccion'] = fuerzas(TR); json.dump(SAL, open('fuerzas.json', 'w'))
 RC = DEFI_FONCTION(NOM_PARA='INST', VALE=(1.0, 0.0, 2.0, TOPE), PROL_GAUCHE='CONSTANT', PROL_DROITE='CONSTANT')
-SH = STAT_NON_LINE(CONTACT=FRI, CHAM_MATER=CM, ETAT_INIT=_F(EVOL_NOLI=PRE), EXCIT=(_F(CHARGE=SIM), _F(CHARGE=PIE), _F(CHARGE=CORTE, FONC_MULT=RC, TYPE_CHARGE='DIDI')), INCREMENT=_F(LIST_INST=lista(1.0, 2.0, 15)), **COM)
-SH, SAL['corte'] = fuerzas(SH); json.dump(SAL, open('fuerzas.json', 'w'))
+# Paso a paso, guardando cada uno: al empezar el deslizamiento algunos pasos no convergen; se prueba otro largo de paso, nunca otra tolerancia
+HASTA = 1.36                                 # 0.108 mm: la junta ya desliza entera. En la malla gruesa se probo hasta 0.19 mm, sin cambio en el roce; mas alla no converge
+SH, t, SAL['corte'], SAL['fallas'] = PRE, 1.0, [SAL['pre1']['r'][-1]], []
+while t < HASTA - 1e-6:
+    for dt in (1 / 15, 0.1, 0.2, 1 / 30, 0.3):
+        f = min(HASTA, t + dt)
+        try:
+            N = STAT_NON_LINE(CONTACT=FRI, CHAM_MATER=CM, ETAT_INIT=_F(EVOL_NOLI=SH), EXCIT=(_F(CHARGE=SIM), _F(CHARGE=PIE), _F(CHARGE=CORTE, FONC_MULT=RC, TYPE_CHARGE='DIDI')),
+                              INCREMENT=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=t, INTERVALLE=_F(JUSQU_A=f, NOMBRE=1))), **dict(COM, CONVERGENCE=_F(ITER_GLOB_MAXI=25, RESI_GLOB_RELA=1e-6)))
+            break
+        except Exception as e: SAL['fallas'].append([t, dt, type(e).__name__])
+    else: break
+    N, o = fuerzas(N); SH, t = N, f; SAL['corte'].append(o[-1]); json.dump(SAL, open('fuerzas.json', 'w'))
+json.dump(SAL, open('fuerzas.json', 'w')); assert t > HASTA - 1e-6, 'el corte no llego al final'
 IMPR_RESU(FORMAT='MED', UNITE=80, RESU=(_F(RESULTAT=TR, NOM_CHAM='DEPL'), _F(RESULTAT=SH, NOM_CHAM='DEPL')))
 FIN()
