@@ -7,7 +7,7 @@ Geometría cerrada por Fede (29 dic 2026, D-CR44). **No apta para fabricar** has
 |---|---|
 | `piezas.csv` | Las 37 piezas distintas: código propuesto, subensamble, material, cantidad por testera, caja, volumen, peso y centro de gravedad de la primera |
 | `posiciones.csv` | Centro de gravedad de cada pieza repetida, en cada testera |
-| `testera-propia-step.zip` | Un STEP por pieza en su posición, las dos testeras armadas, el rodamiento SKF 22216 y el Lentax KL2 |
+| `testera-propia-step.zip` | Un STEP por pieza en su posición, las dos testeras armadas, el rodamiento 22216 y el Lentax KL2 |
 | `piezas.py` | Genera todo desde `memorias/testera-carro/rev-1/testera.py`, que es la fuente de las medidas |
 
 Los planos acotados y la tabla de soldaduras están en el artefacto.
@@ -49,7 +49,8 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 |---|---|---|
 | Eje | Ø80, asiento del rodamiento | n6 |
 | Eje | Ø85, asiento de la rueda | p6 |
-| Eje | Ø90 y Ø60 | h9 |
+| Eje | Ø90 (lleva la camisa 99352) | h8 |
+| Eje | Ø60 | h9 |
 | Eje | Ø50, eje hueco del KL2 | h6 (agujero H7) |
 | Eje y rueda | Chaveteros | P9 |
 | Rueda | Agujero Ø85 | H7 |
@@ -62,7 +63,8 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Pieza | Cantidad en el carro | CAD |
 |---|---|---|
 | Lentax KL2 90 L, patas, H1a | 2 | En el zip, sin freno. Con freno, la cola del motor queda a 649 del eje de la rueda, no a 589: reservar 60 más. Al importarlo, comprobar que el agujero mida Ø50: el archivo puede venir en otra unidad |
-| Rodamiento SKF 22216 E, juego C3 | 8 | En el zip |
+| Rodamiento NSK 22216EAE4, juego C3 | 8 | Elegido por Fede (29 dic). Mide lo mismo que el SKF 22216 E del zip: se usa ese cuerpo y se cambian el nombre y el código |
+| Camisa SKF Speedi-Sleeve 99352 | 4 | Va calada sobre el Ø90 de cada eje, con la pestaña contra el collar. Pared de 0.25: no hace falta modelarla, solo figura en la lista |
 | Retén SKF 90X110X10 HMSA10 RG | 10 | En el zip (`comerciales`), bajado por Fede de SKF. Reemplaza al cuerpo simple 07. La cara cerrada, con el labio contra el polvo, mira hacia la suciedad: a la rueda en los alojamientos y al motor en la tapa. La cara abierta mira al rodamiento |
 | Anillo Seeger DIN 471, 80 × 2.5 | 6 | Toolbox |
 | Bulones de la testera | Lista del artefacto | Toolbox maestra |

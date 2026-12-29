@@ -49,7 +49,7 @@ def rueda():
 Z_RI, Z_RE = LI[0] + 27.6, LE[1] - 25.6              # cara interna de los rodamientos (fijo y flotante)
 Z_SEE = Z_RI - 33.                                   # cara externa del rodamiento fijo = cara del anillo
 def eje(motriz):
-    a = Z_SEE - 8.; t = [(80, a, Z0 - 33), (85, Z0 - 33, Z0 + 35), (100, Z0 + 35, Z0 + 40), (90, Z0 + 40, Z_RE), (80, Z_RE, Z_RE + 32.4 if motriz else Z_RE + 33 + 2.65 + 5.35)]
+    a = Z_SEE - 8.; t = [(80, a, Z0 - 33), (85, Z0 - 33, Z0 + 35), (100, Z0 + 35, Z0 + 39), (90, Z0 + 39, Z_RE), (80, Z_RE, Z_RE + 32.4 if motriz else Z_RE + 33 + 2.65 + 5.35)]
     if motriz: t += [(60, Z_RE + 32.4, Z1 - 2), (50, Z1 - 2, Z1 + LH - 10)]
     w = une([cil(d, (p, q)) for d, p, q in t]); f = t[-1][2]
     w = w.cut(cil(85, (Z_SEE - 2.65, Z_SEE)).cut(cil(76.5, (Z_SEE - 3, Z_SEE + 1)))).cut(chaveta_rueda()).cut(cil(14, (a - 1, a + 35)))

@@ -4,7 +4,7 @@ import sys, csv, re, types
 from math import exp, pi, hypot, sqrt, cos, sin, radians
 from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent / 'rev-0')]
-import numeros_tapas as nt, testera as t
+import numeros_tapas as nt, testera as t, eje_cmaa as ec
 n = nt.corre(); SC = H.parents[2]; g = lambda s: float(s.replace('.', '').replace(',', '.')) if s else 0.
 TP, TN, M_E = n.T_PAT, n.T_PLACA, nt.W * nt.XG                    # N·m con la rueda patinando (sin nu), de servicio, y del peso del KL2
 F24, FU, F36, FU36, FEXX = 235., 360., 345., 490., 480.           # MPa; F-36 en bridas, paredes y barras roscadas
@@ -20,15 +20,20 @@ de('Rueda y eje', 'Eje: caso extremo, rueda patinando', 'Eje: resistencia, rueda
 de('Rueda y eje', 'Eje: fatiga bajo el cubo de la rueda', 'Eje: fatiga bajo la rueda')
 de('Rueda y eje', 'Eje: fatiga en el escalón de la punta', 'Eje: fatiga en el escalón de la punta')
 de('Rueda y eje', 'Eje: fatiga en el chavetero del reductor', 'Eje: fatiga en el chavetero del reductor')
+EJ = ec.secciones()                                               # CMAA 4.11.4 en las seis secciones
+assert max(max(r[1]) for r in EJ) <= .80
+for i, nom, cap in ((1, 'Eje: torsión más corte, rueda patinando', n.SU / 5 / sqrt(3)), (3, 'Eje: fatiga de torsión más corte', n.SE / n.KC / sqrt(3))):
+    z = max(EJ, key=lambda r: r[1][i]); v('Rueda y eje', nom + ' (' + z[0][0].lower() + z[0][1:] + ')', z[1][i] * cap, cap, 'MPa')
 kv = (60 * n.RPM * 40000 / 1e6)**.3; q_ = n.C12
 def fijo(z):
     m = z['nu']; Rf = sqrt((z['N'] / m * .518 + (nt.MR * 1e3 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * TN / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
     return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
 PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22216 fijo: vida de 40 000 h, clase F', PF * kv, 264., 'kN')
 v('Rueda y eje', 'Rodamiento 22216 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 264., 'kN')
-v('Rueda y eje', 'Rodamiento 22216: carga estática', max(z['R'] + 3. * z['H'] for z in n.F), 275., 'kN')
-v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 42.5 * 1e3 / (5 * 34), .5 * n.FY41, 'MPa')
-v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 75, rueda patinando', TP / 25 * 1e3 / (3.5 * 75), .5 * n.FY41, 'MPa')
+P0 = max(z['R'] + 3. * z['H'] for z in n.F); assert 275 / P0 >= 3; v('Rueda y eje', f'Rodamiento 22216: carga estática (reserva {275 / P0:.2f}, mínimo 3)', P0, 275., 'kN')
+FYCH = 430.                                                       # chavetas SAE 1045, fluencia 430 a 550 MPa: más blandas que el eje, reserva de 1.5 o más
+v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 42.5 * 1e3 / (5 * 34), FYCH / 1.5, 'MPa')
+v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 75, rueda patinando', TP / 25 * 1e3 / (3.5 * 75), FYCH / 1.5, 'MPa')
 FE = .15 * 200e3 * .059 * (1 - (85 / 130)**2) / 170 * pi * 85 * 70 / 1e3; v('Rueda y eje', 'Extractor de la rueda, 4 M10 8.8', FE, 4 * .75 * .75 * 800 * pi * 25 / 1e3, 'kN')
 # --- alojamientos y paredes
 de('Alojamiento y pared', 'Lateral: flexión del puente sobre el agujero', 'Pared, contada con 12.7: puente sobre el agujero Ø160')

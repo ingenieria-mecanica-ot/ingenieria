@@ -33,8 +33,9 @@ if __name__ == '__main__':
         return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
     f('Rodamiento 22216 flotante (lado motor): vida, CMAA clase F', pf * kv, 264., 'kN'); f('Rodamiento 22216 fijo (punta): vida con el empuje lateral', max(map(fijo, q_)) * kv, 264., 'kN')
     f('Rodamiento 22216: carga estática, con empuje', max(z['R'] + 3. * z['H'] for z in n.F), 275., 'kN')
-    LR = 56 - 22; f('Chaveta de la rueda 22 x 14 x 56: aplastamiento, patinando', T / 42.5 * 1e3 / (5 * LR), .5 * n.FY41, 'MPa')
-    LK = 75.; f('Chaveta del reductor 14 x 9 x 75, puntas rectas: aplastamiento, patinando', T / 25 * 1e3 / (3.5 * LK), .5 * n.FY41, 'MPa')
+    FYCH = 430.      # chavetas SAE 1045, fluencia 430 a 550 MPa (a exigir): más blandas que el eje y con reserva 1.5 o más (Fede, 29 dic)
+    LR = 56 - 22; f('Chaveta de la rueda 22 x 14 x 56: aplastamiento, patinando', T / 42.5 * 1e3 / (5 * LR), FYCH / 1.5, 'MPa')
+    LK = 75.; f('Chaveta del reductor 14 x 9 x 75, puntas rectas: aplastamiento, patinando', T / 25 * 1e3 / (3.5 * LK), FYCH / 1.5, 'MPa')
     Hm = n.gH['H']; f('Seeger 80: apoyo en la ranura del eje, empuje lateral', Hm * 1e3 / (pi / 4 * (80**2 - 76.5**2)), .5 * n.FY41, 'MPa')
     f('6 M12 de la tapa interior: empuje lateral', Hm, 6 * .75 * .75 * 800 * pi * 36 / 1e3, 'kN')
     dl = .059; pr = 200e3 * dl * (1 - (85 / 130)**2) / (2 * 85); FE = .15 * pr * pi * 85 * 70 / 1e3      # H7/p6, interferencia máxima, Ø80 a Ø120 (Shigley ec. 7-39 y tabla A-12)

@@ -134,3 +134,10 @@ El hilo de SolidWorks dibujó las dos testeras en `V_Actual` (faltan bulones y a
 - **Empuje lateral en el eje:** ya entra como momento, empuje por radio de rueda, y la tracción flexiona en horizontal.
 - **Cubo de la rueda, montaje a presión:** faltaba. Con la interferencia máxima de 0.059, presión 39.7 MPa, tangencial 99.1, von Mises 123.8 MPa. Falta la fila en la memoria, contra la fluencia del acero de la rueda.
 - **Motor KL2 2 HP, 33 rpm:** factor fz 4.00 en el catálogo (pág. 20) contra 1.8 de la tabla de grúas con 16 a 24 h. La potencia sale de la memoria de traslación del carro, con resistencia 0.03 de la ISO, más exigente que las 16 lb/ton de la CMAA. Falta cotejar el gráfico de la página 10.
+## Respuestas de Fede en «Cálculo de mecanismos» aplicadas (29 dic, D-CR50)
+- **Eje con la CMAA 4.11.4, seis secciones (`rev-1/eje_cmaa.py`):** cumple. Máximos: 0.72 a resistencia y 0.75 a fatiga, en la punta del reductor; torsión más corte 0.71 y 0.52.
+- **Eje con Shigley (dato):** a fatiga queda bajo 2.0 en tres secciones: 1.11 en el escalón de la punta, 1.16 bajo la rueda y 1.22 en el chavetero del reductor. A fluencia, 1.91 como mínimo. Supone todo alternado y los factores de tanteo de la tabla 7-1. Bajo la rueda usa 3.9 de aro calado; con el chavetero solo daba 2.27. No cambia el diámetro; la memoria lo marca y lo rehace con Peterson y los radios definidos.
+- **Rodamiento:** NSK 22216EAE4 C3, 0.79; reserva estática 3.28. Falta κ: depende de la grasa, sin elegir.
+- **Camisa 99352** (catálogo SKF Speedi-Sleeve, docs.rs-online.com/f75e/A700000014065182.pdf): eje de 89.92 a 90.07, ancho útil 11.13, ancho total 13.67, pestaña Ø101.6, pared 0.25. El Ø90 del eje tiene que ser h8, y el collar Ø100 pasa de 5 a 4 de ancho para que el labio contra el polvo apoye en la parte lisa. Con el collar de 5 quedaba justo en el borde.
+- **Chavetas:** SAE 1045, fluencia 430 a 550. Uso 0.72 y 0.80 contra una reserva de 1.5, con la rueda patinando (el par máximo del motor no está en el catálogo).
+- **KL2:** fz 4.00. El gráfico de la página 10 llega a 4.0 solo en su extremo (carga III, 24 h, unas 1300 maniobras por hora).
