@@ -1,6 +1,6 @@
 """Cilindro Rexroth CDT3 80/36/220 (STEP del configurador, 29 dic 2026) puesto en el CAD V8 del carro: distancia mínima a cada pieza en los dos extremos de la regulación.
 Medidas del STEP, en ejes del cilindro (u a lo largo desde el perno de la horquilla, w perpendicular, x a lo ancho del carro); todo son cajas envolventes, más grandes que el sólido.
-Entrada: carpeta con enl.py y las mallas del STEP V8. Uso: python3 cilindro_rexroth_en_cad.py <carpeta>"""
+Entrada: carpeta con enl.py y las mallas del STEP V8. Uso: python3 cilindro_rexroth_en_cad.py <carpeta> [MP5]"""
 import sys, math
 import numpy as np
 sys.path.insert(0, sys.argv[1])
@@ -8,6 +8,7 @@ from enl import D, V
 B, T, PIV = np.array([1440., -255.]), np.array([1870.55, 210.]), np.array([800., 750.])   # pernos inferior y superior, y pivote (y, z)
 X0 = 612.5                                                                              # eje del cilindro: el de EN11 y las columnas
 CUERPO = [((-34, 34), 34, 40), ((34, 440), 57.5, 57.5)]                                  # (u, medio alto w, medio ancho x): horquilla y cuerpo con cabezas
+if sys.argv[2:] == ['MP5']: CUERPO = [((-50, -35), 36, 14), ((-35, -15), 48, 14), ((-15, 15), 51, 14), ((15, 49), 64, 14), ((49, 449), 57.5, 57.5)]        # base de ojo R50 con rótula y engrasador (563 a 783 entre pernos) en lugar de horquilla MP1 (554 a 774)
 OJO = ((-70, 50), 56, 22.5)                                                             # medido desde el perno del vástago
 FUERA = ('Moro', 'EN7', 'EN11', 'EN13')
 REDLER = ('10.06', '10.04.05')
