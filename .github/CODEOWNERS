@@ -1,0 +1,22 @@
+# Responsables de cada carpeta. GitHub les pide revisión solo cuando un pull request toca lo suyo.
+# Manda la última línea que coincide. Cada persona o equipo necesita permiso de escritura.
+# Funciona en repositorios privados desde el plan GitHub Team.
+# Cuando exista el equipo, reemplazar @FedeAllegri79 por @ingenieria-mecanica-ot/normas en la zona protegida.
+
+# Zona protegida: la aprobación la exige la regla «zona-protegida» (CONTRIBUTING.md, «Reglas de main»).
+/.github/                                 @FedeAllegri79
+/.claude/                                 @FedeAllegri79
+/.claude-plugin/                          @FedeAllegri79
+/CLAUDE.md                                @FedeAllegri79
+/CONTRIBUTING.md                          @FedeAllegri79
+/kit/                                     @FedeAllegri79
+/plugin/                                  @FedeAllegri79
+/solidworks-estructural/                  @FedeAllegri79
+/fea-uniones/                            @FedeAllegri79
+/idea-statica-uniones/                   @FedeAllegri79
+/plantillas/                              @FedeAllegri79
+/herramientas/calcbook/metodologia/       @FedeAllegri79
+/herramientas/simulacion/                 @FedeAllegri79
+
+# Subproyectos: el responsable de cada uno.
+/proyectos/nomade/scrapper/               @FedeAllegri79

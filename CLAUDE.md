@@ -11,6 +11,7 @@ Repo de trabajo de la organización `ingenieria-mecanica-ot`. Es genérico: sirv
 | Ruta | Qué hay |
 |---|---|
 | `.claude/rules/normas-de-trabajo.md` | Normas de trabajo (fuente única) |
+| `CONTRIBUTING.md` | Manual de uso del repositorio: ramas, zonas protegidas, roles, altas y bajas |
 | `plugin/` | Plugin `ingenieria`: skills y hook de reglas para chat, Cowork, Claude Code e hilos |
 | `solidworks-estructural/` | Plugin que pasa estructuras de RISA-3D a SolidWorks; su artefacto de reglas, en `herramientas/solidworks-estructural/` |
 | `fea-uniones/` y `idea-statica-uniones/` | Plugins para uniones de acero en Code_Aster y en IDEA StatiCa; sus reglas se editan en `herramientas/definicion-fea-idea/` |

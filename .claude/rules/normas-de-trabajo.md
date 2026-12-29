@@ -177,7 +177,7 @@ La lista se actualiza cuando se suma una herramienta. El stack específico de ca
 
 14.3. Al arrancar se lee el registro (skill `inicio-tarea`). Al cerrar una tarea o sesión se actualiza (skill `handoff`). Lo que no está en el repo no existe para la próxima sesión.
 14.4. Una decisión que cambia no se borra: la anterior pasa a `DESCARTES.md` con su motivo.
-14.5. Cada persona trabaja en su rama y en la carpeta de su subproyecto; los cambios entran a `main` por PR. Los cambios a estas normas, al plugin o a las plantillas los aprueba quien administra el departamento.
+14.5. Cada persona trabaja en su rama y en la carpeta de su subproyecto; los cambios entran a `main` por PR. Los cambios a estas normas, al plugin o a las plantillas los aprueba una persona del equipo `normas` distinta del autor (hasta que el equipo tenga dos personas, quien administra el departamento). El uso del repositorio está en `CONTRIBUTING.md`.
 
 ## 15. Verificación antes de emitir
 
@@ -191,6 +191,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 28 dic 2026 | §14.5: los cambios a normas, plugin y plantillas los aprueba una persona del equipo `normas` distinta del autor; manual de uso del repositorio en `CONTRIBUTING.md`. Propuesto a pedido de Fede (28 dic). |
 | 2.0 (agregado) | 28 dic 2026 | §11.6: se trabaja directo sobre G:, sin copia local intermedia (Fede, 28 dic). |
 | 2.0 (agregado) | 28 dic 2026 | §12: en FEA no se usa segundo programa; sale CalculiX (Fede, 28 dic, D-145 del Scrapper). |
 | 2.0 (agregado) | 28 dic 2026 | §6.9: orden del diseño, el cálculo dimensiona antes del CAD (Fede, 28 dic). La skill `verificacion-uniones` pasa a llamarse `verificacion-analitica` y suma piezas, dimensionado y factores. |
