@@ -21,8 +21,8 @@ YG = YLAB - T_GAR - 6.3                               # borde inferior de la pie
 ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
 PX, PZ, YP = (X0 - 110., X0 + 40.), (ZK - 82.5, ZK + 82.5), -180.      # agujeros de las patas del KL2 y su cara de apoyo
 # soporte del reductor: una sola chapa plegada en L. La cara vertical rodea la tapa del rodamiento y va a la pared lateral con 4 M16; la horizontal recibe las 4 patas
-S_T, S_R, S_D, S_B, S_Y = 12.7, 25., 230., (140., 55.), 85.      # espesor, radio interior de plegado, agujero para la tapa Ø222, bulones (± respecto del eje de rueda) y borde superior
-S_W, S_YW, S_X, S_Z = 170., -100., (X0 - 140., X0 + 90.), ZK + 110.   # semiancho de la cara vertical hasta S_YW; de ahí se angosta hasta el ancho de la horizontal, S_X; fin de la horizontal
+S_T, S_N, S_D, S_B, S_Y = 12.7, (9.5, 30., 15., 10.), 230., (140., 55.), 85.      # espesor, nervios (espesor, alto hasta pasar la primera fila de patas, alto en la punta y distancia al borde, para poder soldarlos por los dos lados), agujero para la tapa Ø222, bulones (± respecto del eje de rueda) y borde superior
+S_W, S_YW, S_X, S_Z = 170., -100., (X0 - 170., X0 + 100.), ZK + 110.   # semiancho de la cara vertical hasta S_YW; de ahí se angosta hasta el ancho de la horizontal, S_X; fin de la horizontal
 S_SY = 75.                                           # suplementos entre alma y soporte: semialtura
 # ---- ayudas
 def cil(d, z, x=X0, y=0.): return cq.Workplane('XY').circle(d / 2).extrude(z[1] - z[0]).translate((x, y, z[0]))
@@ -81,10 +81,10 @@ def supl(y): return caja((XG - G_LG / 2, XG + G_LG / 2), (y - B_BAR / 2, y + B_B
 def garra(): return corta(caja((XG - G_LG / 2, XG + G_LG / 2), (YG, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG, y) for y in G_Y])      # la misma en las dos testeras
 def labio(): return caja((XG - G_LG / 2, XG + G_LG / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
 def soporte():
-    a, b = ZGE + S_R, YP + S_R; xm = sum(S_X) / 2                # eje del plegado: z = a, y = b
-    v = cq.Workplane('XY').polyline([(X0 - S_W, S_Y), (X0 + S_W, S_Y), (X0 + S_W, S_YW), (S_X[1], b), (S_X[0], b), (X0 - S_W, S_YW)]).close().extrude(S_T).translate((0, 0, ZG))
-    c = cq.Workplane('YZ').circle(S_R + S_T).circle(S_R).extrude(S_X[1] - S_X[0]).translate((S_X[0], b, a)).intersect(caja(S_X, (YP - S_T, b), (ZG, a)))
-    w = v.union(c).union(caja(S_X, (YP - S_T, YP), (a, S_Z)))
+    b = YP - S_T - S_N[1]                                        # la cara vertical baja hasta el borde de abajo de los nervios
+    v = cq.Workplane('XY').polyline([(X0 - S_W, S_Y), (X0 + S_W, S_Y), (X0 + S_W, S_YW), (S_X[1], YP), (S_X[1], b), (S_X[0], b), (S_X[0], YP), (X0 - S_W, S_YW)]).close().extrude(S_T).translate((0, 0, ZG))
+    w = v.union(caja(S_X, (YP - S_T, YP), (ZGE, S_Z)))
+    for x in (S_X[0] + S_N[3], S_X[1] - S_N[3] - S_N[0]): w = w.union(cq.Workplane('YZ').polyline([(YP - S_T, ZGE), (b, ZGE), (b, PZ[0] + 15), (YP - S_T - S_N[2], S_Z), (YP - S_T, S_Z)]).close().extrude(S_N[0]).translate((x, 0, 0)))      # nervios por abajo
     return corta(w, [cil(S_D, (ZG - 1, ZGE + 1))] + [cil(18, (ZG - 1, ZGE + 1), X0 + p * S_B[0], q * S_B[1]) for p in (1, -1) for q in (1, -1)] + [cy(18, (YP - S_T - 1, YP + 1), x, z) for x in PX for z in PZ])
 def supl_s(): return une([corta(caja((X0 + p * S_B[0] - 25.4, X0 + p * S_B[0] + 25.4), (-S_SY, S_SY), (LE[1] + T_AL, ZG)).cut(cil(D_AL, (LE[1], ZG + 1))), [cil(18, (LE[1], ZG + 1), X0 + p * S_B[0], q * S_B[1]) for q in (1, -1)]) for p in (1, -1)])
 def m16p():                                          # M16 x 60 de las patas: cabeza arriba, sin arandela (no entra); arandela y tuerca abajo

@@ -98,3 +98,12 @@ Reemplaza el soporte de brazo a 760 del centro. Es una sola chapa F-24 de 12.7 p
 - **RISA V19 del carro:** cuentas repetidas con `carro/datos-v19`; el mayor cambio es de +0.02 (cajón junto a las bridas, 0.71) y ninguna fila pasa de 0.80.
 - **Peso:** testera motriz de 363.8 a 327.4 kg.
 - **Pendiente:** S-CR58, S-CR59, S-CR61 y S-CR62; acceso de llave (27 mm) a los 2 bulones del lado del motor.
+
+## Soporte del reductor con nervios (D-CR43, 29 dic)
+Reemplaza la chapa plegada. Dos chapas F-24 de 12.7 soldadas en L, horizontal de 270 de ancho, y dos nervios de 9.5 × 30 por abajo, a 10 de los bordes; filetes de 6 por los dos lados. No cambia ninguna otra pieza ni los agujeros. Testera motriz: 334.4 kg.
+
+- **Por qué el nervio es bajo:** el soporte tiene que ceder un poco cuando la rueda se carga. Con nervios de 40 los M16 de las patas dan alrededor de 0.90 a fatiga.
+- **Rodamiento (S-CR58):** la estimación de 0.045 mm se reemplaza por la fórmula de NSK con los rodillos del CAD de SKF: 0.0214 mm. Con la cota vieja, el nervio no verificaba.
+- **Fuerza sobre el eje hueco:** 9.5 kN en servicio y 12.8 kN patinando, contra 18.8 del catálogo.
+- **Revisión independiente:** bloqueaba por los nervios a ras del borde (sin lugar para el cordón de afuera) y por el alto del nervio en la primera fila de patas (0.82). Corregidos los dos; esa fila da 0.70 y los M16 de las patas, 0.73. El revisor controló la rigidez con un FEA propio: la fuerza en el eje da menos, 9.5 a 10.0 kN. Ese FEA es solo control de la revisión.
+- **Sin cuantificar:** efecto palanca en los M16 de las patas.
