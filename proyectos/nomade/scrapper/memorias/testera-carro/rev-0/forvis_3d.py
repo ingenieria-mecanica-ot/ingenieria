@@ -1,5 +1,5 @@
 """Los dos casos con partes de FORVIS, esquemáticos, a escala. Uso: python3 -B forvis_3d.py <salida>
-Medidas del cabezal Ø200 interpoladas entre Ø160 y Ø250 (S-CR44); viga nuestra y patas del carro, del CAD V8. y = 0 en el eje de la rueda; x a lo largo del riel; z = 750 el centro del riel."""
+Medidas del cabezal Ø200 interpoladas entre Ø160 y Ø250 (S-CR53); viga nuestra y patas del carro, del CAD V8. y = 0 en el eje de la rueda; x a lo largo del riel; z = 750 el centro del riel."""
 import sys, pickle
 import numpy as np, cadquery as cq
 from numeros_forvis import TAB

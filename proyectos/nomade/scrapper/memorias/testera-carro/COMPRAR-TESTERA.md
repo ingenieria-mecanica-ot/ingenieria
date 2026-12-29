@@ -4,14 +4,14 @@ Relevamiento, no es una selección cerrada. Carga por rueda usada: 49.2 kN sin �
 
 ## 1. Qué es la FORVIS MH-2520
 - **No figura en las tablas de FORVIS** (página vigas-testeras, leída el 29 dic: series M, MV y B; ninguna MH ni rueda Ø200).
-- **Lectura del código (inferencia, S-CR43):** en todas las series el primer número es la distancia entre ruedas en dm y el segundo el diámetro en cm (B 36-25: 3600 mm y Ø250; MV 26-16: 2600 mm y Ø160). MH-2520 sería 2500 mm entre ruedas y rueda Ø200. El carro tiene 2500 mm entre ruedas (x = ±1250) y rueda Ø200: coincide. Qué significa la «H» no se sabe.
+- **Lectura del código (inferencia, S-CR52):** en todas las series el primer número es la distancia entre ruedas en dm y el segundo el diámetro en cm (B 36-25: 3600 mm y Ø250; MV 26-16: 2600 mm y Ø160). MH-2520 sería 2500 mm entre ruedas y rueda Ø200. El carro tiene 2500 mm entre ruedas (x = ±1250) y rueda Ø200: coincide. Qué significa la «H» no se sabe.
 - Con la misma regla, la B 3650 de la oferta Z10710 lleva rueda Ø500; los «50 mm» de esa oferta son el riel.
 
 ## 2. Cabezal equivalente
 | Cabezal | Carga admisible FORVIS (CMAA 70, 262 BHN), ASCE 25 / 40 / 60 | Uso con 5 017 kg |
 |---|---|---|
 | Ø160 | 3 700 / 4 600 / 6 500 kg | 1.36 / 1.09 / 0.77 |
-| Ø200 (no está en tabla) | 4 620 / 5 750 / 8 120 kg, proporcional al diámetro: ESTIMADO, S-CR43 | 1.09 / 0.87 / 0.62 |
+| Ø200 (no está en tabla) | 4 620 / 5 750 / 8 120 kg, proporcional al diámetro: ESTIMADO, S-CR52 | 1.09 / 0.87 / 0.62 |
 | Ø250 | 5 900 / 7 400 / 10 300 kg | 0.85 / 0.68 / 0.49 |
 
 - El equivalente es el cabezal Ø200 de la propia MH-2520, si FORVIS lo vende suelto. El normalizado que sigue es el Ø250: 473 mm de largo, 140 kg sin motor, 880 mm del eje a la punta del motor más grande.
@@ -33,7 +33,7 @@ El texto completo está en `PEDIDO-FORVIS.md`.
 **Catálogo claro, pero importado:** Donati (Italia), grupo rueda DGT Ø200: 72 kN por rueda, garganta 60 mm normal y 70 mm máxima; la barra de 57.15 entra. Uso 0.68 sobre la carga máxima, sin la verificación de su catálogo. No se encontró distribuidor argentino.
 
 ## 5. Los tres caminos (`numeros_forvis.py`, `forvis_3d.py`, `lamina_forvis.py`)
-PRELIMINAR, sin revisión independiente. Cabezal Ø200: medidas interpoladas (S-CR44). Esfuerzos de RISA V15; el momento de la viga es la reacción de la rueda por la distancia a la brida.
+PRELIMINAR, sin revisión independiente. Cabezal Ø200: medidas interpoladas (S-CR53). Esfuerzos de RISA V15; el momento de la viga es la reacción de la rueda por la distancia a la brida.
 
 | | 1. MH-2520 entera | 2. Cabezal Ø200 y viga nuestra | 3. Testera propia |
 |---|---|---|---|

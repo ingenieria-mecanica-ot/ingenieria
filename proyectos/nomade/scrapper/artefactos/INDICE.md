@@ -3,7 +3,7 @@
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
 ## Testera del carro del redler (28 dic 2026)
-https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV · fuente `testera-carro/construir.py` → `index.html` (antes, `empaca.py` y `corte.py`) · versión 1798550290-dde1. Diseño propio completo (D-CR34): 3D de la testera motriz, la conducida y la de hoy, corte, lista de materiales, planos de cada pieza, soldaduras, armado y verificaciones.
+https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV · fuente `testera-carro/construir.py` → `index.html` (antes, `empaca.py` y `corte.py`) · versión 1798551515-535f. Diseño propio completo (D-CR34): 3D de la testera motriz, la conducida y la de hoy, corte, lista de materiales, planos de cada pieza, soldaduras, armado y verificaciones.
 
 ## Operación y ciclos de fatiga del puente (22 dic 2026)
 https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797958642-f0b9. Criterio definido (D-125 a D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
@@ -23,7 +23,7 @@ Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
-| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (solo index.html; mallas, imágenes y `lib/` quedan en el artefacto) | 1797858738-a21f (17 dic: opciones de regulación R1–R4 con cilindro Moro 70008, tensor y placa) |
+| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (editar `cuerpo.html` y `visor.js`; `construir.py` arma `index.html`) | 1798550153-733c (29 dic, RISA V18 y V27: CAD V8 Pistones, travesaño y pivote optimizado, RISA V17) |
 | Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `cinta-puente/` | Ahora es «Puente recuperador» (mismo link) |
 | Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | `caminos-carga/` | Absorbido por «Puente recuperador» y borrado (14 dic) |

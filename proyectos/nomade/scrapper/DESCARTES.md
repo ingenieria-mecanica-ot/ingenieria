@@ -194,3 +194,6 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 - **Testera del carro: F2T3 con brida y cuatro bujes de goma (29 dic).** No convenció a Fede (28 dic 19:43 ART): peso sobre el eje, muchas piezas, ajuste de 0.15 mm y cambio de rueda incómodo. Lo reemplaza el KL2 con una planchuela abulonada (D-CR34).
 - **Testera del carro: eje macizo del reductor clavado en la rueda, con los rodamientos sobre el cubo (28 dic).** Rechazado por Fede (23:00 ART): el chavetero pasaba bajo el rodamiento y el eje de 100 mm no llega al centro de la rueda.
 - **Testera del carro: ranura en la pared para montar el conjunto de rueda (28 dic).** Rechazada por Fede (23:26 ART). Queda un agujero redondo por pared, con alojamiento y tapa.
+- **Pivote inferior del carro con placas gruesas: 25.4 mm (D-CR19) o EN2 de 28.58 mm (28 dic).** Rechazadas por Fede: no es posible ese espesor ahí. Compensaban un empuje de 51 kN que aparece porque falta una barra entre los pivotes.
+- **Tubos 80×80 del carro en 4.75 mm (29 dic).** Fede eligió dejarlos en 6.35 (D-CR32). Eran 24 tubos y 55 kg de ahorro; no se corrió en RISA.
+- **Carro: regulación de la punta con tensores (29 dic).** Descartada por ahora por Fede (D-CR35). No verificaba con la corrida V16 (uso máximo de barra 1.03); con el carro V18 dentro del puente (V27) da 0.92.

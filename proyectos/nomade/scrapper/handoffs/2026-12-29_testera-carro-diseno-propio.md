@@ -51,14 +51,18 @@ Faltaban en la testera conducida las dos bases BR1-UT3, donde se abulona el larg
 Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arriba verifica (0.54 según el revisor), pero baja 6.4 mm la junta y obliga a corregir columnas y diagonales; tampoco mejora la fatiga de la tapa.
 
 ## Aprobación y pendientes cerrados (29 dic, 10:10 ART)
-- Fede aprobó el diseño propio (D-CR35) y sigue él con piezas, planos, materiales, memorias y cotización.
+- Fede aprobó el diseño propio (D-CR37) y sigue él con piezas, planos, materiales, memorias y cotización.
 - Ruedas con la V27 de pistones (`rev-1/carro-v27.json`): ningún uso sube. S-CR50 cerrado.
-- Alma en los M16 de la garra: las barras roscadas pasan a 263.2 y se sueldan por las puntas a dos diafragmas; la motriz suma dos, a 777.6 del centro. Barra 0.10, cordones 0.07. **Este cambio no pasó por revisión independiente.**
+- Alma en los M16 de la garra: las barras roscadas pasan a 263.2 y se sueldan por las puntas a dos diafragmas; la motriz suma dos, a 777.6 del centro. Barra 0.10, cordones 0.07. Pasó la revisión independiente.
 
+## Rodamiento 22216 y cotejo con catálogo (29 dic, 10:26 ART)
+- Fede eligió 40 000 h (D-CR38): 22216 en lugar de 22215. Eje Ø80 n6 / Ø85 p6 / collar Ø100 / Ø90 h9; rueda Ø85 H7; alojamiento Ø140 H7, 39.6 hacia adentro; retén 90 × 110 × 10; anillo DIN 471 de 80. El cajón no cambia.
+- Catálogos leídos: NSK 22216EAE4 (docs.rs-online.com/ac2d/A700000014900929.pdf); SKF 140-710 BIMG, julio 2019 (eje n6 con P > 0.05 C y Ø61 a 100, juego mayor que el normal); SKF retenes 2009 (eje h11, 30 HRC, asiento H8); DIN 471 en fasten.it.
+- Revisión independiente del cambio y de los diafragmas de la garra: cierran. Corregido: largos en la lista, interferencia del calado de Ø85 (0.059; extractor 0.79) y plano de casquillos.
 ## Falta
-1. Vida del rodamiento fijo: 0.83 con 40 000 h y 0.37 con las 2856 h de los requisitos (D-TR9). Decide el responsable.
+1. Aceptación del reparto pared–alma (S-CR51, 40 %).
 2. Lentax: par en dos patas, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
-3. Ajustes, retenes y anillo contra catálogo, antes de los planos de torno.
+3. Tolerancia del agujero Ø50 del KL2 (S-CR54).
 4. Taller que mecaniza los Ø160 enfrentados; plazo de engrase.
 5. Memorias en formato C, cuando el detalle quede fijo en CAD, y planos.
 

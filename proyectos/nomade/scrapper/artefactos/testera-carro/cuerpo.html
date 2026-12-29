@@ -37,7 +37,7 @@
 <p class="nota">Cantidades por testera. Cada testera lleva dos ruedas. El carro usa una motriz y una conducida.</p>
 <div class="tbl"><table><thead><tr><th>Pieza</th><th>Medida</th><th>Material</th><th>Motriz</th><th>Conducida</th><th>kg c/u</th></tr></thead><tbody>@@BOM@@</tbody></table></div>
 <h2 id="planos">Planos de las piezas</h2>
-<p class="nota">Cotas en mm, medidas desde los bordes de cada pieza. Los ajustes son SUPUESTOS hasta cotejarlos con el catálogo del rodamiento y de los retenes.</p>
+<p class="nota">Cotas en mm, medidas desde los bordes de cada pieza. Ajustes de catálogo: rodamiento, eje n6 con juego C3 y alojamiento H7 (SKF); retén, eje h11 o mejor y asiento H8 (SKF); anillo, DIN 471. El Ø50 h6 del reductor es un SUPUESTO.</p>
 @@PLANOS@@
 <h2 id="soldado">Soldaduras del cajón</h2>
 <div class="tbl"><table><thead><tr><th>Unión</th><th>Cordón</th><th>Nota</th></tr></thead><tbody>
@@ -56,7 +56,7 @@
 <div class="tbl"><table><thead><tr><th>Paso</th><th>Qué se hace</th><th>Cuidado</th></tr></thead><tbody>
 <tr><td>1</td><td>La rueda entra por la punta del cajón, con la tapa de cabecera sacada</td><td>Se calienta para calarla</td></tr>
 <tr><td>2</td><td>El eje entra desde el lado del motor, con su chaveta, retén, alojamiento y rodamiento ya puestos</td><td>Llega a tope con el collar</td></tr>
-<tr><td>3</td><td>Del lado de la vía van casquillo, alojamiento con retén, rodamiento y anillo Seeger</td><td>Rodamientos llenos de grasa</td></tr>
+<tr><td>3</td><td>Del lado de la vía van casquillo, alojamiento con retén, rodamiento y anillo Seeger</td><td>El rodamiento se calienta para calarlo y después se llena de grasa</td></tr>
 <tr><td>4</td><td>Se ponen las dos tapas; los mismos 6 bulones M12 aprietan tapa y alojamiento</td><td>Girar la rueda a mano</td></tr>
 <tr><td>5</td><td>Se abulonan la garra y la tapa de cabecera</td><td></td></tr>
 <tr><td>6</td><td>Se enchufa el KL2 y se aprieta el tornillo M16 de la punta</td><td>Eje con pasta antiagarre</td></tr>
@@ -66,7 +66,7 @@
 <h2 id="calculo">Verificaciones</h2>
 <div class="grid2">
 <div class="eqb"><h3>Rueda</h3><p>\[P_{eq}=N\,C_s\,S_m=@@PEQ@@\,\mathrm{kN}\le D\,W\,K=\boxed{@@PAD@@\,\mathrm{kN}}\]</p><small>CMAA 70-2015, 4.13.3, clase F</small></div>
-<div class="eqb"><h3>Rodamiento fijo 22215</h3><p>\[C_{req}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=@@CREQ@@\,\mathrm{kN}\le C=\boxed{@@CC@@\,\mathrm{kN}}\]</p><small>Con \(L_h=40\,000\) h, clase F de la CMAA. El uso, @@UROD@@, pasa el 0.80 que se busca. Con las 2856 h previstas del carro baja a @@UROD2@@.</small></div>
+<div class="eqb"><h3>Rodamiento fijo 22216</h3><p>\[C_{req}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=@@CREQ@@\,\mathrm{kN}\le C=\boxed{@@CC@@\,\mathrm{kN}}\]</p><small>Con \(L_h=40\,000\) h, clase F de la CMAA. El uso es @@UROD@@.</small></div>
 </div>
 <div class="tbl"><table><thead><tr><th>Verificación</th><th>Demanda</th><th>Capacidad</th><th>Uso</th></tr></thead><tbody>@@FILAS@@</tbody></table></div>
 <h2 id="pend">Por definir</h2>

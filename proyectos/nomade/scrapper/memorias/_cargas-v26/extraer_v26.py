@@ -6,12 +6,12 @@ Lee los .txt de RISA tal como salen (Drive 10.03-Scrapper/RISA/V26_Tensores y V2
 - puente.json  {corrida: {coord, R: {nudo: {lc: [X, Y, Z]}}}}   reacciones de los 4 apoyos
 - heb.json     {corrida: {barra: {xyzI, xyzJ, F: {lc: [[N, Vy, Vz, T, My, Mz] x5]}}}}  set 1_Larguero HEB120
 Uso: python3 extraer_v26.py <carpeta que contiene V26_Tensores y V26_Piston>"""
-import csv, glob, json, lzma, os, sys
+import csv, glob, json, lzma, os, re, sys
 from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__))
 
 def leer(f):
-    pos, var = os.path.basename(f).removesuffix('.txt.xz').split(' - V26 ')
+    pos, var = re.split(r' - V\d+ ', os.path.basename(f).removesuffix('.txt.xz'))
     coord, mem, apo, R, E, heb, F = {}, {}, [], {}, {}, {}, {}
     lc = m = wh = None
     with lzma.open(f, 'rt', encoding='latin-1') as h:

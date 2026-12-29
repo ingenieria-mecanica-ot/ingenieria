@@ -23,12 +23,12 @@ kv = (60 * n.RPM * 40000 / 1e6)**.3; q_ = n.C12
 def fijo(z):
     m = z['nu']; Rf = sqrt((z['N'] / m * .518 + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * TN / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
     return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
-PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22215 fijo: vida de 40 000 h, clase F', PF * kv, 238., 'kN')
-v('Rueda y eje', 'Rodamiento 22215 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 238., 'kN')
-v('Rueda y eje', 'Rodamiento 22215: carga estática', max(z['R'] + 4.6 * z['H'] for z in n.F), 244., 'kN')
-v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 40 * 1e3 / (5 * 34), .5 * n.FY41, 'MPa')
+PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22216 fijo: vida de 40 000 h, clase F', PF * kv, 264., 'kN')
+v('Rueda y eje', 'Rodamiento 22216 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 264., 'kN')
+v('Rueda y eje', 'Rodamiento 22216: carga estática', max(z['R'] + 3. * z['H'] for z in n.F), 275., 'kN')
+v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 42.5 * 1e3 / (5 * 34), .5 * n.FY41, 'MPa')
 v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 75, rueda patinando', TP / 25 * 1e3 / (3.5 * 75), .5 * n.FY41, 'MPa')
-FE = .15 * 200e3 * .051 * (1 - (80 / 130)**2) / 160 * pi * 80 * 70 / 1e3; v('Rueda y eje', 'Extractor de la rueda, 4 M10 8.8', FE, 4 * .75 * .75 * 800 * pi * 25 / 1e3, 'kN')
+FE = .15 * 200e3 * .059 * (1 - (85 / 130)**2) / 170 * pi * 85 * 70 / 1e3; v('Rueda y eje', 'Extractor de la rueda, 4 M10 8.8', FE, 4 * .75 * .75 * 800 * pi * 25 / 1e3, 'kN')
 # --- alojamientos y paredes
 de('Alojamiento y pared', 'Lateral: flexión del puente sobre el agujero', 'Pared, contada con 12.7: puente sobre el agujero Ø160')
 de('Alojamiento y pared', 'Lateral: aplastamiento de la espiga', 'Pared, contada con 12.7: aplastamiento del alojamiento')
@@ -44,7 +44,8 @@ v('Alojamiento y pared', '6 M12 del alojamiento: vuelco más empuje lateral', (M
 v('Alojamiento y pared', 'M8 de la cabecera más cargado: deslizamiento', Hm * rb / 2 + Hm * rb * t.YS / (4 * hypot(t.HI - t.E_M8, 108.)), .30 * 1.13 * .7 * 830 * 36.6 / 1e3, 'kN')
 BR12 = .75 * .6 * FU36 * .875 * pi * 12 * 12 / 1e3
 v('Alojamiento y pared', '6 M12 de la tapa fija: empuje lateral, barrido de rosca', Hm / 6, BR12, 'kN')
-v('Alojamiento y pared', 'Tapa ciega: aro de 12 bajo el empuje lateral', 6 * Hm * 1e3 * 34 / (pi * 130 * 12**2), .9 * F24, 'MPa')      # el rodamiento empuja en Ø124 y los bulones toman en Ø186: brazo 31 más 3
+v('Alojamiento y pared', 'Alojamiento: resalte del rodamiento, empuje hacia el motor', 6 * Hm * 1e3 * 8 / (pi * 134 * 10**2), .9 * F24, 'MPa')      # el aro empuja en Ø134; brazo 8 hasta el medio de la pared de 10
+v('Alojamiento y pared', 'Tapa ciega: aro de 12 bajo el empuje lateral', 6 * Hm * 1e3 * 34 / (pi * 130 * 12**2), .9 * F24, 'MPa')      # el aro empuja cerca de Ø134 y los bulones toman en Ø186: brazo 26; se cuenta 34 (lado seguro)
 # --- cordones del cabezal
 W45 = .75 * .6 * FEXX * .707 * 4.5; W4 = .75 * .6 * FEXX * .707 * 4.; W5 = .75 * .6 * FEXX * .707 * 5.; q = n.q; qs = n.q / n.gR['nu']
 v('Cordones', 'Pared–alma, media vuelta del Ø236 (contada con Ø220), filete de 4.5', q, min(W45, .75 * .6 * FU * 4.8), 'N/mm')
@@ -164,12 +165,19 @@ et = (t.ZP - t.ZG) - t.T_GAR / 2; tau = 3 * Fp * et * 1e3 / (t.PB if hasattr(t, 
 v('Garra antivuelco', 'Pierna: torsión de la planchuela, sola', tau, .9 * .6 * F24, 'MPa'); v('Garra antivuelco', 'Pierna bajo la oreja: planchuela más tiro de vuelco', sp(Fp) + sF, .9 * F24, 'MPa')
 # la planchuela tira a 65 mm del alma: el par sobre el eje vertical lo llevan las dos barras roscadas a los diafragmas que tienen en las puntas, sin doblar el alma
 LD = (t.XL - 4.8 - (t.XG - t.G_L / 2)) / 1e3; pb = lambda F: F * (t.ZP - t.LE[1] - t.T_AL / 2) / 1e3 / 2 / LD
-v('Garra antivuelco', 'Punta de la barra roscada–diafragma, filete de 4 en 50', (pb(Fp) + FG * eg / (2 * ey) / 2) * 1e3 / t.B_BAR, W4F, 'N/mm')
-v('Garra antivuelco', 'Punta de la barra roscada–diafragma: fatiga (cat. F)', pb(Fr) * 1e3 / t.B_BAR / (.707 * 4), fsr('F'), 'MPa')
+v('Garra antivuelco', 'Punta de la barra roscada, todo a la de abajo: filete de 4 en 50', 2 * pb(Fp) * 1e3 / t.B_BAR, W4F, 'N/mm')      # motriz: la planchuela; FG solo tira en la conducida
+v('Garra antivuelco', 'Punta de la barra roscada, todo a la de abajo: fatiga (cat. F)', 2 * pb(Fr) * 1e3 / t.B_BAR / (.707 * 4), fsr('F'), 'MPa')
 sb_ = 6 * pb(Fp) * LD * 1e6 / 4 / (t.B_BAR * t.T_BAR**2) ; v('Garra antivuelco', 'Barra roscada: flexión entre diafragmas', sb_, .9 * F36, 'MPa')
+# diafragma de la motriz en x = 777.6: cordón transversal (cat. C), con el momento de x = 722.5 (lado seguro)
+v('Cajón', 'Alma al pie del diafragma de 777.6: fatiga (cat. C)', sb(0.), fsr('C'), 'MPa')
+v('Cajón', 'Tapa superior en el diafragma de 777.6: fatiga (cat. C)', sb(226.35), fsr('C'), 'MPa')
+v('Cajón', 'Alma en la punta de la barra roscada de abajo: fatiga (cat. E)', sb(t.G_Y[0] - t.B_BAR / 2 - t.YI), fsr('E'), 'MPa')
+# conducida: el alma sola lleva FG como franja vertical apoyada en fondo y tapa, de ancho igual al largo de la barra (hipótesis: la barra reparte FG en todo su largo)
+Pf = FG * eg / (2 * ey) * 1e3; sw = max(Pf * (y - t.YI) * (t.YS - y) / (t.YS - t.YI) for y in t.G_Y) / (LD * 1e3 * t.T_AL**2 / 4)
+v('Garra antivuelco', 'Conducida: alma sola con el tiro de vuelco, flexión fuera de su plano', sw, .9 * F24, 'MPa')
 if __name__ == '__main__':
     gr = ''
     for a, b, d, c, u, x in R:
         if a != gr: print('--', a); gr = a
         print(f'{b:66} {d:8.2f} / {c:8.2f} {u:5} {x:.2f}', '' if x <= .8 else '<-- pasa de 0.80')
-    hs = 2856.; print('rodamiento fijo con', hs, 'h:', round(PF * (60 * n.RPM * hs / 1e6)**.3 / 238., 2)); print('planchuela', round(Fp, 1), 'kN patinando,', round(Fs, 1), 'de servicio; empuje', round(Hm, 1), 'kN; garra', FG, 'kN; dN', dN)
+    hs = 2856.; print('rodamiento fijo con', hs, 'h:', round(PF * (60 * n.RPM * hs / 1e6)**.3 / 264., 2)); print('planchuela', round(Fp, 1), 'kN patinando,', round(Fs, 1), 'de servicio; empuje', round(Hm, 1), 'kN; garra', FG, 'kN; dN', dN)

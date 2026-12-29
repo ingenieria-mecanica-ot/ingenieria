@@ -1,5 +1,5 @@
 """Testera con partes de FORVIS: 1) testera entera; 2) cabezal comprado y viga nuestra. Uso: python3 -B numeros_forvis.py
-PRELIMINAR, sin revisión independiente. Medidas de cabezal: tabla FORVIS (Ø160, Ø250); Ø200 interpolado (S-CR44).
+PRELIMINAR, sin revisión independiente. Medidas de cabezal: tabla FORVIS (Ø160, Ø250); Ø200 interpolado (S-CR53).
 Esfuerzos: RISA V15 (extremos-*.csv, reacciones-*.csv) por numeros_tapas.corre(). El momento propio de la viga es reacción x excentricidad."""
 from math import pi, hypot
 import numeros_tapas as nt
