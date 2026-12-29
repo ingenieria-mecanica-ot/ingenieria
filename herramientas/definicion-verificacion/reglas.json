@@ -621,7 +621,7 @@
    "id": "mecanica",
    "g": "Pieza",
    "t": "Eje, chaveta, rodamiento y rueda",
-   "e": "falta",
+   "e": "ok",
    "rec": "Pieza que gira o transmite par.",
    "rep": "Diagrama de momentos y par del eje. El par pasa por la chaveta; la carga radial, por los rodamientos.",
    "c": [
@@ -663,8 +663,8 @@
    ],
    "fat": "Con otra lógica: cada vuelta del eje es un ciclo.",
    "ej": "Testera del carro del redler, en revisión.",
-   "ojo": "La norma la fija cada equipo. En la testera del carro es CMAA 70.",
-   "dim": "Todavía sin procedimiento. Shigley queda como guía común."
+   "ojo": "Esta ficha solo ubica las piezas. El cálculo se hace con la skill calculo-mecanismos.",
+   "dim": "Tiene su propia skill, calculo-mecanismos, con ocho casos y las cuentas programadas."
   },
   {
    "id": "base",

@@ -166,17 +166,17 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - Fatiga: El efecto local de la rueda no se inventa: se declara y queda para FEA.
 - Cuidado: Cerca de la punta de la barra la norma da menos capacidad.
 
-## Caso: Eje, chaveta, rodamiento y rueda (pieza, falta)
+## Caso: Eje, chaveta, rodamiento y rueda (pieza, ok)
 - Reconocer: Pieza que gira o transmite par.
 - Reparto: Diagrama de momentos y par del eje. El par pasa por la chaveta; la carga radial, por los rodamientos.
-- Dimensionar: Todavía sin procedimiento. Shigley queda como guía común.
+- Dimensionar: Tiene su propia skill, calculo-mecanismos, con ocho casos y las cuentas programadas.
 - 1. Eje: Resistencia en cada escalón y en el chavetero (Norma del equipo; Shigley; φ —)
 - 1. Eje: Fatiga con flexión giratoria (Norma del equipo; Shigley; φ —)
 - 2. Chaveta: Corte y aplastamiento en eje y cubo (Norma del equipo; Shigley; φ —)
 - 3. Rodamiento: Vida y carga estática (Catálogo del fabricante; φ —)
 - 4. Rueda: Presión sobre el riel (Norma del equipo; φ —)
 - Fatiga: Con otra lógica: cada vuelta del eje es un ciclo.
-- Cuidado: La norma la fija cada equipo. En la testera del carro es CMAA 70.
+- Cuidado: Esta ficha solo ubica las piezas. El cálculo se hace con la skill calculo-mecanismos.
 
 ## Caso: Placa base y anclajes (pieza, falta)
 - Reconocer: Una columna apoya en hormigón.

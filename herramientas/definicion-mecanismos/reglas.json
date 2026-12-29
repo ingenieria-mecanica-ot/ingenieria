@@ -1,0 +1,878 @@
+{
+ "titulo": "Cálculo de mecanismos: forma de trabajo",
+ "fecha": "29 dic 2026",
+ "que": "Rueda y riel, ejes, chavetas, ajustes, rodamientos, retenes y motorreductores: con qué se calcula cada pieza, en qué orden y qué se controla.",
+ "idea": "Primero el cuerpo libre y el origen de cada fuerza. Después la cuenta.",
+ "celdas": [
+  [
+   "Se dimensiona con",
+   "CMAA 70 la rueda, Shigley el eje, SKF rodamientos y retenes, Lentax el motorreductor.",
+   "ok"
+  ],
+  [
+   "Falta tu respuesta",
+   "%%NPT%% puntos, cada uno con una propuesta.",
+   "warn"
+  ],
+  [
+   "Dónde viven",
+   "En la skill calculo-mecanismos del plugin ingenieria. Sigue el método de verificacion-analitica.",
+   "ok"
+  ]
+ ],
+ "definir": [
+  [
+   "M01",
+   "El flujo",
+   "¿Quién decide en el eje?",
+   "Shigley da un factor de seguridad. La CMAA 70 pide otra cosa: tensión hasta un quinto de la rotura, y su propia fatiga.",
+   "Las dos cuentas tienen que cumplir. Shigley fija el diámetro y la CMAA lo controla.",
+   [
+    "Decide Shigley, la CMAA solo se informa",
+    "Decide la CMAA, Shigley solo se informa"
+   ]
+  ],
+  [
+   "M02",
+   "El flujo",
+   "Factor de seguridad del eje con Shigley",
+   "Las cargas entran sin el factor ν, porque la fatiga se calcula con la carga real. Hay que fijar qué factor se pide.",
+   "1.5 como mínimo, a fatiga y a fluencia. Es el mismo margen que la ISO 5049-1 pide en operación normal.",
+   [
+    "2.0 a fatiga y 1.5 a fluencia"
+   ]
+  ],
+  [
+   "M03",
+   "El flujo",
+   "Confiabilidad del límite de fatiga",
+   "La tabla 6-4 de Shigley baja la resistencia según la confiabilidad que se quiera: 0.897 con 90 %, 0.814 con 99 %, 0.753 con 99.9 %.",
+   "99 %, la del ejemplo 7-1 del libro.",
+   [
+    "90 %, la misma que usan los rodamientos",
+    "99.9 %"
+   ]
+  ],
+  [
+   "M04",
+   "El flujo",
+   "Qué par se usa",
+   "La CMAA 70 (4.11.4) usa el par de placa del motor. Con un reductor grande, el motor puede dar más, hasta que la rueda patina.",
+   "Fatiga con el par de placa. Resistencia, chaveta y ajuste con el menor entre el par máximo del motor y el par con la rueda patinando.",
+   [
+    "Todo con el par de placa"
+   ]
+  ],
+  [
+   "M05",
+   "El flujo",
+   "Clase de servicio de cada mecanismo",
+   "La clase fija las horas del rodamiento y los factores de la rueda y del eje. En la testera del carro elegiste 40 000 h, clase F.",
+   "La fija cada subproyecto según las horas reales de su mecanismo. Sin ese dato no se calcula.",
+   [
+    "Clase F siempre"
+   ]
+  ],
+  [
+   "M06",
+   "El flujo",
+   "Marca del rodamiento",
+   "Con la misma designación, la capacidad cambia según la marca. El 22216 de la testera se contó con NSK (264 kN). El SKF 22216 E tiene 243 kN en el catálogo 2018: el uso pasa de 0.79 a 0.86. Sigue cumpliendo las 40 000 h, pero supera nuestro 0.80.",
+   "Se calcula con SKF. Otra marca se acepta si iguala sus capacidades. En la testera del carro el 0.86 se acepta, porque las 40 000 h ya son la clase más exigente.",
+   [
+    "Se calcula con SKF y la testera también baja a 0.80",
+    "Vale cualquier marca de primera línea, con su catálogo"
+   ]
+  ],
+  [
+   "M07",
+   "El flujo",
+   "Carga estática del rodamiento",
+   "A menos de 10 000 en velocidad por diámetro medio, SKF indica elegir por carga estática. Una rueda Ø200 a 20 m/min da unos 3 500. SKF pide una reserva de 3 o más con carga de pico y giro continuo.",
+   "Reserva estática de 3 o más, además de las horas. Grasa con aditivo EP.",
+   [
+    "Reserva estática de 2"
+   ]
+  ],
+  [
+   "M08",
+   "El flujo",
+   "La chaveta como fusible",
+   "Shigley (7-7) recomienda que la chaveta falle antes que las piezas caras.",
+   "Chaveta de acero más blando que el eje y con menos reserva que el eje, sin bajar de 1.5.",
+   [
+    "No hace falta, alcanza con que verifique"
+   ]
+  ],
+  [
+   "M09",
+   "El flujo",
+   "Superficie donde apoya el retén",
+   "SKF pide 45 HRC o más y un pulido de Ra 0.2 a 0.5 µm. Acepta menos dureza solo con poca suciedad. Acá hay arena.",
+   "Camisa de desgaste comercial sobre el eje. Se cambia sin tocar el eje. Hay que confirmar medida y proveedor antes de dibujarla.",
+   [
+    "Templar solo esa zona del eje",
+    "Anillo templado cambiable"
+   ]
+  ],
+  [
+   "M10",
+   "El flujo",
+   "Factor de servicio del motorreductor Lentax",
+   "Para traslación de grúas, el catálogo de la serie cónica pide 1.65 con 8 horas y 1.8 con 16 o 24. La CMAA 70 trae otro factor, para la potencia del motor.",
+   "Los dos, cada uno en su lugar: el de la CMAA en la potencia del motor y el de Lentax en el reductor. No se multiplican entre sí.",
+   [
+    "Solo el de Lentax"
+   ]
+  ],
+  [
+   "M11",
+   "El flujo",
+   "Las siete reglas que salieron de la testera",
+   "Cuerpo libre primero; fuerzas de afuera separadas de los esfuerzos internos; avisar si una pieza queda sostenida en dos lugares; no elegir un supuesto para que la cuenta dé; leer el catálogo antes de preguntar; una función por pieza; explicar el porqué antes de pedir una decisión.",
+   "Valen para todo mecanismo.",
+   []
+  ]
+ ],
+ "pasos": [
+  [
+   "Datos",
+   "Cargas de rueda de RISA, sin el factor ν. Velocidad, horas de uso, clase de servicio, ambiente y materiales.",
+   "Corrida vigente y clase fijada"
+  ],
+  [
+   "Cuerpo libre",
+   "Se separa cada pieza y se dibujan sus fuerzas: riel, rodamientos, reductor y peso. Cada fuerza lleva escrito de dónde sale.",
+   "La suma de fuerzas y de momentos da cero"
+  ],
+  [
+   "Rueda y riel",
+   "Diámetro, ancho y dureza con la CMAA 70, 4.13.3.",
+   "Carga equivalente menor que la admisible"
+  ],
+  [
+   "Motor y reductor",
+   "Potencia con la CMAA 70, 5.2.9. Modelo, par y diámetro del eje hueco con el catálogo Lentax.",
+   "Potencia, factor de servicio y carga radial cumplen"
+  ],
+  [
+   "Esquema del eje",
+   "Se ubican rueda, rodamientos, reductor y retenes. Cada escalón tiene una función. Se define cuál rodamiento es fijo y cuál flotante.",
+   "Se puede armar y desarmar sin golpear un rodamiento"
+  ],
+  [
+   "Eje",
+   "Diagramas de corte, momento y par. Se listan las secciones críticas y se dimensiona cada una con Shigley. Después se controla con la CMAA.",
+   "Fatiga, fluencia y giro en los apoyos cumplen"
+  ],
+  [
+   "Chaveta y ajustes",
+   "Largo de la chaveta, ajuste del cubo y de cada aro.",
+   "Largo de chaveta menor que el cubo"
+  ],
+  [
+   "Rodamientos",
+   "Horas, carga estática y carga mínima, con SKF. Si el agujero cambia, se vuelve al eje.",
+   "Las tres cuentas cumplen"
+  ],
+  [
+   "Retenes y grasa",
+   "Retén por diámetro, velocidad y ambiente. Dureza y pulido del eje. Cámara de grasa.",
+   "El polvo no llega al rodamiento"
+  ],
+  [
+   "Lista de medidas",
+   "Diámetros con su ajuste, radios, chaveteros y terminación. Recién ahí se dibuja en SolidWorks.",
+   "Cada medida con su cuenta o su catálogo"
+  ]
+ ],
+ "quien": [
+  [
+   "Rueda y riel",
+   "CMAA 70, 4.13",
+   "Nada más",
+   "Vale al pie de la letra. No se mezcla con otra norma"
+  ],
+  [
+   "Eje: diámetro, fluencia y fatiga",
+   "Shigley, cap. 6 y 7",
+   "CMAA 70, 4.11",
+   "La CMAA pide una fatiga más simple y con factores teóricos completos"
+  ],
+  [
+   "Concentración de tensiones",
+   "Peterson",
+   "Shigley, tabla 7-1, solo para arrancar",
+   "La CMAA 70 (4.1.4) manda a Peterson. La tabla 7-1 deja de valer cuando hay medidas"
+  ],
+  [
+   "Chaveta y ajustes",
+   "Shigley, 7-7 y 7-8",
+   "Medidas de la chaveta según su norma",
+   "La CMAA solo los nombra"
+  ],
+  [
+   "Rodamientos",
+   "Catálogo SKF",
+   "CMAA 70, 4.8.2, para las horas",
+   "SKF dice cómo se calcula. La CMAA, cuánto tiene que durar"
+  ],
+  [
+   "Retenes",
+   "Catálogo SKF",
+   "CMAA 70, 4.8.4",
+   "La CMAA solo pide que no entre suciedad"
+  ],
+  [
+   "Potencia del motor",
+   "CMAA 70, 5.2.9",
+   "Potencia necesaria con el catálogo Lentax",
+   "Al aire libre se suma el viento"
+  ],
+  [
+   "Motorreductor",
+   "Catálogo Lentax",
+   "CMAA 70, 5.2.9",
+   "Siempre Lentax"
+  ]
+ ],
+ "clases": [
+  [
+   "A",
+   "1 250",
+   "0.80",
+   "0.75",
+   "1.00"
+  ],
+  [
+   "B",
+   "2 500",
+   "0.90",
+   "0.75",
+   "1.015"
+  ],
+  [
+   "C",
+   "5 000",
+   "1.00",
+   "0.80",
+   "1.03"
+  ],
+  [
+   "D",
+   "10 000",
+   "1.12",
+   "0.85",
+   "1.06"
+  ],
+  [
+   "E",
+   "20 000",
+   "1.25",
+   "0.90",
+   "1.125"
+  ],
+  [
+   "F",
+   "40 000",
+   "1.45",
+   "0.95",
+   "1.25"
+  ]
+ ],
+ "casos": [
+  {
+   "id": "rueda",
+   "g": "Pieza",
+   "t": "Rueda y riel",
+   "e": "ok",
+   "rec": "Una rueda de acero con pestañas apoya sobre la cabeza del riel.",
+   "rep": "La reacción vertical sale de RISA, sin ν ni impacto. El empuje lateral va por la pestaña.",
+   "dim": "Se elige el diámetro para que la carga equivalente no pase la admisible. Si no da, se sube primero la dureza y después el diámetro.",
+   "c": [
+    [
+     1,
+     "Banda de rodadura",
+     "Carga equivalente",
+     "Contacto con el riel",
+     "CMAA 4.13.3: Pe ≤ P = D·W·K"
+    ],
+    [
+     2,
+     "Riel",
+     "Ancho útil de la cabeza",
+     "Entre los radios de la cabeza",
+     "W en la misma cuenta"
+    ],
+    [
+     3,
+     "Pestañas",
+     "Luz con el riel",
+     "Las dos juntas",
+     "CMAA 4.13.4: 19 a 25 mm en total (¾ a 1 pulgada)"
+    ],
+    [
+     4,
+     "Cubo",
+     "Unión con el eje",
+     "Asiento",
+     "CMAA 4.13.5: ajuste con apriete, solo o con chaveta"
+    ]
+   ],
+   "fat": "No hay cuenta aparte: la dureza y la clase de servicio cubren el desgaste.",
+   "ej": "Rueda Ø200 de la testera propia del carro, 262 BHN.",
+   "ojo": "Si la dureza pasa de 260 BHN cambia la fórmula de K. Una rueda motriz y su par llevan el mismo diámetro (4.13.1)."
+  },
+  {
+   "id": "eje",
+   "g": "Pieza",
+   "t": "Eje con sus diagramas",
+   "e": "ok",
+   "rec": "Un eje que gira, con la rueda entre dos rodamientos y el reductor en la punta.",
+   "rep": "Se corta el eje y se mira adentro: en cada sección hay un corte V, un momento M y un par T. El par va del reductor a la rueda; más allá de la rueda no hay.",
+   "dim": "Diámetro con la ecuación 7-8 en cada sección crítica. Como la resistencia depende del diámetro, se repite hasta que no cambia.",
+   "c": [
+    [
+     1,
+     "Bajo la rueda",
+     "Fatiga y fluencia",
+     "Momento máximo, con chavetero y apriete",
+     "Shigley 7-7, 7-15 y 7-16"
+    ],
+    [
+     2,
+     "Escalón junto al rodamiento",
+     "Fatiga y fluencia",
+     "Radio del escalón",
+     "Shigley 7-7, 7-15 y 7-16"
+    ],
+    [
+     3,
+     "Punta del reductor",
+     "Fatiga por torsión",
+     "Escalón y chavetero",
+     "Shigley 7-7"
+    ],
+    [
+     1,
+     "",
+     "Control con la CMAA",
+     "Las mismas secciones",
+     "4.11.4.1: σ ≤ σu/5. 4.11.4.2: fatiga ≤ σe/Kc"
+    ],
+    [
+     4,
+     "Rodamientos",
+     "Giro del eje en el apoyo",
+     "Centro de cada rodamiento",
+     "Shigley, tabla 7-2"
+    ]
+   ],
+   "fat": "El momento gira con el eje y cambia de signo en cada vuelta: es todo alternado. El par es medio si no se invierte; con arranques y frenadas en los dos sentidos, es alternado.",
+   "ej": "Shigley, ejemplo 7-1: Ø27.94 da un factor de 1.52. La fórmula de la skill se controla contra ese ejemplo.",
+   "ojo": "El peso y la reacción del reductor también flexionan el eje. No se dejan afuera sin decirlo."
+  },
+  {
+   "id": "escalon",
+   "g": "Pieza",
+   "t": "Escalones, ranuras y chaveteros",
+   "e": "ok",
+   "rec": "Todo cambio brusco de forma: un escalón, una ranura de anillo, el final de un chavetero, el borde de un cubo prensado.",
+   "rep": "La tensión calculada con la fórmula común sube justo en el cambio de forma. Ese pico es el factor Kt.",
+   "dim": "Se agranda el radio y se achica el salto de diámetro. Si el rodamiento exige radio chico, se usa un anillo separador con chaflán o un rebaje.",
+   "c": [
+    [
+     1,
+     "Radio del escalón",
+     "Kt a flexión y a torsión",
+     "Con D/d y r/d reales",
+     "Peterson, cap. 3"
+    ],
+    [
+     2,
+     "Final del chavetero",
+     "Kt del chavetero",
+     "Fondo y punta",
+     "Peterson, 5.2. Shigley 7-7: 2.14 a flexión y 3.0 a torsión, con r/d = 0.02"
+    ],
+    [
+     3,
+     "Borde del cubo",
+     "Desgaste por roce",
+     "Donde termina el apriete",
+     "Peterson, 5.5"
+    ],
+    [
+     1,
+     "",
+     "Factor real a fatiga",
+     "Kf = 1 + q(Kt − 1)",
+     "Shigley 6-32 a 6-36. En la CMAA entra Kt completo"
+    ]
+   ],
+   "fat": "Es la causa de casi todas las roturas de ejes. Por eso se verifica en el cambio de forma y no en el centro del tramo.",
+   "ej": "Valores para arrancar: Shigley, tabla 7-1. Radio filoso 2.7 a flexión y 2.2 a torsión; radio generoso 1.7 y 1.5.",
+   "ojo": "Dos cambios de forma no se juntan: el chavetero termina a un décimo del diámetro del radio, o más (Shigley 7-7)."
+  },
+  {
+   "id": "chaveta",
+   "g": "Unión",
+   "t": "Chaveta",
+   "e": "ok",
+   "rec": "Una barra encastrada mitad en el eje y mitad en el cubo. Pasa el par.",
+   "rep": "La fuerza es el par dividido por el radio del eje. Empuja media altura de la chaveta contra el eje y media contra el cubo.",
+   "dim": "Las medidas salen del diámetro del eje. Se calcula el largo.",
+   "c": [
+    [
+     1,
+     "Chaveta",
+     "Corte",
+     "Plano entre eje y cubo",
+     "Shigley 7-7: 0.577·Sy / n"
+    ],
+    [
+     2,
+     "Chaveta, eje y cubo",
+     "Aplastamiento",
+     "Media altura",
+     "Shigley 7-7: Sy / n, con el acero más débil"
+    ],
+    [
+     3,
+     "Chaveta",
+     "Largo",
+     "A lo largo del cubo",
+     "Hasta 1.5 diámetros y nunca más que el cubo"
+    ],
+    [
+     4,
+     "Eje",
+     "Fatiga en el chavetero",
+     "Fondo y punta de la ranura",
+     "Ver escalones, ranuras y chaveteros"
+    ]
+   ],
+   "fat": "La del eje, en el chavetero. La chaveta se dimensiona con el par mayor.",
+   "ej": "Shigley, ejemplo 7-6: chaveta de 9.525 en eje Ø36.513. Manda el aplastamiento, con 22.1 mm.",
+   "ojo": "Si el largo no alcanza, se agranda el eje. Shigley admite más de una chaveta, a 90° entre sí."
+  },
+  {
+   "id": "ajuste",
+   "g": "Unión",
+   "t": "Ajuste con apriete",
+   "e": "ok",
+   "rec": "El eje se fabrica algo más grande que el agujero y entra a presión o con calor.",
+   "rep": "La diferencia de diámetros genera una presión. Esa presión por el rozamiento da el par que la unión aguanta.",
+   "dim": "Se elige el ajuste normalizado. El par se verifica con el apriete mínimo y el cubo con el máximo.",
+   "c": [
+    [
+     1,
+     "Contacto",
+     "Par y fuerza sin deslizar",
+     "Con el apriete mínimo",
+     "Shigley 7-42 y 7-49"
+    ],
+    [
+     2,
+     "Cubo",
+     "Tensión en el agujero",
+     "Con el apriete máximo",
+     "Shigley 7-43 y 7-45, contra la fluencia"
+    ],
+    [
+     3,
+     "Eje",
+     "Fatiga en el borde del cubo",
+     "Donde termina el contacto",
+     "Peterson, 5.5"
+    ]
+   ],
+   "fat": "El borde del cubo roza y marca el eje. Un cubo con el borde aliviado baja ese efecto.",
+   "ej": "Cubo Ø130 sobre eje Ø85 de la rueda del carro.",
+   "ojo": "Si hay chaveta, el reparto del par entre apriete y chaveta no se supone: cada uno se verifica con el par completo o se demuestra."
+  },
+  {
+   "id": "rodamiento",
+   "g": "Pieza",
+   "t": "Rodamientos: uno fijo y uno flotante",
+   "e": "ok",
+   "rec": "Dos apoyos. El fijo toma el empuje lateral. El flotante deja que el eje se dilate.",
+   "rep": "La carga radial sale del equilibrio del eje. El empuje lateral va entero al fijo.",
+   "dim": "Se busca el rodamiento más chico que cumpla las horas y la reserva estática. Su agujero fija el diámetro del eje.",
+   "c": [
+    [
+     1,
+     "Fijo",
+     "Horas de vida",
+     "Carga radial y empuje combinados",
+     "SKF, B.3: L10h ≥ horas de la CMAA 4.8.2"
+    ],
+    [
+     2,
+     "Flotante",
+     "Horas de vida",
+     "Solo carga radial",
+     "La misma cuenta"
+    ],
+    [
+     1,
+     "",
+     "Carga estática",
+     "Carga máxima, con la rueda patinando",
+     "SKF, B.3: C0/P0, tabla 8"
+    ],
+    [
+     2,
+     "",
+     "Carga mínima",
+     "Con el equipo vacío",
+     "SKF, 9: 0.01·C0 en rodillos a rótula"
+    ],
+    [
+     3,
+     "Aros",
+     "Ajuste",
+     "Eje y alojamiento",
+     "SKF, B.6, tablas 6 y 8. El aro que gira, con apriete"
+    ],
+    [
+     4,
+     "Resaltes",
+     "Altura y radio",
+     "Contra cada aro",
+     "Tabla del producto: da, Da y ra"
+    ]
+   ],
+   "fat": "Es la cuenta de horas. Con poca vuelta y polvo, la vida real depende de la grasa y del retén.",
+   "ej": "SKF 22216 E: C 243 kN y C0 270 kN (catálogo 2018, producto 9.1).",
+   "ojo": "Si los dos quedan fijos, el eje se dilata y los carga entre sí. A baja velocidad la cuenta de horas sola no alcanza."
+  },
+  {
+   "id": "reten",
+   "g": "Pieza",
+   "t": "Retén y grasa",
+   "e": "ok",
+   "rec": "Un labio de goma apoya en el eje. Separa la grasa del polvo.",
+   "rep": "No lleva fuerza. Un anillo de resorte aprieta el labio.",
+   "dim": "Se elige por diámetro del eje, velocidad y ambiente. El labio principal mira hacia lo que se quiere frenar.",
+   "c": [
+    [
+     1,
+     "Labio",
+     "Hacia dónde mira",
+     "Contra el polvo, hacia afuera",
+     "SKF, B.8, figuras 14 y 15"
+    ],
+    [
+     2,
+     "Eje",
+     "Dureza",
+     "45 HRC o más, con 0.3 mm de profundidad",
+     "SKF, B.8"
+    ],
+    [
+     2,
+     "",
+     "Terminación",
+     "Ra 0.2 a 0.5 µm, sin marcas en espiral",
+     "SKF, B.8"
+    ],
+    [
+     3,
+     "Cámara de grasa",
+     "Relleno y engrase",
+     "Entre retén y rodamiento",
+     "SKF, B.8 y CMAA 4.8.4"
+    ],
+    [
+     4,
+     "Eje",
+     "Velocidad del borde",
+     "Bajo el labio",
+     "Tabla del retén elegido"
+    ]
+   ],
+   "fat": "No lleva. Pero el labio gasta el eje: ahí no se deja un escalón ni una ranura.",
+   "ej": "Retén SKF 90×110×10 HMSA10 RG de la testera del carro.",
+   "ojo": "Un mismo labio no cumple bien las dos funciones. Con arena, doble labio y grasa que salga hacia afuera al engrasar."
+  },
+  {
+   "id": "motor",
+   "g": "Pieza",
+   "t": "Motorreductor de eje hueco",
+   "e": "ok",
+   "rec": "El reductor se monta sobre la punta del eje. Un soporte le impide girar.",
+   "rep": "El par que entrega al eje vuelve como reacción en el soporte: fuerza igual al par dividido por la distancia. Esa fuerza y el peso también cargan el eje.",
+   "dim": "Potencia con la CMAA, relación con la velocidad y modelo con las tablas de Lentax.",
+   "c": [
+    [
+     1,
+     "Motor",
+     "Potencia",
+     "Arranque, rodadura y viento",
+     "CMAA 5.2.9.1.2"
+    ],
+    [
+     2,
+     "Reductor",
+     "Potencia equivalente",
+     "Potencia de entrada por factor de servicio",
+     "Lentax 723, pasos 2 a 7"
+    ],
+    [
+     2,
+     "",
+     "Arranque",
+     "Hasta 2.5 veces la nominal",
+     "Lentax 723, paso 8"
+    ],
+    [
+     3,
+     "Eje hueco",
+     "Carga radial y axial",
+     "Reacción del soporte más peso",
+     "Lentax 723, paso 9 y tabla de eje hueco"
+    ],
+    [
+     4,
+     "Soporte",
+     "Reacción del par",
+     "Bulones y chapa",
+     "Skill verificacion-analitica"
+    ],
+    [
+     5,
+     "Rueda",
+     "Que no patine",
+     "Al arrancar",
+     "CMAA, tabla 5.2.9.1.2.1-B: rozamiento 0.2 seco y 0.12 mojado"
+    ]
+   ],
+   "fat": "La del eje en la punta y la del soporte, con el par que va y viene.",
+   "ej": "Lentax KL2 de eje hueco Ø50 H7, testera del carro.",
+   "ojo": "Si el reductor queda atornillado rígido y también apoyado en el eje, está sostenido en dos lugares: se calcula el peor caso."
+  }
+ ],
+ "temas": [
+  {
+   "id": "GEN",
+   "t": "Forma de trabajo",
+   "r": [
+    [
+     "fede",
+     "La rueda y el riel se calculan con la CMAA 70 al pie de la letra.",
+     "Es la norma de grúas elegida para estos mecanismos.",
+     "Fede, 29 dic"
+    ],
+    [
+     "fede",
+     "Los ejes se dimensionan con Shigley, y rodamientos y retenes con SKF.",
+     "Son métodos conocidos y con tablas completas.",
+     "Fede, 29 dic"
+    ],
+    [
+     "fede",
+     "Los motorreductores son siempre Lentax.",
+     "El catálogo trae el cálculo de selección y los esquemas.",
+     "Fede, 29 dic"
+    ],
+    [
+     "fede",
+     "Los esquemas van en formato plano. Los esfuerzos internos se muestran en una cara cortada.",
+     "Así están en Shigley y en cualquier texto de cálculo.",
+     "Fede, 29 dic"
+    ],
+    [
+     "norma",
+     "Las cargas de rueda salen de RISA. En fatiga, desgaste y horas entran sin ν ni impacto.",
+     "La CMAA excluye el impacto en ejes y ruedas.",
+     "CMAA 70-2015, 4.11.4 y 4.13.3"
+    ]
+   ]
+  },
+  {
+   "id": "EJE",
+   "t": "Ejes",
+   "r": [
+    [
+     "norma",
+     "El límite de fatiga parte de la mitad de la rotura, hasta 700 MPa, y se corrige por terminación, tamaño y confiabilidad.",
+     "La probeta de ensayo es chica y pulida. El eje no.",
+     "Shigley, 6-10 y 6-17 a 6-19"
+    ],
+    [
+     "norma",
+     "Las tensiones medias y alternadas se combinan con Goodman.",
+     "Es una recta simple. Vale con tensión media de tracción o nula.",
+     "Shigley, 7-6 a 7-8"
+    ],
+    [
+     "norma",
+     "La fluencia se controla aparte, con el momento y el par máximos.",
+     "Cumplir fatiga no asegura cumplir la primera carga grande.",
+     "Shigley, 7-15 y 7-16"
+    ],
+    [
+     "norma",
+     "En la CMAA la resistencia a fatiga es 0.36 de la rotura mínima, por el factor de terminación.",
+     "Los factores son 1.4, 1.0 y 0.75. Uso general mecanizado: 0.75.",
+     "CMAA 70-2015, 4.11.1"
+    ],
+    [
+     "norma",
+     "La distancia entre rodamientos tiene un máximo.",
+     "Evita ejes demasiado flexibles.",
+     "CMAA 70-2015, 4.11.2"
+    ],
+    [
+     "norma",
+     "Los valores de Kt de la tabla 7-1 sirven para el primer tanteo. Con medidas definidas se leen de Peterson.",
+     "La tabla supone proporciones típicas.",
+     "Shigley, tabla 7-1"
+    ]
+   ]
+  },
+  {
+   "id": "ROD",
+   "t": "Rodamientos y retenes",
+   "r": [
+    [
+     "norma",
+     "Las horas las fija la clase de servicio.",
+     "Va de 1 250 h en clase A a 40 000 h en clase F.",
+     "CMAA 70-2015, 4.8.2"
+    ],
+    [
+     "norma",
+     "Un rodamiento fijo y uno flotante.",
+     "El eje se dilata y el montaje nunca es perfecto.",
+     "SKF 2018, B.2, y Shigley, 11-12"
+    ],
+    [
+     "norma",
+     "El aro que gira respecto de la carga va con apriete. El otro puede ir con juego.",
+     "Con juego, el aro camina sobre el eje y lo gasta.",
+     "SKF 2018, B.6"
+    ],
+    [
+     "norma",
+     "Con velocidad por diámetro medio menor que 10 000 se controla la carga estática.",
+     "La película de grasa no llega a formarse.",
+     "SKF 2018, B.3"
+    ],
+    [
+     "norma",
+     "El labio mira hacia afuera cuando lo principal es frenar el polvo.",
+     "Hacia adentro sirve para retener la grasa.",
+     "SKF 2018, B.8"
+    ]
+   ]
+  },
+  {
+   "id": "MOT",
+   "t": "Motor y transmisión",
+   "r": [
+    [
+     "norma",
+     "La potencia sale de la rodadura más la aceleración. Al aire libre se compara con la que pide el viento.",
+     "Se toma la mayor.",
+     "CMAA 70-2015, 5.2.9.1.2.1 y 5.2.9.1.2.3"
+    ],
+    [
+     "norma",
+     "El reductor se elige por la potencia equivalente: la de entrada por el factor de servicio.",
+     "La tabla de Lentax vale para carga uniforme y 8 a 10 horas.",
+     "Lentax 723, selección"
+    ],
+    [
+     "norma",
+     "La chaveta se verifica a corte y a aplastamiento.",
+     "En el ejemplo del libro manda el aplastamiento.",
+     "Shigley, 7-7"
+    ],
+    [
+     "norma",
+     "El par de un ajuste se cuenta con el apriete mínimo; la tensión del cubo, con el máximo.",
+     "Las tolerancias dan un rango, no un valor.",
+     "Shigley, 7-8"
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  [
+   "Carga admisible de la rueda",
+   "P=D\\,W\\,K\\qquad P_e=P_{max}\\,K_{wl}\\le P",
+   "CMAA 4.13.3. En pulgadas y libras. \\(K=5\\,BHN\\) hasta 260; después \\(1300\\,(BHN/260)^{0.33}\\)."
+  ],
+  [
+   "Factor de carga de la rueda",
+   "K_{wl}=\\dfrac{2P_{max}+P_{min}}{3P_{max}}\\;C_s\\,S_m",
+   "CMAA 4.1 y 4.13.3. \\(C_s\\): velocidad. \\(S_m\\): clase de servicio. No baja del mínimo de su clase."
+  ],
+  [
+   "Límite de fatiga del eje",
+   "S_e=k_a\\,k_b\\,k_e\\,(0.5\\,S_{ut})",
+   "Shigley 6-10 y 6-17. Terminación, tamaño y confiabilidad."
+  ],
+  [
+   "Factor real de concentración",
+   "K_f=1+\\dfrac{K_t-1}{1+\\sqrt{a/r}}",
+   "Shigley 6-32 a 6-36. \\(K_t\\) sale de Peterson. \\(r\\): radio del escalón."
+  ],
+  [
+   "Diámetro del eje",
+   "d=\\left[\\dfrac{16\\,n}{\\pi}\\left(\\dfrac{A}{S_e}+\\dfrac{B}{S_{ut}}\\right)\\right]^{1/3}",
+   "Shigley 7-8. \\(A=\\sqrt{4(K_fM_a)^2+3(K_{fs}T_a)^2}\\), lo alternado. \\(B\\), lo mismo con los valores medios."
+  ],
+  [
+   "Control del eje con la CMAA",
+   "\\sqrt{(K_T\\sigma_B)^2+3(K_S\\tau_T)^2}\\le\\dfrac{0.36\\,\\sigma_{um}K_{sc}}{K_c}",
+   "CMAA 4.11.4.2, cuando todo es alternado. \\(K_c\\): clase de servicio."
+  ],
+  [
+   "Horas del rodamiento",
+   "L_{10h}=\\dfrac{10^6}{60\\,n}\\left(\\dfrac{C}{P}\\right)^{10/3}",
+   "SKF, B.3. Para rodillos; con bolas el exponente es 3."
+  ],
+  [
+   "Largo de la chaveta",
+   "l\\ge\\dfrac{F\\,n}{0.577\\,S_y\\,b}\\qquad l\\ge\\dfrac{2F\\,n}{S_y\\,h}",
+   "Shigley 7-7. Corte y aplastamiento. \\(F=2T/d\\)."
+  ],
+  [
+   "Par de un ajuste",
+   "T=\\dfrac{\\pi}{2}\\,f\\,p\\,l\\,d^2",
+   "Shigley 7-49. \\(p\\): presión con el apriete mínimo. \\(f\\): rozamiento."
+  ],
+  [
+   "Potencia de traslación",
+   "HP=\\dfrac{f+\\frac{2000\\,a\\,C_r}{g\\,E}}{33\\,000\\,K_t}\\,W\\,V\\,K_s",
+   "CMAA 5.2.9.1.2.1, en unidades de la norma. La skill la convierte a kW."
+  ]
+ ],
+ "parar": [
+  "Falta la clase de servicio o las horas reales.",
+  "Una pieza queda sostenida en dos lugares y no se sabe cuánto toma cada uno.",
+  "El catálogo no trae el dato para esa medida.",
+  "Las dos cuentas del eje dan resultados distintos en más de un tamaño."
+ ],
+ "entrega": [
+  [
+   "Lista de medidas",
+   "Diámetro, ajuste, radio, chavetero y terminación de cada tramo"
+  ],
+  [
+   "Tabla de compras",
+   "Rodamientos, retenes, chavetas y motorreductor, con su código"
+  ],
+  [
+   "Memoria en PDF",
+   "Cuerpo libre de cada pieza, diagramas, secciones críticas y usos"
+  ],
+  [
+   "Programa",
+   "Las cuentas, con el control contra los ejemplos de los libros"
+  ]
+ ]
+}
