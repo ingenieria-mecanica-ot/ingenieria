@@ -31,6 +31,14 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 - **Falta:** soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
+## Ahorro en placas (29 dic, PRELIMINAR con esfuerzos V15; se rehace con la V18)
+Cálculo: `memorias/carro/optimizacion-placas/`. Tubos 50×50 de 4.75 (D-CR33): el carro pesa unos 109 kg más.
+- Cartelas G de 6.35 a 4.76, salvo G6 (sigue en 9.53): uso máximo 0.65 a resistencia (G9) y 0.40 a fatiga (G1). Ahorra 8.5 kg.
+- Bridas BR1-G de 15.88 a 12.7: flexión 0.48. En 9.53 da 0.86. Falta la fatiga de los M16 con efecto palanca. Ahorra 8.7 kg.
+- Bases roscadas BR1-UT: UT1 de 28.58 a 22.23, UT2 y UT3 de 22.23 a 15.88. La rosca resiste 154 kN contra 125 kN del bulón. Ahorra 18 kg; toca la testera, que se rediseña en otro hilo.
+- Fondo del canasto CP2 de 6.35 a 4.76: flexión 0.39. Ahorra 9.6 kg; el contrapeso queda en 35.1 kN (mínimo 35).
+- EN7 y EN11 de 15.88 a 12.7: 0.52 y 0.34, sin fatiga ni bulones. Ahorra 5.7 kg; esperan el plano del cilindro.
+
 ## Sin verificar
 - Uniones del carro con V16 y los momentos de extremo de las diagonales. Sin esos momentos, la columna 50×50 da 1.50.
 - La placa del redler donde se abulona el carro (Tercero). Soldaduras, bulones y tapas de tubo no están en el STEP.
