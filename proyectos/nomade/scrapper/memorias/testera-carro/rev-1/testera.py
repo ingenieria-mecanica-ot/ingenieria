@@ -56,8 +56,9 @@ def eje(motriz):
     w = w.cut(cil(85, (Z_SEE - 2.65, Z_SEE)).cut(cil(76.5, (Z_SEE - 3, Z_SEE + 1)))).cut(chaveta_rueda()).cut(cil(14, (a - 1, a + 35)))
     if motriz: return w.cut(chaveta_red()).cut(cil(14, (f - 40, f + 1))), t
     return w.cut(cil(85, (Z_RE + 33, Z_RE + 35.65)).cut(cil(76.5, (Z_RE + 32, Z_RE + 36)))), t
-def chaveta_rueda(): return caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - 17, Z0 + 17)).union(caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - 28, Z0 + 28)).intersect(cy(22, (33.5, 47.5), X0, Z0 - 17).union(cy(22, (33.5, 47.5), X0, Z0 + 17))))
-def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 85, Z1 + LH - 10))
+LCR, LCD = 60., 100.                                  # largo de la chaveta de la rueda, con sus puntas redondas, y tramo recto de la del reductor, que suma 7 de punta redonda hacia adentro
+def chaveta_rueda(c=LCR / 2 - 11): return caja((X0 - 11, X0 + 11), (33.5, 47.5), (Z0 - c, Z0 + c)).union(cy(22, (33.5, 47.5), X0, Z0 - c)).union(cy(22, (33.5, 47.5), X0, Z0 + c))
+def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 10 - LCD, Z1 + LH - 10)).union(cy(14, (19.5, 28.5), X0, Z1 + LH - 10 - LCD))
 def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -39.6, 0))).cut(cil(140, zz(s, p, -27.6, 20))).cut(cil(128, zz(s, p, -29.6, 0))).cut(cil(110, zz(s, p, -42, 0))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
 def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado (5.6 fija el rodamiento; 9.4 lo deja flotar)
     t = cil(D_BR, zz(s, p, 12, 24)).union(cil(139.8, zz(s, p, h, 12))).cut(cil(128, zz(s, p, 0, 12 if paso else 18)))

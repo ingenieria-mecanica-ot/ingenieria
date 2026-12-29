@@ -65,7 +65,7 @@ NSK, ficha 22216EAE4 & Capacidades y factores del rodamiento\\\bottomrule\end{ta
 Rueda & Ø200, garganta 65, cubo Ø130 & Acero de 262 BHN & CAD\\
 Eje & Ø85 en la rueda, Ø80 en rodamientos, Ø50 en la punta & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Supuesto S-CR27\\
 Rodamientos & $80\times140\times33$ & NSK 22216EAE4, juego C3 & Decisión interna D-CR50\\
-Chavetas & $22\times14\times56$ y $14\times9\times75$ & SAE 1045, $S_y\ge430$\,MPa & Decisión interna D-CR50\\
+Chavetas & $22\times14\times60$ y $14\times9\times107$ & SAE 1045, $S_y\ge430$\,MPa & Decisión interna D-CR50\\
 Alojamiento & espiga Ø160, aro Ø222 & F-36, $F_u=490$\,MPa & CAD\\
 Pared del cajón & 19.05 de espesor & F-36, $F_y=345$, $F_u=490$\,MPa & IRAM-IAS U 500-42\\
 Tapas & 12 de espesor & F-24, $F_y=235$\,MPa & IRAM-IAS U 500-42\\
@@ -201,12 +201,15 @@ El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supo
 
 # --- chavetas
 TX.append(r"\needspace{16\baselineskip}\section{Chavetas}" + "\n")
-for tit, cl, d, h, l, ref, exp in (('Chaveta de la rueda, 22 × 14 × 56', 'Chaveta de la rueda', 85, 5., 34, 'Shigley 11.ª, sección 7-7', r'Lleva las puntas redondas: el largo útil es $56-22=34$\,mm. Apoya 5\,mm en el cubo, que es el lado menor. No se cuenta el par que pasa por el calado.'),
-                              ('Chaveta del reductor, 14 × 9 × 75', 'Chaveta del reductor', 50, 3.5, 75, 'Shigley 11.ª, sección 7-7; Lentax 723', r'Lleva las puntas rectas. Apoya 3.5\,mm en el eje hueco, que es el lado menor.')):
+t_ = c.t; assert (t_.LCR, t_.LCD) == (60, 100)
+for tit, cl, d, h, l, ref, exp in (('Chaveta de la rueda, 22 × 14 × 60', 'Chaveta de la rueda', 85, c.HCR, 38, 'Shigley 11.ª, sección 7-7; DIN 6885 (catálogo OPAC)', r'Lleva las dos puntas redondas: el largo útil es $60-22=38$\,mm. Apoya menos en el cubo: $h^{\prime}=14-9-0.8=4.2$\,mm, donde 0.8 es el chaflán comercial máximo. No se cuenta el par que pasa por el calado.'),
+                              ('Chaveta del reductor, 14 × 9 × 107', 'Chaveta del reductor', 50, c.HCD, 100, 'Shigley 11.ª, sección 7-7; Lentax 723; DIN 6885 (catálogo OPAC)', r'La punta de adentro es redonda y la de afuera, recta: el largo útil es $107-7=100$\,mm. Apoya menos en el eje hueco: $h^{\prime}=9-5.5-0.6=2.9$\,mm, donde 0.6 es el chaflán comercial máximo.')):
     ban(tit + ': aplastamiento', cl, cb(g_), fs=(1.5, 1)); s = n.T_PAT * 1e3 / (d / 2) / (h * l); fila(cl, s, 430 / 1.5); USA.pop()
     P('Presión sobre el costado', al(r"\sigma=\frac{2\,T_r}{d\,h'\,l}=\frac{2\cdot" + fm(n.T_PAT, 0) + r"\cdot10^3}{" + f"{d}" + X + fm(h, 1) + X + f"{l}" + "}=" + box(s, 'MPa', 1) + r"\le\frac{S_y}{1.5}=\frac{430}{1.5}=" + u(430 / 1.5, 'MPa', 1)), ref, exp)
     b = 22 if d == 85 else 14; sc = n.T_PAT * 1e3 / (d / 2) / (b * l); cap = .577 * 430 / 1.5; assert sc / cap < .5
     P('Corte de la chaveta', al(r"\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot" + fm(n.T_PAT, 0) + r"\cdot10^3}{" + f"{d}" + X + f"{b}" + X + f"{l}" + "}=" + box(sc, 'MPa', 1) + r"\le\frac{0.577\,S_y}{1.5}=" + u(cap, 'MPa', 1)), 'Shigley 11.ª, sección 7-7', 'DCR ' + fm(sc / cap, 2) + '. No gobierna.')
+    he, xe = (9 - 1.2, r'9-1.2') if d == 85 else (5.5 - 1.2, r'5.5-1.2'); se_ = n.T_PAT * 1e3 / (d / 2) / (he * l)
+    P('Apoyo del lado del eje', al(r"\sigma=\frac{2\cdot" + fm(n.T_PAT, 0) + r"\cdot10^3}{" + f"{d}" + X + "(" + xe + ")" + X + f"{l}" + "}=" + box(se_, 'MPa', 1)), 'Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48', 'DCR ' + fm(se_ / (430 / 1.5), 2) + r'. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.')
 
 # --- rodamientos
 kv = c.kv; TX.append(r"""\section{Rodamientos}
@@ -279,9 +282,9 @@ TX.append(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR26 & Clase de servicio F de la CMAA 70 & Confirmar el régimen real; es la clase más exigente\\
 S-CR27 & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigir certificado de material y dureza, e inspección del eje terminado: el $K_{sc}=1.0$ de la CMAA lo requiere\\
-S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4\\
+S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4. El chavetero termina a 5 del collar: Peterson, §5.2.5, da hasta 10\,\% más a torsión y nada a flexión, y el DCR sigue en 0.60\\
 S-CR30 & Garganta de la rueda de 65 sobre barra de 57.15: juego total de 7.85 & Controlar la trocha al montar. La CMAA 4.13.4 recomienda 19 a 25\,mm para ruedas de puente\\
-S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 en el fondo de los chaveteros & Acotar en el plano y controlar al recibir\\
+S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 a 1.1 en el fondo de los chaveteros del eje & Acotar en el plano y controlar al recibir\\
 S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\
 S-CR65 & Factor de forma a corte transversal igual al de flexión & Contrastar con el gráfico de corte transversal de Peterson\\
 S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se calienta el cubo\\\bottomrule\end{tabularx}\end{center}

@@ -259,9 +259,9 @@ Eje: resistencia con la rueda patinando & 0.72 & \cumple\\
 Eje: torsión más corte con la rueda patinando & 0.71 & \cumple\\
 Eje: fatiga en el escalón Ø60 a Ø50 & 0.63 & \cumple\\
 Eje: fatiga en el chavetero del reductor & 0.68 & \cumple\\
-Chaveta de la rueda, 22 × 14 × 56: aplastamiento & 0.72 & \cumple\\
-\textbf{Chaveta del reductor, 14 × 9 × 75: aplastamiento} & 0.80 & \cumple\\
-Rodamiento fijo: vida de 40 000 h & 0.79 & \cumple\\
+Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & \cumple\\
+Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & \cumple\\
+\textbf{Rodamiento fijo: vida de 40 000 h} & 0.79 & \cumple\\
 Rodamiento flotante: vida de 40 000 h & 0.61 & \cumple\\
 Pared: flexión del puente sobre el agujero & 0.77 & \cumple\\
 Pared: fatiga al pie del cordón con el alma & 0.72 & \cumple\\
@@ -309,7 +309,7 @@ NSK, ficha 22216EAE4 & Capacidades y factores del rodamiento\\\bottomrule\end{ta
 Rueda & Ø200, garganta 65, cubo Ø130 & Acero de 262 BHN & CAD\\
 Eje & Ø85 en la rueda, Ø80 en rodamientos, Ø50 en la punta & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Supuesto S-CR27\\
 Rodamientos & $80\times140\times33$ & NSK 22216EAE4, juego C3 & Decisión interna D-CR50\\
-Chavetas & $22\times14\times56$ y $14\times9\times75$ & SAE 1045, $S_y\ge430$\,MPa & Decisión interna D-CR50\\
+Chavetas & $22\times14\times60$ y $14\times9\times107$ & SAE 1045, $S_y\ge430$\,MPa & Decisión interna D-CR50\\
 Alojamiento & espiga Ø160, aro Ø222 & F-36, $F_u=490$\,MPa & CAD\\
 Pared del cajón & 19.05 de espesor & F-36, $F_y=345$, $F_u=490$\,MPa & IRAM-IAS U 500-42\\
 Tapas & 12 de espesor & F-24, $F_y=235$\,MPa & IRAM-IAS U 500-42\\
@@ -333,7 +333,7 @@ $n$ & Giro de la rueda a 20\,m/min & 31.83\,rpm & Decisión interna D-43\\
 $K_t$, $K_{ts}$ & Factores de forma a flexión y a torsión & sección 7 & Peterson\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 \section{Resumen de verificaciones}
-Las 29 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: chaveta del reductor, 14 × 9 × 75: aplastamiento.
+Las 29 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: rodamiento fijo: vida de 40 000 h.
 \begin{center}\small\begin{tabular}{@{}p{10.0cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule
 Rueda: presión sobre el riel y vida & 0.78 & -- & \cumple\\
 Cubo de la rueda: calado con la interferencia máxima & 0.54 & 2.8 & \cumple\\
@@ -347,9 +347,9 @@ Eje: fatiga en el hombro del rodamiento & 0.49 & -- & \cumple\\
 Eje: fatiga en el escalón Ø60 a Ø50 & 0.63 & -- & \cumple\\
 Eje: fatiga en el chavetero del reductor & 0.68 & -- & \cumple\\
 Eje: fatiga de torsión más corte & 0.51 & -- & \cumple\\
-Chaveta de la rueda, 22 × 14 × 56: aplastamiento & 0.72 & 2.1 & \cumple\\
-\textbf{Chaveta del reductor, 14 × 9 × 75: aplastamiento} & 0.80 & 1.9 & \cumple\\
-Rodamiento fijo: vida de 40 000 h & 0.79 & -- & \cumple\\
+Chaveta de la rueda, 22 × 14 × 60: aplastamiento & 0.77 & 1.9 & \cumple\\
+Chaveta del reductor, 14 × 9 × 107: aplastamiento & 0.72 & 2.1 & \cumple\\
+\textbf{Rodamiento fijo: vida de 40 000 h} & 0.79 & -- & \cumple\\
 Rodamiento flotante: vida de 40 000 h & 0.61 & -- & \cumple\\
 Anillo de retención del rodamiento fijo: ranura del eje & 0.08 & -- & \cumple\\
 Rodamientos: carga estática & 0.33 & -- & \cumple\\
@@ -479,12 +479,14 @@ Escalón de la punta & 0.72 & 0.71 & 0.63 & 0.36 && 1.31 & 2.74\\
 \bottomrule\end{tabular}\end{center}
 El factor de fatiga de Shigley queda por debajo de 2.0 en cuatro secciones. Supone que la carga mayor actúa en todas las vueltas y que la torsión se invierte, condición más severa que la real. En ninguna sección baja de 1.
 \needspace{16\baselineskip}\section{Chavetas}
-\chequeo{Chaveta de la rueda, 22 × 14 × 56: aplastamiento}{RISA V28, Izquierda, pistones, combinación 91, rueda M508}{$207.44\,\mathrm{MPa}$}{$286.67\,\mathrm{MPa}$}{0.72}{\okbox}
-\paso{Presión sobre el costado}{Lleva las puntas redondas: el largo útil es $56-22=34$\,mm. Apoya 5\,mm en el cubo, que es el lado menor. No se cuenta el par que pasa por el calado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\,T_r}{d\,h'\,l}=\frac{2\cdot1\,499\cdot10^3}{85\cdot 5.0\cdot 34}=\boxed{207.4\,\mathrm{MPa}}\le\frac{S_y}{1.5}=\frac{430}{1.5}=286.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
-\paso{Corte de la chaveta}{DCR 0.29. No gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot1\,499\cdot10^3}{85\cdot 22\cdot 34}=\boxed{47.1\,\mathrm{MPa}}\le\frac{0.577\,S_y}{1.5}=165.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
-\chequeo{Chaveta del reductor, 14 × 9 × 75: aplastamiento}{RISA V28, Izquierda, pistones, combinación 91, rueda M508}{$228.38\,\mathrm{MPa}$}{$286.67\,\mathrm{MPa}$}{0.80}{\okbox}
-\paso{Presión sobre el costado}{Lleva las puntas rectas. Apoya 3.5\,mm en el eje hueco, que es el lado menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\,T_r}{d\,h'\,l}=\frac{2\cdot1\,499\cdot10^3}{50\cdot 3.5\cdot 75}=\boxed{228.4\,\mathrm{MPa}}\le\frac{S_y}{1.5}=\frac{430}{1.5}=286.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; Lentax 723}
-\paso{Corte de la chaveta}{DCR 0.35. No gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot1\,499\cdot10^3}{50\cdot 14\cdot 75}=\boxed{57.1\,\mathrm{MPa}}\le\frac{0.577\,S_y}{1.5}=165.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
+\chequeo{Chaveta de la rueda, 22 × 14 × 60: aplastamiento}{RISA V28, Izquierda, pistones, combinación 91, rueda M508}{$220.95\,\mathrm{MPa}$}{$286.67\,\mathrm{MPa}$}{0.77}{\okbox}
+\paso{Presión sobre el costado}{Lleva las dos puntas redondas: el largo útil es $60-22=38$\,mm. Apoya menos en el cubo: $h^{\prime}=14-9-0.8=4.2$\,mm, donde 0.8 es el chaflán comercial máximo. No se cuenta el par que pasa por el calado.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\,T_r}{d\,h'\,l}=\frac{2\cdot1\,499\cdot10^3}{85\cdot 4.2\cdot 38}=\boxed{221.0\,\mathrm{MPa}}\le\frac{S_y}{1.5}=\frac{430}{1.5}=286.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; DIN 6885 (catálogo OPAC)}
+\paso{Corte de la chaveta}{DCR 0.26. No gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot1\,499\cdot10^3}{85\cdot 22\cdot 38}=\boxed{42.2\,\mathrm{MPa}}\le\frac{0.577\,S_y}{1.5}=165.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
+\paso{Apoyo del lado del eje}{DCR 0.42. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{85\cdot (9-1.2)\cdot 38}=\boxed{119.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48}
+\chequeo{Chaveta del reductor, 14 × 9 × 107: aplastamiento}{RISA V28, Izquierda, pistones, combinación 91, rueda M508}{$206.72\,\mathrm{MPa}$}{$286.67\,\mathrm{MPa}$}{0.72}{\okbox}
+\paso{Presión sobre el costado}{La punta de adentro es redonda y la de afuera, recta: el largo útil es $107-7=100$\,mm. Apoya menos en el eje hueco: $h^{\prime}=9-5.5-0.6=2.9$\,mm, donde 0.6 es el chaflán comercial máximo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\,T_r}{d\,h'\,l}=\frac{2\cdot1\,499\cdot10^3}{50\cdot 2.9\cdot 100}=\boxed{206.7\,\mathrm{MPa}}\le\frac{S_y}{1.5}=\frac{430}{1.5}=286.7\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; Lentax 723; DIN 6885 (catálogo OPAC)}
+\paso{Corte de la chaveta}{DCR 0.26. No gobierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\tau=\frac{2\,T_r}{d\,b\,l}=\frac{2\cdot1\,499\cdot10^3}{50\cdot 14\cdot 100}=\boxed{42.8\,\mathrm{MPa}}\le\frac{0.577\,S_y}{1.5}=165.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7}
+\paso{Apoyo del lado del eje}{DCR 0.49. No gobierna. El chaflán de 1.2 va solo en las aristas de este lado, para librar el radio de 1.0 a 1.1 del chavetero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{2\cdot1\,499\cdot10^3}{50\cdot (5.5-1.2)\cdot 100}=\boxed{139.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley 11.ª, sección 7-7; radio de fondo, Supuesto S-CR48}
 \section{Rodamientos}
 Son dos rodamientos oscilantes de rodillos por rueda. El de la punta es el fijo y toma todo el empuje lateral; el del lado del motor flota en su alojamiento y solo toma carga radial. Datos de la ficha NSK 22216EAE4: $C=264$\,kN, $C_0=275$\,kN, $e=0.22$, $Y_2=4.6$, $Y_3=3.1$, $Y_0=3$.
 \chequeo{Rodamiento fijo: vida de 40 000 h}{RISA V28, Izquierda, pistones, combinación 44, rueda M508, sin $\nu$}{$209.10\,\mathrm{kN}$}{$264.00\,\mathrm{kN}$}{0.79}{\okbox}
@@ -536,9 +538,9 @@ S=S_H+S_C=41.3+6.9=\boxed{48.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Est
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR26 & Clase de servicio F de la CMAA 70 & Confirmar el régimen real; es la clase más exigente\\
 S-CR27 & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigir certificado de material y dureza, e inspección del eje terminado: el $K_{sc}=1.0$ de la CMAA lo requiere\\
-S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4\\
+S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4. El chavetero termina a 5 del collar: Peterson, §5.2.5, da hasta 10\,\% más a torsión y nada a flexión, y el DCR sigue en 0.60\\
 S-CR30 & Garganta de la rueda de 65 sobre barra de 57.15: juego total de 7.85 & Controlar la trocha al montar. La CMAA 4.13.4 recomienda 19 a 25\,mm para ruedas de puente\\
-S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 en el fondo de los chaveteros & Acotar en el plano y controlar al recibir\\
+S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 a 1.1 en el fondo de los chaveteros del eje & Acotar en el plano y controlar al recibir\\
 S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\
 S-CR65 & Factor de forma a corte transversal igual al de flexión & Contrastar con el gráfico de corte transversal de Peterson\\
 S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se calienta el cubo\\\bottomrule\end{tabularx}\end{center}

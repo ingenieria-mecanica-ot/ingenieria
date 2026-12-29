@@ -1,8 +1,8 @@
 ﻿testera,n,pieza,cg_x,cg_y,cg_z
 motriz,1,Rueda,1250.0,-0.17,750.05
 motriz,1,Rueda,-1250.0,-0.17,750.05
-motriz,2,Eje - motriz,1250.0,-0.31,826.95
-motriz,2,Eje - motriz,-1250.0,-0.31,826.95
+motriz,2,Eje - motriz,1250.0,-0.36,826.71
+motriz,2,Eje - motriz,-1250.0,-0.36,826.71
 motriz,3,Chaveta de la rueda,1250.0,40.5,750.0
 motriz,3,Chaveta de la rueda,-1250.0,40.5,750.0
 motriz,4,Anillo Seeger de eje 80,1250.0,-0.0,662.27
@@ -43,8 +43,8 @@ motriz,17,Labio de la garra,990.0,-182.35,812.8
 motriz,17,Labio de la garra,-990.0,-182.35,812.8
 motriz,18,Casquillo del reductor - motriz,1250.0,0.0,872.45
 motriz,18,Casquillo del reductor - motriz,-1250.0,0.0,872.45
-motriz,19,Chaveta del reductor - motriz,1250.0,24.0,1068.9
-motriz,19,Chaveta del reductor - motriz,-1250.0,24.0,1068.9
+motriz,19,Chaveta del reductor - motriz,1250.0,24.0,1053.64
+motriz,19,Chaveta del reductor - motriz,-1250.0,24.0,1053.64
 motriz,20,"Soporte del reductor, cara vertical - motriz",1236.24,-99.45,846.95
 motriz,20,"Soporte del reductor, cara vertical - motriz",-1236.24,-99.45,846.95
 motriz,21,"Soporte del reductor, cara horizontal - motriz",1215.0,-186.35,987.01
@@ -117,8 +117,8 @@ conducida,29,Brida de la columna,612.5,158.64,750.0
 conducida,29,Brida de la columna,-612.5,158.64,750.0
 conducida,30,Brida de la diagonal,1102.97,158.64,750.0
 conducida,30,Brida de la diagonal,-1103.63,158.64,750.0
-conducida,31,Eje - conducida,1250.0,-0.36,752.81
-conducida,31,Eje - conducida,-1250.0,-0.36,752.81
+conducida,31,Eje - conducida,1250.0,-0.39,752.82
+conducida,31,Eje - conducida,-1250.0,-0.39,752.82
 conducida,32,Tapa del lado del motor - conducida,1250.0,-0.0,849.48
 conducida,32,Tapa del lado del motor - conducida,-1250.0,-0.0,849.48
 conducida,33,Alma del lado del motor - conducida,-0.0,30.54,833.4

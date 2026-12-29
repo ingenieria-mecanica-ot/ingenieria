@@ -57,7 +57,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Alojamiento | Ø140 / Ø110 / Ø160 exterior | H7 / H8 / h7 |
 | Pared lateral | Ø160 | H7, mecanizado con las dos paredes ya soldadas |
 
-**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje y de 1.0 en el fondo de los tres chaveteros (los dos del eje y el del cubo); las chavetas llevan chaflán de 1.2 × 45° para no tocar ese radio. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
+**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje y de 1.0 a 1.1 en el fondo de los dos chaveteros del eje. El chavetero del cubo de la rueda lleva 0.4 a 0.6, el de la DIN 6885. Las chavetas llevan chaflán de 1.2 × 45° solo en las dos aristas largas del lado del eje, para no tocar ese radio. Del lado del cubo llevan el comercial: 0.6 a 0.8 la de la rueda y 0.4 a 0.6 la del reductor. La de la rueda es 22 × 14 × 60 con las dos puntas redondas (forma A). La del reductor es 14 × 9 × 107, con la punta de adentro redonda y la de afuera recta (forma AB): 100 de tramo recto más 7 de radio. Como los dos lados tienen chaflán distinto, el lado del eje se marca: al revés no asienta. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
 
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |

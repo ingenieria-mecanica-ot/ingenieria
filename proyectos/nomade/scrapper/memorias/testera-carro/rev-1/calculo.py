@@ -34,9 +34,10 @@ PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22216 fijo: vida de 40 000
 v('Rueda y eje', 'Rodamiento 22216 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 264., 'kN')
 v('Rueda y eje', 'Anillo de retención de Ø80: apoyo en la ranura del eje', n.gH['H'] * 1e3 / (pi / 4 * (80**2 - 76.5**2)), .5 * n.FY41, 'MPa')
 P0 = max(z['R'] + 3. * z['H'] for z in n.F); assert 275 / P0 >= 3; v('Rueda y eje', f'Rodamiento 22216: carga estática (reserva {275 / P0:.2f}, mínimo 3)', P0, 275., 'kN')
+HCR, HCD = 14 - 9 - .8, 9 - 5.5 - .6                                # apoyo en el cubo: alto de la chaveta menos el chavetero del eje y el chaflán comercial máximo (DIN 6885)
 FYCH = 430.                                                       # chavetas SAE 1045, fluencia 430 a 550 MPa: más blandas que el eje, reserva de 1.5 o más
-v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 42.5 * 1e3 / (5 * 34), FYCH / 1.5, 'MPa')
-v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 75, rueda patinando', TP / 25 * 1e3 / (3.5 * 75), FYCH / 1.5, 'MPa')
+v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 60, rueda patinando', TP / 42.5 * 1e3 / (HCR * (t.LCR - 22)), FYCH / 1.5, 'MPa')
+v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 107, rueda patinando', TP / 25 * 1e3 / (HCD * t.LCD), FYCH / 1.5, 'MPa')
 FE = .15 * 200e3 * .059 * (1 - (85 / 130)**2) / 170 * pi * 85 * 70 / 1e3; v('Rueda y eje', 'Extractor de la rueda, 4 M10 8.8', FE, 4 * .75 * .75 * 800 * pi * 25 / 1e3, 'kN')
 # --- alojamientos y paredes
 de('Alojamiento y pared', 'Lateral: flexión del puente sobre el agujero', 'Pared, contada con 12.7: puente sobre el agujero Ø160')
