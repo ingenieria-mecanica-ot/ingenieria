@@ -52,7 +52,7 @@ Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arri
 
 ## Aprobación y pendientes cerrados (29 dic, 10:10 ART)
 - Fede aprobó el diseño propio (D-CR37) y sigue él con piezas, planos, materiales, memorias y cotización.
-- Ruedas con la V27 de pistones (`rev-1/carro-v27.json`): ningún uso sube. S-CR50 cerrado.
+- Ruedas con la V28 de pistones (`rev-1/carro-v28.json`): ver «Cuentas con la V28». S-CR50 cerrado.
 - Alma en los M16 de la garra: las barras roscadas pasan a 263.2 y se sueldan por las puntas a dos diafragmas; la motriz suma dos, a 777.6 del centro. Barra 0.10, cordones 0.07. Pasó la revisión independiente.
 
 ## Rodamiento 22216 y cotejo con catálogo (29 dic, 10:26 ART)
@@ -86,7 +86,7 @@ Reemplaza lo de arriba sobre el soporte unido a la garra y los 9.8 kN.
 
 ## Dependencias
 - **Del hilo del carro:** nada pendiente para el cajón. UC-01 a UC-03 esperan la geometría final de esta testera.
-- **Carro (UC-02):** la brida del larguero va contra una base de 22.23 con M16 × 40; la cara queda 1.55 mm más adentro que en el CAD V8.
+- **Carro (UC-02):** la brida del larguero va contra una base de 22.23 con M16 × 35 (la brida BR1-G del carro pasó a 12.7: entran 19.3 en la rosca; con × 40 tocan el alma); la cara queda 1.55 mm más adentro que en el CAD V8.
 - **Traslación depende de esta testera** para fijar la garra: pierna de 12.7 × 150, 2 M16 a 130 uno sobre otro, centro a 900 mm del eje de la rueda.
 
 ## Soporte del reductor alrededor de la tapa (D-CR42, 29 dic)
@@ -113,3 +113,11 @@ Fede: «Deja todo preparado para pasarselo al hilo de Solidworks y que haga todo
 - Comerciales: retén SKF 90X110X10 HMSA10 RG (10 en el carro; ficha SKF leída), rodamiento SKF 22216 E C3 (8), anillo DIN 471 80 × 2.5 (6).
 - Corregido en `testera.py`: los 2 M10 de la tapa de cabecera llevaban agujero de Ø10.2; van con Ø8.5.
 - El soporte del reductor es de mano derecha e izquierda; las chapas sueltas son las mismas.
+
+## Cuentas con la V28 (29 dic, 15:13 ART)
+La V28 es el puente con la testera propia adentro. Las ruedas del lado del motor suben 1.4 % como máximo (70.9 kN con el factor de carga).
+- **Ninguna medida cambia.** Máximos: alma donde termina el fondo 0.795, rodamiento fijo 0.792, extractor 0.788, rueda 0.783. Bulones de las patas del motor 0.737.
+- Fuerza sobre el eje hueco del KL2: 9.6 kN en servicio y 13.0 kN patinando (admite 18.8).
+- En `numeros_tapas.py`, RS pasó de 11.8 a 12.0 para que la fuerza supuesta en el eje cubra la calculada.
+- El cajón, la base del larguero y las diagonales usan los extremos de barra del carro solo (V19). La V20 difiere en 0.2 kN como máximo. Los extremos de esas barras dentro del puente con la V28 no se extrajeron.
+- Bulones de la brida BR1-G (12.7): × 35 en la base del larguero, × 40 en las bridas.

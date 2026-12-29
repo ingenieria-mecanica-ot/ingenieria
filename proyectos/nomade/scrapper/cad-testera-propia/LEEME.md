@@ -31,7 +31,7 @@ Salen del CAD: rueda y eje DEMAG DRS 200, Lentax F2T3, separadores TE1 y TE2 y l
 
 ## Qué cambia respecto del V8 en piezas que se conservan
 - **BR1-UT2:** pasa de 22.225 a 28.6 de espesor. Contorno y agujeros no cambian, y la cara de arriba queda donde está.
-- **BR1-UT3:** es una pieza nueva de 22.23 × 220 × 220. Conserva los 4 M16 a ±82 y ±58. La cara donde apoya el larguero queda 1.55 más adentro que en el V8: revisar el largo del larguero en UC-02.
+- **BR1-UT3:** es una pieza nueva de 22.23 × 220 × 220. Conserva los 4 M16 a ±82 y ±58. La cara donde apoya el larguero queda 1.55 más adentro que en el V8: el larguero se alarga 4.73 en total, contando la brida BR1-G nueva (`carro/CAMBIOS-CAD.md`).
 
 ## Roscas y agujeros
 Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladro, en ISO.
@@ -65,7 +65,8 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Rodamiento SKF 22216 E, juego C3 | 8 | En el zip |
 | Retén SKF 90X110X10 HMSA10 RG | 10 | Lo baja Fede de SKF. Mientras tanto, el cuerpo simple del zip |
 | Anillo Seeger DIN 471, 80 × 2.5 | 6 | Toolbox |
-| Bulones | Lista del artefacto | Toolbox maestra |
+| Bulones de la testera | Lista del artefacto | Toolbox maestra |
+| M16 8.8 con arandela, brida BR1-G de 12.7 con la testera | × 35 en la base del larguero (BR1-UT3); × 40 en las bridas de la columna y de la diagonal | Toolbox maestra. **Un × 40 en la base toca el alma** |
 
 ## Controles antes de darlo por terminado
 1. Volumen de cada pieza contra `piezas.csv`: diferencia de hasta 0.5 %. Más que eso se explica (radios de esquina, roscas, radios del eje).
