@@ -1,6 +1,6 @@
 # FEA de los nudos del puente: criterios y armado, para aprobar antes de correr
 
-**Estado: criterios aprobados el 25 dic (D-144). Los cambios del 28 dic (cateto, D-146; momento en la pared, D-153; cargas V26, D-154) están en la hoja `LECTURA.md` de cada nudo, que manda si difiere.** Los resultados anteriores de NS-10 y NS-1 salen de mallas y largos de barra previos (con las esquinas de los tubos facetadas) y quedan como antecedente. No se modifica ninguna pieza del puente: el FEA es un control.
+**Estado: criterios aprobados el 25 dic (D-143). Los cambios del 28 dic (cateto, D-146; momento en la pared, D-153; cargas V26, D-154) están en la hoja `LECTURA.md` de cada nudo, que manda si difiere.** Los resultados anteriores de NS-10 y NS-1 salen de mallas y largos de barra previos (con las esquinas de los tubos facetadas) y quedan como antecedente. No se modifica ninguna pieza del puente: el FEA es un control.
 
 CONTIENE SUPUESTOS A VERIFICAR: cordones de 6 mm en todos los contactos (el STEP no trae cordones); esfuerzos V24 sin aprobar como corrida vigente.
 
