@@ -63,3 +63,14 @@ Pedido de Fede: clavar el eje macizo del reductor en la rueda, sin tacos de goma
 - Vistas: `vistas_macizo.py` y `lamina_macizo.py`. La rueda sale por la punta y el reductor hacia afuera, sin choques (KL2 esquemático).
 - Si se elige, el CAD de Lentax se baja con eje macizo y patas. Falta: fatiga del cubo, del eje y de la pared, uniones nuevas, revisión independiente.
 - El artefacto sigue mostrando el F2T3 con brida hasta que Fede elija.
+
+## Eje propio escalonado, con criterio de Shigley (28 dic, 23 h) — PROPUESTO
+
+Fede rechazó el corte de «Eje macizo clavado en la rueda» por mal diseño y pidió leer el Shigley (11.ª ed., 7-2, 7-3, 7-7 y 11-12, con figuras).
+
+- **Qué estaba mal:** chavetero bajo el asiento del rodamiento con unos 11 mm de pared; eje Lentax de 100 mm que no llega al centro de la rueda (el de GH la atraviesa); los dos rodamientos retenidos; chaveta de 90 mm, mayor que 1.5 d; asientos de precisión en la pieza de desgaste.
+- **Propuesta** (`cabezal_escalonado.py`, `numeros_escalonado.py`, `lamina_escalonado.py`): eje SAE 4140 75–80–collar 100–85–75–60–50; KL2 de eje hueco con chaveta y M16; rodamiento 22215 de la punta fijo y el del lado del motor flotante; planchuela abulonada, sin goma; el cartucho sale entero por la punta.
+- **Usos:** rodamiento fijo 0.82 (pasa el límite de 0.80, a resolver), pared sobre la ranura 0.80, rueda 0.78, chaveta del reductor 0.76, fatiga del eje 0.71.
+- **Revisión independiente:** hecha sobre la versión anterior; se corrigieron el tope del aro flotante, el roce del collar, los tornillos propios de las tapas y la placa de la punta. Los arreglos no se volvieron a revisar.
+- **Falta:** CAD del KL2 de eje hueco. Si el agujero apoya solo en dos tramos, la chaveta de 75 puede subir a 0.98 y hay que repartirla. Fatiga de cordones, uniones nuevas, material y tolerancias.
+- **CAD a pedir:** KL2 con eje HUECO, patas, sin brida, posición H1, motor 90 L con freno. Reemplaza al pedido de eje macizo.
