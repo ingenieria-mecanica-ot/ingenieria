@@ -72,6 +72,7 @@
 
 ## 6. Carro del redler y contrapeso
 
+- **Revisión del V8, Pistones (28 dic):** 0 choques entre piezas propias; no liberado para fabricar (pivote, G6, traba mecánica y cilindro). Detalle: `handoffs/2026-12-28_revision-carro-pistones-v8.md`.
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
 - **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos se rehicieron el 28 dic. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
