@@ -63,7 +63,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 |---|---|---|
 | Lentax KL2 90 L, patas, H1a | 2 | En el zip, sin freno. Con freno, la cola del motor queda a 649 del eje de la rueda, no a 589: reservar 60 más. Al importarlo, comprobar que el agujero mida Ø50: el archivo puede venir en otra unidad |
 | Rodamiento SKF 22216 E, juego C3 | 8 | En el zip |
-| Retén SKF 90X110X10 HMSA10 RG | 10 | Lo baja Fede de SKF. Mientras tanto, el cuerpo simple del zip |
+| Retén SKF 90X110X10 HMSA10 RG | 10 | En el zip (`comerciales`), bajado por Fede de SKF. Reemplaza al cuerpo simple 07. La cara cerrada, con el labio contra el polvo, mira hacia la suciedad: a la rueda en los alojamientos y al motor en la tapa. La cara abierta mira al rodamiento |
 | Anillo Seeger DIN 471, 80 × 2.5 | 6 | Toolbox |
 | Bulones de la testera | Lista del artefacto | Toolbox maestra |
 | M16 8.8 con arandela, brida BR1-G de 12.7 con la testera | × 35 en la base del larguero (BR1-UT3); × 40 en las bridas de la columna y de la diagonal | Toolbox maestra. **Un × 40 en la base toca el alma** |
