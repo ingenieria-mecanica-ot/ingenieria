@@ -13,7 +13,7 @@ Hilo «Modelar el proyecto en IDEA y Code_Aster». Rama `claude/project-thread-6
 2. FEA de NS-8 y de la unión central inferior: hoja de lectura aprobada antes de correr (`simulacion/UNIONES-FEA.md`).
 3. Comparar la fuerza de cada cordón entre memoria e IDEA (tercera condición de D-152). Conviene con las memorias ya reemitidas con V26.
 4. Carro: los 22 modelos son con V16 y el carro ya va por la V18 (hilo del carro, PR 72 y 75). Se rehacen una sola vez, con el cilindro y la testera definidos; empezar por el travesaño contra el larguero. Después, elegir qué va a FEA.
-   Puente: se prepara la V27 (la V26 con el carro nuevo). Al terminar, comparar y recalcular en IDEA solo lo que cambie.
+   Puente: vigente la V27 (D-156, PR 75). Ningún uso de barra cambia más de 0.01 y la axial cambia hasta 2.1 kN. Recalcular en IDEA al menos la unión central superior, que con V26 tiene los bulones al 98.6 %.
 5. Testera propia del carro: IDEA cuando esté definida.
 6. Memoria de IDEA StatiCa en formato C, con el FEA como anexo.
 
