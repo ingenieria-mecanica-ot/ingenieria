@@ -15,7 +15,7 @@ for f in sys.argv[2:]:
         api.guardar(pid, f); nm = dict(map(tuple, LE)); print('##', n, len(LE), 'casos', round(time.time() - t), 's')
         for x in s['resultSummary']: print('  ', x['name'], x['checkValue'], x['checkStatus'], nm.get(x['loadCaseId'], ''), str(x['unityCheckMessage'])[:120])
         for c in ('checkResWeld', 'checkResBolt'):
-            print('  ', c, [(x['name'], str((x.get('items') or [''])[0])[:60], round(x['unityCheck'], 1), nm.get(x['loadCaseId'])) for x in sorted(v[c], key=lambda x: -(x['unityCheck'] or 0))[:4]])
+            print('  ', c, [(x['name'], str((x.get('items') or [''])[0])[:60], round(x['unityCheck'], 1), nm.get(x['loadCaseId'])) for x in sorted((x for x in v[c] if not isinstance(x['unityCheck'], str)), key=lambda x: -(x['unityCheck'] or 0))[:4]], 'sin uso:', [(x['name'], x['items']) for x in v[c] if isinstance(x['unityCheck'], str)])
         api.cerrar(pid)
     except Exception as e: print('##', n, 'ERROR', type(e).__name__, str(e)[:300])
     sys.stdout.flush()

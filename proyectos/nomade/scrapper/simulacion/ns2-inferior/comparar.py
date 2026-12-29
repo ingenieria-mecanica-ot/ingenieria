@@ -17,6 +17,8 @@ sp = iu.spec_from_file_location('calc_A', PU / 'nudos' / os.environ.get('NUDO', 
 
 VARS = ('V26_Tensores', 'V26_Piston'); ALMA = set(ND.ALMA); MODOS = ('sin M', 'con M')
 z = np.load(sys.argv[1]); SEC = json.load(open(sys.argv[2])); ORD = list(z['orden']); IF = dict(zip(z['ifn'], z['IF'])); N = 6 * len(ORD)
+for w in {k.split('>')[0] for k in IF if k.endswith('>LLAVE') and k.split('>')[0] + '>G9' in IF}:      # NS-10: ese cordon apoya en la columna y en la llave a la vez; del lado de la columna va la fuerza completa, igual y opuesta a la de la chapa
+    IF[w + '>COL'] = -IF[w + '>G9']
 m = np.load(sys.argv[3]); _x, _c, _p, _n = m['x'], m['con'], m['pieza'], [str(n) for n in m['nombres']]
 CAT_ = {g: dict(barra=cateto(c[4]), viga=cateto(c[5][0]), col=cateto(c[5][1])) for g, c in CH.items()}   # cateto de cada interfaz (D-146)
 PLACA = {}                                                              # por chapa: base (x, y, normal), cordones de barra (centro, eje, largo) y de borde
