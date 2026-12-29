@@ -128,7 +128,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 11.3. Tablas de diseño: valores como texto que empieza con `=`, con unidades explícitas; se entrega el .xlsx completo.
 11.4. Antes de modificar archivos: respaldo. Lotes: primero una prueba chica. Nunca se borra: lo que sobra se aparta.
 11.5. Macros: en el banco del departamento (`macros/`), completas, con log, y con la firma de cada llamada de la API verificada en la documentación.
-11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía.
+11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía. Se trabaja directo sobre la carpeta compartida (G:), no en una copia local que después se pasa: ninguna carpeta puede quedar desactualizada. El respaldo de §11.4 se hace igual, antes de modificar.
 11.7. **Numeración.** Carpetas y conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos (10.04.02.01, 10.04.02.02…). Al renombrar se actualizan las referencias desde SolidWorks, nunca solo desde el explorador.
 11.8. **Jerarquía por componentes.** Vale para todo proyecto; cambian los nombres, no la forma. Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro (por ejemplo, una testera con cajón, antivuelco, soporte del motor y accionamiento). Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Lo comprado va en `Comerciales`; lo de terceros, aparte. Ejemplo de referencia: `proyectos/nomade/scrapper/carro/ARBOL-CAD.md`.
 
@@ -191,6 +191,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 28 dic 2026 | §11.6: se trabaja directo sobre G:, sin copia local intermedia (Fede, 28 dic). |
 | 2.0 (agregado) | 28 dic 2026 | §12: en FEA no se usa segundo programa; sale CalculiX (Fede, 28 dic, D-145 del Scrapper). |
 | 2.0 (agregado) | 28 dic 2026 | §6.9: orden del diseño, el cálculo dimensiona antes del CAD (Fede, 28 dic). La skill `verificacion-uniones` pasa a llamarse `verificacion-analitica` y suma piezas, dimensionado y factores. |
 | 2.0 (agregado) | 28 dic 2026 | §2.5: el separador decimal es el punto, en todo; reemplaza la coma (Fede, 28 dic). |
