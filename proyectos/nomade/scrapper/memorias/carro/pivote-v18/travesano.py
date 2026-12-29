@@ -33,13 +33,18 @@ def refuerzo(P, Mip, Mop, V_, fop):
     return {'pared del larguero con placa': u, 'placa de refuerzo': placa, 'filete placa-larguero': q / (.75 * .6 * 482 * .707 * 4.75)}
 
 
+def junto(s):
+    """Sección del larguero en el travesaño, a 70 mm del nudo del pivote (extremo I): el reporte no trae ese punto; sale por equilibrio del tramo con el corte del extremo (dMy/dx = Vz, dMz/dx = −Vy)."""
+    N, Vy, Vz, T, My, Mz = s; return [N, Vy, Vz, T, My + Vz * .07, Mz - Vy * .07]
+
+
 def correr(h):
     TU.H = h; top = {}; fat = {}
     for q in 'RA':
         for c, m, e, *v in J[q]:
             g = re.match(r'(?:VU-)?(I+)', c)
             if m != 'TP1' or not g: continue
-            L = J[q + '_larguero'][c]['M14' if e == 'I' else 'M16']; fop = max(C.fcomp(s, SEC) for s in L)
+            L = J[q + '_larguero'][c]['M14' if e == 'I' else 'M16']; fop = max([C.fcomp(s, SEC) for s in L] + [C.fcomp(junto(L[0]), SEC)])
             w, p, fw = TU.rama(barra(c, m, e, v), LARG, max(fop, 0), g.group(1))
             rr = refuerzo(p['P'], p['Mip'], p['Mop'], 1e3 * float(np.hypot(v[1], v[2])), max(fop, 0))
             for k, u in (('filete perimetral', w['dcr']), ('pared del larguero sin placa', p['dcr']), *rr.items()):
@@ -54,4 +59,5 @@ if __name__ == '__main__':
     for h in (3., 4.75):
         t, f = correr(h); print('cateto', h, t, '| fatiga de la garganta', round(f, 2))
     assert max(v[0] for k, v in t.items() if 'sin placa' not in k) <= .8 and f <= .8
+    print('compresión máxima del larguero junto al travesaño', round(max(C.fcomp(junto(L[m][0]), SEC) for q in 'RA' for L in J[q + '_larguero'].values() for m in ('M14', 'M16'))), 'MPa')
     c = 80 * (1 - 50 / 80) ** .5; print('distancia a la punta del larguero', EXT - 25, 'mm; mínima sin reducir (K1.4)', round(c, 1))

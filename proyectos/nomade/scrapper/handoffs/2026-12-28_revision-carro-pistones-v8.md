@@ -33,7 +33,8 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 
 ## Travesaño y placas con la RISA V18 (29 dic)
 Se verifica con las dos versiones, rígida y articulada, y vale la peor. Falta la revisión independiente.
-- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.15 y no verifica. Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.63, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de la placa 0.38; fatiga de la garganta 0.34. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
+- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.25 y no verifica (208 MPa de compresión junto al travesaño, por equilibrio del tramo). Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.67, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de la placa 0.38; fatiga de la garganta 0.34. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
+- **Diagonales 50×50 M129 y M130 en EN1** (`memorias/carro/pivote-v18/punta_m129.py`): con axil y momentos, solape de 130 mm y filetes de 4.75. Gobierna el tubo ranurado, 0.67; EN1 0.23; fatiga 0.26.
 - **Bridas y placas** (`memorias/carro/optimizacion-placas/bridas_y_cilindro.py`), con los momentos de extremo:
   - BR1-G de 15.88 a 12.7: flexión 0.49, fatiga de la placa 0.72, rosca del bulón a fatiga 0.32. Ahorra 8.7 kg.
   - Bases BR1-UT: UT1 a 22.23, UT2 y UT3 a 15.88. Barrido de rosca 0.07. Ahorra 18 kg; se define con la testera nueva.
