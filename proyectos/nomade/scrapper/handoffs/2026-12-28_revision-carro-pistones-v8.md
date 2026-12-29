@@ -32,12 +32,12 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
 ## Travesaño y placas con la RISA V18 (29 dic)
-Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revisión independiente se hizo el 29 dic; corregido lo que marcó:
-- **Corte horizontal del larguero en los 70 mm entre el travesaño y el pivote** (`memorias/carro/pivote-v18/corte_larguero.py`): hasta 58.2 kN, por las caras ranuradas para EN1. Tubo 0.67 (G4), filetes z6 de EN1 0.75 sumando lo del pivote, pared junto a la ranura 0.71; fatiga 0.19 en el filete y 0.31 en el larguero al pie de la placa.
-- **La placa de 60 mm pasa 2.7 mm sobre cada esquina redondeada del 80×80** (cara plana 54.6): filete de 6 mm, con la garganta calculada sobre la curva. La pared usa β = 60/80; con solo la parte plana daría 0.85.
+Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revisión independiente se hizo el 29 dic, con un segundo control de las correcciones; aplicado lo que marcaron los dos:
+- **Corte horizontal del larguero en los 70 mm entre el travesaño y el pivote** (`memorias/carro/pivote-v18/corte_larguero.py`): hasta 58.2 kN, por las caras ranuradas para EN1. Tubo 0.67 (G4) y 0.71 en la sección neta (J4-4), filetes z6 de EN1 0.71 sumando lo del pivote, pared junto a la ranura 0.76; fatiga 0.18 en el filete y 0.39 en el larguero (EN1 y la placa como accesorios soldados, categoría E). Larguero a axil y flexión en el travesaño 0.82 (H1-1), igual que en RISA: es tubo existente, límite 1.00.
+- **La placa de 60 mm pasa 2.7 mm sobre cada esquina redondeada del 80×80** (cara plana 54.6): filete de 6 mm, con garganta de 3.1 sobre la curva; los 6 mm se miden sobre la placa y sobre la curva. La pared usa β = 60/80; con solo la parte plana daría 0.85.
 - EN1 en F-24 y EN2 en F-36 con Fy 355; línea de flexión de EN2 al borde del cordón del perno.
 - Sigue abierto: EN7 y EN11 a 12.7 (ancho efectivo del ojo, flexión fuera del plano, fatiga) hasta elegir el cilindro.
-- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.25 y no verifica (208 MPa de compresión junto al travesaño, por equilibrio del tramo). Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.67, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de 6 mm de la placa 0.37; fatiga, con signo: placa 0.40, tubo 0.37, garganta del tubo 0.35, garganta de la placa 0.21. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
+- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.25 y no verifica (208 MPa de compresión junto al travesaño, por equilibrio del tramo). Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.67, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de 6 mm de la placa 0.42; fatiga, con signo: placa 0.40, tubo 0.37, garganta del tubo 0.35, garganta de la placa 0.24. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
 - **Diagonales 50×50 M129 y M130 en EN1** (`memorias/carro/pivote-v18/punta_m129.py`): con axil y momentos, solape de 130 mm y filetes de 4.75. Gobierna el tubo ranurado, 0.67; EN1 0.23; fatiga 0.26.
 - **Bridas y placas** (`memorias/carro/optimizacion-placas/bridas_y_cilindro.py`), con los momentos de extremo:
   - BR1-G de 15.88 a 12.7: flexión 0.49, fatiga de la placa 0.72, rosca del bulón a fatiga 0.32, garganta del filete 0.44, tubo 0.37, pie de las diagonales 0.19. Ahorra 8.7 kg.
@@ -49,7 +49,8 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 - Tubos 50×50 de 4.75 (D-CR33): el carro pesa unos 109 kg más que con 3.2.
 
 ## Sin verificar
-- La revisión independiente del pivote, el travesaño, las bridas y las cartelas con la V18.
+- La memoria del pivote, el travesaño, las bridas y las cartelas con la V18, y su control con IDEA StatiCa. El tramo de 70 mm entre el travesaño y el pivote es más corto que el alto del tubo: es el primero a controlar.
+- La interpretación β = 60/80 en la pared del larguero (con solo la cara plana, 0.85): la define Fede.
 - La placa del redler donde se abulona el carro (Tercero). Soldaduras, bulones y tapas de tubo no están en el STEP.
 - La testera del STEP es la vieja: se rediseña en su hilo.
 

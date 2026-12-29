@@ -11,9 +11,7 @@ LARG = dict(set='2_Refuerzo 80x80 Redler', dir=X)                        # los l
 SEC = B.SEC[B.SHAPE[LARG['set']]]; J = json.loads((A / 'esfuerzos_v18.json').read_text())
 BR, LR, TR = 60., 75., 9.53                                               # placa de refuerzo, F-24 (Fy 235): 60 en vertical, 75 a lo largo [mm]
 RE, HP = 12.7, 6.                                                         # radio exterior de esquina del 80×80 en el STEP; cateto placa–larguero: D-146, espesor de la pieza más delgada (la tabla J2.4 pide 3) [mm]
-PLANO = 80 - 2 * RE; DB = (BR - PLANO) / 2                                # cara plana (54.6) y lo que cada borde largo pasa sobre la curva (2.7) [mm]
-GAP = RE - np.sqrt(RE ** 2 - DB ** 2)                                     # luz bajo ese borde (0.3) [mm]
-GARG = HP * np.cos((np.pi / 2 + np.arcsin(DB / RE)) / 2) - GAP            # garganta del filete largo sobre la curva: ángulo entre caras 102° y luz descontada [mm]
+GARG = 3.1                                                                # garganta del filete largo: distancia más corta de la raíz a la cara (J2.2), con la curva del tubo; catetos de 6 medidos sobre la placa y sobre la curva [mm]
 EXT = 750 + 34 - 680                                                     # del eje del travesaño a la punta del larguero [mm]: cara de EN1 más adelantada; la tapa de G6 cierra esa punta
 
 
