@@ -149,3 +149,12 @@ El hilo de SolidWorks dibujó las dos testeras en `V_Actual` (faltan bulones y a
 - `rev-1/agujeros.py` mide borde y separación de todos los agujeros para bulón.
 - Revisión independiente hecha: sus observaciones están aplicadas.
 - Pendiente: repetir el cajón con RISA V20; barrido de rosca de M8 y M10 en la memoria.
+
+## Memorias de cálculo (29 dic)
+- **Cuatro memorias en formato C, Rev. 0**, en `memorias/testera-carro/rev-1/memoria-1` a `memoria-4`: rueda y eje, cajón, soporte del motorreductor y garra. Se generan con `memoria_1.py` a `memoria_4.py`, que leen `calculo.py` y cotejan cada número. La cuenta usa RISA V28 (ruedas) y V20 (cajón), D-CR46, que está en la rama del carro.
+- **Corregido con la revisión independiente:** par de placa del KL2, 434 N·m (1410 rpm, i = 42.72; antes se usaban datos del F2T3); factor ν en el peso del KL2 y en la fuerza del soporte; punta del fondo en categoría E′ (antes E); rango de la carga de rueda tomado rueda por rueda y en el caso I (9.1 kN; antes 43.5, que juntaba las dos testeras); empuje lateral sumado en el cajón, con su vuelco en el tramo sin fondo; vaciado y viento comprobados aparte como ciclos menos frecuentes; contacto de la garra en la punta del labio.
+- **Oblicuidad del carro en la punta del fondo (memoria 2, §6.3):** control de más, porque la ISO 5049-1 §7.1 pide la fatiga solo con el caso I y las fuerzas laterales de traslación son caso II. Con los 1.15 millones de movimientos de `operacion/horas_traslacion.py`, todos con la oblicuidad máxima e invertida cada vez, el daño suma 0.88.
+- **Filas nuevas:** pestaña de la rueda, ranura del anillo, corte de almas, J10.2 y J10.3 bajo la brida de la diagonal, apoyo del empuje en el diafragma.
+- **Requisitos nuevos de plano y compra:** radio 1.0 en el fondo de los chaveteros, chaflán 1.2 × 45° en las chavetas, inspección visual del eje terminado con certificado de material y dureza, anillo Seeger de 80 con carga axial de 10.8 kN o más.
+- **Abierto:** fijación del riel HEB 120 al puente contra el tiro de la garra (4.40 kN hacia arriba).
+- El supuesto del factor de forma a corte pasó de S-CR63 a S-CR65, porque el S-CR63 lo usa el hilo del carro para el perno de la horquilla.

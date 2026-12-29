@@ -7,7 +7,7 @@ CV = f"RISA V28, {gG['p'].replace(' · Piston', '').capitalize()}, combinación 
 t(r"""\section{Objeto, alcance y revisiones}
 Se verifica la garra que impide que el carro del redler se levante del riel. Hay una junto a cada rueda, a 990 del centro de la testera; es igual en la testera motriz y en la conducida. También se verifica el riel de apoyo, un HEB 120, donde la garra lo toma.
 
-Fuera del alcance, con memoria propia: cajón de la testera; soporte del motorreductor; rueda y eje.
+Fuera del alcance, con memoria propia: cajón de la testera; soporte del motorreductor; rueda y eje. Tampoco se verifica acá la fijación del HEB 120 al puente, que recibe el tiro de la garra, $F$, hacia arriba.
 """ + REV + r"""
 \section{Normas, criterios e interpretaciones}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
@@ -17,7 +17,7 @@ IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $
 \begin{itemize}\itemsep1pt
 \item \textbf{Combinaciones de vuelco.} Llevan $\nu$ en las cargas que vuelcan y 1.00 en los pesos que sostienen. No se agrega otro factor. El FS informado es entonces $1/(\phi\,\mathrm{DCR})$.
 \item \textbf{Una sola garra.} Se cuenta el tiro de las dos ruedas de una testera sobre una sola garra. Es una cota.
-\item \textbf{La garra no trabaja en servicio.} Hay luz entre el labio y el ala del riel: solo toca si una rueda se levanta. Por eso no se verifica a fatiga. Sí se verifica a fatiga el alma del cajón, porque los agujeros y los cordones de la garra están en una zona cargada.
+\item \textbf{La garra no trabaja en servicio.} Hay luz entre el labio y el ala del riel, 7.8\,mm con la barra del riel de 57.15: solo toca si una rueda se levanta. Por eso no se verifica a fatiga. Sí se verifica a fatiga el alma del cajón, porque los agujeros y los cordones de la garra están en una zona cargada.
 \end{itemize}
 
 \section{Datos de entrada}
@@ -33,7 +33,7 @@ Riel de apoyo & HEB 120: ala de 11, alma de 6.5 & La garra lo toma por el ala su
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
 $F_0$ & Levantamiento de las ruedas de una testera & """ + fm(F0, 2) + r"""\,kN & RISA V28\\
 $F$ & Tiro sobre la garra & sección 5 & Estática\\
-$e$ & Del plano de la pierna a donde el ala del riel apoya en el labio & """ + fm(eg, 2) + r"""\,mm & CAD\\
+$e$ & Del plano medio de la pierna a la punta del labio & """ + fm(eg, 2) + r"""\,mm & CAD\\
 $M$ & Momento de la garra, $F\,e$ & sección 5 & Estática\\
 $l$ & Largo de la garra a lo largo del riel & 150\,mm & CAD\\
 $T_p$ & Par de placa en la rueda & """ + fm(TN, 0) + r"""\,N·m & Memoria de la rueda\\
@@ -51,7 +51,7 @@ El vuelco intenta levantar una punta de la testera. La testera gira apoyada en l
 """)
 P('Levantamiento', al(r"F_0=\sum\max(0,-N)=" + "+".join(fm(max(0., -v), 2) for v in e_.values()) + "=" + box(F0, 'kN')), CV + ', ruedas M509 y M510', 'Es el mayor de las siete posiciones del carro y de todas las combinaciones.')
 P('Tiro sobre la garra', al(r"F=F_0\,\frac{2500}{1250+990}=" + fm(F0, 3) + r"\cdot1.116=" + box(F, 'kN')), 'Estática, momentos respecto de la otra rueda')
-P('Momento sobre la pierna', al(r"M=F\,e=" + fm(F, 3) + X + fm(eg, 2) + "=" + box(MG, 'N·m', 1)), 'Estática', 'El ala del riel empuja el labio a un costado de la pierna.')
+P('Momento sobre la pierna', al(r"M=F\,e=" + fm(F, 3) + X + fm(eg, 2) + "=" + box(MG, 'N·m', 1)), 'Estática', 'El ala del riel empuja el labio a un costado de la pierna. Se cuenta el contacto en la punta del labio, que es el peor caso para la garra. Para el riel, el peor caso es el contacto en el borde del ala y se usa ese.')
 t(FATIGA)
 t(r"\section{Garra y sus bulones}" + "\n"); mp = .9 * 235 * 150 * 12.7**2 / 4 / 1e6
 ban('Pierna y labio: flexión', 'Pierna y labio', CV, MG / 1e3, mp, FS1(.9)); P('Momento y resistencia', al(r"M=" + fm(MG / 1e3, 3) + r"\,\mathrm{kN\cdot m}\,,\quad\phi M_n=0.9\,F_y\,\frac{l\,t^2}{4}=0.9\cdot235\cdot\frac{150\cdot12.7^2}{4}\cdot10^{-6}=" + box(mp, 'kN·m')), 'AISC 360-22, F11, ec. F11-1', 'El labio y la pierna reciben el mismo momento en la esquina.')
@@ -78,11 +78,11 @@ P('Momento y resistencia', al(r"M_b=T\,\frac{130}{220}\,a=" + fm(T1 * 1e3, 0) + 
 dl = max(g.YS - g.BG_Y[1], g.BG_Y[0] - g.YI); sw = T1 * 1e3 * 130 / 220 * dl / (48 * 4.8**2 / 4)
 ban('Alma entre la punta de la barra y la tapa: flexión', 'Alma entre la punta', CV, sw, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{T\cdot0.591\cdot" + fm(dl, 0) + r"}{48\cdot4.8^2/4}=\frac{" + fm(T1 * 1e3 * 130 / 220 * dl, 0) + "}{" + fm(48 * 4.8**2 / 4, 1) + "}=" + box(sw, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', f'La barra termina a {fm(dl, 0)} de la tapa. Ese tramo lo salva el alma sola, contada en el ancho de la barra.')
 sc = F0 * (1250 - 990) * 1e3 * (226.35 - yg) / I; ban('Cajón: flexión por el tiro de la garra', 'Cajón: flexión por el tiro', CV, sc, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{F_0\,(1250-990)\,(226.35-y_g)}{I}=\frac{" + fm(F0 * 1e3, 0) + r"\cdot260\cdot" + fm(226.35 - yg, 1) + "}{" + fm(I / 1e6, 2) + r"\cdot10^6}=" + box(sc, 'MPa', 1)), 'AISC 360-22, F', 'Con la rueda en el aire, el tramo entre la rueda y la garra trabaja en voladizo.')
-dN = c.dN / 1.5; dV = max(c.Nw) - min(c.Nw); mo = dV * .1467 + 4 * TN / 1e3; s0 = lambda h: dN * 1e3 / A + (mo + c.MG2) * 1e6 * h / I
+dN = c.dN / 1.5; dV = c.DV; mo = dV * .1467 + 4 * TN / 1e3; s0 = lambda h: dN * 1e3 / A + (mo + c.MG2) * 1e6 * h / I + c.sh(1103.3)
 assert abs((g.X0 - 1103.3) / 1e3 - .1467) < 1e-6
 hb = max(abs(y - g.YI - yg) for y in g.BG_Y); hh = max(abs(y - g.YI - yg) for y in (g.G_Y[0] - 9, g.G_Y[1] + 9)); s1 = s0(hb); sh = s0(hh) * c.KN * 220 / 184
-def fq(h): return r"\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A, 0) + r"}+\frac{(" + fm(mo, 2) + "+" + fm(c.MG2, 2) + r")\cdot10^6\cdot" + fm(h, 0) + "}{" + fm(I / 1e6, 2) + r"\cdot10^6}"
-ban('Alma en la punta de la barra: fatiga', 'Alma junto a la barra', CI, s1); P('Rango de tensión', al(r"S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}", "S=" + fq(hb) + "=" + box(s1, 'MPa', 1)), 'AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28', r'$\Delta N$, $\Delta V$ y el criterio son los de la memoria del cajón. $\Delta M_{RISA}=' + fm(c.MG2, 2) + r'$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.')
+def fq(h): return r"\frac{" + fm(dN * 1e3, 0) + "}{" + fm(A, 0) + r"}+\frac{(" + fm(mo, 2) + "+" + fm(c.MG2, 2) + r")\cdot10^6\cdot" + fm(h, 0) + "}{" + fm(I / 1e6, 2) + r"\cdot10^6}+" + fm(c.sh(1103.3), 1)
+ban('Alma en la punta de la barra: fatiga', 'Alma junto a la barra', CI, s1); P('Rango de tensión', al(r"S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}+S_L", "S=" + fq(hb) + "=" + box(s1, 'MPa', 1)), 'AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28', r'$\Delta N$, $\Delta V$, el criterio y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. $\Delta M_{RISA}=' + fm(c.MG2, 2) + r'$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.')
 ban('Alma en los agujeros Ø18: fatiga', 'Alma en los Ø18 de la garra', CI, sh); P('Rango en la sección neta', al(r"S=\left[" + fq(hh) + r"\right]" + fm(c.KN, 3) + r"\cdot\frac{220}{184}=" + box(sh, 'MPa', 1)), 'AISC 360-22, tabla A-3.1, categoría D', 'Se descuentan los dos agujeros, en la inercia y en la altura del alma.')
 # --- riel
 t(r"""\section{Riel de apoyo HEB 120}
@@ -91,12 +91,13 @@ El labio tira hacia arriba de una sola ala del riel. Se cuenta el peor caso: el 
 \fill[gray!30] (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49); \draw (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49);
 \draw[red,thick,-stealth] (58,5) -- (58,47) node[at start,below] {$F$}; \draw[|<->|] (0,78) -- node[above] {60} (60,78); \draw (-3.25,-20) -- (-35,-25) node[left] {alma, 6.5}; \draw (-60,54) -- (-75,54) node[left] {ala, 11};
 \end{tikzpicture}\end{center}
-"""); s1 = F * 1e3 * 56.75 / (150 * 121 / 4); s2 = F * 1e3 * 60 / (150 * 6.5**2 / 4)
+"""); s1 = F * 1e3 * 56.75 / (150 * 121 / 4); sn = F * 1e3 / (150 * 6.5); s2 = F * 1e3 * 60 / (150 * 6.5**2 / 4) / (1 - (sn / 211.5)**2)
 ban('Ala del riel: flexión', 'Ala del riel', CV, s1, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{F\,(60-3.25)}{l\,t_f^2/4}=\frac{" + fm(F * 1e3, 0) + r"\cdot56.75}{150\cdot11^2/4}=" + box(s1, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', 'Ala en voladizo desde la cara del alma.')
-ban('Alma del riel: flexión por el tiro de un solo lado', 'Alma del riel', CV, s2, 211.5, FS1(.9)); P('Tensión', al(r"\sigma=\frac{F\cdot60}{l\,t_w^2/4}=\frac{" + fm(F * 1e3, 0) + r"\cdot60}{150\cdot6.5^2/4}=" + box(s2, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', 'El alma toma entero el momento del ala, sin abrirlo a lo largo del riel.')
+ban('Alma del riel: flexión por el tiro de un solo lado', 'Alma del riel', CV, s2, 211.5, FS1(.9)); P('Tracción del alma', al(r"\sigma_N=\frac{F}{l\,t_w}=\frac{" + fm(F * 1e3, 0) + r"}{150\cdot6.5}=" + box(sn, 'MPa', 1)), 'AISC 360-22, D2')
+P('Tensión', al(r"\sigma=\frac{F\cdot60}{l\,t_w^2/4}\cdot\frac{1}{1-\left(\sigma_N/\phi F_y\right)^2}=\frac{" + fm(F * 1e3, 0) + r"\cdot60}{150\cdot6.5^2/4}\cdot\frac{1}{1-(" + fm(sn, 1) + "/211.5)^2}=" + box(s2, 'MPa', 1) + r"\le0.9\cdot235"), 'AISC 360-22, F11', 'El alma toma entero el momento del ala, sin abrirlo a lo largo del riel. La tracción ocupa una franja del centro del espesor y le quita al alma una parte muy chica del momento plástico: es el equilibrio de la sección rectangular en fluencia.')
 M.T[IR] = M.resumen()
 t(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
-No hay supuestos abiertos propios de esta memoria. Quedan dos condiciones para el montaje:
+No hay supuestos abiertos propios de esta memoria. Queda pendiente comprobar que la fijación del riel al puente resiste el tiro $F$ de la garra hacia arriba, aplicado en el borde del ala. Para el montaje hay dos condiciones:
 \begin{itemize}\itemsep1pt
 \item En la testera motriz, los dos bulones de la garra se aprietan antes de montar el motorreductor. Después quedan 40\,mm y solo entra una llave fija.
 \item Controlar en el montaje que el labio no toque el ala del riel con el carro apoyado.

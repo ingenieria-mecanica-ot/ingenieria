@@ -44,7 +44,11 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes laterales □⅝″ de la barra | Rev. 3 (28 dic) | V26 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0.49 (K4) |
 | Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Descartada (D-TR68):** el puente no lleva garras. Queda como antecedente |
-| Carro | Garra antivuelco del carro | Rev. 1 (28 dic) | V26 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4.7 kN; 0.59. Abierto: S-042 y fijación a la testera |
+| Carro | Rueda, eje y rodamientos de la testera | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-1/` | Máx. 0.80, chaveta del reductor |
+| Carro | Cajón de la testera y sus cordones | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-2/` | Máx. 0.75, alma donde termina el fondo |
+| Carro | Soporte del motorreductor KL2 | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-3/` | Máx. 0.74, bulones de las patas a fatiga |
+| Carro | Garra antivuelco del carro, a 990 del centro | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-4/` | Máx. 0.79, alma del riel HEB 120. Reemplaza a `garra-carro/rev-0/` |
+| Carro | Garra antivuelco del carro, diseño anterior | Rev. 1 (28 dic), reemplazada | V26 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4.7 kN; 0.59. Abierto: S-042 y fijación a la testera |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |
 | Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
 | Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |

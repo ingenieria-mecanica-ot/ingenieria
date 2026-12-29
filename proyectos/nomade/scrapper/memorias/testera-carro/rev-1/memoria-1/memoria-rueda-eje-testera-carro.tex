@@ -264,7 +264,7 @@ Chaveta de la rueda, 22 × 14 × 56: aplastamiento & 0.72 & \cumple\\
 Rodamiento fijo: vida de 40 000 h & 0.79 & \cumple\\
 Rodamiento flotante: vida de 40 000 h & 0.61 & \cumple\\
 Pared: flexión del puente sobre el agujero & 0.77 & \cumple\\
-Pared: fatiga al pie del cordón con el alma & 0.73 & \cumple\\
+Pared: fatiga al pie del cordón con el alma & 0.72 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -357,7 +357,7 @@ Pared: flexión del puente sobre el agujero & 0.77 & 2.2 & \cumple\\
 Pared: aplastamiento bajo la espiga & 0.07 & 29.2 & \cumple\\
 Pared: desgarro sobre el agujero & 0.20 & 10.2 & \cumple\\
 Pared: flexión hacia afuera por el empuje lateral & 0.06 & 24.2 & \cumple\\
-Pared: fatiga al pie del cordón con el alma & 0.73 & -- & \cumple\\
+Pared: fatiga al pie del cordón con el alma & 0.72 & -- & \cumple\\
 Bulones M12 del alojamiento: tracción & 0.18 & 10.1 & \cumple\\
 Bulones M12 de la tapa fija: barrido de rosca & 0.02 & 86.0 & \cumple\\
 Bulones M8 de la cabecera: deslizamiento & 0.56 & 2.4 & \cumple\\
@@ -513,9 +513,9 @@ El alojamiento entra con una espiga de Ø160 en la pared de 19.05 y se toma con 
 \chequeo{Pared: flexión hacia afuera por el empuje lateral}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$0.42\,\mathrm{kN\cdot m}$}{$6.85\,\mathrm{kN\cdot m}$}{0.06}{\okbox}
 \paso{Momento junto al alojamiento}{$H=10.80$\,kN. El alojamiento de Ø222 es rígido. La pared trabaja a sus costados como una placa apoyada en el diafragma ($s_1=182$) y en la cabecera ($s_2=190$).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=H\,\frac{s_1}{s_1+s_2}\,(s_2-111)=10.80\cdot\frac{182}{372}\,(190-111)\cdot10^{-3}=\boxed{0.42\,\mathrm{kN\cdot m}}\\[2pt]
 \phi M_n=0.9\,F_y\,\frac{h\,t^2}{4}=0.9\cdot345\cdot\frac{243\cdot19.05^2}{4}\cdot10^{-6}=\boxed{6.85\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11; Supuesto S-CR49}
-\chequeo{Pared: fatiga al pie del cordón con el alma}{Empuje lateral invertido y rango del cajón, sin $\nu$}{$49.19\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.73}{\okbox}
+\chequeo{Pared: fatiga al pie del cordón con el alma}{Empuje lateral invertido y rango del cajón, sin $\nu$}{$48.21\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.72}{\okbox}
 \paso{Rango de tensión}{El empuje de servicio, $H_s=8.12$\,kN, cambia de sentido: el rango es el doble. $m$ es el brazo hasta el pie del cordón de Ø236. $S_C$ es el rango que traen a ese punto el cajón y el soporte del motorreductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,118\cdot 37.43}{243\cdot19.05^2/6}=41.3\,\mathrm{MPa}\\[2pt]
-S=S_H+S_C=41.3+7.8=\boxed{49.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática; $S_C$ de las memorias del cajón y del soporte}
+S=S_H+S_C=41.3+6.9=\boxed{48.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Estática; $S_C$ de las memorias del cajón y del soporte}
 \paso{Rango admisible}{$1.2\cdot10^6$ ciclos, Decisión interna D-CR18.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}=6900\left(\frac{1.1}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\ge F_{TH}=31\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M, categoría E}
 \chequeo{Bulones M12 del alojamiento: tracción}{RISA V28, Izquierda, pistones, combinación 123, rueda M510}{$8.94\,\mathrm{kN}$}{$50.89\,\mathrm{kN}$}{0.18}{\okbox}
 \paso{Tracción en el bulón más cargado}{$M_v=R\cdot7.55+H\cdot100=(58.16\cdot7.55+10.51\cdot100)\,10^{-3}$\,kN·m es el vuelco del alojamiento. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Seis bulones en un círculo de radio 93.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac{M_v+M_e}{3\,r}=\frac{1.490+1.004}{3\cdot0.093}=\boxed{8.94\,\mathrm{kN}}\\[2pt]

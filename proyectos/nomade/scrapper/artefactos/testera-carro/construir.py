@@ -41,7 +41,8 @@ def corte():                                            # corte exacto por el ej
     o += f'<path class="ej" d="M{X(-110):.0f},{Y(0):.0f}H{X(325):.0f}"/>'
     return f'<svg viewBox="0 0 1100 830" role="img" aria-label="Corte por el eje de la rueda">{o}</svg>'
 Q0 = {r[1]: r for r in cal.R}
-PEND = [('Pedido del KL2', 'Escribir en el pedido: agujero del eje hueco Ø50 H7 y fuerza radial sobre el eje hueco, en cualquier dirección, de hasta ' + f(cal.FS_) + ' kN en servicio y ' + f(cal.FE) + ' kN con la rueda patinando. El catálogo 723 admite 18.8 kN y pide consultar cuando no va hacia la base (pág. 7 y 16)', 'Compra a Lentax'),
+PEND = [('Fijación del riel HEB 120 al puente', 'Comprobar que resiste el tiro de la garra hacia arriba, ' + f(cal.FG) + ' kN, aplicado en el borde del ala', 'Memoria de la fijación del riel'),
+ ('Pedido del KL2', 'Escribir en el pedido: agujero del eje hueco Ø50 H7 y fuerza radial sobre el eje hueco, en cualquier dirección, de hasta ' + f(cal.FS_) + ' kN en servicio y ' + f(cal.FE) + ' kN con la rueda patinando. El catálogo 723 admite 18.8 kN y pide consultar cuando no va hacia la base (pág. 7 y 16)', 'Compra a Lentax'),
  ('Agujeros Ø160 enfrentados', 'Definir la máquina que mecaniza el cajón ya soldado', 'Taller'),
  ('Tensiones alrededor del agujero del soporte', 'La cara vertical está calculada como viga y da ' + f(Q0['Cara vertical a los costados del agujero: fatiga (cat. D)'][5], 2) + ' a fatiga. La concentración junto al Ø230 no está contada; se puede controlar con elementos finitos', 'Ingeniería'),
  ('Llave para los M16 de adentro', 'Con el KL2 puesto quedan 27 mm libres frente a la cabeza de los dos bulones del lado del motor. Entra una llave de boca; el taller tiene que confirmar cómo los pretensa', 'Taller'),

@@ -264,7 +264,7 @@ Cara vertical en el pie de los cordones: flexión & 0.38 & \cumple\\
 Cara vertical a los costados del agujero de la tapa: flexión & 0.43 & \cumple\\
 Cara vertical a los costados del agujero de la tapa: fatiga & 0.35 & \cumple\\
 Rosca M16 en la pared: barrido & 0.59 & \cumple\\
-Alma en los agujeros Ø18: fatiga & 0.64 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.42 & \cumple\\
 \bottomrule\end{tabular}\\[0.8cm]
 \normalsize
 \begin{tabular}{rl}
@@ -345,7 +345,7 @@ Bulones a la pared: tracción con corte & 0.01 & 183.5 & \cumple\\
 Rosca M16 en la pared: barrido & 0.59 & 2.3 & \cumple\\
 Aplastamiento y desgarro de la cara vertical & 0.09 & 18.2 & \cumple\\
 Bulones a la pared: deslizamiento & 0.21 & 6.9 & \cumple\\
-Alma en los agujeros Ø18: fatiga & 0.64 & -- & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.42 & -- & \cumple\\
 \bottomrule\end{longtable}\end{center}
 FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
 \section{Demanda: de dónde sale cada fuerza}
@@ -361,7 +361,7 @@ Son dos: el peso $G$ y la reacción al par del motor. El par que la rueda recibe
 \end{tikzpicture}\\{\small\itshape Motorreductor suelto, visto desde la cola del motor. En rojo, las fuerzas de afuera; en azul, las que le hacen el eje ($q$) y el soporte.}\end{center}
 \subsection{Movimiento del eje}
 Cuando la rueda se carga, el eje baja un poco respecto de la pared: cede el rodamiento, cede la pared y se curva el eje. El soporte está fijo a la pared y no lo acompaña. Entonces el eje empuja al reductor y el reductor empuja al soporte.
-\paso{Corrimiento del rodamiento}{Se reparte la carga entre 2 hileras de 21 rodillos de 12\,mm de largo y 8.2° de inclinación, con juego de hasta 0.12\,mm y hasta el 60\,\% de la carga en un rodamiento. Vale entre la menor y la mayor carga de rueda, 6.14 y 49.62\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_r=7.7\cdot10^{-5}\,\frac{Q^{0.9}}{l_w^{0.8}}\;\text{por rodillo}\;\Rightarrow\;\Delta\delta_r=\boxed{0.0167\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{NSK E728, sección 5.7, ec. (1); Supuesto S-CR58}
+\paso{Corrimiento del rodamiento}{Se reparte la carga entre 2 hileras de 21 rodillos de 12\,mm de largo y 8.2° de inclinación, con juego de hasta 0.12\,mm y hasta el 60\,\% de la carga en un rodamiento. Vale entre la menor y la mayor carga de rueda, 6.14 y 49.62\,kN. La primera es de la testera conducida: una rueda motriz varía mucho menos, y contar toda la diferencia es del lado seguro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_r=7.7\cdot10^{-5}\,\frac{Q^{0.9}}{l_w^{0.8}}\;\text{por rodillo}\;\Rightarrow\;\Delta\delta_r=\boxed{0.0167\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{NSK E728, sección 5.7, ec. (1); Supuesto S-CR58}
 \paso{Giro del eje en el rodamiento}{$L=141.8$ entre rodamientos y $b=70$ de cubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\theta=\frac{\Delta N\,(3L^2-b^2)}{48\,E\,I}=\frac{43\,477\,(3\cdot141.8^2-70^2)}{48\cdot200\,000\cdot\pi\,85^4/64}=\boxed{9.80\cdot10^{-5}\,\mathrm{rad}}\end{aligned}$\par\vspace{2pt}}{Viga apoyada con carga repartida en el cubo}
 \paso{Movimiento del eje en el centro del reductor}{0.005 y 0.006 son cotas de lo que ceden el alojamiento y la pared. $z_K=189.5$\,mm va del rodamiento al centro del reductor. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_y=\Delta\delta_r+0.005+0.006+\theta\,z_K=0.0167+0.005+0.006+9.80\cdot10^{-5}\cdot189.5=\boxed{0.0463\,\mathrm{mm}}\\[2pt]
 \delta_x=0.0998\,\delta_y=\boxed{0.0046\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Supuesto S-CR58; tracción: $2T_p/(D\,\Delta N)$}
@@ -371,7 +371,7 @@ El eje hueco desliza y gira libre sobre el eje. Entre los dos quedan cuatro esfu
 \paso{Condición}{$p_0$ son el peso y el par, llevados al centro del reductor. $C_s$ suma la cara vertical y la chapa horizontal con sus nervios, a flexión, corte y torsión; la carcasa se toma rígida. $C_e$ es la del eje entre el rodamiento y el reductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}(C_s+C_e)\,q=C_s\,p_0-\delta\end{aligned}$\par\vspace{2pt}}{Método de las fuerzas; Shigley 11.ª, capítulo 4}
 \paso{Caso que da la mayor fuerza en el eje}{Orden de filas y columnas: $x$, $y$, giro en $x$, giro en $y$. Rueda patinando, eje con su rigidez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s=\begin{bmatrix}3.44\cdot10^{-4}&-2.71\cdot10^{-5}&0&1.21\cdot10^{-6}\\-2.71\cdot10^{-5}&3.31\cdot10^{-4}&-2.00\cdot10^{-6}&0\\0&-2.00\cdot10^{-6}&1.24\cdot10^{-8}&0\\1.21\cdot10^{-6}&0&0&7.36\cdot10^{-9}\end{bmatrix}\\[2pt]
 C_e=\begin{bmatrix}1.57\cdot10^{-5}&0&0&9.98\cdot10^{-8}\\0&1.57\cdot10^{-5}&-9.98\cdot10^{-8}&0\\0&-9.98\cdot10^{-8}&6.71\cdot10^{-10}&0\\9.98\cdot10^{-8}&0&0&6.71\cdot10^{-10}\end{bmatrix}\end{aligned}$\par\vspace{2pt}}{Unidades: mm, N y rad}
-\small\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s\,p_0-\delta=\begin{Bmatrix}-1.28\\-0.20\\2.52\cdot10^{-3}\\-9.78\cdot10^{-6}\end{Bmatrix}\;\Rightarrow\;q=\begin{Bmatrix}-10.20\,\mathrm{kN}\\-7.97\,\mathrm{kN}\\-1.091\,\mathrm{kN\cdot m}\\1.663\,\mathrm{kN\cdot m}\end{Bmatrix}\end{aligned}$\par\vspace{2pt}\normalsize
+\small\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s\,p_0-\delta=\begin{Bmatrix}-1.278\\-0.203\\2.518\cdot10^{-3}\\-9.778\cdot10^{-6}\end{Bmatrix}\;\Rightarrow\;q=\begin{Bmatrix}-10.20\,\mathrm{kN}\\-7.97\,\mathrm{kN}\\-1.091\,\mathrm{kN\cdot m}\\1.663\,\mathrm{kN\cdot m}\end{Bmatrix}\end{aligned}$\par\vspace{2pt}\normalsize
 
 \chequeo{Fuerza sobre el eje hueco del KL2}{Rueda patinando, sin factor}{$12.95\,\mathrm{kN}$}{$18.80\,\mathrm{kN}$}{0.69}{\okbox}
 \paso{Fuerza radial}{Con el par de placa el máximo es 9.58\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\sqrt{q_x^2+q_y^2}=\sqrt{10.20^2+7.97^2}=\boxed{12.95\,\mathrm{kN}}\le18.8\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Lentax 723, pág. 16, KL2 de eje hueco, 21 a 40 rpm}
@@ -462,7 +462,7 @@ r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{74.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{
 \paso{Corte en el bulón más cargado}{$r=\sqrt{140^2+55^2}=150.4$\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac{\sqrt{F_x^2+F_y^2}}{4}+\frac{M_z}{4\,r}=\frac{16.61}{4}+\frac{2.068}{4\cdot0.1504}=\boxed{7.59\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
 \paso{Resistencia}{El 0.945 descuenta los 9.6\,mm de relleno entre el soporte y la pared, alma de 4.8 más suplemento de 4.8: $1-0.0154\,(t-6)$, J5.2.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.945\cdot0.75\,F_{nv}\,A_b=0.945\cdot0.75\cdot360\cdot201.1\cdot10^{-3}=\boxed{51.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7 y J3.2}
 \chequeo{Bulones a la pared: tracción con corte}{Resistencia: peso con 1.50 y par patinando con 1.20}{$0.79\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.01}{\okbox}
-\paso{Tracción y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M_x}{4\cdot55}+\frac{M_y}{4\cdot140}=\boxed{0.79\,\mathrm{kN}}\\[2pt]
+\paso{Tracción y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M_x}{4\cdot55}+\frac{M_y}{4\cdot140}=\frac{0.144\cdot10^3}{220}+\frac{0.074\cdot10^3}{560}=\boxed{0.79\,\mathrm{kN}}\\[2pt]
 F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=696\,\mathrm{MPa}\le600\;\Rightarrow\;\phi R_n=90.48\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
 \chequeo{Rosca M16 en la pared: barrido}{Resistencia: peso con 1.50 y par patinando con 1.20}{$91.79\,\mathrm{kN}$}{$155.17\,\mathrm{kN}$}{0.59}{\okbox}
 \paso{Pretensado más tracción}{Roscados en la pared de 19.05, F-36. Se cuentan 16\,mm de rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}91+0.79=\boxed{91.79\,\mathrm{kN}}\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
@@ -471,9 +471,9 @@ F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=696\,\mathrm{MPa}\le
 \chequeo{Bulones a la pared: deslizamiento}{Resistencia: peso con 1.50 y par patinando con 1.20}{$7.59\,\mathrm{kN}$}{$36.86\,\mathrm{kN}$}{0.21}{\okbox}
 \paso{Resistencia}{Caras granalladas sin pintar, clase B. Se cuenta $\phi=0.85$, menor que el de agujeros estándar, y $h_f=0.85$ por los dos rellenos entre caras.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{0.79}{1.13\cdot91}\right)=\boxed{36.86\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10}
 \section{Alma del cajón en los agujeros del soporte}
-\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$54.00\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.64}{\okbox}
-\paso{Rango de tensión}{Sección a 140 del eje de la rueda, con toda la fuerza en el alma. $\Delta N$, $\Delta V$ y el criterio son los de la memoria del cajón. $A$, $y_g=143.5$ e $I$ cuentan la parte 0.121 del fondo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}\right]\frac{220}{220-36}\\[2pt]
-S=\left[\frac{6\,889}{3\,394}+\frac{7.82\cdot10^6\cdot116.5}{21.13\cdot10^6}\right]\cdot1.196=\boxed{54.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
+\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$35.17\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.42}{\okbox}
+\paso{Rango de tensión}{Sección a 140 del eje de la rueda, con toda la fuerza en el alma. $\Delta N$, $\Delta V$, el criterio y $S_L$, la tensión por el empuje lateral, son los de la memoria del cajón. $A$, $y_g=143.5$ e $I$ cuentan la parte 0.121 del fondo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}+S_L\right]\frac{220}{220-36}\\[2pt]
+S=\left[\frac{6\,889}{3\,394}+\frac{3.02\cdot10^6\cdot116.5}{21.13\cdot10^6}+10.8\right]\cdot1.196=\boxed{35.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
 \section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR58 & Corrimiento del rodamiento con su alojamiento: 0.0217\,mm & Confirmar lo que cede el alojamiento, contado en 0.005\\

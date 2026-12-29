@@ -100,8 +100,8 @@ def alma():
     for s in (1, -1):
         p.cir(s * t.X0, 0, t.D_AL, 'vacio')
         for x, y in [(t.XG, y) for y in t.G_Y] + [(t.X0 + a * t.S_B[0], b * t.S_B[1]) for a in (1, -1) for b in (1, -1)]: p.cir(s * x, y, 18, 'vacio')
-    p.dh(-X, X, 288, n(2 * X), (t.YI, t.YI)).dh(-t.X0, t.X0, 262, n(2 * t.X0), (0, 0)).dh(t.X0, X, 236, n(X - t.X0), (0, t.YI)).dh(0, t.XG, 236, n(t.XG), (t.YS, t.G_Y[0])).dh(t.X0 - t.S_B[0], t.X0 + t.S_B[0], 212, n(2 * t.S_B[0]), (-t.S_B[1], -t.S_B[1]))
-    p.dv(26, t.YI, t.YS, '220', -X); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG, 85, 640, 62, 'garra: 2 Ø18 por lado, a 53 y 183 del borde superior', 'middle').ref(t.X0 - t.S_B[0], t.S_B[1], 790, 38, 'soporte: 4 Ø18 por lado, a 83 y 193, solo en la motriz', 'middle'); p.txt(520, 16, 'Los agujeros Ø18 van solo en el alma de afuera'); return p.svg('Alma')
+    p.dh(-X, X, 288, n(2 * X), (t.YI, t.YI)).dh(-t.X0, t.X0, 262, n(2 * t.X0), (0, 0)).dh(t.X0, X, 236, n(X - t.X0), (0, t.YI)).dh(0, t.XG, 236, n(t.XG), (t.YS, t.G_Y[0])).dh(t.X0 - t.S_B[0], t.X0, 212, n(t.S_B[0]), (-t.S_B[1], 0)).dh(t.X0, t.X0 + t.S_B[0], 212, n(t.S_B[0]), (0, -t.S_B[1]))
+    p.dv(26, t.YI, t.YS, '220', -X); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG, 85, 545, 84, 'garra: 2 Ø18 por lado, a 53 y 183 del borde superior', 'middle').ref(t.X0 - t.S_B[0], t.S_B[1], 800, 44, 'soporte: 4 Ø18 por lado, a 83 y 193, solo en la motriz', 'middle'); p.txt(520, 16, 'Los agujeros Ø18 van solo en el alma de afuera'); return p.svg('Alma')
 def cajon():
     p = P(1040, 330, .335, 520, 190); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)], 'mat liso').pol([(-X, t.YS), (X, t.YS), (X, t.YT), (-X, t.YT)]).pol([(-t.XF, t.YI - t.T_FON), (t.XF, t.YI - t.T_FON), (t.XF, t.YI), (-t.XF, t.YI)])
     for x in (-t.XL + 2.4, -612.5, 0, 612.5, t.XL - 2.4): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)])
@@ -153,7 +153,7 @@ def soporte():
     p.pol([(a0, t.YP - t.S_T), (a1, t.YP - t.S_T), (a1, t.YP), (a0, t.YP)]).pol([(a0 + t.S_N[3], yb), (a0 + t.S_N[3] + t.S_N[0], yb), (a0 + t.S_N[3] + t.S_N[0], t.YP - t.S_T), (a0 + t.S_N[3], t.YP - t.S_T)]).pol([(a1 - t.S_N[3] - t.S_N[0], yb), (a1 - t.S_N[3], yb), (a1 - t.S_N[3], t.YP - t.S_T), (a1 - t.S_N[3] - t.S_N[0], t.YP - t.S_T)]).lin((-130, 0), (130, 0), 'ej').lin((0, -130), (0, 105), 'ej')
     for u in (1, -1):
         for v in (1, -1): p.cir(u * t.S_B[0], v * t.S_B[1], 18, 'vacio')
-    p.dh(-t.S_W, t.S_W, 24, n(2 * t.S_W), (t.S_Y, t.S_Y)).dh(-t.S_B[0], t.S_B[0], 50, n(2 * t.S_B[0]), (t.S_B[1], t.S_B[1])).dv(20, yb, t.S_Y, n(t.S_Y - yb), -t.S_W).dv(42, t.YP, t.S_Y, n(t.S_Y - t.YP), -t.S_W).dv(438, -t.S_B[1], t.S_B[1], n(2 * t.S_B[1]), t.S_B[0]).dv(438, t.S_YW, -t.S_B[1], n(-t.S_B[1] - t.S_YW), t.S_W).dv(468, 0, t.S_Y, n(t.S_Y), t.S_W)
+    p.dh(-t.S_W, t.S_W, 24, n(2 * t.S_W), (t.S_Y, t.S_Y)).dh(-t.S_B[0], t.S_B[0], 50, n(2 * t.S_B[0]), (t.S_B[1], t.S_B[1])).dv(20, yb, t.S_Y, n(t.S_Y - yb), -t.S_W).dv(42, t.YP, t.S_Y, n(t.S_Y - t.YP), -t.S_W).dv(468, -t.S_B[1], t.S_B[1], n(2 * t.S_B[1]), t.S_B[0]).dv(468, t.S_YW, -t.S_B[1], n(-t.S_B[1] - t.S_YW), t.S_W).dv(438, 0, t.S_Y, n(t.S_Y), t.S_W)
     p.dh(a0, a1, 400, n(a1 - a0), (t.YP, t.YP)).dh(a1, t.S_W, 400, n(t.S_W - a1), (t.YP, t.S_YW)).ref(0, -115, 250, 308, f'Ø{t.S_D:.0f}', 'start').ref(-95, 74, 205, 120, f'2 × R{t.S_R:.0f}', 'start').ref(-t.S_B[0], -t.S_B[1], 118, 440, '4 Ø18', 'start')
     c = 560; z = lambda q: c + q - t.ZG - 230; b_ = t.YP - t.S_T - t.S_N[1]
     p.pol([(z(t.ZG), t.S_Y), (z(t.ZGE), t.S_Y), (z(t.ZGE), b_), (z(t.ZG), b_)]).pol([(z(t.ZGE), t.YP), (z(t.S_Z), t.YP), (z(t.S_Z), t.YP - t.S_T), (z(t.ZGE), t.YP - t.S_T)]).pol([(z(t.ZGE), t.YP - t.S_T), (z(t.S_Z), t.YP - t.S_T), (z(t.S_Z), t.YP - t.S_T - t.S_N[2]), (z(t.PZ[0] + 15), b_), (z(t.ZGE), b_)])

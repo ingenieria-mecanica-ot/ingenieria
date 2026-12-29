@@ -45,7 +45,7 @@ SECCION = r"""\begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsi
 \fill[gray!35] (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
 \draw (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
 \draw[dashdotted] (-125,110) -- (125,110) node[right] {centro, $y_g=110$};
-\draw[|<->|] (-90,255) -- node[above] {180} (90,255); \draw[|<->|] (-83,-30) -- node[below] {166 entre ejes de almas} (83,-30); \draw[|<->|] (-150,0) -- node[left] {220} (-150,220);
+\draw[|<->|] (-90,255) -- node[above] {180} (90,255); \draw[|<->|] (-83,-30) -- node[below=2pt] {166 entre ejes de almas} (83,-30); \draw[|<->|] (-150,0) -- node[left] {220} (-150,220);
 \draw (90,223) -- (135,235) node[right] {tapa superior, 6.35}; \draw (85.4,60) -- (135,50) node[right] {alma, 4.8}; \draw (90,-3) -- (135,-15) node[right] {fondo, 6.35};
 \end{tikzpicture}\\{\small\itshape Sección del cajón, en milímetros.}\end{center}
 """
