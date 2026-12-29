@@ -1,5 +1,5 @@
 """Cartelas y ramas del carro con los momentos de extremo de las diagonales: versión rígida contra versión con G5 y G6 articuladas fuera de su plano (S-CR43).
-Reportes: Drive 10.04-Carro Redler/RISA/_Archivo/V18_en_revision (articulada: flexión fuera del plano liberada en la punta con cartela de M169 a M172, M238 y M239).
+Reportes: Drive 10.04-Carro Redler/RISA/V_Actual/V18_Piston (articulada: flexión fuera del plano liberada en la punta con cartela de M169 a M172, M238 y M239).
 Uso: python3 momentos.py "<rígida>.txt.xz" "<articulada>.txt.xz" [espesor de G6 en mm] [tapas=M14,M16] [t=espesor de las demás cartelas en mm]"""
 import sys, json
 from pathlib import Path

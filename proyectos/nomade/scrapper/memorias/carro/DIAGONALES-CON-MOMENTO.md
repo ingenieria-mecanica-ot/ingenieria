@@ -30,7 +30,7 @@ AISC 360-22 K1.4 reduce a la mitad la resistencia cuando la chapa está a menos 
 - Pared del tubo: N/Rn + M/Mn ≤ 1 (D-153), con Mn de las ecuaciones 9-32 y 9-34 del Manual AISC 15.ª.
 - Chapa y cordones: fuerza, momento en el plano, flexión de costado y torsión. Cateto según D-146: 4.75 mm sobre el tubo de 50 y 6.35 mm sobre el de 80.
 - G10, dos apoyos: el momento va como par entre ellos en la pared; los cordones toman el mayor de los dos repartos.
-- Reportes: Drive `10.04-Carro Redler\RISA\_Archivo\V18_en_revision`, versiones rígida y articulada (flexión de costado liberada en la punta con cartela de M169 a M172, M238 y M239).
+- Reportes: Drive `10.04-Carro Redler\RISA\V_Actual\V18_Piston`, versiones rígida y articulada (flexión de costado liberada en la punta con cartela de M169 a M172, M238 y M239).
 
 Para repetirlo: `python3 lib/momentos.py "<rígida>.txt.xz" "<articulada>.txt.xz" 9.53 tapas=M14,M16 [t=espesor de las demás]`.
 
@@ -38,7 +38,6 @@ Para repetirlo: `python3 lib/momentos.py "<rígida>.txt.xz" "<articulada>.txt.xz
 Entran las 43 combinaciones I, II y III de ISO 5049-1, en 54 cartelas y 78 uniones de tubo contra tubo. Quedan afuera las otras 31 combinaciones (vuelco y auxiliares); corridas como control, ningún máximo sube.
 
 ## Abierto
-1. Unión del travesaño TP1 con los largueros (59.4 kN, a 70 mm de G6): sin calcular, y un tanteo de la revisión da de 0.90 a 1.3 en la pared del larguero. La calcula el hilo del carro.
-2. Punta de las barras M129 y M130 en la placa EN1 del pivote: solo se verificó con fuerza axial. Con V18 lleva además 0.78 kN·m. Va con el rediseño del pivote.
-3. G3, G6, G7, G9, G15 y el larguero M16 pasan el 0.80 de un diseño nuevo (D-152), aunque verifican hasta 1.00.
-4. La V18 pasa a `V_Actual` cuando se cierre el carro; después se corre el puente entero otra vez.
+1. Unión del travesaño TP1 y puntas de M129 y M130 en el pivote: calculadas en el hilo del carro (`pivote-v18/`, PR 72), con su revisión independiente. Se citan acá; no se recalcularon.
+2. G3, G6, G7, G9, G15 y el larguero M16 pasan el 0.80 de un diseño nuevo (D-152), aunque verifican hasta 1.00.
+3. Memorias del carro: falta reemitirlas con estos valores.
