@@ -92,6 +92,12 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 - La fuerza no cambia de línea: no hace falta correr RISA otra vez.
 - **Falta:** pérdida interna (S-CR46), modelo de la válvula, respaldo de los pernos y EN7, EN11, EN13, y la memoria `regulacion-punta-cilindros`, que todavía describe la traba.
 
+## RISA con la testera propia (comparación del 29 dic, contra la V18)
+- Igual: ruedas a ±1250 mm, riel a la misma altura, columnas a ±612.5. Eje del cajón 8 mm más abajo (2328 contra 2336).
+- Peso: conducida 321 kg (STEP) contra 323 en RISA. Motriz 349 kg (STEP, sin reductores) + 2 × 108.5 (Lentax KL2 con motor, catálogo) = 566 contra 457: +109 kg.
+- Rigidez vertical: RISA usa un tubo 160×160×4.8 (1197 cm⁴). El cajón propio, sin pared lateral, da 3782 cm⁴: 3.2 veces. Cambia el reparto entre columnas y diagonales, y solo se sabe corriendo.
+- Propuesta: con la testera cerrada, una corrida del carro solo; el puente se decide con sus reacciones. El cilindro no obliga a correr.
+
 ## Sin verificar
 - La memoria del pivote, el travesaño, las bridas y las cartelas con la V18, y su control con IDEA StatiCa. El tramo de 70 mm entre el travesaño y el pivote es más corto que el alto del tubo: es el primero a controlar.
 - La interpretación β = 60/80 en la pared del larguero (con solo la cara plana, 0.88 con la V27): la define Fede.
