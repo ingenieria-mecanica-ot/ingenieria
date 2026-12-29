@@ -54,3 +54,12 @@ Pedido de Fede: calcular cada línea con el método de su catálogo y dar el mod
 - Los nombres de los DXF siguen el catálogo F, pág. 62: HB5 es la posición con brida; HB3, la misma sin brida.
 - Main integrado (PR 60 y 67). `numeros.py` pasa a leer RISA V26; los usos no cambian en las cifras informadas.
 - Con el margen de 0.80 para lo nuevo (normas §6.9, D-152) hay que rever: rodamiento 22213 (0.87 con KL2) y B2-110 i 50 con motor 90 (0.86). El B2-110 pasa a i 40 con motor 100 L de 3 HP (0.72, 35 rpm, 45 Hz).
+
+## Eje macizo clavado en la rueda (28 dic, 22 h ART; concepto, sin revisión independiente)
+Pedido de Fede: clavar el eje macizo del reductor en la rueda, sin tacos de goma, con bulones. Pasó el catálogo de testeros de GH Cranes como guía.
+- GH (pág. 3): «Las ruedas, sobre las que van instalados los rodamientos, son de doble pestaña, con motoreductores de ataque directo, por medio de eje estriado». Es el mismo principio. En los cabezales de pórtico (pág. 7) el reductor se toma con una varilla abulonada a la viga.
+- Geometría: `cabezal_macizo.py`. Rueda Ø200 con cubo de una pieza, dos 22216 sobre el cubo, eje Ø50 × 100 del KL2 con chaveta 14 × 9 y tornillo M16. Planchuela 50 × 12.7 con un M16 en cada punta. Salen el eje propio, la chaveta de la rueda, la repisa y los tacos.
+- Cálculo: `numeros_macizo.py`. Más justos: rodamiento 0.80, pared sobre la ranura 0.80 (chapa de 19.05; con 12.7 no verifica, 237 contra 211.5 MPa) y chaveta 0.75 con la rueda patinando.
+- Vistas: `vistas_macizo.py` y `lamina_macizo.py`. La rueda sale por la punta y el reductor hacia afuera, sin choques (KL2 esquemático).
+- Si se elige, el CAD de Lentax se baja con eje macizo y patas. Falta: fatiga del cubo, del eje y de la pared, uniones nuevas, revisión independiente.
+- El artefacto sigue mostrando el F2T3 con brida hasta que Fede elija.
