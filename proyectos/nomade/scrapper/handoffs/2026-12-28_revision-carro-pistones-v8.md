@@ -70,6 +70,14 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 - Las bridas, el fondo del canasto, EN7 y EN11 no se repitieron con la V27. EN7 y EN11 se recalculan cuando se elija el cilindro.
 - El control con la V27 no tuvo revisión independiente; el cálculo es el mismo ya revisado, con otros esfuerzos.
 
+## Opción cilindros elegida (Fede, 29 dic 10:10; D-CR35) y CAD del Rexroth
+- CAD del configurador, CDT3MP1/80/36/220, cerrado y abierto: `/mnt/project-files/scrapper/carro/cilindro-rexroth/`. Medido: 554 y 774 entre pernos; cuerpo 115 × 115; 34.5 kg; horquilla con luz de 40 y perno Ø28; ojo de 28 de ancho con perno Ø40. El modelo no está definido.
+- Entra en el CAD V8 en todo el recorrido (606.4 a 660.7), con el eje en x del EN11: luz mínima 18 mm contra la diagonal T50-07 (`carro/cilindro_rexroth_en_cad.py`, cajas envolventes; sin mangueras ni bocas).
+- El pistón va con carrera 220 y el catálogo da 210 como máximo por pandeo a 160 bar empujando: no empujar a esa presión (la bomba va limitada a 150 bar y el vínculo trabaja a tracción).
+- **La traba al costado no sirve con un cilindro de Ø80:** el cuerpo de 115 aleja las planchuelas y el perno Ø28 da 1.49 a flexión. La memoria `regulacion-punta-cilindros` no lo verificaba.
+- **Propuesta:** traba 95 mm por encima, con un M20 10.9 por punta en ovalado 22×50 (AISC tabla J3.3M; dos ovalados dan 56 mm y hacen falta 54.3). Deslizamiento 0.71 (J3-4). Cuentas y esquema: `carro/traba_separada.py`.
+- **Falta de la traba:** RISA con la línea de fuerza corrida 95 mm (cambia el brazo al pivote); EN7, EN11 y sus bulones; sección neta, bloque y fatiga; EN7 toma más momento que hoy.
+
 ## Sin verificar
 - La memoria del pivote, el travesaño, las bridas y las cartelas con la V18, y su control con IDEA StatiCa. El tramo de 70 mm entre el travesaño y el pivote es más corto que el alto del tubo: es el primero a controlar.
 - La interpretación β = 60/80 en la pared del larguero (con solo la cara plana, 0.88 con la V27): la define Fede.

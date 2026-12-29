@@ -193,3 +193,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 - **Testera del carro: brazo de reacción superior en la oreja (28 dic).** Verificaba, pero empuja 5,4 kN en un solo punto y de costado al eje; Fede pidió un agarre mejor. Reemplazo propuesto: brida con 4 bujes de goma.
 - **Pivote inferior del carro con placas gruesas: 25.4 mm (D-CR19) o EN2 de 28.58 mm (28 dic).** Rechazadas por Fede: no es posible ese espesor ahí. Compensaban un empuje de 51 kN que aparece porque falta una barra entre los pivotes.
 - **Tubos 80×80 del carro en 4.75 mm (29 dic).** Fede eligió dejarlos en 6.35 (D-CR32). Eran 24 tubos y 55 kg de ahorro; no se corrió en RISA.
+- **Carro: regulación de la punta con tensores (29 dic).** Descartada por ahora por Fede (D-CR35). No verificaba con la corrida V16 (uso máximo de barra 1.03); con el carro V18 dentro del puente (V27) da 0.92.

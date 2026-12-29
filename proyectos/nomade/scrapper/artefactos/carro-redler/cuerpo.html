@@ -43,11 +43,11 @@
 <tr><td>Bridas BR1-G (10)</td><td>15.88 mm</td><td>12.7 mm (½″) F-24</td><td class="n">0.72</td><td>Verifica; ahorra 8.7 kg</td></tr>
 <tr><td>Bases roscadas BR1-UT de la testera (10)</td><td>28.58 y 22.23 mm</td><td>22.23 mm (⅞″) y 15.88 mm (⅝″) F-36</td><td class="n">0.07</td><td>Verifica; ahorra 18 kg. Se define con la testera nueva</td></tr>
 <tr><td>Fondo del canasto, CP2</td><td>6.35 mm</td><td>4.76 mm (3⁄16″) F-24</td><td class="n">0.45</td><td>Verifica; ahorra 9.6 kg</td></tr>
-<tr><td>Agarre superior</td><td>Sin traba mecánica</td><td>2 planchuelas 2½″ × ½″ por lado, con M20 en agujeros ovalados</td><td class="n">0.58</td><td>Aceptado; faltan medidas del cilindro</td></tr>
-<tr><td>EN7, EN11 y EN13</td><td>Para perno Ø25, del Moro 70008</td><td>No cortar hasta tener el plano del cilindro 80/36/220</td><td class="n">–</td><td>Aceptado</td></tr>
+<tr><td>Agarre superior: traba mecánica (2)</td><td>Sin traba en el CAD</td><td>Dos planchuelas 2½″ × ½″ por lado, separadas del cilindro, con un M20 10.9 en agujero ovalado de 22 × 50 en cada punta</td><td class="n">0.71</td><td>Propuesta; falta correr RISA con la traba en ese lugar</td></tr>
+<tr><td>EN7, EN11 y EN13</td><td>Para perno Ø25, del Moro 70008</td><td>No cortar hasta elegir el cilindro. Crecen para tomar la traba</td><td class="n">–</td><td>Sin definir</td></tr>
 <tr><td>Bastidor central del redler</td><td>4 rodillos repetidos, unos 51 kg</td><td>Quitar los repetidos</td><td class="n">–</td><td>Aceptado</td></tr>
 </tbody></table></div>
-<p class="small">El uso es la relación entre la carga y la resistencia: más de 1 no verifica. El de la traba está calculado con la ISO 5049-1 y las cargas de la V14; falta el control por AISC 360-22 y no cubre los agujeros ovalados. El de las bases es el de la rosca.</p>
+<p class="small">El uso es la relación entre la carga y la resistencia: más de 1 no verifica. El de la traba es el deslizamiento del M20 con la fuerza de la V27 en la línea del cilindro. El de las bases es el de la rosca.</p>
 
 <h2 id="pivote">Pivote inferior: por qué cambia</h2>
 <p>Las dos diagonales 80×80 que bajan de los pivotes a las ruedas empujan los pivotes hacia adentro. No hay ninguna barra entre ellos, así que el redler aguanta ese empuje: hasta 51 kN de costado sobre cada placa EN2. Con el travesaño, las corridas V18 y V27 lo confirman: el tubo toma hasta 60 kN de compresión y a las placas les quedan 6 kN como máximo. A cambio, los largueros pasan de 0.66 a 0.85 dentro del puente.</p>
@@ -65,9 +65,13 @@
 <div class="tbl"><table><tbody>
 <tr><td>Regulación de la punta</td><td class="n">±65 mm</td></tr>
 <tr><td>Largo del vínculo entre pernos, a media altura</td><td class="n">633.6 mm</td></tr>
-<tr><td>Fuerza en cada vínculo, con el factor de carga (V16)</td><td class="n">26.3 a 58.6 kN, siempre a tracción</td></tr>
+<tr><td>Fuerza en cada vínculo, con el factor de carga (V16 y V27)</td><td class="n">26.3 a 60.7 kN, siempre a tracción</td></tr>
 <tr><td>Cilindro pedido a proveedores</td><td class="n">80/36/220 mm, 45 kN tirando a 160 bar</td></tr>
+<tr><td>Candidato: Rexroth CDT3 80/36/220 (modelo sin definir)</td><td class="n">554 cerrado, 774 abierto. Entra en el carro, con 18 mm libres como mínimo</td></tr>
 </tbody></table></div>
+<h3>Traba mecánica</h3>
+<p>El cuerpo de un cilindro de Ø80 mide 115 mm de lado. Con las planchuelas al costado y en los mismos pernos, el perno Ø28 no verifica a flexión (1.49). La propuesta pone la traba 95 mm por encima, con sus propios bulones, y así no depende del cilindro que se compre.</p>
+<figure><img src="img/traba.png" alt="Traba separada del cilindro: vista de costado y cortes HOY y PROPUESTA"><figcaption>Contorno de EN11 y EN7 esquemático. Medidas en mm.</figcaption></figure>
 <h3>Secuencia en cada montaje</h3>
 <ol>
 <li>Acoplar la bomba (2), abrir las cuatro llaves (4) y aflojar los M20 de las dos trabas (7).</li>
@@ -79,13 +83,10 @@
 </ol>
 <figure><img style="max-width:640px" src="img/circuito.png" alt="Circuito hidráulico con los dos cilindros en paralelo, bloqueos, llaves y bomba de mano"><figcaption>Circuito mientras se regula. Rojo: presión. Azul: retorno al depósito. 5: bloqueo de cada cilindro. 6: cilindro.</figcaption></figure>
 
-<h2 id="tensores">La otra opción: tensores</h2>
-<p>El CAD V8 y los cambios de esta página son de la opción pistones. Con la corrida V16, la de tensores no verifica: uso máximo de barra 1.03. Quedaría pendiente un refuerzo si se la eligiera.</p>
-
 <h2 id="falta">Qué falta para liberar</h2>
 <ol>
 <li>Hacer la memoria y el control con IDEA StatiCa del pivote, el travesaño, las placas y las cartelas.</li>
-<li>Recibir el plano del cilindro y cerrar EN7, EN11, EN13 y la traba.</li>
+<li>Correr RISA con la traba separada, elegir el cilindro y cerrar EN7, EN11, EN13 y la traba.</li>
 <li>Confirmar con el fabricante la placa del redler donde se abulona el carro.</li>
 <li>Definir dónde va la bomba de mano: la propuesta es una plataforma lateral de 390 × 340 mm.</li>
 <li>Colocar en el CAD las tapas de los tubos, las soldaduras y los bulones.</li>
