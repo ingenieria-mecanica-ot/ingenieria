@@ -8,7 +8,7 @@
 - Artefacto del carro actualizado.
 
 **Abierto**
-1. Fede: si se sacan los 4 rodillos repetidos del redler, que es de terceros.
+1. (Cerrado, D-CR47: se sacan los 4 rodillos repetidos del redler.)
 2. Fede: modelo de cilindro, material del perno Ø28 (S-CR63) y luz mínima de la punta sobre el piso.
 3. Recalcular cartelas y bridas del carro dentro del puente con la V28 al reemitir las memorias; control con IDEA StatiCa.
 4. Comparar el STEP nuevo de SolidWorks, en 539 y 639 mm, contra esta lista y contra RISA.

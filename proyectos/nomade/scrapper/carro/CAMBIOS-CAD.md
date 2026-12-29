@@ -77,7 +77,7 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 | Puntas abiertas de los dos tubos 80×80 traseros, en la cartela G15 | Abiertas | **Tapa colocada**, soldada en todo el borde |
 
 ## 6. Redler
-En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg). **Falta el visto bueno de Fede:** el redler es de terceros.
+En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg). Aprobado por Fede (D-CR47); no cambia nada más del redler, que es de terceros.
 
 ## 7. Falta colocar en el CAD
 Las soldaduras y los bulones de las bridas y de los agarres.
