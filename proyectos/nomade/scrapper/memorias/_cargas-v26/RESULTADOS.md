@@ -85,7 +85,7 @@ Valores: uso máximo del chequeo de RISA (AISC, con φ) de las 7 posiciones, y l
 
 1. **Puente:** verifica; el mayor uso es 0.80 (riel HEB 120, M428). Sin momentos en las diagonales sube a 0.81, y la fuerza axial máxima de cada diagonal cambia entre −3 y +5 % (barras con más de 15 kN).
 2. **Carro de pistones:** verifica, 0.75 dentro del puente. Sin momentos en las diagonales no verifica: la columna 50×50 llega a 1.50. Sus uniones tienen que transmitir momento. Por qué, en el carro solo (M79, columna de 700 mm, combinación III-5a, la de mayor uso): el axil casi no cambia (15.0 a 14.5 kN) y lo que crece es el corte (0.76 a 2.85 kN), la flexión (0.47 a 1.54 kN·m, resultante) y la torsión (0.09 a 0.48 kN·m), que las cinco diagonales 50×50 del nudo N61 dejan de tomar. Uso 0.43 = axil 0.08 + flexión 0.36; uso 1.45 = axil 0.15 + flexión 1.16 + corte y torsión 0.14 (RISA pasa de H1-1b a H3-6).
-   **Consecuencia abierta:** las memorias de nudos del carro (Rev. 0 y 1) anulan los momentos de punta de las diagonales por D-107, que se decidió para el puente. En el carro ese criterio no queda respaldado por esta prueba: al reemitirlas hay que verificar esas uniones con los momentos de la V16 y la V26, a resistencia y a fatiga.
+   **Consecuencia abierta:** las memorias de nudos del carro (Rev. 0 y 1) anulan los momentos de punta de las diagonales por D-107, que se decidió para el puente. En el carro ese criterio no queda respaldado por esta prueba: al reemitirlas hay que verificar esas uniones con los momentos de la V16 y la V26, a resistencia y a fatiga. Hecho con la V18: `../carro/DIAGONALES-CON-MOMENTO.md`.
 3. **Carro de tensores:** no verifica: el refuerzo 80×80×6.35 (M490) da 1.03 en la posición IZQUIERDA, combinación 66.
 
 ## Fuera de estas corridas

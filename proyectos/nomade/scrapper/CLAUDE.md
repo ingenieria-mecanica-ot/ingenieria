@@ -35,7 +35,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - **Factores, desglosados en cada verificación.** Cada uno se aplica una sola vez (detalle y ejemplo: `reglas.md` de la skill `verificacion-analitica`, «Factores»):
   1. Carga: RISA ya trae el ν de la ISO (1.50 / 1.33 / 1.20 en los casos I / II / III). No hay factores LRFD de carga (1.2D/1.6L) ni cargas nocionales. Se muestra el valor ×ν y el valor sin ν.
   2. Análisis: RISA corre con el Método de Análisis Directo de la AISC (rigidez 0.8·EA y 0.8·τb·EI). No es un margen de seguridad; se declara (S-U08).
-  3. Espesor de los tubos, 0.93·t: RISA V26 y V16 ya lo traen en las barras y no se corrige otra vez (D-154). En las uniones lo pone el cálculo en la pared del tubo. No va en chapas, HEB, UPN ni bulones.
+  3. Espesor de los tubos, 0.93·t: RISA, desde V26 (puente) y V16 (carro), ya lo trae en las barras y no se corrige otra vez (D-154). En las uniones lo pone el cálculo en la pared del tubo. No va en chapas, HEB, UPN ni bulones.
   4. Resistencia (decide AISC 360-22): esfuerzo ×ν contra φ·Rn. IDEA StatiCa ya aplica φ.
   5. Control ISO 5049-1: esfuerzo ×ν contra la resistencia sin dividir (Rp0,2, o tabla ISO × ν). Nunca ×ν contra σa = Rp0,2/ν, porque contaría ν dos veces.
   6. A fatiga no va ν ni φ: el rango sale del caso I dividido por 1.50.
@@ -51,7 +51,7 @@ Planta de acopio de arena para fracking (Notion: "Proyecto NOMADE - Nexa"). Tien
 - Esquemas 2D (normas §8.4, D-74): tipo plano en LaTeX con `shigley-tikz.sty` (vista y corte acotados, cotas desde bordes de pieza, estilo Shigley). Soldaduras dibujadas en su rincón real y **siempre acotadas con símbolo ISO 2553** (sistema A: cateto z, lado de la flecha / lado opuesto, todo alrededor). Rótulos con el texto del lado opuesto a la flecha: ninguna línea cruza un texto. Antes de diseñar una unión soldada, ubicar las chapas según cómo se suelda: todo filete en un rincón real y accesible.
 
 ## Fuentes de datos
-- **Corridas RISA vigentes (D-154, D-TR70): V26 para el puente y la traslación, V16 para el carro solo.** La V18 del carro (travesaño y 50×50 de 4.75) está en revisión y reemplaza a la V16 cuando cierre el carro; los cambios propuestos ya se calculan con ella. Rutas en `ESTADO.md` §0; resultados en `memorias/_cargas-v26/RESULTADOS.md`. Las memorias del puente (V23) y del carro (V15) se reemiten una sola vez con estas corridas (D-151). Toda corrida anterior es antecedente: no se usa en cálculos nuevos.
+- **Corridas RISA vigentes (D-156): V27 para el puente y la traslación, V18 Articulada para el carro solo.** Rutas en `ESTADO.md` §0; resultados en `memorias/_cargas-v27/RESULTADOS.md`. Las memorias del puente (V23) y del carro (V15) se reemiten una sola vez con estas corridas (D-151). Toda corrida anterior es antecedente: no se usa en cálculos nuevos.
 - Las corridas anteriores a V26 y V16 usaban el espesor nominal de los tubos. Solo en las memorias que siguen con ellas vale el recálculo con 0.93·t (`memorias/puente/barras/calc.py`).
 - Lo de RISA y de IDEA StatiCa sale de la carpeta de Drive `10.03-Scrapper\RISA` (D-47); contrapeso de 35 kN (D-67). `datos-risa/V19*` queda en el repo como antecedente.
 - Método: analítico por norma con los esfuerzos de RISA tal cual, sin modelos propios (D-46). Clase de fatiga: se determina por el funcionamiento del equipo, no se supone (D-49). Estructura del reporte: ver su `README.md` (supuesto S-033).
