@@ -64,7 +64,7 @@ Cada modelo se calculó dos veces: sin y con los momentos de RISA en las puntas 
 
 ² La fuerza entra por un tramo macizo auxiliar, que no existe en la obra. Se informa el mayor cordón real. Sin momentos, en el tramo auxiliar están la mayor deformación plástica (4.83 % en NC-17 y 95.5 % en NC-14) y el cordón más cargado (82.5 % y 117.6 %). En NC-14, IDEA aplica el 87.5 % de la carga sin momentos y el 43.0 % con momentos. En los dos casos el tramo auxiliar pasa el límite de 5 % y las piezas reales quedan por debajo (3.8 % la mayor), así que ese porcentaje no mide la capacidad del nudo. Que no verifica lo da la memoria.
 
-³ Con momentos, el pistón entra a 8.5 mm del plano de la placa, la medida del CAD (D-CR21, a confirmar). Con el desfase de 38 mm que tiene la barra en RISA, la placa llega a 9.87 % y el cordón más cargado a 126.8 %: no verificaría. Los momentos de las demás barras se dejan como en RISA, que sí incluyen ese desfase; la barra apoyada del modelo toma la diferencia (`excentricidad_nc17.py`).
+³ Con momentos, el pistón entra a 8.5 mm del plano de la placa, la medida del CAD (D-CR21, confirmado el 29 dic). Con el desfase de 38 mm que tiene la barra en RISA, la placa llega a 9.87 % y el cordón más cargado a 126.8 %: no verificaría. Los momentos de las demás barras se dejan como en RISA, que sí incluyen ese desfase; la barra apoyada del modelo toma la diferencia (`excentricidad_nc17.py`).
 
 **Control de armado:** en los 37 modelos se comparó el largo de cada cordón con el del borde de su chapa (`auditar.py`). Quedan cortos solo los de borde en contacto parcial, varios ya así en los modelos originales.
 
