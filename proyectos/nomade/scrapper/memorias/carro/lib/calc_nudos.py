@@ -1,5 +1,5 @@
 """Nudos soldados del carro del redler: resistencia (AISC 360-22) y fatiga (AISC 360-22 ap. 3, ISO 5049-1 de control).
-Geometría: STEP V8 (24 dic 2026), extraída por geo.py. Demanda: RISA V16 Pistones, tal como sale del reporte.
+Geometría: STEP V8 (24 dic 2026), extraída por geo.py. Demanda: RISA V18 Pistones, tal como sale del reporte.
 Uso: python3 calc_nudos.py [filete50 filete80]   -> nudos.json"""
 import sys, json, pickle, collections
 from pathlib import Path
@@ -7,9 +7,9 @@ import numpy as np
 AQ = Path(__file__).resolve().parent; PU = AQ.parents[1] / 'puente'
 sys.path[:0] = [str(AQ), str(PU / 'lib'), str(PU)]
 import base as B
-B.PERFIL['50X50X3.2'] = (50, 3.2)
-B.SEC['50X50X3.2'] = B.tubo(50, B.K_T * 3.2); B.SEC_NOM['50X50X3.2'] = B.tubo(50, 3.2)
-B.SHAPE.update({'2_Columna 50X50 Redler': '50X50X3.2', '2_Refuerzo 50x50 Redler': '50X50X3.2', '2_Columna 80x80 Redler': '80X80X6.35', '2_Refuerzo 80x80 Redler': '80X80X6.35'})
+B.PERFIL['50X50X4.75'] = (50, 4.75)
+B.SEC['50X50X4.75'] = B.tubo(50, B.K_T * 4.75); B.SEC_NOM['50X50X4.75'] = B.tubo(50, 4.75)
+B.SHAPE.update({'2_Columna 50X50 Redler': '50X50X4.75', '2_Refuerzo 50x50 Redler': '50X50X4.75', '2_Columna 80x80 Redler': '80X80X6.35', '2_Refuerzo 80x80 Redler': '80X80X6.35'})
 import verif as V, nudo as ND, tubos as TU
 from cartela import Cartela
 import risa
@@ -25,7 +25,7 @@ def ejes(d, m):
     else: z = np.cross(x, Zv); z /= np.linalg.norm(z)
     y = np.cross(z, x); b = np.radians(BETA.get(m, 0)); return x, y * np.cos(b) + z * np.sin(b), z * np.cos(b) - y * np.sin(b), L
 ND.ejes = ejes
-W50, W80 = 3.0, 5.0                      # cateto de los filetes sobre tubo de 50×50×3,2 y sobre tubo de 80×80×6,35
+W50, W80 = 4.75, 6.35                   # cateto igual al espesor de la pieza más delgada (D-146), sobre tubo de 50×50×4.75 y de 80×80×6.35
 TAPAS = False                            # True: extremos libres de tubo cerrados con tapa soldada en todo el borde (comentario K1.4)
 NERV_G10 = 36.8 + 6.35 + 13.0             # largo de la huella chapa + nervios sobre M182, medido en el STEP (dentro del tubo)
 def cat_filete(b): return W50 if b == 50 else W80
@@ -125,12 +125,12 @@ def eval_cartela(M, c, b, g, lc, cs):
     r['chapa junto al filete del tubo'] = c.metal_base(ft['q']); q4 = .75 * .6 * c.tubo['Fu'] * c.tubo['t']
     r['pared del tubo junto al filete']['dcr'] = max(r['pared del tubo junto al filete']['dcr'], ft['q'] / q4)      # pico del grupo, un plano por filete (J4.2)
     for k, s in enumerate(c.ap):
-        tb = B.PERFIL['80X80X6.35' if s['B'] == 80 else '50X50X3.2'][1] * B.K_T; h = cat_filete(s['B']); cual = 'bc'[k]
+        tb = B.PERFIL['80X80X6.35' if s['B'] == 80 else '50X50X4.75'][1] * B.K_T; h = cat_filete(s['B']); cual = 'bc'[k]
         if not c.uni: f = c.interfaz(cual, ac, h, cs); bo = c.borde(cual, f)['dcr'] + flex_op(c, f['M'][0 if cual == 'b' else 1] * 1e6, f['l']) + tors(c, f['M'][1 if cual == 'b' else 0] * 1e6, f['l'])
         else: f = borde_unico(c, ac, h, cs); bo = f['borde']
         nm = f"apoyo en {s['barra']}"
         r[f'filetes, {nm}'] = f; r[f'borde de la chapa, {nm}'] = dict(dcr=bo); r[f'pared junto al filete, {nm}'] = c.metal_base(f['qpk'], dict(t=tb, Fu=B.FU_TUBO))
-        R = abs(f['Rs'][k]) if c.uni else abs(f['F'][1] if cual == 'b' else f['F'][0]) * 1e3; lg = c.segs[k][1] - c.segs[k][0] if c.uni else (c.lb, c.lc)[k]; fop = max([fcomp(M.sec(lc, m, n), B.SEC['80X80X6.35' if s['B'] == 80 else '50X50X3.2']) for m, n in s['barras_nodo']] + [0])
+        R = abs(f['Rs'][k]) if c.uni else abs(f['F'][1] if cual == 'b' else f['F'][0]) * 1e3; lg = c.segs[k][1] - c.segs[k][0] if c.uni else (c.lb, c.lc)[k]; fop = max([fcomp(M.sec(lc, m, n), B.SEC['80X80X6.35' if s['B'] == 80 else '50X50X4.75']) for m, n in s['barras_nodo']] + [0])
         if g['pieza'] == 'G10' and s['trans']:                 # con sus dos nervios la huella sobre M182 es un rectángulo de 30 × (37 + 6 + 17) mm
             w = V.pared_T(R, 0, 0, s['B'], tb, B.FY_TUBO, lg, NERV_G10, c.t, c.Fy, 90.0, fop); w['dcr'] = R / (w['lim']['Pcara'][0]); hue = (lg, NERV_G10)
         else:

@@ -1,5 +1,5 @@
 """Fatiga de los nudos del carro: AISC 360-22 ap. 3 rige, ISO 5049-1 §7 de control (criterio D-122, D-123).
-Estados: caso I (LC 4 a 13 de RISA V16) ÷ 1,5. Con el carro excavando el rango se repite en cada pasada: n = 1,2e6 (D-125).
+Estados: caso I (LC 4 a 13 de RISA V18) ÷ 1,5. Con el carro excavando el rango se repite en cada pasada: n = 1,2e6 (D-125).
 Uso: python3 fatiga_carro.py -> /tmp/n24/fat.pkl"""
 import sys, json, pickle, collections
 import numpy as np
