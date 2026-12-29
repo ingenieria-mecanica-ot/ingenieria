@@ -1,6 +1,6 @@
 # Fatiga de uniones: procedimiento
 
-Rev. 0 · 22 dic 2026. Complemento de la skill `verificacion-analitica`. Se usa **después** de cerrar la resistencia.
+Rev. 0 · 22 dic 2026. Complemento de la skill `verificacion-uniones`. Se usa **después** de cerrar la resistencia.
 
 Qué norma rige la fatiga, y si otra va como control, lo fija el `CLAUDE.md` del subproyecto. Acá está el procedimiento y cómo lo pide cada norma. Lecturas: ANSI/AISC 360-22, Apéndice 3 con las figuras de la tabla A-3.1; ISO 5049-1:1994 §7.
 

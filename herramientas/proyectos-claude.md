@@ -32,7 +32,7 @@ Reglas que no se negocian:
 6. Revisión independiente antes de emitir (agente revisor-independiente).
 7. Todo problema se entrega con propuestas simples. Una memoria por nudo, sistema, equipo o pieza.
 
-Plugins: ingenieria (inicio-tarea, handoff, lectura-normas, memoria-calculo, verificacion-analitica, simulacion-fea-cfd, estudio-alternativas, artefacto-ingenieria, solidworks-diseno-jerarquico, solidworks-macros-tablas), solidworks-estructural, fea-uniones e idea-statica-uniones. Al cierre se informan las skills usadas.
+Plugins: ingenieria (inicio-tarea, handoff, lectura-normas, memoria-calculo, verificacion-uniones, verificacion-piezas, calculo-mecanismos, simulacion-fea-cfd, estudio-alternativas, artefacto-ingenieria, solidworks-diseno-jerarquico, solidworks-macros-tablas), solidworks-estructural, fea-uniones e idea-statica-uniones. Al cierre se informan las skills usadas.
 
 Archivos de trabajo (CAD, RISA, IDEA StatiCa, STEP, PDF, bibliografía): Google Drive. El repo guarda el registro, las memorias y la fuente de los artefactos.
 
