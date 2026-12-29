@@ -52,3 +52,5 @@ Pedido de Fede: calcular cada línea con el método de su catálogo y dar el mod
 - El B2-150 deja de hacer falta: sale el B2-110, que admite motor 90 con i 50, 60 u 80 (pág. 7).
 - Rueda directa sobre eje macizo: solo el C5T la soporta (5840 contra unos 4920 daN), con 385 kg y 10 HP.
 - Los nombres de los DXF siguen el catálogo F, pág. 62: HB5 es la posición con brida; HB3, la misma sin brida.
+- Main integrado (PR 60 y 67). `numeros.py` pasa a leer RISA V26; los usos no cambian en las cifras informadas.
+- Con el margen de 0.80 para lo nuevo (normas §6.9, D-152) hay que rever: rodamiento 22213 (0.87 con KL2) y B2-110 i 50 con motor 90 (0.86). El B2-110 pasa a i 40 con motor 100 L de 3 HP (0.72, 35 rpm, 45 Hz).
