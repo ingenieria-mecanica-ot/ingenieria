@@ -21,13 +21,14 @@
 
 Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible usar una placa de 28.58 milímetros de espesor ahí».
 
-## Pivote: travesaño entre los dos pivotes (propuesta, espera a Fede)
+## Pivote: travesaño entre los dos pivotes (aceptado, D-CR31)
 - **Causa del 5.43:** las diagonales 80×80 empujan los pivotes hacia adentro (23 a 51 kN) y no hay barra entre ellos; el redler hace de puntal y ese empuje dobla EN2.
-- **Propuesta:** tubo 50×50×3.2 de 1145 mm entre las caras interiores de los largueros, 70 mm detrás del eje del perno. EN2 19.05 F-36 sin EN3, EN4 ni EN14; EN1 sigue en 15.88 F-24; perno Ø50 soldado a EN2 con unos 5 mm de juego axial.
+- **Propuesta:** tubo 50×50×3.2 de 1145 mm entre las caras interiores de los largueros, 70 mm detrás del eje del perno. EN2 15.88 F-36 sin EN3, EN4 ni EN14; EN1 12.7 F-24 (se afina por adentro); perno Ø40 soldado a EN2, arandela Ø60×3.2 entre placas y disco Ø60×6.35 soldado en la punta, con 6 mm de juego y sin carga. Espesores optimizados por pedido de Fede (28 dic 23:55: «Hay que reducir el costo que sea posible»).
 - **RISA V17 Piston** (V16 más el travesaño TP1; `carro/v17_desde_v16.py`; corrida en DESKTOP-4L9MS8T con permiso de Fede, 0 errores, 74 combinaciones; la V16 no se tocó). El empuje sobre los pivotes baja de 51 a 6.1 kN; TP1 toma 26.8 a 59.1 kN de compresión.
 - **Usos de barra V17:** M14 0.805 (era 0.664), M16 0.788 (0.649), TP1 0.788, M207 y M223 0.745. M14 supera por 0.005 el 0.80 de los diseños nuevos; verifica hasta 1.00.
-- **Pivote con la V17** (`memorias/carro/pivote-v17/pivote_v17.py`): bulones 0.62, EN2 0.61, EN1 0.58, perno 0.44.
-- **Falta:** fatiga del pivote, soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
+- **Pivote con la V17** (`memorias/carro/pivote-v17/pivote_v17.py`): resistencia: bulones 0.62, EN2 0.78, EN1 0.66, perno 0.78, cordón del perno 0.59. Fatiga (AISC 360-22 ap. 3): EN1 0.80, EN2 0.49, perno 0.28, bulones 0.07. El empuje lateral va por contacto en un solo sentido por pivote; con tuerca en los dos sentidos EN1 no daría a fatiga (0.88 en 15.88, 1.30 en 12.7). EN2 en F-24 da 1.33.
+- **Otros espesores revisados:** cartelas G de 6.35 a 4.76 ahorra unos 10 kg y agrega un espesor: no conviene. Tubos 80×80: RISA V18 (`carro/v18_desde_v17.py`), 24 tubos de 6.35 a 4.75, los largueros M14 y M16 quedan; 55 de 246 kg. Sin correr.
+- **Falta:** soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
 ## Sin verificar

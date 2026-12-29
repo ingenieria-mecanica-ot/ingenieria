@@ -52,15 +52,15 @@ def pivote(p, ox, prop):
         p.rotulo('EN2 15.88\\\\uso 5.4', (ox + 640, 765), 1.6, -0.5); p.rotulo('perno Ø40', (ox + 665, 800), 1.3, 0.2)
         p.rotulo('EN1 15.88', (ox + 612, 757), -2.3, -0.4)
     else:
-        R(604.6, 605, 15.88, 275.9, 'chapa corte inv'); R(625.4, 750.2, 19.05, 230, CN); R(609.5, 895, 15.9, 85, 'ajena')
-        R(556, 775, 88.45, 50, NUEVA); R(571, 762, 24, 76, NUEVA); R(595, 757, 4.6, 86, NUEVA)
+        R(607.7, 605, 12.7, 275.9, CN); R(625.4, 750.2, 15.88, 230, CN); R(609.5, 895, 15.9, 85, 'ajena')
+        R(592, 780, 61.3, 40, NUEVA); R(595.3, 770, 6.35, 60, NUEVA)
+        for y in (770, 820): R(622.2, y, 3.2, 10, NUEVA)
         R(500, 675, 72.5, 50, CN); p.o.append(f'\\fill[white] ({ox+499},678.2) rectangle ({ox+572.5},721.8);')
         for y in (675, 725): p.linea((ox + 500, y), (ox + 572.5, y))
         p.linea((ox + 500, 678.2), (ox + 572.5, 678.2)); p.linea((ox + 500, 721.8), (ox + 572.5, 721.8))
-        p.filete((ox + 644.45, 825), (1, 0), (0, 1), 8) if False else None
-        p.rotulo('EN2 ¾″ (19.05) F-36\\\\uso 0.61', (ox + 643, 940), 1.0, 0.5); p.rotulo('EN1 15.88, como hoy\\\\uso 0.58', (ox + 612, 757), 2.2, -0.5)
-        p.rotulo('perno Ø50, soldado a EN2', (ox + 640, 800), 1.6, 0.2)
-        p.rotulo('tuerca y arandela,\\\\con unos 5 de juego', (ox + 580, 838), -1.0, 1.3); p.rotulo('travesaño 50×50×3.2,\\\\soldado al larguero', (ox + 520, 675), -0.3, -1.0)
+        p.rotulo('EN2 15.88 F-36,\\\\sin nervios, uso 0.78', (ox + 641, 940), 1.0, 0.5); p.rotulo('EN1 12.7 F-24\\\\uso 0.80', (ox + 616, 757), 2.0, -0.5)
+        p.rotulo('perno Ø40, soldado a EN2', (ox + 640, 800), 1.6, 0.2)
+        p.rotulo('disco Ø60×6.35 soldado,\\\\6 de juego: no toma carga', (ox + 598, 829), -1.6, 1.3); p.rotulo('arandela Ø60×3.2', (ox + 623.8, 829), 2.0, 0.5); p.rotulo('travesaño 50×50×3.2,\\\\soldado al larguero', (ox + 520, 675), -0.3, -1.0)
     p.rotulo('larguero 80×80×6.35', (ox + 650, 675), 1.6, -0.7); p.rotulo('placa del redler', (ox + 617, 970), -1.3, 0.6)
 
 a = P('travesano_portico', 4.6)

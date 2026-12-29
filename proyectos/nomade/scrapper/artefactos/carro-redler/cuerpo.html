@@ -4,12 +4,12 @@
 <h1>Carro del redler, opción pistones</h1>
 <div class="sub">CAD V8 del 28/12/2026 · RISA V17 (V16 más el travesaño) · Cargas ISO 5049-1, resistencia y fatiga AISC 360-22 · Actualizado el 28/12/2026</div>
 </header>
-<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · El carro no está liberado para fabricar. El travesaño y el pivote nuevos verifican a resistencia con la corrida V17; faltan la fatiga y la revisión independiente.</p>
+<p class="averif" role="note"><b>CONTIENE SUPUESTOS A VERIFICAR</b> · El carro no está liberado para fabricar. El travesaño y el pivote nuevos verifican con la corrida V17; faltan la soldadura del travesaño y la revisión independiente.</p>
 
 <h2 id="estado">Estado</h2>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>Cómo está</th><th>Qué falta</th></tr></thead><tbody>
 <tr><td>Barras de la estructura</td><td>Verifican con el travesaño. Uso máximo 0.81 en el larguero 80×80 derecho (M14), combinación III-5a; sin el travesaño daba 0.66</td><td>Nada en resistencia</td></tr>
-<tr><td>Pivote inferior</td><td>No verifica como está en el CAD. El rediseño verifica a resistencia, uso máximo 0.62</td><td>Fatiga y soldadura del travesaño</td></tr>
+<tr><td>Pivote inferior</td><td>No verifica como está en el CAD. El rediseño verifica a resistencia (0.78) y a fatiga (0.80)</td><td>Soldadura del travesaño</td></tr>
 <tr><td>Uniones</td><td>Calculadas con la corrida anterior (V15)</td><td>Rehacer con las cargas vigentes y los momentos de las diagonales</td></tr>
 <tr><td>Regulación</td><td>Un cilindro y una traba mecánica por lado</td><td>Plano del cilindro</td></tr>
 <tr><td>Rueda del lado del contrapeso</td><td>Se despega con 2.6 kN en el caso extremo de vuelco (VU-III5a), incluido el factor de carga</td><td>La toma la garra antivuelco</td></tr>
@@ -30,9 +30,10 @@
 
 <h2 id="cambios">Cambios propuestos</h2>
 <div class="tbl"><table><thead><tr><th>Dónde</th><th>HOY</th><th>PROPUESTA</th><th>Uso</th><th>Estado</th></tr></thead><tbody>
-<tr><td>Entre los dos pivotes inferiores</td><td>Sin barra: el redler hace de puntal</td><td>Travesaño, tubo 50×50×3.2 de 1145 mm</td><td class="n">0.79</td><td>Verifica en RISA V17</td></tr>
-<tr><td>Placa EN2 del pivote (2)</td><td>15.88 mm F-24, uso 5.4</td><td>19.05 mm (¾″) F-36</td><td class="n">0.61</td><td>Verifica; falta fatiga</td></tr>
-<tr><td>Perno del pivote (2)</td><td>Ø40 suelto</td><td>Ø50 soldado a EN2, con tuerca y unos 5 mm de juego</td><td class="n">0.44</td><td>Verifica; falta fatiga</td></tr>
+<tr><td>Entre los dos pivotes inferiores</td><td>Sin barra: el redler hace de puntal</td><td>Travesaño, tubo 50×50×3.2 de 1145 mm</td><td class="n">0.79</td><td>Aceptado; verifica en RISA V17</td></tr>
+<tr><td>Placa EN2 del pivote (2)</td><td>15.88 mm F-24, uso 5.4</td><td>15.88 mm (⅝″) F-36, mismo contorno</td><td class="n">0.78</td><td>Verifica</td></tr>
+<tr><td>Placa EN1 del pivote (2)</td><td>15.88 mm F-24</td><td>12.7 mm (½″) F-24, mismo contorno</td><td class="n">0.80</td><td>Verifica; gobierna la fatiga</td></tr>
+<tr><td>Perno del pivote (2)</td><td>Ø40 suelto</td><td>Ø40 soldado a EN2, con una arandela y un disco soldado en la punta. Sin rosca ni tuerca</td><td class="n">0.78</td><td>Verifica</td></tr>
 <tr><td>EN3, taco EN4 y nervios EN14</td><td>Colocados</td><td>Salen</td><td class="n">–</td><td>EN2 verifica sin ellos</td></tr>
 <tr><td>Cartela G6, diagonal con larguero (4)</td><td>6.35 mm, uso 1.01 a fatiga</td><td>9.53 mm (⅜″)</td><td class="n">0.46</td><td>Aceptado</td></tr>
 <tr><td>Agarre superior</td><td>Sin traba mecánica</td><td>2 planchuelas 2½″ × ½″ por lado, con M20 en agujeros ovalados</td><td class="n">0.58</td><td>Aceptado; faltan medidas del cilindro</td></tr>
@@ -43,11 +44,13 @@
 
 <h2 id="pivote">Pivote inferior: por qué cambia</h2>
 <p>Las dos diagonales 80×80 que bajan de los pivotes a las ruedas empujan los pivotes hacia adentro. No hay ninguna barra entre ellos, así que el redler aguanta ese empuje: hasta 51 kN de costado sobre cada placa EN2. Con el travesaño, la corrida V17 lo confirma: el tubo toma hasta 59 kN de compresión y a las placas les quedan 6 kN como máximo. A cambio, los largueros pasan de 0.66 a 0.81.</p>
-<figure><img src="img/travesano.png" alt="HOY y PROPUESTA: el carro de frente con las diagonales y el travesaño, y el pivote cortado por el eje del perno"><figcaption>Lo naranja es nuevo. Cotas en mm. La tuerca es esquemática.</figcaption></figure>
+<figure><img src="img/travesano.png" alt="HOY y PROPUESTA: el carro de frente con las diagonales y el travesaño, y el pivote cortado por el eje del perno"><figcaption>Lo naranja es nuevo. Cotas en mm.</figcaption></figure>
 <ul>
 <li>El travesaño va soldado entre las caras interiores de los largueros, con su eje 70 mm detrás del eje del perno, hacia la torre. Ahí quedan 37 mm libres contra el redler en toda la regulación.</li>
-<li>La placa EN1 del carro queda en 15.88 mm F-24, con uso 0.58. No cambia la ranura del larguero.</li>
-<li>El juego del perno a lo largo de su eje evita que vuelva a tomar el empuje.</li>
+<li>La cara exterior de EN1 queda donde está; se afina por adentro. La ranura del larguero pasa al espesor nuevo.</li>
+<li>Entre EN1 y EN2 va una arandela Ø60×3.2, que deja unos 2 mm de juego. El empuje lateral del redler, hasta 6 kN, lo toma por contacto un pivote o el otro.</li>
+<li>El disco de la punta del perno queda a 6 mm de EN1. Solo evita que el perno se salga y no toma carga.</li>
+<li>Para desmontar el redler se sacan los 4 M20 de cada EN2. EN2 y el perno quedan en el carro.</li>
 </ul>
 
 <h2 id="regulacion">Regulación de la altura</h2>
@@ -74,7 +77,7 @@
 
 <h2 id="falta">Qué falta para liberar</h2>
 <ol>
-<li>Verificar la fatiga del pivote y la soldadura del travesaño con la corrida V17, y pasar la revisión independiente.</li>
+<li>Verificar la soldadura del travesaño al larguero y pasar la revisión independiente.</li>
 <li>Recibir el plano del cilindro y cerrar EN7, EN11, EN13 y la traba.</li>
 <li>Rehacer las uniones con las cargas vigentes. Sin los momentos de las diagonales, la columna 50×50 da 1.50.</li>
 <li>Confirmar con el fabricante la placa del redler donde se abulona el carro.</li>
