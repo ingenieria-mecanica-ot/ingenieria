@@ -47,6 +47,7 @@ El color no verifica nada. Una simulación vale cuando está escrito antes de co
 - **CAR-5** (Aprobada) La reacción de una rueda u otra carga aplicada en el nudo se incluye como una carga más. Motivo: En los nudos del riel la rueda del carro cae sobre el nudo en dos posiciones. Fuente: Puente, NS-1 y NS-10.
 - **CAR-6** (Aprobada) Si la memoria anula momentos de extremo, el nudo se combina dos veces: sin esos momentos y con todos los de RISA. Se informan los dos y el momento que queda sin equilibrar. Motivo: Es lo que más cambia el resultado. En NS-2 la chapa de la diagonal pasa de 0,32 a 0,58 a fatiga. Fuente: D-107 y D-134, que son decisiones del puente.
 - **CAR-7** (Aprobada) Con contacto o pretensado no se suman cargas unitarias. Se corre completa cada combinación que gobierna, con el pretensado aplicado antes. Motivo: El contacto abre y cierra según la carga: el resultado deja de ser proporcional. Fuente: Linealidad: solo vale sin contacto; Responsable, 28 dic 2026.
+- **CAR-8** (PROPUESTA, sin aprobar) La fricción se resuelve con multiplicadores de Lagrange (ALGO_FROT='STANDARD'), nunca penalizada. Motivo: En un bloque con 3 000 N teóricos, la penalizada dio 848 N con pasos chicos y no avisó. Fuente: Control de un bulón, 29 dic 2026: proyectos/nomade/scrapper/simulacion/control-bulon.
 
 ## Lectura
 - **LEC-1** (Regla del responsable) Antes de correr se escribe qué tensión se lee, dónde y contra qué límite. Motivo: Así el criterio no se acomoda al resultado. Fuente: Fede, 25 dic (D-144).
@@ -145,5 +146,4 @@ El color no verifica nada. Una simulación vale cuando está escrito antes de co
 ## Por definir
 - **Mallas de NS-2.** No cumplen la razón de tamaño, falta medir el área pegada de los cordones y se corrieron con cordones de 6 mm. Propuesta: Rehacer las tres con el cateto de la norma y volver a correr antes de otro nudo.
 - **Límite de sesgo.** El 0,7 de Gokhale no se cumple en 13,5 % de los tetraedros de los cordones de NS-2 ni en 7,2 % del resto. Propuesta: Mantener 0,7. Donde no se cumpla se prueba otra malla: si las lecturas cambian más de 5 %, no se acepta.
-- **Control de contacto y pretensado.** Todavía no se probaron en este entorno. Propuesta: Un caso abulonado simple con respuesta conocida, antes de la primera unión abulonada.
 - **Pared del tubo junto a una chapa, a fatiga.** En NS-2 la pared del larguero se flexiona y no hay verificación que la cubra. Propuesta: Buscar el detalle en AISC 360-22, Apéndice 3. Si no está, lo decide el responsable.
