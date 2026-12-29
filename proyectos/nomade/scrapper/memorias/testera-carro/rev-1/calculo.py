@@ -1,5 +1,5 @@
 """Cuentas de la testera propia (testera.py). Uso: python3 calculo.py. Sin memoria emitida: a verificar.
-Cargas: RISA V26 (ruedas) y V15 (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
+Cargas: RISA V26 (ruedas); V18 Articulada con pistones y V16 con tensores (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
 import sys, csv, re, types
 from math import pi, hypot, sqrt
 from pathlib import Path
@@ -51,8 +51,8 @@ v('Cordones', 'Pared–alma, media vuelta del Ø236 (contada con Ø220), filete 
 v('Cordones', 'Pared–alma: fatiga de la garganta (cat. F)', qs / (.707 * 4.5), fsr('F'), 'MPa'); v('Cordones', 'Pared–alma: fatiga del alma (cat. C)', qs / 4.8, fsr('C'), 'MPa')
 RA = {'M169': ('N4',), 'M170': ('N72',), 'M171': ('N3',), 'M172': ('N71',)}; D = []; CJ = {}
 for var in ('Piston', 'Tensores'):
-    for r in csv.DictReader(open(SC / f'carro/datos-v15/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
-        x = {k: g(r[k + '_V15']) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}
+    for r in csv.DictReader(open(SC / f'carro/datos-v18/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
+        x = {k: g(r[k]) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}
         if r['barra'] in RA and r['nudo'] in RA[r['barra']]: D.append((var, r['barra'], r['comb'], x))
         if r['barra'] in ('M2', 'M4') and re.match('I-', r['comb']): CJ.setdefault((var, r['barra'], r['nudo']), []).append(x)
 def qb(x):                                                        # brida de la diagonal sobre los dos cordones alma-tapa, largo 220, separación 166; toda la fuerza como normal al cordón (lado seguro)

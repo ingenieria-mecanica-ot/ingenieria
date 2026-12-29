@@ -18,7 +18,7 @@
 | Tapa de cabecera con luz corta y Fy de más | Corregido: 0.60 |
 | M8 a 6.35 de la cara | Ver la segunda revisión |
 | Rodamiento fijo 0.83 | Abierto: lo decide el responsable |
-| Cajón con cargas V15 | Abierto: falta exportar la V16 (S-CR50) |
+| Cajón con cargas V15 | Repetido con V18 y V16 de tensores |
 
 Controles repetidos después de los cambios: sin choques, alojamiento, eje y rueda salen libres.
 
@@ -36,12 +36,12 @@ Repetidos: sin choques, desarme libre, KL2 sin choque. **Estos últimos cambios 
 
 ## Falta
 1. Aceptar 2856 h como vida del rodamiento fijo (0.38) o pasar a un 22216, que cambia eje, rueda y alojamiento.
-2. V16 (o la corrida que cierre el carro) exportada, y repetir `calculo.py`.
+2. Cargas de rueda de la V27 (S-CR50). El cajón ya se repitió con V18 Articulada y V16 de tensores (D-156): ningún uso cambia más de 0.01. Datos en `carro/datos-v18/`.
 3. Lentax: par en dos patas, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
 4. Torsión de la pierna de la garra por debajo de los bulones: el revisor da 34 MPa; falta su fila en `calculo.py`.
 5. Hojas del 22215, retenes y anillo; tolerancias de largo; mecanizado de los agujeros Ø160 enfrentados; plazo de engrase.
 6. Revisión de los últimos cambios, memoria en formato C y planos.
 
 ## Dependencias
-- **Del hilo del carro:** corrida final de RISA y cargas de las diagonales.
+- **Del hilo del carro:** nada pendiente para el cajón. UC-01 a UC-03 esperan la geometría final de esta testera.
 - **Traslación depende de esta testera** para fijar la garra: pierna de 12.7, 4 M16 a 200 × 130, centro a 340 mm del eje de la rueda.

@@ -1,5 +1,5 @@
 """Números de la memoria del cabezal de la testera del carro del redler (integrado al cajón, rueda Ø200).
-Cargas: RISA V22 (rueda por rueda) y RISA V15 (cajón, misma combinación que su reacción). kN y mm salvo aclaración.
+Cargas: RISA V22 (rueda por rueda) y RISA V18 Articulada y V16 con tensores (cajón, misma combinación que su reacción). kN y mm salvo aclaración.
 Resistencias AISC 360-22 (LRFD) contra esfuerzos xnu; rueda, eje y rodamientos CMAA 70-2015 sin nu. Uso: python3 numeros.py
 Motorreductor de eje hueco con brida; cuatro pernos de la brida entran en bujes de goma de una placa abulonada al cajón."""
 import csv, json
@@ -65,7 +65,7 @@ E_CAJ = 7.55; AB = pi * 144 / 4; tb = lambda f: (f['R'] * E_CAJ + f['H'] * 100.)
 gB = mx(tb); TB = tb(gB)
 FT = .75 * 800 * AB / 1e3; chk('Bulones M12 de la caja: tracción', gB, TB, .75 * FT, 'kN', FT)
 LE = min(T_LAT, 12.); BAR = .6 * FU36 * .875 * pi * 12 * LE / 1e3; chk('Bulones M12 de la caja: barrido de rosca', gB, TB, .75 * BAR, 'kN', BAR)
-# --- cajón: RISA V15, reacción de rueda y esfuerzos de la misma combinación; sección almas + tapa, sin fondo ni laterales
+# --- cajón: RISA V18 Articulada (pistones) y V16 (tensores), reacción de rueda y esfuerzos de la misma combinación; sección almas + tapa, sin fondo ni laterales
 def sec(hw=220., tw=T_ALMA, b=180., tt=6.35):
     P = [(b, tt, hw + tt / 2)] + [(tw, hw, hw / 2)] * 2; A = sum(x * y for x, y, _ in P); yc = sum(x * y * z for x, y, z in P) / A
     I = sum(x * y**3 / 12 + x * y * (z - yc)**2 for x, y, z in P); Iz = tt * b**3 / 12 + 2 * hw * tw * 83.4**2
@@ -77,10 +77,10 @@ import re
 def nu15(c): return 1.5 if re.match(r'I-', c) else 1.33 if c.startswith('II-') else 1.2 if c.startswith('III-') else 1.0
 CJ = []; T_CAJ = max(f['T'] for f in F)                          # par del motorreductor con la rueda patinando, entero sobre el cajón, xnu
 for v in ('Piston', 'Tensores'):
-    ex = {(r['barra'], r['nudo'], r['comb']): r for r in csv.DictReader(open(SC / f'carro/datos-v15/extremos-{v}.csv', encoding='utf-8-sig'), delimiter=';')}
-    for r in csv.DictReader(open(SC / f'carro/datos-v15/reacciones-{v}.csv', encoding='utf-8-sig'), delimiter=';'):
-        b, nd = PAR[r['rueda']]; x = ex[b, nd, r['comb']]; N = g(r['Y_V15' if v == 'Tensores' else 'Z_V15']);   # la vertical cambia de columna según la variante
-        Nx, my, mz = (abs(g(x[k + '_V15'])) for k in ('N', 'My', 'Mz'))
+    ex = {(r['barra'], r['nudo'], r['comb']): r for r in csv.DictReader(open(SC / f'carro/datos-v18/extremos-{v}.csv', encoding='utf-8-sig'), delimiter=';')}
+    for r in csv.DictReader(open(SC / f'carro/datos-v18/reacciones-{v}.csv', encoding='utf-8-sig'), delimiter=';'):
+        b, nd = PAR[r['rueda']]; x = ex[b, nd, r['comb']]; N = g(r['Y' if v == 'Tensores' else 'Z']);   # la vertical cambia de columna según la variante
+        Nx, my, mz = (abs(g(x[k])) for k in ('N', 'My', 'Mz'))
         mloc = abs(N) * E_BR / 1e3
         sig = Nx * 1e3 / A_S + (mloc * 1e6 + max(my, mz) * 1e6 + T_CAJ * 1e3) / W_V + min(my, mz) * 1e6 / W_H
         CJ.append(dict(v=v, comb=r['comb'], rueda=r['rueda'], N=N, Nx=Nx, my=my, mz=mz, mloc=mloc, sig=sig, nu=nu15(r['comb'])))

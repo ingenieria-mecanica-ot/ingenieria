@@ -44,7 +44,7 @@ PEND = [('Rodamiento fijo 22215', f'Da @@UROD@@ con la clase más exigente (40\u
  ('Ajustes, retenes y anillos', 'Cotejar con los catálogos antes de emitir los planos de torno', 'Este diseño'),
  ('Agujeros Ø160 enfrentados', 'Definir la máquina que mecaniza el cajón ya soldado', 'Taller'),
  ('Engrase', 'Van llenos de grasa y sin engrasador. Falta fijar cada cuánto se abren', 'Este diseño'),
- ('Esfuerzos del cajón', 'Son los de la corrida V15 de RISA. Falta repetirlos con la que cierre el carro', 'Este diseño'),
+ ('Cargas de las ruedas', 'El cajón ya usa la corrida con la que cerró el carro (V18). Las ruedas siguen con la V26 del puente completo; en el carro solo, la carga vertical por rueda cambió menos de 1 kN. Falta repetirlas con la V27', 'Este diseño'),
  ('Radios y tolerancias de largo', 'El 3D no trae los radios del eje. El casquillo de 20.4 se ajusta en el armado para que el anillo Seeger entre justo', 'Este diseño')]
 b = (H / 'cuerpo.html').read_text(encoding='utf-8'); Q = {r[1]: r for r in cal.R}; rf = next(r for r in cal.R if 'fijo: vida' in r[1]); ru = cal.R[0]
 b = b.replace('@@PEND@@', ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in PEND))
