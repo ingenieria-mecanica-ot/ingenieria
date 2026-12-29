@@ -1,6 +1,6 @@
 # Cambios del carro para la versión nueva del CAD
 
-**CONTIENE SUPUESTOS A VERIFICAR:** modelo de cilindro sin definir para la compra y material del perno Ø28 (S-CR63).
+**CONTIENE SUPUESTOS A VERIFICAR:** modelo de cilindro sin definir para la compra y acero del perno Ø28, que entrega el fabricante del cilindro (S-CR63).
 
 - **Base:** STEP V8 de pistones (28 dic 2026). Se trabaja sobre `V_Actual` según normas §11.6: la actual pasa a llamarse `V8`.
 - **Alcance:** solo la configuración de **pistones**. La de tensores no se desarrolla (D-CR35).
@@ -29,7 +29,7 @@ Esquema: `esquema-travesano-pivote.png`.
 | EN2, placa del redler | 15.88 mm F-24 | 15.88 mm (⅝″) **F-36**, mismo contorno y mismos 4 M20 |
 | EN1, placa que atraviesa el larguero | 15.88 mm | **12.7 mm (½″)** F-24, mismo contorno. La cara exterior queda donde está; se afina por adentro. La ranura del larguero acompaña |
 | EN3, taco EN4 y nervios EN14 | Colocados | **Salen** |
-| Perno Ø40 | Suelto | Soldado a EN2. Sin rosca ni tuerca |
+| Perno Ø40 | Suelto | **64 mm** de largo, soldado a EN2, sin rosca ni tuerca. Sobresale 12 mm de la cara exterior de EN2 y 6 mm del disco. Soldadura a EN2: del lado de EN1, chaflán de 12 mm a 45° en el agujero de EN2, amolado al ras porque ahí apoya la arandela; del lado de afuera, filete de 10 mm en toda la vuelta |
 | Arandela nueva | – | Ø60 × 3.2 mm entre EN1 y EN2 |
 | Disco nuevo en la punta del perno | – | Ø60 × 6.35 mm, soldado al perno, a 6 mm de la cara interior de EN1 |
 
@@ -54,7 +54,7 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 | Rama interior, nueva | – | 15.88 mm (⅝″) F-24, con la misma punta de EN7 (R50 y Ø41). Termina en el borde alto del separador |
 | Separador, nuevo | – | 90 × 40 × 31.75 mm (dos chapas de ⅝″), F-24, entre EN7 y la rama interior. El lado de 90 es perpendicular a la línea del cilindro. Su borde más cercano queda a 70 mm del eje del perno. A lo largo, llega a 30 mm de la línea del cilindro del lado angosto de EN7 y a 60 mm del otro |
 | Discos EN13 de arriba | Colocados | **Salen** |
-| Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior |
+| Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior. **84 mm** de largo, centrado en el paquete de placas (69.86 mm). Propuesta de retención: un anillo elástico DIN 471 de 40 en cada punta, con arista interior de ranura a ranura de 71 mm; ancho y profundidad de la ranura, los del Toolbox. Las ranuras quedan fuera de las placas y no quitan sección al perno |
 
 - Soldadura del separador: filete de 6 mm en los dos cantos de 90 mm, contra EN7 y contra la rama interior.
 - El ojo del cilindro (28 mm de ancho) va centrado entre EN7 y la rama interior, con 1.9 mm libres por lado. Queda 3 mm más adentro que EN11; la rótula lo absorbe (0.32°).
@@ -64,12 +64,12 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 |---|---|---|
 | EN11 | 15.88 mm, agujero Ø26 | Mismo espesor y contorno, agujero **Ø29** |
 | Discos EN13 | Uno por lado del carro | Ø64 × 9.53 mm, **uno en cada cara de EN11**, agujero Ø29, soldados en todo el borde |
-| Perno | El de hoy | Ø28, el de la horquilla del cilindro (separación de 40 mm). Quedan 2.5 mm libres por lado |
+| Perno | El de hoy | Ø28. **No se dibuja aparte:** viene con el cilindro (Rexroth RE 17051, 2022-10, pág. 27, montaje MP1, nota 3) y ya está en su STEP, de 89 mm de largo, con su placa de retención atornillada a la horquilla y el engrasador en una punta. EN11 con sus dos discos entra en la separación de 40 mm con 2.5 mm libres por lado |
 
 ## 5. Placas y tapas
 | Pieza | Hoy (V8) | Versión nueva |
 |---|---|---|
-| Cartela G6, diagonal con larguero (4) | 6.35 mm | **9.53 mm (⅜″)** |
+| Cartela G6, diagonal con larguero (4) | 6.35 mm | **9.53 mm (⅜″)**, con el mismo plano medio. Los nervios N2 que apoyan en ella (6) se corren 1.59 mm hacia afuera, sin cambiar de tamaño |
 | Demás cartelas G | 6.35 mm | No cambian |
 | Bridas BR1-G (10) | 15.88 mm | **12.7 mm (½″)** F-24. Queda fija la cara contra la base roscada; las columnas 80×80 y los nervios N5, N6 y N7 se alargan 3.18 mm, y los 2 largueros con sus nervios, 4.73 mm. En el pie de la diagonal se alarga la cartela G16, no el tubo |
 | Fondo del canasto CP2 | 6.35 mm | **4.76 mm (3⁄16″)** F-24 |
