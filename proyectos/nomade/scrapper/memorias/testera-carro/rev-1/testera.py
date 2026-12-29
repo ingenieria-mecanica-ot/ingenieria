@@ -39,10 +39,12 @@ def corta(w, L):
     return w
 def zz(s, p, a, c): return tuple(sorted((p + s * a, p + s * c)))
 # ---- piezas del cabezal derecho (x > 0). El izquierdo es el mismo, girado o reflejado: todas las piezas tienen plano de simetría
+def chaflan(d, z, s, c=2.):                           # tronco de cono que deja un chaflán c × 45° en el borde del agujero d; s: hacia dónde entra. Libra el radio de 1.5 del eje (S-CR48)
+    return cq.Workplane(cq.Solid.makeCone(d / 2 + c, d / 2, c, cq.Vector(X0, 0, z), cq.Vector(0, 0, s)))
 def rueda():
     pr = [(-35, 42.5), (-35, 65), (-27.5, 65), (-27.5, 85), (-52.5, 85), (-52.5, 114), (-32.5, 114), (-32.5, 100), (32.5, 100), (32.5, 114), (52.5, 114), (52.5, 85), (27.5, 85), (27.5, 65), (35, 65), (35, 42.5)]
     w = cq.Workplane('XY').polyline([(r, z) for z, r in pr]).close().revolve(360, (0, 0, 0), (0, 1, 0)).rotate((0, 0, 0), (1, 0, 0), 90).translate((X0, 0, Z0))
-    w = w.cut(caja((X0 - 11, X0 + 11), (0, 47.9), (Z0 - 40, Z0 + 40)))
+    w = w.cut(caja((X0 - 11, X0 + 11), (0, 47.9), (Z0 - 40, Z0 + 40))).cut(chaflan(85, Z0 + 35, -1))      # solo contra el collar: del otro lado el casquillo de Ø90 apoya entre Ø85 y Ø90
     return corta(w, [cil(8.5, (Z0 - 36, Z0 - 10), *polo(a, 52.5)) for a in (45, 135, 225, 315)])
 Z_RI, Z_RE = LI[0] + 27.6, LE[1] - 25.6              # cara interna de los rodamientos (fijo y flotante)
 Z_SEE = Z_RI - 33.                                   # cara externa del rodamiento fijo = cara del anillo
@@ -104,10 +106,10 @@ def rodam_skf(a):                                    # CAD de SKF del 22216 E (8
 def retn(a): return cil(110, (a, a + 10)).cut(cil(90, (a - 1, a + 11)))
 def see(a): return cil(87, (a, a + 2.5)).cut(cil(76.5, (a - 1, a + 3)))
 def anillo(D, d, a, b): return cil(D, (a, b)).cut(cil(d, (a - 1, b + 1)))
-def brida(x, V8, n):                                 # contorno y agujeros del CAD V8; espesor único 28.6
+def brida(x, V8, n):                                 # contorno y agujeros del CAD V8; espesor único 28.575 (1 1/8 pulgada)
     import glob; s = cq.Workplane(cq.Shape.importBrep(sorted(glob.glob(f'{V8}/*{n}*'))[0])); f = s.faces('>Y').wires().toPending(); c = s.val().BoundingBox()
-    w = cq.Workplane(cq.Solid.extrudeLinear(s.faces('>Y').val().outerWire(), s.faces('>Y').val().innerWires(), cq.Vector(0, -28.6, 0)))
-    return w.translate((x - (c.xmin + c.xmax) / 2, YT + 28.6 - c.ymax, 0))
+    w = cq.Workplane(cq.Solid.extrudeLinear(s.faces('>Y').val().outerWire(), s.faces('>Y').val().innerWires(), cq.Vector(0, -28.575, 0)))
+    return w.translate((x - (c.xmin + c.xmax) / 2, YT + 28.575 - c.ymax, 0))
 def base_larguero(x):                                # BR1-UT3 del CAD V8 (22.23, 4 M16 a ±82 y ±58, centro 36), alargada a 220 de alto para soldarla a la tapa y al fondo
     z = LE[1] + T_AL; w = caja((x - 110, x + 110), (YI, YS), (z, z + T_BL)).edges('|X').edges('<Z').chamfer(4)
     for dx in (-82, 82):
@@ -124,7 +126,7 @@ def testera(motriz, V8):
          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
          'Barras roscadas de la garra': barra_g(), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
     if motriz:
-        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
+        H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1).cut(chaflan(60, Z_RE + 33, 1)), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
               'Bulones M16 de las patas': m16p(), 'Soporte del reductor': soporte(), 'Suplementos del soporte': supl_s(), 'Bulones M16 del soporte': m16s()}
     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')

@@ -30,7 +30,7 @@ Reemplaza el contenido de `10.04.02 - Testera`, con dos configuraciones: Motriz 
 Salen del CAD: rueda y eje DEMAG DRS 200, Lentax F2T3, separadores TE1 y TE2 y las chapas TT1 a TT15. Los códigos nuevos arrancan en TT16 para no repetir ninguno; son una propuesta y el hilo de SolidWorks puede cambiarlos.
 
 ## Qué cambia respecto del V8 en piezas que se conservan
-- **BR1-UT2:** pasa de 22.225 a 28.6 de espesor. Contorno y agujeros no cambian, y la cara de arriba queda donde está.
+- **BR1-UT2:** pasa de 22.225 a 28.575 de espesor (1⅛″ exacta, sin redondear). Contorno y agujeros no cambian, y la cara de arriba queda donde está.
 - **BR1-UT3:** es una pieza nueva de 22.23 × 220 × 220. Conserva los 4 M16 a ±82 y ±58. La cara donde apoya el larguero queda 1.55 más adentro que en el V8: el larguero se alarga 4.73 en total, contando la brida BR1-G nueva (`carro/CAMBIOS-CAD.md`).
 
 ## Roscas y agujeros
@@ -56,7 +56,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Alojamiento | Ø140 / Ø110 / Ø160 exterior | H7 / H8 / h7 |
 | Pared lateral | Ø160 | H7, mecanizado con las dos paredes ya soldadas |
 
-**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje. El STEP no los trae; van en el modelo.
+**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
 
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |

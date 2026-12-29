@@ -124,3 +124,13 @@ La V28 es el puente con la testera propia adentro. Las ruedas del lado del motor
 
 ## Dónde va la memoria (Fede, 29 dic, 15:26 ART)
 Las memorias del carro, y la de la testera es una, se guardan directo en `G:\Unidades compartidas\Ingeniería\Proyectos\10-Frac-sand Silo\10.04-Carro Redler\V_Actual\Archivos Exportados\PDF\Memorias de Cálculo`, con las mismas subcarpetas que las del puente. Las del puente siguen en `10.03-Scrapper` (D-TR66). La de la testera todavía no está emitida.
+## Ajustes del dibujo en SolidWorks (29 dic, 16:10 ART)
+El hilo de SolidWorks dibujó las dos testeras en `V_Actual` (faltan bulones y anillos Seeger) y encontró dos detalles. Corregidos en `testera.py`, STEP, planos y artefacto; sin choques y con el desarme libre.
+- Chaflán de 2 × 45° en el agujero Ø85 de la rueda, solo del lado del collar del eje, y en el Ø60 del casquillo del reductor, solo del lado del rodamiento: libran el radio de 1.5 del eje. Del otro lado de la rueda no va, porque ahí apoya el casquillo de Ø90.
+- Bridas de la columna y de la diagonal: 28.575 exacto (estaba redondeado a 28.6).
+## Puntos del hilo del puente cotejados con las cuentas (29 dic)
+- **Rodamiento 22216:** calculado con la capacidad de NSK (264 kN); la lista dice SKF (243 kN, uso 0.86). Fede elige la marca en «Cálculo de mecanismos», punto 6. No se cambia nada antes. Punto 9: dónde apoya el retén exterior.
+- **Chavetas:** ya usan la altura real de contacto (5 en la rueda, 3.5 en el eje hueco), no h/2.
+- **Empuje lateral en el eje:** ya entra como momento, empuje por radio de rueda, y la tracción flexiona en horizontal.
+- **Cubo de la rueda, montaje a presión:** faltaba. Con la interferencia máxima de 0.059, presión 39.7 MPa, tangencial 99.1, von Mises 123.8 MPa. Falta la fila en la memoria, contra la fluencia del acero de la rueda.
+- **Motor KL2 2 HP, 33 rpm:** factor fz 4.00 en el catálogo (pág. 20) contra 1.8 de la tabla de grúas con 16 a 24 h. La potencia sale de la memoria de traslación del carro, con resistencia 0.03 de la ISO, más exigente que las 16 lb/ton de la CMAA. Falta cotejar el gráfico de la página 10.

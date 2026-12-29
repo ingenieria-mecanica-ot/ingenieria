@@ -21,7 +21,7 @@ class P:
             for q in (ya, yb): s.o.append(f'<line class="aux" x1="{s.X(desde)}" y1="{q}" x2="{x + (4 if x > s.X(desde) else -4)}" y2="{q}"/>')
         s.o.append(f'<line class="cota" x1="{x}" y1="{ya}" x2="{x}" y2="{yb}"/>'); return s.txt(x - 5, round((ya + yb) / 2, 1), t, 'middle', -90)
     def ref(s, z, r, x, y, t, a='start'):
-        s.o.append(f'<line class="fina" x1="{s.X(z)}" y1="{s.Y(r)}" x2="{x}" y2="{y}"/><circle class="pto" cx="{s.X(z)}" cy="{s.Y(r)}" r="2"/>'); return s.txt(x + (4 if a == 'start' else -4), y + 4, t, a)
+        s.o.append(f'<line class="fina" x1="{s.X(z)}" y1="{s.Y(r)}" x2="{x}" y2="{y}"/><circle class="pto" cx="{s.X(z)}" cy="{s.Y(r)}" r="2"/>'); return s.txt(x + (4 if a == 'start' else -4), y + 4, t, a) if a != 'middle' else s.txt(x, y + 14 if y > s.Y(r) else y - 5, t, a)
     def eje(s, a, b): return s.lin((a, 0), (b, 0), 'ej')
     def svg(s, t): return f'<svg viewBox="0 0 {s.w} {s.h}" role="img" aria-label="{t}">' + ''.join(s.o) + '</svg>'
 
@@ -39,14 +39,14 @@ def circ(p, z, r, R, d, angs, c='vis'):
 def rueda():
     p = P(980, 640, 2.1, 250, 310)
     pr = [(-35, 42.5), (-35, 65), (-27.5, 65), (-27.5, 85), (-52.5, 85), (-52.5, 114), (-32.5, 114), (-32.5, 100), (32.5, 100), (32.5, 114), (52.5, 114), (52.5, 85), (27.5, 85), (27.5, 65), (35, 65), (35, 42.5)]
-    p.pol([(z, 47.9 if r == 42.5 else r) for z, r in pr]).pol([(z, -r) for z, r in pr]); p.pol([(-35, 42.5), (35, 42.5), (35, 47.9), (-35, 47.9)], 'vacio'); p.eje(-62, 62)
+    p.pol([(z, 47.9 if r == 42.5 else r) for z, r in pr]).pol([(z, -r) for z, r in pr[:-1]] + [(35, -44.5), (33, -42.5)]); p.pol([(-35, 42.5), (35, 42.5), (35, 47.9), (-35, 47.9)], 'vacio'); p.eje(-62, 62)
     p.lin((-35, 40), (35, 40), 'vis').lin((-35, 40), (-35, -40), 'vis').lin((35, 40), (35, -40), 'vis')
     p.dh(-32.5, 32.5, 34, '65', (114, 114)).dh(-52.5, 52.5, 600, '105', (-114, -114)).dh(-35, 35, 572, '70 (cubo)', (-65, -65)).dh(32.5, 52.5, 34, '20')
     p.dv(60, -114, 114, 'Ø228', -52.5).dv(88, -100, 100, 'Ø200 rodadura', -32.5).dv(116, -65, 65, 'Ø130', -35)
     p.dv(400, -42.5, 42.5, 'Ø85 H7', 35).dv(430, -85, 85, 'Ø170', 52.5).dh(-27.5, 27.5, 545, '55 (alma)', (-75, -75))
     for d, c in ((228, 'vis'), (200, 'fina n'), (170, 'vis'), (130, 'vis'), (80, 'vis')): p.cir(222, 0, d, c)
     p.cir(222, 0, 105, 'aux n'); circ(p, 222, 0, 52.5, 10, (45, 135, 225, 315)); p.pol([(211, 41), (211, 47.9), (233, 47.9), (233, 41)], 'vacio b'); p.lin((214, 0), (230, 0), 'ej').lin((222, -8), (222, 8), 'ej')
-    p.ref(222, 47.9, 716, 40, 'chavetero 22 P9; fondo a 90.4 del lado opuesto', 'middle'); p.ref(222 + 37.1, -37.1, 826, 612, '4 M10 × 25 en Ø105, para el extractor', 'middle'); return p.svg('Rueda: corte y vista')
+    p.ref(222, 47.9, 716, 40, 'chavetero 22 P9; fondo a 90.4 del lado opuesto', 'middle'); p.ref(222 + 37.1, -37.1, 826, 612, '4 M10 × 25 en Ø105, para el extractor', 'middle'); p.ref(33.6, -43.1, 330, 612, 'chaflán 2 × 45°, solo de este lado (contra el collar del eje)', 'middle'); return p.svg('Rueda: corte y vista')
 def eje(motriz):
     _, T = t.eje(motriz); z0 = T[0][1]; q = lambda z: z - z0; L = T[-1][2] - z0; k = 1.98 if motriz else 2.3; p = P(1040, 530, k, 90 if motriz else 270, 205)
     pr = [a for d, a_, b in T for a in ((q(a_), d / 2), (q(b), d / 2))]
@@ -107,7 +107,7 @@ def cajon():
     for x in (-t.XL + 2.4, -612.5, 0, 612.5, t.XL - 2.4): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)])
     for s in (1, -1):
         a, b = sorted((s * t.XL, s * X)); m = s * t.XE; p.pol([(m, t.YLB), (s * X, t.YLB), (s * X, t.YS), (s * t.XL, t.YS), (s * t.XL, t.YI), (m, t.YI)], 'mat nuevo'); p.cir(s * t.X0, 0, 160, 'vacio')
-        for x in (612.5, 1103.3): p.pol([(s * x - 110, t.YT), (s * x + 110, t.YT), (s * x + 110, t.YT + 28.6), (s * x - 110, t.YT + 28.6)])
+        for x in (612.5, 1103.3): p.pol([(s * x - 110, t.YT), (s * x + 110, t.YT), (s * x + 110, t.YT + 28.575), (s * x - 110, t.YT + 28.575)])
         for y0, y1, m, h in [(*t.BG_Y, t.XG, t.B_BG / 2)]: a, c_ = s * (m - h), s * (m + h); p.pol([(a, y0), (c_, y0), (c_, y1), (a, y1)], 'oculta')
     p.dh(-t.XF, t.XF, 318, n(2 * t.XF), (t.YI, t.YI)).dh(0, 612.5, 290, '612.5', (t.YI, t.YI)).dh(612.5, t.XL - 2.4, 290, n(t.XL - 2.4 - 612.5), (t.YI, t.YI)).dh(-t.XG - 24, -t.XG + 24, 262, '48', (-70, -70)).dh(-t.XG + 24, 0, 262, n(t.XG - 24), (-70, -70))
     p.dh(0, 612.5, 90, '612.5', (t.YT, t.YT + 28)).dh(612.5, 1103.3, 90, '490.8', (t.YT + 28, t.YT + 28)).dh(-X, X, 26, n(2 * X), (t.YT, t.YT)); p.txt(p.X(612.5), 60, 'brida de la columna').txt(p.X(1103.3), 60, 'brida de la diagonal'); p.lin((0, -100), (0, 185), 'ej'); return p.svg('Conjunto soldado del cajón')
@@ -166,7 +166,9 @@ def planta_patas():
 def anillos():
     p = P(760, 300, 1.7, 90, 150); x = 0
     for D, d, L, tx in ((90, 80, t.Z0 - 35 - t.Z_RI, 'Casquillo de la rueda'), (90, 60, t.Z1 - t.Z_RE - 33, 'Casquillo del reductor'), (70, 17, 8, 'Arandela de la punta')):
-        for s in (1, -1): p.pol([(x, s * d / 2), (x + L, s * d / 2), (x + L, s * D / 2), (x, s * D / 2)])
+        c = 2 if d == 60 else 0      # chaflán contra el rodamiento, libra el radio del eje
+        for s in (1, -1): p.pol([(x + c, s * d / 2), (x + L, s * d / 2), (x + L, s * D / 2), (x, s * D / 2), (x, s * (d / 2 + c))])
+        if c: p.ref(x + 1, -d / 2 - 1, p.X(x) + 10, 22, 'chaflán 2 × 45°, solo de este lado')
         p.lin((x, d / 2), (x, -d / 2), 'vis').lin((x + L, d / 2), (x + L, -d / 2), 'vis').eje(x - 8, x + L + 8); p.dh(x, x + L, 252, n(L), (-D / 2, -D / 2)).dv(p.X(x) - 12, -D / 2, D / 2, f'Ø{D}' + (' h9' if D == 90 else ''), x).dv(p.X(x + L) + 28, -d / 2, d / 2, {80: 'Ø80.1 +0.1/0', 60: 'Ø60 H7', 17: 'Ø17'}[d], x + L); p.txt(p.X(x + L / 2), 284, tx); x += 145
     return p.svg('Casquillos y arandela')
 def barras():
