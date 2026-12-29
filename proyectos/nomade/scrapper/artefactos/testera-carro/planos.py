@@ -62,7 +62,7 @@ def eje(motriz):
     for i, (a, b) in enumerate(zip(G, G[1:])): p.dh(a, b, yb[i % 2], n(b - a), (-T[i][0] / 2, -T[i][0] / 2))
     p.dh(0, L, 400, n(L), (-37, -25)); aj = {80: 'Ø80 n6', 85: 'Ø85 p6', 100: 'Ø100', 90: 'Ø90 h8', 60: 'Ø60 h9', 50: 'Ø50 h6'}
     for i, (d, a, b) in enumerate(T): p.ref(q((a + b) / 2), d / 2, p.X(q((a + b) / 2)) + (0, 0, 14, 22, 34, 0, 0)[i], (62, 40, 40, 66, 40, 62, 62)[i], aj[d], 'start')
-    Nt = [f'chavetero de la rueda: 22 P9, profundidad 9, a {n(q(t.Z0 - 28))} de la punta', 'rosca M16 × 35 en ' + ('las dos puntas; ' if motriz else 'la punta; ') + 'radios de 1.5 en los cambios de Ø', 'Ø90, donde corre el retén: Ra 0.2 a 0.5, sin rayas en espiral; eje bonificado a 30 HRC o más'] + (['chavetero del reductor: 14 P9, profundidad 5.5, abierto en la punta'] if motriz else [])
+    Nt = [f'chavetero de la rueda: 22 P9, profundidad 9, a {n(q(t.Z0 - 28))} de la punta', 'rosca M16 × 35 en ' + ('las dos puntas; ' if motriz else 'la punta; ') + 'radios de 1.5 en los cambios de Ø', 'Ø90: lleva calada la camisa SKF 99352, donde corre el retén; eje bonificado a 30 HRC o más'] + (['chavetero del reductor: 14 P9, profundidad 5.5, abierto en la punta'] if motriz else [])
     for i, x in enumerate(Nt): p.o.append(f'<text x="60" y="{450 + 20 * i}">{x}</text>')
     p.dh(0, q(S[0]), 100, n(q(S[0]), 2), (38.25, 38.25)); p.ref(q(S[0]) + 1.3, -38.25, 60, 428, f'ranura Seeger 80: Ø76.5 × 2.65 (a {n(t.Z_SEE - 2.65 - z0, 2)} de la punta)' + ('' if motriz else f'; la otra, a {n(q(S[1]), 2)}'), 'start')
     return p.svg('Eje ' + ('motriz' if motriz else 'conducido'))
