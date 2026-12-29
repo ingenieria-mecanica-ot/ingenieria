@@ -1,7 +1,7 @@
-"""Pivote inferior con travesaño: resistencia y fatiga (AISC 360-22) con la corrida RISA V17 Piston.
-Esfuerzos: extremo I de RPD y RPI, 74 combinaciones, tal como salen del reporte (esfuerzos_v17.json: comb, barra, N, Vy, Vz, T, My, Mz).
+"""Pivote inferior con travesaño: resistencia y fatiga (AISC 360-22) con la corrida RISA V18 Piston: envolvente de la rígida (R) y la articulada (A).
+Esfuerzos: extremo I de RPD y RPI, 74 combinaciones en cada versión, tal como salen del reporte (esfuerzos_v18.json, lo arma extraer.py).
 EN2 sin nervios y perno soldado a EN2. Recorre espesores, aceros y diámetros de perno, y detalla la opción elegida.
-Uso: python3 pivote_v17.py"""
+Uso: python3 pivote.py"""
 import sys, math, re, json, pathlib
 import numpy as np
 AQUI = pathlib.Path(__file__).resolve().parent
@@ -12,7 +12,10 @@ ACERO = {'F-24': (235., 360.), 'F-36': (345., 490.)}
 ELEGIDA = (12.7, 15.88, 'F-36', 40.)                                     # EN1, EN2, acero, perno
 
 D = {}
-for c, b, *v in json.load(open(AQUI / 'esfuerzos_v17.json')): D.setdefault(c, {})[b] = v[:3]
+J = json.load(open(AQUI / 'esfuerzos_v18.json'))
+for q in 'RA':
+    for c, b, e, *v in J[q]:
+        if b in ('RPD', 'RPI'): D.setdefault(c + ' ' + q, {})[b] = v[:3]
 caso = lambda c: c.startswith(('I-', 'II-', 'III-', 'VU'))
 
 def fuerza(c, R):
@@ -49,7 +52,7 @@ def corre(t1, t2, ac, dp=50.):
 
 def fatiga(t1, t2, ac, dp=50.):
     """AISC 360-22 ap. 3, caso I ÷ 1.5, n = 1.2e6 (D-125). El lateral va de cero al máximo en cada pivote."""
-    fijar(t1, t2, ac, dp); I = [c for c in D if c.startswith('I-')]; assert len(I) == 10
+    fijar(t1, t2, ac, dp); VS = [[c for c in D if c.startswith('I-') and c[-1] == q] for q in 'RA']; assert all(len(I) == 10 for I in VS)
     w1 = 60 + 60 * math.tan(math.pi / 6); ex = P.YA - P.YC1 + t2 / 2; r = dp / 2; W = math.pi * dp ** 3 / 32; A = math.pi * r ** 2
     def lin(SS):
         def g(f):
@@ -72,7 +75,7 @@ def fatiga(t1, t2, ac, dp=50.):
         'perno, garganta de la soldadura': ('F', cord, {}),
         'bulones M20 de EN2, tracción (20 % de la carga, con el apriete)': ('G', lambda f: .2 * Q.bulones(f, P.YA - P.YC1)[0] * 1e3 / 245, {})}
     top = {}
-    for R in ('RPD', 'RPI'):
+    for R, I in ((R, I) for R in ('RPD', 'RPI') for I in VS):           # el rango, dentro de cada versión
         S = [fuerza(c, R) / 1.5 for c in I]
         for k, (cat, g, kw) in casos.items():
             v = np.array([np.asarray(g(f)) for f in S]); e = X.F.evaluar(v[None], cat, **kw); u = max(e['U'], e.get('pico', 0))

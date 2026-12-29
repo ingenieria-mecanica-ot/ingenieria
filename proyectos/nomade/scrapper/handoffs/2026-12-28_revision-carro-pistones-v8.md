@@ -26,21 +26,25 @@ Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible u
 - **Propuesta:** tubo 50×50×3.2 de 1145 mm entre las caras interiores de los largueros, 70 mm detrás del eje del perno. EN2 15.88 F-36 sin EN3, EN4 ni EN14; EN1 12.7 F-24 (se afina por adentro); perno Ø40 soldado a EN2, arandela Ø60×3.2 entre placas y disco Ø60×6.35 soldado en la punta, con 6 mm de juego y sin carga. Espesores optimizados por pedido de Fede (28 dic 23:55: «Hay que reducir el costo que sea posible»).
 - **RISA V17 Piston** (V16 más el travesaño TP1; `carro/v17_desde_v16.py`; corrida en DESKTOP-4L9MS8T con permiso de Fede, 0 errores, 74 combinaciones; la V16 no se tocó). El empuje sobre los pivotes baja de 51 a 6.1 kN; TP1 toma 26.8 a 59.1 kN de compresión.
 - **Usos de barra V17:** M14 0.805 (era 0.664), M16 0.788 (0.649), TP1 0.788, M207 y M223 0.745. M14 supera por 0.005 el 0.80 de los diseños nuevos; verifica hasta 1.00.
-- **Pivote con la V17** (`memorias/carro/pivote-v17/pivote_v17.py`): resistencia: bulones 0.62, EN2 0.78, EN1 0.66, perno 0.78, cordón del perno 0.59. Fatiga (AISC 360-22 ap. 3): EN1 0.80, EN2 0.49, perno 0.28, bulones 0.07. El empuje lateral va por contacto en un solo sentido por pivote; con tuerca en los dos sentidos EN1 no daría a fatiga (0.88 en 15.88, 1.30 en 12.7). EN2 en F-24 da 1.33.
-- **Otros espesores revisados:** cartelas G de 6.35 a 4.76 ahorra unos 10 kg y agrega un espesor: no conviene. Tubos 80×80 de 6.35 a 4.75 (24 tubos, 55 de 246 kg): Fede no lo quiso, quedan en 6.35 (D-CR32); la V18 no se corrió.
-- **Falta:** soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
+- **Pivote con la V18, rígida y articulada** (`memorias/carro/pivote-v18/pivote.py`): resistencia: bulones 0.62, EN2 0.78, EN1 0.66, perno 0.78, cordón del perno 0.59. Fatiga (AISC 360-22 ap. 3): EN1 0.80, EN2 0.49, perno 0.28, bulones 0.07. El empuje lateral va por contacto en un solo sentido por pivote; con tuerca en los dos sentidos EN1 no daría a fatiga (0.88 en 15.88, 1.30 en 12.7). EN2 en F-24 da 1.33.
+- **Otros espesores revisados:** cartelas G de 6.35 a 4.76 ahorra unos 10 kg y agrega un espesor: no conviene. Tubos 80×80 de 6.35 a 4.75 (24 tubos, 55 de 246 kg): Fede no lo quiso, quedan en 6.35 (D-CR32).
+- **Falta:** revisión independiente y memoria. El Warning Log de RISA no se abrió.
 - Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
 
-## Ahorro en placas (29 dic, PRELIMINAR con esfuerzos V15; se rehace con la V18)
-Cálculo: `memorias/carro/optimizacion-placas/`. Tubos 50×50 de 4.75 (D-CR33): el carro pesa unos 109 kg más.
-- **Cartelas G: quedan en 6.35, no se afinan.** Sin momentos de punta daban hasta 0.65 en 4.76, pero ese cálculo anula los momentos de las diagonales (D-107, decidido para el puente) y en el carro no corresponde. Con ellos (hilo de la rama `claude/project-thread-qa0yor`, `memorias/carro/lib/momentos.py`, RISA V16) en 4.76 la G3 da 1.53, la G7 1.21 a fatiga y la G9 0.94. La G6 en 9.53 no verifica con nudo rígido; articulando la flexión de costado de M169 a M172, M238 y M239 da 0.99 (criterio sin aprobar por Fede). También pide 4 tapas soldadas en puntas de tubo. Se rehace con la V18.
-- Bridas BR1-G de 15.88 a 12.7: flexión 0.48. En 9.53 da 0.86. Falta la fatiga de los M16 con efecto palanca. Ahorra 8.7 kg.
-- Bases roscadas BR1-UT: UT1 de 28.58 a 22.23, UT2 y UT3 de 22.23 a 15.88. La rosca resiste 154 kN contra 125 kN del bulón. Ahorra 18 kg; toca la testera, que se rediseña en otro hilo.
-- Fondo del canasto CP2 de 6.35 a 4.76: flexión 0.40. Ahorra 9.6 kg; el contrapeso queda en 35.1 kN (mínimo 35).
-- EN7 y EN11 de 15.88 a 12.7: 0.52 y 0.34, sin fatiga ni bulones. Ahorra 5.7 kg; esperan el plano del cilindro.
+## Travesaño y placas con la RISA V18 (29 dic)
+Se verifica con las dos versiones, rígida y articulada, y vale la peor. Falta la revisión independiente.
+- **Travesaño contra el larguero** (`memorias/carro/pivote-v18/travesano.py`): hasta 60.3 kN de compresión. Directo contra la pared, el larguero da 1.15 y no verifica. Con una placa de 75×60×9.53 F-24 en cada punta: pared 0.63, placa 0.73, filete del tubo de 4.75 mm 0.78, filete de la placa 0.38; fatiga de la garganta 0.34. El tubo pasa a 1126 mm. La pared con placa usa las líneas de fluencia de K1/K4 con el contorno de la placa: interpretación, AISC 360-22 no trae una fórmula para esa placa.
+- **Bridas y placas** (`memorias/carro/optimizacion-placas/bridas_y_cilindro.py`), con los momentos de extremo:
+  - BR1-G de 15.88 a 12.7: flexión 0.49, fatiga de la placa 0.72, rosca del bulón a fatiga 0.32. Ahorra 8.7 kg.
+  - Bases BR1-UT: UT1 a 22.23, UT2 y UT3 a 15.88. Barrido de rosca 0.07. Ahorra 18 kg; se define con la testera nueva.
+  - Fondo CP2 de 6.35 a 4.76: flexión 0.40. Ahorra 9.6 kg; el contrapeso queda en 35.1 kN (mínimo 35).
+  - EN7 y EN11 a 12.7: 0.52 y 0.34 a resistencia, sin fatiga ni bulones. Ahorra 5.7 kg; esperan el plano del cilindro.
+  - Pivote, contando EN3, EN4 y EN14 que salen: 13 kg.
+- **Cartelas G: quedan en 6.35**, y G6 en 9.53 con tapa en la punta delantera de los largueros M14 y M16. Cálculo en la rama `claude/project-thread-qa0yor` (PR 75, `DIAGONALES-CON-MOMENTO.md`): máximo 0.94, en la G9.
+- Tubos 50×50 de 4.75 (D-CR33): el carro pesa unos 109 kg más que con 3.2.
 
 ## Sin verificar
-- Uniones del carro con V16 y los momentos de extremo de las diagonales. Sin esos momentos, la columna 50×50 da 1.50.
+- La revisión independiente del pivote, el travesaño, las bridas y las cartelas con la V18.
 - La placa del redler donde se abulona el carro (Tercero). Soldaduras, bulones y tapas de tubo no están en el STEP.
 - La testera del STEP es la vieja: se rediseña en su hilo.
 
