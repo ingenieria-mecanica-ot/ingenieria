@@ -16,6 +16,7 @@ CH = {c[0]: c for c in n.CH}
 def de(gr, clave, nom): c = CH[clave]; k = 1e3 if c[4] == 'kN·mm' else 1.; v(gr, nom, c[2] / k, c[3] / k, 'kN·m' if k > 1 else c[4])
 # --- rueda, eje y rodamientos
 de('Rueda y eje', 'Rueda: presión y vida (CMAA 4.13.3, clase F)', 'Rueda Ø200, 262 BHN: presión y vida, clase F')
+de('Rueda y eje', 'Pestaña de la rueda: flexión', 'Pestaña de la rueda: flexión por el empuje lateral')
 de('Rueda y eje', 'Eje: caso extremo, rueda patinando', 'Eje: resistencia, rueda patinando')
 de('Rueda y eje', 'Eje: fatiga bajo el cubo de la rueda', 'Eje: fatiga bajo la rueda')
 de('Rueda y eje', 'Eje: fatiga en el hombro del rodamiento', 'Eje: fatiga en el hombro del rodamiento')
@@ -31,6 +32,7 @@ def fijo(z):
     return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
 PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22216 fijo: vida de 40 000 h, clase F', PF * kv, 264., 'kN')
 v('Rueda y eje', 'Rodamiento 22216 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 264., 'kN')
+v('Rueda y eje', 'Anillo de retención de Ø80: apoyo en la ranura del eje', n.gH['H'] * 1e3 / (pi / 4 * (80**2 - 76.5**2)), .5 * n.FY41, 'MPa')
 P0 = max(z['R'] + 3. * z['H'] for z in n.F); assert 275 / P0 >= 3; v('Rueda y eje', f'Rodamiento 22216: carga estática (reserva {275 / P0:.2f}, mínimo 3)', P0, 275., 'kN')
 FYCH = 430.                                                       # chavetas SAE 1045, fluencia 430 a 550 MPa: más blandas que el eje, reserva de 1.5 o más
 v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 42.5 * 1e3 / (5 * 34), FYCH / 1.5, 'MPa')
@@ -96,7 +98,7 @@ v('Cajón', 'Alma donde empieza la pared, toda la fuerza en el alma: fatiga (cat
 v('Cajón', 'Alma donde termina el fondo, toda la fuerza en el alma: fatiga (cat. E)', dsv(t.XF, 0., 0.), fsr('E'), 'MPa')
 PW = 2 * t.T_LAT * 220
 v('Cordones', 'Pared–tapa superior, filete de 6 corrido: empuje lateral en 150 mm', Hm * rb * 1e3 / 150, W5, 'N/mm')
-c = CH['Puerta de punta: golpe del paragolpe']; v('Cajón', 'Tapa de cabecera de 19.05, F-36: golpe contra el tope', c[2] / 1e3 * 149.3 / 133.4, c[3] / 1e3 * 345. / 225., 'kN·m')
+c = CH['Puerta de punta: golpe del paragolpe']; v('Cajón', 'Tapa de cabecera de 19.05, F-36: golpe contra el tope', n.F_T * (149.3 / 4 - 56. / 8) / 1e3, c[3] / 1e3 * 345. / 225., 'kN·m')
 # --- cajón entre las diagonales: los dos extremos de base soldada más cargados (x = 722.5), con el par de la rueda corrido hasta ahí y el momento de RISA en esa sección
 XB = 612.5 + 110; LB = (1250. - XB) / 1e3
 def rg(L): return max(L) - min(L)
@@ -142,10 +144,10 @@ R[ip] = (R[ip][0], 'Pared: pie del cordón Ø236, empuje lateral invertido más 
 # el otro extremo: hasta x = 1132 la pared no tomó nada; todo pasa por media vuelta del Ø236 (4.5) y por el cordón pared–tapa (6), de 1132 a la punta. Equilibrio de la sección: axial, flexión y corte, la mitad por lado
 XH = t.X0 - 118.; yn = (2 * 220 * 4.8 * 110. + 180 * 6.35 * 223.175) / (2 * 220 * 4.8 + 180 * 6.35); N2 = dN / 1.5 / 2 * 1e3; V2 = (max(Nw) - min(Nw)) / 2 * 1e3; M2 = V2 * 118. + 2 * TN * 1e3
 G0 = [q for i in range(300) for q in ((t.X0 + 116 * cos(pi / 2 + pi * (i + .5) / 300), 82 + 116 * sin(-pi / 2 + pi * (i + .5) / 300), pi * 116 / 300 * .707 * 4.5), (XH + (t.X1 - XH) * (i + .5) / 300, 220., (t.X1 - XH) / 300 * .707 * 6)) if q[1] > 0]
-def grupo(G, N, V, M, x0, y0):                                    # tensión máxima en la garganta, método elástico
+def grupo_cord(G, N, V, M, x0, y0):                                    # tensión máxima en la garganta, método elástico
     a = sum(q[2] for q in G); xg = sum(q[0] * q[2] for q in G) / a; yg = sum(q[1] * q[2] for q in G) / a; J = sum(((q[0] - xg)**2 + (q[1] - yg)**2) * q[2] for q in G); m = M + N * (yg - y0) + V * (xg - x0)
     return max(hypot(N / a - m * (y - yg) / J, s * V / a + m * (x - xg) / J) for x, y, _ in G for s in (1, -1)), a
-v('Cordones', 'Pared: Ø236 y tapa, toda la fuerza en el alma hasta 1132: fatiga (cat. F)', max(grupo(G0, s * N2, V2, M2, XH, yn)[0] for s in (1, -1)), fsr('F'), 'MPa')
+v('Cordones', 'Pared: Ø236 y tapa, toda la fuerza en el alma hasta 1132: fatiga (cat. F)', max(grupo_cord(G0, s * N2, V2, M2, XH, yn)[0] for s in (1, -1)), fsr('F'), 'MPa')
 # --- brida de la diagonal comprimida: la cartela apoya en el centro y las almas están a 83; franja de 220, sin contar la placa de arriba
 QC = max(abs(x['N']) / 220 * 1e3 + 6 * (abs(x['Mz'])) * 1e6 / 220**2 for _, _, _, x in D)
 v('Cajón', 'Brida de la diagonal de 28.6: flexión entre almas, por mm de largo', QC * 166 / 4 / 1e3, .9 * F36 * 28.6**2 / 4 / 1e3, 'kN·mm/mm')
@@ -186,8 +188,9 @@ GAP = [np.zeros(4)] + [a * v_ for a in (1, -1) for v_ in (np.array([0., -rk, 1.,
 def ext(w, T): F = np.array([0., -w, 0.]); M = np.cross(np.array([-nt.XG, 0., 1.6]), F); M[2] += T; return np.r_[F, M]      # peso del KL2 en su centro de gravedad y reacción al par, N y N·mm
 def resuelve(C, k, e, d): q = np.linalg.solve(C[np.ix_(LIB, LIB)] + k * CE, (C @ e)[LIB] - d); p = e.copy(); p[LIB] -= q; return q, p      # q: sobre el eje; p: sobre el soporte
 def en(p, P): return np.r_[p[:3], p[3:] + np.cross(RK - np.array(P), p[:3])]
-O = {}
-def up(k, x): O[k] = max(O.get(k, 0.), float(x))
+O = {}; OD, SN = {}, {}                                                    # OD: esfuerzos del caso que da el máximo de cada O; los usa la memoria 3
+def up(k, x):
+    if float(x) > O.get(k, 0.): O[k] = float(x); OD[k] = dict(SN)
 xn = [sqrt(max((t.S_D / 2)**2 - y * y, 0.)) for y in (0., t.S_B[1])]      # media cuerda del agujero de la tapa a la altura del eje y de los bulones
 CD = [((bh / 2, y * t.S_T / 2), (-bh / 2, y * t.S_T / 2)) for y in (1, -1)] + [((x * (bv + e_) / 2, -t.S_T / 2), (x * (bv + e_) / 2, -t.S_T / 2 - hn)) for x in (1, -1) for e_ in (tn, -tn)]      # cordones contra la cara vertical: dos a lo ancho de la horizontal y dos por nervio
 LC = sum(hypot(p[0] - q[0], p[1] - q[1]) for p, q in CD); yc_ = sum(hypot(p[0] - q[0], p[1] - q[1]) * (p[1] + q[1]) / 2 for p, q in CD) / LC
@@ -198,6 +201,7 @@ def cordon(a):                                                      # N/mm en el
 def toma(p, k, Lf):
     a, b, f_, w, e = (en(p, P) for P in ((xm, ys, t.ZGE), (xm, ys, t.ZGE + Lf), (xm, t.YP, t.ZK), (t.X0, 0., ZP), (xm, t.YP, ZP))); Zv = bh * t.S_T**2 / 6; bn = 2 * (tn + 2 * t.S_T); mt = abs(a[5]) / bv * Lf / 2 / (tn * (hn + t.S_T)**2 / 6)      # par: lo toman los dos bordes con su nervio, como dos vigas empotradas en las dos puntas (sin contar la torsión propia, lado seguro)
     a[3] = (abs(a[3]) + abs(b[3]) / 3) * (1 if a[3] > 0 else -1)      # el momento cambia de signo cerca de la cara vertical y la cuenta de barras da casi cero en la raíz: se suma un tercio del de la primera fila de patas, que cubre lo que da el control por elementos finitos de la revisión
+    SN.update(a=a, b=b, f=f_, w=w, e=e, mt=mt, Lf=Lf)
     up(k + 'chapa', abs(a[3]) / WT + mt + abs(a[4]) / (t.S_T * bh**2 / 6) + abs(a[2]) / (_a + _n)); up(k + 'fila', abs(b[3]) / WT * bh / (bh - 36) + mt + abs(b[4]) / (t.S_T * (bh**2 / 6 - 36 * 75.**2 * 2 / bh)) + abs(b[2]) / (_a + _n - 36 * t.S_T))
     up(k + 'plegado', abs(e[3]) / (bn * t.S_T**2 / 6) + abs(e[5]) / (t.S_T * bh**2 / 6) + abs(e[1]) / bh / t.S_T); up(k + 'cord', cordon(a)); up(k + 'ras', (abs(a[1]) + 2 * abs(a[5]) / bv) * _a * yb_ / IT / 4)
     up(k + 'cara', abs(e[3]) * (1 + 2 * (t.X0 - xm) / (t.S_W + xn[1])) / (2 * (t.S_W - xn[1] - 18) * t.S_T**2 / 6) + abs(w[5]) / ((t.S_W - xn[1] - 18) * t.S_T * (t.S_W + xn[1])) + (abs(w[1]) + abs(w[0])) / (2 * (t.S_W - xn[1] - 18) * t.S_T))      # secciones a los costados del agujero, en la fila de abajo de bulones, netas del Ø18; todo lo que baja de la chapa horizontal pasa por ahí
@@ -210,7 +214,7 @@ for zf in (t.PZ[0], t.PZ[0] - 17.5):                                # borde del 
     for k in (1., 3., 10.):
         for s_, sd, sh_, g_ in itertools.product((1, -1), (1, -1), (1, -1), GAP):
             for nm, T in (('pat', TP), ('serv', TN)):
-                q, _ = resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3), sd * D0 + sh_ * DH + g_); up('F' + nm, hypot(q[0], q[1]) / 1e3)
+                q, p_ = resuelve(C, k, ext(nt.W * 1e3, s_ * T * 1e3), sd * D0 + sh_ * DH + g_); SN.update(q=q, p=p_, k=k, d=sd * D0 + sh_ * DH + g_, C=C, T=s_ * T, zf=zf); up('F' + nm, hypot(q[0], q[1]) / 1e3)
                 for lab, z in (('rod', ZR), ('boca', t.Z1)): up('M' + lab + nm, hypot(q[2] - (t.ZK - z) * q[1], q[3] + (t.ZK - z) * q[0]) / 1e6)
             toma(resuelve(C, k, ext(1.5 * nt.W * 1e3, s_ * 1.2 * TP * 1e3), 1.5 * (sd * D0 + sh_ * DH) + g_)[1], 'E', Lf)
         p1 = resuelve(C, k, ext(0., 0.), D0)[1]
@@ -235,7 +239,7 @@ v(SO, 'Cara vertical a los costados del agujero de la tapa: flexión', O['Ecara'
 v(SO, 'M16 a la pared: corte', O['EV'], .945 * .75 * FNV * AB / 1e3, 'kN'); v(SO, 'M16 a la pared: tracción con corte', O['ET'], .75 * min(FNT, 1.3 * FNT - FNT / (.75 * FNV) * O['EV'] * 1e3 / AB) * AB / 1e3, 'kN')
 v(SO, 'M16: barrido de rosca en la pared de 19.05, con el pretensado', 91. + O['ET'], .75 * .6 * FU36 * .875 * pi * 16 * 16 / 1e3, 'kN')
 v(SO, 'M16 a la pared: aplastamiento de la chapa de 12.7', O['EV'], .75 * min(2.4 * 16 * 12.7 * FU, 1.2 * (30 - 9) * 12.7 * FU) / 1e3, 'kN')
-v(SO, 'M16 a la pared, caras granalladas sin pintar (clase B): deslizamiento', O['EV'], .85 * .50 * 1.13 * 91. * (1 - O['ET'] / (1.13 * 91.)), 'kN')
+v(SO, 'M16 a la pared, caras granalladas sin pintar (clase B): deslizamiento', O['EV'], .85 * .50 * 1.13 * .85 * 91. * (1 - O['ET'] / (1.13 * 91.)), 'kN')
 Sp += O['RM'] * 6 / (220 * t.T_LAT**2); R[ip] = (*R[ip][:2], Sp, R[ip][3], 'MPa', Sp / R[ip][3])      # flexión de la pared fuera de su plano por el soporte
 MF_ = 2 * TN; _b1 = t.X0 - t.S_B[0]                                 # el par del motor entra al cajón por estos bulones, junto a la rueda: rango completo, N·m
 _u = U(max(t.XF - _b1, 1.)); v(SO, 'Alma en los agujeros Ø18, toda la fuerza en el alma: fatiga (cat. D)', max(dsv(_b1, y - t.YI, _u) for y in (-t.S_B[1], t.S_B[1])) * 220 / (220 - 36), fsr('D'), 'MPa')
@@ -246,18 +250,18 @@ def grupo(g, V, ML, q):                                              # 2 M16 uno
     v(g, 'M16 8.8: corte del bulón', V1, .945 * .75 * FNV * AB / 1e3, 'kN'); v(g, 'M16 8.8: tracción con corte', T1, .75 * fnt * AB / 1e3, 'kN')
     v(g, 'M16: barrido de rosca en la barra de 19.05, con el pretensado', 91. + T1, .75 * .6 * FU36 * .875 * pi * 16 * 16 / 1e3, 'kN')
     v(g, 'M16: aplastamiento de la pierna de 12.7', V1, .75 * min(2.4 * 16 * 12.7 * FU, 1.2 * (30 - 9) * 12.7 * FU) / 1e3, 'kN')
-    v(g, 'M16 pretensados, caras granalladas sin pintar (clase B): deslizamiento', V1, .85 * .50 * 1.13 * 91. * (1 - T1 / (1.13 * 91.)), 'kN')
+    v(g, 'M16 pretensados, caras granalladas sin pintar (clase B): deslizamiento', V1, .85 * .50 * 1.13 * .85 * 91. * (1 - T1 / (1.13 * 91.)), 'kN')
     v(g, 'Barras roscadas–alma, filete de 4', q, min(W4, .75 * .6 * FU * 4.8), 'N/mm')
 # --- garra antivuelco: 2 M16, uno sobre otro; solo el tiro de vuelco. Cota: el tiro de las dos ruedas en una sola punta y la testera pivoteando en la otra rueda
 GA = 'Garra antivuelco'; FG = n.FG * 2 * t.X0 / (t.X0 + t.XG); eg = (t.ZG + t.T_GAR / 2) - (t.Z0 + 47.5); MG = FG * eg
 _lb = t.BG_Y[1] - t.BG_Y[0]; grupo(GA, FG, MG, FG / (2 * _lb) * 1e3 + MG * 1e3 / (_lb**2 / 3))
 v(GA, 'Pierna y labio de 12.7: flexión', MG / 1e3, .9 * F24 * 150 * 12.7**2 / 4 / 1e6, 'kN·m')
 v(GA, 'Labio–pierna, dos filetes de 5 en 150 mm', (FG / 300 + MG / (12.7 * 150)) * 1e3, W5, 'N/mm')
-MG2 = max(rg([x['Mz'] + e * x['Vy'] * (1250. - t.XG) / 1e3 for x in L]) for L in CJ.values() for e in (1, -1)) / 1.5; bl = 60 - 3.25      # peor caso: el labio tira en el borde del ala; brazo hasta la cara del alma del HEB 120 (6.5). Trabaja solo el largo del labio
-v(GA, 'Ala del riel HEB 120 (11 mm) bajo el labio: flexión', FG * 1e3 * bl / (t.G_LG * 11.**2 / 4), .9 * F24, 'MPa'); v(GA, 'Alma del riel HEB 120 (6.5 mm): flexión por el tiro de un solo lado', FG * 1e3 * 60 / (t.G_LG * 6.5**2 / 4), .9 * F24, 'MPa')
-v(GA, 'Alma junto a la barra roscada de 48: fatiga (cat. C)', max(dsv(1103.3, y - t.YI, 1.) + (2 * MF_ * 1e3 + MG2 * 1e6) * abs(y - t.YI - yg) / Ic for y in t.BG_Y), fsr('C'), 'MPa')      # S-CR61: entre la rueda y la garra no entra otra barra; el momento se lleva por estática
+MG2 = max(rg([x['Mz'] + e * x['Vy'] * (1250. - t.XG) / 1e3 for x in L]) for L in CJ.values() for e in (1, -1)) / 1.5; bl_ = 60 - 3.25      # peor caso: el labio tira en el borde del ala; brazo hasta la cara del alma del HEB 120 (6.5). Trabaja solo el largo del labio
+v(GA, 'Ala del riel HEB 120 (11 mm) bajo el labio: flexión', FG * 1e3 * bl_ / (t.G_LG * 11.**2 / 4), .9 * F24, 'MPa'); v(GA, 'Alma del riel HEB 120 (6.5 mm): flexión por el tiro de un solo lado', FG * 1e3 * 60 / (t.G_LG * 6.5**2 / 4), .9 * F24, 'MPa')
+v(GA, 'Alma junto a la barra roscada de 48: fatiga (cat. C)', max(dsv(1103.3, y - t.YI, 1.) + MG2 * 1e6 * abs(y - t.YI - yg) / Ic for y in t.BG_Y), fsr('C'), 'MPa')      # S-CR61: entre la rueda y la garra no entra otra barra; el momento se lleva por estática
 KN = 1 / (1 - sum(18 * t.T_AL * (y - t.YI - yg)**2 for y in t.G_Y) / Ic)      # descuento de los dos Ø18 en la inercia
-v(GA, 'Alma en los Ø18 de la garra: fatiga (cat. D)', max(dsv(1103.3, y - t.YI, 1.) + (2 * MF_ * 1e3 + MG2 * 1e6) * abs(y - t.YI - yg) / Ic for y in (t.G_Y[0] - 9, t.G_Y[1] + 9)) * KN * 220 / (220 - 36), fsr('D'), 'MPa')
+v(GA, 'Alma en los Ø18 de la garra: fatiga (cat. D)', max(dsv(1103.3, y - t.YI, 1.) + MG2 * 1e6 * abs(y - t.YI - yg) / Ic for y in (t.G_Y[0] - 9, t.G_Y[1] + 9)) * KN * 220 / (220 - 36), fsr('D'), 'MPa')
 _a, _b = t.G_Y[0] - t.YI, t.YS - t.G_Y[1]; P1 = MG * 1e3 / (2 * ey); MB = P1 * 2 * ey / 220 * max(_a, _b); v(GA, 'Barra roscada vertical de 48 × 19.05: flexión, apoyada en fondo y tapa', MB, .9 * 345. * (48 - 14) * 19.05**2 / 4, 'N·mm')
 v(GA, 'Alma entre la punta de la barra y la tapa o el fondo: flexión', P1 * 2 * ey / 220 * max(t.YS - t.BG_Y[1], t.BG_Y[0] - t.YI) / (48 * t.T_AL**2 / 4), .9 * F24, 'MPa')
 v(GA, 'Cajón: flexión por el tiro de la garra, con la rueda en el aire', n.FG * (t.X0 - t.XG) * 1e3 * (226.35 - yg) / Ic, .9 * F24, 'MPa')

@@ -1,0 +1,494 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Soporte del motorreductor del carro}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler · testera motriz, Lentax KL2 tomado por sus cuatro patas}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Soporte del motorreductor del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{29 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Fuerza sobre el eje hueco del KL2 & 0.69 & \cumple\\
+\textbf{Bulones de las patas: fatiga} & 0.74 & \cumple\\
+Patas: deslizamiento sobre la chapa & 0.24 & \cumple\\
+Chapa horizontal en la primera fila de patas: flexión & 0.44 & \cumple\\
+Chapa horizontal en la primera fila de patas: fatiga & 0.70 & \cumple\\
+Raíz de los filetes de la chapa horizontal: fatiga & 0.39 & \cumple\\
+Cordones contra la cara vertical: fatiga & 0.25 & \cumple\\
+Cara vertical en el pie de los cordones: flexión & 0.38 & \cumple\\
+Cara vertical a los costados del agujero de la tapa: flexión & 0.43 & \cumple\\
+Cara vertical a los costados del agujero de la tapa: fatiga & 0.35 & \cumple\\
+Rosca M16 en la pared: barrido & 0.59 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.64 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & AISC 360-22 (LRFD)\\
+Cargas & Lentax 723, RISA V28 e ISO 5049-1\\
+Cálculo & \texttt{memorias/testera-carro/rev-1/memoria\_3.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): corrimiento del rodamiento, luz de armado y tensiones junto al agujero de la tapa.
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica el soporte que toma al motorreductor Lentax KL2 por sus cuatro patas, en la testera motriz del carro del redler. Son dos por carro. También se calcula la fuerza que ese soporte le mete al eje de la rueda.
+
+Fuera del alcance, con memoria propia: eje y rodamientos; cajón de la testera; garra antivuelco.
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas, criterios e interpretaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
+AISC 360-22 (LRFD) & Resistencia de chapas, cordones y bulones; fatiga por el apéndice 3\\
+ISO 5049-1 & Factores de carga: 1.50 en el peso y en la carga de rueda, 1.20 en el par con la rueda patinando\\
+Lentax, catálogo 723 & Peso, medidas, montaje con patas y eje hueco, y fuerza radial admisible\\
+NSK, informe técnico E728 & Corrimiento radial del rodamiento\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep1pt
+\item \textbf{Un solo cuerpo tomado en dos lugares.} El reductor está sostenido por el eje de la rueda y por el soporte. La estática no alcanza para saber cuánto toma cada uno: hace falta comparar cuánto cede cada lado. Se calcula en la sección 5.
+\item \textbf{Envolvente.} Se combinan los dos sentidos de marcha, la rueda cargada o descargada, la luz de armado y el eje con su rigidez, tres y diez veces más flexible. Cada verificación toma el caso que le da el máximo, con todos sus esfuerzos simultáneos.
+\item \textbf{Bulones de las patas a fatiga.} La carcasa es de fundición. La AISC no da reparto para esa unión, así que el bulón se cuenta con toda la tracción que varía, sin descontar nada por el pretensado.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\includegraphics[width=0.95\linewidth]{soporte.pdf}\\{\small\itshape Soporte del motorreductor. Cotas en milímetros, del CAD.}\end{center}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l l X l@{}}\toprule Pieza & Medida (mm) & Función & Material\\\midrule
+Cara vertical & 12.7, 340 de ancho, agujero Ø230 & Rodea la tapa del rodamiento y se abulona a la pared del cajón & F-24\\
+Chapa horizontal & 12.7, 270 de ancho & Recibe las cuatro patas del KL2 & F-24\\
+Nervios, dos & $9.5\times30$ por abajo, a 10 de los bordes & Rigidizan la chapa horizontal & F-24\\
+Cordones & filetes de 6 en todo el contacto & Unen las cuatro chapas & E70\\
+Bulones a la pared, cuatro & M16 8.8 a $\pm140$ y $\pm55$ del eje & Pasan la fuerza al cajón, roscados en 19.05 & Clase 8.8\\
+Bulones de las patas, cuatro & M16 8.8 a $150\times165$ & Toman el motorreductor & Clase 8.8\\\bottomrule\end{tabularx}\end{center}
+F-24: $F_y=235$, $F_u=360$\,MPa. F-36 de la pared: $F_u=490$\,MPa. Chapas según IRAM-IAS U 500-42.
+\subsection{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
+$G$ & Peso del motorreductor & 1.064\,kN & Lentax 723\\
+$x_G$ & Del eje de la rueda al centro de gravedad del KL2, a lo largo del riel & 169.0\,mm & Lentax 723\\
+$T_p$, $T_r$ & Par de placa y par con la rueda patinando & 434 y 1\,499\,N·m & Memoria de la rueda\\
+$x$, $y$, $z$ & A lo largo del riel, hacia arriba y a lo largo del eje & -- & Convención\\
+$\delta$ & Cuánto se mueve el eje respecto de la pared & sección 5 & Cálculo\\
+$C_s$, $C_e$ & Flexibilidad del soporte y del eje: cuánto ceden por unidad de fuerza & sección 5 & Cálculo\\
+$q$ & Fuerzas y momentos entre el reductor y el eje & sección 5 & Cálculo\\
+$I_h$, $W_h$ & Inercia y módulo de la chapa horizontal con sus nervios & sección 6 & CAD\\
+DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
+\section{Resumen de verificaciones}
+Las 22 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: bulones de las patas: fatiga.
+\begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
+Fuerza sobre el eje hueco del KL2 & 0.69 & -- & \cumple\\
+Bulones de las patas: tracción & 0.10 & 15.8 & \cumple\\
+Patas: que no se separen de la chapa & 0.10 & -- & \cumple\\
+\textbf{Bulones de las patas: fatiga} & 0.74 & -- & \cumple\\
+Patas: deslizamiento sobre la chapa & 0.24 & 5.9 & \cumple\\
+Chapa horizontal en la primera fila de patas: flexión & 0.44 & 3.1 & \cumple\\
+Chapa horizontal en la primera fila de patas: fatiga & 0.70 & -- & \cumple\\
+Raíz de los filetes de la chapa horizontal: fatiga & 0.39 & -- & \cumple\\
+Cordones contra la cara vertical: resistencia & 0.17 & 9.5 & \cumple\\
+Cordones contra la cara vertical: fatiga & 0.25 & -- & \cumple\\
+Cordones entre nervio y chapa horizontal: resistencia & 0.13 & 12.3 & \cumple\\
+Cordones entre nervio y chapa horizontal: fatiga & 0.22 & -- & \cumple\\
+Cara vertical en el pie de los cordones: flexión & 0.38 & 3.5 & \cumple\\
+Cara vertical en el pie de los cordones: fatiga & 0.19 & -- & \cumple\\
+Cara vertical a los costados del agujero de la tapa: flexión & 0.43 & 3.1 & \cumple\\
+Cara vertical a los costados del agujero de la tapa: fatiga & 0.35 & -- & \cumple\\
+Bulones a la pared: corte & 0.15 & 10.8 & \cumple\\
+Bulones a la pared: tracción con corte & 0.01 & 183.5 & \cumple\\
+Rosca M16 en la pared: barrido & 0.59 & 2.3 & \cumple\\
+Aplastamiento y desgarro de la cara vertical & 0.09 & 18.2 & \cumple\\
+Bulones a la pared: deslizamiento & 0.21 & 6.9 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.64 & -- & \cumple\\
+\bottomrule\end{longtable}\end{center}
+FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
+\section{Demanda: de dónde sale cada fuerza}
+\subsection{Fuerzas de afuera}
+Son dos: el peso $G$ y la reacción al par del motor. El par que la rueda recibe por el eje hueco vuelve, igual y contrario, sobre la carcasa. El soporte lo toma y lo pasa a la pared del cajón.
+\begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsize]
+\fill[blue!8] (-130,-180) rectangle (130,150); \draw (-130,-180) rectangle (130,150); \draw (0,0) circle (30); \node at (-60,60) {KL2};
+\fill[gray!35] (-170,-192.7) rectangle (100,-180); \draw (-170,-192.7) rectangle (100,-180); \draw (-150,-192.7) rectangle (-140.5,-222.7); \draw (71,-192.7) rectangle (80.5,-222.7);
+\draw[red,thick,-stealth] (-169,60) -- (-169,-60) node[below] {$G$}; \draw[red,thick,-stealth] (60,0) arc (0:270:60); \node[red] at (95,-50) {$T$};
+\draw[blue,thick,-stealth] (0,0) -- (0,110) node[right] {$q_y$}; \draw[blue,thick,-stealth] (0,0) -- (105,0) node[above] {$q_x$};
+\draw[blue,thick,-stealth] (-110,-300) -- (-110,-230) node[at start,below] {soporte}; \draw[blue,thick,-stealth] (40,-230) -- (40,-300) node[below] {soporte};
+\draw[|<->|] (-169,185) -- node[above] {$x_G=169$} (0,185);
+\end{tikzpicture}\\{\small\itshape Motorreductor suelto, visto desde la cola del motor. En rojo, las fuerzas de afuera; en azul, las que le hacen el eje ($q$) y el soporte.}\end{center}
+\subsection{Movimiento del eje}
+Cuando la rueda se carga, el eje baja un poco respecto de la pared: cede el rodamiento, cede la pared y se curva el eje. El soporte está fijo a la pared y no lo acompaña. Entonces el eje empuja al reductor y el reductor empuja al soporte.
+\paso{Corrimiento del rodamiento}{Se reparte la carga entre 2 hileras de 21 rodillos de 12\,mm de largo y 8.2° de inclinación, con juego de hasta 0.12\,mm y hasta el 60\,\% de la carga en un rodamiento. Vale entre la menor y la mayor carga de rueda, 6.14 y 49.62\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_r=7.7\cdot10^{-5}\,\frac{Q^{0.9}}{l_w^{0.8}}\;\text{por rodillo}\;\Rightarrow\;\Delta\delta_r=\boxed{0.0167\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{NSK E728, sección 5.7, ec. (1); Supuesto S-CR58}
+\paso{Giro del eje en el rodamiento}{$L=141.8$ entre rodamientos y $b=70$ de cubo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\theta=\frac{\Delta N\,(3L^2-b^2)}{48\,E\,I}=\frac{43\,477\,(3\cdot141.8^2-70^2)}{48\cdot200\,000\cdot\pi\,85^4/64}=\boxed{9.80\cdot10^{-5}\,\mathrm{rad}}\end{aligned}$\par\vspace{2pt}}{Viga apoyada con carga repartida en el cubo}
+\paso{Movimiento del eje en el centro del reductor}{0.005 y 0.006 son cotas de lo que ceden el alojamiento y la pared. $z_K=189.5$\,mm va del rodamiento al centro del reductor. A lo largo del riel el eje se mueve en proporción a la fuerza de tracción.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\delta_y=\Delta\delta_r+0.005+0.006+\theta\,z_K=0.0167+0.005+0.006+9.80\cdot10^{-5}\cdot189.5=\boxed{0.0463\,\mathrm{mm}}\\[2pt]
+\delta_x=0.0998\,\delta_y=\boxed{0.0046\,\mathrm{mm}}\end{aligned}$\par\vspace{2pt}}{Supuesto S-CR58; tracción: $2T_p/(D\,\Delta N)$}
+\paso{Luz de armado}{Luz máxima entre el soporte y la pared en una fila de bulones, que se cierra al apretar. Se prueba en los cuatro sentidos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}h=0.03\,\mathrm{mm}\;\Rightarrow\;\theta_x=\frac{0.03}{2\cdot55}\,,\quad\theta_y=\frac{0.03}{2\cdot140}\end{aligned}$\par\vspace{2pt}}{Supuesto S-CR59, requisito de montaje}
+\subsection{Reparto entre el eje y el soporte}
+El eje hueco desliza y gira libre sobre el eje. Entre los dos quedan cuatro esfuerzos: $q_x$, $q_y$, $m_x$ y $m_y$. Se obtienen con una condición: en el centro del reductor, el soporte y el eje tienen que moverse lo mismo.
+\paso{Condición}{$p_0$ son el peso y el par, llevados al centro del reductor. $C_s$ suma la cara vertical y la chapa horizontal con sus nervios, a flexión, corte y torsión; la carcasa se toma rígida. $C_e$ es la del eje entre el rodamiento y el reductor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}(C_s+C_e)\,q=C_s\,p_0-\delta\end{aligned}$\par\vspace{2pt}}{Método de las fuerzas; Shigley 11.ª, capítulo 4}
+\paso{Caso que da la mayor fuerza en el eje}{Orden de filas y columnas: $x$, $y$, giro en $x$, giro en $y$. Rueda patinando, eje con su rigidez.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s=\begin{bmatrix}3.44\cdot10^{-4}&-2.71\cdot10^{-5}&0&1.21\cdot10^{-6}\\-2.71\cdot10^{-5}&3.31\cdot10^{-4}&-2.00\cdot10^{-6}&0\\0&-2.00\cdot10^{-6}&1.24\cdot10^{-8}&0\\1.21\cdot10^{-6}&0&0&7.36\cdot10^{-9}\end{bmatrix}\\[2pt]
+C_e=\begin{bmatrix}1.57\cdot10^{-5}&0&0&9.98\cdot10^{-8}\\0&1.57\cdot10^{-5}&-9.98\cdot10^{-8}&0\\0&-9.98\cdot10^{-8}&6.71\cdot10^{-10}&0\\9.98\cdot10^{-8}&0&0&6.71\cdot10^{-10}\end{bmatrix}\end{aligned}$\par\vspace{2pt}}{Unidades: mm, N y rad}
+\small\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}C_s\,p_0-\delta=\begin{Bmatrix}-1.28\\-0.20\\2.52\cdot10^{-3}\\-9.78\cdot10^{-6}\end{Bmatrix}\;\Rightarrow\;q=\begin{Bmatrix}-10.20\,\mathrm{kN}\\-7.97\,\mathrm{kN}\\-1.091\,\mathrm{kN\cdot m}\\1.663\,\mathrm{kN\cdot m}\end{Bmatrix}\end{aligned}$\par\vspace{2pt}\normalsize
+
+\chequeo{Fuerza sobre el eje hueco del KL2}{Rueda patinando, sin factor}{$12.95\,\mathrm{kN}$}{$18.80\,\mathrm{kN}$}{0.69}{\okbox}
+\paso{Fuerza radial}{Con el par de placa el máximo es 9.58\,kN.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=\sqrt{q_x^2+q_y^2}=\sqrt{10.20^2+7.97^2}=\boxed{12.95\,\mathrm{kN}}\le18.8\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Lentax 723, pág. 16, KL2 de eje hueco, 21 a 40 rpm}
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule Causa, por separado & Fuerza en el eje (kN)\\\midrule
+Movimiento del eje por la carga de la rueda & 7.2\\ Par de placa & 2.3\\ Par con la rueda patinando & 7.9\\ Luz de armado de 0.03\,mm & 0.2\\\bottomrule\end{tabular}\\{\small\itshape Las causas se suman como vectores, con el peso.}\end{center}
+\subsection{Esfuerzos que recibe el soporte}
+Lo que no toma el eje lo toma el soporte: $p=p_0-q$. En cada sección se llevan esas fuerzas por estática. La tabla da los del caso que gobierna cada verificación. Las fuerzas son de la carga factorizada, y los rangos de fatiga, sin factor.
+\begin{center}\small\begin{tabular}{@{}l ccccc@{}}\toprule Sección & $F_x$ (kN) & $F_y$ (kN) & $M_x$ (N·m) & $M_y$ (N·m) & $M_z$ (N·m)\\\midrule
+Patas, resistencia & 8.76 & -11.75 & -1\,848 & -1\,431 & 80\\
+Patas, rango con tracción & 0.91 & -7.42 & -1\,188 & -149 & 11\\
+Patas, deslizamiento & 12.89 & 10.21 & 1\,645 & -2\,114 & 105\\
+Primera fila de patas, resistencia & -5.96 & 11.41 & 719 & 378 & -18\\
+Primera fila de patas, rango & 3.13 & -7.72 & -464 & -200 & 14\\
+Chapa horizontal en la raíz, resistencia & -5.96 & 11.41 & 296 & 31 & -18\\
+Chapa horizontal en la raíz, rango & 3.13 & -7.72 & -170 & -18 & 14\\
+Cara vertical, pie de los cordones, resistencia & 9.41 & -5.34 & 145 & 70 & 187\\
+Cara vertical, pie de los cordones, rango & 3.13 & -7.72 & 34 & 2 & 34\\
+Cara vertical, eje de la rueda, resistencia & 9.41 & -5.34 & 145 & 70 & 2\,068\\
+Cara vertical, eje de la rueda, rango & 5.95 & 7.04 & -31 & 11 & 868\\
+Bulones a la pared, corte & 12.93 & 10.43 & -55 & 20 & 2\,068\\
+\bottomrule\end{tabular}\end{center}
+En la raíz, $M_x$ cambia de signo cerca de la cara vertical. Para no quedar del lado inseguro se le suma un tercio del momento de la primera fila de patas.
+\subsection{Rangos admisibles de fatiga}
+Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
+\paso{Categorías por tensión normal}{La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}\\[2pt]
+\text{C}:\;6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{1/3}=\boxed{106.4\,\mathrm{MPa}}\\[2pt]
+\text{D}:\;6900\left(\frac{2.20}{1.2\cdot10^6}\right)^{1/3}=\boxed{84.4\,\mathrm{MPa}}\\[2pt]
+\text{E}:\;6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\\[2pt]
+\text{E'}:\;6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3}=\boxed{47.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1}
+\paso{Garganta de un filete, categoría F}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
+\section{Patas y chapa horizontal}
+\chequeo{Bulones de las patas: tracción}{Resistencia: peso con 1.50 y par patinando con 1.20}{$9.16\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.10}{\okbox}
+\paso{Tracción en el bulón más cargado}{Bulones a $b_x=150$ y $b_z=165$. El par lo toma entero la primera fila, más la cupla que la empotra. $l_f$ es el tramo libre hasta la cara vertical.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{F_y}{4}+\frac{M_x}{2\,b_z}+\frac{M_z}{b_x}\left(1+\frac{l_f}{2\,b_z}\right)\\[2pt]
+T=\frac{11.75}{4}+\frac{1.848}{2\cdot0.165}+\frac{0.080}{0.150}\left(1+\frac{58.1}{2\cdot165}\right)=\boxed{9.16\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\,F_{nt}\,A_b=0.75\cdot600\cdot201.1\cdot10^{-3}=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1 y tabla J3.2}
+\chequeo{Patas: que no se separen de la chapa}{Resistencia: peso con 1.50 y par patinando con 1.20}{$9.16\,\mathrm{kN}$}{$91.00\,\mathrm{kN}$}{0.10}{\okbox}
+\paso{Tracción contra pretensado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=9.16\,\mathrm{kN}\le T_b=91\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla J3.1M, M16 grupo 120}
+\chequeo{Bulones de las patas: fatiga}{Rango de servicio, sin $\nu$}{$35.29\,\mathrm{MPa}$}{$48.00\,\mathrm{MPa}$}{0.74}{\okbox}
+\paso{Parte del ciclo que tracciona el bulón}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{F_y}{4}+\frac{M_x}{2\,b_z}+\frac{M_z}{b_x}\left(1+\frac{l_f}{2\,b_z}\right)\\[2pt]
+T=\frac{7.42}{4}+\frac{1.188}{2\cdot0.165}+\frac{0.011}{0.150}\left(1+\frac{58.1}{2\cdot165}\right)=\boxed{5.54\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, con el rango de servicio}
+\paso{Rango en la rosca}{Vale el umbral, porque es mayor. La parte del ciclo que comprime la pata pasa por contacto.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{T}{A_s}=\frac{5\,540}{157}=\boxed{35.3\,\mathrm{MPa}}\\[2pt]
+F_{SR}=6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{0.333}=47.4\;\Rightarrow\;F_{TH}=48\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, tabla A-3.1, caso 8.5, categoría G}
+\chequeo{Patas: deslizamiento sobre la chapa}{Resistencia: peso con 1.50 y par patinando con 1.20}{$5.73\,\mathrm{kN}$}{$23.89\,\mathrm{kN}$}{0.24}{\okbox}
+\paso{Fuerza por bulón}{$d=\sqrt{150^2+165^2}=223$\,mm. $F_z=0$, porque el eje hueco desliza.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\sqrt{\left(\frac{F_x}{4}\right)^2+\left(\frac{M_y}{2\,d}\right)^2}=\sqrt{3.22^2+4.74^2}=\boxed{5.73\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia}{Superficie clase A y $\phi=0.85$, por los agujeros holgados del pie. $T$ es la mayor tracción, aunque no sea del mismo caso.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\,\mu\,D_u\,T_b\left(1-\frac{T}{D_u\,T_b}\right)=0.85\cdot0.30\cdot1.13\cdot91\left(1-\frac{9.16}{1.13\cdot91}\right)=\boxed{23.89\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10, ec. J3-5a}
+\paso{Sección de la chapa horizontal con sus nervios}{$A_h=270\cdot12.7$ y $A_n=2\cdot9.5\cdot30$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\bar y=\frac{A_n\,(12.7+30)/2}{A_h+A_n}=\frac{570\cdot21.35}{3\,429+570}=3.04\,\mathrm{mm}\\[2pt]
+I_h=\sum\left(\frac{b\,h^3}{12}+A\,e^2\right)=\boxed{311\,624\,\mathrm{mm^4}}\,,\quad W_h=\frac{I_h}{12.7/2+30-\bar y}=\boxed{9\,356\,\mathrm{mm^3}}\end{aligned}$\par\vspace{2pt}}{CAD}
+\chequeo{Chapa horizontal en la primera fila de patas: flexión}{Resistencia: peso con 1.50 y par patinando con 1.20}{$92.19\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.44}{\okbox}
+\paso{Tensión}{Se descuentan los dos agujeros Ø18. El par $M_z$ lo toman los dos bordes con su nervio, como dos vigas empotradas en las puntas. En la raíz, contra la cara vertical, da 32.5\,MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_T=\frac{M_z}{240.5}\,\frac{l_f}{2}\,\frac{6}{t_n\,(h_n+t)^2}=0.75\,\mathrm{MPa}\\[2pt]
+\sigma=\frac{M_x}{W_h}\cdot\frac{270}{270-36}+\sigma_T+\frac{M_y}{W_y}=\frac{7.2\cdot10^{5}}{9\,356}\cdot1.154+0.75+\frac{3.8\cdot10^{5}}{135\,255}=\boxed{92.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F, suma elástica; $\phi F_y=0.90\cdot235$}
+\chequeo{Chapa horizontal en la primera fila de patas: fatiga}{Rango de servicio, sin $\nu$}{$59.29\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.70}{\okbox}
+\paso{Rango de tensión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_T=\frac{M_z}{240.5}\,\frac{l_f}{2}\,\frac{6}{t_n\,(h_n+t)^2}=0.58\,\mathrm{MPa}\\[2pt]
+\sigma=\frac{M_x}{W_h}\cdot\frac{270}{270-36}+\sigma_T+\frac{M_y}{W_y}=\frac{4.6\cdot10^{5}}{9\,356}\cdot1.154+0.58+\frac{2.0\cdot10^{5}}{135\,255}=\boxed{59.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
+\chequeo{Raíz de los filetes de la chapa horizontal: fatiga}{Rango de servicio, sin $\nu$}{$18.89\,\mathrm{MPa}$}{$47.94\,\mathrm{MPa}$}{0.39}{\okbox}
+\paso{Rango en la chapa}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma_T=\frac{M_z}{240.5}\,\frac{l_f}{2}\,\frac{6}{t_n\,(h_n+t)^2}=0.58\,\mathrm{MPa}\\[2pt]
+\sigma=\frac{M_x}{W_h}+\sigma_T+\frac{M_y}{W_y}=\frac{1.7\cdot10^{5}}{9\,356}+0.58+\frac{18\,011.5}{154\,305}=\boxed{18.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, contra la cara vertical}
+\paso{Rango admisible en la raíz de dos filetes}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}R_{FIL}=\frac{0.103+1.24\,(w/t)}{t^{0.167}}=\frac{0.103+1.24\cdot(6/12.7)}{12.7^{0.167}}=0.451\\[2pt]
+F_{SR}=6900\,R_{FIL}\left(\frac{4.4}{1.2\cdot10^6}\right)^{0.333}=\boxed{47.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-5M y A-3-6M, categoría C''}
+\section{Cordones}
+\paso{Resistencia por milímetro}{Vale la menor, la del nervio, para todos.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot6=916\,\mathrm{N/mm}\\[2pt]
+\text{nervio de 9.5, compartido por dos filetes}:\;0.75\cdot0.6\cdot360\cdot\frac{9.5}{2}=\boxed{769.5\,\mathrm{N/mm}}\\[2pt]
+\text{chapas de 12.7, dos filetes}:\;0.75\cdot0.6\cdot360\cdot\frac{12.7}{2}=1\,029\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4 y J4.2}
+\paso{Grupo de cordones contra la cara vertical}{Dos cordones de 270 en la chapa horizontal y cuatro de 30 en los nervios.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}L_w=660\,\mathrm{mm}\,,\quad \bar y_w=-3.88\,\mathrm{mm}\,,\quad I_x=75\,528\,\mathrm{mm^3}\,,\quad I_y=5\,018\,415\,\mathrm{mm^3}\end{aligned}$\par\vspace{2pt}}{Cordones como líneas; Manual AISC, parte 8}
+\chequeo{Cordones contra la cara vertical: resistencia}{Resistencia: peso con 1.50 y par patinando con 1.20}{$129.36\,\mathrm{N/mm}$}{$769.50\,\mathrm{N/mm}$}{0.17}{\okbox}
+\paso{Fuerza en el punto más cargado}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r_n=\frac{M_x\,y}{I_x}+\frac{M_y\,x}{I_y}=127.9\,\mathrm{N/mm}\\[2pt]
+r_x=\frac{F_x}{L_w}+\frac{M_z\,y}{I_x+I_y}=9.1\,\mathrm{N/mm}\,,\quad r_y=\frac{F_y}{L_w}+\frac{M_z\,x}{I_x+I_y}=17.4\,\mathrm{N/mm}\\[2pt]
+r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{129.4\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Método elástico}
+\chequeo{Cordones contra la cara vertical: fatiga}{Rango de servicio, sin $\nu$}{$17.61\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.25}{\okbox}
+\paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r_n=\frac{M_x\,y}{I_x}+\frac{M_y\,x}{I_y}=73.6\,\mathrm{N/mm}\\[2pt]
+r_x=\frac{F_x}{L_w}+\frac{M_z\,y}{I_x+I_y}=4.8\,\mathrm{N/mm}\,,\quad r_y=\frac{F_y}{L_w}+\frac{M_z\,x}{I_x+I_y}=11.7\,\mathrm{N/mm}\\[2pt]
+r=\sqrt{r_n^2+r_x^2+r_y^2}=\boxed{74.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, con el rango}
+\paso{Tensión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{r}{0.707\,w}=\frac{74.7}{0.707\cdot6}=\boxed{17.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Cordones entre nervio y chapa horizontal: resistencia}{Resistencia: peso con 1.50 y par patinando con 1.20}{$100.32\,\mathrm{N/mm}$}{$769.50\,\mathrm{N/mm}$}{0.13}{\okbox}
+\paso{Fuerza rasante}{$b_v=240.5$\,mm es la distancia entre nervios.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\left(F_y+\frac{2\,M_z}{b_v}\right)\frac{A_h\,\bar y}{4\,I_h}=\left(11\,837+\frac{2\cdot17\,642}{240.5}\right)\frac{3\,429\cdot 3.043}{4\cdot311\,624}=\boxed{100.3\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Flujo de corte $VQ/I$, en cuatro filetes}
+\chequeo{Cordones entre nervio y chapa horizontal: fatiga}{Rango de servicio, sin $\nu$}{$15.47\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.22}{\okbox}
+\paso{Rango}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\left(F_y+\frac{2\,M_z}{b_v}\right)\frac{A_h\,\bar y}{4\,I_h}=\left(7\,721+\frac{2\cdot13\,957}{240.5}\right)\frac{3\,429\cdot 3.043}{4\cdot311\,624}=\boxed{65.6\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Misma expresión}
+\paso{Tensión}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{65.6}{0.707\cdot6}=\boxed{15.5\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\section{Cara vertical y unión con la pared}
+\chequeo{Cara vertical en el pie de los cordones: flexión}{Resistencia: peso con 1.50 y par patinando con 1.20}{$80.31\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.38}{\okbox}
+\paso{Tensión}{El momento $M_x$ solo se cuenta en el ancho de los dos nervios, $b_n=2\,(9.5+2\cdot12.7)=69.8$\,mm; lo demás, en $b=270$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,M_x}{b_n\,t^2}+\frac{6\,M_z}{t\,b^2}+\frac{F_y}{b\,t}=77.53+1.21+1.56=\boxed{80.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11; $\phi F_y=211.5$\,MPa}
+\chequeo{Cara vertical en el pie de los cordones: fatiga}{Rango de servicio, sin $\nu$}{$20.35\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.19}{\okbox}
+\paso{Rango}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,M_x}{b_n\,t^2}+\frac{6\,M_z}{t\,b^2}+\frac{F_y}{b\,t}=17.88+0.22+2.25=\boxed{20.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Cara vertical a los costados del agujero de la tapa: flexión}{Resistencia: peso con 1.50 y par patinando con 1.20}{$89.93\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.43}{\okbox}
+\paso{Tensión}{Cada costado queda con $b_c=170-101-18=51.0$\,mm a la altura de los bulones. $z=271$\,mm separa los dos costados y $k_e=1.258$ cuenta que la chapa horizontal está corrida 35\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,M_x\,k_e}{2\,b_c\,t^2}+\frac{M_z}{b_c\,t\,z}+\frac{F_x+F_y}{2\,b_c\,t}=66.8+11.8+11.4=\boxed{89.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F y H1, suma elástica}
+\chequeo{Cara vertical a los costados del agujero de la tapa: fatiga}{Rango de servicio, sin $\nu$}{$29.32\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.35}{\okbox}
+\paso{Rango}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{6\,M_x\,k_e}{2\,b_c\,t^2}+\frac{M_z}{b_c\,t\,z}+\frac{F_x+F_y}{2\,b_c\,t}=14.3+4.9+10.0=\boxed{29.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D; Supuesto S-CR62}
+\chequeo{Bulones a la pared: corte}{Resistencia: peso con 1.50 y par patinando con 1.20}{$7.59\,\mathrm{kN}$}{$51.30\,\mathrm{kN}$}{0.15}{\okbox}
+\paso{Corte en el bulón más cargado}{$r=\sqrt{140^2+55^2}=150.4$\,mm.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac{\sqrt{F_x^2+F_y^2}}{4}+\frac{M_z}{4\,r}=\frac{16.61}{4}+\frac{2.068}{4\cdot0.1504}=\boxed{7.59\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia}{El 0.945 descuenta los 9.6\,mm de relleno entre el soporte y la pared, alma de 4.8 más suplemento de 4.8: $1-0.0154\,(t-6)$, J5.2.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.945\cdot0.75\,F_{nv}\,A_b=0.945\cdot0.75\cdot360\cdot201.1\cdot10^{-3}=\boxed{51.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7 y J3.2}
+\chequeo{Bulones a la pared: tracción con corte}{Resistencia: peso con 1.50 y par patinando con 1.20}{$0.79\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.01}{\okbox}
+\paso{Tracción y resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M_x}{4\cdot55}+\frac{M_y}{4\cdot140}=\boxed{0.79\,\mathrm{kN}}\\[2pt]
+F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=696\,\mathrm{MPa}\le600\;\Rightarrow\;\phi R_n=90.48\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
+\chequeo{Rosca M16 en la pared: barrido}{Resistencia: peso con 1.50 y par patinando con 1.20}{$91.79\,\mathrm{kN}$}{$155.17\,\mathrm{kN}$}{0.59}{\okbox}
+\paso{Pretensado más tracción}{Roscados en la pared de 19.05, F-36. Se cuentan 16\,mm de rosca.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}91+0.79=\boxed{91.79\,\mathrm{kN}}\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4}
+\chequeo{Aplastamiento y desgarro de la cara vertical}{Resistencia: peso con 1.50 y par patinando con 1.20}{$7.59\,\mathrm{kN}$}{$86.41\,\mathrm{kN}$}{0.09}{\okbox}
+\paso{Resistencia}{El borde está a 30: $l_c=30-9$. El aplastamiento, $2.4\,d\,t\,F_u$, es mayor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot21\cdot12.7\cdot360\cdot10^{-3}=\boxed{86.41\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}
+\chequeo{Bulones a la pared: deslizamiento}{Resistencia: peso con 1.50 y par patinando con 1.20}{$7.59\,\mathrm{kN}$}{$36.86\,\mathrm{kN}$}{0.21}{\okbox}
+\paso{Resistencia}{Caras granalladas sin pintar, clase B. Se cuenta $\phi=0.85$, menor que el de agujeros estándar, y $h_f=0.85$ por los dos rellenos entre caras.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{0.79}{1.13\cdot91}\right)=\boxed{36.86\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10}
+\section{Alma del cajón en los agujeros del soporte}
+\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$54.00\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.64}{\okbox}
+\paso{Rango de tensión}{Sección a 140 del eje de la rueda, con toda la fuerza en el alma. $\Delta N$, $\Delta V$ y el criterio son los de la memoria del cajón. $A$, $y_g=143.5$ e $I$ cuentan la parte 0.121 del fondo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.140+4\,T_p)\,|y-y_g|}{I}\right]\frac{220}{220-36}\\[2pt]
+S=\left[\frac{6\,889}{3\,394}+\frac{7.82\cdot10^6\cdot116.5}{21.13\cdot10^6}\right]\cdot1.196=\boxed{54.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
+S-CR58 & Corrimiento del rodamiento con su alojamiento: 0.0217\,mm & Confirmar lo que cede el alojamiento, contado en 0.005\\
+S-CR59 & Luz de hasta 0.03\,mm entre el soporte y sus suplementos & Medir con sonda al montar, con el carro sobre sus cuatro ruedas\\
+S-CR62 & Tensiones junto al agujero Ø230 calculadas como viga, sin concentración local & Elementos finitos\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep1pt
+\item \textbf{Pedido del KL2:} informar la fuerza sobre el eje hueco, 9.6\,kN en servicio y 12.9\,kN con la rueda patinando, en cualquier dirección. El catálogo pide consultar cuando la fuerza no va hacia la base.
+\item \textbf{Montaje:} la base pide suplementos de chapa bajo las patas antes de apretar. Los dos bulones del lado del motor tienen 27\,mm para la llave.
+\end{itemize}
+\section{Referencias}
+\begin{enumerate}\itemsep1pt
+\item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F, H y J y apéndice 3.
+\item ISO 5049-1, cargas y casos de carga.
+\item Lentax, catálogo 723, línea KL: págs. 5, 7, 16, 17, 20 y 50.
+\item NSK, informe técnico E728, sección 5.7.
+\item Budynas y Nisbett, \emph{Shigley's Mechanical Engineering Design}, 11.ª ed. SI, 2021.
+\end{enumerate}
+\end{document}

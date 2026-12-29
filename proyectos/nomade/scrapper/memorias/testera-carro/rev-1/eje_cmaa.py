@@ -30,7 +30,7 @@ def secciones():           # [(sección, usos CMAA: estático combinado, estáti
             if not f['mot'] and s in ('punta', 'cambio'): continue
             sb, tt, _ = n.tens(f, False)[s]
             u[2] = max(u[2], sqrt((kT * sb)**2 + 3 * (kS * tt)**2) / (SE / KC))
-            u[3] = max(u[3], (kS * tt + kT * tV(f, False)) / (SE / KC / sqrt(3)))      # KSV tomado igual al KT de flexión: SUPUESTO S-CR63
+            u[3] = max(u[3], (kS * tt + kT * tV(f, False)) / (SE / KC / sqrt(3)))      # KSV tomado igual al KT de flexión: SUPUESTO S-CR65
             sh[0] = min(sh[0], se / sqrt((a * sb)**2 + 3 * (b * tt)**2))      # todo alternado, ec. 7-6 con medios nulos
         out.append((NOM[s], u, sh))
     return out

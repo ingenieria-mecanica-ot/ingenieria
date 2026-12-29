@@ -1,0 +1,420 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Garra antivuelco del carro}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler · garra de la testera y su apoyo en el riel HEB 120}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Garra antivuelco del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{29 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Pierna y labio: flexión & 0.17 & \cumple\\
+Cordón entre labio y pierna, dos filetes de 5: resistencia & 0.17 & \cumple\\
+Bulones M16: corte & 0.04 & \cumple\\
+Rosca M16 en la barra: barrido & 0.60 & \cumple\\
+Bulones M16: deslizamiento & 0.06 & \cumple\\
+Cordones de la barra con el alma, filete de 4: resistencia & 0.05 & \cumple\\
+Barra roscada: flexión entre fondo y tapa & 0.05 & \cumple\\
+Alma entre la punta de la barra y la tapa: flexión & 0.37 & \cumple\\
+Alma en la punta de la barra: fatiga & 0.25 & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.32 & \cumple\\
+Ala del riel: flexión & 0.26 & \cumple\\
+\textbf{Alma del riel: flexión por el tiro de un solo lado} & 0.79 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & AISC 360-22 (LRFD)\\
+Cargas & RISA V28 y V20, pistones, con ISO 5049-1\\
+Cálculo & \texttt{memorias/testera-carro/rev-1/memoria\_4.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica la garra que impide que el carro del redler se levante del riel. Hay una junto a cada rueda, a 990 del centro de la testera; es igual en la testera motriz y en la conducida. También se verifica el riel de apoyo, un HEB 120, donde la garra lo toma.
+
+Fuera del alcance, con memoria propia: cajón de la testera; soporte del motorreductor; rueda y eje.
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas, criterios e interpretaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
+ISO 5049-1 & Cargas y combinaciones de vuelco\\
+AISC 360-22 (LRFD) & Resistencia de chapas, cordones y bulones; fatiga del cajón por el apéndice 3\\
+IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $F_u=490$\,MPa, de 16 a 40\,mm)\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep1pt
+\item \textbf{Combinaciones de vuelco.} Llevan $\nu$ en las cargas que vuelcan y 1.00 en los pesos que sostienen. No se agrega otro factor. El FS informado es entonces $1/(\phi\,\mathrm{DCR})$.
+\item \textbf{Una sola garra.} Se cuenta el tiro de las dos ruedas de una testera sobre una sola garra. Es una cota.
+\item \textbf{La garra no trabaja en servicio.} Hay luz entre el labio y el ala del riel: solo toca si una rueda se levanta. Por eso no se verifica a fatiga. Sí se verifica a fatiga el alma del cajón, porque los agujeros y los cordones de la garra están en una zona cargada.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\includegraphics[width=0.95\linewidth]{garra.pdf}\\{\small\itshape Garra antivuelco con su unión al alma del cajón. Cotas en milímetros, del CAD.}\end{center}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l l X l@{}}\toprule Pieza & Medida (mm) & Función & Material\\\midrule
+Pierna & $12.7\times150$ & Baja del cajón hasta debajo del ala del riel & F-24\\
+Labio & $12.7\times150$ & Toma el ala del riel desde abajo & F-24\\
+Bulones, dos & M16 8.8, uno sobre otro a 130 & Unen la pierna al cajón & Clase 8.8\\
+Barra roscada & $48\times19.05\times186$ & Recibe los bulones, soldada por dentro al alma & F-36\\
+Alma del cajón & 4.8 & Queda entre la barra y la pierna & F-24\\
+Riel de apoyo & HEB 120: ala de 11, alma de 6.5 & La garra lo toma por el ala superior & F-24\\\bottomrule\end{tabularx}\end{center}
+\subsection{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
+$F_0$ & Levantamiento de las ruedas de una testera & 3.94\,kN & RISA V28\\
+$F$ & Tiro sobre la garra & sección 5 & Estática\\
+$e$ & Del plano de la pierna a donde el ala del riel apoya en el labio & 49.45\,mm & CAD\\
+$M$ & Momento de la garra, $F\,e$ & sección 5 & Estática\\
+$l$ & Largo de la garra a lo largo del riel & 150\,mm & CAD\\
+$T_p$ & Par de placa en la rueda & 434\,N·m & Memoria de la rueda\\
+$A$, $I$, $y_g$ & Área, inercia y altura del centro del cajón & 4\,398\,mm², 37.80$\cdot10^6$\,mm$^4$, 110\,mm & CAD\\
+DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
+\section{Resumen de verificaciones}
+Las 15 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: alma del riel: flexión por el tiro de un solo lado.
+\begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
+Pierna y labio: flexión & 0.17 & 6.5 & \cumple\\
+Cordón entre labio y pierna, dos filetes de 5: resistencia & 0.17 & 7.9 & \cumple\\
+Bulones M16: corte & 0.04 & 31.1 & \cumple\\
+Bulones M16: tracción con corte & 0.02 & 72.1 & \cumple\\
+Rosca M16 en la barra: barrido & 0.60 & 2.2 & \cumple\\
+Pierna: aplastamiento y desgarro & 0.03 & 52.4 & \cumple\\
+Bulones M16: deslizamiento & 0.06 & 19.5 & \cumple\\
+Cordones de la barra con el alma, filete de 4: resistencia & 0.05 & 26.5 & \cumple\\
+Barra roscada: flexión entre fondo y tapa & 0.05 & 20.3 & \cumple\\
+Alma entre la punta de la barra y la tapa: flexión & 0.37 & 3.0 & \cumple\\
+Cajón: flexión por el tiro de la garra & 0.01 & 74.5 & \cumple\\
+Alma en la punta de la barra: fatiga & 0.25 & -- & \cumple\\
+Alma en los agujeros Ø18: fatiga & 0.32 & -- & \cumple\\
+Ala del riel: flexión & 0.26 & 4.3 & \cumple\\
+\textbf{Alma del riel: flexión por el tiro de un solo lado} & 0.79 & 1.4 & \cumple\\
+\bottomrule\end{longtable}\end{center}
+FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
+\section{Demanda: de dónde sale cada fuerza}
+El vuelco intenta levantar una punta de la testera. La testera gira apoyada en la rueda de la otra punta, y la garra tira hacia abajo para impedirlo.
+\begin{center}\begin{tikzpicture}[x=0.05mm,y=0.05mm,font=\scriptsize]
+\fill[gray!18] (-1440,0) rectangle (1440,220); \draw (-1440,0) rectangle (1440,220); \foreach \x in {-1250,1250} \draw (\x,82) circle (118);
+\draw[red,thick,-stealth] (1250,230) -- (1250,640) node[above] {$F_0$}; \draw[blue,thick,-stealth] (990,0) -- (990,-380) node[below] {$F$ garra}; \draw[blue,thick,-stealth] (-1250,-400) -- (-1250,-45) node[at start,below] {apoyo};
+\draw[|<->|] (-1250,-620) -- node[below] {1250+990} (990,-620); \draw[|<->|] (-1250,830) -- node[above] {2500} (1250,830);
+\end{tikzpicture}\\{\small\itshape Testera a punto de volcar. En rojo, la fuerza que reporta RISA en la rueda que se levanta; en azul, las reacciones.}\end{center}
+\paso{Levantamiento}{Es el mayor de las siete posiciones del carro y de todas las combinaciones.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_0=\sum\max(0,-N)=3.94+0.00=\boxed{3.94\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, Izquierda, combinación 91 (vuelco), ruedas M509 y M510}
+\paso{Tiro sobre la garra}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F=F_0\,\frac{2500}{1250+990}=3.941\cdot1.116=\boxed{4.40\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática, momentos respecto de la otra rueda}
+\paso{Momento sobre la pierna}{El ala del riel empuja el labio a un costado de la pierna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=F\,e=4.398\cdot 49.45=\boxed{217.5\,\mathrm{N\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\subsection{Rangos admisibles de fatiga}
+Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
+\paso{Categorías por tensión normal}{La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}\\[2pt]
+\text{C}:\;6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{1/3}=\boxed{106.4\,\mathrm{MPa}}\\[2pt]
+\text{D}:\;6900\left(\frac{2.20}{1.2\cdot10^6}\right)^{1/3}=\boxed{84.4\,\mathrm{MPa}}\\[2pt]
+\text{E}:\;6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\\[2pt]
+\text{E'}:\;6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3}=\boxed{47.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1}
+\paso{Garganta de un filete, categoría F}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
+\section{Garra y sus bulones}
+\chequeo{Pierna y labio: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$0.22\,\mathrm{kN\cdot m}$}{$1.28\,\mathrm{kN\cdot m}$}{0.17}{\okbox}
+\paso{Momento y resistencia}{El labio y la pierna reciben el mismo momento en la esquina.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M=0.218\,\mathrm{kN\cdot m}\,,\quad\phi M_n=0.9\,F_y\,\frac{l\,t^2}{4}=0.9\cdot235\cdot\frac{150\cdot12.7^2}{4}\cdot10^{-6}=\boxed{1.28\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
+\chequeo{Cordón entre labio y pierna, dos filetes de 5: resistencia}{RISA V28, Izquierda, combinación 91 (vuelco)}{$128.84\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.17}{\okbox}
+\paso{Fuerza por milímetro}{El momento se toma como una cupla entre los dos filetes, separados el espesor del labio.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l}+\frac{M}{t\,l}=\frac{4\,398}{300}+\frac{217\,503}{12.7\cdot150}=\boxed{128.8\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia}{Vale la garganta, que es menor.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot5=\boxed{763.6\,\mathrm{N/mm}}\\[2pt]
+\text{chapa de 12.7, dos filetes}:\;0.75\cdot0.6\cdot360\cdot\frac{12.7}{2}=1\,029\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4, ec. J2-3, y J4.2, ec. J4-4}
+\chequeo{Bulones M16: corte}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$51.30\,\mathrm{kN}$}{0.04}{\okbox}
+\paso{Corte por bulón y resistencia}{El 0.945 descuenta los 9.6\,mm de relleno, alma más suplemento, entre la pierna y la barra: $1-0.0154\,(t-6)$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}V=\frac F2=\boxed{2.20\,\mathrm{kN}}\,,\quad\phi R_n=0.945\cdot0.75\cdot360\cdot201.1\cdot10^{-3}=\boxed{51.30\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.7, ec. J3-1, y J5.2}
+\chequeo{Bulones M16: tracción con corte}{RISA V28, Izquierda, combinación 91 (vuelco)}{$1.67\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.02}{\okbox}
+\paso{Tracción por bulón}{El momento lo toman los dos bulones como una cupla.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=\frac{M}{130}=\frac{217.5}{130}=\boxed{1.67\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1.3\cdot600-\frac{600}{0.75\cdot360}\,\frac{V}{A_b}=756\,\mathrm{MPa}\le600\;\Rightarrow\;\phi R_n=0.75\cdot600\,A_b=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
+\chequeo{Rosca M16 en la barra: barrido}{RISA V28, Izquierda, combinación 91 (vuelco)}{$92.67\,\mathrm{kN}$}{$155.17\,\mathrm{kN}$}{0.60}{\okbox}
+\paso{Pretensado más tracción}{Se cuentan 16 de los 19\,mm roscados.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}91+1.67=\boxed{92.67\,\mathrm{kN}}\,,\quad\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4, y tabla J3.1M}
+\chequeo{Pierna: aplastamiento y desgarro}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$86.41\,\mathrm{kN}$}{0.03}{\okbox}
+\paso{Resistencia}{El borde está a 30: $l_c=30-9$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.75\cdot1.2\,l_c\,t\,F_u=0.75\cdot1.2\cdot21\cdot12.7\cdot360\cdot10^{-3}=\boxed{86.41\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.11a, ec. J3-6c}
+\chequeo{Bulones M16: deslizamiento}{RISA V28, Izquierda, combinación 91 (vuelco)}{$2.20\,\mathrm{kN}$}{$36.54\,\mathrm{kN}$}{0.06}{\okbox}
+\paso{Resistencia}{Caras granalladas sin pintar, clase B, con $h_f=0.85$ por los dos rellenos. Se cuenta $\phi=0.85$, menor que el de agujeros estándar.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi R_n=0.85\cdot0.50\cdot1.13\cdot0.85\cdot91\left(1-\frac{1.67}{1.13\cdot91}\right)=\boxed{36.54\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.9, ec. J3-4, y J3.10}
+\section{Barra roscada y alma del cajón}
+\begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsize]
+\fill[gray!35] (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
+\draw (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
+\draw[dashdotted] (-125,110) -- (125,110) node[right] {centro, $y_g=110$};
+\draw[|<->|] (-90,255) -- node[above] {180} (90,255); \draw[|<->|] (-83,-30) -- node[below] {166 entre ejes de almas} (83,-30); \draw[|<->|] (-150,0) -- node[left] {220} (-150,220);
+\draw (90,223) -- (135,235) node[right] {tapa superior, 6.35}; \draw (85.4,60) -- (135,50) node[right] {alma, 4.8}; \draw (90,-3) -- (135,-15) node[right] {fondo, 6.35};
+\end{tikzpicture}\\{\small\itshape Sección del cajón, en milímetros.}\end{center}
+\chequeo{Cordones de la barra con el alma, filete de 4: resistencia}{RISA V28, Izquierda, combinación 91 (vuelco)}{$30.68\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.05}{\okbox}
+\paso{Fuerza por milímetro}{Dos cordones de 186. Las dos partes se suman como si fueran paralelas. El alma de 4.8 resiste 778\,N/mm y la barra, más.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}r=\frac{F}{2\,l_b}+\frac{3\,M}{l_b^2}=\frac{4\,398}{2\cdot186}+\frac{3\cdot217\,503}{186^2}=\boxed{30.7\,\mathrm{N/mm}}\\[2pt]
+\phi r_w=0.75\cdot0.6\cdot480\cdot0.707\cdot4=610.8\,\mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{Estática; AISC 360-22, J2.4 y J4.2}
+\chequeo{Barra roscada: flexión entre fondo y tapa}{RISA V28, Izquierda, combinación 91 (vuelco)}{$52\,398\,\mathrm{N\cdot mm}$}{$957\,790\,\mathrm{N\cdot mm}$}{0.05}{\okbox}
+\paso{Momento y resistencia}{La cupla de los bulones llega a la tapa y al fondo como dos fuerzas de $T\cdot130/220$. $a$ es la distancia mayor del bulón al apoyo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_b=T\,\frac{130}{220}\,a=1\,673\cdot0.591\cdot53=\boxed{52\,398\,\mathrm{N\cdot mm}}\\[2pt]
+\phi M_n=0.9\cdot345\cdot\frac{(48-14)\cdot19.05^2}{4}=\boxed{957\,790\,\mathrm{N\cdot mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\chequeo{Alma entre la punta de la barra y la tapa: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$78.67\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.37}{\okbox}
+\paso{Tensión}{La barra termina a 22 de la tapa. Ese tramo lo salva el alma sola, contada en el ancho de la barra.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{T\cdot0.591\cdot22}{48\cdot4.8^2/4}=\frac{21\,750}{276.5}=\boxed{78.7\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\chequeo{Cajón: flexión por el tiro de la garra}{RISA V28, Izquierda, combinación 91 (vuelco)}{$3.15\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.01}{\okbox}
+\paso{Tensión}{Con la rueda en el aire, el tramo entre la rueda y la garra trabaja en voladizo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F_0\,(1250-990)\,(226.35-y_g)}{I}=\frac{3\,941\cdot260\cdot116.3}{37.80\cdot10^6}=\boxed{3.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F}
+\chequeo{Alma en la punta de la barra: fatiga}{Rango de servicio, sin $\nu$}{$26.17\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.25}{\okbox}
+\paso{Rango de tensión}{$\Delta N$, $\Delta V$ y el criterio son los de la memoria del cajón. $\Delta M_{RISA}=1.37$\,kN·m es el rango del momento de RISA llevado por estática a $x=990$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A}+\frac{(\Delta V\cdot0.147+4\,T_p+\Delta M_{RISA})\,|y-y_g|}{I}\\[2pt]
+S=\frac{6\,889}{4\,398}+\frac{(8.11+1.37)\cdot10^6\cdot98}{37.80\cdot10^6}=\boxed{26.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C; RISA V20 y V28}
+\chequeo{Alma en los agujeros Ø18: fatiga}{Rango de servicio, sin $\nu$}{$27.01\,\mathrm{MPa}$}{$84.45\,\mathrm{MPa}$}{0.32}{\okbox}
+\paso{Rango en la sección neta}{Se descuentan los dos agujeros, en la inercia y en la altura del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\left[\frac{6\,889}{4\,398}+\frac{(8.11+1.37)\cdot10^6\cdot82}{37.80\cdot10^6}\right]1.020\cdot\frac{220}{184}=\boxed{27.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría D}
+\section{Riel de apoyo HEB 120}
+El labio tira hacia arriba de una sola ala del riel. Se cuenta el peor caso: el labio apoya en el borde del ala, a 60 del centro, y trabaja solo el largo de la garra, 150.
+\begin{center}\begin{tikzpicture}[x=0.3mm,y=0.3mm,font=\scriptsize]
+\fill[gray!30] (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49); \draw (-60,49) rectangle (60,60) (-60,-60) rectangle (60,-49) (-3.25,-49) rectangle (3.25,49);
+\draw[red,thick,-stealth] (58,5) -- (58,47) node[at start,below] {$F$}; \draw[|<->|] (0,78) -- node[above] {60} (60,78); \draw (-3.25,-20) -- (-35,-25) node[left] {alma, 6.5}; \draw (-60,54) -- (-75,54) node[left] {ala, 11};
+\end{tikzpicture}\end{center}
+\chequeo{Ala del riel: flexión}{RISA V28, Izquierda, combinación 91 (vuelco)}{$55.01\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.26}{\okbox}
+\paso{Tensión}{Ala en voladizo desde la cara del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\,(60-3.25)}{l\,t_f^2/4}=\frac{4\,398\cdot56.75}{150\cdot11^2/4}=\boxed{55.0\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\chequeo{Alma del riel: flexión por el tiro de un solo lado}{RISA V28, Izquierda, combinación 91 (vuelco)}{$166.57\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.79}{\okbox}
+\paso{Tensión}{El alma toma entero el momento del ala, sin abrirlo a lo largo del riel.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac{F\cdot60}{l\,t_w^2/4}=\frac{4\,398\cdot60}{150\cdot6.5^2/4}=\boxed{166.6\,\mathrm{MPa}}\le0.9\cdot235\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+No hay supuestos abiertos propios de esta memoria. Quedan dos condiciones para el montaje:
+\begin{itemize}\itemsep1pt
+\item En la testera motriz, los dos bulones de la garra se aprietan antes de montar el motorreductor. Después quedan 40\,mm y solo entra una llave fija.
+\item Controlar en el montaje que el labio no toque el ala del riel con el carro apoyado.
+\end{itemize}
+\section{Referencias}
+\begin{enumerate}\itemsep1pt
+\item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos F y J y apéndice 3.
+\item ISO 5049-1, cargas y casos de carga.
+\item IRAM-IAS U 500-42, chapas de acero.
+\end{enumerate}
+\end{document}

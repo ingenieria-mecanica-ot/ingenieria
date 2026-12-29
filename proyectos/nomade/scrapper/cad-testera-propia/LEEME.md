@@ -57,7 +57,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | Alojamiento | Ø140 / Ø110 / Ø160 exterior | H7 / H8 / h7 |
 | Pared lateral | Ø160 | H7, mecanizado con las dos paredes ya soldadas |
 
-**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
+**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje y de 1.0 en el fondo de los tres chaveteros (los dos del eje y el del cubo); las chavetas llevan chaflán de 1.2 × 45° para no tocar ese radio. El STEP no los trae; van en el modelo. Por ese radio, el agujero Ø85 de la rueda (solo del lado del collar del eje) y el Ø60 del casquillo del reductor (solo del lado del rodamiento) llevan un chaflán de 2 × 45°, que ya está en el STEP.
 
 ## Comerciales
 | Pieza | Cantidad en el carro | CAD |

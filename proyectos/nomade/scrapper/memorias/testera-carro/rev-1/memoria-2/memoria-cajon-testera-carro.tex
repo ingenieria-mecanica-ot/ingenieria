@@ -1,0 +1,505 @@
+% =====================================================================
+%  PLANTILLA ESTÁNDAR — MEMORIA DE CÁLCULO                     Rev. 2
+%  Autor: Federico Allegri
+%  Base: memoria de las testeras del puente redler (Rev. 4)
+%  Rev. 1 (07/12/2026): consolida lo agregado en las memorias de
+%  nov–dic 2026 (vía del puente Rev. 5, carro Rev. 4, topes Rev. 0,
+%  unión central FEM Rev. 0).
+%  Rev. 2 (14/12/2026): formato C (normas §7.7–7.11): resumen de
+%  verificaciones con DCR arriba, nomenclatura, demanda antes de las
+%  verificaciones, una banda \chequeo por modo de falla y pasos en
+%  bloque (\paso, \pasofig). Estándar completo:
+%  herramientas/calcbook/metodologia/ESTANDAR-MEMORIA.md (manda sobre
+%  esta plantilla). Ejemplo: herramientas/calcbook/metodologia/ejemplo-nudo1/memoria.py.
+%
+%  REGLAS DE FORMA (resumen; ver normas §7.8–7.11)
+%   - Memoria definitiva: sin versiones previas, cambios, errores ni
+%     iteraciones. Una línea por revisión emitida (Rev., fecha, alcance).
+%     La historia va a ITERACIONES.md / LECCIONES.md del subproyecto.
+%   - Impersonal ("se verifica"), sin personas ni roles. Origen de cada
+%     dato: Norma, Modelo estructural, CAD, Proveedor, Fabricante,
+%     Tercero, Decisión interna (D-NN), Supuesto (S-NN) o
+%     Interpretación (I-NN).
+%   - Fórmulas solo en bloque; todo símbolo en la tabla de nomenclatura
+%     con unidad y origen; párrafos de hasta tres renglones.
+%
+%  USO
+%   - Compila sola (pdflatex x2): los \VAR{...} sin llenar se ven en ámbar.
+%   - calc.py reemplaza cada  por su valor y cada bloque
+%       %% BEGIN:CLAVE  ...  %% END:CLAVE
+%     por las filas o el contenido que genera.
+%   - Marcas de datos:
+%       \supu{S3}  -> supuesto registrado (va a la sección "Registro de supuestos")
+%       \ejemplo   -> dato todavía no definido (genérico, sin ID)
+%       \conf      -> texto "A confirmar" en tablas
+%   - Imágenes: \imagen{archivo.png}{0.9}. Si el archivo no existe,
+%     dibuja un recuadro y la memoria compila igual.
+%   - Secciones opcionales (borrar si no aplican): Fatiga, FEA, Costos,
+%     Anexo de alternativas descartadas, Referencias.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Unicode frecuente en textos técnicos (permite escribirlos directo)
+% Griegas
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\phi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+% Operadores y símbolos
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{25A1}{\ensuremath{\square}}
+\DeclareUnicodeCharacter{00D8}{\O}
+\DeclareUnicodeCharacter{2009}{\,}
+% Grados, pulgadas y fracciones (designaciones comerciales: □2¼″, ⅝″, 30°)
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\DeclareUnicodeCharacter{2033}{\ensuremath{^{\prime\prime}}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{00BC}{\ensuremath{\tfrac14}}
+\DeclareUnicodeCharacter{00BD}{\ensuremath{\tfrac12}}
+\DeclareUnicodeCharacter{00BE}{\ensuremath{\tfrac34}}
+\DeclareUnicodeCharacter{215B}{\ensuremath{\tfrac18}}
+\DeclareUnicodeCharacter{215C}{\ensuremath{\tfrac38}}
+\DeclareUnicodeCharacter{215D}{\ensuremath{\tfrac58}}
+\DeclareUnicodeCharacter{215E}{\ensuremath{\tfrac78}}
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathmorphing,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{fillbetween}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+% --- Paleta (misma que los artefactos)
+\definecolor{acero}{HTML}{5B6670}   % piezas existentes
+\definecolor{nueva}{HTML}{D85A30}   % piezas nuevas / propuesta
+\definecolor{grua}{HTML}{0A6836}    % acento (títulos, reglas): verde oscuro de la marca Laurus
+\definecolor{rueda}{HTML}{3D7FC4}
+\definecolor{motor}{HTML}{D9772B}
+\definecolor{union}{HTML}{8A63C9}   % momentos, uniones
+\definecolor{guia}{HTML}{2F9E7A}
+\definecolor{tosca}{HTML}{C4A77A}   % suelo
+\definecolor{ok}{HTML}{2C7A4B}      % verifica / reacciones
+\definecolor{bad}{HTML}{B0372B}     % no verifica / cargas
+\definecolor{warn}{HTML}{9A6200}    % supuestos / > 90 %
+\definecolor{laurusclaro}{HTML}{80C342}  % marca Laurus (plantillas/marca/README.md)
+\definecolor{laurusmedio}{HTML}{509642}
+\definecolor{laurusoscuro}{HTML}{0A6836}
+
+% --- Idioma y estilo
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\today}{\number\day~de~\ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi~de~\number\year}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\Large\bfseries}{\color{grua}\rule[-2pt]{4pt}{14pt}\hspace{6pt}\color{black}\thesection}{0.6em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+
+% --- Marcador de campos a llenar (calc.py los reemplaza)
+\DeclareRobustCommand{\VAR}[1]{\textcolor{warn}{\textbf{[\detokenize{#1}]}}}
+
+% --- Datos del documento
+\newcommand{\Titulo}{Cajón de la testera del carro}            % p. ej. Testeras y sistema de traslación
+\newcommand{\Subtitulo}{Carro del redler · cajón soldado, cordones y base del larguero}      % p. ej. Puente de la cinta de arena con carro de redler
+\newcommand{\TituloCorto}{Cajón de la testera del carro} % para el encabezado
+\newcommand{\TipoDoc}{Memoria de cálculo}     % o "Memoria de cálculo y simulación"
+\newcommand{\Rev}{0}
+\newcommand{\FechaRev}{29 de diciembre de 2026}           % p. ej. 2 de diciembre de 2026 (o \today)
+\newcommand{\Autor}{Federico Allegri}
+\newcommand{\AutorCorto}{F. Allegri}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small \TipoDoc{} — \TituloCorto{} — Rev. \Rev}
+\rhead{\small \AutorCorto}
+\cfoot{\small \thepage}
+
+% --- Supuestos abiertos: \supuestostrue muestra el recuadro
+%     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
+\newif\ifsupuestos
+%% BEGIN:FLAG_SUPUESTOS
+\supuestostrue
+%% END:FLAG_SUPUESTOS
+
+% --- Macros de verificación y marcas de datos
+\newcommand{\cumple}{\textcolor{ok}{\textbf{Verifica}}}
+\newcommand{\nocumple}{\textcolor{bad}{\textbf{No verifica}}}
+\newcommand{\conf}{\textcolor{warn}{\textbf{A confirmar}}}
+\newcommand{\ejemplo}{\textcolor{warn}{\textsuperscript{(e)}}}
+\newcommand{\supu}[1]{\textcolor{warn}{\textsuperscript{(#1)}}}
+\newcommand{\resultado}[1]{\boxed{#1}}
+% Aprovechamiento con color: > 90 % ámbar, > 100 % rojo (calc.py usa pct())
+\newcommand{\usowarn}[1]{\textcolor{warn}{#1\,\%}}
+\newcommand{\usobad}[1]{\textcolor{bad}{#1\,\%}}
+
+% --- Unidades SI (en modo matemático, con espacio fino)
+\newcommand{\N}{\,\mathrm{N}}
+\newcommand{\kN}{\,\mathrm{kN}}
+\newcommand{\Nm}{\,\mathrm{N\,m}}
+\newcommand{\Nmm}{\,\mathrm{N\,mm}}
+\newcommand{\kNm}{\,\mathrm{kN\,m}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\m}{\,\mathrm{m}}
+\newcommand{\mmc}{\,\mathrm{mm^2}}
+\newcommand{\cmc}{\,\mathrm{cm^3}}
+\newcommand{\cmq}{\,\mathrm{cm^4}}
+\newcommand{\kPa}{\,\mathrm{kPa}}
+\newcommand{\MPa}{\,\mathrm{MPa}}
+\newcommand{\GPa}{\,\mathrm{GPa}}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kgmc}{\,\mathrm{kg/m^3}}
+\newcommand{\mss}{\,\mathrm{m/s^2}}
+\newcommand{\kW}{\,\mathrm{kW}}
+\newcommand{\Hz}{\,\mathrm{Hz}}
+\newcommand{\gradC}{\,^\circ\mathrm{C}}
+
+% --- Imagen opcional: si falta el archivo, recuadro y sigue compilando
+\newcommand{\imagen}[2]{\IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+  {\fbox{\parbox[c][4cm][c]{#2\linewidth}{\centering\small\textcolor{warn}{Falta la imagen \texttt{\detokenize{#1}}}}}}}
+
+% --- Estilos TikZ: cotas, cargas, reacciones, momentos, piezas, apoyos
+\tikzset{dim/.style={<->,>={Stealth[length=2mm]},thin},
+         carga/.style={-{Stealth[length=2.6mm]},very thick,bad},
+         reac/.style={-{Stealth[length=2.6mm]},very thick,ok},
+         momento/.style={-{Stealth[length=2.2mm]},thick,union},
+         pieza/.style={line width=4pt,acero},
+         piezanueva/.style={line width=4pt,nueva},
+         libre/.style={pattern=north east lines,pattern color=acero},   % zona libre rayada
+         soldadura/.style={fill=black!75},                               % sección de filete
+         apoyofijo/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.32) -- (0.22,-0.32) -- cycle;
+                         \fill[pattern=north east lines] (-0.32,-0.32) rectangle (0.32,-0.42);},
+         apoyomovil/.pic={\draw[thick,fill=acero!20] (0,0) -- (-0.22,-0.28) -- (0.22,-0.28) -- cycle;
+                          \draw (-0.12,-0.34) circle (0.05) (0.12,-0.34) circle (0.05);
+                          \fill[pattern=north east lines] (-0.32,-0.39) rectangle (0.32,-0.47);},
+         empotramiento/.pic={\draw[very thick] (0,-0.4) -- (0,0.4);
+                             \fill[pattern=north east lines] (-0.12,-0.4) rectangle (0,0.4);}}
+
+% --- formato C: paquete y color de las bandas de verificación
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+
+
+% --- bloques del formato C
+\usepackage{needspace}
+\definecolor{banda}{HTML}{EEF4EF}
+\newcommand{\okbox}{\fcolorbox{ok}{white}{\scriptsize\bfseries\textcolor{ok}{OK}}}
+\newcommand{\nobox}{\fcolorbox{bad}{white}{\scriptsize\bfseries\textcolor{bad}{NO}}}
+% \chequeo{título}{estado de carga}{demanda}{capacidad}{DCR}{estado}
+\newcommand{\chequeo}[6]{\par\needspace{16\baselineskip}\bigskip\noindent
+  {\setlength{\fboxsep}{6pt}\colorbox{banda}{\begin{minipage}{\dimexpr\linewidth-12pt}
+  \begin{tabularx}{\linewidth}{@{}X l l c c@{}}
+  {\large\bfseries #1} & {\scriptsize\color{black!60}Demanda} & {\scriptsize\color{black!60}Capacidad} & {\scriptsize\color{black!60}DCR} & \\[-1pt]
+  {\footnotesize\itshape\color{black!65}#2} & {\small #3} & {\small #4} & \textbf{#5} & #6
+  \end{tabularx}\end{minipage}}}\par\nopagebreak\medskip}
+% \tema{subtítulo dentro de un chequeo}
+\newcommand{\tema}[1]{\par\needspace{10\baselineskip}\medskip\noindent{\bfseries\color{black!85}#1}\par\vspace{-5pt}\noindent{\color{black!70}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+% \paso{título}{explicación}{ecuación}{referencia}
+\newcommand{\paso}[4]{\par\noindent\begin{minipage}{\linewidth}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3
+  \ifx&#4&\else\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+% \pasofig{título}{explicación}{ecuación}{referencia}{figura}
+\newcommand{\pasofig}[5]{\par\noindent\begin{minipage}{\linewidth}
+  \begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\textbf{\small #1}\par
+  \ifx&#2&\else{\small\color{black!75}#2\par}\fi #3\end{minipage}\hfill
+  \begin{minipage}[t]{0.37\linewidth}\vspace{2pt}\centering #5\end{minipage}\par
+  \ifx&#4&\else\vspace{2pt}\hfill{\footnotesize\itshape\color{black!60}#4}\par\fi\end{minipage}\par\medskip}
+\newcommand{\grupo}[1]{\multicolumn{3}{@{}l}{\small\bfseries #1}\\[-2pt]\cmidrule(r){1-3}}
+\begin{document}
+\begin{titlepage}
+\centering
+\IfFileExists{marca/laurus-logo-sin-bajada.pdf}{\includegraphics[width=4.5cm]{marca/laurus-logo-sin-bajada.pdf}\\[0.6cm]}{\vspace*{2.0cm}}
+{\color{grua}\rule{\linewidth}{3pt}}\\[10pt]
+{\Huge\bfseries \TipoDoc}\\[6pt]
+{\LARGE \Titulo}\\[4pt]
+{\large \Subtitulo}\\[8pt]
+{\color{grua}\rule{\linewidth}{3pt}}\\[1.0cm]
+\small
+\begin{tabular}{@{}p{8.2cm}cc@{}}\toprule
+Verificación & DCR & Estado\\\midrule
+Tapa en el extremo de la brida de la columna: fatiga & 0.71 & \cumple\\
+Tapa en el extremo de adentro de la brida de la diagonal: fatiga & 0.66 & \cumple\\
+Alma donde empieza la pared: fatiga & 0.74 & \cumple\\
+\textbf{Alma donde termina el fondo: fatiga} & 0.79 & \cumple\\
+Fondo–alma bajo la pared, filete de 4: fatiga & 0.65 & \cumple\\
+Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.74 & \cumple\\
+Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.76 & \cumple\\
+Cordones que le entregan la fuerza a la pared: fatiga & 0.68 & \cumple\\
+Tapa de cabecera: golpe contra el tope & 0.61 & \cumple\\
+Rosca M16 en la base: barrido & 0.66 & \cumple\\
+Fondo en el extremo de la base: fatiga & 0.71 & \cumple\\
+Fondo en el agujero alargado, sección neta: fatiga & 0.66 & \cumple\\
+\bottomrule\end{tabular}\\[0.8cm]
+\normalsize
+\begin{tabular}{rl}
+Rige & AISC 360-22 (LRFD)\\
+Cargas & RISA V20 y V28, pistones, con ISO 5049-1\\
+Cálculo & \texttt{memorias/testera-carro/rev-1/memoria\_2.py}\\
+Elaboró & \Autor\\
+Revisión & \Rev{} --- \FechaRev\\
+\end{tabular}
+\vfill
+\fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
+\textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (sección~\ref{sec:sup}): reparto del empuje lateral en la pared.
+\end{minipage}}
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Objeto, alcance y revisiones}
+Se verifica el cajón soldado de la testera del carro del redler, con sus cordones y la base roscada donde se abulona el larguero. El carro lleva dos testeras: la motriz, con los dos motorreductores, y la conducida. El cajón es el mismo en las dos.
+
+Fuera del alcance, con memoria propia: rueda, eje, rodamientos y alojamientos; soporte del motorreductor; garra antivuelco.
+\begin{center}\small\begin{tabular}{lll}\toprule Revisión & Fecha & Alcance\\\midrule 0 & 29 de diciembre de 2026 & Primera emisión\\\bottomrule\end{tabular}\end{center}
+
+\section{Normas, criterios e interpretaciones}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Documento & Uso en esta memoria\\\midrule
+ISO 5049-1 & Cargas, casos y factor $\nu$: 1.50 caso I, 1.33 caso II, 1.20 caso III\\
+AISC 360-22 (LRFD) & Resistencia, con la carga multiplicada por $\nu$; fatiga por el apéndice 3, sin $\nu$\\
+IRAM-IAS U 500-42 & Chapas F-24 ($F_y=235$, $F_u=360$\,MPa) y F-36 ($F_y=345$, $F_u=490$\,MPa, de 16 a 40\,mm)\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep1pt
+\item \textbf{Esfuerzos} (Decisión interna D-CR46): RISA V20 del carro para el cajón y las barras que llegan; RISA V28 del puente para las cargas de rueda. Se usan como salen del reporte.
+\item \textbf{Rango de fatiga} (Decisión interna D-CR18): diferencia entre la mayor y la menor carga, dividida por $\nu$. Es una cota, porque junta el extremo mayor y el menor de todas las posiciones.
+\item \textbf{Dos caminos en paralelo.} Junto a la rueda la fuerza baja por el alma y por la pared lateral. La estática da el total, no el reparto. Se verifica con toda la fuerza en el alma y, después, con toda la parte de la pared en la pared. Cualquier reparto real queda entre los dos.
+\item \textbf{Par del motor.} Entra por el soporte abulonado al alma de afuera: se cuenta entero en ella.
+\item \textbf{Ancho del fondo que trabaja cerca de su punta} (Interpretación): el factor $U$ de AISC 360-22, tabla D3.1, caso 4, se usa también a fatiga.
+\end{itemize}
+
+\section{Datos de entrada}
+\begin{center}\includegraphics[width=1.0\linewidth]{alma.pdf}\\{\small\itshape Alma de afuera de la testera motriz. Cotas en milímetros, del CAD.}\end{center}
+\begin{center}\begin{tikzpicture}[x=0.17mm,y=0.17mm,font=\scriptsize]
+\fill[gray!35] (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
+\draw (-90,220) rectangle (90,226.35) (-90,-6.35) rectangle (90,0) (-85.4,0) rectangle (-80.6,220) (80.6,0) rectangle (85.4,220);
+\draw[dashdotted] (-125,110) -- (125,110) node[right] {centro, $y_g=110$};
+\draw[|<->|] (-90,255) -- node[above] {180} (90,255); \draw[|<->|] (-83,-30) -- node[below] {166 entre ejes de almas} (83,-30); \draw[|<->|] (-150,0) -- node[left] {220} (-150,220);
+\draw (90,223) -- (135,235) node[right] {tapa superior, 6.35}; \draw (85.4,60) -- (135,50) node[right] {alma, 4.8}; \draw (90,-3) -- (135,-15) node[right] {fondo, 6.35};
+\end{tikzpicture}\\{\small\itshape Sección del cajón, en milímetros.}\end{center}
+
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l l X l@{}}\toprule Pieza & Medida (mm) & Función & Acero\\\midrule
+Tapa superior & $180\times6.35$ & Recibe las bridas de la columna y de la diagonal & F-24\\
+Almas, dos & $220\times4.8$, separadas 166 entre ejes & Llevan el corte y la flexión & F-24\\
+Fondo & $180\times6.35$, termina a 100 del eje de rueda & Cierra el cajón & F-24\\
+Paredes laterales, dos & 19.05, soldadas a las almas junto a la rueda & Reciben los alojamientos & F-36\\
+Tapa de cabecera & 19.05 & Recibe el golpe contra el tope & F-36\\
+Base del larguero & $220\times220\times22.23$ & Cuatro M16 para el larguero, solo en la conducida & F-36\\\bottomrule\end{tabularx}\end{center}
+\subsection{Nomenclatura}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X l l@{}}\toprule Símbolo & Qué es & Valor & Origen\\\midrule
+$A$, $I$ & Área e inercia del cajón: tapa, dos almas y fondo & 4\,398\,mm², 37.80$\cdot10^6$\,mm$^4$ & CAD\\
+$y_g$ & Altura del centro de la sección sobre el fondo & 110.0\,mm & CAD\\
+$\Delta N$ & Rango de la fuerza axial del cajón, sin $\nu$ & 6.89\,kN & RISA V20\\
+$\Delta V$ & Rango de la carga de rueda, sin $\nu$ & 43.48\,kN & RISA V28\\
+$T_p$ & Par de placa del motorreductor en la rueda & 434\,N·m & Lentax 723\\
+$R$ & Reacción mayor del rodamiento sobre la pared & 63.83\,kN & Memoria de la rueda\\
+$w$ & Cateto de un filete & mm & CAD\\
+$x$ & Distancia al centro de la testera; la rueda está en 1250 & mm & CAD\\
+DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
+\section{Resumen de verificaciones}
+Las 30 verificaciones cumplen con un DCR de hasta 0.80, el límite adoptado para diseño nuevo. Gobierna: alma donde termina el fondo: fatiga.
+\begin{center}\small\begin{longtable}{@{}p{10.6cm}ccc@{}}\toprule Verificación & DCR & FS & Estado\\\midrule\endhead
+Cajón junto a la rueda: axial, flexión y par del motor & 0.56 & 3.0 & \cumple\\
+Tapa en el extremo de la brida de la columna: fatiga & 0.71 & -- & \cumple\\
+Tapa en el extremo de adentro de la brida de la diagonal: fatiga & 0.66 & -- & \cumple\\
+Tapa en el extremo de afuera de la brida de la diagonal: fatiga & 0.19 & -- & \cumple\\
+Extremo de la pared lateral: fatiga & 0.40 & -- & \cumple\\
+Alma donde empieza la pared: fatiga & 0.74 & -- & \cumple\\
+\textbf{Alma donde termina el fondo: fatiga} & 0.79 & -- & \cumple\\
+Fondo–alma bajo la pared, filete de 4: fatiga & 0.65 & -- & \cumple\\
+Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga & 0.74 & -- & \cumple\\
+Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga & 0.76 & -- & \cumple\\
+Cordones que le entregan la fuerza a la pared: fatiga & 0.68 & -- & \cumple\\
+Brida de la diagonal de 28.6: flexión entre almas & 0.22 & 7.6 & \cumple\\
+Tapa de cabecera: golpe contra el tope & 0.61 & 2.2 & \cumple\\
+Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia & 0.27 & 7.4 & \cumple\\
+Pared–alma: fatiga de la garganta & 0.54 & -- & \cumple\\
+Pared–alma: fatiga del alma & 0.24 & -- & \cumple\\
+Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia & 0.30 & 6.7 & \cumple\\
+Alma–tapa superior: fatiga de la garganta & 0.16 & -- & \cumple\\
+Brida de la diagonal–tapa, contorno, filete de 5: resistencia & 0.24 & 8.3 & \cumple\\
+Pared–tapa superior, filete de 6: empuje lateral & 0.05 & 38.4 & \cumple\\
+Base–tapa superior, filete de 4: resistencia & 0.24 & 8.5 & \cumple\\
+Base–fondo, filete de 4: resistencia & 0.23 & 8.6 & \cumple\\
+Base–fondo: fatiga de la garganta & 0.36 & -- & \cumple\\
+Bulones M16 8.8: tracción con corte & 0.13 & 15.7 & \cumple\\
+Rosca M16 en la base: barrido & 0.66 & 2.0 & \cumple\\
+Base de 22.23: flexión entre tapa y fondo & 0.11 & 14.8 & \cumple\\
+Fondo en el extremo de la base: fatiga & 0.71 & -- & \cumple\\
+Fondo–platina del diafragma, filete de 4: resistencia & 0.04 & 55.7 & \cumple\\
+Fondo–platina: fatiga de la garganta & 0.04 & -- & \cumple\\
+Fondo en el agujero alargado, sección neta: fatiga & 0.66 & -- & \cumple\\
+\bottomrule\end{longtable}\end{center}
+FS es el factor de seguridad global, $\nu/(\phi\,\mathrm{DCR})$: la resistencia sin reducir dividida por el esfuerzo sin $\nu$. En fatiga no se define.
+\section{Demanda: de dónde sale cada fuerza}
+La rueda empuja hacia arriba en la punta del cajón. La diagonal y la columna lo empujan hacia abajo, y el cajón trabaja a flexión entre la rueda y esas barras. Al cortarlo en una sección $x$ aparecen tres fuerzas internas: axial $N$, corte $V$ y momento $M$.
+\begin{center}\begin{tikzpicture}[x=0.075mm,y=0.075mm,font=\scriptsize]
+\fill[gray!18] (100,0) rectangle (1440,220); \draw (100,0) rectangle (1440,220); \draw[dashdotted] (100,110) -- (1500,110);
+\draw (1250,82) circle (118); \draw[red,thick,-stealth] (1250,-420) -- (1250,-45) node[at start,right] {$V$ rueda (RISA V28)};
+\draw[blue,thick,-stealth] (1103,520) -- (1103,230) node[at start,above] {diagonal}; \draw[blue,thick,-stealth] (612,520) -- (612,230) node[at start,above] {columna};
+\draw[dashed,thick] (850,-90) -- (850,310) node[above] {corte en $x$};
+\draw[|<->|] (850,-170) -- node[below] {$1250-x$} (1250,-170);
+\end{tikzpicture}\\{\small\itshape Media testera. En rojo, la fuerza de afuera; en azul, las barras que llegan.}\end{center}
+\begin{center}\begin{tikzpicture}[x=0.09mm,y=0.09mm,font=\scriptsize]
+\fill[gray!18] (850,0) rectangle (1440,220); \draw (850,0) -- (1440,0) -- (1440,220) -- (850,220); \draw[very thick,blue] (850,-15) -- (850,235);
+\draw (1250,82) circle (118); \draw[red,thick,-stealth] (1250,-300) -- (1250,-45) node[at start,right] {rueda}; \draw[red,thick,-stealth] (1103,440) -- (1103,230) node[at start,above] {diagonal};
+\draw[blue,thick,-stealth] (840,110) -- (680,110) node[left] {$N$}; \draw[blue,thick,-stealth] (835,190) -- (835,30) node[below] {$V$}; \draw[blue,thick,-stealth] (800,-40) arc (220:140:230); \node[blue] at (715,215) {$M$};
+\end{tikzpicture}\\{\small\itshape Lo que queda a la derecha del corte. En azul, las fuerzas internas: son las que la otra parte le hace a esta para que quede en equilibrio.}\end{center}
+\paso{Rango axial}{Diferencia entre las combinaciones de servicio en un mismo extremo del cajón.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta N=\frac{N_{max}-N_{min}}{\nu}=\frac{10.33}{1.50}=\boxed{6.89\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V20, barras M2 y M4, combinaciones del caso I}
+\paso{Rango de la carga de rueda}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\Delta V=49.62-6.14=\boxed{43.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{RISA V28, siete posiciones del carro, casos I y II, sin $\nu$}
+\paso{Rango de tensión en una sección}{$2\,T_p$ es el rango del par entre arranque y frenado. Se duplica porque entra por un alma sola. $\Delta M_{RISA}$ es el momento del modelo en la sección; entre la rueda y la diagonal vale cero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S(x,y)=\frac{\Delta N}{A}+\frac{\left[\Delta V\,(1250-x)+4\,T_p+\Delta M_{RISA}\right]\,|y-y_g|}{I}\end{aligned}$\par\vspace{2pt}}{Resistencia de materiales; AISC 360-22, apéndice 3 §3.1}
+\subsection{Rangos admisibles de fatiga}
+Se usan en todas las verificaciones de fatiga, con $n_{SR}=1.2\cdot10^6$ ciclos (Decisión interna D-CR18).
+\paso{Categorías por tensión normal}{La letra es la categoría del detalle: cuanto más brusco el cambio de forma, menor el rango admisible.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}\ge F_{TH}\\[2pt]
+\text{C}:\;6900\left(\frac{4.40}{1.2\cdot10^6}\right)^{1/3}=\boxed{106.4\,\mathrm{MPa}}\\[2pt]
+\text{D}:\;6900\left(\frac{2.20}{1.2\cdot10^6}\right)^{1/3}=\boxed{84.4\,\mathrm{MPa}}\\[2pt]
+\text{E}:\;6900\left(\frac{1.10}{1.2\cdot10^6}\right)^{1/3}=\boxed{67.0\,\mathrm{MPa}}\\[2pt]
+\text{E'}:\;6900\left(\frac{0.39}{1.2\cdot10^6}\right)^{1/3}=\boxed{47.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-1M y tabla A-3.1}
+\paso{Garganta de un filete, categoría F}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_{SR}=690\left(\frac{1.5}{n_{SR}}\right)^{0.167}=690\left(\frac{1.5}{1.2\cdot10^6}\right)^{0.167}=\boxed{71.3\,\mathrm{MPa}}\ge55\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, apéndice 3, ec. A-3-2M}
+\section{Cajón}
+\chequeo{Cajón junto a la rueda: axial, flexión y par del motor}{RISA V20, combinación I-1a, rueda N73}{$118.14\,\mathrm{MPa}$}{$211.50\,\mathrm{MPa}$}{0.56}{\okbox}
+\paso{Momento de la rueda en la brida de la diagonal}{Carga de rueda y esfuerzos de la misma combinación.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_r=V\,(1250-1103)=68.44\cdot0.147=\boxed{10.06\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Tensión}{Sección de dos almas y tapa, sin contar el fondo. $M_o$ y $M_h$ son los momentos de RISA y $T_r$ el par con la rueda patinando.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\sigma=\frac NA+\frac{M_r+M_o+T_r}{W_v}+\frac{M_h}{W_h}\\[2pt]
+\sigma=\frac{49\,487}{3\,255}+\frac{(10.06+0.36+1.77)\cdot10^6}{120\,351}+\frac{0.33\cdot10^6}{197\,514}=\boxed{118.1\,\mathrm{MPa}}\\[2pt]
+\phi F_y=0.90\cdot235=211.5\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F y H1, suma elástica}
+\chequeo{Tapa en el extremo de la brida de la columna: fatiga}{Rango de servicio, sin $\nu$}{$33.67\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.71}{\okbox}
+\paso{Rango de tensión}{La brida de 28.6 termina de golpe sobre la tapa, en $x=722.5$. El momento de la rueda se toma en la diagonal, donde es máximo, y se le suma $\Delta M_{RISA}=2.32$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(6.38+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}=\boxed{33.7\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Tapa en el extremo de adentro de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$31.33\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.66}{\okbox}
+\paso{Rango de tensión}{En $x=993$. Los dos agujeros Ø18 de la garra están casi en la misma sección: se descuentan de la inercia con el factor 0.980. $\Delta M_{RISA}=1.37$\,kN·m.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(6.38+1.74+1.37)\cdot10^6\cdot116.3}{0.980\cdot 37.80\cdot10^6}=\boxed{31.3\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Tapa en el extremo de afuera de la brida de la diagonal: fatiga}{Rango de servicio, sin $\nu$}{$9.19\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.19}{\okbox}
+\paso{Rango de tensión}{La rueda está a 37\,mm de ese extremo. Acá el par entra repartido en las dos almas, por la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(1.61+0.87)\cdot10^6\cdot116.3}{37.80\cdot10^6}=\boxed{9.2\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\chequeo{Extremo de la pared lateral: fatiga}{Rango de servicio, sin $\nu$}{$26.54\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.40}{\okbox}
+\paso{Rango de tensión}{Donde empieza la chapa de 19.05, en el fondo. El momento se toma en el eje de la brida de la diagonal, donde es máximo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(6.38+1.74)\cdot10^6\cdot116.3}{37.80\cdot10^6}=\boxed{26.5\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\subsection{Primer extremo: toda la fuerza en el alma}
+El fondo termina en $x=1150$ y la pared empieza en $x=1068$. En esos 82\,mm el fondo le entrega su fuerza al alma. En esta sección la pared se cuenta en cero.
+
+\paso{Parte del fondo que trabaja donde empieza la pared}{$l$ es el largo de los dos cordones hasta la punta del fondo y $b$ su ancho.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}U=\frac{3\,l^2}{3\,l^2+b^2}\left(1-\frac{\bar x}{l}\right)=\frac{3\cdot82^2}{3\cdot82^2+180^2}\left(1-\frac{2.4}{82}\right)=\boxed{0.372\,\mathrm{}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla D3.1, caso 4; Interpretación}
+\chequeo{Alma donde empieza la pared: fatiga}{Rango de servicio, sin $\nu$}{$49.38\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.74}{\okbox}
+\paso{Rango de tensión}{Sección con la parte $U$ del fondo. Se mira el borde inferior del alma. $A=3\,681$\,mm², $y_g=132.1$\,mm, $I=26.82\cdot10^6$\,mm$^4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{3\,681}+\frac{(7.91+1.74)\cdot10^6\cdot132.1}{26.82\cdot10^6}=\boxed{49.4\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\chequeo{Alma donde termina el fondo: fatiga}{Rango de servicio, sin $\nu$}{$52.68\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.79}{\okbox}
+\paso{Rango de tensión}{Sección de dos almas y tapa, sin fondo. Se mira el borde inferior del alma. $A=3\,255$\,mm², $y_g=149.7$\,mm, $I=18.02\cdot10^6$\,mm$^4$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{3\,255}+\frac{(4.35+1.74)\cdot10^6\cdot149.7}{18.02\cdot10^6}=\boxed{52.7\,\mathrm{MPa}}\le F_{SR}=67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\chequeo{Fondo–alma bajo la pared, filete de 4: fatiga}{Rango de servicio, sin $\nu$}{$46.37\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.65}{\okbox}
+\paso{Fuerza que entrega el fondo}{$S_f$ es el rango en el medio del fondo, en la misma sección.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_f=S_f\,b\,t\,U=50.5\cdot180\cdot6.35\cdot0.372\cdot10^{-3}=\boxed{21.51\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{F_f}{2\,l\cdot0.707\,w}=\frac{21\,508}{2\cdot82\cdot0.707\cdot4}=\boxed{46.4\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Pared: cordón de Ø236 y cordón de la tapa, toda la fuerza en el alma: fatiga}{Rango de servicio, sin $\nu$}{$52.59\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.74}{\okbox}
+\paso{Fuerzas que pasan del alma a cada pared}{Hasta donde empieza el agujero de Ø236 la pared no tomó nada. Toda la fuerza pasa por media vuelta de filete de 4.5 y por el filete de 6 contra la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_1=\frac{\Delta N}{2}=3.44\,\mathrm{kN}\,,\quad V_1=\frac{\Delta V}{2}=21.74\,\mathrm{kN}\\[2pt]
+M_1=V_1\cdot118+2\,T_p=21.74\cdot0.118+0.87=\boxed{3.43\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{Estática, sección en $x=1132$}
+\paso{Rango en la garganta más cargada}{$A_w=2\,176$\,mm² es el área de gargantas y $J_w$ su momento polar. $M$ se lleva al baricentro del grupo. El máximo sale de recorrer 600 puntos del cordón en el script.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_1}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_1}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{52.6\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
+\subsection{Segundo extremo: la pared toma toda su parte}
+\paso{Sección completa junto al rincón de la pared}{Dos almas con el agujero de Ø236 descontado, dos paredes de 19.05 y la tapa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}A_c=9\,857\,\mathrm{mm^2}\,,\quad y_c=123.1\,\mathrm{mm}\,,\quad I_c=50.17\cdot10^6\,\mathrm{mm^4}\\[2pt]
+M_x=\Delta V\,(1250-1177)+4\,T_p=3.17+1.74=\boxed{4.91\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{CAD y estática, $x=1177$}
+\chequeo{Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga}{Rango de servicio, sin $\nu$}{$80.68\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.76}{\okbox}
+\paso{Flexión hacia afuera en el rincón}{$s_1=182$ y $s_2=190$ son las distancias de la rueda al diafragma y a la cabecera.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S_H=\frac{2\,H_s\,m}{h\,t^2/6}=\frac{2\cdot8\,118\cdot 55.7}{220\cdot19.05^2/6}=\boxed{67.9\,\mathrm{MPa}}\\[2pt]
+m=\frac{s_2}{s_1+s_2}\,(1177-1068)=\frac{190}{372}\cdot109=55.7\,\mathrm{mm}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
+\paso{Rango de tensión}{$S_H$ es la flexión de la pared fuera de su plano. El empuje lateral de servicio, $H_s=8.12$\,kN, cambia de sentido y el rango es el doble. El momento se reparte entre el diafragma y la cabecera (Supuesto S-CR49).}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{\Delta N}{A_c}+\frac{M_x\,y_c}{I_c}+S_H=0.7+12.0+67.9=\boxed{80.7\,\mathrm{MPa}}\le F_{SR}=106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Cordones que le entregan la fuerza a la pared: fatiga}{Rango de servicio, sin $\nu$}{$48.33\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.68}{\okbox}
+\paso{Parte de la pared}{$A_p/2=19.05\cdot220$ e $I_p$ son los de una pared. $V_p$ es el corte repartido por el área que lo toma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}N_p=\frac{A_p}{2}\left[\frac{\Delta N}{A_c}+\frac{M_x\,(y_c-110)}{I_c}\right]=8.31\,\mathrm{kN}\,,\quad M_p=M_x\frac{I_p}{I_c}=1.65\,\mathrm{kN\cdot m}\,,\quad V_p=20.91\,\mathrm{kN}\end{aligned}$\par\vspace{2pt}}{Reparto por rigidez de la sección}
+\paso{Rango en la garganta más cargada}{Tres cordones: vertical de 4.5 en 220, tapa de 6 en 109 y fondo de 5 en 82. $A_w=1\,452$\,mm², $J_w=13.21\cdot10^6$\,mm$^4$ y $M=3.51$\,kN·m en el baricentro.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\max\sqrt{\left(\frac{N_p}{A_w}-\frac{M\,y}{J_w}\right)^2+\left(\frac{V_p}{A_w}+\frac{M\,x}{J_w}\right)^2}=\boxed{48.3\,\mathrm{MPa}}\le F_{SR}=71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{Grupo de cordones por el método elástico; Manual AISC, parte 8}
+\chequeo{Brida de la diagonal de 28.6: flexión entre almas}{RISA V20, diagonales M169 a M172}{$13.85\,\mathrm{kN\cdot mm/mm}$}{$63.49\,\mathrm{kN\cdot mm/mm}$}{0.22}{\okbox}
+\paso{Momento por milímetro de largo}{La cartela de la diagonal apoya en el centro y las almas están a 83 de cada lado. $q$ es la fuerza por milímetro con su momento, en 220 de largo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}m_u=\frac{q\,b}{4}=\frac{333.8\cdot166}{4}\cdot10^{-3}=\boxed{13.85\,\mathrm{kN\cdot mm/mm}}\\[2pt]
+\phi m_n=0.9\,F_y\,\frac{t^2}{4}=0.9\cdot345\cdot\frac{28.6^2}{4}\cdot10^{-3}=\boxed{63.49\,\mathrm{kN\cdot mm/mm}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
+\chequeo{Tapa de cabecera: golpe contra el tope}{Caso III, paragolpe}{$0.97\,\mathrm{kN\cdot m}$}{$1.58\,\mathrm{kN\cdot m}$}{0.61}{\okbox}
+\paso{Momento y resistencia}{$F=1.20\cdot26.6$\,kN repartida en 56 de ancho; $l=149.3$ es la luz entre paredes.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=F\left(\frac{l}{4}-\frac{a}{8}\right)=31.92\left(\frac{149.3}{4}-\frac{56}{8}\right)10^{-3}=\boxed{0.97\,\mathrm{kN\cdot m}}\\[2pt]
+\phi M_n=0.9\cdot345\cdot\frac{56\cdot19.05^2}{4}\cdot10^{-6}=\boxed{1.58\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11; fuerza de la memoria del tope de fin del carro}
+\section{Cordones}
+Cada filete se controla en su garganta y en las dos piezas que une. El electrodo es E70 ($F_{EXX}=480$\,MPa).
+
+\paso{Resistencias por milímetro de cordón}{En todos los cordones con el alma, la tapa o la pared, la garganta es lo más débil.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}\phi r_w=0.75\cdot0.6\,F_{EXX}\cdot0.707\,w:\quad w=4:\;611\,,\;\;w=4.5:\;687\,,\;\;w=5:\;764\ \mathrm{N/mm}\\[2pt]
+\text{alma de 4.8, F-24}:\;0.75\cdot0.6\cdot360\cdot4.8=778\ \mathrm{N/mm}\\[2pt]
+\text{tapa o fondo de 6.35, F-24}:\;0.75\cdot0.6\cdot360\cdot6.35=1\,029\ \mathrm{N/mm}\\[2pt]
+\text{pared de 19.05, F-36}:\;0.75\cdot0.6\cdot490\cdot19.05=4\,201\ \mathrm{N/mm}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J2.4, ec. J2-3 y J4.2, ec. J4-4}
+\chequeo{Pared–alma, media vuelta de Ø236, filete de 4.5: resistencia}{RISA V28, Izquierda, combinación 12, rueda M508}{$184.72\,\mathrm{N/mm}$}{$687.20\,\mathrm{N/mm}$}{0.27}{\okbox}
+\paso{Fuerza por milímetro}{Solo trabaja la media vuelta de arriba. Se cuenta con Ø220, menor que el real.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{R}{\pi\,d/2}=\frac{63\,833}{\pi\cdot220/2}=\boxed{184.7\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Pared–alma: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$38.71\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.54}{\okbox}
+\paso{Rango en la garganta}{Se cuenta la reacción mayor completa, como si la rueda se descargara del todo.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{0.707\,w}=\frac{123.1}{0.707\cdot4.5}=\boxed{38.7\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Pared–alma: fatiga del alma}{Rango de servicio, sin $\nu$}{$25.66\,\mathrm{MPa}$}{$106.40\,\mathrm{MPa}$}{0.24}{\okbox}
+\paso{Rango en el alma}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q/\nu}{t}=\frac{123.1}{4.8}=\boxed{25.7\,\mathrm{MPa}}\le106.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría C}
+\chequeo{Alma–tapa superior bajo la brida de la diagonal, filete de 4: resistencia}{RISA V20, diagonal M170, combinación I-1d}{$183.51\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.30}{\okbox}
+\paso{Fuerza por milímetro}{Dos cordones de $l=220$ separados $b=166$. $N=70.13$\,kN, $M_z=0.116$, $M_y=0.379$ y $T=0.204$\,kN·m, $V=0.43$\,kN. Las cuatro partes se suman como si fueran paralelas.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{N}{2\,l}+\frac{3\,M_z}{l^2}+\frac{M_y+T}{b\,l}+\frac{V}{2\,l}=159.4+7.2+16.0+1.0=\boxed{183.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\chequeo{Alma–tapa superior: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$11.45\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.16}{\okbox}
+\paso{Rango en la garganta}{$q_r$ sale de la misma expresión, con el rango de cada esfuerzo entre las combinaciones del caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q_r/\nu}{0.707\,w}=\frac{48.6/1.50}{0.707\cdot4}=\boxed{11.5\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Brida de la diagonal–tapa, contorno, filete de 5: resistencia}{RISA V20, diagonal M170, combinación I-1d}{$183.51\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.24}{\okbox}
+\paso{Fuerza por milímetro}{Se usa la misma fuerza por milímetro, contada solo en los dos lados de 220.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\boxed{183.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Verificación anterior}
+\chequeo{Pared–tapa superior, filete de 6: empuje lateral}{RISA V28, Izquierda, combinación 123, rueda M510}{$35.22\,\mathrm{N/mm}$}{$763.56\,\mathrm{N/mm}$}{0.05}{\okbox}
+\paso{Fuerza por milímetro}{Parte del empuje lateral que va hacia la cabecera, tomada en 150 de largo. La capacidad se cuenta con un cateto de 5.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{H\,\beta}{l}=\frac{10\,797\cdot 0.489}{150}=\boxed{35.2\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática; Supuesto S-CR49}
+\section{Base del larguero, testera conducida}
+El larguero se abulona con 4 M16 a una base de 22.23 soldada entre la tapa y el fondo. La base no se suelda al alma, así que la fuerza va a la tapa y al fondo.
+\begin{center}\includegraphics[width=0.92\linewidth]{base-roscada.pdf}\\{\small\itshape Base roscada del larguero. Cotas en milímetros, del CAD.}\end{center}
+\chequeo{Base–tapa superior, filete de 4: resistencia}{RISA V20, larguero M120, combinación III-5a}{$144.47\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.24}{\okbox}
+\paso{Momentos en la cara del alma}{$e$ es la distancia del eje de la testera a la cara del alma.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_v=M_z+V_y\,e=0.815+2.18\cdot 0.0858=1.002\,\mathrm{kN\cdot m}\\[2pt]
+M_h=M_y+V_z\,e=1.316+3.94\cdot 0.0858=1.654\,\mathrm{kN\cdot m}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Tiro en la tapa}{$\beta=0.464$ es la parte de $N$ que va al fondo, según la altura del centro de los bulones. $h=220$.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_t=N\,(1-\beta)+\frac{M_v}{h}=8.56\cdot0.536+\frac{1.002}{0.220}=\boxed{9.15\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Fuerza por milímetro}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\sqrt{\left(\frac{F_t}{l}+\frac{3\,M_h}{l^2}\right)^2+\left(\frac{V}{2\,l}+\frac{T}{l\,h}\right)^2}=\sqrt{(41.6+102.5)^2+10.3^2}=\boxed{144.5\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Estática, $l=220$}
+\chequeo{Base–fondo, filete de 4: resistencia}{RISA V20, larguero M120, combinación III-5a}{$141.64\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.23}{\okbox}
+\paso{Fuerza por milímetro}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F_t'=N\,\beta+\frac{M_v}{h}=8.52\,\mathrm{kN}\;\Rightarrow\;q=\boxed{141.6\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Misma expresión, con la parte del fondo}
+\chequeo{Base–fondo: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$25.99\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.36}{\okbox}
+\paso{Rango en la garganta}{Con el rango de cada esfuerzo entre las combinaciones del caso I.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q_r/\nu}{0.707\,w}=\frac{110.2/1.50}{0.707\cdot4}=\boxed{26.0\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Bulones M16 8.8: tracción con corte}{RISA V20, larguero M120, combinación III-5a}{$11.50\,\mathrm{kN}$}{$90.48\,\mathrm{kN}$}{0.13}{\okbox}
+\paso{Tracción en el bulón más cargado}{Bulones separados 116 en vertical y 164 en horizontal.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T_u=\frac N4+\frac{M_v}{2\cdot0.116}+\frac{M_h}{2\cdot0.164}=2.14+4.32+5.04=\boxed{11.50\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{Estática}
+\paso{Resistencia con el corte presente}{Corte por bulón de 1.14\,kN, con la rosca en el plano de corte: $F_{nv}=0.45\cdot800=360$\,MPa.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}F'_{nt}=1.3\,F_{nt}-\frac{F_{nt}}{\phi F_{nv}}\,f_{rv}\le F_{nt}\;\Rightarrow\;600\,\mathrm{MPa}\\[2pt]
+\phi R_n=0.75\cdot600\cdot 201.1\cdot10^{-3}=\boxed{90.48\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J3.8, ec. J3-3a}
+\chequeo{Rosca M16 en la base: barrido}{RISA V20, larguero M120, combinación III-5a}{$102.50\,\mathrm{kN}$}{$155.17\,\mathrm{kN}$}{0.66}{\okbox}
+\paso{Pretensado más tracción}{Se cuentan 16 de los 22\,mm roscados. Sumar el pretensado entero es conservador.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}T=T_b+T_u=91+11.50=\boxed{102.50\,\mathrm{kN}}\\[2pt]
+\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot16\cdot16\cdot10^{-3}=\boxed{155.17\,\mathrm{kN}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, J4.2, ec. J4-4 y tabla J3.1M}
+\chequeo{Base de 22.23: flexión entre tapa y fondo}{RISA V20, larguero M120, combinación III-5a}{$0.81\,\mathrm{kN\cdot m}$}{$7.21\,\mathrm{kN\cdot m}$}{0.11}{\okbox}
+\paso{Momento y resistencia}{Viga apoyada en la tapa y en el fondo, con la fila de dos bulones de arriba. Se descuentan los dos agujeros.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}M_u=2\,T_u\,\frac{a_1\,a_2}{h}=2\cdot11.50\cdot\frac{44\cdot176}{220}\cdot10^{-3}=\boxed{0.81\,\mathrm{kN\cdot m}}\\[2pt]
+\phi M_n=0.9\cdot345\cdot\frac{(220-32)\cdot22.23^2}{4}\cdot10^{-6}=\boxed{7.21\,\mathrm{kN\cdot m}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, F11, ec. F11-1}
+\chequeo{Fondo en el extremo de la base: fatiga}{Rango de servicio, sin $\nu$}{$33.67\,\mathrm{MPa}$}{$47.44\,\mathrm{MPa}$}{0.71}{\okbox}
+\paso{Rango de tensión}{En $x=722.5$, igual que la tapa en el extremo de la brida de la columna.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{6\,889}{4\,398}+\frac{(6.38+1.74+2.32)\cdot10^6\cdot116.3}{37.80\cdot10^6}=\boxed{33.7\,\mathrm{MPa}}\le F_{SR}=47.4\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E'}
+\subsection{Diafragma de la columna}
+El par que la base le mete a la tapa y al fondo pasa a las almas por un diafragma interior, en $x=612.5$. El diafragma se suelda al fondo desde afuera, por un agujero alargado de $42\times20$ sobre una platina.
+\begin{center}\includegraphics[width=0.5\linewidth]{diafragma.pdf}\\{\small\itshape Diafragma con su platina. Cotas en milímetros, del CAD.}\end{center}
+\chequeo{Fondo–platina del diafragma, filete de 4: resistencia}{RISA V20, larguero M121, combinación VU-III5a}{$21.93\,\mathrm{N/mm}$}{$610.85\,\mathrm{N/mm}$}{0.04}{\okbox}
+\paso{Fuerza por milímetro}{La mitad del tiro pasa por el diafragma y la otra mitad ya está en las almas. $p=2\cdot22+20\,\pi$ es el contorno del agujero.}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}q=\frac{M_v}{2\,h\,p}=\frac{1\,031}{2\cdot0.220\cdot106.8}=\boxed{21.9\,\mathrm{N/mm}}\end{aligned}$\par\vspace{2pt}}{Flujo de corte en sección cerrada (Bredt)}
+\chequeo{Fondo–platina: fatiga de la garganta}{Rango de servicio, sin $\nu$}{$2.56\,\mathrm{MPa}$}{$71.29\,\mathrm{MPa}$}{0.04}{\okbox}
+\paso{Rango en la garganta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=\frac{q_r/\nu}{0.707\,w}=\frac{10.9/1.50}{0.707\cdot4}=\boxed{2.6\,\mathrm{MPa}}\le71.3\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría F}
+\chequeo{Fondo en el agujero alargado, sección neta: fatiga}{Rango de servicio, sin $\nu$}{$43.92\,\mathrm{MPa}$}{$67.03\,\mathrm{MPa}$}{0.66}{\okbox}
+\paso{Rango en la sección neta}{}{\par\vspace{3pt}\hspace*{1.4em}$\displaystyle\begin{aligned}S=S_{fondo}\,\frac{b}{b-42}=33.7\cdot\frac{180}{138}=\boxed{43.9\,\mathrm{MPa}}\le67.0\,\mathrm{MPa}\end{aligned}$\par\vspace{2pt}}{AISC 360-22, tabla A-3.1, categoría E}
+\section{Supuestos vigentes y pendientes}\label{sec:sup}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
+S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\\bottomrule\end{tabularx}\end{center}
+\begin{itemize}\itemsep1pt
+\item \textbf{Control con IDEA StatiCa} de los nudos de la diagonal, de la columna y del larguero: pendiente.
+\item \textbf{Categorías de fatiga:} valen con los cordones terminados sin socavaduras y el rincón R25 amolado, como pide el plano.
+\end{itemize}
+\section{Referencias}
+\begin{enumerate}\itemsep1pt
+\item ANSI/AISC 360-22, \emph{Specification for Structural Steel Buildings}, capítulos D, F, H y J y apéndice 3.
+\item AISC, \emph{Steel Construction Manual}, 15.ª ed., parte 8: grupos de cordones excéntricos.
+\item ISO 5049-1, cargas y casos de carga.
+\item IRAM-IAS U 500-42, chapas de acero.
+\item Lentax, catálogo 723, línea KL.
+\end{enumerate}
+\end{document}

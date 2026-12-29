@@ -62,7 +62,7 @@ def eje(motriz):
     for i, (a, b) in enumerate(zip(G, G[1:])): p.dh(a, b, yb[i % 2], n(b - a), (-T[i][0] / 2, -T[i][0] / 2))
     p.dh(0, L, 400, n(L), (-37, -25)); aj = {80: 'Ø80 n6', 85: 'Ø85 p6', 100: 'Ø100', 90: 'Ø90 h8', 60: 'Ø60 h9', 50: 'Ø50 h6'}
     for i, (d, a, b) in enumerate(T): p.ref(q((a + b) / 2), d / 2, p.X(q((a + b) / 2)) + (0, 0, 14, 22, 34, 0, 0)[i], (62, 40, 40, 66, 40, 62, 62)[i], aj[d], 'start')
-    Nt = [f'chavetero de la rueda: 22 P9, profundidad 9, a {n(q(t.Z0 - 28))} de la punta', 'rosca M16 × 35 en ' + ('las dos puntas; ' if motriz else 'la punta; ') + 'radios de 1.5 en los cambios de Ø', 'Ø90: lleva calada la camisa SKF 99352, donde corre el retén; eje bonificado a 30 HRC o más'] + (['chavetero del reductor: 14 P9, profundidad 5.5, abierto en la punta'] if motriz else [])
+    Nt = [f'chavetero de la rueda: 22 P9, profundidad 9, a {n(q(t.Z0 - 28))} de la punta', 'rosca M16 × 35 en ' + ('las dos puntas; ' if motriz else 'la punta; ') + 'radios de 1.5 en los cambios de Ø y de 1.0 en el fondo de los chaveteros', 'Ø90: lleva calada la camisa SKF 99352, donde corre el retén; eje bonificado a 30 HRC o más', 'inspección visual del eje terminado, con certificado de material y dureza'] + (['chavetero del reductor: 14 P9, profundidad 5.5, abierto en la punta'] if motriz else [])
     for i, x in enumerate(Nt): p.o.append(f'<text x="60" y="{450 + 20 * i}">{x}</text>')
     p.dh(0, q(S[0]), 100, n(q(S[0]), 2), (38.25, 38.25)); p.ref(q(S[0]) + 1.3, -38.25, 60, 428, f'ranura Seeger 80: Ø76.5 × 2.65 (a {n(t.Z_SEE - 2.65 - z0, 2)} de la punta)' + ('' if motriz else f'; la otra, a {n(q(S[1]), 2)}'), 'start')
     return p.svg('Eje ' + ('motriz' if motriz else 'conducido'))
@@ -181,6 +181,6 @@ def barras():
     c = 330; w = t.S_SY; p.pol([(c - w, -25.4), (c + w, -25.4), (c + w, 25.4), (c - w, 25.4)]).cir(c - t.S_B[1], 0, 18, 'vacio').cir(c + t.S_B[1], 0, 18, 'vacio').txt(p.X(c), 40, 'Suplemento del soporte: 2 Ø18, espesor 4.8').txt(p.X(c), 58, 'se recorta al ras del Ø236 del alma')
     p.dh(c - w, c + w, 210, n(2 * w), (-25.4, -25.4)).dh(c - t.S_B[1], c + t.S_B[1], 182, n(2 * t.S_B[1]), (0, 0)).dv(p.X(c + w) + 24, -25.4, 25.4, '50.8', c + w)
     for x0, L, b, tx, red in ((-60, 56, 22, 'Chaveta de la rueda, 22 × 14, extremos redondos', 1), (270, 75, 14, 'Chaveta del reductor, 14 × 9, extremos rectos', 0)):
-        y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}')
+        y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}, chaflán 1.2 × 45°')
     return p.svg('Barra roscada, suplemento y chavetas')
 LAM = dict(DIAF=diafragma, BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, SOPO=soporte, SOPH=planta_patas)

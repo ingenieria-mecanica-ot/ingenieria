@@ -11,7 +11,7 @@ X = r'\cdot '
 def u(x, un, d=2): return fm(x, d) + r"\,\mathrm{" + un + "}"
 def box(x, un, d=2): return r"\boxed{" + u(x, un, d) + "}"
 def m(x): return '$' + x + '$'
-USA = []
+USA = []; HM_ = c.Hm
 def fila(clave, dem=None, cap=None):
     """Fila de calculo.R; si se pasan demanda y capacidad escritas en la memoria, tienen que coincidir."""
     r = [x for x in c.R if x[1].startswith(clave)]; assert len(r) == 1, (clave, len(r)); r = r[0]
@@ -34,7 +34,7 @@ for f, uso in ((gN, 'rueda'), (gR, 'pared'), (gH, 'empuje lateral'), (e2, 'par c
 assert all((z['p'], z['lc'], z['m']) == (fcub['p'], fcub['lc'], fcub['m']) for z in (zf, zl, z0, frod))
 def reac(f, nu, T):
     N, Hh, Lx = f['N'] / nu, f['H'] / nu, max(f['Lo'] / nu, 2 * T / 200)
-    V = N / 2 + Hh * 100 / L + G * (1 + ZG / L) + SO * (1 + ZS / L) if f['mot'] else N / 2 + Hh * 100 / L
+    k = f['nu'] / nu; V = N / 2 + Hh * 100 / L + k * (G * (1 + ZG / L) + SO * (1 + ZS / L)) if f['mot'] else N / 2 + Hh * 100 / L
     return N, Hh, Lx, V, hypot(V, Lx / 2), hypot(N, Lx)
 
 TX.append(r"""\section{Objeto, alcance y revisiones}
@@ -85,7 +85,7 @@ $S$ & Fuerza que el soporte del KL2 le pasa al eje & """ + fm(SO, 1) + r"""\,kN 
 $z_S$ & Del rodamiento flotante al plano del soporte & 25.05\,mm & CAD\\
 $z_B$ & Del plano del soporte a la cara del eje hueco & """ + fm(ZB, 1) + r"""\,mm & CAD\\
 $T_p$, $T_r$ & Par de placa y par con la rueda patinando & sección 5.3 & Lentax 723 y RISA\\
-$n$ & Giro de la rueda a 20\,m/min & """ + fm(n.RPM, 2) + r"""\,rpm & $20\,000/(\pi D)$\\
+$n$ & Giro de la rueda a 20\,m/min & """ + fm(n.RPM, 2) + r"""\,rpm & Decisión interna D-43\\
 $K_t$, $K_{ts}$ & Factores de forma a flexión y a torsión & sección 7 & Peterson\\
 DCR & Demanda dividida por capacidad & -- & --\\\bottomrule\end{tabularx}\end{center}
 """)
@@ -94,8 +94,14 @@ IR = len(TX); TX.append('')                                       # acá va el r
 tabla = ''.join(f"{f['p'].replace(' · Piston', '').capitalize()} & {lc} & {mm} & {fm(f['nu'], 2)} & {fm(f['N'], 2)} & {fm(f['H'], 2)} & {fm(f['Lo'], 2)} & {', '.join(us)}\\\\\n" for (p, lc, mm), (f, us) in CASOS.items())
 TX.append(r"""\section{Demanda: de dónde sale cada fuerza}
 \subsection{Fuerzas en la rueda}
-Las fuerzas son las del modelo estructural del puente completo, RISA V28 con pistones, en las siete posiciones del carro. Se toman del vínculo que representa cada rueda (M508 a M511), sin superponer posiciones. Los valores incluyen $\nu$ y cada verificación usa una sola combinación. En el movimiento del puente se suma la parte del guiado que RISA carga sobre un solo riel.
-\begin{center}\small\begin{tabularx}{\linewidth}{@{}l c c c c c c X@{}}\toprule Posición & Comb. & Rueda & $\nu$ & $N$ (kN) & $H$ (kN) & $F_x$ (kN) & Gobierna\\\midrule
+Las fuerzas son las del modelo estructural del puente completo, RISA V28 con pistones, en las siete posiciones del carro. Se toman del vínculo que representa cada rueda (M508 a M511), sin superponer posiciones. Los valores incluyen $\nu$ y cada verificación usa una sola combinación. 
+
+En los casos de traslación del carro se suma a $H$ un empuje de guiado. Los motores están sobre un solo riel ($z=+750$) y arrastran al otro. Esa fuerza, a 1.5\,m, tiende a girar el carro, y las ruedas lo frenan con un par separado 2.5\,m:
+\[H_g=\left|F_{x,2}\pm0.03\,N_2\right|\,\frac{1.5}{2.5}\]
+$F_{x,2}$ y $N_2$ son la suma de las dos ruedas del riel sin motores, y 0.03 es la resistencia a la rodadura de ISO 5049-1. La columna $H$ ya lo incluye.
+
+Las combinaciones 69 a 93 son las de vuelco: llevan $\nu$ en las cargas que vuelcan y 1.00 en los pesos. En la tabla figuran con $\nu=1.00$. Se incluyen aunque no son de resistencia, porque dan la rueda más cargada y con ella el mayor par antes de patinar.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l c c c c c c X@{}}\toprule Posición & Comb. & Rueda & $\nu$ & $N$ (kN) & $H$ (kN) & $F_x$ RISA (kN) & Gobierna\\\midrule
 """ + tabla + r"""\bottomrule\end{tabularx}\end{center}
 \subsection{Fuerzas del motorreductor sobre el eje}
 El KL2 se toma del eje, por su eje hueco, y del soporte abulonado al cajón. Al quedar tomado en dos lugares, el soporte y el eje se empujan entre sí cuando la rueda se carga, y esa fuerza no sale de la estática. Su valor se calcula en la memoria del soporte con las rigideces de las piezas. En esta memoria se usa una cota superior: $S=""" + fm(nt.RS, 0) + r"+" + fm(nt.RA, 0) + r"""=""" + fm(SO, 0) + r"""$\,kN, 12 por la carga y el par, y 1 por el armado.
@@ -103,7 +109,7 @@ El KL2 se toma del eje, por su eje hueco, y del soporte abulonado al cajón. Al 
 P('Momento que el motorreductor le mete a la punta del eje', al(r"M_m=\max\left(G\,z_G+S\,z_S\,;\;S\,z_B\right)",
   r"M_m=\max\left(" + fm(G, 3) + X + fm(ZG, 1) + "+" + fm(SO, 0) + X + fm(ZS, 2) + r"\,;\;" + fm(SO, 0) + X + fm(ZB, 2) + r"\right)\cdot10^{-3}=" + box(MOV, r'kN\cdot m', 3)), 'Estática', 'Los dos momentos tienen signo contrario, así que vale el mayor y no la suma.')
 TX.append(r"\subsection{Pares}" + "\n")
-P('Par de placa', al(r"T_p=9550\,\frac{P}{n_m}\,i", r"T_p=9550\cdot\frac{1.5}{1420}\cdot44.23=" + box(n.T_PLACA, r'N\cdot m', 0)), 'Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1420 rpm y reducción 44.23, Lentax 723', 'Par que entrega el motor a su potencia nominal, ya reducido. Se usa a fatiga y para la vida.')
+P('Par de placa', al(r"T_p=9550\,\frac{P}{n_m}\,i", r"T_p=9550\cdot\frac{1.5}{1410}\cdot42.72=" + box(n.T_PLACA, r'N\cdot m', 0)), 'Shigley 11.ª, ec. 3-44; motor de 1.5 kW a 1410 rpm y reducción 42.72, Lentax 723, pág. 20', 'Par que entrega el motor a su potencia nominal, ya reducido, sin descontar pérdidas; el catálogo da 414. Se usa a fatiga y para la vida.')
 g_ = n.gT
 P('Par con la rueda patinando', al(r"T_r=\mu\,N\,\frac{D}{2}", r"T_r=0.25\cdot" + fm(g_['N'], 2) + X + "100=" + box(n.T_PAT, r'N\cdot m', 0)), 'ISO 5049-1, 3.3.4 ($\\mu=0.25$); ' + cb(g_), 'Ningún par mayor puede pasar por la rueda, porque patina. Se usa a resistencia.')
 TX.append(r"\subsection{Reacciones y momentos en el eje}" + "\n" + r"""El eje apoya en dos rodamientos, uno a cada lado de la rueda. En rojo, las fuerzas de afuera; en azul, las reacciones.
@@ -117,8 +123,8 @@ TX.append(r"\subsection{Reacciones y momentos en el eje}" + "\n" + r"""El eje ap
 """)
 N, Hh, Lx, V, R, Nr = reac(gR, 1., gR['T'])
 assert abs(R - gR['R']) < .01
-P('Reacción mayor en el rodamiento flotante, para la pared', al(r"R=\sqrt{\left[\frac N2+\frac{H\,D/2}{L}+G\left(1+\frac{z_G}{L}\right)+S\left(1+\frac{z_S}{L}\right)\right]^2+\left(\frac{F_x}{2}\right)^2}",
-  r"R=\sqrt{\left[" + fm(N / 2, 2) + "+" + fm(Hh * 100 / L, 2) + "+" + fm(G * (1 + ZG / L), 2) + "+" + fm(SO * (1 + ZS / L), 2) + r"\right]^2+" + fm(Lx / 2, 2) + "^2}=" + box(R, 'kN')), 'Estática, con $\\nu$; ' + cb(gR), 'Momentos respecto del rodamiento fijo. $F_x=2T_r/D=' + fm(Lx, 2) + '$\\,kN.')
+P('Reacción mayor en el rodamiento flotante, para la pared', al(r"R=\sqrt{\left[\frac N2+\frac{H\,D/2}{L}+\nu\,G\left(1+\frac{z_G}{L}\right)+\nu\,S\left(1+\frac{z_S}{L}\right)\right]^2+\left(\frac{F_x}{2}\right)^2}",
+  r"R=\sqrt{\left[" + fm(N / 2, 2) + "+" + fm(Hh * 100 / L, 2) + "+" + fm(gR['nu'] * G * (1 + ZG / L), 2) + "+" + fm(gR['nu'] * SO * (1 + ZS / L), 2) + r"\right]^2+" + fm(Lx / 2, 2) + "^2}=" + box(R, 'kN')), 'Estática, con $\\nu$; ' + cb(gR), 'Momentos respecto del rodamiento fijo. $G$ y $S$ están sin $\\nu$, así que se multiplican por él. $F_x=2T/D=\\mu N=' + fm(Lx, 2) + '$\\,kN, con el par que hace patinar a esta rueda.')
 nu = fcub['nu']; N, Hh, Lx, V, R, Nr = reac(fcub, nu, n.T_PLACA); MC = (Nr * L / 4 + Hh * 200 / 4 + MOV * 1e3 / 2) / 1e3
 assert abs(R - fcub['r'][0]) < .01 and abs(MC * 1e3 - fcub['r'][1]) < 1
 P('Reacción de servicio en el rodamiento flotante', al(r"R_s=\sqrt{\left[" + fm(N / 2, 2) + "+" + fm(Hh * 100 / L, 2) + "+" + fm(G * (1 + ZG / L), 2) + "+" + fm(SO * (1 + ZS / L), 2) + r"\right]^2+" + fm(Lx / 2, 2) + "^2}=" + box(R, 'kN')),
@@ -139,6 +145,9 @@ P('Tensión en el borde del agujero', al(r"\sigma_t=p\,\frac{d_o^2+d^2}{d_o^2-d^
 ban('Extracción de la rueda: tracción de los 4 M10', 'Extractor de la rueda', 'Desarme', fs=(1, .75))
 P('Fuerza para sacar la rueda', al(r"F_e=f\,p\,\pi\,d\,l", r"F_e=0.15\cdot" + fm(c.P_CAL, 1) + X + r"\pi\cdot85\cdot70\cdot10^{-3}=" + box(c.F_EX, 'kN', 1)), 'Shigley 11.ª, ec. 7-48; $f=0.15$, Supuesto S-CR64', 'Rozamiento en todo el largo del cubo con la interferencia máxima.')
 P('Resistencia de los cuatro bulones', al(r"\phi R_n=4\cdot0.75\,F_{nt}\,A_b=4\cdot0.75\cdot600\cdot" + fm(pi * 25, 1) + r"\cdot10^{-3}=" + box(fila('Extractor de la rueda', c.F_EX)[3], 'kN', 1)), 'AISC 360-22, J3.7, ec. J3-1'); USA.pop()
+ban('Rueda: flexión de la pestaña por el empuje lateral', 'Pestaña de la rueda', cb(gH))
+hs_ = gH['H'] / gH['nu'] * 1e3
+P('Tensión en la raíz de la pestaña', al(r"\sigma=\frac{6\,(H/\nu)\,h}{2h\,t^2}=\frac{6\cdot" + fm(hs_, 0) + r"\cdot14}{28\cdot20^2}=" + box(hs_ * 84 / 11200, 'MPa', 1) + r"\le\frac{S_u}{5}=170\,\mathrm{MPa}"), 'Voladizo; admisible de la CMAA 70-2015, 4.11.4.1', 'Pestaña de altura $h=14$ y espesor $t=20$. Se cuenta un ancho de dos veces la altura.')
 ban('Extracción de la rueda: barrido de la rosca en el cubo', 'Extractor: barrido', 'Desarme', fs=(1, .75))
 P('Resistencia de la rosca', al(r"\phi R_n=4\cdot0.75\cdot0.6\,F_u\,(0.875\,\pi\,d\,l_e)", r"\phi R_n=4\cdot0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot10\cdot20\cdot10^{-3}=" + box(4 * .75 * .6 * 490 * .875 * pi * 200 / 1e3, 'kN', 1)), 'AISC 360-22, J4.2, ec. J4-4', 'Corte del cubo en el diámetro de la rosca, con 20\\,mm roscados. Se cuenta con $F_u=490$\\,MPa.')
 
@@ -146,14 +155,14 @@ P('Resistencia de la rosca', al(r"\phi R_n=4\cdot0.75\cdot0.6\,F_u\,(0.875\,\pi\
 kp = nt.KP; W = lambda d: pi * d**3 / 32
 K_ = lambda s: fm(kp[s][0], 2) + ' & ' + fm(kp[s][1], 2)
 TX.append(r"""\section{Eje}
-La CMAA pide dos controles: resistencia en toda sección y fatiga donde la forma cambia. Se revisan seis secciones.
+La CMAA pide dos controles: resistencia en toda sección y fatiga donde la forma cambia. Se revisan seis secciones. El escalón entre el asiento de Ø80 y el Ø60 de la salida no gobierna: tiene menos momento que el hombro del rodamiento y más diámetro que la punta.
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l c c c X@{}}\toprule Sección & $d$ (mm) & $K_t$ & $K_{ts}$ & Origen de los factores\\\midrule
 Bajo la rueda & 85 & """ + K_('cubo') + r""" & Aro calado con reacción, acero de 310 BHN: Peterson, tabla 5.1, caso 2b\\
 Escalón Ø85 a Ø80 & 80 & """ + K_('escalon') + r""" & Peterson, gráficos 3.10 y 3.12, radio 1.5\\
 Collar, Ø100 a Ø90 & 90 & """ + K_('hombro') + r""" & Peterson, gráficos 3.10 y 3.12, radio 1.5\\
 Hombro del rodamiento & 80 & """ + K_('rodamiento') + r""" & Aro calado, igual que bajo la rueda\\
 Escalón Ø60 a Ø50 & 50 & """ + K_('cambio') + r""" & Peterson, gráficos 3.10 y 3.12, radio 1.5\\
-Chavetero del reductor & 50 & """ + K_('punta') + r""" & Radio de fondo 1.0 ($r/d=0.02$): Peterson, gráficos 5.1 y 5.2; Shigley, tabla 7-1\\\bottomrule\end{tabularx}\end{center}
+Chavetero del reductor & 50 & """ + K_('punta') + r""" & Radio de fondo 1.0 ($r/d=0.02$): Peterson, gráficos 5.1 y 5.2\\\bottomrule\end{tabularx}\end{center}
 """)
 D_, d_ = 60., 50.; tt = 5.; q = tt / 1.5
 P('Factor de forma del escalón Ø60 a Ø50, a flexión', al(r"K_t=C_1+C_2\left(\frac{2t}{D}\right)+C_3\left(\frac{2t}{D}\right)^2+C_4\left(\frac{2t}{D}\right)^3", r"\frac tr=\frac{5}{1.5}=" + fm(q, 2) + r",\quad\frac{2t}{D}=\frac{10}{60}=0.167\;\Rightarrow\;K_t=" + box(kp['cambio'][0], '', 2)), 'Peterson 3.ª, gráfico 3.10; radio 1.5, Supuesto S-CR48', 'Se muestra este escalón como ejemplo. $C_1$ a $C_4$ son los polinomios del gráfico para $t/r$ entre 2 y 20.')
@@ -170,7 +179,7 @@ def fatiga(tit, clave, k, f, d, M, nom, exp):
     s, ta = M * 1e6 / W(d), (n.T_PLACA if k != 'escalon' else 0) * 1e3 / 2 / W(d); a, b = kp[k]; r = sqrt((a * s)**2 + 3 * (b * ta)**2)
     assert abs(r / FT[k][0] - 1) < 2e-3, (k, r, FT[k][0])
     P('Tensiones ' + nom, al(r"\sigma_b=\frac{32\cdot" + fm(M, 3) + r"\cdot10^6}{\pi\cdot" + fm(d, 0) + r"^3}=" + u(s, 'MPa', 1) + r"\,,\qquad\tau=\frac{16\cdot" + fm(n.T_PLACA, 0) + r"\cdot10^3}{\pi\cdot" + fm(d, 0) + "^3}=" + u(ta, 'MPa', 1)), 'Shigley 11.ª, sección 3-10 y 3-12', exp)
-    P('Tensión de fatiga', al(r"\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(" + fm(a, 2) + X + fm(s, 1) + r")^2+3\,(" + fm(b, 2) + X + fm(ta, 1) + ")^2}=" + box(r, 'MPa', 1), r"\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}"), 'CMAA 70-2015, 4.11.4.2 (c)', r'La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u$ y $K_c=1.25$ son los de la clase F.')
+    P('Tensión de fatiga', al(r"\sqrt{(K_t\,\sigma_b)^2+3\,(K_{ts}\,\tau)^2}=\sqrt{(" + fm(a, 2) + X + fm(s, 1) + r")^2+3\,(" + fm(b, 2) + X + fm(ta, 1) + ")^2}=" + box(r, 'MPa', 1), r"\frac{S_e}{K_c}=\frac{0.36\cdot850}{1.25}=244.8\,\mathrm{MPa}"), 'CMAA 70-2015, 4.11.4.2 (c)', r'La flexión se invierte en cada vuelta. Se cuenta la torsión también como invertida. $S_e=0.36\,S_u\,K_{sc}$, con $K_{sc}=1.0$ para eje mecanizado, tratado e inspeccionado (tabla 4.11.1-1), y $K_c=1.25$ para la clase F.')
 fatiga('Eje: fatiga bajo la rueda', 'Eje: fatiga bajo la rueda', 'cubo', fcub, 85., MC, 'en Ø85', 'Momento $M_c$ de la sección 5.4 y par de placa.')
 MR = (RS_ * 16.5 + MOV * 1e3) / 1e3
 r = fila('Eje: fatiga en el hombro del rodamiento'); USA.pop()
@@ -179,8 +188,8 @@ fatiga('Eje: fatiga en el escalón Ø60 a Ø50', 'Eje: fatiga en el escalón de 
 fatiga('Eje: fatiga en el chavetero del reductor', 'Eje: fatiga en el chavetero', 'punta', fpun, 50., MOV, 'en Ø50', 'Se cuenta el momento entero $M_m$, aunque baja hacia la punta.')
 ban('Eje: fatiga de torsión más corte', 'Eje: fatiga de torsión', cb(fpun) + ', chavetero, sin $\\nu$')
 tp = n.T_PLACA * 1e3 / 2 / W(50)
-fila('Eje: fatiga de torsión', 3 * tp + 2.14 * tv); USA.pop()
-P('Suma de los dos cortes', al(r"K_{ts}\,\tau+K_{sv}\,\tau_V=3.00\cdot" + fm(tp, 1) + r"+2.14\cdot" + fm(tv, 1) + "=" + box(3 * tp + 2.14 * tv, 'MPa', 1) + r"\le\frac{S_e}{K_c\sqrt3}=" + u(244.8 / sqrt(3), 'MPa', 1)), 'CMAA 70-2015, 4.11.4.2 (b); $K_{sv}$, Supuesto S-CR63', 'Peterson no se leyó para corte transversal: se usa el factor de flexión.')
+fila('Eje: fatiga de torsión', 3 * tp + 2.20 * tv); USA.pop()
+P('Suma de los dos cortes', al(r"K_{ts}\,\tau+K_{sv}\,\tau_V=3.00\cdot" + fm(tp, 1) + r"+2.20\cdot" + fm(tv, 1) + "=" + box(3 * tp + 2.20 * tv, 'MPa', 1) + r"\le\frac{S_e}{K_c\sqrt3}=" + u(244.8 / sqrt(3), 'MPa', 1)), 'CMAA 70-2015, 4.11.4.2 (b); $K_{sv}$, Supuesto S-CR65', 'Se usa el factor de flexión también para el corte transversal.')
 EJ = c.EJ
 TX.append(r"""\subsection{Todas las secciones, y control con Shigley}
 Las seis secciones cumplen los cuatro controles de la CMAA. Las dos últimas columnas son el factor de seguridad según Shigley, con 99.9\,\% de confiabilidad (Decisión interna D-CR50). Son informativas: la referencia es 2.0 a fatiga y 1.5 a fluencia.
@@ -212,6 +221,9 @@ P('Capacidad necesaria', al(r"C_{nec}=P\left(\frac{60\,n\,L_h}{10^6}\right)^{3/1
 fila('Rodamiento 22216 fijo', Pf * kv, 264.); USA.pop()
 ban('Rodamiento flotante: vida de 40 000 h', 'Rodamiento 22216 flotante', cb(zl) + ', sin $\\nu$', RS_ * kv, 264.)
 P('Capacidad necesaria', al(r"C_{nec}=R_s\left(\frac{60\,n\,L_h}{10^6}\right)^{3/10}=" + fm(RS_, 2) + X + fm(kv, 3) + "=" + box(RS_ * kv, 'kN', 1)), 'CMAA 70-2015, 4.8.2', '$R_s$ es la reacción de servicio de la sección 5.4. No toma empuje lateral.')
+AR = pi / 4 * (80**2 - 76.5**2)
+ban('Anillo de retención del rodamiento fijo: ranura del eje', 'Anillo de retención', cb(gH), HM_ * 1e3 / AR)
+P('Presión en la ranura', al(r"\sigma=\frac{H}{\frac{\pi}{4}\,(80^2-76.5^2)}=\frac{" + fm(HM_ * 1e3, 0) + "}{" + fm(AR, 0) + "}=" + box(HM_ * 1e3 / AR, 'MPa', 1) + r"\le0.5\,S_y=300\,\mathrm{MPa}"), 'Shigley 11.ª, capítulo 3; apoyo del anillo en un solo lado', 'El rodamiento fijo toma todo el empuje lateral y lo pasa al eje por el anillo de Ø80 × 2.5.')
 ban('Rodamientos: carga estática', 'Rodamiento 22216: carga', cb(z0) + ', con $\\nu$')
 N, Hh, Lx, V, R0, _ = reac(z0, 1., z0['T']); P0 = R0 + 3 * Hh
 P('Carga estática y reserva', al(r"P_0=R+Y_0\,H=" + fm(R0, 2) + r"+3.0\cdot" + fm(Hh, 2) + "=" + box(P0, 'kN'), r"s_0=\frac{C_0}{P_0}=\frac{275}{" + fm(P0, 2) + "}=" + fm(275 / P0, 2) + r"\ge3"), 'NSK, ficha 22216EAE4; reserva de 3, Decisión interna D-CR50', 'Se suman la reacción mayor de un lado y todo el empuje, como si cayeran en el mismo rodamiento.'); fila('Rodamiento 22216: carga', P0); USA.pop()
@@ -240,13 +252,13 @@ P('Rango admisible', al(r"F_{SR}=6900\left(\frac{C_f}{n_{SR}}\right)^{0.333}=690
 ban('Bulones M12 del alojamiento: tracción', '6 M12 del alojamiento', cb(gH), fs=(1.33, .75))
 gb = n.gB; mv = c.M12; me = HM * ra * s1 / 1e3; Tb = (mv + me) / .279
 P('Tracción en el bulón más cargado', al(r"T_u=\frac{M_v+M_e}{3\,r}=\frac{" + fm(mv, 3) + "+" + fm(me, 3) + r"}{3\cdot0.093}=" + box(Tb, 'kN'), r"\phi R_n=0.75\cdot600\cdot\frac{\pi\cdot12^2}{4}\cdot10^{-3}=" + box(.75 * 600 * pi * 36 / 1e3, 'kN')), 'AISC 360-22, J3.7, ec. J3-1',
-  r'$M_v=R\cdot7.55+H\cdot100=(' + fm(gb['R'], 2) + r'\cdot7.55+' + fm(gb['H'], 2) + r'\cdot100)\,10^{-3}$\,kN·m es el vuelco del alojamiento. $M_e$ es el momento que la pared le devuelve por el empuje. Seis bulones en un círculo de radio 93.')
+  r'$M_v=R\cdot7.55+H\cdot100=(' + fm(gb['R'], 2) + r'\cdot7.55+' + fm(gb['H'], 2) + r'\cdot100)\,10^{-3}$\,kN·m es el vuelco del alojamiento. $M_e=H\,\frac{s_2}{s_1+s_2}\,s_1$ es el momento que la pared le devuelve por el empuje. Seis bulones en un círculo de radio 93.')
 assert abs((gb['R'] * 7.55 + gb['H'] * 100) / 1e3 - mv) < 2e-3
 ban('Bulones M12 de la tapa fija: barrido de rosca', '6 M12 de la tapa', cb(gH), fs=(1.33, .75))
 P('Tracción por bulón y rosca', al(r"T_u=\frac H6=\frac{" + fm(HM, 2) + "}{6}=" + box(HM / 6, 'kN'), r"\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot12\cdot12\cdot10^{-3}=" + box(.75 * .6 * 490 * .875 * pi * .144, 'kN', 1)), 'AISC 360-22, J4.2, ec. J4-4', 'La rosca está en la pared de 19.05. Se cuentan 12\\,mm roscados.')
 ban('Bulones M8 de la cabecera: deslizamiento', 'M8 de la cabecera más', cb(gH), fs=(1.33, 1)); br = hypot(81 - 9.525, 108); q1, q2 = HM * rb / 2, HM * rb * 138 / (4 * br)
 P('Fuerza en el bulón más cargado', al(r"V_u=\frac{H\,\beta}{2}+\frac{H\,\beta\,e}{4\,\rho}=" + fm(q1, 2) + "+" + fm(q2, 2) + "=" + box(q1 + q2, 'kN')), 'Estática', r'$\beta=s_1/(s_1+s_2)=' + fm(rb, 3) + r'$ es la parte del empuje que llega a la cabecera, $e=138$ su altura y $\rho=' + fm(br, 1) + r'$\,mm el radio de los cuatro bulones.')
-P('Resistencia al deslizamiento', al(r"\phi R_n=1.00\,\mu\,D_u\,h_f\,T_b\,n_s=0.30\cdot1.13\cdot1.0\cdot" + fm(c.TB8, 2) + r"\cdot1=" + box(.30 * 1.13 * c.TB8, 'kN')), 'AISC 360-22, J3.9, ec. J3-4, superficie clase A', r'$T_b=0.7\,F_u\,A_s=0.7\cdot830\cdot36.6\cdot10^{-3}$\,kN es el pretensado.'); fila('M8 de la cabecera más', q1 + q2, .30 * 1.13 * c.TB8); USA.pop()
+P('Resistencia al deslizamiento', al(r"\phi R_n=1.00\,\mu\,D_u\,h_f\,T_b\,n_s=0.30\cdot1.13\cdot1.0\cdot" + fm(c.TB8, 2) + r"\cdot1=" + box(.30 * 1.13 * c.TB8, 'kN')), 'AISC 360-22, J3.9, ec. J3-4, superficie clase A', r'$T_b=0.7\,F_u\,A_s=0.7\cdot830\cdot36.6\cdot10^{-3}$\,kN es el pretensado. La tabla J3.1M empieza en M12: se aplica su misma regla, 0.7 de la rotura.'); fila('M8 de la cabecera más', q1 + q2, .30 * 1.13 * c.TB8); USA.pop()
 ban('Bulones M8 de la cabecera: barrido de rosca en el canto', 'M8 de la cabecera: barrido', 'Montaje, con el pretensado', fs=(1, .75))
 P('Resistencia de la rosca', al(r"\phi R_n=0.75\cdot0.6\cdot490\cdot0.875\,\pi\cdot8\cdot16\cdot10^{-3}=" + box(.75 * .6 * 490 * .875 * pi * .128, 'kN', 1) + r"\ge T_b=" + u(c.TB8, 'kN')), 'AISC 360-22, J4.2, ec. J4-4', 'Roscados en el canto de la pared. Se cuentan 16 de los 25\\,mm.')
 ban('Alojamiento: resalte del rodamiento', 'Alojamiento: resalte', cb(gH), fs=(1.33, .9)); f1 = 6 * HM * 1e3 * 8 / (pi * 134 * 100)
@@ -266,13 +278,17 @@ FS es el factor de seguridad global: la resistencia del material sin reducir, di
 TX.append(r"""\section{Supuestos vigentes y pendientes}\label{sec:sup}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule ID & Supuesto & Cómo se cierra\\\midrule
 S-CR26 & Clase de servicio F de la CMAA 70 & Confirmar el régimen real; es la clase más exigente\\
-S-CR27 & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigir certificado en la compra\\
-S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & No hay ensayo de los dos juntos\\
+S-CR27 & SAE 4140 bonificado, $S_u\ge850$ y $S_y\ge600$\,MPa & Exigir certificado de material y dureza, e inspección del eje terminado: el $K_{sc}=1.0$ de la CMAA lo requiere\\
+S-CR31 & Bajo la rueda, el calado y el chavetero se cuentan con un solo factor de 3.9 & El ensayo de Peterson es sobre un eje de Ø50; se extiende a Ø80 y Ø85. Los de 90 a 125 dan de 3 a 4\\
+S-CR30 & Garganta de la rueda de 65 sobre barra de 57.15: juego total de 7.85 & Controlar la trocha al montar. La CMAA 4.13.4 recomienda 19 a 25\,mm para ruedas de puente\\
 S-CR48 & Radio 1.5 en los cambios de diámetro y 1.0 en el fondo de los chaveteros & Acotar en el plano y controlar al recibir\\
 S-CR49 & La pared se apoya en el diafragma y en la cabecera; no se cuenta la tapa superior & Equilibrio controlado; el reparto real pide elementos finitos\\
-S-CR63 & Factor de forma a corte transversal igual al de flexión & Leer el valor en Peterson\\
+S-CR65 & Factor de forma a corte transversal igual al de flexión & Contrastar con el gráfico de corte transversal de Peterson\\
 S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se calienta el cubo\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep1pt
+\item \textbf{Ciclos de fatiga:} $1.2\cdot10^6$ es la extensión al carro del valor del puente (D-CR18), a confirmar.
+\item \textbf{Anillo de retención de Ø80:} la compra pide una carga axial admisible de """ + fm(c.Hm, 1) + r"""\,kN o más, con $\nu$ incluido.
+\item \textbf{Velocidad:} la vida vale con el variador limitado a 20\,m/min (48\,Hz). A 50\,Hz el carro va a 20.7\,m/min y el rodamiento fijo pasa a un DCR de 0.80.
 \item \textbf{Grasa:} falta elegirla y calcular la relación de viscosidad $\kappa$ a """ + fm(n.RPM, 0) + r"""\,rpm. La vida calculada supone lubricación limpia.
 \item \textbf{Tolerancia de largo} del casquillo que ajusta el anillo Seeger del rodamiento fijo: se define en el plano.
 \end{itemize}
@@ -290,6 +306,6 @@ S-CR64 & Rozamiento de 0.15 para sacar la rueda & Si no sale con los 4 M10, se c
 if __name__ == '__main__':
     top = sorted(range(len(CHQ)), key=lambda i: -CHQ[i][1])[:12]; ix = sorted(top)
     po = portada([CHQ[i] for i in ix], ix.index(gob), [('Rige', 'CMAA 70-2015 y AISC 360-22'), ('Cargas', 'RISA V28, pistones, con ISO 5049-1')], 'memorias/testera-carro/rev-1/memoria\\_1.py',
-                 'clase F, material y radios del eje, reparto en la pared y rozamiento del calado.')
+                 'clase F; material, radios y factores de forma del eje; juego de la rueda en el riel; reparto en la pared; rozamiento del calado.')
     rc, err, ovf = documento(OUT, 'memoria-rueda-eje-testera-carro', dict(titulo='Rueda, eje y rodamientos de la testera del carro', subtitulo='Carro del redler · conjunto de rueda Ø200, con y sin motorreductor', titulo_corto='Rueda y eje de la testera del carro', rev='0', fecha='29 de diciembre de 2026'), po, ''.join(TX))
     print('pdflatex', rc, err[:3], 'overfull', ovf, len(CHQ), CHQ[gob])

@@ -14,7 +14,7 @@ def hombro(D, d, r=1.5):
     s = (.905 + .783*q - .075*h, -.437 - 1.969*q + .553*h, 1.557 + 1.073*q - .578*h, -1.061 + .171*q + .086*h)
     return tuple(sum(a * x**i for i, a in enumerate(k)) for k in (c, s))
 R_CH = 1.                                                         # radio del fondo del chavetero del reductor, mm: r/d = 0.02, el de los gráficos 5.1 y 5.2
-KP = dict(cubo=(3.9, 3.9), escalon=hombro(85., 80.), hombro=hombro(100., 90.), rodamiento=(3.9, 3.9), punta=(2.14, 3.0), cambio=hombro(60., 50.))      # aro calado: Peterson tabla 5.1, caso 2b; chavetero: gráficos 5.1 y 5.2 y Shigley 11.ª, tabla 7-1
+KP = dict(cubo=(3.9, 3.9), escalon=hombro(85., 80.), hombro=hombro(100., 90.), rodamiento=(3.9, 3.9), punta=(2.20, 3.0), cambio=hombro(60., 50.))      # aro calado: Peterson tabla 5.1, caso 2b; chavetero: gráficos 5.1 y 5.2 y Shigley 11.ª, tabla 7-1
 def corre():
     s = AQ.read_text(encoding='utf-8')
     i = s.index('G_MOT, X_MOT, R_BUJ'); j = s.index('   #', i); s = s[:i] + f'G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = {W}, {ZG}, 150., 8.9, 15., {ZB}, 0.' + s[j:]
@@ -24,8 +24,10 @@ def corre():
         assert a in s, a; s = s.replace(a, b)
     # reacción con sus dos direcciones: vertical (rueda, empuje lateral, peso del reductor) y a lo largo del riel (tracción). El par del reductor sale por el soporte como cupla: no carga el eje
     for a, b in (('N = hypot(N, max(Lo, 2 * T / D))', 'Lx = max(Lo, 2 * T / D); N0 = N; N = hypot(N, Lx)'),
-                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + RA_ * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA))),
-                 ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)')):
+                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + (K_ * (G_MOT * (1 + X_MOT / L) + RA_ * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA))),
+                 ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = K_ * max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)'),
+                 ('def reac(N, H, T, Lo):', 'def reac(N, H, T, Lo, K_=1.):'), ("f['Nr'] = reac(N, H, T, Lo)", "f['Nr'] = reac(N, H, T, Lo, nu(lc))"),      # K_: el nu de la combinación, también en el peso y en la fuerza del soporte
+                 ('9550 * 1.5 / 1420 * 44.23', '9550 * 1.5 / 1410 * 42.72')):      # KL2 de 33 rpm, Lentax 723, pág. 20
         assert a in s, a; s = s.replace(a, b)
     i = s.index("KFAT = {"); j = s.index('}', i) + 1; s = s[:i] + f'KFAT = {KP!r}' + s[j:]
     a = 'FY20, FU, FY36, FU36, FEXX = 235., 225., 360., 355.'; assert a in s; s = s.replace(a, a.replace('355.', '345.'))      # F-36 de 16 a 40 mm
