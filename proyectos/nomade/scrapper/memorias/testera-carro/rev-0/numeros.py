@@ -1,12 +1,12 @@
 """Números de la memoria del cabezal de la testera del carro del redler (integrado al cajón, rueda Ø200).
-Cargas: RISA V22 (rueda por rueda) y RISA V18 Articulada y V16 con tensores (cajón, misma combinación que su reacción). kN y mm salvo aclaración.
+Cargas: RISA V27 con pistones (rueda por rueda) y RISA V18 Articulada y V16 con tensores (cajón, misma combinación que su reacción). kN y mm salvo aclaración.
 Resistencias AISC 360-22 (LRFD) contra esfuerzos xnu; rueda, eje y rodamientos CMAA 70-2015 sin nu. Uso: python3 numeros.py
 Motorreductor de eje hueco con brida; cuatro pernos de la brida entran en bujes de goma de una placa abulonada al cajón."""
 import csv, json
 from math import pi, sqrt, hypot
 from pathlib import Path
 H0 = Path(__file__).resolve().parent; SC = H0.parents[2]
-d = json.load(open(SC / 'memorias/_cargas-v26/carro.json'))
+d = json.load(open(H0.parent / 'rev-1/carro-v27.json'))
 nu = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2 if lc < 69 else 1.0
 WH = ('M508', 'M509', 'M510', 'M511'); MOT = ('M508', 'M511')
 FY, FY20, FU, FY36, FU36, FEXX = 235., 225., 360., 355., 490., 480.    # F-24 hasta 16 y de 16 a 40 (D-94), F-36 (IRAM-IAS U 500-42), E70

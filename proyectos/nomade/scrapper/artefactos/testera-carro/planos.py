@@ -104,11 +104,13 @@ def alma():
 def cajon():
     p = P(1040, 330, .335, 520, 190); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)], 'mat liso').pol([(-X, t.YS), (X, t.YS), (X, t.YT), (-X, t.YT)]).pol([(-t.XF, t.YI - 4.8), (t.XF, t.YI - 4.8), (t.XF, t.YI), (-t.XF, t.YI)])
     for x in (-t.XL + 2.4, -612.5, 0, 612.5, t.XL - 2.4): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)])
+    for x in (-t.X_DG, t.X_DG): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)], 'mat nuevo')
+    p.ref(-t.X_DG, 60, 330, 52, 'diafragma extra, solo en la motriz', 'start')
     for s in (1, -1):
         a, b = sorted((s * t.XL, s * X)); m = s * t.XE; p.pol([(m, t.YLB), (s * X, t.YLB), (s * X, t.YS), (s * t.XL, t.YS), (s * t.XL, t.YI), (m, t.YI)], 'mat nuevo'); p.cir(s * t.X0, 0, 160, 'vacio')
         for x in (612.5, 1103.3): p.pol([(s * x - 110, t.YT), (s * x + 110, t.YT), (s * x + 110, t.YT + 28.6), (s * x - 110, t.YT + 28.6)])
-        for y in t.G_Y: a = s * t.XG; p.pol([(a - 130, y - 25.4), (a + 130, y - 25.4), (a + 130, y + 25.4), (a - 130, y + 25.4)], 'oculta')
-    p.dh(-t.XF, t.XF, 318, n(2 * t.XF), (t.YI, t.YI)).dh(0, 612.5, 290, '612.5', (t.YI, t.YI)).dh(612.5, t.XL - 2.4, 290, n(t.XL - 2.4 - 612.5), (t.YI, t.YI)).dh(-t.XL, -t.XG - 130, 290, n(t.XL - t.XG - 130), (t.YI, -45)).dh(-t.XG - 130, -t.XG + 130, 262, '260', (-70, -70))
+        for y in t.G_Y: a, c_ = s * (t.XG - 130), s * (t.XL - 4.8); p.pol([(a, y - 25.4), (c_, y - 25.4), (c_, y + 25.4), (a, y + 25.4)], 'oculta')
+    p.dh(-t.XF, t.XF, 318, n(2 * t.XF), (t.YI, t.YI)).dh(0, 612.5, 290, '612.5', (t.YI, t.YI)).dh(612.5, t.XL - 2.4, 290, n(t.XL - 2.4 - 612.5), (t.YI, t.YI)).dh(-t.XL + 4.8, -t.XG + 130, 262, '263.2', (-70, -70))
     p.dh(0, 612.5, 90, '612.5', (t.YT, t.YT + 28)).dh(612.5, 1103.3, 90, '490.8', (t.YT + 28, t.YT + 28)).dh(-X, X, 26, n(2 * X), (t.YT, t.YT)); p.txt(p.X(612.5), 60, 'brida de la columna').txt(p.X(1103.3), 60, 'brida de la diagonal'); p.lin((0, -100), (0, 185), 'ej'); return p.svg('Conjunto soldado del cajón')
 def base_larguero():
     p = P(1040, 420, 1.3, 300, 215); p.pol([(-110, t.YI), (110, t.YI), (110, t.YS), (-110, t.YS)], 'mat nuevo')
@@ -158,9 +160,9 @@ def anillos():
 def barras():
     p = P(1040, 330, 1.5, 230, 110)
     for x0, d, tx, e in ((0, 14, 'Barra roscada de la garra: 2 M16 pasantes', 'espesor 19.05'), (330, 18, 'Suplemento de la garra: 2 Ø18', 'espesor 4.8')):
-        p.pol([(x0 - 130, -25.4), (x0 + 130, -25.4), (x0 + 130, 25.4), (x0 - 130, 25.4)])
+        f_ = 133.2 if d == 14 else 130; p.pol([(x0 - 130, -25.4), (x0 + f_, -25.4), (x0 + f_, 25.4), (x0 - 130, 25.4)])
         for u in (-100, 100): p.cir(x0 + u, 0, d, 'vacio')
-        p.dh(x0 - 130, x0 + 130, 210, '260', (-25.4, -25.4)).dh(x0 - 100, x0 + 100, 182, '200', (0, 0)).txt(p.X(x0), 40, tx).txt(p.X(x0), 58, e)
+        p.dh(x0 - 130, x0 + f_, 210, n(260 if d == 18 else 263.2), (-25.4, -25.4)).dh(x0 - 100, x0 + 100, 182, '200', (0, 0)).dh(x0 - 130, x0 - 100, 182, '30', (-25.4, 0)).txt(p.X(x0), 40, tx).txt(p.X(x0), 58, e)
     p.dv(20, -25.4, 25.4, '50.8', -130)
     for x0, L, b, tx, red in ((-60, 56, 22, 'Chaveta de la rueda, 22 × 14, extremos redondos', 1), (270, 75, 14, 'Chaveta del reductor, 14 × 9, extremos rectos', 0)):
         y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}')

@@ -1,5 +1,5 @@
 """Cuentas de la testera propia (testera.py). Uso: python3 calculo.py. Sin memoria emitida: a verificar.
-Cargas: RISA V26 (ruedas); V18 Articulada con pistones y V16 con tensores (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
+Cargas: RISA V27 con pistones (ruedas); V18 Articulada con pistones y V16 con tensores (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
 import sys, csv, re, types
 from math import pi, hypot, sqrt, cos, sin
 from pathlib import Path
@@ -162,6 +162,11 @@ Ls = 4 * t.G_L; v('Garra antivuelco', 'Barras roscadas–alma, filete de 4', hyp
 v('Garra antivuelco', 'M16 de la garra pretensados: deslizamiento', V1, .30 * 1.13 * 91., 'kN')
 et = (t.ZP - t.ZG) - t.T_GAR / 2; tau = 3 * Fp * et * 1e3 / (t.PB if hasattr(t, 'PB') else 260) / t.T_GAR**2; sF = MG * 1e3 * 6 / (150 * t.T_GAR**2)
 v('Garra antivuelco', 'Pierna: torsión de la planchuela, sola', tau, .9 * .6 * F24, 'MPa'); v('Garra antivuelco', 'Pierna bajo la oreja: planchuela más tiro de vuelco', sp(Fp) + sF, .9 * F24, 'MPa')
+# la planchuela tira a 65 mm del alma: el par sobre el eje vertical lo llevan las dos barras roscadas a los diafragmas que tienen en las puntas, sin doblar el alma
+LD = (t.XL - 4.8 - (t.XG - t.G_L / 2)) / 1e3; pb = lambda F: F * (t.ZP - t.LE[1] - t.T_AL / 2) / 1e3 / 2 / LD
+v('Garra antivuelco', 'Punta de la barra roscada–diafragma, filete de 4 en 50', (pb(Fp) + FG * eg / (2 * ey) / 2) * 1e3 / t.B_BAR, W4F, 'N/mm')
+v('Garra antivuelco', 'Punta de la barra roscada–diafragma: fatiga (cat. F)', pb(Fr) * 1e3 / t.B_BAR / (.707 * 4), fsr('F'), 'MPa')
+sb_ = 6 * pb(Fp) * LD * 1e6 / 4 / (t.B_BAR * t.T_BAR**2) ; v('Garra antivuelco', 'Barra roscada: flexión entre diafragmas', sb_, .9 * F36, 'MPa')
 if __name__ == '__main__':
     gr = ''
     for a, b, d, c, u, x in R:

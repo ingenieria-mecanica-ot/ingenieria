@@ -50,13 +50,17 @@ Faltaban en la testera conducida las dos bases BR1-UT3, donde se abulona el larg
 
 Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arriba verifica (0.54 según el revisor), pero baja 6.4 mm la junta y obliga a corregir columnas y diagonales; tampoco mejora la fatiga de la tapa.
 
+## Aprobación y pendientes cerrados (29 dic, 10:10 ART)
+- Fede aprobó el diseño propio (D-CR35) y sigue él con piezas, planos, materiales, memorias y cotización.
+- Ruedas con la V27 de pistones (`rev-1/carro-v27.json`): ningún uso sube. S-CR50 cerrado.
+- Alma en los M16 de la garra: las barras roscadas pasan a 263.2 y se sueldan por las puntas a dos diafragmas; la motriz suma dos, a 777.6 del centro. Barra 0.10, cordones 0.07. **Este cambio no pasó por revisión independiente.**
+
 ## Falta
-1. Aceptar 2856 h como vida del rodamiento fijo (0.38) o pasar a un 22216, que cambia eje, rueda y alojamiento.
-2. Cargas de rueda de la V27 (S-CR50). El cajón ya se repitió con V18 Articulada y V16 de tensores (D-156): ningún uso cambia más de 0.01. Datos en `carro/datos-v18/`.
-3. Lentax: par en dos patas, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
-4. Alma de 4.8 fuera de su plano por el par de la planchuela en los M16 de la garra: el revisor la estima en 0.77 (ancho de reparto supuesto); falta una cuenta firme.
-5. Hojas del 22215, retenes y anillo; tolerancias de largo; mecanizado de los agujeros Ø160 enfrentados; plazo de engrase.
-6. Memoria en formato C y planos.
+1. Vida del rodamiento fijo: 0.83 con 40 000 h y 0.37 con las 2856 h de los requisitos (D-TR9). Decide el responsable.
+2. Lentax: par en dos patas, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
+3. Ajustes, retenes y anillo contra catálogo, antes de los planos de torno.
+4. Taller que mecaniza los Ø160 enfrentados; plazo de engrase.
+5. Memorias en formato C, cuando el detalle quede fijo en CAD, y planos.
 
 ## Dependencias
 - **Del hilo del carro:** nada pendiente para el cajón. UC-01 a UC-03 esperan la geometría final de esta testera.

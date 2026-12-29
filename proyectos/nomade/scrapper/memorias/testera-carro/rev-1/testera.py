@@ -73,7 +73,8 @@ def cabecera():
     d = corta(d, [cx(9, (X1 - 1, X1 + 20), y, z) for z, y in TB]); return corta(d, [cx(10.2, (X1 - 1, X1 + 20), 116.35, Z0 + s * 30) for s in (1, -1)])
 def m8():
     e = X1 + T_CAB; return une([cx(8, (e + 1.6 - 45, e + 1.6), y, z).union(cx(13, (e + 1.6, e + 6.9), y, z)).union(cx(16, (e, e + 1.6), y, z)) for z, y in TB])
-def barra_rosc(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG + d, y) for d in (-G_DX, G_DX)])
+X_DG = XG - G_L / 2 - 2.4                             # diafragma extra de la motriz: con el de XL sostiene las dos puntas de las barras roscadas
+def barra_rosc(y): return corta(caja((XG - G_L / 2, XL - 4.8), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG + d, y) for d in (-G_DX, G_DX)])
 def supl(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] + T_AL, ZG)), [cil(18, (LE[1], ZG + 1), XG + d, y) for d in (-G_DX, G_DX)])
 def garra(): return corta(caja((XG - G_L / 2, XG + G_L / 2), (YG, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG + d, y) for d in (-G_DX, G_DX) for y in G_Y])
 def labio(): return caja((XG - G_L / 2, XG + G_L / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
@@ -114,7 +115,7 @@ def testera(motriz, V8):
     N['Alma interior'] = alma((LI[0] - T_AL, LI[0]), False); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), True)
     N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); f_ = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90)); P_ = [] if motriz else [q * 612.5 for q in (1, -1)]      # solo la conducida: platina bajo el diafragma y agujero alargado de 42 × 20 en el fondo
     N['Fondo'] = corta(f_, [cq.Workplane('XZ').center(x, Z0).slot2D(42, 20, 90).extrude(-T_FON - 2).translate((0, YI - T_FON - 1, 0)) for x in P_]) if P_ else f_
-    N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)] + [caja((x - 20, x + 20), (YI, YI + 6.35), (Z0 - 30, Z0 + 30)) for x in P_])
+    N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4) + ((-X_DG, X_DG) if motriz else ())] + [caja((x - 20, x + 20), (YI, YI + 6.35), (Z0 - 30, Z0 + 30)) for x in P_])
     for s in (1, -1): N[f'Brida de la columna{"" if s > 0 else " ·2"}'] = brida(s * 612.5, V8, 'UT1'); N[f'Brida de la diagonal{"" if s > 0 else " ·2"}'] = brida(s * 1103.3, V8, 'UT2')
     if not motriz:
         for s in (1, -1): N[f'Base del larguero{"" if s > 0 else " ·2"}'] = base_larguero(s * 612.5)
