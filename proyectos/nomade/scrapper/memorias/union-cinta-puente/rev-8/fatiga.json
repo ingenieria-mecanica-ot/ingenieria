@@ -1187,7 +1187,7 @@
     },
     {
      "t": "Cantidad de ciclos",
-     "e": "El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 35.1 MPa.",
+     "e": "El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 35.1 MPa (0.278 veces el total). Como sus ciclos son otros, cada rango se cuenta por separado (I-R8a).",
      "q": [
       "n_1 &= 1.05\\times10^5\\ (\\Delta\\sigma),\\qquad n_2 = 1.2\\times10^6\\ (\\Delta\\sigma_q = 35.1\\,\\mathrm{MPa})"
      ],
@@ -1256,7 +1256,7 @@
     },
     {
      "t": "Cantidad de ciclos",
-     "e": "El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 9.8 MPa.",
+     "e": "El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 9.8 MPa (0.278 veces el total). Como sus ciclos son otros, cada rango se cuenta por separado (I-R8a).",
      "q": [
       "n_1 &= 1.05\\times10^5\\ (\\Delta\\sigma),\\qquad n_2 = 1.2\\times10^6\\ (\\Delta\\sigma_q = 9.8\\,\\mathrm{MPa})"
      ],
