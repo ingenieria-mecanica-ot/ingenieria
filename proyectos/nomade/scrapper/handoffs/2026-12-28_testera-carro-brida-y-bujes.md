@@ -69,8 +69,19 @@ Pedido de Fede: clavar el eje macizo del reductor en la rueda, sin tacos de goma
 Fede rechazó el corte de «Eje macizo clavado en la rueda» por mal diseño y pidió leer el Shigley (11.ª ed., 7-2, 7-3, 7-7 y 11-12, con figuras).
 
 - **Qué estaba mal:** chavetero bajo el asiento del rodamiento con unos 11 mm de pared; eje Lentax de 100 mm que no llega al centro de la rueda (el de GH la atraviesa); los dos rodamientos retenidos; chaveta de 90 mm, mayor que 1.5 d; asientos de precisión en la pieza de desgaste.
-- **Propuesta** (`cabezal_escalonado.py`, `numeros_escalonado.py`, `lamina_escalonado.py`): eje SAE 4140 75–80–collar 100–85–75–60–50; KL2 de eje hueco con chaveta y M16; rodamiento 22215 de la punta fijo y el del lado del motor flotante; planchuela abulonada, sin goma; el cartucho sale entero por la punta.
+- **Propuesta** (en el historial de git, commit anterior a `cabezal_tapas.py`): eje SAE 4140 75–80–collar 100–85–75–60–50; KL2 de eje hueco con chaveta y M16; rodamiento 22215 de la punta fijo y el del lado del motor flotante; planchuela abulonada, sin goma; el cartucho sale entero por la punta.
 - **Usos:** rodamiento fijo 0.82 (pasa el límite de 0.80, a resolver), pared sobre la ranura 0.80, rueda 0.78, chaveta del reductor 0.76, fatiga del eje 0.71.
 - **Revisión independiente:** hecha sobre la versión anterior; se corrigieron el tope del aro flotante, el roce del collar, los tornillos propios de las tapas y la placa de la punta. Los arreglos no se volvieron a revisar.
 - **Falta:** CAD del KL2 de eje hueco. Si el agujero apoya solo en dos tramos, la chaveta de 75 puede subir a 0.98 y hay que repartirla. Fatiga de cordones, uniones nuevas, material y tolerancias.
 - **CAD a pedir:** KL2 con eje HUECO, patas, sin brida, posición H1, motor 90 L con freno. Reemplaza al pedido de eje macizo.
+
+## Alojamientos embutidos, sin ranura (28 dic, 23:26 h) — PROPUESTO, reemplaza al anterior
+
+Fede: el eje escalonado va bien encaminado, pero la ranura para el montaje no es práctica ni usual; quiere todo embutido y con tapas, como FORVIS, GH y las tres fotos que pasó, y más simple.
+
+- **Propuesta** (`cabezal_tapas.py`, `numeros_tapas.py`, `lamina_tapas.py`, `vistas_macizo.py ... tap`): cajón cerrado con un agujero Ø160 por pared (dos chapas iguales de 12.7); alojamiento torneado igual en los dos lados, espiga embutida; tapa plana con los mismos 6 M12; anillo Seeger 75 en lugar de placa y tornillos; tapa de cabecera con 4 M10.
+- **Armado:** rueda por la punta; eje con el alojamiento del lado del motor ya puesto, por el agujero de ese lado; del otro lado casquillo, alojamiento, rodamiento, Seeger y tapa; reductor y cabecera. Controlado en 3D: las cuatro salidas quedan libres.
+- **Rueda a presión (CMAA 70-2015, 4.13.5: a presión sola o con chaveta):** H7/p6, se monta con la rueda calentada. Para sacarla, hasta 105 kN con un extractor que tira de 4 roscas M10 del cubo y empuja la punta del eje; no carga el cajón.
+- **Usos:** rodamiento fijo 0.83 con clase F (40 000 h; S-CR26), rueda 0.78, chaveta del reductor 0.76, chaveta de la rueda 0.73, fatiga del eje 0.64, pared sobre el agujero 0.54.
+- **Revisión independiente:** la cadena axial cierra. Se corrigieron el choque de la rueda con el taco de la cabecera, el extractor y la rosca de la punta interior; esos arreglos no se volvieron a revisar.
+- **Falta:** fijar juego y suplementos de la tapa interior; comprobar la planchuela, su oreja y cordón; bulones de la planchuela sin apretar en z (tuerca autofrenante) para no fijar el eje dos veces; cómo se alinean los dos agujeros Ø160 en el taller; CAD del KL2; medida comercial de los retenes 85 x 110 x 9.
