@@ -11,7 +11,7 @@
 **Un clip por apoyo en los 20 deslizantes (D-UC7).** Los dos clips en M646 y M647 se descartaron: salían de una cuenta de ciclos mal hecha.
 
 **Falta**
-1. Cambios en el CAD, 3 soportes de retorno y acceso de la llave en +4219.
+1. CAD de los 20 deslizantes hecho y controlado (29 dic). Quedan en la CT Móvil los 4 agujeros Ø22 y 3 soportes de retorno (D-UC8).
 2. Comprar 22 clips VA 105/36/13 (20 más 2 de repuesto).
 3. Controlar el STEP nuevo contra el plano.
 

@@ -58,7 +58,7 @@ Ya coinciden con la Rev. 8: asiento AHF 100×200×12.7, chapa vertical 80×200×
 | Sección 2 a 4 | **Cerrado.** Aprobado por Fede (D-UC3, D-UC4, D-UC7). Se dibuja. |
 | 4 agujeros Ø22 en el alma de la UPN 140, en los 2 fijos | Medida definida: 2 por fijo, a ±60 del centro del apoyo y a 50 sobre la cara del asiento (43.65 sobre la cara inferior de la UPN), alineados con los de la chapa vertical. Van en la CT Móvil, **no en el puente**: por ahora no se dibujan (D-UC8). |
 | 3 soportes de retorno de la cinta | Son de la cinta. Definido cuánto se corren: −4219, 21 hacia el tensor; +6269, 145 hacia el motriz; +8319, 129 hacia el tensor. Vale solo con el orden de módulos 2-2-6 (girado 180°)-2-3-2-3 desde el tensor. Por ahora no se dibujan (D-UC8). |
-| Llave en la tuerca del M16 en +4219 | **Abierto.** Con el clip puesto, medir la luz entre la tuerca y la diagonal de la cinta. No se cambia nada: se informa. |
+| Llave en la tuerca del M16 | **Cerrado.** En +4219 entra: 76.6 libres al costado y nada arriba. En −2169, lado +x, una placa de la cinta deja 22 sobre la punta del bulón: llave de boca, de costado. |
 
 ## 8. Control al terminar
 Exportar `UCP - Movil.STEP`, `UCP - Fijo.STEP` y el conjunto `Union Cinta Puente`. El hilo de la unión los controla contra este archivo.

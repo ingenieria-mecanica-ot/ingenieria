@@ -306,7 +306,7 @@ La cinta tiene 1 módulo de 6 m, 2 de 3 m y 4 de 2 m, intercambiables (Decisión
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
 Orden adoptado, desde el tensor & 2 – 2 – 6 (girado 180°) – 2 – 3 – 2 – 3\\
 Empalme más cercano a un apoyo & 355 (mínimo 325)\\
-Diagonal sobre el bulón & solo en +4219: controlar en el CAD el acceso de la llave a la tuerca del M16, que se aprieta desde arriba\\
+Acceso de la llave al M16 & libre desde arriba, salvo en −2169, lado +x: una placa de la cinta queda 22 sobre la punta del bulón y se aprieta con llave de boca (CAD)\\
 Soportes de retorno a correr (Tercero) & −4219: 21; +6269: 145; +8319: 129\\\bottomrule
 \end{tabularx}\end{center}
 
@@ -384,7 +384,7 @@ for _ids in (FIJO, DESL):
         _M = [K[i] for i in _ids if i in K and K[i]['U'] and (K[i]['tipo'] == 'fatiga') == _f]
         if _M: _GOB.append(max(_M, key=lambda c_: _dcr(c_['id'])))
 B['TABLA_RESUMEN'] = [fila(f"{{\\footnotesize {'Fijo' if c_['id'] in FIJO else 'Deslizante'}, {'fatiga' if c_['tipo'] == 'fatiga' else 'resistencia'}}}", f"{{\\footnotesize {tx(c_['titulo'])}: {'uso' if c_['tipo'] == 'fatiga' else 'DCR'} {fm(_dcr(c_['id']), 2)}}}", f"{{\\footnotesize {estado(_dcr(c_['id']))}}}") for c_ in _GOB]
-B['PENDIENTES'] = ['\\item CAD de los deslizantes: asiento ½″ sin agujero y postes de 190,95, iguales a los de los fijos. En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
+B['PENDIENTES'] = ['\\item En la UPN 140 de la cinta quedan 4 agujeros Ø22, solo en los 2 apoyos fijos.',
                    '\\item Correr en el CAD los 3 soportes de retorno de la cinta que caen sobre el asiento (Tercero); controlar en el CAD la luz de la llave contra el filete asiento–poste.',
                    '\\item Planos: filete mínimo 6 donde el espesor lo permite; en los bordes de 6,35 (calce, cartelas y cubrejuntas) se indica «filete al espesor total» (AISC 360-22 J2.2(b); Decisión interna D-102).',
                    '\\item Control con IDEA StatiCa del fijo cuando se disponga de la licencia; no condiciona la emisión (Decisión interna D-102).']
