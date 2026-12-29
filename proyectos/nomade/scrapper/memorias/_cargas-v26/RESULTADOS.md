@@ -3,7 +3,7 @@
 V26 = V25 (ruedas de la testera a 2594 mm, cruz central 50×50×4.75) + testera del carro a su altura real (D-CR10) + tubos con costura con 0.93 del espesor (AISC 360-22 B4.2; D-154). V16 = V15 del carro + tubos con 0.93.
 
 - 32 modelos corridos en RISA-3D 23: 14 del puente y 2 del carro, cada uno con y sin momentos en las puntas de diagonal (series SM, solo control).
-- Generador: `v26_final.py`. Modelos y reportes (`.txt.xz`): Drive `10.03-Scrapper\RISA\V26`, con `resumen-usos-V26.json`.
+- Generador: `v26_final.py`. Modelos y reportes (`.txt.xz`): Drive `10.03-Scrapper\RISA\V_Actual` (puente, V26, con `resumen-usos-V26.json`) y `10.04-Carro Redler\RISA\V_Actual` (carro solo, V16). La prueba sin momentos está en `10.03-Scrapper\RISA\_Archivo\V26_prueba_sin_momentos`.
 - Controles hechos: 32 reportes completos, sin avisos de inestabilidad, vertical máxima igual en las 7 posiciones (373.1 kN Tensores, 371.8 kN Piston), mismas barras que V24.
 
 Valores: uso máximo del chequeo de RISA (AISC, con φ) de las 7 posiciones, y la barra que lo da.
