@@ -72,6 +72,7 @@
 
 ## 6. Carro del redler y contrapeso
 
+- **Revisión del V8, Pistones (28 dic):** 0 choques entre piezas propias; no liberado para fabricar. Pivote: travesaño aceptado (D-CR31); con espesores optimizados verifica a resistencia (0.80) y fatiga (0.81) con la peor de RISA V18 y V27; largueros 0.85 dentro del puente (V27). Las puntas del travesaño llevan una placa de 75×60×9.53 contra el larguero (0.79, con el filete del tubo en 5 mm; sin ella la pared da 1.30). G6 en 9.53 da 0.84 con tapa en la punta delantera de los dos largueros. Bridas, bases y fondo del canasto se afinan. Pasó la revisión independiente y un segundo control (29 dic). **Para cerrar:** cilindro (propuesto Rexroth CDT3 80/36/200, `carro/cilindro_rexroth.py`; define EN7, EN11, EN13 y la traba), corrida de RISA con la traba separada del cilindro (propuesta), testera nueva aprobada por Fede (PR 71), memoria, IDEA StatiCa y CAD de Fede. Los tubos 80×80 quedan en 6.35 (D-CR32) y los 50×50 son de 4.75, no de 3.2 (D-CR33): RISA V18 (`carro/v18_desde_v17.py`) corrida rígida y articulada; pivote, travesaño y placas usan la envolvente de las dos. El puente ya se corrió con este carro: V27, 14 modelos (PR 75). La testera y los motores nuevos no están en ese modelo. G6, traba, rodillos y esperar el plano del cilindro: aceptados. Detalle: `handoffs/2026-12-28_revision-carro-pistones-v8.md`.
 - **CAD vigente: V8**, en variantes Pistones y Tensores, en `10.04-Carro Redler\V_Actual`. Árbol: `carro/ARBOL-CAD.md`.
 - **Uniones del carro (28 dic, en G:):** 29 chapas atadas a croquis maestros, esquinas vivas donde hay cordón y N3 hacia adentro en los dos laterales. El redler queda como mecanismo con topes, solo con «Pistones» y «Tensores»; el puente usa «Pistones». Los STEP del conjunto y de 5 nudos se rehicieron el 28 dic. Tabla, controles y pendientes: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`.
 - **Recorrido del redler (28 dic):** en «Pistones» frena al arrastrar en 520 y 723 mm entre ojos del cilindro (25,54° a 35,62°); en «Tensores», de 26,94° a 31,67°. La tolva de descarga bajó 40 mm y apoya en los largueros, como en V7. Detalle: `cad-uniones-carro/MECANISMO.md` y `cad-limites-carro/LEEME.md`.
@@ -86,7 +87,7 @@
 - **Falta:**
   1. Decidir las propuestas y pasarlas al CAD, junto con las soldaduras, que el CAD no trae (catetos en S-CR20).
   2. Definir el material del pasador Ø50 (S-CR24) y el diámetro del pasador del pistón (S-CR25).
-  3. Elegir entre Pistones y Tensores. Tensores no está calculada.
+  3. Elegir el modelo de cilindro: la opción es cilindros (D-CR35), los tensores quedan descartados por ahora.
   4. Pasar al fabricante del redler las fuerzas del pivote sobre su chapa: hasta 78 kN de tracción y 68 kN de corte por bulón, sin verificar.
   5. Planos del canasto del contrapeso y memoria de la testera del carro.
 - **Cilindros de regulación** (`regulacion-punta-cilindros/rev-0`): memoria hecha; falta la revisión independiente.
