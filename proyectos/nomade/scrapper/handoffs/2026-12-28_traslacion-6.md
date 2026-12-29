@@ -25,6 +25,26 @@ Rueda del puente: máxima 149.2 kN × ν (N2, IZQUIERDA Tensores, LC 8); mínima
 
 Revisión independiente: extracción de las 14 corridas sin diferencias y resultados que gobiernan recalculados. Corregido: empuje de la pestaña en la sujeción (1.83 kN, estaba escrito a mano con el valor de V22), rótulo de las combinaciones de vuelco en la vía, citas y fechas. La vía se recalculó aparte con otro método (fuerzas): tosca y riel dan lo mismo. Las cláusulas de norma no se volvieron a cotejar.
 
+## Control con RISA V27 (29 dic)
+Se corrieron los `calc.py` de las 10 memorias, en una copia, con las 14 corridas V27 (V26 con el carro V18; D-156, PR 75). Todo sigue verificando y no hace falta cambiar medidas. Las memorias no se reemitieron: siguen con V26.
+
+| Memoria | V26 | V27 |
+|---|---|---|
+| Rueda del puente, desgaste | 0.96 | 0.96 |
+| Vía, tosca con durmiente cada 350 mm | 0.91 | 0.92 |
+| Motores del puente, adherencia | 0.56 | 0.56 |
+| Tope de fin de vía del puente | 0.98 | 0.98 |
+| Rueda Demag del carro, desgaste | 0.68 | 0.68 |
+| Motores del carro, potencia (F2T3, 1.5 kW) | 0.80 | 0.81 |
+| Tope-grapas de la barra | 0.75 | 0.75 |
+| Topes de 5/8" | 0.49 | 0.49 |
+| Tope de fin de carrera del carro (control ISO) | 0.78 (0.93) | 0.78 (0.93) |
+| Garra del carro | 0.59 | 0.56 |
+
+- Reacciones del puente: vertical máxima 149.3 kN (era 149.2); las dos horizontales cambian como máximo 0.15 kN. Ninguna rueda se levanta (mínima 25.0 kN).
+- Tiro de la garra: 3.7 kN (era 4.7). Empuje de la pestaña hacia arriba: 1.73 kN (era 1.83); la barra sube 14.7 mm como cota superior, menos que los topes de 15.9 mm.
+- Al reemitir: `sujecion-barra-carro/rev-0/calc.py` tiene dos asertos atados al texto del arqueo (líneas 58 y 61) que cortan con V27; hay que rehacer ese texto.
+
 ## Qué falta
 0. Sujeción de la barra: con 1.83 kN la barra subiría 16.3 mm como cota superior y los topes ⅝″ miden 15.9. La rueda sigue apoyada en esa combinación. Informado a Fede.
 1. (Cerrado) Fede aprobó las medidas de D-TR62 del tope del carro el 28 dic 21:51.
