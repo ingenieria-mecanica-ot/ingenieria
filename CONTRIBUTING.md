@@ -46,7 +46,7 @@ Los códigos de decisiones y supuestos llevan el prefijo de su sistema y el sigu
 ## Zonas
 | Zona | Carpetas | Qué exige |
 |---|---|---|
-| Protegida | `.github/`, `.claude/`, `.claude-plugin/`, `CLAUDE.md` de la raíz, `CONTRIBUTING.md`, `kit/`, `plugin/`, `solidworks-estructural/`, `plantillas/`, `herramientas/calcbook/metodologia/`, `herramientas/simulacion/` | Pull request con 1 aprobación del equipo `normas`, distinta del autor. Con dos personas en el equipo, ninguna cambia una norma sin la otra |
+| Protegida | `.github/`, `.claude/`, `.claude-plugin/`, `CLAUDE.md` de la raíz, `CONTRIBUTING.md`, `kit/`, `plugin/`, `solidworks-estructural/`, `fea-uniones/`, `idea-statica-uniones/`, `plantillas/`, `herramientas/calcbook/metodologia/`, `herramientas/simulacion/` | Pull request con 1 aprobación del equipo `normas`, distinta del autor. Con dos personas en el equipo, ninguna cambia una norma sin la otra |
 | Subproyecto | `proyectos/` | Pull request. GitHub avisa al responsable, que integra |
 | Común | `macros/` y el resto de `herramientas/` | Pull request |
 
@@ -99,6 +99,8 @@ Las configura un dueño en Settings → Rules → Rulesets. En repositorios priv
 /kit/**
 /plugin/**
 /solidworks-estructural/**
+/fea-uniones/**
+/idea-statica-uniones/**
 /plantillas/**
 /herramientas/calcbook/metodologia/**
 /herramientas/simulacion/**
