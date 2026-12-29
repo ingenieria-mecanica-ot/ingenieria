@@ -306,7 +306,7 @@ def oblicuidad():
         for p in n.d:
             G = {}
             for f in n.C12:
-                if f['m'] == m and f['p'] == p and f['lc'] in n.TRAS and f['lc'] > 15: G.setdefault(n.d[p]['E'][m][str(f['lc'])]['I'][2] > 0, []).append((f['H'] / f['nu'], f['N'] / f['nu'], f['lc']))
+                if f['m'] == m and f['p'] == p and f['lc'] in n.TRAS and f['lc'] > 15: G.setdefault(n.d[p]['E'][m][str(f['lc'])]['I'][2] > 0, []).append((f['H'] / f['nu'], f['N'] / f['nu'], f['lc'], f['H'] / f['nu'] - abs(n.d[p]['E'][m][str(f['lc'])]['I'][2]) / f['nu']))
             a, b = max(G[True]), max(G[False]); s1 = xf(dN / 1.5, abs(a[1] - b[1]), (a[0] + b[0]) / 2); dh = max(max(x)[0] - min(x)[0] for x in G.values()); s2 = xf(0., 0., dh / 2)
             r.append((N_MOV / 2 / nadm(s1) + N_MOV / nadm(s2), s1, s2, dh, a, b, m, p))
     return max(r)
