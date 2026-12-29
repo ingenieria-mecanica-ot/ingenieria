@@ -30,6 +30,8 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
   - roscas, con el mismo volumen en cada grupo;
   - perno superior contra el ojo del vástago, 36 a 43 mm³: Ø40 en Ø40 con 0.32° de inclinación, que toma la rótula;
   - vástago dentro del cuerpo del cilindro: el STEP de Rexroth trae el cuerpo macizo y perforado solo para la posición abierta.
+- Carro en el puente (`10.03 - Scrapper.SLDASM`, abierto en solo lectura, sin guardar): apunta a `10.04-Carro Redler\V_Actual`, configuración Pistones, y carga la versión nueva. 0 errores y avisos al abrir; 0 errores al regenerar; 95 relaciones sin error. Lo ubica una sola relación, Coincident54, con el puente; SolidWorks lo da como no definido del todo.
+- Choques del carro contra el puente, en la posición guardada: ninguno. Las 4 ruedas tocan el riel sin penetrar. Luces al riel: barrevías 2.42 y tapa de cabecera 5.0; labio de la garra a la HEB 120 lateral 7.85.
 - STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos con estos cambios:
   - 539: 90 358 132 bytes, MD5 `f7006ddcebf29cd0ebd15b64397be3a5`;
   - 639: 90 358 461 bytes, MD5 `6e2de6e42fe980e7c41c07781f902f8c`; en `_partes`, el mismo en 2 trozos .xz con su MD5.
@@ -38,7 +40,7 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 ## Abierto
 1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
-3. Toolbox: los 8 archivos nuevos están solo en LaurusFede. En otra PC faltan hasta que Fede los pase a la maestra (D-CR16).
+3. Toolbox: los 8 archivos nuevos ya están en la maestra. Falta sumarlos a sus listas para poder instalar en otra PC (`TOOLBOX-NUEVOS.md`).
 4. Bulones M20 de EN7 (6.35 más largos) y demás agarres, de las grapas y del resto de las uniones del carro: no están en el CAD.
 5. Cordones de soldadura: no se modelan. Valen los de `CAMBIOS-CAD.md` §7.
 6. Radio R1.5 del eje (S-CR48): sigue como supuesto. Con el chaflán de RU1 y CQ2 ya no pisa la rueda ni el casquillo.
