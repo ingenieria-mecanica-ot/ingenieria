@@ -109,6 +109,11 @@ try {
 
     $lista = @(Import-Csv -LiteralPath "$Maestra\lista-sha1.csv" -Encoding UTF8)
     if ($lista.Count -eq 0) { throw 'La lista de la maestra está vacía.' }
+    # La tarea copia sola: una ruta de la lista no puede escribir fuera de la biblioteca.
+    $base = [IO.Path]::GetFullPath($Biblioteca).TrimEnd('\') + '\'
+    foreach ($f in $lista) {
+        if ([IO.Path]::IsPathRooted($f.ruta) -or -not [IO.Path]::GetFullPath("$base$($f.ruta)").StartsWith($base, [StringComparison]::OrdinalIgnoreCase)) { throw "Ruta no permitida en la lista: $($f.ruta)" }
+    }
     $propias = @(Import-Csv -LiteralPath "$Maestra\piezas-propias.csv" -Encoding UTF8 | Where-Object { $_.grupo -like '1-*' } |
         ForEach-Object { Join-Path $_.carpeta $_.archivo })
 

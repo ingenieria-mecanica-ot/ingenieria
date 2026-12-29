@@ -52,6 +52,10 @@ Armar; 'otra cosa' | Set-Content "$m\SOLIDWORKS Data\$propia"; Correr 'Actualiza
 Verificar 'Maestra a medio sincronizar: no copia ni deja restos' ($salida -match 'no coincide con su lista' -and -not (Get-ChildItem "$b\browser\ISO" -Filter 'ISO 1*'))
 Armar; Correr 'Actualizar' '1.2.3.4' 'powershell'; Verificar 'Actualizar con SolidWorks abierto: solo anota' ($salida -match 'SolidWorks está abierto' -and (Lineas) -eq 1 -and -not (Test-Path "$b\$propia"))
 Armar; Correr 'Actualizar' '9.9.9.9'; Verificar 'Actualizar con otra versión: solo anota' ($salida -match 'Versión distinta' -and -not (Test-Path "$b\$propia"))
+foreach ($mala in '..\..\fuera.txt', 'C:\fuera.txt') {
+    Armar; 'x' | Set-Content "$m\fuera.txt"; Add-Content "$m\lista-sha1.csv" "`"$mala`",`"$((Get-FileHash "$m\fuera.txt" -Algorithm SHA1).Hash)`"" -Encoding UTF8
+    Correr 'Actualizar'; Verificar "Ruta fuera de la biblioteca ($mala): no copia nada" ($codigo -eq 2 -and $salida -match 'Ruta no permitida' -and -not (Test-Path "$t\fuera.txt") -and -not (Test-Path "$b\$propia"))
+}
 Armar; Rename-Item $m 'desmontada'; Correr 'Actualizar'; Verificar 'Actualizar sin G: solo anota' ($salida -match 'sin cambios' -and (Lineas) -eq 1 -and (Intacta))
 Armar; Remove-Item $t -Recurse -Force
 "$fallas fallas"; exit $fallas
