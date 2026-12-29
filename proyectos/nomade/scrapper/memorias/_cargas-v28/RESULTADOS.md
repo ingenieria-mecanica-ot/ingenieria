@@ -34,5 +34,6 @@ V28 = V27 Pistón con la testera propia del carro: sección y pesos finales. V20
 4. **Travesaño** (`travesano.py V28`): compresión máxima 51.7 kN, contra 60.4. Con filete de 5 mm: filete 0.69, placa 0.66, pared del larguero 0.57.
 5. **Cilindro:** 61.0 kN ×ν, contra 60.7 (III-5a, izquierda). Sin ν, 50.8 kN y 127 bar. El perno Ø28 queda en 0.88 con F-24 (S-CR63).
 6. **Punta del redler:** la flecha cambia 0.6 mm como máximo.
+7. **Ruedas del carro dentro del puente** (`../_cargas-v27/carro_ruedas.py`): 70.9 kN ×ν del lado de los motores (V27: 70.0) y 20.5 del lado del contrapeso. Esta última se despega con 3.9 kN en VU-III5a (V27: 3.7); la toma la garra antivuelco.
 
 Pendiente: las cartelas y bridas del carro dentro del puente se recalculan al reemitir las memorias, con la V28.
