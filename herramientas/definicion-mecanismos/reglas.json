@@ -77,11 +77,11 @@
    "M06",
    "El flujo",
    "Marca del rodamiento",
-   "Con la misma designación, la capacidad cambia según la marca. El 22216 de la testera se contó con NSK (264 kN). El SKF 22216 E tiene 243 kN en el catálogo 2018: el uso pasa de 0.79 a 0.86. Sigue cumpliendo las 40 000 h, pero supera nuestro 0.80.",
-   "Se calcula con SKF. Otra marca se acepta si iguala sus capacidades. En la testera del carro el 0.86 se acepta, porque las 40 000 h ya son la clase más exigente.",
+   "Con la misma designación, la capacidad cambia según la marca. El 22216 de la testera se contó con NSK (264 kN), pero en la lista de compra figura SKF. El SKF 22216 E tiene 243 kN en el catálogo 2018: el uso pasa de 0.79 a 0.86 y la vida queda en unas 66 000 h, contra las 40 000 pedidas.",
+   "Regla general: se calcula con SKF, y otra marca se acepta con su propio catálogo si iguala o supera sus capacidades. En la testera del carro se compra el NSK 22216EAE4 C3: mismas medidas (80 × 140 × 33), queda en 0.79 y no cambia ninguna pieza.",
    [
-    "Se calcula con SKF y la testera también baja a 0.80",
-    "Vale cualquier marca de primera línea, con su catálogo"
+    "SKF en todo, y en la testera se acepta 0.86",
+    "SKF en todo, y la testera se cambia hasta bajar a 0.80"
    ]
   ],
   [
@@ -108,11 +108,11 @@
    "M09",
    "El flujo",
    "Superficie donde apoya el retén",
-   "SKF pide 45 HRC o más y un pulido de Ra 0.2 a 0.5 µm. Acepta menos dureza solo con poca suciedad. Acá hay arena.",
-   "Camisa de desgaste comercial sobre el eje. Se cambia sin tocar el eje. Hay que confirmar medida y proveedor antes de dibujarla.",
+   "SKF pide 45 HRC o más y un pulido de Ra 0.2 a 0.5 µm. Acepta menos dureza solo con poca suciedad, y acá hay arena. En la testera del carro casi todos los retenes ya apoyan en casquillos templados a 45 HRC, que se cambian. El único que apoya directo en el eje, a 30 HRC, es el del alojamiento del lado del motor: uno por rueda, 4 en el carro.",
+   "El retén apoya siempre en una superficie dura que se pueda cambiar: casquillo templado o camisa de desgaste. Para esos 4 de la testera, camisa SKF Speedi-Sleeve 99352, a confirmar con sus medidas antes de dibujarla.",
    [
-    "Templar solo esa zona del eje",
-    "Anillo templado cambiable"
+    "En esos 4, templar solo esa zona del eje",
+    "En esos 4, también casquillo templado"
    ]
   ],
   [
