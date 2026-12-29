@@ -68,14 +68,23 @@ Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arri
 - Tres vueltas de revisión independiente; en la última nada bloquea el cálculo. Todos los usos quedan hasta 0.80.
 - Modelo del 22216 E: `cad/SKF-22216-E.stp.xz`, del STEP que pasó Fede.
 
+## Garra y soporte separados (29 dic, 11:50 ART, D-CR41)
+Reemplaza lo de arriba sobre el soporte unido a la garra y los 9.8 kN.
+- **Garra:** pierna 12.7 × 150 × 310 y labio, 2 M16 uno sobre otro a 350 del centro, una barra roscada vertical de 48 × 19.05 × 186 por dentro. Tiro 5.75 kN. Igual en las dos testeras.
+- **Soporte:** pierna con brazo 12.7 × 710 × 365 F-36 (brazo de 95 de alto), centro a 760, 4 M16 a dos barras roscadas de 260. Placa, nervios y cierre como antes.
+- **Fuerza entre soporte y eje:** se resuelve por compatibilidad en vertical y horizontal (`marco()` en `calculo.py`), con el eje entre sin rigidez y rígido. La cuenta anterior (9.8 kN) estaba incompleta: faltaban la fuerza que produce el par al doblar el brazo y la componente horizontal. Hoy: 6.1 kN por movimiento de la rueda, 2.1 por el par de servicio, 1.1 por láminas; total 8.9 de servicio y 13.4 con la rueda patinando, contra 18.8 del catálogo (0.71).
+- **M16 de las patas:** 0.78 con todo el rango en el bulón, AISC al pie de la letra. No hace falta elegir criterio.
+- Revisión independiente en dos vueltas: no bloquea. Sus últimas cuatro correcciones se aplicaron y no volvieron a revisarse: signos y rigideces de la envolvente, momento de RISA en el alma y barra vertical de la garra.
+- Se propusieron a Fede reglas de cálculo; esperan su respuesta.
+
 ## Falta
-1. Decisión sobre la fatiga de los M16 de las patas: Shigley o AISC al pie de la letra.
-2. En el pedido del KL2: agujero Ø50 H7 y conformidad con 9.8 kN hacia arriba en el eje hueco. Lo demás sale del catálogo 723 (Fede, 29 dic 11:43): eje hueco con patas, H1a, con el agujero pasante, vale para los dos lados (pág. 17 y 50); base rígida y láminas (pág. 7); 18.8 kN (pág. 16); fundición gris (pág. 5); 649 mm del eje de la rueda a la cola del motor 90 L con freno (pág. 37 y 41); 85 + 23.5 kg.
-3. Tolerancia del agujero Ø50 del KL2 (S-CR54).
+1. Momento de RISA en la testera a 350 del centro (S-CR61).
+2. En el pedido del KL2: agujero Ø50 H7 y fuerza radial de hasta 8.9 kN en servicio y 13.4 kN con la rueda patinando, en cualquier dirección. Lo demás sale del catálogo 723 (Fede, 29 dic 11:43): eje hueco con patas, H1a, con el agujero pasante, vale para los dos lados (pág. 17 y 50); base rígida y láminas (pág. 7); 18.8 kN (pág. 16); fundición gris (pág. 5); 649 mm del eje de la rueda a la cola del motor 90 L con freno (pág. 37 y 41); 85 + 23.5 kg.
+3. Respuesta de Fede a las reglas de cálculo propuestas el 29 dic.
 4. Taller que mecaniza los Ø160 enfrentados; plazo de engrase.
 5. Memorias en formato C, cuando el detalle quede fijo en CAD, y planos.
 
 ## Dependencias
 - **Del hilo del carro:** nada pendiente para el cajón. UC-01 a UC-03 esperan la geometría final de esta testera.
 - **Carro (UC-02):** la brida del larguero va contra una base de 22.23 con M16 × 40; la cara queda 1.55 mm más adentro que en el CAD V8.
-- **Traslación depende de esta testera** para fijar la garra: pierna de 12.7, 4 M16 a 200 × 130, centro a 340 mm del eje de la rueda.
+- **Traslación depende de esta testera** para fijar la garra: pierna de 12.7 × 150, 2 M16 a 130 uno sobre otro, centro a 900 mm del eje de la rueda.

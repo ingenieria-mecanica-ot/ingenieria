@@ -200,3 +200,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 - **Testera del carro: planchuela de dos bulones para el reductor (29 dic).** Rechazada por Fede (D-CR39): «lo que hiciste no tiene sentido».
 - **Testera del carro: soporte del reductor abulonado a la pared (29 dic).** Descartado en la revisión independiente: quedaba tan rígido que tomaba reacción de la rueda y pasaba de 0.80. El soporte sale de la garra.
 - **Testera del carro: ranura del alma y diafragmas a 777.6 (29 dic).** Ya no hacen falta: fondo de 6.35 y 2260 de largo, solapado 82 con la pared.
+- **Testera del carro: soporte del reductor en la misma chapa de la garra (29 dic).** Descartado por Fede (D-CR41): cada función, su pieza. Además, con el brazo corto y alto la fuerza entre soporte y eje era mayor, y los M16 de las patas no verificaban a fatiga con AISC al pie de la letra (1.40).

@@ -5,7 +5,7 @@ import types
 from math import pi, sqrt
 from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
-M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 983 - 821.9, 876.4 - 846.95; W = M * g; RS, RA = 9.8, 3.6      # fuerza del soporte: por la carga y por el armado (ver «Soporte del reductor» en rev-1/calculo.py), kN
+M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 983 - 821.9, 876.4 - 846.95; W = M * g; RS, RA = 11.4, 1.0      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado (ver «Soporte del reductor» en rev-1/calculo.py), kN
 # ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 25.05. Los dos momentos son de signo contrario: vale el mayor
 def corre():
     s = AQ.read_text(encoding='utf-8')
@@ -16,7 +16,7 @@ def corre():
         assert a in s, a; s = s.replace(a, b)
     # reacción con sus dos direcciones: vertical (rueda, empuje lateral, peso del reductor) y a lo largo del riel (tracción). El par del reductor sale por el soporte como cupla: no carga el eje
     for a, b in (('N = hypot(N, max(Lo, 2 * T / D))', 'Lx = max(Lo, 2 * T / D); N0 = N; N = hypot(N, Lx)'),
-                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + 3.6 * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'),
+                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + RA_ * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA))),
                  ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)')):
         assert a in s, a; s = s.replace(a, b)
     n = types.ModuleType('n'); n.__file__ = str(AQ); exec(compile(s, 'n', 'exec'), n.__dict__); return n

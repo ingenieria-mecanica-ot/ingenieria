@@ -15,16 +15,18 @@ LI, LE = (Z0 - HI, Z0 - HI + T_LAT), (Z0 + HI - T_LAT, Z0 + HI)
 D_AG, D_AL, D_BR, R_B, ANG = 160., 236., 222., 93., tuple(range(0, 360, 60))
 YT = YS + T_TAPA
 Z1, LH = LE[1] + 45.4, 210.; ZK = Z1 + LH / 2        # cara del eje hueco del KL2 y su plano medio
-XG, G_L, G_DX, G_Y = 910., 260., 100., (-45., 85.)   # garra: centro, largo, semidistancia entre bulones, alturas
+XG, XS, G_L, G_DX, G_Y = 350., 760., 260., 100., (-45., 85.)   # centro de la garra y del soporte del reductor (piezas separadas); largo, semidistancia entre bulones y alturas, del soporte
+G_LG = 150.                                           # largo de la garra: 2 M16, uno sobre otro en x = XG, a las mismas alturas G_Y
+GRUPO = {XG: (G_LG, (0.,)), XS: (G_L, (-G_DX, G_DX))}      # centro: largo de la pieza (en el soporte, también el de sus barras roscadas), y posición de los bulones
 B_BAR, T_BAR, T_SUP, T_GAR, YLAB = 50.8, 19.05, 4.8, 12.7, -176.
 YG = YLAB - T_GAR - 6.3                               # borde inferior de la pierna; el labio va a tope contra su cara interna
 ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
 PX, PZ, YP = (X0 - 110., X0 + 40.), (ZK - 82.5, ZK + 82.5), -180.      # agujeros de las patas del KL2 y su cara de apoyo
 T_LM, YQ = 2., YP - 2.       # láminas de ajuste bajo cada pata (la luz se mide con el KL2 ya enchufado) y cara de arriba de la placa
-# soporte del reductor: placa S_T bajo las patas, dos nervios N_H × N_T y un cierre inferior C_B × C_T, soldados a un brazo de la misma chapa de la garra (V_Y0 a V_Y1), que sale hacia la punta por debajo del alojamiento
+# soporte del reductor: placa S_T bajo las patas, dos nervios N_H × N_T y un cierre inferior C_B × C_T, soldados al brazo de su propia pierna (V_Y0 a V_Y1), que sale hacia la punta por debajo del alojamiento
 S_X, S_Z, S_T = (X0 - 140., X0 + 90.), ZK + 110., 19.05
 N_B, N_H, N_T, C_B, C_T = 100., 38.1, 9.53, 116., 6.35      # N_B: ancho entre caras de afuera de los nervios
-V_X, V_Y0, V_Y1 = XG + G_L / 2, -262., -135.         # el brazo empieza en el borde de la garra; borde inferior y superior
+V_X, V_Y0, V_Y1 = XS + G_L / 2, -250., -155.         # el brazo empieza en el borde de la pierna del soporte; borde inferior y superior
 ZV0, ZV1 = ZG, ZGE
 # ---- ayudas
 def cil(d, z, x=X0, y=0.): return cq.Workplane('XY').circle(d / 2).extrude(z[1] - z[0]).translate((x, y, z[0]))
@@ -67,22 +69,24 @@ E_M8 = T_LAT / 2                                      # el M8 va centrado en el 
 XE = XF + 27.                                          # comienzo de la parte baja de la pared; rincón de R25, tangente en XF + 2
 def lateral(z):
     m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 20, XE), (YLB - 20, YI), (z[0] - 1, z[1] + 1)).edges('>X and >Y').fillet(25)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
-def alma(z, garra):
+def alma(z, xs):                                     # xs: centros de los grupos de 4 bulones (garra y soporte)
     w = caja((-X1, X1), (YI, YS), z); w = corta(w, [cil(D_AL, z, s * X0) for s in (1, -1)])
-    return corta(w, [cil(18, z, s * XG + d, y) for s in (1, -1) for d in (-G_DX, G_DX) for y in G_Y]) if garra else w
+    return corta(w, [cil(18, z, s * x + d, y) for x in xs for s in (1, -1) for d in GRUPO[x][1] for y in G_Y])
 TB = tuple((Z0 + s * (HI - E_M8), y) for s in (-1, 1) for y in (-91., 125.))       # bulones M8 de la tapa de cabecera, roscados en el canto de las paredes (z, y)
 def cabecera():
     d = caja((X1, X1 + T_CAB), (YLB, YT), (Z0 - 90, Z0 + 90)).cut(caja((X1 - 1, X1 + 20), (YLB - 1, -95), (700, 800)))
     d = corta(d, [cx(9, (X1 - 1, X1 + 20), y, z) for z, y in TB]); return corta(d, [cx(10.2, (X1 - 1, X1 + 20), 116.35, Z0 + s * 30) for s in (1, -1)])
 def m8():
     e = X1 + T_CAB; return une([cx(8, (e + 1.6 - 45, e + 1.6), y, z).union(cx(13, (e + 1.6, e + 6.9), y, z)).union(cx(16, (e, e + 1.6), y, z)) for z, y in TB])
-def barra_rosc(y): return corta(caja((XG - G_L / 2, XL - 4.8), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG + d, y) for d in (-G_DX, G_DX)])
-def supl(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] + T_AL, ZG)), [cil(18, (LE[1], ZG + 1), XG + d, y) for d in (-G_DX, G_DX)])
-def garra(motriz=False):                             # en la motriz, la misma chapa se alarga y lleva el brazo del soporte
-    w = caja((XG - G_L / 2, XG + G_L / 2), (V_Y0 if motriz else YG, 115), (ZG, ZGE))
-    if motriz: w = w.union(caja((V_X - 1, S_X[1]), (V_Y0, V_Y1), (ZG, ZGE))).union(caja((V_X - 1, V_X + 25), (V_Y1 - 1, V_Y1 + 25), (ZG, ZGE)).cut(cil(50, (ZG - 1, ZGE + 1), V_X + 25, V_Y1 + 25)))
-    return corta(w, [cil(18, (ZG - 1, ZGE + 1), XG + d, y) for d in (-G_DX, G_DX) for y in G_Y])
-def labio(): return caja((XG - G_L / 2, XG + G_L / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
+def barra_rosc(y, x): return corta(caja((x - GRUPO[x][0] / 2, x + GRUPO[x][0] / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), x + d, y) for d in GRUPO[x][1]])
+B_BG, BG_Y = 48., (-70., 116.)                        # garra: una sola barra roscada vertical, de menos de 50 a lo largo del cajón (fatiga cat. C), y sus extremos
+def barra_g(): return corta(caja((XG - B_BG / 2, XG + B_BG / 2), BG_Y, (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG, y) for y in G_Y])
+def supl(y, x): return corta(caja((x - GRUPO[x][0] / 2, x + GRUPO[x][0] / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] + T_AL, ZG)), [cil(18, (LE[1], ZG + 1), x + d, y) for d in GRUPO[x][1]])
+def garra(): return corta(caja((XG - G_LG / 2, XG + G_LG / 2), (YG, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG, y) for y in G_Y])      # la misma en las dos testeras
+def pierna_s():                                      # pierna del soporte del reductor, con su brazo en la misma chapa
+    w = caja((XS - G_L / 2, XS + G_L / 2), (V_Y0, 115), (ZG, ZGE)).union(caja((V_X - 1, S_X[1]), (V_Y0, V_Y1), (ZG, ZGE))).union(caja((V_X - 1, V_X + 25), (V_Y1 - 1, V_Y1 + 25), (ZG, ZGE)).cut(cil(50, (ZG - 1, ZGE + 1), V_X + 25, V_Y1 + 25)))
+    return corta(w, [cil(18, (ZG - 1, ZGE + 1), XS + d, y) for d in (-G_DX, G_DX) for y in G_Y])
+def labio(): return caja((XG - G_LG / 2, XG + G_LG / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
 def sop():                                           # soporte soldado del reductor
     ph = corta(caja(S_X, (YQ - S_T, YQ), (ZV1, S_Z)), [cy(18, (YQ - S_T - 1, YQ + 1), x, z) for x in PX for z in PZ])
     xm = sum(PX) / 2; y1 = YQ - S_T; y2 = y1 - N_H; ne = une([caja(tuple(sorted((xm + q * N_B / 2, xm + q * (N_B / 2 - N_T)))), (y2, y1), (ZV1, S_Z - 5)) for q in (1, -1)]); ci = caja((xm - C_B / 2, xm + C_B / 2), (y2 - C_T, y2), (ZV1, S_Z - 5))
@@ -90,7 +94,7 @@ def sop():                                           # soporte soldado del reduc
 def m16p():                                          # M16 x 75 de las patas: cabeza arriba, sin arandela (no entra); arandela y tuerca abajo
     a = YP + 28.; b = YQ - S_T; return une([q for x in PX for z in PZ for q in (cy(16, (a - 75, a), x, z), cy(26, (a, a + 10), x, z), cy(30, (b - 3, b), x, z), cy(26, (b - 16, b - 3), x, z))])
 def lam(): return une([corta(caja((x - 24, x + 24), (YQ, YP), (z - 24, z + 24)), [cy(18, (YQ - 1, YP + 1), x, z)]) for x in PX for z in PZ])
-def m16g(): return une([cil(16, (ZGE + 3 - 45, ZGE + 3), XG + d, y).union(cil(30, (ZGE, ZGE + 3), XG + d, y)).union(cil(26, (ZGE + 3, ZGE + 13), XG + d, y)) for d in (-G_DX, G_DX) for y in G_Y])
+def m16g(x): return une([cil(16, (ZGE + 3 - 45, ZGE + 3), x + d, y).union(cil(30, (ZGE, ZGE + 3), x + d, y)).union(cil(26, (ZGE + 3, ZGE + 13), x + d, y)) for d in GRUPO[x][1] for y in G_Y])
 RODAM = []
 def rodam(a): return cil(140, (a, a + 33)).cut(cil(80, (a - 1, a + 34)))      # envolvente, para los choques
 def rodam_skf(a):                                    # CAD de SKF del 22216 E (80 × 140 × 33), eje a lo largo de z
@@ -121,15 +125,16 @@ def testera(motriz, V8):
          'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
          'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
          'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
-         'Barras roscadas de la garra': une([barra_rosc(y) for y in G_Y]), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(motriz), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
+         'Barras roscadas de la garra': barra_g(), 'Suplementos de la garra': une([supl(y, XG) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g(XG)}
     if motriz:
         H |= {'Retén del reductor': retn(LE[1] + 14), 'Casquillo del reductor': anillo(90, 60, Z_RE + 33, Z1), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
               'Bulones M16 de las patas': m16p(), 'Láminas de ajuste': lam()}
         H['Soporte: placa bajo las patas'], H['Soporte: nervios'], H['Soporte: cierre inferior'] = sop()
+        H |= {'Soporte: pierna con brazo': pierna_s(), 'Barras roscadas del soporte': une([barra_rosc(y, XS) for y in G_Y]), 'Suplementos del soporte': une([supl(y, XS) for y in G_Y]), 'Bulones M16 del soporte': m16g(XS)}
 
     else: H['Anillo Seeger exterior'] = see(Z_RE + 33 + .075)
     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
-    N['Alma interior'] = alma((LI[0] - T_AL, LI[0]), False); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), True)
+    N['Alma interior'] = alma((LI[0] - T_AL, LI[0]), ()); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), (XG, XS) if motriz else (XG,))
     N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); f_ = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90)); P_ = [] if motriz else [q * 612.5 for q in (1, -1)]      # solo la conducida: platina bajo el diafragma y agujero alargado de 42 × 20 en el fondo
     N['Fondo'] = corta(f_, [cq.Workplane('XZ').center(x, Z0).slot2D(42, 20, 90).extrude(-T_FON - 2).translate((0, YI - T_FON - 1, 0)) for x in P_]) if P_ else f_
     N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)] + [caja((x - 20, x + 20), (YI, YI + 6.35), (Z0 - 30, Z0 + 30)) for x in P_])
