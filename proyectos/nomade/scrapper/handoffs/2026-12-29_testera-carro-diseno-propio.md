@@ -1,6 +1,6 @@
 # Handoff: testera propia del carro del redler (29 dic 2026)
 
-**Estado:** diseño completo y dibujable. No apto para fabricar. FORVIS queda archivado (D-CR31).
+**Estado:** diseño completo y dibujable. No apto para fabricar. FORVIS queda archivado (D-CR34).
 
 ## Dónde está
 - Geometría: `memorias/testera-carro/rev-1/testera.py`; cuentas: `calculo.py`; luces con el KL2: `luces.py`.
@@ -11,14 +11,14 @@
 | Hallazgo | Qué se hizo |
 |---|---|
 | Borde de los M12 de 10 mm | Bridas a Ø222: borde 18, tabla J3.4M. Agujero del alma a Ø236 |
-| Faltaba la flexión de la pared por el empuje lateral | Se agregó: 0.15 y 0.74 a fatiga. El reparto es S-CR46; **el revisor no volvió a verlo** |
+| Faltaba la flexión de la pared por el empuje lateral | Se agregó: 0.15 y 0.74 a fatiga. El reparto es S-CR49; **el revisor no volvió a verlo** |
 | Pared y fondo terminaban en la misma sección | Se solapan 24 mm; fatiga 0.43 |
 | Agarre sin el factor ν | Corregido: 11.4 kN en la planchuela |
 | Oreja: categoría de fatiga E y no C | Corregido: 0.60 |
 | Tapa de cabecera con luz corta y Fy de más | Corregido: 0.60 |
 | M8 a 6.35 de la cara | Corridos: 8 a la cara interna |
 | Rodamiento fijo 0.83 | Abierto: lo decide el responsable |
-| Cajón con cargas V15 | Abierto: falta exportar la V16 (S-CR47) |
+| Cajón con cargas V15 | Abierto: falta exportar la V16 (S-CR50) |
 
 Controles repetidos después de los cambios: sin choques, alojamiento, eje y rueda salen libres.
 
