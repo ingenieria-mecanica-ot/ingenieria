@@ -2,7 +2,8 @@
 
 **Estado:** a verificar. La revisión independiente se hizo el 25 dic; sus correcciones se aplicaron, sin segunda pasada. Calculado el 28 dic 2026 con IDEA StatiCa Connection 26.1.1.2809, AISC 360-22 LRFD.
 **Cordones:** cateto igual al espesor de la pieza más delgada (D-146), cargado como garganta, que es lo que guarda IDEA. Tabla del puente: `CORDONES-PUENTE.md`. Estos resultados reemplazan a los del 25 dic, que tenían el cateto cargado como garganta.
-**Falta recalcular:** el apoyo fijo de la cinta (UCP-F), con su diseño vigente. Sus números son los del 25 dic y no sirven para el cordón.
+**Dónde están (D-RG8):** puente, G: `10.03-Scrapper\RISA\IDEAStatica\V_Actual`; carro, G: `10.04-Carro Redler\RISA\IDEAStatica\V_Actual`.
+**Falta recalcular:** el carro, con RISA V16 (corriendo).
 **CONTIENE SUPUESTOS A VERIFICAR:** ver «Diferencias con la obra».
 
 ## Qué se compara
@@ -10,24 +11,26 @@
 - **Memoria:** uso máximo a resistencia de la memoria analítica. IDEA no verifica fatiga. A fatiga gobiernan otros usos: en el puente, NS-10 superior 0.97, NS-7 0.88 y NS-1 0.82 (`ESTADO.md` §1); en el carro se indica en la fila.
 - Los cordones de IDEA redistribuyen: cerca de 75 % el tramo más cargado ya trabaja en su meseta plástica. Por eso muchos nudos dan 75 % con usos muy distintos en la memoria. El número no es una reserva de 25 %.
 
-## Puente (RISA V24, tensores y pistón, 7 posiciones del carro)
+## Puente (RISA V26, tensores y pistón, 7 posiciones del carro)
+Los 15 modelos verifican. El uso de la memoria es el de la emisión vigente: RISA V23, y V24 en el apoyo fijo de la cinta.
+
 | Modelo | Unión | Casos | Soldaduras % | Bulones % | Placas % | Memoria |
 |---|---|---|---|---|---|---|
-| UP S | Unión central superior | 73 | 83.6 | 98.6 | 1.11 | UA-2 0.04 en resistencia, pero la separación entre bulones no verifica (1.46): queda así por D-131; UA-4 0.77; NS-10 superior 0.86 |
-| UP I | Unión central inferior | 63 | 76.9 | 62.6 | 0.29 | UA-1 0.96; UA-3 0.49; NS-10 inferior 0.68 |
-| BLT + BS | Placa roscada del riel contra la testera | 49 | 75.8 | 88.7 | 0.08 | NS-8 0.91; UA-5 0.85; UA-6 0.89 |
-| Base refuerzo | Base del refuerzo sobre la testera | 20 | 75.1 | 28.9 | 0.00 | UA-7 0.63 |
-| Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 50 | 78.3 ¹ | — | 0.12 | NS-7a 0.83 |
-| Extremo superior | Riel y montante del extremo | 45 | 76.4 | — | 0.24 | NS-7b 0.83 |
-| Nudo 1 | Cordón, montante y cartelas (NS-2) | 54 | 75.1 | — | 0.68 | NS-2 0.61 |
-| Nudo 2 | Cordón, montante y diagonales (NS-1) | 62 | 75.4 | — | 0.04 | NS-1 0.73 |
-| Punta del voladizo | Extremo del cordón en voladizo | 20 | 16.9 | — | 0.00 | NS-9 0.14 |
-| Montante-HEB | Montante contra el riel | 19 | 76.7 | — | 0.02 | NS-3 0.33 |
-| Cruce Pratt-Montante | Diagonales del lateral con el montante | 17 | 75.2 | — | 0.01 | NS-4 0.47 |
+| UP S | Unión central superior | 73 | 83.7 | 98.6 | 1.11 | UA-2 0.04 en resistencia, pero la separación entre bulones no verifica (1.46): queda así por D-131; UA-4 0.77; NS-10 superior 0.86 |
+| UP I | Unión central inferior | 65 | 76.8 | 61.7 | 0.27 | UA-1 0.96; UA-3 0.49; NS-10 inferior 0.68 |
+| BLT + BS | Placa roscada del riel contra la testera | 50 | 75.9 | 88.5 | 0.10 | NS-8 0.91; UA-5 0.85; UA-6 0.89 |
+| Base refuerzo | Base del refuerzo sobre la testera | 20 | 71.7 | 24.2 | 0.00 | UA-7 0.63 |
+| Extremo superior con refuerzo | Riel, montante y refuerzo del extremo | 48 | 77.6 ¹ | — | 0.06 | NS-7a 0.83 |
+| Extremo superior | Riel y montante del extremo | 49 | 76.5 | — | 0.24 | NS-7b 0.83 |
+| Nudo 1 | Cordón, montante y cartelas (NS-2) | 57 | 75.1 | — | 0.62 | NS-2 0.61 |
+| Nudo 2 | Cordón, montante y diagonales (NS-1) | 60 | 75.4 | — | 0.04 | NS-1 0.73 |
+| Punta del voladizo | Extremo del cordón en voladizo | 22 | 17.9 | — | 0.00 | NS-9 0.14 |
+| Montante-HEB | Montante contra el riel | 19 | 76.4 | — | 0.03 | NS-3 0.33 |
+| Cruce Pratt-Montante | Diagonales del lateral con el montante | 18 | 75.2 | — | 0.01 | NS-4 0.47 |
 | Cruce horizontal C50 | Cruz horizontal 50×50 | 8 | 75.2 | — | 0.00 | NS-5 y NS-6: 0.36 el mayor |
-| Cruce transversal C50 | Cruz transversal 50×50 | 7 | 26.9 | — | 0.00 | ídem |
-| Cruce vertical C80 | Cruz vertical 80×80 | 11 | 32.1 | — | 0.00 | NS-6 0.16 |
-| UCP-F | Apoyo fijo de la cinta (M306 y M308) | 10 | 67.1 | 29.7 | 0.16 | 0.78 en el filete asiento–poste (el 0.87 es de bordes de agujeros) |
+| Cruce transversal C50 | Cruz transversal 50×50 | 7 | 28.6 | — | 0.00 | ídem |
+| Cruce vertical C80 | Cruz vertical 80×80 | 10 | 30.6 | — | 0.00 | NS-6 0.16 |
+| UCP-F | Apoyo fijo de la cinta (M306 y M308) | 8 | 75.2 | 29.1 | 0.16 | 0.78 en el filete asiento–poste (el 0.87 es de bordes de agujeros) |
 
 ## Carro (RISA V15, solo corridas con pistones)
 | Modelo | Casos | Soldaduras % | Bulones % | Placas % | Memoria |
@@ -67,11 +70,11 @@
 
 ## Diferencias con la obra
 - **Costillas de la placa del riel** (dos BLT-G3 de 60×120×12.7, D-136): están en el modelo y no en el STEP del 24 dic.
-- **Unión central superior:** 73 casos de RISA V24, sin momentos en las diagonales (D-107). Los rieles no se tocan de punta, así que los bulones llevan toda la compresión. En la memoria pasa por contacto (S-UA4-1).
+- **Unión central superior:** 73 casos de RISA V26, sin momentos en las diagonales (D-107). Los rieles no se tocan de punta, así que los bulones llevan toda la compresión. En la memoria pasa por contacto (S-UA4-1).
 - **Puente, piezas que quedaron como en el modelo original de IDEA y no se ajustaron al CAD:** STIFF1, SP1 del ala, GUSS5, GUSS2 y RP; en la unión central inferior, GUSS3 y GUSS4.
 - **Testera del carro:** tramo de cajón soldado, empotrado en una punta y sin cargas propias. El control es de la brida, no de la testera. Los bulones a rosca en placa entran como pasantes: el barrido de rosca lo cubre la memoria.
 - **Pivote (NC-14) y apoyo del pistón (NC-17):** la fuerza del redler entra por un tramo macizo soldado a la placa en el eje del pasador. En el apoyo del pistón el eje del pasador está a 95 y 40 mm del nudo de RISA: al llevar la fuerza queda un momento de hasta 1387 N·m que un pasador libre no transmite. El pivote usa la placa EN1 del CAD, de 15.88 mm F-24, no la propuesta de 25.4 mm F-36 (D-CR19). No se modelan el agujero, el pasador ni las placas EN2 y EN3; el aplastamiento y la fatiga los cubre la memoria.
 - **NC-12:** sin los dos nervios chicos de la cartela G6. **NC-10:** cordón G15–M125 de 148.4 mm contra 163.4 del STEP.
 - **NC-05:** RISA no tiene nudo en el cruce; se aplica el axil de cada diagonal.
-- **Apoyo fijo de la cinta:** solo la cabeza del poste; la unión del poste con el larguero no está. El calce apoya por contacto. La memoria no define de qué lado queda la chapa, así que cada caso entra en los dos sentidos. La memoria usa las corridas V19_V2; el modelo, V23, con todas sus combinaciones, incluida la de vuelco.
+- **Apoyo fijo de la cinta:** solo la cabeza del poste; la unión del poste con el larguero no está. El calce apoya por contacto. La memoria no define de qué lado queda la chapa, así que cada caso entra en los dos sentidos. El modelo usa V26, con todas sus combinaciones, incluida la de vuelco.
 - **Diagonales:** sin torsión ni momentos de extremo (D-107 y D-124).

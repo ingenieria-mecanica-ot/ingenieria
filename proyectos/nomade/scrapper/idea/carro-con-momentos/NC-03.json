@@ -1,0 +1,72 @@
+{
+"nc": "NC-03",
+"nudo": "N97",
+"titulo": "Travesaño de la base del canasto contra el larguero inferior",
+"miembros": [
+{
+"barra": "M146",
+"m": "M146",
+"B": 80,
+"origen": [
+-0.0,
+0.0,
+0.0
+],
+"x": [
+-1.0,
+0.0,
+0.0
+],
+"y": [
+0.0,
+1.0,
+0.0
+],
+"continua": true,
+"ends": [
+[
+"Begin",
+"M146",
+"eq"
+],
+[
+"End",
+"M146",
+"pasa"
+]
+]
+},
+{
+"barra": "M156",
+"m": "M156",
+"B": 80,
+"origen": [
+0.0,
+-0.0,
+0.0
+],
+"x": [
+0.0,
+-1.0,
+0.0
+],
+"y": [
+1.0,
+0.0,
+0.0
+],
+"continua": false,
+"contra": "M146",
+"ends": [
+[
+"End",
+"M156",
+"J"
+]
+],
+"filete": 5
+}
+],
+"chapas": [],
+"corrida": "V16 con momentos en diagonales"
+}
