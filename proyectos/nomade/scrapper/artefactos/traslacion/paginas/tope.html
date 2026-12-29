@@ -179,7 +179,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 </g>
 </svg>
 <h1>Tope de fin de vía del puente</h1></div>
-  <div class="sub">Scrapper · vía del puente (riel A75) · AISC 360-22 rige las resistencias, ISO 5049-1 las cargas y el control · RISA V22 · 22 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 3</div>
+  <div class="sub">Scrapper · vía del puente (riel A75) · AISC 360-22 rige las resistencias, ISO 5049-1 las cargas y el control · RISA V26 · 28 dic 2026 · concepto A elegido (D-TR13, D-TR33) · memoria Rev. 3</div>
 </header>
 
 
@@ -188,9 +188,9 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <figure style="margin:10px 0"><figcaption class="small"><b>Corte por los bulones, vista lateral y planta</b></figcaption><img src="../planos/tope-puente-plano.png?v=d40068ec" alt="Plano del tope de fin de vía del puente: corte transversal por los bulones con el riel A75, la placa base, las barras, los calces, los postes y los bulones M20; vista lateral del poste trapecial con el taco contra la testera; planta" style="width:100%;height:auto;background:#fff;border:1px solid var(--line,#ccc)"></figure>
 
 <div class="decision">
-  <div class="dcell"><b>Adoptado (D-TR13, D-TR33)</b><span>Tope al patín del riel</span> · placa base y barras de 1½″, postes de 500 y tacos de 3″ que apoyan por encima de la garra (D-TR59)</div>
-  <div class="dcell"><b>Fuerza de diseño</b><span>47,3 kN por tope</span> · μ = 0,25 sobre las 2 ruedas del riel, 189,2 kN (ISO §3.3.4)</div>
-  <div class="dcell"><b>Lo que gobierna</b><span>Largo del bulón, 0,98</span> · tuerca completa sobre la rosca; la placa base y el filete del taco dan 0,65</div>
+  <div class="dcell"><b>Adoptado (D-TR13, D-TR33)</b><span>Tope al patín del riel</span> · placa base y barras de 1½″, postes de 500 y tacos de 3″ (D-TR59)</div>
+  <div class="dcell"><b>Fuerza de diseño</b><span>46.6 kN por tope</span> · μ = 0.25 sobre las 2 ruedas del riel, 186.5 kN (ISO §3.3.4)</div>
+  <div class="dcell"><b>Lo que gobierna</b><span>Largo del bulón, 0.98</span> · tuerca completa sobre la rosca; la placa base y el filete del taco dan 0.65</div>
   <div class="dcell" style="border-left-color:var(--warn)"><b>Supuesto abierto</b><span>S-053</span> · posición de las almas de la testera: 131 y 181 mm del eje del riel (CAD)</div>
 </div>
 
@@ -216,31 +216,31 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <h2>Por qué este tope</h2>
 <div class="grid2">
   <div class="box"><h3>No puede frenar la rueda</h3><p class="small">El fondo del cajón de la testera queda a 20 mm sobre el hongo del riel y la chapa frontal está 219 mm delante del eje de la rueda (STEP 10.03). Un taco que frene la rueda tendría que medir más de 20 mm y chocaría antes con el cajón.</p></div>
-  <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15,9 mm) justo delante de las almas del cajón, por encima de la garra, de 140 a 200 mm sobre el riel. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
+  <div class="box"><h3>Apoya frente a las paredes</h3><p class="small">Los dos tacos tocan la chapa frontal (15.9 mm) justo delante de las almas del cajón, de 140 a 200 mm sobre el riel. La fuerza entra directo a las paredes y la chapa frontal no trabaja a flexión.</p></div>
   <div class="box"><h3>No agujerea el riel</h3><p class="small">El A75 es acero de 690 a 880 MPa y el taller no agujerea macizos. Dos barras de mordaza aprietan el patín contra la placa base con 4 bulones que pasan por fuera del patín. Se desarma y se mueve en cada mudanza.</p></div>
-  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 47,3 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1,0 m, S-006).</p></div>
+  <div class="box"><h3>Interfaz con la vía</h3><p class="small">El tope empuja el extremo del riel con 46.6 kN. Solo una parte vuelve por las ruedas bloqueadas del mismo riel: la vía tiene que anclar el riel en su extremo. La cara del taco va a ≥ 781 mm del extremo del riel (rueda a ≥ 1.0 m, S-006).</p></div>
 </div>
 
 <h2>Verificaciones</h2>
 <div class="tbl"><table>
-<tr><th>Modo de falla (AISC 360-22, caso III con ν = 1,2)</th><th>Uso</th></tr>
-<tr><td>Largo del bulón, tuerca completa</td><td class="n"><b>0,98</b></td></tr>
-<tr><td>Placa base en la línea de bulones (AISC F11)</td><td class="n">0,65</td></tr>
-<tr><td>Filete taco–poste (AISC J2.4)</td><td class="n">0,65</td></tr>
-<tr><td>Barra: flexión por el apriete (AISC F11)</td><td class="n">0,54</td></tr>
-<tr><td>Bulón: tracción con corte (AISC J3.7)</td><td class="n">0,52</td></tr>
-<tr><td>Deslizamiento sobre el patín (AISC J3.9)</td><td class="n">0,39</td></tr>
-<tr><td>Alma de la testera: compresión (AISC J4.4)</td><td class="n">0,28</td></tr>
-<tr><td>Barra: corte (AISC J4.2)</td><td class="n">0,25</td></tr>
-<tr><td>Placa base en el borde del patín (AISC F11)</td><td class="n">0,17</td></tr>
-<tr><td>Filete poste–base (AISC J2.4)</td><td class="n">0,16</td></tr>
-<tr><td>Poste: corte y torsión (AISC J4.2)</td><td class="n">0,16</td></tr>
-<tr><td>Canto del poste: compresión (AISC J4.4)</td><td class="n">0,15</td></tr>
-<tr><td>Bulón: corte (AISC J3.6)</td><td class="n">0,13</td></tr>
-<tr><td>Barra: aplastamiento en el agujero (AISC J3.11)</td><td class="n">0,12</td></tr>
-<tr><td>Taco: flexión (AISC F11)</td><td class="n">0,10</td></tr>
-<tr><td>Poste: flexión (AISC F11)</td><td class="n">0,04</td></tr>
-<tr><td>Filete calce–placa base (AISC J2.4)</td><td class="n">0,03</td></tr>
+<tr><th>Modo de falla (AISC 360-22, caso III con ν = 1.2)</th><th>Uso</th></tr>
+<tr><td>Largo del bulón, tuerca completa</td><td class="n"><b>0.98</b></td></tr>
+<tr><td>Placa base en la línea de bulones (AISC F11)</td><td class="n">0.65</td></tr>
+<tr><td>Filete taco–poste (AISC J2.4)</td><td class="n">0.64</td></tr>
+<tr><td>Barra: flexión por el apriete (AISC F11)</td><td class="n">0.54</td></tr>
+<tr><td>Bulón: tracción con corte (AISC J3.7)</td><td class="n">0.51</td></tr>
+<tr><td>Deslizamiento sobre el patín (AISC J3.9)</td><td class="n">0.38</td></tr>
+<tr><td>Alma de la testera: compresión (AISC J4.4)</td><td class="n">0.28</td></tr>
+<tr><td>Barra: corte (AISC J4.2)</td><td class="n">0.25</td></tr>
+<tr><td>Placa base en el borde del patín (AISC F11)</td><td class="n">0.17</td></tr>
+<tr><td>Filete poste–base (AISC J2.4)</td><td class="n">0.16</td></tr>
+<tr><td>Poste: corte y torsión (AISC J4.2)</td><td class="n">0.16</td></tr>
+<tr><td>Canto del poste: compresión (AISC J4.4)</td><td class="n">0.15</td></tr>
+<tr><td>Bulón: corte (AISC J3.6)</td><td class="n">0.13</td></tr>
+<tr><td>Barra: aplastamiento en el agujero (AISC J3.11)</td><td class="n">0.12</td></tr>
+<tr><td>Taco: flexión (AISC F11)</td><td class="n">0.10</td></tr>
+<tr><td>Poste: flexión (AISC F11)</td><td class="n">0.04</td></tr>
+<tr><td>Filete calce–placa base (AISC J2.4)</td><td class="n">0.03</td></tr>
 </table></div>
 <p class="small">El barrido de la rosca lo cubre la tuerca de norma de producto (D-TR50). Control por ISO 5049-1 lado a lado en la memoria <span class="mono">topes-fin-via-puente/rev-3</span>.</p>
 
@@ -259,7 +259,7 @@ details.hist>summary{cursor:pointer;font-family:var(--font-display);font-weight:
 <h2>Pendientes</h2>
 <ul class="small">
   <li>Acceso de la llave a la tuerca junto al poste (CAD).</li>
-  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (47,3 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
+  <li>Memoria de la vía: anclaje longitudinal del extremo del riel (46.6 kN) y tramo sin durmiente de 450 mm (S-T02, aceptado).</li>
   <li>Asiento de la arista de la barra sobre el ala inclinada del riel: reapretar después de la primera llegada al tope.</li>
   <li>Final de carrera eléctrico antes del tope; variador ≤ 60 Hz (control, terceros).</li>
 </ul>
@@ -306,9 +306,9 @@ box(G.a,mTope,-500,0,-TB,0,-210,210);
     const n=new THREE.Mesh(new THREE.CylinderGeometry(17,17,18,6),mBul);n.position.set(xb,10.7+TB+13,s*120);G.a.add(n)});
 });
 // rótulos
-const labs=[{t:'Riel A75',p:[-1100,90,0],g:'hoy'},{t:"Testera (chapa frontal 15,9)",p:[XC+150,YB+430,-156],g:"test"},
+const labs=[{t:'Riel A75',p:[-1100,90,0],g:'hoy'},{t:"Testera (chapa frontal 15.9)",p:[XC+150,YB+430,-156],g:"test"},
  {t:'Rueda Ø250',p:[XC+219,85+260,0],g:'test',s:1},
- {t:'Poste 1¼″ de 500 a lo largo del riel',p:[-250,170,200],g:'a'},{t:'Barra 1½″ y M20 10.9',p:[-440,70,120],g:'a',s:1},{t:'Taco de 3″, por encima de la garra',p:[40,290,-160],g:'a'},{t:'Placa base bajo el patín',p:[-250,-45,-210],g:'a',s:1}];
+ {t:'Poste 1¼″ de 500 a lo largo del riel',p:[-250,170,200],g:'a'},{t:'Barra 1½″ y M20 10.9',p:[-440,70,120],g:'a',s:1},{t:'Taco de 3″',p:[40,290,-160],g:'a'},{t:'Placa base bajo el patín',p:[-250,-45,-210],g:'a',s:1}];
 labs.forEach(l=>{l.el=document.createElement('div');l.el.className='lb'+(l.s?' s':'');l.el.textContent=l.t;V.appendChild(l.el)});
 // cámara orbital propia
 let tgt=new THREE.Vector3(-100,120,0), rad=1900, th=2.35, ph=1.1;
@@ -328,7 +328,7 @@ R.domElement.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(9000,M
 // estados
 const cTest=document.getElementById('cTest'), cLab=document.getElementById('cLab');
 const TXT={sin:'<b>Sin tope.</b> El riel termina sin tope. Si el puente llega al extremo con los motores andando, nada lo detiene antes de que la rueda salga del riel.',
- a:'<b>Tope al patín del riel.</b> No agujerea el riel: dos barras aprietan el patín contra la placa base con 4 bulones M20 10.9. Los tacos de 3″ tocan el frente de la testera por encima de la garra. Uso máximo 0,98 (largo del bulón). Se desarma con 4 bulones.'};
+ a:'<b>Tope al patín del riel.</b> No agujerea el riel: dos barras aprietan el patín contra la placa base con 4 bulones M20 10.9. Los tacos de 3″ tocan el frente de la testera. Uso máximo 0.98 (largo del bulón). Se desarma con 4 bulones.'};
 function estado(k){G.a.visible=k==='a';
   document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===k));info.innerHTML=TXT[k]}
 document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>estado(b.dataset.e));

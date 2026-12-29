@@ -60,7 +60,7 @@ Ejecución de `proyectos/nomade/scrapper/HILOS.md` §0. Sesión en la nube de Cl
 | 2a | `node -v` ≥ 24.15 | Pasa | v24.23.0 (nube y PC) |
 | 2b | `ctx_doctor` | Pasa con aviso | context-mode 2.2.0: D2–D11 PASS; D1 WARN: hay versión 2.2.11 en npm |
 | 2c | `ctx_execute` con `SHA256-txt.txt` | Pasa | 14 líneas |
-| 3 | Skills del plugin y revisor | Pasa | 10 skills: artefacto-ingenieria, estudio-alternativas, handoff, inicio-tarea, lectura-normas, memoria-calculo, normas-de-trabajo, solidworks-diseno-jerarquico, solidworks-macros-tablas, verificacion-uniones. Agente `ingenieria:revisor-independiente` disponible. |
+| 3 | Skills del plugin y revisor | Pasa | 10 skills: artefacto-ingenieria, estudio-alternativas, handoff, inicio-tarea, lectura-normas, memoria-calculo, normas-de-trabajo, solidworks-diseno-jerarquico, solidworks-macros-tablas, verificacion-analitica. Agente `ingenieria:revisor-independiente` disponible. |
 | 4a | `C:\ingenieria` | Pasa con aviso | .claude, .claude-plugin, .git, .gitignore, CLAUDE.md, herramientas, kit, macros, plantillas, plugin, proyectos, README.md. El clon de la PC está en 8c14e92, atrasado respecto de `main` (a15bcc9). |
 | 4b | `10.03-Scrapper\RISA` | Pasa | 1_Sistemas, Archivos Calculo, Archivos Exportados, DatosSURTECNICA, IDEAStatica, Imágenes, Reportes, Verificaciones; BLC y LC Integrado CENTRAL.xlsx; 6 modelos V19 (.r3d, .__s, .r3d.prv): CENTRADO, DERECHA, DERECHA-CENTRO, IZQUIERDA, IZQUIERDA-CENTRO, RUEDA DER - CENTRO IZQUIERDO, RUEDA IZQ - CENTRO DERECHO |
 | 4c | `02 - Bibliografía Técnica` | Pasa | _herramientas, _markdown_docling, .remember, 02.01 a 02.10 (Normas y Reglamentos … Matemática) |

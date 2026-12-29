@@ -20,8 +20,8 @@ HERE = Path(__file__).parent
 PLANTILLA = HERE / "plantilla_memoria.tex"
 SALIDA = HERE / "memoria.tex"
 
-# Separador decimal de la memoria: "," (estilo actual) o "."
-SEP_DECIMAL = ","
+# Separador decimal de la memoria: "." (normas §2.5) o ","
+SEP_DECIMAL = "."
 
 P, B = {}, {}
 
@@ -95,7 +95,7 @@ B["INTERPRETACIONES"] = ["\\item Ninguna."]   # o ["\\item I-01: ... — Decisi�
 # ------------------------------------------------------------------ supuestos
 # estado: "a verificar" | "a definir" | "cerrado"
 SUPUESTOS = [
-    dict(id="S1", dato="Coeficiente de rozamiento", valor="\\(\\mu=0{,}14\\)",
+    dict(id="S1", dato="Coeficiente de rozamiento", valor="\\(\\mu=0.14\\)",
          fuente="Estimado, sin ensayo", impacto="Deslizamiento de la unión",
          estado="a verificar"),
 ]
@@ -113,7 +113,7 @@ B["TABLA_DATOS"] = [
          "IRAM-IAS U 500-503 tabla 1"),
     fila("Luz de cálculo", f"\\(L={fm(L,1)}\\m\\)", "Modelo estructural (RISA)"),
     fila("Carga de diseño", f"\\(P={fm(Pk,1)}\\kN\\)", "Modelo estructural (RISA), LC I-1"),
-    fila("Coeficiente de rozamiento", "\\(\\mu=0{,}14\\)\\supu{S1}", "Supuesto S1"),
+    fila("Coeficiente de rozamiento", "\\(\\mu=0.14\\)\\supu{S1}", "Supuesto S1"),
 ]
 
 # ------------------------------------------------------------------ 2. cálculo

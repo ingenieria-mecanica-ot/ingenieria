@@ -24,27 +24,27 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | `uniones-v19/` | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
-| Cinta–puente | Unión cinta–puente | Rev. 3 (9 dic, borrador: no se emite hasta cerrar el rozamiento del fijo) | V19 | `union-cinta-puente/rev-3/` | Clase C, sin rozamiento, esfuerzos de los postes de RISA: estática 88 % (filete asiento–poste del fijo), fatiga 0,69 (filete asiento–poste del fijo); chapa vertical ½″ en los 22 |
-| Traslación | Vía del puente | Rev. 0 (22 dic) | V22 | `via-puente/rev-7/` | Durmiente cada 350 mm: tosca 0,90 (límite 80 %), riel A75 0,90 (límite 70 %). Cada 300: 0,81 y 0,86. Sin levantamiento. Reemplaza `rev-6` |
+| Cinta–puente | Unión cinta–puente | **Rev. 7 (28 dic)** | V24 | `union-cinta-puente/rev-7/` | 2 fijos y 20 deslizantes con clip VA 105/36/13. Resistencia (AISC) 0,87; fatiga (ISO) 0,87 |
+| Traslación | Vía del puente | Rev. 1 (28 dic) | V26 | `via-puente/rev-7/` | Durmiente cada 350 mm: tosca 0.91 (límite 80 %), riel A75 0.87 (límite 70 %). Cada 300: 0.82 y 0.84. Sin levantamiento. Reemplaza `rev-6` |
 | Testera y traslación | Rueda–riel del puente | Rev. 5 (9 dic) | V19 | `rueda-riel-puente/rev-5/` | Desgaste 97 % sin ν en T5 (con ν 145 %, no corresponde; servicio 96 %). Sección de factores. Reemplaza a la Rev. 4 |
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
 | `rueda-riel-puente/rev-6/` | 2026-12-11 | Rueda–riel del puente con RISA V19_V2 (contrapeso 35 kN): desgaste 93 %, carga máxima 75 % | A verificar |
 | `motores-traslacion-puente/rev-1/` | 2026-12-11 | Motores de traslación del puente con V19_V2 | A verificar |
-| `rueda-riel-puente/rev-7/` | 2026-12-22 | Rueda–riel del puente con V22: carga máxima 0,78; **desgaste 1,04, no verifica** con SAE 1045 de Rm 570; verifica hasta 6 300 h (3,1 años) | Aceptado: la rueda se repone por desgaste (D-TR65) |
+| `rueda-riel-puente/rev-7/` | 2026-12-28 | Rueda–riel del puente con V26: carga máxima 0.74; desgaste 0.96 con SAE 1045 de Rm 570 | Vigente (D-TR70) |
 | `topes-fin-via-puente/rev-1/` | 2026-12-14 | Tope de fin de vía: F = μΣP 63,2 kN (una testera), M20×110 10.9 + ISO 4775, barra con arista en z = 90; máx. 88 % (barra) | A verificar |
 | `topes-fin-via-puente/rev-2/` | 2026-12-14 | Tope de fin de vía, concepto A (D-TR13): F = 0,25·P_riel 44,2 kN, barra y placa base 1½″, postes 400, M20×120 10.9 + ISO 4775; máx. 88 % (placa base en la línea de bulones) | A verificar: 2.ª revisión independiente sin modos que no verifiquen; I-7, I-8 e I-9 aprobadas (D-TR14); falta la revisión de Fede |
 | `motores-traslacion-puente/rev-2/` | 2026-12-14 | Motores TEM 5,5 kW a 1440 rpm; adherencia rueda por rueda 61 % (ISO μ 0,25), FEM 76 %; par 32–58 % | A verificar |
-| `motores-traslacion-puente/rev-3/` | 2026-12-22 | Potencia del puente con V22: F 16,19 kN; par 0,43 con η 0,7; adherencia 0,61; sin freno, variador + encoder (D-TR21) | Abierto: S-M03 (inercia del rotor) |
-| `potencia-traslacion-carro/rev-0/` | 2026-12-22 | Potencia del carro con V22: F 5,03 kN; 2 motorreductores con freno en el riel z = +750 (D-TR60), Lentax F2T3 i 44,23, 1,5 kW; par 0,80; adherencia 0,26; 7 arreglos comparados | A verificar |
-| `rueda-riel-carro/rev-5/` | 2026-12-22 | Rueda del carro sobre la barra □2¼″ con V22: Demag GGG70 carga 0,57 y desgaste 0,77; FORVIS 0,45 y 0,60 | A verificar |
-| `sujecion-barra-carro/rev-0/` | 2026-12-22 | Tope-grapa con V22: chapas ½″ + 3 M12 10.9, 3 por media barra; gobierna el barrido de la rosca 0,75; rozamiento 0,68; fatiga del ala del HEB 0,56 | A verificar: S-SB01 |
+| `motores-traslacion-puente/rev-3/` | 2026-12-28 | Potencia del puente con V26: F 15.93 kN; par 0.43 con η 0.7; adherencia 0.56; sin freno, variador + encoder (D-TR21) | Abierto: S-M03 (inercia del rotor) |
+| `potencia-traslacion-carro/rev-0/` | 2026-12-28 | Potencia del carro con V26: F 5.03 kN; 2 motorreductores con freno en el riel z = +750 (D-TR60), Lentax F2T3 i 44,23, 1.5 kW; par 0.80; adherencia 0.27 y 0.37 al excavar; 7 arreglos comparados | A verificar |
+| `rueda-riel-carro/rev-5/` | 2026-12-28 | Rueda del carro sobre la barra □2¼″ con V26: Demag GGG70 carga 0.57 y desgaste 0.68 (T4); FORVIS 0.45 y 0.53 | A verificar |
+| `sujecion-barra-carro/rev-0/` | 2026-12-28 | Tope-grapa con V26: chapas ½″ + 3 M12 10.9, 3 por media barra; gobierna el barrido de la rosca 0.75; rozamiento 0.68; fatiga del ala del HEB 0.56 | A verificar: S-SB01 |
 | `regulacion-punta-cilindros/rev-0/` | 2026-12-21 | Cilindros de regulación de la punta (opción pistón): 2 × Moro 70009 en paralelo, bomba 60133, bloqueo pilotado; gobierna un cilindro con las dos cargas 0,88; traba 0,24/0,58/0,70 | A verificar: revisión independiente, perno del 70009, colisos, diferencia entre lados |
 | `carro/salida/NC-01` a `NC-19`, `UC-01` a `UC-03`, `BARRAS` | 2026-12-24 | Carro del redler V8 (Pistones), RISA V15: 17 nudos, 3 bridas y barras, a resistencia y a fatiga. Rev. 0. Con D-CR19 y D-CR20 el uso máximo es 0,92 (pivote, NC-14) | Vigentes |
 | `puente/` (12 nudos NS, 7 uniones UA y barras) | 2026-12-24 | Puente, RISA V23, a resistencia y a fatiga. Las uniones UA-1 y UA-3 a UA-7 se reemitieron el 24 dic con la bulonería ISO 7412 | Vigentes |
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
-| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 2 (22 dic) | V22 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0,49 (K4) |
-| Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Sin demanda con V22:** ninguna rueda del puente se levanta (mínimo 23,3 kN hacia abajo). La memoria queda con las cargas anteriores hasta decidir si la garra se elimina |
-| Carro | Garra antivuelco del carro | Rev. 0 (22 dic) | V22 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4,4 kN; 0,57. Abierto: S-042 y fijación a la testera |
+| Riel del carro | Topes laterales □⅝″ de la barra | Rev. 3 (28 dic) | V26 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0.49 (K4) |
+| Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Descartada (D-TR68):** el puente no lleva garras. Queda como antecedente |
+| Carro | Garra antivuelco del carro | Rev. 1 (28 dic) | V26 | `garra-carro/rev-0/` | PL ½″, patín 150 (D-TR63); tiro 4.7 kN; 0.59. Abierto: S-042 y fijación a la testera |
 | Riel del carro | Rueda–riel del carro | Rev. 4 (9 dic) | V19 | `rueda-riel-carro/rev-4/` | Desgaste 88 % sin ν en T7 (con ν 131 %, no corresponde; servicio 86 %). Empuje de la pestaña 1,43 kN. Reemplaza a la Rev. 3 |
 | Carro | Carro | Rev. 4 (26 nov) | Anteriores | Proyecto clásico, `claude/memoria-carro-rev4.tex` | Con V19 la garra sube 22 % (46 kN) |
 | Carro | Motorreductor del carro | Rev. 0 (27 nov) | Anteriores | Chat «Diseño de testera y traslación» | — |
@@ -52,9 +52,9 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Carro–redler | Uniones carro–redler | Rev. 0 (7 dic) | Modelo del carro solo | Proyecto clásico, `claude/memoria-uniones-carro-redler-rev0.tex` | 72 % |
 | Carro–redler | Especificación de interfaz | Rev. C (24 nov) | — | Chat «Contrapeso para redler» | — |
 
-| Traslación | Tope de fin de vía del puente | Rev. 0 (22 dic) | V22 | `topes-fin-via-puente/rev-3/` | F 47,3 kN; 0,98 (largo del bulón); tacos 3″ a 140–200 sobre el riel (D-TR59). Abierto: S-053 |
+| Traslación | Tope de fin de vía del puente | Rev. 1 (28 dic) | V26 | `topes-fin-via-puente/rev-3/` | F 46.6 kN; 0.98 (largo del bulón); tacos 3″ a 140–200 sobre el riel (D-TR59). Abierto: S-053 |
 | Traslación | Riel ASCE 50/55/60 con clip soldable en el carro | Rev. 0 (22 dic) | V22 | `riel-asce-carro/rev-0/` | La rueda verifica; la fijación no: 1,56 a fatiga bajo el clip (D-TR64) |
-| Traslación | Tope de fin de carrera del carro (chapa ¾″, cartela central, paragolpes) | Rev. 0 (22 dic) | V22 | `tope-fin-carro/rev-0/` | 0,78 (ala del HEB); control ISO 0,93 (D-TR62). Abierto: S-057 |
+| Traslación | Tope de fin de carrera del carro (chapa ¾″, cartela central, taco de poliuretano) | Rev. 1 (28 dic) | V26 | `tope-fin-carro/rev-0/` | 0.78 (ala del HEB); control ISO 0.93 (D-TR62, D-TR69) |
 
 Sin memoria: sujeción vertical del riel del carro (grapa), testera del carro, canasto del contrapeso soldado. Planos emitidos en chats: testera del carro y canasto Rev. 1 (2 dic, «Contrapeso para redler»); riel del carro VC-03 a VC-05 Rev. 3 (2 dic, «Diseño de testera y traslación»).
 

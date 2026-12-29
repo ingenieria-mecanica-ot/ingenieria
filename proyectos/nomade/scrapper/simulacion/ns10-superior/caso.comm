@@ -1,0 +1,39 @@
+# Nudo superior completo (NS-10 y NS-1: las secciones salen de secciones.json). Cargas unitarias: 3 fuerzas (1 N) y 3 momentos (1 N.mm) en el centro de todas las secciones
+# cortadas y en la huella de la rueda del carro (dos de las siete posiciones de RISA la tienen justo sobre el nudo).
+# Los esfuerzos de RISA de cualquier combinacion son una suma de estas cargas (elastico lineal); se combinan en leer.py. Unidades mm, N, MPa.
+# La que falta (riel, lado de z negativo) va fija: como las barras de RISA cierran el equilibrio, su reaccion tiene que
+# dar el esfuerzo de RISA de esa barra. leer.py lo controla.
+import json
+import numpy as np
+
+DEBUT(LANG='EN')
+SEC = json.load(open('secciones.json')); NOM = [k for k in SEC if k != 'RIEL_L']
+M0 = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
+MO = AFFE_MODELE(MAILLAGE=M0, AFFE=_F(TOUT='OUI', PHENOMENE='MECANIQUE', MODELISATION='3D'))
+AC = DEFI_MATERIAU(ELAS=_F(E=200000.0, NU=0.3)); CM = AFFE_MATERIAU(MAILLAGE=M0, AFFE=_F(TOUT='OUI', MATER=AC))
+FI = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_MA='S_RIEL_L', DX=0.0, DY=0.0, DZ=0.0))
+
+
+def traccion(s, i):
+    """Coeficientes de la traccion lineal t(x) = a + B (x - c) que da la resultante unitaria i en el centro de la seccion."""
+    n = np.array(s['normal']); S = np.array(s['S']); a = np.zeros(3); B = np.zeros((3, 3))
+    if i < 3: a[i] = 1 / s['area']
+    else:
+        m = np.zeros(3); m[i - 3] = 1.0
+        B = (m @ n) * np.cross(n, np.eye(3)).T / np.trace(S) + np.outer(n, np.linalg.pinv(S, rcond=1e-6) @ np.cross(n, m))      # torsion + flexion
+    return a, B
+
+
+EX = [_F(CHARGE=FI)]; k = 0
+for g in NOM:
+    s = SEC[g]; c = s['centro']
+    for i in range(6):
+        a, B = traccion(s, i)
+        f = [FORMULE(NOM_PARA=('X', 'Y', 'Z'), VALE='%r+(%r)*(X-(%r))+(%r)*(Y-(%r))+(%r)*(Z-(%r))' % (float(a[j]), float(B[j, 0]), c[0], float(B[j, 1]), c[1], float(B[j, 2]), c[2])) for j in range(3)]
+        CH = AFFE_CHAR_MECA_F(MODELE=MO, FORCE_FACE=_F(GROUP_MA='S_' + g, FX=f[0], FY=f[1], FZ=f[2])); k += 1
+        T = DEFI_FONCTION(NOM_PARA='INST', VALE=(k - 1.0, 0.0, k, 1.0, k + 1.0, 0.0), PROL_GAUCHE='CONSTANT', PROL_DROITE='CONSTANT')
+        EX.append(_F(CHARGE=CH, FONC_MULT=T))
+LI = DEFI_LIST_REEL(VALE=[float(j) for j in range(1, k + 1)])
+R = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=EX, LIST_INST=LI, OPTION='SANS', SOLVEUR=_F(METHODE='MUMPS', RENUM='METIS', GESTION_MEMOIRE='AUTO', POSTTRAITEMENTS='FORCE', RESI_RELA=1e-6))
+IMPR_RESU(FORMAT='MED', UNITE=80, RESU=_F(RESULTAT=R, NOM_CHAM='DEPL'))
+FIN()

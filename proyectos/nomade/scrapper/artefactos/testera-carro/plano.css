@@ -1,0 +1,14 @@
+.plano svg{width:100%;height:auto;display:block}
+svg text{font:12.5px "IBM Plex Mono",monospace;fill:var(--ink)}
+svg .mat{fill:color-mix(in srgb,var(--accent) 22%,var(--panel));stroke:var(--ink);stroke-width:1.4}
+svg .liso{fill:color-mix(in srgb,#e2b13c 38%,var(--panel))} svg .rueda{fill:color-mix(in srgb,var(--muted) 38%,var(--panel))}
+svg .pared{fill:color-mix(in srgb,var(--accent) 34%,var(--panel))} svg .caja{fill:color-mix(in srgb,var(--piece) 42%,var(--panel))} svg .tapa{fill:color-mix(in srgb,var(--piece) 20%,var(--panel))}
+svg .ejem{fill:color-mix(in srgb,#e2b13c 45%,var(--panel));stroke:var(--ink);stroke-width:1.4}
+svg .rod{fill:color-mix(in srgb,#3f6fb0 28%,var(--panel));stroke:var(--ink)} svg .rod2{fill:var(--panel);stroke:var(--ink)}
+svg .ret{fill:var(--ink);stroke:none} svg .sep,svg .red,svg .via,svg .bul{fill:color-mix(in srgb,var(--muted) 18%,var(--panel));stroke:var(--ink);stroke-width:.9}
+svg .chav{fill:var(--piece);stroke:var(--ink);stroke-width:.9}
+svg .vacio{fill:var(--panel);stroke:var(--ink);stroke-width:1} svg .vis{stroke:var(--ink);stroke-width:1.2;fill:none} svg .hueco{fill:var(--panel);stroke:var(--ink);stroke-width:1.1}
+svg .fina{stroke:var(--muted);stroke-width:.8;fill:none} svg .aux{stroke:var(--muted);stroke-width:.6} svg .n{fill:none}
+svg .cota{stroke:var(--accent);stroke-width:1;marker-start:url(#fl);marker-end:url(#fl)}
+svg .ej{stroke:var(--muted);stroke-width:.8;stroke-dasharray:12 3 2 3;fill:none} svg .pto{fill:var(--ink)}
+svg .glo{fill:var(--panel);stroke:var(--accent);stroke-width:1.6} svg .gn{font-weight:600}

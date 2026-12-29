@@ -35,7 +35,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 2.2. Las unidades no SI no se usan en el cálculo. Si la fuente las trae, se convierten mostrando el valor original.
 2.3. Las designaciones comerciales (roscas, bulones en pulgadas, caños, perfiles) conservan su nombre; sus propiedades se pasan a SI.
 2.4. Toda ecuación se verifica dimensionalmente; todo resultado lleva unidad.
-2.5. Separador decimal: coma en memorias y entregables. Las planillas que se pegan en otros programas permiten elegir el separador.
+2.5. Separador decimal: **punto**, en todo (memorias, artefactos, planos, planillas y respuestas). Los miles se separan con espacio fino, nunca con coma ni punto. Las memorias ya emitidas con coma pasan a punto en su próxima revisión. Las planillas que se pegan en otros programas permiten elegir el separador, porque hay PC configuradas con coma.
 
 ## 3. Marco normativo
 
@@ -72,9 +72,10 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.3. Primero la verificación analítica completa por norma. Después, si corresponde, FEA o CFD.
 6.4. Si la norma da curvas o tablas, el entregable incluye el gráfico con los puntos verificados marcados.
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
-6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
+6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-analitica`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
 6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
+6.9. **Orden del diseño.** RISA-3D (ejes, cargas y perfiles) → cálculo analítico, que dimensiona chapas, espesores, bulones y cordones → SolidWorks → control con IDEA StatiCa en todas las uniones y con FEA solo donde haga falta → comparación y conclusiones. Un diseño nuevo se dimensiona hasta uso 0.80, a resistencia y a fatiga. Ninguna chapa, bulón ni cordón pasa al CAD sin su cuenta. Los factores se aplican una sola vez y se informa el factor de seguridad global. Detalle en la skill `verificacion-analitica` (`reglas.md`).
 
 ## 7. Memorias técnicas
 
@@ -127,7 +128,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 11.3. Tablas de diseño: valores como texto que empieza con `=`, con unidades explícitas; se entrega el .xlsx completo.
 11.4. Antes de modificar archivos: respaldo. Lotes: primero una prueba chica. Nunca se borra: lo que sobra se aparta.
 11.5. Macros: en el banco del departamento (`macros/`), completas, con log, y con la firma de cada llamada de la API verificada en la documentación.
-11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía.
+11.6. **Versiones.** La versión vigente está siempre en la carpeta `V_Actual`. Para pasar una versión nueva, la carpeta `V_Actual` se renombra con el número de versión que le corresponde (por ejemplo, `V7`) y los cambios se hacen en una `V_Actual` nueva. Así no se pierden las iteraciones anteriores. Solo se renombra la carpeta de mayor jerarquía. Se trabaja directo sobre la carpeta compartida (G:), no en una copia local que después se pasa: ninguna carpeta puede quedar desactualizada. El respaldo de §11.4 se hace igual, antes de modificar.
 11.7. **Numeración.** Carpetas y conjuntos se numeran corridos en cada nivel, desde .01 y sin saltos (10.04.02.01, 10.04.02.02…). Al renombrar se actualizan las referencias desde SolidWorks, nunca solo desde el explorador.
 11.8. **Jerarquía por componentes.** Vale para todo proyecto; cambian los nombres, no la forma. Cada componente con función propia es un subensamble completo, con su carpeta y sus piezas adentro (por ejemplo, una testera con cajón, antivuelco, soporte del motor y accionamiento). Un módulo es solo un conjunto soldado de barras y cartelas de la estructura. Lo comprado va en `Comerciales`; lo de terceros, aparte. Ejemplo de referencia: `proyectos/nomade/scrapper/carro/ARBOL-CAD.md`.
 
@@ -138,7 +139,7 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 | CAD | SolidWorks |
 | Estructuras | RISA-3D |
 | Uniones de acero | IDEA StatiCa |
-| FEA | Code_Aster (GUI: SALOME_MECA); control cruzado: CalculiX |
+| FEA | Code_Aster (GUI: SALOME_MECA). Sin segundo programa: el control es un caso de respuesta conocida y, en uniones, IDEA StatiCa |
 | CFD | OpenFOAM; en evaluación: Code_Saturne (GUI propia y SALOME_CFD) |
 | Cálculo y simulación | Python; MATLAB |
 | Memorias | LaTeX |
@@ -191,6 +192,10 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 2.0 (agregado) | 28 dic 2026 | §14.5: los cambios a normas, plugin y plantillas los aprueba una persona del equipo `normas` distinta del autor; manual de uso del repositorio en `CONTRIBUTING.md`. Propuesto a pedido de Fede (28 dic). |
+| 2.0 (agregado) | 28 dic 2026 | §11.6: se trabaja directo sobre G:, sin copia local intermedia (Fede, 28 dic). |
+| 2.0 (agregado) | 28 dic 2026 | §12: en FEA no se usa segundo programa; sale CalculiX (Fede, 28 dic, D-145 del Scrapper). |
+| 2.0 (agregado) | 28 dic 2026 | §6.9: orden del diseño, el cálculo dimensiona antes del CAD (Fede, 28 dic). La skill `verificacion-uniones` pasa a llamarse `verificacion-analitica` y suma piezas, dimensionado y factores. |
+| 2.0 (agregado) | 28 dic 2026 | §2.5: el separador decimal es el punto, en todo; reemplaza la coma (Fede, 28 dic). |
 | 2.0 (agregado) | 25 dic 2026 | §7.12: los cambios de piezas se proponen al final de la memoria, con alternativas (Fede, 25 dic). §9.6: qué es actualizar un artefacto (Fede, 20 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
 | 2.0 (agregado) | 23 dic 2026 | §11.6 a §11.8: versión vigente en `V_Actual`, numeración de carpetas y conjuntos corrida, sin saltos, y jerarquía por componentes con función propia. Pedido de Fede (23 dic). |

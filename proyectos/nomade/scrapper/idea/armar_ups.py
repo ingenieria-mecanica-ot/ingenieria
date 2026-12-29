@@ -1,4 +1,4 @@
-"""Arma los dos archivos de IDEA de la union central superior con cargas RISA V23, geometria del CAD y materiales IRAM.
+"""Arma los dos archivos de IDEA de la union central superior con cargas RISA V24, geometria del CAD y materiales IRAM.
 
 Parte del modelo «UP S» de noviembre exportado a IOM con los materiales y las secciones cambiados (ups_mat.xml); el
 original no se toca. Correcciones sobre lo importado:
@@ -8,9 +8,9 @@ original no se toca. Correcciones sobre lo importado:
   4. placa roscada en F-36 y edicion AISC 360-22 LRFD.
 Uso: python armar_ups.py <carpeta de trabajo> <cargas_ups.json> <carpeta de salida>"""
 import json, os, re, sys
-import api
+import api, cordones
 
-W, CARGAS, SAL = sys.argv[1:4]
+W, CARGAS, SAL = sys.argv[1:4]; VER = os.environ.get('IDEA_VERSION', 'V24')                        # rotulo de los archivos
 X = 'xyz'
 # extremo del tubo sobre su eje, desde el nudo X = +-119 mm (NS-10a: DBA 150.0, DPA 164.5, DVA 118.5)
 INICIO = {'DBA': .150, 'DBB': .150, 'DPA': .1645, 'DPB': .1645, 'DVA': .1185, 'DVB': .1185}
@@ -110,5 +110,5 @@ def cargar(C, momentos):
 if __name__ == '__main__':
     os.makedirs(SAL, exist_ok=True)
     for mom, suf in ((False, 'sin momentos en diagonales (D-107)'), (True, 'con momentos de RISA')):
-        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - V23 - {suf}.ideaCon')
-        api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)
+        pid, C = modelo(); n = cargar(C, mom); f = os.path.join(SAL, f'Union central superior - {VER} - {suf}.ideaCon')
+        print('   catetos', cordones.aplicar(f'/projects/{pid}', C)); api.guardar(pid, f); print(n, 'casos ->', f); api.cerrar(pid)

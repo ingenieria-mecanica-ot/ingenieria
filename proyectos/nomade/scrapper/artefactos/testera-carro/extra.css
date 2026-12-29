@@ -1,0 +1,13 @@
+.marca{display:flex;justify-content:space-between;align-items:center}.logo{height:34px}
+.averif{border-left:4px solid var(--warn);padding:6px 10px;background:color-mix(in srgb,var(--warn) 9%,var(--panel));margin:4px 0;max-width:none}
+.aten{border-left-color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-display);color:var(--muted)}tr:last-child td{border-bottom:0}td.n{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:12px}.grid2>*{min-width:0}
+.box,.eqb{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.box p{margin:6px 0 0}.eqb p{overflow-x:auto;margin:4px 0}.eqb small,.nota{color:var(--muted);font-size:13px}
+.ficha h3{margin:12px 0 8px}.ficha p{margin-top:8px}.pz .panel svg{min-width:0}
+figure{margin:0}figure img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.pill{font-size:12px;font-weight:600;padding:1px 8px;border-radius:9px;border:1px solid var(--ok);color:var(--ok);white-space:nowrap}.pill.w{border-color:var(--warn);color:var(--warn)}
+#exp{flex:1;max-width:420px;accent-color:var(--accent)}#info{min-height:42px}#paso{font-size:14px}
+@media(max-width:700px){#v{height:400px}.plano svg{min-width:640px}.wrap{padding:14px 14px 40px}}
+.pz svg text{font-size:16.5px}

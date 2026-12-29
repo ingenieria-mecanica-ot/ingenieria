@@ -16,6 +16,16 @@
       "description": "Releva una estructura en SolidWorks a partir de un modelo de RISA-3D"
     },
     {
+      "name": "fea-uniones",
+      "source": "./fea-uniones",
+      "description": "FEA de nudos y uniones de acero con Code_Aster: armado, malla, lectura, controles y figuras"
+    },
+    {
+      "name": "idea-statica-uniones",
+      "source": "./idea-statica-uniones",
+      "description": "Modelos de uniones en IDEA StatiCa como control de la memoria"
+    },
+    {
       "name": "ingenieria-kit",
       "source": "./kit",
       "description": "Paquete de plugins de terceros que se usan siempre: context-mode, caveman, i-have-adhd y ponytail"

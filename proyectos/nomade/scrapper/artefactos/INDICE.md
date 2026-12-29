@@ -2,6 +2,9 @@
 
 Están en la carpeta "Nómade (arena)" de la página Artifacts de claude.ai. Desde el 9 dic 2026 todos siguen la plantilla de estilo única (`plantillas/plantilla-estilo-artefactos.md`): logo y verde Laurus, selector de tema claro/oscuro, fórmulas en LaTeX (MathJax) y leyenda «A VERIFICAR (D-30)» (D-51). La fuente de cada uno está en `artefactos/<carpeta>/index.html`.
 
+## Testera del carro del redler (28 dic 2026)
+https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV · fuente `testera-carro/construir.py` → `index.html` · versión 1798492206-731f. Diseño propio (D-CR25), con el motorreductor de eje hueco tomado por la brida con bujes de goma (D-CR27): 3D con corte, despiece y montaje, planos y cálculo.
+
 ## Operación y ciclos de fatiga del puente (22 dic 2026)
 https://claude.ai/artifact/TXFruJNmHsTPjMw2b9LVSY · fuente `operacion-fatiga/construir.py` → `index.html` · versión 1797958642-f0b9. Criterio definido (D-125 a D-128); su contenido pasa al artefacto «Puente recuperador» cuando el responsable lo indique.
 
@@ -10,7 +13,7 @@ Por decisión de Fede (14 dic) hay un solo artefacto por sistema (Traslación, C
 
 | Artefacto | Link | Fuente | Versión publicada |
 |---|---|---|---|
-| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/construir.py` → `puente/salida/solo-cinta-puente.html` | 1797285284-f7e5 (14 dic) |
+| **Puente recuperador** (por ahora solo la unión cinta–puente; Fede, 14 dic 18:21) | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `puente/salida/index-puente.html` (se edita directo; `puente/tablas.py` regenera las verificaciones) | 1798491592-a3e4 (28 dic) |
 
 Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`, `union-central/`, `brida-blt/`, `caminos-carga/`, `uniones-antiaflojamiento/`, cada una con su `index.html`). El recorte automático a pestañas perdía casi todo su contenido, así que se retiró: se vuelven a sumar enteros, actualizados, cuando se cierre lo que falta (Fede, 14 dic 18:21). Los artefactos borrados son: cuaderno de diseño del puente, Unión central del puente, Brida lateral BLT, Caminos de carga en uniones, Uniones abulonadas antiaflojamiento. «Riel HEB 120 · extremos R-ALA y cartelas» y «Riel HEB del carro» siguen publicados hasta que Fede confirme qué se definió (D-53 y S-047 a S-050 abiertos).
 

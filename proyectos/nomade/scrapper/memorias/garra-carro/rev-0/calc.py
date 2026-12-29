@@ -1,13 +1,13 @@
 """Memoria de la garra antivuelco del carro del redler: gancho de PL ½" con patín de 150 mm bajo el ala superior del
-HEB 120. Formato C (D-89). Tiro = tracción de los vínculos de rueda M508-M511 de RISA V22, con la punta
+HEB 120. Formato C (D-89). Tiro = tracción de los vínculos de rueda M508-M511 de RISA V26, con la punta
 del redler sin apoyar (D-CR7). Resistencias AISC 360-22 (D-98); ISO §5.3 de control. La aritmética es la de
-memorias/antivuelco/garra_carro_v22.py. La fijación a la testera queda fuera (testera sin diseñar). Uso: python3 calc.py"""
+memorias/antivuelco/garra_carro_v26.py. La fijación a la testera queda fuera (testera sin diseñar). Uso: python3 calc.py"""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC')); sys.path.insert(0, str(HERE.parents[1] / 'antivuelco'))
 from fc import fm, paso, chequeo, al, portada, documento
-import garra_carro_v22 as G
+import garra_carro_v26 as G
 P = G.propuesta(); A = P['ala']
 FY_A, FY_G, PHI = 235.0, 235.0, 0.90            # F-24, e <= 16 (IRAM-IAS U 500-503 t.1); AISC F1/F11
 F_A, F_M, NU_A, NU_M = A['F'] * 1e3, P['F'] * 1e3, G.NU[A['g']], P['nu']
@@ -47,11 +47,12 @@ Se verifica la garra antivuelco del carro del redler y el ala superior del HEB 1
 
 Fuera del alcance: la fijación de la garra a la testera del carro y la testera misma, que no tienen diseño; la fatiga (C-2).
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V22, ya multiplicadas por $\nu$ (Decisión interna D-65); §5.3, tensión de comparación, de control\\
+ISO 5049-1:1994 & Rige las cargas: combinaciones tal como las reporta RISA V26, ya multiplicadas por $\nu$ (Decisión interna D-65); §5.3, tensión de comparación, de control\\
 AISC 360-22 & Resistencia: F11 (flexión de chapas) y tabla J2.5 (soldadura de penetración completa: gobierna el metal base) (Decisión interna D-98)\\
 IRAM-IAS U 500-503 & F-24: ala del HEB y chapa de ½″ ($e\le16$)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
@@ -92,7 +93,7 @@ Verificación & Combinación & Demanda & Capacidad & DCR & FS & \\\midrule
 
 \section{Demanda}
 """]
-tx.append(paso('Tiro máximo sobre una garra', al(r"F=\boxed{" + kN(F_M) + "}"), f"Modelo estructural RISA V22: {C_M}, vínculos {B_M} y {G.SIDE[B_M][0]}",
+tx.append(paso('Tiro máximo sobre una garra', al(r"F=\boxed{" + kN(F_M) + "}"), f"Modelo estructural RISA V26: {C_M}, vínculos {B_M} y {G.SIDE[B_M][0]}",
                'Mayor suma de la tracción de las dos ruedas de un riel. Es la que dimensiona el labio y la pierna.'))
 tx.append(paso('Tiro en la combinación que gobierna el ala', al(r"F=\boxed{" + kN(F_A) + r"}\qquad\sigma_x=\boxed{" + MPa(S_X) + "}"),
                f"Modelo estructural: {C_A}, vínculo {A['b']}", 'El ala se verifica con el tiro y la tensión longitudinal de una misma combinación.'))
@@ -125,6 +126,6 @@ tx.append(r"""\section{Detalle y piezas}
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Rige', 'ISO 5049-1:1994: cargas'), ('Resistencias', 'AISC 360-22 (LRFD)')],
                 'memorias/garra-carro/rev-0/calc.py', 'S-042 (geometría esquemática de la garra; el carro no tiene CAD). Falta la fijación a la testera.')
 vals = dict(titulo='Garra antivuelco del carro', subtitulo='Scrapper · gancho de chapa de ½″ bajo el ala superior del HEB 120',
-            titulo_corto='Garra antivuelco del carro', rev='0', fecha='22 de diciembre de 2026')
+            titulo_corto='Garra antivuelco del carro', rev='1', fecha='28 de diciembre de 2026')
 rc, err, ovf = documento(HERE, 'memoria-garra-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf, [(n[:26], round(u, 2)) for n, u, *_ in CH], C_M, C_A)

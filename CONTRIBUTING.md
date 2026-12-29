@@ -34,14 +34,14 @@ Un subproyecto es **una parte de lo que se construye** (Scrapper, Arcos, Cintas)
 | CAD, modelos, reportes y PDF finales | Google Drive |
 
 ## El ciclo de una tarea
-1. Traer lo último de `main`.
+1. Traer lo último de `main` a la rama, al empezar y cada vez que se retoma: `git fetch origin main` y `git merge origin/main`.
 2. Crear la rama: `usuario/subproyecto-tema` (por ejemplo, `juan/carpa-anclajes`). Las de Claude empiezan con `claude/`.
 3. Trabajar y guardar en commits chicos, con un mensaje que diga qué cambió.
 4. Cerrar con la skill `handoff`: actualiza el registro del subproyecto.
 5. Abrir el pull request y completar la plantilla.
 6. Quien corresponda lo lee y aprueba. Se integra a `main` y la rama se borra.
 
-Los códigos de decisiones y supuestos llevan el prefijo de su subproyecto y siguen al último número de `main`.
+Los códigos de decisiones y supuestos llevan el prefijo de su sistema y el siguiente número libre de `main` recién actualizado. Si una decisión reemplaza a otra, la fila vieja se marca «Reemplazada por» y el motivo va a `DESCARTES.md`. Cada subproyecto puede tener su propio arranque de hilo, como `proyectos/nomade/scrapper/HILOS.md`.
 
 ## Zonas
 | Zona | Carpetas | Qué exige |

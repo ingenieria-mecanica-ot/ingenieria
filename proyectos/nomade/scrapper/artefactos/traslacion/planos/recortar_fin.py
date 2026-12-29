@@ -16,5 +16,5 @@ PV = M / 'topes-fin-via-puente/rev-3/plano-tope-fin-via-puente.pdf'
 PC = M / 'tope-fin-carro/rev-0/plano-tope-fin-carro.pdf'
 for p in (PV, PC): shutil.copy(p, H / p.name)
 vista(PV, 1, (.03, .13, .975, .60), 'tope-puente-plano.png')
-vista(PC, 1, (.03, .03, .972, .677), 'tope-carro-plano.png')
+vista(PC, 1, (.03, .03, .962, .69), 'tope-carro-plano.png')
 vista(M / 'tope-fin-carro/rev-0/memoria-tope-fin-carro.pdf', 4, (.05, .42, .95, .85), 'tope-carro-vista.png', 200)
