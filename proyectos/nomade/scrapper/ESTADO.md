@@ -17,12 +17,12 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V26`; `memorias/_cargas-v26/RESULTADOS.md` |
+| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v26/RESULTADOS.md` |
 | Traslación: vías, ruedas, motores, topes y garras | **V26** (D-TR70); memorias ya emitidas con V26 | Igual que la anterior |
-| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.03-Scrapper\RISA\V26\V16_Tensores` y `V16_Piston` |
+| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
    Pendiente: reemitir las memorias con V26 y V16. El refuerzo 80×80 del carro de tensores (M490) da 1.03; el de pistones verifica.
-5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). En la unión cinta–puente la fatiga sigue con la ISO (D-92).
+5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
 7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).
 8. **Restricciones permanentes:** sin ensayos, solo inspección visual; taller sin fresado, sin curvado y sin agujerear macizos; nunca se acepta el barrido de rosca; prohibido excavar; la testera comprada no se modifica.
@@ -94,10 +94,10 @@
 ## 7. Unión cinta–puente
 
 - **Definido:** 22 apoyos, 2 fijos en el extremo H (M306 y M308) y 20 deslizantes. La cinta va plana sobre el puente (D-RG4).
-- **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12,7 mm sin agujero y poste de 190,95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
-- **Memoria:** Rev. 7 (`union-cinta-puente/rev-7`), cargas RISA V24. Verifica: resistencia 0,87 (fijo) y 0,67 (deslizante); fatiga 0,63 (fijo) y 0,87 (asiento del deslizante).
+- **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12.7 mm sin agujero y poste de 190.95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
+- **Memoria:** Rev. 8 (`union-cinta-puente/rev-8`), cargas RISA V26. AISC 360-22 en resistencia y en fatiga (apéndice 3), ISO 5049-1 de control (D-UC6). Verifica: resistencia 0.87 (fijo) y 0.61 (deslizante); fatiga 0.24 (fijo) y 0.71 (tapa del clip en M646 y M647).
 - **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
-- **Falta:** cambios en el CAD; comprar 22 clips; 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
+- **Falta:** cambios en el CAD; comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
 
 ## 8. Cintas (solo CAD)
 
