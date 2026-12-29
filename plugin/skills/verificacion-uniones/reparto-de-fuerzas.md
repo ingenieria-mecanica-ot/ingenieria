@@ -1,6 +1,6 @@
 # Reparto de fuerzas por tipo de unión
 
-Rev. 1 · 22 dic 2026. Complemento de la skill `verificacion-analitica` (paso 3 y paso 4).
+Rev. 1 · 22 dic 2026. Complemento de la skill `verificacion-uniones` (paso 3 y paso 4).
 
 Cómo leer esta tabla: cada tipo dice **quién lleva qué**. Las citas indican dónde está escrito; antes de aplicar la regla en una memoria se abre el texto y se lee (skill `lectura-normas`).
 
