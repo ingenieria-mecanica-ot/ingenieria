@@ -144,7 +144,7 @@ def garra():
     z = lambda q: 290 + q - t.ZG; g = lambda a, c, lo, hi, k='mat': p.pol([(z(a), lo), (z(c), lo), (z(c), hi), (z(a), hi)], k)
     g(t.ZG, t.ZGE, t.YG, 115); g(t.Z0 + 35, t.ZG, t.YLAB - 12.7, t.YLAB); g(t.ZG - 4.8, t.ZG, 59.6, 110.4, 'mat nuevo'); g(t.ZG - 4.8, t.ZG, -70.4, -19.6, 'mat nuevo'); g(t.LE[1], t.LE[1] + 4.8, t.YI, t.YS, 'mat liso'); g(t.LE[1] - 19.05, t.LE[1], *t.BG_Y, 'mat nuevo')
     p.dh(z(t.ZG), z(t.ZGE), 28, '12.7', (115, 115)).dv(p.X(z(t.Z0 + 35)) - 22, t.YG, t.YLAB, n(t.YLAB - t.YG), z(t.Z0 + 35)).dh(z(t.Z0 + 35), z(t.ZG), 530, n(t.ZG - t.Z0 - 35), (t.YLAB - 12.7,) * 2)
-    p.ref(z(t.ZG - 2.4), 85, 640, 56, 'suplemento 50.8 × 4.8', 'end').ref(z(t.LE[1] - 10), -45, 600, 330, 'barra roscada M16, 48 × 186', 'end').ref(z(t.LE[1] + 2), 20, 590, 180, 'alma', 'end').ref(z(t.ZG), t.YLAB, 830, 380, 'filete de 5', 'start').ref(0, -45, 40, 330, '2 Ø18', 'start'); return p.svg('Garra antivuelco')
+    p.ref(z(t.ZG - 2.4), 85, 640, 56, 'suplemento 50.8 × 4.8', 'end').ref(z(t.LE[1] - 10), -45, 628, 330, 'barra roscada M16, 48 (máx.) × 186', 'end').ref(z(t.LE[1] + 2), 20, 590, 180, 'alma', 'end').ref(z(t.ZG), t.YLAB, 830, 380, 'filete de 5', 'start').ref(0, -45, 90, 330, '2 Ø18', 'end'); return p.svg('Garra antivuelco')
 def soporte():                                       # la pierna del soporte con su brazo, vista desde el motor, y corte por el medio de las patas
     p = P(1040, 560, .86, 590, 170); x = lambda q: q - t.X0; xm = x(sum(t.PX) / 2); y1 = t.YQ - t.S_T; y2 = y1 - t.N_H; x0, xv, x1 = x(t.XS - t.G_L / 2), x(t.V_X), x(t.S_X[1])
     ar = [(xv + 25 - 25 * cos(radians(w)), t.V_Y1 + 25 - 25 * sin(radians(w))) for w in range(0, 91, 10)]
@@ -158,7 +158,7 @@ def soporte():                                       # la pierna del soporte con
     p.dh(x0, x1, 500, n(x1 - x0), (t.V_Y0, t.V_Y0)).dh(x0, x(t.S_X[0]), 470, n(x(t.S_X[0]) - x0), (t.V_Y0, t.V_Y0)).dh(xm - 50, xm + 50, 442, '100', (y2, y2)).ref(xv + 8, t.V_Y1 + 8, 560, 230, 'R25 amolado', 'start').ref(x(t.XS) + t.G_DX, 85, 560, 110, '4 Ø18', 'start')
     z = lambda q: 260 + q - t.ZV0; g = lambda a, c, lo, hi, k='mat': p.pol([(z(a), lo), (z(c), lo), (z(c), hi), (z(a), hi)], k); ze = t.S_Z - 5
     g(t.ZV0, t.ZV1, t.V_Y0, t.V_Y1); g(t.ZV1, t.S_Z, y1, t.YQ, 'mat nuevo'); g(t.ZV1, ze, y2, y1, 'mat nuevo'); g(t.ZV1, ze, y2 - t.C_T, y2, 'mat nuevo')
-    p.dh(z(t.ZV0), z(t.ZV1), 270, '12.7', (t.V_Y1, t.V_Y1)).dh(z(t.ZV1), z(t.S_Z), 500, n(t.S_Z - t.ZV1), (y2 - t.C_T, y1)).dh(z(t.ZV1), z(ze), 470, n(ze - t.ZV1), (y2 - t.C_T, y2)).ref(z(t.ZV1 + 170), t.YQ - 5, 990, 310, 'placa de 19.05', 'end').ref(z(t.ZV1 + 60), y2 + 15, 830, 280, 'nervio de 9.5', 'start').ref(z(t.ZV1 + 90), y2 - 3, 880, 442, 'cierre de 6.35', 'start')
+    p.dh(z(t.ZV0), z(t.ZV1), 270, '12.7', (t.V_Y1, t.V_Y1)).dh(z(t.ZV1), z(t.S_Z), 500, n(t.S_Z - t.ZV1), (y2 - t.C_T, y1)).dh(z(t.ZV1), z(ze), 470, n(ze - t.ZV1), (y2 - t.C_T, y2)).ref(z(t.ZV1 + 170), t.YQ - 5, 990, 310, 'placa de 19.05', 'end').ref(z(t.ZV1 + 60), y2 + 15, 800, 420, 'nervio de 9.5', 'end').ref(z(t.ZV1 + 90), y2 - 3, 880, 442, 'cierre de 6.35', 'start')
     return p.svg('Soporte del reductor')
 def placa_patas():
     a0, b0 = t.S_X[0], t.ZV1; A, B = t.S_X[1] - a0, t.S_Z - b0; p = P(1040, 460, 1.5, 330, 390); p.pol([(0, 0), (A, 0), (A, B), (0, B)])

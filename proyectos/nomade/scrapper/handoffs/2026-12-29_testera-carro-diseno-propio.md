@@ -74,7 +74,7 @@ Reemplaza lo de arriba sobre el soporte unido a la garra y los 9.8 kN.
 - **Soporte:** pierna con brazo 12.7 × 710 × 365 F-36 (brazo de 95 de alto), centro a 760, 4 M16 a dos barras roscadas de 260. Placa, nervios y cierre como antes.
 - **Fuerza entre soporte y eje:** se resuelve por compatibilidad en vertical y horizontal (`marco()` en `calculo.py`), con el eje entre sin rigidez y rígido. La cuenta anterior (9.8 kN) estaba incompleta: faltaban la fuerza que produce el par al doblar el brazo y la componente horizontal. Hoy: 6.1 kN por movimiento de la rueda, 2.1 por el par de servicio, 1.1 por láminas; total 8.9 de servicio y 13.4 con la rueda patinando, contra 18.8 del catálogo (0.71).
 - **M16 de las patas:** 0.78 con todo el rango en el bulón, AISC al pie de la letra. No hace falta elegir criterio.
-- Revisión independiente en dos vueltas: no bloquea. Sus últimas cuatro correcciones se aplicaron y no volvieron a revisarse: signos y rigideces de la envolvente, momento de RISA en el alma y barra vertical de la garra.
+- Revisión independiente en tres vueltas: no bloquea y ninguna fila pasa de 0.80. La barra vertical de la garra se acota 48 como máximo; contando los cordones pasaría a categoría D y daría 0.51.
 - Se propusieron a Fede reglas de cálculo; esperan su respuesta.
 
 ## Falta
