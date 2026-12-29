@@ -18,10 +18,11 @@ def de(gr, clave, nom): c = CH[clave]; k = 1e3 if c[4] == 'kN·mm' else 1.; v(gr
 de('Rueda y eje', 'Rueda: presión y vida (CMAA 4.13.3, clase F)', 'Rueda Ø200, 262 BHN: presión y vida, clase F')
 de('Rueda y eje', 'Eje: caso extremo, rueda patinando', 'Eje: resistencia, rueda patinando')
 de('Rueda y eje', 'Eje: fatiga bajo el cubo de la rueda', 'Eje: fatiga bajo la rueda')
+de('Rueda y eje', 'Eje: fatiga en el escalón de la punta', 'Eje: fatiga en el escalón de la punta')
 de('Rueda y eje', 'Eje: fatiga en el chavetero del reductor', 'Eje: fatiga en el chavetero del reductor')
 kv = (60 * n.RPM * 40000 / 1e6)**.3; q_ = n.C12
 def fijo(z):
-    m = z['nu']; Rf = sqrt((z['N'] / m * .518 + (nt.RA * 25.05 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * TN / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
+    m = z['nu']; Rf = sqrt((z['N'] / m * .518 + ((nt.RS + nt.RA) * 25.05 / n.L + nt.W * 100 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * TN / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
     return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
 PF = max(map(fijo, q_)); v('Rueda y eje', 'Rodamiento 22216 fijo: vida de 40 000 h, clase F', PF * kv, 264., 'kN')
 v('Rueda y eje', 'Rodamiento 22216 flotante: vida de 40 000 h', max(z['r'][0] for z in q_) * kv, 264., 'kN')
@@ -141,13 +142,16 @@ v('Cajón', 'Brida de la diagonal de 28.6: flexión entre almas, por mm de largo
 SO = 'Soporte del reductor'; AB = pi * 64; ZV = (t.ZV0 + t.ZV1) / 2; bx = t.PX[1] - t.PX[0]; bz = t.PZ[1] - t.PZ[0]; ab = (bx - t.N_B) / 2      # ab: del bulón a la cara del nervio
 hv = t.V_Y1 - t.V_Y0; Sv = t.T_GAR * hv**2 / 6; Iv = Sv * hv / 2; xb = t.XG + t.G_DX; xc = sum(t.PX) / 2; ec = (t.X0 - xc) / 1e3      # brazo; última fila de bulones; centro de las patas; excentricidad del eje de rueda a las patas
 KV = 200e3 * Iv / (((t.X0 - xb)**3 - (t.X0 - t.S_X[0])**3) / 3) / 1e3      # rigidez vertical del brazo en la rueda, kN/mm: cota de arriba (solo cede el tramo libre; garra, patas y reductor rígidos)
-FL = max(Nw) * 1e3 * n.L**2 / (16 * 200e3 * pi * 80**4 / 64) * (ZV - t.Z_RE - 16.5)      # lo que el eje se mueve en el plano de la chapa, por flexión, con toda la rueda, mm
-RS, RA = nt.RS, nt.RA                                             # 5 kN por la carga: el eje se movería RS/KV; 6.8 kN por el armado: 0.05 mm de luz bajo las patas
-print('soporte: rigidez', round(KV), 'kN/mm; RS equivale a', round(RS / KV, 3), 'mm; el eje flexado se mueve ahí', round(FL, 4), 'mm; luz de 0.05 =', round(KV * .05, 1), 'kN'); assert KV * .05 <= RA + .05
+# lo que la rueda se mueve respecto de la garra cuando su carga varía rg(Nw): flexión del cajón entre los bulones de la garra (810 y 1010) y la rueda, corte, eje y rodamiento
+_x = [810 + (i + .5) / 2 for i in range(880)]; _m = lambda x: t.X0 - max(x, 1103.3); _f = lambda p: sum(_m(x) * max(p - x, 0.) / 2 for x in _x) / (200e3 * Ic)
+DF = (_f(t.X0) - _f(1010.) * 440 / 200) * rg(Nw) * 1e3; DC = rg(Nw) * 1e3 * ((t.XE - 1103.3) / (9.6 * 220) + (t.X0 - t.XE) / ((9.6 + 2 * t.T_LAT) * 220)) / 77e3
+DE = rg(Nw) * 1e3 * n.L**2 / (16 * 200e3 * pi * 80**4 / 64) * (ZV - t.Z_RE - 16.5); DR = .02; DT = DF + DC + DE + DR      # DR: rodamiento, supuesto S-CR58; mm
+RS, RA = nt.RS, nt.RA                                             # RS: el brazo sigue a la garra y la rueda se mueve DT; RA: luz de 0.03 mm sin llenar bajo las patas
+print('soporte: rigidez', round(KV), 'kN/mm; mm de cajón, corte, eje y rodamiento:', [round(q, 4) for q in (DF, DC, DE, DR)], 'total', round(DT, 3), '->', round(KV * DT, 1), 'kN; luz de 0.03 ->', round(KV * .03, 1), 'kN'); assert KV * DT <= RS + .05 and KV * .03 <= RA + .05, 'subir RS o RA en numeros_tapas.py'
 RM = RS * 1.5 + RA; TM, TF = 1.2 * TP + 1.5 * M_E + RM * ec * 1e3, 2 * TN + RS * ec * 1e3; WS = 1.5 * (nt.W + .25); k1 = (t.PZ[1] - ZV) / bz      # par en el centro de las patas, N·m; peso; la fila de adelante toma k1 veces la fuerza
 v(SO, 'Fuerza sobre el eje hueco del KL2 (catálogo, 21 a 40 rpm)', RS + RA + nt.W, 18.8, 'kN')
 Tb = lambda T, R, W: T / bx / 2 + (R * k1 + W) / 2
-TT, TR = Tb(TM, RM, WS), Tb(TF, RS, 0.); At = 157.; lg = 28. + t.T_LM + t.S_T + 3.; kb = 207e3 * At / lg; km = 100e3 * 16 * .77871 * exp(.61616 * 16 / lg); CB = kb / (kb + km)      # Shigley ec. 8-23 y tabla 8-8, todo el agarre como fundición (lado seguro)
+TT, TR = Tb(TM, RM, WS), Tb(TF, RS, 0.); At = 157.; lg = 28. + t.T_LM + t.S_T + 3.; kb = 207e3 * AB / lg; km = 100e3 * 16 * .77871 * exp(.61616 * 16 / lg); CB = kb / (kb + km)      # Shigley ec. 8-23 y tabla 8-8, todo el agarre como fundición (lado seguro)
 v(SO, 'M16 8.8 de las patas: tracción', TT, .75 * .75 * 800 * AB / 1e3, 'kN'); v(SO, 'Patas: tracción contra el pretensado de 91 kN (no se separan)', TT, 91., 'kN')
 v(SO, f'M16 de las patas: fatiga (cat. G), con el {CB:.0%} del rango que toma el bulón pretensado', CB * TR * 1e3 / At, max(6900 * (.39 / NC)**(1 / 3), 48.), 'MPa')
 wb = 2 * (t.PZ[0] - t.ZV1); v(SO, 'Placa de 19.05 bajo las patas: flexión entre el bulón y el nervio', TT * ab / 1e3, .9 * F24 * wb * t.S_T**2 / 4 / 1e6, 'kN·m')
@@ -161,20 +165,23 @@ v(SO, 'Cajón de nervios–chapa, filete de 5 en el contorno', TM * 1e3 / (2 * A
 # brazo: en cada sección, el par del reductor más la fuerza por su distancia a la rueda; el peso, si lo toma el soporte, lo tuerce
 T0, F0 = 1.2 * TP, 2 * TN; ms = lambda x: T0 + 1.5 * M_E + (RM * (t.X0 - x) + WS * abs(t.X0 - 169. - x)); mf = lambda x: F0 + RS * (t.X0 - x)
 xs = t.V_X; tw = WS * 1e3 * (t.ZK - ZV); hx = hypot(ms(xs) * 1e3 / Sv, 1.732 * 3 * tw / (hv * t.T_GAR**2))
-v(SO, 'Brazo de 12.7 × 127 junto a la garra: flexión y torsión por el peso', hx, .9 * F24, 'MPa'); v(SO, 'Brazo junto a la garra, rincón R25 amolado: fatiga (cat. C)', mf(xs) * 1e3 / Sv, fsr('C'), 'MPa')
+v(SO, 'Brazo de 12.7 × 127, F-36, junto a la garra: flexión y torsión por el peso', hx, .9 * F36, 'MPa')
+v(SO, 'Brazo donde termina el rincón R25 amolado: fatiga (cat. C)', mf(xs + 25) * 1e3 / Sv, fsr('C'), 'MPa')
 yc_ = (t.V_Y0 + t.V_Y1) / 2; yf = max(abs(t.YQ - t.S_T - t.N_H - t.C_T - yc_), abs(t.YQ - yc_)); v(SO, 'Brazo en el comienzo de los cordones del soporte: fatiga (cat. E)', mf(t.S_X[0]) * 1e3 / Iv * yf, fsr('E'), 'MPa')
 # --- garra: 4 M16, tiro de vuelco
 FG = n.FG; ex, ey = t.G_DX, (t.G_Y[1] - t.G_Y[0]) / 2; yc = sum(t.G_Y) / 2; S2 = 4 * (ex**2 + ey**2)
 MG_ = 1.2 * TP + 1.5 * M_E + RM * (t.X0 - t.XG) + WS * abs(t.X0 - 169. - t.XG); Mz = MG_ / 1e3; V1 = hypot(MG_ * ey / S2, MG_ * ex / S2 + (FG + RM + WS) / 4)      # par del reductor, fuerza y peso, llevados al centro de los 4 bulones
 eg = (t.ZG + t.T_GAR / 2) - (t.Z0 + 47.5); ML = FG * eg + WS * (t.ZK - ZV); T1 = ML / (2 * 2 * ey)
-AB = pi * 64; FNT, FNV = .75 * 800, .45 * 800; v('Garra antivuelco', 'M16 8.8: corte del bulón', V1, .75 * FNV * AB / 1e3, 'kN')
+AB = pi * 64; FNT, FNV = .75 * 800, .45 * 800; v('Garra antivuelco', 'M16 8.8: corte del bulón', V1, .945 * .75 * FNV * AB / 1e3, 'kN')
 fnt = min(FNT, 1.3 * FNT - FNT / (.75 * FNV) * V1 * 1e3 / AB); v('Garra antivuelco', 'M16 8.8: tracción con corte', T1, .75 * fnt * AB / 1e3, 'kN')
 v('Garra antivuelco', 'M16: barrido de rosca en la barra de 19.05, con el pretensado', 91. + T1, .75 * .6 * FU36 * .875 * pi * 16 * 16 / 1e3, 'kN')
 v('Garra antivuelco', 'M16: aplastamiento de la pierna de 12.7', V1, .75 * min(2.4 * 16 * 12.7 * FU, 1.2 * (30 - 9) * 12.7 * FU) / 1e3, 'kN')
 MG = FG * eg; v('Garra antivuelco', 'Pierna y labio de 12.7: flexión', MG / 1e3, .9 * F24 * 150 * 12.7**2 / 4 / 1e6, 'kN·m')
 v('Garra antivuelco', 'Labio–pierna, dos filetes de 5 en 150 mm', (FG / 300 + MG / (12.7 * 150)) * 1e3, W5, 'N/mm')
-Ls = 4 * t.G_L; v('Garra antivuelco', 'Barras roscadas–alma, filete de 4', FG / Ls * 1e3, min(W4, .75 * .6 * FU * 4.8), 'N/mm')
-v('Garra antivuelco', 'M16 de la garra pretensados: deslizamiento', V1, .85 * .30 * 1.13 * 91. * (1 - T1 / (1.13 * 91.)), 'kN')
+Ls = 4 * t.G_L; lb = t.XL - 4.8 - t.XG + t.G_L / 2; Sb = (2 * lb * (2 * ey) ** 2 / 4 * 2 + 4 * lb**3 / 12) / hypot(lb / 2, ey + t.B_BAR / 2); qb = lambda V, M: hypot(V / (4 * lb), 0.) * 1e3 + M * 1e3 / Sb      # cuatro cordones de largo lb; momento polar respecto del centro
+v('Garra antivuelco', 'Barras roscadas–alma, filete de 4, con el par del reductor', qb(FG + RM + WS, MG_), min(W4, .75 * .6 * FU * 4.8), 'N/mm')
+v('Garra antivuelco', 'M16 de la garra pretensados, caras granalladas sin pintar (clase B): deslizamiento', V1, .85 * .50 * 1.13 * 91. * (1 - T1 / (1.13 * 91.)), 'kN')
+MF_ = 2 * TN + RS * (t.X0 - t.XG); v('Garra antivuelco', 'Barras roscadas–alma: fatiga (cat. F)', qb(RS, MF_) / (.707 * 4), fsr('F'), 'MPa')
 # conducida: el alma sola lleva FG como franja vertical apoyada en fondo y tapa, de ancho igual al largo de la barra (hipótesis: la barra reparte FG en todo su largo)
 Pf = ML / (2 * ey) * 1e3; sw = max(Pf * (y - t.YI) * (t.YS - y) / (t.YS - t.YI) for y in t.G_Y) / ((t.XL - 4.8 - t.XG + t.G_L / 2) * t.T_AL**2 / 4)
 v('Garra antivuelco', 'Alma con el tiro de vuelco y el peso del reductor, flexión fuera de su plano', sw, .9 * F24, 'MPa')

@@ -22,7 +22,7 @@ ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la 
 PX, PZ, YP = (X0 - 110., X0 + 40.), (ZK - 82.5, ZK + 82.5), -180.      # agujeros de las patas del KL2 y su cara de apoyo
 T_LM, YQ = 2., YP - 2.       # láminas de ajuste bajo cada pata (la luz se mide con el KL2 ya enchufado) y cara de arriba de la placa
 # soporte del reductor: placa S_T bajo las patas, dos nervios N_H × N_T y un cierre inferior C_B × C_T, soldados a un brazo de la misma chapa de la garra (V_Y0 a V_Y1), que sale hacia la punta por debajo del alojamiento
-S_X, S_Z, S_T = (X0 - 160., X0 + 90.), ZK + 110., 19.05
+S_X, S_Z, S_T = (X0 - 140., X0 + 90.), ZK + 110., 19.05
 N_B, N_H, N_T, C_B, C_T = 100., 38.1, 9.53, 116., 6.35      # N_B: ancho entre caras de afuera de los nervios
 V_X, V_Y0, V_Y1 = XG + G_L / 2, -262., -135.         # el brazo empieza en el borde de la garra; borde inferior y superior
 ZV0, ZV1 = ZG, ZGE

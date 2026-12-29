@@ -5,7 +5,7 @@ import types
 from math import pi, sqrt
 from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
-M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 983 - 821.9, 876.4 - 846.95; W = M * g; RS, RA = 5., 6.8      # fuerza del soporte: por la carga y por el armado (ver «Soporte del reductor» en rev-1/calculo.py), kN
+M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 983 - 821.9, 876.4 - 846.95; W = M * g; RS, RA = 9.8, 3.6      # fuerza del soporte: por la carga y por el armado (ver «Soporte del reductor» en rev-1/calculo.py), kN
 # ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 25.05. Los dos momentos son de signo contrario: vale el mayor
 def corre():
     s = AQ.read_text(encoding='utf-8')
@@ -16,7 +16,7 @@ def corre():
         assert a in s, a; s = s.replace(a, b)
     # reacción con sus dos direcciones: vertical (rueda, empuje lateral, peso del reductor) y a lo largo del riel (tracción). El par del reductor sale por el soporte como cupla: no carga el eje
     for a, b in (('N = hypot(N, max(Lo, 2 * T / D))', 'Lx = max(Lo, 2 * T / D); N0 = N; N = hypot(N, Lx)'),
-                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + 6.8 * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'),
+                 ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + 3.6 * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'),
                  ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)')):
         assert a in s, a; s = s.replace(a, b)
     n = types.ModuleType('n'); n.__file__ = str(AQ); exec(compile(s, 'n', 'exec'), n.__dict__); return n
@@ -29,7 +29,7 @@ if __name__ == '__main__':
     kv = (60 * n.RPM * 40000 / 1e6)**.3; q_ = n.C12
     pf = max(z['r'][0] for z in q_)
     def fijo(z):
-        m = z['nu']; Rf = sqrt((z['N'] / m * .518 + RA * 25.05 / n.L + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * n.T_PLACA / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
+        m = z['nu']; Rf = sqrt((z['N'] / m * .518 + ((RS + RA) * 25.05 / n.L + W * 100 / n.L if z['mot'] else 0.) + z['H'] / m * 100 / n.L)**2 + (max(z['Lo'] / m, 2 * n.T_PLACA / 200 if z['mot'] else 0) / 2)**2); h = z['H'] / m
         return Rf + 3.1 * h if h <= .22 * Rf else .67 * Rf + 4.6 * h
     f('Rodamiento 22216 flotante (lado motor): vida, CMAA clase F', pf * kv, 264., 'kN'); f('Rodamiento 22216 fijo (punta): vida con el empuje lateral', max(map(fijo, q_)) * kv, 264., 'kN')
     f('Rodamiento 22216: carga estática, con empuje', max(z['R'] + 3. * z['H'] for z in n.F), 275., 'kN')

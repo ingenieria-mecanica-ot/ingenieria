@@ -59,9 +59,18 @@ Espesor de las bases BR1-UT: se dejan 28.6 arriba y 22.23 al costado. 22.23 arri
 - Fede eligió 40 000 h (D-CR38): 22216 en lugar de 22215. Eje Ø80 n6 / Ø85 p6 / collar Ø100 / Ø90 h9; rueda Ø85 H7; alojamiento Ø140 H7, 39.6 hacia adentro; retén 90 × 110 × 10; anillo DIN 471 de 80. El cajón no cambia.
 - Catálogos leídos: NSK 22216EAE4 (docs.rs-online.com/ac2d/A700000014900929.pdf); SKF 140-710 BIMG, julio 2019 (eje n6 con P > 0.05 C y Ø61 a 100, juego mayor que el normal); SKF retenes 2009 (eje h11, 30 HRC, asiento H8); DIN 471 en fasten.it.
 - Revisión independiente del cambio y de los diafragmas de la garra: cierran. Corregido: largos en la lista, interferencia del calado de Ø85 (0.059; extractor 0.79) y plano de casquillos.
+## Soporte del reductor y unión pared–alma (29 dic, 10:41 y 10:44 ART)
+- Fede rechazó el 40 % en la pared (tiene que salir de la estática) y el agarre con planchuela (D-CR39, D-CR40).
+- **Unión pared–alma:** se verifican los dos extremos. Fondo de 6.35 × 2260, solapado 82 con la pared; sin ranura en el alma ni diafragmas a 777.6.
+- **Soporte:** placa de 19.05 × 230 × 238.1 con dos nervios de 9.53 y cierre de 6.35, soldada a un brazo de 12.7 × 127 de la misma chapa de la garra (F-36, 560 × 377). El par entra al cajón por los 4 M16 de la garra, con caras granalladas sin pintar (AISC 360-22 J3.8, clase B).
+- **Fuerza que toma el soporte:** 9.8 kN, de la flexión y el corte del cajón entre garra y rueda (0.06 mm), el eje (0.003) y el rodamiento (0.02, S-CR58), por la rigidez del brazo (117 kN/mm). Más 3.6 kN por 0.03 mm de luz al armar (S-CR59).
+- **Interpretaciones:** U de la tabla D3.1 caso 4 usado también en fatiga; M16 de las patas a fatiga con el reparto de Shigley (ec. 8-23): 0.49. Al pie de la letra de AISC 360-22, apéndice 3 §3.4, el bulón toma todo el rango y da 1.40. Lo decide el responsable.
+- Tres vueltas de revisión independiente; en la última nada bloquea el cálculo. Todos los usos quedan hasta 0.80.
+- Modelo del 22216 E: `cad/SKF-22216-E.stp.xz`, del STEP que pasó Fede.
+
 ## Falta
-1. Aceptación del reparto pared–alma (S-CR51, 40 %).
-2. Lentax: par en dos patas, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
+1. Decisión sobre la fatiga de los M16 de las patas: Shigley o AISC al pie de la letra.
+2. Lentax: montaje por las 4 patas con el eje hueco enchufado y fuerza radial admisible, material de la carcasa, largo con freno, centro de gravedad y giro de 180° de la posición H1a.
 3. Tolerancia del agujero Ø50 del KL2 (S-CR54).
 4. Taller que mecaniza los Ø160 enfrentados; plazo de engrase.
 5. Memorias en formato C, cuando el detalle quede fijo en CAD, y planos.
