@@ -29,20 +29,20 @@ Esquema: `esquema-travesano-pivote.png`.
 | EN2, placa del redler | 15.88 mm F-24 | 15.88 mm (⅝″) **F-36**, mismo contorno y mismos 4 M20 |
 | EN1, placa que atraviesa el larguero | 15.88 mm | **12.7 mm (½″)** F-24, mismo contorno. La cara exterior queda donde está; se afina por adentro. La ranura del larguero acompaña |
 | EN3, taco EN4 y nervios EN14 | Colocados | **Salen** |
-| Perno Ø40 | Suelto | **64 mm** de largo, soldado a EN2, sin rosca ni tuerca. Sobresale 12 mm de la cara exterior de EN2 y 6 mm del disco. Soldadura a EN2: del lado de EN1, chaflán de 12 mm a 45° en el agujero de EN2, amolado al ras porque ahí apoya la arandela; del lado de afuera, filete de 10 mm en toda la vuelta |
-| Arandela nueva | – | Ø60 × 3.2 mm entre EN1 y EN2 |
-| Disco nuevo en la punta del perno | – | Ø60 × 6.35 mm, soldado al perno, a 6 mm de la cara interior de EN1 |
+| Perno Ø40 | Suelto | Acero **F-24**, soldable, Fy 225 MPa o más (S-CR24); no SAE 4140. **64 mm** de largo, soldado a EN2, sin rosca ni tuerca. Sobresale 12 mm de la cara exterior de EN2 y 6 mm del disco. Soldadura a EN2: del lado de EN1, chaflán de 12 mm a 45° en el agujero de EN2, amolado al ras porque ahí apoya la arandela; del lado de afuera, filete de 10 mm en toda la vuelta |
+| Arandela nueva | – | Ø60 × 3.2 mm, agujero Ø40.5, entre EN1 y EN2 |
+| Disco nuevo en la punta del perno | – | Ø60 × 6.35 mm, agujero Ø40.5, soldado al perno, a 6 mm de la cara interior de EN1 |
 
 Soldadura de EN1 en la ranura del larguero: filete de 6 mm en los dos lados de la placa, arriba y abajo del tubo, en todo el largo.
 
 ## 4. Cilindros Rexroth (uno por lado)
-Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1: `EN7-contorno.dxf`.
+Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1: `EN7-contorno.dxf`. Si el DXF y la tangencia difieren en alguna esquina, manda la tangencia.
 
 **STEP que valen, los dos del CDT3 MP1 80/36, carrera 100, vástago prolongado 105:**
 - `CDT3-MP1-80-36-100-LY105-cerrado-539.stp`: 539 mm entre pernos.
 - `CDT3-MP1-80-36-100-LY105-abierto-639.stp`: 639 mm entre pernos.
 
-Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cilindro Moro 70008. Horquilla del cilindro del lado de la torre; ojo con rótula del lado del redler. El recorrido del mecanismo se limita entre 539 y 639 mm con topes; no se hacen configuraciones de posición. No hay traba mecánica (D-CR49).
+Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cilindro Moro 70008. Horquilla del cilindro del lado de la torre; ojo con rótula del lado del redler. El recorrido del mecanismo se limita entre 539 y 639 mm con topes; no se hacen configuraciones de posición. Bocas de aceite hacia arriba en los dos cilindros. No hay traba mecánica (D-CR49).
 
 **El modelo todavía se está cotizando: estas placas se dibujan, no se cortan hasta que se elija.**
 
@@ -50,8 +50,8 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 | Pieza | Hoy (V8) | Versión nueva |
 |---|---|---|
 | EN7 | 15.88 mm | **22.23 mm (⅞″)** F-24. Crece hacia afuera: la cara que apoya en la placa del anclaje no se mueve. Los 4 M20 quedan donde están y necesitan bulón 6.35 mm más largo |
-| Punta de EN7 | Redondeo y agujero de hoy | Redondeo **R50** concéntrico al eje del perno, tangente a los bordes, y agujero **Ø41** |
-| Rama interior, nueva | – | 15.88 mm (⅝″) F-24, con la misma punta de EN7 (R50 y Ø41). Termina en el borde alto del separador |
+| Punta de EN7 | Redondeo y agujero de hoy | Redondeo **R47** concéntrico al eje del perno, tangente a los bordes, y agujero **Ø41**. Con R47 quedan 2.4 mm hasta el cuello del ojo del vástago |
+| Rama interior, nueva | – | 15.88 mm (⅝″) F-24, con la misma punta de EN7 (R47 y Ø41). Termina en el borde alto del separador |
 | Separador, nuevo | – | 90 × 40 × 31.75 mm (dos chapas de ⅝″), F-24, entre EN7 y la rama interior. El lado de 90 es perpendicular a la línea del cilindro. Su borde más cercano queda a 70 mm del eje del perno. A lo largo, llega a 30 mm de la línea del cilindro del lado angosto de EN7 y a 60 mm del otro |
 | Discos EN13 de arriba | Colocados | **Salen** |
 | Perno | El de hoy | Ø40, a doble corte entre EN7 y la rama interior. **84 mm** de largo, centrado en el paquete de placas (69.86 mm). Propuesta de retención: un anillo elástico DIN 471 de 40 en cada punta, con arista interior de ranura a ranura de 71 mm; ancho y profundidad de la ranura, los del Toolbox. Las ranuras quedan fuera de las placas y no quitan sección al perno |

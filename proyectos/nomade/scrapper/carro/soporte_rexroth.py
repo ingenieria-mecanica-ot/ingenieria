@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'memoria
 import pivotes as P
 N = float(sys.argv[1]) if len(sys.argv) > 1 else 60.7
 T, TE, SEP, OJO = 15.88, 22.23, 31.75, 28.0                     # rama interior y EN11 ⅝", EN7 ⅞"; separador = dos ⅝"; ancho del ojo
-DS, DHS, RS = 40.0, 41.0, 50.0                                  # perno y agujero superior, lóbulo
+DS, DHS, RS = 40.0, 41.0, 47.0                                  # perno y agujero superior, lóbulo
 DI, DHI, RI, RD, TD = 28.0, 29.0, 36.0, 32.0, 9.53              # perno, agujero, radio de EN11 y de EN13, espesor del disco
 XE = 625.4                                                      # cara interior de EN7, sobre la placa del anclaje (STEP V8)
 X_OJO = XE - SEP / 2; J = (SEP - OJO) / 2                       # eje del ojo y luz por lado
