@@ -52,6 +52,7 @@ Se corrieron los `calc.py` de las 10 memorias, en una copia, con las 14 corridas
 3. En «Vías de rodadura» del artefacto, la comparación vieja de opciones de vía todavía menciona 10.6 kN de levantamiento.
 
 ## Al aprobarse la testera propia del carro (PR 60)
+- PDF: garra, motores y rueda–riel del carro van en `10.04-Carro Redler` (Accesorios, Motores, Ruedas). Barra, tope-grapas, topes de 5/8" y tope de fin de carrera del carro quedan en `10.03-Scrapper`: van montados sobre el HEB del puente.
 - Garra vigente (D-CR41, PR 71, 29 dic), igual en las dos testeras: pierna 12.7 × 150 × 310, 2 M16 uno sobre otro a 130 mm, centro a 900 mm del eje de la rueda, hacia el medio de la testera (350 del centro). Labio a 7.85 mm del ala. En `garra-carro/rev-0` cambiar la posición (hoy 260 mm hacia afuera de la rueda: cambia la tensión longitudinal del HEB en la garra), los brazos y la fijación (S-042). El patín de 150 mm ya coincide.
 - El eje de la rueda queda a 209.35 mm de la cara de la puerta de punta (hoy 170, DRS 200). En `tope-fin-carro/rev-0`: L_CARC, posición de la rueda (182 pasa a 221 mm), figura, textos «carcasa DRS 200», plano y artefacto. La fuerza no cambia.
 - Se pidió subir la fila baja de bulones M10 de la puerta por encima de 130 mm sobre el ala, fuera de la banda del taco (64 a 120 mm).
