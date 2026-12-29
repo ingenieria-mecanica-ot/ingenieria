@@ -10,7 +10,7 @@
 9,TP2,Tapa del lado del motor - motriz,10.04.02.04 - Rueda y Accionamiento,F-24,torneado y mecanizado,2,0,0,0,222.0,222.0,14.6,352309,2.766,1250.0,-0.0,848.79,09 - Tapa del lado del motor - motriz.step
 10,TT16,Pared lateral,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,4,0,372.0,243.0,19.05,1282298,10.066,1259.67,25.44,678.53,10 - Pared lateral.step
 11,TT17,Pared lateral con 4 roscas M16 - motriz,10.04.02.01 - Cajón,F-36,corte láser y mecanizado,2,0,0,0,372.0,243.0,19.05,1270568,9.974,1259.76,25.67,821.48,11 - Pared lateral con 4 roscas M16 - motriz.step
-12,TT18,Tapa de cabecera,10.04.02.01 - Cajón,F-36,corte láser y roscado,2,0,2,0,19.05,249.35,180.0,828962,6.507,1449.52,22.19,750.0,12 - Tapa de cabecera.step
+12,TT18,Tapa de cabecera,10.04.02.01 - Cajón,F-36,corte láser,2,0,2,0,19.05,249.35,180.0,831124,6.524,1449.52,22.43,750.0,12 - Tapa de cabecera.step
 13,TT19,Barrevías,10.04.02.01 - Cajón,F-24,corte láser,2,0,2,0,6.35,80.0,112.0,45872,0.36,1436.82,-78.75,750.0,13 - Barrevías.step
 14,TT20,Barra roscada de la garra,10.04.02.01 - Cajón,F-36,corte y roscado,2,0,2,0,48.0,186.0,19.05,164213,1.289,990.0,23.11,821.47,14 - Barra roscada de la garra.step
 15,TT32,Suplemento de la garra,10.04.02.02 - Antivuelco,F-24,corte láser,4,0,4,0,150.0,50.8,4.8,35355,0.278,990.0,-45.0,838.2,15 - Suplemento de la garra.step

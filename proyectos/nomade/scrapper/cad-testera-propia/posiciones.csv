@@ -27,8 +27,8 @@ motriz,10,Pared lateral,1259.67,25.44,678.53
 motriz,10,Pared lateral,-1259.67,25.44,678.53
 motriz,11,Pared lateral con 4 roscas M16 - motriz,1259.76,25.67,821.48
 motriz,11,Pared lateral con 4 roscas M16 - motriz,-1259.76,25.67,821.48
-motriz,12,Tapa de cabecera,1449.52,22.19,750.0
-motriz,12,Tapa de cabecera,-1449.52,22.19,750.0
+motriz,12,Tapa de cabecera,1449.52,22.43,750.0
+motriz,12,Tapa de cabecera,-1449.52,22.43,750.0
 motriz,13,Barrevías,1436.82,-78.75,750.0
 motriz,13,Barrevías,-1436.82,-78.75,750.0
 motriz,14,Barra roscada de la garra,990.0,23.11,821.47
@@ -94,8 +94,8 @@ conducida,10,Pared lateral,1259.67,25.44,678.53
 conducida,10,Pared lateral,-1259.67,25.44,678.53
 conducida,10,Pared lateral,1259.67,25.44,821.48
 conducida,10,Pared lateral,-1259.67,25.44,821.48
-conducida,12,Tapa de cabecera,1449.52,22.19,750.0
-conducida,12,Tapa de cabecera,-1449.52,22.19,750.0
+conducida,12,Tapa de cabecera,1449.52,22.43,750.0
+conducida,12,Tapa de cabecera,-1449.52,22.43,750.0
 conducida,13,Barrevías,1436.82,-78.75,750.0
 conducida,13,Barrevías,-1436.82,-78.75,750.0
 conducida,14,Barra roscada de la garra,990.0,23.11,821.47

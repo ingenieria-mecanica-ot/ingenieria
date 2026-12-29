@@ -76,7 +76,7 @@ def alma(z, L=()):                                   # L: agujeros Ø18 (x, y) d
 TB = tuple((Z0 + s * (HI - E_M8), y) for s in (-1, 1) for y in (-91., 125.))       # bulones M8 de la tapa de cabecera, roscados en el canto de las paredes (z, y)
 def cabecera():
     d = caja((X1, X1 + T_CAB), (YLB, YT), (Z0 - 90, Z0 + 90)).cut(caja((X1 - 1, X1 + 20), (YLB - 1, -95), (700, 800)))
-    d = corta(d, [cx(9, (X1 - 1, X1 + 20), y, z) for z, y in TB]); return corta(d, [cx(8.5, (X1 - 1, X1 + 20), 116.35, Z0 + s * 30) for s in (1, -1)])
+    return corta(d, [cx(9, (X1 - 1, X1 + 20), y, z) for z, y in TB])
 def m8():
     e = X1 + T_CAB; return une([cx(8, (e + 1.6 - 45, e + 1.6), y, z).union(cx(13, (e + 1.6, e + 6.9), y, z)).union(cx(16, (e, e + 1.6), y, z)) for z, y in TB])
 B_BG, BG_Y = 48., (-70., 116.)                        # garra: una sola barra roscada vertical, de menos de 50 a lo largo del cajón (fatiga cat. C), y sus extremos

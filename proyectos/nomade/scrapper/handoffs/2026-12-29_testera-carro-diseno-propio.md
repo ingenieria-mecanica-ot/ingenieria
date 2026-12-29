@@ -111,7 +111,8 @@ Reemplaza la chapa plegada. Dos chapas F-24 de 12.7 soldadas en L, horizontal de
 ## Paso a SolidWorks (29 dic, 14:31 ART)
 Fede: «Deja todo preparado para pasarselo al hilo de Solidworks y que haga todo el dibujo en solidworks el mismo». El paquete está en `cad-testera-propia/` (guía, 37 piezas con código, material, peso y posición, y los STEP). Los 37 STEP se releyeron contra `piezas.csv` sin diferencias.
 - Comerciales: retén SKF 90X110X10 HMSA10 RG (10 en el carro; ficha SKF leída; CAD de Fede en `cad/SKF-90x110x10-HMSA10-RG.stp`, calza en sus posiciones sin choques), rodamiento SKF 22216 E C3 (8), anillo DIN 471 80 × 2.5 (6).
-- Corregido en `testera.py`: los 2 M10 de la tapa de cabecera llevaban agujero de Ø10.2; van con Ø8.5.
+- Tapa de cabecera sin los 2 M10 (29 dic, pregunta de Fede): eran para el taco del tope, que ya va abulonado a la chapa del tope con sus propios M10 (D-TR69).
+- Memorias copiadas a G: el 29 dic a las 19:25, en `10.04-Carro Redler\V_Actual\Archivos Exportados\PDF\Memorias de Cálculo`: rueda y eje en Ruedas, cajón en Estructura, soporte del motor en Motores y garra en Accesorios.
 - El soporte del reductor es de mano derecha e izquierda; las chapas sueltas son las mismas.
 
 ## Cuentas con la V28 (29 dic, 15:13 ART)

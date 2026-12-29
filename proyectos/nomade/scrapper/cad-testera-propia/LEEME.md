@@ -39,7 +39,7 @@ Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladr
 | En el STEP | Es | Dónde |
 |---|---|---|
 | Ø6.8 | M8 × 25 | Canto de las paredes laterales |
-| Ø8.5 | M10 | Cubo de la rueda, 4 de 25 de profundidad para el extractor; tapa de cabecera, 2 pasantes a 60 entre sí, para el tope (D-TR69) |
+| Ø8.5 | M10 | Cubo de la rueda, 4 de 25 de profundidad para el extractor |
 | Ø10.2 | M12 pasante | Paredes laterales, 6 en Ø186 |
 | Ø14 | M16 pasante, salvo en los ejes: M16 × 35 | Barra roscada de la garra, pared TT17, base del larguero y puntas de los ejes |
 | Ø9, Ø13.5 y Ø18 | Paso de M8, M12 y M16 | |

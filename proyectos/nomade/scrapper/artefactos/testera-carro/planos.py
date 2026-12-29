@@ -132,10 +132,9 @@ def diafragma():
 def cabecera():
     p = P(560, 490, 1.6, 270, 280); p.pol([(-90, t.YLB), (-50, t.YLB), (-50, -95), (50, -95), (50, t.YLB), (90, t.YLB), (90, t.YT), (-90, t.YT)])
     for z, y in t.TB: p.cir(z - t.Z0, y, 9, 'vacio')
-    for s in (1, -1): p.cir(s * 30, 116.35, 10.2, 'vacio')
     p.pol([(-56, -125), (-31, -125), (-31, -97), (31, -97), (31, -125), (56, -125), (56, -45), (-56, -45)], 'oculta')
     p.dh(-90, 90, 18, '180', (t.YT, t.YT)).dh(-71.5, 71.5, 40, '143', (125, 125)).dh(-50, 50, 484 - 6, '100', (-95, -95)).dv(100, t.YLB, t.YT, n(t.YT - t.YLB, 2), -90).dv(436, 125, t.YT, n(t.YT - 125, 2), 90).dv(436, -91, 125, '216', 90).dv(470, t.YLB, -95, '10', 50)
-    p.ref(-71.5, -91, 56, 470, '4 Ø9', 'start').ref(30, 116.35, 270, 170, '2 M10 a 60, a 28 del borde', 'middle').ref(0, -60, 270, 310, 'barrevías de 6.35, soldado atrás', 'middle'); return p.svg('Tapa de cabecera')
+    p.ref(-71.5, -91, 56, 470, '4 Ø9', 'start').ref(0, -60, 270, 310, 'barrevías de 6.35, soldado atrás', 'middle'); return p.svg('Tapa de cabecera')
 def garra():
     p = P(1040, 560, 1.5, 250, 210); b, H = 75, 115 - t.YG; f = lambda y: y
     p.pol([(-b, t.YG), (b, t.YG), (b, 115), (-b, 115)]).pol([(-b, t.YLAB - 12.7), (b, t.YLAB - 12.7), (b, t.YLAB), (-b, t.YLAB)], 'oculta')
