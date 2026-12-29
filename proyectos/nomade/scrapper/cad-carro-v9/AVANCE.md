@@ -10,6 +10,7 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 | Soporte del motor (D-CR51) | TT33 con R12 en las dos puntas del Ø230; TT36 de 154 de alto, agujeros en el mismo lugar |
 | Punta del eje motriz | M16 × 45 8.8 (ISO 4017) y arandela AR1 Ø70 / Ø17 × 8, 2 de cada uno. Entra 27.0 en el eje. Solo en la Motriz |
 | Lentax KL2 | 108.5 kg asignados por unidad (reductor 85 + motor 23.5; dato del fabricante que pasó el cálculo del carro, no cotejado acá). El STEP daba 22.0 kg con densidad de agua. El centro de gravedad es el de la forma |
+| Masas de comprados | Asignadas, sin tocar la geometría. Cilindro Rexroth: 19.3 kg cada uno sin aceite, 16.321 el cuerpo y 2.979 el vástago, repartidos por volumen (catálogo RE 17051: 14 + 2.2 por 100 mm de carrera + 2.3 de la rótula + 0.8 del vástago prolongado; dato del cálculo, no leído acá; modelo candidato). Rodamiento NSK 2.011 y retén SKF 0.164: volumen del CAD × 7850 kg/m³, no masa de catálogo |
 | Tubos 50×50 | 4.75 de pared; el archivo pasó de `50x50x3.2` a `50x50x4.75` con sus referencias |
 | Cartela G6, nervios N2 y fondo CP2 | G6 a 9.53; los 6 N2 corridos 1.59 hacia afuera; el fondo del canasto y las losas bajan 1.59 |
 | Pivote inferior del redler | EN1 a 12.7; EN2 en F-36, dos piezas (EN2 derecha, EN2-I izquierda); perno EP1 Ø40×64 en F-24; arandela EN15 y disco EN16 |
@@ -23,22 +24,24 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 
 ## Controles
 - Abierto desde G: en solo lectura: 1188 componentes, 0 errores, ninguna pieza fija fuera del redler, 9478.5 kg.
-- Pesos del CAD: testera motriz 533.8 kg, conducida 292.3 kg, carro 9478.5 kg. Rodamientos, retenes y bulones llegan con densidad de agua (1000): con 7850, la motriz da unos 546 y la conducida unos 302.
-- Testera contra el paquete (rama hy9xd7, c1541752): las 130 posiciones coinciden dentro de 0.3, salvo retenes (0.55) y anillos (6.34), donde el paquete usa un cuerpo simple, y BR1-UT2 de −x (0.66 en el centro de gravedad: el paquete no la da vuelta y el CAD sí). Volúmenes dentro de 0.5 %, salvo TT18, TT19, TT31 y TT36 (−0.52 a −0.96 %, por radios y grabado) y el retén.
+- Pesos del CAD, abierto desde G:: testera motriz 541.7 kg, conducida 299.9 kg, carro 9525.7 kg. La bulonería de Toolbox sigue con densidad de agua: con 7850 suma unos 4.5 kg a la motriz y 2.0 a la conducida.
+- Testera contra el paquete (rama hy9xd7, c1541752): las 130 posiciones coinciden dentro de 0.3, salvo retenes (0.55) y anillos (6.34), donde el paquete usa un cuerpo simple, y BR1-UT2 de −x (0.66 en el centro de gravedad): vale la del modelo, simétrica con la de +x, según el cálculo. Volúmenes dentro de 0.5 %, salvo TT18, TT19, TT31 y TT36 (−0.52 a −0.96 %, por radios y grabado) y el retén.
 - Recorrido: 0 errores en 539 (redler a 34.68°), 633.7 (30.00°) y 639 (29.74°).
 - Choques a 539, 633.7 y 639, con los bulones puestos. Ninguno nuevo, salvo la rosca del M16 × 45 (1230 mm³). Quedan solo tres clases de solape:
   - roscas, con el mismo volumen en cada grupo;
   - perno superior contra el ojo del vástago, 36 a 43 mm³: Ø40 en Ø40 con 0.32° de inclinación, que toma la rótula;
   - vástago dentro del cuerpo del cilindro: el STEP de Rexroth trae el cuerpo macizo y perforado solo para la posición abierta.
-- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos con estos cambios:
+- Carro en el puente (`10.03 - Scrapper.SLDASM`, abierto en solo lectura, sin guardar): apunta a `10.04-Carro Redler\V_Actual`, configuración Pistones, y carga la versión nueva. 0 errores y avisos al abrir; 0 errores al regenerar; 95 relaciones sin error. Lo ubica una sola relación, Coincident54, con el puente; SolidWorks lo da como no definido del todo.
+- Choques del carro contra el puente, en la posición guardada: ninguno. Las 4 ruedas tocan el riel sin penetrar. Luces al riel: barrevías 2.42 y tapa de cabecera 5.0; labio de la garra a la HEB 120 lateral 7.85.
+- STEP AP214 a 539 y a 639 en `Archivos Exportados/STEP`, rehechos con estos cambios (antes de asignar las masas de comprados; la geometría es la misma):
   - 539: 90 358 132 bytes, MD5 `f7006ddcebf29cd0ebd15b64397be3a5`;
-  - 639: 90 358 461 bytes, MD5 `6e2de6e42fe980e7c41c07781f902f8c`; en `_partes`, el mismo en 2 trozos .xz con su MD5.
+  - 639: 90 358 461 bytes, MD5 `6e2de6e42fe980e7c41c07781f902f8c`. Los trozos .xz ya leídos salieron de G:.
 - Archivos que aparecieron en `Comerciales`, sin usar: el retén SKF nuevo es la misma geometría que el colocado (20 932.99 mm³, 22 caras de igual área); los STEP de Rexroth 539 y 639 son byte a byte los que ya se usaron.
 
 ## Abierto
 1. Arandela AR1: falta el material (en el modelo dice «A definir»). El código AR1 es una propuesta.
 2. Perno EP2, retención: PROPUESTA sin ver por Fede. Anillo DIN 471 de 40 × 1.75; ranura Ø37.5 × 1.85 (base de datos de la Toolbox), con 71 entre bordes internos. Quedan 4.65 hasta la punta. Ranura y anillo sin dibujar.
-3. Toolbox: los 8 archivos nuevos están solo en LaurusFede. En otra PC faltan hasta que Fede los pase a la maestra (D-CR16).
+3. Toolbox: archivos y listas de la maestra al día. Falta que se instale en DESKTOP (`TOOLBOX-NUEVOS.md`).
 4. Bulones M20 de EN7 (6.35 más largos) y demás agarres, de las grapas y del resto de las uniones del carro: no están en el CAD.
 5. Cordones de soldadura: no se modelan. Valen los de `CAMBIOS-CAD.md` §7.
 6. Radio R1.5 del eje (S-CR48): sigue como supuesto. Con el chaflán de RU1 y CQ2 ya no pisa la rueda ni el casquillo.
@@ -54,6 +57,8 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 - Rodamiento NSK 22216EAE4 C3, 8.
 
 ## Volver atrás
+- `C:\ingenieria\respaldo-G-20261229-antes-masas-comprados`: cuerpo y vástago Rexroth, rodamiento NSK y retén SKF, antes de asignarles la masa.
+- `C:\ingenieria\carro-v9-20261229\apartado-STEP-_partes-20261229-garra-990`: los trozos .xz del STEP de 639 con la garra a 990, y su MD5.
 - `C:\ingenieria\respaldo-G-20261229-antes-garra-990`: los 13 archivos de G: reemplazados por los cambios de la D-CR51, STEP incluidos. Lo único nuevo es `10.04.02.04 - AR1.SLDPRT`.
 - `C:\ingenieria\carro-v9-20261229\apartado-STEP-_partes-20261229-anterior`: los 2 trozos .xz y el MD5 que estaban en `_partes`.
 - `C:\ingenieria\respaldo-G-20261229-antes-cambios-carro`: los archivos reemplazados; en `retiradas-de-V_Actual`, los 6 que salieron (50x50x3.2, EN3, EN4, EN14, Moro 70008, SKF 22216 E).

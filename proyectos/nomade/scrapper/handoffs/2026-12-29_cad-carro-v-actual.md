@@ -6,8 +6,8 @@
 - **Entradas:** `cad-testera-propia` (rama hy9xd7, 7d256fae y después c1541752), `cad-cambios-pistones` (rama yvcnnf, 249affb0), D-CR47 (rodillos), V8 de G:.
 - **Decisiones de Fede en la sesión:** V_Actual pasa a V8 y la nueva va solo con Pistones; generar los bulones en la Toolbox de LaurusFede; sacar los 4 rodillos repetidos; nada de configuraciones de posición.
 - **Supuestos:** el agujero Ø40.5 de EN15 y EN16 quedó confirmado por el cálculo del carro. S-CR48 sigue abierto.
-- **Pendiente de Fede:** retención del perno superior; pasar los 8 archivos de `TOOLBOX-NUEVOS.md` a la maestra.
-- **Pendiente del cálculo:** material de la arandela AR1; comparar pesos con RISA V18.
+- **Pendiente de Fede:** retención del perno superior; instalar la Toolbox maestra en DESKTOP (ya tiene los 8 archivos y las listas al día); material de la arandela AR1.
+- **Pendiente del cálculo:** comparar pesos con RISA V18.
 - **No aplica:** artefactos.
 
 **Para retomar:** «Seguí con los pendientes de `cad-carro-v9/AVANCE.md`».
