@@ -109,6 +109,18 @@ def radios_eje(p, k, r_=1.5):
     print(k, 'radios R1.5 en', L, 'aristas', n, 'agregan', round(vol(p) - v0, 1), 'mm³')
 
 
+CHAF = {'RU1': (35., 42.5), 'CQ2': (88.4, 30.)}          # borde (z, radio) que apoya contra un hombro del eje: chaflán 2 × 45°
+
+
+def chaflan_borde(p, z, r_, c_=2.):
+    p.ClearSelection2(True); n = 0
+    for b in como('IPartDoc', p).GetBodies2(0, False):
+        for e in como('IBody2', b).GetEdges():
+            e = como('IEdge', e); u = como('ICurve', e.GetCurve())
+            if u.IsCircle() and abs(u.CircleParams[2] * 1000 - z) < 1e-3 and abs(u.CircleParams[6] * 1000 - r_) < 1e-3: n += como('IEntity', e).Select4(True, None)
+    v0 = vol(p); f = p.FeatureManager.InsertFeatureChamfer(4, 1, MM(c_), math.radians(45), 0, 0, 0, 0); assert f is not None and n, ('chaflán', n); como('IFeature', f).Name = 'Chaflán del hombro'; print('chaflán', n, 'aristas, saca', round(v0 - vol(p), 1))
+
+
 def terminar_torno(p, k):
     """Agujeros, chaveteros y radios. Devuelve el volumen antes de los radios, que es el que compara con el paquete."""
     sw.ActivateDoc3(p.GetTitle(), False, 2, 0); ocultar(); a6 = [f'A{i}' for i in range(6)]
@@ -118,6 +130,7 @@ def terminar_torno(p, k):
         cortar(p, 'Chavetero rueda', 'Chavetero 22 P9', 33.5)
         if k == 'EJ1': cortar(p, 'Chavetero reductor', 'Chavetero 14 P9', 19.5); taladrar(p, k, 0, 'Rosca M16 punta del motor', 'rosca', 'M16', 14., [0], 2, 40., 35., 'Centros', 1)
         taladrar(p, k, 0, 'Rosca M16 punta de la vía', 'rosca', 'M16', 14., [0], 2, 35., 35., 'Centros', -1)
+    if k in CHAF: chaflan_borde(p, *CHAF[k])
     v, v0 = vol(p), TOR[k][1]; print(k, v, v0, f'{(v / v0 - 1) * 100:+.3f} %', errores(p))
     if k in ('EJ1', 'EJ2'): radios_eje(p, k)
     assert p.Save3(1, 0, 0)[0], k                                   # guardar el ensamble en silencio no guarda las piezas

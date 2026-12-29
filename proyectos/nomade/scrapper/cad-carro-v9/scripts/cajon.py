@@ -1,7 +1,7 @@
 """Cajón de la testera propia: variables, croquis maestros y chapas (dentro de repl.py, con lib_v9 cargada y `d` = Cajón vacío, abierto en Motriz).
 Medidas: memorias/testera-carro/rev-1/testera.py. Origen: centro de la testera, eje de las ruedas, centro del riel; el motor hacia +z."""
 G = dict(X0=1250., X1=1440., XL=1068., XF=1150., XE=1177., XG=350., XBR1=612.5, XBR2=1103.3, YI=-82., YS=138., YLB=-105., HI=81., BT=90.,
-         TAL=4.8, TLAT=19.05, TTAPA=6.35, TFON=6.35, TCAB=19.05, TBR=28.6, TBL=22.23)
+         TAL=4.8, TLAT=19.05, TTAPA=6.35, TFON=6.35, TCAB=19.05, TBR=28.575, TBL=22.23)
 C3, S3 = 46.5, 93 * math.sin(math.radians(60))
 DIR = os.path.dirname(PC_)
 MA = {}
@@ -109,7 +109,7 @@ INST = [('TT16', 'vía', None, None, '*'), ('TT16', 'vía otra rueda', (0, 0, f'
 
 
 def bridas():
-    """BR1-UT1 y UT2: se conservan contorno y agujeros del V8; el espesor pasa a 28.6 y las dos apoyan en la tapa superior."""
+    """BR1-UT1 y UT2: se conservan contorno y agujeros del V8; el espesor pasa a 28.575 y las dos apoyan en la tapa superior."""
     for k in ('BR1-UT1', 'BR1-UT2'):
         f = os.path.join(DIR, f'10.04.02.01 - {k}.SLDPRT'); p = como('IModelDoc2', sw.OpenDoc6(f, 1, 1, '', 0, 0)[0]); ocultar(); poner(p, 'Espesor', G['TBR'])
         como('IEquationMgr', p.GetEquationMgr()).EvaluateAll(); print(k, medir(p), {'BR1-UT1': 1008090, 'BR1-UT2': 972869}[k]); p.Save3(1, 0, 0)

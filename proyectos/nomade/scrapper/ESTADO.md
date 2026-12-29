@@ -27,7 +27,7 @@
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
 7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).
 8. **Restricciones permanentes:** sin ensayos, solo inspección visual; taller sin fresado, sin curvado y sin agujerear macizos; nunca se acepta el barrido de rosca; prohibido excavar; la testera comprada no se modifica.
-9. **CAD:** la copia buena es la de `V_Actual` en G:. OneDrive y `C:\ingenieria` no se actualizan solas (D-RG6). Antes de abrir y guardar el puente en una PC hay que instalar la Toolbox maestra (`herramientas/toolbox`, D-CR16); hoy está en DESKTOP-4L9MS8T y LaurusFede.
+9. **CAD:** la copia buena es la de `V_Actual` en G:. OneDrive y `C:\ingenieria` no se actualizan solas (D-RG6). Antes de abrir y guardar el puente en una PC hay que instalar la Toolbox maestra (`herramientas/toolbox`, D-CR16); hoy está en DESKTOP-4L9MS8T y LaurusFede. Carro: V8 archivada; la V_Actual del 29 dic lleva la testera propia y los cilindros Rexroth, y necesita 8 archivos de Toolbox que hoy están solo en LaurusFede (`cad-carro-v9/AVANCE.md`).
 
 ## 1. Puente: barras, nudos y uniones
 
