@@ -7,6 +7,14 @@ from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
 M = 108.5; XG, ZG, ZB = (85 * 83 + 23.5 * 480) / M, 1013 - 821.9, 906.4 - 846.95; W = M * g; RS, RA, MR = 12.0, 1.0, .60      # fuerza del soporte sobre el eje: por la carga y el par, y por el armado, kN; MR: momento del reductor sobre el eje en el rodamiento de afuera, kN·m (ver «Soporte del reductor» en rev-1/calculo.py)
 # ZB: del plano de la placa del soporte (z 846.95) a la cara del eje hueco; hasta el rodamiento hay 25.05. Los dos momentos son de signo contrario: vale el mayor
+def hombro(D, d, r=1.5):
+    """Kt a flexión y Kts a torsión de un escalón de eje: Peterson 3.ª ed., gráficos 3.10 y 3.12 (la torsión, para t/r de 0.25 a 4)."""
+    t = (D - d) / 2; h = t / r; q = sqrt(h); x = 2 * t / D; assert .1 <= h <= 20
+    c = (.947 + 1.206*q - .131*h, .022 - 3.405*q + .915*h, .869 + 1.777*q - .555*h, -.810 + .422*q - .260*h) if h <= 2 else (1.232 + .832*q - .008*h, -3.813 + .968*q - .260*h, 7.423 - 4.868*q + .869*h, -3.839 + 3.070*q - .600*h)
+    s = (.905 + .783*q - .075*h, -.437 - 1.969*q + .553*h, 1.557 + 1.073*q - .578*h, -1.061 + .171*q + .086*h)
+    return tuple(sum(a * x**i for i, a in enumerate(k)) for k in (c, s))
+R_CH = 1.                                                         # radio del fondo del chavetero del reductor, mm: r/d = 0.02, el de los gráficos 5.1 y 5.2
+KP = dict(cubo=(3.9, 3.9), escalon=hombro(85., 80.), hombro=hombro(100., 90.), rodamiento=(3.9, 3.9), punta=(2.14, 3.0), cambio=hombro(60., 50.))      # aro calado: Peterson tabla 5.1, caso 2b; chavetero: gráficos 5.1 y 5.2 y Shigley 11.ª, tabla 7-1
 def corre():
     s = AQ.read_text(encoding='utf-8')
     i = s.index('G_MOT, X_MOT, R_BUJ'); j = s.index('   #', i); s = s[:i] + f'G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = {W}, {ZG}, 150., 8.9, 15., {ZB}, 0.' + s[j:]
@@ -19,6 +27,8 @@ def corre():
                  ('R = N / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + fb * (1 + X_BUJ / L)) if mot else 0.)', 'R = hypot(N0 / 2 + H * D / 2 / L + ((G_MOT * (1 + X_MOT / L) + RA_ * (1 + 25.05 / L)) if mot else 0.), Lx / 2)'.replace('RA_', str(RS + RA))),
                  ('mov = (G_MOT * X_MOT + fb * X_BUJ)', 'mov = max(G_MOT * X_MOT + fb * 25.05, fb * X_BUJ)')):
         assert a in s, a; s = s.replace(a, b)
+    i = s.index("KFAT = {"); j = s.index('}', i) + 1; s = s[:i] + f'KFAT = {KP!r}' + s[j:]
+    a = 'FY20, FU, FY36, FU36, FEXX = 235., 225., 360., 355.'; assert a in s; s = s.replace(a, a.replace('355.', '345.'))      # F-36 de 16 a 40 mm
     n = types.ModuleType('n'); n.__file__ = str(AQ); exec(compile(s, 'n', 'exec'), n.__dict__); return n
 if __name__ == '__main__':
     n = corre(); T = n.T_PAT; out = []

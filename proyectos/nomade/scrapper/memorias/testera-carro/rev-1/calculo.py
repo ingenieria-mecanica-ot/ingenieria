@@ -1,5 +1,5 @@
 """Cuentas de la testera propia (testera.py). Uso: python3 calculo.py. Sin memoria emitida: a verificar.
-Cargas: RISA V28 con pistones (ruedas); V19 Articulada con pistones y V16 con tensores (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
+Cargas: RISA V28 con pistones (ruedas); V20 Articulada con pistones (cajón y diagonales), tal como salen del reporte. Resistencia AISC 360-22 LRFD; rueda, eje y rodamientos CMAA 70-2015 sin nu; fatiga AISC 360-22 ap. 3 sin nu, con n = 1.2e6 ciclos (D-125)."""
 import sys, csv, re, types
 from math import exp, pi, hypot, sqrt, cos, sin, radians
 from pathlib import Path
@@ -18,6 +18,7 @@ def de(gr, clave, nom): c = CH[clave]; k = 1e3 if c[4] == 'kN·mm' else 1.; v(gr
 de('Rueda y eje', 'Rueda: presión y vida (CMAA 4.13.3, clase F)', 'Rueda Ø200, 262 BHN: presión y vida, clase F')
 de('Rueda y eje', 'Eje: caso extremo, rueda patinando', 'Eje: resistencia, rueda patinando')
 de('Rueda y eje', 'Eje: fatiga bajo el cubo de la rueda', 'Eje: fatiga bajo la rueda')
+de('Rueda y eje', 'Eje: fatiga en el hombro del rodamiento', 'Eje: fatiga en el hombro del rodamiento')
 de('Rueda y eje', 'Eje: fatiga en el escalón de la punta', 'Eje: fatiga en el escalón de la punta')
 de('Rueda y eje', 'Eje: fatiga en el chavetero del reductor', 'Eje: fatiga en el chavetero del reductor')
 EJ = ec.secciones()                                               # CMAA 4.11.4 en las seis secciones
@@ -52,13 +53,18 @@ BR12 = .75 * .6 * FU36 * .875 * pi * 12 * 12 / 1e3
 v('Alojamiento y pared', '6 M12 de la tapa fija: empuje lateral, barrido de rosca', Hm / 6, BR12, 'kN')
 v('Alojamiento y pared', 'Alojamiento: resalte del rodamiento, empuje hacia el motor', 6 * Hm * 1e3 * 8 / (pi * 134 * 10**2), .9 * F24, 'MPa')      # el aro empuja en Ø134; brazo 8 hasta el medio de la pared de 10
 v('Alojamiento y pared', 'Tapa ciega: aro de 12 bajo el empuje lateral', 6 * Hm * 1e3 * 34 / (pi * 130 * 12**2), .9 * F24, 'MPa')      # el aro empuja cerca de Ø134 y los bulones toman en Ø186: brazo 26; se cuenta 34 (lado seguro)
+TB8 = .7 * 830 * 36.6 / 1e3; v('Alojamiento y pared', 'M8 de la cabecera: barrido de rosca en el canto con el pretensado', TB8, .75 * .6 * FU36 * .875 * pi * 8 * 16 / 1e3, 'kN')      # largo roscado tomado 16 de los 25
+F_EX = [x for x in R if x[1].startswith('Extractor')][0][2]
+v('Rueda y eje', 'Extractor: barrido de rosca de los 4 M10 en el cubo', F_EX, 4 * .75 * .6 * FU36 * .875 * pi * 10 * 20 / 1e3, 'kN')      # Fu de la rueda contada con 490, bajo para 262 BHN
+P_CAL = 200e3 * .059 * (1 - (85 / 130)**2) / (2 * 85); S_T = P_CAL * (130**2 + 85**2) / (130**2 - 85**2); S_CUB = sqrt(S_T**2 + P_CAL**2 + S_T * P_CAL)
+v('Rueda y eje', 'Cubo de la rueda: calado con la interferencia máxima', S_CUB, F36 / 1.5, 'MPa')
 # --- cordones del cabezal
 W45 = .75 * .6 * FEXX * .707 * 4.5; W4 = .75 * .6 * FEXX * .707 * 4.; W5 = .75 * .6 * FEXX * .707 * 5.; q = n.q; qs = n.q / n.gR['nu']
 v('Cordones', 'Pared–alma, media vuelta del Ø236 (contada con Ø220), filete de 4.5', q, min(W45, .75 * .6 * FU * 4.8), 'N/mm')
 v('Cordones', 'Pared–alma: fatiga de la garganta (cat. F)', qs / (.707 * 4.5), fsr('F'), 'MPa'); v('Cordones', 'Pared–alma: fatiga del alma (cat. C)', qs / 4.8, fsr('C'), 'MPa')
 RA = {'M169': ('N4',), 'M170': ('N72',), 'M171': ('N3',), 'M172': ('N71',)}; D = []; CJ = {}
-for var in ('Piston', 'Tensores'):
-    for r in csv.DictReader(open(SC / f'carro/datos-v{19 if var == 'Piston' else 18}/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
+for var in ('Piston',):
+    for r in csv.DictReader(open(SC / f'carro/datos-v20/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
         x = {k: g(r[k]) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}
         if r['barra'] in RA and r['nudo'] in RA[r['barra']]: D.append((var, r['barra'], r['comb'], x))
         if r['barra'] in ('M2', 'M4') and re.match('I-', r['comb']): CJ.setdefault((var, r['barra'], r['nudo']), []).append(x)
@@ -102,8 +108,8 @@ v('Cajón', "Tapa en el extremo de adentro de la brida de la diagonal: fatiga (c
 v('Base del larguero', "Fondo en el extremo de la base de 22.23: fatiga (cat. E')", sb(-t.T_FON), fsr("E'"), 'MPa')
 # --- base del larguero (conducida): M120 y M121 en N11 y N67. La base toma apoyo en el canto de la tapa y del fondo; el alma no se cuenta. Una combinación por vez.
 LG = {}; YC = sum(t.BL_Y) / 2; HB = t.YS - t.YI; EB = (t.LE[1] + t.T_AL - t.Z0) / 1e3      # del eje de la testera a la cara del alma, m
-for var in ('Piston', 'Tensores'):
-    for r in csv.DictReader(open(SC / f'carro/datos-v{19 if var == 'Piston' else 18}/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
+for var in ('Piston',):
+    for r in csv.DictReader(open(SC / f'carro/datos-v20/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
         if (r['barra'], r['nudo']) in (('M120', 'N11'), ('M121', 'N67')): LG.setdefault((var, r['barra']), []).append((r['comb'], {k: g(r[k]) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}))
 def bl(x):                                                        # kN y kN·m a: tira arriba, tira abajo, N/mm máximo arriba y abajo, tracción por bulón
     mz, my = abs(x['Mz']) + abs(x['Vy']) * EB, abs(x['My']) + abs(x['Vz']) * EB; b_ = (t.YS - YC) / HB; N_ = abs(x['N']); c_ = mz / (HB / 1e3)

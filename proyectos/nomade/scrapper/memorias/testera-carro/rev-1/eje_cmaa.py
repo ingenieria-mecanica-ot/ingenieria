@@ -19,7 +19,7 @@ def secciones():           # [(sección, usos CMAA: estático combinado, estáti
     out = []
     for s, d in DD.items():
         A = pi * d * d / 4; kT, kS = n.KFAT[s]; tV = lambda f, e: 4 / 3 * corte(f, s, e) * 1e3 / A; u = [0] * 4; sh = [9e9, 9e9]
-        a, b = (kT, kS) if s == 'cubo' else (kf(kT, 1.5), kf(kS, 1.5, True))      # 3.9 del aro calado ya es factor de fatiga
+        a, b = (kT, kS) if s in ('cubo', 'rodamiento') else (kf(kT, 1.5), kf(kS, 1.5, True))      # 3.9 del aro calado ya es factor de fatiga
         ka = min(3.04 * SU**-.217, 1.); kb = 1.24 * d**-.107 if d <= 51 else 1.51 * d**-.157; se = ka * kb * .753 * min(.5 * SU, 700)
         for f in n.F:
             if not f['mot'] and s in ('punta', 'cambio'): continue      # la punta existe solo del lado del motor
