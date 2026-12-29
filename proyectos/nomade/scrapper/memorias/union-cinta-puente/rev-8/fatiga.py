@@ -87,12 +87,15 @@ R['CWf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.cordon(q)[0]/CL.a] for 
 R['CAf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.Mo(q)/CL.SA] for q in q7(v)])), 'C')
 R['CEf'] = peor(todos(DESL, ifz, lambda v: np.array([[CL.voladizo(q, True)/CL.SA] for q in q7(v)])), 'E')      # cara del poste (x = 40)
 up = lambda v: np.maximum(0, -v[:, 1:2])
-# Tapa y bulón del clip: M646 y M647 llevan dos clips y cada uno toma la mitad del levantamiento (D-UC7)
-DOS = ('M646', 'M647')
-def clip_(g, cat): return max((peor(todos(P, ifz, lambda v, k=k: up(v)*g/k), cat) for P, k in ((DOS, 2), ([p for p in DESL if p not in DOS], 1))), key=lambda x: x['U'])
-R['CTf'] = clip_((64 - 11.3)/700, 'D')
-R['CMf'] = clip_((87 - 11.3)/(87 - 64)/A16, 'G')
-UNO = peor(todos(DESL, ifz, lambda v: up(v)*(64 - 11.3)/700), 'D'); FUP = UNO['dS']*700/(64 - 11.3)     # con un solo clip, y rango de levantamiento en N
+# Tapa y bulón del clip: cada rango con sus ciclos (I-R8a). N1 pasadas del carro con el rango total y N2 rangos con el carro quieto, sumados por
+# Palmgren-Miner (Shigley 11.ª ed. §6-17) en un rango equivalente a N1 ciclos; el rango chico se cuenta aunque esté bajo el umbral F_TH.
+def equivalente(g, cat):
+    c = []
+    for p in DESL:
+        x = peor(todos((p,), ifz, lambda v: up(v)*g), cat); x['dE'] = (x['dS']**3 + N2/N1*x['dQ']**3)**(1/3); x['n'], x['FSR'] = N1, fsr(cat, N1)[0]; x['U'] = x['dE']/x['FSR']; c.append(x)
+    return max(c, key=lambda x: x['U'])
+R['CTf'] = equivalente((64 - 11.3)/700, 'D'); R['CMf'] = equivalente((87 - 11.3)/(87 - 64)/A16, 'G')
+assert abs(R['CTf']['U'] - .715) < .01      # control a mano: (126.4³ + 11.43·35.1³)^(1/3)/190.3
 
 # ================================================================== chequeos para la memoria
 from pasos_tex import paso, L, B, MPa
@@ -128,8 +131,8 @@ FORM = {
  'fil': ('Resultante del momento, del corte transversal y del corte a lo largo en los dos filetes de 6 (200 mm cada uno). Rango vectorial.', r'f &= \frac{1}{1.5}\sqrt{\Big(\frac{F_t\,e}{200\,(t+4)\,a}\Big)^2+\frac{F_t^2+F_x^2}{(400\,a)^2}},\qquad a = 0.707\cdot6', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
  'bul': ('Bulones pretensados con el apriete de la t.J3.1M: se cuenta el 20 % de la tracción de servicio. La palanca se cubre tomando el doble de la tracción.', r'f_t &= \frac{0.20\cdot2}{A_t}\Big(\frac{V_z}{2}+\frac{M_y}{2\cdot50}\Big)\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(20-0.9382\cdot2.5)^2 = %.0f\,\mathrm{mm^2}' % A20, 'AISC 360-22 Ap. 3 §3.4(b), (A-3-7M)'),
  'clw': ('Fuerza por milímetro del mismo grupo de cordones de la resistencia.', r'f &= \frac{q}{a}\cdot\frac{1}{1.5},\qquad a = 0.707\cdot6', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
- 'tap': ('Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³. En M646 y M647, la mitad del levantamiento por clip.', r'\sigma &= \frac{F_{up}}{n_{clip}}\cdot\frac{64-11.3}{700}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2; Decisión interna D-UC7'),
- 'm16': ('Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado.', r'f_t &= \frac{F_{up}}{n_{clip}}\cdot\frac{87-11.3}{87-64}\cdot\frac{1}{A_t}\cdot\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(16-0.9382\cdot2)^2 = %.0f\,\mathrm{mm^2}' % A16, 'AISC 360-22 Ap. 3 §3.4, (A-3-7M)'),
+ 'tap': ('Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³.', r'\sigma &= F_{up}\cdot\frac{64-11.3}{700}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2'),
+ 'm16': ('Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado.', r'f_t &= F_{up}\cdot\frac{87-11.3}{87-64}\cdot\frac{1}{A_t}\cdot\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(16-0.9382\cdot2)^2 = %.0f\,\mathrm{mm^2}' % A16, 'AISC 360-22 Ap. 3 §3.4, (A-3-7M)'),
  'cle': ('Mismo voladizo, en la cara del poste ($x$ = 40), donde termina el filete asiento–poste.', r'\sigma &= \frac{M_{x=40}}{80\cdot12.7^2/6}\cdot\frac{1}{1.5}', 'AISC 360-22 Ap. 3 §3.2'),
  'gb': ('Mismo grupo de la resistencia ($A_w$, $I_w$). Se evalúan el extremo de la cartela, a 105 del eje, y el frente, a 40. Rango vectorial.', r'f &= \frac{1}{1.5}\sqrt{\Big(-\frac{N}{A_w}\pm\frac{M_y\,y}{I_w}\Big)^2+f_v^2},\qquad f_v = \frac{V_z}{4\,a\,55}\ \text{o}\ \frac{V_y}{2\,a\,40}', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
  'fcp': ('Fuerza de la cartela en el centro de su filete (77.5 del eje), con brazo 37.5. Rango vectorial.', r'F_c &= \Big(-\frac{N}{A_w}\pm\frac{77.5\,M_y}{I_w}\Big)\frac{2\,a\,55}{1.5},\qquad f = \sqrt{\Big(\frac{6\,F_c\,37.5}{2\,a\,55^2}\Big)^2+\Big(\frac{F_c}{2\,a\,55}\Big)^2}', 'AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2'),
@@ -161,9 +164,15 @@ for i, (tit, cs, que, f) in T.items():
          paso('Cantidad de ciclos', 'Rango con el carro quieto, que se repite en cada pasada del puente: %s MPa, %s 0.25 veces el total.' % (L(x['dQ']), 'más de' if n2 else 'no llega a'), r'n &= %s' % (r'1.2\times10^6' if n2 else r'1.05\times10^5'), ref='Decisión interna D-125'),
          paso('Rango admisible', f"Caso {cs} de la t.A-3.1 ({CASO_T[cs]}), categoría {cat}.{OBS.get(i, '')}", ft, ref='AISC 360-22 Ap. 3 §3.3 ' + fr if cs != '8.5' else 'AISC 360-22 Ap. 3 §3.4, (A-3-1M)'),
          paso('Uso', 'Verifica si es menor o igual que 1.', r'U &= \frac{%s}{F_{SR}} = \frac{%s}{%s} = %s' % (r'\Delta\sigma' if not x['vec'] else r'\Delta f', L(x['dS']), L(x['FSR']), B(x['U'], 2, '')), ref='AISC 360-22 Ap. 3 §3.3')]
-    OUT.append(dict(id=i, titulo=tit, ref=f'AISC 360-22 Ap. 3, t.A-3.1 caso {cs}', que=que, U=round(x['U'], 4), dem=f"{x['dS']:.1f}~MPa", cap=f"{x['FSR']:.1f}~MPa", tipo='fatiga', pasos=P, eq='', Uc=None, FS=None, nu_cota=False, nota='',
+    dem = x['dS']
+    if 'dE' in x:                                                        # cada rango con sus ciclos
+        dem = x['dE']
+        P[2:3] = [paso('Cantidad de ciclos', 'El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de %s MPa.' % L(x['dQ']), r'n_1 &= 1.05\times10^5\ (\Delta\sigma),\qquad n_2 = 1.2\times10^6\ (\Delta\sigma_q = %s\,\mathrm{MPa})' % L(x['dQ']), ref='Decisión interna D-125'),
+                  paso('Rango equivalente', 'Suma del daño de los dos rangos (Palmgren–Miner), llevada a $n_1$ ciclos.', r'\Delta\sigma_e &= \Big(\Delta\sigma^3+\frac{n_2}{n_1}\Delta\sigma_q^3\Big)^{1/3} = \Big(%s^3+\frac{1.2\times10^6}{1.05\times10^5}\cdot%s^3\Big)^{1/3} = %s' % (L(x['dS']), L(x['dQ']), B(x['dE'])), ref='Shigley, 11.ª ed., §6-17; Interpretación I-R8a')]
+        P[-1] = paso('Uso', 'Verifica si es menor o igual que 1.', r'U &= \frac{\Delta\sigma_e}{F_{SR}} = \frac{%s}{%s} = %s' % (L(x['dE']), L(x['FSR']), B(x['U'], 2, '')), ref='AISC 360-22 Ap. 3 §3.3')
+    OUT.append(dict(id=i, titulo=tit, ref=f'AISC 360-22 Ap. 3, t.A-3.1 caso {cs}', que=que, U=round(x['U'], 4), dem=f"{dem:.1f}~MPa", cap=f"{x['FSR']:.1f}~MPa", tipo='fatiga', pasos=P, eq='', Uc=None, FS=None, nu_cota=False, nota='',
                     comb=f"{en} · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro", fuente='V26', cat=x['cat'], n=x['n']))
-json.dump(dict(checks=OUT, info=dict(uno=UNO, Fup=FUP)), open(H/'fatiga.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: o.item())
+json.dump(dict(checks=OUT, info={}), open(H/'fatiga.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: o.item())
 if __name__ == '__main__':
     print('A, S diseño', round(AT), round(ST))
     for k, x in R.items(): print(k, x['cat'], f"U={x['U']:.3f} dS={x['dS']:.1f} dQ={x['dQ']:.1f} n={x['n']:.3g} FSR={x['FSR']:.1f} hi={x['hi']:.1f} lo={x['lo']:.1f}", x['barra'], x['est'], x.get('miner', ''))

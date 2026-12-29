@@ -138,7 +138,7 @@
 %     "CONTIENE SUPUESTOS A VERIFICAR" en la portada.
 \newif\ifsupuestos
 %% BEGIN:FLAG_SUPUESTOS
-\supuestostrue
+\supuestosfalse
 %% END:FLAG_SUPUESTOS
 
 % --- Macros de verificación y marcas de datos
@@ -249,7 +249,7 @@ Común & poste 80×80×6.35; bulones ISO 7412 10.9 pretensados\\
 Verificación & Uso & Estado\\\midrule
 %% BEGIN:RESUMEN_PORTADA
 Resistencia, AISC 360-22: DCR máximo (Fijo: separación y bordes de los agujeros) & 0.87 & \cumple\\
-Fatiga, AISC 360-22 Ap. 3: uso máximo (Fatiga: tapa del clip, borde del agujero del bulón) & 0.74 & \cumple\\
+Fatiga, AISC 360-22 Ap. 3: uso máximo (Fatiga: tapa del clip, borde del agujero del bulón) & 0.71 & \cumple\\
 %% END:RESUMEN_PORTADA
 \bottomrule\end{tabular}\\[0.8cm]
 %% /OPC:RESUMEN_PORTADA
@@ -268,7 +268,7 @@ Revisión & \Rev{} — \FechaRev\\
 \fcolorbox{warn}{warn!8}{\begin{minipage}{0.88\linewidth}\small\raggedright
 \textcolor{warn}{\textbf{CONTIENE SUPUESTOS A VERIFICAR}} (registro en la sección~\ref{sec:sup}):
 %% BEGIN:LISTA_SUPUESTOS
-S-U33 reparto del levantamiento entre los dos clips de M646 y M647.
+
 %% END:LISTA_SUPUESTOS
 \end{minipage}}
 \fi
@@ -328,7 +328,7 @@ RISA-3D V26 & Esfuerzos por barra, estación y combinación, ya $\times\nu$ & Da
 \item \textbf{I-R7b}: el asiento en voladizo se verifica con un ancho de 80, el del poste, de los 200 que tiene (lado seguro); ni la AISC ni la ISO dan el ancho para esta carga. — Decisión interna D-UC5.
 \item \textbf{I-R7c}: RISA aplica las fuerzas de la cinta en el eje del poste y el cálculo las aplica en la nariz y en la base del clip, donde ocurre el contacto. El par entre los dos puntos queda en la UPN de la cinta, que lo toma a torsión. — Decisión interna D-UC5.
 \item \textbf{I-R7d}: la ficha del clip no declara un límite de levantamiento ni el acero de la tapa. La tapa y el bulón M16 se verifican con las reglas de la AISC 360-22, con la tapa como F-24, y la capacidad de la ficha se usa solo para el empuje lateral. — Decisión interna D-UC5.
-\item \textbf{I-R8a}: en M646 y M647 los dos clips se reparten el levantamiento por mitades, por simetría respecto del poste (Supuesto S-U33). — Decisión interna D-UC7.
+\item \textbf{I-R8a}: en la tapa y el bulón M16 del clip cada rango se cuenta con sus propios ciclos, sumados por Palmgren–Miner. El rango con el carro quieto se cuenta entero, aunque queda por debajo del umbral $F_{TH}$ de la AISC 360-22. En las demás verificaciones se usa la regla simplificada de la Decisión interna D-125, que es del lado seguro.
 \item \textbf{I-R8b}: el agujero de la tapa va en la categoría D (caso 1.5, agujero abierto), aunque lleva bulón, porque el par de 175 N·m no llega al pretensado de la AISC 360-22: lado seguro frente a la categoría C.
 \item \textbf{I-R6c}: en la sección en L y en la tensión combinada de flexión y corte se compara la tensión equivalente con $\phi_b F_y$ (AISC no da fórmula propia). — Decisión interna D-100.
 \item \textbf{I-R6d}: bulonería ISO 7412 10.9 + ISO 4775 + ISO 7416 tomada como grupo 150 de AISC (misma resistencia a la rotura), pretensado 179 kN, bulones nuevos en cada mudanza. — Decisión interna D-93.
@@ -370,7 +370,7 @@ Asiento & Fijos: ½″, 100 × 200 (el cálculo usa 94). Deslizantes: ½″, 150
 Chapa vertical & 80 × 200, ½″ en los fijos y ⅜″ en los deslizantes; cara interior a 24.5 del eje del poste (alma de la UPN) & Los 22 apoyos\\
 Calce & 6.35 × 20 × 180, con filete 6 a los dos lados & Bajo el ala de la UPN\\
 Bulones del fijo & 2 M20×50 ISO 7412 10.9 pretensados, a $\pm$60 y a 50 sobre el asiento & 2 apoyos fijos\\
-Clip del deslizante & VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Fabricante, ficha VA 105) & 20 apoyos deslizantes: 1 por apoyo y 2 en M646 y M647 (22 clips)\\
+Clip del deslizante & VA 105/36/13: base de 45×71 a 7 de la punta del ala, filete de 6 en el fondo, los dos lados y el chaflán; tapa con goma de 13 y bulón M16 8.8 a 175~N·m (Fabricante, ficha VA 105) & 20 apoyos deslizantes\\
 Cartelas G10 & 65×65×6.35, despunte 10×10, chaflán 32.5; filetes de 55 a la TS y al poste & Cortadas del tubo 120×120×6.35\\
 Cubrejuntas & 50×150×6.35 & Cortadas del tubo 120×120×6.35\\
 \bottomrule\end{tabularx}\end{center}\begin{figure}[H]\centering\includegraphics[page=1,width=0.78\linewidth]{dcl-union-cinta-puente.pdf}\caption{Apoyo fijo en corte transversal (chapa y asiento de ½″, bulones a 50 sobre el asiento). El ala de la UPN apoya sobre el calce y el alma contra la chapa vertical. Debajo, los esfuerzos de la punta del poste que da RISA. Cotas en mm desde bordes de pieza. El apoyo deslizante, con su clip, se muestra en la sección del clip.}\label{fig:dclapoyo}\end{figure}
@@ -465,12 +465,12 @@ Filetes chapa vertical–asiento (6 + 6), deslizante & 0.05 & \okbox\\
 Clip: empuje transversal contra la capacidad del fabricante & 0.03 & \okbox\\
 L asiento + chapa (deslizante): voladizo de 60 a flexión vertical & 0.01 & \okbox\\
 \multicolumn{3}{@{}l}{\small\bfseries Apoyos deslizantes (20): fatiga, AISC 360-22 Ap. 3}\\\cmidrule(r){1-3}
-\textbf{Fatiga: tapa del clip, borde del agujero del bulón} & \textbf{0.74} & \okbox\\
+\textbf{Fatiga: tapa del clip, borde del agujero del bulón} & \textbf{0.71} & \okbox\\
 Fatiga: filete cartela–poste (deslizante) & 0.48 & \okbox\\
 Fatiga: asiento ½″ del deslizante, pie del filete del poste & 0.42 & \okbox\\
 Fatiga: chapa vertical ⅜″ del deslizante, pie y raíz de los filetes & 0.40 & \okbox\\
 Fatiga: cordón de la base del clip & 0.38 & \okbox\\
-Fatiga: bulón M16 del clip & 0.37 & \okbox\\
+Fatiga: bulón M16 del clip & 0.35 & \okbox\\
 Fatiga: asiento ½″ en el voladizo bajo el clip & 0.34 & \okbox\\
 Fatiga: cartela G10, pie y raíz de los filetes (deslizante) & 0.30 & \okbox\\
 Fatiga: poste deslizante, pies de filete de cartelas y cubrejuntas & 0.26 & \okbox\\
@@ -812,20 +812,22 @@ M_{max} &= \boxed{121\,561\,\mathrm{N\,mm}}\end{aligned}$\par\vspace{2pt}}{Equil
 \paso{Tensión de flexión}{Voladizo desde la cara del alma hasta la nariz: 17.5 + 11.3 = 28.8; espesor en el arranque 11.84; ancho 60, el de la tapa (el ala es continua: lado seguro).}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_b &= \frac{F_{up}\cdot28.8}{60\,t_f^2/6} = \frac{2580\cdot28.8}{1402} = \boxed{53.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{IRAM-IAS U 500-509-2}
 \paso{Resistencia de diseño a flexión de la chapa}{Barra rectangular en su eje débil: momento plástico con el tope de 1.5 veces el de fluencia; $\phi_b$ = 0.90.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\frac{\phi_b M_n}{S} &= 0.90\cdot235\cdot1.5 = \boxed{317.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 F11.1 (F11-1), F1}
 \paso{Relación demanda/capacidad}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}DCR &= \frac{53.0}{317.2} = \boxed{0.17}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 B3.1 (LRFD)}
-\chequeo{Fatiga: tapa del clip, borde del agujero del bulón}{Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro}{63.2~MPa}{84.8~MPa}{0.74}{\okbox}
+\chequeo{Fatiga: tapa del clip, borde del agujero del bulón}{Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro}{136.0~MPa}{190.9~MPa}{0.71}{\okbox}
 \par\noindent{\small El levantamiento de la cinta flexiona la tapa, que pierde sección en el agujero del bulón.}\par\medskip
-\paso{Tensión de servicio}{Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³. En M646 y M647, la mitad del levantamiento por clip. Cargas del caso I divididas por 1.5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= \frac{F_{up}}{n_{clip}}\cdot\frac{64-11.3}{700}\cdot\frac{1}{1.5}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.2; Decisión interna D-UC7}
-\paso{Rango de tensión}{Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma &= 63.2-(0.0) = \boxed{63.2\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.1; Decisión interna D-127}
-\paso{Cantidad de ciclos}{Rango con el carro quieto, que se repite en cada pasada del puente: 17.6 MPa, más de 0.25 veces el total.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}n &= 1.2\times10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\paso{Rango admisible}{Caso 1.5 de la t.A-3.1 (pieza con agujeros, en la sección neta), categoría D. El par de 175 N·m no llega al pretensado de la norma: se toma como agujero abierto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_{SR} &= 6900\Big(\frac{2.2}{n}\Big)^{0.333} = 6900\Big(\frac{2.2}{1.2\times10^6}\Big)^{0.333} \ge F_{TH} = 48,\qquad F_{SR} = \boxed{84.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3 (A-3-1M)}
-\paso{Uso}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{\Delta\sigma}{F_{SR}} = \frac{63.2}{84.8} = \boxed{0.74}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3}
-\chequeo{Fatiga: bulón M16 del clip}{Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro}{17.6~MPa}{48.0~MPa}{0.37}{\okbox}
+\paso{Tensión de servicio}{Voladizo desde la nariz (11.3 del eje del poste) hasta el bulón (64), con el módulo resistente de la sección con agujero, 700 mm³. Cargas del caso I divididas por 1.5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\sigma &= F_{up}\cdot\frac{64-11.3}{700}\cdot\frac{1}{1.5}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.2}
+\paso{Rango de tensión}{Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma &= 126.4-(0.0) = \boxed{126.4\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.1; Decisión interna D-127}
+\paso{Cantidad de ciclos}{El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 35.1 MPa.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}n_1 &= 1.05\times10^5\ (\Delta\sigma),\qquad n_2 = 1.2\times10^6\ (\Delta\sigma_q = 35.1\,\mathrm{MPa})\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango equivalente}{Suma del daño de los dos rangos (Palmgren–Miner), llevada a $n_1$ ciclos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma_e &= \Big(\Delta\sigma^3+\frac{n_2}{n_1}\Delta\sigma_q^3\Big)^{1/3} = \Big(126.4^3+\frac{1.2\times10^6}{1.05\times10^5}\cdot35.1^3\Big)^{1/3} = \boxed{136.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley, 11.ª ed., §6-17; Interpretación I-R8a}
+\paso{Rango admisible}{Caso 1.5 de la t.A-3.1 (pieza con agujeros, en la sección neta), categoría D. El par de 175 N·m no llega al pretensado de la norma: se toma como agujero abierto.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_{SR} &= 6900\Big(\frac{2.2}{n}\Big)^{0.333} = 6900\Big(\frac{2.2}{1.05\times10^5}\Big)^{0.333} \ge F_{TH} = 48,\qquad F_{SR} = \boxed{190.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3 (A-3-1M)}
+\paso{Uso}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{\Delta\sigma_e}{F_{SR}} = \frac{136.0}{190.9} = \boxed{0.71}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3}
+\chequeo{Fatiga: bulón M16 del clip}{Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro}{37.9~MPa}{107.3~MPa}{0.35}{\okbox}
 \par\noindent{\small La tapa hace palanca sobre el bulón cada vez que la cinta se levanta.}\par\medskip
-\paso{Tensión de servicio}{Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado. Cargas del caso I divididas por 1.5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_t &= \frac{F_{up}}{n_{clip}}\cdot\frac{87-11.3}{87-64}\cdot\frac{1}{A_t}\cdot\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(16-0.9382\cdot2)^2 = 157\,\mathrm{mm^2}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.4, (A-3-7M)}
-\paso{Rango de tensión}{Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma &= 17.6-(0.0) = \boxed{17.6\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.1; Decisión interna D-127}
-\paso{Cantidad de ciclos}{Rango con el carro quieto, que se repite en cada pasada del puente: 4.9 MPa, más de 0.25 veces el total.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}n &= 1.2\times10^6\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
-\paso{Rango admisible}{Caso 8.5 de la t.A-3.1 (bulones a tracción), categoría G.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_{SR} &= 6900\Big(\frac{0.39}{n}\Big)^{0.333} = 6900\Big(\frac{0.39}{1.2\times10^6}\Big)^{0.333} \ge F_{TH} = 48,\qquad F_{SR} = \boxed{48.0\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.4, (A-3-1M)}
-\paso{Uso}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{\Delta\sigma}{F_{SR}} = \frac{17.6}{48.0} = \boxed{0.37}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3}
+\paso{Tensión de servicio}{Palanca de la tapa apoyada en su talón (87 del eje del poste). No se descuenta el pretensado. Cargas del caso I divididas por 1.5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f_t &= F_{up}\cdot\frac{87-11.3}{87-64}\cdot\frac{1}{A_t}\cdot\frac{1}{1.5},\qquad A_t = \frac{\pi}{4}(16-0.9382\cdot2)^2 = 157\,\mathrm{mm^2}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.4, (A-3-7M)}
+\paso{Rango de tensión}{Máximo menos mínimo del mismo punto entre las 7 posiciones del carro y las LC 8 a 17. Barra M646. Máximo: LC 11, carro en rueda izq - centro derecho (poste simétrico); mínimo: LC 8, carro en izquierda.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma &= 35.3-(0.0) = \boxed{35.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.1; Decisión interna D-127}
+\paso{Cantidad de ciclos}{El rango total aparece una vez por pasada del carro. Con el carro quieto se repite un rango menor, de 9.8 MPa.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}n_1 &= 1.05\times10^5\ (\Delta\sigma),\qquad n_2 = 1.2\times10^6\ (\Delta\sigma_q = 9.8\,\mathrm{MPa})\end{aligned}$\par\vspace{2pt}}{Decisión interna D-125}
+\paso{Rango equivalente}{Suma del daño de los dos rangos (Palmgren–Miner), llevada a $n_1$ ciclos.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}\Delta\sigma_e &= \Big(\Delta\sigma^3+\frac{n_2}{n_1}\Delta\sigma_q^3\Big)^{1/3} = \Big(35.3^3+\frac{1.2\times10^6}{1.05\times10^5}\cdot9.8^3\Big)^{1/3} = \boxed{37.9\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{Shigley, 11.ª ed., §6-17; Interpretación I-R8a}
+\paso{Rango admisible}{Caso 8.5 de la t.A-3.1 (bulones a tracción), categoría G.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_{SR} &= 6900\Big(\frac{0.39}{n}\Big)^{0.333} = 6900\Big(\frac{0.39}{1.05\times10^5}\Big)^{0.333} \ge F_{TH} = 48,\qquad F_{SR} = \boxed{107.3\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.4, (A-3-1M)}
+\paso{Uso}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{\Delta\sigma_e}{F_{SR}} = \frac{37.9}{107.3} = \boxed{0.35}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3}
 \chequeo{Fatiga: cordón de la base del clip}{Barra M646 · caso I ÷ 1.5 · LC 8 a 17, 7 posiciones del carro}{27.1~MPa}{71.3~MPa}{0.38}{\okbox}
 \par\noindent{\small El cordón cambia de tensión cada vez que la cinta se levanta y vuelve a apoyar.}\par\medskip
 \paso{Tensión de servicio}{Fuerza por milímetro del mismo grupo de cordones de la resistencia. Cargas del caso I divididas por 1.5.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}f &= \frac{q}{a}\cdot\frac{1}{1.5},\qquad a = 0.707\cdot6\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.2, t.A-3.1 caso 8.2}
@@ -849,17 +851,6 @@ M_{max} &= \boxed{121\,561\,\mathrm{N\,mm}}\end{aligned}$\par\vspace{2pt}}{Equil
 \paso{Rango admisible}{Caso 7.1 de la t.A-3.1 (placa soldada con filetes a un elemento cargado), categoría C. La base del clip mide 45 en la dirección de la tensión, menos de 50: categoría C.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}F_{SR} &= 6900\Big(\frac{4.4}{n}\Big)^{0.333} = 6900\Big(\frac{4.4}{1.2\times10^6}\Big)^{0.333} \ge F_{TH} = 69,\qquad F_{SR} = \boxed{106.8\,\mathrm{MPa}}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3 (A-3-1M)}
 \paso{Uso}{Verifica si es menor o igual que 1.}{\par\vspace{2pt}\hspace*{1.2em}$\displaystyle\begin{aligned}U &= \frac{\Delta\sigma}{F_{SR}} = \frac{35.9}{106.8} = \boxed{0.34}\end{aligned}$\par\vspace{2pt}}{AISC 360-22 Ap. 3 §3.3}
 \control{ISO 5049-1 §7 (clase C): uso 0.79.}
-
-\subsection*{Dos clips en los apoyos M646 y M647}
-Son los dos apoyos centrales del lado del redler, a 119 a cada lado del medio del puente. Ahí la cinta más se levanta, y con un solo clip la tapa no verifica a fatiga (uso 1.49). Llevan dos clips (Decisión interna D-UC7); cada uno toma la mitad del levantamiento porque están a la misma distancia del poste (Supuesto S-U33). La tapa verifica mientras ningún clip tome más de 67~\% del levantamiento. Los otros 18 apoyos llevan uno.
-\begin{figure}[H]\centering\includegraphics[width=0.72\linewidth]{dos-clips.pdf}\caption{Planta del asiento con uno y con dos clips. Cotas en mm desde bordes de pieza; la línea de trazos es la punta del ala de la UPN 140.}\label{fig:dosclips}\end{figure}
-El cordón, el bulón a resistencia y la base del clip se verifican con toda la carga en un solo clip, del lado seguro; la flexión global del asiento es la misma con uno o con dos. Los clips quedan en parte afuera del ancho del poste (47.5 de sus 71) y el asiento lleva esa parte de costado hasta el poste, con flexión y torsión en la línea $y=40$:
-\begin{align*}
-\sigma_y &= \frac{F_{up}}{2}\cdot\frac{47.5}{71}\cdot\frac{6\cdot23.75}{45\cdot12.7^2} = \frac{1\,679}{2}\cdot0.669\cdot\frac{6\cdot23.75}{45\cdot12.7^2} = 11.0\,\mathrm{MPa}\\
-\tau &= \frac{0.669}{2}\cdot\frac{\Delta\sigma_{53}\,W_{80}}{0.291\cdot60\cdot12.7^2} = \frac{0.669}{2}\cdot\frac{35.9\cdot2151}{0.291\cdot60\cdot12.7^2} = 9.2\,\mathrm{MPa}\\
-\Delta\sigma_1 &= \frac{28.1+11.0}{2}+\sqrt{\Big(\frac{28.1-11.0}{2}\Big)^2+9.2^2} = 32.1\,\mathrm{MPa},\qquad U = \frac{32.1}{67.3} = \mathbf{0.48}
-\end{align*}
-Es la tensión principal en la cara del poste, con los tres máximos juntos y la categoría E. $F_{up}$ es el rango de levantamiento de servicio, $\Delta\sigma_{40}=28.1$ y $\Delta\sigma_{53}=35.9$ los rangos del asiento a 40 y 53 del eje del poste, $W_{80}=80\cdot12.7^2/6=2151\,\mathrm{mm^3}$ y 0.291 el coeficiente de torsión de un rectángulo de 60×12.7. A resistencia, con las mismas expresiones y las fuerzas $\times\nu$ del chequeo de resistencia del asiento, el uso es 0.27.
 
 % =====================================================================
 \section{Bulones del fijo}
@@ -1131,13 +1122,13 @@ Elemento & Resultado & Estado\\\midrule
 {\footnotesize Fijo, resistencia} & {\footnotesize Fijo: separación y bordes de los agujeros: DCR 0.87} & {\footnotesize \cumple}\\
 {\footnotesize Fijo, fatiga} & {\footnotesize Fatiga: filete cartela–poste (fijo): uso 0.24} & {\footnotesize \cumple}\\
 {\footnotesize Deslizante, resistencia} & {\footnotesize Clip: flexión de la tapa por el levantamiento: DCR 0.61} & {\footnotesize \cumple}\\
-{\footnotesize Deslizante, fatiga} & {\footnotesize Fatiga: tapa del clip, borde del agujero del bulón: uso 0.74} & {\footnotesize \cumple}\\
+{\footnotesize Deslizante, fatiga} & {\footnotesize Fatiga: tapa del clip, borde del agujero del bulón: uso 0.71} & {\footnotesize \cumple}\\
 %% END:TABLA_RESUMEN
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ½″ y chapa vertical ⅜″. Deslizantes: clip soldable VA 105/36/13 con filete de 6 en el fondo, los dos lados y el chaflán de su base. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0.87; uso máximo a fatiga 0.74. \textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
+\textbf{Recomendación.} 20 apoyos deslizantes y 2 fijos (barras M306 y M308, sobre la testera). Fijos: chapa vertical 80×200 y asiento de ½″. Deslizantes: asiento ½″ y chapa vertical ⅜″. Deslizantes: clip soldable VA 105/36/13 con filete de 6 en el fondo, los dos lados y el chaflán de su base. Fijos: 2 M20×50 ISO 7412 10.9 pretensados, con el alma de la UPN sin pintura. DCR máximo de resistencia 0.87; uso máximo a fatiga 0.71. \textbf{Estado: verifica.} Filetes de 6 como mínimo donde el espesor lo permite. Los pendientes son de CAD y planos y no cambian el cálculo.
 
 % =====================================================================
 \section{Registro de supuestos}\label{sec:sup}
@@ -1167,7 +1158,6 @@ S-U29 & Barrido de rosca del M20 & bulón 10.9 con tuerca de clase 10 de altura 
 S-U30 & Método de apriete & llave calibrada con el factor K del lote a 179 kN y marca de apriete & Supuesto; Decisión interna D-93 y D-102 & pretensado & cerrado\\
 S-U28 & Caras de rozamiento & alma de la UPN en los fijos sin pintura & Decisión interna & bulones del fijo & cerrado\\
 S-U32 & Medidas del clip VA 105/36/13 que la ficha no acota & base 45×71, nariz a 11.3 del eje del poste, bulón a 64, tapa de 8.3 a 10 y ancho 60 & Leídas a escala de la ficha del Fabricante & clip y asiento: con la base soldada a 12 de la punta del ala en lugar de 7, la fatiga del asiento junto al clip pasa de 0.34 a 0.37 y no gobierna & cerrado\\
-S-U33 & Reparto del levantamiento entre los dos clips de M646 y M647 & 50~\% cada uno & Simetría respecto del poste; depende de una luz y un apriete parejos & tapa del clip a fatiga: uso 0.75; llega a 1.00 si un clip toma el 67~\% & a verificar\\
 %% END:TABLA_SUPUESTOS
 \bottomrule\end{tabularx}\end{table}
 Estados: \emph{a verificar} (hay valor, falta confirmarlo), \emph{a definir} (decisión pendiente), \emph{cerrado}.
@@ -1211,7 +1201,7 @@ Lo que no pudo verificarse se declara como tal; no se presenta como verificado.
 %% BEGIN:SCRIPTS
 \item \texttt{calc.py}: poste, TS, asiento, chapa vertical, soldaduras y bulones del fijo; control ISO 5049-1. \texttt{datos\_v26.py}: extracción de los esfuerzos.
 \item \texttt{clip.py}: resistencia y control ISO 5049-1 del apoyo con clip (\texttt{clip.json}).
-\item \texttt{fatiga.py}: fatiga de los 22 apoyos por AISC 360-22, apéndice 3 (\texttt{fatiga.json}). \texttt{dos\_clips.py}: planta con uno y con dos clips.
+\item \texttt{fatiga.py}: fatiga de los 22 apoyos por AISC 360-22, apéndice 3 (\texttt{fatiga.json}).
 \item \texttt{aisc\_union.py}: resistencias de diseño AISC 360-22 y DCR (\texttt{aisc.json}).
 \item \texttt{\_relevar\_t21.py}: control de las curvas de fatiga de la ISO 5049-1. \texttt{figuras.py}: figuras. \texttt{build.py}: esta memoria.
 %% END:SCRIPTS

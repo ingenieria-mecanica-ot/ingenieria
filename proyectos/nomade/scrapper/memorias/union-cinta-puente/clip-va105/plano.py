@@ -32,21 +32,16 @@ pl = [rect(-50, -100, 100, 100, 'chapa vista'), "\\draw[dashed] (-40,-40) rectan
     ch(35.5, 42.5, -40, -66, '7'), ch(87.5, 100, -35.5, -76.5, '12.5'), ch(42.5, 87.5, -36, -88, '45'), ch(-50, 100, -100, -24, '150'), cv(-100, 100, -50, -14, '200'),
     cv(35.5, 100, 87.5, 24, '64.5'), cv(-35.5, 35.5, 87.5, 24, '71'), cv(-100, -35.5, 87.5, 24, '64.5'),
     "\\node[font=\\scriptsize,anchor=south] at (35.5,108) {punta del ala de la UPN 140};", rot(75, 35.5, 122, 112, 'filete de cateto 6 (línea gruesa):\\\\fondo, dos lados y chaflán;\\\\sin cordón hacia el ala'), rot(5, 80, -10, 118, 'calce 20×180', 'south'), rot(-30, 95, -58, 112, 'chapa vertical', 'south')]
-def clip_planta(d): return [l for l in ("\\draw[line width=2pt] (46.5,%s)--(87.5,%s)--(87.5,%s)--(61.5,%s)--(48,%s);" % (d+35.5, d+35.5, d-35.5, d-35.5, d-13.5),
-    "\\draw[chapa vista,fill=gray!25] (42.5,%s)--(42.5,%s)--(46.5,%s)--(87.5,%s)--(87.5,%s)--(61.5,%s)--cycle;" % (d-4.5, d+30, d+35.5, d+35.5, d-35.5, d-35.5),
-    "\\draw (67,%s) circle (8);" % d, "\\draw[dashed] (11.3,%s) rectangle (46,%s);" % (d-30, d+30))]
-pl2 = pl[:5] + clip_planta(52) + clip_planta(-52) + [ch(35.5, 42.5, -87.5, -24, '7'), ch(87.5, 100, -87.5, -24, '12.5')] + [
-    cv(a, b, 87.5, 24, t) for a, b, t in ((87.5, 100, '12.5'), (16.5, 87.5, '71'), (-16.5, 16.5, '33'), (-87.5, -16.5, '71'), (-100, -87.5, '12.5'))] + ["\\node[font=\\scriptsize,anchor=south] at (35.5,108) {punta del ala};"]
 T = lambda c, e=.05: f"\\begin{{tikzpicture}}[x={e}cm,y={e}cm]" + '\n'.join(c) + "\\end{tikzpicture}"
 tex = r"""\documentclass[10pt]{article}\usepackage[a4paper,landscape,margin=1cm]{geometry}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[spanish,es-noshorthands]{babel}
 \usepackage{newunicodechar}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{Ø}{\O}\usepackage{shigley-tikz,booktabs}\usetikzlibrary{decorations.pathmorphing}\pagestyle{empty}\parindent0pt
-\begin{document}\textbf{\large Unión cinta--puente: apoyo deslizante con clip VA 105/36/13} \hfill 29 dic 2026 · 20 apoyos por puente, 22 clips · medidas en mm\par\smallskip
+\begin{document}\textbf{\large Unión cinta--puente: apoyo deslizante con clip VA 105/36/13} \hfill 29 dic 2026 · 20 apoyos por puente · medidas en mm\par\smallskip
 \begin{minipage}[t]{.49\linewidth}\textbf{HOY} (grapa), corte\par """ + T(hoy) + r"\par\medskip\textbf{NUEVO} (clip), corte\par " + T(nue) + r"""\end{minipage}\hfill
-\begin{minipage}[t]{.5\linewidth}\begin{minipage}[t]{.55\linewidth}\textbf{NUEVO}, planta: 18 apoyos\par """ + T([l for l in pl if 'línea gruesa' not in l], .036) + r"""\end{minipage}\hfill\begin{minipage}[t]{.43\linewidth}\textbf{NUEVO}, planta: M646 y M647\par """ + T(pl2, .036) + r"""\end{minipage}\par\medskip\footnotesize
+\begin{minipage}[t]{.5\linewidth}\textbf{NUEVO}, planta del asiento\par """ + T(pl, .042) + r"""\par\medskip\footnotesize
 \begin{tabular}{@{}lll@{}}\toprule Pieza & Hoy & Nuevo\\\midrule
 Asiento AHM & 150×200×6.35 con Ø22 & 150×200×12.7 sin agujero\\ Poste CUCM & largo 197.3 & largo 190.95 (igual al CUCF)\\ Grapa AHG & 80×64×12.7 & se elimina\\ Suplemento AHS & 63.5×80×19.05 & se elimina\\
-M20×70, tuerca, 2 arandelas & 1 juego & se elimina\\ Clip VA 105/36/13 & --- & 1 (2 en M646 y M647), con M16 8.8 a 175 N·m\\\bottomrule\end{tabular}\par\smallskip
-Línea gruesa: filete de cateto 6 en el fondo, los dos lados y el chaflán, sin cordón hacia el ala.\par M646 y M647: los dos apoyos centrales del lado del redler, a 119 a cada lado del medio del puente. Los dos clips van con la misma orientación.\par Sin cambio: calce AHC, chapa vertical, cartelas, refuerzos y los 2 apoyos fijos. Chapas F-24. Clip según la ficha del fabricante: luz de 7, goma 13 y garganta 4 como mínimo; la forma sin cota, a escala de la ficha.\end{minipage}\end{document}"""
+M20×70, tuerca, 2 arandelas & 1 juego & se elimina\\ Clip VA 105/36/13 & --- & 1, con M16 8.8 a 175 N·m\\\bottomrule\end{tabular}\par\smallskip
+Sin cambio: calce AHC, chapa vertical, cartelas, refuerzos y los 2 apoyos fijos. Chapas F-24. Clip según la ficha del fabricante: luz de 7, goma 13 y garganta 4 como mínimo; la forma sin cota, a escala de la ficha.\end{minipage}\end{document}"""
 open('plano-clip.tex', 'w', encoding='utf-8').write(tex)
 r = subprocess.run(['pdflatex', '-interaction=nonstopmode', 'plano-clip.tex'], capture_output=True, text=True, errors='replace')
 print([l for l in r.stdout.split('\n') if l.startswith('!') or 'Output' in l])
