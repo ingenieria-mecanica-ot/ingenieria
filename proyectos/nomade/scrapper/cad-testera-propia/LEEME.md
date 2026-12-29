@@ -1,0 +1,76 @@
+# Testera propia del carro: paquete para dibujarla en SolidWorks
+
+Geometría cerrada por Fede (29 dic 2026, D-CR44). **No apta para fabricar** hasta cerrar la lista «Por definir» del artefacto https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV. El modelo se dibuja nativo con las reglas de `solidworks-estructural/skills/relevar-estructura/reglas.md`; los STEP son para medir y controlar, no para insertar como pieza final (salvo lo comercial).
+
+## Qué hay
+| Archivo | Para qué |
+|---|---|
+| `piezas.csv` | Las 37 piezas distintas: código propuesto, subensamble, material, cantidad por testera, caja, volumen, peso y centro de gravedad de la primera |
+| `posiciones.csv` | Centro de gravedad de cada pieza repetida, en cada testera |
+| `testera-propia-step.zip` | Un STEP por pieza en su posición, las dos testeras armadas, el rodamiento SKF 22216 y el Lentax KL2 |
+| `piezas.py` | Genera todo desde `memorias/testera-carro/rev-1/testera.py`, que es la fuente de las medidas |
+
+Los planos acotados y la tabla de soldaduras están en el artefacto.
+
+## Coordenadas
+Milímetros. `x` a lo largo de la testera, con 0 en el centro. `y` vertical, con 0 en el eje de las ruedas. `z` transversal, con 750 en el centro del riel; el motor va hacia `+z`. Es el mismo sistema del CAD V8 del carro, en la testera de `z = +750` (Motriz). La Libre es la «conducida» de los archivos: se arma igual y se gira 180° alrededor de la vertical para ir a `z = -750`.
+
+La cara de arriba de las bridas queda a 172.95 del eje de las ruedas, como en el V8, y las bridas siguen a ±612.5 y ±1103.3. El carro no sube ni baja.
+
+## Árbol (`carro/ARBOL-CAD.md`)
+Reemplaza el contenido de `10.04.02 - Testera`, con dos configuraciones: Motriz y Libre.
+
+| Subensamble | Por testera | Piezas |
+|---|---|---|
+| `10.04.02.01 - Cajón` | 1 | TT16 a TT29 y BR1-UT1, UT2 y UT3. Dos configuraciones: cambian alma del lado del motor, fondo, pared de afuera, diafragmas de ±612.5 y base del larguero |
+| `10.04.02.02 - Antivuelco` | 2 | TT30, TT31 y 2 × TT32 |
+| `10.04.02.03 - Soporte Motor` | 2, solo Motriz | TT33, TT34, 2 × TT35 y 2 × TT36. **El conjunto soldado es de mano derecha e izquierda** (uno es espejo del otro); las chapas sueltas son las mismas |
+| `10.04.02.04 - Rueda y Accionamiento` | 2 | RU1, EJ1 o EJ2, chavetas, casquillos, alojamientos, tapas y lo comercial. El KL2 va solo en la Motriz, girado 180° en la segunda rueda |
+
+Salen del CAD: rueda y eje DEMAG DRS 200, Lentax F2T3, separadores TE1 y TE2 y las chapas TT1 a TT15. Los códigos nuevos arrancan en TT16 para no repetir ninguno; son una propuesta y el hilo de SolidWorks puede cambiarlos.
+
+## Qué cambia respecto del V8 en piezas que se conservan
+- **BR1-UT2:** pasa de 22.225 a 28.6 de espesor. Contorno y agujeros no cambian, y la cara de arriba queda donde está.
+- **BR1-UT3:** es una pieza nueva de 22.23 × 220 × 220. Conserva los 4 M16 a ±82 y ±58. La cara donde apoya el larguero queda 1.55 más adentro que en el V8: revisar el largo del larguero en UC-02.
+
+## Roscas y agujeros
+Los STEP traen la rosca como agujero liso. Se hacen con el Asistente para taladro, en ISO.
+
+| En el STEP | Es | Dónde |
+|---|---|---|
+| Ø6.8 | M8 × 25 | Canto de las paredes laterales |
+| Ø8.5 | M10 | Cubo de la rueda, 4 de 25 de profundidad para el extractor; tapa de cabecera, 2 pasantes a 60 entre sí, para el tope (D-TR69) |
+| Ø10.2 | M12 pasante | Paredes laterales, 6 en Ø186 |
+| Ø14 | M16 pasante, salvo en los ejes: M16 × 35 | Barra roscada de la garra, pared TT17, base del larguero y puntas de los ejes |
+| Ø9, Ø13.5 y Ø18 | Paso de M8, M12 y M16 | |
+
+## Ajustes
+| Pieza | Superficie | Ajuste |
+|---|---|---|
+| Eje | Ø80, asiento del rodamiento | n6 |
+| Eje | Ø85, asiento de la rueda | p6 |
+| Eje | Ø90 y Ø60 | h9 |
+| Eje | Ø50, eje hueco del KL2 | h6 (agujero H7) |
+| Eje y rueda | Chaveteros | P9 |
+| Rueda | Agujero Ø85 | H7 |
+| Alojamiento | Ø140 / Ø110 / Ø160 exterior | H7 / H8 / h7 |
+| Pared lateral | Ø160 | H7, mecanizado con las dos paredes ya soldadas |
+
+**SUPUESTO S-CR48:** radios de 1.5 en los cambios de diámetro del eje. El STEP no los trae; van en el modelo.
+
+## Comerciales
+| Pieza | Cantidad en el carro | CAD |
+|---|---|---|
+| Lentax KL2 90 L, patas, H1a | 2 | En el zip, sin freno. Con freno, la cola del motor queda a 649 del eje de la rueda, no a 589: reservar 60 más. Al importarlo, comprobar que el agujero mida Ø50: el archivo puede venir en otra unidad |
+| Rodamiento SKF 22216 E, juego C3 | 8 | En el zip |
+| Retén SKF 90X110X10 HMSA10 RG | 10 | Lo baja Fede de SKF. Mientras tanto, el cuerpo simple del zip |
+| Anillo Seeger DIN 471, 80 × 2.5 | 6 | Toolbox |
+| Bulones | Lista del artefacto | Toolbox maestra |
+
+## Controles antes de darlo por terminado
+1. Volumen de cada pieza contra `piezas.csv`: diferencia de hasta 0.5 %. Más que eso se explica (radios de esquina, roscas, radios del eje).
+2. Peso sin bulones, rodamientos ni KL2, con 7850 kg/m³: 318.5 kg la motriz y 294.1 kg la conducida.
+3. Interferencias: ninguna, salvo las de rosca. Luz de 4 entre el soporte y la tapa Ø222.
+4. Posición de cada pieza contra `posiciones.csv`.
+5. Las esquinas libres llevan el radio de la regla BUL-6. No va radio donde hay cordón. Si un radio se acerca a un agujero, avisar al hilo de la testera.
+6. Si algo no cierra, no se cambia la medida: se avisa. Cualquier cambio de chapa, bulón o cordón necesita su cuenta.

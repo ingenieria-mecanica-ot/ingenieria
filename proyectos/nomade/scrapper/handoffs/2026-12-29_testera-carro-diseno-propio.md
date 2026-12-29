@@ -107,3 +107,9 @@ Reemplaza la chapa plegada. Dos chapas F-24 de 12.7 soldadas en L, horizontal de
 - **Fuerza sobre el eje hueco:** 9.5 kN en servicio y 12.8 kN patinando, contra 18.8 del catálogo.
 - **Revisión independiente:** bloqueaba por los nervios a ras del borde (sin lugar para el cordón de afuera) y por el alto del nervio en la primera fila de patas (0.82). Corregidos los dos; esa fila da 0.70 y los M16 de las patas, 0.73. El revisor controló la rigidez con un FEA propio: la fuerza en el eje da menos, 9.5 a 10.0 kN. Ese FEA es solo control de la revisión.
 - **Sin cuantificar:** efecto palanca en los M16 de las patas.
+
+## Paso a SolidWorks (29 dic, 14:31 ART)
+Fede: «Deja todo preparado para pasarselo al hilo de Solidworks y que haga todo el dibujo en solidworks el mismo». El paquete está en `cad-testera-propia/` (guía, 37 piezas con código, material, peso y posición, y los STEP). Los 37 STEP se releyeron contra `piezas.csv` sin diferencias.
+- Comerciales: retén SKF 90X110X10 HMSA10 RG (10 en el carro; ficha SKF leída), rodamiento SKF 22216 E C3 (8), anillo DIN 471 80 × 2.5 (6).
+- Corregido en `testera.py`: los 2 M10 de la tapa de cabecera llevaban agujero de Ø10.2; van con Ø8.5.
+- El soporte del reductor es de mano derecha e izquierda; las chapas sueltas son las mismas.
