@@ -88,3 +88,12 @@ Reemplaza lo de arriba sobre el soporte unido a la garra y los 9.8 kN.
 - **Del hilo del carro:** nada pendiente para el cajón. UC-01 a UC-03 esperan la geometría final de esta testera.
 - **Carro (UC-02):** la brida del larguero va contra una base de 22.23 con M16 × 40; la cara queda 1.55 mm más adentro que en el CAD V8.
 - **Traslación depende de esta testera** para fijar la garra: pierna de 12.7 × 150, 2 M16 a 130 uno sobre otro, centro a 900 mm del eje de la rueda.
+
+## Soporte del reductor alrededor de la tapa (D-CR42, 29 dic)
+Reemplaza el soporte de brazo a 760 del centro. Es una sola chapa F-24 de 12.7 plegada en L (desarrollo aproximado de 531), con 4 M16 roscados en la pared de 19.05 y las 4 patas del KL2 sobre la cara horizontal.
+
+- **Arrastra:** KL2 30 mm más afuera y eje motriz 30 más largo (450.8), fondo de 6.35 × 2300, pared lateral de 372, diafragmas de punta corridos y, en el alma de afuera de la motriz, 4 agujeros Ø18 por rueda, a ±140 y ±55 del eje, en lugar de los de 660 y 860.
+- **Fuerza sobre el eje hueco:** 8.8 kN en servicio y 11.9 kN patinando, contra 18.8 del catálogo.
+- **Revisión independiente:** no bloquea. Se corrigieron el par repartido entre las filas de patas, el corrimiento horizontal del eje por la tracción, la chapa horizontal corrida 25 mm, el par sobre la pared y la flexión de la pared fuera de su plano. Ninguna fila pasa de 0.80; soporte, 0.73.
+- **Peso:** testera motriz de 363.8 a 327.4 kg.
+- **Pendiente:** repetir `calculo.py` con RISA V19 del carro (vigente desde el 29 dic 12:32 ART; las cuentas usan V18); S-CR58, S-CR59, S-CR61 y S-CR62; acceso de llave (27 mm) a los 2 bulones del lado del motor.
