@@ -1,0 +1,55 @@
+# Un M20 que aprieta dos placas de 12.7 mm. Medio modelo (DY = 0 en y = 0). Unidades mm, N, MPa. Contacto en tres zonas; el pretensado es un enfriamiento de la cana, calibrado hasta dar 179 kN.
+import json
+DEBUT(LANG='EN', PAR_LOT='NON')
+FI, MU, TOPE = 179000.0, 0.30, 0.30          # pretensado (N), friccion y desplazamiento impuesto en corte (mm)
+M0 = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
+M0 = DEFI_GROUP(reuse=M0, MAILLAGE=M0, CREA_GROUP_NO=(_F(TOUT_GROUP_MA='OUI'), _F(NOM='EJE_X', OPTION='PLAN', POINT=(0.0, 0.0, 0.0), VECT_NORMALE=(1.0, 0.0, 0.0), PRECISION=1e-4), _F(NOM='CARAS', UNION=('C_APOYO', 'T_APOYO', 'I_APOYO', 'I_JUNTA', 'S_JUNTA', 'S_APOYO')), _F(NOM='EJE', DIFFE=('EJE_X', 'CARAS'))))
+M0 = MODI_MAILLAGE(reuse=M0, MAILLAGE=M0, ORIE_PEAU=(_F(GROUP_MA_PEAU=('C_APOYO', 'T_APOYO', 'I_APOYO', 'I_JUNTA', 'S_JUNTA', 'S_APOYO')),))
+# Resortes de 0.1 N/mm por nodo en la placa de arriba y en la cabeza: solo evitan una matriz singular antes de que cierre el contacto
+M0 = CREA_MAILLAGE(MAILLAGE=M0, CREA_POI1=(_F(NOM_GROUP_MA='RES_S', GROUP_NO='S_BORDE'), _F(NOM_GROUP_MA='RES_B', GROUP_NO='C_APOYO')))
+MO = AFFE_MODELE(MAILLAGE=M0, AFFE=(_F(GROUP_MA=('TUERCA', 'CANA', 'CABEZA', 'PL_INF', 'PL_SUP', 'SIM', 'C_APOYO', 'T_APOYO', 'I_APOYO', 'I_JUNTA', 'S_JUNTA', 'S_APOYO', 'S_BORDE', 'I_BORDE'), PHENOMENE='MECANIQUE', MODELISATION='3D'), _F(GROUP_MA=('RES_S', 'RES_B'), PHENOMENE='MECANIQUE', MODELISATION='DIS_T')))
+CE = AFFE_CARA_ELEM(MODELE=MO, DISCRET=_F(GROUP_MA=('RES_S', 'RES_B'), CARA='K_T_D_N', VALE=(0.1, 0.1, 0.1)))
+AC = DEFI_MATERIAU(ELAS=_F(E=200000.0, NU=0.3, ALPHA=0.0)); CA = DEFI_MATERIAU(ELAS=_F(E=200000.0, NU=0.3, ALPHA=1.2e-5))
+SIM = AFFE_CHAR_CINE(MODELE=MO, MECA_IMPO=_F(GROUP_NO='SIM', DY=0.0))
+EJE = AFFE_CHAR_CINE(MODELE=MO, MECA_IMPO=_F(GROUP_NO='EJE', DX=0.0))
+PIE = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_NO='I_BORDE', DZ=0.0))
+AREA = 3.141592653589793 / 2 * (15.0**2 - 11.0**2)       # medio anillo de apoyo. La traccion entra ahi, en las dos placas, sin flexionarlas: es la hipotesis de Shigley
+TIRA = AFFE_CHAR_MECA(MODELE=MO, FORCE_FACE=(_F(GROUP_MA='S_APOYO', FZ=FI / 2 / AREA), _F(GROUP_MA='I_APOYO', FZ=-FI / 2 / AREA)))
+CORTE = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=(_F(GROUP_NO='I_BORDE', DX=0.0), _F(GROUP_NO='S_BORDE', DX=1.0)))
+ZS = (('I_JUNTA', 'S_JUNTA'), ('C_APOYO', 'S_APOYO'), ('T_APOYO', 'I_APOYO'))
+CON = DEFI_CONTACT(MODELE=MO, FORMULATION='CONTINUE', ALGO_RESO_CONT='NEWTON', ALGO_RESO_GEOM='NEWTON', ZONE=[_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=e, CONTACT_INIT='OUI') for m, e in ZS])
+# La friccion entra recien en el corte: en el pretensado y la traccion no hay deslizamiento de conjunto, y con friccion el calculo oscila entre pegado y deslizando.
+# Friccion penalizada: 1e5 N/mm3 cede 0.001 mm con 100 MPa de roce
+FRI = DEFI_CONTACT(MODELE=MO, FORMULATION='CONTINUE', FROTTEMENT='COULOMB', ALGO_RESO_CONT='NEWTON', ALGO_RESO_GEOM='NEWTON', ALGO_RESO_FROT='NEWTON', RESI_FROT=1e-3,
+                   ZONE=[_F(GROUP_MA_MAIT=m, GROUP_MA_ESCL=e, CONTACT_INIT='INTERPENETRE', COULOMB=MU, SEUIL_INIT=50.0, ALGO_FROT='PENALISATION', COEF_PENA_FROT=1.0e5) for m, e in ZS])
+def material(dT):
+    ev = CREA_RESU(OPERATION='AFFE', TYPE_RESU='EVOL_THER', AFFE=(_F(NOM_CHAM='TEMP', CHAM_GD=CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=M0, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=0.0)), INST=0.0),
+                                                                 _F(NOM_CHAM='TEMP', CHAM_GD=CREA_CHAMP(TYPE_CHAM='NOEU_TEMP_R', OPERATION='AFFE', MAILLAGE=M0, AFFE=_F(TOUT='OUI', NOM_CMP='TEMP', VALE=-dT)), INST=1.0)))
+    return AFFE_MATERIAU(MAILLAGE=M0, AFFE=(_F(TOUT='OUI', MATER=AC), _F(GROUP_MA='CANA', MATER=CA)), AFFE_VARC=_F(NOM_VARC='TEMP', TOUT='OUI', EVOL=ev, VALE_REF=0.0, PROL_DROITE='CONSTANT'))
+def lista(a, b, n):
+    return DEFI_LIST_INST(METHODE='MANUEL', DEFI_LIST=_F(LIST_INST=DEFI_LIST_REEL(DEBUT=a, INTERVALLE=_F(JUSQU_A=b, NOMBRE=n))), ECHEC=_F(EVENEMENT='ERREUR', ACTION='DECOUPE', SUBD_METHODE='MANUEL', SUBD_PAS=4, SUBD_NIVEAU=4))
+COM = dict(MODELE=MO, CARA_ELEM=CE, COMPORTEMENT=_F(RELATION='ELAS'), NEWTON=_F(REAC_ITER=1), CONVERGENCE=_F(ITER_GLOB_MAXI=40, RESI_GLOB_RELA=1e-6), SOLVEUR=_F(METHODE='MUMPS', NPREC=9))
+def fuerzas(R):
+    """Resultantes en las superficies de contacto, modelo entero (x 2): suma de fuerzas nodales de cada cara."""
+    R = CALC_CHAMP(reuse=R, RESULTAT=R, FORCE='FORC_NODA', TOUT_ORDRE='OUI'); o = []
+    for k in R.getIndexes():
+        f = R.getField('FORC_NODA', k); d = dict(t=R.getTime(k))
+        for g in ('C_APOYO', 'T_APOYO', 'S_JUNTA', 'I_JUNTA', 'S_BORDE', 'I_BORDE'):
+            for c in ('DX', 'DZ'): d[g + '.' + c] = 2 * sum(f.getValuesWithDescription(c, [g])[0])
+        o.append(d)
+    return R, o
+SAL = {}
+dT = 560.0
+for v in (0, 1):                             # todo elastico y sin holguras: la fuerza es proporcional al enfriamiento; la segunda pasada comprueba
+    CM = material(dT)
+    PRE = STAT_NON_LINE(CONTACT=CON, CHAM_MATER=CM, EXCIT=(_F(CHARGE=SIM), _F(CHARGE=EJE), _F(CHARGE=PIE)), INCREMENT=_F(LIST_INST=lista(0.0, 1.0, 1)), **COM)
+    PRE, o = fuerzas(PRE); SAL['pre%d' % v] = dict(dT=dT, r=o); dT *= FI / abs(o[-1]['C_APOYO.DZ'])
+    json.dump(SAL, open('fuerzas.json', 'w'))
+RT = DEFI_FONCTION(NOM_PARA='INST', VALE=(1.0, 0.0, 2.0, 0.5, 3.0, 1.0, 4.0, 1.75), PROL_GAUCHE='CONSTANT', PROL_DROITE='CONSTANT')
+TR = STAT_NON_LINE(CONTACT=CON, CHAM_MATER=CM, ETAT_INIT=_F(EVOL_NOLI=PRE), EXCIT=(_F(CHARGE=SIM), _F(CHARGE=EJE), _F(CHARGE=PIE), _F(CHARGE=TIRA, FONC_MULT=RT)), INCREMENT=_F(LIST_INST=lista(1.0, 4.0, 6)), **COM)
+TR, SAL['traccion'] = fuerzas(TR); json.dump(SAL, open('fuerzas.json', 'w'))
+RC = DEFI_FONCTION(NOM_PARA='INST', VALE=(1.0, 0.0, 2.0, TOPE), PROL_GAUCHE='CONSTANT', PROL_DROITE='CONSTANT')
+SH = STAT_NON_LINE(CONTACT=FRI, CHAM_MATER=CM, ETAT_INIT=_F(EVOL_NOLI=PRE), EXCIT=(_F(CHARGE=SIM), _F(CHARGE=PIE), _F(CHARGE=CORTE, FONC_MULT=RC, TYPE_CHARGE='DIDI')), INCREMENT=_F(LIST_INST=lista(1.0, 2.0, 15)), **COM)
+SH, SAL['corte'] = fuerzas(SH); json.dump(SAL, open('fuerzas.json', 'w'))
+IMPR_RESU(FORMAT='MED', UNITE=80, RESU=(_F(RESULTAT=TR, NOM_CHAM='DEPL'), _F(RESULTAT=SH, NOM_CHAM='DEPL')))
+FIN()
