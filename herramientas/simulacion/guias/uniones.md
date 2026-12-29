@@ -1,6 +1,6 @@
 # FEA de uniones soldadas y abulonadas
 
-Complementa la skill `verificacion-analitica`: primero la norma, después esto. **Estado: a verificar.** Falta el piloto contra una unión ya resuelta con IDEA StatiCa (ver `README.md`, Pendientes). Hasta entonces no se usa en una memoria.
+Complementa la skill `verificacion-uniones`: primero la norma, después esto. **Estado: a verificar.** Falta el piloto contra una unión ya resuelta con IDEA StatiCa (ver `README.md`, Pendientes). Hasta entonces no se usa en una memoria.
 
 Las reglas, los límites y las figuras de una unión están en el plugin `fea-uniones`. Esta guía queda para el modelado en Code_Aster.
 

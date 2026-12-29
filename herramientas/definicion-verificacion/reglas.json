@@ -1,12 +1,12 @@
 {
  "titulo": "Verificación analítica de uniones y piezas: forma de trabajo",
- "fecha": "28 dic 2026",
+ "fecha": "29 dic 2026",
  "que": "Del modelo de RISA a las conclusiones: cómo se dimensiona y se verifica cada unión y cada pieza, y cómo se escribe la memoria.",
  "idea": "El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni cordón llega a SolidWorks sin su cuenta.",
  "celdas": [
   [
    "Reglas cerradas",
-   "62 vigentes. Tus respuestas ya están adentro.",
+   "64 vigentes. Tus respuestas ya están adentro.",
    "ok"
   ],
   [
@@ -16,7 +16,7 @@
   ],
   [
    "Dónde viven",
-   "En la skill verificacion-analitica del plugin ingenieria. Reemplaza a verificacion-uniones.",
+   "En dos skills del plugin ingenieria: verificacion-uniones y verificacion-piezas. Ejes y mecanismos, en calculo-mecanismos.",
    "ok"
   ]
  ],
@@ -618,57 +618,8 @@
    "dim": "Primero se alarga el apoyo. Si no alcanza, nervio en el alma. Lo último es cambiar el perfil."
   },
   {
-   "id": "mecanica",
-   "g": "Pieza",
-   "t": "Eje, chaveta, rodamiento y rueda",
-   "e": "falta",
-   "rec": "Pieza que gira o transmite par.",
-   "rep": "Diagrama de momentos y par del eje. El par pasa por la chaveta; la carga radial, por los rodamientos.",
-   "c": [
-    [
-     1,
-     "Eje",
-     "Resistencia en cada escalón y en el chavetero",
-     "Norma del equipo; Shigley",
-     "—"
-    ],
-    [
-     1,
-     "Eje",
-     "Fatiga con flexión giratoria",
-     "Norma del equipo; Shigley",
-     "—"
-    ],
-    [
-     2,
-     "Chaveta",
-     "Corte y aplastamiento en eje y cubo",
-     "Norma del equipo; Shigley",
-     "—"
-    ],
-    [
-     3,
-     "Rodamiento",
-     "Vida y carga estática",
-     "Catálogo del fabricante",
-     "—"
-    ],
-    [
-     4,
-     "Rueda",
-     "Presión sobre el riel",
-     "Norma del equipo",
-     "—"
-    ]
-   ],
-   "fat": "Con otra lógica: cada vuelta del eje es un ciclo.",
-   "ej": "Testera del carro del redler, en revisión.",
-   "ojo": "La norma la fija cada equipo. En la testera del carro es CMAA 70.",
-   "dim": "Todavía sin procedimiento. Shigley queda como guía común."
-  },
-  {
    "id": "base",
-   "g": "Pieza",
+   "g": "Unión",
    "t": "Placa base y anclajes",
    "e": "falta",
    "rec": "Una columna apoya en hormigón.",
@@ -888,10 +839,10 @@
      "28 dic, tus respuestas"
     ],
     [
-     "ok",
-     "Cada equipo fija la norma de sus ejes y mecanismos. Shigley es la guía común.",
-     "La testera del carro será el primer ejemplo.",
-     "28 dic; D-CR24 y D-CR25"
+     "fede",
+     "Ejes y mecanismos van con su propia skill, calculo-mecanismos.",
+     "Usan otra norma y otra forma de calcular. Uniones, piezas y mecanismos se separaron en tres.",
+     "Fede, 29 dic"
     ],
     [
      "ok",
@@ -1126,6 +1077,18 @@
      "La unión desarmada lleva una vista 3D separada, sacada del STEP, y al lado un cuerpo libre en 2D por pieza.",
      "La 3D sirve para reconocer; la 2D, para controlar fuerzas.",
      "28 dic, tus respuestas"
+    ],
+    [
+     "fede",
+     "Los esfuerzos internos se dibujan solo en una cara cortada: se corta la pieza y se mira adentro. Rojo, fuerza de afuera; azul, esfuerzo interno.",
+     "Una flecha de N, V o M sobre la pieza entera se confunde con una carga.",
+     "Fede, 29 dic; Shigley 11 SI, 3-1 y 3-2"
+    ],
+    [
+     "fede",
+     "Todo filete se dibuja en todas las vistas donde existe. Lo cortado va rayado.",
+     "Un filete que no se ve en el esquema se olvida en la cuenta y en el plano.",
+     "Fede, 29 dic"
     ]
    ]
   }
@@ -1299,7 +1262,7 @@
   [
    "Rueda, eje y rodamientos",
    "Testera del carro (D-CR24 y D-CR25)",
-   "Ya eligió normas para ese equipo. Sirve de primer ejemplo",
+   "Tiene su propia skill, calculo-mecanismos, y su propia página",
    "RES-8"
   ],
   [
@@ -1628,5 +1591,18 @@
    ]
   ],
   "cierre": "Con la propuesta, RISA queda entre 2 y 8 % por debajo de la memoria, por las esquinas vivas: un 0.80 de RISA es cerca de 0.86 real. El peso propio de los tubos baja hasta 5 %, y se compensa en la densidad del material."
+ },
+ "tensiones": {
+  "fuente": "Shigley, 11.ª edición SI",
+  "r": [
+   "Primero se corta la pieza. En la cara cortada están N, V, M y T; de ahí sale la tensión de cada punto.",
+   "Por N: σ = N/A, igual en toda la sección.",
+   "Por M: σ = M·y/I (3-24), cero en el medio y máxima en los bordes, tracción de un lado y compresión del otro.",
+   "Por V: τ = V·Q/(I·b) (3-31), máxima a media altura y cero arriba y abajo. En un redondo macizo, 4V/3A (tabla 3-2).",
+   "Por T: τ = 16T/πd³ en un redondo macizo (3-37); τ = T/(2·Am·t) en un tubo cerrado de pared fina (3-45).",
+   "En cada punto se suman las σ entre sí y las τ entre sí, con su signo. Nunca σ con τ.",
+   "Círculo de Mohr: centro σ/2 y radio √((σ/2)² + τ²). Tensiones principales, centro más y menos radio (3-13); corte máximo, el radio (3-14).",
+   "Von Mises: √(σ² + 3τ²) (5-15). Es la que se compara con la fluencia en un material dúctil."
+  ]
  }
 }
