@@ -1,6 +1,6 @@
 # FEA de uniones soldadas y abulonadas
 
-Complementa la skill `verificacion-uniones`: primero la norma, después esto. **Estado: a verificar.** Falta el piloto contra una unión ya resuelta con IDEA StatiCa (ver `README.md`, Pendientes). Hasta entonces no se usa en una memoria.
+Complementa la skill `verificacion-analitica`: primero la norma, después esto. **Estado: a verificar.** Falta el piloto contra una unión ya resuelta con IDEA StatiCa (ver `README.md`, Pendientes). Hasta entonces no se usa en una memoria.
 
 ## Soldadura de filete
 1. El cordón es un sólido aparte, con su cateto real.

@@ -1,6 +1,6 @@
 # Reparto de fuerzas por tipo de unión
 
-Rev. 1 · 22 dic 2026. Complemento de la skill `verificacion-uniones` (paso 3 y paso 4).
+Rev. 1 · 22 dic 2026. Complemento de la skill `verificacion-analitica` (paso 3 y paso 4).
 
 Cómo leer esta tabla: cada tipo dice **quién lleva qué**. Las citas indican dónde está escrito; antes de aplicar la regla en una memoria se abre el texto y se lee (skill `lectura-normas`).
 
@@ -24,7 +24,7 @@ Fuentes: ANSI/AISC 360-22; AISC Steel Construction Manual, 15.ª ed. (2017), cit
 | **Barra comprimida terminada a tope** (cordón o columna) | Extremos mecanizados en contacto | La compresión pasa por contacto. Columnas: conectores suficientes para mantener las partes en su lugar. Otras barras comprimidas: la cubrejunta y sus conectores mantienen las partes alineadas y resisten el menor de (1) una tracción igual al 50 % de la compresión requerida, o (2) el momento y el corte de una carga transversal del 2 % de la compresión requerida, aplicada en el empalme con la barra articulada. Además, la tracción que den las combinaciones | AISC 360-22 J1.4 y su nota **[L]**; Manual 13-17 (empalmes de cordón de reticulado) **[L]**; aplastamiento J7 **[N]** |
 | **Grupo de bulones con excentricidad en su plano** | La fuerza no pasa por el baricentro del grupo | Corte directo repartido igual entre bulones, más corte por momento proporcional a la distancia al baricentro (método elástico, ec. 7-2 a 7-8). Alternativa menos conservadora: centro instantáneo de rotación | Manual 7-6 a 7-10 **[L]** |
 | **Grupo de bulones con excentricidad normal a su plano** (ménsula) | El momento separa las chapas | Corte igual por bulón; el momento da tracción arriba del eje neutro y compresión por contacto abajo. Caso I: eje neutro fuera del baricentro, bloque comprimido de ancho $8t_f$. Caso II: eje neutro en el baricentro, más simple y conservador. Los bulones traccionados llevan además el efecto palanca | Manual 7-10 a 7-12 **[L]**; palanca 9-10 **[P]** |
-| **Riostra o diagonal con cartela a viga y columna** | Cartela en la esquina entre dos barras | Método de la fuerza uniforme, con $\theta$ medido desde la columna: $\alpha - \beta\tan\theta = e_b\tan\theta - e_c$ para que no haya momento en las interfaces; $V_c = \beta P/r$, $H_c = e_c P/r$, $V_b = e_b P/r$, $H_b = \alpha P/r$, $r = \sqrt{(\alpha+e_c)^2+(\beta+e_b)^2}$. Unión existente: el borde más rígido lleva el momento, $M_b = V_b(\alpha - \bar{\alpha})$ o $M_c = H_c(\beta - \bar{\beta})$; si son igual de rígidos, se reparte minimizando excentricidades. Un solo borde soldado: caso especial 3. Cordón de la cartela: el mayor entre el pico y 1,25 veces el promedio. Ejemplo resuelto: `ejemplo-nudo-cartelas.md` | Manual 13-3 a 13-11, ec. 13-1 a 13-24 **[L]** |
+| **Riostra o diagonal con cartela a viga y columna** | Cartela en la esquina entre dos barras | Método de la fuerza uniforme, con $\theta$ medido desde la columna: $\alpha - \beta\tan\theta = e_b\tan\theta - e_c$ para que no haya momento en las interfaces; $V_c = \beta P/r$, $H_c = e_c P/r$, $V_b = e_b P/r$, $H_b = \alpha P/r$, $r = \sqrt{(\alpha+e_c)^2+(\beta+e_b)^2}$. Unión existente: el borde más rígido lleva el momento, $M_b = V_b(\alpha - \bar{\alpha})$ o $M_c = H_c(\beta - \bar{\beta})$; si son igual de rígidos, se reparte minimizando excentricidades. Un solo borde soldado: caso especial 3. Cordón de la cartela: el mayor entre el pico y 1.25 veces el promedio. Ejemplo resuelto: `ejemplo-nudo-cartelas.md` | Manual 13-3 a 13-11, ec. 13-1 a 13-24 **[L]** |
 | **Nudo de reticulado (barras de alma al cordón)** | Diagonales y montantes llegan a un cordón que pasa | Si los ejes concurren, solo fuerzas axiales. Si no concurren, la excentricidad da un momento que se considera en el cordón. La excepción que permite ignorar la excentricidad en extremos de ángulos (J1.7) es para carga estática | Manual 13-13 y 13-14 **[L]** |
 | **Nudo de tubos (HSS)** | Tubos soldados entre sí, sin cartela | Capítulo K y Design Guide 24. Barras de alma con fuerza axial solamente. La excentricidad se ignora entre −55 % y +25 % de la altura del cordón | Manual 13-17 **[L]**; 360-22 K y DG 24 **[P]** en esta fecha |
 | **Apoyo de reticulado** | Extremo del reticulado sobre columna | Si los ejes no concurren, el momento de excentricidad se reparte por rigidez entre columna, cordón y diagonal; con columna mucho más rígida, columna y unión cartela–columna se diseñan con toda la excentricidad. Fuerzas concentradas en ala y alma: J10 | Manual 13-15 **[L]** |
@@ -59,9 +59,9 @@ $\theta$: ángulo de la diagonal; $\gamma$: inclinación del montante respecto d
 - Tracción: fluencia en área bruta y rotura en área neta efectiva; el ancho efectivo lo limita la sección de Whitmore, que se abre a 30° desde el inicio de la junta y no pasa de un borde libre (Manual 9-3 **[L]**).
 - Axial, corte y momento en su plano a la vez: interacción plástica (Manual 9-4, ec. 9-1 **[L]**):
 
-$$\frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right)^4 \le 1{,}0$$
+$$\frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right)^4 \le 1.0$$
 
-  Con $V_r/V_c \le 0{,}40$ se puede omitir el término de corte. El Manual indica que la teoría de vigas con criterio de primera fluencia subestima la resistencia de los elementos de unión (9-3 **[L]**).
+  Con $V_r/V_c \le 0.40$ se puede omitir el término de corte. El Manual indica que la teoría de vigas con criterio de primera fluencia subestima la resistencia de los elementos de unión (9-3 **[L]**).
 - Corte, bloque de corte y compresión: J4.2, J4.3 y J4.4 (Manual 9-5 y 9-6 **[L]**).
 - Chapa cargada fuera de su plano, palanca, ductilidad rotacional y rellenos: Manual 9-10 a 9-19 **[P]**. Leer antes de aplicar.
 
@@ -81,9 +81,9 @@ $$\frac{M_r}{M_c} + \left(\frac{P_r}{P_c}\right)^2 + \left(\frac{V_r}{V_c}\right
 
 Reporte de IDEA «UP SUPERIOR» (21 nov 2026, AISC 360-22 LRFD). Sirve de ejemplo de los pasos 1 a 4; no reemplaza la memoria.
 
-1. **Piezas**: dos tramos de riel HEB 120 (LA, LB); cubrejunta del alma BPJ (chapas SP6 y SP7, 6 M20); llave entre columnas (chapa de 12,7 mm entre dos de 6,4 mm, 20 M20); columnas, travesaños y diagonales con sus cartelas.
+1. **Piezas**: dos tramos de riel HEB 120 (LA, LB); cubrejunta del alma BPJ (chapas SP6 y SP7, 6 M20); llave entre columnas (chapa de 12.7 mm entre dos de 6.4 mm, 20 M20); columnas, travesaños y diagonales con sus cartelas.
 2. **Interfaces del riel**: contacto a tope HEB–HEB; BPJ–alma de cada tramo; llave–columnas.
 3. **Tipos**: el riel es un cordón comprimido terminado a tope con empalme solo de alma. La llave une las columnas, no el riel.
 4. **Reparto**: compresión del riel por contacto; cubrejunta con el mínimo de J1.4(b) y con el corte y el momento que cruzan la junta (empalme de corte). En el modelo estructural las columnas de las dos mitades no están unidas entre sí: por la llave no pasa ninguna fuerza del análisis. Le corresponde una carga mínima (fila «Unión sin carga definida por el análisis»), a aprobar por el responsable.
 
-Comprobación con IDEA: los 6 bulones de la BPJ llevan entre 25,7 y 46,8 kN de corte cada uno (uso al deslizamiento hasta 79,5 %); los 20 de la llave, entre 0,8 y 9,1 kN (uso hasta 15,1 %). El riel cruza por su cubrejunta, no por la llave. Un cálculo que asigne a la llave los esfuerzos del riel no representa esta unión.
+Comprobación con IDEA: los 6 bulones de la BPJ llevan entre 25.7 y 46.8 kN de corte cada uno (uso al deslizamiento hasta 79.5 %); los 20 de la llave, entre 0.8 y 9.1 kN (uso hasta 15.1 %). El riel cruza por su cubrejunta, no por la llave. Un cálculo que asigne a la llave los esfuerzos del riel no representa esta unión.

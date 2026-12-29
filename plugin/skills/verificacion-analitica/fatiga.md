@@ -1,6 +1,6 @@
 # Fatiga de uniones: procedimiento
 
-Rev. 0 · 22 dic 2026. Complemento de la skill `verificacion-uniones`. Se usa **después** de cerrar la resistencia.
+Rev. 0 · 22 dic 2026. Complemento de la skill `verificacion-analitica`. Se usa **después** de cerrar la resistencia.
 
 Qué norma rige la fatiga, y si otra va como control, lo fija el `CLAUDE.md` del subproyecto. Acá está el procedimiento y cómo lo pide cada norma. Lecturas: ANSI/AISC 360-22, Apéndice 3 con las figuras de la tabla A-3.1; ISO 5049-1:1994 §7.
 
@@ -36,9 +36,9 @@ El tramo corrido casi no penaliza; penalizan los extremos.
 | Se compara | $\sigma_{max}$ con $\sigma_D(\kappa)$ | $\Delta\sigma$ con $F_{SR}$ |
 | Mínimo | $\kappa = \sigma_{min}/\sigma_{max}$ | Resta; con cambio de signo, suma de módulos |
 | Ciclos | Clase A hasta $2\cdot10^5$, B hasta $6\cdot10^5$, C por encima | $n_{SR}$ en la fórmula |
-| Tope | — | Tensión máxima $\le 0{,}66\,F_y$ |
+| Tope | — | Tensión máxima $\le 0.66\,F_y$ |
 
-$$F_{SR} = 6900\left(\frac{C_f}{n_{SR}}\right)^{0{,}333} \ge F_{TH} \quad \text{(A-3-1M)} \qquad F_{SR} = 690\left(\frac{1{,}5}{n_{SR}}\right)^{0{,}167} \ge 55\ \text{MPa} \quad \text{(A-3-2M, categoría F)}$$
+$$F_{SR} = 6900\left(\frac{C_f}{n_{SR}}\right)^{0.333} \ge F_{TH} \quad \text{(A-3-1M)} \qquad F_{SR} = 690\left(\frac{1.5}{n_{SR}}\right)^{0.167} \ge 55\ \text{MPa} \quad \text{(A-3-2M, categoría F)}$$
 
 En AISC, si $\Delta\sigma < F_{TH}$ no hace falta seguir.
 

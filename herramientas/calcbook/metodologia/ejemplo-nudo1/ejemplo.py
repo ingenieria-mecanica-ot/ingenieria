@@ -1,4 +1,4 @@
-"""Ejemplo de la skill verificacion-uniones: Nudo 1 (nudo inferior intermedio del puente, NS-2), cartela G8 de la
+"""Ejemplo de la skill verificacion-analitica: Nudo 1 (nudo inferior intermedio del puente, NS-2), cartela G8 de la
 diagonal izquierda. Demanda: reporte de IDEA StatiCa «NUDO 1» (20 nov 2026), combinación LE8, DIzq = +84,0 kN
 (tracción), para comparar con los resultados de IDEA. AISC 360-22 LRFD. Imprime cada paso.
 Uso: python3 ejemplo.py   (desde cualquier carpeta)"""

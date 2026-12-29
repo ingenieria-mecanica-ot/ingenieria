@@ -17,11 +17,11 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente: barras, nudos y uniones | **V23** (22 dic): V22 con el refuerzo 80×80 en la posición del CAD (D-129) | Drive `10.03-Scrapper\RISA\V23_Tensores` y `V23_Piston` |
-| Traslación: vías, ruedas, motores, topes y garras | **V26** (28 dic, D-TR70) | Drive `10.03-Scrapper\RISA\V26\V26_Tensores` y `V26_Piston`; extraídas en `memorias/_cargas-v26/` |
-| Carro del redler solo | **V15** (23 dic): V14 con 18 nudos de la testera a su altura real (D-CR10) | Drive `10.04-Carro Redler\RISA`; `carro/datos-v15/` |
+| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V26`; `memorias/_cargas-v26/RESULTADOS.md` |
+| Traslación: vías, ruedas, motores, topes y garras | **V26** (D-TR70); memorias ya emitidas con V26 | Igual que la anterior |
+| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.03-Scrapper\RISA\V26\V16_Tensores` y `V16_Piston` |
 
-   El puente no se volvió a correr con el cambio de la V15.
+   Pendiente: reemitir las memorias con V26 y V16. El refuerzo 80×80 del carro de tensores (M490) da 1.03; el de pistones verifica.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). En la unión cinta–puente la fatiga sigue con la ISO (D-92).
 6. **Materiales:** chapas y perfiles laminados F-24; piezas roscadas F-36 (IRAM-IAS U 500-42); tubos con costura TE-20 (IRAM-IAS U 500-2592; Fy 220 en cuadrado y rectangular, 200 en circular; D-119), con espesor de diseño 0,93·t; electrodo E70 (D-94). La estructura del carro no se galvaniza (D-CR14).
 7. **Bulones del puente:** M20 10.9 ISO 7412, tuerca ISO 7414 y arandela ISO 7416 (D-CR17). Largos: ×45 en las bridas a la testera, ×50 en el empalme del riel y ×60 pasantes (D-114). Los largos 45 y 50 no figuran en la tabla de ISO 7412: se piden especiales (D-137). Pretensado de 179 kN en uniones con fatiga (D-126).

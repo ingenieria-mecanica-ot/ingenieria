@@ -72,9 +72,10 @@ Estas normas definen **cómo se trabaja**: formatos, orden de análisis, estilos
 6.3. Primero la verificación analítica completa por norma. Después, si corresponde, FEA o CFD.
 6.4. Si la norma da curvas o tablas, el entregable incluye el gráfico con los puntos verificados marcados.
 6.5. Siempre: chequeo de orden de magnitud y coherencia física.
-6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-uniones`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
+6.6. Toda unión se verifica en todos sus modos de falla aplicables; en uniones roscadas, siempre el barrido de rosca. Una unión que no verifica no se produce. Antes de calcular se arma la ficha de la unión (piezas, interfaces, unión tipo de la norma o manual y reparto de fuerzas con control de equilibrio) con el procedimiento de la skill `verificacion-analitica`; la cadena de verificación termina en la pieza que recibe la fuerza, no en el conector. El reparto elegido vale para todas las piezas de la unión y cada una cierra su cuerpo libre. La fatiga se verifica después de cerrar la resistencia, con el procedimiento `fatiga.md` de la misma skill.
 6.7. Comparación de alternativas: primero lo técnico, después lo económico (make or buy). Lo que no verifica no pasa a la comparación de costos.
 6.8. **Esfuerzos: los del modelo estructural del proyecto, tal como los reporta el software.** No se arman modelos paralelos propios (cargas móviles, vigas continuas, superposiciones, reconstrucciones) para completar o corregir esos esfuerzos. Si falta una posición de carga, una combinación o una sección de reporte, se declara y se pide la corrida al responsable. FEA o CFD solo si hace falta, después del analítico (§6.3) y con el acuerdo del responsable.
+6.9. **Orden del diseño.** RISA-3D (ejes, cargas y perfiles) → cálculo analítico, que dimensiona chapas, espesores, bulones y cordones → SolidWorks → control con IDEA StatiCa en todas las uniones y con FEA solo donde haga falta → comparación y conclusiones. Un diseño nuevo se dimensiona hasta uso 0,80, a resistencia y a fatiga. Ninguna chapa, bulón ni cordón pasa al CAD sin su cuenta. Los factores se aplican una sola vez y se informa el factor de seguridad global. Detalle en la skill `verificacion-analitica` (`reglas.md`).
 
 ## 7. Memorias técnicas
 
@@ -190,6 +191,7 @@ Al cierre de cada tarea se informan las skills y herramientas usadas, las que co
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| 2.0 (agregado) | 28 dic 2026 | §6.9: orden del diseño, el cálculo dimensiona antes del CAD (Fede, 28 dic). La skill `verificacion-uniones` pasa a llamarse `verificacion-analitica` y suma piezas, dimensionado y factores. |
 | 2.0 (agregado) | 28 dic 2026 | §2.5: el separador decimal es el punto, en todo; reemplaza la coma (Fede, 28 dic). |
 | 2.0 (agregado) | 25 dic 2026 | §7.12: los cambios de piezas se proponen al final de la memoria, con alternativas (Fede, 25 dic). §9.6: qué es actualizar un artefacto (Fede, 20 dic). |
 | 2.0 (agregado) | 24 dic 2026 | §11.1: prohibido fijar componentes con «Fix»; siempre relaciones de posición. Pedido de Fede (24 dic). |
