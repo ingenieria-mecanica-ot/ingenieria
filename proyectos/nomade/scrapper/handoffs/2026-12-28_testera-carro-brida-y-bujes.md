@@ -99,3 +99,8 @@ Fede: el eje escalonado va bien encaminado, pero la ranura para el montaje no es
 - **F2T3:** el agujero está rebajado a Ø60 en el medio y solo apoya 68 mm en cada punta: una chaveta sola da 0.98; irían dos. Eje propio (chavetero girado y largo) sin dibujar. Sobresale 580 mm, unos 640 con freno.
 - **Compra:** `memorias/testera-carro/COMPRAR-TESTERA.md` (MH-2520, cabezal equivalente, proveedores y qué pedir).
 - Sin revisión independiente de este ajuste. Falta que Fede elija el motor.
+
+### Casos con partes de FORVIS (29 dic, 01:09 h)
+
+- Fede pidió los dos casos: testera comprada entera, o cabezal comprado con viga nuestra. La cotización incluye motores y reductores, sin marca ni modelo. Respondió «Okey genial» a la propuesta del KL2: se sigue con ese motor en la testera propia.
+- Resultado en `memorias/testera-carro/COMPRAR-TESTERA.md` §5; texto para mandar en `PEDIDO-FORVIS.md`. Falta: respuesta de FORVIS y precio.

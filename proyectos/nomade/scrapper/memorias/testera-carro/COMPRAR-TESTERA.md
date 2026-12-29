@@ -19,12 +19,7 @@ Relevamiento, no es una selección cerrada. Carga por rueda usada: 49.2 kN sin �
 - El riel es una barra □57.15 mm, no un ASCE: la garganta y la carga sobre cabeza plana las tiene que confirmar FORVIS.
 
 ## 3. Qué pedirle a FORVIS
-1. Plano de la MH-2520 con distancia entre ruedas, diámetro y largo total.
-2. Carga admisible por rueda sobre barra □57.15 mm, clase CMAA y dureza (se necesitan 5 017 kg).
-3. Ancho de garganta.
-4. Motorreductor, freno y velocidad (20 m/min), y cuántas ruedas motrices.
-5. Sección del cajón y si aceptan nuestras bridas y la garra antivuelco.
-6. Precio del cabezal motriz y del conducido sueltos, con la misma rueda.
+El texto completo está en `PEDIDO-FORVIS.md`.
 
 ## 4. Otros proveedores (páginas leídas el 29 dic; ninguno publica tabla de cargas)
 | Proveedor | Qué dice su página | Contacto |
@@ -37,9 +32,21 @@ Relevamiento, no es una selección cerrada. Carga por rueda usada: 49.2 kN sin �
 
 **Catálogo claro, pero importado:** Donati (Italia), grupo rueda DGT Ø200: 72 kN por rueda, garganta 60 mm normal y 70 mm máxima; la barra de 57.15 entra. Uso 0.68 sobre la carga máxima, sin la verificación de su catálogo. No se encontró distribuidor argentino.
 
-## 5. Las tres opciones
-| | MH-2520 entera | Cabezal FORVIS | Propia |
+## 5. Los tres caminos (`numeros_forvis.py`, `forvis_3d.py`, `lamina_forvis.py`)
+PRELIMINAR, sin revisión independiente. Cabezal Ø200: medidas interpoladas (S-CR44). Esfuerzos de RISA V15; el momento de la viga es la reacción de la rueda por la distancia a la brida.
+
+| | 1. MH-2520 entera | 2. Cabezal Ø200 y viga nuestra | 3. Testera propia |
 |---|---|---|---|
-| Rueda | Ø200 (inferido) | Ø250 normalizado | Ø200, 262 BHN |
-| Cambia el carro | Las uniones con el cajón de FORVIS | Posición de ruedas y RISA | No |
-| Falta | Carga, garganta, plano | Garganta, precio | Fatiga de cordones, planos, revisión |
+| Altura del carro | Sube unos 54 mm, o se acortan las 8 patas | Igual | Igual |
+| Brida de la diagonal | Entra 133 mm (de 1103 a 970) | Entra 133 mm | Igual |
+| RISA | Correr de nuevo | Correr de nuevo | No |
+| Viga | De FORVIS, sin memoria | Cajón de hoy, acortado: 0.44 | 0.58 |
+| Unión nueva | 4 placas de apoyo | Además, junta de 8 M16 8.8 (0.28) con placa de 19 | — |
+| Del centro de la rueda a la punta del motor | unos 820 mm (la tabla da el motor más grande) | unos 820 mm | unos 350 mm |
+| Motor y reductor | Marca desconocida | Marca desconocida | Lentax KL2 |
+
+- **Con el Ø250 normalizado (caso 2):** la junta queda en x = 1050, la brida de la diagonal en 930, la viga en 0.49; el eje sube 25 mm y el par por rueda pasa a 314 N·m a 25.5 rpm.
+- **Oferta Z10710 como antecedente:** no entregan memoria; motores IP 54 y freno IP 23. IP 23 no protege contra el polvo.
+- **Solo una testera es motriz,** con las dos ruedas (D-TR60). Las tablas de FORVIS dibujan un motor por testera.
+- **Falta en los casos 1 y 2:** fatiga, soldadura de la placa frontal, garra antivuelco (queda pegada a la junta) y espacio libre para el motor.
+- **Recomendación:** seguir con la propia; si se compra, el caso 2. Falta el precio para la comparación económica.
