@@ -1,4 +1,4 @@
-"""Cartelas G del carro con otro espesor de chapa: resistencia y fatiga. PRELIMINAR: esfuerzos RISA V15 y tubos 50x50x3.2.
+"""Cartelas G del carro con otro espesor de chapa: resistencia y fatiga. NO USAR para afinar: anula los momentos de punta de las diagonales. RISA V15, tubos 50x50x3.2.
 Uso: python3 cartelas.py 4.76"""
 import sys,json,pickle,time; sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[1]/'lib'))
 import calc_nudos as C, fatiga_carro as FC
