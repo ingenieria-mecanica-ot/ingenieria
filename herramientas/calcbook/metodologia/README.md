@@ -6,7 +6,7 @@ Esta guía junta lo aprendido al leer completos los 13 reportes de CalcBook (CB-
 
 Solo se citan cláusulas leídas en la sesión del 13–14 dic 2026 (lista al final). Lo que no se leyó figura como pendiente.
 
-**Procedimiento y reparto de fuerzas por tipo de unión (16 dic 2026):** skill `verificacion-uniones` del plugin (`plugin/skills/verificacion-uniones/SKILL.md` y `reparto-de-fuerzas.md`). Esta guía queda como lista de estados límite (§3) y de errores de CalcBook (§4). El Manual AISC 15.ª ed. está en Drive (`02.01 - Normas y Reglamentos`); se leyeron las partes 7, 9, 10 (empalmes de corte), 12 y 13 que cita la skill.
+**Procedimiento y reparto de fuerzas por tipo de unión (16 dic 2026):** skill `verificacion-estructural` del plugin (`plugin/skills/verificacion-estructural/SKILL.md` y `reparto-de-fuerzas.md`). Esta guía queda como lista de estados límite (§3) y de errores de CalcBook (§4). El Manual AISC 15.ª ed. está en Drive (`02.01 - Normas y Reglamentos`); se leyeron las partes 7, 9, 10 (empalmes de corte), 12 y 13 que cita la skill.
 
 ---
 

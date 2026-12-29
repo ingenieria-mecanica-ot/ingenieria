@@ -1,13 +1,13 @@
 ---
 name: calculo-mecanismos
-description: Dimensionar y verificar mecanismos de transmisión de potencia con cálculo analítico, es decir rueda y riel, ejes (resistencia, fatiga, diagramas, tensiones y círculo de Mohr), chavetas, ajustes con apriete, rodamientos, retenes, motores y motorreductores. Usar SIEMPRE antes de definir un diámetro de eje, un radio, un rodamiento, un retén, una chaveta o un motor, y antes de revisar o corregir uno existente.
+description: Dimensionar y verificar mecanismos de transmisión de potencia con cálculo analítico, es decir rueda y riel, ejes (resistencia, fatiga, diagramas, tensiones y círculo de Mohr), chavetas, ajustes con apriete, rodamientos, retenes, motores y motorreductores. Usar SIEMPRE antes de definir un diámetro de eje, un radio, un rodamiento, un retén, una chaveta o un motor, y antes de revisar o corregir uno existente. Todavía no cubre correas, poleas, engranajes sueltos ni acoplamientos. Para lo que sostiene la estructura, verificacion-estructural; para guardas y soportes sin función estructural, verificacion-piezas.
 ---
 # Cálculo de mecanismos
 
-Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`. Las uniones de acero que sostienen el mecanismo (soporte, bridas, cordones, bulones) van con la skill `verificacion-uniones`; una chapa o un nervio suelto, con `verificacion-piezas`.
+Fuente: `.claude/rules/normas-de-trabajo.md` §3, §4 y §6. El entregable es una memoria: seguir también la skill `memoria-calculo`. Las uniones de acero que sostienen el mecanismo (soporte, bridas, cordones, bulones) y sus chapas y nervios van con la skill `verificacion-estructural`; las guardas y los agregados sin función estructural, con `verificacion-piezas`.
 
 ## Archivos
-- `reglas.md`: orden de trabajo, con qué se calcula cada pieza, los 8 casos y los puntos por definir. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-mecanismos/reglas.json`: no se edita a mano.
+- `reglas.md`: orden de trabajo, con qué se calcula cada pieza, los 8 casos y las reglas. **Se lee siempre, primero.** Se genera desde `herramientas/definicion-mecanismos/reglas.json`: no se edita a mano.
 - `mecanismos.py`: las cuentas, con su cita. `python3 mecanismos.py` las controla contra los ejemplos de Shigley y la fórmula de la CMAA. Se importa desde el script de la memoria; no se reescriben las fórmulas.
 
 ## Con qué se calcula

@@ -1,5 +1,6 @@
 {
  "titulo": "Cálculo de mecanismos: forma de trabajo",
+ "skill": "calculo-mecanismos",
  "fecha": "29 dic 2026",
  "que": "Rueda y riel, ejes, chavetas, ajustes, rodamientos, retenes y motorreductores: con qué se calcula cada pieza, en qué orden y qué se controla.",
  "idea": "Primero el cuerpo libre y el origen de cada fuerza. Después la cuenta.",
@@ -16,7 +17,7 @@
   ],
   [
    "Dónde viven",
-   "En la skill calculo-mecanismos del plugin ingenieria. Uniones y piezas tienen las suyas.",
+   "En la skill calculo-mecanismos del plugin ingenieria. La estructura y las piezas generales tienen las suyas.",
    "ok"
   ]
  ],
@@ -525,7 +526,7 @@
      "Soporte",
      "Reacción del par",
      "Bulones y chapa",
-     "Skill verificacion-uniones"
+     "Skill verificacion-estructural"
     ],
     [
      5,

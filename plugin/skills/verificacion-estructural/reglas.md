@@ -1,4 +1,4 @@
-# Uniones: forma de trabajo
+# Estructura: forma de trabajo
 
 Generado por `construir.py` desde `reglas.json` (29 dic 2026). No editar a mano.
 
@@ -36,6 +36,26 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 6. **Detalle constructivo.** Separaciones, bordes, cateto, largo de bulón, lugar para la llave y la torcha. Puerta: Tabla de detalle cumplida.
 7. **Fatiga.** Con la resistencia cerrada. Cada punto con su tensión, su categoría y sus ciclos, hasta 0.80 del rango admisible. Puerta: Ciclos y rango con su fuente.
 8. **Lista de medidas.** Cada pieza con material, espesor, medidas, bulones y cordones. Es lo que recibe SolidWorks. Puerta: Cada medida apunta a su cuenta.
+
+## Factores en una barra (M272 del puente)
+- Fuerza de servicio: 65.6 kN. Lo que lleva la barra en operación normal, sin factores.
+- Carga: × ν = 1.50: 98.4 kN. ISO 5049-1, §5.3, caso I. Cubre lo que la carga puede pasarse. La norma divide la fluencia por ν; en RISA se multiplica la carga, que es equivalente.
+- Rigidez: 0.8: Ya está en los 98.4 kN. AISC 360-22, C2.3. RISA ablanda la estructura para sacar los esfuerzos de segundo orden. No agrega margen.
+- Espesor: 6.35 × 0.93: 5.91 mm. AISC 360-22, B4.2. Cubre que la pared venga más fina.
+- Resistencia a pandeo con 5.91 mm: 294.8 kN. AISC 360-22, capítulo E, con fluencia de 220 MPa.
+- Resistencia: × φ = 0.90: 265.3 kN. AISC 360-22, capítulo E. Cubre el acero y la fórmula.
+- Uso: 0.37 por la fuerza + 0.10 por los momentos = 0.47. Límite: 0.80 en diseño nuevo, 1.00 en lo que ya existe.
+- Seguridad global: 1.50 / 0.90 / 0.47 = 3.6. Contra la carga de servicio, con el espesor ya reducido.
+
+## Lectura de tensiones (Shigley, 11.ª edición SI)
+- Primero se corta la pieza. En la cara cortada están N, V, M y T; de ahí sale la tensión de cada punto.
+- Por N: σ = N/A, igual en toda la sección.
+- Por M: σ = M·y/I (3-24), cero en el medio y máxima en los bordes, tracción de un lado y compresión del otro.
+- Por V: τ = V·Q/(I·b) (3-31), máxima a media altura y cero arriba y abajo. En un redondo macizo, 4V/3A (tabla 3-2).
+- Por T: τ = 16T/πd³ en un redondo macizo (3-37); τ = T/(2·Am·t) en un tubo cerrado de pared fina (3-45).
+- En cada punto se suman las σ entre sí y las τ entre sí, con su signo. Nunca σ con τ.
+- Círculo de Mohr: centro σ/2 y radio √((σ/2)² + τ²). Tensiones principales, centro más y menos radio (3-13); corte máximo, el radio (3-14).
+- Von Mises: √(σ² + 3τ²) (5-15). Es la que se compara con la fluencia en un material dúctil.
 
 ## Caso: Cartela entre barras (unión, ok)
 - Reconocer: La diagonal termina ranurada en una chapa. La chapa va soldada de canto a una o dos barras.
@@ -127,6 +147,45 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - Fatiga: No aplica: sin fuerza no hay rango.
 - Cuidado: No se le asigna la fuerza de la pieza vecina.
 
+## Caso: Barra completa (pieza, ok)
+- Reconocer: Tubo o perfil entre dos nudos del modelo.
+- Reparto: Todos los esfuerzos de RISA en cada sección y en cada combinación, sin mezclar máximos. RISA verifica estas filas; el cálculo toma la punta y la fatiga.
+- Dimensionar: El perfil se elige en RISA, hasta 0.80. Antes de cerrarlo se mira la punta: el ancho tiene que dejar lugar a la chapa y a sus cordones.
+- 1. Sección: Paredes esbeltas (B4.1 y B4.2; φ —)
+- 2. Barra: Tracción o compresión con pandeo (D2 y E3; φ 0.90)
+- 2. Barra: Flexión (F2, F6 o F7; φ 0.90)
+- 2. Barra: Corte (G2 o G4; φ 0.90)
+- 2. Barra: Normal y flexión juntas (H1-1; φ —)
+- 2. Barra: Con torsión en tubos (H3-6; φ —)
+- 3. Punta: Zona de nudo (Caso de la unión; φ —)
+- Fatiga: Metal base sin soldar: 1.1, A. Las puntas y los accesorios soldados van con la unión.
+- Cuidado: El uso de RISA vale si los largos de pandeo están bien cargados y el tubo entró con 0.93 del espesor. Queda una diferencia chica, porque RISA toma las esquinas vivas.
+
+## Caso: Chapa, nervio o asiento (pieza, parcial)
+- Reconocer: Pieza plana que lleva la fuerza de un lugar a otro.
+- Reparto: En su plano es rígida. Fuera de su plano se dobla y casi siempre gobierna.
+- Dimensionar: El espesor sale de la flexión fuera del plano. Si se va de medida, conviene un nervio que lleve la fuerza en su plano.
+- 1. En su plano: Fluencia y rotura a tracción (J4-1 y J4-2; φ 0.90 y 0.75)
+- 1. En su plano: Fluencia y rotura a corte (J4-3 y J4-4; φ 1.00 y 0.75)
+- 1. En su plano: Compresión y pandeo (J4.4; φ 0.90)
+- 1. En su plano: Normal, corte y momento juntos (Manual 9-1; φ —)
+- 2. Fuera del plano: Flexión (F11; φ 0.90)
+- 3. Bordes soldados: Aporte y metal base (J2.4 y J4.2; φ 0.75 y 1.00)
+- Fatiga: Según lo que tenga soldado: 5.7 en filetes transversales, 7.1 en accesorios largos.
+- Cuidado: A resistencia no se suman tensiones elásticas en las esquinas. Esa suma es solo para fatiga.
+
+## Caso: Carga puntual sobre una barra (pieza, ok)
+- Reconocer: Una rueda, un asiento o una chapa empuja el ala, el alma o la pared de un tubo.
+- Reparto: La carga se abre desde la superficie de apoyo hacia el alma.
+- Dimensionar: Primero se alarga el apoyo. Si no alcanza, nervio en el alma. Lo último es cambiar el perfil.
+- 1. Ala: Flexión local, si la carga tira (J10-1; φ 0.90)
+- 2. Alma: Fluencia local (J10-2 y J10-3; φ 1.00)
+- 2. Alma: Abolladura local (J10-4 y J10-5; φ 0.75)
+- 2. Alma: Pandeo lateral (J10-6 y J10-7; φ 0.85)
+- 3. Cara de tubo: Líneas de fluencia (J10.10; DG 24, tabla 7-2; φ según modo)
+- Fatiga: El efecto local de la rueda no se inventa: se declara y queda para FEA.
+- Cuidado: Cerca de la punta de la barra la norma da menos capacidad.
+
 ## Caso: Placa base y anclajes (unión, falta)
 - Reconocer: Una columna apoya en hormigón.
 - Reparto: Compresión al hormigón y tracción a los anclajes.
@@ -147,7 +206,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **FLU-7** Si el equipo ya está construido, se entra por el STEP: se verifica lo que hay y los cambios se proponen. Motivo: Es el caso del puente. Fuente: D-140, D-141.
 - **FLU-8** FEA va solo en la unión más exigida de cada tipo, en lo que la norma no cubre y donde la memoria e IDEA StatiCa difieren más de 10 % sin causa. Motivo: Un FEA de todas las uniones lleva demasiado tiempo. Con IDEA StatiCa alcanza en las demás. Fuente: 28 dic, tus respuestas.
 - **FLU-9** Se vuelve a RISA si cambia un perfil, un eje, un apoyo, una carga o la forma de unir. Si solo cambia una chapa, un bulón o un cordón, se rehace esa unión. Motivo: Los esfuerzos dependen de la rigidez y de los ejes, no de una chapa. Fuente: 28 dic, tus respuestas.
-- **FLU-10** RISA cierra los perfiles hasta uso 0.80 y el cálculo cierra uniones, puntas de barra y fatiga. Los tubos con costura se cargan en la biblioteca de RISA con 0.93 del espesor, una sola vez, y con la densidad corregida para que el peso no cambie. Motivo: Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya quedó en las corridas V26 y V16. Fuente: Fede, 28 dic (D-154).
+- **FLU-10** RISA cierra los perfiles hasta uso 0.80 y el cálculo cierra uniones, puntas de barra y fatiga. Los tubos con costura se cargan en la biblioteca de RISA con 0.93 del espesor, una sola vez, y con la densidad corregida para que el peso no cambie. Motivo: Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya está en las corridas vigentes, V28 y V20. Fuente: Fede, 28 dic (D-154).
 
 ## Fuerzas
 - **FUE-1** Los esfuerzos salen de RISA, tal cual. No se arman modelos propios para completarlos. Motivo: Si falta una posición o una sección, se pide la corrida. Fuente: Normas §6.8, D-46.
@@ -171,7 +230,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **RES-5** Un diseño nuevo se dimensiona hasta uso 0.80. Una pieza que ya existe verifica hasta 1.00; entre 0.90 y 1.00 se marca como «justa» y lleva un segundo cálculo independiente. Motivo: Con 0.80, la seguridad en operación normal es 2.08 a fluencia y 2.50 a rotura. Fuente: 28 dic, tus respuestas.
 - **RES-6** Si la ISO de control pasa de 1, la memoria lleva una propuesta de mejora. Motivo: AISC sigue decidiendo si verifica. Fuente: 28 dic, tus respuestas.
 - **RES-7** La flecha en servicio se informa siempre. El límite lo fija cada subproyecto. Motivo: Sin límite fijado, se informa sin veredicto. Fuente: 28 dic, tus respuestas.
-- **RES-8** Ejes y mecanismos van con su propia skill, calculo-mecanismos. Motivo: Usan otra norma y otra forma de calcular. Uniones, piezas y mecanismos se separaron en tres. Fuente: Fede, 29 dic.
+- **RES-8** Ejes y mecanismos van con la skill calculo-mecanismos. Soportes, tapas y agregados, con verificacion-piezas. Motivo: Usan otra norma y otra forma de calcular. Uniones, piezas y mecanismos se separaron en tres. Fuente: Fede, 29 dic.
 - **RES-9** Las placas base quedan afuera hasta el primer caso real. Ahí se lee la guía AISC y se fija la norma de hormigón. Motivo: Hoy no hay ninguna para calcular. Fuente: 28 dic, tus respuestas.
 
 ## Cordones
@@ -208,7 +267,7 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **MEM-8** IDEA StatiCa y FEA van como anexos. Una sola tabla compara los tres, pieza por pieza. Motivo: La comparación se lee en un solo lugar. Fuente: 28 dic, tus respuestas.
 - **MEM-9** Cada equipo tiene una hoja con todas sus memorias, su revisión, su uso máximo y qué lo gobierna. Motivo: Hoy no hay dónde ver todo junto. Fuente: 28 dic, tus respuestas.
 - **MEM-10** La portada lleva tres casillas: elaboró, revisó y aprobó, con nombre y fecha. Motivo: Es el único lugar con nombres. Fuente: 28 dic, tus respuestas.
-- **MEM-11** Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V26 y V16, y cateto nuevo. Motivo: Reemitirlas por partes daría tres revisiones. Fuente: 28 dic, tus respuestas.
+- **MEM-11** Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V28 y V20, y cateto nuevo. Motivo: Reemitirlas por partes daría tres revisiones. Fuente: 28 dic, tus respuestas.
 
 ## Esquemas
 - **ESQ-1** Dibujos 2D tipo plano, con la geometría real del CAD y cotas desde bordes de pieza. Motivo: No se usan coordenadas del modelo. Fuente: D-74, normas §8.

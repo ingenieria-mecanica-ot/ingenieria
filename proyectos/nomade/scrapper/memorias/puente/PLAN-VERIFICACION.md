@@ -1,6 +1,6 @@
 # Puente: plan de verificación completa
 
-22 dic 2026. Procedimiento: skill `verificacion-uniones`. Orden: resistencia de todo (D-118) y después fatiga. Las 20 memorias del 15 dic **no valen como cierre**: son anteriores a las corridas V22, al cambio de material de los tubos y a la ficha de unión. Se reutilizan sus datos de geometría y sus esquemas.
+22 dic 2026. Procedimiento: skill `verificacion-estructural`. Orden: resistencia de todo (D-118) y después fatiga. Las 20 memorias del 15 dic **no valen como cierre**: son anteriores a las corridas V22, al cambio de material de los tubos y a la ficha de unión. Se reutilizan sus datos de geometría y sus esquemas.
 
 ## Bases
 | Dato | Valor | Origen |

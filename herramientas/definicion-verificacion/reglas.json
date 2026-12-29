@@ -1,7 +1,7 @@
 {
- "titulo": "Verificación analítica de uniones y piezas: forma de trabajo",
+ "titulo": "Verificación estructural: forma de trabajo",
  "fecha": "29 dic 2026",
- "que": "Del modelo de RISA a las conclusiones: cómo se dimensiona y se verifica cada unión y cada pieza, y cómo se escribe la memoria.",
+ "que": "Del modelo de RISA a las conclusiones: cómo se dimensiona y se verifica cada unión, perfil y chapa de la estructura, y cómo se escribe la memoria.",
  "idea": "El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni cordón llega a SolidWorks sin su cuenta.",
  "celdas": [
   [
@@ -16,7 +16,7 @@
   ],
   [
    "Dónde viven",
-   "En dos skills del plugin ingenieria: verificacion-uniones y verificacion-piezas. Ejes y mecanismos, en calculo-mecanismos.",
+   "En la skill verificacion-estructural del plugin ingenieria. Soportes y agregados, en verificacion-piezas. Ejes y mecanismos, en calculo-mecanismos.",
    "ok"
   ]
  ],
@@ -715,7 +715,7 @@
     [
      "fede",
      "RISA cierra los perfiles hasta uso 0.80 y el cálculo cierra uniones, puntas de barra y fatiga. Los tubos con costura se cargan en la biblioteca de RISA con 0.93 del espesor, una sola vez, y con la densidad corregida para que el peso no cambie.",
-     "Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya quedó en las corridas V26 y V16.",
+     "Así la memoria copia el uso de RISA y no corrige nada. En el Scrapper ya está en las corridas vigentes, V28 y V20.",
      "Fede, 28 dic (D-154)"
     ]
    ]
@@ -840,7 +840,7 @@
     ],
     [
      "fede",
-     "Ejes y mecanismos van con su propia skill, calculo-mecanismos.",
+     "Ejes y mecanismos van con la skill calculo-mecanismos. Soportes, tapas y agregados, con verificacion-piezas.",
      "Usan otra norma y otra forma de calcular. Uniones, piezas y mecanismos se separaron en tres.",
      "Fede, 29 dic"
     ],
@@ -1038,7 +1038,7 @@
     ],
     [
      "ok",
-     "Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V26 y V16, y cateto nuevo.",
+     "Las 41 memorias emitidas se corrigen y se reemiten una sola vez: partes que faltan, RISA V28 y V20, y cateto nuevo.",
      "Reemitirlas por partes daría tres revisiones.",
      "28 dic, tus respuestas"
     ]
@@ -1238,7 +1238,7 @@
   [
    "Corrida de RISA",
    "FEA e IDEA StatiCa (D-142 y D-143)",
-   "Vigentes para todos: V26 en el puente y V16 en el carro (D-154). Las memorias se reemiten una sola vez",
+   "Vigentes para todos: V28 en el puente y V20 en el carro (D-CR46). Las memorias se reemiten una sola vez",
    "MEM-11"
   ],
   [
