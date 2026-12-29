@@ -1,6 +1,6 @@
 # Puente (clip y nervios) y testera del carro: terminados en la copia, sin pasar a G:
 
-Estado al 29 dic 2026, 20:20 ART, PC LaurusFede. **Nada pasó a G:.** Falta la confirmación de que SolidWorks está cerrado en la DESKTOP. Sigue a `2026-12-29_puente-clip-y-nervios-en-copia.md`.
+Estado al 29 dic 2026, 20:40 ART, PC LaurusFede. **Nada pasó a G:.** El modo automático de Claude Code frenó la copia a G: y falta que Fede la autorice. Sigue a `2026-12-29_puente-clip-y-nervios-en-copia.md`.
 
 ## Rutas del carro en G:
 Abierto desde G: en solo lectura: 1188 componentes, 0 errores, **ninguno carga de `C:\ingenieria`**. Cargan de `V_Actual` de G: y de la Toolbox local; 14 son virtuales, guardados dentro del soporte SKF SNL 524-620.
@@ -18,7 +18,7 @@ Lo que se vio desde la DESKTOP son 5 piezas comerciales importadas que recuerdan
 - Antes de los chaflanes, los volúmenes de CH1 y CH2 son los de `piezas.csv` (17026 y 13293 mm³). TT18 da menos que los 6.524 kg del paquete porque el modelo lleva esquinas R19.05 y grabado.
 - Los M10 no tenían tornillos ni piezas asociadas. Se quitaron también sus círculos y ecuaciones del croquis `Maestro cabecera`.
 - 0 errores en las tres configuraciones de la rueda, en las dos del cajón y en el carro; ningún componente cambió de posición.
-- **Abierto:** en las puntas redondas la chaveta queda con arista viva abajo y pisa el radio R1.0 del fondo: 11.0 mm³ en CH1 y 3.2 mm³ en CH2. Sale de pedir el chaflán solo en las aristas largas. Propuesta: seguir el 1.2×45° por la punta redonda; no quita apoyo en los costados rectos.
+- El chaflán 1.2×45° del lado del eje sigue por las puntas redondas de CH1 y CH2 (fuente: `cad-testera-propia/LEEME.md`, 4590ea58). La punta recta de CH2 queda sin chaflán de ese lado. Choque de las chavetas con el radio del chavetero: 0. Costado de apoyo recto sin cambio: 38 mm en CH1 y 100 mm en CH2.
 
 ## Puente (copia `C:\ingenieria\puente-clip-20261229\V_Actual`)
 - **2 fijos:** iguales al original de G:, pieza por pieza (posición, cantidad de caras y área). La configuración suma el clip, suprimido.
@@ -41,9 +41,9 @@ En `C:\ingenieria\puente-clip-20261229\step-salida`, AP214, con MD5 en `cad-puen
 
 ## Pase a G:, pendiente
 Lista exacta en `cad-puente-clip/pase-a-G-20261229.csv`: 21 archivos (7 del puente, 4 STEP, 10 del carro), con sha1 de origen y del archivo que hoy está en G:.
-1. Confirmar SolidWorks cerrado en la DESKTOP y que el sha1 de G: siga siendo el de la lista.
+1. Comprobar que no haya candados en las carpetas de destino y que el sha1 de G: siga siendo el de la lista. A las 20:12 estaba igual en los 21.
 2. Respaldar los 19 que se reemplazan en `C:\ingenieria\respaldo-G-<fecha>-puente-y-testera` (2 son nuevos: nervio G3 y clip).
 3. Copiar, y reescribir en los 7 conjuntos las rutas de `C:` a `V_Actual` de G:.
 4. Abrir los dos desde G: y repetir el control de rutas y errores.
 
-Después del pase quedan viejos los STEP del carro y los planos y DXF de las piezas cambiadas.
+Los STEP del carro a 539 y 639, con las chavetas nuevas, están en `C:\ingenieria\carro-v9-20261229\step-salida-testera`, con sus partes y MD5 en `_partes`. También falta pasarlos a G:, con respaldo de los actuales. Después del pase quedan viejos los planos y DXF de las piezas cambiadas.
