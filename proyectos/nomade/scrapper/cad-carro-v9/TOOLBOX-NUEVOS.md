@@ -6,7 +6,7 @@
 
 **Descripciones corregidas** (Fede, tarjeta, 18:29 ART), en LaurusFede y en la maestra, sin cambiar geometría ni nombres: «Bulón M16 ISO 4017 - 8.8» (igual en M8 y M12), «Tuerca M16 ISO 4032 - 8», «Anillo de retención 80 x 2.5 DIN 471». Las arandelas ya decían «Arandela M16 ISO 7089». Listas de la maestra al día en las 5 filas; `Controlar` da 0 diferencias en la maestra. Respaldo: `C:\ingenieria\respaldo-Toolbox-20261229-antes-descripciones`. Carro abierto desde G: sin guardar: 130 bulones, 128 arandelas, 8 tuercas y 6 anillos resueltos, 0 errores.
 
-**Abierto, el largo no sale en la lista de materiales:** en estos 8 archivos el número de pieza es el nombre del archivo («ISO 4017 - M16»), y los M16 de 35, 40 y 45 quedan sumados en un renglón. Las ISO 7412 de Fede usan un número de pieza propio, igual al nombre de la configuración («ISO 7412 - M20 x 50»). Falta su sí para cargarlo igual.
+**Número de pieza con el largo** (Fede, tarjeta, 29 dic 18:59 ART), cargado en LaurusFede y en la maestra: «ISO 4017 - M16 x 40», igual que las ISO 7412. Las dos listas al día (8 filas cada una); `Controlar`: 0 piezas propias con problema. En el carro de G:, abierto en solo lectura, los M16 salen en renglones separados: ×35 8, ×40 32, ×45 18, ×60 8. Respaldo: `C:\ingenieria\respaldo-Toolbox-20261229-antes-numero-de-pieza`.
 
 **Tarea «Toolbox al día»** activa en LaurusFede desde el 29 dic, al iniciar sesión y cada 2 horas; dos corridas desde el programador, 0 copias. En DESKTOP falta correr `instalar-tarea.bat`.
 
