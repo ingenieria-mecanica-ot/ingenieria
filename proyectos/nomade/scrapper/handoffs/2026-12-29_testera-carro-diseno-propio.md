@@ -1,6 +1,6 @@
 # Handoff: testera propia del carro del redler (29 dic 2026)
 
-**Estado:** diseño completo y dibujable. No apto para fabricar. FORVIS queda archivado (D-CR34).
+**Estado:** geometría cerrada por Fede para pasar a CAD (D-CR44, 29 dic 14:26). No apta para fabricar hasta cerrar «Por definir». FORVIS queda archivado (D-CR34).
 
 ## Dónde está
 - Geometría: `memorias/testera-carro/rev-1/testera.py`; cuentas: `calculo.py`; luces con el KL2: `luces.py`.
