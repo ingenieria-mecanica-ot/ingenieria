@@ -1,5 +1,5 @@
 """Puntas de M129 (nudo N14) y M130 (nudo N60), tubo 50×50×4.75 ranurado sobre la placa EN1 de 12.7: axil, cortes y momentos de extremo de la RISA V18, rígida y articulada.
-Solape de 130 mm medido en el STEP V8 y cuatro filetes de 4.75. Resistencia AISC 360-22 J2, J4 y cap. H; fatiga, apéndice 3, categoría E (caso 4.1) en el tubo y F en la garganta. Uso: python3 punta_m129.py <v18.pkl>"""
+Solape de 130 mm medido en el STEP V8 y cuatro filetes de 4.75. Resistencia AISC 360-22 J2, J4 y cap. H; fatiga, apéndice 3, categoría E (caso 4.1) en el tubo y F en la garganta. Uso: python3 punta_m129.py <v18.pkl o carro_v27_piston.pkl>"""
 import sys, pickle
 from pathlib import Path
 import numpy as np
@@ -22,8 +22,9 @@ def usos(v):
 
 top = {}
 for q, D in pickle.load(open(sys.argv[1], 'rb')).items():
-    for m, e in (('M129', 'J'), ('M130', 'I')):
-        assert D['M'][m][1 if e == 'J' else 0] in ('N14', 'N60'); S = []
+    n = D.get('barras', {'M129': 'M129', 'M130': 'M130'}); C.LC = D.get('nombres', C.LC)       # V27: nombres y combinaciones del puente
+    for m, e in ((n['M129'], 'J'), (n['M130'], 'I')):
+        assert D['M'][m][1 if e == 'J' else 0] in ('N14', 'N60', D['M'].get(n.get('RPD'), ' ')[0], D['M'].get(n.get('RPI'), ' ')[0]); S = []
         for lc in D['LC']:
             if not C.caso(lc): continue
             v = np.array(D['E'][(lc, m, e)], float); u, qq = usos(v)

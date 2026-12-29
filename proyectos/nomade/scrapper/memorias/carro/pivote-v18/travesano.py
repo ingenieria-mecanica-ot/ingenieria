@@ -8,7 +8,7 @@ import calc_nudos as C, fatiga as F
 B, TU = C.B, C.TU; X, Y, Z = np.eye(3)
 B.PERFIL['50X50X4.75'] = (50, 4.75); B.SEC['50X50X4.75'] = B.tubo(50, B.K_T * 4.75); B.SHAPE['TP1'] = '50X50X4.75'
 LARG = dict(set='2_Refuerzo 80x80 Redler', dir=X)                        # los largueros corren según X de RISA
-SEC = B.SEC[B.SHAPE[LARG['set']]]; J = json.loads((A / 'esfuerzos_v18.json').read_text())
+SEC = B.SEC[B.SHAPE[LARG['set']]]; J = json.loads((A / ('esfuerzos_v27.json' if 'V27' in sys.argv else 'esfuerzos_v18.json')).read_text()); QS = ''.join(k for k in J if len(k) == 1)
 BR, LR, TR = 60., 75., 9.53                                               # placa de refuerzo, F-24 (Fy 235): 60 en vertical, 75 a lo largo [mm]
 RE, HP = 12.7, 6.                                                         # radio exterior de esquina del 80×80 en el STEP; cateto placa–larguero: D-146, espesor de la pieza más delgada (la tabla J2.4 pide 3) [mm]
 GARG = 3.1                                                                # garganta del filete largo: distancia más corta de la raíz a la cara (J2.2), con la curva del tubo; catetos de 6 medidos sobre la placa y sobre la curva [mm]
@@ -42,7 +42,7 @@ def junto(s):
 
 def correr(h):
     TU.H = h; top = {}; fat = {}
-    for q in 'RA':
+    for q in QS:
         for c, m, e, *v in J[q]:
             g = re.match(r'(?:VU-)?(I+)', c)
             if m != 'TP1' or not g: continue
@@ -62,9 +62,9 @@ def correr(h):
 
 
 if __name__ == '__main__':
-    N = [v[3] for q in 'RA' for v in J[q] if v[1] == 'TP1']; print('TP1, compresión', min(N), 'a', max(N), 'kN')
-    for h in (3., 4.75):
+    N = [v[3] for q in QS for v in J[q] if v[1] == 'TP1']; print('TP1, compresión', min(N), 'a', max(N), 'kN')
+    for h in (3., 4.75, 5.):
         t, f = correr(h); print('cateto', h, t, '| fatiga', f)
     assert max(v[0] for k, v in t.items() if 'sin placa' not in k) <= .8 and max(f.values()) <= .8
-    print('compresión máxima del larguero junto al travesaño', round(max(C.fcomp(junto(L[m][0]), SEC) for q in 'RA' for L in J[q + '_larguero'].values() for m in ('M14', 'M16'))), 'MPa')
+    print('compresión máxima del larguero junto al travesaño', round(max(C.fcomp(junto(L[m][0]), SEC) for q in QS for L in J[q + '_larguero'].values() for m in ('M14', 'M16'))), 'MPa')
     c = 80 * (1 - 50 / 80) ** .5; print('distancia a la punta del larguero', EXT - 25, 'mm; mínima sin reducir (K1.4)', round(c, 1))

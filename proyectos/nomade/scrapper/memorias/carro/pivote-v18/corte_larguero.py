@@ -1,10 +1,10 @@
 """Larguero 80×80×6.35 entre el travesaño y el nudo del pivote (70 mm): corte horizontal en las caras ranuradas por EN1. AISC 360-22 G4, J2.4, J4.2, ap. 3.
-El corte Vz es el de la sección 1 de M14 y M16 en la RISA V18 (esfuerzos_v18.json). Las caras de arriba y de abajo lo llevan como almas; en la mitad de su ancho
+El corte Vz es el de la sección 1 de M14 y M16 en la RISA V18 (con el argumento V27, dentro del puente). Las caras de arriba y de abajo lo llevan como almas; en la mitad de su ancho
 están ranuradas y el flujo de corte pasa por los filetes z6 de EN1. Se suma lo que esos filetes ya llevan del pivote en la misma combinación.
 Filetes: suma de usos. Pared: suma vectorial, con el mismo reparto del pivote que usan los filetes (pivotes.pv, ancho w). El larguero ya existe: límite 1.00 en H1; en lo demás 0.80.
 En X = 680 la sección es la bruta: EN1 repone las dos ranuras. H1 sin pandeo (tramo de 70 mm); el pandeo de la barra va en el control de RISA. Uso: python3 corte_larguero.py"""
 import re, numpy as np
-import pivote as PV
+import pivote as PV; QS = PV.QS
 from travesano import J, C, F, SEC, junto
 B, P = C.B, PV.P; V_ = P.V
 t = SEC['t']; b = SEC['b']
@@ -17,7 +17,7 @@ flujo = lambda Vz: abs(Vz) * 1e3 * Qm / SEC['I'] / 2                          # 
 
 def correr():
     PV.fijar(*PV.ELEGIDA); top = {}; fat = {}
-    for q in 'RA':
+    for q in QS:
         for c, L in J[q + '_larguero'].items():
             g = re.match(r'(?:VU-)?(I+)', c)
             if not g: continue
