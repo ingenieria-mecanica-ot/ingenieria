@@ -12,3 +12,6 @@ svg .fina{stroke:var(--muted);stroke-width:.8;fill:none} svg .aux{stroke:var(--m
 svg .cota{stroke:var(--accent);stroke-width:1;marker-start:url(#fl);marker-end:url(#fl)}
 svg .ej{stroke:var(--muted);stroke-width:.8;stroke-dasharray:12 3 2 3;fill:none} svg .pto{fill:var(--ink)}
 svg .glo{fill:var(--panel);stroke:var(--accent);stroke-width:1.6} svg .gn{font-weight:600}
+svg .nuevo{fill:color-mix(in srgb,var(--piece) 45%,var(--panel));stroke:var(--ink);stroke-width:1.2} svg .oculta{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:6 4}
+svg .c-sue{fill:color-mix(in srgb,var(--muted) 22%,var(--panel))}svg .c-red{fill:color-mix(in srgb,#3f5f8f 45%,var(--panel))}svg .c-caj{fill:#4f9a72}svg .c-par{fill:#2f7f55}svg .c-rod{fill:#5b86c0}svg .c-ret{fill:var(--ink)}svg .c-rue{fill:color-mix(in srgb,#8d949b 80%,var(--panel))}svg .c-eje{fill:#d9a93c}svg .c-aro{fill:#e8835f}svg .c-chi{fill:#b9bfc4}
+svg [class^="c-"]{stroke:var(--ink);stroke-width:.8}svg .guia{fill:none;stroke:var(--muted);stroke-width:1}svg .pto{fill:var(--ink)}

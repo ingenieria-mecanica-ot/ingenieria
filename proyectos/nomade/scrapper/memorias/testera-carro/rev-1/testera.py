@@ -1,0 +1,148 @@
+"""Testera propia del carro del redler, completa: geometría de todas las piezas (mm). De acá salen el 3D, los planos, la lista de materiales y los datos del cálculo.
+x a lo largo de la testera (0 = centro), y vertical (0 = eje de rueda; la barra del riel, en -100), z transversal (750 = centro del riel; el motor, hacia +z).
+Uso: python3 testera.py <brep V8> <kl2.brep> <carpeta de salida>. Escribe los STEP, las mallas y el control de choques y de desarme."""
+import sys, json, itertools
+from math import cos, sin, radians
+from pathlib import Path
+import cadquery as cq
+RHO = 7.85e-6; Z0 = 750.
+# ---- parámetros
+X0, X1, XL, XF = 1250., 1440., 1048., 1072.           # eje de rueda, punta del cajón, comienzo de la pared lateral y fin del fondo (se solapan 24)
+T_AL, T_LAT, T_TAPA, T_FON, T_CAB = 4.8, 12.7, 6.35, 4.8, 19.05
+YI, YS, YLB = -82., 138., -105.                      # borde inferior y superior del alma; borde inferior de la pared lateral
+HI = 81.                                             # semiancho interior del cajón
+LI, LE = (Z0 - HI, Z0 - HI + T_LAT), (Z0 + HI - T_LAT, Z0 + HI)
+D_AG, D_AL, D_BR, R_B, ANG = 160., 236., 222., 93., tuple(range(0, 360, 60))
+YT = YS + T_TAPA
+Z1, LH = LE[1] + 45.4, 210.; ZK = Z1 + LH / 2        # cara del eje hueco del KL2 y su plano medio
+XG, G_L, G_DX, G_Y = 910., 260., 100., (-45., 85.)   # garra: centro, largo, semidistancia entre bulones, alturas
+B_BAR, T_BAR, T_SUP, T_GAR, YLAB = 50.8, 19.05, 4.8, 12.7, -181.
+ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
+XP, YP, ZP = X0 - 110., -180., ZK - 82.5             # agujero de la pata del KL2; cara de apoyo
+P_B, P_T, P_E, T_ORE = 50.8, 12.7, 35., 19.05        # planchuela y oreja
+# ---- ayudas
+def cil(d, z, x=X0, y=0.): return cq.Workplane('XY').circle(d / 2).extrude(z[1] - z[0]).translate((x, y, z[0]))
+def cx(d, x, y, z): return cq.Workplane('YZ').circle(d / 2).extrude(x[1] - x[0]).translate((x[0], y, z))
+def cy(d, y, x, z): return cq.Workplane('XZ').circle(d / 2).extrude(-(y[1] - y[0])).translate((x, y[0], z))
+def caja(x, y, z): return cq.Workplane('XY').box(x[1] - x[0], y[1] - y[0], z[1] - z[0], centered=False).translate((x[0], y[0], z[0]))
+def polo(a, r=R_B): return X0 + r * cos(radians(a)), r * sin(radians(a))
+def une(L):
+    w = L[0]
+    for q in L[1:]: w = w.union(q)
+    return w
+def corta(w, L):
+    for q in L: w = w.cut(q)
+    return w
+def zz(s, p, a, c): return tuple(sorted((p + s * a, p + s * c)))
+# ---- piezas del cabezal derecho (x > 0). El izquierdo es el mismo, girado o reflejado: todas las piezas tienen plano de simetría
+def rueda():
+    pr = [(-35, 40), (-35, 65), (-27.5, 65), (-27.5, 85), (-52.5, 85), (-52.5, 114), (-32.5, 114), (-32.5, 100), (32.5, 100), (32.5, 114), (52.5, 114), (52.5, 85), (27.5, 85), (27.5, 65), (35, 65), (35, 40)]
+    w = cq.Workplane('XY').polyline([(r, z) for z, r in pr]).close().revolve(360, (0, 0, 0), (0, 1, 0)).rotate((0, 0, 0), (1, 0, 0), 90).translate((X0, 0, Z0))
+    w = w.cut(caja((X0 - 11, X0 + 11), (0, 45.4), (Z0 - 40, Z0 + 40)))
+    return corta(w, [cil(8.5, (Z0 - 36, Z0 - 10), *polo(a, 52.5)) for a in (45, 135, 225, 315)])
+Z_RI, Z_RE = LI[0] + 25.6, LE[1] - 23.6              # cara interna de los rodamientos (fijo y flotante)
+Z_SEE = Z_RI - 31.                                   # cara externa del rodamiento fijo = cara del anillo
+def eje(motriz):
+    a = Z_SEE - 8.; t = [(75, a, Z0 - 33), (80, Z0 - 33, Z0 + 35), (100, Z0 + 35, Z0 + 42), (85, Z0 + 42, Z_RE), (75, Z_RE, Z_RE + 30.4 if motriz else Z_RE + 31 + 2.65 + 4.55)]
+    if motriz: t += [(60, Z_RE + 30.4, Z1 - 2), (50, Z1 - 2, Z1 + LH - 10)]
+    w = une([cil(d, (p, q)) for d, p, q in t]); f = t[-1][2]
+    w = w.cut(cil(80, (Z_SEE - 2.65, Z_SEE)).cut(cil(72, (Z_SEE - 3, Z_SEE + 1)))).cut(chaveta_rueda()).cut(cil(14, (a - 1, a + 35)))
+    if motriz: return w.cut(chaveta_red()).cut(cil(14, (f - 40, f + 1))), t
+    return w.cut(cil(80, (Z_RE + 31, Z_RE + 33.65)).cut(cil(72, (Z_RE + 30, Z_RE + 34)))), t
+def chaveta_rueda(): return caja((X0 - 11, X0 + 11), (31, 45), (Z0 - 17, Z0 + 17)).union(caja((X0 - 11, X0 + 11), (31, 45), (Z0 - 28, Z0 + 28)).intersect(cy(22, (31, 45), X0, Z0 - 17).union(cy(22, (31, 45), X0, Z0 + 17))))
+def chaveta_red(): return caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 85, Z1 + LH - 10))
+def alojamiento(s, p): return corta(cil(D_BR, zz(s, p, 0, 12)).union(cil(160, zz(s, p, -37.6, 0))).cut(cil(130, zz(s, p, -25.6, 20))).cut(cil(118, zz(s, p, -28.6, 0))).cut(cil(110, zz(s, p, -40, 0))), [cil(13.5, zz(s, p, -1, 13), *polo(a)) for a in ANG])
+def tapa(s, p, h, paso):                             # h: hasta dónde entra el centrado (5.6 fija el rodamiento; 9.4 lo deja flotar)
+    t = cil(D_BR, zz(s, p, 12, 24)).union(cil(129.8, zz(s, p, h, 12))).cut(cil(118, zz(s, p, 0, 12 if paso else 18)))
+    if paso: t = t.cut(cil(87, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 15, 25)))
+    return corta(t, [cil(13.5, zz(s, p, 11, 25), *polo(a)) for a in ANG])
+def m12(s, p): return une([cil(12, zz(s, p, -13.5, 26.5), *polo(a)).union(cil(24, zz(s, p, 24, 26.5), *polo(a))).union(cil(19, zz(s, p, 26.5, 34), *polo(a))) for a in ANG])
+E_M8 = 4.7                                            # del M8 a la cara externa de la pared: quedan 8 a la interna y 9.5 a la del alma
+def lateral(z):
+    m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 1, XF + 2), (YLB - 1, YI), z)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
+def alma(z, garra):
+    w = caja((-X1, X1), (YI, YS), z); w = corta(w, [cil(D_AL, z, s * X0) for s in (1, -1)])
+    return corta(w, [cil(18, z, s * XG + d, y) for s in (1, -1) for d in (-G_DX, G_DX) for y in G_Y]) if garra else w
+TB = tuple((Z0 + s * (HI - E_M8), y) for s in (-1, 1) for y in (-91., 125.))       # bulones M8 de la tapa de cabecera, roscados en el canto de las paredes (z, y)
+def cabecera():
+    d = caja((X1, X1 + T_CAB), (YLB, YT), (Z0 - 90, Z0 + 90)).cut(caja((X1 - 1, X1 + 20), (YLB - 1, -95), (700, 800)))
+    d = corta(d, [cx(9, (X1 - 1, X1 + 20), y, z) for z, y in TB]); return corta(d, [cx(10.2, (X1 - 1, X1 + 20), 116.35, Z0 + s * 30) for s in (1, -1)])
+def m8():
+    e = X1 + T_CAB; return une([cx(8, (e + 1.6 - 45, e + 1.6), y, z).union(cx(13, (e + 1.6, e + 6.9), y, z)).union(cx(16, (e, e + 1.6), y, z)) for z, y in TB])
+def barra_rosc(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG + d, y) for d in (-G_DX, G_DX)])
+def supl(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] + T_AL, ZG)), [cil(18, (LE[1], ZG + 1), XG + d, y) for d in (-G_DX, G_DX)])
+def garra(): return corta(caja((XG - G_L / 2, XG + G_L / 2), (YLAB, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG + d, y) for d in (-G_DX, G_DX) for y in G_Y])
+def labio(): return caja((XG - G_L / 2, XG + G_L / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZGE + 5))
+def oreja(): return caja((XG - 60, XG + 60), (YP, YP + T_ORE), (ZGE, ZP + 25.4)).cut(cy(18, (YP - 1, YP + 20), XG, ZP))
+def planchuela(): return corta(caja((XG - P_E, XP + P_E), (YP - P_T, YP), (ZP - P_B / 2, ZP + P_B / 2)), [cy(18, (YP - 20, YP + 1), x, ZP) for x in (XG, XP)])
+def m16v(x, e, ar):                                  # M16 x 60, cabeza arriba (sobre la pata del KL2 va sin arandela: no entra) y tuerca con arandela abajo
+    a = YP + e + ar; w = [cy(16, (a - 60, a), x, ZP), cy(26, (a, a + 10), x, ZP), cy(30, (YP - P_T - 3, YP - P_T), x, ZP), cy(26, (YP - P_T - 16, YP - P_T - 3), x, ZP)]
+    return une(w + ([cy(30, (YP + e, a), x, ZP)] if ar else []))
+def m16g(): return une([cil(16, (ZGE + 3 - 45, ZGE + 3), XG + d, y).union(cil(30, (ZGE, ZGE + 3), XG + d, y)).union(cil(26, (ZGE + 3, ZGE + 13), XG + d, y)) for d in (-G_DX, G_DX) for y in G_Y])
+def rodam(a): return cil(130, (a, a + 31)).cut(cil(75, (a - 1, a + 32)))
+def retn(a): return cil(110, (a, a + 9)).cut(cil(85, (a - 1, a + 10)))
+def see(a): return cil(82, (a, a + 2.5)).cut(cil(72, (a - 1, a + 3)))
+def anillo(D, d, a, b): return cil(D, (a, b)).cut(cil(d, (a - 1, b + 1)))
+def brida(x, V8, n):                                 # contorno y agujeros del CAD V8; espesor único 28.6
+    import glob; s = cq.Workplane(cq.Shape.importBrep(sorted(glob.glob(f'{V8}/*{n}*'))[0])); f = s.faces('>Y').wires().toPending(); c = s.val().BoundingBox()
+    w = cq.Workplane(cq.Solid.extrudeLinear(s.faces('>Y').val().outerWire(), s.faces('>Y').val().innerWires(), cq.Vector(0, -28.6, 0)))
+    return w.translate((x - (c.xmin + c.xmax) / 2, YT + 28.6 - c.ymax, 0))
+def testera(motriz, V8):
+    """dict nombre -> (sólido, grupo, cuántas por testera). Lo que se repite del otro lado lleva el nombre terminado en ' ·2'"""
+    N = {}; e, _ = eje(motriz)
+    H = {'Rueda': rueda(), 'Eje': e, 'Chaveta de la rueda': chaveta_rueda(), 'Anillo Seeger interior': see(Z_SEE - 2.575), 'Casquillo de la rueda': anillo(85, 75, Z_RI, Z0 - 35),
+         'Alojamiento interior': alojamiento(-1, LI[0]), 'Alojamiento exterior': alojamiento(1, LE[1]), 'Rodamiento interior': rodam(Z_SEE), 'Rodamiento exterior': rodam(Z_RE),
+         'Retén interior': retn(LI[0] + 28.6), 'Retén exterior': retn(LE[1] - 37.6), 'Tapa interior': tapa(-1, LI[0], 5.6, False), 'Tapa exterior': tapa(1, LE[1], 9.4, motriz),
+         'Bulones M12 interiores': m12(-1, LI[0]), 'Bulones M12 exteriores': m12(1, LE[1]),
+         'Pared lateral interior': lateral(LI), 'Pared lateral exterior': lateral(LE), 'Tapa de cabecera': cabecera(), 'Bulones M8 de la cabecera': m8(),
+         'Barrevías': caja((X1 - 6.35, X1), (-125, -45), (694, 806)).cut(caja((X1 - 8, X1 + 1), (-126, -97), (719, 781))),
+         'Barras roscadas de la garra': une([barra_rosc(y) for y in G_Y]), 'Suplementos de la garra': une([supl(y) for y in G_Y]), 'Pierna de la garra': garra(), 'Labio de la garra': labio(), 'Bulones M16 de la garra': m16g()}
+    if motriz:
+        H |= {'Retén del reductor': retn(LE[1] + 15), 'Casquillo del reductor': anillo(85, 60, Z_RE + 31, Z1), 'Chaveta del reductor': chaveta_red(), 'Tornillo M16 de la punta': une([cil(16, (Z1 + LH - 40, Z1 + LH + 8)), cil(70, (Z1 + LH, Z1 + LH + 8)), cil(26, (Z1 + LH + 8, Z1 + LH + 18))]),
+              'Oreja': oreja(), 'Planchuela': planchuela(), 'Bulones M16 de la planchuela': m16v(XP, 28, 0).union(m16v(XG, T_ORE, 3))}
+    else: H['Anillo Seeger exterior'] = see(Z_RE + 31 + .075)
+    for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
+    N['Alma interior'] = alma((LI[0] - T_AL, LI[0]), False); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), True)
+    N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); N['Fondo'] = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90))
+    N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)])
+    for s in (1, -1): N[f'Brida de la columna{"" if s > 0 else " ·2"}'] = brida(s * 612.5, V8, 'UT1'); N[f'Brida de la diagonal{"" if s > 0 else " ·2"}'] = brida(s * 1103.3, V8, 'UT2')
+    return {k: v.val() for k, v in N.items()}
+def kl2(ruta):
+    from OCP.gp import gp_Trsf
+    s = cq.Shape.importBrep(ruta).scale(1 / 25.4); out = []
+    for M in ([(0, 1, 0, X0 - 1960.3), (0, 0, 1, 6020.3), (1, 0, 0, ZK - 18457.45)], [(0, -1, 0, 1960.3 - X0), (0, 0, 1, 6020.3), (-1, 0, 0, ZK + 18457.45)]):
+        T = gp_Trsf(); T.SetValues(*[float(a) for f in M for a in f]); out.append(s.moved(cq.Location(T)))
+    return out                                       # el segundo es el mismo reductor girado 180° alrededor de la vertical
+def riel():
+    b = caja((-1700, 1700), (-157.15, -100), (Z0 - 28.575, Z0 + 28.575)); y = -157.15
+    h = caja((-1700, 1700), (y - 11, y), (690, 810)).union(caja((-1700, 1700), (y - 120, y - 109), (690, 810))).union(caja((-1700, 1700), (y - 110, y - 10), (746.75, 753.25)))
+    return {'Barra del riel': b.val(), 'HEB 120': h.val()}
+SOLD = ('Pared', 'Alma', 'Tapa superior', 'Fondo', 'Diaf', 'Barras rosc', 'Brida')      # conjunto soldado
+if __name__ == '__main__':
+    V8, KL, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
+    def vol(a, b):
+        p, q = a.BoundingBox(), b.BoundingBox()
+        if p.xmin >= q.xmax or q.xmin >= p.xmax or p.ymin >= q.ymax or q.ymin >= p.ymax or p.zmin >= q.zmax or q.zmin >= p.zmax: return 0.
+        return a.intersect(b).Volume()
+    for motriz in (True, False):
+        T = testera(motriz, V8); G = {**T, **riel()}; n = 'motriz' if motriz else 'conducida'
+        dr = {k: v for k, v in G.items() if not k.endswith('·2')}
+        print('==', n, len(T), 'cuerpos;', round(sum(v.Volume() for v in T.values()) * RHO, 1), 'kg')
+        rosca = lambda a, b: any(q in a + b for q in ('Bulones', 'Tornillo'))
+        print('choques:', {(a, b): round(v) for a, b in itertools.combinations(dr, 2) if (v := vol(dr[a], dr[b])) > (1 if not rosca(a, b) else 1e9)} or 'ninguno')
+        print('bulones que tocan otra pieza (mm3; rosca = esperado):', {(a, b): round(v) for a, b in itertools.combinations(dr, 2) if rosca(a, b) and (v := vol(dr[a], dr[b])) > 1})
+        def pasa(t, mov, fijas, D):
+            print(' ', t, {(a, b) for d in D for a in mov for b in fijas if vol(dr[a].translate(cq.Vector(*d)), dr[b]) > 1} or 'sale libre')
+        caj = [k for k in dr if k.startswith(SOLD)] + ['Barra del riel', 'HEB 120']; ii = ['Alojamiento interior', 'Rodamiento interior', 'Retén interior', 'Tapa interior', 'Casquillo de la rueda', 'Anillo Seeger interior']
+        ee = [k for k in ('Eje', 'Chaveta de la rueda', 'Alojamiento exterior', 'Rodamiento exterior', 'Retén exterior', 'Tapa exterior', 'Retén del reductor', 'Casquillo del reductor', 'Chaveta del reductor', 'Anillo Seeger exterior') if k in dr]
+        pasa('alojamiento interior, hacia adentro:', ii, caj + ['Rueda'], [(0, 0, -z) for z in (2, 6, 12, 20, 30, 42, 60)])
+        pasa('eje con alojamiento exterior, hacia afuera:', ee, caj + ['Rueda', 'Pierna de la garra', 'Labio de la garra', 'Suplementos de la garra'], [(0, 0, z) for z in range(2, 240, 14)])
+        pasa('rueda, por la punta:', ['Rueda'], caj, [(x, 0, 0) for x in range(5, 330, 25)])
+        a = cq.Assembly(name='testera-' + n)
+        for k, v in T.items(): a.add(cq.Workplane(v), name=k.replace(' ·2', ' 2'))
+        a.save(str(OUT / f'testera-{n}.step'))
+        M = {}
+        for k, v in dr.items():
+            V, F = v.tessellate(.25, .25); M[k] = dict(v=[round(c, 2) for p in V for c in p.toTuple()], t=[i for f in F for i in f], kg=round(v.Volume() * RHO, 2))
+        for k in ('Alma interior', 'Alma exterior', 'Tapa superior', 'Fondo', 'Diafragmas'): assert k in M
+        (OUT / f'mallas-{n}.json').write_text(json.dumps(M))
