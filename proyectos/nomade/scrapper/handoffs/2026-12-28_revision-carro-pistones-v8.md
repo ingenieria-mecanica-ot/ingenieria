@@ -83,7 +83,7 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 ## Sin traba: el cilindro sostiene la carga (Fede, 29 dic 10:25; D-CR37)
 - `carro/cilindro_sin_traba.py`, RISA V27, 1750 fuerzas de vínculo, cada posición por separado. Siempre tira (mínimo 24.8 kN ×ν). Sin ν: caso I 31.2 kN y 78 bar; caso III (III-5a) 50.5 kN y 126 bar. Límites del catálogo RE 17051: 160 bar nominal (0.79) y 57.6 kN en la rótula con carga alternada (0.88). Rango en el caso I: 4.8 kN (12 bar).
 - Se bloquea solo la cámara anular; el otro lado queda abierto al depósito. Con los dos lados bloqueados, la dilatación del aceite sube la presión. Circuito: `carro/circuito_sin_traba.py`.
-- Propuesta: carrera 100 y vástago prolongado 135 (opción LY del catálogo): 569 a 669 entre pernos. Abierto hace tope 8 mm después de la posición más baja. Con carrera 220 la caída llegaría hasta el tope del mecanismo (723). El conjunto LY + MP1 lo confirma Rexroth.
+- Propuesta: carrera 100 y vástago prolongado 150 (opción LY del catálogo): 584 a 684 entre pernos, que son +113 y −110 mm de punta contra los ±65 pedidos. Abierto hace tope 23 mm después de la posición más baja (50 mm de punta). Con carrera 220 la caída llegaría hasta el tope del mecanismo (723). El conjunto LY + MP1 lo confirma Rexroth.
 - El catálogo recomienda 30 mm/s como velocidad mínima con el sello M y 1 mm/s con T o S. Con bomba de mano se está por debajo: consultar qué sello conviene para sostener carga.
 - La fuerza no cambia de línea: no hace falta correr RISA otra vez.
 - **Falta:** pérdida interna (S-CR46), modelo de la válvula, respaldo de los pernos y EN7, EN11, EN13, y la memoria `regulacion-punta-cilindros`, que todavía describe la traba.
