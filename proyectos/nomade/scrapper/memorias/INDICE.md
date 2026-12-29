@@ -24,7 +24,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | Nudos | Nudos soldados | Rev. 6 (8 dic) | V19 | `uniones-v19/` | Cordones 68 % (ISO), 67 % (CIRSOC), 66 % (Shigley). Los chequeos por CIDECT quedan fuera (D-29) |
 | Nudos | Criterios de uniones abulonadas | Rev. 0 (7 dic) | — | `uniones-v19/` | — |
 | Nudos | Verificación de nudos en IDEA | Rev. 3 (25 nov) | Anteriores | `uniones-v19/` | Soldaduras ≤ 80,5 % |
-| Cinta–puente | Unión cinta–puente | **Rev. 7 (28 dic)** | V24 | `union-cinta-puente/rev-7/` | 2 fijos y 20 deslizantes con clip VA 105/36/13. Resistencia (AISC) 0,87; fatiga (ISO) 0,87 |
+| Cinta–puente | Unión cinta–puente | **Rev. 8 (29 dic)** | V26 | `union-cinta-puente/rev-8/` | 2 fijos y 20 deslizantes con clip VA 105/36/13. AISC 360-22: resistencia 0.87, fatiga 0.48; ISO 5049-1 de control |
 | Traslación | Vía del puente | Rev. 1 (28 dic) | V26 | `via-puente/rev-7/` | Durmiente cada 350 mm: tosca 0.91 (límite 80 %), riel A75 0.87 (límite 70 %). Cada 300: 0.82 y 0.84. Sin levantamiento. Reemplaza `rev-6` |
 | Testera y traslación | Rueda–riel del puente | Rev. 5 (9 dic) | V19 | `rueda-riel-puente/rev-5/` | Desgaste 97 % sin ν en T5 (con ν 145 %, no corresponde; servicio 96 %). Sección de factores. Reemplaza a la Rev. 4 |
 | Testera y traslación | Motores de traslación del puente | Rev. 0 (9 dic) | V19 | `motores-traslacion-puente/rev-0/` | Par 32–58 % (η 0,9–0,5), η mínimo 0,29; adherencia 60 % (FEM μ 0,20); 24,9 m/min |
