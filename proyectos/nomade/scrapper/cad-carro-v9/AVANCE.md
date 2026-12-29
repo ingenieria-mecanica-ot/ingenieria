@@ -56,6 +56,29 @@ Todo está en `10.04-Carro Redler/V_Actual` de G:. V8 quedó archivada y complet
 - Camisa SKF Speedi-Sleeve 99352, 4 en el carro, pared 0.25. No se modela.
 - Rodamiento NSK 22216EAE4 C3, 8.
 
+## Chaveteros y chavetas (29 dic, sin aplicar en G:)
+Pedido del cálculo (`cad-testera-propia/LEEME.md`, S-CR48): R1.0 en el fondo de los tres chaveteros (dos del eje y el del cubo) y chaflán 1.2 × 45° en las chavetas. Probado en memoria sobre la copia local, sin guardar: entra, 0 errores.
+
+| Pieza | Volumen (mm³) | Masa (kg) |
+|---|---|---|
+| EJ1 | +64.1 | 12.0938 a 12.0943 |
+| EJ2 | +29.1 | 7.9505 a 7.9507 |
+| RU1 | +30.1 | 18.1483 a 18.1485 |
+| CH1 | −193.9 | 0.1232 a 0.1217 |
+| CH2 | −216.0 | 0.0737 a 0.0720 |
+
+**No cierra:** el chaflán en las aristas de arriba quita apoyo, y la memoria 1 no lo descuenta. Con su misma fórmula y 286.7 MPa admisibles:
+
+| Chaveta | Apoyo sin / con chaflán (mm) | Presión (MPa) | Uso |
+|---|---|---|---|
+| De la rueda, en el cubo | 5.0 / 3.8 | 207.4 a 272.9 | 0.72 a 0.95 |
+| Del reductor, en el eje hueco | 3.5 / 2.3 | 228.4 a 347.5 | 0.80 a 1.21, no verifica |
+
+- **A definir por el cálculo:** chaflán solo en las aristas del lado del eje en la chaveta del reductor (ahí quedan 4.3 de apoyo), y qué hacer en la de la rueda, porque el cubo también lleva R1.0.
+- **A confirmar:** el chavetero del reductor termina en un extremo recto a 75 de la punta, contra el que apoya la chaveta de puntas rectas; con fresa de punta queda redondo.
+- **Pendiente de plano del eje:** inspección visual, certificado de material y dureza.
+- **Pendiente de lista de comerciales:** anillo Seeger de 80 con carga axial de 10.8 kN o más.
+
 ## Volver atrás
 - `C:\ingenieria\respaldo-G-20261229-antes-masas-comprados`: cuerpo y vástago Rexroth, rodamiento NSK y retén SKF, antes de asignarles la masa.
 - `C:\ingenieria\carro-v9-20261229\apartado-STEP-_partes-20261229-garra-990`: los trozos .xz del STEP de 639 con la garra a 990, y su MD5.
