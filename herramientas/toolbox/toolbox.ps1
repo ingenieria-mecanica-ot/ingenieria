@@ -1,10 +1,11 @@
 ﻿# Biblioteca Toolbox de esta PC contra la maestra de G:. Uso y pruebas en LEEME.md.
 param(
-    [ValidateSet('Controlar', 'Instalar', 'Volver')][string]$Accion = 'Controlar',
+    [ValidateSet('Controlar', 'Instalar', 'Volver', 'Actualizar')][string]$Accion = 'Controlar',
     [string]$Maestra = 'G:\Unidades compartidas\Ingeniería\Recursos\REC-Componentes CAD Standard\REC.CAD.BUL-Bulonería\Toolbox Maestra',
     [string]$Biblioteca,
     [string]$VersionPC,
-    [string]$Proceso = 'SLDWORKS'
+    [string]$Proceso = 'SLDWORKS',
+    [string]$Registro = 'C:\ingenieria\toolbox-log'    # solo lo usa Actualizar: registro y respaldos
 )
 $ErrorActionPreference = 'Stop'
 
@@ -37,6 +38,51 @@ function Exigir-SolidWorksCerrado {
     if (Get-Process -Name $Proceso -ErrorAction SilentlyContinue) { throw 'SolidWorks está abierto: guardá, cerralo y volvé a correr esto.' }
 }
 
+function Anotar([string]$Texto) {
+    New-Item -ItemType Directory -Path $Registro -Force | Out-Null
+    $linea = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')  $env:COMPUTERNAME  $Texto"
+    Add-Content -LiteralPath "$Registro\toolbox.log" -Value $linea -Encoding UTF8
+    $linea
+}
+
+function Actualizar($Lista, $Propias) {
+    # Copia lo que falta y las piezas propias más nuevas en la maestra. No borra ni pisa nada más.
+    $copiadas = @(); $avisos = @()
+    foreach ($d in @(Comparar $Biblioteca $Lista | Where-Object { $_.Estado -ne 'SOBRA' })) {
+        $origen = Join-Path "$Maestra\SOLIDWORKS Data" $d.Ruta
+        $destino = Join-Path $Biblioteca $d.Ruta
+        $nombre = Split-Path $d.Ruta -Leaf
+        $sha = ($Lista | Where-Object { $_.ruta -eq $d.Ruta }).sha1
+        if ($d.Estado -eq 'DIFIERE') {
+            if ($Propias -notcontains $d.Ruta) { $avisos += "difiere y no es propia, no se toca: $nombre"; continue }
+            # Una medida nueva hecha en esta PC todavía no está en la maestra: pisarla la perdería.
+            if ((Get-Item -LiteralPath $destino).LastWriteTimeUtc -gt (Get-Item -LiteralPath $origen).LastWriteTimeUtc) { $avisos += "más nueva en esta PC, no se toca: $nombre"; continue }
+        }
+        $temporal = "$destino.nuevo"
+        try {
+            New-Item -ItemType Directory -Path (Split-Path $destino) -Force | Out-Null
+            Copy-Item -LiteralPath $origen -Destination $temporal -Force
+            if ((Get-FileHash -LiteralPath $temporal -Algorithm SHA1).Hash -ne $sha) { throw 'la maestra no coincide con su lista' }
+            Exigir-SolidWorksCerrado
+            if ($d.Estado -eq 'DIFIERE') {
+                $respaldo = Join-Path "$Registro\respaldo-$fecha" $d.Ruta
+                New-Item -ItemType Directory -Path (Split-Path $respaldo) -Force | Out-Null
+                Copy-Item -LiteralPath $destino -Destination $respaldo
+            }
+            Move-Item -LiteralPath $temporal -Destination $destino -Force
+            $copiadas += $nombre
+        }
+        catch {
+            if (Test-Path -LiteralPath $temporal) { Remove-Item -LiteralPath $temporal -Force }
+            $avisos += "sin copiar ${nombre}: $($_.Exception.Message)"
+        }
+    }
+    $texto = "$($copiadas.Count) copiadas"
+    if ($copiadas) { $texto += ": $($copiadas -join ', ')" }
+    if ($avisos) { $texto += " | $($avisos.Count) avisos: $($avisos -join '; ')" }
+    $texto
+}
+
 function Cambiar([string]$Actual, [string]$Nueva, [string]$Apartada) {
     # Dos cambios de nombre en el mismo disco; si falla el segundo, se deshace el primero.
     # Directory.Move es todo o nada; Move-Item, con un archivo en uso, deja la carpeta partida.
@@ -65,6 +111,14 @@ try {
     if ($lista.Count -eq 0) { throw 'La lista de la maestra está vacía.' }
     $propias = @(Import-Csv -LiteralPath "$Maestra\piezas-propias.csv" -Encoding UTF8 | Where-Object { $_.grupo -like '1-*' } |
         ForEach-Object { Join-Path $_.carpeta $_.archivo })
+
+    if ($Accion -eq 'Actualizar') {
+        $versionMaestra = [regex]::Match((Get-Content -Raw -LiteralPath "$Maestra\version.txt"), '\d+\.\d+\.\d+\.\d+').Value
+        if (-not $VersionPC) { $VersionPC = (Get-Item (Join-Path (Leer-Registro 'Setup' 'SolidWorks Folder') 'sldworks.exe')).VersionInfo.ProductVersion }
+        if ($VersionPC.Trim() -ne $versionMaestra) { throw "Versión distinta: esta PC tiene $VersionPC y la maestra es de $versionMaestra." }
+        Anotar (Actualizar $lista $propias)
+        exit 0
+    }
 
     if ($Accion -eq 'Controlar') {
         $dif = @(Comparar $Biblioteca $lista)
@@ -97,6 +151,7 @@ try {
     exit 0
 }
 catch {
+    if ($Accion -eq 'Actualizar') { Anotar "sin cambios: $($_.Exception.Message)"; exit 2 }
     "FALLA: $($_.Exception.Message)"
     exit 2
 }
