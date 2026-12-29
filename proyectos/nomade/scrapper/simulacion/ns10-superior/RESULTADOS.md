@@ -1,12 +1,16 @@
 # FEA de NS-10 superior: resultados
 
-**A VERIFICAR. Falta la revisión independiente.** Nudo del riel junto a la unión central. RISA V26 (D-154), cordones según D-146. Acero elástico, sin contacto ni pretensado. Hoja de lectura aprobada el 28 dic (`LECTURA.md`).
+**CONTIENE SUPUESTOS A VERIFICAR:** S-ID4 (cordones que el STEP no trae) y S-ID5 (huella de la rueda del carro).
 
-**Conclusión, solo a resistencia: ninguna lectura pasa de 1, con o sin momentos en las diagonales y cruces.** Las lecturas de fatiga hechas tampoco (0.63 o menos), pero la fatiga por flexión de la chapa lateral del riel y de las paredes de tubo junto a la punta de cada chapa **no está verificada** (§ 6).
+**A VERIFICAR.** Revisión independiente hecha el 28 dic; lo que marcó está corregido o declarado. Nudo del riel junto a la unión central. RISA V26 (D-154), cordones según D-146. Acero elástico, sin contacto ni pretensado. Hoja de lectura aprobada el 28 dic (`LECTURA.md`).
+
+**Conclusión, solo a resistencia: ninguna lectura pasa de 1, con o sin momentos en las diagonales y cruces.** A fatiga, las lecturas del FEA en chapas y cordones dan 0.63 o menos, pero **la cuenta de la memoria pasa de 1 en tres casos** (§ 4), y la fatiga por flexión de la chapa lateral del riel y de las paredes de tubo junto a la punta de cada chapa **no está verificada** (§ 6).
 - **El mayor uso es 0.54: chapa de la cruz horizontal, en el corte A.** La memoria da 0.78.
 - **La chapa de la diagonal le entrega a la columna más fuerza que la que supone la memoria:** cordón 0.19 contra 0.08, y su metal base 0.35 contra 0.12. Verifica.
+- **A fatiga, en la memoria la chapa de la cruz horizontal da 0.74, y 1.03 en el control por ISO 5049-1, sin momentos.** Con momentos, las tres chapas pasan de 1 por AISC: 1.15, 1.08 y 1.01. El FEA da 0.47 o menos en los mismos puntos, pero no reemplaza esa cuenta.
+- **El riel da 0.68 a fatiga (0.89 por ISO).** Sale de la memoria: el FEA no lo lee (§ 4).
 - **Los cordones de la chapa lateral del riel y del rigidizador, que la memoria no verifica, dan 0.31 o menos.**
-- **Cordón por cordón, el mayor es 0.91,** en el metal base de la chapa de la cruz horizontal contra la chapa lateral. Es solo un dato (D-147): los dos cordones juntos dan 0.38.
+- **Cordón por cordón, el mayor es 0.91 (0.96 con momentos),** en el metal base de la chapa de la cruz horizontal contra la chapa lateral. Es solo un dato (D-147): los dos cordones juntos dan 0.38.
 
 El puente no se cambia (D-140): esto solo informa.
 
@@ -26,17 +30,26 @@ La corrida de la malla fina terminó con el aviso `CPU_LIMIT` en el último coma
 |---|---|---|
 | Reacción contra la carga unitaria | — | 0.02 % en la malla fina |
 | Fuerza de los cordones de cada pieza contra la fuerza de su barra | 2 % | 0.09 % o menos |
-| Reacción contra RISA | 2 % | 0.002 % o menos en las tres mallas |
+| Reacción contra RISA | 2 % | 0.002 % o menos. **No es un control independiente:** la carga de la rueda se saca del equilibrio con las siete barras |
+| Rueda por equilibrio contra la barra de RISA | 600 N | Hasta 427 N y 21 N·m con la rueda encima, de unos 70 kN; hasta 232 N y 10.8 N·m sin rueda |
 | Malla media contra fina, usos mayores que 0.2 | 5 % | 0.8 % en resistencia; 1.0 % en fatiga sin momentos. **Con momentos, una lectura no cumple:** corte B de la chapa de la cruz vertical junto a la columna (0.21, 0.26 y 0.21) |
 | Caras con más de dos elementos | 0 | 0 |
-| Forma de los elementos, malla fina | `../CRITERIOS.md` | Jacobiano, colapso, estiramiento y diedros: hasta 0.04 % fuera, ninguno en cordones. **Sesgo volumétrico mayor que 0.7: 7.7 %, no cumple.** Los usos no cambian al refinar |
+| Altura relativa del tetraedro, malla fina | Mayor que 0.1 (`../CRITERIOS.md`) | 12 elementos de 454 958 no llegan; el menor da 0.081 |
+| Jacobiano, colapso, estiramiento y diedros, malla fina | `../calidad.py` | Hasta 0.04 % fuera, ninguno en cordones |
+| Sesgo volumétrico, malla fina | 0.7 (`../MALLAS.md`) | **No cumple el 7.7 %.** Los usos no cambian al refinar |
 
 La llave que une las dos columnas toca el cordón de la chapa de la diagonal. Por eso el equilibrio de la columna y de la llave no se puede cerrar por separado: comparten nodos. Del lado de la columna se toma la fuerza completa del cordón, igual y opuesta a la de la chapa.
 
 ## 3. Resistencia (malla fina)
 «Por grupo»: los dos cordones de una chapa juntos (D-147). «Por separado»: solo como dato.
 
-¹ Con toda la fuerza del cordón sobre la pared de la columna. Parte de esa fuerza entra por la llave, así que el uso real es menor.
+¹ Con toda la fuerza del cordón sobre la pared de la columna. Cerca del 74 % entra por la llave que une las dos columnas, así que 0.38 y 0.50 son cotas altas y no lecturas.
+
+La hoja de lectura daba la llave como pieza sin carga, y no es así. La llave y sus cordones con la columna no se verifican acá: por orden de magnitud, 8.7 kN por cordón, uso medio 0.02.
+
+**El corte A usa dos anchos.** A resistencia, la fuerza leída en 82.5 mm se compara con la capacidad de 55.3 mm, como en la memoria. Con 82.5 mm en los dos lados daría 0.34. El 0.54 queda del lado seguro.
+
+En los cordones de borde la memoria toma el mayor entre el pico y 1.25 veces el promedio; el FEA, solo el pico. Los cordones de la chapa lateral y del rigidizador van por separado porque la memoria no define un grupo para ellos.
 
 ### Diagonales y cruces sin momento (D-107)
 | Verificación | Memoria | FEA, por grupo | FEA, cordón por separado |
@@ -150,6 +163,34 @@ La llave que une las dos columnas toca el cordón de la chapa de la diagonal. Po
 | Borde: chapa de la cruz vertical con la columna | 0.00 | 0.05 | — |
 | Alma del riel sobre la chapa de la diagonal | 0.03 | 0.03 | — |
 
+### Diferencias de más de 10 % con la memoria
+Usos mayores que 0.2. Con causa comprobada:
+- **Corte A de la chapa de la cruz horizontal:** por el ancho que lee el FEA cruza el 57 % de la fuerza de la barra (§ 4).
+- **Pared de la columna bajo la chapa de la diagonal:** el FEA carga ahí también lo que toma la llave (nota ¹).
+- **Metal base de la chapa de la diagonal con la columna:** el FEA le da a ese borde más fuerza que el reparto de la memoria.
+
+Sin causa comprobada:
+
+| Diagonales y cruces | Verificación | Memoria | FEA, por grupo |
+|---|---|---|---|
+| Sin momentos | Chapa lateral del riel bajo la transversal | 0.62 | 0.49 |
+| Sin momentos | Metal base: chapa de la cruz horizontal con la chapa lateral del riel | 0.34 | 0.38 |
+| Sin momentos | Cordón de la columna con el riel | 0.12 | 0.23 |
+| Sin momentos | Metal base: chapa de la cruz vertical con la transversal | 0.18 | 0.23 |
+| Sin momentos | Metal base: chapa de la cruz horizontal con la transversal | 0.17 | 0.22 |
+| Sin momentos | Metal base: chapa de la diagonal con el riel | 0.18 | 0.22 |
+| Sin momentos | Cordones: chapa de la cruz horizontal con la chapa lateral del riel | 0.18 | 0.20 |
+| Sin momentos | Pared de la transversal bajo la chapa de la cruz horizontal, con el momento (D-153) | 0.18 | 0.20 |
+| Con momentos | Chapa lateral del riel bajo la transversal | 0.62 | 0.48 |
+| Con momentos | Corte A, chapa de la diagonal | 0.50 | 0.24 |
+| Con momentos | Metal base: chapa de la cruz horizontal con la chapa lateral del riel | 0.36 | 0.41 |
+| Con momentos | Corte A, chapa de la cruz vertical | 0.31 | 0.09 |
+| Con momentos | Metal base: chapa de la cruz vertical con la transversal | 0.29 | 0.25 |
+| Con momentos | Cordón de la columna con el riel | 0.12 | 0.24 |
+| Con momentos | Metal base: chapa de la cruz horizontal con la transversal | 0.17 | 0.23 |
+| Con momentos | Cordones: chapa de la cruz horizontal con la chapa lateral del riel | 0.19 | 0.22 |
+| Con momentos | Pared de la transversal bajo la chapa de la cruz horizontal, con el momento (D-153) | 0.18 | 0.21 |
+
 ## 4. Fatiga (AISC 360-22, Apéndice 3)
 Lecturas de 0.20 o más.
 | Lectura | Categoría | Sin momentos | Con momentos |
@@ -184,9 +225,16 @@ Lecturas de 0.20 o más.
 | Cruz horizontal | 0.74 / **1.15** | 0.25 / 0.46 |
 | Cruz vertical | 0.17 / **1.01** | 0.08 / 0.25 |
 
+
+| Borde de la chapa de la cruz vertical contra la transversal | Memoria, sin / con momentos | FEA, sin / con momentos |
+|---|---|---|
+| Categoría C | 0.09 / 0.88 | 0.13 / 0.22 |
+| Categoría C″ | 0.09 / 0.94 | 0.13 / 0.22 |
+
+- **El corte C (riel y tubos) no se lee del FEA.** Su fuerza la fija RISA y vale lo de la memoria, categoría E: riel 0.68 (0.89 por ISO); columna y transversal 0.18.
 - **El 0.97 de la cruz vertical ya no vale:** venía de RISA V23, con esa barra de 80×80.
 - **La chapa de la cruz horizontal pasa a ser la más exigida en la memoria: 0.74, y 1.03 en el control por ISO 5049-1.** Con V23 daba 0.44.
-- **Causa de la diferencia con el FEA en esa chapa,** comprobada con `corte_a_reparto.py`: la memoria pone toda la fuerza de la barra en 55 mm de ancho, porque recorta los dos lados por igual. El FEA lee 82 mm, y por ese ancho pasa el 57 % de la fuerza. El resto sale antes hacia los bordes soldados. En la diagonal pasa el 71 % y en la cruz vertical, el 59 %.
+- **Causa de la diferencia con el FEA en esa chapa,** comprobada con `corte_a_reparto.py`: la memoria pone toda la fuerza de la barra en 55 mm de ancho, porque recorta los dos lados por igual. El FEA lee 82 mm, y por ese ancho pasa el 57 % de la fuerza. El resto sale antes hacia los bordes soldados. En la diagonal pasa el 71 % y en la cruz vertical, el 59 %. Esas dos cosas llevan 0.74 a cerca de 0.30; el resto, hasta 0.25, no está separado.
 - **El FEA no reemplaza la cuenta de la memoria.** Cambiar el ancho o el reparto es una interpretación a decidir.
 
 ## 5. Contra IDEA StatiCa
@@ -210,6 +258,9 @@ Modelo «Union central superior» V26, los mismos 73 casos sin momentos en diago
 
 ## 6. Abierto
 - Fatiga por flexión de la chapa lateral del riel y de las paredes de tubo junto a la punta de cada chapa.
+- Chapa de la cruz horizontal: 1.03 a fatiga por ISO en la memoria. Pide una propuesta en la memoria.
+- Causa de las diferencias del cuadro de § 3.
+- Llave entre columnas y sus cordones: sin verificar en este nudo.
 - Giro de los bordes de la chapa lateral del riel, que la memoria toma como empotrados: falta medirlo.
 - Fuerza por cordón en IDEA contra el FEA.
 - Sesgo de los elementos fuera del límite.
