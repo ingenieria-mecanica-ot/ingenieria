@@ -83,6 +83,28 @@ SR = dN / 1.5 * 1e3 / A_ + ((max(Nw) - min(Nw)) * (t.X0 - t.XE) * 1e3 + 2 * TN *
 v('Cajón', 'Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga (cat. C)', SR, fsr('C'), 'MPa')
 v('Cordones', 'Pared–tapa superior, filete de 5 en 150 mm', Hm * rb * 1e3 / 150, W5, 'N/mm')
 c = CH['Puerta de punta: golpe del paragolpe']; v('Cajón', 'Tapa de cabecera de 19.05, F-36: golpe contra el tope', c[2] / 1e3 * 149.3 / 133.4, c[3] / 1e3 * 345. / 225., 'kN·m')
+# --- cajón entre las diagonales: los dos extremos de base soldada más cargados (x = 722.5), con el par de la rueda corrido hasta ahí y el momento de RISA en esa sección
+XB = 612.5 + 110; LB = (1250. - XB) / 1e3
+def rg(L): return max(L) - min(L)
+MR = max(rg([x['Mz'] + e * x['Vy'] * LB for x in L]) for (_, _, nu_), L in CJ.items() for e in (1, -1)) / 1.5
+def sb(y): return dN / 1.5 * 1e3 / AS + (rg(Nw) * (t.X0 - 1103.3) * 1e3 + 2 * TN * 1e3 + MR * 1e6) * abs(y - yg) / Ic
+v('Cajón', "Tapa en el extremo de la brida de la columna: fatiga (cat. E')", sb(226.35), fsr("E'"), 'MPa')
+v('Base del larguero', 'Fondo en el extremo de la base: fatiga (cat. E)', sb(-4.8), fsr('E'), 'MPa')
+# --- base del larguero (conducida): M120 y M121 en N11 y N67. La base toma apoyo en el canto de la tapa y del fondo; el alma no se cuenta. Una combinación por vez.
+LG = {}; YC = sum(t.BL_Y) / 2; HB = t.YS - t.YI; EB = (t.LE[1] + t.T_AL - t.Z0) / 1e3      # del eje de la testera a la cara del alma, m
+for var in ('Piston', 'Tensores'):
+    for r in csv.DictReader(open(SC / f'carro/datos-v18/extremos-{var}.csv', encoding='utf-8-sig'), delimiter=';'):
+        if (r['barra'], r['nudo']) in (('M120', 'N11'), ('M121', 'N67')): LG.setdefault((var, r['barra']), []).append((r['comb'], {k: g(r[k]) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}))
+def bl(x):                                                        # kN y kN·m a: tira arriba, tira abajo, N/mm máximo arriba y abajo, tracción por bulón
+    mz, my = abs(x['Mz']) + abs(x['Vy']) * EB, abs(x['My']) + abs(x['Vz']) * EB; b_ = (t.YS - YC) / HB; N_ = abs(x['N']); c_ = mz / (HB / 1e3)
+    A_, B_ = N_ * (1 - b_) + c_, N_ * b_ + c_; f = my * 1e6 * 3 / 220**2; h_ = hypot(x['Vy'], x['Vz']) * 1e3 / 440 + abs(x['T']) * 1e6 / (220 * HB)
+    return A_, B_, hypot(A_ * 1e3 / 220 + f, h_), hypot(B_ * 1e3 / 220 + f, h_), N_ / 4 + mz / (2 * .116) + my / (2 * .164)
+BL = [bl(x) for L in LG.values() for _, x in L]; W4F = min(W4, .75 * .6 * FU * 4.8); TB4 = max(b[4] for b in BL); TB_ = t.T_BL
+v('Base del larguero', 'Base de 22.23: flexión entre tapa y fondo', 2 * TB4 * (t.YS - t.BL_Y[1]) * (t.BL_Y[1] - t.YI) / HB / 1e3, .9 * F36 * (220 - 2 * 16) * TB_**2 / 4e6, 'kN·m')
+v('Base del larguero', 'M16: barrido de la rosca en la base', TB4, .75 * .6 * FU36 * .875 * pi * 16 * 16 / 1e3, 'kN')
+v('Base del larguero', 'Base–tapa superior, filete de 5', max(b[2] for b in BL), W5, 'N/mm'); v('Base del larguero', 'Base–fondo, filete de 4', max(b[3] for b in BL), W4F, 'N/mm')
+QL = [bl({k: rg([x[k] for c_, x in L if re.match('I-', c_)]) for k in ('N', 'Vy', 'Vz', 'T', 'My', 'Mz')}) for L in LG.values()]
+v('Base del larguero', 'Base–fondo: fatiga de la garganta (cat. F)', max(b[3] for b in QL) / 1.5 / (.707 * 4), fsr('F'), 'MPa')
 # --- agarre del reductor
 Fp = (1.2 * TP + 1.5 * M_E) / 180.; Fs = (TN + M_E) / 180.; Fr = 2 * TN / 180.; LP = t.XP - t.XG; A = t.P_B * t.P_T; r = t.P_T / sqrt(12)
 Mp = Fp * t.P_T / 2 / 1e3; Ze = t.P_B * t.P_T**2 / 4; Fe = pi**2 * 200e3 / (LP / r)**2; Fcr = .658**(F24 / Fe) * F24; Pc = .9 * Fcr * A / 1e3; Mc = .9 * F24 * Ze / 1e6

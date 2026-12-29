@@ -109,6 +109,14 @@ def cajon():
         for y in t.G_Y: a = s * t.XG; p.pol([(a - 130, y - 25.4), (a + 130, y - 25.4), (a + 130, y + 25.4), (a - 130, y + 25.4)], 'oculta')
     p.dh(-t.XF, t.XF, 318, n(2 * t.XF), (t.YI, t.YI)).dh(0, 612.5, 290, '612.5', (t.YI, t.YI)).dh(612.5, t.XL - 2.4, 290, n(t.XL - 2.4 - 612.5), (t.YI, t.YI)).dh(-t.XL, -t.XG - 130, 290, n(t.XL - t.XG - 130), (t.YI, -45)).dh(-t.XG - 130, -t.XG + 130, 262, '260', (-70, -70))
     p.dh(0, 612.5, 90, '612.5', (t.YT, t.YT + 28)).dh(612.5, 1103.3, 90, '490.8', (t.YT + 28, t.YT + 28)).dh(-X, X, 26, n(2 * X), (t.YT, t.YT)); p.txt(p.X(612.5), 60, 'brida de la columna').txt(p.X(1103.3), 60, 'brida de la diagonal'); p.lin((0, -100), (0, 185), 'ej'); return p.svg('Conjunto soldado del cajón')
+def base_larguero():
+    p = P(1040, 420, 1.3, 300, 215); p.pol([(-110, t.YI), (110, t.YI), (110, t.YS), (-110, t.YS)], 'mat nuevo')
+    for x in (-82, 82):
+        for y in t.BL_Y: p.cir(x, y, 14, 'vacio').cir(x, y, 16, 'fina n')
+    p.dh(-110, 110, 20, '220', (t.YS, t.YS)).dh(-82, 82, 384, '164', (t.BL_Y[0], t.BL_Y[0])).dv(110, t.YI, t.YS, '220', -110).dv(500, 94, t.YS, '44', 110).dv(500, t.BL_Y[0], 94, '116', 82).lin((0, -100), (0, 155), 'ej').ref(82, t.BL_Y[0], 560, 330, '4 M16 pasantes', 'start')
+    q = P(1040, 420, 1.3, 760, 215); b = t.T_BL; q.pol([(0, t.YI + 6), (6, t.YI), (b, t.YI), (b, t.YS), (6, t.YS), (0, t.YS - 6)], 'mat nuevo').pol([(-60, t.YS), (4.2, t.YS), (4.2, t.YT), (-60, t.YT)]).pol([(-60, t.YI - 4.8), (4.2, t.YI - 4.8), (4.2, t.YI), (-60, t.YI)]).pol([(-4.8, t.YI), (0, t.YI), (0, t.YS), (-4.8, t.YS)])
+    q.dh(0, b, 384, '22.23', (t.YI, t.YI)).ref(4.2, 141, 815, 24, 'filete de 5 contra la tapa', 'start').ref(4.2, t.YI - 2.4, 815, 350, 'filete de 4 contra el fondo', 'start').ref(-2.4, 30, 700, 215, 'alma', 'end').ref(3, t.YS - 4, 815, 90, 'chaflán de 6', 'start')
+    p.o += q.o; return p.svg('Base roscada del larguero, solo en la testera conducida')
 def seccion():
     p = P(600, 420, 1.45, 290, 235); f = lambda z: z - t.Z0
     p.pol([(-90, t.YS), (90, t.YS), (90, t.YT), (-90, t.YT)]).pol([(-90, t.YI - 4.8), (90, t.YI - 4.8), (90, t.YI), (-90, t.YI)])
@@ -152,4 +160,4 @@ def barras():
     for x0, L, b, tx, red in ((-60, 56, 22, 'Chaveta de la rueda, 22 × 14, extremos redondos', 1), (270, 75, 14, 'Chaveta del reductor, 14 × 9, extremos rectos', 0)):
         y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}')
     return p.svg('Barra roscada, suplemento y chavetas')
-LAM = dict(BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, PLAN=planch)
+LAM = dict(BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, PLAN=planch)

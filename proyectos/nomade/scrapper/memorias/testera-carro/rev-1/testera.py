@@ -89,6 +89,11 @@ def brida(x, V8, n):                                 # contorno y agujeros del C
     import glob; s = cq.Workplane(cq.Shape.importBrep(sorted(glob.glob(f'{V8}/*{n}*'))[0])); f = s.faces('>Y').wires().toPending(); c = s.val().BoundingBox()
     w = cq.Workplane(cq.Solid.extrudeLinear(s.faces('>Y').val().outerWire(), s.faces('>Y').val().innerWires(), cq.Vector(0, -28.6, 0)))
     return w.translate((x - (c.xmin + c.xmax) / 2, YT + 28.6 - c.ymax, 0))
+def base_larguero(x):                                # BR1-UT3 del CAD V8 (22.23, 4 M16 a ±82 y ±58, centro 36), alargada a 220 de alto para soldarla a la tapa y al fondo
+    z = LE[1] + T_AL; w = caja((x - 110, x + 110), (YI, YS), (z, z + T_BL)).edges('|X').edges('<Z').chamfer(6)
+    for dx in (-82, 82):
+        for y in BL_Y: w = w.cut(cil(14, (z - 1, z + T_BL + 1), x + dx, y))
+    return w
 def testera(motriz, V8):
     """dict nombre -> (sólido, grupo, cuántas por testera). Lo que se repite del otro lado lleva el nombre terminado en ' ·2'"""
     N = {}; e, _ = eje(motriz)
@@ -108,6 +113,8 @@ def testera(motriz, V8):
     N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); N['Fondo'] = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90))
     N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)])
     for s in (1, -1): N[f'Brida de la columna{"" if s > 0 else " ·2"}'] = brida(s * 612.5, V8, 'UT1'); N[f'Brida de la diagonal{"" if s > 0 else " ·2"}'] = brida(s * 1103.3, V8, 'UT2')
+    if not motriz:
+        for s in (1, -1): N[f'Base del larguero{"" if s > 0 else " ·2"}'] = base_larguero(s * 612.5)
     return {k: v.val() for k, v in N.items()}
 def kl2(ruta):
     from OCP.gp import gp_Trsf
@@ -119,7 +126,8 @@ def riel():
     b = caja((-1700, 1700), (-157.15, -100), (Z0 - 28.575, Z0 + 28.575)); y = -157.15
     h = caja((-1700, 1700), (y - 11, y), (690, 810)).union(caja((-1700, 1700), (y - 120, y - 109), (690, 810))).union(caja((-1700, 1700), (y - 110, y - 10), (746.75, 753.25)))
     return {'Barra del riel': b.val(), 'HEB 120': h.val()}
-SOLD = ('Pared', 'Alma', 'Tapa superior', 'Fondo', 'Diaf', 'Barras rosc', 'Brida')      # conjunto soldado
+T_BL, BL_Y = 22.23, (-22., 94.)                      # base del larguero, solo en la conducida
+SOLD = ('Pared', 'Alma', 'Tapa superior', 'Fondo', 'Diaf', 'Barras rosc', 'Brida', 'Base')      # conjunto soldado
 if __name__ == '__main__':
     V8, KL, OUT = sys.argv[1], sys.argv[2], Path(sys.argv[3]); OUT.mkdir(parents=True, exist_ok=True)
     def vol(a, b):
