@@ -1,0 +1,56 @@
+.logo svg{width:auto;height:38px}
+.barra{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.barra progress{flex:1 1 160px;height:10px;accent-color:var(--accent)}
+button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.sec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:30px 0 10px}.sec h2{margin:0}
+fieldset{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:12px 14px;margin:0 0 10px;min-width:0}
+fieldset.ok{border-left-color:var(--ok)}
+legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:4px}legend+*{clear:both}
+.q{margin:0 0 4px}.w{color:var(--muted);font-size:14px;margin:0 0 8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.ops label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ops input{accent-color:var(--accent);margin:0}
+textarea{width:100%;margin-top:8px;min-height:64px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<header><div class="top"><div class="logo" style="display:flex;align-items:center">%%LOGO%%</div></div><h1>Definiciones de FEA e IDEA StatiCa</h1>
+<div class="sub">Elegí una opción en cada punto. Con «Otra cosa» escribís el cambio. Se guarda solo; podés cortar y seguir después.</div></header>
+<div class="barra"><b id="cuenta"></b><progress id="prog" max="85" value="0" aria-label="Puntos respondidos"></progress><label><input type="checkbox" id="falta"> Ver solo lo que falta</label><button id="copiar">Copiar respuestas</button><span id="estado" role="status">Cargando…</span></div>
+<main id="m"></main></div>
+<script>
+const S=%%DATOS%%,R={},T={},$=x=>document.getElementById(x),el=(t,p={},...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e};
+const items=S.flatMap(s=>s.it),OK='OK con la propuesta',OTRA='Otra cosa';
+let db=null;
+const listo=x=>{const r=R[x.id];return !!r&&(r.op===OTRA||(x.dato&&!r.op)?!!(r.texto||'').trim():!!r.op)};
+function pintar(x){const r=R[x.id]||{};for(const i of x.f.querySelectorAll('input'))i.checked=i.value===r.op;
+ x.ta.hidden=!(x.dato||r.op===OTRA||r.texto);if(document.activeElement!==x.ta)x.ta.value=r.texto||'';x.f.classList.toggle('ok',listo(x));resumen()}
+function resumen(){const k=items.filter(listo).length;$('cuenta').textContent=k+' de '+items.length+' respondidos';$('prog').value=k;
+ const f=$('falta').checked;for(const x of items)x.f.hidden=f&&listo(x)&&!x.f.contains(document.activeElement)}
+// las escrituras van de a una; lo que cambia mientras guarda vuelve a la cola
+const pend=new Set();let andando=false;
+async function guardar(id){pend.add(id);if(!db){$('estado').textContent='Todavía sin guardar';return}if(andando)return;andando=true;let mal=false;
+ $('estado').textContent='Guardando…';
+ for(const i of pend){pend.delete(i);try{await db.doc('respuestas/'+i).set({...R[i]})}catch(e){mal=true;pend.add(i);break}}
+ andando=false;$('estado').textContent=mal?'No se pudo guardar. Usá «Copiar respuestas».':'Guardado'}
+function poner(x,c,espera){R[x.id]={op:'',texto:'',...R[x.id],...c,n:x.n,punto:x.t};pintar(x);clearTimeout(T[x.id]);T[x.id]=setTimeout(()=>{T[x.id]=0;guardar(x.id)},espera)}
+for(const s of S){const b=el('button',{textContent:'OK a lo que falta de este bloque'});
+ b.onclick=()=>s.it.forEach(x=>{if(!x.dato&&!(R[x.id]||{}).op)poner(x,{op:OK},0)});
+ $('m').append(el('div',{className:'sec'},el('h2',{textContent:s.t}),b));
+ for(const x of s.it){const ops=el('div',{className:'ops'});
+  for(const o of [...(x.dato?[]:[OK]),...x.alt,OTRA])ops.append(el('label',{},el('input',{type:'radio',name:x.id,value:o,onchange:()=>{poner(x,{op:o},0);if(o===OTRA)x.ta.focus()}}),o));
+  x.ta=el('textarea',{placeholder:x.dato?'Escribí el dato':'Escribí el cambio',oninput:()=>poner(x,{texto:x.ta.value},700)});x.ta.setAttribute('aria-label','Respuesta escrita al punto '+x.n);
+  x.f=el('fieldset',{},el('legend',{textContent:x.n+'. '+x.t.replace('DATO: ','')}),el('p',{className:'q',textContent:x.q}));
+  if(x.w)x.f.append(el('p',{className:'w',textContent:x.w}));x.f.append(ops,x.ta);$('m').append(x.f)}}
+items.forEach(pintar);$('falta').onchange=resumen;
+$('copiar').onclick=async()=>{const t=items.filter(listo).map(x=>x.n+'. '+[R[x.id].op,R[x.id].texto].filter(Boolean).join(': ')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('estado').textContent='Copiado: pegalo en el chat'}
+ catch(e){let c=$('salida');if(!c){c=el('textarea',{id:'salida',readOnly:true});c.setAttribute('aria-label','Respuestas para copiar');$('m').before(c)}c.value=t;c.select();$('estado').textContent='Copiá el texto del recuadro'}};
+(async()=>{let v=false;const t=setTimeout(()=>{if(!v)$('estado').textContent='Sin conexión para guardar. Usá «Copiar respuestas».'},10000);
+ const d=window.claude&&await claude.use('db');if(!d){v=true;clearTimeout(t);$('estado').textContent='No se guarda en esta vista. Usá «Copiar respuestas».';return}
+ d.collection('respuestas').limit(200).onSnapshot(q=>{v=true;clearTimeout(t);
+  for(const s of q.docs){const x=items.find(i=>i.id===s.id);if(x&&!T[x.id]&&!pend.has(x.id)){R[x.id]={...s.data()};pintar(x)}}
+  if(!db){db=d;$('estado').textContent='Se guarda solo';for(const i of pend){guardar(i);break}}
+ },()=>{v=true;clearTimeout(t);$('estado').textContent='No se pudo leer lo guardado. Usá «Copiar respuestas».'})})();
+</script></body></html>

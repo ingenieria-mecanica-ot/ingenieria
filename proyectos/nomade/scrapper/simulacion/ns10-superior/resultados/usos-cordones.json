@@ -1,0 +1,986 @@
+{
+"con M|w_COL_riel>COL": [
+0.11642614086680615,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+9
+],
+"con M|w_COL_riel>RIEL": [
+0.1164261408668535,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+9
+],
+"con M|w_TRANS_RALA>TRANS": [
+0.06767721396267884,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"con M|w_TRANS_RALA>RALA": [
+0.06767721396264911,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"con M|w_G9_riel_a>RIEL": [
+0.08248196593900796,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"con M|w_G9_riel_a>G9": [
+0.082481965939049,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"con M|w_G9_col_a>COL": [
+0.04691410012901031,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G9_col_a>LLAVE": [
+0.08444408368957128,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G9_col_a>G9": [
+0.12017156996745401,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G1_trans_a>TRANS": [
+0.12791931976289034,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+12
+],
+"con M|w_G1_trans_a>G1": [
+0.12791931976290474,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+12
+],
+"con M|w_G1_col_a>COL": [
+0.11554552918220005,
+"Piston_CENTRADO",
+"N525",
+22
+],
+"con M|w_G1_col_a>G1": [
+0.1155455291819947,
+"Piston_CENTRADO",
+"N525",
+22
+],
+"con M|w_G5_rala1_a>RALA": [
+0.21067156752016342,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_G5_rala1_a>G5": [
+0.21067156752014976,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_G5_rala2_a>RALA": [
+0.22622690701882964,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_G5_rala2_a>G5": [
+0.22622690701889944,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_G5_trans_a>TRANS": [
+0.15193253808414187,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_G5_trans_a>G5": [
+0.15193253808411744,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RALA_riel_a>RIEL": [
+0.07942326494777184,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+18
+],
+"con M|w_RALA_riel_a>RALA": [
+0.07942326494778477,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+18
+],
+"con M|w_LLAVE_col_a>COL": [
+0.02445919418626873,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_LLAVE_col_a>LLAVE": [
+0.024459194186206575,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_RP_alma_a>RIEL": [
+0.06061337337817564,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N477",
+97
+],
+"con M|w_RP_alma_a>RP": [
+0.060613373378161396,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N477",
+97
+],
+"con M|w_RP_rala_a>RP": [
+0.18402035662648625,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_rala_a>RALA": [
+0.18402035662653787,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_s_a>RIEL": [
+0.06882952224318341,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"con M|w_RP_ala_s_a>RP": [
+0.06882952224322143,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"con M|w_RP_ala_i_a>RIEL": [
+0.06191037323686548,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_i_a>RP": [
+0.06191037323686582,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_G9_riel_b>RIEL": [
+0.08432782228981134,
+"Tensores_DERECHA-CENTRO",
+"N526",
+11
+],
+"con M|w_G9_riel_b>G9": [
+0.08432782228982867,
+"Tensores_DERECHA-CENTRO",
+"N526",
+11
+],
+"con M|w_G9_col_b>COL": [
+0.04770465613563473,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G9_col_b>LLAVE": [
+0.0841651940949875,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G9_col_b>G9": [
+0.12077406560754801,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_G1_trans_b>TRANS": [
+0.14263215988673433,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"con M|w_G1_trans_b>G1": [
+0.14263215988694009,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"con M|w_G1_col_b>COL": [
+0.13728581803787898,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"con M|w_G1_col_b>G1": [
+0.13728581803771425,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"con M|w_G5_rala1_b>RALA": [
+0.21104720425889617,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_G5_rala1_b>G5": [
+0.2110472042589011,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_G5_rala2_b>RALA": [
+0.2831495302154101,
+"Piston_CENTRADO",
+"N372",
+8
+],
+"con M|w_G5_rala2_b>G5": [
+0.2831495302153969,
+"Piston_CENTRADO",
+"N372",
+8
+],
+"con M|w_G5_trans_b>TRANS": [
+0.17135184779340745,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_G5_trans_b>G5": [
+0.17135184779343896,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RALA_riel_b>RIEL": [
+0.0807079536973529,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+97
+],
+"con M|w_RALA_riel_b>RALA": [
+0.080707953697336,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+97
+],
+"con M|w_LLAVE_col_b>COL": [
+0.023877487610986098,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_LLAVE_col_b>LLAVE": [
+0.02387748761100319,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_RP_alma_b>RIEL": [
+0.0672546250388357,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"con M|w_RP_alma_b>RP": [
+0.06725462503882793,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"con M|w_RP_rala_b>RP": [
+0.056179802120038605,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_rala_b>RALA": [
+0.05617980212004577,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_s_b>RIEL": [
+0.1087130514671924,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_s_b>RP": [
+0.10871305146719083,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_i_b>RIEL": [
+0.11619735263845431,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_RP_ala_i_b>RP": [
+0.11619735263843589,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"con M|w_PRATT_p_a>PRATT": [
+0.16524412058090363,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_p_a>G9": [
+0.1652441205808289,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_p_b>PRATT": [
+0.155431041988436,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_p_b>G9": [
+0.155431041988408,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_m_a>PRATT": [
+0.12162472834761612,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_m_a>G9": [
+0.12162472834761612,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_m_b>PRATT": [
+0.128691136245298,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_PRATT_m_b>G9": [
+0.1286911362452863,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_CRUZV_p_a>CRUZV": [
+0.1264970181926142,
+"Piston_CENTRADO",
+"N525",
+101
+],
+"con M|w_CRUZV_p_a>G1": [
+0.1264970181926532,
+"Piston_CENTRADO",
+"N525",
+101
+],
+"con M|w_CRUZV_p_b>CRUZV": [
+0.10865639114095657,
+"Piston_CENTRADO",
+"N525",
+123
+],
+"con M|w_CRUZV_p_b>G1": [
+0.10865639114097954,
+"Piston_CENTRADO",
+"N525",
+123
+],
+"con M|w_CRUZV_m_a>CRUZV": [
+0.10598109448615707,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_CRUZV_m_a>G1": [
+0.10598109448622729,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"con M|w_CRUZV_m_b>CRUZV": [
+0.15746176891093425,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"con M|w_CRUZV_m_b>G1": [
+0.15746176891095912,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"con M|w_CRUZH_p_a>CRUZH": [
+0.20492212165144646,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_CRUZH_p_a>G5": [
+0.20492212165142465,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_CRUZH_p_b>CRUZH": [
+0.22492890666828788,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"con M|w_CRUZH_p_b>G5": [
+0.22492890666826132,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"con M|w_CRUZH_m_a>CRUZH": [
+0.22305621897088063,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_CRUZH_m_a>G5": [
+0.22305621897082503,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_CRUZH_m_b>CRUZH": [
+0.22097962649784336,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"con M|w_CRUZH_m_b>G5": [
+0.22097962649787553,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_COL_riel>COL": [
+0.11633408869830981,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+9
+],
+"sin M|w_COL_riel>RIEL": [
+0.116334088698361,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+9
+],
+"sin M|w_TRANS_RALA>TRANS": [
+0.06666962275360969,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"sin M|w_TRANS_RALA>RALA": [
+0.0666696227536462,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"sin M|w_G9_riel_a>RIEL": [
+0.07039137736182031,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"sin M|w_G9_riel_a>G9": [
+0.070391377361872,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"sin M|w_G9_col_a>COL": [
+0.05116026281344084,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G9_col_a>LLAVE": [
+0.08477958034511901,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G9_col_a>G9": [
+0.12402783277222404,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G1_trans_a>TRANS": [
+0.09866275644291822,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_trans_a>G1": [
+0.09866275644295296,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_col_a>COL": [
+0.08801099212693929,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_col_a>G1": [
+0.08801099212686589,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G5_rala1_a>RALA": [
+0.21770387734364216,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_G5_rala1_a>G5": [
+0.2177038773436292,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_G5_rala2_a>RALA": [
+0.2659906905588176,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_G5_rala2_a>G5": [
+0.26599069055886576,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_G5_trans_a>TRANS": [
+0.15131121614469523,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_G5_trans_a>G5": [
+0.15131121614467705,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RALA_riel_a>RIEL": [
+0.09262746761365288,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N525",
+114
+],
+"sin M|w_RALA_riel_a>RALA": [
+0.09262746761366385,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N525",
+114
+],
+"sin M|w_LLAVE_col_a>COL": [
+0.02520583555176524,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_LLAVE_col_a>LLAVE": [
+0.025205835551763187,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_RP_alma_a>RIEL": [
+0.057835168414996314,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"sin M|w_RP_alma_a>RP": [
+0.057835168414981146,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"sin M|w_RP_rala_a>RP": [
+0.1796418508851508,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_rala_a>RALA": [
+0.17964185088519985,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_ala_s_a>RIEL": [
+0.06733801678121769,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"sin M|w_RP_ala_s_a>RP": [
+0.06733801678124515,
+"Tensores_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+10
+],
+"sin M|w_RP_ala_i_a>RIEL": [
+0.062338509386323064,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_RP_ala_i_a>RP": [
+0.06233850938630638,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_G9_riel_b>RIEL": [
+0.0831062229394493,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"sin M|w_G9_riel_b>G9": [
+0.08310622293948004,
+"Tensores_DERECHA-CENTRO",
+"N526",
+8
+],
+"sin M|w_G9_col_b>COL": [
+0.04753146135851861,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G9_col_b>LLAVE": [
+0.0798292717079196,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G9_col_b>G9": [
+0.11667203245654022,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_G1_trans_b>TRANS": [
+0.08671476131237536,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_trans_b>G1": [
+0.08671476131254038,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_col_b>COL": [
+0.07321582882356065,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G1_col_b>G1": [
+0.07321582882351473,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+13
+],
+"sin M|w_G5_rala1_b>RALA": [
+0.20409921585231589,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_G5_rala1_b>G5": [
+0.20409921585231605,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_G5_rala2_b>RALA": [
+0.23260266071194535,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_G5_rala2_b>G5": [
+0.2326026607119552,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_G5_trans_b>TRANS": [
+0.1596576688107426,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_G5_trans_b>G5": [
+0.15965766881079588,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RALA_riel_b>RIEL": [
+0.0686323126891214,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N372",
+101
+],
+"sin M|w_RALA_riel_b>RALA": [
+0.06863231268909378,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N372",
+101
+],
+"sin M|w_LLAVE_col_b>COL": [
+0.02434141142404573,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_LLAVE_col_b>LLAVE": [
+0.02434141142399647,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_RP_alma_b>RIEL": [
+0.06798843527432048,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_RP_alma_b>RP": [
+0.0679884352743108,
+"Tensores_CENTRADO",
+"N372",
+8
+],
+"sin M|w_RP_rala_b>RP": [
+0.05527245033970326,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_rala_b>RALA": [
+0.055272450339712,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_ala_s_b>RIEL": [
+0.10254387200231027,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_ala_s_b>RP": [
+0.10254387200231234,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_ala_i_b>RIEL": [
+0.11763223876858439,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_RP_ala_i_b>RP": [
+0.11763223876855868,
+"Piston_CENTRADO",
+"N372",
+97
+],
+"sin M|w_PRATT_p_a>PRATT": [
+0.1329942786109921,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_p_a>G9": [
+0.13299427861093388,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_p_b>PRATT": [
+0.13195244228215988,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_p_b>G9": [
+0.13195244228213476,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_m_a>PRATT": [
+0.1529571728748503,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_m_a>G9": [
+0.15295717287487362,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_m_b>PRATT": [
+0.15332946407556286,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_PRATT_m_b>G9": [
+0.15332946407554932,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N36",
+13
+],
+"sin M|w_CRUZV_p_a>CRUZV": [
+0.09523079821165997,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"sin M|w_CRUZV_p_a>G1": [
+0.09523079821171258,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+13
+],
+"sin M|w_CRUZV_p_b>CRUZV": [
+0.07226244265465474,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+66
+],
+"sin M|w_CRUZV_p_b>G1": [
+0.07226244265463841,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+66
+],
+"sin M|w_CRUZV_m_a>CRUZV": [
+0.07436988782773182,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+66
+],
+"sin M|w_CRUZV_m_a>G1": [
+0.07436988782773207,
+"Piston_RUEDA IZQ - CENTRO DERECHO",
+"N476",
+66
+],
+"sin M|w_CRUZV_m_b>CRUZV": [
+0.061648617454446476,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+66
+],
+"sin M|w_CRUZV_m_b>G1": [
+0.061648617454436304,
+"Piston_RUEDA DER - CENTRO IZQUIERDO",
+"N36",
+66
+],
+"sin M|w_CRUZH_p_a>CRUZH": [
+0.23179132978895658,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_p_a>G5": [
+0.23179132978893377,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_p_b>CRUZH": [
+0.212086864307752,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_p_b>G5": [
+0.21208686430772775,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_m_a>CRUZH": [
+0.21664278114716526,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_m_a>G5": [
+0.21664278114711097,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_m_b>CRUZH": [
+0.20819167102460148,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+],
+"sin M|w_CRUZH_m_b>G5": [
+0.20819167102463848,
+"Tensores_RUEDA IZQ - CENTRO DERECHO",
+"N372",
+8
+]
+}

@@ -34,7 +34,7 @@ Vale para toda memoria del proyecto Nómade desde el 14 dic 2026 (decisiones D-8
 Dibujos de línea (contornos negros, cortes en zigzag, ejes de trazo y punto), color solo en el esquema del resumen. Sin superposición de flechas, cotas ni rótulos; rótulos dentro de las piezas. Cotas desde bordes de pieza (D-74). Compilación con 0 cajas desbordadas (Overfull).
 
 ## 5. Memorias de uniones (aprobado el 16 dic 2026, D-115)
-Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` (plugin `ingenieria`) y su memoria sigue el ejemplo de referencia. Además de lo anterior lleva:
+Toda unión se verifica con el procedimiento de la skill `verificacion-analitica` (plugin `ingenieria`) y su memoria sigue el ejemplo de referencia. Además de lo anterior lleva:
 1. **Identificación de la unión**, al comienzo de la demanda, en una tabla: barra que pasa, barras que terminan, pieza de unión, interfaces numeradas, unión tipo del Manual AISC, reparto de la fuerza y dónde termina la fuerza. Cada fila con su origen (CAD, Manual, norma).
 2. **Demanda por interfaz** con el reparto de la unión tipo, diagrama de cuerpo libre y control de equilibrio. Cada fuerza va por una sola vía.
 3. **Cadena completa de estados límite**: barra, conector barra–chapa, chapa, conector chapa–apoyo y la pieza que recibe (ala, alma o pared de tubo). La memoria no termina en el cordón.
@@ -46,7 +46,7 @@ Toda unión se verifica con el procedimiento de la skill `verificacion-uniones` 
 9. **Geometría real de la cartela** en los esquemas (contorno del CAD, con sus chaflanes y despuntes), siempre que se pueda.
 10. **Unión desarmada** (22 dic 2026, D-120): un cuerpo libre por barra y por chapa, con el valor de cada fuerza y momento de interfaz, iguales y opuestos en la pieza vecina, y el punto de trabajo marcado. El control de equilibrio se muestra por pieza.
 
-Ejemplos escritos del razonamiento: `plugin/skills/verificacion-uniones/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
+Ejemplos escritos del razonamiento: `plugin/skills/verificacion-analitica/ejemplo-nudo-cartelas.md` y `ejemplo-empalme-bulones.md`.
 
 ## 6. Antes de emitir
 Checklist de las normas de trabajo §15, revisión independiente y control de este estándar punto por punto.

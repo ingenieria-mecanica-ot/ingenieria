@@ -61,8 +61,8 @@ def set_durmiente(L_, B_, H_, s_):
     Wd = Bd * Ld * Hd * 2400 * 9.81
     xd = np.arange(x0, L, sep); idx = np.array([int(round(x / h)) for x in xd])
 
-def barrido(Pa, Pb, ks=(0.5, 1, 2), e_min=1.0, paso=0.05, sepw=3.0):
-    """Par de ruedas de una testera (entre ejes 3,0 m). Devuelve máxima fuerza en un durmiente y máximo momento del riel."""
+def barrido(Pa, Pb, ks=(0.5, 1, 2), e_min=1.0, paso=0.05, sepw=2.594):
+    """Par de ruedas de una testera (entre ejes 2.594 m, STEP, D-TR67). Devuelve máxima fuerza en un durmiente y máximo momento del riel."""
     Rmax = Mmax = 0
     for kf in ks:
         for xa in np.arange(e_min, L - e_min - sepw + 1e-9, paso):

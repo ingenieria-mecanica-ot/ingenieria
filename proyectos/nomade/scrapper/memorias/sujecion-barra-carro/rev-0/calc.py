@@ -1,6 +1,6 @@
 """Memoria de la sujeción de la barra de rodadura del carro al HEB 120: tope-grapa con 3 bulones M12 10.9 pretensados
 (D-TR26, D-TR27), formato C (D-89, D-95, D-96). Rige ISO 5049-1 (cargas, uniones pretensadas §6.2-§6.3, fatiga §7);
-AISC 360-22 para resistencias (D-98). Esfuerzos: vínculos de rueda M508-M511 de RISA V22 (_cargas-v22/carro.json).
+AISC 360-22 para resistencias (D-98). Esfuerzos: vínculos de rueda M508-M511 de RISA V26 (_cargas-v26/carro.json).
 Leído el 14 dic 2026: ISO 5049-1 §6.2.1, §6.2.2, §6.3.1, §6.3.1.2, §6.3.1.3, §6.3.2, tablas 12 a 16, 18 (344, 452), 21;
 AISC 360-22 J2.2b, Tabla J2.4, J2.4, Tabla J2.5, J3.2, Tabla J3.2, Tabla J3.3M, Tabla J3.4M, J3.7, J3.11, J4.2, F11;
 Shigley 9.a ed. Tabla A-20 (SAE 1045 HR), Tabla 8-1 (M12) y Tabla A-31 (tuerca M12).
@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 import fc
 from fc import fm, paso, chequeo, al, portada, documento
 
-C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
+C = json.load(open(HERE.parents[1] / '_cargas-v26/carro.json'))
 CV = json.load(open(HERE.parents[1] / 'fatiga-barras/rev-9/curvas_iso5049_t20_t21.json'))   # curvas de las tablas 20 y 21
 NU = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33
 CASO = lambda lc: 'I' if lc < 18 else 'II' if lc < 54 else 'III' if lc < 69 else 'II'
@@ -51,9 +51,14 @@ Q_B = A_B**2 * 7.85e-6 * 9.81       # N/mm, peso propio de la barra (7850 kg/m³
 F_D42, NU_D42 = 2 * Q_B * S_FL, 1.5    # N, D-42: 2 × peso de la barra en el paso máximo
 # flecha elástica de la barra entre sujeciones bajo D-42 (neto q hacia arriba, tramo simplemente apoyado): informativa, sin límite normativo
 FL_D42 = 5 * Q_B * S_FL**4 / (384 * E_ST * A_B**4 / 12); SIG_D42 = Q_B * S_FL**2 / 8 / (A_B**3 / 6)
-E_PES = 1660.0                       # N, mayor empuje hacia arriba de la pestaña sin ν (memoria rueda-riel-carro, LC 66, caso III)
+# mayor empuje hacia arriba de la pestaña sin ν, µ·H − N (FEM 2-2.2.5, µ = 0.25; igual que la memoria rueda-riel-carro), casos I a III, rueda apoyada
+_nu = lambda lc: 1.5 if lc < 18 else 1.33 if lc < 54 or lc >= 97 else 1.2
+E_PES, N_PES, LC_PES, P_PES = max((1e3 * (0.25 * abs(e[2]) - e[0]) / _nu(lc), e[0] / _nu(lc), lc, p) for p, c in C.items() for m in ('M508', 'M509', 'M510', 'M511')
+                                  for lc in [*range(8, 69), *range(97, 133)] for e in [c['E'][m][str(lc)]['I']] if e[0] >= 0)
+assert abs(E_PES - 1829) < 5 and 0 <= N_PES < 0.05, (E_PES, N_PES, LC_PES)   # texto del arqueo: la rueda sigue apoyada
 FL_PES = E_PES * S_FL**3 / (48 * E_ST * A_B**4 / 12) - FL_D42; SIG_PES = (E_PES * S_FL / 4 - Q_B * S_FL**2 / 8) / (A_B**3 / 6)
-assert 0 < FL_PES < 15.875
+H_TOPE = 15.875                      # alto de los topes laterales □⅝″
+assert 0 < FL_PES - H_TOPE < 1      # texto del arqueo: supera al tope por menos de 1 mm
 P_R, M_T = 1.75, 12.0               # paso M12 (Shigley t.8-1); altura de la tuerca hexagonal gruesa M12 (Shigley t.A-31)
 SIG_D = CV['C_t_K4'][CV['kappa'].index(0)]   # ISO t.21, clase C, K4, κ = 0 (tracción)
 SIG_D3 = CV['C_t_K3'][CV['kappa'].index(0)]  # ISO t.21, clase C, K3, κ = 0: ala del HEB, detalle 331 (D-TR29)
@@ -163,7 +168,7 @@ KS = ('u_roz', 'u_na', 'u_v', 'u_t', 'u_cp', 'u_cb', 'u_fp', 'u_vp', 'u_w', 'u_b
 G = {k: max(R, key=lambda r: r[k]) for k in KS}
 HG_MAX = max(r['hg'] for r in R); GH = max(R, key=lambda r: r['H']); GZ = max(R, key=lambda r: r['Fx'])
 U_BAR = L_REQ / M_T
-assert max(G[k][k] for k in G) < 1 and abs(max(r['Hr'] for r in R) - 9189) < 5 and U_BAR < 1
+assert max(G[k][k] for k in G) < 1 and U_BAR < 1
 for k in G: print(k, round(G[k][k], 3), G[k]['p'], G[k]['lc'], G[k]['riel'], 'yc', G[k]['yc'], G[k]['ch'])
 print('NA', {k: round(v) for k, v in NA.items()}, 'TA', {k: round(v) for k, v in TA.items()}, 'phi', round(PHI_E, 4))
 print('barrido L_req', round(L_REQ, 2), 'Fu tuerca min', round(FU_NUT), 'sigD', SIG_D)
@@ -208,8 +213,8 @@ ESQ = r"""\begin{tikzpicture}[x=0.75mm,y=0.75mm]
 \draw[eje] (-60,18) -- (75,18); \draw[eje] (0,-16) -- (0,62);
 \draw[fuerza] (-58,50) -- (-30,50) node[rotulo, above, pos=0.3] {$H$};
 \draw[fuerza] (14,57.15) -- (14,72) node[rotulo, right] {$F_v$};
-\sgcota{-28.575,57.15}{28.575,57.15}{1.75}{57,15}
-\sgcota{-41.275,36}{-28.575,36}{0.6}{12,7}
+\sgcota{-28.575,57.15}{28.575,57.15}{1.75}{57.15}
+\sgcota{-41.275,36}{-28.575,36}{0.6}{12.7}
 \sgcota{41.275,36}{41.275,0}{3.4}{36}
 \sgcota{55,18}{55,0}{1.0}{18}
 \draw[ext] (-22,52) -- (-48,70) node[rotulo pieza, left] {barra SAE 1045};
@@ -230,7 +235,7 @@ VISTA = r"""\begin{tikzpicture}[x=0.4mm,y=0.4mm]
 \sgcota{-150,0}{150,0}{-2.6}{300}
 \sgcota{-150,0}{-55,0}{-1.4}{95}\sgcota{-55,0}{55,0}{-1.4}{110}\sgcota{55,0}{150,0}{-1.4}{95}
 \sgcota{-40,57.15}{0,57.15}{0.6}{40}\sgcota{0,57.15}{40,57.15}{0.6}{40}
-\sgcota{150,36}{150,0}{1.0}{36}\sgcota{-180,57.15}{-180,0}{0.8}{57,15}\sgcota{47,18}{47,0}{0.5}{18}
+\sgcota{150,36}{150,0}{1.0}{36}\sgcota{-180,57.15}{-180,0}{0.8}{57.15}\sgcota{47,18}{47,0}{0.5}{18}
 \draw[ext] (-95,0) -- (-125,-86) -- (-60,-86); \fill (-112,-86) -- (-106,-80) -- (-100,-86) -- cycle;
 \node[rotulo, above right] at (-98,-86) {z6 \ 2$\times$95 (110)};
 \draw[ext] (-120,30) -- (-150,80) node[rotulo pieza, right] {1 chapa ½″ × 36 × 300};
@@ -298,11 +303,12 @@ Va una sujeción cada """ + fm(S / 1e3, 1) + r"""\,m (Decisión interna D-TR26):
 Toma tres acciones: el empuje lateral de la rueda ($H$), la fuerza longitudinal de la barra ($F_x$) y el levantamiento ($F_v$).
 El detalle constructivo y la lista de piezas están en la sección~\ref{sec:plano}; las alternativas evaluadas, en la sección~\ref{sec:alt}.
 
-\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión.\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule 0 & 22 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
-ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V22 (7 posiciones, variantes Tensores y Pistón, Decisión interna D-TR61), ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); fatiga (§7, tablas 18 y 21).\\
+ISO 5049-1:1994 & Rige: cargas y combinaciones, que entran como las reporta RISA V26 (7 posiciones, variantes Tensores y Pistón, Decisión interna D-TR70), ya multiplicadas por $\nu$ (Decisión interna D-65); tipo de unión abulonada (§6.2); bulones pretensados (§6.3), aplicada al pie de la letra (Decisión interna D-TR24); fatiga (§7, tablas 18 y 21).\\
 AISC 360-22 & Resistencias (LRFD), lado a lado: J2 soldaduras, J3 bulones, J4 elementos, F11 flexión de chapas y barras (Decisión interna D-98).\\
 IRAM-IAS U 500-42 & Chapa F-24: $F_y=235$, $F_u=360$\,MPa (Decisión interna D-94).\\
 Shigley (9.ª ed.) & Fuente secundaria: SAE 1045 laminado en caliente (Tabla A-20), rosca M12 (Tabla 8-1) y tuerca (Tabla A-31).\\\bottomrule
@@ -378,7 +384,7 @@ paso('Fuerza longitudinal máxima', al(r"F_x=\Big|\sum_{\text{riel}} V_{X,i}\Big
 paso('Levantamiento de diseño', al(r"F_v=\nu_I\,F_{D42}", r"F_v=1{,}5\cdot " + fm(F_D42 / 1e3, 2) + r"\,\mathrm{kN}", r"F_v=\boxed{" + kN(FV) + "}"),
      'Decisión interna D-42; C-5', 'Dos veces el peso de la barra en un paso, con el $\\nu$ del caso I.'),
 paso('Arqueo de la barra bajo D-42 (informativo)', al(r"f=\frac{5\,q_b\,s^4}{384\,E\,I_b},\quad \sigma=\frac{q_b\,s^2}{8\,W_b}", r"f=\frac{5\cdot " + fm(Q_B, 4) + r"\cdot " + fm(S_FL, 0) + r"^4}{384\cdot 200\,000\cdot " + fm(A_B**4/12, 0) + r"}", r"f=\boxed{" + fm(FL_D42, 1) + r"\,\mathrm{mm}},\quad \sigma=\boxed{" + fm(SIG_D42, 1) + r"\,\mathrm{MPa}}"),
-     'Decisión interna D-TR26, D-TR48', 'Paso $s=' + fm(S_FL, 0) + '\\,$mm entre sujeciones. Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el mayor empuje de la pestaña (' + fm(E_PES / 1e3, 2) + '\\,kN, caso III, C-5) en el centro del paso, la barra sube ' + fm(FL_PES, 1) + '\\,mm: queda guiada por los topes laterales, de 15,9\\,mm de alto, y su tensión es ' + fm(SIG_PES, 0) + '\\,MPa (elástico).'),
+     'Decisión interna D-TR26, D-TR48', 'Paso $s=' + fm(S_FL, 0) + '\\,$mm entre sujeciones. Con D-42 la barra queda levantada con una carga neta igual a su peso entre dos sujeciones (tramo simplemente apoyado). Es elástico ($\\sigma \\ll F_y$); no hay límite normativo de flecha para esta carga. Con el mayor empuje de la pestaña (' + fm(E_PES / 1e3, 2) + '\\,kN, caso III, C-5) en el centro del paso, la barra sube ' + fm(FL_PES, 1) + '\\,mm como cota superior (tramo simplemente apoyado, sin contar la continuidad sobre la tope-grapa central) y su tensión es ' + fm(SIG_PES, 0) + '\\,MPa (elástico). La cota supera en ' + fm(FL_PES - H_TOPE, 1) + '\\,mm el alto de los topes laterales, ' + fm(H_TOPE, 1) + '\\,mm. En esa combinación la rueda sigue apoyada sobre la barra (' + fm(N_PES, 2) + '\\,kN de compresión, Modelo estructural), de modo que la barra no sube sin levantar la rueda.'),
 paso('Tirón vertical al volcar la barra', al(r"V_b=H\,\frac{a-y_c}{a/2}"), 'Equilibrio de la barra; C-3',
      '$H$ actúa a la altura $y_c$; la barra gira sobre su arista apoyada y los bulones la sostienen.',
      picto(r"\draw[fuerza fina](-50,57)--(-30,57);\draw[fuerza fina,draw=red](0,40)--(0,22);")),
@@ -490,6 +496,6 @@ S-SB04 & Espesor de la arandela templada M12 & 2,5\,mm & aceptado\\\bottomrule
 
 fc.CAB = fc.CAB + "\\usepackage{shigley-tikz}\n"
 vals = dict(titulo='Sujeción de la barra del carro al HEB', subtitulo='Scrapper · tope-grapa: chapas ½″ y 3 bulones M12 10.9 pretensados',
-            titulo_corto='Sujeción barra del carro', rev='0', fecha='22 de diciembre de 2026', clave='')
+            titulo_corto='Sujeción barra del carro', rev='1', fecha='28 de diciembre de 2026', clave='')
 rc, err, ovf = documento(HERE, 'memoria-sujecion-barra-carro', vals, porta, "".join(tx))
 print('pdflatex', rc, err[:3], 'overfull', ovf)

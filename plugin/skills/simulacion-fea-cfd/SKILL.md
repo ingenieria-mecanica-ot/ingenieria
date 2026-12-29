@@ -1,6 +1,6 @@
 ---
 name: simulacion-fea-cfd
-description: Armar, correr, controlar o revisar una simulación por elementos finitos (FEA, Code_Aster, CalculiX, SALOME_MECA) o de fluidos (CFD, OpenFOAM, Code_Saturne, SALOME_CFD). Usar SIEMPRE antes de mallar, escribir un .comm, un caso de OpenFOAM o un setup.xml, instalar o verificar el entorno de simulación, leer resultados de una corrida o proponer una simulación.
+description: Armar, correr, controlar o revisar una simulación por elementos finitos (FEA, Code_Aster, SALOME_MECA) o de fluidos (CFD, OpenFOAM, Code_Saturne, SALOME_CFD). Usar SIEMPRE antes de mallar, escribir un .comm, un caso de OpenFOAM o un setup.xml, instalar o verificar el entorno de simulación, leer resultados de una corrida o proponer una simulación.
 ---
 
 # Simulación FEA y CFD

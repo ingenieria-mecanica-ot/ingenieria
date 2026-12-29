@@ -1,17 +1,17 @@
 """Memoria del tope de fin de carrera del carro del redler: chapa 3/4" x 120 con una cartela central 3/4" hacia la punta, sobre el alma del HEB, soldada con z9
-sobre el ala superior del HEB 120 del puente, en el tramo sin barra, 12 mm después del final de la barra (D-TR53), contra el bloque de rueda Demag DRS 200 con paragolpes de poliuretano (D-TR49, D-TR51, D-TR52).
-Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V22
-dividida por nu (criterios del tope de fin de vía del puente, D-TR13 / D-TR33). Paragolpes de poliuretano por la falla del control (D-TR51); v < 0,5 m/s (§3.3.7).
+sobre el ala superior del HEB 120 del puente, en el tramo sin barra, 13 mm después del final de la barra (D-TR53, D-TR62), contra el bloque de rueda Demag DRS 200 con un taco de poliuretano como almohadilla (D-TR69).
+Formato C (D-89, D-95). Fuerza: ISO 5049-1 §3.3.4 (mu = 0,25) sobre la mayor suma de las 2 ruedas de un riel de RISA V26
+dividida por nu (criterios del tope de fin de vía del puente, D-TR13 / D-TR33). Sin efecto de paragolpes: v < 0,5 m/s (§3.3.7).
 Resistencias AISC 360-22 LRFD (D-98, D-TR50): F9, F11, J2.4, J4.2, J10.1 a J10.3, H1.2; control ISO 5049-1 §5.3 y §6.1 lado a lado (D-65).
 Unidades: N, mm, MPa. Uso: python3 calc.py"""
-import sys, json, math
+import sys, json, math, re
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / '_formatoC'))
 from fc import fm, paso, chequeo, al, portada, documento
 
-# ---------------- demanda: cargas de rueda del carro, RISA V22 (vínculos M508–M511; lectura de la memoria de potencia del carro)
-C = json.load(open(HERE.parents[1] / '_cargas-v22/carro.json'))
+# ---------------- demanda: cargas de rueda del carro, RISA V26 (vínculos M508–M511; lectura de la memoria de potencia del carro)
+C = json.load(open(HERE.parents[1] / '_cargas-v26/carro.json'))
 def NU(lc):
     if 94 <= lc <= 96: return 1.0                      # servicio
     return 1.5 if lc < 18 else 1.33 if lc < 54 else 1.2 if lc < 69 else 1.33   # I, II, III, II con rozamiento (97–132)
@@ -27,15 +27,10 @@ NU_III = 1.2                      # ISO §5.3, caso III (D-65: la demanda lleva 
 FU_T = NU_III * F
 # velocidad: motorreductor Lentax F2T3 (memoria de potencia del carro): 1400 rpm a 50 Hz, i = 44,23, rueda Ø200
 V50 = 1400.0 / 44.23 * math.pi * 0.200 / 60
-F_LIM = 60.0                      # Hz, Supuesto S-056 (como el puente, S-T11)
+F_LIM = 60.0                      # Hz, Decisión interna D-TR56 (como el puente, S-T11)
 V_MAX = V50 * F_LIM / 50.0
 assert V_MAX < 0.5
-# energía por paragolpes: masa del carro de LC 94 (servicio, 4 ruedas) y el riel más cargado (D-TR51)
-SERV = [(pos, sum(d['P'] for d in FILAS if d['pos'] == pos and d['lc'] == 94), max(d['P'] for d in FILAS if d['pos'] == pos and d['lc'] == 94)) for pos in C]
-POS_S, P_TOT, P_RIEL = max(SERV, key=lambda t: t[2] / t[1])
-M_CARRO = P_TOT * 1e3 / 9.81      # kg
-FR_RIEL = P_RIEL / P_TOT
-E_PG = 0.5 * M_CARRO * FR_RIEL * V_MAX ** 2   # J
+
 
 # ---------------- geometría y material
 H, BF, TF, TW, RR = 120.0, 120.0, 11.0, 6.5, 12.0    # HEB 120: h, b, t_f, t_w (CAD, STEP 10.03); r (Fabricante, catálogo HEB)
@@ -45,12 +40,12 @@ Z_CARC = 100.0 - 93.2            # luz carcasa DRS 200–cabeza de la barra (Fab
 L_CARC, R_PEST = 170.0, 123.6    # eje de la rueda a la cara de la carcasa; radio de la pestaña (Fabricante, STEP)
 L_LIBRE = 100.0                  # HEB sin barra en la punta (CAD, D-TR48)
 T, B = 19.05, 120.0              # chapa ¾″ × 120 (D-TR53): ancho del ala, para que el brazo de la garra del carro pase por fuera
-TG, DG, DG_T = 19.05, 58.0, 30.0   # 1 cartela ¾″ central, sobre el alma del HEB, hacia la punta: 58 sobre el ala, 30 en el borde de arriba (D-TR53)
+TG, DG, DG_T = 19.05, 58.0, 30.0   # 1 cartela ¾″ central, sobre el alma del HEB, hacia la punta: 58 sobre el ala, 30 en el borde de arriba (D-TR53, D-TR62)
 WG = 8.0                         # filete z8 a cada lado de la cartela (D-TR53; mínimo de AISC tabla J2.4 para ¾″ = 19,05 > 19 mm)
 E = 120.0                        # alto de la chapa sobre el ala superior (D-TR53)
-L_LUZ = 13.0                     # luz entre el final de la barra y la chapa: cateto del filete z9 + 4 mm (D-TR53)
+L_LUZ = 13.0                     # luz entre el final de la barra y la chapa: cateto del filete z9 + 4 mm (D-TR53, D-TR62)
 X_P = L_LIBRE - L_LUZ            # cara de la chapa a la punta del HEB
-W = 9.0                          # filete z9 de la chapa y la cartela sobre el ala (D-TR53)
+W = 9.0                          # filete z9 de la chapa y la cartela sobre el ala (D-TR53, D-TR62)
 A_G = 0.707 * W
 FY, FU = 225.0, 340.0            # chapa F-24, 16 < e ≤ 40 (IRAM-IAS U 500-503 t.1; C-5 del tope del puente)
 FY16 = 235.0                     # HEB 120, e ≤ 16 (ídem)
@@ -90,7 +85,20 @@ MU_LOC = FU_T / 2 * A_S
 Z_LOC, S_LOC = B_LOC * T ** 2 / 4, B_LOC * T ** 2 / 6
 MN_LOC = min(FY * Z_LOC, 1.5 * FY * S_LOC)                        # AISC 360-22 (F11-1)
 U_LOC = MU_LOC / (PHI_B * MN_LOC)
+# 1b') taco de poliuretano (D-TR69): 2 bulones M10 pasantes en la chapa, a Y_B del eje, a media altura de la banda de contacto
+E_TP, D_B, D_H, Y_B, D_REC, H_REC = 25.0, 10.0, 11.0, 30.0, 30.0, 16.0
+Z_B = (HB + Z_CARC + E) / 2
+assert abs(Y_B - B / 4) < 1e-9                                    # si solo tocan las cabezas, el brazo es el mismo a_s de la flexión local
+B_NET = B_LOC - (D_H + 2)                                         # B4.3b
+MU_AG = FU_T / B * (B / 2 - Y_B) ** 2 / 2                         # presión uniforme en b, del borde al eje del bulón
+MN_AG = min(FY * B_NET * T ** 2 / 4, 1.5 * FY * B_NET * T ** 2 / 6)
+U_AG = MU_AG / (PHI_B * MN_AG)
+AFG, AFN = B * T, (B - 2 * (D_H + 2)) * T
+assert FU * AFN >= FY * AFG and FY / FU <= 0.8                    # F13.1 (a)
+LUZ_LL = Y_B - 9.8 - (TG / 2 + WG)                                # punta de la tuerca M10 (17 entre caras) al pie del filete z8
+assert LUZ_LL > 0
 I_LOC = (F / 2 * A_S / S_LOC) / SA_III
+I_AG = (MU_AG / NU_III / (B_NET * T ** 2 / 6)) / SA_III
 # 1c) filete cartela–chapa: flujo de corte V Q / I, repartido en 2 filetes
 Q_T = B * T * (YC_T - T / 2)
 Q_G = FU_T * Q_T / IX_T / 2
@@ -156,7 +164,8 @@ CH = [  # (título, DCR, φ, control ISO)
     ('Alma del HEB: fluencia local (AISC J10.2)', U_J2, 1.0, None),
     ('Alma del HEB: aplastamiento (AISC J10.3)', U_J3, 0.75, None),
     ('Alma del HEB: corte del panel (AISC J10.6)', U_J6, PHI_B, None),
-    ('HEB 120 en la punta: tracción y flexión (AISC H1.2)', U_HEB, PHI_B, I_HEB)]
+    ('HEB 120 en la punta: tracción y flexión (AISC H1.2)', U_HEB, PHI_B, I_HEB),
+    ('Chapa en los agujeros del taco (AISC F11, B4.3b)', U_AG, PHI_B, I_AG)]
 IM = lambda c: c[3] if c[3] is not None else 0.0
 GOB = max(range(len(CH)), key=lambda i: CH[i][1])           # AISC rige (D-TR50)
 assert all(max(c[1], IM(c)) < 1 for c in CH)
@@ -166,80 +175,84 @@ COMB = f"{PR['pos'].title()}, LC {PR['lc']}"
 
 # ---------------- esquema: vista lateral de la punta (mm); x a lo largo del riel desde la punta del HEB, y desde la cara superior del ala
 YC = HB + Z_CARC; YR = HB + 100
-ESQ = r"""\begin{tikzpicture}[x=0.24mm,y=0.24mm,font=\scriptsize]
+ESQ = r"""\begin{tikzpicture}[x=0.225mm,y=0.225mm,font=\scriptsize]
 \fill[gray!18] (-300,-120) rectangle (""" + f"{X_P:.0f}" + r""",0); \draw (-300,-120) -- (""" + f"{X_P:.0f}" + r""",-120) -- (""" + f"{X_P:.0f}" + r""",0) -- (-300,0); \draw (-300,-11) -- (""" + f"{X_P:.0f}" + r""",-11) (-300,-109) -- (""" + f"{X_P:.0f}" + r""",-109);
 \fill[gray!40] (-300,0) rectangle (-""" + f"{L_LUZ:.0f}" + r""",57.15); \draw (-300,0) -- (-""" + f"{L_LUZ:.0f}" + r""",0) -- (-""" + f"{L_LUZ:.0f}" + r""",57.15) -- (-300,57.15);
 \fill[gray!55] (19.05,0) -- (""" + f"{T + DG:.2f}" + r""",0) -- (""" + f"{T + DG_T:.2f}" + r""",120) -- (19.05,120) -- cycle; \draw (19.05,0) -- (""" + f"{T + DG:.2f}" + r""",0) -- (""" + f"{T + DG_T:.2f}" + r""",120) -- (19.05,120);
 \fill[black!70] (0,0) rectangle (19.05,120);
-\draw[thick] (-340,""" + f"{YC:.1f}" + r""") rectangle (0,""" + f"{YC + 231.2:.1f}" + r""");
-\draw (-170,""" + f"{YR:.1f}" + r""") circle (100); \draw[dashed] (-170,""" + f"{YR:.1f}" + r""") circle (123.6);
-\draw[dash dot,red!70!black] (-170,40) -- (-170,""" + f"{YC + 240:.0f}" + r""");
-\draw[-latex,red,thick] (-60,105) -- (-2,105); \node[red,above] at (-30,105) {$F$};
-\node[anchor=west] at (-335,""" + f"{YC + 215:.0f}" + r""") {carcasa DRS 200};
+\draw[thick] (-365,""" + f"{YC:.1f}" + r""") rectangle (-25,""" + f"{YC + 231.2:.1f}" + r""");
+\draw (-195,""" + f"{YR:.1f}" + r""") circle (100); \draw[dashed] (-195,""" + f"{YR:.1f}" + r""") circle (123.6);
+\draw[dash dot,red!70!black] (-195,40) -- (-195,""" + f"{YC + 240:.0f}" + r""");
+\fill[orange!45] (-25,""" + f"{YC:.1f}" + r""") rectangle (0,120); \draw (-25,""" + f"{YC:.1f}" + r""") rectangle (0,120);
+\draw[thin] (-12,110) -- (25,235); \node[anchor=west] at (25,235) {taco de poliuretano 25};
+\draw[-latex,red,thick] (-85,105) -- (-27,105); \node[red,above] at (-55,105) {$F$};
+\node[anchor=west] at (-360,""" + f"{YC + 215:.0f}" + r""") {carcasa DRS 200};
 \node at (-210,-60) {HEB 120}; \node at (-205,28) {barra □2¼″};
 \node[anchor=west] at (150,90) {chapa ¾″ × 120}; \draw[thin] (10,90) -- (150,90);
 \node[anchor=west] at (150,55) {cartela central ¾″, z8 a cada lado}; \draw[thin] (60,55) -- (150,55);
 \node[anchor=west] at (150,20) {z9 sobre el ala}; \draw[thin] (""" + f"{T + DG:.0f}" + r""",3) -- (150,20);
-\foreach \x in {-170,-""" + f"{L_LUZ:.0f}" + r""",0,""" + f"{X_P:.0f}" + r"""} \draw[thin] (\x,-125) -- (\x,-200);
-\draw[|<->|,thin] (-170,-150) -- node[below] {170} (0,-150); \draw[|<->|,thin] (0,-150) -- node[below] {""" + fm(X_P, 0) + r"""} (""" + f"{X_P:.0f}" + r""",-150);
+\foreach \x in {-195,-25,-""" + f"{L_LUZ:.0f}" + r""",0,""" + f"{X_P:.0f}" + r"""} \draw[thin] (\x,-125) -- (\x,-200);
+\draw[|<->|,thin] (-195,-150) -- node[below] {170} (-25,-150); \draw[|<->|,thin] (-25,-150) -- node[above] {25} (0,-150); \draw[|<->|,thin] (0,-150) -- node[below] {""" + fm(X_P, 0) + r"""} (""" + f"{X_P:.0f}" + r""",-150);
 \draw[|<->|,thin] (-""" + f"{L_LUZ:.0f}" + r""",-185) -- (0,-185); \node[below left] at (-""" + f"{L_LUZ:.0f}" + r""",-187) {""" + fm(L_LUZ, 0) + r"""};
 \draw[|<->|,thin] (112,0) -- (112,120); \node[anchor=east] at (110,108) {120}; \draw[thin] (""" + f"{T + DG_T:.2f}" + r""",120) -- (117,120);
 \draw[thin] (0,120) -- (0,175) (19.05,120) -- (19.05,175) (""" + f"{T + DG_T:.2f}" + r""",120) -- (""" + f"{T + DG_T:.2f}" + r""",150);
-\draw[|<->|,thin] (19.05,145) -- node[above] {30} (""" + f"{T + DG_T:.2f}" + r""",145); \draw[|<->|,thin] (-40,165) -- (0,165) (0,165) -- (19.05,165); \node[above] at (-20,167) {19,05};
+\draw[|<->|,thin] (19.05,145) -- node[above] {30} (""" + f"{T + DG_T:.2f}" + r""",145); \draw[|<->|,thin] (0,165) -- (19.05,165); \node[anchor=west] at (22,167) {19.05};
 \draw[thin] (""" + f"{T + DG:.2f}" + r""",0) -- (""" + f"{T + DG:.2f}" + r""",-35); \draw[|<->|,thin] (19.05,-25) -- node[below] {""" + fm(DG, 0) + r"""} (""" + f"{T + DG:.2f}" + r""",-25);
-\draw[|<->|,thin] (-120,57.15) -- node[left] {6,8} (-120,""" + f"{YC:.1f}" + r""");
+\draw[|<->|,thin] (-120,57.15) -- node[left] {6.8} (-120,""" + f"{YC:.1f}" + r""");
 \end{tikzpicture}"""
 
 FSL = [NU_III / (c[1] * c[2]) for c in CH]
 ISO = lambda c: fm(c[3], 2) if c[3] is not None else '---'
 tx = [r"""\section{Objeto, alcance y revisiones}
-Se verifica el tope de fin de carrera del carro del redler en cada punta del riel del carro: una chapa con una cartela central soldada sobre el ala superior del HEB 120 del puente, encima de su alma, en el tramo sin barra de la punta, que frena el bloque de rueda Demag DRS 200 por el frente de su carcasa, a través de un paragolpes de poliuretano. Hay un tope por riel y por punta (4 por puente).
+Se verifica el tope de fin de carrera del carro del redler en cada punta del riel del carro: una chapa con una cartela central soldada sobre el ala superior del HEB 120 del puente, encima de su alma, en el tramo sin barra de la punta, que frena el bloque de rueda Demag DRS 200 por el frente de su carcasa, a través de un taco de poliuretano abulonado a la chapa. Hay un tope por riel y por punta (4 por puente).
 
-Fuera del alcance: el bloque DRS 200 (Fabricante), el paragolpes (Proveedor) y la testera del carro.
+Fuera del alcance: el bloque DRS 200 (Fabricante) y la testera del carro.
 \begin{center}\small\begin{tabular}{@{}lll@{}}\toprule Rev. & Fecha & Alcance\\\midrule
-0 & 22 dic 2026 & Emisión\\\bottomrule\end{tabular}\end{center}
+0 & 28 dic 2026 & Emisión\\
+1 & 28 dic 2026 & Emisión con cargas RISA V26\\\bottomrule\end{tabular}\end{center}
 
 \section{Normas y criterios de cálculo}
 \begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Norma & Uso\\\midrule
 ISO 5049-1:1994 & Cargas: bloqueo de la traslación §3.3.4 ($\mu=0{,}25$), caso III con $\nu=1{,}2$ (§5.3); paragolpes §3.3.7. Control lado a lado: $\sigma_a=R_{p0,2}/\nu$ (§5.3) y filetes por la tabla 10 (Decisión interna D-65)\\
-AISC 360-22 & Rige: resistencias LRFD D2, F9, F11, H1.2, J2.4, J4.2 y J10.1 a J10.3 (Decisión interna D-98, D-TR50)\\
+AISC 360-22 & Rige: resistencias LRFD D2, F9, F11, H1.2, J2.4, J4.2, J10.1 a J10.3 y J10.6 a J10.8; agujeros B4.3b y F13.1 (Decisión interna D-98, D-TR50)\\
 IRAM-IAS U 500-503 & F-24 por espesor, tabla 1: chapa y cartela $16<e\le40$; HEB $e\le16$ ($F_u=340$\,MPa, menor que los 360 de U 500-42: lado seguro)\\\bottomrule\end{tabularx}\end{center}
 \begin{itemize}\itemsep0pt
 \item I-TC1. La chapa con la cartela central se verifica como una te con el alma comprimida (F9): el ala es la chapa y el alma, la cartela. El pandeo local de la cartela se verifica con $d$ igual al alto total de la te. Interpretación I-TC1 (Decisión interna D-TR55).
 \item I-TC2. Largo sin arriostrar $L_b$: el voladizo desde la línea del ala superior hasta el borde de arriba. Interpretación I-TC2 (Decisión interna D-TR55).
-\item I-TC3. Flexión local de la chapa a cada lado de la cartela: voladizo desde la cara de la cartela, con presión uniforme del paragolpes en una huella simétrica respecto de la cartela, de ancho hasta $b$: media fuerza a $b/4$ del eje como máximo y una faja del alto de la banda de contacto. Requiere la huella del paragolpes simétrica respecto de la cartela (S-057). Interpretación I-TC3 (Decisión interna D-TR55).
+\item I-TC3. Flexión local de la chapa a cada lado de la cartela: voladizo desde la cara de la cartela, con presión uniforme del taco en una huella simétrica respecto de la cartela, de ancho hasta $b$: media fuerza a $b/4$ del eje como máximo y una faja del alto de la banda de contacto. El taco es simétrico respecto de la cartela y sus bulones están a $b/4$ del eje: si el golpe entra solo por las cabezas, el brazo es el mismo. Interpretación I-TC3 (Decisión interna D-TR55).
 \item I-TC4. Filete sobre el ala por el método elástico de líneas, con el momento fuera del plano del grupo; el par resultante (tracción en la cara de la chapa, compresión al pie de la cartela) se toma como la doble fuerza concentrada de J10 (J10.1, J10.2 con $l_b=\bar x$ para la tracción, J10.3 y J10.6 con el alto del HEB como $d_c$). Interpretación I-TC4 (Decisión interna D-TR55).
 \end{itemize}
 \begin{itemize}\itemsep0pt
-\item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), pero el tope lleva un paragolpes de poliuretano para el caso de falla del control (Decisión interna D-TR51): absorbe la energía cinética del carro a la velocidad máxima y no transmite más que $F$ (Supuesto S-057).
-\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V22 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR61, D-TR33).
-\item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del paragolpes con la carcasa va de """ + fm(YC, 0) + r""" a """ + fm(E, 0) + r"""\,mm sobre el ala): mayor brazo.
+\item C-1. La llegada al tope con los motores andando se toma como el bloqueo de la traslación de ISO §3.3.4 (caso III): la fuerza es $\mu P$ con $\mu=0{,}25$ (Interpretación I-2, Decisión interna D-TR13). La velocidad no llega a 0,5\,m/s (paso «Velocidad del carro»), por lo que la ISO 5049-1 §3.3.7 no pide considerar paragolpes. El taco de poliuretano solo ablanda el contacto (Decisión interna D-TR69): no se le atribuye energía ni reducción de la fuerza, y el tope verifica con $F$ aunque el taco falte o se aplaste.
+\item C-2. El tope recibe las 2 ruedas de un riel; $P$ es la mayor suma de las 2 ruedas de un riel de RISA V26 dividida por $\nu$, en todas las combinaciones (Decisión interna D-TR70, D-TR33).
+\item C-3. La fuerza se aplica en el borde superior de la chapa (el contacto del taco con la carcasa va de """ + fm(YC, 0) + r""" a """ + fm(E, 0) + r"""\,mm sobre el ala): mayor brazo.
 \item C-4. Filete sobre el ala: I-TC4. El grupo de líneas (cara de la chapa, dorso a cada lado de la cartela, pie y punta de la cartela) toma el momento y el corte, sin contar el apoyo de la chapa sobre el ala y sin aumento direccional de J2.4. La compresión entra al ala justo sobre el alma del HEB.
 \item C-5. Golpe ocasional: sin verificación de fatiga.
-\item C-6. RISA V22 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
+\item C-6. RISA V26 ya lleva al puente la inercia del carro contra el tope (BLC 16) y el bloqueo de sus ruedas (BLC 22, LC 62 y 63). El tope cambia por dónde entra esa fuerza: se verifica aquí el HEB en la punta (Modelo estructural).
 \item C-7. Sección de la te: I-TC1; largo sin arriostrar: I-TC2.
 \item C-8. Flexión local de la chapa a cada lado de la cartela: I-TC3.
-\item C-9. La chapa va """ + fm(L_LUZ, 0) + r"""\,mm después del final de la barra, en el tramo de """ + fm(L_LIBRE, 0) + r"""\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53). La luz deja lugar al filete z9 de la cara de la chapa sin tocar la barra.
+\item C-9. La chapa va """ + fm(L_LUZ, 0) + r"""\,mm después del final de la barra, en el tramo de """ + fm(L_LIBRE, 0) + r"""\,mm sin barra de la punta del HEB: al tocar, la rueda queda sobre la barra, lejos de su final (Decisión interna D-TR53, D-TR62). La luz deja lugar al filete z9 de la cara de la chapa sin tocar la barra.
 \item C-10. Las verificaciones del ala y el alma del HEB (J10.1, J10.2, J10.3 y J10.6) no llevan control lado a lado: la ISO 5049-1 no tiene una verificación de fuerzas concentradas sobre el perfil.
 \item C-11. Tamaño mínimo de filete, AISC 360-22 tabla J2.4: cartela–chapa, parte más delgada ¾″ = 19,05\,mm $>$ 19\,mm, mínimo 8\,mm; chapa y cartela sobre el ala, parte más delgada $t_f=11$\,mm, mínimo 5\,mm. Se usa z8 en el primero y z9 en el segundo.
 \end{itemize}
 
 \section{Datos de entrada}
-\begin{center}""" + ESQ + r"""\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). La chapa va sobre el ala, en el tramo sin barra; cotas desde la cara interior de la chapa. El paragolpes va entre la carcasa y la chapa, en la banda de contacto (no se dibuja; Supuesto S-057).}\end{center}
+\begin{center}""" + ESQ + r"""\\[2pt]{\footnotesize Vista lateral de la punta del riel del carro con el bloque DRS 200 contra el tope (mm). La chapa va sobre el ala, en el tramo sin barra; cotas desde la cara interior de la chapa. El taco de poliuretano va entre la carcasa y la chapa, en la banda de contacto.}\end{center}
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $P$ & Mayor suma de las 2 ruedas de un riel, sin $\nu$ & """ + fm(PR['P'], 1) + r"""\,kN & Modelo estructural (""" + COMB + r""")\\
 $n_m$, $i$ & Motor a 50\,Hz y reducción & 1400\,rpm; 44,23 & Fabricante (Lentax F2T3)\\
-$f_{max}$ & Frecuencia máxima del variador del carro & """ + fm(F_LIM, 0) + r"""\,Hz & Supuesto S-056\\
+$f_{max}$ & Frecuencia máxima del variador del carro & """ + fm(F_LIM, 0) + r"""\,Hz & Decisión interna D-TR56\\
 $t\times b$ & Chapa del tope & """ + fm(T, 2) + r""" × """ + fm(B, 0) + r"""\,mm & Decisión interna D-TR53\\
-$t_c$; $d_c$, $d_{c,s}$ & Cartela central: espesor; ancho en la línea del ala y en el borde de arriba & """ + fm(TG, 1) + "; " + fm(DG, 0) + ", " + fm(DG_T, 0) + r"""\,mm & Decisión interna D-TR53\\
+$t_c$; $d_c$, $d_{c,s}$ & Cartela central: espesor; ancho en la línea del ala y en el borde de arriba & """ + fm(TG, 1) + "; " + fm(DG, 0) + ", " + fm(DG_T, 0) + r"""\,mm & Decisión interna D-TR53, D-TR62\\
 $w_c$ & Filete cartela–chapa, a cada lado & """ + fm(WG, 0) + r"""\,mm & Decisión interna D-TR53\\
 $e$ & Alto de la chapa sobre el ala superior & """ + fm(E, 0) + r"""\,mm & Decisión interna D-TR53\\
-$l_g$, $x_p$ & Luz barra–chapa; cara de la chapa a la punta del HEB & """ + fm(L_LUZ, 0) + ", " + fm(X_P, 0) + r"""\,mm & Decisión interna D-TR53\\
-$w$ & Filete de la chapa y la cartela sobre el ala & """ + fm(W, 0) + r"""\,mm & Decisión interna D-TR53\\
+$l_g$, $x_p$ & Luz barra–chapa; cara de la chapa a la punta del HEB & """ + fm(L_LUZ, 0) + ", " + fm(X_P, 0) + r"""\,mm & Decisión interna D-TR53, D-TR62\\
+$w$ & Filete de la chapa y la cartela sobre el ala & """ + fm(W, 0) + r"""\,mm & Decisión interna D-TR53, D-TR62\\
 \bottomrule\end{tabularx}\end{center}
 \begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l X r >{\raggedright\arraybackslash}p{38mm}@{}}\toprule Símbolo & Dato & Valor & Origen\\\midrule
 $h_b$ & Barra □2¼″ sobre el ala & """ + fm(HB, 2) + r"""\,mm & CAD\\
 $l_l$ & HEB sin barra en la punta & """ + fm(L_LIBRE, 0) + r"""\,mm & CAD (Decisión interna D-TR48)\\
+$e_t$; $y_b$; $d_h$ & Taco: espesor; bulón al eje de la cartela; agujero en la chapa & """ + fm(E_TP, 0) + "; " + fm(Y_B, 0) + "; " + fm(D_H, 0) + r"""\,mm & Decisión interna D-TR69\\
 $s_c$ & Luz carcasa DRS–cabeza de la barra & """ + fm(Z_CARC, 1) + r"""\,mm & Fabricante (STEP DRS 200)\\
 $l_c$, $r_p$ & Eje de la rueda a la cara de la carcasa; radio de la pestaña & """ + fm(L_CARC, 0) + ", " + fm(R_PEST, 1) + r"""\,mm & Fabricante (STEP DRS 200)\\
 $h$, $b_f$, $t_f$, $t_w$ & HEB 120 & 120, 120, """ + fm(TF, 0) + ", " + fm(TW, 1) + r"""\,mm & CAD\\
@@ -256,13 +269,15 @@ $\mu$ & Rozamiento de bloqueo de la traslación & -- & Norma (ISO §3.3.4)\\
 $\nu$ & Coeficiente de mayoración, caso III & -- & Norma (ISO §5.3)\\
 $F$, $F_u$ & Fuerza contra el tope, sin y con $\nu$ & kN & Cálculo\\
 $n_m$, $i$, $D$ & Motor a 50\,Hz, reducción y diámetro de rodadura & rpm, --, mm & Fabricante (Lentax, Demag)\\
-$f_{max}$, $v$ & Frecuencia máxima del variador y velocidad del carro & Hz, m/s & Supuesto S-056; cálculo\\
-$m$, $f_r$, $E_k$ & Masa del carro, parte sobre un riel y energía por paragolpes & kg, --, J & Modelo estructural; cálculo\\
+$f_{max}$, $v$ & Frecuencia máxima del variador y velocidad del carro & Hz, m/s & Decisión interna D-TR56; cálculo\\
+$e_t$, $y_b$, $d_h$ & Espesor del taco; bulón del taco al eje de la cartela; agujero & mm & Decisión interna D-TR69\\
+$b_n$ & Alto neto de la faja en los agujeros & mm & Norma (AISC B4.3b)\\
+$A_{fg}$, $A_{fn}$; $Y_t$ & Área bruta y neta de la chapa como ala de la te; coeficiente de F13.1 & mm², -- & Norma (AISC F13.1)\\
 $t$, $b$ & Espesor y ancho de la chapa & mm & Decisión interna D-TR53\\
-$t_c$, $d_c$, $d_{c,s}$ & Espesor de la cartela; ancho en la línea del ala y en el borde de arriba & mm & Decisión interna D-TR53\\
+$t_c$, $d_c$, $d_{c,s}$ & Espesor de la cartela; ancho en la línea del ala y en el borde de arriba & mm & Decisión interna D-TR53, D-TR62\\
 $a_s$ & Brazo de media fuerza a la cara de la cartela, $b/4-t_c/2$ & mm & I-TC3\\
-$w$, $w_c$ & Filete sobre el ala y filete cartela–chapa & mm & Decisión interna D-TR53\\
-$e$, $l_g$, $x_p$ & Alto de la chapa; luz barra–chapa; cara de la chapa a la punta del HEB & mm & Decisión interna D-TR53\\
+$w$, $w_c$ & Filete sobre el ala y filete cartela–chapa & mm & Decisión interna D-TR53, D-TR62\\
+$e$, $l_g$, $x_p$ & Alto de la chapa; luz barra–chapa; cara de la chapa a la punta del HEB & mm & Decisión interna D-TR53, D-TR62\\
 $h_b$, $l_l$ & Alto de la barra y largo del HEB sin barra en la punta & mm & CAD\\
 $s_c$, $l_c$, $r_p$ & Luz carcasa–barra; eje de la rueda a la carcasa; radio de la pestaña & mm & Fabricante (STEP DRS 200)\\
 $h$, $b_f$, $t_f$, $t_w$, $r$ & HEB 120: alto, ancho, alas, alma, radio de acuerdo & mm & CAD; Fabricante\\
@@ -300,11 +315,8 @@ DCR: demanda con $\nu=1{,}2$ sobre $\phi R_n$. Sin $\phi$: DCR por $\phi$. FS li
 """]
 tx.append(paso('Fuerza contra el tope', al(r"F=\mu\,P", r"F=0{,}25\cdot" + fm(PR['P'], 1) + r"\,\mathrm{kN}", r"F=\boxed{" + kN(F, 1) + "}"), 'ISO 5049-1 §3.3.4; C-1, C-2', 'Las 2 ruedas del riel bloqueadas, con los motores andando.'))
 tx.append(paso('Fuerza mayorada', al(r"F_u=\nu\,F", r"F_u=1{,}2\cdot" + kN(F, 1), r"F_u=\boxed{" + kN(FU_T, 1) + "}"), 'ISO 5049-1 §5.3 (caso III); Decisión interna D-65', 'Demanda para las resistencias LRFD.'))
-tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Supuesto S-056', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
-tx.append(paso('Energía a absorber por el paragolpes', al(r"m=\frac{\sum P_{94}}{g}=\frac{" + fm(P_TOT, 1) + r"\,\mathrm{kN}}{9{,}81}=\boxed{" + fm(M_CARRO, 0) + r"\,\mathrm{kg}},\quad f_r=\boxed{" + fm(FR_RIEL * 100, 1) + r"\,\%}",
-                                                                r"E_k=\tfrac12\,m\,f_r\,v^2=\tfrac12\cdot" + fm(M_CARRO, 0) + r"\cdot" + fm(FR_RIEL, 3) + r"\cdot" + fm(V_MAX, 3) + r"^2=\boxed{" + fm(E_PG, 0) + r"\,\mathrm{J}}"),
-                    'ISO 5049-1 §3.3.7; Modelo estructural (LC 94, ' + POS_S.title() + '); Decisión interna D-TR51', 'Masa del carro con el redler en servicio y la parte que llega a un riel: dato para el Proveedor del paragolpes (S-057).'))
-tx.append(paso('Posición de la rueda al tocar', al(r"l_c-l_g=" + fm(L_CARC, 0) + "-" + fm(L_LUZ, 0) + r"=\boxed{" + fm(L_CARC - L_LUZ, 0) + r"\,\mathrm{mm}}", r"l_c-r_p=\boxed{" + fm(L_CARC - R_PEST, 1) + r"\,\mathrm{mm}}"), 'CAD; Fabricante; C-9', 'Contacto directo carcasa–chapa: el eje de la rueda queda ' + fm(L_CARC - L_LUZ, 0) + ' mm antes del final de la barra y la pestaña no toca la chapa. El espesor del paragolpes aleja más la rueda.'))
+tx.append(paso('Velocidad del carro', al(r"v=\frac{n_m}{i}\,\frac{\pi\,D}{60}\,\frac{f_{max}}{50}", r"v=\frac{1400}{44{,}23}\cdot\frac{\pi\cdot0{,}200}{60}\cdot\frac{" + fm(F_LIM, 0) + r"}{50}", r"v=\boxed{" + fm(V_MAX, 2) + r"\,\mathrm{m/s}}<0{,}5\,\mathrm{m/s}"), 'ISO 5049-1 §3.3.7; Decisión interna D-TR56', 'Por debajo de 0,5 m/s la ISO no pide considerar el efecto de paragolpes en la estructura.'))
+tx.append(paso('Posición de la rueda al tocar', al(r"l_c+e_t-l_g=" + fm(L_CARC, 0) + "+" + fm(E_TP, 0) + "-" + fm(L_LUZ, 0) + r"=\boxed{" + fm(L_CARC + E_TP - L_LUZ, 0) + r"\,\mathrm{mm}}", r"l_c-r_p=\boxed{" + fm(L_CARC - R_PEST, 1) + r"\,\mathrm{mm}}"), 'CAD; Fabricante; C-9', 'Con el taco sin comprimir, el eje de la rueda queda ' + fm(L_CARC + E_TP - L_LUZ, 0) + ' mm antes del final de la barra; sin taco, a ' + fm(L_CARC - L_LUZ, 0) + ' mm. Aun sin taco, la pestaña no toca la chapa.'))
 tx.append(r"\section{Verificaciones}" + "\n")
 tx.append(chequeo(CH[0][0], COMB, r"$" + fm(MU_P / 1e6, 2) + r"\,\mathrm{kN\,m}$", r"$" + fm(PHI_B * MN / 1e6, 2) + r"\,\mathrm{kN\,m}$", U_FLEX))
 tx.append(paso('Momento en la línea del ala', al(r"M_u=F_u\,e", r"M_u=" + fm(FU_T, 0) + r"\cdot" + fm(E, 0), r"M_u=\boxed{" + fm(MU_P / 1e6, 2) + r"\,\mathrm{kN\,m}}"), 'C-3', 'La chapa y la cartela trabajan en voladizo desde la línea del ala superior.'))
@@ -357,6 +369,18 @@ tx.append(chequeo(CH[9][0], COMB, "$" + fm(MU_H / 1e6, 2) + r"\,\mathrm{kN\,m}$"
 tx.append(paso('Tracción y flexión del HEB', al(r"\frac{P_u}{\phi P_n}=\frac{" + fm(PU_H / 1e3, 1) + "}{" + fm(PN_H / 1e3, 0) + r"}=" + fm(R_H, 3),
                                               r"\frac{P_u}{2\phi P_n}+\frac{M_u}{\phi M_n}=" + fm(R_H / 2, 3) + "+" + r"\frac{" + fm(FU_T, 0) + r"\cdot" + fm(H / 2 + E, 0) + "}{" + fm(MN_H, 0) + r"}=\boxed{" + fm(U_HEB, 2) + "}"),
                     'AISC 360-22 H1.2 con (H1-1b); D2 (D2-1); C-6'))
+tx.append(chequeo(CH[10][0], COMB, "$" + fm(MU_AG / 1e6, 3) + r"\,\mathrm{kN\,m}$", "$" + fm(PHI_B * MN_AG / 1e6, 3) + r"\,\mathrm{kN\,m}$", U_AG))
+tx.append(paso('Flexión de la faja en la línea del bulón', al(r"M_u=\frac{F_u}{b}\,\frac{(b/2-y_b)^2}{2}=\boxed{" + fm(MU_AG / 1e6, 3) + r"\,\mathrm{kN\,m}}", r"b_n=b_s-(d_h+2)=" + fm(B_LOC, 1) + "-" + fm(D_H + 2, 0) + r"=\boxed{" + fm(B_NET, 1) + r"\,\mathrm{mm}}", r"\phi M_n=\phi\,F_y^{ch}\,\frac{b_n\,t^2}{4}\le\phi\,1{,}5\,F_y^{ch}\,\frac{b_n\,t^2}{6}=\boxed{" + fm(PHI_B * MN_AG / 1e6, 3) + r"\,\mathrm{kN\,m}}"), 'AISC 360-22 F11.1 (F11-1), B4.3b', 'Dos agujeros de ' + fm(D_H, 0) + ' mm para los bulones M10 del taco, a ' + fm(Y_B, 0) + ' mm del eje de la cartela.'))
+tx.append(paso('Agujeros en el ala traccionada de la te', al(r"F_u^{m}A_{fn}=" + fm(FU * AFN / 1e3, 0) + r"\,\mathrm{kN}\ \ge\ Y_t\,F_y^{ch}A_{fg}=" + fm(FY * AFG / 1e3, 0) + r"\,\mathrm{kN}"), 'AISC 360-22 F13.1 (a), $Y_t=1$', 'La chapa es el ala traccionada de la te. La rotura en los agujeros no aplica y no se reduce la flexión de la chapa con la cartela.'))
+tx.append(r"""\section{Taco de poliuretano}
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Dato & Valor\\\midrule
+Pieza & Poliuretano macizo, 90 Shore A, """ + fm(B, 0) + r""" de ancho × """ + fm(B_LOC, 0) + r""" de alto × """ + fm(E_TP, 0) + r"""\,mm de espesor (1 por tope, 4 en total)\\
+Posición & Cara de la chapa del lado de la barra, a ras del borde superior y de los bordes laterales de la chapa\\
+Fijación & 2 bulones M10 × 50 clase 8.8 con 2 arandelas y tuerca autofrenante, a """ + fm(Y_B, 0) + r"""\,mm del eje de la cartela y a """ + fm(E - Z_B, 0) + r"""\,mm del borde superior de la chapa\\
+Alojamiento & Ø""" + fm(D_REC, 0) + " × " + fm(H_REC, 0) + r"""\,mm de profundidad en el taco: la cabeza queda hundida unos 7\,mm\\
+Agujeros en la chapa & 2 × Ø""" + fm(D_H, 0) + r"""\,mm\\\bottomrule\end{tabularx}\end{center}
+La fuerza $F$ llega por contacto: los bulones solo sostienen el taco. El taco es una pieza de desgaste y se repone sin tocar la soldadura. El tope verifica sin él.
+""")
 tx.append(r"""\section{Rigidizadores de extremo del HEB}
 La punta del HEB no tiene otra restricción al giro alrededor de su eje: se dispone un par de rigidizadores transversales de todo el alto, a ras de la punta (AISC 360-22 J10.7). Pieza: PL ⅜″ F-24 de $b_r=""" + fm(BR, 0) + r"""$\,mm de ancho y $h_r=h-2t_f=""" + fm(HR, 0) + r"""$\,mm de alto, con las esquinas internas recortadas """ + fm(CR, 0) + r"""\,mm por el radio de unión; filete z""" + fm(WR, 0) + r""" al alma y a las dos alas, de los dos lados. Sus dimensiones cumplen J10.8:
 \[ b_r+\frac{t_w}{2}=""" + fm(BR + TW / 2, 1) + r"""\,\mathrm{mm}\ \ge\ \frac{b}{3}=""" + fm(B / 3, 1) + r"""\,\mathrm{mm}\qquad\text{(J10.8 a)}\]
@@ -368,22 +392,16 @@ tx.append(r"""\section{Condiciones para la testera del carro}
 \begin{itemize}\itemsep0pt
 \item Ninguna pieza de la testera ni del motorreductor puede sobresalir del frente de la carcasa del DRS 200 entre """ + fm(YC, 0) + r""" y """ + fm(E, 0) + r"""\,mm sobre el ala del HEB: el golpe debe darlo la carcasa.
 \end{itemize}
-\section{Supuestos}\label{sec:sup}
-\begin{itemize}\itemsep0pt
-\item S-057: el paragolpes de poliuretano absorbe por lo menos la energía del carro a la velocidad máxima y no transmite más que $F=""" + kN(F, 1) + r"""$ (sin $\nu$); apoya con una huella de por lo menos """ + fm(E - YC, 0) + r"""\,mm de alto, centrada en la cartela, en la banda de la carcasa. A confirmar con la curva fuerza–compresión del Proveedor (Decisión interna D-TR51).
-\item S-056: el variador del carro no pasa de """ + fm(F_LIM, 0) + r"""\,Hz.
-\end{itemize}
 \section{Pendientes}
 \begin{itemize}\itemsep0pt
-\item Paragolpes de poliuretano de diseño propio (D-TR55), para S-057: curva fuerza y compresión, energía, huella y fijación; con los agujeros de fijación definidos se verifican la faja junto a la cartela con los agujeros descontados y el corte por rotura (AISC J4.2).
 \item Tope dibujado en el CAD del puente y verificado contra la testera del carro cuando tenga CAD.
 \end{itemize}
 """)
 porta = portada([(x[0], x[1]) for x in CH], GOB, [('Cargas', 'ISO 5049-1:1994'), ('Rige', 'AISC 360-22 (LRFD)')],
-                'memorias/tope-fin-carro/rev-0/calc.py', 'S-056, S-057')
-vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con paragolpes, contra el bloque DRS 200',
-            titulo_corto='Tope del carro', rev='0', fecha='22 de diciembre de 2026')
-json.dump(dict(E_PG=E_PG, F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))
+                'memorias/tope-fin-carro/rev-0/calc.py', '')
+vals = dict(titulo='Tope de fin de carrera del carro', subtitulo='Scrapper · chapa ¾″ con una cartela central ¾″ sobre el ala superior del HEB 120, en el tramo sin barra, con taco de poliuretano, contra el bloque DRS 200',
+            titulo_corto='Tope del carro', rev='1', fecha='28 de diciembre de 2026')
+json.dump(dict(F=F, L_LIBRE=L_LIBRE, L_LUZ=L_LUZ, T=T, B=B, E=E, W=W, TG=TG, DG=DG, DG_T=DG_T, WG=WG, L_CARC=L_CARC, E_TP=E_TP, Y_B=Y_B, Z_B=Z_B, D_H=D_H, D_REC=D_REC, H_REC=H_REC, HB=HB, Z_CARC=Z_CARC, TR=TR, BR=BR, CR=CR, WR=WR), open(HERE / 'valores.json', 'w'))
 rc, err, ovf = documento(HERE, 'memoria-tope-fin-carro', vals, porta, "".join(tx))
 print('P', round(PR['P'], 1), PR['lc'], 'P2', round(PR2['P'], 1), PR2['lc'], 'F', round(F / 1e3, 1), 'v', round(V_MAX, 3), 'pdflatex', rc, err[:2], 'overfull', ovf,
       [(n[:22], round(u, 2), iso and round(iso, 2)) for n, u, _, iso in CH], 'afin', round(U_AFIN, 2), 'Mcr/My', round(MCR / MY_T))

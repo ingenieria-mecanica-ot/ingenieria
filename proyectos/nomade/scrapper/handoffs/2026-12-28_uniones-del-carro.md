@@ -2,7 +2,7 @@
 
 **Hecho y pasado a `V_Actual` de G:** (40 archivos, 17:23): 29 chapas con croquis maestro de unión, esquinas vivas donde va cordón, Lateral izquierdo con N3 hacia adentro y redler como mecanismo con topes, solo con «Pistones» y «Tensores». El puente usa el carro en «Pistones». Detalle: `cad-uniones-carro/APLICACION.md` y `MECANISMO.md`. Respaldo: `C:\ingenieria\respaldo-G-20261228-uniones`.
 
-**A cargo de Fede (28 dic, 17:49).** Nervios N4 y N1, y otros cambios chicos. STEP viejos: los dos conjuntos, NC-08, NC-17, UC-01 a UC-03 y el zip de nudos.
+**A cargo de Fede (28 dic, 17:49).** Nervios N4 y N1, y otros cambios chicos. Los STEP viejos se rehicieron a las 18:26, a su pedido: ver «STEP» en `MECANISMO.md`.
 
 **Tiempos.** El carro abre en 39 a 49 s en disco local (unos 27 s a la mañana) y en 48 a 59 s desde G:. Fede los aceptó; no se buscó la causa.
 

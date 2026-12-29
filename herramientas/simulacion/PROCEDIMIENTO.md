@@ -54,7 +54,7 @@ Con Gmsh por código. Los grupos llevan nombres de lo que son (`FIXED`, `BOLT_1`
 2. Orden de magnitud contra la cuenta analítica.
 3. Independencia de malla: tres mallas; el cambio entre las dos más finas queda bajo el límite de la ficha.
 4. Singularidades: en esquinas entrantes, bordes de contacto y pie de soldadura el pico crece al refinar. No se lee ahí.
-5. En casos críticos, segundo programa: CalculiX contra Code_Aster; Code_Saturne contra OpenFOAM.
+5. En casos críticos de CFD, segundo programa: Code_Saturne contra OpenFOAM. En FEA no se usa segundo programa (decisión del 28 dic 2026): el control es un caso de respuesta exacta y, en uniones, IDEA StatiCa.
 
 **Puerta: todos en OK.** Un control que no se pudo hacer se declara; el caso queda abierto.
 
@@ -67,7 +67,6 @@ Se completa `CASO.md` (resultado, controles, versiones, commit, carpeta de la co
 | Problema | Programa | GUI |
 |---|---|---|
 | Tensiones y deformaciones, contacto, plasticidad, fatiga | Code_Aster | SALOME_MECA |
-| Control cruzado de FEA | CalculiX | ParaView |
 | Fluidos | OpenFOAM | ParaView |
 | Fluidos, en evaluación | Code_Saturne | GUI propia y SALOME_CFD |
 | Mallas | Gmsh | Gmsh |

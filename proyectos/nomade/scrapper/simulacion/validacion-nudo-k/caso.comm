@@ -1,0 +1,19 @@
+# Nudo en K de Ladendorf y otros (2024), geometria 3. R: axil en diagonales (izquierda tira 1 MPa, derecha comprime 1 MPa). RG: traccion del cordon, 1 MPa. Unidades mm, N, MPa.
+# Apoyos de la fig. 3: cada extremo se sujeta por la media de sus dos fibras opuestas, asi el giro queda libre.
+DEBUT(LANG='EN')
+M0 = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
+PT = tuple(a + b for a in ('CI', 'CD', 'DI', 'DD') for b in 'AB')
+M0 = DEFI_GROUP(reuse=M0, MAILLAGE=M0, CREA_GROUP_NO=_F(GROUP_MA=PT))
+MO = AFFE_MODELE(MAILLAGE=M0, AFFE=_F(GROUP_MA=('SOLIDO', 'SIM_Z', 'CI', 'CD', 'DI', 'DD'), PHENOMENE='MECANIQUE', MODELISATION='3D'))
+AC = DEFI_MATERIAU(ELAS=_F(E=210000.0, NU=0.3)); CM = AFFE_MATERIAU(MAILLAGE=M0, AFFE=_F(GROUP_MA='SOLIDO', MATER=AC))
+D2 = lambda g, d: _F(GROUP_NO=(g + 'A', g + 'B'), DDL=(d, d), COEF_MULT=(1.0, 1.0), COEF_IMPO=0.0)
+OB = lambda g, c: _F(GROUP_NO=(g + 'A', g + 'A', g + 'B', g + 'B'), DDL=('DX', 'DY', 'DX', 'DY'), COEF_MULT=(1.0, c, 1.0, c), COEF_IMPO=0.0)
+AP = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_MA='SIM_Z', DZ=0.0), LIAISON_DDL=(D2('CI', 'DY'), D2('CD', 'DY'), D2('CD', 'DX'), OB('DI', 1.0), OB('DD', -1.0)))
+r = 0.5 ** 0.5
+AX = AFFE_CHAR_MECA(MODELE=MO, FORCE_FACE=(_F(GROUP_MA='DI', FX=-r, FY=r), _F(GROUP_MA='DD', FX=-r, FY=-r)))
+GN = AFFE_CHAR_MECA(MODELE=MO, FORCE_FACE=_F(GROUP_MA='CI', FX=-1.0))
+SO = _F(METHODE='MUMPS', RENUM='METIS', GESTION_MEMOIRE='AUTO', RESI_RELA=1e-6, POSTTRAITEMENTS='FORCE')
+R = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=(_F(CHARGE=AP), _F(CHARGE=AX)), OPTION='SANS', SOLVEUR=SO)
+RG = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=(_F(CHARGE=AP), _F(CHARGE=GN)), OPTION='SANS', SOLVEUR=SO)
+IMPR_RESU(FORMAT='MED', UNITE=80, RESU=(_F(RESULTAT=R, NOM_CHAM='DEPL'), _F(RESULTAT=RG, NOM_CHAM='DEPL')))
+FIN()

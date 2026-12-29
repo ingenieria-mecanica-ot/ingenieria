@@ -1,0 +1,26 @@
+N max: N 49.2 H 1.5 kN  Mc 2.31 kN·m  R 32.9 kN | x-, z+750 motriz LC 118 IZQUIERDA · Tensores
+H max: N 13.4 H 8.2 kN  Mc 0.94 kN·m  R 11.9 kN | x+, z-750 libre LC 123 IZQUIERDA · Tensores
+M max: N 49.2 H 1.6 kN  Mc 2.31 kN·m  R 33.0 kN | x-, z+750 motriz LC 38 IZQUIERDA · Tensores
+R max: N 49.2 H 1.6 kN  Mc 2.31 kN·m  R 33.0 kN | x-, z+750 motriz LC 38 IZQUIERDA · Tensores
+
+W ef 2.014 in
+Ø160 200 BHN n 39.8 rpm Cs 1.025 P 56.4 kN | uso (Kwt=1) D: 1.00  E: 1.12  F: 1.30
+Ø160 262 BHN n 39.8 rpm Cs 1.025 P 73.5 kN | uso (Kwt=1) D: 0.77  E: 0.86  F: 0.99
+Ø200 200 BHN n 31.8 rpm Cs 1.001 P 70.5 kN | uso (Kwt=1) D: 0.78  E: 0.87  F: 1.01
+Ø200 262 BHN n 31.8 rpm Cs 1.001 P 91.9 kN | uso (Kwt=1) D: 0.60  E: 0.67  F: 0.78
+Ø250 200 BHN n 25.5 rpm Cs 0.967 P 88.2 kN | uso (Kwt=1) D: 0.60  E: 0.67  F: 0.78
+Ø250 262 BHN n 25.5 rpm Cs 0.967 P 114.9 kN | uso (Kwt=1) D: 0.46  E: 0.52  F: 0.60
+
+T placa 446 N·m  fuerza en brazo 2.70 kN
+SAE 1045 (Rm 570) | cubo Ø75: sB 56 tT 5 comb 57 MPa; estático 0.50; K de fatiga admisible clase F 2.18
+SAE 1045 (Rm 570) | rodamiento Ø65 (borde, 16 mm): sB 41 tT 8 comb 43 MPa; estático 0.38; K de fatiga admisible clase F 2.83
+SAE 1045 (Rm 570) | punta Ø50: sB 47 tT 18 comb 57 MPa; estático 0.50; K de fatiga admisible clase F 2.17
+SAE 4140 bonificado (Rm 850, a exigir) | cubo Ø75: sB 56 tT 5 comb 57 MPa; estático 0.33; K de fatiga admisible clase F 4.33
+SAE 4140 bonificado (Rm 850, a exigir) | rodamiento Ø65 (borde, 16 mm): sB 41 tT 8 comb 43 MPa; estático 0.26; K de fatiga admisible clase F 5.63
+SAE 4140 bonificado (Rm 850, a exigir) | punta Ø50: sB 47 tT 18 comb 57 MPa; estático 0.33; K de fatiga admisible clase F 4.32
+
+rodamiento 22213: P 55.0 kN (R 32.2, H 8.0, LC 44); L10 53861 h
+clase E 20000 h: C min 164 kN, uso 0.74
+clase F 40000 h: C min 202 kN, uso 0.91
+
+caída hasta apoyar el cajón en la barra 13 mm <= 25,4

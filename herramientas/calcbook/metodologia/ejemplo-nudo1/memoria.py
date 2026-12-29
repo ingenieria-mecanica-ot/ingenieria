@@ -1,4 +1,4 @@
-"""Memoria de ejemplo del procedimiento de verificación de uniones (skill verificacion-uniones):
+"""Memoria de ejemplo del procedimiento de verificación de uniones (skill verificacion-analitica):
 cartela G8 del nudo NS-2 del puente recuperador (modelo «Nudo 1» de IDEA StatiCa), en formato C.
 
 Esfuerzos: Modelo estructural (RISA-3D), leídos de proyectos/nomade/scrapper/memorias/puente/nudos/A/datos.json.

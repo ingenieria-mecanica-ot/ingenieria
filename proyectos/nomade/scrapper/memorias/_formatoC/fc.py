@@ -9,9 +9,16 @@ PLANTILLA = REPO / "plantillas" / "plantilla_memoria.tex"
 
 
 def fm(x, d=1):
-    """Número con coma decimal y espacio fino de miles."""
-    s = f"{x:,.{d}f}".replace(",", "X").replace(".", "{,}").replace("X", r"\,")
-    return s
+    """Número con punto decimal y espacio fino de miles (normas §2.5)."""
+    return f"{x:,.{d}f}".replace(",", r"\,")
+
+
+def punto(t):
+    """Pasa a punto la coma decimal escrita a mano; en los dibujos TikZ solo {,}, porque ahí la coma separa coordenadas."""
+    out = []
+    for i, q in enumerate(re.split(r"(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})", t.replace("{,}", "."), flags=re.S)):
+        out.append(q if i % 2 else re.sub(r"(?<=\d),(?=\d)", ".", q))
+    return "".join(out)
 
 
 def pc(u):
@@ -104,11 +111,11 @@ def documento(carpeta, nombre, vals, porta, cuerpo):
     carpeta = Path(carpeta)
     pre = PLANTILLA.read_text(encoding="utf-8").split(r"\begin{document}")[0]
     for k, v in vals.items():
-        pre = pre.replace(rf"\VAR{{{k}}}", v)
+        pre = pre.replace(rf"\VAR{{{k}}}", punto(v))
     pre = re.sub(r"\\VAR\{\w+\}", "", pre)
     (carpeta / "marca").mkdir(exist_ok=True)
     shutil.copy(REPO / "plantillas/marca/laurus-logo-sin-bajada.pdf", carpeta / "marca")
-    (carpeta / f"{nombre}.tex").write_text(pre + CAB + porta + cuerpo + "\\end{document}\n", encoding="utf-8")
+    (carpeta / f"{nombre}.tex").write_text(pre + CAB + punto(porta + cuerpo) + "\\end{document}\n", encoding="utf-8")
     env = {**os.environ, "TEXINPUTS": f".:{REPO / 'plantillas'}:"}
     for _ in range(2):
         rc = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{nombre}.tex"],
