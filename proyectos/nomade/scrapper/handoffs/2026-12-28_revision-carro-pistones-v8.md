@@ -12,17 +12,28 @@
 ## Qué cambiar
 | N.º | Dónde | Hoy | Cambio |
 |---|---|---|---|
-| 1 | Pivote inferior: EN1, EN2, EN3, EN4, EN14, EP1 | EN2 5.43 y EN1 2.79 (NC-14, RISA V15) | D-CR19. Alternativa B: EN2 de 28.58, uso 0.81 |
+| 1 | Pivote inferior: EN1, EN2, EN3, EN4, EN14, EP1 | EN2 5.43 y EN1 2.79 (NC-14, RISA V15) | Rediseño propuesto con travesaño (abajo). Placas de 25.4 y 28.58 mm: rechazadas por Fede |
 | 2 | Cartela G6 (4) | 6.35 mm, 1.01 a fatiga | 9.53 mm, 0.46 (D-CR20) |
 | 3 | Unión superior | Sin la traba mecánica de D-CR1 | Dibujar la de `memorias/regulacion-punta-cilindros/rev-0`: 2 planchuelas 2½″ × ½″ por lado con M20 en coliso, uso 0.58 por ISO. Falta acotar los colisos y el control por AISC (S-CR15); depende del plano del cilindro |
 | 4 | Cilindro, EN7, EN11, EN13 | Moro 70008, pernos Ø25 | No cortar hasta tener el plano del cilindro |
 | 5 | Nervio EN14 | 4.7 mm entre la arandela del M20 y el nervio | Sale con el cambio 1 |
 | 6 | Bastidor central del redler | Rodillos 04 a 07 repetidos con 08 a 11, unos 51 kg | Quitar los repetidos |
 
+Fede (28 dic 23:32) aceptó los cambios 2 a 6 y rechazó el 1: «no es posible usar una placa de 28.58 milímetros de espesor ahí».
+
+## Pivote: travesaño entre los dos pivotes (propuesta, espera a Fede)
+- **Causa del 5.43:** las diagonales 80×80 empujan los pivotes hacia adentro (23 a 51 kN) y no hay barra entre ellos; el redler hace de puntal y ese empuje dobla EN2.
+- **Propuesta:** tubo 50×50×3.2 de 1145 mm entre las caras interiores de los largueros, 70 mm detrás del eje del perno. EN2 19.05 F-36 sin EN3, EN4 ni EN14; EN1 sigue en 15.88 F-24; perno Ø50 soldado a EN2 con unos 5 mm de juego axial.
+- **RISA V17 Piston** (V16 más el travesaño TP1; `carro/v17_desde_v16.py`; corrida en DESKTOP-4L9MS8T con permiso de Fede, 0 errores, 74 combinaciones; la V16 no se tocó). El empuje sobre los pivotes baja de 51 a 6.1 kN; TP1 toma 26.8 a 59.1 kN de compresión.
+- **Usos de barra V17:** M14 0.805 (era 0.664), M16 0.788 (0.649), TP1 0.788, M207 y M223 0.745. M14 supera por 0.005 el 0.80 de los diseños nuevos; verifica hasta 1.00.
+- **Pivote con la V17** (`memorias/carro/pivote-v17/pivote_v17.py`): bulones 0.62, EN2 0.61, EN1 0.58, perno 0.44.
+- **Falta:** fatiga del pivote, soldadura del travesaño y pared del larguero, revisión independiente y memoria. El Warning Log de RISA no se abrió.
+- Reporte de la V17: solo en la PC, carpeta temporal `carro_v17`; hay que pasarlo a su lugar si Fede acepta la propuesta.
+
 ## Sin verificar
 - Uniones del carro con V16 y los momentos de extremo de las diagonales. Sin esos momentos, la columna 50×50 da 1.50.
 - La placa del redler donde se abulona el carro (Tercero). Soldaduras, bulones y tapas de tubo no están en el STEP.
 - La testera del STEP es la vieja: se rediseña en su hilo.
 
-V16 contra V15: los esfuerzos del pivote, los cilindros y las barras vecinas son prácticamente iguales, así que los cambios 1 y 2 siguen valiendo.
+V16 contra V15: los esfuerzos del pivote, los cilindros y las barras vecinas son prácticamente iguales, así que el diagnóstico del pivote y el cambio 2 siguen valiendo.
 Imágenes: `/mnt/project-files/scrapper/carro/revision-v8/`.

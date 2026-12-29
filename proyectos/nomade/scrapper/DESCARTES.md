@@ -191,3 +191,4 @@ No volver a proponer nada de esta lista sin un dato nuevo. Detalle y fuente de c
 - **Testera del carro: motorreductor de eje macizo con soporte rígido y acople ROTEX 75 (opción B, 28 dic).** Descartada por Fede (D-CR27). Más piezas, 241 mm más ancha y pide alinear ejes.
 - **Testera del carro: rueda montada directo en el eje macizo del Lentax (28 dic).** No verifica: la rueda carga 49,2 kN y la punta del F2T admite 15,8 (F4T: 38), Lentax 622 pág. 16. Cálculo: `memorias/testera-carro/rev-0/alternativas.py`.
 - **Testera del carro: brazo de reacción superior en la oreja (28 dic).** Verificaba, pero empuja 5,4 kN en un solo punto y de costado al eje; Fede pidió un agarre mejor. Reemplazo propuesto: brida con 4 bujes de goma.
+- **Pivote inferior del carro con placas gruesas: 25.4 mm (D-CR19) o EN2 de 28.58 mm (28 dic).** Rechazadas por Fede: no es posible ese espesor ahí. Compensaban un empuje de 51 kN que aparece porque falta una barra entre los pivotes.
