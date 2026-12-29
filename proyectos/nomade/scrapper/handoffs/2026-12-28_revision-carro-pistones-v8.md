@@ -80,7 +80,7 @@ Se verifica con las dos versiones, rígida y articulada, y vale la peor. La revi
 - **Propuesta:** traba 95 mm por encima, con un M20 10.9 por punta en ovalado 22×50 (AISC tabla J3.3M; dos ovalados dan 56 mm y hacen falta 54.3). Deslizamiento 0.71 (J3-4). Cuentas y esquema: `carro/traba_separada.py`.
 - **Falta de la traba:** RISA con la línea de fuerza corrida 95 mm (cambia el brazo al pivote); EN7, EN11 y sus bulones; sección neta, bloque y fatiga; EN7 toma más momento que hoy.
 
-## Sin traba: el cilindro sostiene la carga (Fede, 29 dic 10:25; D-CR37)
+## Sin traba: el cilindro sostiene la carga (Fede, 29 dic 10:25; D-CR49)
 - `carro/cilindro_sin_traba.py`, RISA V27, 1750 fuerzas de vínculo, cada posición por separado. Siempre tira (mínimo 24.8 kN ×ν). Sin ν: caso I 31.2 kN y 78 bar; caso III (III-5a) 50.5 kN y 126 bar. Límites del catálogo RE 17051: 160 bar nominal (0.79) y 57.6 kN en la rótula con carga alternada (0.88). Rango en el caso I: 4.8 kN (12 bar).
 - Se bloquea solo la cámara anular; el otro lado queda abierto al depósito. Con los dos lados bloqueados, la dilatación del aceite sube la presión. Circuito: `carro/circuito_sin_traba.py`.
 - Propuesta: carrera 100 y vástago prolongado 105 (LY): 539 a 639 entre pernos, `CDT3MP1/80/36/100Z3X/B11CFUMWYWWW LY = 105 mm`, aceptado por el configurador de Rexroth. El cilindro abierto es el tope de la punta. Reemplaza a LY 135 y LY 150, que se habían elegido sin mirar el piso: abiertos, la punta tocaba la tosca.

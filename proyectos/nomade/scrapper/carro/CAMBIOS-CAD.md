@@ -42,7 +42,7 @@ Plano: `soporte_cilindro_rexroth.pdf`. Contorno de EN7 a escala 1:1: `EN7-contor
 - `CDT3-MP1-80-36-100-LY105-cerrado-539.stp`: 539 mm entre pernos.
 - `CDT3-MP1-80-36-100-LY105-abierto-639.stp`: 639 mm entre pernos.
 
-Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cilindro Moro 70008. Horquilla del cilindro del lado de la torre; ojo con rótula del lado del redler. El recorrido del mecanismo se limita entre 539 y 639 mm con topes; no se hacen configuraciones de posición. No hay traba mecánica (D-CR37).
+Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cilindro Moro 70008. Horquilla del cilindro del lado de la torre; ojo con rótula del lado del redler. El recorrido del mecanismo se limita entre 539 y 639 mm con topes; no se hacen configuraciones de posición. No hay traba mecánica (D-CR49).
 
 **El modelo todavía se está cotizando: estas placas se dibujan, no se cortan hasta que se elija.**
 
