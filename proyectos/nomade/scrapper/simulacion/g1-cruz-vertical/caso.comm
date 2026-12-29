@@ -1,0 +1,30 @@
+# Chapa G1: nudo fijo y seis movimientos rigidos unitarios de la seccion de corte del tubo (3 traslaciones de 1 mm, 3 giros de 1 mrad).
+# Unidades mm, N, MPa. Los movimientos van en ejes globales, alrededor del centro de la seccion.
+import json
+
+DEBUT(LANG='EN')
+p = json.load(open('caso.json')); C = [v * p['corte'] for v in p['eje']] + [0.0]
+M0 = LIRE_MAILLAGE(FORMAT='MED', UNITE=20)
+M0 = DEFI_GROUP(reuse=M0, MAILLAGE=M0, CREA_GROUP_NO=tuple(_F(GROUP_MA=g) for g in ('FIJO_COL', 'FIJO_TRA', 'CORTE')))
+MO = AFFE_MODELE(MAILLAGE=M0, AFFE=_F(GROUP_MA='SOLIDO', PHENOMENE='MECANIQUE', MODELISATION='3D'))
+AC = DEFI_MATERIAU(ELAS=_F(E=p['E'], NU=p['nu'])); CM = AFFE_MATERIAU(MAILLAGE=M0, AFFE=_F(TOUT='OUI', MATER=AC))
+FI = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_NO=('FIJO_COL', 'FIJO_TRA'), DX=0.0, DY=0.0, DZ=0.0))
+D = [('1.', '0.', '0.'), ('0.', '1.', '0.'), ('0.', '0.', '1.'),
+     ('0.', '-1e-3*Z', '1e-3*(Y-%r)' % C[1]), ('1e-3*Z', '0.', '-1e-3*(X-%r)' % C[0]), ('-1e-3*(Y-%r)' % C[1], '1e-3*(X-%r)' % C[0], '0.')]
+sal = []
+for i, d in enumerate(D):
+    f = [FORMULE(NOM_PARA=('X', 'Y', 'Z'), VALE=v + '+0.*X') for v in d]
+    CH = AFFE_CHAR_MECA_F(MODELE=MO, DDL_IMPO=_F(GROUP_NO='CORTE', DX=f[0], DY=f[1], DZ=f[2]))
+    R = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, EXCIT=(_F(CHARGE=FI), _F(CHARGE=CH)), SOLVEUR=_F(METHODE='MUMPS'))
+    R = CALC_CHAMP(reuse=R, RESULTAT=R, CONTRAINTE='SIGM_NOEU', FORCE='REAC_NODA')
+    fila = {}
+    for g in ('FIJO_COL', 'FIJO_TRA', 'CORTE'):
+        t = POST_RELEVE_T(ACTION=_F(OPERATION='EXTRACTION', INTITULE='T', RESULTAT=R, NOM_CHAM='REAC_NODA', GROUP_NO=g,
+                                    RESULTANTE=('DX', 'DY', 'DZ'), MOMENT=('DRX', 'DRY', 'DRZ'), POINT=(0.0, 0.0, 0.0)))
+        v = t.EXTR_TABLE().values(); fila[g] = [v[k][0] for k in ('RESULT_X', 'RESULT_Y', 'RESULT_Z', 'MOMENT_X', 'MOMENT_Y', 'MOMENT_Z')]
+        DETRUIRE(CONCEPT=_F(NOM=t))
+    sal.append(fila)
+    IMPR_RESU(FORMAT='MED', UNITE=80 + i, RESU=_F(RESULTAT=R, NOM_CHAM=('DEPL', 'SIGM_NOEU')))
+    DETRUIRE(CONCEPT=_F(NOM=(R, CH)))
+json.dump(sal, open('fort.8', 'w'))
+FIN()

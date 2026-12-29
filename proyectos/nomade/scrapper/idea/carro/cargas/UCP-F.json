@@ -1,0 +1,198 @@
+[
+{
+"nombre": "LC8 N144 Piston_IZQUIERDA-CENTRO chapa a +z",
+"lc": 8,
+"nudo": "N144",
+"motivo": [
+"Cinta.FY",
+"Cinta.FZ",
+"Cinta.MX"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+-2178.0,
+-5559.0,
+-15345.0
+],
+"M": [
+226.72,
+-1610.85,
+-141.0
+]
+}
+]
+},
+{
+"nombre": "LC8 N144 Piston_IZQUIERDA-CENTRO chapa a -z",
+"lc": 8,
+"nudo": "N144",
+"motivo": [
+"Cinta.FY",
+"Cinta.MX"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+-2178.0,
+5559.0,
+-15345.0
+],
+"M": [
+-226.72,
+-1610.85,
+141.0
+]
+}
+]
+},
+{
+"nombre": "LC34 N144 Piston_IZQUIERDA-CENTRO chapa a +z",
+"lc": 34,
+"nudo": "N144",
+"motivo": [
+"Cinta.MZ"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+-12436.0,
+-5071.0,
+-13306.0
+],
+"M": [
+201.78,
+426.89,
+-465.0
+]
+}
+]
+},
+{
+"nombre": "LC34 N144 Piston_IZQUIERDA-CENTRO chapa a -z",
+"lc": 34,
+"nudo": "N144",
+"motivo": [
+"Cinta.MZ"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+-12436.0,
+5071.0,
+-13306.0
+],
+"M": [
+-201.78,
+426.89,
+465.0
+]
+}
+]
+},
+{
+"nombre": "LC83 N250 Piston_IZQUIERDA-CENTRO chapa a +z",
+"lc": 83,
+"nudo": "N250",
+"motivo": [
+"Cinta.FZ"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+1772.0,
+819.0,
+-7322.0
+],
+"M": [
+-59.18,
+-869.07,
+-94.0
+]
+}
+]
+},
+{
+"nombre": "LC32 N144 Piston_RUEDA DER - CENTRO IZQUIERDO chapa a +z",
+"lc": 32,
+"nudo": "N144",
+"motivo": [
+"Cinta.FX",
+"Cinta.MY"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+-12682.0,
+-3965.0,
+-13175.0
+],
+"M": [
+171.52,
+469.82,
+-442.0
+]
+}
+]
+},
+{
+"nombre": "LC111 N250 Piston_RUEDA DER - CENTRO IZQUIERDO chapa a +z",
+"lc": 111,
+"nudo": "N250",
+"motivo": [
+"Cinta.FX"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+12489.0,
+2588.0,
+-10726.0
+],
+"M": [
+-124.97,
+-2649.29,
+-400.0
+]
+}
+]
+},
+{
+"nombre": "LC115 N250 Piston_RUEDA DER - CENTRO IZQUIERDO chapa a +z",
+"lc": 115,
+"nudo": "N250",
+"motivo": [
+"Cinta.MY"
+],
+"barras": [
+{
+"barra": "Cinta",
+"extremo": "End",
+"F": [
+12472.0,
+2625.0,
+-10725.0
+],
+"M": [
+-125.78,
+-2651.12,
+-396.0
+]
+}
+]
+}
+]

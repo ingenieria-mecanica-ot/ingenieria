@@ -1,0 +1,56 @@
+{
+"G9.filete_tubo": {
+"memoria": 0.135,
+"fea_grupo": 0.135,
+"fea_separado": 0.21,
+"idea": 0.36
+},
+"G5.filete_tubo": {
+"memoria": 0.236,
+"fea_grupo": 0.249,
+"fea_separado": 0.341,
+"idea": 0.73
+},
+"G1.filete_tubo": {
+"memoria": 0.065,
+"fea_grupo": 0.068,
+"fea_separado": 0.108,
+"idea": 0.16
+},
+"G9.filete_viga": {
+"memoria": 0.096,
+"fea_grupo": 0.115,
+"fea_separado": 0.121,
+"idea": 0.47
+},
+"G9.filete_col": {
+"memoria": 0.083,
+"fea_grupo": 0.186,
+"fea_separado": 0.203,
+"idea": 0.75
+},
+"G5.filete_viga": {
+"memoria": 0.178,
+"fea_grupo": 0.201,
+"fea_separado": 0.484,
+"idea": 0.33
+},
+"G5.filete_col": {
+"memoria": 0.111,
+"fea_grupo": 0.117,
+"fea_separado": 0.161,
+"idea": 0.16
+},
+"G1.filete_viga": {
+"memoria": 0.095,
+"fea_grupo": 0.118,
+"fea_separado": 0.161,
+"idea": 0.16
+},
+"G1.filete_col": {
+"memoria": 0.042,
+"fea_grupo": 0.068,
+"fea_separado": 0.095,
+"idea": 0.17
+}
+}

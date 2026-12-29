@@ -1,0 +1,17 @@
+P actions make_etude
+P mode interactif
+P mpi_nbcpu 1
+P ncpus 4
+P memory_limit 12000
+P time_limit 1500
+F comm caso.comm D 1
+F mmed malla.med D 20
+F nom caso.json D 0
+F mess caso.mess R 6
+F resu reacciones.json R 8
+F rmed u0.rmed R 80
+F rmed u1.rmed R 81
+F rmed u2.rmed R 82
+F rmed u3.rmed R 83
+F rmed u4.rmed R 84
+F rmed u5.rmed R 85
