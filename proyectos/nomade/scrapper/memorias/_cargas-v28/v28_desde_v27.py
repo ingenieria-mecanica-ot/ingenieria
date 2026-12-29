@@ -1,10 +1,10 @@
-"""Serie V28 del puente, pistones: V27 con la testera propia del carro, igual que la RISA V19 del carro solo. No pisa ningún modelo.
-Los datos (sección del cajón y peso de cada testera) salen de carro/v19_desde_v18.py, y los renglones se cotejan contra el V19 ya armado.
-uso: v28_desde_v27.py <V27_Piston> <Redler_V19 Articulada - Piston.r3d> <salida>"""
+"""Serie V28 del puente, pistones: V27 con la testera propia del carro, igual que la RISA V20 del carro solo. No pisa ningún modelo.
+Los datos (sección del cajón y peso de cada testera) salen de carro/v19_desde_v18.py y carro/carro_v20_desde_v19.py; la sección se copia del V20 ya armado.
+uso: v28_desde_v27.py <V27_Piston> <Redler_V20 Articulada - Piston.r3d> <salida>"""
 import re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(R / 'carro'), str(R / 'memorias/_cargas-v26')]
-import v19_desde_v18 as q, v26_final as v
+import v19_desde_v18 as q, carro_v20_desde_v19 as w20, v26_final as v
 f3 = lambda x: '%.6f' % x
 
 
@@ -12,7 +12,7 @@ def armar(p, sal, C):
     r = v.R3D(p); N = r.nodos(); B = v.barras(r)
     M = [x for x in B if x['sh'] and q.VIEJO in x['sh']]; assert [x['m'] for x in M] == ['M484', 'M485']
     CM = [x for x in v.barras(C) if x['m'] in ('M2', 'M4')]; assert all(x['sh'].strip() == q.NUEVO for x in CM)
-    # sección: los mismos renglones del V19
+    # sección: los mismos renglones del V20
     for b, viejo in (('SHAPES_LIST', q.VIEJO), ('HR_STEEL_SECTION_SETS', q.VIEJO)):
         L = r.bloque(b)[1]; i, = [i for i, l in enumerate(L) if viejo in l]; n, = [l for l in C.bloque(b)[1] if q.NUEVO in l]
         if b == 'HR_STEEL_SECTION_SETS':
@@ -25,7 +25,7 @@ def armar(p, sal, C):
     r.poner('MEMBERS_MAIN_DATA', L)
     # pesos: los cuatro nudos de rueda, por la posición de cada testera (z de marcha = -750 o +750)
     L = r.bloque('NODE_LOADS')[1]; ruedas = {k for x in M for k in (x['a'], x['b'])}; n = 0
-    pv = {round(-(P - q.A * 2500 * 7.85e-6) / 2 * q.G / 1e3, 6): z for z, P in q.PESO.items()}
+    pv = {round(-(P - q.A * 2500 * 7.85e-6) / 2 * q.G / 1e3, 6): z for z, P in w20.PESO.items()}
     for i, l in enumerate(L):
         c = l.split(); z = N[int(c[0]) - 1][3]
         if int(c[0]) - 1 in ruedas and c[2] in ('-1.298297', '-1.955343'):
