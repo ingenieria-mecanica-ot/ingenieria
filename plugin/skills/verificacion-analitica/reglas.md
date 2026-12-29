@@ -1,6 +1,6 @@
 # Verificación analítica de uniones y piezas: forma de trabajo
 
-Generado por `construir.py` desde `reglas.json` (28 dic 2026). No editar a mano.
+Generado por `construir.py` desde `reglas.json` (29 dic 2026). No editar a mano.
 
 El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni cordón llega a SolidWorks sin su cuenta.
 
@@ -267,6 +267,8 @@ El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni co
 - **ESQ-3** Nada superpuesto: ni flechas, ni cotas, ni textos. Motivo: Un esquema tapado no se puede revisar. Fuente: L-02, estándar §4.
 - **ESQ-4** Todo cambio de geometría muestra HOY al lado de PROPUESTA. Motivo: Se ve qué cambia sin leer el texto. Fuente: Normas §8.3.
 - **ESQ-5** La unión desarmada lleva una vista 3D separada, sacada del STEP, y al lado un cuerpo libre en 2D por pieza. Motivo: La 3D sirve para reconocer; la 2D, para controlar fuerzas. Fuente: 28 dic, tus respuestas.
+- **ESQ-6** Los esfuerzos internos se dibujan solo en una cara cortada: se corta la pieza y se mira adentro. Rojo, fuerza de afuera; azul, esfuerzo interno. Motivo: Una flecha de N, V o M sobre la pieza entera se confunde con una carga. Fuente: Fede, 29 dic; Shigley 11 SI, 3-1 y 3-2.
+- **ESQ-7** Todo filete se dibuja en todas las vistas donde existe. Lo cortado va rayado. Motivo: Un filete que no se ve en el esquema se olvida en la cuenta y en el plano. Fuente: Fede, 29 dic.
 
 ## El 0.93 del espesor
 Sí aplica, y solo a los tubos. Rige porque la resistencia se verifica con AISC 360-22. No es una ley física: el reglamento argentino de tubos usa el espesor nominal.

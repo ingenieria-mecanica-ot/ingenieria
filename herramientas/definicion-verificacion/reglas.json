@@ -1,12 +1,12 @@
 {
  "titulo": "Verificación analítica de uniones y piezas: forma de trabajo",
- "fecha": "28 dic 2026",
+ "fecha": "29 dic 2026",
  "que": "Del modelo de RISA a las conclusiones: cómo se dimensiona y se verifica cada unión y cada pieza, y cómo se escribe la memoria.",
  "idea": "El cálculo dimensiona y el CAD dibuja lo calculado. Ninguna chapa, bulón ni cordón llega a SolidWorks sin su cuenta.",
  "celdas": [
   [
    "Reglas cerradas",
-   "62 vigentes. Tus respuestas ya están adentro.",
+   "64 vigentes. Tus respuestas ya están adentro.",
    "ok"
   ],
   [
@@ -1126,6 +1126,18 @@
      "La unión desarmada lleva una vista 3D separada, sacada del STEP, y al lado un cuerpo libre en 2D por pieza.",
      "La 3D sirve para reconocer; la 2D, para controlar fuerzas.",
      "28 dic, tus respuestas"
+    ],
+    [
+     "fede",
+     "Los esfuerzos internos se dibujan solo en una cara cortada: se corta la pieza y se mira adentro. Rojo, fuerza de afuera; azul, esfuerzo interno.",
+     "Una flecha de N, V o M sobre la pieza entera se confunde con una carga.",
+     "Fede, 29 dic; Shigley 11 SI, 3-1 y 3-2"
+    ],
+    [
+     "fede",
+     "Todo filete se dibuja en todas las vistas donde existe. Lo cortado va rayado.",
+     "Un filete que no se ve en el esquema se olvida en la cuenta y en el plano.",
+     "Fede, 29 dic"
     ]
    ]
   }
