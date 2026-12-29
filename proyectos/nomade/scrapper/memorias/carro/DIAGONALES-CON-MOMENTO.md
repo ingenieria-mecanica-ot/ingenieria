@@ -11,7 +11,7 @@ D-107 anula los momentos de punta de las diagonales y se decidió para el puente
 | G6, 6.35 mm | 3.90 resistencia, 6.83 fatiga | 1.12 resistencia, 1.02 tensión máxima de fatiga, con tapas |
 | G6, 9.53 mm (aceptada, D-CR20) | 1.45 y 3.05 | **0.99** y 0.64, con tapas; 1.97 sin tapas |
 | G5 | 1.09 y 1.11 | 0.25 y 0.18 |
-| G10 | 0.73 con tapas | 0.73 con tapas; 1.35 sin tapas |
+| G10 | 0.71 con tapas | 0.73 con tapas; 1.35 sin tapas |
 | G3 | 0.77 y 0.62 | 0.76 y 0.60 |
 | Resto | hasta 0.69 | hasta 0.69 |
 
