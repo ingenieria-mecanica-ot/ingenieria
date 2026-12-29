@@ -24,7 +24,7 @@
 
 - Se detiene sin tocar la biblioteca si SolidWorks está abierto, si la versión no coincide con `version.txt` o si la copia no es igual a la lista.
 - La biblioteca se busca en el registro (`Toolbox Data Location`).
-- Pruebas en carpetas de ensayo: `probar_toolbox.ps1`, 19 casos.
+- Pruebas en carpetas de ensayo: `probar_toolbox.ps1`, 21 casos.
 - `leer_conjunto.py` muestra la pieza y la configuración guardadas en un ensamble sin abrir SolidWorks.
 - La maestra se arma a mano: carpeta `SOLIDWORKS Data`, `lista-sha1.csv`, `piezas-propias.csv` (grupo `1-` = piezas propias) y `version.txt`.
 
