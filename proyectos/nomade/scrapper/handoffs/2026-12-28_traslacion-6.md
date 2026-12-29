@@ -27,7 +27,7 @@ Revisión independiente: extracción de las 14 corridas sin diferencias y result
 
 ## Qué falta
 0. Sujeción de la barra: con 1.83 kN la barra subiría 16.3 mm como cota superior y los topes ⅝″ miden 15.9. La rueda sigue apoyada en esa combinación. Informado a Fede.
-1. OK de Fede a las medidas de D-TR62 del tope del carro.
+1. (Cerrado) Fede aprobó las medidas de D-TR62 del tope del carro el 28 dic 21:51.
 2. Garra del carro: la fijación depende de la testera propia del carro (PR 60).
 3. En «Vías de rodadura» del artefacto, la comparación vieja de opciones de vía todavía menciona 10.6 kN de levantamiento.
 
