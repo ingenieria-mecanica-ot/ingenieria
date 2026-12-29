@@ -7,8 +7,8 @@ from pathlib import Path
 import cadquery as cq
 RHO = 7.85e-6; Z0 = 750.
 # ---- parámetros
-X0, X1, XL, XF = 1250., 1440., 1048., 1072.           # eje de rueda, punta del cajón, comienzo de la pared lateral y fin del fondo (se solapan 24)
-T_AL, T_LAT, T_TAPA, T_FON, T_CAB = 4.8, 12.7, 6.35, 4.8, 19.05
+X0, X1, XL, XF = 1250., 1440., 1048., 1096.           # eje de rueda, punta del cajón, comienzo de la pared lateral y fin del fondo (se solapan 48)
+T_AL, T_LAT, T_TAPA, T_FON, T_CAB = 4.8, 19.05, 6.35, 4.8, 19.05
 YI, YS, YLB = -82., 138., -105.                      # borde inferior y superior del alma; borde inferior de la pared lateral
 HI = 81.                                             # semiancho interior del cajón
 LI, LE = (Z0 - HI, Z0 - HI + T_LAT), (Z0 + HI - T_LAT, Z0 + HI)
@@ -16,7 +16,8 @@ D_AG, D_AL, D_BR, R_B, ANG = 160., 236., 222., 93., tuple(range(0, 360, 60))
 YT = YS + T_TAPA
 Z1, LH = LE[1] + 45.4, 210.; ZK = Z1 + LH / 2        # cara del eje hueco del KL2 y su plano medio
 XG, G_L, G_DX, G_Y = 910., 260., 100., (-45., 85.)   # garra: centro, largo, semidistancia entre bulones, alturas
-B_BAR, T_BAR, T_SUP, T_GAR, YLAB = 50.8, 19.05, 4.8, 12.7, -181.
+B_BAR, T_BAR, T_SUP, T_GAR, YLAB = 50.8, 19.05, 4.8, 12.7, -176.
+YG = YLAB - T_GAR - 6.3                               # borde inferior de la pierna; el labio va a tope contra su cara interna
 ZG = Z0 + 90 + .6; ZGE = ZG + T_GAR                  # caras de la pierna de la garra
 XP, YP, ZP = X0 - 110., -180., ZK - 82.5             # agujero de la pata del KL2; cara de apoyo
 P_B, P_T, P_E, T_ORE = 50.8, 12.7, 35., 19.05        # planchuela y oreja
@@ -57,9 +58,10 @@ def tapa(s, p, h, paso):                             # h: hasta dónde entra el 
     if paso: t = t.cut(cil(87, zz(s, p, 0, 40))).cut(cil(110, zz(s, p, 15, 25)))
     return corta(t, [cil(13.5, zz(s, p, 11, 25), *polo(a)) for a in ANG])
 def m12(s, p): return une([cil(12, zz(s, p, -13.5, 26.5), *polo(a)).union(cil(24, zz(s, p, 24, 26.5), *polo(a))).union(cil(19, zz(s, p, 26.5, 34), *polo(a))) for a in ANG])
-E_M8 = 4.7                                            # del M8 a la cara externa de la pared: quedan 8 a la interna y 9.5 a la del alma
+E_M8 = T_LAT / 2                                      # el M8 va centrado en el canto de la pared
+XE = XF + 27.                                          # comienzo de la parte baja de la pared; rincón de R25, tangente en XF + 2
 def lateral(z):
-    m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 1, XF + 2), (YLB - 1, YI), z)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
+    m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 20, XE), (YLB - 20, YI), (z[0] - 1, z[1] + 1)).edges('>X and >Y').fillet(25)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
 def alma(z, garra):
     w = caja((-X1, X1), (YI, YS), z); w = corta(w, [cil(D_AL, z, s * X0) for s in (1, -1)])
     return corta(w, [cil(18, z, s * XG + d, y) for s in (1, -1) for d in (-G_DX, G_DX) for y in G_Y]) if garra else w
@@ -71,8 +73,8 @@ def m8():
     e = X1 + T_CAB; return une([cx(8, (e + 1.6 - 45, e + 1.6), y, z).union(cx(13, (e + 1.6, e + 6.9), y, z)).union(cx(16, (e, e + 1.6), y, z)) for z, y in TB])
 def barra_rosc(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] - T_BAR, LE[1])), [cil(14, (LE[1] - 20, LE[1] + 1), XG + d, y) for d in (-G_DX, G_DX)])
 def supl(y): return corta(caja((XG - G_L / 2, XG + G_L / 2), (y - B_BAR / 2, y + B_BAR / 2), (LE[1] + T_AL, ZG)), [cil(18, (LE[1], ZG + 1), XG + d, y) for d in (-G_DX, G_DX)])
-def garra(): return corta(caja((XG - G_L / 2, XG + G_L / 2), (YLAB, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG + d, y) for d in (-G_DX, G_DX) for y in G_Y])
-def labio(): return caja((XG - G_L / 2, XG + G_L / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZGE + 5))
+def garra(): return corta(caja((XG - G_L / 2, XG + G_L / 2), (YG, 115), (ZG, ZGE)), [cil(18, (ZG - 1, ZGE + 1), XG + d, y) for d in (-G_DX, G_DX) for y in G_Y])
+def labio(): return caja((XG - G_L / 2, XG + G_L / 2), (YLAB - T_GAR, YLAB), (Z0 + 35, ZG))
 def oreja(): return caja((XG - 60, XG + 60), (YP, YP + T_ORE), (ZGE, ZP + 25.4)).cut(cy(18, (YP - 1, YP + 20), XG, ZP))
 def planchuela(): return corta(caja((XG - P_E, XP + P_E), (YP - P_T, YP), (ZP - P_B / 2, ZP + P_B / 2)), [cy(18, (YP - 20, YP + 1), x, ZP) for x in (XG, XP)])
 def m16v(x, e, ar):                                  # M16 x 60, cabeza arriba (sobre la pata del KL2 va sin arandela: no entra) y tuerca con arandela abajo

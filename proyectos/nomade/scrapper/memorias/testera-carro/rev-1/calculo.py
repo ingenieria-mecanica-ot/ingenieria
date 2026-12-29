@@ -30,23 +30,24 @@ v('Rueda y eje', 'Chaveta de la rueda 22 × 14 × 56, rueda patinando', TP / 40 
 v('Rueda y eje', 'Chaveta del reductor 14 × 9 × 75, rueda patinando', TP / 25 * 1e3 / (3.5 * 75), .5 * n.FY41, 'MPa')
 FE = .15 * 200e3 * .051 * (1 - (80 / 130)**2) / 160 * pi * 80 * 70 / 1e3; v('Rueda y eje', 'Extractor de la rueda, 4 M10 8.8', FE, 4 * .75 * .75 * 800 * pi * 25 / 1e3, 'kN')
 # --- alojamientos y paredes
-de('Alojamiento y pared', 'Lateral: flexión del puente sobre el agujero', 'Pared de 12.7: puente sobre el agujero Ø160')
-de('Alojamiento y pared', 'Lateral: aplastamiento de la espiga', 'Pared de 12.7: aplastamiento del alojamiento')
-de('Alojamiento y pared', 'Lateral: desgarro sobre el agujero', 'Pared de 12.7: desgarro sobre el agujero')
+de('Alojamiento y pared', 'Lateral: flexión del puente sobre el agujero', 'Pared, contada con 12.7: puente sobre el agujero Ø160')
+de('Alojamiento y pared', 'Lateral: aplastamiento de la espiga', 'Pared, contada con 12.7: aplastamiento del alojamiento')
+de('Alojamiento y pared', 'Lateral: desgarro sobre el agujero', 'Pared, contada con 12.7: desgarro sobre el agujero')
 Hm = n.gH['H']; HS = max(z['H'] / z['nu'] for z in n.C12)              # empuje lateral xnu y de servicio
 M12 = CH['Bulones M12 de la caja: tracción'][2] * 2 * (.1**2 + .0238**2) / .1       # vuelco del alojamiento, kN·m (sale del patrón de 4 de rev-0)
 # empuje lateral: el alojamiento abulonado (Ø222) es rígido y la pared trabaja a sus costados, apoyada en el diafragma y en la cabecera; no se cuenta la tapa superior
 s1, s2 = t.X0 - t.XL, t.X1 - t.X0; ra, rb = s2 / (s1 + s2), s1 / (s1 + s2); mb = max(ra * (s1 - t.D_BR / 2), rb * (s2 - t.D_BR / 2)) / 1e3; hp = t.YS - t.YLB
-v('Alojamiento y pared', 'Pared de 12.7: flexión hacia afuera por el empuje lateral', Hm * mb, .9 * F36 * hp * t.T_LAT**2 / 4 / 1e6, 'kN·m')
-v('Alojamiento y pared', 'Pared de 12.7: fatiga por empuje lateral que se invierte (cat. B)', 2 * HS * mb * 1e6 / (hp * t.T_LAT**2 / 6), fsr('B'), 'MPa')
+v('Alojamiento y pared', 'Pared de 19.05: flexión hacia afuera por el empuje lateral', Hm * mb, .9 * F36 * hp * t.T_LAT**2 / 4 / 1e6, 'kN·m')
+SL = lambda M: 2 * HS * M * 1e6 / (hp * t.T_LAT**2 / 6); mw = max(ra * (s1 - 113.5), rb * (s2 - 113.5)) / 1e3      # 113.5: pie del cordón pared-alma del Ø236
+v('Alojamiento y pared', 'Pared de 19.05: fatiga en el cordón con el alma, empuje lateral invertido (cat. E)', SL(mw), fsr('E'), 'MPa')
 v('Alojamiento y pared', '6 M12 del alojamiento: vuelco más empuje lateral', (M12 + Hm * ra * s1 / 1e3) / (3 * .093), .75 * .75 * 800 * pi * 36 / 1e3, 'kN')
-v('Alojamiento y pared', '4 M8 de la cabecera: deslizamiento, lado más cargado', Hm * rb, 2 * .30 * 1.13 * .7 * 830 * 36.6 / 1e3, 'kN')
+v('Alojamiento y pared', 'M8 de la cabecera más cargado: deslizamiento', Hm * rb / 2 + Hm * rb * t.YS / (4 * hypot(t.HI - t.E_M8, 108.)), .30 * 1.13 * .7 * 830 * 36.6 / 1e3, 'kN')
 BR12 = .75 * .6 * FU36 * .875 * pi * 12 * 12 / 1e3
 v('Alojamiento y pared', '6 M12 de la tapa fija: empuje lateral, barrido de rosca', Hm / 6, BR12, 'kN')
 v('Alojamiento y pared', 'Tapa ciega: aro de 12 bajo el empuje lateral', 6 * Hm * 1e3 * 34 / (pi * 130 * 12**2), .9 * F24, 'MPa')      # el rodamiento empuja en Ø124 y los bulones toman en Ø186: brazo 31 más 3
 # --- cordones del cabezal
 W45 = .75 * .6 * FEXX * .707 * 4.5; W4 = .75 * .6 * FEXX * .707 * 4.; W5 = .75 * .6 * FEXX * .707 * 5.; q = n.q; qs = n.q / n.gR['nu']
-v('Cordones', 'Pared–alma, media circunferencia Ø220, filete de 4.5', q, min(W45, .75 * .6 * FU * 4.8), 'N/mm')
+v('Cordones', 'Pared–alma, media vuelta del Ø236 (contada con Ø220), filete de 4.5', q, min(W45, .75 * .6 * FU * 4.8), 'N/mm')
 v('Cordones', 'Pared–alma: fatiga de la garganta (cat. F)', qs / (.707 * 4.5), fsr('F'), 'MPa'); v('Cordones', 'Pared–alma: fatiga del alma (cat. C)', qs / 4.8, fsr('C'), 'MPa')
 RA = {'M169': ('N4',), 'M170': ('N72',), 'M171': ('N3',), 'M172': ('N71',)}; D = []; CJ = {}
 for var in ('Piston', 'Tensores'):
@@ -70,7 +71,17 @@ DS = dN / 1.5 * 1e3 / AS + ((max(Nw) - min(Nw)) * .037 * 1e6 + 2 * TN * 1e3) / W
 v('Cajón', "Tapa en el extremo de la brida de 28.6: fatiga (cat. E')", DS, fsr("E'"), 'MPa'); 
 yA = [(2 * 220 * 4.8, 110.), (180 * 6.35, 220 + 3.175), (180 * 4.8, -2.4)]; yg = sum(a * y for a, y in yA) / sum(a for a, _ in yA); Ic = 2 * 4.8 * 220**3 / 12 + sum(a * (y - yg)**2 for a, y in yA)
 DP = dN / 1.5 * 1e3 / AS + ((max(Nw) - min(Nw)) * (t.X0 - 1103.3) * 1e3 + 2 * TN * 1e3) * (yg + 4.8) / Ic       # momento máximo del voladizo, en el eje de la brida de la diagonal
-v('Cajón', 'Extremo de la pared lateral de 12.7: fatiga (cat. E)', DP, fsr('E'), 'MPa')
+v('Cajón', 'Extremo de la pared lateral: fatiga (cat. E)', DP, fsr('E'), 'MPa')
+def dsv(x, y, w):                                                 # rango de tensión del cajón en la sección x, a la altura y, con la fracción w del fondo (sin contar la pared)
+    a_ = [(2 * 220 * 4.8, 110.), (180 * 6.35, 220 + 3.175), (180 * 4.8 * w, -2.4)]; A_ = sum(a for a, _ in a_); y0 = sum(a * b for a, b in a_) / A_; I_ = 2 * 4.8 * 220**3 / 12 + sum(a * (b - y0)**2 for a, b in a_)
+    return dN / 1.5 * 1e3 / A_ + ((max(Nw) - min(Nw)) * (t.X0 - x) * 1e3 + 2 * TN * 1e3) * abs(y - y0) / I_
+FF = dsv(t.XL, -2.4, 1.) * 180 * 4.8; LF = 100.                    # fuerza del fondo; la entregan 100 mm finales de los dos cordones fondo-alma, 48 de ellos bajo la pared
+v('Cajón', 'Fondo–alma, últimos 100 mm, filete de 4: fatiga (cat. F)', FF / (2 * LF * .707 * 4), fsr('F'), 'MPa')
+v('Cajón', 'Alma donde empieza la pared, con el fondo a medio entregar: fatiga (cat. E)', dsv(t.XL, 0., (t.XF - t.XL) / LF), fsr('E'), 'MPa')
+PW = 2 * t.T_LAT * 220; a_ = [(2 * 220 * 4.8 + PW, 110.), (180 * 6.35, 223.175)]; A_ = sum(a for a, _ in a_); y0 = sum(a * b for a, b in a_) / A_; I_ = (9.6 + 2 * t.T_LAT) * 220**3 / 12 + sum(a * (b - y0)**2 for a, b in a_)
+SR = dN / 1.5 * 1e3 / A_ + ((max(Nw) - min(Nw)) * (t.X0 - t.XE) * 1e3 + 2 * TN * 1e3) * y0 / I_ + SL(ra * (t.XE - t.XL) / 1e3)      # paredes ya tomadas, sin el fondo
+v('Cajón', 'Rincón R25 amolado de la pared: cajón más empuje lateral, fatiga (cat. C)', SR, fsr('C'), 'MPa')
+v('Cordones', 'Pared–tapa superior, filete de 5 en 150 mm', Hm * rb * 1e3 / 150, W5, 'N/mm')
 c = CH['Puerta de punta: golpe del paragolpe']; v('Cajón', 'Tapa de cabecera de 19.05, F-36: golpe contra el tope', c[2] / 1e3 * 149.3 / 133.4, c[3] / 1e3 * 345. / 225., 'kN·m')
 # --- agarre del reductor
 Fp = (1.2 * TP + 1.5 * M_E) / 180.; Fs = (TN + M_E) / 180.; Fr = 2 * TN / 180.; LP = t.XP - t.XG; A = t.P_B * t.P_T; r = t.P_T / sqrt(12)
