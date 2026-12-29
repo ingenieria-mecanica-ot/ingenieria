@@ -23,7 +23,7 @@ Borrados el 14 dic. Sus páginas completas siguen en el repo (`cuaderno-puente/`
 | Puente recuperador · cuaderno de diseño | https://claude.ai/artifact/YSQvRX1oZdEQS3hjjjSGkV | `cuaderno-puente/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Unión central del puente | https://claude.ai/artifact/P9nVEsYQkCskybEUAyjdG4 | `union-central/` | Absorbido por «Puente recuperador» y borrado (14 dic) |
 | Vías de rodadura (público) | https://claude.ai/artifact/1YHWpNzzCcKsiuYgtHArq6 | `vias-rodadura/` | 1796841592-d2a8 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
-| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (editar `cuerpo.html` y `visor.js`; `construir.py` arma `index.html`) | 1798550366-17c8 (29 dic, RISA V18 y V27: CAD V8 Pistones, travesaño y pivote optimizado, RISA V17) |
+| Carro del redler | https://claude.ai/artifact/Vsn7uoVxPHkXhQ6vG77mX3 | `carro-redler/` (editar `cuerpo.html` y `visor.js`; `construir.py` arma `index.html`) | 1798550908-91fb (29 dic, RISA V18 y V27: CAD V8 Pistones, travesaño y pivote optimizado, RISA V17) |
 | Unión cinta–puente: opciones | https://claude.ai/artifact/VYvm9CEEt2EKNXKhw4MJRD | `cinta-puente/` | Ahora es «Puente recuperador» (mismo link) |
 | Vía del puente: apoyo con el espacio real (con invitados de afuera) | https://claude.ai/artifact/JmY8W6HPE2DTtBXMLPjSKZ | `via-apoyo/` | 1796841610-19c5 — BORRADO 14 dic (Fede): contenido vigente en Traslación; obsoleto descartado |
 | Caminos de carga en uniones | https://claude.ai/artifact/UuF1MH5WZwniF8MebWZ9Nb | `caminos-carga/` | Absorbido por «Puente recuperador» y borrado (14 dic) |

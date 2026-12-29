@@ -141,7 +141,7 @@ figure{margin:12px 0}figure img{display:block;width:100%;height:auto;background:
 <tr><td>Barras de la estructura</td><td>Verifican con el travesaño y los 50×50 comprados. Uso máximo 0.85, en el larguero 80×80 (M16)</td><td>Nada en resistencia</td></tr>
 <tr><td>Pivote inferior</td><td>No verifica como está en el CAD. El rediseño verifica a resistencia (0.80) y a fatiga (0.81)</td><td>Memoria y control con IDEA StatiCa</td></tr>
 <tr><td>Uniones</td><td>Las cartelas verifican con los momentos de las diagonales: máximo 0.94, en la G9. Quedan en 6.35 mm, salvo la G6. Pasaron la revisión independiente</td><td>Memoria y control con IDEA StatiCa</td></tr>
-<tr><td>Regulación</td><td>Un cilindro y una traba mecánica por lado</td><td>Plano del cilindro</td></tr>
+<tr><td>Regulación</td><td>Un cilindro por lado, que sostiene la carga con una válvula de bloqueo</td><td>Elegir el cilindro</td></tr>
 <tr><td>Rueda del lado del contrapeso</td><td>Se despega con 2.6 kN en el caso extremo de vuelco (VU-III5a), incluido el factor de carga</td><td>La toma la garra antivuelco</td></tr>
 <tr><td>Contrapeso</td><td>7 losas de hormigón en el canasto, 35.2 kN con la base</td><td>Nada</td></tr>
 <tr><td>Testera y motorreductores</td><td>Se rediseñan. El CAD V8 muestra la anterior</td><td><a href="https://claude.ai/artifact/8QmYsuMcmu6CZpHwiYb2XV" target="_blank" rel="noopener">Artefacto de la testera</a></td></tr>
@@ -150,7 +150,7 @@ figure{margin:12px 0}figure img{display:block;width:100%;height:auto;background:
 <h2 id="carro">El carro en 3D</h2>
 <section class="viewer" aria-label="Visor 3D del carro">
 <div class="row"><span class="lbl">Diseño</span><button data-e="H">HOY (CAD V8)</button><button data-e="P">PROPUESTA</button></div>
-<div class="row"><span class="lbl">Vista</span><button data-v="gen">General</button><button data-v="lat">De costado</button><button data-v="fre">De frente</button><button data-v="piv">Pivote inferior</button><button data-v="int">Pivote por dentro</button><button data-v="sup">Cilindro y traba</button></div>
+<div class="row"><span class="lbl">Vista</span><button data-v="gen">General</button><button data-v="lat">De costado</button><button data-v="fre">De frente</button><button data-v="piv">Pivote inferior</button><button data-v="int">Pivote por dentro</button><button data-v="sup">Cilindro</button></div>
 <div class="row"><span class="lbl">Mostrar</span><label><input type="checkbox" id="cRed" checked> Redler</label><label><input type="checkbox" id="cTes" checked> Testera anterior</label><label><input type="checkbox" id="cCon" checked> Contrapeso</label><label><input type="checkbox" id="cTol" checked> Tolva</label></div>
 <div class="row"><span class="lbl">Altura de la punta</span><input type="range" id="alt" min="-65" max="65" value="0" step="5" aria-label="Altura de la punta del redler, en milímetros"><b class="mono" id="altv">0 mm</b><span>Cilindro entre pernos: <b class="mono" id="largo"></b> mm</span></div>
 <div id="v"><div id="msg" class="msg">Cargando el carro…</div></div>
@@ -173,11 +173,11 @@ figure{margin:12px 0}figure img{display:block;width:100%;height:auto;background:
 <tr><td>Bridas BR1-G (10)</td><td>15.88 mm</td><td>12.7 mm (½″) F-24</td><td class="n">0.72</td><td>Verifica; ahorra 8.7 kg</td></tr>
 <tr><td>Bases roscadas BR1-UT de la testera (10)</td><td>28.58 y 22.23 mm</td><td>22.23 mm (⅞″) y 15.88 mm (⅝″) F-36</td><td class="n">0.07</td><td>Verifica; ahorra 18 kg. Se define con la testera nueva</td></tr>
 <tr><td>Fondo del canasto, CP2</td><td>6.35 mm</td><td>4.76 mm (3⁄16″) F-24</td><td class="n">0.45</td><td>Verifica; ahorra 9.6 kg</td></tr>
-<tr><td>Agarre superior: traba mecánica (2)</td><td>Sin traba en el CAD</td><td>Dos planchuelas 2½″ × ½″ por lado, separadas del cilindro, con un M20 10.9 en agujero ovalado de 22 × 50 en cada punta</td><td class="n">0.71</td><td>Propuesta; falta correr RISA con la traba en ese lugar</td></tr>
-<tr><td>EN7, EN11 y EN13</td><td>Para perno Ø25, del Moro 70008</td><td>No cortar hasta elegir el cilindro. Crecen para tomar la traba</td><td class="n">–</td><td>Sin definir</td></tr>
+<tr><td>Agarre superior: cilindro (2)</td><td>Moro 70008</td><td>80/36, carrera 100 y vástago prolongado 135, con válvula de bloqueo en la boca</td><td class="n">0.88</td><td>Verifica con el Rexroth CDT3, en la rótula. Modelo sin definir</td></tr>
+<tr><td>EN7, EN11 y EN13</td><td>Para perno Ø25, del Moro 70008</td><td>No cortar hasta elegir el cilindro</td><td class="n">–</td><td>Sin definir</td></tr>
 <tr><td>Bastidor central del redler</td><td>4 rodillos repetidos, unos 51 kg</td><td>Quitar los repetidos</td><td class="n">–</td><td>Aceptado</td></tr>
 </tbody></table></div>
-<p class="small">El uso es la relación entre la carga y la resistencia: más de 1 no verifica. El de la traba es el deslizamiento del M20 con la fuerza de la V27 en la línea del cilindro. El de las bases es el de la rosca.</p>
+<p class="small">El uso es la relación entre la carga y la resistencia: más de 1 no verifica. El del cilindro es la fuerza de la V27 sin factor de carga sobre el límite del catálogo. El de las bases es el de la rosca.</p>
 
 <h2 id="pivote">Pivote inferior: por qué cambia</h2>
 <p>Las dos diagonales 80×80 que bajan de los pivotes a las ruedas empujan los pivotes hacia adentro. No hay ninguna barra entre ellos, así que el redler aguanta ese empuje: hasta 51 kN de costado sobre cada placa EN2. Con el travesaño, las corridas V18 y V27 lo confirman: el tubo toma hasta 60 kN de compresión y a las placas les quedan 6 kN como máximo. A cambio, los largueros pasan de 0.66 a 0.85 dentro del puente.</p>
@@ -191,32 +191,34 @@ figure{margin:12px 0}figure img{display:block;width:100%;height:auto;background:
 </ul>
 
 <h2 id="regulacion">Regulación de la altura</h2>
-<p>El redler gira sobre los pivotes inferiores. Un cilindro por lado cambia el largo del vínculo superior: más corto sube la punta, más largo la baja. Se regula solo en el montaje; en servicio la carga la toma la traba.</p>
+<p>El redler gira sobre los pivotes inferiores. Un cilindro por lado cambia el largo del vínculo superior: más corto sube la punta, más largo la baja. El mismo cilindro sostiene la carga en servicio, a cualquier altura dentro del rango.</p>
 <div class="tbl"><table><tbody>
 <tr><td>Regulación de la punta</td><td class="n">±65 mm</td></tr>
 <tr><td>Largo del vínculo entre pernos, a media altura</td><td class="n">633.6 mm</td></tr>
-<tr><td>Fuerza en cada vínculo, con el factor de carga (V16 y V27)</td><td class="n">26.3 a 60.7 kN, siempre a tracción</td></tr>
-<tr><td>Cilindro pedido a proveedores</td><td class="n">80/36/220 mm, 45 kN tirando a 160 bar</td></tr>
-<tr><td>Candidato: Rexroth CDT3 80/36/220 con horquilla abajo (modelo sin definir)</td><td class="n">554 cerrado, 774 abierto. Entra en el carro, con 18 mm libres como mínimo</td></tr>
+<tr><td>Fuerza en cada vínculo, con el factor de carga (V16 y V27)</td><td class="n">24.8 a 60.7 kN, siempre a tracción</td></tr>
+<tr><td>Presión en el cilindro, sin factor de carga</td><td class="n">78 bar trabajando y 126 bar en el caso extremo. Límite: 160 bar</td></tr>
+<tr><td>Candidato: Rexroth CDT3 80/36 con horquilla abajo (modelo sin definir)</td><td class="n">Carrera 100 y vástago prolongado 135: 569 mm cerrado y 669 mm abierto</td></tr>
 </tbody></table></div>
-<h3>Traba mecánica</h3>
-<p>El cuerpo de un cilindro de Ø80 mide 115 mm de lado. Con las planchuelas al costado y en los mismos pernos, el perno Ø28 no verifica a flexión (1.49). La propuesta pone la traba 95 mm por encima, con sus propios bulones, y así no depende del cilindro que se compre.</p>
-<figure><img src="img/traba.png" alt="Traba separada del cilindro: vista de costado y cortes HOY y PROPUESTA"><figcaption>Contorno de EN11 y EN7 esquemático. Medidas en mm.</figcaption></figure>
-<h3>Secuencia en cada montaje</h3>
+<h3>Cómo se sostiene la carga</h3>
+<ul>
+<li><b>Válvula de bloqueo (5):</b> va roscada en la boca del cilindro, sin manguera en el medio. Si se corta una manguera, el cilindro no se mueve.</li>
+<li><b>Tope:</b> el cilindro abierto del todo mide 669 mm, 8 mm más que la posición más baja. Si perdiera todo el aceite, la punta baja hasta ahí y se detiene.</li>
+<li><b>Pérdida interna:</b> cada cm³ que pasa por el sello alarga el cilindro 0.25 mm y baja la punta 0.6 mm. Se controla con una escala en cada cilindro y se corrige con la bomba.</li>
+<li><b>Temperatura:</b> solo se encierra el lado que tira. El otro queda abierto al depósito, para que el aceite se dilate sin subir la presión.</li>
+</ul>
+<h3>Secuencia para regular</h3>
 <ol>
-<li>Acoplar la bomba (2), abrir las cuatro llaves (4) y aflojar los M20 de las dos trabas (7).</li>
-<li>Palanca en A y bombear de a poco, mirando las escalas de los dos lados.</li>
-<li>Si un lado se adelanta, cerrar sus llaves y seguir con el otro.</li>
-<li>Soltar la palanca. Con las dos escalas iguales y el nivel controlado, apretar los M20.</li>
-<li>Palanca en B, despacio, hasta que el manómetro (3) marque cero. La carga pasa a la traba.</li>
-<li>Palanca al centro, desacoplar y retirar los cilindros.</li>
+<li>Abrir las dos llaves (4), poner la palanca en A y bombear de a poco, mirando las escalas de los dos lados. La punta sube.</li>
+<li>Para bajar, palanca en B y bombear despacio.</li>
+<li>Si un lado se adelanta, cerrar su llave y seguir con el otro.</li>
+<li>Con las dos escalas iguales, palanca al centro y cerrar las llaves. La bomba queda conectada.</li>
 </ol>
-<figure><img style="max-width:640px" src="img/circuito.png" alt="Circuito hidráulico con los dos cilindros en paralelo, bloqueos, llaves y bomba de mano"><figcaption>Circuito mientras se regula. Rojo: presión. Azul: retorno al depósito. 5: bloqueo de cada cilindro. 6: cilindro.</figcaption></figure>
+<figure><img style="max-width:640px" src="img/circuito.png" alt="Circuito hidráulico en servicio: dos cilindros bloqueados, llaves y bomba de mano"><figcaption>Circuito en servicio. 1: bomba de mano con depósito. 3: manómetro. 4: llave de cada lado. 5: válvula de bloqueo. 6: cilindro.</figcaption></figure>
 
 <h2 id="falta">Qué falta para liberar</h2>
 <ol>
 <li>Hacer la memoria y el control con IDEA StatiCa del pivote, el travesaño, las placas y las cartelas.</li>
-<li>Correr RISA con la traba separada, elegir el cilindro y cerrar EN7, EN11, EN13 y la traba.</li>
+<li>Elegir el cilindro, pedir al proveedor la pérdida interna y cerrar EN7, EN11 y EN13.</li>
 <li>Confirmar con el fabricante la placa del redler donde se abulona el carro.</li>
 <li>Definir dónde va la bomba de mano: la propuesta es una plataforma lateral de 390 × 340 mm.</li>
 <li>Colocar en el CAD las tapas de los tubos, las soldaduras y los bulones.</li>
