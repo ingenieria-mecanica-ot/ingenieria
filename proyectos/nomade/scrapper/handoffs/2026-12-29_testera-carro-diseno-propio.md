@@ -141,3 +141,11 @@ El hilo de SolidWorks dibujó las dos testeras en `V_Actual` (faltan bulones y a
 - **Camisa 99352** (catálogo SKF Speedi-Sleeve, docs.rs-online.com/f75e/A700000014065182.pdf): eje de 89.92 a 90.07, ancho útil 11.13, ancho total 13.67, pestaña Ø101.6, pared 0.25. El Ø90 del eje tiene que ser h8, y el collar Ø100 pasa de 5 a 4 de ancho para que el labio contra el polvo apoye en la parte lisa. Con el collar de 5 quedaba justo en el borde.
 - **Chavetas:** SAE 1045, fluencia 430 a 550. Uso 0.72 y 0.80 contra una reserva de 1.5, con la rueda patinando (el par máximo del motor no está en el catálogo).
 - **KL2:** fz 4.00. El gráfico de la página 10 llega a 4.0 solo en su extremo (carga III, 24 h, unas 1300 maniobras por hora).
+
+## Garra junto al motor y soporte sin puntas vivas (Fede, 29 dic 17:20 ART, D-CR51)
+- Garra de 350 a 990 del centro, en las dos testeras. El tiro baja de 6.2 a 4.4 kN.
+- Fila nueva: alma del HEB 120 por el tiro de un solo lado, con solo los 150 del labio trabajando. Da 0.79 a 990; a 350 daba 1.11 y no se había calculado.
+- R12 en las dos puntas donde el Ø230 del soporte corta el borde de arriba. Suplementos del soporte de 154.
+- `rev-1/agujeros.py` mide borde y separación de todos los agujeros para bulón.
+- Revisión independiente hecha: sus observaciones están aplicadas.
+- Pendiente: repetir el cajón con RISA V20; barrido de rosca de M8 y M10 en la memoria.

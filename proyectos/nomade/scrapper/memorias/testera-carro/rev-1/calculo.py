@@ -98,7 +98,7 @@ MR = max(rg([x['Mz'] + e * x['Vy'] * LB for x in L]) for (_, _, nu_), L in CJ.it
 def sb(y): return dN / 1.5 * 1e3 / AS + (rg(Nw) * (t.X0 - 1103.3) * 1e3 + 4 * TN * 1e3 + MR * 1e6) * abs(y - yg) / Ic      # el par del motor entra por el alma de afuera: se cuenta entero en ella (el doble del reparto parejo)
 v('Cajón', "Tapa en el extremo de la brida de la columna: fatiga (cat. E')", sb(226.35), fsr("E'"), 'MPa')
 XC = 1103.3 - 110; Mc_ = max(rg([x['Mz'] + e * x['Vy'] * (1250. - XC) / 1e3 for x in L]) for L in CJ.values() for e in (1, -1)) / 1.5
-v('Cajón', "Tapa en el extremo de adentro de la brida de la diagonal: fatiga (cat. E')", dN / 1.5 * 1e3 / AS + (rg(Nw) * (t.X0 - 1103.3) * 1e3 + 4 * TN * 1e3 + Mc_ * 1e6) * abs(226.35 - yg) / Ic, fsr("E'"), 'MPa')
+v('Cajón', "Tapa en el extremo de adentro de la brida de la diagonal: fatiga (cat. E')", dN / 1.5 * 1e3 / AS + (rg(Nw) * (t.X0 - 1103.3) * 1e3 + 4 * TN * 1e3 + Mc_ * 1e6) * abs(226.35 - yg) / Ic / (1 - sum(18 * t.T_AL * (y - t.YI - yg)**2 for y in t.G_Y) / Ic), fsr("E'"), 'MPa')      # con los Ø18 de la garra descontados: están casi en la misma sección
 v('Base del larguero', "Fondo en el extremo de la base de 22.23: fatiga (cat. E')", sb(-t.T_FON), fsr("E'"), 'MPa')
 # --- base del larguero (conducida): M120 y M121 en N11 y N67. La base toma apoyo en el canto de la tapa y del fondo; el alma no se cuenta. Una combinación por vez.
 LG = {}; YC = sum(t.BL_Y) / 2; HB = t.YS - t.YI; EB = (t.LE[1] + t.T_AL - t.Z0) / 1e3      # del eje de la testera a la cara del alma, m
@@ -247,7 +247,11 @@ GA = 'Garra antivuelco'; FG = n.FG * 2 * t.X0 / (t.X0 + t.XG); eg = (t.ZG + t.T_
 _lb = t.BG_Y[1] - t.BG_Y[0]; grupo(GA, FG, MG, FG / (2 * _lb) * 1e3 + MG * 1e3 / (_lb**2 / 3))
 v(GA, 'Pierna y labio de 12.7: flexión', MG / 1e3, .9 * F24 * 150 * 12.7**2 / 4 / 1e6, 'kN·m')
 v(GA, 'Labio–pierna, dos filetes de 5 en 150 mm', (FG / 300 + MG / (12.7 * 150)) * 1e3, W5, 'N/mm')
-MG2 = max(rg([x['Mz'] + e * x['Vy'] * (1250. - t.XG) / 1e3 for x in L]) for L in CJ.values() for e in (1, -1)) / 1.5; v(GA, 'Alma junto a la barra roscada de 48: fatiga (cat. C)', max(dsv(1103.3, y - t.YI, 1.) + (2 * MF_ * 1e3 + MG2 * 1e6) * abs(y - t.YI - yg) / Ic for y in t.BG_Y), fsr('C'), 'MPa')      # supuesto S-CR61: el momento de RISA se corre desde la rueda sin contar la columna
+MG2 = max(rg([x['Mz'] + e * x['Vy'] * (1250. - t.XG) / 1e3 for x in L]) for L in CJ.values() for e in (1, -1)) / 1.5; bl = 60 - 3.25      # peor caso: el labio tira en el borde del ala; brazo hasta la cara del alma del HEB 120 (6.5). Trabaja solo el largo del labio
+v(GA, 'Ala del riel HEB 120 (11 mm) bajo el labio: flexión', FG * 1e3 * bl / (t.G_LG * 11.**2 / 4), .9 * F24, 'MPa'); v(GA, 'Alma del riel HEB 120 (6.5 mm): flexión por el tiro de un solo lado', FG * 1e3 * 60 / (t.G_LG * 6.5**2 / 4), .9 * F24, 'MPa')
+v(GA, 'Alma junto a la barra roscada de 48: fatiga (cat. C)', max(dsv(1103.3, y - t.YI, 1.) + (2 * MF_ * 1e3 + MG2 * 1e6) * abs(y - t.YI - yg) / Ic for y in t.BG_Y), fsr('C'), 'MPa')      # S-CR61: entre la rueda y la garra no entra otra barra; el momento se lleva por estática
+KN = 1 / (1 - sum(18 * t.T_AL * (y - t.YI - yg)**2 for y in t.G_Y) / Ic)      # descuento de los dos Ø18 en la inercia
+v(GA, 'Alma en los Ø18 de la garra: fatiga (cat. D)', max(dsv(1103.3, y - t.YI, 1.) + (2 * MF_ * 1e3 + MG2 * 1e6) * abs(y - t.YI - yg) / Ic for y in (t.G_Y[0] - 9, t.G_Y[1] + 9)) * KN * 220 / (220 - 36), fsr('D'), 'MPa')
 _a, _b = t.G_Y[0] - t.YI, t.YS - t.G_Y[1]; P1 = MG * 1e3 / (2 * ey); MB = P1 * 2 * ey / 220 * max(_a, _b); v(GA, 'Barra roscada vertical de 48 × 19.05: flexión, apoyada en fondo y tapa', MB, .9 * 345. * (48 - 14) * 19.05**2 / 4, 'N·mm')
 v(GA, 'Alma entre la punta de la barra y la tapa o el fondo: flexión', P1 * 2 * ey / 220 * max(t.YS - t.BG_Y[1], t.BG_Y[0] - t.YI) / (48 * t.T_AL**2 / 4), .9 * F24, 'MPa')
 v(GA, 'Cajón: flexión por el tiro de la garra, con la rueda en el aire', n.FG * (t.X0 - t.XG) * 1e3 * (226.35 - yg) / Ic, .9 * F24, 'MPa')
