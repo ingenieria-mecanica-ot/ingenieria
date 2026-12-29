@@ -24,3 +24,9 @@
 - IRAM-IAS U 500-2592 §4.10.3 y U 500-42 tablas 6 y 7: la pared puede venir hasta 6 % más fina (3,2, 4,75 y 6,35 mm).
 - Decidido: 0.93 cargado una vez en RISA (D-154).
 - Probado: RISA toma las propiedades cargadas (con esquinas redondeadas) y el peso se mantiene con la densidad corregida.
+
+## Para la reemisión: dato del hilo de FEA sobre NS-10 superior (sin comprobar acá)
+- Corrieron `fatiga_nudos.py` (J1) con la V26. Chapa de la cruz vertical: 0.97 a 0.17 (ya es 50×50). Chapa de la cruz horizontal: 0.44 a 0.74 por AISC y 1.03 por ISO 5049-1 de control (N525, tensores): lleva propuesta al final de la memoria.
+- Ancho de Whitmore: `lib/cartela.py` recorta los dos lados por igual y da 55 mm; el FEA lee 82 mm. Es una interpretación: la decide Fede.
+- Cordón de la chapa de la diagonal contra la columna: 0.19 en el FEA y 0.08 en la memoria. Verifica, pero hay que revisar el reparto.
+- Fuente: rama claude/project-thread-6nw1l4 (PR 58), `simulacion/ns10-superior/RESULTADOS.md` §4. Su revisión independiente seguía en curso.
