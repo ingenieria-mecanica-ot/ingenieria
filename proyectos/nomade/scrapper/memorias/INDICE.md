@@ -44,7 +44,7 @@ El 8 dic a la noche tres sesiones recalcularon en paralelo con V19. Esta tabla e
 | `topes-fin-via-puente/rev-0/` | 2026-12-11 | Tope de fin de vía del puente: abulonado al patín del A75, 44,2 kN, uso 66 % | A verificar |
 | Riel del carro | Topes laterales □⅝″ de la barra | Rev. 3 (28 dic) | V26 | `topes-barra-rodadura/rev-2/` | Doble bisel, cada 1000 mm; gobierna la fatiga del ala en el pie, 0.49 (K4) |
 | Puente | Garra antivuelco del puente | Rev. 0 (21 dic) | V19_Roz | `garra-puente/rev-0/` | **Descartada (D-TR68):** el puente no lleva garras. Queda como antecedente |
-| Carro | Rueda, eje y rodamientos de la testera | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-1/` | Máx. 0.80, chaveta del reductor |
+| Carro | Rueda, eje y rodamientos de la testera | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-1/` | Máx. 0.79, rodamiento fijo |
 | Carro | Cajón de la testera y sus cordones | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-2/` | Máx. 0.75, alma donde termina el fondo |
 | Carro | Soporte del motorreductor KL2 | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-3/` | Máx. 0.74, bulones de las patas a fatiga |
 | Carro | Garra antivuelco del carro, a 990 del centro | Rev. 0 (29 dic) | V28 y V20 | `testera-carro/rev-1/memoria-4/` | Máx. 0.79, alma del riel HEB 120. Reemplaza a `garra-carro/rev-0/` |

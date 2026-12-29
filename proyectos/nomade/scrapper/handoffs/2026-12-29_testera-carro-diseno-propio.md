@@ -165,3 +165,11 @@ El hilo de SolidWorks vio que el chaflán de 1.2 en todas las aristas le quitaba
 - **Rueda:** 22 × 14 × 60 (antes 56), dos puntas redondas, 0.77. **Reductor:** 14 × 9 × 107 (antes 75), punta redonda hacia adentro y recta hacia afuera, 0.72.
 - Radio 1.0 a 1.1 en los chaveteros del eje, con chaflán de 1.2 × 45° en la chaveta solo de ese lado, que se marca. Del lado del cubo, los valores de la DIN 6885 (tabla del catálogo OPAC, en Drive). Lentax fabrica sus chaveteros por esa misma norma (Lentax 723, pág. 7).
 - Sin choques en 3D. Cambian los dos ejes, las dos chavetas, los STEP, los planos y la memoria 1.
+
+## ABIERTO: soporte del motor y punta del eje motriz (29 dic, 21:00 ART)
+Al definir la arandela Ø70 × 8 se vio que aprieta el eje hueco del KL2 contra el eje. La memoria 3 supone que el eje hueco corre libre a lo largo (Fz = 0), y eso no se cumple. **La memoria 3 no vale en ese punto y el soporte no se puede fabricar así** (S-CR66).
+- El empuje lateral corre el eje de 0.27 a 0.50 mm hacia un lado, por el juego del 22216.
+- Con el eje hueco trabado y 0.3 mm, la cara vertical llega a 377 MPa contra 211.5.
+- Con el eje hueco suelto queda el rozamiento, que tampoco se contó: con 2 kN la cara vertical da 215 MPa. La chaveta sola, con el par de servicio, puede frenar más que eso.
+- Engrosar todo el soporte a 15.9 o 19.05 aumenta la fuerza en el plano sobre el eje (10.65 y 11.64 kN en servicio) y pasa las cotas con que se calcularon eje y rodamientos.
+- Pendiente: elegir el arreglo (arandela contra la punta del eje, con luz al eje hueco; casquillo fijado aparte; cara vertical más resistente), recalcular memorias 1 y 3, revisar y avisar a SolidWorks, que tiene en espera la punta del eje, el casquillo, la arandela y el soporte.
