@@ -21,7 +21,7 @@ def agujeros(w, z, d, angs=ANG):
     for a in angs: w = w.cut(cil(d, z, *polo(a)))
     return w
 # --- eje: 75 (rodamiento fijo + casquillo) | 80 (rueda) | collar 100 | 85 (resalte del rodamiento y pista del retén) | 75 (rodamiento flotante) | 60 (casquillo del reductor) | 50 (reductor)
-Z1, LH = o.Z1, o.LH; ZC = Z1 + LH / 2
+Z1, LH = 878., o.LH; ZC = Z1 + LH / 2
 CH_R = o.c.redonda(22, (31, 45), (722, 778)); CH_A = caja((X0 - 7, X0 + 7), (19.5, 28.5), (Z1 + LH - 85, Z1 + LH - 10))      # largos menores que 1.5 d (Shigley 7-7)
 e = cil(75, (657.2, 717)).union(cil(80, (717, 785))).union(cil(100, (785, 792))).union(cil(85, (792, 809))).union(cil(75, (809, 839))).union(cil(60, (839, Z1 - 2))).union(cil(50, (Z1 - 2, Z1 + LH - 10)))
 SEE = cil(82, (662.6, 665.1)).cut(cil(72, (662, 666)))
@@ -59,7 +59,7 @@ Y0, T, SP = -180., 12.7, 25.
 N['Planchuela'] = caja((XA - 35, XP + 35), (Y0 - T, Y0), (ZP - SP, ZP + SP)).cut(vy(18, (Y0 - 20, Y0 + 1), XP, ZP)).cut(vy(18, (Y0 - 20, Y0 + 1), XA, ZP))
 N['Oreja de la planchuela'] = caja((XA - 60, XA + 60), (Y0, Y0 + 19), (858, ZP + SP)).cut(vy(18, (Y0 - 1, Y0 + 20), XA, ZP)).cut(caja((XA - 61, XA + 61), (Y0 - 1, Y0 + 1), (857, 866)))
 bul = lambda x, e: vy(16, (Y0 - T - 13, Y0 + e + 16), x, ZP).union(vy(26, (Y0 - T - 13, Y0 - T), x, ZP)).union(vy(26, (Y0 + e, Y0 + e + 14), x, ZP))
-N['Bulones M16 de la planchuela'] = bul(XP, 25).union(bul(XA, 19))
+N['Bulones M16 de la planchuela'] = bul(XP, 28).union(bul(XA, 19))
 sh.update({k_: [v.val()] for k_, v in N.items()})
 MOT = ['Reductor', 'Motor']                                          # antes se saca el tornillo M16 de la punta
 CAR = [k_ for k_ in N if k_.startswith(('Eje', 'Chaveta', 'Caja ext', 'Rodamiento 22215 ext', 'Reten rueda ext', 'Reten del r', 'Tapa ext', 'Casquillo del r'))]      # cartucho del eje: sale hacia el motor

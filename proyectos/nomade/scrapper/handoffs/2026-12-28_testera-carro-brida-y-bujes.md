@@ -91,3 +91,11 @@ Fede: el eje escalonado va bien encaminado, pero la ranura para el montaje no es
 - Fede: «MUCHÍSIMO MEJOR». Se sigue con los alojamientos embutidos; falta elegir el motorreductor.
 - Pedidos los CAD de **KL2** (33 rpm, i 42.72, con patas, H1; recomendado) y **F2T3** (32 rpm, i 44.23), los dos de eje hueco Ø50, sin brida, motor 90 L de 2 HP con freno.
 - **F1T3 sale de la lista:** eje hueco Ø40, chaveta 12 x 8 (catálogo 622, pág. 65); con la rueda patinando y largo 1.5 d da 1.38. U 25 y B2-110 también salen: sin factor de sobrecarga en su catálogo.
+
+### Motores reales y opción de compra (29 dic, 00:39 h)
+
+- Fede pasó los STEP `3D_KL2_90_PH_H1a` y `3D_F2T3_90_PH_HB3`. Montados con `motores_reales.py` (choques y luces) y `lamina_motores.py`. Los dos traen el motor estándar: con freno crece 60 mm (catálogo 723, pág. 41).
+- **KL2 (recomendado):** agujero Ø50 continuo, así que la chaveta queda en 0.76 (S-CR42 cerrado). Sobresale 268 mm, freno incluido. Se corrió 5 mm hacia afuera (Z1 = 878) porque pasaba a 2 mm de la garra. Las patas coinciden con la planchuela. **Pendiente:** queda a 1.6 mm de los bulones de la garra; hay que correrlos.
+- **F2T3:** el agujero está rebajado a Ø60 en el medio y solo apoya 68 mm en cada punta: una chaveta sola da 0.98; irían dos. Eje propio (chavetero girado y largo) sin dibujar. Sobresale 580 mm, unos 640 con freno.
+- **Compra:** `memorias/testera-carro/COMPRAR-TESTERA.md` (MH-2520, cabezal equivalente, proveedores y qué pedir).
+- Sin revisión independiente de este ajuste. Falta que Fede elija el motor.

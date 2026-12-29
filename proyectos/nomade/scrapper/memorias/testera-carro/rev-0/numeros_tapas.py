@@ -5,7 +5,7 @@ import types
 from math import pi, sqrt
 from pathlib import Path
 g = 9.81e-3; AQ = Path(__file__).parent / 'numeros.py'
-M = 108.5; XG, ZG, H, ZT = (85 * 83 + 23.5 * 480) / M, 978 - 824.5, 180., 895.5 - 824.5; W = M * g
+M = 108.5; XG, ZG, H, ZT = (85 * 83 + 23.5 * 480) / M, 983 - 824.5, 180., 900.5 - 824.5; W = M * g
 def corre():
     s = AQ.read_text(encoding='utf-8')
     i = s.index('G_MOT, X_MOT, R_BUJ'); j = s.index('   #', i); s = s[:i] + f'G_MOT, X_MOT, R_BUJ, K_BUJ, P_BUJ, X_BUJ, E_RES = {W}, {ZG}, 150., 8.9, 15., {ZT}, 0.' + s[j:]
