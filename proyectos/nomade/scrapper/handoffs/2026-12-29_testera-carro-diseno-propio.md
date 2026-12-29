@@ -121,3 +121,6 @@ La V28 es el puente con la testera propia adentro. Las ruedas del lado del motor
 - En `numeros_tapas.py`, RS pasó de 11.8 a 12.0 para que la fuerza supuesta en el eje cubra la calculada.
 - El cajón, la base del larguero y las diagonales usan los extremos de barra del carro solo (V19). La V20 difiere en 0.2 kN como máximo. Los extremos de esas barras dentro del puente con la V28 no se extrajeron.
 - Bulones de la brida BR1-G (12.7): × 35 en la base del larguero, × 40 en las bridas.
+
+## Dónde va la memoria (Fede, 29 dic, 15:26 ART)
+Las memorias del carro, y la de la testera es una, se guardan directo en `G:\Unidades compartidas\Ingeniería\Proyectos\10-Frac-sand Silo\10.04-Carro Redler\V_Actual\Archivos Exportados\PDF\Memorias de Cálculo`, con las mismas subcarpetas que las del puente. Las del puente siguen en `10.03-Scrapper` (D-TR66). La de la testera todavía no está emitida.
