@@ -31,7 +31,7 @@ def portico(p, ox, prop):
         p.rect(ox - 563, 675, 1126, 50, NUEVA)
         for s in (-1, 1): p.rect(ox + s * 567.7 - 4.76, 670, 9.53, 60, NUEVA)
         for s in (-1, 1): flecha(p, (ox + s * 560, 700), (ox + s * 330, 700))
-        p.o.append(f'\\node[font=\\footnotesize\\bfseries,text=red!75!black,fill=white,inner sep=1.5pt] at ({ox},700) {{hasta 60 kN}};')
+        p.o.append(f'\\node[font=\\footnotesize\\bfseries,text=red!75!black,fill=white,inner sep=1.5pt] at ({ox},700) {{hasta 52 kN}};')
         p.rotulo('travesaño nuevo\\\\tubo 50×50×4.75', (ox - 280, 675), 0.35, -1.25)
         p.cotah((ox - 563, 675), (ox + 563, 675), 600, '1126', 'below')
     else:
@@ -59,7 +59,7 @@ def pivote(p, ox, prop):
         R(500, 675, 63, 50, CN); p.o.append(f'\\fill[white] ({ox+499},679.75) rectangle ({ox+563},720.25);'); R(563, 670, 9.5, 60, CN)
         for y in (675, 725): p.linea((ox + 500, y), (ox + 563, y))
         p.linea((ox + 500, 679.75), (ox + 563, 679.75)); p.linea((ox + 500, 720.25), (ox + 563, 720.25))
-        p.rotulo('EN2 15.88 F-36,\\\\sin nervios, uso 0.80', (ox + 641, 940), 1.0, 0.5); p.rotulo('EN1 12.7 F-24\\\\uso 0.81', (ox + 616, 757), 2.0, -0.5)
+        p.rotulo('EN2 15.88 F-36,\\\\sin nervios, uso 0.81', (ox + 641, 940), 1.0, 0.5); p.rotulo('EN1 12.7 F-24\\\\uso 0.81', (ox + 616, 757), 2.0, -0.5)
         p.rotulo('perno Ø40, soldado a EN2', (ox + 640, 800), 1.6, 0.2)
         p.rotulo('disco Ø60×6.35 soldado,\\\\6 de juego: no toma carga', (ox + 598, 829), -1.6, 1.3); p.rotulo('arandela Ø60×3.2', (ox + 623.8, 829), 2.0, 0.5); p.rotulo('travesaño 50×50×4.75', (ox + 520, 675), -0.3, -1.3); p.rotulo('placa 75×60×9.53', (ox + 566, 728), -1.4, 0.9)
     p.rotulo('larguero 80×80×6.35', (ox + 650, 675), 1.6, -0.7); p.rotulo('placa del redler', (ox + 617, 970), -1.3, 0.6)

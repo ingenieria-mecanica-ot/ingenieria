@@ -1,5 +1,5 @@
-"""Esfuerzos de las barras del pivote del carro dentro del puente (V27, 7 posiciones), tal como salen del reporte -> .pkl
-Uso: extracto_carro.py <V18 Articulada .r3d> <carpeta con los .r3d> <carpeta con los .txt.xz> <salida.pkl>
+"""Esfuerzos de las barras del pivote del carro dentro del puente (V27 o V28, 7 posiciones), tal como salen del reporte -> .pkl
+Uso: extracto_carro.py <carro solo .r3d> <carpeta con los .r3d> <carpeta con los .txt.xz> <salida.pkl>
 {posición: N (coordenadas de los nudos, mm), M (barra: nudo I, nudo J, sección), S (barra: [combinación, sección 1 a 5, 6 esfuerzos]),
  E ((n.º de combinación, barra, 'I'|'J'): 6 esfuerzos), LC (n.º en el orden de S), nombres (n.º: nombre), barras (carro solo: puente)}"""
 import sys, pickle, lzma, csv
@@ -27,7 +27,7 @@ def una(a):
     S = {m: d['S'][m] for m in q}; E = {k: w for k, w in d['E'].items() if k[1] in q}
     assert not any(np.isnan(s).any() for s in S.values()) and len(E) == 2 * len(q) * len(d['LC'])
     M = {y['m']: (P[y['a']][0], P[y['b']][0], y['sh']) for y in par.values()}
-    return f.name.split(' - V27')[0], dict(N={n: tuple(next(p[1:] for p in P if p[0] == n)) for z in M.values() for n in z[:2]}, M=M, S=S, E=E, LC=d['LC'], nombres={l: lc[l] for l in d['LC']}, barras=b)
+    return f.name.split(' - V')[0], dict(N={n: tuple(next(p[1:] for p in P if p[0] == n)) for z in M.values() for n in z[:2]}, M=M, S=S, E=E, LC=d['LC'], nombres={l: lc[l] for l in d['LC']}, barras=b)
 
 if __name__ == '__main__':
     c, m, t, o = sys.argv[1:]; T = [(c, f, Path(t) / f.name.replace('.r3d', '.txt.xz')) for f in sorted(Path(m).glob('*.r3d'))]; assert len(T) == 7

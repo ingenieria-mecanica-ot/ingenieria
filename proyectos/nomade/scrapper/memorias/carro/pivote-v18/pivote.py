@@ -12,7 +12,7 @@ ACERO = {'F-24': (235., 360.), 'F-36': (355., 490.)}                    # IRAM-I
 ELEGIDA = (12.7, 15.88, 'F-36', 40.)                                     # EN1, EN2, acero de EN2 y perno, perno. EN1 va en F-24
 
 D = {}
-J = json.load(open(AQUI / ('esfuerzos_v27.json' if 'V27' in sys.argv else 'esfuerzos_v18.json')))
+J = json.load(open(AQUI / (f'esfuerzos_{sys.argv[1].lower()}.json' if {'V27', 'V28'} & set(sys.argv) else 'esfuerzos_v18.json')))
 QS = ''.join(k for k in J if len(k) == 1)                              # versiones de la V18 (R, A) o posiciones de la V27 (a a g)
 for q in QS:
     for c, b, e, *v in J[q]:
@@ -89,7 +89,7 @@ def peor(r, p): return max((v[0], k) for k, v in r.items() if k.startswith(p))
 
 if __name__ == '__main__':
     print('perno EN1  EN2  acero | resistencia: EN1 EN2 perno y cordón bulones | fatiga: EN1 EN2 perno bulones')
-    for dp in () if 'V27' in sys.argv else (40., 50.):                   # el barrido se hace con la V18
+    for dp in () if {'V27', 'V28'} & set(sys.argv) else (40., 50.):                   # el barrido se hace con la V18
         for t1 in (12.7, 15.88):
             for t2 in (15.88, 19.05):
                 for ac in ('F-24', 'F-36'):

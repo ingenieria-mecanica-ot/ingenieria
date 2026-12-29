@@ -6,7 +6,7 @@
 - **Alcance:** solo la configuración de **pistones**. La de tensores no se desarrolla (D-CR35).
 - **Códigos:** los del CAD V8. Las piezas nuevas toman el siguiente número libre de su familia; los códigos «nuevo» de abajo son provisorios.
 - **Cotas:** desde bordes, caras o ejes de agujeros vecinos. No hay coordenadas del ensamble.
-- **Estado:** se puede dibujar todo. No se corta nada todavía: faltan la memoria, el control con IDEA StatiCa y la corrida RISA V20.
+- **Estado:** se puede dibujar todo. No se corta nada todavía: faltan la memoria y el control con IDEA StatiCa. Verificado con RISA V20 (carro) y V28 (dentro del puente).
 - **Testera, garras, motores y bases roscadas:** los manda el hilo de la testera. Acá no se repiten.
 
 ## 1. Tubos
@@ -71,13 +71,13 @@ Los otros STEP de la carpeta (carrera 220 y montaje MP5) no se usan. Sale el cil
 |---|---|---|
 | Cartela G6, diagonal con larguero (4) | 6.35 mm | **9.53 mm (⅜″)** |
 | Demás cartelas G | 6.35 mm | No cambian |
-| Bridas BR1-G (10) | 15.88 mm | **12.7 mm (½″)** F-24 |
+| Bridas BR1-G (10) | 15.88 mm | **12.7 mm (½″)** F-24. Queda fija la cara contra la base roscada; las columnas 80×80 y los nervios N5, N6 y N7 se alargan 3.18 mm, y los 2 largueros con sus nervios, 4.73 mm. En el pie de la diagonal se alarga la cartela G16, no el tubo |
 | Fondo del canasto CP2 | 6.35 mm | **4.76 mm (3⁄16″)** F-24 |
 | Punta delantera de los dos largueros de los pivotes (T80-02) | Abierta | **Tapa colocada**, soldada en todo el borde |
 | Puntas abiertas de los dos tubos 80×80 traseros, en la cartela G15 | Abiertas | **Tapa colocada**, soldada en todo el borde |
 
 ## 6. Redler
-En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg).
+En el bastidor central hay 4 rodillos repetidos: los 04 a 07 ocupan el mismo lugar que los 08 a 11. Sale un juego (unos 51 kg). **Falta el visto bueno de Fede:** el redler es de terceros.
 
 ## 7. Falta colocar en el CAD
 Las soldaduras y los bulones de las bridas y de los agarres.
