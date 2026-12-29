@@ -7,7 +7,7 @@ from pathlib import Path
 import cadquery as cq
 RHO = 7.85e-6; Z0 = 750.
 # ---- parámetros
-X0, X1, XL, XF = 1250., 1440., 1048., 1096.           # eje de rueda, punta del cajón, comienzo de la pared lateral y fin del fondo (se solapan 48)
+X0, X1, XL, XF = 1250., 1440., 1048., 1110.           # eje de rueda, punta del cajón, comienzo de la pared lateral y fin del fondo (se solapan 62)
 T_AL, T_LAT, T_TAPA, T_FON, T_CAB = 4.8, 19.05, 6.35, 4.8, 19.05
 YI, YS, YLB = -82., 138., -105.                      # borde inferior y superior del alma; borde inferior de la pared lateral
 HI = 81.                                             # semiancho interior del cajón
@@ -62,8 +62,10 @@ E_M8 = T_LAT / 2                                      # el M8 va centrado en el 
 XE = XF + 27.                                          # comienzo de la parte baja de la pared; rincón de R25, tangente en XF + 2
 def lateral(z):
     m = z[0] + E_M8 if z == LI else z[1] - E_M8; return corta(caja((XL, X1), (YLB, YS), z).cut(caja((XL - 20, XE), (YLB - 20, YI), (z[0] - 1, z[1] + 1)).edges('>X and >Y').fillet(25)).cut(cil(D_AG, z)), [cil(10.2, z, *polo(a)) for a in ANG] + [cx(6.8, (X1 - 30, X1 + 1), y, m) for y in (-91., 125.)])
+RA_X, RA_Y = (1058., 1108.), -50.                   # ranura de 50 × 20 del alma, soldada a la pared en todo el contorno
 def alma(z, garra):
     w = caja((-X1, X1), (YI, YS), z); w = corta(w, [cil(D_AL, z, s * X0) for s in (1, -1)])
+    w = corta(w, [cq.Workplane('XY').center(s * (RA_X[0] + RA_X[1]) / 2, RA_Y).slot2D(RA_X[1] - RA_X[0], 20).extrude(z[1] - z[0]).translate((0, 0, z[0])) for s in (1, -1)])      # ranura para soldar la pared
     return corta(w, [cil(18, z, s * XG + d, y) for s in (1, -1) for d in (-G_DX, G_DX) for y in G_Y]) if garra else w
 TB = tuple((Z0 + s * (HI - E_M8), y) for s in (-1, 1) for y in (-91., 125.))       # bulones M8 de la tapa de cabecera, roscados en el canto de las paredes (z, y)
 def cabecera():
@@ -90,7 +92,7 @@ def brida(x, V8, n):                                 # contorno y agujeros del C
     w = cq.Workplane(cq.Solid.extrudeLinear(s.faces('>Y').val().outerWire(), s.faces('>Y').val().innerWires(), cq.Vector(0, -28.6, 0)))
     return w.translate((x - (c.xmin + c.xmax) / 2, YT + 28.6 - c.ymax, 0))
 def base_larguero(x):                                # BR1-UT3 del CAD V8 (22.23, 4 M16 a ±82 y ±58, centro 36), alargada a 220 de alto para soldarla a la tapa y al fondo
-    z = LE[1] + T_AL; w = caja((x - 110, x + 110), (YI, YS), (z, z + T_BL)).edges('|X').edges('<Z').chamfer(6)
+    z = LE[1] + T_AL; w = caja((x - 110, x + 110), (YI, YS), (z, z + T_BL)).edges('|X').edges('<Z').chamfer(4)
     for dx in (-82, 82):
         for y in BL_Y: w = w.cut(cil(14, (z - 1, z + T_BL + 1), x + dx, y))
     return w
@@ -110,8 +112,9 @@ def testera(motriz, V8):
     else: H['Anillo Seeger exterior'] = see(Z_RE + 31 + .075)
     for k, v in H.items(): N[k] = v; N[k + ' ·2'] = v.mirror('YZ')
     N['Alma interior'] = alma((LI[0] - T_AL, LI[0]), False); N['Alma exterior'] = alma((LE[1], LE[1] + T_AL), True)
-    N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); N['Fondo'] = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90))
-    N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)])
+    N['Tapa superior'] = caja((-X1, X1), (YS, YT), (Z0 - 90, Z0 + 90)); f_ = caja((-XF, XF), (YI - T_FON, YI), (Z0 - 90, Z0 + 90)); P_ = [] if motriz else [q * 612.5 for q in (1, -1)]      # solo la conducida: platina bajo el diafragma y agujero alargado de 42 × 20 en el fondo
+    N['Fondo'] = corta(f_, [cq.Workplane('XZ').center(x, Z0).slot2D(42, 20, 90).extrude(-T_FON - 2).translate((0, YI - T_FON - 1, 0)) for x in P_]) if P_ else f_
+    N['Diafragmas'] = une([caja((x - 2.4, x + 2.4), (YI, YS), (Z0 - HI, Z0 + HI)) for x in (-XL + 2.4, -612.5, 0, 612.5, XL - 2.4)] + [caja((x - 20, x + 20), (YI, YI + 6.35), (Z0 - 30, Z0 + 30)) for x in P_])
     for s in (1, -1): N[f'Brida de la columna{"" if s > 0 else " ·2"}'] = brida(s * 612.5, V8, 'UT1'); N[f'Brida de la diagonal{"" if s > 0 else " ·2"}'] = brida(s * 1103.3, V8, 'UT2')
     if not motriz:
         for s in (1, -1): N[f'Base del larguero{"" if s > 0 else " ·2"}'] = base_larguero(s * 612.5)

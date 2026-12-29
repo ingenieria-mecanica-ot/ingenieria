@@ -96,10 +96,11 @@ def alma():
     p = P(1040, 300, .335, 520, 160); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)])
     for s in (1, -1):
         p.cir(s * t.X0, 0, t.D_AL, 'vacio')
+        m_, y_ = s * (t.RA_X[0] + t.RA_X[1]) / 2, t.RA_Y; p.pol([(m_ + q * 15 + 10 * sin(radians(w)) * q, y_ + 10 * cos(radians(w)) * q) for q in (1, -1) for w in range(0, 181, 15)], 'vacio')
         for d in (-100, 100):
             for y in t.G_Y: p.cir(s * t.XG + d, y, 18, 'vacio')
     p.dh(-X, X, 288, n(2 * X), (t.YI, t.YI)).dh(-t.X0, t.X0, 262, n(2 * t.X0), (0, 0)).dh(t.X0, X, 236, n(X - t.X0), (0, t.YI)).dh(0, t.XG - 100, 236, n(t.XG - 100), (t.YS, t.G_Y[0])).dh(t.XG - 100, t.XG + 100, 212, '200', (t.G_Y[0], t.G_Y[0]))
-    p.dv(26, t.YI, t.YS, '220', -X); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG - 100, 85, 600, 60, '8 Ø18, solo en el alma del lado de la garra: a 53 y 183 del borde superior', 'middle'); return p.svg('Alma')
+    p.dv(26, t.YI, t.YS, '220', -X); p.ref(-(t.RA_X[0] + t.RA_X[1]) / 2, t.RA_Y, 240, 20, 'ranura 50 × 20, R10: a 332 de la punta y 32 del borde inferior', 'start'); p.lin((0, -95), (0, 155), 'ej'); p.ref(-t.X0, 78, 170, 40, 'Ø236, centro a 138 del borde superior', 'start').ref(t.XG - 100, 85, 600, 60, '8 Ø18, solo en el alma del lado de la garra: a 53 y 183 del borde superior', 'middle'); return p.svg('Alma')
 def cajon():
     p = P(1040, 330, .335, 520, 190); X = t.X1; p.pol([(-X, t.YI), (X, t.YI), (X, t.YS), (-X, t.YS)], 'mat liso').pol([(-X, t.YS), (X, t.YS), (X, t.YT), (-X, t.YT)]).pol([(-t.XF, t.YI - 4.8), (t.XF, t.YI - 4.8), (t.XF, t.YI), (-t.XF, t.YI)])
     for x in (-t.XL + 2.4, -612.5, 0, 612.5, t.XL - 2.4): p.pol([(x - 4, t.YI), (x + 4, t.YI), (x + 4, t.YS), (x - 4, t.YS)])
@@ -114,8 +115,8 @@ def base_larguero():
     for x in (-82, 82):
         for y in t.BL_Y: p.cir(x, y, 14, 'vacio').cir(x, y, 16, 'fina n')
     p.dh(-110, 110, 20, '220', (t.YS, t.YS)).dh(-82, 82, 384, '164', (t.BL_Y[0], t.BL_Y[0])).dv(110, t.YI, t.YS, '220', -110).dv(500, 94, t.YS, '44', 110).dv(500, t.BL_Y[0], 94, '116', 82).lin((0, -100), (0, 155), 'ej').ref(82, t.BL_Y[0], 560, 330, '4 M16 pasantes', 'start')
-    q = P(1040, 420, 1.3, 760, 215); b = t.T_BL; q.pol([(0, t.YI + 6), (6, t.YI), (b, t.YI), (b, t.YS), (6, t.YS), (0, t.YS - 6)], 'mat nuevo').pol([(-60, t.YS), (4.2, t.YS), (4.2, t.YT), (-60, t.YT)]).pol([(-60, t.YI - 4.8), (4.2, t.YI - 4.8), (4.2, t.YI), (-60, t.YI)]).pol([(-4.8, t.YI), (0, t.YI), (0, t.YS), (-4.8, t.YS)])
-    q.dh(0, b, 384, '22.23', (t.YI, t.YI)).ref(4.2, 141, 815, 24, 'filete de 5 contra la tapa', 'start').ref(4.2, t.YI - 2.4, 815, 350, 'filete de 4 contra el fondo', 'start').ref(-2.4, 30, 700, 215, 'alma', 'end').ref(3, t.YS - 4, 815, 90, 'chaflán de 6', 'start')
+    q = P(1040, 420, 1.3, 760, 215); b = t.T_BL; q.pol([(0, t.YI + 4), (4, t.YI), (b, t.YI), (b, t.YS), (4, t.YS), (0, t.YS - 4)], 'mat nuevo').pol([(-60, t.YS), (4.2, t.YS), (4.2, t.YT), (-60, t.YT)]).pol([(-60, t.YI - 4.8), (4.2, t.YI - 4.8), (4.2, t.YI), (-60, t.YI)]).pol([(-4.8, t.YI), (0, t.YI), (0, t.YS), (-4.8, t.YS)])
+    q.dh(0, b, 384, '22.23', (t.YI, t.YI)).ref(4.2, 141, 815, 24, 'filete de 4 contra la tapa', 'start').ref(4.2, t.YI - 2.4, 815, 350, 'filete de 4 contra el fondo', 'start').ref(-2.4, 30, 700, 215, 'alma', 'end').ref(2, t.YS - 2, 815, 90, 'chaflán de 4', 'start')
     p.o += q.o; return p.svg('Base roscada del larguero, solo en la testera conducida')
 def seccion():
     p = P(600, 420, 1.45, 290, 235); f = lambda z: z - t.Z0
@@ -123,6 +124,10 @@ def seccion():
     for s in (1, -1): p.pol([(s * 81, t.YI), (s * 85.8, t.YI), (s * 85.8, t.YS), (s * 81, t.YS)])
     p.pol([(81 - 19.05, 59.6), (81, 59.6), (81, 110.4), (81 - 19.05, 110.4)], 'mat nuevo').pol([(81 - 19.05, -70.4), (81, -70.4), (81, -19.6), (81 - 19.05, -19.6)], 'mat nuevo')
     p.dh(-90, 90, 22, '180', (t.YT, t.YT)).dh(-81, 81, 400, '162', (t.YI, t.YI)).dv(100, t.YI, t.YS, '220', -86).dv(460, -45, 85, '130', 81).dv(500, 85, t.YS, '53', 86); p.ref(-83, 40, 60, 60, 'alma 4.8', 'middle').ref(0, t.YT - 3, 240, 74, 'tapa superior 6.35', 'start').ref(0, t.YI - 2, 230, 326, 'fondo 4.8', 'middle').ref(71, -45, 270, 276, 'barra 50.8 × 19.05', 'middle'); return p.svg('Sección del cajón en la garra')
+def diafragma():
+    p = P(600, 420, 1.35, 290, 215); b = t.YI + 6.35; p.pol([(-81, b), (81, b), (81, t.YS), (-81, t.YS)], 'mat nuevo').pol([(-30, t.YI), (30, t.YI), (30, b), (-30, b)], 'mat nuevo')
+    p.pol([(-90, t.YI - 4.8), (-21, t.YI - 4.8), (-21, t.YI), (-90, t.YI)]).pol([(21, t.YI - 4.8), (90, t.YI - 4.8), (90, t.YI), (21, t.YI)])
+    p.dh(-81, 81, 14, '162', (t.YS, t.YS)).dv(110, b, t.YS, '213.65', -81).dh(-21, 21, 372, '42', (t.YI - 4.8, t.YI - 4.8)); p.ref(-26, t.YI + 3, 170, 395, 'platina 6.35 × 40 × 60', 'end').ref(60, t.YI - 2.4, 370, 400, 'fondo, agujero de 42 × 20', 'start').lin((0, -92), (0, 150), 'ej'); return p.svg('Diafragma con platina')
 def cabecera():
     p = P(560, 490, 1.6, 270, 280); p.pol([(-90, t.YLB), (-50, t.YLB), (-50, -95), (50, -95), (50, t.YLB), (90, t.YLB), (90, t.YT), (-90, t.YT)])
     for z, y in t.TB: p.cir(z - t.Z0, y, 9, 'vacio')
@@ -160,4 +165,4 @@ def barras():
     for x0, L, b, tx, red in ((-60, 56, 22, 'Chaveta de la rueda, 22 × 14, extremos redondos', 1), (270, 75, 14, 'Chaveta del reductor, 14 × 9, extremos rectos', 0)):
         y = 270; p.o.append(f'<rect class="mat" x="{p.X(x0)}" y="{y - b * .75}" width="{L * 1.5}" height="{b * 1.5}" rx="{b * .75 if red else 0}"/>'); p.txt(p.X(x0 + L / 2), y - 26, tx).txt(p.X(x0 + L / 2), y + 40, f'largo {L}')
     return p.svg('Barra roscada, suplemento y chavetas')
-LAM = dict(BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, PLAN=planch)
+LAM = dict(DIAF=diafragma, BASEL=base_larguero, BARRA=barras, RUEDA=rueda, EJEM=lambda: eje(True), EJEC=lambda: eje(False), ALOJ=aloj, TAPA1=lambda: tapa(5.6, False, 'Tapa ciega del rodamiento fijo'), TAPA2=lambda: tapa(9.4, True, 'Tapa con paso'), TAPA3=lambda: tapa(9.4, False, 'Tapa ciega del rodamiento flotante'), ANI=anillos, PARED=pared, ALMA=alma, CAJON=cajon, SECC=seccion, CABE=cabecera, GARRA=garra, PLAN=planch)

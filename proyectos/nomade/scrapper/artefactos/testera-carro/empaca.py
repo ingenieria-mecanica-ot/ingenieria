@@ -21,7 +21,7 @@ def dec(v, f, n):                                       # reduce mallas grandes 
 def ma(s, tol, ang=.4):
     p, f = s.tessellate(tol, ang); return [c for a in p for c in (a.x, a.y, a.z)], [i for a in f for i in a]
 A, B = (json.loads(Path(p).read_text()) for p in sys.argv[1:3]); O = {k: pk(v['v'], v['t'], v['kg']) for k, v in A.items()}
-for k in ('Eje', 'Base del larguero', 'Tapa exterior', 'Anillo Seeger exterior', 'Pierna de la garra', 'Labio de la garra'): O[k + ' (conducida)'] = pk(B[k]['v'], B[k]['t'], B[k]['kg'])
+for k in ('Eje', 'Base del larguero', 'Fondo', 'Diafragmas', 'Tapa exterior', 'Anillo Seeger exterior', 'Pierna de la garra', 'Labio de la garra'): O[k + ' (conducida)'] = pk(B[k]['v'], B[k]['t'], B[k]['kg'])
 K = t.kl2(sys.argv[4]); O['KL2'] = pk(*dec(*ma(K[0], 1.5, .7), 30000), 108); O['KL2 girado'] = pk(*dec(*ma(K[1], 1.5, .7), 30000), 108)
 G = {}
 for p in sorted(glob.glob(sys.argv[3] + '/*.brep')):
