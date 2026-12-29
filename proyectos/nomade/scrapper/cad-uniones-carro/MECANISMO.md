@@ -61,11 +61,13 @@ Apertura de «Pistones» en solo lectura, 28 dic a la tarde, alternando los arch
 
 Ninguno salía de una configuración de posición. Los dos del conjunto son «Pistones V8» y «Tensores V8», y los demás son nudos sueltos. Para sacar un STEP en otra posición: arrastrar hasta ahí y exportar. Para la nominal, activar «Redler - ángulo fijo 30°».
 
-**Quedaron viejos (los vuelve a sacar Fede):**
-- Conjuntos «10.04 - Carro Redler - Pistones V8» y «10.04 - Carro Redler - Tensores V8».
-- Nudos con chapas de forma distinta: NC-08 y UC-01 y UC-02 (TT14), NC-17 (EN11) y UC-03 (TT9, TT10 y TT14). También `Nudos Carro.zip`, que los contiene.
-- NC-16 incluye N3, pero es el del lateral de x = +612,5, que no cambió: sigue vigente (posición leída del STEP).
-- NC-14 lleva EN1, EN2, EN3, EN4, EN6 y EN14, con la misma forma. Los demás nudos no tienen chapas cambiadas.
+**Rehechos el 28 dic a las 18:26, a pedido de Fede:** los dos conjuntos («Pistones V8» y «Tensores V8»), NC-08, NC-17, UC-01, UC-02, UC-03 y `Nudos Carro.zip`. Mismos nombres, AP214 (el de Tensores estaba en AP203). Los demás nudos siguen vigentes.
+
+- Control: 715 y 748 piezas en los conjuntos, una más que las visibles con sólido: el STEP incluye `eBom-FreeParts`, vacía, del soporte SKF. Nudos con las mismas piezas y volumen.
+- Volumen pieza por pieza de «Pistones»: coinciden todas las propias. Difieren comprados: el STEP lleva los 48 sólidos del Lentax y en el ensamble se midió 1; el STEP viejo tenía los mismos.
+- El STEP de Tensores tiene 2 N2 menos que el del 23 dic (pórtico delantero): el modelo ya venía así.
+- «Tensores» abre con el aviso 2 de SolidWorks (archivo no encontrado). Ya salía a la mañana, antes de estos cambios, y no falta ninguna pieza. Causa sin buscar.
+- Respaldo de los anteriores y sha1: `C:\ingenieria\respaldo-G-20261228-step`.
 
 ## Puente
 
