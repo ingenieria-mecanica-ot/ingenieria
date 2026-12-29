@@ -2,7 +2,7 @@
 
 **En la maestra de G: desde el 29 dic 2026** (Fede, tarjeta, 18:02 ART). Son los 8 de la tabla, iguales por sha1 a los de LaurusFede. La maestra pasó de 1894 a 1902 archivos y ningún archivo previo cambió. Respaldo: `C:\ingenieria\respaldo-Toolbox-Maestra-20261229`. La base de datos `swbrowser.sldedb` es la misma en las dos.
 
-**Falta antes de instalar en otra PC:** agregar los 8 a `lista-sha1.csv` y `piezas-propias.csv` de la maestra. Sin eso, `toolbox.bat Instalar` los toma como sobrantes y se detiene. No se tocaron porque la autorización era solo para los 8 archivos.
+**Listas al día** (Fede, tarjeta, 18:09 ART): los 8 están en `lista-sha1.csv` (1891 a 1899 filas) y en `piezas-propias.csv` (1152 a 1160), sin cambiar ninguna fila previa. Respaldo: `C:\ingenieria\respaldo-Toolbox-Maestra-20261229-listas`. Con `toolbox.ps1 Controlar`: la maestra da 0 diferencias contra su lista; LaurusFede da solo las 3 DIN de abajo. La instalación en DESKTOP no se corrió.
 
 Aparte: 3 piezas DIN originales de la Toolbox (tuerca grado C, anillo para eje y arandela grado A) difieren entre LaurusFede y la maestra. Ya eran así antes de generar los bulones.
 
