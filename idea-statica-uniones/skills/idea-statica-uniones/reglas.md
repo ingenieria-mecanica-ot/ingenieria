@@ -119,6 +119,6 @@ IDEA StatiCa controla la memoria, no la reemplaza. El modelo tiene que ser la un
 - **Memoria en formato C:** Con el FEA como anexo donde exista
 
 ## Por definir
-- **Clip de los apoyos deslizantes de la cinta.** Los 20 apoyos no tienen modelo. El clip probable es el VA 105, sin confirmar. Propuesta: No modelarlos hasta tener el clip definido y su plano o catálogo.
+- **Clip de los apoyos deslizantes de la cinta.** Los 20 apoyos no tienen modelo. El clip ya está definido: VA 105/36/13 (D-UC3 a D-UC5). Propuesta: Modelarlos con la ficha del fabricante como base.
 - **Cupo de cálculo de la cuenta.** La licencia está activa hasta diciembre de 2027. El saldo de cálculos no se conoce. Propuesta: Buscarlo en el portal de usuario de IDEA StatiCa. Mientras tanto, todos los casos en una sola llamada.
-- **Modelos ya hechos.** Los 15 del puente usan RISA V23. En los 37 falta comparar cada cordón con el máximo de la norma. Faltan los momentos de RISA como control, el contacto entre rieles y el carro con tensores. Propuesta: Recalcularlos con estas reglas.
+- **Modelos ya hechos.** Los del puente se recalculan con RISA V26 y los del carro, con V16 (D-154). Faltan los momentos de RISA como control, el contacto entre rieles y el carro con tensores. Propuesta: Recalcularlos con estas reglas.

@@ -404,7 +404,7 @@
      "Corrida de RISA vigente",
      "La última aprobada",
      "Normas §6.8",
-     "El puente sigue en V23; la vigente es V24",
+     "Vigentes: V26 en el puente y V16 en el carro (D-154)",
      "bad"
     ],
     [
@@ -688,8 +688,8 @@
  "definir": [
   [
    "Clip de los apoyos deslizantes de la cinta",
-   "Los 20 apoyos no tienen modelo. El clip probable es el VA 105, sin confirmar.",
-   "No modelarlos hasta tener el clip definido y su plano o catálogo."
+   "Los 20 apoyos no tienen modelo. El clip ya está definido: VA 105/36/13 (D-UC3 a D-UC5).",
+   "Modelarlos con la ficha del fabricante como base."
   ],
   [
    "Cupo de cálculo de la cuenta",
@@ -698,7 +698,7 @@
   ],
   [
    "Modelos ya hechos",
-   "Los 15 del puente usan RISA V23. En los 37 falta comparar cada cordón con el máximo de la norma. Faltan los momentos de RISA como control, el contacto entre rieles y el carro con tensores.",
+   "Los del puente se recalculan con RISA V26 y los del carro, con V16 (D-154). Faltan los momentos de RISA como control, el contacto entre rieles y el carro con tensores.",
    "Recalcularlos con estas reglas."
   ]
  ]

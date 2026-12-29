@@ -3,7 +3,7 @@ name: normas-de-trabajo
 description: Reglas de trabajo del departamento de ingeniería para toda tarea de ingeniería mecánica, estructural, CAD, FEA, CFD, memorias de cálculo, planos, normas, macros o entregables técnicos, en cualquier proyecto. Cargar al empezar cualquiera de esas tareas, en chat, Cowork o Claude Code. No aplica a temas personales.
 ---
 
-Marca de verificación: NORMAS-ING-0.3.9-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
+Marca de verificación: NORMAS-ING-0.3.10-SKILL. Si el usuario pregunta qué reglas cargaste, respondé con esta marca.
 
 Aplican en tareas de ingeniería y trabajo técnico de cualquier proyecto del departamento. En temas personales no se aplican. Son reglas de forma de trabajo: las normas técnicas y los criterios de diseño los fija cada subproyecto en su `CLAUDE.md`.
 

@@ -7,7 +7,7 @@ description: Armar, corregir, calcular, leer o informar modelos de uniones de ac
 
 Leer [reglas.md](reglas.md) completo antes de empezar: trae los pasos, las reglas con su motivo y su fuente, los controles con su límite, qué se lee y las figuras. **Si una regla no se puede cumplir o un control falla, se para y se pregunta.** Lo de «Por definir» está abierto: se declara en el informe.
 
-Rigen además las normas de trabajo del departamento. La sintaxis de la API sale de la skill `ideastatica:connection-api`; la ficha de la unión, de `ingenieria:verificacion-uniones`.
+Rigen además las normas de trabajo del departamento. La sintaxis de la API sale de la skill `ideastatica:connection-api`; la ficha de la unión, de `ingenieria:verificacion-analitica`.
 
 ## Orden de trabajo
 1. **Ficha.** Barras, chapas, cordones y bulones contados contra el CAD. Corrida de RISA con versión y fecha.
@@ -36,4 +36,4 @@ Junto a este archivo; el servicio REST corre en la PC con licencia.
 - Un chaflán alineado con la cara de la placa hace que el cordón tome solo un borde de 10 mm.
 
 ## Ejemplos
-Repo de la oficina, `proyectos/nomade/scrapper/idea/`: armado de los 37 modelos del puente y del carro. Los del puente usan RISA V23, reemplazada por la V24.
+Repo de la oficina, `proyectos/nomade/scrapper/idea/`: armado de los 37 modelos del puente y del carro. Corridas vigentes: V26 en el puente y V16 en el carro (D-154); el estado de cada modelo, en `RESULTADOS-modelos.md`.

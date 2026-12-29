@@ -1,6 +1,6 @@
 # Nómade · Scrapper — Handoff maestro
 
-**Actualizado:** 25 dic 2026 · **Responsable:** Federico Allegri
+**Actualizado:** 28 dic 2026 · **Responsable:** Federico Allegri
 
 **Cómo leerlo:** por cada sistema, qué está definido, qué da el cálculo vigente y qué falta. Lo descartado está en `DESCARTES.md`; las decisiones, en `DECISIONES.md`; la última revisión de cada memoria, en `memorias/INDICE.md`. El estado anterior completo, con la historia del 9 al 25 dic, está en `handoffs/2026-12-25_estado-historico.md`.
 
