@@ -94,10 +94,10 @@
 ## 7. Unión cinta–puente
 
 - **Definido:** 22 apoyos, 2 fijos en el extremo H (M306 y M308) y 20 deslizantes. La cinta va plana sobre el puente (D-RG4).
-- **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12,7 mm sin agujero y poste de 190,95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
-- **Memoria:** Rev. 7 (`union-cinta-puente/rev-7`), cargas RISA V24. Verifica: resistencia 0,87 (fijo) y 0,67 (deslizante); fatiga 0,63 (fijo) y 0,87 (asiento del deslizante), **calculada con la ISO: pasa a control. Falta la fatiga por AISC 360-22, apéndice 3, que es la que decide (D-UC6).**
+- **Deslizantes (D-UC3, 28 dic):** clip soldable VA 105/36/13, asiento de 12.7 mm sin agujero y poste de 190.95. Plano de cambios: `memorias/union-cinta-puente/clip-va105/plano-clip.pdf`.
+- **Memoria:** Rev. 8 (`union-cinta-puente/rev-8`), cargas RISA V26. AISC 360-22 en resistencia y en fatiga (apéndice 3), ISO 5049-1 de control (D-UC6). Verifica: resistencia 0.87 (fijo) y 0.61 (deslizante); fatiga 0.24 (fijo) y 0.71 (tapa del clip en M646 y M647).
 - **Se puede cortar:** asientos y postes. Los clips se sueldan con la ficha como base (D-UC4), sin muestra.
-- **Falta:** cambios en el CAD; comprar 22 clips; 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
+- **Falta:** cambios en el CAD; comprar 22 clips (20 más 2 de repuesto); 4 agujeros Ø22 en la UPN 140, solo en los 2 apoyos fijos; correr 3 soportes de retorno de la cinta; acceso de la llave al M16 en +4219.
 
 ## 8. Cintas (solo CAD)
 
