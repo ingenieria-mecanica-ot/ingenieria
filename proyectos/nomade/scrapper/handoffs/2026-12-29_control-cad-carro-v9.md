@@ -17,8 +17,15 @@ STEP: `10.04-Carro Redler\V_Actual\Archivos Exportados\STEP\10.04 - Carro Redler
 
 La estructura pesa 111 kg más que en RISA (placas, cilindros y tolva), 1.1 % del peso del carro con el redler. No justifica otra corrida.
 
+## Segundo control: STEP con los últimos cambios de la testera
+STEP a 639 rehecho (29 dic 17:59 ART, MD5 6e2de6e42fe980e7c41c07781f902f8c), 991 piezas.
+- Contra el anterior solo cambian la garra antivuelco (a 990 del centro), el soporte del motor (TT33), los suplementos TT36 (154 de alto) y la arandela y el tornillo de la punta del reductor. El resto queda igual.
+- Choques: 910 pares, sin bulones, y el mismo único solape del perno superior.
+- Testera motriz 330.9 kg sin reductores, 548 con los dos (RISA 551). Conducida 303.7 (RISA 307).
+- El KL2 traía densidad de agua en el CAD; el hilo de SolidWorks le asignó 108.5 kg.
+- Cilindro Rexroth candidato: 19.3 kg cada uno, sin aceite: 14 + 2.2 por 100 mm de carrera (RE 17051, «Weight for cylinder», MP1, 80/36), 0.8 por los 105 mm de vástago prolongado (calculado) y 2.3 de la rótula CGKA 40.
+- Brida BR1-UT2 del lado -x: queda como está en el modelo, simétrica con la del lado +x. Los 4 M16 caen igual en los dos sentidos; solo cambian de lugar los dos accesos de 28 mm.
+
 ## Abierto
-1. Masa del reductor en el CAD: la testera motriz figura con 360.4 kg y el STEP sin reductores da 330.3. Parecen faltar unos 187 kg de los dos KL2; no afecta a RISA. A confirmar por el hilo de SolidWorks.
-2. Anillos elásticos del perno superior: propuesta, falta el visto de Fede.
-3. Bulones M20 de los agarres, grapas y demás uniones: sin dibujar.
-4. STEP rehecho con los últimos cambios de la testera: repetir choques y pesos de la testera.
+1. Anillos elásticos del perno superior: propuesta, falta el visto de Fede.
+2. Bulones M20 de los agarres, grapas y demás uniones: sin dibujar.
