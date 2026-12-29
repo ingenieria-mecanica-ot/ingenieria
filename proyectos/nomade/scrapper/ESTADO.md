@@ -17,9 +17,9 @@
 
 | Uso | Corrida | Dónde |
 |---|---|---|
-| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V26`; `memorias/_cargas-v26/RESULTADOS.md` |
+| Puente completo | **V26** (28 dic, D-154): V25 (ruedas a 2594 mm, cruz central 50×50) + testera del carro a su altura real + tubos con 0.93. Las memorias del puente siguen emitidas con V23 | Drive `10.03-Scrapper\RISA\V_Actual`; `memorias/_cargas-v26/RESULTADOS.md` |
 | Traslación: vías, ruedas, motores, topes y garras | **V26** (D-TR70); memorias ya emitidas con V26 | Igual que la anterior |
-| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.03-Scrapper\RISA\V26\V16_Tensores` y `V16_Piston` |
+| Carro del redler solo | **V16** (28 dic): V15 + tubos con 0.93. Las memorias siguen con V15 | Drive `10.04-Carro Redler\RISA\V_Actual` |
 
    Pendiente: reemitir las memorias con V26 y V16. El refuerzo 80×80 del carro de tensores (M490) da 1.03; el de pistones verifica.
 5. **Normas:** cargas ISO 5049-1. En el puente y en el carro la resistencia es AISC 360-22 (D-97, D-CR18). La fatiga del puente la rige AISC 360-22, apéndice 3, con la ISO de control (D-122). La unión cinta–puente va igual (D-UC6).
